@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `a9df440565418eb9425b16c534fd1ce2b1ec39b7d29666438e120fd4cb9892fd`
+digest: `ac4b73f1a07d2a1d1ca35a5d7d7aedb2ba049540f55d74557218c4f69710896f`
 
 | Family | Id | Source |
 |---|---|---|
@@ -23,6 +23,7 @@ digest: `a9df440565418eb9425b16c534fd1ce2b1ec39b7d29666438e120fd4cb9892fd`
 | Check | Every_Element_Publishes_And_Polls | Check |
 | Check | Every_Exit_Is_Modelled | Check |
 | Check | Every_Family_Has_A_Consistent_Check | Check |
+| Check | Every_Round_Names_Input_And_State | Check |
 | Check | Every_State_Enum_Is_Modelled | Check |
 | Check | Every_State_Event_Is_Modelled | Check |
 | Check | Feature_Consistent | Check |
@@ -30,7 +31,6 @@ digest: `a9df440565418eb9425b16c534fd1ce2b1ec39b7d29666438e120fd4cb9892fd`
 | Check | Machine_Terminal_States | Check |
 | Check | Manifest_Consistent | Check |
 | Check | Need_Consistent | Check |
-| Check | Neil_Deltas_Applied | Check |
 | Check | Position_Consistent | Check |
 | Check | Projection_Tables | Check |
 | Check | Rails_Current | Check |
@@ -100,7 +100,6 @@ digest: `a9df440565418eb9425b16c534fd1ce2b1ec39b7d29666438e120fd4cb9892fd`
 | Requirement | Store/Compiled_Absence | Requirement |
 | Requirement | Store/Machines_Declared | Requirement |
 | Requirement | Store/Metadata_Per_Projection | Requirement |
-| Requirement | Store/Neil_Deltas_Applied | Requirement |
 | Requirement | Store/No_Domain_Names | Requirement |
 | Requirement | Store/Rail_Coverage | Requirement |
 | Requirement | Store/Route_Ownership | Requirement |
@@ -110,7 +109,7 @@ digest: `a9df440565418eb9425b16c534fd1ce2b1ec39b7d29666438e120fd4cb9892fd`
 | Requirement | Store/Snapshot_One_Open | Requirement |
 | Requirement | Store/Source_Change_Recorded | Requirement |
 | Requirement | Store/Verify_Before_Use | Requirement |
-| Round | 0@e3b0c44298fc | Round |
+| Round | 4@67497b776854 | Round |
 | Route | editor.action.formatDocument | Route |
 | Route | setContext | Route |
 | Route | vscode.open | Route |
