@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `a14041c7e1121710f9b50b4ff785f393a61f5a57dbcd1c730e9c0767e8bd5acd`
+digest: `bb590864f55b449c24a2131b3660217609573d8acf5e1f83473467f76fe54b90`
 
 | Family | Id | Source |
 |---|---|---|
@@ -23,6 +23,7 @@ digest: `a14041c7e1121710f9b50b4ff785f393a61f5a57dbcd1c730e9c0767e8bd5acd`
 | Check | Every_Element_Publishes_And_Polls | Check |
 | Check | Every_Exit_Is_Modelled | Check |
 | Check | Every_Family_Has_A_Consistent_Check | Check |
+| Check | Every_Family_Has_A_Reference | Check |
 | Check | Every_Round_Names_Input_And_State | Check |
 | Check | Every_State_Enum_Is_Modelled | Check |
 | Check | Every_State_Event_Is_Modelled | Check |

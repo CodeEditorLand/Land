@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `4500b161d092789d0821d4d1faa91889242cf332c6da7eef548f9da6384b3850`
+digest: `e9790e40cf602b455a7b772fb46a046a06c4eab6a75761b03c8f41552bcd4b85`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -20,6 +20,7 @@ digest: `4500b161d092789d0821d4d1faa91889242cf332c6da7eef548f9da6384b3850`
 | Every_Element_Publishes_And_Polls | Shared/Store::Poll | Error | every Element that declares a Notice has its needs satisfied in the store |
 | Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | Every_Family_Has_A_Consistent_Check | Shared/Store::Family | Error | every declared family has a derived consistent check in the Check table |
+| Every_Family_Has_A_Reference | Shared/Store::Reference | Error | every family names a reference model or an explicit none with a reason |
 | Every_Round_Names_Input_And_State | Shared/Store::Round | Error | every round names its input digest and state hash |
 | Every_State_Enum_Is_Modelled | Shared/Store::StateFamily | Error | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
 | Every_State_Event_Is_Modelled | Shared/Store::Event | Error | every Event row matches an onDid* member at its module and line in the pinned source |
