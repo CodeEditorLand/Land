@@ -3,98 +3,98 @@
 # Store - Env
 
 revision: `working-tree`
-digest: `5620dc08d2fabb380c7182fd457fd7bb1badf6b0b9ffcf2fad8a45118370bc83`
+digest: `3bffd0ba4bdfac43565a672879f747b10df9616b72f6b0c39eae5e2585dd2933`
 
-| Key | Profiles | Value |
-|---|---|---|
-| Ask | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | false |
-| Authorize | [".env.Land.PostHog",".env.Land.Production.PostHog"] | phc_mvbuxcLutfZctCVwnC4TTksMtNPPVgcx7gX96tTuCKk4 |
-| Batch | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | 20 |
-| Beam | [".env.Land.PostHog",".env.Land.Production.PostHog"] | https://eu.i.posthog.com |
-| Boot | [".env.Land.Bundled",".env.Land.Bundled.Sample",".env.Land.Production.Bundled"] | false |
-| Brand | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | nikola |
-| Buffer | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | 3000 |
-| Cap | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | 7 |
-| Capture | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | true |
-| DebugServer | [".env.Land.Production.Diagnostics"] | none |
-| Disable | [".env.Land",".env.Land.Production",".env.Land.Production.Diagnostics",".env.Land.Sample"] | true |
-| Emit | [".env.Land.PostHog",".env.Land.Production.PostHog"] | true |
-| Inspect | [".env.Land.Production.Diagnostics"] |  |
-| Install | [".env.Land.Extensions",".env.Land.Extensions.Sample",".env.Land.Production.Extensions"] | true |
-| Mute | [".env.Land.Production.Extensions"] | false |
-| NetworkCocoonPort | [".env.Land",".env.Land.Production",".env.Land.Sample"] | 50052 |
-| NetworkMountainPort | [".env.Land",".env.Land.Production",".env.Land.Sample"] | 50051 |
-| OTLPEnabled | [".env.Land.PostHog.Sample"] | true |
-| OTLPEndpoint | [".env.Land.PostHog.Sample"] | http://127.0.0.1:4318 |
-| Pack | [".env.Land.Bundled",".env.Land.Bundled.Sample",".env.Land.Production.Bundled"] | electron browser sessions workbench |
-| Pipe | [".env.Land.PostHog",".env.Land.Production.PostHog"] | http://127.0.0.1:4318 |
-| ProductApplicationName | [".env.Land",".env.Land.Production",".env.Land.Sample"] | fiddee |
-| ProductCommit | [".env.Land",".env.Land.Production",".env.Land.Sample"] | dev |
-| ProductDataFolderName | [".env.Land",".env.Land.Production",".env.Land.Sample"] | .fiddee |
-| ProductEmbedderIdentifier | [".env.Land",".env.Land.Production",".env.Land.Sample"] | fiddee-desktop |
-| ProductFlavor | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | IWTNMMMMMM |
-| ProductNameLong | [".env.Land",".env.Land.Production",".env.Land.Sample"] | FIDDEE |
-| ProductNameShort | [".env.Land",".env.Land.Production",".env.Land.Sample"] | FIDDEE |
-| ProductQuality | [".env.Land",".env.Land.Production",".env.Land.Sample"] | development |
-| ProductServerApplicationName | [".env.Land",".env.Land.Production",".env.Land.Sample"] | fiddee-server |
-| ProductUrlProtocol | [".env.Land",".env.Land.Production",".env.Land.Sample"] | fiddee |
-| ProductVersion | [".env.Land",".env.Land.Production",".env.Land.Sample"] | 1.118.0 |
-| Record | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.Diagnostics",".env.Land.Production.PostHog"] | 0 |
-| Replay | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | false |
-| Report | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | true |
-| Require | [".env.Land.Node",".env.Land.Node.Sample",".env.Land.Production.Node"] | 20 |
-| Skip | [".env.Land.Production.Extensions"] | false |
-| Smoke | [".env.Land.Production.Diagnostics"] |  |
-| Throttle | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | 5 |
-| TierAuth | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Node |
-| TierClipboard | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Layer3 |
-| TierCommandEventBroadcast | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Off |
-| TierConfiguration | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Cache |
-| TierDebug | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain |
-| TierDiagnostics | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Full |
-| TierDocumentMirror | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Full |
-| TierEncryption | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain |
-| TierExtensionActivation | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Parallel8 |
-| TierExtensionHost | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Process |
-| TierExtensionScan | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Sequential |
-| TierFileSystem | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Layer2 |
-| TierFileWatcher | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Layer4 |
-| TierFindFiles | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Layer3 |
-| TierGlob | [".env.Land",".env.Land.Production",".env.Land.Sample"] | JavaScript |
-| TierHTTPProxy | [".env.Land",".env.Land.Production",".env.Land.Sample"] | HandRolled |
-| TierIPC | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain |
-| TierLanguageFeatures | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain |
-| TierLogger | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Standard |
-| TierModel | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain |
-| TierModuleCache | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Simple |
-| TierNativeHost | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain |
-| TierOpenExternal | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Layer3 |
-| TierOutputChannel | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain |
-| TierRemoteProcedureCall | [".env.Land",".env.Land.Production",".env.Land.Sample"] | gRPC |
-| TierSCM | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain |
-| TierSchemeAssets | [".env.Land",".env.Land.Production",".env.Land.Sample"] | FileSystem |
-| TierSearch | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain |
-| TierShim | [".env.Land",".env.Land.Bundled",".env.Land.Full",".env.Land.NodeFirst",".env.Land.RustOnly",".env.Land.Shim"] | None |
-| TierStorage | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain |
-| TierSwallowConfiguration | [".env.Land.Shim"] | Passthrough |
-| TierSwallowDialog | [".env.Land.Shim"] | Passthrough |
-| TierSwallowFile | [".env.Land.Shim"] | Passthrough |
-| TierSwallowGallery | [".env.Land.Shim"] | Swallow |
-| TierSwallowKeybinding | [".env.Land.Shim"] | Passthrough |
-| TierSwallowNotification | [".env.Land.Shim"] | Passthrough |
-| TierSwallowOutput | [".env.Land.Shim"] | Passthrough |
-| TierSwallowProduct | [".env.Land.Shim"] | Swallow |
-| TierSwallowQuickInput | [".env.Land.Shim"] | Passthrough |
-| TierSwallowSCM | [".env.Land.Shim"] | Passthrough |
-| TierSwallowSearch | [".env.Land.Shim"] | Passthrough |
-| TierSwallowStatusBar | [".env.Land.Shim"] | Passthrough |
-| TierSwallowTelemetry | [".env.Land.Shim"] | Swallow |
-| TierSwallowTerminal | [".env.Land.Shim"] | Passthrough |
-| TierSwallowTheme | [".env.Land.Shim"] | Passthrough |
-| TierTasks | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Node |
-| TierTelemetry | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Synchronous |
-| TierTerminal | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain |
-| TierTreeView | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain |
-| TierWebSocket | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Disabled |
-| Trace | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.Diagnostics",".env.Land.Production.PostHog"] | all |
-| Wire | [".env.Land.Production.Extensions"] | false |
+| Key | Profiles | Value | Reader | Verdict |
+|---|---|---|---|---|
+| Ask | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | false | Element/Common/Source/TreeView/Provider.rs | Read |
+| Authorize | [".env.Land.PostHog",".env.Land.Production.PostHog"] | phc_mvbuxcLutfZctCVwnC4TTksMtNPPVgcx7gX96tTuCKk4 | Element/Cocoon/Source/Telemetry/PostHog/Configuration.ts | Read |
+| Batch | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | 20 | Element/Air/Source/Indexing/Scan/ScanDirectory.rs | Read |
+| Beam | [".env.Land.PostHog",".env.Land.Production.PostHog"] | https://eu.i.posthog.com | Element/Cocoon/Source/Telemetry/PostHog/Configuration.ts | Read |
+| Boot | [".env.Land.Bundled",".env.Land.Bundled.Sample",".env.Land.Production.Bundled"] | false | Element/Air/Source/Binary.rs | Read |
+| Brand | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | nikola | Element/Cocoon/Source/Interfaces/I/Configuration/Service.ts | Read |
+| Buffer | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | 3000 | Element/Air/Source/Binary.rs | Read |
+| Cap | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | 7 | Element/Air/Source/Binary.rs | Read |
+| Capture | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | true | Element/Air/Source/Binary.rs | Read |
+| DebugServer | [".env.Land.Production.Diagnostics"] | none | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| Disable | [".env.Land",".env.Land.Production",".env.Land.Production.Diagnostics",".env.Land.Sample"] | true | Element/Air/Source/Binary.rs | Read |
+| Emit | [".env.Land.PostHog",".env.Land.Production.PostHog"] | true | Element/Air/Source/DevLog.rs | Read |
+| Inspect | [".env.Land.Production.Diagnostics"] |  | Element/Cocoon/Source/Generated/RouteManifest.ts | Read |
+| Install | [".env.Land.Extensions",".env.Land.Extensions.Sample",".env.Land.Production.Extensions"] | true | Element/Air/Source/Configuration/AirConfiguration.rs | Read |
+| Mute | [".env.Land.Production.Extensions"] | false | Element/Air/Source/ApplicationState/ApplicationState.rs | Read |
+| NetworkCocoonPort | [".env.Land",".env.Land.Production",".env.Land.Sample"] | 50052 |  | Orphan |
+| NetworkMountainPort | [".env.Land",".env.Land.Production",".env.Land.Sample"] | 50051 |  | Orphan |
+| OTLPEnabled | [".env.Land.PostHog.Sample"] | true | Element/Cocoon/Source/Telemetry/OTLPBridge.ts | Read |
+| OTLPEndpoint | [".env.Land.PostHog.Sample"] | http://127.0.0.1:4318 | Element/Cocoon/Source/Telemetry/OTLPBridge.ts | Read |
+| Pack | [".env.Land.Bundled",".env.Land.Bundled.Sample",".env.Land.Production.Bundled"] | electron browser sessions workbench | Element/Air/Build.rs | Read |
+| Pipe | [".env.Land.PostHog",".env.Land.Production.PostHog"] | http://127.0.0.1:4318 | Element/Air/Source/Configuration/HotReload.rs | Read |
+| ProductApplicationName | [".env.Land",".env.Land.Production",".env.Land.Sample"] | fiddee | Element/Maintain/Source/Codegen/Identity/Generate.rs | Read |
+| ProductCommit | [".env.Land",".env.Land.Production",".env.Land.Sample"] | dev | Element/Maintain/Source/Codegen/Identity/Generate.rs | Read |
+| ProductDataFolderName | [".env.Land",".env.Land.Production",".env.Land.Sample"] | .fiddee | Element/Maintain/Source/Codegen/Identity/Generate.rs | Read |
+| ProductEmbedderIdentifier | [".env.Land",".env.Land.Production",".env.Land.Sample"] | fiddee-desktop | Element/Maintain/Source/Codegen/Identity/Generate.rs | Read |
+| ProductFlavor | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | IWTNMMMMMM | Element/Maintain/Source/Codegen/Product/Merge.rs | Read |
+| ProductNameLong | [".env.Land",".env.Land.Production",".env.Land.Sample"] | FIDDEE | Element/Maintain/Source/Codegen/Identity/Generate.rs | Read |
+| ProductNameShort | [".env.Land",".env.Land.Production",".env.Land.Sample"] | FIDDEE | Element/Maintain/Source/Codegen/Identity/Generate.rs | Read |
+| ProductQuality | [".env.Land",".env.Land.Production",".env.Land.Sample"] | development | Element/Maintain/Source/Codegen/Identity/Generate.rs | Read |
+| ProductServerApplicationName | [".env.Land",".env.Land.Production",".env.Land.Sample"] | fiddee-server | Element/Maintain/Source/Codegen/Identity/Generate.rs | Read |
+| ProductUrlProtocol | [".env.Land",".env.Land.Production",".env.Land.Sample"] | fiddee | Element/Maintain/Source/Codegen/Identity/Generate.rs | Read |
+| ProductVersion | [".env.Land",".env.Land.Production",".env.Land.Sample"] | 1.118.0 | Element/Cocoon/Source/Services/Handler/Extension/Host/EnsureVscodeAPI.ts | Read |
+| Record | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.Diagnostics",".env.Land.Production.PostHog"] | 0 | Element/Air/Source/Binary.rs | Read |
+| Replay | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | false | Element/Common/Source/Transport/Retry/Decision.rs | Read |
+| Report | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | true | Element/Air/Source/ApplicationState/ApplicationState.rs | Read |
+| Require | [".env.Land.Node",".env.Land.Node.Sample",".env.Land.Production.Node"] | 20 | Element/Air/Source/Binary.rs | Read |
+| Skip | [".env.Land.Production.Extensions"] | false | Element/Air/Source/Configuration/HotReload.rs | Read |
+| Smoke | [".env.Land.Production.Diagnostics"] |  | Element/Maintain/Source/Codegen/Product/Environment.rs | Read |
+| Throttle | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"] | 5 | Element/Air/Source/ApplicationState/ApplicationState.rs | Read |
+| TierAuth | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Node | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierClipboard | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Layer3 | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierCommandEventBroadcast | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Off | Element/Mountain/Build.rs | Read |
+| TierConfiguration | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Cache | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierDebug | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierDiagnostics | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Full | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierDocumentMirror | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Full | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierEncryption | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierExtensionActivation | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Parallel8 | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierExtensionHost | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Process | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierExtensionScan | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Sequential | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierFileSystem | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Layer2 | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierFileWatcher | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Layer4 | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierFindFiles | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Layer3 | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierGlob | [".env.Land",".env.Land.Production",".env.Land.Sample"] | JavaScript | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierHTTPProxy | [".env.Land",".env.Land.Production",".env.Land.Sample"] | HandRolled | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierIPC | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierLanguageFeatures | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierLogger | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Standard | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierModel | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierModuleCache | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Simple | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierNativeHost | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierOpenExternal | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Layer3 | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierOutputChannel | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierRemoteProcedureCall | [".env.Land",".env.Land.Production",".env.Land.Sample"] | gRPC | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierSCM | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierSchemeAssets | [".env.Land",".env.Land.Production",".env.Land.Sample"] | FileSystem | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierSearch | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierShim | [".env.Land",".env.Land.Bundled",".env.Land.Full",".env.Land.NodeFirst",".env.Land.RustOnly",".env.Land.Shim"] | None | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierStorage | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierSwallowConfiguration | [".env.Land.Shim"] | Passthrough |  | Orphan |
+| TierSwallowDialog | [".env.Land.Shim"] | Passthrough |  | Orphan |
+| TierSwallowFile | [".env.Land.Shim"] | Passthrough |  | Orphan |
+| TierSwallowGallery | [".env.Land.Shim"] | Swallow |  | Orphan |
+| TierSwallowKeybinding | [".env.Land.Shim"] | Passthrough |  | Orphan |
+| TierSwallowNotification | [".env.Land.Shim"] | Passthrough |  | Orphan |
+| TierSwallowOutput | [".env.Land.Shim"] | Passthrough |  | Orphan |
+| TierSwallowProduct | [".env.Land.Shim"] | Swallow |  | Orphan |
+| TierSwallowQuickInput | [".env.Land.Shim"] | Passthrough |  | Orphan |
+| TierSwallowSCM | [".env.Land.Shim"] | Passthrough |  | Orphan |
+| TierSwallowSearch | [".env.Land.Shim"] | Passthrough |  | Orphan |
+| TierSwallowStatusBar | [".env.Land.Shim"] | Passthrough |  | Orphan |
+| TierSwallowTelemetry | [".env.Land.Shim"] | Swallow |  | Orphan |
+| TierSwallowTerminal | [".env.Land.Shim"] | Passthrough |  | Orphan |
+| TierSwallowTheme | [".env.Land.Shim"] | Passthrough |  | Orphan |
+| TierTasks | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Node | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierTelemetry | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Synchronous | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierTerminal | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierTreeView | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| TierWebSocket | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Disabled | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
+| Trace | [".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.Diagnostics",".env.Land.Production.PostHog"] | all | Element/Air/Source/Binary.rs | Read |
+| Wire | [".env.Land.Production.Extensions"] | false | Element/Cocoon/Source/Services/Handler/Notification/Handler.ts | Read |
