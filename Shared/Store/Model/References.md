@@ -2,4 +2,15 @@
 
 # Store - References
 
-placeholder
+revision: `working-tree`
+digest: `7aea8445073f739770ac08583ccb2af85cc525d17f272dbdd20e82446605ccff`
+
+| Id | Source | Concepts | Family |
+|---|---|---|---|
+| effect-ts | effect-ts | ["Layer","Schema","Service"] | Feature |
+| foldkit | foldkit | ["model","update","view"] | State |
+| oxc | oxc | ["AST","Visit","parser"] | Schema |
+| ratatui | ratatui | ["terminal","widget","render"] | Terminal |
+| spacetime | SpacetimeDB | ["table","reducer","subscription","deep-core style","assertions"] | Reducer |
+| tauri-docs | tauri-docs | ["window","command","state"] | Route |
+| xstate | xstate | ["statechart","actor","transition","guard","final state"] | StateFamily |
