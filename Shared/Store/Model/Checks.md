@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `bd52edeece509b69b13ab7551b10d9de805ca6407bff3057817d6a7f9ae5fe5c`
+digest: `5816edba40e775635dcab8285d7b9f27a9dd369992e71f3c7c69ec99fd9b9143`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -11,6 +11,7 @@ digest: `bd52edeece509b69b13ab7551b10d9de805ca6407bff3057817d6a7f9ae5fe5c`
 | Check_Consistent | Shared/Store::Check | Error | the Check table equals Check::Defaults() ids |
 | Composition_Consistent | Shared/Store::Composition | Error | every composition has an id and capabilities, and names existing capabilities |
 | Delta_Consistent | Shared/Store::Delta | Error | every delta names a state and advances its version |
+| Env_Consistent | Shared/Store::Env | Error | every env key names a key and the profiles that declare it |
 | Error_Consistent | Shared/Store::Error | Error | every error contract has id, boundary, kind, code, when, recovery and gate |
 | Event_Consistent | Shared/Store::Event | Error | every state event names a service, an event, a signature and a module |
 | Every_Check_Has_An_Evaluator | Shared/Store::Check | Error | every declared check id has an evaluator in Check::Run |
