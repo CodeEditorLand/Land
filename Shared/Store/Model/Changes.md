@@ -3,7 +3,7 @@
 # Store - Changes
 
 revision: `working-tree`
-digest: `67c34e2cd7e99e0411144f83909ae196a09e815aa41f579dba55702c4f878e25`
+digest: `0079e02f7d1213411eb47a1e3f200270ff52bfbbe41429fe8e2e1e0bc4f9d534`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -27,6 +27,7 @@ digest: `67c34e2cd7e99e0411144f83909ae196a09e815aa41f579dba55702c4f878e25`
 | 3b213a09509b | Element/Maintain/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 4f8fe5f9d1f3 | Element/Maintain/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 6f5e96281463 | Element/Maintain/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
+| 89c2fc7b34c4 | Element/Maintain/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 92a2a58aca0a | Element/Maintain/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | a5c933170ba6 | Element/Maintain/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | ac85e77e56a3 | Element/Maintain/Model/Changes.md | SPIKE-PerElementChanges slice 1: Recipe::Changes filters Change rows by Element/<X>/ prefix; per-Element Model/Changes.md projected for Cocoon/Maintain/Mountain/Sky/Wind; Receipts recipe added (fixes Rest Receipts.md) | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -152,6 +153,7 @@ digest: `67c34e2cd7e99e0411144f83909ae196a09e815aa41f579dba55702c4f878e25`
 | ab428ed93eb8 | Element/Mountain/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | b8ce7bdb5daa | Element/Mountain/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | d9ab506ce3aa | Element/Mountain/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
+| f0e33ab48ee8 | Element/Mountain/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 6ebc1547cc07 | Element/Mountain/Model/Commands.md | Land feature: Mountain Model/Commands.md projection from Store::Route (store project <store> Mountain <dir>); mountain_model_current gate | landed | cargo test -p Build |
 | 7925ecb5e668 | Element/Mountain/Model/Manifest.md | Tuple: Mountain Model/Manifest.md projection from rails (store project writes Commands.md + Manifest.md; mountain_manifest_current gate) + REPL selection observer | landed | cargo test -p Build |
 | cd0ce9559f28 | Element/Mountain/Model/Manifest.md | SPIKE-NeilAmendment slice 1 + SPIKE-LoopVerb slice 1: Neil_Deltas_Applied check + requirement; EvidenceClaim rename; Store::Round family; Mountain projections refreshed | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -191,6 +193,7 @@ digest: `67c34e2cd7e99e0411144f83909ae196a09e815aa41f579dba55702c4f878e25`
 | 2c5ab7920474 | Element/Rest/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 4286261891b1 | Element/Rest/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 6f0e076fc422 | Element/Rest/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
+| 8e8313591e54 | Element/Rest/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | a43357f88e9a | Element/Rest/Model/Changes.md | SPIKE-PerElementChanges slice 2: Model::Schemas + Model::Conditions renderers and recipes; store project Rest succeeds; Rest/Model/Changes.md rendered (22 rows) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | ae2b879d17a2 | Element/Rest/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | cbbe5c3b09de | Element/Rest/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
@@ -202,6 +205,7 @@ digest: `67c34e2cd7e99e0411144f83909ae196a09e815aa41f579dba55702c4f878e25`
 | 2440eaf96a9d | Element/Rest/Model/Receipts.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 2e572669bb60 | Element/Rest/Model/Receipts.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 34720f2636b4 | Element/Rest/Model/Receipts.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
+| 347cbbb05f25 | Element/Rest/Model/Receipts.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 8cba2715666d | Element/Rest/Model/Receipts.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 9e2283722547 | Element/Rest/Model/Receipts.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | b14f4d1ca75f | Element/Rest/Model/Receipts.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
@@ -236,7 +240,7 @@ digest: `67c34e2cd7e99e0411144f83909ae196a09e815aa41f579dba55702c4f878e25`
 | c566e7a7f37d | Element/Wind/Model/Changes.md | SPIKE-PerElementChanges slice 1: Recipe::Changes filters Change rows by Element/<X>/ prefix; per-Element Model/Changes.md projected for Cocoon/Maintain/Mountain/Sky/Wind; Receipts recipe added (fixes Rest Receipts.md) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | d40e80769c9a | Element/Wind/Model/Channels.md | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel <id> lookup | landed | cargo test -p Build |
 | 9ce3bf6587b5 | Element/Wind/Model/Services.md | Tuple: Wind Model/Services.md projection (Store::Model::Services; store project Wind; wind_services_current gate) + REPL service <id> lookup | landed | cargo test -p Build |
-| 05e47c7e8f14 | Model/Changes.md | SPIKE-FactFamilies slice 4: Reducer converted to Family! (Projection reducers, Validate id/element, Defaults via Rows! macro, Run dispatch kept); eval Reducer/Rail::Reduce formatted | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 05e47c7e8f14 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 0e17a11357e5 | Model/Changes.md | SPIKE-Family slice 7: Validate is Store-aware (cross-table checks in Family!); Composition converted (6th family; hand Composition_Consistent row/loop, Keys push, Eval arm removed) | landed | cargo test -p Store --test Model |
 | 0ef820b537db | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 18bea1ee5c59 | Model/Changes.md | Events.rs collects onWill* too (Event 5,447 incl. onWillDispose); condense includes already-dirty Model/*.md in its commit | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -250,6 +254,7 @@ digest: `67c34e2cd7e99e0411144f83909ae196a09e815aa41f579dba55702c4f878e25`
 | 3550d7360054 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 37f9e5d3cbb5 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 45be6168bb14 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
+| 4c7e262cbe0d | Model/Changes.md | SPIKE-FactFamilies slice 5: Check converted to Family! (Projection checks, Validate id/subject, Defaults = Rows! + Derive, Diagnostic/Write_Diagnostics kept) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 61dde44e4963 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 6299ffcf9828 | Model/Changes.md | SPIKE-Family slice 8: Family! per-field attributes (#[serde(default)]); Feature converted (7th family; cross-table Validate over Capability/Reducer/Schema/Rail/Check; hand Feature_Consistent row/loop, Keys push, Eval arm removed); Route slice verified | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 63208799306d | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
@@ -321,6 +326,7 @@ digest: `67c34e2cd7e99e0411144f83909ae196a09e815aa41f579dba55702c4f878e25`
 | 51bc76054c6f | Shared/Store/Model/Changes.md | SPIKE-FactFamilies slice 3: Family! Append: true (upsert keeps journal rows), Change converted to Family! (Projection changes, serde Reason alias); table digest read back from open table | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 57c254c05e12 | Shared/Store/Model/Changes.md | SPIKE-FactFamilies slice 1: REPL family <Name> descriptor + families list (Family::All: name, schema, title, check, keys mode, rows, fields, reads, message) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 5f8ccaa624cd | Shared/Store/Model/Changes.md | SPIKE-Family slice 7: Validate is Store-aware (cross-table checks in Family!); Composition converted (6th family; hand Composition_Consistent row/loop, Keys push, Eval arm removed) | landed | cargo test -p Store --test Model |
+| 642fb6d457c3 | Shared/Store/Model/Changes.md | SPIKE-FactFamilies slice 5: Check converted to Family! (Projection checks, Validate id/subject, Defaults = Rows! + Derive, Diagnostic/Write_Diagnostics kept) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 67b243a245a4 | Shared/Store/Model/Changes.md | SPIKE-StateFamily slice 5: Events line = member name span (decorators no longer shift the line); Every_State_Event_Is_Modelled check (event rows match source at module:line, 5,164 events) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 71dcbd4b09cb | Shared/Store/Model/Changes.md | SPIKE-PerElementChanges slice 4: Element_Changes_Projection_Current check (every Element with Model/ has Model/Changes.md headed for it) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 74d001cb05ff | Shared/Store/Model/Changes.md | SPIKE-NeilAmendment slice 1 + SPIKE-LoopVerb slice 1: Neil_Deltas_Applied check + requirement; EvidenceClaim rename; Store::Round family; Mountain projections refreshed | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -401,7 +407,7 @@ digest: `67c34e2cd7e99e0411144f83909ae196a09e815aa41f579dba55702c4f878e25`
 | c87e4eefdb09 | Shared/Store/Model/Keys.md | SPIKE-Family slice 1: Family! declaration macro (Descriptor, Write_Rows/Read_Rows, All registry); Error converted to one declaration; Check::Derive; Every_Family_Has_A_Consistent_Check + Every_Check_Has_An_Evaluator; Keys via Family::All | landed | cargo test -p Store --test Model && cargo test -p Build |
 | ca324b49b4e3 | Shared/Store/Model/Keys.md | SPIKE-LoopVerb slice 2: Round::Advance (input over keys, state over family counts, Round excluded so it can settle), Every_Round_Names_Input_And_State check, REPL explore/rounds (round 4 settled=true); Neil_Deltas_Applied check+requirement removed from Land | landed | cargo test -p Store --test Model && cargo test -p Build |
 | ce95a572f93b | Shared/Store/Model/Keys.md | Events.rs collects onWill* too (Event 5,447 incl. onWillDispose); condense includes already-dirty Model/*.md in its commit | landed | cargo test -p Store --test Model && cargo test -p Build |
-| ec824adb88e4 | Shared/Store/Model/Keys.md | SPIKE-FactFamilies slice 4: Reducer converted to Family! (Projection reducers, Validate id/element, Defaults via Rows! macro, Run dispatch kept); eval Reducer/Rail::Reduce formatted | landed | cargo test -p Store --test Model && cargo test -p Build |
+| ec824adb88e4 | Shared/Store/Model/Keys.md | SPIKE-FactFamilies slice 5: Check converted to Family! (Projection checks, Validate id/subject, Defaults = Rows! + Derive, Diagnostic/Write_Diagnostics kept) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | edb1915b185b | Shared/Store/Model/Keys.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | fa1084e3b2b9 | Shared/Store/Model/Keys.md | SPIKE-StateFamily slice 3: StateFamily key Module:Line#Name (342 rows, duplicates distinct); Scan dedups by Key; Every_State_Enum_Is_Modelled check (line-based discovery matches 342) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 919e852cdc90 | Shared/Store/Model/Machines.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
@@ -472,6 +478,7 @@ digest: `67c34e2cd7e99e0411144f83909ae196a09e815aa41f579dba55702c4f878e25`
 | 7004ebfcd1e1 | Shared/Store/Source/Check.rs | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
 | 8099d918fbb6 | Shared/Store/Source/Check.rs | Model pipe escaping + Projection_Tables + consistency checks (Declared status, capability feature name); projections regenerated | landed | cargo test -p Build |
 | 8ce79b0c99c9 | Shared/Store/Source/Check.rs | Meaning-aware Feature.Type aliases + Rows! macro for Reducer/Check Defaults + REPL aliases | landed | cargo test -p Build |
+| 8d688af16d8d | Shared/Store/Source/Check.rs | SPIKE-FactFamilies slice 5: Check converted to Family! (Projection checks, Validate id/subject, Defaults = Rows! + Derive, Diagnostic/Write_Diagnostics kept) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 96c96179a479 | Shared/Store/Source/Check.rs | Check::Run Feature_Consistent (feature capability/reducer/check/rail exist); REPL diff (rails + manifest drift vs reducer, emulator diff) | landed | cargo test -p Store --test Model |
 | 9b1a2eb40afb | Shared/Store/Source/Check.rs | SPIKE-Family slice 7: Validate is Store-aware (cross-table checks in Family!); Composition converted (6th family; hand Composition_Consistent row/loop, Keys push, Eval arm removed) | landed | cargo test -p Store --test Model |
 | b23c6554cca9 | Shared/Store/Source/Check.rs | SPIKE-NoticeChain slice 2: Every_Element_Publishes_And_Polls check (parses Notice! blocks in Element/*/Source/Library.rs and polls the store; checks now 29) | landed | cargo test -p Store --test Model && cargo test -p Build |
