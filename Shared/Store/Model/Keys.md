@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `2f1c5a9445f35eff379fe5a28d0f053d860f150e54d0c0bbc26926888a258f17`
+digest: `a9df440565418eb9425b16c534fd1ce2b1ec39b7d29666438e120fd4cb9892fd`
 
 | Family | Id | Source |
 |---|---|---|
@@ -14,6 +14,7 @@ digest: `2f1c5a9445f35eff379fe5a28d0f053d860f150e54d0c0bbc26926888a258f17`
 | Check | Check_Consistent | Check |
 | Check | Composition_Consistent | Check |
 | Check | Delta_Consistent | Check |
+| Check | Element_Changes_Projection_Current | Check |
 | Check | Env_Consistent | Check |
 | Check | Error_Consistent | Check |
 | Check | Event_Consistent | Check |
@@ -29,11 +30,13 @@ digest: `2f1c5a9445f35eff379fe5a28d0f053d860f150e54d0c0bbc26926888a258f17`
 | Check | Machine_Terminal_States | Check |
 | Check | Manifest_Consistent | Check |
 | Check | Need_Consistent | Check |
+| Check | Neil_Deltas_Applied | Check |
 | Check | Position_Consistent | Check |
 | Check | Projection_Tables | Check |
 | Check | Rails_Current | Check |
 | Check | Reducer_Consistent | Check |
 | Check | Requirement_Consistent | Check |
+| Check | Round_Consistent | Check |
 | Check | Route_Consistent | Check |
 | Check | Selection_Consistent | Check |
 | Check | StateFamily_Consistent | Check |
@@ -65,6 +68,7 @@ digest: `2f1c5a9445f35eff379fe5a28d0f053d860f150e54d0c0bbc26926888a258f17`
 | Feature | DocumentService | Feature |
 | Feature | Window | Feature |
 | Flag | land_cap_command_relay | Subscription |
+| Flag | land_cap_window | Subscription |
 | Need | ast-grep | Need |
 | Position | 8@e6f6539b5c0d | Position |
 | Reducer | Cascade::Run | Reducer |
@@ -96,6 +100,7 @@ digest: `2f1c5a9445f35eff379fe5a28d0f053d860f150e54d0c0bbc26926888a258f17`
 | Requirement | Store/Compiled_Absence | Requirement |
 | Requirement | Store/Machines_Declared | Requirement |
 | Requirement | Store/Metadata_Per_Projection | Requirement |
+| Requirement | Store/Neil_Deltas_Applied | Requirement |
 | Requirement | Store/No_Domain_Names | Requirement |
 | Requirement | Store/Rail_Coverage | Requirement |
 | Requirement | Store/Route_Ownership | Requirement |
@@ -105,6 +110,7 @@ digest: `2f1c5a9445f35eff379fe5a28d0f053d860f150e54d0c0bbc26926888a258f17`
 | Requirement | Store/Snapshot_One_Open | Requirement |
 | Requirement | Store/Source_Change_Recorded | Requirement |
 | Requirement | Store/Verify_Before_Use | Requirement |
+| Round | 0@e3b0c44298fc | Round |
 | Route | editor.action.formatDocument | Route |
 | Route | setContext | Route |
 | Route | vscode.open | Route |

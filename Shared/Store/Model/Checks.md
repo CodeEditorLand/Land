@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `43f5a14c74265e64ec94ccc6db15ac4ed1f58846145653425587c68f7443d16c`
+digest: `b2bf0bbba36201ccdb9093cf471cfee2cdfacf77a3494802a925b51434c5aaa6`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -27,11 +27,13 @@ digest: `43f5a14c74265e64ec94ccc6db15ac4ed1f58846145653425587c68f7443d16c`
 | Machine_Terminal_States | Shared/Store::Machine | Error | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
 | Manifest_Consistent | Shared/Store::Manifest | Error | manifest equals Derive_From_Rails for the active composition |
 | Need_Consistent | Shared/Store::Need | Error | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
+| Neil_Deltas_Applied | Shared/Store::Family | Error | the NEIL substrate contracts name the five Store deltas (Round/Clock, Notice/Need/Readiness, Artifact address, Projection as artefact, EvidenceClaim) |
 | Position_Consistent | Shared/Store::Position | Error | every position row has a family and its gap equals discovered minus implemented |
 | Projection_Tables | Shared/Store::Model | Error | every generated Model table is well formed: each row has the same unescaped pipe count as its header |
 | Rails_Current | Shared/Store::Rail | Error | rails equal Rail::Reduce for the active selection |
 | Reducer_Consistent | Shared/Store::Reducer | Error | the Reducer table equals Reducer::Defaults() ids |
 | Requirement_Consistent | Shared/Store::Requirement | Error | every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived) |
+| Round_Consistent | Shared/Store::Round | Error | every round names its input digest and state hash |
 | Route_Consistent | Shared/Store::Route | Error | every route names a handler and owner, and an existing capability when set |
 | Selection_Consistent | Shared/Store::Selection | Error | every selection has an id and a composition |
 | StateFamily_Consistent | Shared/Store::StateFamily | Error | every state family has a name, a module and at least one member |
