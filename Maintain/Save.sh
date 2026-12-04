@@ -16,8 +16,8 @@ Current=$(cd -- "$(dirname -- "$0")" >/dev/null 2>&1 && pwd)
 # `git ecommit` is a convenience alias, not a git builtin. Detect it once
 # so a machine without it degrades to a warning and a plain add/push/pull.
 HaveEcommit=0
-if git config --get alias.ecommit >/dev/null 2>&1 \
-	|| command -v git-ecommit >/dev/null 2>&1; then
+if git config --get alias.ecommit >/dev/null 2>&1 ||
+	command -v git-ecommit >/dev/null 2>&1; then
 	HaveEcommit=1
 else
 	echo "[Save] WARN: 'git ecommit' is not available as an alias or a git-ecommit binary - skipping the commit step." >&2
