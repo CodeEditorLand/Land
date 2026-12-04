@@ -211,8 +211,7 @@ Some Elements contain additional documentation beyond `DeepDive.md` and
 | [Docs: Low-Level Shim](https://editor.land/doc/low-level-shim) | [Docs: Coverage](https://editor.land/doc/coverage) |
 
 > ⚠️ **EXPERIMENTAL** - Gated behind `TierShim` env var (default: `None`). See
-> [EnvironmentVariables.md](EnvironmentVariables.md) and
-> `.hermes/microsoft/04-Atomic-Task-List.md` (40 tasks, 9 phases).
+> [EnvironmentVariables.md](EnvironmentVariables.md)
 
 ---
 
