@@ -1,0 +1,52 @@
+# Python tooling for Land.
+#
+# The repository is not a Python project, but it carries formatter and audit
+# scripts under Maintain/Format/ and Documentation/. They follow the same house
+# style as everything else: 80 columns, tabs, LF, one final newline.
+#
+# `dum Format` runs `Maintain/Format.sh python`, which calls `ruff format`.
+
+[tool.ruff]
+
+# House width - the same 80 as prettier.config.mjs and rustfmt.toml.
+line-length = 80
+
+target-version = "py312"
+
+# Vendored trees, build output and generated code are never formatted.
+extend-exclude = [
+	"Dependency",
+	"**/Target",
+	"**/target",
+	"**/node_modules",
+	"**/.git",
+	"**/Generated",
+	"**/.generated",
+	"**/gen",
+	"**/Documentation/Rust",
+	"**/SideCar/*/NODE",
+]
+
+[tool.ruff.format]
+
+# Tabs, matching .editorconfig.
+indent-style = "tab"
+
+# Double quotes.
+quote-style = "double"
+
+# LF.
+line-ending = "lf"
+
+# Format code blocks inside docstrings too.
+docstring-code-format = true
+
+[tool.ruff.lint]
+
+# Keep the rule set small: this repository's Python is tooling, not a package.
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.isort]
+
+# One import per line, matching the TypeScript convention.
+force-single-line = true

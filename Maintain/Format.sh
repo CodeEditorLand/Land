@@ -1,7 +1,7 @@
 #!/usr/bin/env sh
 
 #===============================================================================
-# Format.sh - Format shell, Prettier, Rust, and Markdown source code.
+# Format.sh - Format shell, Prettier, Python, Rust and Markdown source code.
 #===============================================================================
 #
 # Usage:
@@ -9,15 +9,18 @@
 #   sh Maintain/Format.sh dos2unix      # Normalize line endings only
 #   sh Maintain/Format.sh shell         # Format shell scripts only
 #   sh Maintain/Format.sh prettier      # Format TS/JS/JSON/MD only
+#   sh Maintain/Format.sh glob          # Format every editor-glob file only
+#   sh Maintain/Format.sh python        # Format Python only
 #   sh Maintain/Format.sh rust          # Format Rust only
 #   sh Maintain/Format.sh markdown      # Format Markdown HTML tables only
 #
 # Configuration:
-#   .editorconfig      - Shared indent/newline rules (shfmt reads this)
-#   prettier.config.js - Prettier options and plugins
-#   .prettierignore    - Paths excluded from Prettier formatting
-#   rustfmt.toml       - rustfmt options (nightly, edition 2024)
-#                        includes `ignore = [...]` for per-path exclusions
+#   .editorconfig       - Shared indent/newline rules (shfmt reads this)
+#   prettier.config.mjs - Prettier options and plugins (80 cols, tabs)
+#   .prettierignore     - Paths excluded from Prettier formatting
+#   pyproject.toml      - ruff options (80 cols, tabs)
+#   rustfmt.toml        - rustfmt options (nightly, edition 2024, 80 cols)
+#                         includes `ignore = [...]` for per-path exclusions
 #
 #===============================================================================
 
@@ -53,7 +56,7 @@ FormatLineEndings() {
 	#
 	# shellcheck disable=SC2038
 	\find . -type f \
-		-not -path "*/Dependency/*" \
+		-not -path "*/Dependency/*/Dependency/*" \
 		-not -path "*/node_modules/*" \
 		-not -path "*/.git/*" \
 		-not -path "*/Target/*" \
@@ -110,7 +113,7 @@ FormatShell() {
 	#
 	# shellcheck disable=SC2038
 	\find . -name "*.sh" \
-		-not -path "*/Dependency/*" \
+		-not -path "*/Dependency/*/Dependency/*" \
 		-not -path "*/node_modules/*" \
 		-not -path "*/.git/*" \
 		-not -path "*/Target/*" \
@@ -222,7 +225,7 @@ FormatRust() {
 	# shellcheck disable=SC2038
 	# shellcheck disable=SC2016
 	\find . -name "*.rs" \
-		-not -path "*/Dependency/*" \
+		-not -path "*/Dependency/*/Dependency/*" \
 		-not -path "*/node_modules/*" \
 		-not -path "*/.git/*" \
 		-not -path "*/Target/*" \
@@ -248,6 +251,67 @@ FormatRust() {
 	\echo ""
 }
 
+FormatPython() {
+	\echo "========================================"
+	\echo "Format Python"
+	\echo "========================================"
+	\echo "Tooling: ruff format"
+	\echo "Config:  pyproject.toml ([tool.ruff], 80 columns)"
+	\echo "========================================"
+	\echo ""
+
+	if ! \command -v ruff >/dev/null 2>&1; then
+		\echo "Error: ruff is not installed."
+		\echo "  macOS:  brew install ruff"
+		\echo "  Linux:  pipx install ruff  /  pip install ruff"
+		\echo "  https://docs.astral.sh/ruff/"
+		\exit 1
+	fi
+
+	\cd "$Root"
+
+	# ruff reads pyproject.toml, whose extend-exclude covers Dependency,
+	# Target, node_modules and the generated trees.
+	\ruff format . || \true
+	\ruff check --fix . || \true
+
+	\echo ""
+	\echo "Python formatting complete."
+	\echo ""
+}
+
+FormatGlob() {
+	\echo "========================================"
+	\echo "Format Files From Glob"
+	\echo "========================================"
+	\echo "Tooling: Prettier"
+	\echo "Ignore:  .prettierignore"
+	\echo "========================================"
+	\echo ""
+	\echo "Same output as 'prettier --write .', but driven by an explicit"
+	\echo "glob so it can be pointed at a subset or run from an editor"
+	\echo "task. Excludes come from .prettierignore: node_modules, the"
+	\echo "vendored forks under Dependency/*/Dependency/, Target,"
+	\echo "generated trees and the rustdoc output."
+	\echo ""
+
+	\cd "$Root"
+
+	if [ -x "$Root/node_modules/.bin/prettier" ]; then
+		"$Root/node_modules/.bin/prettier" \
+			--write \
+			"**/*.{ts,tsx,mts,cts,js,mjs,cjs,jsx,json,jsonc,md,mdx,astro,svelte,toml,yml,yaml,css,scss,html}" \
+			--ignore-path ".prettierignore" || \true
+	else
+		\echo "Prettier not found in node_modules/.bin - skipping."
+		\echo "Run: pnpm install"
+	fi
+
+	\echo ""
+	\echo "Glob formatting complete."
+	\echo ""
+}
+
 #===============================================================================
 # Main Command Router
 #===============================================================================
@@ -268,22 +332,31 @@ rust)
 markdown)
 	FormatMarkdown
 	;;
+python)
+	FormatPython
+	;;
+glob)
+	FormatGlob
+	;;
 "")
 	FormatLineEndings
 	FormatShell
 	FormatMarkdown
 	FormatPrettier
+	FormatPython
 	FormatRust
 	;;
 --help | -h)
-	\echo "Usage: $0 [dos2unix|shell|prettier|rust|markdown]"
+	\echo "Usage: $0 [dos2unix|shell|prettier|glob|python|rust|markdown]"
 	\echo ""
 	\echo "  dos2unix  Normalize line endings (CRLF -> LF) with dos2unix"
 	\echo "  shell     Format shell scripts with shfmt"
 	\echo "  prettier  Format TS/JS/JSON/MD with Prettier + TypeScript.py"
+	\echo "  glob      Format every file matching the editor glob with Prettier"
+	\echo "  python    Format Python with ruff (pyproject.toml, 80 columns)"
 	\echo "  rust      Format Rust with rustfmt (nightly) + Rust.py"
 	\echo "  markdown  Format Markdown HTML tables with Markdown.py"
-	\echo "  (no arg)  Run all five in order"
+	\echo "  (no arg)  Run all seven in order"
 	;;
 *)
 	\echo "Unknown target: $1"

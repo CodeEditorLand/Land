@@ -10,12 +10,15 @@
 # files so every formatter / sidebar / search agrees.
 # ===========================================================================
 
-# Vendored upstream code - never reformat. The few subpaths below the
-# wildcard reformat would touch are pre-listed for back-compat with the
-# existing line-by-line ignore further down.
-Dependency
-**/Dependency
-**/Dependency/**
+# Vendored upstream code - never reformat.
+#
+# Only the real forks are excluded: the trailing slash makes this a
+# directory-only pattern, so it matches each child of Dependency/*/Dependency/
+# (Editor, Gnls, MonacoEditor, ...) and skips their contents, while the files
+# that sit directly at that level - README.md, CHANGELOG.md, LICENSE,
+# CODE_OF_CONDUCT.md, .gitmodules - are still formatted.
+Dependency/*/Dependency/*/
+**/Dependency/*/Dependency/*/
 
 # Cargo build output (workspace + per-Element).
 Target

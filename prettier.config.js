@@ -69,8 +69,17 @@ export default {
 
 		"prettier-plugin-packagejson",
 
+		// package.json field ordering, alongside packagejson above.
+		"prettier-plugin-pkg",
+
 		// Shell script support
 		"prettier-plugin-sh",
+
+		// Svelte components (the override below selects the parser).
+		"prettier-plugin-svelte",
+
+		// SQL inside template literals.
+		"prettier-plugin-sql",
 
 		// TOML support
 		"prettier-plugin-toml",
