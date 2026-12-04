@@ -1,0 +1,21 @@
+{
+	"comment": "Packages the availability layer needs, pinned. 'npm-global' installs with `pnpm add -g name@version`; 'cargo' installs with `cargo install --locked name --version`. Bump a version here, never in a shell script.",
+	"packages": [
+		{
+			"name": "npm-check-updates",
+			"kind": "npm-global",
+			"version": "18",
+			"why": "proposes the newest npm release (the 'ncu' command)",
+			"probe": ["ncu", "--version"],
+			"installers": {}
+		},
+		{
+			"name": "cargo-edit",
+			"kind": "cargo",
+			"version": "0.13",
+			"why": "provides `cargo upgrade`, the availability layer for Cargo",
+			"probe": ["cargo", "upgrade", "--version"],
+			"installers": {}
+		}
+	]
+}

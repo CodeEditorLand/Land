@@ -1,0 +1,104 @@
+{
+	"$schema": "./Maintain/Update/Policy.schema.json",
+	"comment": "The single authority for every dependency update in Land. Nothing below Maintain/Update/ decides a version on its own: it reads this file and the manifests. Default mode 'defined' means the manifests win - the update pass only refreshes what they already allow.",
+	"version": 1,
+	"mode": "defined",
+	"scope": {
+		"comment": "Roots are relative to Land/. Discovery is automatic: every Cargo.toml and package.json below a root is a candidate. Dependency/ is excluded because it is the vendored fork tree, not ours to update.",
+		"roots": [".", "Element"],
+		"extra": [],
+		"exclude": [
+			"Dependency",
+			"Documentation",
+			"node_modules",
+			"Target",
+			"target",
+			"dist",
+			"build",
+			"Archive",
+			"Generated",
+			".turbo",
+			".astro",
+			".next",
+			".swc",
+			".parcel-cache",
+			".git"
+		]
+	},
+	"dangerous": {
+		"comment": "dependents=false keeps every write outside Dependency/. true lets 'latest' reach into the fork roots named in 'repos' - the vendored dependency lists Land patches - which is exactly what an upstream bump would do, and can break the patch set. Dependency/Microsoft/Dependency/Editor is deliberately not a repo root: it is not in the Cargo workspace and bumping it is not this repo's job.",
+		"dependents": false,
+		"allow": [],
+		"repos": ["Dependency/Tauri/Dependency"]
+	},
+	"cargo": {
+		"incompatible": true,
+		"ignoreRustVersion": true,
+		"expandVersions": true,
+		"pinStyle": "exact",
+		"reject": ["bincode"],
+		"allow": []
+	},
+	"npm": {
+		"depGroups": ["prod", "dev", "optional", "peer", "bundle"],
+		"concurrency": 12,
+		"target": "latest",
+		"reject": ["tailwindcss"],
+		"allow": []
+	},
+	"python": {
+		"comment": "Only ruff is pinned (requirements.txt). No lockfile exists, so python is report-only unless a manager is named here.",
+		"manager": "none",
+		"reject": [],
+		"allow": []
+	},
+	"verify": {
+		"comment": "Runs after 'latest' writes, and on demand with `Update.sh verify`. Empty disables it. --lockfile-only keeps it cheap: resolution proves the graph still solves without building it.",
+		"command": "pnpm install --lockfile-only",
+		"timeout": 900
+	},
+	"registry": {
+		"comment": "The chain: dependencies Land does not take from the public registry because it patches or vendors them. effectiveLatest is Land's decision for each, and the only version the pin pass may write. Everything outside 'chain' is public and goes to the availability layer (cargo upgrade / ncu), filtered by cargo.reject and npm.reject above.",
+		"protoOrdinate": "@codeeditorland/land",
+		"providers": ["CodeEditorLand", "tauri-apps"],
+		"chain": [
+			"tauri",
+			"tauri-build",
+			"tauri-codegen",
+			"tauri-macros",
+			"tauri-plugin",
+			"tauri-runtime",
+			"tauri-runtime-wry",
+			"tauri-utils",
+			"tauri-plugin-dialog",
+			"tauri-plugin-fs",
+			"tauri-plugin-localhost",
+			"tauri-plugin-log",
+			"wry",
+			"tao",
+			"tao-macros",
+			"muda",
+			"tray-icon"
+		],
+		"effectiveLatest": {
+			"tauri": "2.11.2",
+			"tauri-build": "2.6.2",
+			"tauri-codegen": "2.6.2",
+			"tauri-macros": "2.6.2",
+			"tauri-plugin": "2.6.2",
+			"tauri-runtime": "2.11.2",
+			"tauri-runtime-wry": "2.11.2",
+			"tauri-utils": "2.9.2",
+			"tauri-plugin-dialog": "2.7.1",
+			"tauri-plugin-fs": "2.5.1",
+			"tauri-plugin-localhost": "2.3.2",
+			"tauri-plugin-log": "2.8.0",
+			"wry": "0.55.1",
+			"tao": "0.35.3",
+			"tao-macros": "0.1.3",
+			"muda": "0.19.2",
+			"tray-icon": "0.24.1"
+		},
+		"fallback": "ncu"
+	}
+}

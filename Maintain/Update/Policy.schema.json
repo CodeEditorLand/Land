@@ -1,0 +1,117 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"title": "Land Update Policy",
+	"description": "Schema for Land/Policy.json. The update program validates the file against this before acting; an unknown key or a bad mode fails the run instead of being ignored.",
+	"type": "object",
+	"additionalProperties": false,
+	"required": ["version", "mode"],
+	"properties": {
+		"$schema": { "type": "string" },
+		"comment": { "type": "string" },
+		"version": { "const": 1 },
+		"mode": {
+			"enum": ["defined", "outdated", "latest"],
+			"description": "defined = manifests are the authority (cargo update within ranges only). outdated = first install of the committed, possibly outdated vendored tree (frozen lockfiles, no rewrite). latest = rewrite every declared version to latest, subject to Registry.effectiveLatest and dangerous.dependents."
+		},
+		"scope": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"comment": { "type": "string" },
+				"roots": {
+					"type": "array",
+					"items": { "type": "string" },
+					"minItems": 1
+				},
+				"extra": { "type": "array", "items": { "type": "string" } },
+				"exclude": { "type": "array", "items": { "type": "string" } }
+			}
+		},
+		"dangerous": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"comment": { "type": "string" },
+				"dependents": { "type": "boolean" },
+				"allow": { "type": "array", "items": { "type": "string" } },
+				"repos": {
+					"type": "array",
+					"items": { "type": "string" },
+					"description": "Fork roots, relative to Land/, that dangerous mode may enter. Default: the Tauri fork only."
+				}
+			}
+		},
+		"cargo": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"incompatible": { "type": "boolean" },
+				"ignoreRustVersion": { "type": "boolean" },
+				"expandVersions": { "type": "boolean" },
+				"pinStyle": {
+					"enum": ["exact", "caret"],
+					"description": "How a chain pin is written: =X.Y.Z or a bare X.Y.Z."
+				},
+				"reject": { "type": "array", "items": { "type": "string" } },
+				"allow": { "type": "array", "items": { "type": "string" } }
+			}
+		},
+		"npm": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"depGroups": {
+					"type": "array",
+					"items": {
+						"enum": ["prod", "dev", "optional", "peer", "bundle"]
+					}
+				},
+				"concurrency": {
+					"type": "integer",
+					"minimum": 1,
+					"maximum": 64
+				},
+				"target": {
+					"enum": ["latest", "newest", "greatest", "minor", "patch"]
+				},
+				"reject": { "type": "array", "items": { "type": "string" } },
+				"allow": { "type": "array", "items": { "type": "string" } }
+			}
+		},
+		"python": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"comment": { "type": "string" },
+				"manager": { "enum": ["none", "uv", "pip"] },
+				"reject": { "type": "array", "items": { "type": "string" } },
+				"allow": { "type": "array", "items": { "type": "string" } }
+			}
+		},
+		"verify": {
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"comment": { "type": "string" },
+				"command": { "type": "string" },
+				"timeout": { "type": "integer", "minimum": 1 }
+			}
+		},
+		"registry": {
+			"type": "object",
+			"additionalProperties": false,
+			"description": "The chain Land governs: patched/vendored dependencies and the version Land decided for each.",
+			"properties": {
+				"comment": { "type": "string" },
+				"protoOrdinate": { "type": "string" },
+				"providers": { "type": "array", "items": { "type": "string" } },
+				"chain": { "type": "array", "items": { "type": "string" } },
+				"effectiveLatest": {
+					"type": "object",
+					"additionalProperties": { "type": "string" }
+				},
+				"fallback": { "type": "string" }
+			}
+		}
+	}
+}

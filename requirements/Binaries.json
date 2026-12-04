@@ -1,0 +1,45 @@
+{
+	"comment": "Binaries the update pass cannot work without. A cloner runs `sh Maintain/Update.sh tools --install` (or requirements/Install.sh) and gets exactly these. 'probe' is both the presence check and the version report; 'installers' holds the per-platform command, and an empty string means 'install it by hand, here is the URL'.",
+	"binaries": [
+		{
+			"name": "node",
+			"why": "runs Maintain/Update/Program/*.ts",
+			"probe": ["node", "--version"],
+			"installers": {
+				"macos": "brew install node",
+				"linux": "sudo apt install -y nodejs",
+				"windows": "winget install OpenJS.NodeJS"
+			}
+		},
+		{
+			"name": "pnpm",
+			"why": "installs the npm workspace and global tooling",
+			"probe": ["pnpm", "--version"],
+			"installers": {
+				"macos": "brew install pnpm",
+				"linux": "npm install -g pnpm",
+				"windows": "npm install -g pnpm"
+			}
+		},
+		{
+			"name": "cargo",
+			"why": "resolves and installs the Rust graph",
+			"probe": ["cargo", "--version"],
+			"installers": {
+				"macos": "brew install rustup && rustup-init -y",
+				"linux": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y",
+				"windows": "winget install Rustlang.Rustup"
+			}
+		},
+		{
+			"name": "git",
+			"why": "submodule state is part of what an update leaves behind",
+			"probe": ["git", "--version"],
+			"installers": {
+				"macos": "brew install git",
+				"linux": "sudo apt install -y git",
+				"windows": "winget install Git.Git"
+			}
+		}
+	]
+}
