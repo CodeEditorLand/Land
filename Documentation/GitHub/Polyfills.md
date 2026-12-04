@@ -1,6 +1,10 @@
 # Polyfills and Compatibility Shims
 
-This document catalogues every polyfill, shim, and compatibility layer that enables the `VS Code` workbench and extension host to function inside `Land`'s `Tauri` WebView and `Node.js` sidecar architecture. These layers translate `Electron` and `Node.js` APIs into their `Tauri` and `Rust` equivalents without modifying upstream `VS Code` source code.
+This document catalogues every polyfill, shim, and compatibility layer that
+enables the `VS Code` workbench and extension host to function inside `Land`'s
+`Tauri` WebView and `Node.js` sidecar architecture. These layers translate
+`Electron` and `Node.js` APIs into their `Tauri` and `Rust` equivalents without
+modifying upstream `VS Code` source code.
 
 ---
 
@@ -21,7 +25,10 @@ This document catalogues every polyfill, shim, and compatibility layer that enab
 
 ## Wind Preload Shim 🛡️
 
-The Preload shim (`Wind/Source/Preload.ts`) establishes the `VS Code` workbench execution environment inside the `Tauri` WebView. It runs as the first script loaded by `index.html` and patches the global scope with `Electron`/`Node.js` APIs before the workbench bundle loads.
+The Preload shim (`Wind/Source/Preload.ts`) establishes the `VS Code` workbench
+execution environment inside the `Tauri` WebView. It runs as the first script
+loaded by `index.html` and patches the global scope with `Electron`/`Node.js`
+APIs before the workbench bundle loads.
 
 ### Execution Order 🚀
 
@@ -44,17 +51,17 @@ sequenceDiagram
 
 The `Preload` shim defines the following global replacements:
 
-| VS Code Expectation | Land Implementation | Mechanism |
+| VS Code Expectation         | Land Implementation                     | Mechanism                                                                      |
 | --------------------------- | --------------------------------------- | ------------------------------------------------------------------------------ |
-| `window.vscode.ipcRenderer` | `Tauri` `invoke()` wrapper | Custom `IPCRenderer` interface in `Wind/Source/Types/Interface/IPCRenderer.ts` |
-| `process.env` | Object with tier-gated env vars | Populated from `__LandTiers` at preload time |
-| `process.platform` | `darwin` / `linux` / `win32` | Derived from `navigator.userAgent` at preload time |
-| `process.versions` | Object with `node`, `http_parser`, `v8` | Populated from `navigator.userAgent` |
-| `process.argv` | Array of launch arguments | Received from `Tauri` `IPC` |
-| `process.cwd()` | Resolved workspace root | Set during init from `Mountain` |
-| `process.nextTick()` | Custom microtask queue | Standard `queueMicrotask` + polyfill |
-| `globalThis.__filename` | Environment path `appRoot` | Path to workbench bundle root |
-| `webFrame` (`Electron`) | No-op stub | Methods return `undefined` |
+| `window.vscode.ipcRenderer` | `Tauri` `invoke()` wrapper              | Custom `IPCRenderer` interface in `Wind/Source/Types/Interface/IPCRenderer.ts` |
+| `process.env`               | Object with tier-gated env vars         | Populated from `__LandTiers` at preload time                                   |
+| `process.platform`          | `darwin` / `linux` / `win32`            | Derived from `navigator.userAgent` at preload time                             |
+| `process.versions`          | Object with `node`, `http_parser`, `v8` | Populated from `navigator.userAgent`                                           |
+| `process.argv`              | Array of launch arguments               | Received from `Tauri` `IPC`                                                    |
+| `process.cwd()`             | Resolved workspace root                 | Set during init from `Mountain`                                                |
+| `process.nextTick()`        | Custom microtask queue                  | Standard `queueMicrotask` + polyfill                                           |
+| `globalThis.__filename`     | Environment path `appRoot`              | Path to workbench bundle root                                                  |
+| `webFrame` (`Electron`)     | No-op stub                              | Methods return `undefined`                                                     |
 
 ### Diagnostic Tag 🔬
 
@@ -66,43 +73,59 @@ The `Preload` shim defines the following global replacements:
 [preload-shim] land-preload-ready dispatched
 ```
 
-This diagnostic is visible in `Mountain`'s `dev-log` when `Trace=preload-shim` is set. It confirms the shim is active in the real `WebView` (not an `Astro` `SSR` pass where `window` is a `Node.js` polyfill).
+This diagnostic is visible in `Mountain`'s `dev-log` when `Trace=preload-shim`
+is set. It confirms the shim is active in the real `WebView` (not an `Astro`
+`SSR` pass where `window` is a `Node.js` polyfill).
 
 ---
 
 ## SkyBridge 🌐
 
-`SkyBridge` (`Sky/Source/Function/Sky/Bridge.ts`) is the runtime event routing bridge between `Tauri`'s `IPC` system and the `VS Code` workbench's internal message channel system. It is composed of focused sub-modules in the `Bridge/` directory:
+`SkyBridge` (`Sky/Source/Function/Sky/Bridge.ts`) is the runtime event routing
+bridge between `Tauri`'s `IPC` system and the `VS Code` workbench's internal
+message channel system. It is composed of focused sub-modules in the `Bridge/`
+directory:
 
-- `InstallCommands.ts` - `sky://command/*` handlers (execute, register, unregister)
-- `InstallDebug.ts` - debug breakpoint gutter sync (`sky://debug/addBreakpoints`)
+- `InstallCommands.ts` - `sky://command/*` handlers (execute, register,
+  unregister)
+- `InstallDebug.ts` - debug breakpoint gutter sync
+  (`sky://debug/addBreakpoints`)
 - `InstallDeadChannelListeners.ts` - no-op stubs for deprecated channels
 - `InstallDiagnostics.ts` - language diagnostics relay to `Monaco`
-- `InstallEditorAndOutput.ts` - `sky://workspace/applyEdit`, `save`, `saveAll`, `saveAs`
-- `InstallEditorOperations.ts` - `Monaco` content debounce (300 ms) -> `sky:model:contentChanged` -> `$acceptModelChanged` -> `Cocoon` `onDidChangeTextDocument`
+- `InstallEditorAndOutput.ts` - `sky://workspace/applyEdit`, `save`, `saveAll`,
+  `saveAs`
+- `InstallEditorOperations.ts` - `Monaco` content debounce (300 ms) ->
+  `sky:model:contentChanged` -> `$acceptModelChanged` -> `Cocoon`
+  `onDidChangeTextDocument`
 - `InstallFanOut.ts` - fan-out dispatcher for multi-subscriber channels
-- `InstallInlineCompletions.ts` - `ILanguageFeaturesService.inlineCompletionsProvider.register()` relay
-- `InstallProgressTerminalWorkspace.ts` - progress notifications and terminal events
-- `InstallScm.ts` - `SCM` provider registration with 10 x 200 ms retry for `__CEL_SERVICES__.SCM` population race
+- `InstallInlineCompletions.ts` -
+  `ILanguageFeaturesService.inlineCompletionsProvider.register()` relay
+- `InstallProgressTerminalWorkspace.ts` - progress notifications and terminal
+  events
+- `InstallScm.ts` - `SCM` provider registration with 10 x 200 ms retry for
+  `__CEL_SERVICES__.SCM` population race
 - `InstallSearch.ts` - workspace search result forwarding
-- `InstallSimpleRelays.ts` - single-line `DOM` `CustomEvent` relays (language config, theme, etc.)
+- `InstallSimpleRelays.ts` - single-line `DOM` `CustomEvent` relays (language
+  config, theme, etc.)
 - `InstallStatusbar.ts` - `sky://statusbar/*` status-bar entry lifecycle
 - `InstallTasksAndDecorations.ts` - task and file-decoration event relay
-- `InstallTreeView.ts` - tree-view selection, expand/collapse, reveal (`sky://tree-view/*`)
-- `InstallUiRequests.ts` - `sky://ui/show-message-request`, quick-pick, input-box
+- `InstallTreeView.ts` - tree-view selection, expand/collapse, reveal
+  (`sky://tree-view/*`)
+- `InstallUiRequests.ts` - `sky://ui/show-message-request`, quick-pick,
+  input-box
 - `InstallWebview.ts` - webview message forwarding and disposal
 
 It translates events between two systems:
 
 ### Event Translation 📊
 
-| Tauri Event | VS Code Workbench Channel | Direction |
-| ------------------------------- | -------------------------- | ----------------------- |
-| `mountain:configurationChanged` | `onDidChangeConfiguration` | `Mountain` -> `Workbench` |
-| `mountain:extensionsChanged`    | `onDidChangeExtensions`    | `Mountain` -> `Workbench` |
-| `mountain:themeChanged`         | `onDidChangeColorTheme`    | `Mountain` -> `Workbench` |
+| Tauri Event                     | VS Code Workbench Channel   | Direction                 |
+| ------------------------------- | --------------------------- | ------------------------- |
+| `mountain:configurationChanged` | `onDidChangeConfiguration`  | `Mountain` -> `Workbench` |
+| `mountain:extensionsChanged`    | `onDidChangeExtensions`     | `Mountain` -> `Workbench` |
+| `mountain:themeChanged`         | `onDidChangeColorTheme`     | `Mountain` -> `Workbench` |
 | `mountain:fileChanged`          | `FileSystem` watcher events | `Mountain` -> `Workbench` |
-| `cocoon:commandExecuted`        | Extension command result   | `Cocoon` -> `Workbench`   |
+| `cocoon:commandExecuted`        | Extension command result    | `Cocoon` -> `Workbench`   |
 
 ### Bridge Architecture 🏗️
 
@@ -123,7 +146,9 @@ graph LR
 
 ### HTML Injection and Webview Input 🔌
 
-`SkyBridge` manages the lifecycle of webview content injection through `first-set-html` logging. When an extension creates a webview panel, the flow is:
+`SkyBridge` manages the lifecycle of webview content injection through
+`first-set-html` logging. When an extension creates a webview panel, the flow
+is:
 
 ```mermaid
 flowchart TD
@@ -142,7 +167,9 @@ flowchart TD
 
 ## Cocoon Initialization Prelude 🚀
 
-The `Cocoon` initialization prelude (`Cocoon/Source/Effect/Bootstrap.ts`) runs before any extension code executes. It establishes the execution environment for the `VS Code` `Extension Host` within `Node.js`.
+The `Cocoon` initialization prelude (`Cocoon/Source/Effect/Bootstrap.ts`) runs
+before any extension code executes. It establishes the execution environment for
+the `VS Code` `Extension Host` within `Node.js`.
 
 ### Prelude Sequence 🚀
 
@@ -192,38 +219,46 @@ Stage 7: HealthCheck (skippable via skipHealthCheck option)
 Extension host ready for use
 ```
 
-Note: `MOUNTAIN_GRPC_PORT` and `COCOON_GRPC_PORT` are read in `Element/Cocoon/Source/Service/Effect/Bootstrap.ts` and are documented in [EnvironmentVariables](EnvironmentVariables.md).
+Note: `MOUNTAIN_GRPC_PORT` and `COCOON_GRPC_PORT` are read in
+`Element/Cocoon/Source/Service/Effect/Bootstrap.ts` and are documented in
+[EnvironmentVariables](EnvironmentVariables.md).
 
 ### RequireInterceptor 🧩
 
 The `RequireInterceptor` patches `Node.js`'s `require()` to:
 
-1. Remap `electron` module references to local shims (empty objects with expected method shapes)
+1. Remap `electron` module references to local shims (empty objects with
+   expected method shapes)
 2. Remap `original-fs` to `fs` (`Node.js` standard library)
 3. Intercept `VS Code` module loading to inject `Land`-specific patches
-4. Provide shims for native modules (`keytar`, `spdlog`, `vscode-windows-registry`)
+4. Provide shims for native modules (`keytar`, `spdlog`,
+   `vscode-windows-registry`)
 
-The interceptor is installed before any `VS Code` source code is loaded, ensuring module resolution works correctly for the unmodified `extHost*.ts` sources.
+The interceptor is installed before any `VS Code` source code is loaded,
+ensuring module resolution works correctly for the unmodified `extHost*.ts`
+sources.
 
 ---
 
 ## Output Transform Pipeline 🔧
 
-The `Output` element applies polyfills during the compilation of `VS Code` platform code:
+The `Output` element applies polyfills during the compilation of `VS Code`
+platform code:
 
 ### Transform Categories 📊
 
-| Transform | Purpose | Applied By |
-| ----------------------- | ------------------------------------------------------------------- | ---------------------------- |
-| Module resolution remap | Replace `electron` imports with `Tauri` stubs | `ESBuild` `alias` config |
-| `define` substitution   | Replace `process.platform` checks with compile-time constants       | `ESBuild` `define` config    |
-| CSS import interception | Wrap CSS imports for runtime `<link>` injection                     | `ESBuild` plugin             |
-| Source map chaining     | Preserve original `VS Code` source maps through transforms          | `ESBuild` `sourcemap` config |
+| Transform               | Purpose                                                               | Applied By                   |
+| ----------------------- | --------------------------------------------------------------------- | ---------------------------- |
+| Module resolution remap | Replace `electron` imports with `Tauri` stubs                         | `ESBuild` `alias` config     |
+| `define` substitution   | Replace `process.platform` checks with compile-time constants         | `ESBuild` `define` config    |
+| CSS import interception | Wrap CSS imports for runtime `<link>` injection                       | `ESBuild` plugin             |
+| Source map chaining     | Preserve original `VS Code` source maps through transforms            | `ESBuild` `sourcemap` config |
 | Dead code elimination   | Remove `Electron`-specific code paths (window management, tray, etc.) | `ESBuild` tree shaking       |
 
 ### Platform Code Markers ⚙️
 
-The `Output` element identifies platform-specific code sections through marker comments:
+The `Output` element identifies platform-specific code sections through marker
+comments:
 
 ```typescript
 // @CEL:platform:electron-start
@@ -235,30 +270,40 @@ The `Output` element identifies platform-specific code sections through marker c
 // @CEL:platform:mountain-end
 ```
 
-These markers are respected by the `VS Code` platform code and used by the `Workbench` variant selection system.
+These markers are respected by the `VS Code` platform code and used by the
+`Workbench` variant selection system.
 
 ### Cocoon `console.*` Replacement 🧩
 
-In production `Cocoon` source, all `console.log`, `console.warn`, and `console.error` calls are replaced with `CocoonDevLog` (routes through `Mountain`'s `dev-log` sink) or `process.stdout.write` / `process.stderr.write` directly. This ensures diagnostic output survives `esbuild`'s `drop: ["console"]` pass, which strips bare `console.*` calls from production bundles.
+In production `Cocoon` source, all `console.log`, `console.warn`, and
+`console.error` calls are replaced with `CocoonDevLog` (routes through
+`Mountain`'s `dev-log` sink) or `process.stdout.write` / `process.stderr.write`
+directly. This ensures diagnostic output survives `esbuild`'s
+`drop: ["console"]` pass, which strips bare `console.*` calls from production
+bundles.
 
 ### Sky Sourcemap Strategy 📦
 
-`Sky` dev builds use `sourcemap: "inline"` so the browser profiler and `DevTools` can resolve minified symbols back to original `TypeScript` source without a separate `.map` file download. Production builds use the standard external sourcemap (a `.js.map` file alongside the bundle).
+`Sky` dev builds use `sourcemap: "inline"` so the browser profiler and
+`DevTools` can resolve minified symbols back to original `TypeScript` source
+without a separate `.map` file download. Production builds use the standard
+external sourcemap (a `.js.map` file alongside the bundle).
 
 ---
 
 ## Worker Service Worker 🗂️
 
-The `Worker` element provides a `service worker` that enables offline support and optimizes asset loading:
+The `Worker` element provides a `service worker` that enables offline support
+and optimizes asset loading:
 
 ### Caching Strategy ⚙️
 
-| Request Type | Strategy | Cache Name | Duration |
-| ------------------------------ | ------------- | -------------------- | -------- |
-| Navigation (`HTML`) | `Network-first` | `land-pages-v1` | Session |
-| Static assets (`JS`, `CSS`, fonts) | `Cache-first` | `land-static-v1` | 7 days |
-| Extension assets | `Cache-first` | `land-extensions-v1` | 24 hours |
-| External resources | `Network-only` | None | N/A |
+| Request Type                       | Strategy        | Cache Name           | Duration |
+| ---------------------------------- | --------------- | -------------------- | -------- |
+| Navigation (`HTML`)                | `Network-first` | `land-pages-v1`      | Session  |
+| Static assets (`JS`, `CSS`, fonts) | `Cache-first`   | `land-static-v1`     | 7 days   |
+| Extension assets                   | `Cache-first`   | `land-extensions-v1` | 24 hours |
+| External resources                 | `Network-only`  | None                 | N/A      |
 
 ### Dynamic CSS Interception 🔌
 
@@ -277,7 +322,9 @@ flowchart TD
     D --> E
 ```
 
-This enables the `VS Code` `Workbench` and extensions to `import 'styles.css'` in `JavaScript` modules while leveraging the browser's native `CSS` loading for proper cascade ordering.
+This enables the `VS Code` `Workbench` and extensions to `import 'styles.css'`
+in `JavaScript` modules while leveraging the browser's native `CSS` loading for
+proper cascade ordering.
 
 ### Service Worker Lifecycle 🚀
 
@@ -298,18 +345,19 @@ sequenceDiagram
 
 ## LandFix Diagnostics 🔬
 
-The `@landfix` system provides structured diagnostic logging across all processes:
+The `@landfix` system provides structured diagnostic logging across all
+processes:
 
 ### Diagnostic Tag System 🏷️
 
-| Tag | Source | Purpose |
+| Tag                | Source              | Purpose                               |
 | ------------------ | ------------------- | ------------------------------------- |
 | `preload-shim`     | `Wind` `Preload.ts` | Confirms shim installation success    |
 | `landfix:layer`    | `Wind` `Layer`      | Service layer composition diagnostics |
 | `landfix:tier`     | All processes       | Runtime tier banner                   |
 | `landfix:bridge`   | `SkyBridge`         | Event bridge state changes            |
 | `landfix:cocoon`   | `Cocoon`            | Extension host lifecycle              |
-| `landfix:mountain` | `Mountain`          | Backend service initialization         |
+| `landfix:mountain` | `Mountain`          | Backend service initialization        |
 
 ### Runtime Tier Banner 📈
 
@@ -321,11 +369,13 @@ Every process emits a tier banner at startup showing the resolved tier values:
 [LandFix:Tier] TierExtensionActivation=Layer3 TierExtensionScan=Layer3 TierModuleCache=Layer2
 ```
 
-The three banners (`Mountain`, `Cocoon`, `Wind`) must agree. A mismatch indicates env propagation drift.
+The three banners (`Mountain`, `Cocoon`, `Wind`) must agree. A mismatch
+indicates env propagation drift.
 
 ### Dev-Log File Sink 🗃️
 
-`Mountain` writes diagnostic output to a structured `dev-log` file when `Trace=all` and `Record=1` are set:
+`Mountain` writes diagnostic output to a structured `dev-log` file when
+`Trace=all` and `Record=1` are set:
 
 ```text
 <app_data_dir>/<bundle>/logs/<timestamp>/Mountain.dev.log
@@ -343,11 +393,13 @@ The `dev-log` captures:
 
 ## Telemetry Bridge 📊
 
-`Land` implements a dual-pipe telemetry system through the `PostHog`+`OTEL` bridge:
+`Land` implements a dual-pipe telemetry system through the `PostHog`+`OTEL`
+bridge:
 
 ### Wind PostHog Bridge 📈
 
-The `Wind` `PostHog` bridge (`Wind/Source/Telemetry/PostHogBridge.ts`) reuses an in-webview `window.posthog` client:
+The `Wind` `PostHog` bridge (`Wind/Source/Telemetry/PostHogBridge.ts`) reuses an
+in-webview `window.posthog` client:
 
 ```mermaid
 flowchart TD
@@ -359,11 +411,14 @@ flowchart TD
 
 ### Mountain Telemetry 📈
 
-`Mountain`'s telemetry layer sends events from `Rust` directly to both `PostHog` (via `posthog-rs` crate) and `OTLP` (via `opentelemetry` crate).
+`Mountain`'s telemetry layer sends events from `Rust` directly to both `PostHog`
+(via `posthog-rs` crate) and `OTLP` (via `opentelemetry` crate).
 
 ### Telemetry Kill Switch ⚙️
 
-Setting `Disable=true` in any `.env.Land*` file disables all telemetry and polyfill injection globally. This is read at build time and burned into the binary, with no runtime toggle.
+Setting `Disable=true` in any `.env.Land*` file disables all telemetry and
+polyfill injection globally. This is read at build time and burned into the
+binary, with no runtime toggle.
 
 ---
 
@@ -404,18 +459,21 @@ sequenceDiagram
 
 ### Polyfill Disable Flag ⚙️
 
-The `Disable` environment variable is the verified master kill switch. Only two values are recognized:
+The `Disable` environment variable is the verified master kill switch. Only two
+values are recognized:
 
 - `Disable=true` - All polyfills and telemetry injection skipped
 - `Disable=false` (default) - Normal polyfill installation
 
-`Disable=true` is the value used in `.env.Land.Sample` and `.env.Land.Diagnostics.Sample`. Selective per-layer bypass is not implemented.
+`Disable=true` is the value used in `.env.Land.Sample` and
+`.env.Land.Diagnostics.Sample`. Selective per-layer bypass is not implemented.
 
 ---
 
 ## Global Namespace Cleanup 🧹
 
-After all shims are installed and the `Workbench` is loaded, the `Preload` shim removes temporary globals to avoid polluting the `Workbench` global namespace:
+After all shims are installed and the `Workbench` is loaded, the `Preload` shim
+removes temporary globals to avoid polluting the `Workbench` global namespace:
 
 ```typescript
 // After shim installation
@@ -434,8 +492,10 @@ Only essential globals remain on `window.vscode` and `globalThis.__LandTiers`.
 - [BuildPipeline](BuildPipeline.md) - Build pipeline
 - [RustInfrastructure](RustInfrastructure.md) - `Rust` backend components
 - [InterComponentProtocol](InterComponentProtocol.md) - `gRPC` protocol
-- [EnvironmentVariables](EnvironmentVariables.md) - Environment variable definitions
-- [VSCode-API-Coverage-Matrix](VSCode-API-Coverage-Matrix.md) - API support status
+- [EnvironmentVariables](EnvironmentVariables.md) - Environment variable
+  definitions
+- [VSCode-API-Coverage-Matrix](VSCode-API-Coverage-Matrix.md) - API support
+  status
 - [Workflow/CreatingAndInteractingWithAWebviewPanel](Workflow/CreatingAndInteractingWithAWebviewPanel.md)
 
 ---

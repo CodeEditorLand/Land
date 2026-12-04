@@ -34,7 +34,8 @@ Rules (state-machine, line-by-line):
   - Strings ("..."), char literals ('.'), raw strings (r#"..."#), and
     block comments (/* ... */) are scanned so delimiters inside them never
     corrupt depth tracking or trigger insertion.
-  - Never insert a second consecutive blank line (next line already blank -> skip).
+  - Never insert a second consecutive blank line (skip when the next
+    line is already blank).
 
 Usage:
     # Dry-run on target file:
@@ -52,6 +53,8 @@ Usage:
     # Allow blank after { up to brace depth 2 (fn bodies too):
     python Maintain/Format/Rust.py --OpenBraceDepth 2 --All
 """
+
+from __future__ import annotations
 
 import re
 import sys
@@ -403,7 +406,8 @@ def Main() -> None:
 		default=1,
 		metavar="N|All",
 		help=(
-			"Insert blank after { only when brace depth after the line is <= N. "
+			"Insert blank after { only when brace depth after the line is "
+			"<= N. "
 			"Default 1 (impl/enum/struct/mod). Use 2 to also cover fn bodies. "
 			"Pass All (or Inf) to apply at every nesting depth."
 		),

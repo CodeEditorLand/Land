@@ -1,10 +1,7 @@
-array_width = 80
-attr_fn_like_width = 80
 binop_separator = "Front"
 blank_lines_lower_bound = 0
 blank_lines_upper_bound = 1
 brace_style = "PreferSameLine"
-chain_width = 80
 color = "Always"
 combine_control_expr = true
 comment_width = 80
@@ -13,7 +10,6 @@ control_brace_style = "AlwaysSameLine"
 edition = "2024"
 empty_item_single_line = true
 enum_discrim_align_threshold = 0
-fn_call_width = 80
 fn_params_layout = "Tall"
 fn_single_line = true
 force_explicit_abi = false
@@ -44,14 +40,11 @@ remove_nested_parens = false
 reorder_impl_items = false
 reorder_imports = false
 reorder_modules = false
-single_line_if_else_max_width = 80
 skip_children = false
 space_after_colon = false
 spaces_around_ranges = false
 struct_field_align_threshold = 0
 struct_lit_single_line = true
-struct_lit_width = 80
-struct_variant_width = 80
 tab_spaces = 4
 trailing_comma = "Vertical"
 trailing_semicolon = true
@@ -94,8 +87,9 @@ ignore = [
 	"**/deps/",
 	"**/tauri-codegen-assets/",
 
-	# Rustdoc + cargo-doc trees (per-Element variants too)
-	"Documentation/",
+	# Rustdoc + cargo-doc output (per-Element variants too). Only these
+	# subdirectories: Documentation/Rust/README.md and the hand-written prose
+	# beside them are formatted like any other source file.
 	"**/Documentation/Rust/doc/",
 	"**/Documentation/Rust/debug/",
 	"**/Documentation/Rust/release/",
@@ -116,3 +110,12 @@ ignore = [
 	# SideCar's vendored Node distribution per platform/version.
 	"**/SideCar/*/NODE/",
 ]
+
+# Small-heuristic overrides: every construct may use the full width.
+array_width = 80
+attr_fn_like_width = 80
+chain_width = 80
+fn_call_width = 80
+struct_lit_width = 80
+struct_variant_width = 80
+single_line_if_else_max_width = 80

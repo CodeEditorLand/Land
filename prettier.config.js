@@ -1,6 +1,5 @@
 /** @type {import('prettier').Config} */
 export default {
-
 	// =========================================================================
 	// Core Formatting Options
 	// =========================================================================
@@ -154,7 +153,11 @@ export default {
 			files: "*.{ts,mts,cts,tsx}",
 
 			options: {
-				parser: "babel-ts",
+				// `typescript`, not `babel-ts`: Babel's TS parser rejects valid
+				// TypeScript (it fails on Handler.ts:1929), while Prettier's
+				// own TypeScript parser accepts the tree and is the default
+				// for .ts anyway.
+				parser: "typescript",
 			},
 		},
 

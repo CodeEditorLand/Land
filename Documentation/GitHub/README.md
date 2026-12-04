@@ -169,8 +169,8 @@ Some Elements contain additional documentation beyond `DeepDive.md` and
 
 ## Related Documentation 📖
 
-- [`Documentation/Module/Telemetry/`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/Module/Telemetry/) - Telemetry system
-  docs (Effect-OTel, Sidecars, Tree-Shaking)
+- [`Documentation/Module/Telemetry/`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/Module/Telemetry/) -
+  Telemetry system docs (Effect-OTel, Sidecars, Tree-Shaking)
 - `CHANGELOG.md` - Project changelog
 - `CONTRIBUTING.md` - Contribution guidelines
 - [`Building.md`](Building.md) - Build instructions and prerequisites
@@ -207,7 +207,7 @@ Some Elements contain additional documentation beyond `DeepDive.md` and
 | Covers 100% of Emitter events                                  | Covers 15 of 22 domains (growing)                  |
 | 6 hook layers (ErrorHandler→Timing)                            | 3 intercept strategies (IPC/DI/Audit)              |
 | <2% prod overhead (sampled)                                    | <1% overhead (passthrough)                         |
-| `Land/.../Shim/Intercept/*.ts`                                   | `Land/.../Wind/Source/Shim/*.ts`                     |
+| `Land/.../Shim/Intercept/*.ts`                                 | `Land/.../Wind/Source/Shim/*.ts`                   |
 | [Docs: Low-Level Shim](https://editor.land/doc/low-level-shim) | [Docs: Coverage](https://editor.land/doc/coverage) |
 
 > ⚠️ **EXPERIMENTAL** - Gated behind `TierShim` env var (default: `None`). See

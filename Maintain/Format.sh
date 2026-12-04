@@ -165,11 +165,17 @@ FormatPrettier() {
 	# Pass 2: Prettier - formats TS/JS/JSX/TSX/JSON/MD/CSS and everything
 	# else covered by prettier.config.js. || \true prevents file-level errors
 	# (e.g. plugin issues) from aborting the pipeline.
+	# The .bin shim is a symlink whose target is not always executable, so it
+	# is tried first and the real entry point is used when the shim is dead.
+	# Without the fallback the whole TS/JS/JSON/MD pass silently skips.
 	if [ -x "$Root/node_modules/.bin/prettier" ]; then
 		"$Root/node_modules/.bin/prettier" --write . \
-			--ignore-path ".prettierignore" || \true
+			--ignore-path ".prettierignore" || true
+	elif [ -f "$Root/node_modules/prettier/bin/prettier.cjs" ]; then
+		node "$Root/node_modules/prettier/bin/prettier.cjs" --write . \
+			--ignore-path ".prettierignore" || true
 	else
-		\echo "Prettier not found in node_modules/.bin - skipping."
+		\echo "Prettier not found in node_modules - skipping."
 		\echo "Run: pnpm install"
 	fi
 
@@ -219,7 +225,15 @@ FormatRust() {
 	#
 	# A failure here must not abort the script: pass 3 still has to run for
 	# orphan files, and Rust.py has already rewritten the tree by this point.
-	\cargo +nightly fmt || \echo "Warning: cargo +nightly fmt failed - continuing to the orphan pass."
+	#
+	# rustfmt clamps an explicit width key to max_width and says so once per
+	# crate, even when the key already equals it. The widths in rustfmt.toml
+	# are at the ceiling by design, so that notice is noise: capture stderr,
+	# drop only that phrase, and still surface any other failure verbatim.
+	RustLog="${TMPDIR:-/tmp}/land-rustfmt.log"
+	\cargo +nightly fmt 2> "$RustLog" ||
+		\echo "Warning: cargo +nightly fmt failed - continuing to the orphan pass."
+	\grep -v 'cannot have a value that exceeds' "$RustLog" >&2 || :
 
 	# Pass 3: direct rustfmt - catches any .rs files that are NOT part of
 	# any crate's module graph (orphan files, planned modules not yet wired
@@ -246,7 +260,7 @@ FormatRust() {
 		-not -path "*/gen/*" \
 		-not -path "*/SideCar/*/NODE/*" |
 		\xargs -I {} \sh -c \
-			'\rustup run nightly rustfmt --config-path rustfmt.toml "$1" 2>/dev/null || \true' \
+			'rustup run nightly rustfmt --config-path rustfmt.toml "$1" 2>/dev/null || true' \
 			-- {}
 
 	\echo ""
@@ -282,8 +296,8 @@ FormatPython() {
 
 	# ruff reads pyproject.toml, whose extend-exclude covers Dependency,
 	# Target, node_modules and the generated trees.
-	"$Ruff" format . || 	rue
-	"$Ruff" check --fix . || 	rue
+	"$Ruff" format . || true
+	"$Ruff" check --fix . || true
 
 	\echo ""
 	\echo "Python formatting complete."
@@ -307,13 +321,20 @@ FormatGlob() {
 
 	\cd "$Root"
 
+	# Same shim-then-entry-point fallback as FormatPrettier: the .bin symlink's
+	# target is not always executable, and a dead shim would skip the pass.
 	if [ -x "$Root/node_modules/.bin/prettier" ]; then
 		"$Root/node_modules/.bin/prettier" \
 			--write \
 			"**/*.{ts,tsx,mts,cts,js,mjs,cjs,jsx,json,jsonc,md,mdx,astro,svelte,toml,yml,yaml,css,scss,html}" \
-			--ignore-path ".prettierignore" || \true
+			--ignore-path ".prettierignore" || true
+	elif [ -f "$Root/node_modules/prettier/bin/prettier.cjs" ]; then
+		node "$Root/node_modules/prettier/bin/prettier.cjs" \
+			--write \
+			"**/*.{ts,tsx,mts,cts,js,mjs,cjs,jsx,json,jsonc,md,mdx,astro,svelte,toml,yml,yaml,css,scss,html}" \
+			--ignore-path ".prettierignore" || true
 	else
-		\echo "Prettier not found in node_modules/.bin - skipping."
+		\echo "Prettier not found in node_modules - skipping."
 		\echo "Run: pnpm install"
 	fi
 

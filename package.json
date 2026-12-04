@@ -1,23 +1,24 @@
 {
 	"name": "@codeeditorland/land",
 	"version": "0.0.1",
-	"private": false,
+	"type": "module",
 	"description": "Land 🏞️",
-	"homepage": "https://GitHub.Com/CodeEditorLand/Land?tab=readme-ov-file",
-	"bugs": {
-		"url": "https://GitHub.Com/CodeEditorLand/Land/issues"
-	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/CodeEditorLand/Land.git"
 	},
-	"license": "SEE LICENSE IN LICENSE",
+	"homepage": "https://GitHub.Com/CodeEditorLand/Land?tab=readme-ov-file",
+	"bugs": {
+		"url": "https://GitHub.Com/CodeEditorLand/Land/issues"
+	},
 	"author": {
 		"name": "Source 🖋️ Open 👐🏻",
 		"email": "Source/Open@Editor.Land",
 		"url": "https://Editor.Land"
 	},
-	"type": "module",
+	"license": "SEE LICENSE IN LICENSE",
+	"private": false,
+	"packageManager": "pnpm@11.18.0",
 	"scripts": {
 		"Format": "bash Maintain/Format.sh",
 		"Run": "turbo run Run --framework-inference=false",
@@ -58,7 +59,6 @@
 		"turbo": "2.11.13",
 		"typescript": "7.0.2"
 	},
-	"packageManager": "pnpm@11.18.0",
 	"publishConfig": {
 		"access": "public",
 		"provenance": true

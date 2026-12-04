@@ -1,6 +1,7 @@
 # Changelog
 
-[README.md](README.md) - [Documentation/GitHub/README.md](Documentation/GitHub/README.md)
+[README.md](README.md) -
+[Documentation/GitHub/README.md](Documentation/GitHub/README.md)
 
 All notable changes to `Land` (Monorepo) are documented here in our voice:
 
@@ -13,8 +14,8 @@ Format adapted from [Keep a Changelog](https://keepachangelog.com/).
 ## How to read this changelog 📖
 
 `Land` is our top-level monorepo. Under
-[`Element/`](https://github.com/CodeEditorLand/Land/tree/Current/Element) we keep
-every component we ship as a git submodule:
+[`Element/`](https://github.com/CodeEditorLand/Land/tree/Current/Element) we
+keep every component we ship as a git submodule:
 
 - `Mountain`
 - `Cocoon`
@@ -33,8 +34,8 @@ every component we ship as a git submodule:
 - `SideCar`
 
 [`Dependency/`](https://github.com/CodeEditorLand/Land/tree/Current/Dependency)
-holds our vendored `Tauri` ecosystem fork plus the `VS Code` source we lift from.
-Each `Element` keeps its own `CHANGELOG`; this file weaves them together.
+holds our vendored `Tauri` ecosystem fork plus the `VS Code` source we lift
+from. Each `Element` keeps its own `CHANGELOG`; this file weaves them together.
 
 Releases are listed newest first. Each entry is headed by:
 
@@ -43,18 +44,18 @@ Releases are listed newest first. Each entry is headed by:
 
 Scanning the h2 level alone tells you the arc of the project.
 
-| Release | Theme |
-| ------- | ----- |
-| v2.2 | Bundled-Electron Profile: Correctness Pass |
-| v2.1 | Workbench Lift, Search End-to-End, SCM/Debug/Custom-Editor |
-| v2.0 | Editor Launch |
-| v1.3 | Dependency Maintenance |
-| v1.2 | Full-Stack Integration |
-| v1.1 | Architecture Buildout |
-| v1.0 | Integration Phase |
-| v0.2 | Architecture Solidification |
-| v0.1 | Rapid Development |
-| v0.0 | Project Inception |
+| Release | Theme                                                      |
+| ------- | ---------------------------------------------------------- |
+| v2.2    | Bundled-Electron Profile: Correctness Pass                 |
+| v2.1    | Workbench Lift, Search End-to-End, SCM/Debug/Custom-Editor |
+| v2.0    | Editor Launch                                              |
+| v1.3    | Dependency Maintenance                                     |
+| v1.2    | Full-Stack Integration                                     |
+| v1.1    | Architecture Buildout                                      |
+| v1.0    | Integration Phase                                          |
+| v0.2    | Architecture Solidification                                |
+| v0.1    | Rapid Development                                          |
+| v0.0    | Project Inception                                          |
 
 > [!NOTE]
 >
@@ -80,8 +81,8 @@ from **17,134 rejections per session** to **zero** in the same workspace.
 
 ### Bundled-electron rebuild - the substrate 📦
 
-Switching to a `Vite`-bundled `VS Code` workbench exposed three classes of bug we
-hadn't seen on the unbundled path:
+Switching to a `Vite`-bundled `VS Code` workbench exposed three classes of bug
+we hadn't seen on the unbundled path:
 
 - Marker-string drift after `esbuild` rewrote single quotes to double quotes
 - `Rollup` tree-shaking dropped side-effect-only contribution imports
@@ -95,24 +96,25 @@ We worked through them all.
 - We widened the benign-404 classifier on both sides of the `gRPC` bridge.
   `Mountain`'s `LooksLike404` predicate now matches:
 
-  - `no such file or directory`
-  - `entity not found`
-  - `os error 2`
-  - `path is outside of the registered workspace`
-  - `permission denied for operation`
-  - `workspace is not trusted`
+    - `no such file or directory`
+    - `entity not found`
+    - `os error 2`
+    - `path is outside of the registered workspace`
+    - `permission denied for operation`
+    - `workspace is not trusted`
 
-  So `Rust`'s `std::io::Error` formatting stops tripping the breaker on extension
-  probes. `Mountain` stamps `JSON-RPC` code `-32004` for benign 404s; `Cocoon`
-  classifies on code first and falls back to the regex.
+    So `Rust`'s `std::io::Error` formatting stops tripping the breaker on
+    extension probes. `Mountain` stamps `JSON-RPC` code `-32004` for benign
+    404s; `Cocoon` classifies on code first and falls back to the regex.
 
 - We made `GetURLFromURIComponentsDTO` accept three `URI` shapes:
 
-  - Plain string
-  - `{external}` object
-  - `{scheme, path}` components
+    - Plain string
+    - `{external}` object
+    - `{scheme, path}` components
 
-  So diagnostic-publish storms from `rust-analyzer` stop dropping on the floor.
+    So diagnostic-publish storms from `rust-analyzer` stop dropping on the
+    floor.
 
 - We canonicalized both sides of `IsPathAllowedForAccess`'s `starts_with`
   comparison so workspace folders mounted under `/Volumes/...` on macOS stop
@@ -121,18 +123,18 @@ We worked through them all.
 
 - We short-circuited the `Promise`-protocol probes in our channel proxy:
 
-  - `then`
-  - `catch`
-  - `finally`
-  - `constructor`
-  - `valueOf`
-  - `toString`
-  - `toJSON`
-  - `@@iterator`
-  - `@@asyncIterator`
+    - `then`
+    - `catch`
+    - `finally`
+    - `constructor`
+    - `valueOf`
+    - `toString`
+    - `toJSON`
+    - `@@iterator`
+    - `@@asyncIterator`
 
-  So each workbench wake stops invoking `<channel>:then` and logging
-  `Unknown IPC command`.
+    So each workbench wake stops invoking `<channel>:then` and logging
+    `Unknown IPC command`.
 
 The classifier itself lives in
 [`Source/Vine/Server/MountainVinegRPCService.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Vine/Server/MountainVinegRPCService.rs),
@@ -155,32 +157,32 @@ let ErrorCode = if LooksLike404 { -32004 } else { -32000 };
   (`~/.roo/skills-*`, `.vscode/settings.json` in fresh workspaces) stop counting
   against the breaker.
 
-  Same provider now accepts `Value::Number(N)` for the handle so `Cocoon`'s
-  numeric `NextProviderHandle()` doesn't collapse 136 watcher handles into a
-  single empty-string entry.
+    Same provider now accepts `Value::Number(N)` for the handle so `Cocoon`'s
+    numeric `NextProviderHandle()` doesn't collapse 136 watcher handles into a
+    single empty-string entry.
 
-- We replaced our `BuildOpenTextDocument` shim with one that decodes `Mountain`'s
-  `Vec<u8>` `JSON`-array body to a UTF-8 string and exposes the full
-  `TextDocument` API:
+- We replaced our `BuildOpenTextDocument` shim with one that decodes
+  `Mountain`'s `Vec<u8>` `JSON`-array body to a UTF-8 string and exposes the
+  full `TextDocument` API:
 
-  - `positionAt`
-  - `offsetAt`
-  - `lineAt`
-  - `getWordRangeAtPosition`
-  - `validateRange`
-  - `validatePosition`
+    - `positionAt`
+    - `offsetAt`
+    - `lineAt`
+    - `getWordRangeAtPosition`
+    - `validateRange`
+    - `validatePosition`
 
-  The npm extension's `readScripts` calls `positionAt` once per script entry; it
-  was throwing `is not a function`, which `getScripts` wrapped as a user-visible
-  "failed to parse the file" error.
+    The npm extension's `readScripts` calls `positionAt` once per script entry;
+    it was throwing `is not a function`, which `getScripts` wrapped as a
+    user-visible "failed to parse the file" error.
 
 - We fixed the search panel showing zero matches despite the `Rust` searcher
   returning 466 files / 2560 line-matches.
 
-  The workbench's `ITextSearchMatch` interface evolved to
-  `{previewText, rangeLocations}` and our mapper still emitted the older
-  `{preview: {text, matches}, ranges}` shape, so the result accumulator dropped
-  every match.
+    The workbench's `ITextSearchMatch` interface evolved to
+    `{previewText, rangeLocations}` and our mapper still emitted the older
+    `{preview: {text, matches}, ranges}` shape, so the result accumulator
+    dropped every match.
 
 The watcher backing implementation is
 [`Source/Environment/FileWatcherProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/FileWatcherProvider.rs);
@@ -201,31 +203,31 @@ the document shim it feeds is in `Cocoon`'s Workspace namespace.
 
 - We fixed our `ExposeWorkbenchAccessor` `Output` transform on two axes.
 
-  - Its import markers used single quotes (`'../../nls.js'`) but `esbuild` emits
-    double quotes post-bundle, so `Source.includes(...)` always returned false
-    and the entire `__CEL_SERVICES__` patch was silently skipped.
+    - Its import markers used single quotes (`'../../nls.js'`) but `esbuild`
+      emits double quotes post-bundle, so `Source.includes(...)` always returned
+      false and the entire `__CEL_SERVICES__` patch was silently skipped.
 
-    That is why:
+        That is why:
 
-    - Search retries exhausted
-    - The SCM bridge was null
-    - The sidebar came up empty
+        - Search retries exhausted
+        - The SCM bridge was null
+        - The sidebar came up empty
 
-  - We also wrapped each `instantiationService.invokeFunction(...)` in a per-key
-    `try-IIFE` so a single failed lookup degrades that key to `null` instead of
-    taking down the whole `__CEL_SERVICES__` literal.
+    - We also wrapped each `instantiationService.invokeFunction(...)` in a
+      per-key `try-IIFE` so a single failed lookup degrades that key to `null`
+      instead of taking down the whole `__CEL_SERVICES__` literal.
 
 - We extended our extension-scanner shim so the user-extensions path retries on
   empty result with the same exponential backoff (`100/200/400/800/1500 ms`) the
   system path already had.
 
-  The attach-pending tree views from `gitlens`, `clangd`, and the dependency
-  inspector were stuck because the workbench's view registry never saw user
-  extensions' `contributes.views`:
+    The attach-pending tree views from `gitlens`, `clangd`, and the dependency
+    inspector were stuck because the workbench's view registry never saw user
+    extensions' `contributes.views`:
 
-  - The scanner returned 0 user extensions on the first call (`Mountain`'s scan
-    hadn't finished yet)
-  - The workbench cached that
+    - The scanner returned 0 user extensions on the first call (`Mountain`'s
+      scan hadn't finished yet)
+    - The workbench cached that
 
 The transform is
 [`Source/Plugin/Transform/Expose/Workbench/Accessor.ts`](https://github.com/CodeEditorLand/Output/tree/Current/Source/Plugin/Transform/Expose/Workbench/Accessor.ts).
@@ -243,18 +245,18 @@ const DesktopMainImportMarker = "import { localize } from '../../nls.js';";
 
 - We added a replay handler that drains:
 
-  - Tree-view registrations
-  - SCM providers
-  - Extension-registered commands
-  - Per-terminal output buffers
+    - Tree-view registrations
+    - SCM providers
+    - Extension-registered commands
+    - Per-terminal output buffers
 
-  When the renderer bridge installs, the renderer invokes it at the end of
-  bridge install, so events `Mountain` emitted during `Cocoon`'s ~600 ms
-  activation cascade still reach listeners that install ~1500 ms later.
+    When the renderer bridge installs, the renderer invokes it at the end of
+    bridge install, so events `Mountain` emitted during `Cocoon`'s ~600 ms
+    activation cascade still reach listeners that install ~1500 ms later.
 
-  We also added an `Identifier` field to `SourceControlManagementProviderDTO` so
-  SCM replay re-emits with the original provider id (`git`, `github`, `hg`, ...)
-  instead of a hardcoded fallback.
+    We also added an `Identifier` field to `SourceControlManagementProviderDTO`
+    so SCM replay re-emits with the original provider id (`git`, `github`, `hg`,
+    ...) instead of a hardcoded fallback.
 
 The DTO carrying that field is
 [`Source/SourceControlManagement/DTO/SourceControlManagementProviderDTO.rs`](https://github.com/CodeEditorLand/Common/tree/Current/Source/SourceControlManagement/DTO/SourceControlManagementProviderDTO.rs).
@@ -273,25 +275,25 @@ pub Identifier:String,
 
 - We landed our first channel-event bridge in the workbench's `IPC` proxy.
 
-  - `localPty.onProcessData`
-  - `onProcessReady`
-  - `onProcessExit`
+    - `localPty.onProcessData`
+    - `onProcessReady`
+    - `onProcessExit`
 
-  These now route to `sky://terminal/{data,create,exit}` `Tauri` events with
-  payload-shape remappers. Without this, the workbench's terminal subscribed to
-  channel events that our proxy was returning no-op disposables for, so `xterm`
-  never received PTY output even though the reader task was emitting hundreds of
-  times per session.
+    These now route to `sky://terminal/{data,create,exit}` `Tauri` events with
+    payload-shape remappers. Without this, the workbench's terminal subscribed
+    to channel events that our proxy was returning no-op disposables for, so
+    `xterm` never received PTY output even though the reader task was emitting
+    hundreds of times per session.
 
-  We also wrote a per-terminal 64 KB ring buffer in the terminal provider so the
-  shell's opening line and zsh MOTD survive the boot race and replay into late
-  listeners.
+    We also wrote a per-terminal 64 KB ring buffer in the terminal provider so
+    the shell's opening line and zsh MOTD survive the boot race and replay into
+    late listeners.
 
 - We dropped the `tree:getChildren` timeout from 5000 ms to 1500 ms so a slow
   extension's hung tree-data-provider stops eating five seconds of perceived UI
   responsiveness, and added a parent-PID watchdog in `Cocoon`: it polls
-  `process.kill(ppid, 0)` every 2 s and self-exits with code 130 on `ESRCH`, so a
-  force-quit on `Mountain` doesn't orphan `Cocoon` and require the next boot's
+  `process.kill(ppid, 0)` every 2 s and self-exits with code 130 on `ESRCH`, so
+  a force-quit on `Mountain` doesn't orphan `Cocoon` and require the next boot's
   port sweep.
 
 The event names the bridge targets are declared in
@@ -339,27 +341,28 @@ end-to-end:
 - **`Cocoon.`** We split `GRPCServerService` into 7 dedicated handlers and the
   `vscode` API shim into 10 namespaces:
 
-  - `Window`
-  - `Workspace`
-  - `Languages`
-  - `Commands`
-  - `Env`
-  - `Scm`
-  - `Debug`
-  - `Tasks`
-  - `Authentication`
-  - `Extensions`
+    - `Window`
+    - `Workspace`
+    - `Languages`
+    - `Commands`
+    - `Env`
+    - `Scm`
+    - `Debug`
+    - `Tasks`
+    - `Authentication`
+    - `Extensions`
 
-  We wired workspace events, and added document-content mirroring so extensions
-  reading `vscode.workspace.openTextDocument` see the same bytes the editor does.
+    We wired workspace events, and added document-content mirroring so
+    extensions reading `vscode.workspace.openTextDocument` see the same bytes
+    the editor does.
 
 - **`Wind.`** We finalised 24 `IPC` channel routes and 5 streaming `listen()`
   subscriptions, all verified end-to-end against `Mountain`.
 
 - **`Sky.`** We disabled workspace-trust dialogs across our five build profiles
-  (the trust-dialog flow assumes Electron's window-managed dialogs) and wired the
-  telemetry bridges to `OpenTelemetry` locally and `PostHog` for opt-in product
-  analytics.
+  (the trust-dialog flow assumes Electron's window-managed dialogs) and wired
+  the telemetry bridges to `OpenTelemetry` locally and `PostHog` for opt-in
+  product analytics.
 
 - **`Common.`** We grew the `ProviderType` enum to 33 variants covering every
   contribution point we forward, and finished the PascalCase rename so every
@@ -388,46 +391,46 @@ We took these from "renders empty" to "fully working" inside this sprint window:
 - **Search panel** populates from a real walk: 8775 files / 139895 line-matches
   in 3.2 s on the `Land` workspace.
 
-  - We exposed the bundled `URI` constructor on the workbench accessor so result
-    rows carry real `URI` instances (the panel's dedup map calls `uri.with(...)`,
-    which a POJO can't satisfy)
-  - We enabled `line_number(true)` on the ripgrep-flavour searcher so every match
-    carries a line number
-  - We reshaped the find-files cache into an LRU keyed on
-    `(folders, include, exclude, cap, flags)`
+    - We exposed the bundled `URI` constructor on the workbench accessor so
+      result rows carry real `URI` instances (the panel's dedup map calls
+      `uri.with(...)`, which a POJO can't satisfy)
+    - We enabled `line_number(true)` on the ripgrep-flavour searcher so every
+      match carries a line number
+    - We reshaped the find-files cache into an LRU keyed on
+      `(folders, include, exclude, cap, flags)`
 
 - **SCM** ships a single stable provider handle per repo.
 
-  - We aligned `Cocoon`'s sequential handle allocator with `Mountain`'s marker
-    maps so `register_scm_resource_group` and `update_scm_group` notifications
-    resolve into the same provider entry instead of warning "unknown provider
-    handle: N" for every group update
-  - The git extension reads configuration without `undefined`, status, refs and
-    diffs all arrive, and 36 SCM providers register cleanly across the
-    monorepo's submodules
+    - We aligned `Cocoon`'s sequential handle allocator with `Mountain`'s marker
+      maps so `register_scm_resource_group` and `update_scm_group` notifications
+      resolve into the same provider entry instead of warning "unknown provider
+      handle: N" for every group update
+    - The git extension reads configuration without `undefined`, status, refs
+      and diffs all arrive, and 36 SCM providers register cleanly across the
+      monorepo's submodules
 
 - **Debug + custom editors.** We finished the wire shapes for
   `$resolveCustomEditor`, the `sky://command/*` family, and the debug
   configuration provider, then audited every `Cocoon` to `Mountain` DTO boundary
   for `camelCase` consistency end-to-end.
 
-- **DualTrack.** We added the `LAND_DEFER_RUST*` environment knobs so any method,
-  any domain, or all traffic can be A/B-routed between `Mountain` (`Rust`) and
-  `Cocoon` (`Node`) at runtime - useful for isolating whether a regression sits
-  in our `Rust` path or upstream's `Node` one.
+- **DualTrack.** We added the `LAND_DEFER_RUST*` environment knobs so any
+  method, any domain, or all traffic can be A/B-routed between `Mountain`
+  (`Rust`) and `Cocoon` (`Node`) at runtime - useful for isolating whether a
+  regression sits in our `Rust` path or upstream's `Node` one.
 
 - **`Effect-TS` Proxy fallback.** We wrapped all 10 `vscode.*` namespaces in a
   heuristic Proxy so any future API the workbench reaches for that we haven't
-  shimmed yet surfaces as an audit log line under `[VSCODE-API-GAP]` instead of a
-  `TypeError` that crashes the host.
+  shimmed yet surfaces as an audit log line under `[VSCODE-API-GAP]` instead of
+  a `TypeError` that crashes the host.
 
-  The classifier infers the right shape from the property name:
+    The classifier infers the right shape from the property name:
 
-  - `requestResourceTrust` returns `true`
-  - `onDid...` returns a noop disposable
-  - `register...` returns a disposable
-  - `is...`/`has...`/`should...` returns `false`
-  - `create...`/`get...`/`make...` returns `undefined`
+    - `requestResourceTrust` returns `true`
+    - `onDid...` returns a noop disposable
+    - `register...` returns a disposable
+    - `is...`/`has...`/`should...` returns `false`
+    - `create...`/`get...`/`make...` returns `undefined`
 
 The deferral logic now lives in
 [`Source/Services/Dual/Track.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Dual/Track.ts),
@@ -448,32 +451,33 @@ export const IsRustDeferralEnabled = (Method: string): boolean => {
 - **Extension type filtering and post-install activation.** Three bugs converged
   on the Extensions sidebar's "install succeeded but nothing happened" symptom.
 
-  - Our `getInstalled` handler was dropping the `ExtensionType` filter (0=System,
-    1=User), so every call returned the full list marked `type: 0, isBuiltin:
-    true` and VSIX-installed extensions never appeared under Installed with an
-    Uninstall action
-  - The post-install path wasn't firing `onStartupFinished` after
-    `$deltaExtensions`, so extensions with that activation event registered but
-    stayed dormant
-  - The `IPC` switch wasn't routing `extensions:scanSystemExtensions` /
-    `extensions:scanUserExtensions` to `getInstalled` with the right type filter
+    - Our `getInstalled` handler was dropping the `ExtensionType` filter
+      (0=System, 1=User), so every call returned the full list marked
+      `type: 0, isBuiltin: true` and VSIX-installed extensions never appeared
+      under Installed with an Uninstall action
+    - The post-install path wasn't firing `onStartupFinished` after
+      `$deltaExtensions`, so extensions with that activation event registered
+      but stayed dormant
+    - The `IPC` switch wasn't routing `extensions:scanSystemExtensions` /
+      `extensions:scanUserExtensions` to `getInstalled` with the right type
+      filter
 
-  We fixed all three together: VSIX extensions show up under Installed, activate
-  immediately, and the sidebar refresh works on first install.
+    We fixed all three together: VSIX extensions show up under Installed,
+    activate immediately, and the sidebar refresh works on first install.
 
 - **Manifest fields always emitted, VSIX preview without extraction.** The
   workbench's trusted-publishers migration calls
   `manifest.publisher.toLowerCase()` unconditionally at boot.
 
-  - We were suppressing empty fields via `skip_serializing_if`, so a
-    publisher-less manifest crashed the renderer with `TypeError: undefined is
-    not an object`
-  - We dropped the guard on `Name`, `Version`, and `Publisher`, then injected
-    explicit "unknown" fallbacks at the `IPC` envelope so the renderer always
-    sees a string
-  - We also added an `extensions:getManifest` handler that reads
-    `extension/package.json` straight from a `.vsix` archive, enabling the
-    Install-from-VSIX preview dialog without disk extraction
+    - We were suppressing empty fields via `skip_serializing_if`, so a
+      publisher-less manifest crashed the renderer with
+      `TypeError: undefined is not an object`
+    - We dropped the guard on `Name`, `Version`, and `Publisher`, then injected
+      explicit "unknown" fallbacks at the `IPC` envelope so the renderer always
+      sees a string
+    - We also added an `extensions:getManifest` handler that reads
+      `extension/package.json` straight from a `.vsix` archive, enabling the
+      Install-from-VSIX preview dialog without disk extraction
 
 - **Eager log initialization.** We moved log-file creation to binary startup so
   a session log exists before any panic, preserving post-mortem evidence. We
@@ -483,31 +487,31 @@ export const IsRustDeferralEnabled = (Method: string): boolean => {
 
 - **Atomic shutdown guard.** `Mountain`'s graceful shutdown was running twice:
 
-  - `app_handle.exit(0)` at the end of the first pass made `Tauri` re-deliver
-    `ExitRequested { code: Some(0) }`
-  - The shutdown task re-entered, tried to SIGKILL an already-dead `Cocoon`, and
-    logged spurious tcp-connect errors
+    - `app_handle.exit(0)` at the end of the first pass made `Tauri` re-deliver
+      `ExitRequested { code: Some(0) }`
+    - The shutdown task re-entered, tried to SIGKILL an already-dead `Cocoon`,
+      and logged spurious tcp-connect errors
 
-  An atomic guard in the `Tauri` entry blocks the second pass.
+    An atomic guard in the `Tauri` entry blocks the second pass.
 
 - **Static asset path resolution.** We extended path resolution to accept both
   `/Static/Application/` (absolute) and `Static/Application/` (relative) forms.
 
-  - The `WKWebView` `WASM` loader (used by `vscode-oniguruma` to `onig.wasm`)
-    strips the leading slash before reaching our `file:read` handler, which used
-    to fail with `ENOENT`
-  - That broke TextMate syntax highlighting for every grammar
+    - The `WKWebView` `WASM` loader (used by `vscode-oniguruma` to `onig.wasm`)
+      strips the leading slash before reaching our `file:read` handler, which
+      used to fail with `ENOENT`
+    - That broke TextMate syntax highlighting for every grammar
 
 - **Build identifiers.** We landed a two-step rename - first to a verbose
   profile-tagged binary name, then back to the clean `Mountain` identifier - to
   align our `Cargo` and `Tauri` config with the new build pipeline.
 
-  - Same window: we updated the `posthog-rs` 0.5 API call (`api_endpoint()` to
-    `host()`)
-  - We migrated `sha2` 0.11's removed `LowerHex` impl to `hex::encode()` in our
-    session-id hash
-  - We added `vscode-file://vscode-app` to the `CSP` `img-src` list so `VS Code`'s
-    internal file protocol resolves images
+    - Same window: we updated the `posthog-rs` 0.5 API call (`api_endpoint()` to
+      `host()`)
+    - We migrated `sha2` 0.11's removed `LowerHex` impl to `hex::encode()` in
+      our session-id hash
+    - We added `vscode-file://vscode-app` to the `CSP` `img-src` list so
+      `VS Code`'s internal file protocol resolves images
 
 The channel name for the VSIX reader is registered in
 [`Source/IPC/Channel.rs`](https://github.com/CodeEditorLand/Common/tree/Current/Source/IPC/Channel.rs).
@@ -536,18 +540,18 @@ extension host.
 
 - **`Cocoon.`** We composed 7 `Effect-TS` layers (~2,325 lines):
 
-  - Tracer
-  - Telemetry
-  - `Mountain` client
-  - vscode-API factory
-  - extension-host
-  - bootstrap
-  - transport
+    - Tracer
+    - Telemetry
+    - `Mountain` client
+    - vscode-API factory
+    - extension-host
+    - bootstrap
+    - transport
 
-  We wrote the `gRPC` client (~1,206 lines) fronting all 70+ RPCs the `Rust` side
-  serves. The `ModuleInterceptor` (~493 lines) became our `require('vscode')`
-  entry point so every extension module loads through one shim, and we settled
-  on 13 service interfaces as the stable contract.
+    We wrote the `gRPC` client (~1,206 lines) fronting all 70+ RPCs the `Rust`
+    side serves. The `ModuleInterceptor` (~493 lines) became our
+    `require('vscode')` entry point so every extension module loads through one
+    shim, and we settled on 13 service interfaces as the stable contract.
 
 - **`Wind.`** We delivered our first `TauriMainProcessService` (the
   `IMainProcessService` replacement that swaps Electron's `IPC` for our
@@ -558,25 +562,25 @@ extension host.
 
 - **`Sky.`** We migrated to `Astro` 6, `TypeScript` 6, and `Vite` 8.
 
-- **`Common.`** We renamed the crate to `CommonLibrary` and shipped the Transport
-  Registry abstraction that lets us swap between `gRPC`, `WebSocket`, and
-  in-process transports without touching call sites.
+- **`Common.`** We renamed the crate to `CommonLibrary` and shipped the
+  Transport Registry abstraction that lets us swap between `gRPC`, `WebSocket`,
+  and in-process transports without touching call sites.
 
-- **`Output.`** We compiled the `VS Code` source tree to 4,287 JS files (~169 MB),
-  wrote 6 polyfill modules (~5,200 lines) for browser APIs the workbench expects
-  but `WKWebView` omits, and adopted an `ESBuild` dual-compiler pattern so the
-  bundled and unbundled paths share the same transform pipeline.
+- **`Output.`** We compiled the `VS Code` source tree to 4,287 JS files (~169
+  MB), wrote 6 polyfill modules (~5,200 lines) for browser APIs the workbench
+  expects but `WKWebView` omits, and adopted an `ESBuild` dual-compiler pattern
+  so the bundled and unbundled paths share the same transform pipeline.
 
-- **`Rest.`** We migrated from `SWC` to `OXC` across 7 transform modules and grew
-  the regression suite to ~3,800 lines so each rewrite the bundler does is
+- **`Rest.`** We migrated from `SWC` to `OXC` across 7 transform modules and
+  grew the regression suite to ~3,800 lines so each rewrite the bundler does is
   shape-checked before it lands.
 
 - **`Air.`** We got 73 `Rust` modules into shape, including the DNS resolver and
   35 closed TODOs from the prior cycle.
 
 - **`Maintain.`** We split `Build.rs` across 5,008 lines / 55 files and replaced
-  the inline build-script glue with `Rhai`-driven configuration so build profiles
-  can be tuned without rebuilding the build tool itself.
+  the inline build-script glue with `Rhai`-driven configuration so build
+  profiles can be tuned without rebuilding the build tool itself.
 
 The service that replaced Electron's `IPC` is
 [`Source/Service/TauriMainProcessService.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts).
@@ -609,12 +613,12 @@ We shipped the heaviest single quarter of the project so far.
 - **`Mountain`** gained 556 commits (464 in a single month) and put every core
   module in place:
 
-  - `gRPC` handlers
-  - `WebSocket`
-  - Terminal
-  - Storage
-  - Diagnostics
-  - Configuration
+    - `gRPC` handlers
+    - `WebSocket`
+    - Terminal
+    - Storage
+    - Diagnostics
+    - Configuration
 
 - **`Cocoon`** landed 647 commits and roughly 229K lines on top of `Effect-TS`
   3.17.x.
@@ -640,10 +644,11 @@ We brought the extension-host into existence.
 - **`Sky`** stood up the `Tauri`-hosted workbench bootstrap and shipped keyboard
   layouts for 37 locales.
 
-- **`Worker`** gained service-worker caching plus on-the-fly `CSS` transpilation.
+- **`Worker`** gained service-worker caching plus on-the-fly `CSS`
+  transpilation.
 
-- **`Grove`** and **`Mist`** moved from concept into architecture planning, ready
-  to be implemented the moment the rest of the stack stabilised.
+- **`Grove`** and **`Mist`** moved from concept into architecture planning,
+  ready to be implemented the moment the rest of the stack stabilised.
 
 We also publicly announced our funding from the `NLnet NGI0 Commons Fund` this
 quarter.
@@ -655,20 +660,21 @@ quarter.
 
 - `Mountain`'s `ApplicationState` reorganisation landed:
 
-  - Renaming `app_state` to `ApplicationState`
-  - Normalising 12 DTOs
-  - Exporting a `Knowledge.dot` dependency graph we still generate from CI
+    - Renaming `app_state` to `ApplicationState`
+    - Normalising 12 DTOs
+    - Exporting a `Knowledge.dot` dependency graph we still generate from CI
 
 - The `Turborepo` + `pnpm` workspace stabilised:
 
-  - Clean incremental builds
-  - Predictable cache keys
-  - No more "rebuilds the world" surprises
+    - Clean incremental builds
+    - Predictable cache keys
+    - No more "rebuilds the world" surprises
 
 ## [v0.2] - Architecture Solidification 🚀
 
 - We brought `Output` into the project: ~32K+ JS files lifted from the `VS Code`
-  source tree, ready for the transform pipeline we'd build out in the next cycle.
+  source tree, ready for the transform pipeline we'd build out in the next
+  cycle.
 
 - `Mountain` gained the Android Gradle scaffolding and an 11,162-line mobile
   schema, plus the `Cargo.toml` feature-flag family (`AirIntegration`,
@@ -694,34 +700,35 @@ We laid down the bones.
 - **`Rest`** was created on September 14 (33 files, the first `SWC`-driven
   compiler shape).
 
-We also did our biggest schema reduction in `Mountain` in the same window:
-8,467 to ~1,000 lines (a 78 % cut).
+We also did our biggest schema reduction in `Mountain` in the same window: 8,467
+to ~1,000 lines (a 78 % cut).
 
 ## [v0.0] - Project Inception 🚀
 
 - We set up the monorepo.
 
-  - `Element/` and `Dependency/` as git submodules with `.gitmodules: ignore =
-    all` so a stray `git add .` doesn't convert submodule gitlinks to trees
+    - `Element/` and `Dependency/` as git submodules with
+      `.gitmodules: ignore = all` so a stray `git add .` doesn't convert
+      submodule gitlinks to trees
 
 - The `Cargo.toml` workspace covered:
 
-  - `Common`
-  - `Echo`
-  - `Maintain`
-  - `Mountain`
-  - `Air`
-  - `Grove`
-  - `Mist`
-  - `Rest`
-  - `SideCar`
-  - `tauri-plugin-localhost`
+    - `Common`
+    - `Echo`
+    - `Maintain`
+    - `Mountain`
+    - `Air`
+    - `Grove`
+    - `Mist`
+    - `Rest`
+    - `SideCar`
+    - `tauri-plugin-localhost`
 
 - The `pnpm-workspace.yaml` covered:
 
-  - `Dependency/{Biome,Microsoft,OXC, Rolldown,SWC,Tauri,Vercel}/NPM/**`
-  - `Element/**`
-  - `!**/Target/**`
+    - `Dependency/{Biome,Microsoft,OXC, Rolldown,SWC,Tauri,Vercel}/NPM/**`
+    - `Element/**`
+    - `!**/Target/**`
 
 - We adopted the `turbo.json` task definitions with global env passthrough
   (`ANDROID_HOME`, `JAEGER_VERSION`, our shared API keys, Apple signing

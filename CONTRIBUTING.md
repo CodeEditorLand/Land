@@ -1,6 +1,7 @@
 # Contributing Guidelines
 
-[README.md](README.md) - [Documentation/GitHub/README.md](Documentation/GitHub/README.md)
+[README.md](README.md) -
+[Documentation/GitHub/README.md](Documentation/GitHub/README.md)
 
 Welcome to our community! We are committed to creating a welcoming and inclusive
 environment for all contributors.
@@ -298,12 +299,12 @@ the `Current` branch, so a quoted line keeps working outside the repository.
 These Contributing Guidelines sit alongside three other governance files at the
 root of the `Land` repository.
 
-| Document | Purpose |
-| -------- | ------- |
-| [`CONTRIBUTING.md`](https://github.com/CodeEditorLand/Land/tree/Current/CONTRIBUTING.md) | This document: community standards, plus how to build and format |
-| [`CODE_OF_CONDUCT.md`](https://github.com/CodeEditorLand/Land/tree/Current/CODE_OF_CONDUCT.md) | The same standards kept as a standalone document |
-| [`SECURITY.md`](https://github.com/CodeEditorLand/Land/tree/Current/SECURITY.md) | Private reporting of security vulnerabilities |
-| [`LICENSE`](https://github.com/CodeEditorLand/Land/tree/Current/LICENSE) | The terms the project is released under |
+| Document                                                                                       | Purpose                                                          |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| [`CONTRIBUTING.md`](https://github.com/CodeEditorLand/Land/tree/Current/CONTRIBUTING.md)       | This document: community standards, plus how to build and format |
+| [`CODE_OF_CONDUCT.md`](https://github.com/CodeEditorLand/Land/tree/Current/CODE_OF_CONDUCT.md) | The same standards kept as a standalone document                 |
+| [`SECURITY.md`](https://github.com/CodeEditorLand/Land/tree/Current/SECURITY.md)               | Private reporting of security vulnerabilities                    |
+| [`LICENSE`](https://github.com/CodeEditorLand/Land/tree/Current/LICENSE)                       | The terms the project is released under                          |
 
 **`Governance`**
 

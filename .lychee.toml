@@ -3,11 +3,11 @@
 # Files to check for links
 extensions = [
 	".md",
-	".rs",   # Rust source files
-	".ts",   # TypeScript source files
+	".rs",  # Rust source files
+	".ts",  # TypeScript source files
 	".tsx",  # TypeScript JSX files
-	".js",   # JavaScript files
-	".json", # JSON files (may contain URLs)
+	".js",  # JavaScript files
+	".json",  # JSON files (may contain URLs)
 ]
 
 # Exclude certain patterns

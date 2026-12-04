@@ -7,7 +7,6 @@
 # `dum Format` runs `Maintain/Format.sh python`, which calls `ruff format`.
 
 [tool.ruff]
-
 # House width - the same 80 as prettier.config.mjs and rustfmt.toml.
 line-length = 80
 
@@ -28,7 +27,6 @@ extend-exclude = [
 ]
 
 [tool.ruff.format]
-
 # Tabs, matching .editorconfig.
 indent-style = "tab"
 
@@ -42,7 +40,6 @@ line-ending = "lf"
 docstring-code-format = true
 
 [tool.ruff.lint]
-
 # Keep the rule set small: this repository's Python is tooling, not a package.
 select = ["E", "F", "W", "I"]
 
@@ -52,6 +49,5 @@ select = ["E", "F", "W", "I"]
 ignore = ["W191"]
 
 [tool.ruff.lint.isort]
-
 # One import per line, matching the TypeScript convention.
 force-single-line = true

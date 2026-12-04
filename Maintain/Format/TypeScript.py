@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-TypeScript.py - Insert blank lines after ;  }  ,  and { in TypeScript/JavaScript source files.
+TypeScript.py - Insert blank lines after ;  }  ,  and { in
+TypeScript/JavaScript source files.
 
 Rules (state-machine, line-by-line):
 
@@ -36,7 +37,8 @@ Rules (state-machine, line-by-line):
   - Strings (single-quote, double-quote, backtick), block comments, and
     template-literal interpolations are scanned so delimiters inside content
     never corrupt depth tracking or trigger insertion.
-  - Never insert a second consecutive blank line (next line already blank -> skip).
+  - Never insert a second consecutive blank line (skip when the next
+    line is already blank).
 
 Usage:
     # Dry-run on target file:
@@ -57,6 +59,8 @@ Usage:
     # Apply at every nesting depth:
     python Maintain/Format/TypeScript.py --OpenBraceDepth All --All
 """
+
+from __future__ import annotations
 
 import re
 import sys
@@ -466,7 +470,10 @@ def Main() -> None:
 	Parser.add_argument(
 		"--All",
 		action="store_true",
-		help="Recursively process every .ts / .js / .tsx / .jsx file under the current directory",
+		help=(
+			"Recursively process every .ts / .js / .tsx / .jsx file under "
+			"the current directory"
+		),
 	)
 	Parser.add_argument(
 		"--DryRun",
@@ -490,8 +497,10 @@ def Main() -> None:
 		default=1,
 		metavar="N|All",
 		help=(
-			"Insert blank after { only when brace depth after the line is <= N. "
-			"Default 1 (class/function/interface/enum). Use 2 to also cover fn bodies. "
+			"Insert blank after { only when brace depth after the line is "
+			"<= N. "
+			"Default 1 (class/function/interface/enum). Use 2 to also cover "
+			"fn bodies. "
 			"Pass All (or Inf) to apply at every nesting depth."
 		),
 	)

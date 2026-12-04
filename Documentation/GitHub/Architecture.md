@@ -113,7 +113,7 @@ submodule.
 | **Rest**     | Binary + Library | High-performance `TypeScript` compiler built on `OXC` (Oxidation Compiler). Replaces `esbuild`'s `TypeScript` loader with a `Rust`-powered `OXC` pipeline, producing VS Code-compatible output at 2-3x speed improvement. Handles decorators, class field transformations, `JSX`.                    |
 | **Grove**    | Library + Binary | Native `Rust`/`WASM` extension host. Provides a sandboxed environment via `WASMtime` for running `WASM`-compiled VS Code extensions. Shares the same VS Code API surface as `Cocoon`. Supports `gRPC`, IPC, and `WASM` host function transport strategies.                                           |
 | **SideCar**  | Library          | Vendored runtime binary management. Packages exact `Node.js` binaries per target triple (`aarch64`/`x86_64` for `macOS`/`Linux`/`Windows`). Provides download, caching, version resolution, and `Git LFS` management. Consumed at `Mountain` build time.                                             |
-| **Vine**     | Protocol Library | gRPC protocol definitions for all inter-process communication. Defines `Vine.proto` - the service contracts used between `Mountain` (port 50051) and `Cocoon` (port 50052), and between `Mountain` and `Air` (port 50053). Compiled stubs are consumed by every Element that speaks `gRPC`.           |
+| **Vine**     | Protocol Library | gRPC protocol definitions for all inter-process communication. Defines `Vine.proto` - the service contracts used between `Mountain` (port 50051) and `Cocoon` (port 50052), and between `Mountain` and `Air` (port 50053). Compiled stubs are consumed by every Element that speaks `gRPC`.          |
 
 #### Common: the trait foundation
 
@@ -582,19 +582,19 @@ TierShim=None
 Each layer names the file that installs it. The paths below are the real
 locations in each Element's repository.
 
-| Layer              | Tier | Scope                     | Location                                                                                                                                                        |
-| ------------------ | ---- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Layer              | Tier | Scope                     | Location                                                                                                                                                                                |
+| ------------------ | ---- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | L1 Error Handler   | 🟠   | All errors                | [Output/Source/Service/CEL/Land/Shim/Intercept/ErrorHandlerProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/ErrorHandlerProxy.ts) |
-| L2 Event Emitter   | 🟠   | All events (474 services) | [Output/Source/Service/CEL/Land/Shim/Intercept/EmitterFireProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/EmitterFireProxy.ts) |
+| L2 Event Emitter   | 🟠   | All events (474 services) | [Output/Source/Service/CEL/Land/Shim/Intercept/EmitterFireProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/EmitterFireProxy.ts)   |
 | L3 Cancellation    | 🟠   | All aborts                | [Output/Source/Service/CEL/Land/Shim/Intercept/CancellationProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/CancellationProxy.ts) |
-| L4 Disposable      | 🟠   | All resources             | [Output/Source/Service/CEL/Land/Shim/Intercept/DisposableProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/DisposableProxy.ts) |
-| L5 Async Scheduler | 🟠   | All async scheduling      | [Wind/Source/Shim/AsyncProxy.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/AsyncProxy.ts)                                                  |
-| L8 Timing          | 🟠   | Microsecond tracing       | [Output/Source/Service/CEL/Land/Shim/Intercept/TimingProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/TimingProxy.ts) |
-| IPC Routing        | 🔵   | 15/22 domains             | [Wind/Source/Shim/SwallowMap.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/SwallowMap.ts)                                                  |
-| DI Container       | 🔵   | 35 services               | [Output/Source/Service/CEL/Land/Shim/Init.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Init.ts)                        |
-| Node.js Modules    | 🔵   | fs/child_process          | [Cocoon/Source/Shim/NodeModuleInterceptor.ts](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Shim/NodeModuleInterceptor.ts)                        |
-| Network            | 🔵   | fetch/XHR                 | [Wind/Source/Shim/NetworkProxy.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/NetworkProxy.ts)                                              |
-| DOM Events         | 🔵   | EventTarget               | [Wind/Source/Shim/EventInterceptor.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/EventInterceptor.ts)                                      |
+| L4 Disposable      | 🟠   | All resources             | [Output/Source/Service/CEL/Land/Shim/Intercept/DisposableProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/DisposableProxy.ts)     |
+| L5 Async Scheduler | 🟠   | All async scheduling      | [Wind/Source/Shim/AsyncProxy.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/AsyncProxy.ts)                                                                         |
+| L8 Timing          | 🟠   | Microsecond tracing       | [Output/Source/Service/CEL/Land/Shim/Intercept/TimingProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/TimingProxy.ts)             |
+| IPC Routing        | 🔵   | 15/22 domains             | [Wind/Source/Shim/SwallowMap.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/SwallowMap.ts)                                                                         |
+| DI Container       | 🔵   | 35 services               | [Output/Source/Service/CEL/Land/Shim/Init.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Init.ts)                                               |
+| Node.js Modules    | 🔵   | fs/child_process          | [Cocoon/Source/Shim/NodeModuleInterceptor.ts](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Shim/NodeModuleInterceptor.ts)                                               |
+| Network            | 🔵   | fetch/XHR                 | [Wind/Source/Shim/NetworkProxy.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/NetworkProxy.ts)                                                                     |
+| DOM Events         | 🔵   | EventTarget               | [Wind/Source/Shim/EventInterceptor.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/EventInterceptor.ts)                                                             |
 
 > [!IMPORTANT]
 >
@@ -642,21 +642,26 @@ pub enum SwallowAction {
 
 ## Related Documentation 📋
 
-- [BuildPipeline](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/BuildPipeline.md) - Full build pipeline from env files to
-  binary artifacts
-- [EditorCore](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EditorCore.md) - Editor workbench adaptation and `Wind` service
-  layer
-- [Polyfills](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Polyfills.md) - Compatibility shims and initialization layers
-- [RustInfrastructure](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/RustInfrastructure.md) - `Rust` backend component
-  internals
-- [InterComponentProtocol](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/InterComponentProtocol.md) - `gRPC` protocol
-  specification
-- [Building](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Building.md) - Build instructions and prerequisites
-- [BuildMatrix](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/BuildMatrix.md) - Build variant profile reference
-- [EnvironmentVariables](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md) - Complete env var reference
-- [Workflow/](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Workflow) - Detailed component interaction workflows
-- [VSCode-API-Coverage-Matrix](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/VSCode-API-Coverage-Matrix.md) - `vscode.*` API
-  implementation status per namespace
+- [BuildPipeline](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/BuildPipeline.md) -
+  Full build pipeline from env files to binary artifacts
+- [EditorCore](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EditorCore.md) -
+  Editor workbench adaptation and `Wind` service layer
+- [Polyfills](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Polyfills.md) -
+  Compatibility shims and initialization layers
+- [RustInfrastructure](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/RustInfrastructure.md) -
+  `Rust` backend component internals
+- [InterComponentProtocol](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/InterComponentProtocol.md) -
+  `gRPC` protocol specification
+- [Building](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Building.md) -
+  Build instructions and prerequisites
+- [BuildMatrix](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/BuildMatrix.md) -
+  Build variant profile reference
+- [EnvironmentVariables](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/EnvironmentVariables.md) -
+  Complete env var reference
+- [Workflow/](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Workflow) -
+  Detailed component interaction workflows
+- [VSCode-API-Coverage-Matrix](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/VSCode-API-Coverage-Matrix.md) -
+  `vscode.*` API implementation status per namespace
 
 ### Sibling Paths Within This Directory 📖
 
@@ -665,19 +670,19 @@ are also siblings of this file inside
 [Documentation/GitHub/](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub),
 so the same targets resolve locally when the repository is checked out:
 
-| Document                   | Local sibling path                                                             |
-| -------------------------- | ------------------------------------------------------------------------------ |
-| BuildPipeline              | [BuildPipeline.md](BuildPipeline.md)                                           |
-| EditorCore                 | [EditorCore.md](EditorCore.md)                                                 |
-| Polyfills                  | [Polyfills.md](Polyfills.md)                                                   |
-| RustInfrastructure         | [RustInfrastructure.md](RustInfrastructure.md)                                 |
-| InterComponentProtocol     | [InterComponentProtocol.md](InterComponentProtocol.md)                         |
-| Building                   | [Building.md](Building.md)                                                     |
-| BuildMatrix                | [BuildMatrix.md](BuildMatrix.md)                                               |
-| EnvironmentVariables       | [EnvironmentVariables.md](EnvironmentVariables.md)                             |
-| Workflow index             | [Workflow/](Workflow/)                                                         |
+| Document                   | Local sibling path                                                                           |
+| -------------------------- | -------------------------------------------------------------------------------------------- |
+| BuildPipeline              | [BuildPipeline.md](BuildPipeline.md)                                                         |
+| EditorCore                 | [EditorCore.md](EditorCore.md)                                                               |
+| Polyfills                  | [Polyfills.md](Polyfills.md)                                                                 |
+| RustInfrastructure         | [RustInfrastructure.md](RustInfrastructure.md)                                               |
+| InterComponentProtocol     | [InterComponentProtocol.md](InterComponentProtocol.md)                                       |
+| Building                   | [Building.md](Building.md)                                                                   |
+| BuildMatrix                | [BuildMatrix.md](BuildMatrix.md)                                                             |
+| EnvironmentVariables       | [EnvironmentVariables.md](EnvironmentVariables.md)                                           |
+| Workflow index             | [Workflow/](Workflow/)                                                                       |
 | Tier-Gated Selection       | [Workflow/TierGatedImplementationSelection.md](Workflow/TierGatedImplementationSelection.md) |
-| VSCode-API-Coverage-Matrix | [VSCode-API-Coverage-Matrix.md](VSCode-API-Coverage-Matrix.md)                 |
+| VSCode-API-Coverage-Matrix | [VSCode-API-Coverage-Matrix.md](VSCode-API-Coverage-Matrix.md)                               |
 
 ---
 
@@ -685,4 +690,3 @@ so the same targets resolve locally when the repository is checked out:
 ([Source/Open@Editor.Land](mailto:Source/Open@Editor.Land)) |
 [GitHub Repository](https://github.com/CodeEditorLand/Land) |
 [Report an Issue](https://github.com/CodeEditorLand/Land/issues)
-

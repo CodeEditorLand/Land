@@ -25,16 +25,16 @@ built upon.
 
 ## Component Summary 📋
 
-| Component  | Crate Type     | Edition | Key Dependencies                                     | Role                                                                                              |
-| ---------- | -------------- | ------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `Common`   | Library        | 2024    | tauri, async-trait, serde, thiserror                 | Abstract trait definitions, `ActionEffect` system, DTOs                                           |
-| `Echo`     | Library        | 2024    | tokio, crossbeam-deque, `Common`                     | Priority work-stealing task scheduler                                                             |
-| `Mountain` | Binary         | 2024    | `Common`, `Echo`, `Mist`, tauri, tonic, portable-pty | Primary `Tauri` application, `gRPC` server                                                        |
-| `Mist`     | Library+Binary | 2024    | hickory-server, ring, tokio, `Common`                | Local DNS server for `*.editor.land`                                                              |
-| `Air`      | Binary         | 2024    | tokio, tonic, reqwest, `Common`, `Mist`              | Background daemon (updates, indexing, crypto)                                                     |
-| `Rest`     | Binary+Library | 2024    | oxc_allocator, oxc_parser, oxc_transformer, `Common` | `OXC`-based `TypeScript` compiler                                                                 |
-| `SideCar`  | Library        | 2024    | tokio, reqwest, zip, `Common`, `Mist`                | Vendored `Node.js` binary manager                                                                 |
-| `Grove`    | Library+Binary | 2024    | `Common`, wasmtime, tonic, clap                      | Wasm sandbox for WASM-compiled extensions                                                         |
+| Component  | Crate Type     | Edition | Key Dependencies                                     | Role                                                                                               |
+| ---------- | -------------- | ------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `Common`   | Library        | 2024    | tauri, async-trait, serde, thiserror                 | Abstract trait definitions, `ActionEffect` system, DTOs                                            |
+| `Echo`     | Library        | 2024    | tokio, crossbeam-deque, `Common`                     | Priority work-stealing task scheduler                                                              |
+| `Mountain` | Binary         | 2024    | `Common`, `Echo`, `Mist`, tauri, tonic, portable-pty | Primary `Tauri` application, `gRPC` server                                                         |
+| `Mist`     | Library+Binary | 2024    | hickory-server, ring, tokio, `Common`                | Local DNS server for `*.editor.land`                                                               |
+| `Air`      | Binary         | 2024    | tokio, tonic, reqwest, `Common`, `Mist`              | Background daemon (updates, indexing, crypto)                                                      |
+| `Rest`     | Binary+Library | 2024    | oxc_allocator, oxc_parser, oxc_transformer, `Common` | `OXC`-based `TypeScript` compiler                                                                  |
+| `SideCar`  | Library        | 2024    | tokio, reqwest, zip, `Common`, `Mist`                | Vendored `Node.js` binary manager                                                                  |
+| `Grove`    | Library+Binary | 2024    | `Common`, wasmtime, tonic, clap                      | Wasm sandbox for WASM-compiled extensions                                                          |
 | `Vine`     | Library        | 2024    | tonic-build, prost, prost-types                      | `gRPC` protocol definitions (`Vine.proto`); compiled stubs consumed by `Mountain`, `Cocoon`, `Air` |
 
 ### Dependency Graph 🗺️
@@ -341,19 +341,19 @@ on every boot:
 **Cache pre-bake:** `Maintain/Build/Manifest/PreBake.ts` ran from
 `tauri.conf.json` `beforeBundleCommand` and wrote a single JSON blob
 (`extensions.manifest.json`) covering all bundled extension roots. Running from
-`beforeBundleCommand` ensured the cache was produced in all build paths, not only
-via `Build.sh`.
+`beforeBundleCommand` ensured the cache was produced in all build paths, not
+only via `Build.sh`.
 
 > [!IMPORTANT]
 >
 > On `Current`, `Maintain/Build/Manifest/PreBake.ts` was removed in commit
-> `05dae21d6`, and `beforeBundleCommand` in
-> `Element/Mountain/tauri.conf.json` is now empty. The cache readers
+> `05dae21d6`, and `beforeBundleCommand` in `Element/Mountain/tauri.conf.json`
+> is now empty. The cache readers
 > `ApplicationState/Internal/ExtensionScanner/LoadFromCache.rs` and
 > `ApplicationState/Internal/ExtensionScanner/ScanAndPopulateExtensions.rs`
-> remain in the tree and still name the former script in their comments. When
-> an `extensions.manifest.json` blob is present it is loaded; otherwise the
-> scanner falls through to the live parallel scan described above.
+> remain in the tree and still name the former script in their comments. When an
+> `extensions.manifest.json` blob is present it is loaded; otherwise the scanner
+> falls through to the live parallel scan described above.
 
 **Cache freshness:** Dev-binary caches expire after 24 hours; bundled (`.app`)
 caches skip the staleness check entirely - they were written at build time and
@@ -429,21 +429,20 @@ sidecar.editor.land.   IN A    127.0.0.4
 cocoon.editor.land.    IN A    127.0.0.5
 ```
 
-All records point into the `127.0.0.0/8` loopback block, so sidecar
-processes resolve these names only to the local host. There is no wildcard
-`*.editor.land` record; the five listed subdomains and the apex are
-explicit.
+All records point into the `127.0.0.0/8` loopback block, so sidecar processes
+resolve these names only to the local host. There is no wildcard `*.editor.land`
+record; the five listed subdomains and the apex are explicit.
 
 ### Forward Allowlisting 🛡️
 
-`Element/Mist/Source/ForwardSecurity.rs` supplies the default forward
-allowlist. Queries for names inside `editor.land` are answered by the local
-zone; other names pass through this allowlist.
+`Element/Mist/Source/ForwardSecurity.rs` supplies the default forward allowlist.
+Queries for names inside `editor.land` are answered by the local zone; other
+names pass through this allowlist.
 
-| Domain | Purpose | Status |
-| -------- | -------- | -------- |
+| Domain               | Purpose             | Status                |
+| -------------------- | ------------------- | --------------------- |
 | `update.editor.land` | Application updates | Forwarded to upstream |
-| All other domains | Any other purpose | Return `REFUSED` |
+| All other domains    | Any other purpose   | Return `REFUSED`      |
 
 The shipped allowlist authorizes one forwarded domain. A query for any other
 external name is refused rather than answered with `NXDOMAIN`.
@@ -650,7 +649,7 @@ consumed by `Mountain`, `Air`, and any other element that speaks `gRPC`.
 | -------------------------------- | ---------------------------------------------------------- |
 | `Element/Vine/Proto/Vine.proto`  | Core service contracts (ExtensionHost, BackgroundServices) |
 | `Element/Vine/build.rs`          | `prost-build` codegen invocation                           |
-| `Element/Vine/Source/Library.rs` | Re-exports compiled types for consumers                   |
+| `Element/Vine/Source/Library.rs` | Re-exports compiled types for consumers                    |
 
 Protocol evolution is centralised here - adding or changing an RPC updates one
 `.proto` file and all consumers rebuild against the new stubs.
@@ -730,8 +729,8 @@ The `channel` floats on `nightly`; the source carries no dated pin.
 ### Rust Edition 🦀
 
 All `Rust` crates use edition 2024 (`Rust` nightly), matching the
-`[workspace.package]` value in `Cargo.toml`. Individual crates declare the
-same edition in their own manifests.
+`[workspace.package]` value in `Cargo.toml`. Individual crates declare the same
+edition in their own manifests.
 
 ---
 

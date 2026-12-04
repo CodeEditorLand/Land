@@ -844,13 +844,13 @@ All connection state changes are logged via the `dev_log!` system at
 
 Protocol definitions currently reside in consuming components:
 
-| File          | Location                                                 | Purpose                                           |
-| ------------- | -------------------------------------------------------- | ------------------------------------------------- |
-| `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                          | Core `Mountain`<->`Cocoon` `gRPC` services        |
-| `Grove.proto` | `Element/Grove/Proto/Grove.proto`                        | Grove-specific WASM hosting extensions            |
-| Server impl   | `Element/Mountain/Source/Vine/`                          | Rust `gRPC` server (`tonic`, consumes Vine stubs) |
-| Client impl   | `Element/Cocoon/Source/Services/Mountain/gRPC/Client.ts` | TypeScript `gRPC` client                          |
-| RouteManifest | `Maintain/Script/GenerateRouteManifest.sh` (build-time) | Emits the routing tier enumeration into `Element/Cocoon/Source/Generated/RouteManifest.ts` |
+| File          | Location                                                 | Purpose                                                                                    |
+| ------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                          | Core `Mountain`<->`Cocoon` `gRPC` services                                                 |
+| `Grove.proto` | `Element/Grove/Proto/Grove.proto`                        | Grove-specific WASM hosting extensions                                                     |
+| Server impl   | `Element/Mountain/Source/Vine/`                          | Rust `gRPC` server (`tonic`, consumes Vine stubs)                                          |
+| Client impl   | `Element/Cocoon/Source/Services/Mountain/gRPC/Client.ts` | TypeScript `gRPC` client                                                                   |
+| RouteManifest | `Maintain/Script/GenerateRouteManifest.sh` (build-time)  | Emits the routing tier enumeration into `Element/Cocoon/Source/Generated/RouteManifest.ts` |
 
 ### Code Generation ⚙️
 
@@ -866,8 +866,8 @@ fn main() {
 }
 ```
 
-TypeScript types are emitted using `protoc-gen-ts` and checked into the
-`Cocoon` source tree as compiled artifacts.
+TypeScript types are emitted using `protoc-gen-ts` and checked into the `Cocoon`
+source tree as compiled artifacts.
 
 ---
 

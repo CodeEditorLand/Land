@@ -49,7 +49,14 @@ target
 # ---------------------------------------------------------------------------
 # Rustdoc + cargo-doc output
 # ---------------------------------------------------------------------------
-**/Documentation/Rust/**
+# Rustdoc output only. Documentation/Rust/README.md and the sibling prose are
+# hand-written and must be formatted; only the generated trees are skipped.
+**/Documentation/Rust/doc/**
+**/Documentation/Rust/debug/**
+**/Documentation/Rust/release/**
+
+# Vendored upstream modules - third-party docs, never reformatted.
+**/Documentation/Module/**
 
 # ---------------------------------------------------------------------------
 # JS/TS build + cache trees

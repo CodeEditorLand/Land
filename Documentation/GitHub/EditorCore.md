@@ -5,8 +5,8 @@ covers the `Wind` service layer architecture, workbench variant system, command
 dispatch, and the VS Code API coverage split across `Mountain`, `Cocoon`, and
 `Sky`/`Wind`.
 
-Each section below restates its own context, so the document survives being
-read out of order. Every source path is a link to its canonical location on the
+Each section below restates its own context, so the document survives being read
+out of order. Every source path is a link to its canonical location on the
 `Current` branch of the repository that owns it.
 
 ---
@@ -55,8 +55,11 @@ subsystem knows which repository to open.
 | Native dialogs    | Electron dialog API          | `Tauri` dialog plugin              |
 | Window management | Electron BrowserWindow       | `Tauri` Window                     |
 
-The `Wind` column resolves to [`Wind/Source/`](https://github.com/CodeEditorLand/Wind/tree/Current/Source), the `Mountain`
-column to the [`Mountain`](https://github.com/CodeEditorLand/Mountain/tree/Current) repository, and the extension host column to
+The `Wind` column resolves to
+[`Wind/Source/`](https://github.com/CodeEditorLand/Wind/tree/Current/Source),
+the `Mountain` column to the
+[`Mountain`](https://github.com/CodeEditorLand/Mountain/tree/Current)
+repository, and the extension host column to
 [`Cocoon`](https://github.com/CodeEditorLand/Cocoon/tree/Current).
 
 ### Workbench Loading Sequence 🚀
@@ -146,8 +149,8 @@ Wind/Source/Effect/<Service>/
 > Some directories (e.g., `WorkbenchActivity/`) follow a flatter layout where
 > `Implementation/` contains the bridge shape and live implementation, and
 > `index.ts` replaces `<Service>.ts` as the barrel. The `Generated/` directory
-> held upstream VS Code service wrappers (I<Interface>Upstream.ts) emitted during
-> source sync.
+> held upstream VS Code service wrappers (I<Interface>Upstream.ts) emitted
+> during source sync.
 
 > [!IMPORTANT]
 >
@@ -156,10 +159,11 @@ Wind/Source/Effect/<Service>/
 > code out of `Source/Effect/` and removed the `effect` dependency from Wind's
 > `package.json`. On `Current`, the live transport code sits in
 > [`Wind/Source/Service/`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service),
-> while [`Wind/Source/Effect/`](https://github.com/CodeEditorLand/Wind/tree/Current/Source)
+> while
+> [`Wind/Source/Effect/`](https://github.com/CodeEditorLand/Wind/tree/Current/Source)
 > still holds the `Workbench*` service domains. The `Generated/` and
-> `Effect/Layers/` directories named above are absent on `Current`; the surviving
-> entry point is
+> `Effect/Layers/` directories named above are absent on `Current`; the
+> surviving entry point is
 > [`Wind/Source/Function/Install.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Function/Install.ts).
 
 ### Service Catalog 🧩
@@ -259,14 +263,14 @@ capability without reading the whole list.
 describes - one file resolves a channel name to a `Mountain` route, one performs
 the invoke, and one answers the channels **Land** does not implement.
 
-| File                                                                                        | Role                                                          |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| [`TauriMainProcessService.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts)                 | Drop-in replacement for VS Code's `ElectronIPCMainProcessService` |
-| [`ChannelRouteMap.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/ChannelRouteMap.ts)                                 | Maps a VS Code channel name to a `Mountain` method prefix     |
-| [`MountainInvoke.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/MountainInvoke.ts)                                   | Performs the `Tauri` invoke and forwards to `Cocoon`          |
-| [`StubChannels.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/StubChannels.ts)                                       | Static answers for shared-process channels with no native path |
-| [`MistWebSocketTransport.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/MistWebSocketTransport.ts)                   | `Mist` WebSocket transport, gated off by default              |
-| [`Trace.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/Trace.ts)                                                     | `performance.mark()` tracing with no console output           |
+| File                                                                                                                          | Role                                                              |
+| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| [`TauriMainProcessService.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts) | Drop-in replacement for VS Code's `ElectronIPCMainProcessService` |
+| [`ChannelRouteMap.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/ChannelRouteMap.ts)                 | Maps a VS Code channel name to a `Mountain` method prefix         |
+| [`MountainInvoke.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/MountainInvoke.ts)                   | Performs the `Tauri` invoke and forwards to `Cocoon`              |
+| [`StubChannels.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/StubChannels.ts)                       | Static answers for shared-process channels with no native path    |
+| [`MistWebSocketTransport.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/MistWebSocketTransport.ts)   | `Mist` WebSocket transport, gated off by default                  |
+| [`Trace.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/Trace.ts)                                     | `performance.mark()` tracing with no console output               |
 
 **[`Wind/Source/Service/MountainInvoke.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/MountainInvoke.ts)**
 
@@ -287,9 +291,9 @@ export async function InvokeMountain(
 
 ## Service Composition and Layer Stacks 🧩
 
-**What layer composition does:** it wires the individual service
-implementations into one dependency-checked graph, so the workbench can resolve
-any service knowing its dependencies are already satisfied.
+**What layer composition does:** it wires the individual service implementations
+into one dependency-checked graph, so the workbench can resolve any service
+knowing its dependencies are already satisfied.
 
 `Wind` services compose into Layer stacks using `Effect-TS`'s Layer system. Each
 Layer is a collection of service implementations wired together through
@@ -298,8 +302,8 @@ Layer is a collection of service implementations wired together through
 ### Layer Stack Architecture 🧩
 
 **What the stack does:** it selects one backend family - `Tauri`, Electron or
-Test - and merges that family's service implementations into a single root
-layer the runtime is built from.
+Test - and merges that family's service implementations into a single root layer
+the runtime is built from.
 
 **`Layer stack composition`**
 
@@ -355,8 +359,8 @@ Wind/Source/Effect/Layers/index.ts
 > [!NOTE]
 >
 > The entry point that survives on `Current` is
-> [`Wind/Source/Function/Install.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Function/Install.ts), which
-> re-exports from
+> [`Wind/Source/Function/Install.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Function/Install.ts),
+> which re-exports from
 > [`Install/Function/Install.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Function/Install/Function/Install.ts).
 
 ### Layer Composition 🧩
@@ -404,9 +408,9 @@ dependency produces a `TypeScript` type error.
 
 ### TierIPC Routing ⚙️
 
-**What TierIPC routing does:** it chooses, per call, whether a channel invocation
-is served by `Mountain` in `Rust` or forwarded to `Cocoon` over `gRPC` - and it
-lets individual subsystems opt out of the global default.
+**What TierIPC routing does:** it chooses, per call, whether a channel
+invocation is served by `Mountain` in `Rust` or forwarded to `Cocoon` over
+`gRPC` - and it lets individual subsystems opt out of the global default.
 
 `TauriMainProcessService` reads the `TierIPC` env var (from `.env.Land` via
 `turbo.json` `globalEnv`) to select the IPC backend at runtime. It also supports
@@ -453,8 +457,9 @@ const _TierWebSocket: string = _ReadTier("WebSocket") ?? "Disabled";
 > the contract and the constants are where it is enforced.
 
 The tier vocabulary is declared in
-[`Wind/Source/Utility/Tier.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Utility/Tier.ts), which mirrors
-`Cocoon`'s copy so both sides of the bridge agree on the value set.
+[`Wind/Source/Utility/Tier.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Utility/Tier.ts),
+which mirrors `Cocoon`'s copy so both sides of the bridge agree on the value
+set.
 
 ### ManagedRuntime ⚡
 
@@ -476,8 +481,8 @@ module-singleton `ManagedRuntime` wrapping `LandWorkbenchLayer`:
 
 > [!IMPORTANT]
 >
-> This module belongs to the pre-migration `Source/Effect/` tree described
-> above and has no tracked counterpart on `Current`.
+> This module belongs to the pre-migration `Source/Effect/` tree described above
+> and has no tracked counterpart on `Current`.
 
 ---
 
@@ -508,8 +513,9 @@ speed or footprint.
 | **Bundled All**       | All four bundled variants | `debug-bundled-all`       | All workbenches in one Rollup pass         |
 
 Every profile in the third column is a case in
-[`Maintain/Debug/Build.sh`](https://github.com/CodeEditorLand/Land/tree/Current/Maintain/Debug/Build.sh), with the release
-counterparts in [`Maintain/Release/Build.sh`](https://github.com/CodeEditorLand/Land/tree/Current/Maintain/Release/Build.sh).
+[`Maintain/Debug/Build.sh`](https://github.com/CodeEditorLand/Land/tree/Current/Maintain/Debug/Build.sh),
+with the release counterparts in
+[`Maintain/Release/Build.sh`](https://github.com/CodeEditorLand/Land/tree/Current/Maintain/Release/Build.sh).
 
 **`Terminal`**
 
@@ -559,8 +565,8 @@ variants are bundled through Vite/Astro (see `Bundled/<Variant>/Layout.astro`).
 > [!NOTE]
 >
 > The four bundled layouts live under
-> [`Sky/Source/Workbench/Bundled/`](https://github.com/CodeEditorLand/Sky/tree/Current/Source/Workbench/Bundled) as `Browser`,
-> `Electron`, `Sessions` and `Workbench`.
+> [`Sky/Source/Workbench/Bundled/`](https://github.com/CodeEditorLand/Sky/tree/Current/Source/Workbench/Bundled)
+> as `Browser`, `Electron`, `Sessions` and `Workbench`.
 
 ---
 
@@ -762,8 +768,8 @@ to `Mountain` for native `Rust` execution. This provides:
 - Zero-copy buffer handling
 
 On the `Wind` side the equivalent interception point is
-[`Wind/Source/Shim/IPCInterceptor.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/IPCInterceptor.ts), which
-is gated behind `TierShim`.
+[`Wind/Source/Shim/IPCInterceptor.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/IPCInterceptor.ts),
+which is gated behind `TierShim`.
 
 **[`Wind/Source/Service/TauriMainProcessService.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service/TauriMainProcessService.ts)**
 
@@ -802,16 +808,16 @@ Status symbols:
 detail this chapter deliberately stops short of, with both the in-tree path and
 its canonical URL.
 
-| Document                                                                              | Scope                                            |
-| --------------------------------------------------------------------------------------- | ------------------------------------------------ |
-| [Architecture](Architecture.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Architecture.md) | System architecture overview                     |
-| [BuildPipeline](BuildPipeline.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/BuildPipeline.md) | Build pipeline                                   |
-| [Polyfills](Polyfills.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Polyfills.md)         | Compatibility shims and initialization layers    |
-| [RustInfrastructure](RustInfrastructure.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/RustInfrastructure.md) | `Rust` backend components                        |
-| [InterComponentProtocol](InterComponentProtocol.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/InterComponentProtocol.md) | `gRPC` protocol specification                    |
-| [VSCode-API-Coverage-Matrix](VSCode-API-Coverage-Matrix.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/VSCode-API-Coverage-Matrix.md) | Comprehensive API status                         |
-| [Workflow/ApplicationStartupAndHandshake](Workflow/ApplicationStartupAndHandshake.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Workflow/ApplicationStartupAndHandshake.md) | Startup and handshake walkthrough                |
-| [Workflow/CreatingAndInteractingWithAWebviewPanel](Workflow/CreatingAndInteractingWithAWebviewPanel.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAWebviewPanel.md) | Webview panel walkthrough                        |
+| Document                                                                                                                                                                                                                                            | Scope                                         |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| [Architecture](Architecture.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Architecture.md)                                                                                                             | System architecture overview                  |
+| [BuildPipeline](BuildPipeline.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/BuildPipeline.md)                                                                                                          | Build pipeline                                |
+| [Polyfills](Polyfills.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Polyfills.md)                                                                                                                      | Compatibility shims and initialization layers |
+| [RustInfrastructure](RustInfrastructure.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/RustInfrastructure.md)                                                                                           | `Rust` backend components                     |
+| [InterComponentProtocol](InterComponentProtocol.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/InterComponentProtocol.md)                                                                               | `gRPC` protocol specification                 |
+| [VSCode-API-Coverage-Matrix](VSCode-API-Coverage-Matrix.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/VSCode-API-Coverage-Matrix.md)                                                                   | Comprehensive API status                      |
+| [Workflow/ApplicationStartupAndHandshake](Workflow/ApplicationStartupAndHandshake.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Workflow/ApplicationStartupAndHandshake.md)                            | Startup and handshake walkthrough             |
+| [Workflow/CreatingAndInteractingWithAWebviewPanel](Workflow/CreatingAndInteractingWithAWebviewPanel.md) - [canonical](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/Workflow/CreatingAndInteractingWithAWebviewPanel.md) | Webview panel walkthrough                     |
 
 ---
 

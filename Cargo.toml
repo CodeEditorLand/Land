@@ -66,7 +66,7 @@ async-trait = { version = "0.1.89" }
 base64 = { version = "0.22.1" }
 bincode = { version = "=2.0.1", features = [
 	"serde",
-] } # TODO: DO NOT UPGRADE TO 3.0.0
+] }  # TODO: DO NOT UPGRADE TO 3.0.0
 brotli = { version = "8.0.2" }
 bytes = { version = "1.11.1" }
 chrono = { version = "0.4.44", default-features = false, features = [
@@ -205,6 +205,10 @@ rustls-pki-types = { version = "1.14.1" }
 x509-parser = { version = "0.18.1" }
 
 [workspace.metadata]
+[workspace.metadata.docs.rs]
+cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
 
 [workspace.package]
 authors = ["Source 🖋️ Open 👐🏻 <Source/Open@Editor.Land>"]
@@ -217,11 +221,6 @@ publish = false
 readme = "README.md"
 repository = "https://github.com/CodeEditorLand/Land"
 rust-version = "1.95.0"
-
-[workspace.metadata.docs.rs]
-cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
-all-features = true
-rustdoc-args = ["--cfg", "docsrs"]
 
 [profile.release]
 # Performance + size - these compose well; documented effects below.
@@ -264,16 +263,16 @@ opt-level = 0
 codegen-units = 256
 debug = false
 
+[profile.dev]
+opt-level = 0
+debug = true
+
 # Same logic for the dev profile - build scripts at opt-level 0
 # are negligibly slower at runtime but compile much faster.
 [profile.dev.build-override]
 opt-level = 0
 codegen-units = 256
 debug = false
-
-[profile.dev]
-opt-level = 0
-debug = true
 
 [profile.test]
 inherits = "dev"

@@ -1,10 +1,11 @@
 # Code of Conduct
 
-[README.md](README.md) - [Documentation/GitHub/README.md](Documentation/GitHub/README.md)
+[README.md](README.md) -
+[Documentation/GitHub/README.md](Documentation/GitHub/README.md)
 
 Welcome to our community! This is the Code of Conduct for the
-[`Land`](https://github.com/CodeEditorLand/Land/tree/Current) code editor and for
-every `Element` repository in the `Land` ecosystem.
+[`Land`](https://github.com/CodeEditorLand/Land/tree/Current) code editor and
+for every `Element` repository in the `Land` ecosystem.
 
 It answers four questions:
 
@@ -91,10 +92,10 @@ acceptable behavior. They will take appropriate and fair corrective action in
 response to any behavior they deem inappropriate, threatening, offensive, or
 harmful.
 
-That action may include removing, editing, or rejecting comments, commits,
-code, wiki edits, issues, and other contributions that do not align with this
-Code of Conduct. Community leaders will communicate reasons for moderation
-decisions when appropriate.
+That action may include removing, editing, or rejecting comments, commits, code,
+wiki edits, issues, and other contributions that do not align with this Code of
+Conduct. Community leaders will communicate reasons for moderation decisions
+when appropriate.
 
 ## Scope 🌐
 
@@ -210,12 +211,12 @@ community.
 This Code of Conduct is one of four governance files kept at the root of the
 `Land` repository.
 
-| Document | Purpose |
-| -------- | ------- |
+| Document                                                                                       | Purpose                                                  |
+| ---------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
 | [`CODE_OF_CONDUCT.md`](https://github.com/CodeEditorLand/Land/tree/Current/CODE_OF_CONDUCT.md) | This document: community standards and their enforcement |
-| [`CONTRIBUTING.md`](https://github.com/CodeEditorLand/Land/tree/Current/CONTRIBUTING.md) | How to propose and submit a change |
-| [`SECURITY.md`](https://github.com/CodeEditorLand/Land/tree/Current/SECURITY.md) | Private reporting of security vulnerabilities |
-| [`LICENSE`](https://github.com/CodeEditorLand/Land/tree/Current/LICENSE) | The terms the project is released under |
+| [`CONTRIBUTING.md`](https://github.com/CodeEditorLand/Land/tree/Current/CONTRIBUTING.md)       | How to propose and submit a change                       |
+| [`SECURITY.md`](https://github.com/CodeEditorLand/Land/tree/Current/SECURITY.md)               | Private reporting of security vulnerabilities            |
+| [`LICENSE`](https://github.com/CodeEditorLand/Land/tree/Current/LICENSE)                       | The terms the project is released under                  |
 
 **`Governance`**
 
