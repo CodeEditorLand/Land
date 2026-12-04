@@ -82,7 +82,10 @@ def IsVendoredFork(Parts: tuple[str, ...]) -> bool:
 	"""
 	for Index in range(len(Parts) - 2):
 		if Parts[Index] == "Dependency" and Parts[Index + 2] == "Dependency":
-			return True
+			# A file sitting directly inside Dependency/<vendor>/Dependency/ is
+			# a wrapper this repository owns and does format; only paths deeper
+			# than that segment are vendored forks.
+			return Index + 3 < len(Parts) - 1
 	return False
 
 

@@ -31,6 +31,65 @@ Current=$(cd -- "$(dirname -- "$0")" >/dev/null 2>&1 && pwd)
 Root="$Current/.."
 
 #===============================================================================
+# Tree Walk
+#===============================================================================
+#
+# Every pass below walks the tree. `find . -not -path ...` only filters what
+# find prints: it still descends into Dependency/, node_modules/, Target/ and
+# the rest, then discards the entries. Measured on this tree, that is ~588k
+# entries visited per pass against ~86k that matter, and the same walk runs
+# five times.
+#
+# `-prune` stops the descent at the directory itself, which is where the time
+# goes. Names are matched at any depth. The path-specific entries at the end
+# cover directories whose bare name is too generic to prune everywhere.
+#
+# Dependency/ is not pruned wholesale: `Dependency/<Vendor>/README.md` and
+# `Dependency/<Vendor>/Dependency/README.md` are wrapper files this repo owns
+# and does format. Only the fork subtree below the second Dependency segment
+# is vendored. `Prune all` prunes the whole tree, which is what the Rust pass
+# needs to match rustfmt.toml's `ignore = ["Dependency/"]`.
+#
+# shellcheck disable=SC2046
+Prune() {
+	if [ "$1" = "all" ]; then
+		\printf '%s\n' -name Dependency -o
+	fi
+
+	\printf '%s\n' \
+		-path '*/Dependency/*/Dependency/*' -o \
+		-name node_modules -o \
+		-name .git -o \
+		-name Target -o \
+		-name target -o \
+		-name Archive -o \
+		-name dist -o \
+		-name bin -o \
+		-name Generated -o \
+		-name .generated -o \
+		-name gen -o \
+		-name .turbo -o \
+		-name .astro -o \
+		-name .next -o \
+		-name .swc -o \
+		-name .parcel-cache -o \
+		-name .eslintcache -o \
+		-name .cache -o \
+		-name .fingerprint -o \
+		-name incremental -o \
+		-name deps -o \
+		-name NODE -o \
+		-path '*/Documentation/Rust/doc' -o \
+		-path '*/Documentation/Rust/debug' -o \
+		-path '*/Documentation/Rust/release' -o \
+		-path '*/tauri-codegen-assets'
+}
+
+# Cores to use for the batched passes. xargs needs a positive integer.
+Parallel=$( (\command -v nproc >/dev/null 2>&1 && \nproc) ||
+	\sysctl -n hw.ncpu 2>/dev/null || \echo 4)
+
+#===============================================================================
 # Format Functions
 #===============================================================================
 
@@ -54,35 +113,9 @@ FormatLineEndings() {
 	# Convert CRLF -> LF on every text file. dos2unix skips binary files
 	# automatically. Exclude vendored, build output, and generated paths.
 	#
-	# shellcheck disable=SC2038
-	\find . -type f \
-		-not -path "*/Dependency/*/Dependency/*" \
-		-not -path "*/node_modules/*" \
-		-not -path "*/.git/*" \
-		-not -path "*/Target/*" \
-		-not -path "*/target/*" \
-		-not -path "*/Archive/*" \
-		-not -path "*/SideCar/*/NODE/*" \
-		-not -path "*/Documentation/Rust/doc/*" \
-		-not -path "*/Documentation/Rust/debug/*" \
-		-not -path "*/Documentation/Rust/release/*" \
-		-not -path "*/tauri-codegen-assets/*" \
-		-not -path "*/.fingerprint/*" \
-		-not -path "*/incremental/*" \
-		-not -path "*/deps/*" \
-		-not -path "*/.turbo/*" \
-		-not -path "*/.astro/*" \
-		-not -path "*/.next/*" \
-		-not -path "*/.swc/*" \
-		-not -path "*/.parcel-cache/*" \
-		-not -path "*/.eslintcache/*" \
-		-not -path "*/.cache/*" \
-		-not -path "*/dist/*" \
-		-not -path "*/Generated/*" \
-		-not -path "*/.generated/*" \
-		-not -path "*/gen/*" \
-		-not -path "*/bin/*" |
-		\xargs \dos2unix -q
+	# shellcheck disable=SC2046
+	\find . \( $(Prune) \) -prune -o -type f -print0 |
+		\xargs -0 -n 200 -P "$Parallel" \dos2unix -q
 
 	\echo ""
 	\echo "Line ending conversion complete."
@@ -111,34 +144,9 @@ FormatShell() {
 	# shfmt reads .editorconfig for indent style/size automatically.
 	# Exclude vendored, build output, generated, and Tauri-specific paths.
 	#
-	# shellcheck disable=SC2038
-	\find . -name "*.sh" \
-		-not -path "*/Dependency/*/Dependency/*" \
-		-not -path "*/node_modules/*" \
-		-not -path "*/.git/*" \
-		-not -path "*/Target/*" \
-		-not -path "*/target/*" \
-		-not -path "*/SideCar/*/NODE/*" \
-		-not -path "*/Documentation/Rust/doc/*" \
-		-not -path "*/Documentation/Rust/debug/*" \
-		-not -path "*/Documentation/Rust/release/*" \
-		-not -path "*/.fingerprint/*" \
-		-not -path "*/incremental/*" \
-		-not -path "*/deps/*" \
-		-not -path "*/tauri-codegen-assets/*" \
-		-not -path "*/.turbo/*" \
-		-not -path "*/.astro/*" \
-		-not -path "*/.next/*" \
-		-not -path "*/.swc/*" \
-		-not -path "*/.parcel-cache/*" \
-		-not -path "*/.eslintcache/*" \
-		-not -path "*/.cache/*" \
-		-not -path "*/dist/*" \
-		-not -path "*/Generated/*" \
-		-not -path "*/.generated/*" \
-		-not -path "*/gen/*" \
-		-not -path "*/bin/*" |
-		\xargs \shfmt -w
+	# shellcheck disable=SC2046
+	\find . \( $(Prune) \) -prune -o -type f -name "*.sh" -print0 |
+		\xargs -0 -n 50 -P "$Parallel" \shfmt -w
 
 	\echo ""
 	\echo "Shell formatting complete."
@@ -239,29 +247,15 @@ FormatRust() {
 	# any crate's module graph (orphan files, planned modules not yet wired
 	# into a crate root). Exclusion list mirrors rustfmt.toml `ignore`.
 	#
-	# shellcheck disable=SC2038
-	# shellcheck disable=SC2016
-	\find . -name "*.rs" \
-		-not -path "*/Dependency/*/Dependency/*" \
-		-not -path "*/node_modules/*" \
-		-not -path "*/.git/*" \
-		-not -path "*/Target/*" \
-		-not -path "*/target/*" \
-		-not -path "*/.fingerprint/*" \
-		-not -path "*/incremental/*" \
-		-not -path "*/deps/*" \
-		-not -path "*/tauri-codegen-assets/*" \
-		-not -path "*/Documentation/Rust/doc/*" \
-		-not -path "*/Documentation/Rust/debug/*" \
-		-not -path "*/Documentation/Rust/release/*" \
-		-not -path "*/Archive/*" \
-		-not -path "*/Generated/*" \
-		-not -path "*/.generated/*" \
-		-not -path "*/gen/*" \
-		-not -path "*/SideCar/*/NODE/*" |
-		\xargs -I {} \sh -c \
-			'rustup run nightly rustfmt --config-path rustfmt.toml "$1" 2>/dev/null || true' \
-			-- {}
+	# Resolve the nightly binary once. Calling `rustup run nightly rustfmt`
+	# per file pays the rustup proxy spawn on top of the rustfmt spawn.
+	Rustfmt=$(rustup which --toolchain nightly rustfmt 2>/dev/null ||
+		\echo "rustfmt")
+
+	# shellcheck disable=SC2046
+	\find . \( $(Prune all) \) -prune -o -type f -name "*.rs" -print0 |
+		\xargs -0 -n 25 -P "$Parallel" "$Rustfmt" \
+			--config-path rustfmt.toml 2>/dev/null || rue
 
 	\echo ""
 	\echo "Rust formatting complete."
