@@ -9,12 +9,16 @@ export default {
 
 		"./index.html",
 
+		// @ts-ignore
 		`${__dirname}/**/*.vue`,
 
+		// @ts-ignore
 		`${__dirname}/frontend/**/*.{css,html,ts,js}`,
 
+		// @ts-ignore
 		`${__dirname}/src/main.js`,
 
+		// @ts-ignore
 		`${__dirname}/src/{components,views}/**/*.js`,
 	],
 
