@@ -1,4 +1,4 @@
-# requirements
+# Require
 
 What this tree needs installed before `Maintain/Update.sh` can work, declared
 once, in JSON.
@@ -11,8 +11,8 @@ once, in JSON.
 | `../requirements.txt` | the Python side (ruff) and the human notes about system tools                                              |
 
 ```sh
-sh requirements/Install.sh            # report
-sh requirements/Install.sh --install  # install what is missing
+sh Require/Install.sh            # report
+sh Require/Install.sh --install  # install what is missing
 ```
 
 A probe is both the presence check and the version report, so the output is the

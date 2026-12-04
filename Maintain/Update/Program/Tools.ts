@@ -1,7 +1,7 @@
 /**
  * Maintain/Update/Program/Tools.ts - the binaries the update pass needs.
  *
- * requirements/Binaries.json and requirements/Packages.json declare them,
+ * Require/Binaries.json and Require/Packages.json declare them,
  * pinned, with a probe and a per-platform installer. This module is the only
  * reader: `tools` reports what is present, `tools --install` installs what is
  * missing at the declared version.
@@ -57,7 +57,7 @@ const Read = <T>(Path: string, Key: string): T[] => {
 };
 
 export const Load = (LandRoot: string): Requirements => {
-	const Base = join(LandRoot, "requirements");
+	const Base = join(LandRoot, "Require");
 	return {
 		binaries: Read<Binary>(join(Base, "Binaries.json"), "binaries"),
 		packages: Read<Package>(join(Base, "Packages.json"), "packages"),

@@ -125,6 +125,6 @@ the git query takes ~1-3 s. Cold OS caches still make the first run slower.
 
 ## Requirements
 
-`Land/requirements/` declares the tooling (`Binaries.json`, `Packages.json`).
-`sh requirements/Install.sh --install` installs what is missing, at the pinned
+`Land/Require/` declares the tooling (`Binaries.json`, `Packages.json`).
+`sh Require/Install.sh --install` installs what is missing, at the pinned
 version.

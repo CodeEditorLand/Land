@@ -101,7 +101,7 @@ const main = async () => {
 	}
 
 	if (Command === "tools") {
-		Banner("Update: requirements");
+		Banner("Update: Require");
 		const Requirements = LoadTools(LandRoot);
 		if (Flags_.get("install") === "true") {
 			for (const Package of [...Requirements.packages]) {

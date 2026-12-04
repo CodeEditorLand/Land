@@ -36,7 +36,7 @@ LandRoot="$(cd -- "$ScriptDir/.." >/dev/null 2>&1 && pwd)"
 Program="$ScriptDir/Update/Program/Index.ts"
 
 if ! command -v node >/dev/null 2>&1; then
-	echo "Update: node is required (see requirements/Binaries.json)." >&2
+	echo "Update: node is required (see Require/Binaries.json)." >&2
 	exit 1
 fi
 
