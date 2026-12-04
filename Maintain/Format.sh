@@ -263,10 +263,15 @@ FormatPython() {
 	\echo "========================================"
 	\echo ""
 
-	if ! \command -v ruff >/dev/null 2>&1; then
+	# Resolve ruff from PATH, then from the uv/pipx tool directory: a tool
+	# installed with `uv tool install ruff` lives in ~/.local/bin, which is
+	# not on PATH for every shell that runs this script.
+	Ruff=$(\command -v ruff 2>/dev/null || \echo "$HOME/.local/bin/ruff")
+
+	if [ ! -x "$Ruff" ]; then
 		\echo "Warning: ruff is not installed - skipping Python formatting."
 		\echo "  macOS:  brew install ruff"
-		\echo "  Linux:  pipx install ruff  /  pip install ruff"
+		\echo "  Linux:  uv tool install ruff  /  pipx install ruff"
 		\echo "  https://docs.astral.sh/ruff/"
 		\echo ""
 		# Not fatal: the combined run must still reach Rust and Markdown.
@@ -277,8 +282,8 @@ FormatPython() {
 
 	# ruff reads pyproject.toml, whose extend-exclude covers Dependency,
 	# Target, node_modules and the generated trees.
-	\ruff format . || \true
-	\ruff check --fix . || \true
+	"$Ruff" format . || 	rue
+	"$Ruff" check --fix . || 	rue
 
 	\echo ""
 	\echo "Python formatting complete."

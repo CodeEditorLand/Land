@@ -46,6 +46,11 @@ docstring-code-format = true
 # Keep the rule set small: this repository's Python is tooling, not a package.
 select = ["E", "F", "W", "I"]
 
+# W191 lints against tabs, which is exactly the indent style the formatter is
+# configured to emit (and what .editorconfig asks for). The two cannot both be
+# satisfied, so the lint rule yields to the formatter.
+ignore = ["W191"]
+
 [tool.ruff.lint.isort]
 
 # One import per line, matching the TypeScript convention.

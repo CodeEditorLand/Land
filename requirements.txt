@@ -27,6 +27,14 @@
 #   Linux:  apt install shfmt  /  go install mvdan.cc/sh/v3/cmd/shfmt@latest
 #   https://github.com/mvdan/sh
 #
+# ruff      - Python formatter + linter (Maintain/Format.sh python)
+#   macOS:  brew install ruff
+#   Linux:  uv tool install ruff  /  pipx install ruff
+#   https://docs.astral.sh/ruff/
+#   Maintain/Format.sh resolves it from PATH, then from ~/.local/bin, so a
+#   uv/pipx install works without touching the shell profile.
+ruff==0.17.6
+#
 # rustup    - Rust toolchain manager; rust-toolchain.toml auto-provisions
 #             the nightly toolchain on first use
 #   https://rustup.rs
