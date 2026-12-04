@@ -72,8 +72,9 @@ export default {
 		// package.json field ordering, alongside packagejson above.
 		"prettier-plugin-pkg",
 
-		// Shell script support
-		"prettier-plugin-sh",
+		// Shell scripts are owned by shfmt (`dum Format shell`), not by
+		// Prettier: the two disagree on redirection spacing and would fight.
+		// *.sh / *.bash are listed in .prettierignore for the same reason.
 
 		// Svelte components (the override below selects the parser).
 		"prettier-plugin-svelte",

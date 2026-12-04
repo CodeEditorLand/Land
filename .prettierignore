@@ -111,6 +111,17 @@ Element/Output/Source/ESBuild/Output.js
 Element/*/Source/Configuration/ESBuild/*.js
 
 # ---------------------------------------------------------------------------
+# Shell scripts
+# ---------------------------------------------------------------------------
+# shfmt owns these (`dum Format shell`, and the editor's [shellscript]
+# formatter). Prettier's shell plugin puts a space after redirection operators
+# where shfmt does not, so two formatters on one file flip it back and forth.
+*.sh
+*.bash
+**/*.sh
+**/*.bash
+
+# ---------------------------------------------------------------------------
 # Frozen and vendored trees
 # ---------------------------------------------------------------------------
 Element/Cocoon/Archive/

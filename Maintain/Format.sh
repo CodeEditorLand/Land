@@ -216,7 +216,10 @@ FormatRust() {
 	# Pass 2: cargo fmt - formats every .rs file reachable via `mod`
 	# declarations from a crate root. Respects the rustfmt.toml `ignore`
 	# list automatically. nightly is pinned by rust-toolchain.toml.
-	\cargo +nightly fmt
+	#
+	# A failure here must not abort the script: pass 3 still has to run for
+	# orphan files, and Rust.py has already rewritten the tree by this point.
+	\cargo +nightly fmt || \echo "Warning: cargo +nightly fmt failed - continuing to the orphan pass."
 
 	# Pass 3: direct rustfmt - catches any .rs files that are NOT part of
 	# any crate's module graph (orphan files, planned modules not yet wired
@@ -261,11 +264,13 @@ FormatPython() {
 	\echo ""
 
 	if ! \command -v ruff >/dev/null 2>&1; then
-		\echo "Error: ruff is not installed."
+		\echo "Warning: ruff is not installed - skipping Python formatting."
 		\echo "  macOS:  brew install ruff"
 		\echo "  Linux:  pipx install ruff  /  pip install ruff"
 		\echo "  https://docs.astral.sh/ruff/"
-		\exit 1
+		\echo ""
+		# Not fatal: the combined run must still reach Rust and Markdown.
+		\return 0
 	fi
 
 	\cd "$Root"
