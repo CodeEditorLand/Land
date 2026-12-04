@@ -89,6 +89,24 @@ Prune() {
 Parallel=$( (\command -v nproc >/dev/null 2>&1 && \nproc) ||
 	\sysctl -n hw.ncpu 2>/dev/null || \echo 4)
 
+# Files Prettier owns when a mode needs an explicit glob rather than ".".
+Glob="**/*.{ts,tsx,mts,cts,js,mjs,cjs,jsx,json,jsonc,md,mdx,astro,svelte,toml,yml,yaml,css,scss,html}"
+
+# Run Prettier from the resolved entry point. The .bin shim is a symlink whose
+# target is not always executable; falling back to the package entry point
+# keeps the TS/JS/JSON/MD pass from silently skipping.
+Prettier() {
+	if [ -x "$Root/node_modules/.bin/prettier" ]; then
+		"$Root/node_modules/.bin/prettier" "$@"
+	elif [ -f "$Root/node_modules/prettier/bin/prettier.cjs" ]; then
+		node "$Root/node_modules/prettier/bin/prettier.cjs" "$@"
+	else
+		\echo "Prettier not found in node_modules - skipping."
+		\echo "Run: pnpm install"
+		return 1
+	fi
+}
+
 #===============================================================================
 # Format Functions
 #===============================================================================
@@ -110,8 +128,8 @@ FormatLineEndings() {
 
 	\cd "$Root"
 
-	# Convert CRLF -> LF on every text file. dos2unix skips binary files
-	# automatically. Exclude vendored, build output, and generated paths.
+	# Convert CRLF -> LF on every text file outside the pruned trees.
+	# dos2unix skips binary files automatically.
 	#
 	# shellcheck disable=SC2046
 	\find . \( $(Prune) \) -prune -o -type f -print0 |
@@ -142,7 +160,6 @@ FormatShell() {
 	\cd "$Root"
 
 	# shfmt reads .editorconfig for indent style/size automatically.
-	# Exclude vendored, build output, generated, and Tauri-specific paths.
 	#
 	# shellcheck disable=SC2046
 	\find . \( $(Prune) \) -prune -o -type f -name "*.sh" -print0 |
@@ -170,22 +187,10 @@ FormatPrettier() {
 	# block boundaries. Runs first so that Prettier can normalize the result.
 	\python3 "$Current/Format/TypeScript.py" --All
 
-	# Pass 2: Prettier - formats TS/JS/JSX/TSX/JSON/MD/CSS and everything
-	# else covered by prettier.config.js. || \true prevents file-level errors
-	# (e.g. plugin issues) from aborting the pipeline.
-	# The .bin shim is a symlink whose target is not always executable, so it
-	# is tried first and the real entry point is used when the shim is dead.
-	# Without the fallback the whole TS/JS/JSON/MD pass silently skips.
-	if [ -x "$Root/node_modules/.bin/prettier" ]; then
-		"$Root/node_modules/.bin/prettier" --write . \
-			--ignore-path ".prettierignore" || true
-	elif [ -f "$Root/node_modules/prettier/bin/prettier.cjs" ]; then
-		node "$Root/node_modules/prettier/bin/prettier.cjs" --write . \
-			--ignore-path ".prettierignore" || true
-	else
-		\echo "Prettier not found in node_modules - skipping."
-		\echo "Run: pnpm install"
-	fi
+	# Pass 2: Prettier - formats everything covered by prettier.config.js.
+	# A file-level failure (a plugin error, an unparsable file) must not abort
+	# the pipeline: Rust and Python still have to run.
+	Prettier --write . --ignore-path ".prettierignore" || :
 
 	\echo ""
 	\echo "Prettier formatting complete."
@@ -252,10 +257,15 @@ FormatRust() {
 	Rustfmt=$(rustup which --toolchain nightly rustfmt 2>/dev/null ||
 		\echo "rustfmt")
 
+	# rustfmt refuses to write a file whose `mod` declarations it cannot
+	# resolve ("Error writing files: failed to resolve mod ..."), leaving the
+	# pre-pass content in place. That failure used to be swallowed; capture it
+	# and show everything except the width-clamp notice.
 	# shellcheck disable=SC2046
 	\find . \( $(Prune all) \) -prune -o -type f -name "*.rs" -print0 |
 		\xargs -0 -n 25 -P "$Parallel" "$Rustfmt" \
-			--config-path rustfmt.toml 2>/dev/null || :
+			--config-path rustfmt.toml 2>"$RustLog" || :
+	\grep -v 'cannot have a value that exceeds' "$RustLog" >&2 || :
 
 	\echo ""
 	\echo "Rust formatting complete."
@@ -315,22 +325,11 @@ FormatGlob() {
 
 	\cd "$Root"
 
-	# Same shim-then-entry-point fallback as FormatPrettier: the .bin symlink's
-	# target is not always executable, and a dead shim would skip the pass.
-	if [ -x "$Root/node_modules/.bin/prettier" ]; then
-		"$Root/node_modules/.bin/prettier" \
-			--write \
-			"**/*.{ts,tsx,mts,cts,js,mjs,cjs,jsx,json,jsonc,md,mdx,astro,svelte,toml,yml,yaml,css,scss,html}" \
-			--ignore-path ".prettierignore" || true
-	elif [ -f "$Root/node_modules/prettier/bin/prettier.cjs" ]; then
-		node "$Root/node_modules/prettier/bin/prettier.cjs" \
-			--write \
-			"**/*.{ts,tsx,mts,cts,js,mjs,cjs,jsx,json,jsonc,md,mdx,astro,svelte,toml,yml,yaml,css,scss,html}" \
-			--ignore-path ".prettierignore" || true
-	else
-		\echo "Prettier not found in node_modules - skipping."
-		\echo "Run: pnpm install"
-	fi
+	# Same output as 'prettier --write .', but driven by an explicit glob so it
+	# can be pointed at a subset or run from an editor task. Excludes come from
+	# .prettierignore: node_modules, the vendored forks under
+	# Dependency/*/Dependency/, Target, generated trees and rustdoc output.
+	Prettier --write "$Glob" --ignore-path ".prettierignore" || :
 
 	\echo ""
 	\echo "Glob formatting complete."

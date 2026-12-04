@@ -22,6 +22,9 @@ Rules (state-machine, line-by-line):
   - Commas inside struct literals or closure bodies within a macro call
     (e.g. json!({ "k": V, }) or .map_err(|E| { Field: x, })) are left alone
     because RelativeBraceDepth > 0.
+  - Attribute lists (#[derive(...)], #![allow(...)]) are never touched. They
+    look like macro arguments to the paren guard, but rustfmt re-collapses any
+    blank line placed between their items, so inserting one is pure churn.
 
   After {
   -------
@@ -270,12 +273,24 @@ def Transform(Source: str, OpenBraceMaxDepth: int = 1) -> str:
 	BraceDepth = 0
 	BraceDepthImport = 0
 	InUseBlock = False
+	InAttribute = False
 
 	ParenOpenBraceStack: list[int] = []
 
 	for Index, Line in enumerate(LineList):
 		Scan = ScanLine(Line, MidBlockComment=BlockCommentOpen)
 		BlockCommentOpen = Scan["EndsInBlock"]
+
+		# Attribute lists (#[derive(...)], #![allow(...)]) are not macro calls.
+		# The comma rule below relaxes the paren guard for direct macro
+		# arguments, which would otherwise put a blank line between every
+		# attribute item - output rustfmt removes again on the next pass.
+		if not BlockCommentOpen and not Scan["EndsInStr"]:
+			StrippedAttribute = Line.strip()
+			if not InAttribute and re.match(r"\s*#!?\[", Line):
+				InAttribute = "]" not in StrippedAttribute
+			elif InAttribute and StrippedAttribute.startswith("]"):
+				InAttribute = False
 
 		if not BlockCommentOpen and not Scan["EndsInStr"]:
 			if re.match(r"\s*use\s+", Line):
@@ -320,6 +335,9 @@ def Transform(Source: str, OpenBraceMaxDepth: int = 1) -> str:
 		NextChain = bool(MatchChainContinue.match(NextLine))
 
 		if NextBlank or NextClosing or NextChain:
+			continue
+
+		if InAttribute:
 			continue
 
 		if Last in (";", "}", ")"):
