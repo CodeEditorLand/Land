@@ -231,7 +231,7 @@ FormatRust() {
 	# are at the ceiling by design, so that notice is noise: capture stderr,
 	# drop only that phrase, and still surface any other failure verbatim.
 	RustLog="${TMPDIR:-/tmp}/land-rustfmt.log"
-	\cargo +nightly fmt 2> "$RustLog" ||
+	\cargo +nightly fmt 2>"$RustLog" ||
 		\echo "Warning: cargo +nightly fmt failed - continuing to the orphan pass."
 	\grep -v 'cannot have a value that exceeds' "$RustLog" >&2 || :
 
