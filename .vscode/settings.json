@@ -2,11 +2,23 @@
 	"[astro]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode"
 	},
+	"[c]": {
+		"editor.defaultFormatter": "ms-vscode.cpptools"
+	},
+	"[jsonc]": {
+		"editor.defaultFormatter": "vscode.json-language-features"
+	},
+	"[python]": {
+		"editor.defaultFormatter": "charliermarsh.ruff"
+	},
 	"[rust]": {
 		"editor.defaultFormatter": "rust-lang.rust-analyzer"
 	},
 	"[shellscript]": {
 		"editor.defaultFormatter": "mkhl.shfmt"
+	},
+	"[svg]": {
+		"editor.defaultFormatter": "jock.svg"
 	},
 	"[toml]": {
 		"editor.defaultFormatter": "esbenp.prettier-vscode"
@@ -17,43 +29,43 @@
 	"editor.defaultFormatter": "esbenp.prettier-vscode",
 	"explorer.excludeGitIgnore": true,
 	"files.exclude": {
-		"**/.git": true,
-		"**/.svn": true,
-		"**/.hg": true,
 		"**/.DS_Store": true,
-		"**/Thumbs.db": true,
-		"**/CVS": true,
-		"**/.ruby-lsp": true,
-		"**/.trunk/*actions/": true,
-		"**/.trunk/*logs/": true,
-		"**/.trunk/*notifications/": true,
-		"**/.trunk/*out/": true,
-		"**/.trunk/*plugins/": true,
-		"**/cache": true,
-		"**/target": false,
-		"**/temp": true,
-		"**/tmp": true,
-		"**/vendor": true,
 		"**/.astro": true,
 		"**/.cache": true,
 		"**/.eslintcache": true,
 		"**/.fingerprint": true,
 		"**/.generated": true,
+		"**/.git": true,
+		"**/.hg": true,
 		"**/.next": true,
 		"**/.parcel-cache": true,
+		"**/.ruby-lsp": true,
+		"**/.svn": true,
 		"**/.swc": true,
+		"**/.trunk/*actions/": true,
+		"**/.trunk/*logs/": true,
+		"**/.trunk/*notifications/": true,
+		"**/.trunk/*out/": true,
+		"**/.trunk/*plugins/": true,
 		"**/.turbo": true,
+		"**/CVS": true,
+		"**/Dependency/*/Dependency/*/**": true,
 		"**/Documentation/Rust/debug": true,
 		"**/Documentation/Rust/doc": true,
 		"**/Documentation/Rust/release": true,
 		"**/Generated": true,
-		"**/gen": true,
 		"**/Target": false,
+		"**/Thumbs.db": true,
+		"**/cache": true,
 		"**/deps": true,
+		"**/gen": true,
 		"**/incremental": true,
-		"**/Dependency/*/Dependency/*/**": true,
 		"**/node_modules": true,
-		"**/tauri-codegen-assets": true
+		"**/target": false,
+		"**/tauri-codegen-assets": true,
+		"**/temp": true,
+		"**/tmp": true,
+		"**/vendor": true
 	},
 	"files.readonlyInclude": {
 		"**/Source/**/Generated/**": true
@@ -65,7 +77,6 @@
 		"**/.eslintcache/**": true,
 		"**/.fingerprint/**": true,
 		"**/.generated/**": true,
-		"**/gen/**": true,
 		"**/.git/objects/**": true,
 		"**/.git/subtree-cache/**": true,
 		"**/.next/**": true,
@@ -81,72 +92,13 @@
 		"**/Target/**": true,
 		"**/deps/**": true,
 		"**/dist/**": true,
+		"**/gen/**": true,
 		"**/incremental/**": true,
 		"**/node_modules/**": true,
 		"**/target/**": true,
 		"**/tauri-codegen-assets/**": true
 	},
-	"prettier.documentSelectors": [
-		"**/*.astro",
-		"**/*.svelte",
-		"**/*.toml",
-		"**/*.html",
-		"**/*.md"
-	],
-	"prettier.enable": true,
-	"prettier.ignorePath": ".prettierignore",
-	"[jsonc]": {
-		"editor.defaultFormatter": "vscode.json-language-features"
-	},
-	"rust-analyzer.check.allTargets": false,
-	"rust-analyzer.check.overrideCommand": [
-		"cargo",
-		"check",
-		"--workspace",
-		"--message-format=human",
-		"--all-targets",
-		"--target-dir",
-		"Target/analyzer"
-	],
-	"rust-analyzer.checkOnSave": true,
-	"rust-analyzer.procMacro.attributes.enable": true,
-	"rust-analyzer.procMacro.enable": true,
-	"scm.autoReveal": true,
-	"git.countBadge": "all",
-	"scm.countBadge": "all",
-	"scm.graph.badges": "all",
-	"search.exclude": {
-		"**/*.code-search": true,
-		"**/*.d.ts": true,
-		"**/.astro": true,
-		"**/.cache": true,
-		"**/.eslintcache": true,
-		"**/.fingerprint": true,
-		"**/.generated": true,
-		"**/.next": true,
-		"**/.parcel-cache": true,
-		"**/.swc": true,
-		"**/.turbo": true,
-		"**/Dependency/*/Dependency/*/**": true,
-		"**/Documentation": false,
-		"**/Documentation/Rust/debug": true,
-		"**/Documentation/Rust/doc": true,
-		"**/Documentation/Rust/release": true,
-		"**/Generated": true,
-		"**/SideCar/*/NODE": true,
-		"**/Target": true,
-		"**/deps": true,
-		"**/dist": true,
-		"**/incremental": true,
-		"**/node_modules": true,
-		"**/target": true,
-		"**/tauri-codegen-assets": true
-	},
-	"shellformat.path": "/opt/homebrew/bin/shfmt",
-	"js/ts.tsdk.promptToUseWorkspaceVersion": true,
-	"js/ts.tsc.autoDetect": "off",
-	"js/ts.tsdk.path": "node_modules/typescript/lib",
-	"typescript.tsserver.pluginPaths": ["./Element/Sky/node_modules"],
+	"formatFiles.excludePattern": "**/node_modules/**/*,**/Dependency/*/Dependency/*/**/*,**/Target/**/*,**/target/**/*,**/Generated/**/*,**/.generated/**/*,**/generated/**/*,**/gen/**/*,**/Documentation/Rust/doc/**/*,**/Documentation/Rust/debug/**/*,**/Documentation/Rust/release/**/*,**/Documentation/Module/**/*,**/Element/SideCar/*/NODE/**/*,**/SideCar/*/NODE/**/*,**/.fingerprint/**/*,**/incremental/**/*,**/deps/**/*,**/tauri-codegen-assets/**/*,**/.turbo/**/*,**/.astro/**/*,**/.next/**/*,**/.swc/**/*,**/.parcel-cache/**/*,**/.eslintcache/**/*,**/.cache/**/*,**/dist/**/*,**/bin/**/*,**/Element/*/Configuration/**/*,**/autogenerated/**/*,**/build/**/*",
 	"formatFiles.excludedFolders": [
 		"node_modules",
 		".vscode",
@@ -179,15 +131,65 @@
 		"permissions",
 		"commands"
 	],
-	"formatFiles.excludePattern": "**/node_modules/**/*,**/Dependency/*/Dependency/*/**/*,**/Target/**/*,**/target/**/*,**/Generated/**/*,**/.generated/**/*,**/generated/**/*,**/gen/**/*,**/Documentation/Rust/doc/**/*,**/Documentation/Rust/debug/**/*,**/Documentation/Rust/release/**/*,**/Documentation/Module/**/*,**/Element/SideCar/*/NODE/**/*,**/SideCar/*/NODE/**/*,**/.fingerprint/**/*,**/incremental/**/*,**/deps/**/*,**/tauri-codegen-assets/**/*,**/.turbo/**/*,**/.astro/**/*,**/.next/**/*,**/.swc/**/*,**/.parcel-cache/**/*,**/.eslintcache/**/*,**/.cache/**/*,**/dist/**/*,**/bin/**/*,**/Element/*/Configuration/**/*,**/autogenerated/**/*,**/build/**/*",
-	"vsicons.presets.angular": true,
-	"[python]": {
-		"editor.defaultFormatter": "charliermarsh.ruff"
+	"git.countBadge": "all",
+	"js/ts.tsc.autoDetect": "off",
+	"js/ts.tsdk.path": "node_modules/typescript/lib",
+	"js/ts.tsdk.promptToUseWorkspaceVersion": true,
+	"prettier.documentSelectors": [
+		"**/*.astro",
+		"**/*.svelte",
+		"**/*.toml",
+		"**/*.html",
+		"**/*.md"
+	],
+	"prettier.enable": true,
+	"prettier.ignorePath": ".prettierignore",
+	"rust-analyzer.check.allTargets": false,
+	"rust-analyzer.check.overrideCommand": [
+		"cargo",
+		"check",
+		"--workspace",
+		"--message-format=human",
+		"--all-targets",
+		"--target-dir",
+		"Target/analyzer"
+	],
+	"rust-analyzer.checkOnSave": true,
+	"rust-analyzer.procMacro.attributes.enable": true,
+	"rust-analyzer.procMacro.enable": true,
+	"scm.autoReveal": true,
+	"scm.countBadge": "all",
+	"scm.graph.badges": "all",
+	"search.exclude": {
+		"**/*.code-search": true,
+		"**/*.d.ts": true,
+		"**/.astro": true,
+		"**/.cache": true,
+		"**/.eslintcache": true,
+		"**/.fingerprint": true,
+		"**/.generated": true,
+		"**/.next": true,
+		"**/.parcel-cache": true,
+		"**/.swc": true,
+		"**/.turbo": true,
+		"**/Dependency/*/Dependency/*/**": true,
+		"**/Documentation": false,
+		"**/Documentation/Rust/debug": true,
+		"**/Documentation/Rust/doc": true,
+		"**/Documentation/Rust/release": true,
+		"**/Generated": true,
+		"**/SideCar/*/NODE": true,
+		"**/Target": true,
+		"**/deps": true,
+		"**/dist": true,
+		"**/incremental": true,
+		"**/node_modules": true,
+		"**/target": true,
+		"**/tauri-codegen-assets": true
 	},
-	"[c]": {
-		"editor.defaultFormatter": "ms-vscode.cpptools"
-	},
-	"[svg]": {
-		"editor.defaultFormatter": "jock.svg"
-	}
+	"shellformat.path": "/opt/homebrew/bin/shfmt",
+	"typescript.tsserver.pluginPaths": [
+		"./Element/Sky/node_modules"
+	],
+	"vsicons.presets.angular": true
 }
