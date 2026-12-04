@@ -21,6 +21,7 @@
 	"packageManager": "pnpm@11.18.0",
 	"scripts": {
 		"Format": "bash Maintain/Format.sh",
+		"Update": "bash Maintain/Update.sh",
 		"Run": "turbo run Run --framework-inference=false",
 		"prepublishOnly": "turbo run prepublishOnly --framework-inference=false"
 	},
