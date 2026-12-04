@@ -57,7 +57,7 @@ Prune() {
 	fi
 
 	\printf '%s\n' \
-		-path '*/Dependency/*/Dependency/*' -o \
+		-type d -path '*/Dependency/*/Dependency/?*' -o \
 		-name node_modules -o \
 		-name .git -o \
 		-name Target -o \
