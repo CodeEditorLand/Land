@@ -255,7 +255,7 @@ FormatRust() {
 	# shellcheck disable=SC2046
 	\find . \( $(Prune all) \) -prune -o -type f -name "*.rs" -print0 |
 		\xargs -0 -n 25 -P "$Parallel" "$Rustfmt" \
-			--config-path rustfmt.toml 2>/dev/null || rue
+			--config-path rustfmt.toml 2>/dev/null || :
 
 	\echo ""
 	\echo "Rust formatting complete."
