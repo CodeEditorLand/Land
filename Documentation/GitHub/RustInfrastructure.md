@@ -342,7 +342,7 @@ on every boot:
 `tauri.conf.json` `beforeBundleCommand` and wrote a single JSON blob
 (`extensions.manifest.json`) covering all bundled extension roots. Running from
 `beforeBundleCommand` ensured the cache was produced in all build paths, not
-only via `Build.sh`.
+only via `Maintain build`.
 
 > [!IMPORTANT]
 >
@@ -568,7 +568,7 @@ Maintain build --profile debug-electron-rest
 ### Binary Resolution 🔎
 
 ```text
-Build.sh reads NodeVersion and NodePlatform from .env.Land
+Maintain build reads NodeVersion and NodePlatform from .env.Land
     |
     v
 SideCar::resolve()

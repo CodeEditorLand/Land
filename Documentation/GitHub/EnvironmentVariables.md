@@ -267,19 +267,19 @@ graph TB
 
 | Variable | Default   | Production Override                   | Domain  | Description                                                                                                                                                                                                                                                                                                                              | Read By           |
 | -------- | --------- | ------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
-| `Pack`   | _(empty)_ | `electron browser sessions workbench` | Bundled | Space-separated list of workbench variants for bundled `Vite`/`Astro` tree. Valid: `electron`, `browser`, `sessions`, `workbench`. Empty = no bundled tree (dynamic-import path used). Profile-level overrides in `Build.sh`: `debug-electron-bundled` sets `Pack` to `electron`, `debug-browser-bundled` sets `Pack` to `browser`, etc. | Sky, Vite builder |
+| `Pack`   | _(empty)_ | `electron browser sessions workbench` | Bundled | Space-separated list of workbench variants for bundled `Vite`/`Astro` tree. Valid: `electron`, `browser`, `sessions`, `workbench`. Empty = no bundled tree (dynamic-import path used). Profile-level overrides in `Maintain build`: `debug-electron-bundled` sets `Pack` to `electron`, `debug-browser-bundled` sets `Pack` to `browser`, etc. | Sky, Vite builder |
 | `Boot`   | `false`   | `true`                                | Bundled | When `true`, `index.astro` renders bundled `Layout` for active workbench. When `false`, dynamic-import path is used.                                                                                                                                                                                                                     | Sky, Astro build  |
 
 ### 4.8 Build-Shim 📦
 
-These variables are not stored in `.env` files. They are exported by `Build.sh`
+These variables are not stored in `.env` files. They are exported by `Maintain build`
 during the build process and consumed by various consumers.
 
 | Variable           | Default                                             | Production Override            | Domain     | Description                                                                                                                                                                                      | Read By                             |
 | ------------------ | --------------------------------------------------- | ------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
 | `Profile`          | Build profile name (e.g., `debug-electron-bundled`) | Varies                         | Build-Shim | Build profile name. Passed to `Maintain script environment` to determine production overlay sourcing.                                                                                                     | `Maintain script environment`, build scripts |
-| `Pack`             | Set by profile case statements                      | Set by profile case statements | Build-Shim | Workbench pack. Overridden per-profile in `Build.sh` case statements.                                                                                                                            | Build scripts                       |
-| `Boot`             | Set by profile case statements                      | Set by profile case statements | Build-Shim | Boot mode. Overridden per-profile in `Build.sh` case statements.                                                                                                                                 | Build scripts                       |
+| `Pack`             | Set by profile case statements                      | Set by profile case statements | Build-Shim | Workbench pack. Overridden per-profile in `Maintain build` case statements.                                                                                                                            | Build scripts                       |
+| `Boot`             | Set by profile case statements                      | Set by profile case statements | Build-Shim | Boot mode. Overridden per-profile in `Maintain build` case statements.                                                                                                                                 | Build scripts                       |
 | `Browser`          | `true` for browser profiles                         | `true` for browser profiles    | Build-Shim | `"true"` when building a browser profile.                                                                                                                                                        | Build scripts                       |
 | `Mountain`         | `true` for mountain profiles                        | `true` for mountain profiles   | Build-Shim | `"true"` when building a `Mountain` profile.                                                                                                                                                     | Build scripts                       |
 | `Electron`         | `true` for electron profiles                        | `true` for electron profiles   | Build-Shim | `"true"` when building an `Electron` profile.                                                                                                                                                    | Build scripts                       |
@@ -441,23 +441,23 @@ graph LR
     V --> S["Sky (Astro)<br/>__LandTiers / __LandProduct"]
     V --> O["Output (ESBuild)<br/>transform pipeline"]
     V --> L["localStorage<br/>runtime override"]
-    V --> X["Build scripts<br/>Maintain script environment / Build.sh / Maintain script sign / Maintain run"]
+    V --> X["Maintain verbs<br/>script environment / build / script sign / run"]
     V --> A["Air (Rust)<br/>std::env::var"]
     V --> N["Vine (Rust)<br/>build.rs codegen"]
 ```
 
 | Variable                       | `Mountain build.rs` | `Mountain` runtime (`Rust`) | `Cocoon` (`Node.js`)   | `Wind` (`TypeScript`/`Vite`) | `Sky` (`Astro`)   | `Output` (`ESBuild`) | Build scripts |
 | ------------------------------ | ------------------- | --------------------------- | ---------------------- | ---------------------------- | ----------------- | -------------------- | ------------- |
-| `ProductVersion`               | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Build.sh`    |
-| `ProductCommit`                | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Build.sh`    |
-| `ProductQuality`               | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Build.sh`    |
-| `ProductNameShort`             | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Build.sh`    |
-| `ProductNameLong`              | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Build.sh`    |
-| `ProductApplicationName`       | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | -                 | -                    | `Build.sh`    |
-| `ProductDataFolderName`        | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | `Build.sh`    |
-| `ProductUrlProtocol`           | `rustc-env`         | -                           | -                      | -                            | -                 | -                    | `Build.sh`    |
-| `ProductServerApplicationName` | `rustc-env`         | -                           | -                      | -                            | -                 | -                    | `Build.sh`    |
-| `ProductEmbedderIdentifier`    | `rustc-env`         | -                           | -                      | -                            | -                 | -                    | `Build.sh`    |
+| `ProductVersion`               | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain build`    |
+| `ProductCommit`                | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain build`    |
+| `ProductQuality`               | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain build`    |
+| `ProductNameShort`             | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain build`    |
+| `ProductNameLong`              | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain build`    |
+| `ProductApplicationName`       | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | -                 | -                    | `Maintain build`    |
+| `ProductDataFolderName`        | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | `Maintain build`    |
+| `ProductUrlProtocol`           | `rustc-env`         | -                           | -                      | -                            | -                 | -                    | `Maintain build`    |
+| `ProductServerApplicationName` | `rustc-env`         | -                           | -                      | -                            | -                 | -                    | `Maintain build`    |
+| `ProductEmbedderIdentifier`    | `rustc-env`         | -                           | -                      | -                            | -                 | -                    | `Maintain build`    |
 | `NetworkMountainPort`          | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
 | `NetworkCocoonPort`            | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
 | `TierRemoteProcedureCall`      | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
@@ -478,12 +478,12 @@ graph LR
 | `TierModuleCache`              | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
 | `TierTelemetry`                | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
 | `TierIPC`                      | -                   | `std::env::var`             | -                      | IPC routing selection        | -                 | -                    | -             |
-| `Pick`                         | -                   | -                           | Spawn binary selection | -                            | -                 | -                    | `Build.sh`    |
-| `Require`                      | -                   | -                           | Version check          | -                            | -                 | -                    | `Build.sh`    |
-| `Ship`                         | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Build.sh`    |
-| `Lodge`                        | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Build.sh`    |
-| `Extend`                       | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Build.sh`    |
-| `Probe`                        | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Build.sh`    |
+| `Pick`                         | -                   | -                           | Spawn binary selection | -                            | -                 | -                    | `Maintain build`    |
+| `Require`                      | -                   | -                           | Version check          | -                            | -                 | -                    | `Maintain build`    |
+| `Ship`                         | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Maintain build`    |
+| `Lodge`                        | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Maintain build`    |
+| `Extend`                       | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Maintain build`    |
+| `Probe`                        | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Maintain build`    |
 | `Skip`                         | -                   | -                           | -                      | -                            | -                 | Transform drop       | -             |
 | `Mute`                         | -                   | -                           | -                      | -                            | -                 | Transform drop       | -             |
 | `Wire`                         | -                   | -                           | Dependency install     | -                            | -                 | Install skip         | -             |
@@ -517,8 +517,8 @@ graph LR
 | `BundleLevel`                  | -                   | -                           | -                      | -                            | -                 | -                    | Maintain script sign |
 | `CopyToDesktop`                | -                   | -                           | -                      | -                            | -                 | -                    | Maintain script sign |
 | `MountainDir`                  | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | Maintain script sign |
-| `Pack` (Bundled)               | -                   | -                           | -                      | -                            | Workbench render  | -                    | `Build.sh`    |
-| `Boot` (Bundled)               | -                   | -                           | -                      | -                            | Layout toggle     | -                    | `Build.sh`    |
+| `Pack` (Bundled)               | -                   | -                           | -                      | -                            | Workbench render  | -                    | `Maintain build`    |
+| `Boot` (Bundled)               | -                   | -                           | -                      | -                            | Layout toggle     | -                    | `Maintain build`    |
 
 ### How Each Element Consumes Variables 🔌
 

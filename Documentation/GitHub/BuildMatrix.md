@@ -172,7 +172,7 @@ Variables exported by build scripts (not stored in `.env` files).
 
 | Variable        | Default            | Description                                                                                                                                                                                                                                       |
 | :-------------- | :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `BundleLevel`   | `debug`            | Passed to `Maintain script sign` to select the `Tauri` output directory (`Target/debug/` or `Target/release/`). Set to `debug` by `Maintain build` and `release` by `Maintain build`. Also sets the ad-hoc re-sign identity correctly. |
+| `BundleLevel`   | `debug`            | Passed to `Maintain script sign` to select the `Tauri` output directory (`Target/debug/` or `Target/release/`). Set to `debug` by the debug build and `release` by the release build. Also sets the ad-hoc re-sign identity correctly. |
 | `CopyToDesktop` | _(unset)_          | When set to any non-empty value, copies the signed `.app` to `~/Desktop` after signing. Convenience shortcut for quick `Finder` launch.                                                                                                           |
 | `MountainDir`   | `Element/Mountain` | Override the `Mountain` element root. Used by `Maintain script sign` to locate `Entitlements.plist` and the `Tauri` bundle output directory.                                                                                                             |
 
@@ -180,7 +180,7 @@ Variables exported by build scripts (not stored in `.env` files).
 >   bundle with `xattr -cr` + `codesign`.
 > - This step runs automatically via
 >   `BundleLevel=debug Element/Maintain/Target/release/Maintain script sign` at the end of
->   `Maintain build` (and the `Maintain build` equivalent).
+>   `Maintain build` (and the release equivalent).
 > - It is also triggered by `beforeBundleCommand` hooks in `tauri.conf.json` for
 >   production builds.
 
@@ -236,7 +236,7 @@ Which `.env.Land*` file each variable originates from:
 | `Batch`                        | `PostHog`, `Production.PostHog`                                 |
 | `Beam`                         | `Production.PostHog`                                            |
 | `Boot`                         | `Bundled`, `Production.Bundled`                                 |
-| `BundleLevel`                  | `Build-Shim` (exported by `Maintain build`, `Maintain build`) |
+| `BundleLevel`                  | `Build-Shim` (exported by the debug and release builds) |
 | `Brand`                        | `PostHog`, `Production.PostHog`                                 |
 | `Buffer`                       | `PostHog`, `Production.PostHog`                                 |
 | `Cap`                          | `PostHog`, `Production.PostHog`                                 |

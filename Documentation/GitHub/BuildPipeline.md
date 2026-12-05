@@ -118,7 +118,7 @@ The build script invokes, in sequence:
 2. **PreBake** (`Maintain/Build/Manifest/PreBake.ts`):
     - Runs via `beforeBundleCommand` inside `tauri.conf.json`
     - Walks extension roots and writes `extensions.manifest.json`
-    - Fires in **all** build paths: direct `pnpm tauri build`, `Build.sh`, and
+    - Fires in **all** build paths: direct `pnpm tauri build`, `Maintain build`, and
       `CI`
     - Not limited to the wrapper script
     - Consumed by `LoadFromCache.rs` at boot (<50 ms vs ~1200 ms live scan)
@@ -129,7 +129,7 @@ The build script invokes, in sequence:
     - Re-signs with `codesign --force --deep --sign -`
     - Applies `Entitlements.plist` (hardened runtime + JIT + file-picker TCC)
     - Reads `BundleLevel`, `CopyToDesktop`, and `MountainDir`
-    - Invoked automatically by `Build.sh`:
+    - Invoked automatically by `Maintain build`:
         ```sh
         BundleLevel=debug Element/Maintain/Target/release/Maintain script sign
         ```
@@ -216,8 +216,8 @@ Each build profile loads a specific combination of env files:
 | `release`                 | `Electron`         | Release without bundled assets         | Prod binary              |
 | `web-browser`             | `Browser`          | Web browser release                    | Prod binary              |
 
-The 15 `debug` profiles come from `Maintain build`. The `production`,
-`release`, and `web-browser` profiles come from `Maintain build`.
+The 15 `debug` profiles and the three release profiles (`production`,
+`release`, `web-browser`) are all cases in `Maintain build`.
 
 ### Program Launch Options 💻
 
@@ -525,8 +525,8 @@ and `Cache` APIs.
 
 The `SideCar` element manages vendored `Node.js` runtime binaries:
 
-1. **Binary resolution:** `Build.sh` reads `NODE_VERSION` (exported by
-   `Maintain build`, pinned at `22`); the platform is derived from the
+1. **Binary resolution:** `Maintain build` reads `NODE_VERSION` (exported by
+   the release profile, pinned at `22`); the platform is derived from the
    target triple
 2. **Download:** `SideCar`'s tool fetches the exact binary from official sources
 3. **Caching:** Binaries cached by version + platform key in

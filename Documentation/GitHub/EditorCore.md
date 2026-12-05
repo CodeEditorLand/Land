@@ -512,10 +512,8 @@ speed or footprint.
 | **Workbench**         | Base workbench only       | `debug-workbench-bundled` | Minimal UI for testing                     |
 | **Bundled All**       | All four bundled variants | `debug-bundled-all`       | All workbenches in one Rollup pass         |
 
-Every profile in the third column is a case in
-`Maintain build`,
-with the release counterparts in
-`Maintain build`.
+Every profile in the third column is a case in `Maintain build`, with the
+release counterparts in the same verb.
 
 **`Terminal`**
 

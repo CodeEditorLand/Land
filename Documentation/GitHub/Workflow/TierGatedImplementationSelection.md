@@ -231,15 +231,15 @@ sequenceDiagram
 1. **Env file discovery and overlay**
    (`Maintain build`,
    `Maintain script environment`).
-    - The build script handles `--flavor <name>` first.
+    - `Maintain build` handles `--flavor <name>` first.
     - It sources `.env.Land.<name>` into the current shell with
       `set -a; . FILE; set +a`.
-    - Then it sources `Maintain script environment`.
-    - That script resolves the base `.env.Land`.
+    - Then it runs `Maintain script environment`.
+    - That verb resolves the base `.env.Land`.
     - It falls through to `.env.Land.Sample` when the override file is absent.
     - It re-applies any shell-exported `Tier*` entry.
     - A one-off command such as
-      `export TierStorage=Node Maintain build ...` always wins.
+      `TierStorage=Node Maintain build ...` always wins.
     - The resolved tier set is echoed before the build starts.
     - CI logs therefore show the exact configuration for each run.
 
@@ -471,7 +471,7 @@ sequenceDiagram
 ## Failure Modes ⚠️
 
 - **`.env.Land` missing:**
-    - `Build.sh` falls back to `.env.Land.Sample`.
+    - `Maintain build` falls back to `.env.Land.Sample`.
     - `build.rs` falls back to the `EmitTierDefaults` table.
     - `Utility/Tier.ts` falls back to the same defaults.
     - All four paths converge on the same baseline.
@@ -490,7 +490,7 @@ sequenceDiagram
       point.
 - **Flavor override surprises:**
     - A `--flavor` argument overrides everything in `.env.Land`.
-    - Confirm the flavor line in `Build.sh`'s startup banner matches what you
+    - Confirm the flavor line in `Maintain build`'s startup banner matches what you
       expect.
     - The resolved tier table is echoed shortly after.
 - **`TierWebSocket=Mist` requires `Mist::WebSocket` infrastructure:**

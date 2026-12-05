@@ -409,7 +409,7 @@ Cross-OS, not part of the user-install footprint:
 | `Element/<Other>/Target/`                                | Per-Element `TypeScript` compile output.                                                 |
 | `Element/Mountain/Cargo.toml.Backup`                     | Build-script residue; `Maintain` wrappers rewrite and restore, sometimes leaving a diff. |
 
-The re-signing script is
+Re-signing is
 `Maintain script sign`
 in this repository. The `Target/` trees belong to
 [`Mountain`](https://github.com/CodeEditorLand/Mountain/tree/Current) and
