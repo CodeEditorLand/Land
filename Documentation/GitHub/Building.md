@@ -84,10 +84,10 @@ graph TB
     S1B --> OUT["out platform directories<br/>used by Rest and Cocoon"]
     OUT --> S2["Step 2: Build Land Application"]
     S2 --> DBG["Build.sh debug profiles<br/>cargo tauri build --debug"]
-    S2 --> REL["Release.sh production<br/>pnpm tauri build"]
+    S2 --> REL["Maintain build production<br/>pnpm tauri build"]
     DBG --> APP["Mountain backend<br/>Wind and Sky frontend"]
     REL --> APP
-    APP --> SIGN["SignBundle.sh<br/>codesign with entitlements"]
+    APP --> SIGN["Maintain script sign<br/>codesign with entitlements"]
     SIGN --> ART["Artifacts in Target/debug"]
 ```
 
@@ -152,11 +152,11 @@ cd Land # back to repository root
 
 # For a debug build with bundled electron
 export Trace=all Record=1 Disable=false
-./Maintain/Debug/Build.sh --profile debug-electron-bundled
+Maintain build --profile debug-electron-bundled
 
 # For a production build
 export Trace= Record= Disable=
-sh Maintain/Release.sh --profile production
+Element/Maintain/Target/release/Maintain build --profile production
 ```
 
 ### Build Profiles 📦
@@ -182,14 +182,14 @@ of environment variables and tier configurations.
 | `debug-sessions-bundled`    | `Sessions`            | `Vite`/`Astro` compiled workbench                     |                                                        |
 | `debug-workbench-bundled`   | Base workbench        | `Vite`/`Astro` compiled workbench                     |                                                        |
 | `debug-bundled-all`         | All four              | Single `Rollup` pass                                  |                                                        |
-| `production` (`Release.sh`) | `Electron`            | Optimized release                                     | `Release.sh` also provides `release` and `web-browser` |
+| `production` (`Maintain build`) | `Electron`            | Optimized release                                     | `Maintain build` also provides `release` and `web-browser` |
 
-The `production` profile is provided by `Maintain/Release.sh`, not `Build.sh`.
-`Release.sh` also provides `release` and `web-browser`.
+The `production` profile is provided by `Maintain build`, not `Build.sh`.
+`Maintain build` also provides `release` and `web-browser`.
 
 ### Release Script ⚙️
 
-`Maintain/Release.sh` provides three profiles:
+`Maintain build` provides three profiles:
 
 | Profile       | `RUST_LOG` |
 | ------------- | ---------- |
@@ -197,7 +197,7 @@ The `production` profile is provided by `Maintain/Release.sh`, not `Build.sh`.
 | `release`     | `warn`     |
 | `web-browser` | `warn`     |
 
-`Release.sh` exports the following values per profile:
+`Maintain build` exports the following values per profile:
 
 - `Mountain=true` or `Browser=true` - workbench selection
 - `Bundle=true`
@@ -212,7 +212,7 @@ The `production` profile is provided by `Maintain/Release.sh`, not `Build.sh`.
 
 The script ends with `./Target/release/Maintain -- pnpm tauri build`. The
 `production` profile uses `.env.Land.Production` via
-`Maintain/Script/TierEnvironment.sh`.
+`Maintain script environment`.
 
 ---
 
@@ -253,7 +253,7 @@ Land/
 |   +-- Output/Target/...          # Bundled JavaScript platform code
 |   +-- Cocoon/Compiled/...        # Built extension host
 |   `-- Sky/Target/...             # UI static assets
-`-- Maintain/Debug/Build.sh        # Build orchestration script
+`-- Maintain build        # Build orchestration script
 ```
 
 ---
@@ -287,7 +287,7 @@ Launch the built binary directly from the Build Artifacts paths shown above. The
 > target directory name.
 
 `Build.sh` ends with `./Target/release/Maintain -- cargo tauri build --debug`
-and calls `Maintain/Script/SignBundle.sh` at the end of every build.
+and calls `Maintain script sign` at the end of every build.
 
 ---
 
@@ -407,7 +407,7 @@ silently do nothing.
 Re-sign the `.app` after any `tauri build`:
 
 ```sh
-BundleLevel=debug sh Maintain/Script/SignBundle.sh
+BundleLevel=debug Element/Maintain/Target/release/Maintain script sign
 ```
 
 The script runs `xattr -cr` to strip quarantine bits, then re-signs with
@@ -438,7 +438,7 @@ rm -rf node_modules out
 
 # Rebuild everything
 cd Land
-./Maintain/Debug/Build.sh --profile debug-electron-bundled
+Maintain build --profile debug-electron-bundled
 ```
 
 ---
@@ -448,10 +448,10 @@ cd Land
 The build script is used by `CI` pipelines. See `Maintain/.GitHub/Workflows/`
 for pre-configured `GitHub Actions` definitions. All `CI` builds set environment
 variables via the `.env.Land.Production` overlay and use
-`sh Maintain/Release.sh --profile production`. There is no `.env.Land.CI` file.
+`Element/Maintain/Target/release/Maintain build --profile production`. There is no `.env.Land.CI` file.
 
 The `.env.Land.Production` overlay is activated by
-`Maintain/Script/TierEnvironment.sh` when `NODE_ENV=production` or the `Profile`
+`Maintain script environment` when `NODE_ENV=production` or the `Profile`
 contains `release`. The overlay location can be overridden with the
 `Land_Env_File` variable.
 

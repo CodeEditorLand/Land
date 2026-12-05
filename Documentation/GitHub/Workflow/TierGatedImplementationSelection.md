@@ -43,8 +43,8 @@ The system is the foundation used to:
 sequenceDiagram
     participant DevFile as .env.Land<br/>(or .env.Land.Sample)
     participant Flavor as .env.Land.Flavor<br/>(RustOnly / NodeFirst / Full)
-    participant BuildSh as Maintain/Debug/Build.sh
-    participant TierSh as Maintain/Script/TierEnvironment.sh
+    participant BuildSh as Maintain build
+    participant TierSh as Maintain script environment
     participant Cargo as Cargo / Mountain/build.rs
     participant ESBuild as Cocoon ESBuild<br/>(CocoonEsbuildDefine)
     participant Vite as Sky Vite<br/>(astro.config.ts)
@@ -187,9 +187,9 @@ sequenceDiagram
             - Native Rust where it exists.
             - Mist WebSocket is on for high-frequency calls.
             - This is the "ship it" flavor.
-    - Source one with `sh Maintain/Debug/Build.sh --flavor RustOnly`.
+    - Source one with `Element/Maintain/Target/release/Maintain build --flavor RustOnly`.
         - The alternatives are `--flavor NodeFirst` and `--flavor Full`.
-        - The flag sources the overlay BEFORE `TierEnvironment.sh` runs.
+        - The flag sources the overlay BEFORE `Maintain script environment` runs.
         - Every downstream tool then sees the overlay values as if they came
           from `.env.Land` directly.
 
@@ -226,20 +226,20 @@ sequenceDiagram
 
 ## Phase 2: Build-Time Propagation ⚙️
 
-`Maintain/Debug/Build.sh` calls `TierEnvironment.sh`.
+`Maintain build` calls `Maintain script environment`.
 
 1. **Env file discovery and overlay**
-   ([`Land/Maintain/Debug/Build.sh`](https://github.com/CodeEditorLand/Land/tree/Current/Maintain/Debug/Build.sh),
-   [`Land/Maintain/Script/TierEnvironment.sh`](https://github.com/CodeEditorLand/Land/tree/Current/Maintain/Script/TierEnvironment.sh)).
+   (`Maintain build`,
+   `Maintain script environment`).
     - The build script handles `--flavor <name>` first.
     - It sources `.env.Land.<name>` into the current shell with
       `set -a; . FILE; set +a`.
-    - Then it sources `TierEnvironment.sh`.
+    - Then it sources `Maintain script environment`.
     - That script resolves the base `.env.Land`.
     - It falls through to `.env.Land.Sample` when the override file is absent.
     - It re-applies any shell-exported `Tier*` entry.
     - A one-off command such as
-      `export TierStorage=Node ./Maintain/Debug/Build.sh ...` always wins.
+      `export TierStorage=Node Maintain build ...` always wins.
     - The resolved tier set is echoed before the build starts.
     - CI logs therefore show the exact configuration for each run.
 
@@ -486,7 +486,7 @@ sequenceDiagram
     - If they disagree on a capability, one build tool did not see the override.
     - The usual cause is that the shell that launched the build did not source
       `.env.Land`.
-    - Re-run under `./Maintain/Debug/Build.sh`. This is the sole supported entry
+    - Re-run under `Maintain build`. This is the sole supported entry
       point.
 - **Flavor override surprises:**
     - A `--flavor` argument overrides everything in `.env.Land`.
@@ -511,9 +511,9 @@ sequenceDiagram
 | Repo root | [`.env.Land.NodeFirst`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.NodeFirst)                                                                        | Flavor overlay: Cocoon Node.js everywhere    |
 | Repo root | [`.env.Land.Full`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.Full)                                                                                  | Flavor overlay: native plus Mist WebSocket   |
 | Repo root | [`turbo.json`](https://github.com/CodeEditorLand/Land/tree/Current/turbo.json)                                                                                          | Tier names registered in `globalEnv`         |
-| Maintain  | [`Maintain/Debug/Build.sh`](https://github.com/CodeEditorLand/Land/tree/Current/Maintain/Debug/Build.sh)                                                                | `--flavor` argument and env fan-out          |
-| Maintain  | [`Maintain/Release/Build.sh`](https://github.com/CodeEditorLand/Land/tree/Current/Maintain/Release/Build.sh)                                                            | Same flavor support for release builds       |
-| Maintain  | [`Maintain/Script/TierEnvironment.sh`](https://github.com/CodeEditorLand/Land/tree/Current/Maintain/Script/TierEnvironment.sh)                                          | Cargo feature derivation and esbuild define  |
+| Maintain  | `Maintain build`                                                                | `--flavor` argument and env fan-out          |
+| Maintain  | `Maintain build`                                                            | Same flavor support for release builds       |
+| Maintain  | `Maintain script environment`                                          | Cargo feature derivation and esbuild define  |
 | Mountain  | [`Element/Mountain/build.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/build.rs)                                                                         | Cargo feature and `rustc-env` propagation    |
 | Mountain  | [`Element/Mountain/Source/LandFixTier.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/LandFixTier.rs)                                               | Runtime banner, both layers                  |
 | Mountain  | [`Element/Mountain/Source/IPC/WindServiceHandlers/mod.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/mod.rs)               | Per-subsystem `tier_routes_to_node` dispatch |

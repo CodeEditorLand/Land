@@ -195,7 +195,7 @@ For filesystem debugging, run with the recommended profile:
 export DisableUIFixes=true \
 	Trace=ipc,grpc,extensions,storage,vfs,lifecycle,breaker,tree-view,mountain-client \
 	Record=1 Disable=false Inspect=1 DebugServer=both
-./Maintain/Debug/Build.sh --profile debug-electron-bundled
+Maintain build --profile debug-electron-bundled
 ```
 
 - `Record=1` plus `Trace=...` produces roughly 5 to 50 MB of session logs at

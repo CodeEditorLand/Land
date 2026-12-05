@@ -850,7 +850,7 @@ Protocol definitions currently reside in consuming components:
 | `Grove.proto` | `Element/Grove/Proto/Grove.proto`                        | Grove-specific WASM hosting extensions                                                     |
 | Server impl   | `Element/Mountain/Source/Vine/`                          | Rust `gRPC` server (`tonic`, consumes Vine stubs)                                          |
 | Client impl   | `Element/Cocoon/Source/Services/Mountain/gRPC/Client.ts` | TypeScript `gRPC` client                                                                   |
-| RouteManifest | `Maintain/Script/GenerateRouteManifest.sh` (build-time)  | Emits the routing tier enumeration into `Element/Cocoon/Source/Generated/RouteManifest.ts` |
+| RouteManifest | `Maintain codegen route` (build-time)  | Emits the routing tier enumeration into `Element/Cocoon/Source/Generated/RouteManifest.ts` |
 
 ### Code Generation ⚙️
 

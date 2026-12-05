@@ -23,7 +23,7 @@ All variables follow a strict naming convention:
   from. This keeps them concise when used as `Cargo` feature flags, `Vite`
   `define` keys, and `std::env::var` lookups.
 - One variable per line, `KEY=value` format, shell-sourced by
-  `bash -c 'source ...'` in `TierEnvironment.sh`.
+  `bash -c 'source ...'` in `Maintain script environment`.
 
 ### Multi-File Design 🗺️
 
@@ -102,7 +102,7 @@ There are 18 environment files across 6 domains:
 
 ## 3. Sourcing Cascade 🗺️
 
-The sourcing cascade is orchestrated by `Maintain/Script/TierEnvironment.sh`.
+The sourcing cascade is orchestrated by `Maintain script environment`.
 Each file is `source`-ed in order, so later files override earlier ones for the
 same key.
 
@@ -179,8 +179,8 @@ graph TB
 | `ProductUrlProtocol`           | `fiddee`         | (same)                     | Core   | Custom URL protocol scheme (`fiddee://...`)                                                                                                                                                               | `Mountain build.rs`                                     |
 | `ProductServerApplicationName` | `fiddee-server`  | (same)                     | Core   | Server application name                                                                                                                                                                                   | `Mountain build.rs`                                     |
 | `ProductEmbedderIdentifier`    | `fiddee-desktop` | (same)                     | Core   | Embedder identifier for `Tauri`                                                                                                                                                                           | `Mountain build.rs`                                     |
-| `ProductFlavor`                | `IWTNMMMMMM`     | Per-flavor overlay         | Core   | 10-char build flavor code appended to identifiers (e.g. `fiddee-IWTNMMMMMM`). Each flavor gets isolated data/config. Set `ProductFlavorLong=true` for human-readable names (`fiddee-F8`).                 | `Maintain/ResolveProductConfig.sh`, `Sky product.json`  |
-| `ProductFlavorLong`            | `false`          | (same)                     | Core   | When `true`, uses short human-readable flavor names (`F8`, `FR`, `FN`, `FC`) instead of 10-char encoding                                                                                                  | `Maintain/ResolveProductConfig.sh`                      |
+| `ProductFlavor`                | `IWTNMMMMMM`     | Per-flavor overlay         | Core   | 10-char build flavor code appended to identifiers (e.g. `fiddee-IWTNMMMMMM`). Each flavor gets isolated data/config. Set `ProductFlavorLong=true` for human-readable names (`fiddee-F8`).                 | `Maintain codegen product`, `Sky product.json`  |
+| `ProductFlavorLong`            | `false`          | (same)                     | Core   | When `true`, uses short human-readable flavor names (`F8`, `FR`, `FN`, `FC`) instead of 10-char encoding                                                                                                  | `Maintain codegen product`                      |
 | `NetworkMountainPort`          | `50051`          | (same)                     | Core   | `gRPC` port for `Mountain` RPC service                                                                                                                                                                    | `Mountain build.rs`, `Cocoon`, `Vine` (stub generation) |
 | `NetworkCocoonPort`            | `50052`          | (same)                     | Core   | `gRPC` port for `Cocoon` RPC service                                                                                                                                                                      | `Mountain build.rs`, `Cocoon`, `Vine` (stub generation) |
 | `TierRemoteProcedureCall`      | `gRPC`           | (same)                     | Core   | RPC transport: `gRPC` or `SharedMemory`                                                                                                                                                                   | `Mountain build.rs` (feature gate), `Cocoon`            |
@@ -259,9 +259,9 @@ graph TB
 | `DisableUIFixes`  | _(unset)_ | _(unset)_           | Diagnostics | When set to `true`, skips only UI/rendering/CSS/animation transforms. All wire patches, `IPC`, extensions, rewrites, and overlays remain active. Narrower than `Disable=true`.                                                                         | Output, Sky              |
 | `DebugServer`     | _(unset)_ | _(unset)_           | Diagnostics | Start `Mountain`'s `HTTP` debug server. `1` = `Mountain` only on `127.0.0.1:9933`. `both` = `Mountain` `:9933` + `Cocoon` `:9934`.                                                                                                                     | Mountain runtime         |
 | `DebugServerPort` | `9933`    | _(unset)_           | Diagnostics | Port for `Mountain`'s `HTTP` debug server (default `9933`).                                                                                                                                                                                            | Mountain runtime         |
-| `HotReload`       | _(unset)_ | _(unset)_           | Diagnostics | Enable hot reload in dev mode. Set to `true` to activate. Used by `Maintain/Debug/Run.sh`.                                                                                                                                                             | Debug/Run.sh             |
-| `Watch`           | _(unset)_ | _(unset)_           | Diagnostics | Enable file watching in dev mode. Set to `true` to activate file-change-triggered rebuilds.                                                                                                                                                            | Debug/Run.sh             |
-| `LiveReloadPort`  | `3001`    | _(unset)_           | Diagnostics | Port for the live-reload server started by `Debug/Run.sh` (default `3001`).                                                                                                                                                                            | Debug/Run.sh             |
+| `HotReload`       | _(unset)_ | _(unset)_           | Diagnostics | Enable hot reload in dev mode. Set to `true` to activate. Used by `Maintain run`.                                                                                                                                                             | Maintain run             |
+| `Watch`           | _(unset)_ | _(unset)_           | Diagnostics | Enable file watching in dev mode. Set to `true` to activate file-change-triggered rebuilds.                                                                                                                                                            | Maintain run             |
+| `LiveReloadPort`  | `3001`    | _(unset)_           | Diagnostics | Port for the live-reload server started by `Maintain run` (default `3001`).                                                                                                                                                                            | Maintain run             |
 
 ### 4.7 Bundled 📦
 
@@ -277,7 +277,7 @@ during the build process and consumed by various consumers.
 
 | Variable           | Default                                             | Production Override            | Domain     | Description                                                                                                                                                                                      | Read By                             |
 | ------------------ | --------------------------------------------------- | ------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
-| `Profile`          | Build profile name (e.g., `debug-electron-bundled`) | Varies                         | Build-Shim | Build profile name. Passed to `TierEnvironment.sh` to determine production overlay sourcing.                                                                                                     | `TierEnvironment.sh`, build scripts |
+| `Profile`          | Build profile name (e.g., `debug-electron-bundled`) | Varies                         | Build-Shim | Build profile name. Passed to `Maintain script environment` to determine production overlay sourcing.                                                                                                     | `Maintain script environment`, build scripts |
 | `Pack`             | Set by profile case statements                      | Set by profile case statements | Build-Shim | Workbench pack. Overridden per-profile in `Build.sh` case statements.                                                                                                                            | Build scripts                       |
 | `Boot`             | Set by profile case statements                      | Set by profile case statements | Build-Shim | Boot mode. Overridden per-profile in `Build.sh` case statements.                                                                                                                                 | Build scripts                       |
 | `Browser`          | `true` for browser profiles                         | `true` for browser profiles    | Build-Shim | `"true"` when building a browser profile.                                                                                                                                                        | Build scripts                       |
@@ -285,11 +285,11 @@ during the build process and consumed by various consumers.
 | `Electron`         | `true` for electron profiles                        | `true` for electron profiles   | Build-Shim | `"true"` when building an `Electron` profile.                                                                                                                                                    | Build scripts                       |
 | `Bundle`           | Bundle info string                                  | Varies                         | Build-Shim | Bundle metadata for the current build.                                                                                                                                                           | Build scripts                       |
 | `Compiler`         | `rest` or `esbuild`                                 | Varies                         | Build-Shim | Compiler label for the current build pipeline.                                                                                                                                                   | Output, Build scripts               |
-| `LandIsProduction` | Auto-set by `TierEnvironment.sh`                    | `true`                         | Build-Shim | `"true"` or `"false"`. Auto-set by `TierEnvironment.sh` based on `NODE_ENV` and `Profile`.                                                                                                       | Build scripts                       |
-| `NODE_ENV`         | _(unset)_                                           | `production`                   | Build-Shim | Triggers production overlay chain when set to `production`.                                                                                                                                      | `TierEnvironment.sh`, Node.js       |
-| `BundleLevel`      | `debug`                                             | `release`                      | Build-Shim | Passed to `Maintain/Script/SignBundle.sh` to select the `Tauri` build output directory (`Target/debug/` or `Target/release/`). Set to `debug` for debug builds, `release` for production builds. | `SignBundle.sh`                     |
-| `CopyToDesktop`    | _(unset)_                                           | _(unset)_                      | Build-Shim | When set to any non-empty value, copies the signed `.app` bundle to `~/Desktop` after signing. Convenience shortcut for quick launch from `Finder`.                                              | `SignBundle.sh`                     |
-| `MountainDir`      | `Element/Mountain`                                  | (same)                         | Build-Shim | Override the `Mountain` element root directory. Default is `Element/Mountain`. Used by `SignBundle.sh` to locate `Entitlements.plist` and the `Tauri` bundle output.                             | `SignBundle.sh`                     |
+| `LandIsProduction` | Auto-set by `Maintain script environment`                    | `true`                         | Build-Shim | `"true"` or `"false"`. Auto-set by `Maintain script environment` based on `NODE_ENV` and `Profile`.                                                                                                       | Build scripts                       |
+| `NODE_ENV`         | _(unset)_                                           | `production`                   | Build-Shim | Triggers production overlay chain when set to `production`.                                                                                                                                      | `Maintain script environment`, Node.js       |
+| `BundleLevel`      | `debug`                                             | `release`                      | Build-Shim | Passed to `Maintain script sign` to select the `Tauri` build output directory (`Target/debug/` or `Target/release/`). Set to `debug` for debug builds, `release` for production builds. | `Maintain script sign`                     |
+| `CopyToDesktop`    | _(unset)_                                           | _(unset)_                      | Build-Shim | When set to any non-empty value, copies the signed `.app` bundle to `~/Desktop` after signing. Convenience shortcut for quick launch from `Finder`.                                              | `Maintain script sign`                     |
+| `MountainDir`      | `Element/Mountain`                                  | (same)                         | Build-Shim | Override the `Mountain` element root directory. Default is `Element/Mountain`. Used by `Maintain script sign` to locate `Entitlements.plist` and the `Tauri` bundle output.                             | `Maintain script sign`                     |
 
 ### 4.9 Additional verified variables 🧩
 
@@ -304,15 +304,15 @@ defined here.
 | `DebugServerPortMountain` | `Element/Mountain/Source/Binary/Debug/WebkitServer.rs` | Port for the `Mountain` `HTTP` debug server                                       | `9933`                      |
 | `DebugServerPort`         | `Element/Mountain/Source/Binary/Debug/WebkitServer.rs` | Alternate name for the `Mountain` `HTTP` debug server port                        | `9933`                      |
 | `DebugServerPortCocoon`   | `Element/Mountain/Source/Binary/Debug/WebkitServer.rs` | Port for the `Cocoon` `HTTP` debug server                                         | `9934`                      |
-| `HotReload`               | `Maintain/Debug/Run.sh`                                | Enable hot reload in dev mode                                                     | _(unset)_                   |
-| `Watch`                   | `Maintain/Debug/Run.sh`                                | Enable file-change-triggered rebuilds                                             | _(unset)_                   |
-| `LiveReloadPort`          | `Maintain/Debug/Run.sh`                                | Live-reload server port                                                           | `3001`                      |
-| `Land_Env_File`           | `Maintain/Script/TierEnvironment.sh`                   | Override the `.env` file loaded by the cascade                                    | _(unset)_                   |
-| `Pipe`                    | `Maintain/Script/TierEnvironment.sh`                   | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
-| `Emit`                    | `Maintain/Script/TierEnvironment.sh`                   | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
-| `NODE_VERSION`            | `Maintain/Release.sh`                                  | `Node.js` version exported by every release profile                               | `22`                        |
-| `NODE_OPTIONS`            | `Maintain/Release.sh`                                  | V8 heap-size option exported by every release profile                             | `--max-old-space-size=8192` |
-| `RUST_LOG`                | `Maintain/Release.sh`                                  | `Rust` log level; `info` for `production`, `warn` for `release` and `web-browser` | `info` / `warn`             |
+| `HotReload`               | `Maintain run`                                | Enable hot reload in dev mode                                                     | _(unset)_                   |
+| `Watch`                   | `Maintain run`                                | Enable file-change-triggered rebuilds                                             | _(unset)_                   |
+| `LiveReloadPort`          | `Maintain run`                                | Live-reload server port                                                           | `3001`                      |
+| `Land_Env_File`           | `Maintain script environment`                   | Override the `.env` file loaded by the cascade                                    | _(unset)_                   |
+| `Pipe`                    | `Maintain script environment`                   | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
+| `Emit`                    | `Maintain script environment`                   | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
+| `NODE_VERSION`            | `Maintain build`                                  | `Node.js` version exported by every release profile                               | `22`                        |
+| `NODE_OPTIONS`            | `Maintain build`                                  | V8 heap-size option exported by every release profile                             | `--max-old-space-size=8192` |
+| `RUST_LOG`                | `Maintain build`                                  | `Rust` log level; `info` for `production`, `warn` for `release` and `web-browser` | `info` / `warn`             |
 
 Shim variables from `.env.Land.Shim`:
 
@@ -393,7 +393,7 @@ values listed in section 4.1.
 
 ## 5. Tier-Gating Feature Mapping 🏗️
 
-Tier values from `.env.Land` are translated by `TierEnvironment.sh` into `Cargo`
+Tier values from `.env.Land` are translated by `Maintain script environment` into `Cargo`
 feature flags passed to `Mountain`'s `build.rs`. The mapping is as follows:
 
 | Environment Variable      | Value          | Cargo Feature Activated               |
@@ -441,7 +441,7 @@ graph LR
     V --> S["Sky (Astro)<br/>__LandTiers / __LandProduct"]
     V --> O["Output (ESBuild)<br/>transform pipeline"]
     V --> L["localStorage<br/>runtime override"]
-    V --> X["Build scripts<br/>TierEnvironment.sh / Build.sh / SignBundle.sh / Run.sh"]
+    V --> X["Build scripts<br/>Maintain script environment / Build.sh / Maintain script sign / Maintain run"]
     V --> A["Air (Rust)<br/>std::env::var"]
     V --> N["Vine (Rust)<br/>build.rs codegen"]
 ```
@@ -511,12 +511,12 @@ graph LR
 | `DisableUIFixes`               | -                   | -                           | -                      | -                            | -                 | Transform drop       | -             |
 | `DebugServer`                  | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | -             |
 | `DebugServerPort`              | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | -             |
-| `HotReload`                    | -                   | -                           | -                      | -                            | -                 | -                    | Debug/Run.sh  |
-| `Watch`                        | -                   | -                           | -                      | -                            | -                 | -                    | Debug/Run.sh  |
-| `LiveReloadPort`               | -                   | -                           | -                      | -                            | -                 | -                    | Debug/Run.sh  |
-| `BundleLevel`                  | -                   | -                           | -                      | -                            | -                 | -                    | SignBundle.sh |
-| `CopyToDesktop`                | -                   | -                           | -                      | -                            | -                 | -                    | SignBundle.sh |
-| `MountainDir`                  | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | SignBundle.sh |
+| `HotReload`                    | -                   | -                           | -                      | -                            | -                 | -                    | Maintain run  |
+| `Watch`                        | -                   | -                           | -                      | -                            | -                 | -                    | Maintain run  |
+| `LiveReloadPort`               | -                   | -                           | -                      | -                            | -                 | -                    | Maintain run  |
+| `BundleLevel`                  | -                   | -                           | -                      | -                            | -                 | -                    | Maintain script sign |
+| `CopyToDesktop`                | -                   | -                           | -                      | -                            | -                 | -                    | Maintain script sign |
+| `MountainDir`                  | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | Maintain script sign |
 | `Pack` (Bundled)               | -                   | -                           | -                      | -                            | Workbench render  | -                    | `Build.sh`    |
 | `Boot` (Bundled)               | -                   | -                           | -                      | -                            | Layout toggle     | -                    | `Build.sh`    |
 
@@ -527,7 +527,7 @@ graph LR
 | `Mountain build.rs`         | `cargo:rustc-env`     | Variables embedded as `rustc-env` are available as compile-time constants via `env!("VAR_NAME")` in `Rust` code.                                                 |
 | `Mountain build.rs`         | `cargo:rustc-cfg`     | Tier feature flags are emitted via `cargo:rustc-cfg=feature="TierFileSystemLayer4"`, enabling `#[cfg(feature = "...")]` conditional compilation.                 |
 | `Mountain` runtime (`Rust`) | `std::env::var`       | Variables read at runtime via `std::env::var("VAR_NAME")`. These reflect the final sourced values and can differ between processes.                              |
-| `Cocoon` (`Node.js`)        | esbuild define        | `TierEnvironment.sh` generates an esbuild `--define` block via `CocoonEsbuildDefine`. Substitution looks like: `--define:process.env.TierFileSystem="'Layer2'"`. |
+| `Cocoon` (`Node.js`)        | esbuild define        | `Maintain script environment` generates an esbuild `--define` block via `CocoonEsbuildDefine`. Substitution looks like: `--define:process.env.TierFileSystem="'Layer2'"`. |
 | `Wind` (`TypeScript`)       | Vite define           | `Vite`'s `define` config injects `import.meta.env.TierFileSystem` into the `Wind` `TypeScript` bundle at build time.                                             |
 | `Sky` (`Astro`)             | Global + product.json | `__LandTiers` (tier values) and `__LandProduct` (product identity) are injected as `Astro` globals and used for `product.json` generation.                       |
 | `Air` (`Rust`)              | `std::env::var`       | Reads `ProductVersion` for update channel selection. Other variables may be consumed at runtime as `Air` services initialize.                                    |
@@ -694,7 +694,7 @@ export NODE_ENV=production
 export Profile=release
 ```
 
-This causes `TierEnvironment.sh` to source all `.env.Land.Production.*` overlays
+This causes `Maintain script environment` to source all `.env.Land.Production.*` overlays
 after their dev counterparts. Key differences:
 
 | Variable         | Dev           | Production                            |
@@ -790,7 +790,7 @@ Combine tags: `Trace=lifecycle,ipc,extensions,grpc`
 | Bundled dev            | `.env.Land.Bundled`                  |
 | Bundled sample         | `.env.Land.Bundled.Sample`           |
 | Bundled production     | `.env.Land.Production.Bundled`       |
-| Sourcing script        | `Maintain/Script/TierEnvironment.sh` |
+| Sourcing script        | `Maintain script environment` |
 
 ---
 

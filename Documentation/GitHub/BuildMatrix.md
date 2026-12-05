@@ -172,15 +172,15 @@ Variables exported by build scripts (not stored in `.env` files).
 
 | Variable        | Default            | Description                                                                                                                                                                                                                                       |
 | :-------------- | :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `BundleLevel`   | `debug`            | Passed to `Maintain/Script/SignBundle.sh` to select the `Tauri` output directory (`Target/debug/` or `Target/release/`). Set to `debug` by `Debug/Build.sh` and `release` by `Release/Build.sh`. Also sets the ad-hoc re-sign identity correctly. |
+| `BundleLevel`   | `debug`            | Passed to `Maintain script sign` to select the `Tauri` output directory (`Target/debug/` or `Target/release/`). Set to `debug` by `Maintain build` and `release` by `Maintain build`. Also sets the ad-hoc re-sign identity correctly. |
 | `CopyToDesktop` | _(unset)_          | When set to any non-empty value, copies the signed `.app` to `~/Desktop` after signing. Convenience shortcut for quick `Finder` launch.                                                                                                           |
-| `MountainDir`   | `Element/Mountain` | Override the `Mountain` element root. Used by `SignBundle.sh` to locate `Entitlements.plist` and the `Tauri` bundle output directory.                                                                                                             |
+| `MountainDir`   | `Element/Mountain` | Override the `Mountain` element root. Used by `Maintain script sign` to locate `Entitlements.plist` and the `Tauri` bundle output directory.                                                                                                             |
 
-> - After `tauri build`, `Maintain/Script/SignBundle.sh` re-signs the `.app`
+> - After `tauri build`, `Maintain script sign` re-signs the `.app`
 >   bundle with `xattr -cr` + `codesign`.
 > - This step runs automatically via
->   `BundleLevel=debug sh Maintain/Script/SignBundle.sh` at the end of
->   `Debug/Build.sh` (and the `Release/Build.sh` equivalent).
+>   `BundleLevel=debug Element/Maintain/Target/release/Maintain script sign` at the end of
+>   `Maintain build` (and the `Maintain build` equivalent).
 > - It is also triggered by `beforeBundleCommand` hooks in `tauri.conf.json` for
 >   production builds.
 
@@ -236,7 +236,7 @@ Which `.env.Land*` file each variable originates from:
 | `Batch`                        | `PostHog`, `Production.PostHog`                                 |
 | `Beam`                         | `Production.PostHog`                                            |
 | `Boot`                         | `Bundled`, `Production.Bundled`                                 |
-| `BundleLevel`                  | `Build-Shim` (exported by `Debug/Build.sh`, `Release/Build.sh`) |
+| `BundleLevel`                  | `Build-Shim` (exported by `Maintain build`, `Maintain build`) |
 | `Brand`                        | `PostHog`, `Production.PostHog`                                 |
 | `Buffer`                       | `PostHog`, `Production.PostHog`                                 |
 | `Cap`                          | `PostHog`, `Production.PostHog`                                 |

@@ -513,14 +513,14 @@ speed or footprint.
 | **Bundled All**       | All four bundled variants | `debug-bundled-all`       | All workbenches in one Rollup pass         |
 
 Every profile in the third column is a case in
-[`Maintain/Debug/Build.sh`](https://github.com/CodeEditorLand/Land/tree/Current/Maintain/Debug/Build.sh),
+`Maintain build`,
 with the release counterparts in
-[`Maintain/Release/Build.sh`](https://github.com/CodeEditorLand/Land/tree/Current/Maintain/Release/Build.sh).
+`Maintain build`.
 
 **`Terminal`**
 
 ```sh
-sh Maintain/Debug/Build.sh --profile mountain
+Element/Maintain/Target/release/Maintain build --profile mountain
 ```
 
 > [!NOTE]

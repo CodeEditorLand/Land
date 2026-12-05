@@ -35,13 +35,13 @@ The **Land** build has six stages:
    via `beforeBundleCommand`)
 4. **Rust build** - `cargo build -p Mountain`
 5. **Tauri bundle** - `pnpm tauri build`
-6. **Re-sign** - `Maintain/Script/SignBundle.sh` strips quarantine bits and
+6. **Re-sign** - `Maintain script sign` strips quarantine bits and
    re-applies entitlements
 
 ```mermaid
 sequenceDiagram
     participant Env as .env.Land files
-    participant BS as Maintain/Debug/Build.sh
+    participant BS as Maintain build
     participant S1 as Stage 1: VS Code
     participant S2T as Stage 2: TypeScript
     participant S3 as Stage 3: PreBake
@@ -57,7 +57,7 @@ sequenceDiagram
     S4R->>S5: pnpm tauri build
     S5->>S3: beforeBundleCommand triggers PreBake
     S3-->>S5: extensions.manifest.json written
-    S5->>S6: BundleLevel=debug sh Maintain/Script/SignBundle.sh
+    S5->>S6: BundleLevel=debug Element/Maintain/Target/release/Maintain script sign
     S1-->>S4R: Compiled platform code
     S1-->>S2T: Compiled platform code
     S4R->>App: Native backend (Mountain, Echo, Mist, etc.)
@@ -104,7 +104,7 @@ into a runnable `Tauri` application:
 ```sh
 cd Land
 export Trace=all Record=1 Disable=false
-./Maintain/Debug/Build.sh --profile debug-electron-bundled
+Maintain build --profile debug-electron-bundled
 ```
 
 The build script invokes, in sequence:
@@ -124,14 +124,14 @@ The build script invokes, in sequence:
     - Consumed by `LoadFromCache.rs` at boot (<50 ms vs ~1200 ms live scan)
 3. **Rust workspace compilation** via `cargo build -p Mountain`
 4. **Tauri bundling** for the final `.app` bundle
-5. **Re-sign** (`Maintain/Script/SignBundle.sh`):
+5. **Re-sign** (`Maintain script sign`):
     - Strips macOS quarantine bits with `xattr -cr`
     - Re-signs with `codesign --force --deep --sign -`
     - Applies `Entitlements.plist` (hardened runtime + JIT + file-picker TCC)
     - Reads `BundleLevel`, `CopyToDesktop`, and `MountainDir`
     - Invoked automatically by `Build.sh`:
         ```sh
-        BundleLevel=debug sh Maintain/Script/SignBundle.sh
+        BundleLevel=debug Element/Maintain/Target/release/Maintain script sign
         ```
 
 ---
@@ -152,7 +152,7 @@ The build script resolves env files in this priority order:
 
 The resolved file is sourced via `set -a; . "$EnvFile"; set +a`, exporting every
 key-value pair into the shell environment so every child tool inherits the same
-variable set. The `Land_Env_File` variable is read by `TierEnvironment.sh`.
+variable set. The `Land_Env_File` variable is read by `Maintain script environment`.
 
 ### File Hierarchy by Domain ⚙️
 
@@ -216,8 +216,8 @@ Each build profile loads a specific combination of env files:
 | `release`                 | `Electron`         | Release without bundled assets         | Prod binary              |
 | `web-browser`             | `Browser`          | Web browser release                    | Prod binary              |
 
-The 15 `debug` profiles come from `Maintain/Debug/Build.sh`. The `production`,
-`release`, and `web-browser` profiles come from `Maintain/Release.sh`.
+The 15 `debug` profiles come from `Maintain build`. The `production`,
+`release`, and `web-browser` profiles come from `Maintain build`.
 
 ### Program Launch Options 💻
 
@@ -240,7 +240,7 @@ system path:
 
 ```mermaid
 graph LR
-    A[.env.Land files] --> B[Maintain/Debug/Build.sh]
+    A[.env.Land files] --> B[Maintain build]
     B --> C[Rust build.rs]
     B --> D[ESBuild define]
     B --> E[Vite define map]
@@ -257,7 +257,7 @@ graph LR
 
 ```mermaid
 graph TB
-    BS[Maintain/Debug/Build.sh] -->|exports Tier* and Product* env vars| BR[Cargo / build.rs]
+    BS[Maintain build] -->|exports Tier* and Product* env vars| BR[Cargo / build.rs]
     BR --> PG[PropagateTierGating]
     PG --> E1[cargo:rustc-env emission]
     PG --> E2[cargo:rustc-cfg emission]
@@ -283,7 +283,7 @@ graph TB
 
 ```mermaid
 graph TB
-    BS[Maintain/Debug/Build.sh] -->|serialises Tier* vars into CocoonEsbuildDefine JSON blob| TC[Cocoon TargetConfig.ts]
+    BS[Maintain build] -->|serialises Tier* vars into CocoonEsbuildDefine JSON blob| TC[Cocoon TargetConfig.ts]
     TC -->|merges blob into esbuild define map| EB[ESBuild bundle]
     EB -->|__LandTier_FileSystem__ substituted at bundle time| CM[Cocoon CocoonMain.ts]
     CM --> U1[populates globalThis.__LandTiers]
@@ -308,7 +308,7 @@ Resolved identifiers in `Cocoon`:
 
 ```mermaid
 graph TB
-    BS[Maintain/Debug/Build.sh] -->|exports Tier* and Product* env vars| AC[Sky astro.config.ts]
+    BS[Maintain build] -->|exports Tier* and Product* env vars| AC[Sky astro.config.ts]
     AC -->|forwards every Tier* env var to Vite define map| VB[Vite bundle]
     VB -->|import.meta.env.TierFileSystem substituted at build time| WT[Wind Tier.ts]
     WT --> R1[reads import.meta.env]
@@ -398,7 +398,7 @@ The `package.json` scripts coordinate the `TypeScript` build:
 
 | Script           | Command                                                |
 | ---------------- | ------------------------------------------------------ |
-| `Format`         | `bash Maintain/Format.sh`                              |
+| `Format`         | `Element/Maintain/Target/release/Maintain format`                              |
 | `Run`            | `turbo run Run --framework-inference=false`            |
 | `prepublishOnly` | `turbo run prepublishOnly --framework-inference=false` |
 
@@ -526,7 +526,7 @@ and `Cache` APIs.
 The `SideCar` element manages vendored `Node.js` runtime binaries:
 
 1. **Binary resolution:** `Build.sh` reads `NODE_VERSION` (exported by
-   `Maintain/Release.sh`, pinned at `22`); the platform is derived from the
+   `Maintain build`, pinned at `22`); the platform is derived from the
    target triple
 2. **Download:** `SideCar`'s tool fetches the exact binary from official sources
 3. **Caching:** Binaries cached by version + platform key in

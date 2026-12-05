@@ -555,7 +555,7 @@ rest --entry src/index.ts \
 profile:
 
 ```sh
-./Maintain/Debug/Build.sh --profile debug-electron-rest
+Maintain build --profile debug-electron-rest
 ```
 
 ---
