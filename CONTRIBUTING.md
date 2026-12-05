@@ -236,7 +236,7 @@ For a quick summary, see the main
 
 ```sh
 export Trace=all Record=1 Disable=false
-Maintain build --profile debug-electron-bundled
+Maintain Build --Profile debug-electron-bundled
 ```
 
 > [!NOTE]
@@ -247,14 +247,14 @@ Maintain build --profile debug-electron-bundled
 ```mermaid
 graph LR
     S1["Step 1<br/>compile the Editor submodule"]
-    S2["Step 2<br/>run Maintain build<br/>from the repository root"]
+    S2["Step 2<br/>run Maintain Build<br/>from the repository root"]
     S1 --> S2
 ```
 
 ### Formatting Your Change 🧹
 
 Every change is formatted by
-[`Maintain format`](https://github.com/CodeEditorLand/Maintain),
+[`Maintain Format`](https://github.com/CodeEditorLand/Maintain),
 which drives these formatters from one entry point:
 
 - `shfmt`
@@ -268,13 +268,13 @@ Run it before you open a pull request.
 
 ```sh
 # Run every formatter
-Element/Maintain/Target/release/Maintain format
+Element/Maintain/Target/release/Maintain Format
 
 # Rust only
-Element/Maintain/Target/release/Maintain format --only rust
+Element/Maintain/Target/release/Maintain Format --Only rust
 
 # TS/JS/JSON/MD only
-Element/Maintain/Target/release/Maintain format --only prettier
+Element/Maintain/Target/release/Maintain Format --Only prettier
 ```
 
 > [!NOTE]

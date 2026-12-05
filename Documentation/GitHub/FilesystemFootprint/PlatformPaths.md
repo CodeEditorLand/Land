@@ -404,13 +404,13 @@ Cross-OS, not part of the user-install footprint:
 | `Element/Mountain/Target/`                               | `Rust` build output. Hundreds of MB to several GB per profile.                           |
 | `Element/Mountain/Target/debug/extensions.manifest.json` | PreBake cache of built-in extension manifests.                                           |
 | `Element/Mountain/Target/Resources/extensions/`          | Bundled built-in extensions copied into the `.app` Resources tree. Read-only.            |
-| `Element/Mountain/Target/<profile>/.../*.app`            | Built bundle. `Maintain script sign` re-signs in place.                         |
+| `Element/Mountain/Target/<profile>/.../*.app`            | Built bundle. `Maintain Script Sign` re-signs in place.                         |
 | `Element/Sky/Target/`                                    | Astro / `Vite` build output, workbench and webview assets.                               |
 | `Element/<Other>/Target/`                                | Per-Element `TypeScript` compile output.                                                 |
 | `Element/Mountain/Cargo.toml.Backup`                     | Build-script residue; `Maintain` wrappers rewrite and restore, sometimes leaving a diff. |
 
 Re-signing is
-`Maintain script sign`
+`Maintain Script Sign`
 in this repository. The `Target/` trees belong to
 [`Mountain`](https://github.com/CodeEditorLand/Mountain/tree/Current) and
 [`Sky`](https://github.com/CodeEditorLand/Sky/tree/Current).

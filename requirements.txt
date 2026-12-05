@@ -17,20 +17,20 @@
 # System tools  (not installable via pnpm/cargo/pip)
 # =============================================================================
 #
-# dos2unix  - CRLF -> LF line ending normalizer (Maintain format --only dos2unix)
+# dos2unix  - CRLF -> LF line ending normalizer (Maintain Format --Only dos2unix)
 #   macOS:  brew install dos2unix
 #   Linux:  apt install dos2unix  /  dnf install dos2unix
 #
-# shfmt     - Shell script formatter (Maintain format --only shell)
+# shfmt     - Shell script formatter (Maintain Format --Only shell)
 #   macOS:  brew install shfmt
 #   Linux:  apt install shfmt  /  go install mvdan.cc/sh/v3/cmd/shfmt@latest
 #   https://github.com/mvdan/sh
 #
-# ruff      - Python formatter + linter (Maintain format --only python)
+# ruff      - Python formatter + linter (Maintain Format --Only python)
 #   macOS:  brew install ruff
 #   Linux:  uv tool install ruff  /  pipx install ruff
 #   https://docs.astral.sh/ruff/
-#   Maintain format resolves it from PATH, then from ~/.local/bin, so a
+#   Maintain Format resolves it from PATH, then from ~/.local/bin, so a
 #   uv/pipx install works without touching the shell profile.
 ruff==0.17.6
 #

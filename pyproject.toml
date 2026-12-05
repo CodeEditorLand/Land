@@ -4,7 +4,7 @@
 # scripts under Documentation/. They follow the same house style as
 # everything else: 80 columns, tabs, LF, one final newline.
 #
-# `dum Format` runs `Maintain format --only python`, which calls `ruff format`.
+# `dum Format` runs `Maintain Format --Only python`, which calls `ruff format`.
 
 [tool.ruff]
 # House width - the same 80 as prettier.config.mjs and rustfmt.toml.

@@ -512,13 +512,13 @@ speed or footprint.
 | **Workbench**         | Base workbench only       | `debug-workbench-bundled` | Minimal UI for testing                     |
 | **Bundled All**       | All four bundled variants | `debug-bundled-all`       | All workbenches in one Rollup pass         |
 
-Every profile in the third column is a case in `Maintain build`, with the
+Every profile in the third column is a case in `Maintain Build`, with the
 release counterparts in the same verb.
 
 **`Terminal`**
 
 ```sh
-Element/Maintain/Target/release/Maintain build --profile mountain
+Element/Maintain/Target/release/Maintain Build --Profile mountain
 ```
 
 > [!NOTE]

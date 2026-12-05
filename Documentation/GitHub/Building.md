@@ -83,11 +83,11 @@ graph TB
     S1A --> S1B["npm run compile<br/>npm run compile-extensions-build"]
     S1B --> OUT["out platform directories<br/>used by Rest and Cocoon"]
     OUT --> S2["Step 2: Build Land Application"]
-    S2 --> DBG["Maintain build debug profiles<br/>cargo tauri build --debug"]
-    S2 --> REL["Maintain build production<br/>pnpm tauri build"]
+    S2 --> DBG["Maintain Build debug profiles<br/>cargo tauri build --debug"]
+    S2 --> REL["Maintain Build production<br/>pnpm tauri build"]
     DBG --> APP["Mountain backend<br/>Wind and Sky frontend"]
     REL --> APP
-    APP --> SIGN["Maintain script sign<br/>codesign with entitlements"]
+    APP --> SIGN["Maintain Script Sign<br/>codesign with entitlements"]
     SIGN --> ART["Artifacts in Target/debug"]
 ```
 
@@ -152,16 +152,16 @@ cd Land # back to repository root
 
 # For a debug build with bundled electron
 export Trace=all Record=1 Disable=false
-Maintain build --profile debug-electron-bundled
+Maintain Build --Profile debug-electron-bundled
 
 # For a production build
 export Trace= Record= Disable=
-Element/Maintain/Target/release/Maintain build --profile production
+Element/Maintain/Target/release/Maintain Build --Profile production
 ```
 
 ### Build Profiles 📦
 
-The `Maintain build` verb accepts several profiles that control feature flags
+The `Maintain Build` verb accepts several profiles that control feature flags
 and optimization levels. See [`BuildMatrix.md`](BuildMatrix.md) for the full matrix
 of environment variables and tier configurations.
 
@@ -184,12 +184,12 @@ of environment variables and tier configurations.
 | `debug-bundled-all`         | All four              | Single `Rollup` pass                                  |                                                        |
 | `production`                | `Electron`            | Optimized release                                     | `release` and `web-browser` are also release profiles  |
 
-The `production` profile is provided by `Maintain build`, not the debug build.
+The `production` profile is provided by `Maintain Build`, not the debug build.
 The same verb also provides `release` and `web-browser`.
 
 ### Release Profiles ⚙️
 
-`Maintain build` provides three profiles:
+`Maintain Build` provides three profiles:
 
 | Profile       | `RUST_LOG` |
 | ------------- | ---------- |
@@ -197,7 +197,7 @@ The same verb also provides `release` and `web-browser`.
 | `release`     | `warn`     |
 | `web-browser` | `warn`     |
 
-`Maintain build` exports the following values per profile:
+`Maintain Build` exports the following values per profile:
 
 - `Mountain=true` or `Browser=true` - workbench selection
 - `Bundle=true`
@@ -212,7 +212,7 @@ The same verb also provides `release` and `web-browser`.
 
 The script ends with `./Target/release/Maintain -- pnpm tauri build`. The
 `production` profile uses `.env.Land.Production` via
-`Maintain script environment`.
+`Maintain Script Environment`.
 
 ---
 
@@ -272,7 +272,7 @@ open Element/Mountain/Target/debug/bundle/macos/Mountain.app
 ```
 
 Launch the built binary directly from the Build Artifacts paths shown above. The
-`Maintain build` script has no run flag; its only flags are `-p`/`--profile`,
+`Maintain Build` script has no run flag; its only flags are `-p`/`--profile`,
 `-f`/`--flavor`, and `-h`/`--help`.
 
 ```sh
@@ -285,8 +285,8 @@ Launch the built binary directly from the Build Artifacts paths shown above. The
 > environment variables are set and which `Sky` assets are produced - not the
 > target directory name.
 
-`Maintain build` ends with `./Target/release/Maintain -- cargo tauri build --debug`
-and calls `Maintain script sign` at the end of every build.
+`Maintain Build` ends with `./Target/release/Maintain -- cargo tauri build --debug`
+and calls `Maintain Script Sign` at the end of every build.
 
 ---
 
@@ -406,11 +406,11 @@ silently do nothing.
 Re-sign the `.app` after any `tauri build`:
 
 ```sh
-BundleLevel=debug Element/Maintain/Target/release/Maintain script sign
+BundleLevel=debug Element/Maintain/Target/release/Maintain Script Sign
 ```
 
 The verb runs `xattr -cr` to strip quarantine bits, then re-signs with
-`codesign --force --deep --sign -` using the entitlements file. `Maintain build`
+`codesign --force --deep --sign -` using the entitlements file. `Maintain Build`
 calls it automatically at the end of every build. It reads `BundleLevel`
 (`debug` or `release`), `CopyToDesktop`, and `MountainDir` (default
 `Element/Mountain`).
@@ -437,20 +437,20 @@ rm -rf node_modules out
 
 # Rebuild everything
 cd Land
-Maintain build --profile debug-electron-bundled
+Maintain Build --Profile debug-electron-bundled
 ```
 
 ---
 
 ## CI/CD & Automation ⚙️
 
-`Maintain build` is used by `CI` pipelines. See `.github/workflows/` for the
+`Maintain Build` is used by `CI` pipelines. See `.github/workflows/` for the
 `GitHub Actions` definitions. All `CI` builds set environment
 variables via the `.env.Land.Production` overlay and use
-`Element/Maintain/Target/release/Maintain build --profile production`. There is no `.env.Land.CI` file.
+`Element/Maintain/Target/release/Maintain Build --Profile production`. There is no `.env.Land.CI` file.
 
 The `.env.Land.Production` overlay is activated by
-`Maintain script environment` when `NODE_ENV=production` or the `Profile`
+`Maintain Script Environment` when `NODE_ENV=production` or the `Profile`
 contains `release`. The overlay location can be overridden with the
 `Land_Env_File` variable.
 

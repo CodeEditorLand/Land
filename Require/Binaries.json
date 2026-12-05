@@ -1,5 +1,5 @@
 {
-	"comment": "Binaries the update pass cannot work without. A cloner runs `Element/Maintain/Target/release/Maintain update tools --install` (or `Maintain update tools`) and gets exactly these. 'probe' is both the presence check and the version report; 'installers' holds the per-platform command, and an empty string means 'install it by hand, here is the URL'.",
+	"comment": "Binaries the update pass cannot work without. A cloner runs `Element/Maintain/Target/release/Maintain Update Tools --Install` (or `Maintain Update Tools`) and gets exactly these. 'probe' is both the presence check and the version report; 'installers' holds the per-platform command, and an empty string means 'install it by hand, here is the URL'.",
 	"binaries": [
 		{
 			"name": "node",

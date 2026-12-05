@@ -1360,7 +1360,7 @@ pnpm run compile-extensions-build
 ```sh
 cd Land # back to repository root
 export Trace=all Record=1 Disable=false
-Maintain build --profile debug-electron-bundled
+Maintain Build --Profile debug-electron-bundled
 ```
 
 ---
@@ -1403,14 +1403,14 @@ Maintain build --profile debug-electron-bundled
 
 > [!WARNING]
 >
-> `Maintain build` accepts fifteen profile
+> `Maintain Build` accepts fifteen profile
 > names and `debug-electron-unbundled` is not among them. The unbundled Electron
 > build is spelled `debug-electron`.
 
 **`Terminal`**
 
 ```sh
-Element/Maintain/Target/release/Maintain build --help
+Element/Maintain/Target/release/Maintain Build --help
 ```
 
 > [!NOTE]
