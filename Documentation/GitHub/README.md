@@ -200,7 +200,7 @@ Some Elements contain additional documentation beyond `DeepDive.md` and
 > ℹ️ New experimental feature (2026-06-13). Two-tier interception system at the
 > JavaScript engine level (orange) and application service level (blue).
 
-| 🟠 Low-Level Shim (`#FF6B35`)                                   | 🔵 Coverage Shim (`#2563EB`)                        |
+| 🟠 Low-Level Shim (`#FF6B35`)                                  | 🔵 Coverage Shim (`#2563EB`)                       |
 | -------------------------------------------------------------- | -------------------------------------------------- |
 | `TierShim=Own\|Preempt`                                        | `TierShim=Proxy\|Replace`                          |
 | Engine prototype monkey-patches                                | ServiceCollection + IPC routing                    |

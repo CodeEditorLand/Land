@@ -162,8 +162,8 @@ Element/Maintain/Target/release/Maintain Build --Profile production
 ### Build Profiles 📦
 
 The `Maintain Build` verb accepts several profiles that control feature flags
-and optimization levels. See [`BuildMatrix.md`](BuildMatrix.md) for the full matrix
-of environment variables and tier configurations.
+and optimization levels. See [`BuildMatrix.md`](BuildMatrix.md) for the full
+matrix of environment variables and tier configurations.
 
 | Profile                   | Workbench             | Coverage                                              | Notes                                                 |
 | ------------------------- | --------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
@@ -285,8 +285,9 @@ Launch the built binary directly from the Build Artifacts paths shown above. The
 > environment variables are set and which `Sky` assets are produced - not the
 > target directory name.
 
-`Maintain Build` ends with `./Target/release/Maintain -- cargo tauri build --debug`
-and calls `Maintain Script Sign` at the end of every build.
+`Maintain Build` ends with
+`./Target/release/Maintain -- cargo tauri build --debug` and calls
+`Maintain Script Sign` at the end of every build.
 
 ---
 
@@ -445,14 +446,14 @@ Maintain Build --Profile debug-electron-bundled
 ## CI/CD & Automation ⚙️
 
 `Maintain Build` is used by `CI` pipelines. See `.github/workflows/` for the
-`GitHub Actions` definitions. All `CI` builds set environment
-variables via the `.env.Land.Production` overlay and use
-`Element/Maintain/Target/release/Maintain Build --Profile production`. There is no `.env.Land.CI` file.
+`GitHub Actions` definitions. All `CI` builds set environment variables via the
+`.env.Land.Production` overlay and use
+`Element/Maintain/Target/release/Maintain Build --Profile production`. There is
+no `.env.Land.CI` file.
 
-The `.env.Land.Production` overlay is activated by
-`Maintain Script Environment` when `NODE_ENV=production` or the `Profile`
-contains `release`. The overlay location can be overridden with the
-`Land_Env_File` variable.
+The `.env.Land.Production` overlay is activated by `Maintain Script Environment`
+when `NODE_ENV=production` or the `Profile` contains `release`. The overlay
+location can be overridden with the `Land_Env_File` variable.
 
 ---
 

@@ -158,18 +158,14 @@ sequenceDiagram
     - `TierAuth` defaults to `Node`.
         - Authentication flows go through Cocoon's `ExtHostAuthentication` shim.
 
-2. **Naming convention.**
-    - Variables use `PascalCase` with the `Tier` prefix.
-    - Infrastructure values use `Layer2..Layer5`.
-        - L2 is a round-trip RPC.
-        - L3 is a native in-language fallback.
-        - L4 is a pure-Rust implementation.
-        - L5 is an OS-level integration.
-    - For non-layered infrastructure, values use descriptive labels.
-        - Examples are `gRPC`, `SharedMemory`, `HandRolled`, and `Hyper`.
-    - Per-subsystem routing values are always one of `Mountain`, `Node`,
-      `Process`, `WebWorker`, `Disabled`, or `Mist`.
-    - The table above shows which set applies to each variable.
+2. **Naming convention.** - Variables use `PascalCase` with the `Tier` prefix. -
+Infrastructure values use `Layer2..Layer5`. - L2 is a round-trip RPC. - L3 is a
+native in-language fallback. - L4 is a pure-Rust implementation. - L5 is an
+OS-level integration. - For non-layered infrastructure, values use descriptive
+labels. - Examples are `gRPC`, `SharedMemory`, `HandRolled`, and `Hyper`. -
+Per-subsystem routing values are always one of `Mountain`, `Node`, `Process`,
+`WebWorker`, `Disabled`, or `Mist`. - The table above shows which set applies to
+each variable.
 
 3. **Flavor overlays.**
     - Three pre-built tier sets ship at the repo root.
@@ -187,9 +183,11 @@ sequenceDiagram
             - Native Rust where it exists.
             - Mist WebSocket is on for high-frequency calls.
             - This is the "ship it" flavor.
-    - Source one with `Element/Maintain/Target/release/Maintain Build --flavor RustOnly`.
+    - Source one with
+      `Element/Maintain/Target/release/Maintain Build --flavor RustOnly`.
         - The alternatives are `--flavor NodeFirst` and `--flavor Full`.
-        - The flag sources the overlay BEFORE `Maintain Script Environment` runs.
+        - The flag sources the overlay BEFORE `Maintain Script Environment`
+          runs.
         - Every downstream tool then sees the overlay values as if they came
           from `.env.Land` directly.
 
@@ -212,6 +210,7 @@ sequenceDiagram
 | RustOnly       | `IWTAMMMMMM` | `fiddee-IWTAMMMMMM` |
 | Node           | `INTNNNNNNN` | `fiddee-INTNNNNNNN` |
 | Full + Mist WS | `IFTNMMMMMM` | `fiddee-IFTNMMMMMM` |
+
     - Set `ProductFlavorLong=true` to use short human-readable names.
         - The names are `fiddee-F8`, `fiddee-FR`, `fiddee-FN`, and `fiddee-FC`.
         - These replace the 10-char encoding.
@@ -228,8 +227,7 @@ sequenceDiagram
 
 `Maintain Build` calls `Maintain Script Environment`.
 
-1. **Env file discovery and overlay**
-   (`Maintain Build`,
+1. **Env file discovery and overlay** (`Maintain Build`,
    `Maintain Script Environment`).
     - `Maintain Build` handles `--flavor <name>` first.
     - It sources `.env.Land.<name>` into the current shell with
@@ -238,8 +236,8 @@ sequenceDiagram
     - That verb resolves the base `.env.Land`.
     - It falls through to `.env.Land.Sample` when the override file is absent.
     - It re-applies any shell-exported `Tier*` entry.
-    - A one-off command such as
-      `TierStorage=Node Maintain Build ...` always wins.
+    - A one-off command such as `TierStorage=Node Maintain Build ...` always
+      wins.
     - The resolved tier set is echoed before the build starts.
     - CI logs therefore show the exact configuration for each run.
 
@@ -486,12 +484,11 @@ sequenceDiagram
     - If they disagree on a capability, one build tool did not see the override.
     - The usual cause is that the shell that launched the build did not source
       `.env.Land`.
-    - Re-run under `Maintain Build`. This is the sole supported entry
-      point.
+    - Re-run under `Maintain Build`. This is the sole supported entry point.
 - **Flavor override surprises:**
     - A `--flavor` argument overrides everything in `.env.Land`.
-    - Confirm the flavor line in `Maintain Build`'s startup banner matches what you
-      expect.
+    - Confirm the flavor line in `Maintain Build`'s startup banner matches what
+      you expect.
     - The resolved tier table is echoed shortly after.
 - **`TierWebSocket=Mist` requires `Mist::WebSocket` infrastructure:**
     - Setting this without a Mist build boots the listener.

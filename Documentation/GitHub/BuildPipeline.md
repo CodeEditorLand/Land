@@ -35,8 +35,8 @@ The **Land** build has six stages:
    via `beforeBundleCommand`)
 4. **Rust build** - `cargo build -p Mountain`
 5. **Tauri bundle** - `pnpm tauri build`
-6. **Re-sign** - `Maintain Script Sign` strips quarantine bits and
-   re-applies entitlements
+6. **Re-sign** - `Maintain Script Sign` strips quarantine bits and re-applies
+   entitlements
 
 ```mermaid
 sequenceDiagram
@@ -118,8 +118,8 @@ The build script invokes, in sequence:
 2. **PreBake** (`Maintain/Build/Manifest/PreBake.ts`):
     - Runs via `beforeBundleCommand` inside `tauri.conf.json`
     - Walks extension roots and writes `extensions.manifest.json`
-    - Fires in **all** build paths: direct `pnpm tauri build`, `Maintain Build`, and
-      `CI`
+    - Fires in **all** build paths: direct `pnpm tauri build`, `Maintain Build`,
+      and `CI`
     - Not limited to the wrapper script
     - Consumed by `LoadFromCache.rs` at boot (<50 ms vs ~1200 ms live scan)
 3. **Rust workspace compilation** via `cargo build -p Mountain`
@@ -152,7 +152,8 @@ The build script resolves env files in this priority order:
 
 The resolved file is sourced via `set -a; . "$EnvFile"; set +a`, exporting every
 key-value pair into the shell environment so every child tool inherits the same
-variable set. The `Land_Env_File` variable is read by `Maintain Script Environment`.
+variable set. The `Land_Env_File` variable is read by
+`Maintain Script Environment`.
 
 ### File Hierarchy by Domain ⚙️
 
@@ -216,8 +217,8 @@ Each build profile loads a specific combination of env files:
 | `release`                 | `Electron`         | Release without bundled assets         | Prod binary              |
 | `web-browser`             | `Browser`          | Web browser release                    | Prod binary              |
 
-The 15 `debug` profiles and the three release profiles (`production`,
-`release`, `web-browser`) are all cases in `Maintain Build`.
+The 15 `debug` profiles and the three release profiles (`production`, `release`,
+`web-browser`) are all cases in `Maintain Build`.
 
 ### Program Launch Options 💻
 
@@ -525,9 +526,9 @@ and `Cache` APIs.
 
 The `SideCar` element manages vendored `Node.js` runtime binaries:
 
-1. **Binary resolution:** `Maintain Build` reads `NODE_VERSION` (exported by
-   the release profile, pinned at `22`); the platform is derived from the
-   target triple
+1. **Binary resolution:** `Maintain Build` reads `NODE_VERSION` (exported by the
+   release profile, pinned at `22`); the platform is derived from the target
+   triple
 2. **Download:** `SideCar`'s tool fetches the exact binary from official sources
 3. **Caching:** Binaries cached by version + platform key in
    `SideCar/Cache.json`

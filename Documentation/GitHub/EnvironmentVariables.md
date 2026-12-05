@@ -102,9 +102,8 @@ There are 18 environment files across 6 domains:
 
 ## 3. Sourcing Cascade 🗺️
 
-The sourcing cascade is orchestrated by `Maintain Script Environment`.
-Each file is `source`-ed in order, so later files override earlier ones for the
-same key.
+The sourcing cascade is orchestrated by `Maintain Script Environment`. Each file
+is `source`-ed in order, so later files override earlier ones for the same key.
 
 ### Sourcing Order 📊
 
@@ -272,8 +271,8 @@ graph TB
 
 ### 4.8 Build-Shim 📦
 
-These variables are not stored in `.env` files. They are exported by `Maintain Build`
-during the build process and consumed by various consumers.
+These variables are not stored in `.env` files. They are exported by
+`Maintain Build` during the build process and consumed by various consumers.
 
 | Variable           | Default                                             | Production Override            | Domain     | Description                                                                                                                                                                             | Read By                                      |
 | ------------------ | --------------------------------------------------- | ------------------------------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
@@ -393,8 +392,9 @@ values listed in section 4.1.
 
 ## 5. Tier-Gating Feature Mapping 🏗️
 
-Tier values from `.env.Land` are translated by `Maintain Script Environment` into `Cargo`
-feature flags passed to `Mountain`'s `build.rs`. The mapping is as follows:
+Tier values from `.env.Land` are translated by `Maintain Script Environment`
+into `Cargo` feature flags passed to `Mountain`'s `build.rs`. The mapping is as
+follows:
 
 | Environment Variable      | Value          | Cargo Feature Activated               |
 | ------------------------- | -------------- | ------------------------------------- |
@@ -694,8 +694,8 @@ export NODE_ENV=production
 export Profile=release
 ```
 
-This causes `Maintain Script Environment` to source all `.env.Land.Production.*` overlays
-after their dev counterparts. Key differences:
+This causes `Maintain Script Environment` to source all `.env.Land.Production.*`
+overlays after their dev counterparts. Key differences:
 
 | Variable         | Dev           | Production                            |
 | ---------------- | ------------- | ------------------------------------- |

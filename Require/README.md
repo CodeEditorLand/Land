@@ -1,7 +1,7 @@
 # Require
 
-What this tree needs installed before `Maintain Update` can work, declared
-once, in JSON.
+What this tree needs installed before `Maintain Update` can work, declared once,
+in JSON.
 
 | File                  | Holds                                                                                                      |
 | --------------------- | ---------------------------------------------------------------------------------------------------------- |

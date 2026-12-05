@@ -409,11 +409,9 @@ Cross-OS, not part of the user-install footprint:
 | `Element/<Other>/Target/`                                | Per-Element `TypeScript` compile output.                                                 |
 | `Element/Mountain/Cargo.toml.Backup`                     | Build-script residue; `Maintain` wrappers rewrite and restore, sometimes leaving a diff. |
 
-Re-signing is
-`Maintain Script Sign`
-in this repository. The `Target/` trees belong to
-[`Mountain`](https://github.com/CodeEditorLand/Mountain/tree/Current) and
-[`Sky`](https://github.com/CodeEditorLand/Sky/tree/Current).
+Re-signing is `Maintain Script Sign` in this repository. The `Target/` trees
+belong to [`Mountain`](https://github.com/CodeEditorLand/Mountain/tree/Current)
+and [`Sky`](https://github.com/CodeEditorLand/Sky/tree/Current).
 
 ```sh
 du -sh Element/Mountain/Target Element/Sky/Target

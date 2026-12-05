@@ -254,8 +254,8 @@ graph LR
 ### Formatting Your Change 🧹
 
 Every change is formatted by
-[`Maintain Format`](https://github.com/CodeEditorLand/Maintain),
-which drives these formatters from one entry point:
+[`Maintain Format`](https://github.com/CodeEditorLand/Maintain), which drives
+these formatters from one entry point:
 
 - `shfmt`
 - `Prettier`
@@ -279,8 +279,8 @@ Element/Maintain/Target/release/Maintain Format --Only prettier
 
 > [!NOTE]
 >
-> Each `--only` kind is optional; with no flag the pass runs every formatter
-> in turn.
+> Each `--only` kind is optional; with no flag the pass runs every formatter in
+> turn.
 
 ### Link Convention 🔗
 
