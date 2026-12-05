@@ -17,10 +17,9 @@
 #     the parent at unmodified upstream code. So the pin follows the submodule's
 #     CURRENT branch when that branch exists on the remote.
 #
-# Pin resolution, in order:
-#   1. HEAD, when HEAD is exactly the remote tip of the current branch
-#   2. the remote tip of the current branch, with a warning (local commits exist)
-#   3. the remote tip of the default branch
+# Pin resolution: HEAD, when the remote serves that sha. An unpushed HEAD
+# leaves the gitlink unchanged - a phantom pin aborts the parent push, and
+# pinning a different remote tip records code the submodule is not on.
 #
 # `env -u GIT_DIR ...` is required: git exports GIT_DIR to hooks, and without
 # clearing it every `git -C <submodule>` call resolves to the PARENT repo.
@@ -53,29 +52,23 @@ pin() {
 	# is the gitlink the last commit recorded (and that pin was remote-verified).
 	old=$(git ls-files -s -- "$p" 2>/dev/null | awk '{print $2}')
 	[ "$head" = "$old" ] && return 0
-	cur=$(sub "$p" rev-parse --abbrev-ref HEAD 2>/dev/null) || cur=""
 	rurl=$(sub "$p" remote get-url Source 2>/dev/null) || rurl="$u"
-	lsr=$(sub "$p" ls-remote --symref --heads "$rurl" 2>/dev/null) || {
+	lsr=$(sub "$p" ls-remote --heads "$rurl" 2>/dev/null) || {
 		echo "pre-commit: $p: ls-remote failed, gitlink unchanged" >&2
 		return 0
 	}
-	def=$(printf '%s\n' "$lsr" | awk '/^ref: /{sub("refs/heads/", "", $2); print $2; exit}')
-	remote_cur=$(printf '%s\n' "$lsr" | awk -v b="refs/heads/$cur" '$2 == b {print $1; exit}')
 
-	tip=""
-	if [ -n "$remote_cur" ] && [ "$remote_cur" = "$head" ]; then
-		tip="$head"
-	elif [ -n "$remote_cur" ]; then
-		tip="$remote_cur"
-		echo "pre-commit: $p: $cur has local commits not on the remote - pinning the remote tip ${tip%"${tip#????????}"}" >&2
-	elif [ -n "$def" ]; then
-		tip=$(printf '%s\n' "$lsr" | awk -v b="refs/heads/$def" '$2 == b {print $1; exit}')
+	# Pin only a sha the remote can serve. A local-only commit is a phantom
+	# pin: GitHub refuses to serve it and the parent push aborts. Pinning a
+	# different (older) remote tip is also wrong - the parent would record
+	# code the submodule is not on. So an unpushed HEAD leaves the gitlink
+	# unchanged and says how to proceed.
+	if ! printf '%s\n' "$lsr" | awk -v h="$head" '$1 == h {found=1} END {exit !found}'; then
+		echo "pre-commit: $p: HEAD ${head%"${head#????????}"} is not on the remote - push it first (or SKIP_SUBMODULE_SYNC=1); gitlink unchanged" >&2
+		return 0
 	fi
 
-	[ -n "$tip" ] || {
-		echo "pre-commit: $p: cannot resolve a remote tip, gitlink unchanged" >&2
-		return 0
-	}
+	tip="$head"
 	old=$(git ls-files -s -- "$p" 2>/dev/null | awk '{print $2}')
 	[ "$old" = "$tip" ] && return 0
 	if git update-index --cacheinfo "160000,$tip,$p" 2>/dev/null; then
