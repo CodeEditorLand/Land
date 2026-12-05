@@ -20,8 +20,8 @@
 	"private": false,
 	"packageManager": "pnpm@11.18.0",
 	"scripts": {
-		"Format": "Element/Maintain/Target/release/Maintain Format",
-		"Update": "Element/Maintain/Target/release/Maintain Update",
+		"Format": "cargo run -p Maintain -- Format",
+		"Update": "cargo run -p Maintain -- Update",
 		"Run": "turbo run Run --framework-inference=false",
 		"prepublishOnly": "turbo run prepublishOnly --framework-inference=false"
 	},
