@@ -33,7 +33,7 @@
 
 /// Get OXC-specific environment variables.
 fn get_env_vars() {
-    let vars = new_map();
+    let vars = #{};
 
     // Build flags
     vars["Debug"] = "false";
@@ -118,4 +118,3 @@ fn validate_environment() {
     true
 }
 
-export get_env_vars, pre_build_hook, post_build_hook, validate_environment;

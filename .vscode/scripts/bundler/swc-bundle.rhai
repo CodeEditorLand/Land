@@ -19,7 +19,7 @@
 //=============================================================================//
 
 fn get_env_vars() {
-    let vars = new_map();
+    let vars = #{};
     vars["Debug"] = "false";
     vars["Bundle"] = "true";
     vars["Clean"] = "true";
@@ -53,4 +53,3 @@ fn validate_environment() {
     true
 }
 
-export get_env_vars, pre_build_hook, post_build_hook, validate_environment;

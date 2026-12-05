@@ -30,7 +30,7 @@
 ///
 /// Returns: Map of environment variables for bundler setup
 fn get_env_vars() {
-    let vars = new_map();
+    let vars = #{};
 
     // Bundler selection (swc or oxc)
     vars["BUNDLER_TYPE"] = "swc"; // Options: "swc", "oxc"
@@ -157,4 +157,3 @@ fn path_exists(path) {
     // Implementation is in Rhai/mod.rs
 }
 
-export get_env_vars, pre_build_hook, post_build_hook, validate_environment;
