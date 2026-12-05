@@ -60,7 +60,7 @@ style_edition = "2024"
 # Paths relative to workspace root to exclude from rustfmt.
 #
 # Mirrored across the same canonical exclusion set used by:
-#   Maintain/Format.sh           (shfmt find paths)
+#   Maintain format              (the shell pass)
 #   .vscode/settings.json        (files.exclude / search.exclude /
 #                                 files.watcherExclude / formatFiles.*)
 #   .prettierignore              (workspace + Land scope)

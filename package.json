@@ -20,8 +20,8 @@
 	"private": false,
 	"packageManager": "pnpm@11.18.0",
 	"scripts": {
-		"Format": "bash Maintain/Format.sh",
-		"Update": "bash Maintain/Update.sh",
+		"Format": "Element/Maintain/Target/release/Maintain format",
+		"Update": "Element/Maintain/Target/release/Maintain update",
 		"Run": "turbo run Run --framework-inference=false",
 		"prepublishOnly": "turbo run prepublishOnly --framework-inference=false"
 	},

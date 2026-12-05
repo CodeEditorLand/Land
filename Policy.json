@@ -1,6 +1,6 @@
 {
 	"$schema": "./Maintain/Update/Policy.schema.json",
-	"comment": "The single authority for every dependency update in Land. Nothing below Maintain/Update/ decides a version on its own: it reads this file and the manifests. Default mode 'defined' means the manifests win - the update pass only refreshes what they already allow.",
+	"comment": "The single authority for every dependency update in Land. Nothing below the update verb decides a version on its own: it reads this file and the manifests. Default mode 'defined' means the manifests win - the update pass only refreshes what they already allow.",
 	"version": 1,
 	"mode": "defined",
 	"scope": {

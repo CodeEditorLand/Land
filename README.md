@@ -834,7 +834,7 @@ graph TB
 | [`Element/`](https://github.com/CodeEditorLand/Element/tree/Current)       | Every Element, each one its own Git repository                                 |
 | [`Dependency/`](https://github.com/CodeEditorLand/Dependency/tree/Current) | Vendored upstreams: `Microsoft`, `Tauri`, `SWC`, `OXC`, `Biome` and `Rolldown` |
 | [`Documentation/`](Documentation/GitHub/README.md)                         | Architecture notes, workflow walkthroughs and module deep dives                |
-| [`Maintain/`](Maintain/)                                                   | Build, debug, release and repository scripts                                   |
+| [`Maintain/`](Maintain/)                                                   | The dependency policy schema the `update` verb reads                           |
 | [`Cargo.toml`](Cargo.toml)                                                 | The `Rust` workspace that unifies every `Rust` Element                         |
 | [`pnpm-workspace.yaml`](pnpm-workspace.yaml)                               | The `pnpm` workspace that unifies every `TypeScript` Element                   |
 
@@ -1360,7 +1360,7 @@ pnpm run compile-extensions-build
 ```sh
 cd Land # back to repository root
 export Trace=all Record=1 Disable=false
-./Maintain/Debug/Build.sh --profile debug-electron-bundled
+Maintain build --profile debug-electron-bundled
 ```
 
 ---
@@ -1403,19 +1403,19 @@ export Trace=all Record=1 Disable=false
 
 > [!WARNING]
 >
-> [`Maintain/Debug/Build.sh`](Maintain/Debug/Build.sh) accepts fifteen profile
+> `Maintain build` accepts fifteen profile
 > names and `debug-electron-unbundled` is not among them. The unbundled Electron
 > build is spelled `debug-electron`.
 
 **`Terminal`**
 
 ```sh
-sh Maintain/Debug/Build.sh --help
+Element/Maintain/Target/release/Maintain build --help
 ```
 
 > [!NOTE]
 >
-> The script prints the full profile list, from `debug` through
+> The verb prints the full profile list, from `debug` through
 > `debug-bundled-all`, so the accepted names never have to be guessed.
 
 ---

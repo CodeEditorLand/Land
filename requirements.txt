@@ -2,9 +2,8 @@
 # Python
 # =============================================================================
 #
-# No external packages required.
-# Maintain/Format/Markdown.py, Maintain/Format/Rust.py and
-# Maintain/Format/TypeScript.py use only stdlib.
+# No external packages required. The `python` pass shells out to
+# `ruff`, which is a binary, not a package.
 #
 # Minimum Python version: 3.10
 #   - str | None union syntax without __future__ annotations (PEP 604, 3.10+)
@@ -18,20 +17,20 @@
 # System tools  (not installable via pnpm/cargo/pip)
 # =============================================================================
 #
-# dos2unix  - CRLF -> LF line ending normalizer (Maintain/Format.sh dos2unix)
+# dos2unix  - CRLF -> LF line ending normalizer (Maintain format --only dos2unix)
 #   macOS:  brew install dos2unix
 #   Linux:  apt install dos2unix  /  dnf install dos2unix
 #
-# shfmt     - Shell script formatter (Maintain/Format.sh shell)
+# shfmt     - Shell script formatter (Maintain format --only shell)
 #   macOS:  brew install shfmt
 #   Linux:  apt install shfmt  /  go install mvdan.cc/sh/v3/cmd/shfmt@latest
 #   https://github.com/mvdan/sh
 #
-# ruff      - Python formatter + linter (Maintain/Format.sh python)
+# ruff      - Python formatter + linter (Maintain format --only python)
 #   macOS:  brew install ruff
 #   Linux:  uv tool install ruff  /  pipx install ruff
 #   https://docs.astral.sh/ruff/
-#   Maintain/Format.sh resolves it from PATH, then from ~/.local/bin, so a
+#   Maintain format resolves it from PATH, then from ~/.local/bin, so a
 #   uv/pipx install works without touching the shell profile.
 ruff==0.17.6
 #
