@@ -49,6 +49,10 @@ pin() {
 		return 0
 	}
 	head=$(sub "$p" rev-parse --verify -q HEAD 2>/dev/null) || return 0
+	# Skip the network round-trip when the submodule has not moved: its HEAD
+	# is the gitlink the last commit recorded (and that pin was remote-verified).
+	old=$(git ls-files -s -- "$p" 2>/dev/null | awk '{print $2}')
+	[ "$head" = "$old" ] && return 0
 	cur=$(sub "$p" rev-parse --abbrev-ref HEAD 2>/dev/null) || cur=""
 	rurl=$(sub "$p" remote get-url Source 2>/dev/null) || rurl="$u"
 	lsr=$(sub "$p" ls-remote --symref --heads "$rurl" 2>/dev/null) || {

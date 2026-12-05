@@ -398,7 +398,7 @@ The `package.json` scripts coordinate the `TypeScript` build:
 
 | Script           | Command                                                |
 | ---------------- | ------------------------------------------------------ |
-| `Format`         | `Element/Maintain/Target/release/Maintain Format`                              |
+| `Format`         | `Element/Maintain/Target/release/Maintain Format`      |
 | `Run`            | `turbo run Run --framework-inference=false`            |
 | `prepublishOnly` | `turbo run prepublishOnly --framework-inference=false` |
 

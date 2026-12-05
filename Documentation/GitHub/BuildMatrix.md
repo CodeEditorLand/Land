@@ -170,11 +170,11 @@ Telemetry mode selection.
 
 Variables exported by build scripts (not stored in `.env` files).
 
-| Variable        | Default            | Description                                                                                                                                                                                                                                       |
-| :-------------- | :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Variable        | Default            | Description                                                                                                                                                                                                                            |
+| :-------------- | :----------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `BundleLevel`   | `debug`            | Passed to `Maintain Script Sign` to select the `Tauri` output directory (`Target/debug/` or `Target/release/`). Set to `debug` by the debug build and `release` by the release build. Also sets the ad-hoc re-sign identity correctly. |
-| `CopyToDesktop` | _(unset)_          | When set to any non-empty value, copies the signed `.app` to `~/Desktop` after signing. Convenience shortcut for quick `Finder` launch.                                                                                                           |
-| `MountainDir`   | `Element/Mountain` | Override the `Mountain` element root. Used by `Maintain Script Sign` to locate `Entitlements.plist` and the `Tauri` bundle output directory.                                                                                                             |
+| `CopyToDesktop` | _(unset)_          | When set to any non-empty value, copies the signed `.app` to `~/Desktop` after signing. Convenience shortcut for quick `Finder` launch.                                                                                                |
+| `MountainDir`   | `Element/Mountain` | Override the `Mountain` element root. Used by `Maintain Script Sign` to locate `Entitlements.plist` and the `Tauri` bundle output directory.                                                                                           |
 
 > - After `tauri build`, `Maintain Script Sign` re-signs the `.app`
 >   bundle with `xattr -cr` + `codesign`.
@@ -229,63 +229,63 @@ Which `.env.Land*` file each variable originates from:
 - The subsystem `Tier*` variables listed under Subsystem Routing Tiers originate
   from `Core` (`.env.Land.Sample`).
 
-| Variable                       | Files                                                           |
-| :----------------------------- | :-------------------------------------------------------------- |
-| `Ask`                          | `PostHog`, `Production.PostHog`                                 |
-| `Authorize`                    | `Production.PostHog`                                            |
-| `Batch`                        | `PostHog`, `Production.PostHog`                                 |
-| `Beam`                         | `Production.PostHog`                                            |
-| `Boot`                         | `Bundled`, `Production.Bundled`                                 |
-| `BundleLevel`                  | `Build-Shim` (exported by the debug and release builds) |
-| `Brand`                        | `PostHog`, `Production.PostHog`                                 |
-| `Buffer`                       | `PostHog`, `Production.PostHog`                                 |
-| `Cap`                          | `PostHog`, `Production.PostHog`                                 |
-| `Capture`                      | `PostHog`, `Production.PostHog`                                 |
-| `Disable`                      | `Production.Diagnostics`                                        |
-| `Install`                      | `Extensions`, `Production.Extensions`                           |
-| `Mute`                         | `Production.Extensions`                                         |
-| `NetworkCocoonPort`            | `Core`, `Production`                                            |
-| `NetworkMountainPort`          | `Core`, `Production`                                            |
-| `OTLPEnabled`                  | `PostHog`, `Production.PostHog`                                 |
-| `OTLPEndpoint`                 | `PostHog`, `Production.PostHog`                                 |
-| `Pack`                         | `Bundled`, `Production.Bundled`                                 |
-| `ProductApplicationName`       | `Core`, `Production`                                            |
-| `ProductCommit`                | `Core`, `Production`                                            |
-| `ProductDataFolderName`        | `Core`, `Production`                                            |
-| `ProductEmbedderIdentifier`    | `Core`, `Production`                                            |
-| `ProductFlavor`                | `Core`, `Production`                                            |
-| `ProductNameLong`              | `Core`, `Production`                                            |
-| `ProductNameShort`             | `Core`, `Production`                                            |
-| `ProductQuality`               | `Core`, `Production`                                            |
-| `ProductServerApplicationName` | `Core`, `Production`                                            |
-| `ProductUrlProtocol`           | `Core`, `Production`                                            |
-| `ProductVersion`               | `Core`, `Production`                                            |
-| `Record`                       | `PostHog`, `Production.Diagnostics`, `Production.PostHog`       |
-| `Replay`                       | `PostHog`, `Production.PostHog`                                 |
-| `Report`                       | `PostHog`, `Production.PostHog`                                 |
-| `Require`                      | `Node`, `Production.Node`                                       |
-| `Skip`                         | `Production.Extensions`                                         |
-| `Throttle`                     | `PostHog`, `Production.PostHog`                                 |
-| `TierClipboard`                | `Core`, `Production`                                            |
-| `TierConfiguration`            | `Core`, `Production`                                            |
-| `TierDiagnostics`              | `Core`, `Production`                                            |
-| `TierDocumentMirror`           | `Core`, `Production`                                            |
-| `TierExtensionActivation`      | `Core`, `Production`                                            |
-| `TierExtensionScan`            | `Core`, `Production`                                            |
-| `TierFileSystem`               | `Core`, `Production`                                            |
-| `TierFileWatcher`              | `Core`, `Production`                                            |
-| `TierFindFiles`                | `Core`, `Production`                                            |
-| `TierGlob`                     | `Core`, `Production`                                            |
-| `TierHTTPProxy`                | `Core`, `Production`                                            |
-| `TierIPC`                      | `Core`, `Production`                                            |
-| `TierLogger`                   | `Core`, `Production`                                            |
-| `TierModuleCache`              | `Core`, `Production`                                            |
-| `TierOpenExternal`             | `Core`, `Production`                                            |
-| `TierRemoteProcedureCall`      | `Core`, `Production`                                            |
-| `TierSchemeAssets`             | `Core`, `Production`                                            |
-| `TierTelemetry`                | `Core`, `Production`                                            |
-| `Trace`                        | `PostHog`, `Production.Diagnostics`, `Production.PostHog`       |
-| `Wire`                         | `Production.Extensions`                                         |
+| Variable                       | Files                                                     |
+| :----------------------------- | :-------------------------------------------------------- |
+| `Ask`                          | `PostHog`, `Production.PostHog`                           |
+| `Authorize`                    | `Production.PostHog`                                      |
+| `Batch`                        | `PostHog`, `Production.PostHog`                           |
+| `Beam`                         | `Production.PostHog`                                      |
+| `Boot`                         | `Bundled`, `Production.Bundled`                           |
+| `BundleLevel`                  | `Build-Shim` (exported by the debug and release builds)   |
+| `Brand`                        | `PostHog`, `Production.PostHog`                           |
+| `Buffer`                       | `PostHog`, `Production.PostHog`                           |
+| `Cap`                          | `PostHog`, `Production.PostHog`                           |
+| `Capture`                      | `PostHog`, `Production.PostHog`                           |
+| `Disable`                      | `Production.Diagnostics`                                  |
+| `Install`                      | `Extensions`, `Production.Extensions`                     |
+| `Mute`                         | `Production.Extensions`                                   |
+| `NetworkCocoonPort`            | `Core`, `Production`                                      |
+| `NetworkMountainPort`          | `Core`, `Production`                                      |
+| `OTLPEnabled`                  | `PostHog`, `Production.PostHog`                           |
+| `OTLPEndpoint`                 | `PostHog`, `Production.PostHog`                           |
+| `Pack`                         | `Bundled`, `Production.Bundled`                           |
+| `ProductApplicationName`       | `Core`, `Production`                                      |
+| `ProductCommit`                | `Core`, `Production`                                      |
+| `ProductDataFolderName`        | `Core`, `Production`                                      |
+| `ProductEmbedderIdentifier`    | `Core`, `Production`                                      |
+| `ProductFlavor`                | `Core`, `Production`                                      |
+| `ProductNameLong`              | `Core`, `Production`                                      |
+| `ProductNameShort`             | `Core`, `Production`                                      |
+| `ProductQuality`               | `Core`, `Production`                                      |
+| `ProductServerApplicationName` | `Core`, `Production`                                      |
+| `ProductUrlProtocol`           | `Core`, `Production`                                      |
+| `ProductVersion`               | `Core`, `Production`                                      |
+| `Record`                       | `PostHog`, `Production.Diagnostics`, `Production.PostHog` |
+| `Replay`                       | `PostHog`, `Production.PostHog`                           |
+| `Report`                       | `PostHog`, `Production.PostHog`                           |
+| `Require`                      | `Node`, `Production.Node`                                 |
+| `Skip`                         | `Production.Extensions`                                   |
+| `Throttle`                     | `PostHog`, `Production.PostHog`                           |
+| `TierClipboard`                | `Core`, `Production`                                      |
+| `TierConfiguration`            | `Core`, `Production`                                      |
+| `TierDiagnostics`              | `Core`, `Production`                                      |
+| `TierDocumentMirror`           | `Core`, `Production`                                      |
+| `TierExtensionActivation`      | `Core`, `Production`                                      |
+| `TierExtensionScan`            | `Core`, `Production`                                      |
+| `TierFileSystem`               | `Core`, `Production`                                      |
+| `TierFileWatcher`              | `Core`, `Production`                                      |
+| `TierFindFiles`                | `Core`, `Production`                                      |
+| `TierGlob`                     | `Core`, `Production`                                      |
+| `TierHTTPProxy`                | `Core`, `Production`                                      |
+| `TierIPC`                      | `Core`, `Production`                                      |
+| `TierLogger`                   | `Core`, `Production`                                      |
+| `TierModuleCache`              | `Core`, `Production`                                      |
+| `TierOpenExternal`             | `Core`, `Production`                                      |
+| `TierRemoteProcedureCall`      | `Core`, `Production`                                      |
+| `TierSchemeAssets`             | `Core`, `Production`                                      |
+| `TierTelemetry`                | `Core`, `Production`                                      |
+| `Trace`                        | `PostHog`, `Production.Diagnostics`, `Production.PostHog` |
+| `Wire`                         | `Production.Extensions`                                   |
 
 ---
 

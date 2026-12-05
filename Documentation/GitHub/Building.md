@@ -165,24 +165,24 @@ The `Maintain Build` verb accepts several profiles that control feature flags
 and optimization levels. See [`BuildMatrix.md`](BuildMatrix.md) for the full matrix
 of environment variables and tier configurations.
 
-| Profile                     | Workbench             | Coverage                                              | Notes                                                  |
-| --------------------------- | --------------------- | ----------------------------------------------------- | ------------------------------------------------------ |
-| `debug`                     | `Browser`             | `70-80%`                                              | Default debug                                          |
-| `debug-mountain`            | `Mountain`            | `80-90%`                                              | Recommended for daily development                      |
-| `debug-electron`            | `Electron`            | `95%+`                                                | Full feature set                                       |
-| `debug-electron-rest`       | `Electron` + `OXC`    | `95%+`                                                | Fastest `TypeScript` compile                           |
-| `debug-electron-minimal`    | `Electron`            | No built-in extensions                                | Atom J1                                                |
-| `debug-mountain-only`       | `Mountain`            | No `Cocoon` subprocess                                | Atom N3                                                |
-| `debug-cocoon-headless`     | `Mountain` + `Cocoon` | `Wind` preload disabled                               | Atom N3b                                               |
-| `debug-kernel`              | None                  | Pure `Mountain`, no built-ins, no `Cocoon`, no `Wind` | Atom N3c                                               |
-| `debug-electron-compiled`   | `Electron`            | Single-binary embedded resources                      | Debug symbols + `Compile=true`                         |
-| `debug-mountain-compiled`   | `Mountain`            | Single-binary embedded resources                      | Debug symbols + `Compile=true`                         |
-| `debug-electron-bundled`    | `Electron`            | `Vite`/`Astro` compiled workbench                     | Full bundled `Electron` debug build                    |
-| `debug-browser-bundled`     | `Browser`             | `Vite`/`Astro` compiled workbench                     |                                                        |
-| `debug-sessions-bundled`    | `Sessions`            | `Vite`/`Astro` compiled workbench                     |                                                        |
-| `debug-workbench-bundled`   | Base workbench        | `Vite`/`Astro` compiled workbench                     |                                                        |
-| `debug-bundled-all`         | All four              | Single `Rollup` pass                                  |                                                        |
-| `production`                | `Electron`            | Optimized release                                     | `release` and `web-browser` are also release profiles  |
+| Profile                   | Workbench             | Coverage                                              | Notes                                                 |
+| ------------------------- | --------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
+| `debug`                   | `Browser`             | `70-80%`                                              | Default debug                                         |
+| `debug-mountain`          | `Mountain`            | `80-90%`                                              | Recommended for daily development                     |
+| `debug-electron`          | `Electron`            | `95%+`                                                | Full feature set                                      |
+| `debug-electron-rest`     | `Electron` + `OXC`    | `95%+`                                                | Fastest `TypeScript` compile                          |
+| `debug-electron-minimal`  | `Electron`            | No built-in extensions                                | Atom J1                                               |
+| `debug-mountain-only`     | `Mountain`            | No `Cocoon` subprocess                                | Atom N3                                               |
+| `debug-cocoon-headless`   | `Mountain` + `Cocoon` | `Wind` preload disabled                               | Atom N3b                                              |
+| `debug-kernel`            | None                  | Pure `Mountain`, no built-ins, no `Cocoon`, no `Wind` | Atom N3c                                              |
+| `debug-electron-compiled` | `Electron`            | Single-binary embedded resources                      | Debug symbols + `Compile=true`                        |
+| `debug-mountain-compiled` | `Mountain`            | Single-binary embedded resources                      | Debug symbols + `Compile=true`                        |
+| `debug-electron-bundled`  | `Electron`            | `Vite`/`Astro` compiled workbench                     | Full bundled `Electron` debug build                   |
+| `debug-browser-bundled`   | `Browser`             | `Vite`/`Astro` compiled workbench                     |                                                       |
+| `debug-sessions-bundled`  | `Sessions`            | `Vite`/`Astro` compiled workbench                     |                                                       |
+| `debug-workbench-bundled` | Base workbench        | `Vite`/`Astro` compiled workbench                     |                                                       |
+| `debug-bundled-all`       | All four              | Single `Rollup` pass                                  |                                                       |
+| `production`              | `Electron`            | Optimized release                                     | `release` and `web-browser` are also release profiles |
 
 The `production` profile is provided by `Maintain Build`, not the debug build.
 The same verb also provides `release` and `web-browser`.

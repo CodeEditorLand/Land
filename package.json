@@ -21,8 +21,8 @@
 	"packageManager": "pnpm@11.18.0",
 	"scripts": {
 		"Format": "cargo run -p Maintain -- Format",
-		"Update": "cargo run -p Maintain -- Update",
 		"Run": "turbo run Run --framework-inference=false",
+		"Update": "cargo run -p Maintain -- Update",
 		"prepublishOnly": "turbo run prepublishOnly --framework-inference=false"
 	},
 	"devDependencies": {

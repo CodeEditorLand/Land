@@ -92,49 +92,49 @@ sequenceDiagram
     **Infrastructure tiers** are Cargo-feature-gated and use compile-time
     selection.
 
-    | Domain      | Variable                  | Default       | Other values                            |
-    | ----------- | ------------------------- | ------------- | --------------------------------------- |
-    | Transport   | `TierRemoteProcedureCall` | `gRPC`        | `SharedMemory`                          |
-    | Transport   | `TierHTTPProxy`           | `HandRolled`  | `Hyper`                                 |
-    | Transport   | `TierLogger`              | `Standard`    | `Ring`                                  |
-    | File system | `TierFileSystem`          | `Layer2`      | `Layer3`, `Layer4`                      |
-    | File system | `TierFindFiles`           | `Layer3`      | `Layer4`                                |
-    | File system | `TierGlob`                | `JavaScript`  | `Native`                                |
-    | File system | `TierFileWatcher`         | `Layer4`      | `Stub`                                  |
-    | Assets      | `TierSchemeAssets`        | `FileSystem`  | `Embedded`, `Hybrid`                    |
-    | VS Code API | `TierConfiguration`       | `Cache`       | `Eager`                                 |
-    | VS Code API | `TierDiagnostics`         | `Full`        | `Delta`                                 |
-    | VS Code API | `TierClipboard`           | `Layer3`      | `Layer4`, `Layer5`                      |
-    | VS Code API | `TierOpenExternal`        | `Layer3`      | `Layer4`                                |
-    | VS Code API | `TierDocumentMirror`      | `Full`        | `Lazy`                                  |
-    | Lifecycle   | `TierExtensionActivation` | `Parallel8`   | `Sequential`, `Parallel4`, `Parallel16` |
-    | Lifecycle   | `TierExtensionScan`       | `Sequential`  | `Parallel`                              |
-    | Lifecycle   | `TierModuleCache`         | `Simple`      | `Off`, `Shared`                         |
-    | Telemetry   | `TierTelemetry`           | `Synchronous` | `Batched`, `Off`                        |
+| Domain      | Variable                  | Default       | Other values                            |
+| ----------- | ------------------------- | ------------- | --------------------------------------- |
+| Transport   | `TierRemoteProcedureCall` | `gRPC`        | `SharedMemory`                          |
+| Transport   | `TierHTTPProxy`           | `HandRolled`  | `Hyper`                                 |
+| Transport   | `TierLogger`              | `Standard`    | `Ring`                                  |
+| File system | `TierFileSystem`          | `Layer2`      | `Layer3`, `Layer4`                      |
+| File system | `TierFindFiles`           | `Layer3`      | `Layer4`                                |
+| File system | `TierGlob`                | `JavaScript`  | `Native`                                |
+| File system | `TierFileWatcher`         | `Layer4`      | `Stub`                                  |
+| Assets      | `TierSchemeAssets`        | `FileSystem`  | `Embedded`, `Hybrid`                    |
+| VS Code API | `TierConfiguration`       | `Cache`       | `Eager`                                 |
+| VS Code API | `TierDiagnostics`         | `Full`        | `Delta`                                 |
+| VS Code API | `TierClipboard`           | `Layer3`      | `Layer4`, `Layer5`                      |
+| VS Code API | `TierOpenExternal`        | `Layer3`      | `Layer4`                                |
+| VS Code API | `TierDocumentMirror`      | `Full`        | `Lazy`                                  |
+| Lifecycle   | `TierExtensionActivation` | `Parallel8`   | `Sequential`, `Parallel4`, `Parallel16` |
+| Lifecycle   | `TierExtensionScan`       | `Sequential`  | `Parallel`                              |
+| Lifecycle   | `TierModuleCache`         | `Simple`      | `Off`, `Shared`                         |
+| Telemetry   | `TierTelemetry`           | `Synchronous` | `Batched`, `Off`                        |
 
     **Per-subsystem routing tiers** are runtime-readable. They are baked at
     compile time through `cargo:rustc-env` for every binary. Dispatch arms can
     call `env!()` on them. This avoids a `std::env::var` call on the hot path.
 
-    | Variable               | Default    | Routes                                       |
-    | ---------------------- | ---------- | -------------------------------------------- |
-    | `TierIPC`              | `Mountain` | `Mountain`, `NodeDeferred`, `Node`           |
-    | `TierTerminal`         | `Mountain` | `Mountain`, `Node`                           |
-    | `TierSCM`              | `Mountain` | `Mountain`, `Node`                           |
-    | `TierDebug`            | `Mountain` | `Mountain`, `Node`                           |
-    | `TierLanguageFeatures` | `Mountain` | `Mountain`, `Node`                           |
-    | `TierSearch`           | `Mountain` | `Mountain`, `Node`                           |
-    | `TierOutputChannel`    | `Mountain` | `Mountain`, `Node`                           |
-    | `TierNativeHost`       | `Mountain` | `Mountain`, `Node`                           |
-    | `TierTreeView`         | `Mountain` | `Mountain`, `Node`                           |
-    | `TierStorage`          | `Mountain` | `Mountain`, `Node`                           |
-    | `TierModel`            | `Mountain` | `Mountain`, `Node`                           |
-    | `TierTasks`            | `Node`     | `Mountain`, `Node`                           |
-    | `TierAuth`             | `Node`     | `Mountain`, `Node`                           |
-    | `TierEncryption`       | `Mountain` | `Mountain`, `Node`                           |
-    | `TierExtensionHost`    | `Process`  | `Process`, `WebWorker`, `Disabled`           |
-    | `TierWebSocket`        | `Disabled` | `Disabled`, `Mountain`, `Mist`               |
-    | `TierShim`             | `None`     | `None`, `Proxy`, `Replace`, `Own`, `Preempt` |
+| Variable               | Default    | Routes                                       |
+| ---------------------- | ---------- | -------------------------------------------- |
+| `TierIPC`              | `Mountain` | `Mountain`, `NodeDeferred`, `Node`           |
+| `TierTerminal`         | `Mountain` | `Mountain`, `Node`                           |
+| `TierSCM`              | `Mountain` | `Mountain`, `Node`                           |
+| `TierDebug`            | `Mountain` | `Mountain`, `Node`                           |
+| `TierLanguageFeatures` | `Mountain` | `Mountain`, `Node`                           |
+| `TierSearch`           | `Mountain` | `Mountain`, `Node`                           |
+| `TierOutputChannel`    | `Mountain` | `Mountain`, `Node`                           |
+| `TierNativeHost`       | `Mountain` | `Mountain`, `Node`                           |
+| `TierTreeView`         | `Mountain` | `Mountain`, `Node`                           |
+| `TierStorage`          | `Mountain` | `Mountain`, `Node`                           |
+| `TierModel`            | `Mountain` | `Mountain`, `Node`                           |
+| `TierTasks`            | `Node`     | `Mountain`, `Node`                           |
+| `TierAuth`             | `Node`     | `Mountain`, `Node`                           |
+| `TierEncryption`       | `Mountain` | `Mountain`, `Node`                           |
+| `TierExtensionHost`    | `Process`  | `Process`, `WebWorker`, `Disabled`           |
+| `TierWebSocket`        | `Disabled` | `Disabled`, `Mountain`, `Mist`               |
+| `TierShim`             | `None`     | `None`, `Proxy`, `Replace`, `Own`, `Preempt` |
 
     **Notable entries:**
 
@@ -196,22 +196,22 @@ sequenceDiagram
     **ProductFlavor encoding:** Each flavor overlay sets `ProductFlavor` to a
     10-character code. The code encodes routing decisions in 5 two-char groups.
 
-    | Group | Encodes                                                    | Values                                                                    |
-    | ----- | ---------------------------------------------------------- | ------------------------------------------------------------------------- |
-    | G1    | IPC mode and WebSocket                                     | `IW`=IPC Mtn + WS Dis, `IF`=IPC NodeDef + WS Mist, `IN`=IPC Node + WS Dis |
-    | G2    | Tasks and Auth and Encryption                              | `TN`=Tasks Node + Auth Node + Enc Mtn, `TA`=all Mountain                  |
-    | G3    | Terminal and SCM and Debug                                 | `MM`=all Mountain, `NN`=all Node                                          |
-    | G4    | Search and Language and Output and TreeView and NativeHost | `MM`=all Mountain                                                         |
-    | G5    | Storage and Model and FileSystem                           | `MM`=all Mountain                                                         |
+| Group | Encodes                                                    | Values                                                                    |
+| ----- | ---------------------------------------------------------- | ------------------------------------------------------------------------- |
+| G1    | IPC mode and WebSocket                                     | `IW`=IPC Mtn + WS Dis, `IF`=IPC NodeDef + WS Mist, `IN`=IPC Node + WS Dis |
+| G2    | Tasks and Auth and Encryption                              | `TN`=Tasks Node + Auth Node + Enc Mtn, `TA`=all Mountain                  |
+| G3    | Terminal and SCM and Debug                                 | `MM`=all Mountain, `NN`=all Node                                          |
+| G4    | Search and Language and Output and TreeView and NativeHost | `MM`=all Mountain                                                         |
+| G5    | Storage and Model and FileSystem                           | `MM`=all Mountain                                                         |
 
     **Flavor reference:**
 
-    | Flavor         | Code         | Identity            |
-    | -------------- | ------------ | ------------------- |
-    | Default (full) | `IWTNMMMMMM` | `fiddee-IWTNMMMMMM` |
-    | RustOnly       | `IWTAMMMMMM` | `fiddee-IWTAMMMMMM` |
-    | Node           | `INTNNNNNNN` | `fiddee-INTNNNNNNN` |
-    | Full + Mist WS | `IFTNMMMMMM` | `fiddee-IFTNMMMMMM` |
+| Flavor         | Code         | Identity            |
+| -------------- | ------------ | ------------------- |
+| Default (full) | `IWTNMMMMMM` | `fiddee-IWTNMMMMMM` |
+| RustOnly       | `IWTAMMMMMM` | `fiddee-IWTAMMMMMM` |
+| Node           | `INTNNNNNNN` | `fiddee-INTNNNNNNN` |
+| Full + Mist WS | `IFTNMMMMMM` | `fiddee-IFTNMMMMMM` |
     - Set `ProductFlavorLong=true` to use short human-readable names.
         - The names are `fiddee-F8`, `fiddee-FR`, `fiddee-FN`, and `fiddee-FC`.
         - These replace the 10-char encoding.
@@ -511,9 +511,9 @@ sequenceDiagram
 | Repo root | [`.env.Land.NodeFirst`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.NodeFirst)                                                                        | Flavor overlay: Cocoon Node.js everywhere    |
 | Repo root | [`.env.Land.Full`](https://github.com/CodeEditorLand/Land/tree/Current/.env.Land.Full)                                                                                  | Flavor overlay: native plus Mist WebSocket   |
 | Repo root | [`turbo.json`](https://github.com/CodeEditorLand/Land/tree/Current/turbo.json)                                                                                          | Tier names registered in `globalEnv`         |
-| Maintain  | `Maintain Build`                                                                | `--flavor` argument and env fan-out          |
-| Maintain  | `Maintain Build`                                                            | Same flavor support for release builds       |
-| Maintain  | `Maintain Script Environment`                                          | Cargo feature derivation and esbuild define  |
+| Maintain  | `Maintain Build`                                                                                                                                                        | `--flavor` argument and env fan-out          |
+| Maintain  | `Maintain Build`                                                                                                                                                        | Same flavor support for release builds       |
+| Maintain  | `Maintain Script Environment`                                                                                                                                           | Cargo feature derivation and esbuild define  |
 | Mountain  | [`Element/Mountain/build.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/build.rs)                                                                         | Cargo feature and `rustc-env` propagation    |
 | Mountain  | [`Element/Mountain/Source/LandFixTier.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/LandFixTier.rs)                                               | Runtime banner, both layers                  |
 | Mountain  | [`Element/Mountain/Source/IPC/WindServiceHandlers/mod.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/mod.rs)               | Per-subsystem `tier_routes_to_node` dispatch |

@@ -179,8 +179,8 @@ graph TB
 | `ProductUrlProtocol`           | `fiddee`         | (same)                     | Core   | Custom URL protocol scheme (`fiddee://...`)                                                                                                                                                               | `Mountain build.rs`                                     |
 | `ProductServerApplicationName` | `fiddee-server`  | (same)                     | Core   | Server application name                                                                                                                                                                                   | `Mountain build.rs`                                     |
 | `ProductEmbedderIdentifier`    | `fiddee-desktop` | (same)                     | Core   | Embedder identifier for `Tauri`                                                                                                                                                                           | `Mountain build.rs`                                     |
-| `ProductFlavor`                | `IWTNMMMMMM`     | Per-flavor overlay         | Core   | 10-char build flavor code appended to identifiers (e.g. `fiddee-IWTNMMMMMM`). Each flavor gets isolated data/config. Set `ProductFlavorLong=true` for human-readable names (`fiddee-F8`).                 | `Maintain Codegen Product`, `Sky product.json`  |
-| `ProductFlavorLong`            | `false`          | (same)                     | Core   | When `true`, uses short human-readable flavor names (`F8`, `FR`, `FN`, `FC`) instead of 10-char encoding                                                                                                  | `Maintain Codegen Product`                      |
+| `ProductFlavor`                | `IWTNMMMMMM`     | Per-flavor overlay         | Core   | 10-char build flavor code appended to identifiers (e.g. `fiddee-IWTNMMMMMM`). Each flavor gets isolated data/config. Set `ProductFlavorLong=true` for human-readable names (`fiddee-F8`).                 | `Maintain Codegen Product`, `Sky product.json`          |
+| `ProductFlavorLong`            | `false`          | (same)                     | Core   | When `true`, uses short human-readable flavor names (`F8`, `FR`, `FN`, `FC`) instead of 10-char encoding                                                                                                  | `Maintain Codegen Product`                              |
 | `NetworkMountainPort`          | `50051`          | (same)                     | Core   | `gRPC` port for `Mountain` RPC service                                                                                                                                                                    | `Mountain build.rs`, `Cocoon`, `Vine` (stub generation) |
 | `NetworkCocoonPort`            | `50052`          | (same)                     | Core   | `gRPC` port for `Cocoon` RPC service                                                                                                                                                                      | `Mountain build.rs`, `Cocoon`, `Vine` (stub generation) |
 | `TierRemoteProcedureCall`      | `gRPC`           | (same)                     | Core   | RPC transport: `gRPC` or `SharedMemory`                                                                                                                                                                   | `Mountain build.rs` (feature gate), `Cocoon`            |
@@ -259,37 +259,37 @@ graph TB
 | `DisableUIFixes`  | _(unset)_ | _(unset)_           | Diagnostics | When set to `true`, skips only UI/rendering/CSS/animation transforms. All wire patches, `IPC`, extensions, rewrites, and overlays remain active. Narrower than `Disable=true`.                                                                         | Output, Sky              |
 | `DebugServer`     | _(unset)_ | _(unset)_           | Diagnostics | Start `Mountain`'s `HTTP` debug server. `1` = `Mountain` only on `127.0.0.1:9933`. `both` = `Mountain` `:9933` + `Cocoon` `:9934`.                                                                                                                     | Mountain runtime         |
 | `DebugServerPort` | `9933`    | _(unset)_           | Diagnostics | Port for `Mountain`'s `HTTP` debug server (default `9933`).                                                                                                                                                                                            | Mountain runtime         |
-| `HotReload`       | _(unset)_ | _(unset)_           | Diagnostics | Enable hot reload in dev mode. Set to `true` to activate. Used by `Maintain Run`.                                                                                                                                                             | Maintain Run             |
+| `HotReload`       | _(unset)_ | _(unset)_           | Diagnostics | Enable hot reload in dev mode. Set to `true` to activate. Used by `Maintain Run`.                                                                                                                                                                      | Maintain Run             |
 | `Watch`           | _(unset)_ | _(unset)_           | Diagnostics | Enable file watching in dev mode. Set to `true` to activate file-change-triggered rebuilds.                                                                                                                                                            | Maintain Run             |
 | `LiveReloadPort`  | `3001`    | _(unset)_           | Diagnostics | Port for the live-reload server started by `Maintain Run` (default `3001`).                                                                                                                                                                            | Maintain Run             |
 
 ### 4.7 Bundled 📦
 
-| Variable | Default   | Production Override                   | Domain  | Description                                                                                                                                                                                                                                                                                                                              | Read By           |
-| -------- | --------- | ------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| Variable | Default   | Production Override                   | Domain  | Description                                                                                                                                                                                                                                                                                                                                    | Read By           |
+| -------- | --------- | ------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------- |
 | `Pack`   | _(empty)_ | `electron browser sessions workbench` | Bundled | Space-separated list of workbench variants for bundled `Vite`/`Astro` tree. Valid: `electron`, `browser`, `sessions`, `workbench`. Empty = no bundled tree (dynamic-import path used). Profile-level overrides in `Maintain Build`: `debug-electron-bundled` sets `Pack` to `electron`, `debug-browser-bundled` sets `Pack` to `browser`, etc. | Sky, Vite builder |
-| `Boot`   | `false`   | `true`                                | Bundled | When `true`, `index.astro` renders bundled `Layout` for active workbench. When `false`, dynamic-import path is used.                                                                                                                                                                                                                     | Sky, Astro build  |
+| `Boot`   | `false`   | `true`                                | Bundled | When `true`, `index.astro` renders bundled `Layout` for active workbench. When `false`, dynamic-import path is used.                                                                                                                                                                                                                           | Sky, Astro build  |
 
 ### 4.8 Build-Shim 📦
 
 These variables are not stored in `.env` files. They are exported by `Maintain Build`
 during the build process and consumed by various consumers.
 
-| Variable           | Default                                             | Production Override            | Domain     | Description                                                                                                                                                                                      | Read By                             |
-| ------------------ | --------------------------------------------------- | ------------------------------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------- |
-| `Profile`          | Build profile name (e.g., `debug-electron-bundled`) | Varies                         | Build-Shim | Build profile name. Passed to `Maintain Script Environment` to determine production overlay sourcing.                                                                                                     | `Maintain Script Environment`, build scripts |
-| `Pack`             | Set by profile case statements                      | Set by profile case statements | Build-Shim | Workbench pack. Overridden per-profile in `Maintain Build` case statements.                                                                                                                            | Build scripts                       |
-| `Boot`             | Set by profile case statements                      | Set by profile case statements | Build-Shim | Boot mode. Overridden per-profile in `Maintain Build` case statements.                                                                                                                                 | Build scripts                       |
-| `Browser`          | `true` for browser profiles                         | `true` for browser profiles    | Build-Shim | `"true"` when building a browser profile.                                                                                                                                                        | Build scripts                       |
-| `Mountain`         | `true` for mountain profiles                        | `true` for mountain profiles   | Build-Shim | `"true"` when building a `Mountain` profile.                                                                                                                                                     | Build scripts                       |
-| `Electron`         | `true` for electron profiles                        | `true` for electron profiles   | Build-Shim | `"true"` when building an `Electron` profile.                                                                                                                                                    | Build scripts                       |
-| `Bundle`           | Bundle info string                                  | Varies                         | Build-Shim | Bundle metadata for the current build.                                                                                                                                                           | Build scripts                       |
-| `Compiler`         | `rest` or `esbuild`                                 | Varies                         | Build-Shim | Compiler label for the current build pipeline.                                                                                                                                                   | Output, Build scripts               |
-| `LandIsProduction` | Auto-set by `Maintain Script Environment`                    | `true`                         | Build-Shim | `"true"` or `"false"`. Auto-set by `Maintain Script Environment` based on `NODE_ENV` and `Profile`.                                                                                                       | Build scripts                       |
-| `NODE_ENV`         | _(unset)_                                           | `production`                   | Build-Shim | Triggers production overlay chain when set to `production`.                                                                                                                                      | `Maintain Script Environment`, Node.js       |
-| `BundleLevel`      | `debug`                                             | `release`                      | Build-Shim | Passed to `Maintain Script Sign` to select the `Tauri` build output directory (`Target/debug/` or `Target/release/`). Set to `debug` for debug builds, `release` for production builds. | `Maintain Script Sign`                     |
-| `CopyToDesktop`    | _(unset)_                                           | _(unset)_                      | Build-Shim | When set to any non-empty value, copies the signed `.app` bundle to `~/Desktop` after signing. Convenience shortcut for quick launch from `Finder`.                                              | `Maintain Script Sign`                     |
-| `MountainDir`      | `Element/Mountain`                                  | (same)                         | Build-Shim | Override the `Mountain` element root directory. Default is `Element/Mountain`. Used by `Maintain Script Sign` to locate `Entitlements.plist` and the `Tauri` bundle output.                             | `Maintain Script Sign`                     |
+| Variable           | Default                                             | Production Override            | Domain     | Description                                                                                                                                                                             | Read By                                      |
+| ------------------ | --------------------------------------------------- | ------------------------------ | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `Profile`          | Build profile name (e.g., `debug-electron-bundled`) | Varies                         | Build-Shim | Build profile name. Passed to `Maintain Script Environment` to determine production overlay sourcing.                                                                                   | `Maintain Script Environment`, build scripts |
+| `Pack`             | Set by profile case statements                      | Set by profile case statements | Build-Shim | Workbench pack. Overridden per-profile in `Maintain Build` case statements.                                                                                                             | Build scripts                                |
+| `Boot`             | Set by profile case statements                      | Set by profile case statements | Build-Shim | Boot mode. Overridden per-profile in `Maintain Build` case statements.                                                                                                                  | Build scripts                                |
+| `Browser`          | `true` for browser profiles                         | `true` for browser profiles    | Build-Shim | `"true"` when building a browser profile.                                                                                                                                               | Build scripts                                |
+| `Mountain`         | `true` for mountain profiles                        | `true` for mountain profiles   | Build-Shim | `"true"` when building a `Mountain` profile.                                                                                                                                            | Build scripts                                |
+| `Electron`         | `true` for electron profiles                        | `true` for electron profiles   | Build-Shim | `"true"` when building an `Electron` profile.                                                                                                                                           | Build scripts                                |
+| `Bundle`           | Bundle info string                                  | Varies                         | Build-Shim | Bundle metadata for the current build.                                                                                                                                                  | Build scripts                                |
+| `Compiler`         | `rest` or `esbuild`                                 | Varies                         | Build-Shim | Compiler label for the current build pipeline.                                                                                                                                          | Output, Build scripts                        |
+| `LandIsProduction` | Auto-set by `Maintain Script Environment`           | `true`                         | Build-Shim | `"true"` or `"false"`. Auto-set by `Maintain Script Environment` based on `NODE_ENV` and `Profile`.                                                                                     | Build scripts                                |
+| `NODE_ENV`         | _(unset)_                                           | `production`                   | Build-Shim | Triggers production overlay chain when set to `production`.                                                                                                                             | `Maintain Script Environment`, Node.js       |
+| `BundleLevel`      | `debug`                                             | `release`                      | Build-Shim | Passed to `Maintain Script Sign` to select the `Tauri` build output directory (`Target/debug/` or `Target/release/`). Set to `debug` for debug builds, `release` for production builds. | `Maintain Script Sign`                       |
+| `CopyToDesktop`    | _(unset)_                                           | _(unset)_                      | Build-Shim | When set to any non-empty value, copies the signed `.app` bundle to `~/Desktop` after signing. Convenience shortcut for quick launch from `Finder`.                                     | `Maintain Script Sign`                       |
+| `MountainDir`      | `Element/Mountain`                                  | (same)                         | Build-Shim | Override the `Mountain` element root directory. Default is `Element/Mountain`. Used by `Maintain Script Sign` to locate `Entitlements.plist` and the `Tauri` bundle output.             | `Maintain Script Sign`                       |
 
 ### 4.9 Additional verified variables 🧩
 
@@ -304,15 +304,15 @@ defined here.
 | `DebugServerPortMountain` | `Element/Mountain/Source/Binary/Debug/WebkitServer.rs` | Port for the `Mountain` `HTTP` debug server                                       | `9933`                      |
 | `DebugServerPort`         | `Element/Mountain/Source/Binary/Debug/WebkitServer.rs` | Alternate name for the `Mountain` `HTTP` debug server port                        | `9933`                      |
 | `DebugServerPortCocoon`   | `Element/Mountain/Source/Binary/Debug/WebkitServer.rs` | Port for the `Cocoon` `HTTP` debug server                                         | `9934`                      |
-| `HotReload`               | `Maintain Run`                                | Enable hot reload in dev mode                                                     | _(unset)_                   |
-| `Watch`                   | `Maintain Run`                                | Enable file-change-triggered rebuilds                                             | _(unset)_                   |
-| `LiveReloadPort`          | `Maintain Run`                                | Live-reload server port                                                           | `3001`                      |
-| `Land_Env_File`           | `Maintain Script Environment`                   | Override the `.env` file loaded by the cascade                                    | _(unset)_                   |
-| `Pipe`                    | `Maintain Script Environment`                   | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
-| `Emit`                    | `Maintain Script Environment`                   | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
-| `NODE_VERSION`            | `Maintain Build`                                  | `Node.js` version exported by every release profile                               | `22`                        |
-| `NODE_OPTIONS`            | `Maintain Build`                                  | V8 heap-size option exported by every release profile                             | `--max-old-space-size=8192` |
-| `RUST_LOG`                | `Maintain Build`                                  | `Rust` log level; `info` for `production`, `warn` for `release` and `web-browser` | `info` / `warn`             |
+| `HotReload`               | `Maintain Run`                                         | Enable hot reload in dev mode                                                     | _(unset)_                   |
+| `Watch`                   | `Maintain Run`                                         | Enable file-change-triggered rebuilds                                             | _(unset)_                   |
+| `LiveReloadPort`          | `Maintain Run`                                         | Live-reload server port                                                           | `3001`                      |
+| `Land_Env_File`           | `Maintain Script Environment`                          | Override the `.env` file loaded by the cascade                                    | _(unset)_                   |
+| `Pipe`                    | `Maintain Script Environment`                          | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
+| `Emit`                    | `Maintain Script Environment`                          | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
+| `NODE_VERSION`            | `Maintain Build`                                       | `Node.js` version exported by every release profile                               | `22`                        |
+| `NODE_OPTIONS`            | `Maintain Build`                                       | V8 heap-size option exported by every release profile                             | `--max-old-space-size=8192` |
+| `RUST_LOG`                | `Maintain Build`                                       | `Rust` log level; `info` for `production`, `warn` for `release` and `web-browser` | `info` / `warn`             |
 
 Shim variables from `.env.Land.Shim`:
 
@@ -446,94 +446,94 @@ graph LR
     V --> N["Vine (Rust)<br/>build.rs codegen"]
 ```
 
-| Variable                       | `Mountain build.rs` | `Mountain` runtime (`Rust`) | `Cocoon` (`Node.js`)   | `Wind` (`TypeScript`/`Vite`) | `Sky` (`Astro`)   | `Output` (`ESBuild`) | Build scripts |
-| ------------------------------ | ------------------- | --------------------------- | ---------------------- | ---------------------------- | ----------------- | -------------------- | ------------- |
-| `ProductVersion`               | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain Build`    |
-| `ProductCommit`                | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain Build`    |
-| `ProductQuality`               | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain Build`    |
-| `ProductNameShort`             | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain Build`    |
-| `ProductNameLong`              | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain Build`    |
-| `ProductApplicationName`       | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | -                 | -                    | `Maintain Build`    |
-| `ProductDataFolderName`        | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | `Maintain Build`    |
-| `ProductUrlProtocol`           | `rustc-env`         | -                           | -                      | -                            | -                 | -                    | `Maintain Build`    |
-| `ProductServerApplicationName` | `rustc-env`         | -                           | -                      | -                            | -                 | -                    | `Maintain Build`    |
-| `ProductEmbedderIdentifier`    | `rustc-env`         | -                           | -                      | -                            | -                 | -                    | `Maintain Build`    |
-| `NetworkMountainPort`          | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `NetworkCocoonPort`            | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierRemoteProcedureCall`      | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierHTTPProxy`                | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierLogger`                   | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierFileSystem`               | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierFindFiles`                | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierGlob`                     | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierFileWatcher`              | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierSchemeAssets`             | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierConfiguration`            | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierDiagnostics`              | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierClipboard`                | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierOpenExternal`             | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierDocumentMirror`           | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierExtensionActivation`      | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierExtensionScan`            | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierModuleCache`              | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierTelemetry`                | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -             |
-| `TierIPC`                      | -                   | `std::env::var`             | -                      | IPC routing selection        | -                 | -                    | -             |
-| `Pick`                         | -                   | -                           | Spawn binary selection | -                            | -                 | -                    | `Maintain Build`    |
-| `Require`                      | -                   | -                           | Version check          | -                            | -                 | -                    | `Maintain Build`    |
-| `Ship`                         | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Maintain Build`    |
-| `Lodge`                        | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Maintain Build`    |
-| `Extend`                       | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Maintain Build`    |
-| `Probe`                        | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Maintain Build`    |
-| `Skip`                         | -                   | -                           | -                      | -                            | -                 | Transform drop       | -             |
-| `Mute`                         | -                   | -                           | -                      | -                            | -                 | Transform drop       | -             |
-| `Wire`                         | -                   | -                           | Dependency install     | -                            | -                 | Install skip         | -             |
-| `Install`                      | -                   | -                           | Dependency install     | -                            | -                 | -                    | -             |
-| `Authorize`                    | -                   | -                           | -                      | -                            | Telemetry init    | -                    | -             |
-| `Beam`                         | -                   | -                           | -                      | -                            | Telemetry init    | -                    | -             |
-| `Report`                       | -                   | -                           | -                      | -                            | Telemetry toggle  | -                    | -             |
-| `Throttle`                     | -                   | -                           | -                      | -                            | Rate limit        | -                    | -             |
-| `Buffer`                       | -                   | -                           | -                      | -                            | Batch config      | -                    | -             |
-| `Batch`                        | -                   | -                           | -                      | -                            | Batch config      | -                    | -             |
-| `Cap`                          | -                   | -                           | -                      | -                            | Exception cap     | -                    | -             |
-| `Replay`                       | -                   | -                           | -                      | -                            | Session recording | -                    | -             |
-| `Ask`                          | -                   | -                           | -                      | -                            | Survey toggle     | -                    | -             |
-| `Brand`                        | -                   | -                           | -                      | -                            | Distinct ID       | -                    | -             |
-| `Capture`                      | -                   | -                           | -                      | -                            | Kill switch       | -                    | -             |
-| `Trace` (PostHog)              | -                   | `std::env::var`             | -                      | -                            | Span filter       | -                    | -             |
-| `OTLPEndpoint`                 | -                   | -                           | -                      | -                            | Exporter config   | -                    | -             |
-| `OTLPEnabled`                  | -                   | -                           | -                      | -                            | Exporter toggle   | -                    | -             |
-| `Record` (OTLP)                | -                   | -                           | -                      | -                            | `NDJSON` log      | -                    | -             |
-| `Inspect`                      | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | -             |
-| `Smoke`                        | -                   | `std::env::var`             | -                      | Smoke harness                | -                 | -                    | -             |
-| `Trace` (Diagnostics)          | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | -             |
-| `Record` (Diagnostics)         | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | -             |
-| `Disable`                      | -                   | `localStorage`              | -                      | -                            | -                 | Transform drop       | -             |
-| `DisableUIFixes`               | -                   | -                           | -                      | -                            | -                 | Transform drop       | -             |
-| `DebugServer`                  | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | -             |
-| `DebugServerPort`              | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | -             |
-| `HotReload`                    | -                   | -                           | -                      | -                            | -                 | -                    | Maintain Run  |
-| `Watch`                        | -                   | -                           | -                      | -                            | -                 | -                    | Maintain Run  |
-| `LiveReloadPort`               | -                   | -                           | -                      | -                            | -                 | -                    | Maintain Run  |
+| Variable                       | `Mountain build.rs` | `Mountain` runtime (`Rust`) | `Cocoon` (`Node.js`)   | `Wind` (`TypeScript`/`Vite`) | `Sky` (`Astro`)   | `Output` (`ESBuild`) | Build scripts        |
+| ------------------------------ | ------------------- | --------------------------- | ---------------------- | ---------------------------- | ----------------- | -------------------- | -------------------- |
+| `ProductVersion`               | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain Build`     |
+| `ProductCommit`                | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain Build`     |
+| `ProductQuality`               | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain Build`     |
+| `ProductNameShort`             | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain Build`     |
+| `ProductNameLong`              | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | `__LandProduct`   | -                    | `Maintain Build`     |
+| `ProductApplicationName`       | `rustc-env`         | -                           | `esbuild define`       | `Vite define`                | -                 | -                    | `Maintain Build`     |
+| `ProductDataFolderName`        | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | `Maintain Build`     |
+| `ProductUrlProtocol`           | `rustc-env`         | -                           | -                      | -                            | -                 | -                    | `Maintain Build`     |
+| `ProductServerApplicationName` | `rustc-env`         | -                           | -                      | -                            | -                 | -                    | `Maintain Build`     |
+| `ProductEmbedderIdentifier`    | `rustc-env`         | -                           | -                      | -                            | -                 | -                    | `Maintain Build`     |
+| `NetworkMountainPort`          | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `NetworkCocoonPort`            | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierRemoteProcedureCall`      | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierHTTPProxy`                | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierLogger`                   | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierFileSystem`               | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierFindFiles`                | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierGlob`                     | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierFileWatcher`              | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierSchemeAssets`             | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierConfiguration`            | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierDiagnostics`              | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierClipboard`                | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierOpenExternal`             | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierDocumentMirror`           | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierExtensionActivation`      | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierExtensionScan`            | `rustc-cfg`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierModuleCache`              | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierTelemetry`                | `rustc-env`         | -                           | `esbuild define`       | -                            | -                 | -                    | -                    |
+| `TierIPC`                      | -                   | `std::env::var`             | -                      | IPC routing selection        | -                 | -                    | -                    |
+| `Pick`                         | -                   | -                           | Spawn binary selection | -                            | -                 | -                    | `Maintain Build`     |
+| `Require`                      | -                   | -                           | Version check          | -                            | -                 | -                    | `Maintain Build`     |
+| `Ship`                         | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Maintain Build`     |
+| `Lodge`                        | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Maintain Build`     |
+| `Extend`                       | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Maintain Build`     |
+| `Probe`                        | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | `Maintain Build`     |
+| `Skip`                         | -                   | -                           | -                      | -                            | -                 | Transform drop       | -                    |
+| `Mute`                         | -                   | -                           | -                      | -                            | -                 | Transform drop       | -                    |
+| `Wire`                         | -                   | -                           | Dependency install     | -                            | -                 | Install skip         | -                    |
+| `Install`                      | -                   | -                           | Dependency install     | -                            | -                 | -                    | -                    |
+| `Authorize`                    | -                   | -                           | -                      | -                            | Telemetry init    | -                    | -                    |
+| `Beam`                         | -                   | -                           | -                      | -                            | Telemetry init    | -                    | -                    |
+| `Report`                       | -                   | -                           | -                      | -                            | Telemetry toggle  | -                    | -                    |
+| `Throttle`                     | -                   | -                           | -                      | -                            | Rate limit        | -                    | -                    |
+| `Buffer`                       | -                   | -                           | -                      | -                            | Batch config      | -                    | -                    |
+| `Batch`                        | -                   | -                           | -                      | -                            | Batch config      | -                    | -                    |
+| `Cap`                          | -                   | -                           | -                      | -                            | Exception cap     | -                    | -                    |
+| `Replay`                       | -                   | -                           | -                      | -                            | Session recording | -                    | -                    |
+| `Ask`                          | -                   | -                           | -                      | -                            | Survey toggle     | -                    | -                    |
+| `Brand`                        | -                   | -                           | -                      | -                            | Distinct ID       | -                    | -                    |
+| `Capture`                      | -                   | -                           | -                      | -                            | Kill switch       | -                    | -                    |
+| `Trace` (PostHog)              | -                   | `std::env::var`             | -                      | -                            | Span filter       | -                    | -                    |
+| `OTLPEndpoint`                 | -                   | -                           | -                      | -                            | Exporter config   | -                    | -                    |
+| `OTLPEnabled`                  | -                   | -                           | -                      | -                            | Exporter toggle   | -                    | -                    |
+| `Record` (OTLP)                | -                   | -                           | -                      | -                            | `NDJSON` log      | -                    | -                    |
+| `Inspect`                      | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | -                    |
+| `Smoke`                        | -                   | `std::env::var`             | -                      | Smoke harness                | -                 | -                    | -                    |
+| `Trace` (Diagnostics)          | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | -                    |
+| `Record` (Diagnostics)         | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | -                    |
+| `Disable`                      | -                   | `localStorage`              | -                      | -                            | -                 | Transform drop       | -                    |
+| `DisableUIFixes`               | -                   | -                           | -                      | -                            | -                 | Transform drop       | -                    |
+| `DebugServer`                  | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | -                    |
+| `DebugServerPort`              | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | -                    |
+| `HotReload`                    | -                   | -                           | -                      | -                            | -                 | -                    | Maintain Run         |
+| `Watch`                        | -                   | -                           | -                      | -                            | -                 | -                    | Maintain Run         |
+| `LiveReloadPort`               | -                   | -                           | -                      | -                            | -                 | -                    | Maintain Run         |
 | `BundleLevel`                  | -                   | -                           | -                      | -                            | -                 | -                    | Maintain Script Sign |
 | `CopyToDesktop`                | -                   | -                           | -                      | -                            | -                 | -                    | Maintain Script Sign |
 | `MountainDir`                  | -                   | `std::env::var`             | -                      | -                            | -                 | -                    | Maintain Script Sign |
-| `Pack` (Bundled)               | -                   | -                           | -                      | -                            | Workbench render  | -                    | `Maintain Build`    |
-| `Boot` (Bundled)               | -                   | -                           | -                      | -                            | Layout toggle     | -                    | `Maintain Build`    |
+| `Pack` (Bundled)               | -                   | -                           | -                      | -                            | Workbench render  | -                    | `Maintain Build`     |
+| `Boot` (Bundled)               | -                   | -                           | -                      | -                            | Layout toggle     | -                    | `Maintain Build`     |
 
 ### How Each Element Consumes Variables 🔌
 
-| Element                     | Mechanism             | Details                                                                                                                                                          |
-| --------------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Mountain build.rs`         | `cargo:rustc-env`     | Variables embedded as `rustc-env` are available as compile-time constants via `env!("VAR_NAME")` in `Rust` code.                                                 |
-| `Mountain build.rs`         | `cargo:rustc-cfg`     | Tier feature flags are emitted via `cargo:rustc-cfg=feature="TierFileSystemLayer4"`, enabling `#[cfg(feature = "...")]` conditional compilation.                 |
-| `Mountain` runtime (`Rust`) | `std::env::var`       | Variables read at runtime via `std::env::var("VAR_NAME")`. These reflect the final sourced values and can differ between processes.                              |
+| Element                     | Mechanism             | Details                                                                                                                                                                   |
+| --------------------------- | --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Mountain build.rs`         | `cargo:rustc-env`     | Variables embedded as `rustc-env` are available as compile-time constants via `env!("VAR_NAME")` in `Rust` code.                                                          |
+| `Mountain build.rs`         | `cargo:rustc-cfg`     | Tier feature flags are emitted via `cargo:rustc-cfg=feature="TierFileSystemLayer4"`, enabling `#[cfg(feature = "...")]` conditional compilation.                          |
+| `Mountain` runtime (`Rust`) | `std::env::var`       | Variables read at runtime via `std::env::var("VAR_NAME")`. These reflect the final sourced values and can differ between processes.                                       |
 | `Cocoon` (`Node.js`)        | esbuild define        | `Maintain Script Environment` generates an esbuild `--define` block via `CocoonEsbuildDefine`. Substitution looks like: `--define:process.env.TierFileSystem="'Layer2'"`. |
-| `Wind` (`TypeScript`)       | Vite define           | `Vite`'s `define` config injects `import.meta.env.TierFileSystem` into the `Wind` `TypeScript` bundle at build time.                                             |
-| `Sky` (`Astro`)             | Global + product.json | `__LandTiers` (tier values) and `__LandProduct` (product identity) are injected as `Astro` globals and used for `product.json` generation.                       |
-| `Air` (`Rust`)              | `std::env::var`       | Reads `ProductVersion` for update channel selection. Other variables may be consumed at runtime as `Air` services initialize.                                    |
-| `Vine` (`Rust`)             | `build.rs` codegen    | `NetworkMountainPort` and `NetworkCocoonPort` are encoded into the `gRPC` stub constants produced during `prost-build` codegen via `build.rs`.                   |
-| `Output` (`ESBuild`)        | Transform pipeline    | Variables like `Skip`, `Mute`, `Disable` control which transforms are applied to the `ESBuild` output pipeline.                                                  |
-| `localStorage`              | Runtime override      | `localStorage.setItem("Disable", "1")` and `localStorage.setItem("Smoke", "1")` in `DevTools` can flip gates at runtime without restarting.                      |
+| `Wind` (`TypeScript`)       | Vite define           | `Vite`'s `define` config injects `import.meta.env.TierFileSystem` into the `Wind` `TypeScript` bundle at build time.                                                      |
+| `Sky` (`Astro`)             | Global + product.json | `__LandTiers` (tier values) and `__LandProduct` (product identity) are injected as `Astro` globals and used for `product.json` generation.                                |
+| `Air` (`Rust`)              | `std::env::var`       | Reads `ProductVersion` for update channel selection. Other variables may be consumed at runtime as `Air` services initialize.                                             |
+| `Vine` (`Rust`)             | `build.rs` codegen    | `NetworkMountainPort` and `NetworkCocoonPort` are encoded into the `gRPC` stub constants produced during `prost-build` codegen via `build.rs`.                            |
+| `Output` (`ESBuild`)        | Transform pipeline    | Variables like `Skip`, `Mute`, `Disable` control which transforms are applied to the `ESBuild` output pipeline.                                                           |
+| `localStorage`              | Runtime override      | `localStorage.setItem("Disable", "1")` and `localStorage.setItem("Smoke", "1")` in `DevTools` can flip gates at runtime without restarting.                               |
 
 ### localStorage Runtime Overrides ⚙️
 
@@ -770,27 +770,27 @@ Combine tags: `Trace=lifecycle,ipc,extensions,grpc`
 
 ### B. File Paths Summary 📋
 
-| File                   | Relative Path (from repo root)       |
-| ---------------------- | ------------------------------------ |
-| Core dev               | `.env.Land`                          |
-| Core sample            | `.env.Land.Sample`                   |
-| Core production        | `.env.Land.Production`               |
-| Node dev               | `.env.Land.Node`                     |
-| Node sample            | `.env.Land.Node.Sample`              |
-| Node production        | `.env.Land.Production.Node`          |
-| Extensions dev         | `.env.Land.Extensions`               |
-| Extensions sample      | `.env.Land.Extensions.Sample`        |
-| Extensions production  | `.env.Land.Production.Extensions`    |
-| PostHog dev            | `.env.Land.PostHog`                  |
-| PostHog sample         | `.env.Land.PostHog.Sample`           |
-| PostHog production     | `.env.Land.Production.PostHog`       |
-| Diagnostics dev        | `.env.Land.Diagnostics`              |
-| Diagnostics sample     | `.env.Land.Diagnostics.Sample`       |
-| Diagnostics production | `.env.Land.Production.Diagnostics`   |
-| Bundled dev            | `.env.Land.Bundled`                  |
-| Bundled sample         | `.env.Land.Bundled.Sample`           |
-| Bundled production     | `.env.Land.Production.Bundled`       |
-| Sourcing script        | `Maintain Script Environment` |
+| File                   | Relative Path (from repo root)     |
+| ---------------------- | ---------------------------------- |
+| Core dev               | `.env.Land`                        |
+| Core sample            | `.env.Land.Sample`                 |
+| Core production        | `.env.Land.Production`             |
+| Node dev               | `.env.Land.Node`                   |
+| Node sample            | `.env.Land.Node.Sample`            |
+| Node production        | `.env.Land.Production.Node`        |
+| Extensions dev         | `.env.Land.Extensions`             |
+| Extensions sample      | `.env.Land.Extensions.Sample`      |
+| Extensions production  | `.env.Land.Production.Extensions`  |
+| PostHog dev            | `.env.Land.PostHog`                |
+| PostHog sample         | `.env.Land.PostHog.Sample`         |
+| PostHog production     | `.env.Land.Production.PostHog`     |
+| Diagnostics dev        | `.env.Land.Diagnostics`            |
+| Diagnostics sample     | `.env.Land.Diagnostics.Sample`     |
+| Diagnostics production | `.env.Land.Production.Diagnostics` |
+| Bundled dev            | `.env.Land.Bundled`                |
+| Bundled sample         | `.env.Land.Bundled.Sample`         |
+| Bundled production     | `.env.Land.Production.Bundled`     |
+| Sourcing script        | `Maintain Script Environment`      |
 
 ---
 
