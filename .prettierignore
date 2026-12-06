@@ -55,9 +55,6 @@ target
 **/Documentation/Rust/debug/**
 **/Documentation/Rust/release/**
 
-# Vendored upstream modules - third-party docs, never reformatted.
-**/Documentation/Module/**
-
 # ---------------------------------------------------------------------------
 # JS/TS build + cache trees
 # ---------------------------------------------------------------------------

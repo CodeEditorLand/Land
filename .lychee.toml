@@ -21,11 +21,15 @@ exclude = [
 
 	# Internal rust-doc links
 	"rust/doc/",
-	"Documentation/Rust/",
-	"Element/*/Documentation/Rust/",
 
-	# Effect module (third-party dependency)
-	"Documentation/Module/effect/",
+	"Documentation/Rust/doc",
+	"Documentation/Rust/debug",
+	"Documentation/Rust/release",
+
+	"Element/*/Documentation/Rust/doc",
+	"Element/*/Documentation/Rust/debug",
+	"Element/*/Documentation/Rust/release",
+
 	"effect-ts.github.io",
 
 	# VS Code internal links
