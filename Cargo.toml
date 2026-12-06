@@ -9,6 +9,7 @@ members = [
 	"Element/Echo",
 	"Element/Maintain",
 	"Element/Mountain",
+	"Element/Mountain/Macro",
 	"Element/Air",
 	"Element/Cache",
 	"Element/Grove",
@@ -191,7 +192,7 @@ uuid = { version = "1.23.1" }
 walkdir = { version = "2.5.0" }
 zeroize = { version = "1.8.2" }
 
-# OXC dependencies for Element/Rest
+# OXC dependencies for Element/Rest and Element/Maintain
 oxc_allocator = { version = "0.133.0" }
 oxc_parser = { version = "0.133.0" }
 oxc_transformer = { version = "0.133.0" }
