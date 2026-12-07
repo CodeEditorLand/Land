@@ -20,7 +20,6 @@
 			".turbo",
 			".astro",
 			".next",
-			".swc",
 			".parcel-cache",
 			".git"
 		]
