@@ -1,0 +1,335 @@
+{
+	"$defs": {
+		"Cargo": {
+			"additionalProperties": false,
+			"description": "How Cargo versions are written and which are refused.",
+			"properties": {
+				"allow": {
+					"default": [],
+					"description": "Crates the pass may move even when another rule refuses them.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				},
+				"expandVersions": {
+					"default": false,
+					"description": "Whether a requirement is widened before it is rewritten.",
+					"type": "boolean"
+				},
+				"ignoreRustVersion": {
+					"default": false,
+					"description": "Whether a pass may move past the manifest's `rust-version`.",
+					"type": "boolean"
+				},
+				"incompatible": {
+					"default": false,
+					"description": "Whether a pass may move across an incompatible version bound.",
+					"type": "boolean"
+				},
+				"pinStyle": {
+					"default": "",
+					"description": "The requirement spelling a write uses, such as `exact`.",
+					"type": "string"
+				},
+				"reject": {
+					"default": [],
+					"description": "Crates the pass must leave at their current version.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				}
+			},
+			"type": "object"
+		},
+		"Dangerous": {
+			"additionalProperties": false,
+			"description": "Which writes Land refuses unless the policy allows them.",
+			"properties": {
+				"allow": {
+					"default": [],
+					"description": "Protected directories a write may still enter.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				},
+				"comment": {
+					"default": null,
+					"description": "The prose the file carries for a human reader.",
+					"type": ["string", "null"]
+				},
+				"dependents": {
+					"default": false,
+					"description": "Whether a write may touch a dependent of a protected root.",
+					"type": "boolean"
+				},
+				"repos": {
+					"default": [],
+					"description": "Vendored fork roots a write may enter when `Dependents` is true.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				}
+			},
+			"type": "object"
+		},
+		"Mode": {
+			"description": "Which authority wins when the manifests and the policy disagree.",
+			"oneOf": [
+				{
+					"const": "defined",
+					"description": "The manifests win; the pass only refreshes what they already allow.",
+					"type": "string"
+				},
+				{
+					"const": "outdated",
+					"description": "The policy wins where it names a version, the manifests elsewhere.",
+					"type": "string"
+				},
+				{
+					"const": "latest",
+					"description": "The registry wins; every dependency moves to its latest version.",
+					"type": "string"
+				}
+			]
+		},
+		"NPM": {
+			"additionalProperties": false,
+			"description": "How npm versions are written and which are refused.",
+			"properties": {
+				"allow": {
+					"default": [],
+					"description": "Packages the pass may move even when another rule refuses them.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				},
+				"concurrency": {
+					"default": 0,
+					"description": "How many registry lookups may run at the same time.",
+					"format": "uint32",
+					"minimum": 0,
+					"type": "integer"
+				},
+				"depGroups": {
+					"default": [],
+					"description": "The dependency blocks of a `package.json` the pass visits.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				},
+				"reject": {
+					"default": [],
+					"description": "Packages the pass must leave at their current version.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				},
+				"target": {
+					"default": "",
+					"description": "What a lookup asks for, such as `latest`.",
+					"type": "string"
+				}
+			},
+			"type": "object"
+		},
+		"Python": {
+			"additionalProperties": false,
+			"description": "How Python requirements are treated.",
+			"properties": {
+				"allow": {
+					"default": [],
+					"description": "Packages the pass may move even when another rule refuses them.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				},
+				"comment": {
+					"default": null,
+					"description": "The prose the file carries for a human reader.",
+					"type": ["string", "null"]
+				},
+				"manager": {
+					"default": "",
+					"description": "The manager that owns the requirements, or `none` for report-only.",
+					"type": "string"
+				},
+				"reject": {
+					"default": [],
+					"description": "Packages the pass must leave at their current version.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				}
+			},
+			"type": "object"
+		},
+		"Registry": {
+			"additionalProperties": false,
+			"description": "Where each chained dependency's version comes from.",
+			"properties": {
+				"chain": {
+					"default": [],
+					"description": "The dependencies Land does not take from the public registry.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				},
+				"comment": {
+					"default": null,
+					"description": "The prose the file carries for a human reader.",
+					"type": ["string", "null"]
+				},
+				"effectiveLatest": {
+					"additionalProperties": {
+						"type": "string"
+					},
+					"default": {},
+					"description": "Land's own decision for each chained dependency's version.",
+					"type": "object"
+				},
+				"fallback": {
+					"default": "",
+					"description": "The lookup used for everything outside the chain.",
+					"type": "string"
+				},
+				"protoOrdinate": {
+					"default": "",
+					"description": "The workspace package that names the protocol Land targets.",
+					"type": "string"
+				},
+				"providers": {
+					"default": [],
+					"description": "The organisations that own the forks in the chain.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				}
+			},
+			"type": "object"
+		},
+		"Scope": {
+			"additionalProperties": false,
+			"description": "Where Land looks for manifests and what it walks past.",
+			"properties": {
+				"comment": {
+					"default": null,
+					"description": "The prose the file carries for a human reader.",
+					"type": ["string", "null"]
+				},
+				"exclude": {
+					"default": [],
+					"description": "Directory names the walk never enters.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				},
+				"extra": {
+					"default": [],
+					"description": "Directories to add to the roots without editing them.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				},
+				"roots": {
+					"default": [],
+					"description": "Directories to start from, relative to the Land root.",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				}
+			},
+			"type": "object"
+		},
+		"Verify": {
+			"additionalProperties": false,
+			"description": "What runs after a write and how long it may take.",
+			"properties": {
+				"command": {
+					"default": "",
+					"description": "The command a writing verb runs, or empty to disable verification.",
+					"type": "string"
+				},
+				"comment": {
+					"default": null,
+					"description": "The prose the file carries for a human reader.",
+					"type": ["string", "null"]
+				},
+				"timeout": {
+					"default": 0,
+					"description": "How many seconds the command may run before it is abandoned.",
+					"format": "uint64",
+					"minimum": 0,
+					"type": "integer"
+				}
+			},
+			"type": "object"
+		}
+	},
+	"$schema": "https://json-schema.org/draft/2020-12/schema",
+	"additionalProperties": false,
+	"description": "Schema for Land/Policy.json, generated from the `Policy` structs by `Maintain Policy Schema`. Every object is closed to unknown keys, and no property is required because the file may be partial and is merged over the defaults before a verb sees it.",
+	"properties": {
+		"$schema": {
+			"default": null,
+			"description": "The schema the file declares for an editor.",
+			"type": ["string", "null"]
+		},
+		"cargo": {
+			"$ref": "#/$defs/Cargo",
+			"description": "How Cargo versions are written."
+		},
+		"comment": {
+			"default": null,
+			"description": "The prose the file carries for a human reader.",
+			"type": ["string", "null"]
+		},
+		"dangerous": {
+			"$ref": "#/$defs/Dangerous",
+			"description": "Which writes Land refuses unless the policy allows them."
+		},
+		"mode": {
+			"$ref": "#/$defs/Mode",
+			"description": "Which authority wins when the manifests and the policy disagree."
+		},
+		"npm": {
+			"$ref": "#/$defs/NPM",
+			"description": "How npm versions are written."
+		},
+		"python": {
+			"$ref": "#/$defs/Python",
+			"description": "How Python requirements are treated."
+		},
+		"registry": {
+			"$ref": "#/$defs/Registry",
+			"description": "Where each chained dependency's version comes from."
+		},
+		"scope": {
+			"$ref": "#/$defs/Scope",
+			"description": "Where Land looks for manifests."
+		},
+		"verify": {
+			"$ref": "#/$defs/Verify",
+			"description": "What runs after a write."
+		},
+		"version": {
+			"const": 1,
+			"type": "integer"
+		}
+	},
+	"title": "Land Update Policy",
+	"type": "object"
+}
