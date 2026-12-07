@@ -167,7 +167,7 @@ tauri-utils = { version = "=2.11.0" }
 wry = { version = "=0.58.2" }
 tao = { version = "=0.38.0" }
 tao-macros = { version = "=0.1.4" }
-muda = { version = "=0.22.1" }
+muda = { version = "=0.22.2" }
 tray-icon = { version = "=0.28.0" }
 tempfile = { version = "3.27.0" }
 thiserror = { version = "2.0.18" }
@@ -325,5 +325,5 @@ tauri-plugin-log = { version = "=2.10.2", path = "Dependency/Tauri/Dependency/Pl
 wry = { version = "=0.58.2", path = "Dependency/Tauri/Dependency/Wry" }
 tao = { version = "=0.38.0", path = "Dependency/Tauri/Dependency/Tao" }
 tao-macros = { version = "=0.1.4", path = "Dependency/Tauri/Dependency/Tao/tao-macros" }
-muda = { version = "=0.22.1", path = "Dependency/Tauri/Dependency/Muda" }
+muda = { version = "=0.22.2", path = "Dependency/Tauri/Dependency/Muda" }
 tray-icon = { version = "=0.28.0", path = "Dependency/Tauri/Dependency/TrayIcon" }
