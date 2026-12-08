@@ -6,17 +6,19 @@
 # swallows it in `git add`, so a pointer only moves when you move it. This hook
 # puts the resulting update into the commit without removing that marker.
 #
-# The logic is `Maintain Repository Pin`. It reads `.gitmodules` with libgit2's
-# own parser - so the tab-indented canonical form `Repository Modules` writes is
-# read correctly, which the shell parser this replaced did not - asks each
-# submodule's `Source` remote whether it serves the commit, and writes the
-# gitlink straight into the index. No `git ls-remote`, no `git update-index`.
+# The logic is `Maintain Repository Pin`. It reads `.gitmodules` through
+# libgit2's own parser - so the tab-indented canonical form `Repository
+# Modules` writes is read correctly, which the shell parser this replaced did
+# not: it matched `path = ` at column zero, found no section at all, and
+# silently pinned nothing.
+#
+# No `--Tree`: the pass acts on the repository the working directory is in, so
+# this hook pins this repository's own children and never writes another
+# repository's index.
 #
 # The binary is taken from the tree, not from `PATH`: the `Maintain` on `PATH`
 # is an unrelated shim, and a hook that silently resolves the wrong program is
-# how the previous version came to pin nothing at all.
-#
-# Silence is the contract: nothing is printed when no pointer moved.
+# how an earlier version came to pin nothing at all.
 #
 # Bypass for one commit:  SKIP_SUBMODULE_SYNC=1 git commit ...
 set -u
@@ -35,24 +37,28 @@ done
 
 Bin="${MAINTAIN_BIN:-}"
 
-# Prefer whichever build is newer: a stale `Target/release` from an earlier
-# commit does not have the operations this hook calls.
+# Prefer the newest build: a stale binary from an earlier commit does not have
+# the operations this hook calls. The crate keeps its own `Target` beside its
+# manifest, so both places are checked.
 if [ -z "$Bin" ]; then
-	Release="$Root/Target/release/Maintain"
+	for Candidate in \
+		"$Root/Target/debug/Maintain" \
+		"$Root/Target/release/Maintain" \
+		"$Root/Element/Maintain/Target/debug/Maintain" \
+		"$Root/Element/Maintain/Target/release/Maintain"; do
+		[ -x "$Candidate" ] || continue
 
-	Debug="$Root/Target/debug/Maintain"
-
-	if [ -x "$Debug" ] && { [ ! -x "$Release" ] || [ "$Debug" -nt "$Release" ]; }; then
-		Bin="$Debug"
-	else
-		Bin="$Release"
-	fi
+		if [ -z "$Bin" ] || [ "$Candidate" -nt "$Bin" ]; then
+			Bin="$Candidate"
+		fi
+	done
 fi
 
-[ -x "$Bin" ] || exit 0
+[ -n "$Bin" ] && [ -x "$Bin" ] || exit 0
 
 Out=$("$Bin" Repository Pin 2>&1) || {
 	printf '%s\n' "$Out" >&2
+
 	exit 0
 }
 
