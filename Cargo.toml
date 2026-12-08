@@ -204,8 +204,8 @@ oxc_codegen = { version = "0.162.0" }
 oxc_semantic = { version = "0.162.0" }
 oxc_span = { version = "0.162.0" }
 oxc_ast = { version = "0.162.0" }
-
 oxc_ast_visit = { version = "0.162.0" }
+oxc_syntax = { version = "0.162.0" }
 
 zip = { version = "8.6.0", default-features = false, features = ["deflate"] }
 p256 = { version = "0.13.2" }
