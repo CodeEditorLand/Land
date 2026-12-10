@@ -34,4 +34,3 @@ Target/debug/Download filter=lfs diff=lfs merge=lfs -text
 Target/release/Download filter=lfs diff=lfs merge=lfs -text
 
 # Hooks are extensionless executables; a CRLF checkout breaks the shebang.
-.githooks/* text eol=lf
