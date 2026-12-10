@@ -194,7 +194,6 @@ all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
 
 [workspace.package]
-authors = ["Source 🖋️ Open 👐🏻 <Source/Open@Editor.Land>"]
 edition = "2024"
 license-file = "LICENSE"
 publish = false
