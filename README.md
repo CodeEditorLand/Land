@@ -1327,7 +1327,8 @@ graph TB
 >
 > The build is a two-step linear flow.
 >
-> - Do NOT pull submodules recursively.
+> - Initialise submodules recursively, on their remote branches:
+>   `git clone --recurse-submodules --remote-submodules`.
 > - Each submodule is managed independently on its own branch.
 
 ```mermaid
@@ -1379,8 +1380,18 @@ Maintain Build --Profile debug-electron-bundled
 | `Dependency` | github.com/CodeEditorLand/Dependency                 |
 | `Editor`     | github.com/CodeEditorLand/Editor (inside Dependency) |
 
-- Clone each submodule individually on its target branch.
-- Do NOT use `git clone --recurse-submodules`.
+```sh
+git clone --recurse-submodules --remote-submodules ssh://git@github.com/CodeEditorLand/Land.git
+```
+
+- `--recurse-submodules` initialises every registered submodule, at every level.
+- `--remote-submodules` checks each one out on its **remote-tracking branch**
+  instead of the commit pinned in the parent's tree - so no submodule is left on
+  a detached HEAD.
+- The branch a submodule follows comes from `submodule.<name>.branch` in
+  `.gitmodules`; git falls back to `master` when that key is unset.
+- Without `--remote-submodules` the same clone pins every submodule to the exact
+  commit recorded in the parent, which is reproducible but detached by design.
 
 > [!IMPORTANT]
 >
