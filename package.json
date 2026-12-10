@@ -24,7 +24,6 @@
 		"Hooks": "cargo run -q -p Maintain -- Repository Hooks",
 		"Run": "turbo run Run --framework-inference=false",
 		"Update": "cargo run -p Maintain -- Update",
-		"prepare": "git config core.hooksPath .githooks && (git submodule status --recursive 2>/dev/null | grep -q '^-' && git submodule update --init --recursive || :) && git submodule foreach --recursive 'case \"$displaypath\" in Dependency/*/Dependency|Dependency/*/Dependency/*) exit 0;; esac; git config core.hooksPath .githooks' && git submodule foreach --recursive 'case \"$displaypath\" in Dependency/*/Dependency|Dependency/*/Dependency/*) exit 0;; esac; git symbolic-ref -q HEAD >/dev/null || (git rev-parse --verify -q refs/remotes/Source/Current >/dev/null && git checkout Current >/dev/null) || :'",
 		"prepublishOnly": "turbo run prepublishOnly --framework-inference=false"
 	},
 	"devDependencies": {
