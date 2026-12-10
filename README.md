@@ -1328,7 +1328,7 @@ graph TB
 > The build is a two-step linear flow.
 >
 > - Initialise submodules recursively, on their remote branches:
->   `git clone --recurse-submodules --remote-submodules`.
+>   `git clone --depth 2 --recurse-submodules --remote-submodules`.
 > - Each submodule is managed independently on its own branch.
 
 ```mermaid
@@ -1381,9 +1381,11 @@ Maintain Build --Profile debug-electron-bundled
 | `Editor`     | github.com/CodeEditorLand/Editor (inside Dependency) |
 
 ```sh
-git clone --recurse-submodules --remote-submodules ssh://git@github.com/CodeEditorLand/Land.git
+git clone --depth 2 --recurse-submodules --remote-submodules ssh://git@github.com/CodeEditorLand/Land.git
 ```
 
+- `--depth 2` takes a shallow history - the tip plus one commit - instead of the
+  full log.
 - `--recurse-submodules` initialises every registered submodule, at every level.
 - `--remote-submodules` checks each one out on its **remote-tracking branch**
   instead of the commit pinned in the parent's tree - so no submodule is left on
@@ -1392,6 +1394,11 @@ git clone --recurse-submodules --remote-submodules ssh://git@github.com/CodeEdit
   `.gitmodules`; git falls back to `master` when that key is unset.
 - Without `--remote-submodules` the same clone pins every submodule to the exact
   commit recorded in the parent, which is reproducible but detached by design.
+- `--depth` applies to this repository only. Submodules are cloned in full
+  unless `--shallow-submodules` is also passed - and a shallow superproject
+  combined with a pinned submodule commit that falls outside the depth fails
+  with `fatal: reference is not a tree`, which is why `--remote-submodules`
+  matters when going shallow.
 
 > [!IMPORTANT]
 >
