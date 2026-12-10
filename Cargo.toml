@@ -211,15 +211,9 @@ rustdoc-args = ["--cfg", "docsrs"]
 
 [workspace.package]
 authors = ["Source 🖋️ Open 👐🏻 <Source/Open@Editor.Land>"]
-categories = []
-documentation = "https://Documentation.Editor.Land"
 edition = "2024"
-homepage = "https://Editor.Land/"
 license-file = "LICENSE"
 publish = false
-readme = "README.md"
-repository = "https://github.com/CodeEditorLand/Land"
-rust-version = "1.95.0"
 
 [profile.release]
 # Performance + size - these compose well; documented effects below.
@@ -320,4 +314,3 @@ wry = { version = "=0.58.2", path = "Dependency/Tauri/Dependency/Wry" }
 tao = { version = "=0.38.0", path = "Dependency/Tauri/Dependency/Tao" }
 tao-macros = { version = "=0.1.4", path = "Dependency/Tauri/Dependency/Tao/tao-macros" }
 muda = { version = "=0.22.2", path = "Dependency/Tauri/Dependency/Muda" }
-tray-icon = { version = "=0.28.0", path = "Dependency/Tauri/Dependency/TrayIcon" }
