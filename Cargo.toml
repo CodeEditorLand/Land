@@ -8,6 +8,7 @@ members = [
 	"Element/Common",
 	"Element/Echo",
 	"Element/Maintain",
+	"Element/Maintain/Intake",
 	"Element/Mountain",
 	"Element/Mountain/Macro",
 	"Element/Air",
