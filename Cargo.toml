@@ -188,6 +188,25 @@ rcgen = { version = "0.14.8" }
 rustls-pki-types = { version = "1.14.1" }
 x509-parser = { version = "0.18.1" }
 
+metrics-exporter-prometheus = { version = "0.18.3" }
+
+opentelemetry-otlp = { version = "0.32.0" }
+opentelemetry-semantic-conventions = { version = "0.32.1" }
+
+proc_use = { version = "0.2.1" }
+
+salsa = { version = "0.28.7" }
+
+tracing-opentelemetry = { version = "0.33.0" }
+
+vergen = { version = "9.1.0" }
+
+wasmparser = { version = "0.248.0" }
+wasmtime = { version = "45.0.3" }
+wasmtime-wasi = { version = "45.0.3" }
+
+windows = { version = "0.62.2" }
+
 [workspace.metadata]
 [workspace.metadata.docs.rs]
 cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
