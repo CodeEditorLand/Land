@@ -112,10 +112,12 @@ ignore = [
 ]
 
 # Small-heuristic overrides: every construct may use the full width.
-array_width = 80
-attr_fn_like_width = 80
-chain_width = 80
-fn_call_width = 80
-struct_lit_width = 80
-struct_variant_width = 80
-single_line_if_else_max_width = 80
+# rustfmt rejects a heuristic equal to max_width (it clamps and warns on every
+# run), so these sit one column below it.
+array_width = 79
+attr_fn_like_width = 79
+chain_width = 79
+fn_call_width = 79
+struct_lit_width = 79
+struct_variant_width = 79
+single_line_if_else_max_width = 79
