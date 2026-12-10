@@ -132,7 +132,6 @@ prometheus = { version = "0.14.0", default-features = false, features = [
 	"protobuf",
 ] }
 prost = { version = "0.14.3" }
-prost-build = { version = "0.14.3" }
 prun = { version = "0.5.0", default-features = false }
 rand = { version = "0.10.1" }
 regex = { version = "1.12.3" }
@@ -159,23 +158,10 @@ proc-macro2 = { version = "1.0.106", features = ["span-locations"] }
 quote = { version = "1.0.45" }
 
 tauri-build = { version = "=2.8.0" }
-tauri-codegen = { version = "=2.8.0" }
-tauri-macros = { version = "=2.8.0" }
-tauri-plugin = { version = "=2.8.0" }
-tauri-runtime = { version = "=2.13.0" }
-tauri-runtime-wry = { version = "=2.13.0" }
-tauri-utils = { version = "=2.11.0" }
 
-# Standalone repos (Tauri ecosystem)
-wry = { version = "=0.58.2" }
-tao = { version = "=0.38.0" }
-tao-macros = { version = "=0.1.4" }
-muda = { version = "=0.22.2" }
-tray-icon = { version = "=0.28.0" }
 tempfile = { version = "3.27.0" }
 thiserror = { version = "2.0.18" }
 tokio = { version = "1.52.3", features = ["full"] }
-tokio-console = { version = "0.1.14" }
 tokio-rustls = { version = "0.26.4" }
 tokio-stream = { version = "0.1.18" }
 tokio-test = { version = "0.4.5" }
