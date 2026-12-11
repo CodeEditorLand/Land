@@ -1,24 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 Dir=$(cd -- "$(dirname -- "$0")" && pwd)
-Parent=$(cd "$Dir/../../.." && pwd)
-Source=${HINDSIGHT_SOURCE:-}
-# HindSight is pinned under Land/Dependency/Development/Dependency; the outer
-# Dependency/HindSight mount is the pre-move fallback and is used until the
-# nested gitlink is committed.
-Nested=$Parent/Land/Dependency/Development/Dependency
-if [ -z "$Source" ]; then
-	if [ -e "$Nested/HindSight/.git" ]; then Source=$Nested/HindSight; else Source=$Parent/Dependency/HindSight; fi
-fi
-Pin=${HINDSIGHT_REVISION:-}
-if [ -z "$Pin" ]; then
-	Pin=$(git -C "$Nested" ls-tree HEAD -- HindSight 2>/dev/null | awk '$1 == "160000" {print $3}' || true)
-fi
-if [ -z "$Pin" ]; then
-	Pin=$(git -C "$Parent" ls-tree HEAD -- Dependency/HindSight 2>/dev/null | awk '$1 == "160000" {print $3}' || true)
-fi
+# Everything resolves inside this repository. The script never names the
+# repository that contains it and never reaches above its own root.
+Root=$(git -C "$Dir" rev-parse --show-toplevel 2>/dev/null || true)
+[ -n "$Root" ] || Root=$(cd -- "$Dir/../.." && pwd)
+Nested=$Root/Dependency/Development/Dependency
+Source=${HINDSIGHT_SOURCE:-$Nested/HindSight}
+Pin=${HINDSIGHT_REVISION:-$(git -C "$Nested" ls-tree HEAD -- HindSight 2>/dev/null | awk '$1 == "160000" {print $3}' || true)}
 [[ "$Pin" =~ ^[0-9a-f]{40}$ ]] || {
-	echo 'Expected a full HINDSIGHT_REVISION or parent gitlink' >&2; exit 1
+	echo 'Expected a full HINDSIGHT_REVISION or a committed HindSight gitlink in Dependency/Development/Dependency' >&2; exit 1
 }
 [[ "$(git -C "$Source" rev-parse HEAD)" == "$Pin" ]] || {
 	echo 'HindSight checkout differs from selected pin' >&2; exit 1
