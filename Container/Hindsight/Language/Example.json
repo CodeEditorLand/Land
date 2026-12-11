@@ -1,0 +1,39 @@
+{
+	"schema": "language.selection@1",
+	"project": "land",
+	"terms": [
+		{
+			"id": "maintain.knowledge.redb",
+			"label": "redb",
+			"definition": "The inspected Maintain Knowledge store uses redb, with the Land workspace pin 5.0.1 at the referenced snapshot.",
+			"scope": "Maintain Knowledge at the referenced source pins; no global storage mandate.",
+			"source": "https://github.com/CodeEditorLand/Maintain/blob/dcf2476168b5d754cf9d363c5e1656270d14dc47/Source/Knowledge/Database.rs",
+			"status": "observed"
+		},
+		{
+			"id": "language.construction",
+			"label": "Construction",
+			"definition": "Proposed form-meaning association with a contextual computational realization.",
+			"scope": "Developmental language research; not an implemented runtime.",
+			"source": "Owner discussion and language-plugin proposal, 2026-12-10; replace with exact message revision before admission.",
+			"status": "candidate"
+		}
+	],
+	"queries": [
+		{
+			"id": "selection.resolve",
+			"query": "Find applicable current selections and their evidence for the given subject.",
+			"instructions": "Separate observed use from selected policy, rejected alternatives, and candidate research. Do not infer completion or permission."
+		},
+		{
+			"id": "research.continue",
+			"query": "Investigate the next unresolved obligation for the given subject using existing research and current selections.",
+			"instructions": "Distinguish source evidence, proposed interpretations, current scope and independent qualification. Cite evidence and flag unknowns."
+		},
+		{
+			"id": "language.evolve",
+			"query": "Identify counterexamples, ambiguities and missing linguistic constructions in the selected language.",
+			"instructions": "Propose a new revision with source examples and independent tests. Do not mutate or admit the language."
+		}
+	]
+}

@@ -1,0 +1,54 @@
+name: land-hindsight
+services:
+    Hindsight:
+        image: land/hindsight:local
+        pull_policy: never
+        restart: unless-stopped
+        shm_size: 1g
+        stop_grace_period: 75s
+        ports:
+            - "127.0.0.1:8888:8888"
+            - "127.0.0.1:9999:9999"
+        environment:
+            HINDSIGHT_API_LLM_PROVIDER: ${HINDSIGHT_API_LLM_PROVIDER:-openai}
+            HINDSIGHT_API_LLM_BASE_URL:
+                ${HINDSIGHT_API_LLM_BASE_URL:?Set provider URL in Runtime.env}
+            HINDSIGHT_API_LLM_API_KEY:
+                ${HINDSIGHT_API_LLM_API_KEY:?Set provider key in Runtime.env}
+            HINDSIGHT_API_LLM_MODEL:
+                ${HINDSIGHT_API_LLM_MODEL:?Set model in Runtime.env}
+            HINDSIGHT_API_EMBEDDINGS_PROVIDER: local
+            HINDSIGHT_API_RERANKER_PROVIDER: local
+            HINDSIGHT_API_WORKER_ID: land-hindsight-local
+            HINDSIGHT_API_TENANT_EXTENSION: hindsight_api.extensions.builtin.tenant:ApiKeyTenantExtension
+            HINDSIGHT_API_TENANT_API_KEY:
+                ${HINDSIGHT_API_TENANT_API_KEY:?Set a local API key}
+            HINDSIGHT_CP_DATAPLANE_API_KEY:
+                ${HINDSIGHT_API_TENANT_API_KEY:?Set a local API key}
+            HINDSIGHT_CP_ACCESS_KEY:
+                ${HINDSIGHT_CP_ACCESS_KEY:?Set a local UI key}
+            HINDSIGHT_API_HTTP_LANGUAGE_PATH: /opt/land/language/Selected.json
+        volumes:
+            - HindsightData:/home/hindsight/.pg0
+            - type: bind
+              source: ./Language/Selected.json
+              target: /opt/land/language/Selected.json
+              read_only: true
+              bind:
+                  create_host_path: false
+        healthcheck:
+            test:
+                [
+                    "CMD",
+                    "python3",
+                    "-m",
+                    "hindsight_api.http_probe",
+                    "http://127.0.0.1:8888/health",
+                    "5",
+                ]
+            interval: 15s
+            timeout: 10s
+            start_period: 300s
+            retries: 20
+volumes:
+    HindsightData:
