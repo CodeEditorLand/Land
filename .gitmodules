@@ -1,14 +1,17 @@
 [submodule "Dependency"]
 	path = Dependency
 	url = ssh://git@github.com/DependencyCodeEditorLand/Dependency.git
+	branch = Current
 	ignore = all
 
 [submodule "Element"]
 	path = Element
 	url = ssh://git@github.com/CodeEditorLand/Element.git
+	branch = Current
 	ignore = all
 
 [submodule "Documentation/Rust"]
 	path = Documentation/Rust
 	url = ssh://git@github.com/DocumentationCodeEditorLand/RustDocumentationLand.git
+	branch = Current
 	ignore = all
