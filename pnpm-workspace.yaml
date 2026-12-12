@@ -1,5 +1,4 @@
 packages:
-    - "Dependency/Biome/NPM/**"
     - "Dependency/Microsoft/NPM/**"
     - "Dependency/OXC/NPM/**"
     - "Dependency/Rolldown/NPM/**"
@@ -16,7 +15,6 @@ preferWorkspacePackages: true
 linkWorkspacePackages: deep
 
 onlyBuiltDependencies:
-    - "@biomejs/biome"
     - "@parcel/watcher"
     - "@swc/core"
     - esbuild
@@ -28,7 +26,6 @@ onlyBuiltDependencies:
 minimumReleaseAge: 0
 
 allowBuilds:
-    "@biomejs/biome": true
     "@parcel/watcher": true
     "@swc/core": true
     esbuild: true

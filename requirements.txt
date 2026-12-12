@@ -62,6 +62,5 @@ ruff==0.17.6
 #   @tauri-apps/cli         - Tauri application lifecycle / build
 #   esbuild                 - TS/JS bundler used by build and scripts
 #   prettier + plugins      - code formatter for TS/JS/JSON/Markdown
-#   @biomejs/biome          - linter / formatter
 #   typescript              - TS compiler / language services
 #   vitest / vite / jsdom   - test runner + dev server + DOM environment

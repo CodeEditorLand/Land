@@ -832,7 +832,7 @@ graph TB
 | Path in `Land`                                                             | What lives there                                                               |
 | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | [`Element/`](https://github.com/CodeEditorLand/Element/tree/Current)       | Every Element, each one its own Git repository                                 |
-| [`Dependency/`](https://github.com/CodeEditorLand/Dependency/tree/Current) | Vendored upstreams: `Microsoft`, `Tauri`, `SWC`, `OXC`, `Biome` and `Rolldown` |
+| [`Dependency/`](https://github.com/CodeEditorLand/Dependency/tree/Current) | Vendored upstreams: `Microsoft`, `Tauri`, `SWC`, `OXC` and `Rolldown`          |
 | [`Documentation/`](Documentation/GitHub/README.md)                         | Architecture notes, workflow walkthroughs and module deep dives                |
 | [`Maintain/`](Maintain/)                                                   | The dependency policy schema the `update` verb reads                           |
 | [`Cargo.toml`](Cargo.toml)                                                 | The `Rust` workspace that unifies every `Rust` Element                         |
@@ -1184,7 +1184,7 @@ graph TB
     Native["Rust Elements: Common, Echo, Vine, Mountain, Air, Cache, Mist, SideCar, Maintain, Grove"]
     TypeScript["TypeScript Elements: Cocoon, Wind, Sky, Worker"]
     Build["Build Elements: Rest, Output"]
-    Vendor["Dependency: Microsoft, Tauri, SWC, OXC, Biome, Rolldown"]
+    Vendor["Dependency: Microsoft, Tauri, SWC, OXC, Rolldown"]
     Docs["Documentation + Maintain"]
     Land --> Native
     Land --> TypeScript
