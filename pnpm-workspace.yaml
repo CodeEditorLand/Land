@@ -28,10 +28,27 @@ minimumReleaseAge: 0
 allowBuilds:
     "@parcel/watcher": true
     "@swc/core": true
+    "@vscode/deviceid": true
+    "@vscode/fs-copyfile": true
+    "@vscode/policy-watcher": true
+    "@vscode/spdlog": true
+    "@vscode/sqlite3": true
+    "@vscode/windows-mutex": true
+    "@vscode/windows-process-tree": true
+    "@vscode/windows-registry": true
+    bufferutil: true
+    es5-ext: true
     esbuild: true
+    foundry-local-sdk: true
+    kerberos: true
+    koffi: true
     msgpackr-extract: true
+    native-is-elevated: true
+    native-keymap: true
+    node-pty: true
     protobufjs: true
     sharp: true
+    utf-8-validate: true
     workerd: true
 
 nodeLinker: hoisted

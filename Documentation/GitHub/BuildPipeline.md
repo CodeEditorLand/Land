@@ -5,6 +5,15 @@ variable resolution through binary artifact production. The pipeline is a
 multi-stage, multi-language process that coordinates `Rust`, `TypeScript`, and
 static asset compilation across 15+ component workspaces.
 
+> [!NOTE]
+>
+> **The code is the authority; this document is a description of it.** Four
+> sections below described the pre-`Rest` pipeline and were corrected on
+> 2026-12-14 against the source: stage 1 no longer needs `npm`, `PreBake` no
+> longer writes the extension manifest, `Output` no longer bundles through
+> `ESBuild`, and `Rest` is no longer an optional path. Where this document and
+> `Element/Rest/Source` disagree, the source is right and this file is a bug.
+
 ---
 
 ## Table of Contents 📖
@@ -28,11 +37,13 @@ static asset compilation across 15+ component workspaces.
 
 The **Land** build has six stages:
 
-1. **VS Code platform compile** - produces the compiled JavaScript platform code
+1. **VS Code platform compile** - `Rest server` compiles the vendored
+   TypeScript from source with `OXC`. No `npm`, no pre-compiled `out/`.
 2. **TypeScript build** - `pnpm prepublishOnly` for `Wind`, `Cocoon`, `Output`,
    `Sky`, `Worker`
-3. **PreBake** - walks extension roots, writes `extensions.manifest.json` (runs
-   via `beforeBundleCommand`)
+3. **Extension manifest** - derived by `Rest::Extensions` inside the same verb
+   as the compile, from the tree that verb just placed. `beforeBundleCommand`
+   is empty; nothing else writes this file.
 4. **Rust build** - `cargo build -p Mountain`
 5. **Tauri bundle** - `pnpm tauri build`
 6. **Re-sign** - `Maintain Script Sign` strips quarantine bits and re-applies
@@ -44,19 +55,19 @@ sequenceDiagram
     participant BS as Maintain Build
     participant S1 as Stage 1: VS Code
     participant S2T as Stage 2: TypeScript
-    participant S3 as Stage 3: PreBake
+    participant S3 as Stage 3: Manifest
     participant S4R as Stage 4: Rust
     participant S5 as Stage 5: Tauri bundle
     participant S6 as Stage 6: Re-sign
     participant App as Land Application
 
     Env->>BS: Export 18 env files across 6 domains
-    BS->>S1: Invoke npm install + npm run compile
+    BS->>S1: Invoke Rest server (source -> tree)
     BS->>S2T: Invoke pnpm prepublishOnly (ESBuild / Vite / Astro)
     BS->>S4R: Invoke cargo build -p Mountain
     S4R->>S5: pnpm tauri build
-    S5->>S3: beforeBundleCommand triggers PreBake
-    S3-->>S5: extensions.manifest.json written
+    S1->>S3: Rest::Extensions derives the manifest
+    S3-->>S4R: extensions.manifest.json bundled as a resource
     S5->>S6: BundleLevel=debug Element/Maintain/Target/release/Maintain Script Sign
     S1-->>S4R: Compiled platform code
     S1-->>S2T: Compiled platform code
@@ -73,28 +84,27 @@ JavaScript platform code that `Cocoon` and `Sky` consume:
 
 > [!IMPORTANT]
 >
-> This step is a **mandatory prerequisite** for every Land build. `Cocoon` and
-> `Output` both depend on the compiled output. You must be on **Node 24**
-> (tracked in `Dependency/Microsoft/Dependency/Editor/.nvmrc`, pinned at
-> `24.15.0`).
+> The vendored editor is read as **source**. `Rest` compiles
+> `Dependency/Microsoft/Dependency/Editor/src` with `OXC` in one process, so
+> there is no `npm install`, no `npm run compile`, and no dependency on a
+> pre-compiled `out/`. Node 24 is needed only by the `TypeScript` elements in
+> stage 2, not by the platform compile.
 
 ```sh
+# The submodule must be present and pinned; it is not built here.
 cd Dependency/Microsoft/Dependency/Editor
-
-# Switch to Node 24 (reads .nvmrc automatically)
-nvm use 24
-
 git fetch --all
 git reset --hard Parent/main
 git clean -dfx
-npm install
-npm run compile
-npm run compile-extensions-build
 ```
 
-The `compile-extensions-build` step produces `out-<platform>` directories
-containing compiled extension JavaScript and metadata. These are consumed by the
-`Output` element for bundling into the `@codeeditorland/output` package.
+`Rest server` walks that `src` tree, compiles the TypeScript, carries the
+non-TypeScript half from the same `src`, and places the result at
+`Element/Rest/Target/Microsoft/VSCode`. `Cocoon` and `Sky` consume that tree.
+
+The old `compile-extensions-build` step produced `out-<platform>` directories of
+compiled extension JavaScript. That is now `Rest::Extensions::Compile`, which
+compiles an extension's `src` from the placed tree.
 
 ### Stage 2: Land Application Assembly 📦
 
@@ -111,20 +121,14 @@ The build script invokes, in sequence:
 
 1. **TypeScript build** (`pnpm prepublishOnly`) - `Output`, `Cocoon`, `Worker`,
    `Wind`, `Sky`
-    - `Output` artifact bundling via `ESBuild` for the VS Code platform code
+    - `Output`'s script is a one-line `Rest server` driver: the compile, carry,
+      strip, generate, manifest and placement all happen inside that verb
     - `Cocoon` compilation via `ESBuild` for the extension host
     - `Worker` compilation via `ESBuild` for the service worker
     - `Wind` + `Sky` compilation via `Vite`/`Astro` for the UI layer
-2. **PreBake** (`Maintain/Build/Manifest/PreBake.ts`):
-    - Runs via `beforeBundleCommand` inside `tauri.conf.json`
-    - Walks extension roots and writes `extensions.manifest.json`
-    - Fires in **all** build paths: direct `pnpm tauri build`, `Maintain Build`,
-      and `CI`
-    - Not limited to the wrapper script
-    - Consumed by `LoadFromCache.rs` at boot (<50 ms vs ~1200 ms live scan)
-3. **Rust workspace compilation** via `cargo build -p Mountain`
-4. **Tauri bundling** for the final `.app` bundle
-5. **Re-sign** (`Maintain Script Sign`):
+2. **Rust workspace compilation** via `cargo build -p Mountain`
+3. **Tauri bundling** for the final `.app` bundle
+4. **Re-sign** (`Maintain Script Sign`):
     - Strips macOS quarantine bits with `xattr -cr`
     - Re-signs with `codesign --force --deep --sign -`
     - Applies `Entitlements.plist` (hardened runtime + JIT + file-picker TCC)
@@ -405,7 +409,7 @@ The `package.json` scripts coordinate the `TypeScript` build:
 
 ### ESBuild Compilation (Cocoon, Output, Worker) 📦
 
-`Cocoon`, `Output`, and `Worker` compile through `ESBuild` with:
+`Cocoon` and `Worker` compile through `ESBuild` with:
 
 1. **Env-injected defines** via `CocoonEsbuildDefine` JSON blob
 2. **Target configuration** via `TargetConfig.ts` (resolves platform, arch,
@@ -476,29 +480,28 @@ Notable artifacts:
 
 ## Output Transform Pipeline 🔧
 
-The `Output` element manages the compilation of VS Code platform source code
-through two parallel compiler paths:
+`Rest` is the only path. `Output`'s `Source/prepublishOnly.sh` is a driver:
 
-### Primary Path (ESBuild) 📦
+```sh
+export Product="${Product:-Server}"
+exec "$RestBinary" server
+```
 
-1. **Input:** `Dependency/Editor/out/` (Stage 1 compiled VS Code)
-2. **Processing:** `ESBuild` applies transforms for `Tauri` compatibility:
-    - Module resolution remapping (`electron` -> `@tauri-apps/api`)
-    - `require()` interceptor patches
-    - Source maps
-    - Polyfill injection (see [Polyfills](Polyfills.md))
-    - `InjectShimHook` - shim interception layer injection
-3. **Output:** `Output/Target/@codeeditorland/output/`
+### The one path (`Rest`/`OXC`)
 
-### Optional Path (Rest/OXC) 📦
+1. **Input:** `Dependency/Microsoft/Dependency/Editor/src` - **source**, not a
+   pre-compiled `out/`
+2. **Processing:** `Rest` compiles with `OXC` and applies the product's
+   transforms as Rust mutations (`Inject`, `Patch`, `Replace`, `Rewrite`,
+   `Strip`, `Expose`), selected per `Product`
+3. **Output:** `Element/Rest/Target/Microsoft/VSCode` - `out/`, `extensions/`,
+   `extensions.manifest.json`, `product.json`, `package.json`,
+   `resources/server`, `codicon.ttf`, `serve.js`
 
-1. **Input:** Same VS Code source
-2. **Processing:** `Rest` (`Rust` `OXC`) re-compiles `TypeScript` 2-3x faster:
-    - `OXC` parser handles decorators, class fields, `JSX`
-    - `OXC` transformer produces VS Code-compatible output
-    - `Rest` `--compiler` CLI flag activates this path
-3. **Output:** Same layout, substituted for `ESBuild` output when
-   `--compiler rest` is set
+There is no `--compiler` flag and no second compiler. The `ESBuild` path this
+section used to describe - module remapping, `require()` interceptors, source
+maps, polyfill injection, `InjectShimHook` - was removed with the pipeline that
+ran it; the shim hook is now `Rest`'s `Expose`.
 
 ---
 
