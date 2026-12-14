@@ -16,6 +16,9 @@
 //!
 //! - An absent address: publishing a path nothing produced is a phantom mapping, and
 //!   it is refused here rather than discovered by a failing package step.
+//! - An address outside the Land root: a record is read from another Element's working
+//!   directory, so `At` is stored repo-relative and a path that leaves the workspace is
+//!   refused by name.
 //! - A digest supplied by the caller: the digest is **computed** from the bytes at the
 //!   address, so an Element cannot claim an artefact it did not produce.
 //! - A half-written record: the record is serialised before the transaction opens, so
@@ -27,10 +30,12 @@ use crate::Table;
 
 /// The schema this module writes.
 ///
-/// `/1` because the digest definition changed: `/0` records carry a digest folded from
-/// file bytes, `/1` records one folded from per-file digests. A reader must refuse the
-/// older major rather than compare two incomparable identities.
-pub const SCHEMA:&str = "Land.Knowledge.Artefact/1";
+/// `/2` because the address became repo-relative: `/0` records carry a digest folded
+/// from file bytes, `/1` records one folded from per-file digests, and `/2` records an
+/// `At` relative to the Land root. A `/1` address was meaningful only relative to the
+/// producer's working directory, so a consumer could not resolve it; a reader must
+/// refuse the older major rather than guess what its address meant.
+pub const SCHEMA:&str = "Land.Knowledge.Artefact/2";
 
 /// What was published, as the store now holds it.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -64,13 +69,17 @@ pub fn Fn(
 		));
 	}
 
-	let Digest = Digest(Path::new(At))?;
+	// Resolve before digesting: the record stores the repo-relative address, and an
+	// address outside the Land root is refused before any bytes are read.
+	let (Path, Relative) = crate::Address::Resolve(Store, At)?;
+
+	let Digest = Digest(&Path)?;
 
 	let Record = serde_json::json!({
 		"Schema":SCHEMA,
 		"Element":Element,
 		"Kind":Kind,
-		"At":At,
+		"At":Relative,
 		"Digest":Digest,
 		"Variant":Variant,
 		"Round":0,
@@ -108,7 +117,7 @@ pub fn Fn(
 
 		Kind:Kind.to_string(),
 
-		At:At.to_string(),
+		At:Relative,
 
 		Digest,
 

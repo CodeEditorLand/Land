@@ -216,7 +216,8 @@ fn a_notice_that_cannot_be_emitted_is_refused() {
 fn a_record_from_an_older_schema_is_refused() {
 	let Fixture = Fixture::New("schema");
 
-	// Write a `/0` record by hand, the way the byte-fold implementation did.
+	// Write a `/1` record by hand, the way the producer-relative-address
+	// implementation did (`/0` was the byte-fold digest; both are older majors).
 	//
 	// The writer is dropped before the reader opens: redb holds a file lock, so a
 	// process cannot read a store it is still writing - which is also why `Poll` is
@@ -229,7 +230,7 @@ fn a_record_from_an_older_schema_is_refused() {
 		{
 			let mut At = Write.open_table(Store::Table::Artefact).expect("table");
 
-			let Bytes = br#"{"Schema":"Land.Knowledge.Artefact/0","Element":"Rest","Kind":"Tree","At":"x","Digest":"y","Variant":""}"#;
+			let Bytes = br#"{"Schema":"Land.Knowledge.Artefact/1","Element":"Rest","Kind":"Tree","At":"../Rest/Target/Microsoft/VSCode","Digest":"y","Variant":""}"#;
 
 			At.insert("Rest/Tree", &Bytes[..]).expect("insert");
 		}
@@ -242,7 +243,7 @@ fn a_record_from_an_older_schema_is_refused() {
 	let Fault = Store::Ask::Fn(&Fixture.Store()).unwrap_err();
 
 	assert!(
-		Fault.contains("Land.Knowledge.Artefact/0"),
+		Fault.contains("Land.Knowledge.Artefact/1"),
 		"the refusal must name the schema it found, got: {Fault}"
 	);
 }
@@ -275,3 +276,110 @@ fn a_wrong_variant_does_not_satisfy_a_need() {
 
 	assert!(Loose.Ready);
 }
+
+#[test]
+fn a_record_carries_a_repo_relative_address() {
+	let Fixture = Fixture::New("relative");
+
+	let Published =
+		Store::Publish::Fn(&Fixture.Store(), "Rest", "Tree", &Fixture.Tree(), "Server")
+			.expect("publishes");
+
+	// The address the producer passed was absolute; the record stores it relative
+	// to the Land root, because a consumer does not run where the producer ran.
+	assert_eq!(Published.At, "tree");
+
+	let Held = Store::Ask::Fn(&Fixture.Store()).expect("asks");
+
+	assert_eq!(Held[0].At, "tree");
+}
+
+#[test]
+fn publishing_an_address_outside_the_land_root_is_refused() {
+	let Fixture = Fixture::New("outside");
+
+	let Outside = std::env::temp_dir().join(format!("store-round-outside-{}", std::process::id()));
+
+	let _ = std::fs::remove_dir_all(&Outside);
+
+	std::fs::create_dir_all(&Outside).expect("outside");
+
+	std::fs::write(Outside.join("one.js"), "alpha").expect("file");
+
+	let Fault = Store::Publish::Fn(
+		&Fixture.Store(),
+		"Rest",
+		"Tree",
+		&Outside.display().to_string(),
+		"Server",
+	)
+	.unwrap_err();
+
+	assert!(
+		Fault.contains("outside the Land root"),
+		"expected a refusal naming the root, got: {Fault}"
+	);
+
+	let _ = std::fs::remove_dir_all(&Outside);
+}
+
+#[test]
+fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
+	let Fixture = Fixture::New("stale");
+
+	Store::Publish::Fn(&Fixture.Store(), "Rest", "Tree", &Fixture.Tree(), "Server")
+		.expect("publishes");
+
+	// A killed build leaves a half-written tree while the record still names the
+	// previous digest: the bytes are what must be checked, not the record's
+	// existence.
+	std::fs::write(Fixture.Root.join("tree").join("one.js"), "changed").expect("file");
+
+	let Readiness = Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
+		.expect("polls");
+
+	assert!(
+		!Readiness.Ready,
+		"changed bytes must not satisfy the need: {Readiness:?}"
+	);
+
+	assert_eq!(Readiness.Waiting.len(), 1);
+
+	assert!(
+		Readiness.Waiting[0].contains("digest mismatch"),
+		"the refusal must name the mismatch, got: {:?}",
+		Readiness.Waiting
+	);
+
+	// Republishing restores the claim: the record is a derivation of the bytes, so
+	// the fix is to re-derive, not to patch the record.
+	Store::Publish::Fn(&Fixture.Store(), "Rest", "Tree", &Fixture.Tree(), "Server")
+		.expect("republishes");
+
+	let Again = Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
+		.expect("polls");
+
+	assert!(Again.Ready, "republished bytes must satisfy the need: {Again:?}");
+}
+
+#[test]
+fn a_tree_removed_after_publish_does_not_satisfy_a_need() {
+	let Fixture = Fixture::New("gone");
+
+	Store::Publish::Fn(&Fixture.Store(), "Rest", "Tree", &Fixture.Tree(), "Server")
+		.expect("publishes");
+
+	std::fs::remove_dir_all(Fixture.Root.join("tree")).expect("remove");
+
+	let Readiness =
+		Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")]).expect("polls");
+
+	assert!(!Readiness.Ready);
+
+	assert!(
+		Readiness.Waiting[0].contains("unreadable"),
+		"the refusal must name why, got: {:?}",
+		Readiness.Waiting
+	);
+}
+

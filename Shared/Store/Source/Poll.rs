@@ -18,6 +18,9 @@
 //!   opposite conclusions about whether an Element may proceed.
 //! - A row that does not decode: reported, never skipped - a skipped artefact makes a
 //!   consumer believe it has everything.
+//! - A record whose bytes no longer match its digest: a killed build leaves a
+//!   half-written tree while the record still names the previous digest, so a
+//!   record is a claim about bytes, and this is where the bytes are checked.
 
 use std::path::Path;
 
@@ -59,9 +62,15 @@ pub fn Fn(Store:&Path, Needs:&[Need]) -> Result<Readiness, String> {
 	let mut Waiting:Vec<String> = Vec::new();
 
 	for Each in Needs {
-		// An artefact satisfies a need when the producer and kind match and the
+		let Label = if Each.Variant.is_empty() {
+			format!("{}/{}", Each.From, Each.Kind)
+		} else {
+			format!("{}/{} (variant {})", Each.From, Each.Kind, Each.Variant)
+		};
+
+		// An artefact matches a need when the producer and kind agree and the
 		// variants agree - empty on either side meaning "any".
-		let Found = Artefacts.iter().any(|One| {
+		let Found = Artefacts.iter().find(|One| {
 			One.Element == Each.From
 				&& One.Kind == Each.Kind
 				&& (Each.Variant.is_empty()
@@ -69,12 +78,18 @@ pub fn Fn(Store:&Path, Needs:&[Need]) -> Result<Readiness, String> {
 					|| One.Variant == Each.Variant)
 		});
 
-		if !Found {
-			if Each.Variant.is_empty() {
-				Waiting.push(format!("{}/{}", Each.From, Each.Kind));
-			} else {
-				Waiting.push(format!("{}/{} (variant {})", Each.From, Each.Kind, Each.Variant));
-			}
+		let Some(One) = Found else {
+			Waiting.push(Label);
+
+			continue;
+		};
+
+		// A record is a claim about bytes, not the bytes themselves. Verify that the
+		// address still hashes to the digest that was recorded: a killed build
+		// leaves a half-written tree while the record still names the previous
+		//! digest, and proceeding on it would ship corruption.
+		if let Err(Why) = Verify(Store, One) {
+			Waiting.push(format!("{Label} ({Why})"));
 		}
 	}
 
@@ -85,4 +100,27 @@ pub fn Fn(Store:&Path, Needs:&[Need]) -> Result<Readiness, String> {
 
 		Published,
 	})
+}
+
+/// Check that the bytes at one record's address still hash to its digest.
+///
+/// The stored address is located against the Land root - the same root `Publish`
+/// wrote it relative to - so a record can be read from wherever the consumer runs.
+fn Verify(Store:&Path, One:&crate::Publish::Published) -> Result<(), String> {
+	let Path = crate::Address::Locate(Store, &One.At)?;
+
+	let Actual = crate::Publish::Digest(&Path)
+		.map_err(|Why| format!("address unreadable: {Why}"))?;
+
+	if Actual != One.Digest {
+		let Short = |Text:&str| -> String { Text.chars().take(12).collect() };
+
+		return Err(format!(
+			"digest mismatch: record {}, bytes {}",
+			Short(&One.Digest),
+			Short(&Actual)
+		));
+	}
+
+	Ok(())
 }
