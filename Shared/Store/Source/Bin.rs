@@ -30,6 +30,8 @@ fn main() {
 
 		Some("ask") => Ask(&Arguments),
 
+		Some("poll") => Poll(&Arguments),
+
 		Some(Other) => {
 			eprintln!("store: unknown subcommand `{Other}`; expected `publish` or `ask`");
 
@@ -41,6 +43,7 @@ fn main() {
 }
 
 fn Usage() -> ! {
+	eprintln!("store poll <store> <From>/<Kind>[/<Variant>] ...");
 	eprintln!("store publish <store> <Element> <Kind> <At> [Variant]");
 	eprintln!("store ask <store>");
 
@@ -74,6 +77,62 @@ fn Publish(Arguments:&[String]) {
 				"published {} {} at {} digest {}",
 				Published.Element, Published.Kind, Published.At, Published.Digest
 			);
+		}
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		}
+	}
+}
+
+fn Poll(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Store = &Arguments[1];
+
+	// `From/Kind` or `From/Kind/Variant`; the strings are static because the need
+	// outlives the call.
+	let Parsed:Vec<(String, String, String)> = Arguments[2..]
+		.iter()
+		.map(|Each| {
+			let Parts:Vec<&str> = Each.split('/').collect();
+
+			(
+				Parts.first().copied().unwrap_or("").to_string(),
+				Parts.get(1).copied().unwrap_or("").to_string(),
+				Parts.get(2).copied().unwrap_or("").to_string(),
+			)
+		})
+		.collect();
+
+	// `Need` holds `&'static str`, so the owned strings are leaked for the duration of
+	// the process - a CLI that lives for milliseconds does not need a pool.
+	let Needs:Vec<Store::Poll::Need> = Parsed
+		.iter()
+		.map(|(From, Kind, Variant)| Store::Poll::Need {
+			From:Box::leak(From.clone().into_boxed_str()),
+
+			Kind:Box::leak(Kind.clone().into_boxed_str()),
+
+			Variant:Box::leak(Variant.clone().into_boxed_str()),
+		})
+		.collect();
+
+	match Store::Poll::Fn(std::path::Path::new(Store), &Needs) {
+		Ok(Readiness) => {
+			if Readiness.Ready {
+				println!("ready: {} artefact(s) published", Readiness.Published);
+			} else {
+				// A non-zero exit is the refusal: a build that continues on a missing
+				// input is the defect this exists to prevent.
+				eprintln!("waiting for {}", Readiness.Waiting.join(", "));
+
+				std::process::exit(1);
+			}
 		}
 
 		Err(Why) => {
