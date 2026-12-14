@@ -1,0 +1,122 @@
+//! The round trip: publish an artefact, then poll for it.
+//!
+//! This is the loop in miniature. If these three pass, the write half and the read
+//! half agree about what an artefact is - which is the whole contract between two
+//! Elements that never talk to each other.
+
+use std::path::{Path, PathBuf};
+
+/// A scratch tree and store, removed when the test ends.
+struct Fixture {
+	Root:PathBuf,
+}
+
+impl Fixture {
+	fn New(Name:&str) -> Self {
+		let Root = std::env::temp_dir().join(format!("store-round-{Name}-{}", std::process::id()));
+
+		let _ = std::fs::remove_dir_all(&Root);
+
+		std::fs::create_dir_all(Root.join("tree")).expect("tree");
+
+		std::fs::write(Root.join("tree").join("one.js"), "alpha").expect("file");
+
+		Self { Root }
+	}
+
+	fn Tree(&self) -> String {
+		self.Root.join("tree").display().to_string()
+	}
+
+	fn Store(&self) -> PathBuf {
+		self.Root.join("Knowledge.redb")
+	}
+}
+
+impl Drop for Fixture {
+	fn drop(&mut self) {
+		let _ = std::fs::remove_dir_all(&self.Root);
+	}
+}
+
+#[test]
+fn a_published_artefact_satisfies_a_need() {
+	let Fixture = Fixture::New("satisfies");
+
+	let Published = Store::Publish::Fn(
+		&Fixture.Store(),
+		"Rest",
+		"Tree",
+		&Fixture.Tree(),
+		"Server",
+	)
+	.expect("publishes");
+
+	assert_eq!(Published.Element, "Rest");
+	assert_eq!(Published.Digest.len(), 64, "sha-256 as hex");
+
+	// The consumer's side of the same sentence.
+	let Readiness = Store::Poll::Fn(&Fixture.Store(), &[("Rest", "Tree")]).expect("polls");
+
+	assert!(Readiness.Ready, "the artefact that was just published: {Readiness:?}");
+	assert_eq!(Readiness.Published, 1);
+	assert!(Readiness.Waiting.is_empty());
+}
+
+#[test]
+fn an_unpublished_need_is_named_as_waiting() {
+	let Fixture = Fixture::New("waiting");
+
+	Store::Publish::Fn(&Fixture.Store(), "Rest", "Tree", &Fixture.Tree(), "Server")
+		.expect("publishes");
+
+	let Readiness = Store::Poll::Fn(&Fixture.Store(), &[("Rest", "Tree"), ("Sky", "Pages")])
+		.expect("polls");
+
+	assert!(!Readiness.Ready);
+
+	// The one that exists is not waiting; the one that does not is named.
+	assert_eq!(Readiness.Waiting, vec![String::from("Sky/Pages")]);
+}
+
+#[test]
+fn publishing_an_absent_address_is_refused() {
+	let Fixture = Fixture::New("absent");
+
+	let Fault = Store::Publish::Fn(
+		&Fixture.Store(),
+		"Rest",
+		"Tree",
+		&Fixture.Root.join("nothing-here").display().to_string(),
+		"Server",
+	)
+	.unwrap_err();
+
+	assert!(
+		Fault.contains("artefact absent"),
+		"expected a refusal naming the address, got: {Fault}"
+	);
+
+	// The refusal happened before the transaction: nothing was written.
+	let Readiness = Store::Poll::Fn(&Fixture.Store(), &[("Rest", "Tree")]);
+
+	assert!(
+		Readiness.is_err() || Readiness.unwrap().Published == 0,
+		"a refused publish must not leave a record"
+	);
+}
+
+#[test]
+fn the_same_bytes_hash_the_same_wherever_they_sit() {
+	let One = Fixture::New("same-a");
+
+	let Two = Fixture::New("same-b");
+
+	let A = Store::Publish::Digest(Path::new(&One.Tree())).expect("a");
+
+	let B = Store::Publish::Digest(Path::new(&Two.Tree())).expect("b");
+
+	// A digest that depended on the location would make two identical trees look
+	// different, and every consumer would be right to refuse the second.
+	assert_eq!(A, B);
+}

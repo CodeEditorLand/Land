@@ -8,6 +8,11 @@ edition = "2021"
 [dependencies]
 redb = { workspace = true }
 serde_json = { version = "1" }
+sha2 = { workspace = true }
+
+[[test]]
+name = "Round"
+path = "Test/Round.rs"
 
 [lib]
 name = "Store"

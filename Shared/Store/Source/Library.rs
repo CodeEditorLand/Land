@@ -23,4 +23,6 @@ pub mod Notice;
 
 pub mod Poll;
 
+pub mod Publish;
+
 pub mod Table;
