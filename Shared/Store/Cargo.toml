@@ -1,5 +1,5 @@
 [package]
-name = "Knowledge"
+name = "Store"
 version = "0.0.1"
 edition = "2021"
 
@@ -7,9 +7,8 @@ edition = "2021"
 # an Element may depend on this; it may not depend on Maintain.
 [dependencies]
 redb = { workspace = true }
-serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1" }
 
 [lib]
-name = "Knowledge"
+name = "Store"
 path = "Source/Library.rs"

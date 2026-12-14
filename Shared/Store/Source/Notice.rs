@@ -1,0 +1,57 @@
+//! # Store::Notice: what an Element announces, and how it asks
+//!
+//! ## What this is
+//!
+//! The macro that generates an Element's *Notice*: its name, the artefacts it needs,
+//! and a `Poll` that **delegates** to `Store::Poll` - the one function that reads the
+//! store.
+//!
+//! ## Why it exists
+//!
+//! Every Element would otherwise hand-write the same poller against the same tables -
+//! four copies of one question, each free to drift. The Notice is generated once from
+//! a declaration, so the asking is identical everywhere and an Element adds nothing
+//! but its name and its needs.
+//!
+//! ## What it refuses
+//!
+//! - Reading inside the macro: the generated `Poll` delegates. Inlining the query
+//!   resolves `redb` at the *expansion site*, so every Element would need its own
+//!   `redb` dependency and its own copy of the answer - and the first Element without
+//!   it would fail to compile for a reason unrelated to its own code.
+//! - A Notice whose needs are left unstated: an Element that requires nothing says so
+//!   explicitly (`Needs: []`), because "asks for nothing" and "forgot to declare" look
+//!   the same at runtime and only one of them is correct.
+
+/// Generate an Element's Notice.
+///
+/// ```ignore
+/// Store::Notice! {
+///     Element: "Sky",
+///     Needs: [("Rest", "Tree"), ("Worker", "File")],
+/// }
+/// ```
+///
+/// Expands to `pub mod Notice` with `Element`, `Needs` and `Poll(Store)`.
+#[macro_export]
+macro_rules! Notice {
+	(Element: $Element:expr, Needs: [$(($From:expr, $Kind:expr)),* $(,)?] $(,)?) => {
+		pub mod Notice {
+			/// The Element this Notice belongs to.
+			pub const Element:&str = $Element;
+
+			/// The artefacts it needs before it can run, as (producer, kind).
+			pub const Needs:&[(&str, &str)] = &[$(($From, $Kind)),*];
+
+			/// Ask the store whether this Element can run.
+			///
+			/// Reads only: a Notice that wrote would make its own answer depend on
+			/// having already run.
+			pub fn Poll(
+				Store:&::std::path::Path,
+			) -> ::std::result::Result<$crate::Poll::Readiness, ::std::string::String> {
+				$crate::Poll::Fn(Store, Needs)
+			}
+		}
+	};
+}

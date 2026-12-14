@@ -1,4 +1,4 @@
-//! # Knowledge: the store's schema and the Notice an Element polls with
+//! # Store: the store's schema and the Notice an Element polls with
 //!
 //! ## What this is
 //!
@@ -17,6 +17,10 @@
 //! - A write from a Notice: `Poll` opens the store read-only, because an Element
 //!   whose answer depended on its own writes would never be told "not yet".
 
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+
 pub mod Notice;
+
+pub mod Poll;
 
 pub mod Table;
