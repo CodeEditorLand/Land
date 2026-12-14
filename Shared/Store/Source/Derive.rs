@@ -63,7 +63,7 @@ pub fn Notice(Element:&str, Needs:&[Need]) -> Result<String, String> {
 	Out.push_str("\t/// The Element this Notice belongs to.\n");
 	Out.push_str(&format!("\tpub const Element:&str = \"{Element}\";\n\n"));
 	Out.push_str("\t/// The artefacts it needs before it can run.\n");
-	Out.push_str("\tpub const Needs:&[crate::Poll::Need] = &[");
+	Out.push_str("\tpub const Needs:&[crate::Poll::Need<'static>] = &[");
 
 	if Needs.is_empty() {
 		Out.push_str("];\n\n");

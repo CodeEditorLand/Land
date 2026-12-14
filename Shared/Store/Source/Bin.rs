@@ -109,16 +109,16 @@ fn Poll(Arguments:&[String]) {
 		})
 		.collect();
 
-	// `Need` holds `&'static str`, so the owned strings are leaked for the duration of
-	// the process - a CLI that lives for milliseconds does not need a pool.
-	let Needs:Vec<Store::Poll::Need> = Parsed
+	// `Need` borrows its strings, so the parsed arguments are used directly - no
+	// leaked allocation for a CLI that lives for milliseconds.
+	let Needs:Vec<Store::Poll::Need<'_>> = Parsed
 		.iter()
 		.map(|(From, Kind, Variant)| Store::Poll::Need {
-			From:Box::leak(From.clone().into_boxed_str()),
+			From:From.as_str(),
 
-			Kind:Box::leak(Kind.clone().into_boxed_str()),
+			Kind:Kind.as_str(),
 
-			Variant:Box::leak(Variant.clone().into_boxed_str()),
+			Variant:Variant.as_str(),
 		})
 		.collect();
 

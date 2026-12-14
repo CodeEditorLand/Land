@@ -90,3 +90,56 @@ fn an_absent_file_is_refused_before_the_parser() {
 
 	assert!(matches!(Fault, Syntax::Fault::Missing(_)), "got {Fault:?}");
 }
+
+#[test]
+fn one_real_element_parses() {
+	// Until now the parsers were only checked against strings this file wrote. Point
+	// them at a real Element's own source: Rest is a Rust Element, and its `Source/`
+	// is the tree every consumer reads.
+	let Root = Path::new(env!("CARGO_MANIFEST_DIR"))
+		.join("..")
+		.join("..")
+		.join("Element")
+		.join("Rest")
+		.join("Source");
+
+	let mut Files = Vec::new();
+
+	Walk(&Root, &mut Files);
+
+	Files.sort();
+
+	assert!(!Files.is_empty(), "no Rust files under {}", Root.display());
+
+	let mut Items = 0usize;
+
+	let mut Imports = 0usize;
+
+	for Each in &Files {
+		let Summary =
+			Syntax::Fn(Each).unwrap_or_else(|Why| panic!("{}: {Why:?}", Each.display()));
+
+		assert_eq!(Summary.Language, "Rust");
+
+		Items += Summary.Items.len();
+
+		Imports += Summary.Imports.len();
+	}
+
+	assert!(Items > 0, "a real Element declares items");
+
+	assert!(Imports > 0, "a real Element imports modules");
+}
+
+/// Every `.rs` file under one directory.
+fn Walk(One:&Path, Into:&mut Vec<std::path::PathBuf>) {
+	for Each in std::fs::read_dir(One).expect("reads") {
+		let Path = Each.expect("entry").path();
+
+		if Path.is_dir() {
+			Walk(&Path, Into);
+		} else if Path.extension().is_some_and(|Each| Each == "rs") {
+			Into.push(Path);
+		}
+	}
+}

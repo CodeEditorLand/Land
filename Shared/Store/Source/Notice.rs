@@ -60,7 +60,7 @@ macro_rules! Notice {
 			pub const Element:&str = $Element;
 
 			/// The artefacts it needs before it can run.
-			pub const Needs:&[$crate::Poll::Need] = &[$(
+			pub const Needs:&[$crate::Poll::Need<'static>] = &[$(
 				$crate::Poll::Need {
 					From:$From,
 

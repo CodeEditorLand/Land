@@ -6,10 +6,8 @@
 
 use std::path::{Path, PathBuf};
 
-use Store::Poll::Need;
-
 /// A need with no variant constraint.
-const fn Need(From:&'static str, Kind:&'static str, Variant:&'static str) -> Store::Poll::Need {
+fn Need(From:&'static str, Kind:&'static str, Variant:&'static str) -> Store::Poll::Need<'static> {
 	Store::Poll::Need { From, Kind, Variant }
 }
 

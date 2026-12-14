@@ -30,12 +30,12 @@ use std::path::Path;
 /// producer that ships one tree for every flavour satisfies a variant-specific
 /// consumer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Need {
-	pub From:&'static str,
+pub struct Need<'a> {
+	pub From:&'a str,
 
-	pub Kind:&'static str,
+	pub Kind:&'a str,
 
-	pub Variant:&'static str,
+	pub Variant:&'a str,
 }
 
 /// What the store says about one Element's needs.
@@ -53,7 +53,7 @@ pub struct Readiness {
 }
 
 /// Poll the store for one Element's needs.
-pub fn Fn(Store:&Path, Needs:&[Need]) -> Result<Readiness, String> {
+pub fn Fn(Store:&Path, Needs:&[Need<'_>]) -> Result<Readiness, String> {
 	// One reader for the whole crate: `Poll` decides nothing about the table's shape.
 	let Artefacts = crate::Ask::Fn(Store)?;
 
