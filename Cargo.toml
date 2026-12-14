@@ -9,6 +9,7 @@ members = [
 	"Element/Cache",
 	"Element/Common",
 	"Shared/Syntax",
+	"Shared/Knowledge",
 	"Element/Document/",
 	"Element/Echo",
 	"Element/Grove",
