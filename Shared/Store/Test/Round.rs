@@ -128,6 +128,35 @@ fn the_same_bytes_hash_the_same_wherever_they_sit() {
 	assert_eq!(A, B);
 }
 #[test]
+fn a_record_from_an_older_schema_is_refused() {
+	let Fixture = Fixture::New("schema");
+
+	// Write a `/0` record by hand, the way the byte-fold implementation did.
+	let Inner = redb::Database::create(Fixture.Store()).expect("store");
+
+	let Write = Inner.begin_write().expect("write");
+
+	{
+		let mut At = Write.open_table(Store::Table::Artefact).expect("table");
+
+		let Bytes = br#"{"Schema":"Land.Knowledge.Artefact/0","Element":"Rest","Kind":"Tree","At":"x","Digest":"y","Variant":""}"#;
+
+		At.insert("Rest/Tree", &Bytes[..]).expect("insert");
+	}
+
+	Write.commit().expect("commit");
+
+	// Its digest was computed under a different definition, so comparing it with one
+	// this build writes would be comparing two identities that are not the same thing.
+	let Fault = Store::Ask::Fn(&Fixture.Store()).unwrap_err();
+
+	assert!(
+		Fault.contains("Land.Knowledge.Artefact/0"),
+		"the refusal must name the schema it found, got: {Fault}"
+	);
+}
+
+#[test]
 fn a_wrong_variant_does_not_satisfy_a_need() {
 	let Fixture = Fixture::New("variant");
 

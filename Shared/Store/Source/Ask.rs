@@ -60,6 +60,20 @@ pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 					.to_string()
 			};
 
+			// A record whose schema major this build does not know is refused by name:
+			// its digest may have been computed under a different definition, and two
+			// incomparable identities silently mixed is the defect the schema id prevents.
+			let Schema = Field("Schema");
+
+			if Schema != crate::Publish::SCHEMA {
+				return Err(format!(
+					"artefact `{}` carries schema `{}`, this build writes `{}`",
+					Key.value(),
+					Schema,
+					crate::Publish::SCHEMA
+				));
+			}
+
 			let Element = Field("Element");
 
 			if Element.is_empty() {

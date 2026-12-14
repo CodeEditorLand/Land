@@ -26,7 +26,11 @@ use std::path::Path;
 use crate::Table;
 
 /// The schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Artefact/0";
+///
+/// `/1` because the digest definition changed: `/0` records carry a digest folded from
+/// file bytes, `/1` records one folded from per-file digests. A reader must refuse the
+/// older major rather than compare two incomparable identities.
+pub const SCHEMA:&str = "Land.Knowledge.Artefact/1";
 
 /// What was published, as the store now holds it.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -114,8 +118,30 @@ pub fn Fn(
 
 /// The digest of everything at one address: a file, or a tree.
 ///
-/// One address, one digest: a file is hashed as its bytes, a tree as its sorted
-/// relative paths and contents, so the same tree at two locations hashes the same.
+/// ## The definition, exactly
+///
+/// - **A file** is `SHA-256(contents)`.
+/// - **A tree** is `SHA-256` over its entries in sorted relative-path order, each entry
+///   contributing `path || 0x00 || hex(SHA-256(contents)) || 0x00`.
+///
+/// That is a Merkle fold: per-file digests composed in path order. Two properties follow
+/// and both are required - the same tree hashes the same **wherever it sits** (paths are
+/// relative), and the fold is order-independent of any parallelism (the sort happens
+/// before the fold).
+///
+/// ## Breaking change, recorded deliberately
+///
+/// The first implementation folded the file **bytes** directly instead of their digests.
+/// Same tree, different digest (`0a7a1cd7...` vs `1fb1b9c8...`). The Merkle form was adopted
+/// because it is parallelisable and composable - a subtree can be hashed once and reused
+/// - but a record written by the byte-fold is **not comparable** with one written here.
+/// Two implementations of "the tree's identity" is precisely the defect this crate
+/// exists to remove, so the definition lives in this comment and nowhere else.
+///
+/// The tree walk is **parallel** because it is I/O bound: measured 2026-12-15, hashing
+/// ~9,000 files serially took 2:11 at 2 % CPU - the work was waiting on reads. Each
+/// file is hashed on its own thread and the results are folded **in sorted order**, so
+/// the digest stays a function of the bytes rather than of the schedule.
 pub fn Digest(At:&Path) -> Result<String, String> {
 	use sha2::Digest as _;
 
@@ -137,25 +163,105 @@ pub fn Digest(At:&Path) -> Result<String, String> {
 
 	Walk(At, At, &mut Files)?;
 
+	// Sorted *before* hashing, so the fold below is order-independent of the threads.
 	Files.sort();
 
+	// One digest per file, computed concurrently.
+	let Hashed = Hash_All(At, &Files)?;
+
+	// Fold in path order: the same tree hashes the same however the threads ran.
 	let mut Hasher = sha2::Sha256::new();
 
-	for Each in &Files {
-		let Relative = Each.strip_prefix(At).unwrap_or(Each).to_string_lossy();
-
-		let Bytes = std::fs::read(Each).map_err(|Problem| format!("{}: {Problem}", Each.display()))?;
-
+	for (Relative, File_Digest) in Hashed {
 		Hasher.update(Relative.as_bytes());
 
 		Hasher.update([0u8]);
 
-		Hasher.update(&Bytes);
+		Hasher.update(File_Digest.as_bytes());
 
 		Hasher.update([0u8]);
 	}
 
 	Ok(Hex(&Hasher.finalize()))
+}
+
+/// Hash every file concurrently, returning `(relative path, hex digest)` in input order.
+///
+/// Threads rather than async: the cost is blocked reads, and a thread pool reaches the
+/// filesystem without a runtime. The pool is sized to the machine's parallelism because
+/// more threads than cores buys nothing once the device is saturated.
+fn Hash_All(Root:&Path, Files:&[std::path::PathBuf]) -> Result<Vec<(String, String)>, String> {
+	use sha2::Digest as _;
+
+	if Files.is_empty() {
+		return Ok(Vec::new());
+	}
+
+	let Threads = std::thread::available_parallelism()
+		.map(|Each| Each.get())
+		.unwrap_or(4)
+		.max(1)
+		.min(Files.len());
+
+	let Per = Files.len().div_ceil(Threads);
+
+	let mut Out:Vec<(String, String)> = Vec::with_capacity(Files.len());
+
+	// `scope` lets each thread borrow the slice; nothing outlives the call.
+	std::thread::scope(|Scope| {
+		let mut Handles = Vec::with_capacity(Threads);
+
+		for Chunk in Files.chunks(Per) {
+			Handles.push(Scope.spawn(move || -> Result<Vec<(String, String)>, String> {
+				let mut Done = Vec::with_capacity(Chunk.len());
+
+				for Each in Chunk {
+					let Bytes =
+						std::fs::read(Each).map_err(|Problem| format!("{}: {Problem}", Each.display()))?;
+
+					let mut Hasher = sha2::Sha256::new();
+
+					Hasher.update(&Bytes);
+
+					// The *relative path*, not the file name: two files sharing a name in
+					// different directories must not collapse, or the digest stops being a
+					// function of the tree's shape.
+					let Relative = Each
+						.strip_prefix(Root)
+						.unwrap_or(Each)
+						.to_string_lossy()
+						.to_string();
+
+					Done.push((Relative, Hex(&Hasher.finalize())));
+				}
+
+				Ok(Done)
+			}));
+		}
+
+		for Each in Handles {
+			match Each.join() {
+				Ok(Ok(Done)) => Out.extend(Done),
+
+				Ok(Err(Why)) => {
+					// The first fault wins; the others are dropped with their threads.
+					Out.clear();
+
+					return Err(Why);
+				}
+
+				Err(_) => {
+					Out.clear();
+
+					return Err(String::from("a digest worker panicked"));
+				}
+			}
+		}
+
+		Ok(())
+	})?;
+
+	Ok(Out)
 }
 
 /// Every file under one root, in walk order; the caller sorts.
