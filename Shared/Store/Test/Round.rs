@@ -128,6 +128,91 @@ fn the_same_bytes_hash_the_same_wherever_they_sit() {
 	assert_eq!(A, B);
 }
 #[test]
+fn a_projection_lands_on_disk_and_in_the_store() {
+	let Fixture = Fixture::New("project");
+
+	let Text = Store::Derive::Notice("Rest", &[Need("Rest", "Tree", "")]).expect("derives");
+
+	let At = Fixture.Root.join("Notice").join("Rest.rs");
+
+	let Published =
+		Store::Project::Fn(&Fixture.Store(), &At, "Rest", "Notice", &Text).expect("projects");
+
+	// The file is what the derivation said, byte for byte.
+	assert_eq!(std::fs::read_to_string(&At).expect("file"), Text);
+
+	// And the store holds a record of *those* bytes, addressable by digest.
+	assert_eq!(Published.Kind, "Notice");
+	assert_eq!(Published.Digest, Store::Publish::Digest(&At).expect("digests"));
+
+	let Held = Store::Ask::Fn(&Fixture.Store()).expect("asks");
+
+	assert_eq!(Held.len(), 1);
+	assert_eq!(Held[0].Kind, "Notice");
+	assert_eq!(Held[0].Digest, Published.Digest);
+}
+
+#[test]
+fn a_projection_that_cannot_be_recorded_is_refused() {
+	let Fixture = Fixture::New("project-refused");
+
+	let At = Fixture.Root.join("Notice").join("Rest.rs");
+
+	// No trailing newline: every file this workspace writes ends in one, and the
+	// difference would show as a spurious diff on each regeneration.
+	let Fault = Store::Project::Fn(&Fixture.Store(), &At, "Rest", "Notice", "no newline")
+		.unwrap_err();
+
+	assert!(Fault.contains("newline"), "got: {Fault}");
+
+	// The refusal happened before the write, so nothing landed.
+	assert!(!At.exists());
+
+	// An empty address is refused rather than published under a blank name.
+	assert!(Store::Project::Fn(&Fixture.Store(), Path::new(""), "Rest", "Notice", "x\n").is_err());
+}
+
+#[test]
+fn the_projection_says_what_the_macro_says() {
+	// The macro and the derivation must agree: two shapes for one declaration is the
+	// duplication this crate exists to remove, so the generated text is checked against
+	// the constants the macro actually produced.
+	let Text = Store::Derive::Notice(
+		"Rest",
+		&[Need("Rest", "Tree", "Server"), Need("Sky", "Pages", "")],
+	)
+	.expect("derives");
+
+	assert!(Text.contains("pub const Element:&str = \"Rest\";"));
+	assert!(Text.contains("From:\"Rest\", Kind:\"Tree\", Variant:\"Server\""));
+	assert!(Text.contains("From:\"Sky\", Kind:\"Pages\", Variant:\"\""));
+	assert!(Text.contains("crate::Poll::Fn(Store, Needs)"));
+
+	// ARRT: a generated facade would be a second name for one thing.
+	assert!(!Text.contains("pub use"));
+
+	// The same declaration twice produces the same text, or the projection is not a
+	// function of the declaration.
+	let Again = Store::Derive::Notice(
+		"Rest",
+		&[Need("Rest", "Tree", "Server"), Need("Sky", "Pages", "")],
+	)
+	.expect("derives");
+
+	assert_eq!(Text, Again);
+}
+
+#[test]
+fn a_notice_that_cannot_be_emitted_is_refused() {
+	assert!(Store::Derive::Notice("", &[]).unwrap_err().contains("element"));
+
+	// A quote would close the string literal and emit code that does not parse.
+	assert!(Store::Derive::Notice("Re\"st", &[]).is_err());
+
+	assert!(Store::Derive::Notice("Rest", &[Need("", "Tree", "")]).is_err());
+}
+
+#[test]
 fn a_record_from_an_older_schema_is_refused() {
 	let Fixture = Fixture::New("schema");
 
