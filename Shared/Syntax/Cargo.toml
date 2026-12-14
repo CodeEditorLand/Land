@@ -1,0 +1,19 @@
+[package]
+name = "Syntax"
+version = "0.0.1"
+edition = "2021"
+
+# The one place a source file becomes a tree. Two backends, one summary:
+# OXC for TypeScript (the parser Rest already uses) and syn for Rust (the language
+# no Element could parse before).
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+syn = { version = "2", features = ["full", "parsing"] }
+oxc_allocator = { workspace = true }
+oxc_ast = { workspace = true }
+oxc_parser = { workspace = true }
+oxc_span = { workspace = true }
+
+[lib]
+name = "Syntax"
+path = "Source/Library.rs"
