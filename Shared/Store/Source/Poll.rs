@@ -87,7 +87,7 @@ pub fn Fn(Store:&Path, Needs:&[Need]) -> Result<Readiness, String> {
 		// A record is a claim about bytes, not the bytes themselves. Verify that the
 		// address still hashes to the digest that was recorded: a killed build
 		// leaves a half-written tree while the record still names the previous
-		//! digest, and proceeding on it would ship corruption.
+		// digest, and proceeding on it would ship corruption.
 		if let Err(Why) = Verify(Store, One) {
 			Waiting.push(format!("{Label} ({Why})"));
 		}
