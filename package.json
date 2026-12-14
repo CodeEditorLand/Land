@@ -26,6 +26,25 @@
 		"Update": "cargo run -p Maintain -- Update",
 		"prepublishOnly": "turbo run prepublishOnly --framework-inference=false"
 	},
+	"pnpm": {
+		"onlyBuiltDependencies": [
+			"@parcel/watcher",
+			"@vscode/deviceid",
+			"@vscode/fs-copyfile",
+			"@vscode/policy-watcher",
+			"@vscode/spdlog",
+			"@vscode/sqlite3",
+			"bufferutil",
+			"es5-ext",
+			"foundry-local-sdk",
+			"kerberos",
+			"koffi",
+			"native-is-elevated",
+			"native-keymap",
+			"node-pty",
+			"utf-8-validate"
+		]
+	},
 	"devDependencies": {
 		"@codeeditorland/rest": "0.0.1",
 		"@ianvs/prettier-plugin-sort-imports": "4.7.1",
