@@ -132,19 +132,25 @@ fn a_record_from_an_older_schema_is_refused() {
 	let Fixture = Fixture::New("schema");
 
 	// Write a `/0` record by hand, the way the byte-fold implementation did.
-	let Inner = redb::Database::create(Fixture.Store()).expect("store");
-
-	let Write = Inner.begin_write().expect("write");
-
+	//
+	// The writer is dropped before the reader opens: redb holds a file lock, so a
+	// process cannot read a store it is still writing - which is also why `Poll` is
+	// read-only and a build publishes at the end rather than in the middle.
 	{
-		let mut At = Write.open_table(Store::Table::Artefact).expect("table");
+		let Inner = redb::Database::create(Fixture.Store()).expect("store");
 
-		let Bytes = br#"{"Schema":"Land.Knowledge.Artefact/0","Element":"Rest","Kind":"Tree","At":"x","Digest":"y","Variant":""}"#;
+		let Write = Inner.begin_write().expect("write");
 
-		At.insert("Rest/Tree", &Bytes[..]).expect("insert");
+		{
+			let mut At = Write.open_table(Store::Table::Artefact).expect("table");
+
+			let Bytes = br#"{"Schema":"Land.Knowledge.Artefact/0","Element":"Rest","Kind":"Tree","At":"x","Digest":"y","Variant":""}"#;
+
+			At.insert("Rest/Tree", &Bytes[..]).expect("insert");
+		}
+
+		Write.commit().expect("commit");
 	}
-
-	Write.commit().expect("commit");
 
 	// Its digest was computed under a different definition, so comparing it with one
 	// this build writes would be comparing two identities that are not the same thing.
