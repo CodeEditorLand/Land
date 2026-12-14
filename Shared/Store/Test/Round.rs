@@ -6,6 +6,8 @@
 
 use std::path::{Path, PathBuf};
 
+use quote::ToTokens;
+
 /// A need with no variant constraint.
 fn Need(From:&'static str, Kind:&'static str, Variant:&'static str) -> Store::Poll::Need<'static> {
 	Store::Poll::Need { From, Kind, Variant }
@@ -173,21 +175,123 @@ fn a_projection_that_cannot_be_recorded_is_refused() {
 #[test]
 fn the_projection_says_what_the_macro_says() {
 	// The macro and the derivation must agree: two shapes for one declaration is the
-	// duplication this crate exists to remove, so the generated text is checked against
-	// the constants the macro actually produced.
+	// duplication this crate exists to remove, so the generated text is parsed and
+	// checked against the declaration, not against a formatting habit.
 	let Text = Store::Derive::Notice(
 		"Rest",
 		&[Need("Rest", "Tree", "Server"), Need("Sky", "Pages", "")],
 	)
 	.expect("derives");
 
-	assert!(Text.contains("pub const Element:&str = \"Rest\";"));
-	assert!(Text.contains("From:\"Rest\", Kind:\"Tree\", Variant:\"Server\""));
-	assert!(Text.contains("From:\"Sky\", Kind:\"Pages\", Variant:\"\""));
-	assert!(Text.contains("crate::Poll::Fn(Store, Needs)"));
+	let File:syn::File = syn::parse_str(&Text).expect("the generated Notice parses");
 
 	// ARRT: a generated facade would be a second name for one thing.
 	assert!(!Text.contains("pub use"));
+
+	let Module = File
+		.items
+		.iter()
+		.find_map(|Each| match Each {
+			syn::Item::Mod(One) if One.ident == "Notice" => Some(One),
+
+			_ => None,
+		})
+		.expect("a Notice module");
+
+	let Items = &Module.content.as_ref().expect("inline module").1;
+
+	let Const = |Name:&str| -> &syn::ItemConst {
+		Items
+			.iter()
+			.find_map(|Each| match Each {
+				syn::Item::Const(One) if One.ident == Name => Some(One),
+
+				_ => None,
+			})
+			.unwrap_or_else(|| panic!("no const `{Name}` in the generated Notice"))
+	};
+
+	let Str = |Expr:&syn::Expr| -> String {
+		match Expr {
+			syn::Expr::Lit(One) => match &One.lit {
+				syn::Lit::Str(One) => One.value(),
+
+				_ => panic!("not a string literal: {Expr:?}"),
+			},
+
+			_ => panic!("not a literal: {Expr:?}"),
+		}
+	};
+
+	assert_eq!(Str(&Const("Element").expr), "Rest");
+
+	let Entries = match &*Const("Needs").expr {
+		syn::Expr::Reference(One) => match &*One.expr {
+			syn::Expr::Array(One) => &One.elems,
+
+			_ => panic!("Needs is not an array"),
+		},
+
+		_ => panic!("Needs is not a reference to an array"),
+	};
+
+	let Rows:Vec<Vec<String>> = Entries
+		.iter()
+		.map(|Each| match Each {
+			syn::Expr::Struct(One) => ["From", "Kind", "Variant"]
+				.iter()
+				.map(|Name| {
+					One.fields
+						.iter()
+						.find_map(|Field| match &Field.member {
+							syn::Member::Named(One) if One.to_string() == *Name => {
+								Some(Str(&Field.expr))
+							}
+
+							_ => None,
+						})
+						.unwrap_or_else(|| panic!("missing field `{Name}`"))
+				})
+				.collect(),
+
+			_ => panic!("a need is not a struct literal"),
+		})
+		.collect();
+
+	assert_eq!(
+		Rows,
+		vec![
+			vec![
+				String::from("Rest"),
+				String::from("Tree"),
+				String::from("Server")
+			],
+			vec![String::from("Sky"), String::from("Pages"), String::new()],
+		]
+	);
+
+	// The generated poller delegates to the one function that reads the store.
+	let Poll = Items
+		.iter()
+		.find_map(|Each| match Each {
+			syn::Item::Fn(One) if One.sig.ident == "Poll" => Some(One),
+
+			_ => None,
+		})
+		.expect("a Poll function");
+
+	let Body:String = Poll
+		.block
+		.to_token_stream()
+		.to_string()
+		.chars()
+		.filter(|Each| !Each.is_whitespace())
+		.collect();
+
+	assert!(
+		Body.contains("crate::Poll::Fn(Store,Needs)"),
+		"the poller must delegate, got: {Body}"
+	);
 
 	// The same declaration twice produces the same text, or the projection is not a
 	// function of the declaration.
