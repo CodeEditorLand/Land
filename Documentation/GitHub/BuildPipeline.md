@@ -37,13 +37,13 @@ static asset compilation across 15+ component workspaces.
 
 The **Land** build has six stages:
 
-1. **VS Code platform compile** - `Rest server` compiles the vendored
-   TypeScript from source with `OXC`. No `npm`, no pre-compiled `out/`.
+1. **VS Code platform compile** - `Rest server` compiles the vendored TypeScript
+   from source with `OXC`. No `npm`, no pre-compiled `out/`.
 2. **TypeScript build** - `pnpm prepublishOnly` for `Wind`, `Cocoon`, `Output`,
    `Sky`, `Worker`
 3. **Extension manifest** - derived by `Rest::Extensions` inside the same verb
-   as the compile, from the tree that verb just placed. `beforeBundleCommand`
-   is empty; nothing else writes this file.
+   as the compile, from the tree that verb just placed. `beforeBundleCommand` is
+   empty; nothing else writes this file.
 4. **Rust build** - `cargo build -p Mountain`
 5. **Tauri bundle** - `pnpm tauri build`
 6. **Re-sign** - `Maintain Script Sign` strips quarantine bits and re-applies

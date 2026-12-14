@@ -829,14 +829,14 @@ graph TB
 
 ### What This Repository Contains 📦
 
-| Path in `Land`                                                             | What lives there                                                               |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| [`Element/`](https://github.com/CodeEditorLand/Element/tree/Current)       | Every Element, each one its own Git repository                                 |
-| [`Dependency/`](https://github.com/CodeEditorLand/Dependency/tree/Current) | Vendored upstreams: `Microsoft`, `Tauri`, `SWC`, `OXC` and `Rolldown`          |
-| [`Documentation/`](Documentation/GitHub/README.md)                         | Architecture notes, workflow walkthroughs and module deep dives                |
-| [`Maintain/`](Maintain/)                                                   | The dependency policy schema the `update` verb reads                           |
-| [`Cargo.toml`](Cargo.toml)                                                 | The `Rust` workspace that unifies every `Rust` Element                         |
-| [`pnpm-workspace.yaml`](pnpm-workspace.yaml)                               | The `pnpm` workspace that unifies every `TypeScript` Element                   |
+| Path in `Land`                                                             | What lives there                                                      |
+| -------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [`Element/`](https://github.com/CodeEditorLand/Element/tree/Current)       | Every Element, each one its own Git repository                        |
+| [`Dependency/`](https://github.com/CodeEditorLand/Dependency/tree/Current) | Vendored upstreams: `Microsoft`, `Tauri`, `SWC`, `OXC` and `Rolldown` |
+| [`Documentation/`](Documentation/GitHub/README.md)                         | Architecture notes, workflow walkthroughs and module deep dives       |
+| [`Maintain/`](Maintain/)                                                   | The dependency policy schema the `update` verb reads                  |
+| [`Cargo.toml`](Cargo.toml)                                                 | The `Rust` workspace that unifies every `Rust` Element                |
+| [`pnpm-workspace.yaml`](pnpm-workspace.yaml)                               | The `pnpm` workspace that unifies every `TypeScript` Element          |
 
 ### Where to Go Next 📍
 
