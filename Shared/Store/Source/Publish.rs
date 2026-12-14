@@ -17,8 +17,8 @@
 //! - An absent address: publishing a path nothing produced is a phantom mapping, and
 //!   it is refused here rather than discovered by a failing package step.
 //! - An address outside the Land root: a record is read from another Element's working
-//!   directory, so `At` is stored repo-relative and a path that leaves the workspace is
-//!   refused by name.
+//!   directory, so `At` is stored repo-relative, and a path that leaves the workspace
+//!   is refused by name.
 //! - A digest supplied by the caller: the digest is **computed** from the bytes at the
 //!   address, so an Element cannot claim an artefact it did not produce.
 //! - A half-written record: the record is serialised before the transaction opens, so
@@ -30,12 +30,12 @@ use crate::Table;
 
 /// The schema this module writes.
 ///
-/// `/2` because the address became repo-relative: `/0` records carry a digest folded
-/// from file bytes, `/1` records one folded from per-file digests, and `/2` records an
-/// `At` relative to the Land root. A `/1` address was meaningful only relative to the
-/// producer's working directory, so a consumer could not resolve it; a reader must
-/// refuse the older major rather than guess what its address meant.
-pub const SCHEMA:&str = "Land.Knowledge.Artefact/2";
+/// `dev` while the tools are still being developed: the record shape is changing, and
+/// a numbered major per change would force a republish for every implementation edit.
+/// The id is still checked (`Ask` refuses a schema it does not write), but `dev` is not
+/// a compatibility promise - a stable release will name its major, and older records
+/// are refused by name rather than reinterpreted.
+pub const SCHEMA:&str = "Land.Knowledge.Artefact/dev";
 
 /// What was published, as the store now holds it.
 #[derive(Debug, Clone, PartialEq, Eq)]

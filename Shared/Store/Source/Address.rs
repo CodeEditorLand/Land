@@ -10,8 +10,8 @@
 //! A record is read by a consumer that did not run where the producer ran.
 //! Measured 2026-12-15: `Rest` published `../Rest/Target/Microsoft/VSCode`
 //! (relative to `Element/Output`) while `Sky` published `Target` (relative to
-//! `Element/Sky`). Both named real trees and neither could be resolved by anyone
-//! else, so the digest was evidence and the address was not locatable - half a
+//! `Element/Sky`). Both named real trees, yet neither could be resolved by anyone
+//! else: the digest was evidence, but the address was not locatable - half a
 //! record.
 //!
 //! ## What it refuses
@@ -19,9 +19,9 @@
 //! - An address outside the Land root: a record pointing out of the workspace is
 //!   refused by name rather than recorded, because a consumer resolving it would
 //!   read bytes the workspace does not own.
-//! - An empty address, or one naming the root itself: there is no artefact there.
-//! - A store with no Land root above it: the store's own directory is used, which
-//!   is what makes a scratch store and its tree self-contained in tests.
+//! - An empty address, or one naming the root itself: neither names an artefact.
+//! - A store with no Land root above it falls back to the store's own directory;
+//!   that is what keeps a scratch store and its tree self-contained in tests.
 
 use std::path::{Component, Path, PathBuf};
 
@@ -41,8 +41,8 @@ pub fn Root(Store:&Path) -> Result<PathBuf, String> {
 	}
 
 	// A store outside the workspace - a test fixture, a scratch store - is its own
-	// root: the fixture's tree sits beside its store, which is the same relation
-	// the real workspace has, one level down.
+	// the fixture's tree sits beside its store, which is the same relation
+	// the real workspace has, one level deeper.
 	Ok(Start)
 }
 
@@ -119,7 +119,7 @@ pub fn Locate(Store:&Path, Relative:&str) -> Result<PathBuf, String> {
 /// Lexical rather than `canonicalize`: the store and the artefact must be resolved
 /// by the same rule even when the artefact does not exist yet (the refusal for an
 /// absent address belongs to `Digest`), and a symlink resolved on one side only
-/// would make two names for one tree.
+/// would give one tree two names.
 fn Absolute(One:&Path) -> Result<PathBuf, String> {
 	let Joined = if One.is_absolute() {
 		One.to_path_buf()

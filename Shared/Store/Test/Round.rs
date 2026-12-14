@@ -298,7 +298,7 @@ fn a_record_carries_a_repo_relative_address() {
 fn publishing_an_address_outside_the_land_root_is_refused() {
 	let Fixture = Fixture::New("outside");
 
-	let Outside = std::env::temp_dir().join(format!("store-round-outside-{}", std::process::id()));
+	let Outside = std::env::temp_dir().join(format!("store-round-beyond-{}", std::process::id()));
 
 	let _ = std::fs::remove_dir_all(&Outside);
 
