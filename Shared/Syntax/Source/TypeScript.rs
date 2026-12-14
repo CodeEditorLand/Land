@@ -67,13 +67,15 @@ fn Collect(Body:&[Statement<'_>], Text:&str) -> Summary::Type {
 	for Each in Body {
 		match Each {
 			Statement::ImportDeclaration(One) => {
-				Imports.push(One.source.value.to_string());
+				Imports.push(One.source.value.as_str().unwrap_or_default().to_string());
 			}
 
-			Statement::ExportNamedDeclaration(One) => {
-				if let Some(Decl) = &One.declaration {
-					Record(Decl, &mut Items);
-				}
+			// `export function foo() {}` is an `ExportDeclaration` - a wrapper around
+			// one `Declaration` - and NOT an `ExportNamedDeclaration`, which carries
+			// specifiers only (`export { a }`). Reading the enum is what settled this;
+			// guessing produced two wrong answers.
+			Statement::ExportDeclaration(One) => {
+				Record(&One.declaration, &mut Items);
 			}
 
 			Other => {
