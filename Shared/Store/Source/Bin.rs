@@ -1,0 +1,110 @@
+//! # Store::Bin: the two calls a shell build can make
+//!
+//! ## What this is
+//!
+//! `store publish <store> <Element> <Kind> <At> [Variant]` - the write half, callable
+//! from a build script that is not Rust. `store ask <store>` lists what the store
+//! holds.
+//!
+//! ## Why it exists
+//!
+//! A Rust Element calls `Store::Publish::Fn` in-process. Sky, Worker and Cocoon are
+//! driven by `pnpm` and shell, so without a tool they could not publish at all - and
+//! the daisy chain would stop at the first non-Rust Element.
+//!
+//! ## What it refuses
+//!
+//! - Fewer arguments than the call needs: usage on stderr, exit 2 - a tool that
+//!   guesses its arguments is a tool that publishes the wrong thing.
+//! - An unknown subcommand: refused by name rather than defaulting to a read.
+//! - An absent address: `Publish` refuses it, and the exit code is non-zero so a
+//!   build script stops instead of continuing with a lie.
+
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+
+fn main() {
+	let Arguments:Vec<String> = std::env::args().skip(1).collect();
+
+	match Arguments.first().map(|Each| Each.as_str()) {
+		Some("publish") => Publish(&Arguments),
+
+		Some("ask") => Ask(&Arguments),
+
+		Some(Other) => {
+			eprintln!("store: unknown subcommand `{Other}`; expected `publish` or `ask`");
+
+			std::process::exit(2);
+		}
+
+		None => Usage(),
+	}
+}
+
+fn Usage() -> ! {
+	eprintln!("store publish <store> <Element> <Kind> <At> [Variant]");
+	eprintln!("store ask <store>");
+
+	std::process::exit(2);
+}
+
+fn Publish(Arguments:&[String]) {
+	if Arguments.len() < 5 {
+		Usage();
+	}
+
+	let Store = &Arguments[1];
+
+	let Element = &Arguments[2];
+
+	let Kind = &Arguments[3];
+
+	let At = &Arguments[4];
+
+	let Variant = Arguments.get(5).map(|Each| Each.as_str()).unwrap_or("");
+
+	match Store::Publish::Fn(
+		std::path::Path::new(Store),
+		Element,
+		Kind,
+		At,
+		Variant,
+	) {
+		Ok(Published) => {
+			println!(
+				"published {} {} at {} digest {}",
+				Published.Element, Published.Kind, Published.At, Published.Digest
+			);
+		}
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		}
+	}
+}
+
+fn Ask(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Ask::Fn(std::path::Path::new(&Arguments[1])) {
+		Ok(Artefacts) => {
+			println!("{} artefact(s) published", Artefacts.len());
+
+			for Each in &Artefacts {
+				println!(
+					"  {:<12} {:<8} {:<44} {}",
+					Each.Element, Each.Kind, Each.At, Each.Digest
+				);
+			}
+		}
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		}
+	}
+}

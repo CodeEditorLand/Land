@@ -6,6 +6,13 @@
 
 use std::path::{Path, PathBuf};
 
+use Store::Poll::Need;
+
+/// A need with no variant constraint.
+const fn Need(From:&'static str, Kind:&'static str, Variant:&'static str) -> Store::Poll::Need {
+	Store::Poll::Need { From, Kind, Variant }
+}
+
 /// A scratch tree and store, removed when the test ends.
 struct Fixture {
 	Root:PathBuf,
@@ -56,7 +63,7 @@ fn a_published_artefact_satisfies_a_need() {
 	assert_eq!(Published.Digest.len(), 64, "sha-256 as hex");
 
 	// The consumer's side of the same sentence.
-	let Readiness = Store::Poll::Fn(&Fixture.Store(), &[("Rest", "Tree")]).expect("polls");
+	let Readiness = Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")]).expect("polls");
 
 	assert!(Readiness.Ready, "the artefact that was just published: {Readiness:?}");
 	assert_eq!(Readiness.Published, 1);
@@ -70,7 +77,7 @@ fn an_unpublished_need_is_named_as_waiting() {
 	Store::Publish::Fn(&Fixture.Store(), "Rest", "Tree", &Fixture.Tree(), "Server")
 		.expect("publishes");
 
-	let Readiness = Store::Poll::Fn(&Fixture.Store(), &[("Rest", "Tree"), ("Sky", "Pages")])
+	let Readiness = Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", ""), Need("Sky", "Pages", "")])
 		.expect("polls");
 
 	assert!(!Readiness.Ready);
@@ -98,7 +105,7 @@ fn publishing_an_absent_address_is_refused() {
 	);
 
 	// The refusal happened before the transaction: nothing was written.
-	let Readiness = Store::Poll::Fn(&Fixture.Store(), &[("Rest", "Tree")]);
+	let Readiness = Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")]);
 
 	assert!(
 		Readiness.is_err() || Readiness.unwrap().Published == 0,
@@ -119,4 +126,32 @@ fn the_same_bytes_hash_the_same_wherever_they_sit() {
 	// A digest that depended on the location would make two identical trees look
 	// different, and every consumer would be right to refuse the second.
 	assert_eq!(A, B);
+}
+#[test]
+fn a_wrong_variant_does_not_satisfy_a_need() {
+	let Fixture = Fixture::New("variant");
+
+	// The producer shipped a Static tree.
+	Store::Publish::Fn(&Fixture.Store(), "Rest", "Tree", &Fixture.Tree(), "Static")
+		.expect("publishes");
+
+	// A consumer that asked for Server must not be satisfied by it - this is the
+	// defect that has already shipped once: a variant build consuming another
+	// variant's tree.
+	let Readiness = Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
+		.expect("polls");
+
+	assert!(!Readiness.Ready, "a Static tree must not satisfy a Server need: {Readiness:?}");
+
+	// And the refusal names the constraint, not just the kind.
+	assert_eq!(
+		Readiness.Waiting,
+		vec![String::from("Rest/Tree (variant Server)")]
+	);
+
+	// The same artefact *does* satisfy an unconstrained need: an empty variant means
+	// "any", which is how one tree can serve every flavour.
+	let Loose = Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")]).expect("polls");
+
+	assert!(Loose.Ready);
 }

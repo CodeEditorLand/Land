@@ -23,25 +23,52 @@
 //!   explicitly (`Needs: []`), because "asks for nothing" and "forgot to declare" look
 //!   the same at runtime and only one of them is correct.
 
+/// The variant a need carries, or the empty string when it states none.
+///
+/// A helper rather than a second macro rule: two rules would make `Needs: []` match
+/// both and the invocation ambiguous.
+#[macro_export]
+macro_rules! Variant_Or_Empty {
+	() => {
+		""
+	};
+
+	($Variant:expr) => {
+		$Variant
+	};
+}
+
 /// Generate an Element's Notice.
 ///
 /// ```ignore
 /// Store::Notice! {
-///     Element: "Sky",
-///     Needs: [("Rest", "Tree"), ("Worker", "File")],
+///     Element: "Mountain",
+///     Needs: [("Rest", "Tree", "Server"), ("Sky", "Pages")],
 /// }
 /// ```
 ///
-/// Expands to `pub mod Notice` with `Element`, `Needs` and `Poll(Store)`.
+/// A need is `(producer, kind)` or `(producer, kind, variant)`; omitting the variant
+/// means "any". Expands to `pub mod Notice` with `Element`, `Needs` and `Poll(Store)`.
 #[macro_export]
 macro_rules! Notice {
-	(Element: $Element:expr, Needs: [$(($From:expr, $Kind:expr)),* $(,)?] $(,)?) => {
+	(
+		Element: $Element:expr,
+		Needs: [$(($From:expr, $Kind:expr $(, $Variant:expr)?)),* $(,)?] $(,)?
+	) => {
 		pub mod Notice {
 			/// The Element this Notice belongs to.
 			pub const Element:&str = $Element;
 
-			/// The artefacts it needs before it can run, as (producer, kind).
-			pub const Needs:&[(&str, &str)] = &[$(($From, $Kind)),*];
+			/// The artefacts it needs before it can run.
+			pub const Needs:&[$crate::Poll::Need] = &[$(
+				$crate::Poll::Need {
+					From:$From,
+
+					Kind:$Kind,
+
+					Variant:$crate::Variant_Or_Empty!($($Variant)?),
+				}
+			),*];
 
 			/// Ask the store whether this Element can run.
 			///

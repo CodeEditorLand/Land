@@ -22,6 +22,8 @@
 //!   parser's recovery, not of the source.
 //! - A missing file: reported, never treated as empty source.
 
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+
 use std::fmt;
 use std::path::Path;
 
