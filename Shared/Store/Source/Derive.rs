@@ -1,9 +1,10 @@
-//! # Store::Derive: the Notice as a value
+//! # Store::Derive: the Notice as tokens and as text
 //!
 //! ## What this is
 //!
-//! The same module `Notice!` expands to, returned as **text** instead of being spliced
-//! into a crate. The macro serves the compiled crate; this serves the projection.
+//! One emitter for an Element's Notice. `Tokens` produces the module as tokens;
+//! `StoreNotice::Notice!` splices those tokens into a crate, and `Notice` renders the
+//! same tokens to text for the projection.
 //!
 //! ## Why it exists
 //!
@@ -11,6 +12,10 @@
 //! derivation cannot be read, diffed, published or verified. Measured 2026-12-15, that
 //! was the one thing standing between "the poller is generated" and "the poller is
 //! keepable".
+//!
+//! The tokens name the `Store` crate directly (`::Store::Poll`), so they are valid in
+//! any Element crate that depends on `Store`, and the projected file says the same
+//! thing the macro expands to.
 //!
 //! The text is built as tokens with `quote!` and formatted with `prettyplease`, not
 //! assembled by hand: quoting, escaping and layout are the code generator's job, and a
@@ -37,12 +42,12 @@ use quote::quote;
 
 use crate::Poll::Need;
 
-/// The module text for one Element's Notice.
+/// The module's tokens for one Element's Notice.
 ///
-/// The shape matches `Notice!` exactly, because two shapes for one declaration is the
-/// duplication this crate exists to remove - the macro and this function must be changed
-/// together, and the test in `Test/Round.rs` checks that both produce the same constants.
-pub fn Notice(Element:&str, Needs:&[Need]) -> Result<String, String> {
+/// The single emitter: the proc macro splices these tokens into a crate, and `Notice`
+/// renders the same tokens to text. Both consumers get the same shape by construction,
+/// not by a test keeping two copies in step.
+pub fn Tokens(Element:&str, Needs:&[Need]) -> Result<TokenStream, String> {
 	if Element.is_empty() {
 		return Err(String::from(
 			"a Notice needs an element: an unnamed Notice cannot be asked for",
@@ -71,7 +76,7 @@ pub fn Notice(Element:&str, Needs:&[Need]) -> Result<String, String> {
 		let Variant = Each.Variant;
 
 		quote! {
-			crate::Poll::Need {
+			::Store::Poll::Need {
 				From:#From,
 
 				Kind:#Kind,
@@ -87,7 +92,7 @@ pub fn Notice(Element:&str, Needs:&[Need]) -> Result<String, String> {
 			pub const Element:&str = #Element;
 
 			/// The artefacts it needs before it can run.
-			pub const Needs:&[crate::Poll::Need<'static>] = &[#(#Entries),*];
+			pub const Needs:&[::Store::Poll::Need<'static>] = &[#(#Entries),*];
 
 			/// Ask the store whether this Element can run.
 			///
@@ -95,11 +100,21 @@ pub fn Notice(Element:&str, Needs:&[Need]) -> Result<String, String> {
 			/// having already run.
 			pub fn Poll(
 				Store:&::std::path::Path,
-			) -> ::std::result::Result<crate::Poll::Readiness, ::std::string::String> {
-				crate::Poll::Fn(Store, Needs)
+			) -> ::std::result::Result<::Store::Poll::Readiness, ::std::string::String> {
+				::Store::Poll::Fn(Store, Needs)
 			}
 		}
 	};
+
+	Ok(Tokens)
+}
+
+/// The module text for one Element's Notice.
+///
+/// The text is the same tokens `Tokens` gives the proc macro, rendered by
+/// `prettyplease` - so a projection and a macro expansion cannot disagree.
+pub fn Notice(Element:&str, Needs:&[Need]) -> Result<String, String> {
+	let Tokens = Tokens(Element, Needs)?;
 
 	let File:syn::File = syn::parse2(Tokens)
 		.map_err(|Each| format!("generated Notice for `{Element}` does not parse: {Each}"))?;

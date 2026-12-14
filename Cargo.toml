@@ -10,6 +10,7 @@ members = [
 	"Element/Common",
 	"Shared/Syntax",
 	"Shared/Store",
+	"Shared/StoreNotice",
 	"Element/Document/",
 	"Element/Echo",
 	"Element/Grove",

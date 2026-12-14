@@ -25,8 +25,6 @@ pub mod Ask;
 
 pub mod Derive;
 
-pub mod Notice;
-
 pub mod Poll;
 
 pub mod Project;

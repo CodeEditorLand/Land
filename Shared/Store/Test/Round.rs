@@ -289,7 +289,7 @@ fn the_projection_says_what_the_macro_says() {
 		.collect();
 
 	assert!(
-		Body.contains("crate::Poll::Fn(Store,Needs)"),
+		Body.contains("::Store::Poll::Fn(Store,Needs)"),
 		"the poller must delegate, got: {Body}"
 	);
 
