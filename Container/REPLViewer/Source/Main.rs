@@ -332,8 +332,14 @@ async fn events(cx:&Cx) -> Result<Sse<impl Stream<Item = Result<Event>> + use<>>
 
 #[route(POST "/v1/logs")]
 async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
-	if let Ok(Parsed) = serde_json::from_slice::<Value>(&Body) {
-		Publish(LogItems(&Parsed));
+	match serde_json::from_slice::<Value>(&Body) {
+		Ok(Parsed) => Publish(LogItems(&Parsed)),
+
+		Err(Why) => eprintln!(
+			"REPLViewer: /v1/logs body is not JSON ({Why}); {} bytes, prefix {:?}",
+			Body.len(),
+			String::from_utf8_lossy(&Body[..Body.len().min(24)])
+		),
 	}
 
 	Ok(String::from("ok"))
@@ -341,8 +347,14 @@ async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
 
 #[route(POST "/v1/traces")]
 async fn traces(cx:&Cx, Body:Bytes) -> Result<String> {
-	if let Ok(Parsed) = serde_json::from_slice::<Value>(&Body) {
-		Publish(SpanItems(&Parsed));
+	match serde_json::from_slice::<Value>(&Body) {
+		Ok(Parsed) => Publish(SpanItems(&Parsed)),
+
+		Err(Why) => eprintln!(
+			"REPLViewer: /v1/traces body is not JSON ({Why}); {} bytes, prefix {:?}",
+			Body.len(),
+			String::from_utf8_lossy(&Body[..Body.len().min(24)])
+		),
 	}
 
 	Ok(String::from("ok"))
