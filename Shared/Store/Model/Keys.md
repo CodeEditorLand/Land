@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `2f1c5a9445f35eff379fe5a28d0f053d860f150e54d0c0bbc26926888a258f17`
+digest: `86bc649b2ac0bf6f5958de2717c3ad423fa39ee231756e86886468ef63bf7db2`
 
 | Family | Id | Source |
 |---|---|---|
@@ -14,12 +14,10 @@ digest: `2f1c5a9445f35eff379fe5a28d0f053d860f150e54d0c0bbc26926888a258f17`
 | Check | Check_Consistent | Check |
 | Check | Composition_Consistent | Check |
 | Check | Delta_Consistent | Check |
-| Check | Env_Consistent | Check |
 | Check | Error_Consistent | Check |
 | Check | Event_Consistent | Check |
 | Check | Every_Check_Has_An_Evaluator | Check |
 | Check | Every_Document_Event_Is_Modelled | Check |
-| Check | Every_Element_Publishes_And_Polls | Check |
 | Check | Every_Exit_Is_Modelled | Check |
 | Check | Every_Family_Has_A_Consistent_Check | Check |
 | Check | Every_State_Enum_Is_Modelled | Check |
@@ -48,7 +46,6 @@ digest: `2f1c5a9445f35eff379fe5a28d0f053d860f150e54d0c0bbc26926888a258f17`
 | Element | Sky | Capability/Reducer/Feature |
 | Element | Store | Capability/Reducer/Feature |
 | Element | Wind | Capability/Reducer/Feature |
-| Env | 91@9c688ccfc757 | Env |
 | Error | Configuration.InvalidValue | Error |
 | Error | Document.DirtyOnClose | Error |
 | Error | Document.SaveError | Error |

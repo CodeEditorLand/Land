@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `5816edba40e775635dcab8285d7b9f27a9dd369992e71f3c7c69ec99fd9b9143`
+digest: `62bbd4ffbd4ed497c3a4c78a4ae2773f4aecbe23c7a1c9d8f664074195908159`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -11,12 +11,10 @@ digest: `5816edba40e775635dcab8285d7b9f27a9dd369992e71f3c7c69ec99fd9b9143`
 | Check_Consistent | Shared/Store::Check | Error | the Check table equals Check::Defaults() ids |
 | Composition_Consistent | Shared/Store::Composition | Error | every composition has an id and capabilities, and names existing capabilities |
 | Delta_Consistent | Shared/Store::Delta | Error | every delta names a state and advances its version |
-| Env_Consistent | Shared/Store::Env | Error | every env key names a key and the profiles that declare it |
 | Error_Consistent | Shared/Store::Error | Error | every error contract has id, boundary, kind, code, when, recovery and gate |
 | Event_Consistent | Shared/Store::Event | Error | every state event names a service, an event, a signature and a module |
 | Every_Check_Has_An_Evaluator | Shared/Store::Check | Error | every declared check id has an evaluator in Check::Run |
 | Every_Document_Event_Is_Modelled | Shared/Store::Event | Error | every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row |
-| Every_Element_Publishes_And_Polls | Shared/Store::Poll | Error | every Element that declares a Notice has its needs satisfied in the store |
 | Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | Every_Family_Has_A_Consistent_Check | Shared/Store::Family | Error | every declared family has a derived consistent check in the Check table |
 | Every_State_Enum_Is_Modelled | Shared/Store::StateFamily | Error | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
