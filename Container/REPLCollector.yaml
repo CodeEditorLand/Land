@@ -11,11 +11,10 @@ receivers:
             grpc:
                 endpoint: 0.0.0.0:4317
 
-processors:
-    batch: {}
+processors: {}
 
 exporters:
-    otlphttp/jaeger:
+    otlp_http/jaeger:
         endpoint: http://Jaeger:4318
         tls:
             insecure: true
@@ -30,9 +29,7 @@ service:
     pipelines:
         traces:
             receivers: [otlp]
-            processors: [batch]
-            exporters: [otlphttp/jaeger, file/traces, debug]
+            exporters: [otlp_http/jaeger, file/traces, debug]
         logs:
             receivers: [otlp]
-            processors: [batch]
             exporters: [file/logs, debug]
