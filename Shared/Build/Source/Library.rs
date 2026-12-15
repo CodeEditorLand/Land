@@ -268,7 +268,13 @@ mod Requirements_Test {
 		)
 		.unwrap_or_default();
 
-		for Forbidden in ["\"workbench.action.", "\"editor.action.", "\"vscode.open"] {
+		for Forbidden in [
+			"\"workbench.action.",
+			"\"editor.action.",
+			"\"vscode.open\"",
+			"\"vscode.openFolder\"",
+			"\"setContext\"",
+		] {
 			assert!(
 				!Bootstrap.contains(Forbidden),
 				"literal command id {Forbidden} remains in Mountain/Bootstrap.rs"

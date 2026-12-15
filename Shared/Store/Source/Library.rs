@@ -41,6 +41,8 @@ pub mod Claim;
 
 pub mod Derive;
 
+pub mod Emit;
+
 pub mod Machine;
 
 pub mod Model;
