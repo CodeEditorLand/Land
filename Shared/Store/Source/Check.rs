@@ -105,7 +105,7 @@ pub fn Defaults() -> Vec<Type> {
 		("Reducer_Consistent", "Shared/Store::Reducer", &["Reducer"], "the Reducer table equals Reducer::Defaults() ids"),
 
 		("Route_Consistent", "Shared/Store::Route", &["Route", "Capability"], "every route names a handler and owner, and an existing capability when set"),
-		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status"),
+		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived)"),
 		("Capability_Consistent", "Shared/Store::Capability", &["Capability"], "every capability has an id and provider; a compiled capability has a land_cap_ feature and tokens"),
 		("Composition_Consistent", "Shared/Store::Composition", &["Composition", "Capability"], "every composition has an id and capabilities, and names existing capabilities"),
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
@@ -350,8 +350,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Out.push(One("Requirement_Consistent", &Requirement.Id, "Error", "requirement is missing element/id/subject/predicate/gate/status"));
 		}
 
-		if !matches!(Requirement.Status.as_str(), "Satisfied" | "Open" | "Refused" | "Waived") {
-			Out.push(One("Requirement_Consistent", &Requirement.Id, "Error", "requirement status is not one of Satisfied, Open, Refused, Waived"));
+		if !matches!(Requirement.Status.as_str(), "Declared" | "Satisfied" | "Open" | "Refused" | "Waived") {
+			Out.push(One("Requirement_Consistent", &Requirement.Id, "Error", "requirement status is not one of Declared, Satisfied, Open, Refused, Waived"));
 		}
 	}
 
