@@ -62,8 +62,6 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 	let mut Elements:BTreeSet<String> = BTreeSet::new();
 
 	for Each in crate::Capability::Read(Store)? {
-		Push("Capability", &Each.Id, "Capability");
-
 		if !Each.Provided_By.is_empty() {
 			Elements.insert(Each.Provided_By);
 		}
