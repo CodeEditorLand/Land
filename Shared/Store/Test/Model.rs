@@ -278,7 +278,11 @@ fn the_store_requirements_projection_is_current() {
 		Store::Model::Gate(CrateDir, "Reducers.md", &Text)
 			.expect("the reducers projection is current");
 
-		Store::Feature::Write(&Store, &Store::Feature::Defaults()).expect("writes features");
+		// Seed only when empty: a derived Feature table (Feature::Derive from the
+		// VSCode Schema) must survive a re-run of this gate.
+		if Store::Feature::Read(&Store).map(|Rows| Rows.is_empty()).unwrap_or(true) {
+			Store::Feature::Write(&Store, &Store::Feature::Defaults()).expect("writes features");
+		}
 
 		let Rows = Store::Feature::Read(&Store).expect("reads features");
 

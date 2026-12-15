@@ -28,12 +28,12 @@ use std::{
 	net::{SocketAddr, TcpStream},
 	sync::{
 		Mutex, OnceLock,
-		atomic::{AtomicBool, AtomicU64, Ordering},
+		atomic::{AtomicI8, AtomicU64, Ordering},
 	},
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-static ENABLED:AtomicBool = AtomicBool::new(false);
+static ENABLED:AtomicI8 = AtomicI8::new(-1);
 
 static ENDPOINT:OnceLock<Mutex<String>> = OnceLock::new();
 
@@ -53,14 +53,31 @@ static PENDING:OnceLock<Mutex<Vec<std::thread::JoinHandle<()>>>> = OnceLock::new
 
 static COUNTER:AtomicU64 = AtomicU64::new(0);
 
-/// Turn the REPL's telemetry pipe on or off for this session.
+/// Turn the pipe on or off for this process. Overrides the environment
+/// default (`REPLTelemetry=on`), which is how a non-REPL Element enables it.
 pub fn Set(On:bool) {
-	ENABLED.store(On, Ordering::Relaxed);
+	ENABLED.store(match On {
+		true => 1,
+
+		false => 0,
+	}, Ordering::Relaxed);
 }
 
-/// Whether the REPL is currently emitting.
+/// Whether the pipe is currently emitting.
 pub fn Enabled() -> bool {
-	ENABLED.load(Ordering::Relaxed)
+	match ENABLED.load(Ordering::Relaxed) {
+		1 => true,
+
+		0 => false,
+
+		_ => {
+			match std::env::var("REPLTelemetry").ok().as_deref() {
+				Some("on") | Some("true") | Some("1") => true,
+
+				_ => false,
+			}
+		},
+	}
 }
 
 /// The collector base URL, resolved once from the environment and mutable
