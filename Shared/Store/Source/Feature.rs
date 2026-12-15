@@ -56,6 +56,14 @@ impl Type {
 	}
 }
 
+/// Meaning-aware aliases: a capability id that has no declaration of its own name
+/// maps to the VSCode type that carries the same meaning.
+pub const Type_Aliases:&[(&str, &[&str])] = &[
+	("CommandRelay", &["ICommandService"]),
+	("DocumentService", &["IFileService", "ITextFileService", "IDocumentService"]),
+	("Window", &["IWindowsMainService", "IWindowState", "IWindowConfiguration"]),
+];
+
 /// Derive Feature rows from the VSCode declarations (`Store::Schema`) and the
 /// capabilities/routes the build already records. The VSCode type is the power
 /// source: a capability id is resolved to a declaration named `Id` or `I{Id}`;
@@ -70,6 +78,12 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Vec::new();
 
 	for Capability in &Capabilities {
+		let Aliases:Vec<&str> = Type_Aliases
+			.iter()
+			.find(|(Name, _)| *Name == Capability.Id)
+			.map(|(_, List)| List.to_vec())
+			.unwrap_or_default();
+
 		let Found = Schema
 			.iter()
 			.find(|Each| Each.Name == Capability.Id || Each.Name == format!("I{}", Capability.Id))
@@ -77,6 +91,11 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 				Schema
 					.iter()
 					.find(|Each| Each.Name == format!("{}Service", Capability.Id) || Each.Name == format!("I{}Service", Capability.Id))
+			})
+			.or_else(|| {
+				Aliases
+					.iter()
+					.find_map(|Alias| Schema.iter().find(|Each| Each.Name == *Alias))
 			});
 
 		let (Type, Element) = match Found {
