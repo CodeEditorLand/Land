@@ -120,6 +120,8 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Every_Element_Publishes_And_Polls", "Shared/Store::Poll", &["Poll", "Notice", "Claim"], "every Element that declares a Notice has its needs satisfied in the store"),
 
+		("Element_Changes_Projection_Current", "Shared/Store::Projector", &["Change", "Model"], "every Element with a Model directory has a Model/Changes.md headed for that Element"),
+
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
 
 		("Every_Check_Has_An_Evaluator", "Shared/Store::Check", &["Check"], "every declared check id has an evaluator in Check::Run"),
@@ -176,6 +178,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_Document_Event_Is_Modelled",
 		"Position_Consistent",
 		"Every_Element_Publishes_And_Polls",
+		"Element_Changes_Projection_Current",
 		"Every_Family_Has_A_Consistent_Check",
 		"Every_Check_Has_An_Evaluator",
 	]
@@ -905,6 +908,53 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						"Error",
 						&Why,
 					)),
+				}
+			}
+		}
+	}
+
+	// Every Element with a Model directory has a Model/Changes.md headed for
+	// that Element (the per-Element slice of the Change journal).
+	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+		let ElementDir = Root.join("Element");
+
+		if let Ok(Entries) = std::fs::read_dir(&ElementDir) {
+			for Entry in Entries.flatten() {
+				let At = Entry.path();
+
+				let Some(Name) = At.file_name().and_then(|Each| Each.to_str())
+				else {
+					continue;
+				};
+
+				if !At.join("Model").is_dir() {
+					continue;
+				}
+
+				let File = At.join("Model").join("Changes.md");
+
+				let Ok(Text) = std::fs::read_to_string(&File) else {
+					Out.push(One(
+						"Element_Changes_Projection_Current",
+						&format!("Element/{Name}/Model/Changes.md"),
+						"Error",
+						"Element Changes projection is missing: run store project <Element>",
+					));
+
+					continue;
+				};
+
+				let Heading = format!("# {Name} - Changes");
+
+				if !Text.contains(&Heading) {
+					Out.push(One(
+						"Element_Changes_Projection_Current",
+						&format!("Element/{Name}/Model/Changes.md"),
+						"Error",
+						&format!(
+							"Element Changes projection is not headed `{Heading}`"
+						),
+					));
 				}
 			}
 		}
