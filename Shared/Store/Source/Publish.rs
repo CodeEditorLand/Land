@@ -145,14 +145,13 @@ pub fn Forget(Store:&Path, Element:&str, Kind:&str) -> Result<bool, String> {
 
 		let Key = format!("{Element}/{Kind}");
 
-		match At
+		// The guard borrows the table and is declared after it, so it is dropped
+		// before the table - a tail-expression temporary would outlive it.
+		let Guard = At
 			.remove(Key.as_str())
-			.map_err(|Each| format!("{Each}"))?
-		{
-			Some(_) => true,
+			.map_err(|Each| format!("{Each}"))?;
 
-			None => false,
-		}
+		Guard.is_some()
 	};
 
 	Write.commit().map_err(|Each| format!("{Each}"))?;
