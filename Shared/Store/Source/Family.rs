@@ -73,7 +73,9 @@ pub struct Descriptor {
 	pub Consistent:fn(&Path) -> Result<Vec<(String, String)>, String>,
 }
 
-/// Replace a table's rows with the validated, JSON-encoded rows.
+/// Replace a table's rows with the validated, JSON-encoded rows. When
+/// `Projection` names `(projection, schema)`, the same transaction writes the
+/// `Metadata/<projection>` row `{ Schema, Scope: "global" }`.
 pub fn Write_Rows<T:Serialize>(
 	Store:&Path,
 
@@ -84,6 +86,8 @@ pub fn Write_Rows<T:Serialize>(
 	Key:impl Fn(&T) -> String,
 
 	Validate:impl Fn(&T) -> Result<(), String>,
+
+	Projection:Option<(&'static str, &'static str)>,
 ) -> Result<usize, String> {
 	let Inner = crate::Open::Write(Store)?;
 
@@ -113,6 +117,24 @@ pub fn Write_Rows<T:Serialize>(
 			Table
 				.insert(Key(Each).as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
+		}
+
+		if let Some((Name, Schema)) = Projection {
+			let Metadata =
+				serde_json::json!({ "Schema": Schema, "Scope": "global" });
+
+			let Bytes = serde_json::to_vec(&Metadata)
+				.map_err(|Each| format!("{Each}"))?;
+
+			let mut Meta = Write
+				.open_table(crate::Table::Metadata)
+				.map_err(|Each| format!("{Each}"))?;
+
+			Meta.insert(
+				crate::Table::Metadata_For(Name).as_str(),
+				Bytes.as_slice(),
+			)
+			.map_err(|Each| format!("{Each}"))?;
 		}
 	}
 
@@ -172,6 +194,7 @@ macro_rules! Family {
 		Schema: $Schema:literal,
 		Table: $Table:ident,
 		Title: $Title:literal,
+		$(Projection: $Projection:literal,)?
 		Fields { $( $Field:ident : $Ty:ty ),* $(,)? },
 		Key: $Key:expr,
 		Defaults: $Defaults:expr,
@@ -200,6 +223,7 @@ macro_rules! Family {
 				Rows,
 				|Each: &Type| Each.Key(),
 				|Each: &Type| Validate(Each),
+				None $(.or(Some(($Projection, SCHEMA))))?,
 			)
 		}
 
