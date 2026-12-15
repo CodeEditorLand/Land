@@ -45,6 +45,8 @@ pub mod Publish;
 
 pub mod Receipt;
 
+pub mod Reduce;
+
 pub mod Requirement;
 
 pub mod Requirements;
