@@ -1,0 +1,17 @@
+[package]
+name = "Facts"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "Facts"
+path = "Source/Library.rs"
+proc-macro = true
+
+[dependencies]
+proc-macro2 = { workspace = true }
+quote = { workspace = true }
+serde_json = { workspace = true }
+syn = { workspace = true }
+
+Store = { path = "../Store" }

@@ -11,6 +11,7 @@ members = [
 	"Shared/Syntax",
 	"Shared/Store",
 	"Shared/StoreNotice",
+	"Shared/Facts",
 	"Element/Document/",
 	"Element/Echo",
 	"Element/Grove",
