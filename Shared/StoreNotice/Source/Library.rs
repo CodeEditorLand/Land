@@ -692,7 +692,7 @@ macro_rules! Shield_Ast {
 			}
 
 			for Item in &File.items {
-				$( Deny_Arm!($Rule) )*
+				$( Deny_Arm!($Rule); )*
 
 				let Kind = match Item {
 					syn::Item::Struct(_) => "Struct",
