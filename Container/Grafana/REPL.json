@@ -1,0 +1,41 @@
+{
+	"uid": "repl-live",
+	"title": "Land REPL - live commands and traces",
+	"tags": ["repl", "telemetry"],
+	"timezone": "browser",
+	"schemaVersion": 39,
+	"version": 1,
+	"refresh": "2s",
+	"time": { "from": "now-15m", "to": "now" },
+	"panels": [
+		{
+			"id": 1,
+			"type": "logs",
+			"title": "REPL commands (Loki)",
+			"gridPos": { "h": 12, "w": 24, "x": 0, "y": 0 },
+			"datasource": { "type": "loki", "uid": "Loki" },
+			"targets": [
+				{
+					"refId": "A",
+					"expr": "{service_name=\"land-editor-maintain\"}",
+					"queryType": "range"
+				}
+			],
+			"options": { "showTime": true, "wrapLogMessage": true }
+		},
+		{
+			"id": 2,
+			"type": "table",
+			"title": "REPL traces (Tempo)",
+			"gridPos": { "h": 12, "w": 24, "x": 0, "y": 12 },
+			"datasource": { "type": "tempo", "uid": "Tempo" },
+			"targets": [
+				{
+					"refId": "A",
+					"queryType": "traceql",
+					"query": "{resource.service.name=\"land-editor-maintain\"}"
+				}
+			]
+		}
+	]
+}

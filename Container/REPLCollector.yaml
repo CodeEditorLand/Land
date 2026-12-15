@@ -18,6 +18,19 @@ exporters:
         endpoint: http://Jaeger:4318
         tls:
             insecure: true
+    otlp_http/tempo:
+        endpoint: http://Tempo:4318
+        tls:
+            insecure: true
+    otlp_http/loki:
+        endpoint: http://Loki:3100/otlp
+        tls:
+            insecure: true
+    otlp_http/viewer:
+        endpoint: http://Viewer:4400
+        encoding: json
+        tls:
+            insecure: true
     file/traces:
         path: /var/lib/otel/traces.jsonl
         rotation:
@@ -37,7 +50,7 @@ service:
     pipelines:
         traces:
             receivers: [otlp]
-            exporters: [otlp_http/jaeger, file/traces, debug]
+            exporters: [otlp_http/jaeger, otlp_http/tempo, otlp_http/viewer, file/traces, debug]
         logs:
             receivers: [otlp]
-            exporters: [file/logs, debug]
+            exporters: [otlp_http/loki, otlp_http/viewer, file/logs, debug]

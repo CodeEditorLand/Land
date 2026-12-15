@@ -1,0 +1,19 @@
+[package]
+name = "ReplViewer"
+version = "0.0.1"
+edition = "2024"
+
+# Internal development/research only: the live view for the REPL telemetry
+# pipe. Not a workspace member and never part of a product build.
+[workspace]
+
+[[bin]]
+name = "ReplViewer"
+path = "Source/Main.rs"
+
+[dependencies]
+topcoat = { version = "0.12.1", features = ["sse"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+futures-core = "0.3"
+futures-util = "0.3"
+serde_json = "1"

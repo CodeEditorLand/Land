@@ -9,7 +9,9 @@
 #
 # Usage:
 #     docker compose -f Land/Container/REPL.yaml up -d
-#     open http://127.0.0.1:16686
+#     open http://127.0.0.1:4400          # custom Topcoat live viewer
+#     open http://127.0.0.1:16686         # Jaeger UI
+#     open http://127.0.0.1:3000          # Grafana (Loki + Tempo)
 #     docker compose -f Land/Container/REPL.yaml logs -f Collector
 #     docker run --rm -v container_Land-REPL-Telemetry:/otel alpine ls -l /otel
 #
@@ -32,6 +34,59 @@ services:
             - Land-REPL-Telemetry:/var/lib/otel
         depends_on:
             - Jaeger
+            - Tempo
+            - Loki
+            - Viewer
+
+    Viewer:
+        build:
+            context: ./ReplViewer
+            dockerfile: Dockerfile
+        image: land-repl-viewer:local
+        container_name: Land-REPL-Viewer
+        restart: unless-stopped
+        ports:
+            - "127.0.0.1:4400:4400"
+        environment:
+            HOST: 0.0.0.0
+            PORT: "4400"
+
+    Tempo:
+        image: grafana/tempo:latest
+        container_name: Land-REPL-Tempo
+        restart: unless-stopped
+        command: ["-config.file=/etc/tempo/Tempo.yaml"]
+        volumes:
+            - ./Tempo.yaml:/etc/tempo/Tempo.yaml:ro
+            - Land-REPL-Tempo:/var/tempo
+
+    Loki:
+        image: grafana/loki:latest
+        container_name: Land-REPL-Loki
+        restart: unless-stopped
+        command: ["-config.file=/etc/loki/Loki.yaml"]
+        volumes:
+            - ./Loki.yaml:/etc/loki/Loki.yaml:ro
+            - Land-REPL-Loki:/loki
+
+    Grafana:
+        image: grafana/grafana:latest
+        container_name: Land-REPL-Grafana
+        restart: unless-stopped
+        ports:
+            - "127.0.0.1:3000:3000"
+        environment:
+            GF_AUTH_ANONYMOUS_ENABLED: "true"
+            GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+            GF_AUTH_DISABLE_LOGIN_FORM: "true"
+            GF_AUTH_BASIC_ENABLED: "false"
+        volumes:
+            - ./Grafana/Datasources.yaml:/etc/grafana/provisioning/datasources/Datasources.yaml:ro
+            - ./Grafana/Dashboards.yaml:/etc/grafana/provisioning/dashboards/Dashboards.yaml:ro
+            - ./Grafana/REPL.json:/var/lib/grafana/dashboards/REPL.json:ro
+        depends_on:
+            - Tempo
+            - Loki
 
     Jaeger:
         image: jaegertracing/all-in-one@sha256:ab6f1a1f0fb49ea08bcd19f6b84f6081d0d44b364b6de148e1798eb5816bacac
@@ -46,3 +101,5 @@ services:
 
 volumes:
     Land-REPL-Telemetry:
+    Land-REPL-Tempo:
+    Land-REPL-Loki:
