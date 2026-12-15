@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `cec2e8494ca79ab0661fc6e461c39ca86a7fe847e15b9dc78a1661355a5dec1d`
+digest: `0719da5bb6489bfc979cc8a462e6778c0111c1a556973fcb55cddb236f92123f`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -16,6 +16,8 @@ digest: `cec2e8494ca79ab0661fc6e461c39ca86a7fe847e15b9dc78a1661355a5dec1d`
 | 204bdea3499f | Element/Rest/Source/Facts/Services.rs | G-LANDED: service collector From(program) | landed | cargo test -p Rest --test Model |
 | 7f6b2af824e2 | Element/Rest/Source/Model.rs | G-LANDED: Model projections incl. Proxies/Conditions + receipt Output list | landed | cargo test -p Rest --test Model |
 | a8d49f22acd2 | Element/Rest/Test/Model.rs | G-LANDED: gates all Rest projections + requirements + receipt | landed | cargo test -p Rest --test Model |
+| 7b952de8760a | Shared/Build/Cargo.toml | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
+| 1c664656e5f5 | Shared/Build/Source/Library.rs | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
 | 212d17f02573 | Shared/Store/Source/Bin.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
 | 659b29c73755 | Shared/Store/Source/Bin.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | 6817a5149ceb | Shared/Store/Source/Bin.rs | remove Author column; Change journal records what the owner requested (Reason/Predicate), never an author | landed | cargo test -p Store |
@@ -34,6 +36,7 @@ digest: `cec2e8494ca79ab0661fc6e461c39ca86a7fe847e15b9dc78a1661355a5dec1d`
 | ebca22ff9fc6 | Shared/Store/Source/Model.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | 020ae863a90a | Shared/Store/Source/Requirements.rs | G-LANDED: store requirements incl. Source_Change_Recorded | landed | cargo test -p Store |
 | 061d89651205 | Shared/Store/Source/Requirements.rs | owner-only authorship in Change journal (agent never named); Reauthor helper | landed | cargo test -p Store |
+| 351111cfd06e | Shared/Store/Source/Requirements.rs | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
 | 7acb9bfd99df | Shared/Store/Source/Requirements.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | e61c8c6bc9c6 | Shared/Store/Source/Requirements.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
 | ef4fc6907b8e | Shared/Store/Source/Requirements.rs | remove Author column; Change journal records what the owner requested (Reason/Predicate), never an author | landed | cargo test -p Store |
@@ -41,3 +44,4 @@ digest: `cec2e8494ca79ab0661fc6e461c39ca86a7fe847e15b9dc78a1661355a5dec1d`
 | b4d52dbcb0af | Shared/Store/Source/Table.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | bf3f4d4fae93 | Shared/Store/Source/Table.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
 | 5184569d6e02 | Shared/Store/Test/Model.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
+| a0681f4222c5 | Shared/Store/Test/Model.rs | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |

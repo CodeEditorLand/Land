@@ -41,14 +41,14 @@ pub const Specs:&[Spec] = &[
 		Subject:"Build/cargo",
 		Predicate:"Cache_Does_Not_Stall",
 		Expected:"RUSTC_WRAPPER= bypasses a wedged sccache; a 0% CPU cargo with sleeping wrappers is wedged",
-		Gate:"ps -eo pcpu,etime,args (manual check)",
+		Gate:"review",
 	},
 	Spec {
 		Id:"Rerun_If_Changed",
 		Subject:"Build/build.rs",
 		Predicate:"Store_Reads_Are_Tracked",
 		Expected:"cargo:rerun-if-changed=../../Target/Knowledge.redb wherever a macro reads the store",
-		Gate:"Element/Rest/Build.rs",
+		Gate:"cargo test -p Build",
 	},
 	Spec {
 		Id:"Staging_Swap",
@@ -83,7 +83,7 @@ pub const Specs:&[Spec] = &[
 		Subject:"Build/workspace",
 		Predicate:"Shared_Depends_On_No_Element",
 		Expected:"Shared/* depends on no Element; an Element depends on Shared/* only",
-		Gate:"cargo tree",
+		Gate:"cargo test -p Build",
 	},
 	Spec {
 		Id:"No_Scripts",
@@ -204,6 +204,52 @@ mod Requirements_Test {
 			.collect();
 
 		assert!(Bad.is_empty(), "script helpers present: {Bad:?}");
+	}
+
+	#[test]
+	fn rerun_if_changed_declared() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+		let Build = std::fs::read_to_string(Root.join("Element/Rest/Build.rs")).unwrap_or_default();
+
+		assert!(
+			Build.contains("rerun-if-changed") && Build.contains("Knowledge.redb"),
+			"Rest/Build.rs must declare cargo:rerun-if-changed on Knowledge.redb"
+		);
+	}
+
+	#[test]
+	fn shared_depends_on_no_element() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+		let mut Manifests:Vec<std::path::PathBuf> = Vec::new();
+
+		let Ok(Entries) = std::fs::read_dir(Root.join("Shared")) else {
+			return;
+		};
+
+		for Each in Entries.flatten() {
+			let Manifest = Each.path().join("Cargo.toml");
+
+			if Manifest.is_file() {
+				Manifests.push(Manifest);
+			}
+		}
+
+		let Bad:Vec<String> = Manifests
+			.iter()
+			.filter_map(|Path| {
+				let Text = std::fs::read_to_string(Path).ok()?;
+
+				if Text.contains("/Element/") || Text.contains("\"Element/") {
+					Some(Path.to_string_lossy().to_string())
+				} else {
+					None
+				}
+			})
+			.collect();
+
+		assert!(Bad.is_empty(), "Shared crates depending on an Element: {Bad:?}");
 	}
 
 	#[test]
