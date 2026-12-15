@@ -261,6 +261,42 @@ pub fn Manifests(Element:&str, Revision:&str, Rows:&[crate::Manifest::Type]) -> 
 	Render(Element, "Manifests", Revision, &Headers, &Table)
 }
 
+/// Render the Reduction journal projection.
+pub fn Reductions(Element:&str, Revision:&str, Rows:&[crate::Reduction::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Reducer.clone(), Each.Seq.to_string(), Each.Output_Digest.clone(), Each.Touches.join(", ")])
+		.collect();
+
+	let Headers = ["Reducer", "Seq", "Output_Digest", "Touches"];
+
+	Render(Element, "Reductions", Revision, &Headers, &Table)
+}
+
+/// Render the Checks projection.
+pub fn Checks(Element:&str, Revision:&str, Rows:&[crate::Check::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Id.clone(), Each.Subject.clone(), Each.Severity.clone(), Each.Message.clone()])
+		.collect();
+
+	let Headers = ["Id", "Subject", "Severity", "Message"];
+
+	Render(Element, "Checks", Revision, &Headers, &Table)
+}
+
+/// Render the Diagnostics projection.
+pub fn Diagnostics(Element:&str, Revision:&str, Rows:&[crate::Check::Diagnostic]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Check.clone(), Each.Subject.clone(), Each.Severity.clone(), Each.Message.clone()])
+		.collect();
+
+	let Headers = ["Check", "Subject", "Severity", "Message"];
+
+	Render(Element, "Diagnostics", Revision, &Headers, &Table)
+}
+
 /// Render the Rail projection.
 pub fn Rails(Element:&str, Revision:&str, Rows:&[crate::Rail::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows

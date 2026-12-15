@@ -39,6 +39,8 @@ pub mod Condition;
 
 pub mod Capability;
 
+pub mod Check;
+
 pub mod Claim;
 
 pub mod Composition;
@@ -66,6 +68,8 @@ pub mod Proxy;
 pub mod Publish;
 
 pub mod Receipt;
+
+pub mod Reduction;
 
 pub mod Reduce;
 

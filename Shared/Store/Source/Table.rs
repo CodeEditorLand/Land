@@ -109,6 +109,18 @@ pub const Subscription:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Selection:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Selection");
 
+/// One reduction event: reducer, seq, output digest, touches.
+pub const Reduction:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Reduction");
+
+/// One registered check: id, subject, reads, severity, message.
+pub const Check:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Check");
+
+/// One diagnostic: check, subject, severity, message, digest.
+pub const Diagnostic:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Diagnostic");
+
 /// A capability a composition may provide: provider, compiled flag, feature, tokens.
 pub const Capability:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Capability");
