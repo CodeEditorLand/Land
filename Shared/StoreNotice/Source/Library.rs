@@ -294,7 +294,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 
 	// Shield-typed acceptance: the AST firewall. Unsafe, FFI and over-budget
 	// files are refused at the call site (compile error), never emitted.
-	if let Err(Why) = Verify_Ast(&Parsed, &Relative) {
+	if let Err(Why) = Shield::Verify_Ast(&Parsed, &Relative) {
 		return syn::Error::new(Path_Literal.span(), Why).to_compile_error().into();
 	}
 
@@ -531,7 +531,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 				},
 			},
 
-			"Foreign_Mod" | "Extern_Block" => quote! {
+			"Extern_Block" => quote! {
 				syn::Item::ForeignMod(_) => {
 					return Err(format!("{At}: extern block is refused by the shield"));
 				},
@@ -642,8 +642,82 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 	Output.into()
 }
 
-Emergent! {
-	Deny(Unsafe_Fn, Unsafe_Impl, Unsafe_Trait, Foreign_Mod);
-	Allow_Items(Struct, Enum, Trait, Fn, Const, Type, Mod, Impl, Use);
-	Budget(Items = 20_000);
+// The property declaration for StoreNotice itself. A proc-macro crate cannot invoke
+// its own proc macro, so the same declarations are expanded by a local macro_rules:
+// one rule per Deny name, one generated Verify_Ast.
+macro_rules! Deny_Arm {
+	(Unsafe_Fn) => {
+		syn::Item::Fn(One) if One.sig.unsafety.is_some() => {
+			return Err(format!("{At}: unsafe fn `{}` is refused by the shield", One.sig.ident));
+		},
+	};
+
+	(Unsafe_Impl) => {
+		syn::Item::Impl(One) if One.unsafety.is_some() => {
+			return Err(format!("{At}: unsafe impl is refused by the shield"));
+		},
+	};
+
+	(Unsafe_Trait) => {
+		syn::Item::Trait(One) if One.unsafety.is_some() => {
+			return Err(format!("{At}: unsafe trait `{}` is refused by the shield", One.ident));
+		},
+	};
+
+	(Extern_Block) => {
+		syn::Item::ForeignMod(_) => {
+			return Err(format!("{At}: extern block is refused by the shield"));
+		},
+	};
+}
+
+macro_rules! Shield_Ast {
+	(Deny($( $Rule:ident ),*); Allow($( $Allowed:ident ),*); Budget($Budget:literal);) => {
+		pub mod Shield {
+			pub const DENY:&[&str] = &[$( stringify!($Rule) ),*];
+
+		pub const ALLOW_ITEMS:&[&str] = &[$( stringify!($Allowed) ),*];
+
+		pub const ITEM_BUDGET:usize = $Budget;
+
+		pub fn Verify_Ast(File:&syn::File, At:&str) -> Result<(), String> {
+			if File.items.len() > ITEM_BUDGET {
+				return Err(format!("{At}: {} items exceeds the shield budget of {ITEM_BUDGET}", File.items.len()));
+			}
+
+			for Item in &File.items {
+				match Item {
+					$( Deny_Arm!($Rule) )*
+
+					_ => {},
+				}
+
+				let Kind = match Item {
+					syn::Item::Struct(_) => "Struct",
+					syn::Item::Enum(_) => "Enum",
+					syn::Item::Trait(_) => "Trait",
+					syn::Item::Fn(_) => "Fn",
+					syn::Item::Const(_) => "Const",
+					syn::Item::Type(_) => "Type",
+					syn::Item::Mod(_) => "Mod",
+					syn::Item::Impl(_) => "Impl",
+					syn::Item::Use(_) => "Use",
+					_ => "Other",
+				};
+
+				if !ALLOW_ITEMS.contains(&Kind) {
+					return Err(format!("{At}: item kind `{Kind}` is not in the allowlist"));
+				}
+			}
+
+			Ok(())
+		}
+		}
+	};
+}
+
+Shield_Ast! {
+	Deny(Unsafe_Fn, Unsafe_Impl, Unsafe_Trait, Extern_Block);
+	Allow(Struct, Enum, Trait, Fn, Const, Type, Mod, Impl, Use);
+	Budget(20_000);
 }
