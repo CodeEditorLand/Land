@@ -369,6 +369,18 @@ pub fn Selections(Element:&str, Revision:&str, Rows:&[crate::Selection::Type]) -
 	Render(Element, "Selections", Revision, &Headers, &Table)
 }
 
+/// Render the Service projection.
+pub fn Services(Element:&str, Revision:&str, Rows:&[crate::Service::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Id.clone(), Each.Symbol.clone(), Each.Side.clone(), format!("{}:{}", Each.Module, Each.Line.unwrap_or(0)), Each.Dependents.to_string()])
+		.collect();
+
+	let Headers = ["Id", "Symbol", "Side", "Module:Line", "Dependents"];
+
+	Render(Element, "Services", Revision, &Headers, &Table)
+}
+
 /// Render the Channel projection.
 pub fn Channels(Element:&str, Revision:&str, Rows:&[crate::Channel::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows

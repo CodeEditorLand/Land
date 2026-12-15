@@ -692,6 +692,32 @@ mod Requirements_Test {
 	}
 
 	#[test]
+	fn wind_services_current() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+		let Knowledge = Root.join("Target/Knowledge.redb");
+
+		if !Knowledge.is_file() {
+			return;
+		}
+
+		let _Guard = Store_Lock().lock().unwrap();
+
+		let Rows = Store::Service::Read(&Knowledge).expect("reads services");
+
+		let Expected = Store::Model::Services("Wind", "working-tree", &Rows);
+
+		let At = Root.join("Element/Wind/Model/Services.md");
+
+		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+
+		assert_eq!(
+			Actual, Expected,
+			"Element/Wind/Model/Services.md is stale: re-run `store project <store> Wind Element/Wind`"
+		);
+	}
+
+	#[test]
 	fn the_build_requirements_projection_is_current() {
 		let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 

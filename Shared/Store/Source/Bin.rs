@@ -509,6 +509,20 @@ fn Project(Arguments:&[String]) {
 					std::process::exit(1);
 				},
 			}
+
+			let Rows = Store::Service::Read(Store).unwrap_or_default();
+
+			let Text = Store::Model::Services("Wind", "working-tree", &Rows);
+
+			match Store::Model::Write(Dir, "Services.md", &Text) {
+				Ok(At) => println!("project\tprojected {}", At.display()),
+
+				Err(Why) => {
+					eprintln!("store: {Why}");
+
+					std::process::exit(1);
+				},
+			}
 		},
 
 		Other => {
