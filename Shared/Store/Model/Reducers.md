@@ -3,10 +3,11 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `a2c77ece8207944b547ff6f0dca21a2f1d8fe9cfd34ea7c42e06c1d4a7d0b589`
+digest: `1246872914c7cc267f38c7e143f1dd2dc9bc01f30dd40613007ac5ce1d394c7a`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
+| Cascade::Run | Store | Reduce | Rail,Capability,Composition,Route,Selection,Subscription,Manifest | Rail,Touch,Reduction,Manifest,Diagnostic |
 | Check::Run | Store | Reduce | Rail,Capability,Composition,Route,Selection,Subscription,Manifest | Diagnostic |
 | Manifest::Derive_From_Rails | Store | Reduce | Rail,Capability,Route,Composition | Manifest |
 | Rail::Reduce | Store | Reduce | Rail,Capability,Composition,Route,Selection | Rail,Touch,Reduction |

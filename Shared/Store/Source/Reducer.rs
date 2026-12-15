@@ -77,6 +77,13 @@ pub fn Defaults() -> Vec<Type> {
 			&["Manifest"],
 		),
 		Row(
+			"Cascade::Run",
+			"Store",
+			"Reduce",
+			&["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest"],
+			&["Rail", "Touch", "Reduction", "Manifest", "Diagnostic"],
+		),
+		Row(
 			"Check::Run",
 			"Store",
 			"Reduce",
@@ -160,4 +167,143 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
 	Ok(Out)
+}
+
+
+/// Dispatch one reducer by id: the single entry point for the REPL and any caller.
+/// A reducer the table knows but this build does not implement is refused by name,
+/// naming its Element and Kind; an id the table does not know is refused too.
+pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
+	match Id {
+		"Rail::Reduce" => {
+			let Active = crate::Selection::Active(Store)?;
+
+			let Capabilities = crate::Capability::Read(Store)?;
+
+			let Compositions = crate::Composition::Read(Store)?;
+
+			let Routes = crate::Route::Read(Store)?;
+
+			let Existing = crate::Rail::Read(Store).unwrap_or_default();
+
+			let (Rails, Touches) =
+				crate::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Active.Composition, &Existing)?;
+
+			crate::Rail::Write(Store, &Rails)?;
+
+			crate::Rail::Write_Touches(Store, &Touches)?;
+
+			let Digest = crate::Model::Digest_Of(
+				&Rails
+					.iter()
+					.map(|Each| format!("{}={}", Each.Id, Each.State))
+					.collect::<Vec<_>>()
+					.join(";"),
+			);
+
+			let Touch_Keys:Vec<String> = Touches
+				.iter()
+				.map(|Each| format!("{}#{}", Each.Rail, Each.Seq))
+				.collect();
+
+			let Seq = crate::Reduction::Append(Store, "Rail::Reduce", &Digest, &Touch_Keys)?;
+
+			Ok(format!(
+				"reduce Rail::Reduce -> {} rail(s), {} touch(es), reduction {:?}",
+				Rails.len(),
+				Touches.len(),
+				Seq
+			))
+		},
+
+		"Manifest::Derive_From_Rails" => {
+			let Capabilities = crate::Capability::Read(Store)?;
+
+			let Compositions = crate::Composition::Read(Store)?;
+
+			let Routes = crate::Route::Read(Store)?;
+
+			let Manifests:Vec<crate::Manifest::Type> = Compositions
+				.iter()
+				.map(|One| -> Result<crate::Manifest::Type, String> {
+					let (Rails, _) = crate::Rail::Reduce(&Capabilities, &Compositions, &Routes, &One.Id, &[])?;
+
+					Ok(crate::Manifest::Derive_From_Rails(One, &Rails, &Capabilities, &Routes))
+				})
+				.collect::<Result<_, _>>()?;
+
+			crate::Manifest::Write(Store, &Manifests)?;
+
+			let Digest = crate::Model::Digest_Of(
+				&Manifests
+					.iter()
+					.map(|Each| format!("{}|{}|{}", Each.Composition, Each.Included.join(","), Each.Forbidden.join(",")))
+					.collect::<Vec<_>>()
+					.join(";"),
+			);
+
+			let Seq = crate::Reduction::Append(Store, "Manifest::Derive_From_Rails", &Digest, &[])?;
+
+			Ok(format!(
+				"reduce Manifest::Derive_From_Rails -> {} manifest(s), reduction {:?}",
+				Manifests.len(),
+				Seq
+			))
+		},
+
+		"Check::Run" => {
+			let Diagnostics = crate::Check::Run(Store)?;
+
+			let Digest = crate::Model::Digest_Of(
+				&Diagnostics
+					.iter()
+					.map(|Each| format!("{}@{}", Each.Check, Each.Subject))
+					.collect::<Vec<_>>()
+					.join(";"),
+			);
+
+			let Seq = crate::Reduction::Append(Store, "Check::Run", &Digest, &[])?;
+
+			let mut Out = format!(
+				"reduce Check::Run -> {} diagnostic(s), reduction {:?}",
+				Diagnostics.len(),
+				Seq
+			);
+
+			for Each in &Diagnostics {
+				Out.push_str(&format!(
+					"\n{}[{}]: {} at {}",
+					Each.Severity.to_lowercase(),
+					Each.Check,
+					Each.Message,
+					Each.Subject
+				));
+			}
+
+			Ok(Out)
+		},
+
+		"Cascade::Run" => {
+			let Steps = crate::Cascade::Run(Store)?;
+
+			if Steps.is_empty() {
+				Ok(String::from("reduce Cascade::Run -> at fixed point (no new reductions)"))
+			} else {
+				Ok(format!("reduce Cascade::Run -> {} step(s): {}", Steps.len(), Steps.join(", ")))
+			}
+		},
+
+		Other => {
+			let Rows = Read(Store).unwrap_or_default();
+
+			match Rows.iter().find(|Each| Each.Id == Other) {
+				Some(One) => Err(format!(
+					"reducer `{Other}` is registered ({}, {}) but no dispatcher implements it in this build",
+					One.Element, One.Kind
+				)),
+
+				None => Err(format!("unknown reducer `{Other}` (try `reducers`)")),
+			}
+		},
+	}
 }

@@ -39,6 +39,8 @@ pub mod Condition;
 
 pub mod Capability;
 
+pub mod Cascade;
+
 pub mod Check;
 
 pub mod Claim;
