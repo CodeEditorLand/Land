@@ -858,5 +858,23 @@ mod Requirements_Test {
 		Model::Write(CrateDir, "Requirements.md", &Text).expect("writes");
 
 		Model::Gate(CrateDir, "Requirements.md", &Text).expect("current");
+
+		let Knowledge = CrateDir.join("../..").join("Target/Knowledge.redb");
+
+		if !Knowledge.is_file() {
+			return;
+		}
+
+		let _Guard = Store_Lock().lock().unwrap();
+
+		Requirement::Write(&Knowledge, &Rows, "build:requirements", "Shared/Build/Model/Requirements.md")
+			.expect("writes build requirements");
+
+		let Landed = Store::Requirement::Read(&Knowledge).expect("reads requirements");
+
+		assert!(
+			Landed.iter().any(|Each| Each.Element == "Build"),
+			"build requirements are rows in the Requirement table"
+		);
 	}
 }

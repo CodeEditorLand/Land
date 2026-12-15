@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `f5fd01379c004aa913c7c7d691994866df6e466de47b049235f6817f189b1973`
+digest: `10c4e165dcad0820e28b8bd02384ddd7f5d332c7a84a0163d24528b33ed2110c`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -26,6 +26,7 @@ digest: `f5fd01379c004aa913c7c7d691994866df6e466de47b049235f6817f189b1973`
 | 03fb0c0e6244 | Element/Maintain/Source/REPL.rs | Tuple: Store::Reducer::Run dispatcher (Rail::Reduce, Manifest::Derive_From_Rails, Check::Run, Cascade::Run; registered-but-unimplemented refused by element/kind; unknown refused) + Cascade::Run registered + REPL reduce delegates | landed | cargo test -p Store --test Model |
 | 31ec46f1fd3f | Element/Maintain/Source/REPL.rs | Tuple: Feature rows for DocumentService and Window (Mountain, Rail::Reduce, Mountain/Macro, Rails_Current, Capability rails) + REPL features [filter] | landed | cargo test -p Build |
 | 3653c9545701 | Element/Maintain/Source/REPL.rs | Tuple: Cocoon Model/Services.md projection (store project Cocoon; cocoon_services_current gate) + REPL walk <Name> command (meaning walk over Store::Schema) | landed | cargo test -p Build |
+| 64e2587652ab | Element/Maintain/Source/REPL.rs | Tuple: Build requirements written to Requirement table (Shared/Build Requirements_Test writes Records + asserts Build row) + REPL requirements [filter] | landed | cargo test -p Build |
 | 734c032998b6 | Element/Maintain/Source/REPL.rs | Tuple: Mountain Model/Capabilities.md projection (Store::Model::Capabilities; store project Mountain; mountain_capabilities_current gate) + REPL capabilities [filter] | landed | cargo test -p Build |
 | 9989be7c7e8c | Element/Maintain/Source/REPL.rs | Tuple: Store::Cascade fixed-point driver (Rail::Reduce -> Manifest::Derive_From_Rails -> Check::Run, max 4 passes, steps named) + REPL cascade command | landed | cargo build -p Store -p Maintain |
 | d2f47d9e7ac7 | Element/Maintain/Source/REPL.rs | Tuple: Store requirements written to Requirement table (shared projection + rows; Test/Model asserts Rail_Coverage row) + REPL checks listing | landed | cargo test -p Store --test Model |
@@ -103,6 +104,7 @@ digest: `f5fd01379c004aa913c7c7d691994866df6e466de47b049235f6817f189b1973`
 | 7271a0280f54 | Shared/Build/Source/Library.rs | Tuple: Sky Model/Commands.md projection (store project Sky; sky_model_current gate) + REPL route <command> lookup with rail state | landed | cargo test -p Build |
 | 73d3babcf9d0 | Shared/Build/Source/Library.rs | Tuple: Wind Model/Services.md projection (Store::Model::Services; store project Wind; wind_services_current gate) + REPL service <id> lookup | landed | cargo test -p Build |
 | 876e5402a503 | Shared/Build/Source/Library.rs | Route-driven registration: Store::Emit::Route_Registration -> Routes.rs; Mountain registers from ROUTES with capability guard (CommandRelay absent => not registered); extension stub removed; Mountain_Routes_From_Store gate | landed | cargo test -p Build; cargo check -p Mountain |
+| 97abf0165349 | Shared/Build/Source/Library.rs | Tuple: Build requirements written to Requirement table (Shared/Build Requirements_Test writes Records + asserts Build row) + REPL requirements [filter] | landed | cargo test -p Build |
 | a0e129ec2614 | Shared/Build/Source/Library.rs | Tuple: Cocoon Model/Proxies.md projection (Store::Model::Proxies; store project Cocoon; cocoon_model_current gate) + REPL proxy <id> lookup | landed | cargo test -p Build |
 | af029f2cae3d | Shared/Build/Source/Library.rs | Land feature: Mountain Model/Commands.md projection from Store::Route (store project <store> Mountain <dir>); mountain_model_current gate | landed | cargo test -p Build |
 | b22d16bf3e7b | Shared/Build/Source/Library.rs | Cfg from rails: Manifest::Derive_From_Rails; Mountain Build.rs emits Cfg_Flags_From rails read-only from redb; Shared/Composition deleted; Shared/LandRail when() macro; gates rail_state_current + no_composition_crate | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
