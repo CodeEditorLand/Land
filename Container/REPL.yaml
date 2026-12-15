@@ -41,7 +41,7 @@ services:
     Viewer:
         build:
             context: ./REPLViewer
-            dockerfile: Dockerfile
+            dockerfile: ../REPLViewer.Dockerfile
         image: land-repl-viewer:local
         container_name: Land-REPL-Viewer
         restart: unless-stopped
