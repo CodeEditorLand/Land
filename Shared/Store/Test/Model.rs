@@ -197,6 +197,51 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Model::Gate(CrateDir, "Selections.md", &Text)
 			.expect("the selections projection is current");
+
+		// Checks, diagnostics and the reduction journal.
+		Store::Check::Write(&Store, &Store::Check::Defaults()).expect("writes checks");
+
+		let Digest = Store::Model::Digest_Of(
+			&Store::Rail::Read(&Store)
+				.expect("reads rails")
+				.iter()
+				.map(|Each| format!("{}={}", Each.Id, Each.State))
+				.collect::<Vec<_>>()
+				.join(";"),
+		);
+
+		Store::Reduction::Append(&Store, "Rail::Reduce", &Digest, &[]).expect("appends reduction");
+
+		let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+
+		assert!(Diagnostics.is_empty(), "checks must pass: {Diagnostics:?}");
+
+		let Rows = Store::Check::Read(&Store).expect("reads checks");
+
+		let Text = Store::Model::Checks("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Checks.md", &Text).expect("writes checks");
+
+		Store::Model::Gate(CrateDir, "Checks.md", &Text)
+			.expect("the checks projection is current");
+
+		let Rows = Store::Check::Read_Diagnostics(&Store).expect("reads diagnostics");
+
+		let Text = Store::Model::Diagnostics("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Diagnostics.md", &Text).expect("writes diagnostics");
+
+		Store::Model::Gate(CrateDir, "Diagnostics.md", &Text)
+			.expect("the diagnostics projection is current");
+
+		let Rows = Store::Reduction::Read(&Store).expect("reads reductions");
+
+		let Text = Store::Model::Reductions("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Reductions.md", &Text).expect("writes reductions");
+
+		Store::Model::Gate(CrateDir, "Reductions.md", &Text)
+			.expect("the reductions projection is current");
 	}
 }
 
