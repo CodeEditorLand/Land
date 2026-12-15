@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `e0dead7540880bff2cb1b6f9d893f3ac156e1f08873835a2276450a4e4f5b5b5`
+digest: `86bc649b2ac0bf6f5958de2717c3ad423fa39ee231756e86886468ef63bf7db2`
 
 | Family | Id | Source |
 |---|---|---|
@@ -27,6 +27,7 @@ digest: `e0dead7540880bff2cb1b6f9d893f3ac156e1f08873835a2276450a4e4f5b5b5`
 | Check | Machine_Terminal_States | Check |
 | Check | Manifest_Consistent | Check |
 | Check | Need_Consistent | Check |
+| Check | Position_Consistent | Check |
 | Check | Projection_Tables | Check |
 | Check | Rails_Current | Check |
 | Check | Reducer_Consistent | Check |
@@ -62,6 +63,7 @@ digest: `e0dead7540880bff2cb1b6f9d893f3ac156e1f08873835a2276450a4e4f5b5b5`
 | Feature | Window | Feature |
 | Flag | land_cap_command_relay | Subscription |
 | Need | ast-grep | Need |
+| Position | 8@e6f6539b5c0d | Position |
 | Reducer | Cascade::Run | Reducer |
 | Reducer | Check::Run | Reducer |
 | Reducer | Feature::Derive | Reducer |

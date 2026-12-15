@@ -2,4 +2,16 @@
 
 # Store - Position
 
-placeholder
+revision: `working-tree`
+digest: `a504fffcd2e0731a587bde380b89035dc35c28aa2b6090c9761c39cbbe0459fb`
+
+| Family | Discovered | Modelled | Generated | Implemented | Gap |
+|---|---|---|---|---|---|
+| channels | 57 | 57 | 0 | 0 | 57 |
+| commands | 3992 | 3992 | 9 | 9 | 3983 |
+| events | 5447 | 5447 | 0 | 0 | 5447 |
+| machines | 0 | 70 | 70 | 70 | 0 |
+| proxies | 172 | 172 | 0 | 0 | 172 |
+| schemas | 34077 | 34077 | 0 | 0 | 34077 |
+| services | 798 | 798 | 3 | 3 | 795 |
+| statefamilies | 342 | 342 | 0 | 0 | 342 |
