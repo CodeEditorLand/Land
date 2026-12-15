@@ -31,9 +31,7 @@ services:
             - "127.0.0.1:4317:4317"
         volumes:
             - ./REPLCollector.yaml:/etc/otel/Collector.yaml:ro
-            - Land-REPL-Telemetry:/var/lib/otel
         depends_on:
-            - Jaeger
             - Viewer
 
     Viewer:
