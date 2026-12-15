@@ -20,7 +20,7 @@
 
 use std::path::Path;
 
-use redb::{ReadableDatabase, ReadableTable};
+use redb::ReadableDatabase;
 
 use crate::{Ask, Claim, Publish, Service, Table};
 
