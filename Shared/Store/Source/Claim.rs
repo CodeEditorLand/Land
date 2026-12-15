@@ -68,22 +68,17 @@ pub fn Read(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 
-	let mut Out:Vec<Type> = Vec::new();
+	let Rows = crate::Rows::Bytes(&Read, Table::Claim)?;
 
-	if let Ok(At) = Read.open_table(Table::Claim) {
-		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
-			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
+	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
+		serde_json::from_slice(Bytes).map_err(|Problem| {
+			format!("claim `{}`: {Problem}", Key)
+		})
+	})?;
 
-			let One:Type =
-				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
-					format!("claim `{}`: {Problem}", Key.value())
-				})?;
-
-			if One.Element == Element {
-				Out.push(One);
-			}
-		}
-	}
+	// The parse cannot filter: the element is a field of the record, so the
+	// rows of another element are dropped after they are read.
+	Out.retain(|Each| Each.Element == Element);
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
