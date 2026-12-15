@@ -22,6 +22,8 @@
 
 use std::path::{Path, PathBuf};
 
+use rayon::prelude::*;
+
 use crate::Model;
 
 /// The recipe table, declared once: each recipe names its `Model/<Stem>.md`
@@ -351,14 +353,22 @@ pub fn Fn(
 
 	Files.sort_by(|A, B| A.0.cmp(&B.0));
 
+	// Each Model file is its own store read, render and write, so the files
+	// run on rayon's pool; the outputs are collected in file order and the
+	// receipt is recorded once, after every write landed.
+	let Rendered:Vec<Result<PathBuf, String>> = Files
+		.par_iter()
+		.map(|(File, Recipe):&(String, Recipe)| -> Result<PathBuf, String> {
+			let Text = Render(Store, Element, *Recipe)?;
+
+			Model::Write(Dir, File.as_str(), &Text)
+		})
+		.collect();
+
 	let mut Out:Vec<PathBuf> = Vec::new();
 
-	for (File, Recipe) in Files {
-		let Text = Render(Store, Element, Recipe)?;
-
-		let At = Model::Write(Dir, &File, &Text)?;
-
-		Out.push(At);
+	for Each in Rendered {
+		Out.push(Each?);
 	}
 
 	Record(Store, Element, &Out);
