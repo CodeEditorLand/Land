@@ -58,9 +58,13 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 
 	let Keys = crate::Keys::Collect(Store).unwrap_or_default();
 
+	// The Round family itself is excluded from both digests: a round that
+	// recorded itself must still see the same state as the round before it,
+	// or the fixed point could never be reached.
 	let Input = crate::Model::Digest_Of(
 		&Keys
 			.iter()
+			.filter(|Each| Each.Family != "Round")
 			.map(|Each| Each.Key())
 			.collect::<Vec<_>>()
 			.join("\n"),
@@ -68,6 +72,7 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 
 	let Counts = crate::Family::All()
 		.iter()
+		.filter(|Each| Each.Name != "Round")
 		.map(|Each| {
 			format!("{}={}", Each.Name, (Each.Count)(Store).unwrap_or(0))
 		})

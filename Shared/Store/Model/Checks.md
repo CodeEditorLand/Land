@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `b2bf0bbba36201ccdb9093cf471cfee2cdfacf77a3494802a925b51434c5aaa6`
+digest: `b4b804541a39af9ea2ef199eb42eaee2199ec926ce313334c8ea13e4d89cff97`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -20,6 +20,7 @@ digest: `b2bf0bbba36201ccdb9093cf471cfee2cdfacf77a3494802a925b51434c5aaa6`
 | Every_Element_Publishes_And_Polls | Shared/Store::Poll | Error | every Element that declares a Notice has its needs satisfied in the store |
 | Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | Every_Family_Has_A_Consistent_Check | Shared/Store::Family | Error | every declared family has a derived consistent check in the Check table |
+| Every_Round_Names_Input_And_State | Shared/Store::Round | Error | every round names its input digest and state hash |
 | Every_State_Enum_Is_Modelled | Shared/Store::StateFamily | Error | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
 | Every_State_Event_Is_Modelled | Shared/Store::Event | Error | every Event row matches an onDid* member at its module and line in the pinned source |
 | Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
@@ -27,7 +28,6 @@ digest: `b2bf0bbba36201ccdb9093cf471cfee2cdfacf77a3494802a925b51434c5aaa6`
 | Machine_Terminal_States | Shared/Store::Machine | Error | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
 | Manifest_Consistent | Shared/Store::Manifest | Error | manifest equals Derive_From_Rails for the active composition |
 | Need_Consistent | Shared/Store::Need | Error | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
-| Neil_Deltas_Applied | Shared/Store::Family | Error | the NEIL substrate contracts name the five Store deltas (Round/Clock, Notice/Need/Readiness, Artifact address, Projection as artefact, EvidenceClaim) |
 | Position_Consistent | Shared/Store::Position | Error | every position row has a family and its gap equals discovered minus implemented |
 | Projection_Tables | Shared/Store::Model | Error | every generated Model table is well formed: each row has the same unescaped pipe count as its header |
 | Rails_Current | Shared/Store::Rail | Error | rails equal Rail::Reduce for the active selection |
