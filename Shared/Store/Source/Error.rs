@@ -4,7 +4,7 @@
 //!
 //! `Error` rows: `{ Id, Boundary, Kind, Code, When, Recovery, Gate }`. One row
 //! per modelled runtime error a boundary can raise (Document.SaveError,
-//! Ipc.UnhandledMethod, ExtensionHost.Crash, ...), so a probe emits typed niche
+//! IPC.UnhandledMethod, ExtensionHost.Crash, ...), so a probe emits typed niche
 //! errors, not generic panics.
 //!
 //! Declared through `Family!`: the struct, key, table read/write, validation
@@ -71,16 +71,16 @@ fn Defaults_Decl() -> Vec<Type> {
 			"confirm",
 		),
 		Row(
-			"Ipc.UnhandledMethod",
-			"Ipc",
+			"IPC.UnhandledMethod",
+			"IPC",
 			"Refusal",
 			"E_IPC_METHOD",
 			"dispatch-fallback",
 			"report",
 		),
 		Row(
-			"Ipc.PayloadMismatch",
-			"Ipc",
+			"IPC.PayloadMismatch",
+			"IPC",
 			"Error",
 			"E_IPC_PAYLOAD",
 			"decode",

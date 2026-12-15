@@ -156,7 +156,11 @@ pub fn Read_Rows<T:DeserializeOwned>(
 /// The registry of declared families. A new family is one `Family!`
 /// declaration and one line here.
 pub fn All() -> Vec<Descriptor> {
-	vec![crate::Error::Descriptor(), crate::Need::Descriptor()]
+	vec![
+		crate::Error::Descriptor(),
+		crate::Need::Descriptor(),
+		crate::Terminal::Descriptor(),
+	]
 }
 
 /// Declare one record family: struct, key, defaults, validation, table

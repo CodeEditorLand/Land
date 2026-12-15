@@ -6,6 +6,9 @@
 //! row per exit boundary in Mountain, Cocoon and SideCar; `Trigger` is the
 //! `path:line` of the call site, `Cleanup` the ordered steps the funnel runs.
 //!
+//! Declared through `Family!`: the struct, key, table read/write, validation
+//! and `Terminal_Consistent` check all come from the one declaration below.
+//!
 //! ## Why it exists
 //!
 //! Exits were scattered across `app_handle.exit`, `std::process::exit`,
@@ -18,45 +21,47 @@
 //! - A terminal without an owner, kind, trigger or gate.
 //! - A cleanup step that is empty.
 
-use std::path::Path;
+crate::Family! {
+	Terminal,
+	Schema: "Land.Knowledge.Terminal/dev",
+	Table: Terminal,
+	Title: "Terminals",
+	Fields {
+		Id: String,
+		Owner: String,
+		Kind: String,
+		Trigger: String,
+		Code: String,
+		Cleanup: Vec<String>,
+		Gate: String,
+	},
+	Key: |Each: &Type| Each.Id.clone(),
+	Defaults: Defaults_Decl(),
+	Validate: |Each: &Type| {
+		if Each.Id.is_empty()
+			|| Each.Owner.is_empty()
+			|| Each.Kind.is_empty()
+			|| Each.Trigger.is_empty()
+			|| Each.Gate.is_empty()
+		{
+			return Err(String::from(
+				"a terminal needs an id, owner, kind, trigger and gate",
+			));
+		}
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::{Deserialize, Serialize};
+		if Each.Cleanup.iter().any(|Step| Step.is_empty()) {
+			return Err(String::from(
+				"a terminal cleanup step cannot be empty",
+			));
+		}
 
-use crate::Table;
-
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Terminal/dev";
-
-/// One terminal state: where the process can end and what it cleans up.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	pub Id:String,
-
-	/// `Mountain` | `Cocoon` | `SideCar`.
-	pub Owner:String,
-
-	/// `Quit` | `ExitCode` | `Close` | `Shutdown` | `Panic` | `Signal`.
-	pub Kind:String,
-
-	/// `path:line` of the call site relative to the Land root.
-	pub Trigger:String,
-
-	/// Exit code, `panic` or `signal`.
-	pub Code:String,
-
-	/// Ordered cleanup steps the funnel runs before exit.
-	pub Cleanup:Vec<String>,
-
-	pub Gate:String,
-}
-
-impl Type {
-	pub fn Key(&self) -> String { self.Id.clone() }
+		Ok(())
+	},
+	Message: "every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps",
 }
 
 /// The terminal states the system declares today.
-pub fn Defaults() -> Vec<Type> {
+fn Defaults_Decl() -> Vec<Type> {
 	let Steps = &[
 		"RuntimeShutdown",
 		"SchedulerShutdown",
@@ -123,7 +128,7 @@ pub fn Defaults() -> Vec<Type> {
 			&[],
 		),
 		Row(
-			"IpcNativeHostExit",
+			"IPCNativeHostExit",
 			"Mountain",
 			"ExitCode",
 			"Element/Mountain/Source/IPC/WindServiceHandlers/NativeHost/Exit.\
@@ -132,7 +137,7 @@ pub fn Defaults() -> Vec<Type> {
 			Steps,
 		),
 		Row(
-			"IpcQuit",
+			"IPCQuit",
 			"Mountain",
 			"Quit",
 			"Element/Mountain/Source/IPC/WindServiceHandlers/NativeHost/Quit.\
@@ -229,76 +234,4 @@ fn Row(
 
 		Gate:String::from("cargo test -p Build"),
 	}
-}
-
-/// Replace the terminal table with the rows.
-pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At = Write
-			.open_table(Table::Terminal)
-			.map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Rows {
-			if Each.Id.is_empty()
-				|| Each.Owner.is_empty()
-				|| Each.Kind.is_empty()
-				|| Each.Trigger.is_empty()
-				|| Each.Gate.is_empty()
-			{
-				return Err(String::from(
-					"a terminal needs an id, owner, kind, trigger and gate",
-				));
-			}
-
-			if Each.Cleanup.iter().any(|Step| Step.is_empty()) {
-				return Err(String::from(
-					"a terminal cleanup step cannot be empty",
-				));
-			}
-
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Rows.len())
-}
-
-/// Every terminal state the store holds, sorted by id.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Terminal)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("terminal `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
 }

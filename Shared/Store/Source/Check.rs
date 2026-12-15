@@ -113,8 +113,6 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
 
-		("Terminal_Consistent", "Shared/Store::Terminal", &["Terminal"], "every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps"),
-
 		("Every_Exit_Is_Modelled", "Shared/Store::Terminal", &["Terminal"], "every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line"),
 
 		("Machine_Terminal_States", "Shared/Store::Machine", &["Machine"], "every machine has an initial state and at least one terminal state (a state with no outgoing transition)"),
@@ -607,28 +605,6 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	let Terminals = crate::Terminal::Read(Store).unwrap_or_default();
-
-	for Terminal in &Terminals {
-		let Fields = [
-			&Terminal.Id,
-			&Terminal.Owner,
-			&Terminal.Kind,
-			&Terminal.Trigger,
-			&Terminal.Code,
-			&Terminal.Gate,
-		];
-
-		if Fields.iter().any(|Each| Each.is_empty())
-			|| Terminal.Cleanup.iter().any(|Each| Each.is_empty())
-		{
-			Out.push(One(
-				"Terminal_Consistent",
-				&Terminal.Id,
-				"Error",
-				"terminal is missing a field or has an empty cleanup step",
-			));
-		}
-	}
 
 	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
 		fn Walk(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {

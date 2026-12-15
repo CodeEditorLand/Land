@@ -101,10 +101,6 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 		Push("Requirement", &Each.Key(), "Requirement");
 	}
 
-	for Each in crate::Terminal::Read(Store).unwrap_or_default() {
-		Push("Terminal", &Each.Id, "Terminal");
-	}
-
 	for Family in crate::Family::All() {
 		for Id in (Family.Ids)(Store).unwrap_or_default() {
 			Push(Family.Name, &Id, Family.Name);
