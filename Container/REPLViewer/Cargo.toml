@@ -11,8 +11,20 @@ edition = "2024"
 name = "REPLViewer"
 path = "Source/Main.rs"
 
+# The bundle writer: scans a compiled viewer for the assets it was built with
+# and writes the `assets` directory `AssetBundle::load` reads beside it. The
+# image build runs it between compiling the viewer and copying it into the
+# runtime stage, because the manifest is keyed by content hashes baked into the
+# binary - a bundle made from any other build cannot answer it.
+[[bin]]
+name = "Bundle"
+path = "Source/Bundle.rs"
+
 [dependencies]
 topcoat = "0.12.1"
+# The bundler is a library behind this feature, not a binary, so the crate
+# carries it to give the image a reproducible way to write its own bundle.
+topcoat-asset = { version = "0.12.1", features = ["bundler"] }
 tokio = { version = "1", features = [
 	"rt-multi-thread",
 	"macros",

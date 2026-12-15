@@ -415,9 +415,10 @@ pub fn Cfg_Flags_From(
 	Out
 }
 
-
 /// Render the terminal-state registry from `Store::Terminal` rows.
-pub fn Terminal_Registry(Rows:&[crate::Terminal::Type]) -> Result<String, String> {
+pub fn Terminal_Registry(
+	Rows:&[crate::Terminal::Type],
+) -> Result<String, String> {
 	use quote::quote;
 
 	let Entries = Rows.iter().map(|Each| {

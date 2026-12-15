@@ -20,12 +20,10 @@
 //! - A manifest without a composition: refused at write.
 //! - A forbidden token found in the binary: named, never summarised away.
 
-use std::path::Path;
+use std::{collections::BTreeMap, path::Path};
 
 use redb::{ReadableDatabase, ReadableTable};
 use serde::{Deserialize, Serialize};
-
-use std::collections::BTreeMap;
 
 use crate::Table;
 
@@ -197,9 +195,8 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 	let Rows = crate::Rows::Bytes(&Read, Table::Manifest)?;
 
 	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes).map_err(|Problem| {
-			format!("manifest `{}`: {Problem}", Key)
-		})
+		serde_json::from_slice(Bytes)
+			.map_err(|Problem| format!("manifest `{}`: {Problem}", Key))
 	})?;
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
@@ -319,10 +316,7 @@ pub fn Derive_From_Rails(
 	// One lookup per rail, not one scan: the loop below asks for a capability
 	// or a route by id once for every rail in the composition.
 	let Capabilities_By_Id:BTreeMap<&str, &crate::Capability::Type> =
-		Capabilities
-			.iter()
-			.map(|Each| (Each.Id.as_str(), Each))
-			.collect();
+		Capabilities.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
 
 	let Routes_By_Command:BTreeMap<&str, &crate::Route::Type> =
 		Routes.iter().map(|Each| (Each.Command.as_str(), Each)).collect();

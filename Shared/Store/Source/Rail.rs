@@ -25,7 +25,6 @@ use std::path::Path;
 
 use redb::{ReadableDatabase, ReadableTable};
 use serde::{Deserialize, Serialize};
-
 use bbtree::unsync::BBTreeMap;
 
 use crate::Table;
@@ -241,9 +240,8 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 	let Rows = crate::Rows::Bytes(&Read, Table::Rail)?;
 
 	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes).map_err(|Problem| {
-			format!("rail `{}`: {Problem}", Key)
-		})
+		serde_json::from_slice(Bytes)
+			.map_err(|Problem| format!("rail `{}`: {Problem}", Key))
 	})?;
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
@@ -284,9 +282,8 @@ pub fn Read_Touches(Store:&Path) -> Result<Vec<Touch>, String> {
 	let Rows = crate::Rows::Bytes(&Read, Table::Touch)?;
 
 	let mut Out:Vec<Touch> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes).map_err(|Problem| {
-			format!("touch `{}`: {Problem}", Key)
-		})
+		serde_json::from_slice(Bytes)
+			.map_err(|Problem| format!("touch `{}`: {Problem}", Key))
 	})?;
 
 	Out.sort_by(|A, B| (A.Rail.clone(), A.Seq).cmp(&(B.Rail.clone(), B.Seq)));

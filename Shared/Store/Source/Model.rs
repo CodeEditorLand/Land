@@ -263,7 +263,9 @@ pub fn Compositions(
 /// Render the Terminal projection.
 pub fn Terminals(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Terminal::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows

@@ -3,13 +3,14 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `d4bfc040ea03316ec3c075af2dab5618c21f41716e194fdfa7c0430e32136070`
+digest: `a81e3a3f03c88e3d86894c0ddba7dc41415b818d9b6337254f11936b9ddd3dfa`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
 | Capability_Consistent | Shared/Store::Capability | Error | every capability has an id and provider; a compiled capability has a feature name and tokens |
 | Check_Consistent | Shared/Store::Check | Error | the Check table equals Check::Defaults() ids |
 | Composition_Consistent | Shared/Store::Composition | Error | every composition has an id and capabilities, and names existing capabilities |
+| Error_Consistent | Shared/Store::Error | Error | every error contract has id, boundary, kind, code, when, recovery and gate |
 | Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
 | Keys_Consistent | Shared/Store::Keys | Error | the Keys table equals Keys::Collect (no missing or stale key) |

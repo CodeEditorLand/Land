@@ -220,9 +220,8 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 	let Rows = crate::Rows::Bytes(&Read, Table::Change)?;
 
 	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes).map_err(|Problem| {
-			format!("change `{}`: {Problem}", Key)
-		})
+		serde_json::from_slice(Bytes)
+			.map_err(|Problem| format!("change `{}`: {Problem}", Key))
 	})?;
 
 	Out.sort_by(|A, B| {

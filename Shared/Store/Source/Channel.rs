@@ -157,9 +157,8 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 	let Rows = crate::Rows::Bytes(&Read, Table::Channel)?;
 
 	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes).map_err(|Problem| {
-			format!("channel `{}`: {Problem}", Key)
-		})
+		serde_json::from_slice(Bytes)
+			.map_err(|Problem| format!("channel `{}`: {Problem}", Key))
 	})?;
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));

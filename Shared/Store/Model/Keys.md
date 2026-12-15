@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `1c50743d8b232ed8b59a602385fa12ac833f642f3cd7cfb4e003e0255a0af4df`
+digest: `8e86d02de4aa3827913f5f1e4a9f211761d8ca4873932fa1ee1d68620ef7721d`
 
 | Family | Id | Source |
 |---|---|---|
@@ -13,6 +13,7 @@ digest: `1c50743d8b232ed8b59a602385fa12ac833f642f3cd7cfb4e003e0255a0af4df`
 | Check | Capability_Consistent | Check |
 | Check | Check_Consistent | Check |
 | Check | Composition_Consistent | Check |
+| Check | Error_Consistent | Check |
 | Check | Every_Exit_Is_Modelled | Check |
 | Check | Feature_Consistent | Check |
 | Check | Keys_Consistent | Check |
@@ -33,6 +34,17 @@ digest: `1c50743d8b232ed8b59a602385fa12ac833f642f3cd7cfb4e003e0255a0af4df`
 | Element | Sky | Capability/Reducer/Feature |
 | Element | Store | Capability/Reducer/Feature |
 | Element | Wind | Capability/Reducer/Feature |
+| Error | Configuration.InvalidValue | Error |
+| Error | Document.DirtyOnClose | Error |
+| Error | Document.SaveError | Error |
+| Error | ExtensionHost.ActivateFailed | Error |
+| Error | ExtensionHost.Crash | Error |
+| Error | Ipc.PayloadMismatch | Error |
+| Error | Ipc.UnhandledMethod | Error |
+| Error | Lifecycle.BeforeShutdownVeto | Error |
+| Error | Route.NoHandler | Error |
+| Error | Storage.Corrupt | Error |
+| Error | Terminal.SpawnFailed | Error |
 | Feature | CommandRelay | Feature |
 | Feature | DocumentService | Feature |
 | Feature | Window | Feature |

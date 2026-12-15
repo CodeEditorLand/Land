@@ -84,7 +84,10 @@ pub fn Rows(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 		let Element = Field("Element");
 
 		if Element.is_empty() {
-			return Err(format!("artefact `{}` does not name its element", Key));
+			return Err(format!(
+				"artefact `{}` does not name its element",
+				Key
+			));
 		}
 
 		Ok(Published {

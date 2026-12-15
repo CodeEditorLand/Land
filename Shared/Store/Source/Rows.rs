@@ -22,18 +22,17 @@
 //!
 //! ## What it refuses
 //!
-//! - A borrowed value across threads: the cursor's slices are copied before
-//!   the parse, so no read transaction is held by a worker.
+//! - A borrowed value across threads: the cursor's slices are copied before the
+//!   parse, so no read transaction is held by a worker.
 //! - An absent table as a failure: a table nothing has written yet is an empty
 //!   answer, not an error.
-//! - A reordered answer: the parse keeps the cursor's order, so a caller's
-//!   sort is the only thing that decides the order a reader sees.
+//! - A reordered answer: the parse keeps the cursor's order, so a caller's sort
+//!   is the only thing that decides the order a reader sees.
 //!
 //! Implementation detail: `Bytes` and `Parse` are the two steps; nothing else
 //! here.
 
 use rayon::prelude::*;
-
 use redb::{ReadTransaction, ReadableTable, TableDefinition};
 
 /// Every row of one table: its key and its value, owned.
@@ -64,11 +63,12 @@ pub fn Bytes(
 ///
 /// `Fault` is the caller's own wording for a row that will not parse, so a
 /// store read keeps naming the record it could not read.
-pub fn Parse<T, F>(Rows:Vec<(String, Vec<u8>)>, Fault:F) -> Result<Vec<T>, String>
+pub fn Parse<T, F>(
+	Rows:Vec<(String, Vec<u8>)>,
+	Fault:F,
+) -> Result<Vec<T>, String>
 where
 	T: Send,
 	F: Fn(&str, &[u8]) -> Result<T, String> + Sync + Send, {
-	Rows.into_par_iter()
-		.map(|(Key, Bytes)| Fault(&Key, &Bytes))
-		.collect()
+	Rows.into_par_iter().map(|(Key, Bytes)| Fault(&Key, &Bytes)).collect()
 }

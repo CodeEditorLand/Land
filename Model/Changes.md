@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `84990962370a6c29a73d0bc67b7062fd13c362ec8b56d5190b65e238d6d1e132`
+digest: `d65340f075774ea7bd99274e6aa57a45bd2e422ea8fb36ca3dd567ee0b6673be`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -153,6 +153,7 @@ digest: `84990962370a6c29a73d0bc67b7062fd13c362ec8b56d5190b65e238d6d1e132`
 | d40e80769c9a | Element/Wind/Model/Channels.md | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel <id> lookup | landed | cargo test -p Build |
 | 9ce3bf6587b5 | Element/Wind/Model/Services.md | Tuple: Wind Model/Services.md projection (Store::Model::Services; store project Wind; wind_services_current gate) + REPL service <id> lookup | landed | cargo test -p Build |
 | 353e94f57a56 | Model/Changes.md | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
+| 66d7e7ac5e93 | Model/Changes.md | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | landed | cargo test -p Build |
 | 943c4ade1f9f | Model/Changes.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 7b952de8760a | Shared/Build/Cargo.toml | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
 | 1c664656e5f5 | Shared/Build/Source/Library.rs | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
@@ -184,6 +185,7 @@ digest: `84990962370a6c29a73d0bc67b7062fd13c362ec8b56d5190b65e238d6d1e132`
 | f0cc9dce0b60 | Shared/REPL/Source/Telemetry.rs | REPL: shared telemetry crate (OTLP traces+logs, session span, error detail, flush, endpoint, counters) + REPL rename/telemetry toggle + separate REPL compose stack | landed | cargo test -p Store --test Model (3 passed); cargo build -p REPL -p Maintain |
 | 0afdf745a9f0 | Shared/Store/Cargo.toml | REPL telemetry: shared REPL crate behind REPL feature (Store/Rest cfg-gated default off, Maintain enables), store.open/snapshot spans, rest.compile span/log; product builds compile no REPL code | landed | cargo test -p Store --test Model (3 passed); cargo check -p Store -p Rest (default); cargo build -p Maintain |
 | a0ea6a1b3f2c | Shared/Store/Cargo.toml | Cargo-powered reduction: Elements discovered from [workspace] members in Cargo.toml (crate dirs with Model/); Recipes! macro single-source enum+Recipe_Of; no Location table | landed | cargo test -p Build |
+| 81d05eb9258e | Shared/Store/Model/Changes.md | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | landed | cargo test -p Build |
 | cbbd9a69c179 | Shared/Store/Model/Changes.md | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
 | d8c713506197 | Shared/Store/Model/Changes.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 2075292fd9ab | Shared/Store/Model/Checks.md | PROTECT: Need_Consistent check (Need has Use/reason/gate and a Need key); Checks.md regenerated | landed | cargo test -p Build |
@@ -192,6 +194,7 @@ digest: `84990962370a6c29a73d0bc67b7062fd13c362ec8b56d5190b65e238d6d1e132`
 | 546b982d8216 | Shared/Store/Model/Checks.md | Consistency checks: Check_Consistent, Reducer_Consistent, Route_Consistent; Checks.md regenerated | landed | cargo test -p Build |
 | 9ed3ca399d1d | Shared/Store/Model/Checks.md | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | e465773009e9 | Shared/Store/Model/Checks.md | Model pipe escaping + Projection_Tables + consistency checks (Declared status, capability feature name); projections regenerated | landed | cargo test -p Build |
+| e6a3b21dc316 | Shared/Store/Model/Checks.md | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | landed | cargo test -p Build |
 | 868a652afd05 | Shared/Store/Model/Diagnostics.md | Model pipe escaping + Projection_Tables + consistency checks (Declared status, capability feature name); projections regenerated | landed | cargo test -p Build |
 | 60e249388182 | Shared/Store/Model/Features.md | Type-powered features follow-up: Test/Model seeds Feature defaults only when empty so derived rows survive; Features.md projections regenerated from derived rows | landed | cargo test -p Build |
 | 9ed2f973d5ff | Shared/Store/Model/Features.md | Type-powered features: Feature.Type (VSCode schema module#Name), Feature::Derive from Capability+Route+Schema (holes explicit), Feature::Derive reducer, Feature_Consistent checks Type in Schema, Features.md Type column, REPL type display | landed | cargo test -p Build |
@@ -199,6 +202,7 @@ digest: `84990962370a6c29a73d0bc67b7062fd13c362ec8b56d5190b65e238d6d1e132`
 | 13511ff581ab | Shared/Store/Model/Keys.md | PROTECT slice 1: Store::Need (tool->Use/Reason/Gate), Keys family Need, Eval Need, REPL needs; ast-grep need seeded | landed | cargo test -p Build |
 | 1c8bcbd3c799 | Shared/Store/Model/Keys.md | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
 | 7afad1324ee1 | Shared/Store/Model/Keys.md | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
+| 8b52cf558abc | Shared/Store/Model/Keys.md | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | landed | cargo test -p Build |
 | a27be8a25ef7 | Shared/Store/Model/Keys.md | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
 | edb1915b185b | Shared/Store/Model/Keys.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 919e852cdc90 | Shared/Store/Model/Machines.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
@@ -256,6 +260,7 @@ digest: `84990962370a6c29a73d0bc67b7062fd13c362ec8b56d5190b65e238d6d1e132`
 | b41b81450ac8 | Shared/Store/Source/Check.rs | PROTECT: Need_Consistent check (Need has Use/reason/gate and a Need key); Checks.md regenerated | landed | cargo test -p Build |
 | edae66960dd4 | Shared/Store/Source/Check.rs | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | f53d632930f6 | Shared/Store/Source/Check.rs | Consistency checks: Check_Consistent, Reducer_Consistent, Route_Consistent; Checks.md regenerated | landed | cargo test -p Build |
+| f88591e4f5ec | Shared/Store/Source/Check.rs | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | landed | cargo test -p Build |
 | 5396f16315ea | Shared/Store/Source/Claim.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | c8ec41a8a4bf | Shared/Store/Source/Command.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 5062033c16f9 | Shared/Store/Source/Composition.rs | Compiled absence: Capability/Composition/Manifest records; cfg flags and cfg-gated Routes() from the selected composition; Headless forbids relay tokens; Scan_Binary byte scan | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
@@ -393,6 +398,7 @@ digest: `84990962370a6c29a73d0bc67b7062fd13c362ec8b56d5190b65e238d6d1e132`
 | 831c9dfec10f | Shared/Store/Test/Model.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
 | 892c68959471 | Shared/Store/Test/Model.rs | Compiled absence: Capability/Composition/Manifest records; cfg flags and cfg-gated Routes() from the selected composition; Headless forbids relay tokens; Scan_Binary byte scan | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
 | 917da695f935 | Shared/Store/Test/Model.rs | REPL features: Reduction journal + Check/Diagnostic records; Store::Check::Run compiler-style diagnostics (Rails_Current, Subscription_Consistent, Manifest_Consistent); REPL check/diagnostics/reductions; rails/select append Reduction | landed | cargo test -p Store --test Model |
+| 97cdda749f59 | Shared/Store/Test/Model.rs | Seed Store::Error::Defaults in Model test (fix split expect) | landed | cargo test -p Build |
 | a0681f4222c5 | Shared/Store/Test/Model.rs | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
 | b78a5ed2991e | Shared/Store/Test/Model.rs | Type-powered features follow-up: Test/Model seeds Feature defaults only when empty so derived rows survive; Features.md projections regenerated from derived rows | landed | cargo test -p Build |
 | c738c3841ec7 | Shared/Store/Test/Model.rs | PROTECT slice 1: Store::Need (tool->Use/Reason/Gate), Keys family Need, Eval Need, REPL needs; ast-grep need seeded | landed | cargo test -p Build |

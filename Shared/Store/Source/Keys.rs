@@ -105,6 +105,10 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 		Push("Terminal", &Each.Id, "Terminal");
 	}
 
+	for Each in crate::Error::Read(Store).unwrap_or_default() {
+		Push("Error", &Each.Id, "Error");
+	}
+
 	for Each in crate::Need::Read(Store).unwrap_or_default() {
 		Push("Need", &Each.Tool, "Need");
 	}
@@ -185,9 +189,8 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 	let Rows = crate::Rows::Bytes(&Read, Table::Keys)?;
 
 	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes).map_err(|Problem| {
-			format!("key `{}`: {Problem}", Key)
-		})
+		serde_json::from_slice(Bytes)
+			.map_err(|Problem| format!("key `{}`: {Problem}", Key))
 	})?;
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));

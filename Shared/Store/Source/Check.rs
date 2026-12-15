@@ -25,7 +25,6 @@ use std::path::Path;
 
 use redb::{ReadableDatabase, ReadableTable};
 use serde::{Deserialize, Serialize};
-
 use bbtree::unsync::BBTreeMap;
 
 use crate::Table;
@@ -115,9 +114,13 @@ pub fn Defaults() -> Vec<Type> {
 		("Composition_Consistent", "Shared/Store::Composition", &["Composition", "Capability"], "every composition has an id and capabilities, and names existing capabilities"),
 
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
+
 		("Terminal_Consistent", "Shared/Store::Terminal", &["Terminal"], "every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps"),
+
 		("Every_Exit_Is_Modelled", "Shared/Store::Terminal", &["Terminal"], "every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line"),
+
 		("Machine_Terminal_States", "Shared/Store::Machine", &["Machine"], "every machine has an initial state and at least one terminal state (a state with no outgoing transition)"),
+		("Error_Consistent", "Shared/Store::Error", &["Error"], "every error contract has id, boundary, kind, code, when, recovery and gate"),
 	}
 }
 
@@ -162,16 +165,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		Rails.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
 
 	let Capabilities_By_Id:BBTreeMap<&str, &crate::Capability::Type> =
-		Capabilities
-			.iter()
-			.map(|Each| (Each.Id.as_str(), Each))
-			.collect();
+		Capabilities.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
 
 	let Compositions_By_Id:BBTreeMap<&str, &crate::Composition::Type> =
-		Compositions
-			.iter()
-			.map(|Each| (Each.Id.as_str(), Each))
-			.collect();
+		Compositions.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
 
 	let Manifests_By_Composition:BBTreeMap<&str, &crate::Manifest::Type> =
 		Manifests
@@ -563,10 +560,24 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Terminals = crate::Terminal::Read(Store).unwrap_or_default();
 
 	for Terminal in &Terminals {
-		let Fields = [&Terminal.Id, &Terminal.Owner, &Terminal.Kind, &Terminal.Trigger, &Terminal.Code, &Terminal.Gate];
+		let Fields = [
+			&Terminal.Id,
+			&Terminal.Owner,
+			&Terminal.Kind,
+			&Terminal.Trigger,
+			&Terminal.Code,
+			&Terminal.Gate,
+		];
 
-		if Fields.iter().any(|Each| Each.is_empty()) || Terminal.Cleanup.iter().any(|Each| Each.is_empty()) {
-			Out.push(One("Terminal_Consistent", &Terminal.Id, "Error", "terminal is missing a field or has an empty cleanup step"));
+		if Fields.iter().any(|Each| Each.is_empty())
+			|| Terminal.Cleanup.iter().any(|Each| Each.is_empty())
+		{
+			Out.push(One(
+				"Terminal_Consistent",
+				&Terminal.Id,
+				"Error",
+				"terminal is missing a field or has an empty cleanup step",
+			));
 		}
 	}
 
@@ -578,7 +589,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 					if Path.is_dir() {
 						Walk(&Path, Out);
-					} else if Path.extension().is_some_and(|Each| Each == "rs" || Each == "ts") {
+					} else if Path
+						.extension()
+						.is_some_and(|Each| Each == "rs" || Each == "ts")
+					{
 						Out.push(Path);
 					}
 				}
@@ -597,15 +611,25 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			"Shutdown::Exit::Fn(",
 		];
 
-		for Element in ["Element/Mountain/Source", "Element/SideCar/Source", "Element/Cocoon/Source"] {
+		for Element in [
+			"Element/Mountain/Source",
+			"Element/SideCar/Source",
+			"Element/Cocoon/Source",
+		] {
 			let mut Files = Vec::new();
 
 			Walk(&Root.join(Element), &mut Files);
 
 			for File in Files {
-				let Ok(Text) = std::fs::read_to_string(&File) else { continue };
+				let Ok(Text) = std::fs::read_to_string(&File) else {
+					continue;
+				};
 
-				let Relative = File.strip_prefix(Root).unwrap_or(&File).display().to_string();
+				let Relative = File
+					.strip_prefix(Root)
+					.unwrap_or(&File)
+					.display()
+					.to_string();
 
 				if Relative.ends_with("Binary/Shutdown/Exit.rs") {
 					continue;
@@ -620,7 +644,13 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						let At = format!("{}:{}", Relative, Index + 1);
 
 						if !Terminals.iter().any(|Each| Each.Trigger == At) {
-							Out.push(One("Every_Exit_Is_Modelled", &At, "Error", "exit boundary is not modelled: add a Terminal row with this trigger"));
+							Out.push(One(
+								"Every_Exit_Is_Modelled",
+								&At,
+								"Error",
+								"exit boundary is not modelled: add a \
+								 Terminal row with this trigger",
+							));
 						}
 					}
 				}
@@ -630,16 +660,21 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Machines = crate::Machine::Read(Store).unwrap_or_default();
 
-	let mut Families:std::collections::BTreeMap<String, Vec<&crate::Machine::Type>> = std::collections::BTreeMap::new();
+	let mut Families:std::collections::BTreeMap<
+		String,
+		Vec<&crate::Machine::Type>,
+	> = std::collections::BTreeMap::new();
 
 	for One in &Machines {
 		Families.entry(One.Machine.clone()).or_default().push(One);
 	}
 
 	for (Name, Rows) in &Families {
-		let mut Froms:std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
+		let mut Froms:std::collections::BTreeSet<&str> =
+			std::collections::BTreeSet::new();
 
-		let mut Tos:std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
+		let mut Tos:std::collections::BTreeSet<&str> =
+			std::collections::BTreeSet::new();
 
 		for One in Rows {
 			Froms.insert(One.From.as_str());
@@ -650,13 +685,33 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let Initial = Tos.iter().any(|Each| !Froms.contains(Each));
 
 		if !Initial {
-			Out.push(One("Machine_Terminal_States", Name, "Error", "machine has no initial state (every state has an outgoing transition)"));
+			Out.push(One(
+				"Machine_Terminal_States",
+				Name,
+				"Error",
+				"machine has no initial state (every state has an outgoing \
+				 transition)",
+			));
 		}
 
 		let Terminal = Tos.iter().any(|Each| !Froms.contains(Each));
 
 		if !Terminal {
-			Out.push(One("Machine_Terminal_States", Name, "Error", "machine has no terminal state (every state has an outgoing transition)"));
+			Out.push(One(
+				"Machine_Terminal_States",
+				Name,
+				"Error",
+				"machine has no terminal state (every state has an outgoing \
+				 transition)",
+			));
+		}
+	}
+
+	for Each_Error in crate::Error::Read(Store).unwrap_or_default() {
+		let Fields = [&Each_Error.Id, &Each_Error.Boundary, &Each_Error.Kind, &Each_Error.Code, &Each_Error.When, &Each_Error.Recovery, &Each_Error.Gate];
+
+		if Fields.iter().any(|Each| Each.is_empty()) {
+			Out.push(One("Error_Consistent", &Each_Error.Id, "Error", "error contract is missing a field"));
 		}
 	}
 
@@ -860,9 +915,8 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 	let Rows = crate::Rows::Bytes(&Read, Table::Check)?;
 
 	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes).map_err(|Problem| {
-			format!("check `{}`: {Problem}", Key)
-		})
+		serde_json::from_slice(Bytes)
+			.map_err(|Problem| format!("check `{}`: {Problem}", Key))
 	})?;
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
@@ -920,9 +974,8 @@ pub fn Read_Diagnostics(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Rows = crate::Rows::Bytes(&Read, Table::Diagnostic)?;
 
 	let mut Out:Vec<Diagnostic> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes).map_err(|Problem| {
-			format!("diagnostic `{}`: {Problem}", Key)
-		})
+		serde_json::from_slice(Bytes)
+			.map_err(|Problem| format!("diagnostic `{}`: {Problem}", Key))
 	})?;
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
