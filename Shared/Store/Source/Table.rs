@@ -229,3 +229,7 @@ pub const Env:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One round of the loop: round, input digest, state hash, settled.
 pub const Round:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Round");
+
+/// One external reference model: id, source, path, concepts, family.
+pub const Reference:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Reference");

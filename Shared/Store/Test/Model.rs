@@ -304,6 +304,9 @@ fn the_store_requirements_projection_is_current() {
 		)
 		.expect("writes env keys");
 
+		Store::Reference::Write(&Store, &Store::Reference::Defaults())
+			.expect("writes references");
+
 		let Keys = Store::Keys::Collect(&Store).expect("collects keys");
 
 		Store::Keys::Write(&Store, &Keys).expect("writes keys");
