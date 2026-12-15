@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `7c225662f0815745921a265cde72d0a7eb54eb9cbb2b0f36986e4e30a9f139b2`
+digest: `f4fed23fafeb5afc7cb902e83cc1065d5c36b3bd03cfde826806ada0fa3d3c5a`
 
 | Family | Id | Source |
 |---|---|---|
@@ -27,6 +27,7 @@ digest: `7c225662f0815745921a265cde72d0a7eb54eb9cbb2b0f36986e4e30a9f139b2`
 | Check | Reducer_Consistent | Check |
 | Check | Requirement_Consistent | Check |
 | Check | Route_Consistent | Check |
+| Check | Selection_Consistent | Check |
 | Check | Subscription_Consistent | Check |
 | Check | Terminal_Consistent | Check |
 | Composition | Desktop+Sky | Composition |
@@ -99,6 +100,7 @@ digest: `7c225662f0815745921a265cde72d0a7eb54eb9cbb2b0f36986e4e30a9f139b2`
 | Route | workbench.action.files.save | Route |
 | Route | workbench.action.openWalkthrough | Route |
 | Route | workbench.action.reloadWindow | Route |
+| Selection | Active | Selection |
 | Terminal | AppBuildPanic | Terminal |
 | Terminal | CocoonBootstrapFatal | Terminal |
 | Terminal | CocoonExit0 | Terminal |

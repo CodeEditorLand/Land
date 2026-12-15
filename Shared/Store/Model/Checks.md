@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `a5df1a1e3eb3443eb95c91cfc2c600e6a9388f35edc043f04ce1d017f6ca7b24`
+digest: `dac7205a64eb9131b75343abfe8a75df097bda40918e4c528f9c4f081f8a3e99`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -24,5 +24,6 @@ digest: `a5df1a1e3eb3443eb95c91cfc2c600e6a9388f35edc043f04ce1d017f6ca7b24`
 | Reducer_Consistent | Shared/Store::Reducer | Error | the Reducer table equals Reducer::Defaults() ids |
 | Requirement_Consistent | Shared/Store::Requirement | Error | every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived) |
 | Route_Consistent | Shared/Store::Route | Error | every route names a handler and owner, and an existing capability when set |
+| Selection_Consistent | Shared/Store::Selection | Error | every selection has an id and a composition |
 | Subscription_Consistent | Shared/Store::Subscription | Error | every compiled capability has a rail and a Cfg subscription |
 | Terminal_Consistent | Shared/Store::Terminal | Error | every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps |

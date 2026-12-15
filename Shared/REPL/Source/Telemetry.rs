@@ -96,10 +96,10 @@ pub fn Endpoint() -> String {
 }
 
 /// Point the pipe at another collector for the rest of the session.
-pub fn Set_Endpoint(Url:&str) -> Result<(), String> {
-	let Url = Url.trim().trim_end_matches('/');
+pub fn Set_Endpoint(URL:&str) -> Result<(), String> {
+	let URL = URL.trim().trim_end_matches('/');
 
-	if Url.is_empty() {
+	if URL.is_empty() {
 		return Err(String::from("an endpoint needs a URL"));
 	}
 
@@ -107,7 +107,7 @@ pub fn Set_Endpoint(Url:&str) -> Result<(), String> {
 
 	let mut Guard = Store.lock().unwrap_or_else(|Each| Each.into_inner());
 
-	*Guard = Url.to_string();
+	*Guard = URL.to_string();
 
 	Ok(())
 }

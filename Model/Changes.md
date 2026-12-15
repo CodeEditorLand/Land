@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `1a373a5ddcf77d1ac908f39f72c9cfb83ef5d1c151d65d22d4510610cdfe9ac9`
+digest: `800536ed9dd79895f98b431d6f459280447953e9c30637f5d1d926231f2cf043`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -156,6 +156,7 @@ digest: `1a373a5ddcf77d1ac908f39f72c9cfb83ef5d1c151d65d22d4510610cdfe9ac9`
 | 353e94f57a56 | Model/Changes.md | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
 | 66d7e7ac5e93 | Model/Changes.md | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | landed | cargo test -p Build |
 | 7dbe9be70080 | Model/Changes.md | SPIKE-Family slice 2: Eval arm, Model::Family renderer and Projector recipe generated from the Family! descriptor; Errors.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 883663a0dee9 | Model/Changes.md | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 943c4ade1f9f | Model/Changes.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | aa79bb77e698 | Model/Changes.md | SPIKE-Family slice 3: Need converted to Family! (second family; manual Need loops removed from Check::Run/Keys::Collect/Check::Defaults); Needs.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 7b952de8760a | Shared/Build/Cargo.toml | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
@@ -191,6 +192,7 @@ digest: `1a373a5ddcf77d1ac908f39f72c9cfb83ef5d1c151d65d22d4510610cdfe9ac9`
 | 285a0d9d7a49 | Shared/Store/Model/Changes.md | SPIKE-Family slice 2: Eval arm, Model::Family renderer and Projector recipe generated from the Family! descriptor; Errors.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 42536c221fdd | Shared/Store/Model/Changes.md | SPIKE-Family slice 3: Need converted to Family! (second family; manual Need loops removed from Check::Run/Keys::Collect/Check::Defaults); Needs.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 81d05eb9258e | Shared/Store/Model/Changes.md | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | landed | cargo test -p Build |
+| afe3c191c1f0 | Shared/Store/Model/Changes.md | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | cbbd9a69c179 | Shared/Store/Model/Changes.md | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
 | d8c713506197 | Shared/Store/Model/Changes.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 2075292fd9ab | Shared/Store/Model/Checks.md | PROTECT: Need_Consistent check (Need has Use/reason/gate and a Need key); Checks.md regenerated | landed | cargo test -p Build |
@@ -203,6 +205,7 @@ digest: `1a373a5ddcf77d1ac908f39f72c9cfb83ef5d1c151d65d22d4510610cdfe9ac9`
 | e6a3b21dc316 | Shared/Store/Model/Checks.md | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | landed | cargo test -p Build |
 | 868a652afd05 | Shared/Store/Model/Diagnostics.md | Model pipe escaping + Projection_Tables + consistency checks (Declared status, capability feature name); projections regenerated | landed | cargo test -p Build |
 | 37fb2e7b2eac | Shared/Store/Model/Errors.md | SPIKE-Family slice 3: Need converted to Family! (second family; manual Need loops removed from Check::Run/Keys::Collect/Check::Defaults); Needs.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
+| c8c208d72994 | Shared/Store/Model/Errors.md | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 60e249388182 | Shared/Store/Model/Features.md | Type-powered features follow-up: Test/Model seeds Feature defaults only when empty so derived rows survive; Features.md projections regenerated from derived rows | landed | cargo test -p Build |
 | 9ed2f973d5ff | Shared/Store/Model/Features.md | Type-powered features: Feature.Type (VSCode schema module#Name), Feature::Derive from Capability+Route+Schema (holes explicit), Feature::Derive reducer, Feature_Consistent checks Type in Schema, Features.md Type column, REPL type display | landed | cargo test -p Build |
 | ba835186afcb | Shared/Store/Model/Features.md | Tuple: Feature rows for DocumentService and Window (Mountain, Rail::Reduce, Mountain/Macro, Rails_Current, Capability rails) + REPL features [filter] | landed | cargo test -p Build |
@@ -211,6 +214,7 @@ digest: `1a373a5ddcf77d1ac908f39f72c9cfb83ef5d1c151d65d22d4510610cdfe9ac9`
 | 712f95e4fc5e | Shared/Store/Model/Keys.md | SPIKE-Family slice 3: Need converted to Family! (second family; manual Need loops removed from Check::Run/Keys::Collect/Check::Defaults); Needs.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 7afad1324ee1 | Shared/Store/Model/Keys.md | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | 8b52cf558abc | Shared/Store/Model/Keys.md | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | landed | cargo test -p Build |
+| 93c361a9147c | Shared/Store/Model/Keys.md | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | a27be8a25ef7 | Shared/Store/Model/Keys.md | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
 | c87e4eefdb09 | Shared/Store/Model/Keys.md | SPIKE-Family slice 1: Family! declaration macro (Descriptor, Write_Rows/Read_Rows, All registry); Error converted to one declaration; Check::Derive; Every_Family_Has_A_Consistent_Check + Every_Check_Has_An_Evaluator; Keys via Family::All | landed | cargo test -p Store --test Model && cargo test -p Build |
 | edb1915b185b | Shared/Store/Model/Keys.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
@@ -273,6 +277,7 @@ digest: `1a373a5ddcf77d1ac908f39f72c9cfb83ef5d1c151d65d22d4510610cdfe9ac9`
 | edae66960dd4 | Shared/Store/Source/Check.rs | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | f53d632930f6 | Shared/Store/Source/Check.rs | Consistency checks: Check_Consistent, Reducer_Consistent, Route_Consistent; Checks.md regenerated | landed | cargo test -p Build |
 | f88591e4f5ec | Shared/Store/Source/Check.rs | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | landed | cargo test -p Build |
+| fefd2619b422 | Shared/Store/Source/Check.rs | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 5396f16315ea | Shared/Store/Source/Claim.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | c8ec41a8a4bf | Shared/Store/Source/Command.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 5062033c16f9 | Shared/Store/Source/Composition.rs | Compiled absence: Capability/Composition/Manifest records; cfg flags and cfg-gated Routes() from the selected composition; Headless forbids relay tokens; Scan_Binary byte scan | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
@@ -289,12 +294,14 @@ digest: `1a373a5ddcf77d1ac908f39f72c9cfb83ef5d1c151d65d22d4510610cdfe9ac9`
 | aa0ebe4e461e | Shared/Store/Source/Error.rs | Error spike: Store::Error contracts (11 boundary errors) + REPL errors command | landed | cargo test -p Build |
 | 319fecf1d8fe | Shared/Store/Source/Eval.rs | SPIKE-Family slice 2: Eval arm, Model::Family renderer and Projector recipe generated from the Family! descriptor; Errors.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 4bece1dcd252 | Shared/Store/Source/Eval.rs | Tuple: Store::Eval Element/<family> filters (features\|reducers\|routes\|capabilities\|requirements\|all) + REPL eval Mountain routes | landed | cargo test -p Build |
+| 5626e1cc4570 | Shared/Store/Source/Eval.rs | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 728e8c07921f | Shared/Store/Source/Eval.rs | PROTECT slice 1: Store::Need (tool->Use/Reason/Gate), Keys family Need, Eval Need, REPL needs; ast-grep need seeded | landed | cargo test -p Build |
 | 9f7bd36bf7da | Shared/Store/Source/Eval.rs | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
 | cfffb6358020 | Shared/Store/Source/Eval.rs | Tuple: Store::Eval::Fn (eval a key to its value: Element rows or Family/Id record) + store eval verb + REPL eval delegates | landed | cargo test -p Build |
 | 228652b2f12d | Shared/Store/Source/Family.rs | SPIKE-Family slice 3: Need converted to Family! (second family; manual Need loops removed from Check::Run/Keys::Collect/Check::Defaults); Needs.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 57d5155beefa | Shared/Store/Source/Family.rs | SPIKE-Family slice 2: Eval arm, Model::Family renderer and Projector recipe generated from the Family! descriptor; Errors.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
 | aab1ae273256 | Shared/Store/Source/Family.rs | SPIKE-Family slice 1: Family! declaration macro (Descriptor, Write_Rows/Read_Rows, All registry); Error converted to one declaration; Check::Derive; Every_Family_Has_A_Consistent_Check + Every_Check_Has_An_Evaluator; Keys via Family::All | landed | cargo test -p Store --test Model && cargo test -p Build |
+| fe75e3262442 | Shared/Store/Source/Family.rs | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 0dc8e4c23a1b | Shared/Store/Source/Feature.rs | REPL: shared telemetry crate (OTLP traces+logs, session span, error detail, flush, endpoint, counters) + REPL rename/telemetry toggle + separate REPL compose stack | landed | cargo test -p Store --test Model (3 passed); cargo build -p REPL -p Maintain |
 | 2330565d64cb | Shared/Store/Source/Feature.rs | Meaning-aware Feature.Type aliases + Rows! macro for Reducer/Check Defaults + REPL aliases | landed | cargo test -p Build |
 | 38193a657e91 | Shared/Store/Source/Feature.rs | ASCII normalisation: em dash/ellipsis replaced per normalize-write hook | landed | cargo build -p Store -p Maintain |
@@ -303,6 +310,7 @@ digest: `1a373a5ddcf77d1ac908f39f72c9cfb83ef5d1c151d65d22d4510610cdfe9ac9`
 | bc3c9ff61ebc | Shared/Store/Source/Feature.rs | Feature::Derive alias priority (Window -> IWindowsMainService) + Maintain projections refreshed after Feature::Derive/Keys::Collect reductions | landed | cargo test -p Build |
 | e3de5a8c37e1 | Shared/Store/Source/Feature.rs | Tuple: remove hand-authored Feature::Defaults (features seeded by Feature::Derive from Schema/Capability/Route) + REPL holes (feature type holes, stub routes, uncompiled capabilities) | landed | cargo test -p Build |
 | 47d084af9ad0 | Shared/Store/Source/Firewall.rs | REPL firewall: Store::Firewall Forms! table (name, Action Observe/Reduce/Write, help) -> Classify + generated Help; undeclared form refused before dispatch; REPL Help delegates | landed | cargo test -p Build |
+| 18485352f45f | Shared/Store/Source/Keys.rs | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 219c2f24fdc0 | Shared/Store/Source/Keys.rs | SPIKE-ErrorProbe: Error family in Keys (11 error keys); Keys.md regenerated | landed | cargo test -p Build |
 | 292e6d552dd4 | Shared/Store/Source/Keys.rs | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
 | 423ed886e7e3 | Shared/Store/Source/Keys.rs | SPIKE-Family slice 3: Need converted to Family! (second family; manual Need loops removed from Check::Run/Keys::Collect/Check::Defaults); Needs.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -414,6 +422,7 @@ digest: `1a373a5ddcf77d1ac908f39f72c9cfb83ef5d1c151d65d22d4510610cdfe9ac9`
 | bf3f4d4fae93 | Shared/Store/Source/Table.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
 | bfd596014d82 | Shared/Store/Source/Table.rs | PROTECT slice 1: Store::Need (tool->Use/Reason/Gate), Keys family Need, Eval Need, REPL needs; ast-grep need seeded | landed | cargo test -p Build |
 | d11492786268 | Shared/Store/Source/Table.rs | Reducer/Feature records: store registry of reducers (Derive/Reduce, reads, writes) and features (capability, reducer, macro, checks, rails); projections Reducers.md/Features.md; REPL reducers/features read store | landed | cargo test -p Store --test Model |
+| 598ee37ab421 | Shared/Store/Source/Terminal.rs | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 5d45a191ef09 | Shared/Store/Source/Terminal.rs | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
 | 26f0af2731b1 | Shared/Store/Source/Verifier.rs | Tuple: Store::Verifier::Fn (artefact gate shared by store verify and REPL; writes manifest:verify receipt; returns clean+report) + REPL verify <composition> <binary> | landed | cargo test -p Build |
 | 181c96a7997a | Shared/Store/Test/Model.rs | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
