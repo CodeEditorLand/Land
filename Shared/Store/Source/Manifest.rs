@@ -212,3 +212,93 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+/// The measured comparison of a built binary against an expected manifest.
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
+pub struct Report {
+	pub Composition:String,
+
+	pub Binary_Bytes:u64,
+
+	pub Forbidden_Hits:Vec<String>,
+
+	pub Missing_Included:Vec<String>,
+
+	pub Missing_Tokens:Vec<String>,
+}
+
+impl Report {
+	pub fn Clean(&self) -> bool {
+		self.Forbidden_Hits.is_empty()
+			&& self.Missing_Included.is_empty()
+			&& self.Missing_Tokens.is_empty()
+	}
+}
+
+fn Contains(Bytes:&[u8], Needle:&str) -> bool {
+	let Needle = Needle.as_bytes();
+
+	!Needle.is_empty() && Bytes.windows(Needle.len()).any(|Each| Each == Needle)
+}
+
+/// Measure a built binary against a manifest and the capabilities it declares:
+/// forbidden tokens must be absent; included route commands and the tokens of included
+/// capabilities must be present. Plain Rust byte scan, no external tool.
+pub fn Verify(
+	Manifest:&Type,
+	Capabilities:&[crate::Capability::Type],
+	Binary:&Path,
+) -> Result<Report, String> {
+	let Bytes = std::fs::read(Binary)
+		.map_err(|Each| format!("{}: {Each}", Binary.display()))?;
+
+	let Forbidden_Hits:Vec<String> = Manifest
+		.Forbidden
+		.iter()
+		.filter(|Token| Contains(&Bytes, Token))
+		.cloned()
+		.collect();
+
+	let mut Missing_Included:Vec<String> = Vec::new();
+
+	for Item in &Manifest.Included {
+		if let Some(Rest) = Item.strip_prefix("route:") {
+			let Command = Rest.split('|').next().unwrap_or("");
+
+			if !Contains(&Bytes, Command) {
+				Missing_Included.push(Item.clone());
+			}
+		}
+	}
+
+	let mut Missing_Tokens:Vec<String> = Vec::new();
+
+	for Capability in Capabilities {
+		let Included = Manifest
+			.Included
+			.iter()
+			.any(|Each| *Each == format!("cap:{}", Capability.Id));
+
+		if !Included {
+			continue;
+		}
+
+		for Token in &Capability.Tokens {
+			if !Contains(&Bytes, Token) {
+				Missing_Tokens.push(Token.clone());
+			}
+		}
+	}
+
+	Ok(Report {
+		Composition:Manifest.Composition.clone(),
+
+		Binary_Bytes:Bytes.len() as u64,
+
+		Forbidden_Hits,
+
+		Missing_Included,
+
+		Missing_Tokens,
+	})
+}

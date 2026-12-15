@@ -142,3 +142,55 @@ fn the_store_requirements_projection_is_current() {
 			.expect("the manifests projection is current");
 	}
 }
+
+#[test]
+fn manifest_verify_names_leaks() {
+	let Dir = std::env::temp_dir().join("land-manifest-verify-probe");
+
+	let Capabilities = Store::Capability::Defaults();
+
+	let Routes = Store::Route::Defaults();
+
+	let Headless = Store::Composition::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Headless")
+		.expect("Headless composition");
+
+	let Manifest = Store::Manifest::Derive(&Headless, &Capabilities, &Routes);
+
+	std::fs::write(&Dir, b"clean binary with DocumentService only").expect("writes probe");
+
+	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir).expect("verifies");
+
+	assert!(Report.Clean(), "clean binary must pass: {Report:?}");
+
+	std::fs::write(&Dir, b"leaked sky://command/execute and CloseDocument").expect("writes probe");
+
+	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir).expect("verifies");
+
+	assert!(!Report.Clean());
+
+	assert!(Report.Forbidden_Hits.iter().any(|Each| Each == "sky://command/execute"));
+
+	assert!(Report.Forbidden_Hits.iter().any(|Each| Each == "CloseDocument"));
+
+	let Desktop = Store::Composition::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Desktop+Sky")
+		.expect("Desktop composition");
+
+	let Manifest = Store::Manifest::Derive(&Desktop, &Capabilities, &Routes);
+
+	std::fs::write(&Dir, b"binary with sky://command/execute and CloseDocument").expect("writes probe");
+
+	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir).expect("verifies");
+
+	assert!(Report.Forbidden_Hits.is_empty(), "Desktop must have no forbidden hits");
+
+	assert!(
+		Report.Missing_Included.iter().any(|Each| Each.contains("workbench.action.files.save")),
+		"missing included routes must be named: {Report:?}"
+	);
+
+	let _ = std::fs::remove_file(&Dir);
+}

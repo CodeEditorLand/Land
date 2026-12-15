@@ -49,6 +49,10 @@ fn main() {
 
 		Some("routes") => Routes(&Arguments),
 
+		Some("manifests") => Manifests(&Arguments),
+
+		Some("verify") => Verify(&Arguments),
+
 		Some("route") => Route(&Arguments),
 
 		Some("plan") => Plan(&Arguments),
@@ -92,6 +96,10 @@ fn Usage() -> ! {
 	eprintln!("store route <store>");
 
 	eprintln!("store routes <store>");
+
+	eprintln!("store manifests <store>");
+
+	eprintln!("store verify <store> <composition> <binary>");
 
 	eprintln!("store machines <store>");
 
@@ -307,6 +315,133 @@ fn Normalise(Arguments:&[String]) {
 
 			std::process::exit(1);
 		},
+	}
+}
+
+fn Manifests(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Manifest::Read(std::path::Path::new(&Arguments[1])) {
+		Ok(Rows) => {
+			println!("{} manifest(s)", Rows.len());
+
+			for Each in Rows {
+				println!(
+					"  {:<16} included {} forbidden {}",
+					Each.Composition,
+					Each.Included.len(),
+					Each.Forbidden.len()
+				);
+			}
+		},
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Verify(Arguments:&[String]) {
+	// store verify <store> <composition> <binary>
+	if Arguments.len() < 4 {
+		Usage();
+	}
+
+	let Store = std::path::Path::new(&Arguments[1]);
+
+	let Manifests = match Store::Manifest::Read(Store) {
+		Ok(Each) => Each,
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	};
+
+	let Manifest = match Manifests.iter().find(|Each| Each.Composition == Arguments[2]) {
+		Some(Each) => Each,
+
+		None => {
+			eprintln!("store: manifest `{}` is absent", Arguments[2]);
+
+			std::process::exit(1);
+		},
+	};
+
+	let Capabilities = Store::Capability::Read(Store).unwrap_or_default();
+
+	let Report = match Store::Manifest::Verify(Manifest, &Capabilities, std::path::Path::new(&Arguments[3])) {
+		Ok(Each) => Each,
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	};
+
+	let Clean = Report.Clean();
+
+	let Digest = Store::Model::Digest_Of(&format!(
+		"{}|{}|{:?}|{:?}|{:?}",
+		Report.Composition,
+		Report.Binary_Bytes,
+		Report.Forbidden_Hits,
+		Report.Missing_Included,
+		Report.Missing_Tokens
+	));
+
+	let Receipt = Store::Receipt::Type {
+		Element:String::from("Build"),
+
+		Id:format!("manifest:{}", Report.Composition),
+
+		Rule:String::from("manifest:verify"),
+
+		Revision:Report.Composition.clone(),
+
+		Output:Digest,
+
+		Gate:String::from("Manifest::Verify"),
+
+		Verdict:String::from(if Clean { "admitted" } else { "refused" }),
+	};
+
+	if let Err(Why) = Store::Receipt::Write(Store, &[Receipt], "manifest:verify", "receipts") {
+		eprintln!("store: {Why}");
+
+		std::process::exit(1);
+	}
+
+	println!(
+		"verify\t{} bytes {} forbidden_hits {} missing_included {} missing_tokens {} => {}",
+		Report.Composition,
+		Report.Binary_Bytes,
+		Report.Forbidden_Hits.len(),
+		Report.Missing_Included.len(),
+		Report.Missing_Tokens.len(),
+		if Clean { "admitted" } else { "refused" }
+	);
+
+	if !Clean {
+		for Each in Report.Forbidden_Hits.iter() {
+			println!("  forbidden present: {Each}");
+		}
+
+		for Each in Report.Missing_Included.iter() {
+			println!("  included missing: {Each}");
+		}
+
+		for Each in Report.Missing_Tokens.iter() {
+			println!("  token missing: {Each}");
+		}
+
+		std::process::exit(1);
 	}
 }
 
