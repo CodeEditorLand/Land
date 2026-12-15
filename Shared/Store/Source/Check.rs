@@ -106,7 +106,7 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Route_Consistent", "Shared/Store::Route", &["Route", "Capability"], "every route names a handler and owner, and an existing capability when set"),
 		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived)"),
-		("Capability_Consistent", "Shared/Store::Capability", &["Capability"], "every capability has an id and provider; a compiled capability has a land_cap_ feature and tokens"),
+		("Capability_Consistent", "Shared/Store::Capability", &["Capability"], "every capability has an id and provider; a compiled capability has a feature name and tokens"),
 		("Composition_Consistent", "Shared/Store::Composition", &["Composition", "Capability"], "every composition has an id and capabilities, and names existing capabilities"),
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
 	}
@@ -360,8 +360,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Out.push(One("Capability_Consistent", &Capability.Id, "Error", "capability is missing its id or provider"));
 		}
 
-		if Capability.Compiled && (!Capability.Feature.starts_with("land_cap_") || Capability.Tokens.is_empty()) {
-			Out.push(One("Capability_Consistent", &Capability.Id, "Error", "compiled capability needs a land_cap_ feature and tokens"));
+		if Capability.Compiled && (Capability.Feature.is_empty() || Capability.Tokens.is_empty()) {
+			Out.push(One("Capability_Consistent", &Capability.Id, "Error", "compiled capability needs a feature name and tokens"));
 		}
 	}
 
