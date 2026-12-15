@@ -98,6 +98,12 @@ Recipes! {
 	Diagnostics("Diagnostics"),
 
 	Keys("Keys"),
+
+	Receipts("Receipts"),
+
+	Schemas("Schemas"),
+
+	Conditions("Conditions"),
 }
 
 /// Render one projection by recipe from the store's tables.
@@ -251,6 +257,20 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		Recipe::Changes => {
 			let Rows = crate::Change::Read(Store).unwrap_or_default();
 
+			// A per-Element projection shows only that Element's rows: the
+			// journal is one table, each Element's Model/Changes.md is the
+			// slice of it whose subject lives under Element/<X>/.
+			let Rows:Vec<crate::Change::Type> =
+				if Element == "Land" || Element == "Store" {
+					Rows
+				} else {
+					let Prefix = format!("Element/{Element}/");
+
+					Rows.into_iter()
+						.filter(|Each| Each.Path.starts_with(&Prefix))
+						.collect()
+				};
+
 			Model::Changes(Element, "working-tree", &Rows)
 		},
 
@@ -265,6 +285,24 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 				crate::Check::Read_Diagnostics(Store).unwrap_or_default();
 
 			Model::Diagnostics(Element, "working-tree", &Rows)
+		},
+
+		Recipe::Schemas => {
+			let Rows = crate::Schema::Read(Store).unwrap_or_default();
+
+			Model::Schemas(Element, "working-tree", &Rows)
+		},
+
+		Recipe::Conditions => {
+			let Rows = crate::Condition::Read(Store).unwrap_or_default();
+
+			Model::Conditions(Element, "working-tree", &Rows)
+		},
+
+		Recipe::Receipts => {
+			let Rows = crate::Receipt::Read(Store).unwrap_or_default();
+
+			Model::Receipts(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Keys => {

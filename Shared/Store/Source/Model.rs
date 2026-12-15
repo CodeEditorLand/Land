@@ -111,6 +111,55 @@ pub fn Family(
 	Render(Element, Family.Title, Revision, &Headers, &Table)
 }
 
+/// Render the VSCode declarations table (Id, Kind, Side, Module:Line).
+pub fn Schemas(
+	Element:&str,
+
+	Revision:&str,
+
+	Rows:&[crate::Schema::Type],
+) -> String {
+	let Headers = ["Id", "Kind", "Side", "Module:Line"];
+
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.Kind.clone(),
+				Each.Side.clone(),
+				format!("{}:{}", Each.Module, Each.Line.unwrap_or(0)),
+			]
+		})
+		.collect();
+
+	Render(Element, "Schemas", Revision, &Headers, &Table)
+}
+
+/// Render the host-condition sites (Kind, Expression, Module:Line).
+pub fn Conditions(
+	Element:&str,
+
+	Revision:&str,
+
+	Rows:&[crate::Condition::Type],
+) -> String {
+	let Headers = ["Kind", "Expression", "Module:Line"];
+
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| {
+			vec![
+				Each.Kind.clone(),
+				Each.Expression.clone(),
+				format!("{}:{}", Each.Module, Each.Line.unwrap_or(0)),
+			]
+		})
+		.collect();
+
+	Render(Element, "Conditions", Revision, &Headers, &Table)
+}
+
 /// Render one projection from record values and a plan.
 pub fn Table(Plan:&Plan, Revision:&str, Rows:&[serde_json::Value]) -> String {
 	let Headers:Vec<&str> =
