@@ -51,6 +51,8 @@ fn main() {
 
 		Some("rails") => Rails(&Arguments),
 
+		Some("project") => Project(&Arguments),
+
 		Some("select") => Select(&Arguments),
 
 		Some("subscriptions") => Subscriptions(&Arguments),
@@ -106,6 +108,8 @@ fn Usage() -> ! {
 	eprintln!("store route <store>");
 
 	eprintln!("store routes <store>");
+
+	eprintln!("store project <store> <element> <dir>");
 
 	eprintln!("store rails <store>");
 
@@ -401,6 +405,41 @@ fn Composition(Arguments:&[String]) {
 		Store::Model::Digest_Of(&Text),
 		Changed
 	);
+}
+
+fn Project(Arguments:&[String]) {
+	// store project <store> <element> <dir>
+	if Arguments.len() < 4 {
+		Usage();
+	}
+
+	let Store = std::path::Path::new(&Arguments[1]);
+
+	let Dir = std::path::Path::new(&Arguments[3]);
+
+	match Arguments[2].as_str() {
+		"Mountain" => {
+			let Rows = Store::Route::Read(Store).unwrap_or_default();
+
+			let Text = Store::Model::Routes("Mountain", "working-tree", &Rows);
+
+			match Store::Model::Write(Dir, "Commands.md", &Text) {
+				Ok(At) => println!("project\tprojected {}", At.display()),
+
+				Err(Why) => {
+					eprintln!("store: {Why}");
+
+					std::process::exit(1);
+				},
+			}
+		},
+
+		Other => {
+			eprintln!("store: unknown element `{Other}` (expected `Mountain`)");
+
+			std::process::exit(1);
+		},
+	}
 }
 
 fn Rails(Arguments:&[String]) {
