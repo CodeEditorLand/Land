@@ -79,6 +79,13 @@ pub const Specs:&[Spec] = &[
 		Gate:"service_metadata_is_keyed_by_projection",
 	},
 	Spec {
+		Id:"Mountain_Commands_Derived",
+		Subject:"Element/Mountain/Command",
+		Predicate:"No_Literal_Command_Ids",
+		Expected:"VS Code command ids come from the generated Registry (Knowledge.redb)",
+		Gate:"cargo test -p Build",
+	},
+	Spec {
 		Id:"One_Way_Dependencies",
 		Subject:"Build/workspace",
 		Predicate:"Shared_Depends_On_No_Element",
@@ -250,6 +257,32 @@ mod Requirements_Test {
 			.collect();
 
 		assert!(Bad.is_empty(), "Shared crates depending on an Element: {Bad:?}");
+	}
+
+	#[test]
+	fn mountain_commands_come_from_store() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+		let Bootstrap = std::fs::read_to_string(
+			Root.join("Element/Mountain/Source/Command/Bootstrap.rs"),
+		)
+		.unwrap_or_default();
+
+		for Forbidden in ["\"workbench.action.", "\"editor.action.", "\"vscode.open"] {
+			assert!(
+				!Bootstrap.contains(Forbidden),
+				"literal command id {Forbidden} remains in Mountain/Bootstrap.rs"
+			);
+		}
+
+		let Registry =
+			std::fs::read_to_string(Root.join("Element/Mountain/Source/Command/Registry.rs"))
+				.unwrap_or_default();
+
+		assert!(
+			Registry.contains("OUT_DIR"),
+			"Mountain Command/Registry.rs must include the generated registry"
+		);
 	}
 
 	#[test]

@@ -3,7 +3,7 @@
 # Build - Requirements
 
 revision: `working-tree`
-digest: `17b3200ddc883e3a42dc397769ab641dc4263a8ccad006ab7fc942ba0e4e06fd`
+digest: `70069263f290d657c891a68a199b8b8c6ca054d14d82b0bc47b0c003a47188fe`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -13,5 +13,6 @@ digest: `17b3200ddc883e3a42dc397769ab641dc4263a8ccad006ab7fc942ba0e4e06fd`
 | Deterministic_Emitter | Shared/Store::Derive | Tokens_And_Text_Agree | Declared | the_projection_says_what_the_macro_says |
 | No_JSON_Facts | Build/facts | Facts_Live_In_Redb | Declared | cargo test -p Build |
 | Per_Projection_Metadata | Build/metadata | Metadata_Keyed_By_Projection | Declared | service_metadata_is_keyed_by_projection |
+| Mountain_Commands_Derived | Element/Mountain/Command | No_Literal_Command_Ids | Declared | cargo test -p Build |
 | One_Way_Dependencies | Build/workspace | Shared_Depends_On_No_Element | Declared | cargo test -p Build |
 | No_Scripts | Build/languages | Rust_Only | Declared | cargo test -p Build |
