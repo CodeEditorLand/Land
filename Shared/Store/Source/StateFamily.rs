@@ -24,6 +24,7 @@ crate::Family! {
 	Table: StateFamily,
 
 	Title: "StateFamilies",
+
 	Keys: Summary,
 
 	Fields {
@@ -36,7 +37,7 @@ crate::Family! {
 		Members: Vec<String>,
 	},
 
-	Key: |Each: &Type| format!("{}#{}", Each.Module, Each.Name),
+	Key: |Each: &Type| Each.Name.clone(),
 
 	Defaults: Vec::new(),
 
