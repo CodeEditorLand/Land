@@ -95,6 +95,9 @@ pub mod Reduce;
 
 pub mod Rail;
 
+#[cfg(feature = "Query")]
+pub mod Query;
+
 pub mod Requirement;
 
 pub mod Route;

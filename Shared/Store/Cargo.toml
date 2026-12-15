@@ -18,9 +18,14 @@ sha2 = { workspace = true }
 syn = { workspace = true }
 toml = { workspace = true }
 REPL = { path = "../REPL", optional = true }
+salsa = { workspace = true, optional = true }
 
 [features]
 default = []
+# The in-process derivation graph: tracked queries over the rows a caller
+# captured from redb. Off by default so a consumer that only reads pays
+# nothing; `Mountain`'s build script and `Maintain`'s `Ask` enable it.
+Query = ["dep:salsa"]
 # Internal development/research only: instrument the redb layer into the REPL
 # telemetry pipe. Product builds (Mountain, Wind, Cocoon, ...) never enable
 # this, so no REPL code is compiled into the shipped editor.
@@ -33,6 +38,11 @@ path = "Test/Round.rs"
 [[test]]
 name = "Model"
 path = "Test/Model.rs"
+
+[[test]]
+name = "Query"
+path = "Test/Query.rs"
+required-features = ["Query"]
 
 # The tool a shell build calls: a non-Rust Element can publish through it, which is
 # what keeps the daisy chain from stopping at the first pnpm-driven Element.

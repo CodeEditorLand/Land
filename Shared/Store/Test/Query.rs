@@ -1,0 +1,108 @@
+//! # Query: the graph memoises and invalidates
+//!
+//! Two questions over one capture must run the derivation once; a changed
+//! capture must run it again. The counter is the evidence: a memoised call
+//! leaves it where it was, and a new input moves it.
+
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+use Store::Publish::Published;
+use Store::Query::{Artefact, Cfg, Database, Tables};
+
+static RUNS:AtomicUsize = AtomicUsize::new(0);
+
+#[salsa::tracked]
+fn Counted(
+	Database:&dyn Database::Db,
+
+	Input:Tables::Struct,
+) -> usize {
+	RUNS.fetch_add(1, Ordering::SeqCst);
+
+	Input.Artefacts(Database).len()
+}
+
+fn Row(Element:&str, Kind:&str, Digest:&str) -> Published {
+	Published {
+		Element:Element.to_string(),
+
+		Kind:Kind.to_string(),
+
+		At:format!("Element/{Element}/Target/{Kind}"),
+
+		Digest:Digest.to_string(),
+
+		Variant:String::new(),
+	}
+}
+
+#[test]
+fn a_second_question_over_the_same_capture_does_not_run_again() {
+	RUNS.store(0, Ordering::SeqCst);
+
+	let mut Database = Database::Store::default();
+
+	let Input = Tables::Struct::new(
+		&Database,
+		Vec::new(),
+		Vec::new(),
+		vec![Row("Rest", "Tree", "aaaa")],
+	);
+
+	assert_eq!(Counted(&Database, Input), 1);
+	assert_eq!(RUNS.load(Ordering::SeqCst), 1);
+
+	assert_eq!(Counted(&Database, Input), 1);
+	assert_eq!(
+		RUNS.load(Ordering::SeqCst),
+		1,
+		"a memoised query must not run again"
+	);
+
+	// A changed capture is a new input, so the query runs again.
+	Input.set_Artefacts(
+		&mut Database,
+		vec![Row("Rest", "Tree", "aaaa"), Row("Sky", "Pages", "bbbb")],
+	);
+
+	assert_eq!(Counted(&Database, Input), 2);
+	assert_eq!(RUNS.load(Ordering::SeqCst), 2);
+}
+
+#[test]
+fn artefact_answers_are_key_ordered_and_one_finds_by_element_and_kind() {
+	let Database = Database::Store::default();
+
+	let Input = Tables::Struct::new(
+		&Database,
+		Vec::new(),
+		Vec::new(),
+		vec![
+			Row("Sky", "Pages", "bbbb"),
+			Row("Rest", "Tree", "aaaa"),
+		],
+	);
+
+	let All = Artefact::All(&Database, Input);
+
+	assert_eq!(All[0].Element, "Rest");
+	assert_eq!(All[1].Element, "Sky");
+
+	let One = Artefact::One(&Database, Input, "Rest".to_string(), "Tree".to_string());
+
+	assert_eq!(One.as_ref().map(|Each| Each.Digest.as_str()), Some("aaaa"));
+
+	assert!(Artefact::One(&Database, Input, "Rest".to_string(), "Pages".to_string()).is_none());
+}
+
+#[test]
+fn cfg_query_agrees_with_the_one_implementation() {
+	let Database = Database::Store::default();
+
+	let Input = Tables::Struct::new(&Database, Vec::new(), Vec::new(), Vec::new());
+
+	assert_eq!(
+		Cfg::Fn(&Database, Input).as_str(),
+		Store::Emit::Cfg_Flags_From(&[], &[]).as_str()
+	);
+}

@@ -255,6 +255,11 @@ vergen = { version = "9.1.0" }
 tempfile = { version = "3.27.0" }
 tokio-test = { version = "0.4.5" }
 
+# --- Views -------------------------------------------------------------------
+# The view layer only: a generated document is rendered through a Topcoat view
+# rather than written out as a bare string. No router, no server, no assets.
+topcoat = { version = "0.12.1", default-features = false, features = ["view"] }
+
 [workspace.metadata]
 [workspace.metadata.docs.rs]
 cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
