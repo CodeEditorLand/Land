@@ -1,0 +1,48 @@
+# ===========================================================================
+# Land REPL Telemetry - separate stack
+# ---------------------------------------------------------------------------
+# An OpenTelemetry Collector in front of Jaeger for the REPL
+# (`Maintain Repl`). Traces go to Jaeger (UI :16686); traces and logs are
+# also written as JSONL into the named volume `Land-Repl-Telemetry` and
+# streamed to the collector's stdout (`docker compose logs -f Collector`).
+# Nothing is written into the repository.
+#
+# Usage:
+#     docker compose -f Land/Container/Repl.yaml up -d
+#     open http://127.0.0.1:16686
+#     docker compose -f Land/Container/Repl.yaml logs -f Collector
+#     docker run --rm -v land_repl-telemetry:/otel alpine ls -l /otel
+#
+# Tear down:
+#     docker compose -f Land/Container/Repl.yaml down
+# ===========================================================================
+
+services:
+    Collector:
+        image: otel/opentelemetry-collector-contrib:latest
+        container_name: Land-Repl-Collector
+        restart: unless-stopped
+        user: "0:0"
+        command: ["--config=/etc/otel/Collector.yaml"]
+        ports:
+            - "127.0.0.1:4318:4318"
+            - "127.0.0.1:4317:4317"
+        volumes:
+            - ./ReplCollector.yaml:/etc/otel/Collector.yaml:ro
+            - Land-Repl-Telemetry:/var/lib/otel
+        depends_on:
+            - Jaeger
+
+    Jaeger:
+        image: jaegertracing/all-in-one:latest
+        container_name: Land-Repl-Jaeger
+        restart: unless-stopped
+        ports:
+            - "127.0.0.1:16686:16686"
+        environment:
+            COLLECTOR_OTLP_ENABLED: "true"
+            SPAN_STORAGE_TYPE: "memory"
+            MEMORY_MAX_TRACES: "100000"
+
+volumes:
+    Land-Repl-Telemetry:
