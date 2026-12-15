@@ -53,6 +53,8 @@ pub mod Feature;
 
 pub mod Keys;
 
+pub mod Error;
+
 pub mod Need;
 
 pub mod Terminal;

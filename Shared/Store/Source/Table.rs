@@ -113,6 +113,10 @@ pub const Selection:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Reduction:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Reduction");
 
+/// One boundary error contract: id, boundary, kind, code, when, recovery, gate.
+pub const Error:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Error");
+
 /// One terminal state: owner, kind, trigger, code, cleanup, gate.
 pub const Terminal:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Terminal");
