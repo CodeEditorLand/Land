@@ -3,36 +3,7 @@
 # Store - Diagnostics
 
 revision: `working-tree`
-digest: `f417696982755bc7afb0b0a136c7adf233af981059fac6b6a5238c984eb7e1a4`
+digest: `64445ac25e4557da43517f38bea8a2234f16fc2756a5a2e07936f092c91046b2`
 
 | Check | Subject | Severity | Message |
 |---|---|---|---|
-| Capability_Consistent | CommandRelay | Error | compiled capability needs a land_cap_ feature and tokens |
-| Projection_Tables | /Volumes/CORSAIR/Developer/macOS/Application/CodeEditorLand/Land/Shared/Store/../../Element/Mountain/Model/Manifest.md:10 | Error | table row has 13 unescaped pipes, header has 4 |
-| Projection_Tables | /Volumes/CORSAIR/Developer/macOS/Application/CodeEditorLand/Land/Shared/Store/../../Shared/Store/Model/Changes.md:238 | Error | table row has 11 unescaped pipes, header has 6 |
-| Projection_Tables | /Volumes/CORSAIR/Developer/macOS/Application/CodeEditorLand/Land/Shared/Store/../../Shared/Store/Model/Changes.md:295 | Error | table row has 7 unescaped pipes, header has 6 |
-| Projection_Tables | /Volumes/CORSAIR/Developer/macOS/Application/CodeEditorLand/Land/Shared/Store/../../Shared/Store/Model/Changes.md:52 | Error | table row has 7 unescaped pipes, header has 6 |
-| Requirement_Consistent | Address_Repo_Relative | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Bypass_Wedged_Cache | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Compiled_Absence | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Deterministic_Emitter | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Machines_Declared | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Metadata_Per_Projection | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Mountain_Commands_Derived | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Mountain_Routes_From_Store | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | No_Domain_Names | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | No_JSON_Facts | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | No_Scripts | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | One_Way_Dependencies | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Per_Projection_Metadata | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Rail_Coverage | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Rails_Are_Build_Input | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Rerun_If_Changed | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Route_Ownership | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Schema_Refusal | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Service_Roundtrip | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Single_Emitter | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Snapshot_One_Open | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Source_Change_Recorded | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Staging_Swap | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
-| Requirement_Consistent | Verify_Before_Use | Error | requirement status is not one of Satisfied, Open, Refused, Waived |
