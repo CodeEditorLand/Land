@@ -560,4 +560,22 @@ fn service_metadata_is_keyed_by_projection() {
 	);
 }
 
+#[test]
+fn snapshot_loads_every_table_in_one_open() {
+	let Fixture = Fixture::New("snapshot");
+
+	Store::Publish::Fn(&Fixture.Store(), "Rest", "Tree", &Fixture.Tree(), "Server")
+		.expect("publishes");
+
+	let Snapshot = Store::Snapshot::Load(&Fixture.Store()).expect("loads");
+
+	assert_eq!(Snapshot.Artefacts.len(), 1);
+
+	assert_eq!(Snapshot.Artefacts[0].Element, "Rest");
+
+	assert!(Snapshot.Services.is_empty());
+
+	assert!(Snapshot.Claims.is_empty());
+}
+
 

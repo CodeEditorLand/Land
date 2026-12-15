@@ -38,6 +38,14 @@ pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 
+	Rows(&Read)
+}
+
+/// Read every published artefact from an already-open read transaction.
+///
+/// The one parse of the artefact table: `Ask::Fn` and `Snapshot::Load` both call it,
+/// so a record cannot mean two things to two readers.
+pub fn Rows(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 	let mut Out:Vec<Published> = Vec::new();
 
 	// An absent table and an empty table are the same answer: nothing published.

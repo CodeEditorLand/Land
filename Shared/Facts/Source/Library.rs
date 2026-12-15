@@ -51,7 +51,7 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 		}
 	};
 
-	let Records = match Store::Service::Read(&At) {
+	let Snapshot = match Store::Snapshot::Load(&At) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
@@ -61,7 +61,7 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 		}
 	};
 
-	let Ids:Vec<String> = Records.iter().map(|Each| Each.Id.clone()).collect();
+	let Ids:Vec<String> = Snapshot.Services.iter().map(|Each| Each.Id.clone()).collect();
 
 	if Ids.is_empty() {
 		return syn::Error::new(Path.span(), "the Service table declares no identifiers")
@@ -128,7 +128,7 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 		}
 	};
 
-	let Claims = match Store::Claim::Read(&At, &Request.Element.value()) {
+	let Snapshot = match Store::Snapshot::Load(&At) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
@@ -138,8 +138,12 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 		}
 	};
 
-	let Needs:Vec<Store::Poll::Need<'_>> = Claims
+	let Element = Request.Element.value();
+
+	let Needs:Vec<Store::Poll::Need<'_>> = Snapshot
+		.Claims
 		.iter()
+		.filter(|Each| Each.Element == Element)
 		.map(|Each| Store::Poll::Need {
 			From:Each.From.as_str(),
 

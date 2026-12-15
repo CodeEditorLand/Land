@@ -35,4 +35,6 @@ pub mod Publish;
 
 pub mod Service;
 
+pub mod Snapshot;
+
 pub mod Table;
