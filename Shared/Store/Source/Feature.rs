@@ -69,6 +69,36 @@ pub fn Defaults() -> Vec<Type> {
 			String::from("Capability/CommandRelay"),
 			String::from("Route/workbench.action.closeActiveEditor"),
 		],
+	},
+	Type {
+		Id:String::from("DocumentService"),
+
+		Element:String::from("Mountain"),
+
+		Capability:String::from("DocumentService"),
+
+		Reducer:String::from("Rail::Reduce"),
+
+		Macro:String::from("Mountain/Macro"),
+
+		Checks:vec![String::from("Rails_Current")],
+
+		Rails:vec![String::from("Capability/DocumentService")],
+	},
+	Type {
+		Id:String::from("Window"),
+
+		Element:String::from("Mountain"),
+
+		Capability:String::from("Window"),
+
+		Reducer:String::from("Rail::Reduce"),
+
+		Macro:String::from("Mountain/Macro"),
+
+		Checks:vec![String::from("Rails_Current")],
+
+		Rails:vec![String::from("Capability/Window")],
 	}]
 }
 

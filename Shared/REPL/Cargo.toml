@@ -1,0 +1,13 @@
+[package]
+name = "REPL"
+version = "0.0.1"
+edition = "2021"
+
+# The REPL capability lives below every Element so any Element can depend on
+# it through a normal Cargo path, while only the REPL prompts it live.
+[lib]
+name = "REPL"
+path = "Source/Library.rs"
+
+[dependencies]
+serde_json = { workspace = true }
