@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `05f3cc82db186084512835e40b72326cd86e151e7b15500bab48d9d1903a9257`
+digest: `874bbf6c8db32fd09ad286a8deb10232150e2486574c70237656ec76f4c5e92c`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -56,6 +56,7 @@ digest: `05f3cc82db186084512835e40b72326cd86e151e7b15500bab48d9d1903a9257`
 | 9989be7c7e8c | Element/Maintain/Source/REPL.rs | Tuple: Store::Cascade fixed-point driver (Rail::Reduce -> Manifest::Derive_From_Rails -> Check::Run, max 4 passes, steps named) + REPL cascade command | landed | cargo build -p Store -p Maintain |
 | 9bf6e631e0c6 | Element/Maintain/Source/REPL.rs | Shield as emergent property: remove Store::Shield module/Classify gate; refusal is the exhaustive dispatch fallback; Help generated from ReplCommands! table | landed | cargo test -p Build |
 | a228f3a76a81 | Element/Maintain/Source/REPL.rs | Tuple: Cascade includes Feature::Derive (Rail::Reduce -> Manifest -> Feature::Derive -> Check::Run) + REPL type <Name> command | landed | cargo build -p Store -p Maintain |
+| b14be33d0bad | Element/Maintain/Source/REPL.rs | Meaning-aware Feature.Type aliases + Rows! macro for Reducer/Check Defaults + REPL aliases | landed | cargo test -p Build |
 | b5567768030d | Element/Maintain/Source/REPL.rs | Remove literal quine module/command: the loop is the development process (source -> parse -> AST -> graph -> macros -> crates -> REPL -> land/project -> source), not a code artifact; keep StoreNotice::Source! macro as mechanism | landed | cargo test -p Build |
 | b6bd37b4d46e | Element/Maintain/Source/REPL.rs | Tuple: remove hand-authored Feature::Defaults (features seeded by Feature::Derive from Schema/Capability/Route) + REPL holes (feature type holes, stub routes, uncompiled capabilities) | landed | cargo test -p Build |
 | d2f47d9e7ac7 | Element/Maintain/Source/REPL.rs | Tuple: Store requirements written to Requirement table (shared projection + rows; Test/Model asserts Rail_Coverage row) + REPL checks listing | landed | cargo test -p Store --test Model |
@@ -208,6 +209,7 @@ digest: `05f3cc82db186084512835e40b72326cd86e151e7b15500bab48d9d1903a9257`
 | f2aaab5c6aa5 | Shared/Store/Source/Channel.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 3329d8c5d40f | Shared/Store/Source/Check.rs | REPL features: Reduction journal + Check/Diagnostic records; Store::Check::Run compiler-style diagnostics (Rails_Current, Subscription_Consistent, Manifest_Consistent); REPL check/diagnostics/reductions; rails/select append Reduction | landed | cargo test -p Store --test Model |
 | 38987a786b70 | Shared/Store/Source/Check.rs | Type-powered features: Feature.Type (VSCode schema module#Name), Feature::Derive from Capability+Route+Schema (holes explicit), Feature::Derive reducer, Feature_Consistent checks Type in Schema, Features.md Type column, REPL type display | landed | cargo test -p Build |
+| 8ce79b0c99c9 | Shared/Store/Source/Check.rs | Meaning-aware Feature.Type aliases + Rows! macro for Reducer/Check Defaults + REPL aliases | landed | cargo test -p Build |
 | 96c96179a479 | Shared/Store/Source/Check.rs | Check::Run Feature_Consistent (feature capability/reducer/check/rail exist); REPL diff (rails + manifest drift vs reducer, emulator diff) | landed | cargo test -p Store --test Model |
 | edae66960dd4 | Shared/Store/Source/Check.rs | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | 5396f16315ea | Shared/Store/Source/Claim.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
@@ -223,6 +225,7 @@ digest: `05f3cc82db186084512835e40b72326cd86e151e7b15500bab48d9d1903a9257`
 | 4bece1dcd252 | Shared/Store/Source/Eval.rs | Tuple: Store::Eval Element/<family> filters (features|reducers|routes|capabilities|requirements|all) + REPL eval Mountain routes | landed | cargo test -p Build |
 | cfffb6358020 | Shared/Store/Source/Eval.rs | Tuple: Store::Eval::Fn (eval a key to its value: Element rows or Family/Id record) + store eval verb + REPL eval delegates | landed | cargo test -p Build |
 | 0dc8e4c23a1b | Shared/Store/Source/Feature.rs | REPL: shared telemetry crate (OTLP traces+logs, session span, error detail, flush, endpoint, counters) + REPL rename/telemetry toggle + separate REPL compose stack | landed | cargo test -p Store --test Model (3 passed); cargo build -p REPL -p Maintain |
+| 2330565d64cb | Shared/Store/Source/Feature.rs | Meaning-aware Feature.Type aliases + Rows! macro for Reducer/Check Defaults + REPL aliases | landed | cargo test -p Build |
 | 38193a657e91 | Shared/Store/Source/Feature.rs | ASCII normalisation: em dash/ellipsis replaced per normalize-write hook | landed | cargo build -p Store -p Maintain |
 | 7b71626559be | Shared/Store/Source/Feature.rs | Tuple: Feature rows for DocumentService and Window (Mountain, Rail::Reduce, Mountain/Macro, Rails_Current, Capability rails) + REPL features [filter] | landed | cargo test -p Build |
 | a1a16f226251 | Shared/Store/Source/Feature.rs | Reducer/Feature records: store registry of reducers (Derive/Reduce, reads, writes) and features (capability, reducer, macro, checks, rails); projections Reducers.md/Features.md; REPL reducers/features read store | landed | cargo test -p Store --test Model |
@@ -285,6 +288,7 @@ digest: `05f3cc82db186084512835e40b72326cd86e151e7b15500bab48d9d1903a9257`
 | 2690da91d1ad | Shared/Store/Source/Reducer.rs | Tuple: Store::Reducer::Run dispatcher (Rail::Reduce, Manifest::Derive_From_Rails, Check::Run, Cascade::Run; registered-but-unimplemented refused by element/kind; unknown refused) + Cascade::Run registered + REPL reduce delegates | landed | cargo test -p Store --test Model |
 | 7fe54c438cf0 | Shared/Store/Source/Reducer.rs | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
 | 89b0505a25b1 | Shared/Store/Source/Reducer.rs | ASCII normalisation: em dash/ellipsis replaced per normalize-write hook | landed | cargo build -p Store -p Maintain |
+| c21c237717c8 | Shared/Store/Source/Reducer.rs | Meaning-aware Feature.Type aliases + Rows! macro for Reducer/Check Defaults + REPL aliases | landed | cargo test -p Build |
 | d1e2212ebd19 | Shared/Store/Source/Reducer.rs | Type-powered features: Feature.Type (VSCode schema module#Name), Feature::Derive from Capability+Route+Schema (holes explicit), Feature::Derive reducer, Feature_Consistent checks Type in Schema, Features.md Type column, REPL type display | landed | cargo test -p Build |
 | 14536e7fa420 | Shared/Store/Source/Reduction.rs | REPL features: Reduction journal + Check/Diagnostic records; Store::Check::Run compiler-style diagnostics (Rails_Current, Subscription_Consistent, Manifest_Consistent); REPL check/diagnostics/reductions; rails/select append Reduction | landed | cargo test -p Store --test Model |
 | 750741192750 | Shared/Store/Source/Requirement.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |

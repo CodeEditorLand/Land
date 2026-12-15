@@ -84,18 +84,18 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 			.map(|(_, List)| List.to_vec())
 			.unwrap_or_default();
 
-		let Found = Schema
+		let Found = Aliases
 			.iter()
-			.find(|Each| Each.Name == Capability.Id || Each.Name == format!("I{}", Capability.Id))
+			.find_map(|Alias| Schema.iter().find(|Each| Each.Name == *Alias))
+			.or_else(|| {
+				Schema
+					.iter()
+					.find(|Each| Each.Name == Capability.Id || Each.Name == format!("I{}", Capability.Id))
+			})
 			.or_else(|| {
 				Schema
 					.iter()
 					.find(|Each| Each.Name == format!("{}Service", Capability.Id) || Each.Name == format!("I{}Service", Capability.Id))
-			})
-			.or_else(|| {
-				Aliases
-					.iter()
-					.find_map(|Alias| Schema.iter().find(|Each| Each.Name == *Alias))
 			});
 
 		let (Type, Element) = match Found {

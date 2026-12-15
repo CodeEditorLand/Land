@@ -507,7 +507,7 @@ async fn home(cx:&Cx) -> Result<impl View> {
 				<header>
 					<h1>"Land REPL - live telemetry"</h1>
 					<form method="get" action="/">
-						<input name="filter" value=(Filter) placeholder="filter sessions, commands, spans..." />
+						<input name="filter" value=(Filter.clone()) placeholder="filter sessions, commands, spans..." />
 					</form>
 				</header>
 				(live! {
@@ -530,21 +530,25 @@ async fn home(cx:&Cx) -> Result<impl View> {
 
 						Ordered.sort_by_key(|Each| std::cmp::Reverse(Each.End));
 
-						let Current = Ordered
+						let mut Current = Ordered
 							.iter()
 							.find(|Each| Each.Trace == Selected)
 							.or_else(|| Ordered.first())
 							.cloned();
 
+						if let Some(Session) = Current.as_mut() {
+							Session.Spans.sort_by_key(|Each| Each.Start);
+						}
+
 						let token = emit! {
 							<main>
 								<aside>
 									<ol id="sessions">
-										for Session in &Ordered {
+										for Session in Ordered.clone() {
 											let Active = Current.as_ref().map(|Each| Each.Trace == Session.Trace).unwrap_or(false);
 											let CmdCount = Commands(Session).len();
 											let RootCount = Session.Root.as_ref().and_then(|Each| Attr(&Each.Attributes, "repl.commands"));
-											<li class=match Active { true => "session active", false => "session" }>
+											<li class=(match Active { true => "session active", false => "session" })>
 												<a href=(format!("/?session={}", Session.Trace))>
 													<div class="id">"session " (Session.Trace.chars().take(8).collect::<String>())</div>
 													<div class="meta">
@@ -593,12 +597,12 @@ async fn home(cx:&Cx) -> Result<impl View> {
 													for Command in Commands(&Session) {
 														<tr>
 															<td>(Clock(Command.Time))</td>
-															<td>(Command.Command)</td>
-															<td>(Command.Args)</td>
-															<td class=match Command.Outcome.as_str() { "error" => "err", _ => "ok" }>(Command.Outcome)</td>
-															<td>if Command.Duration.is_empty() {} else { (Command.Duration) " ms" }</td>
-															<td class=match Command.Error.is_empty() { true => "dim", false => "err" }>
-																if Command.Error.is_empty() { (Command.Body) } else { (Command.Error) }
+															<td>(Command.Command.clone())</td>
+															<td>(Command.Args.clone())</td>
+															<td class=(match Command.Outcome.as_str() { "error" => "err", _ => "ok" })>(Command.Outcome.clone())</td>
+															<td>if Command.Duration.is_empty() {} else { (Command.Duration.clone()) " ms" }</td>
+															<td class=(match Command.Error.is_empty() { true => "dim", false => "err" })>
+																if Command.Error.is_empty() { (Command.Body.clone()) } else { (Command.Error.clone()) }
 															</td>
 														</tr>
 													}
@@ -606,48 +610,35 @@ async fn home(cx:&Cx) -> Result<impl View> {
 											}
 
 											<h2>"Spans"</h2>
-											{
-												let Base = Session.Start;
-												let Span = std::cmp::max(1, Session.End.saturating_sub(Base)) as f64;
-												let mut Spans = Session.Spans.clone();
-												Spans.sort_by_key(|Each| Each.Start);
-												view! {
-													<div class="spans">
-														for SpanRow in Spans {
-															let Error = SpanRow.Error.is_some() || SpanRow.Status == 2;
-															let Left = ((SpanRow.Start.saturating_sub(Base) as f64) / Span * 100.0).clamp(0.0, 99.8);
-															let Width = ((SpanRow.End.saturating_sub(SpanRow.Start) as f64) / Span * 100.0).clamp(0.2, 100.0 - Left);
-															<div class="span-name" title=(SpanRow.Name.clone())>(SpanRow.Name)</div>
-															<div class="bar-track">
-																<div class=match Error { true => "bar err", false => "bar" }
-																	style=(format!("left:{:.2}%;width:{:.2}%", Left, Width))>
-																</div>
-															</div>
-															<div class=match Error { true => "ms err", false => "ms" }>(Millis(SpanRow.Start, SpanRow.End))</div>
-															if let Some(Why) = SpanRow.Error {
-																<div class="attrs err" style="grid-column: 1 / -1">"error: " (Why)</div>
-															}
-														}
+											<div class="spans">
+												for SpanRow in Session.Spans.clone() {
+													let Error = SpanRow.Error.is_some() || SpanRow.Status == 2;
+													let SpanBase = std::cmp::max(1, Session.End.saturating_sub(Session.Start)) as f64;
+													let Left = ((SpanRow.Start.saturating_sub(Session.Start) as f64) / SpanBase * 100.0).clamp(0.0, 99.8);
+													let Width = ((SpanRow.End.saturating_sub(SpanRow.Start) as f64) / SpanBase * 100.0).clamp(0.2, 100.0 - Left);
+													<div class="span-name" title=(SpanRow.Name.clone())>(SpanRow.Name.clone())</div>
+													<div class="bar-track">
+														<div class=(match Error { true => "bar err", false => "bar" })
+															style=(format!("left:{:.2}%;width:{:.2}%", Left, Width))>
+														</div>
 													</div>
-												}
-											}
-
-											<h2>"Span attributes"</h2>
-											{
-												let mut Spans = Session.Spans.clone();
-												Spans.sort_by_key(|Each| Each.Start);
-												view! {
-													for SpanRow in Spans {
-														<details>
-															<summary>(SpanRow.Name) " · " (SpanRow.Span.chars().take(8).collect::<String>())</summary>
-															<div class="attrs">
-																for (Key, Value) in SpanRow.Attributes {
-																	<div>(Key) ": " (Value)</div>
-																}
-															</div>
-														</details>
+													<div class=(match Error { true => "ms err", false => "ms" })>(Millis(SpanRow.Start, SpanRow.End))</div>
+													if let Some(Why) = SpanRow.Error.clone() {
+														<div class="attrs err" style="grid-column: 1 / -1">"error: " (Why)</div>
 													}
 												}
+											</div>
+
+											<h2>"Span attributes"</h2>
+											for SpanRow in Session.Spans.clone() {
+												<details>
+													<summary>(SpanRow.Name.clone()) " · " (SpanRow.Span.chars().take(8).collect::<String>())</summary>
+													<div class="attrs">
+														for (Key, Value) in SpanRow.Attributes.clone() {
+															<div>(Key) ": " (Value)</div>
+														}
+													</div>
+												</details>
 											}
 										},
 									}
