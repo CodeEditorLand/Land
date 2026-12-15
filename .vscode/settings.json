@@ -190,8 +190,8 @@
 	"shellformat.path": "/opt/homebrew/bin/shfmt",
 	"typescript.tsserver.pluginPaths": ["./Element/Sky/node_modules"],
 	"vsicons.presets.angular": true,
-	"git.repositoryScanMaxDepth": 1,
-	"git.detectSubmodules": false,
+	"git.repositoryScanMaxDepth": 3,
+	"git.detectSubmodules": true,
 	"git.detectSubmodulesLimit": 0,
 	"git.repositoryScanIgnoredFolders": [
 		"node_modules",
@@ -201,5 +201,5 @@
 		"vendor",
 		"Generated"
 	],
-	"git.autoRepositoryDetection": "openEditors"
+	"git.autoRepositoryDetection": "subFolders"
 }
