@@ -3,12 +3,13 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `ca83c1b626f51d40325d82e3dcb424bc76dfef9154df5f5c514a459f705be2f2`
+digest: `d0bf4d6046d1f6c81290f1e4e21db81cdeadee88cf07c15fd14c5a5ef36810ff`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
 | Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
 | Keys_Consistent | Shared/Store::Keys | Error | the Keys table equals Keys::Collect (no missing or stale key) |
 | Manifest_Consistent | Shared/Store::Manifest | Error | manifest equals Derive_From_Rails for the active composition |
+| Need_Consistent | Shared/Store::Need | Error | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
 | Rails_Current | Shared/Store::Rail | Error | rails equal Rail::Reduce for the active selection |
 | Subscription_Consistent | Shared/Store::Subscription | Error | every compiled capability has a rail and a Cfg subscription |
