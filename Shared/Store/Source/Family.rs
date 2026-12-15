@@ -105,6 +105,8 @@ pub fn Write_Rows<T:Serialize>(
 	Projection:Option<(&'static str, &'static str)>,
 
 	Append:bool,
+
+	Scope:Option<fn(&T) -> String>,
 ) -> Result<usize, String> {
 	// Validate before opening the write transaction: a cross-table validation
 	// reads other tables, and redb refuses a second handle on the same file
@@ -130,7 +132,22 @@ pub fn Write_Rows<T:Serialize>(
 			.collect();
 
 		if !Append {
+			// `Scope` names a field whose value is the key's first segment: only
+			// rows owned by the incoming rows' scopes are replaced, the other
+			// scopes in the same table survive.
+			let Owners:Option<std::collections::BTreeSet<String>> = Scope.map(|Scope| {
+				Rows.iter().map(|Each| Scope(Each)).collect()
+			});
+
 			for One in Keys {
+				if let Some(Owners) = &Owners {
+					let First = One.split('/').next().unwrap_or("");
+
+					if !Owners.contains(First) {
+						continue;
+					}
+				}
+
 				Table.remove(One.as_str()).map_err(|Each| format!("{Each}"))?;
 			}
 		}
@@ -265,6 +282,7 @@ macro_rules! Family {
 		$(Projection: $Projection:literal,)?
 		$(Keys: $Keys:ident,)?
 		$(Append: $Append:literal,)?
+		$(Scope_By: $Scope_By:ident,)?
 		Fields { $( $(#[$Field_Meta:meta])* $Field:ident : $Ty:ty ),* $(,)? },
 
 		Key: $Key:expr,
@@ -307,6 +325,8 @@ macro_rules! Family {
 				None $(.or(Some(($Projection, SCHEMA))))?,
 
 				false $(|| $Append)?,
+
+				None $(.or(Some((|Each: &Type| Each.$Scope_By.clone()) as fn(&Type) -> String)))?,
 			)
 		}
 

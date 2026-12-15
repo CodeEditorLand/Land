@@ -63,7 +63,7 @@ fn the_store_requirements_projection_is_current() {
 		return;
 	}
 
-	Store::Requirement::Write(
+	Store::Requirement::Write_With(
 		&Store,
 		&Store::Requirements::Records(),
 		"store:requirements",

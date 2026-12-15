@@ -1034,7 +1034,7 @@ mod Requirements_Test {
 
 		let _Guard = Store_Lock().lock().unwrap();
 
-		Requirement::Write(
+		Requirement::Write_With(
 			&Knowledge,
 			&Rows,
 			"build:requirements",
