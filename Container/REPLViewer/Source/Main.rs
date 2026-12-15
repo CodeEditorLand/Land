@@ -29,6 +29,7 @@ use serde_json::Value;
 use tokio::sync::broadcast;
 use topcoat::{
 	Result,
+	asset::{AssetBundle, RouterBuilderAssetExt},
 	context::Cx,
 	router::{
 		module_router, page, query_params, request::Bytes, route,
@@ -693,6 +694,7 @@ struct Query {
 async fn main() {
 	let Router = module_router!()
 		.discover()
+		.assets(AssetBundle::load().expect("asset bundle"))
 		.layer(RuntimeLayer::new())
 		.build();
 
