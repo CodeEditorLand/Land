@@ -52,12 +52,7 @@ impl Type {
 
 /// Append (upsert) plan records.
 pub fn Write(Store:&Path, Plans:&[Type]) -> Result<usize, String> {
-	let Inner = match redb::Database::open(Store) {
-		Ok(Each) => Each,
-
-		Err(_) => redb::Database::create(Store)
-			.map_err(|Each| format!("{}: {Each}", Store.display()))?,
-	};
+	let Inner = crate::Open::Write(Store)?;
 
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
@@ -110,7 +105,7 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		));
 	}
 
-	let Inner = redb::Database::open(Store).map_err(|Each| format!("{Each}"))?;
+	let Inner = crate::Open::Read(Store)?;
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 

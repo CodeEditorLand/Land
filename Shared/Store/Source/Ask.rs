@@ -34,8 +34,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 		));
 	}
 
-	let Inner = redb::Database::open(Store)
-		.map_err(|Each| format!("{}: {Each}", Store.display()))?;
+	let Inner = crate::Open::Read(Store)?;
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 

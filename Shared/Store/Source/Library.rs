@@ -53,6 +53,8 @@ pub mod Manifest;
 
 pub mod Model;
 
+pub mod Open;
+
 pub mod Plan;
 
 pub mod Poll;
