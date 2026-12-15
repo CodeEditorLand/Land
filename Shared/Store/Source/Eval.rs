@@ -53,28 +53,6 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 	match Family {
 		"Element" => return Element(Store, Id, "all"),
 
-		"Capability" => {
-			let Rows = crate::Capability::Read(Store)?;
-
-			match Rows.iter().find(|Each| Each.Id == Id) {
-				Some(One) => {
-					Out.push_str(&format!(
-						"Capability {} provided_by={} compiled={} feature={} \
-						 tokens={}",
-						One.Id,
-						One.Provided_By,
-						One.Compiled,
-						One.Feature,
-						One.Tokens.join(",")
-					))
-				},
-
-				None => {
-					Out.push_str(&format!("eval: capability `{Id}` is absent"))
-				},
-			}
-		},
-
 		"Composition" => {
 			let Rows = crate::Composition::Read(Store)?;
 
