@@ -3,7 +3,7 @@
 # Store - Requirements
 
 revision: `working-tree`
-digest: `c311e5d166492368a02aea443046ea48aa3d7d00400a3da38d3e366f155f4556`
+digest: `b17fd8cd60959ed3c0f77ed9a3d2bf703957415c4f0f30fc169e72a849e1ebda`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -14,6 +14,7 @@ digest: `c311e5d166492368a02aea443046ea48aa3d7d00400a3da38d3e366f155f4556`
 | Snapshot_One_Open | Shared/Store::Snapshot | Loads_All_Tables | Declared | snapshot_loads_every_table_in_one_open |
 | Address_Repo_Relative | Shared/Store::Address | Refuses_Outside_Root | Declared | publishing_an_address_outside_the_land_root_is_refused |
 | Single_Emitter | Shared/Store::Derive | One_Emitter | Declared | the_projection_says_what_the_macro_says |
+| Route_Ownership | Shared/Store::Route | Every_Route_Names_Owner_Handler_Capability | Declared | cargo test -p Store |
 | Machines_Declared | Shared/Store::Machine | Transitions_Gated | Declared | cargo test -p Store |
 | Source_Change_Recorded | Shared/Store::Change | Every_Landed_Edit_Is_A_Row | Declared | store change |
 | No_Domain_Names | Shared/Store | No_Domain_Knowledge | Declared | cargo test -p Store |

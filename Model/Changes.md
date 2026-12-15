@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `f39ebbb799e9fa631348baec19fa71d95ba8858cb9aa6a5993093b90dcd18730`
+digest: `2e359928e5a3c6afe7f407fc9458a6c48d08b9cdd53f157d14cf5db444e6f794`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -31,6 +31,7 @@ digest: `f39ebbb799e9fa631348baec19fa71d95ba8858cb9aa6a5993093b90dcd18730`
 | 212d17f02573 | Shared/Store/Source/Bin.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
 | 659b29c73755 | Shared/Store/Source/Bin.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | 6817a5149ceb | Shared/Store/Source/Bin.rs | remove Author column; Change journal records what the owner requested (Reason/Predicate), never an author | landed | cargo test -p Store |
+| 6b84a36be2d1 | Shared/Store/Source/Bin.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
 | 9904fc1f7b5b | Shared/Store/Source/Bin.rs | G-LANDED: store change/changes/land verbs | landed | cargo test -p Store |
 | b306b24ad18a | Shared/Store/Source/Bin.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | dab917516a84 | Shared/Store/Source/Bin.rs | owner-only authorship in Change journal (agent never named); Reauthor helper | landed | cargo test -p Store |
@@ -41,11 +42,13 @@ digest: `f39ebbb799e9fa631348baec19fa71d95ba8858cb9aa6a5993093b90dcd18730`
 | 91a2c7e0fd0f | Shared/Store/Source/Change.rs | owner-only authorship in Change journal (agent never named); Reauthor helper | landed | cargo test -p Store |
 | a78f6c3577cf | Shared/Store/Source/Emit.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | 2153dbaa7fc8 | Shared/Store/Source/Library.rs | G-LANDED: register Change/Condition/Proxy/Reduce/Schema/Receipt modules | landed | cargo test -p Store |
+| c5e30b72b5b9 | Shared/Store/Source/Library.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
 | e5a8d2bfb224 | Shared/Store/Source/Library.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | e5bfd206456b | Shared/Store/Source/Library.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | 10a2c5811f8d | Shared/Store/Source/Machine.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | 32c73c01d69c | Shared/Store/Source/Model.rs | remove Author column; Change journal records what the owner requested (Reason/Predicate), never an author | landed | cargo test -p Store |
 | 568d02ba4eab | Shared/Store/Source/Model.rs | G-LANDED: Store::Model renderers (Receipts, Changes, Requirements) | landed | cargo test -p Store |
+| 5c75cbebe22a | Shared/Store/Source/Model.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
 | 8bd68c3d7990 | Shared/Store/Source/Model.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
 | ebca22ff9fc6 | Shared/Store/Source/Model.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | 59243a3ea962 | Shared/Store/Source/Plan.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
@@ -56,9 +59,12 @@ digest: `f39ebbb799e9fa631348baec19fa71d95ba8858cb9aa6a5993093b90dcd18730`
 | bb30ce2e648e | Shared/Store/Source/Requirements.rs | Remove rg gates: Rust-native gates; requirement wording avoids literal domain tokens | landed | cargo test -p Store |
 | e61c8c6bc9c6 | Shared/Store/Source/Requirements.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
 | ef4fc6907b8e | Shared/Store/Source/Requirements.rs | remove Author column; Change journal records what the owner requested (Reason/Predicate), never an author | landed | cargo test -p Store |
-| 4f45ee775876 | Shared/Store/Source/Table.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
+| ff853cc09e90 | Shared/Store/Source/Requirements.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
+| 6576c4362b82 | Shared/Store/Source/Route.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
+| 4f45ee775876 | Shared/Store/Source/Table.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
 | a494a68f60bf | Shared/Store/Source/Table.rs | G-LANDED: Change/Condition/Proxy/Schema/Receipt tables | landed | cargo test -p Store |
 | b4d52dbcb0af | Shared/Store/Source/Table.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | bf3f4d4fae93 | Shared/Store/Source/Table.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
 | 5184569d6e02 | Shared/Store/Test/Model.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
+| 831c9dfec10f | Shared/Store/Test/Model.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
 | a0681f4222c5 | Shared/Store/Test/Model.rs | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
