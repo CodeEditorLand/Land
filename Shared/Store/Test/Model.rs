@@ -53,6 +53,23 @@ fn the_store_requirements_projection_is_current() {
 	Store::Model::Gate(CrateDir, "Requirements.md", &Expected)
 		.expect("the store requirements projection is current");
 
+	// The declaration is also rows in the store: the REPL's `requirements`
+	// observer and every consumer read the same table, not a code constant.
+	Store::Requirement::Write(
+		&Store,
+		&Store::Requirements::Records(),
+		"store:requirements",
+		"Shared/Store/Model/Requirements.md",
+	)
+	.expect("writes store requirements");
+
+	let Landed = Store::Requirement::Read(&Store).expect("reads requirements");
+
+	assert!(
+		Landed.iter().any(|Each| Each.Element == "Store" && Each.Id == "Rail_Coverage"),
+		"store requirements are rows in the Requirement table"
+	);
+
 	// The source-change journal: every landed edit to Land code is a row.
 	let Store = CrateDir.join("../../Target/Knowledge.redb");
 
