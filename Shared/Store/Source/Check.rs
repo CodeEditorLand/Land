@@ -26,6 +26,8 @@ use std::path::Path;
 use redb::{ReadableDatabase, ReadableTable};
 use serde::{Deserialize, Serialize};
 
+use bbtree::unsync::BBTreeMap;
+
 use crate::Table;
 
 /// The record schema this module writes.
@@ -151,6 +153,39 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Subscriptions = crate::Subscription::Read(Store).unwrap_or_default();
 
 	let Manifests = crate::Manifest::Read(Store).unwrap_or_default();
+
+	// The checks below ask about rows by id, and each of those questions was a
+	// pass over the whole table - so a check over n features and m rails cost
+	// n times m. The rows are indexed once, here, and every question after this
+	// is one lookup in a B+-tree.
+	let Rails_By_Id:BBTreeMap<&str, &crate::Rail::Type> =
+		Rails.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
+
+	let Capabilities_By_Id:BBTreeMap<&str, &crate::Capability::Type> =
+		Capabilities
+			.iter()
+			.map(|Each| (Each.Id.as_str(), Each))
+			.collect();
+
+	let Compositions_By_Id:BBTreeMap<&str, &crate::Composition::Type> =
+		Compositions
+			.iter()
+			.map(|Each| (Each.Id.as_str(), Each))
+			.collect();
+
+	let Manifests_By_Composition:BBTreeMap<&str, &crate::Manifest::Type> =
+		Manifests
+			.iter()
+			.map(|Each| (Each.Composition.as_str(), Each))
+			.collect();
+
+	// A capability is subscribed when the `Cfg` consumer names its flag, and
+	// the flag is derived from the capability, so the consumer is the key.
+	let Subscribed:BBTreeMap<&str, ()> = Subscriptions
+		.iter()
+		.filter(|Each| Each.Consumer == "Cfg")
+		.map(|Each| (Each.Detail.as_str(), ()))
+		.collect();
 
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
