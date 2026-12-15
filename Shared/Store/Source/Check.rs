@@ -94,6 +94,9 @@ pub fn Defaults() -> Vec<Type> {
 		("Keys_Consistent", "Shared/Store::Keys", &["Keys", "Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], "the Keys table equals Keys::Collect (no missing or stale key)"),
 		("Feature_Consistent", "Shared/Store::Feature", &["Feature", "Capability", "Reducer", "Rail", "Check"], "every feature names an existing capability, reducer, check and rail"),
 		("Need_Consistent", "Shared/Store::Need", &["Need", "Keys"], "every Need names a tool, a Use door, a reason and a gate, and has a Need key"),
+		("Check_Consistent", "Shared/Store::Check", &["Check"], "the Check table equals Check::Defaults() ids"),
+		("Reducer_Consistent", "Shared/Store::Reducer", &["Reducer"], "the Reducer table equals Reducer::Defaults() ids"),
+		("Route_Consistent", "Shared/Store::Route", &["Route", "Capability"], "every route names a handler and owner, and an existing capability when set"),
 	}
 }
 
@@ -244,6 +247,44 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Checks.iter().any(|Each| &Each.Id == Check) {
 				Out.push(One("Feature_Consistent", Check, "Error", "feature check is absent"));
 			}
+		}
+	}
+
+	let Stored_Checks:std::collections::BTreeSet<String> =
+		Read(Store).unwrap_or_default().into_iter().map(|Each| Each.Id).collect();
+
+	let Declared_Checks:std::collections::BTreeSet<String> =
+		Defaults().into_iter().map(|Each| Each.Id).collect();
+
+	for Missing in Declared_Checks.difference(&Stored_Checks) {
+		Out.push(One("Check_Consistent", Missing, "Error", "declared check is not in the Check table"));
+	}
+
+	for Stale in Stored_Checks.difference(&Declared_Checks) {
+		Out.push(One("Check_Consistent", Stale, "Error", "check is in the table but no longer declared"));
+	}
+
+	let Stored_Reducers:std::collections::BTreeSet<String> =
+		crate::Reducer::Read(Store).unwrap_or_default().into_iter().map(|Each| Each.Id).collect();
+
+	let Declared_Reducers:std::collections::BTreeSet<String> =
+		crate::Reducer::Defaults().into_iter().map(|Each| Each.Id).collect();
+
+	for Missing in Declared_Reducers.difference(&Stored_Reducers) {
+		Out.push(One("Reducer_Consistent", Missing, "Error", "declared reducer is not in the Reducer table"));
+	}
+
+	for Stale in Stored_Reducers.difference(&Declared_Reducers) {
+		Out.push(One("Reducer_Consistent", Stale, "Error", "reducer is in the table but no longer declared"));
+	}
+
+	for Route in crate::Route::Read(Store).unwrap_or_default() {
+		if Route.Handler.is_empty() || Route.Owner.is_empty() {
+			Out.push(One("Route_Consistent", &Route.Command, "Error", "route is missing its handler or owner"));
+		}
+
+		if !Route.Capability.is_empty() && !Capabilities.iter().any(|Each| Each.Id == Route.Capability) {
+			Out.push(One("Route_Consistent", &Route.Command, "Error", "route names a capability that does not exist"));
 		}
 	}
 
