@@ -463,6 +463,20 @@ fn Project(Arguments:&[String]) {
 					},
 				}
 			}
+
+			let Rails = Store::Rail::Read(Store).unwrap_or_default();
+
+			let Text = Store::Model::Rails("Mountain", "working-tree", &Rails);
+
+			match Store::Model::Write(Dir, "Rails.md", &Text) {
+				Ok(At) => println!("project\tprojected {}", At.display()),
+
+				Err(Why) => {
+					eprintln!("store: {Why}");
+
+					std::process::exit(1);
+				},
+			}
 		},
 
 		Other => {

@@ -614,6 +614,32 @@ mod Requirements_Test {
 	}
 
 	#[test]
+	fn mountain_rails_current() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+		let Knowledge = Root.join("Target/Knowledge.redb");
+
+		if !Knowledge.is_file() {
+			return;
+		}
+
+		let _Guard = Store_Lock().lock().unwrap();
+
+		let Rows = Store::Rail::Read(&Knowledge).expect("reads rails");
+
+		let Expected = Store::Model::Rails("Mountain", "working-tree", &Rows);
+
+		let At = Root.join("Element/Mountain/Model/Rails.md");
+
+		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+
+		assert_eq!(
+			Actual, Expected,
+			"Element/Mountain/Model/Rails.md is stale: re-run `store project <store> Mountain Element/Mountain`"
+		);
+	}
+
+	#[test]
 	fn the_build_requirements_projection_is_current() {
 		let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 
