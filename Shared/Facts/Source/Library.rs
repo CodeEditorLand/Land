@@ -169,3 +169,69 @@ fn Locate(Path:&str) -> Result<std::path::PathBuf, String> {
 
 	Ok(std::path::Path::new(&Root).join(Path))
 }
+
+#[cfg(test)]
+mod Requirements_Test {
+	use std::path::Path;
+
+	/// What is required of the Facts macros, each with the gate that decides it.
+	const Specs:&[(&str, &str, &str, &str, &str)] = &[
+		(
+			"Services_Expand",
+			"Shared/Facts::Services",
+			"Expands_From_Snapshot",
+			"const Services + Known from the Service table",
+			"cargo test -p Rest --test Facts",
+		),
+		(
+			"Notice_Expand",
+			"Shared/Facts::Notice",
+			"Expands_From_Claims",
+			"Notice module from the Element's Claim rows",
+			"cargo test -p Rest --test Facts",
+		),
+		(
+			"Snapshot_Once",
+			"Shared/Facts",
+			"Reads_One_Snapshot",
+			"Store::Snapshot::Load, not per-table opens",
+			"cargo test -p Store",
+		),
+	];
+
+	fn Records() -> Vec<Store::Requirement::Type> {
+		Specs
+			.iter()
+			.map(|(Id, Subject, Predicate, Expected, Gate)| Store::Requirement::Type {
+				Element:String::from("Facts"),
+
+				Id:Id.to_string(),
+
+				Subject:Subject.to_string(),
+
+				Predicate:Predicate.to_string(),
+
+				Expected:Expected.to_string(),
+
+				Gate:Gate.to_string(),
+
+				Source:String::from("plan:Facts:Requirements"),
+
+				Status:String::from("Declared"),
+			})
+			.collect()
+	}
+
+	#[test]
+	fn the_facts_requirements_projection_is_current() {
+		let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
+
+		let Rows = Records();
+
+		let Text = Store::Model::Requirements("Facts", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Requirements.md", &Text).expect("writes");
+
+		Store::Model::Gate(CrateDir, "Requirements.md", &Text).expect("current");
+	}
+}

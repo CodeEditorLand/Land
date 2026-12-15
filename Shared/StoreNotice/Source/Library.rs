@@ -152,3 +152,69 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 		}
 	}
 }
+
+#[cfg(test)]
+mod Requirements_Test {
+	use std::path::Path;
+
+	/// What is required of the Notice macro, each with the gate that decides it.
+	const Specs:&[(&str, &str, &str, &str, &str)] = &[
+		(
+			"Splices_Emitter",
+			"Shared/StoreNotice::Notice!",
+			"Splices_Store_Derive_Tokens",
+			"expansion is Store::Derive::Tokens, not a second emitter",
+			"cargo test -p Rest --test Notice",
+		),
+		(
+			"Needs_Syntax",
+			"Shared/StoreNotice::Notice!",
+			"Accepts_Need_Shapes",
+			"(producer, kind) or (producer, kind, variant)",
+			"cargo test -p Rest --test Notice",
+		),
+		(
+			"Refuses_Invalid",
+			"Shared/StoreNotice::Notice!",
+			"Refuses_Empty_Names",
+			"empty element/producer/kind refused at the call site",
+			"Store::Derive::Tokens",
+		),
+	];
+
+	fn Records() -> Vec<Store::Requirement::Type> {
+		Specs
+			.iter()
+			.map(|(Id, Subject, Predicate, Expected, Gate)| Store::Requirement::Type {
+				Element:String::from("StoreNotice"),
+
+				Id:Id.to_string(),
+
+				Subject:Subject.to_string(),
+
+				Predicate:Predicate.to_string(),
+
+				Expected:Expected.to_string(),
+
+				Gate:Gate.to_string(),
+
+				Source:String::from("plan:StoreNotice:Requirements"),
+
+				Status:String::from("Declared"),
+			})
+			.collect()
+	}
+
+	#[test]
+	fn the_store_notice_requirements_projection_is_current() {
+		let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
+
+		let Rows = Records();
+
+		let Text = Store::Model::Requirements("StoreNotice", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Requirements.md", &Text).expect("writes");
+
+		Store::Model::Gate(CrateDir, "Requirements.md", &Text).expect("current");
+	}
+}
