@@ -18,6 +18,7 @@ crate::Family! {
 	Error,
 	Schema: "Land.Knowledge.Error/dev",
 	Table: Error,
+	Title: "Errors",
 	Fields {
 		Id: String,
 		Boundary: String,

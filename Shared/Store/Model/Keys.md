@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `8e86d02de4aa3827913f5f1e4a9f211761d8ca4873932fa1ee1d68620ef7721d`
+digest: `f1e5bb4019f355b76986d668b87ca0c4aa027796d0db9ee925d6737f22e3f79c`
 
 | Family | Id | Source |
 |---|---|---|
@@ -14,7 +14,9 @@ digest: `8e86d02de4aa3827913f5f1e4a9f211761d8ca4873932fa1ee1d68620ef7721d`
 | Check | Check_Consistent | Check |
 | Check | Composition_Consistent | Check |
 | Check | Error_Consistent | Check |
+| Check | Every_Check_Has_An_Evaluator | Check |
 | Check | Every_Exit_Is_Modelled | Check |
+| Check | Every_Family_Has_A_Consistent_Check | Check |
 | Check | Feature_Consistent | Check |
 | Check | Keys_Consistent | Check |
 | Check | Machine_Terminal_States | Check |

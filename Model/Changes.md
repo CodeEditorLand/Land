@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `4ebda2e4120bc19e33abf7275bafe0431b387b978a2b8ee68a4a43fb777fa96f`
+digest: `9e4e7e3e2f1b927b9cd10016d3c883487ead21a34dac0284a846fa7e795a6c84`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -78,6 +78,7 @@ digest: `4ebda2e4120bc19e33abf7275bafe0431b387b978a2b8ee68a4a43fb777fa96f`
 | da96424efb24 | Element/Maintain/Source/REPL.rs | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | e778b520e6ab | Element/Maintain/Source/REPL.rs | Tuple: Store::Eval::Fn (eval a key to its value: Element rows or Family/Id record) + store eval verb + REPL eval delegates | landed | cargo test -p Build |
 | f9fdb6623a4b | Element/Maintain/Source/REPL.rs | Rename Firewall -> Shield: Store::Shield (Forms! table, Classify, Help); REPL refuses undeclared form, help generated; plan SHIELD.md | landed | cargo test -p Build |
+| c609f1382f53 | Element/Maintain/Source/REPL/Document.rs | REPL::Document: render via ViewHandle::render(&Cx::new()) (ViewHandle has no html field; view! moves the first Cx) | landed | cargo check -p Maintain |
 | 03e4cc8c3a58 | Element/Maintain/Source/Repl.rs | REPL code mode: typed forms type/member/hole/schema/meaning/feature over Store::Schema + Syntax::TypeScript; own syntax when/land over Syntax::Rust + rail/subscription; code mode state (code> prompt, exit; : one-shot) | landed | cargo build -p Maintain |
 | 158b35dff8f2 | Element/Maintain/Source/Repl.rs | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel <id> lookup | landed | cargo test -p Build |
 | 465d2ceadc29 | Element/Maintain/Source/Repl.rs | Check::Run Feature_Consistent (feature capability/reducer/check/rail exist); REPL diff (rails + manifest drift vs reducer, emulator diff) | landed | cargo test -p Store --test Model |

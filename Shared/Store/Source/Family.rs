@@ -48,6 +48,12 @@ pub struct Descriptor {
 	/// What the family's consistent check asserts.
 	pub Message:&'static str,
 
+	/// The projection stem the family renders under (`Errors`).
+	pub Title:&'static str,
+
+	/// The field names in declaration order.
+	pub Fields:&'static [&'static str],
+
 	/// The check id (`Error_Consistent`).
 	pub Check:&'static str,
 
@@ -56,6 +62,12 @@ pub struct Descriptor {
 
 	/// The keys the family contributes to `Keys::Collect`.
 	pub Ids:fn(&Path) -> Result<Vec<String>, String>,
+
+	/// The rows as JSON values, for the generic `Model::Family` renderer.
+	pub Rows:fn(&Path) -> Result<Vec<serde_json::Value>, String>,
+
+	/// One row formatted as `Family key field=value ...`, for `Eval`.
+	pub Eval:fn(&Path, &str) -> Result<Option<String>, String>,
 
 	/// Every row that fails validation, as `(subject, reason)`.
 	pub Consistent:fn(&Path) -> Result<Vec<(String, String)>, String>,
@@ -155,6 +167,7 @@ macro_rules! Family {
 		$Name:ident,
 		Schema: $Schema:literal,
 		Table: $Table:ident,
+		Title: $Title:literal,
 		Fields { $( $Field:ident : $Ty:ty ),* $(,)? },
 		Key: $Key:expr,
 		Defaults: $Defaults:expr,
@@ -208,6 +221,71 @@ macro_rules! Family {
 			Ok(Out)
 		}
 
+		pub fn Json_Rows(
+			Store:&std::path::Path,
+		) -> Result<Vec<serde_json::Value>, String> {
+			let mut Out:Vec<serde_json::Value> = Vec::new();
+
+			for Each in Read(Store)? {
+				Out.push(
+					serde_json::to_value(&Each)
+						.map_err(|Each| format!("{Each}"))?,
+				);
+			}
+
+			Ok(Out)
+		}
+
+		pub fn Eval(
+			Store:&std::path::Path,
+
+			Id:&str,
+		) -> Result<Option<String>, String> {
+			for Each in Read(Store)? {
+				if Each.Key() == Id {
+					let Value = serde_json::to_value(&Each)
+						.map_err(|Each| format!("{Each}"))?;
+
+					let mut Out =
+						format!("{} {}", stringify!($Name), Each.Key());
+
+					for Field in &[$( stringify!($Field) ),*] {
+						let Text = match Value.get(*Field) {
+							Some(serde_json::Value::String(Text)) => {
+								Text.clone()
+							},
+
+							Some(serde_json::Value::Array(Items)) => Items
+								.iter()
+								.map(|One| match One {
+									serde_json::Value::String(Text) => {
+										Text.clone()
+									},
+
+									Other => Other.to_string(),
+								})
+								.collect::<Vec<_>>()
+								.join(","),
+
+							Some(Other) => Other.to_string(),
+
+							None => String::new(),
+						};
+
+						Out.push_str(&format!(
+							" {}={}",
+							Field.to_lowercase(),
+							Text
+						));
+					}
+
+					return Ok(Some(Out));
+				}
+			}
+
+			Ok(None)
+		}
+
 		pub fn Descriptor() -> $crate::Family::Descriptor {
 			$crate::Family::Descriptor {
 				Name: stringify!($Name),
@@ -222,6 +300,10 @@ macro_rules! Family {
 
 				Message: $Message,
 
+				Title: $Title,
+
+				Fields: &[$( stringify!($Field) ),*],
+
 				Check: concat!(stringify!($Name), "_Consistent"),
 
 				Count: |Store: &std::path::Path| Read(Store).map(|Rows| Rows.len()),
@@ -229,6 +311,10 @@ macro_rules! Family {
 				Ids: |Store: &std::path::Path| {
 					Read(Store).map(|Rows| Rows.into_iter().map(|Each| Each.Key()).collect())
 				},
+
+				Rows: Json_Rows,
+
+				Eval: Eval,
 
 				Consistent: Consistent,
 			}

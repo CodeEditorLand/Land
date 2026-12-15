@@ -31,14 +31,19 @@ macro_rules! Recipes {
 	($( $Variant:ident ( $($Stem:literal),+ $(,)? ) ),* $(,)?) => {
 		#[derive(Clone, Copy)]
 		enum Recipe {
-			$($Variant),*
+			$($Variant),*,
+
+			Family(&'static str),
 		}
 
 		fn Recipe_Of(Stem:&str) -> Option<Recipe> {
 			match Stem {
 				$( $($Stem => Some(Recipe::$Variant),)+ )*
 
-				_ => None,
+				Other => crate::Family::All()
+					.into_iter()
+					.find(|Each| Each.Title == Other)
+					.map(|Each| Recipe::Family(Each.Name)),
 			}
 		}
 	};
@@ -264,6 +269,17 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 			let Rows = crate::Keys::Read(Store).unwrap_or_default();
 
 			Model::Keys(Element, "working-tree", &Rows)
+		},
+
+		Recipe::Family(Name) => {
+			let One = crate::Family::All()
+				.into_iter()
+				.find(|Each| Each.Name == Name)
+				.ok_or_else(|| format!("family `{Name}` is not declared"))?;
+
+			let Rows = (One.Rows)(Store)?;
+
+			Model::Family(Element, "working-tree", &One, &Rows)
 		},
 	};
 

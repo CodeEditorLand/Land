@@ -88,6 +88,33 @@ pub struct Plan<'a> {
 	pub Columns:&'a [Column<'a>],
 }
 
+/// Render one declared family's table from its descriptor: headers are the
+/// family's field names and the title is the family's `Title`.
+pub fn Family(
+	Element:&str,
+
+	Revision:&str,
+
+	Family:&crate::Family::Descriptor,
+
+	Rows:&[serde_json::Value],
+) -> String {
+	let Headers:Vec<&str> = Family.Fields.to_vec();
+
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Row| {
+			Family
+				.Fields
+				.iter()
+				.map(|Field| Value_Of(Row, Field))
+				.collect()
+		})
+		.collect();
+
+	Render(Element, Family.Title, Revision, &Headers, &Table)
+}
+
 /// Render one projection from record values and a plan.
 pub fn Table(Plan:&Plan, Revision:&str, Rows:&[serde_json::Value]) -> String {
 	let Headers:Vec<&str> =
