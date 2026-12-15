@@ -53,6 +53,8 @@ pub mod Feature;
 
 pub mod Keys;
 
+pub mod Need;
+
 pub mod Eval;
 
 pub mod Emit;

@@ -235,6 +235,8 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Reduction::Append(&Store, "Rail::Reduce", &Digest, &[]).expect("appends reduction");
 
+		Store::Need::Write(&Store, &Store::Need::Defaults()).expect("writes needs");
+
 		let Keys = Store::Keys::Collect(&Store).expect("collects keys");
 
 		Store::Keys::Write(&Store, &Keys).expect("writes keys");

@@ -145,6 +145,19 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			}
 		},
 
+		"Need" => {
+			let Rows = crate::Need::Read(Store)?;
+
+			match Rows.iter().find(|Each| Each.Tool == Id) {
+				Some(One) => Out.push_str(&format!(
+					"Need {} use={} reason={} gate={}",
+					One.Tool, One.Use, One.Reason, One.Gate
+				)),
+
+				None => Out.push_str(&format!("eval: need `{Id}` is absent")),
+			}
+		},
+
 		"Flag" => {
 			let Rows = crate::Subscription::Read(Store).unwrap_or_default();
 
