@@ -537,7 +537,25 @@ fn Escape(Text:&str) -> String {
 		.replace('"', "&quot;")
 }
 
-fn Render_Main(Ordered:&[Session], Current:Option<&Session>) -> String {
+fn Query_Encode(Text:&str) -> String {
+	let mut Out = String::new();
+
+	for Byte in Text.bytes() {
+		match Byte {
+			b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
+				Out.push(Byte as char);
+			},
+
+			b' ' => Out.push('+'),
+
+			_ => Out.push_str(&format!("%{:02X}", Byte)),
+		}
+	}
+
+	Out
+}
+
+fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> String {
 	let TotalSessions = Ordered.len();
 
 	let mut TotalCommands = 0usize;
@@ -611,6 +629,88 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>) -> String {
 		MeanMs, ClockNow
 	));
 
+	let Filter_Query = Query_Encode(Filter);
+
+	let mut Stream:Vec<(u64, String, CommandRow)> = Vec::new();
+
+	for Session in Ordered {
+		let Short:String = Session.Trace.chars().take(8).collect();
+
+		for Command in Commands(Session) {
+			Stream.push((Command.Time, Short.clone(), Command));
+		}
+	}
+
+	Stream.sort_by_key(|(Time, _, _)| std::cmp::Reverse(*Time));
+
+	Stream.truncate(12);
+
+	Out.push_str("<section aria-label=\"Live REPL stream\" class=\"flex flex-col gap-gutter-sm\">");
+
+	Out.push_str(&format!(
+		"<div class=\"flex items-center justify-between\"><h2 class=\"font-headline text-headline-md text-light-on-surface uppercase\">Live REPL Stream</h2><span class=\"font-mono text-mono-sm text-light-on-surface-variant tabular-nums\">TAIL -F · {} COMMAND(S)</span></div><div class=\"border-2 border-light-on-surface bg-light-surface p-gutter-lg flex flex-col gap-gutter-xs font-mono text-mono-md\">",
+		TotalCommands
+	));
+
+	if Stream.is_empty() {
+		Out.push_str("<div class=\"font-mono text-mono-sm text-light-on-surface-variant\">waiting for commands <span class=\"text-light-on-surface\">▌</span></div>");
+	}
+
+	for (Time, Short, Command) in &Stream {
+		let CommandError = Command.Outcome == "error";
+
+		let Timing = match Command.Duration.is_empty() {
+			true => match CommandError {
+				true => String::from("ERR"),
+
+				false => String::from("OK"),
+			},
+
+			false => format!(
+				"{} · {} ms",
+				match CommandError {
+					true => "ERR",
+
+					false => "OK",
+				},
+				Escape(&Command.Duration)
+			),
+		};
+
+		Out.push_str(&format!(
+			"<div class=\"flex items-baseline justify-between gap-gutter-md{}\"><span class=\"font-mono text-mono-md{}\"><span class=\"text-light-on-surface-variant\">{} · {} </span>land&gt; {} {}</span><span class=\"font-mono text-mono-sm tabular-nums shrink-0{}\">{}</span></div>",
+			match CommandError {
+				true => " bg-light-on-surface text-light-surface px-gutter-xs",
+
+				false => "",
+			},
+			match CommandError {
+				true => "",
+
+				false => " text-light-on-surface",
+			},
+			Clock(*Time),
+			Escape(Short),
+			Escape(&Command.Command),
+			Escape(&Command.Args),
+			match CommandError {
+				true => "",
+
+				false => " text-light-on-surface-variant",
+			},
+			Timing
+		));
+
+		if CommandError && !Command.Error.is_empty() {
+			Out.push_str(&format!(
+				"<div class=\"pl-gutter-lg font-mono text-mono-sm text-light-on-surface-variant\">&gt;&gt;&gt; {}</div>",
+				Escape(&Command.Error)
+			));
+		}
+	}
+
+	Out.push_str("</div></section>");
+
 	Out.push_str("<section aria-label=\"Live REPL terminals\" class=\"flex flex-col gap-gutter-lg\"><div class=\"flex items-center justify-between\"><h2 class=\"font-headline text-headline-md text-light-on-surface uppercase\">REPL Specimen Plates</h2><span class=\"font-mono text-mono-sm text-light-on-surface-variant tabular-nums\">INDEX 01-");
 
 	Out.push_str(&format!(
@@ -637,8 +737,9 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>) -> String {
 		));
 
 		Out.push_str(&format!(
-			"<a href=\"/?session={}\" class=\"block bg-light-surface border-2 {} hover:border-light-on-surface rounded-none p-gutter-lg transition-colors duration-state-change\">",
+			"<a href=\"/?session={}&filter={}\" class=\"block bg-light-surface border-2 {} hover:border-light-on-surface rounded-none p-gutter-lg transition-colors duration-state-change\">",
 			Escape(&Session.Trace),
+			Filter_Query,
 			match Active {
 				true => "border-light-on-surface",
 
@@ -713,8 +814,9 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>) -> String {
 		Out.push_str("<div class=\"flex flex-col gap-gutter-xs\"><div class=\"flex items-baseline justify-between gap-gutter-sm\">");
 
 		Out.push_str(&format!(
-			"<a href=\"/?session={}\" class=\"font-headline text-headline-md text-light-on-surface uppercase hover:underline\">SESSION {}</a><span class=\"font-mono text-mono-sm {} tabular-nums\">Nº {:02} · {}</span></div>",
+			"<a href=\"/?session={}&filter={}\" class=\"font-headline text-headline-md text-light-on-surface uppercase hover:underline\">SESSION {}</a><span class=\"font-mono text-mono-sm {} tabular-nums\">Nº {:02} · {}</span></div>",
 			Escape(&Session.Trace),
+			Filter_Query,
 			Escape(&Session.Trace.chars().take(8).collect::<String>().to_uppercase()),
 			match Error {
 				true => "text-light-on-surface",
@@ -906,7 +1008,13 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>) -> String {
 					match SpanError {
 						true => "bg-light-on-surface",
 
-						false => "bg-light-outline",
+						false => match SpanRow.Service.as_str() {
+							"land-editor-maintain" => "bg-light-outline",
+
+							"land-editor-store" => "bg-light-outline-variant",
+
+							_ => "bg-light-primary-container",
+						},
 					},
 					Left,
 					Width,
@@ -1078,7 +1186,7 @@ async fn home(cx:&Cx) -> Result<impl View> {
 						}
 
 						let token = emit! {
-							(Unescaped::new_unchecked(Render_Main(&Ordered, Current.as_ref())))
+							(Unescaped::new_unchecked(Render_Main(&Ordered, Current.as_ref(), &Filter)))
 						}?;
 
 						if !connected(cx) {
