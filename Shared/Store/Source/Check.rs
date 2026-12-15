@@ -198,7 +198,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	) {
 		Ok((Expected, _)) => {
 			for Each in &Expected {
-				match Rails.iter().find(|One| One.Id == Each.Id) {
+				match Rails_By_Id.get(Each.Id.as_str()) {
 					Some(Found) if Found.State == Each.State => {},
 
 					Some(Found) => {
@@ -238,7 +238,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Capability in Capabilities.iter().filter(|Each| Each.Compiled) {
 		let Rail = format!("Capability/{}", Capability.Id);
 
-		if !Rails.iter().any(|Each| Each.Id == Rail) {
+		if !Rails_By_Id.contains_key(Rail.as_str()) {
 			Out.push(One(
 				"Subscription_Consistent",
 				&Rail,
@@ -249,10 +249,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		let Flag = format!("land_cap_{}", Capability.Feature);
 
-		if !Subscriptions
-			.iter()
-			.any(|Each| Each.Consumer == "Cfg" && Each.Detail == Flag)
-		{
+		if !Subscribed.contains_key(Flag.as_str()) {
 			Out.push(One(
 				"Subscription_Consistent",
 				&Flag,
@@ -263,7 +260,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	if let Some(Composition) =
-		Compositions.iter().find(|Each| Each.Id == Selection.Composition)
+		Compositions_By_Id.get(Selection.Composition.as_str())
 	{
 		match crate::Rail::Reduce(
 			&Capabilities,
@@ -280,10 +277,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					&Routes,
 				);
 
-				match Manifests
-					.iter()
-					.find(|Each| Each.Composition == Composition.Id)
-				{
+				match Manifests_By_Composition.get(Composition.Id.as_str()) {
 					Some(Found) if *Found == Expected => {},
 
 					Some(_) => {
