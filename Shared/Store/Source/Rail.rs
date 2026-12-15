@@ -29,24 +29,29 @@ use bbtree::unsync::BBTreeMap;
 
 use crate::Table;
 
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Rail/dev";
+crate::Family! {
+	Rail,
+	Schema: "Land.Knowledge.Rail/dev",
+	Table: Rail,
+	Title: "Rails",
+	Projection: "rails",
+	Fields {
+		Id: String,
+		/// `On` | `Off`.
+		State: String,
+		Seq: u64,
+		Digest: String,
+	},
+	Key: |Each: &Type| Each.Id.clone(),
+	Defaults: Vec::new(),
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		if Each.Id.is_empty() {
+			return Err(String::from("a rail needs an id"));
+		}
 
-/// One rail stop.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	pub Id:String,
-
-	/// `On` | `Off`.
-	pub State:String,
-
-	pub Seq:u64,
-
-	pub Digest:String,
-}
-
-impl Type {
-	pub fn Key(&self) -> String { self.Id.clone() }
+		Ok(())
+	},
+	Message: "every rail names its id, state, sequence and digest",
 }
 
 /// One reducer touch: a rail whose state changed.
@@ -171,82 +176,6 @@ pub fn Reduce(
 	}
 
 	Ok((Rails, Touches))
-}
-
-/// Replace the rail table with the rows.
-pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At =
-			Write.open_table(Table::Rail).map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Rows {
-			if Each.Id.is_empty() {
-				return Err(String::from("a rail needs an id"));
-			}
-
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-
-		let Metadata = serde_json::json!({
-			"Schema":SCHEMA,
-			"Scope":"global",
-		});
-
-		let MetadataBytes =
-			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
-
-		let mut Meta = Write
-			.open_table(Table::Metadata)
-			.map_err(|Each| format!("{Each}"))?;
-
-		Meta.insert(
-			Table::Metadata_For("rails").as_str(),
-			MetadataBytes.as_slice(),
-		)
-		.map_err(|Each| format!("{Each}"))?;
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Rows.len())
-}
-
-/// Every rail the store holds, sorted by id.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Rail)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("rail `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
 }
 
 /// Append (upsert) touches to the journal.
