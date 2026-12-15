@@ -59,6 +59,12 @@ pub struct Type {
 	/// The tree-relative module that declares it.
 	pub Module:String,
 
+	/// The line of the declaration, as evidence.
+	pub Line:u32,
+
+	/// The SHA-256 of the declaring file, as evidence.
+	pub SourceSha256:String,
+
 	/// Where it runs: `node`, `browser`, `both`, or `unknown`.
 	pub Side:String,
 
@@ -87,7 +93,16 @@ impl Type {
 ///
 /// Rows and metadata are replaced in one transaction: a service that left the
 /// derivation leaves the store, and a failed write leaves the previous table whole.
-pub fn Write(Store:&Path, Services:&[Type]) -> Result<usize, String> {
+/// `Scanned` and `Skipped` are the coverage of the derivation, recorded beside it.
+pub fn Write(
+	Store:&Path,
+
+	Services:&[Type],
+
+	Scanned:usize,
+
+	Skipped:usize,
+) -> Result<usize, String> {
 	let Inner = match redb::Database::open(Store) {
 		Ok(Each) => Each,
 
@@ -124,6 +139,8 @@ pub fn Write(Store:&Path, Services:&[Type]) -> Result<usize, String> {
 			"Scope":"global",
 			"Derivation":"rest:oxc:createDecorator",
 			"Projection":"services",
+			"Scanned":Scanned,
+			"Skipped":Skipped,
 		});
 
 		let MetadataBytes =
