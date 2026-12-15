@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `2d198840dae5a0c8dc1e30f69c37760db86db4e07c2ca25b198db301a77ec4ee`
+digest: `342e86f4ac9eb5288a4d809047ab6c8d512dd6b39de43be594705cf0e366998c`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -260,6 +260,7 @@ digest: `2d198840dae5a0c8dc1e30f69c37760db86db4e07c2ca25b198db301a77ec4ee`
 | fc5dbfbc52d7 | Element/Rest/Model/Receipts.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 81a312eb1e2d | Element/Rest/Model/Schemas.md | SPIKE-PerElementChanges slice 2: Model::Schemas + Model::Conditions renderers and recipes; store project Rest succeeds; Rest/Model/Changes.md rendered (22 rows) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | d9afea76a629 | Element/Rest/Source/CLI/Command/Surface.rs | SPIKE-StateFamily slice 2: Rest facts scanner (StateFamilies 296, Events 5164) + Rest facts verb; Keys: Summary mode (StateFamily/Event 1 key each); ingest landed | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 4b933775c58f | Element/Rest/Source/CLI/Dispatch/Match.rs | SPIKE-FactFamilies slice 16: Command converted to Family! (Keys: Summary, Projection commands, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | a37c8b33c0a7 | Element/Rest/Source/CLI/Dispatch/Match.rs | SPIKE-StateFamily slice 2: Rest facts scanner (StateFamilies 296, Events 5164) + Rest facts verb; Keys: Summary mode (StateFamily/Event 1 key each); ingest landed | landed | cargo test -p Store --test Model && cargo test -p Build |
 | b1a331b1af3c | Element/Rest/Source/CLI/Dispatch/Match.rs | G-LANDED: single Scan write + Rest model verb | landed | cargo test -p Rest --test Model |
 | d10e03552ba7 | Element/Rest/Source/CLI/Dispatch/Match.rs | SPIKE-FactFamilies slice 15: Channel converted to Family! (Keys: Summary, Projection channels, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -329,6 +330,7 @@ digest: `2d198840dae5a0c8dc1e30f69c37760db86db4e07c2ca25b198db301a77ec4ee`
 | c8b2c54a0804 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | cc7bb00268ba | Model/Changes.md | SPIKE-Family slices 5-6: Family! optional Projection metadata (Metadata/<proj> in same write txn); Selection and Capability converted (4th/5th families; hand Capability check/loop, Keys push, Eval arm removed) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | d0b65a34f373 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
+| dc016ec12096 | Model/Changes.md | SPIKE-FactFamilies slice 16: Command converted to Family! (Keys: Summary, Projection commands, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | dda2e6eab4da | Model/Changes.md | SPIKE-FactFamilies slice 12: Keys converted to Family! (Projection keys, Validate family/id, Collect + duplicate refusal kept) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | e17822456a36 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | e61934c91fdc | Model/Changes.md | SPIKE-StateFamily slice 4: REPL statefamilies [filter] + events [service] commands (help updated) | landed | cargo test -p Build |
@@ -412,6 +414,7 @@ digest: `2d198840dae5a0c8dc1e30f69c37760db86db4e07c2ca25b198db301a77ec4ee`
 | abb5ef3349ad | Shared/Store/Model/Changes.md | SPIKE-EnvAudit slice 1: Store::Env family + Derive over the 22 .env.Land* files (91 keys: Key, Profiles, Value); Env.md projection; REPL env [filter] | landed | cargo test -p Store --test Model && cargo test -p Build |
 | afe3c191c1f0 | Shared/Store/Model/Changes.md | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | c226929a3e7f | Shared/Store/Model/Changes.md | SPIKE-NoticeChain: Mountain StoreNotice::Notice! { Element: Mountain, Needs: [(Sky, Pages)] } + Build.rs VerifyNotice polls Sky/Pages and refuses naming waiting | landed | cargo check -p Mountain && cargo test -p Store --test Model && cargo test -p Build |
+| c7b3923c8b5e | Shared/Store/Model/Changes.md | SPIKE-FactFamilies slice 16: Command converted to Family! (Keys: Summary, Projection commands, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | c7d85e18ed05 | Shared/Store/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | cbbd9a69c179 | Shared/Store/Model/Changes.md | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
 | cf6504a04557 | Shared/Store/Model/Changes.md | SPIKE-NoticeChain slice 2: Every_Element_Publishes_And_Polls check (parses Notice! blocks in Element/*/Source/Library.rs and polls the store; checks now 29) | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -476,7 +479,7 @@ digest: `2d198840dae5a0c8dc1e30f69c37760db86db4e07c2ca25b198db301a77ec4ee`
 | c87e4eefdb09 | Shared/Store/Model/Keys.md | SPIKE-Family slice 1: Family! declaration macro (Descriptor, Write_Rows/Read_Rows, All registry); Error converted to one declaration; Check::Derive; Every_Family_Has_A_Consistent_Check + Every_Check_Has_An_Evaluator; Keys via Family::All | landed | cargo test -p Store --test Model && cargo test -p Build |
 | ca324b49b4e3 | Shared/Store/Model/Keys.md | SPIKE-LoopVerb slice 2: Round::Advance (input over keys, state over family counts, Round excluded so it can settle), Every_Round_Names_Input_And_State check, REPL explore/rounds (round 4 settled=true); Neil_Deltas_Applied check+requirement removed from Land | landed | cargo test -p Store --test Model && cargo test -p Build |
 | ce95a572f93b | Shared/Store/Model/Keys.md | Events.rs collects onWill* too (Event 5,447 incl. onWillDispose); condense includes already-dirty Model/*.md in its commit | landed | cargo test -p Store --test Model && cargo test -p Build |
-| ec824adb88e4 | Shared/Store/Model/Keys.md | SPIKE-FactFamilies slice 15: Channel converted to Family! (Keys: Summary, Projection channels, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
+| ec824adb88e4 | Shared/Store/Model/Keys.md | SPIKE-FactFamilies slice 16: Command converted to Family! (Keys: Summary, Projection commands, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | edb1915b185b | Shared/Store/Model/Keys.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | fa1084e3b2b9 | Shared/Store/Model/Keys.md | SPIKE-StateFamily slice 3: StateFamily key Module:Line#Name (342 rows, duplicates distinct); Scan dedups by Key; Every_State_Enum_Is_Modelled check (line-based discovery matches 342) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 919e852cdc90 | Shared/Store/Model/Machines.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
@@ -565,6 +568,7 @@ digest: `2d198840dae5a0c8dc1e30f69c37760db86db4e07c2ca25b198db301a77ec4ee`
 | fefd2619b422 | Shared/Store/Source/Check.rs | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 5396f16315ea | Shared/Store/Source/Claim.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | c8ec41a8a4bf | Shared/Store/Source/Command.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
+| f0aa63332b3a | Shared/Store/Source/Command.rs | SPIKE-FactFamilies slice 16: Command converted to Family! (Keys: Summary, Projection commands, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 44577e55b7f1 | Shared/Store/Source/Composition.rs | SPIKE-Family slice 7: Validate is Store-aware (cross-table checks in Family!); Composition converted (6th family; hand Composition_Consistent row/loop, Keys push, Eval arm removed) | landed | cargo test -p Store --test Model |
 | 5062033c16f9 | Shared/Store/Source/Composition.rs | Compiled absence: Capability/Composition/Manifest records; cfg flags and cfg-gated Routes() from the selected composition; Headless forbids relay tokens; Scan_Binary byte scan | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
 | ab5bc54f99d5 | Shared/Store/Source/Composition.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |

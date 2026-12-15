@@ -1,4 +1,4 @@
-# The REPLViewer image. `Maintain Viewer Publish` projects this document into
+# The REPLViewer image. `Maintain REPL --Publish` projects this document into
 # Container/REPLViewer.Dockerfile, which is the file the compose stack builds;
 # edit it here.
 
