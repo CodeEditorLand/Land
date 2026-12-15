@@ -23,6 +23,8 @@ pub mod Address;
 
 pub mod Ask;
 
+pub mod Channel;
+
 pub mod Claim;
 
 pub mod Derive;

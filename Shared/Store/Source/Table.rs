@@ -84,6 +84,11 @@ pub const Clock:TableDefinition<'static, &'static str, &'static [u8]> =
 /// The key the clock record is stored under.
 pub const ClockKey:&str = "Clock";
 
+/// An IPC channel: the id a `registerChannel('...', ...)` names and the handler it
+/// registers.
+pub const Channel:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Channel");
+
 /// A substitutable service: decorator id, symbol, module, side, dependents.
 ///
 /// The table's key **follows the derivation, not this comment**: each record's

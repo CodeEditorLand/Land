@@ -34,6 +34,8 @@ fn main() {
 
 		Some("services") => Services(&Arguments),
 
+		Some("channels") => Channels(&Arguments),
+
 		Some(Other) => {
 			eprintln!("store: unknown subcommand `{Other}`; expected `publish` or `ask`");
 
@@ -49,6 +51,7 @@ fn Usage() -> ! {
 	eprintln!("store publish <store> <Element> <Kind> <At> [Variant]");
 	eprintln!("store ask <store>");
 	eprintln!("store services <store>");
+	eprintln!("store channels <store>");
 
 	std::process::exit(2);
 }
@@ -135,6 +138,31 @@ fn Poll(Arguments:&[String]) {
 				eprintln!("waiting for {}", Readiness.Waiting.join(", "));
 
 				std::process::exit(1);
+			}
+		}
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		}
+	}
+}
+
+fn Channels(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Channel::Read(std::path::Path::new(&Arguments[1])) {
+		Ok(Rows) => {
+			println!("{} channel(s)", Rows.len());
+
+			for Each in Rows.iter().take(12) {
+				println!(
+					"  {:<32} {:<24} {:<8} {}",
+					Each.Id, Each.Service, Each.Side, Each.Module
+				);
 			}
 		}
 
