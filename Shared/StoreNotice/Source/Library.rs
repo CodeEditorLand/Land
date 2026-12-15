@@ -661,6 +661,9 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 
 		pub const ITEM_BUDGET:usize = #Budget;
 
+		/// Crates that may only be used through their sealed Use! wrapper.
+		pub const PROTECTED:&[&str] = &["ast_grep"];
+
 		pub fn Verify_Ast(File:&syn::File, At:&str) -> Result<(), String> {
 			if File.items.len() > ITEM_BUDGET {
 				return Err(format!("{}: {} items exceeds the shield budget of {ITEM_BUDGET}", At, File.items.len()));
@@ -789,6 +792,9 @@ macro_rules! Shield_Ast {
 		pub const ALLOW_ITEMS:&[&str] = &[$( stringify!($Allowed) ),*];
 
 		pub const ITEM_BUDGET:usize = $Budget;
+
+		/// Crates that may only be used through their sealed Use! wrapper.
+		pub const PROTECTED:&[&str] = &["ast_grep"];
 
 		pub fn Verify_Ast(File:&syn::File, At:&str) -> Result<(), String> {
 			if File.items.len() > ITEM_BUDGET {

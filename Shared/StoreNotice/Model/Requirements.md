@@ -2,11 +2,11 @@
 
 # StoreNotice - Requirements
 
-revision: `working-tree` digest:
-`bdbb6bc813c86956903d2406a202b27be4b7e29da6e9c3b628d5c47005df9d21`
+revision: `working-tree`
+digest: `bdbb6bc813c86956903d2406a202b27be4b7e29da6e9c3b628d5c47005df9d21`
 
-| Id              | Subject                     | Predicate                   | Status   | Gate                             |
-| --------------- | --------------------------- | --------------------------- | -------- | -------------------------------- |
+| Id | Subject | Predicate | Status | Gate |
+|---|---|---|---|---|
 | Splices_Emitter | Shared/StoreNotice::Notice! | Splices_Store_Derive_Tokens | Declared | cargo test -p Rest --test Notice |
-| Needs_Syntax    | Shared/StoreNotice::Notice! | Accepts_Need_Shapes         | Declared | cargo test -p Rest --test Notice |
-| Refuses_Invalid | Shared/StoreNotice::Notice! | Refuses_Empty_Names         | Declared | Store::Derive::Tokens            |
+| Needs_Syntax | Shared/StoreNotice::Notice! | Accepts_Need_Shapes | Declared | cargo test -p Rest --test Notice |
+| Refuses_Invalid | Shared/StoreNotice::Notice! | Refuses_Empty_Names | Declared | Store::Derive::Tokens |
