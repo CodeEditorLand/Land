@@ -647,33 +647,39 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 // one rule per Deny name, one generated Verify_Ast.
 macro_rules! Deny_Arm {
 	(Unsafe_Fn) => {
-		syn::Item::Fn(One) if One.sig.unsafety.is_some() => {
-			return Err(format!("{At}: unsafe fn `{}` is refused by the shield", One.sig.ident));
-		},
+		if let syn::Item::Fn(One) = Item {
+			if One.sig.unsafety.is_some() {
+				return Err(format!("{At}: unsafe fn `{}` is refused by the shield", One.sig.ident));
+			}
+		}
 	};
 
 	(Unsafe_Impl) => {
-		syn::Item::Impl(One) if One.unsafety.is_some() => {
-			return Err(format!("{At}: unsafe impl is refused by the shield"));
-		},
+		if let syn::Item::Impl(One) = Item {
+			if One.unsafety.is_some() {
+				return Err(format!("{At}: unsafe impl is refused by the shield"));
+			}
+		}
 	};
 
 	(Unsafe_Trait) => {
-		syn::Item::Trait(One) if One.unsafety.is_some() => {
-			return Err(format!("{At}: unsafe trait `{}` is refused by the shield", One.ident));
-		},
+		if let syn::Item::Trait(One) = Item {
+			if One.unsafety.is_some() {
+				return Err(format!("{At}: unsafe trait `{}` is refused by the shield", One.ident));
+			}
+		}
 	};
 
 	(Extern_Block) => {
-		syn::Item::ForeignMod(_) => {
+		if let syn::Item::ForeignMod(_) = Item {
 			return Err(format!("{At}: extern block is refused by the shield"));
-		},
+		}
 	};
 }
 
 macro_rules! Shield_Ast {
 	(Deny($( $Rule:ident ),*); Allow($( $Allowed:ident ),*); Budget($Budget:literal);) => {
-		pub mod Shield {
+		mod Shield {
 			pub const DENY:&[&str] = &[$( stringify!($Rule) ),*];
 
 		pub const ALLOW_ITEMS:&[&str] = &[$( stringify!($Allowed) ),*];
@@ -686,11 +692,7 @@ macro_rules! Shield_Ast {
 			}
 
 			for Item in &File.items {
-				match Item {
-					$( Deny_Arm!($Rule) )*
-
-					_ => {},
-				}
+				$( Deny_Arm!($Rule) )*
 
 				let Kind = match Item {
 					syn::Item::Struct(_) => "Struct",
