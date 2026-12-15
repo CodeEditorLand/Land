@@ -33,6 +33,8 @@ pub mod Change;
 
 pub mod Channel;
 
+pub mod Command;
+
 pub mod Condition;
 
 pub mod Claim;

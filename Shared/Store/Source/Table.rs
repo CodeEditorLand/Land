@@ -85,6 +85,10 @@ pub const Clock:TableDefinition<'static, &'static str, &'static [u8]> =
 /// The key the clock record is stored under.
 pub const ClockKey:&str = "Clock";
 
+/// A registered command: id, module, line, digest, side.
+pub const Command:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Command");
+
 /// One landed edit to Land source: path, digests, what the owner requested, gate, verdict.
 pub const Change:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Change");
