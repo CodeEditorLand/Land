@@ -3,7 +3,7 @@
 # Store - Changes
 
 revision: `working-tree`
-digest: `11a5b88592ac736eeb50b2fa67eb4c9de748d50997e9e21524c23113c4566281`
+digest: `6d14b5c89b393941593fe117d12a516d1771b860eccc3ec60961e5030c5b1261`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -261,6 +261,9 @@ digest: `11a5b88592ac736eeb50b2fa67eb4c9de748d50997e9e21524c23113c4566281`
 | 0a6a8e2ced74 | Shared/Store/Source/Projector.rs | Tuple: Store::Projector::Fn (one projector for Store binary + REPL; Store branch renders Store Model projections; receipt per run) + REPL project <Element> | landed | cargo test -p Build |
 | 2b6eb1fc4171 | Shared/Store/Source/Projector.rs | Tuple: Store::Projector 'All' projects every Element in one call (+ per-element receipt) + REPL project <Element|all> | landed | cargo test -p Build |
 | 4feeb3745306 | Shared/Store/Source/Projector.rs | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
+| 63a4c8c0cdd1 | Shared/Store/Source/Projector.rs | Correct Projector: declarative Projections! table (Element -> File: Recipe) + uniform Render; no hand-written match Element | landed | cargo test -p Build |
+| c28b1fe6ac87 | Shared/Store/Source/Projector.rs | Projector reduction: filesystem-discovered Elements and Model files; recipes for all Model renderers (Compositions, Manifests, Machines, States, Touches, Subscriptions, Selections, ...) | landed | cargo test -p Build |
+| edee966698a1 | Shared/Store/Source/Projector.rs | Projector reduction: Elements discovered from Element/*/Model and Shared/Store/Model; Model/*.md stems select recipes (no hand-written Projections! table) | landed | cargo test -p Build |
 | c065e9a2685a | Shared/Store/Source/Proxy.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 2cf7b44ad9df | Shared/Store/Source/Publish.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 22c3623b44cb | Shared/Store/Source/Rail.rs | Rails: Rail/Touch/Subscription/Selection records, Rail::Reduce pure idempotent reducer, Cfg_Flags_From, projections Rails/Touches/Subscriptions/Selections.md; REPL rails/subscriptions/touches/select/emulate | landed | cargo test -p Store --test Model |
