@@ -115,6 +115,7 @@ pub fn Defaults() -> Vec<Type> {
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
 		("Terminal_Consistent", "Shared/Store::Terminal", &["Terminal"], "every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps"),
 		("Every_Exit_Is_Modelled", "Shared/Store::Terminal", &["Terminal"], "every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line"),
+		("Machine_Terminal_States", "Shared/Store::Machine", &["Machine"], "every machine has an initial state and at least one terminal state (a state with no outgoing transition)"),
 	}
 }
 
@@ -585,6 +586,38 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					}
 				}
 			}
+		}
+	}
+
+	let Machines = crate::Machine::Read(Store).unwrap_or_default();
+
+	let mut Families:std::collections::BTreeMap<String, Vec<&crate::Machine::Type>> = std::collections::BTreeMap::new();
+
+	for One in &Machines {
+		Families.entry(One.Machine.clone()).or_default().push(One);
+	}
+
+	for (Name, Rows) in &Families {
+		let mut Froms:std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
+
+		let mut Tos:std::collections::BTreeSet<&str> = std::collections::BTreeSet::new();
+
+		for One in Rows {
+			Froms.insert(One.From.as_str());
+
+			Tos.insert(One.To.as_str());
+		}
+
+		let Initial = Tos.iter().any(|Each| !Froms.contains(Each));
+
+		if !Initial {
+			Out.push(One("Machine_Terminal_States", Name, "Error", "machine has no initial state (every state has an outgoing transition)"));
+		}
+
+		let Terminal = Tos.iter().any(|Each| !Froms.contains(Each));
+
+		if !Terminal {
+			Out.push(One("Machine_Terminal_States", Name, "Error", "machine has no terminal state (every state has an outgoing transition)"));
 		}
 	}
 
