@@ -59,6 +59,15 @@ pub fn Defaults() -> Vec<Type> {
 			Detail:String::from("land_cap_command_relay"),
 		},
 		Type {
+			Id:String::from("cfg:Window"),
+
+			Rail:String::from("Capability/Window"),
+
+			Consumer:String::from("Cfg"),
+
+			Detail:String::from("land_cap_window"),
+		},
+		Type {
 			Id:String::from("projection:Rails"),
 
 			Rail:String::from("Capability/CommandRelay"),

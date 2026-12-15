@@ -105,11 +105,18 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Provided_By:String::from("Mountain"),
 
-			Compiled:false,
+			Compiled:true,
 
-			Feature:String::new(),
+			Feature:String::from("window"),
 
-			Tokens:Vec::new(),
+			Tokens:vec![
+				String::from("nativeHost:focusWindow"),
+				String::from("nativeHost:closeWindow"),
+				String::from("nativeHost:maximizeWindow"),
+				String::from("nativeHost:minimizeWindow"),
+				String::from("nativeHost:setTitle"),
+				String::from("nativeHost:getWindows"),
+			],
 		},
 		Type {
 			Id:String::from("DocumentService"),
