@@ -49,10 +49,10 @@ fn a_second_question_over_the_same_capture_does_not_run_again() {
 		vec![Row("Rest", "Tree", "aaaa")],
 	);
 
-	assert_eq!(Counted(&Database, Input), 1);
+	assert_eq!(*Counted(&Database, Input), 1);
 	assert_eq!(RUNS.load(Ordering::SeqCst), 1);
 
-	assert_eq!(Counted(&Database, Input), 1);
+	assert_eq!(*Counted(&Database, Input), 1);
 	assert_eq!(
 		RUNS.load(Ordering::SeqCst),
 		1,
@@ -60,12 +60,11 @@ fn a_second_question_over_the_same_capture_does_not_run_again() {
 	);
 
 	// A changed capture is a new input, so the query runs again.
-	Input.set_Artefacts(
-		&mut Database,
-		vec![Row("Rest", "Tree", "aaaa"), Row("Sky", "Pages", "bbbb")],
-	);
+	Input
+		.set_Artefacts(&mut Database)
+		.to(vec![Row("Rest", "Tree", "aaaa"), Row("Sky", "Pages", "bbbb")]);
 
-	assert_eq!(Counted(&Database, Input), 2);
+	assert_eq!(*Counted(&Database, Input), 2);
 	assert_eq!(RUNS.load(Ordering::SeqCst), 2);
 }
 
