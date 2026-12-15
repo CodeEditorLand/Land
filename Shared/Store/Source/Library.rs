@@ -47,6 +47,8 @@ pub mod Machine;
 
 pub mod Model;
 
+pub mod Plan;
+
 pub mod Poll;
 
 pub mod Project;

@@ -45,6 +45,10 @@ fn main() {
 
 		Some("machines") => Machines(&Arguments),
 
+		Some("plans") => Plans(&Arguments),
+
+		Some("plan") => Plan(&Arguments),
+
 		Some("machine") => Machine(&Arguments),
 
 		Some("advance") => Advance(&Arguments),
@@ -76,6 +80,10 @@ fn Usage() -> ! {
 	eprintln!("store normalise <store>");
 
 	eprintln!("store machine <store>");
+
+	eprintln!("store plan <store> <id> <file> <revision> [derivation]");
+
+	eprintln!("store plans <store>");
 
 	eprintln!("store machines <store>");
 
@@ -285,6 +293,53 @@ fn Normalise(Arguments:&[String]) {
 
 	match Store::Change::Normalise(std::path::Path::new(&Arguments[1])) {
 		Ok(Count) => println!("normalise\t{Count} change record(s) rewritten"),
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Plans(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Plan::Read(std::path::Path::new(&Arguments[1])) {
+		Ok(Rows) => {
+			println!("{} plan(s)", Rows.len());
+
+			for Each in Rows {
+				println!("  {:<16} {:<24} {} {}", Each.Id, Each.Schema, Each.Digest, Each.Revision);
+			}
+		},
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Plan(Arguments:&[String]) {
+	// store plan <store> <id> <file> <revision> [derivation]
+	if Arguments.len() < 5 {
+		Usage();
+	}
+
+	let Derivation = Arguments.get(5).map(|Each| Each.as_str()).unwrap_or("ingest");
+
+	match Store::Plan::Ingest(
+		std::path::Path::new(&Arguments[1]),
+		&Arguments[2],
+		std::path::Path::new(&Arguments[3]),
+		&Arguments[4],
+		Derivation,
+	) {
+		Ok(Count) => println!("plan\t{Count} record(s) written"),
 
 		Err(Why) => {
 			eprintln!("store: {Why}");

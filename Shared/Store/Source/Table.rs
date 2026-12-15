@@ -85,6 +85,10 @@ pub const Clock:TableDefinition<'static, &'static str, &'static [u8]> =
 /// The key the clock record is stored under.
 pub const ClockKey:&str = "Clock";
 
+/// A derivation plan: id, schema, revision, text, digest, derivation.
+pub const Plan:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Plan");
+
 /// One transition of one machine: machine, from, event, to, guard.
 pub const Machine:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Machine");

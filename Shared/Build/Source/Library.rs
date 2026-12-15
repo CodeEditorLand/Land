@@ -183,7 +183,7 @@ mod Requirements_Test {
 			.iter()
 			.filter(|Path| Path.extension().and_then(|Each| Each.to_str()) == Some("json"))
 			.map(|Path| Path.to_string_lossy().to_string())
-			.filter(|Text| Text.contains("/Model/") || Text.contains("/Store/Facts/") || Text.contains("/Shared/"))
+			.filter(|Text| Text.contains("/Model/") || Text.contains("/Store/Facts/") || Text.contains("/Shared/") || Text.contains("/Plan/"))
 			.collect();
 
 		assert!(Bad.is_empty(), "JSON fact files present: {Bad:?}");
@@ -288,6 +288,23 @@ mod Requirements_Test {
 		assert!(
 			Registry.contains("OUT_DIR"),
 			"Mountain Command/Registry.rs must include the generated registry"
+		);
+	}
+
+	#[test]
+	fn mountain_editor_plan_comes_from_store() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+		let Build = std::fs::read_to_string(Root.join("Element/Mountain/Build.rs")).unwrap_or_default();
+
+		assert!(
+			!Build.contains("Editor.json"),
+			"Mountain/Build.rs must read the Editor plan from Knowledge.redb, not Plan/Editor.json"
+		);
+
+		assert!(
+			!Root.join("Element/Mountain/Plan/Editor.json").exists(),
+			"Element/Mountain/Plan/Editor.json must be deleted (the plan lives in redb)"
 		);
 	}
 
