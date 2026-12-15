@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `6b093ab9d477b73f5ca060958637ae2697707b44085dd80a80c07f3f5fb33728`
+digest: `05f3cc82db186084512835e40b72326cd86e151e7b15500bab48d9d1903a9257`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -19,6 +19,7 @@ digest: `6b093ab9d477b73f5ca060958637ae2697707b44085dd80a80c07f3f5fb33728`
 | eccdac97f7d2 | Element/Cocoon/Model/Proxies.md | Tuple: Cocoon Model/Proxies.md projection (Store::Model::Proxies; store project Cocoon; cocoon_model_current gate) + REPL proxy <id> lookup | landed | cargo test -p Build |
 | f3e475d2c42f | Element/Cocoon/Model/Services.md | Tuple: Cocoon Model/Services.md projection (store project Cocoon; cocoon_services_current gate) + REPL walk <Name> command (meaning walk over Store::Schema) | landed | cargo test -p Build |
 | 3cb4d9fe5d2c | Element/Maintain/Cargo.toml | Remove literal quine module/command: the loop is the development process (source -> parse -> AST -> graph -> macros -> crates -> REPL -> land/project -> source), not a code artifact; keep StoreNotice::Source! macro as mechanism | landed | cargo test -p Build |
+| 60500ab49e5c | Element/Maintain/Cargo.toml | Emergent! Closed_Forms for REPL; StoreNotice Verify_Ast generated in private mod Shield; Deny_Arm takes Item/At args (macro hygiene); Extern_Block | landed | cargo test -p Build |
 | 800e8c7d6e7e | Element/Maintain/Cargo.toml | REPL: shared telemetry crate (OTLP traces+logs, session span, error detail, flush, endpoint, counters) + REPL rename/telemetry toggle + separate REPL compose stack | landed | cargo test -p Store --test Model (3 passed); cargo build -p REPL -p Maintain |
 | 10fe93df86bc | Element/Maintain/Model/Features.md | Type-powered features follow-up: Test/Model seeds Feature defaults only when empty so derived rows survive; Features.md projections regenerated from derived rows | landed | cargo test -p Build |
 | a31cd17fc189 | Element/Maintain/Model/Features.md | Type-powered features: Feature.Type (VSCode schema module#Name), Feature::Derive from Capability+Route+Schema (holes explicit), Feature::Derive reducer, Feature_Consistent checks Type in Schema, Features.md Type column, REPL type display | landed | cargo test -p Build |
@@ -48,6 +49,7 @@ digest: `6b093ab9d477b73f5ca060958637ae2697707b44085dd80a80c07f3f5fb33728`
 | 6096d315fee0 | Element/Maintain/Source/REPL.rs | Tuple: Store::Verifier::Fn (artefact gate shared by store verify and REPL; writes manifest:verify receipt; returns clean+report) + REPL verify <composition> <binary> | landed | cargo test -p Build |
 | 640840097fc5 | Element/Maintain/Source/REPL.rs | Tuple: store project records a Receipt per run (Element, project:<digest12>, store:project, projected, digest of written files) + REPL receipts [filter] | landed | cargo test -p Build |
 | 64e2587652ab | Element/Maintain/Source/REPL.rs | Tuple: Build requirements written to Requirement table (Shared/Build Requirements_Test writes Records + asserts Build row) + REPL requirements [filter] | landed | cargo test -p Build |
+| 65fa7a08e90e | Element/Maintain/Source/REPL.rs | Emergent! Closed_Forms for REPL; StoreNotice Verify_Ast generated in private mod Shield; Deny_Arm takes Item/At args (macro hygiene); Extern_Block | landed | cargo test -p Build |
 | 6971ac9d865b | Element/Maintain/Source/REPL.rs | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
 | 6ba135c11a36 | Element/Maintain/Source/REPL.rs | REPL firewall: Store::Firewall Forms! table (name, Action Observe/Reduce/Write, help) -> Classify + generated Help; undeclared form refused before dispatch; REPL Help delegates | landed | cargo test -p Build |
 | 734c032998b6 | Element/Maintain/Source/REPL.rs | Tuple: Mountain Model/Capabilities.md projection (Store::Model::Capabilities; store project Mountain; mountain_capabilities_current gate) + REPL capabilities [filter] | landed | cargo test -p Build |
@@ -329,3 +331,5 @@ digest: `6b093ab9d477b73f5ca060958637ae2697707b44085dd80a80c07f3f5fb33728`
 | ea1ed28927e7 | Shared/Store/Test/Model.rs | Tuple: remove hand-authored Feature::Defaults (features seeded by Feature::Derive from Schema/Capability/Route) + REPL holes (feature type holes, stub routes, uncompiled capabilities) | landed | cargo test -p Build |
 | fc5e913b8fe6 | Shared/Store/Test/Model.rs | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | 85a4b2a3fe2b | Shared/StoreNotice/Source/Library.rs | Remove literal quine module/command: the loop is the development process (source -> parse -> AST -> graph -> macros -> crates -> REPL -> land/project -> source), not a code artifact; keep StoreNotice::Source! macro as mechanism | landed | cargo test -p Build |
+| c03dc5561483 | Shared/StoreNotice/Source/Library.rs | Emergent! Closed_Forms for REPL; StoreNotice Verify_Ast generated in private mod Shield; Deny_Arm takes Item/At args (macro hygiene); Extern_Block | landed | cargo test -p Build |
+| f638c2da986f | Shared/StoreNotice/Source/Library.rs | Shield-typed proc macro: StoreNotice::Source! runs Verify_Ast (no unsafe fn/impl/trait, no extern block, 20k item budget) and refuses via compile_error at the call site | landed | cargo test -p Build |
