@@ -3,10 +3,10 @@
 # Store - Features
 
 revision: `working-tree`
-digest: `5e315bf5ec8d101478ca5a5ae1764266d8cb7883cf7fbd58a03dccfed36060a4`
+digest: `e88b717a2efe855853064de08833778ac14e1e1b9d573b093082ac3f35b829f7`
 
-| Id | Element | Capability | Reducer | Macro | Rails |
-|---|---|---|---|---|---|
-| CommandRelay | Mountain | CommandRelay | Rail::Reduce | Mountain/Macro | Capability/CommandRelay,Route/workbench.action.closeActiveEditor |
-| DocumentService | Mountain | DocumentService | Rail::Reduce | Mountain/Macro | Capability/DocumentService |
-| Window | Mountain | Window | Rail::Reduce | Mountain/Macro | Capability/Window |
+| Id | Element | Capability | Reducer | Macro | Type | Rails |
+|---|---|---|---|---|---|---|
+| CommandRelay | Mountain | CommandRelay | Rail::Reduce | Mountain/Macro | hole | Capability/CommandRelay,Route/workbench.action.closeActiveEditor |
+| DocumentService | Mountain | DocumentService | Rail::Reduce | Mountain/Macro | hole | Capability/DocumentService |
+| Window | Mountain | Window | Rail::Reduce | Mountain/Macro | hole | Capability/Window |

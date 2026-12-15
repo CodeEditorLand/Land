@@ -3,12 +3,13 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `1246872914c7cc267f38c7e143f1dd2dc9bc01f30dd40613007ac5ce1d394c7a`
+digest: `de94c1b4879d8b5d28af30087d474c98ec216cdb39b9aaea39d2e483badecbe3`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
 | Cascade::Run | Store | Reduce | Rail,Capability,Composition,Route,Selection,Subscription,Manifest | Rail,Touch,Reduction,Manifest,Diagnostic |
 | Check::Run | Store | Reduce | Rail,Capability,Composition,Route,Selection,Subscription,Manifest | Diagnostic |
+| Feature::Derive | Store | Derive | Capability,Route,Schema | Feature,Reduction |
 | Manifest::Derive_From_Rails | Store | Reduce | Rail,Capability,Route,Composition | Manifest |
 | Rail::Reduce | Store | Reduce | Rail,Capability,Composition,Route,Selection | Rail,Touch,Reduction |
 | Rest/Model | Rest | Derive | Service,Channel,Schema,Proxy,Condition,Command | Requirement,Receipt,Model |
