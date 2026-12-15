@@ -147,6 +147,12 @@ pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
 mod Requirements_Test {
 	use super::*;
 
+	fn Store_Lock() -> &'static std::sync::Mutex<()> {
+		static Lock:std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+
+		Lock.get_or_init(|| std::sync::Mutex::new(()))
+	}
+
 	fn Files(Root:&Path, Out:&mut Vec<std::path::PathBuf>) {
 		let Ok(Entries) = std::fs::read_dir(Root) else { return };
 
@@ -325,8 +331,8 @@ mod Requirements_Test {
 		.unwrap_or_default();
 
 		assert!(
-			Bootstrap.contains("super::Registry::ROUTES"),
-			"Mountain/Bootstrap.rs must register commands from the generated ROUTES table"
+			Bootstrap.contains("super::Registry::Routes()"),
+			"Mountain/Bootstrap.rs must register commands from the generated Routes() table"
 		);
 
 		assert!(
@@ -346,6 +352,8 @@ mod Requirements_Test {
 		let Knowledge = Root.join("Target/Knowledge.redb");
 
 		if Knowledge.is_file() {
+			let _Guard = Store_Lock().lock().unwrap();
+
 			let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
 
 			let Relay = Routes
@@ -369,6 +377,8 @@ mod Requirements_Test {
 			return;
 		}
 
+		let _Guard = Store_Lock().lock().unwrap();
+
 		let Capabilities = Store::Capability::Read(&Knowledge).expect("reads capabilities");
 
 		let Compositions = Store::Composition::Read(&Knowledge).expect("reads compositions");
@@ -380,7 +390,9 @@ mod Requirements_Test {
 			.find(|Each| Each.Id == "Headless")
 			.expect("Headless composition must be authored");
 
-		let Manifest = Store::Manifest::Derive(Headless, &Capabilities, &Routes);
+		let Headless_Manifest = Store::Manifest::Derive(Headless, &Capabilities, &Routes);
+
+		let Manifest = &Headless_Manifest;
 
 		for Token in [
 			"sky://command/execute",
@@ -400,10 +412,10 @@ mod Requirements_Test {
 			.find(|Each| Each.Id == "Desktop+Sky")
 			.expect("Desktop+Sky composition must be authored");
 
-		let Manifest = Store::Manifest::Derive(Desktop, &Capabilities, &Routes);
+		let Desktop_Manifest = Store::Manifest::Derive(Desktop, &Capabilities, &Routes);
 
 		assert!(
-			Manifest
+			Desktop_Manifest
 				.Included
 				.iter()
 				.any(|Each| Each == "route:workbench.action.closeActiveEditor|CloseDocument"),
@@ -415,13 +427,13 @@ mod Requirements_Test {
 
 		std::fs::write(&Scratch, b"binary with sky://command/execute inside").expect("writes probe");
 
-		let Hits = Store::Manifest::Scan_Binary(&Scratch, &Manifest.Forbidden).expect("scans");
+		let Hits = Store::Manifest::Scan_Binary(&Scratch, &Headless_Manifest.Forbidden).expect("scans");
 
 		assert!(Hits.iter().any(|Each| Each == "sky://command/execute"));
 
 		std::fs::write(&Scratch, b"binary with nothing forbidden").expect("writes probe");
 
-		let Hits = Store::Manifest::Scan_Binary(&Scratch, &Manifest.Forbidden).expect("scans");
+		let Hits = Store::Manifest::Scan_Binary(&Scratch, &Headless_Manifest.Forbidden).expect("scans");
 
 		assert!(Hits.is_empty(), "clean binary must have no hits: {Hits:?}");
 
