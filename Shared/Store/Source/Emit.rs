@@ -311,3 +311,52 @@ pub fn Route_Registration_For(
 
 	Render(Tokens)
 }
+
+/// The generated `Composition` crate: the single build input whose `CFG` const is the
+/// pure function of the selected composition and the capabilities it provides.
+pub fn Composition_Crate(
+	Active:&crate::Composition::Type,
+	Capabilities:&[crate::Capability::Type],
+) -> Result<String, String> {
+	let List = format!("{}|{}", Active.Id, Active.Capabilities.join(","));
+
+	let Digest = crate::Model::Digest_Of(&List);
+
+	let Id = &Active.Id;
+
+	let Caps:Vec<TokenStream> = Active
+		.Capabilities
+		.iter()
+		.map(|Each| quote! { #Each })
+		.collect();
+
+	let Flags:Vec<TokenStream> = Capabilities
+		.iter()
+		.filter(|Each| {
+			Each.Compiled
+				&& !Each.Feature.is_empty()
+				&& crate::Composition::Provides(Active, &Each.Id)
+		})
+		.map(|Each| {
+			let Flag = format!("land_cap_{}", Each.Feature);
+
+			quote! { #Flag }
+		})
+		.collect();
+
+	let Tokens = quote! {
+		pub const DIGEST:&str = #Digest;
+
+		pub const ACTIVE:&str = #Id;
+
+		pub const CAPABILITIES:&[&str] = &[ #(#Caps),* ];
+
+		pub const CFG:&[&str] = &[ #(#Flags),* ];
+
+		pub fn Has(Capability:&str) -> bool {
+			Capability.is_empty() || CAPABILITIES.iter().any(|Each| *Each == Capability)
+		}
+	};
+
+	Render(Tokens)
+}

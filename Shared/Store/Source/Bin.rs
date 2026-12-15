@@ -51,6 +51,8 @@ fn main() {
 
 		Some("manifests") => Manifests(&Arguments),
 
+		Some("composition") => Composition(&Arguments),
+
 		Some("verify") => Verify(&Arguments),
 
 		Some("route") => Route(&Arguments),
@@ -98,6 +100,8 @@ fn Usage() -> ! {
 	eprintln!("store routes <store>");
 
 	eprintln!("store manifests <store>");
+
+	eprintln!("store composition <store> <id> [output path]");
 
 	eprintln!("store verify <store> <composition> <binary>");
 
@@ -316,6 +320,71 @@ fn Normalise(Arguments:&[String]) {
 			std::process::exit(1);
 		},
 	}
+}
+
+fn Composition(Arguments:&[String]) {
+	// store composition <store> <id> [output path]
+	if Arguments.len() < 3 {
+		Usage();
+	}
+
+	let Store = std::path::Path::new(&Arguments[1]);
+
+	let Compositions = match Store::Composition::Read(Store) {
+		Ok(Each) => Each,
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	};
+
+	let Active = match Compositions.iter().find(|Each| Each.Id == Arguments[2]) {
+		Some(Each) => Each,
+
+		None => {
+			eprintln!("store: composition `{}` is absent", Arguments[2]);
+
+			std::process::exit(1);
+		},
+	};
+
+	let Capabilities = Store::Capability::Read(Store).unwrap_or_default();
+
+	let Text = match Store::Emit::Composition_Crate(Active, &Capabilities) {
+		Ok(Each) => Each,
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	};
+
+	let Out = Arguments
+		.get(3)
+		.map(|Each| Each.clone())
+		.unwrap_or_else(|| String::from("Shared/Composition/Source/Library.rs"));
+
+	let Path = std::path::Path::new(&Out);
+
+	let Changed = std::fs::read_to_string(Path).map(|Each| Each != Text).unwrap_or(true);
+
+	if Changed {
+		if let Err(Why) = std::fs::write(Path, &Text) {
+			eprintln!("store: {}: {Why}", Path.display());
+
+			std::process::exit(1);
+		}
+	}
+
+	println!(
+		"composition\t{}\t{}\tchanged {}",
+		Active.Id,
+		Store::Model::Digest_Of(&Text),
+		Changed
+	);
 }
 
 fn Manifests(Arguments:&[String]) {

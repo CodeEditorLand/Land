@@ -3,7 +3,7 @@
 # Build - Requirements
 
 revision: `working-tree`
-digest: `4d8e6c6b76afaf50e39a497edadfbf1eb967826b8dfd50d9fe12659f7637869e`
+digest: `8869ff82206482ad479ff02d02d5cedb97db985de24d8001c783231230d7640e`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -13,6 +13,7 @@ digest: `4d8e6c6b76afaf50e39a497edadfbf1eb967826b8dfd50d9fe12659f7637869e`
 | Deterministic_Emitter | Shared/Store::Derive | Tokens_And_Text_Agree | Declared | the_projection_says_what_the_macro_says |
 | No_JSON_Facts | Build/facts | Facts_Live_In_Redb | Declared | cargo test -p Build |
 | Per_Projection_Metadata | Build/metadata | Metadata_Keyed_By_Projection | Declared | service_metadata_is_keyed_by_projection |
+| Composition_Crate_Current | Shared/Composition | Cfg_Is_Pure_Function_Of_Composition_Crate | Declared | cargo test -p Build |
 | Mountain_Routes_From_Store | Element/Mountain/Command | Registration_From_Route_Records | Declared | cargo test -p Build |
 | Mountain_Commands_Derived | Element/Mountain/Command | No_Literal_Command_Ids | Declared | cargo test -p Build |
 | One_Way_Dependencies | Build/workspace | Shared_Depends_On_No_Element | Declared | cargo test -p Build |
