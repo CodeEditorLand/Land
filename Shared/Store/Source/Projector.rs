@@ -23,103 +23,47 @@ use std::path::{Path, PathBuf};
 
 use crate::Model;
 
-/// How one projection is rendered from the store.
-#[derive(Clone, Copy)]
-enum Recipe {
-	Routes,
+/// The recipe table, declared once: each recipe names its `Model/<Stem>.md` stems.
+macro_rules! Recipes {
+	($( $Variant:ident ( $($Stem:literal),+ $(,)? ) ),* $(,)?) => {
+		#[derive(Clone, Copy)]
+		enum Recipe {
+			$($Variant),*
+		}
 
-	Manifest,
+		fn Recipe_Of(Stem:&str) -> Option<Recipe> {
+			match Stem {
+				$( $($Stem => Some(Recipe::$Variant),)+ )*
 
-	Rails,
-
-	Capabilities,
-
-	Proxies,
-
-	Services,
-
-	Channels,
-
-	Compositions,
-
-	Manifests,
-
-	Machines,
-
-	States,
-
-	Touches,
-
-	Subscriptions,
-
-	Selections,
-
-	Reducers,
-
-	Reductions,
-
-	Features,
-
-	Requirements,
-
-	Changes,
-
-	Checks,
-
-	Diagnostics,
-
-	Keys,
+				_ => None,
+			}
+		}
+	};
 }
 
-/// The recipe a `Model/<Stem>.md` file names.
-fn Recipe_Of(Stem:&str) -> Option<Recipe> {
-	match Stem {
-		"Commands" | "Routes" => Some(Recipe::Routes),
-
-		"Manifest" => Some(Recipe::Manifest),
-
-		"Rails" => Some(Recipe::Rails),
-
-		"Capabilities" => Some(Recipe::Capabilities),
-
-		"Proxies" => Some(Recipe::Proxies),
-
-		"Services" => Some(Recipe::Services),
-
-		"Channels" => Some(Recipe::Channels),
-
-		"Compositions" => Some(Recipe::Compositions),
-
-		"Manifests" => Some(Recipe::Manifests),
-
-		"Machines" => Some(Recipe::Machines),
-
-		"States" => Some(Recipe::States),
-
-		"Touches" => Some(Recipe::Touches),
-
-		"Subscriptions" => Some(Recipe::Subscriptions),
-
-		"Selections" => Some(Recipe::Selections),
-
-		"Reducers" => Some(Recipe::Reducers),
-
-		"Reductions" => Some(Recipe::Reductions),
-
-		"Features" => Some(Recipe::Features),
-
-		"Requirements" => Some(Recipe::Requirements),
-
-		"Changes" => Some(Recipe::Changes),
-
-		"Checks" => Some(Recipe::Checks),
-
-		"Diagnostics" => Some(Recipe::Diagnostics),
-
-		"Keys" => Some(Recipe::Keys),
-
-		_ => None,
-	}
+Recipes! {
+	Routes("Commands", "Routes"),
+	Manifest("Manifest"),
+	Rails("Rails"),
+	Capabilities("Capabilities"),
+	Proxies("Proxies"),
+	Services("Services"),
+	Channels("Channels"),
+	Compositions("Compositions"),
+	Manifests("Manifests"),
+	Machines("Machines"),
+	States("States"),
+	Touches("Touches"),
+	Subscriptions("Subscriptions"),
+	Selections("Selections"),
+	Reducers("Reducers"),
+	Reductions("Reductions"),
+	Features("Features"),
+	Requirements("Requirements"),
+	Changes("Changes"),
+	Checks("Checks"),
+	Diagnostics("Diagnostics"),
+	Keys("Keys"),
 }
 
 /// Render one projection by recipe from the store's tables.
@@ -340,49 +284,67 @@ pub fn Fn(Store:&Path, Element:&str, Dir:&Path) -> Result<Vec<PathBuf>, String> 
 	Ok(Out)
 }
 
-/// Discover the Elements present on disk: every directory under `Element/` plus
-/// `Shared/Store`, as (name, crate directory).
+/// Discover the Elements from Cargo's own workspace manifest: the members of
+/// `<Root>/Cargo.toml` whose crate directory holds a projector-owned `Model/`.
 fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
+	let Manifest = Root.join("Cargo.toml");
+
+	let Text = std::fs::read_to_string(&Manifest).map_err(|Each| format!("{}: {Each}", Manifest.display()))?;
+
+	let Parsed:toml::Value = toml::from_str(&Text).map_err(|Each| format!("{}: {Each}", Manifest.display()))?;
+
+	let Members = Parsed
+		.get("workspace")
+		.and_then(|Each| Each.get("members"))
+		.and_then(|Each| Each.as_array())
+		.ok_or_else(|| format!("{}: no [workspace] members", Manifest.display()))?;
+
 	let mut Out:Vec<(String, PathBuf)> = Vec::new();
 
-	let Elements = Root.join("Element");
+	for Member in Members {
+		let Some(Relative) = Member.as_str() else {
+			continue;
+		};
 
-	if Elements.is_dir() {
-		for Entry in std::fs::read_dir(&Elements).map_err(|Each| format!("{}: {Each}", Elements.display()))? {
-			let At = Entry.map_err(|Each| format!("{Each}"))?.path();
+		let Trimmed = Relative.trim_end_matches('/');
 
-			if !At.is_dir() || !At.join("Model").is_dir() {
-				continue;
-			}
-
-			// Only projector-owned Elements: every Model/*.md stem must name a
-			// recipe. Rest's Model is emitted by Rest's own derivation (Schemas,
-			// Conditions, Receipts, ...), so it is not picked up here.
-			let Owned = std::fs::read_dir(At.join("Model"))
-				.map(|Entries| {
-					Entries
-						.filter_map(|Each| Each.ok())
-						.all(|Each| {
-							let Path = Each.path();
-
-							Path.extension().and_then(|Each| Each.to_str()) != Some("md")
-								|| Recipe_Of(Path.file_stem().and_then(|Each| Each.to_str()).unwrap_or_default()).is_some()
-						})
-				})
-				.unwrap_or(false);
-
-			if Owned {
-				let Name = At.file_name().and_then(|Each| Each.to_str()).unwrap_or_default().to_string();
-
-				Out.push((Name, At));
-			}
+		if !(Trimmed.starts_with("Element/") || Trimmed == "Shared/Store") {
+			continue;
 		}
-	}
 
-	let Store = Root.join("Shared").join("Store");
+		let At = Root.join(Trimmed);
 
-	if Store.join("Model").is_dir() {
-		Out.push((String::from("Store"), Store));
+		let ModelDir = At.join("Model");
+
+		if !ModelDir.is_dir() {
+			continue;
+		}
+
+		// Only projector-owned Elements: every Model/*.md stem must name a
+		// recipe. Rest's Model is emitted by Rest's own derivation (Schemas,
+		// Conditions, Receipts, ...), so it is not picked up here.
+		let Owned = std::fs::read_dir(&ModelDir)
+			.map(|Entries| {
+				Entries
+					.filter_map(|Each| Each.ok())
+					.all(|Each| {
+						let Path = Each.path();
+
+						Path.extension().and_then(|Each| Each.to_str()) != Some("md")
+							|| Recipe_Of(Path.file_stem().and_then(|Each| Each.to_str()).unwrap_or_default()).is_some()
+					})
+			})
+			.unwrap_or(false);
+
+		if Owned {
+			let Name = if Trimmed == "Shared/Store" {
+				String::from("Store")
+			} else {
+				Trimmed.rsplit('/').next().unwrap_or(Trimmed).to_string()
+			};
+
+			Out.push((Name, At));
+		}
 	}
 
 	Out.sort_by(|A, B| A.0.cmp(&B.0));
