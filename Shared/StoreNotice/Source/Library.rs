@@ -702,6 +702,28 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 				}
 			}
 
+			fn First(Tree:&syn::UseTree) -> Option<String> {
+				match Tree {
+					syn::UseTree::Path(One) => Some(One.ident.to_string()),
+					syn::UseTree::Name(One) => Some(One.ident.to_string()),
+					syn::UseTree::Rename(One) => Some(One.ident.to_string()),
+					syn::UseTree::Group(One) => One.items.first().and_then(First),
+					syn::UseTree::Glob(_) => None,
+				}
+			}
+
+			for Item in &File.items {
+				if let syn::Item::Use(One) = Item {
+					if let Some(Head) = First(&One.tree) {
+						if PROTECTED.contains(&Head.as_str()) && !At.ends_with("Uses.rs") {
+							return Err(format!(
+								"{At}: raw use of protected crate `{Head}` is refused; go through its sealed Use! wrapper"
+							));
+						}
+					}
+				}
+			}
+
 			Ok(())
 		}
 
@@ -876,4 +898,17 @@ pub fn Use(Input:TokenStream) -> TokenStream {
 		}
 	}
 	.into()
+}
+
+
+#[cfg(test)]
+mod Raw_Use_Test {
+	#[test]
+	fn raw_use_outside_wrapper_is_refused() {
+		let File = syn::parse_file("use ast_grep::X;").unwrap();
+
+		assert!(crate::Shield::Verify_Ast(&File, "Element/Maintain/Source/Other.rs").is_err());
+
+		assert!(crate::Shield::Verify_Ast(&File, "Element/Maintain/Source/Uses.rs").is_ok());
+	}
 }

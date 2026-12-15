@@ -646,7 +646,9 @@ fn Query_Encode(Text:&str) -> String {
 
 fn Render_Main(
 	Ordered:&[Session],
+
 	Current:Option<&Session>,
+
 	Filter:&str,
 ) -> String {
 	let TotalSessions = Ordered.len();

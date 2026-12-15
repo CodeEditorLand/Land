@@ -97,6 +97,7 @@ pub fn Derive(
 /// Measure a binary against forbidden tokens (plain Rust byte scan, no tool).
 pub fn Scan_Binary(
 	File:&Path,
+
 	Forbidden:&[String],
 ) -> Result<Vec<String>, String> {
 	let Bytes = std::fs::read(File)

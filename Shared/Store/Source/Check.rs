@@ -105,9 +105,13 @@ pub fn Defaults() -> Vec<Type> {
 		("Reducer_Consistent", "Shared/Store::Reducer", &["Reducer"], "the Reducer table equals Reducer::Defaults() ids"),
 
 		("Route_Consistent", "Shared/Store::Route", &["Route", "Capability"], "every route names a handler and owner, and an existing capability when set"),
+
 		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived)"),
+
 		("Capability_Consistent", "Shared/Store::Capability", &["Capability"], "every capability has an id and provider; a compiled capability has a feature name and tokens"),
+
 		("Composition_Consistent", "Shared/Store::Composition", &["Composition", "Capability"], "every composition has an id and capabilities, and names existing capabilities"),
+
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
 	}
 }
@@ -347,32 +351,72 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		];
 
 		if Fields.iter().any(|Each| Each.is_empty()) {
-			Out.push(One("Requirement_Consistent", &Requirement.Id, "Error", "requirement is missing element/id/subject/predicate/gate/status"));
+			Out.push(One(
+				"Requirement_Consistent",
+				&Requirement.Id,
+				"Error",
+				"requirement is missing \
+				 element/id/subject/predicate/gate/status",
+			));
 		}
 
-		if !matches!(Requirement.Status.as_str(), "Declared" | "Satisfied" | "Open" | "Refused" | "Waived") {
-			Out.push(One("Requirement_Consistent", &Requirement.Id, "Error", "requirement status is not one of Declared, Satisfied, Open, Refused, Waived"));
+		if !matches!(
+			Requirement.Status.as_str(),
+			"Declared" | "Satisfied" | "Open" | "Refused" | "Waived"
+		) {
+			Out.push(One(
+				"Requirement_Consistent",
+				&Requirement.Id,
+				"Error",
+				"requirement status is not one of Declared, Satisfied, Open, \
+				 Refused, Waived",
+			));
 		}
 	}
 
 	for Capability in &Capabilities {
 		if Capability.Id.is_empty() || Capability.Provided_By.is_empty() {
-			Out.push(One("Capability_Consistent", &Capability.Id, "Error", "capability is missing its id or provider"));
+			Out.push(One(
+				"Capability_Consistent",
+				&Capability.Id,
+				"Error",
+				"capability is missing its id or provider",
+			));
 		}
 
-		if Capability.Compiled && (Capability.Feature.is_empty() || Capability.Tokens.is_empty()) {
-			Out.push(One("Capability_Consistent", &Capability.Id, "Error", "compiled capability needs a feature name and tokens"));
+		if Capability.Compiled
+			&& (Capability.Feature.is_empty() || Capability.Tokens.is_empty())
+		{
+			Out.push(One(
+				"Capability_Consistent",
+				&Capability.Id,
+				"Error",
+				"compiled capability needs a feature name and tokens",
+			));
 		}
 	}
 
 	for Composition in crate::Composition::Read(Store).unwrap_or_default() {
 		if Composition.Id.is_empty() || Composition.Capabilities.is_empty() {
-			Out.push(One("Composition_Consistent", &Composition.Id, "Error", "composition is missing its id or capabilities"));
+			Out.push(One(
+				"Composition_Consistent",
+				&Composition.Id,
+				"Error",
+				"composition is missing its id or capabilities",
+			));
 		}
 
 		for Named in &Composition.Capabilities {
 			if !Capabilities.iter().any(|Each| Each.Id == *Named) {
-				Out.push(One("Composition_Consistent", &Composition.Id, "Error", &format!("composition names capability `{Named}` that does not exist")));
+				Out.push(One(
+					"Composition_Consistent",
+					&Composition.Id,
+					"Error",
+					&format!(
+						"composition names capability `{Named}` that does not \
+						 exist"
+					),
+				));
 			}
 		}
 	}
@@ -390,7 +434,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 						if let Ok(Files_In) = std::fs::read_dir(&Model) {
 							for File in Files_In.flatten() {
-								if File.path().extension().is_some_and(|Each| Each == "md") {
+								if File
+									.path()
+									.extension()
+									.is_some_and(|Each| Each == "md")
+								{
 									Files.push(File.path());
 								}
 							}
@@ -399,7 +447,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				}
 			} else if let Ok(Files_In) = std::fs::read_dir(&Base) {
 				for File in Files_In.flatten() {
-					if File.path().extension().is_some_and(|Each| Each == "md") {
+					if File.path().extension().is_some_and(|Each| Each == "md")
+					{
 						Files.push(File.path());
 					}
 				}
@@ -407,7 +456,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 
 		for File in Files {
-			let Ok(Text) = std::fs::read_to_string(&File) else { continue };
+			let Ok(Text) = std::fs::read_to_string(&File) else {
+				continue;
+			};
 
 			let Count = |Line:&str| -> usize {
 				let mut Total = 0usize;
@@ -448,11 +499,16 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 							"Projection_Tables",
 							&format!(
 								"{}:{}",
-								File.strip_prefix(Root).unwrap_or(&File).display(),
+								File.strip_prefix(Root)
+									.unwrap_or(&File)
+									.display(),
 								Index + 1
 							),
 							"Error",
-							&format!("table row has {Pipes} unescaped pipes, header has {Want}"),
+							&format!(
+								"table row has {Pipes} unescaped pipes, \
+								 header has {Want}"
+							),
 						));
 					},
 
@@ -668,6 +724,7 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 /// Replace the diagnostics table with the findings of one run.
 pub fn Write_Diagnostics(
 	Store:&Path,
+
 	Rows:&[Diagnostic],
 ) -> Result<usize, String> {
 	let Inner = crate::Open::Write(Store)?;

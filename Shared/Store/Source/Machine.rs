@@ -113,8 +113,11 @@ pub fn Defaults() -> Vec<Type> {
 /// refusal.
 pub fn Advance(
 	Rows:&[Type],
+
 	Machine:&str,
+
 	From:&str,
+
 	Event:&str,
 ) -> Result<String, String> {
 	Rows.iter()

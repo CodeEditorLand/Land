@@ -53,10 +53,8 @@ pub fn Render(
 	));
 
 	for Row in Rows {
-		let Cells:Vec<String> = Row
-			.iter()
-			.map(|Each| Each.replace('|', "\\|"))
-			.collect();
+		let Cells:Vec<String> =
+			Row.iter().map(|Each| Each.replace('|', "\\|")).collect();
 
 		Body.push_str(&format!("| {} |\n", Cells.join(" | ")));
 	}
@@ -221,7 +219,9 @@ pub fn Requirements(
 /// Render the Capability projection.
 pub fn Capabilities(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Capability::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -245,7 +245,9 @@ pub fn Capabilities(
 /// Render the Composition projection.
 pub fn Compositions(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Composition::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -261,7 +263,9 @@ pub fn Compositions(
 /// Render the Manifest projection.
 pub fn Manifests(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Manifest::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -283,7 +287,9 @@ pub fn Manifests(
 /// Render the Reducers projection.
 pub fn Reducers(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Reducer::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -307,7 +313,9 @@ pub fn Reducers(
 /// Render the Features projection.
 pub fn Features(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Feature::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -338,7 +346,9 @@ pub fn Features(
 /// Render the Reduction journal projection.
 pub fn Reductions(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Reduction::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -375,7 +385,9 @@ pub fn Keys(Element:&str, Revision:&str, Rows:&[crate::Keys::Type]) -> String {
 /// Render the Checks projection.
 pub fn Checks(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Check::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -398,7 +410,9 @@ pub fn Checks(
 /// Render the Diagnostics projection.
 pub fn Diagnostics(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Check::Diagnostic],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -440,7 +454,9 @@ pub fn Rails(Element:&str, Revision:&str, Rows:&[crate::Rail::Type]) -> String {
 /// Render the Touch journal projection.
 pub fn Touches(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Rail::Touch],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -464,7 +480,9 @@ pub fn Touches(
 /// Render the Subscription projection.
 pub fn Subscriptions(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Subscription::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -487,7 +505,9 @@ pub fn Subscriptions(
 /// Render the Selection projection.
 pub fn Selections(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Selection::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -509,7 +529,9 @@ pub fn Selections(
 /// Render the Service projection.
 pub fn Services(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Service::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -533,7 +555,9 @@ pub fn Services(
 /// Render the Channel projection.
 pub fn Channels(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Channel::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -556,7 +580,9 @@ pub fn Channels(
 /// Render the Proxy projection.
 pub fn Proxies(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Proxy::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -579,7 +605,9 @@ pub fn Proxies(
 /// Render the Route projection: command id, handler, owner, capability, state.
 pub fn Routes(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Route::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -603,7 +631,9 @@ pub fn Routes(
 /// Render the Machine transitions projection.
 pub fn Machines(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Machine::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -627,7 +657,9 @@ pub fn Machines(
 /// Render the States projection: each machine's states and which are terminal.
 pub fn States(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Machine::Type],
 ) -> String {
 	let mut Names:Vec<String> =
@@ -668,7 +700,9 @@ pub fn States(
 /// Render the Change journal projection (one row per landed edit).
 pub fn Changes(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[crate::Change::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows

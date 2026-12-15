@@ -269,7 +269,9 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 /// directory and its `Model/*.md` files are the projection list.
 pub fn Fn(
 	Store:&Path,
+
 	Element:&str,
+
 	Dir:&Path,
 ) -> Result<Vec<PathBuf>, String> {
 	if Element == "All" || Element == "all" {

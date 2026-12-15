@@ -146,8 +146,11 @@ fn Session() -> &'static str {
 /// Record one REPL command as a span and a log record.
 pub fn Record(
 	Command:&str,
+
 	Args:&[&str],
+
 	Elapsed:Duration,
+
 	Error:Option<&str>,
 ) {
 	if !Enabled() {

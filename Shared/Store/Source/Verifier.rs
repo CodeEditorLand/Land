@@ -23,7 +23,9 @@ use std::path::Path;
 /// Verify one binary against one composition's manifest; returns (clean, text).
 pub fn Fn(
 	Store:&Path,
+
 	Composition:&str,
+
 	Binary:&Path,
 ) -> Result<(bool, String), String> {
 	let Manifests = crate::Manifest::Read(Store)?;
