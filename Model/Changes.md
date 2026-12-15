@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `548bd83a98eff0aa6bf43d166b42083918b765c88763e5487328947f538f4103`
+digest: `639510700d35f06f1b021b535a40c1e23f0432fc0d539e1cedf275a6be5a8334`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -24,6 +24,7 @@ digest: `548bd83a98eff0aa6bf43d166b42083918b765c88763e5487328947f538f4103`
 | 00d71ec85d9c | Element/Maintain/Source/REPL.rs | Tuple: Maintain Model/Features.md projection (store project Maintain; maintain_features_current gate) + REPL feature <id> lookup with rails resolved to states | landed | cargo test -p Build |
 | 3653c9545701 | Element/Maintain/Source/REPL.rs | Tuple: Cocoon Model/Services.md projection (store project Cocoon; cocoon_services_current gate) + REPL walk <Name> command (meaning walk over Store::Schema) | landed | cargo test -p Build |
 | 734c032998b6 | Element/Maintain/Source/REPL.rs | Tuple: Mountain Model/Capabilities.md projection (Store::Model::Capabilities; store project Mountain; mountain_capabilities_current gate) + REPL capabilities [filter] | landed | cargo test -p Build |
+| d2f47d9e7ac7 | Element/Maintain/Source/REPL.rs | Tuple: Store requirements written to Requirement table (shared projection + rows; Test/Model asserts Rail_Coverage row) + REPL checks listing | landed | cargo test -p Store --test Model |
 | 03e4cc8c3a58 | Element/Maintain/Source/Repl.rs | REPL code mode: typed forms type/member/hole/schema/meaning/feature over Store::Schema + Syntax::TypeScript; own syntax when/land over Syntax::Rust + rail/subscription; code mode state (code> prompt, exit; : one-shot) | landed | cargo build -p Maintain |
 | 158b35dff8f2 | Element/Maintain/Source/Repl.rs | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel <id> lookup | landed | cargo test -p Build |
 | 465d2ceadc29 | Element/Maintain/Source/Repl.rs | Check::Run Feature_Consistent (feature capability/reducer/check/rail exist); REPL diff (rails + manifest drift vs reducer, emulator diff) | landed | cargo test -p Store --test Model |
@@ -226,5 +227,6 @@ digest: `548bd83a98eff0aa6bf43d166b42083918b765c88763e5487328947f538f4103`
 | 892c68959471 | Shared/Store/Test/Model.rs | Compiled absence: Capability/Composition/Manifest records; cfg flags and cfg-gated Routes() from the selected composition; Headless forbids relay tokens; Scan_Binary byte scan | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
 | 917da695f935 | Shared/Store/Test/Model.rs | REPL features: Reduction journal + Check/Diagnostic records; Store::Check::Run compiler-style diagnostics (Rails_Current, Subscription_Consistent, Manifest_Consistent); REPL check/diagnostics/reductions; rails/select append Reduction | landed | cargo test -p Store --test Model |
 | a0681f4222c5 | Shared/Store/Test/Model.rs | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
+| daa20c671e12 | Shared/Store/Test/Model.rs | Tuple: Store requirements written to Requirement table (shared projection + rows; Test/Model asserts Rail_Coverage row) + REPL checks listing | landed | cargo test -p Store --test Model |
 | e1e892f61370 | Shared/Store/Test/Model.rs | Cfg from rails: Manifest::Derive_From_Rails; Mountain Build.rs emits Cfg_Flags_From rails read-only from redb; Shared/Composition deleted; Shared/LandRail when() macro; gates rail_state_current + no_composition_crate | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
 | e5d180dc743d | Shared/Store/Test/Model.rs | Realisation gate: Store::Manifest::Verify (forbidden hits, missing included routes, missing capability tokens, binary bytes) + store manifests/verify verbs writing Receipt | landed | cargo test -p Store --test Model |
