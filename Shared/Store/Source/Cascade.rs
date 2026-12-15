@@ -3,7 +3,7 @@
 //! ## What this is
 //!
 //! One driver that runs the registered reducers in order - `Rail::Reduce`, then
-//! `Manifest::Derive_From_Rails`, then `Check::Run` - until a whole pass appends no
+//! `Manifest::Derive_From_Rails`, then `Feature::Derive`, then `Check::Run` - until a whole pass appends no
 //! new `Reduction` row. Each appended row is named in the returned step list; an
 //! already-consistent store returns an empty list (fixed point).
 //!
@@ -23,7 +23,12 @@ use std::path::Path;
 use crate::{Check, Manifest, Model, Rail, Reduction, Selection};
 
 /// The reducers the cascade drives, in order.
-pub const Reducers:&[&str] = &["Rail::Reduce", "Manifest::Derive_From_Rails", "Check::Run"];
+pub const Reducers:&[&str] = &[
+	"Rail::Reduce",
+	"Manifest::Derive_From_Rails",
+	"Feature::Derive",
+	"Check::Run",
+];
 
 /// Run the cascade until a pass appends nothing; returns the steps that changed.
 pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
@@ -103,7 +108,26 @@ pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
 			Changed = true;
 		}
 
-		// 3. Diagnostics over the new rails and manifests.
+		// 3. Features from the VSCode declarations (Schema), capabilities and routes.
+		let Features = crate::Feature::Derive(Store)?;
+
+		crate::Feature::Write(Store, &Features)?;
+
+		let Digest = Model::Digest_Of(
+			&Features
+				.iter()
+				.map(|Each| format!("{}|{}|{}", Each.Id, Each.Element, Each.Type))
+				.collect::<Vec<_>>()
+				.join(";"),
+		);
+
+		if let Some(Seq) = Reduction::Append(Store, "Feature::Derive", &Digest, &[])? {
+			Steps.push(format!("Feature::Derive #{}", Seq));
+
+			Changed = true;
+		}
+
+		// 4. Diagnostics over the new rails and manifests.
 		let Diagnostics = Check::Run(Store)?;
 
 		let Digest = Model::Digest_Of(

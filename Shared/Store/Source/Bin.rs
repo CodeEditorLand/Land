@@ -417,7 +417,9 @@ fn Project(Arguments:&[String]) {
 
 	let Dir = std::path::Path::new(&Arguments[3]);
 
-	match Arguments[2].as_str() {
+	let Element = Arguments[2].clone();
+
+	match Element.as_str() {
 		"Mountain" => {
 			let Rows = Store::Route::Read(Store).unwrap_or_default();
 
@@ -604,6 +606,66 @@ fn Project(Arguments:&[String]) {
 
 			std::process::exit(1);
 		},
+	}
+
+	Record_Projection(Store, &Element, Dir);
+}
+
+/// Record one `store project` run as a Receipt row: the digest of every file the
+/// run wrote, so a projection run leaves a receipt like a derivation does.
+fn Record_Projection(Store:&std::path::Path, Element:&str, Dir:&std::path::Path) {
+	let Names:&[&str] = match Element {
+		"Mountain" => &["Commands.md", "Manifest.md", "Rails.md", "Capabilities.md"],
+
+		"Cocoon" => &["Proxies.md", "Services.md"],
+
+		"Wind" => &["Channels.md", "Services.md"],
+
+		"Sky" => &["Commands.md"],
+
+		"Maintain" => &["Reductions.md", "Features.md"],
+
+		_ => &[],
+	};
+
+	if Names.is_empty() {
+		return;
+	}
+
+	let mut Parts:Vec<String> = Vec::new();
+
+	for Name in Names {
+		let At = Dir.join("Model").join(Name);
+
+		let Text = std::fs::read_to_string(&At).unwrap_or_default();
+
+		Parts.push(format!("{Name}={}", Store::Model::Digest_Of(&Text)));
+	}
+
+	let Output = Store::Model::Digest_Of(&Parts.join(";"));
+
+	let Short:String = Output.chars().take(12).collect();
+
+	let Row = Store::Receipt::Type {
+		Element:Element.to_string(),
+
+		Id:format!("project:{Short}"),
+
+		Rule:String::from("store:project"),
+
+		Revision:String::from("working-tree"),
+
+		Output,
+
+		Gate:String::from("cargo test -p Build"),
+
+		Verdict:String::from("projected"),
+	};
+
+	let Projection = format!("Element/{Element}/Model");
+
+	if let Err(Why) = Store::Receipt::Write(Store, &[Row], "store:project", &Projection) {
+		eprintln!("store: receipt refused: {Why}");
 	}
 }
 

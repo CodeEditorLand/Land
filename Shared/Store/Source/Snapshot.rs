@@ -35,6 +35,48 @@ pub struct Type {
 
 /// Load the snapshot from one open of the store.
 pub fn Load(Store:&Path) -> Result<Type, String> {
+	#[cfg(feature = "REPL")]
+	let Started = REPL::Telemetry::Timestamp();
+
+	let Outcome = Load_Inner(Store);
+
+	#[cfg(feature = "REPL")]
+	{
+		let Path_Attr = Store.display().to_string();
+
+		let (ServicesAttr, ClaimsAttr, ArtefactsAttr) = match &Outcome {
+			Ok(Snap) => (
+				Snap.Services.len().to_string(),
+				Snap.Claims.len().to_string(),
+				Snap.Artefacts.len().to_string(),
+			),
+
+			Err(_) => (
+				String::from("0"),
+				String::from("0"),
+				String::from("0"),
+			),
+		};
+
+		REPL::Telemetry::Span(
+			"store.snapshot.load",
+			"store",
+			Started,
+			REPL::Telemetry::Timestamp(),
+			&[
+				("store.path", Path_Attr.as_str()),
+				("store.services", ServicesAttr.as_str()),
+				("store.claims", ClaimsAttr.as_str()),
+				("store.artefacts", ArtefactsAttr.as_str()),
+			],
+			Outcome.as_ref().err().map(|Each| Each.as_str()),
+		);
+	}
+
+	Outcome
+}
+
+fn Load_Inner(Store:&Path) -> Result<Type, String> {
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing has published yet",

@@ -560,6 +560,11 @@ fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 	true
 }
 
+/// Wall-clock nanoseconds since the Unix epoch, for `Span` callers.
+pub fn Timestamp() -> u64 {
+	Now()
+}
+
 /// The process-wide trace id for one REPL session.
 fn Trace() -> &'static str {
 	TRACE.get_or_init(|| {

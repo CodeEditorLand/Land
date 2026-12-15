@@ -14,6 +14,14 @@ serde = { workspace = true }
 serde_json = { version = "1" }
 sha2 = { workspace = true }
 syn = { workspace = true }
+REPL = { path = "../REPL", optional = true }
+
+[features]
+default = []
+# Internal development/research only: instrument the redb layer into the REPL
+# telemetry pipe. Product builds (Mountain, Wind, Cocoon, ...) never enable
+# this, so no REPL code is compiled into the shipped editor.
+REPL = ["dep:REPL"]
 
 [[test]]
 name = "Round"
