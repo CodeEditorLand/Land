@@ -3,16 +3,20 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `4bc6e786e94620e364bce5757db3d6583408262163cb15f3497f96d32893678f`
+digest: `f8750b90f8b4dc11f35bd32b6ae292954ebd08149c12e3d38d6ec08985b93f85`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
+| Capability_Consistent | Shared/Store::Capability | Error | every capability has an id and provider; a compiled capability has a land_cap_ feature and tokens |
 | Check_Consistent | Shared/Store::Check | Error | the Check table equals Check::Defaults() ids |
+| Composition_Consistent | Shared/Store::Composition | Error | every composition has an id and capabilities, and names existing capabilities |
 | Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
 | Keys_Consistent | Shared/Store::Keys | Error | the Keys table equals Keys::Collect (no missing or stale key) |
 | Manifest_Consistent | Shared/Store::Manifest | Error | manifest equals Derive_From_Rails for the active composition |
 | Need_Consistent | Shared/Store::Need | Error | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
+| Projection_Tables | Shared/Store::Model | Error | every generated Model table is well formed: each row has the same unescaped pipe count as its header |
 | Rails_Current | Shared/Store::Rail | Error | rails equal Rail::Reduce for the active selection |
 | Reducer_Consistent | Shared/Store::Reducer | Error | the Reducer table equals Reducer::Defaults() ids |
+| Requirement_Consistent | Shared/Store::Requirement | Error | every requirement has element/id/subject/predicate/gate/status and a valid status |
 | Route_Consistent | Shared/Store::Route | Error | every route names a handler and owner, and an existing capability when set |
 | Subscription_Consistent | Shared/Store::Subscription | Error | every compiled capability has a rail and a Cfg subscription |
