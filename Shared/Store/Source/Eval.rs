@@ -74,30 +74,6 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			}
 		},
 
-		"Feature" => {
-			let Rows = crate::Feature::Read(Store)?;
-
-			match Rows.iter().find(|Each| Each.Id == Id) {
-				Some(One) => {
-					Out.push_str(&format!(
-						"Feature {} element={} capability={} reducer={} \
-						 macro={} type={} rails={}",
-						One.Id,
-						One.Element,
-						One.Capability,
-						One.Reducer,
-						One.Macro,
-						if One.Type.is_empty() { "hole" } else { &One.Type },
-						One.Rails.join(",")
-					))
-				},
-
-				None => {
-					Out.push_str(&format!("eval: feature `{Id}` is absent"))
-				},
-			}
-		},
-
 		"Check" => {
 			let Rows = crate::Check::Read(Store)?;
 

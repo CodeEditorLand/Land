@@ -191,6 +191,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Capability::Descriptor(),
 		crate::Composition::Descriptor(),
 		crate::Route::Descriptor(),
+		crate::Feature::Descriptor(),
 	]
 }
 
@@ -204,7 +205,7 @@ macro_rules! Family {
 		Table: $Table:ident,
 		Title: $Title:literal,
 		$(Projection: $Projection:literal,)?
-		Fields { $( $Field:ident : $Ty:ty ),* $(,)? },
+		Fields { $( $(#[$Field_Meta:meta])* $Field:ident : $Ty:ty ),* $(,)? },
 		Key: $Key:expr,
 		Defaults: $Defaults:expr,
 		Validate: $Validate:expr,
@@ -214,7 +215,7 @@ macro_rules! Family {
 
 		#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 		pub struct Type {
-			$( pub $Field : $Ty ,)*
+			$( $(#[$Field_Meta])* pub $Field : $Ty ,)*
 		}
 
 		impl Type {

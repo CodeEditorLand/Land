@@ -98,8 +98,6 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Keys_Consistent", "Shared/Store::Keys", &["Keys", "Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], "the Keys table equals Keys::Collect (no missing or stale key)"),
 
-		("Feature_Consistent", "Shared/Store::Feature", &["Feature", "Capability", "Reducer", "Rail", "Check"], "every feature names an existing capability, reducer, check and rail"),
-
 		("Check_Consistent", "Shared/Store::Check", &["Check"], "the Check table equals Check::Defaults() ids"),
 
 		("Reducer_Consistent", "Shared/Store::Reducer", &["Reducer"], "the Reducer table equals Reducer::Defaults() ids"),
@@ -352,76 +350,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	let Features = crate::Feature::Read(Store).unwrap_or_default();
-
-	let Checks = Read(Store).unwrap_or_default();
-
 	let Reducers = crate::Reducer::Read(Store).unwrap_or_default();
-
-	let Schema = crate::Schema::Read(Store).unwrap_or_default();
-
-	// The same indexing for the tables the feature checks ask about.
-	let Schema_By_Id:BBTreeMap<&str, ()> =
-		Schema.iter().map(|Each| (Each.Id.as_str(), ())).collect();
-
-	let Reducers_By_Id:BBTreeMap<&str, ()> =
-		Reducers.iter().map(|Each| (Each.Id.as_str(), ())).collect();
-
-	let Checks_By_Id:BBTreeMap<&str, ()> =
-		Checks.iter().map(|Each| (Each.Id.as_str(), ())).collect();
-
-	for Feature in &Features {
-		if !Feature.Type.is_empty()
-			&& !Schema_By_Id.contains_key(Feature.Type.as_str())
-		{
-			Out.push(One(
-				"Feature_Consistent",
-				&Feature.Id,
-				"Error",
-				"feature type is not in Schema",
-			));
-		}
-
-		if !Capabilities_By_Id.contains_key(Feature.Capability.as_str()) {
-			Out.push(One(
-				"Feature_Consistent",
-				&Feature.Id,
-				"Error",
-				"capability is absent",
-			));
-		}
-
-		if !Reducers_By_Id.contains_key(Feature.Reducer.as_str()) {
-			Out.push(One(
-				"Feature_Consistent",
-				&Feature.Id,
-				"Error",
-				"reducer is absent",
-			));
-		}
-
-		for Rail in &Feature.Rails {
-			if !Rails_By_Id.contains_key(Rail.as_str()) {
-				Out.push(One(
-					"Feature_Consistent",
-					Rail,
-					"Error",
-					"feature rail is absent",
-				));
-			}
-		}
-
-		for Check in &Feature.Checks {
-			if !Checks_By_Id.contains_key(Check.as_str()) {
-				Out.push(One(
-					"Feature_Consistent",
-					Check,
-					"Error",
-					"feature check is absent",
-				));
-			}
-		}
-	}
 
 	for Requirement in crate::Requirement::Read(Store).unwrap_or_default() {
 		let Fields = [

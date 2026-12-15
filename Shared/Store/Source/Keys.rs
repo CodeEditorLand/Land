@@ -76,8 +76,6 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 	}
 
 	for Each in crate::Feature::Read(Store)? {
-		Push("Feature", &Each.Id, "Feature");
-
 		if !Each.Element.is_empty() {
 			Elements.insert(Each.Element);
 		}

@@ -2,9 +2,13 @@
 //!
 //! ## What this is
 //!
-//! `Feature` rows: `{ Id, Element, Capability, Reducer, Macro, Checks, Rails }`
+//! `Feature` rows: `{ Id, Element, Capability, Reducer, Macro, Checks, Rails, Type }`
 //! - one authored row per feature tying together the capability, the reducer
 //! that reduces it, the macro that expands it and the rails it owns.
+//!
+//! Declared through `Family!`; validation reads `Capability`, `Reducer`,
+//! `Schema`, `Rail` and `Check`, so a feature naming an absent row is refused
+//! at write and reported by `Feature_Consistent`.
 //!
 //! ## Why it exists
 //!
@@ -18,41 +22,81 @@
 
 use std::path::Path;
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::{Deserialize, Serialize};
 use bbtree::unsync::BBTreeMap;
 
-use crate::Table;
+crate::Family! {
+	Feature,
+	Schema: "Land.Knowledge.Feature/dev",
+	Table: Feature,
+	Title: "Features",
+	Fields {
+		Id: String,
+		Element: String,
+		Capability: String,
+		Reducer: String,
+		Macro: String,
+		Checks: Vec<String>,
+		Rails: Vec<String>,
+		#[serde(default)]
+		Type: String,
+	},
+	Key: |Each: &Type| Each.Id.clone(),
+	Defaults: Vec::new(),
+	Validate: |Store: &std::path::Path, Each: &Type| {
+		if Each.Id.is_empty()
+			|| Each.Element.is_empty()
+			|| Each.Capability.is_empty()
+		{
+			return Err(String::from(
+				"a feature needs an id, an element and a capability",
+			));
+		}
 
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Feature/dev";
+		let Capabilities = crate::Capability::Read(Store).unwrap_or_default();
 
-/// One feature.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	pub Id:String,
+		if !Capabilities.iter().any(|One| One.Id == Each.Capability) {
+			return Err(format!(
+				"capability `{}` is absent",
+				Each.Capability
+			));
+		}
 
-	pub Element:String,
+		let Reducers = crate::Reducer::Read(Store).unwrap_or_default();
 
-	pub Capability:String,
+		if !Reducers.iter().any(|One| One.Id == Each.Reducer) {
+			return Err(format!("reducer `{}` is absent", Each.Reducer));
+		}
 
-	pub Reducer:String,
+		if !Each.Type.is_empty() {
+			let Schema = crate::Schema::Read(Store).unwrap_or_default();
 
-	pub Macro:String,
+			if !Schema.iter().any(|One| One.Id == Each.Type) {
+				return Err(format!(
+					"feature type `{}` is not in Schema",
+					Each.Type
+				));
+			}
+		}
 
-	pub Checks:Vec<String>,
+		let Rails = crate::Rail::Read(Store).unwrap_or_default();
 
-	pub Rails:Vec<String>,
+		for Rail in &Each.Rails {
+			if !Rails.iter().any(|One| &One.Id == Rail) {
+				return Err(format!("feature rail `{Rail}` is absent"));
+			}
+		}
 
-	/// The VSCode declaration (`module#Name`) that powers this feature; empty
-	/// is a hole: no declaration with the capability's name (or its
-	/// `I`-prefixed form) exists in the Schema table.
-	#[serde(default)]
-	pub Type:String,
-}
+		let Checks = crate::Check::Read(Store).unwrap_or_default();
 
-impl Type {
-	pub fn Key(&self) -> String { self.Id.clone() }
+		for Check in &Each.Checks {
+			if !Checks.iter().any(|One| &One.Id == Check) {
+				return Err(format!("feature check `{Check}` is absent"));
+			}
+		}
+
+		Ok(())
+	},
+	Message: "every feature names an existing capability, reducer, check and rail",
 }
 
 /// Meaning-aware aliases: a capability id that has no declaration of its own
@@ -174,70 +218,6 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 			Type,
 		});
 	}
-
-	Ok(Out)
-}
-
-/// Replace the feature table with the rows.
-pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At = Write
-			.open_table(Table::Feature)
-			.map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Rows {
-			if Each.Id.is_empty()
-				|| Each.Element.is_empty()
-				|| Each.Capability.is_empty()
-			{
-				return Err(String::from(
-					"a feature needs an id, an element and a capability",
-				));
-			}
-
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Rows.len())
-}
-
-/// Every feature the store holds, sorted by id.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Feature)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("feature `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
 	Ok(Out)
 }
