@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `522145e5624838930fe62b1ba6cd3f2bd7e1458d0a03b76ec722092227c1a221`
+digest: `d4bfc040ea03316ec3c075af2dab5618c21f41716e194fdfa7c0430e32136070`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -13,6 +13,7 @@ digest: `522145e5624838930fe62b1ba6cd3f2bd7e1458d0a03b76ec722092227c1a221`
 | Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
 | Keys_Consistent | Shared/Store::Keys | Error | the Keys table equals Keys::Collect (no missing or stale key) |
+| Machine_Terminal_States | Shared/Store::Machine | Error | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
 | Manifest_Consistent | Shared/Store::Manifest | Error | manifest equals Derive_From_Rails for the active composition |
 | Need_Consistent | Shared/Store::Need | Error | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
 | Projection_Tables | Shared/Store::Model | Error | every generated Model table is well formed: each row has the same unescaped pipe count as its header |

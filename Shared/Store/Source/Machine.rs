@@ -90,7 +90,7 @@ pub fn Defaults() -> Vec<Type> {
 		("Round", "Gating", "Receipt", "Receipting", "Receipt"),
 		("Round", "Receipting", "Land", "Landing", "Change"),
 		("Round", "Landing", "Settle", "Converged", "Round"),
-			("Document", "Opened", "Open", "Clean", "File"),
+		("Document", "Opened", "Open", "Clean", "File"),
 		("Document", "Clean", "Edit", "Dirty", "Change"),
 		("Document", "Dirty", "Edit", "Dirty", "Change"),
 		("Document", "Dirty", "Save", "Clean", "Storage"),

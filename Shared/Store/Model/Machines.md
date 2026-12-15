@@ -3,7 +3,7 @@
 # Store - Machines
 
 revision: `working-tree`
-digest: `e8db1d551068b31791e0053f0cbc680edf0284bd9cd5dba0f126aab4c43a953a`
+digest: `37f6d44fdfbb8ee3ef1385a291346cc7a074349d0ee80660938fcb36a742e550`
 
 | Machine | From | Event | To | Guard |
 |---|---|---|---|---|
@@ -11,6 +11,12 @@ digest: `e8db1d551068b31791e0053f0cbc680edf0284bd9cd5dba0f126aab4c43a953a`
 | Boundary | Contracted | Bridge | Bridged | Impl |
 | Boundary | Discovered | Contract | Contracted | Schema |
 | Boundary | Substituted | Retire | Retired | Prune |
+| Document | Clean | Close | Closed | Window |
+| Document | Clean | Edit | Dirty | Change |
+| Document | Dirty | Close | Closed | Decision |
+| Document | Dirty | Edit | Dirty | Change |
+| Document | Dirty | Save | Clean | Storage |
+| Document | Opened | Open | Clean | File |
 | Fact | Derived | Project | Projected | Projection |
 | Fact | Gated | Receipt | Receipted | Receipt |
 | Fact | Projected | Require | Required | Model::Check |

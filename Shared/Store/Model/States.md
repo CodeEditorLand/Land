@@ -3,7 +3,7 @@
 # Store - States
 
 revision: `working-tree`
-digest: `d383ef6e02ffe2e0c5dd788069120bed127774a22ea6142471241807d08b71e3`
+digest: `a2ccbd49b6fd86163dac88bd08beb3976a347afaafc9c73b1186c4939224792b`
 
 | Machine | State | Kind | Transitions |
 |---|---|---|---|
@@ -12,6 +12,10 @@ digest: `d383ef6e02ffe2e0c5dd788069120bed127774a22ea6142471241807d08b71e3`
 | Boundary | Discovered | state | 4 |
 | Boundary | Retired | terminal | 4 |
 | Boundary | Substituted | state | 4 |
+| Document | Clean | state | 6 |
+| Document | Closed | terminal | 6 |
+| Document | Dirty | state | 6 |
+| Document | Opened | state | 6 |
 | Fact | Derived | state | 6 |
 | Fact | Gated | state | 6 |
 | Fact | Landed | terminal | 6 |

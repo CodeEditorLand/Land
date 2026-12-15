@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `b3c43f03e1fa70b49223d0a8bf0b6d64e62cce48629f820cadaa777094f8e3fa`
+digest: `1c50743d8b232ed8b59a602385fa12ac833f642f3cd7cfb4e003e0255a0af4df`
 
 | Family | Id | Source |
 |---|---|---|
@@ -16,6 +16,7 @@ digest: `b3c43f03e1fa70b49223d0a8bf0b6d64e62cce48629f820cadaa777094f8e3fa`
 | Check | Every_Exit_Is_Modelled | Check |
 | Check | Feature_Consistent | Check |
 | Check | Keys_Consistent | Check |
+| Check | Machine_Terminal_States | Check |
 | Check | Manifest_Consistent | Check |
 | Check | Need_Consistent | Check |
 | Check | Projection_Tables | Check |
