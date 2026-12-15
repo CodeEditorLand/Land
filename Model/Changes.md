@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `0e04ebde08e5ae308eb3b144a19c672dc2055ba2d67284e5e4858bb7bad92575`
+digest: `ab0dd7eef954ffb08919e61e5a8e8c340678fb6e689877f36cdb88fefe442328`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -43,6 +43,7 @@ digest: `0e04ebde08e5ae308eb3b144a19c672dc2055ba2d67284e5e4858bb7bad92575`
 | c5848a4d4181 | Shared/Build/Source/Library.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | fb25fad223c6 | Shared/Build/Source/Library.rs | No CLI utilities in gates: Rust-native rerun_if_changed_declared and shared_depends_on_no_element; Bypass_Wedged_Cache gate is review | landed | cargo test -p Build |
 | 212d17f02573 | Shared/Store/Source/Bin.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
+| 34f2ffa9a35f | Shared/Store/Source/Bin.rs | Realisation gate: Store::Manifest::Verify (forbidden hits, missing included routes, missing capability tokens, binary bytes) + store manifests/verify verbs writing Receipt | landed | cargo test -p Store --test Model |
 | 659b29c73755 | Shared/Store/Source/Bin.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | 6817a5149ceb | Shared/Store/Source/Bin.rs | remove Author column; Change journal records what the owner requested (Reason/Predicate), never an author | landed | cargo test -p Store |
 | 6b84a36be2d1 | Shared/Store/Source/Bin.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
@@ -65,6 +66,7 @@ digest: `0e04ebde08e5ae308eb3b144a19c672dc2055ba2d67284e5e4858bb7bad92575`
 | e5a8d2bfb224 | Shared/Store/Source/Library.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | e5bfd206456b | Shared/Store/Source/Library.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | 10a2c5811f8d | Shared/Store/Source/Machine.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
+| 45068ce84816 | Shared/Store/Source/Manifest.rs | Realisation gate: Store::Manifest::Verify (forbidden hits, missing included routes, missing capability tokens, binary bytes) + store manifests/verify verbs writing Receipt | landed | cargo test -p Store --test Model |
 | f31b332adf6b | Shared/Store/Source/Manifest.rs | Compiled absence: Capability/Composition/Manifest records; cfg flags and cfg-gated Routes() from the selected composition; Headless forbids relay tokens; Scan_Binary byte scan | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
 | 32c73c01d69c | Shared/Store/Source/Model.rs | remove Author column; Change journal records what the owner requested (Reason/Predicate), never an author | landed | cargo test -p Store |
 | 568d02ba4eab | Shared/Store/Source/Model.rs | G-LANDED: Store::Model renderers (Receipts, Changes, Requirements) | landed | cargo test -p Store |
@@ -92,3 +94,4 @@ digest: `0e04ebde08e5ae308eb3b144a19c672dc2055ba2d67284e5e4858bb7bad92575`
 | 831c9dfec10f | Shared/Store/Test/Model.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
 | 892c68959471 | Shared/Store/Test/Model.rs | Compiled absence: Capability/Composition/Manifest records; cfg flags and cfg-gated Routes() from the selected composition; Headless forbids relay tokens; Scan_Binary byte scan | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
 | a0681f4222c5 | Shared/Store/Test/Model.rs | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
+| e5d180dc743d | Shared/Store/Test/Model.rs | Realisation gate: Store::Manifest::Verify (forbidden hits, missing included routes, missing capability tokens, binary bytes) + store manifests/verify verbs writing Receipt | landed | cargo test -p Store --test Model |
