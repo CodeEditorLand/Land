@@ -102,6 +102,12 @@ pub fn Defaults() -> Vec<Type> {
 			&["Manifest", "Rail", "Capability", "Route", "Composition"],
 			"manifest equals Derive_From_Rails for the active composition",
 		),
+		Row(
+			"Feature_Consistent",
+			"Shared/Store::Feature",
+			&["Feature", "Capability", "Reducer", "Rail", "Check"],
+			"every feature names an existing capability, reducer, check and rail",
+		),
 	]
 }
 
@@ -218,6 +224,34 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			},
 
 			Err(Why) => Out.push(One("Manifest_Consistent", &Composition.Id, "Error", &Why)),
+		}
+	}
+
+	let Features = crate::Feature::Read(Store).unwrap_or_default();
+
+	let Checks = Read(Store).unwrap_or_default();
+
+	let Reducers = crate::Reducer::Read(Store).unwrap_or_default();
+
+	for Feature in &Features {
+		if !Capabilities.iter().any(|Each| Each.Id == Feature.Capability) {
+			Out.push(One("Feature_Consistent", &Feature.Id, "Error", "capability is absent"));
+		}
+
+		if !Reducers.iter().any(|Each| Each.Id == Feature.Reducer) {
+			Out.push(One("Feature_Consistent", &Feature.Id, "Error", "reducer is absent"));
+		}
+
+		for Rail in &Feature.Rails {
+			if !Rails.iter().any(|Each| &Each.Id == Rail) {
+				Out.push(One("Feature_Consistent", Rail, "Error", "feature rail is absent"));
+			}
+		}
+
+		for Check in &Feature.Checks {
+			if !Checks.iter().any(|Each| &Each.Id == Check) {
+				Out.push(One("Feature_Consistent", Check, "Error", "feature check is absent"));
+			}
 		}
 	}
 

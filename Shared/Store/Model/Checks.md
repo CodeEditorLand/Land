@@ -3,10 +3,11 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `f9b3eafc5cddf40c4db6886bb55e5847f241481a2c06484274f713123afca153`
+digest: `3fa031c05104feceb69410c1fc5b440d13f1f0fbdd80d98752e20c16f8ab2e8f`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
+| Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
 | Manifest_Consistent | Shared/Store::Manifest | Error | manifest equals Derive_From_Rails for the active composition |
 | Rails_Current | Shared/Store::Rail | Error | rails equal Rail::Reduce for the active selection |
 | Subscription_Consistent | Shared/Store::Subscription | Error | every compiled capability has a rail and a Cfg subscription |

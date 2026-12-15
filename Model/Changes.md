@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `fa3341567b52562e62b752c1bee1df6d63fe2809b6101967335363cf6071e852`
+digest: `3b394025d128147fdaa9937e5f704a8c0d3bebc37d42b27b4d7ce84f79ee13fe`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ digest: `fa3341567b52562e62b752c1bee1df6d63fe2809b6101967335363cf6071e852`
 | 4825c7b5eeaa | Element/Maintain/Source/CLI/Run.rs | Maintain Repl: live REPL over Knowledge.redb (state, capabilities, compositions, routes, manifests, commands, services, channels, conditions, proxies, schemas, machines, advance, machine add, plans, changes) | landed | cargo build -p Maintain |
 | c9fede613b62 | Element/Maintain/Source/CLI/Verb.rs | Maintain Repl: live REPL over Knowledge.redb (state, capabilities, compositions, routes, manifests, commands, services, channels, conditions, proxies, schemas, machines, advance, machine add, plans, changes) | landed | cargo build -p Maintain |
 | 71e2e6dd5445 | Element/Maintain/Source/Library.rs | Maintain Repl: live REPL over Knowledge.redb (state, capabilities, compositions, routes, manifests, commands, services, channels, conditions, proxies, schemas, machines, advance, machine add, plans, changes) | landed | cargo build -p Maintain |
+| 465d2ceadc29 | Element/Maintain/Source/Repl.rs | Check::Run Feature_Consistent (feature capability/reducer/check/rail exist); REPL diff (rails + manifest drift vs reducer, emulator diff) | landed | cargo test -p Store --test Model |
 | 4fecd6af217f | Element/Maintain/Source/Repl.rs | Reducer/Feature records: store registry of reducers (Derive/Reduce, reads, writes) and features (capability, reducer, macro, checks, rails); projections Reducers.md/Features.md; REPL reducers/features read store | landed | cargo test -p Store --test Model |
 | 54dd857648f4 | Element/Maintain/Source/Repl.rs | Maintain Repl: live REPL over Knowledge.redb (state, capabilities, compositions, routes, manifests, commands, services, channels, conditions, proxies, schemas, machines, advance, machine add, plans, changes) | landed | cargo build -p Maintain |
 | 55bae127d9f5 | Element/Maintain/Source/Repl.rs | REPL reducers/reduce/manifest: global reducer dispatch (Rail::Reduce, Manifest::Derive_From_Rails, Check::Run) with Reduction journal; manifest <composition> expected from rails | landed | cargo build -p Maintain |
@@ -91,6 +92,7 @@ digest: `fa3341567b52562e62b752c1bee1df6d63fe2809b6101967335363cf6071e852`
 | d1741d50cc8c | Shared/Store/Source/Change.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | f2aaab5c6aa5 | Shared/Store/Source/Channel.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 3329d8c5d40f | Shared/Store/Source/Check.rs | REPL features: Reduction journal + Check/Diagnostic records; Store::Check::Run compiler-style diagnostics (Rails_Current, Subscription_Consistent, Manifest_Consistent); REPL check/diagnostics/reductions; rails/select append Reduction | landed | cargo test -p Store --test Model |
+| 96c96179a479 | Shared/Store/Source/Check.rs | Check::Run Feature_Consistent (feature capability/reducer/check/rail exist); REPL diff (rails + manifest drift vs reducer, emulator diff) | landed | cargo test -p Store --test Model |
 | 5396f16315ea | Shared/Store/Source/Claim.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | c8ec41a8a4bf | Shared/Store/Source/Command.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 5062033c16f9 | Shared/Store/Source/Composition.rs | Compiled absence: Capability/Composition/Manifest records; cfg flags and cfg-gated Routes() from the selected composition; Headless forbids relay tokens; Scan_Binary byte scan | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
