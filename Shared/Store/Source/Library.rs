@@ -29,6 +29,8 @@ pub mod Address;
 
 pub mod Ask;
 
+pub mod Change;
+
 pub mod Channel;
 
 pub mod Condition;

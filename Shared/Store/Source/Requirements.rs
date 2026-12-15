@@ -117,6 +117,13 @@ pub const Specs:&[Spec] = &[
 		Gate:"the_projection_says_what_the_macro_says",
 	},
 	Spec {
+		Id:"Source_Change_Recorded",
+		Subject:"Shared/Store::Change",
+		Predicate:"Every_Landed_Edit_Is_A_Row",
+		Expected:"path, before/after digest, the predicate (what the owner requested), gate and verdict in the Change journal",
+		Gate:"store change",
+	},
+	Spec {
 		Id:"No_Domain_Names",
 
 		Subject:"Shared/Store",

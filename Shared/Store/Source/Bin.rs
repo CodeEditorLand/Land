@@ -41,6 +41,14 @@ fn main() {
 
 		Some("channels") => Channels(&Arguments),
 
+		Some("changes") => Changes(&Arguments),
+
+		Some("change") => Change(&Arguments),
+
+		Some("land") => Land(&Arguments),
+
+		Some("normalise") => Normalise(&Arguments),
+
 		Some(Other) => {
 			eprintln!(
 				"store: unknown subcommand `{Other}`; expected `publish` or \
@@ -55,6 +63,14 @@ fn main() {
 }
 
 fn Usage() -> ! {
+	eprintln!("store change <store> <path> <before> <after> <predicate> <gate> <verdict> <at>");
+
+	eprintln!("store land <store> <root> <path> <before> <predicate> <gate> <verdict> <at>");
+
+	eprintln!("store normalise <store>");
+
+	eprintln!("store changes <store>");
+
 	eprintln!("store poll <store> <From>/<Kind>[/<Variant>] ...");
 
 	eprintln!("store publish <store> <Element> <Kind> <At> [Variant]");
@@ -160,6 +176,103 @@ fn Poll(Arguments:&[String]) {
 				std::process::exit(1);
 			}
 		},
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Changes(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Change::Read(std::path::Path::new(&Arguments[1])) {
+		Ok(Rows) => {
+			println!("{} change(s)", Rows.len());
+
+			for Each in Rows.iter().take(12) {
+				println!("  {:<48} {} {}", Each.Path, Each.Predicate, Each.Verdict);
+			}
+		},
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Change(Arguments:&[String]) {
+	// store change <store> <path> <before> <after> <predicate> <gate> <verdict> <at>
+	if Arguments.len() < 9 {
+		Usage();
+	}
+
+	let One = Store::Change::Type {
+		Path:Arguments[2].clone(),
+
+		Before:Arguments[3].clone(),
+
+		After:Arguments[4].clone(),
+
+		Predicate:Arguments[5].clone(),
+
+		Gate:Arguments[6].clone(),
+
+		Verdict:Arguments[7].clone(),
+
+		At:Arguments[8].clone(),
+	};
+
+	match Store::Change::Write(std::path::Path::new(&Arguments[1]), &[One]) {
+		Ok(Count) => println!("change\t{Count} record(s) written"),
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Land(Arguments:&[String]) {
+	// store land <store> <root> <path> <before> <predicate> <gate> <verdict> <at>
+	if Arguments.len() < 9 {
+		Usage();
+	}
+
+	match Store::Change::Landed(
+		std::path::Path::new(&Arguments[1]),
+		std::path::Path::new(&Arguments[2]),
+		&Arguments[3],
+		&Arguments[4],
+		&Arguments[5],
+		&Arguments[6],
+		&Arguments[7],
+		&Arguments[8],
+	) {
+		Ok(Count) => println!("land\t{Count} change record(s) written"),
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Normalise(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Change::Normalise(std::path::Path::new(&Arguments[1])) {
+		Ok(Count) => println!("normalise\t{Count} change record(s) rewritten"),
 
 		Err(Why) => {
 			eprintln!("store: {Why}");

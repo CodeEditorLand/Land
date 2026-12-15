@@ -211,6 +211,26 @@ pub fn Requirements(
 	Render(Element, "Requirements", Revision, &Headers, &Table)
 }
 
+/// Render the Change journal projection (one row per landed edit).
+pub fn Changes(Element:&str, Revision:&str, Rows:&[crate::Change::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| {
+			vec![
+				Each.After.chars().take(12).collect::<String>(),
+				Each.Path.clone(),
+				Each.Predicate.clone(),
+				Each.Verdict.clone(),
+				Each.Gate.clone(),
+			]
+		})
+		.collect();
+
+	let Headers = ["Id", "Subject", "Predicate", "Status", "Gate"];
+
+	Render(Element, "Changes", Revision, &Headers, &Table)
+}
+
 /// Render the Receipts projection for one owner.
 pub fn Receipts(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows
