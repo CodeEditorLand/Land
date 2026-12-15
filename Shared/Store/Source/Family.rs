@@ -18,15 +18,14 @@
 //!
 //! ## What it refuses
 //!
-//! - A row that fails the family's validation: refused at write and reported
-//!   by `Consistent`.
+//! - A row that fails the family's validation: refused at write and reported by
+//!   `Consistent`.
 //! - A family without a check: `Every_Family_Has_A_Consistent_Check` names it.
 
 use std::path::Path;
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
-use serde::Serialize;
-use serde::de::DeserializeOwned;
+use serde::{Serialize, de::DeserializeOwned};
 
 /// One family's declaration: what it is, where it lives, and how to check it.
 pub struct Descriptor {
@@ -101,7 +100,8 @@ pub fn Write_Rows<T:Serialize>(
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
 	{
-		let mut Table = Write.open_table(At).map_err(|Each| format!("{Each}"))?;
+		let mut Table =
+			Write.open_table(At).map_err(|Each| format!("{Each}"))?;
 
 		let Keys:Vec<String> = Table
 			.iter()
@@ -164,7 +164,8 @@ pub fn Read_Rows<T:DeserializeOwned>(
 
 	if let Ok(Table) = Read.open_table(At) {
 		for Each in Table.iter().map_err(|Problem| format!("{Problem}"))? {
-			let (RowKey, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
+			let (RowKey, Bytes) =
+				Each.map_err(|Problem| format!("{Problem}"))?;
 
 			let One:T =
 				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
@@ -201,16 +202,25 @@ pub fn All() -> Vec<Descriptor> {
 /// read/write, consistency check and its descriptor row.
 #[macro_export]
 macro_rules! Family {
+
 	(
 		$Name:ident,
+
 		Schema: $Schema:literal,
+
 		Table: $Table:ident,
+
 		Title: $Title:literal,
+
 		$(Projection: $Projection:literal,)?
 		Fields { $( $(#[$Field_Meta:meta])* $Field:ident : $Ty:ty ),* $(,)? },
+
 		Key: $Key:expr,
+
 		Defaults: $Defaults:expr,
+
 		Validate: $Validate:expr,
+
 		Message: $Message:literal $(,)?
 	) => {
 		pub const SCHEMA:&str = $Schema;
@@ -233,10 +243,15 @@ macro_rules! Family {
 		pub fn Write(Store:&std::path::Path, Rows:&[Type]) -> Result<usize, String> {
 			$crate::Family::Write_Rows(
 				Store,
+
 				$crate::Table::$Table,
+
 				Rows,
+
 				|Each: &Type| Each.Key(),
+
 				|Store: &std::path::Path, Each: &Type| Validate(Store, Each),
+
 				None $(.or(Some(($Projection, SCHEMA))))?,
 			)
 		}
@@ -244,7 +259,9 @@ macro_rules! Family {
 		pub fn Read(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			$crate::Family::Read_Rows(
 				Store,
+
 				$crate::Table::$Table,
+
 				|Each: &Type| Each.Key(),
 			)
 		}
@@ -316,7 +333,9 @@ macro_rules! Family {
 
 						Out.push_str(&format!(
 							" {}={}",
+
 							Field.to_lowercase(),
+
 							Text
 						));
 					}

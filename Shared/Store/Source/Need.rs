@@ -21,23 +21,38 @@
 //! - A Need without a tool, use, reason or gate: refused at write.
 
 crate::Family! {
+
 	Need,
+
 	Schema: "Land.Knowledge.Need/dev",
+
 	Table: Need,
+
 	Title: "Needs",
+
 	Fields {
 		Tool: String,
+
 		Use: String,
+
 		Reason: String,
+
 		Gate: String,
 	},
+
 	Key: |Each: &Type| Each.Tool.clone(),
+
 	Defaults: Defaults_Decl(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Tool.is_empty()
+
 			|| Each.Use.is_empty()
+
 			|| Each.Reason.is_empty()
+
 			|| Each.Gate.is_empty()
+
 		{
 			return Err(String::from(
 				"a need needs a tool, a use, a reason and a gate",
@@ -46,6 +61,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every Need names a tool, a Use door, a reason and a gate, and has a Need key",
 }
 

@@ -15,24 +15,40 @@
 //! - An event without a service, a name, a signature or a module.
 
 crate::Family! {
+
 	Event,
+
 	Schema: "Land.Knowledge.Event/dev",
+
 	Table: Event,
+
 	Title: "Events",
+
 	Fields {
 		Service: String,
+
 		Name: String,
+
 		Signature: String,
+
 		Module: String,
+
 		Line: u32,
 	},
+
 	Key: |Each: &Type| format!("{}/{}", Each.Service, Each.Name),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Service.is_empty()
+
 			|| Each.Name.is_empty()
+
 			|| Each.Signature.is_empty()
+
 			|| Each.Module.is_empty()
+
 		{
 			return Err(String::from(
 				"an event needs a service, a name, a signature and a module",
@@ -41,5 +57,6 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every state event names a service, an event, a signature and a module",
 }

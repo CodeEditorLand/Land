@@ -137,7 +137,8 @@ fn the_store_requirements_projection_is_current() {
 			.expect("the capabilities projection is current");
 
 		// Authored routes: command -> handler, owner, required capability
-		// (written after capabilities: validation checks the capability exists).
+		// (written after capabilities: validation checks the capability
+		// exists).
 		Store::Route::Write(&Store, &Store::Route::Defaults())
 			.expect("writes routes");
 

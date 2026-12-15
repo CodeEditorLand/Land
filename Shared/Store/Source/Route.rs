@@ -7,9 +7,9 @@
 //! capability the composition must provide (e.g. `CommandRelay`) for the route
 //! to be registered.
 //!
-//! Declared through `Family!` (with `Projection: "routes"`); validation reads the
-//! `Capability` table, so a route naming a capability that does not exist is
-//! refused at write and reported by `Route_Consistent`.
+//! Declared through `Family!` (with `Projection: "routes"`); validation reads
+//! the `Capability` table, so a route naming a capability that does not exist
+//! is refused at write and reported by `Route_Consistent`.
 //!
 //! ## Why it exists
 //!
@@ -25,24 +25,40 @@
 //! - A row that does not decode: reported with its key, never skipped.
 
 crate::Family! {
+
 	Route,
+
 	Schema: "Land.Knowledge.Route/dev",
+
 	Table: Route,
+
 	Title: "Routes",
+
 	Projection: "routes",
+
 	Fields {
 		Command: String,
+
 		Handler: String,
+
 		Owner: String,
+
 		Capability: String,
+
 		State: String,
 	},
+
 	Key: |Each: &Type| Each.Command.clone(),
+
 	Defaults: Defaults_Decl(),
+
 	Validate: |Store: &std::path::Path, Each: &Type| {
 		if Each.Command.is_empty()
+
 			|| Each.Handler.is_empty()
+
 			|| Each.Owner.is_empty()
+
 		{
 			return Err(format!(
 				"a route needs a command, a handler and an owner (got \
@@ -57,6 +73,7 @@ crate::Family! {
 			if !Known.iter().any(|One| One.Id == Each.Capability) {
 				return Err(format!(
 					"route `{}` names capability `{}` that does not exist",
+
 					Each.Command, Each.Capability
 				));
 			}
@@ -64,6 +81,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every route names a handler and owner, and an existing capability when set",
 }
 

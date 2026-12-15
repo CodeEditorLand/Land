@@ -23,17 +23,27 @@
 //! - A row that does not decode: reported with its key, never skipped.
 
 crate::Family! {
+
 	Composition,
+
 	Schema: "Land.Knowledge.Composition/dev",
+
 	Table: Composition,
+
 	Title: "Compositions",
+
 	Projection: "compositions",
+
 	Fields {
 		Id: String,
+
 		Capabilities: Vec<String>,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Defaults_Decl(),
+
 	Validate: |Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() {
 			return Err(String::from("a composition needs an id"));
@@ -42,6 +52,7 @@ crate::Family! {
 		if Each.Capabilities.is_empty() {
 			return Err(format!(
 				"composition `{}` names no capabilities",
+
 				Each.Id
 			));
 		}
@@ -60,6 +71,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every composition has an id and capabilities, and names existing capabilities",
 }
 

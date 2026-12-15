@@ -23,24 +23,38 @@
 //!   is refused rather than silently runtime-gated.
 
 crate::Family! {
+
 	Capability,
+
 	Schema: "Land.Knowledge.Capability/dev",
+
 	Table: Capability,
+
 	Title: "Capabilities",
+
 	Projection: "capabilities",
+
 	Fields {
 		Id: String,
+
 		Provided_By: String,
+
 		Compiled: bool,
+
 		Feature: String,
+
 		Tokens: Vec<String>,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Defaults_Decl(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.Provided_By.is_empty() {
 			return Err(format!(
 				"a capability needs an id and a provider (got `{}` / `{}`)",
+
 				Each.Id, Each.Provided_By
 			));
 		}
@@ -48,6 +62,7 @@ crate::Family! {
 		if Each.Compiled && Each.Feature.is_empty() {
 			return Err(format!(
 				"capability `{}` is Compiled but has no cfg feature",
+
 				Each.Id
 			));
 		}
@@ -55,12 +70,14 @@ crate::Family! {
 		if Each.Compiled && Each.Tokens.is_empty() {
 			return Err(format!(
 				"compiled capability `{}` needs tokens",
+
 				Each.Id
 			));
 		}
 
 		Ok(())
 	},
+
 	Message: "every capability has an id and provider; a compiled capability has a feature name and tokens",
 }
 

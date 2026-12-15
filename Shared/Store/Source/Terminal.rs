@@ -22,27 +22,46 @@
 //! - A cleanup step that is empty.
 
 crate::Family! {
+
 	Terminal,
+
 	Schema: "Land.Knowledge.Terminal/dev",
+
 	Table: Terminal,
+
 	Title: "Terminals",
+
 	Fields {
 		Id: String,
+
 		Owner: String,
+
 		Kind: String,
+
 		Trigger: String,
+
 		Code: String,
+
 		Cleanup: Vec<String>,
+
 		Gate: String,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Defaults_Decl(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty()
+
 			|| Each.Owner.is_empty()
+
 			|| Each.Kind.is_empty()
+
 			|| Each.Trigger.is_empty()
+
 			|| Each.Gate.is_empty()
+
 		{
 			return Err(String::from(
 				"a terminal needs an id, owner, kind, trigger and gate",
@@ -57,6 +76,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps",
 }
 

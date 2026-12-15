@@ -6,8 +6,8 @@
 //! authored choice of which composition (and destination) the build is for.
 //! Switching composition is a record change, not an environment override.
 //!
-//! Declared through `Family!` (with `Projection: "selections"` so the write also
-//! records `Metadata/selections`); `Active` reads the one active row.
+//! Declared through `Family!` (with `Projection: "selections"` so the write
+//! also records `Metadata/selections`); `Active` reads the one active row.
 //!
 //! ## Why it exists
 //!
@@ -22,18 +22,29 @@
 //! - Reading when no selection exists: an explicit error naming the absent row.
 
 crate::Family! {
+
 	Selection,
+
 	Schema: "Land.Knowledge.Selection/dev",
+
 	Table: Selection,
+
 	Title: "Selections",
+
 	Projection: "selections",
+
 	Fields {
 		Id: String,
+
 		Composition: String,
+
 		Destination: String,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Defaults_Decl(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.Composition.is_empty() {
 			return Err(String::from(
@@ -43,6 +54,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every selection has an id and a composition",
 }
 

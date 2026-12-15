@@ -16,18 +16,29 @@
 //! - A state family with no members.
 
 crate::Family! {
+
 	StateFamily,
+
 	Schema: "Land.Knowledge.StateFamily/dev",
+
 	Table: StateFamily,
+
 	Title: "StateFamilies",
+
 	Fields {
 		Name: String,
+
 		Module: String,
+
 		Line: u32,
+
 		Members: Vec<String>,
 	},
+
 	Key: |Each: &Type| Each.Name.clone(),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Name.is_empty() || Each.Module.is_empty() {
 			return Err(String::from(
@@ -38,11 +49,13 @@ crate::Family! {
 		if Each.Members.is_empty() {
 			return Err(format!(
 				"state family `{}` has no members",
+
 				Each.Name
 			));
 		}
 
 		Ok(())
 	},
+
 	Message: "every state family has a name, a module and at least one member",
 }

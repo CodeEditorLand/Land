@@ -2,7 +2,8 @@
 //!
 //! ## What this is
 //!
-//! `Feature` rows: `{ Id, Element, Capability, Reducer, Macro, Checks, Rails, Type }`
+//! `Feature` rows: `{ Id, Element, Capability, Reducer, Macro, Checks, Rails,
+//! Type }`
 //! - one authored row per feature tying together the capability, the reducer
 //! that reduces it, the macro that expands it and the rails it owns.
 //!
@@ -25,27 +26,45 @@ use std::path::Path;
 use bbtree::unsync::BBTreeMap;
 
 crate::Family! {
+
 	Feature,
+
 	Schema: "Land.Knowledge.Feature/dev",
+
 	Table: Feature,
+
 	Title: "Features",
+
 	Fields {
 		Id: String,
+
 		Element: String,
+
 		Capability: String,
+
 		Reducer: String,
+
 		Macro: String,
+
 		Checks: Vec<String>,
+
 		Rails: Vec<String>,
+
 		#[serde(default)]
 		Type: String,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Vec::new(),
+
 	Validate: |Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty()
+
 			|| Each.Element.is_empty()
+
 			|| Each.Capability.is_empty()
+
 		{
 			return Err(String::from(
 				"a feature needs an id, an element and a capability",
@@ -57,6 +76,7 @@ crate::Family! {
 		if !Capabilities.iter().any(|One| One.Id == Each.Capability) {
 			return Err(format!(
 				"capability `{}` is absent",
+
 				Each.Capability
 			));
 		}
@@ -73,6 +93,7 @@ crate::Family! {
 			if !Schema.iter().any(|One| One.Id == Each.Type) {
 				return Err(format!(
 					"feature type `{}` is not in Schema",
+
 					Each.Type
 				));
 			}
@@ -96,6 +117,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every feature names an existing capability, reducer, check and rail",
 }
 

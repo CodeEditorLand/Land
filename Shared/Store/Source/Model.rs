@@ -104,11 +104,7 @@ pub fn Family(
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Row| {
-			Family
-				.Fields
-				.iter()
-				.map(|Field| Value_Of(Row, Field))
-				.collect()
+			Family.Fields.iter().map(|Field| Value_Of(Row, Field)).collect()
 		})
 		.collect();
 

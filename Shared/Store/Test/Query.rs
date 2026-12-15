@@ -6,17 +6,15 @@
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use Store::Publish::Published;
-use Store::Query::{Artefact, Cfg, Database, Tables};
+use Store::{
+	Publish::Published,
+	Query::{Artefact, Cfg, Database, Tables},
+};
 
 static RUNS:AtomicUsize = AtomicUsize::new(0);
 
 #[salsa::tracked]
-fn Counted(
-	Database:&dyn Database::Db,
-
-	Input:Tables::Struct,
-) -> usize {
+fn Counted(Database:&dyn Database::Db, Input:Tables::Struct) -> usize {
 	RUNS.fetch_add(1, Ordering::SeqCst);
 
 	Input.Artefacts(Database).len()
@@ -50,9 +48,11 @@ fn a_second_question_over_the_same_capture_does_not_run_again() {
 	);
 
 	assert_eq!(*Counted(&Database, Input), 1);
+
 	assert_eq!(RUNS.load(Ordering::SeqCst), 1);
 
 	assert_eq!(*Counted(&Database, Input), 1);
+
 	assert_eq!(
 		RUNS.load(Ordering::SeqCst),
 		1,
@@ -65,6 +65,7 @@ fn a_second_question_over_the_same_capture_does_not_run_again() {
 		.to(vec![Row("Rest", "Tree", "aaaa"), Row("Sky", "Pages", "bbbb")]);
 
 	assert_eq!(*Counted(&Database, Input), 2);
+
 	assert_eq!(RUNS.load(Ordering::SeqCst), 2);
 }
 
@@ -76,29 +77,37 @@ fn artefact_answers_are_key_ordered_and_one_finds_by_element_and_kind() {
 		&Database,
 		Vec::new(),
 		Vec::new(),
-		vec![
-			Row("Sky", "Pages", "bbbb"),
-			Row("Rest", "Tree", "aaaa"),
-		],
+		vec![Row("Sky", "Pages", "bbbb"), Row("Rest", "Tree", "aaaa")],
 	);
 
 	let All = Artefact::All(&Database, Input);
 
 	assert_eq!(All[0].Element, "Rest");
+
 	assert_eq!(All[1].Element, "Sky");
 
-	let One = Artefact::One(&Database, Input, "Rest".to_string(), "Tree".to_string());
+	let One =
+		Artefact::One(&Database, Input, "Rest".to_string(), "Tree".to_string());
 
 	assert_eq!(One.as_ref().map(|Each| Each.Digest.as_str()), Some("aaaa"));
 
-	assert!(Artefact::One(&Database, Input, "Rest".to_string(), "Pages".to_string()).is_none());
+	assert!(
+		Artefact::One(
+			&Database,
+			Input,
+			"Rest".to_string(),
+			"Pages".to_string()
+		)
+		.is_none()
+	);
 }
 
 #[test]
 fn cfg_query_agrees_with_the_one_implementation() {
 	let Database = Database::Store::default();
 
-	let Input = Tables::Struct::new(&Database, Vec::new(), Vec::new(), Vec::new());
+	let Input =
+		Tables::Struct::new(&Database, Vec::new(), Vec::new(), Vec::new());
 
 	assert_eq!(
 		Cfg::Fn(&Database, Input).as_str(),
