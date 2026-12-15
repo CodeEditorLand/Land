@@ -640,6 +640,32 @@ mod Requirements_Test {
 	}
 
 	#[test]
+	fn cocoon_model_current() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+		let Knowledge = Root.join("Target/Knowledge.redb");
+
+		if !Knowledge.is_file() {
+			return;
+		}
+
+		let _Guard = Store_Lock().lock().unwrap();
+
+		let Rows = Store::Proxy::Read(&Knowledge).expect("reads proxies");
+
+		let Expected = Store::Model::Proxies("Cocoon", "working-tree", &Rows);
+
+		let At = Root.join("Element/Cocoon/Model/Proxies.md");
+
+		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+
+		assert_eq!(
+			Actual, Expected,
+			"Element/Cocoon/Model/Proxies.md is stale: re-run `store project <store> Cocoon Element/Cocoon`"
+		);
+	}
+
+	#[test]
 	fn the_build_requirements_projection_is_current() {
 		let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 

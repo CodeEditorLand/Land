@@ -479,8 +479,24 @@ fn Project(Arguments:&[String]) {
 			}
 		},
 
+		"Cocoon" => {
+			let Rows = Store::Proxy::Read(Store).unwrap_or_default();
+
+			let Text = Store::Model::Proxies("Cocoon", "working-tree", &Rows);
+
+			match Store::Model::Write(Dir, "Proxies.md", &Text) {
+				Ok(At) => println!("project\tprojected {}", At.display()),
+
+				Err(Why) => {
+					eprintln!("store: {Why}");
+
+					std::process::exit(1);
+				},
+			}
+		},
+
 		Other => {
-			eprintln!("store: unknown element `{Other}` (expected `Mountain`)");
+			eprintln!("store: unknown element `{Other}` (expected `Mountain` or `Cocoon`)");
 
 			std::process::exit(1);
 		},

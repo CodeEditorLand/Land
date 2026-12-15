@@ -369,6 +369,18 @@ pub fn Selections(Element:&str, Revision:&str, Rows:&[crate::Selection::Type]) -
 	Render(Element, "Selections", Revision, &Headers, &Table)
 }
 
+/// Render the Proxy projection.
+pub fn Proxies(Element:&str, Revision:&str, Rows:&[crate::Proxy::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Id.clone(), Each.Interface.clone(), Each.Side.clone(), format!("{}:{}", Each.Module, Each.Line.unwrap_or(0))])
+		.collect();
+
+	let Headers = ["Id", "Interface", "Side", "Module:Line"];
+
+	Render(Element, "Proxies", Revision, &Headers, &Table)
+}
+
 /// Render the Route projection: command id, handler, owner, capability, state.
 pub fn Routes(Element:&str, Revision:&str, Rows:&[crate::Route::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows
