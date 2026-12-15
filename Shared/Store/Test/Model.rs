@@ -140,6 +140,58 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Model::Gate(CrateDir, "Manifests.md", &Text)
 			.expect("the manifests projection is current");
+
+		// Rails: selections, subscriptions, reducer, journal.
+		Store::Selection::Write(&Store, &Store::Selection::Defaults()).expect("writes selections");
+
+		Store::Subscription::Write(&Store, &Store::Subscription::Defaults()).expect("writes subscriptions");
+
+		let Active = Store::Selection::Active(&Store).expect("active selection");
+
+		let Existing = Store::Rail::Read(&Store).unwrap_or_default();
+
+		let (Rails, Touches) = Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Active.Composition, &Existing)
+			.expect("reduces rails");
+
+		Store::Rail::Write(&Store, &Rails).expect("writes rails");
+
+		Store::Rail::Write_Touches(&Store, &Touches).expect("writes touches");
+
+		let Rows = Store::Rail::Read(&Store).expect("reads rails");
+
+		let Text = Store::Model::Rails("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Rails.md", &Text).expect("writes rails");
+
+		Store::Model::Gate(CrateDir, "Rails.md", &Text)
+			.expect("the rails projection is current");
+
+		let Rows = Store::Rail::Read_Touches(&Store).expect("reads touches");
+
+		let Text = Store::Model::Touches("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Touches.md", &Text).expect("writes touches");
+
+		Store::Model::Gate(CrateDir, "Touches.md", &Text)
+			.expect("the touches projection is current");
+
+		let Rows = Store::Subscription::Read(&Store).expect("reads subscriptions");
+
+		let Text = Store::Model::Subscriptions("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Subscriptions.md", &Text).expect("writes subscriptions");
+
+		Store::Model::Gate(CrateDir, "Subscriptions.md", &Text)
+			.expect("the subscriptions projection is current");
+
+		let Rows = Store::Selection::Read(&Store).expect("reads selections");
+
+		let Text = Store::Model::Selections("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Selections.md", &Text).expect("writes selections");
+
+		Store::Model::Gate(CrateDir, "Selections.md", &Text)
+			.expect("the selections projection is current");
 	}
 }
 
