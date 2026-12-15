@@ -26,6 +26,8 @@ use std::path::Path;
 use redb::{ReadableDatabase, ReadableTable};
 use serde::{Deserialize, Serialize};
 
+use bbtree::unsync::BBTreeMap;
+
 use crate::Table;
 
 /// The record schema this module writes.
@@ -120,8 +122,14 @@ pub fn Reduce(
 
 	let mut Touches:Vec<Touch> = Vec::new();
 
+	// The rails already in the store, by id: the loop below asks for the same
+	// id once per desired rail, so an indexed lookup replaces a scan of the
+	// whole table for each one.
+	let Existing_By_Id:BBTreeMap<&str, &Type> =
+		Existing.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
+
 	for mut One in Desired {
-		let Previous = Existing.iter().find(|Each| Each.Id == One.Id);
+		let Previous = Existing_By_Id.get(One.Id.as_str());
 
 		let Changed = match Previous {
 			Some(Before) => Before.State != One.State,

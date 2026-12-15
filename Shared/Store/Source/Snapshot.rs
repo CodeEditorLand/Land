@@ -86,37 +86,24 @@ fn Load_Inner(Store:&Path) -> Result<Type, String> {
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 
-	let mut Services:Vec<Service::Type> = Vec::new();
+	let Rows = crate::Rows::Bytes(&Read, Table::Service)?;
 
-	if let Ok(At) = Read.open_table(Table::Service) {
-		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
-			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
-
-			let One:Service::Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| {
-					format!("service `{}`: {Problem}", Key.value())
-				})?;
-
-			Services.push(One);
-		}
-	}
+	let mut Services:Vec<Service::Type> =
+		crate::Rows::Parse(Rows, |Key, Bytes| {
+			serde_json::from_slice(Bytes).map_err(|Problem| {
+				format!("service `{}`: {Problem}", Key)
+			})
+		})?;
 
 	Services.sort_by(|A, B| A.Key().cmp(B.Key()));
 
-	let mut Claims:Vec<Claim::Type> = Vec::new();
+	let Rows = crate::Rows::Bytes(&Read, Table::Claim)?;
 
-	if let Ok(At) = Read.open_table(Table::Claim) {
-		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
-			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
-
-			let One:Claim::Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| {
-					format!("claim `{}`: {Problem}", Key.value())
-				})?;
-
-			Claims.push(One);
-		}
-	}
+	let mut Claims:Vec<Claim::Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
+		serde_json::from_slice(Bytes).map_err(|Problem| {
+			format!("claim `{}`: {Problem}", Key)
+		})
+	})?;
 
 	Claims.sort_by(|A, B| A.Key().cmp(&B.Key()));
 

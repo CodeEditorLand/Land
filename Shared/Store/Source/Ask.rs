@@ -46,66 +46,60 @@ pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 /// The one parse of the artefact table: `Ask::Fn` and `Snapshot::Load` both
 /// call it, so a record cannot mean two things to two readers.
 pub fn Rows(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
-	let mut Out:Vec<Published> = Vec::new();
-
 	// An absent table and an empty table are the same answer: nothing
-	// published.
-	if let Ok(At) = Read.open_table(Table::Artefact) {
-		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
-			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
+	// published, which `Rows::Bytes` already answers with an empty list.
+	let Rows = crate::Rows::Bytes(Read, Table::Artefact)?;
 
-			let Text = std::str::from_utf8(Bytes.value())
-				.map_err(|Problem| format!("{Problem}"))?
-				.to_string();
+	crate::Rows::Parse(Rows, |Key, Bytes| {
+		let Text = std::str::from_utf8(Bytes)
+			.map_err(|Problem| format!("{Problem}"))?
+			.to_string();
 
-			let Value:serde_json::Value = serde_json::from_str(&Text)
-				.map_err(|Problem| format!("{Problem}"))?;
+		let Value:serde_json::Value = serde_json::from_str(&Text)
+			.map_err(|Problem| format!("{Problem}"))?;
 
-			let Field = |Name:&str| -> String {
-				Value
-					.get(Name)
-					.and_then(|One| One.as_str())
-					.unwrap_or_default()
-					.to_string()
-			};
+		let Field = |Name:&str| -> String {
+			Value
+				.get(Name)
+				.and_then(|One| One.as_str())
+				.unwrap_or_default()
+				.to_string()
+		};
 
-			// A record whose schema major this build does not know is refused
-			// by name: its digest may have been computed under a different
-			// definition, and two incomparable identities silently mixed is the
-			// defect the schema id prevents.
-			let Schema = Field("Schema");
+		// A record whose schema major this build does not know is refused
+		// by name: its digest may have been computed under a different
+		// definition, and two incomparable identities silently mixed is the
+		// defect the schema id prevents.
+		let Schema = Field("Schema");
 
-			if Schema != crate::Publish::SCHEMA {
-				return Err(format!(
-					"artefact `{}` carries schema `{}`, this build writes `{}`",
-					Key.value(),
-					Schema,
-					crate::Publish::SCHEMA
-				));
-			}
-
-			let Element = Field("Element");
-
-			if Element.is_empty() {
-				return Err(format!(
-					"artefact `{}` does not name its element",
-					Key.value()
-				));
-			}
-
-			Out.push(Published {
-				Element,
-
-				Kind:Field("Kind"),
-
-				At:Field("At"),
-
-				Digest:Field("Digest"),
-
-				Variant:Field("Variant"),
-			});
+		if Schema != crate::Publish::SCHEMA {
+			return Err(format!(
+				"artefact `{}` carries schema `{}`, this build writes `{}`",
+				Key,
+				Schema,
+				crate::Publish::SCHEMA
+			));
 		}
-	}
+
+		let Element = Field("Element");
+
+		if Element.is_empty() {
+			return Err(format!("artefact `{}` does not name its element", Key));
+		}
+
+		Ok(Published {
+			Element,
+
+			Kind:Field("Kind"),
+
+			At:Field("At"),
+
+			Digest:Field("Digest"),
+
+			Variant:Field("Variant"),
+		})
+	})
+}
 
 	Out.sort_by(|A, B| {
 		(A.Element.clone(), A.Kind.clone())

@@ -903,20 +903,13 @@ pub fn Read_Diagnostics(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 
-	let mut Out:Vec<Diagnostic> = Vec::new();
+	let Rows = crate::Rows::Bytes(&Read, Table::Diagnostic)?;
 
-	if let Ok(At) = Read.open_table(Table::Diagnostic) {
-		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
-			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
-
-			let One:Diagnostic = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| {
-					format!("diagnostic `{}`: {Problem}", Key.value())
-				})?;
-
-			Out.push(One);
-		}
-	}
+	let mut Out:Vec<Diagnostic> = crate::Rows::Parse(Rows, |Key, Bytes| {
+		serde_json::from_slice(Bytes).map_err(|Problem| {
+			format!("diagnostic `{}`: {Problem}", Key)
+		})
+	})?;
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
