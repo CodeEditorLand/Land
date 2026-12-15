@@ -12,8 +12,8 @@ name = "REPLViewer"
 path = "Source/Main.rs"
 
 [dependencies]
-topcoat = { version = "0.12.1", features = ["sse"] }
-tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] }
+topcoat = "0.12.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "sync"] }
 futures-core = "0.3"
 futures-util = "0.3"
 serde_json = "1"

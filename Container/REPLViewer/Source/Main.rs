@@ -3,76 +3,427 @@
 //! ## What this is
 //!
 //! A Topcoat + Tokio service that receives OTLP JSON over HTTP from the
-//! collector (`POST /v1/traces`, `POST /v1/logs`) and streams every record
-//! to a single HTML page over SSE (`GET /events`).
+//! collector (`POST /v1/traces`, `POST /v1/logs`), keeps the sessions in
+//! Rust state, and renders the page server-side. Live updates are pushed by
+//! Topcoat's `live!` runtime; there is no hand-written JavaScript.
 //!
 //! ## Why it exists
 //!
-//! The REPL emits one span and one log record per command. The collector
-//! forwards them here over the network, so the viewer needs no filesystem
-//! mount: it sees the live running processes' telemetry as it arrives.
+//! The REPL emits one span and one log record per command. Watching them
+//! arrive as they are written shows each prompted command and its trace
+//! without a terminal or an external dashboard.
 //!
 //! ## What it refuses
 //!
 //! - A filesystem dependency: nothing is read from disk.
+//! - Hand-written client logic: grouping, filtering and rendering are Rust.
 //! - A product dependency: this crate lives under `Container/` and is built
 //!   only for the internal compose stack.
 
 use std::{
-	collections::VecDeque,
-	sync::{Arc, Mutex, OnceLock},
+	collections::BTreeMap,
+	sync::{Mutex, OnceLock},
 };
 
-use futures_core::Stream;
-use futures_util::stream;
-use serde_json::{Value, json};
+use serde_json::Value;
 use tokio::sync::broadcast;
 use topcoat::{
 	Result,
 	context::Cx,
 	router::{
-		content::sse::{Event, KeepAlive, Sse},
-		module_router, page, request::Bytes, route, RouterBuilderDiscoverExt,
+		module_router, page, query_params, request::Bytes, route,
+		RouterBuilderDiscoverExt,
 	},
-	view::{Unescaped, View, view},
+	runtime::{RuntimeLayer, connected},
+	view::{Unescaped, View, emit, live, view},
 };
 
-type Item = (String, String);
+#[derive(Clone, Default)]
+struct SpanRow {
+	Name:String,
 
-struct Hub {
-	Sender:broadcast::Sender<Item>,
+	Service:String,
 
-	History:Mutex<VecDeque<Item>>,
+	Trace:String,
+
+	Span:String,
+
+	Parent:String,
+
+	Start:u64,
+
+	End:u64,
+
+	Status:u64,
+
+	Error:Option<String>,
+
+	Attributes:Vec<(String, String)>,
 }
 
-static HUB:OnceLock<Arc<Hub>> = OnceLock::new();
+#[derive(Clone, Default)]
+struct LogRow {
+	Service:String,
 
-fn Shared() -> &'static Arc<Hub> {
+	Body:String,
+
+	Severity:String,
+
+	Time:u64,
+
+	Trace:String,
+
+	Span:String,
+
+	Attributes:Vec<(String, String)>,
+}
+
+#[derive(Clone, Default)]
+struct Session {
+	Trace:String,
+
+	Service:String,
+
+	Spans:Vec<SpanRow>,
+
+	Logs:Vec<LogRow>,
+
+	Root:Option<SpanRow>,
+
+	Start:u64,
+
+	End:u64,
+}
+
+struct Hub {
+	Sessions:Mutex<BTreeMap<String, Session>>,
+
+	Notify:broadcast::Sender<()>,
+}
+
+static HUB:OnceLock<Hub> = OnceLock::new();
+
+fn Shared() -> &'static Hub {
 	HUB.get_or_init(|| {
-		let (Sender, _) = broadcast::channel(1024);
+		let (Notify, _) = broadcast::channel(64);
 
-		Arc::new(Hub {
-			Sender,
+		Hub {
+			Sessions:Mutex::new(BTreeMap::new()),
 
-			History:Mutex::new(VecDeque::with_capacity(2048)),
-		})
+			Notify,
+		}
 	})
 }
 
-fn Publish(Items:Vec<Item>) {
+fn Attrs(List:&Value) -> Vec<(String, String)> {
+	let mut Out = Vec::new();
+
+	if let Some(Items) = List.as_array() {
+		for Item in Items {
+			let Key = Item["key"].as_str().unwrap_or("");
+
+			let Value = Item["value"]["stringValue"].as_str().unwrap_or("");
+
+			if !Key.is_empty() {
+				Out.push((Key.to_string(), Value.to_string()));
+			}
+		}
+	}
+
+	Out
+}
+
+fn Attr(Row:&[(String, String)], Name:&str) -> Option<String> {
+	Row.iter()
+		.find(|(Key, _)| Key == Name)
+		.map(|(_, Value)| Value.clone())
+}
+
+fn Service(Resource:&Value) -> String {
+	Attrs(&Resource["attributes"])
+		.into_iter()
+		.find(|(Key, _)| Key == "service.name")
+		.map(|(_, Value)| Value)
+		.unwrap_or_else(|| String::from("unknown"))
+}
+
+fn Nano(Value:&Value) -> u64 {
+	Value
+		.as_str()
+		.and_then(|Each| Each.parse::<u64>().ok())
+		.or_else(|| Value.as_u64())
+		.unwrap_or(0)
+}
+
+fn Ingest_Logs(Parsed:&Value) {
 	let Hub = Shared();
 
-	let mut History = Hub.History.lock().unwrap_or_else(|Each| Each.into_inner());
+	let mut Sessions = Hub.Sessions.lock().unwrap_or_else(|Each| Each.into_inner());
 
-	for Item in Items {
-		History.push_back(Item.clone());
+	if let Some(Resources) = Parsed["resourceLogs"].as_array() {
+		for Resource in Resources {
+			let Name = Service(&Resource["resource"]);
 
-		while History.len() > 2048 {
-			History.pop_front();
+			if let Some(Scopes) = Resource["scopeLogs"].as_array() {
+				for Scope in Scopes {
+					if let Some(Records) = Scope["logRecords"].as_array() {
+						for Record in Records {
+							let Trace = Record["traceId"].as_str().unwrap_or("").to_string();
+
+							let Key = match Trace.is_empty() {
+								true => String::from("no-trace"),
+
+								false => Trace.clone(),
+							};
+
+							let Entry = Sessions.entry(Key).or_default();
+
+							if Entry.Service.is_empty() {
+								Entry.Service = Name.clone();
+							}
+
+							let Time = Nano(&Record["timeUnixNano"]);
+
+							if Entry.Start == 0 || Time < Entry.Start {
+								Entry.Start = Time;
+							}
+
+							if Time > Entry.End {
+								Entry.End = Time;
+							}
+
+							Entry.Logs.push(LogRow {
+								Service:Name.clone(),
+
+								Body:Record["body"]["stringValue"]
+									.as_str()
+									.unwrap_or("")
+									.to_string(),
+
+								Severity:Record["severityText"]
+									.as_str()
+									.unwrap_or("INFO")
+									.to_string(),
+
+								Time,
+
+								Trace,
+
+								Span:Record["spanId"].as_str().unwrap_or("").to_string(),
+
+								Attributes:Attrs(&Record["attributes"]),
+							});
+						}
+					}
+				}
+			}
+		}
+	}
+
+	drop(Sessions);
+
+	let _ = Hub.Notify.send(());
+}
+
+fn Ingest_Spans(Parsed:&Value) {
+	let Hub = Shared();
+
+	let mut Sessions = Hub.Sessions.lock().unwrap_or_else(|Each| Each.into_inner());
+
+	if let Some(Resources) = Parsed["resourceSpans"].as_array() {
+		for Resource in Resources {
+			let Name = Service(&Resource["resource"]);
+
+			if let Some(Scopes) = Resource["scopeSpans"].as_array() {
+				for Scope in Scopes {
+					if let Some(Spans) = Scope["spans"].as_array() {
+						for Span in Spans {
+							let Trace = Span["traceId"].as_str().unwrap_or("").to_string();
+
+							let Attributes = Attrs(&Span["attributes"]);
+
+							let Error = Attr(&Attributes, "error")
+								.or_else(|| Attr(&Attributes, "repl.error"));
+
+							let Start = Nano(&Span["startTimeUnixNano"]);
+
+							let End = Nano(&Span["endTimeUnixNano"]);
+
+							let Row = SpanRow {
+								Name:Span["name"].as_str().unwrap_or("span").to_string(),
+
+								Service:Name.clone(),
+
+								Trace:Trace.clone(),
+
+								Span:Span["spanId"].as_str().unwrap_or("").to_string(),
+
+								Parent:Span["parentSpanId"]
+									.as_str()
+									.unwrap_or("")
+									.to_string(),
+
+								Start,
+
+								End,
+
+								Status:Span["status"]["code"].as_u64().unwrap_or(0),
+
+								Error:Error.clone(),
+
+								Attributes:Attributes.clone(),
+							};
+
+							let Key = match Trace.is_empty() {
+								true => String::from("no-trace"),
+
+								false => Trace.clone(),
+							};
+
+							let Entry = Sessions.entry(Key).or_default();
+
+							if Entry.Service.is_empty() {
+								Entry.Service = Name.clone();
+							}
+
+							if Entry.Start == 0 || Start < Entry.Start {
+								Entry.Start = Start;
+							}
+
+							if End > Entry.End {
+								Entry.End = End;
+							}
+
+							if Row.Name == "repl.session" {
+								Entry.Root = Some(Row.clone());
+							}
+
+							Entry.Spans.push(Row);
+						}
+					}
+				}
+			}
+		}
+	}
+
+	drop(Sessions);
+
+	let _ = Hub.Notify.send(());
+}
+
+struct CommandRow {
+	Time:u64,
+
+	Command:String,
+
+	Args:String,
+
+	Outcome:String,
+
+	Duration:String,
+
+	Error:String,
+
+	Body:String,
+}
+
+fn Commands(Session:&Session) -> Vec<CommandRow> {
+	let mut Out = Vec::new();
+
+	for Log in &Session.Logs {
+		let Command = Attr(&Log.Attributes, "repl.command");
+
+		if Command.is_none() && !Log.Body.starts_with("repl ") {
+			continue;
 		}
 
-		let _ = Hub.Sender.send(Item);
+		Out.push(CommandRow {
+			Time:Log.Time,
+
+			Command:Command.unwrap_or_else(|| {
+				Log.Body
+					.split_whitespace()
+					.nth(1)
+					.unwrap_or("repl")
+					.to_string()
+			}),
+
+			Args:Attr(&Log.Attributes, "repl.args").unwrap_or_default(),
+
+			Outcome:Attr(&Log.Attributes, "repl.outcome").unwrap_or_else(|| {
+				match Log.Severity == "ERROR" {
+					true => String::from("error"),
+
+					false => String::from("ok"),
+				}
+			}),
+
+			Duration:Attr(&Log.Attributes, "repl.duration_ms").unwrap_or_default(),
+
+			Error:Attr(&Log.Attributes, "repl.error").unwrap_or_default(),
+
+			Body:Log.Body.clone(),
+		});
 	}
+
+	Out.sort_by_key(|Each| Each.Time);
+
+	Out
+}
+
+fn Is_Error(Session:&Session) -> bool {
+	Session
+		.Spans
+		.iter()
+		.any(|Each| Each.Error.is_some() || Each.Status == 2)
+		|| Session.Logs.iter().any(|Each| Each.Severity == "ERROR")
+}
+
+fn Clock(Nanos:u64) -> String {
+	let Seconds = (Nanos / 1_000_000_000) % 86_400;
+
+	format!(
+		"{:02}:{:02}:{:02}",
+		Seconds / 3600,
+		(Seconds % 3600) / 60,
+		Seconds % 60
+	)
+}
+
+fn Millis(Start:u64, End:u64) -> String {
+	format!(
+		"{:.2} ms",
+		End.saturating_sub(Start) as f64 / 1_000_000.0
+	)
+}
+
+fn Matches(Session:&Session, Filter:&str) -> bool {
+	if Filter.is_empty() {
+		return true;
+	}
+
+	let Needle = Filter.to_lowercase();
+
+	let Hay = format!(
+		"{} {} {}",
+		Session.Trace,
+		Session.Service,
+		Session
+			.Spans
+			.iter()
+			.map(|Each| Each.Name.clone())
+			.collect::<Vec<_>>()
+			.join(" ")
+	);
+
+	if Hay.to_lowercase().contains(&Needle) {
+		return true;
+	}
+
+	Session
+		.Logs
+		.iter()
+		.any(|Each| Each.Body.to_lowercase().contains(&Needle))
 }
 
 const CSS:&str = r#"
@@ -82,17 +433,16 @@ body { margin: 0; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
        background: #0e1116; color: #e6edf3; display: flex; flex-direction: column; height: 100vh; }
 header { padding: .6rem 1rem; border-bottom: 1px solid #21262d; display: flex; align-items: center; gap: 1rem; }
 h1 { font-size: 1rem; margin: 0; }
-#status { color: #8b949e; }
-#filter { background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px;
+input[name=filter] { background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px;
           padding: .3rem .6rem; font: inherit; flex: 1; max-width: 28rem; }
 main { display: grid; grid-template-columns: 22rem 1fr; flex: 1; min-height: 0; }
 aside { border-right: 1px solid #21262d; overflow: auto; }
 #sessions { list-style: none; margin: 0; padding: 0; }
-.session { padding: .5rem .7rem; border-bottom: 1px solid #21262d; cursor: pointer; }
-.session:hover { background: #161b22; }
+.session { padding: .5rem .7rem; border-bottom: 1px solid #21262d; }
+.session a { color: inherit; text-decoration: none; display: block; }
 .session.active { background: #1f2d3d; border-left: 3px solid #58a6ff; }
 .session .id { color: #9ecbff; }
-.session .meta { color: #8b949e; font-size: 11px; margin-top: .15rem; display: flex; gap: .6rem; flex-wrap: wrap; }
+.meta { color: #8b949e; font-size: 11px; margin-top: .15rem; display: flex; gap: .6rem; flex-wrap: wrap; }
 .badge { display: inline-block; padding: 0 .35rem; border-radius: 8px; background: #21262d; color: #8b949e; font-size: 11px; }
 .badge.err { background: #3d1d1d; color: #ff7b72; }
 .badge.ok { background: #12351f; color: #7ee787; }
@@ -114,435 +464,213 @@ details summary { cursor: pointer; color: #8b949e; }
 .empty { color: #8b949e; padding: 1rem 0; }
 "#;
 
-const JS:&str = r#"
-const Sessions = new Map();
-let Selected = null;
-let FilterText = '';
+#[query_params]
+struct Query {
+	filter:Option<String>,
 
-const List = document.getElementById('sessions');
-const Detail = document.getElementById('detail');
-const Status = document.getElementById('status');
-const FilterInput = document.getElementById('filter');
-
-function Short(Id) { return Id ? Id.slice(0, 8) : '-'; }
-function Time(Nanos) { return new Date(Number(Nanos) / 1e6).toLocaleTimeString(); }
-function Ms(Start, End) { return ((Number(End) - Number(Start)) / 1e6).toFixed(2) + ' ms'; }
-
-function Ensure(Trace, Service) {
-  if (!Trace) { Trace = 'no-trace'; }
-  let S = Sessions.get(Trace);
-  if (!S) {
-    S = { trace: Trace, service: Service || 'unknown', spans: [], logs: [], root: null, start: null, end: null };
-    Sessions.set(Trace, S);
-  }
-  if (Service && S.service === 'unknown') { S.service = Service; }
-  return S;
-}
-
-function UpdateBounds(S, Start, End) {
-  const A = Number(Start), B = Number(End);
-  if (!S.start || A < Number(S.start)) { S.start = String(Start); }
-  if (!S.end || B > Number(S.end)) { S.end = String(End); }
-}
-
-function OnSpan(Span) {
-  const S = Ensure(Span.trace, Span.service);
-  S.spans.push(Span);
-  if (Span.name === 'repl.session') { S.root = Span; }
-  UpdateBounds(S, Span.start, Span.end);
-  if (!Selected) { Selected = S.trace; }
-  Render();
-}
-
-function OnLog(Record) {
-  const S = Ensure(Record.trace, Record.service);
-  S.logs.push(Record);
-  UpdateBounds(S, Record.time, Record.time);
-  if (!Selected) { Selected = S.trace; }
-  Render();
-}
-
-function IsError(S) {
-  return S.spans.some(Sp => Sp.error || Sp.status === 2) || S.logs.some(R => R.severity === 'ERROR');
-}
-
-function Commands(S) {
-  const Rows = [];
-  for (const R of S.logs) {
-    const A = R.attributes || {};
-    if (A['repl.command'] || (R.body || '').startsWith('repl ')) {
-      Rows.push({
-        time: R.time,
-        command: A['repl.command'] || (R.body || '').split(' ')[1] || 'repl',
-        args: A['repl.args'] || '',
-        outcome: A['repl.outcome'] || ((R.severity === 'ERROR') ? 'error' : 'ok'),
-        duration: A['repl.duration_ms'] || '',
-        error: A['repl.error'] || '',
-        body: R.body || '',
-      });
-    }
-  }
-  Rows.sort((A, B) => Number(A.time) - Number(B.time));
-  return Rows;
-}
-
-function SessionMatches(S) {
-  if (!FilterText) { return true; }
-  const Needle = FilterText.toLowerCase();
-  const Hay = [S.trace, S.service, ...S.spans.map(Sp => Sp.name),
-               ...S.logs.map(R => R.body || '')].join(' ').toLowerCase();
-  return Hay.includes(Needle);
-}
-
-function RenderList() {
-  List.innerHTML = '';
-  const Ordered = [...Sessions.values()].sort((A, B) => Number(B.end || 0) - Number(A.end || 0));
-  for (const S of Ordered) {
-    if (!SessionMatches(S)) { continue; }
-    const Item = document.createElement('li');
-    Item.className = 'session' + (S.trace === Selected ? ' active' : '');
-    Item.onclick = () => { Selected = S.trace; Render(); };
-    const CmdCount = Commands(S).length;
-    const Error = IsError(S);
-    Item.innerHTML = '';
-    const Id = document.createElement('div');
-    Id.className = 'id';
-    Id.textContent = 'session ' + Short(S.trace);
-    const Meta = document.createElement('div');
-    Meta.className = 'meta';
-    const Svc = document.createElement('span'); Svc.textContent = S.service; Meta.appendChild(Svc);
-    const Cmd = document.createElement('span'); Cmd.textContent = CmdCount + ' cmd'; Meta.appendChild(Cmd);
-    const Sp = document.createElement('span'); Sp.textContent = S.spans.length + ' span'; Meta.appendChild(Sp);
-    if (S.start) { const T = document.createElement('span'); T.textContent = Time(S.start); Meta.appendChild(T); }
-    if (S.root) {
-      const Badge = document.createElement('span');
-      Badge.className = 'badge ok';
-      Badge.textContent = (S.root.attributes && S.root.attributes['repl.commands'] ? S.root.attributes['repl.commands'] : CmdCount) + ' emitted';
-      Meta.appendChild(Badge);
-    }
-    if (Error) {
-      const Badge = document.createElement('span');
-      Badge.className = 'badge err';
-      Badge.textContent = 'error';
-      Meta.appendChild(Badge);
-    }
-    Item.appendChild(Id); Item.appendChild(Meta);
-    List.appendChild(Item);
-  }
-  if (Ordered.length === 0) {
-    const Item = document.createElement('li');
-    Item.className = 'empty';
-    Item.textContent = 'waiting for telemetry...';
-    List.appendChild(Item);
-  }
-}
-
-function RenderDetail() {
-  Detail.innerHTML = '';
-  const S = Sessions.get(Selected);
-  if (!S) {
-    const Empty = document.createElement('div');
-    Empty.className = 'empty';
-    Empty.textContent = 'Select a session. Sessions appear when a REPL emits telemetry (telemetry on) or another Element emits with REPLTelemetry=on.';
-    Detail.appendChild(Empty);
-    return;
-  }
-  const Head = document.createElement('div');
-  Head.innerHTML = '';
-  const Title = document.createElement('h2');
-  Title.textContent = 'Session ' + S.trace;
-  Head.appendChild(Title);
-  const Summary = document.createElement('div');
-  Summary.className = 'meta';
-  const Parts = [S.service];
-  if (S.start) { Parts.push('started ' + Time(S.start)); }
-  if (S.start && S.end) { Parts.push('duration ' + Ms(S.start, S.end)); }
-  if (S.root) { Parts.push('root span repl.session'); }
-  Parts.push(S.spans.length + ' span(s)');
-  Parts.push(S.logs.length + ' log record(s)');
-  Summary.textContent = Parts.join(' · ');
-  Head.appendChild(Summary);
-  Detail.appendChild(Head);
-
-  const CmdTitle = document.createElement('h2');
-  CmdTitle.textContent = 'Commands';
-  Detail.appendChild(CmdTitle);
-  const Cmds = Commands(S);
-  if (Cmds.length === 0) {
-    const Empty = document.createElement('div');
-    Empty.className = 'empty';
-    Empty.textContent = 'no command records in this trace';
-    Detail.appendChild(Empty);
-  } else {
-    const Table = document.createElement('table');
-    Table.innerHTML = '<tr><th>time</th><th>command</th><th>args</th><th>outcome</th><th>duration</th><th>error</th></tr>';
-    for (const C of Cmds) {
-      const Row = document.createElement('tr');
-      const Cell = (Text, Cls) => {
-        const Td = document.createElement('td');
-        if (Cls) { Td.className = Cls; }
-        Td.textContent = Text;
-        return Td;
-      };
-      Row.appendChild(Cell(Time(C.time)));
-      Row.appendChild(Cell(C.command));
-      Row.appendChild(Cell(C.args));
-      Row.appendChild(Cell(C.outcome, C.outcome === 'error' ? 'err' : 'ok'));
-      Row.appendChild(Cell(C.duration ? C.duration + ' ms' : ''));
-      Row.appendChild(Cell(C.error || C.body, C.error ? 'err' : 'dim'));
-      Table.appendChild(Row);
-    }
-    Detail.appendChild(Table);
-  }
-
-  const SpanTitle = document.createElement('h2');
-  SpanTitle.textContent = 'Spans';
-  Detail.appendChild(SpanTitle);
-  const Base = Number(S.start || 0);
-  const Span = Math.max(1, Number(S.end || 0) - Base);
-  const Grid = document.createElement('div');
-  Grid.className = 'spans';
-  const Sorted = [...S.spans].sort((A, B) => Number(A.start) - Number(B.start));
-  for (const Sp of Sorted) {
-    const Name = document.createElement('div');
-    Name.className = 'span-name';
-    Name.textContent = Sp.name;
-    const Track = document.createElement('div');
-    Track.className = 'bar-track';
-    const Bar = document.createElement('div');
-    Bar.className = 'bar' + ((Sp.error || Sp.status === 2) ? ' err' : '');
-    const Left = Math.max(0, ((Number(Sp.start) - Base) / Span) * 100);
-    const Width = Math.max(0.2, ((Number(Sp.end) - Number(Sp.start)) / Span) * 100);
-    Bar.style.left = Math.min(99.8, Left) + '%';
-    Bar.style.width = Math.min(100 - Math.min(99.8, Left), Width) + '%';
-    Bar.title = Sp.name + ' · ' + Ms(Sp.start, Sp.end) + (Sp.error ? ' · ' + Sp.error : '');
-    Track.appendChild(Bar);
-    const Right = document.createElement('div');
-    Right.className = 'ms' + ((Sp.error || Sp.status === 2) ? ' err' : '');
-    Right.textContent = Ms(Sp.start, Sp.end);
-    Grid.appendChild(Name); Grid.appendChild(Track); Grid.appendChild(Right);
-    if (Sp.error) {
-      const Attr = document.createElement('div');
-      Attr.className = 'attrs err';
-      Attr.style.gridColumn = '1 / -1';
-      Attr.textContent = 'error: ' + Sp.error;
-      Grid.appendChild(Attr);
-    }
-  }
-  Detail.appendChild(Grid);
-
-  const AttrTitle = document.createElement('h2');
-  AttrTitle.textContent = 'Span attributes';
-  Detail.appendChild(AttrTitle);
-  for (const Sp of Sorted) {
-    const Details = document.createElement('details');
-    const SummaryEl = document.createElement('summary');
-    SummaryEl.textContent = Sp.name + ' · ' + Short(Sp.span) + (Sp.parent ? ' · parent ' + Short(Sp.parent) : '');
-    Details.appendChild(SummaryEl);
-    const Pre = document.createElement('div');
-    Pre.className = 'attrs';
-    Pre.textContent = JSON.stringify(Sp.attributes || {}, null, 2);
-    Details.appendChild(Pre);
-    Detail.appendChild(Details);
-  }
-}
-
-function Render() {
-  RenderList();
-  RenderDetail();
-}
-
-const Source = new EventSource('/events');
-Source.onopen = () => { Status.textContent = 'connected - live'; };
-Source.onerror = () => { Status.textContent = 'reconnecting...'; };
-Source.addEventListener('log', (Event) => OnLog(JSON.parse(Event.data)));
-Source.addEventListener('span', (Event) => OnSpan(JSON.parse(Event.data)));
-
-FilterInput.addEventListener('input', (Event) => {
-  FilterText = Event.target.value;
-  RenderList();
-});
-"#;
-
-fn Attrs(List:&Value) -> Value {
-	let mut Out = serde_json::Map::new();
-
-	if let Some(Items) = List.as_array() {
-		for Item in Items {
-			let Key = Item["key"].as_str().unwrap_or("");
-
-			let Value = Item["value"]["stringValue"].as_str().unwrap_or("");
-
-			if !Key.is_empty() {
-				Out.insert(Key.to_string(), Value.to_string().into());
-			}
-		}
-	}
-
-	Value::Object(Out)
-}
-
-fn Service(Resource:&Value) -> String {
-	Attrs(&Resource["attributes"])["service.name"]
-		.as_str()
-		.unwrap_or("unknown")
-		.to_string()
-}
-
-fn LogItems(Parsed:&Value) -> Vec<Item> {
-	let mut Out = Vec::new();
-
-	if let Some(Resources) = Parsed["resourceLogs"].as_array() {
-		for Resource in Resources {
-			let Name = Service(&Resource["resource"]);
-
-			if let Some(Scopes) = Resource["scopeLogs"].as_array() {
-				for Scope in Scopes {
-					if let Some(Records) = Scope["logRecords"].as_array() {
-						for Record in Records {
-							let Body = Record["body"]["stringValue"]
-								.as_str()
-								.unwrap_or("");
-
-							let Payload = json!({
-								"service": Name,
-								"body": Body,
-								"severity": Record["severityText"].as_str().unwrap_or("INFO"),
-								"time": Record["timeUnixNano"].as_str().unwrap_or("0"),
-								"trace": Record["traceId"].as_str().unwrap_or(""),
-								"span": Record["spanId"].as_str().unwrap_or(""),
-								"attributes": Attrs(&Record["attributes"]),
-							});
-
-							Out.push((String::from("log"), Payload.to_string()));
-						}
-					}
-				}
-			}
-		}
-	}
-
-	Out
-}
-
-fn SpanItems(Parsed:&Value) -> Vec<Item> {
-	let mut Out = Vec::new();
-
-	if let Some(Resources) = Parsed["resourceSpans"].as_array() {
-		for Resource in Resources {
-			let Name = Service(&Resource["resource"]);
-
-			if let Some(Scopes) = Resource["scopeSpans"].as_array() {
-				for Scope in Scopes {
-					if let Some(Spans) = Scope["spans"].as_array() {
-						for Span in Spans {
-							let Attributes = Attrs(&Span["attributes"]);
-
-							let Error = Attributes
-								.get("error")
-								.or_else(|| Attributes.get("repl.error"))
-								.and_then(|Each| Each.as_str())
-								.map(|Each| Each.to_string());
-
-							let Payload = json!({
-								"service": Name,
-								"name": Span["name"].as_str().unwrap_or("span"),
-								"trace": Span["traceId"].as_str().unwrap_or(""),
-								"span": Span["spanId"].as_str().unwrap_or(""),
-								"parent": Span["parentSpanId"].as_str().unwrap_or(""),
-								"start": Span["startTimeUnixNano"].as_str().unwrap_or("0"),
-								"end": Span["endTimeUnixNano"].as_str().unwrap_or("0"),
-								"status": Span["status"]["code"].as_u64().unwrap_or(0),
-								"error": Error,
-								"attributes": Attributes,
-							});
-
-							Out.push((String::from("span"), Payload.to_string()));
-						}
-					}
-				}
-			}
-		}
-	}
-
-	Out
+	session:Option<String>,
 }
 
 #[tokio::main]
 async fn main() {
-	let Router = module_router!().discover().build();
+	let Router = module_router!()
+		.discover()
+		.layer(RuntimeLayer::new())
+		.build();
 
 	topcoat::start(Router).await.unwrap();
 }
 
 #[page]
 async fn home(cx:&Cx) -> Result<impl View> {
+	let Query = query_params::<Query>(cx).ok();
+
+	let Filter = Query
+		.as_ref()
+		.and_then(|Each| Each.filter.clone())
+		.unwrap_or_default();
+
+	let Selected = Query
+		.as_ref()
+		.and_then(|Each| Each.session.clone())
+		.unwrap_or_default();
+
 	Ok(view! {
 		<!DOCTYPE html>
 		<html>
 			<head>
 				<title>"Land REPL - live telemetry"</title>
+				topcoat::runtime::script()
 				<style>(Unescaped::new_unchecked(CSS))</style>
 			</head>
 			<body>
 				<header>
 					<h1>"Land REPL - live telemetry"</h1>
-					<div id="status">"connecting..."</div>
-					<input id="filter" placeholder="filter sessions, commands, spans..." />
+					<form method="get" action="/">
+						<input name="filter" value=(Filter) placeholder="filter sessions, commands, spans..." />
+					</form>
 				</header>
-				<main>
-					<aside><ol id="sessions"></ol></aside>
-					<section id="detail"></section>
-				</main>
-				<script>(Unescaped::new_unchecked(JS))</script>
+				(live! {
+					let Hub = Shared();
+
+					let mut Changed = Hub.Notify.subscribe();
+
+					loop {
+						let Snapshot:Vec<Session> = {
+							let Sessions = Hub.Sessions.lock().unwrap_or_else(|Each| Each.into_inner());
+
+							Sessions.values().cloned().collect()
+						};
+
+						let mut Ordered:Vec<Session> = Snapshot
+							.iter()
+							.filter(|Each| Matches(Each, &Filter))
+							.cloned()
+							.collect();
+
+						Ordered.sort_by_key(|Each| std::cmp::Reverse(Each.End));
+
+						let Current = Ordered
+							.iter()
+							.find(|Each| Each.Trace == Selected)
+							.or_else(|| Ordered.first())
+							.cloned();
+
+						let token = emit! {
+							<main>
+								<aside>
+									<ol id="sessions">
+										for Session in &Ordered {
+											let Active = Current.as_ref().map(|Each| Each.Trace == Session.Trace).unwrap_or(false);
+											let CmdCount = Commands(Session).len();
+											let RootCount = Session.Root.as_ref().and_then(|Each| Attr(&Each.Attributes, "repl.commands"));
+											<li class=match Active { true => "session active", false => "session" }>
+												<a href=(format!("/?session={}", Session.Trace))>
+													<div class="id">"session " (Session.Trace.chars().take(8).collect::<String>())</div>
+													<div class="meta">
+														<span>(Session.Service.clone())</span>
+														<span>(CmdCount) " cmd"</span>
+														<span>(Session.Spans.len()) " span"</span>
+														if Session.Start > 0 { <span>(Clock(Session.Start))</span> }
+														if let Some(Count) = RootCount {
+															<span class="badge ok">(Count) " emitted"</span>
+														}
+														if Is_Error(Session) {
+															<span class="badge err">"error"</span>
+														}
+													</div>
+												</a>
+											</li>
+										}
+									</ol>
+									if Ordered.is_empty() {
+										<div class="empty">"waiting for telemetry..."</div>
+									}
+								</aside>
+								<section id="detail">
+									match Current {
+										None => {
+											<div class="empty">"Sessions appear when a REPL emits telemetry (telemetry on) or another Element emits with REPLTelemetry=on."</div>
+										},
+
+										Some(Session) => {
+											<h2>"Session " (Session.Trace)</h2>
+											<div class="meta">
+												<span>(Session.Service.clone())</span>
+												if Session.Start > 0 { <span>"started " (Clock(Session.Start))</span> }
+												if Session.End > Session.Start { <span>"duration " (Millis(Session.Start, Session.End))</span> }
+												if Session.Root.is_some() { <span>"root span repl.session"</span> }
+												<span>(Session.Spans.len()) " span(s)"</span>
+												<span>(Session.Logs.len()) " log record(s)"</span>
+											</div>
+
+											<h2>"Commands"</h2>
+											if Commands(&Session).is_empty() {
+												<div class="empty">"no command records in this trace"</div>
+											} else {
+												<table>
+													<tr><th>"time"</th><th>"command"</th><th>"args"</th><th>"outcome"</th><th>"duration"</th><th>"error"</th></tr>
+													for Command in Commands(&Session) {
+														<tr>
+															<td>(Clock(Command.Time))</td>
+															<td>(Command.Command)</td>
+															<td>(Command.Args)</td>
+															<td class=match Command.Outcome.as_str() { "error" => "err", _ => "ok" }>(Command.Outcome)</td>
+															<td>if Command.Duration.is_empty() {} else { (Command.Duration) " ms" }</td>
+															<td class=match Command.Error.is_empty() { true => "dim", false => "err" }>
+																if Command.Error.is_empty() { (Command.Body) } else { (Command.Error) }
+															</td>
+														</tr>
+													}
+												</table>
+											}
+
+											<h2>"Spans"</h2>
+											{
+												let Base = Session.Start;
+												let Span = std::cmp::max(1, Session.End.saturating_sub(Base)) as f64;
+												let mut Spans = Session.Spans.clone();
+												Spans.sort_by_key(|Each| Each.Start);
+												view! {
+													<div class="spans">
+														for SpanRow in Spans {
+															let Error = SpanRow.Error.is_some() || SpanRow.Status == 2;
+															let Left = ((SpanRow.Start.saturating_sub(Base) as f64) / Span * 100.0).clamp(0.0, 99.8);
+															let Width = ((SpanRow.End.saturating_sub(SpanRow.Start) as f64) / Span * 100.0).clamp(0.2, 100.0 - Left);
+															<div class="span-name" title=(SpanRow.Name.clone())>(SpanRow.Name)</div>
+															<div class="bar-track">
+																<div class=match Error { true => "bar err", false => "bar" }
+																	style=(format!("left:{:.2}%;width:{:.2}%", Left, Width))>
+																</div>
+															</div>
+															<div class=match Error { true => "ms err", false => "ms" }>(Millis(SpanRow.Start, SpanRow.End))</div>
+															if let Some(Why) = SpanRow.Error {
+																<div class="attrs err" style="grid-column: 1 / -1">"error: " (Why)</div>
+															}
+														}
+													</div>
+												}
+											}
+
+											<h2>"Span attributes"</h2>
+											{
+												let mut Spans = Session.Spans.clone();
+												Spans.sort_by_key(|Each| Each.Start);
+												view! {
+													for SpanRow in Spans {
+														<details>
+															<summary>(SpanRow.Name) " · " (SpanRow.Span.chars().take(8).collect::<String>())</summary>
+															<div class="attrs">
+																for (Key, Value) in SpanRow.Attributes {
+																	<div>(Key) ": " (Value)</div>
+																}
+															</div>
+														</details>
+													}
+												}
+											}
+										},
+									}
+								</section>
+							</main>
+						}?;
+
+						if !connected(cx) {
+							break Ok(token);
+						}
+
+						Changed.recv().await.ok();
+					}
+				})
 			</body>
 		</html>
 	})
 }
 
-#[route(GET "/events")]
-async fn events(cx:&Cx) -> Result<Sse<impl Stream<Item = Result<Event>> + use<>>> {
-	let Hub = Shared();
-
-	let Receiver = Hub.Sender.subscribe();
-
-	let Backlog:VecDeque<Item> = {
-		let History = Hub.History.lock().unwrap_or_else(|Each| Each.into_inner());
-
-		History.clone()
-	};
-
-	let Events = stream::unfold((Backlog, Receiver), |(mut Backlog, mut Receiver)| async move {
-		if let Some((Name, Data)) = Backlog.pop_front() {
-			return Some((
-				Ok(Event::new().event(Name).data(Data)),
-				(Backlog, Receiver),
-			));
-		}
-
-		loop {
-			match Receiver.recv().await {
-				Ok((Name, Data)) => {
-					return Some((
-						Ok(Event::new().event(Name).data(Data)),
-						(Backlog, Receiver),
-					));
-				},
-
-				Err(broadcast::error::RecvError::Lagged(_)) => continue,
-
-				Err(broadcast::error::RecvError::Closed) => return None,
-			}
-		}
-	});
-
-	Ok(Sse::new(Events).keep_alive(KeepAlive::new()))
-}
-
 #[route(POST "/v1/logs")]
 async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
 	match serde_json::from_slice::<Value>(&Body) {
-		Ok(Parsed) => Publish(LogItems(&Parsed)),
+		Ok(Parsed) => Ingest_Logs(&Parsed),
 
 		Err(Why) => eprintln!(
 			"REPLViewer: /v1/logs body is not JSON ({Why}); {} bytes, prefix {:?}",
@@ -557,7 +685,7 @@ async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
 #[route(POST "/v1/traces")]
 async fn traces(cx:&Cx, Body:Bytes) -> Result<String> {
 	match serde_json::from_slice::<Value>(&Body) {
-		Ok(Parsed) => Publish(SpanItems(&Parsed)),
+		Ok(Parsed) => Ingest_Spans(&Parsed),
 
 		Err(Why) => eprintln!(
 			"REPLViewer: /v1/traces body is not JSON ({Why}); {} bytes, prefix {:?}",
