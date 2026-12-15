@@ -70,51 +70,30 @@ impl Diagnostic {
 }
 
 /// The built-in checks the store can evaluate.
-pub fn Defaults() -> Vec<Type> {
-	let Row = |Id:&str, Subject:&str, Reads:&[&str], Message:&str| Type {
-		Id:Id.to_string(),
+macro_rules! Rows {
+	($( ($Id:literal, $Subject:literal, $Reads:expr, $Message:literal) ),* $(,)?) => {
+		vec![$( Type {
+			Id:$Id.to_string(),
 
-		Subject:Subject.to_string(),
+			Subject:$Subject.to_string(),
 
-		Reads:Reads.iter().map(|Each| Each.to_string()).collect(),
+			Reads:$Reads.iter().map(|Each| Each.to_string()).collect(),
 
-		Severity:String::from("Error"),
+			Severity:String::from("Error"),
 
-		Message:Message.to_string(),
+			Message:$Message.to_string(),
+		} ),*]
 	};
+}
 
-	vec![
-		Row(
-			"Rails_Current",
-			"Shared/Store::Rail",
-			&["Rail", "Capability", "Composition", "Route", "Selection"],
-			"rails equal Rail::Reduce for the active selection",
-		),
-		Row(
-			"Subscription_Consistent",
-			"Shared/Store::Subscription",
-			&["Subscription", "Capability", "Rail"],
-			"every compiled capability has a rail and a Cfg subscription",
-		),
-		Row(
-			"Manifest_Consistent",
-			"Shared/Store::Manifest",
-			&["Manifest", "Rail", "Capability", "Route", "Composition"],
-			"manifest equals Derive_From_Rails for the active composition",
-		),
-		Row(
-			"Keys_Consistent",
-			"Shared/Store::Keys",
-			&["Keys", "Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"],
-			"the Keys table equals Keys::Collect (no missing or stale key)",
-		),
-		Row(
-			"Feature_Consistent",
-			"Shared/Store::Feature",
-			&["Feature", "Capability", "Reducer", "Rail", "Check"],
-			"every feature names an existing capability, reducer, check and rail",
-		),
-	]
+pub fn Defaults() -> Vec<Type> {
+	Rows! {
+		("Rails_Current", "Shared/Store::Rail", &["Rail", "Capability", "Composition", "Route", "Selection"], "rails equal Rail::Reduce for the active selection"),
+		("Subscription_Consistent", "Shared/Store::Subscription", &["Subscription", "Capability", "Rail"], "every compiled capability has a rail and a Cfg subscription"),
+		("Manifest_Consistent", "Shared/Store::Manifest", &["Manifest", "Rail", "Capability", "Route", "Composition"], "manifest equals Derive_From_Rails for the active composition"),
+		("Keys_Consistent", "Shared/Store::Keys", &["Keys", "Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], "the Keys table equals Keys::Collect (no missing or stale key)"),
+		("Feature_Consistent", "Shared/Store::Feature", &["Feature", "Capability", "Reducer", "Rail", "Check"], "every feature names an existing capability, reducer, check and rail"),
+	}
 }
 
 fn One(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagnostic {

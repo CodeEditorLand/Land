@@ -49,141 +49,34 @@ impl Type {
 }
 
 /// The reducers the kernel runs today.
-pub fn Defaults() -> Vec<Type> {
-	let Row = |Id:&str, Element:&str, Kind:&str, Reads:&[&str], Writes:&[&str]| Type {
-		Id:Id.to_string(),
+macro_rules! Rows {
+	($( ($Id:literal, $Element:literal, $Kind:literal, $Reads:expr, $Writes:expr) ),* $(,)?) => {
+		vec![$( Type {
+			Id:$Id.to_string(),
 
-		Element:Element.to_string(),
+			Element:$Element.to_string(),
 
-		Kind:Kind.to_string(),
+			Kind:$Kind.to_string(),
 
-		Reads:Reads.iter().map(|Each| Each.to_string()).collect(),
+			Reads:$Reads.iter().map(|Each| Each.to_string()).collect(),
 
-		Writes:Writes.iter().map(|Each| Each.to_string()).collect(),
+			Writes:$Writes.iter().map(|Each| Each.to_string()).collect(),
+		} ),*]
 	};
-
-	vec![
-		Row(
-			"Rail::Reduce",
-			"Store",
-			"Reduce",
-			&["Rail", "Capability", "Composition", "Route", "Selection"],
-			&["Rail", "Touch", "Reduction"],
-		),
-		Row(
-			"Manifest::Derive_From_Rails",
-			"Store",
-			"Reduce",
-			&["Rail", "Capability", "Route", "Composition"],
-			&["Manifest"],
-		),
-		Row(
-			"Cascade::Run",
-			"Store",
-			"Reduce",
-			&["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest"],
-			&["Rail", "Touch", "Reduction", "Manifest", "Diagnostic"],
-		),
-		Row(
-			"Check::Run",
-			"Store",
-			"Reduce",
-			&["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest"],
-			&["Diagnostic"],
-		),
-		Row(
-			"Keys::Collect",
-			"Store",
-			"Derive",
-			&["Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"],
-			&["Keys", "Reduction"],
-		),
-		Row(
-			"Feature::Derive",
-			"Store",
-			"Derive",
-			&["Capability", "Route", "Schema"],
-			&["Feature", "Reduction"],
-		),
-		Row(
-			"Rest/Scan",
-			"Rest",
-			"Derive",
-			&["Source"],
-			&["Service", "Channel", "Schema", "Proxy", "Condition", "Command"],
-		),
-		Row(
-			"Rest/Model",
-			"Rest",
-			"Derive",
-			&["Service", "Channel", "Schema", "Proxy", "Condition", "Command"],
-			&["Requirement", "Receipt", "Model"],
-		),
-	]
 }
 
-/// Replace the reducer table with the rows.
-pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At = Write
-			.open_table(Table::Reducer)
-			.map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Rows {
-			if Each.Id.is_empty() || Each.Element.is_empty() {
-				return Err(String::from("a reducer needs an id and an element"));
-			}
-
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
+pub fn Defaults() -> Vec<Type> {
+	Rows! {
+		("Rail::Reduce", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection"], &["Rail", "Touch", "Reduction"]),
+		("Manifest::Derive_From_Rails", "Store", "Reduce", &["Rail", "Capability", "Route", "Composition"], &["Manifest"]),
+		("Cascade::Run", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest"], &["Rail", "Touch", "Reduction", "Manifest", "Diagnostic"]),
+		("Check::Run", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest"], &["Diagnostic"]),
+		("Keys::Collect", "Store", "Derive", &["Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], &["Keys", "Reduction"]),
+		("Feature::Derive", "Store", "Derive", &["Capability", "Route", "Schema"], &["Feature", "Reduction"]),
+		("Rest/Scan", "Rest", "Derive", &["Source"], &["Service", "Channel", "Schema", "Proxy", "Condition", "Command"]),
+		("Rest/Model", "Rest", "Derive", &["Service", "Channel", "Schema", "Proxy", "Condition", "Command"], &["Requirement", "Receipt", "Model"]),
 	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Rows.len())
 }
-
-/// Every reducer the store holds, sorted by id.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let mut Out:Vec<Type> = Vec::new();
-
-	if let Ok(At) = Read.open_table(Table::Reducer) {
-		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
-			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
-
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("reducer `{}`: {Problem}", Key.value()))?;
-
-			Out.push(One);
-		}
-	}
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
-}
-
 
 /// Dispatch one reducer by id: the single entry point for the REPL and any caller.
 /// A reducer the table knows but this build does not implement is refused by name,
