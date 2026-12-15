@@ -34,7 +34,7 @@
 
 use rayon::prelude::*;
 
-use redb::{ReadTransaction, TableDefinition};
+use redb::{ReadTransaction, ReadableTable, TableDefinition};
 
 /// Every row of one table: its key and its value, owned.
 pub fn Bytes(
