@@ -3,9 +3,9 @@
 # Store - Manifests
 
 revision: `working-tree`
-digest: `a9191482e91a328aaba62645698d9dbe8ac622676685e0adf5e90125f43f30a2`
+digest: `7faf097dd831d2a1cb98aedaa79c900c5636a0ea739243631d936f11398b2462`
 
 | Composition | Included | Forbidden |
 |---|---|---|
 | Desktop+Sky | cap:CommandRelay, cap:DocumentService, cap:Window, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VscodeOpen, route:vscode.open\|VscodeOpen, route:workbench.action.closeActiveEditor\|CloseDocument, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.openWalkthrough\|OpenWalkthrough, route:workbench.action.reloadWindow\|ReloadWindow |  |
-| Headless | cap:DocumentService, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VscodeOpen, route:vscode.open\|VscodeOpen, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.openWalkthrough\|OpenWalkthrough, route:workbench.action.reloadWindow\|ReloadWindow | CloseDocument, CommandRelay, SkyCommandRelay, cap:CommandRelay, sky://command/execute, workbench.action.closeActiveEditor |
+| Headless | cap:DocumentService, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VscodeOpen, route:vscode.open\|VscodeOpen, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.openWalkthrough\|OpenWalkthrough, route:workbench.action.reloadWindow\|ReloadWindow | CloseDocument, CommandRelay, SkyCommandRelay, cap:CommandRelay, cap:Window, nativeHost:closeWindow, nativeHost:focusWindow, nativeHost:getWindows, nativeHost:maximizeWindow, nativeHost:minimizeWindow, nativeHost:setTitle, sky://command/execute, workbench.action.closeActiveEditor |
