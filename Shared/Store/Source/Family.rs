@@ -181,13 +181,25 @@ pub fn Write_Rows<T:Serialize>(
 			// The family's canonical digest: SHA-256 over the table's rows sorted
 			// by key, each as `key \0 json \n` (read back from the open table so
 			// an appending write hashes the whole journal, not just the new rows).
-			let mut Digest_Input:Vec<(String, Vec<u8>)> = Vec::new();
+			let Digest_Input:Vec<(String, Vec<u8>)> = if Append {
+				// An appending write keeps the other rows: hash what the table holds.
+				let mut Out = Vec::new();
 
-			for Each in Table.iter().map_err(|Each| format!("{Each}"))? {
-				let (Key, Value) = Each.map_err(|Each| format!("{Each}"))?;
+				for Each in Table.iter().map_err(|Each| format!("{Each}"))? {
+					let (Key, Value) = Each.map_err(|Each| format!("{Each}"))?;
 
-				Digest_Input.push((Key.value().to_string(), Value.value().to_vec()));
-			}
+					Out.push((Key.value().to_string(), Value.value().to_vec()));
+				}
+
+				Out
+			} else {
+				// A replacing write leaves the table equal to `Rows`.
+				Rows.iter()
+					.map(|Each| {
+						(Key(Each), serde_json::to_vec(Each).unwrap_or_default())
+					})
+					.collect()
+			};
 
 			let Digest = Digest_Rows(Digest_Input);
 

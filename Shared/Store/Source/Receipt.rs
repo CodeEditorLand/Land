@@ -22,48 +22,51 @@
 use std::path::Path;
 
 use redb::ReadableDatabase;
-use serde::{Deserialize, Serialize};
 
 use crate::Table;
 
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Receipt/dev";
+crate::Family! {
+	Receipt,
+	Schema: "Land.Knowledge.Receipt/dev",
+	Table: Receipt,
+	Title: "Receipts",
+	Projection: "receipts",
+	Append: true,
+	Fields {
+		/// The Element/owner that ran the derivation.
+		Element: String,
+		/// The run id (revision + output digest prefix, so a new revision
+		/// appends).
+		Id: String,
+		/// The derivation rule that ran.
+		Rule: String,
+		/// The encoding revision the run read.
+		Revision: String,
+		/// The digest of what the run produced (projection text, tree, table
+		/// digest).
+		Output: String,
+		/// The gate that decides the run.
+		Gate: String,
+		/// The verdict: `projected` | `admitted` | `refused`.
+		Verdict: String,
+	},
+	Key: |Each: &Type| format!("{}/{}", Each.Element, Each.Id),
+	Defaults: Vec::new(),
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		if Each.Rule.is_empty() || Each.Revision.is_empty() {
+			return Err(String::from(
+				"a receipt needs a rule and a revision",
+			));
+		}
 
-/// One recorded derivation run.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	/// The Element/owner that ran the derivation.
-	pub Element:String,
-
-	/// The run id (revision + output digest prefix, so a new revision
-	/// appends).
-	pub Id:String,
-
-	/// The derivation rule that ran.
-	pub Rule:String,
-
-	/// The encoding revision the run read.
-	pub Revision:String,
-
-	/// The digest of what the run produced (projection text, tree, table
-	/// digest).
-	pub Output:String,
-
-	/// The gate that decides the run.
-	pub Gate:String,
-
-	/// The verdict: `projected` | `admitted` | `refused`.
-	pub Verdict:String,
-}
-
-impl Type {
-	/// The store key: one run id per owner.
-	pub fn Key(&self) -> String { format!("{}/{}", self.Element, self.Id) }
+		Ok(())
+	},
+	Message: "every receipt names its element, id, rule, revision, output, gate and verdict",
 }
 
 /// Record derivation runs (upsert by key: the journal grows, it is not
-/// replaced).
-pub fn Write(
+/// replaced) and name the derivation and projection that produced them.
+pub fn Write_With(
 	Store:&Path,
 
 	Receipts:&[Type],
@@ -72,23 +75,13 @@ pub fn Write(
 
 	Projection:&str,
 ) -> Result<usize, String> {
+	let Count = Write(Store, Receipts)?;
+
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+	let Write_Txn = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
 	{
-		let mut At = Write
-			.open_table(Table::Receipt)
-			.map_err(|Each| format!("{Each}"))?;
-
-		for Each in Receipts {
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-
 		let Metadata = serde_json::json!({
 			"Schema":SCHEMA,
 			"Scope":"global",
@@ -99,7 +92,7 @@ pub fn Write(
 		let MetadataBytes =
 			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
 
-		let mut Meta = Write
+		let mut Meta = Write_Txn
 			.open_table(Table::Metadata)
 			.map_err(|Each| format!("{Each}"))?;
 
@@ -110,32 +103,7 @@ pub fn Write(
 		.map_err(|Each| format!("{Each}"))?;
 	}
 
-	Write.commit().map_err(|Each| format!("{Each}"))?;
+	Write_Txn.commit().map_err(|Each| format!("{Each}"))?;
 
-	Ok(Receipts.len())
-}
-
-/// Every receipt the store holds, sorted by key.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	if !Store.is_file() {
-		return Err(format!(
-			"store absent: `{}` - nothing has published yet",
-			Store.display()
-		));
-	}
-
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Receipt)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("receipt `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
+	Ok(Count)
 }

@@ -19,28 +19,29 @@
 
 use std::path::Path;
 
-use redb::ReadableDatabase;
-use serde::{Deserialize, Serialize};
+crate::Family! {
+	Reduction,
+	Schema: "Land.Knowledge.Reduction/dev",
+	Table: Reduction,
+	Title: "Reductions",
+	Projection: "reductions",
+	Append: true,
+	Fields {
+		Reducer: String,
+		Seq: u64,
+		Output_Digest: String,
+		Touches: Vec<String>,
+	},
+	Key: |Each: &Type| format!("{}#{}", Each.Reducer, Each.Seq),
+	Defaults: Vec::new(),
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		if Each.Reducer.is_empty() {
+			return Err(String::from("a reduction needs a reducer id"));
+		}
 
-use crate::Table;
-
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Reduction/dev";
-
-/// One reduction event.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	pub Reducer:String,
-
-	pub Seq:u64,
-
-	pub Output_Digest:String,
-
-	pub Touches:Vec<String>,
-}
-
-impl Type {
-	pub fn Key(&self) -> String { format!("{}#{}", self.Reducer, self.Seq) }
+		Ok(())
+	},
+	Message: "every reduction names its reducer, sequence, output digest and touches",
 }
 
 /// Append a reduction if its output digest changed; returns the new sequence
@@ -83,43 +84,7 @@ pub fn Append(
 		Touches:Touches.to_vec(),
 	};
 
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At = Write
-			.open_table(Table::Reduction)
-			.map_err(|Each| format!("{Each}"))?;
-
-		let Bytes =
-			serde_json::to_vec(&One).map_err(|Each| format!("{Each}"))?;
-
-		At.insert(One.Key().as_str(), Bytes.as_slice())
-			.map_err(|Each| format!("{Each}"))?;
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
+	Write(Store, &[One])?;
 
 	Ok(Some(Seq))
-}
-
-/// Every reduction the store holds, sorted by reducer then sequence.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Reduction)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("reduction `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| {
-		(A.Reducer.clone(), A.Seq).cmp(&(B.Reducer.clone(), B.Seq))
-	});
-
-	Ok(Out)
 }

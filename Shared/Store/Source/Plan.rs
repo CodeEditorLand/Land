@@ -20,104 +20,31 @@
 
 use std::path::Path;
 
-use redb::ReadableDatabase;
-use serde::{Deserialize, Serialize};
-
-use crate::Table;
-
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Plan/dev";
-
-/// One derivation plan.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	pub Id:String,
-
-	pub Schema:String,
-
-	pub Revision:String,
-
-	pub Text:String,
-
-	pub Digest:String,
-
-	pub Derivation:String,
-}
-
-impl Type {
-	/// The store key: the plan id.
-	pub fn Key(&self) -> String { self.Id.clone() }
-}
-
-/// Append (upsert) plan records.
-pub fn Write(Store:&Path, Plans:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At =
-			Write.open_table(Table::Plan).map_err(|Each| format!("{Each}"))?;
-
-		for Each in Plans {
-			if Each.Id.is_empty() || Each.Text.is_empty() {
-				return Err(String::from("a plan needs an id and a text"));
-			}
-
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
+crate::Family! {
+	Plan,
+	Schema: "Land.Knowledge.Plan/dev",
+	Table: Plan,
+	Title: "Plans",
+	Projection: "plans",
+	Append: true,
+	Fields {
+		Id: String,
+		Schema: String,
+		Revision: String,
+		Text: String,
+		Digest: String,
+		Derivation: String,
+	},
+	Key: |Each: &Type| Each.Id.clone(),
+	Defaults: Vec::new(),
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		if Each.Id.is_empty() || Each.Text.is_empty() {
+			return Err(String::from("a plan needs an id and a text"));
 		}
 
-		let Metadata = serde_json::json!({
-			"Schema":SCHEMA,
-			"Scope":"global",
-		});
-
-		let MetadataBytes =
-			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
-
-		let mut Meta = Write
-			.open_table(Table::Metadata)
-			.map_err(|Each| format!("{Each}"))?;
-
-		Meta.insert(
-			Table::Metadata_For("plans").as_str(),
-			MetadataBytes.as_slice(),
-		)
-		.map_err(|Each| format!("{Each}"))?;
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Plans.len())
-}
-
-/// Every plan record the store holds, sorted by id.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	if !Store.is_file() {
-		return Err(format!(
-			"store absent: `{}` - nothing has published yet",
-			Store.display()
-		));
-	}
-
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Plan)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("plan `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
+		Ok(())
+	},
+	Message: "every plan names its id, schema, revision, text, digest and derivation",
 }
 
 /// Ingest a plan file into the store: read the text, digest it, upsert the row.

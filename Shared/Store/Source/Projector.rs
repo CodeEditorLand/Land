@@ -530,7 +530,7 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 	let Projection = format!("Element/{Element}/Model");
 
 	if let Err(Why) =
-		crate::Receipt::Write(Store, &[Row], "store:project", &Projection)
+		crate::Receipt::Write_With(Store, &[Row], "store:project", &Projection)
 	{
 		eprintln!("store: receipt refused: {Why}");
 	}

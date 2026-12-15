@@ -67,7 +67,7 @@ pub fn Fn(
 		Verdict:String::from(if Clean { "admitted" } else { "refused" }),
 	};
 
-	crate::Receipt::Write(Store, &[Receipt], "manifest:verify", "receipts")?;
+	crate::Receipt::Write_With(Store, &[Receipt], "manifest:verify", "receipts")?;
 
 	let mut Out = format!(
 		"verify\t{} bytes {} forbidden_hits {} missing_included {} \

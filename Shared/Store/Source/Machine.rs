@@ -28,33 +28,37 @@ use serde::{Deserialize, Serialize};
 
 use crate::Table;
 
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Machine/dev";
+crate::Family! {
+	Machine,
+	Schema: "Land.Knowledge.Machine/dev",
+	Table: Machine,
+	Title: "Machines",
+	Projection: "machines",
+	Fields {
+		Machine: String,
+		From: String,
+		Event: String,
+		To: String,
+		/// The requirement/norm/gate id that guards the transition.
+		Guard: String,
+	},
+	Key: |Each: &Type| format!("{}:{}:{}", Each.Machine, Each.From, Each.Event),
+	Defaults: Defaults_Decl(),
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		if Each.Guard.is_empty() {
+			return Err(format!(
+				"transition {}:{}:{} has no guard",
+				Each.Machine, Each.From, Each.Event
+			));
+		}
 
-/// One transition of one machine.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	pub Machine:String,
-
-	pub From:String,
-
-	pub Event:String,
-
-	pub To:String,
-
-	/// The requirement/norm/gate id that guards the transition.
-	pub Guard:String,
-}
-
-impl Type {
-	/// The store key: one transition per machine, state and event.
-	pub fn Key(&self) -> String {
-		format!("{}:{}:{}", self.Machine, self.From, self.Event)
-	}
+		Ok(())
+	},
+	Message: "every transition names its machine, from, event, to and guard",
 }
 
 /// The authored protocol machines.
-pub fn Defaults() -> Vec<Type> {
+fn Defaults_Decl() -> Vec<Type> {
 	let Rows:&[(&str, &str, &str, &str, &str)] = &[
 		("Requirement", "Open", "Gate", "Satisfied", "Model::Gate"),
 		("Requirement", "Open", "Fail", "Violated", "Gate"),
@@ -183,91 +187,4 @@ pub fn States(Rows:&[Type], Machine:&str) -> Vec<String> {
 	Out.dedup();
 
 	Out
-}
-
-/// Replace the machine table with the rows (defaults or authored).
-pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At = Write
-			.open_table(Table::Machine)
-			.map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Rows {
-			if Each.Guard.is_empty() {
-				return Err(format!(
-					"machine `{}` transition `{}` from `{}` has no guard",
-					Each.Machine, Each.Event, Each.From
-				));
-			}
-
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-
-		let Metadata = serde_json::json!({
-			"Schema":SCHEMA,
-			"Scope":"global",
-		});
-
-		let MetadataBytes =
-			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
-
-		let mut Meta = Write
-			.open_table(Table::Metadata)
-			.map_err(|Each| format!("{Each}"))?;
-
-		Meta.insert(
-			Table::Metadata_For("machines").as_str(),
-			MetadataBytes.as_slice(),
-		)
-		.map_err(|Each| format!("{Each}"))?;
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Rows.len())
-}
-
-/// Every transition the store holds, sorted by machine, state and event.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	if !Store.is_file() {
-		return Err(format!(
-			"store absent: `{}` - nothing has published yet",
-			Store.display()
-		));
-	}
-
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Machine)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("machine `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
 }
