@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `9b3dc72bf86080129e08360d0953ff3bb20dc18fcb58f542a5ced0147eb3ea01`
+digest: `d98e590f3a2a2c7573264647a844b4ae979a7e3e1849c1d7d88d3409fc677cbf`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -13,6 +13,7 @@ digest: `9b3dc72bf86080129e08360d0953ff3bb20dc18fcb58f542a5ced0147eb3ea01`
 | 4825c7b5eeaa | Element/Maintain/Source/CLI/Run.rs | Maintain Repl: live REPL over Knowledge.redb (state, capabilities, compositions, routes, manifests, commands, services, channels, conditions, proxies, schemas, machines, advance, machine add, plans, changes) | landed | cargo build -p Maintain |
 | c9fede613b62 | Element/Maintain/Source/CLI/Verb.rs | Maintain Repl: live REPL over Knowledge.redb (state, capabilities, compositions, routes, manifests, commands, services, channels, conditions, proxies, schemas, machines, advance, machine add, plans, changes) | landed | cargo build -p Maintain |
 | 71e2e6dd5445 | Element/Maintain/Source/Library.rs | Maintain Repl: live REPL over Knowledge.redb (state, capabilities, compositions, routes, manifests, commands, services, channels, conditions, proxies, schemas, machines, advance, machine add, plans, changes) | landed | cargo build -p Maintain |
+| 158b35dff8f2 | Element/Maintain/Source/Repl.rs | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel <id> lookup | landed | cargo test -p Build |
 | 465d2ceadc29 | Element/Maintain/Source/Repl.rs | Check::Run Feature_Consistent (feature capability/reducer/check/rail exist); REPL diff (rails + manifest drift vs reducer, emulator diff) | landed | cargo test -p Store --test Model |
 | 4fecd6af217f | Element/Maintain/Source/Repl.rs | Reducer/Feature records: store registry of reducers (Derive/Reduce, reads, writes) and features (capability, reducer, macro, checks, rails); projections Reducers.md/Features.md; REPL reducers/features read store | landed | cargo test -p Store --test Model |
 | 54dd857648f4 | Element/Maintain/Source/Repl.rs | Maintain Repl: live REPL over Knowledge.redb (state, capabilities, compositions, routes, manifests, commands, services, channels, conditions, proxies, schemas, machines, advance, machine add, plans, changes) | landed | cargo build -p Maintain |
@@ -67,6 +68,7 @@ digest: `9b3dc72bf86080129e08360d0953ff3bb20dc18fcb58f542a5ced0147eb3ea01`
 | 204bdea3499f | Element/Rest/Source/Facts/Services.rs | G-LANDED: service collector From(program) | landed | cargo test -p Rest --test Model |
 | 7f6b2af824e2 | Element/Rest/Source/Model.rs | G-LANDED: Model projections incl. Proxies/Conditions + receipt Output list | landed | cargo test -p Rest --test Model |
 | a8d49f22acd2 | Element/Rest/Test/Model.rs | G-LANDED: gates all Rest projections + requirements + receipt | landed | cargo test -p Rest --test Model |
+| d40e80769c9a | Element/Wind/Model/Channels.md | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel <id> lookup | landed | cargo test -p Build |
 | 7b952de8760a | Shared/Build/Cargo.toml | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
 | 1c664656e5f5 | Shared/Build/Source/Library.rs | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
 | 3faa44cf8eb9 | Shared/Build/Source/Library.rs | Compiled absence: Capability/Composition/Manifest records; cfg flags and cfg-gated Routes() from the selected composition; Headless forbids relay tokens; Scan_Binary byte scan | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
@@ -78,6 +80,7 @@ digest: `9b3dc72bf86080129e08360d0953ff3bb20dc18fcb58f542a5ced0147eb3ea01`
 | bfc7b8abedea | Shared/Build/Source/Library.rs | Tuple: Mountain Model/Manifest.md projection from rails (store project writes Commands.md + Manifest.md; mountain_manifest_current gate) + REPL selection observer | landed | cargo test -p Build |
 | c5848a4d4181 | Shared/Build/Source/Library.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | ddba319fb7a4 | Shared/Build/Source/Library.rs | Tuple: Mountain Model/Rails.md projection (store project writes Commands/Manifest/Rails.md; mountain_rails_current gate) + REPL capability <id> lookup (rail, flag, subscription) | landed | cargo test -p Build |
+| e47061f612bb | Shared/Build/Source/Library.rs | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel <id> lookup | landed | cargo test -p Build |
 | fb25fad223c6 | Shared/Build/Source/Library.rs | No CLI utilities in gates: Rust-native rerun_if_changed_declared and shared_depends_on_no_element; Bypass_Wedged_Cache gate is review | landed | cargo test -p Build |
 | 9c40ce008736 | Shared/Composition/Cargo.toml | Cfg as pure function of one crate: Shared/Composition (DIGEST/ACTIVE/CAPABILITIES/CFG/Has) generated by store composition; Mountain build.rs prints Composition::CFG (no env/redb/watcher); Composition_Crate_Current gate | landed | cargo test -p Build; cargo check -p Mountain |
 | f47e49097450 | Shared/Composition/Source/Library.rs | Cfg as pure function of one crate: Shared/Composition (DIGEST/ACTIVE/CAPABILITIES/CFG/Has) generated by store composition; Mountain build.rs prints Composition::CFG (no env/redb/watcher); Composition_Crate_Current gate | landed | cargo test -p Build; cargo check -p Mountain |
@@ -93,6 +96,7 @@ digest: `9b3dc72bf86080129e08360d0953ff3bb20dc18fcb58f542a5ced0147eb3ea01`
 | 6b84a36be2d1 | Shared/Store/Source/Bin.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
 | 95194bc5513c | Shared/Store/Source/Bin.rs | Tuple: Mountain Model/Manifest.md projection from rails (store project writes Commands.md + Manifest.md; mountain_manifest_current gate) + REPL selection observer | landed | cargo test -p Build |
 | 9904fc1f7b5b | Shared/Store/Source/Bin.rs | G-LANDED: store change/changes/land verbs | landed | cargo test -p Store |
+| 9e3731e805a7 | Shared/Store/Source/Bin.rs | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel <id> lookup | landed | cargo test -p Build |
 | a8abe2078591 | Shared/Store/Source/Bin.rs | Land feature: Mountain Model/Commands.md projection from Store::Route (store project <store> Mountain <dir>); mountain_model_current gate | landed | cargo test -p Build |
 | b306b24ad18a | Shared/Store/Source/Bin.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | dab917516a84 | Shared/Store/Source/Bin.rs | owner-only authorship in Change journal (agent never named); Reauthor helper | landed | cargo test -p Store |
@@ -140,6 +144,7 @@ digest: `9b3dc72bf86080129e08360d0953ff3bb20dc18fcb58f542a5ced0147eb3ea01`
 | 32c73c01d69c | Shared/Store/Source/Model.rs | remove Author column; Change journal records what the owner requested (Reason/Predicate), never an author | landed | cargo test -p Store |
 | 568d02ba4eab | Shared/Store/Source/Model.rs | G-LANDED: Store::Model renderers (Receipts, Changes, Requirements) | landed | cargo test -p Store |
 | 5c75cbebe22a | Shared/Store/Source/Model.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
+| 5da038a09cfb | Shared/Store/Source/Model.rs | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel <id> lookup | landed | cargo test -p Build |
 | 8bd68c3d7990 | Shared/Store/Source/Model.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
 | 9060994d1b09 | Shared/Store/Source/Model.rs | REPL features: Reduction journal + Check/Diagnostic records; Store::Check::Run compiler-style diagnostics (Rails_Current, Subscription_Consistent, Manifest_Consistent); REPL check/diagnostics/reductions; rails/select append Reduction | landed | cargo test -p Store --test Model |
 | b8c11fa5eaba | Shared/Store/Source/Model.rs | Reducer/Feature records: store registry of reducers (Derive/Reduce, reads, writes) and features (capability, reducer, macro, checks, rails); projections Reducers.md/Features.md; REPL reducers/features read store | landed | cargo test -p Store --test Model |

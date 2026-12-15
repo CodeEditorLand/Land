@@ -495,8 +495,24 @@ fn Project(Arguments:&[String]) {
 			}
 		},
 
+		"Wind" => {
+			let Rows = Store::Channel::Read(Store).unwrap_or_default();
+
+			let Text = Store::Model::Channels("Wind", "working-tree", &Rows);
+
+			match Store::Model::Write(Dir, "Channels.md", &Text) {
+				Ok(At) => println!("project\tprojected {}", At.display()),
+
+				Err(Why) => {
+					eprintln!("store: {Why}");
+
+					std::process::exit(1);
+				},
+			}
+		},
+
 		Other => {
-			eprintln!("store: unknown element `{Other}` (expected `Mountain` or `Cocoon`)");
+			eprintln!("store: unknown element `{Other}` (expected `Mountain`, `Cocoon` or `Wind`)");
 
 			std::process::exit(1);
 		},

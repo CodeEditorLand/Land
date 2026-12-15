@@ -369,6 +369,18 @@ pub fn Selections(Element:&str, Revision:&str, Rows:&[crate::Selection::Type]) -
 	Render(Element, "Selections", Revision, &Headers, &Table)
 }
 
+/// Render the Channel projection.
+pub fn Channels(Element:&str, Revision:&str, Rows:&[crate::Channel::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Id.clone(), Each.Service.clone(), Each.Side.clone(), format!("{}:{}", Each.Module, Each.Line.unwrap_or(0))])
+		.collect();
+
+	let Headers = ["Id", "Service", "Side", "Module:Line"];
+
+	Render(Element, "Channels", Revision, &Headers, &Table)
+}
+
 /// Render the Proxy projection.
 pub fn Proxies(Element:&str, Revision:&str, Rows:&[crate::Proxy::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows
