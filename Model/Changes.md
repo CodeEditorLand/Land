@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `577914bba8d78b3bdda11f9834eea07ec65f17fde53dc54a1390c2765f0b4c9b`
+digest: `6b093ab9d477b73f5ca060958637ae2697707b44085dd80a80c07f3f5fb33728`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -52,6 +52,7 @@ digest: `577914bba8d78b3bdda11f9834eea07ec65f17fde53dc54a1390c2765f0b4c9b`
 | 6ba135c11a36 | Element/Maintain/Source/REPL.rs | REPL firewall: Store::Firewall Forms! table (name, Action Observe/Reduce/Write, help) -> Classify + generated Help; undeclared form refused before dispatch; REPL Help delegates | landed | cargo test -p Build |
 | 734c032998b6 | Element/Maintain/Source/REPL.rs | Tuple: Mountain Model/Capabilities.md projection (Store::Model::Capabilities; store project Mountain; mountain_capabilities_current gate) + REPL capabilities [filter] | landed | cargo test -p Build |
 | 9989be7c7e8c | Element/Maintain/Source/REPL.rs | Tuple: Store::Cascade fixed-point driver (Rail::Reduce -> Manifest::Derive_From_Rails -> Check::Run, max 4 passes, steps named) + REPL cascade command | landed | cargo build -p Store -p Maintain |
+| 9bf6e631e0c6 | Element/Maintain/Source/REPL.rs | Shield as emergent property: remove Store::Shield module/Classify gate; refusal is the exhaustive dispatch fallback; Help generated from ReplCommands! table | landed | cargo test -p Build |
 | a228f3a76a81 | Element/Maintain/Source/REPL.rs | Tuple: Cascade includes Feature::Derive (Rail::Reduce -> Manifest -> Feature::Derive -> Check::Run) + REPL type <Name> command | landed | cargo build -p Store -p Maintain |
 | b5567768030d | Element/Maintain/Source/REPL.rs | Remove literal quine module/command: the loop is the development process (source -> parse -> AST -> graph -> macros -> crates -> REPL -> land/project -> source), not a code artifact; keep StoreNotice::Source! macro as mechanism | landed | cargo test -p Build |
 | b6bd37b4d46e | Element/Maintain/Source/REPL.rs | Tuple: remove hand-authored Feature::Defaults (features seeded by Feature::Derive from Schema/Capability/Route) + REPL holes (feature type holes, stub routes, uncompiled capabilities) | landed | cargo test -p Build |
@@ -241,7 +242,7 @@ digest: `577914bba8d78b3bdda11f9834eea07ec65f17fde53dc54a1390c2765f0b4c9b`
 | dccfecb0f466 | Shared/Store/Source/Library.rs | Rails: Rail/Touch/Subscription/Selection records, Rail::Reduce pure idempotent reducer, Cfg_Flags_From, projections Rails/Touches/Subscriptions/Selections.md; REPL rails/subscriptions/touches/select/emulate | landed | cargo test -p Store --test Model |
 | e5a8d2bfb224 | Shared/Store/Source/Library.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | e5bfd206456b | Shared/Store/Source/Library.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
-| e6a0d56ea00d | Shared/Store/Source/Library.rs | Tuple: Store::Eval::Fn (eval a key to its value: Element rows or Family/Id record) + store eval verb + REPL eval delegates | landed | cargo test -p Build |
+| e6a0d56ea00d | Shared/Store/Source/Library.rs | Shield as emergent property: remove Store::Shield module/Classify gate; refusal is the exhaustive dispatch fallback; Help generated from ReplCommands! table | landed | cargo test -p Build |
 | 10a2c5811f8d | Shared/Store/Source/Machine.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | 63bbe94950b3 | Shared/Store/Source/Machine.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 02065eda5f34 | Shared/Store/Source/Manifest.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |

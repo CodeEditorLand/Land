@@ -292,6 +292,12 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 		},
 	};
 
+	// Shield-typed acceptance: the AST firewall. Unsafe, FFI and over-budget
+	// files are refused at the call site (compile error), never emitted.
+	if let Err(Why) = Verify_Ast(&Parsed, &Relative) {
+		return syn::Error::new(Path_Literal.span(), Why).to_compile_error().into();
+	}
+
 	let mut Items:Vec<(String, String, Vec<String>)> = Vec::new();
 
 	for Item in Parsed.items {
@@ -377,4 +383,41 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 		}
 	}
 	.into()
+}
+
+
+/// The AST acceptance predicate every Shield-typed proc macro shares: no `unsafe`
+/// functions/impls/traits, no `extern` blocks, bounded item count. A refusal is a
+/// compile error at the call site - the shield is the macro's acceptance, not a
+/// runtime check.
+fn Verify_Ast(File:&syn::File, At:&str) -> Result<(), String> {
+	const BUDGET:usize = 20_000;
+
+	if File.items.len() > BUDGET {
+		return Err(format!("{At}: {} items exceeds the AST budget of {BUDGET}", File.items.len()));
+	}
+
+	for Item in &File.items {
+		match Item {
+			syn::Item::Fn(One) if One.sig.unsafety.is_some() => {
+				return Err(format!("{At}: unsafe fn `{}` is refused by the AST shield", One.sig.ident));
+			},
+
+			syn::Item::Impl(One) if One.unsafety.is_some() => {
+				return Err(format!("{At}: unsafe impl is refused by the AST shield"));
+			},
+
+			syn::Item::Trait(One) if One.unsafety.is_some() => {
+				return Err(format!("{At}: unsafe trait `{}` is refused by the AST shield", One.ident));
+			},
+
+			syn::Item::ForeignMod(_) => {
+				return Err(format!("{At}: extern block is refused by the AST shield"));
+			},
+
+			_ => {},
+		}
+	}
+
+	Ok(())
 }
