@@ -1,0 +1,101 @@
+//! Differential replay of the document edit flow: edit -> dirty -> save -> clean.
+//!
+//! The `State`/`Delta` rows replayed through `Store::State::Apply` must land on
+//! the same version, content digest and dirty flag as the direct sequence of
+//! the DTO's `ApplyChanges` (which takes the workbench's dirty answer per
+//! change rather than assuming every change dirties the document).
+
+use Store::{Delta, State};
+
+fn Start() -> State::Type {
+	State::Type {
+		Family:String::from("Document"),
+
+		Id:String::from("file:///test/a.txt"),
+
+		Version:1,
+
+		ContentDigest:String::from("d0"),
+
+		Dirty:false,
+
+		Readonly:false,
+
+		Orphaned:false,
+
+		Encoding:String::from("utf8"),
+
+		LanguageId:String::from("plaintext"),
+	}
+}
+
+fn Step(
+	From:i64,
+	To:i64,
+	Before:&str,
+	After:&str,
+	DirtyTo:bool,
+) -> Delta::Type {
+	Delta::Type {
+		State:Start().Key(),
+
+		VersionFrom:From,
+
+		VersionTo:To,
+
+		Changes:Vec::new(),
+
+		BeforeDigest:String::from(Before),
+
+		AfterDigest:String::from(After),
+
+		DirtyFrom:false,
+
+		DirtyTo,
+	}
+}
+
+#[test]
+fn replay_edit_dirty_save_clean() {
+	let mut One = Start();
+
+	// edit: v1 -> v2, content changes, dirty.
+	let Edit = Step(1, 2, "d0", "d1", true);
+
+	assert!(Delta::Validate(std::path::Path::new(""), &Edit).is_ok());
+
+	One = State::Apply(&One, &Edit).expect("edit applies");
+
+	assert_eq!((One.Version, One.Dirty), (2, true));
+
+	assert_eq!(One.ContentDigest, "d1");
+
+	// save: v2 -> v3, content unchanged, clean.
+	let Save = Step(2, 3, "d1", "d1", false);
+
+	One = State::Apply(&One, &Save).expect("save applies");
+
+	assert_eq!((One.Version, One.Dirty), (3, false));
+
+	assert_eq!(One.ContentDigest, "d1");
+
+	// undo back to the saved text: clean again.
+	let Undo = Step(3, 4, "d1", "d0", false);
+
+	One = State::Apply(&One, &Undo).expect("undo applies");
+
+	assert_eq!((One.Version, One.Dirty), (4, false));
+
+	// A stale delta (from an older version) is refused, never applied.
+	assert!(State::Apply(&One, &Step(2, 3, "d1", "d1", false)).is_err());
+
+	// A delta with the wrong before-digest is refused.
+	assert!(State::Apply(&One, &Step(4, 5, "zz", "d2", true)).is_err());
+}
+
+#[test]
+fn a_delta_must_advance_its_version() {
+	let Same = Step(1, 1, "d0", "d1", true);
+
+	assert!(Delta::Validate(std::path::Path::new(""), &Same).is_err());
+}

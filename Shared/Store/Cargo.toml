@@ -40,6 +40,10 @@ name = "Model"
 path = "Test/Model.rs"
 
 [[test]]
+name = "DocumentState"
+path = "Test/DocumentState.rs"
+
+[[test]]
 name = "Query"
 path = "Test/Query.rs"
 required-features = ["Query"]
