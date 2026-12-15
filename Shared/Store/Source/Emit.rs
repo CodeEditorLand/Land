@@ -129,3 +129,36 @@ pub fn Command_Registry(Rows:&[crate::Command::Type]) -> Result<String, String> 
 
 	Render(Tokens)
 }
+
+/// The route registration list as generated Rust: `ROUTE_DIGEST`, `ROUTES` of
+/// `(command, handler, capability)` derived from authored `Store::Route` rows.
+pub fn Route_Registration(Rows:&[crate::Route::Type]) -> Result<String, String> {
+	let List = Rows
+		.iter()
+		.map(|Each| format!("{}|{}|{}", Each.Command, Each.Handler, Each.Capability))
+		.collect::<Vec<_>>()
+		.join("\n");
+
+	let Digest = crate::Model::Digest_Of(&List);
+
+	let Triples:Vec<TokenStream> = Rows
+		.iter()
+		.map(|Each| {
+			let Command = &Each.Command;
+
+			let Handler = &Each.Handler;
+
+			let Capability = &Each.Capability;
+
+			quote! { (#Command, #Handler, #Capability) }
+		})
+		.collect();
+
+	let Tokens = quote! {
+		pub const ROUTE_DIGEST:&str = #Digest;
+
+		pub const ROUTES:&[(&str, &str, &str)] = &[ #(#Triples),* ];
+	};
+
+	Render(Tokens)
+}

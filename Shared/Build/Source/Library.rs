@@ -79,6 +79,13 @@ pub const Specs:&[Spec] = &[
 		Gate:"service_metadata_is_keyed_by_projection",
 	},
 	Spec {
+		Id:"Mountain_Routes_From_Store",
+		Subject:"Element/Mountain/Command",
+		Predicate:"Registration_From_Route_Records",
+		Expected:"commands registered from generated ROUTES (Store::Route); capability-dependent routes absent when absent",
+		Gate:"cargo test -p Build",
+	},
+	Spec {
 		Id:"Mountain_Commands_Derived",
 		Subject:"Element/Mountain/Command",
 		Predicate:"No_Literal_Command_Ids",
@@ -306,6 +313,50 @@ mod Requirements_Test {
 			!Root.join("Element/Mountain/Plan/Editor.json").exists(),
 			"Element/Mountain/Plan/Editor.json must be deleted (the plan lives in redb)"
 		);
+	}
+
+	#[test]
+	fn mountain_routes_come_from_store() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+		let Bootstrap = std::fs::read_to_string(
+			Root.join("Element/Mountain/Source/Command/Bootstrap.rs"),
+		)
+		.unwrap_or_default();
+
+		assert!(
+			Bootstrap.contains("super::Registry::ROUTES"),
+			"Mountain/Bootstrap.rs must register commands from the generated ROUTES table"
+		);
+
+		assert!(
+			!Bootstrap.contains("claude-vscode.openWalkthrough"),
+			"an extension's command must not be pre-registered by Mountain"
+		);
+
+		let Registry =
+			std::fs::read_to_string(Root.join("Element/Mountain/Source/Command/Registry.rs"))
+				.unwrap_or_default();
+
+		assert!(
+			Registry.contains("Routes.rs"),
+			"Mountain Command/Registry.rs must include the generated Routes.rs"
+		);
+
+		let Knowledge = Root.join("Target/Knowledge.redb");
+
+		if Knowledge.is_file() {
+			let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
+
+			let Relay = Routes
+				.iter()
+				.find(|Each| Each.Command == "workbench.action.closeActiveEditor")
+				.expect("closeActiveEditor route must be authored");
+
+			assert_eq!(Relay.Owner, "Sky");
+
+			assert_eq!(Relay.Capability, "CommandRelay");
+		}
 	}
 
 	#[test]
