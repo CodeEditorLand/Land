@@ -108,6 +108,7 @@ pub fn Defaults() -> Vec<Type> {
 		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status"),
 		("Capability_Consistent", "Shared/Store::Capability", &["Capability"], "every capability has an id and provider; a compiled capability has a land_cap_ feature and tokens"),
 		("Composition_Consistent", "Shared/Store::Composition", &["Composition", "Capability"], "every composition has an id and capabilities, and names existing capabilities"),
+		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
 	}
 }
 
@@ -372,6 +373,91 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		for Named in &Composition.Capabilities {
 			if !Capabilities.iter().any(|Each| Each.Id == *Named) {
 				Out.push(One("Composition_Consistent", &Composition.Id, "Error", &format!("composition names capability `{Named}` that does not exist")));
+			}
+		}
+	}
+
+	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+		let mut Files:Vec<std::path::PathBuf> = Vec::new();
+
+		for Dir in ["Element", "Shared/Store/Model"] {
+			let Base = Root.join(Dir);
+
+			if Dir == "Element" {
+				if let Ok(Entries) = std::fs::read_dir(&Base) {
+					for Entry in Entries.flatten() {
+						let Model = Entry.path().join("Model");
+
+						if let Ok(Files_In) = std::fs::read_dir(&Model) {
+							for File in Files_In.flatten() {
+								if File.path().extension().is_some_and(|Each| Each == "md") {
+									Files.push(File.path());
+								}
+							}
+						}
+					}
+				}
+			} else if let Ok(Files_In) = std::fs::read_dir(&Base) {
+				for File in Files_In.flatten() {
+					if File.path().extension().is_some_and(|Each| Each == "md") {
+						Files.push(File.path());
+					}
+				}
+			}
+		}
+
+		for File in Files {
+			let Ok(Text) = std::fs::read_to_string(&File) else { continue };
+
+			let Count = |Line:&str| -> usize {
+				let mut Total = 0usize;
+
+				let mut Escaped = false;
+
+				for Char in Line.chars() {
+					if Escaped {
+						Escaped = false;
+
+						continue;
+					}
+
+					if Char == '\\' {
+						Escaped = true;
+					} else if Char == '|' {
+						Total += 1;
+					}
+				}
+
+				Total
+			};
+
+			let mut Expected:Option<usize> = None;
+
+			for (Index, Line) in Text.lines().enumerate() {
+				if !Line.starts_with('|') {
+					continue;
+				}
+
+				let Pipes = Count(Line);
+
+				match Expected {
+					None => Expected = Some(Pipes),
+
+					Some(Want) if Pipes != Want => {
+						Out.push(One(
+							"Projection_Tables",
+							&format!(
+								"{}:{}",
+								File.strip_prefix(Root).unwrap_or(&File).display(),
+								Index + 1
+							),
+							"Error",
+							&format!("table row has {Pipes} unescaped pipes, header has {Want}"),
+						));
+					},
+
+					_ => {},
+				}
 			}
 		}
 	}

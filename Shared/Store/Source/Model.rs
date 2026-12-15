@@ -53,7 +53,12 @@ pub fn Render(
 	));
 
 	for Row in Rows {
-		Body.push_str(&format!("| {} |\n", Row.join(" | ")));
+		let Cells:Vec<String> = Row
+			.iter()
+			.map(|Each| Each.replace('|', "\\|"))
+			.collect();
+
+		Body.push_str(&format!("| {} |\n", Cells.join(" | ")));
 	}
 
 	let Digest = Hex(&sha2::Sha256::digest(Body.as_bytes()));
