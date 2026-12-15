@@ -432,6 +432,37 @@ fn Project(Arguments:&[String]) {
 					std::process::exit(1);
 				},
 			}
+
+			let Active = Store::Selection::Active(Store).unwrap_or(Store::Selection::Type {
+				Id:String::from("Active"),
+
+				Composition:String::from("Desktop+Sky"),
+
+				Destination:String::from("Desktop"),
+			});
+
+			let Capabilities = Store::Capability::Read(Store).unwrap_or_default();
+
+			let Compositions = Store::Composition::Read(Store).unwrap_or_default();
+
+			let (Rails, _) = Store::Rail::Reduce(&Capabilities, &Compositions, &Rows, &Active.Composition, &[])
+				.unwrap_or((Vec::new(), Vec::new()));
+
+			if let Some(Composition) = Compositions.iter().find(|Each| Each.Id == Active.Composition) {
+				let Manifest = Store::Manifest::Derive_From_Rails(Composition, &Rails, &Capabilities, &Rows);
+
+				let Text = Store::Model::Manifests("Mountain", "working-tree", &[Manifest]);
+
+				match Store::Model::Write(Dir, "Manifest.md", &Text) {
+					Ok(At) => println!("project\tprojected {}", At.display()),
+
+					Err(Why) => {
+						eprintln!("store: {Why}");
+
+						std::process::exit(1);
+					},
+				}
+			}
 		},
 
 		Other => {

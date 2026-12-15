@@ -572,6 +572,48 @@ mod Requirements_Test {
 	}
 
 	#[test]
+	fn mountain_manifest_current() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+		let Knowledge = Root.join("Target/Knowledge.redb");
+
+		if !Knowledge.is_file() {
+			return;
+		}
+
+		let _Guard = Store_Lock().lock().unwrap();
+
+		let Capabilities = Store::Capability::Read(&Knowledge).expect("reads capabilities");
+
+		let Compositions = Store::Composition::Read(&Knowledge).expect("reads compositions");
+
+		let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
+
+		let Active = Store::Selection::Active(&Knowledge).expect("active selection");
+
+		let Composition = Compositions
+			.iter()
+			.find(|Each| Each.Id == Active.Composition)
+			.expect("active composition exists");
+
+		let (Rails, _) = Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Composition.Id, &[])
+			.expect("reduces rails");
+
+		let Manifest = Store::Manifest::Derive_From_Rails(Composition, &Rails, &Capabilities, &Routes);
+
+		let Expected = Store::Model::Manifests("Mountain", "working-tree", &[Manifest]);
+
+		let At = Root.join("Element/Mountain/Model/Manifest.md");
+
+		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+
+		assert_eq!(
+			Actual, Expected,
+			"Element/Mountain/Model/Manifest.md is stale: re-run `store project <store> Mountain Element/Mountain`"
+		);
+	}
+
+	#[test]
 	fn the_build_requirements_projection_is_current() {
 		let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 
