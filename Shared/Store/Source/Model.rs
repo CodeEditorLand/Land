@@ -261,6 +261,30 @@ pub fn Manifests(Element:&str, Revision:&str, Rows:&[crate::Manifest::Type]) -> 
 	Render(Element, "Manifests", Revision, &Headers, &Table)
 }
 
+/// Render the Reducers projection.
+pub fn Reducers(Element:&str, Revision:&str, Rows:&[crate::Reducer::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Id.clone(), Each.Element.clone(), Each.Kind.clone(), Each.Reads.join(","), Each.Writes.join(",")])
+		.collect();
+
+	let Headers = ["Id", "Element", "Kind", "Reads", "Writes"];
+
+	Render(Element, "Reducers", Revision, &Headers, &Table)
+}
+
+/// Render the Features projection.
+pub fn Features(Element:&str, Revision:&str, Rows:&[crate::Feature::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Id.clone(), Each.Element.clone(), Each.Capability.clone(), Each.Reducer.clone(), Each.Macro.clone(), Each.Rails.join(",")])
+		.collect();
+
+	let Headers = ["Id", "Element", "Capability", "Reducer", "Macro", "Rails"];
+
+	Render(Element, "Features", Revision, &Headers, &Table)
+}
+
 /// Render the Reduction journal projection.
 pub fn Reductions(Element:&str, Revision:&str, Rows:&[crate::Reduction::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows

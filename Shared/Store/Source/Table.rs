@@ -121,6 +121,14 @@ pub const Check:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Diagnostic:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Diagnostic");
 
+/// One registered reducer: id, element, kind, reads, writes.
+pub const Reducer:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Reducer");
+
+/// One feature: id, element, capability, reducer, macro, checks, rails.
+pub const Feature:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Feature");
+
 /// A capability a composition may provide: provider, compiled flag, feature, tokens.
 pub const Capability:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Capability");

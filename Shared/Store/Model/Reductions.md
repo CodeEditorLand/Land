@@ -3,8 +3,9 @@
 # Store - Reductions
 
 revision: `working-tree`
-digest: `9c92cdba70696401075a6b6cef9dea82da10008b884063c95c9ef43ef038126a`
+digest: `5faa645cfcfb7dad2fe3c4b7c7e00124d94eb16e57d9ece272ec829df83fd283`
 
 | Reducer | Seq | Output_Digest | Touches |
 |---|---|---|---|
+| Manifest::Derive_From_Rails | 1 | bc46d9e266651ddbeffe0b10108d4587ff10cb27afeca5345f6a1fbb0aab1b17 |  |
 | Rail::Reduce | 1 | 1fc9d2751f57df9eccb9ece19d54426ac1d9bbbc13c6cfd96ee23fd50168f393 |  |

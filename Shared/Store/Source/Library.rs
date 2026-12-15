@@ -47,6 +47,8 @@ pub mod Composition;
 
 pub mod Derive;
 
+pub mod Feature;
+
 pub mod Emit;
 
 pub mod Machine;
@@ -68,6 +70,8 @@ pub mod Proxy;
 pub mod Publish;
 
 pub mod Receipt;
+
+pub mod Reducer;
 
 pub mod Reduction;
 

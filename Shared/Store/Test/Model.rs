@@ -242,6 +242,29 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Model::Gate(CrateDir, "Reductions.md", &Text)
 			.expect("the reductions projection is current");
+
+		// Reducers and features: the registries the REPL and gates read.
+		Store::Reducer::Write(&Store, &Store::Reducer::Defaults()).expect("writes reducers");
+
+		let Rows = Store::Reducer::Read(&Store).expect("reads reducers");
+
+		let Text = Store::Model::Reducers("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Reducers.md", &Text).expect("writes reducers");
+
+		Store::Model::Gate(CrateDir, "Reducers.md", &Text)
+			.expect("the reducers projection is current");
+
+		Store::Feature::Write(&Store, &Store::Feature::Defaults()).expect("writes features");
+
+		let Rows = Store::Feature::Read(&Store).expect("reads features");
+
+		let Text = Store::Model::Features("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Features.md", &Text).expect("writes features");
+
+		Store::Model::Gate(CrateDir, "Features.md", &Text)
+			.expect("the features projection is current");
 	}
 }
 
