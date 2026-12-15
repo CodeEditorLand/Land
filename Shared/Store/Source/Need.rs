@@ -33,7 +33,7 @@ crate::Family! {
 	},
 	Key: |Each: &Type| Each.Tool.clone(),
 	Defaults: Defaults_Decl(),
-	Validate: |Each: &Type| {
+	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Tool.is_empty()
 			|| Each.Use.is_empty()
 			|| Each.Reason.is_empty()

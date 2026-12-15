@@ -53,24 +53,6 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 	match Family {
 		"Element" => return Element(Store, Id, "all"),
 
-		"Composition" => {
-			let Rows = crate::Composition::Read(Store)?;
-
-			match Rows.iter().find(|Each| Each.Id == Id) {
-				Some(One) => {
-					Out.push_str(&format!(
-						"Composition {} capabilities={}",
-						One.Id,
-						One.Capabilities.join(",")
-					))
-				},
-
-				None => {
-					Out.push_str(&format!("eval: composition `{Id}` is absent"))
-				},
-			}
-		},
-
 		"Route" => {
 			let Rows = crate::Route::Read(Store)?;
 

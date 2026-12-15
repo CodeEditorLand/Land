@@ -37,7 +37,7 @@ crate::Family! {
 	},
 	Key: |Each: &Type| Each.Id.clone(),
 	Defaults: Defaults_Decl(),
-	Validate: |Each: &Type| {
+	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.Provided_By.is_empty() {
 			return Err(format!(
 				"a capability needs an id and a provider (got `{}` / `{}`)",

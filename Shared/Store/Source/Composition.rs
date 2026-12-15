@@ -7,6 +7,10 @@
 //! which generated cfg flags are on, which routes are compiled and which tokens
 //! are forbidden in its binary.
 //!
+//! Declared through `Family!` (with `Projection: "compositions"`); validation
+//! reads the `Capability` table, so a composition naming an unknown capability
+//! is refused at write and reported by `Composition_Consistent`.
+//!
 //! ## Why it exists
 //!
 //! "Not necessary at all" is a property of a composition, not of the source. As
@@ -18,30 +22,49 @@
 //! - A composition without an id: refused at write.
 //! - A row that does not decode: reported with its key, never skipped.
 
-use std::path::Path;
+crate::Family! {
+	Composition,
+	Schema: "Land.Knowledge.Composition/dev",
+	Table: Composition,
+	Title: "Compositions",
+	Projection: "compositions",
+	Fields {
+		Id: String,
+		Capabilities: Vec<String>,
+	},
+	Key: |Each: &Type| Each.Id.clone(),
+	Defaults: Defaults_Decl(),
+	Validate: |Store: &std::path::Path, Each: &Type| {
+		if Each.Id.is_empty() {
+			return Err(String::from("a composition needs an id"));
+		}
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::{Deserialize, Serialize};
+		if Each.Capabilities.is_empty() {
+			return Err(format!(
+				"composition `{}` names no capabilities",
+				Each.Id
+			));
+		}
 
-use crate::Table;
+		let Known = crate::Capability::Read(Store).unwrap_or_default();
 
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Composition/dev";
+		for Named in &Each.Capabilities {
+			if !Known.iter().any(|One| &One.Id == Named) {
+				return Err(format!(
+					"composition `{}` names capability `{Named}` that \
+					 does not exist",
+					Each.Id
+				));
+			}
+		}
 
-/// One build composition.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	pub Id:String,
-
-	pub Capabilities:Vec<String>,
-}
-
-impl Type {
-	pub fn Key(&self) -> String { self.Id.clone() }
+		Ok(())
+	},
+	Message: "every composition has an id and capabilities, and names existing capabilities",
 }
 
 /// The authored compositions.
-pub fn Defaults() -> Vec<Type> {
+fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Type {
 			Id:String::from("Desktop+Sky"),
@@ -58,90 +81,6 @@ pub fn Defaults() -> Vec<Type> {
 			Capabilities:vec![String::from("DocumentService")],
 		},
 	]
-}
-
-/// Replace the composition table with the rows.
-pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At = Write
-			.open_table(Table::Composition)
-			.map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Rows {
-			if Each.Id.is_empty() {
-				return Err(String::from("a composition needs an id"));
-			}
-
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-
-		let Metadata = serde_json::json!({
-			"Schema":SCHEMA,
-			"Scope":"global",
-		});
-
-		let MetadataBytes =
-			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
-
-		let mut Meta = Write
-			.open_table(Table::Metadata)
-			.map_err(|Each| format!("{Each}"))?;
-
-		Meta.insert(
-			Table::Metadata_For("compositions").as_str(),
-			MetadataBytes.as_slice(),
-		)
-		.map_err(|Each| format!("{Each}"))?;
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Rows.len())
-}
-
-/// Every composition the store holds, sorted by id.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	if !Store.is_file() {
-		return Err(format!(
-			"store absent: `{}` - nothing has published yet",
-			Store.display()
-		));
-	}
-
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Composition)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("composition `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
 }
 
 /// Whether a composition provides a capability.

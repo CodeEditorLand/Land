@@ -30,7 +30,7 @@ crate::Family! {
 	},
 	Key: |Each: &Type| Each.Id.clone(),
 	Defaults: Defaults_Decl(),
-	Validate: |Each: &Type| {
+	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty()
 			|| Each.Boundary.is_empty()
 			|| Each.Kind.is_empty()

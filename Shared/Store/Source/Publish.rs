@@ -29,6 +29,8 @@
 
 use std::path::Path;
 
+use rayon::prelude::*;
+
 use crate::Table;
 
 /// The schema this module writes.
@@ -241,10 +243,9 @@ pub fn Digest(At:&Path) -> Result<String, String> {
 /// Hash every file concurrently, returning `(relative path, hex digest)` in
 /// input order.
 ///
-/// Threads rather than async: the cost is blocked reads, and a thread pool
-/// reaches the filesystem without a runtime. The pool is sized to the machine's
-/// parallelism because more threads than cores buys nothing once the device is
-/// saturated.
+/// The pool is rayon's work-stealing pool: the cost is blocked reads, so the
+/// threads are bounded to the machine's parallelism rather than to a chunk
+/// count, and a slow file on one worker is stolen around by the others.
 fn Hash_All(
 	Root:&Path,
 
@@ -256,74 +257,38 @@ fn Hash_All(
 		return Ok(Vec::new());
 	}
 
-	let Threads = std::thread::available_parallelism()
-		.map(|Each| Each.get())
-		.unwrap_or(4)
-		.max(1)
-		.min(Files.len());
+	// Every file is one read and one hash, so the work runs on rayon's
+	// work-stealing pool. The results are collected in input order and the
+	// first failure in that order is the one reported, so a parallel digest
+	// names the same file a sequential one would.
+	let Done:Vec<Result<(String, String), String>> = Files
+		.par_iter()
+		.map(|Each:&std::path::PathBuf| -> Result<(String, String), String> {
+			let Bytes = std::fs::read(Each)
+				.map_err(|Problem| format!("{}: {Problem}", Each.display()))?;
 
-	let Per = Files.len().div_ceil(Threads);
+			let mut Hasher = sha2::Sha256::new();
+
+			Hasher.update(&Bytes);
+
+			// The *relative path*, not the file name: two files sharing a
+			// name in different directories must not collapse, or the digest
+			// stops being a function of the tree's shape.
+			let Relative = Each
+				.strip_prefix(Root)
+				.unwrap_or(Each)
+				.to_string_lossy()
+				.to_string();
+
+			Ok((Relative, Hex(&Hasher.finalize())))
+		})
+		.collect();
 
 	let mut Out:Vec<(String, String)> = Vec::with_capacity(Files.len());
 
-	// `scope` lets each thread borrow the slice; nothing outlives the call.
-	std::thread::scope(|Scope| {
-		let mut Handles = Vec::with_capacity(Threads);
-
-		for Chunk in Files.chunks(Per) {
-			Handles.push(Scope.spawn(
-				move || -> Result<Vec<(String, String)>, String> {
-					let mut Done = Vec::with_capacity(Chunk.len());
-
-					for Each in Chunk {
-						let Bytes = std::fs::read(Each).map_err(|Problem| {
-							format!("{}: {Problem}", Each.display())
-						})?;
-
-						let mut Hasher = sha2::Sha256::new();
-
-						Hasher.update(&Bytes);
-
-						// The *relative path*, not the file name: two files
-						// sharing a name in different directories must not
-						// collapse, or the digest stops being a function of the
-						// tree's shape.
-						let Relative = Each
-							.strip_prefix(Root)
-							.unwrap_or(Each)
-							.to_string_lossy()
-							.to_string();
-
-						Done.push((Relative, Hex(&Hasher.finalize())));
-					}
-
-					Ok(Done)
-				},
-			));
-		}
-
-		for Each in Handles {
-			match Each.join() {
-				Ok(Ok(Done)) => Out.extend(Done),
-
-				Ok(Err(Why)) => {
-					// The first fault wins; the others are dropped with their
-					// threads.
-					Out.clear();
-
-					return Err(Why);
-				},
-
-				Err(_) => {
-					Out.clear();
-
-					return Err(String::from("a digest worker panicked"));
-				},
-			}
-		}
-
-		Ok(())
-	})?;
+	for Each in Done {
+		Out.push(Each?);
+	}
 
 	Ok(Out)
 }

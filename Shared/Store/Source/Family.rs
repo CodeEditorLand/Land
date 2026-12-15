@@ -85,10 +85,17 @@ pub fn Write_Rows<T:Serialize>(
 
 	Key:impl Fn(&T) -> String,
 
-	Validate:impl Fn(&T) -> Result<(), String>,
+	Validate:impl Fn(&Path, &T) -> Result<(), String>,
 
 	Projection:Option<(&'static str, &'static str)>,
 ) -> Result<usize, String> {
+	// Validate before opening the write transaction: a cross-table validation
+	// reads other tables, and redb refuses a second handle on the same file
+	// while one is open.
+	for Each in Rows {
+		Validate(Store, Each)?;
+	}
+
 	let Inner = crate::Open::Write(Store)?;
 
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
@@ -109,8 +116,6 @@ pub fn Write_Rows<T:Serialize>(
 		}
 
 		for Each in Rows {
-			Validate(Each)?;
-
 			let Bytes =
 				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
@@ -184,6 +189,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Terminal::Descriptor(),
 		crate::Selection::Descriptor(),
 		crate::Capability::Descriptor(),
+		crate::Composition::Descriptor(),
 	]
 }
 
@@ -216,7 +222,9 @@ macro_rules! Family {
 
 		pub fn Defaults() -> Vec<Type> { $Defaults }
 
-		pub fn Validate(Each:&Type) -> Result<(), String> { ($Validate)(Each) }
+		pub fn Validate(Store:&std::path::Path, Each:&Type) -> Result<(), String> {
+			($Validate)(Store, Each)
+		}
 
 		pub fn Write(Store:&std::path::Path, Rows:&[Type]) -> Result<usize, String> {
 			$crate::Family::Write_Rows(
@@ -224,7 +232,7 @@ macro_rules! Family {
 				$crate::Table::$Table,
 				Rows,
 				|Each: &Type| Each.Key(),
-				|Each: &Type| Validate(Each),
+				|Store: &std::path::Path, Each: &Type| Validate(Store, Each),
 				None $(.or(Some(($Projection, SCHEMA))))?,
 			)
 		}
@@ -243,7 +251,7 @@ macro_rules! Family {
 			let mut Out:Vec<(String, String)> = Vec::new();
 
 			for Each in Read(Store)? {
-				if let Err(Why) = Validate(&Each) {
+				if let Err(Why) = Validate(Store, &Each) {
 					Out.push((Each.Key(), Why));
 				}
 			}

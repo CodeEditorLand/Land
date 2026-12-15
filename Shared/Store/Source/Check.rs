@@ -24,6 +24,7 @@
 use std::path::Path;
 
 use redb::{ReadableDatabase, ReadableTable};
+use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use bbtree::unsync::BBTreeMap;
 
@@ -106,8 +107,6 @@ pub fn Defaults() -> Vec<Type> {
 		("Route_Consistent", "Shared/Store::Route", &["Route", "Capability"], "every route names a handler and owner, and an existing capability when set"),
 
 		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived)"),
-
-		("Composition_Consistent", "Shared/Store::Composition", &["Composition", "Capability"], "every composition has an id and capabilities, and names existing capabilities"),
 
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
 
@@ -458,31 +457,6 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	for Composition in &Compositions {
-		if Composition.Id.is_empty() || Composition.Capabilities.is_empty() {
-			Out.push(One(
-				"Composition_Consistent",
-				&Composition.Id,
-				"Error",
-				"composition is missing its id or capabilities",
-			));
-		}
-
-		for Named in &Composition.Capabilities {
-			if !Capabilities_By_Id.contains_key(Named.as_str()) {
-				Out.push(One(
-					"Composition_Consistent",
-					&Composition.Id,
-					"Error",
-					&format!(
-						"composition names capability `{Named}` that does not \
-						 exist"
-					),
-				));
-			}
-		}
-	}
-
 	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
 		let mut Files:Vec<std::path::PathBuf> = Vec::new();
 
@@ -517,66 +491,80 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			}
 		}
 
-		for File in Files {
-			let Ok(Text) = std::fs::read_to_string(&File) else {
-				continue;
-			};
+		// Every model file is its own read and line scan, so the checks run on
+		// rayon's pool and the diagnostics are collected in file order, which
+		// is the order a sequential pass produced.
+		let Checked:Vec<Vec<Diagnostic>> = Files
+			.par_iter()
+			.map(|File:&std::path::PathBuf| -> Vec<Diagnostic> {
+				let mut Found:Vec<Diagnostic> = Vec::new();
 
-			let Count = |Line:&str| -> usize {
-				let mut Total = 0usize;
+				let Ok(Text) = std::fs::read_to_string(File) else {
+					return Found;
+				};
 
-				let mut Escaped = false;
+				let Count = |Line:&str| -> usize {
+					let mut Total = 0usize;
 
-				for Char in Line.chars() {
-					if Escaped {
-						Escaped = false;
+					let mut Escaped = false;
 
+					for Char in Line.chars() {
+						if Escaped {
+							Escaped = false;
+
+							continue;
+						}
+
+						if Char == '\\' {
+							Escaped = true;
+						} else if Char == '|' {
+							Total += 1;
+						}
+					}
+
+					Total
+				};
+
+				let mut Expected:Option<usize> = None;
+
+				for (Index, Line) in Text.lines().enumerate() {
+					if !Line.starts_with('|') {
 						continue;
 					}
 
-					if Char == '\\' {
-						Escaped = true;
-					} else if Char == '|' {
-						Total += 1;
+					let Pipes = Count(Line);
+
+					match Expected {
+						None => Expected = Some(Pipes),
+
+						Some(Want) if Pipes != Want => {
+							Found.push(One(
+								"Projection_Tables",
+								&format!(
+									"{}:{}",
+									File.strip_prefix(Root)
+										.unwrap_or(File)
+										.display(),
+									Index + 1
+								),
+								"Error",
+								&format!(
+									"table row has {Pipes} unescaped pipes, \
+									 header has {Want}"
+								),
+							));
+						},
+
+						_ => {},
 					}
 				}
 
-				Total
-			};
+				Found
+			})
+			.collect();
 
-			let mut Expected:Option<usize> = None;
-
-			for (Index, Line) in Text.lines().enumerate() {
-				if !Line.starts_with('|') {
-					continue;
-				}
-
-				let Pipes = Count(Line);
-
-				match Expected {
-					None => Expected = Some(Pipes),
-
-					Some(Want) if Pipes != Want => {
-						Out.push(One(
-							"Projection_Tables",
-							&format!(
-								"{}:{}",
-								File.strip_prefix(Root)
-									.unwrap_or(&File)
-									.display(),
-								Index + 1
-							),
-							"Error",
-							&format!(
-								"table row has {Pipes} unescaped pipes, \
-								 header has {Want}"
-							),
-						));
-					},
-
-					_ => {},
-				}
-			}
+		for Each in Checked {
+			Out.extend(Each);
 		}
 	}
 
@@ -621,40 +609,55 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 			Walk(&Root.join(Element), &mut Files);
 
-			for File in Files {
-				let Ok(Text) = std::fs::read_to_string(&File) else {
-					continue;
-				};
+			// Every source file is its own read and line scan, so the checks
+			// run on rayon's pool and the diagnostics are collected in walk
+			// order.
+			let Checked:Vec<Vec<Diagnostic>> = Files
+				.par_iter()
+				.map(|File:&std::path::PathBuf| -> Vec<Diagnostic> {
+					let mut Found:Vec<Diagnostic> = Vec::new();
 
-				let Relative = File
-					.strip_prefix(Root)
-					.unwrap_or(&File)
-					.display()
-					.to_string();
+					let Ok(Text) = std::fs::read_to_string(File) else {
+						return Found;
+					};
 
-				if Relative.ends_with("Binary/Shutdown/Exit.rs") {
-					continue;
-				}
+					let Relative = File
+						.strip_prefix(Root)
+						.unwrap_or(File)
+						.display()
+						.to_string();
 
-				for (Index, Line) in Text.lines().enumerate() {
-					if Line.trim_start().starts_with("//") {
-						continue;
+					if Relative.ends_with("Binary/Shutdown/Exit.rs") {
+						return Found;
 					}
 
-					if Patterns.iter().any(|Each| Line.contains(Each)) {
-						let At = format!("{}:{}", Relative, Index + 1);
+					for (Index, Line) in Text.lines().enumerate() {
+						if Line.trim_start().starts_with("//") {
+							continue;
+						}
 
-						if !Terminals.iter().any(|Each| Each.Trigger == At) {
-							Out.push(One(
-								"Every_Exit_Is_Modelled",
-								&At,
-								"Error",
-								"exit boundary is not modelled: add a \
-								 Terminal row with this trigger",
-							));
+						if Patterns.iter().any(|Each| Line.contains(Each)) {
+							let At = format!("{}:{}", Relative, Index + 1);
+
+							if !Terminals.iter().any(|Each| Each.Trigger == At)
+							{
+								Found.push(One(
+									"Every_Exit_Is_Modelled",
+									&At,
+									"Error",
+									"exit boundary is not modelled: add a \
+									 Terminal row with this trigger",
+								));
+							}
 						}
 					}
-				}
+
+					Found
+				})
+				.collect();
+
+			for Each in Checked {
+				Out.extend(Each);
 			}
 		}
 	}
