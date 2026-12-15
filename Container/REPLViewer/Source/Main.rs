@@ -464,6 +464,224 @@ details summary { cursor: pointer; color: #8b949e; }
 .empty { color: #8b949e; padding: 1rem 0; }
 "#;
 
+fn Escape(Text:&str) -> String {
+	Text.replace('&', "&amp;")
+		.replace('<', "&lt;")
+		.replace('>', "&gt;")
+		.replace('"', "&quot;")
+}
+
+fn Render_Main(Ordered:&[Session], Current:Option<&Session>) -> String {
+	let mut Out = String::from("<main><aside><ol id=\"sessions\">");
+
+	for Session in Ordered {
+		let Active = Current
+			.map(|Each| Each.Trace == Session.Trace)
+			.unwrap_or(false);
+
+		let CmdCount = Commands(Session).len();
+
+		let RootCount = Session
+			.Root
+			.as_ref()
+			.and_then(|Each| Attr(&Each.Attributes, "repl.commands"));
+
+		Out.push_str(&format!(
+			"<li class=\"{}\"><a href=\"/?session={}\"><div class=\"id\">session {}</div><div class=\"meta\">",
+			match Active {
+				true => "session active",
+
+				false => "session",
+			},
+			Escape(&Session.Trace),
+			Escape(&Session.Trace.chars().take(8).collect::<String>())
+		));
+
+		Out.push_str(&format!(
+			"<span>{}</span><span>{} cmd</span><span>{} span</span>",
+			Escape(&Session.Service),
+			CmdCount,
+			Session.Spans.len()
+		));
+
+		if Session.Start > 0 {
+			Out.push_str(&format!("<span>{}</span>", Clock(Session.Start)));
+		}
+
+		if let Some(Count) = RootCount {
+			Out.push_str(&format!(
+				"<span class=\"badge ok\">{} emitted</span>",
+				Escape(&Count)
+			));
+		}
+
+		if Is_Error(Session) {
+			Out.push_str("<span class=\"badge err\">error</span>");
+		}
+
+		Out.push_str("</div></a></li>");
+	}
+
+	Out.push_str("</ol>");
+
+	if Ordered.is_empty() {
+		Out.push_str("<div class=\"empty\">waiting for telemetry...</div>");
+	}
+
+	Out.push_str("</aside><section id=\"detail\">");
+
+	match Current {
+		None => Out.push_str(
+			"<div class=\"empty\">Sessions appear when a REPL emits telemetry (telemetry on) or another Element emits with REPLTelemetry=on.</div>",
+		),
+
+		Some(Session) => {
+			Out.push_str(&format!(
+				"<h2>Session {}</h2><div class=\"meta\"><span>{}</span>",
+				Escape(&Session.Trace),
+				Escape(&Session.Service)
+			));
+
+			if Session.Start > 0 {
+				Out.push_str(&format!("<span>started {}</span>", Clock(Session.Start)));
+			}
+
+			if Session.End > Session.Start {
+				Out.push_str(&format!(
+					"<span>duration {}</span>",
+					Millis(Session.Start, Session.End)
+				));
+			}
+
+			if Session.Root.is_some() {
+				Out.push_str("<span>root span repl.session</span>");
+			}
+
+			Out.push_str(&format!(
+				"<span>{} span(s)</span><span>{} log record(s)</span></div>",
+				Session.Spans.len(),
+				Session.Logs.len()
+			));
+
+			Out.push_str("<h2>Commands</h2>");
+
+			let Cmds = Commands(Session);
+
+			if Cmds.is_empty() {
+				Out.push_str("<div class=\"empty\">no command records in this trace</div>");
+			} else {
+				Out.push_str(
+					"<table><tr><th>time</th><th>command</th><th>args</th><th>outcome</th><th>duration</th><th>error</th></tr>",
+				);
+
+				for Command in Cmds {
+					Out.push_str(&format!(
+						"<tr><td>{}</td><td>{}</td><td>{}</td><td class=\"{}\">{}</td><td>",
+						Clock(Command.Time),
+						Escape(&Command.Command),
+						Escape(&Command.Args),
+						match Command.Outcome == "error" {
+							true => "err",
+
+							false => "ok",
+						},
+						Escape(&Command.Outcome)
+					));
+
+					if !Command.Duration.is_empty() {
+						Out.push_str(&format!("{} ms", Escape(&Command.Duration)));
+					}
+
+					Out.push_str(&format!(
+						"</td><td class=\"{}\">{}</td></tr>",
+						match Command.Error.is_empty() {
+							true => "dim",
+
+							false => "err",
+						},
+						Escape(match Command.Error.is_empty() {
+							true => &Command.Body,
+
+							false => &Command.Error,
+						})
+					));
+				}
+
+				Out.push_str("</table>");
+			}
+
+			Out.push_str("<h2>Spans</h2><div class=\"spans\">");
+
+			let SpanBase =
+				std::cmp::max(1, Session.End.saturating_sub(Session.Start)) as f64;
+
+			for SpanRow in &Session.Spans {
+				let Error = SpanRow.Error.is_some() || SpanRow.Status == 2;
+
+				let Left = ((SpanRow.Start.saturating_sub(Session.Start) as f64)
+					/ SpanBase
+					* 100.0)
+					.clamp(0.0, 99.8);
+
+				let Width = ((SpanRow.End.saturating_sub(SpanRow.Start) as f64)
+					/ SpanBase
+					* 100.0)
+					.clamp(0.2, 100.0 - Left);
+
+				Out.push_str(&format!(
+					"<div class=\"span-name\" title=\"{}\">{}</div><div class=\"bar-track\"><div class=\"{}\" style=\"left:{:.2}%;width:{:.2}%\"></div></div><div class=\"{}\">{}</div>",
+					Escape(&SpanRow.Name),
+					Escape(&SpanRow.Name),
+					match Error {
+						true => "bar err",
+
+						false => "bar",
+					},
+					Left,
+					Width,
+					match Error {
+						true => "ms err",
+
+						false => "ms",
+					},
+					Millis(SpanRow.Start, SpanRow.End)
+				));
+
+				if let Some(Why) = &SpanRow.Error {
+					Out.push_str(&format!(
+						"<div class=\"attrs err\" style=\"grid-column: 1 / -1\">error: {}</div>",
+						Escape(Why)
+					));
+				}
+			}
+
+			Out.push_str("</div><h2>Span attributes</h2>");
+
+			for SpanRow in &Session.Spans {
+				Out.push_str(&format!(
+					"<details><summary>{} · {}</summary><div class=\"attrs\">",
+					Escape(&SpanRow.Name),
+					Escape(&SpanRow.Span.chars().take(8).collect::<String>())
+				));
+
+				for (Key, Value) in &SpanRow.Attributes {
+					Out.push_str(&format!(
+						"<div>{}: {}</div>",
+						Escape(Key),
+						Escape(Value)
+					));
+				}
+
+				Out.push_str("</div></details>");
+			}
+		},
+	}
+
+	Out.push_str("</section></main>");
+
+	Out
+}
+
 #[query_params]
 struct Query {
 	filter:Option<String>,
@@ -541,109 +759,7 @@ async fn home(cx:&Cx) -> Result<impl View> {
 						}
 
 						let token = emit! {
-							<main>
-								<aside>
-									<ol id="sessions">
-										for Session in Ordered.clone() {
-											let Active = Current.as_ref().map(|Each| Each.Trace == Session.Trace).unwrap_or(false);
-											let CmdCount = Commands(&Session).len();
-											let RootCount = Session.Root.as_ref().and_then(|Each| Attr(&Each.Attributes, "repl.commands"));
-											<li class=(match Active { true => "session active", false => "session" })>
-												<a href=(format!("/?session={}", Session.Trace))>
-													<div class="id">"session " (Session.Trace.chars().take(8).collect::<String>())</div>
-													<div class="meta">
-														<span>(Session.Service.clone())</span>
-														<span>(CmdCount) " cmd"</span>
-														<span>(Session.Spans.len()) " span"</span>
-														if Session.Start > 0 { <span>(Clock(Session.Start))</span> }
-														if let Some(Count) = RootCount {
-															<span class="badge ok">(Count) " emitted"</span>
-														}
-														if Is_Error(&Session) {
-															<span class="badge err">"error"</span>
-														}
-													</div>
-												</a>
-											</li>
-										}
-									</ol>
-									if Ordered.is_empty() {
-										<div class="empty">"waiting for telemetry..."</div>
-									}
-								</aside>
-								<section id="detail">
-									match Current {
-										None => {
-											<div class="empty">"Sessions appear when a REPL emits telemetry (telemetry on) or another Element emits with REPLTelemetry=on."</div>
-										},
-
-										Some(Session) => {
-											<h2>"Session " (Session.Trace)</h2>
-											<div class="meta">
-												<span>(Session.Service.clone())</span>
-												if Session.Start > 0 { <span>"started " (Clock(Session.Start))</span> }
-												if Session.End > Session.Start { <span>"duration " (Millis(Session.Start, Session.End))</span> }
-												if Session.Root.is_some() { <span>"root span repl.session"</span> }
-												<span>(Session.Spans.len()) " span(s)"</span>
-												<span>(Session.Logs.len()) " log record(s)"</span>
-											</div>
-
-											<h2>"Commands"</h2>
-											if Commands(&Session).is_empty() {
-												<div class="empty">"no command records in this trace"</div>
-											} else {
-												<table>
-													<tr><th>"time"</th><th>"command"</th><th>"args"</th><th>"outcome"</th><th>"duration"</th><th>"error"</th></tr>
-													for Command in Commands(&Session) {
-														<tr>
-															<td>(Clock(Command.Time))</td>
-															<td>(Command.Command.clone())</td>
-															<td>(Command.Args.clone())</td>
-															<td class=(match Command.Outcome.as_str() { "error" => "err", _ => "ok" })>(Command.Outcome.clone())</td>
-															<td>if Command.Duration.is_empty() {} else { (Command.Duration.clone()) " ms" }</td>
-															<td class=(match Command.Error.is_empty() { true => "dim", false => "err" })>
-																if Command.Error.is_empty() { (Command.Body.clone()) } else { (Command.Error.clone()) }
-															</td>
-														</tr>
-													}
-												</table>
-											}
-
-											<h2>"Spans"</h2>
-											<div class="spans">
-												for SpanRow in Session.Spans.clone() {
-													let Error = SpanRow.Error.is_some() || SpanRow.Status == 2;
-													let SpanBase = std::cmp::max(1, Session.End.saturating_sub(Session.Start)) as f64;
-													let Left = ((SpanRow.Start.saturating_sub(Session.Start) as f64) / SpanBase * 100.0).clamp(0.0, 99.8);
-													let Width = ((SpanRow.End.saturating_sub(SpanRow.Start) as f64) / SpanBase * 100.0).clamp(0.2, 100.0 - Left);
-													<div class="span-name" title=(SpanRow.Name.clone())>(SpanRow.Name.clone())</div>
-													<div class="bar-track">
-														<div class=(match Error { true => "bar err", false => "bar" })
-															style=(format!("left:{:.2}%;width:{:.2}%", Left, Width))>
-														</div>
-													</div>
-													<div class=(match Error { true => "ms err", false => "ms" })>(Millis(SpanRow.Start, SpanRow.End))</div>
-													if let Some(Why) = SpanRow.Error.clone() {
-														<div class="attrs err" style="grid-column: 1 / -1">"error: " (Why)</div>
-													}
-												}
-											</div>
-
-											<h2>"Span attributes"</h2>
-											for SpanRow in Session.Spans.clone() {
-												<details>
-													<summary>(SpanRow.Name.clone()) " · " (SpanRow.Span.chars().take(8).collect::<String>())</summary>
-													<div class="attrs">
-														for (Key, Value) in SpanRow.Attributes.clone() {
-															<div>(Key) ": " (Value)</div>
-														}
-													</div>
-												</details>
-											}
-										},
-									}
-								</section>
-							</main>
+							(Unescaped::new_unchecked(Render_Main(&Ordered, Current.as_ref())))
 						}?;
 
 						if !connected(cx) {
