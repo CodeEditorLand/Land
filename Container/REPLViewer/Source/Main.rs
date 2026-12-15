@@ -546,7 +546,7 @@ async fn home(cx:&Cx) -> Result<impl View> {
 									<ol id="sessions">
 										for Session in Ordered.clone() {
 											let Active = Current.as_ref().map(|Each| Each.Trace == Session.Trace).unwrap_or(false);
-											let CmdCount = Commands(Session).len();
+											let CmdCount = Commands(&Session).len();
 											let RootCount = Session.Root.as_ref().and_then(|Each| Attr(&Each.Attributes, "repl.commands"));
 											<li class=(match Active { true => "session active", false => "session" })>
 												<a href=(format!("/?session={}", Session.Trace))>
@@ -559,7 +559,7 @@ async fn home(cx:&Cx) -> Result<impl View> {
 														if let Some(Count) = RootCount {
 															<span class="badge ok">(Count) " emitted"</span>
 														}
-														if Is_Error(Session) {
+														if Is_Error(&Session) {
 															<span class="badge err">"error"</span>
 														}
 													</div>
