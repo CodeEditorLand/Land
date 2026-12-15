@@ -226,7 +226,7 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		}
 	}
 
-	Out.sort_by(|A, B| (A.Path.clone(), A.At.clone(), A.After.clone()).cmp(&(B.Path.clone(), B.At.clone(), B.After.clone())));
+	Out.sort_by(|A, B| (A.At.clone(), A.Path.clone(), A.After.clone()).cmp(&(B.At.clone(), B.Path.clone(), B.After.clone())));
 
 	Ok(Out)
 }
