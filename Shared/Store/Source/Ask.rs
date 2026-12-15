@@ -50,7 +50,7 @@ pub fn Rows(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 	// published, which `Rows::Bytes` already answers with an empty list.
 	let Rows = crate::Rows::Bytes(Read, Table::Artefact)?;
 
-	crate::Rows::Parse(Rows, |Key, Bytes| {
+	let mut Out:Vec<Published> = crate::Rows::Parse(Rows, |Key, Bytes| {
 		let Text = std::str::from_utf8(Bytes)
 			.map_err(|Problem| format!("{Problem}"))?
 			.to_string();
@@ -98,8 +98,7 @@ pub fn Rows(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 
 			Variant:Field("Variant"),
 		})
-	})
-}
+	})?;
 
 	Out.sort_by(|A, B| {
 		(A.Element.clone(), A.Kind.clone())

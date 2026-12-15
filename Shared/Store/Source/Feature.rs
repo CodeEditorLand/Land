@@ -21,6 +21,8 @@ use std::path::Path;
 use redb::{ReadableDatabase, ReadableTable};
 use serde::{Deserialize, Serialize};
 
+use bbtree::unsync::BBTreeMap;
+
 use crate::Table;
 
 /// The record schema this module writes.
@@ -79,6 +81,23 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 
 	let Schema = crate::Schema::Read(Store)?;
 
+	// Both tables are asked about by name, once per capability. Indexed here,
+	// the search is a lookup; scanned inline, it was a pass over every schema
+	// row per capability - and two `format!` allocations per row per pass,
+	// because the candidate spellings were built inside the predicate.
+	let Schema_By_Name:BBTreeMap<&str, &crate::Schema::Type> =
+		Schema.iter().map(|Each| (Each.Name.as_str(), Each)).collect();
+
+	let mut Routes_By_Capability:BBTreeMap<&str, Vec<&crate::Route::Type>> =
+		BBTreeMap::new();
+
+	for Route in &Routes {
+		Routes_By_Capability
+			.entry(Route.Capability.as_str())
+			.or_default()
+			.push(Route);
+	}
+
 	let mut Out:Vec<Type> = Vec::new();
 
 	for Capability in &Capabilities {
@@ -88,20 +107,20 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 			.map(|(_, List)| List.to_vec())
 			.unwrap_or_default();
 
+		let Named = |Spelling:String| -> Option<&crate::Schema::Type> {
+			Schema_By_Name.get(Spelling.as_str()).copied()
+		};
+
 		let Found = Aliases
 			.iter()
-			.find_map(|Alias| Schema.iter().find(|Each| Each.Name == *Alias))
+			.find_map(|Alias| Schema_By_Name.get(*Alias).copied())
 			.or_else(|| {
-				Schema.iter().find(|Each| {
-					Each.Name == Capability.Id
-						|| Each.Name == format!("I{}", Capability.Id)
-				})
+				Named(Capability.Id.clone())
+					.or_else(|| Named(format!("I{}", Capability.Id)))
 			})
 			.or_else(|| {
-				Schema.iter().find(|Each| {
-					Each.Name == format!("{}Service", Capability.Id)
-						|| Each.Name == format!("I{}Service", Capability.Id)
-				})
+				Named(format!("{}Service", Capability.Id))
+					.or_else(|| Named(format!("I{}Service", Capability.Id)))
 			});
 
 		let (Type, Element) = match Found {
@@ -125,10 +144,14 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 		let mut Rails:Vec<String> =
 			vec![format!("Capability/{}", Capability.Id)];
 
-		for Route in
-			Routes.iter().filter(|Each| Each.Capability == Capability.Id)
-		{
-			Rails.push(format!("Route/{}", Route.Command));
+		match Routes_By_Capability.get(Capability.Id.as_str()) {
+			Some(Named) => {
+				for Route in Named {
+					Rails.push(format!("Route/{}", Route.Command));
+				}
+			},
+
+			None => {},
 		}
 
 		Out.push(Type {
