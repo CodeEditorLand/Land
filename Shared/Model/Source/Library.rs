@@ -132,6 +132,69 @@ fn Value_Of(Row:&serde_json::Value, Field:&str) -> String {
 	}
 }
 
+/// Build the requirement for one projection: is the committed file what the plan renders now?
+pub fn Check(
+	Element:&str,
+
+	Title:&str,
+
+	File:&str,
+
+	ElementDir:&Path,
+
+	Revision:&str,
+
+	Expected:&str,
+) -> Store::Requirement::Type {
+	let Subject = format!("Element/{Element}/Model/{File}");
+
+	let Digest = Digest_Of(Expected);
+
+	let Status = match Gate(ElementDir, File, Expected) {
+		Ok(()) => "Satisfied",
+
+		Err(_) => "Open",
+	};
+
+	Store::Requirement::Type {
+		Element:Element.to_string(),
+
+		Id:format!("{Title}.Projection_Current"),
+
+		Subject,
+
+		Predicate:String::from("Projection_Current"),
+
+		Expected:Digest,
+
+		Gate:String::from("Model::Gate"),
+
+		Source:format!("plan:{Element}:{Title}"),
+
+		Status:String::from(Status),
+	}
+}
+
+/// Render the Requirements projection for one Element.
+pub fn Requirements(Element:&str, Revision:&str, Rows:&[Store::Requirement::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.Subject.clone(),
+				Each.Predicate.clone(),
+				Each.Status.clone(),
+				Each.Gate.clone(),
+			]
+		})
+		.collect();
+
+	let Headers = ["Id", "Subject", "Predicate", "Status", "Gate"];
+
+	Render(Element, "Requirements", Revision, &Headers, &Table)
+}
+
 /// Write one projection into `<ElementDir>/Model/<File>`.
 pub fn Write(ElementDir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
 	if File.is_empty() {
