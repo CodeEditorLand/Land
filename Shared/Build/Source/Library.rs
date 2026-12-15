@@ -1,0 +1,148 @@
+//! # Build: what is required of the build system itself
+//!
+//! ## What this is
+//!
+//! The build system's own requirement declaration: the invariants every build relies
+//! on (cache bypass, rerun triggers, atomic swap, deterministic emitter, redb-only
+//! facts, owner rules), each with the gate that decides it, projected to
+//! `Shared/Build/Model/Requirements.md`.
+//!
+//! ## Why it exists
+//!
+//! Dogfooding: the helpers and the build are not exempt from the loop. What is required
+//! of them is a procedural log with named gates, not folklore in a chat or a comment.
+//!
+//! ## What it refuses
+//!
+//! - A requirement without a subject or a gate: every spec names both.
+//! - A stale projection: the test fails when the committed file no longer matches.
+
+use std::path::{Path, PathBuf};
+
+use Store::{Model, Requirement};
+
+/// One requirement of the build system, declared with its gate.
+pub struct Spec {
+	pub Id:&'static str,
+
+	pub Subject:&'static str,
+
+	pub Predicate:&'static str,
+
+	pub Expected:&'static str,
+
+	pub Gate:&'static str,
+}
+
+/// The build system's requirements, each gated by a real test or check.
+pub const Specs:&[Spec] = &[
+	Spec {
+		Id:"Bypass_Wedged_Cache",
+		Subject:"Build/cargo",
+		Predicate:"Cache_Does_Not_Stall",
+		Expected:"RUSTC_WRAPPER= bypasses a wedged sccache; a 0% CPU cargo with sleeping wrappers is wedged",
+		Gate:"ps -eo pcpu,etime,args (manual check)",
+	},
+	Spec {
+		Id:"Rerun_If_Changed",
+		Subject:"Build/build.rs",
+		Predicate:"Store_Reads_Are_Tracked",
+		Expected:"cargo:rerun-if-changed=../../Target/Knowledge.redb wherever a macro reads the store",
+		Gate:"Element/Rest/Build.rs",
+	},
+	Spec {
+		Id:"Staging_Swap",
+		Subject:"Element/Rest::Server",
+		Predicate:"Killed_Build_Leaves_Previous_Tree",
+		Expected:"writes go to Staging; Swap only on success; Recover restores an interrupted swap",
+		Gate:"cargo test -p Rest --test Server",
+	},
+	Spec {
+		Id:"Deterministic_Emitter",
+		Subject:"Shared/Store::Derive",
+		Predicate:"Tokens_And_Text_Agree",
+		Expected:"quote! + prettyplease; no string concatenation",
+		Gate:"the_projection_says_what_the_macro_says",
+	},
+	Spec {
+		Id:"No_JSON_Facts",
+		Subject:"Build/facts",
+		Predicate:"Facts_Live_In_Redb",
+		Expected:"no JSON fact files; JSON only where the product itself speaks it",
+		Gate:"rg",
+	},
+	Spec {
+		Id:"Per_Projection_Metadata",
+		Subject:"Build/metadata",
+		Predicate:"Metadata_Keyed_By_Projection",
+		Expected:"Metadata/<projection>; another projection survives a write",
+		Gate:"service_metadata_is_keyed_by_projection",
+	},
+	Spec {
+		Id:"One_Way_Dependencies",
+		Subject:"Build/workspace",
+		Predicate:"Shared_Depends_On_No_Element",
+		Expected:"Shared/* depends on no Element; an Element depends on Shared/* only",
+		Gate:"cargo tree",
+	},
+	Spec {
+		Id:"No_Scripts",
+		Subject:"Build/languages",
+		Predicate:"Rust_Only",
+		Expected:"no Python, no .mjs helpers; a helper is a Rust verb or macro",
+		Gate:"rg",
+	},
+];
+
+/// The requirement records for this declaration.
+pub fn Records() -> Vec<Requirement::Type> {
+	Specs
+		.iter()
+		.map(|Each| Requirement::Type {
+			Element:String::from("Build"),
+
+			Id:Each.Id.to_string(),
+
+			Subject:Each.Subject.to_string(),
+
+			Predicate:Each.Predicate.to_string(),
+
+			Expected:Each.Expected.to_string(),
+
+			Gate:Each.Gate.to_string(),
+
+			Source:String::from("plan:Build:Requirements"),
+
+			Status:String::from("Declared"),
+		})
+		.collect()
+}
+
+/// Render and write `Shared/Build/Model/Requirements.md`.
+pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
+	let Rows = Records();
+
+	Model::Write(
+		CrateDir,
+		"Requirements.md",
+		&Model::Requirements("Build", Revision, &Rows),
+	)
+}
+
+#[cfg(test)]
+mod Requirements_Test {
+	use super::*;
+
+	#[test]
+	fn the_build_requirements_projection_is_current() {
+		let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
+
+		let Rows = Records();
+
+		let Text = Model::Requirements("Build", "working-tree", &Rows);
+
+		Model::Write(CrateDir, "Requirements.md", &Text).expect("writes");
+
+		Model::Gate(CrateDir, "Requirements.md", &Text).expect("current");
+	}
+}

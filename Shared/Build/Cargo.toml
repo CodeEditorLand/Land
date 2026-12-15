@@ -1,0 +1,11 @@
+[package]
+name = "Build"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "Build"
+path = "Source/Library.rs"
+
+[dependencies]
+Store = { path = "../Store" }
