@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `45fe5ca86a0274ffd98c80d86efd102ae89cae325e5d259ebed219e07a96bf64`
+digest: `c250ce1cb3f455f00133774e4cb1a89047ac41b274a36e530d4afa019d9afe31`
 
 | Family | Id | Source |
 |---|---|---|
@@ -18,6 +18,7 @@ digest: `45fe5ca86a0274ffd98c80d86efd102ae89cae325e5d259ebed219e07a96bf64`
 | Check | Every_Check_Has_An_Evaluator | Check |
 | Check | Every_Exit_Is_Modelled | Check |
 | Check | Every_Family_Has_A_Consistent_Check | Check |
+| Check | Every_State_Enum_Is_Modelled | Check |
 | Check | Feature_Consistent | Check |
 | Check | Keys_Consistent | Check |
 | Check | Machine_Terminal_States | Check |
@@ -104,7 +105,7 @@ digest: `45fe5ca86a0274ffd98c80d86efd102ae89cae325e5d259ebed219e07a96bf64`
 | Route | workbench.action.openWalkthrough | Route |
 | Route | workbench.action.reloadWindow | Route |
 | Selection | Active | Selection |
-| StateFamily | 296@2be40134c795 | StateFamily |
+| StateFamily | 342@82a9d3abc4a1 | StateFamily |
 | Terminal | AppBuildPanic | Terminal |
 | Terminal | CocoonBootstrapFatal | Terminal |
 | Terminal | CocoonExit0 | Terminal |

@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `6b5385f5f401fb67b8932c87fc8bab878f7e7ea9463fb61b35d301338c4ae7b4`
+digest: `44c6a1c61e8236e16c8eb30d7bc1e7563f09780db29ddce7c314d7a9582b2969`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -15,6 +15,7 @@ digest: `6b5385f5f401fb67b8932c87fc8bab878f7e7ea9463fb61b35d301338c4ae7b4`
 | Every_Check_Has_An_Evaluator | Shared/Store::Check | Error | every declared check id has an evaluator in Check::Run |
 | Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | Every_Family_Has_A_Consistent_Check | Shared/Store::Family | Error | every declared family has a derived consistent check in the Check table |
+| Every_State_Enum_Is_Modelled | Shared/Store::StateFamily | Error | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
 | Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
 | Keys_Consistent | Shared/Store::Keys | Error | the Keys table equals Keys::Collect (no missing or stale key) |
 | Machine_Terminal_States | Shared/Store::Machine | Error | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
