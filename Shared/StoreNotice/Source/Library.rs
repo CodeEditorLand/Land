@@ -531,7 +531,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 				},
 			},
 
-			"Extern_Block" => quote! {
+			"Foreign_Mod" | "Extern_Block" => quote! {
 				syn::Item::ForeignMod(_) => {
 					return Err(format!("{At}: extern block is refused by the shield"));
 				},
@@ -643,7 +643,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 }
 
 Emergent! {
-	Deny(Unsafe_Fn, Unsafe_Impl, Unsafe_Trait, Extern_Block);
+	Deny(Unsafe_Fn, Unsafe_Impl, Unsafe_Trait, Foreign_Mod);
 	Allow_Items(Struct, Enum, Trait, Fn, Const, Type, Mod, Impl, Use);
 	Budget(Items = 20_000);
 }
