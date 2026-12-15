@@ -7,42 +7,51 @@
 //! Ipc.UnhandledMethod, ExtensionHost.Crash, ...), so a probe emits typed niche
 //! errors, not generic panics.
 //!
+//! Declared through `Family!`: the struct, key, table read/write, validation
+//! and `Error_Consistent` check all come from the one declaration below.
+//!
 //! ## What it refuses
 //!
 //! - An error without a boundary, kind or code.
 
-use std::path::Path;
+crate::Family! {
+	Error,
+	Schema: "Land.Knowledge.Error/dev",
+	Table: Error,
+	Fields {
+		Id: String,
+		Boundary: String,
+		Kind: String,
+		Code: String,
+		When: String,
+		Recovery: String,
+		Gate: String,
+	},
+	Key: |Each: &Type| Each.Id.clone(),
+	Defaults: Defaults_Decl(),
+	Validate: |Each: &Type| {
+		if Each.Id.is_empty()
+			|| Each.Boundary.is_empty()
+			|| Each.Kind.is_empty()
+			|| Each.Code.is_empty()
+		{
+			return Err(String::from(
+				"an error needs an id, boundary, kind and code",
+			));
+		}
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::{Deserialize, Serialize};
+		let Rest = [&Each.When, &Each.Recovery, &Each.Gate];
 
-use crate::Table;
+		if Rest.iter().any(|Each| Each.is_empty()) {
+			return Err(String::from("error contract is missing a field"));
+		}
 
-pub const SCHEMA:&str = "Land.Knowledge.Error/dev";
-
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	pub Id:String,
-
-	pub Boundary:String,
-
-	pub Kind:String,
-
-	pub Code:String,
-
-	/// The state/transition where this error can be raised.
-	pub When:String,
-
-	pub Recovery:String,
-
-	pub Gate:String,
+		Ok(())
+	},
+	Message: "every error contract has id, boundary, kind, code, when, recovery and gate",
 }
 
-impl Type {
-	pub fn Key(&self) -> String { self.Id.clone() }
-}
-
-pub fn Defaults() -> Vec<Type> {
+fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Row(
 			"Document.SaveError",
@@ -163,74 +172,4 @@ fn Row(
 
 		Gate:String::from("cargo test -p Build"),
 	}
-}
-
-pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At =
-			Write.open_table(Table::Error).map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Rows {
-			if Each.Id.is_empty()
-				|| Each.Boundary.is_empty()
-				|| Each.Kind.is_empty()
-				|| Each.Code.is_empty()
-			{
-				return Err(String::from(
-					"an error needs an id, boundary, kind and code",
-				));
-			}
-
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Rows.len())
-}
-
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let mut Out:Vec<Type> = Vec::new();
-
-	if let Ok(At) = Read.open_table(Table::Error) {
-		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
-			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
-
-			let One:Type =
-				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
-					format!("error `{}`: {Problem}", Key.value())
-				})?;
-
-			Out.push(One);
-		}
-	}
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
 }

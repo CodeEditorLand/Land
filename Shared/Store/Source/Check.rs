@@ -88,7 +88,7 @@ macro_rules! Rows {
 }
 
 pub fn Defaults() -> Vec<Type> {
-	Rows! {
+	let mut Out = Rows! {
 		("Rails_Current", "Shared/Store::Rail", &["Rail", "Capability", "Composition", "Route", "Selection"], "rails equal Rail::Reduce for the active selection"),
 
 		("Subscription_Consistent", "Shared/Store::Subscription", &["Subscription", "Capability", "Rail"], "every compiled capability has a rail and a Cfg subscription"),
@@ -121,8 +121,58 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Machine_Terminal_States", "Shared/Store::Machine", &["Machine"], "every machine has an initial state and at least one terminal state (a state with no outgoing transition)"),
 
-		("Error_Consistent", "Shared/Store::Error", &["Error"], "every error contract has id, boundary, kind, code, when, recovery and gate"),
-	}
+		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
+
+		("Every_Check_Has_An_Evaluator", "Shared/Store::Check", &["Check"], "every declared check id has an evaluator in Check::Run"),
+	};
+
+	Out.extend(Derive());
+
+	Out
+}
+
+/// Checks derived from the family declarations: one `<Family>_Consistent` row
+/// per `Family!` declaration, so a family cannot be added without its check.
+pub fn Derive() -> Vec<Type> {
+	crate::Family::All()
+		.into_iter()
+		.map(|Each| Type {
+			Id:Each.Check.to_string(),
+
+			Subject:Each.Subject.to_string(),
+
+			Reads:Each.Reads.iter().map(|One| One.to_string()).collect(),
+
+			Severity:String::from("Error"),
+
+			Message:Each.Message.to_string(),
+		})
+		.collect()
+}
+
+/// The check ids `Check::Run` has an evaluator for. Family-derived checks are
+/// evaluated by the generic family loop and need no entry here.
+pub fn Evaluators() -> &'static [&'static str] {
+	&[
+		"Rails_Current",
+		"Subscription_Consistent",
+		"Manifest_Consistent",
+		"Keys_Consistent",
+		"Feature_Consistent",
+		"Need_Consistent",
+		"Check_Consistent",
+		"Reducer_Consistent",
+		"Route_Consistent",
+		"Requirement_Consistent",
+		"Capability_Consistent",
+		"Composition_Consistent",
+		"Projection_Tables",
+		"Terminal_Consistent",
+		"Every_Exit_Is_Modelled",
+		"Machine_Terminal_States",
+		"Every_Family_Has_A_Consistent_Check",
+		"Every_Check_Has_An_Evaluator",
+	]
 }
 
 fn One(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagnostic {
@@ -708,24 +758,12 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	for Each_Error in crate::Error::Read(Store).unwrap_or_default() {
-		let Fields = [
-			&Each_Error.Id,
-			&Each_Error.Boundary,
-			&Each_Error.Kind,
-			&Each_Error.Code,
-			&Each_Error.When,
-			&Each_Error.Recovery,
-			&Each_Error.Gate,
-		];
-
-		if Fields.iter().any(|Each| Each.is_empty()) {
-			Out.push(One(
-				"Error_Consistent",
-				&Each_Error.Id,
-				"Error",
-				"error contract is missing a field",
-			));
+	// One generic pass over the declared families: each family's `Consistent`
+	// returns the rows that fail its validation, and the check id is the
+	// family's derived `<Family>_Consistent`.
+	for Family in crate::Family::All() {
+		for (Subject, Why) in (Family.Consistent)(Store).unwrap_or_default() {
+			Out.push(One(Family.Check, &Subject, "Error", &Why));
 		}
 	}
 
@@ -737,6 +775,38 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Declared_Checks:std::collections::BTreeSet<String> =
 		Defaults().into_iter().map(|Each| Each.Id).collect();
+
+	for Family in crate::Family::All() {
+		if !Declared_Checks.contains(Family.Check) {
+			Out.push(One(
+				"Every_Family_Has_A_Consistent_Check",
+				Family.Name,
+				"Error",
+				"family has no derived consistent check",
+			));
+		}
+	}
+
+	let Evaluated:std::collections::BTreeSet<String> = Evaluators()
+		.iter()
+		.map(|Each| Each.to_string())
+		.chain(
+			crate::Family::All()
+				.into_iter()
+				.map(|Each| Each.Check.to_string()),
+		)
+		.collect();
+
+	for Each in Defaults() {
+		if !Evaluated.contains(&Each.Id) {
+			Out.push(One(
+				"Every_Check_Has_An_Evaluator",
+				&Each.Id,
+				"Error",
+				"declared check has no evaluator in Check::Run",
+			));
+		}
+	}
 
 	for Missing in Declared_Checks.difference(&Stored_Checks) {
 		Out.push(One(
