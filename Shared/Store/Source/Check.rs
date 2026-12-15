@@ -112,6 +112,8 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Every_State_Enum_Is_Modelled", "Shared/Store::StateFamily", &["StateFamily"], "every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line"),
 
+		("Every_State_Event_Is_Modelled", "Shared/Store::Event", &["Event"], "every Event row matches an onDid* member at its module and line in the pinned source"),
+
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
 
 		("Every_Check_Has_An_Evaluator", "Shared/Store::Check", &["Check"], "every declared check id has an evaluator in Check::Run"),
@@ -164,6 +166,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_Exit_Is_Modelled",
 		"Machine_Terminal_States",
 		"Every_State_Enum_Is_Modelled",
+		"Every_State_Event_Is_Modelled",
 		"Every_Family_Has_A_Consistent_Check",
 		"Every_Check_Has_An_Evaluator",
 	]
@@ -671,6 +674,43 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						));
 					}
 				}
+			}
+		}
+	}
+
+	// Every Event row still names a real `onDid*` member at its module and line
+	// in the pinned source.
+	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
+
+		let mut Cache:std::collections::HashMap<String, Vec<String>> =
+			std::collections::HashMap::new();
+
+		for Each in crate::Event::Read(Store).unwrap_or_default() {
+			let Lines = Cache.entry(Each.Module.clone()).or_insert_with(|| {
+				std::fs::read_to_string(Vs.join(&Each.Module))
+					.map(|Text| {
+						Text.lines().map(|Line| Line.to_string()).collect()
+					})
+					.unwrap_or_default()
+			});
+
+			let Index = Each.Line.saturating_sub(1) as usize;
+
+			let Found = Lines
+				.get(Index)
+				.is_some_and(|Line| Line.contains(&Each.Name));
+
+			if !Found {
+				Out.push(One(
+					"Every_State_Event_Is_Modelled",
+					&format!(
+						"{}:{}#{}",
+						Each.Module, Each.Line, Each.Name
+					),
+					"Error",
+					"event row does not match the source at its module and line",
+				));
 			}
 		}
 	}

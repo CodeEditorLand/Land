@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `44c6a1c61e8236e16c8eb30d7bc1e7563f09780db29ddce7c314d7a9582b2969`
+digest: `6d344645731e7e4d2bc655a23752e524830b7749a21cb8ea45b4ccc74ca7ad32`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -16,6 +16,7 @@ digest: `44c6a1c61e8236e16c8eb30d7bc1e7563f09780db29ddce7c314d7a9582b2969`
 | Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | Every_Family_Has_A_Consistent_Check | Shared/Store::Family | Error | every declared family has a derived consistent check in the Check table |
 | Every_State_Enum_Is_Modelled | Shared/Store::StateFamily | Error | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
+| Every_State_Event_Is_Modelled | Shared/Store::Event | Error | every Event row matches an onDid* member at its module and line in the pinned source |
 | Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
 | Keys_Consistent | Shared/Store::Keys | Error | the Keys table equals Keys::Collect (no missing or stale key) |
 | Machine_Terminal_States | Shared/Store::Machine | Error | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
