@@ -554,6 +554,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			"ExitRequested",
 			"start_kill(",
 			"expect(\"FATAL",
+			"Shutdown::Exit::Fn(",
 		];
 
 		for Element in ["Element/Mountain/Source", "Element/SideCar/Source", "Element/Cocoon/Source"] {
@@ -565,6 +566,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				let Ok(Text) = std::fs::read_to_string(&File) else { continue };
 
 				let Relative = File.strip_prefix(Root).unwrap_or(&File).display().to_string();
+
+				if Relative.ends_with("Binary/Shutdown/Exit.rs") {
+					continue;
+				}
 
 				for (Index, Line) in Text.lines().enumerate() {
 					if Line.trim_start().starts_with("//") {
