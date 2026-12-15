@@ -129,16 +129,18 @@ pub fn Defaults() -> Vec<Type> {
 pub fn Derive() -> Vec<Type> {
 	crate::Family::All()
 		.into_iter()
-		.map(|Each| Type {
-			Id:Each.Check.to_string(),
+		.map(|Each| {
+			Type {
+				Id:Each.Check.to_string(),
 
-			Subject:Each.Subject.to_string(),
+				Subject:Each.Subject.to_string(),
 
-			Reads:Each.Reads.iter().map(|One| One.to_string()).collect(),
+				Reads:Each.Reads.iter().map(|One| One.to_string()).collect(),
 
-			Severity:String::from("Error"),
+				Severity:String::from("Error"),
 
-			Message:Each.Message.to_string(),
+				Message:Each.Message.to_string(),
+			}
 		})
 		.collect()
 }
@@ -744,9 +746,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		.iter()
 		.map(|Each| Each.to_string())
 		.chain(
-			crate::Family::All()
-				.into_iter()
-				.map(|Each| Each.Check.to_string()),
+			crate::Family::All().into_iter().map(|Each| Each.Check.to_string()),
 		)
 		.collect();
 
