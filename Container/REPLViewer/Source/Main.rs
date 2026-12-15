@@ -570,6 +570,10 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 
 	let mut TotalDuration = 0u64;
 
+	let mut StoreSpans = 0usize;
+
+	let mut RestSpans = 0usize;
+
 	for Session in Ordered {
 		let Cmds = Commands(Session);
 
@@ -584,6 +588,16 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 		}
 
 		TotalSpans += Session.Spans.len();
+
+		for SpanRow in &Session.Spans {
+			match SpanRow.Service.as_str() {
+				"land-editor-store" => StoreSpans += 1,
+
+				"land-editor-rest" => RestSpans += 1,
+
+				_ => {},
+			}
+		}
 
 		if Session.Root.is_some() {
 			RootCount += 1;
@@ -620,8 +634,8 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 	));
 
 	Out.push_str(&format!(
-		"<div class=\"flex flex-col gap-gutter-xs\"><span class=\"font-mono text-mono-sm text-light-on-surface-variant uppercase\">SPANS CAPTURED</span><span class=\"font-headline text-headline-lg text-light-on-surface tabular-nums\">{}</span><span class=\"font-mono text-mono-sm text-light-on-surface-variant\">ROOT: REPL.SESSION · {} ·········</span></div>",
-		TotalSpans, RootCount
+		"<div class=\"flex flex-col gap-gutter-xs\"><span class=\"font-mono text-mono-sm text-light-on-surface-variant uppercase\">SPANS CAPTURED</span><span class=\"font-headline text-headline-lg text-light-on-surface tabular-nums\">{}</span><span class=\"font-mono text-mono-sm text-light-on-surface-variant\">ROOT {} · STORE {} · REST {} ·········</span></div>",
+		TotalSpans, RootCount, StoreSpans, RestSpans
 	));
 
 	Out.push_str(&format!(
@@ -634,10 +648,8 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 	let mut Stream:Vec<(u64, String, CommandRow)> = Vec::new();
 
 	for Session in Ordered {
-		let Short:String = Session.Trace.chars().take(8).collect();
-
 		for Command in Commands(Session) {
-			Stream.push((Command.Time, Short.clone(), Command));
+			Stream.push((Command.Time, Session.Trace.clone(), Command));
 		}
 	}
 
@@ -656,8 +668,10 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 		Out.push_str("<div class=\"font-mono text-mono-sm text-light-on-surface-variant\">waiting for commands <span class=\"text-light-on-surface\">▌</span></div>");
 	}
 
-	for (Time, Short, Command) in &Stream {
+	for (Time, Trace, Command) in &Stream {
 		let CommandError = Command.Outcome == "error";
+
+		let Short:String = Trace.chars().take(8).collect();
 
 		let Timing = match Command.Duration.is_empty() {
 			true => match CommandError {
@@ -678,7 +692,7 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 		};
 
 		Out.push_str(&format!(
-			"<div class=\"flex items-baseline justify-between gap-gutter-md{}\"><span class=\"font-mono text-mono-md{}\"><span class=\"text-light-on-surface-variant\">{} · {} </span>land&gt; {} {}</span><span class=\"font-mono text-mono-sm tabular-nums shrink-0{}\">{}</span></div>",
+			"<div class=\"flex items-baseline justify-between gap-gutter-md{}\"><span class=\"font-mono text-mono-md{}\"><a href=\"/?session={}&filter={}\" class=\"text-light-on-surface-variant hover:underline\">{} · {} </a>land&gt; {} {}</span><span class=\"font-mono text-mono-sm tabular-nums shrink-0{}\">{}</span></div>",
 			match CommandError {
 				true => " bg-light-on-surface text-light-surface px-gutter-xs",
 
@@ -689,8 +703,10 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 
 				false => " text-light-on-surface",
 			},
+			Escape(Trace),
+			Filter_Query,
 			Clock(*Time),
-			Escape(Short),
+			Escape(&Short),
 			Escape(&Command.Command),
 			Escape(&Command.Args),
 			match CommandError {
@@ -975,6 +991,52 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 
 			Out.push_str("</div>");
 
+			let mut Logs:Vec<&LogRow> = Session.Logs.iter().collect();
+
+			Logs.sort_by_key(|Each| Each.Time);
+
+			Out.push_str(&format!(
+				"<div class=\"flex flex-col gap-gutter-sm\"><h3 class=\"font-title text-title-md text-light-on-surface uppercase\">Logs <span class=\"font-mono text-mono-sm text-light-on-surface-variant normal-case\">({} record(s) · all services)</span></h3>",
+				Logs.len()
+			));
+
+			if Logs.is_empty() {
+				Out.push_str("<div class=\"font-mono text-mono-sm text-light-on-surface-variant\">no log records in this trace</div>");
+			} else {
+				Out.push_str("<div class=\"w-full overflow-x-auto bg-light-surface\"><table class=\"w-full border-collapse text-left\"><thead><tr class=\"bg-light-surface-container-low\"><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">time</th><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">severity</th><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">service</th><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">body</th></tr></thead><tbody>");
+
+				for Log in Logs {
+					let LogError = Log.Severity == "ERROR";
+
+					Out.push_str(&format!(
+						"<tr class=\"{}\"><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md{} tabular-nums\">{}</td><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md\">{}</td><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md{}\">{}</td><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md\">{}</td></tr>",
+						match LogError {
+							true => "bg-light-on-surface text-light-surface",
+
+							false => "hover:bg-light-surface-container-low transition-colors duration-state-change",
+						},
+						match LogError {
+							true => "",
+
+							false => " text-light-on-surface-variant",
+						},
+						Clock(Log.Time),
+						Escape(&Log.Severity),
+						match LogError {
+							true => "",
+
+							false => " text-light-on-surface-variant",
+						},
+						Escape(&Log.Service),
+						Escape(&Log.Body)
+					));
+				}
+
+				Out.push_str("</tbody></table></div>");
+			}
+
+			Out.push_str("</div>");
+
 			Out.push_str(&format!(
 				"<div class=\"flex flex-col gap-gutter-sm\"><div class=\"flex items-center justify-between\"><h3 class=\"font-title text-title-md text-light-on-surface uppercase\">Spans</h3><span class=\"font-mono text-mono-sm text-light-on-surface-variant tabular-nums\">0.00 MS - {}</span></div><div class=\"bg-light-surface py-gutter-sm flex flex-col gap-gutter-sm\">",
 				Millis(Session.Start, Session.End).to_uppercase()
@@ -996,15 +1058,33 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 					* 100.0)
 					.clamp(0.2, 100.0 - Left);
 
+				let mut Depth = 0usize;
+
+				let mut Parent = SpanRow.Parent.clone();
+
+				while !Parent.is_empty() && Depth < 8 {
+					match Session.Spans.iter().find(|Each| Each.Span == Parent) {
+						Some(Found) => {
+							Depth += 1;
+
+							Parent = Found.Parent.clone();
+						},
+
+						None => break,
+					}
+				}
+
 				Out.push_str(&format!(
-					"<div class=\"grid grid-cols-1 sm:grid-cols-[14rem_1fr_5.5rem] items-center gap-gutter-md\"><div class=\"font-mono text-mono-md text-light-on-surface truncate\" title=\"{}\">{}{}</div><div class=\"h-3 bg-light-surface-container rounded-none relative overflow-hidden\"><div class=\"absolute top-0 bottom-0 {} rounded-none\" style=\"left: {:.2}%; width: {:.2}%;\"></div></div><div class=\"font-mono text-mono-sm{} text-right tabular-nums\">{}</div>",
+					"<div class=\"grid grid-cols-1 sm:grid-cols-[14rem_1fr_5.5rem] items-center gap-gutter-md\"><div class=\"font-mono text-mono-md text-light-on-surface truncate\" title=\"{}\" style=\"padding-left:{}px\">{}{}<span class=\"text-light-on-surface-variant\"> {}</span></div><div class=\"h-3 bg-light-surface-container rounded-none relative overflow-hidden\"><div class=\"absolute top-0 bottom-0 {} rounded-none\" style=\"left: {:.2}%; width: {:.2}%;\"></div></div><div class=\"font-mono text-mono-sm{} text-right tabular-nums\">{}</div>",
 					Escape(&SpanRow.Name),
+					Depth * 12,
 					Escape(&SpanRow.Name),
 					match SpanError {
 						true => " [ERR]",
 
 						false => "",
 					},
+					Escape(&SpanRow.Service),
 					match SpanError {
 						true => "bg-light-on-surface",
 
