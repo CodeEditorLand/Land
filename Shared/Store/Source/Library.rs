@@ -55,6 +55,8 @@ pub mod Keys;
 
 pub mod Need;
 
+pub mod Terminal;
+
 pub mod Eval;
 
 pub mod Emit;

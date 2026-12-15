@@ -179,6 +179,19 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			}
 		},
 
+		"Terminal" => {
+			let Rows = crate::Terminal::Read(Store)?;
+
+			match Rows.iter().find(|Each| Each.Id == Id) {
+				Some(One) => Out.push_str(&format!(
+					"Terminal {} owner={} kind={} trigger={} code={} cleanup={} gate={}",
+					One.Id, One.Owner, One.Kind, One.Trigger, One.Code, One.Cleanup.join(" -> "), One.Gate
+				)),
+
+				None => Out.push_str(&format!("eval: terminal `{Id}` is absent")),
+			}
+		},
+
 		"Need" => {
 			let Rows = crate::Need::Read(Store)?;
 

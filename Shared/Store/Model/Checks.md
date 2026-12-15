@@ -3,13 +3,14 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `10b2b1d560a705609c6c2554694fc7e9a40fc33bdb752795919b1b340b7eb17b`
+digest: `522145e5624838930fe62b1ba6cd3f2bd7e1458d0a03b76ec722092227c1a221`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
 | Capability_Consistent | Shared/Store::Capability | Error | every capability has an id and provider; a compiled capability has a feature name and tokens |
 | Check_Consistent | Shared/Store::Check | Error | the Check table equals Check::Defaults() ids |
 | Composition_Consistent | Shared/Store::Composition | Error | every composition has an id and capabilities, and names existing capabilities |
+| Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
 | Keys_Consistent | Shared/Store::Keys | Error | the Keys table equals Keys::Collect (no missing or stale key) |
 | Manifest_Consistent | Shared/Store::Manifest | Error | manifest equals Derive_From_Rails for the active composition |
@@ -20,3 +21,4 @@ digest: `10b2b1d560a705609c6c2554694fc7e9a40fc33bdb752795919b1b340b7eb17b`
 | Requirement_Consistent | Shared/Store::Requirement | Error | every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived) |
 | Route_Consistent | Shared/Store::Route | Error | every route names a handler and owner, and an existing capability when set |
 | Subscription_Consistent | Shared/Store::Subscription | Error | every compiled capability has a rail and a Cfg subscription |
+| Terminal_Consistent | Shared/Store::Terminal | Error | every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps |

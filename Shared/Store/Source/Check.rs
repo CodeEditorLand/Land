@@ -113,6 +113,8 @@ pub fn Defaults() -> Vec<Type> {
 		("Composition_Consistent", "Shared/Store::Composition", &["Composition", "Capability"], "every composition has an id and capabilities, and names existing capabilities"),
 
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
+		("Terminal_Consistent", "Shared/Store::Terminal", &["Terminal"], "every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps"),
+		("Every_Exit_Is_Modelled", "Shared/Store::Terminal", &["Terminal"], "every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line"),
 	}
 }
 
@@ -513,6 +515,69 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					},
 
 					_ => {},
+				}
+			}
+		}
+	}
+
+	let Terminals = crate::Terminal::Read(Store).unwrap_or_default();
+
+	for Terminal in &Terminals {
+		let Fields = [&Terminal.Id, &Terminal.Owner, &Terminal.Kind, &Terminal.Trigger, &Terminal.Code, &Terminal.Gate];
+
+		if Fields.iter().any(|Each| Each.is_empty()) || Terminal.Cleanup.iter().any(|Each| Each.is_empty()) {
+			Out.push(One("Terminal_Consistent", &Terminal.Id, "Error", "terminal is missing a field or has an empty cleanup step"));
+		}
+	}
+
+	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+		fn Walk(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
+			if let Ok(Entries) = std::fs::read_dir(Dir) {
+				for Entry in Entries.flatten() {
+					let Path = Entry.path();
+
+					if Path.is_dir() {
+						Walk(&Path, Out);
+					} else if Path.extension().is_some_and(|Each| Each == "rs" || Each == "ts") {
+						Out.push(Path);
+					}
+				}
+			}
+		}
+
+		let Patterns = [
+			"process::exit(",
+			"process.exit(",
+			"ApplicationHandle.exit(",
+			"app_handle.exit(",
+			"app_handle_clone.exit(",
+			"ExitRequested",
+			"start_kill(",
+			"expect(\"FATAL",
+		];
+
+		for Element in ["Element/Mountain/Source", "Element/SideCar/Source", "Element/Cocoon/Source"] {
+			let mut Files = Vec::new();
+
+			Walk(&Root.join(Element), &mut Files);
+
+			for File in Files {
+				let Ok(Text) = std::fs::read_to_string(&File) else { continue };
+
+				let Relative = File.strip_prefix(Root).unwrap_or(&File).display().to_string();
+
+				for (Index, Line) in Text.lines().enumerate() {
+					if Line.trim_start().starts_with("//") {
+						continue;
+					}
+
+					if Patterns.iter().any(|Each| Line.contains(Each)) {
+						let At = format!("{}:{}", Relative, Index + 1);
+
+						if !Terminals.iter().any(|Each| Each.Trigger == At) {
+							Out.push(One("Every_Exit_Is_Modelled", &At, "Error", "exit boundary is not modelled: add a Terminal row with this trigger"));
+						}
+					}
 				}
 			}
 		}

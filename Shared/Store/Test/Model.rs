@@ -284,6 +284,9 @@ fn the_store_requirements_projection_is_current() {
 		Store::Need::Write(&Store, &Store::Need::Defaults())
 			.expect("writes needs");
 
+		Store::Terminal::Write(&Store, &Store::Terminal::Defaults())
+			.expect("writes terminals");
+
 		let Keys = Store::Keys::Collect(&Store).expect("collects keys");
 
 		Store::Keys::Write(&Store, &Keys).expect("writes keys");

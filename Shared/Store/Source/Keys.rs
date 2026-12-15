@@ -101,6 +101,10 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 		Push("Requirement", &Each.Key(), "Requirement");
 	}
 
+	for Each in crate::Terminal::Read(Store).unwrap_or_default() {
+		Push("Terminal", &Each.Id, "Terminal");
+	}
+
 	for Each in crate::Need::Read(Store).unwrap_or_default() {
 		Push("Need", &Each.Tool, "Need");
 	}

@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `8a08ccc74ef247bc391ce89d8965265bace21e6d7c337a29e8d00ef47942fba5`
+digest: `bb82d22eb177fb3ef5476472f4d5a695a620f5affd315ea2c176342f691f9819`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -46,6 +46,7 @@ digest: `8a08ccc74ef247bc391ce89d8965265bace21e6d7c337a29e8d00ef47942fba5`
 | d83a2a60b4ad | Element/Maintain/Source/Library.rs | Remove literal quine module/command: the loop is the development process (source -> parse -> AST -> graph -> macros -> crates -> REPL -> land/project -> source), not a code artifact; keep StoreNotice::Source! macro as mechanism | landed | cargo test -p Build |
 | 00d71ec85d9c | Element/Maintain/Source/REPL.rs | Tuple: Maintain Model/Features.md projection (store project Maintain; maintain_features_current gate) + REPL feature <id> lookup with rails resolved to states | landed | cargo test -p Build |
 | 03fb0c0e6244 | Element/Maintain/Source/REPL.rs | Tuple: Store::Reducer::Run dispatcher (Rail::Reduce, Manifest::Derive_From_Rails, Check::Run, Cascade::Run; registered-but-unimplemented refused by element/kind; unknown refused) + Cascade::Run registered + REPL reduce delegates | landed | cargo test -p Store --test Model |
+| 0db39e08ce15 | Element/Maintain/Source/REPL.rs | REPL finalize: watch implemented (Change rows since last watch, state in Dispatch); quit/exit handled in Fn loop | landed | cargo test -p Build |
 | 1244897eb0d0 | Element/Maintain/Source/REPL.rs | PROTECT slice 1: Store::Need (tool->Use/Reason/Gate), Keys family Need, Eval Need, REPL needs; ast-grep need seeded | landed | cargo test -p Build |
 | 31ec46f1fd3f | Element/Maintain/Source/REPL.rs | Tuple: Feature rows for DocumentService and Window (Mountain, Rail::Reduce, Mountain/Macro, Rails_Current, Capability rails) + REPL features [filter] | landed | cargo test -p Build |
 | 34b473a177b1 | Element/Maintain/Source/REPL.rs | Tuple: store keys <store> [family] verb + REPL key <needle> lookup + reduce help line fix; Maintain Reductions.md refreshed after Keys::Collect reduction | landed | cargo test -p Build |
@@ -60,6 +61,7 @@ digest: `8a08ccc74ef247bc391ce89d8965265bace21e6d7c337a29e8d00ef47942fba5`
 | 6971ac9d865b | Element/Maintain/Source/REPL.rs | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
 | 6ba135c11a36 | Element/Maintain/Source/REPL.rs | REPL firewall: Store::Firewall Forms! table (name, Action Observe/Reduce/Write, help) -> Classify + generated Help; undeclared form refused before dispatch; REPL Help delegates | landed | cargo test -p Build |
 | 734c032998b6 | Element/Maintain/Source/REPL.rs | Tuple: Mountain Model/Capabilities.md projection (Store::Model::Capabilities; store project Mountain; mountain_capabilities_current gate) + REPL capabilities [filter] | landed | cargo test -p Build |
+| 73859c7997b1 | Element/Maintain/Source/REPL.rs | REPL inventory: what VSCode exposes (derived facts) vs what Land implements (routes/capabilities/features/coverage) | landed | cargo test -p Build |
 | 8f2467402538 | Element/Maintain/Source/REPL.rs | PROTECT slice 2: StoreNotice::Use! emits sealed wrapper (private mod sealed Brand, Token, New, TOOL/CRATE); Maintain Uses.rs Use_ast_grep; REPL uses | landed | cargo test -p Build |
 | 9989be7c7e8c | Element/Maintain/Source/REPL.rs | Tuple: Store::Cascade fixed-point driver (Rail::Reduce -> Manifest::Derive_From_Rails -> Check::Run, max 4 passes, steps named) + REPL cascade command | landed | cargo build -p Store -p Maintain |
 | 9bf6e631e0c6 | Element/Maintain/Source/REPL.rs | Shield as emergent property: remove Store::Shield module/Classify gate; refusal is the exhaustive dispatch fallback; Help generated from ReplCommands! table | landed | cargo test -p Build |
@@ -171,7 +173,8 @@ digest: `8a08ccc74ef247bc391ce89d8965265bace21e6d7c337a29e8d00ef47942fba5`
 | 2075292fd9ab | Shared/Store/Model/Checks.md | PROTECT: Need_Consistent check (Need has Use/reason/gate and a Need key); Checks.md regenerated | landed | cargo test -p Build |
 | 546b982d8216 | Shared/Store/Model/Checks.md | Consistency checks: Check_Consistent, Reducer_Consistent, Route_Consistent; Checks.md regenerated | landed | cargo test -p Build |
 | 9ed3ca399d1d | Shared/Store/Model/Checks.md | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
-| 868a652afd05 | Shared/Store/Model/Diagnostics.md | Consistency checks: Check_Consistent, Reducer_Consistent, Route_Consistent; Checks.md regenerated | landed | cargo test -p Build |
+| e465773009e9 | Shared/Store/Model/Checks.md | Model pipe escaping + Projection_Tables + consistency checks (Declared status, capability feature name); projections regenerated | landed | cargo test -p Build |
+| 868a652afd05 | Shared/Store/Model/Diagnostics.md | Model pipe escaping + Projection_Tables + consistency checks (Declared status, capability feature name); projections regenerated | landed | cargo test -p Build |
 | 60e249388182 | Shared/Store/Model/Features.md | Type-powered features follow-up: Test/Model seeds Feature defaults only when empty so derived rows survive; Features.md projections regenerated from derived rows | landed | cargo test -p Build |
 | 9ed2f973d5ff | Shared/Store/Model/Features.md | Type-powered features: Feature.Type (VSCode schema module#Name), Feature::Derive from Capability+Route+Schema (holes explicit), Feature::Derive reducer, Feature_Consistent checks Type in Schema, Features.md Type column, REPL type display | landed | cargo test -p Build |
 | ba835186afcb | Shared/Store/Model/Features.md | Tuple: Feature rows for DocumentService and Window (Mountain, Rail::Reduce, Mountain/Macro, Rails_Current, Capability rails) + REPL features [filter] | landed | cargo test -p Build |
@@ -221,6 +224,7 @@ digest: `8a08ccc74ef247bc391ce89d8965265bace21e6d7c337a29e8d00ef47942fba5`
 | f2aaab5c6aa5 | Shared/Store/Source/Channel.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 3329d8c5d40f | Shared/Store/Source/Check.rs | REPL features: Reduction journal + Check/Diagnostic records; Store::Check::Run compiler-style diagnostics (Rails_Current, Subscription_Consistent, Manifest_Consistent); REPL check/diagnostics/reductions; rails/select append Reduction | landed | cargo test -p Store --test Model |
 | 38987a786b70 | Shared/Store/Source/Check.rs | Type-powered features: Feature.Type (VSCode schema module#Name), Feature::Derive from Capability+Route+Schema (holes explicit), Feature::Derive reducer, Feature_Consistent checks Type in Schema, Features.md Type column, REPL type display | landed | cargo test -p Build |
+| 8099d918fbb6 | Shared/Store/Source/Check.rs | Model pipe escaping + Projection_Tables + consistency checks (Declared status, capability feature name); projections regenerated | landed | cargo test -p Build |
 | 8ce79b0c99c9 | Shared/Store/Source/Check.rs | Meaning-aware Feature.Type aliases + Rows! macro for Reducer/Check Defaults + REPL aliases | landed | cargo test -p Build |
 | 96c96179a479 | Shared/Store/Source/Check.rs | Check::Run Feature_Consistent (feature capability/reducer/check/rail exist); REPL diff (rails + manifest drift vs reducer, emulator diff) | landed | cargo test -p Store --test Model |
 | b41b81450ac8 | Shared/Store/Source/Check.rs | PROTECT: Need_Consistent check (Need has Use/reason/gate and a Need key); Checks.md regenerated | landed | cargo test -p Build |
@@ -286,6 +290,7 @@ digest: `8a08ccc74ef247bc391ce89d8965265bace21e6d7c337a29e8d00ef47942fba5`
 | e809c6d9b238 | Shared/Store/Source/Model.rs | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
 | ebca22ff9fc6 | Shared/Store/Source/Model.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | f8909dc80bcd | Shared/Store/Source/Model.rs | Type-powered features: Feature.Type (VSCode schema module#Name), Feature::Derive from Capability+Route+Schema (holes explicit), Feature::Derive reducer, Feature_Consistent checks Type in Schema, Features.md Type column, REPL type display | landed | cargo test -p Build |
+| fa6287ef5772 | Shared/Store/Source/Model.rs | Model pipe escaping + Projection_Tables + consistency checks (Declared status, capability feature name); projections regenerated | landed | cargo test -p Build |
 | 9555b1fd51bd | Shared/Store/Source/Need.rs | PROTECT slice 1: Store::Need (tool->Use/Reason/Gate), Keys family Need, Eval Need, REPL needs; ast-grep need seeded | landed | cargo test -p Build |
 | 44ae5f42ea6f | Shared/Store/Source/Open.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | cf3c818c9936 | Shared/Store/Source/Open.rs | REPL telemetry: shared REPL crate behind REPL feature (Store/Rest cfg-gated default off, Maintain enables), store.open/snapshot spans, rest.compile span/log; product builds compile no REPL code | landed | cargo test -p Store --test Model (3 passed); cargo check -p Store -p Rest (default); cargo build -p Maintain |
@@ -357,6 +362,7 @@ digest: `8a08ccc74ef247bc391ce89d8965265bace21e6d7c337a29e8d00ef47942fba5`
 | fc5e913b8fe6 | Shared/Store/Test/Model.rs | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | 56bc0e5b3738 | Shared/StoreNotice/Source/Library.rs | Format: skip generated Model/*.md (digest-pinned projections); StoreNotice crate-level allow for non_snake_case/dead_code | landed | cargo test -p Build |
 | 85a4b2a3fe2b | Shared/StoreNotice/Source/Library.rs | Remove literal quine module/command: the loop is the development process (source -> parse -> AST -> graph -> macros -> crates -> REPL -> land/project -> source), not a code artifact; keep StoreNotice::Source! macro as mechanism | landed | cargo test -p Build |
+| 8b50323371ff | Shared/StoreNotice/Source/Library.rs | PROTECT: Raw_Use shield rule in both Verify_Ast generators; test raw_use_outside_wrapper_is_refused | landed | cargo test -p Build |
 | 9bc6bb5ec1bd | Shared/StoreNotice/Source/Library.rs | PROTECT slice 2: StoreNotice::Use! emits sealed wrapper (private mod sealed Brand, Token, New, TOOL/CRATE); Maintain Uses.rs Use_ast_grep; REPL uses | landed | cargo test -p Build |
 | c03dc5561483 | Shared/StoreNotice/Source/Library.rs | Emergent! Closed_Forms for REPL; StoreNotice Verify_Ast generated in private mod Shield; Deny_Arm takes Item/At args (macro hygiene); Extern_Block | landed | cargo test -p Build |
 | f638c2da986f | Shared/StoreNotice/Source/Library.rs | Shield-typed proc macro: StoreNotice::Source! runs Verify_Ast (no unsafe fn/impl/trait, no extern block, 20k item budget) and refuses via compile_error at the call site | landed | cargo test -p Build |

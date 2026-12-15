@@ -260,6 +260,31 @@ pub fn Compositions(
 	Render(Element, "Compositions", Revision, &Headers, &Table)
 }
 
+/// Render the Terminal projection.
+pub fn Terminals(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Terminal::Type],
+) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.Owner.clone(),
+				Each.Kind.clone(),
+				Each.Trigger.clone(),
+				Each.Code.clone(),
+				Each.Cleanup.join(" -> "),
+			]
+		})
+		.collect();
+
+	let Headers = ["Id", "Owner", "Kind", "Trigger", "Code", "Cleanup"];
+
+	Render(Element, "Terminals", Revision, &Headers, &Table)
+}
+
 /// Render the Manifest projection.
 pub fn Manifests(
 	Element:&str,

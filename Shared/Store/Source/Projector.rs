@@ -50,6 +50,8 @@ Recipes! {
 
 	Manifest("Manifest"),
 
+	Terminals("Terminals"),
+
 	Rails("Rails"),
 
 	Capabilities("Capabilities"),
@@ -177,6 +179,12 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 			let Rows = crate::Manifest::Read(Store).unwrap_or_default();
 
 			Model::Manifests(Element, "working-tree", &Rows)
+		},
+
+		Recipe::Terminals => {
+			let Rows = crate::Terminal::Read(Store).unwrap_or_default();
+
+			Model::Terminals(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Machines => {

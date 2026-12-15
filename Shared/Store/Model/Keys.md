@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `3f73a4a84e47ae985d631148f0d1e04566122a2ae4ed2e8240a04ebfa56f5e85`
+digest: `b3c43f03e1fa70b49223d0a8bf0b6d64e62cce48629f820cadaa777094f8e3fa`
 
 | Family | Id | Source |
 |---|---|---|
@@ -13,6 +13,7 @@ digest: `3f73a4a84e47ae985d631148f0d1e04566122a2ae4ed2e8240a04ebfa56f5e85`
 | Check | Capability_Consistent | Check |
 | Check | Check_Consistent | Check |
 | Check | Composition_Consistent | Check |
+| Check | Every_Exit_Is_Modelled | Check |
 | Check | Feature_Consistent | Check |
 | Check | Keys_Consistent | Check |
 | Check | Manifest_Consistent | Check |
@@ -23,6 +24,7 @@ digest: `3f73a4a84e47ae985d631148f0d1e04566122a2ae4ed2e8240a04ebfa56f5e85`
 | Check | Requirement_Consistent | Check |
 | Check | Route_Consistent | Check |
 | Check | Subscription_Consistent | Check |
+| Check | Terminal_Consistent | Check |
 | Composition | Desktop+Sky | Composition |
 | Composition | Headless | Composition |
 | Element | Mountain | Capability/Reducer/Feature |
@@ -82,3 +84,19 @@ digest: `3f73a4a84e47ae985d631148f0d1e04566122a2ae4ed2e8240a04ebfa56f5e85`
 | Route | workbench.action.files.save | Route |
 | Route | workbench.action.openWalkthrough | Route |
 | Route | workbench.action.reloadWindow | Route |
+| Terminal | AppBuildPanic | Terminal |
+| Terminal | CocoonBootstrapFatal | Terminal |
+| Terminal | CocoonExit0 | Terminal |
+| Terminal | CocoonFatal1 | Terminal |
+| Terminal | HardKillCocoon | Terminal |
+| Terminal | IpcNativeHostExit | Terminal |
+| Terminal | IpcQuit | Terminal |
+| Terminal | LifecycleShutdown | Terminal |
+| Terminal | PortPanic | Terminal |
+| Terminal | RuntimePanic | Terminal |
+| Terminal | ShutdownExit | Terminal |
+| Terminal | SidecarDownloadFatal | Terminal |
+| Terminal | SidecarFatal | Terminal |
+| Terminal | WindowBuildPanic | Terminal |
+| Terminal | WindowClose | Terminal |
+| Terminal | WindowUrlPanic | Terminal |

@@ -113,6 +113,10 @@ pub const Selection:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Reduction:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Reduction");
 
+/// One terminal state: owner, kind, trigger, code, cleanup, gate.
+pub const Terminal:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Terminal");
+
 /// One tool need: tool, use wrapper, reason, gate.
 pub const Need:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Need");
