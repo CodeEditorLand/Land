@@ -96,14 +96,7 @@ pub fn Fn(
 
 	// Open when the store exists, create it when it does not: `create` alone
 	// would truncate a store that already holds other Elements' artefacts.
-	let Inner = match redb::Database::open(Store) {
-		Ok(Each) => Each,
-
-		Err(_) => {
-			redb::Database::create(Store)
-				.map_err(|Each| format!("{}: {Each}", Store.display()))?
-		},
-	};
+	let Inner = crate::Open::Write(Store)?;
 
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
@@ -144,8 +137,7 @@ pub fn Forget(Store:&Path, Element:&str, Kind:&str) -> Result<bool, String> {
 		return Ok(false);
 	}
 
-	let Inner =
-		redb::Database::open(Store).map_err(|Each| format!("{Each}"))?;
+	let Inner = crate::Open::Write(Store)?;
 
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 

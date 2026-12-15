@@ -42,8 +42,7 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 		));
 	}
 
-	let Inner =
-		redb::Database::open(Store).map_err(|Each| format!("{Each}"))?;
+	let Inner = crate::Open::Read(Store)?;
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 
