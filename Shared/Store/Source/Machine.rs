@@ -260,20 +260,13 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 
-	let mut Out:Vec<Type> = Vec::new();
+	let Rows = crate::Rows::Bytes(&Read, Table::Machine)?;
 
-	if let Ok(At) = Read.open_table(Table::Machine) {
-		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
-			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
-
-			let One:Type =
-				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
-					format!("machine `{}`: {Problem}", Key.value())
-				})?;
-
-			Out.push(One);
-		}
-	}
+	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
+		serde_json::from_slice(Bytes).map_err(|Problem| {
+			format!("machine `{}`: {Problem}", Key)
+		})
+	})?;
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
