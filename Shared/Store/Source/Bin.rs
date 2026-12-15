@@ -541,8 +541,24 @@ fn Project(Arguments:&[String]) {
 			}
 		},
 
+		"Maintain" => {
+			let Rows = Store::Reduction::Read(Store).unwrap_or_default();
+
+			let Text = Store::Model::Reductions("Maintain", "working-tree", &Rows);
+
+			match Store::Model::Write(Dir, "Reductions.md", &Text) {
+				Ok(At) => println!("project\tprojected {}", At.display()),
+
+				Err(Why) => {
+					eprintln!("store: {Why}");
+
+					std::process::exit(1);
+				},
+			}
+		},
+
 		Other => {
-			eprintln!("store: unknown element `{Other}` (expected `Mountain`, `Cocoon`, `Wind` or `Sky`)");
+			eprintln!("store: unknown element `{Other}` (expected `Mountain`, `Cocoon`, `Wind`, `Sky` or `Maintain`)");
 
 			std::process::exit(1);
 		},
