@@ -40,6 +40,20 @@ enum Recipe {
 
 	Channels,
 
+	Compositions,
+
+	Manifests,
+
+	Machines,
+
+	States,
+
+	Touches,
+
+	Subscriptions,
+
+	Selections,
+
 	Reducers,
 
 	Reductions,
@@ -73,6 +87,20 @@ fn Recipe_Of(Stem:&str) -> Option<Recipe> {
 		"Services" => Some(Recipe::Services),
 
 		"Channels" => Some(Recipe::Channels),
+
+		"Compositions" => Some(Recipe::Compositions),
+
+		"Manifests" => Some(Recipe::Manifests),
+
+		"Machines" => Some(Recipe::Machines),
+
+		"States" => Some(Recipe::States),
+
+		"Touches" => Some(Recipe::Touches),
+
+		"Subscriptions" => Some(Recipe::Subscriptions),
+
+		"Selections" => Some(Recipe::Selections),
 
 		"Reducers" => Some(Recipe::Reducers),
 
@@ -154,6 +182,48 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 			let Rows = crate::Channel::Read(Store).unwrap_or_default();
 
 			Model::Channels(Element, "working-tree", &Rows)
+		},
+
+		Recipe::Compositions => {
+			let Rows = crate::Composition::Read(Store).unwrap_or_default();
+
+			Model::Compositions(Element, "working-tree", &Rows)
+		},
+
+		Recipe::Manifests => {
+			let Rows = crate::Manifest::Read(Store).unwrap_or_default();
+
+			Model::Manifests(Element, "working-tree", &Rows)
+		},
+
+		Recipe::Machines => {
+			let Rows = crate::Machine::Read(Store).unwrap_or_default();
+
+			Model::Machines(Element, "working-tree", &Rows)
+		},
+
+		Recipe::States => {
+			let Rows = crate::Machine::Read(Store).unwrap_or_default();
+
+			Model::States(Element, "working-tree", &Rows)
+		},
+
+		Recipe::Touches => {
+			let Rows = crate::Rail::Read_Touches(Store).unwrap_or_default();
+
+			Model::Touches(Element, "working-tree", &Rows)
+		},
+
+		Recipe::Subscriptions => {
+			let Rows = crate::Subscription::Read(Store).unwrap_or_default();
+
+			Model::Subscriptions(Element, "working-tree", &Rows)
+		},
+
+		Recipe::Selections => {
+			let Rows = crate::Selection::Read(Store).unwrap_or_default();
+
+			Model::Selections(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Reducers => {
