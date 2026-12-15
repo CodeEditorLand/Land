@@ -3,10 +3,10 @@
 # Store - Features
 
 revision: `working-tree`
-digest: `3f384fbb31a419cead6a0bc952640f03e5e31d0886ec4a33962c87ab00b4d29d`
+digest: `a71bc33d303139100c50e85b85f795018e545d51556f0d094f446f1cebe4c61f`
 
 | Id | Element | Capability | Reducer | Macro | Type | Rails |
 |---|---|---|---|---|---|---|
-| CommandRelay | Sky | CommandRelay | Rail::Reduce | Sky/Macro | hole | Capability/CommandRelay,Route/workbench.action.closeActiveEditor |
-| DocumentService | Mountain | DocumentService | Rail::Reduce | Mountain/Macro | hole | Capability/DocumentService |
+| CommandRelay | Wind | CommandRelay | Rail::Reduce | Wind/Macro | vs/platform/commands/common/commands.ts#ICommandService | Capability/CommandRelay,Route/workbench.action.closeActiveEditor |
+| DocumentService | Wind | DocumentService | Rail::Reduce | Wind/Macro | vs/platform/files/common/files.ts#IFileService | Capability/DocumentService |
 | Window | Sky | Window | Rail::Reduce | Sky/Macro | vs/workbench/contrib/chat/common/levelUp/illustrations/worktrees.ts#Window | Capability/Window |
