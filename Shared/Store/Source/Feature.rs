@@ -56,64 +56,6 @@ impl Type {
 	}
 }
 
-/// The authored features.
-pub fn Defaults() -> Vec<Type> {
-	vec![Type {
-		Id:String::from("CommandRelay"),
-
-		Element:String::from("Mountain"),
-
-		Capability:String::from("CommandRelay"),
-
-		Reducer:String::from("Rail::Reduce"),
-
-		Macro:String::from("Mountain/Macro"),
-
-		Checks:vec![String::from("Rails_Current")],
-
-		Rails:vec![
-			String::from("Capability/CommandRelay"),
-			String::from("Route/workbench.action.closeActiveEditor"),
-		],
-
-		Type:String::new(),
-	},
-	Type {
-		Id:String::from("DocumentService"),
-
-		Element:String::from("Mountain"),
-
-		Capability:String::from("DocumentService"),
-
-		Reducer:String::from("Rail::Reduce"),
-
-		Macro:String::from("Mountain/Macro"),
-
-		Checks:vec![String::from("Rails_Current")],
-
-		Rails:vec![String::from("Capability/DocumentService")],
-
-		Type:String::new(),
-	},
-	Type {
-		Id:String::from("Window"),
-
-		Element:String::from("Mountain"),
-
-		Capability:String::from("Window"),
-
-		Reducer:String::from("Rail::Reduce"),
-
-		Macro:String::from("Mountain/Macro"),
-
-		Checks:vec![String::from("Rails_Current")],
-
-		Rails:vec![String::from("Capability/Window")],
-
-		Type:String::new(),
-	}]
-}
-
 /// Derive Feature rows from the VSCode declarations (`Store::Schema`) and the
 /// capabilities/routes the build already records. The VSCode type is the power
 /// source: a capability id is resolved to a declaration named `Id` or `I{Id}`;
