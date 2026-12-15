@@ -34,8 +34,6 @@ services:
             - Land-REPL-Telemetry:/var/lib/otel
         depends_on:
             - Jaeger
-            - Tempo
-            - Loki
             - Viewer
 
     Viewer:
@@ -53,6 +51,7 @@ services:
 
     Tempo:
         image: grafana/tempo:latest
+        profiles: ["grafana"]
         container_name: Land-REPL-Tempo
         restart: unless-stopped
         command: ["-config.file=/etc/tempo/Tempo.yaml"]
@@ -62,6 +61,7 @@ services:
 
     Loki:
         image: grafana/loki:latest
+        profiles: ["grafana"]
         container_name: Land-REPL-Loki
         restart: unless-stopped
         command: ["-config.file=/etc/loki/Loki.yaml"]
