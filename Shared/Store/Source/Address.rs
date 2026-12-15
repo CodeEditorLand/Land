@@ -2,30 +2,34 @@
 //!
 //! ## What this is
 //!
-//! One convention for an artefact's address: **relative to the Land root**, with
-//! `/` separators - `Element/Rest/Target/Microsoft/VSCode`, never `../Rest/...`.
+//! One convention for an artefact's address: **relative to the Land root**,
+//! with `/` separators - `Element/Rest/Target/Microsoft/VSCode`, never
+//! `../Rest/...`.
 //!
 //! ## Why it exists
 //!
 //! A record is read by a consumer that did not run where the producer ran.
 //! Measured 2026-12-15: `Rest` published `../Rest/Target/Microsoft/VSCode`
 //! (relative to `Element/Output`) while `Sky` published `Target` (relative to
-//! `Element/Sky`). Both named real trees, yet neither could be resolved by anyone
-//! else: the digest was evidence, but the address was not locatable - half a
-//! record.
+//! `Element/Sky`). Both named real trees, yet neither could be resolved by
+//! anyone else: the digest was evidence, but the address was not locatable -
+//! half a record.
 //!
 //! ## What it refuses
 //!
-//! - An address outside the Land root: a record pointing out of the workspace is
-//!   refused by name rather than recorded, because a consumer resolving it would
-//!   read bytes the workspace does not own.
-//! - An empty address, or one naming the root itself: neither names an artefact.
-//! - A store with no Land root above it falls back to the store's own directory;
-//!   that is what keeps a scratch store and its tree self-contained in tests.
+//! - An address outside the Land root: a record pointing out of the workspace
+//!   is refused by name rather than recorded, because a consumer resolving it
+//!   would read bytes the workspace does not own.
+//! - An empty address, or one naming the root itself: neither names an
+//!   artefact.
+//! - A store with no Land root above it falls back to the store's own
+//!   directory; that is what keeps a scratch store and its tree self-contained
+//!   in tests.
 
 use std::path::{Component, Path, PathBuf};
 
-/// The Land root for one store: the nearest ancestor holding `Element` and `Shared`.
+/// The Land root for one store: the nearest ancestor holding `Element` and
+/// `Shared`.
 pub fn Root(Store:&Path) -> Result<PathBuf, String> {
 	let Absolute = Absolute(Store)?;
 
@@ -40,8 +44,8 @@ pub fn Root(Store:&Path) -> Result<PathBuf, String> {
 		}
 	}
 
-	// A store outside the workspace - a test fixture, a scratch store - is its own
-	// the fixture's tree sits beside its store, which is the same relation
+	// A store outside the workspace - a test fixture, a scratch store - is its
+	// own the fixture's tree sits beside its store, which is the same relation
 	// the real workspace has, one level deeper.
 	Ok(Start)
 }
@@ -62,7 +66,8 @@ pub fn Resolve(Store:&Path, At:&str) -> Result<(PathBuf, String), String> {
 
 	let Relative = Target.strip_prefix(&Root).map_err(|_| {
 		format!(
-			"artefact address `{At}` resolves to `{}`, outside the Land root `{}`: records carry repo-relative addresses",
+			"artefact address `{At}` resolves to `{}`, outside the Land root \
+			 `{}`: records carry repo-relative addresses",
 			Target.display(),
 			Root.display()
 		)
@@ -76,7 +81,8 @@ pub fn Resolve(Store:&Path, At:&str) -> Result<(PathBuf, String), String> {
 
 	if Text.is_empty() {
 		return Err(format!(
-			"artefact address `{At}` names the Land root itself, not an artefact inside it"
+			"artefact address `{At}` names the Land root itself, not an \
+			 artefact inside it"
 		));
 	}
 
@@ -85,10 +91,11 @@ pub fn Resolve(Store:&Path, At:&str) -> Result<(PathBuf, String), String> {
 
 /// Locate a **stored** repo-relative address from wherever the reader runs.
 ///
-/// The counterpart of `Resolve`: `Resolve` turns what a producer passed into the
-/// relative text a record stores, and `Locate` turns that text back into a path.
-/// A stored address is resolved against the Land root, never against the reader's
-/// working directory - the reader is another Element, running somewhere else.
+/// The counterpart of `Resolve`: `Resolve` turns what a producer passed into
+/// the relative text a record stores, and `Locate` turns that text back into a
+/// path. A stored address is resolved against the Land root, never against the
+/// reader's working directory - the reader is another Element, running
+/// somewhere else.
 pub fn Locate(Store:&Path, Relative:&str) -> Result<PathBuf, String> {
 	if Relative.is_empty() {
 		return Err(String::from("a record carries no address"));
@@ -102,12 +109,17 @@ pub fn Locate(Store:&Path, Relative:&str) -> Result<PathBuf, String> {
 	// segment is a record this build cannot trust, and resolving it would read
 	// bytes outside the workspace.
 	if One.is_absolute()
-		|| One
-			.components()
-			.any(|Each| matches!(Each, Component::ParentDir | Component::RootDir | Component::Prefix(_)))
-	{
+		|| One.components().any(|Each| {
+			matches!(
+				Each,
+				Component::ParentDir
+					| Component::RootDir
+					| Component::Prefix(_)
+			)
+		}) {
 		return Err(format!(
-			"stored address `{Relative}` is not repo-relative: records carry paths inside the Land root"
+			"stored address `{Relative}` is not repo-relative: records carry \
+			 paths inside the Land root"
 		));
 	}
 
@@ -116,10 +128,10 @@ pub fn Locate(Store:&Path, Relative:&str) -> Result<PathBuf, String> {
 
 /// Make a path absolute and lexically normal, without touching the filesystem.
 ///
-/// Lexical rather than `canonicalize`: the store and the artefact must be resolved
-/// by the same rule even when the artefact does not exist yet (the refusal for an
-/// absent address belongs to `Digest`), and a symlink resolved on one side only
-/// would give one tree two names.
+/// Lexical rather than `canonicalize`: the store and the artefact must be
+/// resolved by the same rule even when the artefact does not exist yet (the
+/// refusal for an absent address belongs to `Digest`), and a symlink resolved
+/// on one side only would give one tree two names.
 fn Absolute(One:&Path) -> Result<PathBuf, String> {
 	let Joined = if One.is_absolute() {
 		One.to_path_buf()
@@ -138,11 +150,11 @@ fn Absolute(One:&Path) -> Result<PathBuf, String> {
 
 	for Each in Joined.components() {
 		match Each {
-			Component::CurDir => {}
+			Component::CurDir => {},
 
 			Component::ParentDir => {
 				Out.pop();
-			}
+			},
 
 			Other => Out.push(Other.as_os_str()),
 		}

@@ -32,6 +32,7 @@ path = "Source/Bin.rs"
 [lib]
 name = "Store"
 path = "Source/Library.rs"
+
 # The tests write a record by hand, to prove a reader refuses one it does not
 # understand - which needs the same redb the crate uses.
 [dev-dependencies]

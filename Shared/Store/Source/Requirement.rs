@@ -2,21 +2,23 @@
 //!
 //! ## What this is
 //!
-//! The `Requirement` table: one record per obligation an Element's plan/schema/selection
-//! generated for a subject - a projection file, a record family, a boundary. Each
-//! requirement names a predicate, the expected value, the gate that decides it, and its
-//! status (`Satisfied` / `Open` / `Refused` / `Waived`).
+//! The `Requirement` table: one record per obligation an Element's
+//! plan/schema/selection generated for a subject - a projection file, a record
+//! family, a boundary. Each requirement names a predicate, the expected value,
+//! the gate that decides it, and its status (`Satisfied` / `Open` / `Refused` /
+//! `Waived`).
 //!
 //! ## Why it exists
 //!
-//! Acceptance criteria written by hand per file drift like any other hand-written
-//! table. The plan that generates a factor also generates the requirement that says
-//! what must hold of it; the gate decides; the receipt records the verdict.
+//! Acceptance criteria written by hand per file drift like any other
+//! hand-written table. The plan that generates a factor also generates the
+//! requirement that says what must hold of it; the gate decides; the receipt
+//! records the verdict.
 //!
 //! ## What it refuses
 //!
-//! - A requirement without a subject or a gate: an obligation nobody can evaluate is
-//!   an opinion, not a requirement.
+//! - A requirement without a subject or a gate: an obligation nobody can
+//!   evaluate is an opinion, not a requirement.
 //! - A partial write: rows and metadata are replaced in one transaction.
 //! - A row that does not decode: reported with its key, never skipped.
 
@@ -60,9 +62,7 @@ pub struct Type {
 
 impl Type {
 	/// The store key: one requirement id per Element.
-	pub fn Key(&self) -> String {
-		format!("{}/{}", self.Element, self.Id)
-	}
+	pub fn Key(&self) -> String { format!("{}/{}", self.Element, self.Id) }
 }
 
 /// Replace the requirement table with the records one derivation produced.
@@ -78,8 +78,10 @@ pub fn Write(
 	let Inner = match redb::Database::open(Store) {
 		Ok(Each) => Each,
 
-		Err(_) => redb::Database::create(Store)
-			.map_err(|Each| format!("{}: {Each}", Store.display()))?,
+		Err(_) => {
+			redb::Database::create(Store)
+				.map_err(|Each| format!("{}: {Each}", Store.display()))?
+		},
 	};
 
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
@@ -89,17 +91,17 @@ pub fn Write(
 			.open_table(Table::Requirement)
 			.map_err(|Each| format!("{Each}"))?;
 
-		let Owners:std::collections::BTreeSet<&str> = Requirements
-			.iter()
-			.map(|Each| Each.Element.as_str())
-			.collect();
+		let Owners:std::collections::BTreeSet<&str> =
+			Requirements.iter().map(|Each| Each.Element.as_str()).collect();
 
-		// Replace only the rows of the Elements being written: another Element's
-		// requirements in the same table must survive.
+		// Replace only the rows of the Elements being written: another
+		// Element's requirements in the same table must survive.
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.filter(|Key| {
 				Key.split('/')
 					.next()
@@ -113,7 +115,8 @@ pub fn Write(
 		}
 
 		for Each in Requirements {
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -155,7 +158,8 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		));
 	}
 
-	let Inner = redb::Database::open(Store).map_err(|Each| format!("{Each}"))?;
+	let Inner =
+		redb::Database::open(Store).map_err(|Each| format!("{Each}"))?;
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 
@@ -165,8 +169,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("requirement `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("requirement `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

@@ -11,30 +11,40 @@
 //! }
 //! ```
 //!
-//! A need is `(producer, kind)` or `(producer, kind, variant)`; omitting the variant
-//! means "any". The macro expands to `pub mod Notice` with `Element`, `Needs` and
-//! `Poll(Store)`.
+//! A need is `(producer, kind)` or `(producer, kind, variant)`; omitting the
+//! variant means "any". The macro expands to `pub mod Notice` with `Element`,
+//! `Needs` and `Poll(Store)`.
 //!
 //! ## Why it exists
 //!
-//! The expansion and the projection (`Store::Derive::Notice`) must be the same shape.
-//! Both call one emitter, `Store::Derive::Tokens`, so there is no second copy to drift:
-//! the macro splices the tokens, and the projection renders the same tokens to text.
+//! The expansion and the projection (`Store::Derive::Notice`) must be the same
+//! shape. Both call one emitter, `Store::Derive::Tokens`, so there is no second
+//! copy to drift: the macro splices the tokens, and the projection renders the
+//! same tokens to text.
 //!
-//! The paths in the expansion name the `Store` crate directly (`::Store::Poll`), so
-//! the calling crate needs `Store` as a dependency and nothing else.
+//! The paths in the expansion name the `Store` crate directly
+//! (`::Store::Poll`), so the calling crate needs `Store` as a dependency and
+//! nothing else.
 //!
 //! ## What it refuses
 //!
-//! - A declaration that is not `Element: "..."` followed by `Needs: [...]`: refused by
-//!   the parser with the expected shape.
-//! - A need that is not a tuple of two or three string literals: refused by name.
-//! - What `Store::Derive::Tokens` refuses - an empty element, an empty producer or kind,
-//!   or an element name that cannot be a string literal: reported at the call site.
+//! - A declaration that is not `Element: "..."` followed by `Needs: [...]`:
+//!   refused by the parser with the expected shape.
+//! - A need that is not a tuple of two or three string literals: refused by
+//!   name.
+//! - What `Store::Derive::Tokens` refuses - an empty element, an empty producer
+//!   or kind, or an element name that cannot be a string literal: reported at
+//!   the call site.
 
 use proc_macro::TokenStream;
-use syn::parse::{Parse, ParseStream};
-use syn::{bracketed, parenthesized, Ident, LitStr, Token};
+use syn::{
+	Ident,
+	LitStr,
+	Token,
+	bracketed,
+	parenthesized,
+	parse::{Parse, ParseStream},
+};
 
 /// One parsed `Notice!` declaration.
 struct Declaration {
@@ -110,14 +120,12 @@ impl Parse for Declaration {
 		let _ = Input.parse::<Option<Token![,]>>()?;
 
 		if !Input.is_empty() {
-			return Err(Input.error("unexpected tokens after the Notice declaration"));
+			return Err(
+				Input.error("unexpected tokens after the Notice declaration")
+			);
 		}
 
-		Ok(Self {
-			Element:Element.value(),
-
-			Needs,
-		})
+		Ok(Self { Element:Element.value(), Needs })
 	}
 }
 
@@ -133,12 +141,14 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 	let Needs:Vec<Store::Poll::Need<'_>> = Declaration
 		.Needs
 		.iter()
-		.map(|(From, Kind, Variant)| Store::Poll::Need {
-			From:From.as_str(),
+		.map(|(From, Kind, Variant)| {
+			Store::Poll::Need {
+				From:From.as_str(),
 
-			Kind:Kind.as_str(),
+				Kind:Kind.as_str(),
 
-			Variant:Variant.as_str(),
+				Variant:Variant.as_str(),
+			}
 		})
 		.collect();
 
@@ -149,15 +159,17 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 			syn::Error::new(proc_macro2::Span::call_site(), Why)
 				.to_compile_error()
 				.into()
-		}
+		},
 	}
 }
 
 #[cfg(test)]
 mod Requirements_Test {
+
 	use std::path::Path;
 
-	/// What is required of the Notice macro, each with the gate that decides it.
+	/// What is required of the Notice macro, each with the gate that decides
+	/// it.
 	const Specs:&[(&str, &str, &str, &str, &str)] = &[
 		(
 			"Splices_Emitter",
@@ -185,22 +197,24 @@ mod Requirements_Test {
 	fn Records() -> Vec<Store::Requirement::Type> {
 		Specs
 			.iter()
-			.map(|(Id, Subject, Predicate, Expected, Gate)| Store::Requirement::Type {
-				Element:String::from("StoreNotice"),
+			.map(|(Id, Subject, Predicate, Expected, Gate)| {
+				Store::Requirement::Type {
+					Element:String::from("StoreNotice"),
 
-				Id:Id.to_string(),
+					Id:Id.to_string(),
 
-				Subject:Subject.to_string(),
+					Subject:Subject.to_string(),
 
-				Predicate:Predicate.to_string(),
+					Predicate:Predicate.to_string(),
 
-				Expected:Expected.to_string(),
+					Expected:Expected.to_string(),
 
-				Gate:Gate.to_string(),
+					Gate:Gate.to_string(),
 
-				Source:String::from("plan:StoreNotice:Requirements"),
+					Source:String::from("plan:StoreNotice:Requirements"),
 
-				Status:String::from("Declared"),
+					Status:String::from("Declared"),
+				}
 			})
 			.collect()
 	}
@@ -211,10 +225,13 @@ mod Requirements_Test {
 
 		let Rows = Records();
 
-		let Text = Store::Model::Requirements("StoreNotice", "working-tree", &Rows);
+		let Text =
+			Store::Model::Requirements("StoreNotice", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Requirements.md", &Text).expect("writes");
+		Store::Model::Write(CrateDir, "Requirements.md", &Text)
+			.expect("writes");
 
-		Store::Model::Gate(CrateDir, "Requirements.md", &Text).expect("current");
+		Store::Model::Gate(CrateDir, "Requirements.md", &Text)
+			.expect("current");
 	}
 }

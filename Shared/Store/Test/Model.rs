@@ -1,4 +1,5 @@
-//! The store's own requirements projection must equal what its declaration renders now.
+//! The store's own requirements projection must equal what its declaration
+//! renders now.
 
 use std::path::Path;
 

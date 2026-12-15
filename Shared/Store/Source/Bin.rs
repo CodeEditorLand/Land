@@ -2,25 +2,30 @@
 //!
 //! ## What this is
 //!
-//! `store publish <store> <Element> <Kind> <At> [Variant]` - the write half, callable
-//! from a build script that is not Rust. `store ask <store>` lists what the store
-//! holds.
+//! `store publish <store> <Element> <Kind> <At> [Variant]` - the write half,
+//! callable from a build script that is not Rust. `store ask <store>` lists
+//! what the store holds.
 //!
 //! ## Why it exists
 //!
-//! A Rust Element calls `Store::Publish::Fn` in-process. Sky, Worker and Cocoon are
-//! driven by `pnpm` and shell, so without a tool they could not publish at all - and
-//! the daisy chain would stop at the first non-Rust Element.
+//! A Rust Element calls `Store::Publish::Fn` in-process. Sky, Worker and Cocoon
+//! are driven by `pnpm` and shell, so without a tool they could not publish at
+//! all - and the daisy chain would stop at the first non-Rust Element.
 //!
 //! ## What it refuses
 //!
 //! - Fewer arguments than the call needs: usage on stderr, exit 2 - a tool that
 //!   guesses its arguments is a tool that publishes the wrong thing.
 //! - An unknown subcommand: refused by name rather than defaulting to a read.
-//! - An absent address: `Publish` refuses it, and the exit code is non-zero so a
-//!   build script stops instead of continuing with a lie.
+//! - An absent address: `Publish` refuses it, and the exit code is non-zero so
+//!   a build script stops instead of continuing with a lie.
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals,
+	dead_code
+)]
 
 fn main() {
 	let Arguments:Vec<String> = std::env::args().skip(1).collect();
@@ -37,10 +42,13 @@ fn main() {
 		Some("channels") => Channels(&Arguments),
 
 		Some(Other) => {
-			eprintln!("store: unknown subcommand `{Other}`; expected `publish` or `ask`");
+			eprintln!(
+				"store: unknown subcommand `{Other}`; expected `publish` or \
+				 `ask`"
+			);
 
 			std::process::exit(2);
-		}
+		},
 
 		None => Usage(),
 	}
@@ -48,9 +56,13 @@ fn main() {
 
 fn Usage() -> ! {
 	eprintln!("store poll <store> <From>/<Kind>[/<Variant>] ...");
+
 	eprintln!("store publish <store> <Element> <Kind> <At> [Variant]");
+
 	eprintln!("store ask <store>");
+
 	eprintln!("store services <store>");
+
 	eprintln!("store channels <store>");
 
 	std::process::exit(2);
@@ -81,15 +93,18 @@ fn Publish(Arguments:&[String]) {
 		Ok(Published) => {
 			println!(
 				"published {} {} at {} digest {}",
-				Published.Element, Published.Kind, Published.At, Published.Digest
+				Published.Element,
+				Published.Kind,
+				Published.At,
+				Published.Digest
 			);
-		}
+		},
 
 		Err(Why) => {
 			eprintln!("store: {Why}");
 
 			std::process::exit(1);
-		}
+		},
 	}
 }
 
@@ -100,8 +115,8 @@ fn Poll(Arguments:&[String]) {
 
 	let Store = &Arguments[1];
 
-	// `From/Kind` or `From/Kind/Variant`; the strings are static because the need
-	// outlives the call.
+	// `From/Kind` or `From/Kind/Variant`; the strings are static because the
+	// need outlives the call.
 	let Parsed:Vec<(String, String, String)> = Arguments[2..]
 		.iter()
 		.map(|Each| {
@@ -115,37 +130,42 @@ fn Poll(Arguments:&[String]) {
 		})
 		.collect();
 
-	// `Need` borrows its strings, so the parsed arguments are used directly - no
-	// leaked allocation for a CLI that lives for milliseconds.
+	// `Need` borrows its strings, so the parsed arguments are used directly -
+	// no leaked allocation for a CLI that lives for milliseconds.
 	let Needs:Vec<Store::Poll::Need<'_>> = Parsed
 		.iter()
-		.map(|(From, Kind, Variant)| Store::Poll::Need {
-			From:From.as_str(),
+		.map(|(From, Kind, Variant)| {
+			Store::Poll::Need {
+				From:From.as_str(),
 
-			Kind:Kind.as_str(),
+				Kind:Kind.as_str(),
 
-			Variant:Variant.as_str(),
+				Variant:Variant.as_str(),
+			}
 		})
 		.collect();
 
 	match Store::Poll::Fn(std::path::Path::new(Store), &Needs) {
 		Ok(Readiness) => {
 			if Readiness.Ready {
-				println!("ready: {} artefact(s) published", Readiness.Published);
+				println!(
+					"ready: {} artefact(s) published",
+					Readiness.Published
+				);
 			} else {
-				// A non-zero exit is the refusal: a build that continues on a missing
-				// input is the defect this exists to prevent.
+				// A non-zero exit is the refusal: a build that continues on a
+				// missing input is the defect this exists to prevent.
 				eprintln!("waiting for {}", Readiness.Waiting.join(", "));
 
 				std::process::exit(1);
 			}
-		}
+		},
 
 		Err(Why) => {
 			eprintln!("store: {Why}");
 
 			std::process::exit(1);
-		}
+		},
 	}
 }
 
@@ -164,13 +184,13 @@ fn Channels(Arguments:&[String]) {
 					Each.Id, Each.Service, Each.Side, Each.Module
 				);
 			}
-		}
+		},
 
 		Err(Why) => {
 			eprintln!("store: {Why}");
 
 			std::process::exit(1);
-		}
+		},
 	}
 }
 
@@ -181,7 +201,9 @@ fn Services(Arguments:&[String]) {
 
 	match Store::Service::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(mut Rows) => {
-			Rows.sort_by(|A, B| B.Dependents.cmp(&A.Dependents).then(A.Id.cmp(&B.Id)));
+			Rows.sort_by(|A, B| {
+				B.Dependents.cmp(&A.Dependents).then(A.Id.cmp(&B.Id))
+			});
 
 			println!("{} service(s)", Rows.len());
 
@@ -191,13 +213,13 @@ fn Services(Arguments:&[String]) {
 					Each.Id, Each.Side, Each.Dependents, Each.Module
 				);
 			}
-		}
+		},
 
 		Err(Why) => {
 			eprintln!("store: {Why}");
 
 			std::process::exit(1);
-		}
+		},
 	}
 }
 
@@ -216,12 +238,12 @@ fn Ask(Arguments:&[String]) {
 					Each.Element, Each.Kind, Each.At, Each.Digest
 				);
 			}
-		}
+		},
 
 		Err(Why) => {
 			eprintln!("store: {Why}");
 
 			std::process::exit(1);
-		}
+		},
 	}
 }

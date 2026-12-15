@@ -2,29 +2,34 @@
 //!
 //! ## What this is
 //!
-//! Proc macros that read the store and expand a fact into Rust items. `Services!`
-//! reads the `Service` table (written by Rest from VSCode's source through OXC) and
-//! expands the service id list and a `Known` predicate. `Notice!` reads an Element's
-//! `Claim` rows and expands its Notice through the one emitter.
+//! Proc macros that read the store and expand a fact into Rust items.
+//! `Services!` reads the `Service` table (written by Rest from VSCode's source
+//! through OXC) and expands the service id list and a `Known` predicate.
+//! `Notice!` reads an Element's `Claim` rows and expands its Notice through the
+//! one emitter.
 //!
 //! ## Why it exists
 //!
-//! A consumer that hand-writes VSCode's service ids, routes or method tables keeps a
-//! second declaration of something the source already states. The derivation lives in
-//! Rest; the fact lives in redb; the macro turns it into Rust at the consumer, so the
-//! consumer's code is a declaration of *which* fact it uses, not a copy of the fact.
+//! A consumer that hand-writes VSCode's service ids, routes or method tables
+//! keeps a second declaration of something the source already states. The
+//! derivation lives in Rest; the fact lives in redb; the macro turns it into
+//! Rust at the consumer, so the consumer's code is a declaration of *which*
+//! fact it uses, not a copy of the fact.
 //!
 //! ## What it refuses
 //!
-//! - An absent store: reported at the call site, never expanded to an empty list (an
-//!   empty list would silently satisfy nothing).
+//! - An absent store: reported at the call site, never expanded to an empty
+//!   list (an empty list would silently satisfy nothing).
 //! - No services or no claims for the Element: reported by name.
-//! - A path that is not a string literal: the parser error names the expected shape.
+//! - A path that is not a string literal: the parser error names the expected
+//!   shape.
 
 use proc_macro::TokenStream;
 use quote::quote;
-use syn::parse::{Parse, ParseStream};
-use syn::LitStr;
+use syn::{
+	LitStr,
+	parse::{Parse, ParseStream},
+};
 
 /// Expand the derived service identifiers into Rust.
 ///
@@ -45,28 +50,28 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			return syn::Error::new(Path.span(), Why)
-				.to_compile_error()
-				.into()
-		}
+			return syn::Error::new(Path.span(), Why).to_compile_error().into();
+		},
 	};
 
 	let Snapshot = match Store::Snapshot::Load(&At) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			return syn::Error::new(Path.span(), Why)
-				.to_compile_error()
-				.into()
-		}
+			return syn::Error::new(Path.span(), Why).to_compile_error().into();
+		},
 	};
 
-	let Ids:Vec<String> = Snapshot.Services.iter().map(|Each| Each.Id.clone()).collect();
+	let Ids:Vec<String> =
+		Snapshot.Services.iter().map(|Each| Each.Id.clone()).collect();
 
 	if Ids.is_empty() {
-		return syn::Error::new(Path.span(), "the Service table declares no identifiers")
-			.to_compile_error()
-			.into();
+		return syn::Error::new(
+			Path.span(),
+			"the Service table declares no identifiers",
+		)
+		.to_compile_error()
+		.into();
 	}
 
 	quote! {
@@ -108,8 +113,8 @@ impl Parse for Request {
 /// Facts::Notice! { "../../Target/Knowledge.redb", "Mountain" }
 /// ```
 ///
-/// The request is the Element's rows in the store's `Claim` table; the crate names
-/// the store and its own identity, not its needs.
+/// The request is the Element's rows in the store's `Claim` table; the crate
+/// names the store and its own identity, not its needs.
 #[proc_macro]
 pub fn Notice(Input:TokenStream) -> TokenStream {
 	let Request = match syn::parse::<Request>(Input) {
@@ -124,8 +129,8 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 		Err(Why) => {
 			return syn::Error::new(Request.Store.span(), Why)
 				.to_compile_error()
-				.into()
-		}
+				.into();
+		},
 	};
 
 	let Snapshot = match Store::Snapshot::Load(&At) {
@@ -134,8 +139,8 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 		Err(Why) => {
 			return syn::Error::new(Request.Store.span(), Why)
 				.to_compile_error()
-				.into()
-		}
+				.into();
+		},
 	};
 
 	let Element = Request.Element.value();
@@ -144,21 +149,25 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 		.Claims
 		.iter()
 		.filter(|Each| Each.Element == Element)
-		.map(|Each| Store::Poll::Need {
-			From:Each.From.as_str(),
+		.map(|Each| {
+			Store::Poll::Need {
+				From:Each.From.as_str(),
 
-			Kind:Each.Kind.as_str(),
+				Kind:Each.Kind.as_str(),
 
-			Variant:Each.Variant.as_str(),
+				Variant:Each.Variant.as_str(),
+			}
 		})
 		.collect();
 
 	match Store::Derive::Tokens(&Request.Element.value(), &Needs) {
 		Ok(Tokens) => Tokens.into(),
 
-		Err(Why) => syn::Error::new(Request.Element.span(), Why)
-			.to_compile_error()
-			.into(),
+		Err(Why) => {
+			syn::Error::new(Request.Element.span(), Why)
+				.to_compile_error()
+				.into()
+		},
 	}
 }
 
@@ -172,9 +181,11 @@ fn Locate(Path:&str) -> Result<std::path::PathBuf, String> {
 
 #[cfg(test)]
 mod Requirements_Test {
+
 	use std::path::Path;
 
-	/// What is required of the Facts macros, each with the gate that decides it.
+	/// What is required of the Facts macros, each with the gate that decides
+	/// it.
 	const Specs:&[(&str, &str, &str, &str, &str)] = &[
 		(
 			"Services_Expand",
@@ -202,22 +213,24 @@ mod Requirements_Test {
 	fn Records() -> Vec<Store::Requirement::Type> {
 		Specs
 			.iter()
-			.map(|(Id, Subject, Predicate, Expected, Gate)| Store::Requirement::Type {
-				Element:String::from("Facts"),
+			.map(|(Id, Subject, Predicate, Expected, Gate)| {
+				Store::Requirement::Type {
+					Element:String::from("Facts"),
 
-				Id:Id.to_string(),
+					Id:Id.to_string(),
 
-				Subject:Subject.to_string(),
+					Subject:Subject.to_string(),
 
-				Predicate:Predicate.to_string(),
+					Predicate:Predicate.to_string(),
 
-				Expected:Expected.to_string(),
+					Expected:Expected.to_string(),
 
-				Gate:Gate.to_string(),
+					Gate:Gate.to_string(),
 
-				Source:String::from("plan:Facts:Requirements"),
+					Source:String::from("plan:Facts:Requirements"),
 
-				Status:String::from("Declared"),
+					Status:String::from("Declared"),
+				}
 			})
 			.collect()
 	}
@@ -230,8 +243,10 @@ mod Requirements_Test {
 
 		let Text = Store::Model::Requirements("Facts", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Requirements.md", &Text).expect("writes");
+		Store::Model::Write(CrateDir, "Requirements.md", &Text)
+			.expect("writes");
 
-		Store::Model::Gate(CrateDir, "Requirements.md", &Text).expect("current");
+		Store::Model::Gate(CrateDir, "Requirements.md", &Text)
+			.expect("current");
 	}
 }

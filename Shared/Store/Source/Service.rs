@@ -2,17 +2,19 @@
 //!
 //! ## What this is
 //!
-//! The `Service` table: one record per declared service site in the pinned upstream
-//! source, written by the Element that reads that source and read by anyone who needs
-//! the service surface. The store knows the record and the table; the mechanism that
-//! declares services is the producer's knowledge and is passed in with the write.
+//! The `Service` table: one record per declared service site in the pinned
+//! upstream source, written by the Element that reads that source and read by
+//! anyone who needs the service surface. The store knows the record and the
+//! table; the mechanism that declares services is the producer's knowledge and
+//! is passed in with the write.
 //!
 //! ## Why it exists
 //!
 //! A fact written to a JSON file in `Target/` is one `rm` away from gone and a
-//! second format to keep in step. The store is the one durable place facts live;
-//! the file was only ever a transport. Facts belong in redb, JSON only where the
-//! product itself speaks it (`product.json`, `extensions.manifest.json`).
+//! second format to keep in step. The store is the one durable place facts
+//! live; the file was only ever a transport. Facts belong in redb, JSON only
+//! where the product itself speaks it (`product.json`,
+//! `extensions.manifest.json`).
 //!
 //! ## What it refuses
 //!
@@ -35,7 +37,8 @@ pub const SCHEMA:&str = "Land.Knowledge.Service/0";
 /// How the container resolves a service: the derivation behind the key.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Resolution {
-	/// The mechanism that registers and resolves services (named by the producer).
+	/// The mechanism that registers and resolves services (named by the
+	/// producer).
 	pub Mechanism:String,
 
 	/// The module in the pinned source that defines the mechanism.
@@ -60,12 +63,12 @@ pub struct Type {
 	/// The tree-relative module that declares it.
 	pub Module:String,
 
-	/// The line of the declaration, as evidence; `None` when the producer did not
-	/// record it (an unknown, never a fabricated line).
+	/// The line of the declaration, as evidence; `None` when the producer did
+	/// not record it (an unknown, never a fabricated line).
 	pub Line:Option<u32>,
 
-	/// The SHA-256 of the declaring file, as evidence; `None` when the producer did
-	/// not record it.
+	/// The SHA-256 of the declaring file, as evidence; `None` when the
+	/// producer did not record it.
 	pub SourceSha256:Option<String>,
 
 	/// Where it runs: `node`, `browser`, `both`, or `unknown`.
@@ -74,7 +77,8 @@ pub struct Type {
 	/// How many modules reference the symbol, which is the substitution cost.
 	pub Dependents:usize,
 
-	/// The derivation that decides the key: mechanism, module, field, evidence.
+	/// The derivation that decides the key: mechanism, module, field,
+	/// evidence.
 	pub Resolution:Resolution,
 
 	/// What produced this record, so the record can be audited or replayed.
@@ -82,7 +86,8 @@ pub struct Type {
 }
 
 impl Type {
-	/// The value this record must be stored under, as the derivation defines it.
+	/// The value this record must be stored under, as the derivation defines
+	/// it.
 	pub fn Key(&self) -> &str {
 		match self.Resolution.Key.as_str() {
 			"Symbol" => &self.Symbol,
@@ -95,8 +100,9 @@ impl Type {
 /// Replace the service table with the records one derivation produced.
 ///
 /// Rows and metadata are replaced in one transaction: a service that left the
-/// derivation leaves the store, and a failed write leaves the previous table whole.
-/// `Scanned` and `Skipped` are the coverage of the derivation, recorded beside it.
+/// derivation leaves the store, and a failed write leaves the previous table
+/// whole. `Scanned` and `Skipped` are the coverage of the derivation, recorded
+/// beside it.
 pub fn Write(
 	Store:&Path,
 
@@ -113,8 +119,10 @@ pub fn Write(
 	let Inner = match redb::Database::open(Store) {
 		Ok(Each) => Each,
 
-		Err(_) => redb::Database::create(Store)
-			.map_err(|Each| format!("{}: {Each}", Store.display()))?,
+		Err(_) => {
+			redb::Database::create(Store)
+				.map_err(|Each| format!("{}: {Each}", Store.display()))?
+		},
 	};
 
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
@@ -127,7 +135,9 @@ pub fn Write(
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -135,7 +145,8 @@ pub fn Write(
 		}
 
 		for Each in Services {
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -178,7 +189,8 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		));
 	}
 
-	let Inner = redb::Database::open(Store).map_err(|Each| format!("{Each}"))?;
+	let Inner =
+		redb::Database::open(Store).map_err(|Each| format!("{Each}"))?;
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 
@@ -188,8 +200,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("service `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("service `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

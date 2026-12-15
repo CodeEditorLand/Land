@@ -7,15 +7,16 @@
 //!
 //! ## Why it exists
 //!
-//! Each reader (`Service::Read`, `Claim::Read`, `Ask::Fn`) opened the database on its
-//! own, so a consumer asking three questions paid three opens and three file reads.
-//! A snapshot opens once and answers from memory; a derivation works from the
-//! snapshot, not from repeated I/O.
+//! Each reader (`Service::Read`, `Claim::Read`, `Ask::Fn`) opened the database
+//! on its own, so a consumer asking three questions paid three opens and three
+//! file reads. A snapshot opens once and answers from memory; a derivation
+//! works from the snapshot, not from repeated I/O.
 //!
 //! ## What it refuses
 //!
 //! - An absent store: refused by name, never answered as empty.
-//! - A row that does not decode: reported with its table and key, never skipped.
+//! - A row that does not decode: reported with its table and key, never
+//!   skipped.
 
 use std::path::Path;
 
@@ -41,7 +42,8 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 		));
 	}
 
-	let Inner = redb::Database::open(Store).map_err(|Each| format!("{Each}"))?;
+	let Inner =
+		redb::Database::open(Store).map_err(|Each| format!("{Each}"))?;
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 
@@ -52,7 +54,9 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
 			let One:Service::Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("service `{}`: {Problem}", Key.value()))?;
+				.map_err(|Problem| {
+					format!("service `{}`: {Problem}", Key.value())
+				})?;
 
 			Services.push(One);
 		}
@@ -67,7 +71,9 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
 			let One:Claim::Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("claim `{}`: {Problem}", Key.value()))?;
+				.map_err(|Problem| {
+					format!("claim `{}`: {Problem}", Key.value())
+				})?;
 
 			Claims.push(One);
 		}
@@ -77,11 +83,5 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 
 	let Artefacts = Ask::Rows(&Read)?;
 
-	Ok(Type {
-		Services,
-
-		Claims,
-
-		Artefacts,
-	})
+	Ok(Type { Services, Claims, Artefacts })
 }

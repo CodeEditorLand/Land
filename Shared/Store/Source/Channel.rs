@@ -2,16 +2,20 @@
 //!
 //! ## What this is
 //!
-//! The `Channel` table: one record per registered channel in the pinned upstream source
-//! - the channel id, the handler expression, the service the handler is built from
-//! (when one is named), the module, line, file digest and side. The registration
-//! mechanism is the producer's knowledge and is passed in with the write.
+//! The `Channel` table: one record per registered channel in the pinned
+//! upstream source
+//! - the channel id, the handler expression, the service the handler is built
+//!   from
+//! (when one is named), the module, line, file digest and side. The
+//! registration mechanism is the producer's knowledge and is passed in with the
+//! write.
 //!
 //! ## Why it exists
 //!
-//! The IPC component (Mountain's `Track`/`Vine`/`Cocoon` bridge) needs to know what
-//! channels VSCode registers and which service each one exposes. That map is in the
-//! source; deriving it here replaces the hand-written bridge list with a record.
+//! The IPC component (Mountain's `Track`/`Vine`/`Cocoon` bridge) needs to know
+//! what channels VSCode registers and which service each one exposes. That map
+//! is in the source; deriving it here replaces the hand-written bridge list
+//! with a record.
 //!
 //! ## What it refuses
 //!
@@ -36,10 +40,12 @@ pub struct Type {
 	/// The channel id (`registerChannel('id', ...)`).
 	pub Id:String,
 
-	/// The handler expression, as source text (trimmed) - the evidence for the id.
+	/// The handler expression, as source text (trimmed) - the evidence for the
+	/// id.
 	pub Target:String,
 
-	/// The service the handler is built from, or empty when the handler names none.
+	/// The service the handler is built from, or empty when the handler names
+	/// none.
 	pub Service:String,
 
 	/// The tree-relative module that registers it.
@@ -59,11 +65,9 @@ pub struct Type {
 }
 
 impl Type {
-	/// The store key: one channel id per module (the same id may be registered on
-	/// more than one server in one file).
-	pub fn Key(&self) -> String {
-		format!("{}@{}", self.Id, self.Module)
-	}
+	/// The store key: one channel id per module (the same id may be registered
+	/// on more than one server in one file).
+	pub fn Key(&self) -> String { format!("{}@{}", self.Id, self.Module) }
 }
 
 /// Replace the channel table with the records one derivation produced.
@@ -83,8 +87,10 @@ pub fn Write(
 	let Inner = match redb::Database::open(Store) {
 		Ok(Each) => Each,
 
-		Err(_) => redb::Database::create(Store)
-			.map_err(|Each| format!("{}: {Each}", Store.display()))?,
+		Err(_) => {
+			redb::Database::create(Store)
+				.map_err(|Each| format!("{}: {Each}", Store.display()))?
+		},
 	};
 
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
@@ -97,7 +103,9 @@ pub fn Write(
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -105,7 +113,8 @@ pub fn Write(
 		}
 
 		for Each in Channels {
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -148,7 +157,8 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		));
 	}
 
-	let Inner = redb::Database::open(Store).map_err(|Each| format!("{Each}"))?;
+	let Inner =
+		redb::Database::open(Store).map_err(|Each| format!("{Each}"))?;
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 
@@ -158,8 +168,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("channel `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("channel `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

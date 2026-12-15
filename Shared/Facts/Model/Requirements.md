@@ -2,11 +2,11 @@
 
 # Facts - Requirements
 
-revision: `working-tree`
-digest: `6862f79084cee92a0faa969777404af0aaf963bc069d1516a2ae72a1e890a37d`
+revision: `working-tree` digest:
+`6862f79084cee92a0faa969777404af0aaf963bc069d1516a2ae72a1e890a37d`
 
-| Id | Subject | Predicate | Status | Gate |
-|---|---|---|---|---|
+| Id              | Subject                | Predicate             | Status   | Gate                            |
+| --------------- | ---------------------- | --------------------- | -------- | ------------------------------- |
 | Services_Expand | Shared/Facts::Services | Expands_From_Snapshot | Declared | cargo test -p Rest --test Facts |
-| Notice_Expand | Shared/Facts::Notice | Expands_From_Claims | Declared | cargo test -p Rest --test Facts |
-| Snapshot_Once | Shared/Facts | Reads_One_Snapshot | Declared | cargo test -p Store |
+| Notice_Expand   | Shared/Facts::Notice   | Expands_From_Claims   | Declared | cargo test -p Rest --test Facts |
+| Snapshot_Once   | Shared/Facts           | Reads_One_Snapshot    | Declared | cargo test -p Store             |

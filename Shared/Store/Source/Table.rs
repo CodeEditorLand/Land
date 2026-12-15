@@ -62,34 +62,36 @@ pub const Receipt:TableDefinition<'static, &'static str, &'static [u8]> =
 
 /// A subscription: an Element naming the artefact it needs before it can run.
 ///
-/// Keyed by `Element/From/Kind`, so re-declaring the same need replaces it and two
-/// different needs for one kind from different producers can coexist.
+/// Keyed by `Element/From/Kind`, so re-declaring the same need replaces it and
+/// two different needs for one kind from different producers can coexist.
 pub const Claim:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Claim");
 
-/// An artefact an Element published: element, kind, address, digest, variant, round.
+/// An artefact an Element published: element, kind, address, digest, variant,
+/// round.
 ///
-/// Keyed by `Element/Kind`, so a consumer asks by name and a second publish from the
-/// same element replaces the first rather than accumulating.
+/// Keyed by `Element/Kind`, so a consumer asks by name and a second publish
+/// from the same element replaces the first rather than accumulating.
 pub const Artefact:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Artefact");
 
 /// The automaton's clock: which round ran, over which input, to which state.
 ///
-/// Keyed by the constant `ClockKey`, because there is exactly one clock per store:
-/// a second one would be a second answer to "what round is it".
+/// Keyed by the constant `ClockKey`, because there is exactly one clock per
+/// store: a second one would be a second answer to "what round is it".
 pub const Clock:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Clock");
 
 /// The key the clock record is stored under.
 pub const ClockKey:&str = "Clock";
 
-/// An obligation over a landed factor: predicate, expected value, gate and status.
+/// An obligation over a landed factor: predicate, expected value, gate and
+/// status.
 pub const Requirement:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Requirement");
 
-/// An IPC channel: the id a `registerChannel('...', ...)` names and the handler it
-/// registers.
+/// An IPC channel: the id a `registerChannel('...', ...)` names and the handler
+/// it registers.
 pub const Channel:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Channel");
 
@@ -98,7 +100,7 @@ pub const Channel:TableDefinition<'static, &'static str, &'static [u8]> =
 /// The table's key **follows the derivation, not this comment**: each record's
 /// `Resolution.Key` names the field the container actually resolves by, and
 /// `Record::Service::Type::Key` reads the store key from it. If the mechanism
-/// changes, the key changes with it - which is why a key change is a schema major,
-/// never a reinterpretation of the values already stored.
+/// changes, the key changes with it - which is why a key change is a schema
+/// major, never a reinterpretation of the values already stored.
 pub const Service:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Service");

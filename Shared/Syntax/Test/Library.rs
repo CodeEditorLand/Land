@@ -6,6 +6,7 @@ use std::path::Path;
 fn rust_file_summarises_items_and_imports() {
 	let Text = r#"
 use std::fmt;
+
 use crate::{a, b::c};
 
 pub mod Alpha;
@@ -19,22 +20,31 @@ pub trait Delta {}
 pub fn Epsilon() {}
 
 impl Beta { fn Zeta(&self) {} }
+
 "#;
 
 	let Summary = Syntax::Rust::Fn(Text).expect("parses");
 
 	assert_eq!(Summary.Language, "Rust");
+
 	assert_eq!(Summary.Count("mod"), 1);
+
 	assert_eq!(Summary.Count("struct"), 1);
+
 	assert_eq!(Summary.Count("enum"), 1);
+
 	assert_eq!(Summary.Count("trait"), 1);
 
-	// Only top-level functions: a method inside `impl` is not a file-level item.
+	// Only top-level functions: a method inside `impl` is not a file-level
+	// item.
 	assert_eq!(Summary.Count("fn"), 1);
+
 	assert_eq!(Summary.Count("impl"), 1);
 
 	assert!(Summary.Imports.contains(&String::from("std::fmt")));
+
 	assert!(Summary.Imports.contains(&String::from("crate::a")));
+
 	assert!(Summary.Imports.contains(&String::from("crate::b::c")));
 }
 
@@ -42,6 +52,7 @@ impl Beta { fn Zeta(&self) {} }
 fn typescript_file_summarises_declarations() {
 	let Text = r#"
 import { a } from "./a";
+
 import * as b from "./b";
 
 export function Alpha(): void {}
@@ -49,19 +60,20 @@ export function Alpha(): void {}
 export class Beta {}
 
 const Gamma = 1;
+
 "#;
 
 	let Summary = Syntax::TypeScript::Fn(Text).expect("parses");
 
 	assert_eq!(Summary.Language, "TypeScript");
+
 	assert_eq!(Summary.Count("function"), 1);
+
 	assert_eq!(Summary.Count("class"), 1);
+
 	assert_eq!(Summary.Count("variable"), 1);
 
-	assert_eq!(
-		Summary.Imports,
-		vec![String::from("./a"), String::from("./b")]
-	);
+	assert_eq!(Summary.Imports, vec![String::from("./a"), String::from("./b")]);
 }
 
 #[test]
@@ -73,7 +85,8 @@ fn a_file_that_does_not_parse_is_refused() {
 
 #[test]
 fn an_unknown_extension_is_refused_by_name() {
-	let At = std::env::temp_dir().join(format!("syntax-{}.zzz", std::process::id()));
+	let At =
+		std::env::temp_dir().join(format!("syntax-{}.zzz", std::process::id()));
 
 	std::fs::write(&At, "whatever").expect("write");
 
@@ -93,9 +106,9 @@ fn an_absent_file_is_refused_before_the_parser() {
 
 #[test]
 fn one_real_element_parses() {
-	// Until now the parsers were only checked against strings this file wrote. Point
-	// them at a real Element's own source: Rest is a Rust Element, and its `Source/`
-	// is the tree every consumer reads.
+	// Until now the parsers were only checked against strings this file wrote.
+	// Point them at a real Element's own source: Rest is a Rust Element, and
+	// its `Source/` is the tree every consumer reads.
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR"))
 		.join("..")
 		.join("..")
@@ -116,8 +129,8 @@ fn one_real_element_parses() {
 	let mut Imports = 0usize;
 
 	for Each in &Files {
-		let Summary =
-			Syntax::Fn(Each).unwrap_or_else(|Why| panic!("{}: {Why:?}", Each.display()));
+		let Summary = Syntax::Fn(Each)
+			.unwrap_or_else(|Why| panic!("{}: {Why:?}", Each.display()));
 
 		assert_eq!(Summary.Language, "Rust");
 

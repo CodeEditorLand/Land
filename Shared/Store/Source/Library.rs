@@ -2,22 +2,28 @@
 //!
 //! ## What this is
 //!
-//! The part of the knowledge store every Element must agree on: the table names, and
-//! the macro that generates an Element's Notice - its identity, its needs, and a
-//! read-only `Poll` against the store.
+//! The part of the knowledge store every Element must agree on: the table
+//! names, and the macro that generates an Element's Notice - its identity, its
+//! needs, and a read-only `Poll` against the store.
 //!
 //! ## Why it exists
 //!
-//! It sits below the Elements so any of them may depend on it. Maintain keeps the
-//! verbs (Publish, Ask, Claim, Tick); an Element only needs to announce itself and
-//! ask whether it can run.
+//! It sits below the Elements so any of them may depend on it. Maintain keeps
+//! the verbs (Publish, Ask, Claim, Tick); an Element only needs to announce
+//! itself and ask whether it can run.
 //!
 //! ## What it refuses
 //!
-//! - A write from a Notice: `Poll` opens the store read-only, because an Element
-//!   whose answer depended on its own writes would never be told "not yet".
+//! - A write from a Notice: `Poll` opens the store read-only, because an
+//!   Element whose answer depended on its own writes would never be told "not
+//!   yet".
 
-#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code)]
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals,
+	dead_code
+)]
 
 pub mod Address;
 
@@ -36,6 +42,8 @@ pub mod Poll;
 pub mod Project;
 
 pub mod Publish;
+
+pub mod Receipt;
 
 pub mod Requirement;
 
