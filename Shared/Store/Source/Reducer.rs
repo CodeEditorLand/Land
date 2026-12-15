@@ -2,7 +2,7 @@
 //!
 //! ## What this is
 //!
-//! `Reducer` rows: `{ Id, Element, Kind: Derive | Reduce, Reads, Writes }` — the
+//! `Reducer` rows: `{ Id, Element, Kind: Derive | Reduce, Reads, Writes }` - the
 //! registry of reducers, global access metadata while the implementation lives in the
 //! Element that owns it.
 //!

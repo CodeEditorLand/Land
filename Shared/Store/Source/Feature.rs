@@ -2,7 +2,7 @@
 //!
 //! ## What this is
 //!
-//! `Feature` rows: `{ Id, Element, Capability, Reducer, Macro, Checks, Rails }` — one
+//! `Feature` rows: `{ Id, Element, Capability, Reducer, Macro, Checks, Rails }` - one
 //! authored row per feature tying together the capability, the reducer that reduces
 //! it, the macro that expands it and the rails it owns.
 //!
