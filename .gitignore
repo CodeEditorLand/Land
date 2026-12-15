@@ -69,3 +69,6 @@ Maintain/Format/__pycache__
 .env.Land.Production.Node
 .env.Land.Production.PostHog
 .env.Land.Production.Shim
+
+# rustc ICE dumps (compiler panics write rustc-ice-*.txt into the cwd)
+rustc-ice-*.txt
