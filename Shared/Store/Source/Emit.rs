@@ -131,17 +131,26 @@ pub fn Command_Registry(Rows:&[crate::Command::Type]) -> Result<String, String> 
 }
 
 /// The route registration list as generated Rust: `ROUTE_DIGEST`, `ROUTES` of
-/// `(command, handler, capability)` derived from authored `Store::Route` rows.
+/// `(command, handler, capability, state)` derived from authored `Store::Route`
+/// rows.
+///
+/// `State` is carried, not dropped: `Refused` is a decision the consumer must
+/// obey, and a record whose decision the reader ignores is decoration.
 pub fn Route_Registration(Rows:&[crate::Route::Type]) -> Result<String, String> {
 	let List = Rows
 		.iter()
-		.map(|Each| format!("{}|{}|{}", Each.Command, Each.Handler, Each.Capability))
+		.map(|Each| {
+			format!(
+				"{}|{}|{}|{}",
+				Each.Command, Each.Handler, Each.Capability, Each.State
+			)
+		})
 		.collect::<Vec<_>>()
 		.join("\n");
 
 	let Digest = crate::Model::Digest_Of(&List);
 
-	let Triples:Vec<TokenStream> = Rows
+	let Quadruples:Vec<TokenStream> = Rows
 		.iter()
 		.map(|Each| {
 			let Command = &Each.Command;
@@ -150,14 +159,16 @@ pub fn Route_Registration(Rows:&[crate::Route::Type]) -> Result<String, String> 
 
 			let Capability = &Each.Capability;
 
-			quote! { (#Command, #Handler, #Capability) }
+			let State = &Each.State;
+
+			quote! { (#Command, #Handler, #Capability, #State) }
 		})
 		.collect();
 
 	let Tokens = quote! {
 		pub const ROUTE_DIGEST:&str = #Digest;
 
-		pub const ROUTES:&[(&str, &str, &str)] = &[ #(#Triples),* ];
+		pub const ROUTES:&[(&str, &str, &str, &str)] = &[ #(#Quadruples),* ];
 	};
 
 	Render(Tokens)
