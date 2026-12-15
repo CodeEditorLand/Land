@@ -1,0 +1,347 @@
+//! # Store::Check: the compiler-like diagnostics pass
+//!
+//! ## What this is
+//!
+//! `Check` rows: `{ Id, Subject, Reads, Severity, Message }` - the registered checks.
+//! `Diagnostic` rows: `{ Check, Subject, Severity, Message, Digest }` - the findings of
+//! the last `Run`. `Run(Store)` evaluates the built-in checks against one snapshot and
+//! replaces the diagnostics table; an empty table is a clean pass.
+//!
+//! ## Why it exists
+//!
+//! Every test we write is a check over the store. The REPL runs them on demand and
+//! prints compiler-style lines (`error[Rails_Current]: ... at <subject>`); nothing here
+//! parses or compiles code - the store is the symbol table, checks are diagnostics.
+//!
+//! ## What it refuses
+//!
+//! - A check without an id or subject: refused at write.
+//! - A stale rail, missing Cfg subscription or stale manifest: named as a diagnostic.
+
+use std::path::Path;
+
+use redb::{ReadableDatabase, ReadableTable};
+use serde::{Deserialize, Serialize};
+
+use crate::Table;
+
+/// The record schema this module writes.
+pub const SCHEMA:&str = "Land.Knowledge.Check/dev";
+
+/// One registered check.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Type {
+	pub Id:String,
+
+	pub Subject:String,
+
+	pub Reads:Vec<String>,
+
+	/// `Error` | `Warn`.
+	pub Severity:String,
+
+	pub Message:String,
+}
+
+impl Type {
+	pub fn Key(&self) -> String {
+		self.Id.clone()
+	}
+}
+
+/// One diagnostic produced by a check.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Diagnostic {
+	pub Check:String,
+
+	pub Subject:String,
+
+	pub Severity:String,
+
+	pub Message:String,
+
+	pub Digest:String,
+}
+
+impl Diagnostic {
+	pub fn Key(&self) -> String {
+		format!("{}@{}", self.Check, self.Subject)
+	}
+}
+
+/// The built-in checks the store can evaluate.
+pub fn Defaults() -> Vec<Type> {
+	let Row = |Id:&str, Subject:&str, Reads:&[&str], Message:&str| Type {
+		Id:Id.to_string(),
+
+		Subject:Subject.to_string(),
+
+		Reads:Reads.iter().map(|Each| Each.to_string()).collect(),
+
+		Severity:String::from("Error"),
+
+		Message:Message.to_string(),
+	};
+
+	vec![
+		Row(
+			"Rails_Current",
+			"Shared/Store::Rail",
+			&["Rail", "Capability", "Composition", "Route", "Selection"],
+			"rails equal Rail::Reduce for the active selection",
+		),
+		Row(
+			"Subscription_Consistent",
+			"Shared/Store::Subscription",
+			&["Subscription", "Capability", "Rail"],
+			"every compiled capability has a rail and a Cfg subscription",
+		),
+		Row(
+			"Manifest_Consistent",
+			"Shared/Store::Manifest",
+			&["Manifest", "Rail", "Capability", "Route", "Composition"],
+			"manifest equals Derive_From_Rails for the active composition",
+		),
+	]
+}
+
+fn One(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagnostic {
+	Diagnostic {
+		Check:Check.to_string(),
+
+		Subject:Subject.to_string(),
+
+		Severity:Severity.to_string(),
+
+		Message:Message.to_string(),
+
+		Digest:crate::Model::Digest_Of(&format!("{Check}|{Subject}|{Severity}|{Message}")),
+	}
+}
+
+/// Evaluate the built-in checks against the store and replace the diagnostics table.
+pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+	let Capabilities = crate::Capability::Read(Store)?;
+
+	let Compositions = crate::Composition::Read(Store)?;
+
+	let Routes = crate::Route::Read(Store)?;
+
+	let Selection = crate::Selection::Active(Store)?;
+
+	let Rails = crate::Rail::Read(Store).unwrap_or_default();
+
+	let Subscriptions = crate::Subscription::Read(Store).unwrap_or_default();
+
+	let Manifests = crate::Manifest::Read(Store).unwrap_or_default();
+
+	let mut Out:Vec<Diagnostic> = Vec::new();
+
+	match crate::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Selection.Composition, &Rails) {
+		Ok((Expected, _)) => {
+			for Each in &Expected {
+				match Rails.iter().find(|One| One.Id == Each.Id) {
+					Some(Found) if Found.State == Each.State => {},
+
+					Some(Found) => Out.push(One(
+						"Rails_Current",
+						&Each.Id,
+						"Error",
+						&format!("rail is `{}`, reducer says `{}`", Found.State, Each.State),
+					)),
+
+					None => Out.push(One(
+						"Rails_Current",
+						&Each.Id,
+						"Error",
+						"rail is absent from the store",
+					)),
+				}
+			}
+		},
+
+		Err(Why) => Out.push(One("Rails_Current", &Selection.Composition, "Error", &Why)),
+	}
+
+	for Capability in Capabilities.iter().filter(|Each| Each.Compiled) {
+		let Rail = format!("Capability/{}", Capability.Id);
+
+		if !Rails.iter().any(|Each| Each.Id == Rail) {
+			Out.push(One("Subscription_Consistent", &Rail, "Error", "rail is absent"));
+		}
+
+		let Flag = format!("land_cap_{}", Capability.Feature);
+
+		if !Subscriptions
+			.iter()
+			.any(|Each| Each.Consumer == "Cfg" && Each.Detail == Flag)
+		{
+			Out.push(One(
+				"Subscription_Consistent",
+				&Flag,
+				"Error",
+				"no Cfg subscription names this flag",
+			));
+		}
+	}
+
+	if let Some(Composition) = Compositions
+		.iter()
+		.find(|Each| Each.Id == Selection.Composition)
+	{
+		match crate::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Composition.Id, &[]) {
+			Ok((Rails, _)) => {
+				let Expected = crate::Manifest::Derive_From_Rails(
+					Composition,
+					&Rails,
+					&Capabilities,
+					&Routes,
+				);
+
+				match Manifests.iter().find(|Each| Each.Composition == Composition.Id) {
+					Some(Found) if *Found == Expected => {},
+
+					Some(_) => Out.push(One(
+						"Manifest_Consistent",
+						&Composition.Id,
+						"Error",
+						"manifest differs from Derive_From_Rails",
+					)),
+
+					None => Out.push(One(
+						"Manifest_Consistent",
+						&Composition.Id,
+						"Error",
+						"manifest is absent from the store",
+					)),
+				}
+			},
+
+			Err(Why) => Out.push(One("Manifest_Consistent", &Composition.Id, "Error", &Why)),
+		}
+	}
+
+	Write_Diagnostics(Store, &Out)?;
+
+	Ok(Out)
+}
+
+/// Replace the check table with the rows.
+pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
+	let Inner = crate::Open::Write(Store)?;
+
+	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+
+	{
+		let mut At = Write
+			.open_table(Table::Check)
+			.map_err(|Each| format!("{Each}"))?;
+
+		let Keys:Vec<String> = At
+			.iter()
+			.map_err(|Each| format!("{Each}"))?
+			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.collect();
+
+		for Key in Keys {
+			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
+		}
+
+		for Each in Rows {
+			if Each.Id.is_empty() || Each.Subject.is_empty() {
+				return Err(String::from("a check needs an id and a subject"));
+			}
+
+			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+
+			At.insert(Each.Key().as_str(), Bytes.as_slice())
+				.map_err(|Each| format!("{Each}"))?;
+		}
+	}
+
+	Write.commit().map_err(|Each| format!("{Each}"))?;
+
+	Ok(Rows.len())
+}
+
+/// Every check the store holds, sorted by id.
+pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
+	let Inner = crate::Open::Read(Store)?;
+
+	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
+
+	let mut Out:Vec<Type> = Vec::new();
+
+	if let Ok(At) = Read.open_table(Table::Check) {
+		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
+			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
+
+			let One:Type = serde_json::from_slice(Bytes.value())
+				.map_err(|Problem| format!("check `{}`: {Problem}", Key.value()))?;
+
+			Out.push(One);
+		}
+	}
+
+	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
+
+	Ok(Out)
+}
+
+/// Replace the diagnostics table with the findings of one run.
+pub fn Write_Diagnostics(Store:&Path, Rows:&[Diagnostic]) -> Result<usize, String> {
+	let Inner = crate::Open::Write(Store)?;
+
+	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+
+	{
+		let mut At = Write
+			.open_table(Table::Diagnostic)
+			.map_err(|Each| format!("{Each}"))?;
+
+		let Keys:Vec<String> = At
+			.iter()
+			.map_err(|Each| format!("{Each}"))?
+			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.collect();
+
+		for Key in Keys {
+			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
+		}
+
+		for Each in Rows {
+			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+
+			At.insert(Each.Key().as_str(), Bytes.as_slice())
+				.map_err(|Each| format!("{Each}"))?;
+		}
+	}
+
+	Write.commit().map_err(|Each| format!("{Each}"))?;
+
+	Ok(Rows.len())
+}
+
+/// Every diagnostic from the last check run, sorted by check then subject.
+pub fn Read_Diagnostics(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+	let Inner = crate::Open::Read(Store)?;
+
+	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
+
+	let mut Out:Vec<Diagnostic> = Vec::new();
+
+	if let Ok(At) = Read.open_table(Table::Diagnostic) {
+		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
+			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
+
+			let One:Diagnostic = serde_json::from_slice(Bytes.value())
+				.map_err(|Problem| format!("diagnostic `{}`: {Problem}", Key.value()))?;
+
+			Out.push(One);
+		}
+	}
+
+	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
+
+	Ok(Out)
+}

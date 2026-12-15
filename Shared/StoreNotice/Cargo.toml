@@ -1,0 +1,15 @@
+[package]
+name = "StoreNotice"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "StoreNotice"
+path = "Source/Library.rs"
+proc-macro = true
+
+[dependencies]
+proc-macro2 = { workspace = true }
+quote = { workspace = true }
+syn = { workspace = true }
+Store = { path = "../Store" }

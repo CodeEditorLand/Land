@@ -1,0 +1,174 @@
+//! # Knowledge::Table: the closed set of record families
+//!
+//! ## What this is
+//!
+//! One table definition per record family - metadata, source, operation,
+//! route, obligation, receipt - each keyed by a semantic identity and valued
+//! by canonical bytes.
+//!
+//! ## Why it exists
+//!
+//! A table name is part of the stored format: renaming one is a migration, and
+//! spelling one at a call site is how two writers come to disagree. Declaring
+//! them once, as constants, makes the name a fact of this file and the key and
+//! value types checkable where the table is opened.
+//!
+//! ## What it refuses
+//!
+//! - A table built at runtime: every definition is a constant, so a name cannot
+//!   depend on the data being written.
+//! - A second value encoding: values are canonical JSON bytes, the same bytes
+//!   the identity kernel seals.
+//! - An open family: adding a record family is a constant here and a reader
+//!   that names it, not a string a caller invents.
+
+use redb::TableDefinition;
+
+/// The key a single-projection database's own metadata record is stored under.
+///
+/// A reader must find the metadata before it knows anything else about the
+/// file, so the key cannot be derived from the record it names.
+pub const MetadataKey:&str = "Metadata";
+
+/// The metadata key for one projection, so two projections in one store do not
+/// overwrite each other's schema, scope and coverage.
+pub fn Metadata_For(Projection:&str) -> String {
+	format!("Metadata/{Projection}")
+}
+
+/// The database's own identity: schema, scope, derivation and projection.
+pub const Metadata:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Metadata");
+
+/// A source file: repository, path, digest and declaration span.
+pub const Source:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Source");
+
+/// An operation: invocation, parameters and result.
+pub const Operation:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Operation");
+
+/// A route: channel, command, provider binding and policy.
+pub const Route:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Route");
+
+/// A compatibility or verification obligation.
+pub const Obligation:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Obligation");
+
+/// An attempt: result, provenance and evidence.
+pub const Receipt:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Receipt");
+
+/// A subscription: an Element naming the artefact it needs before it can run.
+///
+/// Keyed by `Element/From/Kind`, so re-declaring the same need replaces it and
+/// two different needs for one kind from different producers can coexist.
+pub const Claim:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Claim");
+
+/// An artefact an Element published: element, kind, address, digest, variant,
+/// round.
+///
+/// Keyed by `Element/Kind`, so a consumer asks by name and a second publish
+/// from the same element replaces the first rather than accumulating.
+pub const Artefact:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Artefact");
+
+/// The automaton's clock: which round ran, over which input, to which state.
+///
+/// Keyed by the constant `ClockKey`, because there is exactly one clock per
+/// store: a second one would be a second answer to "what round is it".
+pub const Clock:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Clock");
+
+/// The key the clock record is stored under.
+pub const ClockKey:&str = "Clock";
+
+/// A derivation plan: id, schema, revision, text, digest, derivation.
+pub const Plan:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Plan");
+
+/// One transition of one machine: machine, from, event, to, guard.
+pub const Machine:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Machine");
+
+/// One rail stop: id, state, seq, digest.
+pub const Rail:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Rail");
+
+/// One reducer touch: rail, by, event, state, seq.
+pub const Touch:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Touch");
+
+/// One subscriber to one rail: id, rail, consumer, detail.
+pub const Subscription:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Subscription");
+
+/// The active composition and destination: id, composition, destination.
+pub const Selection:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Selection");
+
+/// One reduction event: reducer, seq, output digest, touches.
+pub const Reduction:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Reduction");
+
+/// One registered check: id, subject, reads, severity, message.
+pub const Check:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Check");
+
+/// One diagnostic: check, subject, severity, message, digest.
+pub const Diagnostic:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Diagnostic");
+
+/// A capability a composition may provide: provider, compiled flag, feature, tokens.
+pub const Capability:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Capability");
+
+/// A build composition: id and the capabilities it provides.
+pub const Composition:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Composition");
+
+/// A composition's expected compile manifest: included items and forbidden tokens.
+pub const Manifest:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Manifest");
+
+/// A registered command: id, module, line, digest, side.
+pub const Command:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Command");
+
+/// One landed edit to Land source: path, digests, what the owner requested, gate, verdict.
+pub const Change:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Change");
+
+/// A host-condition site: kind, expression, module, line, digest, side.
+pub const Condition:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Condition");
+
+/// An extension-host RPC proxy: name, shape interface, module, line, digest, side.
+pub const Proxy:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Proxy");
+
+/// A declaration from the pinned source: interface/type/class/enum with members and holes.
+pub const Schema:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Schema");
+
+/// An obligation over a landed factor: predicate, expected value, gate and status.
+/// status.
+pub const Requirement:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Requirement");
+
+/// An IPC channel: the id a `registerChannel('...', ...)` names and the handler
+/// it registers.
+pub const Channel:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Channel");
+
+/// A substitutable service: decorator id, symbol, module, side, dependents.
+///
+/// The table's key **follows the derivation, not this comment**: each record's
+/// `Resolution.Key` names the field the container actually resolves by, and
+/// `Record::Service::Type::Key` reads the store key from it. If the mechanism
+/// changes, the key changes with it - which is why a key change is a schema
+/// major, never a reinterpretation of the values already stored.
+pub const Service:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Service");
