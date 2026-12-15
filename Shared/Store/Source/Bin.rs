@@ -49,6 +49,14 @@ fn main() {
 
 		Some("routes") => Routes(&Arguments),
 
+		Some("rails") => Rails(&Arguments),
+
+		Some("select") => Select(&Arguments),
+
+		Some("subscriptions") => Subscriptions(&Arguments),
+
+		Some("touches") => Touches(&Arguments),
+
 		Some("manifests") => Manifests(&Arguments),
 
 		Some("composition") => Composition(&Arguments),
@@ -98,6 +106,14 @@ fn Usage() -> ! {
 	eprintln!("store route <store>");
 
 	eprintln!("store routes <store>");
+
+	eprintln!("store rails <store>");
+
+	eprintln!("store select <store> <composition>");
+
+	eprintln!("store subscriptions <store>");
+
+	eprintln!("store touches <store>");
 
 	eprintln!("store manifests <store>");
 
@@ -385,6 +401,157 @@ fn Composition(Arguments:&[String]) {
 		Store::Model::Digest_Of(&Text),
 		Changed
 	);
+}
+
+fn Rails(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Store = std::path::Path::new(&Arguments[1]);
+
+	let Active = match Store::Selection::Active(Store) {
+		Ok(Each) => Each.Composition,
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	};
+
+	let Capabilities = Store::Capability::Read(Store).unwrap_or_default();
+
+	let Compositions = Store::Composition::Read(Store).unwrap_or_default();
+
+	let Routes = Store::Route::Read(Store).unwrap_or_default();
+
+	let Existing = Store::Rail::Read(Store).unwrap_or_default();
+
+	let (Rows, Touches) = match Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Active, &Existing) {
+		Ok(Each) => Each,
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	};
+
+	if let Err(Why) = Store::Rail::Write(Store, &Rows) {
+		eprintln!("store: {Why}");
+
+		std::process::exit(1);
+	}
+
+	if let Err(Why) = Store::Rail::Write_Touches(Store, &Touches) {
+		eprintln!("store: {Why}");
+
+		std::process::exit(1);
+	}
+
+	println!("rails\t{} rail(s), {} touch(es) for {}", Rows.len(), Touches.len(), Active);
+}
+
+fn Select(Arguments:&[String]) {
+	// store select <store> <composition>
+	if Arguments.len() < 3 {
+		Usage();
+	}
+
+	let Store = std::path::Path::new(&Arguments[1]);
+
+	let Compositions = Store::Composition::Read(Store).unwrap_or_default();
+
+	if !Compositions.iter().any(|Each| Each.Id == Arguments[2]) {
+		eprintln!("store: composition `{}` is absent", Arguments[2]);
+
+		std::process::exit(1);
+	}
+
+	let mut Rows = Store::Selection::Read(Store).unwrap_or_default();
+
+	if Rows.is_empty() {
+		Rows = Store::Selection::Defaults();
+	}
+
+	for Each in Rows.iter_mut() {
+		if Each.Id == "Active" {
+			Each.Composition = Arguments[2].clone();
+		}
+	}
+
+	if let Err(Why) = Store::Selection::Write(Store, &Rows) {
+		eprintln!("store: {Why}");
+
+		std::process::exit(1);
+	}
+
+	let Capabilities = Store::Capability::Read(Store).unwrap_or_default();
+
+	let Routes = Store::Route::Read(Store).unwrap_or_default();
+
+	let Existing = Store::Rail::Read(Store).unwrap_or_default();
+
+	let (Rails, Touches) = match Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Arguments[2], &Existing) {
+		Ok(Each) => Each,
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	};
+
+	let _ = Store::Rail::Write(Store, &Rails);
+
+	let _ = Store::Rail::Write_Touches(Store, &Touches);
+
+	println!("select\t{} · {} rail(s), {} touch(es)", Arguments[2], Rails.len(), Touches.len());
+}
+
+fn Subscriptions(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Subscription::Read(std::path::Path::new(&Arguments[1])) {
+		Ok(Rows) => {
+			println!("{} subscription(s)", Rows.len());
+
+			for Each in Rows {
+				println!("  {:<24} {:<32} {:<12} {}", Each.Id, Each.Rail, Each.Consumer, Each.Detail);
+			}
+		},
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Touches(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Rail::Read_Touches(std::path::Path::new(&Arguments[1])) {
+		Ok(Rows) => {
+			println!("{} touch(es)", Rows.len());
+
+			for Each in Rows.iter().rev().take(16) {
+				println!("  {:<44} {} {} #{}", Each.Rail, Each.Event, Each.State, Each.Seq);
+			}
+		},
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
 }
 
 fn Manifests(Arguments:&[String]) {

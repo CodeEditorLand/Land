@@ -360,3 +360,33 @@ pub fn Composition_Crate(
 
 	Render(Tokens)
 }
+
+/// Cfg flags from rails and subscriptions: one check-cfg per `Cfg` subscription and a
+/// `rustc-cfg` for every subscribed rail that is `On`.
+pub fn Cfg_Flags_From(
+	Rails:&[crate::Rail::Type],
+	Subscriptions:&[crate::Subscription::Type],
+) -> String {
+	let mut Out = String::new();
+
+	for Subscription in Subscriptions {
+		if Subscription.Consumer != "Cfg" || Subscription.Detail.is_empty() {
+			continue;
+		}
+
+		Out.push_str(&format!(
+			"cargo:rustc-check-cfg=cfg({})\n",
+			Subscription.Detail
+		));
+
+		let On = Rails
+			.iter()
+			.any(|Each| Each.Id == Subscription.Rail && Each.State == "On");
+
+		if On {
+			Out.push_str(&format!("cargo:rustc-cfg={}\n", Subscription.Detail));
+		}
+	}
+
+	Out
+}
