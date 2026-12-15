@@ -273,20 +273,13 @@ pub fn Read_Touches(Store:&Path) -> Result<Vec<Touch>, String> {
 
 	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
 
-	let mut Out:Vec<Touch> = Vec::new();
+	let Rows = crate::Rows::Bytes(&Read, Table::Touch)?;
 
-	if let Ok(At) = Read.open_table(Table::Touch) {
-		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
-			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
-
-			let One:Touch =
-				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
-					format!("touch `{}`: {Problem}", Key.value())
-				})?;
-
-			Out.push(One);
-		}
-	}
+	let mut Out:Vec<Touch> = crate::Rows::Parse(Rows, |Key, Bytes| {
+		serde_json::from_slice(Bytes).map_err(|Problem| {
+			format!("touch `{}`: {Problem}", Key)
+		})
+	})?;
 
 	Out.sort_by(|A, B| (A.Rail.clone(), A.Seq).cmp(&(B.Rail.clone(), B.Seq)));
 
