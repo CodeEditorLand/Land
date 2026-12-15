@@ -206,9 +206,6 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Rails_By_Id:BBTreeMap<&str, &crate::Rail::Type> =
 		Rails.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
 
-	let Capabilities_By_Id:BBTreeMap<&str, &crate::Capability::Type> =
-		Capabilities.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
-
 	let Compositions_By_Id:BBTreeMap<&str, &crate::Composition::Type> =
 		Compositions.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
 
