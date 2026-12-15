@@ -36,7 +36,7 @@ crate::Family! {
 		Members: Vec<String>,
 	},
 
-	Key: |Each: &Type| Each.Name.clone(),
+	Key: |Each: &Type| format!("{}#{}", Each.Module, Each.Name),
 
 	Defaults: Vec::new(),
 

@@ -110,6 +110,8 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Machine_Terminal_States", "Shared/Store::Machine", &["Machine"], "every machine has an initial state and at least one terminal state (a state with no outgoing transition)"),
 
+		("Every_State_Enum_Is_Modelled", "Shared/Store::StateFamily", &["StateFamily"], "every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line"),
+
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
 
 		("Every_Check_Has_An_Evaluator", "Shared/Store::Check", &["Check"], "every declared check id has an evaluator in Check::Run"),
@@ -161,6 +163,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Terminal_Consistent",
 		"Every_Exit_Is_Modelled",
 		"Machine_Terminal_States",
+		"Every_State_Enum_Is_Modelled",
 		"Every_Family_Has_A_Consistent_Check",
 		"Every_Check_Has_An_Evaluator",
 	]
@@ -584,6 +587,90 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 			for Each in Checked {
 				Out.extend(Each);
+			}
+		}
+	}
+
+	// Every const enum with a state-vocabulary suffix in the pinned source is
+	// a StateFamily row at its module and line.
+	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
+
+		if Vs.is_dir() {
+			let Families = crate::StateFamily::Read(Store).unwrap_or_default();
+
+			let mut Files:Vec<std::path::PathBuf> = Vec::new();
+
+			fn Walk_Ts(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
+				if let Ok(Entries) = std::fs::read_dir(Dir) {
+					for Entry in Entries.flatten() {
+						let Path = Entry.path();
+
+						if Path.is_dir() {
+							Walk_Ts(&Path, Out);
+						} else if Path.extension().is_some_and(|Each| Each == "ts") {
+							Out.push(Path);
+						}
+					}
+				}
+			}
+
+			Walk_Ts(&Vs, &mut Files);
+
+			for File in Files {
+				let Relative = File
+					.strip_prefix(&Vs)
+					.unwrap_or(&File)
+					.display()
+					.to_string()
+					.replace('\\', "/");
+
+				if Relative.contains("/test/") || Relative.starts_with("test/") {
+					continue;
+				}
+
+				let Ok(Text) = std::fs::read_to_string(&File) else {
+					continue;
+				};
+
+				for (Index, Line) in Text.lines().enumerate() {
+					let Trim = Line.trim_start();
+
+					let Rest = Trim
+						.strip_prefix("export const enum ")
+						.or_else(|| Trim.strip_prefix("const enum "));
+
+					let Some(Rest) = Rest else {
+						continue;
+					};
+
+					let Name:String = Rest
+						.chars()
+						.take_while(|Each| Each.is_alphanumeric() || *Each == '_')
+						.collect();
+
+					if !["State", "Phase", "Kind", "Reason", "Mode", "Constants"]
+						.iter()
+						.any(|Suffix| Name.ends_with(Suffix))
+					{
+						continue;
+					}
+
+					let At = (Index + 1) as u32;
+
+					if !Families.iter().any(|Each| {
+						Each.Name == Name
+							&& Each.Module == Relative
+							&& Each.Line == At
+					}) {
+						Out.push(One(
+							"Every_State_Enum_Is_Modelled",
+							&format!("{}:{}", Relative, At),
+							"Error",
+							"state enum is not modelled: add a StateFamily row with this module and line",
+						));
+					}
+				}
 			}
 		}
 	}
