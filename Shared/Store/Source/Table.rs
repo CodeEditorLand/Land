@@ -85,6 +85,10 @@ pub const Clock:TableDefinition<'static, &'static str, &'static [u8]> =
 /// The key the clock record is stored under.
 pub const ClockKey:&str = "Clock";
 
+/// An extension-host RPC proxy: name, shape interface, module, line, digest, side.
+pub const Proxy:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Proxy");
+
 /// A declaration from the pinned source: interface/type/class/enum with members and holes.
 pub const Schema:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Schema");

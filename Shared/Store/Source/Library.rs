@@ -41,6 +41,8 @@ pub mod Poll;
 
 pub mod Project;
 
+pub mod Proxy;
+
 pub mod Publish;
 
 pub mod Receipt;
