@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `8f0e2657556dbe54a949bece9ae310bb0de9595269550ff1fef57f53ef9aa46a`
+digest: `9bafcec0f31ace55a1566f3a8585fc8829afc0b7ce7a78d0ae462ba752fd4823`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -151,6 +151,7 @@ digest: `8f0e2657556dbe54a949bece9ae310bb0de9595269550ff1fef57f53ef9aa46a`
 | 89862dad9f8f | Shared/REPL/Source/Telemetry.rs | REPL telemetry: shared REPL crate behind REPL feature (Store/Rest cfg-gated default off, Maintain enables), store.open/snapshot spans, rest.compile span/log; product builds compile no REPL code | landed | cargo test -p Store --test Model (3 passed); cargo check -p Store -p Rest (default); cargo build -p Maintain |
 | f0cc9dce0b60 | Shared/REPL/Source/Telemetry.rs | REPL: shared telemetry crate (OTLP traces+logs, session span, error detail, flush, endpoint, counters) + REPL rename/telemetry toggle + separate REPL compose stack | landed | cargo test -p Store --test Model (3 passed); cargo build -p REPL -p Maintain |
 | 0afdf745a9f0 | Shared/Store/Cargo.toml | REPL telemetry: shared REPL crate behind REPL feature (Store/Rest cfg-gated default off, Maintain enables), store.open/snapshot spans, rest.compile span/log; product builds compile no REPL code | landed | cargo test -p Store --test Model (3 passed); cargo check -p Store -p Rest (default); cargo build -p Maintain |
+| a0ea6a1b3f2c | Shared/Store/Cargo.toml | Cargo-powered reduction: Elements discovered from [workspace] members in Cargo.toml (crate dirs with Model/); Recipes! macro single-source enum+Recipe_Of; no Location table | landed | cargo test -p Build |
 | 9ed3ca399d1d | Shared/Store/Model/Checks.md | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | 868a652afd05 | Shared/Store/Model/Diagnostics.md | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | 60e249388182 | Shared/Store/Model/Features.md | Type-powered features follow-up: Test/Model seeds Feature defaults only when empty so derived rows survive; Features.md projections regenerated from derived rows | landed | cargo test -p Build |
@@ -264,6 +265,7 @@ digest: `8f0e2657556dbe54a949bece9ae310bb0de9595269550ff1fef57f53ef9aa46a`
 | 4feeb3745306 | Shared/Store/Source/Projector.rs | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
 | 63a4c8c0cdd1 | Shared/Store/Source/Projector.rs | Correct Projector: declarative Projections! table (Element -> File: Recipe) + uniform Render; no hand-written match Element | landed | cargo test -p Build |
 | c28b1fe6ac87 | Shared/Store/Source/Projector.rs | Projector reduction: filesystem-discovered Elements and Model files; recipes for all Model renderers (Compositions, Manifests, Machines, States, Touches, Subscriptions, Selections, ...) | landed | cargo test -p Build |
+| d72f2fcaac2a | Shared/Store/Source/Projector.rs | Cargo-powered reduction: Elements discovered from [workspace] members in Cargo.toml (crate dirs with Model/); Recipes! macro single-source enum+Recipe_Of; no Location table | landed | cargo test -p Build |
 | edee966698a1 | Shared/Store/Source/Projector.rs | Projector reduction: Elements discovered from Element/*/Model and Shared/Store/Model; Model/*.md stems select recipes (no hand-written Projections! table) | landed | cargo test -p Build |
 | c065e9a2685a | Shared/Store/Source/Proxy.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 2cf7b44ad9df | Shared/Store/Source/Publish.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
