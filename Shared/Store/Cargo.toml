@@ -6,6 +6,7 @@ edition = "2021"
 # The store's schema and the Notice a poller is generated from. Below every Element:
 # an Element may depend on this; it may not depend on Maintain.
 [dependencies]
+bbtree = { workspace = true }
 prettyplease = { workspace = true }
 proc-macro2 = { workspace = true }
 quote = { workspace = true }
