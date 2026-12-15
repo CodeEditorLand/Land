@@ -71,6 +71,7 @@ services:
 
     Grafana:
         image: grafana/grafana:latest
+        profiles: ["grafana"]
         container_name: Land-REPL-Grafana
         restart: unless-stopped
         ports:
