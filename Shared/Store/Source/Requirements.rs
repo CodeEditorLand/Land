@@ -117,6 +117,13 @@ pub const Specs:&[Spec] = &[
 		Gate:"the_projection_says_what_the_macro_says",
 	},
 	Spec {
+		Id:"Route_Ownership",
+		Subject:"Shared/Store::Route",
+		Predicate:"Every_Route_Names_Owner_Handler_Capability",
+		Expected:"command -> handler, owner and required capability (empty when always present)",
+		Gate:"cargo test -p Store",
+	},
+	Spec {
 		Id:"Machines_Declared",
 		Subject:"Shared/Store::Machine",
 		Predicate:"Transitions_Gated",

@@ -211,6 +211,26 @@ pub fn Requirements(
 	Render(Element, "Requirements", Revision, &Headers, &Table)
 }
 
+/// Render the Route projection: command id, handler, owner, capability, state.
+pub fn Routes(Element:&str, Revision:&str, Rows:&[crate::Route::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| {
+			vec![
+				Each.Command.clone(),
+				Each.Handler.clone(),
+				Each.Owner.clone(),
+				Each.Capability.clone(),
+				Each.State.clone(),
+			]
+		})
+		.collect();
+
+	let Headers = ["Command", "Handler", "Owner", "Capability", "State"];
+
+	Render(Element, "Routes", Revision, &Headers, &Table)
+}
+
 /// Render the Machine transitions projection.
 pub fn Machines(Element:&str, Revision:&str, Rows:&[crate::Machine::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows

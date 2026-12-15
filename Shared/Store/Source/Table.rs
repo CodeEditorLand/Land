@@ -85,6 +85,10 @@ pub const Clock:TableDefinition<'static, &'static str, &'static [u8]> =
 /// The key the clock record is stored under.
 pub const ClockKey:&str = "Clock";
 
+/// One authored route: command id, handler, owner, required capability, state.
+pub const Route:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Route");
+
 /// A derivation plan: id, schema, revision, text, digest, derivation.
 pub const Plan:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Plan");

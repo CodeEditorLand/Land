@@ -47,6 +47,10 @@ fn main() {
 
 		Some("plans") => Plans(&Arguments),
 
+		Some("routes") => Routes(&Arguments),
+
+		Some("route") => Route(&Arguments),
+
 		Some("plan") => Plan(&Arguments),
 
 		Some("machine") => Machine(&Arguments),
@@ -84,6 +88,10 @@ fn Usage() -> ! {
 	eprintln!("store plan <store> <id> <file> <revision> [derivation]");
 
 	eprintln!("store plans <store>");
+
+	eprintln!("store route <store>");
+
+	eprintln!("store routes <store>");
 
 	eprintln!("store machines <store>");
 
@@ -293,6 +301,44 @@ fn Normalise(Arguments:&[String]) {
 
 	match Store::Change::Normalise(std::path::Path::new(&Arguments[1])) {
 		Ok(Count) => println!("normalise\t{Count} change record(s) rewritten"),
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Routes(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Route::Read(std::path::Path::new(&Arguments[1])) {
+		Ok(Rows) => {
+			println!("{} route(s)", Rows.len());
+
+			for Each in Rows {
+				println!("  {:<44} {:<18} {:<10} {:<14} {}", Each.Command, Each.Handler, Each.Owner, Each.Capability, Each.State);
+			}
+		},
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Route(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Route::Write(std::path::Path::new(&Arguments[1]), &Store::Route::Defaults()) {
+		Ok(Count) => println!("route\t{Count} record(s) written"),
 
 		Err(Why) => {
 			eprintln!("store: {Why}");
