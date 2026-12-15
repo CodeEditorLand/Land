@@ -36,6 +36,7 @@
 //!   or kind, or an element name that cannot be a string literal: reported at
 //!   the call site.
 
+#![allow(non_snake_case, dead_code, unused_variables)]
 use proc_macro::TokenStream;
 use syn::{
 	Ident,
