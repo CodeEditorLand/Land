@@ -3,19 +3,26 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `893557f18eb7691903dca5d70d53dda8b76fcbe9f551d80e5b235c87ead1a9b2`
+digest: `41358a8d4d88b7241a2fd8d6e214c1cda039b46c42e13a81c10f84b41a632e7f`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
 | b3a482131126 | Element/Mountain/Build.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | e561fa32f5b2 | Element/Mountain/Build.rs | Route-driven registration: Store::Emit::Route_Registration -> Routes.rs; Mountain registers from ROUTES with capability guard (CommandRelay absent => not registered); extension stub removed; Mountain_Routes_From_Store gate | landed | cargo test -p Build; cargo check -p Mountain |
 | 40df51482bc0 | Element/Mountain/Cargo.toml | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
-| a419daf6e883 | Element/Mountain/Source/Command.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
+| 19b1f5618cfa | Element/Mountain/Source/Binary/Main/AppLifecycle.rs | compose the Sky relay into this binary command registration | landed | cargo test -p Build, cargo test -p Store |
+| c03d985a4164 | Element/Mountain/Source/Binary/Register/CommandRegister.rs | thread the composition relay into native command registration | landed | cargo test -p Build, cargo test -p Store |
+| a419daf6e883 | Element/Mountain/Source/Command.rs | declare the relay module beside the generated registry | landed | cargo test -p Build, cargo test -p Store |
+| 3601ac96c600 | Element/Mountain/Source/Command/Bootstrap.rs | register native commands from the derived route table, keep the composition gate, and serve no refused route | unverified | cargo check -p Mountain |
 | 7d78bb549475 | Element/Mountain/Source/Command/Bootstrap.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
+| b4d9e3d47d7f | Element/Mountain/Source/Command/Bootstrap.rs | register native commands from the derived route table, keep the composition gate, and serve no refused route; an extension's command is left to the extension | landed | cargo test -p Build, cargo test -p Store |
 | e4b81d5a4498 | Element/Mountain/Source/Command/Bootstrap.rs | Route-driven registration: Store::Emit::Route_Registration -> Routes.rs; Mountain registers from ROUTES with capability guard (CommandRelay absent => not registered); extension stub removed; Mountain_Routes_From_Store gate | landed | cargo test -p Build; cargo check -p Mountain |
 | 6acdca0373a3 | Element/Mountain/Source/Command/Registry.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | 6f0491787008 | Element/Mountain/Source/Command/Registry.rs | Route-driven registration: Store::Emit::Route_Registration -> Routes.rs; Mountain registers from ROUTES with capability guard (CommandRelay absent => not registered); extension stub removed; Mountain_Routes_From_Store gate | landed | cargo test -p Build; cargo check -p Mountain |
+| d931fa6687a8 | Element/Mountain/Source/Command/Relay.rs | compose the UI-side command bridge as a capability, so a relay-dependent command exists only where the composition provides one | landed | cargo test -p Build, cargo test -p Store |
 | 024d81cdc164 | Element/Mountain/Source/Editor.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
+| fd0b69319b04 | Element/Mountain/Source/Environment/CommandProvider.rs | dispatch a UI-owned command through the relay instead of a native handler | landed | cargo test -p Build, cargo test -p Store |
+| 6c7ad2b420c3 | Element/Mountain/Source/IPC/WindServiceHandlers/Sky/ReplayEvents.rs | do not replay relayed commands back to the workbench that owns them | landed | cargo test -p Build, cargo test -p Store |
 | 820a0b1675fe | Element/Rest/Model/Commands.md | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | b1a331b1af3c | Element/Rest/Source/CLI/Dispatch/Match.rs | G-LANDED: single Scan write + Rest model verb | landed | cargo test -p Rest --test Model |
 | 468cf37e1a0b | Element/Rest/Source/Facts/Channels.rs | G-LANDED: channel collector From(program) | landed | cargo test -p Rest --test Model |
@@ -44,7 +51,7 @@ digest: `893557f18eb7691903dca5d70d53dda8b76fcbe9f551d80e5b235c87ead1a9b2`
 | 86f0f5e8f1be | Shared/Store/Source/Change.rs | Change journal ordered chronologically (At, Path, After) instead of path-grouped | landed | cargo test -p Store |
 | 8b8f3f473e8b | Shared/Store/Source/Change.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
 | 91a2c7e0fd0f | Shared/Store/Source/Change.rs | owner-only authorship in Change journal (agent never named); Reauthor helper | landed | cargo test -p Store |
-| 642f684a8fc8 | Shared/Store/Source/Emit.rs | Route-driven registration: Store::Emit::Route_Registration -> Routes.rs; Mountain registers from ROUTES with capability guard (CommandRelay absent => not registered); extension stub removed; Mountain_Routes_From_Store gate | landed | cargo test -p Build; cargo check -p Mountain |
+| 642f684a8fc8 | Shared/Store/Source/Emit.rs | carry the route state into the generated registration list so a refused route is not served | landed | cargo test -p Build, cargo test -p Store |
 | a78f6c3577cf | Shared/Store/Source/Emit.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | 2153dbaa7fc8 | Shared/Store/Source/Library.rs | G-LANDED: register Change/Condition/Proxy/Reduce/Schema/Receipt modules | landed | cargo test -p Store |
 | c5e30b72b5b9 | Shared/Store/Source/Library.rs | Store::Route authored routes (command -> handler, owner, required capability); Routes.md projection; route/routes verbs; Route_Ownership requirement | landed | cargo test -p Store |
