@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `2c9d1e66b1d8ad4818454d3d81c1a8bb0482149fb82df6fd4b890f30e45ead29`
+digest: `5db2d913cdbc94d68c8035460cc6e85ccbb2f76c85af68ea498b98d64f03f8d0`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -198,6 +198,7 @@ digest: `2c9d1e66b1d8ad4818454d3d81c1a8bb0482149fb82df6fd4b890f30e45ead29`
 | a27be8a25ef7 | Shared/Store/Model/Keys.md | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
 | edb1915b185b | Shared/Store/Model/Keys.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 919e852cdc90 | Shared/Store/Model/Machines.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
+| d5ab08497cb7 | Shared/Store/Model/Machines.md | VSCode state families: Document SaveError/Revert, Lifecycle phases+shutdown/veto, Workspace, Window, Configuration, Storage, ExtensionHost machines (Lifecycle Reload is a new instance, not an edge) | landed | cargo test -p Build |
 | 4135ee684859 | Shared/Store/Model/Reducers.md | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
 | 5171e73c764b | Shared/Store/Model/Reducers.md | Tuple: Store::Reducer::Run dispatcher (Rail::Reduce, Manifest::Derive_From_Rails, Check::Run, Cascade::Run; registered-but-unimplemented refused by element/kind; unknown refused) + Cascade::Run registered + REPL reduce delegates | landed | cargo test -p Store --test Model |
 | 617ebbc8f65a | Shared/Store/Model/Reducers.md | Type-powered features: Feature.Type (VSCode schema module#Name), Feature::Derive from Capability+Route+Schema (holes explicit), Feature::Derive reducer, Feature_Consistent checks Type in Schema, Features.md Type column, REPL type display | landed | cargo test -p Build |
@@ -298,6 +299,7 @@ digest: `2c9d1e66b1d8ad4818454d3d81c1a8bb0482149fb82df6fd4b890f30e45ead29`
 | 10a2c5811f8d | Shared/Store/Source/Machine.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | 3bd0bf48e638 | Shared/Store/Source/Machine.rs | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 63bbe94950b3 | Shared/Store/Source/Machine.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
+| b63668d26c0c | Shared/Store/Source/Machine.rs | VSCode state families: Document SaveError/Revert, Lifecycle phases+shutdown/veto, Workspace, Window, Configuration, Storage, ExtensionHost machines (Lifecycle Reload is a new instance, not an edge) | landed | cargo test -p Build |
 | 02065eda5f34 | Shared/Store/Source/Manifest.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 45068ce84816 | Shared/Store/Source/Manifest.rs | Realisation gate: Store::Manifest::Verify (forbidden hits, missing included routes, missing capability tokens, binary bytes) + store manifests/verify verbs writing Receipt | landed | cargo test -p Store --test Model |
 | 964b9aa427dc | Shared/Store/Source/Manifest.rs | Cfg from rails: Manifest::Derive_From_Rails; Mountain Build.rs emits Cfg_Flags_From rails read-only from redb; Shared/Composition deleted; Shared/LandRail when() macro; gates rail_state_current + no_composition_crate | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
