@@ -13,7 +13,7 @@ members = [
 	"Shared/StoreNotice",
 	"Shared/Facts",
 	"Shared/Build",
-	"Shared/Composition",
+	"Shared/LandRail",
 	"Element/Document/",
 	"Element/Echo",
 	"Element/Grove",

@@ -79,10 +79,10 @@ pub const Specs:&[Spec] = &[
 		Gate:"service_metadata_is_keyed_by_projection",
 	},
 	Spec {
-		Id:"Composition_Crate_Current",
-		Subject:"Shared/Composition",
-		Predicate:"Cfg_Is_Pure_Function_Of_Composition_Crate",
-		Expected:"CFG = f(selected composition, capabilities); crate digest equals store records; no env/watcher/redb at build",
+		Id:"Rails_Are_Build_Input",
+		Subject:"Element/Mountain/Build.rs",
+		Predicate:"Cfg_From_Rails",
+		Expected:"build.rs reads Rail/Subscription read-only from Knowledge.redb and emits Cfg_Flags_From; no Composition crate, no env",
 		Gate:"cargo test -p Build",
 	},
 	Spec {
@@ -397,7 +397,10 @@ mod Requirements_Test {
 			.find(|Each| Each.Id == "Headless")
 			.expect("Headless composition must be authored");
 
-		let Headless_Manifest = Store::Manifest::Derive(Headless, &Capabilities, &Routes);
+		let (Headless_Rails, _) = Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Headless.Id, &[])
+			.expect("reduces Headless rails");
+
+		let Headless_Manifest = Store::Manifest::Derive_From_Rails(Headless, &Headless_Rails, &Capabilities, &Routes);
 
 		let Manifest = &Headless_Manifest;
 
@@ -419,7 +422,10 @@ mod Requirements_Test {
 			.find(|Each| Each.Id == "Desktop+Sky")
 			.expect("Desktop+Sky composition must be authored");
 
-		let Desktop_Manifest = Store::Manifest::Derive(Desktop, &Capabilities, &Routes);
+		let (Desktop_Rails, _) = Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Desktop.Id, &[])
+			.expect("reduces Desktop rails");
+
+		let Desktop_Manifest = Store::Manifest::Derive_From_Rails(Desktop, &Desktop_Rails, &Capabilities, &Routes);
 
 		assert!(
 			Desktop_Manifest
@@ -448,7 +454,7 @@ mod Requirements_Test {
 	}
 
 	#[test]
-	fn composition_crate_current() {
+	fn rail_state_current() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 		let Knowledge = Root.join("Target/Knowledge.redb");
@@ -459,33 +465,83 @@ mod Requirements_Test {
 
 		let _Guard = Store_Lock().lock().unwrap();
 
-		let Text =
-			std::fs::read_to_string(Root.join("Shared/Composition/Source/Library.rs")).unwrap_or_default();
-
-		let Active = Text
-			.lines()
-			.find_map(|Each| Each.strip_prefix("pub const ACTIVE: &str = \""))
-			.and_then(|Each| Each.split('\"').next())
-			.map(|Each| Each.to_string());
-
-		let Some(Active) = Active else {
-			panic!("Shared/Composition must declare ACTIVE");
-		};
+		let Capabilities = Store::Capability::Read(&Knowledge).expect("reads capabilities");
 
 		let Compositions = Store::Composition::Read(&Knowledge).expect("reads compositions");
 
-		let Capabilities = Store::Capability::Read(&Knowledge).expect("reads capabilities");
+		let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
 
-		let Found = Compositions
-			.iter()
-			.find(|Each| Each.Id == Active)
-			.expect("ACTIVE composition must exist in the store");
+		let Active = Store::Selection::Active(&Knowledge).expect("active selection");
 
-		let Expected = Store::Emit::Composition_Crate(Found, &Capabilities).expect("renders");
+		let Rails = Store::Rail::Read(&Knowledge).expect("reads rails");
 
-		assert_eq!(
-			Text, Expected,
-			"Shared/Composition/Source/Library.rs is stale: re-run `store composition <store> {Active}`"
+		let (Expected, _) = Store::Rail::Reduce(
+			&Capabilities,
+			&Compositions,
+			&Routes,
+			&Active.Composition,
+			&Rails,
+		)
+		.expect("reduces rails");
+
+		for One in &Expected {
+			let Found = Rails
+				.iter()
+				.find(|Each| Each.Id == One.Id)
+				.unwrap_or_else(|| panic!("rail `{}` is absent from the store", One.Id));
+
+			assert_eq!(Found.State, One.State, "rail `{}` is stale", One.Id);
+		}
+
+		let Subscriptions = Store::Subscription::Read(&Knowledge).expect("reads subscriptions");
+
+		for Capability in Capabilities.iter().filter(|Each| Each.Compiled) {
+			let Rail = format!("Capability/{}", Capability.Id);
+
+			assert!(
+				Rails.iter().any(|Each| Each.Id == Rail),
+				"compiled capability `{}` has no rail",
+				Capability.Id
+			);
+
+			let Flag = format!("land_cap_{}", Capability.Feature);
+
+			assert!(
+				Subscriptions
+					.iter()
+					.any(|Each| Each.Consumer == "Cfg" && Each.Detail == Flag),
+				"compiled capability `{}` has no Cfg subscription for `{Flag}`",
+				Capability.Id
+			);
+		}
+	}
+
+	#[test]
+	fn no_composition_crate() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+		assert!(
+			!Root.join("Shared/Composition").exists(),
+			"Shared/Composition must not exist: cfg comes from rails, not a crate"
+		);
+
+		let Cargo = std::fs::read_to_string(Root.join("Element/Mountain/Cargo.toml")).unwrap_or_default();
+
+		assert!(
+			!Cargo.contains("Shared/Composition"),
+			"Mountain must not depend on Shared/Composition"
+		);
+
+		let Build = std::fs::read_to_string(Root.join("Element/Mountain/Build.rs")).unwrap_or_default();
+
+		assert!(
+			!Build.contains("LAND_COMPOSITION"),
+			"Mountain/Build.rs must not read LAND_COMPOSITION: the Selection record is the input"
+		);
+
+		assert!(
+			Build.contains("Cfg_Flags_From"),
+			"Mountain/Build.rs must emit cfg from rails via Store::Emit::Cfg_Flags_From"
 		);
 	}
 

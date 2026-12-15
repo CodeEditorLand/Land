@@ -3,7 +3,7 @@
 # Store - Requirements
 
 revision: `working-tree`
-digest: `0f566d81ab5536afccc8aaaedb26260199b520bb2088771efe1f138046525586`
+digest: `839cec969d1e55dff6321f74af529e930f6632a25c677aaabdac836f7c302325`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -14,6 +14,7 @@ digest: `0f566d81ab5536afccc8aaaedb26260199b520bb2088771efe1f138046525586`
 | Snapshot_One_Open | Shared/Store::Snapshot | Loads_All_Tables | Declared | snapshot_loads_every_table_in_one_open |
 | Address_Repo_Relative | Shared/Store::Address | Refuses_Outside_Root | Declared | publishing_an_address_outside_the_land_root_is_refused |
 | Single_Emitter | Shared/Store::Derive | One_Emitter | Declared | the_projection_says_what_the_macro_says |
+| Rail_Coverage | Shared/Store::Rail | Every_Compiled_Capability_Has_Rail_And_Cfg_Subscription | Declared | cargo test -p Store |
 | Compiled_Absence | Shared/Store::Manifest | Absent_Capability_Is_Forbidden_In_Binary | Declared | cargo test -p Store |
 | Route_Ownership | Shared/Store::Route | Every_Route_Names_Owner_Handler_Capability | Declared | cargo test -p Store |
 | Machines_Declared | Shared/Store::Machine | Transitions_Gated | Declared | cargo test -p Store |

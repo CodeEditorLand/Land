@@ -297,3 +297,64 @@ pub fn Verify(
 		Missing_Tokens,
 	})
 }
+
+/// Derive a composition's expected manifest from **rail states** (On → included;
+/// Off → forbidden, plus the capability's tokens when it is Compiled).
+pub fn Derive_From_Rails(
+	Composition:&crate::Composition::Type,
+	Rails:&[crate::Rail::Type],
+	Capabilities:&[crate::Capability::Type],
+	Routes:&[crate::Route::Type],
+) -> Type {
+	let mut Included:Vec<String> = Vec::new();
+
+	let mut Forbidden:Vec<String> = Vec::new();
+
+	for Rail in Rails {
+		if let Some(Id) = Rail.Id.strip_prefix("Capability/") {
+			if Rail.State == "On" {
+				Included.push(format!("cap:{Id}"));
+			} else if let Some(Capability) = Capabilities.iter().find(|Each| Each.Id == Id) {
+				if Capability.Compiled {
+					Forbidden.push(format!("cap:{Id}"));
+
+					for Token in &Capability.Tokens {
+						Forbidden.push(Token.clone());
+					}
+				}
+			}
+		} else if let Some(Command) = Rail.Id.strip_prefix("Route/") {
+			let Route = Routes.iter().find(|Each| Each.Command == Command);
+
+			if Rail.State == "On" {
+				match Route {
+					Some(Route) => Included.push(format!("route:{}|{}", Route.Command, Route.Handler)),
+
+					None => Included.push(format!("route:{Command}")),
+				}
+			} else {
+				Forbidden.push(Command.to_string());
+
+				if let Some(Route) = Route {
+					Forbidden.push(Route.Handler.clone());
+				}
+			}
+		}
+	}
+
+	Included.sort();
+
+	Included.dedup();
+
+	Forbidden.sort();
+
+	Forbidden.dedup();
+
+	Type {
+		Composition:Composition.Id.clone(),
+
+		Included,
+
+		Forbidden,
+	}
+}

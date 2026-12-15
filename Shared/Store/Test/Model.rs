@@ -127,7 +127,12 @@ fn the_store_requirements_projection_is_current() {
 
 		let Manifests:Vec<Store::Manifest::Type> = Compositions
 			.iter()
-			.map(|One| Store::Manifest::Derive(One, &Capabilities, &Routes))
+			.map(|One| {
+				let (Rails, _) = Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &One.Id, &[])
+					.expect("reduces rails");
+
+				Store::Manifest::Derive_From_Rails(One, &Rails, &Capabilities, &Routes)
+			})
 			.collect();
 
 		Store::Manifest::Write(&Store, &Manifests).expect("writes manifests");
