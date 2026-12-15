@@ -183,6 +183,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Need::Descriptor(),
 		crate::Terminal::Descriptor(),
 		crate::Selection::Descriptor(),
+		crate::Capability::Descriptor(),
 	]
 }
 
