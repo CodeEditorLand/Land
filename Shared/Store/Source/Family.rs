@@ -103,6 +103,8 @@ pub fn Write_Rows<T:Serialize>(
 	Validate:impl Fn(&Path, &T) -> Result<(), String>,
 
 	Projection:Option<(&'static str, &'static str)>,
+
+	Append:bool,
 ) -> Result<usize, String> {
 	// Validate before opening the write transaction: a cross-table validation
 	// reads other tables, and redb refuses a second handle on the same file
@@ -127,8 +129,10 @@ pub fn Write_Rows<T:Serialize>(
 			})
 			.collect();
 
-		for One in Keys {
-			Table.remove(One.as_str()).map_err(|Each| format!("{Each}"))?;
+		if !Append {
+			for One in Keys {
+				Table.remove(One.as_str()).map_err(|Each| format!("{Each}"))?;
+			}
 		}
 
 		for Each in Rows {
@@ -157,13 +161,18 @@ pub fn Write_Rows<T:Serialize>(
 			)
 			.map_err(|Each| format!("{Each}"))?;
 
-			// The family's canonical digest: SHA-256 over the rows sorted by
-			// key, each as `key \0 json \n` (the same bytes the table holds).
-			let Digest = Digest_Rows(
-				Rows.iter()
-					.map(|Each| (Key(Each), serde_json::to_vec(Each).unwrap_or_default()))
-					.collect(),
-			);
+			// The family's canonical digest: SHA-256 over the table's rows sorted
+			// by key, each as `key \0 json \n` (read back from the open table so
+			// an appending write hashes the whole journal, not just the new rows).
+			let mut Digest_Input:Vec<(String, Vec<u8>)> = Vec::new();
+
+			for Each in Table.iter().map_err(|Each| format!("{Each}"))? {
+				let (Key, Value) = Each.map_err(|Each| format!("{Each}"))?;
+
+				Digest_Input.push((Key.value().to_string(), Value.value().to_vec()));
+			}
+
+			let Digest = Digest_Rows(Digest_Input);
 
 			let Digest_Row = serde_json::json!({ "Digest": Digest });
 
@@ -255,6 +264,7 @@ macro_rules! Family {
 
 		$(Projection: $Projection:literal,)?
 		$(Keys: $Keys:ident,)?
+		$(Append: $Append:literal,)?
 		Fields { $( $(#[$Field_Meta:meta])* $Field:ident : $Ty:ty ),* $(,)? },
 
 		Key: $Key:expr,
@@ -295,6 +305,8 @@ macro_rules! Family {
 				|Store: &std::path::Path, Each: &Type| Validate(Store, Each),
 
 				None $(.or(Some(($Projection, SCHEMA))))?,
+
+				false $(|| $Append)?,
 			)
 		}
 

@@ -7,6 +7,8 @@
 //! (`land_cap_command_relay`) emitted when the rail is `On`; other consumers
 //! are `Projection`, `Gate`, `Build`, `Agent`.
 //!
+//! Declared through `Family!` (`Projection: "subscriptions"`).
+//!
 //! ## Why it exists
 //!
 //! The cfg flag is not a special case: it is a subscriber like any other. The
@@ -18,154 +20,65 @@
 //! - A subscription without a rail or consumer: refused at write.
 //! - A `Cfg` subscription without a flag name: refused at write.
 
-use std::path::Path;
+crate::Family! {
+	Subscription,
+	Schema: "Land.Knowledge.Subscription/dev",
+	Table: Subscription,
+	Title: "Subscriptions",
+	Projection: "subscriptions",
+	Fields {
+		Id: String,
+		Rail: String,
+		Consumer: String,
+		Detail: String,
+	},
+	Key: |Each: &Type| Each.Id.clone(),
+	Defaults: Defaults_Decl(),
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		if Each.Id.is_empty() || Each.Rail.is_empty() || Each.Consumer.is_empty() {
+			return Err(format!(
+				"a subscription needs id, rail and consumer (got `{}` / `{}` / `{}`)",
+				Each.Id, Each.Rail, Each.Consumer
+			));
+		}
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::{Deserialize, Serialize};
+		if Each.Consumer == "Cfg" && Each.Detail.is_empty() {
+			return Err(format!(
+				"subscription `{}` is Cfg but has no flag",
+				Each.Id
+			));
+		}
 
-use crate::Table;
-
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Subscription/dev";
-
-/// One subscriber to one rail.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	pub Id:String,
-
-	pub Rail:String,
-
-	/// `Cfg` | `Projection` | `Gate` | `Build` | `Agent`.
-	pub Consumer:String,
-
-	/// The cfg flag for `Cfg`, the target name otherwise.
-	pub Detail:String,
-}
-
-impl Type {
-	pub fn Key(&self) -> String { self.Id.clone() }
+		Ok(())
+	},
+	Message: "every subscription names its rail, consumer and detail",
 }
 
 /// The authored subscriptions for the current rails.
-pub fn Defaults() -> Vec<Type> {
+fn Defaults_Decl() -> Vec<Type> {
+	let Row = |Id:&str, Rail:&str, Consumer:&str, Detail:&str| Type {
+		Id:String::from(Id),
+
+		Rail:String::from(Rail),
+
+		Consumer:String::from(Consumer),
+
+		Detail:String::from(Detail),
+	};
+
 	vec![
-		Type {
-			Id:String::from("cfg:CommandRelay"),
-
-			Rail:String::from("Capability/CommandRelay"),
-
-			Consumer:String::from("Cfg"),
-
-			Detail:String::from("land_cap_command_relay"),
-		},
-		Type {
-			Id:String::from("cfg:Window"),
-
-			Rail:String::from("Capability/Window"),
-
-			Consumer:String::from("Cfg"),
-
-			Detail:String::from("land_cap_window"),
-		},
-		Type {
-			Id:String::from("projection:Rails"),
-
-			Rail:String::from("Capability/CommandRelay"),
-
-			Consumer:String::from("Projection"),
-
-			Detail:String::from("Rails.md"),
-		},
+		Row(
+			"cfg:CommandRelay",
+			"Capability/CommandRelay",
+			"Cfg",
+			"land_cap_command_relay",
+		),
+		Row("cfg:Window", "Capability/Window", "Cfg", "land_cap_window"),
+		Row(
+			"projection:Rails",
+			"Capability/CommandRelay",
+			"Projection",
+			"Rails.md",
+		),
 	]
-}
-
-/// Replace the subscription table with the rows.
-pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At = Write
-			.open_table(Table::Subscription)
-			.map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Rows {
-			if Each.Id.is_empty()
-				|| Each.Rail.is_empty()
-				|| Each.Consumer.is_empty()
-			{
-				return Err(format!(
-					"a subscription needs id, rail and consumer (got `{}` / \
-					 `{}` / `{}`)",
-					Each.Id, Each.Rail, Each.Consumer
-				));
-			}
-
-			if Each.Consumer == "Cfg" && Each.Detail.is_empty() {
-				return Err(format!(
-					"subscription `{}` is Cfg but has no flag",
-					Each.Id
-				));
-			}
-
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-
-		let Metadata = serde_json::json!({
-			"Schema":SCHEMA,
-			"Scope":"global",
-		});
-
-		let MetadataBytes =
-			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
-
-		let mut Meta = Write
-			.open_table(Table::Metadata)
-			.map_err(|Each| format!("{Each}"))?;
-
-		Meta.insert(
-			Table::Metadata_For("subscriptions").as_str(),
-			MetadataBytes.as_slice(),
-		)
-		.map_err(|Each| format!("{Each}"))?;
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Rows.len())
-}
-
-/// Every subscription the store holds, sorted by id.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Subscription)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("subscription `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
 }
