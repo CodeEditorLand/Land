@@ -55,6 +55,8 @@ pub mod Keys;
 
 pub mod Error;
 
+pub mod Family;
+
 pub mod Need;
 
 pub mod Terminal;
