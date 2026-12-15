@@ -14,36 +14,18 @@ receivers:
 processors: {}
 
 exporters:
-    otlp_http/jaeger:
-        endpoint: http://Jaeger:4318
-        tls:
-            insecure: true
     otlp_http/viewer:
         endpoint: http://Viewer:4400
         encoding: json
         compression: none
         tls:
             insecure: true
-    file/traces:
-        path: /var/lib/otel/traces.jsonl
-        rotation:
-            max_megabytes: 64
-            max_days: 7
-            max_backups: 3
-    file/logs:
-        path: /var/lib/otel/logs.jsonl
-        rotation:
-            max_megabytes: 64
-            max_days: 7
-            max_backups: 3
-    debug:
-        verbosity: basic
 
 service:
     pipelines:
         traces:
             receivers: [otlp]
-            exporters: [otlp_http/jaeger, otlp_http/viewer, file/traces, debug]
+            exporters: [otlp_http/viewer]
         logs:
             receivers: [otlp]
-            exporters: [otlp_http/viewer, file/logs, debug]
+            exporters: [otlp_http/viewer]

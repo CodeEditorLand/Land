@@ -89,6 +89,7 @@ services:
 
     Jaeger:
         image: jaegertracing/all-in-one@sha256:ab6f1a1f0fb49ea08bcd19f6b84f6081d0d44b364b6de148e1798eb5816bacac
+        profiles: ["jaeger"]
         container_name: Land-REPL-Jaeger
         restart: unless-stopped
         ports:
