@@ -2,11 +2,11 @@
 
 # Store - Capabilities
 
-revision: `working-tree`
-digest: `19e014205173e581866154995217813efddc287c3764a90fdfb2c22d9525ec31`
+revision: `working-tree` digest:
+`19e014205173e581866154995217813efddc287c3764a90fdfb2c22d9525ec31`
 
-| Id | Provided_By | Compiled | Feature | Tokens |
-|---|---|---|---|---|
-| CommandRelay | Sky | true | command_relay | sky://command/execute, CommandRelay, SkyCommandRelay, CloseDocument |
-| DocumentService | Mountain | false |  |  |
-| Window | Mountain | false |  |  |
+| Id              | Provided_By | Compiled | Feature       | Tokens                                                              |
+| --------------- | ----------- | -------- | ------------- | ------------------------------------------------------------------- |
+| CommandRelay    | Sky         | true     | command_relay | sky://command/execute, CommandRelay, SkyCommandRelay, CloseDocument |
+| DocumentService | Mountain    | false    |               |                                                                     |
+| Window          | Mountain    | false    |               |                                                                     |

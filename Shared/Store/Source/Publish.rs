@@ -247,6 +247,7 @@ pub fn Digest(At:&Path) -> Result<String, String> {
 /// saturated.
 fn Hash_All(
 	Root:&Path,
+
 	Files:&[std::path::PathBuf],
 ) -> Result<Vec<(String, String)>, String> {
 	use sha2::Digest as _;
@@ -330,7 +331,9 @@ fn Hash_All(
 /// Every file under one root, in walk order; the caller sorts.
 fn Walk(
 	Base:&Path,
+
 	One:&Path,
+
 	Into:&mut Vec<std::path::PathBuf>,
 ) -> Result<(), String> {
 	for Each in std::fs::read_dir(One)

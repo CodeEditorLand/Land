@@ -2,21 +2,24 @@
 //!
 //! ## What this is
 //!
-//! `Check` rows: `{ Id, Subject, Reads, Severity, Message }` - the registered checks.
-//! `Diagnostic` rows: `{ Check, Subject, Severity, Message, Digest }` - the findings of
-//! the last `Run`. `Run(Store)` evaluates the built-in checks against one snapshot and
-//! replaces the diagnostics table; an empty table is a clean pass.
+//! `Check` rows: `{ Id, Subject, Reads, Severity, Message }` - the registered
+//! checks. `Diagnostic` rows: `{ Check, Subject, Severity, Message, Digest }` -
+//! the findings of the last `Run`. `Run(Store)` evaluates the built-in checks
+//! against one snapshot and replaces the diagnostics table; an empty table is a
+//! clean pass.
 //!
 //! ## Why it exists
 //!
-//! Every test we write is a check over the store. The REPL runs them on demand and
-//! prints compiler-style lines (`error[Rails_Current]: ... at <subject>`); nothing here
-//! parses or compiles code - the store is the symbol table, checks are diagnostics.
+//! Every test we write is a check over the store. The REPL runs them on demand
+//! and prints compiler-style lines (`error[Rails_Current]: ... at <subject>`);
+//! nothing here parses or compiles code - the store is the symbol table, checks
+//! are diagnostics.
 //!
 //! ## What it refuses
 //!
 //! - A check without an id or subject: refused at write.
-//! - A stale rail, missing Cfg subscription or stale manifest: named as a diagnostic.
+//! - A stale rail, missing Cfg subscription or stale manifest: named as a
+//!   diagnostic.
 
 use std::path::Path;
 
@@ -44,9 +47,7 @@ pub struct Type {
 }
 
 impl Type {
-	pub fn Key(&self) -> String {
-		self.Id.clone()
-	}
+	pub fn Key(&self) -> String { self.Id.clone() }
 }
 
 /// One diagnostic produced by a check.
@@ -64,13 +65,12 @@ pub struct Diagnostic {
 }
 
 impl Diagnostic {
-	pub fn Key(&self) -> String {
-		format!("{}@{}", self.Check, self.Subject)
-	}
+	pub fn Key(&self) -> String { format!("{}@{}", self.Check, self.Subject) }
 }
 
 /// The built-in checks the store can evaluate.
 macro_rules! Rows {
+
 	($( ($Id:literal, $Subject:literal, $Reads:expr, $Message:literal) ),* $(,)?) => {
 		vec![$( Type {
 			Id:$Id.to_string(),
@@ -89,13 +89,21 @@ macro_rules! Rows {
 pub fn Defaults() -> Vec<Type> {
 	Rows! {
 		("Rails_Current", "Shared/Store::Rail", &["Rail", "Capability", "Composition", "Route", "Selection"], "rails equal Rail::Reduce for the active selection"),
+
 		("Subscription_Consistent", "Shared/Store::Subscription", &["Subscription", "Capability", "Rail"], "every compiled capability has a rail and a Cfg subscription"),
+
 		("Manifest_Consistent", "Shared/Store::Manifest", &["Manifest", "Rail", "Capability", "Route", "Composition"], "manifest equals Derive_From_Rails for the active composition"),
+
 		("Keys_Consistent", "Shared/Store::Keys", &["Keys", "Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], "the Keys table equals Keys::Collect (no missing or stale key)"),
+
 		("Feature_Consistent", "Shared/Store::Feature", &["Feature", "Capability", "Reducer", "Rail", "Check"], "every feature names an existing capability, reducer, check and rail"),
+
 		("Need_Consistent", "Shared/Store::Need", &["Need", "Keys"], "every Need names a tool, a Use door, a reason and a gate, and has a Need key"),
+
 		("Check_Consistent", "Shared/Store::Check", &["Check"], "the Check table equals Check::Defaults() ids"),
+
 		("Reducer_Consistent", "Shared/Store::Reducer", &["Reducer"], "the Reducer table equals Reducer::Defaults() ids"),
+
 		("Route_Consistent", "Shared/Store::Route", &["Route", "Capability"], "every route names a handler and owner, and an existing capability when set"),
 	}
 }
@@ -110,11 +118,14 @@ fn One(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagnostic {
 
 		Message:Message.to_string(),
 
-		Digest:crate::Model::Digest_Of(&format!("{Check}|{Subject}|{Severity}|{Message}")),
+		Digest:crate::Model::Digest_Of(&format!(
+			"{Check}|{Subject}|{Severity}|{Message}"
+		)),
 	}
 }
 
-/// Evaluate the built-in checks against the store and replace the diagnostics table.
+/// Evaluate the built-in checks against the store and replace the diagnostics
+/// table.
 pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Capabilities = crate::Capability::Read(Store)?;
 
@@ -132,37 +143,62 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
-	match crate::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Selection.Composition, &Rails) {
+	match crate::Rail::Reduce(
+		&Capabilities,
+		&Compositions,
+		&Routes,
+		&Selection.Composition,
+		&Rails,
+	) {
 		Ok((Expected, _)) => {
 			for Each in &Expected {
 				match Rails.iter().find(|One| One.Id == Each.Id) {
 					Some(Found) if Found.State == Each.State => {},
 
-					Some(Found) => Out.push(One(
-						"Rails_Current",
-						&Each.Id,
-						"Error",
-						&format!("rail is `{}`, reducer says `{}`", Found.State, Each.State),
-					)),
+					Some(Found) => {
+						Out.push(One(
+							"Rails_Current",
+							&Each.Id,
+							"Error",
+							&format!(
+								"rail is `{}`, reducer says `{}`",
+								Found.State, Each.State
+							),
+						))
+					},
 
-					None => Out.push(One(
-						"Rails_Current",
-						&Each.Id,
-						"Error",
-						"rail is absent from the store",
-					)),
+					None => {
+						Out.push(One(
+							"Rails_Current",
+							&Each.Id,
+							"Error",
+							"rail is absent from the store",
+						))
+					},
 				}
 			}
 		},
 
-		Err(Why) => Out.push(One("Rails_Current", &Selection.Composition, "Error", &Why)),
+		Err(Why) => {
+			Out.push(One(
+				"Rails_Current",
+				&Selection.Composition,
+				"Error",
+				&Why,
+			))
+		},
 	}
 
 	for Capability in Capabilities.iter().filter(|Each| Each.Compiled) {
 		let Rail = format!("Capability/{}", Capability.Id);
 
 		if !Rails.iter().any(|Each| Each.Id == Rail) {
-			Out.push(One("Subscription_Consistent", &Rail, "Error", "rail is absent"));
+			Out.push(One(
+				"Subscription_Consistent",
+				&Rail,
+				"Error",
+				"rail is absent",
+			));
 		}
 
 		let Flag = format!("land_cap_{}", Capability.Feature);
@@ -180,11 +216,16 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	if let Some(Composition) = Compositions
-		.iter()
-		.find(|Each| Each.Id == Selection.Composition)
+	if let Some(Composition) =
+		Compositions.iter().find(|Each| Each.Id == Selection.Composition)
 	{
-		match crate::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Composition.Id, &[]) {
+		match crate::Rail::Reduce(
+			&Capabilities,
+			&Compositions,
+			&Routes,
+			&Composition.Id,
+			&[],
+		) {
 			Ok((Rails, _)) => {
 				let Expected = crate::Manifest::Derive_From_Rails(
 					Composition,
@@ -193,26 +234,40 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					&Routes,
 				);
 
-				match Manifests.iter().find(|Each| Each.Composition == Composition.Id) {
+				match Manifests
+					.iter()
+					.find(|Each| Each.Composition == Composition.Id)
+				{
 					Some(Found) if *Found == Expected => {},
 
-					Some(_) => Out.push(One(
-						"Manifest_Consistent",
-						&Composition.Id,
-						"Error",
-						"manifest differs from Derive_From_Rails",
-					)),
+					Some(_) => {
+						Out.push(One(
+							"Manifest_Consistent",
+							&Composition.Id,
+							"Error",
+							"manifest differs from Derive_From_Rails",
+						))
+					},
 
-					None => Out.push(One(
-						"Manifest_Consistent",
-						&Composition.Id,
-						"Error",
-						"manifest is absent from the store",
-					)),
+					None => {
+						Out.push(One(
+							"Manifest_Consistent",
+							&Composition.Id,
+							"Error",
+							"manifest is absent from the store",
+						))
+					},
 				}
 			},
 
-			Err(Why) => Out.push(One("Manifest_Consistent", &Composition.Id, "Error", &Why)),
+			Err(Why) => {
+				Out.push(One(
+					"Manifest_Consistent",
+					&Composition.Id,
+					"Error",
+					&Why,
+				))
+			},
 		}
 	}
 
@@ -225,78 +280,159 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Schema = crate::Schema::Read(Store).unwrap_or_default();
 
 	for Feature in &Features {
-		if !Feature.Type.is_empty() && !Schema.iter().any(|Each| Each.Id == Feature.Type) {
-			Out.push(One("Feature_Consistent", &Feature.Id, "Error", "feature type is not in Schema"));
+		if !Feature.Type.is_empty()
+			&& !Schema.iter().any(|Each| Each.Id == Feature.Type)
+		{
+			Out.push(One(
+				"Feature_Consistent",
+				&Feature.Id,
+				"Error",
+				"feature type is not in Schema",
+			));
 		}
 
 		if !Capabilities.iter().any(|Each| Each.Id == Feature.Capability) {
-			Out.push(One("Feature_Consistent", &Feature.Id, "Error", "capability is absent"));
+			Out.push(One(
+				"Feature_Consistent",
+				&Feature.Id,
+				"Error",
+				"capability is absent",
+			));
 		}
 
 		if !Reducers.iter().any(|Each| Each.Id == Feature.Reducer) {
-			Out.push(One("Feature_Consistent", &Feature.Id, "Error", "reducer is absent"));
+			Out.push(One(
+				"Feature_Consistent",
+				&Feature.Id,
+				"Error",
+				"reducer is absent",
+			));
 		}
 
 		for Rail in &Feature.Rails {
 			if !Rails.iter().any(|Each| &Each.Id == Rail) {
-				Out.push(One("Feature_Consistent", Rail, "Error", "feature rail is absent"));
+				Out.push(One(
+					"Feature_Consistent",
+					Rail,
+					"Error",
+					"feature rail is absent",
+				));
 			}
 		}
 
 		for Check in &Feature.Checks {
 			if !Checks.iter().any(|Each| &Each.Id == Check) {
-				Out.push(One("Feature_Consistent", Check, "Error", "feature check is absent"));
+				Out.push(One(
+					"Feature_Consistent",
+					Check,
+					"Error",
+					"feature check is absent",
+				));
 			}
 		}
 	}
 
-	let Stored_Checks:std::collections::BTreeSet<String> =
-		Read(Store).unwrap_or_default().into_iter().map(|Each| Each.Id).collect();
+	let Stored_Checks:std::collections::BTreeSet<String> = Read(Store)
+		.unwrap_or_default()
+		.into_iter()
+		.map(|Each| Each.Id)
+		.collect();
 
 	let Declared_Checks:std::collections::BTreeSet<String> =
 		Defaults().into_iter().map(|Each| Each.Id).collect();
 
 	for Missing in Declared_Checks.difference(&Stored_Checks) {
-		Out.push(One("Check_Consistent", Missing, "Error", "declared check is not in the Check table"));
+		Out.push(One(
+			"Check_Consistent",
+			Missing,
+			"Error",
+			"declared check is not in the Check table",
+		));
 	}
 
 	for Stale in Stored_Checks.difference(&Declared_Checks) {
-		Out.push(One("Check_Consistent", Stale, "Error", "check is in the table but no longer declared"));
+		Out.push(One(
+			"Check_Consistent",
+			Stale,
+			"Error",
+			"check is in the table but no longer declared",
+		));
 	}
 
 	let Stored_Reducers:std::collections::BTreeSet<String> =
-		crate::Reducer::Read(Store).unwrap_or_default().into_iter().map(|Each| Each.Id).collect();
+		crate::Reducer::Read(Store)
+			.unwrap_or_default()
+			.into_iter()
+			.map(|Each| Each.Id)
+			.collect();
 
 	let Declared_Reducers:std::collections::BTreeSet<String> =
 		crate::Reducer::Defaults().into_iter().map(|Each| Each.Id).collect();
 
 	for Missing in Declared_Reducers.difference(&Stored_Reducers) {
-		Out.push(One("Reducer_Consistent", Missing, "Error", "declared reducer is not in the Reducer table"));
+		Out.push(One(
+			"Reducer_Consistent",
+			Missing,
+			"Error",
+			"declared reducer is not in the Reducer table",
+		));
 	}
 
 	for Stale in Stored_Reducers.difference(&Declared_Reducers) {
-		Out.push(One("Reducer_Consistent", Stale, "Error", "reducer is in the table but no longer declared"));
+		Out.push(One(
+			"Reducer_Consistent",
+			Stale,
+			"Error",
+			"reducer is in the table but no longer declared",
+		));
 	}
 
 	for Route in crate::Route::Read(Store).unwrap_or_default() {
 		if Route.Handler.is_empty() || Route.Owner.is_empty() {
-			Out.push(One("Route_Consistent", &Route.Command, "Error", "route is missing its handler or owner"));
+			Out.push(One(
+				"Route_Consistent",
+				&Route.Command,
+				"Error",
+				"route is missing its handler or owner",
+			));
 		}
 
-		if !Route.Capability.is_empty() && !Capabilities.iter().any(|Each| Each.Id == Route.Capability) {
-			Out.push(One("Route_Consistent", &Route.Command, "Error", "route names a capability that does not exist"));
+		if !Route.Capability.is_empty()
+			&& !Capabilities.iter().any(|Each| Each.Id == Route.Capability)
+		{
+			Out.push(One(
+				"Route_Consistent",
+				&Route.Command,
+				"Error",
+				"route names a capability that does not exist",
+			));
 		}
 	}
 
 	for Need in crate::Need::Read(Store).unwrap_or_default() {
-		if Need.Use.is_empty() || Need.Reason.is_empty() || Need.Gate.is_empty() {
-			Out.push(One("Need_Consistent", &Need.Tool, "Error", "Need is missing its Use door, reason or gate"));
+		if Need.Use.is_empty() || Need.Reason.is_empty() || Need.Gate.is_empty()
+		{
+			Out.push(One(
+				"Need_Consistent",
+				&Need.Tool,
+				"Error",
+				"Need is missing its Use door, reason or gate",
+			));
 		}
 
 		let Key = format!("Need/{}", Need.Tool);
 
-		if !crate::Keys::Read(Store).unwrap_or_default().iter().any(|Each| Each.Key() == Key) {
-			Out.push(One("Need_Consistent", &Need.Tool, "Error", "Need has no key in the Keys table"));
+		if !crate::Keys::Read(Store)
+			.unwrap_or_default()
+			.iter()
+			.any(|Each| Each.Key() == Key)
+		{
+			Out.push(One(
+				"Need_Consistent",
+				&Need.Tool,
+				"Error",
+				"Need has no key in the Keys table",
+			));
 		}
 	}
 
@@ -311,11 +447,21 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		Derived.iter().map(|Each| Each.Key()).collect();
 
 	for Missing in Derived_Keys.difference(&Stored_Keys) {
-		Out.push(One("Keys_Consistent", Missing, "Error", "key is derived but not in the Keys table"));
+		Out.push(One(
+			"Keys_Consistent",
+			Missing,
+			"Error",
+			"key is derived but not in the Keys table",
+		));
 	}
 
 	for Stale in Stored_Keys.difference(&Derived_Keys) {
-		Out.push(One("Keys_Consistent", Stale, "Error", "key is in the Keys table but no longer derived"));
+		Out.push(One(
+			"Keys_Consistent",
+			Stale,
+			"Error",
+			"key is in the Keys table but no longer derived",
+		));
 	}
 
 	Write_Diagnostics(Store, &Out)?;
@@ -330,14 +476,15 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
 	{
-		let mut At = Write
-			.open_table(Table::Check)
-			.map_err(|Each| format!("{Each}"))?;
+		let mut At =
+			Write.open_table(Table::Check).map_err(|Each| format!("{Each}"))?;
 
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -349,7 +496,8 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 				return Err(String::from("a check needs an id and a subject"));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -373,8 +521,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("check `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("check `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}
@@ -386,7 +536,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 }
 
 /// Replace the diagnostics table with the findings of one run.
-pub fn Write_Diagnostics(Store:&Path, Rows:&[Diagnostic]) -> Result<usize, String> {
+pub fn Write_Diagnostics(
+	Store:&Path,
+	Rows:&[Diagnostic],
+) -> Result<usize, String> {
 	let Inner = crate::Open::Write(Store)?;
 
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
@@ -399,7 +552,9 @@ pub fn Write_Diagnostics(Store:&Path, Rows:&[Diagnostic]) -> Result<usize, Strin
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -407,7 +562,8 @@ pub fn Write_Diagnostics(Store:&Path, Rows:&[Diagnostic]) -> Result<usize, Strin
 		}
 
 		for Each in Rows {
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -432,7 +588,9 @@ pub fn Read_Diagnostics(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
 			let One:Diagnostic = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("diagnostic `{}`: {Problem}", Key.value()))?;
+				.map_err(|Problem| {
+					format!("diagnostic `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

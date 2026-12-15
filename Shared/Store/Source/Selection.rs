@@ -2,15 +2,16 @@
 //!
 //! ## What this is
 //!
-//! `Selection` rows: `{ Id: "Active", Composition, Destination }` - the authored choice
-//! of which composition (and destination) the build is for. Switching composition is a
-//! record change, not an environment override.
+//! `Selection` rows: `{ Id: "Active", Composition, Destination }` - the
+//! authored choice of which composition (and destination) the build is for.
+//! Switching composition is a record change, not an environment override.
 //!
 //! ## Why it exists
 //!
-//! The rails are reduced against the selected composition. Keeping the selection as a
-//! row means the same single source drives rails, cfg flags, routes and the manifest,
-//! and the selection is visible to the REPL, the emulator and the build alike.
+//! The rails are reduced against the selected composition. Keeping the
+//! selection as a row means the same single source drives rails, cfg flags,
+//! routes and the manifest, and the selection is visible to the REPL, the
+//! emulator and the build alike.
 //!
 //! ## What it refuses
 //!
@@ -38,9 +39,7 @@ pub struct Type {
 }
 
 impl Type {
-	pub fn Key(&self) -> String {
-		self.Id.clone()
-	}
+	pub fn Key(&self) -> String { self.Id.clone() }
 }
 
 /// The authored default selection.
@@ -68,7 +67,9 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -77,10 +78,13 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 
 		for Each in Rows {
 			if Each.Id.is_empty() || Each.Composition.is_empty() {
-				return Err(String::from("a selection needs an id and a composition"));
+				return Err(String::from(
+					"a selection needs an id and a composition",
+				));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -122,8 +126,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("selection `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("selection `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}
@@ -138,7 +144,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 pub fn Active(Store:&Path) -> Result<Type, String> {
 	let Rows = Read(Store)?;
 
-	Rows.into_iter()
-		.find(|Each| Each.Id == "Active")
-		.ok_or_else(|| String::from("no `Active` selection row: run `store select <store> <composition>`"))
+	Rows.into_iter().find(|Each| Each.Id == "Active").ok_or_else(|| {
+		String::from(
+			"no `Active` selection row: run `store select <store> \
+			 <composition>`",
+		)
+	})
 }

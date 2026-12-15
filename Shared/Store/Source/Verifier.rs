@@ -3,14 +3,15 @@
 //! ## What this is
 //!
 //! One function that checks a built binary against a composition's manifest
-//! (`Manifest::Verify`: forbidden tokens absent, included tokens present), writes a
-//! `Receipt` (`manifest:verify`, `admitted` or `refused`) and returns the verdict
-//! with its report lines.
+//! (`Manifest::Verify`: forbidden tokens absent, included tokens present),
+//! writes a `Receipt` (`manifest:verify`, `admitted` or `refused`) and returns
+//! the verdict with its report lines.
 //!
 //! ## Why it exists
 //!
-//! `store verify` and the REPL's `verify` must be the same check; keeping the logic
-//! in `Bin.rs` would mean the REPL either duplicates it or cannot ask the question.
+//! `store verify` and the REPL's `verify` must be the same check; keeping the
+//! logic in `Bin.rs` would mean the REPL either duplicates it or cannot ask the
+//! question.
 //!
 //! ## What it refuses
 //!
@@ -20,10 +21,16 @@
 use std::path::Path;
 
 /// Verify one binary against one composition's manifest; returns (clean, text).
-pub fn Fn(Store:&Path, Composition:&str, Binary:&Path) -> Result<(bool, String), String> {
+pub fn Fn(
+	Store:&Path,
+	Composition:&str,
+	Binary:&Path,
+) -> Result<(bool, String), String> {
 	let Manifests = crate::Manifest::Read(Store)?;
 
-	let Some(Manifest) = Manifests.iter().find(|Each| Each.Composition == Composition) else {
+	let Some(Manifest) =
+		Manifests.iter().find(|Each| Each.Composition == Composition)
+	else {
 		return Err(format!("manifest `{Composition}` is absent"));
 	};
 
@@ -61,7 +68,8 @@ pub fn Fn(Store:&Path, Composition:&str, Binary:&Path) -> Result<(bool, String),
 	crate::Receipt::Write(Store, &[Receipt], "manifest:verify", "receipts")?;
 
 	let mut Out = format!(
-		"verify\t{} bytes {} forbidden_hits {} missing_included {} missing_tokens {} => {}",
+		"verify\t{} bytes {} forbidden_hits {} missing_included {} \
+		 missing_tokens {} => {}",
 		Report.Composition,
 		Report.Binary_Bytes,
 		Report.Forbidden_Hits.len(),

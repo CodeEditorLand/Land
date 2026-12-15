@@ -2,42 +2,42 @@
 
 # Store - Machines
 
-revision: `working-tree`
-digest: `e8db1d551068b31791e0053f0cbc680edf0284bd9cd5dba0f126aab4c43a953a`
+revision: `working-tree` digest:
+`e8db1d551068b31791e0053f0cbc680edf0284bd9cd5dba0f126aab4c43a953a`
 
-| Machine | From | Event | To | Guard |
-|---|---|---|---|---|
-| Boundary | Bridged | Verify | Substituted | Differential |
-| Boundary | Contracted | Bridge | Bridged | Impl |
-| Boundary | Discovered | Contract | Contracted | Schema |
-| Boundary | Substituted | Retire | Retired | Prune |
-| Fact | Derived | Project | Projected | Projection |
-| Fact | Gated | Receipt | Receipted | Receipt |
-| Fact | Projected | Require | Required | Model::Check |
-| Fact | Receipted | Land | Landed | Change |
-| Fact | Registered | Derive | Derived | Collector |
-| Fact | Required | Gate | Gated | Gate |
-| Hole | Open | Fill | Filled | Substitution |
-| Hole | Open | Refuse | Refused | Decision |
-| Hole | Open | Stub | Stub | Decision |
-| Hole | Stub | Fill | Filled | Substitution |
-| Norm | Authored | Instantiate | Instantiated | Subjects |
-| Norm | Enforced | Fail | Open | Gate |
-| Norm | Enforced | Gate | Satisfied | Gate |
-| Norm | Instantiated | Enforce | Enforced | Gate |
-| Requirement | Open | Fail | Violated | Gate |
-| Requirement | Open | Gate | Satisfied | Model::Gate |
-| Requirement | Open | Waive | Waived | Decision |
-| Requirement | Satisfied | Drift | Open | Model::Gate |
-| Requirement | Violated | Fix | Open | Change |
-| Round | Deriving | Project | Projecting | Model |
-| Round | Gating | Receipt | Receipting | Receipt |
-| Round | Idle | Derive | Deriving | Clock |
-| Round | Landing | Settle | Converged | Round |
-| Round | Projecting | Require | Requiring | Requirement |
-| Round | Receipting | Land | Landing | Change |
-| Round | Requiring | Gate | Gating | Gate |
-| Route | Routed | Verify | Verified | Gate |
-| Route | Undecided | Decide | Routed | Decision |
-| Route | Undecided | Delegate | Delegated | Decision |
-| Route | Undecided | Refuse | Refused | Decision |
+| Machine     | From         | Event       | To           | Guard        |
+| ----------- | ------------ | ----------- | ------------ | ------------ |
+| Boundary    | Bridged      | Verify      | Substituted  | Differential |
+| Boundary    | Contracted   | Bridge      | Bridged      | Impl         |
+| Boundary    | Discovered   | Contract    | Contracted   | Schema       |
+| Boundary    | Substituted  | Retire      | Retired      | Prune        |
+| Fact        | Derived      | Project     | Projected    | Projection   |
+| Fact        | Gated        | Receipt     | Receipted    | Receipt      |
+| Fact        | Projected    | Require     | Required     | Model::Check |
+| Fact        | Receipted    | Land        | Landed       | Change       |
+| Fact        | Registered   | Derive      | Derived      | Collector    |
+| Fact        | Required     | Gate        | Gated        | Gate         |
+| Hole        | Open         | Fill        | Filled       | Substitution |
+| Hole        | Open         | Refuse      | Refused      | Decision     |
+| Hole        | Open         | Stub        | Stub         | Decision     |
+| Hole        | Stub         | Fill        | Filled       | Substitution |
+| Norm        | Authored     | Instantiate | Instantiated | Subjects     |
+| Norm        | Enforced     | Fail        | Open         | Gate         |
+| Norm        | Enforced     | Gate        | Satisfied    | Gate         |
+| Norm        | Instantiated | Enforce     | Enforced     | Gate         |
+| Requirement | Open         | Fail        | Violated     | Gate         |
+| Requirement | Open         | Gate        | Satisfied    | Model::Gate  |
+| Requirement | Open         | Waive       | Waived       | Decision     |
+| Requirement | Satisfied    | Drift       | Open         | Model::Gate  |
+| Requirement | Violated     | Fix         | Open         | Change       |
+| Round       | Deriving     | Project     | Projecting   | Model        |
+| Round       | Gating       | Receipt     | Receipting   | Receipt      |
+| Round       | Idle         | Derive      | Deriving     | Clock        |
+| Round       | Landing      | Settle      | Converged    | Round        |
+| Round       | Projecting   | Require     | Requiring    | Requirement  |
+| Round       | Receipting   | Land        | Landing      | Change       |
+| Round       | Requiring    | Gate        | Gating       | Gate         |
+| Route       | Routed       | Verify      | Verified     | Gate         |
+| Route       | Undecided    | Decide      | Routed       | Decision     |
+| Route       | Undecided    | Delegate    | Delegated    | Decision     |
+| Route       | Undecided    | Refuse      | Refused      | Decision     |

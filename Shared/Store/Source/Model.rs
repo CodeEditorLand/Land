@@ -190,7 +190,9 @@ pub fn Check(
 /// Render the Requirements projection for one owner.
 pub fn Requirements(
 	Element:&str,
+
 	Revision:&str,
+
 	Rows:&[Requirement::Type],
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
@@ -212,7 +214,11 @@ pub fn Requirements(
 }
 
 /// Render the Capability projection.
-pub fn Capabilities(Element:&str, Revision:&str, Rows:&[crate::Capability::Type]) -> String {
+pub fn Capabilities(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Capability::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -232,7 +238,11 @@ pub fn Capabilities(Element:&str, Revision:&str, Rows:&[crate::Capability::Type]
 }
 
 /// Render the Composition projection.
-pub fn Compositions(Element:&str, Revision:&str, Rows:&[crate::Composition::Type]) -> String {
+pub fn Compositions(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Composition::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| vec![Each.Id.clone(), Each.Capabilities.join(", ")])
@@ -244,7 +254,11 @@ pub fn Compositions(Element:&str, Revision:&str, Rows:&[crate::Composition::Type
 }
 
 /// Render the Manifest projection.
-pub fn Manifests(Element:&str, Revision:&str, Rows:&[crate::Manifest::Type]) -> String {
+pub fn Manifests(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Manifest::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -262,10 +276,22 @@ pub fn Manifests(Element:&str, Revision:&str, Rows:&[crate::Manifest::Type]) -> 
 }
 
 /// Render the Reducers projection.
-pub fn Reducers(Element:&str, Revision:&str, Rows:&[crate::Reducer::Type]) -> String {
+pub fn Reducers(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Reducer::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Id.clone(), Each.Element.clone(), Each.Kind.clone(), Each.Reads.join(","), Each.Writes.join(",")])
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.Element.clone(),
+				Each.Kind.clone(),
+				Each.Reads.join(","),
+				Each.Writes.join(","),
+			]
+		})
 		.collect();
 
 	let Headers = ["Id", "Element", "Kind", "Reads", "Writes"];
@@ -274,22 +300,52 @@ pub fn Reducers(Element:&str, Revision:&str, Rows:&[crate::Reducer::Type]) -> St
 }
 
 /// Render the Features projection.
-pub fn Features(Element:&str, Revision:&str, Rows:&[crate::Feature::Type]) -> String {
+pub fn Features(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Feature::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Id.clone(), Each.Element.clone(), Each.Capability.clone(), Each.Reducer.clone(), Each.Macro.clone(), if Each.Type.is_empty() { String::from("hole") } else { Each.Type.clone() }, Each.Rails.join(",")])
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.Element.clone(),
+				Each.Capability.clone(),
+				Each.Reducer.clone(),
+				Each.Macro.clone(),
+				if Each.Type.is_empty() {
+					String::from("hole")
+				} else {
+					Each.Type.clone()
+				},
+				Each.Rails.join(","),
+			]
+		})
 		.collect();
 
-	let Headers = ["Id", "Element", "Capability", "Reducer", "Macro", "Type", "Rails"];
+	let Headers =
+		["Id", "Element", "Capability", "Reducer", "Macro", "Type", "Rails"];
 
 	Render(Element, "Features", Revision, &Headers, &Table)
 }
 
 /// Render the Reduction journal projection.
-pub fn Reductions(Element:&str, Revision:&str, Rows:&[crate::Reduction::Type]) -> String {
+pub fn Reductions(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Reduction::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Reducer.clone(), Each.Seq.to_string(), Each.Output_Digest.clone(), Each.Touches.join(", ")])
+		.map(|Each| {
+			vec![
+				Each.Reducer.clone(),
+				Each.Seq.to_string(),
+				Each.Output_Digest.clone(),
+				Each.Touches.join(", "),
+			]
+		})
 		.collect();
 
 	let Headers = ["Reducer", "Seq", "Output_Digest", "Touches"];
@@ -301,7 +357,9 @@ pub fn Reductions(Element:&str, Revision:&str, Rows:&[crate::Reduction::Type]) -
 pub fn Keys(Element:&str, Revision:&str, Rows:&[crate::Keys::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Family.clone(), Each.Id.clone(), Each.Source.clone()])
+		.map(|Each| {
+			vec![Each.Family.clone(), Each.Id.clone(), Each.Source.clone()]
+		})
 		.collect();
 
 	let Headers = ["Family", "Id", "Source"];
@@ -310,10 +368,21 @@ pub fn Keys(Element:&str, Revision:&str, Rows:&[crate::Keys::Type]) -> String {
 }
 
 /// Render the Checks projection.
-pub fn Checks(Element:&str, Revision:&str, Rows:&[crate::Check::Type]) -> String {
+pub fn Checks(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Check::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Id.clone(), Each.Subject.clone(), Each.Severity.clone(), Each.Message.clone()])
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.Subject.clone(),
+				Each.Severity.clone(),
+				Each.Message.clone(),
+			]
+		})
 		.collect();
 
 	let Headers = ["Id", "Subject", "Severity", "Message"];
@@ -322,10 +391,21 @@ pub fn Checks(Element:&str, Revision:&str, Rows:&[crate::Check::Type]) -> String
 }
 
 /// Render the Diagnostics projection.
-pub fn Diagnostics(Element:&str, Revision:&str, Rows:&[crate::Check::Diagnostic]) -> String {
+pub fn Diagnostics(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Check::Diagnostic],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Check.clone(), Each.Subject.clone(), Each.Severity.clone(), Each.Message.clone()])
+		.map(|Each| {
+			vec![
+				Each.Check.clone(),
+				Each.Subject.clone(),
+				Each.Severity.clone(),
+				Each.Message.clone(),
+			]
+		})
 		.collect();
 
 	let Headers = ["Check", "Subject", "Severity", "Message"];
@@ -337,7 +417,14 @@ pub fn Diagnostics(Element:&str, Revision:&str, Rows:&[crate::Check::Diagnostic]
 pub fn Rails(Element:&str, Revision:&str, Rows:&[crate::Rail::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Id.clone(), Each.State.clone(), Each.Seq.to_string(), Each.Digest.clone()])
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.State.clone(),
+				Each.Seq.to_string(),
+				Each.Digest.clone(),
+			]
+		})
 		.collect();
 
 	let Headers = ["Id", "State", "Seq", "Digest"];
@@ -346,10 +433,22 @@ pub fn Rails(Element:&str, Revision:&str, Rows:&[crate::Rail::Type]) -> String {
 }
 
 /// Render the Touch journal projection.
-pub fn Touches(Element:&str, Revision:&str, Rows:&[crate::Rail::Touch]) -> String {
+pub fn Touches(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Rail::Touch],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Rail.clone(), Each.By.clone(), Each.Event.clone(), Each.State.clone(), Each.Seq.to_string()])
+		.map(|Each| {
+			vec![
+				Each.Rail.clone(),
+				Each.By.clone(),
+				Each.Event.clone(),
+				Each.State.clone(),
+				Each.Seq.to_string(),
+			]
+		})
 		.collect();
 
 	let Headers = ["Rail", "By", "Event", "State", "Seq"];
@@ -358,10 +457,21 @@ pub fn Touches(Element:&str, Revision:&str, Rows:&[crate::Rail::Touch]) -> Strin
 }
 
 /// Render the Subscription projection.
-pub fn Subscriptions(Element:&str, Revision:&str, Rows:&[crate::Subscription::Type]) -> String {
+pub fn Subscriptions(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Subscription::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Id.clone(), Each.Rail.clone(), Each.Consumer.clone(), Each.Detail.clone()])
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.Rail.clone(),
+				Each.Consumer.clone(),
+				Each.Detail.clone(),
+			]
+		})
 		.collect();
 
 	let Headers = ["Id", "Rail", "Consumer", "Detail"];
@@ -370,10 +480,20 @@ pub fn Subscriptions(Element:&str, Revision:&str, Rows:&[crate::Subscription::Ty
 }
 
 /// Render the Selection projection.
-pub fn Selections(Element:&str, Revision:&str, Rows:&[crate::Selection::Type]) -> String {
+pub fn Selections(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Selection::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Id.clone(), Each.Composition.clone(), Each.Destination.clone()])
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.Composition.clone(),
+				Each.Destination.clone(),
+			]
+		})
 		.collect();
 
 	let Headers = ["Id", "Composition", "Destination"];
@@ -382,10 +502,22 @@ pub fn Selections(Element:&str, Revision:&str, Rows:&[crate::Selection::Type]) -
 }
 
 /// Render the Service projection.
-pub fn Services(Element:&str, Revision:&str, Rows:&[crate::Service::Type]) -> String {
+pub fn Services(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Service::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Id.clone(), Each.Symbol.clone(), Each.Side.clone(), format!("{}:{}", Each.Module, Each.Line.unwrap_or(0)), Each.Dependents.to_string()])
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.Symbol.clone(),
+				Each.Side.clone(),
+				format!("{}:{}", Each.Module, Each.Line.unwrap_or(0)),
+				Each.Dependents.to_string(),
+			]
+		})
 		.collect();
 
 	let Headers = ["Id", "Symbol", "Side", "Module:Line", "Dependents"];
@@ -394,10 +526,21 @@ pub fn Services(Element:&str, Revision:&str, Rows:&[crate::Service::Type]) -> St
 }
 
 /// Render the Channel projection.
-pub fn Channels(Element:&str, Revision:&str, Rows:&[crate::Channel::Type]) -> String {
+pub fn Channels(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Channel::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Id.clone(), Each.Service.clone(), Each.Side.clone(), format!("{}:{}", Each.Module, Each.Line.unwrap_or(0))])
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.Service.clone(),
+				Each.Side.clone(),
+				format!("{}:{}", Each.Module, Each.Line.unwrap_or(0)),
+			]
+		})
 		.collect();
 
 	let Headers = ["Id", "Service", "Side", "Module:Line"];
@@ -406,10 +549,21 @@ pub fn Channels(Element:&str, Revision:&str, Rows:&[crate::Channel::Type]) -> St
 }
 
 /// Render the Proxy projection.
-pub fn Proxies(Element:&str, Revision:&str, Rows:&[crate::Proxy::Type]) -> String {
+pub fn Proxies(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Proxy::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Id.clone(), Each.Interface.clone(), Each.Side.clone(), format!("{}:{}", Each.Module, Each.Line.unwrap_or(0))])
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.Interface.clone(),
+				Each.Side.clone(),
+				format!("{}:{}", Each.Module, Each.Line.unwrap_or(0)),
+			]
+		})
 		.collect();
 
 	let Headers = ["Id", "Interface", "Side", "Module:Line"];
@@ -418,7 +572,11 @@ pub fn Proxies(Element:&str, Revision:&str, Rows:&[crate::Proxy::Type]) -> Strin
 }
 
 /// Render the Route projection: command id, handler, owner, capability, state.
-pub fn Routes(Element:&str, Revision:&str, Rows:&[crate::Route::Type]) -> String {
+pub fn Routes(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Route::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -438,7 +596,11 @@ pub fn Routes(Element:&str, Revision:&str, Rows:&[crate::Route::Type]) -> String
 }
 
 /// Render the Machine transitions projection.
-pub fn Machines(Element:&str, Revision:&str, Rows:&[crate::Machine::Type]) -> String {
+pub fn Machines(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Machine::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -458,8 +620,13 @@ pub fn Machines(Element:&str, Revision:&str, Rows:&[crate::Machine::Type]) -> St
 }
 
 /// Render the States projection: each machine's states and which are terminal.
-pub fn States(Element:&str, Revision:&str, Rows:&[crate::Machine::Type]) -> String {
-	let mut Names:Vec<String> = Rows.iter().map(|Each| Each.Machine.clone()).collect();
+pub fn States(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Machine::Type],
+) -> String {
+	let mut Names:Vec<String> =
+		Rows.iter().map(|Each| Each.Machine.clone()).collect();
 
 	Names.sort();
 
@@ -479,7 +646,12 @@ pub fn States(Element:&str, Revision:&str, Rows:&[crate::Machine::Type]) -> Stri
 
 			let Kind = if Has_Out { "state" } else { "terminal" };
 
-			Table.push(vec![Machine.clone(), State, Kind.to_string(), Count.to_string()]);
+			Table.push(vec![
+				Machine.clone(),
+				State,
+				Kind.to_string(),
+				Count.to_string(),
+			]);
 		}
 	}
 
@@ -489,7 +661,11 @@ pub fn States(Element:&str, Revision:&str, Rows:&[crate::Machine::Type]) -> Stri
 }
 
 /// Render the Change journal projection (one row per landed edit).
-pub fn Changes(Element:&str, Revision:&str, Rows:&[crate::Change::Type]) -> String {
+pub fn Changes(
+	Element:&str,
+	Revision:&str,
+	Rows:&[crate::Change::Type],
+) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {

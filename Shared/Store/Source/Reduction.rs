@@ -2,14 +2,15 @@
 //!
 //! ## What this is
 //!
-//! `Reduction` rows: `{ Reducer, Seq, Output_Digest, Touches }` - one row per reducer run
-//! whose output digest changed. An idempotent re-run (same digest) appends nothing.
+//! `Reduction` rows: `{ Reducer, Seq, Output_Digest, Touches }` - one row per
+//! reducer run whose output digest changed. An idempotent re-run (same digest)
+//! appends nothing.
 //!
 //! ## Why it exists
 //!
-//! Subscribing to the *act* of reducing (not only to rail state) needs an event. The
-//! reduction row is that event: reducers append it, subscribers (checks, projections,
-//! further reducers) watch `Reduction/<Reducer>`.
+//! Subscribing to the *act* of reducing (not only to rail state) needs an
+//! event. The reduction row is that event: reducers append it, subscribers
+//! (checks, projections, further reducers) watch `Reduction/<Reducer>`.
 //!
 //! ## What it refuses
 //!
@@ -39,16 +40,18 @@ pub struct Type {
 }
 
 impl Type {
-	pub fn Key(&self) -> String {
-		format!("{}#{}", self.Reducer, self.Seq)
-	}
+	pub fn Key(&self) -> String { format!("{}#{}", self.Reducer, self.Seq) }
 }
 
-/// Append a reduction if its output digest changed; returns the new sequence number.
+/// Append a reduction if its output digest changed; returns the new sequence
+/// number.
 pub fn Append(
 	Store:&Path,
+
 	Reducer:&str,
+
 	Output_Digest:&str,
+
 	Touches:&[String],
 ) -> Result<Option<u64>, String> {
 	if Reducer.is_empty() {
@@ -89,7 +92,8 @@ pub fn Append(
 			.open_table(Table::Reduction)
 			.map_err(|Each| format!("{Each}"))?;
 
-		let Bytes = serde_json::to_vec(&One).map_err(|Each| format!("{Each}"))?;
+		let Bytes =
+			serde_json::to_vec(&One).map_err(|Each| format!("{Each}"))?;
 
 		At.insert(One.Key().as_str(), Bytes.as_slice())
 			.map_err(|Each| format!("{Each}"))?;
@@ -112,14 +116,18 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("reduction `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("reduction `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}
 	}
 
-	Out.sort_by(|A, B| (A.Reducer.clone(), A.Seq).cmp(&(B.Reducer.clone(), B.Seq)));
+	Out.sort_by(|A, B| {
+		(A.Reducer.clone(), A.Seq).cmp(&(B.Reducer.clone(), B.Seq))
+	});
 
 	Ok(Out)
 }

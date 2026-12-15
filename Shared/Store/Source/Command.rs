@@ -2,14 +2,15 @@
 //!
 //! ## What this is
 //!
-//! The `Command` table: one record per `registerCommand('id', ...)` call in the pinned
-//! upstream source - the command id, module, line, file digest and side.
+//! The `Command` table: one record per `registerCommand('id', ...)` call in the
+//! pinned upstream source - the command id, module, line, file digest and side.
 //!
 //! ## Why it exists
 //!
-//! Commands are part of the capability surface an Element (or a variant build) must
-//! keep, route or explicitly decide. Deriving them from source replaces hand-written
-//! lists and lets a coverage check compare the command table against the source.
+//! Commands are part of the capability surface an Element (or a variant build)
+//! must keep, route or explicitly decide. Deriving them from source replaces
+//! hand-written lists and lets a coverage check compare the command table
+//! against the source.
 //!
 //! ## What it refuses
 //!
@@ -45,9 +46,7 @@ pub struct Type {
 
 impl Type {
 	/// The store key: one command id per module.
-	pub fn Key(&self) -> String {
-		format!("{}@{}", self.Id, self.Module)
-	}
+	pub fn Key(&self) -> String { format!("{}@{}", self.Id, self.Module) }
 }
 
 /// Replace the command table with the records one derivation produced.
@@ -76,7 +75,9 @@ pub fn Write(
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -84,7 +85,8 @@ pub fn Write(
 		}
 
 		for Each in Commands {
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -137,8 +139,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("command `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("command `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

@@ -2,15 +2,16 @@
 //!
 //! ## What this is
 //!
-//! The `Proxy` table: one record per `createProxyIdentifier<Shape>('Name')` declaration
-//! in the pinned upstream source - the proxy name, the shape interface it names, the
-//! module, line, file digest and side.
+//! The `Proxy` table: one record per `createProxyIdentifier<Shape>('Name')`
+//! declaration in the pinned upstream source - the proxy name, the shape
+//! interface it names, the module, line, file digest and side.
 //!
 //! ## Why it exists
 //!
-//! The extension-host RPC surface (ext host <-> main thread) is what `Vine.proto` and
-//! the IPC component mirror. Deriving the 173 proxy identifiers from source replaces
-//! hand-written lists and lets a coverage check compare the proto against the source.
+//! The extension-host RPC surface (ext host <-> main thread) is what
+//! `Vine.proto` and the IPC component mirror. Deriving the 173 proxy
+//! identifiers from source replaces hand-written lists and lets a coverage
+//! check compare the proto against the source.
 //!
 //! ## What it refuses
 //!
@@ -49,9 +50,7 @@ pub struct Type {
 
 impl Type {
 	/// The store key: one proxy name per module.
-	pub fn Key(&self) -> String {
-		format!("{}@{}", self.Id, self.Module)
-	}
+	pub fn Key(&self) -> String { format!("{}@{}", self.Id, self.Module) }
 }
 
 /// Replace the proxy table with the records one derivation produced.
@@ -73,14 +72,15 @@ pub fn Write(
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
 	{
-		let mut At = Write
-			.open_table(Table::Proxy)
-			.map_err(|Each| format!("{Each}"))?;
+		let mut At =
+			Write.open_table(Table::Proxy).map_err(|Each| format!("{Each}"))?;
 
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -88,7 +88,8 @@ pub fn Write(
 		}
 
 		for Each in Proxies {
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -141,8 +142,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("proxy `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("proxy `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

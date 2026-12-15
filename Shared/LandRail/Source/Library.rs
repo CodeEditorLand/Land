@@ -7,9 +7,9 @@
 //!
 //! ## Why it exists
 //!
-//! The macro does **not** read state: it is static syntax sugar over the cfg flag the
-//! build script emits from the rails. One reader (build.rs) keeps cargo's tracking
-//! honest; the attribute names the stop in code.
+//! The macro does **not** read state: it is static syntax sugar over the cfg
+//! flag the build script emits from the rails. One reader (build.rs) keeps
+//! cargo's tracking honest; the attribute names the stop in code.
 //!
 //! ## What it refuses
 //!
@@ -17,7 +17,7 @@
 
 use proc_macro::TokenStream;
 use quote::quote;
-use syn::{parse_macro_input, LitStr};
+use syn::{LitStr, parse_macro_input};
 
 /// Wrap an item in `#[cfg(<flag>)]`.
 #[proc_macro_attribute]

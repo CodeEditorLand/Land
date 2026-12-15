@@ -2,17 +2,18 @@
 //!
 //! ## What this is
 //!
-//! The two ways a Store handle is opened: `Write` (creates if absent, `SingleWriter`
-//! mode: one writer; read-only handles may share the file and follow commits) and
-//! `Read` (`open_read_only` in the same mode: never takes the write lock, never
-//! creates the file).
+//! The two ways a Store handle is opened: `Write` (creates if absent,
+//! `SingleWriter` mode: one writer; read-only handles may share the file and
+//! follow commits) and `Read` (`open_read_only` in the same mode: never takes
+//! the write lock, never creates the file).
 //!
 //! ## Why it exists
 //!
-//! redb's default `ExclusiveWriter` locks the whole file: a live writer and a build
-//! script (or the REPL) opening the same store collide with "Database already open.
-//! Cannot acquire lock". `SingleWriter` lets the writer keep the file while readers
-//! follow its commits, so rails live in redb and `build.rs` reads them read-only.
+//! redb's default `ExclusiveWriter` locks the whole file: a live writer and a
+//! build script (or the REPL) opening the same store collide with "Database
+//! already open. Cannot acquire lock". `SingleWriter` lets the writer keep the
+//! file while readers follow its commits, so rails live in redb and `build.rs`
+//! reads them read-only.
 //!
 //! ## What it refuses
 //!

@@ -12,7 +12,9 @@ use redb::{ReadableDatabase, ReadableTable};
 /// A need with no variant constraint.
 fn Need(
 	From:&'static str,
+
 	Kind:&'static str,
+
 	Variant:&'static str,
 ) -> Store::Poll::Need<'static> {
 	Store::Poll::Need { From, Kind, Variant }

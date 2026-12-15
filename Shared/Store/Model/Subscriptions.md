@@ -2,10 +2,10 @@
 
 # Store - Subscriptions
 
-revision: `working-tree`
-digest: `a67d6bce1584f363b71a9609f51e957930164155b15da943c487337abcaf79d5`
+revision: `working-tree` digest:
+`a67d6bce1584f363b71a9609f51e957930164155b15da943c487337abcaf79d5`
 
-| Id | Rail | Consumer | Detail |
-|---|---|---|---|
-| cfg:CommandRelay | Capability/CommandRelay | Cfg | land_cap_command_relay |
-| projection:Rails | Capability/CommandRelay | Projection | Rails.md |
+| Id               | Rail                    | Consumer   | Detail                 |
+| ---------------- | ----------------------- | ---------- | ---------------------- |
+| cfg:CommandRelay | Capability/CommandRelay | Cfg        | land_cap_command_relay |
+| projection:Rails | Capability/CommandRelay | Projection | Rails.md               |

@@ -2,17 +2,18 @@
 //!
 //! ## What this is
 //!
-//! The `Machine` table: one row per transition - `Machine, From, Event, To, Guard`.
-//! `Advance` is the pure reducer `(state, event) -> state`, refusing an event that has
-//! no transition for that state; `States` derives the state set from the transitions;
-//! `Defaults` is the authored table for the protocol's machines (Requirement, Hole,
-//! Boundary, Route, Fact, Norm, Round).
+//! The `Machine` table: one row per transition - `Machine, From, Event, To,
+//! Guard`. `Advance` is the pure reducer `(state, event) -> state`, refusing an
+//! event that has no transition for that state; `States` derives the state set
+//! from the transitions; `Defaults` is the authored table for the protocol's
+//! machines (Requirement, Hole, Boundary, Route, Fact, Norm, Round).
 //!
 //! ## Why it exists
 //!
-//! Every step of the protocol was prose or a convention. As records, a missing gate or
-//! handler is an explicit state (Open/Undecided), a transition without a guard is
-//! refused, and a run is the driver advancing machines until no transition fires.
+//! Every step of the protocol was prose or a convention. As records, a missing
+//! gate or handler is an explicit state (Open/Undecided), a transition without
+//! a guard is refused, and a run is the driver advancing machines until no
+//! transition fires.
 //!
 //! ## What it refuses
 //!
@@ -91,27 +92,35 @@ pub fn Defaults() -> Vec<Type> {
 		("Round", "Landing", "Settle", "Converged", "Round"),
 	];
 
-	Rows
-		.iter()
-		.map(|(Machine, From, Event, To, Guard)| Type {
-			Machine:Machine.to_string(),
+	Rows.iter()
+		.map(|(Machine, From, Event, To, Guard)| {
+			Type {
+				Machine:Machine.to_string(),
 
-			From:From.to_string(),
+				From:From.to_string(),
 
-			Event:Event.to_string(),
+				Event:Event.to_string(),
 
-			To:To.to_string(),
+				To:To.to_string(),
 
-			Guard:Guard.to_string(),
+				Guard:Guard.to_string(),
+			}
 		})
 		.collect()
 }
 
-/// The pure reducer: the state an event leads to from `From`, or a named refusal.
-pub fn Advance(Rows:&[Type], Machine:&str, From:&str, Event:&str) -> Result<String, String> {
-	Rows
-		.iter()
-		.find(|Each| Each.Machine == Machine && Each.From == From && Each.Event == Event)
+/// The pure reducer: the state an event leads to from `From`, or a named
+/// refusal.
+pub fn Advance(
+	Rows:&[Type],
+	Machine:&str,
+	From:&str,
+	Event:&str,
+) -> Result<String, String> {
+	Rows.iter()
+		.find(|Each| {
+			Each.Machine == Machine && Each.From == From && Each.Event == Event
+		})
 		.map(|Each| Each.To.clone())
 		.ok_or_else(|| {
 			format!(
@@ -151,7 +160,9 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -166,7 +177,8 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 				));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -215,8 +227,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("machine `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("machine `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

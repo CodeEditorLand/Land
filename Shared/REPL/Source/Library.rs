@@ -8,7 +8,6 @@
 	unused_imports,
 	unused_variables
 )]
-//!
 //! ## What this is
 //!
 //! The capability below every Element that the REPL (and any Element that

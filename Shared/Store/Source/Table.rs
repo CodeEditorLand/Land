@@ -137,7 +137,8 @@ pub const Reducer:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Feature:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Feature");
 
-/// A capability a composition may provide: provider, compiled flag, feature, tokens.
+/// A capability a composition may provide: provider, compiled flag, feature,
+/// tokens.
 pub const Capability:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Capability");
 
@@ -145,7 +146,8 @@ pub const Capability:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Composition:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Composition");
 
-/// A composition's expected compile manifest: included items and forbidden tokens.
+/// A composition's expected compile manifest: included items and forbidden
+/// tokens.
 pub const Manifest:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Manifest");
 
@@ -153,7 +155,8 @@ pub const Manifest:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Command:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Command");
 
-/// One landed edit to Land source: path, digests, what the owner requested, gate, verdict.
+/// One landed edit to Land source: path, digests, what the owner requested,
+/// gate, verdict.
 pub const Change:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Change");
 
@@ -161,16 +164,18 @@ pub const Change:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Condition:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Condition");
 
-/// An extension-host RPC proxy: name, shape interface, module, line, digest, side.
+/// An extension-host RPC proxy: name, shape interface, module, line, digest,
+/// side.
 pub const Proxy:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Proxy");
 
-/// A declaration from the pinned source: interface/type/class/enum with members and holes.
+/// A declaration from the pinned source: interface/type/class/enum with members
+/// and holes.
 pub const Schema:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Schema");
 
-/// An obligation over a landed factor: predicate, expected value, gate and status.
-/// status.
+/// An obligation over a landed factor: predicate, expected value, gate and
+/// status. status.
 pub const Requirement:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Requirement");
 

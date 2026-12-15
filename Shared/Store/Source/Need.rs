@@ -2,15 +2,16 @@
 //!
 //! ## What this is
 //!
-//! `Need` rows: `{ Tool, Use, Reason, Gate }`. One row per tool/dependency the system
-//! uses; `Use` names the single sanctioned wrapper (the sealed `Use!` module), so
-//! nothing calls the raw crate directly.
+//! `Need` rows: `{ Tool, Use, Reason, Gate }`. One row per tool/dependency the
+//! system uses; `Use` names the single sanctioned wrapper (the sealed `Use!`
+//! module), so nothing calls the raw crate directly.
 //!
 //! ## Why it exists
 //!
-//! PROTECT.md: every usage/flow (past, present, future, x N) has a Need and goes
-//! through one Use door, so coupling stays hub-and-spoke through typed records and
-//! never becomes direct crate-to-crate imports (no spaghetti, no backtracking).
+//! PROTECT.md: every usage/flow (past, present, future, x N) has a Need and
+//! goes through one Use door, so coupling stays hub-and-spoke through typed
+//! records and never becomes direct crate-to-crate imports (no spaghetti, no
+//! backtracking).
 //!
 //! ## What it refuses
 //!
@@ -42,9 +43,7 @@ pub struct Type {
 }
 
 impl Type {
-	pub fn Key(&self) -> String {
-		self.Tool.clone()
-	}
+	pub fn Key(&self) -> String { self.Tool.clone() }
 }
 
 /// The needs the system declares today.
@@ -67,14 +66,15 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
 	{
-		let mut At = Write
-			.open_table(Table::Need)
-			.map_err(|Each| format!("{Each}"))?;
+		let mut At =
+			Write.open_table(Table::Need).map_err(|Each| format!("{Each}"))?;
 
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -82,11 +82,18 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 		}
 
 		for Each in Rows {
-			if Each.Tool.is_empty() || Each.Use.is_empty() || Each.Reason.is_empty() || Each.Gate.is_empty() {
-				return Err(String::from("a need needs a tool, a use, a reason and a gate"));
+			if Each.Tool.is_empty()
+				|| Each.Use.is_empty()
+				|| Each.Reason.is_empty()
+				|| Each.Gate.is_empty()
+			{
+				return Err(String::from(
+					"a need needs a tool, a use, a reason and a gate",
+				));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -110,8 +117,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("need `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("need `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

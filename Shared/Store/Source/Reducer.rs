@@ -2,22 +2,22 @@
 //!
 //! ## What this is
 //!
-//! `Reducer` rows: `{ Id, Element, Kind: Derive | Reduce, Reads, Writes }` - the
-//! registry of reducers, global access metadata while the implementation lives in the
-//! Element that owns it.
+//! `Reducer` rows: `{ Id, Element, Kind: Derive | Reduce, Reads, Writes }` -
+//! the registry of reducers, global access metadata while the implementation
+//! lives in the Element that owns it.
 //!
 //! ## Why it exists
 //!
-//! The REPL, the dispatcher and the gates list reducers from the store instead of
-//! hard-coding them. `Kind::Derive` reads source and writes records; `Kind::Reduce`
-//! reads records and writes state (rails, manifests, diagnostics).
+//! The REPL, the dispatcher and the gates list reducers from the store instead
+//! of hard-coding them. `Kind::Derive` reads source and writes records;
+//! `Kind::Reduce` reads records and writes state (rails, manifests,
+//! diagnostics).
 //!
 //! ## What it refuses
 //!
 //! - A reducer without an id or element: refused at write.
 
-use std::collections::BTreeSet;
-use std::path::Path;
+use std::{collections::BTreeSet, path::Path};
 
 use redb::{ReadableDatabase, ReadableTable};
 use serde::{Deserialize, Serialize};
@@ -43,13 +43,12 @@ pub struct Type {
 }
 
 impl Type {
-	pub fn Key(&self) -> String {
-		self.Id.clone()
-	}
+	pub fn Key(&self) -> String { self.Id.clone() }
 }
 
 /// The reducers the kernel runs today.
 macro_rules! Rows {
+
 	($( ($Id:literal, $Element:literal, $Kind:literal, $Reads:expr, $Writes:expr) ),* $(,)?) => {
 		vec![$( Type {
 			Id:$Id.to_string(),
@@ -68,12 +67,19 @@ macro_rules! Rows {
 pub fn Defaults() -> Vec<Type> {
 	Rows! {
 		("Rail::Reduce", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection"], &["Rail", "Touch", "Reduction"]),
+
 		("Manifest::Derive_From_Rails", "Store", "Reduce", &["Rail", "Capability", "Route", "Composition"], &["Manifest"]),
+
 		("Cascade::Run", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest"], &["Rail", "Touch", "Reduction", "Manifest", "Diagnostic"]),
+
 		("Check::Run", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest"], &["Diagnostic"]),
+
 		("Keys::Collect", "Store", "Derive", &["Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], &["Keys", "Reduction"]),
+
 		("Feature::Derive", "Store", "Derive", &["Capability", "Route", "Schema"], &["Feature", "Reduction"]),
+
 		("Rest/Scan", "Rest", "Derive", &["Source"], &["Service", "Channel", "Schema", "Proxy", "Condition", "Command"]),
+
 		("Rest/Model", "Rest", "Derive", &["Service", "Channel", "Schema", "Proxy", "Condition", "Command"], &["Requirement", "Receipt", "Model"]),
 	}
 }
@@ -92,7 +98,9 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -101,10 +109,13 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 
 		for Each in Rows {
 			if Each.Id.is_empty() || Each.Element.is_empty() {
-				return Err(String::from("a reducer needs an id and an element"));
+				return Err(String::from(
+					"a reducer needs an id and an element",
+				));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -128,8 +139,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("reducer `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("reducer `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}
@@ -140,9 +153,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 	Ok(Out)
 }
 
-/// Dispatch one reducer by id: the single entry point for the REPL and any caller.
-/// A reducer the table knows but this build does not implement is refused by name,
-/// naming its Element and Kind; an id the table does not know is refused too.
+/// Dispatch one reducer by id: the single entry point for the REPL and any
+/// caller. A reducer the table knows but this build does not implement is
+/// refused by name, naming its Element and Kind; an id the table does not know
+/// is refused too.
 pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 	match Id {
 		"Rail::Reduce" => {
@@ -156,8 +170,13 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let Existing = crate::Rail::Read(Store).unwrap_or_default();
 
-			let (Rails, Touches) =
-				crate::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Active.Composition, &Existing)?;
+			let (Rails, Touches) = crate::Rail::Reduce(
+				&Capabilities,
+				&Compositions,
+				&Routes,
+				&Active.Composition,
+				&Existing,
+			)?;
 
 			crate::Rail::Write(Store, &Rails)?;
 
@@ -176,10 +195,16 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				.map(|Each| format!("{}#{}", Each.Rail, Each.Seq))
 				.collect();
 
-			let Seq = crate::Reduction::Append(Store, "Rail::Reduce", &Digest, &Touch_Keys)?;
+			let Seq = crate::Reduction::Append(
+				Store,
+				"Rail::Reduce",
+				&Digest,
+				&Touch_Keys,
+			)?;
 
 			Ok(format!(
-				"reduce Rail::Reduce -> {} rail(s), {} touch(es), reduction {:?}",
+				"reduce Rail::Reduce -> {} rail(s), {} touch(es), reduction \
+				 {:?}",
 				Rails.len(),
 				Touches.len(),
 				Seq
@@ -196,9 +221,20 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			let Manifests:Vec<crate::Manifest::Type> = Compositions
 				.iter()
 				.map(|One| -> Result<crate::Manifest::Type, String> {
-					let (Rails, _) = crate::Rail::Reduce(&Capabilities, &Compositions, &Routes, &One.Id, &[])?;
+					let (Rails, _) = crate::Rail::Reduce(
+						&Capabilities,
+						&Compositions,
+						&Routes,
+						&One.Id,
+						&[],
+					)?;
 
-					Ok(crate::Manifest::Derive_From_Rails(One, &Rails, &Capabilities, &Routes))
+					Ok(crate::Manifest::Derive_From_Rails(
+						One,
+						&Rails,
+						&Capabilities,
+						&Routes,
+					))
 				})
 				.collect::<Result<_, _>>()?;
 
@@ -207,15 +243,28 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			let Digest = crate::Model::Digest_Of(
 				&Manifests
 					.iter()
-					.map(|Each| format!("{}|{}|{}", Each.Composition, Each.Included.join(","), Each.Forbidden.join(",")))
+					.map(|Each| {
+						format!(
+							"{}|{}|{}",
+							Each.Composition,
+							Each.Included.join(","),
+							Each.Forbidden.join(",")
+						)
+					})
 					.collect::<Vec<_>>()
 					.join(";"),
 			);
 
-			let Seq = crate::Reduction::Append(Store, "Manifest::Derive_From_Rails", &Digest, &[])?;
+			let Seq = crate::Reduction::Append(
+				Store,
+				"Manifest::Derive_From_Rails",
+				&Digest,
+				&[],
+			)?;
 
 			Ok(format!(
-				"reduce Manifest::Derive_From_Rails -> {} manifest(s), reduction {:?}",
+				"reduce Manifest::Derive_From_Rails -> {} manifest(s), \
+				 reduction {:?}",
 				Manifests.len(),
 				Seq
 			))
@@ -232,7 +281,8 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 					.join(";"),
 			);
 
-			let Seq = crate::Reduction::Append(Store, "Check::Run", &Digest, &[])?;
+			let Seq =
+				crate::Reduction::Append(Store, "Check::Run", &Digest, &[])?;
 
 			let mut Out = format!(
 				"reduce Check::Run -> {} diagnostic(s), reduction {:?}",
@@ -258,7 +308,8 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			crate::Keys::Write(Store, &Rows)?;
 
-			let Families:BTreeSet<&str> = Rows.iter().map(|Each| Each.Family.as_str()).collect();
+			let Families:BTreeSet<&str> =
+				Rows.iter().map(|Each| Each.Family.as_str()).collect();
 
 			let Digest = crate::Model::Digest_Of(
 				&Rows
@@ -268,10 +319,12 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 					.join(";"),
 			);
 
-			let Seq = crate::Reduction::Append(Store, "Keys::Collect", &Digest, &[])?;
+			let Seq =
+				crate::Reduction::Append(Store, "Keys::Collect", &Digest, &[])?;
 
 			Ok(format!(
-				"derive Keys::Collect -> {} key(s) in {} families, reduction {:?}",
+				"derive Keys::Collect -> {} key(s) in {} families, reduction \
+				 {:?}",
 				Rows.len(),
 				Families.len(),
 				Seq
@@ -292,15 +345,23 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			let Digest = crate::Model::Digest_Of(
 				&Rows
 					.iter()
-					.map(|Each| format!("{}|{}|{}", Each.Id, Each.Element, Each.Type))
+					.map(|Each| {
+						format!("{}|{}|{}", Each.Id, Each.Element, Each.Type)
+					})
 					.collect::<Vec<_>>()
 					.join(";"),
 			);
 
-			let Seq = crate::Reduction::Append(Store, "Feature::Derive", &Digest, &[])?;
+			let Seq = crate::Reduction::Append(
+				Store,
+				"Feature::Derive",
+				&Digest,
+				&[],
+			)?;
 
 			Ok(format!(
-				"derive Feature::Derive -> {} feature(s), {} hole(s) [{}], reduction {:?}",
+				"derive Feature::Derive -> {} feature(s), {} hole(s) [{}], \
+				 reduction {:?}",
 				Rows.len(),
 				Holes.len(),
 				Holes.join(", "),
@@ -312,9 +373,15 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			let Steps = crate::Cascade::Run(Store)?;
 
 			if Steps.is_empty() {
-				Ok(String::from("reduce Cascade::Run -> at fixed point (no new reductions)"))
+				Ok(String::from(
+					"reduce Cascade::Run -> at fixed point (no new reductions)",
+				))
 			} else {
-				Ok(format!("reduce Cascade::Run -> {} step(s): {}", Steps.len(), Steps.join(", ")))
+				Ok(format!(
+					"reduce Cascade::Run -> {} step(s): {}",
+					Steps.len(),
+					Steps.join(", ")
+				))
 			}
 		},
 
@@ -322,12 +389,17 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			let Rows = Read(Store).unwrap_or_default();
 
 			match Rows.iter().find(|Each| Each.Id == Other) {
-				Some(One) => Err(format!(
-					"reducer `{Other}` is registered ({}, {}) but no dispatcher implements it in this build",
-					One.Element, One.Kind
-				)),
+				Some(One) => {
+					Err(format!(
+						"reducer `{Other}` is registered ({}, {}) but no \
+						 dispatcher implements it in this build",
+						One.Element, One.Kind
+					))
+				},
 
-				None => Err(format!("unknown reducer `{Other}` (try `reducers`)")),
+				None => {
+					Err(format!("unknown reducer `{Other}` (try `reducers`)"))
+				},
 			}
 		},
 	}

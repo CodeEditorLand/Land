@@ -2,17 +2,17 @@
 
 # Store - Checks
 
-revision: `working-tree`
-digest: `4bc6e786e94620e364bce5757db3d6583408262163cb15f3497f96d32893678f`
+revision: `working-tree` digest:
+`4bc6e786e94620e364bce5757db3d6583408262163cb15f3497f96d32893678f`
 
-| Id | Subject | Severity | Message |
-|---|---|---|---|
-| Check_Consistent | Shared/Store::Check | Error | the Check table equals Check::Defaults() ids |
-| Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
-| Keys_Consistent | Shared/Store::Keys | Error | the Keys table equals Keys::Collect (no missing or stale key) |
-| Manifest_Consistent | Shared/Store::Manifest | Error | manifest equals Derive_From_Rails for the active composition |
-| Need_Consistent | Shared/Store::Need | Error | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
-| Rails_Current | Shared/Store::Rail | Error | rails equal Rail::Reduce for the active selection |
-| Reducer_Consistent | Shared/Store::Reducer | Error | the Reducer table equals Reducer::Defaults() ids |
-| Route_Consistent | Shared/Store::Route | Error | every route names a handler and owner, and an existing capability when set |
-| Subscription_Consistent | Shared/Store::Subscription | Error | every compiled capability has a rail and a Cfg subscription |
+| Id                      | Subject                    | Severity | Message                                                                      |
+| ----------------------- | -------------------------- | -------- | ---------------------------------------------------------------------------- |
+| Check_Consistent        | Shared/Store::Check        | Error    | the Check table equals Check::Defaults() ids                                 |
+| Feature_Consistent      | Shared/Store::Feature      | Error    | every feature names an existing capability, reducer, check and rail          |
+| Keys_Consistent         | Shared/Store::Keys         | Error    | the Keys table equals Keys::Collect (no missing or stale key)                |
+| Manifest_Consistent     | Shared/Store::Manifest     | Error    | manifest equals Derive_From_Rails for the active composition                 |
+| Need_Consistent         | Shared/Store::Need         | Error    | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
+| Rails_Current           | Shared/Store::Rail         | Error    | rails equal Rail::Reduce for the active selection                            |
+| Reducer_Consistent      | Shared/Store::Reducer      | Error    | the Reducer table equals Reducer::Defaults() ids                             |
+| Route_Consistent        | Shared/Store::Route        | Error    | every route names a handler and owner, and an existing capability when set   |
+| Subscription_Consistent | Shared/Store::Subscription | Error    | every compiled capability has a rail and a Cfg subscription                  |

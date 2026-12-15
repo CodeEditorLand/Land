@@ -97,9 +97,15 @@ fn main() {
 }
 
 fn Usage() -> ! {
-	eprintln!("store change <store> <path> <before> <after> <predicate> <gate> <verdict> <at>");
+	eprintln!(
+		"store change <store> <path> <before> <after> <predicate> <gate> \
+		 <verdict> <at>"
+	);
 
-	eprintln!("store land <store> <root> <path> <before> <predicate> <gate> <verdict> <at>");
+	eprintln!(
+		"store land <store> <root> <path> <before> <predicate> <gate> \
+		 <verdict> <at>"
+	);
 
 	eprintln!("store normalise <store>");
 
@@ -263,7 +269,10 @@ fn Changes(Arguments:&[String]) {
 			println!("{} change(s)", Rows.len());
 
 			for Each in Rows.iter().take(12) {
-				println!("  {:<48} {} {}", Each.Path, Each.Predicate, Each.Verdict);
+				println!(
+					"  {:<48} {} {}",
+					Each.Path, Each.Predicate, Each.Verdict
+				);
 			}
 		},
 
@@ -276,7 +285,8 @@ fn Changes(Arguments:&[String]) {
 }
 
 fn Change(Arguments:&[String]) {
-	// store change <store> <path> <before> <after> <predicate> <gate> <verdict> <at>
+	// store change <store> <path> <before> <after> <predicate> <gate> <verdict>
+	// <at>
 	if Arguments.len() < 9 {
 		Usage();
 	}
@@ -309,7 +319,8 @@ fn Change(Arguments:&[String]) {
 }
 
 fn Land(Arguments:&[String]) {
-	// store land <store> <root> <path> <before> <predicate> <gate> <verdict> <at>
+	// store land <store> <root> <path> <before> <predicate> <gate> <verdict>
+	// <at>
 	if Arguments.len() < 9 {
 		Usage();
 	}
@@ -368,7 +379,8 @@ fn Composition(Arguments:&[String]) {
 		},
 	};
 
-	let Active = match Compositions.iter().find(|Each| Each.Id == Arguments[2]) {
+	let Active = match Compositions.iter().find(|Each| Each.Id == Arguments[2])
+	{
 		Some(Each) => Each,
 
 		None => {
@@ -390,14 +402,14 @@ fn Composition(Arguments:&[String]) {
 		},
 	};
 
-	let Out = Arguments
-		.get(3)
-		.map(|Each| Each.clone())
-		.unwrap_or_else(|| String::from("Shared/Composition/Source/Library.rs"));
+	let Out = Arguments.get(3).map(|Each| Each.clone()).unwrap_or_else(|| {
+		String::from("Shared/Composition/Source/Library.rs")
+	});
 
 	let Path = std::path::Path::new(&Out);
 
-	let Changed = std::fs::read_to_string(Path).map(|Each| Each != Text).unwrap_or(true);
+	let Changed =
+		std::fs::read_to_string(Path).map(|Each| Each != Text).unwrap_or(true);
 
 	if Changed {
 		if let Err(Why) = std::fs::write(Path, &Text) {
@@ -465,7 +477,13 @@ fn Rails(Arguments:&[String]) {
 
 	let Existing = Store::Rail::Read(Store).unwrap_or_default();
 
-	let (Rows, Touches) = match Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Active, &Existing) {
+	let (Rows, Touches) = match Store::Rail::Reduce(
+		&Capabilities,
+		&Compositions,
+		&Routes,
+		&Active,
+		&Existing,
+	) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
@@ -487,7 +505,12 @@ fn Rails(Arguments:&[String]) {
 		std::process::exit(1);
 	}
 
-	println!("rails\t{} rail(s), {} touch(es) for {}", Rows.len(), Touches.len(), Active);
+	println!(
+		"rails\t{} rail(s), {} touch(es) for {}",
+		Rows.len(),
+		Touches.len(),
+		Active
+	);
 }
 
 fn Select(Arguments:&[String]) {
@@ -530,7 +553,13 @@ fn Select(Arguments:&[String]) {
 
 	let Existing = Store::Rail::Read(Store).unwrap_or_default();
 
-	let (Rails, Touches) = match Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Arguments[2], &Existing) {
+	let (Rails, Touches) = match Store::Rail::Reduce(
+		&Capabilities,
+		&Compositions,
+		&Routes,
+		&Arguments[2],
+		&Existing,
+	) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
@@ -544,7 +573,12 @@ fn Select(Arguments:&[String]) {
 
 	let _ = Store::Rail::Write_Touches(Store, &Touches);
 
-	println!("select\t{} · {} rail(s), {} touch(es)", Arguments[2], Rails.len(), Touches.len());
+	println!(
+		"select\t{} · {} rail(s), {} touch(es)",
+		Arguments[2],
+		Rails.len(),
+		Touches.len()
+	);
 }
 
 fn Subscriptions(Arguments:&[String]) {
@@ -557,7 +591,10 @@ fn Subscriptions(Arguments:&[String]) {
 			println!("{} subscription(s)", Rows.len());
 
 			for Each in Rows {
-				println!("  {:<24} {:<32} {:<12} {}", Each.Id, Each.Rail, Each.Consumer, Each.Detail);
+				println!(
+					"  {:<24} {:<32} {:<12} {}",
+					Each.Id, Each.Rail, Each.Consumer, Each.Detail
+				);
 			}
 		},
 
@@ -579,7 +616,10 @@ fn Touches(Arguments:&[String]) {
 			println!("{} touch(es)", Rows.len());
 
 			for Each in Rows.iter().rev().take(16) {
-				println!("  {:<44} {} {} #{}", Each.Rail, Each.Event, Each.State, Each.Seq);
+				println!(
+					"  {:<44} {} {} #{}",
+					Each.Rail, Each.Event, Each.State, Each.Seq
+				);
 			}
 		},
 
@@ -651,11 +691,14 @@ fn Keys(Arguments:&[String]) {
 		},
 	};
 
-	let Filter = Arguments.get(2).map(|Each| Each.to_lowercase()).unwrap_or_default();
+	let Filter =
+		Arguments.get(2).map(|Each| Each.to_lowercase()).unwrap_or_default();
 
 	let Hits:Vec<_> = Rows
 		.iter()
-		.filter(|Each| Filter.is_empty() || Each.Family.to_lowercase() == Filter)
+		.filter(|Each| {
+			Filter.is_empty() || Each.Family.to_lowercase() == Filter
+		})
 		.collect();
 
 	println!("{} key(s)", Hits.len());
@@ -673,7 +716,11 @@ fn Verify(Arguments:&[String]) {
 
 	let Store = std::path::Path::new(&Arguments[1]);
 
-	match Store::Verifier::Fn(Store, &Arguments[2], std::path::Path::new(&Arguments[3])) {
+	match Store::Verifier::Fn(
+		Store,
+		&Arguments[2],
+		std::path::Path::new(&Arguments[3]),
+	) {
 		Ok((Clean, Text)) => {
 			println!("{Text}");
 
@@ -700,7 +747,14 @@ fn Routes(Arguments:&[String]) {
 			println!("{} route(s)", Rows.len());
 
 			for Each in Rows {
-				println!("  {:<44} {:<18} {:<10} {:<14} {}", Each.Command, Each.Handler, Each.Owner, Each.Capability, Each.State);
+				println!(
+					"  {:<44} {:<18} {:<10} {:<14} {}",
+					Each.Command,
+					Each.Handler,
+					Each.Owner,
+					Each.Capability,
+					Each.State
+				);
 			}
 		},
 
@@ -717,7 +771,10 @@ fn Route(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Route::Write(std::path::Path::new(&Arguments[1]), &Store::Route::Defaults()) {
+	match Store::Route::Write(
+		std::path::Path::new(&Arguments[1]),
+		&Store::Route::Defaults(),
+	) {
 		Ok(Count) => println!("route\t{Count} record(s) written"),
 
 		Err(Why) => {
@@ -738,7 +795,10 @@ fn Plans(Arguments:&[String]) {
 			println!("{} plan(s)", Rows.len());
 
 			for Each in Rows {
-				println!("  {:<16} {:<24} {} {}", Each.Id, Each.Schema, Each.Digest, Each.Revision);
+				println!(
+					"  {:<16} {:<24} {} {}",
+					Each.Id, Each.Schema, Each.Digest, Each.Revision
+				);
 			}
 		},
 
@@ -756,7 +816,8 @@ fn Plan(Arguments:&[String]) {
 		Usage();
 	}
 
-	let Derivation = Arguments.get(5).map(|Each| Each.as_str()).unwrap_or("ingest");
+	let Derivation =
+		Arguments.get(5).map(|Each| Each.as_str()).unwrap_or("ingest");
 
 	match Store::Plan::Ingest(
 		std::path::Path::new(&Arguments[1]),
@@ -784,7 +845,8 @@ fn Machines(Arguments:&[String]) {
 		Ok(Rows) => {
 			println!("{} transition(s)", Rows.len());
 
-			let mut Names:Vec<String> = Rows.iter().map(|Each| Each.Machine.clone()).collect();
+			let mut Names:Vec<String> =
+				Rows.iter().map(|Each| Each.Machine.clone()).collect();
 
 			Names.sort();
 
@@ -793,7 +855,11 @@ fn Machines(Arguments:&[String]) {
 			for Name in Names {
 				let States = Store::Machine::States(&Rows, &Name);
 
-				println!("  {Name}: {} state(s), {} transition(s)", States.len(), Rows.iter().filter(|Each| Each.Machine == Name).count());
+				println!(
+					"  {Name}: {} state(s), {} transition(s)",
+					States.len(),
+					Rows.iter().filter(|Each| Each.Machine == Name).count()
+				);
 			}
 		},
 
@@ -831,14 +897,26 @@ fn Advance(Arguments:&[String]) {
 	let Store = std::path::Path::new(&Arguments[1]);
 
 	match Store::Machine::Read(Store) {
-		Ok(Rows) => match Store::Machine::Advance(&Rows, &Arguments[2], &Arguments[3], &Arguments[4]) {
-			Ok(To) => println!("advance\t{}:{} --{}--> {To}", Arguments[2], Arguments[3], Arguments[4]),
+		Ok(Rows) => {
+			match Store::Machine::Advance(
+				&Rows,
+				&Arguments[2],
+				&Arguments[3],
+				&Arguments[4],
+			) {
+				Ok(To) => {
+					println!(
+						"advance\t{}:{} --{}--> {To}",
+						Arguments[2], Arguments[3], Arguments[4]
+					)
+				},
 
-			Err(Why) => {
-				eprintln!("store: {Why}");
+				Err(Why) => {
+					eprintln!("store: {Why}");
 
-				std::process::exit(1);
-			},
+					std::process::exit(1);
+				},
+			}
 		},
 
 		Err(Why) => {

@@ -2,15 +2,17 @@
 //!
 //! ## What this is
 //!
-//! The `Condition` table: one record per platform/host condition site in the pinned
-//! upstream source - `isWindows`, `isMacintosh`, `isLinux`, `isWeb`, `isNative` and
-//! `process.platform` - with its module, line, file digest and side.
+//! The `Condition` table: one record per platform/host condition site in the
+//! pinned upstream source - `isWindows`, `isMacintosh`, `isLinux`, `isWeb`,
+//! `isNative` and `process.platform` - with its module, line, file digest and
+//! side.
 //!
 //! ## Why it exists
 //!
-//! A variant build (`Product=Headless`, `Host=macOS`, ...) may only keep what its host
-//! can reach; the condition sites are the evidence for what is reachable and what is
-//! pruned, and an unresolved dynamic condition becomes a refusal, never a guess.
+//! A variant build (`Product=Headless`, `Host=macOS`, ...) may only keep what
+//! its host can reach; the condition sites are the evidence for what is
+//! reachable and what is pruned, and an unresolved dynamic condition becomes a
+//! refusal, never a guess.
 //!
 //! ## What it refuses
 //!
@@ -30,7 +32,8 @@ pub const SCHEMA:&str = "Land.Knowledge.Condition/dev";
 /// One host-condition site.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Type {
-	/// `isWindows` | `isMacintosh` | `isLinux` | `isWeb` | `isNative` | `process.platform`.
+	/// `isWindows` | `isMacintosh` | `isLinux` | `isWeb` | `isNative` |
+	/// `process.platform`.
 	pub Kind:String,
 
 	/// The condition expression as written.
@@ -80,7 +83,9 @@ pub fn Write(
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -88,7 +93,8 @@ pub fn Write(
 		}
 
 		for Each in Conditions {
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -141,8 +147,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("condition `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("condition `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

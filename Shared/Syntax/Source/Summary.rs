@@ -52,8 +52,11 @@ impl Type {
 	/// Build a summary, keeping the language and the size.
 	pub fn New(
 		Language:&str,
+
 		Items:Vec<Item>,
+
 		Imports:Vec<String>,
+
 		Bytes:usize,
 	) -> Self {
 		Self { Language:Language.to_string(), Items, Imports, Bytes }

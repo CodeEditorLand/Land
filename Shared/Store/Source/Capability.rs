@@ -2,22 +2,23 @@
 //!
 //! ## What this is
 //!
-//! The `Capability` table: one authored row per capability - who provides it, whether
-//! absence means **compiled out** (`Compiled: true`) or only runtime-gated, the cfg
-//! feature name, and the tokens (strings/symbols) that must not appear in a binary
-//! where the capability is absent.
+//! The `Capability` table: one authored row per capability - who provides it,
+//! whether absence means **compiled out** (`Compiled: true`) or only
+//! runtime-gated, the cfg feature name, and the tokens (strings/symbols) that
+//! must not appear in a binary where the capability is absent.
 //!
 //! ## Why it exists
 //!
-//! A capability absent from a composition must be absent from the compiled artefact,
-//! not just skipped at runtime. The record is the constraint: generated cfg flags,
-//! per-capability route tables and the expected compile manifest all derive from it.
+//! A capability absent from a composition must be absent from the compiled
+//! artefact, not just skipped at runtime. The record is the constraint:
+//! generated cfg flags, per-capability route tables and the expected compile
+//! manifest all derive from it.
 //!
 //! ## What it refuses
 //!
 //! - A capability without an id or a provider: refused at write.
-//! - `Compiled: true` without a feature: a capability that cannot be cfg-gated is
-//!   refused rather than silently runtime-gated.
+//! - `Compiled: true` without a feature: a capability that cannot be cfg-gated
+//!   is refused rather than silently runtime-gated.
 
 use std::path::Path;
 
@@ -36,20 +37,21 @@ pub struct Type {
 
 	pub Provided_By:String,
 
-	/// `true`: absent => compiled out (cfg-gated); `false`: runtime-gated only.
+	/// `true`: absent => compiled out (cfg-gated); `false`: runtime-gated
+	/// only.
 	pub Compiled:bool,
 
-	/// The cfg feature name (`land_cap_<feature>`), empty when `Compiled: false`.
+	/// The cfg feature name (`land_cap_<feature>`), empty when `Compiled:
+	/// false`.
 	pub Feature:String,
 
-	/// Strings/symbols that must not appear in a binary without this capability.
+	/// Strings/symbols that must not appear in a binary without this
+	/// capability.
 	pub Tokens:Vec<String>,
 }
 
 impl Type {
-	pub fn Key(&self) -> String {
-		self.Id.clone()
-	}
+	pub fn Key(&self) -> String { self.Id.clone() }
 }
 
 /// The authored capabilities of the current compositions.
@@ -110,7 +112,9 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -132,7 +136,8 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 				));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -181,8 +186,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("capability `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("capability `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

@@ -3,16 +3,18 @@
 //! ## What this is
 //!
 //! `Rail` rows: `{ Id, State: On|Off, Seq, Digest }` for every capability
-//! (`Capability/<Id>`) and route (`Route/<Command>`). `Touch` rows record each state
-//! change `{ Rail, By, Event, State, Seq }` - the reducer journal, append-only and
-//! idempotent (a rail whose state did not change gets no touch).
+//! (`Capability/<Id>`) and route (`Route/<Command>`). `Touch` rows record each
+//! state change `{ Rail, By, Event, State, Seq }` - the reducer journal,
+//! append-only and idempotent (a rail whose state did not change gets no
+//! touch).
 //!
 //! ## Why it exists
 //!
-//! cfg is a stop on a rail: `Rail::Reduce` is the pure reducer from `Capability`,
-//! `Composition`, `Route` and `Selection` records to rail states; subscribers (cfg
-//! flags, projections, gates, the build) read the rails. `Unknown` is never produced by
-//! the reducer - a missing composition is an error, not a silent Off.
+//! cfg is a stop on a rail: `Rail::Reduce` is the pure reducer from
+//! `Capability`, `Composition`, `Route` and `Selection` records to rail states;
+//! subscribers (cfg flags, projections, gates, the build) read the rails.
+//! `Unknown` is never produced by the reducer - a missing composition is an
+//! error, not a silent Off.
 //!
 //! ## What it refuses
 //!
@@ -43,9 +45,7 @@ pub struct Type {
 }
 
 impl Type {
-	pub fn Key(&self) -> String {
-		self.Id.clone()
-	}
+	pub fn Key(&self) -> String { self.Id.clone() }
 }
 
 /// One reducer touch: a rail whose state changed.
@@ -64,32 +64,27 @@ pub struct Touch {
 }
 
 impl Touch {
-	pub fn Key(&self) -> String {
-		format!("{}#{}", self.Rail, self.Seq)
-	}
+	pub fn Key(&self) -> String { format!("{}#{}", self.Rail, self.Seq) }
 }
 
 fn Rail_Of(Id:&str, State:&str, Seq:u64) -> Type {
 	let Digest = crate::Model::Digest_Of(&format!("{Id}|{State}"));
 
-	Type {
-		Id:Id.to_string(),
-
-		State:State.to_string(),
-
-		Seq,
-
-		Digest,
-	}
+	Type { Id:Id.to_string(), State:State.to_string(), Seq, Digest }
 }
 
-/// The pure reducer: rails and touches from capabilities, compositions, routes and the
-/// active composition. Idempotent: only rails whose state changed produce a touch.
+/// The pure reducer: rails and touches from capabilities, compositions, routes
+/// and the active composition. Idempotent: only rails whose state changed
+/// produce a touch.
 pub fn Reduce(
 	Capabilities:&[crate::Capability::Type],
+
 	Compositions:&[crate::Composition::Type],
+
 	Routes:&[crate::Route::Type],
+
 	Active:&str,
+
 	Existing:&[Type],
 ) -> Result<(Vec<Type>, Vec<Touch>), String> {
 	let Composition = Compositions
@@ -110,8 +105,9 @@ pub fn Reduce(
 	}
 
 	for Route in Routes {
-		let Present = crate::Composition::Provides(Composition, &Route.Capability)
-			&& Route.State != "Refused";
+		let Present =
+			crate::Composition::Provides(Composition, &Route.Capability)
+				&& Route.State != "Refused";
 
 		Desired.push(Rail_Of(
 			&format!("Route/{}", Route.Command),
@@ -143,7 +139,8 @@ pub fn Reduce(
 
 		One.Seq = Seq;
 
-		One.Digest = crate::Model::Digest_Of(&format!("{}|{}", One.Id, One.State));
+		One.Digest =
+			crate::Model::Digest_Of(&format!("{}|{}", One.Id, One.State));
 
 		if Changed {
 			Touches.push(Touch {
@@ -151,7 +148,11 @@ pub fn Reduce(
 
 				By:String::from("Rail::Reduce"),
 
-				Event:String::from(if Previous.is_none() { "Born" } else { "Changed" }),
+				Event:String::from(if Previous.is_none() {
+					"Born"
+				} else {
+					"Changed"
+				}),
 
 				State:One.State.clone(),
 
@@ -172,14 +173,15 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
 	{
-		let mut At = Write
-			.open_table(Table::Rail)
-			.map_err(|Each| format!("{Each}"))?;
+		let mut At =
+			Write.open_table(Table::Rail).map_err(|Each| format!("{Each}"))?;
 
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -191,7 +193,8 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 				return Err(String::from("a rail needs an id"));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -233,8 +236,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("rail `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("rail `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}
@@ -252,12 +257,12 @@ pub fn Write_Touches(Store:&Path, Rows:&[Touch]) -> Result<usize, String> {
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
 	{
-		let mut At = Write
-			.open_table(Table::Touch)
-			.map_err(|Each| format!("{Each}"))?;
+		let mut At =
+			Write.open_table(Table::Touch).map_err(|Each| format!("{Each}"))?;
 
 		for Each in Rows {
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -281,8 +286,10 @@ pub fn Read_Touches(Store:&Path) -> Result<Vec<Touch>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Touch = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("touch `{}`: {Problem}", Key.value()))?;
+			let One:Touch =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("touch `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

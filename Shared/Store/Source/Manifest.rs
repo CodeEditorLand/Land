@@ -2,11 +2,11 @@
 //!
 //! ## What this is
 //!
-//! The `Manifest` table: for each composition, the derived `Included` items (routes
-//! and capabilities that must be compiled) and `Forbidden` tokens (capability tokens,
-//! route ids and handler names that must not appear in that composition's binary).
-//! `Scan_Binary` measures a built binary against the forbidden list in Rust, with no
-//! external tool.
+//! The `Manifest` table: for each composition, the derived `Included` items
+//! (routes and capabilities that must be compiled) and `Forbidden` tokens
+//! (capability tokens, route ids and handler names that must not appear in that
+//! composition's binary). `Scan_Binary` measures a built binary against the
+//! forbidden list in Rust, with no external tool.
 //!
 //! ## Why it exists
 //!
@@ -41,15 +41,15 @@ pub struct Type {
 }
 
 impl Type {
-	pub fn Key(&self) -> String {
-		self.Composition.clone()
-	}
+	pub fn Key(&self) -> String { self.Composition.clone() }
 }
 
 /// Derive a composition's expected manifest from capabilities and routes.
 pub fn Derive(
 	Composition:&crate::Composition::Type,
+
 	Capabilities:&[crate::Capability::Type],
+
 	Routes:&[crate::Route::Type],
 ) -> Type {
 	let mut Included:Vec<String> = Vec::new();
@@ -71,7 +71,8 @@ pub fn Derive(
 	}
 
 	for Route in Routes {
-		let Present = crate::Composition::Provides(Composition, &Route.Capability);
+		let Present =
+			crate::Composition::Provides(Composition, &Route.Capability);
 
 		if Present {
 			Included.push(format!("route:{}|{}", Route.Command, Route.Handler));
@@ -90,17 +91,14 @@ pub fn Derive(
 
 	Forbidden.dedup();
 
-	Type {
-		Composition:Composition.Id.clone(),
-
-		Included,
-
-		Forbidden,
-	}
+	Type { Composition:Composition.Id.clone(), Included, Forbidden }
 }
 
 /// Measure a binary against forbidden tokens (plain Rust byte scan, no tool).
-pub fn Scan_Binary(File:&Path, Forbidden:&[String]) -> Result<Vec<String>, String> {
+pub fn Scan_Binary(
+	File:&Path,
+	Forbidden:&[String],
+) -> Result<Vec<String>, String> {
 	let Bytes = std::fs::read(File)
 		.map_err(|Each| format!("{}: {Each}", File.display()))?;
 
@@ -135,7 +133,9 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -147,7 +147,8 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 				return Err(String::from("a manifest needs a composition"));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -196,8 +197,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("manifest `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("manifest `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}
@@ -237,11 +240,14 @@ fn Contains(Bytes:&[u8], Needle:&str) -> bool {
 }
 
 /// Measure a built binary against a manifest and the capabilities it declares:
-/// forbidden tokens must be absent; included route commands and the tokens of included
-/// capabilities must be present. Plain Rust byte scan, no external tool.
+/// forbidden tokens must be absent; included route commands and the tokens of
+/// included capabilities must be present. Plain Rust byte scan, no external
+/// tool.
 pub fn Verify(
 	Manifest:&Type,
+
 	Capabilities:&[crate::Capability::Type],
+
 	Binary:&Path,
 ) -> Result<Report, String> {
 	let Bytes = std::fs::read(Binary)
@@ -298,12 +304,16 @@ pub fn Verify(
 	})
 }
 
-/// Derive a composition's expected manifest from **rail states** (On → included;
-/// Off → forbidden, plus the capability's tokens when it is Compiled).
+/// Derive a composition's expected manifest from **rail states** (On →
+/// included; Off → forbidden, plus the capability's tokens when it is
+/// Compiled).
 pub fn Derive_From_Rails(
 	Composition:&crate::Composition::Type,
+
 	Rails:&[crate::Rail::Type],
+
 	Capabilities:&[crate::Capability::Type],
+
 	Routes:&[crate::Route::Type],
 ) -> Type {
 	let mut Included:Vec<String> = Vec::new();
@@ -314,7 +324,9 @@ pub fn Derive_From_Rails(
 		if let Some(Id) = Rail.Id.strip_prefix("Capability/") {
 			if Rail.State == "On" {
 				Included.push(format!("cap:{Id}"));
-			} else if let Some(Capability) = Capabilities.iter().find(|Each| Each.Id == Id) {
+			} else if let Some(Capability) =
+				Capabilities.iter().find(|Each| Each.Id == Id)
+			{
 				if Capability.Compiled {
 					Forbidden.push(format!("cap:{Id}"));
 
@@ -328,7 +340,12 @@ pub fn Derive_From_Rails(
 
 			if Rail.State == "On" {
 				match Route {
-					Some(Route) => Included.push(format!("route:{}|{}", Route.Command, Route.Handler)),
+					Some(Route) => {
+						Included.push(format!(
+							"route:{}|{}",
+							Route.Command, Route.Handler
+						))
+					},
 
 					None => Included.push(format!("route:{Command}")),
 				}
@@ -350,11 +367,5 @@ pub fn Derive_From_Rails(
 
 	Forbidden.dedup();
 
-	Type {
-		Composition:Composition.Id.clone(),
-
-		Included,
-
-		Forbidden,
-	}
+	Type { Composition:Composition.Id.clone(), Included, Forbidden }
 }

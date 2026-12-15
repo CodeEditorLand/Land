@@ -2,20 +2,22 @@
 //!
 //! ## What this is
 //!
-//! The build system's own requirement declaration: the invariants every build relies
-//! on (cache bypass, rerun triggers, atomic swap, deterministic emitter, redb-only
-//! facts, owner rules), each with the gate that decides it, projected to
-//! `Shared/Build/Model/Requirements.md`.
+//! The build system's own requirement declaration: the invariants every build
+//! relies on (cache bypass, rerun triggers, atomic swap, deterministic emitter,
+//! redb-only facts, owner rules), each with the gate that decides it, projected
+//! to `Shared/Build/Model/Requirements.md`.
 //!
 //! ## Why it exists
 //!
-//! Dogfooding: the helpers and the build are not exempt from the loop. What is required
-//! of them is a procedural log with named gates, not folklore in a chat or a comment.
+//! Dogfooding: the helpers and the build are not exempt from the loop. What is
+//! required of them is a procedural log with named gates, not folklore in a
+//! chat or a comment.
 //!
 //! ## What it refuses
 //!
 //! - A requirement without a subject or a gate: every spec names both.
-//! - A stale projection: the test fails when the committed file no longer matches.
+//! - A stale projection: the test fails when the committed file no longer
+//!   matches.
 
 use std::path::{Path, PathBuf};
 
@@ -38,79 +40,132 @@ pub struct Spec {
 pub const Specs:&[Spec] = &[
 	Spec {
 		Id:"Bypass_Wedged_Cache",
+
 		Subject:"Build/cargo",
+
 		Predicate:"Cache_Does_Not_Stall",
-		Expected:"RUSTC_WRAPPER= bypasses a wedged sccache; a 0% CPU cargo with sleeping wrappers is wedged",
+
+		Expected:"RUSTC_WRAPPER= bypasses a wedged sccache; a 0% CPU cargo \
+		          with sleeping wrappers is wedged",
+
 		Gate:"review",
 	},
 	Spec {
 		Id:"Rerun_If_Changed",
+
 		Subject:"Build/build.rs",
+
 		Predicate:"Store_Reads_Are_Tracked",
-		Expected:"cargo:rerun-if-changed=../../Target/Knowledge.redb wherever a macro reads the store",
+
+		Expected:"cargo:rerun-if-changed=../../Target/Knowledge.redb wherever \
+		          a macro reads the store",
+
 		Gate:"cargo test -p Build",
 	},
 	Spec {
 		Id:"Staging_Swap",
+
 		Subject:"Element/Rest::Server",
+
 		Predicate:"Killed_Build_Leaves_Previous_Tree",
-		Expected:"writes go to Staging; Swap only on success; Recover restores an interrupted swap",
+
+		Expected:"writes go to Staging; Swap only on success; Recover \
+		          restores an interrupted swap",
+
 		Gate:"cargo test -p Rest --test Server",
 	},
 	Spec {
 		Id:"Deterministic_Emitter",
+
 		Subject:"Shared/Store::Derive",
+
 		Predicate:"Tokens_And_Text_Agree",
+
 		Expected:"quote! + prettyplease; no string concatenation",
+
 		Gate:"the_projection_says_what_the_macro_says",
 	},
 	Spec {
 		Id:"No_JSON_Facts",
+
 		Subject:"Build/facts",
+
 		Predicate:"Facts_Live_In_Redb",
-		Expected:"no JSON fact files; JSON only where the product itself speaks it",
+
+		Expected:"no JSON fact files; JSON only where the product itself \
+		          speaks it",
+
 		Gate:"cargo test -p Build",
 	},
 	Spec {
 		Id:"Per_Projection_Metadata",
+
 		Subject:"Build/metadata",
+
 		Predicate:"Metadata_Keyed_By_Projection",
+
 		Expected:"Metadata/<projection>; another projection survives a write",
+
 		Gate:"service_metadata_is_keyed_by_projection",
 	},
 	Spec {
 		Id:"Rails_Are_Build_Input",
+
 		Subject:"Element/Mountain/Build.rs",
+
 		Predicate:"Cfg_From_Rails",
-		Expected:"build.rs reads Rail/Subscription read-only from Knowledge.redb and emits Cfg_Flags_From; no Composition crate, no env",
+
+		Expected:"build.rs reads Rail/Subscription read-only from \
+		          Knowledge.redb and emits Cfg_Flags_From; no Composition \
+		          crate, no env",
+
 		Gate:"cargo test -p Build",
 	},
 	Spec {
 		Id:"Mountain_Routes_From_Store",
+
 		Subject:"Element/Mountain/Command",
+
 		Predicate:"Registration_From_Route_Records",
-		Expected:"commands registered from generated ROUTES (Store::Route); capability-dependent routes absent when absent",
+
+		Expected:"commands registered from generated ROUTES (Store::Route); \
+		          capability-dependent routes absent when absent",
+
 		Gate:"cargo test -p Build",
 	},
 	Spec {
 		Id:"Mountain_Commands_Derived",
+
 		Subject:"Element/Mountain/Command",
+
 		Predicate:"No_Literal_Command_Ids",
-		Expected:"VS Code command ids come from the generated Registry (Knowledge.redb)",
+
+		Expected:"VS Code command ids come from the generated Registry \
+		          (Knowledge.redb)",
+
 		Gate:"cargo test -p Build",
 	},
 	Spec {
 		Id:"One_Way_Dependencies",
+
 		Subject:"Build/workspace",
+
 		Predicate:"Shared_Depends_On_No_Element",
-		Expected:"Shared/* depends on no Element; an Element depends on Shared/* only",
+
+		Expected:"Shared/* depends on no Element; an Element depends on \
+		          Shared/* only",
+
 		Gate:"cargo test -p Build",
 	},
 	Spec {
 		Id:"No_Scripts",
+
 		Subject:"Build/languages",
+
 		Predicate:"Rust_Only",
+
 		Expected:"no Python, no .mjs helpers; a helper is a Rust verb or macro",
+
 		Gate:"cargo test -p Build",
 	},
 ];
@@ -119,22 +174,24 @@ pub const Specs:&[Spec] = &[
 pub fn Records() -> Vec<Requirement::Type> {
 	Specs
 		.iter()
-		.map(|Each| Requirement::Type {
-			Element:String::from("Build"),
+		.map(|Each| {
+			Requirement::Type {
+				Element:String::from("Build"),
 
-			Id:Each.Id.to_string(),
+				Id:Each.Id.to_string(),
 
-			Subject:Each.Subject.to_string(),
+				Subject:Each.Subject.to_string(),
 
-			Predicate:Each.Predicate.to_string(),
+				Predicate:Each.Predicate.to_string(),
 
-			Expected:Each.Expected.to_string(),
+				Expected:Each.Expected.to_string(),
 
-			Gate:Each.Gate.to_string(),
+				Gate:Each.Gate.to_string(),
 
-			Source:String::from("plan:Build:Requirements"),
+				Source:String::from("plan:Build:Requirements"),
 
-			Status:String::from("Declared"),
+				Status:String::from("Declared"),
+			}
 		})
 		.collect()
 }
@@ -152,16 +209,20 @@ pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
 
 #[cfg(test)]
 mod Requirements_Test {
+
 	use super::*;
 
 	fn Store_Lock() -> &'static std::sync::Mutex<()> {
-		static Lock:std::sync::OnceLock<std::sync::Mutex<()>> = std::sync::OnceLock::new();
+		static Lock:std::sync::OnceLock<std::sync::Mutex<()>> =
+			std::sync::OnceLock::new();
 
 		Lock.get_or_init(|| std::sync::Mutex::new(()))
 	}
 
 	fn Files(Root:&Path, Out:&mut Vec<std::path::PathBuf>) {
-		let Ok(Entries) = std::fs::read_dir(Root) else { return };
+		let Ok(Entries) = std::fs::read_dir(Root) else {
+			return;
+		};
 
 		for Each in Entries.flatten() {
 			let Path = Each.path();
@@ -191,30 +252,9 @@ mod Requirements_Test {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR"))
 			.join("../..")
 			.canonicalize()
-			.unwrap_or_else(|_| Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."));
-
-		let mut All:Vec<std::path::PathBuf> = Vec::new();
-
-		for Base in ["Shared", "Element"] {
-			Files(&Root.join(Base), &mut All);
-		}
-
-		let Bad:Vec<String> = All
-			.iter()
-			.filter(|Path| Path.extension().and_then(|Each| Each.to_str()) == Some("json"))
-			.map(|Path| Path.to_string_lossy().to_string())
-			.filter(|Text| Text.contains("/Model/") || Text.contains("/Store/Facts/") || Text.contains("/Shared/") || Text.contains("/Plan/"))
-			.collect();
-
-		assert!(Bad.is_empty(), "JSON fact files present: {Bad:?}");
-	}
-
-	#[test]
-	fn no_scripts() {
-		let Root = Path::new(env!("CARGO_MANIFEST_DIR"))
-			.join("../..")
-			.canonicalize()
-			.unwrap_or_else(|_| Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."));
+			.unwrap_or_else(|_| {
+				Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
+			});
 
 		let mut All:Vec<std::path::PathBuf> = Vec::new();
 
@@ -225,7 +265,42 @@ mod Requirements_Test {
 		let Bad:Vec<String> = All
 			.iter()
 			.filter(|Path| {
-				matches!(Path.extension().and_then(|Each| Each.to_str()), Some("py") | Some("mjs"))
+				Path.extension().and_then(|Each| Each.to_str()) == Some("json")
+			})
+			.map(|Path| Path.to_string_lossy().to_string())
+			.filter(|Text| {
+				Text.contains("/Model/")
+					|| Text.contains("/Store/Facts/")
+					|| Text.contains("/Shared/")
+					|| Text.contains("/Plan/")
+			})
+			.collect();
+
+		assert!(Bad.is_empty(), "JSON fact files present: {Bad:?}");
+	}
+
+	#[test]
+	fn no_scripts() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR"))
+			.join("../..")
+			.canonicalize()
+			.unwrap_or_else(|_| {
+				Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")
+			});
+
+		let mut All:Vec<std::path::PathBuf> = Vec::new();
+
+		for Base in ["Shared", "Element"] {
+			Files(&Root.join(Base), &mut All);
+		}
+
+		let Bad:Vec<String> = All
+			.iter()
+			.filter(|Path| {
+				matches!(
+					Path.extension().and_then(|Each| Each.to_str()),
+					Some("py") | Some("mjs")
+				)
 			})
 			.map(|Path| Path.to_string_lossy().to_string())
 			.collect();
@@ -237,11 +312,14 @@ mod Requirements_Test {
 	fn rerun_if_changed_declared() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-		let Build = std::fs::read_to_string(Root.join("Element/Rest/Build.rs")).unwrap_or_default();
+		let Build = std::fs::read_to_string(Root.join("Element/Rest/Build.rs"))
+			.unwrap_or_default();
 
 		assert!(
-			Build.contains("rerun-if-changed") && Build.contains("Knowledge.redb"),
-			"Rest/Build.rs must declare cargo:rerun-if-changed on Knowledge.redb"
+			Build.contains("rerun-if-changed")
+				&& Build.contains("Knowledge.redb"),
+			"Rest/Build.rs must declare cargo:rerun-if-changed on \
+			 Knowledge.redb"
 		);
 	}
 
@@ -276,7 +354,10 @@ mod Requirements_Test {
 			})
 			.collect();
 
-		assert!(Bad.is_empty(), "Shared crates depending on an Element: {Bad:?}");
+		assert!(
+			Bad.is_empty(),
+			"Shared crates depending on an Element: {Bad:?}"
+		);
 	}
 
 	#[test]
@@ -297,13 +378,15 @@ mod Requirements_Test {
 		] {
 			assert!(
 				!Bootstrap.contains(Forbidden),
-				"literal command id {Forbidden} remains in Mountain/Bootstrap.rs"
+				"literal command id {Forbidden} remains in \
+				 Mountain/Bootstrap.rs"
 			);
 		}
 
-		let Registry =
-			std::fs::read_to_string(Root.join("Element/Mountain/Source/Command/Registry.rs"))
-				.unwrap_or_default();
+		let Registry = std::fs::read_to_string(
+			Root.join("Element/Mountain/Source/Command/Registry.rs"),
+		)
+		.unwrap_or_default();
 
 		assert!(
 			Registry.contains("OUT_DIR"),
@@ -315,16 +398,20 @@ mod Requirements_Test {
 	fn mountain_editor_plan_comes_from_store() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-		let Build = std::fs::read_to_string(Root.join("Element/Mountain/Build.rs")).unwrap_or_default();
+		let Build =
+			std::fs::read_to_string(Root.join("Element/Mountain/Build.rs"))
+				.unwrap_or_default();
 
 		assert!(
 			!Build.contains("Editor.json"),
-			"Mountain/Build.rs must read the Editor plan from Knowledge.redb, not Plan/Editor.json"
+			"Mountain/Build.rs must read the Editor plan from Knowledge.redb, \
+			 not Plan/Editor.json"
 		);
 
 		assert!(
 			!Root.join("Element/Mountain/Plan/Editor.json").exists(),
-			"Element/Mountain/Plan/Editor.json must be deleted (the plan lives in redb)"
+			"Element/Mountain/Plan/Editor.json must be deleted (the plan \
+			 lives in redb)"
 		);
 	}
 
@@ -339,7 +426,8 @@ mod Requirements_Test {
 
 		assert!(
 			Bootstrap.contains("super::Registry::Routes()"),
-			"Mountain/Bootstrap.rs must register commands from the generated Routes() table"
+			"Mountain/Bootstrap.rs must register commands from the generated \
+			 Routes() table"
 		);
 
 		assert!(
@@ -347,9 +435,10 @@ mod Requirements_Test {
 			"an extension's command must not be pre-registered by Mountain"
 		);
 
-		let Registry =
-			std::fs::read_to_string(Root.join("Element/Mountain/Source/Command/Registry.rs"))
-				.unwrap_or_default();
+		let Registry = std::fs::read_to_string(
+			Root.join("Element/Mountain/Source/Command/Registry.rs"),
+		)
+		.unwrap_or_default();
 
 		assert!(
 			Registry.contains("Routes.rs"),
@@ -365,7 +454,9 @@ mod Requirements_Test {
 
 			let Relay = Routes
 				.iter()
-				.find(|Each| Each.Command == "workbench.action.closeActiveEditor")
+				.find(|Each| {
+					Each.Command == "workbench.action.closeActiveEditor"
+				})
 				.expect("closeActiveEditor route must be authored");
 
 			assert_eq!(Relay.Owner, "Sky");
@@ -386,9 +477,11 @@ mod Requirements_Test {
 
 		let _Guard = Store_Lock().lock().unwrap();
 
-		let Capabilities = Store::Capability::Read(&Knowledge).expect("reads capabilities");
+		let Capabilities =
+			Store::Capability::Read(&Knowledge).expect("reads capabilities");
 
-		let Compositions = Store::Composition::Read(&Knowledge).expect("reads compositions");
+		let Compositions =
+			Store::Composition::Read(&Knowledge).expect("reads compositions");
 
 		let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
 
@@ -397,10 +490,21 @@ mod Requirements_Test {
 			.find(|Each| Each.Id == "Headless")
 			.expect("Headless composition must be authored");
 
-		let (Headless_Rails, _) = Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Headless.Id, &[])
-			.expect("reduces Headless rails");
+		let (Headless_Rails, _) = Store::Rail::Reduce(
+			&Capabilities,
+			&Compositions,
+			&Routes,
+			&Headless.Id,
+			&[],
+		)
+		.expect("reduces Headless rails");
 
-		let Headless_Manifest = Store::Manifest::Derive_From_Rails(Headless, &Headless_Rails, &Capabilities, &Routes);
+		let Headless_Manifest = Store::Manifest::Derive_From_Rails(
+			Headless,
+			&Headless_Rails,
+			&Capabilities,
+			&Routes,
+		);
 
 		let Manifest = &Headless_Manifest;
 
@@ -422,31 +526,52 @@ mod Requirements_Test {
 			.find(|Each| Each.Id == "Desktop+Sky")
 			.expect("Desktop+Sky composition must be authored");
 
-		let (Desktop_Rails, _) = Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Desktop.Id, &[])
-			.expect("reduces Desktop rails");
+		let (Desktop_Rails, _) = Store::Rail::Reduce(
+			&Capabilities,
+			&Compositions,
+			&Routes,
+			&Desktop.Id,
+			&[],
+		)
+		.expect("reduces Desktop rails");
 
-		let Desktop_Manifest = Store::Manifest::Derive_From_Rails(Desktop, &Desktop_Rails, &Capabilities, &Routes);
+		let Desktop_Manifest = Store::Manifest::Derive_From_Rails(
+			Desktop,
+			&Desktop_Rails,
+			&Capabilities,
+			&Routes,
+		);
 
 		assert!(
-			Desktop_Manifest
-				.Included
-				.iter()
-				.any(|Each| Each == "route:workbench.action.closeActiveEditor|CloseDocument"),
+			Desktop_Manifest.Included.iter().any(|Each| {
+				Each == "route:workbench.action.closeActiveEditor|CloseDocument"
+			}),
 			"Desktop+Sky manifest must include the closeActiveEditor route"
 		);
 
-		// Scan_Binary is a plain Rust byte scan: a token present is named, absent is clean.
+		// Scan_Binary is a plain Rust byte scan: a token present is named,
+		// absent is clean.
 		let Scratch = std::env::temp_dir().join("land-manifest-scan-probe");
 
-		std::fs::write(&Scratch, b"binary with sky://command/execute inside").expect("writes probe");
+		std::fs::write(&Scratch, b"binary with sky://command/execute inside")
+			.expect("writes probe");
 
-		let Hits = Store::Manifest::Scan_Binary(&Scratch, &Headless_Manifest.Forbidden).expect("scans");
+		let Hits = Store::Manifest::Scan_Binary(
+			&Scratch,
+			&Headless_Manifest.Forbidden,
+		)
+		.expect("scans");
 
 		assert!(Hits.iter().any(|Each| Each == "sky://command/execute"));
 
-		std::fs::write(&Scratch, b"binary with nothing forbidden").expect("writes probe");
+		std::fs::write(&Scratch, b"binary with nothing forbidden")
+			.expect("writes probe");
 
-		let Hits = Store::Manifest::Scan_Binary(&Scratch, &Headless_Manifest.Forbidden).expect("scans");
+		let Hits = Store::Manifest::Scan_Binary(
+			&Scratch,
+			&Headless_Manifest.Forbidden,
+		)
+		.expect("scans");
 
 		assert!(Hits.is_empty(), "clean binary must have no hits: {Hits:?}");
 
@@ -465,13 +590,16 @@ mod Requirements_Test {
 
 		let _Guard = Store_Lock().lock().unwrap();
 
-		let Capabilities = Store::Capability::Read(&Knowledge).expect("reads capabilities");
+		let Capabilities =
+			Store::Capability::Read(&Knowledge).expect("reads capabilities");
 
-		let Compositions = Store::Composition::Read(&Knowledge).expect("reads compositions");
+		let Compositions =
+			Store::Composition::Read(&Knowledge).expect("reads compositions");
 
 		let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
 
-		let Active = Store::Selection::Active(&Knowledge).expect("active selection");
+		let Active =
+			Store::Selection::Active(&Knowledge).expect("active selection");
 
 		let Rails = Store::Rail::Read(&Knowledge).expect("reads rails");
 
@@ -485,15 +613,16 @@ mod Requirements_Test {
 		.expect("reduces rails");
 
 		for One in &Expected {
-			let Found = Rails
-				.iter()
-				.find(|Each| Each.Id == One.Id)
-				.unwrap_or_else(|| panic!("rail `{}` is absent from the store", One.Id));
+			let Found =
+				Rails.iter().find(|Each| Each.Id == One.Id).unwrap_or_else(
+					|| panic!("rail `{}` is absent from the store", One.Id),
+				);
 
 			assert_eq!(Found.State, One.State, "rail `{}` is stale", One.Id);
 		}
 
-		let Subscriptions = Store::Subscription::Read(&Knowledge).expect("reads subscriptions");
+		let Subscriptions =
+			Store::Subscription::Read(&Knowledge).expect("reads subscriptions");
 
 		for Capability in Capabilities.iter().filter(|Each| Each.Compiled) {
 			let Rail = format!("Capability/{}", Capability.Id);
@@ -522,26 +651,33 @@ mod Requirements_Test {
 
 		assert!(
 			!Root.join("Shared/Composition").exists(),
-			"Shared/Composition must not exist: cfg comes from rails, not a crate"
+			"Shared/Composition must not exist: cfg comes from rails, not a \
+			 crate"
 		);
 
-		let Cargo = std::fs::read_to_string(Root.join("Element/Mountain/Cargo.toml")).unwrap_or_default();
+		let Cargo =
+			std::fs::read_to_string(Root.join("Element/Mountain/Cargo.toml"))
+				.unwrap_or_default();
 
 		assert!(
 			!Cargo.contains("Shared/Composition"),
 			"Mountain must not depend on Shared/Composition"
 		);
 
-		let Build = std::fs::read_to_string(Root.join("Element/Mountain/Build.rs")).unwrap_or_default();
+		let Build =
+			std::fs::read_to_string(Root.join("Element/Mountain/Build.rs"))
+				.unwrap_or_default();
 
 		assert!(
 			!Build.contains("LAND_COMPOSITION"),
-			"Mountain/Build.rs must not read LAND_COMPOSITION: the Selection record is the input"
+			"Mountain/Build.rs must not read LAND_COMPOSITION: the Selection \
+			 record is the input"
 		);
 
 		assert!(
 			Build.contains("Cfg_Flags_From"),
-			"Mountain/Build.rs must emit cfg from rails via Store::Emit::Cfg_Flags_From"
+			"Mountain/Build.rs must emit cfg from rails via \
+			 Store::Emit::Cfg_Flags_From"
 		);
 	}
 
@@ -567,7 +703,8 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-			"Element/Mountain/Model/Commands.md is stale: re-run `store project <store> Mountain Element/Mountain`"
+			"Element/Mountain/Model/Commands.md is stale: re-run `store \
+			 project <store> Mountain Element/Mountain`"
 		);
 	}
 
@@ -583,25 +720,40 @@ mod Requirements_Test {
 
 		let _Guard = Store_Lock().lock().unwrap();
 
-		let Capabilities = Store::Capability::Read(&Knowledge).expect("reads capabilities");
+		let Capabilities =
+			Store::Capability::Read(&Knowledge).expect("reads capabilities");
 
-		let Compositions = Store::Composition::Read(&Knowledge).expect("reads compositions");
+		let Compositions =
+			Store::Composition::Read(&Knowledge).expect("reads compositions");
 
 		let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
 
-		let Active = Store::Selection::Active(&Knowledge).expect("active selection");
+		let Active =
+			Store::Selection::Active(&Knowledge).expect("active selection");
 
 		let Composition = Compositions
 			.iter()
 			.find(|Each| Each.Id == Active.Composition)
 			.expect("active composition exists");
 
-		let (Rails, _) = Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Composition.Id, &[])
-			.expect("reduces rails");
+		let (Rails, _) = Store::Rail::Reduce(
+			&Capabilities,
+			&Compositions,
+			&Routes,
+			&Composition.Id,
+			&[],
+		)
+		.expect("reduces rails");
 
-		let Manifest = Store::Manifest::Derive_From_Rails(Composition, &Rails, &Capabilities, &Routes);
+		let Manifest = Store::Manifest::Derive_From_Rails(
+			Composition,
+			&Rails,
+			&Capabilities,
+			&Routes,
+		);
 
-		let Expected = Store::Model::Manifests("Mountain", "working-tree", &[Manifest]);
+		let Expected =
+			Store::Model::Manifests("Mountain", "working-tree", &[Manifest]);
 
 		let At = Root.join("Element/Mountain/Model/Manifest.md");
 
@@ -609,7 +761,8 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-			"Element/Mountain/Model/Manifest.md is stale: re-run `store project <store> Mountain Element/Mountain`"
+			"Element/Mountain/Model/Manifest.md is stale: re-run `store \
+			 project <store> Mountain Element/Mountain`"
 		);
 	}
 
@@ -635,7 +788,8 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-			"Element/Mountain/Model/Rails.md is stale: re-run `store project <store> Mountain Element/Mountain`"
+			"Element/Mountain/Model/Rails.md is stale: re-run `store project \
+			 <store> Mountain Element/Mountain`"
 		);
 	}
 
@@ -661,7 +815,8 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-			"Element/Cocoon/Model/Proxies.md is stale: re-run `store project <store> Cocoon Element/Cocoon`"
+			"Element/Cocoon/Model/Proxies.md is stale: re-run `store project \
+			 <store> Cocoon Element/Cocoon`"
 		);
 	}
 
@@ -687,7 +842,8 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-			"Element/Wind/Model/Channels.md is stale: re-run `store project <store> Wind Element/Wind`"
+			"Element/Wind/Model/Channels.md is stale: re-run `store project \
+			 <store> Wind Element/Wind`"
 		);
 	}
 
@@ -713,7 +869,8 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-			"Element/Wind/Model/Services.md is stale: re-run `store project <store> Wind Element/Wind`"
+			"Element/Wind/Model/Services.md is stale: re-run `store project \
+			 <store> Wind Element/Wind`"
 		);
 	}
 
@@ -739,7 +896,8 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-			"Element/Sky/Model/Commands.md is stale: re-run `store project <store> Sky Element/Sky`"
+			"Element/Sky/Model/Commands.md is stale: re-run `store project \
+			 <store> Sky Element/Sky`"
 		);
 	}
 
@@ -755,9 +913,11 @@ mod Requirements_Test {
 
 		let _Guard = Store_Lock().lock().unwrap();
 
-		let Rows = Store::Reduction::Read(&Knowledge).expect("reads reductions");
+		let Rows =
+			Store::Reduction::Read(&Knowledge).expect("reads reductions");
 
-		let Expected = Store::Model::Reductions("Maintain", "working-tree", &Rows);
+		let Expected =
+			Store::Model::Reductions("Maintain", "working-tree", &Rows);
 
 		let At = Root.join("Element/Maintain/Model/Reductions.md");
 
@@ -765,7 +925,8 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-			"Element/Maintain/Model/Reductions.md is stale: re-run `store project <store> Maintain Element/Maintain`"
+			"Element/Maintain/Model/Reductions.md is stale: re-run `store \
+			 project <store> Maintain Element/Maintain`"
 		);
 	}
 
@@ -783,7 +944,8 @@ mod Requirements_Test {
 
 		let Rows = Store::Feature::Read(&Knowledge).expect("reads features");
 
-		let Expected = Store::Model::Features("Maintain", "working-tree", &Rows);
+		let Expected =
+			Store::Model::Features("Maintain", "working-tree", &Rows);
 
 		let At = Root.join("Element/Maintain/Model/Features.md");
 
@@ -791,7 +953,8 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-			"Element/Maintain/Model/Features.md is stale: re-run `store project <store> Maintain Element/Maintain`"
+			"Element/Maintain/Model/Features.md is stale: re-run `store \
+			 project <store> Maintain Element/Maintain`"
 		);
 	}
 
@@ -807,9 +970,11 @@ mod Requirements_Test {
 
 		let _Guard = Store_Lock().lock().unwrap();
 
-		let Rows = Store::Capability::Read(&Knowledge).expect("reads capabilities");
+		let Rows =
+			Store::Capability::Read(&Knowledge).expect("reads capabilities");
 
-		let Expected = Store::Model::Capabilities("Mountain", "working-tree", &Rows);
+		let Expected =
+			Store::Model::Capabilities("Mountain", "working-tree", &Rows);
 
 		let At = Root.join("Element/Mountain/Model/Capabilities.md");
 
@@ -817,7 +982,8 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-			"Element/Mountain/Model/Capabilities.md is stale: re-run `store project <store> Mountain Element/Mountain`"
+			"Element/Mountain/Model/Capabilities.md is stale: re-run `store \
+			 project <store> Mountain Element/Mountain`"
 		);
 	}
 
@@ -843,7 +1009,8 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-			"Element/Cocoon/Model/Services.md is stale: re-run `store project <store> Cocoon Element/Cocoon`"
+			"Element/Cocoon/Model/Services.md is stale: re-run `store project \
+			 <store> Cocoon Element/Cocoon`"
 		);
 	}
 
@@ -867,10 +1034,16 @@ mod Requirements_Test {
 
 		let _Guard = Store_Lock().lock().unwrap();
 
-		Requirement::Write(&Knowledge, &Rows, "build:requirements", "Shared/Build/Model/Requirements.md")
-			.expect("writes build requirements");
+		Requirement::Write(
+			&Knowledge,
+			&Rows,
+			"build:requirements",
+			"Shared/Build/Model/Requirements.md",
+		)
+		.expect("writes build requirements");
 
-		let Landed = Store::Requirement::Read(&Knowledge).expect("reads requirements");
+		let Landed =
+			Store::Requirement::Read(&Knowledge).expect("reads requirements");
 
 		assert!(
 			Landed.iter().any(|Each| Each.Element == "Build"),

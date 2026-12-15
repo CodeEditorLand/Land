@@ -27,7 +27,8 @@ use std::{
 	io::{Read, Write},
 	net::{SocketAddr, TcpStream},
 	sync::{
-		Mutex, OnceLock,
+		Mutex,
+		OnceLock,
 		atomic::{AtomicI8, AtomicU64, Ordering},
 	},
 	time::{Duration, SystemTime, UNIX_EPOCH},
@@ -49,18 +50,22 @@ static SESSION_START:OnceLock<u64> = OnceLock::new();
 
 static COMMANDS:AtomicU64 = AtomicU64::new(0);
 
-static PENDING:OnceLock<Mutex<Vec<std::thread::JoinHandle<()>>>> = OnceLock::new();
+static PENDING:OnceLock<Mutex<Vec<std::thread::JoinHandle<()>>>> =
+	OnceLock::new();
 
 static COUNTER:AtomicU64 = AtomicU64::new(0);
 
 /// Turn the pipe on or off for this process. Overrides the environment
 /// default (`REPLTelemetry=on`), which is how a non-REPL Element enables it.
 pub fn Set(On:bool) {
-	ENABLED.store(match On {
-		true => 1,
+	ENABLED.store(
+		match On {
+			true => 1,
 
-		false => 0,
-	}, Ordering::Relaxed);
+			false => 0,
+		},
+		Ordering::Relaxed,
+	);
 }
 
 /// Whether the pipe is currently emitting.
@@ -109,21 +114,17 @@ pub fn Set_Endpoint(Url:&str) -> Result<(), String> {
 
 /// `(sent, failed)` raw HTTP posts since start.
 pub fn Stats() -> (u64, u64) {
-	(
-		SENT.load(Ordering::Relaxed),
-		FAILED.load(Ordering::Relaxed),
-	)
+	(SENT.load(Ordering::Relaxed), FAILED.load(Ordering::Relaxed))
 }
 
 fn Resolve_Endpoint() -> String {
-	match std::env::var("Pipe")
-		.ok()
-		.filter(|Each| !Each.is_empty())
-		.or_else(|| {
+	match std::env::var("Pipe").ok().filter(|Each| !Each.is_empty()).or_else(
+		|| {
 			std::env::var("OTEL_EXPORTER_OTLP_ENDPOINT")
 				.ok()
 				.filter(|Each| !Each.is_empty())
-		}) {
+		},
+	) {
 		Some(Value) => Value.trim_end_matches('/').to_string(),
 
 		None => String::from("http://127.0.0.1:4318"),
@@ -143,7 +144,12 @@ fn Session() -> &'static str {
 }
 
 /// Record one REPL command as a span and a log record.
-pub fn Record(Command:&str, Args:&[&str], Elapsed:Duration, Error:Option<&str>) {
+pub fn Record(
+	Command:&str,
+	Args:&[&str],
+	Elapsed:Duration,
+	Error:Option<&str>,
+) {
 	if !Enabled() {
 		return;
 	}
@@ -287,6 +293,7 @@ pub fn End() {
 
 	let Attributes = serde_json::json!([
 		{ "key": "repl.commands", "value": { "stringValue": Count.to_string() } },
+
 		{ "key": "land.tier", "value": { "stringValue": "maintain" } },
 	]);
 
@@ -482,7 +489,8 @@ pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
 pub fn Flush() {
 	if let Some(Mutex) = PENDING.get() {
 		let Handles:Vec<std::thread::JoinHandle<()>> = {
-			let mut Guard = Mutex.lock().unwrap_or_else(|Each| Each.into_inner());
+			let mut Guard =
+				Mutex.lock().unwrap_or_else(|Each| Each.into_inner());
 
 			Guard.drain(..).collect()
 		};
@@ -533,7 +541,8 @@ fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 	let _ = Stream.set_read_timeout(Some(Duration::from_millis(200)));
 
 	let Request = format!(
-		"POST {} HTTP/1.1\r\nHost: {}\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+		"POST {} HTTP/1.1\r\nHost: {}\r\nContent-Type: \
+		 application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
 		Path,
 		HostPort,
 		Body.len()
@@ -561,9 +570,7 @@ fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 }
 
 /// Wall-clock nanoseconds since the Unix epoch, for `Span` callers.
-pub fn Timestamp() -> u64 {
-	Now()
-}
+pub fn Timestamp() -> u64 { Now() }
 
 /// The process-wide trace id for one REPL session.
 fn Trace() -> &'static str {

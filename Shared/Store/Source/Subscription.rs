@@ -2,16 +2,16 @@
 //!
 //! ## What this is
 //!
-//! `Subscription` rows: `{ Id, Rail, Consumer, Detail }` - a declared subscriber to a
-//! rail stop. `Consumer: Cfg` means `Detail` is the cfg flag (`land_cap_command_relay`)
-//! emitted when the rail is `On`; other consumers are `Projection`, `Gate`, `Build`,
-//! `Agent`.
+//! `Subscription` rows: `{ Id, Rail, Consumer, Detail }` - a declared
+//! subscriber to a rail stop. `Consumer: Cfg` means `Detail` is the cfg flag
+//! (`land_cap_command_relay`) emitted when the rail is `On`; other consumers
+//! are `Projection`, `Gate`, `Build`, `Agent`.
 //!
 //! ## Why it exists
 //!
-//! The cfg flag is not a special case: it is a subscriber like any other. The build
-//! script, the emulator, projections and gates all read the same rails and the same
-//! subscription rows, so they cannot disagree about what is on.
+//! The cfg flag is not a special case: it is a subscriber like any other. The
+//! build script, the emulator, projections and gates all read the same rails
+//! and the same subscription rows, so they cannot disagree about what is on.
 //!
 //! ## What it refuses
 //!
@@ -43,9 +43,7 @@ pub struct Type {
 }
 
 impl Type {
-	pub fn Key(&self) -> String {
-		self.Id.clone()
-	}
+	pub fn Key(&self) -> String { self.Id.clone() }
 }
 
 /// The authored subscriptions for the current rails.
@@ -86,7 +84,9 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -94,18 +94,26 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 		}
 
 		for Each in Rows {
-			if Each.Id.is_empty() || Each.Rail.is_empty() || Each.Consumer.is_empty() {
+			if Each.Id.is_empty()
+				|| Each.Rail.is_empty()
+				|| Each.Consumer.is_empty()
+			{
 				return Err(format!(
-					"a subscription needs id, rail and consumer (got `{}` / `{}` / `{}`)",
+					"a subscription needs id, rail and consumer (got `{}` / \
+					 `{}` / `{}`)",
 					Each.Id, Each.Rail, Each.Consumer
 				));
 			}
 
 			if Each.Consumer == "Cfg" && Each.Detail.is_empty() {
-				return Err(format!("subscription `{}` is Cfg but has no flag", Each.Id));
+				return Err(format!(
+					"subscription `{}` is Cfg but has no flag",
+					Each.Id
+				));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -147,8 +155,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("subscription `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("subscription `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

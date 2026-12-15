@@ -236,25 +236,28 @@ mod Requirements_Test {
 	}
 }
 
-
 /// Parse one source file at compile time and emit its AST as typed constants.
 ///
 /// The path is relative to the calling crate's manifest directory:
 /// `StoreNotice::Source!("../../Shared/Store/Source/Eval.rs");` expands to
-/// `pub mod Source { PATH, ITEMS: &[(Kind, Name, Fields)] }` from the actual syntax
-/// tree (`syn::parse_file`), closing the loop file system -> syntax -> AST -> tokens.
+/// `pub mod Source { PATH, ITEMS: &[(Kind, Name, Fields)] }` from the actual
+/// syntax tree (`syn::parse_file`), closing the loop file system -> syntax ->
+/// AST -> tokens.
 #[proc_macro]
 pub fn Source(Input:TokenStream) -> TokenStream {
-	use quote::{quote, ToTokens};
+	use quote::{ToTokens, quote};
 	use syn::LitStr;
 
 	let Path_Literal = match syn::parse::<LitStr>(Input) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			return syn::Error::new(proc_macro2::Span::call_site(), format!("Source! expects one string literal path: {Why}"))
-				.to_compile_error()
-				.into();
+			return syn::Error::new(
+				proc_macro2::Span::call_site(),
+				format!("Source! expects one string literal path: {Why}"),
+			)
+			.to_compile_error()
+			.into();
 		},
 	};
 
@@ -262,9 +265,12 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 		Ok(Each) => std::path::PathBuf::from(Each),
 
 		Err(Why) => {
-			return syn::Error::new(proc_macro2::Span::call_site(), format!("CARGO_MANIFEST_DIR unavailable: {Why}"))
-				.to_compile_error()
-				.into();
+			return syn::Error::new(
+				proc_macro2::Span::call_site(),
+				format!("CARGO_MANIFEST_DIR unavailable: {Why}"),
+			)
+			.to_compile_error()
+			.into();
 		},
 	};
 
@@ -276,9 +282,12 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			return syn::Error::new(Path_Literal.span(), format!("cannot read {}: {Why}", At.display()))
-				.to_compile_error()
-				.into();
+			return syn::Error::new(
+				Path_Literal.span(),
+				format!("cannot read {}: {Why}", At.display()),
+			)
+			.to_compile_error()
+			.into();
 		},
 	};
 
@@ -286,16 +295,21 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			return syn::Error::new(Path_Literal.span(), format!("cannot parse {}: {Why}", At.display()))
-				.to_compile_error()
-				.into();
+			return syn::Error::new(
+				Path_Literal.span(),
+				format!("cannot parse {}: {Why}", At.display()),
+			)
+			.to_compile_error()
+			.into();
 		},
 	};
 
 	// Shield-typed acceptance: the AST firewall. Unsafe, FFI and over-budget
 	// files are refused at the call site (compile error), never emitted.
 	if let Err(Why) = Shield::Verify_Ast(&Parsed, &Relative) {
-		return syn::Error::new(Path_Literal.span(), Why).to_compile_error().into();
+		return syn::Error::new(Path_Literal.span(), Why)
+			.to_compile_error()
+			.into();
 	}
 
 	let mut Items:Vec<(String, String, Vec<String>)> = Vec::new();
@@ -304,25 +318,40 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 		match Item {
 			syn::Item::Struct(One) => {
 				let Fields = match &One.fields {
-					syn::Fields::Named(Named) => Named
-						.named
-						.iter()
-						.filter_map(|Each| Each.ident.as_ref().map(|Each| Each.to_string()))
-						.collect(),
+					syn::Fields::Named(Named) => {
+						Named
+							.named
+							.iter()
+							.filter_map(|Each| {
+								Each.ident.as_ref().map(|Each| Each.to_string())
+							})
+							.collect()
+					},
 
-					syn::Fields::Unnamed(Unnamed) => (0..Unnamed.unnamed.len()).map(|Each| Each.to_string()).collect(),
+					syn::Fields::Unnamed(Unnamed) => {
+						(0..Unnamed.unnamed.len())
+							.map(|Each| Each.to_string())
+							.collect()
+					},
 
 					syn::Fields::Unit => Vec::new(),
 				};
 
-				Items.push((String::from("struct"), One.ident.to_string(), Fields));
+				Items.push((
+					String::from("struct"),
+					One.ident.to_string(),
+					Fields,
+				));
 			},
 
 			syn::Item::Enum(One) => {
 				Items.push((
 					String::from("enum"),
 					One.ident.to_string(),
-					One.variants.iter().map(|Each| Each.ident.to_string()).collect(),
+					One.variants
+						.iter()
+						.map(|Each| Each.ident.to_string())
+						.collect(),
 				));
 			},
 
@@ -332,10 +361,14 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 					One.ident.to_string(),
 					One.items
 						.iter()
-						.filter_map(|Each| match Each {
-							syn::TraitItem::Fn(Fn) => Some(Fn.sig.ident.to_string()),
+						.filter_map(|Each| {
+							match Each {
+								syn::TraitItem::Fn(Fn) => {
+									Some(Fn.sig.ident.to_string())
+								},
 
-							_ => None,
+								_ => None,
+							}
 						})
 						.collect(),
 				));
@@ -345,20 +378,36 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 				Items.push((
 					String::from("fn"),
 					One.sig.ident.to_string(),
-					One.sig.inputs.iter().map(|Each| Each.to_token_stream().to_string()).collect(),
+					One.sig
+						.inputs
+						.iter()
+						.map(|Each| Each.to_token_stream().to_string())
+						.collect(),
 				));
 			},
 
 			syn::Item::Const(One) => {
-				Items.push((String::from("const"), One.ident.to_string(), Vec::new()));
+				Items.push((
+					String::from("const"),
+					One.ident.to_string(),
+					Vec::new(),
+				));
 			},
 
 			syn::Item::Type(One) => {
-				Items.push((String::from("type"), One.ident.to_string(), Vec::new()));
+				Items.push((
+					String::from("type"),
+					One.ident.to_string(),
+					Vec::new(),
+				));
 			},
 
 			syn::Item::Mod(One) => {
-				Items.push((String::from("mod"), One.ident.to_string(), Vec::new()));
+				Items.push((
+					String::from("mod"),
+					One.ident.to_string(),
+					Vec::new(),
+				));
 			},
 
 			_ => {},
@@ -385,17 +434,20 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 	.into()
 }
 
-
-
 /// Declare the emergent properties; the macro emits the checker, the allowlist,
-/// the budget and (optionally) the closed REPL surface. This is the single place a
-/// property is written down - the shield is its expansion.
+/// the budget and (optionally) the closed REPL surface. This is the single
+/// place a property is written down - the shield is its expansion.
 #[proc_macro]
 pub fn Emergent(Input:TokenStream) -> TokenStream {
 	use quote::quote;
-	use syn::parse::{Parse, ParseStream};
-	use syn::punctuated::Punctuated;
-	use syn::{Ident, LitInt, LitStr, Token};
+	use syn::{
+		Ident,
+		LitInt,
+		LitStr,
+		Token,
+		parse::{Parse, ParseStream},
+		punctuated::Punctuated,
+	};
 
 	struct Decl {
 		Deny:Vec<Ident>,
@@ -426,7 +478,8 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 
 						syn::parenthesized!(Content in Input);
 
-						let List:Punctuated<Ident, Token![,]> = Content.parse_terminated(Ident::parse, Token![,])?;
+						let List:Punctuated<Ident, Token![,]> = Content
+							.parse_terminated(Ident::parse, Token![,])?;
 
 						Deny.extend(List);
 					},
@@ -436,7 +489,8 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 
 						syn::parenthesized!(Content in Input);
 
-						let List:Punctuated<Ident, Token![,]> = Content.parse_terminated(Ident::parse, Token![,])?;
+						let List:Punctuated<Ident, Token![,]> = Content
+							.parse_terminated(Ident::parse, Token![,])?;
 
 						Allow.extend(List);
 					},
@@ -492,7 +546,10 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 					},
 
 					Other => {
-						return Err(syn::Error::new(Key.span(), format!("unknown Emergent clause `{Other}`")));
+						return Err(syn::Error::new(
+							Key.span(),
+							format!("unknown Emergent clause `{Other}`"),
+						));
 					},
 				}
 
@@ -545,9 +602,11 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 		}
 	});
 
-	let Allow_Names:Vec<String> = Allow.iter().map(|Each| Each.to_string()).collect();
+	let Allow_Names:Vec<String> =
+		Allow.iter().map(|Each| Each.to_string()).collect();
 
-	let Form_Classes:Vec<Ident> = Forms.iter().map(|(Class, _)| Class.clone()).collect();
+	let Form_Classes:Vec<Ident> =
+		Forms.iter().map(|(Class, _)| Class.clone()).collect();
 
 	let Form_Rows:Vec<proc_macro2::TokenStream> = Forms
 		.iter()
@@ -616,14 +675,23 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 				if !ALLOW_ITEMS.is_empty() {
 					let Kind = match Item {
 						syn::Item::Struct(_) => "Struct",
+
 						syn::Item::Enum(_) => "Enum",
+
 						syn::Item::Trait(_) => "Trait",
+
 						syn::Item::Fn(_) => "Fn",
+
 						syn::Item::Const(_) => "Const",
+
 						syn::Item::Type(_) => "Type",
+
 						syn::Item::Mod(_) => "Mod",
+
 						syn::Item::Impl(_) => "Impl",
+
 						syn::Item::Use(_) => "Use",
+
 						_ => "Other",
 					};
 
@@ -642,14 +710,17 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 	Output.into()
 }
 
-// The property declaration for StoreNotice itself. A proc-macro crate cannot invoke
-// its own proc macro, so the same declarations are expanded by a local macro_rules:
-// one rule per Deny name, one generated Verify_Ast.
+// The property declaration for StoreNotice itself. A proc-macro crate cannot
+// invoke its own proc macro, so the same declarations are expanded by a local
+// macro_rules: one rule per Deny name, one generated Verify_Ast.
 macro_rules! Deny_Arm {
 	(Unsafe_Fn, $Item:ident, $At:ident) => {
 		if let syn::Item::Fn(One) = $Item {
 			if One.sig.unsafety.is_some() {
-				return Err(format!("{}: unsafe fn `{}` is refused by the shield", $At, One.sig.ident));
+				return Err(format!(
+					"{}: unsafe fn `{}` is refused by the shield",
+					$At, One.sig.ident
+				));
 			}
 		}
 	};
@@ -657,7 +728,10 @@ macro_rules! Deny_Arm {
 	(Unsafe_Impl, $Item:ident, $At:ident) => {
 		if let syn::Item::Impl(One) = $Item {
 			if One.unsafety.is_some() {
-				return Err(format!("{}: unsafe impl is refused by the shield", $At));
+				return Err(format!(
+					"{}: unsafe impl is refused by the shield",
+					$At
+				));
 			}
 		}
 	};
@@ -665,19 +739,26 @@ macro_rules! Deny_Arm {
 	(Unsafe_Trait, $Item:ident, $At:ident) => {
 		if let syn::Item::Trait(One) = $Item {
 			if One.unsafety.is_some() {
-				return Err(format!("{}: unsafe trait `{}` is refused by the shield", $At, One.ident));
+				return Err(format!(
+					"{}: unsafe trait `{}` is refused by the shield",
+					$At, One.ident
+				));
 			}
 		}
 	};
 
 	(Extern_Block, $Item:ident, $At:ident) => {
 		if let syn::Item::ForeignMod(_) = $Item {
-			return Err(format!("{}: extern block is refused by the shield", $At));
+			return Err(format!(
+				"{}: extern block is refused by the shield",
+				$At
+			));
 		}
 	};
 }
 
 macro_rules! Shield_Ast {
+
 	(Deny($( $Rule:ident ),*); Allow($( $Allowed:ident ),*); Budget($Budget:literal);) => {
 		mod Shield {
 			pub const DENY:&[&str] = &[$( stringify!($Rule) ),*];
@@ -696,14 +777,23 @@ macro_rules! Shield_Ast {
 
 				let Kind = match Item {
 					syn::Item::Struct(_) => "Struct",
+
 					syn::Item::Enum(_) => "Enum",
+
 					syn::Item::Trait(_) => "Trait",
+
 					syn::Item::Fn(_) => "Fn",
+
 					syn::Item::Const(_) => "Const",
+
 					syn::Item::Type(_) => "Type",
+
 					syn::Item::Mod(_) => "Mod",
+
 					syn::Item::Impl(_) => "Impl",
+
 					syn::Item::Use(_) => "Use",
+
 					_ => "Other",
 				};
 
@@ -719,15 +809,17 @@ macro_rules! Shield_Ast {
 }
 
 Shield_Ast! {
+
 	Deny(Unsafe_Fn, Unsafe_Impl, Unsafe_Trait, Extern_Block);
+
 	Allow(Struct, Enum, Trait, Fn, Const, Type, Mod, Impl, Use);
+
 	Budget(20_000);
 }
 
-
-/// Emit the one sanctioned door for a tool: a sealed wrapper module with a brand
-/// token and the only constructor. Nothing outside the wrapper can build the token
-/// or name the raw crate through it.
+/// Emit the one sanctioned door for a tool: a sealed wrapper module with a
+/// brand token and the only constructor. Nothing outside the wrapper can build
+/// the token or name the raw crate through it.
 #[proc_macro]
 pub fn Use(Input:TokenStream) -> TokenStream {
 	use quote::quote;
@@ -747,6 +839,7 @@ pub fn Use(Input:TokenStream) -> TokenStream {
 
 			Ok((Module.value(), Tool.value(), Crate.value()))
 		},
+
 		Input.into(),
 	);
 

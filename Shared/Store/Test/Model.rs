@@ -29,7 +29,9 @@ fn no_domain_names_in_store_source() {
 				continue;
 			}
 
-			if Line.contains("createDecorator") || Line.contains("registerChannel") {
+			if Line.contains("createDecorator")
+				|| Line.contains("registerChannel")
+			{
 				Bad.push(format!("{}:{}", Path.display(), Index + 1));
 			}
 		}
@@ -72,7 +74,9 @@ fn the_store_requirements_projection_is_current() {
 	let Landed = Store::Requirement::Read(&Store).expect("reads requirements");
 
 	assert!(
-		Landed.iter().any(|Each| Each.Element == "Store" && Each.Id == "Rail_Coverage"),
+		Landed
+			.iter()
+			.any(|Each| Each.Element == "Store" && Each.Id == "Rail_Coverage"),
 		"store requirements are rows in the Requirement table"
 	);
 
@@ -86,12 +90,14 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Changes("Land", "working-tree", &Rows);
 
-		Store::Model::Write(&Land, "Changes.md", &Text).expect("writes changes");
+		Store::Model::Write(&Land, "Changes.md", &Text)
+			.expect("writes changes");
 
 		Store::Model::Gate(&Land, "Changes.md", &Text)
 			.expect("the change journal projection is current");
 
-		// The protocol machines: defaults are authored; the projection is generated.
+		// The protocol machines: defaults are authored; the projection is
+		// generated.
 		let Machines = Store::Machine::Defaults();
 
 		Store::Machine::Write(&Store, &Machines).expect("writes machines");
@@ -100,48 +106,61 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Machines("Store", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Machines.md", &Text).expect("writes machines");
+		Store::Model::Write(CrateDir, "Machines.md", &Text)
+			.expect("writes machines");
 
 		Store::Model::Gate(CrateDir, "Machines.md", &Text)
 			.expect("the machines projection is current");
 
 		let Text = Store::Model::States("Store", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "States.md", &Text).expect("writes states");
+		Store::Model::Write(CrateDir, "States.md", &Text)
+			.expect("writes states");
 
 		Store::Model::Gate(CrateDir, "States.md", &Text)
 			.expect("the states projection is current");
 
 		// Authored routes: command -> handler, owner, required capability.
-		Store::Route::Write(&Store, &Store::Route::Defaults()).expect("writes routes");
+		Store::Route::Write(&Store, &Store::Route::Defaults())
+			.expect("writes routes");
 
 		let Rows = Store::Route::Read(&Store).expect("reads routes");
 
 		let Text = Store::Model::Routes("Store", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Routes.md", &Text).expect("writes routes");
+		Store::Model::Write(CrateDir, "Routes.md", &Text)
+			.expect("writes routes");
 
 		Store::Model::Gate(CrateDir, "Routes.md", &Text)
 			.expect("the routes projection is current");
+
 		// Capabilities, compositions and the expected compile manifest.
-		Store::Capability::Write(&Store, &Store::Capability::Defaults()).expect("writes capabilities");
+		Store::Capability::Write(&Store, &Store::Capability::Defaults())
+			.expect("writes capabilities");
 
-		let Capabilities = Store::Capability::Read(&Store).expect("reads capabilities");
+		let Capabilities =
+			Store::Capability::Read(&Store).expect("reads capabilities");
 
-		let Text = Store::Model::Capabilities("Store", "working-tree", &Capabilities);
+		let Text =
+			Store::Model::Capabilities("Store", "working-tree", &Capabilities);
 
-		Store::Model::Write(CrateDir, "Capabilities.md", &Text).expect("writes capabilities");
+		Store::Model::Write(CrateDir, "Capabilities.md", &Text)
+			.expect("writes capabilities");
 
 		Store::Model::Gate(CrateDir, "Capabilities.md", &Text)
 			.expect("the capabilities projection is current");
 
-		Store::Composition::Write(&Store, &Store::Composition::Defaults()).expect("writes compositions");
+		Store::Composition::Write(&Store, &Store::Composition::Defaults())
+			.expect("writes compositions");
 
-		let Compositions = Store::Composition::Read(&Store).expect("reads compositions");
+		let Compositions =
+			Store::Composition::Read(&Store).expect("reads compositions");
 
-		let Text = Store::Model::Compositions("Store", "working-tree", &Compositions);
+		let Text =
+			Store::Model::Compositions("Store", "working-tree", &Compositions);
 
-		Store::Model::Write(CrateDir, "Compositions.md", &Text).expect("writes compositions");
+		Store::Model::Write(CrateDir, "Compositions.md", &Text)
+			.expect("writes compositions");
 
 		Store::Model::Gate(CrateDir, "Compositions.md", &Text)
 			.expect("the compositions projection is current");
@@ -151,10 +170,21 @@ fn the_store_requirements_projection_is_current() {
 		let Manifests:Vec<Store::Manifest::Type> = Compositions
 			.iter()
 			.map(|One| {
-				let (Rails, _) = Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &One.Id, &[])
-					.expect("reduces rails");
+				let (Rails, _) = Store::Rail::Reduce(
+					&Capabilities,
+					&Compositions,
+					&Routes,
+					&One.Id,
+					&[],
+				)
+				.expect("reduces rails");
 
-				Store::Manifest::Derive_From_Rails(One, &Rails, &Capabilities, &Routes)
+				Store::Manifest::Derive_From_Rails(
+					One,
+					&Rails,
+					&Capabilities,
+					&Routes,
+				)
 			})
 			.collect();
 
@@ -164,22 +194,32 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Manifests("Store", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Manifests.md", &Text).expect("writes manifests");
+		Store::Model::Write(CrateDir, "Manifests.md", &Text)
+			.expect("writes manifests");
 
 		Store::Model::Gate(CrateDir, "Manifests.md", &Text)
 			.expect("the manifests projection is current");
 
 		// Rails: selections, subscriptions, reducer, journal.
-		Store::Selection::Write(&Store, &Store::Selection::Defaults()).expect("writes selections");
+		Store::Selection::Write(&Store, &Store::Selection::Defaults())
+			.expect("writes selections");
 
-		Store::Subscription::Write(&Store, &Store::Subscription::Defaults()).expect("writes subscriptions");
+		Store::Subscription::Write(&Store, &Store::Subscription::Defaults())
+			.expect("writes subscriptions");
 
-		let Active = Store::Selection::Active(&Store).expect("active selection");
+		let Active =
+			Store::Selection::Active(&Store).expect("active selection");
 
 		let Existing = Store::Rail::Read(&Store).unwrap_or_default();
 
-		let (Rails, Touches) = Store::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Active.Composition, &Existing)
-			.expect("reduces rails");
+		let (Rails, Touches) = Store::Rail::Reduce(
+			&Capabilities,
+			&Compositions,
+			&Routes,
+			&Active.Composition,
+			&Existing,
+		)
+		.expect("reduces rails");
 
 		Store::Rail::Write(&Store, &Rails).expect("writes rails");
 
@@ -198,16 +238,19 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Touches("Store", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Touches.md", &Text).expect("writes touches");
+		Store::Model::Write(CrateDir, "Touches.md", &Text)
+			.expect("writes touches");
 
 		Store::Model::Gate(CrateDir, "Touches.md", &Text)
 			.expect("the touches projection is current");
 
-		let Rows = Store::Subscription::Read(&Store).expect("reads subscriptions");
+		let Rows =
+			Store::Subscription::Read(&Store).expect("reads subscriptions");
 
 		let Text = Store::Model::Subscriptions("Store", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Subscriptions.md", &Text).expect("writes subscriptions");
+		Store::Model::Write(CrateDir, "Subscriptions.md", &Text)
+			.expect("writes subscriptions");
 
 		Store::Model::Gate(CrateDir, "Subscriptions.md", &Text)
 			.expect("the subscriptions projection is current");
@@ -216,13 +259,15 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Selections("Store", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Selections.md", &Text).expect("writes selections");
+		Store::Model::Write(CrateDir, "Selections.md", &Text)
+			.expect("writes selections");
 
 		Store::Model::Gate(CrateDir, "Selections.md", &Text)
 			.expect("the selections projection is current");
 
 		// Checks, diagnostics and the reduction journal.
-		Store::Check::Write(&Store, &Store::Check::Defaults()).expect("writes checks");
+		Store::Check::Write(&Store, &Store::Check::Defaults())
+			.expect("writes checks");
 
 		let Digest = Store::Model::Digest_Of(
 			&Store::Rail::Read(&Store)
@@ -233,9 +278,11 @@ fn the_store_requirements_projection_is_current() {
 				.join(";"),
 		);
 
-		Store::Reduction::Append(&Store, "Rail::Reduce", &Digest, &[]).expect("appends reduction");
+		Store::Reduction::Append(&Store, "Rail::Reduce", &Digest, &[])
+			.expect("appends reduction");
 
-		Store::Need::Write(&Store, &Store::Need::Defaults()).expect("writes needs");
+		Store::Need::Write(&Store, &Store::Need::Defaults())
+			.expect("writes needs");
 
 		let Keys = Store::Keys::Collect(&Store).expect("collects keys");
 
@@ -249,16 +296,19 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Checks("Store", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Checks.md", &Text).expect("writes checks");
+		Store::Model::Write(CrateDir, "Checks.md", &Text)
+			.expect("writes checks");
 
 		Store::Model::Gate(CrateDir, "Checks.md", &Text)
 			.expect("the checks projection is current");
 
-		let Rows = Store::Check::Read_Diagnostics(&Store).expect("reads diagnostics");
+		let Rows =
+			Store::Check::Read_Diagnostics(&Store).expect("reads diagnostics");
 
 		let Text = Store::Model::Diagnostics("Store", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Diagnostics.md", &Text).expect("writes diagnostics");
+		Store::Model::Write(CrateDir, "Diagnostics.md", &Text)
+			.expect("writes diagnostics");
 
 		Store::Model::Gate(CrateDir, "Diagnostics.md", &Text)
 			.expect("the diagnostics projection is current");
@@ -267,27 +317,34 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Reductions("Store", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Reductions.md", &Text).expect("writes reductions");
+		Store::Model::Write(CrateDir, "Reductions.md", &Text)
+			.expect("writes reductions");
 
 		Store::Model::Gate(CrateDir, "Reductions.md", &Text)
 			.expect("the reductions projection is current");
 
 		// Reducers and features: the registries the REPL and gates read.
-		Store::Reducer::Write(&Store, &Store::Reducer::Defaults()).expect("writes reducers");
+		Store::Reducer::Write(&Store, &Store::Reducer::Defaults())
+			.expect("writes reducers");
 
 		let Rows = Store::Reducer::Read(&Store).expect("reads reducers");
 
 		let Text = Store::Model::Reducers("Store", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Reducers.md", &Text).expect("writes reducers");
+		Store::Model::Write(CrateDir, "Reducers.md", &Text)
+			.expect("writes reducers");
 
 		Store::Model::Gate(CrateDir, "Reducers.md", &Text)
 			.expect("the reducers projection is current");
 
-		// Seed only when empty: a derived Feature table (Feature::Derive from the
-		// VSCode Schema) must survive a re-run of this gate.
-		if Store::Feature::Read(&Store).map(|Rows| Rows.is_empty()).unwrap_or(true) {
-			let Seeded = Store::Feature::Derive(&Store).expect("derives features");
+		// Seed only when empty: a derived Feature table (Feature::Derive from
+		// the VSCode Schema) must survive a re-run of this gate.
+		if Store::Feature::Read(&Store)
+			.map(|Rows| Rows.is_empty())
+			.unwrap_or(true)
+		{
+			let Seeded =
+				Store::Feature::Derive(&Store).expect("derives features");
 
 			Store::Feature::Write(&Store, &Seeded).expect("writes features");
 		}
@@ -296,7 +353,8 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Features("Store", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Features.md", &Text).expect("writes features");
+		Store::Model::Write(CrateDir, "Features.md", &Text)
+			.expect("writes features");
 
 		Store::Model::Gate(CrateDir, "Features.md", &Text)
 			.expect("the features projection is current");
@@ -344,17 +402,25 @@ fn manifest_verify_names_leaks() {
 
 	std::fs::write(&Dir, Clean.as_bytes()).expect("writes probe");
 
-	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir).expect("verifies");
+	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir)
+		.expect("verifies");
 
 	assert!(Report.Clean(), "clean binary must pass: {Report:?}");
 
-	std::fs::write(&Dir, b"leaked sky://command/execute and CloseDocument").expect("writes probe");
+	std::fs::write(&Dir, b"leaked sky://command/execute and CloseDocument")
+		.expect("writes probe");
 
-	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir).expect("verifies");
+	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir)
+		.expect("verifies");
 
 	assert!(!Report.Clean());
 
-	assert!(Report.Forbidden_Hits.iter().any(|Each| Each == "sky://command/execute"));
+	assert!(
+		Report
+			.Forbidden_Hits
+			.iter()
+			.any(|Each| Each == "sky://command/execute")
+	);
 
 	assert!(Report.Forbidden_Hits.iter().any(|Each| Each == "CloseDocument"));
 
@@ -365,14 +431,25 @@ fn manifest_verify_names_leaks() {
 
 	let Manifest = Store::Manifest::Derive(&Desktop, &Capabilities, &Routes);
 
-	std::fs::write(&Dir, b"binary with sky://command/execute and CloseDocument").expect("writes probe");
+	std::fs::write(
+		&Dir,
+		b"binary with sky://command/execute and CloseDocument",
+	)
+	.expect("writes probe");
 
-	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir).expect("verifies");
-
-	assert!(Report.Forbidden_Hits.is_empty(), "Desktop must have no forbidden hits");
+	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir)
+		.expect("verifies");
 
 	assert!(
-		Report.Missing_Included.iter().any(|Each| Each.contains("workbench.action.files.save")),
+		Report.Forbidden_Hits.is_empty(),
+		"Desktop must have no forbidden hits"
+	);
+
+	assert!(
+		Report
+			.Missing_Included
+			.iter()
+			.any(|Each| Each.contains("workbench.action.files.save")),
 		"missing included routes must be named: {Report:?}"
 	);
 

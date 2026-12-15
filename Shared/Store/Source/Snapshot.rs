@@ -45,17 +45,15 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 		let Path_Attr = Store.display().to_string();
 
 		let (ServicesAttr, ClaimsAttr, ArtefactsAttr) = match &Outcome {
-			Ok(Snap) => (
-				Snap.Services.len().to_string(),
-				Snap.Claims.len().to_string(),
-				Snap.Artefacts.len().to_string(),
-			),
+			Ok(Snap) => {
+				(
+					Snap.Services.len().to_string(),
+					Snap.Claims.len().to_string(),
+					Snap.Artefacts.len().to_string(),
+				)
+			},
 
-			Err(_) => (
-				String::from("0"),
-				String::from("0"),
-				String::from("0"),
-			),
+			Err(_) => (String::from("0"), String::from("0"), String::from("0")),
 		};
 
 		REPL::Telemetry::Span(

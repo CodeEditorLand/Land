@@ -2,24 +2,24 @@
 //!
 //! ## What this is
 //!
-//! The `Keys` table: one row per derived key `{ Family, Id, Source }`, collected
-//! from the store's own tables - capabilities, compositions, routes, reducers,
-//! features, checks, requirements, cfg flags and the Elements those name. It is the
-//! key space of the software itself, derived rather than hand-listed.
+//! The `Keys` table: one row per derived key `{ Family, Id, Source }`,
+//! collected from the store's own tables - capabilities, compositions, routes,
+//! reducers, features, checks, requirements, cfg flags and the Elements those
+//! name. It is the key space of the software itself, derived rather than
+//! hand-listed.
 //!
 //! ## Why it exists
 //!
-//! Every family used to be a hand-kept list somewhere. `Keys::Collect` reads them
-//! back from the rows that already exist, so the REPL, the macros and the gates can
-//! ask "what keys are there" in one place.
+//! Every family used to be a hand-kept list somewhere. `Keys::Collect` reads
+//! them back from the rows that already exist, so the REPL, the macros and the
+//! gates can ask "what keys are there" in one place.
 //!
 //! ## What it refuses
 //!
 //! - A key without a family or id: refused at write.
 //! - Duplicate ids inside a family: refused by `Collect`.
 
-use std::collections::BTreeSet;
-use std::path::Path;
+use std::{collections::BTreeSet, path::Path};
 
 use redb::{ReadableDatabase, ReadableTable};
 use serde::{Deserialize, Serialize};
@@ -32,8 +32,8 @@ pub const SCHEMA:&str = "Land.Knowledge.Key/dev";
 /// One derived key.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Type {
-	/// `Element` | `Capability` | `Composition` | `Route` | `Reducer` | `Feature` |
-	/// `Check` | `Requirement` | `Flag`.
+	/// `Element` | `Capability` | `Composition` | `Route` | `Reducer` |
+	/// `Feature` | `Check` | `Requirement` | `Flag`.
 	pub Family:String,
 
 	pub Id:String,
@@ -42,9 +42,7 @@ pub struct Type {
 }
 
 impl Type {
-	pub fn Key(&self) -> String {
-		format!("{}/{}", self.Family, self.Id)
-	}
+	pub fn Key(&self) -> String { format!("{}/{}", self.Family, self.Id) }
 }
 
 /// Collect every key family from the tables that already hold them.
@@ -141,14 +139,15 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
 	{
-		let mut At = Write
-			.open_table(Table::Keys)
-			.map_err(|Each| format!("{Each}"))?;
+		let mut At =
+			Write.open_table(Table::Keys).map_err(|Each| format!("{Each}"))?;
 
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -160,7 +159,8 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 				return Err(String::from("a key needs a family and an id"));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -184,8 +184,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("key `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("key `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

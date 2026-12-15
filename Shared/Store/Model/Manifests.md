@@ -2,10 +2,10 @@
 
 # Store - Manifests
 
-revision: `working-tree`
-digest: `63611fdf17eb40a304aaa69d0092d3510b53942e0a7e83e9b18173aa6cdcdf5d`
+revision: `working-tree` digest:
+`63611fdf17eb40a304aaa69d0092d3510b53942e0a7e83e9b18173aa6cdcdf5d`
 
-| Composition | Included | Forbidden |
-|---|---|---|
-| Desktop+Sky | cap:CommandRelay, cap:DocumentService, cap:Window, route:editor.action.formatDocument|FormatDocument, route:setContext|SetContext, route:vscode.openFolder|VscodeOpen, route:vscode.open|VscodeOpen, route:workbench.action.closeActiveEditor|CloseDocument, route:workbench.action.files.openFile|OpenFile, route:workbench.action.files.save|SaveDocument, route:workbench.action.openWalkthrough|OpenWalkthrough, route:workbench.action.reloadWindow|ReloadWindow |  |
-| Headless | cap:DocumentService, route:editor.action.formatDocument|FormatDocument, route:setContext|SetContext, route:vscode.openFolder|VscodeOpen, route:vscode.open|VscodeOpen, route:workbench.action.files.openFile|OpenFile, route:workbench.action.files.save|SaveDocument, route:workbench.action.openWalkthrough|OpenWalkthrough, route:workbench.action.reloadWindow|ReloadWindow | CloseDocument, CommandRelay, SkyCommandRelay, cap:CommandRelay, sky://command/execute, workbench.action.closeActiveEditor |
+| Composition | Included                                                                              | Forbidden                        |
+| ----------- | ------------------------------------------------------------------------------------- | -------------------------------- |
+| Desktop+Sky | cap:CommandRelay, cap:DocumentService, cap:Window, route:editor.action.formatDocument | FormatDocument, route:setContext | SetContext, route:vscode.openFolder | VscodeOpen, route:vscode.open | VscodeOpen, route:workbench.action.closeActiveEditor | CloseDocument, route:workbench.action.files.openFile | OpenFile, route:workbench.action.files.save          | SaveDocument, route:workbench.action.openWalkthrough | OpenWalkthrough, route:workbench.action.reloadWindow | ReloadWindow                                                                                                              |     |
+| Headless    | cap:DocumentService, route:editor.action.formatDocument                               | FormatDocument, route:setContext | SetContext, route:vscode.openFolder | VscodeOpen, route:vscode.open | VscodeOpen, route:workbench.action.files.openFile    | OpenFile, route:workbench.action.files.save          | SaveDocument, route:workbench.action.openWalkthrough | OpenWalkthrough, route:workbench.action.reloadWindow | ReloadWindow                                         | CloseDocument, CommandRelay, SkyCommandRelay, cap:CommandRelay, sky://command/execute, workbench.action.closeActiveEditor |

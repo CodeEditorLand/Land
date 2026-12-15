@@ -3,16 +3,17 @@
 //! ## What this is
 //!
 //! The projector discovers what is on disk and renders it from the store: the
-//! Element directories under `Element/` plus `Shared/Store`, and inside each one
-//! the `Model/*.md` files that already exist. The file stem selects the recipe
-//! (`Commands.md` -> Routes, `Services.md` -> Services, ...); one uniform `Render`
-//! drives the available `Model::*` renderers.
+//! Element directories under `Element/` plus `Shared/Store`, and inside each
+//! one the `Model/*.md` files that already exist. The file stem selects the
+//! recipe (`Commands.md` -> Routes, `Services.md` -> Services, ...); one
+//! uniform `Render` drives the available `Model::*` renderers.
 //!
 //! ## Why it exists
 //!
-//! The table of Elements and projections was hand-written (`Projections! { "Mountain"
-//! => ... }`). Now the layout itself is the table: add an Element directory or a
-//! `Model/*.md` file and the projector sees it; nothing lists names by hand.
+//! The table of Elements and projections was hand-written (`Projections! {
+//! "Mountain" => ... }`). Now the layout itself is the table: add an Element
+//! directory or a `Model/*.md` file and the projector sees it; nothing lists
+//! names by hand.
 //!
 //! ## What it refuses
 //!
@@ -23,8 +24,10 @@ use std::path::{Path, PathBuf};
 
 use crate::Model;
 
-/// The recipe table, declared once: each recipe names its `Model/<Stem>.md` stems.
+/// The recipe table, declared once: each recipe names its `Model/<Stem>.md`
+/// stems.
 macro_rules! Recipes {
+
 	($( $Variant:ident ( $($Stem:literal),+ $(,)? ) ),* $(,)?) => {
 		#[derive(Clone, Copy)]
 		enum Recipe {
@@ -42,27 +45,49 @@ macro_rules! Recipes {
 }
 
 Recipes! {
+
 	Routes("Commands", "Routes"),
+
 	Manifest("Manifest"),
+
 	Rails("Rails"),
+
 	Capabilities("Capabilities"),
+
 	Proxies("Proxies"),
+
 	Services("Services"),
+
 	Channels("Channels"),
+
 	Compositions("Compositions"),
+
 	Manifests("Manifests"),
+
 	Machines("Machines"),
+
 	States("States"),
+
 	Touches("Touches"),
+
 	Subscriptions("Subscriptions"),
+
 	Selections("Selections"),
+
 	Reducers("Reducers"),
+
 	Reductions("Reductions"),
+
 	Features("Features"),
+
 	Requirements("Requirements"),
+
 	Changes("Changes"),
+
 	Checks("Checks"),
+
 	Diagnostics("Diagnostics"),
+
 	Keys("Keys"),
 }
 
@@ -80,16 +105,30 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 
 			let Active = crate::Selection::Active(Store)?;
 
-			let Capabilities = crate::Capability::Read(Store).unwrap_or_default();
+			let Capabilities =
+				crate::Capability::Read(Store).unwrap_or_default();
 
-			let Compositions = crate::Composition::Read(Store).unwrap_or_default();
+			let Compositions =
+				crate::Composition::Read(Store).unwrap_or_default();
 
-			let (Rails, _) = crate::Rail::Reduce(&Capabilities, &Compositions, &Routes, &Active.Composition, &[])
-				.unwrap_or((Vec::new(), Vec::new()));
+			let (Rails, _) = crate::Rail::Reduce(
+				&Capabilities,
+				&Compositions,
+				&Routes,
+				&Active.Composition,
+				&[],
+			)
+			.unwrap_or((Vec::new(), Vec::new()));
 
-			match Compositions.iter().find(|Each| Each.Id == Active.Composition) {
+			match Compositions.iter().find(|Each| Each.Id == Active.Composition)
+			{
 				Some(Composition) => {
-					let Manifest = crate::Manifest::Derive_From_Rails(Composition, &Rails, &Capabilities, &Routes);
+					let Manifest = crate::Manifest::Derive_From_Rails(
+						Composition,
+						&Rails,
+						&Capabilities,
+						&Routes,
+					);
 
 					Model::Manifests(Element, "working-tree", &[Manifest])
 				},
@@ -207,7 +246,8 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Diagnostics => {
-			let Rows = crate::Check::Read_Diagnostics(Store).unwrap_or_default();
+			let Rows =
+				crate::Check::Read_Diagnostics(Store).unwrap_or_default();
 
 			Model::Diagnostics(Element, "working-tree", &Rows)
 		},
@@ -225,9 +265,13 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 /// Project one Element's Model files from the store; returns the files written.
 ///
 /// For `All`/`all`, `Dir` is the Land root and the Elements are discovered from
-/// `Element/*` and `Shared/Store`; otherwise `Dir` is the Element's crate directory
-/// and its `Model/*.md` files are the projection list.
-pub fn Fn(Store:&Path, Element:&str, Dir:&Path) -> Result<Vec<PathBuf>, String> {
+/// `Element/*` and `Shared/Store`; otherwise `Dir` is the Element's crate
+/// directory and its `Model/*.md` files are the projection list.
+pub fn Fn(
+	Store:&Path,
+	Element:&str,
+	Dir:&Path,
+) -> Result<Vec<PathBuf>, String> {
 	if Element == "All" || Element == "all" {
 		let mut All:Vec<PathBuf> = Vec::new();
 
@@ -241,26 +285,38 @@ pub fn Fn(Store:&Path, Element:&str, Dir:&Path) -> Result<Vec<PathBuf>, String> 
 	let ModelDir = Dir.join("Model");
 
 	if !ModelDir.is_dir() {
-		return Err(format!("element `{Element}` has no Model directory at {}", ModelDir.display()));
+		return Err(format!(
+			"element `{Element}` has no Model directory at {}",
+			ModelDir.display()
+		));
 	}
 
 	let mut Files:Vec<(String, Recipe)> = Vec::new();
 
-	for Entry in std::fs::read_dir(&ModelDir).map_err(|Each| format!("{}: {Each}", ModelDir.display()))? {
+	for Entry in std::fs::read_dir(&ModelDir)
+		.map_err(|Each| format!("{}: {Each}", ModelDir.display()))?
+	{
 		let At = Entry.map_err(|Each| format!("{Each}"))?.path();
 
 		if At.extension().and_then(|Each| Each.to_str()) != Some("md") {
 			continue;
 		}
 
-		let Stem = At.file_stem().and_then(|Each| Each.to_str()).unwrap_or_default().to_string();
+		let Stem = At
+			.file_stem()
+			.and_then(|Each| Each.to_str())
+			.unwrap_or_default()
+			.to_string();
 
 		match Recipe_Of(&Stem) {
 			Some(Recipe) => Files.push((format!("{Stem}.md"), Recipe)),
 
 			None => {
 				return Err(format!(
-					"projection `{}` names no recipe (available: Commands, Manifest, Rails, Capabilities, Proxies, Services, Channels, Reducers, Reductions, Features, Requirements, Changes, Checks, Diagnostics, Keys)",
+					"projection `{}` names no recipe (available: Commands, \
+					 Manifest, Rails, Capabilities, Proxies, Services, \
+					 Channels, Reducers, Reductions, Features, Requirements, \
+					 Changes, Checks, Diagnostics, Keys)",
 					At.display()
 				));
 			},
@@ -289,15 +345,19 @@ pub fn Fn(Store:&Path, Element:&str, Dir:&Path) -> Result<Vec<PathBuf>, String> 
 fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 	let Manifest = Root.join("Cargo.toml");
 
-	let Text = std::fs::read_to_string(&Manifest).map_err(|Each| format!("{}: {Each}", Manifest.display()))?;
+	let Text = std::fs::read_to_string(&Manifest)
+		.map_err(|Each| format!("{}: {Each}", Manifest.display()))?;
 
-	let Parsed:toml::Value = toml::from_str(&Text).map_err(|Each| format!("{}: {Each}", Manifest.display()))?;
+	let Parsed:toml::Value = toml::from_str(&Text)
+		.map_err(|Each| format!("{}: {Each}", Manifest.display()))?;
 
 	let Members = Parsed
 		.get("workspace")
 		.and_then(|Each| Each.get("members"))
 		.and_then(|Each| Each.as_array())
-		.ok_or_else(|| format!("{}: no [workspace] members", Manifest.display()))?;
+		.ok_or_else(|| {
+			format!("{}: no [workspace] members", Manifest.display())
+		})?;
 
 	let mut Out:Vec<(String, PathBuf)> = Vec::new();
 
@@ -325,14 +385,18 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 		// Conditions, Receipts, ...), so it is not picked up here.
 		let Owned = std::fs::read_dir(&ModelDir)
 			.map(|Entries| {
-				Entries
-					.filter_map(|Each| Each.ok())
-					.all(|Each| {
-						let Path = Each.path();
+				Entries.filter_map(|Each| Each.ok()).all(|Each| {
+					let Path = Each.path();
 
-						Path.extension().and_then(|Each| Each.to_str()) != Some("md")
-							|| Recipe_Of(Path.file_stem().and_then(|Each| Each.to_str()).unwrap_or_default()).is_some()
-					})
+					Path.extension().and_then(|Each| Each.to_str())
+						!= Some("md")
+						|| Recipe_Of(
+							Path.file_stem()
+								.and_then(|Each| Each.to_str())
+								.unwrap_or_default(),
+						)
+						.is_some()
+				})
 			})
 			.unwrap_or(false);
 
@@ -361,7 +425,8 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 	let mut Parts:Vec<String> = Vec::new();
 
 	for At in Files {
-		let Name = At.file_name().and_then(|Each| Each.to_str()).unwrap_or("Model");
+		let Name =
+			At.file_name().and_then(|Each| Each.to_str()).unwrap_or("Model");
 
 		let Text = std::fs::read_to_string(At).unwrap_or_default();
 
@@ -390,7 +455,9 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 
 	let Projection = format!("Element/{Element}/Model");
 
-	if let Err(Why) = crate::Receipt::Write(Store, &[Row], "store:project", &Projection) {
+	if let Err(Why) =
+		crate::Receipt::Write(Store, &[Row], "store:project", &Projection)
+	{
 		eprintln!("store: receipt refused: {Why}");
 	}
 }

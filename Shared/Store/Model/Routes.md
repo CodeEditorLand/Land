@@ -2,17 +2,17 @@
 
 # Store - Routes
 
-revision: `working-tree`
-digest: `62bdb7ae64a9b19266ad98dcee654d46a0d1acbf11763cbab923fe9bf82c8999`
+revision: `working-tree` digest:
+`62bdb7ae64a9b19266ad98dcee654d46a0d1acbf11763cbab923fe9bf82c8999`
 
-| Command | Handler | Owner | Capability | State |
-|---|---|---|---|---|
-| editor.action.formatDocument | FormatDocument | Mountain |  | Routed |
-| setContext | SetContext | Mountain |  | Routed |
-| vscode.open | VscodeOpen | Mountain |  | Routed |
-| vscode.openFolder | VscodeOpen | Mountain |  | Routed |
-| workbench.action.closeActiveEditor | CloseDocument | Sky | CommandRelay | Routed |
-| workbench.action.files.openFile | OpenFile | Mountain |  | Routed |
-| workbench.action.files.save | SaveDocument | Mountain |  | Routed |
-| workbench.action.openWalkthrough | OpenWalkthrough | Mountain |  | Stub |
-| workbench.action.reloadWindow | ReloadWindow | Mountain |  | Routed |
+| Command                            | Handler         | Owner    | Capability   | State  |
+| ---------------------------------- | --------------- | -------- | ------------ | ------ |
+| editor.action.formatDocument       | FormatDocument  | Mountain |              | Routed |
+| setContext                         | SetContext      | Mountain |              | Routed |
+| vscode.open                        | VscodeOpen      | Mountain |              | Routed |
+| vscode.openFolder                  | VscodeOpen      | Mountain |              | Routed |
+| workbench.action.closeActiveEditor | CloseDocument   | Sky      | CommandRelay | Routed |
+| workbench.action.files.openFile    | OpenFile        | Mountain |              | Routed |
+| workbench.action.files.save        | SaveDocument    | Mountain |              | Routed |
+| workbench.action.openWalkthrough   | OpenWalkthrough | Mountain |              | Stub   |
+| workbench.action.reloadWindow      | ReloadWindow    | Mountain |              | Routed |

@@ -3,16 +3,17 @@
 //! ## What this is
 //!
 //! `Eval::Fn(store, key)` evaluates a key to its value: `Family/Id` reads that
-//! record (Capability, Composition, Route, Reducer, Feature, Check, Requirement,
-//! Flag), and a bare name reads the Element's owned rows (features, reducers,
-//! routes, capabilities, requirements). The result is one text block, shared by the
-//! `store eval` verb and the REPL.
+//! record (Capability, Composition, Route, Reducer, Feature, Check,
+//! Requirement, Flag), and a bare name reads the Element's owned rows
+//! (features, reducers, routes, capabilities, requirements). The result is one
+//! text block, shared by the `store eval` verb and the REPL.
 //!
 //! ## Why it exists
 //!
 //! "Keys of keys" means the values behind the keys: a name like `Mountain` must
-//! evaluate to every row it owns, and a key like `Capability/CommandRelay` to its
-//! record. One implementation keeps the binary and the REPL answering the same.
+//! evaluate to every row it owns, and a key like `Capability/CommandRelay` to
+//! its record. One implementation keeps the binary and the REPL answering the
+//! same.
 //!
 //! ## What it refuses
 //!
@@ -38,16 +39,21 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			let Rows = crate::Capability::Read(Store)?;
 
 			match Rows.iter().find(|Each| Each.Id == Id) {
-				Some(One) => Out.push_str(&format!(
-					"Capability {} provided_by={} compiled={} feature={} tokens={}",
-					One.Id,
-					One.Provided_By,
-					One.Compiled,
-					One.Feature,
-					One.Tokens.join(",")
-				)),
+				Some(One) => {
+					Out.push_str(&format!(
+						"Capability {} provided_by={} compiled={} feature={} \
+						 tokens={}",
+						One.Id,
+						One.Provided_By,
+						One.Compiled,
+						One.Feature,
+						One.Tokens.join(",")
+					))
+				},
 
-				None => Out.push_str(&format!("eval: capability `{Id}` is absent")),
+				None => {
+					Out.push_str(&format!("eval: capability `{Id}` is absent"))
+				},
 			}
 		},
 
@@ -55,13 +61,17 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			let Rows = crate::Composition::Read(Store)?;
 
 			match Rows.iter().find(|Each| Each.Id == Id) {
-				Some(One) => Out.push_str(&format!(
-					"Composition {} capabilities={}",
-					One.Id,
-					One.Capabilities.join(",")
-				)),
+				Some(One) => {
+					Out.push_str(&format!(
+						"Composition {} capabilities={}",
+						One.Id,
+						One.Capabilities.join(",")
+					))
+				},
 
-				None => Out.push_str(&format!("eval: composition `{Id}` is absent")),
+				None => {
+					Out.push_str(&format!("eval: composition `{Id}` is absent"))
+				},
 			}
 		},
 
@@ -69,10 +79,16 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			let Rows = crate::Route::Read(Store)?;
 
 			match Rows.iter().find(|Each| Each.Command == Id) {
-				Some(One) => Out.push_str(&format!(
-					"Route {} handler={} owner={} capability={} state={}",
-					One.Command, One.Handler, One.Owner, One.Capability, One.State
-				)),
+				Some(One) => {
+					Out.push_str(&format!(
+						"Route {} handler={} owner={} capability={} state={}",
+						One.Command,
+						One.Handler,
+						One.Owner,
+						One.Capability,
+						One.State
+					))
+				},
 
 				None => Out.push_str(&format!("eval: route `{Id}` is absent")),
 			}
@@ -82,16 +98,20 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			let Rows = crate::Reducer::Read(Store)?;
 
 			match Rows.iter().find(|Each| Each.Id == Id) {
-				Some(One) => Out.push_str(&format!(
-					"Reducer {} element={} kind={} reads={} writes={}",
-					One.Id,
-					One.Element,
-					One.Kind,
-					One.Reads.join(","),
-					One.Writes.join(",")
-				)),
+				Some(One) => {
+					Out.push_str(&format!(
+						"Reducer {} element={} kind={} reads={} writes={}",
+						One.Id,
+						One.Element,
+						One.Kind,
+						One.Reads.join(","),
+						One.Writes.join(",")
+					))
+				},
 
-				None => Out.push_str(&format!("eval: reducer `{Id}` is absent")),
+				None => {
+					Out.push_str(&format!("eval: reducer `{Id}` is absent"))
+				},
 			}
 		},
 
@@ -99,18 +119,23 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			let Rows = crate::Feature::Read(Store)?;
 
 			match Rows.iter().find(|Each| Each.Id == Id) {
-				Some(One) => Out.push_str(&format!(
-					"Feature {} element={} capability={} reducer={} macro={} type={} rails={}",
-					One.Id,
-					One.Element,
-					One.Capability,
-					One.Reducer,
-					One.Macro,
-					if One.Type.is_empty() { "hole" } else { &One.Type },
-					One.Rails.join(",")
-				)),
+				Some(One) => {
+					Out.push_str(&format!(
+						"Feature {} element={} capability={} reducer={} \
+						 macro={} type={} rails={}",
+						One.Id,
+						One.Element,
+						One.Capability,
+						One.Reducer,
+						One.Macro,
+						if One.Type.is_empty() { "hole" } else { &One.Type },
+						One.Rails.join(",")
+					))
+				},
 
-				None => Out.push_str(&format!("eval: feature `{Id}` is absent")),
+				None => {
+					Out.push_str(&format!("eval: feature `{Id}` is absent"))
+				},
 			}
 		},
 
@@ -118,10 +143,12 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			let Rows = crate::Check::Read(Store)?;
 
 			match Rows.iter().find(|Each| Each.Id == Id) {
-				Some(One) => Out.push_str(&format!(
-					"Check {} severity={} subject={} message={}",
-					One.Id, One.Severity, One.Subject, One.Message
-				)),
+				Some(One) => {
+					Out.push_str(&format!(
+						"Check {} severity={} subject={} message={}",
+						One.Id, One.Severity, One.Subject, One.Message
+					))
+				},
 
 				None => Out.push_str(&format!("eval: check `{Id}` is absent")),
 			}
@@ -131,17 +158,24 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			let Rows = crate::Requirement::Read(Store)?;
 
 			match Rows.iter().find(|Each| Each.Key() == Key) {
-				Some(One) => Out.push_str(&format!(
-					"Requirement {} element={} status={} predicate={} subject={} gate={}",
-					One.Key(),
-					One.Element,
-					One.Status,
-					One.Predicate,
-					One.Subject,
-					One.Gate
-				)),
+				Some(One) => {
+					Out.push_str(&format!(
+						"Requirement {} element={} status={} predicate={} \
+						 subject={} gate={}",
+						One.Key(),
+						One.Element,
+						One.Status,
+						One.Predicate,
+						One.Subject,
+						One.Gate
+					))
+				},
 
-				None => Out.push_str(&format!("eval: requirement `{Key}` is absent")),
+				None => {
+					Out.push_str(&format!(
+						"eval: requirement `{Key}` is absent"
+					))
+				},
 			}
 		},
 
@@ -149,10 +183,12 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			let Rows = crate::Need::Read(Store)?;
 
 			match Rows.iter().find(|Each| Each.Tool == Id) {
-				Some(One) => Out.push_str(&format!(
-					"Need {} use={} reason={} gate={}",
-					One.Tool, One.Use, One.Reason, One.Gate
-				)),
+				Some(One) => {
+					Out.push_str(&format!(
+						"Need {} use={} reason={} gate={}",
+						One.Tool, One.Use, One.Reason, One.Gate
+					))
+				},
 
 				None => Out.push_str(&format!("eval: need `{Id}` is absent")),
 			}
@@ -161,24 +197,41 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		"Flag" => {
 			let Rows = crate::Subscription::Read(Store).unwrap_or_default();
 
-			let Hits:Vec<_> = Rows.iter().filter(|Each| Each.Detail == Id).collect();
+			let Hits:Vec<_> =
+				Rows.iter().filter(|Each| Each.Detail == Id).collect();
 
-			Out.push_str(&format!("Flag {} subscription(s)={}", Id, Hits.len()));
+			Out.push_str(&format!(
+				"Flag {} subscription(s)={}",
+				Id,
+				Hits.len()
+			));
 
 			for Each in Hits {
-				Out.push_str(&format!("\n  consumer={} detail={}", Each.Consumer, Each.Detail));
+				Out.push_str(&format!(
+					"\n  consumer={} detail={}",
+					Each.Consumer, Each.Detail
+				));
 			}
 		},
 
 		Other => {
-			let Families = ["features", "reducers", "routes", "capabilities", "requirements", "all"];
+			let Families = [
+				"features",
+				"reducers",
+				"routes",
+				"capabilities",
+				"requirements",
+				"all",
+			];
 
 			if Families.contains(&Id) {
 				return Element(Store, Other, Id);
 			}
 
 			Out.push_str(&format!(
-				"eval: unknown key family `{Other}` (Element, Capability, Composition, Route, Reducer, Feature, Check, Requirement, Flag; or Element/<family>)"
+				"eval: unknown key family `{Other}` (Element, Capability, \
+				 Composition, Route, Reducer, Feature, Check, Requirement, \
+				 Flag; or Element/<family>)"
 			));
 		},
 	}
@@ -238,10 +291,17 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 		Vec::new()
 	};
 
-	let Total = Features.len() + Reducers.len() + Routes.len() + Capabilities.len() + Requirements.len();
+	let Total = Features.len()
+		+ Reducers.len()
+		+ Routes.len()
+		+ Capabilities.len()
+		+ Requirements.len();
 
 	if Total == 0 {
-		return Ok(format!("eval: `{Element}` owns no rows for `{Only}` (try `keys` for the key families)"));
+		return Ok(format!(
+			"eval: `{Element}` owns no rows for `{Only}` (try `keys` for the \
+			 key families)"
+		));
 	}
 
 	let mut Out = format!("eval {Element}/{Only} -> {Total} row(s)");
@@ -256,7 +316,10 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	}
 
 	for Each in &Reducers {
-		Out.push_str(&format!("\n  reducer      {} kind={}", Each.Id, Each.Kind));
+		Out.push_str(&format!(
+			"\n  reducer      {} kind={}",
+			Each.Id, Each.Kind
+		));
 	}
 
 	for Each in &Routes {

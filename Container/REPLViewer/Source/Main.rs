@@ -32,8 +32,12 @@ use topcoat::{
 	asset::{AssetBundle, RouterBuilderAssetExt},
 	context::Cx,
 	router::{
-		module_router, page, query_params, request::Bytes, route,
 		RouterBuilderDiscoverExt,
+		module_router,
+		page,
+		query_params,
+		request::Bytes,
+		route,
 	},
 	runtime::{RuntimeLayer, connected},
 	view::{Unescaped, View, emit, live, view},
@@ -108,11 +112,7 @@ fn Shared() -> &'static Hub {
 	HUB.get_or_init(|| {
 		let (Notify, _) = broadcast::channel(64);
 
-		Hub {
-			Sessions:Mutex::new(BTreeMap::new()),
-
-			Notify,
-		}
+		Hub { Sessions:Mutex::new(BTreeMap::new()), Notify }
 	})
 }
 
@@ -135,9 +135,7 @@ fn Attrs(List:&Value) -> Vec<(String, String)> {
 }
 
 fn Attr(Row:&[(String, String)], Name:&str) -> Option<String> {
-	Row.iter()
-		.find(|(Key, _)| Key == Name)
-		.map(|(_, Value)| Value.clone())
+	Row.iter().find(|(Key, _)| Key == Name).map(|(_, Value)| Value.clone())
 }
 
 fn Service(Resource:&Value) -> String {
@@ -159,7 +157,8 @@ fn Nano(Value:&Value) -> u64 {
 fn Ingest_Logs(Parsed:&Value) {
 	let Hub = Shared();
 
-	let mut Sessions = Hub.Sessions.lock().unwrap_or_else(|Each| Each.into_inner());
+	let mut Sessions =
+		Hub.Sessions.lock().unwrap_or_else(|Each| Each.into_inner());
 
 	if let Some(Resources) = Parsed["resourceLogs"].as_array() {
 		for Resource in Resources {
@@ -169,7 +168,10 @@ fn Ingest_Logs(Parsed:&Value) {
 				for Scope in Scopes {
 					if let Some(Records) = Scope["logRecords"].as_array() {
 						for Record in Records {
-							let Trace = Record["traceId"].as_str().unwrap_or("").to_string();
+							let Trace = Record["traceId"]
+								.as_str()
+								.unwrap_or("")
+								.to_string();
 
 							let Key = match Trace.is_empty() {
 								true => String::from("no-trace"),
@@ -210,7 +212,10 @@ fn Ingest_Logs(Parsed:&Value) {
 
 								Trace,
 
-								Span:Record["spanId"].as_str().unwrap_or("").to_string(),
+								Span:Record["spanId"]
+									.as_str()
+									.unwrap_or("")
+									.to_string(),
 
 								Attributes:Attrs(&Record["attributes"]),
 							});
@@ -229,7 +234,8 @@ fn Ingest_Logs(Parsed:&Value) {
 fn Ingest_Spans(Parsed:&Value) {
 	let Hub = Shared();
 
-	let mut Sessions = Hub.Sessions.lock().unwrap_or_else(|Each| Each.into_inner());
+	let mut Sessions =
+		Hub.Sessions.lock().unwrap_or_else(|Each| Each.into_inner());
 
 	if let Some(Resources) = Parsed["resourceSpans"].as_array() {
 		for Resource in Resources {
@@ -239,7 +245,10 @@ fn Ingest_Spans(Parsed:&Value) {
 				for Scope in Scopes {
 					if let Some(Spans) = Scope["spans"].as_array() {
 						for Span in Spans {
-							let Trace = Span["traceId"].as_str().unwrap_or("").to_string();
+							let Trace = Span["traceId"]
+								.as_str()
+								.unwrap_or("")
+								.to_string();
 
 							let Attributes = Attrs(&Span["attributes"]);
 
@@ -251,13 +260,19 @@ fn Ingest_Spans(Parsed:&Value) {
 							let End = Nano(&Span["endTimeUnixNano"]);
 
 							let Row = SpanRow {
-								Name:Span["name"].as_str().unwrap_or("span").to_string(),
+								Name:Span["name"]
+									.as_str()
+									.unwrap_or("span")
+									.to_string(),
 
 								Service:Name.clone(),
 
 								Trace:Trace.clone(),
 
-								Span:Span["spanId"].as_str().unwrap_or("").to_string(),
+								Span:Span["spanId"]
+									.as_str()
+									.unwrap_or("")
+									.to_string(),
 
 								Parent:Span["parentSpanId"]
 									.as_str()
@@ -268,7 +283,9 @@ fn Ingest_Spans(Parsed:&Value) {
 
 								End,
 
-								Status:Span["status"]["code"].as_u64().unwrap_or(0),
+								Status:Span["status"]["code"]
+									.as_u64()
+									.unwrap_or(0),
 
 								Error:Error.clone(),
 
@@ -342,24 +359,23 @@ fn Commands(Session:&Session) -> Vec<CommandRow> {
 			Time:Log.Time,
 
 			Command:Command.unwrap_or_else(|| {
-				Log.Body
-					.split_whitespace()
-					.nth(1)
-					.unwrap_or("repl")
-					.to_string()
+				Log.Body.split_whitespace().nth(1).unwrap_or("repl").to_string()
 			}),
 
 			Args:Attr(&Log.Attributes, "repl.args").unwrap_or_default(),
 
-			Outcome:Attr(&Log.Attributes, "repl.outcome").unwrap_or_else(|| {
-				match Log.Severity == "ERROR" {
-					true => String::from("error"),
+			Outcome:Attr(&Log.Attributes, "repl.outcome").unwrap_or_else(
+				|| {
+					match Log.Severity == "ERROR" {
+						true => String::from("error"),
 
-					false => String::from("ok"),
-				}
-			}),
+						false => String::from("ok"),
+					}
+				},
+			),
 
-			Duration:Attr(&Log.Attributes, "repl.duration_ms").unwrap_or_default(),
+			Duration:Attr(&Log.Attributes, "repl.duration_ms")
+				.unwrap_or_default(),
 
 			Error:Attr(&Log.Attributes, "repl.error").unwrap_or_default(),
 
@@ -373,10 +389,7 @@ fn Commands(Session:&Session) -> Vec<CommandRow> {
 }
 
 fn Is_Error(Session:&Session) -> bool {
-	Session
-		.Spans
-		.iter()
-		.any(|Each| Each.Error.is_some() || Each.Status == 2)
+	Session.Spans.iter().any(|Each| Each.Error.is_some() || Each.Status == 2)
 		|| Session.Logs.iter().any(|Each| Each.Severity == "ERROR")
 }
 
@@ -392,10 +405,7 @@ fn Clock(Nanos:u64) -> String {
 }
 
 fn Millis(Start:u64, End:u64) -> String {
-	format!(
-		"{:.2} ms",
-		End.saturating_sub(Start) as f64 / 1_000_000.0
-	)
+	format!("{:.2} ms", End.saturating_sub(Start) as f64 / 1_000_000.0)
 }
 
 fn Matches(Session:&Session, Filter:&str) -> bool {
@@ -421,113 +431,186 @@ fn Matches(Session:&Session, Filter:&str) -> bool {
 		return true;
 	}
 
-	Session
-		.Logs
-		.iter()
-		.any(|Each| Each.Body.to_lowercase().contains(&Needle))
+	Session.Logs.iter().any(|Each| Each.Body.to_lowercase().contains(&Needle))
 }
 
 const TAILWIND:&str = r#"
 globalThis.tailwind = globalThis.tailwind || {};
+
 globalThis.tailwind.config = {
+
   darkMode: 'class',
+
   theme: {
     extend: {
       colors: {
         'light-primary': '#0057C2',
+
         'light-on-primary': '#FFFFFF',
+
         'light-primary-container': '#2C70E2',
+
         'light-on-primary-container': '#FEFCFF',
+
         'light-secondary': '#006C4B',
+
         'light-on-secondary': '#FFFFFF',
+
         'light-secondary-container': '#64F9BC',
+
         'light-on-secondary-container': '#00714E',
+
         'light-tertiary': '#8C4B00',
+
         'light-on-tertiary': '#FFFFFF',
+
         'light-tertiary-container': '#B06000',
+
         'light-on-tertiary-container': '#FFFBFF',
+
         'light-error': '#A83639',
+
         'light-on-error': '#FFFFFF',
+
         'light-error-container': '#FFDAD8',
+
         'light-on-error-container': '#881D24',
+
         'light-background': '#FFFFFF',
+
         'light-on-background': '#161C27',
+
         'light-surface': '#FFFFFF',
+
         'light-surface-dim': '#E2E8F0',
+
         'light-surface-bright': '#FFFFFF',
+
         'light-surface-container-lowest': '#FFFFFF',
+
         'light-surface-container-low': '#F8FAFC',
+
         'light-surface-container': '#F1F5F9',
+
         'light-surface-container-high': '#E2E8F0',
+
         'light-surface-container-highest': '#CBD5E1',
+
         'light-on-surface': '#161C27',
+
         'light-surface-variant': '#F1F5F9',
+
         'light-on-surface-variant': '#424753',
+
         'light-outline': '#5A5F6B',
+
         'light-outline-variant': '#9BA1AE',
+
         'light-ok': '#006C4B',
+
         'light-on-ok': '#FFFFFF',
+
         'light-ok-container': '#68FCBF',
+
         'light-on-ok-container': '#002114',
+
         'light-warning': '#795900',
+
         'light-on-warning': '#FFFFFF',
+
         'light-warning-container': '#FFDF9F',
+
         'light-on-warning-container': '#261A00',
       },
+
       borderRadius: {
         'sm': '0px',
+
         'DEFAULT': '0px',
+
         'md': '0px',
+
         'lg': '0px',
+
         'full': '9999px',
       },
+
       spacing: {
         'gutter-xs': '4px',
+
         'gutter-sm': '8px',
+
         'gutter-md': '12px',
+
         'gutter-lg': '16px',
+
         'gutter-xl': '24px',
+
         'section': '24px',
+
         'page-margin': '16px',
       },
+
       fontFamily: {
         'headline': ['"Afacad Flux"', 'sans-serif'],
+
         'title': ['"Instrument Sans"', 'sans-serif'],
+
         'body': ['"Instrument Sans"', 'sans-serif'],
+
         'label': ['"Instrument Sans"', 'sans-serif'],
+
         'mono': ['"Source Code Pro"', 'monospace'],
       },
+
       fontSize: {
         'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+
         'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+
         'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+
         'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+
         'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+
         'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+
         'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+
         'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
       },
+
       transitionDuration: {
         'state-change': '100ms',
+
         'surface-enter': '150ms',
       },
+
       transitionDelay: {
         'state-change': '0ms',
+
         'surface-enter': '0ms',
       },
+
       transitionTimingFunction: {
         'state-change': 'ease-out',
+
         'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
       },
     },
   },
 };
+
 if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+
 "#;
 
 const CSS:&str = r#"
 .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+
 [hidden] { display: none !important; }
+
 "#;
 
 fn Escape(Text:&str) -> String {
@@ -542,7 +625,13 @@ fn Query_Encode(Text:&str) -> String {
 
 	for Byte in Text.bytes() {
 		match Byte {
-			b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
+			b'A'..=b'Z'
+			| b'a'..=b'z'
+			| b'0'..=b'9'
+			| b'-'
+			| b'_'
+			| b'.'
+			| b'~' => {
 				Out.push(Byte as char);
 			},
 
@@ -555,7 +644,11 @@ fn Query_Encode(Text:&str) -> String {
 	Out
 }
 
-fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> String {
+fn Render_Main(
+	Ordered:&[Session],
+	Current:Option<&Session>,
+	Filter:&str,
+) -> String {
 	let TotalSessions = Ordered.len();
 
 	let mut TotalCommands = 0usize;
@@ -603,7 +696,8 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 			RootCount += 1;
 		}
 
-		TotalDuration = TotalDuration.saturating_add(Session.End.saturating_sub(Session.Start));
+		TotalDuration = TotalDuration
+			.saturating_add(Session.End.saturating_sub(Session.Start));
 	}
 
 	let MeanMs = match TotalSessions {
@@ -620,26 +714,49 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 		.unwrap_or_else(|| String::from("--:--:--"));
 
 	let mut Out = String::from(
-		"<div class=\"min-h-[1024px] flex flex-col bg-light-surface max-w-7xl mx-auto px-gutter-xl py-gutter-xl gap-gutter-xl\">",
+		"<div class=\"min-h-[1024px] flex flex-col bg-light-surface max-w-7xl \
+		 mx-auto px-gutter-xl py-gutter-xl gap-gutter-xl\">",
 	);
 
 	Out.push_str(&format!(
-		"<section aria-label=\"Telemetry overview\" class=\"grid grid-cols-2 lg:grid-cols-4 gap-gutter-xl py-gutter-sm\"><div class=\"flex flex-col gap-gutter-xs\"><span class=\"font-mono text-mono-sm text-light-on-surface-variant uppercase\">ACTIVE REPLS</span><span class=\"font-headline text-headline-lg text-light-on-surface tabular-nums\">{:02}</span><span class=\"font-mono text-mono-sm text-light-on-surface-variant\">LAND-REPL ··················</span></div>",
+		"<section aria-label=\"Telemetry overview\" class=\"grid grid-cols-2 \
+		 lg:grid-cols-4 gap-gutter-xl py-gutter-sm\"><div class=\"flex \
+		 flex-col gap-gutter-xs\"><span class=\"font-mono text-mono-sm \
+		 text-light-on-surface-variant uppercase\">ACTIVE REPLS</span><span \
+		 class=\"font-headline text-headline-lg text-light-on-surface \
+		 tabular-nums\">{:02}</span><span class=\"font-mono text-mono-sm \
+		 text-light-on-surface-variant\">LAND-REPL \
+		 ··················</span></div>",
 		TotalSessions
 	));
 
 	Out.push_str(&format!(
-		"<div class=\"flex flex-col gap-gutter-xs\"><span class=\"font-mono text-mono-sm text-light-on-surface-variant uppercase\">COMMANDS EMITTED</span><span class=\"font-headline text-headline-lg text-light-on-surface tabular-nums\">{}</span><span class=\"font-mono text-mono-sm text-light-on-surface-variant tabular-nums\">{:02} OK / {:02} ERR ·············</span></div>",
+		"<div class=\"flex flex-col gap-gutter-xs\"><span class=\"font-mono \
+		 text-mono-sm text-light-on-surface-variant uppercase\">COMMANDS \
+		 EMITTED</span><span class=\"font-headline text-headline-lg \
+		 text-light-on-surface tabular-nums\">{}</span><span \
+		 class=\"font-mono text-mono-sm text-light-on-surface-variant \
+		 tabular-nums\">{:02} OK / {:02} ERR ·············</span></div>",
 		TotalCommands, OkCount, ErrCount
 	));
 
 	Out.push_str(&format!(
-		"<div class=\"flex flex-col gap-gutter-xs\"><span class=\"font-mono text-mono-sm text-light-on-surface-variant uppercase\">SPANS CAPTURED</span><span class=\"font-headline text-headline-lg text-light-on-surface tabular-nums\">{}</span><span class=\"font-mono text-mono-sm text-light-on-surface-variant\">ROOT {} · STORE {} · REST {} ·········</span></div>",
+		"<div class=\"flex flex-col gap-gutter-xs\"><span class=\"font-mono \
+		 text-mono-sm text-light-on-surface-variant uppercase\">SPANS \
+		 CAPTURED</span><span class=\"font-headline text-headline-lg \
+		 text-light-on-surface tabular-nums\">{}</span><span \
+		 class=\"font-mono text-mono-sm text-light-on-surface-variant\">ROOT \
+		 {} · STORE {} · REST {} ·········</span></div>",
 		TotalSpans, RootCount, StoreSpans, RestSpans
 	));
 
 	Out.push_str(&format!(
-		"<div class=\"flex flex-col gap-gutter-xs\"><span class=\"font-mono text-mono-sm text-light-on-surface-variant uppercase\">MEAN DURATION</span><span class=\"font-headline text-headline-lg text-light-on-surface tabular-nums\">{:.2} MS</span><span class=\"font-mono text-mono-sm text-light-on-surface-variant tabular-nums\">CLOCK {} ·············</span></div></section>",
+		"<div class=\"flex flex-col gap-gutter-xs\"><span class=\"font-mono \
+		 text-mono-sm text-light-on-surface-variant uppercase\">MEAN \
+		 DURATION</span><span class=\"font-headline text-headline-lg \
+		 text-light-on-surface tabular-nums\">{:.2} MS</span><span \
+		 class=\"font-mono text-mono-sm text-light-on-surface-variant \
+		 tabular-nums\">CLOCK {} ·············</span></div></section>",
 		MeanMs, ClockNow
 	));
 
@@ -653,19 +770,32 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 		}
 	}
 
-	Stream.sort_by_key(|(Time, _, _)| std::cmp::Reverse(*Time));
+	Stream.sort_by_key(|(Time, ..)| std::cmp::Reverse(*Time));
 
 	Stream.truncate(12);
 
-	Out.push_str("<section aria-label=\"Live REPL stream\" class=\"flex flex-col gap-gutter-sm\">");
+	Out.push_str(
+		"<section aria-label=\"Live REPL stream\" class=\"flex flex-col \
+		 gap-gutter-sm\">",
+	);
 
 	Out.push_str(&format!(
-		"<div class=\"flex items-center justify-between\"><h2 class=\"font-headline text-headline-md text-light-on-surface uppercase\">Live REPL Stream</h2><span class=\"font-mono text-mono-sm text-light-on-surface-variant tabular-nums\">TAIL -F · {} COMMAND(S)</span></div><div class=\"border-2 border-light-on-surface bg-light-surface p-gutter-lg flex flex-col gap-gutter-xs font-mono text-mono-md\">",
+		"<div class=\"flex items-center justify-between\"><h2 \
+		 class=\"font-headline text-headline-md text-light-on-surface \
+		 uppercase\">Live REPL Stream</h2><span class=\"font-mono \
+		 text-mono-sm text-light-on-surface-variant tabular-nums\">TAIL -F · \
+		 {} COMMAND(S)</span></div><div class=\"border-2 \
+		 border-light-on-surface bg-light-surface p-gutter-lg flex flex-col \
+		 gap-gutter-xs font-mono text-mono-md\">",
 		TotalCommands
 	));
 
 	if Stream.is_empty() {
-		Out.push_str("<div class=\"font-mono text-mono-sm text-light-on-surface-variant\">waiting for commands <span class=\"text-light-on-surface\">▌</span></div>");
+		Out.push_str(
+			"<div class=\"font-mono text-mono-sm \
+			 text-light-on-surface-variant\">waiting for commands <span \
+			 class=\"text-light-on-surface\">▌</span></div>",
+		);
 	}
 
 	for (Time, Trace, Command) in &Stream {
@@ -674,25 +804,34 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 		let Short:String = Trace.chars().take(8).collect();
 
 		let Timing = match Command.Duration.is_empty() {
-			true => match CommandError {
-				true => String::from("ERR"),
+			true => {
+				match CommandError {
+					true => String::from("ERR"),
 
-				false => String::from("OK"),
+					false => String::from("OK"),
+				}
 			},
 
-			false => format!(
-				"{} · {} ms",
-				match CommandError {
-					true => "ERR",
+			false => {
+				format!(
+					"{} · {} ms",
+					match CommandError {
+						true => "ERR",
 
-					false => "OK",
-				},
-				Escape(&Command.Duration)
-			),
+						false => "OK",
+					},
+					Escape(&Command.Duration)
+				)
+			},
 		};
 
 		Out.push_str(&format!(
-			"<div class=\"flex items-baseline justify-between gap-gutter-md{}\"><span class=\"font-mono text-mono-md{}\"><a href=\"/?session={}&filter={}\" class=\"text-light-on-surface-variant hover:underline\">{} · {} </a>land&gt; {} {}</span><span class=\"font-mono text-mono-sm tabular-nums shrink-0{}\">{}</span></div>",
+			"<div class=\"flex items-baseline justify-between \
+			 gap-gutter-md{}\"><span class=\"font-mono text-mono-md{}\"><a \
+			 href=\"/?session={}&filter={}\" \
+			 class=\"text-light-on-surface-variant hover:underline\">{} · {} \
+			 </a>land&gt; {} {}</span><span class=\"font-mono text-mono-sm \
+			 tabular-nums shrink-0{}\">{}</span></div>",
 			match CommandError {
 				true => " bg-light-on-surface text-light-surface px-gutter-xs",
 
@@ -719,7 +858,8 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 
 		if CommandError && !Command.Error.is_empty() {
 			Out.push_str(&format!(
-				"<div class=\"pl-gutter-lg font-mono text-mono-sm text-light-on-surface-variant\">&gt;&gt;&gt; {}</div>",
+				"<div class=\"pl-gutter-lg font-mono text-mono-sm \
+				 text-light-on-surface-variant\">&gt;&gt;&gt; {}</div>",
 				Escape(&Command.Error)
 			));
 		}
@@ -727,17 +867,23 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 
 	Out.push_str("</div></section>");
 
-	Out.push_str("<section aria-label=\"Live REPL terminals\" class=\"flex flex-col gap-gutter-lg\"><div class=\"flex items-center justify-between\"><h2 class=\"font-headline text-headline-md text-light-on-surface uppercase\">REPL Specimen Plates</h2><span class=\"font-mono text-mono-sm text-light-on-surface-variant tabular-nums\">INDEX 01-");
+	Out.push_str(
+		"<section aria-label=\"Live REPL terminals\" class=\"flex flex-col \
+		 gap-gutter-lg\"><div class=\"flex items-center justify-between\"><h2 \
+		 class=\"font-headline text-headline-md text-light-on-surface \
+		 uppercase\">REPL Specimen Plates</h2><span class=\"font-mono \
+		 text-mono-sm text-light-on-surface-variant tabular-nums\">INDEX 01-",
+	);
 
 	Out.push_str(&format!(
-		"{:02} / OTLP STREAM</span></div><ol id=\"sessions\" class=\"grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl\">",
+		"{:02} / OTLP STREAM</span></div><ol id=\"sessions\" class=\"grid \
+		 grid-cols-1 lg:grid-cols-2 gap-gutter-xl\">",
 		TotalSessions
 	));
 
 	for (Index, Session) in Ordered.iter().enumerate() {
-		let Active = Current
-			.map(|Each| Each.Trace == Session.Trace)
-			.unwrap_or(false);
+		let Active =
+			Current.map(|Each| Each.Trace == Session.Trace).unwrap_or(false);
 
 		let Error = Is_Error(Session);
 
@@ -746,14 +892,38 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 		Out.push_str("<li class=\"flex flex-col gap-gutter-sm\">");
 
 		Out.push_str(&format!(
-			"<div class=\"flex items-center justify-between gap-gutter-sm\"><div class=\"flex items-center gap-gutter-sm\"><svg aria-hidden=\"true\" width=\"14\" height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" class=\"text-light-on-surface\"><circle cx=\"7\" cy=\"7\" r=\"5\" stroke=\"currentColor\" stroke-width=\"1.2\"></circle><path d=\"M7 0V14M0 7H14\" stroke=\"currentColor\" stroke-width=\"1.2\"></path></svg><span class=\"font-mono text-mono-sm text-light-on-surface uppercase\">{}</span></div><div aria-hidden=\"true\" class=\"flex items-center gap-0.5\"><span class=\"w-2 h-2.5 bg-light-surface-container-high\"></span><span class=\"w-2 h-2.5 bg-light-outline-variant\"></span><span class=\"w-2 h-2.5 bg-light-outline\"></span><span class=\"w-2 h-2.5 bg-light-on-surface\"></span></div><span class=\"font-mono text-mono-sm text-light-on-surface-variant tabular-nums\">PL. {:02} / {}</span></div>",
+			"<div class=\"flex items-center justify-between \
+			 gap-gutter-sm\"><div class=\"flex items-center \
+			 gap-gutter-sm\"><svg aria-hidden=\"true\" width=\"14\" \
+			 height=\"14\" viewBox=\"0 0 14 14\" fill=\"none\" \
+			 class=\"text-light-on-surface\"><circle cx=\"7\" cy=\"7\" \
+			 r=\"5\" stroke=\"currentColor\" \
+			 stroke-width=\"1.2\"></circle><path d=\"M7 0V14M0 7H14\" \
+			 stroke=\"currentColor\" stroke-width=\"1.2\"></path></svg><span \
+			 class=\"font-mono text-mono-sm text-light-on-surface \
+			 uppercase\">{}</span></div><div aria-hidden=\"true\" \
+			 class=\"flex items-center gap-0.5\"><span class=\"w-2 h-2.5 \
+			 bg-light-surface-container-high\"></span><span class=\"w-2 h-2.5 \
+			 bg-light-outline-variant\"></span><span class=\"w-2 h-2.5 \
+			 bg-light-outline\"></span><span class=\"w-2 h-2.5 \
+			 bg-light-on-surface\"></span></div><span class=\"font-mono \
+			 text-mono-sm text-light-on-surface-variant tabular-nums\">PL. \
+			 {:02} / {}</span></div>",
 			Escape(&Session.Service.to_uppercase()),
 			Index + 1,
-			match Index % 4 { 0 => "A", 1 => "B", 2 => "C", _ => "D" }
+			match Index % 4 {
+				0 => "A",
+				1 => "B",
+				2 => "C",
+				_ => "D",
+			}
 		));
 
 		Out.push_str(&format!(
-			"<a href=\"/?session={}&filter={}\" class=\"block bg-light-surface border-2 {} hover:border-light-on-surface rounded-none p-gutter-lg transition-colors duration-state-change\">",
+			"<a href=\"/?session={}&filter={}\" class=\"block \
+			 bg-light-surface border-2 {} hover:border-light-on-surface \
+			 rounded-none p-gutter-lg transition-colors \
+			 duration-state-change\">",
 			Escape(&Session.Trace),
 			Filter_Query,
 			match Active {
@@ -763,10 +933,16 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 			}
 		));
 
-		Out.push_str("<div class=\"flex flex-col gap-gutter-xs font-mono text-mono-md\">");
+		Out.push_str(
+			"<div class=\"flex flex-col gap-gutter-xs font-mono \
+			 text-mono-md\">",
+		);
 
 		if Cmds.is_empty() {
-			Out.push_str("<div class=\"font-mono text-mono-sm text-light-on-surface-variant\">no commands</div>");
+			Out.push_str(
+				"<div class=\"font-mono text-mono-sm \
+				 text-light-on-surface-variant\">no commands</div>",
+			);
 		}
 
 		for Command in Cmds.iter().take(6) {
@@ -779,27 +955,35 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 			);
 
 			let Timing = match Command.Duration.is_empty() {
-				true => match CommandError {
-					true => String::from("ERR"),
+				true => {
+					match CommandError {
+						true => String::from("ERR"),
 
-					false => String::from("OK"),
+						false => String::from("OK"),
+					}
 				},
 
-				false => format!(
-					"{} · {} ms",
-					match CommandError {
-						true => "ERR",
+				false => {
+					format!(
+						"{} · {} ms",
+						match CommandError {
+							true => "ERR",
 
-						false => "OK",
-					},
-					Escape(&Command.Duration)
-				),
+							false => "OK",
+						},
+						Escape(&Command.Duration)
+					)
+				},
 			};
 
 			Out.push_str(&format!(
-				"<div class=\"flex items-baseline justify-between gap-gutter-md{}\"><span class=\"font-mono text-mono-md{}\">{}</span><span class=\"font-mono text-mono-sm tabular-nums shrink-0{}\">{}</span></div>",
+				"<div class=\"flex items-baseline justify-between \
+				 gap-gutter-md{}\"><span class=\"font-mono \
+				 text-mono-md{}\">{}</span><span class=\"font-mono \
+				 text-mono-sm tabular-nums shrink-0{}\">{}</span></div>",
 				match CommandError {
-					true => " bg-light-on-surface text-light-surface px-gutter-xs",
+					true =>
+						" bg-light-on-surface text-light-surface px-gutter-xs",
 
 					false => "",
 				},
@@ -819,7 +1003,8 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 
 			if CommandError && !Command.Error.is_empty() {
 				Out.push_str(&format!(
-					"<div class=\"pl-gutter-lg font-mono text-mono-sm text-light-on-surface-variant\">&gt;&gt;&gt; {}</div>",
+					"<div class=\"pl-gutter-lg font-mono text-mono-sm \
+					 text-light-on-surface-variant\">&gt;&gt;&gt; {}</div>",
 					Escape(&Command.Error)
 				));
 			}
@@ -827,13 +1012,26 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 
 		Out.push_str("</div></a>");
 
-		Out.push_str("<div class=\"flex flex-col gap-gutter-xs\"><div class=\"flex items-baseline justify-between gap-gutter-sm\">");
+		Out.push_str(
+			"<div class=\"flex flex-col gap-gutter-xs\"><div class=\"flex \
+			 items-baseline justify-between gap-gutter-sm\">",
+		);
 
 		Out.push_str(&format!(
-			"<a href=\"/?session={}&filter={}\" class=\"font-headline text-headline-md text-light-on-surface uppercase hover:underline\">SESSION {}</a><span class=\"font-mono text-mono-sm {} tabular-nums\">Nº {:02} · {}</span></div>",
+			"<a href=\"/?session={}&filter={}\" class=\"font-headline \
+			 text-headline-md text-light-on-surface uppercase \
+			 hover:underline\">SESSION {}</a><span class=\"font-mono \
+			 text-mono-sm {} tabular-nums\">Nº {:02} · {}</span></div>",
 			Escape(&Session.Trace),
 			Filter_Query,
-			Escape(&Session.Trace.chars().take(8).collect::<String>().to_uppercase()),
+			Escape(
+				&Session
+					.Trace
+					.chars()
+					.take(8)
+					.collect::<String>()
+					.to_uppercase()
+			),
 			match Error {
 				true => "text-light-on-surface",
 
@@ -843,16 +1041,21 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 			match Error {
 				true => "ERR",
 
-				false => match Active {
-					true => "ACTIVE",
+				false =>
+					match Active {
+						true => "ACTIVE",
 
-					false => "OK",
-				},
+						false => "OK",
+					},
 			}
 		));
 
 		Out.push_str(&format!(
-			"<div class=\"flex items-center justify-between gap-gutter-sm text-light-on-surface-variant font-mono text-mono-sm tabular-nums\"><span>{} CMD / {} SPAN ······················</span><span>{} · {}</span></div></div></li>",
+			"<div class=\"flex items-center justify-between gap-gutter-sm \
+			 text-light-on-surface-variant font-mono text-mono-sm \
+			 tabular-nums\"><span>{} CMD / {} SPAN \
+			 ······················</span><span>{} · \
+			 {}</span></div></div></li>",
 			Cmds.len(),
 			Session.Spans.len(),
 			match Session.Start > 0 {
@@ -871,73 +1074,141 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 	Out.push_str("</ol>");
 
 	if Ordered.is_empty() {
-		Out.push_str("<div class=\"font-mono text-mono-sm text-light-on-surface-variant\">waiting for telemetry...</div>");
+		Out.push_str(
+			"<div class=\"font-mono text-mono-sm \
+			 text-light-on-surface-variant\">waiting for telemetry...</div>",
+		);
 	}
 
 	Out.push_str("</section>");
 
-	Out.push_str("<section id=\"detail\" aria-label=\"Selected session trace inspector\" class=\"flex flex-col gap-gutter-xl pt-gutter-md\">");
+	Out.push_str(
+		"<section id=\"detail\" aria-label=\"Selected session trace \
+		 inspector\" class=\"flex flex-col gap-gutter-xl pt-gutter-md\">",
+	);
 
 	match Current {
-		None => Out.push_str(
-			"<div class=\"font-mono text-mono-sm text-light-on-surface-variant\">Sessions appear when a REPL emits telemetry (telemetry on) or another Element emits with REPLTelemetry=on.</div>",
-		),
+		None => {
+			Out.push_str(
+				"<div class=\"font-mono text-mono-sm \
+				 text-light-on-surface-variant\">Sessions appear when a REPL \
+				 emits telemetry (telemetry on) or another Element emits with \
+				 REPLTelemetry=on.</div>",
+			)
+		},
 
 		Some(Session) => {
-			Out.push_str("<div class=\"flex flex-wrap items-baseline justify-between gap-gutter-md\"><div class=\"flex flex-col gap-gutter-xs\">");
+			Out.push_str(
+				"<div class=\"flex flex-wrap items-baseline justify-between \
+				 gap-gutter-md\"><div class=\"flex flex-col gap-gutter-xs\">",
+			);
 
 			Out.push_str(&format!(
-				"<h2 class=\"font-headline text-headline-md text-light-on-surface uppercase\">Selected Session · <span class=\"font-mono text-mono-md text-light-on-surface-variant break-all\">{}</span></h2>",
+				"<h2 class=\"font-headline text-headline-md \
+				 text-light-on-surface uppercase\">Selected Session · <span \
+				 class=\"font-mono text-mono-md text-light-on-surface-variant \
+				 break-all\">{}</span></h2>",
 				Escape(&Session.Trace.to_uppercase())
 			));
 
 			Out.push_str(&format!(
-				"<div class=\"flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs text-light-on-surface-variant\"><span class=\"font-mono text-mono-sm text-light-on-surface uppercase\">{}</span>",
+				"<div class=\"flex flex-wrap items-center gap-x-gutter-lg \
+				 gap-y-gutter-xs text-light-on-surface-variant\"><span \
+				 class=\"font-mono text-mono-sm text-light-on-surface \
+				 uppercase\">{}</span>",
 				Escape(&Session.Service.to_uppercase())
 			));
 
 			if Session.Start > 0 {
 				Out.push_str(&format!(
-					"<span class=\"font-mono text-mono-sm tabular-nums\">STARTED {}</span>",
+					"<span class=\"font-mono text-mono-sm \
+					 tabular-nums\">STARTED {}</span>",
 					Clock(Session.Start)
 				));
 			}
 
 			if Session.End > Session.Start {
 				Out.push_str(&format!(
-					"<span class=\"font-mono text-mono-sm tabular-nums\">DURATION {}</span>",
+					"<span class=\"font-mono text-mono-sm \
+					 tabular-nums\">DURATION {}</span>",
 					Millis(Session.Start, Session.End).to_uppercase()
 				));
 			}
 
 			if Session.Root.is_some() {
-				Out.push_str("<span class=\"font-mono text-mono-sm uppercase\">ROOT REPL.SESSION</span>");
+				Out.push_str(
+					"<span class=\"font-mono text-mono-sm uppercase\">ROOT \
+					 REPL.SESSION</span>",
+				);
 			}
 
 			Out.push_str(&format!(
-				"<span class=\"font-mono text-mono-sm tabular-nums\">{} SPAN(S) · {} LOG(S)</span></div></div></div>",
+				"<span class=\"font-mono text-mono-sm tabular-nums\">{} \
+				 SPAN(S) · {} LOG(S)</span></div></div></div>",
 				Session.Spans.len(),
 				Session.Logs.len()
 			));
 
-			Out.push_str("<div class=\"flex flex-col gap-gutter-sm\"><h3 class=\"font-title text-title-md text-light-on-surface uppercase\">Commands</h3>");
+			Out.push_str(
+				"<div class=\"flex flex-col gap-gutter-sm\"><h3 \
+				 class=\"font-title text-title-md text-light-on-surface \
+				 uppercase\">Commands</h3>",
+			);
 
 			let Cmds = Commands(Session);
 
 			if Cmds.is_empty() {
-				Out.push_str("<div class=\"font-mono text-mono-sm text-light-on-surface-variant\">no command records in this trace</div>");
+				Out.push_str(
+					"<div class=\"font-mono text-mono-sm \
+					 text-light-on-surface-variant\">no command records in \
+					 this trace</div>",
+				);
 			} else {
-				Out.push_str("<div class=\"w-full overflow-x-auto bg-light-surface\"><table class=\"w-full border-collapse text-left\"><thead><tr class=\"bg-light-surface-container-low\"><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">time</th><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">command</th><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">args</th><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">outcome</th><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase text-right\">duration</th><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">error</th></tr></thead><tbody>");
+				Out.push_str(
+					"<div class=\"w-full overflow-x-auto \
+					 bg-light-surface\"><table class=\"w-full border-collapse \
+					 text-left\"><thead><tr \
+					 class=\"bg-light-surface-container-low\"><th \
+					 scope=\"col\" class=\"px-gutter-md py-gutter-sm \
+					 font-mono text-mono-sm text-light-on-surface-variant \
+					 uppercase\">time</th><th scope=\"col\" \
+					 class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm \
+					 text-light-on-surface-variant \
+					 uppercase\">command</th><th scope=\"col\" \
+					 class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm \
+					 text-light-on-surface-variant uppercase\">args</th><th \
+					 scope=\"col\" class=\"px-gutter-md py-gutter-sm \
+					 font-mono text-mono-sm text-light-on-surface-variant \
+					 uppercase\">outcome</th><th scope=\"col\" \
+					 class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm \
+					 text-light-on-surface-variant uppercase \
+					 text-right\">duration</th><th scope=\"col\" \
+					 class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm \
+					 text-light-on-surface-variant \
+					 uppercase\">error</th></tr></thead><tbody>",
+				);
 
 				for Command in Cmds {
 					let CommandError = Command.Outcome == "error";
 
 					Out.push_str(&format!(
-						"<tr class=\"{}\"><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md{} tabular-nums\">{}</td><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md{}\">{}</td><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md{}\">{}</td><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md{}\">{}</td><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md{} tabular-nums text-right\">{}</td><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md{}\">{}</td></tr>",
+						"<tr class=\"{}\"><td class=\"px-gutter-md \
+						 py-gutter-sm font-mono text-mono-md{} \
+						 tabular-nums\">{}</td><td class=\"px-gutter-md \
+						 py-gutter-sm font-mono text-mono-md{}\">{}</td><td \
+						 class=\"px-gutter-md py-gutter-sm font-mono \
+						 text-mono-md{}\">{}</td><td class=\"px-gutter-md \
+						 py-gutter-sm font-mono text-mono-md{}\">{}</td><td \
+						 class=\"px-gutter-md py-gutter-sm font-mono \
+						 text-mono-md{} tabular-nums text-right\">{}</td><td \
+						 class=\"px-gutter-md py-gutter-sm font-mono \
+						 text-mono-md{}\">{}</td></tr>",
 						match CommandError {
 							true => "bg-light-on-surface text-light-surface",
 
-							false => "hover:bg-light-surface-container-low transition-colors duration-state-change",
+							false =>
+								"hover:bg-light-surface-container-low \
+								 transition-colors duration-state-change",
 						},
 						match CommandError {
 							true => "",
@@ -971,7 +1242,8 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 						match Command.Duration.is_empty() {
 							true => String::new(),
 
-							false => format!("{} ms", Escape(&Command.Duration)),
+							false =>
+								format!("{} ms", Escape(&Command.Duration)),
 						},
 						match CommandError {
 							true => "",
@@ -996,24 +1268,57 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 			Logs.sort_by_key(|Each| Each.Time);
 
 			Out.push_str(&format!(
-				"<div class=\"flex flex-col gap-gutter-sm\"><h3 class=\"font-title text-title-md text-light-on-surface uppercase\">Logs <span class=\"font-mono text-mono-sm text-light-on-surface-variant normal-case\">({} record(s) · all services)</span></h3>",
+				"<div class=\"flex flex-col gap-gutter-sm\"><h3 \
+				 class=\"font-title text-title-md text-light-on-surface \
+				 uppercase\">Logs <span class=\"font-mono text-mono-sm \
+				 text-light-on-surface-variant normal-case\">({} record(s) · \
+				 all services)</span></h3>",
 				Logs.len()
 			));
 
 			if Logs.is_empty() {
-				Out.push_str("<div class=\"font-mono text-mono-sm text-light-on-surface-variant\">no log records in this trace</div>");
+				Out.push_str(
+					"<div class=\"font-mono text-mono-sm \
+					 text-light-on-surface-variant\">no log records in this \
+					 trace</div>",
+				);
 			} else {
-				Out.push_str("<div class=\"w-full overflow-x-auto bg-light-surface\"><table class=\"w-full border-collapse text-left\"><thead><tr class=\"bg-light-surface-container-low\"><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">time</th><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">severity</th><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">service</th><th scope=\"col\" class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase\">body</th></tr></thead><tbody>");
+				Out.push_str(
+					"<div class=\"w-full overflow-x-auto \
+					 bg-light-surface\"><table class=\"w-full border-collapse \
+					 text-left\"><thead><tr \
+					 class=\"bg-light-surface-container-low\"><th \
+					 scope=\"col\" class=\"px-gutter-md py-gutter-sm \
+					 font-mono text-mono-sm text-light-on-surface-variant \
+					 uppercase\">time</th><th scope=\"col\" \
+					 class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm \
+					 text-light-on-surface-variant \
+					 uppercase\">severity</th><th scope=\"col\" \
+					 class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm \
+					 text-light-on-surface-variant \
+					 uppercase\">service</th><th scope=\"col\" \
+					 class=\"px-gutter-md py-gutter-sm font-mono text-mono-sm \
+					 text-light-on-surface-variant \
+					 uppercase\">body</th></tr></thead><tbody>",
+				);
 
 				for Log in Logs {
 					let LogError = Log.Severity == "ERROR";
 
 					Out.push_str(&format!(
-						"<tr class=\"{}\"><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md{} tabular-nums\">{}</td><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md\">{}</td><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md{}\">{}</td><td class=\"px-gutter-md py-gutter-sm font-mono text-mono-md\">{}</td></tr>",
+						"<tr class=\"{}\"><td class=\"px-gutter-md \
+						 py-gutter-sm font-mono text-mono-md{} \
+						 tabular-nums\">{}</td><td class=\"px-gutter-md \
+						 py-gutter-sm font-mono text-mono-md\">{}</td><td \
+						 class=\"px-gutter-md py-gutter-sm font-mono \
+						 text-mono-md{}\">{}</td><td class=\"px-gutter-md \
+						 py-gutter-sm font-mono text-mono-md\">{}</td></tr>",
 						match LogError {
 							true => "bg-light-on-surface text-light-surface",
 
-							false => "hover:bg-light-surface-container-low transition-colors duration-state-change",
+							false =>
+								"hover:bg-light-surface-container-low \
+								 transition-colors duration-state-change",
 						},
 						match LogError {
 							true => "",
@@ -1038,22 +1343,31 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 			Out.push_str("</div>");
 
 			Out.push_str(&format!(
-				"<div class=\"flex flex-col gap-gutter-sm\"><div class=\"flex items-center justify-between\"><h3 class=\"font-title text-title-md text-light-on-surface uppercase\">Spans</h3><span class=\"font-mono text-mono-sm text-light-on-surface-variant tabular-nums\">0.00 MS - {}</span></div><div class=\"bg-light-surface py-gutter-sm flex flex-col gap-gutter-sm\">",
+				"<div class=\"flex flex-col gap-gutter-sm\"><div class=\"flex \
+				 items-center justify-between\"><h3 class=\"font-title \
+				 text-title-md text-light-on-surface \
+				 uppercase\">Spans</h3><span class=\"font-mono text-mono-sm \
+				 text-light-on-surface-variant tabular-nums\">0.00 MS - \
+				 {}</span></div><div class=\"bg-light-surface py-gutter-sm \
+				 flex flex-col gap-gutter-sm\">",
 				Millis(Session.Start, Session.End).to_uppercase()
 			));
 
 			let SpanBase =
-				std::cmp::max(1, Session.End.saturating_sub(Session.Start)) as f64;
+				std::cmp::max(1, Session.End.saturating_sub(Session.Start))
+					as f64;
 
 			for SpanRow in &Session.Spans {
 				let SpanError = SpanRow.Error.is_some() || SpanRow.Status == 2;
 
-				let Left = ((SpanRow.Start.saturating_sub(Session.Start) as f64)
+				let Left = ((SpanRow.Start.saturating_sub(Session.Start)
+					as f64)
 					/ SpanBase
 					* 100.0)
 					.clamp(0.0, 99.8);
 
-				let Width = ((SpanRow.End.saturating_sub(SpanRow.Start) as f64)
+				let Width = ((SpanRow.End.saturating_sub(SpanRow.Start)
+					as f64)
 					/ SpanBase
 					* 100.0)
 					.clamp(0.2, 100.0 - Left);
@@ -1063,7 +1377,8 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 				let mut Parent = SpanRow.Parent.clone();
 
 				while !Parent.is_empty() && Depth < 8 {
-					match Session.Spans.iter().find(|Each| Each.Span == Parent) {
+					match Session.Spans.iter().find(|Each| Each.Span == Parent)
+					{
 						Some(Found) => {
 							Depth += 1;
 
@@ -1075,7 +1390,18 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 				}
 
 				Out.push_str(&format!(
-					"<div class=\"grid grid-cols-1 sm:grid-cols-[14rem_1fr_5.5rem] items-center gap-gutter-md\"><div class=\"font-mono text-mono-md text-light-on-surface truncate\" title=\"{}\" style=\"padding-left:{}px\">{}{}<span class=\"text-light-on-surface-variant\"> {}</span></div><div class=\"h-3 bg-light-surface-container rounded-none relative overflow-hidden\"><div class=\"absolute top-0 bottom-0 {} rounded-none\" style=\"left: {:.2}%; width: {:.2}%;\"></div></div><div class=\"font-mono text-mono-sm{} text-right tabular-nums\">{}</div>",
+					"<div class=\"grid grid-cols-1 \
+					 sm:grid-cols-[14rem_1fr_5.5rem] items-center \
+					 gap-gutter-md\"><div class=\"font-mono text-mono-md \
+					 text-light-on-surface truncate\" title=\"{}\" \
+					 style=\"padding-left:{}px\">{}{}<span \
+					 class=\"text-light-on-surface-variant\"> \
+					 {}</span></div><div class=\"h-3 \
+					 bg-light-surface-container rounded-none relative \
+					 overflow-hidden\"><div class=\"absolute top-0 bottom-0 \
+					 {} rounded-none\" style=\"left: {:.2}%; width: \
+					 {:.2}%;\"></div></div><div class=\"font-mono \
+					 text-mono-sm{} text-right tabular-nums\">{}</div>",
 					Escape(&SpanRow.Name),
 					Depth * 12,
 					Escape(&SpanRow.Name),
@@ -1088,13 +1414,15 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 					match SpanError {
 						true => "bg-light-on-surface",
 
-						false => match SpanRow.Service.as_str() {
-							"land-editor-maintain" => "bg-light-outline",
+						false =>
+							match SpanRow.Service.as_str() {
+								"land-editor-maintain" => "bg-light-outline",
 
-							"land-editor-store" => "bg-light-outline-variant",
+								"land-editor-store" =>
+									"bg-light-outline-variant",
 
-							_ => "bg-light-primary-container",
-						},
+								_ => "bg-light-primary-container",
+							},
 					},
 					Left,
 					Width,
@@ -1108,7 +1436,9 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 
 				if let Some(Why) = &SpanRow.Error {
 					Out.push_str(&format!(
-						"<div class=\"sm:col-span-3 font-mono text-mono-sm text-light-on-surface-variant pl-gutter-md\">&gt;&gt;&gt; error: {}</div>",
+						"<div class=\"sm:col-span-3 font-mono text-mono-sm \
+						 text-light-on-surface-variant \
+						 pl-gutter-md\">&gt;&gt;&gt; error: {}</div>",
 						Escape(Why)
 					));
 				}
@@ -1118,13 +1448,31 @@ fn Render_Main(Ordered:&[Session], Current:Option<&Session>, Filter:&str) -> Str
 
 			Out.push_str("</div></div>");
 
-			Out.push_str("<div class=\"flex flex-col gap-gutter-sm\"><div class=\"flex items-center justify-between\"><h3 class=\"font-title text-title-md text-light-on-surface uppercase\">Span Attributes</h3><span class=\"font-mono text-mono-sm text-light-on-surface-variant\">NATIVE &lt;DETAILS&gt; · ZERO JS</span></div><div class=\"flex flex-col gap-gutter-xs\">");
+			Out.push_str(
+				"<div class=\"flex flex-col gap-gutter-sm\"><div class=\"flex \
+				 items-center justify-between\"><h3 class=\"font-title \
+				 text-title-md text-light-on-surface uppercase\">Span \
+				 Attributes</h3><span class=\"font-mono text-mono-sm \
+				 text-light-on-surface-variant\">NATIVE &lt;DETAILS&gt; · \
+				 ZERO JS</span></div><div class=\"flex flex-col \
+				 gap-gutter-xs\">",
+			);
 
 			for SpanRow in &Session.Spans {
 				let SpanError = SpanRow.Error.is_some() || SpanRow.Status == 2;
 
 				Out.push_str(&format!(
-					"<details class=\"group bg-light-surface-container-low rounded-none px-gutter-md py-gutter-sm\"><summary class=\"flex items-center justify-between cursor-pointer list-none select-none text-light-on-surface\"><span class=\"font-mono text-mono-md\">{} · {}{}</span><span aria-hidden=\"true\" class=\"material-symbols-outlined text-light-on-surface-variant text-title-md group-open:rotate-180 transition-transform duration-surface-enter\">expand_more</span></summary><div class=\"mt-gutter-sm pt-gutter-sm flex flex-col gap-gutter-xs\">",
+					"<details class=\"group bg-light-surface-container-low \
+					 rounded-none px-gutter-md py-gutter-sm\"><summary \
+					 class=\"flex items-center justify-between cursor-pointer \
+					 list-none select-none text-light-on-surface\"><span \
+					 class=\"font-mono text-mono-md\">{} · {}{}</span><span \
+					 aria-hidden=\"true\" class=\"material-symbols-outlined \
+					 text-light-on-surface-variant text-title-md \
+					 group-open:rotate-180 transition-transform \
+					 duration-surface-enter\">expand_more</span></\
+					 summary><div class=\"mt-gutter-sm pt-gutter-sm flex \
+					 flex-col gap-gutter-xs\">",
 					Escape(&SpanRow.Name),
 					Escape(&SpanRow.Span.chars().take(8).collect::<String>()),
 					match SpanError {
@@ -1181,10 +1529,8 @@ async fn main() {
 async fn home(cx:&Cx) -> Result<impl View> {
 	let Query = query_params::<Query>(cx).ok();
 
-	let Filter = Query
-		.as_ref()
-		.and_then(|Each| Each.filter.clone())
-		.unwrap_or_default();
+	let Filter =
+		Query.as_ref().and_then(|Each| Each.filter.clone()).unwrap_or_default();
 
 	let Selected = Query
 		.as_ref()
@@ -1199,6 +1545,7 @@ async fn home(cx:&Cx) -> Result<impl View> {
 				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 				<title>"Land REPL - live telemetry"</title>
 				topcoat::runtime::script()
+
 				<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
 				<script id="tailwind-config">(Unescaped::new_unchecked(TAILWIND))</script>
 				<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -1276,6 +1623,7 @@ async fn home(cx:&Cx) -> Result<impl View> {
 						Changed.recv().await.ok();
 					}
 				})
+
 			</body>
 		</html>
 	})
@@ -1286,11 +1634,14 @@ async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
 	match serde_json::from_slice::<Value>(&Body) {
 		Ok(Parsed) => Ingest_Logs(&Parsed),
 
-		Err(Why) => eprintln!(
-			"REPLViewer: /v1/logs body is not JSON ({Why}); {} bytes, prefix {:?}",
-			Body.len(),
-			String::from_utf8_lossy(&Body[..Body.len().min(24)])
-		),
+		Err(Why) => {
+			eprintln!(
+				"REPLViewer: /v1/logs body is not JSON ({Why}); {} bytes, \
+				 prefix {:?}",
+				Body.len(),
+				String::from_utf8_lossy(&Body[..Body.len().min(24)])
+			)
+		},
 	}
 
 	Ok(String::from("ok"))
@@ -1301,11 +1652,14 @@ async fn traces(cx:&Cx, Body:Bytes) -> Result<String> {
 	match serde_json::from_slice::<Value>(&Body) {
 		Ok(Parsed) => Ingest_Spans(&Parsed),
 
-		Err(Why) => eprintln!(
-			"REPLViewer: /v1/traces body is not JSON ({Why}); {} bytes, prefix {:?}",
-			Body.len(),
-			String::from_utf8_lossy(&Body[..Body.len().min(24)])
-		),
+		Err(Why) => {
+			eprintln!(
+				"REPLViewer: /v1/traces body is not JSON ({Why}); {} bytes, \
+				 prefix {:?}",
+				Body.len(),
+				String::from_utf8_lossy(&Body[..Body.len().min(24)])
+			)
+		},
 	}
 
 	Ok(String::from("ok"))

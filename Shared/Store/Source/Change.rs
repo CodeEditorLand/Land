@@ -2,23 +2,26 @@
 //!
 //! ## What this is
 //!
-//! The `Change` journal: one row per landed edit to Land source (hand-written Rust or
-//! generated) - the path, before/after digests, what the owner requested (the predicate),
-//! and the gate that verified it. Rows are upserted by `Path@After`, so the journal
-//! grows with every edit and never rewrites an earlier one.
+//! The `Change` journal: one row per landed edit to Land source (hand-written
+//! Rust or generated) - the path, before/after digests, what the owner
+//! requested (the predicate), and the gate that verified it. Rows are upserted
+//! by `Path@After`, so the journal grows with every edit and never rewrites an
+//! earlier one.
 //!
 //! ## Why it exists
 //!
-//! The derivation journal records what was derived from VSCode; requirements record
-//! what must hold of the helpers. Neither recorded edits to the build inputs themselves
-//! (`Store/Source/Library.rs`, `Model.rs`, ...). This closes the asymmetry: generated
-//! files carried a provenance banner, hand-written Rust carried nothing.
+//! The derivation journal records what was derived from VSCode; requirements
+//! record what must hold of the helpers. Neither recorded edits to the build
+//! inputs themselves (`Store/Source/Library.rs`, `Model.rs`, ...). This closes
+//! the asymmetry: generated files carried a provenance banner, hand-written
+//! Rust carried nothing.
 //!
 //! ## What it refuses
 //!
-//! - A change without a path or an after digest: refused, because it names nothing.
-//! - Anything but the request: the journal records what the owner requested, nothing
-//!   about a person.
+//! - A change without a path or an after digest: refused, because it names
+//!   nothing.
+//! - Anything but the request: the journal records what the owner requested,
+//!   nothing about a person.
 //! - A row that does not decode: reported with its key, never skipped.
 
 use std::path::Path;
@@ -34,7 +37,8 @@ pub const SCHEMA:&str = "Land.Knowledge.Change/dev";
 /// One landed edit to Land source.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Type {
-	/// The path relative to the Land root (e.g. `Shared/Store/Source/Library.rs`).
+	/// The path relative to the Land root (e.g.
+	/// `Shared/Store/Source/Library.rs`).
 	pub Path:String,
 
 	/// The digest of the file before the edit, or `unrecorded`/`absent`.
@@ -59,9 +63,7 @@ pub struct Type {
 
 impl Type {
 	/// The store key: one journal entry per path and after digest.
-	pub fn Key(&self) -> String {
-		format!("{}@{}", self.Path, self.After)
-	}
+	pub fn Key(&self) -> String { format!("{}@{}", self.Path, self.After) }
 }
 
 /// Append (upsert) change records to the journal.
@@ -77,10 +79,13 @@ pub fn Write(Store:&Path, Changes:&[Type]) -> Result<usize, String> {
 
 		for Each in Changes {
 			if Each.Path.is_empty() || Each.After.is_empty() {
-				return Err(String::from("a change needs a path and an after digest"));
+				return Err(String::from(
+					"a change needs a path and an after digest",
+				));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -112,8 +117,9 @@ pub fn Write(Store:&Path, Changes:&[Type]) -> Result<usize, String> {
 
 /// Record one edit with the after digest computed from the file at `Root/Path`.
 ///
-/// The reusable helper: any crate or Element in the monorepo calls this after an edit
-/// (or its build step does), so the change journal needs no separate digest tool.
+/// The reusable helper: any crate or Element in the monorepo calls this after
+/// an edit (or its build step does), so the change journal needs no separate
+/// digest tool.
 pub fn Landed(
 	Store:&Path,
 
@@ -158,8 +164,8 @@ pub fn Landed(
 	)
 }
 
-/// Rewrite every stored row in the current shape (drops legacy fields from the stored
-/// JSON; the key stays `Path@After`).
+/// Rewrite every stored row in the current shape (drops legacy fields from the
+/// stored JSON; the key stays `Path@After`).
 pub fn Normalise(Store:&Path) -> Result<usize, String> {
 	let Rows = Read(Store)?;
 
@@ -175,7 +181,9 @@ pub fn Normalise(Store:&Path) -> Result<usize, String> {
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -183,7 +191,8 @@ pub fn Normalise(Store:&Path) -> Result<usize, String> {
 		}
 
 		for One in &Rows {
-			let Bytes = serde_json::to_vec(One).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(One).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(One.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -214,14 +223,22 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("change `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("change `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}
 	}
 
-	Out.sort_by(|A, B| (A.At.clone(), A.Path.clone(), A.After.clone()).cmp(&(B.At.clone(), B.Path.clone(), B.After.clone())));
+	Out.sort_by(|A, B| {
+		(A.At.clone(), A.Path.clone(), A.After.clone()).cmp(&(
+			B.At.clone(),
+			B.Path.clone(),
+			B.After.clone(),
+		))
+	});
 
 	Ok(Out)
 }

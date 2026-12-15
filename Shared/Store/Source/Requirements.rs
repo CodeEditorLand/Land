@@ -118,37 +118,63 @@ pub const Specs:&[Spec] = &[
 	},
 	Spec {
 		Id:"Rail_Coverage",
+
 		Subject:"Shared/Store::Rail",
+
 		Predicate:"Every_Compiled_Capability_Has_Rail_And_Cfg_Subscription",
-		Expected:"Capability/<Id> rail exists; a Cfg subscription names its flag; Reduce is pure and idempotent",
+
+		Expected:"Capability/<Id> rail exists; a Cfg subscription names its \
+		          flag; Reduce is pure and idempotent",
+
 		Gate:"cargo test -p Store",
 	},
 	Spec {
 		Id:"Compiled_Absence",
+
 		Subject:"Shared/Store::Manifest",
+
 		Predicate:"Absent_Capability_Is_Forbidden_In_Binary",
-		Expected:"Compiled capability absent from a composition => its tokens, route ids and handler names are forbidden; Scan_Binary names any hit",
+
+		Expected:"Compiled capability absent from a composition => its \
+		          tokens, route ids and handler names are forbidden; \
+		          Scan_Binary names any hit",
+
 		Gate:"cargo test -p Store",
 	},
 	Spec {
 		Id:"Route_Ownership",
+
 		Subject:"Shared/Store::Route",
+
 		Predicate:"Every_Route_Names_Owner_Handler_Capability",
-		Expected:"command -> handler, owner and required capability (empty when always present)",
+
+		Expected:"command -> handler, owner and required capability (empty \
+		          when always present)",
+
 		Gate:"cargo test -p Store",
 	},
 	Spec {
 		Id:"Machines_Declared",
+
 		Subject:"Shared/Store::Machine",
+
 		Predicate:"Transitions_Gated",
-		Expected:"every transition names a guard; Advance refuses an event with no transition",
+
+		Expected:"every transition names a guard; Advance refuses an event \
+		          with no transition",
+
 		Gate:"cargo test -p Store",
 	},
 	Spec {
 		Id:"Source_Change_Recorded",
+
 		Subject:"Shared/Store::Change",
+
 		Predicate:"Every_Landed_Edit_Is_A_Row",
-		Expected:"path, before/after digest, the predicate (what the owner requested), gate and verdict in the Change journal",
+
+		Expected:"path, before/after digest, the predicate (what the owner \
+		          requested), gate and verdict in the Change journal",
+
 		Gate:"store change",
 	},
 	Spec {
@@ -158,7 +184,8 @@ pub const Specs:&[Spec] = &[
 
 		Predicate:"No_Domain_Knowledge",
 
-		Expected:"no domain-specific decorator or channel grammar in Store code",
+		Expected:"no domain-specific decorator or channel grammar in Store \
+		          code",
 
 		Gate:"cargo test -p Store",
 	},

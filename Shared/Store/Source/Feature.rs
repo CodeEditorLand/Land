@@ -2,15 +2,15 @@
 //!
 //! ## What this is
 //!
-//! `Feature` rows: `{ Id, Element, Capability, Reducer, Macro, Checks, Rails }` - one
-//! authored row per feature tying together the capability, the reducer that reduces
-//! it, the macro that expands it and the rails it owns.
+//! `Feature` rows: `{ Id, Element, Capability, Reducer, Macro, Checks, Rails }`
+//! - one authored row per feature tying together the capability, the reducer
+//! that reduces it, the macro that expands it and the rails it owns.
 //!
 //! ## Why it exists
 //!
-//! A feature is more than a capability id: it names its owner, its reducer, its macro
-//! and its checks. The REPL and the gates read features from the store; the
-//! implementation stays in the Element.
+//! A feature is more than a capability id: it names its owner, its reducer, its
+//! macro and its checks. The REPL and the gates read features from the store;
+//! the implementation stays in the Element.
 //!
 //! ## What it refuses
 //!
@@ -43,25 +43,29 @@ pub struct Type {
 
 	pub Rails:Vec<String>,
 
-	/// The VSCode declaration (`module#Name`) that powers this feature; empty is a
-	/// hole: no declaration with the capability's name (or its `I`-prefixed form)
-	/// exists in the Schema table.
+	/// The VSCode declaration (`module#Name`) that powers this feature; empty
+	/// is a hole: no declaration with the capability's name (or its
+	/// `I`-prefixed form) exists in the Schema table.
 	#[serde(default)]
 	pub Type:String,
 }
 
 impl Type {
-	pub fn Key(&self) -> String {
-		self.Id.clone()
-	}
+	pub fn Key(&self) -> String { self.Id.clone() }
 }
 
-/// Meaning-aware aliases: a capability id that has no declaration of its own name
-/// maps to the VSCode type that carries the same meaning.
+/// Meaning-aware aliases: a capability id that has no declaration of its own
+/// name maps to the VSCode type that carries the same meaning.
 pub const Type_Aliases:&[(&str, &[&str])] = &[
 	("CommandRelay", &["ICommandService"]),
-	("DocumentService", &["IFileService", "ITextFileService", "IDocumentService"]),
-	("Window", &["IWindowsMainService", "IWindowState", "IWindowConfiguration"]),
+	(
+		"DocumentService",
+		&["IFileService", "ITextFileService", "IDocumentService"],
+	),
+	(
+		"Window",
+		&["IWindowsMainService", "IWindowState", "IWindowConfiguration"],
+	),
 ];
 
 /// Derive Feature rows from the VSCode declarations (`Store::Schema`) and the
@@ -88,14 +92,16 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 			.iter()
 			.find_map(|Alias| Schema.iter().find(|Each| Each.Name == *Alias))
 			.or_else(|| {
-				Schema
-					.iter()
-					.find(|Each| Each.Name == Capability.Id || Each.Name == format!("I{}", Capability.Id))
+				Schema.iter().find(|Each| {
+					Each.Name == Capability.Id
+						|| Each.Name == format!("I{}", Capability.Id)
+				})
 			})
 			.or_else(|| {
-				Schema
-					.iter()
-					.find(|Each| Each.Name == format!("{}Service", Capability.Id) || Each.Name == format!("I{}Service", Capability.Id))
+				Schema.iter().find(|Each| {
+					Each.Name == format!("{}Service", Capability.Id)
+						|| Each.Name == format!("I{}Service", Capability.Id)
+				})
 			});
 
 		let (Type, Element) = match Found {
@@ -116,9 +122,12 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 			None => (String::new(), Capability.Provided_By.clone()),
 		};
 
-		let mut Rails:Vec<String> = vec![format!("Capability/{}", Capability.Id)];
+		let mut Rails:Vec<String> =
+			vec![format!("Capability/{}", Capability.Id)];
 
-		for Route in Routes.iter().filter(|Each| Each.Capability == Capability.Id) {
+		for Route in
+			Routes.iter().filter(|Each| Each.Capability == Capability.Id)
+		{
 			Rails.push(format!("Route/{}", Route.Command));
 		}
 
@@ -131,7 +140,10 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 
 			Reducer:String::from("Rail::Reduce"),
 
-			Macro:format!("{}/Macro", if Element.is_empty() { "Unknown" } else { &Element }),
+			Macro:format!(
+				"{}/Macro",
+				if Element.is_empty() { "Unknown" } else { &Element }
+			),
 
 			Checks:vec![String::from("Rails_Current")],
 
@@ -158,7 +170,9 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -166,11 +180,17 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 		}
 
 		for Each in Rows {
-			if Each.Id.is_empty() || Each.Element.is_empty() || Each.Capability.is_empty() {
-				return Err(String::from("a feature needs an id, an element and a capability"));
+			if Each.Id.is_empty()
+				|| Each.Element.is_empty()
+				|| Each.Capability.is_empty()
+			{
+				return Err(String::from(
+					"a feature needs an id, an element and a capability",
+				));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -194,8 +214,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("feature `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("feature `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}

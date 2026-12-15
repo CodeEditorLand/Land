@@ -3,15 +3,15 @@
 //! ## What this is
 //!
 //! The `Composition` table: one authored row per composition (`Desktop+Sky`,
-//! `Headless`, ...) listing the capabilities it provides. A composition selects which
-//! generated cfg flags are on, which routes are compiled and which tokens are
-//! forbidden in its binary.
+//! `Headless`, ...) listing the capabilities it provides. A composition selects
+//! which generated cfg flags are on, which routes are compiled and which tokens
+//! are forbidden in its binary.
 //!
 //! ## Why it exists
 //!
-//! "Not necessary at all" is a property of a composition, not of the source. As a
-//! record, the selected composition is the single input to cfg generation, route
-//! tables and the expected compile manifest.
+//! "Not necessary at all" is a property of a composition, not of the source. As
+//! a record, the selected composition is the single input to cfg generation,
+//! route tables and the expected compile manifest.
 //!
 //! ## What it refuses
 //!
@@ -37,9 +37,7 @@ pub struct Type {
 }
 
 impl Type {
-	pub fn Key(&self) -> String {
-		self.Id.clone()
-	}
+	pub fn Key(&self) -> String { self.Id.clone() }
 }
 
 /// The authored compositions.
@@ -76,7 +74,9 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter_map(|Each| {
+				Each.ok().map(|(Key, _)| Key.value().to_string())
+			})
 			.collect();
 
 		for Key in Keys {
@@ -88,7 +88,8 @@ pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
 				return Err(String::from("a composition needs an id"));
 			}
 
-			let Bytes = serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
 
 			At.insert(Each.Key().as_str(), Bytes.as_slice())
 				.map_err(|Each| format!("{Each}"))?;
@@ -137,8 +138,10 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 		for Each in At.iter().map_err(|Problem| format!("{Problem}"))? {
 			let (Key, Bytes) = Each.map_err(|Problem| format!("{Problem}"))?;
 
-			let One:Type = serde_json::from_slice(Bytes.value())
-				.map_err(|Problem| format!("composition `{}`: {Problem}", Key.value()))?;
+			let One:Type =
+				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+					format!("composition `{}`: {Problem}", Key.value())
+				})?;
 
 			Out.push(One);
 		}
@@ -151,5 +154,6 @@ pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
 
 /// Whether a composition provides a capability.
 pub fn Provides(Composition:&Type, Capability:&str) -> bool {
-	Capability.is_empty() || Composition.Capabilities.iter().any(|Each| Each == Capability)
+	Capability.is_empty()
+		|| Composition.Capabilities.iter().any(|Each| Each == Capability)
 }
