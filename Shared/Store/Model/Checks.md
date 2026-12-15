@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `92192cb4df91c7944aeb1140975c741fbd68937b745ca4ac4f412f651bf97328`
+digest: `43f5a14c74265e64ec94ccc6db15ac4ed1f58846145653425587c68f7443d16c`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -11,6 +11,7 @@ digest: `92192cb4df91c7944aeb1140975c741fbd68937b745ca4ac4f412f651bf97328`
 | Check_Consistent | Shared/Store::Check | Error | the Check table equals Check::Defaults() ids |
 | Composition_Consistent | Shared/Store::Composition | Error | every composition has an id and capabilities, and names existing capabilities |
 | Delta_Consistent | Shared/Store::Delta | Error | every delta names a state and advances its version |
+| Element_Changes_Projection_Current | Shared/Store::Projector | Error | every Element with a Model directory has a Model/Changes.md headed for that Element |
 | Env_Consistent | Shared/Store::Env | Error | every env key names a key, its profiles, a reader and a verdict |
 | Error_Consistent | Shared/Store::Error | Error | every error contract has id, boundary, kind, code, when, recovery and gate |
 | Event_Consistent | Shared/Store::Event | Error | every state event names a service, an event, a signature and a module |
