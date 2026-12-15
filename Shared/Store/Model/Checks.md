@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `dac7205a64eb9131b75343abfe8a75df097bda40918e4c528f9c4f081f8a3e99`
+digest: `6b5385f5f401fb67b8932c87fc8bab878f7e7ea9463fb61b35d301338c4ae7b4`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -11,6 +11,7 @@ digest: `dac7205a64eb9131b75343abfe8a75df097bda40918e4c528f9c4f081f8a3e99`
 | Check_Consistent | Shared/Store::Check | Error | the Check table equals Check::Defaults() ids |
 | Composition_Consistent | Shared/Store::Composition | Error | every composition has an id and capabilities, and names existing capabilities |
 | Error_Consistent | Shared/Store::Error | Error | every error contract has id, boundary, kind, code, when, recovery and gate |
+| Event_Consistent | Shared/Store::Event | Error | every state event names a service, an event, a signature and a module |
 | Every_Check_Has_An_Evaluator | Shared/Store::Check | Error | every declared check id has an evaluator in Check::Run |
 | Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | Every_Family_Has_A_Consistent_Check | Shared/Store::Family | Error | every declared family has a derived consistent check in the Check table |
@@ -25,5 +26,6 @@ digest: `dac7205a64eb9131b75343abfe8a75df097bda40918e4c528f9c4f081f8a3e99`
 | Requirement_Consistent | Shared/Store::Requirement | Error | every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived) |
 | Route_Consistent | Shared/Store::Route | Error | every route names a handler and owner, and an existing capability when set |
 | Selection_Consistent | Shared/Store::Selection | Error | every selection has an id and a composition |
+| StateFamily_Consistent | Shared/Store::StateFamily | Error | every state family has a name, a module and at least one member |
 | Subscription_Consistent | Shared/Store::Subscription | Error | every compiled capability has a rail and a Cfg subscription |
 | Terminal_Consistent | Shared/Store::Terminal | Error | every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps |
