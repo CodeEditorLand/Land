@@ -65,6 +65,7 @@ pub fn Bytes(
 /// store read keeps naming the record it could not read.
 pub fn Parse<T, F>(
 	Rows:Vec<(String, Vec<u8>)>,
+
 	Fault:F,
 ) -> Result<Vec<T>, String>
 where

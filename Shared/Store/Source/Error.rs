@@ -137,10 +137,15 @@ pub fn Defaults() -> Vec<Type> {
 
 fn Row(
 	Id:&str,
+
 	Boundary:&str,
+
 	Kind:&str,
+
 	Code:&str,
+
 	When:&str,
+
 	Recovery:&str,
 ) -> Type {
 	Type {

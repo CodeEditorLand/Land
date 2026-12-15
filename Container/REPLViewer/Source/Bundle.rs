@@ -52,7 +52,8 @@ fn main() {
 		},
 	};
 
-	let Config = topcoat_asset::BundlerConfig::new().cache_dir(Out.join(".cache"));
+	let Config =
+		topcoat_asset::BundlerConfig::new().cache_dir(Out.join(".cache"));
 
 	let Bundler = topcoat_asset::Bundler::new(&Config);
 

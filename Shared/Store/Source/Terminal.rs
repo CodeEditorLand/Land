@@ -203,10 +203,15 @@ pub fn Defaults() -> Vec<Type> {
 
 fn Row(
 	Id:&str,
+
 	Owner:&str,
+
 	Kind:&str,
+
 	Trigger:&str,
+
 	Code:&str,
+
 	Cleanup:&[&str],
 ) -> Type {
 	Type {

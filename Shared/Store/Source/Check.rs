@@ -120,6 +120,7 @@ pub fn Defaults() -> Vec<Type> {
 		("Every_Exit_Is_Modelled", "Shared/Store::Terminal", &["Terminal"], "every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line"),
 
 		("Machine_Terminal_States", "Shared/Store::Machine", &["Machine"], "every machine has an initial state and at least one terminal state (a state with no outgoing transition)"),
+
 		("Error_Consistent", "Shared/Store::Error", &["Error"], "every error contract has id, boundary, kind, code, when, recovery and gate"),
 	}
 }
@@ -708,10 +709,23 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	for Each_Error in crate::Error::Read(Store).unwrap_or_default() {
-		let Fields = [&Each_Error.Id, &Each_Error.Boundary, &Each_Error.Kind, &Each_Error.Code, &Each_Error.When, &Each_Error.Recovery, &Each_Error.Gate];
+		let Fields = [
+			&Each_Error.Id,
+			&Each_Error.Boundary,
+			&Each_Error.Kind,
+			&Each_Error.Code,
+			&Each_Error.When,
+			&Each_Error.Recovery,
+			&Each_Error.Gate,
+		];
 
 		if Fields.iter().any(|Each| Each.is_empty()) {
-			Out.push(One("Error_Consistent", &Each_Error.Id, "Error", "error contract is missing a field"));
+			Out.push(One(
+				"Error_Consistent",
+				&Each_Error.Id,
+				"Error",
+				"error contract is missing a field",
+			));
 		}
 	}
 
