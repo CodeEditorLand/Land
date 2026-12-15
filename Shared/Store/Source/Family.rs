@@ -190,6 +190,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Selection::Descriptor(),
 		crate::Capability::Descriptor(),
 		crate::Composition::Descriptor(),
+		crate::Route::Descriptor(),
 	]
 }
 

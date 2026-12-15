@@ -67,10 +67,6 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 		}
 	}
 
-	for Each in crate::Route::Read(Store)? {
-		Push("Route", &Each.Command, "Route");
-	}
-
 	for Each in crate::Reducer::Read(Store)? {
 		Push("Reducer", &Each.Id, "Reducer");
 

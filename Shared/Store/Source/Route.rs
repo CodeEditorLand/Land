@@ -7,6 +7,10 @@
 //! capability the composition must provide (e.g. `CommandRelay`) for the route
 //! to be registered.
 //!
+//! Declared through `Family!` (with `Projection: "routes"`); validation reads the
+//! `Capability` table, so a route naming a capability that does not exist is
+//! refused at write and reported by `Route_Consistent`.
+//!
 //! ## Why it exists
 //!
 //! The command catalogue is derived (`Store::Command`); what an Element *does*
@@ -20,43 +24,51 @@
 //! - A route without a command, a handler or an owner: refused at write.
 //! - A row that does not decode: reported with its key, never skipped.
 
-use std::path::Path;
+crate::Family! {
+	Route,
+	Schema: "Land.Knowledge.Route/dev",
+	Table: Route,
+	Title: "Routes",
+	Projection: "routes",
+	Fields {
+		Command: String,
+		Handler: String,
+		Owner: String,
+		Capability: String,
+		State: String,
+	},
+	Key: |Each: &Type| Each.Command.clone(),
+	Defaults: Defaults_Decl(),
+	Validate: |Store: &std::path::Path, Each: &Type| {
+		if Each.Command.is_empty()
+			|| Each.Handler.is_empty()
+			|| Each.Owner.is_empty()
+		{
+			return Err(format!(
+				"a route needs a command, a handler and an owner (got \
+				 `{}` / `{}` / `{}`)",
+				Each.Command, Each.Handler, Each.Owner
+			));
+		}
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::{Deserialize, Serialize};
+		if !Each.Capability.is_empty() {
+			let Known = crate::Capability::Read(Store).unwrap_or_default();
 
-use crate::Table;
+			if !Known.iter().any(|One| One.Id == Each.Capability) {
+				return Err(format!(
+					"route `{}` names capability `{}` that does not exist",
+					Each.Command, Each.Capability
+				));
+			}
+		}
 
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Route/dev";
-
-/// One authored route: command id -> handler, owner, required capability.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	/// The derived command id this route serves.
-	pub Command:String,
-
-	/// The handler name in the Element (semantic, never a command id).
-	pub Handler:String,
-
-	/// Who owns the behaviour: `Mountain` | `Sky` | `Cocoon` | ...
-	pub Owner:String,
-
-	/// The capability the composition must provide, or empty when always
-	/// present.
-	pub Capability:String,
-
-	/// `Routed` | `Stub` | `Refused`.
-	pub State:String,
-}
-
-impl Type {
-	/// The store key: one route per command id.
-	pub fn Key(&self) -> String { self.Command.clone() }
+		Ok(())
+	},
+	Message: "every route names a handler and owner, and an existing capability when set",
 }
 
 /// The authored routes for Mountain's command surface.
-pub fn Defaults() -> Vec<Type> {
+fn Defaults_Decl() -> Vec<Type> {
 	let Rows:&[(&str, &str, &str, &str, &str)] = &[
 		(
 			"workbench.action.files.openFile",
@@ -120,94 +132,4 @@ pub fn Defaults() -> Vec<Type> {
 			}
 		})
 		.collect()
-}
-
-/// Replace the route table with the rows (authored defaults or decisions).
-pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At =
-			Write.open_table(Table::Route).map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Rows {
-			if Each.Command.is_empty()
-				|| Each.Handler.is_empty()
-				|| Each.Owner.is_empty()
-			{
-				return Err(format!(
-					"a route needs a command, a handler and an owner (got \
-					 `{}` / `{}` / `{}`)",
-					Each.Command, Each.Handler, Each.Owner
-				));
-			}
-
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-
-		let Metadata = serde_json::json!({
-			"Schema":SCHEMA,
-			"Scope":"global",
-		});
-
-		let MetadataBytes =
-			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
-
-		let mut Meta = Write
-			.open_table(Table::Metadata)
-			.map_err(|Each| format!("{Each}"))?;
-
-		Meta.insert(
-			Table::Metadata_For("routes").as_str(),
-			MetadataBytes.as_slice(),
-		)
-		.map_err(|Each| format!("{Each}"))?;
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Rows.len())
-}
-
-/// Every route the store holds, sorted by command id.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	if !Store.is_file() {
-		return Err(format!(
-			"store absent: `{}` - nothing has published yet",
-			Store.display()
-		));
-	}
-
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Route)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("route `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
 }

@@ -120,20 +120,6 @@ fn the_store_requirements_projection_is_current() {
 		Store::Model::Gate(CrateDir, "States.md", &Text)
 			.expect("the states projection is current");
 
-		// Authored routes: command -> handler, owner, required capability.
-		Store::Route::Write(&Store, &Store::Route::Defaults())
-			.expect("writes routes");
-
-		let Rows = Store::Route::Read(&Store).expect("reads routes");
-
-		let Text = Store::Model::Routes("Store", "working-tree", &Rows);
-
-		Store::Model::Write(CrateDir, "Routes.md", &Text)
-			.expect("writes routes");
-
-		Store::Model::Gate(CrateDir, "Routes.md", &Text)
-			.expect("the routes projection is current");
-
 		// Capabilities, compositions and the expected compile manifest.
 		Store::Capability::Write(&Store, &Store::Capability::Defaults())
 			.expect("writes capabilities");
@@ -149,6 +135,21 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Model::Gate(CrateDir, "Capabilities.md", &Text)
 			.expect("the capabilities projection is current");
+
+		// Authored routes: command -> handler, owner, required capability
+		// (written after capabilities: validation checks the capability exists).
+		Store::Route::Write(&Store, &Store::Route::Defaults())
+			.expect("writes routes");
+
+		let Rows = Store::Route::Read(&Store).expect("reads routes");
+
+		let Text = Store::Model::Routes("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Routes.md", &Text)
+			.expect("writes routes");
+
+		Store::Model::Gate(CrateDir, "Routes.md", &Text)
+			.expect("the routes projection is current");
 
 		Store::Composition::Write(&Store, &Store::Composition::Defaults())
 			.expect("writes compositions");

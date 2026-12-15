@@ -104,8 +104,6 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Reducer_Consistent", "Shared/Store::Reducer", &["Reducer"], "the Reducer table equals Reducer::Defaults() ids"),
 
-		("Route_Consistent", "Shared/Store::Route", &["Route", "Capability"], "every route names a handler and owner, and an existing capability when set"),
-
 		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived)"),
 
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
@@ -801,28 +799,6 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			"Error",
 			"reducer is in the table but no longer declared",
 		));
-	}
-
-	for Route in crate::Route::Read(Store).unwrap_or_default() {
-		if Route.Handler.is_empty() || Route.Owner.is_empty() {
-			Out.push(One(
-				"Route_Consistent",
-				&Route.Command,
-				"Error",
-				"route is missing its handler or owner",
-			));
-		}
-
-		if !Route.Capability.is_empty()
-			&& !Capabilities.iter().any(|Each| Each.Id == Route.Capability)
-		{
-			Out.push(One(
-				"Route_Consistent",
-				&Route.Command,
-				"Error",
-				"route names a capability that does not exist",
-			));
-		}
 	}
 
 	// The keys table is read once, here: the check below compares it with the
