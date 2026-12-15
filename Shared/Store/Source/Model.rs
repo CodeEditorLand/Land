@@ -154,7 +154,7 @@ pub fn Check(
 
 	ElementDir:&Path,
 
-	Revision:&str,
+	_Revision:&str,
 
 	Expected:&str,
 ) -> Requirement::Type {
