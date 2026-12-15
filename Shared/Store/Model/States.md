@@ -3,7 +3,7 @@
 # Store - States
 
 revision: `working-tree`
-digest: `a2ccbd49b6fd86163dac88bd08beb3976a347afaafc9c73b1186c4939224792b`
+digest: `672744e307c726779c4bed796c494a634a8cd59aebe9b75eb003c64ad6329692`
 
 | Machine | State | Kind | Transitions |
 |---|---|---|---|
@@ -12,10 +12,19 @@ digest: `a2ccbd49b6fd86163dac88bd08beb3976a347afaafc9c73b1186c4939224792b`
 | Boundary | Discovered | state | 4 |
 | Boundary | Retired | terminal | 4 |
 | Boundary | Substituted | state | 4 |
-| Document | Clean | state | 6 |
-| Document | Closed | terminal | 6 |
-| Document | Dirty | state | 6 |
-| Document | Opened | state | 6 |
+| Configuration | Applied | terminal | 4 |
+| Configuration | Default | state | 4 |
+| Configuration | Loaded | state | 4 |
+| Configuration | Updated | state | 4 |
+| Document | Clean | state | 8 |
+| Document | Closed | terminal | 8 |
+| Document | Dirty | state | 8 |
+| Document | Opened | state | 8 |
+| ExtensionHost | Absent | state | 4 |
+| ExtensionHost | Active | state | 4 |
+| ExtensionHost | Crashed | terminal | 4 |
+| ExtensionHost | Starting | state | 4 |
+| ExtensionHost | Stopped | terminal | 4 |
 | Fact | Derived | state | 6 |
 | Fact | Gated | state | 6 |
 | Fact | Landed | terminal | 6 |
@@ -27,6 +36,12 @@ digest: `a2ccbd49b6fd86163dac88bd08beb3976a347afaafc9c73b1186c4939224792b`
 | Hole | Open | state | 4 |
 | Hole | Refused | terminal | 4 |
 | Hole | Stub | state | 4 |
+| Lifecycle | Eventually | state | 7 |
+| Lifecycle | Ready | state | 7 |
+| Lifecycle | Restored | state | 7 |
+| Lifecycle | Shutdown | state | 7 |
+| Lifecycle | ShuttingDown | state | 7 |
+| Lifecycle | Starting | state | 7 |
 | Norm | Authored | state | 4 |
 | Norm | Enforced | state | 4 |
 | Norm | Instantiated | state | 4 |
@@ -49,3 +64,14 @@ digest: `a2ccbd49b6fd86163dac88bd08beb3976a347afaafc9c73b1186c4939224792b`
 | Route | Routed | state | 4 |
 | Route | Undecided | state | 4 |
 | Route | Verified | terminal | 4 |
+| Storage | Empty | state | 4 |
+| Storage | Flushed | terminal | 4 |
+| Storage | Loaded | state | 4 |
+| Storage | Written | state | 4 |
+| Window | Absent | state | 5 |
+| Window | Closed | terminal | 5 |
+| Window | Visible | state | 5 |
+| Workspace | Absent | state | 5 |
+| Workspace | Changed | state | 5 |
+| Workspace | Closed | terminal | 5 |
+| Workspace | Open | state | 5 |

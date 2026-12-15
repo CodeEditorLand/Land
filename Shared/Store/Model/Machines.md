@@ -3,7 +3,7 @@
 # Store - Machines
 
 revision: `working-tree`
-digest: `37f6d44fdfbb8ee3ef1385a291346cc7a074349d0ee80660938fcb36a742e550`
+digest: `7e97c2c643b75a0fd773a9bd6b8cd87c8455a776a69c43a0ee88fd4cf4d9b9e9`
 
 | Machine | From | Event | To | Guard |
 |---|---|---|---|---|
@@ -11,12 +11,22 @@ digest: `37f6d44fdfbb8ee3ef1385a291346cc7a074349d0ee80660938fcb36a742e550`
 | Boundary | Contracted | Bridge | Bridged | Impl |
 | Boundary | Discovered | Contract | Contracted | Schema |
 | Boundary | Substituted | Retire | Retired | Prune |
+| Configuration | Default | Load | Loaded | Storage |
+| Configuration | Loaded | Update | Updated | Storage |
+| Configuration | Updated | Apply | Applied | Window |
+| Configuration | Updated | Update | Updated | Storage |
 | Document | Clean | Close | Closed | Window |
 | Document | Clean | Edit | Dirty | Change |
 | Document | Dirty | Close | Closed | Decision |
 | Document | Dirty | Edit | Dirty | Change |
+| Document | Dirty | Revert | Clean | Storage |
 | Document | Dirty | Save | Clean | Storage |
+| Document | Dirty | SaveError | Dirty | Storage |
 | Document | Opened | Open | Clean | File |
+| ExtensionHost | Absent | Start | Starting | Cocoon |
+| ExtensionHost | Active | Crash | Crashed | Cocoon |
+| ExtensionHost | Active | Deactivate | Stopped | Cocoon |
+| ExtensionHost | Starting | Activate | Active | Cocoon |
 | Fact | Derived | Project | Projected | Projection |
 | Fact | Gated | Receipt | Receipted | Receipt |
 | Fact | Projected | Require | Required | Model::Check |
@@ -27,6 +37,13 @@ digest: `37f6d44fdfbb8ee3ef1385a291346cc7a074349d0ee80660938fcb36a742e550`
 | Hole | Open | Refuse | Refused | Decision |
 | Hole | Open | Stub | Stub | Decision |
 | Hole | Stub | Fill | Filled | Substitution |
+| Lifecycle | Eventually | Shutdown | ShuttingDown | Decision |
+| Lifecycle | Ready | Restore | Restored | Workspace |
+| Lifecycle | Restored | Eventually | Eventually | Window |
+| Lifecycle | Shutdown | Reload | Starting | StartupKind |
+| Lifecycle | ShuttingDown | Shutdown | Shutdown | ExitBoundary |
+| Lifecycle | ShuttingDown | Veto | Eventually | Decision |
+| Lifecycle | Starting | Ready | Ready | Window |
 | Norm | Authored | Instantiate | Instantiated | Subjects |
 | Norm | Enforced | Fail | Open | Gate |
 | Norm | Enforced | Gate | Satisfied | Gate |
@@ -47,3 +64,17 @@ digest: `37f6d44fdfbb8ee3ef1385a291346cc7a074349d0ee80660938fcb36a742e550`
 | Route | Undecided | Decide | Routed | Decision |
 | Route | Undecided | Delegate | Delegated | Decision |
 | Route | Undecided | Refuse | Refused | Decision |
+| Storage | Empty | Load | Loaded | Storage |
+| Storage | Loaded | Write | Written | Storage |
+| Storage | Written | Flush | Flushed | Storage |
+| Storage | Written | Write | Written | Storage |
+| Window | Absent | Create | Visible | Window |
+| Window | Visible | Blur | Visible | Window |
+| Window | Visible | Close | Closed | Window |
+| Window | Visible | Focus | Visible | Window |
+| Window | Visible | Resize | Visible | Window |
+| Workspace | Absent | Open | Open | Workspace |
+| Workspace | Changed | ChangeFolders | Changed | Workspace |
+| Workspace | Changed | Close | Closed | Window |
+| Workspace | Open | ChangeFolders | Changed | Workspace |
+| Workspace | Open | Close | Closed | Window |
