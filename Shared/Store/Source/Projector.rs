@@ -74,7 +74,7 @@ enum Recipe {
 /// The recipe a `Model/<Stem>.md` file names.
 fn Recipe_Of(Stem:&str) -> Option<Recipe> {
 	match Stem {
-		"Commands" => Some(Recipe::Routes),
+		"Commands" | "Routes" => Some(Recipe::Routes),
 
 		"Manifest" => Some(Recipe::Manifest),
 
