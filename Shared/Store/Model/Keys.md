@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `f1e5bb4019f355b76986d668b87ca0c4aa027796d0db9ee925d6737f22e3f79c`
+digest: `7c225662f0815745921a265cde72d0a7eb54eb9cbb2b0f36986e4e30a9f139b2`
 
 | Family | Id | Source |
 |---|---|---|
@@ -41,8 +41,8 @@ digest: `f1e5bb4019f355b76986d668b87ca0c4aa027796d0db9ee925d6737f22e3f79c`
 | Error | Document.SaveError | Error |
 | Error | ExtensionHost.ActivateFailed | Error |
 | Error | ExtensionHost.Crash | Error |
-| Error | Ipc.PayloadMismatch | Error |
-| Error | Ipc.UnhandledMethod | Error |
+| Error | IPC.PayloadMismatch | Error |
+| Error | IPC.UnhandledMethod | Error |
 | Error | Lifecycle.BeforeShutdownVeto | Error |
 | Error | Route.NoHandler | Error |
 | Error | Storage.Corrupt | Error |
@@ -104,8 +104,8 @@ digest: `f1e5bb4019f355b76986d668b87ca0c4aa027796d0db9ee925d6737f22e3f79c`
 | Terminal | CocoonExit0 | Terminal |
 | Terminal | CocoonFatal1 | Terminal |
 | Terminal | HardKillCocoon | Terminal |
-| Terminal | IpcNativeHostExit | Terminal |
-| Terminal | IpcQuit | Terminal |
+| Terminal | IPCNativeHostExit | Terminal |
+| Terminal | IPCQuit | Terminal |
 | Terminal | LifecycleShutdown | Terminal |
 | Terminal | PortPanic | Terminal |
 | Terminal | RuntimePanic | Terminal |

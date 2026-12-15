@@ -3,7 +3,7 @@
 # Store - Errors
 
 revision: `working-tree`
-digest: `c8abbb76ed2acd026c48ffa3e4bf9ac9c134161004b3e9277cfbe20d0511c7e1`
+digest: `99548979344ebf5312fac572f5280fdd10db112dd3b829cf1af4d95dac556226`
 
 | Id | Boundary | Kind | Code | When | Recovery | Gate |
 |---|---|---|---|---|---|---|
@@ -12,8 +12,8 @@ digest: `c8abbb76ed2acd026c48ffa3e4bf9ac9c134161004b3e9277cfbe20d0511c7e1`
 | Document.SaveError | Document | Error | E_DOC_SAVE | Dirty--SaveError-->Dirty | retry-or-notify | cargo test -p Build |
 | ExtensionHost.ActivateFailed | ExtensionHost | Error | E_EXT_ACTIVATE | Starting--Activate-->Active | report | cargo test -p Build |
 | ExtensionHost.Crash | ExtensionHost | Error | E_EXT_CRASH | Active--Crash-->Crashed | restart-or-report | cargo test -p Build |
-| Ipc.PayloadMismatch | Ipc | Error | E_IPC_PAYLOAD | decode | refuse | cargo test -p Build |
-| Ipc.UnhandledMethod | Ipc | Refusal | E_IPC_METHOD | dispatch-fallback | report | cargo test -p Build |
+| IPC.PayloadMismatch | IPC | Error | E_IPC_PAYLOAD | decode | refuse | cargo test -p Build |
+| IPC.UnhandledMethod | IPC | Refusal | E_IPC_METHOD | dispatch-fallback | report | cargo test -p Build |
 | Lifecycle.BeforeShutdownVeto | Lifecycle | Refusal | E_LIFE_VETO | ShuttingDown--Veto-->Eventually | cancel | cargo test -p Build |
 | Route.NoHandler | Route | Refusal | E_ROUTE_HANDLER | Undecided--Decide-->Routed | stub | cargo test -p Build |
 | Storage.Corrupt | Storage | Error | E_STORAGE_CORRUPT | Empty--Load-->Loaded | reset | cargo test -p Build |
