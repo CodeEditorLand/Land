@@ -93,6 +93,22 @@ pub const Plan:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Machine:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Machine");
 
+/// One rail stop: id, state, seq, digest.
+pub const Rail:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Rail");
+
+/// One reducer touch: rail, by, event, state, seq.
+pub const Touch:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Touch");
+
+/// One subscriber to one rail: id, rail, consumer, detail.
+pub const Subscription:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Subscription");
+
+/// The active composition and destination: id, composition, destination.
+pub const Selection:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Selection");
+
 /// A capability a composition may provide: provider, compiled flag, feature, tokens.
 pub const Capability:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Capability");

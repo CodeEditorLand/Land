@@ -117,6 +117,13 @@ pub const Specs:&[Spec] = &[
 		Gate:"the_projection_says_what_the_macro_says",
 	},
 	Spec {
+		Id:"Rail_Coverage",
+		Subject:"Shared/Store::Rail",
+		Predicate:"Every_Compiled_Capability_Has_Rail_And_Cfg_Subscription",
+		Expected:"Capability/<Id> rail exists; a Cfg subscription names its flag; Reduce is pure and idempotent",
+		Gate:"cargo test -p Store",
+	},
+	Spec {
 		Id:"Compiled_Absence",
 		Subject:"Shared/Store::Manifest",
 		Predicate:"Absent_Capability_Is_Forbidden_In_Binary",

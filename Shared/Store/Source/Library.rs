@@ -69,6 +69,8 @@ pub mod Receipt;
 
 pub mod Reduce;
 
+pub mod Rail;
+
 pub mod Requirement;
 
 pub mod Route;
@@ -77,7 +79,11 @@ pub mod Requirements;
 
 pub mod Schema;
 
+pub mod Selection;
+
 pub mod Service;
+
+pub mod Subscription;
 
 pub mod Snapshot;
 

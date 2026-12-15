@@ -261,6 +261,54 @@ pub fn Manifests(Element:&str, Revision:&str, Rows:&[crate::Manifest::Type]) -> 
 	Render(Element, "Manifests", Revision, &Headers, &Table)
 }
 
+/// Render the Rail projection.
+pub fn Rails(Element:&str, Revision:&str, Rows:&[crate::Rail::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Id.clone(), Each.State.clone(), Each.Seq.to_string(), Each.Digest.clone()])
+		.collect();
+
+	let Headers = ["Id", "State", "Seq", "Digest"];
+
+	Render(Element, "Rails", Revision, &Headers, &Table)
+}
+
+/// Render the Touch journal projection.
+pub fn Touches(Element:&str, Revision:&str, Rows:&[crate::Rail::Touch]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Rail.clone(), Each.By.clone(), Each.Event.clone(), Each.State.clone(), Each.Seq.to_string()])
+		.collect();
+
+	let Headers = ["Rail", "By", "Event", "State", "Seq"];
+
+	Render(Element, "Touches", Revision, &Headers, &Table)
+}
+
+/// Render the Subscription projection.
+pub fn Subscriptions(Element:&str, Revision:&str, Rows:&[crate::Subscription::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Id.clone(), Each.Rail.clone(), Each.Consumer.clone(), Each.Detail.clone()])
+		.collect();
+
+	let Headers = ["Id", "Rail", "Consumer", "Detail"];
+
+	Render(Element, "Subscriptions", Revision, &Headers, &Table)
+}
+
+/// Render the Selection projection.
+pub fn Selections(Element:&str, Revision:&str, Rows:&[crate::Selection::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Id.clone(), Each.Composition.clone(), Each.Destination.clone()])
+		.collect();
+
+	let Headers = ["Id", "Composition", "Destination"];
+
+	Render(Element, "Selections", Revision, &Headers, &Table)
+}
+
 /// Render the Route projection: command id, handler, owner, capability, state.
 pub fn Routes(Element:&str, Revision:&str, Rows:&[crate::Route::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows
