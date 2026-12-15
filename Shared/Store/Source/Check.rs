@@ -30,26 +30,30 @@ use bbtree::unsync::BBTreeMap;
 
 use crate::Table;
 
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Check/dev";
+crate::Family! {
+	Check,
+	Schema: "Land.Knowledge.Check/dev",
+	Table: Check,
+	Title: "Checks",
+	Projection: "checks",
+	Fields {
+		Id: String,
+		Subject: String,
+		Reads: Vec<String>,
+		/// `Error` | `Warn`.
+		Severity: String,
+		Message: String,
+	},
+	Key: |Each: &Type| Each.Id.clone(),
+	Defaults: Defaults_Decl(),
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		if Each.Id.is_empty() || Each.Subject.is_empty() {
+			return Err(String::from("a check needs an id and a subject"));
+		}
 
-/// One registered check.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	pub Id:String,
-
-	pub Subject:String,
-
-	pub Reads:Vec<String>,
-
-	/// `Error` | `Warn`.
-	pub Severity:String,
-
-	pub Message:String,
-}
-
-impl Type {
-	pub fn Key(&self) -> String { self.Id.clone() }
+		Ok(())
+	},
+	Message: "every check names its id, subject, reads, severity and message",
 }
 
 /// One diagnostic produced by a check.
@@ -88,7 +92,7 @@ macro_rules! Rows {
 	};
 }
 
-pub fn Defaults() -> Vec<Type> {
+fn Defaults_Decl() -> Vec<Type> {
 	let mut Out = Rows! {
 		("Rails_Current", "Shared/Store::Rail", &["Rail", "Capability", "Composition", "Route", "Selection"], "rails equal Rail::Reduce for the active selection"),
 
@@ -1182,64 +1186,6 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Write_Diagnostics(Store, &Out)?;
 		},
 	}
-
-	Ok(Out)
-}
-
-/// Replace the check table with the rows.
-pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At =
-			Write.open_table(Table::Check).map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Rows {
-			if Each.Id.is_empty() || Each.Subject.is_empty() {
-				return Err(String::from("a check needs an id and a subject"));
-			}
-
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Rows.len())
-}
-
-/// Every check the store holds, sorted by id.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Check)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("check `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
 	Ok(Out)
 }
