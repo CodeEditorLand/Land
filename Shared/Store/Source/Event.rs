@@ -23,6 +23,7 @@ crate::Family! {
 	Table: Event,
 
 	Title: "Events",
+	Keys: Summary,
 
 	Fields {
 		Service: String,

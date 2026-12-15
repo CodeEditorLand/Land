@@ -24,6 +24,7 @@ crate::Family! {
 	Table: StateFamily,
 
 	Title: "StateFamilies",
+	Keys: Summary,
 
 	Fields {
 		Name: String,

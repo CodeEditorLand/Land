@@ -90,8 +90,26 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 	}
 
 	for Family in crate::Family::All() {
-		for Id in (Family.Ids)(Store).unwrap_or_default() {
-			Push(Family.Name, &Id, Family.Name);
+		match Family.Keys {
+			crate::Family::Keys_Mode::None => {},
+
+			crate::Family::Keys_Mode::Summary => {
+				let Ids = (Family.Ids)(Store).unwrap_or_default();
+
+				let Digest = crate::Model::Digest_Of(&Ids.join("\n"));
+
+				Push(
+					Family.Name,
+					&format!("{}@{}", Ids.len(), &Digest[..12]),
+					Family.Name,
+				);
+			},
+
+			crate::Family::Keys_Mode::Full => {
+				for Id in (Family.Ids)(Store).unwrap_or_default() {
+					Push(Family.Name, &Id, Family.Name);
+				}
+			},
 		}
 	}
 

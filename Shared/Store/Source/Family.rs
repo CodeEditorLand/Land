@@ -27,6 +27,19 @@ use std::path::Path;
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde::{Serialize, de::DeserializeOwned};
 
+/// How a family contributes to `Keys::Collect`.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Keys_Mode {
+	/// One key per row (the default).
+	Full,
+
+	/// One key per table: `<Count>@<digest12>` over the sorted row keys.
+	Summary,
+
+	/// No keys.
+	None,
+}
+
 /// One family's declaration: what it is, where it lives, and how to check it.
 pub struct Descriptor {
 	/// The family name (`Error`, `Terminal`, ...).
@@ -61,6 +74,9 @@ pub struct Descriptor {
 
 	/// The keys the family contributes to `Keys::Collect`.
 	pub Ids:fn(&Path) -> Result<Vec<String>, String>,
+
+	/// How the family contributes to `Keys::Collect` (`Full` by default).
+	pub Keys:Keys_Mode,
 
 	/// The rows as JSON values, for the generic `Model::Family` renderer.
 	pub Rows:fn(&Path) -> Result<Vec<serde_json::Value>, String>,
@@ -213,6 +229,7 @@ macro_rules! Family {
 		Title: $Title:literal,
 
 		$(Projection: $Projection:literal,)?
+		$(Keys: $Keys:ident,)?
 		Fields { $( $(#[$Field_Meta:meta])* $Field:ident : $Ty:ty ),* $(,)? },
 
 		Key: $Key:expr,
@@ -371,6 +388,15 @@ macro_rules! Family {
 
 				Ids: |Store: &std::path::Path| {
 					Read(Store).map(|Rows| Rows.into_iter().map(|Each| Each.Key()).collect())
+				},
+
+				Keys: {
+					#[allow(unused_mut, unused_assignments)]
+					let mut Mode = $crate::Family::Keys_Mode::Full;
+
+					$( Mode = $crate::Family::Keys_Mode::$Keys; )?
+
+					Mode
 				},
 
 				Rows: Json_Rows,
