@@ -93,6 +93,18 @@ pub const Plan:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Machine:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Machine");
 
+/// A capability a composition may provide: provider, compiled flag, feature, tokens.
+pub const Capability:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Capability");
+
+/// A build composition: id and the capabilities it provides.
+pub const Composition:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Composition");
+
+/// A composition's expected compile manifest: included items and forbidden tokens.
+pub const Manifest:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Manifest");
+
 /// A registered command: id, module, line, digest, side.
 pub const Command:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Command");

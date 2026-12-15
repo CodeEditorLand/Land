@@ -173,3 +173,141 @@ pub fn Route_Registration(Rows:&[crate::Route::Type]) -> Result<String, String> 
 
 	Render(Tokens)
 }
+
+/// The cfg flags a composition selects: `cargo:rustc-check-cfg` for every compiled
+/// capability and `cargo:rustc-cfg=land_cap_<feature>` for the ones it provides.
+pub fn Cfg_Flags(
+	Composition:&crate::Composition::Type,
+	Capabilities:&[crate::Capability::Type],
+) -> String {
+	let mut Out = String::new();
+
+	for Capability in Capabilities {
+		if !Capability.Compiled || Capability.Feature.is_empty() {
+			continue;
+		}
+
+		Out.push_str(&format!(
+			"cargo:rustc-check-cfg=cfg(land_cap_{})\n",
+			Capability.Feature
+		));
+
+		if crate::Composition::Provides(Composition, &Capability.Id) {
+			Out.push_str(&format!("cargo:rustc-cfg=land_cap_{}\n", Capability.Feature));
+		}
+	}
+
+	Out
+}
+
+/// The route registration list for one composition, cfg-gated per compiled capability:
+/// `ROUTES_BASE` plus one `ROUTES_<Capability>` const per compiled capability (empty
+/// under `#[cfg(not(...))]`), and `Routes()` combining them.
+pub fn Route_Registration_For(
+	Composition:&crate::Composition::Type,
+	Rows:&[crate::Route::Type],
+	Capabilities:&[crate::Capability::Type],
+) -> Result<String, String> {
+	let mut Base:Vec<TokenStream> = Vec::new();
+
+	let mut Per_Cap:Vec<(String, String, Vec<TokenStream>)> = Vec::new();
+
+	for Each in Rows {
+		let Command = &Each.Command;
+
+		let Handler = &Each.Handler;
+
+		let Capability = &Each.Capability;
+
+		let State = &Each.State;
+
+		let Triple = quote! { (#Command, #Handler, #Capability, #State) };
+
+		if Capability.is_empty() {
+			Base.push(Triple);
+
+			continue;
+		}
+
+		let Found = Capabilities
+			.iter()
+			.find(|One| One.Id == *Capability)
+			.ok_or_else(|| format!("route `{Command}` names unknown capability `{Capability}`"))?;
+
+		if !Found.Compiled || Found.Feature.is_empty() {
+			return Err(format!(
+				"route `{Command}` depends on capability `{Capability}`, which is not compiled"
+			));
+		}
+
+		let Name:String = Capability
+			.chars()
+			.map(|Each| if Each.is_alphanumeric() { Each } else { '_' })
+			.collect();
+
+		match Per_Cap.iter_mut().find(|(Feature, _, _)| *Feature == Found.Feature) {
+			Some((_, _, Triples)) => Triples.push(Triple),
+
+			None => Per_Cap.push((Found.Feature.clone(), Name, vec![Triple])),
+		}
+	}
+
+	let List = Rows
+		.iter()
+		.map(|Each| {
+			let Present = crate::Composition::Provides(Composition, &Each.Capability);
+
+			format!(
+				"{}|{}|{}|{}",
+				Each.Command, Each.Handler, Each.Capability, Present
+			)
+		})
+		.collect::<Vec<_>>()
+		.join("\n");
+
+	let Digest = crate::Model::Digest_Of(&List);
+
+	let mut Items:Vec<TokenStream> = Vec::new();
+
+	Items.push(quote! {
+		pub const ROUTES_BASE:&[(&str, &str, &str, &str)] = &[ #(#Base),* ];
+	});
+
+	let mut Names:Vec<Ident> = Vec::new();
+
+	for (Feature, Name, Triples) in &Per_Cap {
+		let Const = Ident::new(&format!("ROUTES_{Name}"), Span::call_site());
+
+		let Cfg = Ident::new(&format!("land_cap_{Feature}"), Span::call_site());
+
+		Items.push(quote! {
+			#[cfg(#Cfg)]
+			pub const #Const:&[(&str, &str, &str, &str)] = &[ #(#Triples),* ];
+
+			#[cfg(not(#Cfg))]
+			pub const #Const:&[(&str, &str, &str, &str)] = &[];
+		});
+
+		Names.push(Const);
+	}
+
+	let Compose = quote! {
+		pub fn Routes() -> Vec<(&'static str, &'static str, &'static str, &'static str)> {
+			let mut Out:Vec<(&'static str, &'static str, &'static str, &'static str)> = ROUTES_BASE.to_vec();
+
+			#( Out.extend_from_slice(#Names); )*
+
+			Out
+		}
+	};
+
+	Items.push(Compose);
+
+	let Tokens = quote! {
+		pub const ROUTE_DIGEST:&str = #Digest;
+
+		#(#Items)*
+	};
+
+	Render(Tokens)
+}

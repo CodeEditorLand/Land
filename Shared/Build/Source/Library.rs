@@ -360,6 +360,75 @@ mod Requirements_Test {
 	}
 
 	#[test]
+	fn compiled_absence_manifest() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+
+		let Knowledge = Root.join("Target/Knowledge.redb");
+
+		if !Knowledge.is_file() {
+			return;
+		}
+
+		let Capabilities = Store::Capability::Read(&Knowledge).expect("reads capabilities");
+
+		let Compositions = Store::Composition::Read(&Knowledge).expect("reads compositions");
+
+		let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
+
+		let Headless = Compositions
+			.iter()
+			.find(|Each| Each.Id == "Headless")
+			.expect("Headless composition must be authored");
+
+		let Manifest = Store::Manifest::Derive(Headless, &Capabilities, &Routes);
+
+		for Token in [
+			"sky://command/execute",
+			"CommandRelay",
+			"SkyCommandRelay",
+			"CloseDocument",
+			"workbench.action.closeActiveEditor",
+		] {
+			assert!(
+				Manifest.Forbidden.iter().any(|Each| Each == Token),
+				"Headless manifest must forbid `{Token}`"
+			);
+		}
+
+		let Desktop = Compositions
+			.iter()
+			.find(|Each| Each.Id == "Desktop+Sky")
+			.expect("Desktop+Sky composition must be authored");
+
+		let Manifest = Store::Manifest::Derive(Desktop, &Capabilities, &Routes);
+
+		assert!(
+			Manifest
+				.Included
+				.iter()
+				.any(|Each| Each == "route:workbench.action.closeActiveEditor|CloseDocument"),
+			"Desktop+Sky manifest must include the closeActiveEditor route"
+		);
+
+		// Scan_Binary is a plain Rust byte scan: a token present is named, absent is clean.
+		let Scratch = std::env::temp_dir().join("land-manifest-scan-probe");
+
+		std::fs::write(&Scratch, b"binary with sky://command/execute inside").expect("writes probe");
+
+		let Hits = Store::Manifest::Scan_Binary(&Scratch, &Manifest.Forbidden).expect("scans");
+
+		assert!(Hits.iter().any(|Each| Each == "sky://command/execute"));
+
+		std::fs::write(&Scratch, b"binary with nothing forbidden").expect("writes probe");
+
+		let Hits = Store::Manifest::Scan_Binary(&Scratch, &Manifest.Forbidden).expect("scans");
+
+		assert!(Hits.is_empty(), "clean binary must have no hits: {Hits:?}");
+
+		let _ = std::fs::remove_file(&Scratch);
+	}
+
+	#[test]
 	fn the_build_requirements_projection_is_current() {
 		let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 

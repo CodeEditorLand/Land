@@ -211,6 +211,56 @@ pub fn Requirements(
 	Render(Element, "Requirements", Revision, &Headers, &Table)
 }
 
+/// Render the Capability projection.
+pub fn Capabilities(Element:&str, Revision:&str, Rows:&[crate::Capability::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| {
+			vec![
+				Each.Id.clone(),
+				Each.Provided_By.clone(),
+				Each.Compiled.to_string(),
+				Each.Feature.clone(),
+				Each.Tokens.join(", "),
+			]
+		})
+		.collect();
+
+	let Headers = ["Id", "Provided_By", "Compiled", "Feature", "Tokens"];
+
+	Render(Element, "Capabilities", Revision, &Headers, &Table)
+}
+
+/// Render the Composition projection.
+pub fn Compositions(Element:&str, Revision:&str, Rows:&[crate::Composition::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Id.clone(), Each.Capabilities.join(", ")])
+		.collect();
+
+	let Headers = ["Id", "Capabilities"];
+
+	Render(Element, "Compositions", Revision, &Headers, &Table)
+}
+
+/// Render the Manifest projection.
+pub fn Manifests(Element:&str, Revision:&str, Rows:&[crate::Manifest::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| {
+			vec![
+				Each.Composition.clone(),
+				Each.Included.join(", "),
+				Each.Forbidden.join(", "),
+			]
+		})
+		.collect();
+
+	let Headers = ["Composition", "Included", "Forbidden"];
+
+	Render(Element, "Manifests", Revision, &Headers, &Table)
+}
+
 /// Render the Route projection: command id, handler, owner, capability, state.
 pub fn Routes(Element:&str, Revision:&str, Rows:&[crate::Route::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows

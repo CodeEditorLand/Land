@@ -117,6 +117,13 @@ pub const Specs:&[Spec] = &[
 		Gate:"the_projection_says_what_the_macro_says",
 	},
 	Spec {
+		Id:"Compiled_Absence",
+		Subject:"Shared/Store::Manifest",
+		Predicate:"Absent_Capability_Is_Forbidden_In_Binary",
+		Expected:"Compiled capability absent from a composition => its tokens, route ids and handler names are forbidden; Scan_Binary names any hit",
+		Gate:"cargo test -p Store",
+	},
+	Spec {
 		Id:"Route_Ownership",
 		Subject:"Shared/Store::Route",
 		Predicate:"Every_Route_Names_Owner_Handler_Capability",

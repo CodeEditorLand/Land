@@ -37,13 +37,19 @@ pub mod Command;
 
 pub mod Condition;
 
+pub mod Capability;
+
 pub mod Claim;
+
+pub mod Composition;
 
 pub mod Derive;
 
 pub mod Emit;
 
 pub mod Machine;
+
+pub mod Manifest;
 
 pub mod Model;
 

@@ -100,5 +100,45 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Model::Gate(CrateDir, "Routes.md", &Text)
 			.expect("the routes projection is current");
+		// Capabilities, compositions and the expected compile manifest.
+		Store::Capability::Write(&Store, &Store::Capability::Defaults()).expect("writes capabilities");
+
+		let Capabilities = Store::Capability::Read(&Store).expect("reads capabilities");
+
+		let Text = Store::Model::Capabilities("Store", "working-tree", &Capabilities);
+
+		Store::Model::Write(CrateDir, "Capabilities.md", &Text).expect("writes capabilities");
+
+		Store::Model::Gate(CrateDir, "Capabilities.md", &Text)
+			.expect("the capabilities projection is current");
+
+		Store::Composition::Write(&Store, &Store::Composition::Defaults()).expect("writes compositions");
+
+		let Compositions = Store::Composition::Read(&Store).expect("reads compositions");
+
+		let Text = Store::Model::Compositions("Store", "working-tree", &Compositions);
+
+		Store::Model::Write(CrateDir, "Compositions.md", &Text).expect("writes compositions");
+
+		Store::Model::Gate(CrateDir, "Compositions.md", &Text)
+			.expect("the compositions projection is current");
+
+		let Routes = Store::Route::Read(&Store).expect("reads routes");
+
+		let Manifests:Vec<Store::Manifest::Type> = Compositions
+			.iter()
+			.map(|One| Store::Manifest::Derive(One, &Capabilities, &Routes))
+			.collect();
+
+		Store::Manifest::Write(&Store, &Manifests).expect("writes manifests");
+
+		let Rows = Store::Manifest::Read(&Store).expect("reads manifests");
+
+		let Text = Store::Model::Manifests("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Manifests.md", &Text).expect("writes manifests");
+
+		Store::Model::Gate(CrateDir, "Manifests.md", &Text)
+			.expect("the manifests projection is current");
 	}
 }
