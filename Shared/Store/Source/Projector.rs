@@ -2,20 +2,21 @@
 //!
 //! ## What this is
 //!
-//! The one projector the `store` binary and the REPL both call. The Element ->
-//! File -> Recipe table is declarative (`Projections!`), and one uniform `Render`
-//! drives the available `Model::*` renderers by recipe: no hand-written `match
-//! Element` with repeated `Put(...)` blocks.
+//! The projector discovers what is on disk and renders it from the store: the
+//! Element directories under `Element/` plus `Shared/Store`, and inside each one
+//! the `Model/*.md` files that already exist. The file stem selects the recipe
+//! (`Commands.md` -> Routes, `Services.md` -> Services, ...); one uniform `Render`
+//! drives the available `Model::*` renderers.
 //!
 //! ## Why it exists
 //!
-//! Projections were a hand-written per-Element match: every new projection meant
-//! editing a long arm by hand. The table says *what* is projected where; the recipe
-//! says *how*; the macro expands the dispatch from the table.
+//! The table of Elements and projections was hand-written (`Projections! { "Mountain"
+//! => ... }`). Now the layout itself is the table: add an Element directory or a
+//! `Model/*.md` file and the projector sees it; nothing lists names by hand.
 //!
 //! ## What it refuses
 //!
-//! - An unknown Element: named, with the supported list.
+//! - A `Model/*.md` whose stem names no recipe: named, never silently skipped.
 //! - A write failure: returned, never swallowed.
 
 use std::path::{Path, PathBuf};
@@ -56,70 +57,41 @@ enum Recipe {
 	Keys,
 }
 
-fn Put(Dir:&Path, Name:&str, Text:&str, Out:&mut Vec<PathBuf>) -> Result<(), String> {
-	let At = Model::Write(Dir, Name, Text)?;
+/// The recipe a `Model/<Stem>.md` file names.
+fn Recipe_Of(Stem:&str) -> Option<Recipe> {
+	match Stem {
+		"Commands" => Some(Recipe::Routes),
 
-	Out.push(At);
+		"Manifest" => Some(Recipe::Manifest),
 
-	Ok(())
-}
+		"Rails" => Some(Recipe::Rails),
 
-/// The declarative projection table: Element -> [ (File, Recipe) ].
-macro_rules! Projections {
-	($( $Element:literal => { $( $File:literal : $Recipe:ident ),* $(,)? } ),* $(,)?) => {
-		const ELEMENTS:&[&str] = &[ $($Element),* ];
+		"Capabilities" => Some(Recipe::Capabilities),
 
-		fn Dispatch(Store:&Path, Element:&str, Dir:&Path, Out:&mut Vec<PathBuf>) -> Result<bool, String> {
-			match Element {
-				$(
-					$Element => {
-						$(
-							Put(Dir, $File, &Render(Store, $Element, Recipe::$Recipe)?, Out)?;
-						)*
+		"Proxies" => Some(Recipe::Proxies),
 
-						Ok(true)
-					},
-				)*
+		"Services" => Some(Recipe::Services),
 
-				_ => Ok(false),
-			}
-		}
-	};
-}
+		"Channels" => Some(Recipe::Channels),
 
-Projections! {
-	"Mountain" => {
-		"Commands.md": Routes,
-		"Manifest.md": Manifest,
-		"Rails.md": Rails,
-		"Capabilities.md": Capabilities,
-	},
-	"Cocoon" => {
-		"Proxies.md": Proxies,
-		"Services.md": Services,
-	},
-	"Wind" => {
-		"Channels.md": Channels,
-		"Services.md": Services,
-	},
-	"Sky" => {
-		"Commands.md": Routes,
-	},
-	"Maintain" => {
-		"Reductions.md": Reductions,
-		"Features.md": Features,
-	},
-	"Store" => {
-		"Requirements.md": Requirements,
-		"Changes.md": Changes,
-		"Routes.md": Routes,
-		"Reducers.md": Reducers,
-		"Features.md": Features,
-		"Checks.md": Checks,
-		"Diagnostics.md": Diagnostics,
-		"Reductions.md": Reductions,
-		"Keys.md": Keys,
-	},
+		"Reducers" => Some(Recipe::Reducers),
+
+		"Reductions" => Some(Recipe::Reductions),
+
+		"Features" => Some(Recipe::Features),
+
+		"Requirements" => Some(Recipe::Requirements),
+
+		"Changes" => Some(Recipe::Changes),
+
+		"Checks" => Some(Recipe::Checks),
+
+		"Diagnostics" => Some(Recipe::Diagnostics),
+
+		"Keys" => Some(Recipe::Keys),
+
+		_ => None,
+	}
 }
 
 /// Render one projection by recipe from the store's tables.
@@ -237,24 +209,60 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 }
 
 /// Project one Element's Model files from the store; returns the files written.
+///
+/// For `All`/`all`, `Dir` is the Land root and the Elements are discovered from
+/// `Element/*` and `Shared/Store`; otherwise `Dir` is the Element's crate directory
+/// and its `Model/*.md` files are the projection list.
 pub fn Fn(Store:&Path, Element:&str, Dir:&Path) -> Result<Vec<PathBuf>, String> {
 	if Element == "All" || Element == "all" {
 		let mut All:Vec<PathBuf> = Vec::new();
 
-		for Name in ELEMENTS {
-			All.extend(Fn(Store, Name, &Dir.join(Location(Name)))?);
+		for (Name, At) in Discover(Dir)? {
+			All.extend(Fn(Store, &Name, &At)?);
 		}
 
 		return Ok(All);
 	}
 
+	let ModelDir = Dir.join("Model");
+
+	if !ModelDir.is_dir() {
+		return Err(format!("element `{Element}` has no Model directory at {}", ModelDir.display()));
+	}
+
+	let mut Files:Vec<(String, Recipe)> = Vec::new();
+
+	for Entry in std::fs::read_dir(&ModelDir).map_err(|Each| format!("{}: {Each}", ModelDir.display()))? {
+		let At = Entry.map_err(|Each| format!("{Each}"))?.path();
+
+		if At.extension().and_then(|Each| Each.to_str()) != Some("md") {
+			continue;
+		}
+
+		let Stem = At.file_stem().and_then(|Each| Each.to_str()).unwrap_or_default().to_string();
+
+		match Recipe_Of(&Stem) {
+			Some(Recipe) => Files.push((format!("{Stem}.md"), Recipe)),
+
+			None => {
+				return Err(format!(
+					"projection `{}` names no recipe (available: Commands, Manifest, Rails, Capabilities, Proxies, Services, Channels, Reducers, Reductions, Features, Requirements, Changes, Checks, Diagnostics, Keys)",
+					At.display()
+				));
+			},
+		}
+	}
+
+	Files.sort_by(|A, B| A.0.cmp(&B.0));
+
 	let mut Out:Vec<PathBuf> = Vec::new();
 
-	if !Dispatch(Store, Element, Dir, &mut Out)? {
-		return Err(format!(
-			"unknown element `{Element}` (expected one of {})",
-			ELEMENTS.join(", ")
-		));
+	for (File, Recipe) in Files {
+		let Text = Render(Store, Element, Recipe)?;
+
+		let At = Model::Write(Dir, &File, &Text)?;
+
+		Out.push(At);
 	}
 
 	Record(Store, Element, &Out);
@@ -262,21 +270,54 @@ pub fn Fn(Store:&Path, Element:&str, Dir:&Path) -> Result<Vec<PathBuf>, String> 
 	Ok(Out)
 }
 
-/// Where an Element's Model directory sits relative to the Land root.
-fn Location(Element:&str) -> &'static str {
-	match Element {
-		"Mountain" => "Element/Mountain",
+/// Discover the Elements present on disk: every directory under `Element/` plus
+/// `Shared/Store`, as (name, crate directory).
+fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
+	let mut Out:Vec<(String, PathBuf)> = Vec::new();
 
-		"Cocoon" => "Element/Cocoon",
+	let Elements = Root.join("Element");
 
-		"Wind" => "Element/Wind",
+	if Elements.is_dir() {
+		for Entry in std::fs::read_dir(&Elements).map_err(|Each| format!("{}: {Each}", Elements.display()))? {
+			let At = Entry.map_err(|Each| format!("{Each}"))?.path();
 
-		"Sky" => "Element/Sky",
+			if !At.is_dir() || !At.join("Model").is_dir() {
+				continue;
+			}
 
-		"Maintain" => "Element/Maintain",
+			// Only projector-owned Elements: every Model/*.md stem must name a
+			// recipe. Rest's Model is emitted by Rest's own derivation (Schemas,
+			// Conditions, Receipts, ...), so it is not picked up here.
+			let Owned = std::fs::read_dir(At.join("Model"))
+				.map(|Entries| {
+					Entries
+						.filter_map(|Each| Each.ok())
+						.all(|Each| {
+							let Path = Each.path();
 
-		_ => "Shared/Store",
+							Path.extension().and_then(|Each| Each.to_str()) != Some("md")
+								|| Recipe_Of(Path.file_stem().and_then(|Each| Each.to_str()).unwrap_or_default()).is_some()
+						})
+				})
+				.unwrap_or(false);
+
+			if Owned {
+				let Name = At.file_name().and_then(|Each| Each.to_str()).unwrap_or_default().to_string();
+
+				Out.push((Name, At));
+			}
+		}
 	}
+
+	let Store = Root.join("Shared").join("Store");
+
+	if Store.join("Model").is_dir() {
+		Out.push((String::from("Store"), Store));
+	}
+
+	Out.sort_by(|A, B| A.0.cmp(&B.0));
+
+	Ok(Out)
 }
 
 /// Record the run as a Receipt: the digest of every file the run wrote.
