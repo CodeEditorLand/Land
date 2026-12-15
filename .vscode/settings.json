@@ -187,7 +187,9 @@
 		"**/tauri-codegen-assets": true
 	},
 	"shellformat.path": "/opt/homebrew/bin/shfmt",
-	"typescript.tsserver.pluginPaths": ["./Element/Sky/node_modules"],
+	"typescript.tsserver.pluginPaths": [
+		"./Element/Sky/node_modules"
+	],
 	"vsicons.presets.angular": true,
 	"git.repositoryScanMaxDepth": 4,
 	"git.detectSubmodulesLimit": 100,
@@ -198,5 +200,6 @@
 		"dist",
 		"vendor",
 		"Generated"
-	]
+	],
+	"git.autoRepositoryDetection": true
 }
