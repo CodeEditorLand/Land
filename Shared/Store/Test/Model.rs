@@ -158,7 +158,31 @@ fn manifest_verify_names_leaks() {
 
 	let Manifest = Store::Manifest::Derive(&Headless, &Capabilities, &Routes);
 
-	std::fs::write(&Dir, b"clean binary with DocumentService only").expect("writes probe");
+	let mut Clean:String = String::new();
+
+	for Item in &Manifest.Included {
+		if let Some(Rest) = Item.strip_prefix("route:") {
+			Clean.push_str(Rest.split('|').next().unwrap_or(""));
+
+			Clean.push(' ');
+		}
+	}
+
+	for Capability in &Capabilities {
+		if Manifest
+			.Included
+			.iter()
+			.any(|Each| *Each == format!("cap:{}", Capability.Id))
+		{
+			for Token in &Capability.Tokens {
+				Clean.push_str(Token);
+
+				Clean.push(' ');
+			}
+		}
+	}
+
+	std::fs::write(&Dir, Clean.as_bytes()).expect("writes probe");
 
 	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir).expect("verifies");
 
