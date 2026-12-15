@@ -11,7 +11,7 @@
 #     docker compose -f Land/Container/REPL.yaml up -d
 #     open http://127.0.0.1:16686
 #     docker compose -f Land/Container/REPL.yaml logs -f Collector
-#     docker run --rm -v land_repl-telemetry:/otel alpine ls -l /otel
+#     docker run --rm -v container_Land-REPL-Telemetry:/otel alpine ls -l /otel
 #
 # Tear down:
 #     docker compose -f Land/Container/REPL.yaml down
