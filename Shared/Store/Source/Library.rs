@@ -35,6 +35,8 @@ pub mod Project;
 
 pub mod Publish;
 
+pub mod Requirement;
+
 pub mod Service;
 
 pub mod Snapshot;

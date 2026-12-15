@@ -84,6 +84,10 @@ pub const Clock:TableDefinition<'static, &'static str, &'static [u8]> =
 /// The key the clock record is stored under.
 pub const ClockKey:&str = "Clock";
 
+/// An obligation over a landed factor: predicate, expected value, gate and status.
+pub const Requirement:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Requirement");
+
 /// An IPC channel: the id a `registerChannel('...', ...)` names and the handler it
 /// registers.
 pub const Channel:TableDefinition<'static, &'static str, &'static [u8]> =
