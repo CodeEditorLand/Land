@@ -31,6 +31,8 @@ pub mod Ask;
 
 pub mod Channel;
 
+pub mod Condition;
+
 pub mod Claim;
 
 pub mod Derive;

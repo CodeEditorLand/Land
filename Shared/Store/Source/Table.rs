@@ -85,6 +85,10 @@ pub const Clock:TableDefinition<'static, &'static str, &'static [u8]> =
 /// The key the clock record is stored under.
 pub const ClockKey:&str = "Clock";
 
+/// A host-condition site: kind, expression, module, line, digest, side.
+pub const Condition:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Condition");
+
 /// An extension-host RPC proxy: name, shape interface, module, line, digest, side.
 pub const Proxy:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Proxy");
