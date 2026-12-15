@@ -555,6 +555,20 @@ fn Project(Arguments:&[String]) {
 					std::process::exit(1);
 				},
 			}
+
+			let Rows = Store::Feature::Read(Store).unwrap_or_default();
+
+			let Text = Store::Model::Features("Maintain", "working-tree", &Rows);
+
+			match Store::Model::Write(Dir, "Features.md", &Text) {
+				Ok(At) => println!("project\tprojected {}", At.display()),
+
+				Err(Why) => {
+					eprintln!("store: {Why}");
+
+					std::process::exit(1);
+				},
+			}
 		},
 
 		Other => {
