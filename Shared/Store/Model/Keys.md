@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `e0dead7540880bff2cb1b6f9d893f3ac156e1f08873835a2276450a4e4f5b5b5`
+digest: `b538f6127c014daeea77afb6d07f28505e0f01565342b327f9e515749f5b2f5c`
 
 | Family | Id | Source |
 |---|---|---|
@@ -17,7 +17,6 @@ digest: `e0dead7540880bff2cb1b6f9d893f3ac156e1f08873835a2276450a4e4f5b5b5`
 | Check | Error_Consistent | Check |
 | Check | Event_Consistent | Check |
 | Check | Every_Check_Has_An_Evaluator | Check |
-| Check | Every_Document_Event_Is_Modelled | Check |
 | Check | Every_Exit_Is_Modelled | Check |
 | Check | Every_Family_Has_A_Consistent_Check | Check |
 | Check | Every_State_Enum_Is_Modelled | Check |
@@ -56,7 +55,7 @@ digest: `e0dead7540880bff2cb1b6f9d893f3ac156e1f08873835a2276450a4e4f5b5b5`
 | Error | Route.NoHandler | Error |
 | Error | Storage.Corrupt | Error |
 | Error | Terminal.SpawnFailed | Error |
-| Event | 5447@9974af12b90e | Event |
+| Event | 5164@7c4c9f9c21c9 | Event |
 | Feature | CommandRelay | Feature |
 | Feature | DocumentService | Feature |
 | Feature | Window | Feature |
