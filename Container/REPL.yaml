@@ -2,7 +2,7 @@
 # Land REPL Telemetry - separate stack
 # ---------------------------------------------------------------------------
 # An OpenTelemetry Collector in front of Jaeger for the REPL
-# (`Maintain Repl`). Traces go to Jaeger (UI :16686); traces and logs are
+# (`Maintain REPL`). Traces go to Jaeger (UI :16686); traces and logs are
 # also written as JSONL into the named volume `Land-Repl-Telemetry` and
 # streamed to the collector's stdout (`docker compose logs -f Collector`).
 # Nothing is written into the repository.
