@@ -111,10 +111,6 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 		}
 	}
 
-	for Each in crate::Need::Read(Store).unwrap_or_default() {
-		Push("Need", &Each.Tool, "Need");
-	}
-
 	for Each in crate::Subscription::Read(Store)? {
 		if Each.Consumer == "Cfg" {
 			Push("Flag", &Each.Detail, "Subscription");

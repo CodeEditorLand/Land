@@ -99,8 +99,6 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Feature_Consistent", "Shared/Store::Feature", &["Feature", "Capability", "Reducer", "Rail", "Check"], "every feature names an existing capability, reducer, check and rail"),
 
-		("Need_Consistent", "Shared/Store::Need", &["Need", "Keys"], "every Need names a tool, a Use door, a reason and a gate, and has a Need key"),
-
 		("Check_Consistent", "Shared/Store::Check", &["Check"], "the Check table equals Check::Defaults() ids"),
 
 		("Reducer_Consistent", "Shared/Store::Reducer", &["Reducer"], "the Reducer table equals Reducer::Defaults() ids"),
@@ -872,36 +870,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	// The keys table is read once, here: the loop below asks whether each need
-	// has a key, and reading the table inside it reopened the store and parsed
-	// every row again for every need.
+	// The keys table is read once, here: the check below compares it with the
+	// derived keys, and reading the table inside the loop reopened the store
+	// and parsed every row again for every key.
 	let Stored = crate::Keys::Read(Store).unwrap_or_default();
-
-	let Keyed:std::collections::BTreeSet<String> =
-		Stored.iter().map(|Each| Each.Key()).collect();
-
-	for Need in crate::Need::Read(Store).unwrap_or_default() {
-		if Need.Use.is_empty() || Need.Reason.is_empty() || Need.Gate.is_empty()
-		{
-			Out.push(One(
-				"Need_Consistent",
-				&Need.Tool,
-				"Error",
-				"Need is missing its Use door, reason or gate",
-			));
-		}
-
-		let Key = format!("Need/{}", Need.Tool);
-
-		if !Keyed.contains(&Key) {
-			Out.push(One(
-				"Need_Consistent",
-				&Need.Tool,
-				"Error",
-				"Need has no key in the Keys table",
-			));
-		}
-	}
 
 	let Derived = crate::Keys::Collect(Store).unwrap_or_default();
 
