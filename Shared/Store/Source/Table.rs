@@ -24,11 +24,17 @@
 
 use redb::TableDefinition;
 
-/// The key every database's own metadata record is stored under.
+/// The key a single-projection database's own metadata record is stored under.
 ///
 /// A reader must find the metadata before it knows anything else about the
 /// file, so the key cannot be derived from the record it names.
 pub const MetadataKey:&str = "Metadata";
+
+/// The metadata key for one projection, so two projections in one store do not
+/// overwrite each other's schema, scope and coverage.
+pub fn Metadata_For(Projection:&str) -> String {
+	format!("Metadata/{Projection}")
+}
 
 /// The database's own identity: schema, scope, derivation and projection.
 pub const Metadata:TableDefinition<'static, &'static str, &'static [u8]> =

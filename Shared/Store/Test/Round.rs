@@ -7,6 +7,7 @@
 use std::path::{Path, PathBuf};
 
 use quote::ToTokens;
+use redb::{ReadableDatabase, ReadableTable};
 
 /// A need with no variant constraint.
 fn Need(From:&'static str, Kind:&'static str, Variant:&'static str) -> Store::Poll::Need<'static> {
@@ -484,4 +485,79 @@ fn a_tree_removed_after_publish_does_not_satisfy_a_need() {
 		Readiness.Waiting
 	);
 }
+
+#[test]
+fn service_metadata_is_keyed_by_projection() {
+	let Fixture = Fixture::New("metadata");
+
+	let Row = Store::Service::Type {
+		Id:String::from("fileService"),
+
+		Symbol:String::from("IFileService"),
+
+		Module:String::from("vs/platform/files/common/files.ts"),
+
+		Line:Some(26),
+
+		SourceSha256:Some(String::from("abc")),
+
+		Side:String::from("both"),
+
+		Dependents:572,
+
+		Resolution:Store::Service::Resolution {
+			Mechanism:String::from("createDecorator"),
+
+			Module:String::from("vs/platform/instantiation/common/instantiation.ts"),
+
+			Key:String::from("Id"),
+
+			Evidence:String::from("createDecorator('fileService')"),
+		},
+
+		Derivation:String::from("oxc:createDecorator"),
+	};
+
+	Store::Service::Write(&Fixture.Store(), &[Row.clone()], 1, 0).expect("writes services");
+
+	// Another projection's metadata, written under the shared single-projection key.
+	{
+		let Inner = redb::Database::open(Fixture.Store()).expect("opens");
+
+		let Write = Inner.begin_write().expect("write");
+
+		{
+			let mut At = Write.open_table(Store::Table::Metadata).expect("table");
+
+			At.insert(Store::Table::MetadataKey, br#"{"Schema":"Other/0"}"#.as_slice())
+				.expect("insert");
+		}
+
+		Write.commit().expect("commit");
+	}
+
+	// Writing the service projection again must not overwrite the other projection.
+	Store::Service::Write(&Fixture.Store(), &[Row], 1, 0).expect("rewrites services");
+
+	let Inner = redb::Database::open(Fixture.Store()).expect("opens");
+
+	let Read = Inner.begin_read().expect("read");
+
+	let At = Read.open_table(Store::Table::Metadata).expect("table");
+
+	let Other = At
+		.get(Store::Table::MetadataKey)
+		.expect("reads")
+		.expect("other projection's metadata survives");
+
+	assert_eq!(Other.value(), br#"{"Schema":"Other/0"}"#);
+
+	assert!(
+		At.get(Store::Table::Metadata_For("services").as_str())
+			.expect("reads")
+			.is_some(),
+		"the service projection's metadata is keyed by its projection"
+	);
+}
+
 

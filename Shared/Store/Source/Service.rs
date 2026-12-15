@@ -59,11 +59,13 @@ pub struct Type {
 	/// The tree-relative module that declares it.
 	pub Module:String,
 
-	/// The line of the declaration, as evidence.
-	pub Line:u32,
+	/// The line of the declaration, as evidence; `None` when the producer did not
+	/// record it (an unknown, never a fabricated line).
+	pub Line:Option<u32>,
 
-	/// The SHA-256 of the declaring file, as evidence.
-	pub SourceSha256:String,
+	/// The SHA-256 of the declaring file, as evidence; `None` when the producer did
+	/// not record it.
+	pub SourceSha256:Option<String>,
 
 	/// Where it runs: `node`, `browser`, `both`, or `unknown`.
 	pub Side:String,
@@ -150,8 +152,11 @@ pub fn Write(
 			.open_table(Table::Metadata)
 			.map_err(|Each| format!("{Each}"))?;
 
-		Meta.insert(Table::MetadataKey, MetadataBytes.as_slice())
-			.map_err(|Each| format!("{Each}"))?;
+		Meta.insert(
+			Table::Metadata_For("services").as_str(),
+			MetadataBytes.as_slice(),
+		)
+		.map_err(|Each| format!("{Each}"))?;
 	}
 
 	Write.commit().map_err(|Each| format!("{Each}"))?;
