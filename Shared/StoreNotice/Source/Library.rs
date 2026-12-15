@@ -723,3 +723,63 @@ Shield_Ast! {
 	Allow(Struct, Enum, Trait, Fn, Const, Type, Mod, Impl, Use);
 	Budget(20_000);
 }
+
+
+/// Emit the one sanctioned door for a tool: a sealed wrapper module with a brand
+/// token and the only constructor. Nothing outside the wrapper can build the token
+/// or name the raw crate through it.
+#[proc_macro]
+pub fn Use(Input:TokenStream) -> TokenStream {
+	use quote::quote;
+	use syn::LitStr;
+
+	let Parsed = syn::parse::Parser::parse2(
+		|Stream:syn::parse::ParseStream| -> syn::Result<(String, String, String)> {
+			let Module:LitStr = Stream.parse()?;
+
+			let _Arrow:syn::Token![=>] = Stream.parse()?;
+
+			let Tool:LitStr = Stream.parse()?;
+
+			let _Comma:Option<syn::Token![,]> = Stream.parse().ok();
+
+			let Crate:LitStr = Stream.parse()?;
+
+			Ok((Module.value(), Tool.value(), Crate.value()))
+		},
+		Input.into(),
+	);
+
+	let (Module, Tool, Crate) = match Parsed {
+		Ok(Each) => Each,
+
+		Err(Why) => return Why.to_compile_error().into(),
+	};
+
+	let Module_Ident = match syn::parse_str::<syn::Ident>(&Module) {
+		Ok(Each) => Each,
+
+		Err(Why) => return Why.to_compile_error().into(),
+	};
+
+	quote! {
+		#[allow(non_snake_case)]
+		pub mod #Module_Ident {
+			mod sealed {
+				pub struct Brand;
+			}
+
+			pub const TOOL:&str = #Tool;
+
+			pub const CRATE:&str = #Crate;
+
+			pub struct Token(sealed::Brand);
+
+			/// The only constructor: inside the sealed module.
+			pub fn New() -> Token {
+				Token(sealed::Brand)
+			}
+		}
+	}
+	.into()
+}

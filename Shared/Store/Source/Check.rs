@@ -93,6 +93,7 @@ pub fn Defaults() -> Vec<Type> {
 		("Manifest_Consistent", "Shared/Store::Manifest", &["Manifest", "Rail", "Capability", "Route", "Composition"], "manifest equals Derive_From_Rails for the active composition"),
 		("Keys_Consistent", "Shared/Store::Keys", &["Keys", "Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], "the Keys table equals Keys::Collect (no missing or stale key)"),
 		("Feature_Consistent", "Shared/Store::Feature", &["Feature", "Capability", "Reducer", "Rail", "Check"], "every feature names an existing capability, reducer, check and rail"),
+		("Need_Consistent", "Shared/Store::Need", &["Need", "Keys"], "every Need names a tool, a Use door, a reason and a gate, and has a Need key"),
 	}
 }
 
@@ -243,6 +244,18 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Checks.iter().any(|Each| &Each.Id == Check) {
 				Out.push(One("Feature_Consistent", Check, "Error", "feature check is absent"));
 			}
+		}
+	}
+
+	for Need in crate::Need::Read(Store).unwrap_or_default() {
+		if Need.Use.is_empty() || Need.Reason.is_empty() || Need.Gate.is_empty() {
+			Out.push(One("Need_Consistent", &Need.Tool, "Error", "Need is missing its Use door, reason or gate"));
+		}
+
+		let Key = format!("Need/{}", Need.Tool);
+
+		if !crate::Keys::Read(Store).unwrap_or_default().iter().any(|Each| Each.Key() == Key) {
+			Out.push(One("Need_Consistent", &Need.Tool, "Error", "Need has no key in the Keys table"));
 		}
 	}
 
