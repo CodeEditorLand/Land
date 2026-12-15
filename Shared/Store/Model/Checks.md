@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `a81e3a3f03c88e3d86894c0ddba7dc41415b818d9b6337254f11936b9ddd3dfa`
+digest: `a5df1a1e3eb3443eb95c91cfc2c600e6a9388f35edc043f04ce1d017f6ca7b24`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -11,7 +11,9 @@ digest: `a81e3a3f03c88e3d86894c0ddba7dc41415b818d9b6337254f11936b9ddd3dfa`
 | Check_Consistent | Shared/Store::Check | Error | the Check table equals Check::Defaults() ids |
 | Composition_Consistent | Shared/Store::Composition | Error | every composition has an id and capabilities, and names existing capabilities |
 | Error_Consistent | Shared/Store::Error | Error | every error contract has id, boundary, kind, code, when, recovery and gate |
+| Every_Check_Has_An_Evaluator | Shared/Store::Check | Error | every declared check id has an evaluator in Check::Run |
 | Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
+| Every_Family_Has_A_Consistent_Check | Shared/Store::Family | Error | every declared family has a derived consistent check in the Check table |
 | Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
 | Keys_Consistent | Shared/Store::Keys | Error | the Keys table equals Keys::Collect (no missing or stale key) |
 | Machine_Terminal_States | Shared/Store::Machine | Error | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
