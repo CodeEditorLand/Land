@@ -105,6 +105,9 @@ pub fn Defaults() -> Vec<Type> {
 		("Reducer_Consistent", "Shared/Store::Reducer", &["Reducer"], "the Reducer table equals Reducer::Defaults() ids"),
 
 		("Route_Consistent", "Shared/Store::Route", &["Route", "Capability"], "every route names a handler and owner, and an existing capability when set"),
+		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status"),
+		("Capability_Consistent", "Shared/Store::Capability", &["Capability"], "every capability has an id and provider; a compiled capability has a land_cap_ feature and tokens"),
+		("Composition_Consistent", "Shared/Store::Composition", &["Composition", "Capability"], "every composition has an id and capabilities, and names existing capabilities"),
 	}
 }
 
@@ -328,6 +331,47 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					"Error",
 					"feature check is absent",
 				));
+			}
+		}
+	}
+
+	for Requirement in crate::Requirement::Read(Store).unwrap_or_default() {
+		let Fields = [
+			&Requirement.Element,
+			&Requirement.Id,
+			&Requirement.Subject,
+			&Requirement.Predicate,
+			&Requirement.Gate,
+			&Requirement.Status,
+		];
+
+		if Fields.iter().any(|Each| Each.is_empty()) {
+			Out.push(One("Requirement_Consistent", &Requirement.Id, "Error", "requirement is missing element/id/subject/predicate/gate/status"));
+		}
+
+		if !matches!(Requirement.Status.as_str(), "Satisfied" | "Open" | "Refused" | "Waived") {
+			Out.push(One("Requirement_Consistent", &Requirement.Id, "Error", "requirement status is not one of Satisfied, Open, Refused, Waived"));
+		}
+	}
+
+	for Capability in &Capabilities {
+		if Capability.Id.is_empty() || Capability.Provided_By.is_empty() {
+			Out.push(One("Capability_Consistent", &Capability.Id, "Error", "capability is missing its id or provider"));
+		}
+
+		if Capability.Compiled && (!Capability.Feature.starts_with("land_cap_") || Capability.Tokens.is_empty()) {
+			Out.push(One("Capability_Consistent", &Capability.Id, "Error", "compiled capability needs a land_cap_ feature and tokens"));
+		}
+	}
+
+	for Composition in crate::Composition::Read(Store).unwrap_or_default() {
+		if Composition.Id.is_empty() || Composition.Capabilities.is_empty() {
+			Out.push(One("Composition_Consistent", &Composition.Id, "Error", "composition is missing its id or capabilities"));
+		}
+
+		for Named in &Composition.Capabilities {
+			if !Capabilities.iter().any(|Each| Each.Id == *Named) {
+				Out.push(One("Composition_Consistent", &Composition.Id, "Error", &format!("composition names capability `{Named}` that does not exist")));
 			}
 		}
 	}
