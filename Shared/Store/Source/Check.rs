@@ -278,7 +278,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				);
 
 				match Manifests_By_Composition.get(Composition.Id.as_str()) {
-					Some(Found) if *Found == Expected => {},
+					Some(Found) if **Found == Expected => {},
 
 					Some(_) => {
 						Out.push(One(
@@ -319,9 +319,19 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Schema = crate::Schema::Read(Store).unwrap_or_default();
 
+	// The same indexing for the tables the feature checks ask about.
+	let Schema_By_Id:BBTreeMap<&str, ()> =
+		Schema.iter().map(|Each| (Each.Id.as_str(), ())).collect();
+
+	let Reducers_By_Id:BBTreeMap<&str, ()> =
+		Reducers.iter().map(|Each| (Each.Id.as_str(), ())).collect();
+
+	let Checks_By_Id:BBTreeMap<&str, ()> =
+		Checks.iter().map(|Each| (Each.Id.as_str(), ())).collect();
+
 	for Feature in &Features {
 		if !Feature.Type.is_empty()
-			&& !Schema.iter().any(|Each| Each.Id == Feature.Type)
+			&& !Schema_By_Id.contains_key(Feature.Type.as_str())
 		{
 			Out.push(One(
 				"Feature_Consistent",
@@ -331,7 +341,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			));
 		}
 
-		if !Capabilities.iter().any(|Each| Each.Id == Feature.Capability) {
+		if !Capabilities_By_Id.contains_key(Feature.Capability.as_str()) {
 			Out.push(One(
 				"Feature_Consistent",
 				&Feature.Id,
@@ -340,7 +350,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			));
 		}
 
-		if !Reducers.iter().any(|Each| Each.Id == Feature.Reducer) {
+		if !Reducers_By_Id.contains_key(Feature.Reducer.as_str()) {
 			Out.push(One(
 				"Feature_Consistent",
 				&Feature.Id,
@@ -350,7 +360,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 
 		for Rail in &Feature.Rails {
-			if !Rails.iter().any(|Each| &Each.Id == Rail) {
+			if !Rails_By_Id.contains_key(Rail.as_str()) {
 				Out.push(One(
 					"Feature_Consistent",
 					Rail,
@@ -361,7 +371,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 
 		for Check in &Feature.Checks {
-			if !Checks.iter().any(|Each| &Each.Id == Check) {
+			if !Checks_By_Id.contains_key(Check.as_str()) {
 				Out.push(One(
 					"Feature_Consistent",
 					Check,
@@ -428,7 +438,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	for Composition in crate::Composition::Read(Store).unwrap_or_default() {
+	for Composition in &Compositions {
 		if Composition.Id.is_empty() || Composition.Capabilities.is_empty() {
 			Out.push(One(
 				"Composition_Consistent",
@@ -439,7 +449,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 
 		for Named in &Composition.Capabilities {
-			if !Capabilities.iter().any(|Each| Each.Id == *Named) {
+			if !Capabilities_By_Id.contains_key(Named.as_str()) {
 				Out.push(One(
 					"Composition_Consistent",
 					&Composition.Id,
