@@ -8,19 +8,19 @@
 # Nothing is written into the repository.
 #
 # Usage:
-#     docker compose -f Land/Container/Repl.yaml up -d
+#     docker compose -f Land/Container/REPL.yaml up -d
 #     open http://127.0.0.1:16686
-#     docker compose -f Land/Container/Repl.yaml logs -f Collector
+#     docker compose -f Land/Container/REPL.yaml logs -f Collector
 #     docker run --rm -v land_repl-telemetry:/otel alpine ls -l /otel
 #
 # Tear down:
-#     docker compose -f Land/Container/Repl.yaml down
+#     docker compose -f Land/Container/REPL.yaml down
 # ===========================================================================
 
 services:
     Collector:
         image: otel/opentelemetry-collector-contrib:latest
-        container_name: Land-Repl-Collector
+        container_name: Land-REPL-Collector
         restart: unless-stopped
         user: "0:0"
         command: ["--config=/etc/otel/Collector.yaml"]
@@ -28,14 +28,14 @@ services:
             - "127.0.0.1:4318:4318"
             - "127.0.0.1:4317:4317"
         volumes:
-            - ./ReplCollector.yaml:/etc/otel/Collector.yaml:ro
-            - Land-Repl-Telemetry:/var/lib/otel
+            - ./REPLCollector.yaml:/etc/otel/Collector.yaml:ro
+            - Land-REPL-Telemetry:/var/lib/otel
         depends_on:
             - Jaeger
 
     Jaeger:
         image: jaegertracing/all-in-one:latest
-        container_name: Land-Repl-Jaeger
+        container_name: Land-REPL-Jaeger
         restart: unless-stopped
         ports:
             - "127.0.0.1:16686:16686"
@@ -45,4 +45,4 @@ services:
             MEMORY_MAX_TRACES: "100000"
 
 volumes:
-    Land-Repl-Telemetry:
+    Land-REPL-Telemetry:
