@@ -89,10 +89,23 @@ pub fn Write(
 			.open_table(Table::Requirement)
 			.map_err(|Each| format!("{Each}"))?;
 
+		let Owners:std::collections::BTreeSet<&str> = Requirements
+			.iter()
+			.map(|Each| Each.Element.as_str())
+			.collect();
+
+		// Replace only the rows of the Elements being written: another Element's
+		// requirements in the same table must survive.
 		let Keys:Vec<String> = At
 			.iter()
 			.map_err(|Each| format!("{Each}"))?
 			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.filter(|Key| {
+				Key.split('/')
+					.next()
+					.map(|First| Owners.contains(First))
+					.unwrap_or(false)
+			})
 			.collect();
 
 		for Key in Keys {
