@@ -209,3 +209,11 @@ pub const StateFamily:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One VSCode `onDid*` event: service, name, signature, module, line.
 pub const Event:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Event");
+
+/// One state instance: family, id, version, content digest, flags.
+pub const State:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("State");
+
+/// One edit step: state, version from/to, changes, digests, dirty flags.
+pub const Delta:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Delta");

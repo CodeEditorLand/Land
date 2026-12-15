@@ -61,6 +61,10 @@ pub mod Family;
 
 pub mod StateFamily;
 
+pub mod State;
+
+pub mod Delta;
+
 pub mod Need;
 
 pub mod Terminal;
