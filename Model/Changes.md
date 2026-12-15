@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `96510aa17eceebfd7b17e55fb6940faa70484c0c798ce2fe7f39e301e51c8ca9`
+digest: `2ec95b5876054c04244ba1ade6cc6a85dbf579917005b9cb5d63d9786a4fef1d`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -23,10 +23,12 @@ digest: `96510aa17eceebfd7b17e55fb6940faa70484c0c798ce2fe7f39e301e51c8ca9`
 | 800e8c7d6e7e | Element/Maintain/Cargo.toml | REPL: shared telemetry crate (OTLP traces+logs, session span, error detail, flush, endpoint, counters) + REPL rename/telemetry toggle + separate REPL compose stack | landed | cargo test -p Store --test Model (3 passed); cargo build -p REPL -p Maintain |
 | 10fe93df86bc | Element/Maintain/Model/Features.md | Type-powered features follow-up: Test/Model seeds Feature defaults only when empty so derived rows survive; Features.md projections regenerated from derived rows | landed | cargo test -p Build |
 | 3bee270eac16 | Element/Maintain/Model/Features.md | Feature::Derive alias priority (Window -> IWindowsMainService) + Maintain projections refreshed after Feature::Derive/Keys::Collect reductions | landed | cargo test -p Build |
+| 7c089089ef77 | Element/Maintain/Model/Features.md | Maintain projections refreshed after Feature::Derive #3 (Window -> IWindowsMainService) | landed | cargo test -p Build |
 | a31cd17fc189 | Element/Maintain/Model/Features.md | Type-powered features: Feature.Type (VSCode schema module#Name), Feature::Derive from Capability+Route+Schema (holes explicit), Feature::Derive reducer, Feature_Consistent checks Type in Schema, Features.md Type column, REPL type display | landed | cargo test -p Build |
 | d15d2a53cb25 | Element/Maintain/Model/Features.md | Tuple: Feature rows for DocumentService and Window (Mountain, Rail::Reduce, Mountain/Macro, Rails_Current, Capability rails) + REPL features [filter] | landed | cargo test -p Build |
 | ff2899bb111c | Element/Maintain/Model/Features.md | Tuple: Maintain Model/Features.md projection (store project Maintain; maintain_features_current gate) + REPL feature <id> lookup with rails resolved to states | landed | cargo test -p Build |
 | 10d548e788a5 | Element/Maintain/Model/Reductions.md | Tuple: store keys <store> [family] verb + REPL key <needle> lookup + reduce help line fix; Maintain Reductions.md refreshed after Keys::Collect reduction | landed | cargo test -p Build |
+| 4aacc8d27e8a | Element/Maintain/Model/Reductions.md | Maintain projections refreshed after Feature::Derive #3 (Window -> IWindowsMainService) | landed | cargo test -p Build |
 | 6f744f03fe83 | Element/Maintain/Model/Reductions.md | Tuple: Maintain Model/Reductions.md projection (store project Maintain; maintain_model_current gate) + REPL reduction <reducer> lookup; code mode walk <Name> meaning graph over Store::Schema | landed | cargo test -p Build |
 | e90b39f65d32 | Element/Maintain/Model/Reductions.md | Feature::Derive alias priority (Window -> IWindowsMainService) + Maintain projections refreshed after Feature::Derive/Keys::Collect reductions | landed | cargo test -p Build |
 | 36400566c924 | Element/Maintain/Source/CLI/Run.rs | REPL: shared telemetry crate (OTLP traces+logs, session span, error detail, flush, endpoint, counters) + REPL rename/telemetry toggle + separate REPL compose stack | landed | cargo test -p Store --test Model (3 passed); cargo build -p REPL -p Maintain |
