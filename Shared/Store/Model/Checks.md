@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `b4b804541a39af9ea2ef199eb42eaee2199ec926ce313334c8ea13e4d89cff97`
+digest: `4500b161d092789d0821d4d1faa91889242cf332c6da7eef548f9da6384b3850`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -32,6 +32,7 @@ digest: `b4b804541a39af9ea2ef199eb42eaee2199ec926ce313334c8ea13e4d89cff97`
 | Projection_Tables | Shared/Store::Model | Error | every generated Model table is well formed: each row has the same unescaped pipe count as its header |
 | Rails_Current | Shared/Store::Rail | Error | rails equal Rail::Reduce for the active selection |
 | Reducer_Consistent | Shared/Store::Reducer | Error | the Reducer table equals Reducer::Defaults() ids |
+| Reference_Consistent | Shared/Store::Reference | Error | every reference names an id, a source, its concepts and the family it informs |
 | Requirement_Consistent | Shared/Store::Requirement | Error | every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived) |
 | Round_Consistent | Shared/Store::Round | Error | every round names its input digest and state hash |
 | Route_Consistent | Shared/Store::Route | Error | every route names a handler and owner, and an existing capability when set |

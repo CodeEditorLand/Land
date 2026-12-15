@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `ac4b73f1a07d2a1d1ca35a5d7d7aedb2ba049540f55d74557218c4f69710896f`
+digest: `a14041c7e1121710f9b50b4ff785f393a61f5a57dbcd1c730e9c0767e8bd5acd`
 
 | Family | Id | Source |
 |---|---|---|
@@ -35,6 +35,7 @@ digest: `ac4b73f1a07d2a1d1ca35a5d7d7aedb2ba049540f55d74557218c4f69710896f`
 | Check | Projection_Tables | Check |
 | Check | Rails_Current | Check |
 | Check | Reducer_Consistent | Check |
+| Check | Reference_Consistent | Check |
 | Check | Requirement_Consistent | Check |
 | Check | Round_Consistent | Check |
 | Check | Route_Consistent | Check |
@@ -79,6 +80,13 @@ digest: `ac4b73f1a07d2a1d1ca35a5d7d7aedb2ba049540f55d74557218c4f69710896f`
 | Reducer | Rail::Reduce | Reducer |
 | Reducer | Rest/Model | Reducer |
 | Reducer | Rest/Scan | Reducer |
+| Reference | effect-ts | Reference |
+| Reference | foldkit | Reference |
+| Reference | oxc | Reference |
+| Reference | ratatui | Reference |
+| Reference | spacetime | Reference |
+| Reference | tauri-docs | Reference |
+| Reference | xstate | Reference |
 | Requirement | Build/Bypass_Wedged_Cache | Requirement |
 | Requirement | Build/Deterministic_Emitter | Requirement |
 | Requirement | Build/Mountain_Commands_Derived | Requirement |
