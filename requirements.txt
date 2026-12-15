@@ -32,7 +32,7 @@
 #   https://docs.astral.sh/ruff/
 #   Maintain Format resolves it from PATH, then from ~/.local/bin, so a
 #   uv/pipx install works without touching the shell profile.
-ruff==0.17.6
+ruff==0.17.7
 #
 # rustup    - Rust toolchain manager; rust-toolchain.toml auto-provisions
 #             the nightly toolchain on first use
