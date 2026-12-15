@@ -91,6 +91,13 @@ pub fn Defaults() -> Vec<Type> {
 			&["Diagnostic"],
 		),
 		Row(
+			"Feature::Derive",
+			"Store",
+			"Derive",
+			&["Capability", "Route", "Schema"],
+			&["Feature", "Reduction"],
+		),
+		Row(
 			"Rest/Scan",
 			"Rest",
 			"Derive",
@@ -281,6 +288,36 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			}
 
 			Ok(Out)
+		},
+
+		"Feature::Derive" => {
+			let Rows = crate::Feature::Derive(Store)?;
+
+			crate::Feature::Write(Store, &Rows)?;
+
+			let Holes:Vec<&str> = Rows
+				.iter()
+				.filter(|Each| Each.Type.is_empty())
+				.map(|Each| Each.Id.as_str())
+				.collect();
+
+			let Digest = crate::Model::Digest_Of(
+				&Rows
+					.iter()
+					.map(|Each| format!("{}|{}|{}", Each.Id, Each.Element, Each.Type))
+					.collect::<Vec<_>>()
+					.join(";"),
+			);
+
+			let Seq = crate::Reduction::Append(Store, "Feature::Derive", &Digest, &[])?;
+
+			Ok(format!(
+				"derive Feature::Derive -> {} feature(s), {} hole(s) [{}], reduction {:?}",
+				Rows.len(),
+				Holes.len(),
+				Holes.join(", "),
+				Seq
+			))
 		},
 
 		"Cascade::Run" => {

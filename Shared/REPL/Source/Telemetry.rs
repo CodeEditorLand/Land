@@ -35,7 +35,11 @@ use std::{
 
 static ENABLED:AtomicBool = AtomicBool::new(false);
 
-static ENDPOINT:OnceLock<String> = OnceLock::new();
+static ENDPOINT:OnceLock<Mutex<String>> = OnceLock::new();
+
+static SENT:AtomicU64 = AtomicU64::new(0);
+
+static FAILED:AtomicU64 = AtomicU64::new(0);
 
 static TRACE:OnceLock<String> = OnceLock::new();
 
@@ -59,22 +63,54 @@ pub fn Enabled() -> bool {
 	ENABLED.load(Ordering::Relaxed)
 }
 
-/// The collector base URL, resolved once.
-pub fn Endpoint() -> &'static str {
-	ENDPOINT.get_or_init(|| {
-		match std::env::var("Pipe")
-			.ok()
-			.filter(|Each| !Each.is_empty())
-			.or_else(|| {
-				std::env::var("OTEL_EXPORTER_OTLP_ENDPOINT")
-					.ok()
-					.filter(|Each| !Each.is_empty())
-			}) {
-			Some(Value) => Value.trim_end_matches('/').to_string(),
+/// The collector base URL, resolved once from the environment and mutable
+/// in-session through `Set_Endpoint`.
+pub fn Endpoint() -> String {
+	let Store = ENDPOINT.get_or_init(|| Mutex::new(Resolve_Endpoint()));
 
-			None => String::from("http://127.0.0.1:4318"),
-		}
-	})
+	let Guard = Store.lock().unwrap_or_else(|Each| Each.into_inner());
+
+	Guard.clone()
+}
+
+/// Point the pipe at another collector for the rest of the session.
+pub fn Set_Endpoint(Url:&str) -> Result<(), String> {
+	let Url = Url.trim().trim_end_matches('/');
+
+	if Url.is_empty() {
+		return Err(String::from("an endpoint needs a URL"));
+	}
+
+	let Store = ENDPOINT.get_or_init(|| Mutex::new(Resolve_Endpoint()));
+
+	let mut Guard = Store.lock().unwrap_or_else(|Each| Each.into_inner());
+
+	*Guard = Url.to_string();
+
+	Ok(())
+}
+
+/// `(sent, failed)` raw HTTP posts since start.
+pub fn Stats() -> (u64, u64) {
+	(
+		SENT.load(Ordering::Relaxed),
+		FAILED.load(Ordering::Relaxed),
+	)
+}
+
+fn Resolve_Endpoint() -> String {
+	match std::env::var("Pipe")
+		.ok()
+		.filter(|Each| !Each.is_empty())
+		.or_else(|| {
+			std::env::var("OTEL_EXPORTER_OTLP_ENDPOINT")
+				.ok()
+				.filter(|Each| !Each.is_empty())
+		}) {
+		Some(Value) => Value.trim_end_matches('/').to_string(),
+
+		None => String::from("http://127.0.0.1:4318"),
+	}
 }
 
 /// Open the session: remember when the REPL started and mint the root span id.
@@ -210,9 +246,9 @@ pub fn Record(Command:&str, Args:&[&str], Elapsed:Duration, Error:Option<&str>) 
 	let Base = Endpoint();
 
 	Spawn(move || {
-		Post(Base, "/v1/traces", &Traces);
+		Post(&Base, "/v1/traces", &Traces);
 
-		Post(Base, "/v1/logs", &Logs);
+		Post(&Base, "/v1/logs", &Logs);
 	});
 }
 
@@ -268,7 +304,160 @@ pub fn End() {
 	let Base = Endpoint();
 
 	Spawn(move || {
-		Post(Base, "/v1/traces", &Traces);
+		Post(&Base, "/v1/traces", &Traces);
+	});
+}
+
+/// Emit one span for any Element/tier. `Tier` names the service
+/// (`land-editor-<Tier>`) and scope (`land.<Tier>`); the span hangs under the
+/// session root when one is open.
+pub fn Span(
+	Name:&str,
+
+	Tier:&str,
+
+	Start:u64,
+
+	End:u64,
+
+	Attributes:&[(&str, &str)],
+
+	Error:Option<&str>,
+) {
+	if !Enabled() {
+		return;
+	}
+
+	let mut AttributeList:Vec<serde_json::Value> = Attributes
+		.iter()
+		.map(|(Key, Value)| {
+			serde_json::json!({
+				"key": Key,
+				"value": { "stringValue": Value },
+			})
+		})
+		.collect();
+
+	AttributeList.push(serde_json::json!({
+		"key": "land.tier",
+		"value": { "stringValue": Tier },
+	}));
+
+	if let Some(Why) = Error {
+		AttributeList.push(serde_json::json!({
+			"key": "error",
+			"value": { "stringValue": Why },
+		}));
+	}
+
+	let Status = match Error {
+		Some(_) => 2,
+
+		None => 0,
+	};
+
+	let Resource = serde_json::json!({
+		"attributes": [
+			{ "key": "service.name", "value": { "stringValue": format!("land-editor-{}", Tier) } },
+			{ "key": "service.version", "value": { "stringValue": env!("CARGO_PKG_VERSION") } },
+			{ "key": "land.tier", "value": { "stringValue": Tier } },
+		],
+	});
+
+	let Traces = serde_json::json!({
+		"resourceSpans": [{
+			"resource": Resource,
+			"scopeSpans": [{
+				"scope": { "name": format!("land.{}", Tier), "version": env!("CARGO_PKG_VERSION") },
+				"spans": [{
+					"traceId": Trace(),
+					"spanId": format!("{:016x}", Next()),
+					"parentSpanId": Session(),
+					"name": Name,
+					"kind": 1,
+					"startTimeUnixNano": Start.to_string(),
+					"endTimeUnixNano": End.to_string(),
+					"attributes": AttributeList,
+					"status": { "code": Status },
+				}],
+			}],
+		}],
+	})
+	.to_string();
+
+	let Base = Endpoint();
+
+	Spawn(move || {
+		Post(&Base, "/v1/traces", &Traces);
+	});
+}
+
+/// Emit one log record for any Element/tier. `Level` is `debug`, `info`,
+/// `warn` or `error`.
+pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
+	if !Enabled() {
+		return;
+	}
+
+	let (Severity, SeverityText) = match Level.to_lowercase().as_str() {
+		"debug" => (5, "DEBUG"),
+
+		"warn" | "warning" => (13, "WARN"),
+
+		"error" => (17, "ERROR"),
+
+		_ => (9, "INFO"),
+	};
+
+	let mut AttributeList:Vec<serde_json::Value> = Attributes
+		.iter()
+		.map(|(Key, Value)| {
+			serde_json::json!({
+				"key": Key,
+				"value": { "stringValue": Value },
+			})
+		})
+		.collect();
+
+	AttributeList.push(serde_json::json!({
+		"key": "land.tier",
+		"value": { "stringValue": Tier },
+	}));
+
+	let Resource = serde_json::json!({
+		"attributes": [
+			{ "key": "service.name", "value": { "stringValue": format!("land-editor-{}", Tier) } },
+			{ "key": "service.version", "value": { "stringValue": env!("CARGO_PKG_VERSION") } },
+			{ "key": "land.tier", "value": { "stringValue": Tier } },
+		],
+	});
+
+	let Now = Now();
+
+	let Logs = serde_json::json!({
+		"resourceLogs": [{
+			"resource": Resource,
+			"scopeLogs": [{
+				"scope": { "name": format!("land.{}", Tier), "version": env!("CARGO_PKG_VERSION") },
+				"logRecords": [{
+					"timeUnixNano": Now.to_string(),
+					"observedTimeUnixNano": Now.to_string(),
+					"severityNumber": Severity,
+					"severityText": SeverityText,
+					"body": { "stringValue": Message },
+					"traceId": Trace(),
+					"spanId": format!("{:016x}", Next()),
+					"attributes": AttributeList,
+				}],
+			}],
+		}],
+	})
+	.to_string();
+
+	let Base = Endpoint();
+
+	Spawn(move || {
+		Post(&Base, "/v1/logs", &Logs);
 	});
 }
 
@@ -298,8 +487,8 @@ fn Spawn<Job:FnOnce() + Send + 'static>(Job:Job) {
 	Guard.push(std::thread::spawn(Job));
 }
 
-/// One raw HTTP POST to the collector; failures are dropped.
-fn Post(Base:&str, Path:&str, Body:&str) {
+/// One raw HTTP POST to the collector; returns whether it succeeded.
+fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 	let WithoutScheme = Base.strip_prefix("http://").unwrap_or(Base);
 
 	let HostPort = match WithoutScheme.split_once('/') {
@@ -309,11 +498,17 @@ fn Post(Base:&str, Path:&str, Body:&str) {
 	};
 
 	let Ok(Address) = HostPort.parse::<SocketAddr>() else {
-		return;
+		FAILED.fetch_add(1, Ordering::Relaxed);
+
+		return false;
 	};
 
-	let Ok(mut Stream) = TcpStream::connect_timeout(&Address, Duration::from_millis(200)) else {
-		return;
+	let Ok(mut Stream) =
+		TcpStream::connect_timeout(&Address, Duration::from_millis(200))
+	else {
+		FAILED.fetch_add(1, Ordering::Relaxed);
+
+		return false;
 	};
 
 	let _ = Stream.set_write_timeout(Some(Duration::from_millis(200)));
@@ -328,16 +523,24 @@ fn Post(Base:&str, Path:&str, Body:&str) {
 	);
 
 	if Stream.write_all(Request.as_bytes()).is_err() {
-		return;
+		FAILED.fetch_add(1, Ordering::Relaxed);
+
+		return false;
 	}
 
 	if Stream.write_all(Body.as_bytes()).is_err() {
-		return;
+		FAILED.fetch_add(1, Ordering::Relaxed);
+
+		return false;
 	}
 
 	let mut Buffer = [0u8; 16];
 
 	let _ = Stream.read(&mut Buffer);
+
+	SENT.fetch_add(1, Ordering::Relaxed);
+
+	true
 }
 
 /// The process-wide trace id for one REPL session.

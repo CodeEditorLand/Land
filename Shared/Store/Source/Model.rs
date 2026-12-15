@@ -277,10 +277,10 @@ pub fn Reducers(Element:&str, Revision:&str, Rows:&[crate::Reducer::Type]) -> St
 pub fn Features(Element:&str, Revision:&str, Rows:&[crate::Feature::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Id.clone(), Each.Element.clone(), Each.Capability.clone(), Each.Reducer.clone(), Each.Macro.clone(), Each.Rails.join(",")])
+		.map(|Each| vec![Each.Id.clone(), Each.Element.clone(), Each.Capability.clone(), Each.Reducer.clone(), Each.Macro.clone(), if Each.Type.is_empty() { String::from("hole") } else { Each.Type.clone() }, Each.Rails.join(",")])
 		.collect();
 
-	let Headers = ["Id", "Element", "Capability", "Reducer", "Macro", "Rails"];
+	let Headers = ["Id", "Element", "Capability", "Reducer", "Macro", "Type", "Rails"];
 
 	Render(Element, "Features", Revision, &Headers, &Table)
 }

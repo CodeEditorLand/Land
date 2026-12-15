@@ -233,7 +233,13 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Reducers = crate::Reducer::Read(Store).unwrap_or_default();
 
+	let Schema = crate::Schema::Read(Store).unwrap_or_default();
+
 	for Feature in &Features {
+		if !Feature.Type.is_empty() && !Schema.iter().any(|Each| Each.Id == Feature.Type) {
+			Out.push(One("Feature_Consistent", &Feature.Id, "Error", "feature type is not in Schema"));
+		}
+
 		if !Capabilities.iter().any(|Each| Each.Id == Feature.Capability) {
 			Out.push(One("Feature_Consistent", &Feature.Id, "Error", "capability is absent"));
 		}

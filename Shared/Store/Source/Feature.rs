@@ -42,6 +42,12 @@ pub struct Type {
 	pub Checks:Vec<String>,
 
 	pub Rails:Vec<String>,
+
+	/// The VSCode declaration (`module#Name`) that powers this feature; empty is a
+	/// hole: no declaration with the capability's name (or its `I`-prefixed form)
+	/// exists in the Schema table.
+	#[serde(default)]
+	pub Type:String,
 }
 
 impl Type {
@@ -69,6 +75,8 @@ pub fn Defaults() -> Vec<Type> {
 			String::from("Capability/CommandRelay"),
 			String::from("Route/workbench.action.closeActiveEditor"),
 		],
+
+		Type:String::new(),
 	},
 	Type {
 		Id:String::from("DocumentService"),
@@ -84,6 +92,8 @@ pub fn Defaults() -> Vec<Type> {
 		Checks:vec![String::from("Rails_Current")],
 
 		Rails:vec![String::from("Capability/DocumentService")],
+
+		Type:String::new(),
 	},
 	Type {
 		Id:String::from("Window"),
@@ -99,7 +109,78 @@ pub fn Defaults() -> Vec<Type> {
 		Checks:vec![String::from("Rails_Current")],
 
 		Rails:vec![String::from("Capability/Window")],
+
+		Type:String::new(),
 	}]
+}
+
+/// Derive Feature rows from the VSCode declarations (`Store::Schema`) and the
+/// capabilities/routes the build already records. The VSCode type is the power
+/// source: a capability id is resolved to a declaration named `Id` or `I{Id}`;
+/// when none exists the row is kept with an empty `Type` (a named hole).
+pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
+	let Capabilities = crate::Capability::Read(Store)?;
+
+	let Routes = crate::Route::Read(Store)?;
+
+	let Schema = crate::Schema::Read(Store)?;
+
+	let mut Out:Vec<Type> = Vec::new();
+
+	for Capability in &Capabilities {
+		let Found = Schema
+			.iter()
+			.find(|Each| Each.Name == Capability.Id || Each.Name == format!("I{}", Capability.Id))
+			.or_else(|| {
+				Schema
+					.iter()
+					.find(|Each| Each.Name == format!("{}Service", Capability.Id) || Each.Name == format!("I{}Service", Capability.Id))
+			});
+
+		let (Type, Element) = match Found {
+			Some(One) => {
+				let Element = if One.Module.starts_with("vs/workbench/api") {
+					"Cocoon"
+				} else if One.Module.starts_with("vs/workbench") {
+					"Sky"
+				} else if One.Module.starts_with("vs/platform") {
+					"Wind"
+				} else {
+					Capability.Provided_By.as_str()
+				};
+
+				(One.Id.clone(), Element.to_string())
+			},
+
+			None => (String::new(), Capability.Provided_By.clone()),
+		};
+
+		let mut Rails:Vec<String> = vec![format!("Capability/{}", Capability.Id)];
+
+		for Route in Routes.iter().filter(|Each| Each.Capability == Capability.Id) {
+			Rails.push(format!("Route/{}", Route.Command));
+		}
+
+		Out.push(Type {
+			Id:Capability.Id.clone(),
+
+			Element:Element.clone(),
+
+			Capability:Capability.Id.clone(),
+
+			Reducer:String::from("Rail::Reduce"),
+
+			Macro:format!("{}/Macro", if Element.is_empty() { "Unknown" } else { &Element }),
+
+			Checks:vec![String::from("Rails_Current")],
+
+			Rails,
+
+			Type,
+		});
+	}
+
+	Ok(Out)
 }
 
 /// Replace the feature table with the rows.
