@@ -297,6 +297,18 @@ pub fn Reductions(Element:&str, Revision:&str, Rows:&[crate::Reduction::Type]) -
 	Render(Element, "Reductions", Revision, &Headers, &Table)
 }
 
+/// Render the Keys projection.
+pub fn Keys(Element:&str, Revision:&str, Rows:&[crate::Keys::Type]) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| vec![Each.Family.clone(), Each.Id.clone(), Each.Source.clone()])
+		.collect();
+
+	let Headers = ["Family", "Id", "Source"];
+
+	Render(Element, "Keys", Revision, &Headers, &Table)
+}
+
 /// Render the Checks projection.
 pub fn Checks(Element:&str, Revision:&str, Rows:&[crate::Check::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows

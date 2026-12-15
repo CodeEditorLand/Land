@@ -235,6 +235,10 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Reduction::Append(&Store, "Rail::Reduce", &Digest, &[]).expect("appends reduction");
 
+		let Keys = Store::Keys::Collect(&Store).expect("collects keys");
+
+		Store::Keys::Write(&Store, &Keys).expect("writes keys");
+
 		let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
 
 		assert!(Diagnostics.is_empty(), "checks must pass: {Diagnostics:?}");

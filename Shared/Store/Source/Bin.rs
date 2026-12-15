@@ -65,6 +65,10 @@ fn main() {
 
 		Some("verify") => Verify(&Arguments),
 
+		Some("keys") => Keys(&Arguments),
+
+		Some("eval") => Eval(&Arguments),
+
 		Some("route") => Route(&Arguments),
 
 		Some("plan") => Plan(&Arguments),
@@ -122,6 +126,10 @@ fn Usage() -> ! {
 	eprintln!("store manifests <store>");
 
 	eprintln!("store composition <store> <id> [output path]");
+
+	eprintln!("store eval <store> <key>");
+
+	eprintln!("store keys <store> [family]");
 
 	eprintln!("store verify <store> <composition> <binary>");
 
@@ -417,255 +425,18 @@ fn Project(Arguments:&[String]) {
 
 	let Dir = std::path::Path::new(&Arguments[3]);
 
-	let Element = Arguments[2].clone();
-
-	match Element.as_str() {
-		"Mountain" => {
-			let Rows = Store::Route::Read(Store).unwrap_or_default();
-
-			let Text = Store::Model::Routes("Mountain", "working-tree", &Rows);
-
-			match Store::Model::Write(Dir, "Commands.md", &Text) {
-				Ok(At) => println!("project\tprojected {}", At.display()),
-
-				Err(Why) => {
-					eprintln!("store: {Why}");
-
-					std::process::exit(1);
-				},
-			}
-
-			let Active = Store::Selection::Active(Store).unwrap_or(Store::Selection::Type {
-				Id:String::from("Active"),
-
-				Composition:String::from("Desktop+Sky"),
-
-				Destination:String::from("Desktop"),
-			});
-
-			let Capabilities = Store::Capability::Read(Store).unwrap_or_default();
-
-			let Compositions = Store::Composition::Read(Store).unwrap_or_default();
-
-			let (Rails, _) = Store::Rail::Reduce(&Capabilities, &Compositions, &Rows, &Active.Composition, &[])
-				.unwrap_or((Vec::new(), Vec::new()));
-
-			if let Some(Composition) = Compositions.iter().find(|Each| Each.Id == Active.Composition) {
-				let Manifest = Store::Manifest::Derive_From_Rails(Composition, &Rails, &Capabilities, &Rows);
-
-				let Text = Store::Model::Manifests("Mountain", "working-tree", &[Manifest]);
-
-				match Store::Model::Write(Dir, "Manifest.md", &Text) {
-					Ok(At) => println!("project\tprojected {}", At.display()),
-
-					Err(Why) => {
-						eprintln!("store: {Why}");
-
-						std::process::exit(1);
-					},
-				}
-			}
-
-			let Rails = Store::Rail::Read(Store).unwrap_or_default();
-
-			let Text = Store::Model::Rails("Mountain", "working-tree", &Rails);
-
-			match Store::Model::Write(Dir, "Rails.md", &Text) {
-				Ok(At) => println!("project\tprojected {}", At.display()),
-
-				Err(Why) => {
-					eprintln!("store: {Why}");
-
-					std::process::exit(1);
-				},
-			}
-
-			let Rows = Store::Capability::Read(Store).unwrap_or_default();
-
-			let Text = Store::Model::Capabilities("Mountain", "working-tree", &Rows);
-
-			match Store::Model::Write(Dir, "Capabilities.md", &Text) {
-				Ok(At) => println!("project\tprojected {}", At.display()),
-
-				Err(Why) => {
-					eprintln!("store: {Why}");
-
-					std::process::exit(1);
-				},
+	match Store::Projector::Fn(Store, &Arguments[2], Dir) {
+		Ok(Files) => {
+			for At in Files {
+				println!("project\tprojected {}", At.display());
 			}
 		},
 
-		"Cocoon" => {
-			let Rows = Store::Proxy::Read(Store).unwrap_or_default();
-
-			let Text = Store::Model::Proxies("Cocoon", "working-tree", &Rows);
-
-			match Store::Model::Write(Dir, "Proxies.md", &Text) {
-				Ok(At) => println!("project\tprojected {}", At.display()),
-
-				Err(Why) => {
-					eprintln!("store: {Why}");
-
-					std::process::exit(1);
-				},
-			}
-
-			let Rows = Store::Service::Read(Store).unwrap_or_default();
-
-			let Text = Store::Model::Services("Cocoon", "working-tree", &Rows);
-
-			match Store::Model::Write(Dir, "Services.md", &Text) {
-				Ok(At) => println!("project\tprojected {}", At.display()),
-
-				Err(Why) => {
-					eprintln!("store: {Why}");
-
-					std::process::exit(1);
-				},
-			}
-		},
-
-		"Wind" => {
-			let Rows = Store::Channel::Read(Store).unwrap_or_default();
-
-			let Text = Store::Model::Channels("Wind", "working-tree", &Rows);
-
-			match Store::Model::Write(Dir, "Channels.md", &Text) {
-				Ok(At) => println!("project\tprojected {}", At.display()),
-
-				Err(Why) => {
-					eprintln!("store: {Why}");
-
-					std::process::exit(1);
-				},
-			}
-
-			let Rows = Store::Service::Read(Store).unwrap_or_default();
-
-			let Text = Store::Model::Services("Wind", "working-tree", &Rows);
-
-			match Store::Model::Write(Dir, "Services.md", &Text) {
-				Ok(At) => println!("project\tprojected {}", At.display()),
-
-				Err(Why) => {
-					eprintln!("store: {Why}");
-
-					std::process::exit(1);
-				},
-			}
-		},
-
-		"Sky" => {
-			let Rows = Store::Route::Read(Store).unwrap_or_default();
-
-			let Text = Store::Model::Routes("Sky", "working-tree", &Rows);
-
-			match Store::Model::Write(Dir, "Commands.md", &Text) {
-				Ok(At) => println!("project\tprojected {}", At.display()),
-
-				Err(Why) => {
-					eprintln!("store: {Why}");
-
-					std::process::exit(1);
-				},
-			}
-		},
-
-		"Maintain" => {
-			let Rows = Store::Reduction::Read(Store).unwrap_or_default();
-
-			let Text = Store::Model::Reductions("Maintain", "working-tree", &Rows);
-
-			match Store::Model::Write(Dir, "Reductions.md", &Text) {
-				Ok(At) => println!("project\tprojected {}", At.display()),
-
-				Err(Why) => {
-					eprintln!("store: {Why}");
-
-					std::process::exit(1);
-				},
-			}
-
-			let Rows = Store::Feature::Read(Store).unwrap_or_default();
-
-			let Text = Store::Model::Features("Maintain", "working-tree", &Rows);
-
-			match Store::Model::Write(Dir, "Features.md", &Text) {
-				Ok(At) => println!("project\tprojected {}", At.display()),
-
-				Err(Why) => {
-					eprintln!("store: {Why}");
-
-					std::process::exit(1);
-				},
-			}
-		},
-
-		Other => {
-			eprintln!("store: unknown element `{Other}` (expected `Mountain`, `Cocoon`, `Wind`, `Sky` or `Maintain`)");
+		Err(Why) => {
+			eprintln!("store: {Why}");
 
 			std::process::exit(1);
 		},
-	}
-
-	Record_Projection(Store, &Element, Dir);
-}
-
-/// Record one `store project` run as a Receipt row: the digest of every file the
-/// run wrote, so a projection run leaves a receipt like a derivation does.
-fn Record_Projection(Store:&std::path::Path, Element:&str, Dir:&std::path::Path) {
-	let Names:&[&str] = match Element {
-		"Mountain" => &["Commands.md", "Manifest.md", "Rails.md", "Capabilities.md"],
-
-		"Cocoon" => &["Proxies.md", "Services.md"],
-
-		"Wind" => &["Channels.md", "Services.md"],
-
-		"Sky" => &["Commands.md"],
-
-		"Maintain" => &["Reductions.md", "Features.md"],
-
-		_ => &[],
-	};
-
-	if Names.is_empty() {
-		return;
-	}
-
-	let mut Parts:Vec<String> = Vec::new();
-
-	for Name in Names {
-		let At = Dir.join("Model").join(Name);
-
-		let Text = std::fs::read_to_string(&At).unwrap_or_default();
-
-		Parts.push(format!("{Name}={}", Store::Model::Digest_Of(&Text)));
-	}
-
-	let Output = Store::Model::Digest_Of(&Parts.join(";"));
-
-	let Short:String = Output.chars().take(12).collect();
-
-	let Row = Store::Receipt::Type {
-		Element:Element.to_string(),
-
-		Id:format!("project:{Short}"),
-
-		Rule:String::from("store:project"),
-
-		Revision:String::from("working-tree"),
-
-		Output,
-
-		Gate:String::from("cargo test -p Build"),
-
-		Verdict:String::from("projected"),
-	};
-
-	let Projection = format!("Element/{Element}/Model");
-
-	if let Err(Why) = Store::Receipt::Write(Store, &[Row], "store:project", &Projection) {
-		eprintln!("store: receipt refused: {Why}");
 	}
 }
 
@@ -847,6 +618,53 @@ fn Manifests(Arguments:&[String]) {
 	}
 }
 
+fn Eval(Arguments:&[String]) {
+	// store eval <store> <key>
+	if Arguments.len() < 3 {
+		Usage();
+	}
+
+	match Store::Eval::Fn(std::path::Path::new(&Arguments[1]), &Arguments[2]) {
+		Ok(Text) => println!("{Text}"),
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Keys(Arguments:&[String]) {
+	// store keys <store> [family]
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Rows = match Store::Keys::Read(std::path::Path::new(&Arguments[1])) {
+		Ok(Each) => Each,
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	};
+
+	let Filter = Arguments.get(2).map(|Each| Each.to_lowercase()).unwrap_or_default();
+
+	let Hits:Vec<_> = Rows
+		.iter()
+		.filter(|Each| Filter.is_empty() || Each.Family.to_lowercase() == Filter)
+		.collect();
+
+	println!("{} key(s)", Hits.len());
+
+	for Each in Hits.iter().take(200) {
+		println!("  {:<14} {:<44} {}", Each.Family, Each.Id, Each.Source);
+	}
+}
+
 fn Verify(Arguments:&[String]) {
 	// store verify <store> <composition> <binary>
 	if Arguments.len() < 4 {
@@ -855,95 +673,20 @@ fn Verify(Arguments:&[String]) {
 
 	let Store = std::path::Path::new(&Arguments[1]);
 
-	let Manifests = match Store::Manifest::Read(Store) {
-		Ok(Each) => Each,
+	match Store::Verifier::Fn(Store, &Arguments[2], std::path::Path::new(&Arguments[3])) {
+		Ok((Clean, Text)) => {
+			println!("{Text}");
+
+			if !Clean {
+				std::process::exit(1);
+			}
+		},
 
 		Err(Why) => {
 			eprintln!("store: {Why}");
 
 			std::process::exit(1);
 		},
-	};
-
-	let Manifest = match Manifests.iter().find(|Each| Each.Composition == Arguments[2]) {
-		Some(Each) => Each,
-
-		None => {
-			eprintln!("store: manifest `{}` is absent", Arguments[2]);
-
-			std::process::exit(1);
-		},
-	};
-
-	let Capabilities = Store::Capability::Read(Store).unwrap_or_default();
-
-	let Report = match Store::Manifest::Verify(Manifest, &Capabilities, std::path::Path::new(&Arguments[3])) {
-		Ok(Each) => Each,
-
-		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
-		},
-	};
-
-	let Clean = Report.Clean();
-
-	let Digest = Store::Model::Digest_Of(&format!(
-		"{}|{}|{:?}|{:?}|{:?}",
-		Report.Composition,
-		Report.Binary_Bytes,
-		Report.Forbidden_Hits,
-		Report.Missing_Included,
-		Report.Missing_Tokens
-	));
-
-	let Receipt = Store::Receipt::Type {
-		Element:String::from("Build"),
-
-		Id:format!("manifest:{}", Report.Composition),
-
-		Rule:String::from("manifest:verify"),
-
-		Revision:Report.Composition.clone(),
-
-		Output:Digest,
-
-		Gate:String::from("Manifest::Verify"),
-
-		Verdict:String::from(if Clean { "admitted" } else { "refused" }),
-	};
-
-	if let Err(Why) = Store::Receipt::Write(Store, &[Receipt], "manifest:verify", "receipts") {
-		eprintln!("store: {Why}");
-
-		std::process::exit(1);
-	}
-
-	println!(
-		"verify\t{} bytes {} forbidden_hits {} missing_included {} missing_tokens {} => {}",
-		Report.Composition,
-		Report.Binary_Bytes,
-		Report.Forbidden_Hits.len(),
-		Report.Missing_Included.len(),
-		Report.Missing_Tokens.len(),
-		if Clean { "admitted" } else { "refused" }
-	);
-
-	if !Clean {
-		for Each in Report.Forbidden_Hits.iter() {
-			println!("  forbidden present: {Each}");
-		}
-
-		for Each in Report.Missing_Included.iter() {
-			println!("  included missing: {Each}");
-		}
-
-		for Each in Report.Missing_Tokens.iter() {
-			println!("  token missing: {Each}");
-		}
-
-		std::process::exit(1);
 	}
 }
 

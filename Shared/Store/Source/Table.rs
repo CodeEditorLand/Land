@@ -113,6 +113,10 @@ pub const Selection:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Reduction:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Reduction");
 
+/// One derived key: family, id, source.
+pub const Keys:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Keys");
+
 /// One registered check: id, subject, reads, severity, message.
 pub const Check:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Check");

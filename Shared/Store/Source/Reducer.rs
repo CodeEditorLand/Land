@@ -16,6 +16,7 @@
 //!
 //! - A reducer without an id or element: refused at write.
 
+use std::collections::BTreeSet;
 use std::path::Path;
 
 use redb::{ReadableDatabase, ReadableTable};
@@ -89,6 +90,13 @@ pub fn Defaults() -> Vec<Type> {
 			"Reduce",
 			&["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest"],
 			&["Diagnostic"],
+		),
+		Row(
+			"Keys::Collect",
+			"Store",
+			"Derive",
+			&["Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"],
+			&["Keys", "Reduction"],
 		),
 		Row(
 			"Feature::Derive",
@@ -288,6 +296,31 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			}
 
 			Ok(Out)
+		},
+
+		"Keys::Collect" => {
+			let Rows = crate::Keys::Collect(Store)?;
+
+			crate::Keys::Write(Store, &Rows)?;
+
+			let Families:BTreeSet<&str> = Rows.iter().map(|Each| Each.Family.as_str()).collect();
+
+			let Digest = crate::Model::Digest_Of(
+				&Rows
+					.iter()
+					.map(|Each| Each.Key())
+					.collect::<Vec<_>>()
+					.join(";"),
+			);
+
+			let Seq = crate::Reduction::Append(Store, "Keys::Collect", &Digest, &[])?;
+
+			Ok(format!(
+				"derive Keys::Collect -> {} key(s) in {} families, reduction {:?}",
+				Rows.len(),
+				Families.len(),
+				Seq
+			))
 		},
 
 		"Feature::Derive" => {

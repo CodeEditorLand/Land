@@ -103,6 +103,12 @@ pub fn Defaults() -> Vec<Type> {
 			"manifest equals Derive_From_Rails for the active composition",
 		),
 		Row(
+			"Keys_Consistent",
+			"Shared/Store::Keys",
+			&["Keys", "Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"],
+			"the Keys table equals Keys::Collect (no missing or stale key)",
+		),
+		Row(
 			"Feature_Consistent",
 			"Shared/Store::Feature",
 			&["Feature", "Capability", "Reducer", "Rail", "Check"],
@@ -259,6 +265,24 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				Out.push(One("Feature_Consistent", Check, "Error", "feature check is absent"));
 			}
 		}
+	}
+
+	let Stored = crate::Keys::Read(Store).unwrap_or_default();
+
+	let Derived = crate::Keys::Collect(Store).unwrap_or_default();
+
+	let Stored_Keys:std::collections::BTreeSet<String> =
+		Stored.iter().map(|Each| Each.Key()).collect();
+
+	let Derived_Keys:std::collections::BTreeSet<String> =
+		Derived.iter().map(|Each| Each.Key()).collect();
+
+	for Missing in Derived_Keys.difference(&Stored_Keys) {
+		Out.push(One("Keys_Consistent", Missing, "Error", "key is derived but not in the Keys table"));
+	}
+
+	for Stale in Stored_Keys.difference(&Derived_Keys) {
+		Out.push(One("Keys_Consistent", Stale, "Error", "key is in the Keys table but no longer derived"));
 	}
 
 	Write_Diagnostics(Store, &Out)?;

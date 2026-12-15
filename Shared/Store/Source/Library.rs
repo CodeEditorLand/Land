@@ -51,6 +51,10 @@ pub mod Derive;
 
 pub mod Feature;
 
+pub mod Keys;
+
+pub mod Eval;
+
 pub mod Emit;
 
 pub mod Machine;
@@ -66,6 +70,10 @@ pub mod Plan;
 pub mod Poll;
 
 pub mod Project;
+
+pub mod Projector;
+
+pub mod Verifier;
 
 pub mod Proxy;
 
