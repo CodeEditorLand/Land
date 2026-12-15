@@ -2,13 +2,13 @@
 //!
 //! ## What this is
 //!
-//! `Reference` rows: `{ Id, Source, Path, Concepts, Family }` - one row per
-//! external model the store's design borrows from (xstate statecharts,
-//! SpacetimeDB tables/reducers/deep-core style, effect-ts Layer/Schema,
-//! oxc AST, foldkit model/update/view, ratatui), naming the family it informs.
+//! `Reference` rows: `{ Id, Source, Concepts, Family }` - one row per external
+//! model the store's design borrows from (xstate statecharts, SpacetimeDB
+//! tables/reducers/deep-core style, effect-ts Layer/Schema, oxc AST, foldkit
+//! model/update/view, tauri-docs, ratatui), naming the family it informs.
 //!
-//! Declared through `Family!` (`Projection: "references"`); the research lives
-//! under `~/Developer/Documentation/Module/`.
+//! Declared through `Family!` (`Projection: "references"`). References are by
+//! id and source name only - never a machine-local path.
 //!
 //! ## What it refuses
 //!
@@ -23,7 +23,6 @@ crate::Family! {
 	Fields {
 		Id: String,
 		Source: String,
-		Path: String,
 		Concepts: Vec<String>,
 		Family: String,
 	},
@@ -43,12 +42,10 @@ crate::Family! {
 
 /// The external reference models the store's design borrows from.
 fn Defaults_Decl() -> Vec<Type> {
-	let Row = |Id:&str, Source:&str, Path:&str, Concepts:&[&str], Family:&str| Type {
+	let Row = |Id:&str, Source:&str, Concepts:&[&str], Family:&str| Type {
 		Id:String::from(Id),
 
 		Source:String::from(Source),
-
-		Path:String::from(Path),
 
 		Concepts:Concepts.iter().map(|Each| Each.to_string()).collect(),
 
@@ -59,51 +56,61 @@ fn Defaults_Decl() -> Vec<Type> {
 		Row(
 			"xstate",
 			"xstate",
-			"~/Developer/Documentation/Module/xstate/docs/cheatsheet.md",
 			&["statechart", "actor", "transition", "guard", "final state"],
 			"StateFamily",
 		),
 		Row(
 			"spacetime",
 			"SpacetimeDB",
-			"~/Developer/Documentation/Module/SpacetimeDB/docs/DEEP_DATABASE_STYLE.md",
 			&["table", "reducer", "subscription", "deep-core style", "assertions"],
 			"Reducer",
 		),
 		Row(
 			"effect-ts",
 			"effect-ts",
-			"~/Developer/Documentation/Module/effect-ts",
 			&["Layer", "Schema", "Service"],
 			"Feature",
 		),
 		Row(
 			"oxc",
 			"oxc",
-			"~/Developer/Documentation/Module/oxc",
 			&["AST", "Visit", "parser"],
 			"Schema",
 		),
 		Row(
 			"foldkit",
 			"foldkit",
-			"~/Developer/Documentation/Module/foldkit",
 			&["model", "update", "view"],
 			"State",
 		),
 		Row(
 			"tauri-docs",
 			"tauri-docs",
-			"~/Developer/Documentation/Module/tauri-docs",
 			&["window", "command", "state"],
 			"Route",
 		),
 		Row(
 			"ratatui",
 			"ratatui",
-			"~/Developer/Documentation/Module/ratatui",
 			&["terminal", "widget", "render"],
 			"Terminal",
 		),
 	]
 }
+
+/// Families with no external reference model, each with the reason it has none.
+/// `Every_Family_Has_A_Reference` accepts a family that names a `Reference`
+/// row or appears here with a non-empty reason.
+pub const None_Reference: &[(&str, &str)] = &[
+	("Capability", "store-internal; no external model"),
+	("Composition", "store-internal; composed from families"),
+	("Delta", "store-internal; derived by State::Step"),
+	("Env", "store-internal; derived from environment files"),
+	("Error", "store-internal; no external model"),
+	("Event", "scanned from source by Rest facts"),
+	("Need", "store-internal; derived from Notices"),
+	("Position", "store-internal; derived from Family::All"),
+	("Reference", "store-internal; this family itself"),
+	("Round", "store-internal; loop fixed-point round"),
+	("Selection", "store-internal; derived from Composition"),
+];

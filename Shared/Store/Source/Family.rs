@@ -156,6 +156,25 @@ pub fn Write_Rows<T:Serialize>(
 				Bytes.as_slice(),
 			)
 			.map_err(|Each| format!("{Each}"))?;
+
+			// The family's canonical digest: SHA-256 over the rows sorted by
+			// key, each as `key \0 json \n` (the same bytes the table holds).
+			let Digest = Digest_Rows(
+				Rows.iter()
+					.map(|Each| (Key(Each), serde_json::to_vec(Each).unwrap_or_default()))
+					.collect(),
+			);
+
+			let Digest_Row = serde_json::json!({ "Digest": Digest });
+
+			let Digest_Bytes = serde_json::to_vec(&Digest_Row)
+				.map_err(|Each| format!("{Each}"))?;
+
+			Meta.insert(
+				format!("Metadata/{Name}/digest").as_str(),
+				Digest_Bytes.as_slice(),
+			)
+			.map_err(|Each| format!("{Each}"))?;
 		}
 	}
 
@@ -413,4 +432,55 @@ macro_rules! Family {
 			}
 		}
 	};
+}
+
+/// SHA-256 over `(key, bytes)` pairs sorted by key: the family's canonical digest.
+pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> String {
+	use sha2::Digest as _;
+
+	Rows.sort_by(|A, B| A.0.cmp(&B.0));
+
+	let mut Hasher = sha2::Sha256::new();
+
+	for (Key, Bytes) in &Rows {
+		Hasher.update(Key.as_bytes());
+
+		Hasher.update([0u8]);
+
+		Hasher.update(Bytes);
+
+		Hasher.update([b'\n']);
+	}
+
+	crate::Model::Hex(&Hasher.finalize())
+}
+
+/// The canonical digest of one family's stored table (empty when the family
+/// has no rows or no such family exists).
+pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
+	let Families = All();
+
+	let Some(One) = Families.iter().find(|Each| Each.Name == Name) else {
+		return Err(format!("unknown family '{Name}'"));
+	};
+
+	let Inner = crate::Open::Read(Store)?;
+
+	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
+
+	let Table = match Read.open_table(One.Table) {
+		Ok(Table) => Table,
+
+		Err(_) => return Ok(String::new()),
+	};
+
+	let mut Rows:Vec<(String, Vec<u8>)> = Vec::new();
+
+	for Each in Table.iter().map_err(|Each| format!("{Each}"))? {
+		let (Key, Value) = Each.map_err(|Each| format!("{Each}"))?;
+
+		Rows.push((Key.value().to_string(), Value.value().to_vec()));
+	}
+
+	Ok(Digest_Rows(Rows))
 }

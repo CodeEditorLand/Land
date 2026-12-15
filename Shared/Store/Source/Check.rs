@@ -123,6 +123,7 @@ pub fn Defaults() -> Vec<Type> {
 		("Element_Changes_Projection_Current", "Shared/Store::Projector", &["Change", "Model"], "every Element with a Model directory has a Model/Changes.md headed for that Element"),
 
 		("Every_Round_Names_Input_And_State", "Shared/Store::Round", &["Round"], "every round names its input digest and state hash"),
+		("Every_Family_Has_A_Reference", "Shared/Store::Reference", &["Reference"], "every family names a reference model or an explicit none with a reason"),
 
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
 
@@ -182,6 +183,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_Element_Publishes_And_Polls",
 		"Element_Changes_Projection_Current",
 		"Every_Round_Names_Input_And_State",
+		"Every_Family_Has_A_Reference",
 		"Every_Family_Has_A_Consistent_Check",
 		"Every_Check_Has_An_Evaluator",
 	]
@@ -960,6 +962,36 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					));
 				}
 			}
+		}
+	}
+
+	// Every family names a reference model or an explicit none with a reason.
+	let Referenced = crate::Reference::Read(Store).unwrap_or_default();
+
+	for Each in crate::Family::All() {
+		if Referenced.iter().any(|One| One.Family == Each.Name) {
+			continue;
+		}
+
+		match crate::Reference::None_Reference
+			.iter()
+			.find(|(Name, _)| *Name == Each.Name)
+		{
+			Some((_, Why)) if !Why.is_empty() => {}
+
+			Some(_) => Out.push(One(
+				"Every_Family_Has_A_Reference",
+				Each.Name,
+				"Error",
+				"the none entry gives no reason",
+			)),
+
+			None => Out.push(One(
+				"Every_Family_Has_A_Reference",
+				Each.Name,
+				"Error",
+				"family names no reference model and no none reason",
+			)),
 		}
 	}
 

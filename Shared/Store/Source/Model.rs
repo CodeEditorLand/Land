@@ -889,7 +889,7 @@ pub fn Digest_Of(Text:&str) -> String {
 }
 
 /// Lowercase hex, so a digest is comparable as text.
-fn Hex(Bytes:&[u8]) -> String {
+pub fn Hex(Bytes:&[u8]) -> String {
 	let mut Out = String::with_capacity(Bytes.len() * 2);
 
 	for Each in Bytes {
