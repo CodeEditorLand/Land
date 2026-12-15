@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `434de545de4a96d4a5aa310b35162bf9b9a465b509fbe43789c67f6c6cc6825d`
+digest: `498eb9d78cb3ffbc06410645fcd76ff125c787b2fb74c959ecfebf6c78494b65`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -40,6 +40,7 @@ digest: `434de545de4a96d4a5aa310b35162bf9b9a465b509fbe43789c67f6c6cc6825d`
 | 64e2587652ab | Element/Maintain/Source/REPL.rs | Tuple: Build requirements written to Requirement table (Shared/Build Requirements_Test writes Records + asserts Build row) + REPL requirements [filter] | landed | cargo test -p Build |
 | 734c032998b6 | Element/Maintain/Source/REPL.rs | Tuple: Mountain Model/Capabilities.md projection (Store::Model::Capabilities; store project Mountain; mountain_capabilities_current gate) + REPL capabilities [filter] | landed | cargo test -p Build |
 | 9989be7c7e8c | Element/Maintain/Source/REPL.rs | Tuple: Store::Cascade fixed-point driver (Rail::Reduce -> Manifest::Derive_From_Rails -> Check::Run, max 4 passes, steps named) + REPL cascade command | landed | cargo build -p Store -p Maintain |
+| a228f3a76a81 | Element/Maintain/Source/REPL.rs | Tuple: Cascade includes Feature::Derive (Rail::Reduce -> Manifest -> Feature::Derive -> Check::Run) + REPL type <Name> command | landed | cargo build -p Store -p Maintain |
 | d2f47d9e7ac7 | Element/Maintain/Source/REPL.rs | Tuple: Store requirements written to Requirement table (shared projection + rows; Test/Model asserts Rail_Coverage row) + REPL checks listing | landed | cargo test -p Store --test Model |
 | 03e4cc8c3a58 | Element/Maintain/Source/Repl.rs | REPL code mode: typed forms type/member/hole/schema/meaning/feature over Store::Schema + Syntax::TypeScript; own syntax when/land over Syntax::Rust + rail/subscription; code mode state (code> prompt, exit; : one-shot) | landed | cargo build -p Maintain |
 | 158b35dff8f2 | Element/Maintain/Source/Repl.rs | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel <id> lookup | landed | cargo test -p Build |
@@ -162,6 +163,7 @@ digest: `434de545de4a96d4a5aa310b35162bf9b9a465b509fbe43789c67f6c6cc6825d`
 | fc17dcf8ce54 | Shared/Store/Source/Bin.rs | Tuple: store project records a Receipt per run (Element, project:<digest12>, store:project, projected, digest of written files) + REPL receipts [filter] | landed | cargo test -p Build |
 | 6eaa9abd190b | Shared/Store/Source/Capability.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | fe41de35c30f | Shared/Store/Source/Capability.rs | Compiled absence: Capability/Composition/Manifest records; cfg flags and cfg-gated Routes() from the selected composition; Headless forbids relay tokens; Scan_Binary byte scan | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
+| 65d9b2950618 | Shared/Store/Source/Cascade.rs | Tuple: Cascade includes Feature::Derive (Rail::Reduce -> Manifest -> Feature::Derive -> Check::Run) + REPL type <Name> command | landed | cargo build -p Store -p Maintain |
 | b63187625328 | Shared/Store/Source/Cascade.rs | Tuple: Store::Cascade fixed-point driver (Rail::Reduce -> Manifest::Derive_From_Rails -> Check::Run, max 4 passes, steps named) + REPL cascade command | landed | cargo build -p Store -p Maintain |
 | 6b36c195a432 | Shared/Store/Source/Change.rs | remove Author column; Change journal records what the owner requested (Reason/Predicate), never an author | landed | cargo test -p Store |
 | 7dad3a193ce2 | Shared/Store/Source/Change.rs | G-LANDED: source-change journal (Store::Change, Landed helper) | landed | cargo test -p Store |
