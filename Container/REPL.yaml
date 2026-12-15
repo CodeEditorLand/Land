@@ -40,7 +40,7 @@ services:
 
     Viewer:
         build:
-            context: ./ReplViewer
+            context: ./REPLViewer
             dockerfile: Dockerfile
         image: land-repl-viewer:local
         container_name: Land-REPL-Viewer

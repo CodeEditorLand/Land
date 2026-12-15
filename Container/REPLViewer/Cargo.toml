@@ -1,5 +1,5 @@
 [package]
-name = "ReplViewer"
+name = "REPLViewer"
 version = "0.0.1"
 edition = "2024"
 
@@ -8,7 +8,7 @@ edition = "2024"
 [workspace]
 
 [[bin]]
-name = "ReplViewer"
+name = "REPLViewer"
 path = "Source/Main.rs"
 
 [dependencies]

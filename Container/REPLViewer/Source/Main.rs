@@ -1,4 +1,4 @@
-//! # ReplViewer: live web view of the REPL telemetry pipe
+//! # REPLViewer: live web view of the REPL telemetry pipe
 //!
 //! ## What this is
 //!
