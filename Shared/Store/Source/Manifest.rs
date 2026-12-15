@@ -27,21 +27,27 @@ use serde::{Deserialize, Serialize};
 
 use crate::Table;
 
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Manifest/dev";
+crate::Family! {
+	Manifest,
+	Schema: "Land.Knowledge.Manifest/dev",
+	Table: Manifest,
+	Title: "Manifests",
+	Projection: "manifests",
+	Fields {
+		Composition: String,
+		Included: Vec<String>,
+		Forbidden: Vec<String>,
+	},
+	Key: |Each: &Type| Each.Composition.clone(),
+	Defaults: Vec::new(),
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		if Each.Composition.is_empty() {
+			return Err(String::from("a manifest needs a composition"));
+		}
 
-/// One composition's expected compile manifest.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	pub Composition:String,
-
-	pub Included:Vec<String>,
-
-	pub Forbidden:Vec<String>,
-}
-
-impl Type {
-	pub fn Key(&self) -> String { self.Composition.clone() }
+		Ok(())
+	},
+	Message: "every manifest names its composition, included and forbidden tokens",
 }
 
 /// Derive a composition's expected manifest from capabilities and routes.
@@ -118,90 +124,6 @@ pub fn Scan_Binary(
 	}
 
 	Ok(Hits)
-}
-
-/// Replace the manifest table with the rows.
-pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At = Write
-			.open_table(Table::Manifest)
-			.map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Rows {
-			if Each.Composition.is_empty() {
-				return Err(String::from("a manifest needs a composition"));
-			}
-
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-
-		let Metadata = serde_json::json!({
-			"Schema":SCHEMA,
-			"Scope":"global",
-		});
-
-		let MetadataBytes =
-			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
-
-		let mut Meta = Write
-			.open_table(Table::Metadata)
-			.map_err(|Each| format!("{Each}"))?;
-
-		Meta.insert(
-			Table::Metadata_For("manifests").as_str(),
-			MetadataBytes.as_slice(),
-		)
-		.map_err(|Each| format!("{Each}"))?;
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Rows.len())
-}
-
-/// Every manifest the store holds, sorted by composition.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	if !Store.is_file() {
-		return Err(format!(
-			"store absent: `{}` - nothing has published yet",
-			Store.display()
-		));
-	}
-
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Manifest)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("manifest `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
 }
 
 /// The measured comparison of a built binary against an expected manifest.

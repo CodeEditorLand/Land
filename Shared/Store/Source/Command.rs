@@ -19,38 +19,41 @@
 
 use std::path::Path;
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::{Deserialize, Serialize};
+use redb::ReadableDatabase;
 
 use crate::Table;
 
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Command/dev";
+crate::Family! {
+	Command,
+	Schema: "Land.Knowledge.Command/dev",
+	Table: Command,
+	Title: "Commands",
+	Projection: "commands",
+	Keys: Summary,
+	Fields {
+		/// The command id (`registerCommand('workbench.action...')`).
+		Id: String,
+		Module: String,
+		Line: Option<u32>,
+		SourceSha256: Option<String>,
+		Side: String,
+		Derivation: String,
+	},
+	Key: |Each: &Type| format!("{}@{}", Each.Id, Each.Module),
+	Defaults: Vec::new(),
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		if Each.Id.is_empty() {
+			return Err(String::from("a command needs an id"));
+		}
 
-/// One registered command.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	/// The command id (`registerCommand('workbench.action...')`).
-	pub Id:String,
-
-	pub Module:String,
-
-	pub Line:Option<u32>,
-
-	pub SourceSha256:Option<String>,
-
-	pub Side:String,
-
-	pub Derivation:String,
+		Ok(())
+	},
+	Message: "every command names its id, module, side and derivation",
 }
 
-impl Type {
-	/// The store key: one command id per module.
-	pub fn Key(&self) -> String { format!("{}@{}", self.Id, self.Module) }
-}
-
-/// Replace the command table with the records one derivation produced.
-pub fn Write(
+/// Replace the command table with the records one derivation produced and
+/// record the scan counters in the projection's metadata row.
+pub fn Write_With(
 	Store:&Path,
 
 	Commands:&[Type],
@@ -63,35 +66,13 @@ pub fn Write(
 
 	Projection:&str,
 ) -> Result<usize, String> {
+	let Count = Write(Store, Commands)?;
+
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+	let Write_Txn = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
 	{
-		let mut At = Write
-			.open_table(Table::Command)
-			.map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Commands {
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-
 		let Metadata = serde_json::json!({
 			"Schema":SCHEMA,
 			"Scope":"global",
@@ -104,7 +85,7 @@ pub fn Write(
 		let MetadataBytes =
 			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
 
-		let mut Meta = Write
+		let mut Meta = Write_Txn
 			.open_table(Table::Metadata)
 			.map_err(|Each| format!("{Each}"))?;
 
@@ -115,32 +96,7 @@ pub fn Write(
 		.map_err(|Each| format!("{Each}"))?;
 	}
 
-	Write.commit().map_err(|Each| format!("{Each}"))?;
+	Write_Txn.commit().map_err(|Each| format!("{Each}"))?;
 
-	Ok(Commands.len())
-}
-
-/// Every command record the store holds, sorted by key.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	if !Store.is_file() {
-		return Err(format!(
-			"store absent: `{}` - nothing has published yet",
-			Store.display()
-		));
-	}
-
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Command)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("command `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
+	Ok(Count)
 }
