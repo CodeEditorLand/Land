@@ -122,6 +122,8 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Element_Changes_Projection_Current", "Shared/Store::Projector", &["Change", "Model"], "every Element with a Model directory has a Model/Changes.md headed for that Element"),
 
+		("Every_Round_Names_Input_And_State", "Shared/Store::Round", &["Round"], "every round names its input digest and state hash"),
+
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
 
 		("Every_Check_Has_An_Evaluator", "Shared/Store::Check", &["Check"], "every declared check id has an evaluator in Check::Run"),
@@ -179,6 +181,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Position_Consistent",
 		"Every_Element_Publishes_And_Polls",
 		"Element_Changes_Projection_Current",
+		"Every_Round_Names_Input_And_State",
 		"Every_Family_Has_A_Consistent_Check",
 		"Every_Check_Has_An_Evaluator",
 	]

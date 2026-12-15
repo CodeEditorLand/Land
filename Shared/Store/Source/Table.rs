@@ -225,3 +225,7 @@ pub const Position:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One env key: key, profiles, value.
 pub const Env:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Env");
+
+/// One round of the loop: round, input digest, state hash, settled.
+pub const Round:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Round");

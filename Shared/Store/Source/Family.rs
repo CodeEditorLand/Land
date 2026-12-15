@@ -215,6 +215,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Delta::Descriptor(),
 		crate::Position::Descriptor(),
 		crate::Env::Descriptor(),
+		crate::Round::Descriptor(),
 	]
 }
 
