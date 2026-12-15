@@ -23,6 +23,8 @@ pub mod Address;
 
 pub mod Ask;
 
+pub mod Claim;
+
 pub mod Derive;
 
 pub mod Poll;
@@ -30,5 +32,7 @@ pub mod Poll;
 pub mod Project;
 
 pub mod Publish;
+
+pub mod Service;
 
 pub mod Table;

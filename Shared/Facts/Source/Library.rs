@@ -2,32 +2,34 @@
 //!
 //! ## What this is
 //!
-//! Proc macros that read a derived fact file and expand it into Rust items. The first
-//! one is `Services!`: it reads `Facts/Services.json` (produced by Rest from VSCode's
-//! source through OXC) and expands to the service id list and a `Known` predicate.
+//! Proc macros that read the store and expand a fact into Rust items. `Services!`
+//! reads the `Service` table (written by Rest from VSCode's source through OXC) and
+//! expands the service id list and a `Known` predicate. `Notice!` reads an Element's
+//! `Claim` rows and expands its Notice through the one emitter.
 //!
 //! ## Why it exists
 //!
 //! A consumer that hand-writes VSCode's service ids, routes or method tables keeps a
 //! second declaration of something the source already states. The derivation lives in
-//! Rest; the macro turns it into Rust at the consumer, so the consumer's code is a
-//! declaration of *which* fact it uses, not a copy of the fact.
+//! Rest; the fact lives in redb; the macro turns it into Rust at the consumer, so the
+//! consumer's code is a declaration of *which* fact it uses, not a copy of the fact.
 //!
 //! ## What it refuses
 //!
-//! - A missing or unreadable fact file: reported at the call site, never expanded to
-//!   an empty list (an empty list would silently satisfy nothing).
-//! - A fact file without a `Services` array: reported by name.
+//! - An absent store: reported at the call site, never expanded to an empty list (an
+//!   empty list would silently satisfy nothing).
+//! - No services or no claims for the Element: reported by name.
 //! - A path that is not a string literal: the parser error names the expected shape.
 
 use proc_macro::TokenStream;
 use quote::quote;
+use syn::parse::{Parse, ParseStream};
 use syn::LitStr;
 
 /// Expand the derived service identifiers into Rust.
 ///
 /// ```ignore
-/// Facts::Services! { "../../Rest/Target/Store/Facts/Services.json" }
+/// Facts::Services! { "../../Target/Knowledge.redb" }
 /// ```
 ///
 /// Expands to `pub const Services:&[&str]` and `pub fn Known(Id:&str) -> bool`.
@@ -39,7 +41,7 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 		Err(Why) => return Why.to_compile_error().into(),
 	};
 
-	let Text = match Read(&Path.value()) {
+	let At = match Locate(&Path.value()) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
@@ -49,33 +51,20 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 		}
 	};
 
-	let Value:serde_json::Value = match serde_json::from_str(&Text) {
+	let Records = match Store::Service::Read(&At) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			return syn::Error::new(Path.span(), format!("fact file does not parse: {Why}"))
+			return syn::Error::new(Path.span(), Why)
 				.to_compile_error()
 				.into()
 		}
 	};
 
-	let Services = match Value.get("Services").and_then(|Each| Each.as_array()) {
-		Some(Each) => Each,
-
-		None => {
-			return syn::Error::new(Path.span(), "fact file has no `Services` array")
-				.to_compile_error()
-				.into()
-		}
-	};
-
-	let Ids:Vec<String> = Services
-		.iter()
-		.filter_map(|Each| Each.get("Id").and_then(|Id| Id.as_str()).map(String::from))
-		.collect();
+	let Ids:Vec<String> = Records.iter().map(|Each| Each.Id.clone()).collect();
 
 	if Ids.is_empty() {
-		return syn::Error::new(Path.span(), "fact file declares no service identifiers")
+		return syn::Error::new(Path.span(), "the Service table declares no identifiers")
 			.to_compile_error()
 			.into();
 	}
@@ -92,105 +81,87 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 	.into()
 }
 
-/// Expand a generated Notice request into Rust.
+/// One `Notice!` request: the store and the Element whose claims are expanded.
+struct Request {
+	Store:LitStr,
+
+	Element:LitStr,
+}
+
+impl Parse for Request {
+	fn parse(Input:ParseStream) -> syn::Result<Self> {
+		let Store:LitStr = Input.parse()?;
+
+		Input.parse::<syn::Token![,]>()?;
+
+		let Element:LitStr = Input.parse()?;
+
+		let _ = Input.parse::<Option<syn::Token![,]>>()?;
+
+		Ok(Self { Store, Element })
+	}
+}
+
+/// Expand an Element's generated Notice request into Rust.
 ///
 /// ```ignore
-/// Facts::Notice! { "../../Target/Store/Notice/Mountain.json" }
+/// Facts::Notice! { "../../Target/Knowledge.redb", "Mountain" }
 /// ```
 ///
-/// The request is a static JSON file produced by a derivation (`Element` and `Needs`
-/// as `[[From, Kind, Variant?], ...]`). The crate names the file; it does not restate
-/// the request by hand.
+/// The request is the Element's rows in the store's `Claim` table; the crate names
+/// the store and its own identity, not its needs.
 #[proc_macro]
 pub fn Notice(Input:TokenStream) -> TokenStream {
-	let Path:LitStr = match syn::parse::<LitStr>(Input) {
+	let Request = match syn::parse::<Request>(Input) {
 		Ok(Each) => Each,
 
 		Err(Why) => return Why.to_compile_error().into(),
 	};
 
-	let Text = match Read(&Path.value()) {
+	let At = match Locate(&Request.Store.value()) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			return syn::Error::new(Path.span(), Why)
+			return syn::Error::new(Request.Store.span(), Why)
 				.to_compile_error()
 				.into()
 		}
 	};
 
-	let Value:serde_json::Value = match serde_json::from_str(&Text) {
+	let Claims = match Store::Claim::Read(&At, &Request.Element.value()) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			return syn::Error::new(Path.span(), format!("request file does not parse: {Why}"))
+			return syn::Error::new(Request.Store.span(), Why)
 				.to_compile_error()
 				.into()
 		}
 	};
 
-	let Element = match Value.get("Element").and_then(|Each| Each.as_str()) {
-		Some(Each) => Each.to_string(),
-
-		None => {
-			return syn::Error::new(Path.span(), "request file has no `Element`")
-				.to_compile_error()
-				.into()
-		}
-	};
-
-	let Rows:Vec<(String, String, String)> = match Value.get("Needs").and_then(|Each| Each.as_array())
-	{
-		Some(Each) => Each
-			.iter()
-			.map(|One| {
-				let Parts = One.as_array();
-
-				let At = |Index:usize| -> String {
-					Parts
-						.and_then(|Each| Each.get(Index))
-						.and_then(|Each| Each.as_str())
-						.unwrap_or_default()
-						.to_string()
-				};
-
-				(At(0), At(1), At(2))
-			})
-			.collect(),
-
-		None => {
-			return syn::Error::new(Path.span(), "request file has no `Needs` array")
-				.to_compile_error()
-				.into()
-		}
-	};
-
-	let Needs:Vec<Store::Poll::Need<'_>> = Rows
+	let Needs:Vec<Store::Poll::Need<'_>> = Claims
 		.iter()
-		.map(|(From, Kind, Variant)| Store::Poll::Need {
-			From:From.as_str(),
+		.map(|Each| Store::Poll::Need {
+			From:Each.From.as_str(),
 
-			Kind:Kind.as_str(),
+			Kind:Each.Kind.as_str(),
 
-			Variant:Variant.as_str(),
+			Variant:Each.Variant.as_str(),
 		})
 		.collect();
 
-	match Store::Derive::Tokens(&Element, &Needs) {
+	match Store::Derive::Tokens(&Request.Element.value(), &Needs) {
 		Ok(Tokens) => Tokens.into(),
 
-		Err(Why) => syn::Error::new(Path.span(), Why)
+		Err(Why) => syn::Error::new(Request.Element.span(), Why)
 			.to_compile_error()
 			.into(),
 	}
 }
 
-/// Read a fact file, relative to the calling crate's manifest directory.
-fn Read(Path:&str) -> Result<String, String> {
+/// Resolve a store path relative to the calling crate's manifest directory.
+fn Locate(Path:&str) -> Result<std::path::PathBuf, String> {
 	let Root = std::env::var("CARGO_MANIFEST_DIR")
 		.map_err(|Each| format!("CARGO_MANIFEST_DIR is not set: {Each}"))?;
 
-	let At = std::path::Path::new(&Root).join(Path);
-
-	std::fs::read_to_string(&At).map_err(|Each| format!("cannot read {}: {Each}", At.display()))
+	Ok(std::path::Path::new(&Root).join(Path))
 }

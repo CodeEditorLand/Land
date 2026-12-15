@@ -125,6 +125,41 @@ pub fn Fn(
 	})
 }
 
+/// Remove one artefact record, if the store holds it.
+///
+/// Used when a fact moves from a file to a table: the record named a file that no
+/// longer exists, and leaving it would make `Poll` verify a path that is gone.
+pub fn Forget(Store:&Path, Element:&str, Kind:&str) -> Result<bool, String> {
+	if !Store.is_file() {
+		return Ok(false);
+	}
+
+	let Inner = redb::Database::open(Store).map_err(|Each| format!("{Each}"))?;
+
+	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+
+	let Removed = {
+		let mut At = Write
+			.open_table(Table::Artefact)
+			.map_err(|Each| format!("{Each}"))?;
+
+		let Key = format!("{Element}/{Kind}");
+
+		match At
+			.remove(Key.as_str())
+			.map_err(|Each| format!("{Each}"))?
+		{
+			Some(_) => true,
+
+			None => false,
+		}
+	};
+
+	Write.commit().map_err(|Each| format!("{Each}"))?;
+
+	Ok(Removed)
+}
+
 /// The digest of everything at one address: a file, or a tree.
 ///
 /// ## The definition, exactly
