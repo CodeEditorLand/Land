@@ -386,38 +386,264 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 }
 
 
-/// The AST acceptance predicate every Shield-typed proc macro shares: no `unsafe`
-/// functions/impls/traits, no `extern` blocks, bounded item count. A refusal is a
-/// compile error at the call site - the shield is the macro's acceptance, not a
-/// runtime check.
-fn Verify_Ast(File:&syn::File, At:&str) -> Result<(), String> {
-	const BUDGET:usize = 20_000;
 
-	if File.items.len() > BUDGET {
-		return Err(format!("{At}: {} items exceeds the AST budget of {BUDGET}", File.items.len()));
+/// Declare the emergent properties; the macro emits the checker, the allowlist,
+/// the budget and (optionally) the closed REPL surface. This is the single place a
+/// property is written down - the shield is its expansion.
+#[proc_macro]
+pub fn Emergent(Input:TokenStream) -> TokenStream {
+	use quote::quote;
+	use syn::parse::{Parse, ParseStream};
+	use syn::punctuated::Punctuated;
+	use syn::{Ident, LitInt, LitStr, Token};
+
+	struct Decl {
+		Deny:Vec<Ident>,
+
+		Allow:Vec<Ident>,
+
+		Budget:usize,
+
+		Forms:Vec<(Ident, Vec<(String, String)>)>,
 	}
 
-	for Item in &File.items {
-		match Item {
-			syn::Item::Fn(One) if One.sig.unsafety.is_some() => {
-				return Err(format!("{At}: unsafe fn `{}` is refused by the AST shield", One.sig.ident));
-			},
+	impl Parse for Decl {
+		fn parse(Input:ParseStream) -> syn::Result<Self> {
+			let mut Deny:Vec<Ident> = Vec::new();
 
-			syn::Item::Impl(One) if One.unsafety.is_some() => {
-				return Err(format!("{At}: unsafe impl is refused by the AST shield"));
-			},
+			let mut Allow:Vec<Ident> = Vec::new();
 
-			syn::Item::Trait(One) if One.unsafety.is_some() => {
-				return Err(format!("{At}: unsafe trait `{}` is refused by the AST shield", One.ident));
-			},
+			let mut Budget:usize = 20_000;
 
-			syn::Item::ForeignMod(_) => {
-				return Err(format!("{At}: extern block is refused by the AST shield"));
-			},
+			let mut Forms:Vec<(Ident, Vec<(String, String)>)> = Vec::new();
 
-			_ => {},
+			while !Input.is_empty() {
+				let Key:Ident = Input.parse()?;
+
+				match Key.to_string().as_str() {
+					"Deny" => {
+						let Content;
+
+						syn::parenthesized!(Content in Input);
+
+						let List:Punctuated<Ident, Token![,]> = Content.parse_terminated(Ident::parse, Token![,])?;
+
+						Deny.extend(List);
+					},
+
+					"Allow_Items" => {
+						let Content;
+
+						syn::parenthesized!(Content in Input);
+
+						let List:Punctuated<Ident, Token![,]> = Content.parse_terminated(Ident::parse, Token![,])?;
+
+						Allow.extend(List);
+					},
+
+					"Budget" => {
+						let Content;
+
+						syn::parenthesized!(Content in Input);
+
+						let _Name:Ident = Content.parse()?;
+
+						let _Eq:Token![=] = Content.parse()?;
+
+						let Value:LitInt = Content.parse()?;
+
+						Budget = Value.base10_parse()?;
+					},
+
+					"Closed_Forms" => {
+						let Content;
+
+						syn::braced!(Content in Input);
+
+						while !Content.is_empty() {
+							let Class:Ident = Content.parse()?;
+
+							let Inner;
+
+							syn::parenthesized!(Inner in Content);
+
+							let mut Rows:Vec<(String, String)> = Vec::new();
+
+							while !Inner.is_empty() {
+								let Name:LitStr = Inner.parse()?;
+
+								let _Arrow:Token![=>] = Inner.parse()?;
+
+								let Help:LitStr = Inner.parse()?;
+
+								Rows.push((Name.value(), Help.value()));
+
+								if Inner.peek(Token![,]) {
+									let _Comma:Token![,] = Inner.parse()?;
+								}
+							}
+
+							Forms.push((Class, Rows));
+
+							if Content.peek(Token![,]) {
+								let _Comma:Token![,] = Content.parse()?;
+							}
+						}
+					},
+
+					Other => {
+						return Err(syn::Error::new(Key.span(), format!("unknown Emergent clause `{Other}`")));
+					},
+				}
+
+				if Input.peek(Token![;]) {
+					let _Semi:Token![;] = Input.parse()?;
+				}
+			}
+
+			Ok(Decl { Deny, Allow, Budget, Forms })
 		}
 	}
 
-	Ok(())
+	let Decl { Deny, Allow, Budget, Forms } = match syn::parse::<Decl>(Input) {
+		Ok(Each) => Each,
+
+		Err(Why) => return Why.to_compile_error().into(),
+	};
+
+	let Deny_Arms = Deny.iter().map(|Each| {
+		match Each.to_string().as_str() {
+			"Unsafe_Fn" => quote! {
+				syn::Item::Fn(One) if One.sig.unsafety.is_some() => {
+					return Err(format!("{At}: unsafe fn `{}` is refused by the shield", One.sig.ident));
+				},
+			},
+
+			"Unsafe_Impl" => quote! {
+				syn::Item::Impl(One) if One.unsafety.is_some() => {
+					return Err(format!("{At}: unsafe impl is refused by the shield"));
+				},
+			},
+
+			"Unsafe_Trait" => quote! {
+				syn::Item::Trait(One) if One.unsafety.is_some() => {
+					return Err(format!("{At}: unsafe trait `{}` is refused by the shield", One.ident));
+				},
+			},
+
+			"Extern_Block" => quote! {
+				syn::Item::ForeignMod(_) => {
+					return Err(format!("{At}: extern block is refused by the shield"));
+				},
+			},
+
+			Other => {
+				return syn::Error::new(Each.span(), format!("unknown Deny rule `{Other}`"))
+					.to_compile_error()
+					.into();
+			},
+		}
+	});
+
+	let Allow_Names:Vec<String> = Allow.iter().map(|Each| Each.to_string()).collect();
+
+	let Form_Classes:Vec<Ident> = Forms.iter().map(|(Class, _)| Class.clone()).collect();
+
+	let Form_Rows:Vec<proc_macro2::TokenStream> = Forms
+		.iter()
+		.flat_map(|(Class, Rows)| {
+			Rows.iter()
+				.map(move |(Name, Help)| quote!((#Name, Action::#Class, #Help)))
+				.collect::<Vec<_>>()
+		})
+		.collect();
+
+	let Form_Help:Vec<proc_macro2::TokenStream> = Forms
+		.iter()
+		.flat_map(|(_, Rows)| {
+			Rows.iter()
+				.map(|(Name, Help)| quote!(Out.push_str(&format!("  {:<34} {}\n", #Name, #Help));))
+				.collect::<Vec<_>>()
+		})
+		.collect();
+
+	let Has_Forms = !Forms.is_empty();
+
+	let Forms_Tokens = if Has_Forms {
+		quote! {
+			#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+			pub enum Action {
+				#(#Form_Classes),*
+			}
+
+			pub const FORMS:&[(&str, Action, &str)] = &[#(#Form_Rows),*];
+
+			pub fn Classify(Form:&str) -> Option<Action> {
+				FORMS.iter().find(|Each| Each.0 == Form).map(|Each| Each.1)
+			}
+
+			pub fn Help() -> String {
+				let mut Out = String::from("commands:\n");
+
+				#(#Form_Help)*
+
+				Out
+			}
+		}
+	} else {
+		quote! {}
+	};
+
+	let Output = quote! {
+		pub const DENY:&[&str] = &[#(#Deny.to_string()),*];
+
+		pub const ALLOW_ITEMS:&[&str] = &[#(#Allow_Names),*];
+
+		pub const ITEM_BUDGET:usize = #Budget;
+
+		pub fn Verify_Ast(File:&syn::File, At:&str) -> Result<(), String> {
+			if File.items.len() > ITEM_BUDGET {
+				return Err(format!("{At}: {} items exceeds the shield budget of {ITEM_BUDGET}", File.items.len()));
+			}
+
+			for Item in &File.items {
+				match Item {
+					#(#Deny_Arms)*
+
+					_ => {},
+				}
+
+				if !ALLOW_ITEMS.is_empty() {
+					let Kind = match Item {
+						syn::Item::Struct(_) => "Struct",
+						syn::Item::Enum(_) => "Enum",
+						syn::Item::Trait(_) => "Trait",
+						syn::Item::Fn(_) => "Fn",
+						syn::Item::Const(_) => "Const",
+						syn::Item::Type(_) => "Type",
+						syn::Item::Mod(_) => "Mod",
+						syn::Item::Impl(_) => "Impl",
+						syn::Item::Use(_) => "Use",
+						_ => "Other",
+					};
+
+					if !ALLOW_ITEMS.contains(&Kind) {
+						return Err(format!("{At}: item kind `{Kind}` is not in the allowlist"));
+					}
+				}
+			}
+
+			Ok(())
+		}
+
+		#Forms_Tokens
+	};
+
+	Output.into()
+}
+
+Emergent! {
+	Deny(Unsafe_Fn, Unsafe_Impl, Unsafe_Trait, Extern_Block);
+	Allow_Items(Struct, Enum, Trait, Fn, Const, Type, Mod, Impl, Use);
+	Budget(Items = 20_000);
 }
