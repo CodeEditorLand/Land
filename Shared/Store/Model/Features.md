@@ -2,11 +2,11 @@
 
 # Store - Features
 
-revision: `working-tree` digest:
-`c0750673c27d2eee1345e4cbfcf6e334687de694f70a1fe81cc224b9857ef429`
+revision: `working-tree`
+digest: `c0750673c27d2eee1345e4cbfcf6e334687de694f70a1fe81cc224b9857ef429`
 
-| Id              | Element | Capability      | Reducer      | Macro      | Type                                                             | Rails                                                            |
-| --------------- | ------- | --------------- | ------------ | ---------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| CommandRelay    | Wind    | CommandRelay    | Rail::Reduce | Wind/Macro | vs/platform/commands/common/commands.ts#ICommandService          | Capability/CommandRelay,Route/workbench.action.closeActiveEditor |
-| DocumentService | Wind    | DocumentService | Rail::Reduce | Wind/Macro | vs/platform/files/common/files.ts#IFileService                   | Capability/DocumentService                                       |
-| Window          | Wind    | Window          | Rail::Reduce | Wind/Macro | vs/platform/windows/electron-main/windows.ts#IWindowsMainService | Capability/Window                                                |
+| Id | Element | Capability | Reducer | Macro | Type | Rails |
+|---|---|---|---|---|---|---|
+| CommandRelay | Wind | CommandRelay | Rail::Reduce | Wind/Macro | vs/platform/commands/common/commands.ts#ICommandService | Capability/CommandRelay,Route/workbench.action.closeActiveEditor |
+| DocumentService | Wind | DocumentService | Rail::Reduce | Wind/Macro | vs/platform/files/common/files.ts#IFileService | Capability/DocumentService |
+| Window | Wind | Window | Rail::Reduce | Wind/Macro | vs/platform/windows/electron-main/windows.ts#IWindowsMainService | Capability/Window |

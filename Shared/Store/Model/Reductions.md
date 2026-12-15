@@ -2,15 +2,15 @@
 
 # Store - Reductions
 
-revision: `working-tree` digest:
-`ed7c68667aba4e03389984066117c37d4f3e4eafc986ac098acc2fe28cfca137`
+revision: `working-tree`
+digest: `ed7c68667aba4e03389984066117c37d4f3e4eafc986ac098acc2fe28cfca137`
 
-| Reducer                     | Seq | Output_Digest                                                    | Touches |
-| --------------------------- | --- | ---------------------------------------------------------------- | ------- |
-| Check::Run                  | 1   | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |         |
-| Feature::Derive             | 1   | 91d982f459a1a32dd1f4d0e95991f51e274ac74c263055860ef95feec31cdca8 |         |
-| Feature::Derive             | 2   | 3f96e5d5925f91edbc48a02827fdd43b05dd7b63cc9aaaabd02ccb1984de73af |         |
-| Feature::Derive             | 3   | 02a8e9063bf84310dd0961bf37f944924b42b7b4e1fa5a0a61ea461c300d5e77 |         |
-| Keys::Collect               | 1   | 48f3db0dca6ba0236c9dd170c447b236939f0831773816cbcd8eeae3bf827f9d |         |
-| Manifest::Derive_From_Rails | 1   | bc46d9e266651ddbeffe0b10108d4587ff10cb27afeca5345f6a1fbb0aab1b17 |         |
-| Rail::Reduce                | 1   | 1fc9d2751f57df9eccb9ece19d54426ac1d9bbbc13c6cfd96ee23fd50168f393 |         |
+| Reducer | Seq | Output_Digest | Touches |
+|---|---|---|---|
+| Check::Run | 1 | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |  |
+| Feature::Derive | 1 | 91d982f459a1a32dd1f4d0e95991f51e274ac74c263055860ef95feec31cdca8 |  |
+| Feature::Derive | 2 | 3f96e5d5925f91edbc48a02827fdd43b05dd7b63cc9aaaabd02ccb1984de73af |  |
+| Feature::Derive | 3 | 02a8e9063bf84310dd0961bf37f944924b42b7b4e1fa5a0a61ea461c300d5e77 |  |
+| Keys::Collect | 1 | 48f3db0dca6ba0236c9dd170c447b236939f0831773816cbcd8eeae3bf827f9d |  |
+| Manifest::Derive_From_Rails | 1 | bc46d9e266651ddbeffe0b10108d4587ff10cb27afeca5345f6a1fbb0aab1b17 |  |
+| Rail::Reduce | 1 | 1fc9d2751f57df9eccb9ece19d54426ac1d9bbbc13c6cfd96ee23fd50168f393 |  |

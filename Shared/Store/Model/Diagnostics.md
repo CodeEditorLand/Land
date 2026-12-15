@@ -2,8 +2,8 @@
 
 # Store - Diagnostics
 
-revision: `working-tree` digest:
-`64445ac25e4557da43517f38bea8a2234f16fc2756a5a2e07936f092c91046b2`
+revision: `working-tree`
+digest: `64445ac25e4557da43517f38bea8a2234f16fc2756a5a2e07936f092c91046b2`
 
 | Check | Subject | Severity | Message |
-| ----- | ------- | -------- | ------- |
+|---|---|---|---|

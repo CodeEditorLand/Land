@@ -2,9 +2,9 @@
 
 # Store - Selections
 
-revision: `working-tree` digest:
-`cba87aeeb169c51d86bdc116296663721246190ba66544f84630f6ac2c8346e2`
+revision: `working-tree`
+digest: `cba87aeeb169c51d86bdc116296663721246190ba66544f84630f6ac2c8346e2`
 
-| Id     | Composition | Destination |
-| ------ | ----------- | ----------- |
-| Active | Desktop+Sky | Desktop     |
+| Id | Composition | Destination |
+|---|---|---|
+| Active | Desktop+Sky | Desktop |

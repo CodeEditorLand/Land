@@ -2,20 +2,20 @@
 
 # Store - Rails
 
-revision: `working-tree` digest:
-`e6fe5fe5408a45bdb827cea7ec05ad527f17d9f094c7a8bfc19289d1c8296f53`
+revision: `working-tree`
+digest: `e6fe5fe5408a45bdb827cea7ec05ad527f17d9f094c7a8bfc19289d1c8296f53`
 
-| Id                                       | State | Seq | Digest                                                           |
-| ---------------------------------------- | ----- | --- | ---------------------------------------------------------------- |
-| Capability/CommandRelay                  | On    | 3   | 4d9f2dc826b68972341c7ce8b233ed30728dbb8c03054956f8c9b3a4ea0a35c0 |
-| Capability/DocumentService               | On    | 1   | 510265e1b8ad7ff4b3cf529780bb4cf21e73ff8b494718109c7026e1d4a2df40 |
-| Capability/Window                        | On    | 3   | 9aebf09f757c9952f4ef0e97e4c2d4ea43ba8abed9ffef7d1b23b3be05b2963d |
-| Route/editor.action.formatDocument       | On    | 1   | f82b5561fe1e3f0836e1a1738382e3070948c2f0bc174ad188b4fd5c0022a6a2 |
-| Route/setContext                         | On    | 1   | a98f4fd7cae0a79b8983edaf4204dbe499550e0b6a553de259cac77b4ba597d3 |
-| Route/vscode.open                        | On    | 1   | d6547a2991759240c2ad996c2092090120b49b9a096dc32e79aeabe4fa9093b7 |
-| Route/vscode.openFolder                  | On    | 1   | eb2491f60c9d7be9f6dd1d2e017eaa50c7553f7317d6faeab7afc6b034607496 |
-| Route/workbench.action.closeActiveEditor | On    | 3   | 5c5d836b96149bffa336c27aeab0cc80451fe59c0f4e372ae56e504e7f562ebd |
-| Route/workbench.action.files.openFile    | On    | 1   | 74d3ff06ae6ec426a30b7f5984d39364764aebfdbc6489cadff4c185cd8c1b71 |
-| Route/workbench.action.files.save        | On    | 1   | 7b2ec071c5df806e5d2dd6af11dcb2fee901dc0041d28dc2f6f3cb17796a9e9f |
-| Route/workbench.action.openWalkthrough   | On    | 1   | b9b6a090ba3b679bc548501e655cd72f3e059c77c3c332d52e3918a895234302 |
-| Route/workbench.action.reloadWindow      | On    | 1   | 299be9e740066377b3da331d461fb44d6c897269cc1e90532d2d8204774ace95 |
+| Id | State | Seq | Digest |
+|---|---|---|---|
+| Capability/CommandRelay | On | 3 | 4d9f2dc826b68972341c7ce8b233ed30728dbb8c03054956f8c9b3a4ea0a35c0 |
+| Capability/DocumentService | On | 1 | 510265e1b8ad7ff4b3cf529780bb4cf21e73ff8b494718109c7026e1d4a2df40 |
+| Capability/Window | On | 3 | 9aebf09f757c9952f4ef0e97e4c2d4ea43ba8abed9ffef7d1b23b3be05b2963d |
+| Route/editor.action.formatDocument | On | 1 | f82b5561fe1e3f0836e1a1738382e3070948c2f0bc174ad188b4fd5c0022a6a2 |
+| Route/setContext | On | 1 | a98f4fd7cae0a79b8983edaf4204dbe499550e0b6a553de259cac77b4ba597d3 |
+| Route/vscode.open | On | 1 | d6547a2991759240c2ad996c2092090120b49b9a096dc32e79aeabe4fa9093b7 |
+| Route/vscode.openFolder | On | 1 | eb2491f60c9d7be9f6dd1d2e017eaa50c7553f7317d6faeab7afc6b034607496 |
+| Route/workbench.action.closeActiveEditor | On | 3 | 5c5d836b96149bffa336c27aeab0cc80451fe59c0f4e372ae56e504e7f562ebd |
+| Route/workbench.action.files.openFile | On | 1 | 74d3ff06ae6ec426a30b7f5984d39364764aebfdbc6489cadff4c185cd8c1b71 |
+| Route/workbench.action.files.save | On | 1 | 7b2ec071c5df806e5d2dd6af11dcb2fee901dc0041d28dc2f6f3cb17796a9e9f |
+| Route/workbench.action.openWalkthrough | On | 1 | b9b6a090ba3b679bc548501e655cd72f3e059c77c3c332d52e3918a895234302 |
+| Route/workbench.action.reloadWindow | On | 1 | 299be9e740066377b3da331d461fb44d6c897269cc1e90532d2d8204774ace95 |
