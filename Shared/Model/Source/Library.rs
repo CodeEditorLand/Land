@@ -54,6 +54,84 @@ pub fn Render(
 	)
 }
 
+/// One column of a projection: the header and a template with `{Field}` placeholders.
+pub struct Column<'a> {
+	pub Header:&'a str,
+
+	pub Template:&'a str,
+}
+
+/// A projection plan: what an Element declares; `Table` assembles the table from it.
+///
+/// The Element names its columns and templates (domain knowledge stays with the owner);
+/// the helper owns rendering, digesting and gating.
+pub struct Plan<'a> {
+	pub Element:&'a str,
+
+	pub Title:&'a str,
+
+	pub Columns:&'a [Column<'a>],
+}
+
+/// Render one projection from record values and a plan.
+pub fn Table(Plan:&Plan, Revision:&str, Rows:&[serde_json::Value]) -> String {
+	let Headers:Vec<&str> = Plan.Columns.iter().map(|Each| Each.Header).collect();
+
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Row| {
+			Plan.Columns
+				.iter()
+				.map(|Each| Fill(Each.Template, Row))
+				.collect()
+		})
+		.collect();
+
+	Render(Plan.Element, Plan.Title, Revision, &Headers, &Table)
+}
+
+/// Substitute `{Field}` placeholders from one record value; a missing or null field is `-`.
+fn Fill(Template:&str, Row:&serde_json::Value) -> String {
+	let mut Out = String::new();
+
+	let mut Rest = Template;
+
+	while let Some(Open) = Rest.find('{') {
+		Out.push_str(&Rest[..Open]);
+
+		let After = &Rest[Open + 1..];
+
+		let Some(Close) = After.find('}') else {
+			Out.push_str(&Rest[Open..]);
+
+			return Out;
+		};
+
+		Out.push_str(&Value_Of(Row, &After[..Close]));
+
+		Rest = &After[Close + 1..];
+	}
+
+	Out.push_str(Rest);
+
+	Out
+}
+
+/// One field of a record value as text.
+fn Value_Of(Row:&serde_json::Value, Field:&str) -> String {
+	match Row.get(Field) {
+		Some(serde_json::Value::String(Each)) => Each.clone(),
+
+		Some(serde_json::Value::Number(Each)) => Each.to_string(),
+
+		Some(serde_json::Value::Bool(Each)) => Each.to_string(),
+
+		Some(serde_json::Value::Null) | None => String::from("-"),
+
+		Some(Other) => Other.to_string(),
+	}
+}
+
 /// Write one projection into `<ElementDir>/Model/<File>`.
 pub fn Write(ElementDir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
 	if File.is_empty() {

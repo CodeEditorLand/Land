@@ -2,9 +2,10 @@
 //!
 //! ## What this is
 //!
-//! The `Service` table: one record per `createDecorator('id')` site in the pinned
-//! upstream source, written by the Element that reads that source (Rest) and read
-//! by anyone who needs the service surface.
+//! The `Service` table: one record per declared service site in the pinned upstream
+//! source, written by the Element that reads that source and read by anyone who needs
+//! the service surface. The store knows the record and the table; the mechanism that
+//! declares services is the producer's knowledge and is passed in with the write.
 //!
 //! ## Why it exists
 //!
@@ -34,7 +35,7 @@ pub const SCHEMA:&str = "Land.Knowledge.Service/0";
 /// How the container resolves a service: the derivation behind the key.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Resolution {
-	/// The mechanism that registers and resolves services, e.g. `createDecorator`.
+	/// The mechanism that registers and resolves services (named by the producer).
 	pub Mechanism:String,
 
 	/// The module in the pinned source that defines the mechanism.
@@ -104,6 +105,10 @@ pub fn Write(
 	Scanned:usize,
 
 	Skipped:usize,
+
+	Derivation:&str,
+
+	Projection:&str,
 ) -> Result<usize, String> {
 	let Inner = match redb::Database::open(Store) {
 		Ok(Each) => Each,
@@ -139,8 +144,8 @@ pub fn Write(
 		let Metadata = serde_json::json!({
 			"Schema":SCHEMA,
 			"Scope":"global",
-			"Derivation":"rest:oxc:createDecorator",
-			"Projection":"services",
+			"Derivation":Derivation,
+			"Projection":Projection,
 			"Scanned":Scanned,
 			"Skipped":Skipped,
 		});
@@ -153,7 +158,7 @@ pub fn Write(
 			.map_err(|Each| format!("{Each}"))?;
 
 		Meta.insert(
-			Table::Metadata_For("services").as_str(),
+			Table::Metadata_For(Projection).as_str(),
 			MetadataBytes.as_slice(),
 		)
 		.map_err(|Each| format!("{Each}"))?;

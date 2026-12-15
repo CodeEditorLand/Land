@@ -8,4 +8,5 @@ name = "Model"
 path = "Source/Library.rs"
 
 [dependencies]
+serde_json = { version = "1" }
 sha2 = { workspace = true }

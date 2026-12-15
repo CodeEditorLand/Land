@@ -2,9 +2,10 @@
 //!
 //! ## What this is
 //!
-//! The `Channel` table: one record per `registerChannel('id', handler)` call in the
-//! pinned upstream source - the channel id, the handler expression, the service the
-//! handler is built from (when one is named), the module, line, file digest and side.
+//! The `Channel` table: one record per registered channel in the pinned upstream source
+//! - the channel id, the handler expression, the service the handler is built from
+//! (when one is named), the module, line, file digest and side. The registration
+//! mechanism is the producer's knowledge and is passed in with the write.
 //!
 //! ## Why it exists
 //!
@@ -74,6 +75,10 @@ pub fn Write(
 	Scanned:usize,
 
 	Skipped:usize,
+
+	Derivation:&str,
+
+	Projection:&str,
 ) -> Result<usize, String> {
 	let Inner = match redb::Database::open(Store) {
 		Ok(Each) => Each,
@@ -109,8 +114,8 @@ pub fn Write(
 		let Metadata = serde_json::json!({
 			"Schema":SCHEMA,
 			"Scope":"global",
-			"Derivation":"rest:oxc:registerChannel",
-			"Projection":"channels",
+			"Derivation":Derivation,
+			"Projection":Projection,
 			"Scanned":Scanned,
 			"Skipped":Skipped,
 		});
@@ -123,7 +128,7 @@ pub fn Write(
 			.map_err(|Each| format!("{Each}"))?;
 
 		Meta.insert(
-			Table::Metadata_For("channels").as_str(),
+			Table::Metadata_For(Projection).as_str(),
 			MetadataBytes.as_slice(),
 		)
 		.map_err(|Each| format!("{Each}"))?;
