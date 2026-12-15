@@ -3,7 +3,7 @@
 # Store - States
 
 revision: `working-tree`
-digest: `672744e307c726779c4bed796c494a634a8cd59aebe9b75eb003c64ad6329692`
+digest: `79f6f040902ea1163df6305c32de7efc27851b75a8ee4ad1378facce5f9a0660`
 
 | Machine | State | Kind | Transitions |
 |---|---|---|---|
@@ -36,12 +36,12 @@ digest: `672744e307c726779c4bed796c494a634a8cd59aebe9b75eb003c64ad6329692`
 | Hole | Open | state | 4 |
 | Hole | Refused | terminal | 4 |
 | Hole | Stub | state | 4 |
-| Lifecycle | Eventually | state | 7 |
-| Lifecycle | Ready | state | 7 |
-| Lifecycle | Restored | state | 7 |
-| Lifecycle | Shutdown | state | 7 |
-| Lifecycle | ShuttingDown | state | 7 |
-| Lifecycle | Starting | state | 7 |
+| Lifecycle | Eventually | state | 6 |
+| Lifecycle | Ready | state | 6 |
+| Lifecycle | Restored | state | 6 |
+| Lifecycle | Shutdown | terminal | 6 |
+| Lifecycle | ShuttingDown | state | 6 |
+| Lifecycle | Starting | state | 6 |
 | Norm | Authored | state | 4 |
 | Norm | Enforced | state | 4 |
 | Norm | Instantiated | state | 4 |

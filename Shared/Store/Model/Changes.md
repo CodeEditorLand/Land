@@ -3,7 +3,7 @@
 # Store - Changes
 
 revision: `working-tree`
-digest: `4fb6db44157047fee9845bb803605fde47a5b00dd14f945955764c7117c8875b`
+digest: `2c9d1e66b1d8ad4818454d3d81c1a8bb0482149fb82df6fd4b890f30e45ead29`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -149,6 +149,7 @@ digest: `4fb6db44157047fee9845bb803605fde47a5b00dd14f945955764c7117c8875b`
 | d40e80769c9a | Element/Wind/Model/Channels.md | Tuple: Wind Model/Channels.md projection (Store::Model::Channels; store project Wind; wind_model_current gate) + REPL channel <id> lookup | landed | cargo test -p Build |
 | 9ce3bf6587b5 | Element/Wind/Model/Services.md | Tuple: Wind Model/Services.md projection (Store::Model::Services; store project Wind; wind_services_current gate) + REPL service <id> lookup | landed | cargo test -p Build |
 | 353e94f57a56 | Model/Changes.md | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
+| 943c4ade1f9f | Model/Changes.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 7b952de8760a | Shared/Build/Cargo.toml | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
 | 1c664656e5f5 | Shared/Build/Source/Library.rs | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | landed | cargo test -p Build -p Store |
 | 3faa44cf8eb9 | Shared/Build/Source/Library.rs | Compiled absence: Capability/Composition/Manifest records; cfg flags and cfg-gated Routes() from the selected composition; Headless forbids relay tokens; Scan_Binary byte scan | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
@@ -180,8 +181,10 @@ digest: `4fb6db44157047fee9845bb803605fde47a5b00dd14f945955764c7117c8875b`
 | 0afdf745a9f0 | Shared/Store/Cargo.toml | REPL telemetry: shared REPL crate behind REPL feature (Store/Rest cfg-gated default off, Maintain enables), store.open/snapshot spans, rest.compile span/log; product builds compile no REPL code | landed | cargo test -p Store --test Model (3 passed); cargo check -p Store -p Rest (default); cargo build -p Maintain |
 | a0ea6a1b3f2c | Shared/Store/Cargo.toml | Cargo-powered reduction: Elements discovered from [workspace] members in Cargo.toml (crate dirs with Model/); Recipes! macro single-source enum+Recipe_Of; no Location table | landed | cargo test -p Build |
 | cbbd9a69c179 | Shared/Store/Model/Changes.md | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
+| d8c713506197 | Shared/Store/Model/Changes.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 2075292fd9ab | Shared/Store/Model/Checks.md | PROTECT: Need_Consistent check (Need has Use/reason/gate and a Need key); Checks.md regenerated | landed | cargo test -p Build |
 | 28127583ca5f | Shared/Store/Model/Checks.md | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
+| 3208c4b84027 | Shared/Store/Model/Checks.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 546b982d8216 | Shared/Store/Model/Checks.md | Consistency checks: Check_Consistent, Reducer_Consistent, Route_Consistent; Checks.md regenerated | landed | cargo test -p Build |
 | 9ed3ca399d1d | Shared/Store/Model/Checks.md | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | e465773009e9 | Shared/Store/Model/Checks.md | Model pipe escaping + Projection_Tables + consistency checks (Declared status, capability feature name); projections regenerated | landed | cargo test -p Build |
@@ -193,9 +196,12 @@ digest: `4fb6db44157047fee9845bb803605fde47a5b00dd14f945955764c7117c8875b`
 | 1c8bcbd3c799 | Shared/Store/Model/Keys.md | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
 | 7afad1324ee1 | Shared/Store/Model/Keys.md | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | a27be8a25ef7 | Shared/Store/Model/Keys.md | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
+| edb1915b185b | Shared/Store/Model/Keys.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
+| 919e852cdc90 | Shared/Store/Model/Machines.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 4135ee684859 | Shared/Store/Model/Reducers.md | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
 | 5171e73c764b | Shared/Store/Model/Reducers.md | Tuple: Store::Reducer::Run dispatcher (Rail::Reduce, Manifest::Derive_From_Rails, Check::Run, Cascade::Run; registered-but-unimplemented refused by element/kind; unknown refused) + Cascade::Run registered + REPL reduce delegates | landed | cargo test -p Store --test Model |
 | 617ebbc8f65a | Shared/Store/Model/Reducers.md | Type-powered features: Feature.Type (VSCode schema module#Name), Feature::Derive from Capability+Route+Schema (holes explicit), Feature::Derive reducer, Feature_Consistent checks Type in Schema, Features.md Type column, REPL type display | landed | cargo test -p Build |
+| 39d4c5c1c323 | Shared/Store/Model/States.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 3fe6e9aa2a00 | Shared/Store/Source/Ask.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 18457fa122ee | Shared/Store/Source/Bin.rs | Tuple: Maintain Model/Reductions.md projection (store project Maintain; maintain_model_current gate) + REPL reduction <reducer> lookup; code mode walk <Name> meaning graph over Store::Schema | landed | cargo test -p Build |
 | 212d17f02573 | Shared/Store/Source/Bin.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
@@ -234,6 +240,7 @@ digest: `4fb6db44157047fee9845bb803605fde47a5b00dd14f945955764c7117c8875b`
 | 91a2c7e0fd0f | Shared/Store/Source/Change.rs | owner-only authorship in Change journal (agent never named); Reauthor helper | landed | cargo test -p Store |
 | d1741d50cc8c | Shared/Store/Source/Change.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | f2aaab5c6aa5 | Shared/Store/Source/Channel.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
+| 2e8a268c1d5f | Shared/Store/Source/Check.rs | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 3329d8c5d40f | Shared/Store/Source/Check.rs | REPL features: Reduction journal + Check/Diagnostic records; Store::Check::Run compiler-style diagnostics (Rails_Current, Subscription_Consistent, Manifest_Consistent); REPL check/diagnostics/reductions; rails/select append Reduction | landed | cargo test -p Store --test Model |
 | 38987a786b70 | Shared/Store/Source/Check.rs | Type-powered features: Feature.Type (VSCode schema module#Name), Feature::Derive from Capability+Route+Schema (holes explicit), Feature::Derive reducer, Feature_Consistent checks Type in Schema, Features.md Type column, REPL type display | landed | cargo test -p Build |
 | 7004ebfcd1e1 | Shared/Store/Source/Check.rs | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
@@ -289,6 +296,7 @@ digest: `4fb6db44157047fee9845bb803605fde47a5b00dd14f945955764c7117c8875b`
 | e5bfd206456b | Shared/Store/Source/Library.rs | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | landed | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | e6a0d56ea00d | Shared/Store/Source/Library.rs | Shield as emergent property: remove Store::Shield module/Classify gate; refusal is the exhaustive dispatch fallback; Help generated from ReplCommands! table | landed | cargo test -p Build |
 | 10a2c5811f8d | Shared/Store/Source/Machine.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
+| 3bd0bf48e638 | Shared/Store/Source/Machine.rs | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | 63bbe94950b3 | Shared/Store/Source/Machine.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 02065eda5f34 | Shared/Store/Source/Manifest.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 45068ce84816 | Shared/Store/Source/Manifest.rs | Realisation gate: Store::Manifest::Verify (forbidden hits, missing included routes, missing capability tokens, binary bytes) + store manifests/verify verbs writing Receipt | landed | cargo test -p Store --test Model |

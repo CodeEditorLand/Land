@@ -104,7 +104,6 @@ pub fn Defaults() -> Vec<Type> {
 		("Lifecycle", "Eventually", "Shutdown", "ShuttingDown", "Decision"),
 		("Lifecycle", "ShuttingDown", "Veto", "Eventually", "Decision"),
 		("Lifecycle", "ShuttingDown", "Shutdown", "Shutdown", "ExitBoundary"),
-		("Lifecycle", "Shutdown", "Reload", "Starting", "StartupKind"),
 		("Workspace", "Absent", "Open", "Open", "Workspace"),
 		("Workspace", "Open", "ChangeFolders", "Changed", "Workspace"),
 		("Workspace", "Changed", "ChangeFolders", "Changed", "Workspace"),

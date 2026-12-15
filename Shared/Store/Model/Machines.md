@@ -3,7 +3,7 @@
 # Store - Machines
 
 revision: `working-tree`
-digest: `7e97c2c643b75a0fd773a9bd6b8cd87c8455a776a69c43a0ee88fd4cf4d9b9e9`
+digest: `45c78559dc2d0a0074c76aa0f95b81ee692280d8984edf33400584f9aac4d7db`
 
 | Machine | From | Event | To | Guard |
 |---|---|---|---|---|
@@ -40,7 +40,6 @@ digest: `7e97c2c643b75a0fd773a9bd6b8cd87c8455a776a69c43a0ee88fd4cf4d9b9e9`
 | Lifecycle | Eventually | Shutdown | ShuttingDown | Decision |
 | Lifecycle | Ready | Restore | Restored | Workspace |
 | Lifecycle | Restored | Eventually | Eventually | Window |
-| Lifecycle | Shutdown | Reload | Starting | StartupKind |
 | Lifecycle | ShuttingDown | Shutdown | Shutdown | ExitBoundary |
 | Lifecycle | ShuttingDown | Veto | Eventually | Decision |
 | Lifecycle | Starting | Ready | Ready | Window |
