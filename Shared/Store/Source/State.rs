@@ -48,3 +48,41 @@ crate::Family! {
 	},
 	Message: "every state has a family, an id and a content digest",
 }
+
+/// Apply one delta to a state: the version advances to `VersionTo`, the
+/// content digest becomes `AfterDigest` and `Dirty` becomes `DirtyTo`. A delta
+/// for another state, from another version or expecting another digest is
+/// refused - replay never silently reorders or skips a step.
+pub fn Apply(State:&Type, Delta:&crate::Delta::Type) -> Result<Type, String> {
+	if Delta.State != State.Key() {
+		return Err(format!(
+			"delta is for `{}`, not `{}`",
+			Delta.State,
+			State.Key()
+		));
+	}
+
+	if Delta.VersionFrom != State.Version {
+		return Err(format!(
+			"delta starts at version {}, state is at {}",
+			Delta.VersionFrom, State.Version
+		));
+	}
+
+	if Delta.BeforeDigest != State.ContentDigest {
+		return Err(format!(
+			"delta expects digest `{}`, state has `{}`",
+			Delta.BeforeDigest, State.ContentDigest
+		));
+	}
+
+	let mut Next = State.clone();
+
+	Next.Version = Delta.VersionTo;
+
+	Next.ContentDigest = Delta.AfterDigest.clone();
+
+	Next.Dirty = Delta.DirtyTo;
+
+	Ok(Next)
+}
