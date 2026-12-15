@@ -67,6 +67,8 @@ fn main() {
 
 		Some("keys") => Keys(&Arguments),
 
+		Some("check") => Check(&Arguments),
+
 		Some("eval") => Eval(&Arguments),
 
 		Some("route") => Route(&Arguments),
@@ -134,6 +136,8 @@ fn Usage() -> ! {
 	eprintln!("store composition <store> <id> [output path]");
 
 	eprintln!("store eval <store> <key>");
+
+	eprintln!("store check <store>");
 
 	eprintln!("store keys <store> [family]");
 
@@ -672,6 +676,41 @@ fn Eval(Arguments:&[String]) {
 
 			std::process::exit(1);
 		},
+	}
+}
+
+fn Check(Arguments:&[String]) {
+	// store check <store>
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Diagnostics =
+		match Store::Check::Run(std::path::Path::new(&Arguments[1])) {
+			Ok(Each) => Each,
+
+			Err(Why) => {
+				eprintln!("store: {Why}");
+
+				std::process::exit(1);
+			},
+		};
+
+	// The gate's own answer: a check that found something exits non-zero, so a
+	// script reads the same verdict the REPL prints.
+	for Each in &Diagnostics {
+		println!(
+			"{}\t{}\t{}\t{}",
+			Each.Check, Each.Subject, Each.Severity, Each.Message
+		);
+	}
+
+	println!("{} diagnostic(s)", Diagnostics.len());
+
+	match Diagnostics.is_empty() {
+		true => {},
+
+		false => std::process::exit(1),
 	}
 }
 

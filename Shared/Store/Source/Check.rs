@@ -688,11 +688,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	let Stored_Reducers:std::collections::BTreeSet<String> =
-		crate::Reducer::Read(Store)
-			.unwrap_or_default()
-			.into_iter()
-			.map(|Each| Each.Id)
-			.collect();
+		Reducers.iter().map(|Each| Each.Id.clone()).collect();
 
 	let Declared_Reducers:std::collections::BTreeSet<String> =
 		crate::Reducer::Defaults().into_iter().map(|Each| Each.Id).collect();
@@ -737,6 +733,14 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
+	// The keys table is read once, here: the loop below asks whether each need
+	// has a key, and reading the table inside it reopened the store and parsed
+	// every row again for every need.
+	let Stored = crate::Keys::Read(Store).unwrap_or_default();
+
+	let Keyed:std::collections::BTreeSet<String> =
+		Stored.iter().map(|Each| Each.Key()).collect();
+
 	for Need in crate::Need::Read(Store).unwrap_or_default() {
 		if Need.Use.is_empty() || Need.Reason.is_empty() || Need.Gate.is_empty()
 		{
@@ -750,11 +754,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		let Key = format!("Need/{}", Need.Tool);
 
-		if !crate::Keys::Read(Store)
-			.unwrap_or_default()
-			.iter()
-			.any(|Each| Each.Key() == Key)
-		{
+		if !Keyed.contains(&Key) {
 			Out.push(One(
 				"Need_Consistent",
 				&Need.Tool,
@@ -763,8 +763,6 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			));
 		}
 	}
-
-	let Stored = crate::Keys::Read(Store).unwrap_or_default();
 
 	let Derived = crate::Keys::Collect(Store).unwrap_or_default();
 
@@ -792,7 +790,23 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		));
 	}
 
-	Write_Diagnostics(Store, &Out)?;
+	// A check that found exactly what the table already holds writes nothing:
+	// the commit is the expensive half of this command on a real store, and the
+	// common case is a store that is already current. The stored rows are read
+	// in key order, so the comparison is against the same order.
+	let mut Wanted = Out.clone();
+
+	Wanted.sort_by(|A, B| A.Key().cmp(&B.Key()));
+
+	let Current = Read_Diagnostics(Store).unwrap_or_default();
+
+	match Current == Wanted {
+		true => {},
+
+		false => {
+			Write_Diagnostics(Store, &Out)?;
+		},
+	}
 
 	Ok(Out)
 }

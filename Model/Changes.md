@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `5db2d913cdbc94d68c8035460cc6e85ccbb2f76c85af68ea498b98d64f03f8d0`
+digest: `06dc3bbabdd8c6819a0c31a3cd92e54028e2b0bea99631cc9ade5e9ea9f7fef4`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -39,6 +39,7 @@ digest: `5db2d913cdbc94d68c8035460cc6e85ccbb2f76c85af68ea498b98d64f03f8d0`
 | 5bd349f05a42 | Element/Maintain/Source/Code.rs | Tuple: Maintain Model/Reductions.md projection (store project Maintain; maintain_model_current gate) + REPL reduction <reducer> lookup; code mode walk <Name> meaning graph over Store::Schema | landed | cargo test -p Build |
 | d82844fc5fcf | Element/Maintain/Source/Code.rs | Code mode: parse form before '(' so when("flag") resolves | landed | cargo build -p Maintain |
 | ee24ae5ca312 | Element/Maintain/Source/Code.rs | REPL code mode: typed forms type/member/hole/schema/meaning/feature over Store::Schema + Syntax::TypeScript; own syntax when/land over Syntax::Rust + rail/subscription; code mode state (code> prompt, exit; : one-shot) | landed | cargo build -p Maintain |
+| 0d851dabf0ee | Element/Maintain/Source/Eliminate/Process/Run.rs | Fix Eliminate/Process/Run tuple access (Each.0.FilesModified/BindingsInlined) | landed | cargo test -p Build |
 | f27cadb91505 | Element/Maintain/Source/Format/Tree.rs | Format: skip generated Model/*.md (digest-pinned projections); StoreNotice crate-level allow for non_snake_case/dead_code | landed | cargo test -p Build |
 | 40a70cf49973 | Element/Maintain/Source/Library.rs | PROTECT slice 2: StoreNotice::Use! emits sealed wrapper (private mod sealed Brand, Token, New, TOOL/CRATE); Maintain Uses.rs Use_ast_grep; REPL uses | landed | cargo test -p Build |
 | 71e2e6dd5445 | Element/Maintain/Source/Library.rs | Maintain Repl: live REPL over Knowledge.redb (state, capabilities, compositions, routes, manifests, commands, services, channels, conditions, proxies, schemas, machines, advance, machine add, plans, changes) | landed | cargo build -p Maintain |
@@ -53,6 +54,7 @@ digest: `5db2d913cdbc94d68c8035460cc6e85ccbb2f76c85af68ea498b98d64f03f8d0`
 | 34b473a177b1 | Element/Maintain/Source/REPL.rs | Tuple: store keys <store> [family] verb + REPL key <needle> lookup + reduce help line fix; Maintain Reductions.md refreshed after Keys::Collect reduction | landed | cargo test -p Build |
 | 3653c9545701 | Element/Maintain/Source/REPL.rs | Tuple: Cocoon Model/Services.md projection (store project Cocoon; cocoon_services_current gate) + REPL walk <Name> command (meaning walk over Store::Schema) | landed | cargo test -p Build |
 | 423dfa18a7c6 | Element/Maintain/Source/REPL.rs | Tuple: Store::Projector 'All' projects every Element in one call (+ per-element receipt) + REPL project <Element\|all> | landed | cargo test -p Build |
+| 425ace45ffe2 | Element/Maintain/Source/REPL.rs | Fix Manifest BTreeMap import; IPC observer ipc command | landed | cargo test -p Build |
 | 45aee361a467 | Element/Maintain/Source/REPL.rs | Tuple: Store::Projector::Fn (one projector for Store binary + REPL; Store branch renders Store Model projections; receipt per run) + REPL project <Element> | landed | cargo test -p Build |
 | 4b470d0b147c | Element/Maintain/Source/REPL.rs | REPL: shared telemetry crate (OTLP traces+logs, session span, error detail, flush, endpoint, counters) + REPL rename/telemetry toggle + separate REPL compose stack | landed | cargo test -p Store --test Model (3 passed); cargo build -p REPL -p Maintain |
 | 6096d315fee0 | Element/Maintain/Source/REPL.rs | Tuple: Store::Verifier::Fn (artefact gate shared by store verify and REPL; writes manifest:verify receipt; returns clean+report) + REPL verify <composition> <binary> | landed | cargo test -p Build |
@@ -302,6 +304,7 @@ digest: `5db2d913cdbc94d68c8035460cc6e85ccbb2f76c85af68ea498b98d64f03f8d0`
 | b63668d26c0c | Shared/Store/Source/Machine.rs | VSCode state families: Document SaveError/Revert, Lifecycle phases+shutdown/veto, Workspace, Window, Configuration, Storage, ExtensionHost machines (Lifecycle Reload is a new instance, not an edge) | landed | cargo test -p Build |
 | 02065eda5f34 | Shared/Store/Source/Manifest.rs | Store::Open: SingleWriter writer, read-only readers (open_read_only); all Store read/write sites routed through it | landed | cargo test -p Store |
 | 45068ce84816 | Shared/Store/Source/Manifest.rs | Realisation gate: Store::Manifest::Verify (forbidden hits, missing included routes, missing capability tokens, binary bytes) + store manifests/verify verbs writing Receipt | landed | cargo test -p Store --test Model |
+| 8b88eced9af6 | Shared/Store/Source/Manifest.rs | Fix Manifest BTreeMap import; IPC observer ipc command | landed | cargo test -p Build |
 | 964b9aa427dc | Shared/Store/Source/Manifest.rs | Cfg from rails: Manifest::Derive_From_Rails; Mountain Build.rs emits Cfg_Flags_From rails read-only from redb; Shared/Composition deleted; Shared/LandRail when() macro; gates rail_state_current + no_composition_crate | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
 | f31b332adf6b | Shared/Store/Source/Manifest.rs | Compiled absence: Capability/Composition/Manifest records; cfg flags and cfg-gated Routes() from the selected composition; Headless forbids relay tokens; Scan_Binary byte scan | landed | cargo test -p Store --test Model; cargo test -p Build; cargo check -p Mountain |
 | 03b92379408f | Shared/Store/Source/Model.rs | Rails: Rail/Touch/Subscription/Selection records, Rail::Reduce pure idempotent reducer, Cfg_Flags_From, projections Rails/Touches/Subscriptions/Selections.md; REPL rails/subscriptions/touches/select/emulate | landed | cargo test -p Store --test Model |
