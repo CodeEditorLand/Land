@@ -163,7 +163,7 @@ pub fn Landed(
 pub fn Normalise(Store:&Path) -> Result<usize, String> {
 	let Rows = Read(Store)?;
 
-	let Inner = crate::Open::Read(Store)?;
+	let Inner = crate::Open::Write(Store)?;
 
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
