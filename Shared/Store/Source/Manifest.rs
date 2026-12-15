@@ -25,6 +25,8 @@ use std::path::Path;
 use redb::{ReadableDatabase, ReadableTable};
 use serde::{Deserialize, Serialize};
 
+use bbtree::unsync::BBTreeMap;
+
 use crate::Table;
 
 /// The record schema this module writes.
@@ -314,13 +316,22 @@ pub fn Derive_From_Rails(
 
 	let mut Forbidden:Vec<String> = Vec::new();
 
+	// One lookup per rail, not one scan: the loop below asks for a capability
+	// or a route by id once for every rail in the composition.
+	let Capabilities_By_Id:BBTreeMap<&str, &crate::Capability::Type> =
+		Capabilities
+			.iter()
+			.map(|Each| (Each.Id.as_str(), Each))
+			.collect();
+
+	let Routes_By_Command:BBTreeMap<&str, &crate::Route::Type> =
+		Routes.iter().map(|Each| (Each.Command.as_str(), Each)).collect();
+
 	for Rail in Rails {
 		if let Some(Id) = Rail.Id.strip_prefix("Capability/") {
 			if Rail.State == "On" {
 				Included.push(format!("cap:{Id}"));
-			} else if let Some(Capability) =
-				Capabilities.iter().find(|Each| Each.Id == Id)
-			{
+			} else if let Some(Capability) = Capabilities_By_Id.get(Id) {
 				if Capability.Compiled {
 					Forbidden.push(format!("cap:{Id}"));
 
@@ -330,7 +341,7 @@ pub fn Derive_From_Rails(
 				}
 			}
 		} else if let Some(Command) = Rail.Id.strip_prefix("Route/") {
-			let Route = Routes.iter().find(|Each| Each.Command == Command);
+			let Route = Routes_By_Command.get(Command);
 
 			if Rail.State == "On" {
 				match Route {
