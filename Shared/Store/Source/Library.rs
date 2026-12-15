@@ -55,7 +55,11 @@ pub mod Keys;
 
 pub mod Error;
 
+pub mod Event;
+
 pub mod Family;
+
+pub mod StateFamily;
 
 pub mod Need;
 

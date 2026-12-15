@@ -201,3 +201,11 @@ pub const Channel:TableDefinition<'static, &'static str, &'static [u8]> =
 /// major, never a reinterpretation of the values already stored.
 pub const Service:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Service");
+
+/// One VSCode state enum: name, module, line, members.
+pub const StateFamily:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("StateFamily");
+
+/// One VSCode `onDid*` event: service, name, signature, module, line.
+pub const Event:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Event");

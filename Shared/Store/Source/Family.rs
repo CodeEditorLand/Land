@@ -192,6 +192,8 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Composition::Descriptor(),
 		crate::Route::Descriptor(),
 		crate::Feature::Descriptor(),
+		crate::StateFamily::Descriptor(),
+		crate::Event::Descriptor(),
 	]
 }
 
