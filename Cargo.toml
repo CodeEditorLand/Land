@@ -12,7 +12,6 @@ members = [
 	"Shared/Store",
 	"Shared/StoreNotice",
 	"Shared/Facts",
-	"Shared/Model",
 	"Element/Document/",
 	"Element/Echo",
 	"Element/Grove",

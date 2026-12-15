@@ -29,6 +29,8 @@ pub mod Claim;
 
 pub mod Derive;
 
+pub mod Model;
+
 pub mod Poll;
 
 pub mod Project;
@@ -36,6 +38,8 @@ pub mod Project;
 pub mod Publish;
 
 pub mod Requirement;
+
+pub mod Requirements;
 
 pub mod Service;
 
