@@ -3,18 +3,21 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `f5e5e9fd06ea2a18a00bea992b1eda36a72023cfcbdd7acc9d6207018f01c49b`
+digest: `ecd2e6f40df0c3650b043db548d589930377866c60ad1219d387c2afb295509a`
 
 | Family | Id | Source |
 |---|---|---|
 | Capability | CommandRelay | Capability |
 | Capability | DocumentService | Capability |
 | Capability | Window | Capability |
+| Check | Check_Consistent | Check |
 | Check | Feature_Consistent | Check |
 | Check | Keys_Consistent | Check |
 | Check | Manifest_Consistent | Check |
 | Check | Need_Consistent | Check |
 | Check | Rails_Current | Check |
+| Check | Reducer_Consistent | Check |
+| Check | Route_Consistent | Check |
 | Check | Subscription_Consistent | Check |
 | Composition | Desktop+Sky | Composition |
 | Composition | Headless | Composition |
