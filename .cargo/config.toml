@@ -5,6 +5,11 @@ rustdocflags = ["-Zunstable-options", "--enable-index-page"]
 [net]
 git-fetch-with-cli = true
 
+# Keep rustc ICE dumps out of the repository (they are compiler crashes, not
+# project files). Remove this once the nightly LTO ICE is resolved.
+[env]
+RUSTC_ICE = "0"
+
 [cargo-new]
 vcs = "git"
 

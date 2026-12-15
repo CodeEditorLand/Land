@@ -269,9 +269,12 @@ opt-level = 3
 # `lto = true` is `fat`-LTO (single LLVM linker stage). Combined with
 # `codegen-units = 1` rustc optimises across crate boundaries, often
 # inlining hot tonic / Effect / mmap paths that would otherwise stay
-# behind a function-call boundary. Compile time ~3× longer; runtime
+# behind a function-call boundary. Compile time ~3x longer; runtime
 # ~10-15 % faster on the IPC hot path; binary ~5-10 % smaller.
-lto = true
+# Disabled: rustc 1.102.0-nightly (e25a27c33 2026-12-10) ICEs in
+# rustc_codegen_llvm::back::lto::thin_lto ("no entry found for key",
+# lto.rs:397) during the LTO link. Re-enable once the toolchain is fixed.
+lto = false
 codegen-units = 1
 strip = true
 # `panic = "abort"` removes the unwind machinery (~3-5 MB on the

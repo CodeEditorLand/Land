@@ -515,25 +515,25 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 		match Each.to_string().as_str() {
 			"Unsafe_Fn" => quote! {
 				syn::Item::Fn(One) if One.sig.unsafety.is_some() => {
-					return Err(format!("{At}: unsafe fn `{}` is refused by the shield", One.sig.ident));
+					return Err(format!("{}: unsafe fn `{}` is refused by the shield", $At, One.sig.ident));
 				},
 			},
 
 			"Unsafe_Impl" => quote! {
 				syn::Item::Impl(One) if One.unsafety.is_some() => {
-					return Err(format!("{At}: unsafe impl is refused by the shield"));
+					return Err(format!("{}: unsafe impl is refused by the shield", $At));
 				},
 			},
 
 			"Unsafe_Trait" => quote! {
 				syn::Item::Trait(One) if One.unsafety.is_some() => {
-					return Err(format!("{At}: unsafe trait `{}` is refused by the shield", One.ident));
+					return Err(format!("{}: unsafe trait `{}` is refused by the shield", $At, One.ident));
 				},
 			},
 
 			"Extern_Block" => quote! {
 				syn::Item::ForeignMod(_) => {
-					return Err(format!("{At}: extern block is refused by the shield"));
+					return Err(format!("{}: extern block is refused by the shield", $At));
 				},
 			},
 
@@ -603,7 +603,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 
 		pub fn Verify_Ast(File:&syn::File, At:&str) -> Result<(), String> {
 			if File.items.len() > ITEM_BUDGET {
-				return Err(format!("{At}: {} items exceeds the shield budget of {ITEM_BUDGET}", File.items.len()));
+				return Err(format!("{}: {} items exceeds the shield budget of {ITEM_BUDGET}", At, File.items.len()));
 			}
 
 			for Item in &File.items {
@@ -628,7 +628,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 					};
 
 					if !ALLOW_ITEMS.contains(&Kind) {
-						return Err(format!("{At}: item kind `{Kind}` is not in the allowlist"));
+						return Err(format!("{}: item kind `{Kind}` is not in the allowlist", At));
 					}
 				}
 			}
@@ -646,33 +646,33 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 // its own proc macro, so the same declarations are expanded by a local macro_rules:
 // one rule per Deny name, one generated Verify_Ast.
 macro_rules! Deny_Arm {
-	(Unsafe_Fn) => {
-		if let syn::Item::Fn(One) = Item {
+	(Unsafe_Fn, $Item:ident, $At:ident) => {
+		if let syn::Item::Fn(One) = $Item {
 			if One.sig.unsafety.is_some() {
-				return Err(format!("{At}: unsafe fn `{}` is refused by the shield", One.sig.ident));
+				return Err(format!("{}: unsafe fn `{}` is refused by the shield", $At, One.sig.ident));
 			}
 		}
 	};
 
-	(Unsafe_Impl) => {
-		if let syn::Item::Impl(One) = Item {
+	(Unsafe_Impl, $Item:ident, $At:ident) => {
+		if let syn::Item::Impl(One) = $Item {
 			if One.unsafety.is_some() {
-				return Err(format!("{At}: unsafe impl is refused by the shield"));
+				return Err(format!("{}: unsafe impl is refused by the shield", $At));
 			}
 		}
 	};
 
-	(Unsafe_Trait) => {
-		if let syn::Item::Trait(One) = Item {
+	(Unsafe_Trait, $Item:ident, $At:ident) => {
+		if let syn::Item::Trait(One) = $Item {
 			if One.unsafety.is_some() {
-				return Err(format!("{At}: unsafe trait `{}` is refused by the shield", One.ident));
+				return Err(format!("{}: unsafe trait `{}` is refused by the shield", $At, One.ident));
 			}
 		}
 	};
 
-	(Extern_Block) => {
-		if let syn::Item::ForeignMod(_) = Item {
-			return Err(format!("{At}: extern block is refused by the shield"));
+	(Extern_Block, $Item:ident, $At:ident) => {
+		if let syn::Item::ForeignMod(_) = $Item {
+			return Err(format!("{}: extern block is refused by the shield", $At));
 		}
 	};
 }
@@ -688,11 +688,11 @@ macro_rules! Shield_Ast {
 
 		pub fn Verify_Ast(File:&syn::File, At:&str) -> Result<(), String> {
 			if File.items.len() > ITEM_BUDGET {
-				return Err(format!("{At}: {} items exceeds the shield budget of {ITEM_BUDGET}", File.items.len()));
+				return Err(format!("{}: {} items exceeds the shield budget of {ITEM_BUDGET}", At, File.items.len()));
 			}
 
 			for Item in &File.items {
-				$( Deny_Arm!($Rule); )*
+				$( Deny_Arm!($Rule, Item, At); )*
 
 				let Kind = match Item {
 					syn::Item::Struct(_) => "Struct",
@@ -708,7 +708,7 @@ macro_rules! Shield_Ast {
 				};
 
 				if !ALLOW_ITEMS.contains(&Kind) {
-					return Err(format!("{At}: item kind `{Kind}` is not in the allowlist"));
+					return Err(format!("{}: item kind `{Kind}` is not in the allowlist", At));
 				}
 			}
 
