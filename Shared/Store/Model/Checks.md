@@ -3,13 +3,14 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `6d344645731e7e4d2bc655a23752e524830b7749a21cb8ea45b4ccc74ca7ad32`
+digest: `f61be32cb5170f0bd09d0ebfb807d98e2f8ca50bbf05e481b4a3e7414948dc08`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
 | Capability_Consistent | Shared/Store::Capability | Error | every capability has an id and provider; a compiled capability has a feature name and tokens |
 | Check_Consistent | Shared/Store::Check | Error | the Check table equals Check::Defaults() ids |
 | Composition_Consistent | Shared/Store::Composition | Error | every composition has an id and capabilities, and names existing capabilities |
+| Delta_Consistent | Shared/Store::Delta | Error | every delta names a state and advances its version |
 | Error_Consistent | Shared/Store::Error | Error | every error contract has id, boundary, kind, code, when, recovery and gate |
 | Event_Consistent | Shared/Store::Event | Error | every state event names a service, an event, a signature and a module |
 | Every_Check_Has_An_Evaluator | Shared/Store::Check | Error | every declared check id has an evaluator in Check::Run |
@@ -29,5 +30,6 @@ digest: `6d344645731e7e4d2bc655a23752e524830b7749a21cb8ea45b4ccc74ca7ad32`
 | Route_Consistent | Shared/Store::Route | Error | every route names a handler and owner, and an existing capability when set |
 | Selection_Consistent | Shared/Store::Selection | Error | every selection has an id and a composition |
 | StateFamily_Consistent | Shared/Store::StateFamily | Error | every state family has a name, a module and at least one member |
+| State_Consistent | Shared/Store::State | Error | every state has a family, an id and a content digest |
 | Subscription_Consistent | Shared/Store::Subscription | Error | every compiled capability has a rail and a Cfg subscription |
 | Terminal_Consistent | Shared/Store::Terminal | Error | every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps |

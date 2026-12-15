@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `cdaa7b8206f459da13289fc4f1d75b559125009999712d5a918dbfa664ef2a4a`
+digest: `b538f6127c014daeea77afb6d07f28505e0f01565342b327f9e515749f5b2f5c`
 
 | Family | Id | Source |
 |---|---|---|
@@ -13,6 +13,7 @@ digest: `cdaa7b8206f459da13289fc4f1d75b559125009999712d5a918dbfa664ef2a4a`
 | Check | Capability_Consistent | Check |
 | Check | Check_Consistent | Check |
 | Check | Composition_Consistent | Check |
+| Check | Delta_Consistent | Check |
 | Check | Error_Consistent | Check |
 | Check | Event_Consistent | Check |
 | Check | Every_Check_Has_An_Evaluator | Check |
@@ -32,10 +33,12 @@ digest: `cdaa7b8206f459da13289fc4f1d75b559125009999712d5a918dbfa664ef2a4a`
 | Check | Route_Consistent | Check |
 | Check | Selection_Consistent | Check |
 | Check | StateFamily_Consistent | Check |
+| Check | State_Consistent | Check |
 | Check | Subscription_Consistent | Check |
 | Check | Terminal_Consistent | Check |
 | Composition | Desktop+Sky | Composition |
 | Composition | Headless | Composition |
+| Delta | 0@e3b0c44298fc | Delta |
 | Element | Mountain | Capability/Reducer/Feature |
 | Element | Rest | Capability/Reducer/Feature |
 | Element | Sky | Capability/Reducer/Feature |
@@ -106,6 +109,7 @@ digest: `cdaa7b8206f459da13289fc4f1d75b559125009999712d5a918dbfa664ef2a4a`
 | Route | workbench.action.openWalkthrough | Route |
 | Route | workbench.action.reloadWindow | Route |
 | Selection | Active | Selection |
+| State | 0@e3b0c44298fc | State |
 | StateFamily | 342@82a9d3abc4a1 | StateFamily |
 | Terminal | AppBuildPanic | Terminal |
 | Terminal | CocoonBootstrapFatal | Terminal |
