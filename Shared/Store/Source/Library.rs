@@ -41,6 +41,8 @@ pub mod Claim;
 
 pub mod Derive;
 
+pub mod Machine;
+
 pub mod Model;
 
 pub mod Poll;

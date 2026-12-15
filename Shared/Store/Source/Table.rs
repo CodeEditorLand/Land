@@ -85,6 +85,10 @@ pub const Clock:TableDefinition<'static, &'static str, &'static [u8]> =
 /// The key the clock record is stored under.
 pub const ClockKey:&str = "Clock";
 
+/// One transition of one machine: machine, from, event, to, guard.
+pub const Machine:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Machine");
+
 /// A registered command: id, module, line, digest, side.
 pub const Command:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Command");

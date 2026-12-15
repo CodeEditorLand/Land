@@ -117,6 +117,13 @@ pub const Specs:&[Spec] = &[
 		Gate:"the_projection_says_what_the_macro_says",
 	},
 	Spec {
+		Id:"Machines_Declared",
+		Subject:"Shared/Store::Machine",
+		Predicate:"Transitions_Gated",
+		Expected:"every transition names a guard; Advance refuses an event with no transition",
+		Gate:"cargo test -p Store",
+	},
+	Spec {
 		Id:"Source_Change_Recorded",
 		Subject:"Shared/Store::Change",
 		Predicate:"Every_Landed_Edit_Is_A_Row",

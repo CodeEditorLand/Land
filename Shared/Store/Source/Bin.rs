@@ -43,6 +43,12 @@ fn main() {
 
 		Some("changes") => Changes(&Arguments),
 
+		Some("machines") => Machines(&Arguments),
+
+		Some("machine") => Machine(&Arguments),
+
+		Some("advance") => Advance(&Arguments),
+
 		Some("change") => Change(&Arguments),
 
 		Some("land") => Land(&Arguments),
@@ -68,6 +74,12 @@ fn Usage() -> ! {
 	eprintln!("store land <store> <root> <path> <before> <predicate> <gate> <verdict> <at>");
 
 	eprintln!("store normalise <store>");
+
+	eprintln!("store machine <store>");
+
+	eprintln!("store machines <store>");
+
+	eprintln!("store advance <store> <machine> <from> <event>");
 
 	eprintln!("store changes <store>");
 
@@ -273,6 +285,80 @@ fn Normalise(Arguments:&[String]) {
 
 	match Store::Change::Normalise(std::path::Path::new(&Arguments[1])) {
 		Ok(Count) => println!("normalise\t{Count} change record(s) rewritten"),
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Machines(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Machine::Read(std::path::Path::new(&Arguments[1])) {
+		Ok(Rows) => {
+			println!("{} transition(s)", Rows.len());
+
+			let mut Names:Vec<String> = Rows.iter().map(|Each| Each.Machine.clone()).collect();
+
+			Names.sort();
+
+			Names.dedup();
+
+			for Name in Names {
+				let States = Store::Machine::States(&Rows, &Name);
+
+				println!("  {Name}: {} state(s), {} transition(s)", States.len(), Rows.iter().filter(|Each| Each.Machine == Name).count());
+			}
+		},
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Machine(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Rows = Store::Machine::Defaults();
+
+	match Store::Machine::Write(std::path::Path::new(&Arguments[1]), &Rows) {
+		Ok(Count) => println!("machine\t{Count} transition(s) written"),
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
+	}
+}
+
+fn Advance(Arguments:&[String]) {
+	if Arguments.len() < 5 {
+		Usage();
+	}
+
+	let Store = std::path::Path::new(&Arguments[1]);
+
+	match Store::Machine::Read(Store) {
+		Ok(Rows) => match Store::Machine::Advance(&Rows, &Arguments[2], &Arguments[3], &Arguments[4]) {
+			Ok(To) => println!("advance\t{}:{} --{}--> {To}", Arguments[2], Arguments[3], Arguments[4]),
+
+			Err(Why) => {
+				eprintln!("store: {Why}");
+
+				std::process::exit(1);
+			},
+		},
 
 		Err(Why) => {
 			eprintln!("store: {Why}");

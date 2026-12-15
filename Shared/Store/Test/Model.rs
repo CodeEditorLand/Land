@@ -32,5 +32,26 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Model::Gate(&Land, "Changes.md", &Text)
 			.expect("the change journal projection is current");
+
+		// The protocol machines: defaults are authored; the projection is generated.
+		let Machines = Store::Machine::Defaults();
+
+		Store::Machine::Write(&Store, &Machines).expect("writes machines");
+
+		let Rows = Store::Machine::Read(&Store).expect("reads machines");
+
+		let Text = Store::Model::Machines("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "Machines.md", &Text).expect("writes machines");
+
+		Store::Model::Gate(CrateDir, "Machines.md", &Text)
+			.expect("the machines projection is current");
+
+		let Text = Store::Model::States("Store", "working-tree", &Rows);
+
+		Store::Model::Write(CrateDir, "States.md", &Text).expect("writes states");
+
+		Store::Model::Gate(CrateDir, "States.md", &Text)
+			.expect("the states projection is current");
 	}
 }
