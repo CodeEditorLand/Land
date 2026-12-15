@@ -85,7 +85,11 @@ pub const Clock:TableDefinition<'static, &'static str, &'static [u8]> =
 /// The key the clock record is stored under.
 pub const ClockKey:&str = "Clock";
 
-/// An obligation over a landed factor: predicate, expected value, gate and
+/// A declaration from the pinned source: interface/type/class/enum with members and holes.
+pub const Schema:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Schema");
+
+/// An obligation over a landed factor: predicate, expected value, gate and status.
 /// status.
 pub const Requirement:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Requirement");

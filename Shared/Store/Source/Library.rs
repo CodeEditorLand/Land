@@ -49,6 +49,8 @@ pub mod Requirement;
 
 pub mod Requirements;
 
+pub mod Schema;
+
 pub mod Service;
 
 pub mod Snapshot;
