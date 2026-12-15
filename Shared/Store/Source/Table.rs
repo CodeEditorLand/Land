@@ -221,3 +221,7 @@ pub const Delta:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One position row: family, discovered, modelled, generated, implemented, gap.
 pub const Position:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Position");
+
+/// One env key: key, profiles, value.
+pub const Env:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Env");

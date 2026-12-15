@@ -21,6 +21,7 @@
 //! - A stale `OUT_DIR` file: bytes are compared and only a changed render is
 //!   written.
 
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 
 use proc_macro2::{Ident, Span, TokenStream};
@@ -445,4 +446,136 @@ pub fn Terminal_Registry(
 	};
 
 	Render(Tokens)
+}
+
+/// The error enums per boundary as generated Rust: one `pub enum <Boundary>`
+/// per boundary in the Error table, with `Code` and `Id` accessors.
+pub fn Error_Enums(Rows:&[crate::Error::Type]) -> Result<String, String> {
+	let mut By_Boundary:BTreeMap<String, Vec<&crate::Error::Type>> =
+		BTreeMap::new();
+
+	for Each in Rows {
+		By_Boundary.entry(Each.Boundary.clone()).or_default().push(Each);
+	}
+
+	let mut Items:Vec<TokenStream> = Vec::new();
+
+	for (Boundary, Rows) in &By_Boundary {
+		let Enum = Ident::new(Boundary, Span::call_site());
+
+		let mut Variants:Vec<Ident> = Vec::new();
+
+		let mut Codes:Vec<TokenStream> = Vec::new();
+
+		let mut Ids:Vec<TokenStream> = Vec::new();
+
+		for Each in Rows {
+			let Name = Each
+				.Id
+				.split_once('.')
+				.map(|(_, Right)| Right)
+				.unwrap_or(&Each.Id);
+
+			let Variant = Ident::new(Name, Span::call_site());
+
+			let Code = &Each.Code;
+
+			let Id = &Each.Id;
+
+			Codes.push(quote! { Self::#Variant => #Code });
+
+			Ids.push(quote! { Self::#Variant => #Id });
+
+			Variants.push(Variant);
+		}
+
+		Items.push(quote! {
+			pub enum #Enum {
+				#(#Variants),*
+			}
+
+			impl #Enum {
+				pub fn Code(self) -> &'static str {
+					match self {
+						#(#Codes),*
+					}
+				}
+
+				pub fn Id(self) -> &'static str {
+					match self {
+						#(#Ids),*
+					}
+				}
+			}
+		});
+	}
+
+	Render(quote! { #(#Items)* })
+}
+
+/// The route dispatch table as generated Rust: one match arm per `Routed`
+/// route (`Command -> Some((Handler, Owner))`); a route whose capability is not
+/// compiled is refused, and a capability-gated arm is emitted under its
+/// `land_cap_<feature>` cfg.
+pub fn Route_Dispatch(
+	Rows:&[crate::Route::Type],
+	Capabilities:&[crate::Capability::Type],
+) -> Result<String, String> {
+	let mut Arms:Vec<TokenStream> = Vec::new();
+
+	for Each in Rows {
+		if Each.State != "Routed" {
+			continue;
+		}
+
+		let Command = &Each.Command;
+
+		let Handler = &Each.Handler;
+
+		let Owner = &Each.Owner;
+
+		if Each.Capability.is_empty() {
+			Arms.push(quote! {
+				#Command => Some((#Handler, #Owner)),
+			});
+
+			continue;
+		}
+
+		let Found = Capabilities
+			.iter()
+			.find(|One| One.Id == Each.Capability)
+			.ok_or_else(|| {
+				format!(
+					"route `{Command}` names unknown capability `{}`",
+					Each.Capability
+				)
+			})?;
+
+		if !Found.Compiled || Found.Feature.is_empty() {
+			return Err(format!(
+				"route `{Command}` depends on capability `{}`, which is not compiled",
+				Each.Capability
+			));
+		}
+
+		let Cfg = Ident::new(
+			&format!("land_cap_{}", Found.Feature),
+			Span::call_site(),
+		);
+
+		Arms.push(quote! {
+			#[cfg(#Cfg)]
+			#Command => Some((#Handler, #Owner)),
+		});
+	}
+
+	Render(quote! {
+		pub fn Dispatch(Command:&str) -> Option<(&'static str, &'static str)> {
+			match Command {
+				#(#Arms)*
+				_ => None,
+			}
+		}
+	})
 }

@@ -44,6 +44,14 @@ name = "DocumentState"
 path = "Test/DocumentState.rs"
 
 [[test]]
+name = "ErrorProbe"
+path = "Test/ErrorProbe.rs"
+
+[[test]]
+name = "IpcDispatch"
+path = "Test/IpcDispatch.rs"
+
+[[test]]
 name = "Query"
 path = "Test/Query.rs"
 required-features = ["Query"]

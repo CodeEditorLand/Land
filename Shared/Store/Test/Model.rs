@@ -298,6 +298,12 @@ fn the_store_requirements_projection_is_current() {
 		)
 		.expect("writes positions");
 
+		Store::Env::Write(
+			&Store,
+			&Store::Env::Derive(&Land).expect("derives env keys"),
+		)
+		.expect("writes env keys");
+
 		let Keys = Store::Keys::Collect(&Store).expect("collects keys");
 
 		Store::Keys::Write(&Store, &Keys).expect("writes keys");

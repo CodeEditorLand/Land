@@ -118,6 +118,8 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Position_Consistent", "Shared/Store::Position", &["Position", "Command", "Service", "Channel", "Proxy", "Schema", "Machine", "Route", "Capability", "StateFamily", "Event"], "the Position table equals Position::Derive from the source tables"),
 
+		("Every_Element_Publishes_And_Polls", "Shared/Store::Poll", &["Poll", "Notice", "Claim"], "every Element that declares a Notice has its needs satisfied in the store"),
+
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
 
 		("Every_Check_Has_An_Evaluator", "Shared/Store::Check", &["Check"], "every declared check id has an evaluator in Check::Run"),
@@ -173,6 +175,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_State_Event_Is_Modelled",
 		"Every_Document_Event_Is_Modelled",
 		"Position_Consistent",
+		"Every_Element_Publishes_And_Polls",
 		"Every_Family_Has_A_Consistent_Check",
 		"Every_Check_Has_An_Evaluator",
 	]
@@ -785,6 +788,124 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					"Error",
 					"position row is missing",
 				)),
+			}
+		}
+	}
+
+	// Every Element that declares a Notice has its needs satisfied in the
+	// store: the Notice! block in Element/*/Source/Library.rs names the
+	// Element and its needs, and Poll answers whether they are published.
+	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+		let ElementDir = Root.join("Element");
+
+		if let Ok(Entries) = std::fs::read_dir(&ElementDir) {
+			for Entry in Entries.flatten() {
+				let At = Entry.path().join("Source").join("Library.rs");
+
+				let Ok(Text) = std::fs::read_to_string(&At) else {
+					continue;
+				};
+
+				let Some(Start) = Text.find("StoreNotice::Notice!") else {
+					continue;
+				};
+
+				let Rest = &Text[Start..];
+
+				let Some(End) = Rest.find('}') else {
+					continue;
+				};
+
+				let Block = &Rest[..End];
+
+				let Element = Block
+					.find("Element:")
+					.and_then(|Open| {
+						let After = &Block[Open + "Element:".len()..];
+
+						let First = After.find('"')?;
+
+						let Last = After[First + 1..].find('"')?;
+
+						Some(After[First + 1..First + 1 + Last].to_string())
+					})
+					.unwrap_or_default();
+
+				if Element.is_empty() {
+					continue;
+				}
+
+				let mut Owned:Vec<(String, String)> = Vec::new();
+
+				if let Some(Open) = Block.find("Needs:") {
+					let Inside = &Block[Open..];
+
+					if let Some(Close) = Inside.find(']') {
+						let mut List = &Inside[..Close];
+
+						while let Some(Paren) = List.find('(') {
+							let After = &List[Paren + 1..];
+
+							let Some(Comma) = After.find(',') else {
+								break;
+							};
+
+							let From = After[..Comma]
+								.trim()
+								.trim_matches('"')
+								.to_string();
+
+							let After_From = &After[Comma + 1..];
+
+							let Some(Close_Paren) = After_From.find(')') else {
+								break;
+							};
+
+							let Kind = After_From[..Close_Paren]
+								.trim()
+								.trim_matches('"')
+								.to_string();
+
+							Owned.push((From, Kind));
+
+							List = &After_From[Close_Paren..];
+						}
+					}
+				}
+
+				let Needs:Vec<crate::Poll::Need> = Owned
+					.iter()
+					.map(|(From, Kind)| crate::Poll::Need {
+						From:From.as_str(),
+
+						Kind:Kind.as_str(),
+
+						Variant:"",
+					})
+					.collect();
+
+				match crate::Poll::Fn(Store, &Needs) {
+					Ok(Readiness) => {
+						if !Readiness.Ready {
+							Out.push(One(
+								"Every_Element_Publishes_And_Polls",
+								&Element,
+								"Error",
+								&format!(
+									"needs not published: {}",
+									Readiness.Waiting.join(", ")
+								),
+							));
+						}
+					},
+
+					Err(Why) => Out.push(One(
+						"Every_Element_Publishes_And_Polls",
+						&Element,
+						"Error",
+						&Why,
+					)),
+				}
 			}
 		}
 	}

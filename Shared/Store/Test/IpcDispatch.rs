@@ -1,0 +1,51 @@
+//! The Route table emitted as a dispatch match: Routed routes only, capability
+//! arms under their cfg, Stub routes absent.
+
+use Store::Emit;
+
+#[test]
+fn routed_routes_become_dispatch_arms() {
+	let Routes = Store::Route::Defaults();
+
+	let Capabilities = Store::Capability::Defaults();
+
+	let Text = Emit::Route_Dispatch(&Routes, &Capabilities)
+		.expect("emits the dispatch");
+
+	assert!(Text.contains("pub fn Dispatch(Command: &str)"));
+
+	assert!(Text.contains(
+		"\"workbench.action.files.openFile\" => Some((\"OpenFile\", \"Mountain\"))"
+	));
+
+	// The capability-gated route sits under its cfg.
+	assert!(Text.contains("land_cap_command_relay"));
+
+	assert!(Text.contains(
+		"\"workbench.action.closeActiveEditor\" => Some((\"CloseDocument\", \"Sky\"))"
+	));
+
+	// A Stub route has no dispatch arm.
+	assert!(!Text.contains("workbench.action.openWalkthrough"));
+
+	// Deterministic: same rows, same bytes.
+	assert_eq!(
+		Text,
+		Emit::Route_Dispatch(&Routes, &Capabilities).expect("emits again")
+	);
+}
+
+#[test]
+fn a_route_with_an_unknown_capability_is_refused() {
+	let mut Routes = Store::Route::Defaults();
+
+	Routes.push(Store::Route::Type {
+		Command:String::from("x.y"),
+		Handler:String::from("X"),
+		Owner:String::from("Mountain"),
+		Capability:String::from("NoSuch"),
+		State:String::from("Routed"),
+	});
+
+	assert!(Emit::Route_Dispatch(&Routes, &Store::Capability::Defaults()).is_err());
+}

@@ -67,6 +67,8 @@ pub mod Delta;
 
 pub mod Position;
 
+pub mod Env;
+
 pub mod Need;
 
 pub mod Terminal;
