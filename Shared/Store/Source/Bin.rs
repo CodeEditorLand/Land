@@ -525,8 +525,24 @@ fn Project(Arguments:&[String]) {
 			}
 		},
 
+		"Sky" => {
+			let Rows = Store::Route::Read(Store).unwrap_or_default();
+
+			let Text = Store::Model::Routes("Sky", "working-tree", &Rows);
+
+			match Store::Model::Write(Dir, "Commands.md", &Text) {
+				Ok(At) => println!("project\tprojected {}", At.display()),
+
+				Err(Why) => {
+					eprintln!("store: {Why}");
+
+					std::process::exit(1);
+				},
+			}
+		},
+
 		Other => {
-			eprintln!("store: unknown element `{Other}` (expected `Mountain`, `Cocoon` or `Wind`)");
+			eprintln!("store: unknown element `{Other}` (expected `Mountain`, `Cocoon`, `Wind` or `Sky`)");
 
 			std::process::exit(1);
 		},
