@@ -19,31 +19,32 @@
 
 use std::{collections::BTreeSet, path::Path};
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::{Deserialize, Serialize};
+crate::Family! {
+	Reducer,
+	Schema: "Land.Knowledge.Reducer/dev",
+	Table: Reducer,
+	Title: "Reducers",
+	Projection: "reducers",
+	Fields {
+		Id: String,
+		Element: String,
+		/// `Derive` | `Reduce`.
+		Kind: String,
+		Reads: Vec<String>,
+		Writes: Vec<String>,
+	},
+	Key: |Each: &Type| Each.Id.clone(),
+	Defaults: Defaults_Decl(),
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		if Each.Id.is_empty() || Each.Element.is_empty() {
+			return Err(String::from(
+				"a reducer needs an id and an element",
+			));
+		}
 
-use crate::Table;
-
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Reducer/dev";
-
-/// One registered reducer.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	pub Id:String,
-
-	pub Element:String,
-
-	/// `Derive` | `Reduce`.
-	pub Kind:String,
-
-	pub Reads:Vec<String>,
-
-	pub Writes:Vec<String>,
-}
-
-impl Type {
-	pub fn Key(&self) -> String { self.Id.clone() }
+		Ok(())
+	},
+	Message: "every reducer names its id, element, kind, reads and writes",
 }
 
 /// The reducers the kernel runs today.
@@ -64,7 +65,7 @@ macro_rules! Rows {
 	};
 }
 
-pub fn Defaults() -> Vec<Type> {
+fn Defaults_Decl() -> Vec<Type> {
 	Rows! {
 		("Rail::Reduce", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection"], &["Rail", "Touch", "Reduction"]),
 
@@ -82,67 +83,6 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Rest/Model", "Rest", "Derive", &["Service", "Channel", "Schema", "Proxy", "Condition", "Command"], &["Requirement", "Receipt", "Model"]),
 	}
-}
-
-/// Replace the reducer table with the rows.
-pub fn Write(Store:&Path, Rows:&[Type]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
-
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
-
-	{
-		let mut At = Write
-			.open_table(Table::Reducer)
-			.map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Rows {
-			if Each.Id.is_empty() || Each.Element.is_empty() {
-				return Err(String::from(
-					"a reducer needs an id and an element",
-				));
-			}
-
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-	}
-
-	Write.commit().map_err(|Each| format!("{Each}"))?;
-
-	Ok(Rows.len())
-}
-
-/// Every reducer the store holds, sorted by id.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Reducer)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("reducer `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
-
-	Ok(Out)
 }
 
 /// Dispatch one reducer by id: the single entry point for the REPL and any
