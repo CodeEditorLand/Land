@@ -213,6 +213,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Event::Descriptor(),
 		crate::State::Descriptor(),
 		crate::Delta::Descriptor(),
+		crate::Position::Descriptor(),
 	]
 }
 

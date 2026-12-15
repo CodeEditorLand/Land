@@ -217,3 +217,7 @@ pub const State:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One edit step: state, version from/to, changes, digests, dirty flags.
 pub const Delta:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Delta");
+
+/// One position row: family, discovered, modelled, generated, implemented, gap.
+pub const Position:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Position");

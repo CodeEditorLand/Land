@@ -65,6 +65,8 @@ pub mod State;
 
 pub mod Delta;
 
+pub mod Position;
+
 pub mod Need;
 
 pub mod Terminal;

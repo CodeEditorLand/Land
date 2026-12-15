@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `f61be32cb5170f0bd09d0ebfb807d98e2f8ca50bbf05e481b4a3e7414948dc08`
+digest: `62bbd4ffbd4ed497c3a4c78a4ae2773f4aecbe23c7a1c9d8f664074195908159`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -14,6 +14,7 @@ digest: `f61be32cb5170f0bd09d0ebfb807d98e2f8ca50bbf05e481b4a3e7414948dc08`
 | Error_Consistent | Shared/Store::Error | Error | every error contract has id, boundary, kind, code, when, recovery and gate |
 | Event_Consistent | Shared/Store::Event | Error | every state event names a service, an event, a signature and a module |
 | Every_Check_Has_An_Evaluator | Shared/Store::Check | Error | every declared check id has an evaluator in Check::Run |
+| Every_Document_Event_Is_Modelled | Shared/Store::Event | Error | every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row |
 | Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | Every_Family_Has_A_Consistent_Check | Shared/Store::Family | Error | every declared family has a derived consistent check in the Check table |
 | Every_State_Enum_Is_Modelled | Shared/Store::StateFamily | Error | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
@@ -23,6 +24,7 @@ digest: `f61be32cb5170f0bd09d0ebfb807d98e2f8ca50bbf05e481b4a3e7414948dc08`
 | Machine_Terminal_States | Shared/Store::Machine | Error | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
 | Manifest_Consistent | Shared/Store::Manifest | Error | manifest equals Derive_From_Rails for the active composition |
 | Need_Consistent | Shared/Store::Need | Error | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
+| Position_Consistent | Shared/Store::Position | Error | every position row has a family and its gap equals discovered minus implemented |
 | Projection_Tables | Shared/Store::Model | Error | every generated Model table is well formed: each row has the same unescaped pipe count as its header |
 | Rails_Current | Shared/Store::Rail | Error | rails equal Rail::Reduce for the active selection |
 | Reducer_Consistent | Shared/Store::Reducer | Error | the Reducer table equals Reducer::Defaults() ids |

@@ -936,6 +936,235 @@ pub fn Use(Input:TokenStream) -> TokenStream {
 	.into()
 }
 
+/// One `Template!` declaration: the calling crate's model and renderer paths.
+struct TemplateDecl {
+	Model:syn::Path,
+
+	Render:syn::Path,
+}
+
+impl syn::parse::Parse for TemplateDecl {
+	fn parse(Input:syn::parse::ParseStream) -> syn::Result<Self> {
+		let Model = TemplatePath(Input, "Model")?;
+
+		Input.parse::<syn::Token![,]>()?;
+
+		let Render = TemplatePath(Input, "Render")?;
+
+		let _ = Input.parse::<Option<syn::Token![,]>>()?;
+
+		if !Input.is_empty() {
+			return Err(
+				Input.error("unexpected tokens after the Template declaration")
+			);
+		}
+
+		Ok(Self { Model, Render })
+	}
+}
+
+/// Read one named path of a `Template!` declaration.
+fn TemplatePath(
+	Input:syn::parse::ParseStream,
+	Wanted:&str,
+) -> syn::Result<syn::Path> {
+	let Key:syn::Ident = Input.parse()?;
+
+	if Key != Wanted {
+		return Err(syn::Error::new(Key.span(), format!("expected `{Wanted}`")));
+	}
+
+	Input.parse::<syn::Token![:]>()?;
+
+	Input.parse()
+}
+
+/// Collect every Element's exported template into one compile-time registry.
+///
+/// The calling crate names its model type and its one renderer:
+///
+/// ```ignore
+/// StoreNotice::Template! {
+///     Model: crate::Template::Model::Struct,
+///     Render: crate::Template::Render::Fn,
+/// }
+/// ```
+///
+/// The macro scans `../<Element>/Template.rs` relative to the calling crate's
+/// manifest directory (the `Element/` directory), parses each file with
+/// `syn::parse_file` and emits `pub mod <Element> { ... }`, `Names`,
+/// `Emoji(Name)` and `Render(Name, Model)`. Each file's bytes are also pulled
+/// in with `include_str!`, so Cargo rebuilds when an Element edits its
+/// template.
+///
+/// ## What it refuses
+///
+/// - A missing or unreadable template file: the error names the file.
+/// - A file that is not valid Rust: the error names the file and the parse
+///   failure.
+/// - A hand list of Elements: the directory is the list.
+#[proc_macro]
+pub fn Template(Input:TokenStream) -> TokenStream {
+	use quote::quote;
+
+	let Declaration = match syn::parse::<TemplateDecl>(Input) {
+		Ok(Each) => Each,
+
+		Err(Why) => return Why.to_compile_error().into(),
+	};
+
+	let Root = match std::env::var("CARGO_MANIFEST_DIR") {
+		Ok(Each) => std::path::PathBuf::from(Each),
+
+		Err(Why) => {
+			return syn::Error::new(
+				proc_macro2::Span::call_site(),
+				format!("CARGO_MANIFEST_DIR unavailable: {Why}"),
+			)
+			.to_compile_error()
+			.into();
+		},
+	};
+
+	let Parent = Root.join("..");
+
+	let Entries = match std::fs::read_dir(&Parent) {
+		Ok(Each) => Each,
+
+		Err(Why) => {
+			return syn::Error::new(
+				proc_macro2::Span::call_site(),
+				format!("cannot read {}: {Why}", Parent.display()),
+			)
+			.to_compile_error()
+			.into();
+		},
+	};
+
+	let mut Found:Vec<(String, std::path::PathBuf)> = Vec::new();
+
+	for Entry in Entries.flatten() {
+		let Directory = Entry.path();
+
+		if !Directory.is_dir() {
+			continue;
+		}
+
+		let File = Directory.join("Template.rs");
+
+		if !File.is_file() {
+			continue;
+		}
+
+		let Name = match Directory.file_name().and_then(|Each| Each.to_str()) {
+			Some(Each) => Each.to_string(),
+
+			None => continue,
+		};
+
+		Found.push((Name, File));
+	}
+
+	Found.sort_by(|A, B| A.0.cmp(&B.0));
+
+	let Model = &Declaration.Model;
+
+	let Render = &Declaration.Render;
+
+	let mut Modules = Vec::new();
+
+	let mut Watches = Vec::new();
+
+	let mut Names = Vec::new();
+
+	let mut Emojis = Vec::new();
+
+	let mut Renders = Vec::new();
+
+	for (Name, File) in &Found {
+		let Text = match std::fs::read_to_string(File) {
+			Ok(Each) => Each,
+
+			Err(Why) => {
+				return syn::Error::new(
+					proc_macro2::Span::call_site(),
+					format!("cannot read {}: {Why}", File.display()),
+				)
+				.to_compile_error()
+				.into();
+			},
+		};
+
+		let Parsed = match syn::parse_file(&Text) {
+			Ok(Each) => Each,
+
+			Err(Why) => {
+				return syn::Error::new(
+					proc_macro2::Span::call_site(),
+					format!("{}: {Why}", File.display()),
+				)
+				.to_compile_error()
+				.into();
+			},
+		};
+
+		let Ident = syn::Ident::new(Name, proc_macro2::Span::call_site());
+
+		let Literal = syn::LitStr::new(Name, proc_macro2::Span::call_site());
+
+		let Path = syn::LitStr::new(
+			&File.to_string_lossy(),
+			proc_macro2::Span::call_site(),
+		);
+
+		let Items = Parsed.items;
+
+		Modules.push(quote! {
+			#[allow(dead_code)]
+			pub mod #Ident {
+				#(#Items)*
+			}
+		});
+
+		Watches.push(quote! {
+			const _:&str = include_str!(#Path);
+		});
+
+		Names.push(quote! { #Literal });
+
+		Emojis.push(quote! { #Literal => Some(#Ident::Emoji) });
+
+		Renders.push(quote! { #Literal => #Render(#Ident::Template(Model)) });
+	}
+
+	quote! {
+		#(#Watches)*
+
+		#(#Modules)*
+
+		pub const Names:&[&str] = &[#(#Names),*];
+
+		pub fn Emoji(Name:&str) -> Option<&'static str> {
+			match Name {
+				#(#Emojis,)*
+
+				_ => None,
+			}
+		}
+
+		pub fn Render(Name:&str, Model:&#Model) -> Result<String, String> {
+			match Name {
+				#(#Renders,)*
+
+				Other => Err(format!(
+					"template: no Element exports a template for {Other}"
+				)),
+			}
+		}
+	}
+	.into()
+}
+
 #[cfg(test)]
 mod Raw_Use_Test {
 

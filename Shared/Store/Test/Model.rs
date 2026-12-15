@@ -292,6 +292,12 @@ fn the_store_requirements_projection_is_current() {
 		Store::Error::Write(&Store, &Store::Error::Defaults())
 			.expect("writes errors");
 
+		Store::Position::Write(
+			&Store,
+			&Store::Position::Derive(&Store).expect("derives positions"),
+		)
+		.expect("writes positions");
+
 		let Keys = Store::Keys::Collect(&Store).expect("collects keys");
 
 		Store::Keys::Write(&Store, &Keys).expect("writes keys");

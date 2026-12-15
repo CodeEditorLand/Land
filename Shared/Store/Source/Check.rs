@@ -114,6 +114,10 @@ pub fn Defaults() -> Vec<Type> {
 
 		("Every_State_Event_Is_Modelled", "Shared/Store::Event", &["Event"], "every Event row matches an onDid* member at its module and line in the pinned source"),
 
+		("Every_Document_Event_Is_Modelled", "Shared/Store::Event", &["Event", "State", "Delta"], "every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row"),
+
+		("Position_Consistent", "Shared/Store::Position", &["Position", "Command", "Service", "Channel", "Proxy", "Schema", "Machine", "Route", "Capability", "StateFamily", "Event"], "the Position table equals Position::Derive from the source tables"),
+
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
 
 		("Every_Check_Has_An_Evaluator", "Shared/Store::Check", &["Check"], "every declared check id has an evaluator in Check::Run"),
@@ -167,6 +171,8 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Machine_Terminal_States",
 		"Every_State_Enum_Is_Modelled",
 		"Every_State_Event_Is_Modelled",
+		"Every_Document_Event_Is_Modelled",
+		"Position_Consistent",
 		"Every_Family_Has_A_Consistent_Check",
 		"Every_Check_Has_An_Evaluator",
 	]
@@ -711,6 +717,74 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					"Error",
 					"event row does not match the source at its module and line",
 				));
+			}
+		}
+	}
+
+	// The events the Document state derivation listens to are Event rows: the
+	// state machine is derived from the pinned source, not from a hand list.
+	{
+		let Events = crate::Event::Read(Store).unwrap_or_default();
+
+		for (Service, Name) in [
+			("ITextFileEditorModel", "onDidSave"),
+			("ITextFileEditorModel", "onDidSaveError"),
+			("ITextFileEditorModel", "onDidChangeOrphaned"),
+			("ITextFileEditorModel", "onDidChangeReadonly"),
+			("ITextFileEditorModel", "onDidChangeEncoding"),
+			("ITextFileEditorModelManager", "onDidChangeDirty"),
+			("ITextFileEditorModelManager", "onDidRevert"),
+			("TextFileEditorModel", "onDidChangeContent"),
+			("TextFileEditorModel", "onDidChangeDirty"),
+			("TextFileEditorModel", "onDidRevert"),
+			("TextFileEditorModel", "onDidSave"),
+			("TextModel", "onDidChangeContent"),
+			("TextModel", "onWillDispose"),
+		] {
+			if !Events
+				.iter()
+				.any(|Each| Each.Service == Service && Each.Name == Name)
+			{
+				Out.push(One(
+					"Every_Document_Event_Is_Modelled",
+					&format!("{Service}/{Name}"),
+					"Error",
+					"document state event is not modelled: add an Event row for this service and event",
+				));
+			}
+		}
+	}
+
+	// The stored Position table equals what Derive computes from the tables.
+	{
+		let Derived_Position =
+			crate::Position::Derive(Store).unwrap_or_default();
+
+		let Stored_Position =
+			crate::Position::Read(Store).unwrap_or_default();
+
+		for Want in &Derived_Position {
+			match Stored_Position.iter().find(|Each| Each.Family == Want.Family)
+			{
+				Some(Was)
+					if Was.Discovered == Want.Discovered
+						&& Was.Modelled == Want.Modelled
+						&& Was.Generated == Want.Generated
+						&& Was.Implemented == Want.Implemented => {},
+
+				Some(_) => Out.push(One(
+					"Position_Consistent",
+					&Want.Family,
+					"Error",
+					"position row is stale: run Position::Write with Position::Derive",
+				)),
+
+				None => Out.push(One(
+					"Position_Consistent",
+					&Want.Family,
+					"Error",
+					"position row is missing",
+				)),
 			}
 		}
 	}
