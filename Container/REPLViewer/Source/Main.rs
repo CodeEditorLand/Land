@@ -54,7 +54,7 @@ fn Shared() -> &'static Arc<Hub> {
 		Arc::new(Hub {
 			Sender,
 
-			History:Mutex::new(VecDeque::with_capacity(512)),
+			History:Mutex::new(VecDeque::with_capacity(2048)),
 		})
 	})
 }
@@ -67,7 +67,7 @@ fn Publish(Items:Vec<Item>) {
 	for Item in Items {
 		History.push_back(Item.clone());
 
-		while History.len() > 512 {
+		while History.len() > 2048 {
 			History.pop_front();
 		}
 
@@ -77,84 +77,290 @@ fn Publish(Items:Vec<Item>) {
 
 const CSS:&str = r#"
 :root { color-scheme: dark; }
-body { margin: 0; padding: 1rem 1.5rem; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
-       background: #0e1116; color: #e6edf3; }
-h1 { font-size: 1.1rem; margin: 0 0 .25rem; }
-h2 { font-size: .95rem; margin: 1rem 0 .35rem; color: #9ecbff; }
-#status { color: #8b949e; margin-bottom: .5rem; }
-#commands { list-style: none; padding: 0; margin: 0; }
-#commands li { padding: .2rem 0; border-bottom: 1px solid #21262d; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace;
+       background: #0e1116; color: #e6edf3; display: flex; flex-direction: column; height: 100vh; }
+header { padding: .6rem 1rem; border-bottom: 1px solid #21262d; display: flex; align-items: center; gap: 1rem; }
+h1 { font-size: 1rem; margin: 0; }
+#status { color: #8b949e; }
+#filter { background: #161b22; color: #e6edf3; border: 1px solid #30363d; border-radius: 6px;
+          padding: .3rem .6rem; font: inherit; flex: 1; max-width: 28rem; }
+main { display: grid; grid-template-columns: 22rem 1fr; flex: 1; min-height: 0; }
+aside { border-right: 1px solid #21262d; overflow: auto; }
+#sessions { list-style: none; margin: 0; padding: 0; }
+.session { padding: .5rem .7rem; border-bottom: 1px solid #21262d; cursor: pointer; }
+.session:hover { background: #161b22; }
+.session.active { background: #1f2d3d; border-left: 3px solid #58a6ff; }
+.session .id { color: #9ecbff; }
+.session .meta { color: #8b949e; font-size: 11px; margin-top: .15rem; display: flex; gap: .6rem; flex-wrap: wrap; }
+.badge { display: inline-block; padding: 0 .35rem; border-radius: 8px; background: #21262d; color: #8b949e; font-size: 11px; }
+.badge.err { background: #3d1d1d; color: #ff7b72; }
+.badge.ok { background: #12351f; color: #7ee787; }
+section { overflow: auto; padding: .8rem 1rem; }
+h2 { font-size: .9rem; margin: 1rem 0 .4rem; color: #9ecbff; }
+h2:first-child { margin-top: 0; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; color: #8b949e; font-weight: normal; padding: .2rem .5rem; border-bottom: 1px solid #21262d; }
+td { padding: .2rem .5rem; border-bottom: 1px solid #161b22; vertical-align: top; }
 .ok { color: #7ee787; } .err { color: #ff7b72; } .dim { color: #8b949e; }
-.trace { border: 1px solid #21262d; border-radius: 6px; padding: .4rem .6rem; margin: .4rem 0; }
-.span { display: flex; gap: .6rem; padding: .1rem 0; }
-.name { color: #d2a8ff; min-width: 16rem; }
+.spans { display: grid; grid-template-columns: 18rem 1fr 5rem; gap: .35rem .6rem; align-items: center; }
+.span-name { color: #d2a8ff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-track { background: #161b22; height: 12px; border-radius: 3px; position: relative; overflow: hidden; }
+.bar { position: absolute; top: 0; bottom: 0; background: #1f6feb; border-radius: 3px; min-width: 1px; }
+.bar.err { background: #da3633; }
+.ms { text-align: right; color: #8b949e; }
+.attrs { color: #8b949e; font-size: 11px; }
+details summary { cursor: pointer; color: #8b949e; }
+.empty { color: #8b949e; padding: 1rem 0; }
 "#;
 
 const JS:&str = r#"
-const Commands = document.getElementById('commands');
-const Traces = document.getElementById('traces');
+const Sessions = new Map();
+let Selected = null;
+let FilterText = '';
+
+const List = document.getElementById('sessions');
+const Detail = document.getElementById('detail');
 const Status = document.getElementById('status');
-const ByTrace = new Map();
+const FilterInput = document.getElementById('filter');
 
 function Short(Id) { return Id ? Id.slice(0, 8) : '-'; }
+function Time(Nanos) { return new Date(Number(Nanos) / 1e6).toLocaleTimeString(); }
+function Ms(Start, End) { return ((Number(End) - Number(Start)) / 1e6).toFixed(2) + ' ms'; }
 
-function RenderTraces() {
-  Traces.innerHTML = '';
-  for (const [TraceId, Spans] of ByTrace) {
-    const Box = document.createElement('div');
-    Box.className = 'trace';
-    const Head = document.createElement('div');
-    Head.className = 'dim';
-    Head.textContent = 'trace ' + Short(TraceId) + ' · ' + Spans.length + ' span(s)';
-    Box.appendChild(Head);
-    Spans.sort((A, B) => Number(A.start) - Number(B.start));
-    for (const Span of Spans) {
-      const Row = document.createElement('div');
-      Row.className = 'span';
-      const Ms = (Number(Span.end) - Number(Span.start)) / 1e6;
-      const Name = document.createElement('span');
-      Name.className = 'name';
-      Name.textContent = Span.name;
-      const Meta = document.createElement('span');
-      Meta.className = 'dim';
-      Meta.textContent = Ms.toFixed(2) + ' ms' + (Span.error ? ' · ' + Span.error : '');
-      Row.appendChild(Name);
-      Row.appendChild(Meta);
-      Box.appendChild(Row);
-    }
-    Traces.appendChild(Box);
+function Ensure(Trace, Service) {
+  if (!Trace) { Trace = 'no-trace'; }
+  let S = Sessions.get(Trace);
+  if (!S) {
+    S = { trace: Trace, service: Service || 'unknown', spans: [], logs: [], root: null, start: null, end: null };
+    Sessions.set(Trace, S);
   }
+  if (Service && S.service === 'unknown') { S.service = Service; }
+  return S;
+}
+
+function UpdateBounds(S, Start, End) {
+  const A = Number(Start), B = Number(End);
+  if (!S.start || A < Number(S.start)) { S.start = String(Start); }
+  if (!S.end || B > Number(S.end)) { S.end = String(End); }
+}
+
+function OnSpan(Span) {
+  const S = Ensure(Span.trace, Span.service);
+  S.spans.push(Span);
+  if (Span.name === 'repl.session') { S.root = Span; }
+  UpdateBounds(S, Span.start, Span.end);
+  if (!Selected) { Selected = S.trace; }
+  Render();
+}
+
+function OnLog(Record) {
+  const S = Ensure(Record.trace, Record.service);
+  S.logs.push(Record);
+  UpdateBounds(S, Record.time, Record.time);
+  if (!Selected) { Selected = S.trace; }
+  Render();
+}
+
+function IsError(S) {
+  return S.spans.some(Sp => Sp.error || Sp.status === 2) || S.logs.some(R => R.severity === 'ERROR');
+}
+
+function Commands(S) {
+  const Rows = [];
+  for (const R of S.logs) {
+    const A = R.attributes || {};
+    if (A['repl.command'] || (R.body || '').startsWith('repl ')) {
+      Rows.push({
+        time: R.time,
+        command: A['repl.command'] || (R.body || '').split(' ')[1] || 'repl',
+        args: A['repl.args'] || '',
+        outcome: A['repl.outcome'] || ((R.severity === 'ERROR') ? 'error' : 'ok'),
+        duration: A['repl.duration_ms'] || '',
+        error: A['repl.error'] || '',
+        body: R.body || '',
+      });
+    }
+  }
+  Rows.sort((A, B) => Number(A.time) - Number(B.time));
+  return Rows;
+}
+
+function SessionMatches(S) {
+  if (!FilterText) { return true; }
+  const Needle = FilterText.toLowerCase();
+  const Hay = [S.trace, S.service, ...S.spans.map(Sp => Sp.name),
+               ...S.logs.map(R => R.body || '')].join(' ').toLowerCase();
+  return Hay.includes(Needle);
+}
+
+function RenderList() {
+  List.innerHTML = '';
+  const Ordered = [...Sessions.values()].sort((A, B) => Number(B.end || 0) - Number(A.end || 0));
+  for (const S of Ordered) {
+    if (!SessionMatches(S)) { continue; }
+    const Item = document.createElement('li');
+    Item.className = 'session' + (S.trace === Selected ? ' active' : '');
+    Item.onclick = () => { Selected = S.trace; Render(); };
+    const CmdCount = Commands(S).length;
+    const Error = IsError(S);
+    Item.innerHTML = '';
+    const Id = document.createElement('div');
+    Id.className = 'id';
+    Id.textContent = 'session ' + Short(S.trace);
+    const Meta = document.createElement('div');
+    Meta.className = 'meta';
+    const Svc = document.createElement('span'); Svc.textContent = S.service; Meta.appendChild(Svc);
+    const Cmd = document.createElement('span'); Cmd.textContent = CmdCount + ' cmd'; Meta.appendChild(Cmd);
+    const Sp = document.createElement('span'); Sp.textContent = S.spans.length + ' span'; Meta.appendChild(Sp);
+    if (S.start) { const T = document.createElement('span'); T.textContent = Time(S.start); Meta.appendChild(T); }
+    if (S.root) {
+      const Badge = document.createElement('span');
+      Badge.className = 'badge ok';
+      Badge.textContent = (S.root.attributes && S.root.attributes['repl.commands'] ? S.root.attributes['repl.commands'] : CmdCount) + ' emitted';
+      Meta.appendChild(Badge);
+    }
+    if (Error) {
+      const Badge = document.createElement('span');
+      Badge.className = 'badge err';
+      Badge.textContent = 'error';
+      Meta.appendChild(Badge);
+    }
+    Item.appendChild(Id); Item.appendChild(Meta);
+    List.appendChild(Item);
+  }
+  if (Ordered.length === 0) {
+    const Item = document.createElement('li');
+    Item.className = 'empty';
+    Item.textContent = 'waiting for telemetry...';
+    List.appendChild(Item);
+  }
+}
+
+function RenderDetail() {
+  Detail.innerHTML = '';
+  const S = Sessions.get(Selected);
+  if (!S) {
+    const Empty = document.createElement('div');
+    Empty.className = 'empty';
+    Empty.textContent = 'Select a session. Sessions appear when a REPL emits telemetry (telemetry on) or another Element emits with REPLTelemetry=on.';
+    Detail.appendChild(Empty);
+    return;
+  }
+  const Head = document.createElement('div');
+  Head.innerHTML = '';
+  const Title = document.createElement('h2');
+  Title.textContent = 'Session ' + S.trace;
+  Head.appendChild(Title);
+  const Summary = document.createElement('div');
+  Summary.className = 'meta';
+  const Parts = [S.service];
+  if (S.start) { Parts.push('started ' + Time(S.start)); }
+  if (S.start && S.end) { Parts.push('duration ' + Ms(S.start, S.end)); }
+  if (S.root) { Parts.push('root span repl.session'); }
+  Parts.push(S.spans.length + ' span(s)');
+  Parts.push(S.logs.length + ' log record(s)');
+  Summary.textContent = Parts.join(' · ');
+  Head.appendChild(Summary);
+  Detail.appendChild(Head);
+
+  const CmdTitle = document.createElement('h2');
+  CmdTitle.textContent = 'Commands';
+  Detail.appendChild(CmdTitle);
+  const Cmds = Commands(S);
+  if (Cmds.length === 0) {
+    const Empty = document.createElement('div');
+    Empty.className = 'empty';
+    Empty.textContent = 'no command records in this trace';
+    Detail.appendChild(Empty);
+  } else {
+    const Table = document.createElement('table');
+    Table.innerHTML = '<tr><th>time</th><th>command</th><th>args</th><th>outcome</th><th>duration</th><th>error</th></tr>';
+    for (const C of Cmds) {
+      const Row = document.createElement('tr');
+      const Cell = (Text, Cls) => {
+        const Td = document.createElement('td');
+        if (Cls) { Td.className = Cls; }
+        Td.textContent = Text;
+        return Td;
+      };
+      Row.appendChild(Cell(Time(C.time)));
+      Row.appendChild(Cell(C.command));
+      Row.appendChild(Cell(C.args));
+      Row.appendChild(Cell(C.outcome, C.outcome === 'error' ? 'err' : 'ok'));
+      Row.appendChild(Cell(C.duration ? C.duration + ' ms' : ''));
+      Row.appendChild(Cell(C.error || C.body, C.error ? 'err' : 'dim'));
+      Table.appendChild(Row);
+    }
+    Detail.appendChild(Table);
+  }
+
+  const SpanTitle = document.createElement('h2');
+  SpanTitle.textContent = 'Spans';
+  Detail.appendChild(SpanTitle);
+  const Base = Number(S.start || 0);
+  const Span = Math.max(1, Number(S.end || 0) - Base);
+  const Grid = document.createElement('div');
+  Grid.className = 'spans';
+  const Sorted = [...S.spans].sort((A, B) => Number(A.start) - Number(B.start));
+  for (const Sp of Sorted) {
+    const Name = document.createElement('div');
+    Name.className = 'span-name';
+    Name.textContent = Sp.name;
+    const Track = document.createElement('div');
+    Track.className = 'bar-track';
+    const Bar = document.createElement('div');
+    Bar.className = 'bar' + ((Sp.error || Sp.status === 2) ? ' err' : '');
+    const Left = Math.max(0, ((Number(Sp.start) - Base) / Span) * 100);
+    const Width = Math.max(0.2, ((Number(Sp.end) - Number(Sp.start)) / Span) * 100);
+    Bar.style.left = Math.min(99.8, Left) + '%';
+    Bar.style.width = Math.min(100 - Math.min(99.8, Left), Width) + '%';
+    Bar.title = Sp.name + ' · ' + Ms(Sp.start, Sp.end) + (Sp.error ? ' · ' + Sp.error : '');
+    Track.appendChild(Bar);
+    const Right = document.createElement('div');
+    Right.className = 'ms' + ((Sp.error || Sp.status === 2) ? ' err' : '');
+    Right.textContent = Ms(Sp.start, Sp.end);
+    Grid.appendChild(Name); Grid.appendChild(Track); Grid.appendChild(Right);
+    if (Sp.error) {
+      const Attr = document.createElement('div');
+      Attr.className = 'attrs err';
+      Attr.style.gridColumn = '1 / -1';
+      Attr.textContent = 'error: ' + Sp.error;
+      Grid.appendChild(Attr);
+    }
+  }
+  Detail.appendChild(Grid);
+
+  const AttrTitle = document.createElement('h2');
+  AttrTitle.textContent = 'Span attributes';
+  Detail.appendChild(AttrTitle);
+  for (const Sp of Sorted) {
+    const Details = document.createElement('details');
+    const SummaryEl = document.createElement('summary');
+    SummaryEl.textContent = Sp.name + ' · ' + Short(Sp.span) + (Sp.parent ? ' · parent ' + Short(Sp.parent) : '');
+    Details.appendChild(SummaryEl);
+    const Pre = document.createElement('div');
+    Pre.className = 'attrs';
+    Pre.textContent = JSON.stringify(Sp.attributes || {}, null, 2);
+    Details.appendChild(Pre);
+    Detail.appendChild(Details);
+  }
+}
+
+function Render() {
+  RenderList();
+  RenderDetail();
 }
 
 const Source = new EventSource('/events');
 Source.onopen = () => { Status.textContent = 'connected - live'; };
 Source.onerror = () => { Status.textContent = 'reconnecting...'; };
+Source.addEventListener('log', (Event) => OnLog(JSON.parse(Event.data)));
+Source.addEventListener('span', (Event) => OnSpan(JSON.parse(Event.data)));
 
-Source.addEventListener('log', (Event) => {
-  const Record = JSON.parse(Event.data);
-  const Line = document.createElement('li');
-  const Time = new Date(Number(Record.time) / 1e6).toLocaleTimeString();
-  const Level = Record.severity || 'INFO';
-  const Error = Level === 'ERROR';
-  Line.innerHTML = '';
-  const Stamp = document.createElement('span');
-  Stamp.className = 'dim';
-  Stamp.textContent = Time + ' ';
-  const Badge = document.createElement('span');
-  Badge.className = Error ? 'err' : 'ok';
-  Badge.textContent = '[' + Level + '] ';
-  const Body = document.createElement('span');
-  Body.textContent = Record.body + ' · trace ' + Short(Record.trace);
-  Line.appendChild(Stamp); Line.appendChild(Badge); Line.appendChild(Body);
-  Commands.prepend(Line);
-  while (Commands.children.length > 200) { Commands.removeChild(Commands.lastChild); }
-});
-
-Source.addEventListener('span', (Event) => {
-  const Span = JSON.parse(Event.data);
-  if (!ByTrace.has(Span.trace)) { ByTrace.set(Span.trace, []); }
-  ByTrace.get(Span.trace).push(Span);
-  RenderTraces();
+FilterInput.addEventListener('input', (Event) => {
+  FilterText = Event.target.value;
+  RenderList();
 });
 "#;
 
@@ -279,12 +485,15 @@ async fn home(cx:&Cx) -> Result<impl View> {
 				<style>(Unescaped::new_unchecked(CSS))</style>
 			</head>
 			<body>
-				<h1>"Land REPL - live telemetry"</h1>
-				<div id="status">"connecting..."</div>
-				<h2>"Commands"</h2>
-				<ol id="commands"></ol>
-				<h2>"Traces"</h2>
-				<div id="traces"></div>
+				<header>
+					<h1>"Land REPL - live telemetry"</h1>
+					<div id="status">"connecting..."</div>
+					<input id="filter" placeholder="filter sessions, commands, spans..." />
+				</header>
+				<main>
+					<aside><ol id="sessions"></ol></aside>
+					<section id="detail"></section>
+				</main>
 				<script>(Unescaped::new_unchecked(JS))</script>
 			</body>
 		</html>
