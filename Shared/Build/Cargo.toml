@@ -9,3 +9,6 @@ path = "Source/Library.rs"
 
 [dependencies]
 Store = { path = "../Store" }
+
+[dev-dependencies]
+walkdir = { workspace = true }

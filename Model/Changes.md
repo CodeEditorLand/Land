@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `3ea4afcd0a326c04e2875e234b44ae700ae939d9dec6e3ee48da107cf70f84ec`
+digest: `cec2e8494ca79ab0661fc6e461c39ca86a7fe847e15b9dc78a1661355a5dec1d`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -17,6 +17,7 @@ digest: `3ea4afcd0a326c04e2875e234b44ae700ae939d9dec6e3ee48da107cf70f84ec`
 | 7f6b2af824e2 | Element/Rest/Source/Model.rs | G-LANDED: Model projections incl. Proxies/Conditions + receipt Output list | landed | cargo test -p Rest --test Model |
 | a8d49f22acd2 | Element/Rest/Test/Model.rs | G-LANDED: gates all Rest projections + requirements + receipt | landed | cargo test -p Rest --test Model |
 | 212d17f02573 | Shared/Store/Source/Bin.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
+| 659b29c73755 | Shared/Store/Source/Bin.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | 6817a5149ceb | Shared/Store/Source/Bin.rs | remove Author column; Change journal records what the owner requested (Reason/Predicate), never an author | landed | cargo test -p Store |
 | 9904fc1f7b5b | Shared/Store/Source/Bin.rs | G-LANDED: store change/changes/land verbs | landed | cargo test -p Store |
 | dab917516a84 | Shared/Store/Source/Bin.rs | owner-only authorship in Change journal (agent never named); Reauthor helper | landed | cargo test -p Store |
@@ -25,12 +26,18 @@ digest: `3ea4afcd0a326c04e2875e234b44ae700ae939d9dec6e3ee48da107cf70f84ec`
 | 8b8f3f473e8b | Shared/Store/Source/Change.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
 | 91a2c7e0fd0f | Shared/Store/Source/Change.rs | owner-only authorship in Change journal (agent never named); Reauthor helper | landed | cargo test -p Store |
 | 2153dbaa7fc8 | Shared/Store/Source/Library.rs | G-LANDED: register Change/Condition/Proxy/Reduce/Schema/Receipt modules | landed | cargo test -p Store |
+| e5a8d2bfb224 | Shared/Store/Source/Library.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
+| 10a2c5811f8d | Shared/Store/Source/Machine.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | 32c73c01d69c | Shared/Store/Source/Model.rs | remove Author column; Change journal records what the owner requested (Reason/Predicate), never an author | landed | cargo test -p Store |
 | 568d02ba4eab | Shared/Store/Source/Model.rs | G-LANDED: Store::Model renderers (Receipts, Changes, Requirements) | landed | cargo test -p Store |
 | 8bd68c3d7990 | Shared/Store/Source/Model.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
+| ebca22ff9fc6 | Shared/Store/Source/Model.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | 020ae863a90a | Shared/Store/Source/Requirements.rs | G-LANDED: store requirements incl. Source_Change_Recorded | landed | cargo test -p Store |
 | 061d89651205 | Shared/Store/Source/Requirements.rs | owner-only authorship in Change journal (agent never named); Reauthor helper | landed | cargo test -p Store |
+| 7acb9bfd99df | Shared/Store/Source/Requirements.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | e61c8c6bc9c6 | Shared/Store/Source/Requirements.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
 | ef4fc6907b8e | Shared/Store/Source/Requirements.rs | remove Author column; Change journal records what the owner requested (Reason/Predicate), never an author | landed | cargo test -p Store |
 | a494a68f60bf | Shared/Store/Source/Table.rs | G-LANDED: Change/Condition/Proxy/Schema/Receipt tables | landed | cargo test -p Store |
+| b4d52dbcb0af | Shared/Store/Source/Table.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |
 | bf3f4d4fae93 | Shared/Store/Source/Table.rs | Change journal field Reason renamed to Predicate (matches Requirements); no person named in code or projection | landed | cargo test -p Store |
+| 5184569d6e02 | Shared/Store/Test/Model.rs | State machines: Store::Machine transitions, Advance reducer, Machines.md and States.md projections; store machine/machines/advance verbs | landed | cargo test -p Store |

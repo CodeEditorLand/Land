@@ -3,7 +3,7 @@
 # Store - Requirements
 
 revision: `working-tree`
-digest: `a38e3bdacb9a9aaa41447be4c95e242802559c959156a9dffd712cf70683cb26`
+digest: `c311e5d166492368a02aea443046ea48aa3d7d00400a3da38d3e366f155f4556`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -16,4 +16,4 @@ digest: `a38e3bdacb9a9aaa41447be4c95e242802559c959156a9dffd712cf70683cb26`
 | Single_Emitter | Shared/Store::Derive | One_Emitter | Declared | the_projection_says_what_the_macro_says |
 | Machines_Declared | Shared/Store::Machine | Transitions_Gated | Declared | cargo test -p Store |
 | Source_Change_Recorded | Shared/Store::Change | Every_Landed_Edit_Is_A_Row | Declared | store change |
-| No_Domain_Names | Shared/Store | No_Domain_Knowledge | Declared | rg |
+| No_Domain_Names | Shared/Store | No_Domain_Knowledge | Declared | cargo test -p Store |

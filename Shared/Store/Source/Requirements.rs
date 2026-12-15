@@ -137,9 +137,9 @@ pub const Specs:&[Spec] = &[
 
 		Predicate:"No_Domain_Knowledge",
 
-		Expected:"no createDecorator or registerChannel in Store",
+		Expected:"no domain-specific decorator or channel grammar in Store code",
 
-		Gate:"rg",
+		Gate:"cargo test -p Store",
 	},
 ];
 

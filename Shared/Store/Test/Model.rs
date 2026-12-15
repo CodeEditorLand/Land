@@ -4,6 +4,41 @@
 use std::path::Path;
 
 #[test]
+fn no_domain_names_in_store_source() {
+	let Dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("Source");
+
+	let mut Bad:Vec<String> = Vec::new();
+
+	let Ok(Entries) = std::fs::read_dir(&Dir) else {
+		return;
+	};
+
+	for Each in Entries.flatten() {
+		let Path = Each.path();
+
+		if Path.extension().and_then(|Each| Each.to_str()) != Some("rs") {
+			continue;
+		}
+
+		let Text = std::fs::read_to_string(&Path).unwrap_or_default();
+
+		for (Index, Line) in Text.lines().enumerate() {
+			let Trim = Line.trim_start();
+
+			if Trim.starts_with("//") {
+				continue;
+			}
+
+			if Line.contains("createDecorator") || Line.contains("registerChannel") {
+				Bad.push(format!("{}:{}", Path.display(), Index + 1));
+			}
+		}
+	}
+
+	assert!(Bad.is_empty(), "domain names in Store code: {Bad:?}");
+}
+
+#[test]
 fn the_store_requirements_projection_is_current() {
 	let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 

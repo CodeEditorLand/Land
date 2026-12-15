@@ -69,7 +69,7 @@ pub const Specs:&[Spec] = &[
 		Subject:"Build/facts",
 		Predicate:"Facts_Live_In_Redb",
 		Expected:"no JSON fact files; JSON only where the product itself speaks it",
-		Gate:"rg",
+		Gate:"cargo test -p Build",
 	},
 	Spec {
 		Id:"Per_Projection_Metadata",
@@ -90,7 +90,7 @@ pub const Specs:&[Spec] = &[
 		Subject:"Build/languages",
 		Predicate:"Rust_Only",
 		Expected:"no Python, no .mjs helpers; a helper is a Rust verb or macro",
-		Gate:"rg",
+		Gate:"cargo test -p Build",
 	},
 ];
 
@@ -132,6 +132,79 @@ pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
 #[cfg(test)]
 mod Requirements_Test {
 	use super::*;
+
+	fn Files(Root:&Path, Out:&mut Vec<std::path::PathBuf>) {
+		let Ok(Entries) = std::fs::read_dir(Root) else { return };
+
+		for Each in Entries.flatten() {
+			let Path = Each.path();
+
+			let Text = Path.to_string_lossy();
+
+			if Text.contains("/Target/")
+				|| Text.contains("/Dependency/")
+				|| Text.contains("/node_modules/")
+				|| Text.contains("/Documentation/")
+				|| Text.contains("/SideCar/")
+				|| Text.contains("/NODE/")
+			{
+				continue;
+			}
+
+			if Path.is_dir() {
+				Files(&Path, Out);
+			} else {
+				Out.push(Path);
+			}
+		}
+	}
+
+	#[test]
+	fn no_json_facts() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR"))
+			.join("../..")
+			.canonicalize()
+			.unwrap_or_else(|_| Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."));
+
+		let mut All:Vec<std::path::PathBuf> = Vec::new();
+
+		for Base in ["Shared", "Element"] {
+			Files(&Root.join(Base), &mut All);
+		}
+
+		let Bad:Vec<String> = All
+			.iter()
+			.filter(|Path| Path.extension().and_then(|Each| Each.to_str()) == Some("json"))
+			.map(|Path| Path.to_string_lossy().to_string())
+			.filter(|Text| Text.contains("/Model/") || Text.contains("/Store/Facts/") || Text.contains("/Shared/"))
+			.collect();
+
+		assert!(Bad.is_empty(), "JSON fact files present: {Bad:?}");
+	}
+
+	#[test]
+	fn no_scripts() {
+		let Root = Path::new(env!("CARGO_MANIFEST_DIR"))
+			.join("../..")
+			.canonicalize()
+			.unwrap_or_else(|_| Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."));
+
+		let mut All:Vec<std::path::PathBuf> = Vec::new();
+
+		for Base in ["Shared", "Element"] {
+			Files(&Root.join(Base), &mut All);
+		}
+
+		let Bad:Vec<String> = All
+			.iter()
+			.filter(|Path| {
+				matches!(Path.extension().and_then(|Each| Each.to_str()), Some("py") | Some("mjs"))
+			})
+			.map(|Path| Path.to_string_lossy().to_string())
+			.collect();
+
+		assert!(Bad.is_empty(), "script helpers present: {Bad:?}");
+	}
 
 	#[test]
 	fn the_build_requirements_projection_is_current() {

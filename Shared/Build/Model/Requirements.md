@@ -3,7 +3,7 @@
 # Build - Requirements
 
 revision: `working-tree`
-digest: `059b6307080328079e63e600306492af6800a37c28895a148defbc62af26e8e9`
+digest: `d274353037174288445fd14eb84a3afda986e6d64a134049cbd0f6b17c1f9121`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -11,7 +11,7 @@ digest: `059b6307080328079e63e600306492af6800a37c28895a148defbc62af26e8e9`
 | Rerun_If_Changed | Build/build.rs | Store_Reads_Are_Tracked | Declared | Element/Rest/Build.rs |
 | Staging_Swap | Element/Rest::Server | Killed_Build_Leaves_Previous_Tree | Declared | cargo test -p Rest --test Server |
 | Deterministic_Emitter | Shared/Store::Derive | Tokens_And_Text_Agree | Declared | the_projection_says_what_the_macro_says |
-| No_JSON_Facts | Build/facts | Facts_Live_In_Redb | Declared | rg |
+| No_JSON_Facts | Build/facts | Facts_Live_In_Redb | Declared | cargo test -p Build |
 | Per_Projection_Metadata | Build/metadata | Metadata_Keyed_By_Projection | Declared | service_metadata_is_keyed_by_projection |
 | One_Way_Dependencies | Build/workspace | Shared_Depends_On_No_Element | Declared | cargo tree |
-| No_Scripts | Build/languages | Rust_Only | Declared | rg |
+| No_Scripts | Build/languages | Rust_Only | Declared | cargo test -p Build |
