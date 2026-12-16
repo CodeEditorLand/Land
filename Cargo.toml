@@ -3,6 +3,8 @@ exclude = [
 	"Dependency/Microsoft/Dependency/Editor/cli",
 	"Dependency/Microsoft/Dependency/Editor/build/win32",
 	"Dependency/Tauri",
+	"Dependency/Development/Dependency/rowan",
+	"Dependency/Development/Dependency/rust-analyzer",
 ]
 members = [
 	"Element/Air",
@@ -182,6 +184,11 @@ keyring-core = { version = "1.0.0" }
 moka = { version = "0.12.15", features = ["sync"] }
 redb = { version = "=5.0.1" }
 
+# --- Rust source trees -------------------------------------------------------
+# Lossless syntax trees: rowan and the rust-analyzer grammar built on it.
+Rowan = { path = "Dependency/Development/Dependency/rowan" }
+Syntax = { package = "syntax", path = "Dependency/Development/Dependency/rust-analyzer/crates/syntax" }
+
 # --- Filesystem, walking and OS integration ----------------------------------
 arboard = { version = "3.6.1" }
 dirs = { version = "6.0.0" }
@@ -268,9 +275,13 @@ all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
 
 [workspace.package]
+authors = ["Source 🖋️ Open 👐🏻 <Source/Open@Editor.Land>"]
 edition = "2024"
+license = "CC0-1.0"
 license-file = "LICENSE"
 publish = false
+repository = "https://github.com/Editor-Land/Land"
+rust-version = "1.85"
 
 [profile.release]
 # Performance + size - these compose well; documented effects below.
@@ -353,6 +364,9 @@ lto = true
 # =============================================================================
 
 [patch.crates-io]
+# --- Rowen -----------------------------------------------------------------
+rowan = { path = "Dependency/Development/Dependency/rowan" }
+
 # --- Tauri/crates ---------------------------------------------------------
 tauri = { version = "=2.13.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri" }
 tauri-build = { version = "=2.8.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-build" }
