@@ -222,7 +222,7 @@ pub fn Cfg_Flags(
 /// capability: `ROUTES_BASE` plus one `ROUTES_<Capability>` const per compiled
 /// capability (empty under `#[cfg(not(...))]`), and `Routes()` combining them.
 pub fn Route_Registration_For(
-	Composition:&crate::Composition::Type,
+	Rails:&[crate::Rail::Type],
 
 	Rows:&[crate::Route::Type],
 
@@ -281,11 +281,13 @@ pub fn Route_Registration_For(
 	let List = Rows
 		.iter()
 		.map(|Each| {
-			let Present = crate::Composition::Provides_With(
-				Capabilities,
-				Composition,
-				&Each.Capability,
-			);
+			// The route rail is the one reduced source: `Route/<command>` On
+			// iff the active composition provides the route's capability.
+			let Id = format!("Route/{}", Each.Command);
+
+			let Present = Rails
+				.iter()
+				.any(|One| One.Id == Id && One.State == "On");
 
 			format!(
 				"{}|{}|{}|{}",
