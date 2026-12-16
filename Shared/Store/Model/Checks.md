@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `33998b375833f97ba5302c0cdde6e01054e9e0fd216bc5f2815a36e2ed08b924`
+digest: `fa6fe6c47957692487a6ec2a9d484bb91fa0746d891c254583e60a1f81fe7a68`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -27,26 +27,26 @@ digest: `33998b375833f97ba5302c0cdde6e01054e9e0fd216bc5f2815a36e2ed08b924`
 | `Every_Derived_Key_Has_An_Evaluator` | `Shared/Store::Derived` | `Error` | every derived key family has an evaluator in Derived::Eval |
 | `Every_Document_Event_Is_Modelled` | `Shared/Store::Event` | `Error` | every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row |
 | `Every_Element_Publishes_And_Polls` | `Shared/Store::Poll` | `Error` | every Element that declares a Notice has its needs satisfied in the store |
-| `Every_Env_Key_Is_Read` | `Shared/Store::Env` | `Error` | every env key declared in a .env.Land* file has a reader in the source |
+| `Every_Env_Key_Is_Read` | `Shared/Store::Env` | `Error` | every env key declared in a .env.Land\* file has a reader in the source |
 | `Every_Evaluator_Is_A_Check` | `Shared/Store::Check` | `Error` | every evaluator in Check::Run belongs to a declared check id |
-| `Every_Event_Names_A_StateFamily` | `Shared/Store::Event` | `Error` | every event names a service and a module and is an onDid*/onWill* member |
+| `Every_Event_Names_A_StateFamily` | `Shared/Store::Event` | `Error` | every event names a service and a module and is an onDid\*/onWill\* member |
 | `Every_Exit_Is_Modelled` | `Shared/Store::Terminal` | `Error` | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | `Every_Extension_Point_Is_Modelled` | `Shared/Store::ExtensionPoint` | `Error` | every extensionPoint declaration in the pinned source resolves to an ExtensionPoint row at module:line |
 | `Every_Family_Has_A_Consistent_Check` | `Shared/Store::Family` | `Error` | every declared family has a derived consistent check in the Check table |
-| `Every_Family_Has_A_Digest` | `Shared/Store::Family` | `Error` | every non-empty family records Metadata/<Family>/digest equal to its table digest |
+| `Every_Family_Has_A_Digest` | `Shared/Store::Family` | `Error` | every non-empty family records Metadata/&lt;Family&gt;/digest equal to its table digest |
 | `Every_Family_Has_A_Reference` | `Shared/Store::Reference` | `Error` | every family names a reference model or an explicit none with a reason |
 | `Every_Family_Is_Converted` | `Shared/Store::Family` | `Error` | no Store family module hand-rolls Write/Read outside Family! |
 | `Every_Keybinding_Is_Modelled` | `Shared/Store::Keybinding` | `Error` | every Keybinding row names a module in the pinned source and a line within it |
 | `Every_Landed_Edit_Is_A_Row` | `Shared/Store::Change` | `Error` | every change row names a path, a 64-hex after digest and a date |
 | `Every_Menu_Is_Modelled` | `Shared/Store::Menu` | `Error` | every Menu row names a module in the pinned source and a line within it |
 | `Every_Port_Has_A_Lifecycle` | `Shared/Store::Port` | `Error` | every port names a machine whose transitions use only the port's hooks |
-| `Every_Read_Key_Is_Declared` | `Shared/Store::Env` | `Error` | every Land env key read by the source is declared in a .env.Land* file |
+| `Every_Read_Key_Is_Declared` | `Shared/Store::Env` | `Error` | every Land env key read by the source is declared in a .env.Land\* file |
 | `Every_Reducer_Has_A_Dispatcher` | `Shared/Store::Reducer` | `Error` | every Store-owned reducer declared in the Reducer table has a dispatcher in Reducer::Run |
 | `Every_Round_Names_Input_And_State` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
 | `Every_Schema_Has_A_Major` | `Shared/Store::Family` | `Error` | every family schema id names a major suffix |
 | `Every_StateFamily_Has_A_Machine` | `Shared/Store::StateFamily` | `Error` | every StateFamily derived from a machine names a machine that has transitions |
 | `Every_State_Enum_Is_Modelled` | `Shared/Store::StateFamily` | `Error` | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
-| `Every_State_Event_Is_Modelled` | `Shared/Store::Event` | `Error` | every Event row matches an onDid* member at its module and line in the pinned source |
+| `Every_State_Event_Is_Modelled` | `Shared/Store::Event` | `Error` | every Event row matches an onDid\* member at its module and line in the pinned source |
 | `Every_Stub_Route_Has_A_Decision` | `Shared/Store::Route` | `Error` | every route in state Stub has a Decision row of kind Stub naming it |
 | `Every_Tool_Names_Tables` | `Shared/Store::Tool` | `Error` | every tool reads and writes only known tables or families |
 | `ExtensionPoint_Consistent` | `Shared/Store::ExtensionPoint` | `Error` | every extension point names its id, owner, module and line |
@@ -70,7 +70,7 @@ digest: `33998b375833f97ba5302c0cdde6e01054e9e0fd216bc5f2815a36e2ed08b924`
 | `Reducer_Consistent` | `Shared/Store::Reducer` | `Error` | the Reducer table equals Reducer::Defaults() ids |
 | `Reference_Consistent` | `Shared/Store::Reference` | `Error` | every reference names an id, a source, its concepts and the family it informs |
 | `Require_Consistent` | `Shared/Store::Require` | `Error` | every requirement names its kind, name, probe and installers |
-| `Require_Current` | `Shared/Store::Require` | `Error` | the Require table equals a fresh derivation from Require/*.json |
+| `Require_Current` | `Shared/Store::Require` | `Error` | the Require table equals a fresh derivation from Require/\*.json |
 | `Requirement_Consistent` | `Shared/Store::Requirement` | `Error` | every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived) |
 | `Round_Consistent` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
 | `Route_Consistent` | `Shared/Store::Route` | `Error` | every route names a handler and owner, and an existing capability when set |

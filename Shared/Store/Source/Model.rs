@@ -197,26 +197,61 @@ fn Cell_Text(Cell:&Cell) -> &str {
 	}
 }
 
-/// Escape one prose cell for a Markdown table: HTML-significant characters
-/// become entities (a placeholder like `<X>` must render, not vanish as a
-/// tag), Markdown inline punctuation is backslash-escaped, and `|` is escaped
-/// for the table cell boundary.
+/// Escape one prose cell for a Markdown table: `<` becomes an entity (a
+/// placeholder like `<X>` must render, not vanish as a tag), a real entity
+/// reference is neutralised, Markdown inline punctuation is backslash-escaped,
+/// and `|` is escaped for the table cell boundary. Bare `&&` stays readable.
 fn Plain(Text:&str) -> String {
 	let mut Out = String::new();
 
-	for Each in Text.chars() {
+	let mut Chars = Text.chars().peekable();
+
+	while let Some(Each) = Chars.next() {
 		match Each {
-			'&' => Out.push_str("&amp;"),
+			'&' => {
+				let mut Look = Chars.clone();
+
+				let Entity = if Look.peek() == Some(&'#') {
+					Look.next();
+
+					let mut Digits = 0;
+
+					while Look.peek().is_some_and(|Next| Next.is_ascii_digit()) {
+						Look.next();
+
+						Digits += 1;
+					}
+
+					Digits > 0 && Look.peek() == Some(&';')
+				} else {
+					let mut Letters = 0;
+
+					while Look
+						.peek()
+						.is_some_and(|Next| Next.is_ascii_alphanumeric())
+					{
+						Look.next();
+
+						Letters += 1;
+					}
+
+					Letters > 0 && Look.peek() == Some(&';')
+				};
+
+				if Entity {
+					Out.push_str("&amp;");
+				} else {
+					Out.push('&');
+				}
+			},
 
 			'<' => Out.push_str("&lt;"),
-
-			'>' => Out.push_str("&gt;"),
 
 			'|' => Out.push_str("\\|"),
 
 			'\\' => Out.push_str("\\\\"),
 
-			'*' | '`' | '[' | ']' | '~' => {
+			'*' | '`' | '~' => {
 				Out.push('\\');
 
 				Out.push(Each);

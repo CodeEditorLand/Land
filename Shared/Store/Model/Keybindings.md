@@ -3,7 +3,7 @@
 # Store - Keybindings
 
 revision: `working-tree`
-digest: `39bb25f2ee0bcedfcecc683bfcb9afdbc042caa7cfa514ebeb8ed06788e52160`
+digest: `f50cbc44d0ee2200bf2a25062c7dea89f3c39fd35c46f33169d9e928e9901722`
 
 | Command | Key | When | Platform | Module | Line |
 |---|---|---|---|---|---:|
@@ -94,7 +94,7 @@ digest: `39bb25f2ee0bcedfcecc683bfcb9afdbc042caa7cfa514ebeb8ed06788e52160`
 | `notifications.hideToasts` | `KeyCode.Escape` | `NotificationsToastsVisibleContext` | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 238 |
 | `notifications.showList` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyN) | - | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 116 |
 | `openReferenceToSide` | KeyMod.CtrlCmd \| KeyCode.Enter | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ctxReferenceSearchVisible,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`WorkbenchListFocusContextKey,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`WorkbenchTreeElementCanCollapse.negate(),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`WorkbenchTreeElementCanExpand.negate()`<br>`)` | - | `vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts` | 407 |
-| `quickInput.accept` | `KeyCode.Enter` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`// All other kinds of Quick things handle Accept,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`except Widget. In other words,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`Accepting is a detail on the things // that extend IQuickInput ContextKeyExpr.notEquals(`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`quickInputTypeContextKeyValue,`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`QuickInputType.QuickWidget`<br>&nbsp;&nbsp;&nbsp;&nbsp;`),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`inQuickInputContext`<br>`)` | - | `vs/platform/quickinput/browser/quickInputActions.ts` | 212 |
+| `quickInput.accept` | `KeyCode.Enter` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`// All other kinds of Quick things handle Accept, except Widget. In other words, Accepting is a detail on the things`<br>&nbsp;&nbsp;&nbsp;&nbsp;`// that extend IQuickInput`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ContextKeyExpr.notEquals(`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`quickInputTypeContextKeyValue,`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`QuickInputType.QuickWidget`<br>&nbsp;&nbsp;&nbsp;&nbsp;`),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`inQuickInputContext`<br>`)` | - | `vs/platform/quickinput/browser/quickInputActions.ts` | 212 |
 | `renameFile` | `KeyCode.F2` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`FilesExplorerFocusCondition,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ExplorerRootContext.toNegated(),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ExplorerResourceWritableContext`<br>`)` | - | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 55 |
 | `reopenActiveEditorWith` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 960 |
 | `revealFileInOS` | KeyMod.CtrlCmd \| KeyMod.Alt \| KeyCode.KeyR | `EditorContextKeys.focus.toNegated()` | - | `vs/workbench/contrib/files/electron-browser/fileActions.contribution.ts` | 31 |

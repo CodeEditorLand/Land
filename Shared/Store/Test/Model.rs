@@ -570,7 +570,7 @@ fn a_plain_cell_escapes_html_and_when_keeps_comments() {
 	);
 
 	assert!(
-		Text.contains("&lt;X&gt;"),
+		Text.contains("&lt;X>"),
 		"a placeholder renders instead of vanishing as a tag: {Text}"
 	);
 }
