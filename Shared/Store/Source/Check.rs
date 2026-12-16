@@ -129,6 +129,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Exit_Is_Modelled", "Shared/Store::Terminal", &["Terminal"], "every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line"),
 
 		("Machine_Terminal_States", "Shared/Store::Machine", &["Machine"], "every machine has an initial state and at least one terminal state (a state with no outgoing transition)"),
+		("Every_StateFamily_Has_A_Machine", "Shared/Store::StateFamily", &["StateFamily", "Machine"], "every StateFamily derived from a machine names a machine that has transitions"),
 
 		("Every_State_Enum_Is_Modelled", "Shared/Store::StateFamily", &["StateFamily"], "every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line"),
 
@@ -229,6 +230,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Terminal_Consistent",
 		"Every_Exit_Is_Modelled",
 		"Machine_Terminal_States",
+		"Every_StateFamily_Has_A_Machine",
 		"Every_State_Enum_Is_Modelled",
 		"Every_State_Event_Is_Modelled",
 		"Every_Extension_Point_Is_Modelled",
@@ -1395,7 +1397,24 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	let Machines = crate::Machine::Read(Store).unwrap_or_default();
+	let Machines = crate::Machine::Read(Store).unwrap_or_default();	// Every StateFamily derived from a machine names a machine that has
+	// transitions.
+	for Each in crate::StateFamily::Read(Store).unwrap_or_default() {
+		if Each.Module != "Machine::Defaults" {
+			continue;
+		}
+
+		if !Machines.iter().any(|One| One.Machine == Each.Name) {
+			Out.push(One(
+				"Every_StateFamily_Has_A_Machine",
+				&Each.Name,
+				"Error",
+				"machine-derived state family names a machine with no transitions",
+			));
+		}
+	}
+
+
 
 	let mut Families:std::collections::BTreeMap<
 		String,
