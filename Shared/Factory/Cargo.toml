@@ -6,10 +6,13 @@ edition = "2021"
 [lib]
 name = "Factory"
 path = "Source/Library.rs"
+proc-macro = true
 
 [dependencies]
 Lexicon = { path = "../Lexicon" }
-L = { path = "../L" }
+proc-macro2 = { workspace = true }
+quote = { workspace = true }
+syn = { workspace = true, features = ["parsing"] }
 
 [dev-dependencies]
 serde_json = { workspace = true }

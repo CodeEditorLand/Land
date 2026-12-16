@@ -3,7 +3,7 @@
 # Store - Touches
 
 revision: `working-tree`
-digest: `c1833c12ee8664cfd8b0eb219707d2db933fe66af6d2f48f6dc66ad30758f2e0`
+digest: `6f9320b0d23cd61ea0c89f822baddf2f7f94e48c197a7a379c3b0d81ead697ca`
 
 | Rail | By | Event | State | Seq |
 |---|---|---|---|---:|
@@ -35,6 +35,7 @@ digest: `c1833c12ee8664cfd8b0eb219707d2db933fe66af6d2f48f6dc66ad30758f2e0`
 | `Capability/BaseCommon` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/BaseNode` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/BaseParts` | `Rail::Reduce` | `Born` | `Off` | 1 |
+| `Capability/BaseTest` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/BracketPairColorizer2Telemetry` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/BrowserView` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/BulkEdit` | `Rail::Reduce` | `Born` | `Off` | 1 |
@@ -80,6 +81,7 @@ digest: `c1833c12ee8664cfd8b0eb219707d2db933fe66af6d2f48f6dc66ad30758f2e0`
 | `Capability/EditorContrib` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/EditorEditor.api.ts` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/EditorStandalone` | `Rail::Reduce` | `Born` | `Off` | 1 |
+| `Capability/EditorTest` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/EmergencyAlert` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Emmet` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Encryption` | `Rail::Reduce` | `Born` | `Off` | 1 |
@@ -201,6 +203,7 @@ digest: `c1833c12ee8664cfd8b0eb219707d2db933fe66af6d2f48f6dc66ad30758f2e0`
 | `Capability/Tasks` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Telemetry` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Terminal` | `Rail::Reduce` | `Born` | `Off` | 1 |
+| `Capability/Test` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Testing` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/TextMate` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Textfile` | `Rail::Reduce` | `Born` | `Off` | 1 |

@@ -24,6 +24,7 @@
 
 use std::path::Path;
 
+use Factory::T;
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde::{Serialize, de::DeserializeOwned};
 
@@ -266,12 +267,7 @@ pub fn Write_Rows<T:Serialize>(
 					None => Vec::new(),
 				};
 
-				let Prior_Digest:String = serde_json::from_slice::<serde_json::Value>(&Prior)
-					.ok()
-					.and_then(|Each| {
-						Each.get("Digest").and_then(|Each| Each.as_str()).map(|Each| Each.to_string())
-					})
-					.unwrap_or_default();
+				let Prior_Digest:String = T!(Digest(&Prior, "Digest"));
 
 				if !Prior_Digest.is_empty() {
 					History.push(Prior_Digest);

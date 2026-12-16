@@ -3,7 +3,7 @@
 # Store - Rails
 
 revision: `working-tree`
-digest: `47424fdff8ed03ba0154af73462161ecb0101c1b7714b2f74ad2a7a2d3e04671`
+digest: `c27b86f8f097eda8d894b0f2cbb4d7f8c6ab4586b1730a80aeaebd6fb3b20ba8`
 
 | Id | State | Seq | Digest |
 |---|---|---:|---|
@@ -35,6 +35,7 @@ digest: `47424fdff8ed03ba0154af73462161ecb0101c1b7714b2f74ad2a7a2d3e04671`
 | `Capability/BaseCommon` | `Off` | 1 | `755372e44a544253e4ae85b84b5da568d02f8a092ff8c317fef446b34f8a7215` |
 | `Capability/BaseNode` | `Off` | 1 | `4367c8c9c17421040acd9b54c0ac19333e76b49050b84e1b4d42b8302d2405dc` |
 | `Capability/BaseParts` | `Off` | 1 | `f617a7efa0bcd7878884a46760eeb4bcf1c86b37e43dc7a0848caad9e4926f30` |
+| `Capability/BaseTest` | `Off` | 1 | `38a92a2d90603d99ccbd6395b73d1df69b2d587ba0fc59831053795dda4dbb07` |
 | `Capability/BracketPairColorizer2Telemetry` | `Off` | 1 | `d155b85b8d13537111444a2f98a65958d0a32c7c98e31a9402790d0226489182` |
 | `Capability/BrowserView` | `Off` | 1 | `0b188e22b018feb9084d6bc69277bcf32c29cf72f80ae237aaa7fd06c141fcda` |
 | `Capability/BulkEdit` | `Off` | 1 | `5622d7b9fec5732d56b07138c075d337b6fac4f1da9e70b7c8f38545590604a8` |
@@ -78,6 +79,7 @@ digest: `47424fdff8ed03ba0154af73462161ecb0101c1b7714b2f74ad2a7a2d3e04671`
 | `Capability/EditorContrib` | `Off` | 1 | `cd55ab6b2a05f23222c15d04fcf52034c222605df1cbc485cad2d386c9551b5c` |
 | `Capability/EditorEditor.api.ts` | `Off` | 1 | `eb1be0958fc88553429c4e5b4fac132bf5cc819b5210039bf5edc768445f8f4b` |
 | `Capability/EditorStandalone` | `Off` | 1 | `7f60806d9dfbb4457ce8267c786b29ed6ec4cc044bb37a8b7f3749a1c4147c7c` |
+| `Capability/EditorTest` | `Off` | 1 | `a8299eeb15d156e6e507ef47c63c232624dd22dc55b9d65e69285c0013ae60f0` |
 | `Capability/EmergencyAlert` | `Off` | 1 | `23b9774af86370af5e084999460c069a5705624dbc7559f85196bd9c1f5da45c` |
 | `Capability/Emmet` | `Off` | 1 | `d2a2fdc5f8bdb43239bdc20e22d49397b5c8b6c5ed668b7d1157634727512bd6` |
 | `Capability/Encryption` | `Off` | 1 | `eaa912137792a3f4969a9f9d33f318e3a4303603625905e31f6d7c378fde1183` |
@@ -199,6 +201,7 @@ digest: `47424fdff8ed03ba0154af73462161ecb0101c1b7714b2f74ad2a7a2d3e04671`
 | `Capability/Tasks` | `Off` | 1 | `add49a3441592e3604a85eac64a998d0e8102f4a88d6eda137ebb460697df54e` |
 | `Capability/Telemetry` | `Off` | 1 | `0133aafd8d6655ca56006f9507afea200bf354306f5217215c71263e860adba9` |
 | `Capability/Terminal` | `Off` | 1 | `6bc879af1f790d33d740b11fd52b8011da26cb3fdf686174f87d3846183ad23b` |
+| `Capability/Test` | `Off` | 1 | `9638a830f45dfafe2ccce24d8d2e2f89f9c6ce4625283b586969ad04a9d449ca` |
 | `Capability/Testing` | `Off` | 1 | `c432f626e91a4975cd668a0dc5aa581c30de81d8c5d7a1a046effa482bf2ce6c` |
 | `Capability/TextMate` | `Off` | 1 | `518ff6114cb3d3d1e108421ad697340d4032206a9a5a40f1f28f47d3f0334f8a` |
 | `Capability/Textfile` | `Off` | 1 | `d20d80f77cd201396c60728e451fb1d9cbe2d309bb4c93d0c1cd9600106a021c` |

@@ -3,7 +3,7 @@
 # Store - Capabilities
 
 revision: `working-tree`
-digest: `d68c0b9868e3760e6c7c40373293298fdc30fae7ee8a93c1cef66580dfda8ed5`
+digest: `0102068ea42f6981f8708b5fb3897b8d08b0a281d0b645af442c7c00eb76d699`
 
 | Id | Provided_By | Compiled | Feature | Tokens |
 |---|---|---|---|---|
@@ -35,6 +35,7 @@ digest: `d68c0b9868e3760e6c7c40373293298fdc30fae7ee8a93c1cef66580dfda8ed5`
 | `BaseCommon` | `Unknown` | `false` | `base_common` | vs.actions.empty, vs.actions.separator |
 | `BaseNode` | `Unknown` | `false` | `base_node` | - |
 | `BaseParts` | `Unknown` | `false` | `base_parts` | - |
+| `BaseTest` | `Unknown` | `false` | `base_test` | - |
 | `BracketPairColorizer2Telemetry` | `Sky` | `false` | `bracketPairColorizer2Telemetry` | `workbench.contrib.bracketPairColorizer2Telemetry` |
 | `BrowserView` | `Sky` | `false` | `browserView` | IBrowserAutoReloadService, IBrowserOverlayManager, IBrowserViewCDPService, IBrowserViewGroupMainService, IBrowserViewMainService, IBrowserViewWorkbenchService, IBrowserZoomService, IPlaywrightService, browser.configureSearchEngine, browser.favorites.delete, browser.history.delete, browser.toggleFavorite, browserAutoReloadService, browserOverlayManager, browserView.chatAgentTools, browserViewCDPService |
 | `BulkEdit` | `Sky` | `false` | `bulkEdit` | refactorPreview.apply, refactorPreview.discard, refactorPreview.groupByFile, refactorPreview.groupByType, refactorPreview.toggleCheckedState, refactorPreview.toggleGrouping, workbench.contrib.bulkEditPreview |
@@ -78,6 +79,7 @@ digest: `d68c0b9868e3760e6c7c40373293298fdc30fae7ee8a93c1cef66580dfda8ed5`
 | `EditorContrib` | `Unknown` | `false` | `editor_contrib` | ICodeLensCache, IEditorCancelService, IEditorCancellationTokens, IInlayHintsCache, IMarkerNavigationService, IOutlineModelService, IPeekViewService, ISuggestMemories, ISuggestMemoryService, ISymbolNavigationService, _executeCodeActionProvider, _executeCodeLensProvider, _executeColorPresentationProvider, _executeCompletionItemProvider, _executeDocumentColorProvider, _executeDocumentSymbolProvider |
 | `EditorEditor.api.ts` | `Unknown` | `false` | `editor_editor.api.ts` | - |
 | `EditorStandalone` | `Unknown` | `false` | `editor_standalone` | editor.action.gotoLine, editor.action.gotoOffset, editor.action.inspectTokens, editor.action.quickCommand, editor.action.quickOutline, editor.action.toggleHighContrast, editor.contrib.ShowKeyboardWidget, editor.contrib.iPadShowKeyboard, editor.contrib.inspectTokens, editor.contrib.quickInputWidget, editor.controller.quickInput |
+| `EditorTest` | `Unknown` | `false` | `editor_test` | - |
 | `EmergencyAlert` | `Sky` | `false` | `emergencyAlert` | emergencyAlert.banner, workbench.contrib.emergencyAlert |
 | `Emmet` | `Sky` | `false` | `emmet` | `editor.emmet.action.expandAbbreviation` |
 | `Encryption` | `Wind` | `false` | `encryption` | IEncryptionMainService, IEncryptionService, encryptionMainService, encryptionService, workbench.contrib.encryption.libsecretMigration |
@@ -114,7 +116,7 @@ digest: `d68c0b9868e3760e6c7c40373293298fdc30fae7ee8a93c1cef66580dfda8ed5`
 | `Keybindings` | `Sky` | `false` | `keybindings` | workbench.action.toggleKeybindingsLog, workbench.contrib.systemWideKeybindings |
 | `KeybindingsExport` | `Sky` | `false` | `keybindingsExport` | `workbench.contrib.keybindingsExport` |
 | `KeyboardLayout` | `Wind` | `false` | `keyboardLayout` | IKeyboardLayoutMainService, IKeyboardLayoutService, keyboard.waylandKeymap, keyboardLayoutMainService, keyboardLayoutService |
-| `Label` | `Wind` | `false` | `label` | ILabelService, labelService, workbench.contrib.resourceLabelFormattersHandler |
+| `Label` | `Sky` | `false` | `label` | ILabelService, labelService, workbench.contrib.resourceLabelFormattersHandler |
 | `Language` | `Sky` | `false` | `language` | - |
 | `LanguageDetection` | `Sky` | `false` | `languageDetection` | ILanguageDetectionService, editor.detectLanguage, status.editor.mode, workbench.contrib.languageDetectionStatus |
 | `LanguagePacks` | `Wind` | `false` | `languagePacks` | ILanguagePackService, languagePackService |
@@ -199,6 +201,7 @@ digest: `d68c0b9868e3760e6c7c40373293298fdc30fae7ee8a93c1cef66580dfda8ed5`
 | `Tasks` | `Sky` | `false` | `tasks` | ITaskService, status.problems, taskService, workbench.action.tasks.build, workbench.action.tasks.configureDefaultBuildTask, workbench.action.tasks.configureDefaultTestTask, workbench.action.tasks.configureTaskRunner, workbench.action.tasks.manageAutomaticRunning, workbench.action.tasks.openUserTasks, workbench.action.tasks.openWorkspaceFileTasks, workbench.action.tasks.reRunTask, workbench.action.tasks.restartTask, workbench.action.tasks.runTask, workbench.action.tasks.showLog, workbench.action.tasks.showTasks, workbench.action.tasks.terminate |
 | `Telemetry` | `Wind` | `false` | `telemetry` | ICustomEndpointTelemetryService, ITelemetryService, customEndpointTelemetryService, telemetry.editStats.enabled, telemetry.enableCrashReporter, telemetry.enableTelemetry, telemetry.telemetryLevel, telemetryService, workbench.action.showTelemetry, workbench.contrib.configurationTelemetry, workbench.contrib.telemetry.workbench |
 | `Terminal` | `Sky` | `false` | `terminal` | IAgentHostTerminalService, IEmbedderTerminalService, IEnvironmentVariableService, ILocalPtyService, IPtyService, ITerminalAppearanceCustomization, ITerminalChatService, ITerminalChatSessionResolver, ITerminalCompletionService, ITerminalConfigurationService, ITerminalContributionService, ITerminalEditingService, ITerminalEditorService, ITerminalGroupService, ITerminalInstanceService, ITerminalLinkProviderService |
+| `Test` | `Wind` | `false` | `test` | - |
 | `Testing` | `Sky` | `false` | `testing` | ITestCoverageService, ITestExplorerFilterState, ITestProfileService, ITestResultService, ITestResultStorage, ITestService, ITestingContinuousRunService, ITestingDecorationsService, ITestingPeekOpener, editor.closeTestPeek, testCoverageService, testProfileService, testResultService, testService, testing.callStack.debug, testing.callStack.run |
 | `TextMate` | `Sky` | `false` | `textMate` | ITextMateTokenizationService, _workbench.colorizeTextMateTokens, textMateTokenizationFeature, workbench.contrib.textMateTokenizationInstantiator |
 | `Textfile` | `Sky` | `false` | `textfile` | ITextEditorService, ITextFileService, join.textFiles, textEditorService, textFileService |

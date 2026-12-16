@@ -383,7 +383,7 @@ fn the_reference_is_derived_from_the_tables() {
 #[test]
 fn a_crate_can_have_its_own_lexicon() {
 	mod Local {
-		use Factory::L;
+		use Lexicon::L;
 
 		L! {
 			local
@@ -406,7 +406,7 @@ fn a_crate_can_have_its_own_lexicon() {
 #[test]
 fn a_local_shape_folds_into_another_shape() {
 	mod Folded {
-		use Factory::L;
+		use Lexicon::L;
 
 		L! {
 			local
