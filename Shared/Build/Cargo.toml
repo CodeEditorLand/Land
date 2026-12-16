@@ -14,5 +14,5 @@ Store = { path = "../Store" }
 walkdir = { workspace = true }
 
 [[test]]
-name = "Env"
-path = "Test/Env.rs"
+name = "Environment"
+path = "Test/Environment.rs"
