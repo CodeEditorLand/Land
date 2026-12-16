@@ -19,7 +19,7 @@
 //! - A row that does not decode: reported with its key, never skipped.
 
 
-use Factory::T;
+use FactoryMacro::T;
 use std::path::Path;
 
 Family! {

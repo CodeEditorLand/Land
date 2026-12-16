@@ -21,7 +21,7 @@
 //! - Mixing concurrency modes: every process must open in `SingleWriter`.
 
 
-use Factory::T;
+use FactoryMacro::T;
 use std::path::Path;
 
 use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};

@@ -25,7 +25,7 @@
 //! - A silent failure: any reducer error is returned with its step name.
 
 
-use Factory::T;
+use FactoryMacro::T;
 use std::path::Path;
 
 /// The reducers the cascade drives, in dependency order: every `Kind: Reduce`

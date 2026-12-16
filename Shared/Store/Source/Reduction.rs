@@ -18,7 +18,7 @@
 //! - A duplicate digest for the same reducer: skipped, not appended.
 
 
-use Factory::T;
+use FactoryMacro::T;
 use std::path::Path;
 
 Family! {

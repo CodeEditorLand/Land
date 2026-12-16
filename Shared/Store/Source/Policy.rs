@@ -24,7 +24,7 @@
 //!   over the partial file).
 
 
-use Factory::T;
+use FactoryMacro::T;
 Family! {
 
 	Policy,

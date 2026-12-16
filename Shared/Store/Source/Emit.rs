@@ -22,7 +22,7 @@
 //!   written.
 
 
-use Factory::T;
+use FactoryMacro::T;
 use std::{
 	collections::BTreeMap,
 	path::{Path, PathBuf},

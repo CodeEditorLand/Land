@@ -22,7 +22,7 @@
 
 use std::path::{Path, PathBuf};
 
-use Factory::T;
+use FactoryMacro::T;
 use rayon::prelude::*;
 
 use crate::Model;

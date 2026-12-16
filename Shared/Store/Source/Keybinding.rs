@@ -12,7 +12,7 @@
 //!
 //! - A keybinding without a command or a key.
 
-use Factory::T;
+use FactoryMacro::T;
 
 Family! {
 

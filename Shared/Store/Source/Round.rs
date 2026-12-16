@@ -15,7 +15,7 @@
 //! - Round 0 (rounds count from 1).
 
 
-use Factory::T;
+use FactoryMacro::T;
 Family! {
 
 	Round,

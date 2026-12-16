@@ -26,7 +26,7 @@
 //!   a spurious diff on every regeneration.
 
 
-use Factory::T;
+use FactoryMacro::T;
 use std::path::Path;
 
 use crate::Publish::Published;

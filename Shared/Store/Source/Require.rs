@@ -22,7 +22,7 @@
 //! - A file that is not JSON or has no entry array: reported by name.
 
 
-use Factory::T;
+use FactoryMacro::T;
 Family! {
 
 	Require,

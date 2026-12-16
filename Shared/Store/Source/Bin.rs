@@ -21,13 +21,13 @@
 //!   a build script stops instead of continuing with a lie.
 
 #![allow(
-
-use Factory::T;
 	non_snake_case,
 	non_camel_case_types,
 	non_upper_case_globals,
 	dead_code
 )]
+
+use FactoryMacro::T;
 
 fn main() {
 	let Arguments:Vec<String> = std::env::args().skip(1).collect();

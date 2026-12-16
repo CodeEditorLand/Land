@@ -13,7 +13,7 @@
 //!
 //! - An extension point without an id or owner.
 
-use Factory::T;
+use FactoryMacro::T;
 
 Family! {
 

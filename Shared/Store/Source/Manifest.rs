@@ -21,7 +21,7 @@
 //! - A forbidden token found in the binary: named, never summarised away.
 
 
-use Factory::T;
+use FactoryMacro::T;
 use std::{collections::BTreeMap, path::Path};
 
 Family! {

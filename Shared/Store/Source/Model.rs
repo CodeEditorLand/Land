@@ -23,7 +23,7 @@
 //! - A non-deterministic render: the same rows always produce the same bytes.
 
 
-use Factory::T;
+use FactoryMacro::T;
 use std::path::{Path, PathBuf};
 
 use sha2::Digest as _;
