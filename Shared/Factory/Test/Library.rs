@@ -116,7 +116,7 @@ fn then_pipe_form_expands() {
 #[test]
 fn local_lexeme_expands() {
 	let Local_Source = r#"
-use Lexicon::L;
+use FactoryMacro::L;
 
 L! {
 	local V
@@ -193,7 +193,7 @@ fn wrong_arity_is_refused() {
 #[test]
 fn s2_lexicon_authored_only_in_factory() {
 	let S2_Source = r#"
-use Lexicon::L;
+use FactoryMacro::L;
 
 L! {
 	local V
@@ -336,6 +336,66 @@ fn missing_provider_bind_refuses_by_key() {
 	assert!(Why.contains("no provider value"), "{Why}");
 
 	assert!(Why.contains("absent"), "{Why}");
+}
+
+#[test]
+fn nested_lexeme_expands_to_fixpoint() {
+	let Source = r#"fn f() -> i32 { T!(Or(T!(Or(Some(1), 0)), 2)) }"#;
+
+	let Out = Expand_Only(Source);
+
+	assert!(!Out.contains("T!("), "{Out}");
+
+	assert!(Has(&Out, "((Some(1)).unwrap_or(0)).unwrap_or(2)"), "{Out}");
+}
+
+#[test]
+fn qualified_lexeme_path_expands() {
+	let Source = r#"fn f() -> i32 { FactoryMacro::T!(Or(Some(1), 0)) }"#;
+
+	let Out = Expand_Only(Source);
+
+	assert!(!Out.contains("T!("), "{Out}");
+
+	assert!(!Out.contains("FactoryMacro"), "{Out}");
+
+	assert!(Has(&Out, "(Some(1)).unwrap_or(0)"), "{Out}");
+}
+
+#[test]
+fn build_emitter_writes_out_dir() {
+	let Root = std::env::temp_dir().join(format!("FactoryBuildProbe-{}", std::process::id()));
+
+	let Authored = Root.join("Authored");
+
+	let Out = Root.join("Out");
+
+	std::fs::create_dir_all(&Authored).expect("authored dir");
+
+	std::fs::write(
+		Authored.join("Library.rs"),
+		r#"pub fn f(Param:&serde_json::Value) -> &str {
+	T!(Param |> Key("value") |> Texted |> Or("fallback"))
+}"#,
+	)
+	.expect("authored file");
+
+	let Summary = Factory::Build::Fn(
+		Authored.to_str().expect("path"),
+		Out.to_str().expect("path"),
+		&["Library.rs"],
+	)
+	.expect("build expands");
+
+	assert!(Summary.Changed >= 1, "{Summary:?}");
+
+	let Generated = std::fs::read_to_string(Out.join("Factory/Library.rs")).expect("generated");
+
+	assert!(Has(&Generated, "(Param).get(\"value\")"), "{Generated}");
+
+	assert!(!Generated.contains("T!("), "{Generated}");
+
+	let _ = std::fs::remove_dir_all(&Root);
 }
 
 #[test]
