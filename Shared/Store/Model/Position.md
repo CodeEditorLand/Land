@@ -3,15 +3,15 @@
 # Store - Position
 
 revision: `working-tree`
-digest: `e8a460b04d0c35af5d9cea742753aa4437c44ac6ab57a52f4dc45d3965b48deb`
+digest: `8cda07999a718505cb66900eaa8ed95ba67ff281713aba8baf47547e9f9c80c4`
 
 | Family | Discovered | Modelled | Generated | Implemented | Gap |
 |---|---:|---:|---:|---:|---:|
 | `channels` | 57 | 57 | 0 | 0 | 57 |
 | `commands` | 3992 | 3992 | 9 | 9 | 3983 |
-| `events` | 5447 | 5447 | 0 | 0 | 5447 |
-| `machines` | 0 | 70 | 70 | 70 | 0 |
+| `events` | 5501 | 5501 | 0 | 0 | 5501 |
+| `machines` | 0 | 84 | 84 | 84 | 0 |
 | `proxies` | 172 | 172 | 0 | 0 | 172 |
 | `schemas` | 34077 | 34077 | 0 | 0 | 34077 |
-| `services` | 798 | 798 | 3 | 3 | 795 |
-| `statefamilies` | 342 | 342 | 0 | 0 | 342 |
+| `services` | 798 | 798 | 233 | 233 | 565 |
+| `statefamilies` | 356 | 356 | 0 | 0 | 356 |

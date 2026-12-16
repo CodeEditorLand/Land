@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `08482f4a53dc88fa5d5d47789af8df3178b410b6afa5f52d3a4c391de65e5e6c`
+digest: `2c9c9e753ddafb43ccafda605d47ad0351f601524aa89ade781c0b9dbfc8b55a`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -37,6 +37,7 @@ digest: `08482f4a53dc88fa5d5d47789af8df3178b410b6afa5f52d3a4c391de65e5e6c`
 | `Every_Port_Has_A_Lifecycle` | `Shared/Store::Port` | `Error` | every port names a machine whose transitions use only the port's hooks |
 | `Every_Read_Key_Is_Declared` | `Shared/Store::Env` | `Error` | every Land env key read by the source is declared in a .env.Land* file |
 | `Every_Round_Names_Input_And_State` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
+| `Every_StateFamily_Has_A_Machine` | `Shared/Store::StateFamily` | `Error` | every StateFamily derived from a machine names a machine that has transitions |
 | `Every_State_Enum_Is_Modelled` | `Shared/Store::StateFamily` | `Error` | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
 | `Every_State_Event_Is_Modelled` | `Shared/Store::Event` | `Error` | every Event row matches an onDid* member at its module and line in the pinned source |
 | `Every_Stub_Route_Has_A_Decision` | `Shared/Store::Route` | `Error` | every route in state Stub has a Decision row of kind Stub naming it |

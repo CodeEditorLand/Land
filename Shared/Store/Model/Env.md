@@ -3,7 +3,7 @@
 # Store - Env
 
 revision: `working-tree`
-digest: `7e3a6f14addf3b6712a2bbfd3e1e55bfa67c88b35e3398924348f9d4bda9ef9c`
+digest: `e1f14004b59a8ba2931f9c88fe884a39339ab7470f48fc139b0f59c4409326b2`
 
 | Key | Profiles | Value | Reader | Verdict |
 |---|---|---|---|---|
@@ -38,7 +38,7 @@ digest: `7e3a6f14addf3b6712a2bbfd3e1e55bfa67c88b35e3398924348f9d4bda9ef9c`
 | `ProductQuality` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `development` | `Element/Maintain/Source/Codegen/Identity/Generate.rs` | `Read` |
 | `ProductServerApplicationName` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `fiddee-server` | `Element/Maintain/Source/Codegen/Identity/Generate.rs` | `Read` |
 | `ProductUrlProtocol` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `fiddee` | `Element/Maintain/Source/Codegen/Identity/Generate.rs` | `Read` |
-| `ProductVersion` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | 1.118.0 | `Element/Cocoon/Source/Services/Handler/Extension/Host/EnsureVscodeAPI.ts` | `Read` |
+| `ProductVersion` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | 1.118.0 | `Element/Cocoon/Source/Services/Handler/Extension/Host/EnsureVSCodeAPI.ts` | `Read` |
 | `Record` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.Diagnostics",".env.Land.Production.PostHog"]` | 0 | `Element/Air/Source/Binary.rs` | `Read` |
 | `Replay` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | `false` | `Element/Common/Source/Transport/Retry/Decision.rs` | `Read` |
 | `Report` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | `true` | `Element/Air/Source/ApplicationState/ApplicationState.rs` | `Read` |
