@@ -187,7 +187,7 @@ redb = { version = "=5.0.1" }
 # --- Rust source trees -------------------------------------------------------
 # Lossless syntax trees: rowan and the rust-analyzer grammar built on it.
 Rowan = { path = "Dependency/Development/Dependency/rowan" }
-Syntax = { package = "syntax", path = "Dependency/Development/Dependency/rust-analyzer/crates/syntax" }
+syntax = { path = "Dependency/Development/Dependency/rust-analyzer/crates/syntax" }
 
 # --- Filesystem, walking and OS integration ----------------------------------
 arboard = { version = "3.6.1" }
