@@ -31,7 +31,7 @@ use bbtree::unsync::BBTreeMap;
 
 use crate::Table;
 
-crate::Family! {
+Family! {
 
 	Check,
 

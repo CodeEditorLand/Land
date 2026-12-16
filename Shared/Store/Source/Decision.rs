@@ -13,7 +13,7 @@
 //!
 //! - A decision without an id, subject, kind, reason or gate.
 
-crate::Family! {
+Family! {
 
 	Decision,
 

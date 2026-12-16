@@ -21,7 +21,7 @@
 //! - A terminal without an owner, kind, trigger or gate.
 //! - A cleanup step that is empty.
 
-crate::Family! {
+Family! {
 
 	Terminal,
 

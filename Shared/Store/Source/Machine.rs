@@ -21,7 +21,7 @@
 //! - A transition without a guard: refused at write.
 //! - A row that does not decode: reported with its key, never skipped.
 
-crate::Family! {
+Family! {
 
 	Machine,
 

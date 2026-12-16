@@ -25,6 +25,9 @@
 	dead_code
 )]
 
+#[macro_use]
+pub mod Family;
+
 pub mod Address;
 
 pub mod Ask;
@@ -79,7 +82,6 @@ pub mod Error;
 
 pub mod Event;
 
-pub mod Family;
 
 pub mod StateFamily;
 

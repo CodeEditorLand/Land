@@ -24,7 +24,7 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-crate::Family! {
+Family! {
 
 	Tree,
 

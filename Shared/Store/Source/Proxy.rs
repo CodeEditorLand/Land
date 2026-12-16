@@ -24,7 +24,7 @@ use Factory::T;
 
 use crate::Table;
 
-crate::Family! {
+Family! {
 
 	Proxy,
 

@@ -14,7 +14,7 @@
 //! - A round without an input digest or a state hash.
 //! - Round 0 (rounds count from 1).
 
-crate::Family! {
+Family! {
 
 	Round,
 

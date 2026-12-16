@@ -10,7 +10,7 @@
 //!
 //! Declared through `Family!` (`Projection: "mined"`).
 
-crate::Family! {
+Family! {
 
 	Mined,
 

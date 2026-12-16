@@ -15,7 +15,7 @@
 //! - A substitution without an id, boundary, contract, implementation or
 //!   verification.
 
-crate::Family! {
+Family! {
 
 	Substitution,
 

@@ -10,7 +10,7 @@
 //!
 //! Declared through `Family!` (`Projection: "adapters"`).
 
-crate::Family! {
+Family! {
 
 	Adapter,
 

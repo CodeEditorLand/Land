@@ -17,7 +17,7 @@
 //!
 //! - A row whose `Gap` is not `Discovered - Implemented` (saturating).
 
-crate::Family! {
+Family! {
 
 	Position,
 

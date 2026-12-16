@@ -10,7 +10,7 @@
 //!
 //! Declared through `Family!` (`Projection: "factkinds"`).
 
-crate::Family! {
+Family! {
 
 	FactKind,
 

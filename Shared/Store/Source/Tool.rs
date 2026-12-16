@@ -9,7 +9,7 @@
 //!
 //! Declared through `Family!` (`Projection: "tools"`).
 
-crate::Family! {
+Family! {
 
 	Tool,
 

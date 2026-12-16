@@ -20,7 +20,7 @@
 //!
 //! - A port without an id, hooks, contract or machine: refused at write.
 
-crate::Family! {
+Family! {
 
 	Port,
 

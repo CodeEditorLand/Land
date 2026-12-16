@@ -15,7 +15,7 @@
 
 use Factory::T;
 
-crate::Family! {
+Family! {
 
 	ExtensionPoint,
 

@@ -23,7 +23,7 @@
 //!   (the resolved policy is `Maintain`'s `Policy::Load`, which merges defaults
 //!   over the partial file).
 
-crate::Family! {
+Family! {
 
 	Policy,
 

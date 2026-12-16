@@ -14,7 +14,7 @@
 //!
 //! - An event without a service, a name, a signature or a module.
 
-crate::Family! {
+Family! {
 
 	Event,
 

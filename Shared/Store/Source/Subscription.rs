@@ -20,7 +20,7 @@
 //! - A subscription without a rail or consumer: refused at write.
 //! - A `Cfg` subscription without a flag name: refused at write.
 
-crate::Family! {
+Family! {
 
 	Subscription,
 

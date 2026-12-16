@@ -9,7 +9,7 @@
 //!
 //! Declared through `Family!` (`Projection: "candidates"`).
 
-crate::Family! {
+Family! {
 
 	Candidate,
 

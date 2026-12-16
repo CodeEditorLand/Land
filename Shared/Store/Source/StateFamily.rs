@@ -15,7 +15,7 @@
 //! - A state family without a name or a module.
 //! - A state family with no members.
 
-crate::Family! {
+Family! {
 
 	StateFamily,
 

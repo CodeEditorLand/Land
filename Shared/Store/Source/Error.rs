@@ -14,7 +14,7 @@
 //!
 //! - An error without a boundary, kind or code.
 
-crate::Family! {
+Family! {
 
 	Error,
 

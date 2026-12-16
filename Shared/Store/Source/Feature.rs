@@ -25,7 +25,7 @@ use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
 
-crate::Family! {
+Family! {
 
 	Feature,
 

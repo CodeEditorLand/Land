@@ -21,7 +21,7 @@
 //! - A selection without a composition: refused at write.
 //! - Reading when no selection exists: an explicit error naming the absent row.
 
-crate::Family! {
+Family! {
 
 	Selection,
 

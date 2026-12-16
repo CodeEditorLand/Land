@@ -14,7 +14,7 @@
 //!
 //! - A boundary without a service.
 
-crate::Family! {
+Family! {
 
 	Boundary,
 

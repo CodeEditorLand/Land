@@ -31,7 +31,7 @@ use redb::ReadableTable;
 
 use crate::Table;
 
-crate::Family! {
+Family! {
 
 	Change,
 

@@ -21,7 +21,7 @@
 //! - A missing inventory file: an empty derivation, never a guessed list.
 //! - A file that is not JSON or has no entry array: reported by name.
 
-crate::Family! {
+Family! {
 
 	Require,
 

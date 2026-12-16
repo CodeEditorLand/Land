@@ -19,7 +19,7 @@
 
 use std::{collections::BTreeSet, path::Path};
 
-crate::Family! {
+Family! {
 
 	Reducer,
 

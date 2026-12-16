@@ -15,7 +15,7 @@
 //!
 //! - A state without a family, an id or a content digest.
 
-crate::Family! {
+Family! {
 
 	State,
 

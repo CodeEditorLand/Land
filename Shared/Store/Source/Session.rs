@@ -8,7 +8,7 @@
 //!
 //! Declared through `Family!` (`Projection: "sessions"`).
 
-crate::Family! {
+Family! {
 
 	Session,
 

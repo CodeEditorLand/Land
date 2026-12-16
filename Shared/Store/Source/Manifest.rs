@@ -22,7 +22,7 @@
 
 use std::{collections::BTreeMap, path::Path};
 
-crate::Family! {
+Family! {
 
 	Manifest,
 

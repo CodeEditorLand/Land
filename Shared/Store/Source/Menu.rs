@@ -14,7 +14,7 @@
 
 use Factory::T;
 
-crate::Family! {
+Family! {
 
 	Menu,
 
