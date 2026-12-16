@@ -101,7 +101,7 @@ fn the_store_requirements_projection_is_current() {
 		let mut Machines = Store::Machine::Defaults();
 
 		for Port in Store::Port::Defaults() {
-			Machines.extend(Store::Port::Machine(&Port));
+			Machines.extend(Store::Port::Lifecycle(&Port));
 		}
 
 		Store::Machine::Write(&Store, &Machines).expect("writes machines");

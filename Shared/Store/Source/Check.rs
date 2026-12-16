@@ -175,7 +175,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Corpus_Redacted", "Shared/Store::Turn", &["Turn"], "no recorded turn carries a personal path (/Users/, /home/) in its args or output"),
 
-		("Every_Port_Has_A_Machine", "Shared/Store::Port", &["Port", "Machine"], "every port names a machine whose transitions use only the port's hooks"),
+		("Every_Port_Has_A_Lifecycle", "Shared/Store::Port", &["Port", "Machine"], "every port names a machine whose transitions use only the port's hooks"),
 
 		("Every_Tool_Names_Tables", "Shared/Store::Tool", &["Tool"], "every tool reads and writes only known tables or families"),
 	};
@@ -249,7 +249,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Policy_Current",
 		"Candidate_Admitted_Has_Digests",
 		"Corpus_Redacted",
-		"Every_Port_Has_A_Machine",
+		"Every_Port_Has_A_Lifecycle",
 		"Every_Tool_Names_Tables",
 		"Every_Stub_Route_Has_A_Decision",
 	]
@@ -1569,12 +1569,12 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Port in crate::Port::Read(Store).unwrap_or_default() {
 		let Attached:Vec<&crate::Machine::Type> = All_Machines
 			.iter()
-			.filter(|Each| Each.Machine == Port.Machine)
+			.filter(|Each| Each.Machine == Port.Lifecycle)
 			.collect();
 
 		if Attached.is_empty() {
 			Out.push(One(
-				"Every_Port_Has_A_Machine",
+				"Every_Port_Has_A_Lifecycle",
 				&Port.Id,
 				"Error",
 				"port names a machine with no transitions in the Machine table",
@@ -1586,12 +1586,12 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		for Each in Attached {
 			if !Port.Hooks.iter().any(|Hook| Hook == &Each.Event) {
 				Out.push(One(
-					"Every_Port_Has_A_Machine",
+					"Every_Port_Has_A_Lifecycle",
 					&Port.Id,
 					"Error",
 					&format!(
 						"machine `{}` uses event `{}` that is not a port hook",
-						Port.Machine, Each.Event
+						Port.Lifecycle, Each.Event
 					),
 				));
 			}

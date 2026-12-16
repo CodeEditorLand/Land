@@ -2,7 +2,7 @@
 //!
 //! ## What this is
 //!
-//! `Port` rows: `{ Id, Hooks, Contract, Machine }` - a stable set of hook names
+//! `Port` rows: `{ Id, Hooks, Contract, Lifecycle }` - a stable set of hook names
 //! (the lifecycle port) and the state machine that attaches to it. A hook is an
 //! event: the machine's transitions name the port's hooks, and the port itself
 //! never changes when the machine is improved or regenerated.
@@ -30,7 +30,7 @@ crate::Family! {
 		Id: String,
 		Hooks: Vec<String>,
 		Contract: String,
-		Machine: String,
+		Lifecycle: String,
 	},
 	Key: |Each: &Type| Each.Id.clone(),
 	Defaults: Defaults_Decl(),
@@ -38,16 +38,16 @@ crate::Family! {
 		if Each.Id.is_empty()
 			|| Each.Hooks.is_empty()
 			|| Each.Contract.is_empty()
-			|| Each.Machine.is_empty()
+			|| Each.Lifecycle.is_empty()
 		{
 			return Err(String::from(
-				"a port needs an id, hooks, contract and machine",
+				"a port needs an id, hooks, contract and lifecycle",
 			));
 		}
 
 		Ok(())
 	},
-	Message: "every port names its id, hooks, contract and the machine attached to it",
+	Message: "every port names its id, hooks, contract and the lifecycle attached to it",
 }
 
 /// The lifecycle port of the miner operating procedure.
@@ -69,7 +69,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			"a hook is an event; the state machine attached to the port owns the transitions, the port never changes",
 		),
 
-		Machine:String::from("Procedure/Miner"),
+		Lifecycle:String::from("Procedure/Miner"),
 	}]
 }
 
@@ -88,7 +88,7 @@ fn Cap(S:&str) -> String {
 /// Derive the procedure's state machine from the port's hooks: `Idle` enters the
 /// first hook's state, the hooks chain in order, the last loops back to the
 /// first (`settle` then `begin`), and every state retires to `Retired`.
-pub fn Machine(Port:&Type) -> Vec<crate::Machine::Type> {
+pub fn Lifecycle(Port:&Type) -> Vec<crate::Machine::Type> {
 	let mut Out:Vec<crate::Machine::Type> = Vec::new();
 
 	let Hooks:Vec<String> = Port
@@ -105,7 +105,7 @@ pub fn Machine(Port:&Type) -> Vec<crate::Machine::Type> {
 	let First = Cap(&Hooks[0]);
 
 	Out.push(crate::Machine::Type {
-		Machine:Port.Machine.clone(),
+		Machine:Port.Lifecycle.clone(),
 
 		From:String::from("Idle"),
 
@@ -126,7 +126,7 @@ pub fn Machine(Port:&Type) -> Vec<crate::Machine::Type> {
 		};
 
 		Out.push(crate::Machine::Type {
-			Machine:Port.Machine.clone(),
+			Machine:Port.Lifecycle.clone(),
 
 			From,
 
@@ -147,7 +147,7 @@ pub fn Machine(Port:&Type) -> Vec<crate::Machine::Type> {
 
 		for Source in Sources {
 			Out.push(crate::Machine::Type {
-				Machine:Port.Machine.clone(),
+				Machine:Port.Lifecycle.clone(),
 
 				From:Source,
 
