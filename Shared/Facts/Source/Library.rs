@@ -218,28 +218,28 @@ mod Requirements_Test {
 	];
 
 	fn Records() -> Vec<Store::Requirement::Type> {
-		Specs
-			.iter()
-			.map(|(Id, Subject, Predicate, Expected, Gate)| {
-				Store::Requirement::Type {
-					Element:String::from("Facts"),
+		T!(
+			Specs
+				|> Mapped(|(Id, Subject, Predicate, Expected, Gate)| {
+					Store::Requirement::Type {
+						Element:String::from("Facts"),
 
-					Id:Id.to_string(),
+						Id:Id.to_string(),
 
-					Subject:Subject.to_string(),
+						Subject:Subject.to_string(),
 
-					Predicate:Predicate.to_string(),
+						Predicate:Predicate.to_string(),
 
-					Expected:Expected.to_string(),
+						Expected:Expected.to_string(),
 
-					Gate:Gate.to_string(),
+						Gate:Gate.to_string(),
 
-					Source:String::from("plan:Facts:Requirements"),
+						Source:String::from("plan:Facts:Requirements"),
 
-					Status:String::from("Declared"),
-				}
-			})
-			.collect()
+						Status:String::from("Declared"),
+					}
+				})
+		)
 	}
 
 	#[test]

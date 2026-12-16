@@ -158,4 +158,14 @@ L! {
 	shape Mapped_Into(Items, Fn) = Items |> Into |> Map(Fn) |> Collect;
 
 	shape Counted(Items, Predicate) = Items |> Iterate |> Filtered(Predicate) |> Count;
+
+	// Anyhow policy: crates that return `anyhow::Result` keep their message
+	// and wrap the error as an `anyhow::Error` instead of a formatted String.
+	shape Try_Anyhow(Value, Message) = quote {
+		(#Value).map_err(|Each| ::anyhow::anyhow!(#Message, Each))
+	};
+
+	shape Require_Anyhow(Value, Message) = quote {
+		(#Value).ok_or_else(|| ::anyhow::anyhow!(#Message))
+	};
 }
