@@ -10,4 +10,5 @@ name = "REPL"
 path = "Source/Library.rs"
 
 [dependencies]
+FactoryMacro = { path = "../Factory/Macro" }
 serde_json = { workspace = true }

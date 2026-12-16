@@ -21,6 +21,8 @@
 //! - A blocking emit: the POST runs on its own thread with short timeouts.
 //! - A second toggle: `Set` is the one switch, flipped by `telemetry on|off`.
 
+use FactoryMacro::T;
+
 use std::{
 	collections::hash_map::DefaultHasher,
 	hash::{Hash, Hasher},
@@ -76,7 +78,7 @@ pub fn Enabled() -> bool {
 		0 => false,
 
 		_ => {
-			match std::env::var("REPLTelemetry").ok().as_deref() {
+			match T!(std::env::var("REPLTelemetry") |> Ok).as_deref() {
 				Some("on") | Some("true") | Some("1") => true,
 
 				_ => false,
@@ -90,7 +92,7 @@ pub fn Enabled() -> bool {
 pub fn Endpoint() -> String {
 	let Store = ENDPOINT.get_or_init(|| Mutex::new(Resolve_Endpoint()));
 
-	let Guard = Store.lock().unwrap_or_else(|Each| Each.into_inner());
+	let Guard = T!(Locked(Store));
 
 	Guard.clone()
 }
@@ -105,7 +107,7 @@ pub fn Set_Endpoint(URL:&str) -> Result<(), String> {
 
 	let Store = ENDPOINT.get_or_init(|| Mutex::new(Resolve_Endpoint()));
 
-	let mut Guard = Store.lock().unwrap_or_else(|Each| Each.into_inner());
+	let mut Guard = T!(Locked(Store));
 
 	*Guard = URL.to_string();
 
@@ -492,8 +494,7 @@ pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
 pub fn Flush() {
 	if let Some(Mutex) = PENDING.get() {
 		let Handles:Vec<std::thread::JoinHandle<()>> = {
-			let mut Guard =
-				Mutex.lock().unwrap_or_else(|Each| Each.into_inner());
+			let mut Guard = T!(Locked(Mutex));
 
 			Guard.drain(..).collect()
 		};
@@ -508,7 +509,7 @@ pub fn Flush() {
 fn Spawn<Job:FnOnce() + Send + 'static>(Job:Job) {
 	let Mutex = PENDING.get_or_init(|| Mutex::new(Vec::new()));
 
-	let mut Guard = Mutex.lock().unwrap_or_else(|Each| Each.into_inner());
+	let mut Guard = T!(Locked(Mutex));
 
 	Guard.retain(|Each| !Each.is_finished());
 
@@ -517,7 +518,7 @@ fn Spawn<Job:FnOnce() + Send + 'static>(Job:Job) {
 
 /// One raw HTTP POST to the collector; returns whether it succeeded.
 fn Post(Base:&str, Path:&str, Body:&str) -> bool {
-	let WithoutScheme = Base.strip_prefix("http://").unwrap_or(Base);
+	let WithoutScheme = T!(Base.strip_prefix("http://") |> Or(Base));
 
 	let HostPort = match WithoutScheme.split_once('/') {
 		Some((Host, _)) => Host,
@@ -601,8 +602,10 @@ fn Next() -> u64 {
 
 /// Wall-clock nanoseconds since the Unix epoch.
 fn Now() -> u64 {
-	SystemTime::now()
-		.duration_since(UNIX_EPOCH)
-		.map(|Each| Each.as_nanos() as u64)
-		.unwrap_or(0)
+	T!(
+		SystemTime::now()
+			|> Since(UNIX_EPOCH)
+			|> Map(|Each| Each.as_nanos() as u64)
+			|> Or(0)
+	)
 }

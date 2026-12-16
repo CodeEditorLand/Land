@@ -5,6 +5,8 @@
 
 use std::{sync::Mutex, time::Duration};
 
+use FactoryMacro::T;
+
 use crate::Telemetry;
 
 /// One lock for every test that reads or writes the process-global switches.
@@ -12,7 +14,7 @@ static Lock:Mutex<()> = Mutex::new(());
 
 #[test]
 fn set_controls_enabled() {
-	let _Guard = Lock.lock().unwrap_or_else(|Each| Each.into_inner());
+	let _Guard = T!(Locked(Lock));
 
 	Telemetry::Set(true);
 
@@ -25,7 +27,7 @@ fn set_controls_enabled() {
 
 #[test]
 fn endpoint_trims_and_refuses_empty() {
-	let _Guard = Lock.lock().unwrap_or_else(|Each| Each.into_inner());
+	let _Guard = T!(Locked(Lock));
 
 	assert!(
 		Telemetry::Set_Endpoint("  http://127.0.0.1:4318/  ").is_ok(),
@@ -43,7 +45,7 @@ fn endpoint_trims_and_refuses_empty() {
 
 #[test]
 fn record_is_ignored_when_disabled() {
-	let _Guard = Lock.lock().unwrap_or_else(|Each| Each.into_inner());
+	let _Guard = T!(Locked(Lock));
 
 	Telemetry::Set(false);
 
