@@ -20,9 +20,9 @@
 //! - A product dependency: this crate lives under `Container/` and is built
 //!   only for the internal compose stack.
 
-use std::sync::{Mutex, OnceLock};
+use std::sync::OnceLock;
 
-use bbtree::unsync::BBTreeMap;
+use bbtree::BBTreeMap;
 use serde_json::Value;
 use tokio::sync::broadcast;
 use topcoat::{
@@ -99,7 +99,7 @@ struct Session {
 }
 
 struct Hub {
-	Sessions:Mutex<BBTreeMap<String, Session>>,
+	Sessions:BBTreeMap<String, Session>,
 
 	Notify:broadcast::Sender<()>,
 }
@@ -110,7 +110,7 @@ fn Shared() -> &'static Hub {
 	HUB.get_or_init(|| {
 		let (Notify, _) = broadcast::channel(64);
 
-		Hub { Sessions:Mutex::new(BBTreeMap::new()), Notify }
+		Hub { Sessions:BBTreeMap::new(), Notify }
 	})
 }
 
@@ -155,9 +155,6 @@ fn Nano(Value:&Value) -> u64 {
 fn Ingest_Logs(Parsed:&Value) {
 	let Hub = Shared();
 
-	let mut Sessions =
-		Hub.Sessions.lock().unwrap_or_else(|Each| Each.into_inner());
-
 	if let Some(Resources) = Parsed["resourceLogs"].as_array() {
 		for Resource in Resources {
 			let Name = Service(&Resource["resource"]);
@@ -177,46 +174,50 @@ fn Ingest_Logs(Parsed:&Value) {
 								false => Trace.clone(),
 							};
 
-							let Entry = Sessions.entry(Key).or_default();
+							let _ = Hub.Sessions.update_or_insert(
+								Key,
+								Session::default(),
+								|_, Entry, _| {
+									if Entry.Service.is_empty() {
+										Entry.Service = Name.clone();
+									}
 
-							if Entry.Service.is_empty() {
-								Entry.Service = Name.clone();
-							}
+									let Time = Nano(&Record["timeUnixNano"]);
 
-							let Time = Nano(&Record["timeUnixNano"]);
+									if Entry.Start == 0 || Time < Entry.Start {
+										Entry.Start = Time;
+									}
 
-							if Entry.Start == 0 || Time < Entry.Start {
-								Entry.Start = Time;
-							}
+									if Time > Entry.End {
+										Entry.End = Time;
+									}
 
-							if Time > Entry.End {
-								Entry.End = Time;
-							}
+									Entry.Logs.push(LogRow {
+										Service:Name.clone(),
 
-							Entry.Logs.push(LogRow {
-								Service:Name.clone(),
+										Body:Record["body"]["stringValue"]
+											.as_str()
+											.unwrap_or("")
+											.to_string(),
 
-								Body:Record["body"]["stringValue"]
-									.as_str()
-									.unwrap_or("")
-									.to_string(),
+										Severity:Record["severityText"]
+											.as_str()
+											.unwrap_or("INFO")
+											.to_string(),
 
-								Severity:Record["severityText"]
-									.as_str()
-									.unwrap_or("INFO")
-									.to_string(),
+										Time,
 
-								Time,
+										Trace,
 
-								Trace,
+										Span:Record["spanId"]
+											.as_str()
+											.unwrap_or("")
+											.to_string(),
 
-								Span:Record["spanId"]
-									.as_str()
-									.unwrap_or("")
-									.to_string(),
-
-								Attributes:Attrs(&Record["attributes"]),
-							});
+										Attributes:Attrs(&Record["attributes"]),
+									});
+								},
+							);
 						}
 					}
 				}
@@ -224,16 +225,11 @@ fn Ingest_Logs(Parsed:&Value) {
 		}
 	}
 
-	drop(Sessions);
-
 	let _ = Hub.Notify.send(());
 }
 
 fn Ingest_Spans(Parsed:&Value) {
 	let Hub = Shared();
-
-	let mut Sessions =
-		Hub.Sessions.lock().unwrap_or_else(|Each| Each.into_inner());
 
 	if let Some(Resources) = Parsed["resourceSpans"].as_array() {
 		for Resource in Resources {
@@ -296,33 +292,35 @@ fn Ingest_Spans(Parsed:&Value) {
 								false => Trace.clone(),
 							};
 
-							let Entry = Sessions.entry(Key).or_default();
+							let _ = Hub.Sessions.update_or_insert(
+								Key,
+								Session::default(),
+								|_, Entry, _| {
+									if Entry.Service.is_empty() {
+										Entry.Service = Name.clone();
+									}
 
-							if Entry.Service.is_empty() {
-								Entry.Service = Name.clone();
-							}
+									if Entry.Start == 0 || Start < Entry.Start {
+										Entry.Start = Start;
+									}
 
-							if Entry.Start == 0 || Start < Entry.Start {
-								Entry.Start = Start;
-							}
+									if End > Entry.End {
+										Entry.End = End;
+									}
 
-							if End > Entry.End {
-								Entry.End = End;
-							}
+									if Row.Name == "repl.session" {
+										Entry.Root = Some(Row.clone());
+									}
 
-							if Row.Name == "repl.session" {
-								Entry.Root = Some(Row.clone());
-							}
-
-							Entry.Spans.push(Row);
+									Entry.Spans.push(Row);
+								},
+							);
 						}
 					}
 				}
 			}
 		}
 	}
-
-	drop(Sessions);
 
 	let _ = Hub.Notify.send(());
 }
@@ -1588,11 +1586,11 @@ async fn home(cx:&Cx) -> Result<impl View> {
 					let mut Changed = Hub.Notify.subscribe();
 
 					loop {
-						let Snapshot:Vec<Session> = {
-							let Sessions = Hub.Sessions.lock().unwrap_or_else(|Each| Each.into_inner());
-
-							Sessions.values().cloned().collect()
-						};
+						let Snapshot:Vec<Session> = Hub
+							.Sessions
+							.range_cloned::<String, _>(..)
+							.map(|(_, Session)| Session)
+							.collect();
 
 						let mut Ordered:Vec<Session> = Snapshot
 							.iter()
