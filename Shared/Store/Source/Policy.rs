@@ -86,9 +86,12 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		.and_then(|Each| Each.get("roots"))
 		.and_then(::serde_json::Value::as_array)
 		|> Map(|Each| {
-			Each.iter()
-				.filter_map(|One| One.as_str().map(String::from))
-				.collect()
+			T!(
+				Each
+					|> Iterate
+					|> Filtered_Map(|One| One.as_str().map(String::from))
+					|> Collect
+			)
 		})
 		|> Default);
 
