@@ -38,6 +38,8 @@ use crate::{
 	Provider::{Empty, Provider},
 };
 
+pub mod Bind;
+
 /// Expand one authored source string into ordinary Rust source.
 pub fn Fn(Source:&str, Local:&[Table], Path:&str) -> Result<String, String> {
 	With(Source, Local, Path, &Empty)
@@ -117,7 +119,7 @@ fn Rewrite(
 
 			let Pieces = From_Group(&Group);
 
-			let Expanded = Expand_Pieces(Table, &Pieces.Pieces, Provider)
+			let Expanded = Bind::Expand(Table, &Pieces.Pieces, Provider)
 				.map_err(|Why| {
 					format!("{Path}: {Name}! at token {Start}: {Why}")
 				})?;
@@ -241,8 +243,6 @@ fn L_At(Tokens:&[Pm_Tree], Start:usize) -> Option<(usize, usize)> {
 	}
 }
 
-/// Expand one lexeme call, resolving a whole-call `Bind("key")` through the
-/// provider first.
 /// Whether any lexeme macro call remains in a token stream.
 fn Has_Lexeme(Stream:&Stream, Local:&BTreeMap<String, &Table>) -> bool {
 	let Tokens:Vec<Pm_Tree> = Stream.clone().into_iter().collect();
@@ -266,85 +266,3 @@ fn Has_Lexeme(Stream:&Stream, Local:&BTreeMap<String, &Table>) -> bool {
 	false
 }
 
-fn Expand_Pieces(
-	Table:&Table,
-
-	Pieces:&[Piece],
-
-	Provider:&dyn Provider,
-) -> Result<Vec<Piece>, String> {
-	if let Some(Key) = Bind_Key(Pieces)? {
-		return match Provider.Resolve(&Key)? {
-			Some(Value) => Ok(Value),
-
-			None => Err(format!("no provider value for `Bind(\"{Key}\")`")),
-		};
-	}
-
-	Table.Expand(Pieces)
-}
-
-/// Extract the key from a whole-call `Bind("key")`, if that is the call.
-fn Bind_Key(Pieces:&[Piece]) -> Result<Option<String>, String> {
-	let Significant:Vec<&Piece> = Pieces
-		.iter()
-		.filter(|Each| {
-			match Each {
-				Piece::Leaf(Leaf) => !Leaf.Trivia(),
-
-				Piece::Group(_) => true,
-			}
-		})
-		.collect();
-
-	let Name = match Significant.first() {
-		Some(Piece::Leaf(Leaf)) if Leaf.Is_Ident() => Leaf.Text.as_str(),
-
-		_ => return Ok(None),
-	};
-
-	if Name != "Bind" {
-		return Ok(None);
-	}
-
-	let Group = match Significant.get(1) {
-		Some(Piece::Group(Group))
-			if matches!(Group.Delimiter, Delimiter::Parenthesis) =>
-		{
-			Group
-		},
-
-		_ => {
-			return Err(String::from(
-				"`Bind` expects one parenthesised string key",
-			));
-		},
-	};
-
-	let Inner:Vec<&Piece> = Group
-		.Pieces
-		.iter()
-		.filter(|Each| {
-			match Each {
-				Piece::Leaf(Leaf) => !Leaf.Trivia(),
-
-				Piece::Group(_) => true,
-			}
-		})
-		.collect();
-
-	let Text = match Inner.as_slice() {
-		[Piece::Leaf(Leaf)] if Leaf.Is_Literal() => Leaf.Text.as_str(),
-
-		_ => {
-			return Err(String::from("`Bind` expects one string literal key"));
-		},
-	};
-
-	let Key = Text
-		.strip_prefix('"')
-		.and_then(|Each| Each.strip_suffix('"'))
-		.ok_or_else(|| String::from("`Bind` expects a string literal key"))?;
-
-	Ok(Some(Key.to_string()))
-}
