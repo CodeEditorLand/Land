@@ -81,6 +81,12 @@ macro_rules! Rows {
 
 fn Defaults_Decl() -> Vec<Type> {
 	Rows! {
+		("Tree::Derive", "Store", "Reduce", &["Service", "Channel", "Proxy", "Schema", "Command", "Condition", "Event", "StateFamily", "Keybinding", "ExtensionPoint", "Menu"], &["Tree"]),
+
+		("Capability::Derive", "Store", "Reduce", &["Tree"], &["Capability"]),
+
+		("Subscription::Derive", "Store", "Reduce", &["Capability"], &["Subscription"]),
+
 		("Rail::Reduce", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection"], &["Rail", "Touch", "Reduction"]),
 
 		("Manifest::Derive_From_Rails", "Store", "Reduce", &["Rail", "Capability", "Route", "Composition"], &["Manifest"]),
@@ -105,6 +111,87 @@ fn Defaults_Decl() -> Vec<Type> {
 /// is refused too.
 pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 	match Id {
+		"Tree::Derive" => {
+			let Rows = crate::Tree::Derive(Store)?;
+
+			crate::Tree::Write(Store, &Rows)?;
+
+			let Digest = crate::Model::Digest_Of(
+				&Rows
+					.iter()
+					.map(|Each| format!("{}|{}|{}", Each.Id, Each.Element, Each.Services))
+					.collect::<Vec<_>>()
+					.join(";"),
+			);
+
+			let Seq =
+				crate::Reduction::Append(Store, "Tree::Derive", &Digest, &[])?;
+
+			Ok(format!(
+				"derive Tree::Derive -> {} tree(s), reduction {:?}",
+				Rows.len(),
+				Seq
+			))
+		},
+
+		"Capability::Derive" => {
+			let Rows = crate::Capability::Derive(Store)?;
+
+			crate::Capability::Write(Store, &Rows)?;
+
+			let Digest = crate::Model::Digest_Of(
+				&Rows
+					.iter()
+					.map(|Each| format!("{}|{}|{}", Each.Id, Each.Feature, Each.Tree))
+					.collect::<Vec<_>>()
+					.join(";"),
+			);
+
+			let Seq = crate::Reduction::Append(
+				Store,
+				"Capability::Derive",
+				&Digest,
+				&[],
+			)?;
+
+			Ok(format!(
+				"derive Capability::Derive -> {} capability(ies), reduction {:?}",
+				Rows.len(),
+				Seq
+			))
+		},
+
+		"Subscription::Derive" => {
+			let Capabilities = crate::Capability::Read(Store)?;
+
+			let Rows = crate::Subscription::Derive(&Capabilities);
+
+			crate::Subscription::Write(Store, &Rows)?;
+
+			let Digest = crate::Model::Digest_Of(
+				&Rows
+					.iter()
+					.map(|Each| {
+						format!("{}|{}|{}|{}", Each.Id, Each.Rail, Each.Consumer, Each.Detail)
+					})
+					.collect::<Vec<_>>()
+					.join(";"),
+			);
+
+			let Seq = crate::Reduction::Append(
+				Store,
+				"Subscription::Derive",
+				&Digest,
+				&[],
+			)?;
+
+			Ok(format!(
+				"derive Subscription::Derive -> {} subscription(s), reduction {:?}",
+				Rows.len(),
+				Seq
+			))
+		},
+
 		"Rail::Reduce" => {
 			let Active = crate::Selection::Active(Store)?;
 

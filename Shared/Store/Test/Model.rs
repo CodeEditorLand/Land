@@ -120,8 +120,30 @@ fn the_store_requirements_projection_is_current() {
 		Store::Model::Gate(CrateDir, "States.md", &Text)
 			.expect("the states projection is current");
 
-		// Capabilities, compositions and the expected compile manifest.
-		Store::Capability::Write(&Store, &Store::Capability::Defaults())
+		// Trees, capabilities, compositions and the expected compile manifest.
+		let Trees = Store::Tree::Derive(&Store).expect("derives trees");
+
+		Store::Tree::Write(&Store, &Trees).expect("writes trees");
+
+		let Tree_Rows = Store::Tree::Json_Rows(&Store).expect("reads trees");
+
+		let Text = Store::Model::Family(
+			"Store",
+			"working-tree",
+			&Store::Tree::Descriptor(),
+			&Tree_Rows,
+		);
+
+		Store::Model::Write(CrateDir, "Trees.md", &Text)
+			.expect("writes trees projection");
+
+		Store::Model::Gate(CrateDir, "Trees.md", &Text)
+			.expect("the trees projection is current");
+
+		let Derived =
+			Store::Capability::Derive(&Store).expect("derives capabilities");
+
+		Store::Capability::Write(&Store, &Derived)
 			.expect("writes capabilities");
 
 		let Capabilities =
@@ -206,7 +228,9 @@ fn the_store_requirements_projection_is_current() {
 		Store::Selection::Write(&Store, &Store::Selection::Defaults())
 			.expect("writes selections");
 
-		Store::Subscription::Write(&Store, &Store::Subscription::Defaults())
+		let Subscriptions = Store::Subscription::Derive(&Capabilities);
+
+		Store::Subscription::Write(&Store, &Subscriptions)
 			.expect("writes subscriptions");
 
 		let Active =
@@ -335,6 +359,9 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Keys::Write(&Store, &Keys).expect("writes keys");
 
+		Store::Reducer::Write(&Store, &Store::Reducer::Defaults())
+			.expect("writes reducers before checks");
+
 		let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
 
 		assert!(Diagnostics.is_empty(), "checks must pass: {Diagnostics:?}");
@@ -390,6 +417,9 @@ fn the_store_requirements_projection_is_current() {
 		assert_eq!(
 			Order,
 			vec![
+				"Tree::Derive",
+				"Capability::Derive",
+				"Subscription::Derive",
 				"Rail::Reduce",
 				"Manifest::Derive_From_Rails",
 				"Feature::Derive",
