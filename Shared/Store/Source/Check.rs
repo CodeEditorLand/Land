@@ -131,6 +131,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Round_Names_Input_And_State", "Shared/Store::Round", &["Round"], "every round names its input digest and state hash"),
 		("Every_Family_Has_A_Reference", "Shared/Store::Reference", &["Reference"], "every family names a reference model or an explicit none with a reason"),
 		("Every_Family_Is_Converted", "Shared/Store::Family", &["Family"], "no Store family module hand-rolls Write/Read outside Family!"),
+		("Every_Family_Has_A_Digest", "Shared/Store::Family", &["Family"], "every non-empty family records Metadata/<Family>/digest equal to its table digest"),
 		("Every_Derived_Key_Has_An_Evaluator", "Shared/Store::Derived", &["Family"], "every derived key family has an evaluator in Derived::Eval"),
 
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
@@ -206,6 +207,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_Round_Names_Input_And_State",
 		"Every_Family_Has_A_Reference",
 		"Every_Family_Is_Converted",
+		"Every_Family_Has_A_Digest",
 		"Every_Derived_Key_Has_An_Evaluator",
 		"Every_Family_Has_A_Consistent_Check",
 		"Every_Check_Has_An_Evaluator",
@@ -1205,6 +1207,37 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					));
 				}
 			}
+		}
+	}
+
+	// Every non-empty family records its canonical digest in Metadata.
+	for One in crate::Family::All() {
+		let Rows = (One.Count)(Store).unwrap_or(0);
+
+		if Rows == 0 {
+			continue;
+		}
+
+		let Actual = crate::Family::Table_Digest(Store, One.Name).unwrap_or_default();
+
+		match crate::Family::Stored_Digest(Store, One.Name).unwrap_or(None) {
+			Some(Stored) if Stored == Actual => {}
+
+			Some(Stored) => Out.push(One(
+				"Every_Family_Has_A_Digest",
+				One.Name,
+				"Error",
+				&format!(
+					"stored digest {Stored} differs from table digest {Actual}"
+				),
+			)),
+
+			None => Out.push(One(
+				"Every_Family_Has_A_Digest",
+				One.Name,
+				"Error",
+				"family has rows but records no Metadata/<Family>/digest",
+			)),
 		}
 	}
 

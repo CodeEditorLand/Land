@@ -550,3 +550,29 @@ pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 
 	Ok(Digest_Rows(Rows))
 }
+
+/// The digest recorded for a family in `Metadata/<Family>/digest`, if any.
+pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
+	let Inner = crate::Open::Read(Store)?;
+
+	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
+
+	let Meta = match Read.open_table(crate::Table::Metadata) {
+		Ok(Each) => Each,
+
+		Err(_) => return Ok(None),
+	};
+
+	let Key = format!("Metadata/{Name}/digest");
+
+	match Meta.get(Key.as_str()).map_err(|Each| format!("{Each}"))? {
+		Some(Value) => {
+			let Json:serde_json::Value =
+				serde_json::from_slice(Value.value()).map_err(|Each| format!("{Each}"))?;
+
+			Ok(Json.get("Digest").and_then(|Each| Each.as_str()).map(|Each| Each.to_string()))
+		},
+
+		None => Ok(None),
+	}
+}
