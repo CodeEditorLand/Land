@@ -96,6 +96,42 @@ fn the_tree_path_parser_refuses_odd_modules() {
 }
 
 #[test]
+fn every_family_descriptor_is_well_formed() {
+	let Fixture = Fixture::New("families");
+
+	let Store = Fixture.Store();
+
+	Store::Open::Write(&Store).expect("creates the scratch store");
+
+	let Families = Store::Family::All();
+
+	assert!(!Families.is_empty(), "the registry has families");
+
+	let mut Seen = std::collections::BTreeSet::new();
+
+	for One in Families {
+		assert!(!One.Name.is_empty(), "family name");
+
+		assert!(!One.Title.is_empty(), "{} title", One.Name);
+
+		assert!(!One.Fields.is_empty(), "{} fields", One.Name);
+
+		assert!(
+			One.Check.ends_with("_Consistent"),
+			"{} check `{}`",
+			One.Name,
+			One.Check
+		);
+
+		assert!(Seen.insert(One.Name), "duplicate family `{}`", One.Name);
+
+		assert!((One.Count)(&Store).is_ok(), "{} count", One.Name);
+
+		assert!((One.Ids)(&Store).is_ok(), "{} ids", One.Name);
+	}
+}
+
+#[test]
 fn the_turns_append_and_export() {
 	let Fixture = Fixture::New("turn");
 

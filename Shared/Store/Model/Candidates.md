@@ -3,14 +3,14 @@
 # Store - Candidates
 
 revision: `working-tree`
-digest: `5c05d1e07874074b7c90f76b0711634681695ceee58517b05969a70f8890f4a9`
+digest: `c6aca87ad6ef0c8e9580b10ef92295cd1922981782547801e34dc6bb705e60d1`
 
 | Id | Subject | Kind | Phase | Score | Why | Evidence | Gate | Status | Tool | Input | Output |
 |---|---|---|---|---:|---|---|---|---|---|---|---|
 | `action-register` | `registerAction` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
 | `config-register` | `registerConfiguration` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
 | `contrib-viewcontainer` | `registerViewContainer` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `contrib-workbench` | `registerWorkbenchContribution2` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
+| `contrib-workbench` | `registerWorkbenchContribution2` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Admitted` | `review` | `06eba2eb62d46e221f93d49b85ccb9bf5f5170b60520f9280e3f7c9737dc76e5` | `06eba2eb62d46e221f93d49b85ccb9bf5f5170b60520f9280e3f7c9737dc76e5` |
 | `extension-feature-register` | `registerExtensionFeature` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
 | `participant-register` | `registerParticipant` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
 | `terminal-action` | `registerTerminalAction` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |

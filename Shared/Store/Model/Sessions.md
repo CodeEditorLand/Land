@@ -3,7 +3,7 @@
 # Store - Sessions
 
 revision: `working-tree`
-digest: `467c1f83831bd219856d092094ace4d0be82fba584daa60264d623743a8900d4`
+digest: `8fd8b36cb25595e80e169628ca94332177d0b38f99fa1ee70dce7cddecf7df26`
 
 | Id | Started | Ended | Revision | Selection |
 |---|---|---|---|---|
@@ -20,3 +20,4 @@ digest: `467c1f83831bd219856d092094ace4d0be82fba584daa60264d623743a8900d4`
 | `session-1797397268` | `session-1797397268` | `session-1797397268` | - | `Desktop+Sky` |
 | `session-1797397311` | `session-1797397311` | `session-1797397311` | - | `Desktop+Sky` |
 | `session-1797397342` | `session-1797397342` | `session-1797397342` | - | `Desktop+Sky` |
+| `session-1797397717` | `session-1797397717` | `session-1797397717` | - | `Desktop+Sky` |

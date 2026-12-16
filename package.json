@@ -23,7 +23,8 @@
 		"Format": "cargo run -p Maintain -- Format",
 		"Hooks": "cargo run -q -p Maintain -- Repository Hooks",
 		"Run": "turbo run Run --framework-inference=false",
-		"TypeCheck": "turbo run type-check --framework-inference=false",
+		"Test": "turbo run test --framework-inference=false --filter=@codeeditorland/*",
+		"TypeCheck": "turbo run type-check --framework-inference=false --filter=@codeeditorland/*",
 		"Update": "cargo run -p Maintain -- Update",
 		"prepublishOnly": "turbo run prepublishOnly --framework-inference=false"
 	},

@@ -269,6 +269,10 @@
 			"outputLogs": "new-only",
 			"outputs": ["Target/**"]
 		},
+		"test": {
+			"cache": true,
+			"outputs": []
+		},
 		"type-check": {
 			"cache": true,
 			"outputs": []

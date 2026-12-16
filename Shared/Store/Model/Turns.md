@@ -3,7 +3,7 @@
 # Store - Turns
 
 revision: `working-tree`
-digest: `df2f1fdcbe349e4d57a20f7acafa9359f677892a58b182562b8d18c4e8b7c018`
+digest: `a4f6c2212c80938319f79dc21544a20d83ad3d72f240a0a146ac49f7579aec46`
 
 | Session | Seq | Side | Form | Args | Input_Digest | Output_Digest | Output | Wrote | Verdict |
 |---|---:|---|---|---|---|---|---|---|---|
@@ -72,3 +72,6 @@ digest: `df2f1fdcbe349e4d57a20f7acafa9359f677892a58b182562b8d18c4e8b7c018`
 | `session-1797397311` | 2 | `Model` | `check` | `[]` | `8da39d630d5dadc3cb5b7cb448c0a695de7af0c90bc0cce4a93ef7104d3c9f66` | `8da39d630d5dadc3cb5b7cb448c0a695de7af0c90bc0cce4a93ef7104d3c9f66` | - | `[]` | `ok` |
 | `session-1797397342` | 1 | `Model` | `reduce` | `["Keys::Collect"]` | `06954395ee242dc8cb24e35d7ec68f5fa41f5cc17e697ce49eb368392471fd6f` | `06954395ee242dc8cb24e35d7ec68f5fa41f5cc17e697ce49eb368392471fd6f` | - | `[]` | `ok` |
 | `session-1797397342` | 2 | `Model` | `check` | `[]` | `3a1639dc464e779fb9ed151e6ce7aeb3f51b32929cb8cc6717558963ed9842f9` | `3a1639dc464e779fb9ed151e6ce7aeb3f51b32929cb8cc6717558963ed9842f9` | - | `[]` | `ok` |
+| `session-1797397717` | 1 | `Model` | `admit` | `["contrib-workbench"]` | `06eba2eb62d46e221f93d49b85ccb9bf5f5170b60520f9280e3f7c9737dc76e5` | `06eba2eb62d46e221f93d49b85ccb9bf5f5170b60520f9280e3f7c9737dc76e5` | - | `[]` | `ok` |
+| `session-1797397717` | 2 | `Model` | `check` | `[]` | `6151c5cfa4a47981e4cba106506b456f6c23956d48640cbf02a051255d4fbd26` | `6151c5cfa4a47981e4cba106506b456f6c23956d48640cbf02a051255d4fbd26` | - | `[]` | `ok` |
+| `session-1797397717` | 3 | `Model` | `review` | `[]` | `e7065756878652aa95e9b6a1254432894a1d17bb314145096381df531207b427` | `e7065756878652aa95e9b6a1254432894a1d17bb314145096381df531207b427` | - | `[]` | `ok` |
