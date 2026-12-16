@@ -150,6 +150,38 @@ pub const Feature:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Capability:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Capability");
 
+/// One source tree a capability owns: prefixes, element and fact counts.
+pub const Tree:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Tree");
+
+/// How one Element is derived, gated, measured and applied.
+pub const Adapter:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Adapter");
+
+/// A proposal awaiting admission: subject, kind, evidence, gate, status.
+pub const Candidate:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Candidate");
+
+/// An admitted, reusable tool: digest, reads, writes, gate.
+pub const Tool:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Tool");
+
+/// One recorded REPL session.
+pub const Session:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Session");
+
+/// One recorded REPL turn.
+pub const Turn:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Turn");
+
+/// One fact family as a declaration: node, callee, arg, fields, key.
+pub const FactKind:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("FactKind");
+
+/// One unclaimed AST motif the scan counted.
+pub const Mined:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Mined");
+
 /// A build composition: id and the capabilities it provides.
 pub const Composition:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Composition");

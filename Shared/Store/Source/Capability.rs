@@ -43,6 +43,10 @@ crate::Family! {
 
 		Feature: String,
 
+		/// The source tree this capability owns (empty when none).
+		#[serde(default)]
+		Tree: String,
+
 		Tokens: Vec<String>,
 	},
 
@@ -93,6 +97,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Feature:String::from("command_relay"),
 
+			Tree:String::from("commands"),
+
 			Tokens:vec![
 				String::from("sky://command/execute"),
 				String::from("CommandRelay"),
@@ -108,6 +114,8 @@ fn Defaults_Decl() -> Vec<Type> {
 			Compiled:true,
 
 			Feature:String::from("window"),
+
+			Tree:String::from("windows"),
 
 			Tokens:vec![
 				String::from("nativeHost:focusWindow"),
@@ -126,6 +134,8 @@ fn Defaults_Decl() -> Vec<Type> {
 			Compiled:true,
 
 			Feature:String::from("document_service"),
+
+			Tree:String::from("files"),
 
 			Tokens:vec![
 				String::from("model:open"),
