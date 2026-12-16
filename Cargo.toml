@@ -277,6 +277,12 @@ cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
 
+[workspace.lints.cargo]
+unused_workspace_dependencies = "allow"
+unused_workspace_package_fields = "allow"
+missing_lints_inheritance = "allow"
+unused_dependencies = "allow"
+
 [workspace.package]
 authors = ["Source 🖋️ Open 👐🏻 <Source/Open@Editor.Land>"]
 edition = "2024"
@@ -367,9 +373,6 @@ lto = true
 # =============================================================================
 
 [patch.crates-io]
-# --- Rowen -----------------------------------------------------------------
-rowan = { path = "Dependency/Development/Dependency/rowan" }
-
 # --- Tauri/crates ---------------------------------------------------------
 tauri = { version = "=2.13.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri" }
 tauri-build = { version = "=2.8.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-build" }

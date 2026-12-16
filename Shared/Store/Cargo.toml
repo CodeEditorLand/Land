@@ -1,3 +1,6 @@
+[lints]
+workspace = true
+
 [package]
 name = "Store"
 version = "0.0.1"

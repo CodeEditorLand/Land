@@ -17,7 +17,7 @@
 
 use proc_macro2::Span;
 
-use crate::Piece::{Kind, Leaf, Piece};
+use crate::Piece::{Kind, Piece};
 
 /// Replace `#Input` and `#Param` holes in a template.
 pub fn Fn(

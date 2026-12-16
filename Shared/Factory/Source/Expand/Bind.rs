@@ -17,7 +17,7 @@
 //! - An unknown key: refused by key when the provider returns `Ok(None)`.
 
 use Lexicon::{
-	Piece::{Delimiter, Leaf, Piece},
+	Piece::{Delimiter, Piece},
 	Table::Table,
 };
 

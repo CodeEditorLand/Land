@@ -28,7 +28,7 @@ use proc_macro2::{
 	TokenTree as Pm_Tree,
 };
 use Lexicon::{
-	Piece::{Delimiter, From_Group, Piece, To_Stream},
+	Piece::{From_Group, To_Stream},
 	Table::Table,
 };
 

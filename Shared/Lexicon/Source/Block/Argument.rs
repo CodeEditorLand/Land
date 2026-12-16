@@ -14,7 +14,7 @@
 //!
 //! Nothing: an empty list yields no arguments; nested groups are preserved.
 
-use crate::Piece::{Kind, Leaf, Normalize, Piece};
+use crate::Piece::{Kind, Normalize, Piece};
 
 /// Split a parenthesised argument list on top-level commas.
 pub fn Fn(Pieces:&[Piece]) -> Vec<Vec<Piece>> {

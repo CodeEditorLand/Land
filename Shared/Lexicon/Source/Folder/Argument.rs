@@ -17,7 +17,7 @@
 use crate::{
 	Block::Declaration,
 	Folder::Hole,
-	Piece::{Kind, Leaf, Normalize, Piece},
+	Piece::{Kind, Normalize, Piece},
 };
 
 /// Pass a pipe argument into a step.
