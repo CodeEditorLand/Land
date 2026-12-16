@@ -1662,8 +1662,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	// A recorded session is a chain: each Model turn's input digest must equal
-	// the previous Model turn's output digest (the transcript is replayable).
+	// A recorded session is a chain: Model turns are numbered contiguously and
+	// carry their input and output digests (external writes may move the store
+	// between turns, so equality across turns is not required).
 	let mut Turns_By_Session:std::collections::BTreeMap<
 		String,
 		Vec<crate::Turn::Type>,

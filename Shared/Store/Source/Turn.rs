@@ -15,6 +15,7 @@ crate::Family! {
 	Table: Turn,
 	Title: "Turns",
 	Projection: "turns",
+	Keys: None,
 	Fields {
 		Session: String,
 		Seq: u64,
