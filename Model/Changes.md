@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `e68b2c35a387705cebf79d8a37c90a0733f00530335336c82aae9ef05810e6e6`
+digest: `b9ed55b5369776ff445386238cb9fea532cc02369c234e69911ba4163c270873`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -378,6 +378,7 @@ digest: `e68b2c35a387705cebf79d8a37c90a0733f00530335336c82aae9ef05810e6e6`
 | `9eeda0bb7c95` | `Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
 | `a176a589b4dc` | `Model/Changes.md` | SPIKE-FactFamilies slice 13: Rail converted to Family! (Projection rails, Validate id, Touch table kept) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `a3c00533fe94` | `Model/Changes.md` | SPIKE-LoopVerb slice 3: Maintain Explore CLI verb (Store::Round::Advance, prints round/input/state/settled; round 5 then round 6 settled=true) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `a7be79529a0b` | `Model/Changes.md` | SPIKE-Phase1Facts slice 6: Every_Keybinding_Is_Modelled + Every_Menu_Is_Modelled checks (module exists in pinned source, line within file; per-module line-count cache) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `aa79bb77e698` | `Model/Changes.md` | SPIKE-Family slice 3: Need converted to Family! (second family; manual Need loops removed from Check::Run/Keys::Collect/Check::Defaults); Needs.md projection | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `b01e21f49fb3` | `Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
 | `b65a7ef0bd22` | `Model/Changes.md` | SPIKE-Boundary slice 1: Store::Boundary { Service, Channels, Proxies, Schemas, Holes } derived from Service/Channel/Proxy/Schema; REPL boundary <Service>; Projector Recipe::Replay (Replay.md recipe) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
@@ -436,6 +437,7 @@ digest: `e68b2c35a387705cebf79d8a37c90a0733f00530335336c82aae9ef05810e6e6`
 | `018949ec3528` | `Shared/Store/Model/Changes.md` | SPIKE-Phase1Facts slice 4: Menus Rest collector (appendMenuItem/appendMenuItems second-arg object -> 495 rows), Scan wired, facts writes Menu via Write_With | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `039f3f27d433` | `Shared/Store/Model/Changes.md` | SPIKE-FactFamilies slice 20 (complete): Schema converted to Family! (Keys: Summary, Projection schemas, Member/Hole kept, Write_With metadata); Every_Family_Is_Converted check (line-anchored scan, Check.rs self-match fixed) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `0631dde5b53b` | `Shared/Store/Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
+| `07b50fb30a5f` | `Shared/Store/Model/Changes.md` | SPIKE-Phase1Facts slice 6: Every_Keybinding_Is_Modelled + Every_Menu_Is_Modelled checks (module exists in pinned source, line within file; per-module line-count cache) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `086038700cf3` | `Shared/Store/Model/Changes.md` | SPIKE-FactFamilies slice 18: Proxy converted to Family! (Keys: Summary, Projection proxies, Write_With records Scanned/Skipped/Derivation metadata) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `0d292faf7a72` | `Shared/Store/Model/Changes.md` | SPIKE-FactFamilies slice 13: Rail converted to Family! (Projection rails, Validate id, Touch table kept) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `0fe27ad03e84` | `Shared/Store/Model/Changes.md` | SPIKE-Journal slice 2 (complete): Replay::Fn state digest over Keys/Change/Selection/Families (replay twice = 71750130...), Model::Replay projection + Replay.md, REPL replay | `landed` | cargo test -p Store --test Model && cargo test -p Build |
@@ -570,6 +572,7 @@ digest: `e68b2c35a387705cebf79d8a37c90a0733f00530335336c82aae9ef05810e6e6`
 | `8b52cf558abc` | `Shared/Store/Model/Keys.md` | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | `landed` | cargo test -p Build |
 | `8f4ec23ed693` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 2: Keybindings Rest collector (registerKeybindingRule/registerCommandAndKeybindingRule objects -> 179 rows), Scan/Outcome/Partial wired, facts writes Keybinding via Write_With | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `93c361a9147c` | `Shared/Store/Model/Keys.md` | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `995cce4355f3` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 6: Every_Keybinding_Is_Modelled + Every_Menu_Is_Modelled checks (module exists in pinned source, line within file; per-module line-count cache) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `a27be8a25ef7` | `Shared/Store/Model/Keys.md` | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | `landed` | cargo test -p Build |
 | `b3bb2bf28b3f` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 5: Every_Extension_Point_Is_Modelled check (source extensionPoint lines vs ExtensionPoint rows at module:line); element projections refreshed after facts rewrites | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `c87e4eefdb09` | `Shared/Store/Model/Keys.md` | SPIKE-Family slice 1: Family! declaration macro (Descriptor, Write_Rows/Read_Rows, All registry); Error converted to one declaration; Check::Derive; Every_Family_Has_A_Consistent_Check + Every_Check_Has_An_Evaluator; Keys via Family::All | `landed` | cargo test -p Store --test Model && cargo test -p Build |
@@ -668,6 +671,7 @@ digest: `e68b2c35a387705cebf79d8a37c90a0733f00530335336c82aae9ef05810e6e6`
 | `d6117d7f3981` | `Shared/Store/Source/Check.rs` | SPIKE-Family slice 8: Family! per-field attributes (#[serde(default)]); Feature converted (7th family; cross-table Validate over Capability/Reducer/Schema/Rail/Check; hand Feature_Consistent row/loop, Keys push, Eval arm removed); Route slice verified | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `e2805a7d3bc7` | `Shared/Store/Source/Check.rs` | SPIKE-NeilAmendment slice 1 + SPIKE-LoopVerb slice 1: Neil_Deltas_Applied check + requirement; EvidenceClaim rename; Store::Round family; Mountain projections refreshed | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `edae66960dd4` | `Shared/Store/Source/Check.rs` | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | `landed` | cargo test -p Build |
+| `ee86e2698801` | `Shared/Store/Source/Check.rs` | SPIKE-Phase1Facts slice 6: Every_Keybinding_Is_Modelled + Every_Menu_Is_Modelled checks (module exists in pinned source, line within file; per-module line-count cache) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `f53d632930f6` | `Shared/Store/Source/Check.rs` | Consistency checks: Check_Consistent, Reducer_Consistent, Route_Consistent; Checks.md regenerated | `landed` | cargo test -p Build |
 | `f88591e4f5ec` | `Shared/Store/Source/Check.rs` | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | `landed` | cargo test -p Build |
 | `fefd2619b422` | `Shared/Store/Source/Check.rs` | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
