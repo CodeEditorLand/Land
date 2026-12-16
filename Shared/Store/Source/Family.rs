@@ -137,15 +137,14 @@ pub fn Write_Rows<T:Serialize>(
 
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+	let Write = T!(Try(Inner.begin_write()))?;
 
 	{
 		let mut Table =
-			Write.open_table(At).map_err(|Each| format!("{Each}"))?;
+			T!(Try(Write.open_table(At)))?;
 
-		let Keys:Vec<String> = Table
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
+		let Keys:Vec<String> = T!(Try(Table
+			.iter()))?
 			.filter_map(|Each| {
 				Each.ok().map(|(Key, _)| Key.value().to_string())
 			})
@@ -167,35 +166,31 @@ pub fn Write_Rows<T:Serialize>(
 					}
 				}
 
-				Table.remove(One.as_str()).map_err(|Each| format!("{Each}"))?;
+				T!(Try(Table.remove(One.as_str())))?;
 			}
 		}
 
 		for Each in Rows {
 			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+				T!(Try(serde_json::to_vec(Each)))?;
 
-			Table
-				.insert(Key(Each).as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
+			T!(Try(Table
+				.insert(Key(Each).as_str(), Bytes.as_slice())))?;
 		}
 
 		if let Some((Name, Schema)) = Projection {
 			let Metadata =
 				serde_json::json!({ "Schema": Schema, "Scope": "global" });
 
-			let Bytes = serde_json::to_vec(&Metadata)
-				.map_err(|Each| format!("{Each}"))?;
+			let Bytes = T!(Try(serde_json::to_vec(&Metadata)))?;
 
-			let mut Meta = Write
-				.open_table(crate::Table::Metadata)
-				.map_err(|Each| format!("{Each}"))?;
+			let mut Meta = T!(Try(Write
+				.open_table(crate::Table::Metadata)))?;
 
-			Meta.insert(
+			T!(Try(Meta.insert(
 				crate::Table::Metadata_For(Name).as_str(),
 				Bytes.as_slice(),
-			)
-			.map_err(|Each| format!("{Each}"))?;
+			)))?;
 
 			// The family's canonical digest: SHA-256 over the table's rows
 			// sorted by key, each as `key \0 json \n` (read back from the open
@@ -206,9 +201,9 @@ pub fn Write_Rows<T:Serialize>(
 				// holds.
 				let mut Out = Vec::new();
 
-				for Each in Table.iter().map_err(|Each| format!("{Each}"))? {
+				for Each in T!(Try(Table.iter()))? {
 					let (Key, Value) =
-						Each.map_err(|Each| format!("{Each}"))?;
+						T!(Try(Each))?;
 
 					Out.push((Key.value().to_string(), Value.value().to_vec()));
 				}
@@ -230,16 +225,14 @@ pub fn Write_Rows<T:Serialize>(
 
 			let Digest_Row = serde_json::json!({ "Digest": Digest });
 
-			let Digest_Bytes = serde_json::to_vec(&Digest_Row)
-				.map_err(|Each| format!("{Each}"))?;
+			let Digest_Bytes = T!(Try(serde_json::to_vec(&Digest_Row)))?;
 
 			// Keep the prior digest observable: the previous version's digest
 			// is recorded beside the new one before it is replaced.
 			let Digest_Key = format!("Metadata/{Name}/digest");
 
-			let Prior:Option<Vec<u8>> = match Meta
-				.get(Digest_Key.as_str())
-				.map_err(|Each| format!("{Each}"))?
+			let Prior:Option<Vec<u8>> = match T!(Try(Meta
+				.get(Digest_Key.as_str())))?
 			{
 				Some(Value) => Some(Value.value().to_vec()),
 
@@ -247,20 +240,18 @@ pub fn Write_Rows<T:Serialize>(
 			};
 
 			if let Some(Prior) = Prior {
-				Meta.insert(
+				T!(Try(Meta.insert(
 					format!("Metadata/{Name}/previous").as_str(),
 					Prior.as_slice(),
-				)
-				.map_err(|Each| format!("{Each}"))?;
+				)))?;
 
 				// The version chain: every digest this table ever held, oldest
 				// first, bounded to the last 32 entries. A reader can walk the
 				// chain to see which version a digest belonged to.
 				let History_Key = format!("Metadata/{Name}/history");
 
-				let mut History:Vec<String> = match Meta
-					.get(History_Key.as_str())
-					.map_err(|Each| format!("{Each}"))?
+				let mut History:Vec<String> = match T!(Try(Meta
+					.get(History_Key.as_str())))?
 				{
 					Some(Value) => {
 						serde_json::from_slice(Value.value())
@@ -281,20 +272,17 @@ pub fn Write_Rows<T:Serialize>(
 						History.drain(..Start);
 					}
 
-					let Bytes = serde_json::to_vec(&History)
-						.map_err(|Each| format!("{Each}"))?;
+					let Bytes = T!(Try(serde_json::to_vec(&History)))?;
 
-					Meta.insert(History_Key.as_str(), Bytes.as_slice())
-						.map_err(|Each| format!("{Each}"))?;
+					T!(Try(Meta.insert(History_Key.as_str(), Bytes.as_slice())))?;
 				}
 			}
 
-			Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
+			T!(Try(Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())))?;
 		}
 	}
 
-	Write.commit().map_err(|Each| format!("{Each}"))?;
+	T!(Try(Write.commit()))?;
 
 	Ok(Rows.len())
 }
@@ -309,7 +297,7 @@ pub fn Read_Rows<T:DeserializeOwned>(
 ) -> Result<Vec<T>, String> {
 	let Inner = crate::Open::Read(Store)?;
 
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
+	let Read = T!(Try(Inner.begin_read()))?;
 
 	let mut Out:Vec<T> = Vec::new();
 
@@ -468,8 +456,7 @@ macro_rules! Family {
 
 			for Each in Read(Store)? {
 				Out.push(
-					serde_json::to_value(&Each)
-						.map_err(|Each| format!("{Each}"))?,
+					T!(Try(serde_json::to_value(&Each)))?,
 				);
 			}
 
@@ -483,8 +470,7 @@ macro_rules! Family {
 		) -> Result<Option<String>, String> {
 			for Each in Read(Store)? {
 				if Each.Key() == Id {
-					let Value = serde_json::to_value(&Each)
-						.map_err(|Each| format!("{Each}"))?;
+					let Value = T!(Try(serde_json::to_value(&Each)))?;
 
 					let mut Out =
 						format!("{} {}", stringify!($Name), Each.Key());
@@ -608,7 +594,7 @@ pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 
 	let Inner = crate::Open::Read(Store)?;
 
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
+	let Read = T!(Try(Inner.begin_read()))?;
 
 	let Table = match Read.open_table(One.Table) {
 		Ok(Table) => Table,
@@ -618,8 +604,8 @@ pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 
 	let mut Rows:Vec<(String, Vec<u8>)> = Vec::new();
 
-	for Each in Table.iter().map_err(|Each| format!("{Each}"))? {
-		let (Key, Value) = Each.map_err(|Each| format!("{Each}"))?;
+	for Each in T!(Try(Table.iter()))? {
+		let (Key, Value) = T!(Try(Each))?;
 
 		Rows.push((Key.value().to_string(), Value.value().to_vec()));
 	}
@@ -631,7 +617,7 @@ pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 	let Inner = crate::Open::Read(Store)?;
 
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
+	let Read = T!(Try(Inner.begin_read()))?;
 
 	let Meta = match Read.open_table(crate::Table::Metadata) {
 		Ok(Each) => Each,
@@ -642,7 +628,7 @@ pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 	let Key = format!("Metadata/{Name}/digest");
 
 	let Found:Option<Vec<u8>> =
-		match Meta.get(Key.as_str()).map_err(|Each| format!("{Each}"))? {
+		match T!(Try(Meta.get(Key.as_str())))? {
 			Some(Value) => Some(Value.value().to_vec()),
 
 			None => None,
@@ -650,13 +636,9 @@ pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 
 	match Found {
 		Some(Bytes) => {
-			let Json:serde_json::Value = serde_json::from_slice(&Bytes)
-				.map_err(|Each| format!("{Each}"))?;
+			let Json:serde_json::Value = T!(Try(serde_json::from_slice(&Bytes)))?;
 
-			Ok(Json
-				.get("Digest")
-				.and_then(|Each| Each.as_str())
-				.map(|Each| Each.to_string()))
+			Ok(T!(Json.get("Digest") |> Texted |> Map(|Each| Each.to_string())))
 		},
 
 		None => Ok(None),
@@ -693,27 +675,24 @@ pub fn Rehash(Store:&Path) -> Result<usize, String> {
 
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+	let Write = T!(Try(Inner.begin_write()))?;
 
 	{
-		let mut Meta = Write
-			.open_table(crate::Table::Metadata)
-			.map_err(|Each| format!("{Each}"))?;
+		let mut Meta = T!(Try(Write
+			.open_table(crate::Table::Metadata)))?;
 
 		for (Projection, Digest) in &Digests {
 			let Bytes =
-				serde_json::to_vec(&serde_json::json!({ "Digest": Digest }))
-					.map_err(|Each| format!("{Each}"))?;
+				T!(Try(serde_json::to_vec(&serde_json::json!({ "Digest": Digest }))))?;
 
-			Meta.insert(
+			T!(Try(Meta.insert(
 				format!("Metadata/{Projection}/digest").as_str(),
 				Bytes.as_slice(),
-			)
-			.map_err(|Each| format!("{Each}"))?;
+			)))?;
 		}
 	}
 
-	Write.commit().map_err(|Each| format!("{Each}"))?;
+	T!(Try(Write.commit()))?;
 
 	Ok(Digests.len())
 }

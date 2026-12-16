@@ -14,6 +14,8 @@
 //! - A round without an input digest or a state hash.
 //! - Round 0 (rounds count from 1).
 
+
+use Factory::T;
 Family! {
 
 	Round,
@@ -70,7 +72,7 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 
 	let Previous = Existing.last().cloned();
 
-	let Round = Previous.as_ref().map(|Each| Each.Round + 1).unwrap_or(1);
+	let Round = T!(Or_Map(Previous.as_ref(), |Each| Each.Round + 1, 1));
 
 	let Keys = crate::Keys::Collect(Store).unwrap_or_default();
 
@@ -90,7 +92,7 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 		.iter()
 		.filter(|Each| Each.Name != "Round")
 		.map(|Each| {
-			format!("{}={}", Each.Name, (Each.Count)(Store).unwrap_or(0))
+			format!("{}={}", Each.Name, T!(Or((Each.Count)(Store), 0)))
 		})
 		.collect::<Vec<_>>()
 		.join(";");
@@ -98,7 +100,7 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 	let State = crate::Model::Digest_Of(&format!("{Input}|{Counts}"));
 
 	let Settled =
-		Previous.as_ref().map(|Each| Each.State == State).unwrap_or(false);
+		T!(Or_Map(Previous.as_ref(), |Each| Each.State == State, false));
 
 	let Row = Type { Round, Input, State, Settled };
 

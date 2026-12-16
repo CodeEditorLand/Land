@@ -22,6 +22,8 @@
 //! - A stale or missing projection: the gate names the file and both digests.
 //! - A non-deterministic render: the same rows always produce the same bytes.
 
+
+use Factory::T;
 use std::path::{Path, PathBuf};
 
 use sha2::Digest as _;
@@ -1286,13 +1288,11 @@ pub fn Write(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
 
 	let Dir = Dir.join("Model");
 
-	std::fs::create_dir_all(&Dir)
-		.map_err(|Each| format!("{}: {Each}", Dir.display()))?;
+	T!(Context(std::fs::create_dir_all(&Dir), Dir.display()))?;
 
 	let At = Dir.join(File);
 
-	std::fs::write(&At, Text)
-		.map_err(|Each| format!("{}: {Each}", At.display()))?;
+	T!(Context(std::fs::write(&At, Text), At.display()))?;
 
 	Ok(At)
 }

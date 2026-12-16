@@ -191,8 +191,7 @@ pub fn Digest(At:&Path) -> Result<String, String> {
 	use sha2::Digest as _;
 
 	if At.is_file() {
-		let Bytes = std::fs::read(At)
-			.map_err(|Each| format!("{}: {Each}", At.display()))?;
+		let Bytes = T!(Context(std::fs::read(At), At.display()))?;
 
 		let mut Hasher = sha2::Sha256::new();
 

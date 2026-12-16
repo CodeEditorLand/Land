@@ -111,8 +111,7 @@ pub fn Landed(
 ) -> Result<usize, String> {
 	let At_Path = Root.join(Path);
 
-	let Text = std::fs::read_to_string(&At_Path)
-		.map_err(|Each| format!("{}: {Each}", At_Path.display()))?;
+	let Text = T!(Context(std::fs::read_to_string(&At_Path), At_Path.display()))?;
 
 	let After = crate::Model::Digest_Of(&Text);
 

@@ -17,6 +17,8 @@
 //! - A reduction without a reducer id: refused at write.
 //! - A duplicate digest for the same reducer: skipped, not appended.
 
+
+use Factory::T;
 use std::path::Path;
 
 Family! {
@@ -62,12 +64,13 @@ Family! {
 pub fn Latest(Store:&Path, Reducer:&str) -> Result<u64, String> {
 	let Rows = Read(Store).unwrap_or_default();
 
-	Ok(Rows
-		.iter()
-		.filter(|Each| Each.Reducer == Reducer)
-		.map(|Each| Each.Seq)
-		.max()
-		.unwrap_or(0))
+	Ok(T!(Or(
+		Rows.iter()
+			.filter(|Each| Each.Reducer == Reducer)
+			.map(|Each| Each.Seq)
+			.max(),
+		0
+	)))
 }
 
 /// Append a reduction if its output digest changed; returns the new sequence
@@ -98,7 +101,7 @@ pub fn Append(
 		}
 	}
 
-	let Seq = Last.map(|Each| Each.Seq + 1).unwrap_or(1);
+	let Seq = T!(Or_Map(Last, |Each| Each.Seq + 1, 1));
 
 	let One = Type {
 		Reducer:Reducer.to_string(),

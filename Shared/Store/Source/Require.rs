@@ -21,6 +21,8 @@
 //! - A missing inventory file: an empty derivation, never a guessed list.
 //! - A file that is not JSON or has no entry array: reported by name.
 
+
+use Factory::T;
 Family! {
 
 	Require,
@@ -81,31 +83,27 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			continue;
 		};
 
-		let Value:serde_json::Value = serde_json::from_str(&Text)
-			.map_err(|Each| format!("{}: {Each}", At.display()))?;
+		let Value:serde_json::Value = T!(Context(serde_json::from_str(&Text), At.display()))?;
 
-		let Some(Items) = Value.get(List).and_then(|Each| Each.as_array())
+		let Some(Items) = T!(Value.get(List) |> Listed)
 		else {
 			return Err(format!("{}: no `{List}` array", At.display()));
 		};
 
 		for Item in Items {
 			let Text = |Key:&str| -> String {
-				Item.get(Key)
-					.and_then(|Each| Each.as_str())
-					.unwrap_or_default()
-					.to_string()
+				T!(Texted(Item, Key, "")).to_string()
 			};
 
-			let Probe:Vec<String> = Item
+			let Probe:Vec<String> = T!(Item
 				.get("probe")
-				.and_then(|Each| Each.as_array())
-				.map(|Each| {
+				.and_then(::serde_json::Value::as_array)
+				|> Map(|Each| {
 					Each.iter()
 						.filter_map(|One| One.as_str().map(String::from))
 						.collect()
 				})
-				.unwrap_or_default();
+				|> Default);
 
 			let mut Installers:Vec<String> = Item
 				.get("installers")

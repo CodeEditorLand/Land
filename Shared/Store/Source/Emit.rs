@@ -21,6 +21,8 @@
 //! - A stale `OUT_DIR` file: bytes are compared and only a changed render is
 //!   written.
 
+
+use Factory::T;
 use std::{
 	collections::BTreeMap,
 	path::{Path, PathBuf},
@@ -48,8 +50,7 @@ pub fn Rerun(Path:&str) {
 
 /// Write a generated file into `OUT_DIR`, only when its bytes differ.
 pub fn Out(File:&str, Text:&str) -> Result<PathBuf, String> {
-	let Directory = std::env::var("OUT_DIR")
-		.map_err(|Each| format!("OUT_DIR is not set: {Each}"))?;
+	let Directory = T!(Context(std::env::var("OUT_DIR"), "OUT_DIR is not set"))?;
 
 	let At = Path::new(&Directory).join(File);
 
@@ -57,8 +58,7 @@ pub fn Out(File:&str, Text:&str) -> Result<PathBuf, String> {
 		Ok(Each) if Each == Text => {},
 
 		_ => {
-			std::fs::write(&At, Text)
-				.map_err(|Each| format!("{}: {Each}", At.display()))?;
+			T!(Context(std::fs::write(&At, Text), At.display()))?;
 		},
 	}
 

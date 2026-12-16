@@ -24,6 +24,8 @@
 //!   loop.
 //! - A silent failure: any reducer error is returned with its step name.
 
+
+use Factory::T;
 use std::path::Path;
 
 /// The reducers the cascade drives, in dependency order: every `Kind: Reduce`
@@ -39,7 +41,7 @@ pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 	let Defaults = crate::Reducer::Defaults();
 
 	let Rank = |Id:&str| {
-		Defaults.iter().position(|Each| Each.Id == Id).unwrap_or(usize::MAX)
+		T!(Or(Defaults.iter().position(|Each| Each.Id == Id), usize::MAX))
 	};
 
 	let mut Remaining:Vec<&crate::Reducer::Type> = Rows

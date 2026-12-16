@@ -21,6 +21,8 @@
 //!   a build script stops instead of continuing with a lie.
 
 #![allow(
+
+use Factory::T;
 	non_snake_case,
 	non_camel_case_types,
 	non_upper_case_globals,
@@ -415,7 +417,7 @@ fn Composition(Arguments:&[String]) {
 	let Path = std::path::Path::new(&Out);
 
 	let Changed =
-		std::fs::read_to_string(Path).map(|Each| Each != Text).unwrap_or(true);
+		T!(Or_Map(std::fs::read_to_string(Path), |Each| Each != Text, true));
 
 	if Changed {
 		if let Err(Why) = std::fs::write(Path, &Text) {

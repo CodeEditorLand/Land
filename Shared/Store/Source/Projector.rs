@@ -368,8 +368,7 @@ pub fn Fn(
 
 	let mut Files:Vec<(String, Recipe)> = Vec::new();
 
-	for Entry in std::fs::read_dir(&ModelDir)
-		.map_err(|Each| format!("{}: {Each}", ModelDir.display()))?
+	for Entry in T!(Context(std::fs::read_dir(&ModelDir), ModelDir.display()))?
 	{
 		let At = T!(Try(Entry))?.path();
 
@@ -428,19 +427,16 @@ pub fn Fn(
 fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 	let Manifest = Root.join("Cargo.toml");
 
-	let Text = std::fs::read_to_string(&Manifest)
-		.map_err(|Each| format!("{}: {Each}", Manifest.display()))?;
+	let Text = T!(Context(std::fs::read_to_string(&Manifest), Manifest.display()))?;
 
-	let Parsed:toml::Value = toml::from_str(&Text)
-		.map_err(|Each| format!("{}: {Each}", Manifest.display()))?;
+	let Parsed:toml::Value = T!(Context(toml::from_str(&Text), Manifest.display()))?;
 
-	let Members = Parsed
-		.get("workspace")
-		.and_then(|Each| Each.get("members"))
-		.and_then(|Each| Each.as_array())
-		.ok_or_else(|| {
-			format!("{}: no [workspace] members", Manifest.display())
-		})?;
+	let Members = T!(Require(
+		Parsed.get("workspace")
+			.and_then(|Each| Each.get("members"))
+			.and_then(|Each| Each.as_array()),
+		format!("{}: no [workspace] members", Manifest.display())
+	))?;
 
 	let mut Out:Vec<(String, PathBuf)> = Vec::new();
 
@@ -471,7 +467,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 				Entries.filter_map(|Each| Each.ok()).all(|Each| {
 					let Path = Each.path();
 
-					Path.extension().and_then(|Each| Each.to_str())
+					T!(Extension(Path))
 						!= Some("md")
 						|| Recipe_Of(
 							Path.file_stem()
@@ -487,7 +483,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 			let Name = if Trimmed == "Shared/Store" {
 				String::from("Store")
 			} else {
-				Trimmed.rsplit('/').next().unwrap_or(Trimmed).to_string()
+				T!(Or(Trimmed.rsplit('/').next(), Trimmed)).to_string()
 			};
 
 			Out.push((Name, At));
@@ -508,8 +504,7 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 	let mut Parts:Vec<String> = Vec::new();
 
 	for At in Files {
-		let Name =
-			At.file_name().and_then(|Each| Each.to_str()).unwrap_or("Model");
+		let Name = T!(At |> Name |> Or("Model"));
 
 		let Text = std::fs::read_to_string(At).unwrap_or_default();
 

@@ -20,6 +20,8 @@
 //! - A manifest without a composition: refused at write.
 //! - A forbidden token found in the binary: named, never summarised away.
 
+
+use Factory::T;
 use std::{collections::BTreeMap, path::Path};
 
 Family! {
@@ -117,8 +119,7 @@ pub fn Scan_Binary(
 
 	Forbidden:&[String],
 ) -> Result<Vec<String>, String> {
-	let Bytes = std::fs::read(File)
-		.map_err(|Each| format!("{}: {Each}", File.display()))?;
+	let Bytes = T!(Context(std::fs::read(File), File.display()))?;
 
 	let mut Hits:Vec<String> = Vec::new();
 
@@ -176,8 +177,7 @@ pub fn Verify(
 
 	Binary:&Path,
 ) -> Result<Report, String> {
-	let Bytes = std::fs::read(Binary)
-		.map_err(|Each| format!("{}: {Each}", Binary.display()))?;
+	let Bytes = T!(Context(std::fs::read(Binary), Binary.display()))?;
 
 	let Forbidden_Hits:Vec<String> = Manifest
 		.Forbidden
@@ -190,7 +190,7 @@ pub fn Verify(
 
 	for Item in &Manifest.Included {
 		if let Some(Rest) = Item.strip_prefix("route:") {
-			let Command = Rest.split('|').next().unwrap_or("");
+			let Command = T!(Or(Rest.split('|').next(), ""));
 
 			if !Contains(&Bytes, Command) {
 				Missing_Included.push(Item.clone());

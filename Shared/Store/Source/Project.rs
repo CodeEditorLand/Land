@@ -25,6 +25,8 @@
 //!   not what the rest of this workspace writes, and the difference shows up as
 //!   a spurious diff on every regeneration.
 
+
+use Factory::T;
 use std::path::Path;
 
 use crate::Publish::Published;
@@ -56,12 +58,10 @@ pub fn Fn(
 	}
 
 	if let Some(Parent) = At.parent() {
-		std::fs::create_dir_all(Parent)
-			.map_err(|Each| format!("{}: {Each}", Parent.display()))?;
+		T!(Context(std::fs::create_dir_all(Parent), Parent.display()))?;
 	}
 
-	std::fs::write(At, Text)
-		.map_err(|Each| format!("{}: {Each}", At.display()))?;
+	T!(Context(std::fs::write(At, Text), At.display()))?;
 
 	// The record's digest covers the bytes just written, so the store says what
 	// landed rather than what was intended.

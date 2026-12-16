@@ -20,6 +20,8 @@
 //! - Reading an absent store: an error, never a silent create.
 //! - Mixing concurrency modes: every process must open in `SingleWriter`.
 
+
+use Factory::T;
 use std::path::Path;
 
 use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
@@ -56,13 +58,11 @@ fn Write_Inner(Store:&Path) -> Result<Database, String> {
 	Builder_.set_concurrency_mode(ConcurrencyMode::SingleWriter);
 
 	if Store.is_file() {
-		Builder_
-			.open(Store)
-			.map_err(|Each| format!("{}: {Each}", Store.display()))
+		T!(Context(Builder_
+			.open(Store), Store.display()))
 	} else {
-		Builder_
-			.create(Store)
-			.map_err(|Each| format!("{}: {Each}", Store.display()))
+		T!(Context(Builder_
+			.create(Store), Store.display()))
 	}
 }
 
@@ -104,7 +104,6 @@ fn Read_Inner(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 
 	Builder_.set_concurrency_mode(ConcurrencyMode::SingleWriter);
 
-	Builder_
-		.open_read_only(Store)
-		.map_err(|Each| format!("{}: {Each}", Store.display()))
+	T!(Context(Builder_
+		.open_read_only(Store), Store.display()))
 }

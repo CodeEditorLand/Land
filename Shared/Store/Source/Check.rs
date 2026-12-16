@@ -1422,7 +1422,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// Every family's record schema names a major (`/dev` or `/N`).
 	for Family in crate::Family::All() {
 		let Major =
-			Family.Schema.rsplit_once('/').map(|(_, Each)| Each).unwrap_or("");
+			T!(Or_Map(Family.Schema.rsplit_once('/'), |(_, Each)| Each, ""));
 
 		if Major.is_empty() {
 			Out.push(One(

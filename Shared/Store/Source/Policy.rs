@@ -23,6 +23,8 @@
 //!   (the resolved policy is `Maintain`'s `Policy::Load`, which merges defaults
 //!   over the partial file).
 
+
+use Factory::T;
 Family! {
 
 	Policy,
@@ -72,29 +74,22 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		return Ok(Vec::new());
 	};
 
-	let Value:serde_json::Value = serde_json::from_str(&Text)
-		.map_err(|Each| format!("{}: {Each}", At.display()))?;
+	let Value:serde_json::Value = T!(Context(serde_json::from_str(&Text), At.display()))?;
 
-	let Version =
-		Value.get("version").and_then(|Each| Each.as_u64()).unwrap_or_default()
-			as u32;
+	let Version = T!(Numbered(Value, "version", 0)) as u32;
 
-	let Mode = Value
-		.get("mode")
-		.and_then(|Each| Each.as_str())
-		.unwrap_or_default()
-		.to_string();
+	let Mode = T!(Texted(Value, "mode", "")).to_string();
 
-	let Roots:Vec<String> = Value
+	let Roots:Vec<String> = T!(Value
 		.get("scope")
 		.and_then(|Each| Each.get("roots"))
-		.and_then(|Each| Each.as_array())
-		.map(|Each| {
+		.and_then(::serde_json::Value::as_array)
+		|> Map(|Each| {
 			Each.iter()
 				.filter_map(|One| One.as_str().map(String::from))
 				.collect()
 		})
-		.unwrap_or_default();
+		|> Default);
 
 	Ok(vec![Type {
 		Id:String::from("Policy"),

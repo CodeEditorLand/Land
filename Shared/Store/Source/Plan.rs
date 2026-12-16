@@ -18,6 +18,8 @@
 //! - A plan without an id or text: refused at write.
 //! - A row that does not decode: reported with its key, never skipped.
 
+
+use Factory::T;
 use std::path::Path;
 
 Family! {
@@ -75,8 +77,7 @@ pub fn Ingest(
 
 	Derivation:&str,
 ) -> Result<usize, String> {
-	let Text = std::fs::read_to_string(File)
-		.map_err(|Each| format!("{}: {Each}", File.display()))?;
+	let Text = T!(Context(std::fs::read_to_string(File), File.display()))?;
 
 	let Digest = crate::Model::Digest_Of(&Text);
 
