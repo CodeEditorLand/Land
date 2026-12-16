@@ -53,6 +53,8 @@ pub mod Derive;
 
 pub mod Feature;
 
+pub mod Keybinding;
+
 pub mod Keys;
 
 pub mod Error;
@@ -75,6 +77,8 @@ pub mod Derived;
 
 pub mod Position;
 
+pub mod ExtensionPoint;
+
 pub mod Env;
 
 pub mod Round;
@@ -92,6 +96,8 @@ pub mod Eval;
 pub mod Emit;
 
 pub mod Machine;
+
+pub mod Menu;
 
 pub mod Manifest;
 

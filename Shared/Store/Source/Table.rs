@@ -245,3 +245,15 @@ pub const Substitution:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One IPC boundary per service: channels, proxies, schemas, hole count.
 pub const Boundary:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Boundary");
+
+/// One declared extension point.
+pub const ExtensionPoint:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("ExtensionPoint");
+
+/// One registered keybinding rule.
+pub const Keybinding:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Keybinding");
+
+/// One registered menu item.
+pub const Menu:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Menu");
