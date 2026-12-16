@@ -118,6 +118,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_State_Event_Is_Modelled", "Shared/Store::Event", &["Event"], "every Event row matches an onDid* member at its module and line in the pinned source"),
 		("Every_Extension_Point_Is_Modelled", "Shared/Store::ExtensionPoint", &["ExtensionPoint"], "every extensionPoint declaration in the pinned source resolves to an ExtensionPoint row at module:line"),
+		("Every_Keybinding_Is_Modelled", "Shared/Store::Keybinding", &["Keybinding"], "every Keybinding row names a module in the pinned source and a line within it"),
+		("Every_Menu_Is_Modelled", "Shared/Store::Menu", &["Menu"], "every Menu row names a module in the pinned source and a line within it"),
 
 		("Every_Document_Event_Is_Modelled", "Shared/Store::Event", &["Event", "State", "Delta"], "every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row"),
 
@@ -195,6 +197,8 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_State_Enum_Is_Modelled",
 		"Every_State_Event_Is_Modelled",
 		"Every_Extension_Point_Is_Modelled",
+		"Every_Keybinding_Is_Modelled",
+		"Every_Menu_Is_Modelled",
 		"Every_Document_Event_Is_Modelled",
 		"Position_Consistent",
 		"Every_Element_Publishes_And_Polls",
@@ -796,6 +800,67 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 							"extension point is not modelled: add an ExtensionPoint row with this module and line",
 						));
 					}
+				}
+			}
+		}
+	}
+
+	// Every Keybinding and Menu row names a module in the pinned source and a
+	// line within that file.
+	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
+
+		if Vs.is_dir() {
+			let mut Lines:std::collections::BTreeMap<String, usize> =
+				std::collections::BTreeMap::new();
+
+			let mut Lines_Of = |Module:&str| -> Option<usize> {
+				if let Some(Count) = Lines.get(Module) {
+					return Some(*Count);
+				}
+
+				let At = Vs.join(Module);
+
+				let Count = std::fs::read_to_string(&At)
+					.ok()
+					.map(|Text| Text.lines().count());
+
+				Lines.insert(Module.to_string(), Count.unwrap_or(0));
+
+				Count
+			};
+
+			for Each in crate::Keybinding::Read(Store).unwrap_or_default() {
+				let Line = Each.Line.unwrap_or(0) as usize;
+
+				let In_Range = Lines_Of(&Each.Module)
+					.map(|Count| Line >= 1 && Line <= Count)
+					.unwrap_or(false);
+
+				if !In_Range {
+					Out.push(One(
+						"Every_Keybinding_Is_Modelled",
+						&format!("{}:{}", Each.Module, Line),
+						"Error",
+						"keybinding row names a module or line absent from the pinned source",
+					));
+				}
+			}
+
+			for Each in crate::Menu::Read(Store).unwrap_or_default() {
+				let Line = Each.Line.unwrap_or(0) as usize;
+
+				let In_Range = Lines_Of(&Each.Module)
+					.map(|Count| Line >= 1 && Line <= Count)
+					.unwrap_or(false);
+
+				if !In_Range {
+					Out.push(One(
+						"Every_Menu_Is_Modelled",
+						&format!("{}:{}", Each.Module, Line),
+						"Error",
+						"menu row names a module or line absent from the pinned source",
+					));
 				}
 			}
 		}
