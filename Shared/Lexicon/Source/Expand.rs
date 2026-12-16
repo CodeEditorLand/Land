@@ -122,7 +122,7 @@ fn Call(
 		.map(|(Parameter, Value)| (Parameter.clone(), Normalize(Value)))
 		.collect();
 
-	Ok(Substitute(&Shape.Template, &[], &Pairs, Some(Span)))
+	Ok(Substitute::Fn(&Shape.Template, &[], &Pairs, Some(Span)))
 }
 
 /// Find the first top-level `|>` or `Then`.
@@ -177,7 +177,7 @@ fn Pipe(
 				.map(|(Parameter, Value)| (Parameter.clone(), Normalize(Value)))
 				.collect();
 
-			Accumulator = Substitute(
+			Accumulator = Substitute::Fn(
 				&Atom.Template,
 				&Accumulator,
 				&Pairs,
@@ -198,7 +198,7 @@ fn Pipe(
 			}
 
 			let mut Pairs:Vec<(String, Vec<Piece>)> =
-				vec![(Shape.Parameter[0].clone(), Strip_Paren(&Accumulator))];
+				vec![(Shape.Parameter[0].clone(), Strip_Paren::Fn(&Accumulator))];
 
 			for (Parameter, Value) in
 				Shape.Parameter.iter().skip(1).zip(Step.Argument.iter())
@@ -207,7 +207,7 @@ fn Pipe(
 			}
 
 			Accumulator =
-				Substitute(&Shape.Template, &[], &Pairs, Some(Step.Span));
+				Substitute::Fn(&Shape.Template, &[], &Pairs, Some(Step.Span));
 		} else {
 			let Known_Atom:Vec<&str> =
 				Table.Atom.iter().map(|Each| Each.Name.as_str()).collect();

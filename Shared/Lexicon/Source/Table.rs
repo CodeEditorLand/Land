@@ -113,7 +113,7 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 
 			Template,
 
-			Composition:Composition(&Each.Body),
+			Composition:Composition::Fn(&Each.Body),
 		});
 	}
 

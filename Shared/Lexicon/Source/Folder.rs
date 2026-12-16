@@ -20,13 +20,20 @@
 //! - A step with the wrong number of arguments.
 //! - A shape that folds into itself, or deeper than 64.
 
-use proc_macro2::Span;
-
 use crate::{
 	Block::{Body, Declaration, Step},
-	Piece::{Delimiter, Group, Kind, Leaf, Normalize, Piece, Trim},
-	Render,
+	Piece::{Delimiter, Group, Piece},
 };
+
+pub mod Argument;
+
+pub mod Composition;
+
+pub mod Hole;
+
+pub mod Strip_Paren;
+
+pub mod Substitute;
 
 /// The deepest shape-of-shapes fold the compiler follows.
 const Max_Depth:usize = 64;
@@ -115,7 +122,7 @@ impl Folder<'_> {
 		let mut Accumulator = vec![Piece::Group(Group {
 			Delimiter:Delimiter::Parenthesis,
 
-			Pieces:Hole(&First.Name),
+			Pieces:Hole::Fn(&First.Name),
 		})];
 
 		for Step in &Step_List[1..] {
@@ -132,12 +139,12 @@ impl Folder<'_> {
 					.iter()
 					.zip(Step.Argument.iter())
 					.map(|(Parameter, Value)| {
-						(Parameter.clone(), Argument(Value, Shape))
+						(Parameter.clone(), Argument::Fn(Value, Shape))
 					})
 					.collect();
 
 				Accumulator =
-					Substitute(Template, &Accumulator, &Argument_List, None);
+					Substitute::Fn(Template, &Accumulator, &Argument_List, None);
 			} else if let Some(Folded) =
 				self.Shape.iter().copied().find(|Each| Each.Name == Step.Name)
 			{
@@ -163,17 +170,17 @@ impl Folder<'_> {
 
 				let mut Argument_List:Vec<(String, Vec<Piece>)> = vec![(
 					Folded.Parameter[0].clone(),
-					Strip_Paren(&Accumulator),
+					Strip_Paren::Fn(&Accumulator),
 				)];
 
 				for (Parameter, Value) in
 					Folded.Parameter.iter().skip(1).zip(Step.Argument.iter())
 				{
 					Argument_List
-						.push((Parameter.clone(), Argument(Value, Shape)));
+						.push((Parameter.clone(), Argument::Fn(Value, Shape)));
 				}
 
-				Accumulator = Substitute(&Template, &[], &Argument_List, None);
+				Accumulator = Substitute::Fn(&Template, &[], &Argument_List, None);
 			} else {
 				return Err(format!(
 					"shape `{}` pipes into unknown atom or shape `{}`",
@@ -186,165 +193,3 @@ impl Folder<'_> {
 	}
 }
 
-/// Build the `#Name` hole pieces a template interpolates.
-pub fn Hole(Name:&str) -> Vec<Piece> {
-	vec![Piece::Leaf(Leaf::Punct("#")), Piece::Leaf(Leaf::Ident(Name))]
-}
-
-/// Replace `#Input` and `#Param` holes in a template.
-pub fn Substitute(
-	Template:&[Piece],
-
-	Input:&[Piece],
-
-	Argument:&[(String, Vec<Piece>)],
-
-	Stamp:Option<Span>,
-) -> Vec<Piece> {
-	let mut Output = Vec::new();
-
-	let mut Index = 0usize;
-
-	while Index < Template.len() {
-		match &Template[Index] {
-			Piece::Leaf(Leaf) if Leaf.Text == "#" => {
-				let mut Next = Index + 1;
-
-				loop {
-					match Template.get(Next) {
-						Some(Piece::Leaf(Leaf)) if Leaf.Trivia() => {
-							Next += 1;
-						},
-
-						_ => break,
-					}
-				}
-
-				if let Some(Piece::Leaf(Leaf)) = Template.get(Next) {
-					if Leaf.Kind == Kind::Ident {
-						let Name = Leaf.Text.as_str();
-
-						if Name == "Input" {
-							Output.extend(Input.iter().cloned());
-
-							Index = Next + 1;
-
-							continue;
-						}
-
-						if let Some((_, Replacement)) =
-							Argument.iter().find(|(Each, _)| Each == Name)
-						{
-							Output.extend(Replacement.iter().cloned());
-
-							Index = Next + 1;
-
-							continue;
-						}
-					}
-				}
-
-				let mut Token = Template[Index].clone();
-
-				if let (Some(Span), Piece::Leaf(Leaf)) = (Stamp, &mut Token) {
-					Leaf.Span = Span;
-				}
-
-				Output.push(Token);
-
-				Index += 1;
-			},
-
-			Piece::Group(Group) => {
-				Output.push(Piece::Group(crate::Piece::Group {
-					Delimiter:Group.Delimiter,
-
-					Pieces:Substitute(&Group.Pieces, Input, Argument, Stamp),
-				}));
-
-				Index += 1;
-			},
-
-			Other => {
-				let mut Token = Other.clone();
-
-				if let (Some(Span), Piece::Leaf(Leaf)) = (Stamp, &mut Token) {
-					Leaf.Span = Span;
-				}
-
-				Output.push(Token);
-
-				Index += 1;
-			},
-		}
-	}
-
-	Output
-}
-
-/// Drop one redundant outer parenthesis pair around an accumulated input.
-pub fn Strip_Paren(Input:&[Piece]) -> Vec<Piece> {
-	let Trimmed = Trim(Input);
-
-	if Trimmed.len() == 1 {
-		if let Piece::Group(Group) = &Trimmed[0] {
-			if Group.Delimiter == Delimiter::Parenthesis {
-				return Group.Pieces.clone();
-			}
-		}
-	}
-
-	Trimmed
-}
-
-/// Pass a pipe argument into a step: a shape parameter becomes a hole, any
-/// other expression passes through trimmed.
-pub fn Argument(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
-	let Trimmed = Normalize(Value);
-
-	let Significant:Vec<&Piece> = Trimmed
-		.iter()
-		.filter(|Each| !matches!(Each, Piece::Leaf(Leaf) if Leaf.Trivia()))
-		.collect();
-
-	if Significant.len() == 1 {
-		if let Piece::Leaf(Leaf) = Significant[0] {
-			if Leaf.Kind == Kind::Ident
-				&& Shape.Parameter.iter().any(|Each| Each == &Leaf.Text)
-			{
-				return Hole(&Leaf.Text);
-			}
-		}
-	}
-
-	Trimmed
-}
-
-/// The composition text of a shape's body for the reference table.
-pub fn Composition(Body:&Body) -> String {
-	match Body {
-		Body::Template(_) => String::from("template"),
-
-		Body::Pipe(Step_List) => {
-			Step_List
-				.iter()
-				.map(|Step| {
-					let Argument:Vec<String> = Step
-						.Argument
-						.iter()
-						.map(|Each| Render::Text(Each))
-						.collect();
-
-					match Argument.is_empty() {
-						true => Step.Name.clone(),
-
-						false => {
-							format!("{}({})", Step.Name, Argument.join(", "))
-						},
-					}
-				})
-				.collect::<Vec<String>>()
-				.join(" |> ")
-		},
-	}
-}
