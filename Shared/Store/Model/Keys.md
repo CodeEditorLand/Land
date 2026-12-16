@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `1a7a97c39b86e7b1dd4546d21b266b5831df16e1df6d1e8b833e3e416c9540a0`
+digest: `1be84a9a9fbbb670d96c16b5d26c56c65efd7082e1110b9d757f7ce23344f746`
 
 | Family | Id | Source |
 |---|---|---|
@@ -284,6 +284,7 @@ digest: `1a7a97c39b86e7b1dd4546d21b266b5831df16e1df6d1e8b833e3e416c9540a0`
 | `Check` | `Every_Menu_Is_Modelled` | `Check` |
 | `Check` | `Every_Port_Has_A_Lifecycle` | `Check` |
 | `Check` | `Every_Read_Key_Is_Declared` | `Check` |
+| `Check` | `Every_Reducer_Has_A_Dispatcher` | `Check` |
 | `Check` | `Every_Round_Names_Input_And_State` | `Check` |
 | `Check` | `Every_Schema_Has_A_Major` | `Check` |
 | `Check` | `Every_StateFamily_Has_A_Machine` | `Check` |

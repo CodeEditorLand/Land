@@ -122,6 +122,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Reducer_Acyclic", "Shared/Store::Reducer", &["Reducer"], "the reducer graph has no cycle (Reads/Writes over the Reducer table)"),
 
+		("Every_Reducer_Has_A_Dispatcher", "Shared/Store::Reducer", &["Reducer"], "every Store-owned reducer declared in the Reducer table has a dispatcher in Reducer::Run"),
+
 		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived)"),
 
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
@@ -1624,6 +1626,27 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// Reads/Writes, so a cycle would be a loop with no fixed point.
 	if let Err(Why) = crate::Cascade::Order(Store) {
 		Out.push(One("Reducer_Acyclic", "Reducer", "Error", &Why));
+	}
+
+	// A Store-owned reducer the kernel declares but cannot dispatch is a
+	// registered id that fails only when someone runs it. The dispatcher is
+	// the `Reducer::Run` match: a Store reducer's id appears there as a match
+	// arm (`"Id" =>`), which the declaration tuple does not contain.
+	const Reducer_Source:&str = include_str!("Reducer.rs");
+
+	for Declared in crate::Reducer::Defaults() {
+		if Declared.Element != "Store" {
+			continue;
+		}
+
+		if !Reducer_Source.contains(&format!("\"{}\" =>", Declared.Id)) {
+			Out.push(One(
+				"Every_Reducer_Has_A_Dispatcher",
+				&Declared.Id,
+				"Error",
+				"Store reducer has no dispatcher arm in Reducer::Run",
+			));
+		}
 	}
 
 	// An admitted candidate carries provenance: the tool and the input/output

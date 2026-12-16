@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `6fe907ecab3508f5ae107c1623c7bf521c787443bd872819f9e6ae4d765a6718`
+digest: `33998b375833f97ba5302c0cdde6e01054e9e0fd216bc5f2815a36e2ed08b924`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -41,6 +41,7 @@ digest: `6fe907ecab3508f5ae107c1623c7bf521c787443bd872819f9e6ae4d765a6718`
 | `Every_Menu_Is_Modelled` | `Shared/Store::Menu` | `Error` | every Menu row names a module in the pinned source and a line within it |
 | `Every_Port_Has_A_Lifecycle` | `Shared/Store::Port` | `Error` | every port names a machine whose transitions use only the port's hooks |
 | `Every_Read_Key_Is_Declared` | `Shared/Store::Env` | `Error` | every Land env key read by the source is declared in a .env.Land* file |
+| `Every_Reducer_Has_A_Dispatcher` | `Shared/Store::Reducer` | `Error` | every Store-owned reducer declared in the Reducer table has a dispatcher in Reducer::Run |
 | `Every_Round_Names_Input_And_State` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
 | `Every_Schema_Has_A_Major` | `Shared/Store::Family` | `Error` | every family schema id names a major suffix |
 | `Every_StateFamily_Has_A_Machine` | `Shared/Store::StateFamily` | `Error` | every StateFamily derived from a machine names a machine that has transitions |
