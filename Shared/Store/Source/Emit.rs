@@ -207,7 +207,7 @@ pub fn Cfg_Flags(
 			Capability.Feature
 		));
 
-		if crate::Composition::Provides(Composition, &Capability.Id) {
+		if crate::Composition::Provides_Capability(Composition, Capability) {
 			Out.push_str(&format!(
 				"cargo:rustc-cfg=land_cap_{}\n",
 				Capability.Feature
@@ -281,8 +281,11 @@ pub fn Route_Registration_For(
 	let List = Rows
 		.iter()
 		.map(|Each| {
-			let Present =
-				crate::Composition::Provides(Composition, &Each.Capability);
+			let Present = crate::Composition::Provides_With(
+				Capabilities,
+				Composition,
+				&Each.Capability,
+			);
 
 			format!(
 				"{}|{}|{}|{}",
@@ -361,7 +364,7 @@ pub fn Composition_Crate(
 		.filter(|Each| {
 			Each.Compiled
 				&& !Each.Feature.is_empty()
-				&& crate::Composition::Provides(Active, &Each.Id)
+				&& crate::Composition::Provides_Capability(Active, Each)
 		})
 		.map(|Each| {
 			let Flag = format!("land_cap_{}", Each.Feature);

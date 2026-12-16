@@ -114,7 +114,7 @@ pub fn Reduce(
 	let mut Desired:Vec<Type> = Vec::new();
 
 	for Capability in Capabilities {
-		let Present = crate::Composition::Provides(Composition, &Capability.Id);
+		let Present = crate::Composition::Provides_Capability(Composition, Capability);
 
 		Desired.push(Rail_Of(
 			&format!("Capability/{}", Capability.Id),
@@ -124,9 +124,11 @@ pub fn Reduce(
 	}
 
 	for Route in Routes {
-		let Present =
-			crate::Composition::Provides(Composition, &Route.Capability)
-				&& Route.State != "Refused";
+		let Present = crate::Composition::Provides_With(
+			Capabilities,
+			Composition,
+			&Route.Capability,
+		) && Route.State != "Refused";
 
 		Desired.push(Rail_Of(
 			&format!("Route/{}", Route.Command),

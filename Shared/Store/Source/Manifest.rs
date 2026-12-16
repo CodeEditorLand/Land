@@ -70,7 +70,7 @@ pub fn Derive(
 	let mut Forbidden:Vec<String> = Vec::new();
 
 	for Capability in Capabilities {
-		let Present = crate::Composition::Provides(Composition, &Capability.Id);
+		let Present = crate::Composition::Provides_Capability(Composition, Capability);
 
 		if Present {
 			Included.push(format!("cap:{}", Capability.Id));
@@ -84,8 +84,11 @@ pub fn Derive(
 	}
 
 	for Route in Routes {
-		let Present =
-			crate::Composition::Provides(Composition, &Route.Capability);
+		let Present = crate::Composition::Provides_With(
+			Capabilities,
+			Composition,
+			&Route.Capability,
+		);
 
 		if Present {
 			Included.push(format!("route:{}|{}", Route.Command, Route.Handler));
