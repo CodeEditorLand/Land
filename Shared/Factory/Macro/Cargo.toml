@@ -9,7 +9,6 @@ path = "Source/Library.rs"
 proc-macro = true
 
 [dependencies]
-Lexicon = { path = "../../Lexicon" }
 LexiconCore = { path = "../../Lexicon/Core" }
 proc-macro2 = { workspace = true }
 quote = { workspace = true }

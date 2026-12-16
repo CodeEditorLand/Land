@@ -1,43 +1,25 @@
 //! # Test: the expansion macro's own suite
 //!
-//! ## What this is
-//!
-//! Ten checks over `T!`: the emitted token text of the shapes, pipe/shape
-//! equality, stable shape numbering, the 27 atoms, refusals for an unknown
-//! name, a wrong argument count and an unknown atom, and two robustness
-//! checks (3,000 random token sequences and 300-deep nesting never panic).
-//!
-//! ## Why it exists
-//!
-//! The macro is a pure function of its input tokens; these tests pin its
-//! output and its refusals without needing a consumer crate for every case.
-//! The value-equality contract lives in the crate's `Test/Library.rs`.
-//!
-//! ## What it refuses
-//!
-//! Nothing: this file only asserts what the macro must answer.
+//! Ten checks over the shared engine: emitted token text, pipe/shape equality,
+//! stable shape numbering, the 27 atoms, refusals and robustness checks.
 
 use super::*;
 
-/// Expand a shape call written as source and return the emitted tokens as
-/// one normalised string.
-fn Expand(Source:&str) -> String {
-	let Call = syn::parse_str::<Call>(Source).expect("parses");
+fn Expand_Result(Source:&str) -> Result<String, String> {
+	let Stream = Source
+		.parse::<Stream>()
+		.map_err(|Why| format!("lex error: {Why}"))?;
 
-	let Found = Shape
-		.iter()
-		.find(|Each| Each.Name == Call.Name.to_string())
-		.expect("known shape");
+	let Table = Global_Table()?;
 
-	(Found.Emit)(&Call).expect("emits").to_string()
+	let Output = Table.Expand(&From_Stream(Stream))?;
+
+	Ok(To_Stream(&Output).to_string())
 }
 
-/// Expand a pipe written as source.
-fn Expand_Pipeline(Source:&str) -> String {
-	crate::Expand::Pipe::Fn(&Source.parse::<Stream>().expect("tokens"))
-		.expect("emits")
-		.to_string()
-}
+fn Expand(Source:&str) -> String { Expand_Result(Source).expect("emits") }
+
+fn Expand_Pipeline(Source:&str) -> String { Expand(Source) }
 
 #[test]
 fn the_shapes_emit_their_templates() {
@@ -69,39 +51,44 @@ fn the_shapes_emit_their_templates() {
 
 	assert!(Locked.contains(". into_inner ()"), "{Locked}");
 
-	let Since = Expand("Since(SystemTime::now())");
+	let Spanned = Expand(r#"Spanned(Result, "{}: {}", "label")"#);
 
-	assert!(Since.contains("UNIX_EPOCH"), "{Since}");
+	assert!(Spanned.contains(". map_err ("), "{Spanned}");
 
-	assert!(Since.contains(". as_secs ()"), "{Since}");
+	assert!(Spanned.contains("format ! (\"{}: {}\", \"label\", Problem)"), "{Spanned}");
 
-	let Parented = Expand("Parented(Store)");
+	let Keyed = Expand("Keyed(Table)");
 
-	assert!(Parented.contains(". parent () . and_then ("), "{Parented}");
+	assert!(Keyed.contains(". iter ()"), "{Keyed}");
 
-	let Try = Expand("Try(Inner.begin_write())");
+	assert!(Keyed.contains(". collect ()"), "{Keyed}");
 
-	assert!(Try.contains(". map_err ("), "{Try}");
+	let Identified = Expand("Identified(Value)");
 
-	assert!(Try.contains("format ! (\"{Each}\")"), "{Try}");
+	assert!(Identified.contains(". unwrap_or_default ()"), "{Identified}");
 
-	let Keyed = Expand("Keyed(At)");
+	assert!(Identified.contains(". into_iter ()"), "{Identified}");
 
-	assert!(Keyed.contains(". filter_map ("), "{Keyed}");
+	assert!(Identified.contains(". map (| Each | Each . ID)"), "{Identified}");
 
-	assert!(Keyed.contains("Key . value ()"), "{Keyed}");
+	assert!(Identified.contains(". collect ()"), "{Identified}");
 
-	let Spanned = Expand(
-		r#"Spanned(serde_json::from_slice(Bytes), "diagnostic `{}`: {}", Key)"#,
-	);
+	let Texted_List = Expand("Texted_List(Items)");
 
-	assert!(Spanned.contains("format !"), "{Spanned}");
+	assert!(Texted_List.contains(". iter ()"), "{Texted_List}");
+
+	assert!(Texted_List.contains(". map (| Each | Each . to_string ())"), "{Texted_List}");
+
+	assert!(Texted_List.contains(". collect ()"), "{Texted_List}");
+
+	let Keyed_List = Expand("Keyed_List(Items)");
+
+	assert!(Keyed_List.contains(". map (| Each | Each . Key ())"), "{Keyed_List}");
 }
 
 #[test]
 fn a_pipe_of_atoms_equals_the_shape() {
-	let Piped =
-		Expand_Pipeline(r#"Param |> Key("commandId") |> Texted |> Or("")"#);
+	let Piped = Expand_Pipeline(r#"Param |> Key("commandId") |> Texted |> Or("")"#);
 
 	let Named = Expand(r#"Texted(Param, "commandId", "")"#);
 
@@ -110,7 +97,9 @@ fn a_pipe_of_atoms_equals_the_shape() {
 
 #[test]
 fn every_shape_has_a_stable_number() {
-	let mut ID_List:Vec<u16> = Shape.iter().map(|Each| Each.ID).collect();
+	let Table = Global_Table().expect("table");
+
+	let mut ID_List:Vec<u16> = Table.Shape.iter().map(|Each| Each.ID).collect();
 
 	ID_List.sort();
 
@@ -119,7 +108,9 @@ fn every_shape_has_a_stable_number() {
 
 #[test]
 fn every_atom_is_a_single_step() {
-	let Name:Vec<&str> = Atom.iter().map(|Each| Each.Name).collect();
+	let Table = Global_Table().expect("table");
+
+	let Name:Vec<&str> = Table.Atom.iter().map(|Each| Each.Name.as_str()).collect();
 
 	assert!(Name.contains(&"Key"));
 
@@ -136,32 +127,23 @@ fn every_atom_is_a_single_step() {
 
 #[test]
 fn an_unknown_shape_is_refused_by_name() {
-	let Call = syn::parse_str::<Call>("Missing(Value)").expect("parses");
+	let Why = Expand_Result("Missing(Value)").expect_err("refused");
 
-	assert!(Shape.iter().all(|Each| Each.Name != Call.Name.to_string()));
+	assert!(Why.contains("unknown shape `Missing`"), "{Why}");
 }
 
 #[test]
 fn a_wrong_argument_count_is_refused() {
-	let Call =
-		syn::parse_str::<Call>(r#"Texted(Param, "key")"#).expect("parses");
-
-	let Why = Texted(&Call).expect_err("refused");
+	let Why = Expand_Result(r#"Texted(Param, "key")"#).expect_err("refused");
 
 	assert!(Why.contains("expects 3 arguments, got 2"), "{Why}");
 }
 
 #[test]
 fn an_unknown_atom_in_a_pipe_is_refused() {
-	let Why = crate::Expand::Pipe::Fn(
-		&"Param |> Missing()".parse::<Stream>().unwrap(),
-	)
-	.expect_err("refused");
+	let Why = Expand_Result("Param |> Missing()").expect_err("refused");
 
-	assert!(
-		Why.to_string().contains("unknown atom or shape `Missing`"),
-		"{Why}"
-	);
+	assert!(Why.contains("unknown atom or shape `Missing`"), "{Why}");
 }
 
 #[test]
@@ -194,56 +176,14 @@ impl Rng {
 #[test]
 fn malformed_inputs_never_panic() {
 	let Piece:&[&str] = &[
-		"Texted",
-		"Owned",
-		"Numbered",
-		"Digest",
-		"Locked",
-		"Since",
-		"Head",
-		"Valued",
-		"Parented",
-		"Try",
-		"Or_Map",
-		"Keyed",
-		"Identified",
-		"Spanned",
-		"Texted_List",
-		"Keyed_List",
-		"Name",
-		"Extension",
-		"Or",
-		"Default",
-		"Ok",
-		"Require",
-		"Context",
-		"Key",
-		"Texted",
-		"Genic",
-		"Text",
-		"Missing",
-		"(",
-		")",
-		",",
-		"x",
-		"\"k\"",
-		"0",
-		"?",
-		"::",
-		".",
-		"|",
-		"|>",
-		"{",
-		"}",
-		"[",
-		"]",
-		"&",
-		"=",
-		"await",
-		"->",
-		"!",
-		"#",
+		"Texted", "Owned", "Numbered", "Digest", "Locked", "Since", "Head", "Valued",
+		"Parented", "Try", "Or_Map", "Keyed", "Identified", "Spanned", "Texted_List",
+		"Keyed_List", "Name", "Extension", "Or", "Default", "Ok", "Require", "Context",
+		"Key", "Texted", "Genic", "Text", "Missing", "(", ")", ",", "x", "\"k\"", "0",
+		"?", "::", ".", "|", "|>", "{", "}", "[", "]", "&", "=", "await", "->", "!", "#",
 	];
+
+	let Table = Global_Table().expect("table");
 
 	let mut Generator = Rng(0x5EED);
 
@@ -260,18 +200,8 @@ fn malformed_inputs_never_panic() {
 			}
 		}
 
-		// Parse returns Ok or Err, never unwinds; an emitter returns Ok or
-		// Err, never unwinds.
-		if let Ok(Call) = syn::parse_str::<Call>(&Source) {
-			let Name = Call.Name.to_string();
-
-			if let Some(Found) = Shape.iter().find(|Each| Each.Name == Name) {
-				let _ = (Found.Emit)(&Call);
-			}
-		}
-
-		if let Ok(Stream_) = Source.parse::<Stream>() {
-			let _ = crate::Expand::Pipe::Fn(&Stream_);
+		if let Ok(Stream) = Source.parse::<Stream>() {
+			let _ = Table.Expand(&From_Stream(Stream));
 		}
 	}
 }
@@ -280,10 +210,9 @@ fn malformed_inputs_never_panic() {
 fn deep_nesting_is_refused_not_fatal() {
 	let Deep = format!("Texted({}x{}", "(".repeat(300), ")".repeat(300));
 
-	// Either syn refuses the recursion or parses it; both are results.
-	let _ = syn::parse_str::<Call>(&Deep);
+	let _ = Expand_Result(&Deep);
 
 	let Unclosed = "Texted(".repeat(300);
 
-	let _ = syn::parse_str::<Call>(&Unclosed);
+	let _ = Expand_Result(&Unclosed);
 }
