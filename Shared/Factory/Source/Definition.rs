@@ -82,6 +82,10 @@ L! {
 
 	atom Collect = quote { #Input.collect() };
 
+	atom Filtered(Predicate) = quote { #Input.filter(#Predicate) };
+
+	atom Count = quote { #Input.count() };
+
 	// --- shapes: the callable lexemes, composed from the atoms -------------
 	shape Texted(Value, Key, Fallback) =
 		Value |> Key(Key) |> Texted |> Or(Fallback);
@@ -152,4 +156,6 @@ L! {
 	shape Mapped(Items, Fn) = Items |> Iterate |> Map(Fn) |> Collect;
 
 	shape Mapped_Into(Items, Fn) = Items |> Into |> Map(Fn) |> Collect;
+
+	shape Counted(Items, Predicate) = Items |> Iterate |> Filtered(Predicate) |> Count;
 }

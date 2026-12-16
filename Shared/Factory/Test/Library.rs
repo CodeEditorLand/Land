@@ -494,6 +494,15 @@ fn mapped_shapes_expand() {
 }
 
 #[test]
+fn counted_shape_expands() {
+	let Source = r#"fn f(Items:&[i32]) -> usize { T!(Items |> Counted(|Each| *Each > 0)) }"#;
+
+	let Out = Expand_Only(Source);
+
+	assert!(Has(&Out, ".iter().filter(|Each| *Each > 0).count()"), "{Out}");
+}
+
+#[test]
 fn declaration_parses_kind_name_and_fields() {
 	let Source = r#"
 Declare! {

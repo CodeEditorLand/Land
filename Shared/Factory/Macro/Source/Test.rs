@@ -124,7 +124,7 @@ fn every_shape_has_a_stable_number() {
 
 	ID_List.sort();
 
-	assert_eq!(ID_List, (1..=25).collect::<Vec<u16>>());
+	assert_eq!(ID_List, (1..=26).collect::<Vec<u16>>());
 }
 
 #[test]
@@ -144,7 +144,7 @@ fn every_atom_is_a_single_step() {
 
 	assert!(Name.contains(&"Context"));
 
-	assert_eq!(Name.len(), 27);
+	assert_eq!(Name.len(), 29);
 }
 
 #[test]
