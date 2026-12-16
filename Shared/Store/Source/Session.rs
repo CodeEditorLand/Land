@@ -14,6 +14,7 @@ crate::Family! {
 	Table: Session,
 	Title: "Sessions",
 	Projection: "sessions",
+	Keys: None,
 	Fields {
 		Id: String,
 		Started: String,

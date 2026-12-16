@@ -3,16 +3,17 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `8b8b81471034037f62cb310d3db91e7b7a95adbc3c5d9b30cf463c2e36895291`
+digest: `48972abab71fd6e0ba034fb8cca8714c02cffa1b438d6c356fdfb8040318ec88`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
 | `Capability::Derive` | `Store` | `Reduce` | `Tree` | `Capability` |
 | `Cascade::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest` | `Rail,Touch,Reduction,Manifest,Diagnostic` |
-| `Check::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest,Feature,Keys,Check,Reducer,Requirement,Terminal,StateFamily,ExtensionPoint,Keybinding,Menu,Event,Position,Reference,Machine,Env,Require,Policy,Decision,Tree,Adapter,Candidate,Tool,Session,Turn,FactKind,Mined` | `Diagnostic` |
+| `Check::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest,Feature,Keys,Check,Reducer,Requirement,Terminal,StateFamily,ExtensionPoint,Keybinding,Menu,Event,Position,Reference,Machine,Env,Require,Policy,Decision,Tree,Adapter,Candidate,Tool,Session,Turn,FactKind,Mined,Position` | `Diagnostic` |
 | `Feature::Derive` | `Store` | `Reduce` | `Capability,Route,Schema` | `Feature,Reduction` |
 | `Keys::Collect` | `Store` | `Derive` | `Capability,Composition,Route,Reducer,Feature,Check,Requirement,Subscription` | `Keys,Reduction` |
 | `Manifest::Derive_From_Rails` | `Store` | `Reduce` | `Rail,Capability,Route,Composition` | `Manifest` |
+| `Position::Derive` | `Store` | `Reduce` | `Command,Route,Service,Capability,Channel,Proxy,Schema,Machine,StateFamily,Event` | `Position` |
 | `Rail::Reduce` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection` | `Rail,Touch,Reduction` |
 | `Rest/Model` | `Rest` | `Derive` | `Service,Channel,Schema,Proxy,Condition,Command` | `Requirement,Receipt,Model` |
 | `Rest/Scan` | `Rest` | `Derive` | `Source` | `Service,Channel,Schema,Proxy,Condition,Command` |

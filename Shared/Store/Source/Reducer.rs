@@ -87,13 +87,15 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Subscription::Derive", "Store", "Reduce", &["Capability"], &["Subscription"]),
 
+		("Position::Derive", "Store", "Reduce", &["Command", "Route", "Service", "Capability", "Channel", "Proxy", "Schema", "Machine", "StateFamily", "Event"], &["Position"]),
+
 		("Rail::Reduce", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection"], &["Rail", "Touch", "Reduction"]),
 
 		("Manifest::Derive_From_Rails", "Store", "Reduce", &["Rail", "Capability", "Route", "Composition"], &["Manifest"]),
 
 		("Cascade::Run", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest"], &["Rail", "Touch", "Reduction", "Manifest", "Diagnostic"]),
 
-		("Check::Run", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest", "Feature", "Keys", "Check", "Reducer", "Requirement", "Terminal", "StateFamily", "ExtensionPoint", "Keybinding", "Menu", "Event", "Position", "Reference", "Machine", "Env", "Require", "Policy", "Decision", "Tree", "Adapter", "Candidate", "Tool", "Session", "Turn", "FactKind", "Mined"], &["Diagnostic"]),
+		("Check::Run", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest", "Feature", "Keys", "Check", "Reducer", "Requirement", "Terminal", "StateFamily", "ExtensionPoint", "Keybinding", "Menu", "Event", "Position", "Reference", "Machine", "Env", "Require", "Policy", "Decision", "Tree", "Adapter", "Candidate", "Tool", "Session", "Turn", "FactKind", "Mined", "Position"], &["Diagnostic"]),
 
 		("Keys::Collect", "Store", "Derive", &["Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], &["Keys", "Reduction"]),
 
@@ -187,6 +189,38 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			Ok(format!(
 				"derive Subscription::Derive -> {} subscription(s), reduction {:?}",
+				Rows.len(),
+				Seq
+			))
+		},
+
+		"Position::Derive" => {
+			let Rows = crate::Position::Derive(Store)?;
+
+			crate::Position::Write(Store, &Rows)?;
+
+			let Digest = crate::Model::Digest_Of(
+				&Rows
+					.iter()
+					.map(|Each| {
+						format!(
+							"{}|{}|{}|{}",
+							Each.Family, Each.Discovered, Each.Implemented, Each.Gap
+						)
+					})
+					.collect::<Vec<_>>()
+					.join(";"),
+			);
+
+			let Seq = crate::Reduction::Append(
+				Store,
+				"Position::Derive",
+				&Digest,
+				&[],
+			)?;
+
+			Ok(format!(
+				"derive Position::Derive -> {} family(ies), reduction {:?}",
 				Rows.len(),
 				Seq
 			))

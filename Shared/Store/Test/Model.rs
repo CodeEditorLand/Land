@@ -448,6 +448,7 @@ fn the_store_requirements_projection_is_current() {
 				"Tree::Derive",
 				"Capability::Derive",
 				"Subscription::Derive",
+				"Position::Derive",
 				"Rail::Reduce",
 				"Manifest::Derive_From_Rails",
 				"Feature::Derive",
