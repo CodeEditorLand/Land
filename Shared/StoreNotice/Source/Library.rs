@@ -1186,7 +1186,10 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 
 		let Legacy = Directory.join("Template.rs");
 
-		let File = if Current.is_file() { Current } else { Legacy };
+		// A migrated Element has only `Source/Template.rs`; an Element with
+		// both keeps its legacy card at the crate root and a module index at
+		// `Source/Template.rs`, so the legacy card wins while it exists.
+		let File = if Legacy.is_file() { Legacy } else { Current };
 
 		if !File.is_file() {
 			continue;
