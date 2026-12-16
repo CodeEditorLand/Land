@@ -150,20 +150,21 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 
 	let Element = Request.Element.value();
 
-	let Needs:Vec<Store::Poll::Need<'_>> = Snapshot
-		.Claims
-		.iter()
-		.filter(|Each| Each.Element == Element)
-		.map(|Each| {
-			Store::Poll::Need {
-				From:Each.From.as_str(),
+	let Needs:Vec<Store::Poll::Need<'_>> = T!(
+		Snapshot.Claims
+			|> Iterate
+			|> Filtered(|Each| Each.Element == Element)
+			|> Map(|Each| {
+				Store::Poll::Need {
+					From:Each.From.as_str(),
 
-				Kind:Each.Kind.as_str(),
+					Kind:Each.Kind.as_str(),
 
-				Variant:Each.Variant.as_str(),
-			}
-		})
-		.collect();
+					Variant:Each.Variant.as_str(),
+				}
+			})
+			|> Collect
+	);
 
 	match Store::Derive::Tokens(&Request.Element.value(), &Needs) {
 		Ok(Tokens) => Tokens.into(),
