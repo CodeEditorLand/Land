@@ -23,6 +23,7 @@
 
 use std::path::Path;
 
+use Factory::T;
 use redb::ReadableDatabase;
 use serde::{Deserialize, Serialize};
 use bbtree::unsync::BBTreeMap;
@@ -198,22 +199,19 @@ pub fn Reduce(
 pub fn Write_Touches(Store:&Path, Rows:&[Touch]) -> Result<usize, String> {
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+	let Write = T!(Try(Inner.begin_write()))?;
 
 	{
-		let mut At =
-			Write.open_table(Table::Touch).map_err(|Each| format!("{Each}"))?;
+		let mut At = T!(Try(Write.open_table(Table::Touch)))?;
 
 		for Each in Rows {
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes = T!(Try(serde_json::to_vec(Each)))?;
 
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
+			T!(Try(At.insert(Each.Key().as_str(), Bytes.as_slice())))?;
 		}
 	}
 
-	Write.commit().map_err(|Each| format!("{Each}"))?;
+	T!(Try(Write.commit()))?;
 
 	Ok(Rows.len())
 }
@@ -222,13 +220,12 @@ pub fn Write_Touches(Store:&Path, Rows:&[Touch]) -> Result<usize, String> {
 pub fn Read_Touches(Store:&Path) -> Result<Vec<Touch>, String> {
 	let Inner = crate::Open::Read(Store)?;
 
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
+	let Read = T!(Try(Inner.begin_read()))?;
 
 	let Rows = crate::Rows::Bytes(&Read, Table::Touch)?;
 
 	let mut Out:Vec<Touch> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("touch `{}`: {Problem}", Key))
+		T!(Spanned(serde_json::from_slice(Bytes), "touch `{}`: {}", Key))
 	})?;
 
 	Out.sort_by(|A, B| (A.Rail.clone(), A.Seq).cmp(&(B.Rail.clone(), B.Seq)));

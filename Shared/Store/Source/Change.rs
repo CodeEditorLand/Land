@@ -26,6 +26,7 @@
 
 use std::path::Path;
 
+use Factory::T;
 use redb::ReadableTable;
 
 use crate::Table;
@@ -142,35 +143,25 @@ pub fn Normalise(Store:&Path) -> Result<usize, String> {
 
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+	let Write = T!(Try(Inner.begin_write()))?;
 
 	{
-		let mut At = Write
-			.open_table(Table::Change)
-			.map_err(|Each| format!("{Each}"))?;
+		let mut At = T!(Try(Write.open_table(Table::Change)))?;
 
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
+		let Keys:Vec<String> = T!(Keyed(At))?;
 
 		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
+			T!(Try(At.remove(Key.as_str())))?;
 		}
 
 		for One in &Rows {
-			let Bytes =
-				serde_json::to_vec(One).map_err(|Each| format!("{Each}"))?;
+			let Bytes = T!(Try(serde_json::to_vec(One)))?;
 
-			At.insert(One.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
+			T!(Try(At.insert(One.Key().as_str(), Bytes.as_slice())))?;
 		}
 	}
 
-	Write.commit().map_err(|Each| format!("{Each}"))?;
+	T!(Try(Write.commit()))?;
 
 	Ok(Rows.len())
 }

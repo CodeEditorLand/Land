@@ -26,6 +26,8 @@
 
 use std::path::Path;
 
+use Factory::T;
+
 use crate::Table;
 
 /// How the container resolves a service: the derivation behind the key.
@@ -129,7 +131,7 @@ pub fn Write_With(
 
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write_Txn = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+	let Write_Txn = T!(Try(Inner.begin_write()))?;
 
 	{
 		let Metadata = serde_json::json!({
@@ -141,21 +143,17 @@ pub fn Write_With(
 			"Skipped":Skipped,
 		});
 
-		let MetadataBytes =
-			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
+		let MetadataBytes = T!(Try(serde_json::to_vec(&Metadata)))?;
 
-		let mut Meta = Write_Txn
-			.open_table(Table::Metadata)
-			.map_err(|Each| format!("{Each}"))?;
+		let mut Meta = T!(Try(Write_Txn.open_table(Table::Metadata)))?;
 
-		Meta.insert(
+		T!(Try(Meta.insert(
 			Table::Metadata_For(Projection).as_str(),
 			MetadataBytes.as_slice(),
-		)
-		.map_err(|Each| format!("{Each}"))?;
+		)))?;
 	}
 
-	Write_Txn.commit().map_err(|Each| format!("{Each}"))?;
+	T!(Try(Write_Txn.commit()))?;
 
 	Ok(Count)
 }
