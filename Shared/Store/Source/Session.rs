@@ -71,14 +71,19 @@ pub fn Ensure(
 }
 
 /// Mark a session finished with its end text; a missing session is ignored.
+/// One row is written (the table is append-mode), not the whole transcript.
 pub fn Finish(Store:&std::path::Path, Id:&str, Ended:&str) -> Result<(), String> {
-	let mut Rows = Read(Store).unwrap_or_default();
+	let Rows = Read(Store).unwrap_or_default();
 
-	if let Some(One) = Rows.iter_mut().find(|Each| Each.Id == Id) {
-		One.Ended = Ended.to_string();
+	let Some(One) = Rows.iter().find(|Each| Each.Id == Id) else {
+		return Ok(());
+	};
 
-		Write(Store, &Rows)?;
-	}
+	let mut Updated = One.clone();
+
+	Updated.Ended = Ended.to_string();
+
+	Write(Store, &[Updated])?;
 
 	Ok(())
 }
