@@ -19,6 +19,7 @@
 //! - An unknown family name: refused by name.
 //! - A family with no events in its module: an empty list, never a guess.
 
+use FactoryMacro::T;
 use std::path::Path;
 
 /// One candidate transition.
@@ -43,7 +44,7 @@ pub fn Derive(Store:&Path, Family:&str) -> Result<Vec<Row>, String> {
 		return Err(format!("transitions: state family `{Family}` is absent"));
 	}
 
-	let Events = crate::Event::Read(Store).unwrap_or_default();
+	let Events = T!(crate::Event::Read(Store) |> Default);
 
 	let mut Out = Vec::new();
 

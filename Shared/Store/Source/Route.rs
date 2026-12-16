@@ -24,6 +24,7 @@
 //! - A route without a command, a handler or an owner: refused at write.
 //! - A row that does not decode: reported with its key, never skipped.
 
+use FactoryMacro::T;
 Family! {
 
 	Route,
@@ -68,7 +69,7 @@ Family! {
 		}
 
 		if !Each.Capability.is_empty() {
-			let Known = crate::Capability::Read(Store).unwrap_or_default();
+			let Known = T!(crate::Capability::Read(Store) |> Default);
 
 			if !Known.iter().any(|One| One.Id == Each.Capability) {
 				return Err(format!(

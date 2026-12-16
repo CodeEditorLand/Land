@@ -17,6 +17,7 @@
 //!
 //! - A reducer without an id or element: refused at write.
 
+use FactoryMacro::T;
 use std::{collections::BTreeSet, path::Path};
 
 Family! {
@@ -250,7 +251,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let Routes = crate::Route::Read(Store)?;
 
-			let Existing = crate::Rail::Read(Store).unwrap_or_default();
+			let Existing = T!(crate::Rail::Read(Store) |> Default);
 
 			let (Rails, Touches) = crate::Rail::Reduce(
 				&Capabilities,
@@ -468,7 +469,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 		},
 
 		Other => {
-			let Rows = Read(Store).unwrap_or_default();
+			let Rows = T!(Read(Store) |> Default);
 
 			match Rows.iter().find(|Each| Each.Id == Other) {
 				Some(One) => {

@@ -14,6 +14,7 @@
 //!
 //! - A boundary without a service.
 
+use FactoryMacro::T;
 Family! {
 
 	Boundary,
@@ -60,11 +61,11 @@ Family! {
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Services = crate::Service::Read(Store)?;
 
-	let Channels = crate::Channel::Read(Store).unwrap_or_default();
+	let Channels = T!(crate::Channel::Read(Store) |> Default);
 
-	let Proxies = crate::Proxy::Read(Store).unwrap_or_default();
+	let Proxies = T!(crate::Proxy::Read(Store) |> Default);
 
-	let Schemas = crate::Schema::Read(Store).unwrap_or_default();
+	let Schemas = T!(crate::Schema::Read(Store) |> Default);
 
 	let mut Out = Vec::new();
 

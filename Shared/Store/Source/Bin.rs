@@ -398,7 +398,7 @@ fn Composition(Arguments:&[String]) {
 		},
 	};
 
-	let Capabilities = Store::Capability::Read(Store).unwrap_or_default();
+	let Capabilities = T!(Store::Capability::Read(Store) |> Default);
 
 	let Text = match Store::Emit::Composition_Crate(Active, &Capabilities) {
 		Ok(Each) => Each,
@@ -477,13 +477,13 @@ fn Rails(Arguments:&[String]) {
 		},
 	};
 
-	let Capabilities = Store::Capability::Read(Store).unwrap_or_default();
+	let Capabilities = T!(Store::Capability::Read(Store) |> Default);
 
-	let Compositions = Store::Composition::Read(Store).unwrap_or_default();
+	let Compositions = T!(Store::Composition::Read(Store) |> Default);
 
-	let Routes = Store::Route::Read(Store).unwrap_or_default();
+	let Routes = T!(Store::Route::Read(Store) |> Default);
 
-	let Existing = Store::Rail::Read(Store).unwrap_or_default();
+	let Existing = T!(Store::Rail::Read(Store) |> Default);
 
 	let (Rows, Touches) = match Store::Rail::Reduce(
 		&Capabilities,
@@ -529,7 +529,7 @@ fn Select(Arguments:&[String]) {
 
 	let Store = std::path::Path::new(&Arguments[1]);
 
-	let Compositions = Store::Composition::Read(Store).unwrap_or_default();
+	let Compositions = T!(Store::Composition::Read(Store) |> Default);
 
 	if !Compositions.iter().any(|Each| Each.Id == Arguments[2]) {
 		eprintln!("store: composition `{}` is absent", Arguments[2]);
@@ -537,7 +537,7 @@ fn Select(Arguments:&[String]) {
 		std::process::exit(1);
 	}
 
-	let mut Rows = Store::Selection::Read(Store).unwrap_or_default();
+	let mut Rows = T!(Store::Selection::Read(Store) |> Default);
 
 	if Rows.is_empty() {
 		Rows = Store::Selection::Defaults();
@@ -555,11 +555,11 @@ fn Select(Arguments:&[String]) {
 		std::process::exit(1);
 	}
 
-	let Capabilities = Store::Capability::Read(Store).unwrap_or_default();
+	let Capabilities = T!(Store::Capability::Read(Store) |> Default);
 
-	let Routes = Store::Route::Read(Store).unwrap_or_default();
+	let Routes = T!(Store::Route::Read(Store) |> Default);
 
-	let Existing = Store::Rail::Read(Store).unwrap_or_default();
+	let Existing = T!(Store::Rail::Read(Store) |> Default);
 
 	let (Rails, Touches) = match Store::Rail::Reduce(
 		&Capabilities,

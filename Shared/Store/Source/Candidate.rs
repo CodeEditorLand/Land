@@ -9,6 +9,7 @@
 //!
 //! Declared through `Family!` (`Projection: "candidates"`).
 
+use FactoryMacro::T;
 Family! {
 
 	Candidate,
@@ -130,7 +131,7 @@ pub fn Propose(
 		Output:String::new(),
 	};
 
-	let mut Rows = Read(Store).unwrap_or_default();
+	let mut Rows = T!(Read(Store) |> Default);
 
 	if Rows.iter().any(|Each| Each.Id == One.Id) {
 		return Err(format!("candidate `{Id}` already exists"));

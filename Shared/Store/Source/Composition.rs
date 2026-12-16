@@ -24,6 +24,7 @@
 //! - A composition without an id: refused at write.
 //! - A row that does not decode: reported with its key, never skipped.
 
+use FactoryMacro::T;
 Family! {
 
 	Composition,
@@ -63,7 +64,7 @@ Family! {
 			));
 		}
 
-		let Known = crate::Capability::Read(Store).unwrap_or_default();
+		let Known = T!(crate::Capability::Read(Store) |> Default);
 
 		for Named in &Each.Capabilities {
 			if !Known.iter().any(|One| &One.Id == Named) {

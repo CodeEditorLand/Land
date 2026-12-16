@@ -19,6 +19,7 @@
 //! - A key with no derived evaluator: refused by name.
 //! - An id the reducer does not produce: named as absent.
 
+use FactoryMacro::T;
 use std::path::Path;
 
 /// Digest of a table's rows read through its `Read`: the same canonical form
@@ -55,16 +56,16 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 	match Family {
 		"Rail" => {
 			let Capabilities =
-				crate::Capability::Read(Store).unwrap_or_default();
+				T!(crate::Capability::Read(Store) |> Default);
 
 			let Compositions =
-				crate::Composition::Read(Store).unwrap_or_default();
+				T!(crate::Composition::Read(Store) |> Default);
 
-			let Routes = crate::Route::Read(Store).unwrap_or_default();
+			let Routes = T!(crate::Route::Read(Store) |> Default);
 
 			let Active = crate::Selection::Active(Store)?.Composition;
 
-			let Existing = crate::Rail::Read(Store).unwrap_or_default();
+			let Existing = T!(crate::Rail::Read(Store) |> Default);
 
 			let (Rows, _) = crate::Rail::Reduce(
 				&Capabilities,
@@ -158,12 +159,12 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 				.find(|Each| Each.Id == Id)
 				.ok_or_else(|| format!("eval: composition `{Id}` is absent"))?;
 
-			let Rails = crate::Rail::Read(Store).unwrap_or_default();
+			let Rails = T!(crate::Rail::Read(Store) |> Default);
 
 			let Capabilities =
-				crate::Capability::Read(Store).unwrap_or_default();
+				T!(crate::Capability::Read(Store) |> Default);
 
-			let Routes = crate::Route::Read(Store).unwrap_or_default();
+			let Routes = T!(crate::Route::Read(Store) |> Default);
 
 			let Row = crate::Manifest::Derive_From_Rails(
 				&Composition,

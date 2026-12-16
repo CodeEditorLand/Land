@@ -21,6 +21,7 @@
 //!
 //! - A feature without an id, element or capability: refused at write.
 
+use FactoryMacro::T;
 use std::path::Path;
 
 use bbtree::unsync::BBTreeMap;
@@ -73,7 +74,7 @@ Family! {
 			));
 		}
 
-		let Capabilities = crate::Capability::Read(Store).unwrap_or_default();
+		let Capabilities = T!(crate::Capability::Read(Store) |> Default);
 
 		if !Capabilities.iter().any(|One| One.Id == Each.Capability) {
 			return Err(format!(
@@ -83,14 +84,14 @@ Family! {
 			));
 		}
 
-		let Reducers = crate::Reducer::Read(Store).unwrap_or_default();
+		let Reducers = T!(crate::Reducer::Read(Store) |> Default);
 
 		if !Reducers.iter().any(|One| One.Id == Each.Reducer) {
 			return Err(format!("reducer `{}` is absent", Each.Reducer));
 		}
 
 		if !Each.Type.is_empty() {
-			let Schema = crate::Schema::Read(Store).unwrap_or_default();
+			let Schema = T!(crate::Schema::Read(Store) |> Default);
 
 			if !Schema.iter().any(|One| One.Id == Each.Type) {
 				return Err(format!(
@@ -101,7 +102,7 @@ Family! {
 			}
 		}
 
-		let Rails = crate::Rail::Read(Store).unwrap_or_default();
+		let Rails = T!(crate::Rail::Read(Store) |> Default);
 
 		for Rail in &Each.Rails {
 			if !Rails.iter().any(|One| &One.Id == Rail) {
@@ -109,7 +110,7 @@ Family! {
 			}
 		}
 
-		let Checks = crate::Check::Read(Store).unwrap_or_default();
+		let Checks = T!(crate::Check::Read(Store) |> Default);
 
 		for Check in &Each.Checks {
 			if !Checks.iter().any(|One| &One.Id == Check) {

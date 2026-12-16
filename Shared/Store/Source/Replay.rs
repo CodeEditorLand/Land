@@ -16,6 +16,7 @@
 //!
 //! - An absent store: the error names it.
 
+use FactoryMacro::T;
 use std::path::Path;
 
 /// The state digest and the inputs it was reduced from.
@@ -32,7 +33,7 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 	let Key_Text =
 		Keys.iter().map(|Each| Each.Key()).collect::<Vec<_>>().join("\n");
 
-	let Changes = crate::Change::Read(Store).unwrap_or_default();
+	let Changes = T!(crate::Change::Read(Store) |> Default);
 
 	let Change_Digest = crate::Family::Digest_Rows(
 		Changes

@@ -17,6 +17,7 @@
 //!
 //! - A row whose `Gap` is not `Discovered - Implemented` (saturating).
 
+use FactoryMacro::T;
 Family! {
 
 	Position,
@@ -101,26 +102,26 @@ fn Row(
 /// Compute the position rows from the source tables: derived facts vs authored
 /// implementations (routes, capabilities, machines).
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-	let Commands = crate::Command::Read(Store).unwrap_or_default().len();
+	let Commands = T!(crate::Command::Read(Store) |> Default).len();
 
-	let Routes = crate::Route::Read(Store).unwrap_or_default().len();
+	let Routes = T!(crate::Route::Read(Store) |> Default).len();
 
-	let Services = crate::Service::Read(Store).unwrap_or_default().len();
+	let Services = T!(crate::Service::Read(Store) |> Default).len();
 
-	let Capabilities = crate::Capability::Read(Store).unwrap_or_default().len();
+	let Capabilities = T!(crate::Capability::Read(Store) |> Default).len();
 
-	let Channels = crate::Channel::Read(Store).unwrap_or_default().len();
+	let Channels = T!(crate::Channel::Read(Store) |> Default).len();
 
-	let Proxies = crate::Proxy::Read(Store).unwrap_or_default().len();
+	let Proxies = T!(crate::Proxy::Read(Store) |> Default).len();
 
-	let Schemas = crate::Schema::Read(Store).unwrap_or_default().len();
+	let Schemas = T!(crate::Schema::Read(Store) |> Default).len();
 
-	let Machines = crate::Machine::Read(Store).unwrap_or_default().len();
+	let Machines = T!(crate::Machine::Read(Store) |> Default).len();
 
 	let StateFamilies =
-		crate::StateFamily::Read(Store).unwrap_or_default().len();
+		T!(crate::StateFamily::Read(Store) |> Default).len();
 
-	let Events = crate::Event::Read(Store).unwrap_or_default().len();
+	let Events = T!(crate::Event::Read(Store) |> Default).len();
 
 	Ok(vec![
 		Row("commands", Commands, Commands, Routes, Routes),

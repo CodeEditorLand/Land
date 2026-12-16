@@ -84,7 +84,7 @@ Family! {
 
 /// The next sequence number for one session.
 pub fn Next_Seq(Store:&std::path::Path, Session:&str) -> Result<u64, String> {
-	let Rows = Read(Store).unwrap_or_default();
+	let Rows = T!(Read(Store) |> Default);
 
 	Ok(Rows
 		.iter()

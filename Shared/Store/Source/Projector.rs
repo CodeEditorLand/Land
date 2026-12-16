@@ -113,21 +113,21 @@ Recipes! {
 fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 	let Text = match Recipe {
 		Recipe::Routes => {
-			let Rows = crate::Route::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Route::Read(Store) |> Default);
 
 			Model::Routes(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Manifest => {
-			let Routes = crate::Route::Read(Store).unwrap_or_default();
+			let Routes = T!(crate::Route::Read(Store) |> Default);
 
 			let Active = crate::Selection::Active(Store)?;
 
 			let Capabilities =
-				crate::Capability::Read(Store).unwrap_or_default();
+				T!(crate::Capability::Read(Store) |> Default);
 
 			let Compositions =
-				crate::Composition::Read(Store).unwrap_or_default();
+				T!(crate::Composition::Read(Store) |> Default);
 
 			let (Rails, _) = crate::Rail::Reduce(
 				&Capabilities,
@@ -156,61 +156,61 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Rails => {
-			let Rows = crate::Rail::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Rail::Read(Store) |> Default);
 
 			Model::Rails(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Capabilities => {
-			let Rows = crate::Capability::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Capability::Read(Store) |> Default);
 
 			Model::Capabilities(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Proxies => {
-			let Rows = crate::Proxy::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Proxy::Read(Store) |> Default);
 
 			Model::Proxies(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Services => {
-			let Rows = crate::Service::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Service::Read(Store) |> Default);
 
 			Model::Services(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Channels => {
-			let Rows = crate::Channel::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Channel::Read(Store) |> Default);
 
 			Model::Channels(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Compositions => {
-			let Rows = crate::Composition::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Composition::Read(Store) |> Default);
 
 			Model::Compositions(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Manifests => {
-			let Rows = crate::Manifest::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Manifest::Read(Store) |> Default);
 
 			Model::Manifests(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Terminals => {
-			let Rows = crate::Terminal::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Terminal::Read(Store) |> Default);
 
 			Model::Terminals(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Machines => {
-			let Rows = crate::Machine::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Machine::Read(Store) |> Default);
 
 			Model::Machines(Element, "working-tree", &Rows)
 		},
 
 		Recipe::States => {
-			let Rows = crate::Machine::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Machine::Read(Store) |> Default);
 
 			Model::States(Element, "working-tree", &Rows)
 		},
@@ -222,31 +222,31 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Subscriptions => {
-			let Rows = crate::Subscription::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Subscription::Read(Store) |> Default);
 
 			Model::Subscriptions(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Selections => {
-			let Rows = crate::Selection::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Selection::Read(Store) |> Default);
 
 			Model::Selections(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Reducers => {
-			let Rows = crate::Reducer::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Reducer::Read(Store) |> Default);
 
 			Model::Reducers(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Reductions => {
-			let Rows = crate::Reduction::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Reduction::Read(Store) |> Default);
 
 			Model::Reductions(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Features => {
-			let Rows = crate::Feature::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Feature::Read(Store) |> Default);
 
 			Model::Features(Element, "working-tree", &Rows)
 		},
@@ -258,7 +258,7 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Changes => {
-			let Rows = crate::Change::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Change::Read(Store) |> Default);
 
 			// A per-Element projection shows only that Element's rows: the
 			// journal is one table, each Element's Model/Changes.md is the
@@ -278,7 +278,7 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Checks => {
-			let Rows = crate::Check::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Check::Read(Store) |> Default);
 
 			Model::Checks(Element, "working-tree", &Rows)
 		},
@@ -291,25 +291,25 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Schemas => {
-			let Rows = crate::Schema::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Schema::Read(Store) |> Default);
 
 			Model::Schemas(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Conditions => {
-			let Rows = crate::Condition::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Condition::Read(Store) |> Default);
 
 			Model::Conditions(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Receipts => {
-			let Rows = crate::Receipt::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Receipt::Read(Store) |> Default);
 
 			Model::Receipts(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Keys => {
-			let Rows = crate::Keys::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Keys::Read(Store) |> Default);
 
 			Model::Keys(Element, "working-tree", &Rows)
 		},

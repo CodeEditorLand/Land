@@ -33,7 +33,7 @@ use std::path::Path;
 /// reducers whose writes it reads. Ties break by the declaration order in
 /// `Reducer::Defaults()`, then by id.
 pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
-	let Stored = crate::Reducer::Read(Store).unwrap_or_default();
+	let Stored = T!(crate::Reducer::Read(Store) |> Default);
 
 	let Rows =
 		if Stored.is_empty() { crate::Reducer::Defaults() } else { Stored };

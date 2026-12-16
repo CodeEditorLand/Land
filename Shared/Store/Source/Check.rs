@@ -273,11 +273,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Selection = crate::Selection::Active(Store)?;
 
-	let Rails = crate::Rail::Read(Store).unwrap_or_default();
+	let Rails = T!(crate::Rail::Read(Store) |> Default);
 
-	let Subscriptions = crate::Subscription::Read(Store).unwrap_or_default();
+	let Subscriptions = T!(crate::Subscription::Read(Store) |> Default);
 
-	let Manifests = crate::Manifest::Read(Store).unwrap_or_default();
+	let Manifests = T!(crate::Manifest::Read(Store) |> Default);
 
 	// The checks below ask about rows by id, and each of those questions was a
 	// pass over the whole table - so a check over n features and m rails cost
@@ -427,9 +427,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	let Reducers = crate::Reducer::Read(Store).unwrap_or_default();
+	let Reducers = T!(crate::Reducer::Read(Store) |> Default);
 
-	for Requirement in crate::Requirement::Read(Store).unwrap_or_default() {
+	for Requirement in T!(crate::Requirement::Read(Store) |> Default) {
 		let Fields = [
 			&Requirement.Element,
 			&Requirement.Id,
@@ -574,7 +574,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	let Terminals = crate::Terminal::Read(Store).unwrap_or_default();
+	let Terminals = T!(crate::Terminal::Read(Store) |> Default);
 
 	if let Some(Root) = T!(Parented(Store)) {
 		fn Walk(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
@@ -674,7 +674,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
 
 		if Vs.is_dir() {
-			let Families = crate::StateFamily::Read(Store).unwrap_or_default();
+			let Families = T!(crate::StateFamily::Read(Store) |> Default);
 
 			let mut Files:Vec<std::path::PathBuf> = Vec::new();
 
@@ -772,7 +772,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
 
 		if Vs.is_dir() {
-			let Points = crate::ExtensionPoint::Read(Store).unwrap_or_default();
+			let Points = T!(crate::ExtensionPoint::Read(Store) |> Default);
 
 			let mut Files:Vec<std::path::PathBuf> = Vec::new();
 
@@ -884,7 +884,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				Count
 			};
 
-			for Each in crate::Keybinding::Read(Store).unwrap_or_default() {
+			for Each in T!(crate::Keybinding::Read(Store) |> Default) {
 				let Line = Each.Line.unwrap_or(0) as usize;
 
 				let In_Range = T!(Or_Map(
@@ -904,7 +904,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				}
 			}
 
-			for Each in crate::Menu::Read(Store).unwrap_or_default() {
+			for Each in T!(crate::Menu::Read(Store) |> Default) {
 				let Line = Each.Line.unwrap_or(0) as usize;
 
 				let In_Range = T!(Or_Map(
@@ -934,7 +934,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let mut Cache:std::collections::HashMap<String, Vec<String>> =
 			std::collections::HashMap::new();
 
-		for Each in crate::Event::Read(Store).unwrap_or_default() {
+		for Each in T!(crate::Event::Read(Store) |> Default) {
 			let Lines = Cache.entry(Each.Module.clone()).or_insert_with(|| {
 				std::fs::read_to_string(Vs.join(&Each.Module))
 					.map(|Text| {
@@ -963,7 +963,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// The events the Document state derivation listens to are Event rows: the
 	// state machine is derived from the pinned source, not from a hand list.
 	{
-		let Events = crate::Event::Read(Store).unwrap_or_default();
+		let Events = T!(crate::Event::Read(Store) |> Default);
 
 		for (Service, Name) in [
 			("ITextFileEditorModel", "onDidSave"),
@@ -1000,7 +1000,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let Derived_Position =
 			crate::Position::Derive(Store).unwrap_or_default();
 
-		let Stored_Position = crate::Position::Read(Store).unwrap_or_default();
+		let Stored_Position = T!(crate::Position::Read(Store) |> Default);
 
 		for Want in &Derived_Position {
 			match Stored_Position.iter().find(|Each| Each.Family == Want.Family)
@@ -1214,7 +1214,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	// Every family names a reference model or an explicit none with a reason.
-	let Referenced = crate::Reference::Read(Store).unwrap_or_default();
+	let Referenced = T!(crate::Reference::Read(Store) |> Default);
 
 	for Each in crate::Family::All() {
 		if Referenced.iter().any(|One| One.Family == Each.Name) {
@@ -1331,7 +1331,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// The Boundary table equals a fresh derive from its source tables.
 	{
-		let Stored = crate::Boundary::Read(Store).unwrap_or_default();
+		let Stored = T!(crate::Boundary::Read(Store) |> Default);
 
 		let Derived = crate::Boundary::Derive(Store).unwrap_or_default();
 
@@ -1369,7 +1369,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	// Every landed edit names a path, a 64-hex after digest and a date.
-	for Each in crate::Change::Read(Store).unwrap_or_default() {
+	for Each in T!(crate::Change::Read(Store) |> Default) {
 		let Hex = Each.After.len() == 64
 			&& Each.After.chars().all(|Each| Each.is_ascii_hexdigit());
 
@@ -1391,7 +1391,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			|> Map(|Each| Each.Id)
 			|> Collect);
 
-		for Each in crate::Boundary::Read(Store).unwrap_or_default() {
+		for Each in T!(crate::Boundary::Read(Store) |> Default) {
 			if !Services.contains(&Each.Service) {
 				Out.push(One(
 					"Every_Boundary_Names_A_Service",
@@ -1405,7 +1405,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every event names a service and a module, and is an onDid*/onWill*
 	// member.
-	for Each in crate::Event::Read(Store).unwrap_or_default() {
+	for Each in T!(crate::Event::Read(Store) |> Default) {
 		let Named =
 			Each.Name.starts_with("onDid") || Each.Name.starts_with("onWill");
 
@@ -1436,7 +1436,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every projection receipt names the output digest it measured: the id is
 	// `project:<first 12 of Output>`.
-	for Each in crate::Receipt::Read(Store).unwrap_or_default() {
+	for Each in T!(crate::Receipt::Read(Store) |> Default) {
 		if Each.Rule != "store:project" {
 			continue;
 		}
@@ -1482,10 +1482,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	let Machines = crate::Machine::Read(Store).unwrap_or_default(); // Every StateFamily derived from a machine names a machine that has
+	let Machines = T!(crate::Machine::Read(Store) |> Default); // Every StateFamily derived from a machine names a machine that has
 
 	// transitions.
-	for Each in crate::StateFamily::Read(Store).unwrap_or_default() {
+	for Each in T!(crate::StateFamily::Read(Store) |> Default) {
 		if Each.Module != "Machine::Defaults" {
 			continue;
 		}
@@ -1678,7 +1678,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// An admitted candidate carries provenance: the tool and the input/output
 	// digests that justify it. A proposal without them is not admissible.
-	for Candidate in crate::Candidate::Read(Store).unwrap_or_default() {
+	for Candidate in T!(crate::Candidate::Read(Store) |> Default) {
 		if Candidate.Status == "Admitted"
 			&& (Candidate.Tool.is_empty()
 				|| Candidate.Input.is_empty()
@@ -1694,7 +1694,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	// A recorded turn is a corpus row: it must not carry a personal path.
-	for Turn in crate::Turn::Read(Store).unwrap_or_default() {
+	for Turn in T!(crate::Turn::Read(Store) |> Default) {
 		let Leaks =
 			Turn.Args.iter().any(|Each| {
 				Each.contains("/Users/") || Each.contains("/home/")
@@ -1719,7 +1719,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		Vec<crate::Turn::Type>,
 	> = std::collections::BTreeMap::new();
 
-	for One in crate::Turn::Read(Store).unwrap_or_default() {
+	for One in T!(crate::Turn::Read(Store) |> Default) {
 		if One.Side != "Model" {
 			continue;
 		}
@@ -1762,7 +1762,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			.map(|Each| Each.Subject)
 			.collect();
 
-	for Motif in crate::Mined::Read(Store).unwrap_or_default() {
+	for Motif in T!(crate::Mined::Read(Store) |> Default) {
 		if !Motif.Claimed && !Ignored.contains(&Motif.Motif) {
 			Out.push(One(
 				"Every_Motif_Is_Claimed_Or_Decided",
@@ -1775,9 +1775,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// A mine turn's written candidates must exist: the recorded round is
 	// replayable against the Candidate table.
-	let Candidates = crate::Candidate::Read(Store).unwrap_or_default();
+	let Candidates = T!(crate::Candidate::Read(Store) |> Default);
 
-	for Turn in crate::Turn::Read(Store).unwrap_or_default() {
+	for Turn in T!(crate::Turn::Read(Store) |> Default) {
 		if Turn.Form != "mine" {
 			continue;
 		}
@@ -1795,7 +1795,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	// Every recorded round names its input digest and state hash.
-	for Round in crate::Round::Read(Store).unwrap_or_default() {
+	for Round in T!(crate::Round::Read(Store) |> Default) {
 		if Round.Input.is_empty() || Round.State.is_empty() {
 			Out.push(One(
 				"Every_Round_Names_Input_And_State",
@@ -1826,7 +1826,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		)
 		.collect();
 
-	for Tool in crate::Tool::Read(Store).unwrap_or_default() {
+	for Tool in T!(crate::Tool::Read(Store) |> Default) {
 		for Name in Tool.Reads.iter().chain(Tool.Writes.iter()) {
 			if !Known_Tables.contains(Name) {
 				Out.push(One(
@@ -1841,9 +1841,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// A port is a stable lifecycle contract: the machine attached to it must
 	// exist and may use only the port's hooks as events.
-	let All_Machines = crate::Machine::Read(Store).unwrap_or_default();
+	let All_Machines = T!(crate::Machine::Read(Store) |> Default);
 
-	for Port in crate::Port::Read(Store).unwrap_or_default() {
+	for Port in T!(crate::Port::Read(Store) |> Default) {
 		let Attached:Vec<&crate::Machine::Type> = All_Machines
 			.iter()
 			.filter(|Each| Each.Machine == Port.Lifecycle)
@@ -1878,7 +1878,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// The keys table is read once, here: the check below compares it with the
 	// derived keys, and reading the table inside the loop reopened the store
 	// and parsed every row again for every key.
-	let Stored = crate::Keys::Read(Store).unwrap_or_default();
+	let Stored = T!(crate::Keys::Read(Store) |> Default);
 
 	let Derived = crate::Keys::Collect(Store).unwrap_or_default();
 
@@ -1908,7 +1908,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// A declared env key with no reader is a knob with no owner: the `Env`
 	// derivation records the first reader it found, and an empty reader is
 	// the Orphan verdict.
-	for Each in crate::Env::Read(Store).unwrap_or_default() {
+	for Each in T!(crate::Env::Read(Store) |> Default) {
 		if Each.Verdict == "Orphan" {
 			Out.push(One(
 				"Every_Env_Key_Is_Read",
@@ -1943,7 +1943,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		// file edited after the record was written instead of believing it.
 		let Wanted = crate::Require::Derive(Root).unwrap_or_default();
 
-		let Stored = crate::Require::Read(Store).unwrap_or_default();
+		let Stored = T!(crate::Require::Read(Store) |> Default);
 
 		if Stored != Wanted {
 			Out.push(One(
@@ -1960,7 +1960,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		let Wanted = crate::Policy::Derive(Root).unwrap_or_default();
 
-		let Stored = crate::Policy::Read(Store).unwrap_or_default();
+		let Stored = T!(crate::Policy::Read(Store) |> Default);
 
 		if Stored != Wanted {
 			Out.push(One(
@@ -1975,7 +1975,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// A route in state `Stub` is a decision, not an accident: every stub route
 	// must carry a `Stub` decision naming it.
-	let Decisions = crate::Decision::Read(Store).unwrap_or_default();
+	let Decisions = T!(crate::Decision::Read(Store) |> Default);
 
 	for Route in &Routes {
 		if Route.State != "Stub" {

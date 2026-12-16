@@ -20,6 +20,7 @@
 //! - An absent record or Element: named, with the family list.
 //! - A key with no value: an explicit `eval: ... is absent`, never a guess.
 
+use FactoryMacro::T;
 use std::path::Path;
 
 /// Evaluate one key to its value text.
@@ -138,7 +139,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		},
 
 		"Flag" => {
-			let Rows = crate::Subscription::Read(Store).unwrap_or_default();
+			let Rows = T!(crate::Subscription::Read(Store) |> Default);
 
 			let Hits:Vec<_> =
 				Rows.iter().filter(|Each| Each.Detail == Id).collect();

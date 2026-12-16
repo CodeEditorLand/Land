@@ -22,6 +22,7 @@
 //! - `Compiled: true` without a feature: a capability that cannot be cfg-gated
 //!   is refused rather than silently runtime-gated.
 
+use FactoryMacro::T;
 Family! {
 
 	Capability,
@@ -156,7 +157,7 @@ fn Defaults_Decl() -> Vec<Type> {
 /// (`Compiled: false` until a composition selects it; `Tokens` derived from
 /// the tree's distinctive ids).
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-	let Trees = crate::Tree::Read(Store).unwrap_or_default();
+	let Trees = T!(crate::Tree::Read(Store) |> Default);
 
 	let mut Out:Vec<Type> = Defaults();
 
@@ -218,7 +219,7 @@ fn Tokens_Of(Store:&std::path::Path, Tree:&crate::Tree::Type) -> Vec<String> {
 	let mut Tokens:std::collections::BTreeSet<String> =
 		std::collections::BTreeSet::new();
 
-	for Each in crate::Service::Read(Store).unwrap_or_default() {
+	for Each in T!(crate::Service::Read(Store) |> Default) {
 		if Owned(&Each.Module) {
 			Add_Token(&mut Tokens, &Each.Id);
 
@@ -226,19 +227,19 @@ fn Tokens_Of(Store:&std::path::Path, Tree:&crate::Tree::Type) -> Vec<String> {
 		}
 	}
 
-	for Each in crate::Channel::Read(Store).unwrap_or_default() {
+	for Each in T!(crate::Channel::Read(Store) |> Default) {
 		if Owned(&Each.Module) {
 			Add_Token(&mut Tokens, &Each.Id);
 		}
 	}
 
-	for Each in crate::Proxy::Read(Store).unwrap_or_default() {
+	for Each in T!(crate::Proxy::Read(Store) |> Default) {
 		if Owned(&Each.Module) {
 			Add_Token(&mut Tokens, &Each.Id);
 		}
 	}
 
-	for Each in crate::Command::Read(Store).unwrap_or_default() {
+	for Each in T!(crate::Command::Read(Store) |> Default) {
 		if Owned(&Each.Module) {
 			Add_Token(&mut Tokens, &Each.Id);
 		}
