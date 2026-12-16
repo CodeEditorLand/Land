@@ -328,6 +328,16 @@ fn the_store_requirements_projection_is_current() {
 		Store::Error::Write(&Store, &Store::Error::Defaults())
 			.expect("writes errors");
 
+		let mut Families = Store::StateFamily::Read(&Store).unwrap_or_default();
+
+		for Each in Store::StateFamily::From_Machines(&Store).unwrap_or_default() {
+			if !Families.iter().any(|One| One.Name == Each.Name && One.Module == Each.Module) {
+				Families.push(Each);
+			}
+		}
+
+		Store::StateFamily::Write(&Store, &Families).expect("writes state families");
+
 		Store::Position::Write(
 			&Store,
 			&Store::Position::Derive(&Store).expect("derives positions"),
@@ -377,16 +387,6 @@ fn the_store_requirements_projection_is_current() {
 		let Keys = Store::Keys::Collect(&Store).expect("collects keys after reducers");
 
 		Store::Keys::Write(&Store, &Keys).expect("writes keys after reducers");
-
-		let mut Families = Store::StateFamily::Read(&Store).unwrap_or_default();
-
-		for Each in Store::StateFamily::From_Machines(&Store).unwrap_or_default() {
-			if !Families.iter().any(|One| One.Name == Each.Name && One.Module == Each.Module) {
-				Families.push(Each);
-			}
-		}
-
-		Store::StateFamily::Write(&Store, &Families).expect("writes state families");
 
 		Store::Family::Rehash(&Store).expect("rehashes family digests");
 
