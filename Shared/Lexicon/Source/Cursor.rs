@@ -18,7 +18,7 @@
 
 use syntax::SyntaxKind;
 
-use crate::Piece::{Group, Leaf, Piece};
+use crate::Piece::{Group, Piece};
 
 /// A forward cursor over a piece slice.
 pub struct Struct<'a> {

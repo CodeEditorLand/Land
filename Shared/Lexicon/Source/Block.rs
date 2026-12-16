@@ -21,7 +21,7 @@
 use syntax::SyntaxKind;
 
 use crate::Cursor;
-use crate::Piece::{Leaf, Normalize, Piece, Trim};
+use crate::Piece::{Normalize, Piece};
 
 /// One step of a pipe: a name and its raw argument pieces.
 #[derive(Debug, Clone)]
