@@ -3,7 +3,32 @@
 # Store - Diagnostics
 
 revision: `working-tree`
-digest: `64445ac25e4557da43517f38bea8a2234f16fc2756a5a2e07936f092c91046b2`
+digest: `431dfe66b230e89b74a0e4344cdb9ceb97bd9cae324b77b07b36210af1bbf62f`
 
 | Check | Subject | Severity | Message |
 |---|---|---|---|
+| `Keys_Consistent` | `Mined/create` | `Error` | key is in the Keys table but no longer derived |
+| `Keys_Consistent` | `Mined/createById` | `Error` | key is in the Keys table but no longer derived |
+| `Keys_Consistent` | `Mined/createCommandUri` | `Error` | key is in the Keys table but no longer derived |
+| `Keys_Consistent` | `Mined/createFileSystemProviderError` | `Error` | key is in the Keys table but no longer derived |
+| `Keys_Consistent` | `Mined/createHash` | `Error` | key is in the Keys table but no longer derived |
+| `Keys_Consistent` | `Mined/createKey` | `Error` | key is in the Keys table but no longer derived |
+| `Keys_Consistent` | `Mined/createModel` | `Error` | key is in the Keys table but no longer derived |
+| `Keys_Consistent` | `Mined/createQuickPick` | `Error` | key is in the Keys table but no longer derived |
+| `Keys_Consistent` | `Mined/createSession` | `Error` | key is in the Keys table but no longer derived |
+| `Keys_Consistent` | `Mined/createTerminal` | `Error` | key is in the Keys table but no longer derived |
+| `Keys_Consistent` | `Mined/createTextNode` | `Error` | key is in the Keys table but no longer derived |
+| `Keys_Consistent` | `Mined/createWorkbenchDialogOptions` | `Error` | key is derived but not in the Keys table |
+| `Keys_Consistent` | `Mined/doPositionOverlay` | `Error` | key is derived but not in the Keys table |
+| `Keys_Consistent` | `Mined/enable` | `Error` | key is derived but not in the Keys table |
+| `Keys_Consistent` | `Mined/getConfiguration` | `Error` | key is derived but not in the Keys table |
+| `Keys_Consistent` | `Mined/getNumber` | `Error` | key is derived but not in the Keys table |
+| `Keys_Consistent` | `Mined/invalid` | `Error` | key is derived but not in the Keys table |
+| `Keys_Consistent` | `Mined/length` | `Error` | key is derived but not in the Keys table |
+| `Keys_Consistent` | `Mined/logAction` | `Error` | key is derived but not in the Keys table |
+| `Keys_Consistent` | `Mined/openAgentsWindow` | `Error` | key is derived but not in the Keys table |
+| `Keys_Consistent` | `Mined/progress` | `Error` | key is derived but not in the Keys table |
+| `Keys_Consistent` | `Mined/publishRootTransientValues` | `Error` | key is derived but not in the Keys table |
+| `Keys_Consistent` | `StateFamily/350@699064f5f88c` | `Error` | key is derived but not in the Keys table |
+| `Keys_Consistent` | `StateFamily/356@edfd8c1d4714` | `Error` | key is in the Keys table but no longer derived |
+| `Position_Consistent` | `statefamilies` | `Error` | position row is stale: run Position::Write with Position::Derive |

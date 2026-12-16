@@ -3,7 +3,7 @@
 # Store - Mined
 
 revision: `working-tree`
-digest: `ed5bba55f889d2aa44d093b236e718b1bd40122c775fa3292ef61a789a3ba1ae`
+digest: `d846086f736de77c4e3aaed9302e122cd5b1965a9d8b8958c126e38a1fc7bac8`
 
 | Motif | Count | Modules | Sample | Claimed |
 |---|---:|---:|---|---|
@@ -35,31 +35,23 @@ digest: `ed5bba55f889d2aa44d093b236e718b1bd40122c775fa3292ef61a789a3ba1ae`
 | `connect` | 14 | 9 | `vs/platform/agentHost/electron-browser/wslRemoteAgentHostServiceImpl.ts:253` | `false` |
 | `constObservable` | 17 | 16 | `vs/platform/agentHost/node/copilot/copilotSessionSync.ts:426` | `false` |
 | `copyObject` | 16 | 6 | `vs/platform/github/common/missionControl/tasksClient.ts:216` | `false` |
-| `create` | 25 | 19 | `vs/platform/agentHost/node/copilot/copilotSandboxCertificate.ts:59` | `false` |
-| `createById` | 22 | 15 | `vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorLayoutDebug.ts:43` | `false` |
 | `createChatMementoKey` | 15 | 11 | `vs/platform/agentHost/node/chatContributions/sideChat/sideChatContribution.ts:17` | `false` |
-| `createCommandUri` | 18 | 9 | `vs/platform/mcp/common/allowedMcpServersService.ts:111` | `false` |
 | `createDecoration` | 12 | 1 | `vs/workbench/contrib/scm/browser/quickDiffDecorator.ts:96` | `false` |
 | `createDecorator` | 808 | 727 | `vs/platform/accessibilitySignal/browser/accessibilitySignalService.ts:20` | `true` |
 | `createElementNS` | 15 | 5 | `vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatContextUsageWidget.ts:89` | `false` |
-| `createFileSystemProviderError` | 35 | 8 | `vs/platform/files/browser/indexedDBFileSystemProvider.ts:288` | `false` |
-| `createHash` | 60 | 47 | `vs/platform/languagePacks/node/languagePacks.ts:173` | `false` |
-| `createKey` | 24 | 16 | `vs/workbench/contrib/mcp/browser/mcpServerEditor.ts:203` | `false` |
 | `createMarkdownCommandLink` | 13 | 8 | `vs/platform/agentHost/common/remoteAgentHostLocationPreferenceDialog.ts:95` | `false` |
-| `createModel` | 23 | 20 | `vs/workbench/contrib/comments/browser/commentsInputContentProvider.ts:51` | `false` |
 | `createOverlayWidget` | 13 | 13 | `vs/sessions/contrib/search/browser/searchEditorEmptyState.contribution.ts:59` | `false` |
 | `createProxyIdentifier` | 170 | 1 | `vs/workbench/api/common/extHost.protocol.ts:4256` | `true` |
-| `createQuickPick` | 53 | 46 | `vs/platform/quickinput/browser/quickInputController.ts:517` | `false` |
 | `createSchema` | 12 | 10 | `vs/platform/agentHost/common/agentHostSchema.ts:390` | `false` |
-| `createSession` | 21 | 17 | `vs/platform/agentHost/node/agentService.ts:2634` | `false` |
 | `createStateSpriteSources` | 17 | 1 | `vs/workbench/contrib/chat/browser/widget/chatPetWidget.ts:458` | `false` |
-| `createTerminal` | 45 | 20 | `vs/platform/agentHost/node/copilot/copilotShellTools.ts:210` | `false` |
-| `createTextNode` | 15 | 13 | `vs/sessions/contrib/policyBlocked/browser/sessionsPolicyBlocked.ts:280` | `false` |
 | `createTrustedTypesPolicy` | 15 | 15 | `vs/platform/webWorker/browser/webWorkerServiceImpl.ts:72` | `false` |
+| `createWorkbenchDialogOptions` | 12 | 10 | `vs/sessions/contrib/automations/browser/defaultAutomationDialogService.ts:36` | `false` |
 | `denyAll` | 17 | 4 | `vs/platform/agentHost/node/copilot/copilotComputerUseActivationTool.ts:150` | `false` |
 | `derivedOpts` | 179 | 85 | `vs/platform/agentHost/node/copilot/copilotAgent.ts:1983` | `false` |
 | `devContainersCliOptions` | 13 | 2 | `vs/platform/agentHost/node/containerWrapper/translateArgs.ts:29` | `false` |
 | `digest` | 72 | 59 | `vs/platform/languagePacks/node/languagePacks.ts:177` | `false` |
+| `doPositionOverlay` | 12 | 2 | `vs/workbench/browser/parts/views/viewPaneContainer.ts:210` | `false` |
+| `enable` | 12 | 7 | `vs/platform/agentHost/node/copilot/copilotSessionSync.ts:274` | `false` |
 | `exact` | 21 | 5 | `vs/platform/github/common/content/contentClient.ts:108` | `false` |
 | `execCommand` | 29 | 12 | `vs/platform/clipboard/browser/clipboardService.ts:188` | `false` |
 | `executeEdits` | 30 | 21 | `vs/workbench/contrib/browserView/electron-browser/features/browserEditorChatFeatures.ts:552` | `false` |
@@ -76,6 +68,7 @@ digest: `ed5bba55f889d2aa44d093b236e718b1bd40122c775fa3292ef61a789a3ba1ae`
 | `getBreakpoints` | 16 | 8 | `vs/workbench/contrib/accessibilitySignals/browser/editorTextPropertySignalsContribution.ts:271` | `false` |
 | `getButtonStyles` | 25 | 11 | `vs/sessions/contrib/customizationsPanel/browser/customizationsPanelWidget.ts:218` | `false` |
 | `getChannel` | 57 | 31 | `vs/platform/native/common/nativeHostService.ts:19` | `false` |
+| `getConfiguration` | 12 | 7 | `vs/workbench/api/common/extHostWorkspace.ts:269` | `false` |
 | `getContext` | 61 | 44 | `vs/platform/imageResize/browser/imageResizeService.ts:62` | `false` |
 | `getContextKeyValue` | 14 | 9 | `vs/workbench/contrib/chat/browser/agentSessions/experiments/agentTitleBarStatusWidget.ts:1454` | `false` |
 | `getCredential` | 18 | 8 | `vs/platform/agentHost/common/agentHostCredentials.ts:102` | `false` |
@@ -84,6 +77,7 @@ digest: `ed5bba55f889d2aa44d093b236e718b1bd40122c775fa3292ef61a789a3ba1ae`
 | `getElementsByTagName` | 16 | 8 | `vs/amdX.ts:172` | `false` |
 | `getInputBoxStyle` | 15 | 12 | `vs/sessions/contrib/automations/browser/automationDialog.ts:99` | `false` |
 | `getMetadataObject` | 18 | 9 | `vs/platform/agentHost/node/agentHostSavedChatService.ts:335` | `false` |
+| `getNumber` | 12 | 5 | `vs/sessions/browser/parts/desktopEditorPart.ts:253` | `false` |
 | `getPropertyValue` | 30 | 13 | `vs/workbench/contrib/comments/browser/commentThreadConnector.ts:289` | `false` |
 | `getProviders` | 24 | 14 | `vs/sessions/contrib/providers/remoteAgentHost/browser/agentsWebLink.contribution.ts:161` | `false` |
 | `getSessions` | 23 | 14 | `vs/sessions/contrib/providers/remoteAgentHost/browser/agentsWebLink.contribution.ts:177` | `false` |
@@ -97,8 +91,11 @@ digest: `ed5bba55f889d2aa44d093b236e718b1bd40122c775fa3292ef61a789a3ba1ae`
 | `initialize` | 14 | 7 | `vs/workbench/contrib/sessions/providers/remoteAgentHost/browser/cloudSandboxAgentHostContribution.ts:135` | `false` |
 | `input` | 61 | 45 | `vs/platform/agentHost/electron-browser/sshRemoteAgentHostServiceImpl.ts:810` | `false` |
 | `inspect` | 23 | 17 | `vs/platform/update/electron-main/abstractUpdateService.ts:268` | `false` |
+| `invalid` | 12 | 1 | `vs/platform/agentHost/node/agentHostModelResponses.ts:52` | `false` |
 | `isEqualTo` | 211 | 62 | `vs/platform/list/browser/listService.ts:110` | `false` |
 | `layoutChange` | 16 | 6 | `vs/workbench/contrib/notebook/browser/viewModel/baseCellViewModel.ts:178` | `false` |
+| `length` | 12 | 1 | `vs/editor/browser/viewParts/editorViewGpu/editorViewDecorations.ts:494` | `false` |
+| `logAction` | 12 | 3 | `vs/workbench/contrib/chat/browser/speechToText/dictationOnboarding.ts:624` | `false` |
 | `logToConsole` | 20 | 1 | `vs/platform/log/common/log.ts:487` | `false` |
 | `lookupKeybinding` | 38 | 31 | `vs/platform/hover/browser/hoverWidget.ts:356` | `false` |
 | `markMilestone` | 23 | 2 | `vs/platform/agentHost/node/copilot/copilotAgentSession.ts:3272` | `false` |
@@ -117,6 +114,7 @@ digest: `ed5bba55f889d2aa44d093b236e718b1bd40122c775fa3292ef61a789a3ba1ae`
 | `onNotification` | 24 | 1 | `vs/platform/agentHost/node/codex/codexAgent.ts:1560` | `false` |
 | `onState` | 14 | 1 | `vs/sessions/contrib/chat/browser/agentsWindowWorkspaceHandoff.ts:174` | `false` |
 | `oneOf` | 63 | 19 | `vs/platform/github/common/connectors/connectorsClient.ts:109` | `false` |
+| `openAgentsWindow` | 12 | 6 | `vs/platform/native/electron-main/nativeHostMainService.ts:389` | `false` |
 | `openCodeEditor` | 21 | 16 | `vs/workbench/contrib/chat/browser/widget/chatContentParts/chatInlineAnchorWidget.ts:567` | `false` |
 | `openNewSession` | 15 | 8 | `vs/sessions/contrib/chat/browser/voiceBridge.contribution.ts:60` | `false` |
 | `openSearch` | 25 | 9 | `vs/workbench/contrib/chat/browser/agentPluginsView.ts:593` | `false` |
@@ -125,8 +123,10 @@ digest: `ed5bba55f889d2aa44d093b236e718b1bd40122c775fa3292ef61a789a3ba1ae`
 | `postMessage` | 61 | 22 | `vs/platform/browserView/electron-main/browserViewFrameInspector.ts:246` | `false` |
 | `postNotebookMessage` | 38 | 1 | `vs/workbench/contrib/notebook/browser/view/renderers/webviewPreloads.ts:185` | `false` |
 | `prepare` | 16 | 1 | `vs/platform/otel/node/sqlite/otelSqliteStore.ts:199` | `false` |
+| `progress` | 12 | 2 | `vs/sessions/contrib/onboardingTours/browser/newSessionViewV3Prompt.ts:368` | `false` |
 | `prompt` | 97 | 66 | `vs/platform/agentHost/browser/codexApprovalsPicker.ts:34` | `false` |
 | `publicLogError2` | 14 | 9 | `vs/platform/agentHost/common/agentHostProcessTelemetry.ts:112` | `false` |
+| `publishRootTransientValues` | 12 | 8 | `vs/platform/agentHost/node/agentSdkSetupChannel.ts:74` | `false` |
 | `readDragData` | 16 | 1 | `vs/workbench/browser/dnd.ts:797` | `false` |
 | `record` | 47 | 12 | `vs/platform/agentHost/node/compatibleAgentHostDatabase.ts:622` | `false` |
 | `refresh` | 44 | 27 | `vs/platform/agentHost/common/cloudSandboxDiscoveryController.ts:115` | `false` |
