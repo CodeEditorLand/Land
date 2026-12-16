@@ -55,9 +55,7 @@ fn the_shapes_emit_their_templates() {
 	let Digest = Expand(r#"Digest(&Prior, "Digest")"#);
 
 	assert!(
-		Digest.contains(
-			"from_slice :: < :: serde_json :: Value > (& & Prior)"
-		),
+		Digest.contains("from_slice :: < :: serde_json :: Value > (& & Prior)"),
 		"{Digest}"
 	);
 
@@ -155,9 +153,10 @@ fn a_wrong_argument_count_is_refused() {
 
 #[test]
 fn an_unknown_atom_in_a_pipe_is_refused() {
-	let Why =
-		crate::Expand::Pipe::Fn(&"Param |> Missing()".parse::<Stream>().unwrap())
-			.expect_err("refused");
+	let Why = crate::Expand::Pipe::Fn(
+		&"Param |> Missing()".parse::<Stream>().unwrap(),
+	)
+	.expect_err("refused");
 
 	assert!(
 		Why.to_string().contains("unknown atom or shape `Missing`"),

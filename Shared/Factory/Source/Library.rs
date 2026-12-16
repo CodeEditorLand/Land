@@ -67,10 +67,11 @@ use proc_macro2::{Span, TokenStream as Stream};
 use quote::{quote, quote_spanned};
 use syn::Expr;
 
-use crate::Descriptor::Atom::Atom;
-use crate::Descriptor::Shape::Shape;
-use crate::Invocation::Call;
-use crate::Take::Fn as Take;
+use crate::{
+	Descriptor::{Atom::Atom, Shape::Shape},
+	Invocation::Call,
+	Take::Fn as Take,
+};
 
 mod Descriptor;
 mod Expand;

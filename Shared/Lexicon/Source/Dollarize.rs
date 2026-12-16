@@ -17,13 +17,7 @@
 //!
 //! Nothing: a `#` not followed by an identifier is left untouched.
 
-use proc_macro2::{
-	Group,
-	Punct,
-	Spacing,
-	TokenStream as Stream,
-	TokenTree,
-};
+use proc_macro2::{Group, Punct, Spacing, TokenStream as Stream, TokenTree};
 
 /// Turn `#Param` holes into `$Param` macro metavariables.
 pub(crate) fn Fn(Template:&Stream) -> Stream {

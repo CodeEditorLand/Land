@@ -24,9 +24,7 @@ use proc_macro2::{Span, TokenStream as Stream};
 use quote::quote;
 use syn::Expr;
 
-use crate::Invocation::Call;
-use crate::Pipe::Pipe;
-use crate::SplitPipe::Fn as Split_Pipe;
+use crate::{Invocation::Call, Pipe::Pipe, SplitPipe::Fn as Split_Pipe};
 
 /// A call-site pipe: `Expr |> Atom |> Atom(Arg, ...) |> ...` or a shape step.
 pub(crate) fn Fn(Input:&Stream) -> syn::Result<Stream> {

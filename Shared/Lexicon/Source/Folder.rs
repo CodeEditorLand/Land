@@ -28,11 +28,13 @@
 use proc_macro2::TokenStream as Stream;
 use quote::quote;
 
-use crate::Argument::Fn as Argument;
-use crate::Declaration::{Body, Declaration, Step};
-use crate::Hole::Fn as Hole;
-use crate::StripParen::Fn as Strip_Paren;
-use crate::Substitute::Fn as Substitute;
+use crate::{
+	Argument::Fn as Argument,
+	Declaration::{Body, Declaration, Step},
+	Hole::Fn as Hole,
+	StripParen::Fn as Strip_Paren,
+	Substitute::Fn as Substitute,
+};
 
 /// The deepest shape-of-shapes fold the compiler follows.
 const Max_Depth:usize = 64;

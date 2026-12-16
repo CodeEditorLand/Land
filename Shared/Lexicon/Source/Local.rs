@@ -14,21 +14,18 @@
 //!
 //! ## What it refuses
 //!
-//! - A shape whose fold fails: the refusal is reported at the shape's own
-//!   name span.
+//! - A shape whose fold fails: the refusal is reported at the shape's own name
+//!   span.
 
-use proc_macro2::{
-	Punct,
-	Spacing,
-	TokenStream as Stream,
-	TokenStream,
-};
+use proc_macro2::{Punct, Spacing, TokenStream as Stream, TokenStream};
 use quote::quote;
 
-use crate::Declaration::Declaration;
-use crate::Dollarize::Fn as Dollarize;
-use crate::Folder::Folder;
-use crate::Split::Fn as Split;
+use crate::{
+	Declaration::Declaration,
+	Dollarize::Fn as Dollarize,
+	Folder::Folder,
+	Split::Fn as Split,
+};
 
 /// Emit a `macro_rules! T` template for the declared shapes.
 pub(crate) fn Fn(Entry:Vec<Declaration>) -> TokenStream {

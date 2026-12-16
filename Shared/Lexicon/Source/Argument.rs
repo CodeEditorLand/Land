@@ -20,8 +20,7 @@ use proc_macro2::TokenStream as Stream;
 use quote::ToTokens;
 use syn::Expr;
 
-use crate::Declaration::Declaration;
-use crate::Hole::Fn as Hole;
+use crate::{Declaration::Declaration, Hole::Fn as Hole};
 
 /// The tokens a pipe passes to a step parameter.
 pub(crate) fn Fn(Value:&Expr, Shape:&Declaration) -> Stream {

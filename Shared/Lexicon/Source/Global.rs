@@ -14,16 +14,18 @@
 //!
 //! ## What it refuses
 //!
-//! - A shape whose fold fails: the refusal is reported at the shape's own
-//!   name span, with the cycle path or the fold error.
+//! - A shape whose fold fails: the refusal is reported at the shape's own name
+//!   span, with the cycle path or the fold error.
 
 use proc_macro2::{TokenStream as Stream, TokenStream};
 use quote::{ToTokens, quote};
 use syn::Ident as SynIdent;
 
-use crate::Declaration::{Body, Declaration};
-use crate::Folder::Folder;
-use crate::Split::Fn as Split;
+use crate::{
+	Declaration::{Body, Declaration},
+	Folder::Folder,
+	Split::Fn as Split,
+};
 
 /// Emit the emitter functions, the descriptor rows and the two consts.
 pub(crate) fn Fn(Entry:Vec<Declaration>) -> TokenStream {

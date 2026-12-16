@@ -16,10 +16,9 @@
 //!
 //! Nothing: this file only asserts what `Folder::Fold` must answer.
 
-use crate::Block::Block;
-use crate::Folder::Folder;
-use crate::Split::Fn as Split;
 use proc_macro2::TokenStream as Stream;
+
+use crate::{Block::Block, Folder::Folder, Split::Fn as Split};
 
 /// Fold one named shape from a block written as source.
 fn Fold(Source:&str, Name:&str) -> Result<Stream, String> {
@@ -95,10 +94,7 @@ fn a_fold_deeper_than_64_is_refused() {
 		String::from("atom Key(Key) = quote { #Input.get(#Key) };\n");
 
 	for Index in 0..80 {
-		Source.push_str(&format!(
-			"shape S{Index}(X) = X |> S{};\n",
-			Index + 1
-		));
+		Source.push_str(&format!("shape S{Index}(X) = X |> S{};\n", Index + 1));
 	}
 
 	Source.push_str("shape S80(X) = X |> Key(\"k\");\n");
