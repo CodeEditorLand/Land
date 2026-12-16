@@ -96,6 +96,82 @@ fn the_tree_path_parser_refuses_odd_modules() {
 }
 
 #[test]
+fn the_closure_refuses_unknown_roots() {
+	let Capabilities = Store::Capability::Defaults();
+
+	let Compositions = Store::Composition::Defaults();
+
+	let Headless = Compositions
+		.iter()
+		.find(|Each| Each.Id == "Headless")
+		.expect("Headless");
+
+	let Desktop = Compositions
+		.iter()
+		.find(|Each| Each.Id == "Desktop+Sky")
+		.expect("Desktop+Sky");
+
+	let Doc = Capabilities
+		.iter()
+		.find(|Each| Each.Id == "DocumentService")
+		.expect("DocumentService");
+
+	assert!(
+		Store::Composition::Provides_Capability(Headless, Doc),
+		"the files root provides DocumentService"
+	);
+
+	let Unknown = Store::Composition::Type {
+		Id:String::from("Unknown"),
+
+		Capabilities:Vec::new(),
+
+		Roots:vec![String::from("nope")],
+	};
+
+	assert!(
+		!Store::Composition::Provides_Capability(&Unknown, Doc),
+		"an unknown root provides nothing"
+	);
+
+	assert!(!Store::Composition::Provides_With(
+		&Capabilities,
+		&Unknown,
+		"DocumentService"
+	));
+
+	assert!(Store::Composition::Provides_With(
+		&Capabilities,
+		&Desktop,
+		"DocumentService"
+	));
+
+	let Treeless = Store::Capability::Type {
+		Id:String::from("Treeless"),
+
+		Provided_By:String::from("Store"),
+
+		Compiled:false,
+
+		Feature:String::from("treeless"),
+
+		Tree:String::new(),
+
+		Tokens:Vec::new(),
+	};
+
+	assert!(
+		!Store::Composition::Provides_Capability(&Unknown, &Treeless),
+		"a capability without a tree is not provided by roots"
+	);
+
+	assert!(
+		Store::Composition::Provides(&Unknown, ""),
+		"an empty capability id is always provided"
+	);
+}
+
+#[test]
 fn the_tree_groups_modules_and_folds_contributions() {
 	let Fixture = Fixture::New("tree");
 

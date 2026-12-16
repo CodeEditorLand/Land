@@ -187,7 +187,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Tool_Names_Tables", "Shared/Store::Tool", &["Tool"], "every tool reads and writes only known tables or families"),
 
-		("Turn_Chain_Consistent", "Shared/Store::Turn", &["Turn"], "each session's Model turns form a contiguous chain: a turn's input digest equals the previous turn's output digest"),
+		("Turn_Chain_Consistent", "Shared/Store::Turn", &["Turn"], "each session's Model turns form a contiguous sequence from 1 with recorded input and output digests"),
 	};
 
 	Out.extend(Derive());
@@ -1680,16 +1680,22 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for (Session, Rows) in &mut Turns_By_Session {
 		Rows.sort_by_key(|Each| Each.Seq);
 
-		for Pair in Rows.windows(2) {
-			if !Pair[0].Output_Digest.is_empty()
-				&& !Pair[1].Input_Digest.is_empty()
-				&& Pair[0].Output_Digest != Pair[1].Input_Digest
+		// A session records turns from sequence 1 with no gaps. The digests
+		// are state digests at the boundary of each turn, so they are not
+		// required to equal across turns: other writers (or another
+		// session) can change the store between two recorded turns.
+		for (Index, Turn) in Rows.iter().enumerate() {
+			let Expected = (Index + 1) as u64;
+
+			if Turn.Seq != Expected
+				|| Turn.Input_Digest.is_empty()
+				|| Turn.Output_Digest.is_empty()
 			{
 				Out.push(One(
 					"Turn_Chain_Consistent",
-					&format!("{}#{}", Session, Pair[1].Seq),
+					&format!("{}#{}", Session, Turn.Seq),
 					"Error",
-					"turn input digest does not equal the previous turn's output digest",
+					"turn sequence is not contiguous from 1 or a digest is missing",
 				));
 			}
 		}
