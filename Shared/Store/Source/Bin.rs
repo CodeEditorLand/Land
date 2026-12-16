@@ -725,7 +725,15 @@ fn Checks(Arguments:&[String]) {
 		std::path::Path::new(&Arguments[1]),
 		&Store::Check::Defaults(),
 	) {
-		Ok(Count) => println!("checks\t{Count} check(s) written"),
+		Ok(Count) => {
+			let Keys = Store::Reducer::Run(
+				std::path::Path::new(&Arguments[1]),
+				"Keys::Collect",
+			)
+			.unwrap_or_else(|Why| Why);
+
+			println!("checks	{Count} check(s) written; {Keys}");
+		},
 
 		Err(Why) => {
 			eprintln!("store: {Why}");

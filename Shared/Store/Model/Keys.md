@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `bf14bc7833d8016f8038139b4dd60eb246e5e74fe05485e027a48f1af1a61aec`
+digest: `a7f1cf63a8a7ac2101edae3b17331a2bc02466c7073b4be312125635e953ce6c`
 
 | Family | Id | Source |
 |---|---|---|
@@ -307,6 +307,7 @@ digest: `bf14bc7833d8016f8038139b4dd60eb246e5e74fe05485e027a48f1af1a61aec`
 | `Check` | `Manifest_Consistent` | `Check` |
 | `Check` | `Menu_Consistent` | `Check` |
 | `Check` | `Mined_Consistent` | `Check` |
+| `Check` | `Mining_Replay` | `Check` |
 | `Check` | `Need_Consistent` | `Check` |
 | `Check` | `Policy_Consistent` | `Check` |
 | `Check` | `Policy_Current` | `Check` |

@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `854e95bb20d40fdd5a3b39d4d006f4248b3310638c670bc0e956d0c30a5848b1`
+digest: `dd515b8db253d4fec3e2bdb0ce0fe4a6d3d6b56049767213ecb76dd3ad37f80e`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -58,6 +58,7 @@ digest: `854e95bb20d40fdd5a3b39d4d006f4248b3310638c670bc0e956d0c30a5848b1`
 | `Manifest_Consistent` | `Shared/Store::Manifest` | `Error` | manifest equals Derive_From_Rails for the active composition |
 | `Menu_Consistent` | `Shared/Store::Menu` | `Error` | every menu item names its command, group, when, module and line |
 | `Mined_Consistent` | `Shared/Store::Mined` | `Error` | every mined motif names itself, its count, modules, sample and claimed flag |
+| `Mining_Replay` | `Shared/Store::Turn` | `Error` | every mine turn's written candidates exist in the Candidate table |
 | `Need_Consistent` | `Shared/Store::Need` | `Error` | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
 | `Policy_Consistent` | `Shared/Store::Policy` | `Error` | every policy row names its id, version, mode, roots and digest |
 | `Policy_Current` | `Shared/Store::Policy` | `Error` | the Policy table equals a fresh derivation from Policy.json |
