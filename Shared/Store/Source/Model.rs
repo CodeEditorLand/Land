@@ -292,6 +292,14 @@ pub struct Plan<'a> {
 
 	pub Title:&'a str,
 
+	/// The destination the projection is rendered for (`app`, `headless`,
+	/// `inspection`, `revision`), or empty when destination-neutral.
+	pub Destination:&'a str,
+
+	/// The selection (`Composition+Destination`) the projection was rendered
+	/// under, or empty when selection-neutral.
+	pub Selection:&'a str,
+
 	pub Columns:&'a [Column<'a>],
 }
 

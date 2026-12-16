@@ -134,6 +134,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Boundary_Names_A_Service", "Shared/Store::Boundary", &["Boundary", "Service"], "every boundary names a service that exists in the Service table"),
 		("Every_Event_Names_A_StateFamily", "Shared/Store::Event", &["Event"], "every event names a service and a module and is an onDid*/onWill* member"),
 		("Every_Schema_Has_A_Major", "Shared/Store::Family", &["Family"], "every family schema id names a major suffix"),
+		("Projection_Honours_Selection", "Shared/Store::Projector", &["Receipt"], "every projection receipt id names the first 12 of its 64-hex output digest"),
 
 		("Every_State_Enum_Is_Modelled", "Shared/Store::StateFamily", &["StateFamily"], "every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line"),
 
@@ -239,6 +240,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_Boundary_Names_A_Service",
 		"Every_Event_Names_A_StateFamily",
 		"Every_Schema_Has_A_Major",
+		"Projection_Honours_Selection",
 		"Every_State_Enum_Is_Modelled",
 		"Every_State_Event_Is_Modelled",
 		"Every_Extension_Point_Is_Modelled",
@@ -1442,6 +1444,25 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				Family.Name,
 				"Error",
 				"family schema id has no major suffix after `/`",
+			));
+		}
+	}
+
+	// Every projection receipt names the output digest it measured: the id is
+	// `project:<first 12 of Output>`.
+	for Each in crate::Receipt::Read(Store).unwrap_or_default() {
+		if Each.Rule != "store:project" {
+			continue;
+		}
+
+		let Expected = format!("project:{}", Each.Output.chars().take(12).collect::<String>());
+
+		if Each.Id != Expected || Each.Output.len() != 64 {
+			Out.push(One(
+				"Projection_Honours_Selection",
+				&Each.Id,
+				"Error",
+				"projection receipt id does not match its output digest",
 			));
 		}
 	}
