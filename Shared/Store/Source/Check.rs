@@ -117,6 +117,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_State_Enum_Is_Modelled", "Shared/Store::StateFamily", &["StateFamily"], "every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line"),
 
 		("Every_State_Event_Is_Modelled", "Shared/Store::Event", &["Event"], "every Event row matches an onDid* member at its module and line in the pinned source"),
+		("Every_Extension_Point_Is_Modelled", "Shared/Store::ExtensionPoint", &["ExtensionPoint"], "every extensionPoint declaration in the pinned source resolves to an ExtensionPoint row at module:line"),
 
 		("Every_Document_Event_Is_Modelled", "Shared/Store::Event", &["Event", "State", "Delta"], "every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row"),
 
@@ -193,6 +194,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Machine_Terminal_States",
 		"Every_State_Enum_Is_Modelled",
 		"Every_State_Event_Is_Modelled",
+		"Every_Extension_Point_Is_Modelled",
 		"Every_Document_Event_Is_Modelled",
 		"Position_Consistent",
 		"Every_Element_Publishes_And_Polls",
@@ -710,6 +712,88 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 							&format!("{}:{}", Relative, At),
 							"Error",
 							"state enum is not modelled: add a StateFamily row with this module and line",
+						));
+					}
+				}
+			}
+		}
+	}
+
+	// Every `extensionPoint: '...'` declaration in the pinned source is an
+	// ExtensionPoint row at its module and line.
+	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
+
+		if Vs.is_dir() {
+			let Points = crate::ExtensionPoint::Read(Store).unwrap_or_default();
+
+			let mut Files:Vec<std::path::PathBuf> = Vec::new();
+
+			fn Walk_Points(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
+				if let Ok(Entries) = std::fs::read_dir(Dir) {
+					for Entry in Entries.flatten() {
+						let Path = Entry.path();
+
+						if Path.is_dir() {
+							Walk_Points(&Path, Out);
+						} else if Path.extension().is_some_and(|Each| Each == "ts") {
+							Out.push(Path);
+						}
+					}
+				}
+			}
+
+			Walk_Points(&Vs, &mut Files);
+
+			for File in Files {
+				let Relative = File
+					.strip_prefix(&Vs)
+					.unwrap_or(&File)
+					.display()
+					.to_string()
+					.replace('\\', "/");
+
+				if Relative.contains("/test/") || Relative.starts_with("test/") {
+					continue;
+				}
+
+				let Ok(Text) = std::fs::read_to_string(&File) else {
+					continue;
+				};
+
+				for (Index, Line) in Text.lines().enumerate() {
+					let Some(At) = Line.find("extensionPoint:") else {
+						continue;
+					};
+
+					let After = &Line[At + "extensionPoint:".len()..];
+
+					let Some(First) = After.find('"') else {
+						continue;
+					};
+
+					let Rest = &After[First + 1..];
+
+					let Some(Last) = Rest.find('"') else {
+						continue;
+					};
+
+					let Id = &Rest[..Last];
+
+					if Id.is_empty() {
+						continue;
+					}
+
+					let Line_No = (Index + 1) as u32;
+
+					if !Points.iter().any(|Each| {
+						Each.Id == Id && Each.Module == Relative && Each.Line == Some(Line_No)
+					}) {
+						Out.push(One(
+							"Every_Extension_Point_Is_Modelled",
+							&format!("{}:{}", Relative, Line_No),
+							"Error",
+							"extension point is not modelled: add an ExtensionPoint row with this module and line",
 						));
 					}
 				}
