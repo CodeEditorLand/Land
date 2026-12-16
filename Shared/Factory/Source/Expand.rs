@@ -26,23 +26,21 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 use rowan::TextRange;
-use syntax::ast::{AstNode, MacroCall, Use};
 use syntax::{
-	Edition, NodeOrToken, SourceFile, SyntaxKind, SyntaxNode, SyntaxToken,
+	Edition,
+	NodeOrToken,
+	SourceFile,
+	SyntaxKind,
+	SyntaxNode,
+	SyntaxToken,
+	ast::{AstNode, MacroCall, Use},
 };
-
 use Lexicon::Table::Table;
 
 use crate::Global;
 
 /// Expand one authored file into ordinary Rust source.
-pub fn Fn(
-	Source:&str,
-
-	Local:&[Table],
-
-	Path:&str,
-) -> Result<String, String> {
+pub fn Fn(Source:&str, Local:&[Table], Path:&str) -> Result<String, String> {
 	let Global_Table = Global::Fn();
 
 	let mut Local_Map:BTreeMap<String, &Table> = BTreeMap::new();
@@ -163,25 +161,34 @@ pub fn Fn(
 
 			let Ancestor_Lexeme = Node.ancestors().any(|Each| {
 				match Each.kind() == SyntaxKind::MACRO_CALL {
-					true => match MacroCall::cast(Each) {
-						Some(Call) => match Call.path() {
-							Some(Path) => {
-								let Text = Path.syntax().text().to_string();
+					true => {
+						match MacroCall::cast(Each) {
+							Some(Call) => {
+								match Call.path() {
+									Some(Path) => {
+										let Text =
+											Path.syntax().text().to_string();
 
-								let Last =
-									Text.rsplit("::").next().unwrap_or("");
+										let Last = Text
+											.rsplit("::")
+											.next()
+											.unwrap_or("");
 
-								Last == "L"
-									|| (Last == "T"
-										&& (Text == "T"
-											|| Text.ends_with("Factory::T")))
-									|| Local_Map.contains_key(Last)
+										Last == "L"
+											|| (Last == "T"
+												&& (Text == "T"
+													|| Text.ends_with(
+														"Factory::T",
+													)))
+											|| Local_Map.contains_key(Last)
+									},
+
+									None => false,
+								}
 							},
 
 							None => false,
-						},
-
-						None => false,
+						}
 					},
 
 					false => false,
@@ -192,13 +199,7 @@ pub fn Fn(
 				continue;
 			}
 
-			Token_Edits(
-				&Node,
-				&Local_Map,
-				Global_Table,
-				Path,
-				&mut Edits,
-			)?;
+			Token_Edits(&Node, &Local_Map, Global_Table, Path, &mut Edits)?;
 		}
 
 		match Edits.is_empty() {
@@ -233,14 +234,7 @@ pub fn Fn(
 			continue;
 		};
 
-		Prune_Use(
-			&Item,
-			&Node,
-			&Working,
-			&Local_Set,
-			Local_File,
-			&mut Prune,
-		);
+		Prune_Use(&Item, &Node, &Working, &Local_Set, Local_File, &mut Prune);
 	}
 
 	let Output = match Prune.is_empty() {
@@ -258,9 +252,7 @@ pub fn Fn(
 	}
 
 	if Has_Remaining(Final.tree().syntax(), &Names, &Local_Map) {
-		return Err(format!(
-			"{Path}: a lexeme call remains after expansion"
-		));
+		return Err(format!("{Path}: a lexeme call remains after expansion"));
 	}
 
 	Ok(Output)
@@ -292,9 +284,7 @@ fn Token_Edits(
 				Index += 1;
 			},
 
-			NodeOrToken::Token(Token)
-				if Token.kind() == SyntaxKind::IDENT =>
-			{
+			NodeOrToken::Token(Token) if Token.kind() == SyntaxKind::IDENT => {
 				let Name = Token.text().to_string();
 
 				let Is_Lexeme = Name == "T" || Local.contains_key(&Name);
@@ -303,42 +293,38 @@ fn Token_Edits(
 					let Bang = Next_Non_Trivia(&Children, Index + 1);
 
 					let Bang_Ok = match Bang {
-						Some(Found) => match &Children[Found] {
-							NodeOrToken::Token(Each) => {
-								Each.kind() == SyntaxKind::BANG
-							},
+						Some(Found) => {
+							match &Children[Found] {
+								NodeOrToken::Token(Each) => {
+									Each.kind() == SyntaxKind::BANG
+								},
 
-							_ => false,
+								_ => false,
+							}
 						},
 
 						None => false,
 					};
 
 					if Bang_Ok {
-						let Group_Index = Next_Non_Trivia(
-							&Children,
-							Bang.unwrap() + 1,
-						);
+						let Group_Index =
+							Next_Non_Trivia(&Children, Bang.unwrap() + 1);
 
 						if let Some(Found) = Group_Index {
-							if let NodeOrToken::Node(Tree) =
-								&Children[Found]
-							{
+							if let NodeOrToken::Node(Tree) = &Children[Found] {
 								if Tree.kind() == SyntaxKind::TOKEN_TREE {
 									let Table = match Name.as_str() {
 										"T" => Global,
 
-										_ => Local
-											.get(&Name)
-											.copied()
-											.unwrap(),
+										_ => Local.get(&Name).copied().unwrap(),
 									};
 
 									let Some(Group) =
 										Lexicon::Piece::From_Node(Tree)
 									else {
 										return Err(format!(
-											"{Path}: lexeme `{Name}!` token tree is unreadable"
+											"{Path}: lexeme `{Name}!` token \
+											 tree is unreadable"
 										));
 									};
 
@@ -346,7 +332,8 @@ fn Token_Edits(
 										.Expand(&Group.Pieces)
 										.map_err(|Why| {
 											format!(
-												"{Path}: {Name}! at {:?}: {Why}",
+												"{Path}: {Name}! at {:?}: \
+												 {Why}",
 												Token.text_range()
 											)
 										})?;
@@ -391,9 +378,7 @@ fn Next_Non_Trivia(
 
 	while Index < Children.len() {
 		match &Children[Index] {
-			NodeOrToken::Token(Token)
-				if Token.kind().is_trivia() =>
-			{
+			NodeOrToken::Token(Token) if Token.kind().is_trivia() => {
 				Index += 1;
 			},
 
@@ -441,8 +426,7 @@ fn Has_Remaining(
 				if Token.kind() == SyntaxKind::IDENT {
 					let Name = Token.text().to_string();
 
-					let Is_Lexeme =
-						Name == "T" || Names.contains(&Name);
+					let Is_Lexeme = Name == "T" || Names.contains(&Name);
 
 					if Is_Lexeme {
 						if let Some(Bang) =
@@ -457,15 +441,13 @@ fn Has_Remaining(
 							};
 
 							if Bang_Ok {
-								if let Some(Found) = Next_Non_Trivia(
-									&Children,
-									Bang + 1,
-								) {
+								if let Some(Found) =
+									Next_Non_Trivia(&Children, Bang + 1)
+								{
 									if let NodeOrToken::Node(Tree) =
 										&Children[Found]
 									{
-										if Tree.kind()
-											== SyntaxKind::TOKEN_TREE
+										if Tree.kind() == SyntaxKind::TOKEN_TREE
 										{
 											return true;
 										}
@@ -535,14 +517,16 @@ fn Prune_Use(
 					Edits.push((Start, Comma_End, String::new()));
 				},
 
-				None => match Previous_Comma(Child.syntax()) {
-					Some((Comma_Start, _)) => {
-						Edits.push((Comma_Start, End, String::new()));
-					},
+				None => {
+					match Previous_Comma(Child.syntax()) {
+						Some((Comma_Start, _)) => {
+							Edits.push((Comma_Start, End, String::new()));
+						},
 
-					None => {
-						Edits.push((Start, End, String::new()));
-					},
+						None => {
+							Edits.push((Start, End, String::new()));
+						},
+					}
 				},
 			}
 		}

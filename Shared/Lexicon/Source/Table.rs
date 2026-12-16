@@ -18,9 +18,12 @@
 //! - A fold error: returned with the shape name and cycle path.
 //! - A duplicate or unknown name: expansion reports it by name.
 
-use crate::Block::{Block, Body, Declaration};
-use crate::Folder::{Composition, Folder};
-use crate::{Expand, Piece};
+use crate::{
+	Block::{Block, Body, Declaration},
+	Expand,
+	Folder::{Composition, Folder},
+	Piece,
+};
 
 /// One granular atom row.
 #[derive(Debug, Clone)]
@@ -119,7 +122,10 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 
 impl Table {
 	/// Expand one call or pipe against this table.
-	pub fn Expand(&self, Input:&[Piece::Piece]) -> Result<Vec<Piece::Piece>, String> {
+	pub fn Expand(
+		&self,
+		Input:&[Piece::Piece],
+	) -> Result<Vec<Piece::Piece>, String> {
 		Expand::Fn(self, Input)
 	}
 
@@ -151,11 +157,13 @@ impl Table {
 					match Each.Parameter.is_empty() {
 						true => Each.Name.clone(),
 
-						false => format!(
-							"{}({})",
-							Each.Name,
-							Each.Parameter.join(", ")
-						),
+						false => {
+							format!(
+								"{}({})",
+								Each.Name,
+								Each.Parameter.join(", ")
+							)
+						},
 					}
 				})
 				.collect::<Vec<String>>()

@@ -19,9 +19,11 @@
 
 use syntax::{AstNode, Edition, SourceFile, SyntaxKind};
 
-use crate::Block::{Block, Fn as Parse_Block};
-use crate::Piece;
-use crate::Table::{From_Block, Table};
+use crate::{
+	Block::{Block, Fn as Parse_Block},
+	Piece,
+	Table::{From_Block, Table},
+};
 
 /// Every `L!` block in one source file, compiled in source order.
 pub fn All(Source:&str) -> Result<Vec<Table>, String> {

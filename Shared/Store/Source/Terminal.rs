@@ -129,7 +129,8 @@ fn Defaults_Decl() -> Vec<Type> {
 			"WindowUrlPanic",
 			"Mountain",
 			"Panic",
-			"Element/Mountain/Configuration/Source/Binary/Build/WindowBuild.rs:53",
+			"Element/Mountain/Configuration/Source/Binary/Build/WindowBuild.\
+			 rs:53",
 			"panic",
 			&[],
 		),
@@ -137,7 +138,8 @@ fn Defaults_Decl() -> Vec<Type> {
 			"WindowBuildPanic",
 			"Mountain",
 			"Panic",
-			"Element/Mountain/Configuration/Source/Binary/Build/WindowBuild.rs:243",
+			"Element/Mountain/Configuration/Source/Binary/Build/WindowBuild.\
+			 rs:243",
 			"panic",
 			&[],
 		),
@@ -145,7 +147,8 @@ fn Defaults_Decl() -> Vec<Type> {
 			"PortPanic",
 			"Mountain",
 			"Panic",
-			"Element/Mountain/Configuration/Source/Binary/Initialize/PortSelector.rs:48",
+			"Element/Mountain/Configuration/Source/Binary/Initialize/\
+			 PortSelector.rs:48",
 			"panic",
 			&[],
 		),
@@ -153,8 +156,8 @@ fn Defaults_Decl() -> Vec<Type> {
 			"IPCNativeHostExit",
 			"Mountain",
 			"ExitCode",
-			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/NativeHost/Exit.\
-			 rs:23",
+			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
+			 NativeHost/Exit.rs:23",
 			"n",
 			Steps,
 		),
@@ -162,8 +165,8 @@ fn Defaults_Decl() -> Vec<Type> {
 			"IPCQuit",
 			"Mountain",
 			"Quit",
-			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/NativeHost/Quit.\
-			 rs:17",
+			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
+			 NativeHost/Quit.rs:17",
 			"0",
 			Steps,
 		),
@@ -180,8 +183,8 @@ fn Defaults_Decl() -> Vec<Type> {
 			"HardKillCocoon",
 			"Mountain",
 			"Signal",
-			"Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/\
-			 HardKillCocoon.rs:31",
+			"Element/Mountain/Configuration/Source/ProcessManagement/\
+			 CocoonManagement/HardKillCocoon.rs:31",
 			"SIGKILL",
 			&[],
 		),

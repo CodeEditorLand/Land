@@ -272,7 +272,9 @@ fn Needs_Space(Prev:&Piece, Next:&Piece) -> bool {
 /// Whether a piece is a punctuation leaf with this spelling.
 pub fn Is_Punct(Piece:&Piece, Text:&str) -> bool {
 	match Piece {
-		Piece::Leaf(Leaf) => Leaf.Kind != SyntaxKind::IDENT && Leaf.Text == Text,
+		Piece::Leaf(Leaf) => {
+			Leaf.Kind != SyntaxKind::IDENT && Leaf.Text == Text
+		},
 
 		_ => false,
 	}

@@ -28,8 +28,8 @@
 //!
 //! ## What it refuses
 //!
-//! - An unknown shape or atom, wrong arity or malformed pipe: returned with
-//!   the authored path and the lexicon's message.
+//! - An unknown shape or atom, wrong arity or malformed pipe: returned with the
+//!   authored path and the lexicon's message.
 //! - A lexeme call left inside another macro's token tree: named after the
 //!   output is re-parsed.
 //! - A syntax error in the authored file: returned with the path.
@@ -47,6 +47,4 @@ pub mod Local;
 pub mod Tree;
 
 /// The shared lexicon's reference table, derived from the compiled rows.
-pub fn Reference() -> String {
-	Global::Fn().Reference()
-}
+pub fn Reference() -> String { Global::Fn().Reference() }

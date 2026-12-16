@@ -22,11 +22,13 @@
 
 use syntax::SyntaxKind;
 
-use crate::Block::Arguments;
-use crate::Cursor;
-use crate::Folder::{Strip_Paren, Substitute};
-use crate::Piece::{Delimiter, Normalize, Piece};
-use crate::Table::Table;
+use crate::{
+	Block::Arguments,
+	Cursor,
+	Folder::{Strip_Paren, Substitute},
+	Piece::{Delimiter, Normalize, Piece},
+	Table::Table,
+};
 
 /// Expand one call or pipe against the table.
 pub fn Fn(Table:&Table, Input:&[Piece]) -> Result<Vec<Piece>, String> {
@@ -39,9 +41,12 @@ pub fn Fn(Table:&Table, Input:&[Piece]) -> Result<Vec<Piece>, String> {
 	match Split_Pipe(&Input) {
 		Some((Expr, Steps)) => Pipe(Table, Expr, Steps),
 
-		None => Err(String::from(
-			"T! takes one shape call `Name(Arg, ...)` or a pipe `Expr |> Atom |> ...`",
-		)),
+		None => {
+			Err(String::from(
+				"T! takes one shape call `Name(Arg, ...)` or a pipe `Expr |> \
+				 Atom |> ...`",
+			))
+		},
 	}
 }
 
@@ -111,6 +116,7 @@ fn Split_Pipe(Input:&[Piece]) -> Option<(&[Piece], &[Piece])> {
 		let Is_Bar = matches!(&Input[Index], Piece::Leaf(Leaf) if Leaf.Text == "|")
 			&& matches!(
 				Input.get(Index + 1),
+
 				Some(Piece::Leaf(Leaf)) if Leaf.Text == ">"
 			);
 
@@ -153,9 +159,7 @@ fn Pipe(
 				.Parameter
 				.iter()
 				.zip(Step.Argument.iter())
-				.map(|(Parameter, Value)| {
-					(Parameter.clone(), Normalize(Value))
-				})
+				.map(|(Parameter, Value)| (Parameter.clone(), Normalize(Value)))
 				.collect();
 
 			Accumulator = Substitute(&Atom.Template, &Accumulator, &Pairs);
@@ -166,16 +170,15 @@ fn Pipe(
 
 			if Step.Argument.len() != Expected {
 				return Err(format!(
-					"shape `{}` expects {Expected} arguments after the input, got {}",
+					"shape `{}` expects {Expected} arguments after the input, \
+					 got {}",
 					Step.Name,
 					Step.Argument.len()
 				));
 			}
 
-			let mut Pairs:Vec<(String, Vec<Piece>)> = vec![(
-				Shape.Parameter[0].clone(),
-				Strip_Paren(&Accumulator),
-			)];
+			let mut Pairs:Vec<(String, Vec<Piece>)> =
+				vec![(Shape.Parameter[0].clone(), Strip_Paren(&Accumulator))];
 
 			for (Parameter, Value) in
 				Shape.Parameter.iter().skip(1).zip(Step.Argument.iter())
@@ -192,7 +195,8 @@ fn Pipe(
 				Table.Shape.iter().map(|Each| Each.Name.as_str()).collect();
 
 			return Err(format!(
-				"unknown atom or shape `{}` in pipe; known atoms: {}; known shapes: {}",
+				"unknown atom or shape `{}` in pipe; known atoms: {}; known \
+				 shapes: {}",
 				Step.Name,
 				Known_Atom.join(", "),
 				Known_Shape.join(", ")
@@ -246,6 +250,7 @@ fn Parse_Steps(Steps:&[Piece]) -> Result<Vec<Step>, String> {
 		let Is_Bar = Cursor.Peek_Text("|")
 			&& matches!(
 				Cursor.Peek_N(1),
+
 				Some(Piece::Leaf(Leaf)) if Leaf.Text == ">"
 			);
 

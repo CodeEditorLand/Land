@@ -20,9 +20,11 @@
 //! - A local lexeme block that does not compile: returned with the path.
 //! - An authored file whose expansion fails: returned with the path.
 
-use std::collections::BTreeMap;
-use std::fs;
-use std::path::{Path, PathBuf};
+use std::{
+	collections::BTreeMap,
+	fs,
+	path::{Path, PathBuf},
+};
 
 use Lexicon::Table::Table;
 
@@ -43,7 +45,11 @@ pub struct Summary {
 /// `Roots` names the crate root files (`Library.rs`, `Main.rs`, ...): their
 /// leading inner attributes and inner doc comments are stripped because
 /// `include!` cannot introduce them; the crate's stub file carries them.
-pub fn Out(Authored:&Path, Out:&Path, Roots:&[&str]) -> Result<Summary, String> {
+pub fn Out(
+	Authored:&Path,
+	Out:&Path,
+	Roots:&[&str],
+) -> Result<Summary, String> {
 	let mut Summary = Summary::default();
 
 	let mut Files:Vec<PathBuf> = Vec::new();

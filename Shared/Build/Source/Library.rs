@@ -312,8 +312,10 @@ mod Requirements_Test {
 	fn rerun_if_changed_declared() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-		let Build = std::fs::read_to_string(Root.join("Element/Rest/Configuration/Build.rs"))
-			.unwrap_or_default();
+		let Build = std::fs::read_to_string(
+			Root.join("Element/Rest/Configuration/Build.rs"),
+		)
+		.unwrap_or_default();
 
 		assert!(
 			Build.contains("rerun-if-changed")
@@ -364,9 +366,9 @@ mod Requirements_Test {
 	fn mountain_commands_come_from_store() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-		let Bootstrap = std::fs::read_to_string(
-			Root.join("Element/Mountain/Configuration/Source/Command/Bootstrap.rs"),
-		)
+		let Bootstrap = std::fs::read_to_string(Root.join(
+			"Element/Mountain/Configuration/Source/Command/Bootstrap.rs",
+		))
 		.unwrap_or_default();
 
 		for Forbidden in [
@@ -383,10 +385,11 @@ mod Requirements_Test {
 			);
 		}
 
-		let Registry = std::fs::read_to_string(
-			Root.join("Element/Mountain/Configuration/Source/Command/Registry.rs"),
-		)
-		.unwrap_or_default();
+		let Registry =
+			std::fs::read_to_string(Root.join(
+				"Element/Mountain/Configuration/Source/Command/Registry.rs",
+			))
+			.unwrap_or_default();
 
 		assert!(
 			Registry.contains("OUT_DIR"),
@@ -398,9 +401,10 @@ mod Requirements_Test {
 	fn mountain_editor_plan_comes_from_store() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-		let Build =
-			std::fs::read_to_string(Root.join("Element/Mountain/Configuration/Build.rs"))
-				.unwrap_or_default();
+		let Build = std::fs::read_to_string(
+			Root.join("Element/Mountain/Configuration/Build.rs"),
+		)
+		.unwrap_or_default();
 
 		assert!(
 			!Build.contains("Editor.json"),
@@ -419,9 +423,9 @@ mod Requirements_Test {
 	fn mountain_routes_come_from_store() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-		let Bootstrap = std::fs::read_to_string(
-			Root.join("Element/Mountain/Configuration/Source/Command/Bootstrap.rs"),
-		)
+		let Bootstrap = std::fs::read_to_string(Root.join(
+			"Element/Mountain/Configuration/Source/Command/Bootstrap.rs",
+		))
 		.unwrap_or_default();
 
 		assert!(
@@ -435,10 +439,11 @@ mod Requirements_Test {
 			"an extension's command must not be pre-registered by Mountain"
 		);
 
-		let Registry = std::fs::read_to_string(
-			Root.join("Element/Mountain/Configuration/Source/Command/Registry.rs"),
-		)
-		.unwrap_or_default();
+		let Registry =
+			std::fs::read_to_string(Root.join(
+				"Element/Mountain/Configuration/Source/Command/Registry.rs",
+			))
+			.unwrap_or_default();
 
 		assert!(
 			Registry.contains("Routes.rs"),
@@ -664,9 +669,10 @@ mod Requirements_Test {
 			"Mountain must not depend on Shared/Composition"
 		);
 
-		let Build =
-			std::fs::read_to_string(Root.join("Element/Mountain/Configuration/Build.rs"))
-				.unwrap_or_default();
+		let Build = std::fs::read_to_string(
+			Root.join("Element/Mountain/Configuration/Build.rs"),
+		)
+		.unwrap_or_default();
 
 		assert!(
 			!Build.contains("LAND_COMPOSITION"),

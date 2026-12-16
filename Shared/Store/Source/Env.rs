@@ -190,7 +190,11 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 				let Build = {
 					let Current = At.join("Configuration/Build.rs");
 
-					if Current.is_file() { Current } else { At.join("Build.rs") }
+					if Current.is_file() {
+						Current
+					} else {
+						At.join("Build.rs")
+					}
 				};
 
 				if Build.is_file() {
@@ -243,9 +247,10 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		.collect())
 }
 
-/// Every source file the env reader scan walks: `Element/*/Configuration/Source`
-/// (legacy `Element/*/Source` while Elements migrate), `Shared/*/Source`, each
-/// `Configuration/Build.rs` or legacy `Build.rs`, and `package.json`.
+/// Every source file the env reader scan walks:
+/// `Element/*/Configuration/Source` (legacy `Element/*/Source` while Elements
+/// migrate), `Shared/*/Source`, each `Configuration/Build.rs` or legacy
+/// `Build.rs`, and `package.json`.
 fn Sources(Root:&std::path::Path) -> Vec<std::path::PathBuf> {
 	let mut Source:Vec<std::path::PathBuf> = Vec::new();
 
@@ -270,7 +275,11 @@ fn Sources(Root:&std::path::Path) -> Vec<std::path::PathBuf> {
 				let Build = {
 					let Current = At.join("Configuration/Build.rs");
 
-					if Current.is_file() { Current } else { At.join("Build.rs") }
+					if Current.is_file() {
+						Current
+					} else {
+						At.join("Build.rs")
+					}
 				};
 
 				if Build.is_file() {

@@ -20,8 +20,10 @@
 
 use syntax::SyntaxKind;
 
-use crate::Cursor;
-use crate::Piece::{Normalize, Piece};
+use crate::{
+	Cursor,
+	Piece::{Normalize, Piece},
+};
 
 /// One step of a pipe: a name and its raw argument pieces.
 #[derive(Debug, Clone)]
@@ -130,9 +132,7 @@ fn Declaration_Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
 		"shape" => false,
 
 		Other => {
-			return Err(format!(
-				"expected `atom` or `shape`, got `{Other}`"
-			));
+			return Err(format!("expected `atom` or `shape`, got `{Other}`"));
 		},
 	};
 
@@ -167,6 +167,7 @@ fn Declaration_Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
 	let Body = if Cursor.Peek_Ident() == Some("quote")
 		&& matches!(
 			Cursor.Peek_N(1),
+
 			Some(Piece::Group(Group))
 				if Group.Delimiter == crate::Piece::Delimiter::Brace
 		) {
@@ -275,7 +276,9 @@ pub fn Arguments(Pieces:&[Piece]) -> Vec<Vec<Piece>> {
 
 	for Each in Pieces {
 		match Each {
-			Piece::Leaf(Leaf) if Leaf.Text == "," && Leaf.Kind != SyntaxKind::IDENT => {
+			Piece::Leaf(Leaf)
+				if Leaf.Text == "," && Leaf.Kind != SyntaxKind::IDENT =>
+			{
 				Output.push(Normalize(&Current));
 
 				Current = Vec::new();

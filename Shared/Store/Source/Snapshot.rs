@@ -91,11 +91,7 @@ fn Load_Inner(Store:&Path) -> Result<Type, String> {
 
 	let mut Services:Vec<Service::Type> =
 		crate::Rows::Parse(Rows, |Key, Bytes| {
-			T!(Spanned(
-				serde_json::from_slice(Bytes),
-				"service `{}`: {}",
-				Key
-			))
+			T!(Spanned(serde_json::from_slice(Bytes), "service `{}`: {}", Key))
 		})?;
 
 	Services.sort_by(|A, B| A.Key().cmp(&B.Key()));

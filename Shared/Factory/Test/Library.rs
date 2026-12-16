@@ -46,7 +46,8 @@ fn f(Param:&serde_json::Value) -> &str {
 
 	assert!(
 		Out.contains(
-			"(Param).get(\"commandId\").and_then(::serde_json::Value::as_str).unwrap_or(\"\")"
+			"(Param).get(\"commandId\").and_then(::serde_json::Value::as_str).\
+			 unwrap_or(\"\")"
 		),
 		"{Out}"
 	);
@@ -65,7 +66,8 @@ fn pipe_form_expands() {
 
 	assert!(
 		Out.contains(
-			"(Param).get(\"value\").and_then(::serde_json::Value::as_str).unwrap_or(\"\")"
+			"(Param).get(\"value\").and_then(::serde_json::Value::as_str).\
+			 unwrap_or(\"\")"
 		),
 		"{Out}"
 	);
@@ -107,7 +109,9 @@ fn f(Parameter:&serde_json::Value) -> &str {
 
 	assert!(
 		Out.contains(
-			"(Parameter).get(\"channel\").or_else(|| (Parameter).get(\"name\")).and_then(::serde_json::Value::as_str).unwrap_or(\"?\")"
+			"(Parameter).get(\"channel\").or_else(|| \
+			 (Parameter).get(\"name\")).and_then(::serde_json::Value::as_str).\
+			 unwrap_or(\"?\")"
 		),
 		"{Out}"
 	);
@@ -129,8 +133,5 @@ fn reference_is_derived_from_the_tables() {
 
 	assert!(Reference.contains("T!(Digest(Prior, Key))"), "{Reference}");
 
-	assert!(
-		Reference.contains("Atom: Key(Key), First, Texted"),
-		"{Reference}"
-	);
+	assert!(Reference.contains("Atom: Key(Key), First, Texted"), "{Reference}");
 }

@@ -22,9 +22,11 @@
 
 use syntax::SyntaxKind;
 
-use crate::Block::{Body, Declaration, Step};
-use crate::Piece::{Delimiter, Group, Leaf, Normalize, Piece, Trim};
-use crate::Render;
+use crate::{
+	Block::{Body, Declaration, Step},
+	Piece::{Delimiter, Group, Leaf, Normalize, Piece, Trim},
+	Render,
+};
 
 /// The deepest shape-of-shapes fold the compiler follows.
 const Max_Depth:usize = 64;
@@ -167,10 +169,8 @@ impl Folder<'_> {
 				for (Parameter, Value) in
 					Folded.Parameter.iter().skip(1).zip(Step.Argument.iter())
 				{
-					Argument_List.push((
-						Parameter.clone(),
-						Argument(Value, Shape),
-					));
+					Argument_List
+						.push((Parameter.clone(), Argument(Value, Shape)));
 				}
 
 				Accumulator = Substitute(&Template, &[], &Argument_List);
@@ -188,10 +188,7 @@ impl Folder<'_> {
 
 /// Build the `#Name` hole pieces a template interpolates.
 pub fn Hole(Name:&str) -> Vec<Piece> {
-	vec![
-		Piece::Leaf(Leaf::Punct("#")),
-		Piece::Leaf(Leaf::Ident(Name)),
-	]
+	vec![Piece::Leaf(Leaf::Punct("#")), Piece::Leaf(Leaf::Ident(Name))]
 }
 
 /// Replace `#Input` and `#Param` holes in a template.
@@ -293,9 +290,7 @@ pub fn Argument(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
 
 	let Significant:Vec<&Piece> = Trimmed
 		.iter()
-		.filter(|Each| {
-			!matches!(Each, Piece::Leaf(Leaf) if Leaf.Trivia())
-		})
+		.filter(|Each| !matches!(Each, Piece::Leaf(Leaf) if Leaf.Trivia()))
 		.collect();
 
 	if Significant.len() == 1 {
@@ -316,21 +311,26 @@ pub fn Composition(Body:&Body) -> String {
 	match Body {
 		Body::Template(_) => String::from("template"),
 
-		Body::Pipe(Step_List) => Step_List
-			.iter()
-			.map(|Step| {
-				let Argument:Vec<String> =
-					Step.Argument.iter().map(|Each| Render::Text(Each)).collect();
+		Body::Pipe(Step_List) => {
+			Step_List
+				.iter()
+				.map(|Step| {
+					let Argument:Vec<String> = Step
+						.Argument
+						.iter()
+						.map(|Each| Render::Text(Each))
+						.collect();
 
-				match Argument.is_empty() {
-					true => Step.Name.clone(),
+					match Argument.is_empty() {
+						true => Step.Name.clone(),
 
-					false => {
-						format!("{}({})", Step.Name, Argument.join(", "))
-					},
-				}
-			})
-			.collect::<Vec<String>>()
-			.join(" |> "),
+						false => {
+							format!("{}({})", Step.Name, Argument.join(", "))
+						},
+					}
+				})
+				.collect::<Vec<String>>()
+				.join(" |> ")
+		},
 	}
 }
