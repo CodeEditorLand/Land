@@ -14,7 +14,7 @@
 //! ## What it refuses
 //!
 //! - An unknown shape name: the error names the shape and lists every known
-//!   shape with its `Id`.
+//!   shape with its `ID`.
 //! - An emitter refusal (wrong arity): reported at the shape name's span.
 
 use proc_macro::TokenStream;

@@ -2,12 +2,12 @@
 //!
 //! ## What this is
 //!
-//! The descriptor row of one named shape: its stable `Id`, its spelling, its
+//! The descriptor row of one named shape: its stable `ID`, its spelling, its
 //! parameter names, its composition text and the emitter function pointer.
 //!
 //! ## Why it exists
 //!
-//! `Id` is the stable number a report or a future Intake table keys on, while
+//! `ID` is the stable number a report or a future Intake table keys on, while
 //! the surface stays the name because a number cannot say what it meant when
 //! it is refused. A plain function pointer keeps the whole registry `const`.
 //!

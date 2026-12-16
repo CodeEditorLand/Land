@@ -242,7 +242,7 @@ pub fn T(Input:TokenStream) -> TokenStream {
 
 /// Emit the lexicon reference - the how-to - derived from the tables.
 ///
-/// Nothing here is hand-written beside the lexicon: the table (Id, lexeme,
+/// Nothing here is hand-written beside the lexicon: the table (ID, lexeme,
 /// parameters, composition) and one example call per shape are computed from
 /// `const Shape` and `const Atom` at expansion time. The how-to is
 /// auto-consumed from the language, not kept next to it.

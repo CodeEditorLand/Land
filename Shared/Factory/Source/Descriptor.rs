@@ -3,7 +3,7 @@
 //! ## What this is
 //!
 //! A schema index for the descriptor rows: `Shape` is one callable lexeme
-//! with its stable `Id`, name, parameters, composition and emitter function
+//! with its stable `ID`, name, parameters, composition and emitter function
 //! pointer; `Atom` is one granular step with its name, parameters and emitter.
 //!
 //! ## Why it exists
