@@ -1,0 +1,185 @@
+//! # Lexicon::Table: the compiled lexicon
+//!
+//! ## What this is
+//!
+//! One block compiled to rows: each atom with its template, each shape with
+//! its `ID`, parameters, folded template and composition text. `Expand`
+//! turns one call or pipe into ordinary pieces; `Reference` renders the
+//! how-to table from the rows.
+//!
+//! ## Why it exists
+//!
+//! The definition block is folded once and then read many times (every call
+//! site in every authored file). Keeping the folded templates as data is what
+//! makes expansion a pure function of the lexicon and the call.
+//!
+//! ## What it refuses
+//!
+//! - A fold error: returned with the shape name and cycle path.
+//! - A duplicate or unknown name: expansion reports it by name.
+
+use crate::{
+	Block::{Block, Body, Declaration},
+	Expand,
+	Folder::{Composition, Folder},
+	Piece,
+};
+
+/// One granular atom row.
+#[derive(Debug, Clone)]
+pub struct Atom {
+	/// The atom name.
+	pub Name:String,
+
+	/// Its parameter names.
+	pub Parameter:Vec<String>,
+
+	/// Its template pieces (`#Input` and `#Param` holes).
+	pub Template:Vec<Piece::Piece>,
+}
+
+/// One callable shape row.
+#[derive(Debug, Clone)]
+pub struct Shape {
+	/// Stable declaration-order id (1-based).
+	pub ID:u16,
+
+	/// The shape name.
+	pub Name:String,
+
+	/// Its parameter names.
+	pub Parameter:Vec<String>,
+
+	/// Its folded template pieces.
+	pub Template:Vec<Piece::Piece>,
+
+	/// Its composition text for the reference table.
+	pub Composition:String,
+}
+
+/// A compiled lexicon block.
+#[derive(Debug, Clone)]
+pub struct Table {
+	/// True for `L! { local ... }`.
+	pub Local:bool,
+
+	/// The local macro name, when stated.
+	pub Name:Option<String>,
+
+	/// The atom rows.
+	pub Atom:Vec<Atom>,
+
+	/// The shape rows in declaration order.
+	pub Shape:Vec<Shape>,
+}
+
+/// Compile one parsed block into a table.
+pub fn From_Block(Block:Block) -> Result<Table, String> {
+	let Atom_List:Vec<Declaration> =
+		Block.Entry.iter().filter(|Each| Each.Is_Atom).cloned().collect();
+
+	let Shape_List:Vec<&Declaration> =
+		Block.Entry.iter().filter(|Each| !Each.Is_Atom).collect();
+
+	let Folder = Folder { Atom:&Atom_List, Shape:&Shape_List };
+
+	let mut Atom = Vec::new();
+
+	for Each in &Atom_List {
+		let Body::Template(Template) = &Each.Body else {
+			unreachable!()
+		};
+
+		Atom.push(Atom {
+			Name:Each.Name.clone(),
+
+			Parameter:Each.Parameter.clone(),
+
+			Template:Template.clone(),
+		});
+	}
+
+	let mut Shape = Vec::new();
+
+	for (Index, Each) in Shape_List.iter().enumerate() {
+		let Template = Folder.Fold(Each)?;
+
+		Shape.push(Shape {
+			ID:(Index + 1) as u16,
+
+			Name:Each.Name.clone(),
+
+			Parameter:Each.Parameter.clone(),
+
+			Template,
+
+			Composition:Composition(&Each.Body),
+		});
+	}
+
+	Ok(Table { Local:Block.Local, Name:Block.Name, Atom, Shape })
+}
+
+impl Table {
+	/// Expand one call or pipe against this table.
+	pub fn Expand(
+		&self,
+		Input:&[Piece::Piece],
+	) -> Result<Vec<Piece::Piece>, String> {
+		Expand::Fn(self, Input)
+	}
+
+	/// Render the lexicon reference table.
+	pub fn Reference(&self) -> String {
+		let mut Output = String::new();
+
+		Output.push_str("| ID | Lexeme | Parameter | Composition |\n");
+
+		Output.push_str("| ---: | --- | --- | --- |\n");
+
+		for Each in &self.Shape {
+			Output.push_str(&format!(
+				"| {} | `{}` | `{}` | `{}` |\n",
+				Each.ID,
+				Each.Name,
+				Each.Parameter.join(", "),
+				Each.Composition
+			));
+		}
+
+		Output.push_str("\nAtom: ");
+
+		Output.push_str(
+			&self
+				.Atom
+				.iter()
+				.map(|Each| {
+					match Each.Parameter.is_empty() {
+						true => Each.Name.clone(),
+
+						false => {
+							format!(
+								"{}({})",
+								Each.Name,
+								Each.Parameter.join(", ")
+							)
+						},
+					}
+				})
+				.collect::<Vec<String>>()
+				.join(", "),
+		);
+
+		Output.push_str("\n\nExamples:\n");
+
+		for Each in &self.Shape {
+			Output.push_str(&format!(
+				"- `T!({}({}))`\n",
+				Each.Name,
+				Each.Parameter.join(", ")
+			));
+		}
+
+		Output
+	}
+}
