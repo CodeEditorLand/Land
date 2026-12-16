@@ -1,0 +1,28 @@
+//! # Store: the store's schema and the Notice an Element polls with
+//!
+//! ## What this is
+//!
+//! The part of the knowledge store every Element must agree on: the table
+//! names, and the macro that generates an Element's Notice - its identity, its
+//! needs, and a read-only `Poll` against the store.
+//!
+//! ## Why it exists
+//!
+//! It sits below the Elements so any of them may depend on it. Maintain keeps
+//! the verbs (Publish, Ask, Claim, Tick); an Element only needs to announce
+//! itself and ask whether it can run.
+//!
+//! ## What it refuses
+//!
+//! - A write from a Notice: `Poll` opens the store read-only, because an
+//!   Element whose answer depended on its own writes would never be told "not
+//!   yet".
+
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals,
+	dead_code
+)]
+
+include!(concat!(env!("OUT_DIR"), "/Factory/Library.rs"));
