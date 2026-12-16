@@ -355,13 +355,12 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 		"Check::Run" => {
 			let Diagnostics = crate::Check::Run(Store)?;
 
-			let Digest = crate::Model::Digest_Of(
-				&T!(Mapped(Diagnostics, |Each| format!(
-					"{}@{}",
-					Each.Check, Each.Subject
-				)))
-				.join(";"),
-			);
+			let Diagnostic_Parts:Vec<String> = T!(Mapped(Diagnostics, |Each| format!(
+				"{}@{}",
+				Each.Check, Each.Subject
+			)));
+
+			let Digest = crate::Model::Digest_Of(&Diagnostic_Parts.join(";"));
 
 			let Seq =
 				crate::Reduction::Append(Store, "Check::Run", &Digest, &[])?;
