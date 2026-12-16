@@ -68,5 +68,20 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Gate:String::from("cargo test -p Store --test DocumentState"),
 		},
+		Type {
+			Id:String::from("Route-OpenWalkthrough-Stub"),
+
+			Subject:String::from(
+				"Shared/Store::Route::workbench.action.openWalkthrough",
+			),
+
+			Kind:String::from("Stub"),
+
+			Why:String::from(
+				"Mountain's CommandOpenWalkthrough is a native no-op: the walkthrough UI is a webview contribution not yet realised, so the route stays Stub rather than claiming Routed",
+			),
+
+			Gate:String::from("cargo test -p Store --test Model"),
+		},
 	]
 }

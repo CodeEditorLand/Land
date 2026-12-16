@@ -141,6 +141,8 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Require_Current", "Shared/Store::Require", &["Require"], "the Require table equals a fresh derivation from Require/*.json"),
 
 		("Policy_Current", "Shared/Store::Policy", &["Policy"], "the Policy table equals a fresh derivation from Policy.json"),
+
+		("Every_Stub_Route_Has_A_Decision", "Shared/Store::Route", &["Route", "Decision"], "every route in state Stub has a Decision row of kind Stub naming it"),
 	};
 
 	Out.extend(Derive());
@@ -205,6 +207,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_Read_Key_Is_Declared",
 		"Require_Current",
 		"Policy_Current",
+		"Every_Stub_Route_Has_A_Decision",
 	]
 }
 
@@ -1310,6 +1313,31 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				"Policy",
 				"Error",
 				"Policy table does not match a fresh derivation from Policy.json",
+			));
+		}
+	}
+
+	// A route in state `Stub` is a decision, not an accident: every stub route
+	// must carry a `Stub` decision naming it.
+	let Decisions = crate::Decision::Read(Store).unwrap_or_default();
+
+	for Route in &Routes {
+		if Route.State != "Stub" {
+			continue;
+		}
+
+		let Subject = format!("Shared/Store::Route::{}", Route.Command);
+
+		let Named = Decisions.iter().any(|Each| {
+			Each.Kind == "Stub" && Each.Subject == Subject
+		});
+
+		if !Named {
+			Out.push(One(
+				"Every_Stub_Route_Has_A_Decision",
+				&Route.Command,
+				"Error",
+				"stub route has no Stub decision naming it",
 			));
 		}
 	}
