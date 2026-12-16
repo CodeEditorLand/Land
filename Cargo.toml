@@ -19,6 +19,7 @@ members = [
 	"Shared/REPL",
 	"Shared/Lexicon",
 	"Shared/Factory",
+	"Shared/Factory/Macro",
 	"Element/Document/",
 	"Element/Echo",
 	"Element/Grove",
