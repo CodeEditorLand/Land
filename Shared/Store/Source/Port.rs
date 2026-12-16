@@ -13,7 +13,7 @@
 //! loop) is a lifecycle port plus a state machine attached to it. Improvements
 //! land in the machine (its transitions, guards, or a second machine on the same
 //! hooks), distributed across procedures that share the port; the port contract
-//! stays fixed. `Port::Machine` derives a procedure machine from the hooks, so
+//! stays fixed. `Port::Lifecycle` derives a procedure machine from the hooks, so
 //! the machine is generated, not hand-written.
 //!
 //! ## What it refuses

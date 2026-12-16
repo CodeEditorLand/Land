@@ -48,8 +48,8 @@ name = "ErrorProbe"
 path = "Test/ErrorProbe.rs"
 
 [[test]]
-name = "IpcDispatch"
-path = "Test/IpcDispatch.rs"
+name = "IPCDispatch"
+path = "Test/IPCDispatch.rs"
 
 [[test]]
 name = "Query"
