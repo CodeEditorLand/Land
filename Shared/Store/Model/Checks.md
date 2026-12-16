@@ -3,13 +3,15 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `2c9c9e753ddafb43ccafda605d47ad0351f601524aa89ade781c0b9dbfc8b55a`
+digest: `087cd9864d107cc13a0fbf37bd5140f40aee10a548a74a9d22bc9fe29ee25b52`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
+| `Adapter_Consistent` | `Shared/Store::Adapter` | `Error` | every adapter names its id, element, root, phases, derive, gate, metric and apply |
 | `Boundary_Consistent` | `Shared/Store::Boundary` | `Error` | every boundary names its service, channels, proxies, schemas and hole count |
 | `Boundary_Matches_Derive` | `Shared/Store::Boundary` | `Error` | the Boundary table equals Boundary::Derive from the service, channel, proxy and schema tables |
 | `Candidate_Admitted_Has_Digests` | `Shared/Store::Candidate` | `Error` | every admitted candidate names its tool, input digest and output digest |
+| `Candidate_Consistent` | `Shared/Store::Candidate` | `Error` | every candidate names its subject, kind, why, evidence, gate and status |
 | `Capability_Consistent` | `Shared/Store::Capability` | `Error` | every capability has an id and provider; a compiled capability has a feature name and tokens |
 | `Check_Consistent` | `Shared/Store::Check` | `Error` | the Check table equals Check::Defaults() ids |
 | `Composition_Consistent` | `Shared/Store::Composition` | `Error` | every composition has an id and capabilities or roots, and names existing capabilities |
@@ -43,12 +45,14 @@ digest: `2c9c9e753ddafb43ccafda605d47ad0351f601524aa89ade781c0b9dbfc8b55a`
 | `Every_Stub_Route_Has_A_Decision` | `Shared/Store::Route` | `Error` | every route in state Stub has a Decision row of kind Stub naming it |
 | `Every_Tool_Names_Tables` | `Shared/Store::Tool` | `Error` | every tool reads and writes only known tables or families |
 | `ExtensionPoint_Consistent` | `Shared/Store::ExtensionPoint` | `Error` | every extension point names its id, owner, module and line |
+| `FactKind_Consistent` | `Shared/Store::FactKind` | `Error` | every fact kind names its id, node, callee, arg, fields, key, side and derivation |
 | `Feature_Consistent` | `Shared/Store::Feature` | `Error` | every feature names an existing capability, reducer, check and rail |
 | `Keybinding_Consistent` | `Shared/Store::Keybinding` | `Error` | every keybinding names its command, key, when, platform, module and line |
 | `Keys_Consistent` | `Shared/Store::Keys` | `Error` | the Keys table equals Keys::Collect (no missing or stale key) |
 | `Machine_Terminal_States` | `Shared/Store::Machine` | `Error` | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
 | `Manifest_Consistent` | `Shared/Store::Manifest` | `Error` | manifest equals Derive_From_Rails for the active composition |
 | `Menu_Consistent` | `Shared/Store::Menu` | `Error` | every menu item names its command, group, when, module and line |
+| `Mined_Consistent` | `Shared/Store::Mined` | `Error` | every mined motif names itself, its count, modules, sample and claimed flag |
 | `Need_Consistent` | `Shared/Store::Need` | `Error` | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
 | `Policy_Consistent` | `Shared/Store::Policy` | `Error` | every policy row names its id, version, mode, roots and digest |
 | `Policy_Current` | `Shared/Store::Policy` | `Error` | the Policy table equals a fresh derivation from Policy.json |
@@ -65,8 +69,12 @@ digest: `2c9c9e753ddafb43ccafda605d47ad0351f601524aa89ade781c0b9dbfc8b55a`
 | `Round_Consistent` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
 | `Route_Consistent` | `Shared/Store::Route` | `Error` | every route names a handler and owner, and an existing capability when set |
 | `Selection_Consistent` | `Shared/Store::Selection` | `Error` | every selection has an id and a composition |
+| `Session_Consistent` | `Shared/Store::Session` | `Error` | every session names its id, start, end, revision and selection |
 | `StateFamily_Consistent` | `Shared/Store::StateFamily` | `Error` | every state family has a name, a module and at least one member |
 | `State_Consistent` | `Shared/Store::State` | `Error` | every state has a family, an id and a content digest |
 | `Subscription_Consistent` | `Shared/Store::Subscription` | `Error` | every compiled capability has a rail and a Cfg subscription |
 | `Substitution_Consistent` | `Shared/Store::Substitution` | `Error` | every substitution names its id, boundary, contract, impl, verification and retired flag |
 | `Terminal_Consistent` | `Shared/Store::Terminal` | `Error` | every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps |
+| `Tool_Consistent` | `Shared/Store::Tool` | `Error` | every tool names its id, digest, reads, writes and gate |
+| `Tree_Consistent` | `Shared/Store::Tree` | `Error` | every tree names its id, prefixes, element and fact counts |
+| `Turn_Consistent` | `Shared/Store::Turn` | `Error` | every turn names its session, sequence, side, form, digests and verdict |

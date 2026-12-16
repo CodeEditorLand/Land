@@ -250,6 +250,44 @@ pub fn Write_Rows<T:Serialize>(
 					Prior.as_slice(),
 				)
 				.map_err(|Each| format!("{Each}"))?;
+
+				// The version chain: every digest this table ever held, oldest
+				// first, bounded to the last 32 entries. A reader can walk the
+				// chain to see which version a digest belonged to.
+				let History_Key = format!("Metadata/{Name}/history");
+
+				let mut History:Vec<String> = match Meta
+					.get(History_Key.as_str())
+					.map_err(|Each| format!("{Each}"))?
+				{
+					Some(Value) => serde_json::from_slice(Value.value())
+						.unwrap_or_default(),
+
+					None => Vec::new(),
+				};
+
+				let Prior_Digest:String = serde_json::from_slice::<serde_json::Value>(&Prior)
+					.ok()
+					.and_then(|Each| {
+						Each.get("Digest").and_then(|Each| Each.as_str()).map(|Each| Each.to_string())
+					})
+					.unwrap_or_default();
+
+				if !Prior_Digest.is_empty() {
+					History.push(Prior_Digest);
+
+					if History.len() > 32 {
+						let Start = History.len() - 32;
+
+						History.drain(..Start);
+					}
+
+					let Bytes = serde_json::to_vec(&History)
+						.map_err(|Each| format!("{Each}"))?;
+
+					Meta.insert(History_Key.as_str(), Bytes.as_slice())
+						.map_err(|Each| format!("{Each}"))?;
+				}
 			}
 
 			Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())
