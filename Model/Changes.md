@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `a63c968c110ad8d08b2f914a27e6ece757424859dec39f81c0a0c5972cf9af1d`
+digest: `c6fc82106aa8ad4a6a9d2750e1cc0ed3ccf90bff65109e7b32907c7a82162115`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -396,6 +396,7 @@ digest: `a63c968c110ad8d08b2f914a27e6ece757424859dec39f81c0a0c5972cf9af1d`
 | `cc7bb00268ba` | `Model/Changes.md` | SPIKE-Family slices 5-6: Family! optional Projection metadata (Metadata/<proj> in same write txn); Selection and Capability converted (4th/5th families; hand Capability check/loop, Keys push, Eval arm removed) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `ce7d1ceaed8d` | `Model/Changes.md` | SPIKE-Phase1Facts slice 3: ExtensionPoint Rest collector (registerExtensionPoint extensionPoint property -> 53 rows), Scan/Outcome/Partial wired, facts writes ExtensionPoint via Write_With; Mountain projections refreshed (DocumentService compiled) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `cee37432cd12` | `Model/Changes.md` | SPIKE-ErrorProbe slice 2: REPL errors [id] exact filter (errors Storage.Corrupt -> 1 contract) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `cf00141ef7aa` | `Model/Changes.md` | Model test: per-process temp probe path (land-manifest-verify-probe-<pid>) - fixes cross-process race between concurrent Model test runs | `landed` | cargo test -p Store --test Model |
 | `d0b65a34f373` | `Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
 | `d9fd74052d2f` | `Model/Changes.md` | SPIKE-StoreStyle slice 3 (complete): Every_Family_Has_A_Digest check + Descriptor.Projection; 11 early families gained Projection so Write_Rows records digests; Family::Rehash; Model test re-collects Keys after Reducer::Write | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `da55c022492d` | `Model/Changes.md` | SPIKE-StateTransitions slice 1: Transitions::Derive(Store, Family) - candidate rows { From, Event, To: Any, Guard } from StateFamily members + events in the same module; REPL machines <family> | `landed` | cargo test -p Store --test Model && cargo test -p Build |
@@ -486,7 +487,7 @@ digest: `a63c968c110ad8d08b2f914a27e6ece757424859dec39f81c0a0c5972cf9af1d`
 | `7bbaff9a7631` | `Shared/Store/Model/Changes.md` | Events.rs collects onWill* too (Event 5,447 incl. onWillDispose); condense includes already-dirty Model/*.md in its commit | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `81d05eb9258e` | `Shared/Store/Model/Changes.md` | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | `landed` | cargo test -p Build |
 | `83bb22f9e498` | `Shared/Store/Model/Changes.md` | SPIKE-PerElementChanges slice 2: Model::Schemas + Model::Conditions renderers and recipes; store project Rest succeeds; Rest/Model/Changes.md rendered (22 rows) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
-| `86cecd5c3563` | `Shared/Store/Model/Changes.md` | SPIKE-CheckRegistry slice 2: Every_Evaluator_Is_A_Check (every Evaluators() name must be a declared check id) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `86cecd5c3563` | `Shared/Store/Model/Changes.md` | Model test: per-process temp probe path (land-manifest-verify-probe-<pid>) - fixes cross-process race between concurrent Model test runs | `landed` | cargo test -p Store --test Model |
 | `875a66a97fc1` | `Shared/Store/Model/Changes.md` | SPIKE-Position: Store::Position family + Derive + Position_Consistent (28 checks) + Position.md projection + REPL position reads stored table | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `87bb3055ca4e` | `Shared/Store/Model/Changes.md` | SPIKE-FactFamilies slice 9: Plan converted to Family! (Projection plans, Append upsert, Validate id/text, Ingest kept) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `8d8d1a2045bb` | `Shared/Store/Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
@@ -583,7 +584,7 @@ digest: `a63c968c110ad8d08b2f914a27e6ece757424859dec39f81c0a0c5972cf9af1d`
 | `8b52cf558abc` | `Shared/Store/Model/Keys.md` | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | `landed` | cargo test -p Build |
 | `8f4ec23ed693` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 2: Keybindings Rest collector (registerKeybindingRule/registerCommandAndKeybindingRule objects -> 179 rows), Scan/Outcome/Partial wired, facts writes Keybinding via Write_With | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `93c361a9147c` | `Shared/Store/Model/Keys.md` | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
-| `995cce4355f3` | `Shared/Store/Model/Keys.md` | SPIKE-CheckRegistry slice 2: Every_Evaluator_Is_A_Check (every Evaluators() name must be a declared check id) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `995cce4355f3` | `Shared/Store/Model/Keys.md` | Model test: per-process temp probe path (land-manifest-verify-probe-<pid>) - fixes cross-process race between concurrent Model test runs | `landed` | cargo test -p Store --test Model |
 | `a27be8a25ef7` | `Shared/Store/Model/Keys.md` | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | `landed` | cargo test -p Build |
 | `b3bb2bf28b3f` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 5: Every_Extension_Point_Is_Modelled check (source extensionPoint lines vs ExtensionPoint rows at module:line); element projections refreshed after facts rewrites | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `c87e4eefdb09` | `Shared/Store/Model/Keys.md` | SPIKE-Family slice 1: Family! declaration macro (Descriptor, Write_Rows/Read_Rows, All registry); Error converted to one declaration; Check::Derive; Every_Family_Has_A_Consistent_Check + Every_Check_Has_An_Evaluator; Keys via Family::All | `landed` | cargo test -p Store --test Model && cargo test -p Build |
@@ -971,6 +972,7 @@ digest: `a63c968c110ad8d08b2f914a27e6ece757424859dec39f81c0a0c5972cf9af1d`
 | `91d378e3cb9d` | `Shared/Store/Test/Model.rs` | SPIKE-StoreStyle slice 3 (complete): Every_Family_Has_A_Digest check + Descriptor.Projection; 11 early families gained Projection so Write_Rows records digests; Family::Rehash; Model test re-collects Keys after Reducer::Write | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `97cdda749f59` | `Shared/Store/Test/Model.rs` | Seed Store::Error::Defaults in Model test (fix split expect) | `landed` | cargo test -p Build |
 | `a0681f4222c5` | `Shared/Store/Test/Model.rs` | Remove rg gates: Rust-native gates (no_json_facts, no_scripts, no_domain_names_in_store_source); no CLI utilities in requirements | `landed` | cargo test -p Build -p Store |
+| `ac3cc9b7cc5b` | `Shared/Store/Test/Model.rs` | Model test: per-process temp probe path (land-manifest-verify-probe-<pid>) - fixes cross-process race between concurrent Model test runs | `landed` | cargo test -p Store --test Model |
 | `b78a5ed2991e` | `Shared/Store/Test/Model.rs` | Type-powered features follow-up: Test/Model seeds Feature defaults only when empty so derived rows survive; Features.md projections regenerated from derived rows | `landed` | cargo test -p Build |
 | `c738c3841ec7` | `Shared/Store/Test/Model.rs` | PROTECT slice 1: Store::Need (tool->Use/Reason/Gate), Keys family Need, Eval Need, REPL needs; ast-grep need seeded | `landed` | cargo test -p Build |
 | `daa20c671e12` | `Shared/Store/Test/Model.rs` | Tuple: Store requirements written to Requirement table (shared projection + rows; Test/Model asserts Rail_Coverage row) + REPL checks listing | `landed` | cargo test -p Store --test Model |

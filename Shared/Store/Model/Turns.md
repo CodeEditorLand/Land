@@ -3,7 +3,10 @@
 # Store - Turns
 
 revision: `working-tree`
-digest: `c296262c9213da4a28cc065945dd3a42ad3c6ef205d5de5da69f1ed7ff066623`
+digest: `28a262971788ea98605312c010fc9d9c9dac14643df011c61e6d42b0911349df`
 
 | Session | Seq | Side | Form | Args | Input_Digest | Output_Digest | Output | Wrote | Verdict |
-|---|---|---|---|---|---|---|---|---|---|
+|---|---:|---|---|---|---|---|---|---|---|
+| `session-1797393846` | 1 | `Model` | `telemetry` | `["on"]` | `16b40a9e02c8dac262fae5e44af77c1e6f608eb5cf1a3e7d1215595c649d89b3` | `16b40a9e02c8dac262fae5e44af77c1e6f608eb5cf1a3e7d1215595c649d89b3` | - | `[]` | `ok` |
+| `session-1797393846` | 2 | `Model` | `state` | `[]` | `16b40a9e02c8dac262fae5e44af77c1e6f608eb5cf1a3e7d1215595c649d89b3` | `16b40a9e02c8dac262fae5e44af77c1e6f608eb5cf1a3e7d1215595c649d89b3` | - | `[]` | `ok` |
+| `session-1797393867` | 1 | `Model` | `state` | `[]` | `16b40a9e02c8dac262fae5e44af77c1e6f608eb5cf1a3e7d1215595c649d89b3` | `16b40a9e02c8dac262fae5e44af77c1e6f608eb5cf1a3e7d1215595c649d89b3` | - | `[]` | `ok` |
