@@ -1,26 +1,49 @@
-//! # Lexicon::Piece: a lossless token tree
+//! # Lexicon::Piece: an owned token tree
 //!
 //! ## What this is
 //!
-//! The token tree a lexeme is written in: leaves carry the rowan
-//! `SyntaxKind` and the exact source text, groups carry their delimiter and
-//! children. Trivia (whitespace and comments) are leaves like any other, so a
-//! template rendered back to text keeps the author's layout.
+//! The token tree a lexeme is written in: leaves carry a neutral `Kind`, the
+//! exact spelling, a span and punctuation jointness; groups carry their
+//! delimiter and children. Pieces come from `proc_macro2::TokenTree`, so the
+//! same representation serves both the in-memory macro face and build-time
+//! expansion.
 //!
 //! ## Why it exists
 //!
 //! The definition language and the call language are both token languages:
 //! `#Input.get(#Key)` is a template, `Value |> Key(Key)` is a pipe. A small
-//! owned tree read from the rowan CST is what lets substitution and rendering
-//! work without re-parsing text.
+//! owned tree lets substitution, folding and rendering work without depending
+//! on a particular Rust parser or syntax tree.
 //!
 //! ## What it refuses
 //!
-//! - A node that is not a `TOKEN_TREE`: `From_Node` returns `None`.
 //! - A guessed delimiter: only `(`, `{` and `[` open a group.
+//! - A non-token input: the lexer reports the failure before pieces exist.
 
-use proc_macro2::Span;
-use syntax::{NodeOrToken, SyntaxKind, SyntaxNode};
+use proc_macro2::{
+	Delimiter as Pm_Delimiter, Group as Pm_Group, Literal as Pm_Literal,
+	Punct as Pm_Punct, Spacing as Pm_Spacing, Span, TokenStream as Stream,
+	TokenTree as Pm_Tree,
+};
+
+/// The neutral kind of one leaf token.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+	/// An identifier or keyword.
+	Ident,
+
+	/// Punctuation.
+	Punct,
+
+	/// A literal (string, number, char, byte string, ...).
+	Literal,
+
+	/// Trivia, when a source adapter supplies it.
+	Trivia,
+
+	/// Any other leaf.
+	Other,
+}
 
 /// One delimiter pair around a group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -62,8 +85,8 @@ impl Delimiter {
 /// One leaf token with its kind, exact text, span and jointness.
 #[derive(Debug, Clone)]
 pub struct Leaf {
-	/// The rowan token kind (or the synthetic kind from a proc-macro token).
-	pub Kind:SyntaxKind,
+	/// The neutral token kind.
+	pub Kind:Kind,
 
 	/// The exact source spelling.
 	pub Text:String,
@@ -77,14 +100,12 @@ pub struct Leaf {
 
 impl Leaf {
 	/// Whether the leaf is whitespace or a comment.
-	pub fn Trivia(&self) -> bool {
-		matches!(self.Kind, SyntaxKind::WHITESPACE | SyntaxKind::COMMENT)
-	}
+	pub fn Trivia(&self) -> bool { self.Kind == Kind::Trivia }
 
 	/// Build a synthetic punctuation leaf.
 	pub fn Punct(Text:&str) -> Self {
 		Self {
-			Kind:SyntaxKind::POUND,
+			Kind:Kind::Punct,
 			Text:Text.to_string(),
 			Span:Span::call_site(),
 			Joint:false,
@@ -94,7 +115,7 @@ impl Leaf {
 	/// Build a synthetic identifier leaf.
 	pub fn Ident(Text:&str) -> Self {
 		Self {
-			Kind:SyntaxKind::IDENT,
+			Kind:Kind::Ident,
 			Text:Text.to_string(),
 			Span:Span::call_site(),
 			Joint:false,
@@ -103,37 +124,26 @@ impl Leaf {
 
 	/// Build a leaf from a proc-macro identifier token.
 	pub fn Token_Ident(Text:String, Span:Span) -> Self {
-		Self { Kind:SyntaxKind::IDENT, Text, Span, Joint:false }
+		Self { Kind:Kind::Ident, Text, Span, Joint:false }
 	}
 
 	/// Build a leaf from a proc-macro punctuation token.
 	pub fn Token_Punct(Text:String, Span:Span, Joint:bool) -> Self {
-		Self { Kind:SyntaxKind::POUND, Text, Span, Joint }
+		Self { Kind:Kind::Punct, Text, Span, Joint }
 	}
 
 	/// Build a leaf from a proc-macro literal token.
 	pub fn Token_Literal(Text:String, Span:Span) -> Self {
-		Self { Kind:SyntaxKind::STRING, Text, Span, Joint:false }
+		Self { Kind:Kind::Literal, Text, Span, Joint:false }
 	}
 
 	/// Whether the leaf spells an identifier or keyword.
 	pub fn Is_Ident(&self) -> bool {
-		self.Kind == SyntaxKind::IDENT || self.Kind.is_any_identifier() || self.Text == "_"
+		self.Kind == Kind::Ident || self.Text == "_"
 	}
 
 	/// Whether the leaf spells a literal.
-	pub fn Is_Literal(&self) -> bool {
-		matches!(
-			self.Kind,
-			SyntaxKind::STRING
-				| SyntaxKind::INT_NUMBER
-				| SyntaxKind::FLOAT_NUMBER
-				| SyntaxKind::CHAR
-				| SyntaxKind::BYTE
-				| SyntaxKind::BYTE_STRING
-				| SyntaxKind::C_STRING
-		)
-	}
+	pub fn Is_Literal(&self) -> bool { self.Kind == Kind::Literal }
 }
 
 /// A delimited group of pieces.
@@ -156,57 +166,172 @@ pub enum Piece {
 	Group(Group),
 }
 
-/// Read a rowan `TOKEN_TREE` node into a group.
-pub fn From_Node(Node:&SyntaxNode) -> Option<Group> {
-	if Node.kind() != SyntaxKind::TOKEN_TREE {
-		return None;
-	}
+/// Convert one proc-macro group into a Lexicon group.
+pub fn From_Group(Group:&Pm_Group) -> Group {
+	let Delimiter = match Group.delimiter() {
+		Pm_Delimiter::Parenthesis => Delimiter::Parenthesis,
 
-	let All:Vec<_> = Node.children_with_tokens().collect();
+		Pm_Delimiter::Brace => Delimiter::Brace,
 
-	let First = All.first()?;
+		Pm_Delimiter::Bracket => Delimiter::Bracket,
 
-	let Last = All.last()?;
-
-	let Delimiter = match First.kind() {
-		SyntaxKind::L_PAREN => Delimiter::Parenthesis,
-
-		SyntaxKind::L_CURLY => Delimiter::Brace,
-
-		SyntaxKind::L_BRACK => Delimiter::Bracket,
-
-		_ => return None,
+		Pm_Delimiter::None => Delimiter::Parenthesis,
 	};
 
-	let _ = Last;
+	Group_Of(Delimiter, From_Stream(Group.stream()))
+}
 
-	let mut Pieces = Vec::new();
+/// Build a group from a delimiter and pieces.
+pub fn Group_Of(Delimiter:Delimiter, Pieces:Vec<Piece>) -> Group {
+	Group { Delimiter, Pieces }
+}
 
-	for Child in All.iter().skip(1).take(All.len().saturating_sub(2)) {
-		match Child {
-			NodeOrToken::Node(Nested) => {
-				match From_Node(Nested) {
-					Some(Inner) => Pieces.push(Piece::Group(Inner)),
+/// Convert a proc-macro token stream into Lexicon pieces.
+pub fn From_Stream(Stream:Stream) -> Vec<Piece> {
+	let mut Output = Vec::new();
 
-					None => {},
-				}
+	for Token in Stream {
+		match Token {
+			Pm_Tree::Group(Group) => {
+				Output.push(Piece::Group(From_Group(&Group)));
 			},
 
-			NodeOrToken::Token(Token) => {
-				Pieces.push(Piece::Leaf(Leaf {
-					Kind:Token.kind(),
+			Pm_Tree::Ident(Ident) => {
+				Output.push(Piece::Leaf(Leaf::Token_Ident(
+					Ident.to_string(),
 
-					Text:Token.text().to_string(),
+					Ident.span(),
+				)));
+			},
 
-					Span:Span::call_site(),
+			Pm_Tree::Punct(Punct) => {
+				Output.push(Piece::Leaf(Leaf::Token_Punct(
+					Punct.as_char().to_string(),
 
-					Joint:false,
-				}));
+					Punct.span(),
+
+					Punct.spacing() == Pm_Spacing::Joint,
+				)));
+			},
+
+			Pm_Tree::Literal(Literal) => {
+				Output.push(Piece::Leaf(Leaf::Token_Literal(
+					Literal.to_string(),
+
+					Literal.span(),
+				)));
 			},
 		}
 	}
 
-	Some(Group { Delimiter, Pieces })
+	Output
+}
+
+/// Convert Lexicon pieces back into a proc-macro token stream.
+pub fn To_Stream(Pieces:&[Piece]) -> Stream {
+	let mut Output = Stream::new();
+
+	for (Index, Each) in Pieces.iter().enumerate() {
+		match Each {
+			Piece::Group(Group) => {
+				let Delimiter = match Group.Delimiter {
+					Delimiter::Parenthesis => Pm_Delimiter::Parenthesis,
+
+					Delimiter::Brace => Pm_Delimiter::Brace,
+
+					Delimiter::Bracket => Pm_Delimiter::Bracket,
+				};
+
+				Output.extend(Some(Pm_Tree::Group(Pm_Group::new(
+					Delimiter,
+					To_Stream(&Group.Pieces),
+				))));
+			},
+
+			Piece::Leaf(Leaf) => {
+				if Leaf.Trivia() {
+					continue;
+				}
+
+				if Leaf.Is_Ident() {
+					Output.extend(Some(Pm_Tree::Ident(proc_macro2::Ident::new(
+						&Leaf.Text,
+
+						Leaf.Span,
+					))));
+
+					continue;
+				}
+
+				if Leaf.Is_Literal() {
+					match Leaf.Text.parse::<Pm_Literal>() {
+						Ok(mut Literal) => {
+							Literal.set_span(Leaf.Span);
+
+							Output.extend(Some(Pm_Tree::Literal(Literal)));
+						},
+
+						Err(_) => {
+							Output.extend(Some(Pm_Tree::Ident(
+								proc_macro2::Ident::new(
+									&Leaf.Text,
+
+									Leaf.Span,
+								),
+							)));
+						},
+					}
+
+					continue;
+				}
+
+				let Chars:Vec<char> = Leaf.Text.chars().collect();
+
+				for (At, Char) in Chars.iter().enumerate() {
+					let Next_Punct = match Chars.len() > 1 && At + 1 < Chars.len() {
+						true => true,
+
+						false => Next_Is_Punct(Pieces, Index + 1),
+					};
+
+					let Spacing = match Next_Punct || Leaf.Joint {
+						true => Pm_Spacing::Joint,
+
+						false => Pm_Spacing::Alone,
+					};
+
+					let mut Punct = Pm_Punct::new(*Char, Spacing);
+
+					Punct.set_span(Leaf.Span);
+
+					Output.extend(Some(Pm_Tree::Punct(Punct)));
+				}
+			},
+		}
+	}
+
+	Output
+}
+
+/// Whether the next non-trivia piece is punctuation.
+fn Next_Is_Punct(Pieces:&[Piece], Start:usize) -> bool {
+	let mut Index = Start;
+
+	while Index < Pieces.len() {
+		match &Pieces[Index] {
+			Piece::Leaf(Leaf) if Leaf.Trivia() => {
+				Index += 1;
+			},
+
+			Piece::Leaf(Leaf) => {
+				return !Leaf.Is_Ident() && !Leaf.Is_Literal();
+			},
+
+			Piece::Group(_) => return false,
+		}
+	}
+
+	false
 }
 
 /// Drop leading and trailing trivia from a piece slice.
@@ -234,13 +359,11 @@ pub fn Trim(Pieces:&[Piece]) -> Vec<Piece> {
 	Pieces[Start..End].to_vec()
 }
 
-/// Collapse trivia runs to the single space the tokens need.
+/// Normalise a piece slice, recursively normalising groups.
 ///
-/// Templates are written with indentation for the definition file; when a
-/// template is expanded into a call site its newlines and tabs would carry
-/// that unrelated indentation with it. Normalisation drops leading/trailing
-/// trivia and writes one space between tokens that need separation, none
-/// before `.`, `,`, `;` and friends.
+/// Source adapters that supply trivia use this to collapse whitespace runs;
+/// the proc-macro token stream already has no trivia, so this is mostly a
+/// recursive copy.
 pub fn Normalize(Pieces:&[Piece]) -> Vec<Piece> {
 	let mut Output:Vec<Piece> = Vec::new();
 
@@ -260,7 +383,7 @@ pub fn Normalize(Pieces:&[Piece]) -> Vec<Piece> {
 
 					if Needs_Space(Last, &Current) {
 						Output.push(Piece::Leaf(Leaf {
-							Kind:SyntaxKind::WHITESPACE,
+							Kind:Kind::Trivia,
 
 							Text:String::from(" "),
 
@@ -277,7 +400,7 @@ pub fn Normalize(Pieces:&[Piece]) -> Vec<Piece> {
 			},
 
 			Piece::Group(Group) => {
-				let Current = Piece::Group(crate::Piece::Group {
+				let Current = Piece::Group(Group {
 					Delimiter:Group.Delimiter,
 
 					Pieces:Normalize(&Group.Pieces),
@@ -288,7 +411,7 @@ pub fn Normalize(Pieces:&[Piece]) -> Vec<Piece> {
 
 					if Needs_Space(Last, &Current) {
 						Output.push(Piece::Leaf(Leaf {
-							Kind:SyntaxKind::WHITESPACE,
+							Kind:Kind::Trivia,
 
 							Text:String::from(" "),
 
@@ -336,7 +459,7 @@ fn Needs_Space(Prev:&Piece, Next:&Piece) -> bool {
 pub fn Is_Punct(Piece:&Piece, Text:&str) -> bool {
 	match Piece {
 		Piece::Leaf(Leaf) => {
-			Leaf.Kind != SyntaxKind::IDENT && Leaf.Text == Text
+			Leaf.Kind != Kind::Ident && Leaf.Text == Text
 		},
 
 		_ => false,

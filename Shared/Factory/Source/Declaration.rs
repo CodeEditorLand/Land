@@ -3,27 +3,25 @@
 //! ## What this is
 //!
 //! Parses `Declare! { Kind Name { Field: value, ... } }` blocks out of a
-//! source file into owned `Declaration` records. Kinds and field names are
+//! source string into owned `Declaration` records. Kinds and field names are
 //! open: the consumer decides what they mean.
 //!
 //! ## Why it exists
 //!
 //! A program written in Factory should be able to state structured
-//! declarations (an item, a flag, a binding, a table, any consumer-defined kind)
-//! without Factory knowing any of those domain words. The declaration layer is
-//! pure data; a provider or build adapter maps the records to the consumer's
-//! own model.
+//! declarations (an item, a flag, a binding, a table, any consumer-defined
+//! kind) without Factory knowing any of those domain words. The declaration
+//! layer is pure data; a provider or build adapter maps the records to the
+//! consumer's own model.
 //!
 //! ## What it refuses
 //!
 //! - A block that is not `Kind Name { ... }`: refused with the expected shape.
 //! - A field that is not `Name: value`: refused with the field position.
-//! - Source with syntax errors: returned with the parser's first error.
+//! - Source that cannot be lexed as Rust tokens: returned with the lexer's
+//!   message.
 
-use syntax::{
-	AstNode, Edition, SourceFile, SyntaxKind,
-	ast::MacroCall,
-};
+use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};
 
 use Lexicon::Piece::Piece;
 
@@ -45,48 +43,22 @@ pub struct Declaration {
 	pub Field:Vec<Binding>,
 }
 
-/// Every `Declare!` block in one source file, in source order.
+/// Every `Declare!` block in one source string, in source order.
 pub fn All(Source:&str) -> Result<Vec<Declaration>, String> {
-	let Parsed = SourceFile::parse(Source, Edition::Edition2024);
+	let Stream = Source
+		.parse::<Stream>()
+		.map_err(|Why| format!("lex error: {Why}"))?;
 
-	if let Some(First) = Parsed.errors().first() {
-		return Err(format!("syntax error: {First:?}"));
-	}
+	let mut Groups:Vec<Pm_Group> = Vec::new();
 
-	let Tree = Parsed.tree();
+	Collect(&Stream, &mut Groups);
 
 	let mut Output = Vec::new();
 
-	for Node in Tree.syntax().descendants() {
-		if Node.kind() != SyntaxKind::MACRO_CALL {
-			continue;
-		}
+	for Group in Groups {
+		let Compiled = Lexicon::Piece::From_Group(&Group);
 
-		let Some(Call) = MacroCall::cast(Node) else {
-			continue;
-		};
-
-		let Some(Path) = Call.path() else {
-			continue;
-		};
-
-		let Text = Path.syntax().text().to_string();
-
-		let Last = Text.rsplit("::").next().unwrap_or("");
-
-		if Last != "Declare" {
-			continue;
-		}
-
-		let Some(Token_Tree) = Call.token_tree() else {
-			continue;
-		};
-
-		let Some(Group) = Lexicon::Piece::From_Node(Token_Tree.syntax()) else {
-			continue;
-		};
-
-		Output.push(Parse(&Group.Pieces)?);
+		Output.push(Parse(&Compiled.Pieces)?);
 	}
 
 	Ok(Output)
@@ -217,4 +189,36 @@ fn Parse_Fields(Pieces:&[Piece]) -> Result<Vec<Binding>, String> {
 	}
 
 	Ok(Field)
+}
+
+/// Collect every `Declare ! { ... }` group in a token stream.
+fn Collect(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
+	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();
+
+	let mut Index = 0usize;
+
+	while Index < Tokens.len() {
+		let Is_Declare =
+			matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "Declare");
+
+		if Is_Declare && Index + 2 < Tokens.len() {
+			let Bang = matches!(&Tokens[Index + 1], TokenTree::Punct(Each) if Each.as_char() == '!');
+
+			if Bang {
+				if let TokenTree::Group(Group) = &Tokens[Index + 2] {
+					Output.push(Group.clone());
+
+					Index += 3;
+
+					continue;
+				}
+			}
+		}
+
+		if let TokenTree::Group(Group) = &Tokens[Index] {
+			Collect(&Group.stream(), Output);
+		}
+
+		Index += 1;
+	}
 }

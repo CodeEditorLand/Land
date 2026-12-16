@@ -9,7 +9,7 @@
 //! ## Why it exists
 //!
 //! The same grammar declares the shared lexicon and each crate's local
-//! lexemes. Parsing it from rowan token pieces keeps the definition language
+//! lexemes. Parsing it from proc_macro2 token pieces keeps the definition language
 //! independent of any Rust AST crate.
 //!
 //! ## What it refuses
@@ -18,11 +18,10 @@
 //! - A body that is not `quote { ... }` or a pipe.
 //! - A missing `=`, `;`, or a malformed parameter list.
 
-use syntax::SyntaxKind;
 
 use crate::{
 	Cursor,
-	Piece::{Normalize, Piece},
+	Piece::{Kind, Normalize, Piece},
 };
 
 /// One step of a pipe: a name and its raw argument pieces.
@@ -112,7 +111,7 @@ pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
 /// Parse one `atom` or `shape` declaration.
 fn Declaration_Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
 	let Kind = match Cursor.Next() {
-		Some(Piece::Leaf(Leaf)) if Leaf.Kind == SyntaxKind::IDENT => {
+		Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
 			Leaf.Text.as_str()
 		},
 
@@ -137,7 +136,7 @@ fn Declaration_Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
 	};
 
 	let Name = match Cursor.Next() {
-		Some(Piece::Leaf(Leaf)) if Leaf.Kind == SyntaxKind::IDENT => {
+		Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
 			Leaf.Text.clone()
 		},
 
@@ -199,7 +198,7 @@ fn Parameters(Pieces:&[Piece]) -> Result<Vec<String>, String> {
 
 	while !Cursor.Done() {
 		match Cursor.Next() {
-			Some(Piece::Leaf(Leaf)) if Leaf.Kind == SyntaxKind::IDENT => {
+			Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
 				Output.push(Leaf.Text.clone());
 			},
 
@@ -227,7 +226,7 @@ fn Pipe(Cursor:&mut Cursor::Struct) -> Result<Vec<Step>, String> {
 
 	loop {
 		let Name = match Cursor.Next() {
-			Some(Piece::Leaf(Leaf)) if Leaf.Kind == SyntaxKind::IDENT => {
+			Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
 				Leaf.Text.clone()
 			},
 
@@ -277,7 +276,7 @@ pub fn Arguments(Pieces:&[Piece]) -> Vec<Vec<Piece>> {
 	for Each in Pieces {
 		match Each {
 			Piece::Leaf(Leaf)
-				if Leaf.Text == "," && Leaf.Kind != SyntaxKind::IDENT =>
+				if Leaf.Text == "," && Leaf.Kind != Kind::Ident =>
 			{
 				Output.push(Normalize(&Current));
 

@@ -20,11 +20,10 @@
 //! - A step with the wrong number of arguments.
 //! - A shape that folds into itself, or deeper than 64.
 
-use syntax::SyntaxKind;
 
 use crate::{
 	Block::{Body, Declaration, Step},
-	Piece::{Delimiter, Group, Leaf, Normalize, Piece, Trim},
+	Piece::{Delimiter, Group, Kind, Leaf, Normalize, Piece, Trim},
 	Render,
 };
 
@@ -219,7 +218,7 @@ pub fn Substitute(
 				}
 
 				if let Some(Piece::Leaf(Leaf)) = Template.get(Next) {
-					if Leaf.Kind == SyntaxKind::IDENT {
+					if Leaf.Kind == Kind::Ident {
 						let Name = Leaf.Text.as_str();
 
 						if Name == "Input" {
@@ -295,7 +294,7 @@ pub fn Argument(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
 
 	if Significant.len() == 1 {
 		if let Piece::Leaf(Leaf) = Significant[0] {
-			if Leaf.Kind == SyntaxKind::IDENT
+			if Leaf.Kind == Kind::Ident
 				&& Shape.Parameter.iter().any(|Each| Each == &Leaf.Text)
 			{
 				return Hole(&Leaf.Text);

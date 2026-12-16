@@ -2,22 +2,25 @@
 //!
 //! ## What this is
 //!
-//! Parses a Rust source string with the rowan-based `syntax` crate, finds
+//! Lexes a Rust source string with `proc_macro2::TokenStream::from_str`, finds
 //! every `L!` macro call and turns its token tree into a compiled `Table`.
 //!
 //! ## Why it exists
 //!
-//! The lexicon declarations live in ordinary Rust files (`L! { ... }`), so
-//! the compiler starts from the lossless CST the rest of Factory uses. One
-//! path reads both the shared definition and each crate's local lexemes.
+//! The lexicon declarations live in ordinary Rust files (`L! { ... }`). One
+//! token-stream reader serves the shared definition and each crate's local
+//! lexemes without a parser or lossless syntax tree.
 //!
 //! ## What it refuses
 //!
-//! - Source with syntax errors: returned with the first error.
+//! - Source that cannot be lexed as Rust tokens: returned with the lexer's
+//!   message.
 //! - No `L!` block: named as a refusal.
 //! - A block that fails the definition grammar or the fold.
 
-use syntax::{AstNode, Edition, SourceFile, SyntaxKind};
+use proc_macro2::{
+	Group as Pm_Group, TokenStream as Stream, TokenTree,
+};
 
 use crate::{
 	Block::{Block, Fn as Parse_Block},
@@ -27,46 +30,20 @@ use crate::{
 
 /// Every `L!` block in one source file, compiled in source order.
 pub fn All(Source:&str) -> Result<Vec<Table>, String> {
-	let Parsed = SourceFile::parse(Source, Edition::Edition2024);
+	let Stream = Source
+		.parse::<Stream>()
+		.map_err(|Why| format!("lex error: {Why}"))?;
 
-	if let Some(First) = Parsed.errors().first() {
-		return Err(format!("syntax error: {First:?}"));
-	}
+	let mut Groups:Vec<Pm_Group> = Vec::new();
 
-	let Tree = Parsed.tree();
+	Collect(&Stream, &mut Groups);
 
 	let mut Output = Vec::new();
 
-	for Node in Tree.syntax().descendants() {
-		if Node.kind() != SyntaxKind::MACRO_CALL {
-			continue;
-		}
+	for Group in Groups {
+		let Compiled = Piece::From_Group(&Group);
 
-		let Some(Call) = syntax::ast::MacroCall::cast(Node) else {
-			continue;
-		};
-
-		let Path = match Call.path() {
-			Some(Each) => Each.syntax().text().to_string(),
-
-			None => continue,
-		};
-
-		let Last = Path.rsplit("::").next().unwrap_or("");
-
-		if Last != "L" {
-			continue;
-		}
-
-		let Some(Token_Tree) = Call.token_tree() else {
-			continue;
-		};
-
-		let Some(Group) = Piece::From_Node(Token_Tree.syntax()) else {
-			continue;
-		};
-
-		let Block = Parse_Block(&Group.Pieces)?;
+		let Block = Parse_Block(&Compiled.Pieces)?;
 
 		Output.push(From_Block(Block)?);
 	}
@@ -88,4 +65,36 @@ pub fn Fn(Source:&str) -> Result<Table, String> {
 /// Parse one block body without a wrapping file (for tests and tooling).
 pub fn Body(Pieces:&[Piece::Piece]) -> Result<Block, String> {
 	Parse_Block(Pieces)
+}
+
+/// Collect every `L ! { ... }` group in a token stream, including nested
+/// groups.
+fn Collect(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
+	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();
+
+	let mut Index = 0usize;
+
+	while Index < Tokens.len() {
+		let Is_L = matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "L");
+
+		if Is_L && Index + 2 < Tokens.len() {
+			let Bang = matches!(&Tokens[Index + 1], TokenTree::Punct(Each) if Each.as_char() == '!');
+
+			if Bang {
+				if let TokenTree::Group(Group) = &Tokens[Index + 2] {
+					Output.push(Group.clone());
+
+					Index += 3;
+
+					continue;
+				}
+			}
+		}
+
+		if let TokenTree::Group(Group) = &Tokens[Index] {
+			Collect(&Group.stream(), Output);
+		}
+
+		Index += 1;
+	}
 }

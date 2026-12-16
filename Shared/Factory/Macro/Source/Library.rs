@@ -3,20 +3,25 @@
 //! ## What this is
 //!
 //! `T!` as a Rust proc macro: it reads the call's token stream, expands it
-//! with the rowan-based `Lexicon` engine against the shared lexicon, and
-//! returns the ordinary Rust tokens with their call-site spans preserved.
+//! with the `Lexicon` engine against the shared lexicon, and returns the
+//! ordinary Rust tokens with their call-site spans preserved. `L!` compiles
+//! a local `L! { local V ... }` block into a `macro_rules! V` whose arms are
+//! the folded templates, so authored files can use local lexemes in memory
+//! too.
 //!
 //! ## Why it exists
 //!
-//! rust-analyzer expands proc macros in memory, so a file that uses `T!` and
-//! is compiled by Cargo gets normal Rust syntax highlighting, hover,
-//! go-to-definition and clicking. The `Factory` library still provides the
-//! build-time generator for on-disk ordinary Rust when wanted.
+//! rust-analyzer expands proc macros and `macro_rules!` in memory, so a file
+//! that uses `T!`, local lexemes and pipes and is compiled by Cargo gets normal
+//! Rust syntax highlighting, hover, go-to-definition and clicking. The
+//! `Factory` library still provides the optional build-time generator for
+//! on-disk ordinary Rust when wanted.
 //!
 //! ## What it refuses
 //!
 //! - An unknown shape or atom, wrong arity or malformed pipe: `compile_error!`
 //!   with the lexicon's message.
+//! - A `L!` block that is not the local form: `compile_error!`.
 //! - A token that cannot be rebuilt as Rust: `compile_error!`.
 
 #![allow(non_snake_case, non_upper_case_globals)]
@@ -47,6 +52,133 @@ pub fn T(Input:TokenStream) -> TokenStream {
 			quote! { compile_error!(#Literal) }.into()
 		},
 	}
+}
+
+/// Compile one local `L! { local V ... }` block into a `macro_rules! V`.
+#[proc_macro]
+pub fn L(Input:TokenStream) -> TokenStream {
+	let Stream = Stream::from(Input);
+
+	let Pieces = To_Pieces(Stream);
+
+	match Local_Macro(&Pieces) {
+		Ok(Output) => Output.into(),
+
+		Err(Why) => {
+			let Literal = Pm_Literal::string(&Why);
+
+			quote! { compile_error!(#Literal) }.into()
+		},
+	}
+}
+
+/// Compile a local block into a `macro_rules!` with one arm per shape.
+fn Local_Macro(Pieces:&[Piece]) -> Result<Stream, String> {
+	let Block = Lexicon::Block::Fn(Pieces)?;
+
+	if !Block.Local {
+		return Err(String::from(
+			"FactoryMacro::L! accepts only `L! { local ... }`; the shared lexicon lives in Factory::Definition",
+		));
+	}
+
+	let Table = Lexicon::Table::From_Block(Block)?;
+
+	let Macro_Name =
+		Pm_Ident::new(Table.Name.as_deref().unwrap_or("T"), proc_macro2::Span::call_site());
+
+	let Dollar = Pm_Punct::new('$', Pm_Spacing::Alone);
+
+	let mut Arms:Vec<Stream> = Vec::new();
+
+	for Shape in &Table.Shape {
+		let Name = Pm_Ident::new(&Shape.Name, proc_macro2::Span::call_site());
+
+		let Parameters:Vec<Stream> = Shape
+			.Parameter
+			.iter()
+			.map(|Each| {
+				let Param = Pm_Ident::new(Each, proc_macro2::Span::call_site());
+
+				quote! { #Dollar #Param : expr }
+			})
+			.collect();
+
+		let Body = Dollarize(&Shape.Template)?;
+
+		Arms.push(quote! {
+			( #Name ( #(#Parameters),* ) ) => { #Body };
+		});
+	}
+
+	Ok(quote! {
+		#[allow(unused_macros)]
+		macro_rules! #Macro_Name {
+			#(#Arms)*
+		}
+	})
+}
+
+/// Turn `#Param` holes in a folded template into `$Param` macro metavariables.
+fn Dollarize(Pieces:&[Piece]) -> Result<Stream, String> {
+	let mut Output = Stream::new();
+
+	let mut Index = 0usize;
+
+	while Index < Pieces.len() {
+		if let Piece::Leaf(One) = &Pieces[Index] {
+			if One.Text == "#" {
+				if let Some(Piece::Leaf(Next)) = Pieces.get(Index + 1) {
+					if Next.Is_Ident() {
+						let Dollar = Pm_Punct::new('$', Pm_Spacing::Alone);
+
+						Output.extend(Some(Pm_Tree::Punct(Dollar)));
+
+						Output.extend(Some(Pm_Tree::Ident(Pm_Ident::new(
+							&Next.Text,
+							Next.Span,
+						))));
+
+						Index += 2;
+
+						continue;
+					}
+				}
+			}
+		}
+
+		match &Pieces[Index] {
+			Piece::Group(Group) => {
+				let Delimiter = match Group.Delimiter {
+					Delimiter::Parenthesis => Pm_Delimiter::Parenthesis,
+
+					Delimiter::Brace => Pm_Delimiter::Brace,
+
+					Delimiter::Bracket => Pm_Delimiter::Bracket,
+				};
+
+				let Inner = Dollarize(&Group.Pieces)?;
+
+				Output.extend(Some(Pm_Tree::Group(Pm_Group::new(
+					Delimiter, Inner,
+				))));
+			},
+
+			Piece::Leaf(One) => {
+				if One.Trivia() {
+					Index += 1;
+
+					continue;
+				}
+
+				Output.extend(To_Stream(std::slice::from_ref(&Pieces[Index])));
+			},
+		}
+
+		Index += 1;
+	}
+
+	Ok(Output)
 }
 
 /// Convert a proc-macro token stream into Lexicon pieces, keeping spans.

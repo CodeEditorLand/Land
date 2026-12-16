@@ -9,7 +9,7 @@
 //!
 //! - `Global` compiles the shared `L!` block (`Source/Definition.rs`) once;
 //! - `Local` compiles a crate's own `L! { local ... }` blocks;
-//! - `Expand` walks the rowan lossless CST of an authored file, replaces every
+//! - `Expand` rewrites the proc-macro2 token stream of an authored file, replaces every
 //!   lexeme call with the ordinary Rust expression its lexicon names, resolves
 //!   build-time `Bind` values through a `Provider`, and prunes the lexeme
 //!   imports and `L!` blocks;

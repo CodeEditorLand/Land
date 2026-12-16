@@ -16,9 +16,8 @@
 //!
 //! Nothing: every refusal is reported by the parser that calls the cursor.
 
-use syntax::SyntaxKind;
 
-use crate::Piece::{Group, Piece};
+use crate::Piece::{Group, Kind, Piece};
 
 /// A forward cursor over a piece slice.
 pub struct Struct<'a> {
@@ -95,7 +94,7 @@ impl<'a> Struct<'a> {
 	/// The next piece when it is an identifier, with its spelling.
 	pub fn Peek_Ident(&mut self) -> Option<&'a str> {
 		match self.Peek()? {
-			Piece::Leaf(Leaf) if Leaf.Kind == SyntaxKind::IDENT => {
+			Piece::Leaf(Leaf) if Leaf.Kind == Kind::Ident => {
 				Some(Leaf.Text.as_str())
 			},
 

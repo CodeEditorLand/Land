@@ -20,13 +20,12 @@
 //! - A wrong argument count: names the shape or atom and the expected count.
 //! - Trailing tokens after a pipe.
 
-use syntax::SyntaxKind;
 
 use crate::{
 	Block::Arguments,
 	Cursor,
 	Folder::{Strip_Paren, Substitute},
-	Piece::{Delimiter, Normalize, Piece},
+	Piece::{Delimiter, Kind, Normalize, Piece},
 	Table::Table,
 };
 
@@ -120,7 +119,7 @@ fn Split_Pipe(Input:&[Piece]) -> Option<(&[Piece], &[Piece])> {
 				Some(Piece::Leaf(Leaf)) if Leaf.Text == ">"
 			);
 
-		let Is_Then = matches!(&Input[Index], Piece::Leaf(Leaf) if Leaf.Kind == SyntaxKind::IDENT && Leaf.Text == "Then");
+		let Is_Then = matches!(&Input[Index], Piece::Leaf(Leaf) if Leaf.Kind == Kind::Ident && Leaf.Text == "Then");
 
 		if Is_Bar {
 			return Some((&Input[..Index], &Input[Index + 2..]));
@@ -222,7 +221,7 @@ fn Parse_Steps(Steps:&[Piece]) -> Result<Vec<Step>, String> {
 
 	loop {
 		let Name = match Cursor.Next() {
-			Some(Piece::Leaf(Leaf)) if Leaf.Kind == SyntaxKind::IDENT => {
+			Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
 				Leaf.Text.clone()
 			},
 

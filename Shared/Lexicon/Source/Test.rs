@@ -10,7 +10,7 @@
 //!
 //! Recursion is the one part of the definition compiler that can fail on a
 //! valid-looking block. These tests pin the fold's equality and both refusals
-//! against the rowan-based compiler.
+//! against the proc_macro2-based compiler.
 //!
 //! ## What it refuses
 //!

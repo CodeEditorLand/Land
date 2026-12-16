@@ -9,8 +9,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 Lexicon = { path = "../Lexicon" }
-rowan = { workspace = true }
-syntax = { workspace = true }
+proc-macro2 = { workspace = true }
 
 [dev-dependencies]
 serde_json = { workspace = true }

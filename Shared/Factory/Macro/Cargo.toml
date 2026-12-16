@@ -13,3 +13,7 @@ Factory = { path = ".." }
 Lexicon = { path = "../../Lexicon" }
 proc-macro2 = { workspace = true }
 quote = { workspace = true }
+
+[[test]]
+name = "Library"
+path = "Test/Library.rs"
