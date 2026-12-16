@@ -33,7 +33,6 @@ pub const MetadataKey:&str = "Metadata";
 /// The metadata key for one projection, so two projections in one store do not
 /// overwrite each other's schema, scope and coverage.
 pub fn Metadata_For(Projection:&str) -> String {
-
 	format!("Metadata/{Projection}")
 }
 

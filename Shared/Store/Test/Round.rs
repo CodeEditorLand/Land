@@ -7,7 +7,6 @@
 use std::path::{Path, PathBuf};
 
 use quote::ToTokens;
-
 use redb::{ReadableDatabase, ReadableTable};
 
 /// A need with no variant constraint.
@@ -18,18 +17,15 @@ fn Need(
 
 	Variant:&'static str,
 ) -> Store::Poll::Need<'static> {
-
 	Store::Poll::Need { From, Kind, Variant }
 }
 
 /// A scratch tree and store, removed when the test ends.
 struct Fixture {
-
 	Root:PathBuf,
 }
 
 impl Fixture {
-
 	fn New(Name:&str) -> Self {
 		let Root = std::env::temp_dir()
 			.join(format!("store-round-{Name}-{}", std::process::id()));
@@ -50,24 +46,18 @@ impl Fixture {
 }
 
 impl Drop for Fixture {
-
 	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
 }
 
 #[test]
 fn a_published_artefact_satisfies_a_need() {
-
 	let Fixture = Fixture::New("satisfies");
 
 	let Published = Store::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("publishes");
@@ -83,7 +73,6 @@ fn a_published_artefact_satisfies_a_need() {
 
 	assert!(
 		Readiness.Ready,
-
 		"the artefact that was just published: {Readiness:?}"
 	);
 
@@ -94,25 +83,19 @@ fn a_published_artefact_satisfies_a_need() {
 
 #[test]
 fn an_unpublished_need_is_named_as_waiting() {
-
 	let Fixture = Fixture::New("waiting");
 
 	Store::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("publishes");
 
 	let Readiness = Store::Poll::Fn(
 		&Fixture.Store(),
-
 		&[Need("Rest", "Tree", ""), Need("Sky", "Pages", "")],
 	)
 	.expect("polls");
@@ -125,25 +108,19 @@ fn an_unpublished_need_is_named_as_waiting() {
 
 #[test]
 fn publishing_an_absent_address_is_refused() {
-
 	let Fixture = Fixture::New("absent");
 
 	let Fault = Store::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Root.join("nothing-here").display().to_string(),
-
 		"Server",
 	)
 	.unwrap_err();
 
 	assert!(
 		Fault.contains("artefact absent"),
-
 		"expected a refusal naming the address, got: {Fault}"
 	);
 
@@ -153,14 +130,12 @@ fn publishing_an_absent_address_is_refused() {
 
 	assert!(
 		Readiness.is_err() || Readiness.unwrap().Published == 0,
-
 		"a refused publish must not leave a record"
 	);
 }
 
 #[test]
 fn the_same_bytes_hash_the_same_wherever_they_sit() {
-
 	let One = Fixture::New("same-a");
 
 	let Two = Fixture::New("same-b");
@@ -176,7 +151,6 @@ fn the_same_bytes_hash_the_same_wherever_they_sit() {
 
 #[test]
 fn a_projection_lands_on_disk_and_in_the_store() {
-
 	let Fixture = Fixture::New("project");
 
 	let Text = Store::Derive::Notice("Rest", &[Need("Rest", "Tree", "")])
@@ -207,7 +181,6 @@ fn a_projection_lands_on_disk_and_in_the_store() {
 
 #[test]
 fn a_projection_that_cannot_be_recorded_is_refused() {
-
 	let Fixture = Fixture::New("project-refused");
 
 	let At = Fixture.Root.join("Notice").join("Rest.rs");
@@ -216,13 +189,9 @@ fn a_projection_that_cannot_be_recorded_is_refused() {
 	// the difference would show as a spurious diff on each regeneration.
 	let Fault = Store::Project::Fn(
 		&Fixture.Store(),
-
 		&At,
-
 		"Rest",
-
 		"Notice",
-
 		"no newline",
 	)
 	.unwrap_err();
@@ -236,13 +205,9 @@ fn a_projection_that_cannot_be_recorded_is_refused() {
 	assert!(
 		Store::Project::Fn(
 			&Fixture.Store(),
-
 			Path::new(""),
-
 			"Rest",
-
 			"Notice",
-
 			"x\n"
 		)
 		.is_err()
@@ -251,14 +216,12 @@ fn a_projection_that_cannot_be_recorded_is_refused() {
 
 #[test]
 fn the_projection_says_what_the_macro_says() {
-
 	// The macro and the derivation must agree: two shapes for one declaration
 	// is the duplication this crate exists to remove, so the generated text is
 	// parsed and checked against the declaration, not against a formatting
 	// habit.
 	let Text = Store::Derive::Notice(
 		"Rest",
-
 		&[Need("Rest", "Tree", "Server"), Need("Sky", "Pages", "")],
 	)
 	.expect("derives");
@@ -339,7 +302,6 @@ fn the_projection_says_what_the_macro_says() {
 								.find_map(|Field| {
 									match &Field.member {
 										syn::Member::Named(One)
-
 											if One.to_string() == *Name =>
 										{
 											Some(Str(&Field.expr))
@@ -362,16 +324,12 @@ fn the_projection_says_what_the_macro_says() {
 
 	assert_eq!(
 		Rows,
-
 		vec![
 			vec![
 				String::from("Rest"),
-
 				String::from("Tree"),
-
 				String::from("Server")
 			],
-
 			vec![String::from("Sky"), String::from("Pages"), String::new()],
 		]
 	);
@@ -398,7 +356,6 @@ fn the_projection_says_what_the_macro_says() {
 
 	assert!(
 		Body.contains("::Store::Poll::Fn(Store,Needs)"),
-
 		"the poller must delegate, got: {Body}"
 	);
 
@@ -406,7 +363,6 @@ fn the_projection_says_what_the_macro_says() {
 	// not a function of the declaration.
 	let Again = Store::Derive::Notice(
 		"Rest",
-
 		&[Need("Rest", "Tree", "Server"), Need("Sky", "Pages", "")],
 	)
 	.expect("derives");
@@ -416,7 +372,6 @@ fn the_projection_says_what_the_macro_says() {
 
 #[test]
 fn a_notice_that_cannot_be_emitted_is_refused() {
-
 	assert!(Store::Derive::Notice("", &[]).unwrap_err().contains("element"));
 
 	// A quote would close the string literal and emit code that does not parse.
@@ -427,7 +382,6 @@ fn a_notice_that_cannot_be_emitted_is_refused() {
 
 #[test]
 fn a_record_from_an_older_schema_is_refused() {
-
 	let Fixture = Fixture::New("schema");
 
 	// Write a `/1` record by hand, the way the producer-relative-address
@@ -462,26 +416,20 @@ fn a_record_from_an_older_schema_is_refused() {
 
 	assert!(
 		Fault.contains("Land.Knowledge.Artefact/1"),
-
 		"the refusal must name the schema it found, got: {Fault}"
 	);
 }
 
 #[test]
 fn a_wrong_variant_does_not_satisfy_a_need() {
-
 	let Fixture = Fixture::New("variant");
 
 	// The producer shipped a Static tree.
 	Store::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Static",
 	)
 	.expect("publishes");
@@ -495,14 +443,12 @@ fn a_wrong_variant_does_not_satisfy_a_need() {
 
 	assert!(
 		!Readiness.Ready,
-
 		"a Static tree must not satisfy a Server need: {Readiness:?}"
 	);
 
 	// And the refusal names the constraint, not just the kind.
 	assert_eq!(
 		Readiness.Waiting,
-
 		vec![String::from("Rest/Tree (variant Server)")]
 	);
 
@@ -516,18 +462,13 @@ fn a_wrong_variant_does_not_satisfy_a_need() {
 
 #[test]
 fn a_record_carries_a_repo_relative_address() {
-
 	let Fixture = Fixture::New("relative");
 
 	let Published = Store::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("publishes");
@@ -544,7 +485,6 @@ fn a_record_carries_a_repo_relative_address() {
 
 #[test]
 fn publishing_an_address_outside_the_land_root_is_refused() {
-
 	let Fixture = Fixture::New("outside");
 
 	let Outside = std::env::temp_dir()
@@ -558,20 +498,15 @@ fn publishing_an_address_outside_the_land_root_is_refused() {
 
 	let Fault = Store::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Outside.display().to_string(),
-
 		"Server",
 	)
 	.unwrap_err();
 
 	assert!(
 		Fault.contains("outside the Land root"),
-
 		"expected a refusal naming the root, got: {Fault}"
 	);
 
@@ -580,18 +515,13 @@ fn publishing_an_address_outside_the_land_root_is_refused() {
 
 #[test]
 fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
-
 	let Fixture = Fixture::New("stale");
 
 	Store::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("publishes");
@@ -608,7 +538,6 @@ fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
 
 	assert!(
 		!Readiness.Ready,
-
 		"changed bytes must not satisfy the need: {Readiness:?}"
 	);
 
@@ -616,9 +545,7 @@ fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
 
 	assert!(
 		Readiness.Waiting[0].contains("digest mismatch"),
-
 		"the refusal must name the mismatch, got: {:?}",
-
 		Readiness.Waiting
 	);
 
@@ -626,13 +553,9 @@ fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
 	// so the fix is to re-derive, not to patch the record.
 	Store::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("republishes");
@@ -646,18 +569,13 @@ fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
 
 #[test]
 fn a_tree_removed_after_publish_does_not_satisfy_a_need() {
-
 	let Fixture = Fixture::New("gone");
 
 	Store::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("publishes");
@@ -672,16 +590,13 @@ fn a_tree_removed_after_publish_does_not_satisfy_a_need() {
 
 	assert!(
 		Readiness.Waiting[0].contains("unreadable"),
-
 		"the refusal must name why, got: {:?}",
-
 		Readiness.Waiting
 	);
 }
 
 #[test]
 fn service_metadata_is_keyed_by_projection() {
-
 	let Fixture = Fixture::New("metadata");
 
 	let Row = Store::Service::Type {
@@ -716,15 +631,10 @@ fn service_metadata_is_keyed_by_projection() {
 
 	Store::Service::Write_With(
 		&Fixture.Store(),
-
 		&[Row.clone()],
-
 		1,
-
 		0,
-
 		"test",
-
 		"services",
 	)
 	.expect("writes services");
@@ -742,7 +652,6 @@ fn service_metadata_is_keyed_by_projection() {
 
 			At.insert(
 				Store::Table::MetadataKey,
-
 				br#"{"Schema":"Other/0"}"#.as_slice(),
 			)
 			.expect("insert");
@@ -755,15 +664,10 @@ fn service_metadata_is_keyed_by_projection() {
 	// projection.
 	Store::Service::Write_With(
 		&Fixture.Store(),
-
 		&[Row],
-
 		1,
-
 		0,
-
 		"test",
-
 		"services",
 	)
 	.expect("rewrites services");
@@ -785,25 +689,19 @@ fn service_metadata_is_keyed_by_projection() {
 		At.get(Store::Table::Metadata_For("services").as_str())
 			.expect("reads")
 			.is_some(),
-
 		"the service projection's metadata is keyed by its projection"
 	);
 }
 
 #[test]
 fn snapshot_loads_every_table_in_one_open() {
-
 	let Fixture = Fixture::New("snapshot");
 
 	Store::Publish::Fn(
 		&Fixture.Store(),
-
 		"Rest",
-
 		"Tree",
-
 		&Fixture.Tree(),
-
 		"Server",
 	)
 	.expect("publishes");

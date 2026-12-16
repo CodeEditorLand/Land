@@ -30,7 +30,6 @@
 use std::{env, fs, path::PathBuf};
 
 fn main() {
-
 	let Arguments:Vec<String> = env::args().skip(1).collect();
 
 	let (Binary, Out) = match Arguments.as_slice() {

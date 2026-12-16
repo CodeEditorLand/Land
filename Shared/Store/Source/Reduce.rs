@@ -24,7 +24,6 @@ pub fn By_Key<T, K:Ord + PartialEq, F:Fn(&T) -> K>(
 
 	Key:F,
 ) -> Vec<T> {
-
 	let mut Out = Rows;
 
 	Out.sort_by(|A, B| Key(A).cmp(&Key(B)));
@@ -43,7 +42,6 @@ pub fn Referrers(
 
 	Own:&str,
 ) -> usize {
-
 	References
 		.get(Name)
 		.map(|Files| {

@@ -7,7 +7,6 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use salsa::Setter;
-
 use Store::{
 	Publish::Published,
 	Query::{Artefact, Cfg, Database, Tables},
@@ -17,14 +16,12 @@ static RUNS:AtomicUsize = AtomicUsize::new(0);
 
 #[salsa::tracked]
 fn Counted(Database:&dyn Database::DB, Input:Tables::Struct) -> usize {
-
 	RUNS.fetch_add(1, Ordering::SeqCst);
 
 	Input.Artefacts(Database).len()
 }
 
 fn Row(Element:&str, Kind:&str, Digest:&str) -> Published {
-
 	Published {
 		Element:Element.to_string(),
 
@@ -40,18 +37,14 @@ fn Row(Element:&str, Kind:&str, Digest:&str) -> Published {
 
 #[test]
 fn a_second_question_over_the_same_capture_does_not_run_again() {
-
 	RUNS.store(0, Ordering::SeqCst);
 
 	let mut Database = Database::Store::default();
 
 	let Input = Tables::Struct::new(
 		&Database,
-
 		Vec::new(),
-
 		Vec::new(),
-
 		vec![Row("Rest", "Tree", "aaaa")],
 	);
 
@@ -63,9 +56,7 @@ fn a_second_question_over_the_same_capture_does_not_run_again() {
 
 	assert_eq!(
 		RUNS.load(Ordering::SeqCst),
-
 		1,
-
 		"a memoised query must not run again"
 	);
 
@@ -81,16 +72,12 @@ fn a_second_question_over_the_same_capture_does_not_run_again() {
 
 #[test]
 fn artefact_answers_are_key_ordered_and_one_finds_by_element_and_kind() {
-
 	let Database = Database::Store::default();
 
 	let Input = Tables::Struct::new(
 		&Database,
-
 		Vec::new(),
-
 		Vec::new(),
-
 		vec![Row("Sky", "Pages", "bbbb"), Row("Rest", "Tree", "aaaa")],
 	);
 
@@ -108,11 +95,8 @@ fn artefact_answers_are_key_ordered_and_one_finds_by_element_and_kind() {
 	assert!(
 		Artefact::One(
 			&Database,
-
 			Input,
-
 			"Rest".to_string(),
-
 			"Pages".to_string()
 		)
 		.is_none()
@@ -121,7 +105,6 @@ fn artefact_answers_are_key_ordered_and_one_finds_by_element_and_kind() {
 
 #[test]
 fn cfg_query_agrees_with_the_one_implementation() {
-
 	let Database = Database::Store::default();
 
 	let Input =
@@ -129,7 +112,6 @@ fn cfg_query_agrees_with_the_one_implementation() {
 
 	assert_eq!(
 		Cfg::Fn(&Database, Input).as_str(),
-
 		Store::Emit::Cfg_Flags_From(&[], &[]).as_str()
 	);
 }

@@ -71,22 +71,16 @@ Family! {
 /// `Storage`, `ExtensionHost`), its `Members` the sorted distinct states of
 /// its transitions.
 pub fn From_Machines(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let Machines = T!(crate::Machine::Read(Store) |> Default);
 
 	let mut Out = Vec::new();
 
 	for Name in [
 		"Lifecycle",
-
 		"Workspace",
-
 		"Window",
-
 		"Configuration",
-
 		"Storage",
-
 		"ExtensionHost",
 	] {
 		let mut States:Vec<String> = Vec::new();

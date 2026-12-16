@@ -20,7 +20,6 @@ use crate::Piece::Piece;
 
 /// Render a piece slice to text.
 pub fn Text(Pieces:&[Piece]) -> String {
-
 	let mut Output = String::new();
 
 	for Each in Pieces {

@@ -77,13 +77,10 @@ Family! {
 /// for another state, from another version or expecting another digest is
 /// refused - replay never silently reorders or skips a step.
 pub fn Apply(State:&Type, Delta:&crate::Delta::Type) -> Result<Type, String> {
-
 	if Delta.State != State.Key() {
 		return Err(format!(
 			"delta is for `{}`, not `{}`",
-
 			Delta.State,
-
 			State.Key()
 		));
 	}
@@ -91,7 +88,6 @@ pub fn Apply(State:&Type, Delta:&crate::Delta::Type) -> Result<Type, String> {
 	if Delta.VersionFrom != State.Version {
 		return Err(format!(
 			"delta starts at version {}, state is at {}",
-
 			Delta.VersionFrom, State.Version
 		));
 	}
@@ -99,7 +95,6 @@ pub fn Apply(State:&Type, Delta:&crate::Delta::Type) -> Result<Type, String> {
 	if Delta.BeforeDigest != State.ContentDigest {
 		return Err(format!(
 			"delta expects digest `{}`, state has `{}`",
-
 			Delta.BeforeDigest, State.ContentDigest
 		));
 	}
@@ -119,7 +114,6 @@ pub fn Apply(State:&Type, Delta:&crate::Delta::Type) -> Result<Type, String> {
 /// lands on, the changes it applied, the content digest after it and the
 /// dirty flag the workbench reported for it.
 pub struct Step {
-
 	pub VersionTo:i64,
 
 	pub Changes:Vec<crate::Delta::Change>,
@@ -137,7 +131,6 @@ pub fn Replay(
 
 	Steps:&[Step],
 ) -> Result<(Type, Vec<crate::Delta::Type>), String> {
-
 	let mut One = Start.clone();
 
 	let mut Out:Vec<crate::Delta::Type> = Vec::new();

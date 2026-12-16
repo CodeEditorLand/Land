@@ -5,7 +5,6 @@ use Store::Emit;
 
 #[test]
 fn routed_routes_become_dispatch_arms() {
-
 	let Routes = Store::Route::Defaults();
 
 	let Capabilities = Store::Capability::Defaults();
@@ -34,14 +33,12 @@ fn routed_routes_become_dispatch_arms() {
 	// Deterministic: same rows, same bytes.
 	assert_eq!(
 		Text,
-
 		Emit::Route_Dispatch(&Routes, &Capabilities).expect("emits again")
 	);
 }
 
 #[test]
 fn a_route_with_an_unknown_capability_is_refused() {
-
 	let mut Routes = Store::Route::Defaults();
 
 	Routes.push(Store::Route::Type {

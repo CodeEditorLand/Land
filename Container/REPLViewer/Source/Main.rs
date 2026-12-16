@@ -26,9 +26,7 @@ use std::{
 };
 
 use serde_json::Value;
-
 use tokio::sync::broadcast;
-
 use topcoat::{
 	Result,
 	asset::{AssetBundle, RouterBuilderAssetExt},
@@ -47,7 +45,6 @@ use topcoat::{
 
 #[derive(Clone, Default)]
 struct SpanRow {
-
 	Name:String,
 
 	Service:String,
@@ -71,7 +68,6 @@ struct SpanRow {
 
 #[derive(Clone, Default)]
 struct LogRow {
-
 	Service:String,
 
 	Body:String,
@@ -89,7 +85,6 @@ struct LogRow {
 
 #[derive(Clone, Default)]
 struct Session {
-
 	Trace:String,
 
 	Service:String,
@@ -106,7 +101,6 @@ struct Session {
 }
 
 struct Hub {
-
 	Sessions:Mutex<BTreeMap<String, Session>>,
 
 	Notify:broadcast::Sender<()>,
@@ -115,7 +109,6 @@ struct Hub {
 static HUB:OnceLock<Hub> = OnceLock::new();
 
 fn Shared() -> &'static Hub {
-
 	HUB.get_or_init(|| {
 		let (Notify, _) = broadcast::channel(64);
 
@@ -124,7 +117,6 @@ fn Shared() -> &'static Hub {
 }
 
 fn Attrs(List:&Value) -> Vec<(String, String)> {
-
 	let mut Out = Vec::new();
 
 	if let Some(Items) = List.as_array() {
@@ -143,12 +135,10 @@ fn Attrs(List:&Value) -> Vec<(String, String)> {
 }
 
 fn Attr(Row:&[(String, String)], Name:&str) -> Option<String> {
-
 	Row.iter().find(|(Key, _)| Key == Name).map(|(_, Value)| Value.clone())
 }
 
 fn Service(Resource:&Value) -> String {
-
 	Attrs(&Resource["attributes"])
 		.into_iter()
 		.find(|(Key, _)| Key == "service.name")
@@ -157,7 +147,6 @@ fn Service(Resource:&Value) -> String {
 }
 
 fn Nano(Value:&Value) -> u64 {
-
 	Value
 		.as_str()
 		.and_then(|Each| Each.parse::<u64>().ok())
@@ -166,7 +155,6 @@ fn Nano(Value:&Value) -> u64 {
 }
 
 fn Ingest_Logs(Parsed:&Value) {
-
 	let Hub = Shared();
 
 	let mut Sessions =
@@ -244,7 +232,6 @@ fn Ingest_Logs(Parsed:&Value) {
 }
 
 fn Ingest_Spans(Parsed:&Value) {
-
 	let Hub = Shared();
 
 	let mut Sessions =
@@ -343,7 +330,6 @@ fn Ingest_Spans(Parsed:&Value) {
 }
 
 struct CommandRow {
-
 	Time:u64,
 
 	Command:String,
@@ -360,7 +346,6 @@ struct CommandRow {
 }
 
 fn Commands(Session:&Session) -> Vec<CommandRow> {
-
 	let mut Out = Vec::new();
 
 	for Log in &Session.Logs {
@@ -404,34 +389,26 @@ fn Commands(Session:&Session) -> Vec<CommandRow> {
 }
 
 fn Is_Error(Session:&Session) -> bool {
-
 	Session.Spans.iter().any(|Each| Each.Error.is_some() || Each.Status == 2)
-
 		|| Session.Logs.iter().any(|Each| Each.Severity == "ERROR")
 }
 
 fn Clock(Nanos:u64) -> String {
-
 	let Seconds = (Nanos / 1_000_000_000) % 86_400;
 
 	format!(
 		"{:02}:{:02}:{:02}",
-
 		Seconds / 3600,
-
 		(Seconds % 3600) / 60,
-
 		Seconds % 60
 	)
 }
 
 fn Millis(Start:u64, End:u64) -> String {
-
 	format!("{:.2} ms", End.saturating_sub(Start) as f64 / 1_000_000.0)
 }
 
 fn Matches(Session:&Session, Filter:&str) -> bool {
-
 	if Filter.is_empty() {
 		return true;
 	}
@@ -440,11 +417,8 @@ fn Matches(Session:&Session, Filter:&str) -> bool {
 
 	let Hay = format!(
 		"{} {} {}",
-
 		Session.Trace,
-
 		Session.Service,
-
 		Session
 			.Spans
 			.iter()
@@ -640,7 +614,6 @@ const CSS:&str = r#"
 "#;
 
 fn Escape(Text:&str) -> String {
-
 	Text.replace('&', "&amp;")
 		.replace('<', "&lt;")
 		.replace('>', "&gt;")
@@ -648,7 +621,6 @@ fn Escape(Text:&str) -> String {
 }
 
 fn Query_Encode(Text:&str) -> String {
-
 	let mut Out = String::new();
 
 	for Byte in Text.bytes() {
@@ -679,7 +651,6 @@ fn Render_Main(
 
 	Filter:&str,
 ) -> String {
-
 	let TotalSessions = Ordered.len();
 
 	let mut TotalCommands = 0usize;
@@ -846,13 +817,11 @@ fn Render_Main(
 			false => {
 				format!(
 					"{} · {} ms",
-
 					match CommandError {
 						true => "ERR",
 
 						false => "OK",
 					},
-
 					Escape(&Command.Duration)
 				)
 			},
@@ -870,31 +839,22 @@ fn Render_Main(
 
 				false => "",
 			},
-
 			match CommandError {
 				true => "",
 
 				false => " text-light-on-surface",
 			},
-
 			Escape(Trace),
-
 			Filter_Query,
-
 			Clock(*Time),
-
 			Escape(&Short),
-
 			Escape(&Command.Command),
-
 			Escape(&Command.Args),
-
 			match CommandError {
 				true => "",
 
 				false => " text-light-on-surface-variant",
 			},
-
 			Timing
 		));
 
@@ -952,9 +912,7 @@ fn Render_Main(
 			 text-mono-sm text-light-on-surface-variant tabular-nums\">PL. \
 			 {:02} / {}</span></div>",
 			Escape(&Session.Service.to_uppercase()),
-
 			Index + 1,
-
 			match Index % 4 {
 				0 => "A",
 				1 => "B",
@@ -969,9 +927,7 @@ fn Render_Main(
 			 rounded-none p-gutter-lg transition-colors \
 			 duration-state-change\">",
 			Escape(&Session.Trace),
-
 			Filter_Query,
-
 			match Active {
 				true => "border-light-on-surface",
 
@@ -996,9 +952,7 @@ fn Render_Main(
 
 			let Line = format!(
 				"land&gt; {} {}",
-
 				Escape(&Command.Command),
-
 				Escape(&Command.Args)
 			);
 
@@ -1014,13 +968,11 @@ fn Render_Main(
 				false => {
 					format!(
 						"{} · {} ms",
-
 						match CommandError {
 							true => "ERR",
 
 							false => "OK",
 						},
-
 						Escape(&Command.Duration)
 					)
 				},
@@ -1037,21 +989,17 @@ fn Render_Main(
 
 					false => "",
 				},
-
 				match CommandError {
 					true => "",
 
 					false => " text-light-on-surface",
 				},
-
 				Line,
-
 				match CommandError {
 					true => "",
 
 					false => " text-light-on-surface-variant",
 				},
-
 				Timing
 			));
 
@@ -1077,9 +1025,7 @@ fn Render_Main(
 			 hover:underline\">SESSION {}</a><span class=\"font-mono \
 			 text-mono-sm {} tabular-nums\">Nº {:02} · {}</span></div>",
 			Escape(&Session.Trace),
-
 			Filter_Query,
-
 			Escape(
 				&Session
 					.Trace
@@ -1088,15 +1034,12 @@ fn Render_Main(
 					.collect::<String>()
 					.to_uppercase()
 			),
-
 			match Error {
 				true => "text-light-on-surface",
 
 				false => "text-light-on-surface-variant",
 			},
-
 			Index + 1,
-
 			match Error {
 				true => "ERR",
 
@@ -1116,15 +1059,12 @@ fn Render_Main(
 			 ······················</span><span>{} · \
 			 {}</span></div></div></li>",
 			Cmds.len(),
-
 			Session.Spans.len(),
-
 			match Session.Start > 0 {
 				true => Clock(Session.Start),
 
 				false => String::from("--:--:--"),
 			},
-
 			match Session.End > Session.Start {
 				true => Millis(Session.Start, Session.End),
 
@@ -1208,7 +1148,6 @@ fn Render_Main(
 				"<span class=\"font-mono text-mono-sm tabular-nums\">{} \
 				 SPAN(S) · {} LOG(S)</span></div></div></div>",
 				Session.Spans.len(),
-
 				Session.Logs.len()
 			));
 
@@ -1273,58 +1212,46 @@ fn Render_Main(
 								"hover:bg-light-surface-container-low \
 								 transition-colors duration-state-change",
 						},
-
 						match CommandError {
 							true => "",
 
 							false => " text-light-on-surface-variant",
 						},
-
 						Clock(Command.Time),
-
 						match CommandError {
 							true => "",
 
 							false => " text-light-on-surface",
 						},
-
 						Escape(&Command.Command),
-
 						match CommandError {
 							true => "",
 
 							false => " text-light-on-surface-variant",
 						},
-
 						Escape(&Command.Args),
-
 						match CommandError {
 							true => "",
 
 							false => " text-light-on-surface",
 						},
-
 						Escape(&Command.Outcome),
-
 						match CommandError {
 							true => "",
 
 							false => " text-light-on-surface",
 						},
-
 						match Command.Duration.is_empty() {
 							true => String::new(),
 
 							false =>
 								format!("{} ms", Escape(&Command.Duration)),
 						},
-
 						match CommandError {
 							true => "",
 
 							false => " text-light-on-surface-variant",
 						},
-
 						Escape(match Command.Error.is_empty() {
 							true => &Command.Body,
 
@@ -1395,25 +1322,19 @@ fn Render_Main(
 								"hover:bg-light-surface-container-low \
 								 transition-colors duration-state-change",
 						},
-
 						match LogError {
 							true => "",
 
 							false => " text-light-on-surface-variant",
 						},
-
 						Clock(Log.Time),
-
 						Escape(&Log.Severity),
-
 						match LogError {
 							true => "",
 
 							false => " text-light-on-surface-variant",
 						},
-
 						Escape(&Log.Service),
-
 						Escape(&Log.Body)
 					));
 				}
@@ -1436,7 +1357,6 @@ fn Render_Main(
 
 			let SpanBase =
 				std::cmp::max(1, Session.End.saturating_sub(Session.Start))
-
 					as f64;
 
 			for SpanRow in &Session.Spans {
@@ -1460,7 +1380,6 @@ fn Render_Main(
 
 				while !Parent.is_empty() && Depth < 8 {
 					match Session.Spans.iter().find(|Each| Each.Span == Parent)
-
 					{
 						Some(Found) => {
 							Depth += 1;
@@ -1486,19 +1405,14 @@ fn Render_Main(
 					 {:.2}%;\"></div></div><div class=\"font-mono \
 					 text-mono-sm{} text-right tabular-nums\">{}</div>",
 					Escape(&SpanRow.Name),
-
 					Depth * 12,
-
 					Escape(&SpanRow.Name),
-
 					match SpanError {
 						true => " [ERR]",
 
 						false => "",
 					},
-
 					Escape(&SpanRow.Service),
-
 					match SpanError {
 						true => "bg-light-on-surface",
 
@@ -1512,17 +1426,13 @@ fn Render_Main(
 								_ => "bg-light-primary-container",
 							},
 					},
-
 					Left,
-
 					Width,
-
 					match SpanError {
 						true => " text-light-on-surface",
 
 						false => " text-light-on-surface-variant",
 					},
-
 					Millis(SpanRow.Start, SpanRow.End)
 				));
 
@@ -1566,9 +1476,7 @@ fn Render_Main(
 					 summary><div class=\"mt-gutter-sm pt-gutter-sm flex \
 					 flex-col gap-gutter-xs\">",
 					Escape(&SpanRow.Name),
-
 					Escape(&SpanRow.Span.chars().take(8).collect::<String>()),
-
 					match SpanError {
 						true => " [ERR]",
 
@@ -1579,15 +1487,12 @@ fn Render_Main(
 				for (Key, Value) in &SpanRow.Attributes {
 					Out.push_str(&format!(
 						"<div class=\"font-mono text-mono-sm {}\">{}: {}</div>",
-
 						match Key == "repl.error" || Key == "error" {
 							true => "text-light-on-surface",
 
 							false => "text-light-on-surface-variant",
 						},
-
 						Escape(Key),
-
 						Escape(Value)
 					));
 				}
@@ -1606,7 +1511,6 @@ fn Render_Main(
 
 #[query_params]
 struct Query {
-
 	filter:Option<String>,
 
 	session:Option<String>,
@@ -1614,7 +1518,6 @@ struct Query {
 
 #[tokio::main]
 async fn main() {
-
 	let Router = module_router!()
 		.discover()
 		.assets(AssetBundle::load().expect("asset bundle"))
@@ -1626,7 +1529,6 @@ async fn main() {
 
 #[page]
 async fn home(cx:&Cx) -> Result<impl View> {
-
 	let Query = query_params::<Query>(cx).ok();
 
 	let Filter =
@@ -1731,7 +1633,6 @@ async fn home(cx:&Cx) -> Result<impl View> {
 
 #[route(POST "/v1/logs")]
 async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
-
 	match serde_json::from_slice::<Value>(&Body) {
 		Ok(Parsed) => Ingest_Logs(&Parsed),
 
@@ -1740,7 +1641,6 @@ async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
 				"REPLViewer: /v1/logs body is not JSON ({Why}); {} bytes, \
 				 prefix {:?}",
 				Body.len(),
-
 				String::from_utf8_lossy(&Body[..Body.len().min(24)])
 			)
 		},
@@ -1751,7 +1651,6 @@ async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
 
 #[route(POST "/v1/traces")]
 async fn traces(cx:&Cx, Body:Bytes) -> Result<String> {
-
 	match serde_json::from_slice::<Value>(&Body) {
 		Ok(Parsed) => Ingest_Spans(&Parsed),
 
@@ -1760,7 +1659,6 @@ async fn traces(cx:&Cx, Body:Bytes) -> Result<String> {
 				"REPLViewer: /v1/traces body is not JSON ({Why}); {} bytes, \
 				 prefix {:?}",
 				Body.len(),
-
 				String::from_utf8_lossy(&Body[..Body.len().min(24)])
 			)
 		},

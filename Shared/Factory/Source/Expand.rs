@@ -28,7 +28,6 @@ use proc_macro2::{
 	TokenStream as Stream,
 	TokenTree as Pm_Tree,
 };
-
 use Lexicon::{
 	Piece::{Delimiter, From_Group, Piece, To_Stream},
 	Table::Table,
@@ -43,7 +42,6 @@ pub mod Bind;
 
 /// Expand one authored source string into ordinary Rust source.
 pub fn Fn(Source:&str, Local:&[Table], Path:&str) -> Result<String, String> {
-
 	With(Source, Local, Path, &Empty)
 }
 
@@ -57,7 +55,6 @@ pub fn With(
 
 	Provider:&dyn Provider,
 ) -> Result<String, String> {
-
 	let Global_Table = Global::Fn();
 
 	let mut Local_Map:BTreeMap<String, &Table> = BTreeMap::new();
@@ -105,7 +102,6 @@ fn Rewrite(
 
 	Provider:&dyn Provider,
 ) -> Result<Stream, String> {
-
 	let Tokens:Vec<Pm_Tree> = Stream.into_iter().collect();
 
 	let mut Output = Stream::new();
@@ -114,7 +110,6 @@ fn Rewrite(
 
 	while Index < Tokens.len() {
 		if let Some((Start, End, Name, Group)) = Call_At(&Tokens, Index, Local)
-
 		{
 			let Table = match Name.as_str() {
 				"T" => Global,
@@ -182,7 +177,6 @@ fn Call_At(
 
 	Local:&BTreeMap<String, &Table>,
 ) -> Option<(usize, usize, String, Pm_Group)> {
-
 	let mut Index = Start;
 
 	let mut Name = match Tokens.get(Index) {
@@ -194,9 +188,7 @@ fn Call_At(
 	Index += 1;
 
 	while matches!(Tokens.get(Index), Some(Pm_Tree::Punct(Each)) if Each.as_char() == ':')
-
 		&& matches!(Tokens.get(Index + 1), Some(Pm_Tree::Punct(Each)) if Each.as_char() == ':')
-
 	{
 		let Some(Pm_Tree::Ident(Each)) = Tokens.get(Index + 2) else {
 			break;
@@ -234,7 +226,6 @@ fn Call_At(
 
 /// Match `L! { ... }` at `Start`: returns `(start, end)`.
 fn L_At(Tokens:&[Pm_Tree], Start:usize) -> Option<(usize, usize)> {
-
 	let Is_L = matches!(&Tokens[Start], Pm_Tree::Ident(Each) if Each == "L");
 
 	if !Is_L {
@@ -254,7 +245,6 @@ fn L_At(Tokens:&[Pm_Tree], Start:usize) -> Option<(usize, usize)> {
 
 /// Whether any lexeme macro call remains in a token stream.
 fn Has_Lexeme(Stream:&Stream, Local:&BTreeMap<String, &Table>) -> bool {
-
 	let Tokens:Vec<Pm_Tree> = Stream.clone().into_iter().collect();
 
 	let mut Index = 0usize;
@@ -275,4 +265,3 @@ fn Has_Lexeme(Stream:&Stream, Local:&BTreeMap<String, &Table>) -> bool {
 
 	false
 }
-

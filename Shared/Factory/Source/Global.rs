@@ -25,14 +25,12 @@ thread_local! {
 
 /// Compile the shared lexicon from its definition file.
 pub fn Compile() -> Table {
-
 	Lexicon::Compile::Fn(include_str!("Definition.rs"))
 		.expect("the shared lexicon definition compiles")
 }
 
 /// The compiled shared lexicon for this thread.
 pub fn Fn() -> Table {
-
 	GLOBAL.with(|Cell| {
 		let mut Borrow = Cell.borrow_mut();
 

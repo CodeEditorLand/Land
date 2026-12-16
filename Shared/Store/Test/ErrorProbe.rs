@@ -4,31 +4,22 @@ use Store::Emit;
 
 #[test]
 fn error_enums_are_emitted_per_boundary() {
-
 	let Errors = Store::Error::Defaults();
 
 	let Text = Emit::Error_Enums(&Errors).expect("emits error enums");
 
 	for Boundary in [
 		"Document",
-
 		"IPC",
-
 		"ExtensionHost",
-
 		"Configuration",
-
 		"Storage",
-
 		"Route",
-
 		"Lifecycle",
-
 		"Terminal",
 	] {
 		assert!(
 			Text.contains(&format!("pub enum {Boundary}")),
-
 			"missing enum {Boundary}"
 		);
 	}

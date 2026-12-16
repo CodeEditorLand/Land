@@ -52,7 +52,6 @@ Family! {
 /// Mark one mined motif claimed (a `Decision` or `FactKind` took it); returns
 /// the row.
 pub fn Claim(Store:&std::path::Path, Motif:&str) -> Result<Type, String> {
-
 	let mut Rows = Read(Store)?;
 
 	let Some(Index) = Rows.iter().position(|Each| Each.Motif == Motif) else {

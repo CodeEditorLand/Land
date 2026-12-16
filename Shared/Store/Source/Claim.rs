@@ -23,9 +23,7 @@
 use std::path::Path;
 
 use FactoryMacro::T;
-
 use redb::ReadableDatabase;
-
 use serde::{Deserialize, Serialize};
 
 use crate::Table;
@@ -36,7 +34,6 @@ pub const SCHEMA:&str = "Land.Knowledge.Claim/0";
 /// One subscription.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Type {
-
 	pub Schema:String,
 
 	/// The Element that needs it.
@@ -53,7 +50,6 @@ pub struct Type {
 }
 
 impl Type {
-
 	/// The store key: one claim per consumer, producer and kind.
 	pub fn Key(&self) -> String {
 		format!("{}/{}/{}", self.Element, self.From, self.Kind)
@@ -62,11 +58,9 @@ impl Type {
 
 /// Every claim one Element holds, sorted by key.
 pub fn Read(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
-
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing has published yet",
-
 			Store.display()
 		));
 	}

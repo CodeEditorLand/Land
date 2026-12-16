@@ -86,23 +86,16 @@ Family! {
 
 /// The lifecycle port of the assembly operating procedure.
 fn Defaults_Decl() -> Vec<Type> {
-
 	vec![Type {
 		Id:String::from("Procedure/Assembly"),
 
 		Hooks:vec![
 			String::from("begin"),
-
 			String::from("derive"),
-
 			String::from("gate"),
-
 			String::from("measure"),
-
 			String::from("apply"),
-
 			String::from("settle"),
-
 			String::from("retire"),
 		],
 
@@ -116,7 +109,6 @@ fn Defaults_Decl() -> Vec<Type> {
 }
 
 fn Cap(S:&str) -> String {
-
 	let mut Chars = S.chars();
 
 	match Chars.next() {
@@ -132,7 +124,6 @@ fn Cap(S:&str) -> String {
 /// the first hook's state, the hooks chain in order, the last loops back to the
 /// first (`settle` then `begin`), and every state retires to `Retired`.
 pub fn Lifecycle(Port:&Type) -> Vec<crate::Machine::Type> {
-
 	let mut Out:Vec<crate::Machine::Type> = Vec::new();
 
 	let Hooks:Vec<String> = Port

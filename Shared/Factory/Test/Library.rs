@@ -356,7 +356,8 @@ fn reference_is_derived_from_the_tables() {
 
 #[test]
 fn local_loader_finds_named_table() {
-	let Root = std::env::temp_dir().join(format!("FactoryLocalProbe-{}", std::process::id()));
+	let Root = std::env::temp_dir()
+		.join(format!("FactoryLocalProbe-{}", std::process::id()));
 
 	let Source = Root.join("Source/Template.rs");
 

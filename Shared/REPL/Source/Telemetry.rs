@@ -60,21 +60,18 @@ static COUNTER:AtomicU64 = AtomicU64::new(0);
 /// Turn the pipe on or off for this process. Overrides the environment
 /// default (`REPLTelemetry=on`), which is how a non-REPL Element enables it.
 pub fn Set(On:bool) {
-
 	ENABLED.store(
 		match On {
 			true => 1,
 
 			false => 0,
 		},
-
 		Ordering::Relaxed,
 	);
 }
 
 /// Whether the pipe is currently emitting.
 pub fn Enabled() -> bool {
-
 	match ENABLED.load(Ordering::Relaxed) {
 		1 => true,
 
@@ -93,7 +90,6 @@ pub fn Enabled() -> bool {
 /// The collector base URL, resolved once from the environment and mutable
 /// in-session through `Set_Endpoint`.
 pub fn Endpoint() -> String {
-
 	let Store = ENDPOINT.get_or_init(|| Mutex::new(Resolve_Endpoint()));
 
 	let Guard = T!(Locked(Store));
@@ -103,7 +99,6 @@ pub fn Endpoint() -> String {
 
 /// Point the pipe at another collector for the rest of the session.
 pub fn Set_Endpoint(URL:&str) -> Result<(), String> {
-
 	let URL = URL.trim().trim_end_matches('/');
 
 	if URL.is_empty() {
@@ -121,12 +116,10 @@ pub fn Set_Endpoint(URL:&str) -> Result<(), String> {
 
 /// `(sent, failed)` raw HTTP posts since start.
 pub fn Stats() -> (u64, u64) {
-
 	(SENT.load(Ordering::Relaxed), FAILED.load(Ordering::Relaxed))
 }
 
 fn Resolve_Endpoint() -> String {
-
 	match std::env::var("Pipe").ok().filter(|Each| !Each.is_empty()).or_else(
 		|| {
 			std::env::var("OTEL_EXPORTER_OTLP_ENDPOINT")
@@ -142,7 +135,6 @@ fn Resolve_Endpoint() -> String {
 
 /// Open the session: remember when the REPL started and mint the root span id.
 pub fn Begin() {
-
 	let _ = SESSION_START.set(Now());
 
 	let _ = SESSION.get_or_init(|| format!("{:016x}", Next()));
@@ -150,7 +142,6 @@ pub fn Begin() {
 
 /// The root span id every command span hangs under.
 fn Session() -> &'static str {
-
 	SESSION.get_or_init(|| format!("{:016x}", Next()))
 }
 
@@ -164,7 +155,6 @@ pub fn Record(
 
 	Error:Option<&str>,
 ) {
-
 	if !Enabled() {
 		return;
 	}
@@ -193,13 +183,9 @@ pub fn Record(
 
 	let mut AttributeList = vec![
 		serde_json::json!({ "key": "repl.command", "value": { "stringValue": Command } }),
-
 		serde_json::json!({ "key": "repl.args", "value": { "stringValue": ArgsJoined } }),
-
 		serde_json::json!({ "key": "repl.outcome", "value": { "stringValue": Outcome } }),
-
 		serde_json::json!({ "key": "repl.duration_ms", "value": { "stringValue": DurationMs } }),
-
 		serde_json::json!({ "key": "land.tier", "value": { "stringValue": "maintain" } }),
 	];
 
@@ -296,7 +282,6 @@ pub fn Record(
 
 /// Close the session with one root span covering the whole REPL run.
 pub fn End() {
-
 	if !Enabled() {
 		return;
 	}
@@ -368,20 +353,17 @@ pub fn Span(
 
 	Error:Option<&str>,
 ) {
-
 	if !Enabled() {
 		return;
 	}
 
-	let mut AttributeList:Vec<serde_json::Value> = T!(Mapped(
-		Attributes,
-		|(Key, Value)| {
+	let mut AttributeList:Vec<serde_json::Value> =
+		T!(Mapped(Attributes, |(Key, Value)| {
 			serde_json::json!({
 				"key": Key,
 				"value": { "stringValue": Value },
 			})
-		}
-	));
+		}));
 
 	AttributeList.push(serde_json::json!({
 		"key": "land.tier",
@@ -440,7 +422,6 @@ pub fn Span(
 /// Emit one log record for any Element/tier. `Level` is `debug`, `info`,
 /// `warn` or `error`.
 pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
-
 	if !Enabled() {
 		return;
 	}
@@ -455,15 +436,13 @@ pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
 		_ => (9, "INFO"),
 	};
 
-	let mut AttributeList:Vec<serde_json::Value> = T!(Mapped(
-		Attributes,
-		|(Key, Value)| {
+	let mut AttributeList:Vec<serde_json::Value> =
+		T!(Mapped(Attributes, |(Key, Value)| {
 			serde_json::json!({
 				"key": Key,
 				"value": { "stringValue": Value },
 			})
-		}
-	));
+		}));
 
 	AttributeList.push(serde_json::json!({
 		"key": "land.tier",
@@ -509,7 +488,6 @@ pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
 
 /// Wait for every queued POST to finish before the process exits.
 pub fn Flush() {
-
 	if let Some(Mutex) = PENDING.get() {
 		let Handles:Vec<std::thread::JoinHandle<()>> = {
 			let mut Guard = T!(Locked(Mutex));
@@ -525,7 +503,6 @@ pub fn Flush() {
 
 /// Spawn one export job and keep its handle so `Flush` can wait on it.
 fn Spawn<Job:FnOnce() + Send + 'static>(Job:Job) {
-
 	let Mutex = PENDING.get_or_init(|| Mutex::new(Vec::new()));
 
 	let mut Guard = T!(Locked(Mutex));
@@ -537,7 +514,6 @@ fn Spawn<Job:FnOnce() + Send + 'static>(Job:Job) {
 
 /// One raw HTTP POST to the collector; returns whether it succeeded.
 fn Post(Base:&str, Path:&str, Body:&str) -> bool {
-
 	let WithoutScheme = T!(Base.strip_prefix("http://") |> Or(Base));
 
 	let HostPort = match WithoutScheme.split_once('/') {
@@ -554,7 +530,6 @@ fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 
 	let Ok(mut Stream) =
 		TcpStream::connect_timeout(&Address, Duration::from_millis(200))
-
 	else {
 		FAILED.fetch_add(1, Ordering::Relaxed);
 
@@ -569,9 +544,7 @@ fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 		"POST {} HTTP/1.1\r\nHost: {}\r\nContent-Type: \
 		 application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
 		Path,
-
 		HostPort,
-
 		Body.len()
 	);
 
@@ -601,7 +574,6 @@ pub fn Timestamp() -> u64 { Now() }
 
 /// The process-wide trace id for one REPL session.
 fn Trace() -> &'static str {
-
 	TRACE.get_or_init(|| {
 		let High = Next() as u128;
 
@@ -613,7 +585,6 @@ fn Trace() -> &'static str {
 
 /// A per-span id.
 fn Next() -> u64 {
-
 	let mut Hasher = DefaultHasher::new();
 
 	std::process::id().hash(&mut Hasher);
@@ -627,7 +598,6 @@ fn Next() -> u64 {
 
 /// Wall-clock nanoseconds since the Unix epoch.
 fn Now() -> u64 {
-
 	T!(
 		SystemTime::now()
 			|> Since(UNIX_EPOCH)

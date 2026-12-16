@@ -68,7 +68,6 @@ Family! {
 
 /// Derive the policy row from `Policy.json` below `Root`.
 pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let At = Root.join("Policy.json");
 
 	let Ok(Text) = std::fs::read_to_string(&At) else {

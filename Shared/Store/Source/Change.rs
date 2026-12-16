@@ -27,7 +27,6 @@
 use std::path::Path;
 
 use FactoryMacro::T;
-
 use redb::ReadableTable;
 
 use crate::Table;
@@ -110,7 +109,6 @@ pub fn Landed(
 
 	At:&str,
 ) -> Result<usize, String> {
-
 	let At_Path = Root.join(Path);
 
 	let Text =
@@ -120,7 +118,6 @@ pub fn Landed(
 
 	Write(
 		Store,
-
 		&[Type {
 			Path:Path.to_string(),
 
@@ -142,7 +139,6 @@ pub fn Landed(
 /// Rewrite every stored row in the current shape (drops legacy fields from the
 /// stored JSON; the key stays `Path@After`).
 pub fn Normalise(Store:&Path) -> Result<usize, String> {
-
 	let Rows = Read(Store)?;
 
 	let Inner = crate::Open::Write(Store)?;

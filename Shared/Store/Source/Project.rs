@@ -43,7 +43,6 @@ pub fn Fn(
 
 	Text:&str,
 ) -> Result<Published, String> {
-
 	if At.as_os_str().is_empty() {
 		return Err(String::from(
 			"a projection needs an address: text nobody can find is not a \

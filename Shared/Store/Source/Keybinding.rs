@@ -72,7 +72,6 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
-
 	let Count = Write(Store, Keybindings)?;
 
 	let Inner = crate::Open::Write(Store)?;
@@ -95,7 +94,6 @@ pub fn Write_With(
 
 		T!(Try(Meta.insert(
 			crate::Table::Metadata_For(Projection).as_str(),
-
 			MetadataBytes.as_slice(),
 		)))?;
 	}

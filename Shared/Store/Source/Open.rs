@@ -23,12 +23,10 @@
 use std::path::Path;
 
 use FactoryMacro::T;
-
 use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
 
 /// Open the store for writing (create when absent) in `SingleWriter` mode.
 pub fn Write(Store:&Path) -> Result<Database, String> {
-
 	#[cfg(feature = "REPL")]
 	let Started = REPL::Telemetry::Timestamp();
 
@@ -42,15 +40,10 @@ pub fn Write(Store:&Path) -> Result<Database, String> {
 
 		REPL::Telemetry::Span(
 			"store.open.write",
-
 			"store",
-
 			Started,
-
 			REPL::Telemetry::Timestamp(),
-
 			&[("store.path", Path_Attr.as_str())],
-
 			Error,
 		);
 	}
@@ -59,7 +52,6 @@ pub fn Write(Store:&Path) -> Result<Database, String> {
 }
 
 fn Write_Inner(Store:&Path) -> Result<Database, String> {
-
 	let mut Builder_ = Builder::new();
 
 	Builder_.set_concurrency_mode(ConcurrencyMode::SingleWriter);
@@ -73,7 +65,6 @@ fn Write_Inner(Store:&Path) -> Result<Database, String> {
 
 /// Open the store read-only in `SingleWriter` mode (never creates the file).
 pub fn Read(Store:&Path) -> Result<ReadOnlyDatabase, String> {
-
 	#[cfg(feature = "REPL")]
 	let Started = REPL::Telemetry::Timestamp();
 
@@ -87,15 +78,10 @@ pub fn Read(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 
 		REPL::Telemetry::Span(
 			"store.open.read",
-
 			"store",
-
 			Started,
-
 			REPL::Telemetry::Timestamp(),
-
 			&[("store.path", Path_Attr.as_str())],
-
 			Error,
 		);
 	}
@@ -104,11 +90,9 @@ pub fn Read(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 }
 
 fn Read_Inner(Store:&Path) -> Result<ReadOnlyDatabase, String> {
-
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing has published yet",
-
 			Store.display()
 		));
 	}

@@ -95,22 +95,18 @@ Family! {
 
 /// The authored compositions.
 fn Defaults_Decl() -> Vec<Type> {
-
 	vec![
 		Type {
 			Id:String::from("Desktop+Sky"),
 
 			Capabilities:vec![
 				String::from("CommandRelay"),
-
 				String::from("Window"),
-
 				String::from("DocumentService"),
 			],
 
 			Roots:Vec::new(),
 		},
-
 		Type {
 			Id:String::from("Headless"),
 
@@ -125,9 +121,7 @@ fn Defaults_Decl() -> Vec<Type> {
 /// Whether a composition provides a capability: listed directly, or through
 /// the source tree the capability owns.
 pub fn Provides(Composition:&Type, Capability:&str) -> bool {
-
 	Capability.is_empty()
-
 		|| Composition.Capabilities.iter().any(|Each| Each == Capability)
 }
 
@@ -138,9 +132,7 @@ pub fn Provides_Capability(
 
 	Capability:&crate::Capability::Type,
 ) -> bool {
-
 	Provides(Composition, &Capability.Id)
-
 		|| (!Capability.Tree.is_empty()
 			&& Composition.Roots.iter().any(|Root| Root == &Capability.Tree))
 }
@@ -154,7 +146,6 @@ pub fn Provides_With(
 
 	Id:&str,
 ) -> bool {
-
 	if Provides(Composition, Id) {
 		return true;
 	}

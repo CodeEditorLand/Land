@@ -60,7 +60,6 @@ Family! {
 /// Derive one boundary per service from the service, channel, proxy and schema
 /// tables.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let Services = crate::Service::Read(Store)?;
 
 	let Channels = T!(crate::Channel::Read(Store) |> Default);

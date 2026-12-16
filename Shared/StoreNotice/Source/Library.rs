@@ -38,9 +38,7 @@
 
 #![allow(non_snake_case, dead_code, unused_variables)]
 use proc_macro::TokenStream;
-
 use FactoryMacro::T;
-
 use syn::{
 	Ident,
 	LitStr,
@@ -52,14 +50,12 @@ use syn::{
 
 /// One parsed `Notice!` declaration.
 struct Declaration {
-
 	Element:String,
 
 	Needs:Vec<(String, String, String)>,
 }
 
 impl Parse for Declaration {
-
 	fn parse(Input:ParseStream) -> syn::Result<Self> {
 		let Name:Ident = Input.parse()?;
 
@@ -138,7 +134,6 @@ impl Parse for Declaration {
 /// Expand one Element's Notice.
 #[proc_macro]
 pub fn Notice(Input:TokenStream) -> TokenStream {
-
 	let Declaration = match syn::parse::<Declaration>(Input) {
 		Ok(Each) => Each,
 
@@ -180,37 +175,23 @@ mod Requirements_Test {
 	const Specs:&[(&str, &str, &str, &str, &str)] = &[
 		(
 			"Splices_Emitter",
-
 			"Shared/StoreNotice::Notice!",
-
 			"Splices_Store_Derive_Tokens",
-
 			"expansion is Store::Derive::Tokens, not a second emitter",
-
 			"cargo test -p Rest --test Notice",
 		),
-
 		(
 			"Needs_Syntax",
-
 			"Shared/StoreNotice::Notice!",
-
 			"Accepts_Need_Shapes",
-
 			"(producer, kind) or (producer, kind, variant)",
-
 			"cargo test -p Rest --test Notice",
 		),
-
 		(
 			"Refuses_Invalid",
-
 			"Shared/StoreNotice::Notice!",
-
 			"Refuses_Empty_Names",
-
 			"empty element/producer/kind refused at the call site",
-
 			"Store::Derive::Tokens",
 		),
 	];
@@ -266,9 +247,7 @@ mod Requirements_Test {
 /// AST -> tokens.
 #[proc_macro]
 pub fn Source(Input:TokenStream) -> TokenStream {
-
 	use quote::{ToTokens, quote};
-
 	use syn::LitStr;
 
 	let Path_Literal = match syn::parse::<LitStr>(Input) {
@@ -277,7 +256,6 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 		Err(Why) => {
 			return syn::Error::new(
 				proc_macro2::Span::call_site(),
-
 				format!("Source! expects one string literal path: {Why}"),
 			)
 			.to_compile_error()
@@ -291,7 +269,6 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 		Err(Why) => {
 			return syn::Error::new(
 				proc_macro2::Span::call_site(),
-
 				format!("CARGO_MANIFEST_DIR unavailable: {Why}"),
 			)
 			.to_compile_error()
@@ -309,7 +286,6 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 		Err(Why) => {
 			return syn::Error::new(
 				Path_Literal.span(),
-
 				format!("cannot read {}: {Why}", At.display()),
 			)
 			.to_compile_error()
@@ -323,7 +299,6 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 		Err(Why) => {
 			return syn::Error::new(
 				Path_Literal.span(),
-
 				format!("cannot parse {}: {Why}", At.display()),
 			)
 			.to_compile_error()
@@ -366,9 +341,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 
 				Items.push((
 					String::from("struct"),
-
 					One.ident.to_string(),
-
 					Fields,
 				));
 			},
@@ -376,9 +349,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 			syn::Item::Enum(One) => {
 				Items.push((
 					String::from("enum"),
-
 					One.ident.to_string(),
-
 					One.variants
 						.iter()
 						.map(|Each| Each.ident.to_string())
@@ -389,9 +360,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 			syn::Item::Trait(One) => {
 				Items.push((
 					String::from("trait"),
-
 					One.ident.to_string(),
-
 					One.items
 						.iter()
 						.filter_map(|Each| {
@@ -410,9 +379,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 			syn::Item::Fn(One) => {
 				Items.push((
 					String::from("fn"),
-
 					One.sig.ident.to_string(),
-
 					One.sig
 						.inputs
 						.iter()
@@ -424,9 +391,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 			syn::Item::Const(One) => {
 				Items.push((
 					String::from("const"),
-
 					One.ident.to_string(),
-
 					Vec::new(),
 				));
 			},
@@ -434,9 +399,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 			syn::Item::Type(One) => {
 				Items.push((
 					String::from("type"),
-
 					One.ident.to_string(),
-
 					Vec::new(),
 				));
 			},
@@ -444,9 +407,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 			syn::Item::Mod(One) => {
 				Items.push((
 					String::from("mod"),
-
 					One.ident.to_string(),
-
 					Vec::new(),
 				));
 			},
@@ -480,9 +441,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 /// place a property is written down - the shield is its expansion.
 #[proc_macro]
 pub fn Emergent(Input:TokenStream) -> TokenStream {
-
 	use quote::quote;
-
 	use syn::{
 		Ident,
 		LitInt,
@@ -591,7 +550,6 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 					Other => {
 						return Err(syn::Error::new(
 							Key.span(),
-
 							format!("unknown Emergent clause `{Other}`"),
 						));
 					},
@@ -689,7 +647,6 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 				.map(|(Name, _)| {
 					let Variant = Ident::new(
 						&Pascal(Name),
-
 						proc_macro2::Span::call_site(),
 					);
 
@@ -706,7 +663,6 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 				.map(move |(Name, _)| {
 					let Variant = Ident::new(
 						&Pascal(Name),
-
 						proc_macro2::Span::call_site(),
 					);
 
@@ -723,7 +679,6 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 				.map(|(Name, _)| {
 					let Variant = Ident::new(
 						&Pascal(Name),
-
 						proc_macro2::Span::call_site(),
 					);
 
@@ -738,7 +693,6 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 		.map(|(Class, Rows)| {
 			let Const = Ident::new(
 				&format!("FORMS_{}", Class.to_string().to_uppercase()),
-
 				proc_macro2::Span::call_site(),
 			);
 
@@ -916,13 +870,11 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 // invoke its own proc macro, so the same declarations are expanded by a local
 // macro_rules: one rule per Deny name, one generated Verify_AST.
 macro_rules! Deny_Arm {
-
 	(Unsafe_Fn, $Item:ident, $At:ident) => {
 		if let syn::Item::Fn(One) = $Item {
 			if One.sig.unsafety.is_some() {
 				return Err(format!(
 					"{}: unsafe fn `{}` is refused by the shield",
-
 					$At, One.sig.ident
 				));
 			}
@@ -934,7 +886,6 @@ macro_rules! Deny_Arm {
 			if One.unsafety.is_some() {
 				return Err(format!(
 					"{}: unsafe impl is refused by the shield",
-
 					$At
 				));
 			}
@@ -946,7 +897,6 @@ macro_rules! Deny_Arm {
 			if One.unsafety.is_some() {
 				return Err(format!(
 					"{}: unsafe trait `{}` is refused by the shield",
-
 					$At, One.ident
 				));
 			}
@@ -957,7 +907,6 @@ macro_rules! Deny_Arm {
 		if let syn::Item::ForeignMod(_) = $Item {
 			return Err(format!(
 				"{}: extern block is refused by the shield",
-
 				$At
 			));
 		}
@@ -1058,9 +1007,7 @@ Shield_AST! {
 /// the token or name the raw crate through it.
 #[proc_macro]
 pub fn Use(Input:TokenStream) -> TokenStream {
-
 	use quote::quote;
-
 	use syn::LitStr;
 
 	let Parsed = syn::parse::Parser::parse2(
@@ -1117,14 +1064,12 @@ pub fn Use(Input:TokenStream) -> TokenStream {
 
 /// One `Template!` declaration: the calling crate's model and renderer paths.
 struct TemplateDecl {
-
 	Model:syn::Path,
 
 	Render:syn::Path,
 }
 
 impl syn::parse::Parse for TemplateDecl {
-
 	fn parse(Input:syn::parse::ParseStream) -> syn::Result<Self> {
 		let Model = TemplatePath(Input, "Model")?;
 
@@ -1150,13 +1095,11 @@ fn TemplatePath(
 
 	Wanted:&str,
 ) -> syn::Result<syn::Path> {
-
 	let Key:syn::Ident = Input.parse()?;
 
 	if Key != Wanted {
 		return Err(syn::Error::new(
 			Key.span(),
-
 			format!("expected `{Wanted}`"),
 		));
 	}
@@ -1193,7 +1136,6 @@ fn TemplatePath(
 /// - A hand list of Elements: the directory is the list.
 #[proc_macro]
 pub fn Template(Input:TokenStream) -> TokenStream {
-
 	use quote::quote;
 
 	let Declaration = match syn::parse::<TemplateDecl>(Input) {
@@ -1208,7 +1150,6 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 		Err(Why) => {
 			return syn::Error::new(
 				proc_macro2::Span::call_site(),
-
 				format!("CARGO_MANIFEST_DIR unavailable: {Why}"),
 			)
 			.to_compile_error()
@@ -1224,7 +1165,6 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 		Err(Why) => {
 			return syn::Error::new(
 				proc_macro2::Span::call_site(),
-
 				format!("cannot read {}: {Why}", Parent.display()),
 			)
 			.to_compile_error()
@@ -1286,7 +1226,6 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 			Err(Why) => {
 				return syn::Error::new(
 					proc_macro2::Span::call_site(),
-
 					format!("cannot read {}: {Why}", File.display()),
 				)
 				.to_compile_error()
@@ -1300,7 +1239,6 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 			Err(Why) => {
 				return syn::Error::new(
 					proc_macro2::Span::call_site(),
-
 					format!("{}: {Why}", File.display()),
 				)
 				.to_compile_error()
@@ -1314,7 +1252,6 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 
 		let Path = syn::LitStr::new(
 			&File.to_string_lossy(),
-
 			proc_macro2::Span::call_site(),
 		);
 
@@ -1376,7 +1313,6 @@ mod Raw_Use_Test {
 		assert!(
 			crate::Shield::Verify_AST(
 				&File,
-
 				"Element/Maintain/Source/Other.rs"
 			)
 			.is_err()

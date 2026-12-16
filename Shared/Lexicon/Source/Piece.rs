@@ -34,7 +34,6 @@ use proc_macro2::{
 /// The neutral kind of one leaf token.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
-
 	/// An identifier or keyword.
 	Ident,
 
@@ -54,7 +53,6 @@ pub enum Kind {
 /// One delimiter pair around a group.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Delimiter {
-
 	/// `( ... )`.
 	Parenthesis,
 
@@ -66,7 +64,6 @@ pub enum Delimiter {
 }
 
 impl Delimiter {
-
 	/// The opening spelling.
 	pub fn Open(self) -> &'static str {
 		match self {
@@ -93,7 +90,6 @@ impl Delimiter {
 /// One leaf token with its kind, exact text, span and jointness.
 #[derive(Debug, Clone)]
 pub struct Leaf {
-
 	/// The neutral token kind.
 	pub Kind:Kind,
 
@@ -108,7 +104,6 @@ pub struct Leaf {
 }
 
 impl Leaf {
-
 	/// Whether the leaf is whitespace or a comment.
 	pub fn Trivia(&self) -> bool { self.Kind == Kind::Trivia }
 
@@ -165,7 +160,6 @@ impl Leaf {
 /// A delimited group of pieces.
 #[derive(Debug, Clone)]
 pub struct Group {
-
 	/// The delimiter pair.
 	pub Delimiter:Delimiter,
 
@@ -176,7 +170,6 @@ pub struct Group {
 /// One node of a token tree.
 #[derive(Debug, Clone)]
 pub enum Piece {
-
 	/// A leaf token.
 	Leaf(Leaf),
 
@@ -186,7 +179,6 @@ pub enum Piece {
 
 /// Convert one proc-macro group into a Lexicon group.
 pub fn From_Group(Group:&Pm_Group) -> Group {
-
 	let Delimiter = match Group.delimiter() {
 		Pm_Delimiter::Parenthesis => Delimiter::Parenthesis,
 
@@ -202,13 +194,11 @@ pub fn From_Group(Group:&Pm_Group) -> Group {
 
 /// Build a group from a delimiter and pieces.
 pub fn Group_Of(Delimiter:Delimiter, Pieces:Vec<Piece>) -> Group {
-
 	Group { Delimiter, Pieces }
 }
 
 /// Convert a proc-macro token stream into Lexicon pieces.
 pub fn From_Stream(Stream:Stream) -> Vec<Piece> {
-
 	let mut Output = Vec::new();
 
 	for Token in Stream {
@@ -220,7 +210,6 @@ pub fn From_Stream(Stream:Stream) -> Vec<Piece> {
 			Pm_Tree::Ident(Ident) => {
 				Output.push(Piece::Leaf(Leaf::Token_Ident(
 					Ident.to_string(),
-
 					Ident.span(),
 				)));
 			},
@@ -228,9 +217,7 @@ pub fn From_Stream(Stream:Stream) -> Vec<Piece> {
 			Pm_Tree::Punct(Punct) => {
 				Output.push(Piece::Leaf(Leaf::Token_Punct(
 					Punct.as_char().to_string(),
-
 					Punct.span(),
-
 					Punct.spacing() == Pm_Spacing::Joint,
 				)));
 			},
@@ -238,7 +225,6 @@ pub fn From_Stream(Stream:Stream) -> Vec<Piece> {
 			Pm_Tree::Literal(Literal) => {
 				Output.push(Piece::Leaf(Leaf::Token_Literal(
 					Literal.to_string(),
-
 					Literal.span(),
 				)));
 			},
@@ -250,7 +236,6 @@ pub fn From_Stream(Stream:Stream) -> Vec<Piece> {
 
 /// Convert Lexicon pieces back into a proc-macro token stream.
 pub fn To_Stream(Pieces:&[Piece]) -> Stream {
-
 	let mut Output = Stream::new();
 
 	for (Index, Each) in Pieces.iter().enumerate() {
@@ -266,7 +251,6 @@ pub fn To_Stream(Pieces:&[Piece]) -> Stream {
 
 				Output.extend(Some(Pm_Tree::Group(Pm_Group::new(
 					Delimiter,
-
 					To_Stream(&Group.Pieces),
 				))));
 			},
@@ -333,7 +317,6 @@ pub fn To_Stream(Pieces:&[Piece]) -> Stream {
 
 /// Whether the next non-trivia piece is punctuation.
 fn Next_Is_Punct(Pieces:&[Piece], Start:usize) -> bool {
-
 	let mut Index = Start;
 
 	while Index < Pieces.len() {
@@ -355,7 +338,6 @@ fn Next_Is_Punct(Pieces:&[Piece], Start:usize) -> bool {
 
 /// Drop leading and trailing trivia from a piece slice.
 pub fn Trim(Pieces:&[Piece]) -> Vec<Piece> {
-
 	let mut Start = 0usize;
 
 	let mut End = Pieces.len();
@@ -385,7 +367,6 @@ pub fn Trim(Pieces:&[Piece]) -> Vec<Piece> {
 /// the proc-macro token stream already has no trivia, so this is mostly a
 /// recursive copy.
 pub fn Normalize(Pieces:&[Piece]) -> Vec<Piece> {
-
 	let mut Output:Vec<Piece> = Vec::new();
 
 	let mut Pending = false;
@@ -455,11 +436,9 @@ pub fn Normalize(Pieces:&[Piece]) -> Vec<Piece> {
 
 /// Whether two adjacent pieces need a space between them.
 fn Needs_Space(Prev:&Piece, Next:&Piece) -> bool {
-
 	if let Piece::Leaf(Leaf) = Prev {
 		if matches!(
 			Leaf.Text.as_str(),
-
 			"(" | "[" | "{" | "." | "#" | "&" | "!" | "@"
 		) {
 			return false;
@@ -469,7 +448,6 @@ fn Needs_Space(Prev:&Piece, Next:&Piece) -> bool {
 	if let Piece::Leaf(Leaf) = Next {
 		if matches!(
 			Leaf.Text.as_str(),
-
 			"." | "," | ";" | ":" | ")" | "]" | "}" | "?" | "!"
 		) {
 			return false;
@@ -481,7 +459,6 @@ fn Needs_Space(Prev:&Piece, Next:&Piece) -> bool {
 
 /// Whether a piece is a punctuation leaf with this spelling.
 pub fn Is_Punct(Piece:&Piece, Text:&str) -> bool {
-
 	match Piece {
 		Piece::Leaf(Leaf) => Leaf.Kind != Kind::Ident && Leaf.Text == Text,
 

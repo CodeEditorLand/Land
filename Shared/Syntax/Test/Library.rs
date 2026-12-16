@@ -4,7 +4,6 @@ use std::path::Path;
 
 #[test]
 fn rust_file_summarises_items_and_imports() {
-
 	let Text = r#"
 use std::fmt;
 
@@ -51,7 +50,6 @@ impl Beta { fn Zeta(&self) {} }
 
 #[test]
 fn typescript_file_summarises_declarations() {
-
 	let Text = r#"
 import { a } from "./a";
 
@@ -80,7 +78,6 @@ const Gamma = 1;
 
 #[test]
 fn a_file_that_does_not_parse_is_refused() {
-
 	let Fault = Syntax::Rust::Fn("fn broken( {").unwrap_err();
 
 	assert!(matches!(Fault, Syntax::Fault::Parse(_)), "got {Fault:?}");
@@ -88,7 +85,6 @@ fn a_file_that_does_not_parse_is_refused() {
 
 #[test]
 fn an_unknown_extension_is_refused_by_name() {
-
 	let At =
 		std::env::temp_dir().join(format!("syntax-{}.zzz", std::process::id()));
 
@@ -103,7 +99,6 @@ fn an_unknown_extension_is_refused_by_name() {
 
 #[test]
 fn an_absent_file_is_refused_before_the_parser() {
-
 	let Fault = Syntax::Fn(Path::new("/definitely/not/here.rs")).unwrap_err();
 
 	assert!(matches!(Fault, Syntax::Fault::Missing(_)), "got {Fault:?}");
@@ -111,7 +106,6 @@ fn an_absent_file_is_refused_before_the_parser() {
 
 #[test]
 fn one_real_element_parses() {
-
 	// Until now the parsers were only checked against strings this file wrote.
 	// Point them at a real Element's own source: Rest is a Rust Element, and
 	// its `Source/` is the tree every consumer reads.
@@ -152,7 +146,6 @@ fn one_real_element_parses() {
 
 /// Every `.rs` file under one directory.
 fn Walk(One:&Path, Into:&mut Vec<std::path::PathBuf>) {
-
 	for Each in std::fs::read_dir(One).expect("reads") {
 		let Path = Each.expect("entry").path();
 
