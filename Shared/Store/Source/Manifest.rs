@@ -22,11 +22,6 @@
 
 use std::{collections::BTreeMap, path::Path};
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::{Deserialize, Serialize};
-
-use crate::Table;
-
 crate::Family! {
 	Manifest,
 	Schema: "Land.Knowledge.Manifest/dev",

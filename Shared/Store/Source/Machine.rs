@@ -21,13 +21,6 @@
 //! - A transition without a guard: refused at write.
 //! - A row that does not decode: reported with its key, never skipped.
 
-use std::path::Path;
-
-use redb::{ReadableDatabase, ReadableTable};
-use serde::{Deserialize, Serialize};
-
-use crate::Table;
-
 crate::Family! {
 	Machine,
 	Schema: "Land.Knowledge.Machine/dev",
