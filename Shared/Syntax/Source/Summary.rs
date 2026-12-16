@@ -19,11 +19,13 @@
 //!   that is unsure what it read is not evidence.
 
 use FactoryMacro::T;
+
 use serde::{Deserialize, Serialize};
 
 /// One declaration.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Item {
+
 	/// `mod`, `struct`, `enum`, `trait`, `fn`, `impl`, `macro`, `class`,
 	/// `const`.
 	pub Kind:String,
@@ -36,6 +38,7 @@ pub struct Item {
 /// What one source file declares.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Type {
+
 	/// `Rust` or `TypeScript`.
 	pub Language:String,
 
@@ -50,6 +53,7 @@ pub struct Type {
 }
 
 impl Type {
+
 	/// Build a summary, keeping the language and the size.
 	pub fn New(
 		Language:&str,

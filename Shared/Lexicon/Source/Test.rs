@@ -20,6 +20,7 @@ use crate::{Compile, Render};
 
 /// Fold one named shape from a block written as source.
 fn Fold(Source:&str, Name:&str) -> Result<String, String> {
+
 	let Wrapped = format!("L! {{\n{Source}\n}}");
 
 	let Table = Compile::Fn(&Wrapped)?;
@@ -33,6 +34,7 @@ fn Fold(Source:&str, Name:&str) -> Result<String, String> {
 
 #[test]
 fn a_shape_folds_into_a_shape() {
+
 	let Source = r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
 		atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
@@ -52,6 +54,7 @@ fn a_shape_folds_into_a_shape() {
 
 #[test]
 fn a_then_pipe_folds_like_the_bar_pipe() {
+
 	let Source = r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
 		atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
@@ -69,6 +72,7 @@ fn a_then_pipe_folds_like_the_bar_pipe() {
 
 #[test]
 fn a_cycle_is_refused_by_path() {
+
 	let Source = r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
 		shape A(X) = X |> B;
@@ -84,6 +88,7 @@ fn a_cycle_is_refused_by_path() {
 
 #[test]
 fn a_fold_deeper_than_64_is_refused() {
+
 	let mut Source =
 		String::from("atom Key(Key) = quote { #Input.get(#Key) };\n");
 

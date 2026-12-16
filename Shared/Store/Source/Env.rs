@@ -68,6 +68,7 @@ Family! {
 }
 
 fn Walk(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
+
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
 		return;
 	};
@@ -80,6 +81,7 @@ fn Walk(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
 		if At.is_dir() {
 			if ["Target", "node_modules", "Dependency", ".git", "test"]
 				.contains(&Name.as_str())
+
 			{
 				continue;
 			}
@@ -100,6 +102,7 @@ fn Walk(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
 /// Read every `.env.Land*` file at `Root` into one row per key, then walk the
 /// source once to find the first reader of each key.
 pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
+
 	let Ok(Entries) = std::fs::read_dir(Root) else {
 		return Ok(Vec::new());
 	};
@@ -140,9 +143,11 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			let Key = Key.trim();
 
 			if Key.is_empty()
+
 				|| !Key
 					.chars()
 					.all(|Each| Each.is_alphanumeric() || Each == '_')
+
 			{
 				continue;
 			}
@@ -252,6 +257,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 /// migrate), `Shared/*/Source`, each `Configuration/Build.rs` or legacy
 /// `Build.rs`, and `package.json`.
 fn Sources(Root:&std::path::Path) -> Vec<std::path::PathBuf> {
+
 	let mut Source:Vec<std::path::PathBuf> = Vec::new();
 
 	for Dir in ["Element", "Shared"] {
@@ -304,6 +310,7 @@ fn Sources(Root:&std::path::Path) -> Vec<std::path::PathBuf> {
 /// `Network*`): a prefix followed by an uppercase letter or digit, so the
 /// bare runtime spellings (`Product`, `Tier`) are not namespace keys.
 fn Land_Key(Key:&str) -> bool {
+
 	for Prefix in ["Tier", "Product", "Network"] {
 		if let Some(Tail) = Key.strip_prefix(Prefix) {
 			let mut Chars = Tail.chars();
@@ -311,6 +318,7 @@ fn Land_Key(Key:&str) -> bool {
 			return match Chars.next() {
 				Some(First) => {
 					(First.is_ascii_uppercase() || First.is_ascii_digit())
+
 						&& Chars.all(|Each| {
 							Each.is_ascii_alphanumeric() || Each == '_'
 						})
@@ -328,6 +336,7 @@ fn Land_Key(Key:&str) -> bool {
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
 /// `process.env.X`.
 fn Scan(Text:&str, Into:&mut std::collections::BTreeSet<String>) {
+
 	for Marker in ["option_env!(\"", "env!(\"", "env::var(\"", "process.env[\""]
 	{
 		let mut Rest = Text;
@@ -365,6 +374,7 @@ fn Scan(Text:&str, Into:&mut std::collections::BTreeSet<String>) {
 
 /// Every key the source reads literally in the Land-owned namespaces.
 pub fn Read_Keys(Root:&std::path::Path) -> Vec<String> {
+
 	let mut Out:std::collections::BTreeSet<String> =
 		std::collections::BTreeSet::new();
 
@@ -386,6 +396,7 @@ pub fn Undeclared(
 
 	Root:&std::path::Path,
 ) -> Vec<String> {
+
 	let Declared:std::collections::BTreeSet<String> = crate::Env::Read(Store)
 		.unwrap_or_default()
 		.into_iter()

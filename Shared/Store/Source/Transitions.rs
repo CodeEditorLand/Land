@@ -25,6 +25,7 @@ use FactoryMacro::T;
 
 /// One candidate transition.
 pub struct Row {
+
 	pub From:String,
 
 	pub Event:String,
@@ -36,6 +37,7 @@ pub struct Row {
 
 /// Derive the candidate transitions of one state family.
 pub fn Derive(Store:&Path, Family:&str) -> Result<Vec<Row>, String> {
+
 	let Families = crate::StateFamily::Read(Store)?;
 
 	let Families:Vec<&crate::StateFamily::Type> =

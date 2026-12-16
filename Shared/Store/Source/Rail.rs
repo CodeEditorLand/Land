@@ -24,8 +24,11 @@
 use std::path::Path;
 
 use FactoryMacro::T;
+
 use redb::ReadableDatabase;
+
 use serde::{Deserialize, Serialize};
+
 use bbtree::unsync::BBTreeMap;
 
 use crate::Table;
@@ -71,6 +74,7 @@ Family! {
 /// One reducer touch: a rail whose state changed.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Touch {
+
 	pub Rail:String,
 
 	/// The reducer that touched the rail.
@@ -84,10 +88,12 @@ pub struct Touch {
 }
 
 impl Touch {
+
 	pub fn Key(&self) -> String { format!("{}#{}", self.Rail, self.Seq) }
 }
 
 fn Rail_Of(Id:&str, State:&str, Seq:u64) -> Type {
+
 	let Digest = crate::Model::Digest_Of(&format!("{Id}|{State}"));
 
 	Type { Id:Id.to_string(), State:State.to_string(), Seq, Digest }
@@ -107,6 +113,7 @@ pub fn Reduce(
 
 	Existing:&[Type],
 ) -> Result<(Vec<Type>, Vec<Touch>), String> {
+
 	let Composition = Compositions
 		.iter()
 		.find(|Each| Each.Id == Active)
@@ -120,7 +127,9 @@ pub fn Reduce(
 
 		Desired.push(Rail_Of(
 			&format!("Capability/{}", Capability.Id),
+
 			if Present { "On" } else { "Off" },
+
 			0,
 		));
 	}
@@ -128,13 +137,17 @@ pub fn Reduce(
 	for Route in Routes {
 		let Present = crate::Composition::Provides_With(
 			Capabilities,
+
 			Composition,
+
 			&Route.Capability,
 		) && Route.State != "Refused";
 
 		Desired.push(Rail_Of(
 			&format!("Route/{}", Route.Command),
+
 			if Present { "On" } else { "Off" },
+
 			0,
 		));
 	}
@@ -197,6 +210,7 @@ pub fn Reduce(
 
 /// Append (upsert) touches to the journal.
 pub fn Write_Touches(Store:&Path, Rows:&[Touch]) -> Result<usize, String> {
+
 	let Inner = crate::Open::Write(Store)?;
 
 	let Write = T!(Try(Inner.begin_write()))?;
@@ -218,6 +232,7 @@ pub fn Write_Touches(Store:&Path, Rows:&[Touch]) -> Result<usize, String> {
 
 /// Every touch the store holds, sorted by rail then sequence.
 pub fn Read_Touches(Store:&Path) -> Result<Vec<Touch>, String> {
+
 	let Inner = crate::Open::Read(Store)?;
 
 	let Read = T!(Try(Inner.begin_read()))?;

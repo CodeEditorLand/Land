@@ -33,6 +33,7 @@
 //! here.
 
 use rayon::prelude::*;
+
 use redb::{ReadTransaction, ReadableTable, TableDefinition};
 
 /// Every row of one table: its key and its value, owned.
@@ -41,6 +42,7 @@ pub fn Bytes(
 
 	At:TableDefinition<'static, &'static str, &'static [u8]>,
 ) -> Result<Vec<(String, Vec<u8>)>, String> {
+
 	let Opened = match Read.open_table(At) {
 		Ok(Opened) => Opened,
 
@@ -70,6 +72,8 @@ pub fn Parse<T, F>(
 ) -> Result<Vec<T>, String>
 where
 	T: Send,
+
 	F: Fn(&str, &[u8]) -> Result<T, String> + Sync + Send, {
+
 	Rows.into_par_iter().map(|(Key, Bytes)| Fault(&Key, &Bytes)).collect()
 }

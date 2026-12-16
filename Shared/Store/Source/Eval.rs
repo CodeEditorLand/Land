@@ -26,6 +26,7 @@ use FactoryMacro::T;
 
 /// Evaluate one key to its value text.
 pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
+
 	let (Family, Id) = match Key.split_once('/') {
 		Some((Left, Right)) => (Left, Right),
 
@@ -50,6 +51,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 
 		return Ok(format!(
 			"value {} inputs={Inputs} by={} digest={}",
+
 			Value.Text, Value.By, Value.Digest
 		));
 	}
@@ -59,6 +61,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 	if Family != "Element" {
 		if let Some(One) =
 			crate::Family::All().into_iter().find(|Each| Each.Name == Family)
+
 		{
 			return match (One.Eval)(Store, Id)? {
 				Some(Text) => Ok(Text),
@@ -66,6 +69,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 				None => {
 					Ok(format!(
 						"eval: {} `{Id}` is absent",
+
 						One.Name.to_lowercase()
 					))
 				},
@@ -85,10 +89,15 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 				Some(One) => {
 					Out.push_str(&format!(
 						"Reducer {} element={} kind={} reads={} writes={}",
+
 						One.Id,
+
 						One.Element,
+
 						One.Kind,
+
 						One.Reads.join(","),
+
 						One.Writes.join(",")
 					))
 				},
@@ -106,6 +115,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 				Some(One) => {
 					Out.push_str(&format!(
 						"Check {} severity={} subject={} message={}",
+
 						One.Id, One.Severity, One.Subject, One.Message
 					))
 				},
@@ -123,10 +133,15 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 						"Requirement {} element={} status={} predicate={} \
 						 subject={} gate={}",
 						One.Key(),
+
 						One.Element,
+
 						One.Status,
+
 						One.Predicate,
+
 						One.Subject,
+
 						One.Gate
 					))
 				},
@@ -147,13 +162,16 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 
 			Out.push_str(&format!(
 				"Flag {} subscription(s)={}",
+
 				Id,
+
 				Hits.len()
 			));
 
 			for Each in Hits {
 				Out.push_str(&format!(
 					"\n  consumer={} detail={}",
+
 					Each.Consumer, Each.Detail
 				));
 			}
@@ -162,10 +180,15 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		Other => {
 			let Families = [
 				"features",
+
 				"reducers",
+
 				"routes",
+
 				"capabilities",
+
 				"requirements",
+
 				"all",
 			];
 
@@ -187,6 +210,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 /// Evaluate an Element name to the rows it owns; `Only` filters one family
 /// (`features`, `reducers`, `routes`, `capabilities`, `requirements`) or `all`.
 fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
+
 	let Lower = Element.to_lowercase();
 
 	let Want = |Family:&str| Only == "all" || Only == Family;
@@ -237,9 +261,13 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	};
 
 	let Total = Features.len()
+
 		+ Reducers.len()
+
 		+ Routes.len()
+
 		+ Capabilities.len()
+
 		+ Requirements.len();
 
 	if Total == 0 {
@@ -254,8 +282,11 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	for Each in &Features {
 		Out.push_str(&format!(
 			"\n  feature      {} type={} rails={}",
+
 			Each.Id,
+
 			if Each.Type.is_empty() { "hole" } else { &Each.Type },
+
 			Each.Rails.join(",")
 		));
 	}
@@ -263,6 +294,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	for Each in &Reducers {
 		Out.push_str(&format!(
 			"\n  reducer      {} kind={}",
+
 			Each.Id, Each.Kind
 		));
 	}
@@ -270,6 +302,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	for Each in &Routes {
 		Out.push_str(&format!(
 			"\n  route        {} handler={} capability={} state={}",
+
 			Each.Command, Each.Handler, Each.Capability, Each.State
 		));
 	}
@@ -277,6 +310,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	for Each in &Capabilities {
 		Out.push_str(&format!(
 			"\n  capability   {} compiled={} feature={}",
+
 			Each.Id, Each.Compiled, Each.Feature
 		));
 	}
@@ -284,6 +318,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	for Each in &Requirements {
 		Out.push_str(&format!(
 			"\n  requirement  {} status={} gate={}",
+
 			Each.Id, Each.Status, Each.Gate
 		));
 	}

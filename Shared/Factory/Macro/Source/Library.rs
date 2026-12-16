@@ -22,7 +22,9 @@
 #![allow(non_snake_case, non_upper_case_globals)]
 
 use proc_macro::TokenStream;
+
 use proc_macro2::TokenStream as Stream;
+
 use quote::quote;
 
 use Lexicon::Piece::{From_Stream, To_Stream};
@@ -39,6 +41,7 @@ mod Test;
 /// Expand one lexeme call or pipe through the shared lexicon.
 #[proc_macro]
 pub fn T(Input:TokenStream) -> TokenStream {
+
 	let Stream = Stream::from(Input);
 
 	match Compile::Global_Table().and_then(|Table| Table.Expand(&From_Stream(Stream))) {
@@ -55,6 +58,7 @@ pub fn Local(Input:TokenStream) -> TokenStream { Local::Fn(Input) }
 /// Emit the shared lexicon's reference table (derived from the table).
 #[proc_macro]
 pub fn reference(_Input:TokenStream) -> TokenStream {
+
 	match Compile::Global_Table() {
 		Ok(Table) => {
 			let Literal = proc_macro2::Literal::string(&Table.Reference());
@@ -69,6 +73,7 @@ pub fn reference(_Input:TokenStream) -> TokenStream {
 /// Compile a local `L! { local V ... }` block into a forwarding wrapper.
 #[proc_macro]
 pub fn L(Input:TokenStream) -> TokenStream {
+
 	let Stream = Stream::from(Input);
 
 	match Define::Fn(&From_Stream(Stream)) {

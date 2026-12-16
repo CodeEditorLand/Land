@@ -5,6 +5,7 @@ use std::path::Path;
 
 #[test]
 fn no_domain_names_in_store_source() {
+
 	let Dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("Source");
 
 	let mut Bad:Vec<String> = Vec::new();
@@ -30,7 +31,9 @@ fn no_domain_names_in_store_source() {
 			}
 
 			if Line.contains("createDecorator")
+
 				|| Line.contains("registerChannel")
+
 			{
 				Bad.push(format!("{}:{}", Path.display(), Index + 1));
 			}
@@ -42,13 +45,16 @@ fn no_domain_names_in_store_source() {
 
 #[test]
 fn the_store_requirements_projection_is_current() {
+
 	let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 
 	Store::Requirements::Emit(CrateDir, "working-tree").expect("emits");
 
 	let Expected = Store::Model::Requirements(
 		"Store",
+
 		"working-tree",
+
 		&Store::Requirements::Records(),
 	);
 
@@ -69,8 +75,11 @@ fn the_store_requirements_projection_is_current() {
 
 	Store::Requirement::Write_With(
 		&Store,
+
 		&Store::Requirements::Records(),
+
 		"store:requirements",
+
 		"Shared/Store/Model/Requirements.md",
 	)
 	.expect("writes store requirements");
@@ -81,6 +90,7 @@ fn the_store_requirements_projection_is_current() {
 		Landed
 			.iter()
 			.any(|Each| Each.Element == "Store" && Each.Id == "Rail_Coverage"),
+
 		"store requirements are rows in the Requirement table"
 	);
 
@@ -141,8 +151,11 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Family(
 			"Store",
+
 			"working-tree",
+
 			&Store::Tree::Descriptor(),
+
 			&Tree_Rows,
 		);
 
@@ -208,17 +221,24 @@ fn the_store_requirements_projection_is_current() {
 			.map(|One| {
 				let (Rails, _) = Store::Rail::Reduce(
 					&Capabilities,
+
 					&Compositions,
+
 					&Routes,
+
 					&One.Id,
+
 					&[],
 				)
 				.expect("reduces rails");
 
 				Store::Manifest::Derive_From_Rails(
 					One,
+
 					&Rails,
+
 					&Capabilities,
+
 					&Routes,
 				)
 			})
@@ -252,9 +272,13 @@ fn the_store_requirements_projection_is_current() {
 
 		let (Rails, Touches) = Store::Rail::Reduce(
 			&Capabilities,
+
 			&Compositions,
+
 			&Routes,
+
 			&Active.Composition,
+
 			&Existing,
 		)
 		.expect("reduces rails");
@@ -332,10 +356,12 @@ fn the_store_requirements_projection_is_current() {
 
 		for Each in
 			Store::StateFamily::From_Machines(&Store).unwrap_or_default()
+
 		{
 			if !Families
 				.iter()
 				.any(|One| One.Name == Each.Name && One.Module == Each.Module)
+
 			{
 				Families.push(Each);
 			}
@@ -346,24 +372,28 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Position::Write(
 			&Store,
+
 			&Store::Position::Derive(&Store).expect("derives positions"),
 		)
 		.expect("writes positions");
 
 		Store::Env::Write(
 			&Store,
+
 			&Store::Env::Derive(&Land).expect("derives env keys"),
 		)
 		.expect("writes env keys");
 
 		Store::Require::Write(
 			&Store,
+
 			&Store::Require::Derive(&Land).expect("derives requirements"),
 		)
 		.expect("writes requirements");
 
 		Store::Policy::Write(
 			&Store,
+
 			&Store::Policy::Derive(&Land).expect("derives policy"),
 		)
 		.expect("writes policy");
@@ -376,6 +406,7 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Boundary::Write(
 			&Store,
+
 			&Store::Boundary::Derive(&Store).expect("derives boundaries"),
 		)
 		.expect("writes boundaries");
@@ -451,16 +482,25 @@ fn the_store_requirements_projection_is_current() {
 
 		assert_eq!(
 			Order,
+
 			vec![
 				"Tree::Derive",
+
 				"Capability::Derive",
+
 				"Subscription::Derive",
+
 				"Position::Derive",
+
 				"Rail::Reduce",
+
 				"Manifest::Derive_From_Rails",
+
 				"Feature::Derive",
+
 				"Check::Run"
 			],
+
 			"the cascade order is derived from the Reducer graph"
 		);
 
@@ -469,6 +509,7 @@ fn the_store_requirements_projection_is_current() {
 		if Store::Feature::Read(&Store)
 			.map(|Rows| Rows.is_empty())
 			.unwrap_or(true)
+
 		{
 			let Seeded =
 				Store::Feature::Derive(&Store).expect("derives features");
@@ -488,12 +529,19 @@ fn the_store_requirements_projection_is_current() {
 
 		for Family in [
 			Store::Adapter::Descriptor(),
+
 			Store::Candidate::Descriptor(),
+
 			Store::Tool::Descriptor(),
+
 			Store::Session::Descriptor(),
+
 			Store::Turn::Descriptor(),
+
 			Store::FactKind::Descriptor(),
+
 			Store::Mined::Descriptor(),
+
 			Store::Port::Descriptor(),
 		] {
 			let Rows = (Family.Rows)(&Store).expect("reads family rows");
@@ -524,6 +572,7 @@ fn the_store_requirements_projection_is_current() {
 
 #[test]
 fn a_json_cell_with_spaces_renders_as_inline_code() {
+
 	let Rows = vec![serde_json::json!({
 		"Id": "motif-probe",
 		"Subject": "probe",
@@ -541,55 +590,73 @@ fn a_json_cell_with_spaces_renders_as_inline_code() {
 
 	let Text = Store::Model::Family(
 		"Store",
+
 		"working-tree",
+
 		&Store::Candidate::Descriptor(),
+
 		&Rows,
 	);
 
 	assert!(
 		Text.contains("`[\"count=15 modules=5 sample=vs/file.ts:89\"]`"),
+
 		"a JSON cell with spaces is inline code: {Text}"
 	);
 
 	assert!(
 		Text.contains("| proposed during review |"),
+
 		"prose stays plain: {Text}"
 	);
 }
 
 #[test]
 fn a_plain_cell_escapes_html_and_when_keeps_comments() {
+
 	let Text = Store::Model::Render(
 		"Store",
+
 		"Probe",
+
 		"working-tree",
+
 		&["When", "Why"],
+
 		&[vec![
 			String::from(
 				"ContextKeyExpr.and(\n\t// note, with ( paren\n\tA,\n\tB\n)",
 			),
+
 			String::from("Element/<X>/ prefix"),
 		]],
 	);
 
 	assert!(
 		Text.contains("`// note, with ( paren`"),
+
 		"a comment stays one code span: {Text}"
 	);
 
 	assert!(
 		Text.contains("&lt;X>"),
+
 		"a placeholder renders instead of vanishing as a tag: {Text}"
 	);
 }
 
 #[test]
 fn a_key_chord_is_broken_and_indented() {
+
 	let Text = Store::Model::Render(
 		"Store",
+
 		"Probe",
+
 		"working-tree",
+
 		&["Key"],
+
 		&[vec![String::from(
 			"KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.LeftArrow",
 		)]],
@@ -600,12 +667,14 @@ fn a_key_chord_is_broken_and_indented() {
 			"`KeyMod.CtrlCmd`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\\| \
 			 KeyMod.Shift`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\\| KeyCode.LeftArrow`"
 		),
+
 		"a chord breaks one key part per indented line: {Text}"
 	);
 }
 
 #[test]
 fn manifest_verify_names_leaks() {
+
 	let Dir = std::env::temp_dir()
 		.join(format!("land-manifest-verify-probe-{}", std::process::id()));
 
@@ -635,6 +704,7 @@ fn manifest_verify_names_leaks() {
 			.Included
 			.iter()
 			.any(|Each| *Each == format!("cap:{}", Capability.Id))
+
 		{
 			for Token in &Capability.Tokens {
 				Clean.push_str(Token);
@@ -677,6 +747,7 @@ fn manifest_verify_names_leaks() {
 
 	std::fs::write(
 		&Dir,
+
 		b"binary with sky://command/execute and CloseDocument",
 	)
 	.expect("writes probe");
@@ -686,6 +757,7 @@ fn manifest_verify_names_leaks() {
 
 	assert!(
 		Report.Forbidden_Hits.is_empty(),
+
 		"Desktop must have no forbidden hits"
 	);
 
@@ -694,6 +766,7 @@ fn manifest_verify_names_leaks() {
 			.Missing_Included
 			.iter()
 			.any(|Each| Each.contains("workbench.action.files.save")),
+
 		"missing included routes must be named: {Report:?}"
 	);
 

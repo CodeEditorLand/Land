@@ -33,6 +33,7 @@ use crate::Table;
 /// How the container resolves a service: the derivation behind the key.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Resolution {
+
 	/// The mechanism that registers and resolves services (named by the
 	/// producer).
 	pub Mechanism:String,
@@ -127,6 +128,7 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
+
 	let Count = Write(Store, Services)?;
 
 	let Inner = crate::Open::Write(Store)?;
@@ -149,6 +151,7 @@ pub fn Write_With(
 
 		T!(Try(Meta.insert(
 			Table::Metadata_For(Projection).as_str(),
+
 			MetadataBytes.as_slice(),
 		)))?;
 	}

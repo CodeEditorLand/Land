@@ -68,6 +68,7 @@ Family! {
 /// row is appended and returned. `Settled` is true when the state hash equals
 /// the previous round's (the fixed point was reached).
 pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
+
 	let Existing = Read(Store)?;
 
 	let Previous = Existing.last().cloned();

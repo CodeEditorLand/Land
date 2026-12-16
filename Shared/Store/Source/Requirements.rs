@@ -26,6 +26,7 @@ use crate::{Model, Requirement};
 
 /// One requirement of the store, declared with its gate.
 pub struct Spec {
+
 	pub Id:&'static str,
 
 	pub Subject:&'static str,
@@ -40,6 +41,7 @@ pub struct Spec {
 /// The store's requirements, each gated by a real test or check.
 pub const Specs:&[Spec] = &[
 	Spec {
+
 		Id:"Service_Roundtrip",
 
 		Subject:"Shared/Store::Service",
@@ -50,7 +52,9 @@ pub const Specs:&[Spec] = &[
 
 		Gate:"cargo test -p Store",
 	},
+
 	Spec {
+
 		Id:"Schema_Refusal",
 
 		Subject:"Shared/Store::Ask",
@@ -61,7 +65,9 @@ pub const Specs:&[Spec] = &[
 
 		Gate:"a_record_from_an_older_schema_is_refused",
 	},
+
 	Spec {
+
 		Id:"Verify_Before_Use",
 
 		Subject:"Shared/Store::Poll",
@@ -72,7 +78,9 @@ pub const Specs:&[Spec] = &[
 
 		Gate:"a_tree_changed_after_publish_does_not_satisfy_a_need",
 	},
+
 	Spec {
+
 		Id:"Metadata_Per_Projection",
 
 		Subject:"Shared/Store::Metadata",
@@ -83,7 +91,9 @@ pub const Specs:&[Spec] = &[
 
 		Gate:"service_metadata_is_keyed_by_projection",
 	},
+
 	Spec {
+
 		Id:"Snapshot_One_Open",
 
 		Subject:"Shared/Store::Snapshot",
@@ -94,7 +104,9 @@ pub const Specs:&[Spec] = &[
 
 		Gate:"snapshot_loads_every_table_in_one_open",
 	},
+
 	Spec {
+
 		Id:"Address_Repo_Relative",
 
 		Subject:"Shared/Store::Address",
@@ -105,7 +117,9 @@ pub const Specs:&[Spec] = &[
 
 		Gate:"publishing_an_address_outside_the_land_root_is_refused",
 	},
+
 	Spec {
+
 		Id:"Single_Emitter",
 
 		Subject:"Shared/Store::Derive",
@@ -116,7 +130,9 @@ pub const Specs:&[Spec] = &[
 
 		Gate:"the_projection_says_what_the_macro_says",
 	},
+
 	Spec {
+
 		Id:"Rail_Coverage",
 
 		Subject:"Shared/Store::Rail",
@@ -128,7 +144,9 @@ pub const Specs:&[Spec] = &[
 
 		Gate:"cargo test -p Store",
 	},
+
 	Spec {
+
 		Id:"Compiled_Absence",
 
 		Subject:"Shared/Store::Manifest",
@@ -141,7 +159,9 @@ pub const Specs:&[Spec] = &[
 
 		Gate:"cargo test -p Store",
 	},
+
 	Spec {
+
 		Id:"Route_Ownership",
 
 		Subject:"Shared/Store::Route",
@@ -153,7 +173,9 @@ pub const Specs:&[Spec] = &[
 
 		Gate:"cargo test -p Store",
 	},
+
 	Spec {
+
 		Id:"Machines_Declared",
 
 		Subject:"Shared/Store::Machine",
@@ -165,7 +187,9 @@ pub const Specs:&[Spec] = &[
 
 		Gate:"cargo test -p Store",
 	},
+
 	Spec {
+
 		Id:"Source_Change_Recorded",
 
 		Subject:"Shared/Store::Change",
@@ -177,7 +201,9 @@ pub const Specs:&[Spec] = &[
 
 		Gate:"store change",
 	},
+
 	Spec {
+
 		Id:"No_Domain_Names",
 
 		Subject:"Shared/Store",
@@ -193,6 +219,7 @@ pub const Specs:&[Spec] = &[
 
 /// The requirement records for this declaration.
 pub fn Records() -> Vec<Requirement::Type> {
+
 	Specs
 		.iter()
 		.map(|Each| {
@@ -219,11 +246,14 @@ pub fn Records() -> Vec<Requirement::Type> {
 
 /// Render and write `Shared/Store/Model/Requirements.md`.
 pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
+
 	let Rows = Records();
 
 	Model::Write(
 		CrateDir,
+
 		"Requirements.md",
+
 		&Model::Requirements("Store", Revision, &Rows),
 	)
 }

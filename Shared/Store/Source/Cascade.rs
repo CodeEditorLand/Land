@@ -33,6 +33,7 @@ use FactoryMacro::T;
 /// reducers whose writes it reads. Ties break by the declaration order in
 /// `Reducer::Defaults()`, then by id.
 pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
+
 	let Stored = T!(crate::Reducer::Read(Store) |> Default);
 
 	let Rows =
@@ -72,6 +73,7 @@ pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 
 			return Err(format!(
 				"reducer graph has a cycle among: {}",
+
 				Ids.join(", ")
 			));
 		}
@@ -93,6 +95,7 @@ pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 /// Run the cascade until a pass appends nothing; returns the steps that
 /// changed.
 pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
+
 	let mut Steps:Vec<String> = Vec::new();
 
 	for Pass in 1..=4 {

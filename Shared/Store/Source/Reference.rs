@@ -55,6 +55,7 @@ Family! {
 
 /// The external reference models the store's design borrows from.
 fn Defaults_Decl() -> Vec<Type> {
+
 	let Row = |Id:&str, Source:&str, Concepts:&[&str], Family:&str| {
 		Type {
 			Id:String::from(Id),
@@ -70,40 +71,65 @@ fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Row(
 			"xstate",
+
 			"xstate",
+
 			&["statechart", "actor", "transition", "guard", "final state"],
+
 			"StateFamily",
 		),
+
 		Row(
 			"spacetime",
+
 			"SpacetimeDB",
+
 			&[
 				"table",
+
 				"reducer",
+
 				"subscription",
+
 				"deep-core style",
+
 				"assertions",
 			],
+
 			"Reducer",
 		),
+
 		Row(
 			"effect-ts",
+
 			"effect-ts",
+
 			&["Layer", "Schema", "Service"],
+
 			"Feature",
 		),
+
 		Row("oxc", "oxc", &["AST", "Visit", "parser"], "Schema"),
+
 		Row("foldkit", "foldkit", &["model", "update", "view"], "State"),
+
 		Row(
 			"tauri-docs",
+
 			"tauri-docs",
+
 			&["window", "command", "state"],
+
 			"Route",
 		),
+
 		Row(
 			"ratatui",
+
 			"ratatui",
+
 			&["terminal", "widget", "render"],
+
 			"Terminal",
 		),
 	]
@@ -114,43 +140,74 @@ fn Defaults_Decl() -> Vec<Type> {
 /// row or appears here with a non-empty reason.
 pub const None_Reference:&[(&str, &str)] = &[
 	("Capability", "store-internal; no external model"),
+
 	("Boundary", "store-internal; derived from Service/Channel/Proxy/Schema"),
+
 	("Composition", "store-internal; composed from families"),
+
 	(
 		"Decision",
+
 		"store-internal; explicit waiver/stub/refusal/mapping records",
 	),
+
 	("Substitution", "store-internal; boundary replacement records"),
+
 	("Delta", "store-internal; derived by State::Step"),
+
 	("Env", "store-internal; derived from environment files"),
+
 	("Require", "store-internal; derived from Require/*.json"),
+
 	("Policy", "store-internal; authored Policy.json recorded as a fact"),
+
 	("Error", "store-internal; no external model"),
+
 	("Event", "scanned from source by Rest facts"),
+
 	("ExtensionPoint", "scanned from source by Rest facts"),
+
 	("Keybinding", "scanned from source by Rest facts"),
+
 	("Menu", "scanned from source by Rest facts"),
+
 	("Need", "store-internal; derived from Notices"),
+
 	("Position", "store-internal; derived from Family::All"),
+
 	("Reference", "store-internal; this family itself"),
+
 	("Round", "store-internal; loop fixed-point round"),
+
 	("Selection", "store-internal; derived from Composition"),
+
 	(
 		"Tree",
+
 		"store-internal; derived by grouping the Module column of source facts",
 	),
+
 	(
 		"Adapter",
+
 		"store-internal; Element declaration of derive/gate/metric/apply",
 	),
+
 	("Candidate", "store-internal; proposal awaiting admission"),
+
 	("Tool", "store-internal; admitted reusable tool"),
+
 	("Session", "store-internal; recorded REPL session"),
+
 	("Turn", "store-internal; recorded REPL turn"),
+
 	("FactKind", "store-internal; fact-family declaration over the source AST"),
+
 	("Mined", "store-internal; unclaimed AST motif counted by the scan"),
+
 	(
 		"Port",
+
 		"store-internal; lifecycle port of an operating procedure (hooks + \
 		 machine)",
 	),

@@ -21,12 +21,14 @@
 use std::path::Path;
 
 use FactoryMacro::T;
+
 use redb::ReadableDatabase;
 
 use crate::{Ask, Claim, Publish, Service, Table};
 
 /// Every table a consumer usually needs together, loaded once.
 pub struct Type {
+
 	pub Services:Vec<Service::Type>,
 
 	pub Claims:Vec<Claim::Type>,
@@ -36,6 +38,7 @@ pub struct Type {
 
 /// Load the snapshot from one open of the store.
 pub fn Load(Store:&Path) -> Result<Type, String> {
+
 	#[cfg(feature = "REPL")]
 	let Started = REPL::Telemetry::Timestamp();
 
@@ -49,7 +52,9 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 			Ok(Snap) => {
 				(
 					Snap.Services.len().to_string(),
+
 					Snap.Claims.len().to_string(),
+
 					Snap.Artefacts.len().to_string(),
 				)
 			},
@@ -59,15 +64,23 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 
 		REPL::Telemetry::Span(
 			"store.snapshot.load",
+
 			"store",
+
 			Started,
+
 			REPL::Telemetry::Timestamp(),
+
 			&[
 				("store.path", Path_Attr.as_str()),
+
 				("store.services", ServicesAttr.as_str()),
+
 				("store.claims", ClaimsAttr.as_str()),
+
 				("store.artefacts", ArtefactsAttr.as_str()),
 			],
+
 			Outcome.as_ref().err().map(|Each| Each.as_str()),
 		);
 	}
@@ -76,9 +89,11 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 }
 
 fn Load_Inner(Store:&Path) -> Result<Type, String> {
+
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing has published yet",
+
 			Store.display()
 		));
 	}

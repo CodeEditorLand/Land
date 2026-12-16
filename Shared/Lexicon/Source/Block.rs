@@ -28,6 +28,7 @@ pub mod Argument;
 /// One step of a pipe: a name and its raw argument pieces.
 #[derive(Debug, Clone)]
 pub struct Step {
+
 	/// The atom or shape name.
 	pub Name:String,
 
@@ -38,6 +39,7 @@ pub struct Step {
 /// A template body or a pipe body.
 #[derive(Debug, Clone)]
 pub enum Body {
+
 	/// A `quote { ... }` template, outer trivia trimmed.
 	Template(Vec<Piece>),
 
@@ -48,6 +50,7 @@ pub enum Body {
 /// One atom or shape declaration.
 #[derive(Debug, Clone)]
 pub struct Declaration {
+
 	/// True for an `atom`, false for a `shape`.
 	pub Is_Atom:bool,
 
@@ -64,6 +67,7 @@ pub struct Declaration {
 /// A whole `L!` block.
 #[derive(Debug, Clone)]
 pub struct Block {
+
 	/// True for `L! { local ... }`.
 	pub Local:bool,
 
@@ -76,6 +80,7 @@ pub struct Block {
 
 /// Parse the pieces inside one `L! { ... }` group.
 pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
+
 	let mut Cursor = Cursor::Struct::New(Pieces);
 
 	let mut Local = false;
@@ -111,6 +116,7 @@ pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
 
 /// Parse one `atom` or `shape` declaration.
 fn Declaration_Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
+
 	let Kind = match Cursor.Next() {
 		Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
 			Leaf.Text.as_str()
@@ -119,6 +125,7 @@ fn Declaration_Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
 		Some(Piece::Leaf(Leaf)) => {
 			return Err(format!(
 				"expected `atom` or `shape`, got `{}`",
+
 				Leaf.Text
 			));
 		},
@@ -165,6 +172,7 @@ fn Declaration_Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
 	}
 
 	let Body = if Cursor.Peek_Ident() == Some("quote")
+
 		&& matches!(
 			Cursor.Peek_N(1),
 
@@ -193,6 +201,7 @@ fn Declaration_Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
 
 /// Parse a comma-separated parameter identifier list.
 fn Parameters(Pieces:&[Piece]) -> Result<Vec<String>, String> {
+
 	let mut Cursor = Cursor::Struct::New(Pieces);
 
 	let mut Output = Vec::new();
@@ -206,6 +215,7 @@ fn Parameters(Pieces:&[Piece]) -> Result<Vec<String>, String> {
 			Some(Piece::Leaf(Leaf)) => {
 				return Err(format!(
 					"expected a parameter name, got `{}`",
+
 					Leaf.Text
 				));
 			},
@@ -223,6 +233,7 @@ fn Parameters(Pieces:&[Piece]) -> Result<Vec<String>, String> {
 
 /// Parse a pipe of steps separated by `|>` or `Then`.
 fn Pipe(Cursor:&mut Cursor::Struct) -> Result<Vec<Step>, String> {
+
 	let mut Output = Vec::new();
 
 	loop {
@@ -253,6 +264,7 @@ fn Pipe(Cursor:&mut Cursor::Struct) -> Result<Vec<Step>, String> {
 		Output.push(Step { Name, Argument });
 
 		let Is_Bar = Cursor.Peek_Text("|")
+
 			&& matches!(Cursor.Peek_N(1), Some(Piece::Leaf(Leaf)) if Leaf.Text == ">");
 
 		if Is_Bar {

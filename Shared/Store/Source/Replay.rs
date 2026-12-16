@@ -22,6 +22,7 @@ use FactoryMacro::T;
 
 /// The state digest and the inputs it was reduced from.
 pub struct State {
+
 	pub Digest:String,
 
 	pub Inputs:Vec<(String, String)>,
@@ -29,6 +30,7 @@ pub struct State {
 
 /// Replay the store's inputs into one state digest.
 pub fn Fn(Store:&Path) -> Result<State, String> {
+
 	let Keys = crate::Keys::Collect(Store).unwrap_or_default();
 
 	let Key_Text =
@@ -60,8 +62,11 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 
 	let Inputs = vec![
 		(String::from("Keys"), crate::Model::Digest_Of(&Key_Text)),
+
 		(String::from("Change"), Change_Digest),
+
 		(String::from("Selection"), crate::Model::Digest_Of(&Selection)),
+
 		(String::from("Families"), crate::Model::Digest_Of(&Counts)),
 	];
 

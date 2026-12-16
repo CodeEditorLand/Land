@@ -77,12 +77,14 @@ pub fn Ingest(
 
 	Derivation:&str,
 ) -> Result<usize, String> {
+
 	let Text = T!(Context(std::fs::read_to_string(File), File.display()))?;
 
 	let Digest = crate::Model::Digest_Of(&Text);
 
 	Write(
 		Store,
+
 		&[Type {
 			Id:Id.to_string(),
 

@@ -71,10 +71,12 @@ Family! {
 /// Derive the requirement rows from `Require/Binaries.json` and
 /// `Require/Packages.json` below `Root`.
 pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
+
 	let mut Out:Vec<Type> = Vec::new();
 
 	for (File, List, Kind) in [
 		("Require/Binaries.json", "binaries", "Binary"),
+
 		("Require/Packages.json", "packages", "Package"),
 	] {
 		let At = Root.join(File);
@@ -112,7 +114,9 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 						.map(|(Platform, Command)| {
 							format!(
 								"{}={}",
+
 								Platform,
+
 								Command.as_str().unwrap_or_default()
 							)
 						})

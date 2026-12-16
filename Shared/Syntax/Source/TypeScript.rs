@@ -19,15 +19,20 @@
 //!   file that only parses as JSX is visible rather than quietly reinterpreted.
 
 use FactoryMacro::T;
+
 use oxc_allocator::Allocator;
+
 use oxc_ast::ast::{Declaration, Statement};
+
 use oxc_parser::Parser;
+
 use oxc_span::SourceType;
 
 use crate::{Fault, Summary};
 
 /// Parse one TypeScript or JavaScript file.
 pub fn Fn(Text:&str) -> Result<Summary::Type, Fault> {
+
 	// `ts()` first: it reads `<T>value` as a type assertion. A file that fails
 	// there may be JSX, where `<T>` opens an element - so the second attempt is
 	// deliberate and named, not a fallback hidden in a loop.
@@ -47,7 +52,9 @@ pub fn Fn(Text:&str) -> Result<Summary::Type, Fault> {
 			if Second.diagnostics.has_errors() {
 				return Err(Fault::Parse(format!(
 					"{} diagnostic(s), first: {:?}",
+
 					Second.diagnostics.len(),
+
 					Second
 						.diagnostics
 						.iter()
@@ -65,6 +72,7 @@ pub fn Fn(Text:&str) -> Result<Summary::Type, Fault> {
 
 /// Reduce a program body to declarations and imports.
 fn Collect(Body:&[Statement<'_>], Text:&str) -> Summary::Type {
+
 	let mut Items:Vec<Summary::Item> = Vec::new();
 
 	let mut Imports:Vec<String> = Vec::new();
@@ -96,6 +104,7 @@ fn Collect(Body:&[Statement<'_>], Text:&str) -> Summary::Type {
 
 /// Record one declaration, whatever kind it is.
 fn Record(One:&Declaration<'_>, Into:&mut Vec<Summary::Item>) {
+
 	match One {
 		Declaration::FunctionDeclaration(Each) => {
 			if let Some(Id) = &Each.id {
@@ -135,5 +144,6 @@ fn Record(One:&Declaration<'_>, Into:&mut Vec<Summary::Item>) {
 
 /// Record one item.
 fn Push(Into:&mut Vec<Summary::Item>, Kind:&str, Name:String) {
+
 	Into.push(Summary::Item { Kind:Kind.to_string(), Name });
 }

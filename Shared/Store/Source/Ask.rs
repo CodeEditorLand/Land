@@ -22,15 +22,18 @@
 use std::path::Path;
 
 use FactoryMacro::T;
+
 use redb::ReadableDatabase;
 
 use crate::{Publish::Published, Table};
 
 /// Read every published artefact.
 pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
+
 	if !Store.is_file() {
 		return Err(format!(
 			"store absent: `{}` - nothing has published yet",
+
 			Store.display()
 		));
 	}
@@ -47,6 +50,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 /// The one parse of the artefact table: `Ask::Fn` and `Snapshot::Load` both
 /// call it, so a record cannot mean two things to two readers.
 pub fn Rows(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
+
 	// An absent table and an empty table are the same answer: nothing
 	// published, which `Rows::Bytes` already answers with an empty list.
 	let Rows = crate::Rows::Bytes(Read, Table::Artefact)?;
@@ -67,8 +71,11 @@ pub fn Rows(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 		if Schema != crate::Publish::SCHEMA {
 			return Err(format!(
 				"artefact `{}` carries schema `{}`, this build writes `{}`",
+
 				Key,
+
 				Schema,
+
 				crate::Publish::SCHEMA
 			));
 		}
@@ -78,6 +85,7 @@ pub fn Rows(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 		if Element.is_empty() {
 			return Err(format!(
 				"artefact `{}` does not name its element",
+
 				Key
 			));
 		}

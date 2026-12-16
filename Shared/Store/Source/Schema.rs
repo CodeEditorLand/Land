@@ -22,6 +22,7 @@
 use std::path::Path;
 
 use FactoryMacro::T;
+
 use serde::{Deserialize, Serialize};
 
 use crate::Table;
@@ -29,6 +30,7 @@ use crate::Table;
 /// One member of a declaration.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Member {
+
 	pub Name:String,
 
 	/// `method` | `property` | `call` | `construct` | `index` | `enum`.
@@ -41,6 +43,7 @@ pub struct Member {
 /// A type the derivation could not resolve yet: named, with what is expected.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Hole {
+
 	pub Expected:String,
 
 	pub Text:String,
@@ -118,6 +121,7 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
+
 	let Count = Write(Store, Schemas)?;
 
 	let Inner = crate::Open::Write(Store)?;
@@ -140,6 +144,7 @@ pub fn Write_With(
 
 		T!(Try(Meta.insert(
 			Table::Metadata_For(Projection).as_str(),
+
 			MetadataBytes.as_slice(),
 		)))?;
 	}

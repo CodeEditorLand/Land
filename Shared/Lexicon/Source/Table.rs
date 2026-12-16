@@ -28,6 +28,7 @@ use crate::{
 /// One granular atom row.
 #[derive(Debug, Clone)]
 pub struct Atom {
+
 	/// The atom name.
 	pub Name:String,
 
@@ -41,6 +42,7 @@ pub struct Atom {
 /// One callable shape row.
 #[derive(Debug, Clone)]
 pub struct Shape {
+
 	/// Stable declaration-order id (1-based).
 	pub ID:u16,
 
@@ -60,6 +62,7 @@ pub struct Shape {
 /// A compiled lexicon block.
 #[derive(Debug, Clone)]
 pub struct Table {
+
 	/// True for `L! { local ... }`.
 	pub Local:bool,
 
@@ -75,6 +78,7 @@ pub struct Table {
 
 /// Compile one parsed block into a table.
 pub fn From_Block(Block:Block) -> Result<Table, String> {
+
 	let Atom_List:Vec<Declaration> =
 		Block.Entry.iter().filter(|Each| Each.Is_Atom).cloned().collect();
 
@@ -121,6 +125,7 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 }
 
 impl Table {
+
 	/// Expand one call or pipe against this table.
 	pub fn Expand(
 		&self,
@@ -141,9 +146,13 @@ impl Table {
 		for Each in &self.Shape {
 			Output.push_str(&format!(
 				"| {} | `{}` | `{}` | `{}` |\n",
+
 				Each.ID,
+
 				Each.Name,
+
 				Each.Parameter.join(", "),
+
 				Each.Composition
 			));
 		}
@@ -161,7 +170,9 @@ impl Table {
 						false => {
 							format!(
 								"{}({})",
+
 								Each.Name,
+
 								Each.Parameter.join(", ")
 							)
 						},
@@ -176,7 +187,9 @@ impl Table {
 		for Each in &self.Shape {
 			Output.push_str(&format!(
 				"- `T!({}({}))`\n",
+
 				Each.Name,
+
 				Each.Parameter.join(", ")
 			));
 		}

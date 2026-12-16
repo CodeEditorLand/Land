@@ -20,6 +20,7 @@ use crate::Piece::{Group, Kind, Piece};
 
 /// A forward cursor over a piece slice.
 pub struct Struct<'a> {
+
 	/// The pieces being walked.
 	pub Pieces:&'a [Piece],
 
@@ -28,6 +29,7 @@ pub struct Struct<'a> {
 }
 
 impl<'a> Struct<'a> {
+
 	/// Start at the first piece.
 	pub fn New(Pieces:&'a [Piece]) -> Self { Self { Pieces, Index:0 } }
 

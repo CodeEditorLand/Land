@@ -60,6 +60,7 @@ Family! {
 
 /// Collect every key family from the tables that already hold them.
 pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
+
 	let mut Out:Vec<Type> = Vec::new();
 
 	let mut Push = |Family:&str, Id:&str, Source:&str| {
@@ -113,7 +114,9 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 
 				Push(
 					Family.Name,
+
 					&format!("{}@{}", Ids.len(), &Digest[..12]),
+
 					Family.Name,
 				);
 			},

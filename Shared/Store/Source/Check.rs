@@ -24,9 +24,13 @@
 use std::path::Path;
 
 use FactoryMacro::T;
+
 use redb::{ReadableDatabase, ReadableTable};
+
 use rayon::prelude::*;
+
 use serde::{Deserialize, Serialize};
+
 use bbtree::unsync::BBTreeMap;
 
 use crate::Table;
@@ -74,6 +78,7 @@ Family! {
 /// One diagnostic produced by a check.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Diagnostic {
+
 	pub Check:String,
 
 	pub Subject:String,
@@ -86,6 +91,7 @@ pub struct Diagnostic {
 }
 
 impl Diagnostic {
+
 	pub fn Key(&self) -> String { format!("{}@{}", self.Check, self.Subject) }
 }
 
@@ -108,6 +114,7 @@ macro_rules! Rows {
 }
 
 fn Defaults_Decl() -> Vec<Type> {
+
 	let mut Out = Rows! {
 		("Rails_Current", "Shared/Store::Rail", &["Rail", "Capability", "Composition", "Route", "Selection"], "rails equal Rail::Reduce for the active selection"),
 
@@ -213,6 +220,7 @@ fn Defaults_Decl() -> Vec<Type> {
 /// Checks derived from the family declarations: one `<Family>_Consistent` row
 /// per `Family!` declaration, so a family cannot be added without its check.
 pub fn Derive() -> Vec<Type> {
+
 	crate::Family::All()
 		.into_iter()
 		.map(|Each| {
@@ -234,6 +242,7 @@ pub fn Derive() -> Vec<Type> {
 /// The check ids `Check::Run` has an evaluator for. Family-derived checks are
 /// evaluated by the generic family loop and need no entry here.
 pub fn Evaluators() -> Vec<String> {
+
 	// Derived from the source, not a second hand-kept list: a declared check id
 	// has an evaluator when its literal appears more than once in this file -
 	// the declaration row and the evaluator that pushes its diagnostic.
@@ -247,6 +256,7 @@ pub fn Evaluators() -> Vec<String> {
 }
 
 fn One(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagnostic {
+
 	Diagnostic {
 		Check:Check.to_string(),
 
@@ -265,6 +275,7 @@ fn One(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagnostic {
 /// Evaluate the built-in checks against the store and replace the diagnostics
 /// table.
 pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let Capabilities = crate::Capability::Read(Store)?;
 
 	let Compositions = crate::Composition::Read(Store)?;
@@ -307,9 +318,13 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	match crate::Rail::Reduce(
 		&Capabilities,
+
 		&Compositions,
+
 		&Routes,
+
 		&Selection.Composition,
+
 		&Rails,
 	) {
 		Ok((Expected, _)) => {
@@ -320,10 +335,14 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					Some(Found) => {
 						Out.push(One(
 							"Rails_Current",
+
 							&Each.Id,
+
 							"Error",
+
 							&format!(
 								"rail is `{}`, reducer says `{}`",
+
 								Found.State, Each.State
 							),
 						))
@@ -332,8 +351,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					None => {
 						Out.push(One(
 							"Rails_Current",
+
 							&Each.Id,
+
 							"Error",
+
 							"rail is absent from the store",
 						))
 					},
@@ -344,8 +366,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		Err(Why) => {
 			Out.push(One(
 				"Rails_Current",
+
 				&Selection.Composition,
+
 				"Error",
+
 				&Why,
 			))
 		},
@@ -357,8 +382,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Rails_By_ID.contains_key(Rail.as_str()) {
 			Out.push(One(
 				"Subscription_Consistent",
+
 				&Rail,
+
 				"Error",
+
 				"rail is absent",
 			));
 		}
@@ -368,8 +396,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Subscribed.contains_key(Flag.as_str()) {
 			Out.push(One(
 				"Subscription_Consistent",
+
 				&Flag,
+
 				"Error",
+
 				"no Cfg subscription names this flag",
 			));
 		}
@@ -377,19 +408,27 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	if let Some(Composition) =
 		Compositions_By_ID.get(Selection.Composition.as_str())
+
 	{
 		match crate::Rail::Reduce(
 			&Capabilities,
+
 			&Compositions,
+
 			&Routes,
+
 			&Composition.Id,
+
 			&[],
 		) {
 			Ok((Rails, _)) => {
 				let Expected = crate::Manifest::Derive_From_Rails(
 					Composition,
+
 					&Rails,
+
 					&Capabilities,
+
 					&Routes,
 				);
 
@@ -399,8 +438,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					Some(_) => {
 						Out.push(One(
 							"Manifest_Consistent",
+
 							&Composition.Id,
+
 							"Error",
+
 							"manifest differs from Derive_From_Rails",
 						))
 					},
@@ -408,8 +450,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					None => {
 						Out.push(One(
 							"Manifest_Consistent",
+
 							&Composition.Id,
+
 							"Error",
+
 							"manifest is absent from the store",
 						))
 					},
@@ -419,8 +464,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Err(Why) => {
 				Out.push(One(
 					"Manifest_Consistent",
+
 					&Composition.Id,
+
 					"Error",
+
 					&Why,
 				))
 			},
@@ -432,18 +480,26 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Requirement in T!(crate::Requirement::Read(Store) |> Default) {
 		let Fields = [
 			&Requirement.Element,
+
 			&Requirement.Id,
+
 			&Requirement.Subject,
+
 			&Requirement.Predicate,
+
 			&Requirement.Gate,
+
 			&Requirement.Status,
 		];
 
 		if Fields.iter().any(|Each| Each.is_empty()) {
 			Out.push(One(
 				"Requirement_Consistent",
+
 				&Requirement.Id,
+
 				"Error",
+
 				"requirement is missing \
 				 element/id/subject/predicate/gate/status",
 			));
@@ -451,12 +507,16 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		if !matches!(
 			Requirement.Status.as_str(),
+
 			"Declared" | "Satisfied" | "Open" | "Refused" | "Waived"
 		) {
 			Out.push(One(
 				"Requirement_Consistent",
+
 				&Requirement.Id,
+
 				"Error",
+
 				"requirement status is not one of Declared, Satisfied, Open, \
 				 Refused, Waived",
 			));
@@ -480,6 +540,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 									.path()
 									.extension()
 									.is_some_and(|Each| Each == "md")
+
 								{
 									Files.push(File.path());
 								}
@@ -490,6 +551,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			} else if let Ok(Files_In) = std::fs::read_dir(&Base) {
 				for File in Files_In.flatten() {
 					if File.path().extension().is_some_and(|Each| Each == "md")
+
 					{
 						Files.push(File.path());
 					}
@@ -546,14 +608,19 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						Some(Want) if Pipes != Want => {
 							Found.push(One(
 								"Projection_Tables",
+
 								&format!(
 									"{}:{}",
+
 									File.strip_prefix(Root)
 										.unwrap_or(File)
 										.display(),
+
 									Index + 1
 								),
+
 								"Error",
+
 								&format!(
 									"table row has {Pipes} unescaped pipes, \
 									 header has {Want}"
@@ -587,6 +654,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					} else if Path
 						.extension()
 						.is_some_and(|Each| Each == "rs" || Each == "ts")
+
 					{
 						Out.push(Path);
 					}
@@ -596,19 +664,29 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		let Patterns = [
 			"process::exit(",
+
 			"process.exit(",
+
 			"ApplicationHandle.exit(",
+
 			"app_handle.exit(",
+
 			"app_handle_clone.exit(",
+
 			"ExitRequested",
+
 			"start_kill(",
+
 			"expect(\"FATAL",
+
 			"Shutdown::Exit::Fn(",
 		];
 
 		for Element in [
 			"Element/Mountain/Configuration/Source",
+
 			"Element/SideCar/Configuration/Source",
+
 			"Element/Cocoon/Source",
 		] {
 			let mut Files = Vec::new();
@@ -646,11 +724,15 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 							let At = format!("{}:{}", Relative, Index + 1);
 
 							if !Terminals.iter().any(|Each| Each.Trigger == At)
+
 							{
 								Found.push(One(
 									"Every_Exit_Is_Modelled",
+
 									&At,
+
 									"Error",
+
 									"exit boundary is not modelled: add a \
 									 Terminal row with this trigger",
 								));
@@ -688,6 +770,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						} else if Path
 							.extension()
 							.is_some_and(|Each| Each == "ts")
+
 						{
 							Out.push(Path);
 						}
@@ -706,6 +789,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					.replace('\\', "/");
 
 				if Relative.contains("/test/") || Relative.starts_with("test/")
+
 				{
 					continue;
 				}
@@ -734,14 +818,20 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 					if ![
 						"State",
+
 						"Phase",
+
 						"Kind",
+
 						"Reason",
+
 						"Mode",
+
 						"Constants",
 					]
 					.iter()
 					.any(|Suffix| Name.ends_with(Suffix))
+
 					{
 						continue;
 					}
@@ -755,8 +845,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					}) {
 						Out.push(One(
 							"Every_State_Enum_Is_Modelled",
+
 							&format!("{}:{}", Relative, At),
+
 							"Error",
+
 							"state enum is not modelled: add a StateFamily \
 							 row with this module and line",
 						));
@@ -790,6 +883,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						} else if Path
 							.extension()
 							.is_some_and(|Each| Each == "ts")
+
 						{
 							Out.push(Path);
 						}
@@ -808,6 +902,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					.replace('\\', "/");
 
 				if Relative.contains("/test/") || Relative.starts_with("test/")
+
 				{
 					continue;
 				}
@@ -848,8 +943,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					}) {
 						Out.push(One(
 							"Every_Extension_Point_Is_Modelled",
+
 							&format!("{}:{}", Relative, Line_No),
+
 							"Error",
+
 							"extension point is not modelled: add an \
 							 ExtensionPoint row with this module and line",
 						));
@@ -889,15 +987,20 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 				let In_Range = T!(Or_Map(
 					Lines_Of(&Each.Module),
+
 					|Count| Line >= 1 && Line <= Count,
+
 					false
 				));
 
 				if !In_Range {
 					Out.push(One(
 						"Every_Keybinding_Is_Modelled",
+
 						&format!("{}:{}", Each.Module, Line),
+
 						"Error",
+
 						"keybinding row names a module or line absent from \
 						 the pinned source",
 					));
@@ -909,15 +1012,20 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 				let In_Range = T!(Or_Map(
 					Lines_Of(&Each.Module),
+
 					|Count| Line >= 1 && Line <= Count,
+
 					false
 				));
 
 				if !In_Range {
 					Out.push(One(
 						"Every_Menu_Is_Modelled",
+
 						&format!("{}:{}", Each.Module, Line),
+
 						"Error",
+
 						"menu row names a module or line absent from the \
 						 pinned source",
 					));
@@ -951,8 +1059,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Found {
 				Out.push(One(
 					"Every_State_Event_Is_Modelled",
+
 					&format!("{}:{}#{}", Each.Module, Each.Line, Each.Name),
+
 					"Error",
+
 					"event row does not match the source at its module and \
 					 line",
 				));
@@ -967,27 +1078,43 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		for (Service, Name) in [
 			("ITextFileEditorModel", "onDidSave"),
+
 			("ITextFileEditorModel", "onDidSaveError"),
+
 			("ITextFileEditorModel", "onDidChangeOrphaned"),
+
 			("ITextFileEditorModel", "onDidChangeReadonly"),
+
 			("ITextFileEditorModel", "onDidChangeEncoding"),
+
 			("ITextFileEditorModelManager", "onDidChangeDirty"),
+
 			("ITextFileEditorModelManager", "onDidRevert"),
+
 			("TextFileEditorModel", "onDidChangeContent"),
+
 			("TextFileEditorModel", "onDidChangeDirty"),
+
 			("TextFileEditorModel", "onDidRevert"),
+
 			("TextFileEditorModel", "onDidSave"),
+
 			("TextModel", "onDidChangeContent"),
+
 			("TextModel", "onWillDispose"),
 		] {
 			if !Events
 				.iter()
 				.any(|Each| Each.Service == Service && Each.Name == Name)
+
 			{
 				Out.push(One(
 					"Every_Document_Event_Is_Modelled",
+
 					&format!("{Service}/{Name}"),
+
 					"Error",
+
 					"document state event is not modelled: add an Event row \
 					 for this service and event",
 				));
@@ -1004,8 +1131,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		for Want in &Derived_Position {
 			match Stored_Position.iter().find(|Each| Each.Family == Want.Family)
+
 			{
 				Some(Was)
+
 					if Was.Discovered == Want.Discovered
 						&& Was.Modelled == Want.Modelled
 						&& Was.Generated == Want.Generated
@@ -1014,8 +1143,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				Some(_) => {
 					Out.push(One(
 						"Position_Consistent",
+
 						&Want.Family,
+
 						"Error",
+
 						"position row is stale: run Position::Write with \
 						 Position::Derive",
 					))
@@ -1024,8 +1156,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				None => {
 					Out.push(One(
 						"Position_Consistent",
+
 						&Want.Family,
+
 						"Error",
+
 						"position row is missing",
 					))
 				},
@@ -1142,10 +1277,14 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						if !Readiness.Ready {
 							Out.push(One(
 								"Every_Element_Publishes_And_Polls",
+
 								&Element,
+
 								"Error",
+
 								&format!(
 									"needs not published: {}",
+
 									Readiness.Waiting.join(", ")
 								),
 							));
@@ -1155,8 +1294,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					Err(Why) => {
 						Out.push(One(
 							"Every_Element_Publishes_And_Polls",
+
 							&Element,
+
 							"Error",
+
 							&Why,
 						))
 					},
@@ -1187,8 +1329,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				let Ok(Text) = std::fs::read_to_string(&File) else {
 					Out.push(One(
 						"Element_Changes_Projection_Current",
+
 						&format!("Element/{Name}/Model/Changes.md"),
+
 						"Error",
+
 						"Element Changes projection is missing: run store \
 						 project <Element>",
 					));
@@ -1201,8 +1346,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				if !Text.contains(&Heading) {
 					Out.push(One(
 						"Element_Changes_Projection_Current",
+
 						&format!("Element/{Name}/Model/Changes.md"),
+
 						"Error",
+
 						&format!(
 							"Element Changes projection is not headed \
 							 `{Heading}`"
@@ -1224,14 +1372,18 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		match crate::Reference::None_Reference
 			.iter()
 			.find(|(Name, _)| *Name == Each.Name)
+
 		{
 			Some((_, Why)) if !Why.is_empty() => {},
 
 			Some(_) => {
 				Out.push(One(
 					"Every_Family_Has_A_Reference",
+
 					Each.Name,
+
 					"Error",
+
 					"the none entry gives no reason",
 				))
 			},
@@ -1239,8 +1391,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			None => {
 				Out.push(One(
 					"Every_Family_Has_A_Reference",
+
 					Each.Name,
+
 					"Error",
+
 					"family names no reference model and no none reason",
 				))
 			},
@@ -1271,9 +1426,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 				let Hand = Text
 					.contains("\npub fn Write(Store:&Path, Rows:&[Type])")
+
 					|| Text.contains(
 						"\npub fn Write(Store:&Path, Changes:&[Type])",
 					)
+
 					|| Text.contains(
 						"\npub fn Read(Store:&Path) -> Result<Vec<Type>",
 					);
@@ -1281,8 +1438,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				if Hand {
 					Out.push(One(
 						"Every_Family_Is_Converted",
+
 						&Name,
+
 						"Error",
+
 						"family module hand-rolls Write/Read outside Family!",
 					));
 				}
@@ -1309,8 +1469,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Some(Stored) => {
 				Out.push(One(
 					"Every_Family_Has_A_Digest",
+
 					Family.Name,
+
 					"Error",
+
 					&format!(
 						"stored digest {Stored} differs from table digest \
 						 {Actual}"
@@ -1321,8 +1484,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			None => {
 				Out.push(One(
 					"Every_Family_Has_A_Digest",
+
 					Family.Name,
+
 					"Error",
+
 					"family has rows but records no Metadata/<Family>/digest",
 				))
 			},
@@ -1347,8 +1513,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Matched {
 				Out.push(One(
 					"Boundary_Matches_Derive",
+
 					&Each.Service,
+
 					"Error",
+
 					"boundary row is stale: run Boundary::Write with \
 					 Boundary::Derive",
 				));
@@ -1359,8 +1528,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Derived.iter().any(|One| One.Service == Each.Service) {
 				Out.push(One(
 					"Boundary_Matches_Derive",
+
 					&Each.Service,
+
 					"Error",
+
 					"boundary row names a service Boundary::Derive no longer \
 					 produces",
 				));
@@ -1376,8 +1548,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Each.Path.is_empty() || !Hex || Each.At.is_empty() {
 			Out.push(One(
 				"Every_Landed_Edit_Is_A_Row",
+
 				&format!("{}@{}", Each.Path, Each.After),
+
 				"Error",
+
 				"change row needs a path, a 64-hex after digest and a date",
 			));
 		}
@@ -1395,8 +1570,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Services.contains(&Each.Service) {
 				Out.push(One(
 					"Every_Boundary_Names_A_Service",
+
 					&Each.Service,
+
 					"Error",
+
 					"boundary names a service absent from the Service table",
 				));
 			}
@@ -1412,8 +1590,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Each.Service.is_empty() || Each.Module.is_empty() || !Named {
 			Out.push(One(
 				"Every_Event_Names_A_StateFamily",
+
 				&format!("{}/{}", Each.Service, Each.Name),
+
 				"Error",
+
 				"event needs a service, a module and an onDid*/onWill* name",
 			));
 		}
@@ -1427,8 +1608,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Major.is_empty() {
 			Out.push(One(
 				"Every_Schema_Has_A_Major",
+
 				Family.Name,
+
 				"Error",
+
 				"family schema id has no major suffix after `/`",
 			));
 		}
@@ -1443,14 +1627,18 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		let Expected = format!(
 			"project:{}",
+
 			Each.Output.chars().take(12).collect::<String>()
 		);
 
 		if Each.Id != Expected || Each.Output.len() != 64 {
 			Out.push(One(
 				"Projection_Honours_Selection",
+
 				&Each.Id,
+
 				"Error",
+
 				"projection receipt id does not match its output digest",
 			));
 		}
@@ -1463,8 +1651,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Ok(_) => {
 				Out.push(One(
 					"Every_Derived_Key_Has_An_Evaluator",
+
 					Family,
+
 					"Error",
+
 					"a probe id unexpectedly resolved to a derived value",
 				))
 			},
@@ -1472,8 +1663,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Err(Why) if Why.contains("has no derived evaluator") => {
 				Out.push(One(
 					"Every_Derived_Key_Has_An_Evaluator",
+
 					Family,
+
 					"Error",
+
 					"derived family has no evaluator in Derived::Eval",
 				))
 			},
@@ -1493,8 +1687,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Machines.iter().any(|One| One.Machine == Each.Name) {
 			Out.push(One(
 				"Every_StateFamily_Has_A_Machine",
+
 				&Each.Name,
+
 				"Error",
+
 				"machine-derived state family names a machine with no \
 				 transitions",
 			));
@@ -1503,7 +1700,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let mut Families:std::collections::BTreeMap<
 		String,
+
 		Vec<&crate::Machine::Type>,
+
 	> = std::collections::BTreeMap::new();
 
 	for One in &Machines {
@@ -1528,8 +1727,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Initial {
 			Out.push(One(
 				"Machine_Terminal_States",
+
 				Name,
+
 				"Error",
+
 				"machine has no initial state (every state has an outgoing \
 				 transition)",
 			));
@@ -1540,8 +1742,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Terminal {
 			Out.push(One(
 				"Machine_Terminal_States",
+
 				Name,
+
 				"Error",
+
 				"machine has no terminal state (every state has an outgoing \
 				 transition)",
 			));
@@ -1570,8 +1775,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Declared_Checks.contains(Family.Check) {
 			Out.push(One(
 				"Every_Family_Has_A_Consistent_Check",
+
 				Family.Name,
+
 				"Error",
+
 				"family has no derived consistent check",
 			));
 		}
@@ -1589,8 +1797,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Evaluated.contains(&Each.Id) {
 			Out.push(One(
 				"Every_Check_Has_An_Evaluator",
+
 				&Each.Id,
+
 				"Error",
+
 				"declared check has no evaluator in Check::Run",
 			));
 		}
@@ -1600,8 +1811,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Declared_Checks.contains(&Each) {
 			Out.push(One(
 				"Every_Evaluator_Is_A_Check",
+
 				&Each,
+
 				"Error",
+
 				"evaluator in Check::Run has no declared check id",
 			));
 		}
@@ -1610,8 +1824,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Missing in Declared_Checks.difference(&Stored_Checks) {
 		Out.push(One(
 			"Check_Consistent",
+
 			Missing,
+
 			"Error",
+
 			"declared check is not in the Check table",
 		));
 	}
@@ -1619,8 +1836,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Stale in Stored_Checks.difference(&Declared_Checks) {
 		Out.push(One(
 			"Check_Consistent",
+
 			Stale,
+
 			"Error",
+
 			"check is in the table but no longer declared",
 		));
 	}
@@ -1634,8 +1854,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Missing in Declared_Reducers.difference(&Stored_Reducers) {
 		Out.push(One(
 			"Reducer_Consistent",
+
 			Missing,
+
 			"Error",
+
 			"declared reducer is not in the Reducer table",
 		));
 	}
@@ -1643,8 +1866,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Stale in Stored_Reducers.difference(&Declared_Reducers) {
 		Out.push(One(
 			"Reducer_Consistent",
+
 			Stale,
+
 			"Error",
+
 			"reducer is in the table but no longer declared",
 		));
 	}
@@ -1669,8 +1895,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Reducer_Source.contains(&format!("\"{}\" =>", Declared.Id)) {
 			Out.push(One(
 				"Every_Reducer_Has_A_Dispatcher",
+
 				&Declared.Id,
+
 				"Error",
+
 				"Store reducer has no dispatcher arm in Reducer::Run",
 			));
 		}
@@ -1683,11 +1912,15 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			&& (Candidate.Tool.is_empty()
 				|| Candidate.Input.is_empty()
 				|| Candidate.Output.is_empty())
+
 		{
 			Out.push(One(
 				"Candidate_Admitted_Has_Digests",
+
 				&Candidate.Id,
+
 				"Error",
+
 				"admitted candidate has no tool/input/output provenance",
 			));
 		}
@@ -1699,13 +1932,17 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Turn.Args.iter().any(|Each| {
 				Each.contains("/Users/") || Each.contains("/home/")
 			}) || Turn.Output.contains("/Users/")
+
 				|| Turn.Output.contains("/home/");
 
 		if Leaks {
 			Out.push(One(
 				"Corpus_Redacted",
+
 				&format!("{}#{}", Turn.Session, Turn.Seq),
+
 				"Error",
+
 				"recorded turn carries a personal path",
 			));
 		}
@@ -1716,7 +1953,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// between turns, so equality across turns is not required).
 	let mut Turns_By_Session:std::collections::BTreeMap<
 		String,
+
 		Vec<crate::Turn::Type>,
+
 	> = std::collections::BTreeMap::new();
 
 	for One in T!(crate::Turn::Read(Store) |> Default) {
@@ -1739,12 +1978,17 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 			if Turn.Seq != Expected
 				|| Turn.Input_Digest.is_empty()
+
 				|| Turn.Output_Digest.is_empty()
+
 			{
 				Out.push(One(
 					"Turn_Chain_Consistent",
+
 					&format!("{}#{}", Session, Turn.Seq),
+
 					"Error",
+
 					"turn sequence is not contiguous from 1 or a digest is \
 					 missing",
 				));
@@ -1766,8 +2010,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Motif.Claimed && !Ignored.contains(&Motif.Motif) {
 			Out.push(One(
 				"Every_Motif_Is_Claimed_Or_Decided",
+
 				&Motif.Motif,
+
 				"Error",
+
 				"mined motif is neither claimed nor ignored",
 			));
 		}
@@ -1786,8 +2033,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Candidates.iter().any(|Each| Each.Id == *Wrote) {
 				Out.push(One(
 					"Mining_Replay",
+
 					&format!("{}#{}", Turn.Session, Turn.Seq),
+
 					"Error",
+
 					&format!("mine turn wrote absent candidate `{Wrote}`"),
 				));
 			}
@@ -1799,8 +2049,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Round.Input.is_empty() || Round.State.is_empty() {
 			Out.push(One(
 				"Every_Round_Names_Input_And_State",
+
 				&Round.Round.to_string(),
+
 				"Error",
+
 				"round is missing its input digest or state hash",
 			));
 		}
@@ -1813,12 +2066,19 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		.chain(
 			[
 				"Rail",
+
 				"Touch",
+
 				"Reduction",
+
 				"Selection",
+
 				"Diagnostic",
+
 				"Source",
+
 				"Model",
+
 				"Metadata",
 			]
 			.iter()
@@ -1831,8 +2091,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Known_Tables.contains(Name) {
 				Out.push(One(
 					"Every_Tool_Names_Tables",
+
 					&Tool.Id,
+
 					"Error",
+
 					&format!("tool names unknown table `{Name}`"),
 				));
 			}
@@ -1852,8 +2115,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Attached.is_empty() {
 			Out.push(One(
 				"Every_Port_Has_A_Lifecycle",
+
 				&Port.Id,
+
 				"Error",
+
 				"port names a machine with no transitions in the Machine table",
 			));
 
@@ -1864,10 +2130,14 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Port.Hooks.iter().any(|Hook| Hook == &Each.Event) {
 				Out.push(One(
 					"Every_Port_Has_A_Lifecycle",
+
 					&Port.Id,
+
 					"Error",
+
 					&format!(
 						"machine `{}` uses event `{}` that is not a port hook",
+
 						Port.Lifecycle, Each.Event
 					),
 				));
@@ -1890,8 +2160,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Missing in Derived_Keys.difference(&Stored_Keys) {
 		Out.push(One(
 			"Keys_Consistent",
+
 			Missing,
+
 			"Error",
+
 			"key is derived but not in the Keys table",
 		));
 	}
@@ -1899,8 +2172,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Stale in Stored_Keys.difference(&Derived_Keys) {
 		Out.push(One(
 			"Keys_Consistent",
+
 			Stale,
+
 			"Error",
+
 			"key is in the Keys table but no longer derived",
 		));
 	}
@@ -1912,11 +2188,16 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Each.Verdict == "Orphan" {
 			Out.push(One(
 				"Every_Env_Key_Is_Read",
+
 				&Each.Key,
+
 				"Error",
+
 				&format!(
 					"env key `{}` is declared in {} but no source reads it",
+
 					Each.Key,
+
 					Each.Profiles.join(", ")
 				),
 			));
@@ -1929,8 +2210,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		for Key in crate::Env::Undeclared(Store, Root) {
 			Out.push(One(
 				"Every_Read_Key_Is_Declared",
+
 				&Key,
+
 				"Error",
+
 				&format!(
 					"env key `{Key}` is read by the source but not declared \
 					 in a .env.Land* file"
@@ -1948,11 +2232,16 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Stored != Wanted {
 			Out.push(One(
 				"Require_Current",
+
 				"Require",
+
 				"Error",
+
 				&format!(
 					"Require table has {} row(s), the files derive {}",
+
 					Stored.len(),
+
 					Wanted.len()
 				),
 			));
@@ -1965,8 +2254,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Stored != Wanted {
 			Out.push(One(
 				"Policy_Current",
+
 				"Policy",
+
 				"Error",
+
 				"Policy table does not match a fresh derivation from \
 				 Policy.json",
 			));
@@ -1991,8 +2283,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Named {
 			Out.push(One(
 				"Every_Stub_Route_Has_A_Decision",
+
 				&Route.Command,
+
 				"Error",
+
 				"stub route has no Stub decision naming it",
 			));
 		}
@@ -2025,6 +2320,7 @@ pub fn Write_Diagnostics(
 
 	Rows:&[Diagnostic],
 ) -> Result<usize, String> {
+
 	let Inner = crate::Open::Write(Store)?;
 
 	let Write = T!(Try(Inner.begin_write()))?;
@@ -2052,6 +2348,7 @@ pub fn Write_Diagnostics(
 
 /// Every diagnostic from the last check run, sorted by check then subject.
 pub fn Read_Diagnostics(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let Inner = crate::Open::Read(Store)?;
 
 	let Read = T!(Try(Inner.begin_read()))?;

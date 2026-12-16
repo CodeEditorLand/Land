@@ -16,12 +16,15 @@
 //! - A non-literal flag name: refused at the call site.
 
 use proc_macro::TokenStream;
+
 use quote::quote;
+
 use syn::{LitStr, parse_macro_input};
 
 /// Wrap an item in `#[cfg(<flag>)]`.
 #[proc_macro_attribute]
 pub fn when(Attr:TokenStream, Item:TokenStream) -> TokenStream {
+
 	let Flag = parse_macro_input!(Attr as LitStr);
 
 	let Item:proc_macro2::TokenStream = Item.into();

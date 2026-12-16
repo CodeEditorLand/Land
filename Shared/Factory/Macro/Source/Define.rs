@@ -20,12 +20,14 @@ use proc_macro2::{
 	Ident as Pm_Ident, Punct as Pm_Punct, Spacing as Pm_Spacing, Span,
 	TokenStream as Stream,
 };
+
 use quote::quote;
 
 use Lexicon::Piece::Piece;
 
 /// Compile a local block into a forwarding wrapper token stream.
 pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
+
 	let Block = Lexicon::Block::Fn(Pieces)?;
 
 	if !Block.Local {

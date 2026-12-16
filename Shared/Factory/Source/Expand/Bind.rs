@@ -17,6 +17,7 @@
 //! - An unknown key: refused by key when the provider returns `Ok(None)`.
 
 use Lexicon::Piece::{Delimiter, Leaf, Piece};
+
 use Lexicon::Table::Table;
 
 use crate::Provider::Provider;
@@ -30,6 +31,7 @@ pub(crate) fn Expand(
 
 	Provider:&dyn Provider,
 ) -> Result<Vec<Piece>, String> {
+
 	if let Some(Key) = Key(Pieces)? {
 		return match Provider.Resolve(&Key)? {
 			Some(Value) => Ok(Value),
@@ -43,6 +45,7 @@ pub(crate) fn Expand(
 
 /// Extract the key from a whole-call `Bind("key")`, if that is the call.
 fn Key(Pieces:&[Piece]) -> Result<Option<String>, String> {
+
 	let Significant:Vec<&Piece> = Pieces
 		.iter()
 		.filter(|Each| {
@@ -66,6 +69,7 @@ fn Key(Pieces:&[Piece]) -> Result<Option<String>, String> {
 
 	let Group = match Significant.get(1) {
 		Some(Piece::Group(Group))
+
 			if matches!(Group.Delimiter, Delimiter::Parenthesis) =>
 		{
 			Group

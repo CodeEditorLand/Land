@@ -19,17 +19,22 @@
 //! - Any unknown shape/atom, wrong arity or malformed pipe from Lexicon.
 
 use proc_macro::TokenStream;
+
 use proc_macro2::{Literal as Pm_Literal, TokenStream as Stream};
+
 use quote::quote;
+
 use syn::{
 	Ident as SynIdent,
 	Token,
 	parse::{Parse, ParseStream},
 };
+
 use Lexicon::Piece::{From_Stream, To_Stream};
 
 /// Expand one local lexeme call.
 pub(crate) fn Fn(Input:TokenStream) -> TokenStream {
+
 	let Stream = Stream::from(Input);
 
 	match Expand(Stream) {
@@ -44,6 +49,7 @@ pub(crate) fn Fn(Input:TokenStream) -> TokenStream {
 }
 
 fn Expand(Stream:Stream) -> Result<Stream, String> {
+
 	let Request:Request = syn::parse2(Stream).map_err(|Why| Why.to_string())?;
 
 	let Table = Local_Table(&Request.Name.to_string())?;
@@ -56,12 +62,14 @@ fn Expand(Stream:Stream) -> Result<Stream, String> {
 }
 
 struct Request {
+
 	Name:SynIdent,
 
 	Body:Stream,
 }
 
 impl Parse for Request {
+
 	fn parse(Input:ParseStream) -> syn::Result<Self> {
 		let Name:SynIdent = Input.parse()?;
 
@@ -74,6 +82,7 @@ impl Parse for Request {
 }
 
 fn Local_Table(Name:&str) -> Result<Lexicon::Table::Table, String> {
+
 	let Root = std::env::var("CARGO_MANIFEST_DIR")
 		.map_err(|Why| format!("FactoryMacro::Local! needs CARGO_MANIFEST_DIR: {Why}"))?;
 

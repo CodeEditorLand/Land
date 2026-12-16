@@ -25,11 +25,13 @@
 use std::path::Path;
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
+
 use serde::{Serialize, de::DeserializeOwned};
 
 /// How a family contributes to `Keys::Collect`.
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Keys_Mode {
+
 	/// One key per row (the default).
 	Full,
 
@@ -42,6 +44,7 @@ pub enum Keys_Mode {
 
 /// One family's declaration: what it is, where it lives, and how to check it.
 pub struct Descriptor {
+
 	/// The family name (`Error`, `Terminal`, ...).
 	pub Name:&'static str,
 
@@ -112,6 +115,7 @@ pub fn Write_Rows<T:Serialize>(
 
 	Scope:Option<fn(&T) -> String>,
 ) -> Result<usize, String> {
+
 	// Validate before opening the write transaction: a cross-table validation
 	// reads other tables, and redb refuses a second handle on the same file
 	// while one is open.
@@ -187,6 +191,7 @@ pub fn Write_Rows<T:Serialize>(
 
 			FactoryMacro::T!(Try(Meta.insert(
 				crate::Table::Metadata_For(Name).as_str(),
+
 				Bytes.as_slice(),
 			)))?;
 
@@ -212,6 +217,7 @@ pub fn Write_Rows<T:Serialize>(
 					.map(|Each| {
 						(
 							Key(Each),
+
 							serde_json::to_vec(Each).unwrap_or_default(),
 						)
 					})
@@ -239,6 +245,7 @@ pub fn Write_Rows<T:Serialize>(
 			if let Some(Prior) = Prior {
 				FactoryMacro::T!(Try(Meta.insert(
 					format!("Metadata/{Name}/previous").as_str(),
+
 					Prior.as_slice(),
 				)))?;
 
@@ -298,6 +305,7 @@ pub fn Read_Rows<T:DeserializeOwned>(
 
 	Key:impl Fn(&T) -> String,
 ) -> Result<Vec<T>, String> {
+
 	let Inner = crate::Open::Read(Store)?;
 
 	let Read = FactoryMacro::T!(Try(Inner.begin_read()))?;
@@ -326,39 +334,72 @@ pub fn Read_Rows<T:DeserializeOwned>(
 /// The registry of declared families. A new family is one `Family!`
 /// declaration and one line here.
 pub fn All() -> Vec<Descriptor> {
+
 	vec![
 		crate::Error::Descriptor(),
+
 		crate::Need::Descriptor(),
+
 		crate::Terminal::Descriptor(),
+
 		crate::Selection::Descriptor(),
+
 		crate::Capability::Descriptor(),
+
 		crate::Composition::Descriptor(),
+
 		crate::Route::Descriptor(),
+
 		crate::Feature::Descriptor(),
+
 		crate::StateFamily::Descriptor(),
+
 		crate::Event::Descriptor(),
+
 		crate::State::Descriptor(),
+
 		crate::Delta::Descriptor(),
+
 		crate::Position::Descriptor(),
+
 		crate::Env::Descriptor(),
+
 		crate::Require::Descriptor(),
+
 		crate::Policy::Descriptor(),
+
 		crate::Round::Descriptor(),
+
 		crate::Reference::Descriptor(),
+
 		crate::ExtensionPoint::Descriptor(),
+
 		crate::Keybinding::Descriptor(),
+
 		crate::Menu::Descriptor(),
+
 		crate::Boundary::Descriptor(),
+
 		crate::Decision::Descriptor(),
+
 		crate::Substitution::Descriptor(),
+
 		crate::Port::Descriptor(),
+
 		crate::Tree::Descriptor(),
+
 		crate::Adapter::Descriptor(),
+
 		crate::Candidate::Descriptor(),
+
 		crate::Tool::Descriptor(),
+
 		crate::Session::Descriptor(),
+
 		crate::Turn::Descriptor(),
+
 		crate::FactKind::Descriptor(),
+
 		crate::Mined::Descriptor(),
 	]
 }
@@ -567,6 +608,7 @@ macro_rules! Family {
 /// SHA-256 over `(key, bytes)` pairs sorted by key: the family's canonical
 /// digest.
 pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> String {
+
 	use sha2::Digest as _;
 
 	Rows.sort_by(|A, B| A.0.cmp(&B.0));
@@ -589,6 +631,7 @@ pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> String {
 /// The canonical digest of one family's stored table (empty when the family
 /// has no rows or no such family exists).
 pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
+
 	let Families = All();
 
 	let Some(One) = Families.iter().find(|Each| Each.Name == Name) else {
@@ -618,6 +661,7 @@ pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 
 /// The digest recorded for a family in `Metadata/<Family>/digest`, if any.
 pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
+
 	let Inner = crate::Open::Read(Store)?;
 
 	let Read = FactoryMacro::T!(Try(Inner.begin_read()))?;
@@ -655,6 +699,7 @@ pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 /// family, so a table written before its declaration carried a `Projection`
 /// still gets its canonical digest.
 pub fn Rehash(Store:&Path) -> Result<usize, String> {
+
 	let Families = All();
 
 	let mut Digests:Vec<(String, String)> = Vec::new();
@@ -694,6 +739,7 @@ pub fn Rehash(Store:&Path) -> Result<usize, String> {
 
 			FactoryMacro::T!(Try(Meta.insert(
 				format!("Metadata/{Projection}/digest").as_str(),
+
 				Bytes.as_slice(),
 			)))?;
 		}

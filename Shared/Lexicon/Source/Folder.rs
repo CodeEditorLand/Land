@@ -40,6 +40,7 @@ const Max_Depth:usize = 64;
 
 /// Resolve a block's shapes against its atoms.
 pub struct Folder<'a> {
+
 	/// The atom declarations.
 	pub Atom:&'a [Declaration],
 
@@ -48,6 +49,7 @@ pub struct Folder<'a> {
 }
 
 impl Folder<'_> {
+
 	/// The template of one shape, composed from atoms and shapes.
 	pub fn Fold(&self, Shape:&Declaration) -> Result<Vec<Piece>, String> {
 		self.Resolve(Shape, &mut Vec::new())
@@ -69,6 +71,7 @@ impl Folder<'_> {
 
 			return Err(format!(
 				"shape `{Name}` folds into itself: {}",
+
 				Path.join(" -> ")
 			));
 		}
@@ -108,6 +111,7 @@ impl Folder<'_> {
 		if !First.Argument.is_empty() {
 			return Err(format!(
 				"pipe of `{}` must start with a parameter, not `{}(...)`",
+
 				Shape.Name, First.Name
 			));
 		}
@@ -115,6 +119,7 @@ impl Folder<'_> {
 		if !Shape.Parameter.iter().any(|Each| Each == &First.Name) {
 			return Err(format!(
 				"pipe of `{}` must start with a parameter, got `{}`",
+
 				Shape.Name, First.Name
 			));
 		}
@@ -147,10 +152,12 @@ impl Folder<'_> {
 					Substitute::Fn(Template, &Accumulator, &Argument_List, None);
 			} else if let Some(Folded) =
 				self.Shape.iter().copied().find(|Each| Each.Name == Step.Name)
+
 			{
 				if Folded.Parameter.is_empty() {
 					return Err(format!(
 						"shape `{}` has no parameter to bind the pipe input",
+
 						Step.Name
 					));
 				}
@@ -162,6 +169,7 @@ impl Folder<'_> {
 						"shape `{}` expects {Expected} arguments after the \
 						 input, got {}",
 						Step.Name,
+
 						Step.Argument.len()
 					));
 				}
@@ -170,11 +178,13 @@ impl Folder<'_> {
 
 				let mut Argument_List:Vec<(String, Vec<Piece>)> = vec![(
 					Folded.Parameter[0].clone(),
+
 					Strip_Paren::Fn(&Accumulator),
 				)];
 
 				for (Parameter, Value) in
 					Folded.Parameter.iter().skip(1).zip(Step.Argument.iter())
+
 				{
 					Argument_List
 						.push((Parameter.clone(), Argument::Fn(Value, Shape)));
@@ -184,6 +194,7 @@ impl Folder<'_> {
 			} else {
 				return Err(format!(
 					"shape `{}` pipes into unknown atom or shape `{}`",
+
 					Shape.Name, Step.Name
 				));
 			}

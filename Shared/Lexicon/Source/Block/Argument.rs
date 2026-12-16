@@ -18,6 +18,7 @@ use crate::Piece::{Kind, Leaf, Normalize, Piece};
 
 /// Split a parenthesised argument list on top-level commas.
 pub fn Fn(Pieces:&[Piece]) -> Vec<Vec<Piece>> {
+
 	let mut Output = Vec::new();
 
 	let mut Current = Vec::new();
@@ -25,6 +26,7 @@ pub fn Fn(Pieces:&[Piece]) -> Vec<Vec<Piece>> {
 	for Each in Pieces {
 		match Each {
 			Piece::Leaf(Leaf)
+
 				if Leaf.Text == "," && Leaf.Kind != Kind::Ident =>
 			{
 				Output.push(Normalize(&Current));

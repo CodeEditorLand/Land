@@ -23,6 +23,7 @@
 use std::path::{Path, PathBuf};
 
 use FactoryMacro::T;
+
 use rayon::prelude::*;
 
 use crate::Model;
@@ -111,6 +112,7 @@ Recipes! {
 
 /// Render one projection by recipe from the store's tables.
 fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
+
 	let Text = match Recipe {
 		Recipe::Routes => {
 			let Rows = T!(crate::Route::Read(Store) |> Default);
@@ -129,20 +131,28 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 
 			let (Rails, _) = crate::Rail::Reduce(
 				&Capabilities,
+
 				&Compositions,
+
 				&Routes,
+
 				&Active.Composition,
+
 				&[],
 			)
 			.unwrap_or((Vec::new(), Vec::new()));
 
 			match Compositions.iter().find(|Each| Each.Id == Active.Composition)
+
 			{
 				Some(Composition) => {
 					let Manifest = crate::Manifest::Derive_From_Rails(
 						Composition,
+
 						&Rails,
+
 						&Capabilities,
+
 						&Routes,
 					);
 
@@ -345,6 +355,7 @@ pub fn Fn(
 
 	Dir:&Path,
 ) -> Result<Vec<PathBuf>, String> {
+
 	if Element == "All" || Element == "all" {
 		let mut All:Vec<PathBuf> = Vec::new();
 
@@ -360,6 +371,7 @@ pub fn Fn(
 	if !ModelDir.is_dir() {
 		return Err(format!(
 			"element `{Element}` has no Model directory at {}",
+
 			ModelDir.display()
 		));
 	}
@@ -423,6 +435,7 @@ pub fn Fn(
 /// Discover the Elements from Cargo's own workspace manifest: the members of
 /// `<Root>/Cargo.toml` whose crate directory holds a projector-owned `Model/`.
 fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
+
 	let Manifest = Root.join("Cargo.toml");
 
 	let Text =
@@ -436,6 +449,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 			.get("workspace")
 			.and_then(|Each| Each.get("members"))
 			.and_then(|Each| Each.as_array()),
+
 		format!("{}: no [workspace] members", Manifest.display())
 	))?;
 
@@ -469,6 +483,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 					let Path = Each.path();
 
 					T!(Extension(Path)) != Some("md")
+
 						|| Recipe_Of(
 							Path.file_stem()
 								.and_then(|Each| Each.to_str())
@@ -497,6 +512,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 
 /// Record the run as a Receipt: the digest of every file the run wrote.
 fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
+
 	if Files.is_empty() {
 		return;
 	}
@@ -544,6 +560,7 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 
 	if let Err(Why) =
 		crate::Receipt::Write_With(Store, &[Row], "store:project", &Projection)
+
 	{
 		eprintln!("store: receipt refused: {Why}");
 	}

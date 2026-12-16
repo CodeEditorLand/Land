@@ -9,6 +9,7 @@
 use Store::{Delta, State};
 
 fn Start() -> State::Type {
+
 	State::Type {
 		Family:String::from("Document"),
 
@@ -41,6 +42,7 @@ fn Step(
 
 	DirtyTo:bool,
 ) -> Delta::Type {
+
 	Delta::Type {
 		State:Start().Key(),
 
@@ -62,6 +64,7 @@ fn Step(
 
 #[test]
 fn replay_edit_dirty_save_clean() {
+
 	let mut One = Start();
 
 	// edit: v1 -> v2, content changes, dirty.
@@ -100,6 +103,7 @@ fn replay_edit_dirty_save_clean() {
 
 #[test]
 fn a_delta_must_advance_its_version() {
+
 	let Same = Step(1, 1, "d0", "d1", true);
 
 	assert!(Delta::Validate(std::path::Path::new(""), &Same).is_err());
@@ -107,6 +111,7 @@ fn a_delta_must_advance_its_version() {
 
 #[test]
 fn replay_derives_the_delta_rows_and_final_state() {
+
 	let Start = Start();
 
 	let Steps = vec![
@@ -131,6 +136,7 @@ fn replay_derives_the_delta_rows_and_final_state() {
 
 			Dirty:true,
 		},
+
 		State::Step {
 			VersionTo:3,
 

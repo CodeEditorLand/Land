@@ -39,6 +39,7 @@
 //!   name any Element should carry.
 
 use proc_macro2::TokenStream;
+
 use quote::quote;
 
 use crate::Poll::Need;
@@ -49,6 +50,7 @@ use crate::Poll::Need;
 /// `Notice` renders the same tokens to text. Both consumers get the same shape
 /// by construction, not by a test keeping two copies in step.
 pub fn Tokens(Element:&str, Needs:&[Need]) -> Result<TokenStream, String> {
+
 	if Element.is_empty() {
 		return Err(String::from(
 			"a Notice needs an element: an unnamed Notice cannot be asked for",
@@ -56,6 +58,7 @@ pub fn Tokens(Element:&str, Needs:&[Need]) -> Result<TokenStream, String> {
 	}
 
 	if Element.contains('"') || Element.contains('\\') || Element.contains('\n')
+
 	{
 		return Err(format!(
 			"element `{Element}` cannot be emitted into a string literal"
@@ -117,6 +120,7 @@ pub fn Tokens(Element:&str, Needs:&[Need]) -> Result<TokenStream, String> {
 /// The text is the same tokens `Tokens` gives the proc macro, rendered by
 /// `prettyplease` - so a projection and a macro expansion cannot disagree.
 pub fn Notice(Element:&str, Needs:&[Need]) -> Result<String, String> {
+
 	let Tokens = Tokens(Element, Needs)?;
 
 	let File:syn::File = syn::parse2(Tokens).map_err(|Each| {

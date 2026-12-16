@@ -31,6 +31,7 @@ use std::path::Path;
 /// variant-specific consumer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Need<'a> {
+
 	pub From:&'a str,
 
 	pub Kind:&'a str,
@@ -41,6 +42,7 @@ pub struct Need<'a> {
 /// What the store says about one Element's needs.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Readiness {
+
 	/// True when every need is satisfied.
 	pub Ready:bool,
 
@@ -55,6 +57,7 @@ pub struct Readiness {
 
 /// Poll the store for one Element's needs.
 pub fn Fn(Store:&Path, Needs:&[Need<'_>]) -> Result<Readiness, String> {
+
 	// One reader for the whole crate: `Poll` decides nothing about the table's
 	// shape.
 	let Artefacts = crate::Ask::Fn(Store)?;
@@ -104,6 +107,7 @@ pub fn Fn(Store:&Path, Needs:&[Need<'_>]) -> Result<Readiness, String> {
 /// `Publish` wrote it relative to - so a record can be read from wherever the
 /// consumer runs.
 fn Verify(Store:&Path, One:&crate::Publish::Published) -> Result<(), String> {
+
 	let Path = crate::Address::Locate(Store, &One.At)?;
 
 	let Actual = crate::Publish::Digest(&Path)
@@ -114,7 +118,9 @@ fn Verify(Store:&Path, One:&crate::Publish::Published) -> Result<(), String> {
 
 		return Err(format!(
 			"digest mismatch: record {}, bytes {}",
+
 			Short(&One.Digest),
+
 			Short(&Actual)
 		));
 	}

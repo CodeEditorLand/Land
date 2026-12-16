@@ -82,6 +82,7 @@ macro_rules! Rows {
 }
 
 fn Defaults_Decl() -> Vec<Type> {
+
 	Rows! {
 		("Tree::Derive", "Store", "Reduce", &["Service", "Channel", "Proxy", "Schema", "Command", "Condition", "Event", "StateFamily", "Keybinding", "ExtensionPoint", "Menu"], &["Tree"]),
 
@@ -114,6 +115,7 @@ fn Defaults_Decl() -> Vec<Type> {
 /// refused by name, naming its Element and Kind; an id the table does not know
 /// is refused too.
 pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
+
 	match Id {
 		"Tree::Derive" => {
 			let Rows = crate::Tree::Derive(Store)?;
@@ -126,6 +128,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 					.map(|Each| {
 						format!(
 							"{}|{}|{}",
+
 							Each.Id, Each.Element, Each.Services
 						)
 					})
@@ -138,7 +141,9 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			Ok(format!(
 				"derive Tree::Derive -> {} tree(s), reduction {:?}",
+
 				Rows.len(),
+
 				Seq
 			))
 		},
@@ -160,8 +165,11 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let Seq = crate::Reduction::Append(
 				Store,
+
 				"Capability::Derive",
+
 				&Digest,
+
 				&[],
 			)?;
 
@@ -169,6 +177,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				"derive Capability::Derive -> {} capability(ies), reduction \
 				 {:?}",
 				Rows.len(),
+
 				Seq
 			))
 		},
@@ -186,6 +195,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 					.map(|Each| {
 						format!(
 							"{}|{}|{}|{}",
+
 							Each.Id, Each.Rail, Each.Consumer, Each.Detail
 						)
 					})
@@ -195,8 +205,11 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let Seq = crate::Reduction::Append(
 				Store,
+
 				"Subscription::Derive",
+
 				&Digest,
+
 				&[],
 			)?;
 
@@ -204,6 +217,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				"derive Subscription::Derive -> {} subscription(s), reduction \
 				 {:?}",
 				Rows.len(),
+
 				Seq
 			))
 		},
@@ -219,9 +233,13 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 					.map(|Each| {
 						format!(
 							"{}|{}|{}|{}",
+
 							Each.Family,
+
 							Each.Discovered,
+
 							Each.Implemented,
+
 							Each.Gap
 						)
 					})
@@ -231,14 +249,19 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let Seq = crate::Reduction::Append(
 				Store,
+
 				"Position::Derive",
+
 				&Digest,
+
 				&[],
 			)?;
 
 			Ok(format!(
 				"derive Position::Derive -> {} family(ies), reduction {:?}",
+
 				Rows.len(),
+
 				Seq
 			))
 		},
@@ -256,9 +279,13 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let (Rails, Touches) = crate::Rail::Reduce(
 				&Capabilities,
+
 				&Compositions,
+
 				&Routes,
+
 				&Active.Composition,
+
 				&Existing,
 			)?;
 
@@ -281,8 +308,11 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let Seq = crate::Reduction::Append(
 				Store,
+
 				"Rail::Reduce",
+
 				&Digest,
+
 				&Touch_Keys,
 			)?;
 
@@ -290,7 +320,9 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				"reduce Rail::Reduce -> {} rail(s), {} touch(es), reduction \
 				 {:?}",
 				Rails.len(),
+
 				Touches.len(),
+
 				Seq
 			))
 		},
@@ -307,16 +339,23 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				.map(|One| -> Result<crate::Manifest::Type, String> {
 					let (Rails, _) = crate::Rail::Reduce(
 						&Capabilities,
+
 						&Compositions,
+
 						&Routes,
+
 						&One.Id,
+
 						&[],
 					)?;
 
 					Ok(crate::Manifest::Derive_From_Rails(
 						One,
+
 						&Rails,
+
 						&Capabilities,
+
 						&Routes,
 					))
 				})
@@ -330,8 +369,11 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 					.map(|Each| {
 						format!(
 							"{}|{}|{}",
+
 							Each.Composition,
+
 							Each.Included.join(","),
+
 							Each.Forbidden.join(",")
 						)
 					})
@@ -341,8 +383,11 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let Seq = crate::Reduction::Append(
 				Store,
+
 				"Manifest::Derive_From_Rails",
+
 				&Digest,
+
 				&[],
 			)?;
 
@@ -350,6 +395,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				"reduce Manifest::Derive_From_Rails -> {} manifest(s), \
 				 reduction {:?}",
 				Manifests.len(),
+
 				Seq
 			))
 		},
@@ -370,16 +416,22 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let mut Out = format!(
 				"reduce Check::Run -> {} diagnostic(s), reduction {:?}",
+
 				Diagnostics.len(),
+
 				Seq
 			);
 
 			for Each in &Diagnostics {
 				Out.push_str(&format!(
 					"\n{}[{}]: {} at {}",
+
 					Each.Severity.to_lowercase(),
+
 					Each.Check,
+
 					Each.Message,
+
 					Each.Subject
 				));
 			}
@@ -410,7 +462,9 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				"derive Keys::Collect -> {} key(s) in {} families, reduction \
 				 {:?}",
 				Rows.len(),
+
 				Families.len(),
+
 				Seq
 			))
 		},
@@ -438,8 +492,11 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let Seq = crate::Reduction::Append(
 				Store,
+
 				"Feature::Derive",
+
 				&Digest,
+
 				&[],
 			)?;
 
@@ -447,8 +504,11 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				"derive Feature::Derive -> {} feature(s), {} hole(s) [{}], \
 				 reduction {:?}",
 				Rows.len(),
+
 				Holes.len(),
+
 				Holes.join(", "),
+
 				Seq
 			))
 		},
@@ -463,7 +523,9 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			} else {
 				Ok(format!(
 					"reduce Cascade::Run -> {} step(s): {}",
+
 					Steps.len(),
+
 					Steps.join(", ")
 				))
 			}

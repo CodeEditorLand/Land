@@ -22,11 +22,13 @@
 //!   message.
 
 use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};
+
 use Lexicon::Piece::Piece;
 
 /// One field of a declaration: a name and its literal/token text.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Binding {
+
 	pub Name:String,
 
 	pub Value:String,
@@ -35,6 +37,7 @@ pub struct Binding {
 /// One authored declaration: an open kind, a name and its fields.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Declaration {
+
 	pub Kind:String,
 
 	pub Name:String,
@@ -44,6 +47,7 @@ pub struct Declaration {
 
 /// Every `Declare!` block in one source string, in source order.
 pub fn All(Source:&str) -> Result<Vec<Declaration>, String> {
+
 	let Stream =
 		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 
@@ -64,6 +68,7 @@ pub fn All(Source:&str) -> Result<Vec<Declaration>, String> {
 
 /// Parse one `Kind Name { Field: value, ... }` body.
 pub fn Parse(Pieces:&[Piece]) -> Result<Declaration, String> {
+
 	let Significant:Vec<&Piece> = Pieces
 		.iter()
 		.filter(|Each| {
@@ -112,6 +117,7 @@ pub fn Parse(Pieces:&[Piece]) -> Result<Declaration, String> {
 
 /// Parse comma-separated `Name: value` fields inside the braces.
 fn Parse_Fields(Pieces:&[Piece]) -> Result<Vec<Binding>, String> {
+
 	let mut Field = Vec::new();
 
 	let mut Index = 0usize;
@@ -191,6 +197,7 @@ fn Parse_Fields(Pieces:&[Piece]) -> Result<Vec<Binding>, String> {
 
 /// Collect every `Declare ! { ... }` group in a token stream.
 fn Collect(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
+
 	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();
 
 	let mut Index = 0usize;

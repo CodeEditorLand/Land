@@ -25,8 +25,11 @@
 //!   shape.
 
 use proc_macro::TokenStream;
+
 use quote::quote;
+
 use FactoryMacro::T;
+
 use syn::{
 	LitStr,
 	parse::{Parse, ParseStream},
@@ -41,6 +44,7 @@ use syn::{
 /// Expands to `pub const Services:&[&str]` and `pub fn Known(Id:&str) -> bool`.
 #[proc_macro]
 pub fn Services(Input:TokenStream) -> TokenStream {
+
 	let Path:LitStr = match syn::parse::<LitStr>(Input) {
 		Ok(Each) => Each,
 
@@ -73,6 +77,7 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 	if Ids.is_empty() {
 		return syn::Error::new(
 			Path.span(),
+
 			"the Service table declares no identifiers",
 		)
 		.to_compile_error()
@@ -93,12 +98,14 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 
 /// One `Notice!` request: the store and the Element whose claims are expanded.
 struct Request {
+
 	Store:LitStr,
 
 	Element:LitStr,
 }
 
 impl Parse for Request {
+
 	fn parse(Input:ParseStream) -> syn::Result<Self> {
 		let Store:LitStr = Input.parse()?;
 
@@ -122,6 +129,7 @@ impl Parse for Request {
 /// names the store and its own identity, not its needs.
 #[proc_macro]
 pub fn Notice(Input:TokenStream) -> TokenStream {
+
 	let Request = match syn::parse::<Request>(Input) {
 		Ok(Each) => Each,
 
@@ -178,6 +186,7 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 
 /// Resolve a store path relative to the calling crate's manifest directory.
 fn Locate(Path:&str) -> Result<std::path::PathBuf, String> {
+
 	let Root = T!(
 		std::env::var("CARGO_MANIFEST_DIR")
 			|> Context("CARGO_MANIFEST_DIR is not set")
@@ -196,23 +205,37 @@ mod Requirements_Test {
 	const Specs:&[(&str, &str, &str, &str, &str)] = &[
 		(
 			"Services_Expand",
+
 			"Shared/Facts::Services",
+
 			"Expands_From_Snapshot",
+
 			"const Services + Known from the Service table",
+
 			"cargo test -p Rest --test Facts",
 		),
+
 		(
 			"Notice_Expand",
+
 			"Shared/Facts::Notice",
+
 			"Expands_From_Claims",
+
 			"Notice module from the Element's Claim rows",
+
 			"cargo test -p Rest --test Facts",
 		),
+
 		(
 			"Snapshot_Once",
+
 			"Shared/Facts",
+
 			"Reads_One_Snapshot",
+
 			"Store::Snapshot::Load, not per-table opens",
+
 			"cargo test -p Store",
 		),
 	];
