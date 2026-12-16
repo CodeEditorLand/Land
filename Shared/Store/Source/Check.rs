@@ -1695,6 +1695,18 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
+	// Every recorded round names its input digest and state hash.
+	for Round in crate::Round::Read(Store).unwrap_or_default() {
+		if Round.Input.is_empty() || Round.State.is_empty() {
+			Out.push(One(
+				"Every_Round_Names_Input_And_State",
+				&Round.Round.to_string(),
+				"Error",
+				"round is missing its input digest or state hash",
+			));
+		}
+	}
+
 	// A tool is a replayable helper: the tables it names must exist.
 	let Known_Tables:std::collections::BTreeSet<String> = crate::Family::All()
 		.iter()
