@@ -515,6 +515,41 @@ fn the_store_requirements_projection_is_current() {
 }
 
 #[test]
+fn a_json_cell_with_spaces_renders_as_inline_code() {
+	let Rows = vec![serde_json::json!({
+		"Id": "motif-probe",
+		"Subject": "probe",
+		"Kind": "FactKind",
+		"Phase": "review",
+		"Score": 0,
+		"Why": "proposed during review",
+		"Evidence": ["count=15 modules=5 sample=vs/file.ts:89"],
+		"Gate": "Rest-facts",
+		"Status": "Proposed",
+		"Tool": "",
+		"Input": "",
+		"Output": "",
+	})];
+
+	let Text = Store::Model::Family(
+		"Store",
+		"working-tree",
+		&Store::Candidate::Descriptor(),
+		&Rows,
+	);
+
+	assert!(
+		Text.contains("`[\"count=15 modules=5 sample=vs/file.ts:89\"]`"),
+		"a JSON cell with spaces is inline code: {Text}"
+	);
+
+	assert!(
+		Text.contains("| proposed during review |"),
+		"prose stays plain: {Text}"
+	);
+}
+
+#[test]
 fn manifest_verify_names_leaks() {
 	let Dir = std::env::temp_dir()
 		.join(format!("land-manifest-verify-probe-{}", std::process::id()));

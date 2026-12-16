@@ -3,7 +3,7 @@
 # Store - References
 
 revision: `working-tree`
-digest: `a154191a90fa1ed54b16118d3d8e2bde6ace0fa919bff07725054e37ecff63a3`
+digest: `84811d3991dcab82837df5bd24149853e799b463c5a6dc00c4d318580a490cdd`
 
 | Id | Source | Concepts | Family |
 |---|---|---|---|
@@ -11,6 +11,6 @@ digest: `a154191a90fa1ed54b16118d3d8e2bde6ace0fa919bff07725054e37ecff63a3`
 | `foldkit` | `foldkit` | `["model","update","view"]` | `State` |
 | `oxc` | `oxc` | `["AST","Visit","parser"]` | `Schema` |
 | `ratatui` | `ratatui` | `["terminal","widget","render"]` | `Terminal` |
-| `spacetime` | `SpacetimeDB` | ["table","reducer","subscription","deep-core style","assertions"] | `Reducer` |
+| `spacetime` | `SpacetimeDB` | `["table","reducer","subscription","deep-core style","assertions"]` | `Reducer` |
 | `tauri-docs` | `tauri-docs` | `["window","command","state"]` | `Route` |
-| `xstate` | `xstate` | ["statechart","actor","transition","guard","final state"] | `StateFamily` |
+| `xstate` | `xstate` | `["statechart","actor","transition","guard","final state"]` | `StateFamily` |
