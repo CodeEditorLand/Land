@@ -133,17 +133,35 @@ fn Render_Cells(
 					return String::from("-");
 				}
 
-				// The `When` column is a comma-separated expression: it is
-				// broken after each `(` and `,` and indented per nesting
-				// level, then rendered as inline code with `<br>` line
-				// breaks and `&nbsp;` indentation (GitHub-safe). It reads
-				// the raw text so source line breaks and `//` comments
+				// The `When` and `Key` columns are expressions: broken at
+				// `(` and `,` (and `|` for a chord) and indented per
+				// nesting level, then rendered as inline code with `<br>`
+				// line breaks and `&nbsp;` indentation (GitHub-safe). They
+				// read the raw text so source line breaks and `//` comments
 				// survive.
-				if Headers.get(Index).copied() == Some("When") {
-					return When_Lines(Raw)
+				let Column = Headers.get(Index).copied();
+
+				if Column == Some("When") || Column == Some("Key") {
+					let Lines = match Column {
+						Some("Key") => Key_Lines(Raw),
+
+						_ => When_Lines(Raw),
+					};
+
+					return Lines
 						.iter()
 						.map(|(Level, Line)| {
-							let Pad = "&nbsp;".repeat(Level * 4);
+							// A chord's continuation (`| ...`) sits one
+							// tab deeper than the part it continues.
+							let Depth = match Column == Some("Key")
+								&& Line.starts_with('|')
+							{
+								true => *Level + 1,
+
+								false => *Level,
+							};
+
+							let Pad = "&nbsp;".repeat(Depth * 4);
 
 							let Escaped = Line.replace('|', "\\|");
 
@@ -270,6 +288,18 @@ fn Plain(Text:&str) -> String {
 /// Quoted text is copied verbatim; a `//` comment runs to the end of its line
 /// unsplit; a source line break starts a new line at the current level.
 fn When_Lines(Text:&str) -> Vec<(usize, String)> {
+	Expression_Lines(Text, false)
+}
+
+/// Break one `Key` expression into `(level, text)` lines: the `When` rules,
+/// plus a chord's `|` starts a new line at the current level so each key
+/// part sits on its own indented line.
+fn Key_Lines(Text:&str) -> Vec<(usize, String)> {
+	Expression_Lines(Text, true)
+}
+
+/// The expression line breaker behind `When_Lines` and `Key_Lines`.
+fn Expression_Lines(Text:&str, Break_Pipe:bool) -> Vec<(usize, String)> {
 	let mut Lines:Vec<(usize, String)> = Vec::new();
 
 	let mut Level = 0usize;
@@ -372,6 +402,12 @@ fn When_Lines(Text:&str) -> Vec<(usize, String)> {
 				Current.push(',');
 
 				Flush(&mut Lines, Level, &mut Current);
+			},
+
+			'|' if Break_Pipe => {
+				Flush(&mut Lines, Level, &mut Current);
+
+				Current.push('|');
 			},
 
 			')' => {

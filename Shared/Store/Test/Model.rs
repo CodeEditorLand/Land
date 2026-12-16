@@ -576,6 +576,26 @@ fn a_plain_cell_escapes_html_and_when_keeps_comments() {
 }
 
 #[test]
+fn a_key_chord_is_broken_and_indented() {
+	let Text = Store::Model::Render(
+		"Store",
+		"Probe",
+		"working-tree",
+		&["Key"],
+		&[vec![String::from(
+			"KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.LeftArrow",
+		)]],
+	);
+
+	assert!(
+		Text.contains(
+			"`KeyMod.CtrlCmd`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\\| KeyMod.Shift`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\\| KeyCode.LeftArrow`"
+		),
+		"a chord breaks one key part per indented line: {Text}"
+	);
+}
+
+#[test]
 fn manifest_verify_names_leaks() {
 	let Dir = std::env::temp_dir()
 		.join(format!("land-manifest-verify-probe-{}", std::process::id()));
