@@ -95,30 +95,31 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 				|Key:&str| -> String { T!(Texted(Item, Key, "")).to_string() };
 
 			let Probe:Vec<String> = T!(Item
-				.get("probe")
-				.and_then(::serde_json::Value::as_array)
+				|> Key("probe")
+				|> Listed
 				|> Map(|Each| {
-					Each.iter()
-						.filter_map(|One| One.as_str().map(String::from))
-						.collect()
+					T!(
+						Each
+							|> Iterate
+							|> Filtered_Map(|One| One.as_str().map(String::from))
+							|> Collect
+					)
 				})
 				|> Default);
 
-			let mut Installers:Vec<String> = Item
-				.get("installers")
-				.and_then(|Each| Each.as_object())
-				.map(|Each| {
-					Each.iter()
-						.map(|(Platform, Command)| {
-							format!(
-								"{}={}",
-								Platform,
-								Command.as_str().unwrap_or_default()
-							)
-						})
-						.collect()
+			let mut Installers:Vec<String> = T!(Item
+				|> Key("installers")
+				|> Objected
+				|> Map(|Each| {
+					T!(Each |> Mapped(|(Platform, Command)| {
+						format!(
+							"{}={}",
+							Platform,
+							Command.as_str().unwrap_or_default()
+						)
+					}))
 				})
-				.unwrap_or_default();
+				|> Default);
 
 			Installers.sort();
 
