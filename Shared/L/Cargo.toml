@@ -1,0 +1,15 @@
+[package]
+name = "L"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "L"
+path = "Source/Library.rs"
+proc-macro = true
+
+[dependencies]
+Lexicon = { path = "../Lexicon" }
+proc-macro2 = { workspace = true }
+quote = { workspace = true }
+syn = { workspace = true, features = ["parsing"] }

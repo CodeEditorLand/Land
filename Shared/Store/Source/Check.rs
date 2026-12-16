@@ -192,6 +192,8 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Turn_Chain_Consistent", "Shared/Store::Turn", &["Turn"], "each session's Model turns form a contiguous sequence from 1 with recorded input and output digests"),
 
 		("Mining_Replay", "Shared/Store::Turn", &["Turn", "Candidate"], "every mine turn's written candidates exist in the Candidate table"),
+
+		("Every_Motif_Is_Claimed_Or_Decided", "Shared/Store::Mined", &["Mined", "Decision"], "every mined motif is claimed or has an Ignore decision: no silent unclaimed motif"),
 	};
 
 	Out.extend(Derive());
@@ -1724,6 +1726,26 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					"turn sequence is not contiguous from 1 or a digest is missing",
 				));
 			}
+		}
+	}
+
+	// Every mined motif is claimed or explicitly ignored: the catalogue has no
+	// silent unclaimed entry.
+	let Ignored:std::collections::BTreeSet<String> = crate::Decision::Read(Store)
+		.unwrap_or_default()
+		.into_iter()
+		.filter(|Each| Each.Kind == "Ignore")
+		.map(|Each| Each.Subject)
+		.collect();
+
+	for Motif in crate::Mined::Read(Store).unwrap_or_default() {
+		if !Motif.Claimed && !Ignored.contains(&Motif.Motif) {
+			Out.push(One(
+				"Every_Motif_Is_Claimed_Or_Decided",
+				&Motif.Motif,
+				"Error",
+				"mined motif is neither claimed nor ignored",
+			));
 		}
 	}
 
