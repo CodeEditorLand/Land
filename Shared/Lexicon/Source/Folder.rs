@@ -1,67 +1,57 @@
-//! # Folder: fold a shape into its template
+//! # Lexicon::Folder: fold a shape into its template
 //!
 //! ## What this is
 //!
-//! The recursive resolver behind `L!`: a shape's body is a template or a pipe
-//! of atoms and shapes, and a pipe step that names a shape folds that shape's
-//! first parameter onto the accumulated input and its remaining parameters
-//! onto the step's arguments.
+//! Resolves a shape's body into one template of pieces: a `quote { ... }`
+//! body as written, or a pipe of atoms and shapes composed left to right with
+//! `#Input` / `#Param` holes substituted at every step.
 //!
 //! ## Why it exists
 //!
-//! The definition language is compositional (`Owned = Value |> Texted(Key,
-//! Fallback) |> Genic`). One folder resolves every reference at compile time,
-//! refuses a cycle with its path and caps the fold depth, so the emitted
-//! tokens are a pure function of the declaration block.
+//! A shape may be written in terms of other shapes; folding them at compile
+//! time gives one template per shape and refuses cycles and deep chains with
+//! a named path. The substitution helpers (`Substitute`, `Argument`,
+//! `Strip_Paren`, `Hole`) live here because the folder is their only caller.
 //!
 //! ## What it refuses
 //!
 //! - A pipe that does not start with a parameter.
 //! - An unknown atom or shape in a pipe.
 //! - A step with the wrong number of arguments.
-//! - A shape that folds into itself (the error names the path), or a fold
-//!   deeper than 64.
-//!
-//! Implementation detail: `Max_Depth`, `Resolve` and `Compose` are the
-//! folder's own; `Fold` is the entry `Global` and `Local` call.
+//! - A shape that folds into itself, or deeper than 64.
 
-use proc_macro2::TokenStream as Stream;
-use quote::quote;
+use syntax::SyntaxKind;
 
-use crate::{
-	Argument::Fn as Argument,
-	Declaration::{Body, Declaration, Step},
-	Hole::Fn as Hole,
-	StripParen::Fn as Strip_Paren,
-	Substitute::Fn as Substitute,
-};
+use crate::Block::{Body, Declaration, Step};
+use crate::Piece::{Delimiter, Group, Leaf, Normalize, Piece, Trim};
+use crate::Render;
 
 /// The deepest shape-of-shapes fold the compiler follows.
 const Max_Depth:usize = 64;
 
-/// Resolve a block's shapes against its atoms, folding shape steps
-/// recursively until atoms and templates produce the tokens.
-pub(crate) struct Folder<'a> {
-	pub(crate) Atom:&'a [Declaration],
+/// Resolve a block's shapes against its atoms.
+pub struct Folder<'a> {
+	/// The atom declarations.
+	pub Atom:&'a [Declaration],
 
-	pub(crate) Shape:&'a [&'a Declaration],
+	/// The shape declarations, in `ID` order.
+	pub Shape:&'a [&'a Declaration],
 }
 
 impl Folder<'_> {
 	/// The template of one shape, composed from atoms and shapes.
-	pub(crate) fn Fold(&self, Shape:&Declaration) -> Result<Stream, String> {
+	pub fn Fold(&self, Shape:&Declaration) -> Result<Vec<Piece>, String> {
 		self.Resolve(Shape, &mut Vec::new())
 	}
 
-	/// Compose a shape, refusing a cycle by path and a fold beyond the cap.
 	fn Resolve(
 		&self,
 
 		Shape:&Declaration,
 
 		Stack:&mut Vec<String>,
-	) -> Result<Stream, String> {
-		let Name = Shape.Name.to_string();
+	) -> Result<Vec<Piece>, String> {
+		let Name = Shape.Name.clone();
 
 		if Stack.iter().any(|Each| Each == &Name) {
 			let mut Path = Stack.clone();
@@ -93,7 +83,6 @@ impl Folder<'_> {
 		Output
 	}
 
-	/// Compose a pipe of atoms and shapes into one template.
 	fn Compose(
 		&self,
 
@@ -102,7 +91,7 @@ impl Folder<'_> {
 		Step_List:&[Step],
 
 		Stack:&mut Vec<String>,
-	) -> Result<Stream, String> {
+	) -> Result<Vec<Piece>, String> {
 		let Some(First) = Step_List.first() else {
 			return Err(format!("shape `{}` has an empty pipe", Shape.Name));
 		};
@@ -114,44 +103,34 @@ impl Folder<'_> {
 			));
 		}
 
-		let First_Name = First.Name.to_string();
-
-		if !Shape.Parameter.iter().any(|Each| Each.to_string() == First_Name) {
+		if !Shape.Parameter.iter().any(|Each| Each == &First.Name) {
 			return Err(format!(
-				"pipe of `{}` must start with a parameter, got `{First_Name}`",
-				Shape.Name
+				"pipe of `{}` must start with a parameter, got `{}`",
+				Shape.Name, First.Name
 			));
 		}
 
-		let First_Hole = Hole(&First.Name);
+		let mut Accumulator = vec![Piece::Group(Group {
+			Delimiter:Delimiter::Parenthesis,
 
-		let mut Accumulator = quote! { ( #First_Hole ) };
+			Pieces:Hole(&First.Name),
+		})];
 
 		for Step in &Step_List[1..] {
-			let Step_Name = Step.Name.to_string();
-
 			if let Some(Atom) = self.Atom.iter().find(|Each| {
 				Each.Name == Step.Name
 					&& Each.Parameter.len() == Step.Argument.len()
 			}) {
-				if Atom.Parameter.len() != Step.Argument.len() {
-					return Err(format!(
-						"atom `{Step_Name}` expects {} arguments, got {}",
-						Atom.Parameter.len(),
-						Step.Argument.len()
-					));
-				}
-
 				let Body::Template(Template) = &Atom.Body else {
 					unreachable!()
 				};
 
-				let Argument_List:Vec<(String, Stream)> = Atom
+				let Argument_List:Vec<(String, Vec<Piece>)> = Atom
 					.Parameter
 					.iter()
 					.zip(Step.Argument.iter())
 					.map(|(Parameter, Value)| {
-						(Parameter.to_string(), Argument(Value, Shape))
+						(Parameter.clone(), Argument(Value, Shape))
 					})
 					.collect();
 
@@ -162,8 +141,8 @@ impl Folder<'_> {
 			{
 				if Folded.Parameter.is_empty() {
 					return Err(format!(
-						"shape `{Step_Name}` has no parameter to bind the \
-						 pipe input"
+						"shape `{}` has no parameter to bind the pipe input",
+						Step.Name
 					));
 				}
 
@@ -171,36 +150,187 @@ impl Folder<'_> {
 
 				if Step.Argument.len() != Expected {
 					return Err(format!(
-						"shape `{Step_Name}` expects {Expected} arguments \
-						 after the input, got {}",
+						"shape `{}` expects {Expected} arguments after the \
+						 input, got {}",
+						Step.Name,
 						Step.Argument.len()
 					));
 				}
 
 				let Template = self.Resolve(Folded, Stack)?;
 
-				let mut Argument_List:Vec<(String, Stream)> = vec![(
-					Folded.Parameter[0].to_string(),
+				let mut Argument_List:Vec<(String, Vec<Piece>)> = vec![(
+					Folded.Parameter[0].clone(),
 					Strip_Paren(&Accumulator),
 				)];
 
 				for (Parameter, Value) in
 					Folded.Parameter.iter().skip(1).zip(Step.Argument.iter())
 				{
-					Argument_List
-						.push((Parameter.to_string(), Argument(Value, Shape)));
+					Argument_List.push((
+						Parameter.clone(),
+						Argument(Value, Shape),
+					));
 				}
 
-				Accumulator =
-					Substitute(&Template, &Stream::new(), &Argument_List);
+				Accumulator = Substitute(&Template, &[], &Argument_List);
 			} else {
 				return Err(format!(
-					"shape `{}` pipes into unknown atom or shape `{Step_Name}`",
-					Shape.Name
+					"shape `{}` pipes into unknown atom or shape `{}`",
+					Shape.Name, Step.Name
 				));
 			}
 		}
 
 		Ok(Accumulator)
+	}
+}
+
+/// Build the `#Name` hole pieces a template interpolates.
+pub fn Hole(Name:&str) -> Vec<Piece> {
+	vec![
+		Piece::Leaf(Leaf::Punct("#")),
+		Piece::Leaf(Leaf::Ident(Name)),
+	]
+}
+
+/// Replace `#Input` and `#Param` holes in a template.
+pub fn Substitute(
+	Template:&[Piece],
+
+	Input:&[Piece],
+
+	Argument:&[(String, Vec<Piece>)],
+) -> Vec<Piece> {
+	let mut Output = Vec::new();
+
+	let mut Index = 0usize;
+
+	while Index < Template.len() {
+		match &Template[Index] {
+			Piece::Leaf(Leaf) if Leaf.Text == "#" => {
+				let mut Next = Index + 1;
+
+				loop {
+					match Template.get(Next) {
+						Some(Piece::Leaf(Leaf)) if Leaf.Trivia() => {
+							Next += 1;
+						},
+
+						_ => break,
+					}
+				}
+
+				if let Some(Piece::Leaf(Leaf)) = Template.get(Next) {
+					if Leaf.Kind == SyntaxKind::IDENT {
+						let Name = Leaf.Text.as_str();
+
+						if Name == "Input" {
+							Output.extend(Input.iter().cloned());
+
+							Index = Next + 1;
+
+							continue;
+						}
+
+						if let Some((_, Replacement)) =
+							Argument.iter().find(|(Each, _)| Each == Name)
+						{
+							Output.extend(Replacement.iter().cloned());
+
+							Index = Next + 1;
+
+							continue;
+						}
+					}
+				}
+
+				Output.push(Template[Index].clone());
+
+				Index += 1;
+			},
+
+			Piece::Group(Group) => {
+				Output.push(Piece::Group(crate::Piece::Group {
+					Delimiter:Group.Delimiter,
+
+					Pieces:Substitute(&Group.Pieces, Input, Argument),
+				}));
+
+				Index += 1;
+			},
+
+			Other => {
+				Output.push(Other.clone());
+
+				Index += 1;
+			},
+		}
+	}
+
+	Output
+}
+
+/// Drop one redundant outer parenthesis pair around an accumulated input.
+pub fn Strip_Paren(Input:&[Piece]) -> Vec<Piece> {
+	let Trimmed = Trim(Input);
+
+	if Trimmed.len() == 1 {
+		if let Piece::Group(Group) = &Trimmed[0] {
+			if Group.Delimiter == Delimiter::Parenthesis {
+				return Group.Pieces.clone();
+			}
+		}
+	}
+
+	Trimmed
+}
+
+/// Pass a pipe argument into a step: a shape parameter becomes a hole, any
+/// other expression passes through trimmed.
+pub fn Argument(Value:&[Piece], Shape:&Declaration) -> Vec<Piece> {
+	let Trimmed = Normalize(Value);
+
+	let Significant:Vec<&Piece> = Trimmed
+		.iter()
+		.filter(|Each| {
+			!matches!(Each, Piece::Leaf(Leaf) if Leaf.Trivia())
+		})
+		.collect();
+
+	if Significant.len() == 1 {
+		if let Piece::Leaf(Leaf) = Significant[0] {
+			if Leaf.Kind == SyntaxKind::IDENT
+				&& Shape.Parameter.iter().any(|Each| Each == &Leaf.Text)
+			{
+				return Hole(&Leaf.Text);
+			}
+		}
+	}
+
+	Trimmed
+}
+
+/// The composition text of a shape's body for the reference table.
+pub fn Composition(Body:&Body) -> String {
+	match Body {
+		Body::Template(_) => String::from("template"),
+
+		Body::Pipe(Step_List) => Step_List
+			.iter()
+			.map(|Step| {
+				let Argument:Vec<String> =
+					Step.Argument.iter().map(|Each| Render::Text(Each)).collect();
+
+				match Argument.is_empty() {
+					true => Step.Name.clone(),
+
+					false => {
+						format!("{}({})", Step.Name, Argument.join(", "))
+					},
+				}
+			})
+			.collect::<Vec<String>>()
+			.join(" |> "),
 	}
 }
