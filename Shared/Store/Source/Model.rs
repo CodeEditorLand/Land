@@ -166,7 +166,7 @@ fn When_Lines(Text:&str) -> Vec<(usize, String)> {
 
 	let mut Escaped = false;
 
-	let mut Flush = |Lines:&mut Vec<(usize, String)>,
+	let Flush = |Lines:&mut Vec<(usize, String)>,
 	                 Level:usize,
 	                 Current:&mut String| {
 		let Trim = Current.trim().to_string();
@@ -178,7 +178,9 @@ fn When_Lines(Text:&str) -> Vec<(usize, String)> {
 		Current.clear();
 	};
 
-	for Each in Text.chars() {
+	let mut Chars = Text.chars().peekable();
+
+	while let Some(Each) = Chars.next() {
 		if let Some(Open) = Quote {
 			Current.push(Each);
 
@@ -203,9 +205,24 @@ fn When_Lines(Text:&str) -> Vec<(usize, String)> {
 			'(' => {
 				Current.push('(');
 
-				Flush(&mut Lines, Level, &mut Current);
+				// An empty argument list stays inline: `negate()`.
+				let mut Look = Chars.clone();
 
-				Level += 1;
+				while Look.peek().is_some_and(|Next| Next.is_whitespace()) {
+					Look.next();
+				}
+
+				if Look.peek() == Some(&')') {
+					Chars = Look;
+
+					Chars.next();
+
+					Current.push(')');
+				} else {
+					Flush(&mut Lines, Level, &mut Current);
+
+					Level += 1;
+				}
 			},
 
 			',' => {
