@@ -23,6 +23,7 @@
 //!   is refused rather than silently runtime-gated.
 
 use FactoryMacro::T;
+
 Family! {
 
 	Capability,

@@ -29,9 +29,9 @@
 	dead_code
 )]
 
-use FactoryMacro::T;
-
 use std::{fmt, path::Path};
+
+use FactoryMacro::T;
 
 pub mod Rust;
 

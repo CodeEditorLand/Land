@@ -18,9 +18,7 @@
 //! - No `L!` block: named as a refusal.
 //! - A block that fails the definition grammar or the fold.
 
-use proc_macro2::{
-	Group as Pm_Group, TokenStream as Stream, TokenTree,
-};
+use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};
 
 use crate::{
 	Block::{Block, Fn as Parse_Block},
@@ -30,9 +28,8 @@ use crate::{
 
 /// Every `L!` block in one source file, compiled in source order.
 pub fn All(Source:&str) -> Result<Vec<Table>, String> {
-	let Stream = Source
-		.parse::<Stream>()
-		.map_err(|Why| format!("lex error: {Why}"))?;
+	let Stream =
+		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 
 	let mut Groups:Vec<Pm_Group> = Vec::new();
 
@@ -75,7 +72,8 @@ fn Collect(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
 	let mut Index = 0usize;
 
 	while Index < Tokens.len() {
-		let Is_L = matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "L");
+		let Is_L =
+			matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "L");
 
 		if Is_L && Index + 2 < Tokens.len() {
 			let Bang = matches!(&Tokens[Index + 1], TokenTree::Punct(Each) if Each.as_char() == '!');

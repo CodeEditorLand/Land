@@ -20,8 +20,9 @@
 //! - An absent record or Element: named, with the family list.
 //! - A key with no value: an explicit `eval: ... is absent`, never a guess.
 
-use FactoryMacro::T;
 use std::path::Path;
+
+use FactoryMacro::T;
 
 /// Evaluate one key to its value text.
 pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {

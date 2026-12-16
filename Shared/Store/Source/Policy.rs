@@ -23,8 +23,8 @@
 //!   (the resolved policy is `Maintain`'s `Policy::Load`, which merges defaults
 //!   over the partial file).
 
-
 use FactoryMacro::T;
+
 Family! {
 
 	Policy,
@@ -74,7 +74,8 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		return Ok(Vec::new());
 	};
 
-	let Value:serde_json::Value = T!(Context(serde_json::from_str(&Text), At.display()))?;
+	let Value:serde_json::Value =
+		T!(Context(serde_json::from_str(&Text), At.display()))?;
 
 	let Version = T!(Numbered(Value, "version", 0)) as u32;
 

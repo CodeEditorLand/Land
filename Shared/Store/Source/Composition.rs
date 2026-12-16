@@ -25,6 +25,7 @@
 //! - A row that does not decode: reported with its key, never skipped.
 
 use FactoryMacro::T;
+
 Family! {
 
 	Composition,

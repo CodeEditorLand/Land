@@ -10,6 +10,7 @@
 //! Declared through `Family!` (`Projection: "candidates"`).
 
 use FactoryMacro::T;
+
 Family! {
 
 	Candidate,

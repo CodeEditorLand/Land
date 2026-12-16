@@ -23,11 +23,14 @@
 
 use proc_macro::TokenStream;
 use proc_macro2::{
-	Ident as Pm_Ident, Literal as Pm_Literal, Punct as Pm_Punct,
-	Spacing as Pm_Spacing, Span, TokenStream as Stream,
+	Ident as Pm_Ident,
+	Literal as Pm_Literal,
+	Punct as Pm_Punct,
+	Spacing as Pm_Spacing,
+	Span,
+	TokenStream as Stream,
 };
 use quote::quote;
-
 use Lexicon::Piece::{From_Stream, Piece, To_Stream};
 
 mod Local;
@@ -95,7 +98,8 @@ fn Define(Pieces:&[Piece]) -> Result<Stream, String> {
 
 	if !Block.Local {
 		return Err(String::from(
-			"FactoryMacro::L! accepts only `L! { local ... }`; the shared lexicon lives in Factory::Definition",
+			"FactoryMacro::L! accepts only `L! { local ... }`; the shared \
+			 lexicon lives in Factory::Definition",
 		));
 	}
 

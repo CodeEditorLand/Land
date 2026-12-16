@@ -19,10 +19,9 @@
 //! - A stale projection: the test fails when the committed file no longer
 //!   matches.
 
-use FactoryMacro::T;
-
 use std::path::{Path, PathBuf};
 
+use FactoryMacro::T;
 use Store::{Model, Requirement};
 
 /// One requirement of the build system, declared with its gate.
@@ -268,9 +267,7 @@ mod Requirements_Test {
 
 		let Bad:Vec<String> = All
 			.iter()
-			.filter(|Path| {
-				T!(Extension(Path)) == Some("json")
-			})
+			.filter(|Path| T!(Extension(Path)) == Some("json"))
 			.map(|Path| Path.to_string_lossy().to_string())
 			.filter(|Text| {
 				Text.contains("/Model/")
@@ -301,10 +298,7 @@ mod Requirements_Test {
 		let Bad:Vec<String> = All
 			.iter()
 			.filter(|Path| {
-				matches!(
-					T!(Extension(Path)),
-					Some("py") | Some("mjs")
-				)
+				matches!(T!(Extension(Path)), Some("py") | Some("mjs"))
 			})
 			.map(|Path| Path.to_string_lossy().to_string())
 			.collect();

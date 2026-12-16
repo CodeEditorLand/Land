@@ -17,8 +17,9 @@
 //!
 //! - A reducer without an id or element: refused at write.
 
-use FactoryMacro::T;
 use std::{collections::BTreeSet, path::Path};
+
+use FactoryMacro::T;
 
 Family! {
 

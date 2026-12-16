@@ -25,7 +25,6 @@
 )]
 
 use Factory::Expand;
-
 use Lexicon::Piece::{Leaf, Piece};
 
 struct Flags;
@@ -71,7 +70,8 @@ fn f(Param:&serde_json::Value) -> &str {
 	assert!(
 		Has(
 			&Out,
-			"(Param).get(\"commandId\").and_then(::serde_json::Value::as_str).unwrap_or(\"\")"
+			"(Param).get(\"commandId\").and_then(::serde_json::Value::as_str).\
+			 unwrap_or(\"\")"
 		),
 		"{Out}"
 	);
@@ -89,7 +89,8 @@ fn pipe_form_expands() {
 	assert!(
 		Has(
 			&Out,
-			"(Param).get(\"value\").and_then(::serde_json::Value::as_str).unwrap_or(\"\")"
+			"(Param).get(\"value\").and_then(::serde_json::Value::as_str).\
+			 unwrap_or(\"\")"
 		),
 		"{Out}"
 	);
@@ -107,7 +108,8 @@ fn then_pipe_form_expands() {
 	assert!(
 		Has(
 			&Out,
-			"(Param).get(\"value\").and_then(::serde_json::Value::as_str).unwrap_or(\"\")"
+			"(Param).get(\"value\").and_then(::serde_json::Value::as_str).\
+			 unwrap_or(\"\")"
 		),
 		"{Out}"
 	);
@@ -148,7 +150,9 @@ fn f(Parameter:&serde_json::Value) -> &str {
 	assert!(
 		Has(
 			&Out,
-			"(Parameter).get(\"channel\").or_else(|| (Parameter).get(\"name\")).and_then(::serde_json::Value::as_str).unwrap_or(\"?\")"
+			"(Parameter).get(\"channel\").or_else(|| \
+			 (Parameter).get(\"name\")).and_then(::serde_json::Value::as_str).\
+			 unwrap_or(\"?\")"
 		),
 		"{Out}"
 	);
@@ -156,27 +160,55 @@ fn f(Parameter:&serde_json::Value) -> &str {
 
 #[test]
 fn old_macro_examples_expand() {
-	let Texted = Expand_Only(r#"fn f(P:&serde_json::Value) { let _ = T!(Texted(P, "k", "")); }"#);
-	assert!(Has(&Texted, ".get(\"k\").and_then(::serde_json::Value::as_str).unwrap_or(\"\")"), "{Texted}");
+	let Texted = Expand_Only(
+		r#"fn f(P:&serde_json::Value) { let _ = T!(Texted(P, "k", "")); }"#,
+	);
+	assert!(
+		Has(
+			&Texted,
+			".get(\"k\").and_then(::serde_json::Value::as_str).unwrap_or(\"\")"
+		),
+		"{Texted}"
+	);
 
-	let Digest = Expand_Only(r#"fn f(P:&[u8]) { let _ = T!(Digest(P, "Digest")); }"#);
-	assert!(Has(&Digest, "::serde_json::from_slice::<::serde_json::Value>(&P).ok()"), "{Digest}");
+	let Digest =
+		Expand_Only(r#"fn f(P:&[u8]) { let _ = T!(Digest(P, "Digest")); }"#);
+	assert!(
+		Has(
+			&Digest,
+			"::serde_json::from_slice::<::serde_json::Value>(&P).ok()"
+		),
+		"{Digest}"
+	);
 
-	let Locked = Expand_Only(r#"fn f(C:&std::sync::Mutex<u32>) { let _ = T!(Locked(C)); }"#);
-	assert!(Has(&Locked, ".lock().unwrap_or_else(|Each| Each.into_inner())"), "{Locked}");
+	let Locked = Expand_Only(
+		r#"fn f(C:&std::sync::Mutex<u32>) { let _ = T!(Locked(C)); }"#,
+	);
+	assert!(
+		Has(&Locked, ".lock().unwrap_or_else(|Each| Each.into_inner())"),
+		"{Locked}"
+	);
 
-	let Since = Expand_Only(r#"fn f(T:std::time::SystemTime) { let _ = T!(Since(T)); }"#);
+	let Since = Expand_Only(
+		r#"fn f(T:std::time::SystemTime) { let _ = T!(Since(T)); }"#,
+	);
 	assert!(Has(&Since, "duration_since(::std::time::UNIX_EPOCH)"), "{Since}");
 	assert!(Has(&Since, ".as_secs()"), "{Since}");
 
-	let Spanned = Expand_Only(r#"fn f(B:&[u8]) { let _ = T!(Spanned(serde_json::from_slice(B), "diagnostic `{}`: {}", "K")); }"#);
-	assert!(Has(&Spanned, "format!(\"diagnostic `{}`: {}\", \"K\", Problem)"), "{Spanned}");
+	let Spanned = Expand_Only(
+		r#"fn f(B:&[u8]) { let _ = T!(Spanned(serde_json::from_slice(B), "diagnostic `{}`: {}", "K")); }"#,
+	);
+	assert!(
+		Has(&Spanned, "format!(\"diagnostic `{}`: {}\", \"K\", Problem)"),
+		"{Spanned}"
+	);
 }
 
 #[test]
 fn unknown_shape_is_refused_by_name() {
-	let Why = Expand::Fn("fn f() { let _ = T!(Missing(Value)); }", &[], "test.rs")
-		.expect_err("unknown shape must refuse");
+	let Why =
+		Expand::Fn("fn f() { let _ = T!(Missing(Value)); }", &[], "test.rs")
+			.expect_err("unknown shape must refuse");
 
 	assert!(Why.contains("unknown shape"), "{Why}");
 	assert!(Why.contains("Missing"), "{Why}");
@@ -184,8 +216,12 @@ fn unknown_shape_is_refused_by_name() {
 
 #[test]
 fn wrong_arity_is_refused() {
-	let Why = Expand::Fn("fn f(P:&serde_json::Value) { let _ = T!(Texted(P, \"k\")); }", &[], "test.rs")
-		.expect_err("wrong arity must refuse");
+	let Why = Expand::Fn(
+		"fn f(P:&serde_json::Value) { let _ = T!(Texted(P, \"k\")); }",
+		&[],
+		"test.rs",
+	)
+	.expect_err("wrong arity must refuse");
 
 	assert!(Why.contains("expects 3 arguments"), "{Why}");
 }
@@ -277,12 +313,25 @@ fn f(Lat:f64, Lng:f64, Token:&str, Region:&dyn ::s2rst::s2::Region, Point:::s2rs
 
 	let Out = Expand::Fn(Source, &Local, "test.rs").expect("s2 expansion");
 
-	assert!(Has(&Out, "::s2rst::s2::LatLng::from_degrees(Lat, Lng).to_point()"), "{Out}");
+	assert!(
+		Has(&Out, "::s2rst::s2::LatLng::from_degrees(Lat, Lng).to_point()"),
+		"{Out}"
+	);
 	assert!(Has(&Out, "::s2rst::s2::CellId::from_token(Token)"), "{Out}");
 	assert!(Has(&Out, "contains_point(Point)"), "{Out}");
 	assert!(Has(&Out, "::s2rst::s2::RegionCoverer::new()"), "{Out}");
-	assert!(Has(&Out, "::s2rst::s2::Cap::from_center_angle((Point), ::s2rst::s2::Angle::from_degrees(5.0))"), "{Out}");
-	assert!(Has(&Out, ".map(|Each| Each.to_string()).unwrap_or_default()"), "{Out}");
+	assert!(
+		Has(
+			&Out,
+			"::s2rst::s2::Cap::from_center_angle((Point), \
+			 ::s2rst::s2::Angle::from_degrees(5.0))"
+		),
+		"{Out}"
+	);
+	assert!(
+		Has(&Out, ".map(|Each| Each.to_string()).unwrap_or_default()"),
+		"{Out}"
+	);
 	assert!(!Out.contains("V!("), "{Out}");
 }
 
@@ -364,7 +413,8 @@ fn qualified_lexeme_path_expands() {
 
 #[test]
 fn build_emitter_writes_out_dir() {
-	let Root = std::env::temp_dir().join(format!("FactoryBuildProbe-{}", std::process::id()));
+	let Root = std::env::temp_dir()
+		.join(format!("FactoryBuildProbe-{}", std::process::id()));
 
 	let Authored = Root.join("Authored");
 
@@ -389,7 +439,8 @@ fn build_emitter_writes_out_dir() {
 
 	assert!(Summary.Changed >= 1, "{Summary:?}");
 
-	let Generated = std::fs::read_to_string(Out.join("Factory/Library.rs")).expect("generated");
+	let Generated = std::fs::read_to_string(Out.join("Factory/Library.rs"))
+		.expect("generated");
 
 	assert!(Has(&Generated, "(Param).get(\"value\")"), "{Generated}");
 

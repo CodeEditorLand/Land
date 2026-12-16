@@ -20,7 +20,6 @@
 //! - A step with the wrong number of arguments.
 //! - A shape that folds into itself, or deeper than 64.
 
-
 use proc_macro2::Span;
 
 use crate::{

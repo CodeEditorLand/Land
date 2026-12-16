@@ -25,9 +25,9 @@
 //!   not what the rest of this workspace writes, and the difference shows up as
 //!   a spurious diff on every regeneration.
 
+use std::path::Path;
 
 use FactoryMacro::T;
-use std::path::Path;
 
 use crate::Publish::Published;
 

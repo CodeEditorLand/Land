@@ -18,9 +18,9 @@
 //! - A plan without an id or text: refused at write.
 //! - A row that does not decode: reported with its key, never skipped.
 
+use std::path::Path;
 
 use FactoryMacro::T;
-use std::path::Path;
 
 Family! {
 

@@ -21,8 +21,13 @@
 //! - A non-token input: the lexer reports the failure before pieces exist.
 
 use proc_macro2::{
-	Delimiter as Pm_Delimiter, Group as Pm_Group, Literal as Pm_Literal,
-	Punct as Pm_Punct, Spacing as Pm_Spacing, Span, TokenStream as Stream,
+	Delimiter as Pm_Delimiter,
+	Group as Pm_Group,
+	Literal as Pm_Literal,
+	Punct as Pm_Punct,
+	Spacing as Pm_Spacing,
+	Span,
+	TokenStream as Stream,
 	TokenTree as Pm_Tree,
 };
 
@@ -106,8 +111,11 @@ impl Leaf {
 	pub fn Punct(Text:&str) -> Self {
 		Self {
 			Kind:Kind::Punct,
+
 			Text:Text.to_string(),
+
 			Span:Span::call_site(),
+
 			Joint:false,
 		}
 	}
@@ -116,8 +124,11 @@ impl Leaf {
 	pub fn Ident(Text:&str) -> Self {
 		Self {
 			Kind:Kind::Ident,
+
 			Text:Text.to_string(),
+
 			Span:Span::call_site(),
+
 			Joint:false,
 		}
 	}
@@ -199,7 +210,6 @@ pub fn From_Stream(Stream:Stream) -> Vec<Piece> {
 			Pm_Tree::Ident(Ident) => {
 				Output.push(Piece::Leaf(Leaf::Token_Ident(
 					Ident.to_string(),
-
 					Ident.span(),
 				)));
 			},
@@ -207,9 +217,7 @@ pub fn From_Stream(Stream:Stream) -> Vec<Piece> {
 			Pm_Tree::Punct(Punct) => {
 				Output.push(Piece::Leaf(Leaf::Token_Punct(
 					Punct.as_char().to_string(),
-
 					Punct.span(),
-
 					Punct.spacing() == Pm_Spacing::Joint,
 				)));
 			},
@@ -217,7 +225,6 @@ pub fn From_Stream(Stream:Stream) -> Vec<Piece> {
 			Pm_Tree::Literal(Literal) => {
 				Output.push(Piece::Leaf(Leaf::Token_Literal(
 					Literal.to_string(),
-
 					Literal.span(),
 				)));
 			},
@@ -254,11 +261,9 @@ pub fn To_Stream(Pieces:&[Piece]) -> Stream {
 				}
 
 				if Leaf.Is_Ident() {
-					Output.extend(Some(Pm_Tree::Ident(proc_macro2::Ident::new(
-						&Leaf.Text,
-
-						Leaf.Span,
-					))));
+					Output.extend(Some(Pm_Tree::Ident(
+						proc_macro2::Ident::new(&Leaf.Text, Leaf.Span),
+					)));
 
 					continue;
 				}
@@ -273,11 +278,7 @@ pub fn To_Stream(Pieces:&[Piece]) -> Stream {
 
 						Err(_) => {
 							Output.extend(Some(Pm_Tree::Ident(
-								proc_macro2::Ident::new(
-									&Leaf.Text,
-
-									Leaf.Span,
-								),
+								proc_macro2::Ident::new(&Leaf.Text, Leaf.Span),
 							)));
 						},
 					}
@@ -288,11 +289,12 @@ pub fn To_Stream(Pieces:&[Piece]) -> Stream {
 				let Chars:Vec<char> = Leaf.Text.chars().collect();
 
 				for (At, Char) in Chars.iter().enumerate() {
-					let Next_Punct = match Chars.len() > 1 && At + 1 < Chars.len() {
-						true => true,
+					let Next_Punct =
+						match Chars.len() > 1 && At + 1 < Chars.len() {
+							true => true,
 
-						false => Next_Is_Punct(Pieces, Index + 1),
-					};
+							false => Next_Is_Punct(Pieces, Index + 1),
+						};
 
 					let Spacing = match Next_Punct || Leaf.Joint {
 						true => Pm_Spacing::Joint,
@@ -458,9 +460,7 @@ fn Needs_Space(Prev:&Piece, Next:&Piece) -> bool {
 /// Whether a piece is a punctuation leaf with this spelling.
 pub fn Is_Punct(Piece:&Piece, Text:&str) -> bool {
 	match Piece {
-		Piece::Leaf(Leaf) => {
-			Leaf.Kind != Kind::Ident && Leaf.Text == Text
-		},
+		Piece::Leaf(Leaf) => Leaf.Kind != Kind::Ident && Leaf.Text == Text,
 
 		_ => false,
 	}

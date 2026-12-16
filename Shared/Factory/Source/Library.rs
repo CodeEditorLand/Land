@@ -9,10 +9,10 @@
 //!
 //! - `Global` compiles the shared `L!` block (`Source/Definition.rs`) once;
 //! - `Local` compiles a crate's own `L! { local ... }` blocks;
-//! - `Expand` rewrites the proc-macro2 token stream of an authored file, replaces every
-//!   lexeme call with the ordinary Rust expression its lexicon names, resolves
-//!   build-time `Bind` values through a `Provider`, and prunes the lexeme
-//!   imports and `L!` blocks;
+//! - `Expand` rewrites the proc-macro2 token stream of an authored file,
+//!   replaces every lexeme call with the ordinary Rust expression its lexicon
+//!   names, resolves build-time `Bind` values through a `Provider`, and prunes
+//!   the lexeme imports and `L!` blocks;
 //! - `Declaration` parses generic `Declare! { Kind Name { Field: value } }`
 //!   blocks into owned records for a consumer to map;
 //! - `Provider` is the generic build-time value hook;

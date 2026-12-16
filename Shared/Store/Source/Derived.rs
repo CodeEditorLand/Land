@@ -19,8 +19,9 @@
 //! - A key with no derived evaluator: refused by name.
 //! - An id the reducer does not produce: named as absent.
 
-use FactoryMacro::T;
 use std::path::Path;
+
+use FactoryMacro::T;
 
 /// Digest of a table's rows read through its `Read`: the same canonical form
 /// as `Family::Table_Digest` for families not registered in `Family::All()`.
@@ -55,11 +56,9 @@ pub struct Value {
 pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 	match Family {
 		"Rail" => {
-			let Capabilities =
-				T!(crate::Capability::Read(Store) |> Default);
+			let Capabilities = T!(crate::Capability::Read(Store) |> Default);
 
-			let Compositions =
-				T!(crate::Composition::Read(Store) |> Default);
+			let Compositions = T!(crate::Composition::Read(Store) |> Default);
 
 			let Routes = T!(crate::Route::Read(Store) |> Default);
 
@@ -161,8 +160,7 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 
 			let Rails = T!(crate::Rail::Read(Store) |> Default);
 
-			let Capabilities =
-				T!(crate::Capability::Read(Store) |> Default);
+			let Capabilities = T!(crate::Capability::Read(Store) |> Default);
 
 			let Routes = T!(crate::Route::Read(Store) |> Default);
 

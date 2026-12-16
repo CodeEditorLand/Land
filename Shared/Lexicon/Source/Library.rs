@@ -21,9 +21,9 @@
 //! shape. A cycle is refused with its path; a fold deeper than 64 is refused.
 //!
 //! The crate is a normal library: `Compile` reads a Rust source string with
-//! `proc_macro2::TokenStream::from_str`, `Table` holds the folded rows, `Expand`
-//! resolves one call or pipe into ordinary Rust pieces, and `Render` writes
-//! the pieces back to text. There is no proc macro here.
+//! `proc_macro2::TokenStream::from_str`, `Table` holds the folded rows,
+//! `Expand` resolves one call or pipe into ordinary Rust pieces, and `Render`
+//! writes the pieces back to text. There is no proc macro here.
 //!
 //! ## Why it exists
 //!

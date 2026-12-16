@@ -23,9 +23,10 @@
 
 use std::path::Path;
 
-use crate::Provider::{Empty, Provider};
-
-use crate::Tree;
+use crate::{
+	Provider::{Empty, Provider},
+	Tree,
+};
 
 /// Expand one crate's authored source directory into `$OUT_DIR/Factory`.
 pub fn Fn(
@@ -62,11 +63,8 @@ pub fn With(
 
 	Tree::Out_With(
 		Authored,
-
 		&Path::new(Out_Dir).join("Factory"),
-
 		Roots,
-
 		Provider,
 	)
 }

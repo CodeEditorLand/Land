@@ -16,6 +16,7 @@
 //! - A state family with no members.
 
 use FactoryMacro::T;
+
 Family! {
 
 	StateFamily,

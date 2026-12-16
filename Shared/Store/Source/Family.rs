@@ -139,11 +139,9 @@ pub fn Write_Rows<T:Serialize>(
 	let Write = FactoryMacro::T!(Try(Inner.begin_write()))?;
 
 	{
-		let mut Table =
-			FactoryMacro::T!(Try(Write.open_table(At)))?;
+		let mut Table = FactoryMacro::T!(Try(Write.open_table(At)))?;
 
-		let Keys:Vec<String> = FactoryMacro::T!(Try(Table
-			.iter()))?
+		let Keys:Vec<String> = FactoryMacro::T!(Try(Table.iter()))?
 			.filter_map(|Each| {
 				Each.ok().map(|(Key, _)| Key.value().to_string())
 			})
@@ -170,11 +168,11 @@ pub fn Write_Rows<T:Serialize>(
 		}
 
 		for Each in Rows {
-			let Bytes =
-				FactoryMacro::T!(Try(serde_json::to_vec(Each)))?;
+			let Bytes = FactoryMacro::T!(Try(serde_json::to_vec(Each)))?;
 
-			FactoryMacro::T!(Try(Table
-				.insert(Key(Each).as_str(), Bytes.as_slice())))?;
+			FactoryMacro::T!(Try(
+				Table.insert(Key(Each).as_str(), Bytes.as_slice())
+			))?;
 		}
 
 		if let Some((Name, Schema)) = Projection {
@@ -183,8 +181,9 @@ pub fn Write_Rows<T:Serialize>(
 
 			let Bytes = FactoryMacro::T!(Try(serde_json::to_vec(&Metadata)))?;
 
-			let mut Meta = FactoryMacro::T!(Try(Write
-				.open_table(crate::Table::Metadata)))?;
+			let mut Meta = FactoryMacro::T!(Try(
+				Write.open_table(crate::Table::Metadata)
+			))?;
 
 			FactoryMacro::T!(Try(Meta.insert(
 				crate::Table::Metadata_For(Name).as_str(),
@@ -201,8 +200,7 @@ pub fn Write_Rows<T:Serialize>(
 				let mut Out = Vec::new();
 
 				for Each in FactoryMacro::T!(Try(Table.iter()))? {
-					let (Key, Value) =
-						FactoryMacro::T!(Try(Each))?;
+					let (Key, Value) = FactoryMacro::T!(Try(Each))?;
 
 					Out.push((Key.value().to_string(), Value.value().to_vec()));
 				}
@@ -224,19 +222,19 @@ pub fn Write_Rows<T:Serialize>(
 
 			let Digest_Row = serde_json::json!({ "Digest": Digest });
 
-			let Digest_Bytes = FactoryMacro::T!(Try(serde_json::to_vec(&Digest_Row)))?;
+			let Digest_Bytes =
+				FactoryMacro::T!(Try(serde_json::to_vec(&Digest_Row)))?;
 
 			// Keep the prior digest observable: the previous version's digest
 			// is recorded beside the new one before it is replaced.
 			let Digest_Key = format!("Metadata/{Name}/digest");
 
-			let Prior:Option<Vec<u8>> = match FactoryMacro::T!(Try(Meta
-				.get(Digest_Key.as_str())))?
-			{
-				Some(Value) => Some(Value.value().to_vec()),
+			let Prior:Option<Vec<u8>> =
+				match FactoryMacro::T!(Try(Meta.get(Digest_Key.as_str())))? {
+					Some(Value) => Some(Value.value().to_vec()),
 
-				None => None,
-			};
+					None => None,
+				};
 
 			if let Some(Prior) = Prior {
 				FactoryMacro::T!(Try(Meta.insert(
@@ -249,9 +247,9 @@ pub fn Write_Rows<T:Serialize>(
 				// chain to see which version a digest belonged to.
 				let History_Key = format!("Metadata/{Name}/history");
 
-				let mut History:Vec<String> = match FactoryMacro::T!(Try(Meta
-					.get(History_Key.as_str())))?
-				{
+				let mut History:Vec<String> = match FactoryMacro::T!(Try(
+					Meta.get(History_Key.as_str())
+				))? {
 					Some(Value) => {
 						serde_json::from_slice(Value.value())
 							.unwrap_or_default()
@@ -260,7 +258,8 @@ pub fn Write_Rows<T:Serialize>(
 					None => Vec::new(),
 				};
 
-				let Prior_Digest:String = FactoryMacro::T!(Digest(&Prior, "Digest"));
+				let Prior_Digest:String =
+					FactoryMacro::T!(Digest(&Prior, "Digest"));
 
 				if !Prior_Digest.is_empty() {
 					History.push(Prior_Digest);
@@ -271,13 +270,18 @@ pub fn Write_Rows<T:Serialize>(
 						History.drain(..Start);
 					}
 
-					let Bytes = FactoryMacro::T!(Try(serde_json::to_vec(&History)))?;
+					let Bytes =
+						FactoryMacro::T!(Try(serde_json::to_vec(&History)))?;
 
-					FactoryMacro::T!(Try(Meta.insert(History_Key.as_str(), Bytes.as_slice())))?;
+					FactoryMacro::T!(Try(
+						Meta.insert(History_Key.as_str(), Bytes.as_slice())
+					))?;
 				}
 			}
 
-			FactoryMacro::T!(Try(Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())))?;
+			FactoryMacro::T!(Try(
+				Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())
+			))?;
 		}
 	}
 
@@ -635,9 +639,12 @@ pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 
 	match Found {
 		Some(Bytes) => {
-			let Json:serde_json::Value = FactoryMacro::T!(Try(serde_json::from_slice(&Bytes)))?;
+			let Json:serde_json::Value =
+				FactoryMacro::T!(Try(serde_json::from_slice(&Bytes)))?;
 
-			Ok(FactoryMacro::T!(Json.get("Digest") |> Texted |> Map(|Each| Each.to_string())))
+			Ok(
+				FactoryMacro::T!(Json.get("Digest") |> Texted |> Map(|Each| Each.to_string())),
+			)
 		},
 
 		None => Ok(None),
@@ -677,12 +684,13 @@ pub fn Rehash(Store:&Path) -> Result<usize, String> {
 	let Write = FactoryMacro::T!(Try(Inner.begin_write()))?;
 
 	{
-		let mut Meta = FactoryMacro::T!(Try(Write
-			.open_table(crate::Table::Metadata)))?;
+		let mut Meta =
+			FactoryMacro::T!(Try(Write.open_table(crate::Table::Metadata)))?;
 
 		for (Projection, Digest) in &Digests {
-			let Bytes =
-				FactoryMacro::T!(Try(serde_json::to_vec(&serde_json::json!({ "Digest": Digest }))))?;
+			let Bytes = FactoryMacro::T!(Try(serde_json::to_vec(
+				&serde_json::json!({ "Digest": Digest })
+			)))?;
 
 			FactoryMacro::T!(Try(Meta.insert(
 				format!("Metadata/{Projection}/digest").as_str(),

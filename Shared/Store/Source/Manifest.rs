@@ -20,9 +20,9 @@
 //! - A manifest without a composition: refused at write.
 //! - A forbidden token found in the binary: named, never summarised away.
 
+use std::{collections::BTreeMap, path::Path};
 
 use FactoryMacro::T;
-use std::{collections::BTreeMap, path::Path};
 
 Family! {
 

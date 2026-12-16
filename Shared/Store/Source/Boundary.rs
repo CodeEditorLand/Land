@@ -15,6 +15,7 @@
 //! - A boundary without a service.
 
 use FactoryMacro::T;
+
 Family! {
 
 	Boundary,

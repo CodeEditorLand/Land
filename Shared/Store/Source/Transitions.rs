@@ -19,8 +19,9 @@
 //! - An unknown family name: refused by name.
 //! - A family with no events in its module: an empty list, never a guess.
 
-use FactoryMacro::T;
 use std::path::Path;
+
+use FactoryMacro::T;
 
 /// One candidate transition.
 pub struct Row {

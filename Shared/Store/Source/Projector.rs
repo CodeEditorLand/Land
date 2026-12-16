@@ -123,11 +123,9 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 
 			let Active = crate::Selection::Active(Store)?;
 
-			let Capabilities =
-				T!(crate::Capability::Read(Store) |> Default);
+			let Capabilities = T!(crate::Capability::Read(Store) |> Default);
 
-			let Compositions =
-				T!(crate::Composition::Read(Store) |> Default);
+			let Compositions = T!(crate::Composition::Read(Store) |> Default);
 
 			let (Rails, _) = crate::Rail::Reduce(
 				&Capabilities,
@@ -427,12 +425,15 @@ pub fn Fn(
 fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 	let Manifest = Root.join("Cargo.toml");
 
-	let Text = T!(Context(std::fs::read_to_string(&Manifest), Manifest.display()))?;
+	let Text =
+		T!(Context(std::fs::read_to_string(&Manifest), Manifest.display()))?;
 
-	let Parsed:toml::Value = T!(Context(toml::from_str(&Text), Manifest.display()))?;
+	let Parsed:toml::Value =
+		T!(Context(toml::from_str(&Text), Manifest.display()))?;
 
 	let Members = T!(Require(
-		Parsed.get("workspace")
+		Parsed
+			.get("workspace")
 			.and_then(|Each| Each.get("members"))
 			.and_then(|Each| Each.as_array()),
 		format!("{}: no [workspace] members", Manifest.display())
@@ -467,8 +468,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 				Entries.filter_map(|Each| Each.ok()).all(|Each| {
 					let Path = Each.path();
 
-					T!(Extension(Path))
-						!= Some("md")
+					T!(Extension(Path)) != Some("md")
 						|| Recipe_Of(
 							Path.file_stem()
 								.and_then(|Each| Each.to_str())

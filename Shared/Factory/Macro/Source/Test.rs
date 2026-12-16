@@ -6,9 +6,8 @@
 use super::*;
 
 fn Expand_Result(Source:&str) -> Result<String, String> {
-	let Stream = Source
-		.parse::<Stream>()
-		.map_err(|Why| format!("lex error: {Why}"))?;
+	let Stream =
+		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 
 	let Table = Global_Table()?;
 
@@ -55,7 +54,10 @@ fn the_shapes_emit_their_templates() {
 
 	assert!(Spanned.contains(". map_err ("), "{Spanned}");
 
-	assert!(Spanned.contains("format ! (\"{}: {}\" , \"label\" , Problem)"), "{Spanned}");
+	assert!(
+		Spanned.contains("format ! (\"{}: {}\" , \"label\" , Problem)"),
+		"{Spanned}"
+	);
 
 	let Keyed = Expand("Keyed(Table)");
 
@@ -77,18 +79,25 @@ fn the_shapes_emit_their_templates() {
 
 	assert!(Texted_List.contains(". iter ()"), "{Texted_List}");
 
-	assert!(Texted_List.contains(". map (| Each | Each . to_string ())"), "{Texted_List}");
+	assert!(
+		Texted_List.contains(". map (| Each | Each . to_string ())"),
+		"{Texted_List}"
+	);
 
 	assert!(Texted_List.contains(". collect ()"), "{Texted_List}");
 
 	let Keyed_List = Expand("Keyed_List(Items)");
 
-	assert!(Keyed_List.contains(". map (| Each | Each . Key ())"), "{Keyed_List}");
+	assert!(
+		Keyed_List.contains(". map (| Each | Each . Key ())"),
+		"{Keyed_List}"
+	);
 }
 
 #[test]
 fn a_pipe_of_atoms_equals_the_shape() {
-	let Piped = Expand_Pipeline(r#"Param |> Key("commandId") |> Texted |> Or("")"#);
+	let Piped =
+		Expand_Pipeline(r#"Param |> Key("commandId") |> Texted |> Or("")"#);
 
 	let Named = Expand(r#"Texted(Param, "commandId", "")"#);
 
@@ -110,7 +119,8 @@ fn every_shape_has_a_stable_number() {
 fn every_atom_is_a_single_step() {
 	let Table = Global_Table().expect("table");
 
-	let Name:Vec<&str> = Table.Atom.iter().map(|Each| Each.Name.as_str()).collect();
+	let Name:Vec<&str> =
+		Table.Atom.iter().map(|Each| Each.Name.as_str()).collect();
 
 	assert!(Name.contains(&"Key"));
 
@@ -176,11 +186,55 @@ impl Rng {
 #[test]
 fn malformed_inputs_never_panic() {
 	let Piece:&[&str] = &[
-		"Texted", "Owned", "Numbered", "Digest", "Locked", "Since", "Head", "Valued",
-		"Parented", "Try", "Or_Map", "Keyed", "Identified", "Spanned", "Texted_List",
-		"Keyed_List", "Name", "Extension", "Or", "Default", "Ok", "Require", "Context",
-		"Key", "Texted", "Genic", "Text", "Missing", "(", ")", ",", "x", "\"k\"", "0",
-		"?", "::", ".", "|", "|>", "{", "}", "[", "]", "&", "=", "await", "->", "!", "#",
+		"Texted",
+		"Owned",
+		"Numbered",
+		"Digest",
+		"Locked",
+		"Since",
+		"Head",
+		"Valued",
+		"Parented",
+		"Try",
+		"Or_Map",
+		"Keyed",
+		"Identified",
+		"Spanned",
+		"Texted_List",
+		"Keyed_List",
+		"Name",
+		"Extension",
+		"Or",
+		"Default",
+		"Ok",
+		"Require",
+		"Context",
+		"Key",
+		"Texted",
+		"Genic",
+		"Text",
+		"Missing",
+		"(",
+		")",
+		",",
+		"x",
+		"\"k\"",
+		"0",
+		"?",
+		"::",
+		".",
+		"|",
+		"|>",
+		"{",
+		"}",
+		"[",
+		"]",
+		"&",
+		"=",
+		"await",
+		"->",
+		"!",
+		"#",
 	];
 
 	let Table = Global_Table().expect("table");

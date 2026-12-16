@@ -22,10 +22,10 @@ use proc_macro::TokenStream;
 use proc_macro2::{Literal as Pm_Literal, TokenStream as Stream};
 use quote::quote;
 use syn::{
-	Ident as SynIdent, Token,
+	Ident as SynIdent,
+	Token,
 	parse::{Parse, ParseStream},
 };
-
 use Lexicon::Piece::{From_Stream, To_Stream};
 
 /// Expand one local lexeme call.
@@ -74,8 +74,9 @@ impl Parse for Request {
 }
 
 fn Local_Table(Name:&str) -> Result<Lexicon::Table::Table, String> {
-	let Root = std::env::var("CARGO_MANIFEST_DIR")
-		.map_err(|Why| format!("FactoryMacro::Local! needs CARGO_MANIFEST_DIR: {Why}"))?;
+	let Root = std::env::var("CARGO_MANIFEST_DIR").map_err(|Why| {
+		format!("FactoryMacro::Local! needs CARGO_MANIFEST_DIR: {Why}")
+	})?;
 
 	let Candidates = [
 		"Configuration/Source/Template.rs",
@@ -115,7 +116,8 @@ fn Local_Table(Name:&str) -> Result<Lexicon::Table::Table, String> {
 	}
 
 	Err(format!(
-		"FactoryMacro::Local! found no local `L! {{ local {Name} ... }}` block (looked in: {})",
+		"FactoryMacro::Local! found no local `L! {{ local {Name} ... }}` \
+		 block (looked in: {})",
 		match Seen.is_empty() {
 			true => String::from("none present"),
 

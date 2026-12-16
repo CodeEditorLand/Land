@@ -21,8 +21,6 @@
 //! - A blocking emit: the POST runs on its own thread with short timeouts.
 //! - A second toggle: `Set` is the one switch, flipped by `telemetry on|off`.
 
-use FactoryMacro::T;
-
 use std::{
 	collections::hash_map::DefaultHasher,
 	hash::{Hash, Hasher},
@@ -35,6 +33,8 @@ use std::{
 	},
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
+
+use FactoryMacro::T;
 
 static ENABLED:AtomicI8 = AtomicI8::new(-1);
 

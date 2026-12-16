@@ -17,9 +17,9 @@
 //! - A reduction without a reducer id: refused at write.
 //! - A duplicate digest for the same reducer: skipped, not appended.
 
+use std::path::Path;
 
 use FactoryMacro::T;
-use std::path::Path;
 
 Family! {
 

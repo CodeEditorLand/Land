@@ -21,9 +21,9 @@
 //!
 //! - A feature without an id, element or capability: refused at write.
 
-use FactoryMacro::T;
 use std::path::Path;
 
+use FactoryMacro::T;
 use bbtree::unsync::BBTreeMap;
 
 Family! {

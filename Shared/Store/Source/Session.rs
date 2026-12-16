@@ -9,6 +9,7 @@
 //! Declared through `Family!` (`Projection: "sessions"`).
 
 use FactoryMacro::T;
+
 Family! {
 
 	Session,

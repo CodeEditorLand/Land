@@ -21,13 +21,12 @@
 //! - A stale `OUT_DIR` file: bytes are compared and only a changed render is
 //!   written.
 
-
-use FactoryMacro::T;
 use std::{
 	collections::BTreeMap,
 	path::{Path, PathBuf},
 };
 
+use FactoryMacro::T;
 use proc_macro2::{Ident, Span, TokenStream};
 use quote::quote;
 
@@ -50,7 +49,8 @@ pub fn Rerun(Path:&str) {
 
 /// Write a generated file into `OUT_DIR`, only when its bytes differ.
 pub fn Out(File:&str, Text:&str) -> Result<PathBuf, String> {
-	let Directory = T!(Context(std::env::var("OUT_DIR"), "OUT_DIR is not set"))?;
+	let Directory =
+		T!(Context(std::env::var("OUT_DIR"), "OUT_DIR is not set"))?;
 
 	let At = Path::new(&Directory).join(File);
 

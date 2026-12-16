@@ -14,8 +14,8 @@
 //! - A round without an input digest or a state hash.
 //! - Round 0 (rounds count from 1).
 
-
 use FactoryMacro::T;
+
 Family! {
 
 	Round,
@@ -91,9 +91,7 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 	let Counts = crate::Family::All()
 		.iter()
 		.filter(|Each| Each.Name != "Round")
-		.map(|Each| {
-			format!("{}={}", Each.Name, T!(Or((Each.Count)(Store), 0)))
-		})
+		.map(|Each| format!("{}={}", Each.Name, T!(Or((Each.Count)(Store), 0))))
 		.collect::<Vec<_>>()
 		.join(";");
 

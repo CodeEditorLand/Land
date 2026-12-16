@@ -16,7 +16,6 @@
 //!
 //! Nothing: every refusal is reported by the parser that calls the cursor.
 
-
 use crate::Piece::{Group, Kind, Piece};
 
 /// A forward cursor over a piece slice.

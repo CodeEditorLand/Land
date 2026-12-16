@@ -22,10 +22,9 @@
 //! - A stale or missing projection: the gate names the file and both digests.
 //! - A non-deterministic render: the same rows always produce the same bytes.
 
-
-use FactoryMacro::T;
 use std::path::{Path, PathBuf};
 
+use FactoryMacro::T;
 use sha2::Digest as _;
 
 use crate::{Receipt, Requirement};

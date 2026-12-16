@@ -18,6 +18,7 @@
 //! - A row whose `Gap` is not `Discovered - Implemented` (saturating).
 
 use FactoryMacro::T;
+
 Family! {
 
 	Position,
@@ -118,8 +119,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	let Machines = T!(crate::Machine::Read(Store) |> Default).len();
 
-	let StateFamilies =
-		T!(crate::StateFamily::Read(Store) |> Default).len();
+	let StateFamilies = T!(crate::StateFamily::Read(Store) |> Default).len();
 
 	let Events = T!(crate::Event::Read(Store) |> Default).len();
 

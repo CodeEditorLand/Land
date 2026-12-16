@@ -21,8 +21,8 @@
 //! - A missing inventory file: an empty derivation, never a guessed list.
 //! - A file that is not JSON or has no entry array: reported by name.
 
-
 use FactoryMacro::T;
+
 Family! {
 
 	Require,
@@ -83,17 +83,16 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			continue;
 		};
 
-		let Value:serde_json::Value = T!(Context(serde_json::from_str(&Text), At.display()))?;
+		let Value:serde_json::Value =
+			T!(Context(serde_json::from_str(&Text), At.display()))?;
 
-		let Some(Items) = T!(Value.get(List) |> Listed)
-		else {
+		let Some(Items) = T!(Value.get(List) |> Listed) else {
 			return Err(format!("{}: no `{List}` array", At.display()));
 		};
 
 		for Item in Items {
-			let Text = |Key:&str| -> String {
-				T!(Texted(Item, Key, "")).to_string()
-			};
+			let Text =
+				|Key:&str| -> String { T!(Texted(Item, Key, "")).to_string() };
 
 			let Probe:Vec<String> = T!(Item
 				.get("probe")

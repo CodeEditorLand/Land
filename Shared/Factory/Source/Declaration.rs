@@ -22,7 +22,6 @@
 //!   message.
 
 use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};
-
 use Lexicon::Piece::Piece;
 
 /// One field of a declaration: a name and its literal/token text.
@@ -45,9 +44,8 @@ pub struct Declaration {
 
 /// Every `Declare!` block in one source string, in source order.
 pub fn All(Source:&str) -> Result<Vec<Declaration>, String> {
-	let Stream = Source
-		.parse::<Stream>()
-		.map_err(|Why| format!("lex error: {Why}"))?;
+	let Stream =
+		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 
 	let mut Groups:Vec<Pm_Group> = Vec::new();
 
@@ -198,8 +196,7 @@ fn Collect(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
 	let mut Index = 0usize;
 
 	while Index < Tokens.len() {
-		let Is_Declare =
-			matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "Declare");
+		let Is_Declare = matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "Declare");
 
 		if Is_Declare && Index + 2 < Tokens.len() {
 			let Bang = matches!(&Tokens[Index + 1], TokenTree::Punct(Each) if Each.as_char() == '!');

@@ -20,7 +20,6 @@
 //! - A wrong argument count: names the shape or atom and the expected count.
 //! - Trailing tokens after a pipe.
 
-
 use proc_macro2::Span;
 
 use crate::{
@@ -59,10 +58,14 @@ fn Call_Form(Input:&[Piece]) -> Option<(String, Span, Vec<Vec<Piece>>)> {
 
 	let Span = Input
 		.iter()
-		.find_map(|Each| match Each {
-			Piece::Leaf(Leaf) if Leaf.Kind == Kind::Ident => Some(Leaf.Span),
+		.find_map(|Each| {
+			match Each {
+				Piece::Leaf(Leaf) if Leaf.Kind == Kind::Ident => {
+					Some(Leaf.Span)
+				},
 
-			_ => None,
+				_ => None,
+			}
 		})
 		.unwrap_or_else(proc_macro2::Span::call_site);
 
@@ -174,7 +177,12 @@ fn Pipe(
 				.map(|(Parameter, Value)| (Parameter.clone(), Normalize(Value)))
 				.collect();
 
-			Accumulator = Substitute(&Atom.Template, &Accumulator, &Pairs, Some(Step.Span));
+			Accumulator = Substitute(
+				&Atom.Template,
+				&Accumulator,
+				&Pairs,
+				Some(Step.Span),
+			);
 		} else if let Some(Shape) =
 			Table.Shape.iter().find(|Each| Each.Name == Step.Name)
 		{
@@ -198,7 +206,8 @@ fn Pipe(
 				Pairs.push((Parameter.clone(), Normalize(Value)));
 			}
 
-			Accumulator = Substitute(&Shape.Template, &[], &Pairs, Some(Step.Span));
+			Accumulator =
+				Substitute(&Shape.Template, &[], &Pairs, Some(Step.Span));
 		} else {
 			let Known_Atom:Vec<&str> =
 				Table.Atom.iter().map(|Each| Each.Name.as_str()).collect();

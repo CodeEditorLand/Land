@@ -124,6 +124,7 @@ impl Table {
 	/// Expand one call or pipe against this table.
 	pub fn Expand(
 		&self,
+
 		Input:&[Piece::Piece],
 	) -> Result<Vec<Piece::Piece>, String> {
 		Expand::Fn(self, Input)

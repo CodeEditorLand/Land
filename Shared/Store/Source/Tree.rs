@@ -22,8 +22,9 @@
 //!
 //! - A tree without an id or a prefix: refused at write.
 
-use FactoryMacro::T;
 use std::collections::{BTreeMap, BTreeSet};
+
+use FactoryMacro::T;
 
 Family! {
 

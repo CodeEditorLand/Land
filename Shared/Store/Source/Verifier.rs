@@ -18,8 +18,9 @@
 //! - An absent manifest or composition: named.
 //! - A binary that cannot be read: the `Manifest::Verify` error, returned.
 
-use FactoryMacro::T;
 use std::path::Path;
+
+use FactoryMacro::T;
 
 /// Verify one binary against one composition's manifest; returns (clean, text).
 pub fn Fn(

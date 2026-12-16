@@ -9,15 +9,14 @@
 //! ## Why it exists
 //!
 //! The same grammar declares the shared lexicon and each crate's local
-//! lexemes. Parsing it from proc_macro2 token pieces keeps the definition language
-//! independent of any Rust AST crate.
+//! lexemes. Parsing it from proc_macro2 token pieces keeps the definition
+//! language independent of any Rust AST crate.
 //!
 //! ## What it refuses
 //!
 //! - A kind that is neither `atom` nor `shape`.
 //! - A body that is not `quote { ... }` or a pipe.
 //! - A missing `=`, `;`, or a malformed parameter list.
-
 
 use crate::{
 	Cursor,

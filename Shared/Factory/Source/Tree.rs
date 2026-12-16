@@ -28,9 +28,10 @@ use std::{
 
 use Lexicon::Table::Table;
 
-use crate::Expand;
-
-use crate::Provider::{Empty, Provider};
+use crate::{
+	Expand,
+	Provider::{Empty, Provider},
+};
 
 /// What one expansion pass did.
 #[derive(Debug, Default)]
@@ -49,7 +50,9 @@ pub struct Summary {
 /// `include!` cannot introduce them; the crate's stub file carries them.
 pub fn Out(
 	Authored:&Path,
+
 	Out:&Path,
+
 	Roots:&[&str],
 ) -> Result<Summary, String> {
 	Out_With(Authored, Out, Roots, &Empty)
@@ -58,8 +61,11 @@ pub fn Out(
 /// Expand an authored tree with a build-time provider.
 pub fn Out_With(
 	Authored:&Path,
+
 	Out:&Path,
+
 	Roots:&[&str],
+
 	Provider:&dyn Provider,
 ) -> Result<Summary, String> {
 	let mut Summary = Summary::default();
