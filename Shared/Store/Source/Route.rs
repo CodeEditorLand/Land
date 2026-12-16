@@ -137,19 +137,17 @@ fn Defaults_Decl() -> Vec<Type> {
 		),
 	];
 
-	Rows.iter()
-		.map(|(Command, Handler, Owner, Capability, State)| {
-			Type {
-				Command:Command.to_string(),
+	T!(Mapped(Rows, |(Command, Handler, Owner, Capability, State)| {
+		Type {
+			Command:Command.to_string(),
 
-				Handler:Handler.to_string(),
+			Handler:Handler.to_string(),
 
-				Owner:Owner.to_string(),
+			Owner:Owner.to_string(),
 
-				Capability:Capability.to_string(),
+			Capability:Capability.to_string(),
 
-				State:State.to_string(),
-			}
-		})
-		.collect()
+			State:State.to_string(),
+		}
+	}))
 }
