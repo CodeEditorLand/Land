@@ -317,7 +317,7 @@ impl FakeTable {
 }
 
 struct FakeService {
-	Id:String,
+	ID:String,
 }
 
 struct FakeKeyed {
@@ -343,8 +343,8 @@ fn the_store_lexemes_equal_their_chains() {
 	assert_eq!(Key, vec!["a".to_string(), "b".to_string()]);
 
 	let Row:Result<Vec<FakeService>, String> = Ok(vec![
-		FakeService { Id:"svc.a".to_string() },
-		FakeService { Id:"svc.b".to_string() },
+		FakeService { ID:"svc.a".to_string() },
+		FakeService { ID:"svc.b".to_string() },
 	]);
 
 	let ID:Vec<String> = T!(Identified(Row));
