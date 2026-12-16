@@ -26,6 +26,7 @@
 
 use proc_macro::TokenStream;
 use quote::quote;
+use FactoryMacro::T;
 use syn::{
 	LitStr,
 	parse::{Parse, ParseStream},
@@ -62,8 +63,12 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 		},
 	};
 
-	let Ids:Vec<String> =
-		Snapshot.Services.iter().map(|Each| Each.Id.clone()).collect();
+	let Ids:Vec<String> = T!(
+		Snapshot.Services
+			|> Iterate
+			|> Map(|Each| Each.Id.clone())
+			|> Collect
+	);
 
 	if Ids.is_empty() {
 		return syn::Error::new(
@@ -173,8 +178,10 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 
 /// Resolve a store path relative to the calling crate's manifest directory.
 fn Locate(Path:&str) -> Result<std::path::PathBuf, String> {
-	let Root = std::env::var("CARGO_MANIFEST_DIR")
-		.map_err(|Each| format!("CARGO_MANIFEST_DIR is not set: {Each}"))?;
+	let Root = T!(
+		std::env::var("CARGO_MANIFEST_DIR")
+			|> Context("CARGO_MANIFEST_DIR is not set")
+	)?;
 
 	Ok(std::path::Path::new(&Root).join(Path))
 }
