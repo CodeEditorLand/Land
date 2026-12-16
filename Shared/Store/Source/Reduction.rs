@@ -58,6 +58,18 @@ crate::Family! {
 	Message: "every reduction names its reducer, sequence, output digest and touches",
 }
 
+/// The latest sequence number for one reducer (0 when it has no reduction).
+pub fn Latest(Store:&Path, Reducer:&str) -> Result<u64, String> {
+	let Rows = Read(Store).unwrap_or_default();
+
+	Ok(Rows
+		.iter()
+		.filter(|Each| Each.Reducer == Reducer)
+		.map(|Each| Each.Seq)
+		.max()
+		.unwrap_or(0))
+}
+
 /// Append a reduction if its output digest changed; returns the new sequence
 /// number.
 pub fn Append(

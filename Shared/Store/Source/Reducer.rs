@@ -87,11 +87,11 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Cascade::Run", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest"], &["Rail", "Touch", "Reduction", "Manifest", "Diagnostic"]),
 
-		("Check::Run", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest"], &["Diagnostic"]),
+		("Check::Run", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest", "Feature", "Keys", "Check", "Reducer", "Requirement", "Terminal", "StateFamily", "ExtensionPoint", "Keybinding", "Menu", "Event", "Position", "Reference", "Machine", "Env", "Require", "Policy", "Decision"], &["Diagnostic"]),
 
 		("Keys::Collect", "Store", "Derive", &["Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], &["Keys", "Reduction"]),
 
-		("Feature::Derive", "Store", "Derive", &["Capability", "Route", "Schema"], &["Feature", "Reduction"]),
+		("Feature::Derive", "Store", "Reduce", &["Capability", "Route", "Schema"], &["Feature", "Reduction"]),
 
 		("Rest/Scan", "Rest", "Derive", &["Source"], &["Service", "Channel", "Schema", "Proxy", "Condition", "Command"]),
 

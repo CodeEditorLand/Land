@@ -384,6 +384,20 @@ fn the_store_requirements_projection_is_current() {
 		Store::Model::Gate(CrateDir, "Reducers.md", &Text)
 			.expect("the reducers projection is current");
 
+		let Order =
+			Store::Cascade::Order(&Store).expect("derives the cascade order");
+
+		assert_eq!(
+			Order,
+			vec![
+				"Rail::Reduce",
+				"Manifest::Derive_From_Rails",
+				"Feature::Derive",
+				"Check::Run"
+			],
+			"the cascade order is derived from the Reducer graph"
+		);
+
 		// Seed only when empty: a derived Feature table (Feature::Derive from
 		// the VSCode Schema) must survive a re-run of this gate.
 		if Store::Feature::Read(&Store)

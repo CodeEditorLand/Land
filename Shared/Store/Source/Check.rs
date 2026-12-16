@@ -120,6 +120,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Reducer_Consistent", "Shared/Store::Reducer", &["Reducer"], "the Reducer table equals Reducer::Defaults() ids"),
 
+		("Reducer_Acyclic", "Shared/Store::Reducer", &["Reducer"], "the reducer graph has no cycle (Reads/Writes over the Reducer table)"),
+
 		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived)"),
 
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
@@ -208,6 +210,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Need_Consistent",
 		"Check_Consistent",
 		"Reducer_Consistent",
+		"Reducer_Acyclic",
 		"Route_Consistent",
 		"Requirement_Consistent",
 		"Capability_Consistent",
@@ -1474,6 +1477,12 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			"Error",
 			"reducer is in the table but no longer declared",
 		));
+	}
+
+	// The reducer graph must be acyclic: the cascade derives its order from
+	// Reads/Writes, so a cycle would be a loop with no fixed point.
+	if let Err(Why) = crate::Cascade::Order(Store) {
+		Out.push(One("Reducer_Acyclic", "Reducer", "Error", &Why));
 	}
 
 	// The keys table is read once, here: the check below compares it with the
