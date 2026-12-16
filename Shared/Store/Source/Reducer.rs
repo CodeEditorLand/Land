@@ -274,10 +274,9 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 					.join(";"),
 			);
 
-			let Touch_Keys:Vec<String> = Touches
-				.iter()
-				.map(|Each| format!("{}#{}", Each.Rail, Each.Seq))
-				.collect();
+			let Touch_Keys:Vec<String> = T!(Mapped(Touches, |Each| {
+				format!("{}#{}", Each.Rail, Each.Seq)
+			}));
 
 			let Seq = crate::Reduction::Append(
 				Store,
