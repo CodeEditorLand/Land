@@ -88,7 +88,7 @@ pub fn Command_Registry(
 	let Count = Ids.len();
 
 	let Pairs:Vec<TokenStream> =
-		Ids.iter().map(|(Id, Side)| quote! { (#Id, #Side) }).collect();
+		T!(Mapped(Ids, |(Id, Side)| quote! { (#Id, #Side) }));
 
 	let mut Seen = std::collections::HashSet::new();
 
