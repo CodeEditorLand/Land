@@ -96,6 +96,34 @@ fn the_tree_path_parser_refuses_odd_modules() {
 }
 
 #[test]
+fn the_lifecycle_survives_odd_ports() {
+	for Hooks in [
+		vec![],
+		vec![String::from("begin")],
+		vec![String::from("begin"), String::from("retire")],
+		vec![String::from("a"), String::from("a")],
+	] {
+		let Port = Store::Port::Type {
+			Id:String::from("P"),
+			Hooks,
+			Contract:String::from("c"),
+			Lifecycle:String::from("P"),
+		};
+
+		let _ = Store::Port::Lifecycle(&Port);
+	}
+
+	let Empty = Store::Port::Type {
+		Id:String::from("P"),
+		Hooks:Vec::new(),
+		Contract:String::from("c"),
+		Lifecycle:String::from("P"),
+	};
+
+	assert!(Store::Port::Lifecycle(&Empty).is_empty(), "no hooks, no machine");
+}
+
+#[test]
 fn the_chain_declares_from_the_facts() {
 	let Fixture = Fixture::New("chain");
 
