@@ -618,8 +618,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 		}
 	}
 
-	let Form_Classes:Vec<Ident> =
-		Forms.iter().map(|(Class, _)| Class.clone()).collect();
+	let Form_Classes:Vec<Ident> = T!(Mapped(Forms, |(Class, _)| Class.clone()));
 
 	let Form_Variants:Vec<Ident> = Forms
 		.iter()
