@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `dd515b8db253d4fec3e2bdb0ce0fe4a6d3d6b56049767213ecb76dd3ad37f80e`
+digest: `e4bf1cf7e25393f9a3c4cf50f728850e4ed1aa82bc21f269472c26ffdfcb3ee4`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -39,6 +39,7 @@ digest: `dd515b8db253d4fec3e2bdb0ce0fe4a6d3d6b56049767213ecb76dd3ad37f80e`
 | `Every_Keybinding_Is_Modelled` | `Shared/Store::Keybinding` | `Error` | every Keybinding row names a module in the pinned source and a line within it |
 | `Every_Landed_Edit_Is_A_Row` | `Shared/Store::Change` | `Error` | every change row names a path, a 64-hex after digest and a date |
 | `Every_Menu_Is_Modelled` | `Shared/Store::Menu` | `Error` | every Menu row names a module in the pinned source and a line within it |
+| `Every_Motif_Is_Claimed_Or_Decided` | `Shared/Store::Mined` | `Error` | every mined motif is claimed or has an Ignore decision: no silent unclaimed motif |
 | `Every_Port_Has_A_Lifecycle` | `Shared/Store::Port` | `Error` | every port names a machine whose transitions use only the port's hooks |
 | `Every_Read_Key_Is_Declared` | `Shared/Store::Env` | `Error` | every Land env key read by the source is declared in a .env.Land\* file |
 | `Every_Reducer_Has_A_Dispatcher` | `Shared/Store::Reducer` | `Error` | every Store-owned reducer declared in the Reducer table has a dispatcher in Reducer::Run |
