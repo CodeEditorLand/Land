@@ -21,7 +21,7 @@ fn Expand_Result(Source:&str) -> Result<String, String> {
 	let Stream =
 		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 
-	let Table = Global_Table()?;
+	let Table = Compile::Global_Table()?;
 
 	let Output = Table.Expand(&From_Stream(Stream))?;
 
@@ -118,7 +118,7 @@ fn a_pipe_of_atoms_equals_the_shape() {
 
 #[test]
 fn every_shape_has_a_stable_number() {
-	let Table = Global_Table().expect("table");
+	let Table = Compile::Global_Table().expect("table");
 
 	let mut ID_List:Vec<u16> = Table.Shape.iter().map(|Each| Each.ID).collect();
 
@@ -129,7 +129,7 @@ fn every_shape_has_a_stable_number() {
 
 #[test]
 fn every_atom_is_a_single_step() {
-	let Table = Global_Table().expect("table");
+	let Table = Compile::Global_Table().expect("table");
 
 	let Name:Vec<&str> =
 		Table.Atom.iter().map(|Each| Each.Name.as_str()).collect();
@@ -249,7 +249,7 @@ fn malformed_inputs_never_panic() {
 		"#",
 	];
 
-	let Table = Global_Table().expect("table");
+	let Table = Compile::Global_Table().expect("table");
 
 	let mut Generator = Rng(0x5EED);
 
