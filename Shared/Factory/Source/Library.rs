@@ -195,7 +195,7 @@ L! {
 			.collect());
 
 	shape Identified(Value) =
-		Value |> Default |> Into |> Map(|Each| Each.ID) |> Collect;
+		Value |> Default |> Into |> Map(|Each| Each.Id) |> Collect;
 
 	shape Spanned(Value, Format, Arg) = quote {
 		(#Value).map_err(|Problem| format!(#Format, #Arg, Problem))
