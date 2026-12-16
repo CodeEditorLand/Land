@@ -3,7 +3,7 @@
 # Store - Machines
 
 revision: `working-tree`
-digest: `a5e9de1a706a03f48ca28f6a385b126ed55dd763dafe0f26179df8ebdb8d7d8b`
+digest: `d9fb58f04e333f047d3425ed4484ef47d8ca6aa28f69c7de73174765849abbc4`
 
 | Machine | From | Event | To | Guard |
 |---|---|---|---|---|
@@ -47,20 +47,20 @@ digest: `a5e9de1a706a03f48ca28f6a385b126ed55dd763dafe0f26179df8ebdb8d7d8b`
 | `Norm` | `Enforced` | `Fail` | `Open` | `Gate` |
 | `Norm` | `Enforced` | `Gate` | `Satisfied` | `Gate` |
 | `Norm` | `Instantiated` | `Enforce` | `Enforced` | `Gate` |
-| `Procedure/Miner` | `Apply` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Miner` | `Apply` | `settle` | `Settle` | `hook:settle` |
-| `Procedure/Miner` | `Begin` | `derive` | `Derive` | `hook:derive` |
-| `Procedure/Miner` | `Begin` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Miner` | `Derive` | `gate` | `Gate` | `hook:gate` |
-| `Procedure/Miner` | `Derive` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Miner` | `Gate` | `measure` | `Measure` | `hook:measure` |
-| `Procedure/Miner` | `Gate` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Miner` | `Idle` | `begin` | `Begin` | `hook:begin` |
-| `Procedure/Miner` | `Idle` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Miner` | `Measure` | `apply` | `Apply` | `hook:apply` |
-| `Procedure/Miner` | `Measure` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Miner` | `Settle` | `begin` | `Begin` | `hook:begin` |
-| `Procedure/Miner` | `Settle` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Assembly` | `Apply` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Assembly` | `Apply` | `settle` | `Settle` | `hook:settle` |
+| `Procedure/Assembly` | `Begin` | `derive` | `Derive` | `hook:derive` |
+| `Procedure/Assembly` | `Begin` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Assembly` | `Derive` | `gate` | `Gate` | `hook:gate` |
+| `Procedure/Assembly` | `Derive` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Assembly` | `Gate` | `measure` | `Measure` | `hook:measure` |
+| `Procedure/Assembly` | `Gate` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Assembly` | `Idle` | `begin` | `Begin` | `hook:begin` |
+| `Procedure/Assembly` | `Idle` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Assembly` | `Measure` | `apply` | `Apply` | `hook:apply` |
+| `Procedure/Assembly` | `Measure` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Assembly` | `Settle` | `begin` | `Begin` | `hook:begin` |
+| `Procedure/Assembly` | `Settle` | `retire` | `Retired` | `hook:retire` |
 | `Requirement` | `Open` | `Fail` | `Violated` | `Gate` |
 | `Requirement` | `Open` | `Gate` | `Satisfied` | `Model::Gate` |
 | `Requirement` | `Open` | `Waive` | `Waived` | `Decision` |
