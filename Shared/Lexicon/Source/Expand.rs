@@ -81,7 +81,7 @@ fn Call_Form(Input:&[Piece]) -> Option<(String, Span, Vec<Vec<Piece>>)> {
 		return None;
 	}
 
-	Some((Name, Span, Arguments(&Group.Pieces)))
+	Some((Name, Span, Arguments::Fn(&Group.Pieces)))
 }
 
 /// Expand one named shape call.
@@ -257,7 +257,7 @@ fn Parse_Steps(Steps:&[Piece]) -> Result<Vec<Step>, String> {
 		if let Some(Group) = Cursor.Eat_Group() {
 			match Group.Delimiter {
 				Delimiter::Parenthesis => {
-					Argument = Arguments(&Group.Pieces);
+					Argument = Arguments::Fn(&Group.Pieces);
 				},
 
 				_ => {

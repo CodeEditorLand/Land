@@ -23,6 +23,8 @@ use crate::{
 	Piece::{Kind, Normalize, Piece},
 };
 
+pub mod Arguments;
+
 /// One step of a pipe: a name and its raw argument pieces.
 #[derive(Debug, Clone)]
 pub struct Step {
@@ -237,7 +239,7 @@ fn Pipe(Cursor:&mut Cursor::Struct) -> Result<Vec<Step>, String> {
 		if let Some(Group) = Cursor.Eat_Group() {
 			match Group.Delimiter {
 				crate::Piece::Delimiter::Parenthesis => {
-					Argument = Arguments(&Group.Pieces);
+					Argument = Arguments::Fn(&Group.Pieces);
 				},
 
 				_ => {
@@ -264,35 +266,4 @@ fn Pipe(Cursor:&mut Cursor::Struct) -> Result<Vec<Step>, String> {
 	}
 
 	Ok(Output)
-}
-
-/// Split a parenthesised argument list on top-level commas.
-pub fn Arguments(Pieces:&[Piece]) -> Vec<Vec<Piece>> {
-	let mut Output = Vec::new();
-
-	let mut Current = Vec::new();
-
-	for Each in Pieces {
-		match Each {
-			Piece::Leaf(Leaf)
-				if Leaf.Text == "," && Leaf.Kind != Kind::Ident =>
-			{
-				Output.push(Normalize(&Current));
-
-				Current = Vec::new();
-			},
-
-			Other => Current.push(Other.clone()),
-		}
-	}
-
-	let Last = Normalize(&Current);
-
-	match Last.is_empty() && Output.is_empty() {
-		true => {},
-
-		false => Output.push(Last),
-	}
-
-	Output
 }
