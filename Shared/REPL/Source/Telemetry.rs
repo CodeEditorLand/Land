@@ -165,7 +165,7 @@ pub fn Record(
 
 	let Start = End.saturating_sub(Elapsed.as_nanos() as u64);
 
-	let SpanId = format!("{:016x}", Next());
+	let SpanID = format!("{:016x}", Next());
 
 	let TraceId = Trace();
 
@@ -217,7 +217,7 @@ pub fn Record(
 				"scope": { "name": "land.maintain.repl", "version": env!("CARGO_PKG_VERSION") },
 				"spans": [{
 					"traceId": TraceId,
-					"spanId": SpanId,
+					"spanId": SpanID,
 					"parentSpanId": Session(),
 					"name": "repl.command",
 					"kind": 1,
@@ -261,7 +261,7 @@ pub fn Record(
 					"severityText": SeverityText,
 					"body": { "stringValue": Body },
 					"traceId": TraceId,
-					"spanId": SpanId,
+					"spanId": SpanID,
 					"attributes": Attributes,
 				}],
 			}],
@@ -290,7 +290,7 @@ pub fn End() {
 
 	let TraceId = Trace();
 
-	let SpanId = Session().to_string();
+	let SpanID = Session().to_string();
 
 	let Count = COMMANDS.load(Ordering::Relaxed);
 
@@ -315,7 +315,7 @@ pub fn End() {
 				"scope": { "name": "land.maintain.repl", "version": env!("CARGO_PKG_VERSION") },
 				"spans": [{
 					"traceId": TraceId,
-					"spanId": SpanId,
+					"spanId": SpanID,
 					"name": "repl.session",
 					"kind": 1,
 					"startTimeUnixNano": Start.to_string(),

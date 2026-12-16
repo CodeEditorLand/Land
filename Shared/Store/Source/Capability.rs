@@ -161,7 +161,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Defaults();
 
 	for Tree in &Trees {
-		let Id = Id_Of(&Tree.Id);
+		let Id = ID_Of(&Tree.Id);
 
 		if Out.iter().any(|Each| Each.Id == Id) {
 			continue;
@@ -183,7 +183,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 }
 
 /// The capability id for a tree id: each `-`/`_` part capitalised.
-fn Id_Of(Tree:&str) -> String {
+fn ID_Of(Tree:&str) -> String {
 	let mut Out = String::new();
 
 	for Part in Tree.split(['-', '_']) {

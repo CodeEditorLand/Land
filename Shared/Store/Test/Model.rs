@@ -137,7 +137,7 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Tree::Write(&Store, &Trees).expect("writes trees");
 
-		let Tree_Rows = Store::Tree::Json_Rows(&Store).expect("reads trees");
+		let Tree_Rows = Store::Tree::JSON_Rows(&Store).expect("reads trees");
 
 		let Text = Store::Model::Family(
 			"Store",

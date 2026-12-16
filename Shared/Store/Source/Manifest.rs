@@ -247,7 +247,7 @@ pub fn Derive_From_Rails(
 
 	// One lookup per rail, not one scan: the loop below asks for a capability
 	// or a route by id once for every rail in the composition.
-	let Capabilities_By_Id:BTreeMap<&str, &crate::Capability::Type> =
+	let Capabilities_By_ID:BTreeMap<&str, &crate::Capability::Type> =
 		Capabilities.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
 
 	let Routes_By_Command:BTreeMap<&str, &crate::Route::Type> =
@@ -257,7 +257,7 @@ pub fn Derive_From_Rails(
 		if let Some(Id) = Rail.Id.strip_prefix("Capability/") {
 			if Rail.State == "On" {
 				Included.push(format!("cap:{Id}"));
-			} else if let Some(Capability) = Capabilities_By_Id.get(Id) {
+			} else if let Some(Capability) = Capabilities_By_ID.get(Id) {
 				if Capability.Compiled {
 					Forbidden.push(format!("cap:{Id}"));
 

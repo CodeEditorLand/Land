@@ -462,7 +462,7 @@ macro_rules! Family {
 			Ok(Out)
 		}
 
-		pub fn Json_Rows(
+		pub fn JSON_Rows(
 			Store:&std::path::Path,
 		) -> Result<Vec<serde_json::Value>, String> {
 			let mut Out:Vec<serde_json::Value> = Vec::new();
@@ -566,7 +566,7 @@ macro_rules! Family {
 					Mode
 				},
 
-				Rows: Json_Rows,
+				Rows: JSON_Rows,
 
 				Eval: Eval,
 

@@ -268,10 +268,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// pass over the whole table - so a check over n features and m rails cost
 	// n times m. The rows are indexed once, here, and every question after this
 	// is one lookup in a B+-tree.
-	let Rails_By_Id:BBTreeMap<&str, &crate::Rail::Type> =
+	let Rails_By_ID:BBTreeMap<&str, &crate::Rail::Type> =
 		Rails.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
 
-	let Compositions_By_Id:BBTreeMap<&str, &crate::Composition::Type> =
+	let Compositions_By_ID:BBTreeMap<&str, &crate::Composition::Type> =
 		Compositions.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
 
 	let Manifests_By_Composition:BBTreeMap<&str, &crate::Manifest::Type> =
@@ -299,7 +299,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	) {
 		Ok((Expected, _)) => {
 			for Each in &Expected {
-				match Rails_By_Id.get(Each.Id.as_str()) {
+				match Rails_By_ID.get(Each.Id.as_str()) {
 					Some(Found) if Found.State == Each.State => {},
 
 					Some(Found) => {
@@ -339,7 +339,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Capability in Capabilities.iter().filter(|Each| Each.Compiled) {
 		let Rail = format!("Capability/{}", Capability.Id);
 
-		if !Rails_By_Id.contains_key(Rail.as_str()) {
+		if !Rails_By_ID.contains_key(Rail.as_str()) {
 			Out.push(One(
 				"Subscription_Consistent",
 				&Rail,
@@ -361,7 +361,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	if let Some(Composition) =
-		Compositions_By_Id.get(Selection.Composition.as_str())
+		Compositions_By_ID.get(Selection.Composition.as_str())
 	{
 		match crate::Rail::Reduce(
 			&Capabilities,

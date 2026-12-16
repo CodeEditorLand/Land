@@ -24,7 +24,7 @@ use crate::Publish::Published;
 /// Every artefact, in key order.
 #[salsa::tracked]
 pub fn All(
-	Database:&dyn super::Database::Db,
+	Database:&dyn super::Database::DB,
 
 	Input:super::Tables::Struct,
 ) -> Vec<Published> {
@@ -38,7 +38,7 @@ pub fn All(
 /// One artefact by element and kind.
 #[salsa::tracked]
 pub fn One(
-	Database:&dyn super::Database::Db,
+	Database:&dyn super::Database::DB,
 
 	Input:super::Tables::Struct,
 

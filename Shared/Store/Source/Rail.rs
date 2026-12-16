@@ -144,11 +144,11 @@ pub fn Reduce(
 	// The rails already in the store, by id: the loop below asks for the same
 	// id once per desired rail, so an indexed lookup replaces a scan of the
 	// whole table for each one.
-	let Existing_By_Id:BBTreeMap<&str, &Type> =
+	let Existing_By_ID:BBTreeMap<&str, &Type> =
 		Existing.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
 
 	for mut One in Desired {
-		let Previous = Existing_By_Id.get(One.Id.as_str());
+		let Previous = Existing_By_ID.get(One.Id.as_str());
 
 		let Changed = match Previous {
 			Some(Before) => Before.State != One.State,

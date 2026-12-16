@@ -22,7 +22,7 @@
 /// The cfg lines for one capture.
 #[salsa::tracked]
 pub fn Fn(
-	Database:&dyn super::Database::Db,
+	Database:&dyn super::Database::DB,
 
 	Input:super::Tables::Struct,
 ) -> String {

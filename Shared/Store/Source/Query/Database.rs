@@ -2,11 +2,11 @@
 //!
 //! ## What this is
 //!
-//! Salsa's storage, wrapped once, and the `Db` trait every query asks for.
+//! Salsa's storage, wrapped once, and the `DB` trait every query asks for.
 //!
 //! ## Why it exists
 //!
-//! A query signature names `&dyn Db` rather than the concrete database, so the
+//! A query signature names `&dyn DB` rather than the concrete database, so the
 //! same query runs against a fresh store, a warm store and a test store without
 //! knowing which it received.
 //!
@@ -19,7 +19,7 @@
 
 /// The database every tracked query runs against.
 #[salsa::db]
-pub trait Db: salsa::Database {}
+pub trait DB: salsa::Database {}
 
 /// The in-process store.
 #[salsa::db]
@@ -33,4 +33,4 @@ pub struct Store {
 impl salsa::Database for Store {}
 
 #[salsa::db]
-impl Db for Store {}
+impl DB for Store {}

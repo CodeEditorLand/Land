@@ -191,11 +191,11 @@ impl Acc {
 /// Derive one tree row per module area from the source facts already in the
 /// store.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-	let mut By_Id:BTreeMap<String, Acc> = BTreeMap::new();
+	let mut By_ID:BTreeMap<String, Acc> = BTreeMap::new();
 
 	let mut Note = |Module:&str, What:&str| {
 		if let Some((Id, Prefix, Element)) = Of(Module) {
-			let Entry = By_Id.entry(Id).or_insert_with(Acc::New);
+			let Entry = By_ID.entry(Id).or_insert_with(Acc::New);
 
 			Entry.Prefixes.insert(Prefix);
 
@@ -264,7 +264,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	let mut Out:Vec<Type> = Vec::new();
 
-	for (Id, Acc) in By_Id {
+	for (Id, Acc) in By_ID {
 		let mut Element = String::from("Unknown");
 
 		let mut Best = 0u64;

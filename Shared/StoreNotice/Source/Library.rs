@@ -307,7 +307,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 
 	// Shield-typed acceptance: the AST firewall. Unsafe, FFI and over-budget
 	// files are refused at the call site (compile error), never emitted.
-	if let Err(Why) = Shield::Verify_Ast(&Parsed, &Relative) {
+	if let Err(Why) = Shield::Verify_AST(&Parsed, &Relative) {
 		return syn::Error::new(Path_Literal.span(), Why)
 			.to_compile_error()
 			.into();
@@ -791,7 +791,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 		/// Crates that may only be used through their sealed Use! wrapper.
 		pub const PROTECTED:&[&str] = &["ast_grep"];
 
-		pub fn Verify_Ast(File:&syn::File, At:&str) -> Result<(), String> {
+		pub fn Verify_AST(File:&syn::File, At:&str) -> Result<(), String> {
 			if File.items.len() > ITEM_BUDGET {
 				return Err(format!("{}: {} items exceeds the shield budget of {ITEM_BUDGET}", At, File.items.len()));
 			}
@@ -869,7 +869,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 
 // The property declaration for StoreNotice itself. A proc-macro crate cannot
 // invoke its own proc macro, so the same declarations are expanded by a local
-// macro_rules: one rule per Deny name, one generated Verify_Ast.
+// macro_rules: one rule per Deny name, one generated Verify_AST.
 macro_rules! Deny_Arm {
 	(Unsafe_Fn, $Item:ident, $At:ident) => {
 		if let syn::Item::Fn(One) = $Item {
@@ -914,7 +914,7 @@ macro_rules! Deny_Arm {
 	};
 }
 
-macro_rules! Shield_Ast {
+macro_rules! Shield_AST {
 
 	(Deny($( $Rule:ident ),*); Allow($( $Allowed:ident ),*); Budget($Budget:literal);) => {
 		mod Shield {
@@ -927,7 +927,7 @@ macro_rules! Shield_Ast {
 		/// Crates that may only be used through their sealed Use! wrapper.
 		pub const PROTECTED:&[&str] = &["ast_grep"];
 
-		pub fn Verify_Ast(File:&syn::File, At:&str) -> Result<(), String> {
+		pub fn Verify_AST(File:&syn::File, At:&str) -> Result<(), String> {
 			if File.items.len() > ITEM_BUDGET {
 				return Err(format!("{}: {} items exceeds the shield budget of {ITEM_BUDGET}", At, File.items.len()));
 			}
@@ -994,7 +994,7 @@ macro_rules! Shield_Ast {
 	};
 }
 
-Shield_Ast! {
+Shield_AST! {
 
 	Deny(Unsafe_Fn, Unsafe_Impl, Unsafe_Trait, Extern_Block);
 
@@ -1304,7 +1304,7 @@ mod Raw_Use_Test {
 		let File = syn::parse_file("use ast_grep::X;").unwrap();
 
 		assert!(
-			crate::Shield::Verify_Ast(
+			crate::Shield::Verify_AST(
 				&File,
 				"Element/Maintain/Source/Other.rs"
 			)
@@ -1312,7 +1312,7 @@ mod Raw_Use_Test {
 		);
 
 		assert!(
-			crate::Shield::Verify_Ast(&File, "Element/Maintain/Source/Uses.rs")
+			crate::Shield::Verify_AST(&File, "Element/Maintain/Source/Uses.rs")
 				.is_ok()
 		);
 	}

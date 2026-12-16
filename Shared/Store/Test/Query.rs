@@ -14,7 +14,7 @@ use Store::{
 static RUNS:AtomicUsize = AtomicUsize::new(0);
 
 #[salsa::tracked]
-fn Counted(Database:&dyn Database::Db, Input:Tables::Struct) -> usize {
+fn Counted(Database:&dyn Database::DB, Input:Tables::Struct) -> usize {
 	RUNS.fetch_add(1, Ordering::SeqCst);
 
 	Input.Artefacts(Database).len()
