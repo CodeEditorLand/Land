@@ -96,12 +96,12 @@ ignore = [
 
 	# Project-internal codegen output. tonic-build / prost-build
 	# emits these under each crate that wires the build.rs.
-	"Element/Mountain/Source/Vine/Generated",
-	"Element/Mountain/Source/IPC/Generated",
-	"Element/Air/Source/Vine/Generated",
-	"Element/Grove/Source/Protocol/Generated",
+	"Element/Mountain/Configuration/Source/Vine/Generated",
+	"Element/Mountain/Configuration/Source/IPC/Generated",
+	"Element/Air/Configuration/Source/Vine/Generated",
+	"Element/Grove/Configuration/Source/Protocol/Generated",
 	"Element/Cocoon/Source/Generated",
-	"Element/Vine/Source/Generated",
+	"Element/Vine/Configuration/Source/Generated",
 	"Element/Wind/Source/Effect/Generated",
 	"**/Generated/",
 	"**/.generated/",
