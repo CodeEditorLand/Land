@@ -111,7 +111,7 @@ pub const Specs:&[Spec] = &[
 	Spec {
 		Id:"Rails_Are_Build_Input",
 
-		Subject:"Element/Mountain/Build.rs",
+		Subject:"Element/Mountain/Configuration/Build.rs",
 
 		Predicate:"Cfg_From_Rails",
 
@@ -312,7 +312,7 @@ mod Requirements_Test {
 	fn rerun_if_changed_declared() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-		let Build = std::fs::read_to_string(Root.join("Element/Rest/Build.rs"))
+		let Build = std::fs::read_to_string(Root.join("Element/Rest/Configuration/Build.rs"))
 			.unwrap_or_default();
 
 		assert!(
@@ -365,7 +365,7 @@ mod Requirements_Test {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 		let Bootstrap = std::fs::read_to_string(
-			Root.join("Element/Mountain/Source/Command/Bootstrap.rs"),
+			Root.join("Element/Mountain/Configuration/Source/Command/Bootstrap.rs"),
 		)
 		.unwrap_or_default();
 
@@ -384,7 +384,7 @@ mod Requirements_Test {
 		}
 
 		let Registry = std::fs::read_to_string(
-			Root.join("Element/Mountain/Source/Command/Registry.rs"),
+			Root.join("Element/Mountain/Configuration/Source/Command/Registry.rs"),
 		)
 		.unwrap_or_default();
 
@@ -399,7 +399,7 @@ mod Requirements_Test {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 		let Build =
-			std::fs::read_to_string(Root.join("Element/Mountain/Build.rs"))
+			std::fs::read_to_string(Root.join("Element/Mountain/Configuration/Build.rs"))
 				.unwrap_or_default();
 
 		assert!(
@@ -420,7 +420,7 @@ mod Requirements_Test {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 		let Bootstrap = std::fs::read_to_string(
-			Root.join("Element/Mountain/Source/Command/Bootstrap.rs"),
+			Root.join("Element/Mountain/Configuration/Source/Command/Bootstrap.rs"),
 		)
 		.unwrap_or_default();
 
@@ -436,7 +436,7 @@ mod Requirements_Test {
 		);
 
 		let Registry = std::fs::read_to_string(
-			Root.join("Element/Mountain/Source/Command/Registry.rs"),
+			Root.join("Element/Mountain/Configuration/Source/Command/Registry.rs"),
 		)
 		.unwrap_or_default();
 
@@ -665,7 +665,7 @@ mod Requirements_Test {
 		);
 
 		let Build =
-			std::fs::read_to_string(Root.join("Element/Mountain/Build.rs"))
+			std::fs::read_to_string(Root.join("Element/Mountain/Configuration/Build.rs"))
 				.unwrap_or_default();
 
 		assert!(

@@ -607,8 +607,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		];
 
 		for Element in [
-			"Element/Mountain/Source",
-			"Element/SideCar/Source",
+			"Element/Mountain/Configuration/Source",
+			"Element/SideCar/Configuration/Source",
 			"Element/Cocoon/Source",
 		] {
 			let mut Files = Vec::new();
@@ -1041,7 +1041,17 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		if let Ok(Entries) = std::fs::read_dir(&ElementDir) {
 			for Entry in Entries.flatten() {
-				let At = Entry.path().join("Source").join("Library.rs");
+				let Current = Entry
+					.path()
+					.join("Configuration")
+					.join("Source")
+					.join("Library.rs");
+
+				let At = if Current.is_file() {
+					Current
+				} else {
+					Entry.path().join("Source").join("Library.rs")
+				};
 
 				let Ok(Text) = std::fs::read_to_string(&At) else {
 					continue;
