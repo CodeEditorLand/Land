@@ -1,8 +1,7 @@
-//! # Factory::Definition: the shared lexicon
+//! The shared lexicon: granular atoms and the shapes composed from them.
 //!
-//! The canonical `L!` block for Factory's shared atoms and shapes. Both the
-//! proc-macro face (`FactoryMacro::T!`) and any library expander compile this
-//! one source through `LexiconCore`.
+//! This file is data, not a compiled module: `Factory::Lexicon` reads it with
+//! `include_str!` and `Lexicon::Compile` parses the `L!` block.
 
 L! {
 	// --- granular atoms: one step each -------------------------------------

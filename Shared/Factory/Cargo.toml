@@ -1,0 +1,19 @@
+[package]
+name = "Factory"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "Factory"
+path = "Source/Library.rs"
+
+[dependencies]
+Lexicon = { path = "../Lexicon" }
+proc-macro2 = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+[[test]]
+name = "Library"
+path = "Test/Library.rs"

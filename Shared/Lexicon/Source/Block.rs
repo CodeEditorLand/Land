@@ -1,74 +1,299 @@
-//! # Block: one `L!` input
+//! # Lexicon::Block: one `L!` declaration block
 //!
 //! ## What this is
 //!
-//! The whole macro input: the optional `local` marker and the list of
-//! declarations that follow it. The global form declares the shared lexicon;
-//! the local form declares a crate's own `T!` arms.
+//! The declaration grammar of `L!`: the optional `local` marker and macro
+//! name, then `atom Name(Params) = quote { ... };` and `shape Name(Params) =
+//! quote { ... } | pipe;` items.
 //!
 //! ## Why it exists
 //!
-//! One parser for both forms keeps the `local` spelling and the item grammar
-//! in one place, so a local lexicon and the shared lexicon cannot accept
-//! different definitions.
+//! The same grammar declares the shared lexicon and each crate's local
+//! lexemes. Parsing it from proc_macro2 token pieces keeps the definition language
+//! independent of any Rust AST crate.
 //!
 //! ## What it refuses
 //!
-//! - Trailing tokens that are not a declaration: `syn` reports the span.
-//! - A `local` marker after a declaration: the grammar only reads it first.
+//! - A kind that is neither `atom` nor `shape`.
+//! - A body that is not `quote { ... }` or a pipe.
+//! - A missing `=`, `;`, or a malformed parameter list.
 
-use syn::{
-	Ident as SynIdent,
-	parse::{Parse, ParseStream},
+
+use crate::{
+	Cursor,
+	Piece::{Kind, Normalize, Piece},
 };
 
-use crate::Declaration::Declaration;
+/// One step of a pipe: a name and its raw argument pieces.
+#[derive(Debug, Clone)]
+pub struct Step {
+	/// The atom or shape name.
+	pub Name:String,
 
-/// Every item in one input, with the optional `local` marker and macro name.
-pub(crate) struct Block {
-	pub(crate) Local:bool,
-
-	pub(crate) Name:Option<SynIdent>,
-
-	pub(crate) Entry:Vec<Declaration>,
+	/// Each argument's pieces, outer trivia trimmed.
+	pub Argument:Vec<Vec<Piece>>,
 }
 
-impl Parse for Block {
-	fn parse(Input:ParseStream) -> syn::Result<Self> {
-		let mut Local = false;
+/// A template body or a pipe body.
+#[derive(Debug, Clone)]
+pub enum Body {
+	/// A `quote { ... }` template, outer trivia trimmed.
+	Template(Vec<Piece>),
 
-		let mut Name:Option<SynIdent> = None;
+	/// A `|>` / `Then` pipe of steps.
+	Pipe(Vec<Step>),
+}
 
-		if Input.peek(SynIdent) {
-			let Fork = Input.fork();
+/// One atom or shape declaration.
+#[derive(Debug, Clone)]
+pub struct Declaration {
+	/// True for an `atom`, false for a `shape`.
+	pub Is_Atom:bool,
 
-			let Word:SynIdent = Fork.parse()?;
+	/// The declared name.
+	pub Name:String,
 
-			if Word == "local" {
-				let _:SynIdent = Input.parse()?;
+	/// The declared parameter names.
+	pub Parameter:Vec<String>,
 
-				Local = true;
+	/// The declared body.
+	pub Body:Body,
+}
 
-				if Input.peek(SynIdent) {
-					let Fork = Input.fork();
+/// A whole `L!` block.
+#[derive(Debug, Clone)]
+pub struct Block {
+	/// True for `L! { local ... }`.
+	pub Local:bool,
 
-					let Next:SynIdent = Fork.parse()?;
+	/// The local macro name (`local V`), when one is stated.
+	pub Name:Option<String>,
 
-					let Next_Name = Next.to_string();
+	/// Every declaration in source order.
+	pub Entry:Vec<Declaration>,
+}
 
-					if Next_Name != "atom" && Next_Name != "shape" {
-						Name = Some(Input.parse()?);
-					}
-				}
+/// Parse the pieces inside one `L! { ... }` group.
+pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
+	let mut Cursor = Cursor::Struct::New(Pieces);
+
+	let mut Local = false;
+
+	let mut Name:Option<String> = None;
+
+	if Cursor.Peek_Ident() == Some("local") {
+		Cursor.Eat_Ident("local");
+
+		Local = true;
+
+		if let Some(Word) = Cursor.Peek_Ident() {
+			match Word == "atom" || Word == "shape" {
+				true => {},
+
+				false => {
+					Name = Some(Word.to_string());
+
+					Cursor.Next();
+				},
+			}
+		}
+	}
+
+	let mut Entry = Vec::new();
+
+	while !Cursor.Done() {
+		Entry.push(Declaration_Fn(&mut Cursor)?);
+	}
+
+	Ok(Block { Local, Name, Entry })
+}
+
+/// Parse one `atom` or `shape` declaration.
+fn Declaration_Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
+	let Kind = match Cursor.Next() {
+		Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
+			Leaf.Text.as_str()
+		},
+
+		Some(Piece::Leaf(Leaf)) => {
+			return Err(format!(
+				"expected `atom` or `shape`, got `{}`",
+				Leaf.Text
+			));
+		},
+
+		_ => return Err(String::from("expected `atom` or `shape`")),
+	};
+
+	let Is_Atom = match Kind {
+		"atom" => true,
+
+		"shape" => false,
+
+		Other => {
+			return Err(format!("expected `atom` or `shape`, got `{Other}`"));
+		},
+	};
+
+	let Name = match Cursor.Next() {
+		Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
+			Leaf.Text.clone()
+		},
+
+		_ => return Err(String::from("expected a declaration name")),
+	};
+
+	let mut Parameter = Vec::new();
+
+	if let Some(Group) = Cursor.Eat_Group() {
+		match Group.Delimiter {
+			crate::Piece::Delimiter::Parenthesis => {
+				Parameter = Parameters(&Group.Pieces)?;
+			},
+
+			_ => {
+				return Err(format!(
+					"declaration `{Name}` parameters must be in `( ... )`"
+				));
+			},
+		}
+	}
+
+	if !Cursor.Eat_Text("=") {
+		return Err(format!("expected `=` after `{Name}`"));
+	}
+
+	let Body = if Cursor.Peek_Ident() == Some("quote")
+		&& matches!(
+			Cursor.Peek_N(1),
+
+			Some(Piece::Group(Group))
+				if Group.Delimiter == crate::Piece::Delimiter::Brace
+		) {
+		Cursor.Eat_Ident("quote");
+
+		match Cursor.Eat_Group() {
+			Some(Group) => Body::Template(Normalize(&Group.Pieces)),
+
+			None => {
+				return Err(format!("expected `{{ ... }}` after `quote`"));
+			},
+		}
+	} else {
+		Body::Pipe(Pipe(Cursor)?)
+	};
+
+	if !Cursor.Eat_Text(";") {
+		return Err(format!("expected `;` after `{Name}`"));
+	}
+
+	Ok(Declaration { Is_Atom, Name, Parameter, Body })
+}
+
+/// Parse a comma-separated parameter identifier list.
+fn Parameters(Pieces:&[Piece]) -> Result<Vec<String>, String> {
+	let mut Cursor = Cursor::Struct::New(Pieces);
+
+	let mut Output = Vec::new();
+
+	while !Cursor.Done() {
+		match Cursor.Next() {
+			Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
+				Output.push(Leaf.Text.clone());
+			},
+
+			Some(Piece::Leaf(Leaf)) => {
+				return Err(format!(
+					"expected a parameter name, got `{}`",
+					Leaf.Text
+				));
+			},
+
+			_ => return Err(String::from("expected a parameter name")),
+		}
+
+		if !Cursor.Done() && !Cursor.Eat_Text(",") {
+			return Err(String::from("expected `,` between parameters"));
+		}
+	}
+
+	Ok(Output)
+}
+
+/// Parse a pipe of steps separated by `|>` or `Then`.
+fn Pipe(Cursor:&mut Cursor::Struct) -> Result<Vec<Step>, String> {
+	let mut Output = Vec::new();
+
+	loop {
+		let Name = match Cursor.Next() {
+			Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
+				Leaf.Text.clone()
+			},
+
+			_ => return Err(String::from("expected a pipe step name")),
+		};
+
+		let mut Argument = Vec::new();
+
+		if let Some(Group) = Cursor.Eat_Group() {
+			match Group.Delimiter {
+				crate::Piece::Delimiter::Parenthesis => {
+					Argument = Arguments(&Group.Pieces);
+				},
+
+				_ => {
+					return Err(format!(
+						"pipe step `{Name}` arguments must be in `( ... )`"
+					));
+				},
 			}
 		}
 
-		let mut Output:Vec<Declaration> = Vec::new();
+		Output.push(Step { Name, Argument });
 
-		while !Input.is_empty() {
-			Output.push(Input.parse()?);
+		let Is_Bar = Cursor.Peek_Text("|")
+			&& matches!(Cursor.Peek_N(1), Some(Piece::Leaf(Leaf)) if Leaf.Text == ">");
+
+		if Is_Bar {
+			Cursor.Eat_Text("|");
+
+			Cursor.Eat_Text(">");
+		} else if Cursor.Eat_Ident("Then") {
+		} else {
+			break;
 		}
-
-		Ok(Self { Local, Name, Entry:Output })
 	}
+
+	Ok(Output)
+}
+
+/// Split a parenthesised argument list on top-level commas.
+pub fn Arguments(Pieces:&[Piece]) -> Vec<Vec<Piece>> {
+	let mut Output = Vec::new();
+
+	let mut Current = Vec::new();
+
+	for Each in Pieces {
+		match Each {
+			Piece::Leaf(Leaf)
+				if Leaf.Text == "," && Leaf.Kind != Kind::Ident =>
+			{
+				Output.push(Normalize(&Current));
+
+				Current = Vec::new();
+			},
+
+			Other => Current.push(Other.clone()),
+		}
+	}
+
+	let Last = Normalize(&Current);
+
+	match Last.is_empty() && Output.is_empty() {
+		true => {},
+
+		false => Output.push(Last),
+	}
+
+	Output
 }

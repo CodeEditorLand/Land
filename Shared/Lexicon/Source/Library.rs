@@ -3,7 +3,7 @@
 //! ## What this is
 //!
 //! `L!` - the lexicon language: granular atoms and the shapes composed from
-//! them, in one block:
+//! them, compiled from a proc_macro2 token stream:
 //!
 //! ```ignore
 //! L! {
@@ -12,45 +12,24 @@
 //!     atom Or(Fallback) = quote { #Input.unwrap_or(#Fallback) };
 //!
 //!     shape Texted(Value, Key, Fallback) = Value |> Key(Key) |> Texted |> Or(Fallback);
-//!
-//!     shape Digest(Prior, Key) = quote {
-//!         ::serde_json::from_slice::<::serde_json::Value>(&#Prior)
-//!             .ok()
-//!             .and_then(|Each| Each.get(#Key).and_then(::serde_json::Value::as_str).map(|Each| Each.to_string()))
-//!             .unwrap_or_default()
-//!     };
 //! }
 //! ```
 //!
-//! `atom` declares a single-step template with an implicit `#Input` hole; it is
-//! not callable, it is composed. `shape` declares a callable lexeme: either a
-//! `quote { ... }` template or a pipe of atoms and shapes, `Value |> At(Key) |>
-//! As_Str`, where the first step is a parameter and each later step receives
-//! the previous tokens as `#Input`. A pipe argument that names a shape
-//! parameter is passed as a hole (`#Key`); any other argument (a literal, a
-//! path, a closure) passes through as written.
+//! `atom` declares a single-step template with an implicit `#Input` hole;
+//! `shape` declares a callable lexeme, either a `quote { ... }` template or a
+//! pipe of atoms and shapes. A pipe step resolves as an atom first, then as a
+//! shape. A cycle is refused with its path; a fold deeper than 64 is refused.
 //!
-//! A pipe step resolves as an atom first, then as a shape: a shape step binds
-//! its first parameter to the accumulated input and its remaining parameters
-//! to the step's arguments, so shapes fold into shapes recursively until the
-//! final shape. A cycle is refused with its path; a fold deeper than 64 is
-//! refused.
-//!
-//! `L! { local atom ...; shape ...; }` is the local form: no tables, no
-//! emitters, just `macro_rules! T` with one arm per shape, so a crate can
-//! declare its own lexemes without touching the shared lexicon. A crate that
-//! also uses the shared `Factory::T!` names its local macro:
-//! `L! { local V atom ...; shape ...; }` emits `macro_rules! V`.
-//!
-//! Each `shape` becomes its emitter function and its descriptor row, with `ID`
-//! assigned in declaration order. The generated `quote_spanned!` wrapper owns
-//! the arity check, the span and the interpolation of `#Param`.
+//! The crate is a normal library: `Compile` reads a Rust source string with
+//! `proc_macro2::TokenStream::from_str`, `Table` holds the folded rows, `Expand`
+//! resolves one call or pipe into ordinary Rust pieces, and `Render` writes
+//! the pieces back to text. There is no proc macro here.
 //!
 //! ## Why it exists
 //!
-//! A proc macro cannot be invoked in the crate that defines it, so the
-//! definition compiler lives in its own host crate, below `Factory`. It is a
-//! build-time tool for the library author, not part of the call surface.
+//! Factory expands lexemes into ordinary Rust source before Cargo sees it,
+//! so the definition compiler has to be a library the generator can call.
+//! Reading the token stream keeps the compiler independent of any syntax tree.
 //!
 //! ## What it refuses
 //!
@@ -58,58 +37,25 @@
 //!   quote { .. } | pipe;`.
 //! - A pipe whose first step is not a parameter, or that names an unknown atom
 //!   or shape.
-//! - An atom or shape step with the wrong number of arguments.
-//! - A shape that folds into itself (the error names the cycle path), or a fold
-//!   deeper than 64.
-//! - Any trailing tokens after the last item.
+//! - A shape that folds into itself, or a fold deeper than 64.
 
 #![allow(non_snake_case, non_upper_case_globals)]
 
-use proc_macro::TokenStream;
+pub mod Block;
 
-mod Argument;
+pub mod Compile;
 
-mod Block;
+pub mod Cursor;
 
-mod Declaration;
+pub mod Expand;
 
-mod Dollarize;
+pub mod Folder;
 
-mod Folder;
+pub mod Piece;
 
-mod Global;
+pub mod Render;
 
-mod Hole;
-
-mod Local;
-
-mod Split;
-
-mod StripParen;
-
-mod Substitute;
+pub mod Table;
 
 #[cfg(test)]
-mod Test;
-
-/// The lexicon language: `atom` items (composed, not callable) and `shape`
-/// items (callable, in `ID` order), or the `local` form.
-///
-/// The global form generates `fn Name(Call:&Call) -> Result<Stream, String>`
-/// for each shape and `const Shape:&[Shape]`; the invocation site must have
-/// `Call`, `Shape`, `Take`, `Stream` and `quote_spanned!` in scope. The local
-/// form emits only `macro_rules! T`.
-#[proc_macro]
-pub fn L(Input:TokenStream) -> TokenStream {
-	let Parsed = match syn::parse::<Block::Block>(Input) {
-		Ok(Each) => Each,
-
-		Err(Why) => return Why.to_compile_error().into(),
-	};
-
-	if Parsed.Local {
-		return Local::Fn(Parsed.Entry, Parsed.Name).into();
-	}
-
-	Global::Fn(Parsed.Entry).into()
-}
+pub mod Test;
