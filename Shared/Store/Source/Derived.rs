@@ -31,6 +31,9 @@ fn Rows_Digest<T:serde::Serialize>(Rows:&[T], Key:impl Fn(&T) -> String) -> Stri
 	crate::Family::Digest_Rows(Pairs)
 }
 
+/// The derived key families `Eval` answers: `Family/Id` names one of these.
+pub const Families:&[&str] = &["Rail", "Position", "Manifest", "Feature"];
+
 /// One derived value: the text, its input tables with digests, and the reducer.
 pub struct Value {
 	pub Text:String,

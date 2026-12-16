@@ -129,6 +129,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Round_Names_Input_And_State", "Shared/Store::Round", &["Round"], "every round names its input digest and state hash"),
 		("Every_Family_Has_A_Reference", "Shared/Store::Reference", &["Reference"], "every family names a reference model or an explicit none with a reason"),
 		("Every_Family_Is_Converted", "Shared/Store::Family", &["Family"], "no Store family module hand-rolls Write/Read outside Family!"),
+		("Every_Derived_Key_Has_An_Evaluator", "Shared/Store::Derived", &["Family"], "every derived key family has an evaluator in Derived::Eval"),
 
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
 
@@ -190,6 +191,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_Round_Names_Input_And_State",
 		"Every_Family_Has_A_Reference",
 		"Every_Family_Is_Converted",
+		"Every_Derived_Key_Has_An_Evaluator",
 		"Every_Family_Has_A_Consistent_Check",
 		"Every_Check_Has_An_Evaluator",
 	]
@@ -1040,6 +1042,28 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					));
 				}
 			}
+		}
+	}
+
+	// Every derived key family has an evaluator: probing an impossible id
+	// must be refused as absent, never as "no derived evaluator".
+	for Family in crate::Derived::Families {
+		match crate::Derived::Eval(Store, Family, "___probe___") {
+			Ok(_) => Out.push(One(
+				"Every_Derived_Key_Has_An_Evaluator",
+				Family,
+				"Error",
+				"a probe id unexpectedly resolved to a derived value",
+			)),
+
+			Err(Why) if Why.contains("has no derived evaluator") => Out.push(One(
+				"Every_Derived_Key_Has_An_Evaluator",
+				Family,
+				"Error",
+				"derived family has no evaluator in Derived::Eval",
+			)),
+
+			Err(_) => {}
 		}
 	}
 
