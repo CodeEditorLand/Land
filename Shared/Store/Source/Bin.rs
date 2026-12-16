@@ -67,6 +67,8 @@ fn main() {
 
 		Some("keys") => Keys(&Arguments),
 
+		Some("checks") => Checks(&Arguments),
+
 		Some("check") => Check(&Arguments),
 
 		Some("eval") => Eval(&Arguments),
@@ -711,6 +713,25 @@ fn Check(Arguments:&[String]) {
 		true => {},
 
 		false => std::process::exit(1),
+	}
+}
+
+fn Checks(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Check::Write(
+		std::path::Path::new(&Arguments[1]),
+		&Store::Check::Defaults(),
+	) {
+		Ok(Count) => println!("checks\t{Count} check(s) written"),
+
+		Err(Why) => {
+			eprintln!("store: {Why}");
+
+			std::process::exit(1);
+		},
 	}
 }
 

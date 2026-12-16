@@ -190,6 +190,8 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Tool_Names_Tables", "Shared/Store::Tool", &["Tool"], "every tool reads and writes only known tables or families"),
 
 		("Turn_Chain_Consistent", "Shared/Store::Turn", &["Turn"], "each session's Model turns form a contiguous sequence from 1 with recorded input and output digests"),
+
+		("Mining_Replay", "Shared/Store::Turn", &["Turn", "Candidate"], "every mine turn's written candidates exist in the Candidate table"),
 	};
 
 	Out.extend(Derive());
@@ -1720,6 +1722,27 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					&format!("{}#{}", Session, Turn.Seq),
 					"Error",
 					"turn sequence is not contiguous from 1 or a digest is missing",
+				));
+			}
+		}
+	}
+
+	// A mine turn's written candidates must exist: the recorded round is
+	// replayable against the Candidate table.
+	let Candidates = crate::Candidate::Read(Store).unwrap_or_default();
+
+	for Turn in crate::Turn::Read(Store).unwrap_or_default() {
+		if Turn.Form != "mine" {
+			continue;
+		}
+
+		for Wrote in &Turn.Wrote {
+			if !Candidates.iter().any(|Each| Each.Id == *Wrote) {
+				Out.push(One(
+					"Mining_Replay",
+					&format!("{}#{}", Turn.Session, Turn.Seq),
+					"Error",
+					&format!("mine turn wrote absent candidate `{Wrote}`"),
 				));
 			}
 		}
