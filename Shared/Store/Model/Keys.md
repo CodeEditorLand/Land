@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `e56e293205ce7e5bcb91a8d10983dad9cd85138ff7b751bdee303d056c10963a`
+digest: `88f6e59a6f86d3d01628d159ecd379442dac3360b7c0df7f9250734ed40e4c5a`
 
 | Family | Id | Source |
 |---|---|---|
@@ -32,10 +32,13 @@ digest: `e56e293205ce7e5bcb91a8d10983dad9cd85138ff7b751bdee303d056c10963a`
 | Check | Every_Round_Names_Input_And_State | Check |
 | Check | Every_State_Enum_Is_Modelled | Check |
 | Check | Every_State_Event_Is_Modelled | Check |
+| Check | ExtensionPoint_Consistent | Check |
 | Check | Feature_Consistent | Check |
+| Check | Keybinding_Consistent | Check |
 | Check | Keys_Consistent | Check |
 | Check | Machine_Terminal_States | Check |
 | Check | Manifest_Consistent | Check |
+| Check | Menu_Consistent | Check |
 | Check | Need_Consistent | Check |
 | Check | Position_Consistent | Check |
 | Check | Projection_Tables | Check |
@@ -61,7 +64,7 @@ digest: `e56e293205ce7e5bcb91a8d10983dad9cd85138ff7b751bdee303d056c10963a`
 | Element | Sky | Capability/Reducer/Feature |
 | Element | Store | Capability/Reducer/Feature |
 | Element | Wind | Capability/Reducer/Feature |
-| Env | 91@9c688ccfc757 | Env |
+| Env | 76@10a31b3a0c51 | Env |
 | Error | Configuration.InvalidValue | Error |
 | Error | Document.DirtyOnClose | Error |
 | Error | Document.SaveError | Error |
@@ -74,11 +77,14 @@ digest: `e56e293205ce7e5bcb91a8d10983dad9cd85138ff7b751bdee303d056c10963a`
 | Error | Storage.Corrupt | Error |
 | Error | Terminal.SpawnFailed | Error |
 | Event | 5447@9974af12b90e | Event |
+| ExtensionPoint | 0@e3b0c44298fc | ExtensionPoint |
 | Feature | CommandRelay | Feature |
 | Feature | DocumentService | Feature |
 | Feature | Window | Feature |
 | Flag | land_cap_command_relay | Subscription |
 | Flag | land_cap_window | Subscription |
+| Keybinding | 0@e3b0c44298fc | Keybinding |
+| Menu | 0@e3b0c44298fc | Menu |
 | Need | ast-grep | Need |
 | Position | 8@e6f6539b5c0d | Position |
 | Reducer | Cascade::Run | Reducer |

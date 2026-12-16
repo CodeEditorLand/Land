@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `b509cc0d25adb9a8b2db9598d2a6d7d3f31ea96dca45a053caacb6643bfbff96`
+digest: `6ed54a05b1b640304cf1dab46892fdc83c4ba790ce6495fdad58ee6eb4ea374b`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -102,6 +102,7 @@ digest: `b509cc0d25adb9a8b2db9598d2a6d7d3f31ea96dca45a053caacb6643bfbff96`
 | 65fa7a08e90e | Element/Maintain/Source/REPL.rs | Emergent! Closed_Forms for REPL; StoreNotice Verify_Ast generated in private mod Shield; Deny_Arm takes Item/At args (macro hygiene); Extern_Block | landed | cargo test -p Build |
 | 6971ac9d865b | Element/Maintain/Source/REPL.rs | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
 | 6ba135c11a36 | Element/Maintain/Source/REPL.rs | REPL firewall: Store::Firewall Forms! table (name, Action Observe/Reduce/Write, help) -> Classify + generated Help; undeclared form refused before dispatch; REPL Help delegates | landed | cargo test -p Build |
+| 6e9973ff4645 | Element/Maintain/Source/REPL.rs | SPIKE-StateTransitions slice 2: REPL advance <StateFamily> <state> <event> (derived transition or named refusal) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 734c032998b6 | Element/Maintain/Source/REPL.rs | Tuple: Mountain Model/Capabilities.md projection (Store::Model::Capabilities; store project Mountain; mountain_capabilities_current gate) + REPL capabilities [filter] | landed | cargo test -p Build |
 | 73859c7997b1 | Element/Maintain/Source/REPL.rs | REPL inventory: what VSCode exposes (derived facts) vs what Land implements (routes/capabilities/features/coverage) | landed | cargo test -p Build |
 | 8f2467402538 | Element/Maintain/Source/REPL.rs | PROTECT slice 2: StoreNotice::Use! emits sealed wrapper (private mod sealed Brand, Token, New, TOOL/CRATE); Maintain Uses.rs Use_ast_grep; REPL uses | landed | cargo test -p Build |
@@ -317,6 +318,7 @@ digest: `b509cc0d25adb9a8b2db9598d2a6d7d3f31ea96dca45a053caacb6643bfbff96`
 | 3550d7360054 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 37f9e5d3cbb5 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 3f8ec716fd3c | Model/Changes.md | SPIKE-Journal slice 2 (complete): Replay::Fn state digest over Keys/Change/Selection/Families (replay twice = 71750130...), Model::Replay projection + Replay.md, REPL replay | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 41986bbc14cd | Model/Changes.md | SPIKE-StateTransitions slice 2: REPL advance <StateFamily> <state> <event> (derived transition or named refusal) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 45be6168bb14 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 4c7e262cbe0d | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 51bfda14b3c2 | Model/Changes.md | SPIKE-FactFamilies slice 15: Channel converted to Family! (Keys: Summary, Projection channels, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -410,7 +412,7 @@ digest: `b509cc0d25adb9a8b2db9598d2a6d7d3f31ea96dca45a053caacb6643bfbff96`
 | 3bbb8c7a4c4a | Shared/Store/Model/Changes.md | SPIKE-Family slices 5-6: Family! optional Projection metadata (Metadata/<proj> in same write txn); Selection and Capability converted (4th/5th families; hand Capability check/loop, Keys push, Eval arm removed) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 418aa28a38ba | Shared/Store/Model/Changes.md | SPIKE-ModelCatalog slice 3: Every_Family_Has_A_Reference check (Reference row or explicit None_Reference reason) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 42536c221fdd | Shared/Store/Model/Changes.md | SPIKE-Family slice 3: Need converted to Family! (second family; manual Need loops removed from Check::Run/Keys::Collect/Check::Defaults); Needs.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
-| 4616655e2d43 | Shared/Store/Model/Changes.md | SPIKE-StateTransitions slice 1: Transitions::Derive(Store, Family) - candidate rows { From, Event, To: Any, Guard } from StateFamily members + events in the same module; REPL machines <family> | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 4616655e2d43 | Shared/Store/Model/Changes.md | SPIKE-StateTransitions slice 2: REPL advance <StateFamily> <state> <event> (derived transition or named refusal) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 4aa0fe2decda | Shared/Store/Model/Changes.md | SPIKE-IpcDispatch slice: Emit::Route_Dispatch generates the dispatch match from Route rows (Routed only, capability arms under land_cap_<feature> cfg, unknown/uncompiled capability refused); IpcDispatch test 2 passed | landed | cargo test -p Store --test IpcDispatch && cargo test -p Store --test Model && cargo test -p Build |
 | 4b271980f19b | Shared/Store/Model/Changes.md | SPIKE-FactFamilies slice 6: Family! Scope_By (replace only incoming scopes), Requirement converted to Family! with Write_With (Derivation/Projection metadata); 3 callers updated | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 4cedf28393c5 | Shared/Store/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
@@ -514,7 +516,7 @@ digest: `b509cc0d25adb9a8b2db9598d2a6d7d3f31ea96dca45a053caacb6643bfbff96`
 | c87e4eefdb09 | Shared/Store/Model/Keys.md | SPIKE-Family slice 1: Family! declaration macro (Descriptor, Write_Rows/Read_Rows, All registry); Error converted to one declaration; Check::Derive; Every_Family_Has_A_Consistent_Check + Every_Check_Has_An_Evaluator; Keys via Family::All | landed | cargo test -p Store --test Model && cargo test -p Build |
 | ca324b49b4e3 | Shared/Store/Model/Keys.md | SPIKE-LoopVerb slice 2: Round::Advance (input over keys, state over family counts, Round excluded so it can settle), Every_Round_Names_Input_And_State check, REPL explore/rounds (round 4 settled=true); Neil_Deltas_Applied check+requirement removed from Land | landed | cargo test -p Store --test Model && cargo test -p Build |
 | ce95a572f93b | Shared/Store/Model/Keys.md | Events.rs collects onWill* too (Event 5,447 incl. onWillDispose); condense includes already-dirty Model/*.md in its commit | landed | cargo test -p Store --test Model && cargo test -p Build |
-| e88dc223d631 | Shared/Store/Model/Keys.md | SPIKE-StateTransitions slice 1: Transitions::Derive(Store, Family) - candidate rows { From, Event, To: Any, Guard } from StateFamily members + events in the same module; REPL machines <family> | landed | cargo test -p Store --test Model && cargo test -p Build |
+| e88dc223d631 | Shared/Store/Model/Keys.md | SPIKE-StateTransitions slice 2: REPL advance <StateFamily> <state> <event> (derived transition or named refusal) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | ec824adb88e4 | Shared/Store/Model/Keys.md | SPIKE-FactFamilies slice 19: Service converted to Family! (Keys: Summary, Projection services, Resolution nested type, Write_With metadata); Round test + Snapshot updated | landed | cargo test -p Store --test Model && cargo test -p Store --test Round && cargo test -p Build |
 | edb1915b185b | Shared/Store/Model/Keys.md | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | landed | cargo test -p Build |
 | fa1084e3b2b9 | Shared/Store/Model/Keys.md | SPIKE-StateFamily slice 3: StateFamily key Module:Line#Name (342 rows, duplicates distinct); Scan dedups by Key; Every_State_Enum_Is_Modelled check (line-based discovery matches 342) | landed | cargo test -p Store --test Model && cargo test -p Build |

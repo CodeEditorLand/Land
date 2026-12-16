@@ -134,6 +134,10 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
 
 		("Every_Check_Has_An_Evaluator", "Shared/Store::Check", &["Check"], "every declared check id has an evaluator in Check::Run"),
+
+		("Every_Env_Key_Is_Read", "Shared/Store::Env", &["Env"], "every env key declared in a .env.Land* file has a reader in the source"),
+
+		("Every_Read_Key_Is_Declared", "Shared/Store::Env", &["Env"], "every Land env key read by the source is declared in a .env.Land* file"),
 	};
 
 	Out.extend(Derive());
@@ -194,6 +198,8 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_Derived_Key_Has_An_Evaluator",
 		"Every_Family_Has_A_Consistent_Check",
 		"Every_Check_Has_An_Evaluator",
+		"Every_Env_Key_Is_Read",
+		"Every_Read_Key_Is_Declared",
 	]
 }
 
@@ -1235,6 +1241,39 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			"Error",
 			"key is in the Keys table but no longer derived",
 		));
+	}
+
+	// A declared env key with no reader is a knob with no owner: the `Env`
+	// derivation records the first reader it found, and an empty reader is
+	// the Orphan verdict.
+	for Each in crate::Env::Read(Store).unwrap_or_default() {
+		if Each.Verdict == "Orphan" {
+			Out.push(One(
+				"Every_Env_Key_Is_Read",
+				&Each.Key,
+				"Error",
+				&format!(
+					"env key `{}` is declared in {} but no source reads it",
+					Each.Key,
+					Each.Profiles.join(", ")
+				),
+			));
+		}
+	}
+
+	// Every key the source reads in a Land-owned namespace (`Tier*`,
+	// `Product*`, `Network*`) must be declared in a `.env.Land*` file.
+	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+		for Key in crate::Env::Undeclared(Store, Root) {
+			Out.push(One(
+				"Every_Read_Key_Is_Declared",
+				&Key,
+				"Error",
+				&format!(
+					"env key `{Key}` is read by the source but not declared in a .env.Land* file"
+				),
+			));
+		}
 	}
 
 	// A check that found exactly what the table already holds writes nothing:

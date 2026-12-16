@@ -229,3 +229,139 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		})
 		.collect())
 }
+
+/// Every source file the env reader scan walks: `Element/*/Source`,
+/// `Shared/*/Source`, each `Build.rs` and `package.json`.
+fn Sources(Root:&std::path::Path) -> Vec<std::path::PathBuf> {
+	let mut Source:Vec<std::path::PathBuf> = Vec::new();
+
+	for Dir in ["Element", "Shared"] {
+		let Base = Root.join(Dir);
+
+		let Ok(Entries) = std::fs::read_dir(&Base) else {
+			continue;
+		};
+
+		for Entry in Entries.flatten() {
+			let At = Entry.path();
+
+			if At.is_dir() {
+				Walk(&At.join("Source"), &mut Source);
+
+				let Build = At.join("Build.rs");
+
+				if Build.is_file() {
+					Source.push(Build);
+				}
+
+				let Package = At.join("package.json");
+
+				if Package.is_file() {
+					Source.push(Package);
+				}
+			}
+		}
+	}
+
+	Source.sort();
+
+	Source
+}
+
+/// Whether a key is in a Land-owned env namespace (`Tier*`, `Product*`,
+/// `Network*`): a prefix followed by an uppercase letter or digit, so the
+/// bare runtime spellings (`Product`, `Tier`) are not namespace keys.
+fn Land_Key(Key:&str) -> bool {
+	for Prefix in ["Tier", "Product", "Network"] {
+		if let Some(Tail) = Key.strip_prefix(Prefix) {
+			let mut Chars = Tail.chars();
+
+			return match Chars.next() {
+				Some(First) => {
+					(First.is_ascii_uppercase() || First.is_ascii_digit())
+						&& Chars.all(|Each| {
+							Each.is_ascii_alphanumeric() || Each == '_'
+						})
+				},
+
+				None => false,
+			};
+		}
+	}
+
+	false
+}
+
+/// Collect the literal keys one text reads in the Land-owned namespaces:
+/// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
+/// `process.env.X`.
+fn Scan(Text:&str, Into:&mut std::collections::BTreeSet<String>) {
+	for Marker in [
+		"option_env!(\"",
+		"env!(\"",
+		"env::var(\"",
+		"process.env[\"",
+	] {
+		let mut Rest = Text;
+
+		while let Some(At) = Rest.find(Marker) {
+			Rest = &Rest[At + Marker.len()..];
+
+			if let Some(End) = Rest.find('"') {
+				let Key = &Rest[..End];
+
+				if Land_Key(Key) {
+					Into.insert(Key.to_string());
+				}
+			}
+		}
+	}
+
+	let Marker = "process.env.";
+
+	let mut Rest = Text;
+
+	while let Some(At) = Rest.find(Marker) {
+		Rest = &Rest[At + Marker.len()..];
+
+		let Key:String = Rest
+			.chars()
+			.take_while(|Each| Each.is_ascii_alphanumeric() || *Each == '_')
+			.collect();
+
+		if Land_Key(&Key) {
+			Into.insert(Key);
+		}
+	}
+}
+
+/// Every key the source reads literally in the Land-owned namespaces.
+pub fn Read_Keys(Root:&std::path::Path) -> Vec<String> {
+	let mut Out:std::collections::BTreeSet<String> =
+		std::collections::BTreeSet::new();
+
+	for At in Sources(Root) {
+		let Ok(Text) = std::fs::read_to_string(&At) else {
+			continue;
+		};
+
+		Scan(&Text, &mut Out);
+	}
+
+	Out.into_iter().collect()
+}
+
+/// Keys the source reads in a Land-owned namespace that the store's `Env`
+/// table does not declare.
+pub fn Undeclared(Store:&std::path::Path, Root:&std::path::Path) -> Vec<String> {
+	let Declared:std::collections::BTreeSet<String> = crate::Env::Read(Store)
+		.unwrap_or_default()
+		.into_iter()
+		.map(|Each| Each.Key)
+		.collect();
+
+	Read_Keys(Root)
+		.into_iter()
+		.filter(|Each| !Declared.contains(Each))
+		.collect()
+}

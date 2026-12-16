@@ -2,4 +2,8 @@
 
 # Store - Menus
 
-placeholder
+revision: `working-tree`
+digest: `deb72fbfd7eb3f6d505d5644fc0423a3200ab4b2df19f2af8032ab438017fb53`
+
+| Command | Group | When | Module | Line |
+|---|---|---|---|---|

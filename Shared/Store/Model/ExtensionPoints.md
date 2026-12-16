@@ -2,4 +2,8 @@
 
 # Store - ExtensionPoints
 
-placeholder
+revision: `working-tree`
+digest: `09161980741f2cda3b73303e6da3f61748ef48cb2fc67c0535ad5fd80824f750`
+
+| Id | Owner | Module | Line |
+|---|---|---|---|

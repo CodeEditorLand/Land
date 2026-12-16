@@ -2,4 +2,8 @@
 
 # Store - Keybindings
 
-placeholder
+revision: `working-tree`
+digest: `65528c095937eb8ccc895627f3aed7e29b6e479f552c5477d5981bcb07e4a607`
+
+| Command | Key | When | Platform | Module | Line |
+|---|---|---|---|---|---|

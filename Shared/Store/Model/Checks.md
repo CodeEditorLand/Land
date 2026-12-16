@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `d28913a38111a5b825af055b479b7cbfc48d060d199f920dea9debbb42c50de1`
+digest: `6bfcfbe828d53d6474a29c15aff6157c7ff426d77e32fca8ed5a17c9c0d522f3`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -21,6 +21,7 @@ digest: `d28913a38111a5b825af055b479b7cbfc48d060d199f920dea9debbb42c50de1`
 | Every_Derived_Key_Has_An_Evaluator | Shared/Store::Derived | Error | every derived key family has an evaluator in Derived::Eval |
 | Every_Document_Event_Is_Modelled | Shared/Store::Event | Error | every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row |
 | Every_Element_Publishes_And_Polls | Shared/Store::Poll | Error | every Element that declares a Notice has its needs satisfied in the store |
+| Every_Env_Key_Is_Read | Shared/Store::Env | Error | every env key declared in a .env.Land* file has a reader in the source |
 | Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | Every_Family_Has_A_Consistent_Check | Shared/Store::Family | Error | every declared family has a derived consistent check in the Check table |
 | Every_Family_Has_A_Reference | Shared/Store::Reference | Error | every family names a reference model or an explicit none with a reason |
@@ -28,10 +29,13 @@ digest: `d28913a38111a5b825af055b479b7cbfc48d060d199f920dea9debbb42c50de1`
 | Every_Round_Names_Input_And_State | Shared/Store::Round | Error | every round names its input digest and state hash |
 | Every_State_Enum_Is_Modelled | Shared/Store::StateFamily | Error | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
 | Every_State_Event_Is_Modelled | Shared/Store::Event | Error | every Event row matches an onDid* member at its module and line in the pinned source |
+| ExtensionPoint_Consistent | Shared/Store::ExtensionPoint | Error | every extension point names its id, owner, module and line |
 | Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
+| Keybinding_Consistent | Shared/Store::Keybinding | Error | every keybinding names its command, key, when, platform, module and line |
 | Keys_Consistent | Shared/Store::Keys | Error | the Keys table equals Keys::Collect (no missing or stale key) |
 | Machine_Terminal_States | Shared/Store::Machine | Error | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
 | Manifest_Consistent | Shared/Store::Manifest | Error | manifest equals Derive_From_Rails for the active composition |
+| Menu_Consistent | Shared/Store::Menu | Error | every menu item names its command, group, when, module and line |
 | Need_Consistent | Shared/Store::Need | Error | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
 | Position_Consistent | Shared/Store::Position | Error | every position row has a family and its gap equals discovered minus implemented |
 | Projection_Tables | Shared/Store::Model | Error | every generated Model table is well formed: each row has the same unescaped pipe count as its header |

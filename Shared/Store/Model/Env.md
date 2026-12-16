@@ -3,7 +3,7 @@
 # Store - Env
 
 revision: `working-tree`
-digest: `ca2442c0343d9c0a5dbaa09c00e2642699b1829dc3339cc12bc0e74cdc4feb81`
+digest: `04c48ce5c0a7ebe7c40262a25e63deaeb6ee46550991ee95e172142f41093b37`
 
 | Key | Profiles | Value | Reader | Verdict |
 |---|---|---|---|---|
@@ -22,8 +22,8 @@ digest: `ca2442c0343d9c0a5dbaa09c00e2642699b1829dc3339cc12bc0e74cdc4feb81`
 | Inspect | [".env.Land.Production.Diagnostics"] |  | Element/Cocoon/Source/Generated/RouteManifest.ts | Read |
 | Install | [".env.Land.Extensions",".env.Land.Extensions.Sample",".env.Land.Production.Extensions"] | true | Element/Air/Source/Configuration/AirConfiguration.rs | Read |
 | Mute | [".env.Land.Production.Extensions"] | false | Element/Air/Source/ApplicationState/ApplicationState.rs | Read |
-| NetworkCocoonPort | [".env.Land",".env.Land.Production",".env.Land.Sample"] | 50052 |  | Orphan |
-| NetworkMountainPort | [".env.Land",".env.Land.Production",".env.Land.Sample"] | 50051 |  | Orphan |
+| NetworkCocoonPort | [".env.Land",".env.Land.Production",".env.Land.Sample"] | 50052 | Element/Mountain/Source/ProcessManagement/CocoonManagement.rs | Read |
+| NetworkMountainPort | [".env.Land",".env.Land.Production",".env.Land.Sample"] | 50051 | Element/Mountain/Source/ProcessManagement/CocoonManagement.rs | Read |
 | OTLPEnabled | [".env.Land.PostHog.Sample"] | true | Element/Cocoon/Source/Telemetry/OTLPBridge.ts | Read |
 | OTLPEndpoint | [".env.Land.PostHog.Sample"] | http://127.0.0.1:4318 | Element/Cocoon/Source/Telemetry/OTLPBridge.ts | Read |
 | Pack | [".env.Land.Bundled",".env.Land.Bundled.Sample",".env.Land.Production.Bundled"] | electron browser sessions workbench | Element/Air/Build.rs | Read |
@@ -76,21 +76,6 @@ digest: `ca2442c0343d9c0a5dbaa09c00e2642699b1829dc3339cc12bc0e74cdc4feb81`
 | TierSearch | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
 | TierShim | [".env.Land",".env.Land.Bundled",".env.Land.Full",".env.Land.NodeFirst",".env.Land.RustOnly",".env.Land.Shim"] | None | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
 | TierStorage | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
-| TierSwallowConfiguration | [".env.Land.Shim"] | Passthrough |  | Orphan |
-| TierSwallowDialog | [".env.Land.Shim"] | Passthrough |  | Orphan |
-| TierSwallowFile | [".env.Land.Shim"] | Passthrough |  | Orphan |
-| TierSwallowGallery | [".env.Land.Shim"] | Swallow |  | Orphan |
-| TierSwallowKeybinding | [".env.Land.Shim"] | Passthrough |  | Orphan |
-| TierSwallowNotification | [".env.Land.Shim"] | Passthrough |  | Orphan |
-| TierSwallowOutput | [".env.Land.Shim"] | Passthrough |  | Orphan |
-| TierSwallowProduct | [".env.Land.Shim"] | Swallow |  | Orphan |
-| TierSwallowQuickInput | [".env.Land.Shim"] | Passthrough |  | Orphan |
-| TierSwallowSCM | [".env.Land.Shim"] | Passthrough |  | Orphan |
-| TierSwallowSearch | [".env.Land.Shim"] | Passthrough |  | Orphan |
-| TierSwallowStatusBar | [".env.Land.Shim"] | Passthrough |  | Orphan |
-| TierSwallowTelemetry | [".env.Land.Shim"] | Swallow |  | Orphan |
-| TierSwallowTerminal | [".env.Land.Shim"] | Passthrough |  | Orphan |
-| TierSwallowTheme | [".env.Land.Shim"] | Passthrough |  | Orphan |
 | TierTasks | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Node | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
 | TierTelemetry | [".env.Land",".env.Land.Production",".env.Land.Sample"] | Synchronous | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |
 | TierTerminal | [".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"] | Mountain | Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts | Read |

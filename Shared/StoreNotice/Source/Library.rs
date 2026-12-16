@@ -606,8 +606,29 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 	let Allow_Names:Vec<String> =
 		Allow.iter().map(|Each| Each.to_string()).collect();
 
+	fn Pascal(Name:&str) -> String {
+		let mut Chars = Name.chars();
+
+		match Chars.next() {
+			Some(First) => format!("{}{}", First.to_ascii_uppercase(), Chars.as_str()),
+
+			None => String::new(),
+		}
+	}
+
 	let Form_Classes:Vec<Ident> =
 		Forms.iter().map(|(Class, _)| Class.clone()).collect();
+
+	let Form_Variants:Vec<Ident> = Forms
+		.iter()
+		.flat_map(|(_, Rows)| {
+			Rows.iter()
+				.map(|(Name, _)| {
+					Ident::new(&Pascal(Name), proc_macro2::Span::call_site())
+				})
+				.collect::<Vec<_>>()
+		})
+		.collect();
 
 	let Form_Rows:Vec<proc_macro2::TokenStream> = Forms
 		.iter()
@@ -618,11 +639,78 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 		})
 		.collect();
 
+	let Form_Names:Vec<proc_macro2::TokenStream> = Forms
+		.iter()
+		.flat_map(|(_, Rows)| {
+			Rows.iter()
+				.map(|(Name, _)| {
+					let Variant = Ident::new(
+						&Pascal(Name),
+						proc_macro2::Span::call_site(),
+					);
+
+					quote! { Form::#Variant => #Name, }
+				})
+				.collect::<Vec<_>>()
+		})
+		.collect();
+
+	let Form_Actions:Vec<proc_macro2::TokenStream> = Forms
+		.iter()
+		.flat_map(|(Class, Rows)| {
+			Rows.iter()
+				.map(move |(Name, _)| {
+					let Variant = Ident::new(
+						&Pascal(Name),
+						proc_macro2::Span::call_site(),
+					);
+
+					quote! { Form::#Variant => Action::#Class, }
+				})
+				.collect::<Vec<_>>()
+		})
+		.collect();
+
+	let Form_Match:Vec<proc_macro2::TokenStream> = Forms
+		.iter()
+		.flat_map(|(_, Rows)| {
+			Rows.iter()
+				.map(|(Name, _)| {
+					let Variant = Ident::new(
+						&Pascal(Name),
+						proc_macro2::Span::call_site(),
+					);
+
+					quote! { #Name => Some(Form::#Variant), }
+				})
+				.collect::<Vec<_>>()
+		})
+		.collect();
+
+	let Class_Consts:Vec<proc_macro2::TokenStream> = Forms
+		.iter()
+		.map(|(Class, Rows)| {
+			let Const = Ident::new(
+				&format!("FORMS_{}", Class.to_string().to_uppercase()),
+				proc_macro2::Span::call_site(),
+			);
+
+			let Rows_Tokens:Vec<proc_macro2::TokenStream> = Rows
+				.iter()
+				.map(|(Name, Help)| quote!((#Name, #Help)))
+				.collect();
+
+			quote! {
+				pub const #Const:&[(&str, &str)] = &[#(#Rows_Tokens),*];
+			}
+		})
+		.collect();
+
 	let Form_Help:Vec<proc_macro2::TokenStream> = Forms
 		.iter()
 		.flat_map(|(_, Rows)| {
 			Rows.iter()
-				.map(|(Name, Help)| quote!(Out.push_str(&format!("  {:<34} {}\n", #Name, #Help));))
+				.map(|(Name, Help)| quote!(Out.push_str(&format!("  {:<34} {}\\n", #Name, #Help));))
 				.collect::<Vec<_>>()
 		})
 		.collect();
@@ -636,18 +724,43 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 				#(#Form_Classes),*
 			}
 
+			#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+			pub enum Form {
+				#(#Form_Variants),*
+			}
+
+			impl Form {
+				pub fn Name(self) -> &'static str {
+					match self {
+						#(#Form_Names)*
+					}
+				}
+
+				pub fn Action(self) -> Action {
+					match self {
+						#(#Form_Actions)*
+					}
+				}
+			}
+
 			pub const FORMS:&[(&str, Action, &str)] = &[#(#Form_Rows),*];
 
-			pub fn Classify(Form:&str) -> Option<Action> {
-				FORMS.iter().find(|Each| Each.0 == Form).map(|Each| Each.1)
+			#(#Class_Consts)*
+
+			pub fn Classify(Form:&str) -> Option<Form> {
+				match Form {
+					#(#Form_Match)*
+
+					_ => None,
+				}
 			}
 
 			pub fn Has(Form:&str) -> bool {
-				FORMS.iter().any(|Each| Each.0 == Form)
+				Classify(Form).is_some()
 			}
 
 			pub fn Help() -> String {
-				let mut Out = String::from("commands:\n");
+				let mut Out = String::from("commands:\\n");
 
 				#(#Form_Help)*
 
