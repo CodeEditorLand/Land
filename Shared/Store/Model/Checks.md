@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `6bfcfbe828d53d6474a29c15aff6157c7ff426d77e32fca8ed5a17c9c0d522f3`
+digest: `1ef490f9f9baf3e3980b6e029b681e29fd50c1f585b65315d7ecbb5716379533`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -26,6 +26,7 @@ digest: `6bfcfbe828d53d6474a29c15aff6157c7ff426d77e32fca8ed5a17c9c0d522f3`
 | Every_Family_Has_A_Consistent_Check | Shared/Store::Family | Error | every declared family has a derived consistent check in the Check table |
 | Every_Family_Has_A_Reference | Shared/Store::Reference | Error | every family names a reference model or an explicit none with a reason |
 | Every_Family_Is_Converted | Shared/Store::Family | Error | no Store family module hand-rolls Write/Read outside Family! |
+| Every_Read_Key_Is_Declared | Shared/Store::Env | Error | every Land env key read by the source is declared in a .env.Land* file |
 | Every_Round_Names_Input_And_State | Shared/Store::Round | Error | every round names its input digest and state hash |
 | Every_State_Enum_Is_Modelled | Shared/Store::StateFamily | Error | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
 | Every_State_Event_Is_Modelled | Shared/Store::Event | Error | every Event row matches an onDid* member at its module and line in the pinned source |
