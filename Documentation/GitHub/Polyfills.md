@@ -111,7 +111,7 @@ directory:
 - `InstallTasksAndDecorations.ts` - task and file-decoration event relay
 - `InstallTreeView.ts` - tree-view selection, expand/collapse, reveal
   (`sky://tree-view/*`)
-- `InstallUiRequests.ts` - `sky://ui/show-message-request`, quick-pick,
+- `InstallUIRequests.ts` - `sky://ui/show-message-request`, quick-pick,
   input-box
 - `InstallWebview.ts` - webview message forwarding and disposal
 
