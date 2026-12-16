@@ -267,11 +267,11 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			crate::Rail::Write_Touches(Store, &Touches)?;
 
 			let Digest = crate::Model::Digest_Of(
-				&Rails
-					.iter()
-					.map(|Each| format!("{}={}", Each.Id, Each.State))
-					.collect::<Vec<_>>()
-					.join(";"),
+				&T!(Mapped(Rails, |Each| format!(
+					"{}={}",
+					Each.Id, Each.State
+				)))
+				.join(";"),
 			);
 
 			let Touch_Keys:Vec<String> = T!(Mapped(Touches, |Each| {
@@ -357,11 +357,11 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			let Diagnostics = crate::Check::Run(Store)?;
 
 			let Digest = crate::Model::Digest_Of(
-				&Diagnostics
-					.iter()
-					.map(|Each| format!("{}@{}", Each.Check, Each.Subject))
-					.collect::<Vec<_>>()
-					.join(";"),
+				&T!(Mapped(Diagnostics, |Each| format!(
+					"{}@{}",
+					Each.Check, Each.Subject
+				)))
+				.join(";"),
 			);
 
 			let Seq =
