@@ -26,7 +26,7 @@ use syn::{
 	parse::{Parse, ParseStream},
 };
 
-use LexiconCore::Piece::{From_Stream, To_Stream};
+use Lexicon::Piece::{From_Stream, To_Stream};
 
 /// Expand one local lexeme call.
 pub(crate) fn Fn(Input:TokenStream) -> TokenStream {
@@ -73,7 +73,7 @@ impl Parse for Request {
 	}
 }
 
-fn Local_Table(Name:&str) -> Result<LexiconCore::Table::Table, String> {
+fn Local_Table(Name:&str) -> Result<Lexicon::Table::Table, String> {
 	let Root = std::env::var("CARGO_MANIFEST_DIR")
 		.map_err(|Why| format!("FactoryMacro::Local! needs CARGO_MANIFEST_DIR: {Why}"))?;
 
@@ -98,7 +98,7 @@ fn Local_Table(Name:&str) -> Result<LexiconCore::Table::Table, String> {
 		let Source = std::fs::read_to_string(&At)
 			.map_err(|Why| format!("{}: {Why}", At.display()))?;
 
-		let Tables = LexiconCore::Compile::All(&Source)
+		let Tables = Factory::Local::Fn(&Source)
 			.map_err(|Why| format!("{}: {Why}", At.display()))?;
 
 		for Table in Tables {

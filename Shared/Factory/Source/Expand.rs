@@ -64,9 +64,21 @@ pub fn With(
 		.parse::<Stream>()
 		.map_err(|Why| format!("{Path}: lex error: {Why}"))?;
 
-	let Expanded = Rewrite(Stream, &Local_Map, &Global_Table, Path, Provider)?;
+	let mut Working = Stream;
 
-	Ok(Expanded.to_string())
+	for _ in 0..16 {
+		if !Has_Lexeme(&Working, &Local_Map) {
+			break;
+		}
+
+		Working = Rewrite(Working, &Local_Map, &Global_Table, Path, Provider)?;
+	}
+
+	if Has_Lexeme(&Working, &Local_Map) {
+		return Err(format!("{Path}: a lexeme call remains after expansion"));
+	}
+
+	Ok(Working.to_string())
 }
 
 /// Rewrite every lexeme call in a token stream.
@@ -147,11 +159,27 @@ fn Call_At(
 	Start:usize,
 	Local:&BTreeMap<String, &Table>,
 ) -> Option<(usize, usize, String, Pm_Group)> {
-	let Name = match &Tokens[Start] {
-		Pm_Tree::Ident(Each) => Each.to_string(),
+	let mut Index = Start;
+
+	let mut Name = match Tokens.get(Index) {
+		Some(Pm_Tree::Ident(Each)) => Each.to_string(),
 
 		_ => return None,
 	};
+
+	Index += 1;
+
+	while matches!(Tokens.get(Index), Some(Pm_Tree::Punct(Each)) if Each.as_char() == ':')
+		&& matches!(Tokens.get(Index + 1), Some(Pm_Tree::Punct(Each)) if Each.as_char() == ':')
+	{
+		let Some(Pm_Tree::Ident(Each)) = Tokens.get(Index + 2) else {
+			break;
+		};
+
+		Name = Each.to_string();
+
+		Index += 3;
+	}
 
 	let Is_Lexeme = Name == "T" || Local.contains_key(&Name);
 
@@ -159,7 +187,7 @@ fn Call_At(
 		return None;
 	}
 
-	let Bang = match &Tokens.get(Start + 1) {
+	let Bang = match Tokens.get(Index) {
 		Some(Pm_Tree::Punct(Each)) if Each.as_char() == '!' => true,
 
 		_ => false,
@@ -169,15 +197,14 @@ fn Call_At(
 		return None;
 	}
 
-	let Group = match Tokens.get(Start + 2) {
+	let Group = match Tokens.get(Index + 1) {
 		Some(Pm_Tree::Group(Each)) => Each.clone(),
 
 		_ => return None,
 	};
 
-	Some((Start, Start + 3, Name, Group))
+	Some((Start, Index + 2, Name, Group))
 }
-
 /// Match `L! { ... }` at `Start`: returns `(start, end)`.
 fn L_At(Tokens:&[Pm_Tree], Start:usize) -> Option<(usize, usize)> {
 	let Is_L = matches!(&Tokens[Start], Pm_Tree::Ident(Each) if Each == "L");
@@ -199,6 +226,29 @@ fn L_At(Tokens:&[Pm_Tree], Start:usize) -> Option<(usize, usize)> {
 
 /// Expand one lexeme call, resolving a whole-call `Bind("key")` through the
 /// provider first.
+/// Whether any lexeme macro call remains in a token stream.
+fn Has_Lexeme(Stream:&Stream, Local:&BTreeMap<String, &Table>) -> bool {
+	let Tokens:Vec<Pm_Tree> = Stream.clone().into_iter().collect();
+
+	let mut Index = 0usize;
+
+	while Index < Tokens.len() {
+		if Call_At(&Tokens, Index, Local).is_some() {
+			return true;
+		}
+
+		if let Pm_Tree::Group(Group) = &Tokens[Index] {
+			if Has_Lexeme(&Group.stream(), Local) {
+				return true;
+			}
+		}
+
+		Index += 1;
+	}
+
+	false
+}
+
 fn Expand_Pieces(
 	Table:&Table,
 	Pieces:&[Piece],
