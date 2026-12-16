@@ -1,19 +1,16 @@
 # ===========================================================================
 # Land REPL Telemetry - separate stack
 # ---------------------------------------------------------------------------
-# An OpenTelemetry Collector in front of Jaeger for the REPL
-# (`Maintain REPL`). Traces go to Jaeger (UI :16686); traces and logs are
-# also written as JSONL into the named volume `Land-Repl-Telemetry` and
-# streamed to the collector's stdout (`docker compose logs -f Collector`).
+# An OpenTelemetry Collector in front of the live viewer for the REPL
+# (`Maintain REPL`). `Maintain REPL` posts OTLP to the Collector on 4318
+# (HTTP) / 4317 (gRPC); the Collector forwards traces and logs to the Viewer
+# on 4400 over this stack's network, and the Viewer renders them live.
 # Nothing is written into the repository.
 #
 # Usage:
-#     docker compose -f Land/Container/REPL.yaml up -d
+#     Maintain REPL --Run                 # build and start Collector + Viewer
 #     open http://127.0.0.1:4400          # custom Topcoat live viewer
-#     open http://127.0.0.1:16686         # Jaeger UI
-#     open http://127.0.0.1:3000          # Grafana (Loki + Tempo)
 #     docker compose -f Land/Container/REPL.yaml logs -f Collector
-#     docker run --rm -v container_Land-REPL-Telemetry:/otel alpine ls -l /otel
 #
 # Tear down:
 #     docker compose -f Land/Container/REPL.yaml down

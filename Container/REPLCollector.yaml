@@ -1,7 +1,8 @@
-# OpenTelemetry Collector for the Land REPL.
-# Receives OTLP on 4318 (HTTP) / 4317 (gRPC); forwards traces to Jaeger and
-# writes both traces and logs as JSONL into the Docker volume mounted at
-# /var/lib/otel. The `debug` exporter is the live stream.
+# OpenTelemetry Collector for the Land REPL. `Maintain REPL --Publish`
+# projects this document into Container/REPLCollector.yaml, which the compose
+# stack mounts; edit it here.
+# Receives OTLP on 4318 (HTTP) / 4317 (gRPC) from `Maintain REPL` and forwards
+# traces and logs to the viewer on 4400 over the compose network.
 
 receivers:
     otlp:
