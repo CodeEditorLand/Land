@@ -84,6 +84,8 @@ L! {
 
 	atom Filtered(Predicate) = quote { #Input.filter(#Predicate) };
 
+	atom Filtered_Map(Fn) = quote { #Input.filter_map(#Fn) };
+
 	atom Count = quote { #Input.count() };
 
 	// --- shapes: the callable lexemes, composed from the atoms -------------
