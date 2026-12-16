@@ -349,10 +349,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 				Items.push((
 					String::from("enum"),
 					One.ident.to_string(),
-					One.variants
-						.iter()
-						.map(|Each| Each.ident.to_string())
-						.collect(),
+					T!(Mapped(One.variants, |Each| Each.ident.to_string())),
 				));
 			},
 
@@ -360,18 +357,20 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 				Items.push((
 					String::from("trait"),
 					One.ident.to_string(),
-					One.items
-						.iter()
-						.filter_map(|Each| {
-							match Each {
-								syn::TraitItem::Fn(Fn) => {
-									Some(Fn.sig.ident.to_string())
-								},
+					T!(
+						One.items
+							|> Iterate
+							|> Filtered_Map(|Each| {
+								match Each {
+									syn::TraitItem::Fn(Fn) => {
+										Some(Fn.sig.ident.to_string())
+									},
 
-								_ => None,
-							}
-						})
-						.collect(),
+									_ => None,
+								}
+							})
+							|> Collect
+					),
 				));
 			},
 
