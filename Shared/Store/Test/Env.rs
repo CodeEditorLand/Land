@@ -96,6 +96,43 @@ fn the_tree_path_parser_refuses_odd_modules() {
 }
 
 #[test]
+fn the_turns_append_and_export() {
+	let Fixture = Fixture::New("turn");
+
+	let Store = Fixture.Store();
+
+	Store::Session::Ensure(&Store, "s1", "t0", "r", "c").expect("session");
+
+	let First =
+		Store::Turn::Record(&Store, "s1", "Model", "state", &[], "a", "b", &[], "ok")
+			.expect("first turn");
+
+	assert_eq!(First.Seq, 1);
+
+	let Second =
+		Store::Turn::Record(&Store, "s1", "Model", "diff", &[], "b", "c", &[], "ok")
+			.expect("second turn");
+
+	assert_eq!(Second.Seq, 2);
+
+	let Rows = Store::Turn::Read(&Store).expect("reads turns");
+
+	assert_eq!(Rows.len(), 2, "append mode keeps both turns");
+
+	let Text = Store::Turn::Export(&Store, "s1").expect("exports");
+
+	assert_eq!(Text.lines().count(), 2, "one JSONL line per turn");
+
+	Store::Session::Finish(&Store, "s1", "t9").expect("finishes");
+
+	let Sessions = Store::Session::Read(&Store).expect("reads sessions");
+
+	assert_eq!(Sessions.len(), 1);
+
+	assert_eq!(Sessions[0].Ended, "t9", "the session row was updated in place");
+}
+
+#[test]
 fn admission_requires_provenance() {
 	let Fixture = Fixture::New("admit");
 
