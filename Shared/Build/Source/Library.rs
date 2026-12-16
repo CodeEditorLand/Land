@@ -344,7 +344,7 @@ mod Requirements_Test {
 		let Bad:Vec<String> = Manifests
 			.iter()
 			.filter_map(|Path| {
-				let Text = std::fs::read_to_string(Path).ok()?;
+				let Text = T!(std::fs::read_to_string(Path) |> Ok)?;
 
 				if Text.contains("/Element/") || Text.contains("\"Element/") {
 					Some(Path.to_string_lossy().to_string())
