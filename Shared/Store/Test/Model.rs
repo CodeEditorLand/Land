@@ -550,6 +550,32 @@ fn a_json_cell_with_spaces_renders_as_inline_code() {
 }
 
 #[test]
+fn a_plain_cell_escapes_html_and_when_keeps_comments() {
+	let Text = Store::Model::Render(
+		"Store",
+		"Probe",
+		"working-tree",
+		&["When", "Why"],
+		&[vec![
+			String::from(
+				"ContextKeyExpr.and(\n\t// note, with ( paren\n\tA,\n\tB\n)",
+			),
+			String::from("Element/<X>/ prefix"),
+		]],
+	);
+
+	assert!(
+		Text.contains("`// note, with ( paren`"),
+		"a comment stays one code span: {Text}"
+	);
+
+	assert!(
+		Text.contains("&lt;X&gt;"),
+		"a placeholder renders instead of vanishing as a tag: {Text}"
+	);
+}
+
+#[test]
 fn manifest_verify_names_leaks() {
 	let Dir = std::env::temp_dir()
 		.join(format!("land-manifest-verify-probe-{}", std::process::id()));

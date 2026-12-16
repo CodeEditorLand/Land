@@ -232,7 +232,8 @@ fn Plain(Text:&str) -> String {
 /// Break one `When` expression into `(level, text)` lines: after each `(` the
 /// next part starts a new line one level deeper; after each `,` the next part
 /// starts a new line at the current level; a `)` closes at the parent level.
-/// Quoted text is copied verbatim.
+/// Quoted text is copied verbatim; a `//` comment runs to the end of its line
+/// unsplit; a source line break starts a new line at the current level.
 fn When_Lines(Text:&str) -> Vec<(usize, String)> {
 	let mut Lines:Vec<(usize, String)> = Vec::new();
 
@@ -243,6 +244,8 @@ fn When_Lines(Text:&str) -> Vec<(usize, String)> {
 	let mut Quote:Option<char> = None;
 
 	let mut Escaped = false;
+
+	let mut Comment = false;
 
 	let Flush =
 		|Lines:&mut Vec<(usize, String)>, Level:usize, Current:&mut String| {
@@ -258,6 +261,24 @@ fn When_Lines(Text:&str) -> Vec<(usize, String)> {
 	let mut Chars = Text.chars().peekable();
 
 	while let Some(Each) = Chars.next() {
+		if Each == '\r' {
+			continue;
+		}
+
+		if Each == '\n' {
+			Comment = false;
+
+			Flush(&mut Lines, Level, &mut Current);
+
+			continue;
+		}
+
+		if Comment {
+			Current.push(Each);
+
+			continue;
+		}
+
 		if let Some(Open) = Quote {
 			Current.push(Each);
 
@@ -268,6 +289,16 @@ fn When_Lines(Text:&str) -> Vec<(usize, String)> {
 			} else if Each == Open {
 				Quote = None;
 			}
+
+			continue;
+		}
+
+		if Each == '/' && Chars.peek() == Some(&'/') {
+			Comment = true;
+
+			Current.push('/');
+
+			Current.push(Chars.next().unwrap_or('/'));
 
 			continue;
 		}
