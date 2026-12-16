@@ -36,7 +36,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 
 	let Inner = crate::Open::Read(Store)?;
 
-	let Read = T!(Try(Inner.begin_read()))?;
+	let Read = S!(Try(Inner.begin_read()))?;
 
 	Rows(&Read)
 }
@@ -51,11 +51,11 @@ pub fn Rows(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 	let Rows = crate::Rows::Bytes(Read, Table::Artefact)?;
 
 	let mut Out:Vec<Published> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		let Text = T!(Try(std::str::from_utf8(Bytes)))?.to_string();
+		let Text = S!(Try(std::str::from_utf8(Bytes)))?.to_string();
 
-		let Value:serde_json::Value = T!(Try(serde_json::from_str(&Text)))?;
+		let Value:serde_json::Value = S!(Try(serde_json::from_str(&Text)))?;
 
-		let Field = |Name:&str| -> String { T!(Owned(Value, Name, "")) };
+		let Field = |Name:&str| -> String { S!(Owned(Value, Name, "")) };
 
 		// A record whose schema major this build does not know is refused
 		// by name: its digest may have been computed under a different

@@ -44,7 +44,7 @@ pub fn Derive(Store:&Path, Family:&str) -> Result<Vec<Row>, String> {
 		return Err(format!("transitions: state family `{Family}` is absent"));
 	}
 
-	let Events = T!(crate::Event::Read(Store) |> Default);
+	let Events = S!(crate::Event::Read(Store) |> Default);
 
 	let mut Out = Vec::new();
 

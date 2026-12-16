@@ -111,7 +111,7 @@ pub fn Landed(
 	let At_Path = Root.join(Path);
 
 	let Text =
-		T!(Context(std::fs::read_to_string(&At_Path), At_Path.display()))?;
+		S!(Context(std::fs::read_to_string(&At_Path), At_Path.display()))?;
 
 	let After = crate::Model::Digest_Of(&Text);
 
@@ -142,25 +142,25 @@ pub fn Normalise(Store:&Path) -> Result<usize, String> {
 
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = T!(Try(Inner.begin_write()))?;
+	let Write = S!(Try(Inner.begin_write()))?;
 
 	{
-		let mut At = T!(Try(Write.open_table(Table::Change)))?;
+		let mut At = S!(Try(Write.open_table(Table::Change)))?;
 
-		let Keys:Vec<String> = T!(Keyed(At))?;
+		let Keys:Vec<String> = S!(Keyed(At))?;
 
 		for Key in Keys {
-			T!(Try(At.remove(Key.as_str())))?;
+			S!(Try(At.remove(Key.as_str())))?;
 		}
 
 		for One in &Rows {
-			let Bytes = T!(Try(serde_json::to_vec(One)))?;
+			let Bytes = S!(Try(serde_json::to_vec(One)))?;
 
-			T!(Try(At.insert(One.Key().as_str(), Bytes.as_slice())))?;
+			S!(Try(At.insert(One.Key().as_str(), Bytes.as_slice())))?;
 		}
 	}
 
-	T!(Try(Write.commit()))?;
+	S!(Try(Write.commit()))?;
 
 	Ok(Rows.len())
 }

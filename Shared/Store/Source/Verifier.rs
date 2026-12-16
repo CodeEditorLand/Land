@@ -37,7 +37,7 @@ pub fn Fn(
 		return Err(format!("manifest `{Composition}` is absent"));
 	};
 
-	let Capabilities = T!(crate::Capability::Read(Store) |> Default);
+	let Capabilities = S!(crate::Capability::Read(Store) |> Default);
 
 	let Report = crate::Manifest::Verify(Manifest, &Capabilities, Binary)?;
 

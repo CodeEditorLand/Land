@@ -76,7 +76,7 @@ pub fn Ingest(
 
 	Derivation:&str,
 ) -> Result<usize, String> {
-	let Text = T!(Context(std::fs::read_to_string(File), File.display()))?;
+	let Text = S!(Context(std::fs::read_to_string(File), File.display()))?;
 
 	let Digest = crate::Model::Digest_Of(&Text);
 

@@ -73,7 +73,7 @@ Family! {
 			));
 		}
 
-		let Capabilities = T!(crate::Capability::Read(Store) |> Default);
+		let Capabilities = S!(crate::Capability::Read(Store) |> Default);
 
 		if !Capabilities.iter().any(|One| One.Id == Each.Capability) {
 			return Err(format!(
@@ -83,14 +83,14 @@ Family! {
 			));
 		}
 
-		let Reducers = T!(crate::Reducer::Read(Store) |> Default);
+		let Reducers = S!(crate::Reducer::Read(Store) |> Default);
 
 		if !Reducers.iter().any(|One| One.Id == Each.Reducer) {
 			return Err(format!("reducer `{}` is absent", Each.Reducer));
 		}
 
 		if !Each.Type.is_empty() {
-			let Schema = T!(crate::Schema::Read(Store) |> Default);
+			let Schema = S!(crate::Schema::Read(Store) |> Default);
 
 			if !Schema.iter().any(|One| One.Id == Each.Type) {
 				return Err(format!(
@@ -101,7 +101,7 @@ Family! {
 			}
 		}
 
-		let Rails = T!(crate::Rail::Read(Store) |> Default);
+		let Rails = S!(crate::Rail::Read(Store) |> Default);
 
 		for Rail in &Each.Rails {
 			if !Rails.iter().any(|One| &One.Id == Rail) {
@@ -109,7 +109,7 @@ Family! {
 			}
 		}
 
-		let Checks = T!(crate::Check::Read(Store) |> Default);
+		let Checks = S!(crate::Check::Read(Store) |> Default);
 
 		for Check in &Each.Checks {
 			if !Checks.iter().any(|One| &One.Id == Check) {

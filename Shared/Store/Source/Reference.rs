@@ -62,7 +62,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Source:String::from(Source),
 
-			Concepts:T!(Texted_List(Concepts)),
+			Concepts:S!(Texted_List(Concepts)),
 
 			Family:String::from(Family),
 		}

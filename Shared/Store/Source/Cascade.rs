@@ -32,7 +32,7 @@ use std::path::Path;
 /// reducers whose writes it reads. Ties break by the declaration order in
 /// `Reducer::Defaults()`, then by id.
 pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
-	let Stored = T!(crate::Reducer::Read(Store) |> Default);
+	let Stored = S!(crate::Reducer::Read(Store) |> Default);
 
 	let Rows =
 		if Stored.is_empty() { crate::Reducer::Defaults() } else { Stored };
@@ -40,7 +40,7 @@ pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 	let Defaults = crate::Reducer::Defaults();
 
 	let Rank = |Id:&str| {
-		T!(Or(Defaults.iter().position(|Each| Each.Id == Id), usize::MAX))
+		S!(Or(Defaults.iter().position(|Each| Each.Id == Id), usize::MAX))
 	};
 
 	let mut Remaining:Vec<&crate::Reducer::Type> = Rows

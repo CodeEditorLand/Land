@@ -74,18 +74,18 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 	};
 
 	let Value:serde_json::Value =
-		T!(Context(serde_json::from_str(&Text), At.display()))?;
+		S!(Context(serde_json::from_str(&Text), At.display()))?;
 
-	let Version = T!(Numbered(Value, "version", 0)) as u32;
+	let Version = S!(Numbered(Value, "version", 0)) as u32;
 
-	let Mode = T!(Texted(Value, "mode", "")).to_string();
+	let Mode = S!(Texted(Value, "mode", "")).to_string();
 
-	let Roots:Vec<String> = T!(Value
+	let Roots:Vec<String> = S!(Value
 		.get("scope")
 		.and_then(|Each| Each.get("roots"))
 		.and_then(::serde_json::Value::as_array)
 		|> Map(|Each| {
-			T!(
+			S!(
 				Each
 					|> Iterate
 					|> Filtered_Map(|One| One.as_str().map(String::from))

@@ -61,9 +61,9 @@ Family! {
 
 /// The latest sequence number for one reducer (0 when it has no reduction).
 pub fn Latest(Store:&Path, Reducer:&str) -> Result<u64, String> {
-	let Rows = T!(Read(Store) |> Default);
+	let Rows = S!(Read(Store) |> Default);
 
-	Ok(T!(Or(
+	Ok(S!(Or(
 		Rows.iter()
 			.filter(|Each| Each.Reducer == Reducer)
 			.map(|Each| Each.Seq)
@@ -87,7 +87,7 @@ pub fn Append(
 		return Err(String::from("a reduction needs a reducer id"));
 	}
 
-	let Existing = T!(Read(Store) |> Default);
+	let Existing = S!(Read(Store) |> Default);
 
 	let Last = Existing
 		.iter()
@@ -100,7 +100,7 @@ pub fn Append(
 		}
 	}
 
-	let Seq = T!(Or_Map(Last, |Each| Each.Seq + 1, 1));
+	let Seq = S!(Or_Map(Last, |Each| Each.Seq + 1, 1));
 
 	let One = Type {
 		Reducer:Reducer.to_string(),

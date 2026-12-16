@@ -33,7 +33,7 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 	let Key_Text =
 		Keys.iter().map(|Each| Each.Key()).collect::<Vec<_>>().join("\n");
 
-	let Changes = T!(crate::Change::Read(Store) |> Default);
+	let Changes = S!(crate::Change::Read(Store) |> Default);
 
 	let Change_Digest = crate::Family::Digest_Rows(
 		Changes

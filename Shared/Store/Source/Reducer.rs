@@ -251,7 +251,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let Routes = crate::Route::Read(Store)?;
 
-			let Existing = T!(crate::Rail::Read(Store) |> Default);
+			let Existing = S!(crate::Rail::Read(Store) |> Default);
 
 			let (Rails, Touches) = crate::Rail::Reduce(
 				&Capabilities,
@@ -266,11 +266,11 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			crate::Rail::Write_Touches(Store, &Touches)?;
 
 			let Rail_Parts:Vec<String> =
-				T!(Mapped(Rails, |Each| format!("{}={}", Each.Id, Each.State)));
+				S!(Mapped(Rails, |Each| format!("{}={}", Each.Id, Each.State)));
 
 			let Digest = crate::Model::Digest_Of(&Rail_Parts.join(";"));
 
-			let Touch_Keys:Vec<String> = T!(Mapped(Touches, |Each| {
+			let Touch_Keys:Vec<String> = S!(Mapped(Touches, |Each| {
 				format!("{}#{}", Each.Rail, Each.Seq)
 			}));
 
@@ -353,7 +353,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			let Diagnostics = crate::Check::Run(Store)?;
 
 			let Diagnostic_Parts:Vec<String> =
-				T!(Mapped(Diagnostics, |Each| {
+				S!(Mapped(Diagnostics, |Each| {
 					format!("{}@{}", Each.Check, Each.Subject)
 				}));
 
@@ -414,7 +414,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			crate::Feature::Write(Store, &Rows)?;
 
-			let Holes:Vec<&str> = T!(
+			let Holes:Vec<&str> = S!(
 				Rows
 					|> Iterate
 					|> Filtered(|Each| Each.Type.is_empty())
@@ -466,7 +466,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 		},
 
 		Other => {
-			let Rows = T!(Read(Store) |> Default);
+			let Rows = S!(Read(Store) |> Default);
 
 			match Rows.iter().find(|Each| Each.Id == Other) {
 				Some(One) => {

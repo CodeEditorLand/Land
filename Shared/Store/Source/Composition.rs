@@ -64,7 +64,7 @@ Family! {
 			));
 		}
 
-		let Known = T!(crate::Capability::Read(Store) |> Default);
+		let Known = S!(crate::Capability::Read(Store) |> Default);
 
 		for Named in &Each.Capabilities {
 			if !Known.iter().any(|One| &One.Id == Named) {

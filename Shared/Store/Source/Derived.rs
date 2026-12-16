@@ -55,15 +55,15 @@ pub struct Value {
 pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 	match Family {
 		"Rail" => {
-			let Capabilities = T!(crate::Capability::Read(Store) |> Default);
+			let Capabilities = S!(crate::Capability::Read(Store) |> Default);
 
-			let Compositions = T!(crate::Composition::Read(Store) |> Default);
+			let Compositions = S!(crate::Composition::Read(Store) |> Default);
 
-			let Routes = T!(crate::Route::Read(Store) |> Default);
+			let Routes = S!(crate::Route::Read(Store) |> Default);
 
 			let Active = crate::Selection::Active(Store)?.Composition;
 
-			let Existing = T!(crate::Rail::Read(Store) |> Default);
+			let Existing = S!(crate::Rail::Read(Store) |> Default);
 
 			let (Rows, _) = crate::Rail::Reduce(
 				&Capabilities,
@@ -157,11 +157,11 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 				.find(|Each| Each.Id == Id)
 				.ok_or_else(|| format!("eval: composition `{Id}` is absent"))?;
 
-			let Rails = T!(crate::Rail::Read(Store) |> Default);
+			let Rails = S!(crate::Rail::Read(Store) |> Default);
 
-			let Capabilities = T!(crate::Capability::Read(Store) |> Default);
+			let Capabilities = S!(crate::Capability::Read(Store) |> Default);
 
-			let Routes = T!(crate::Route::Read(Store) |> Default);
+			let Routes = S!(crate::Route::Read(Store) |> Default);
 
 			let Row = crate::Manifest::Derive_From_Rails(
 				&Composition,

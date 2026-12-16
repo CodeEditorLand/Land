@@ -71,7 +71,7 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 
 	let Previous = Existing.last().cloned();
 
-	let Round = T!(Or_Map(Previous.as_ref(), |Each| Each.Round + 1, 1));
+	let Round = S!(Or_Map(Previous.as_ref(), |Each| Each.Round + 1, 1));
 
 	let Keys = crate::Keys::Collect(Store).unwrap_or_default();
 
@@ -90,14 +90,14 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 	let Counts = crate::Family::All()
 		.iter()
 		.filter(|Each| Each.Name != "Round")
-		.map(|Each| format!("{}={}", Each.Name, T!(Or((Each.Count)(Store), 0))))
+		.map(|Each| format!("{}={}", Each.Name, S!(Or((Each.Count)(Store), 0))))
 		.collect::<Vec<_>>()
 		.join(";");
 
 	let State = crate::Model::Digest_Of(&format!("{Input}|{Counts}"));
 
 	let Settled =
-		T!(Or_Map(Previous.as_ref(), |Each| Each.State == State, false));
+		S!(Or_Map(Previous.as_ref(), |Each| Each.State == State, false));
 
 	let Row = Type { Round, Input, State, Settled };
 

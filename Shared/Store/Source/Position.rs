@@ -102,25 +102,25 @@ fn Row(
 /// Compute the position rows from the source tables: derived facts vs authored
 /// implementations (routes, capabilities, machines).
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-	let Commands = T!(crate::Command::Read(Store) |> Default).len();
+	let Commands = S!(crate::Command::Read(Store) |> Default).len();
 
-	let Routes = T!(crate::Route::Read(Store) |> Default).len();
+	let Routes = S!(crate::Route::Read(Store) |> Default).len();
 
-	let Services = T!(crate::Service::Read(Store) |> Default).len();
+	let Services = S!(crate::Service::Read(Store) |> Default).len();
 
-	let Capabilities = T!(crate::Capability::Read(Store) |> Default).len();
+	let Capabilities = S!(crate::Capability::Read(Store) |> Default).len();
 
-	let Channels = T!(crate::Channel::Read(Store) |> Default).len();
+	let Channels = S!(crate::Channel::Read(Store) |> Default).len();
 
-	let Proxies = T!(crate::Proxy::Read(Store) |> Default).len();
+	let Proxies = S!(crate::Proxy::Read(Store) |> Default).len();
 
-	let Schemas = T!(crate::Schema::Read(Store) |> Default).len();
+	let Schemas = S!(crate::Schema::Read(Store) |> Default).len();
 
-	let Machines = T!(crate::Machine::Read(Store) |> Default).len();
+	let Machines = S!(crate::Machine::Read(Store) |> Default).len();
 
-	let StateFamilies = T!(crate::StateFamily::Read(Store) |> Default).len();
+	let StateFamilies = S!(crate::StateFamily::Read(Store) |> Default).len();
 
-	let Events = T!(crate::Event::Read(Store) |> Default).len();
+	let Events = S!(crate::Event::Read(Store) |> Default).len();
 
 	Ok(vec![
 		Row("commands", Commands, Commands, Routes, Routes),

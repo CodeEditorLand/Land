@@ -69,7 +69,7 @@ Family! {
 		}
 
 		if !Each.Capability.is_empty() {
-			let Known = T!(crate::Capability::Read(Store) |> Default);
+			let Known = S!(crate::Capability::Read(Store) |> Default);
 
 			if !Known.iter().any(|One| One.Id == Each.Capability) {
 				return Err(format!(
@@ -136,7 +136,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		),
 	];
 
-	T!(Mapped(Rows, |(Command, Handler, Owner, Capability, State)| {
+	S!(Mapped(Rows, |(Command, Handler, Owner, Capability, State)| {
 		Type {
 			Command:Command.to_string(),
 

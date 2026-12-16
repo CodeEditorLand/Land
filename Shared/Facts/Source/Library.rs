@@ -27,7 +27,7 @@
 use proc_macro::TokenStream;
 use quote::quote;
 #[macro_use]
-pub mod Template;
+mod Template;
 use syn::{
 	LitStr,
 	parse::{Parse, ParseStream},

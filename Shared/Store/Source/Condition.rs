@@ -91,7 +91,7 @@ pub fn Write_With(
 
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write_Txn = T!(Try(Inner.begin_write()))?;
+	let Write_Txn = S!(Try(Inner.begin_write()))?;
 
 	{
 		let Metadata = serde_json::json!({
@@ -103,17 +103,17 @@ pub fn Write_With(
 			"Skipped":Skipped,
 		});
 
-		let MetadataBytes = T!(Try(serde_json::to_vec(&Metadata)))?;
+		let MetadataBytes = S!(Try(serde_json::to_vec(&Metadata)))?;
 
-		let mut Meta = T!(Try(Write_Txn.open_table(Table::Metadata)))?;
+		let mut Meta = S!(Try(Write_Txn.open_table(Table::Metadata)))?;
 
-		T!(Try(Meta.insert(
+		S!(Try(Meta.insert(
 			Table::Metadata_For(Projection).as_str(),
 			MetadataBytes.as_slice(),
 		)))?;
 	}
 
-	T!(Try(Write_Txn.commit()))?;
+	S!(Try(Write_Txn.commit()))?;
 
 	Ok(Count)
 }
