@@ -515,6 +515,15 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 		Parts.push(format!("{Name}={}", Model::Digest_Of(&Text)));
 	}
 
+	// The receipt records the selection it was projected under: the same files
+	// under a different active composition/destination digest to a different
+	// output digest.
+	let Selection = crate::Selection::Active(Store)
+		.map(|Each| format!("{}+{}", Each.Composition, Each.Destination))
+		.unwrap_or_else(|_| String::from("none"));
+
+	Parts.push(format!("Selection={}", Model::Digest_Of(&Selection)));
+
 	let Output = Model::Digest_Of(&Parts.join(";"));
 
 	let Short:String = Output.chars().take(12).collect();

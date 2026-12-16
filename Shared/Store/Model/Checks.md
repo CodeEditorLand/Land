@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `1ef490f9f9baf3e3980b6e029b681e29fd50c1f585b65315d7ecbb5716379533`
+digest: `102ea2fb9500cb0f89ee4b8a978b7d8c26d2421763038970d9aa16d66a5879cc`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -38,11 +38,15 @@ digest: `1ef490f9f9baf3e3980b6e029b681e29fd50c1f585b65315d7ecbb5716379533`
 | Manifest_Consistent | Shared/Store::Manifest | Error | manifest equals Derive_From_Rails for the active composition |
 | Menu_Consistent | Shared/Store::Menu | Error | every menu item names its command, group, when, module and line |
 | Need_Consistent | Shared/Store::Need | Error | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
+| Policy_Consistent | Shared/Store::Policy | Error | every policy row names its id, version, mode, roots and digest |
+| Policy_Current | Shared/Store::Policy | Error | the Policy table equals a fresh derivation from Policy.json |
 | Position_Consistent | Shared/Store::Position | Error | every position row has a family and its gap equals discovered minus implemented |
 | Projection_Tables | Shared/Store::Model | Error | every generated Model table is well formed: each row has the same unescaped pipe count as its header |
 | Rails_Current | Shared/Store::Rail | Error | rails equal Rail::Reduce for the active selection |
 | Reducer_Consistent | Shared/Store::Reducer | Error | the Reducer table equals Reducer::Defaults() ids |
 | Reference_Consistent | Shared/Store::Reference | Error | every reference names an id, a source, its concepts and the family it informs |
+| Require_Consistent | Shared/Store::Require | Error | every requirement names its kind, name, probe and installers |
+| Require_Current | Shared/Store::Require | Error | the Require table equals a fresh derivation from Require/*.json |
 | Requirement_Consistent | Shared/Store::Requirement | Error | every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived) |
 | Round_Consistent | Shared/Store::Round | Error | every round names its input digest and state hash |
 | Route_Consistent | Shared/Store::Route | Error | every route names a handler and owner, and an existing capability when set |

@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `69fbd6d21f6a85991719b3328ed68084e27e3ff4027c21e439e96b1c2370e553`
+digest: `78648fd9307627fd77cb0ccd965dfa4cca0f19b879a27abca494e1cd721773df`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -105,6 +105,7 @@ digest: `69fbd6d21f6a85991719b3328ed68084e27e3ff4027c21e439e96b1c2370e553`
 | 6e9973ff4645 | Element/Maintain/Source/REPL.rs | SPIKE-StateTransitions slice 2: REPL advance <StateFamily> <state> <event> (derived transition or named refusal) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 734c032998b6 | Element/Maintain/Source/REPL.rs | Tuple: Mountain Model/Capabilities.md projection (Store::Model::Capabilities; store project Mountain; mountain_capabilities_current gate) + REPL capabilities [filter] | landed | cargo test -p Build |
 | 73859c7997b1 | Element/Maintain/Source/REPL.rs | REPL inventory: what VSCode exposes (derived facts) vs what Land implements (routes/capabilities/features/coverage) | landed | cargo test -p Build |
+| 7b34ae97d48a | Element/Maintain/Source/REPL.rs | SPIKE-QueryBridge slice 1: REPL query digests (per-family rows + Table_Digest) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 8f2467402538 | Element/Maintain/Source/REPL.rs | PROTECT slice 2: StoreNotice::Use! emits sealed wrapper (private mod sealed Brand, Token, New, TOOL/CRATE); Maintain Uses.rs Use_ast_grep; REPL uses | landed | cargo test -p Build |
 | 9989be7c7e8c | Element/Maintain/Source/REPL.rs | Tuple: Store::Cascade fixed-point driver (Rail::Reduce -> Manifest::Derive_From_Rails -> Check::Run, max 4 passes, steps named) + REPL cascade command | landed | cargo build -p Store -p Maintain |
 | 9bf6e631e0c6 | Element/Maintain/Source/REPL.rs | Shield as emergent property: remove Store::Shield module/Classify gate; refusal is the exhaustive dispatch fallback; Help generated from ReplCommands! table | landed | cargo test -p Build |
@@ -323,6 +324,7 @@ digest: `69fbd6d21f6a85991719b3328ed68084e27e3ff4027c21e439e96b1c2370e553`
 | 45be6168bb14 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 4c7e262cbe0d | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 51bfda14b3c2 | Model/Changes.md | SPIKE-FactFamilies slice 15: Channel converted to Family! (Keys: Summary, Projection channels, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 59421307e7f8 | Model/Changes.md | SPIKE-QueryBridge slice 1: REPL query digests (per-family rows + Table_Digest) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 5a89ca1f0600 | Model/Changes.md | SPIKE-FactFamilies slice 17: Condition converted to Family! (Keys: Summary, Projection conditions, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 61dde44e4963 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 6204a6292aa0 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
@@ -420,7 +422,7 @@ digest: `69fbd6d21f6a85991719b3328ed68084e27e3ff4027c21e439e96b1c2370e553`
 | 4cedf28393c5 | Shared/Store/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 51bc76054c6f | Shared/Store/Model/Changes.md | SPIKE-FactFamilies slice 3: Family! Append: true (upsert keeps journal rows), Change converted to Family! (Projection changes, serde Reason alias); table digest read back from open table | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 534bc8653ec5 | Shared/Store/Model/Changes.md | SPIKE-FactFamilies slice 11: Reduction converted to Family! (Projection reductions, Append upsert, Validate reducer; Append fn keeps digest-idempotence) | landed | cargo test -p Store --test Model && cargo test -p Build |
-| 56ebe601a176 | Shared/Store/Model/Changes.md | SPIKE-Phase1Facts slice 1: ExtensionPoint/Keybinding/Menu families declared (Keys: Summary, projections, Validate), registered in Family::All, None_Reference entries, REPL extensions/keybindings/menus | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 56ebe601a176 | Shared/Store/Model/Changes.md | SPIKE-QueryBridge slice 1: REPL query digests (per-family rows + Table_Digest) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 57c254c05e12 | Shared/Store/Model/Changes.md | SPIKE-FactFamilies slice 1: REPL family <Name> descriptor + families list (Family::All: name, schema, title, check, keys mode, rows, fields, reads, message) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 5f8ccaa624cd | Shared/Store/Model/Changes.md | SPIKE-Family slice 7: Validate is Store-aware (cross-table checks in Family!); Composition converted (6th family; hand Composition_Consistent row/loop, Keys push, Eval arm removed) | landed | cargo test -p Store --test Model |
 | 60d5214d96c1 | Shared/Store/Model/Changes.md | SPIKE-EvalDerivation slice 3 (complete): Every_Derived_Key_Has_An_Evaluator check (probe id must be absent, never no-evaluator), Derived::Families, REPL derived list | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -503,7 +505,7 @@ digest: `69fbd6d21f6a85991719b3328ed68084e27e3ff4027c21e439e96b1c2370e553`
 | 101e7bc7e1ae | Shared/Store/Model/Keys.md | SPIKE-StateFamily slice 5: Events line = member name span (decorators no longer shift the line); Every_State_Event_Is_Modelled check (event rows match source at module:line, 5,164 events) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 1234284c6cdb | Shared/Store/Model/Keys.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 13511ff581ab | Shared/Store/Model/Keys.md | PROTECT slice 1: Store::Need (tool->Use/Reason/Gate), Keys family Need, Eval Need, REPL needs; ast-grep need seeded | landed | cargo test -p Build |
-| 1bd67195740c | Shared/Store/Model/Keys.md | SPIKE-Phase1Facts slice 1: ExtensionPoint/Keybinding/Menu families declared (Keys: Summary, projections, Validate), registered in Family::All, None_Reference entries, REPL extensions/keybindings/menus | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 1bd67195740c | Shared/Store/Model/Keys.md | SPIKE-QueryBridge slice 1: REPL query digests (per-family rows + Table_Digest) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 1c8bcbd3c799 | Shared/Store/Model/Keys.md | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
 | 26420d76d297 | Shared/Store/Model/Keys.md | SPIKE-Journal slice 2 (complete): Replay::Fn state digest over Keys/Change/Selection/Families (replay twice = 71750130...), Model::Replay projection + Replay.md, REPL replay | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 2d873e1a0b1c | Shared/Store/Model/Keys.md | SPIKE-ModelCatalog slice 3: Every_Family_Has_A_Reference check (Reference row or explicit None_Reference reason) | landed | cargo test -p Store --test Model && cargo test -p Build |

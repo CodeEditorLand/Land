@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `88f6e59a6f86d3d01628d159ecd379442dac3360b7c0df7f9250734ed40e4c5a`
+digest: `995d382f03aefd314460f50fc721a725f0ad42447539816077f4350b207b63c9`
 
 | Family | Id | Source |
 |---|---|---|
@@ -25,10 +25,12 @@ digest: `88f6e59a6f86d3d01628d159ecd379442dac3360b7c0df7f9250734ed40e4c5a`
 | Check | Every_Derived_Key_Has_An_Evaluator | Check |
 | Check | Every_Document_Event_Is_Modelled | Check |
 | Check | Every_Element_Publishes_And_Polls | Check |
+| Check | Every_Env_Key_Is_Read | Check |
 | Check | Every_Exit_Is_Modelled | Check |
 | Check | Every_Family_Has_A_Consistent_Check | Check |
 | Check | Every_Family_Has_A_Reference | Check |
 | Check | Every_Family_Is_Converted | Check |
+| Check | Every_Read_Key_Is_Declared | Check |
 | Check | Every_Round_Names_Input_And_State | Check |
 | Check | Every_State_Enum_Is_Modelled | Check |
 | Check | Every_State_Event_Is_Modelled | Check |
@@ -40,11 +42,15 @@ digest: `88f6e59a6f86d3d01628d159ecd379442dac3360b7c0df7f9250734ed40e4c5a`
 | Check | Manifest_Consistent | Check |
 | Check | Menu_Consistent | Check |
 | Check | Need_Consistent | Check |
+| Check | Policy_Consistent | Check |
+| Check | Policy_Current | Check |
 | Check | Position_Consistent | Check |
 | Check | Projection_Tables | Check |
 | Check | Rails_Current | Check |
 | Check | Reducer_Consistent | Check |
 | Check | Reference_Consistent | Check |
+| Check | Require_Consistent | Check |
+| Check | Require_Current | Check |
 | Check | Requirement_Consistent | Check |
 | Check | Round_Consistent | Check |
 | Check | Route_Consistent | Check |
@@ -86,6 +92,7 @@ digest: `88f6e59a6f86d3d01628d159ecd379442dac3360b7c0df7f9250734ed40e4c5a`
 | Keybinding | 0@e3b0c44298fc | Keybinding |
 | Menu | 0@e3b0c44298fc | Menu |
 | Need | ast-grep | Need |
+| Policy | 1@c611981fab98 | Policy |
 | Position | 8@e6f6539b5c0d | Position |
 | Reducer | Cascade::Run | Reducer |
 | Reducer | Check::Run | Reducer |
@@ -102,6 +109,7 @@ digest: `88f6e59a6f86d3d01628d159ecd379442dac3360b7c0df7f9250734ed40e4c5a`
 | Reference | spacetime | Reference |
 | Reference | tauri-docs | Reference |
 | Reference | xstate | Reference |
+| Require | 6@2eba5cb02718 | Require |
 | Requirement | Build/Bypass_Wedged_Cache | Requirement |
 | Requirement | Build/Deterministic_Emitter | Requirement |
 | Requirement | Build/Mountain_Commands_Derived | Requirement |

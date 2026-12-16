@@ -138,6 +138,10 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Env_Key_Is_Read", "Shared/Store::Env", &["Env"], "every env key declared in a .env.Land* file has a reader in the source"),
 
 		("Every_Read_Key_Is_Declared", "Shared/Store::Env", &["Env"], "every Land env key read by the source is declared in a .env.Land* file"),
+
+		("Require_Current", "Shared/Store::Require", &["Require"], "the Require table equals a fresh derivation from Require/*.json"),
+
+		("Policy_Current", "Shared/Store::Policy", &["Policy"], "the Policy table equals a fresh derivation from Policy.json"),
 	};
 
 	Out.extend(Derive());
@@ -200,6 +204,8 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_Check_Has_An_Evaluator",
 		"Every_Env_Key_Is_Read",
 		"Every_Read_Key_Is_Declared",
+		"Require_Current",
+		"Policy_Current",
 	]
 }
 
@@ -1272,6 +1278,39 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				&format!(
 					"env key `{Key}` is read by the source but not declared in a .env.Land* file"
 				),
+			));
+		}
+
+		// The authored files (`Require/*.json`, `Policy.json`) stay the
+		// input; the store records what they said. Re-deriving here names a
+		// file edited after the record was written instead of believing it.
+		let Wanted = crate::Require::Derive(Root).unwrap_or_default();
+
+		let Stored = crate::Require::Read(Store).unwrap_or_default();
+
+		if Stored != Wanted {
+			Out.push(One(
+				"Require_Current",
+				"Require",
+				"Error",
+				&format!(
+					"Require table has {} row(s), the files derive {}",
+					Stored.len(),
+					Wanted.len()
+				),
+			));
+		}
+
+		let Wanted = crate::Policy::Derive(Root).unwrap_or_default();
+
+		let Stored = crate::Policy::Read(Store).unwrap_or_default();
+
+		if Stored != Wanted {
+			Out.push(One(
+				"Policy_Current",
+				"Policy",
+				"Error",
+				"Policy table does not match a fresh derivation from Policy.json",
 			));
 		}
 	}
