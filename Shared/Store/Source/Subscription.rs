@@ -75,6 +75,12 @@ fn Defaults_Decl() -> Vec<Type> {
 		),
 		Row("cfg:Window", "Capability/Window", "Cfg", "land_cap_window"),
 		Row(
+			"cfg:DocumentService",
+			"Capability/DocumentService",
+			"Cfg",
+			"land_cap_document_service",
+		),
+		Row(
 			"projection:Rails",
 			"Capability/CommandRelay",
 			"Projection",

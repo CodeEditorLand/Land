@@ -123,11 +123,20 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Provided_By:String::from("Mountain"),
 
-			Compiled:false,
+			Compiled:true,
 
-			Feature:String::new(),
+			Feature:String::from("document_service"),
 
-			Tokens:Vec::new(),
+			Tokens:vec![
+				String::from("model:open"),
+				String::from("model:close"),
+				String::from("model:get"),
+				String::from("model:getAll"),
+				String::from("model:updateContent"),
+				String::from("textFile:read"),
+				String::from("textFile:write"),
+				String::from("text:open"),
+			],
 		},
 	]
 }

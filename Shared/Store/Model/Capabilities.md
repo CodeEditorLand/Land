@@ -3,10 +3,10 @@
 # Store - Capabilities
 
 revision: `working-tree`
-digest: `6d442d7ce6a3fc0c05aa7c73131b89ae19a143cdde0296c794ba9b9375440a60`
+digest: `a4356f483875fc6d655100a8f460f2825a41a72acd2eb38ce1d474ab5d1f7318`
 
 | Id | Provided_By | Compiled | Feature | Tokens |
 |---|---|---|---|---|
 | CommandRelay | Sky | true | command_relay | sky://command/execute, CommandRelay, SkyCommandRelay, CloseDocument |
-| DocumentService | Mountain | false |  |  |
+| DocumentService | Mountain | true | document_service | model:open, model:close, model:get, model:getAll, model:updateContent, textFile:read, textFile:write, text:open |
 | Window | Mountain | true | window | nativeHost:focusWindow, nativeHost:closeWindow, nativeHost:maximizeWindow, nativeHost:minimizeWindow, nativeHost:setTitle, nativeHost:getWindows |
