@@ -1,4 +1,4 @@
-//! # Local: generic local-lexeme expansion
+//! # FactoryMacro::Local: generic local-lexeme expansion
 //!
 //! ## What this is
 //!

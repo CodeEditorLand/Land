@@ -56,7 +56,7 @@ pub mod Local;
 
 pub mod Provider;
 
+pub mod Reference;
+
 pub mod Tree;
 
-/// The shared lexicon's reference table, derived from the compiled rows.
-pub fn Reference() -> String { Global::Fn().Reference() }

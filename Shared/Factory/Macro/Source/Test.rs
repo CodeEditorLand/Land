@@ -1,7 +1,19 @@
-//! # Test: the expansion macro's own suite
+//! # FactoryMacro::Test: the expansion macro's own suite
 //!
-//! Ten checks over the shared engine: emitted token text, pipe/shape equality,
-//! stable shape numbering, the 27 atoms, refusals and robustness checks.
+//! ## What this is
+//!
+//! Eleven checks over the shared engine: emitted token text, pipe/shape
+//! equality, stable shape numbering, the atoms, refusals and robustness
+//! checks.
+//!
+//! ## Why it exists
+//!
+//! The macro is a pure function of its input tokens; these tests pin its
+//! output and its refusals without needing a consumer crate for every case.
+//!
+//! ## What it refuses
+//!
+//! Nothing: this file only asserts what the macro must answer.
 
 use super::*;
 

@@ -1,3 +1,22 @@
+//! # Factory::Definition: the shared lexicon
+//!
+//! ## What this is
+//!
+//! The canonical `L!` block declaring Factory's granular atoms and callable
+//! shapes. It is data, not a compiled module: `Factory::Global` and
+//! `FactoryMacro::T!` compile it through `Lexicon`.
+//!
+//! ## Why it exists
+//!
+//! One declaration of the shared lexicon keeps the in-memory proc macro, the
+//! library expander and the build-time emitter on the same atoms and shapes.
+//!
+//! ## What it refuses
+//!
+//! - Any item outside the `L!` grammar: refused by `Lexicon::Block`.
+//! - A shape that folds into itself or deeper than 64: refused by
+//!   `Lexicon::Folder`.
+
 //! The shared lexicon: granular atoms and the shapes composed from them.
 //!
 //! This file is data, not a compiled module: `Factory::Lexicon` reads it with
