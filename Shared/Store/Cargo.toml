@@ -56,6 +56,10 @@ name = "Query"
 path = "Test/Query.rs"
 required-features = ["Query"]
 
+[[test]]
+name = "Env"
+path = "Test/Env.rs"
+
 # The tool a shell build calls: a non-Rust Element can publish through it, which is
 # what keeps the daisy chain from stopping at the first pnpm-driven Element.
 [[bin]]

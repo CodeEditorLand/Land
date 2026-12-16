@@ -1,0 +1,181 @@
+//! The environment: the lifecycle machine drives the chain from facts to declarations.
+//!
+//! The environment test is the primary subject of this crate: the port's hooks
+//! walk a lifecycle, the source facts derive the trees, the trees derive the
+//! capabilities and subscriptions, the selection closes the rails, and the
+//! manifest is the declaration of what is included and forbidden.
+
+use std::path::PathBuf;
+
+/// A scratch store, removed when the test ends.
+struct Fixture {
+	Root:PathBuf,
+}
+
+impl Fixture {
+	fn New(Name:&str) -> Self {
+		let Root = std::env::temp_dir()
+			.join(format!("store-env-{Name}-{}", std::process::id()));
+
+		let _ = std::fs::remove_dir_all(&Root);
+
+		std::fs::create_dir_all(&Root).expect("scratch directory");
+
+		Self { Root }
+	}
+
+	fn Store(&self) -> PathBuf { self.Root.join("Knowledge.redb") }
+}
+
+impl Drop for Fixture {
+	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
+}
+
+#[test]
+fn the_lifecycle_walks_the_assembly_hooks() {
+	let Port = Store::Port::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Procedure/Assembly")
+		.expect("the assembly port is declared");
+
+	let Machine = Store::Port::Lifecycle(&Port);
+
+	assert!(!Machine.is_empty(), "the port derives a lifecycle machine");
+
+	let Step = |From:&str, Event:&str| -> String {
+		Machine
+			.iter()
+			.find(|Each| Each.From == From && Each.Event == Event)
+			.map(|Each| Each.To.clone())
+			.unwrap_or_default()
+	};
+
+	let mut State = String::from("Idle");
+
+	for Hook in ["begin", "derive", "gate", "measure", "apply", "settle", "begin"]
+	{
+		State = Step(&State, Hook);
+
+		assert!(!State.is_empty(), "no transition for `{Hook}`");
+	}
+
+	assert_eq!(State, "Begin", "settle loops back to begin");
+
+	assert_eq!(Step(&State, "retire"), "Retired", "retire is terminal");
+
+	for Each in &Machine {
+		assert!(
+			Port.Hooks.contains(&Each.Event),
+			"machine event `{}` is not a port hook",
+			Each.Event
+		);
+	}
+}
+
+#[test]
+fn the_chain_declares_from_the_facts() {
+	let Fixture = Fixture::New("chain");
+
+	let Store = Fixture.Store();
+
+	Store::Port::Write(&Store, &Store::Port::Defaults()).expect("writes ports");
+
+	let mut Machines = Store::Machine::Defaults();
+
+	for Port in Store::Port::Defaults() {
+		Machines.extend(Store::Port::Lifecycle(&Port));
+	}
+
+	Store::Machine::Write(&Store, &Machines).expect("writes machines");
+
+	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+		.expect("writes capabilities");
+
+	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+		.expect("writes compositions");
+
+	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+		.expect("writes selections");
+
+	Store::Route::Write(&Store, &Store::Route::Defaults()).expect("writes routes");
+
+	let Trees = Store::Tree::Derive(&Store).expect("derives trees");
+
+	Store::Tree::Write(&Store, &Trees).expect("writes trees");
+
+	let Capabilities =
+		Store::Capability::Derive(&Store).expect("derives capabilities");
+
+	Store::Capability::Write(&Store, &Capabilities).expect("writes capabilities");
+
+	let Subscriptions = Store::Subscription::Derive(&Capabilities);
+
+	Store::Subscription::Write(&Store, &Subscriptions)
+		.expect("writes subscriptions");
+
+	let Compositions =
+		Store::Composition::Read(&Store).expect("reads compositions");
+
+	let Routes = Store::Route::Read(&Store).expect("reads routes");
+
+	let Active = Store::Selection::Active(&Store).expect("active selection");
+
+	let (Rails, _) = Store::Rail::Reduce(
+		&Capabilities,
+		&Compositions,
+		&Routes,
+		&Active.Composition,
+		&[],
+	)
+	.expect("reduces rails");
+
+	assert!(
+		Rails
+			.iter()
+			.any(|Each| Each.Id == "Capability/DocumentService"
+				&& Each.State == "On"),
+		"the active composition provides DocumentService"
+	);
+
+	let (Headless_Rails, _) = Store::Rail::Reduce(
+		&Capabilities,
+		&Compositions,
+		&Routes,
+		"Headless",
+		&[],
+	)
+	.expect("reduces Headless rails");
+
+	let Headless = Compositions
+		.iter()
+		.find(|Each| Each.Id == "Headless")
+		.expect("Headless is declared");
+
+	let Manifest = Store::Manifest::Derive_From_Rails(
+		Headless,
+		&Headless_Rails,
+		&Capabilities,
+		&Routes,
+	);
+
+	assert!(
+		Manifest.Included.iter().any(|Each| Each == "cap:DocumentService"),
+		"Headless includes DocumentService through the files tree root"
+	);
+
+	assert!(
+		Manifest.Forbidden.iter().any(|Each| Each == "cap:CommandRelay"),
+		"Headless forbids CommandRelay"
+	);
+
+	for Cap in Capabilities.iter().filter(|Each| Each.Compiled) {
+		let Flag = format!("land_cap_{}", Cap.Feature);
+
+		assert!(
+			Subscriptions
+				.iter()
+				.any(|Each| Each.Consumer == "Cfg" && Each.Detail == Flag),
+			"missing Cfg subscription for `{Flag}`"
+		);
+	}
+}
