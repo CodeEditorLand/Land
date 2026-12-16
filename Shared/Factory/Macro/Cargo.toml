@@ -1,0 +1,15 @@
+[package]
+name = "FactoryMacro"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "FactoryMacro"
+path = "Source/Library.rs"
+proc-macro = true
+
+[dependencies]
+Factory = { path = ".." }
+Lexicon = { path = "../../Lexicon" }
+proc-macro2 = { workspace = true }
+quote = { workspace = true }

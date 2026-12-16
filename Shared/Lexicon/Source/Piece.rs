@@ -19,6 +19,7 @@
 //! - A node that is not a `TOKEN_TREE`: `From_Node` returns `None`.
 //! - A guessed delimiter: only `(`, `{` and `[` open a group.
 
+use proc_macro2::Span;
 use syntax::{NodeOrToken, SyntaxKind, SyntaxNode};
 
 /// One delimiter pair around a group.
@@ -58,14 +59,20 @@ impl Delimiter {
 	}
 }
 
-/// One leaf token with its kind and exact text.
-#[derive(Debug, Clone, PartialEq, Eq)]
+/// One leaf token with its kind, exact text, span and jointness.
+#[derive(Debug, Clone)]
 pub struct Leaf {
-	/// The rowan token kind.
+	/// The rowan token kind (or the synthetic kind from a proc-macro token).
 	pub Kind:SyntaxKind,
 
 	/// The exact source spelling.
 	pub Text:String,
+
+	/// The span the token came from (call site for template tokens).
+	pub Span:Span,
+
+	/// Whether a punctuation leaf is joint with the next token.
+	pub Joint:bool,
 }
 
 impl Leaf {
@@ -76,17 +83,61 @@ impl Leaf {
 
 	/// Build a synthetic punctuation leaf.
 	pub fn Punct(Text:&str) -> Self {
-		Self { Kind:SyntaxKind::POUND, Text:Text.to_string() }
+		Self {
+			Kind:SyntaxKind::POUND,
+			Text:Text.to_string(),
+			Span:Span::call_site(),
+			Joint:false,
+		}
 	}
 
 	/// Build a synthetic identifier leaf.
 	pub fn Ident(Text:&str) -> Self {
-		Self { Kind:SyntaxKind::IDENT, Text:Text.to_string() }
+		Self {
+			Kind:SyntaxKind::IDENT,
+			Text:Text.to_string(),
+			Span:Span::call_site(),
+			Joint:false,
+		}
+	}
+
+	/// Build a leaf from a proc-macro identifier token.
+	pub fn Token_Ident(Text:String, Span:Span) -> Self {
+		Self { Kind:SyntaxKind::IDENT, Text, Span, Joint:false }
+	}
+
+	/// Build a leaf from a proc-macro punctuation token.
+	pub fn Token_Punct(Text:String, Span:Span, Joint:bool) -> Self {
+		Self { Kind:SyntaxKind::POUND, Text, Span, Joint }
+	}
+
+	/// Build a leaf from a proc-macro literal token.
+	pub fn Token_Literal(Text:String, Span:Span) -> Self {
+		Self { Kind:SyntaxKind::STRING, Text, Span, Joint:false }
+	}
+
+	/// Whether the leaf spells an identifier or keyword.
+	pub fn Is_Ident(&self) -> bool {
+		self.Kind == SyntaxKind::IDENT || self.Kind.is_any_identifier() || self.Text == "_"
+	}
+
+	/// Whether the leaf spells a literal.
+	pub fn Is_Literal(&self) -> bool {
+		matches!(
+			self.Kind,
+			SyntaxKind::STRING
+				| SyntaxKind::INT_NUMBER
+				| SyntaxKind::FLOAT_NUMBER
+				| SyntaxKind::CHAR
+				| SyntaxKind::BYTE
+				| SyntaxKind::BYTE_STRING
+				| SyntaxKind::C_STRING
+		)
 	}
 }
 
 /// A delimited group of pieces.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone)]
 pub struct Group {
 	/// The delimiter pair.
 	pub Delimiter:Delimiter,
@@ -96,7 +147,7 @@ pub struct Group {
 }
 
 /// One node of a token tree.
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone)]
 pub enum Piece {
 	/// A leaf token.
 	Leaf(Leaf),
@@ -146,6 +197,10 @@ pub fn From_Node(Node:&SyntaxNode) -> Option<Group> {
 					Kind:Token.kind(),
 
 					Text:Token.text().to_string(),
+
+					Span:Span::call_site(),
+
+					Joint:false,
 				}));
 			},
 		}
@@ -208,6 +263,10 @@ pub fn Normalize(Pieces:&[Piece]) -> Vec<Piece> {
 							Kind:SyntaxKind::WHITESPACE,
 
 							Text:String::from(" "),
+
+							Span:Span::call_site(),
+
+							Joint:false,
 						}));
 					}
 				}
@@ -232,6 +291,10 @@ pub fn Normalize(Pieces:&[Piece]) -> Vec<Piece> {
 							Kind:SyntaxKind::WHITESPACE,
 
 							Text:String::from(" "),
+
+							Span:Span::call_site(),
+
+							Joint:false,
 						}));
 					}
 				}

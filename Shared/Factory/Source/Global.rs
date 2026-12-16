@@ -15,16 +15,25 @@
 //! Nothing at run time: a definition that does not compile panics with the
 //! compiler's message (a build/test failure, not a call-site failure).
 
-use std::sync::OnceLock;
+use std::cell::RefCell;
 
 use Lexicon::Table::Table;
 
-static GLOBAL:OnceLock<Table> = OnceLock::new();
+thread_local! {
+	static GLOBAL:RefCell<Option<Table>> = const { RefCell::new(None) };
+}
 
-/// The compiled shared lexicon.
-pub fn Fn() -> &'static Table {
-	GLOBAL.get_or_init(|| {
-		Lexicon::Compile::Fn(include_str!("Definition.rs"))
-			.expect("the shared lexicon definition compiles")
+/// Compile the shared lexicon from its definition file.
+pub fn Compile() -> Table {
+	Lexicon::Compile::Fn(include_str!("Definition.rs"))
+		.expect("the shared lexicon definition compiles")
+}
+
+/// The compiled shared lexicon for this thread.
+pub fn Fn() -> Table {
+	GLOBAL.with(|Cell| {
+		let mut Borrow = Cell.borrow_mut();
+
+		Borrow.get_or_insert_with(Compile).clone()
 	})
 }

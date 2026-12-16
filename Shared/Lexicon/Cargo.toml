@@ -8,4 +8,5 @@ name = "Lexicon"
 path = "Source/Library.rs"
 
 [dependencies]
+proc-macro2 = { workspace = true }
 syntax = { workspace = true }

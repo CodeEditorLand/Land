@@ -104,7 +104,7 @@ pub fn Fn(Source:&str, Local:&[Table], Path:&str) -> Result<String, String> {
 			let Table = if Last == "T"
 				&& (Path_Text == "T" || Path_Text.ends_with("Factory::T"))
 			{
-				Some(Global_Table)
+				Some(&Global_Table)
 			} else {
 				Local_Map.get(Last).copied()
 			};
@@ -199,7 +199,7 @@ pub fn Fn(Source:&str, Local:&[Table], Path:&str) -> Result<String, String> {
 				continue;
 			}
 
-			Token_Edits(&Node, &Local_Map, Global_Table, Path, &mut Edits)?;
+			Token_Edits(&Node, &Local_Map, &Global_Table, Path, &mut Edits)?;
 		}
 
 		match Edits.is_empty() {
