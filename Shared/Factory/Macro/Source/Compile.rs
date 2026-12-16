@@ -21,7 +21,7 @@ use quote::quote;
 
 /// Compile the shared lexicon from its definition file.
 pub(crate) fn Global_Table() -> Result<Lexicon::Table::Table, String> {
-	Ok(Factory::Global::Compile())
+	Ok(Factory::Global::Fn())
 }
 
 /// Render one lexicon refusal at the macro call site.
