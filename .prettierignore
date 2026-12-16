@@ -128,8 +128,6 @@ Element/*/Source/Configuration/ESBuild/*.js
 # ---------------------------------------------------------------------------
 # Frozen and vendored trees
 # ---------------------------------------------------------------------------
-Element/Cocoon/Archive/
-Element/Cocoon/Archive/**
 **/SideCar/*/NODE
 **/SideCar/*/NODE/**
 **/Element/SideCar/*/NODE
