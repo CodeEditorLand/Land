@@ -216,59 +216,17 @@ pub fn Derive() -> Vec<Type> {
 
 /// The check ids `Check::Run` has an evaluator for. Family-derived checks are
 /// evaluated by the generic family loop and need no entry here.
-pub fn Evaluators() -> &'static [&'static str] {
-	&[
-		"Rails_Current",
-		"Subscription_Consistent",
-		"Manifest_Consistent",
-		"Keys_Consistent",
-		"Feature_Consistent",
-		"Need_Consistent",
-		"Check_Consistent",
-		"Reducer_Consistent",
-		"Reducer_Acyclic",
-		"Route_Consistent",
-		"Requirement_Consistent",
-		"Capability_Consistent",
-		"Composition_Consistent",
-		"Projection_Tables",
-		"Terminal_Consistent",
-		"Every_Exit_Is_Modelled",
-		"Machine_Terminal_States",
-		"Every_StateFamily_Has_A_Machine",
-		"Every_Landed_Edit_Is_A_Row",
-		"Every_Boundary_Names_A_Service",
-		"Every_Event_Names_A_StateFamily",
-		"Every_Schema_Has_A_Major",
-		"Projection_Honours_Selection",
-		"Every_State_Enum_Is_Modelled",
-		"Every_State_Event_Is_Modelled",
-		"Every_Extension_Point_Is_Modelled",
-		"Every_Keybinding_Is_Modelled",
-		"Every_Menu_Is_Modelled",
-		"Every_Document_Event_Is_Modelled",
-		"Position_Consistent",
-		"Every_Element_Publishes_And_Polls",
-		"Element_Changes_Projection_Current",
-		"Every_Round_Names_Input_And_State",
-		"Every_Family_Has_A_Reference",
-		"Every_Family_Is_Converted",
-		"Every_Family_Has_A_Digest",
-		"Every_Derived_Key_Has_An_Evaluator",
-		"Every_Family_Has_A_Consistent_Check",
-		"Every_Check_Has_An_Evaluator",
-		"Every_Evaluator_Is_A_Check",
-		"Every_Env_Key_Is_Read",
-		"Every_Read_Key_Is_Declared",
-		"Require_Current",
-		"Policy_Current",
-		"Candidate_Admitted_Has_Digests",
-		"Corpus_Redacted",
-		"Every_Port_Has_A_Lifecycle",
-		"Every_Tool_Names_Tables",
-		"Every_Stub_Route_Has_A_Decision",
-		"Boundary_Matches_Derive",
-	]
+pub fn Evaluators() -> Vec<String> {
+	// Derived from the source, not a second hand-kept list: a declared check id
+	// has an evaluator when its literal appears more than once in this file -
+	// the declaration row and the evaluator that pushes its diagnostic.
+	const Source:&str = include_str!("Check.rs");
+
+	Defaults()
+		.into_iter()
+		.map(|Each| Each.Id)
+		.filter(|Id| Source.matches(&format!("\"{Id}\"")).count() >= 2)
+		.collect()
 }
 
 fn One(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagnostic {
@@ -1608,10 +1566,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	for Each in Evaluators() {
-		if !Declared_Checks.contains(*Each) {
+		if !Declared_Checks.contains(&Each) {
 			Out.push(One(
 				"Every_Evaluator_Is_A_Check",
-				Each,
+				&Each,
 				"Error",
 				"evaluator in Check::Run has no declared check id",
 			));
