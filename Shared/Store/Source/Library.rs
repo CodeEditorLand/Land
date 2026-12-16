@@ -145,3 +145,5 @@ pub mod Subscription;
 pub mod Snapshot;
 
 pub mod Table;
+
+pub mod Transitions;
