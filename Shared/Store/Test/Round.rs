@@ -401,9 +401,7 @@ fn a_record_from_an_older_schema_is_refused() {
 			let mut At =
 				Write.open_table(Store::Table::Artefact).expect("table");
 
-			let Bytes = br#"{"Schema":"Land.Knowledge.Artefact/1","Element":"Rest","Kind":"Tree","At":"../Rest/Target/Microsoft/VSCode","Digest":"y","Variant":""}"#;
-
-			At.insert("Rest/Tree", &Bytes[..]).expect("insert");
+			At.insert("Rest/Tree", &br#"{"Schema":"Land.Knowledge.Artefact/1","Element":"Rest","Kind":"Tree","At":"../Rest/Target/Microsoft/VSCode","Digest":"y","Variant":""}"#[..]).expect("insert");
 		}
 
 		Write.commit().expect("commit");

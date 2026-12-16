@@ -69,13 +69,15 @@ fn a_then_pipe_folds_like_the_bar_pipe() {
 
 #[test]
 fn a_cycle_is_refused_by_path() {
-	let Source = r#"
+	let Why = Fold(
+		r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
 		shape A(X) = X |> B;
 		shape B(X) = X |> A;
-	"#;
-
-	let Why = Fold(Source, "A").expect_err("refused");
+	"#,
+		"A",
+	)
+	.expect_err("refused");
 
 	assert!(Why.contains("folds into itself"), "{Why}");
 

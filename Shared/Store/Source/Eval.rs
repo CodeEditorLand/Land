@@ -158,16 +158,16 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		},
 
 		Other => {
-			let Families = [
+			if [
 				"features",
 				"reducers",
 				"routes",
 				"capabilities",
 				"requirements",
 				"all",
-			];
-
-			if Families.contains(&Id) {
+			]
+			.contains(&Id)
+			{
 				return Element(Store, Other, Id);
 			}
 

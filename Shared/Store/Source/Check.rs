@@ -429,16 +429,17 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Reducers = S!(crate::Reducer::Read(Store) |> Default);
 
 	for Requirement in S!(crate::Requirement::Read(Store) |> Default) {
-		let Fields = [
+		if [
 			&Requirement.Element,
 			&Requirement.Id,
 			&Requirement.Subject,
 			&Requirement.Predicate,
 			&Requirement.Gate,
 			&Requirement.Status,
-		];
-
-		if Fields.iter().any(|Each| Each.is_empty()) {
+		]
+		.iter()
+		.any(|Each| Each.is_empty())
+		{
 			Out.push(One(
 				"Requirement_Consistent",
 				&Requirement.Id,
@@ -1729,9 +1730,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		// required to equal across turns: other writers (or another
 		// session) can change the store between two recorded turns.
 		for (Index, Turn) in Rows.iter().enumerate() {
-			let Expected = (Index + 1) as u64;
-
-			if Turn.Seq != Expected
+			if Turn.Seq != ((Index + 1) as u64)
 				|| Turn.Input_Digest.is_empty()
 				|| Turn.Output_Digest.is_empty()
 			{
