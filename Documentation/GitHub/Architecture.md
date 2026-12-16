@@ -186,7 +186,7 @@ service MountainService {
 > [!NOTE]
 >
 > The bridge entry point delegates to per-domain installers such as
-> `InstallScm.ts` and `InstallWebview.ts` rather than holding all wiring in one
+> `InstallScm.ts` and `InstallWebView.ts` rather than holding all wiring in one
 > file.
 
 ---

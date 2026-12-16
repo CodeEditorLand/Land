@@ -3,14 +3,14 @@
 # Store - Routes
 
 revision: `working-tree`
-digest: `d028dd54841abcb1d8b89f5104fb1c7eedecf1f9aa0c29270c1d3131f8d3ff55`
+digest: `4661c9be1bcbae2f85afbd996b4a32af2a483c2082be139ffa4e0d10ad108040`
 
 | Command | Handler | Owner | Capability | State |
 |---|---|---|---|---|
 | `editor.action.formatDocument` | `FormatDocument` | `Mountain` | - | `Routed` |
 | `setContext` | `SetContext` | `Mountain` | - | `Routed` |
-| `vscode.open` | `VscodeOpen` | `Mountain` | - | `Routed` |
-| `vscode.openFolder` | `VscodeOpen` | `Mountain` | - | `Routed` |
+| `vscode.open` | `VSCodeOpen` | `Mountain` | - | `Routed` |
+| `vscode.openFolder` | `VSCodeOpen` | `Mountain` | - | `Routed` |
 | `workbench.action.closeActiveEditor` | `CloseDocument` | `Sky` | `CommandRelay` | `Routed` |
 | `workbench.action.files.openFile` | `OpenFile` | `Mountain` | - | `Routed` |
 | `workbench.action.files.save` | `SaveDocument` | `Mountain` | - | `Routed` |

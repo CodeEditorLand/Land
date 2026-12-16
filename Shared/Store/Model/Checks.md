@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `56ae539eaacd020ddb87fa6ad18bd3c0d766d874d2104f2120f611f4c6c16930`
+digest: `08482f4a53dc88fa5d5d47789af8df3178b410b6afa5f52d3a4c391de65e5e6c`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -25,6 +25,7 @@ digest: `56ae539eaacd020ddb87fa6ad18bd3c0d766d874d2104f2120f611f4c6c16930`
 | `Every_Document_Event_Is_Modelled` | `Shared/Store::Event` | `Error` | every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row |
 | `Every_Element_Publishes_And_Polls` | `Shared/Store::Poll` | `Error` | every Element that declares a Notice has its needs satisfied in the store |
 | `Every_Env_Key_Is_Read` | `Shared/Store::Env` | `Error` | every env key declared in a .env.Land* file has a reader in the source |
+| `Every_Evaluator_Is_A_Check` | `Shared/Store::Check` | `Error` | every evaluator in Check::Run belongs to a declared check id |
 | `Every_Exit_Is_Modelled` | `Shared/Store::Terminal` | `Error` | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | `Every_Extension_Point_Is_Modelled` | `Shared/Store::ExtensionPoint` | `Error` | every extensionPoint declaration in the pinned source resolves to an ExtensionPoint row at module:line |
 | `Every_Family_Has_A_Consistent_Check` | `Shared/Store::Family` | `Error` | every declared family has a derived consistent check in the Check table |

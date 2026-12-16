@@ -124,8 +124,8 @@ fn Defaults_Decl() -> Vec<Type> {
 			"Stub",
 		),
 		("setContext", "SetContext", "Mountain", "", "Routed"),
-		("vscode.open", "VscodeOpen", "Mountain", "", "Routed"),
-		("vscode.openFolder", "VscodeOpen", "Mountain", "", "Routed"),
+		("vscode.open", "VSCodeOpen", "Mountain", "", "Routed"),
+		("vscode.openFolder", "VSCodeOpen", "Mountain", "", "Routed"),
 		(
 			"workbench.action.closeActiveEditor",
 			"CloseDocument",

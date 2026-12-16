@@ -113,7 +113,7 @@ directory:
   (`sky://tree-view/*`)
 - `InstallUIRequests.ts` - `sky://ui/show-message-request`, quick-pick,
   input-box
-- `InstallWebview.ts` - webview message forwarding and disposal
+- `InstallWebView.ts` - webview message forwarding and disposal
 
 It translates events between two systems:
 

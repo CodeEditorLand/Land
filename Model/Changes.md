@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `d553372d1fcc43d396a9609d1c2a7c5e434c07b3dda4accdf2e729535e4852f0`
+digest: `a63c968c110ad8d08b2f914a27e6ece757424859dec39f81c0a0c5972cf9af1d`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -369,6 +369,7 @@ digest: `d553372d1fcc43d396a9609d1c2a7c5e434c07b3dda4accdf2e729535e4852f0`
 | `76559ffe9cd5` | `Model/Changes.md` | SPIKE-StoreStyle slice 2: Write_Rows refuses duplicate keys before the txn (assertions always on); removed duplicate hand Position_Consistent row (derived one authoritative) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `7dbe9be70080` | `Model/Changes.md` | SPIKE-Family slice 2: Eval arm, Model::Family renderer and Projector recipe generated from the Family! descriptor; Errors.md projection | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `812ee7b0ea49` | `Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
+| `8302b421dbbd` | `Model/Changes.md` | SPIKE-CheckRegistry slice 2: Every_Evaluator_Is_A_Check (every Evaluators() name must be a declared check id) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `843ad9116c3e` | `Model/Changes.md` | SPIKE-NoticeChain slice 4: Claim::Declare_Notices scans Element/*/Source/Library.rs Notice! blocks; Maintain Claim --All declares them (1 claim: Mountain <- Sky/Pages) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `84e7bfcf1cbe` | `Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
 | `85a68e786959` | `Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
@@ -485,7 +486,7 @@ digest: `d553372d1fcc43d396a9609d1c2a7c5e434c07b3dda4accdf2e729535e4852f0`
 | `7bbaff9a7631` | `Shared/Store/Model/Changes.md` | Events.rs collects onWill* too (Event 5,447 incl. onWillDispose); condense includes already-dirty Model/*.md in its commit | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `81d05eb9258e` | `Shared/Store/Model/Changes.md` | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | `landed` | cargo test -p Build |
 | `83bb22f9e498` | `Shared/Store/Model/Changes.md` | SPIKE-PerElementChanges slice 2: Model::Schemas + Model::Conditions renderers and recipes; store project Rest succeeds; Rest/Model/Changes.md rendered (22 rows) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
-| `86cecd5c3563` | `Shared/Store/Model/Changes.md` | SPIKE-Boundary slice 2: Boundary_Matches_Derive check (stored Boundary table equals fresh Boundary::Derive) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `86cecd5c3563` | `Shared/Store/Model/Changes.md` | SPIKE-CheckRegistry slice 2: Every_Evaluator_Is_A_Check (every Evaluators() name must be a declared check id) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `875a66a97fc1` | `Shared/Store/Model/Changes.md` | SPIKE-Position: Store::Position family + Derive + Position_Consistent (28 checks) + Position.md projection + REPL position reads stored table | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `87bb3055ca4e` | `Shared/Store/Model/Changes.md` | SPIKE-FactFamilies slice 9: Plan converted to Family! (Projection plans, Append upsert, Validate id/text, Ingest kept) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `8d8d1a2045bb` | `Shared/Store/Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
@@ -522,7 +523,7 @@ digest: `d553372d1fcc43d396a9609d1c2a7c5e434c07b3dda4accdf2e729535e4852f0`
 | `3208c4b84027` | `Shared/Store/Model/Checks.md` | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | `landed` | cargo test -p Build |
 | `35b08e5c4d4d` | `Shared/Store/Model/Checks.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
 | `38b776b31255` | `Shared/Store/Model/Checks.md` | SPIKE-PerElementChanges slice 4: Element_Changes_Projection_Current check (every Element with Model/ has Model/Changes.md headed for it) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
-| `3b8eb3aaae3a` | `Shared/Store/Model/Checks.md` | SPIKE-Boundary slice 2: Boundary_Matches_Derive check (stored Boundary table equals fresh Boundary::Derive) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `3b8eb3aaae3a` | `Shared/Store/Model/Checks.md` | SPIKE-CheckRegistry slice 2: Every_Evaluator_Is_A_Check (every Evaluators() name must be a declared check id) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `417eca133310` | `Shared/Store/Model/Checks.md` | SPIKE-StateFamily slice 2: Rest facts scanner (StateFamilies 296, Events 5164) + Rest facts verb; Keys: Summary mode (StateFamily/Event 1 key each); ingest landed | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `426812f9afc6` | `Shared/Store/Model/Checks.md` | REPL land command test | `landed` | cargo test -p Build |
 | `443818c85b88` | `Shared/Store/Model/Checks.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
@@ -582,7 +583,7 @@ digest: `d553372d1fcc43d396a9609d1c2a7c5e434c07b3dda4accdf2e729535e4852f0`
 | `8b52cf558abc` | `Shared/Store/Model/Keys.md` | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | `landed` | cargo test -p Build |
 | `8f4ec23ed693` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 2: Keybindings Rest collector (registerKeybindingRule/registerCommandAndKeybindingRule objects -> 179 rows), Scan/Outcome/Partial wired, facts writes Keybinding via Write_With | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `93c361a9147c` | `Shared/Store/Model/Keys.md` | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
-| `995cce4355f3` | `Shared/Store/Model/Keys.md` | SPIKE-Boundary slice 2: Boundary_Matches_Derive check (stored Boundary table equals fresh Boundary::Derive) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `995cce4355f3` | `Shared/Store/Model/Keys.md` | SPIKE-CheckRegistry slice 2: Every_Evaluator_Is_A_Check (every Evaluators() name must be a declared check id) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `a27be8a25ef7` | `Shared/Store/Model/Keys.md` | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | `landed` | cargo test -p Build |
 | `b3bb2bf28b3f` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 5: Every_Extension_Point_Is_Modelled check (source extensionPoint lines vs ExtensionPoint rows at module:line); element projections refreshed after facts rewrites | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `c87e4eefdb09` | `Shared/Store/Model/Keys.md` | SPIKE-Family slice 1: Family! declaration macro (Descriptor, Write_Rows/Read_Rows, All registry); Error converted to one declaration; Check::Derive; Every_Family_Has_A_Consistent_Check + Every_Check_Has_An_Evaluator; Keys via Family::All | `landed` | cargo test -p Store --test Model && cargo test -p Build |

@@ -505,7 +505,8 @@ fn the_store_requirements_projection_is_current() {
 
 #[test]
 fn manifest_verify_names_leaks() {
-	let Dir = std::env::temp_dir().join("land-manifest-verify-probe");
+	let Dir = std::env::temp_dir()
+		.join(format!("land-manifest-verify-probe-{}", std::process::id()));
 
 	let Capabilities = Store::Capability::Defaults();
 

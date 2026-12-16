@@ -3,7 +3,7 @@
 # Store - FactKinds
 
 revision: `working-tree`
-digest: `28ab4260088de1ca14144c2550b4bd7515f5c2362babcbca2dad28eaf9f78bb5`
+digest: `bf7ba2406992af0c4c0a47822f0b67275f467074029809b3647e3d1b1984d06b`
 
-| Id | Node | Callee | Arg | Form | Fields | Key | Side | Derivation | Claimed |
-|---|---|---|---|---|---|---|---|---|---|
+| Id | Node | Callee | Arg | Form | Value | Fields | Key | Side | Derivation | Claimed |
+|---|---|---|---|---|---|---|---|---|---|---|
