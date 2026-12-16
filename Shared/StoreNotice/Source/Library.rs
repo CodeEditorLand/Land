@@ -576,7 +576,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 	let Deny_Arms = Deny.iter().map(|Each| {
 		match Each.to_string().as_str() {
 			"Unsafe_Fn" => quote! {
-				syn::Item::Fn(One) if One.sig.unsafety.is_some() => {
+				syn::Item::Fn(One) if matches!(One.sig.safety, syn::Safety::Unsafe(_)) => {
 					return Err(format!("{}: unsafe fn `{}` is refused by the shield", $At, One.sig.ident));
 				},
 			},
@@ -875,7 +875,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 macro_rules! Deny_Arm {
 	(Unsafe_Fn, $Item:ident, $At:ident) => {
 		if let syn::Item::Fn(One) = $Item {
-			if One.sig.unsafety.is_some() {
+			if matches!(One.sig.safety, syn::Safety::Unsafe(_)) {
 				return Err(format!(
 					"{}: unsafe fn `{}` is refused by the shield",
 					$At, One.sig.ident
