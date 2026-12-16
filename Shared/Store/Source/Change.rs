@@ -31,32 +31,48 @@ use redb::ReadableTable;
 use crate::Table;
 
 crate::Family! {
+
 	Change,
+
 	Schema: "Land.Knowledge.Change/dev",
+
 	Table: Change,
+
 	Title: "Changes",
+
 	Projection: "changes",
+
 	Append: true,
+
 	Fields {
 		/// The path relative to the Land root (e.g.
 		/// `Shared/Store/Source/Library.rs`).
 		Path: String,
+
 		/// The digest of the file before the edit, or `unrecorded`/`absent`.
 		Before: String,
+
 		/// The digest of the file after the edit.
 		After: String,
+
 		/// What the owner requested: the predicate (goal/requirement/decision).
 		#[serde(alias = "Reason")]
 		Predicate: String,
+
 		/// The gate that verified the edit (test name or command).
 		Gate: String,
+
 		/// `landed` | `unverified` | `reverted`.
 		Verdict: String,
+
 		/// When the edit landed (ISO-8601 date or datetime).
 		At: String,
 	},
+
 	Key: |Each: &Type| format!("{}@{}", Each.Path, Each.After),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Path.is_empty() || Each.After.is_empty() {
 			return Err(String::from(
@@ -66,6 +82,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every change names its path, before/after digests, predicate and gate",
 }
 

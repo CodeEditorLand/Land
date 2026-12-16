@@ -16,28 +16,48 @@
 //! - A state without a family, an id or a content digest.
 
 crate::Family! {
+
 	State,
+
 	Schema: "Land.Knowledge.State/dev",
+
 	Table: State,
+
 	Title: "States",
+
 	Keys: Summary,
+
 	Fields {
 		Family: String,
+
 		Id: String,
+
 		Version: i64,
+
 		ContentDigest: String,
+
 		Dirty: bool,
+
 		Readonly: bool,
+
 		Orphaned: bool,
+
 		Encoding: String,
+
 		LanguageId: String,
 	},
+
 	Key: |Each: &Type| format!("{}/{}", Each.Family, Each.Id),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Family.is_empty()
+
 			|| Each.Id.is_empty()
+
 			|| Each.ContentDigest.is_empty()
+
 		{
 			return Err(String::from(
 				"a state needs a family, an id and a content digest",
@@ -46,6 +66,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every state has a family, an id and a content digest",
 }
 
@@ -105,6 +126,7 @@ pub struct Step {
 /// through `Apply`, so the derived rows are exactly the ones a replay checks.
 pub fn Replay(
 	Start:&Type,
+
 	Steps:&[Step],
 ) -> Result<(Type, Vec<crate::Delta::Type>), String> {
 	let mut One = Start.clone();

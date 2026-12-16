@@ -15,21 +15,35 @@
 //! - A boundary without a service.
 
 crate::Family! {
+
 	Boundary,
+
 	Schema: "Land.Knowledge.Boundary/dev",
+
 	Table: Boundary,
+
 	Title: "Boundaries",
+
 	Projection: "boundaries",
+
 	Keys: Summary,
+
 	Fields {
 		Service: String,
+
 		Channels: Vec<String>,
+
 		Proxies: Vec<String>,
+
 		Schemas: Vec<String>,
+
 		Holes: usize,
 	},
+
 	Key: |Each: &Type| Each.Service.clone(),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Service.is_empty() {
 			return Err(String::from("a boundary needs a service"));
@@ -37,6 +51,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every boundary names its service, channels, proxies, schemas and hole count",
 }
 
@@ -66,10 +81,8 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			.map(|Each| Each.Id.clone())
 			.collect();
 
-		let Own_Schemas:Vec<&crate::Schema::Type> = Schemas
-			.iter()
-			.filter(|Each| Each.Name == Service.Symbol)
-			.collect();
+		let Own_Schemas:Vec<&crate::Schema::Type> =
+			Schemas.iter().filter(|Each| Each.Name == Service.Symbol).collect();
 
 		let Holes:usize = Own_Schemas.iter().map(|Each| Each.Holes.len()).sum();
 
@@ -80,10 +93,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 			Proxies:Own_Proxies,
 
-			Schemas:Own_Schemas
-				.iter()
-				.map(|Each| Each.Id.clone())
-				.collect(),
+			Schemas:Own_Schemas.iter().map(|Each| Each.Id.clone()).collect(),
 
 			Holes,
 		});

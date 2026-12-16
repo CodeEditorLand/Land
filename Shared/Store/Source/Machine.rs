@@ -22,31 +22,46 @@
 //! - A row that does not decode: reported with its key, never skipped.
 
 crate::Family! {
+
 	Machine,
+
 	Schema: "Land.Knowledge.Machine/dev",
+
 	Table: Machine,
+
 	Title: "Machines",
+
 	Projection: "machines",
+
 	Fields {
 		Machine: String,
+
 		From: String,
+
 		Event: String,
+
 		To: String,
+
 		/// The requirement/norm/gate id that guards the transition.
 		Guard: String,
 	},
+
 	Key: |Each: &Type| format!("{}:{}:{}", Each.Machine, Each.From, Each.Event),
+
 	Defaults: Defaults_Decl(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Guard.is_empty() {
 			return Err(format!(
 				"transition {}:{}:{} has no guard",
+
 				Each.Machine, Each.From, Each.Event
 			));
 		}
 
 		Ok(())
 	},
+
 	Message: "every transition names its machine, from, event, to and guard",
 }
 

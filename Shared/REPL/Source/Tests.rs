@@ -3,10 +3,7 @@
 //! The pipe's switches are process-global, so the tests take one lock and run
 //! one at a time; each restores the switch it changed.
 
-use std::{
-	sync::Mutex,
-	time::Duration,
-};
+use std::{sync::Mutex, time::Duration};
 
 use crate::Telemetry;
 

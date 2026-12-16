@@ -17,20 +17,33 @@
 //! - A key without a name or without a profile that declares it.
 
 crate::Family! {
+
 	Env,
+
 	Schema: "Land.Knowledge.Env/dev",
+
 	Table: Env,
+
 	Title: "Env",
+
 	Keys: Summary,
+
 	Fields {
 		Key: String,
+
 		Profiles: Vec<String>,
+
 		Value: String,
+
 		Reader: String,
+
 		Verdict: String,
 	},
+
 	Key: |Each: &Type| Each.Key.clone(),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Key.is_empty() || Each.Profiles.is_empty() {
 			return Err(String::from(
@@ -41,12 +54,14 @@ crate::Family! {
 		if !["Read", "Orphan"].contains(&Each.Verdict.as_str()) {
 			return Err(format!(
 				"env key `{}`: verdict `{}` is not Read or Orphan",
+
 				Each.Key, Each.Verdict
 			));
 		}
 
 		Ok(())
 	},
+
 	Message: "every env key names a key, its profiles, a reader and a verdict",
 }
 
@@ -187,11 +202,8 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			continue;
 		};
 
-		let Relative = At
-			.strip_prefix(Root)
-			.unwrap_or(&At)
-			.display()
-			.to_string();
+		let Relative =
+			At.strip_prefix(Root).unwrap_or(&At).display().to_string();
 
 		for Key in Rows.keys() {
 			if Readers.contains_key(Key) {
@@ -215,17 +227,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 				String::from("Read")
 			};
 
-			Type {
-				Key,
-
-				Profiles,
-
-				Value,
-
-				Reader,
-
-				Verdict,
-			}
+			Type { Key, Profiles, Value, Reader, Verdict }
 		})
 		.collect())
 }
@@ -296,12 +298,8 @@ fn Land_Key(Key:&str) -> bool {
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
 /// `process.env.X`.
 fn Scan(Text:&str, Into:&mut std::collections::BTreeSet<String>) {
-	for Marker in [
-		"option_env!(\"",
-		"env!(\"",
-		"env::var(\"",
-		"process.env[\"",
-	] {
+	for Marker in ["option_env!(\"", "env!(\"", "env::var(\"", "process.env[\""]
+	{
 		let mut Rest = Text;
 
 		while let Some(At) = Rest.find(Marker) {
@@ -353,7 +351,10 @@ pub fn Read_Keys(Root:&std::path::Path) -> Vec<String> {
 
 /// Keys the source reads in a Land-owned namespace that the store's `Env`
 /// table does not declare.
-pub fn Undeclared(Store:&std::path::Path, Root:&std::path::Path) -> Vec<String> {
+pub fn Undeclared(
+	Store:&std::path::Path,
+	Root:&std::path::Path,
+) -> Vec<String> {
 	let Declared:std::collections::BTreeSet<String> = crate::Env::Read(Store)
 		.unwrap_or_default()
 		.into_iter()

@@ -20,20 +20,33 @@
 use std::path::Path;
 
 crate::Family! {
+
 	Reduction,
+
 	Schema: "Land.Knowledge.Reduction/dev",
+
 	Table: Reduction,
+
 	Title: "Reductions",
+
 	Projection: "reductions",
+
 	Append: true,
+
 	Fields {
 		Reducer: String,
+
 		Seq: u64,
+
 		Output_Digest: String,
+
 		Touches: Vec<String>,
 	},
+
 	Key: |Each: &Type| format!("{}#{}", Each.Reducer, Each.Seq),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Reducer.is_empty() {
 			return Err(String::from("a reduction needs a reducer id"));
@@ -41,6 +54,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every reduction names its reducer, sequence, output digest and touches",
 }
 

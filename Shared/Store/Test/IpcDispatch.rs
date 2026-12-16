@@ -15,14 +15,16 @@ fn routed_routes_become_dispatch_arms() {
 	assert!(Text.contains("pub fn Dispatch(Command: &str)"));
 
 	assert!(Text.contains(
-		"\"workbench.action.files.openFile\" => Some((\"OpenFile\", \"Mountain\"))"
+		"\"workbench.action.files.openFile\" => Some((\"OpenFile\", \
+		 \"Mountain\"))"
 	));
 
 	// The capability-gated route sits under its cfg.
 	assert!(Text.contains("land_cap_command_relay"));
 
 	assert!(Text.contains(
-		"\"workbench.action.closeActiveEditor\" => Some((\"CloseDocument\", \"Sky\"))"
+		"\"workbench.action.closeActiveEditor\" => Some((\"CloseDocument\", \
+		 \"Sky\"))"
 	));
 
 	// A Stub route has no dispatch arm.
@@ -47,5 +49,7 @@ fn a_route_with_an_unknown_capability_is_refused() {
 		State:String::from("Routed"),
 	});
 
-	assert!(Emit::Route_Dispatch(&Routes, &Store::Capability::Defaults()).is_err());
+	assert!(
+		Emit::Route_Dispatch(&Routes, &Store::Capability::Defaults()).is_err()
+	);
 }

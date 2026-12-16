@@ -89,10 +89,8 @@ pub fn Render(
 				// A cell is one line: collapse embedded whitespace (a
 				// multi-line `when` clause in the pinned source carried CRLF
 				// and tabs into the table and broke every row it touched).
-				let Flat:String = Each
-					.split_whitespace()
-					.collect::<Vec<_>>()
-					.join(" ");
+				let Flat:String =
+					Each.split_whitespace().collect::<Vec<_>>().join(" ");
 
 				if Flat.is_empty() {
 					return String::from("-");
@@ -122,18 +120,18 @@ pub fn Render(
 				let Escaped = Flat.replace('|', "\\|");
 
 				let Code_Cell = !Escaped.chars().any(char::is_whitespace)
-					&& !Escaped
-						.chars()
-						.all(|Each| {
-							Each.is_ascii_digit() || Each == '.' || Each == '-'
-						});
+					&& !Escaped.chars().all(|Each| {
+						Each.is_ascii_digit() || Each == '.' || Each == '-'
+					});
 
 				match Code_Cell {
-					true => Escaped
-						.split("<br>")
-						.map(Code)
-						.collect::<Vec<_>>()
-						.join("<br>"),
+					true => {
+						Escaped
+							.split("<br>")
+							.map(Code)
+							.collect::<Vec<_>>()
+							.join("<br>")
+					},
 
 					false => Escaped,
 				}
@@ -166,17 +164,16 @@ fn When_Lines(Text:&str) -> Vec<(usize, String)> {
 
 	let mut Escaped = false;
 
-	let Flush = |Lines:&mut Vec<(usize, String)>,
-	                 Level:usize,
-	                 Current:&mut String| {
-		let Trim = Current.trim().to_string();
+	let Flush =
+		|Lines:&mut Vec<(usize, String)>, Level:usize, Current:&mut String| {
+			let Trim = Current.trim().to_string();
 
-		if !Trim.is_empty() {
-			Lines.push((Level, Trim));
-		}
+			if !Trim.is_empty() {
+				Lines.push((Level, Trim));
+			}
 
-		Current.clear();
-	};
+			Current.clear();
+		};
 
 	let mut Chars = Text.chars().peekable();
 
@@ -1112,7 +1109,9 @@ pub fn Hex(Bytes:&[u8]) -> String {
 /// Render the Replay projection: the state digest and the inputs it came from.
 pub fn Replay(
 	Element:&str,
+
 	Revision:&str,
+
 	State:&crate::Replay::State,
 ) -> String {
 	let Headers = ["Input", "Digest"];

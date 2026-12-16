@@ -117,7 +117,8 @@ pub fn Write_Rows<T:Serialize>(
 
 	// Two rows with the same key would silently overwrite one another: refused
 	// before the write transaction opens.
-	let mut Seen:std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+	let mut Seen:std::collections::BTreeSet<String> =
+		std::collections::BTreeSet::new();
 
 	for Each in Rows {
 		let At = Key(Each);
@@ -146,12 +147,11 @@ pub fn Write_Rows<T:Serialize>(
 			.collect();
 
 		if !Append {
-			// `Scope` names a field whose value is the key's first segment: only
-			// rows owned by the incoming rows' scopes are replaced, the other
-			// scopes in the same table survive.
-			let Owners:Option<std::collections::BTreeSet<String>> = Scope.map(|Scope| {
-				Rows.iter().map(|Each| Scope(Each)).collect()
-			});
+			// `Scope` names a field whose value is the key's first segment:
+			// only rows owned by the incoming rows' scopes are replaced, the
+			// other scopes in the same table survive.
+			let Owners:Option<std::collections::BTreeSet<String>> = Scope
+				.map(|Scope| Rows.iter().map(|Each| Scope(Each)).collect());
 
 			for One in Keys {
 				if let Some(Owners) = &Owners {
@@ -192,15 +192,18 @@ pub fn Write_Rows<T:Serialize>(
 			)
 			.map_err(|Each| format!("{Each}"))?;
 
-			// The family's canonical digest: SHA-256 over the table's rows sorted
-			// by key, each as `key \0 json \n` (read back from the open table so
-			// an appending write hashes the whole journal, not just the new rows).
+			// The family's canonical digest: SHA-256 over the table's rows
+			// sorted by key, each as `key \0 json \n` (read back from the open
+			// table so an appending write hashes the whole journal, not just
+			// the new rows).
 			let Digest_Input:Vec<(String, Vec<u8>)> = if Append {
-				// An appending write keeps the other rows: hash what the table holds.
+				// An appending write keeps the other rows: hash what the table
+				// holds.
 				let mut Out = Vec::new();
 
 				for Each in Table.iter().map_err(|Each| format!("{Each}"))? {
-					let (Key, Value) = Each.map_err(|Each| format!("{Each}"))?;
+					let (Key, Value) =
+						Each.map_err(|Each| format!("{Each}"))?;
 
 					Out.push((Key.value().to_string(), Value.value().to_vec()));
 				}
@@ -210,7 +213,10 @@ pub fn Write_Rows<T:Serialize>(
 				// A replacing write leaves the table equal to `Rows`.
 				Rows.iter()
 					.map(|Each| {
-						(Key(Each), serde_json::to_vec(Each).unwrap_or_default())
+						(
+							Key(Each),
+							serde_json::to_vec(Each).unwrap_or_default(),
+						)
 					})
 					.collect()
 			};
@@ -500,7 +506,8 @@ macro_rules! Family {
 	};
 }
 
-/// SHA-256 over `(key, bytes)` pairs sorted by key: the family's canonical digest.
+/// SHA-256 over `(key, bytes)` pairs sorted by key: the family's canonical
+/// digest.
 pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> String {
 	use sha2::Digest as _;
 
@@ -565,12 +572,22 @@ pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 
 	let Key = format!("Metadata/{Name}/digest");
 
-	match Meta.get(Key.as_str()).map_err(|Each| format!("{Each}"))? {
-		Some(Value) => {
-			let Json:serde_json::Value =
-				serde_json::from_slice(Value.value()).map_err(|Each| format!("{Each}"))?;
+	let Found:Option<Vec<u8>> =
+		match Meta.get(Key.as_str()).map_err(|Each| format!("{Each}"))? {
+			Some(Value) => Some(Value.value().to_vec()),
 
-			Ok(Json.get("Digest").and_then(|Each| Each.as_str()).map(|Each| Each.to_string()))
+			None => None,
+		};
+
+	match Found {
+		Some(Bytes) => {
+			let Json:serde_json::Value = serde_json::from_slice(&Bytes)
+				.map_err(|Each| format!("{Each}"))?;
+
+			Ok(Json
+				.get("Digest")
+				.and_then(|Each| Each.as_str())
+				.map(|Each| Each.to_string()))
 		},
 
 		None => Ok(None),

@@ -5,7 +5,8 @@
 //! `Derived::Eval(Store, Family, Id)` evaluates a key whose value is not a
 //! stored row but the output of a reducer: `Rail/<id>` (from `Rail::Reduce`)
 //! and `Position/<family>` (from `Position::Derive`). The result names the
-//! value, the input tables with their digests, and the reducer that produced it.
+//! value, the input tables with their digests, and the reducer that produced
+//! it.
 //!
 //! ## Why it exists
 //!
@@ -22,7 +23,10 @@ use std::path::Path;
 
 /// Digest of a table's rows read through its `Read`: the same canonical form
 /// as `Family::Table_Digest` for families not registered in `Family::All()`.
-fn Rows_Digest<T:serde::Serialize>(Rows:&[T], Key:impl Fn(&T) -> String) -> String {
+fn Rows_Digest<T:serde::Serialize>(
+	Rows:&[T],
+	Key:impl Fn(&T) -> String,
+) -> String {
 	let Pairs:Vec<(String, Vec<u8>)> = Rows
 		.iter()
 		.map(|Each| (Key(Each), serde_json::to_vec(Each).unwrap_or_default()))
@@ -49,9 +53,11 @@ pub struct Value {
 pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 	match Family {
 		"Rail" => {
-			let Capabilities = crate::Capability::Read(Store).unwrap_or_default();
+			let Capabilities =
+				crate::Capability::Read(Store).unwrap_or_default();
 
-			let Compositions = crate::Composition::Read(Store).unwrap_or_default();
+			let Compositions =
+				crate::Composition::Read(Store).unwrap_or_default();
 
 			let Routes = crate::Route::Read(Store).unwrap_or_default();
 
@@ -116,7 +122,8 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 				.ok_or_else(|| format!("eval: position `{Id}` is absent"))?;
 
 			let Text = format!(
-				"Position {} family={} discovered={} modelled={} generated={} implemented={} gap={}",
+				"Position {} family={} discovered={} modelled={} generated={} \
+				 implemented={} gap={}",
 				Row.Family,
 				Row.Family,
 				Row.Discovered,
@@ -152,12 +159,17 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 
 			let Rails = crate::Rail::Read(Store).unwrap_or_default();
 
-			let Capabilities = crate::Capability::Read(Store).unwrap_or_default();
+			let Capabilities =
+				crate::Capability::Read(Store).unwrap_or_default();
 
 			let Routes = crate::Route::Read(Store).unwrap_or_default();
 
-			let Row =
-				crate::Manifest::Derive_From_Rails(&Composition, &Rails, &Capabilities, &Routes);
+			let Row = crate::Manifest::Derive_From_Rails(
+				&Composition,
+				&Rails,
+				&Capabilities,
+				&Routes,
+			);
 
 			let Text = format!(
 				"Manifest {} included={} forbidden={}",
@@ -205,7 +217,8 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 				.ok_or_else(|| format!("eval: feature `{Id}` is absent"))?;
 
 			let Text = format!(
-				"Feature {} element={} capability={} reducer={} macro={} checks={} rails={} type={}",
+				"Feature {} element={} capability={} reducer={} macro={} \
+				 checks={} rails={} type={}",
 				Row.Id,
 				Row.Element,
 				Row.Capability,
@@ -225,7 +238,6 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 					String::from("Route"),
 					crate::Family::Table_Digest(Store, "Route")?,
 				),
-
 			];
 
 			Ok(Value {
@@ -239,8 +251,6 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 			})
 		},
 
-		_ => Err(format!(
-			"eval: `{Family}/{Id}` has no derived evaluator"
-		)),
+		_ => Err(format!("eval: `{Family}/{Id}` has no derived evaluator")),
 	}
 }

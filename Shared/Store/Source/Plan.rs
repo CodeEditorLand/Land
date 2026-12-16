@@ -21,22 +21,37 @@
 use std::path::Path;
 
 crate::Family! {
+
 	Plan,
+
 	Schema: "Land.Knowledge.Plan/dev",
+
 	Table: Plan,
+
 	Title: "Plans",
+
 	Projection: "plans",
+
 	Append: true,
+
 	Fields {
 		Id: String,
+
 		Schema: String,
+
 		Revision: String,
+
 		Text: String,
+
 		Digest: String,
+
 		Derivation: String,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.Text.is_empty() {
 			return Err(String::from("a plan needs an id and a text"));
@@ -44,6 +59,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every plan names its id, schema, revision, text, digest and derivation",
 }
 

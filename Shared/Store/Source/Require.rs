@@ -22,22 +22,37 @@
 //! - A file that is not JSON or has no entry array: reported by name.
 
 crate::Family! {
+
 	Require,
+
 	Schema: "Land.Knowledge.Require/dev",
+
 	Table: Require,
+
 	Title: "Require",
+
 	Projection: "requires",
+
 	Keys: Summary,
+
 	Fields {
 		Kind: String,
+
 		Name: String,
+
 		Version: String,
+
 		Why: String,
+
 		Probe: Vec<String>,
+
 		Installers: Vec<String>,
 	},
+
 	Key: |Each: &Type| format!("{}/{}", Each.Kind, Each.Name),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Kind.is_empty() || Each.Name.is_empty() || Each.Probe.is_empty() {
 			return Err(String::from(
@@ -47,6 +62,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every requirement names its kind, name, probe and installers",
 }
 
@@ -68,7 +84,8 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		let Value:serde_json::Value = serde_json::from_str(&Text)
 			.map_err(|Each| format!("{}: {Each}", At.display()))?;
 
-		let Some(Items) = Value.get(List).and_then(|Each| Each.as_array()) else {
+		let Some(Items) = Value.get(List).and_then(|Each| Each.as_array())
+		else {
 			return Err(format!("{}: no `{List}` array", At.display()));
 		};
 
@@ -124,9 +141,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 	}
 
-	Out.sort_by(|A, B| {
-		A.Kind.cmp(&B.Kind).then_with(|| A.Name.cmp(&B.Name))
-	});
+	Out.sort_by(|A, B| A.Kind.cmp(&B.Kind).then_with(|| A.Name.cmp(&B.Name)));
 
 	Ok(Out)
 }

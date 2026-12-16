@@ -21,36 +21,51 @@
 
 use std::path::Path;
 
-
 use crate::Table;
 
 crate::Family! {
+
 	Receipt,
+
 	Schema: "Land.Knowledge.Receipt/dev",
+
 	Table: Receipt,
+
 	Title: "Receipts",
+
 	Projection: "receipts",
+
 	Append: true,
+
 	Fields {
 		/// The Element/owner that ran the derivation.
 		Element: String,
+
 		/// The run id (revision + output digest prefix, so a new revision
 		/// appends).
 		Id: String,
+
 		/// The derivation rule that ran.
 		Rule: String,
+
 		/// The encoding revision the run read.
 		Revision: String,
+
 		/// The digest of what the run produced (projection text, tree, table
 		/// digest).
 		Output: String,
+
 		/// The gate that decides the run.
 		Gate: String,
+
 		/// The verdict: `projected` | `admitted` | `refused`.
 		Verdict: String,
 	},
+
 	Key: |Each: &Type| format!("{}/{}", Each.Element, Each.Id),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Rule.is_empty() || Each.Revision.is_empty() {
 			return Err(String::from(
@@ -60,6 +75,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every receipt names its element, id, rule, revision, output, gate and verdict",
 }
 

@@ -15,19 +15,31 @@
 //! - A reference without an id, a source or a family.
 
 crate::Family! {
+
 	Reference,
+
 	Schema: "Land.Knowledge.Reference/dev",
+
 	Table: Reference,
+
 	Title: "References",
+
 	Projection: "references",
+
 	Fields {
 		Id: String,
+
 		Source: String,
+
 		Concepts: Vec<String>,
+
 		Family: String,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Defaults_Decl(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.Source.is_empty() || Each.Family.is_empty() {
 			return Err(String::from(
@@ -37,19 +49,22 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every reference names an id, a source, its concepts and the family it informs",
 }
 
 /// The external reference models the store's design borrows from.
 fn Defaults_Decl() -> Vec<Type> {
-	let Row = |Id:&str, Source:&str, Concepts:&[&str], Family:&str| Type {
-		Id:String::from(Id),
+	let Row = |Id:&str, Source:&str, Concepts:&[&str], Family:&str| {
+		Type {
+			Id:String::from(Id),
 
-		Source:String::from(Source),
+			Source:String::from(Source),
 
-		Concepts:Concepts.iter().map(|Each| Each.to_string()).collect(),
+			Concepts:Concepts.iter().map(|Each| Each.to_string()).collect(),
 
-		Family:String::from(Family),
+			Family:String::from(Family),
+		}
 	};
 
 	vec![
@@ -62,7 +77,13 @@ fn Defaults_Decl() -> Vec<Type> {
 		Row(
 			"spacetime",
 			"SpacetimeDB",
-			&["table", "reducer", "subscription", "deep-core style", "assertions"],
+			&[
+				"table",
+				"reducer",
+				"subscription",
+				"deep-core style",
+				"assertions",
+			],
 			"Reducer",
 		),
 		Row(
@@ -71,18 +92,8 @@ fn Defaults_Decl() -> Vec<Type> {
 			&["Layer", "Schema", "Service"],
 			"Feature",
 		),
-		Row(
-			"oxc",
-			"oxc",
-			&["AST", "Visit", "parser"],
-			"Schema",
-		),
-		Row(
-			"foldkit",
-			"foldkit",
-			&["model", "update", "view"],
-			"State",
-		),
+		Row("oxc", "oxc", &["AST", "Visit", "parser"], "Schema"),
+		Row("foldkit", "foldkit", &["model", "update", "view"], "State"),
 		Row(
 			"tauri-docs",
 			"tauri-docs",
@@ -101,11 +112,14 @@ fn Defaults_Decl() -> Vec<Type> {
 /// Families with no external reference model, each with the reason it has none.
 /// `Every_Family_Has_A_Reference` accepts a family that names a `Reference`
 /// row or appears here with a non-empty reason.
-pub const None_Reference: &[(&str, &str)] = &[
+pub const None_Reference:&[(&str, &str)] = &[
 	("Capability", "store-internal; no external model"),
 	("Boundary", "store-internal; derived from Service/Channel/Proxy/Schema"),
 	("Composition", "store-internal; composed from families"),
-	("Decision", "store-internal; explicit waiver/stub/refusal/mapping records"),
+	(
+		"Decision",
+		"store-internal; explicit waiver/stub/refusal/mapping records",
+	),
 	("Substitution", "store-internal; boundary replacement records"),
 	("Delta", "store-internal; derived by State::Step"),
 	("Env", "store-internal; derived from environment files"),

@@ -20,21 +20,34 @@
 use std::{collections::BTreeSet, path::Path};
 
 crate::Family! {
+
 	Reducer,
+
 	Schema: "Land.Knowledge.Reducer/dev",
+
 	Table: Reducer,
+
 	Title: "Reducers",
+
 	Projection: "reducers",
+
 	Fields {
 		Id: String,
+
 		Element: String,
+
 		/// `Derive` | `Reduce`.
 		Kind: String,
+
 		Reads: Vec<String>,
+
 		Writes: Vec<String>,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Defaults_Decl(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.Element.is_empty() {
 			return Err(String::from(
@@ -44,6 +57,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every reducer names its id, element, kind, reads and writes",
 }
 

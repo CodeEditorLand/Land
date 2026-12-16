@@ -20,29 +20,44 @@
 
 use std::path::Path;
 
-
 use crate::Table;
 
 crate::Family! {
+
 	Proxy,
+
 	Schema: "Land.Knowledge.Proxy/dev",
+
 	Table: Proxy,
+
 	Title: "Proxies",
+
 	Projection: "proxies",
+
 	Keys: Summary,
+
 	Fields {
 		/// The proxy name (`createProxyIdentifier('MainThreadX')`).
 		Id: String,
+
 		/// The shape interface named in the type argument, or empty when absent.
 		Interface: String,
+
 		Module: String,
+
 		Line: Option<u32>,
+
 		SourceSha256: Option<String>,
+
 		Side: String,
+
 		Derivation: String,
 	},
+
 	Key: |Each: &Type| format!("{}@{}", Each.Id, Each.Module),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() {
 			return Err(String::from("a proxy needs an id"));
@@ -50,6 +65,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every proxy names its id, interface, module, side and derivation",
 }
 

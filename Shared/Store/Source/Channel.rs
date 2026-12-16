@@ -26,38 +26,54 @@
 
 use std::path::Path;
 
-
 use crate::Table;
 
 crate::Family! {
+
 	Channel,
+
 	Schema: "Land.Knowledge.Channel/dev",
+
 	Table: Channel,
+
 	Title: "Channels",
+
 	Projection: "channels",
+
 	Keys: Summary,
+
 	Fields {
 		/// The channel id (`registerChannel('id', ...)`).
 		Id: String,
+
 		/// The handler expression, as source text (trimmed) - the evidence for the
 		/// id.
 		Target: String,
+
 		/// The service the handler is built from, or empty when the handler names
 		/// none.
 		Service: String,
+
 		/// The tree-relative module that registers it.
 		Module: String,
+
 		/// The line of the registration, as evidence; `None` when unknown.
 		Line: Option<u32>,
+
 		/// The SHA-256 of the declaring file, as evidence; `None` when unknown.
 		SourceSha256: Option<String>,
+
 		/// Where it runs: `node`, `browser`, `both`, or `unknown`.
 		Side: String,
+
 		/// What produced this record.
 		Derivation: String,
 	},
+
 	Key: |Each: &Type| format!("{}@{}", Each.Id, Each.Module),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() {
 			return Err(String::from("a channel needs an id"));
@@ -65,6 +81,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every channel names its id, target, service, module, side and derivation",
 }
 

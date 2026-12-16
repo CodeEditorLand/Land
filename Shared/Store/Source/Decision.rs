@@ -14,21 +14,34 @@
 //! - A decision without an id, subject, kind, reason or gate.
 
 crate::Family! {
+
 	Decision,
+
 	Schema: "Land.Knowledge.Decision/dev",
+
 	Table: Decision,
+
 	Title: "Decisions",
+
 	Projection: "decisions",
+
 	Fields {
 		Id: String,
+
 		Subject: String,
+
 		/// `Waiver` | `Stub` | `Refusal` | `Mapping`.
 		Kind: String,
+
 		Why: String,
+
 		Gate: String,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Defaults_Decl(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.Subject.is_empty() || Each.Kind.is_empty() || Each.Why.is_empty() || Each.Gate.is_empty() {
 			return Err(String::from("a decision needs an id, subject, kind, why and gate"));
@@ -40,6 +53,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every decision names its id, subject, kind, why and gate",
 }
 
@@ -53,7 +67,10 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Kind:String::from("Waiver"),
 
-			Why:String::from("the Service fact is derived by Rest; the store holds the rows, not the scanner"),
+			Why:String::from(
+				"the Service fact is derived by Rest; the store holds the \
+				 rows, not the scanner",
+			),
 
 			Gate:String::from("cargo test -p Rest --test Model"),
 		},
@@ -64,7 +81,10 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Kind:String::from("Mapping"),
 
-			Why:String::from("State/Delta replay is the document edit flow, mapped from textfiles.ts and textModel.ts"),
+			Why:String::from(
+				"State/Delta replay is the document edit flow, mapped from \
+				 textfiles.ts and textModel.ts",
+			),
 
 			Gate:String::from("cargo test -p Store --test DocumentState"),
 		},
@@ -78,7 +98,9 @@ fn Defaults_Decl() -> Vec<Type> {
 			Kind:String::from("Stub"),
 
 			Why:String::from(
-				"Mountain's CommandOpenWalkthrough is a native no-op: the walkthrough UI is a webview contribution not yet realised, so the route stays Stub rather than claiming Routed",
+				"Mountain's CommandOpenWalkthrough is a native no-op: the \
+				 walkthrough UI is a webview contribution not yet realised, \
+				 so the route stays Stub rather than claiming Routed",
 			),
 
 			Gate:String::from("cargo test -p Store --test Model"),

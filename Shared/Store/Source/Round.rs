@@ -15,19 +15,31 @@
 //! - Round 0 (rounds count from 1).
 
 crate::Family! {
+
 	Round,
+
 	Schema: "Land.Knowledge.Round/dev",
+
 	Table: Round,
+
 	Title: "Rounds",
+
 	Keys: Summary,
+
 	Fields {
 		Round: u64,
+
 		Input: String,
+
 		State: String,
+
 		Settled: bool,
 	},
+
 	Key: |Each: &Type| Each.Round.to_string(),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Round == 0 {
 			return Err(String::from("rounds count from 1"));
@@ -36,12 +48,14 @@ crate::Family! {
 		if Each.Input.is_empty() || Each.State.is_empty() {
 			return Err(format!(
 				"round {} needs an input digest and a state hash",
+
 				Each.Round
 			));
 		}
 
 		Ok(())
 	},
+
 	Message: "every round names its input digest and state hash",
 }
 
@@ -81,10 +95,8 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 
 	let State = crate::Model::Digest_Of(&format!("{Input}|{Counts}"));
 
-	let Settled = Previous
-		.as_ref()
-		.map(|Each| Each.State == State)
-		.unwrap_or(false);
+	let Settled =
+		Previous.as_ref().map(|Each| Each.State == State).unwrap_or(false);
 
 	let Row = Type { Round, Input, State, Settled };
 

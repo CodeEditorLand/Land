@@ -19,27 +19,41 @@
 
 use std::path::Path;
 
-
 use crate::Table;
 
 crate::Family! {
+
 	Command,
+
 	Schema: "Land.Knowledge.Command/dev",
+
 	Table: Command,
+
 	Title: "Commands",
+
 	Projection: "commands",
+
 	Keys: Summary,
+
 	Fields {
 		/// The command id (`registerCommand('workbench.action...')`).
 		Id: String,
+
 		Module: String,
+
 		Line: Option<u32>,
+
 		SourceSha256: Option<String>,
+
 		Side: String,
+
 		Derivation: String,
 	},
+
 	Key: |Each: &Type| format!("{}@{}", Each.Id, Each.Module),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() {
 			return Err(String::from("a command needs an id"));
@@ -47,6 +61,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every command names its id, module, side and derivation",
 }
 

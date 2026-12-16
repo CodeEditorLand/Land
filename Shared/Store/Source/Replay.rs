@@ -29,18 +29,17 @@ pub struct State {
 pub fn Fn(Store:&Path) -> Result<State, String> {
 	let Keys = crate::Keys::Collect(Store).unwrap_or_default();
 
-	let Key_Text = Keys
-		.iter()
-		.map(|Each| Each.Key())
-		.collect::<Vec<_>>()
-		.join("\n");
+	let Key_Text =
+		Keys.iter().map(|Each| Each.Key()).collect::<Vec<_>>().join("\n");
 
 	let Changes = crate::Change::Read(Store).unwrap_or_default();
 
 	let Change_Digest = crate::Family::Digest_Rows(
 		Changes
 			.iter()
-			.map(|Each| (Each.Key(), serde_json::to_vec(Each).unwrap_or_default()))
+			.map(|Each| {
+				(Each.Key(), serde_json::to_vec(Each).unwrap_or_default())
+			})
 			.collect(),
 	);
 
@@ -51,7 +50,9 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 	let Counts = crate::Family::All()
 		.iter()
 		.filter(|Each| Each.Name != "Round")
-		.map(|Each| format!("{}={}", Each.Name, (Each.Count)(Store).unwrap_or(0)))
+		.map(|Each| {
+			format!("{}={}", Each.Name, (Each.Count)(Store).unwrap_or(0))
+		})
 		.collect::<Vec<_>>()
 		.join(";");
 
@@ -68,9 +69,5 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 		.collect::<Vec<_>>()
 		.join("|");
 
-	Ok(State {
-		Digest:crate::Model::Digest_Of(&Joined),
-
-		Inputs,
-	})
+	Ok(State { Digest:crate::Model::Digest_Of(&Joined), Inputs })
 }

@@ -33,23 +33,39 @@ pub struct Change {
 }
 
 crate::Family! {
+
 	Delta,
+
 	Schema: "Land.Knowledge.Delta/dev",
+
 	Table: Delta,
+
 	Title: "Deltas",
+
 	Keys: Summary,
+
 	Fields {
 		State: String,
+
 		VersionFrom: i64,
+
 		VersionTo: i64,
+
 		Changes: Vec<Change>,
+
 		BeforeDigest: String,
+
 		AfterDigest: String,
+
 		DirtyFrom: bool,
+
 		DirtyTo: bool,
 	},
+
 	Key: |Each: &Type| format!("{}@{}->{}", Each.State, Each.VersionFrom, Each.VersionTo),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.State.is_empty() || Each.VersionTo <= Each.VersionFrom {
 			return Err(String::from(
@@ -59,5 +75,6 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every delta names a state and advances its version",
 }

@@ -23,18 +23,29 @@
 use std::{collections::BTreeMap, path::Path};
 
 crate::Family! {
+
 	Manifest,
+
 	Schema: "Land.Knowledge.Manifest/dev",
+
 	Table: Manifest,
+
 	Title: "Manifests",
+
 	Projection: "manifests",
+
 	Fields {
 		Composition: String,
+
 		Included: Vec<String>,
+
 		Forbidden: Vec<String>,
 	},
+
 	Key: |Each: &Type| Each.Composition.clone(),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Composition.is_empty() {
 			return Err(String::from("a manifest needs a composition"));
@@ -42,6 +53,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every manifest names its composition, included and forbidden tokens",
 }
 

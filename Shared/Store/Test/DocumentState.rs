@@ -1,4 +1,5 @@
-//! Differential replay of the document edit flow: edit -> dirty -> save -> clean.
+//! Differential replay of the document edit flow: edit -> dirty -> save ->
+//! clean.
 //!
 //! The `State`/`Delta` rows replayed through `Store::State::Apply` must land on
 //! the same version, content digest and dirty flag as the direct sequence of
@@ -31,9 +32,13 @@ fn Start() -> State::Type {
 
 fn Step(
 	From:i64,
+
 	To:i64,
+
 	Before:&str,
+
 	After:&str,
+
 	DirtyTo:bool,
 ) -> Delta::Type {
 	Delta::Type {
@@ -107,21 +112,32 @@ fn replay_derives_the_delta_rows_and_final_state() {
 	let Steps = vec![
 		State::Step {
 			VersionTo:2,
+
 			Changes:vec![Delta::Change {
 				StartLine:0,
+
 				StartColumn:0,
+
 				EndLine:0,
+
 				EndColumn:0,
+
 				RangeLength:0,
+
 				Text:String::from("x"),
 			}],
+
 			AfterDigest:String::from("d1"),
+
 			Dirty:true,
 		},
 		State::Step {
 			VersionTo:3,
+
 			Changes:Vec::new(),
+
 			AfterDigest:String::from("d1"),
+
 			Dirty:false,
 		},
 	];

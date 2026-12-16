@@ -30,20 +30,32 @@ use bbtree::unsync::BBTreeMap;
 use crate::Table;
 
 crate::Family! {
+
 	Rail,
+
 	Schema: "Land.Knowledge.Rail/dev",
+
 	Table: Rail,
+
 	Title: "Rails",
+
 	Projection: "rails",
+
 	Fields {
 		Id: String,
+
 		/// `On` | `Off`.
 		State: String,
+
 		Seq: u64,
+
 		Digest: String,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() {
 			return Err(String::from("a rail needs an id"));
@@ -51,6 +63,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every rail names its id, state, sequence and digest",
 }
 

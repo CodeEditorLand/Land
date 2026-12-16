@@ -46,31 +46,51 @@ pub struct Hole {
 }
 
 crate::Family! {
+
 	Schema,
+
 	Schema: "Land.Knowledge.Schema/dev",
+
 	Table: Schema,
+
 	Title: "Schemas",
+
 	Projection: "schemas",
+
 	Keys: Summary,
+
 	Fields {
 		/// `module#Name`.
 		Id: String,
+
 		/// `interface` | `type` | `class` | `enum`.
 		Kind: String,
+
 		Name: String,
+
 		Module: String,
+
 		Line: Option<u32>,
+
 		SourceSha256: Option<String>,
+
 		/// `browser` | `node` | `both` | `unknown`.
 		Side: String,
+
 		/// Heritage names (`extends` / `implements`), as written.
 		Extends: Vec<String>,
+
 		Members: Vec<Member>,
+
 		Holes: Vec<Hole>,
+
 		Derivation: String,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() {
 			return Err(String::from("a schema needs an id"));
@@ -78,6 +98,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every schema names its id, kind, name, module, members, holes and derivation",
 }
 

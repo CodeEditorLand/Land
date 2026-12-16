@@ -24,36 +24,52 @@
 
 use std::path::Path;
 
-
 use crate::Table;
 
 crate::Family! {
+
 	Requirement,
+
 	Schema: "Land.Knowledge.Requirement/dev",
+
 	Table: Requirement,
+
 	Title: "Requirements",
+
 	Projection: "requirements",
+
 	Scope_By: Element,
+
 	Fields {
 		/// The Element that owns the requirement.
 		Element: String,
+
 		/// The requirement id within the Element.
 		Id: String,
+
 		/// What the requirement is about (e.g. `Element/Rest/Model/Services.md`).
 		Subject: String,
+
 		/// The named predicate the gate evaluates (e.g. `Projection_Current`).
 		Predicate: String,
+
 		/// The expected value (a digest, a set, a type name).
 		Expected: String,
+
 		/// The gate that decides it (e.g. `Model::Gate`).
 		Gate: String,
+
 		/// The plan/schema/selection that generated it.
 		Source: String,
+
 		/// `Satisfied` | `Open` | `Refused` | `Waived`.
 		Status: String,
 	},
+
 	Key: |Each: &Type| format!("{}/{}", Each.Element, Each.Id),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Element.is_empty() || Each.Id.is_empty() {
 			return Err(String::from(
@@ -63,6 +79,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every requirement names its element, id, subject, predicate, expected, gate and status",
 }
 
@@ -110,4 +127,3 @@ pub fn Write_With(
 
 	Ok(Count)
 }
-

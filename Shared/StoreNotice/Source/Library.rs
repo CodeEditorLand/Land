@@ -610,7 +610,9 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 		let mut Chars = Name.chars();
 
 		match Chars.next() {
-			Some(First) => format!("{}{}", First.to_ascii_uppercase(), Chars.as_str()),
+			Some(First) => {
+				format!("{}{}", First.to_ascii_uppercase(), Chars.as_str())
+			},
 
 			None => String::new(),
 		}
@@ -1091,12 +1093,16 @@ impl syn::parse::Parse for TemplateDecl {
 /// Read one named path of a `Template!` declaration.
 fn TemplatePath(
 	Input:syn::parse::ParseStream,
+
 	Wanted:&str,
 ) -> syn::Result<syn::Path> {
 	let Key:syn::Ident = Input.parse()?;
 
 	if Key != Wanted {
-		return Err(syn::Error::new(Key.span(), format!("expected `{Wanted}`")));
+		return Err(syn::Error::new(
+			Key.span(),
+			format!("expected `{Wanted}`"),
+		));
 	}
 
 	Input.parse::<syn::Token![:]>()?;

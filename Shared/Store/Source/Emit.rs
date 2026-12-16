@@ -21,8 +21,10 @@
 //! - A stale `OUT_DIR` file: bytes are compared and only a changed render is
 //!   written.
 
-use std::collections::BTreeMap;
-use std::path::{Path, PathBuf};
+use std::{
+	collections::BTreeMap,
+	path::{Path, PathBuf},
+};
 
 use proc_macro2::{Ident, Span, TokenStream};
 use quote::quote;
@@ -519,6 +521,7 @@ pub fn Error_Enums(Rows:&[crate::Error::Type]) -> Result<String, String> {
 /// `land_cap_<feature>` cfg.
 pub fn Route_Dispatch(
 	Rows:&[crate::Route::Type],
+
 	Capabilities:&[crate::Capability::Type],
 ) -> Result<String, String> {
 	let mut Arms:Vec<TokenStream> = Vec::new();
@@ -546,15 +549,16 @@ pub fn Route_Dispatch(
 			.iter()
 			.find(|One| One.Id == Each.Capability)
 			.ok_or_else(|| {
-				format!(
-					"route `{Command}` names unknown capability `{}`",
-					Each.Capability
-				)
-			})?;
+			format!(
+				"route `{Command}` names unknown capability `{}`",
+				Each.Capability
+			)
+		})?;
 
 		if !Found.Compiled || Found.Feature.is_empty() {
 			return Err(format!(
-				"route `{Command}` depends on capability `{}`, which is not compiled",
+				"route `{Command}` depends on capability `{}`, which is not \
+				 compiled",
 				Each.Capability
 			));
 		}

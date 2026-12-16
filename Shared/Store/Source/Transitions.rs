@@ -36,10 +36,8 @@ pub struct Row {
 pub fn Derive(Store:&Path, Family:&str) -> Result<Vec<Row>, String> {
 	let Families = crate::StateFamily::Read(Store)?;
 
-	let Families:Vec<&crate::StateFamily::Type> = Families
-		.iter()
-		.filter(|Each| Each.Name == Family)
-		.collect();
+	let Families:Vec<&crate::StateFamily::Type> =
+		Families.iter().filter(|Each| Each.Name == Family).collect();
 
 	if Families.is_empty() {
 		return Err(format!("transitions: state family `{Family}` is absent"));

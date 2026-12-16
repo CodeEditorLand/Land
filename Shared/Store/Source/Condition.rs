@@ -21,30 +21,45 @@
 
 use std::path::Path;
 
-
 use crate::Table;
 
 crate::Family! {
+
 	Condition,
+
 	Schema: "Land.Knowledge.Condition/dev",
+
 	Table: Condition,
+
 	Title: "Conditions",
+
 	Projection: "conditions",
+
 	Keys: Summary,
+
 	Fields {
 		/// `isWindows` | `isMacintosh` | `isLinux` | `isWeb` | `isNative` |
 		/// `process.platform`.
 		Kind: String,
+
 		/// The condition expression as written.
 		Expression: String,
+
 		Module: String,
+
 		Line: Option<u32>,
+
 		SourceSha256: Option<String>,
+
 		Side: String,
+
 		Derivation: String,
 	},
+
 	Key: |Each: &Type| format!("{}:{}:{}", Each.Module, Each.Line.unwrap_or(0), Each.Kind),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Kind.is_empty() {
 			return Err(String::from("a condition needs a kind"));
@@ -52,6 +67,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every condition names its kind, expression, module, side and derivation",
 }
 

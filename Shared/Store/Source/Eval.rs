@@ -32,7 +32,11 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 
 	// Derived keys answer through their reducer, naming the inputs and the
 	// reducer that produced the value.
-	if Family == "Rail" || Family == "Position" || Family == "Manifest" || Family == "Feature" {
+	if Family == "Rail"
+		|| Family == "Position"
+		|| Family == "Manifest"
+		|| Family == "Feature"
+	{
 		let Value = crate::Derived::Eval(Store, Family, Id)?;
 
 		let Inputs = Value

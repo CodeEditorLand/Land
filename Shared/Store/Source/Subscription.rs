@@ -21,23 +21,36 @@
 //! - A `Cfg` subscription without a flag name: refused at write.
 
 crate::Family! {
+
 	Subscription,
+
 	Schema: "Land.Knowledge.Subscription/dev",
+
 	Table: Subscription,
+
 	Title: "Subscriptions",
+
 	Projection: "subscriptions",
+
 	Fields {
 		Id: String,
+
 		Rail: String,
+
 		Consumer: String,
+
 		Detail: String,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Defaults_Decl(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.Rail.is_empty() || Each.Consumer.is_empty() {
 			return Err(format!(
 				"a subscription needs id, rail and consumer (got `{}` / `{}` / `{}`)",
+
 				Each.Id, Each.Rail, Each.Consumer
 			));
 		}
@@ -45,25 +58,29 @@ crate::Family! {
 		if Each.Consumer == "Cfg" && Each.Detail.is_empty() {
 			return Err(format!(
 				"subscription `{}` is Cfg but has no flag",
+
 				Each.Id
 			));
 		}
 
 		Ok(())
 	},
+
 	Message: "every subscription names its rail, consumer and detail",
 }
 
 /// The authored subscriptions for the current rails.
 fn Defaults_Decl() -> Vec<Type> {
-	let Row = |Id:&str, Rail:&str, Consumer:&str, Detail:&str| Type {
-		Id:String::from(Id),
+	let Row = |Id:&str, Rail:&str, Consumer:&str, Detail:&str| {
+		Type {
+			Id:String::from(Id),
 
-		Rail:String::from(Rail),
+			Rail:String::from(Rail),
 
-		Consumer:String::from(Consumer),
+			Consumer:String::from(Consumer),
 
-		Detail:String::from(Detail),
+			Detail:String::from(Detail),
+		}
 	};
 
 	vec![

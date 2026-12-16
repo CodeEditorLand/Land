@@ -26,7 +26,6 @@
 
 use std::path::Path;
 
-
 use crate::Table;
 
 /// How the container resolves a service: the derivation behind the key.
@@ -47,41 +46,59 @@ pub struct Resolution {
 }
 
 crate::Family! {
+
 	Service,
+
 	Schema: "Land.Knowledge.Service/0",
+
 	Table: Service,
+
 	Title: "Services",
+
 	Projection: "services",
+
 	Keys: Summary,
+
 	Fields {
 		/// The decorator id the container resolves, e.g. `terminalService`.
 		Id: String,
+
 		/// The symbol that declares it, e.g. `ITerminalService`.
 		Symbol: String,
+
 		/// The tree-relative module that declares it.
 		Module: String,
+
 		/// The line of the declaration, as evidence; `None` when the producer did
 		/// not record it (an unknown, never a fabricated line).
 		Line: Option<u32>,
+
 		/// The SHA-256 of the declaring file, as evidence; `None` when the
 		/// producer did not record it.
 		SourceSha256: Option<String>,
+
 		/// Where it runs: `node`, `browser`, `both`, or `unknown`.
 		Side: String,
+
 		/// How many modules reference the symbol, which is the substitution cost.
 		Dependents: usize,
+
 		/// The derivation that decides the key: mechanism, module, field,
 		/// evidence.
 		Resolution: Resolution,
+
 		/// What produced this record, so the record can be audited or replayed.
 		Derivation: String,
 	},
+
 	Key: |Each: &Type| match Each.Resolution.Key.as_str() {
 		"Symbol" => Each.Symbol.clone(),
 
 		_ => Each.Id.clone(),
 	},
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() {
 			return Err(String::from("a service needs an id"));
@@ -89,6 +106,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every service names its id, symbol, module, side, resolution and derivation",
 }
 
@@ -141,4 +159,3 @@ pub fn Write_With(
 
 	Ok(Count)
 }
-

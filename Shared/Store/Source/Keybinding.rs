@@ -13,22 +13,37 @@
 //! - A keybinding without a command or a key.
 
 crate::Family! {
+
 	Keybinding,
+
 	Schema: "Land.Knowledge.Keybinding/dev",
+
 	Table: Keybinding,
+
 	Title: "Keybindings",
+
 	Projection: "keybindings",
+
 	Keys: Summary,
+
 	Fields {
 		Command: String,
+
 		Key: String,
+
 		When: String,
+
 		Platform: String,
+
 		Module: String,
+
 		Line: Option<u32>,
 	},
+
 	Key: |Each: &Type| format!("{}@{}@{}", Each.Command, Each.Key, Each.Module),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Command.is_empty() || Each.Key.is_empty() {
 			return Err(String::from("a keybinding needs a command and a key"));
@@ -36,6 +51,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every keybinding names its command, key, when, platform, module and line",
 }
 

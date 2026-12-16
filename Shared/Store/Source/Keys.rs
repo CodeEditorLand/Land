@@ -22,20 +22,31 @@
 use std::{collections::BTreeSet, path::Path};
 
 crate::Family! {
+
 	Keys,
+
 	Schema: "Land.Knowledge.Key/dev",
+
 	Table: Keys,
+
 	Title: "Keys",
+
 	Projection: "keys",
+
 	Fields {
 		/// `Element` | `Capability` | `Composition` | `Route` | `Reducer` |
 		/// `Feature` | `Check` | `Requirement` | `Flag`.
 		Family: String,
+
 		Id: String,
+
 		Source: String,
 	},
+
 	Key: |Each: &Type| format!("{}/{}", Each.Family, Each.Id),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Family.is_empty() || Each.Id.is_empty() {
 			return Err(String::from("a key needs a family and an id"));
@@ -43,6 +54,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every key names its family, id and source",
 }
 
