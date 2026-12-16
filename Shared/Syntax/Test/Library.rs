@@ -4,8 +4,7 @@ use std::path::Path;
 
 #[test]
 fn rust_file_summarises_items_and_imports() {
-	let Summary = Syntax::Rust::Fn(
-		r#"
+	let Text = r#"
 use std::fmt;
 
 use crate::{a, b::c};
@@ -22,9 +21,9 @@ pub fn Epsilon() {}
 
 impl Beta { fn Zeta(&self) {} }
 
-"#,
-	)
-	.expect("parses");
+"#;
+
+	let Summary = Syntax::Rust::Fn(Text).expect("parses");
 
 	assert_eq!(Summary.Language, "Rust");
 
@@ -51,8 +50,7 @@ impl Beta { fn Zeta(&self) {} }
 
 #[test]
 fn typescript_file_summarises_declarations() {
-	let Summary = Syntax::TypeScript::Fn(
-		r#"
+	let Text = r#"
 import { a } from "./a";
 
 import * as b from "./b";
@@ -63,9 +61,9 @@ export class Beta {}
 
 const Gamma = 1;
 
-"#,
-	)
-	.expect("parses");
+"#;
+
+	let Summary = Syntax::TypeScript::Fn(Text).expect("parses");
 
 	assert_eq!(Summary.Language, "TypeScript");
 
