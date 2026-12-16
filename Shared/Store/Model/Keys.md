@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `1be84a9a9fbbb670d96c16b5d26c56c65efd7082e1110b9d757f7ce23344f746`
+digest: `bf14bc7833d8016f8038139b4dd60eb246e5e74fe05485e027a48f1af1a61aec`
 
 | Family | Id | Source |
 |---|---|---|
@@ -13,6 +13,12 @@ digest: `1be84a9a9fbbb670d96c16b5d26c56c65efd7082e1110b9d757f7ce23344f746`
 | `Candidate` | `contrib-viewcontainer` | `Candidate` |
 | `Candidate` | `contrib-workbench` | `Candidate` |
 | `Candidate` | `extension-feature-register` | `Candidate` |
+| `Candidate` | `motif-createChatMementoKey` | `Candidate` |
+| `Candidate` | `motif-createElementNS` | `Candidate` |
+| `Candidate` | `motif-createMarkdownCommandLink` | `Candidate` |
+| `Candidate` | `motif-createOverlayWidget` | `Candidate` |
+| `Candidate` | `motif-createStateSpriteSources` | `Candidate` |
+| `Candidate` | `motif-createTrustedTypesPolicy` | `Candidate` |
 | `Candidate` | `participant-register` | `Candidate` |
 | `Candidate` | `terminal-action` | `Candidate` |
 | `Candidate` | `theme-register` | `Candidate` |

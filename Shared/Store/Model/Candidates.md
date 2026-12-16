@@ -3,7 +3,7 @@
 # Store - Candidates
 
 revision: `working-tree`
-digest: `c6aca87ad6ef0c8e9580b10ef92295cd1922981782547801e34dc6bb705e60d1`
+digest: `bc21723fcec1847d22807743b0c783e49330f700669a5ff969fbcb7c4f91049a`
 
 | Id | Subject | Kind | Phase | Score | Why | Evidence | Gate | Status | Tool | Input | Output |
 |---|---|---|---|---:|---|---|---|---|---|---|---|
@@ -12,6 +12,12 @@ digest: `c6aca87ad6ef0c8e9580b10ef92295cd1922981782547801e34dc6bb705e60d1`
 | `contrib-viewcontainer` | `registerViewContainer` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
 | `contrib-workbench` | `registerWorkbenchContribution2` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Admitted` | `review` | `06eba2eb62d46e221f93d49b85ccb9bf5f5170b60520f9280e3f7c9737dc76e5` | `06eba2eb62d46e221f93d49b85ccb9bf5f5170b60520f9280e3f7c9737dc76e5` |
 | `extension-feature-register` | `registerExtensionFeature` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
+| `motif-createChatMementoKey` | `createChatMementoKey` | `FactKind` | `review` | 0 | `mined` | ["count=15 modules=11 sample=vs/platform/agentHost/node/chatContributions/sideChat/sideChatContribution.ts:17"] | `Rest-facts` | `Proposed` | - | - | - |
+| `motif-createElementNS` | `createElementNS` | `FactKind` | `review` | 0 | `mined` | ["count=15 modules=5 sample=vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatContextUsageWidget.ts:89"] | `Rest-facts` | `Proposed` | - | - | - |
+| `motif-createMarkdownCommandLink` | `createMarkdownCommandLink` | `FactKind` | `review` | 0 | `mined` | ["count=13 modules=8 sample=vs/platform/agentHost/common/remoteAgentHostLocationPreferenceDialog.ts:95"] | `Rest-facts` | `Proposed` | - | - | - |
+| `motif-createOverlayWidget` | `createOverlayWidget` | `FactKind` | `review` | 0 | `mined` | ["count=13 modules=13 sample=vs/sessions/contrib/search/browser/searchEditorEmptyState.contribution.ts:59"] | `Rest-facts` | `Proposed` | - | - | - |
+| `motif-createStateSpriteSources` | `createStateSpriteSources` | `FactKind` | `review` | 0 | `mined` | ["count=17 modules=1 sample=vs/workbench/contrib/chat/browser/widget/chatPetWidget.ts:458"] | `Rest-facts` | `Proposed` | - | - | - |
+| `motif-createTrustedTypesPolicy` | `createTrustedTypesPolicy` | `FactKind` | `review` | 0 | `mined` | ["count=15 modules=15 sample=vs/platform/webWorker/browser/webWorkerServiceImpl.ts:72"] | `Rest-facts` | `Proposed` | - | - | - |
 | `participant-register` | `registerParticipant` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
 | `terminal-action` | `registerTerminalAction` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
 | `theme-register` | `registerColor` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
