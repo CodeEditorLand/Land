@@ -19,6 +19,8 @@
 //! - A stale projection: the test fails when the committed file no longer
 //!   matches.
 
+use FactoryMacro::T;
+
 use std::path::{Path, PathBuf};
 
 use Store::{Model, Requirement};
@@ -172,28 +174,30 @@ pub const Specs:&[Spec] = &[
 
 /// The requirement records for this declaration.
 pub fn Records() -> Vec<Requirement::Type> {
-	Specs
-		.iter()
-		.map(|Each| {
-			Requirement::Type {
-				Element:String::from("Build"),
+	T!(
+		Specs
+			|> Iterate
+			|> Map(|Each| {
+				Requirement::Type {
+					Element:String::from("Build"),
 
-				Id:Each.Id.to_string(),
+					Id:Each.Id.to_string(),
 
-				Subject:Each.Subject.to_string(),
+					Subject:Each.Subject.to_string(),
 
-				Predicate:Each.Predicate.to_string(),
+					Predicate:Each.Predicate.to_string(),
 
-				Expected:Each.Expected.to_string(),
+					Expected:Each.Expected.to_string(),
 
-				Gate:Each.Gate.to_string(),
+					Gate:Each.Gate.to_string(),
 
-				Source:String::from("plan:Build:Requirements"),
+					Source:String::from("plan:Build:Requirements"),
 
-				Status:String::from("Declared"),
-			}
-		})
-		.collect()
+					Status:String::from("Declared"),
+				}
+			})
+			|> Collect
+	)
 }
 
 /// Render and write `Shared/Build/Model/Requirements.md`.
@@ -265,7 +269,7 @@ mod Requirements_Test {
 		let Bad:Vec<String> = All
 			.iter()
 			.filter(|Path| {
-				Path.extension().and_then(|Each| Each.to_str()) == Some("json")
+				T!(Extension(Path)) == Some("json")
 			})
 			.map(|Path| Path.to_string_lossy().to_string())
 			.filter(|Text| {
@@ -298,7 +302,7 @@ mod Requirements_Test {
 			.iter()
 			.filter(|Path| {
 				matches!(
-					Path.extension().and_then(|Each| Each.to_str()),
+					T!(Extension(Path)),
 					Some("py") | Some("mjs")
 				)
 			})
@@ -705,7 +709,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Mountain/Model/Commands.md");
 
-		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+		let Actual = T!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -763,7 +767,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Mountain/Model/Manifest.md");
 
-		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+		let Actual = T!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -790,7 +794,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Mountain/Model/Rails.md");
 
-		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+		let Actual = T!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -817,7 +821,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Cocoon/Model/Proxies.md");
 
-		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+		let Actual = T!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -844,7 +848,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Wind/Model/Channels.md");
 
-		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+		let Actual = T!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -871,7 +875,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Wind/Model/Services.md");
 
-		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+		let Actual = T!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -898,7 +902,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Sky/Model/Commands.md");
 
-		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+		let Actual = T!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -927,7 +931,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Maintain/Model/Reductions.md");
 
-		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+		let Actual = T!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -955,7 +959,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Maintain/Model/Features.md");
 
-		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+		let Actual = T!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -984,7 +988,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Mountain/Model/Capabilities.md");
 
-		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+		let Actual = T!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -1011,7 +1015,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Cocoon/Model/Services.md");
 
-		let Actual = std::fs::read_to_string(&At).unwrap_or_default();
+		let Actual = T!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,

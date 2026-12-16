@@ -8,6 +8,7 @@ name = "Build"
 path = "Source/Library.rs"
 
 [dependencies]
+FactoryMacro = { path = "../Factory/Macro" }
 Store = { path = "../Store" }
 
 [dev-dependencies]
