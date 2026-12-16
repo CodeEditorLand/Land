@@ -355,6 +355,35 @@ fn reference_is_derived_from_the_tables() {
 }
 
 #[test]
+fn local_loader_finds_named_table() {
+	let Root = std::env::temp_dir().join(format!("FactoryLocalProbe-{}", std::process::id()));
+
+	let Source = Root.join("Source/Template.rs");
+
+	std::fs::create_dir_all(Source.parent().expect("parent")).expect("dir");
+
+	std::fs::write(
+		&Source,
+		r#"use FactoryMacro::L;
+L! {
+	local V
+	shape Twice(Value) = quote { (#Value) * 2 };
+}"#,
+	)
+	.expect("template");
+
+	let Table = Factory::Local::Find(&Root, "V").expect("local table");
+
+	assert_eq!(Table.Name.as_deref(), Some("V"));
+
+	assert_eq!(Table.Shape.len(), 1);
+
+	assert_eq!(Table.Shape[0].Name, "Twice");
+
+	let _ = std::fs::remove_dir_all(&Root);
+}
+
+#[test]
 fn provider_bind_resolves_at_build_time() {
 	let Source = r#"//! doc
 use Factory::T;

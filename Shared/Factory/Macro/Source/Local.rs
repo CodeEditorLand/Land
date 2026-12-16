@@ -74,54 +74,8 @@ impl Parse for Request {
 }
 
 fn Local_Table(Name:&str) -> Result<Lexicon::Table::Table, String> {
-	let Root = std::env::var("CARGO_MANIFEST_DIR").map_err(|Why| {
-		format!("FactoryMacro::Local! needs CARGO_MANIFEST_DIR: {Why}")
-	})?;
+	let Root = std::env::var("CARGO_MANIFEST_DIR")
+		.map_err(|Why| format!("FactoryMacro::Local! needs CARGO_MANIFEST_DIR: {Why}"))?;
 
-	let Candidates = [
-		"Configuration/Source/Template.rs",
-		"Source/Template.rs",
-		"Configuration/Source/Lexeme.rs",
-		"Source/Lexeme.rs",
-	];
-
-	let mut Seen:Vec<String> = Vec::new();
-
-	for Relative in Candidates {
-		let At = std::path::Path::new(&Root).join(Relative);
-
-		if !At.is_file() {
-			continue;
-		}
-
-		Seen.push(Relative.to_string());
-
-		let Source = std::fs::read_to_string(&At)
-			.map_err(|Why| format!("{}: {Why}", At.display()))?;
-
-		let Tables = Factory::Local::Fn(&Source)
-			.map_err(|Why| format!("{}: {Why}", At.display()))?;
-
-		for Table in Tables {
-			let Matches = match Table.Name.as_deref() {
-				Some(Each) => Each == Name,
-
-				None => Name == "T",
-			};
-
-			if Table.Local && Matches {
-				return Ok(Table);
-			}
-		}
-	}
-
-	Err(format!(
-		"FactoryMacro::Local! found no local `L! {{ local {Name} ... }}` \
-		 block (looked in: {})",
-		match Seen.is_empty() {
-			true => String::from("none present"),
-
-			false => Seen.join(", "),
-		}
-	))
+	Factory::Local::Find(std::path::Path::new(&Root), Name)
 }
