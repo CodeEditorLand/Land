@@ -21,11 +21,11 @@
 //! - An authored file whose expansion fails: returned with the path.
 
 use std::{
-	collections::BTreeMap,
 	fs,
 	path::{Path, PathBuf},
 };
 
+use bbtree::unsync::BBTreeMap;
 use Lexicon::Table::Table;
 
 use crate::{
@@ -267,8 +267,8 @@ fn Crate(File:&Path) -> PathBuf {
 }
 
 /// Compile the crate's local `L! { local ... }` blocks.
-fn Locals(Files:&[PathBuf]) -> Result<BTreeMap<PathBuf, Vec<Table>>, String> {
-	let mut Output:BTreeMap<PathBuf, Vec<Table>> = BTreeMap::new();
+fn Locals(Files:&[PathBuf]) -> Result<BBTreeMap<PathBuf, Vec<Table>>, String> {
+	let mut Output:BBTreeMap<PathBuf, Vec<Table>> = BBTreeMap::new();
 
 	for File in Files {
 		let Path_Text = File.to_string_lossy();

@@ -14,7 +14,6 @@
 //!
 //! - A boundary without a service.
 
-
 Family! {
 
 	Boundary,

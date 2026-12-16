@@ -5,7 +5,6 @@
 
 use std::{sync::Mutex, time::Duration};
 
-
 use crate::Telemetry;
 
 /// One lock for every test that reads or writes the process-global switches.

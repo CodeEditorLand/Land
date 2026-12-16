@@ -22,8 +22,9 @@
 //!
 //! - A tree without an id or a prefix: refused at write.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::BTreeSet;
 
+use bbtree::unsync::BBTreeMap;
 
 Family! {
 
@@ -185,7 +186,7 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 struct Acc {
 	Prefixes:BTreeSet<String>,
 
-	Elements:BTreeMap<String, u64>,
+	Elements:BBTreeMap<String, u64>,
 
 	Services:u64,
 
@@ -215,7 +216,7 @@ impl Acc {
 		Acc {
 			Prefixes:BTreeSet::new(),
 
-			Elements:BTreeMap::new(),
+			Elements:BBTreeMap::new(),
 
 			Services:0,
 
@@ -245,7 +246,7 @@ impl Acc {
 /// Derive one tree row per module area from the source facts already in the
 /// store.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-	let mut By_ID:BTreeMap<String, Acc> = BTreeMap::new();
+	let mut By_ID:BBTreeMap<String, Acc> = BBTreeMap::new();
 
 	let mut Note = |Module:&str, What:&str| {
 		if let Some((Id, Prefix, Element)) = Of(Module) {

@@ -21,7 +21,6 @@
 
 use std::path::Path;
 
-
 /// Digest of a table's rows read through its `Read`: the same canonical form
 /// as `Family::Table_Digest` for families not registered in `Family::All()`.
 fn Rows_Digest<T:serde::Serialize>(

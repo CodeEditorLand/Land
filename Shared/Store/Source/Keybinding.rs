@@ -12,7 +12,6 @@
 //!
 //! - A keybinding without a command or a key.
 
-
 Family! {
 
 	Keybinding,

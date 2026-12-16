@@ -18,7 +18,6 @@
 
 use std::path::Path;
 
-
 /// The state digest and the inputs it was reduced from.
 pub struct State {
 	pub Digest:String,

@@ -9,7 +9,6 @@
 //!
 //! Declared through `Family!` (`Projection: "turns"`).
 
-
 Family! {
 
 	Turn,

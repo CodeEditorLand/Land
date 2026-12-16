@@ -22,7 +22,7 @@
 	dead_code,
 	unused_imports,
 	unused_variables
-)] 
+)]
 
 use Factory::Expand;
 use Lexicon::Piece::{Leaf, Piece};

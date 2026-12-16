@@ -20,8 +20,9 @@
 //! - A manifest without a composition: refused at write.
 //! - A forbidden token found in the binary: named, never summarised away.
 
-use std::{collections::BTreeMap, path::Path};
+use std::path::Path;
 
+use bbtree::unsync::BBTreeMap;
 
 Family! {
 
@@ -247,10 +248,10 @@ pub fn Derive_From_Rails(
 
 	// One lookup per rail, not one scan: the loop below asks for a capability
 	// or a route by id once for every rail in the composition.
-	let Capabilities_By_ID:BTreeMap<&str, &crate::Capability::Type> =
+	let Capabilities_By_ID:BBTreeMap<&str, &crate::Capability::Type> =
 		Capabilities.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
 
-	let Routes_By_Command:BTreeMap<&str, &crate::Route::Type> =
+	let Routes_By_Command:BBTreeMap<&str, &crate::Route::Type> =
 		Routes.iter().map(|Each| (Each.Command.as_str(), Each)).collect();
 
 	for Rail in Rails {

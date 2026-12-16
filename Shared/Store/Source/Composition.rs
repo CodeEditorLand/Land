@@ -24,7 +24,6 @@
 //! - A composition without an id: refused at write.
 //! - A row that does not decode: reported with its key, never skipped.
 
-
 Family! {
 
 	Composition,

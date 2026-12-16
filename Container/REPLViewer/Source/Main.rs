@@ -20,11 +20,9 @@
 //! - A product dependency: this crate lives under `Container/` and is built
 //!   only for the internal compose stack.
 
-use std::{
-	collections::BTreeMap,
-	sync::{Mutex, OnceLock},
-};
+use std::sync::{Mutex, OnceLock};
 
+use bbtree::unsync::BBTreeMap;
 use serde_json::Value;
 use tokio::sync::broadcast;
 use topcoat::{
@@ -101,7 +99,7 @@ struct Session {
 }
 
 struct Hub {
-	Sessions:Mutex<BTreeMap<String, Session>>,
+	Sessions:Mutex<BBTreeMap<String, Session>>,
 
 	Notify:broadcast::Sender<()>,
 }
@@ -112,7 +110,7 @@ fn Shared() -> &'static Hub {
 	HUB.get_or_init(|| {
 		let (Notify, _) = broadcast::channel(64);
 
-		Hub { Sessions:Mutex::new(BTreeMap::new()), Notify }
+		Hub { Sessions:Mutex::new(BBTreeMap::new()), Notify }
 	})
 }
 

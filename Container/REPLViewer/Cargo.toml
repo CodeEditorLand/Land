@@ -21,6 +21,7 @@ name = "Bundle"
 path = "Source/Bundle.rs"
 
 [dependencies]
+bbtree = { path = "../../Dependency/Development/Dependency/bbtree/bbtree" }
 topcoat = "0.12.1"
 # The bundler is a library behind this feature, not a binary, so the crate
 # carries it to give the image a reproducible way to write its own bundle.

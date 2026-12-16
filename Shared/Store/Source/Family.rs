@@ -174,9 +174,7 @@ pub fn Write_Rows<T:Serialize>(
 		for Each in Rows {
 			let Bytes = S!(Try(serde_json::to_vec(Each)))?;
 
-			S!(Try(
-				Table.insert(Key(Each).as_str(), Bytes.as_slice())
-			))?;
+			S!(Try(Table.insert(Key(Each).as_str(), Bytes.as_slice())))?;
 		}
 
 		if let Some((Name, Schema)) = Projection {
@@ -185,9 +183,7 @@ pub fn Write_Rows<T:Serialize>(
 
 			let Bytes = S!(Try(serde_json::to_vec(&Metadata)))?;
 
-			let mut Meta = S!(Try(
-				Write.open_table(crate::Table::Metadata)
-			))?;
+			let mut Meta = S!(Try(Write.open_table(crate::Table::Metadata)))?;
 
 			S!(Try(Meta.insert(
 				crate::Table::Metadata_For(Name).as_str(),
@@ -226,8 +222,7 @@ pub fn Write_Rows<T:Serialize>(
 
 			let Digest_Row = serde_json::json!({ "Digest": Digest });
 
-			let Digest_Bytes =
-				S!(Try(serde_json::to_vec(&Digest_Row)))?;
+			let Digest_Bytes = S!(Try(serde_json::to_vec(&Digest_Row)))?;
 
 			// Keep the prior digest observable: the previous version's digest
 			// is recorded beside the new one before it is replaced.
@@ -251,19 +246,17 @@ pub fn Write_Rows<T:Serialize>(
 				// chain to see which version a digest belonged to.
 				let History_Key = format!("Metadata/{Name}/history");
 
-				let mut History:Vec<String> = match S!(Try(
-					Meta.get(History_Key.as_str())
-				))? {
-					Some(Value) => {
-						serde_json::from_slice(Value.value())
-							.unwrap_or_default()
-					},
+				let mut History:Vec<String> =
+					match S!(Try(Meta.get(History_Key.as_str())))? {
+						Some(Value) => {
+							serde_json::from_slice(Value.value())
+								.unwrap_or_default()
+						},
 
-					None => Vec::new(),
-				};
+						None => Vec::new(),
+					};
 
-				let Prior_Digest:String =
-					S!(Digest(&Prior, "Digest"));
+				let Prior_Digest:String = S!(Digest(&Prior, "Digest"));
 
 				if !Prior_Digest.is_empty() {
 					History.push(Prior_Digest);
@@ -274,8 +267,7 @@ pub fn Write_Rows<T:Serialize>(
 						History.drain(..Start);
 					}
 
-					let Bytes =
-						S!(Try(serde_json::to_vec(&History)))?;
+					let Bytes = S!(Try(serde_json::to_vec(&History)))?;
 
 					S!(Try(
 						Meta.insert(History_Key.as_str(), Bytes.as_slice())
@@ -283,9 +275,7 @@ pub fn Write_Rows<T:Serialize>(
 				}
 			}
 
-			S!(Try(
-				Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())
-			))?;
+			S!(Try(Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())))?;
 		}
 	}
 
@@ -634,21 +624,18 @@ pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 
 	let Key = format!("Metadata/{Name}/digest");
 
-	let Found:Option<Vec<u8>> =
-		match S!(Try(Meta.get(Key.as_str())))? {
-			Some(Value) => Some(Value.value().to_vec()),
+	let Found:Option<Vec<u8>> = match S!(Try(Meta.get(Key.as_str())))? {
+		Some(Value) => Some(Value.value().to_vec()),
 
-			None => None,
-		};
+		None => None,
+	};
 
 	match Found {
 		Some(Bytes) => {
 			let Json:serde_json::Value =
 				S!(Try(serde_json::from_slice(&Bytes)))?;
 
-			Ok(
-				S!(Json.get("Digest") |> Texted |> Map(|Each| Each.to_string())),
-			)
+			Ok(S!(Json.get("Digest") |> Texted |> Map(|Each| Each.to_string())))
 		},
 
 		None => Ok(None),
@@ -688,8 +675,7 @@ pub fn Rehash(Store:&Path) -> Result<usize, String> {
 	let Write = S!(Try(Inner.begin_write()))?;
 
 	{
-		let mut Meta =
-			S!(Try(Write.open_table(crate::Table::Metadata)))?;
+		let mut Meta = S!(Try(Write.open_table(crate::Table::Metadata)))?;
 
 		for (Projection, Digest) in &Digests {
 			let Bytes = S!(Try(serde_json::to_vec(

@@ -20,7 +20,6 @@
 
 use std::path::Path;
 
-
 /// Verify one binary against one composition's manifest; returns (clean, text).
 pub fn Fn(
 	Store:&Path,

@@ -17,7 +17,6 @@
 //!
 //! - A row whose `Gap` is not `Discovered - Implemented` (saturating).
 
-
 Family! {
 
 	Position,

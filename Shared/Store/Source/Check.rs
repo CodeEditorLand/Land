@@ -864,8 +864,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
 
 		if Vs.is_dir() {
-			let mut Lines:std::collections::BTreeMap<String, usize> =
-				std::collections::BTreeMap::new();
+			let mut Lines:BBTreeMap<String, usize> = BBTreeMap::new();
 
 			let mut Lines_Of = |Module:&str| -> Option<usize> {
 				if let Some(Count) = Lines.get(Module) {
@@ -1500,10 +1499,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	let mut Families:std::collections::BTreeMap<
-		String,
-		Vec<&crate::Machine::Type>,
-	> = std::collections::BTreeMap::new();
+	let mut Families:BBTreeMap<String, Vec<&crate::Machine::Type>> =
+		BBTreeMap::new();
 
 	for One in &Machines {
 		Families.entry(One.Machine.clone()).or_default().push(One);
@@ -1713,10 +1710,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// A recorded session is a chain: Model turns are numbered contiguously and
 	// carry their input and output digests (external writes may move the store
 	// between turns, so equality across turns is not required).
-	let mut Turns_By_Session:std::collections::BTreeMap<
-		String,
-		Vec<crate::Turn::Type>,
-	> = std::collections::BTreeMap::new();
+	let mut Turns_By_Session:BBTreeMap<String, Vec<crate::Turn::Type>> =
+		BBTreeMap::new();
 
 	for One in S!(crate::Turn::Read(Store) |> Default) {
 		if One.Side != "Model" {

@@ -22,7 +22,6 @@
 
 use std::path::Path;
 
-
 /// Evaluate one key to its value text.
 pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 	let (Family, Id) = match Key.split_once('/') {

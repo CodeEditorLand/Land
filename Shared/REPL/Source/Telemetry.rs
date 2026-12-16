@@ -34,7 +34,6 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-
 static ENABLED:AtomicI8 = AtomicI8::new(-1);
 
 static ENDPOINT:OnceLock<Mutex<String>> = OnceLock::new();

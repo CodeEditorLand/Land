@@ -179,7 +179,9 @@ zeroize = { version = "1.8.2" }
 # --- Storage and persistence -------------------------------------------------
 # The ordered map the store indexes with: a B+-tree that keeps std's
 # `BTreeMap` API, vendored beside the tree it is built from.
-bbtree = { path = "Dependency/Development/Dependency/bbtree/bbtree" }
+bbtree = { path = "Dependency/Development/Dependency/bbtree/bbtree", features = [
+	"serde"
+] }
 keyring = { version = "4.0.1" }
 keyring-core = { version = "1.0.0" }
 moka = { version = "0.12.15", features = ["sync"] }

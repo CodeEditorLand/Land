@@ -21,11 +21,9 @@
 //! - A stale `OUT_DIR` file: bytes are compared and only a changed render is
 //!   written.
 
-use std::{
-	collections::BTreeMap,
-	path::{Path, PathBuf},
-};
+use std::path::{Path, PathBuf};
 
+use bbtree::unsync::BBTreeMap;
 use proc_macro2::{Ident, Span, TokenStream};
 use quote::quote;
 
@@ -494,8 +492,8 @@ pub fn Terminal_Registry(
 /// The error enums per boundary as generated Rust: one `pub enum <Boundary>`
 /// per boundary in the Error table, with `Code` and `Id` accessors.
 pub fn Error_Enums(Rows:&[crate::Error::Type]) -> Result<String, String> {
-	let mut By_Boundary:BTreeMap<String, Vec<&crate::Error::Type>> =
-		BTreeMap::new();
+	let mut By_Boundary:BBTreeMap<String, Vec<&crate::Error::Type>> =
+		BBTreeMap::new();
 
 	for Each in Rows {
 		By_Boundary.entry(Each.Boundary.clone()).or_default().push(Each);

@@ -27,7 +27,6 @@
 
 use std::path::Path;
 
-
 use crate::Publish::Published;
 
 /// Write one derivation and publish it.

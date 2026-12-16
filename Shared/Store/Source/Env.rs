@@ -116,8 +116,8 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Files.sort_by(|A, B| A.0.cmp(&B.0));
 
-	let mut Rows:std::collections::BTreeMap<String, (Vec<String>, String)> =
-		std::collections::BTreeMap::new();
+	let mut Rows:bbtree::unsync::BBTreeMap<String, (Vec<String>, String)> =
+		bbtree::unsync::BBTreeMap::new();
 
 	for (Name, At) in Files {
 		let Ok(Text) = std::fs::read_to_string(&At) else {
@@ -164,8 +164,8 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 	}
 
 	// One walk over the source for readers.
-	let mut Readers:std::collections::BTreeMap<String, String> =
-		std::collections::BTreeMap::new();
+	let mut Readers:bbtree::unsync::BBTreeMap<String, String> =
+		bbtree::unsync::BBTreeMap::new();
 
 	let mut Source:Vec<std::path::PathBuf> = Vec::new();
 

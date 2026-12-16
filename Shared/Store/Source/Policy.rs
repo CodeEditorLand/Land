@@ -23,7 +23,6 @@
 //!   (the resolved policy is `Maintain`'s `Policy::Load`, which merges defaults
 //!   over the partial file).
 
-
 Family! {
 
 	Policy,

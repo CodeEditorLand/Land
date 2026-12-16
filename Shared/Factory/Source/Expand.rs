@@ -20,8 +20,7 @@
 //!   the path and the lexicon's message.
 //! - A `Bind` without a provider value: refused by key.
 
-use std::collections::BTreeMap;
-
+use bbtree::unsync::BBTreeMap;
 use proc_macro2::{
 	Delimiter as Pm_Delimiter,
 	Group as Pm_Group,
@@ -57,7 +56,7 @@ pub fn With(
 ) -> Result<String, String> {
 	let Global_Table = Global::Fn();
 
-	let mut Local_Map:BTreeMap<String, Table> = BTreeMap::new();
+	let mut Local_Map:BBTreeMap<String, Table> = BBTreeMap::new();
 
 	for Each in Local {
 		let Name = match &Each.Name {
@@ -94,7 +93,7 @@ pub fn With(
 fn Rewrite(
 	Stream:Stream,
 
-	Local:&BTreeMap<String, Table>,
+	Local:&BBTreeMap<String, Table>,
 
 	Global:&Table,
 
@@ -175,7 +174,7 @@ fn Call_At(
 
 	Start:usize,
 
-	Local:&BTreeMap<String, Table>,
+	Local:&BBTreeMap<String, Table>,
 ) -> Option<(usize, usize, String, Pm_Group)> {
 	let mut Index = Start;
 
@@ -244,7 +243,7 @@ fn L_At(Tokens:&[Pm_Tree], Start:usize) -> Option<(usize, usize)> {
 }
 
 /// Whether any lexeme macro call remains in a token stream.
-fn Has_Lexeme(Stream:&Stream, Local:&BTreeMap<String, Table>) -> bool {
+fn Has_Lexeme(Stream:&Stream, Local:&BBTreeMap<String, Table>) -> bool {
 	let Tokens:Vec<Pm_Tree> = Stream.clone().into_iter().collect();
 
 	let mut Index = 0usize;

@@ -10,6 +10,7 @@ path = "Source/Library.rs"
 [dependencies]
 Lexicon = { path = "../Lexicon" }
 proc-macro2 = { workspace = true }
+bbtree = { workspace = true }
 
 [dev-dependencies]
 serde_json = { workspace = true }

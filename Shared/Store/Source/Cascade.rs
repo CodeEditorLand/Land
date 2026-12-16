@@ -26,7 +26,6 @@
 
 use std::path::Path;
 
-
 /// The reducers the cascade drives, in dependency order: every `Kind: Reduce`
 /// reducer (except this driver itself), ordered so a reducer runs after the
 /// reducers whose writes it reads. Ties break by the declaration order in

@@ -26,7 +26,6 @@
 
 use std::path::Path;
 
-
 use crate::Table;
 
 /// How the container resolves a service: the derivation behind the key.

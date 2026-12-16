@@ -8,7 +8,6 @@
 //!
 //! Declared through `Family!` (`Projection: "sessions"`).
 
-
 Family! {
 
 	Session,
