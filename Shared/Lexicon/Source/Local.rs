@@ -3,8 +3,9 @@
 //! ## What this is
 //!
 //! The local `L!` form: no tables and no emitter functions, just a
-//! `macro_rules! T` with one arm per declared shape, so a crate can write its
-//! own lexemes without touching the shared lexicon.
+//! `macro_rules!` with one arm per declared shape, so a crate can write its
+//! own lexemes without touching the shared lexicon. The macro is `T` by
+//! default; `local V` names it `V` so it can sit beside `Factory::T!`.
 //!
 //! ## Why it exists
 //!
@@ -17,8 +18,9 @@
 //! - A shape whose fold fails: the refusal is reported at the shape's own name
 //!   span.
 
-use proc_macro2::{Punct, Spacing, TokenStream as Stream, TokenStream};
+use proc_macro2::{Punct, Spacing, Span, TokenStream as Stream, TokenStream};
 use quote::quote;
+use syn::Ident as SynIdent;
 
 use crate::{
 	Declaration::Declaration,
@@ -27,13 +29,16 @@ use crate::{
 	Split::Fn as Split,
 };
 
-/// Emit a `macro_rules! T` template for the declared shapes.
-pub(crate) fn Fn(Entry:Vec<Declaration>) -> TokenStream {
+/// Emit a `macro_rules!` template for the declared shapes.
+pub(crate) fn Fn(Entry:Vec<Declaration>, Name:Option<SynIdent>) -> TokenStream {
 	let (Atom, Shape) = Split(&Entry);
 
 	let Folder = Folder { Atom:&Atom, Shape:&Shape };
 
 	let Dollar = Punct::new('$', Spacing::Alone);
+
+	let Macro_Name =
+		Name.unwrap_or_else(|| SynIdent::new("T", Span::call_site()));
 
 	let mut Arm:Vec<Stream> = Vec::new();
 
@@ -66,7 +71,7 @@ pub(crate) fn Fn(Entry:Vec<Declaration>) -> TokenStream {
 
 	quote! {
 		#[allow(unused_macros)]
-		macro_rules! T {
+		macro_rules! #Macro_Name {
 			#(#Arm)*
 		}
 	}

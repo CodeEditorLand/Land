@@ -404,6 +404,29 @@ fn a_crate_can_have_its_own_lexicon() {
 }
 
 #[test]
+fn a_named_local_lexicon_uses_its_own_macro() {
+	mod Named {
+		use Lexicon::L;
+
+		L! {
+			local V
+			atom Key(Key) = quote { #Input.get(#Key) };
+			atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
+			atom Or(Fallback) = quote { #Input.unwrap_or(#Fallback) };
+
+			shape Texted_At(Value, Key, Fallback) =
+				Value |> Key(Key) |> Texted |> Or(Fallback);
+		}
+
+		pub fn Run(Param:&serde_json::Value) -> String {
+			V!(Texted_At(Param, "commandId", "")).to_string()
+		}
+	}
+
+	assert_eq!(Named::Run(&Object()), "editor.action");
+}
+
+#[test]
 fn a_local_shape_folds_into_another_shape() {
 	mod Folded {
 		use Lexicon::L;

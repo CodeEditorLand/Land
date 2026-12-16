@@ -24,9 +24,11 @@ use syn::{
 
 use crate::Declaration::Declaration;
 
-/// Every item in one input, with the optional `local` marker.
+/// Every item in one input, with the optional `local` marker and macro name.
 pub(crate) struct Block {
 	pub(crate) Local:bool,
+
+	pub(crate) Name:Option<SynIdent>,
 
 	pub(crate) Entry:Vec<Declaration>,
 }
@@ -34,6 +36,8 @@ pub(crate) struct Block {
 impl Parse for Block {
 	fn parse(Input:ParseStream) -> syn::Result<Self> {
 		let mut Local = false;
+
+		let mut Name:Option<SynIdent> = None;
 
 		if Input.peek(SynIdent) {
 			let Fork = Input.fork();
@@ -44,6 +48,18 @@ impl Parse for Block {
 				let _:SynIdent = Input.parse()?;
 
 				Local = true;
+
+				if Input.peek(SynIdent) {
+					let Fork = Input.fork();
+
+					let Next:SynIdent = Fork.parse()?;
+
+					let Next_Name = Next.to_string();
+
+					if Next_Name != "atom" && Next_Name != "shape" {
+						Name = Some(Input.parse()?);
+					}
+				}
 			}
 		}
 
@@ -53,6 +69,6 @@ impl Parse for Block {
 			Output.push(Input.parse()?);
 		}
 
-		Ok(Self { Local, Entry:Output })
+		Ok(Self { Local, Name, Entry:Output })
 	}
 }

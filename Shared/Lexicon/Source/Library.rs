@@ -38,7 +38,9 @@
 //!
 //! `L! { local atom ...; shape ...; }` is the local form: no tables, no
 //! emitters, just `macro_rules! T` with one arm per shape, so a crate can
-//! declare its own lexemes without touching the shared lexicon.
+//! declare its own lexemes without touching the shared lexicon. A crate that
+//! also uses the shared `Factory::T!` names its local macro:
+//! `L! { local V atom ...; shape ...; }` emits `macro_rules! V`.
 //!
 //! Each `shape` becomes its emitter function and its descriptor row, with `ID`
 //! assigned in declaration order. The generated `quote_spanned!` wrapper owns
@@ -96,7 +98,7 @@ pub fn L(Input:TokenStream) -> TokenStream {
 	};
 
 	if Parsed.Local {
-		return Local::Fn(Parsed.Entry).into();
+		return Local::Fn(Parsed.Entry, Parsed.Name).into();
 	}
 
 	Global::Fn(Parsed.Entry).into()
