@@ -19,14 +19,15 @@
 //! - Any unknown shape/atom, wrong arity or malformed pipe from Lexicon.
 
 use proc_macro::TokenStream;
-use proc_macro2::{Literal as Pm_Literal, TokenStream as Stream};
-use quote::quote;
+use proc_macro2::TokenStream as Stream;
 use syn::{
 	Ident as SynIdent,
 	Token,
 	parse::{Parse, ParseStream},
 };
 use Lexicon::Piece::{From_Stream, To_Stream};
+
+use crate::Error;
 
 /// Expand one local lexeme call.
 pub(crate) fn Fn(Input:TokenStream) -> TokenStream {
@@ -35,11 +36,7 @@ pub(crate) fn Fn(Input:TokenStream) -> TokenStream {
 	match Expand(Stream) {
 		Ok(Output) => Output.into(),
 
-		Err(Why) => {
-			let Literal = Pm_Literal::string(&Why);
-
-			quote! { compile_error!(#Literal) }.into()
-		},
+		Err(Why) => Error::Fn(Why),
 	}
 }
 

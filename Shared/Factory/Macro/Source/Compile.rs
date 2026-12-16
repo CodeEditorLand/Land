@@ -1,32 +1,22 @@
-//! # FactoryMacro::Compile: shared table and compile-error helpers
+//! # FactoryMacro::Compile: compile the shared lexicon
 //!
 //! ## What this is
 //!
-//! Compiles the shared `Factory/Source/Definition.rs` block through `Factory`
-//! and turns lexicon errors into `compile_error!` token streams.
+//! Compiles the shared `Factory/Source/Definition.rs` block through
+//! `Factory::Global::Compile()` fresh for one proc-macro invocation.
 //!
 //! ## Why it exists
 //!
-//! `T!` and `reference!` share one table loader and one refusal shape; keeping
-//! them here leaves the crate root as the thin proc-macro surface.
+//! `T!` and `reference!` share one table loader; the fresh call keeps
+//! `proc_macro2::Span` values invocation-scoped (a cached table in a
+//! `thread_local!` can trigger a rustc use-after-free ICE).
 //!
 //! ## What it refuses
 //!
 //! Nothing beyond `Factory::Global::Compile`; a bad definition is a build
 //! failure, not a call-site refusal.
 
-use proc_macro::TokenStream;
-use proc_macro2::Literal as Pm_Literal;
-use quote::quote;
-
 /// Compile the shared lexicon from its definition file.
-pub(crate) fn Global_Table() -> Result<Lexicon::Table::Table, String> {
-	Ok(Factory::Global::Compile())
-}
-
-/// Render one lexicon refusal at the macro call site.
-pub(crate) fn Error(Why:String) -> TokenStream {
-	let Literal = Pm_Literal::string(&Why);
-
-	quote! { compile_error!(#Literal) }.into()
+pub(crate) fn Fn() -> Lexicon::Table::Table {
+	Factory::Global::Compile()
 }
