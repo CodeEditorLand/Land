@@ -37,7 +37,7 @@ fn the_shapes_emit_their_templates() {
 	let Digest = Expand(r#"Digest(&Prior, "Digest")"#);
 
 	assert!(
-		Digest.contains("from_slice :: < :: serde_json :: Value > (& & Prior)"),
+		Digest.contains("from_slice ::<:: serde_json :: Value > (&& Prior)"),
 		"{Digest}"
 	);
 
