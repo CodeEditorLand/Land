@@ -3,8 +3,7 @@
 # Store - Diagnostics
 
 revision: `working-tree`
-digest: `3fd42818e91b9e0c48d98d16024a8dcb78122cc45a0be0c9a7c81cca215d2f71`
+digest: `64445ac25e4557da43517f38bea8a2234f16fc2756a5a2e07936f092c91046b2`
 
 | Check | Subject | Severity | Message |
 |---|---|---|---|
-| Every_Family_Is_Converted | Check.rs | Error | family module hand-rolls Write/Read outside Family! |
