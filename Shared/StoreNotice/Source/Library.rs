@@ -332,7 +332,9 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 					},
 
 					syn::Fields::Unnamed(Unnamed) => {
-						T!(Mapped_Into(0..Unnamed.unnamed.len(), |Each| Each.to_string()))
+						T!(Mapped_Into(0..Unnamed.unnamed.len(), |Each| {
+							Each.to_string()
+						}))
 					},
 
 					syn::Fields::Unit => Vec::new(),
