@@ -266,13 +266,12 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			crate::Rail::Write_Touches(Store, &Touches)?;
 
-			let Digest = crate::Model::Digest_Of(
-				&T!(Mapped(Rails, |Each| format!(
-					"{}={}",
-					Each.Id, Each.State
-				)))
-				.join(";"),
-			);
+			let Rail_Parts:Vec<String> = T!(Mapped(Rails, |Each| format!(
+				"{}={}",
+				Each.Id, Each.State
+			)));
+
+			let Digest = crate::Model::Digest_Of(&Rail_Parts.join(";"));
 
 			let Touch_Keys:Vec<String> = T!(Mapped(Touches, |Each| {
 				format!("{}#{}", Each.Rail, Each.Seq)
