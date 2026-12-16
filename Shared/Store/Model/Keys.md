@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `c4fae53f662a3d792dc3cfd6fd0fa3ec7e897f0779786fb2222668b9a549726f`
+digest: `a7736f2395e453cdf6d68f1d111ba02cf295431542b38391fd70be3526c07339`
 
 | Family | Id | Source |
 |---|---|---|
@@ -31,6 +31,8 @@ digest: `c4fae53f662a3d792dc3cfd6fd0fa3ec7e897f0779786fb2222668b9a549726f`
 | `Check` | `Every_Family_Has_A_Consistent_Check` | `Check` |
 | `Check` | `Every_Family_Has_A_Reference` | `Check` |
 | `Check` | `Every_Family_Is_Converted` | `Check` |
+| `Check` | `Every_Keybinding_Is_Modelled` | `Check` |
+| `Check` | `Every_Menu_Is_Modelled` | `Check` |
 | `Check` | `Every_Read_Key_Is_Declared` | `Check` |
 | `Check` | `Every_Round_Names_Input_And_State` | `Check` |
 | `Check` | `Every_State_Enum_Is_Modelled` | `Check` |

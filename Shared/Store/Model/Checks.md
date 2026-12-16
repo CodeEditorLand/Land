@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `2ed4174ee462edde6c7d535bfba05581c562c69c5313d6e243ab1f01bc43c939`
+digest: `bb29f9291566f4b5517aa2bcc2ed2c7abc75524c9232496147d747308b08a3ad`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -27,6 +27,8 @@ digest: `2ed4174ee462edde6c7d535bfba05581c562c69c5313d6e243ab1f01bc43c939`
 | `Every_Family_Has_A_Consistent_Check` | `Shared/Store::Family` | `Error` | every declared family has a derived consistent check in the Check table |
 | `Every_Family_Has_A_Reference` | `Shared/Store::Reference` | `Error` | every family names a reference model or an explicit none with a reason |
 | `Every_Family_Is_Converted` | `Shared/Store::Family` | `Error` | no Store family module hand-rolls Write/Read outside Family! |
+| `Every_Keybinding_Is_Modelled` | `Shared/Store::Keybinding` | `Error` | every Keybinding row names a module in the pinned source and a line within it |
+| `Every_Menu_Is_Modelled` | `Shared/Store::Menu` | `Error` | every Menu row names a module in the pinned source and a line within it |
 | `Every_Read_Key_Is_Declared` | `Shared/Store::Env` | `Error` | every Land env key read by the source is declared in a .env.Land* file |
 | `Every_Round_Names_Input_And_State` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
 | `Every_State_Enum_Is_Modelled` | `Shared/Store::StateFamily` | `Error` | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
