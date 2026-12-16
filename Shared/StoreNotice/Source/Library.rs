@@ -642,6 +642,10 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 				FORMS.iter().find(|Each| Each.0 == Form).map(|Each| Each.1)
 			}
 
+			pub fn Has(Form:&str) -> bool {
+				FORMS.iter().any(|Each| Each.0 == Form)
+			}
+
 			pub fn Help() -> String {
 				let mut Out = String::from("commands:\n");
 

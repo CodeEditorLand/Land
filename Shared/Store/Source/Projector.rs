@@ -53,6 +53,8 @@ macro_rules! Recipes {
 
 Recipes! {
 
+	Replay("Replay"),
+
 	Routes("Commands", "Routes"),
 
 	Manifest("Manifest"),
@@ -309,6 +311,12 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 			let Rows = crate::Keys::Read(Store).unwrap_or_default();
 
 			Model::Keys(Element, "working-tree", &Rows)
+		},
+
+		Recipe::Replay => {
+			let State = crate::Replay::Fn(Store)?;
+
+			Model::Replay(Element, "working-tree", &State)
 		},
 
 		Recipe::Family(Name) => {

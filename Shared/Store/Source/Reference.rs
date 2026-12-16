@@ -103,7 +103,10 @@ fn Defaults_Decl() -> Vec<Type> {
 /// row or appears here with a non-empty reason.
 pub const None_Reference: &[(&str, &str)] = &[
 	("Capability", "store-internal; no external model"),
+	("Boundary", "store-internal; derived from Service/Channel/Proxy/Schema"),
 	("Composition", "store-internal; composed from families"),
+	("Decision", "store-internal; explicit waiver/stub/refusal/mapping records"),
+	("Substitution", "store-internal; boundary replacement records"),
 	("Delta", "store-internal; derived by State::Step"),
 	("Env", "store-internal; derived from environment files"),
 	("Error", "store-internal; no external model"),

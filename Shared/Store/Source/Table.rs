@@ -233,3 +233,15 @@ pub const Round:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One external reference model: id, source, path, concepts, family.
 pub const Reference:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Reference");
+
+/// One decision about a subject: waiver, stub, refusal or mapping.
+pub const Decision:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Decision");
+
+/// One substitution: what fills a boundary and how it was verified.
+pub const Substitution:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Substitution");
+
+/// One IPC boundary per service: channels, proxies, schemas, hole count.
+pub const Boundary:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Boundary");

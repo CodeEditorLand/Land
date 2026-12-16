@@ -37,6 +37,8 @@ pub mod Command;
 
 pub mod Condition;
 
+pub mod Boundary;
+
 pub mod Capability;
 
 pub mod Cascade;
@@ -63,6 +65,10 @@ pub mod StateFamily;
 
 pub mod State;
 
+pub mod Substitution;
+
+pub mod Decision;
+
 pub mod Delta;
 
 pub mod Derived;
@@ -74,6 +80,8 @@ pub mod Env;
 pub mod Round;
 
 pub mod Reference;
+
+pub mod Replay;
 
 pub mod Need;
 

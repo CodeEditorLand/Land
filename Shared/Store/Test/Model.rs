@@ -307,6 +307,18 @@ fn the_store_requirements_projection_is_current() {
 		Store::Reference::Write(&Store, &Store::Reference::Defaults())
 			.expect("writes references");
 
+		Store::Decision::Write(&Store, &Store::Decision::Defaults())
+			.expect("writes decisions");
+
+		Store::Boundary::Write(
+			&Store,
+			&Store::Boundary::Derive(&Store).expect("derives boundaries"),
+		)
+		.expect("writes boundaries");
+
+		Store::Substitution::Write(&Store, &Store::Substitution::Defaults())
+			.expect("writes substitutions");
+
 		let Keys = Store::Keys::Collect(&Store).expect("collects keys");
 
 		Store::Keys::Write(&Store, &Keys).expect("writes keys");
@@ -381,6 +393,16 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Model::Gate(CrateDir, "Features.md", &Text)
 			.expect("the features projection is current");
+
+		let State = Store::Replay::Fn(&Store).expect("replays the store");
+
+		let Text = Store::Model::Replay("Store", "working-tree", &State);
+
+		Store::Model::Write(CrateDir, "Replay.md", &Text)
+			.expect("writes replay");
+
+		Store::Model::Gate(CrateDir, "Replay.md", &Text)
+			.expect("the replay projection is current");
 	}
 }
 

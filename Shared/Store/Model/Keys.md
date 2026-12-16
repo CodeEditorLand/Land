@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `febdb8d96a06ef53e2c1983f1095f43b31ae4d3a7ec5f66e62e5eea3cb0d5004`
+digest: `ff9aed6122842e0f6ecf9e35b907449bc597ca2e2df460b87d26b77255cd9603`
 
 | Family | Id | Source |
 |---|---|---|
@@ -13,12 +13,14 @@ digest: `febdb8d96a06ef53e2c1983f1095f43b31ae4d3a7ec5f66e62e5eea3cb0d5004`
 | Check | Capability_Consistent | Check |
 | Check | Check_Consistent | Check |
 | Check | Composition_Consistent | Check |
+| Check | Decision_Consistent | Check |
 | Check | Delta_Consistent | Check |
 | Check | Element_Changes_Projection_Current | Check |
 | Check | Env_Consistent | Check |
 | Check | Error_Consistent | Check |
 | Check | Event_Consistent | Check |
 | Check | Every_Check_Has_An_Evaluator | Check |
+| Check | Every_Derived_Key_Has_An_Evaluator | Check |
 | Check | Every_Document_Event_Is_Modelled | Check |
 | Check | Every_Element_Publishes_And_Polls | Check |
 | Check | Every_Exit_Is_Modelled | Check |
@@ -45,9 +47,12 @@ digest: `febdb8d96a06ef53e2c1983f1095f43b31ae4d3a7ec5f66e62e5eea3cb0d5004`
 | Check | StateFamily_Consistent | Check |
 | Check | State_Consistent | Check |
 | Check | Subscription_Consistent | Check |
+| Check | Substitution_Consistent | Check |
 | Check | Terminal_Consistent | Check |
 | Composition | Desktop+Sky | Composition |
 | Composition | Headless | Composition |
+| Decision | Enclosing-Enums | Decision |
+| Decision | Rest-Services-Wave | Decision |
 | Delta | 0@e3b0c44298fc | Delta |
 | Element | Mountain | Capability/Reducer/Feature |
 | Element | Rest | Capability/Reducer/Feature |
@@ -132,6 +137,7 @@ digest: `febdb8d96a06ef53e2c1983f1095f43b31ae4d3a7ec5f66e62e5eea3cb0d5004`
 | Selection | Active | Selection |
 | State | 0@e3b0c44298fc | State |
 | StateFamily | 342@82a9d3abc4a1 | StateFamily |
+| Substitution | Rest-Command-Scan | Substitution |
 | Terminal | AppBuildPanic | Terminal |
 | Terminal | CocoonBootstrapFatal | Terminal |
 | Terminal | CocoonExit0 | Terminal |

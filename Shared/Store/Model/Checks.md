@@ -3,13 +3,15 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `df9b029414d23c58cfc4706143a561f695cfd0fcbbfa3dfe0e663765b463e326`
+digest: `d28913a38111a5b825af055b479b7cbfc48d060d199f920dea9debbb42c50de1`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
+| Boundary_Consistent | Shared/Store::Boundary | Error | every boundary names its service, channels, proxies, schemas and hole count |
 | Capability_Consistent | Shared/Store::Capability | Error | every capability has an id and provider; a compiled capability has a feature name and tokens |
 | Check_Consistent | Shared/Store::Check | Error | the Check table equals Check::Defaults() ids |
 | Composition_Consistent | Shared/Store::Composition | Error | every composition has an id and capabilities, and names existing capabilities |
+| Decision_Consistent | Shared/Store::Decision | Error | every decision names its id, subject, kind, why and gate |
 | Delta_Consistent | Shared/Store::Delta | Error | every delta names a state and advances its version |
 | Element_Changes_Projection_Current | Shared/Store::Projector | Error | every Element with a Model directory has a Model/Changes.md headed for that Element |
 | Env_Consistent | Shared/Store::Env | Error | every env key names a key, its profiles, a reader and a verdict |
@@ -43,4 +45,5 @@ digest: `df9b029414d23c58cfc4706143a561f695cfd0fcbbfa3dfe0e663765b463e326`
 | StateFamily_Consistent | Shared/Store::StateFamily | Error | every state family has a name, a module and at least one member |
 | State_Consistent | Shared/Store::State | Error | every state has a family, an id and a content digest |
 | Subscription_Consistent | Shared/Store::Subscription | Error | every compiled capability has a rail and a Cfg subscription |
+| Substitution_Consistent | Shared/Store::Substitution | Error | every substitution names its id, boundary, contract, impl, verification and retired flag |
 | Terminal_Consistent | Shared/Store::Terminal | Error | every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps |

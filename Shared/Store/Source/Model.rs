@@ -898,3 +898,22 @@ pub fn Hex(Bytes:&[u8]) -> String {
 
 	Out
 }
+
+/// Render the Replay projection: the state digest and the inputs it came from.
+pub fn Replay(
+	Element:&str,
+	Revision:&str,
+	State:&crate::Replay::State,
+) -> String {
+	let Headers = ["Input", "Digest"];
+
+	let Rows:Vec<Vec<String>> = State
+		.Inputs
+		.iter()
+		.map(|(Name, Digest)| vec![Name.clone(), Digest.clone()])
+		.collect();
+
+	let Table = Render(Element, "Replay", Revision, &Headers, &Rows);
+
+	format!("{Table}\nstate digest: `{}`\n", State.Digest)
+}
