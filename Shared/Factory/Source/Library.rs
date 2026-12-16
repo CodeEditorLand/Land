@@ -74,10 +74,15 @@ use crate::{
 };
 
 mod Descriptor;
+
 mod Expand;
+
 mod Invocation;
+
 mod Pipe;
+
 mod SplitPipe;
+
 mod Take;
 
 #[cfg(test)]
@@ -93,6 +98,7 @@ mod Test;
 // String policy; an Element that uses anyhow or a typed error declares its own
 // `Context`.
 L! {
+
 	// --- granular atoms: one step each -------------------------------------
 	atom Key(Key) = quote { #Input.get(#Key) };
 

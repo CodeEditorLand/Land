@@ -75,6 +75,7 @@ impl Parse for Declaration {
 
 		if Input.peek(syn::token::Paren) {
 			let Parameter_Stream;
+
 			syn::parenthesized!(Parameter_Stream in Input);
 
 			while !Parameter_Stream.is_empty() {
@@ -101,6 +102,7 @@ impl Parse for Declaration {
 			}
 
 			let Brace;
+
 			syn::braced!(Brace in Input);
 
 			let Template:Stream = Brace.parse()?;
@@ -116,6 +118,7 @@ impl Parse for Declaration {
 
 				if Input.peek(syn::token::Paren) {
 					let Content;
+
 					syn::parenthesized!(Content in Input);
 
 					while !Content.is_empty() {

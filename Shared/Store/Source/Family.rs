@@ -64,7 +64,8 @@ pub struct Descriptor {
 	/// The projection stem the family renders under (`Errors`).
 	pub Title:&'static str,
 
-	/// The projection name the family writes metadata under (`errors`), when declared.
+	/// The projection name the family writes metadata under (`errors`), when
+	/// declared.
 	pub Projection:Option<&'static str>,
 
 	/// The field names in declaration order.
@@ -261,8 +262,10 @@ pub fn Write_Rows<T:Serialize>(
 					.get(History_Key.as_str())
 					.map_err(|Each| format!("{Each}"))?
 				{
-					Some(Value) => serde_json::from_slice(Value.value())
-						.unwrap_or_default(),
+					Some(Value) => {
+						serde_json::from_slice(Value.value())
+							.unwrap_or_default()
+					},
 
 					None => Vec::new(),
 				};
@@ -698,8 +701,9 @@ pub fn Rehash(Store:&Path) -> Result<usize, String> {
 			.map_err(|Each| format!("{Each}"))?;
 
 		for (Projection, Digest) in &Digests {
-			let Bytes = serde_json::to_vec(&serde_json::json!({ "Digest": Digest }))
-				.map_err(|Each| format!("{Each}"))?;
+			let Bytes =
+				serde_json::to_vec(&serde_json::json!({ "Digest": Digest }))
+					.map_err(|Each| format!("{Each}"))?;
 
 			Meta.insert(
 				format!("Metadata/{Projection}/digest").as_str(),

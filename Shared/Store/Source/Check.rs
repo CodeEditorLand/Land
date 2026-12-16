@@ -132,11 +132,17 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Exit_Is_Modelled", "Shared/Store::Terminal", &["Terminal"], "every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line"),
 
 		("Machine_Terminal_States", "Shared/Store::Machine", &["Machine"], "every machine has an initial state and at least one terminal state (a state with no outgoing transition)"),
+
 		("Every_StateFamily_Has_A_Machine", "Shared/Store::StateFamily", &["StateFamily", "Machine"], "every StateFamily derived from a machine names a machine that has transitions"),
+
 		("Every_Landed_Edit_Is_A_Row", "Shared/Store::Change", &["Change"], "every change row names a path, a 64-hex after digest and a date"),
+
 		("Every_Boundary_Names_A_Service", "Shared/Store::Boundary", &["Boundary", "Service"], "every boundary names a service that exists in the Service table"),
+
 		("Every_Event_Names_A_StateFamily", "Shared/Store::Event", &["Event"], "every event names a service and a module and is an onDid*/onWill* member"),
+
 		("Every_Schema_Has_A_Major", "Shared/Store::Family", &["Family"], "every family schema id names a major suffix"),
+
 		("Projection_Honours_Selection", "Shared/Store::Projector", &["Receipt"], "every projection receipt id names the first 12 of its 64-hex output digest"),
 
 		("Every_State_Enum_Is_Modelled", "Shared/Store::StateFamily", &["StateFamily"], "every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line"),
@@ -169,6 +175,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
 
 		("Every_Check_Has_An_Evaluator", "Shared/Store::Check", &["Check"], "every declared check id has an evaluator in Check::Run"),
+
 		("Every_Evaluator_Is_A_Check", "Shared/Store::Check", &["Check"], "every evaluator in Check::Run belongs to a declared check id"),
 
 		("Every_Env_Key_Is_Read", "Shared/Store::Env", &["Env"], "every env key declared in a .env.Land* file has a reader in the source"),
@@ -180,6 +187,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Policy_Current", "Shared/Store::Policy", &["Policy"], "the Policy table equals a fresh derivation from Policy.json"),
 
 		("Every_Stub_Route_Has_A_Decision", "Shared/Store::Route", &["Route", "Decision"], "every route in state Stub has a Decision row of kind Stub naming it"),
+
 		("Boundary_Matches_Derive", "Shared/Store::Boundary", &["Boundary", "Service", "Channel", "Proxy", "Schema"], "the Boundary table equals Boundary::Derive from the service, channel, proxy and schema tables"),
 
 		("Candidate_Admitted_Has_Digests", "Shared/Store::Candidate", &["Candidate"], "every admitted candidate names its tool, input digest and output digest"),
@@ -770,6 +778,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 			fn Walk_Points(
 				Dir:&std::path::Path,
+
 				Out:&mut Vec<std::path::PathBuf>,
 			) {
 				if let Ok(Entries) = std::fs::read_dir(Dir) {
@@ -1155,8 +1164,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			for Entry in Entries.flatten() {
 				let At = Entry.path();
 
-				let Some(Name) = T!(Name(At))
-				else {
+				let Some(Name) = T!(Name(At)) else {
 					continue;
 				};
 
@@ -1331,7 +1339,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					"Boundary_Matches_Derive",
 					&Each.Service,
 					"Error",
-					"boundary row is stale: run Boundary::Write with Boundary::Derive",
+					"boundary row is stale: run Boundary::Write with \
+					 Boundary::Derive",
 				));
 			}
 		}
@@ -1342,7 +1351,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					"Boundary_Matches_Derive",
 					&Each.Service,
 					"Error",
-					"boundary row names a service Boundary::Derive no longer produces",
+					"boundary row names a service Boundary::Derive no longer \
+					 produces",
 				));
 			}
 		}
@@ -1383,9 +1393,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	// Every event names a service and a module, and is an onDid*/onWill* member.
+	// Every event names a service and a module, and is an onDid*/onWill*
+	// member.
 	for Each in crate::Event::Read(Store).unwrap_or_default() {
-		let Named = Each.Name.starts_with("onDid") || Each.Name.starts_with("onWill");
+		let Named =
+			Each.Name.starts_with("onDid") || Each.Name.starts_with("onWill");
 
 		if Each.Service.is_empty() || Each.Module.is_empty() || !Named {
 			Out.push(One(
@@ -1399,11 +1411,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every family's record schema names a major (`/dev` or `/N`).
 	for Family in crate::Family::All() {
-		let Major = Family
-			.Schema
-			.rsplit_once('/')
-			.map(|(_, Each)| Each)
-			.unwrap_or("");
+		let Major =
+			Family.Schema.rsplit_once('/').map(|(_, Each)| Each).unwrap_or("");
 
 		if Major.is_empty() {
 			Out.push(One(
@@ -1422,7 +1431,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			continue;
 		}
 
-		let Expected = format!("project:{}", Each.Output.chars().take(12).collect::<String>());
+		let Expected = format!(
+			"project:{}",
+			Each.Output.chars().take(12).collect::<String>()
+		);
 
 		if Each.Id != Expected || Each.Output.len() != 64 {
 			Out.push(One(
@@ -1460,7 +1472,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	let Machines = crate::Machine::Read(Store).unwrap_or_default();	// Every StateFamily derived from a machine names a machine that has
+	let Machines = crate::Machine::Read(Store).unwrap_or_default(); // Every StateFamily derived from a machine names a machine that has
+
 	// transitions.
 	for Each in crate::StateFamily::Read(Store).unwrap_or_default() {
 		if Each.Module != "Machine::Defaults" {
@@ -1472,12 +1485,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				"Every_StateFamily_Has_A_Machine",
 				&Each.Name,
 				"Error",
-				"machine-derived state family names a machine with no transitions",
+				"machine-derived state family names a machine with no \
+				 transitions",
 			));
 		}
 	}
-
-
 
 	let mut Families:std::collections::BTreeMap<
 		String,
@@ -1673,12 +1685,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// A recorded turn is a corpus row: it must not carry a personal path.
 	for Turn in crate::Turn::Read(Store).unwrap_or_default() {
-		let Leaks = Turn
-			.Args
-			.iter()
-			.any(|Each| Each.contains("/Users/") || Each.contains("/home/"))
-			|| Turn.Output.contains("/Users/")
-			|| Turn.Output.contains("/home/");
+		let Leaks =
+			Turn.Args.iter().any(|Each| {
+				Each.contains("/Users/") || Each.contains("/home/")
+			}) || Turn.Output.contains("/Users/")
+				|| Turn.Output.contains("/home/");
 
 		if Leaks {
 			Out.push(One(
@@ -1724,7 +1735,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					"Turn_Chain_Consistent",
 					&format!("{}#{}", Session, Turn.Seq),
 					"Error",
-					"turn sequence is not contiguous from 1 or a digest is missing",
+					"turn sequence is not contiguous from 1 or a digest is \
+					 missing",
 				));
 			}
 		}
@@ -1732,12 +1744,13 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every mined motif is claimed or explicitly ignored: the catalogue has no
 	// silent unclaimed entry.
-	let Ignored:std::collections::BTreeSet<String> = crate::Decision::Read(Store)
-		.unwrap_or_default()
-		.into_iter()
-		.filter(|Each| Each.Kind == "Ignore")
-		.map(|Each| Each.Subject)
-		.collect();
+	let Ignored:std::collections::BTreeSet<String> =
+		crate::Decision::Read(Store)
+			.unwrap_or_default()
+			.into_iter()
+			.filter(|Each| Each.Kind == "Ignore")
+			.map(|Each| Each.Subject)
+			.collect();
 
 	for Motif in crate::Mined::Read(Store).unwrap_or_default() {
 		if !Motif.Claimed && !Ignored.contains(&Motif.Motif) {
@@ -1789,8 +1802,14 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		.map(|Each| Each.Name.to_string())
 		.chain(
 			[
-				"Rail", "Touch", "Reduction", "Selection", "Diagnostic", "Source",
-				"Model", "Metadata",
+				"Rail",
+				"Touch",
+				"Reduction",
+				"Selection",
+				"Diagnostic",
+				"Source",
+				"Model",
+				"Metadata",
 			]
 			.iter()
 			.map(|Each| Each.to_string()),
@@ -1853,8 +1872,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Derived = crate::Keys::Collect(Store).unwrap_or_default();
 
-	let Stored_Keys:std::collections::BTreeSet<String> =
-		T!(Keyed_List(Stored));
+	let Stored_Keys:std::collections::BTreeSet<String> = T!(Keyed_List(Stored));
 
 	let Derived_Keys:std::collections::BTreeSet<String> =
 		T!(Keyed_List(Derived));
@@ -2031,11 +2049,7 @@ pub fn Read_Diagnostics(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Rows = crate::Rows::Bytes(&Read, Table::Diagnostic)?;
 
 	let mut Out:Vec<Diagnostic> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		T!(Spanned(
-			serde_json::from_slice(Bytes),
-			"diagnostic `{}`: {}",
-			Key
-		))
+		T!(Spanned(serde_json::from_slice(Bytes), "diagnostic `{}`: {}", Key))
 	})?;
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));

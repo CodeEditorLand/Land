@@ -10,20 +10,33 @@
 //! Declared through `Family!` (`Projection: "tools"`).
 
 crate::Family! {
+
 	Tool,
+
 	Schema: "Land.Knowledge.Tool/dev",
+
 	Table: Tool,
+
 	Title: "Tools",
+
 	Projection: "tools",
+
 	Fields {
 		Id: String,
+
 		Digest: String,
+
 		Reads: Vec<String>,
+
 		Writes: Vec<String>,
+
 		Gate: String,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.Digest.is_empty() || Each.Gate.is_empty() {
 			return Err(String::from(
@@ -33,5 +46,6 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every tool names its id, digest, reads, writes and gate",
 }

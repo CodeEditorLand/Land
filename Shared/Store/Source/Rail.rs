@@ -114,7 +114,8 @@ pub fn Reduce(
 	let mut Desired:Vec<Type> = Vec::new();
 
 	for Capability in Capabilities {
-		let Present = crate::Composition::Provides_Capability(Composition, Capability);
+		let Present =
+			crate::Composition::Provides_Capability(Composition, Capability);
 
 		Desired.push(Rail_Of(
 			&format!("Capability/{}", Capability.Id),

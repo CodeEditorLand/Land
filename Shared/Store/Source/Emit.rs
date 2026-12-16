@@ -285,9 +285,8 @@ pub fn Route_Registration_For(
 			// iff the active composition provides the route's capability.
 			let Id = format!("Route/{}", Each.Command);
 
-			let Present = Rails
-				.iter()
-				.any(|One| One.Id == Id && One.State == "On");
+			let Present =
+				Rails.iter().any(|One| One.Id == Id && One.State == "On");
 
 			format!(
 				"{}|{}|{}|{}",

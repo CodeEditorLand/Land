@@ -135,13 +135,23 @@ pub const None_Reference:&[(&str, &str)] = &[
 	("Reference", "store-internal; this family itself"),
 	("Round", "store-internal; loop fixed-point round"),
 	("Selection", "store-internal; derived from Composition"),
-	("Tree", "store-internal; derived by grouping the Module column of source facts"),
-	("Adapter", "store-internal; Element declaration of derive/gate/metric/apply"),
+	(
+		"Tree",
+		"store-internal; derived by grouping the Module column of source facts",
+	),
+	(
+		"Adapter",
+		"store-internal; Element declaration of derive/gate/metric/apply",
+	),
 	("Candidate", "store-internal; proposal awaiting admission"),
 	("Tool", "store-internal; admitted reusable tool"),
 	("Session", "store-internal; recorded REPL session"),
 	("Turn", "store-internal; recorded REPL turn"),
 	("FactKind", "store-internal; fact-family declaration over the source AST"),
 	("Mined", "store-internal; unclaimed AST motif counted by the scan"),
-	("Port", "store-internal; lifecycle port of an operating procedure (hooks + machine)"),
+	(
+		"Port",
+		"store-internal; lifecycle port of an operating procedure (hooks + \
+		 machine)",
+	),
 ];

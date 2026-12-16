@@ -25,29 +25,51 @@
 use std::collections::{BTreeMap, BTreeSet};
 
 crate::Family! {
+
 	Tree,
+
 	Schema: "Land.Knowledge.Tree/dev",
+
 	Table: Tree,
+
 	Title: "Trees",
+
 	Projection: "trees",
+
 	Fields {
 		Id: String,
+
 		Prefixes: Vec<String>,
+
 		Element: String,
+
 		Services: u64,
+
 		Channels: u64,
+
 		Proxies: u64,
+
 		Schemas: u64,
+
 		Commands: u64,
+
 		Conditions: u64,
+
 		Events: u64,
+
 		StateFamilies: u64,
+
 		Keybindings: u64,
+
 		ExtensionPoints: u64,
+
 		Menus: u64,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.Prefixes.is_empty() {
 			return Err(String::from("a tree needs an id and a prefix"));
@@ -55,6 +77,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every tree names its id, prefixes, element and fact counts",
 }
 
@@ -136,17 +159,21 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 			}
 		},
 
-		"code" => Some((
-			String::from("code"),
-			String::from("vs/code"),
-			String::from("Mountain"),
-		)),
+		"code" => {
+			Some((
+				String::from("code"),
+				String::from("vs/code"),
+				String::from("Mountain"),
+			))
+		},
 
-		"sessions" => Some((
-			String::from("sessions"),
-			String::from("vs/sessions"),
-			String::from("Sky"),
-		)),
+		"sessions" => {
+			Some((
+				String::from("sessions"),
+				String::from("vs/sessions"),
+				String::from("Sky"),
+			))
+		},
 
 		_ => None,
 	};
@@ -156,17 +183,29 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 
 struct Acc {
 	Prefixes:BTreeSet<String>,
+
 	Elements:BTreeMap<String, u64>,
+
 	Services:u64,
+
 	Channels:u64,
+
 	Proxies:u64,
+
 	Schemas:u64,
+
 	Commands:u64,
+
 	Conditions:u64,
+
 	Events:u64,
+
 	StateFamilies:u64,
+
 	Keybindings:u64,
+
 	ExtensionPoints:u64,
+
 	Menus:u64,
 }
 
@@ -174,17 +213,29 @@ impl Acc {
 	fn New() -> Self {
 		Acc {
 			Prefixes:BTreeSet::new(),
+
 			Elements:BTreeMap::new(),
+
 			Services:0,
+
 			Channels:0,
+
 			Proxies:0,
+
 			Schemas:0,
+
 			Commands:0,
+
 			Conditions:0,
+
 			Events:0,
+
 			StateFamilies:0,
+
 			Keybindings:0,
+
 			ExtensionPoints:0,
+
 			Menus:0,
 		}
 	}
@@ -205,16 +256,27 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 			match What {
 				"Service" => Entry.Services += 1,
+
 				"Channel" => Entry.Channels += 1,
+
 				"Proxy" => Entry.Proxies += 1,
+
 				"Schema" => Entry.Schemas += 1,
+
 				"Command" => Entry.Commands += 1,
+
 				"Condition" => Entry.Conditions += 1,
+
 				"Event" => Entry.Events += 1,
+
 				"StateFamily" => Entry.StateFamilies += 1,
+
 				"Keybinding" => Entry.Keybindings += 1,
+
 				"ExtensionPoint" => Entry.ExtensionPoints += 1,
+
 				"Menu" => Entry.Menus += 1,
+
 				_ => {},
 			}
 		}

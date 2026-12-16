@@ -70,7 +70,8 @@ pub fn Derive(
 	let mut Forbidden:Vec<String> = Vec::new();
 
 	for Capability in Capabilities {
-		let Present = crate::Composition::Provides_Capability(Composition, Capability);
+		let Present =
+			crate::Composition::Provides_Capability(Composition, Capability);
 
 		if Present {
 			Included.push(format!("cap:{}", Capability.Id));

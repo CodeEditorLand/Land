@@ -29,6 +29,7 @@ crate::Family! {
 	Table: Need,
 
 	Title: "Needs",
+
 	Projection: "needs",
 
 	Fields {

@@ -25,6 +25,7 @@ use std::path::Path;
 /// as `Family::Table_Digest` for families not registered in `Family::All()`.
 fn Rows_Digest<T:serde::Serialize>(
 	Rows:&[T],
+
 	Key:impl Fn(&T) -> String,
 ) -> String {
 	let Pairs:Vec<(String, Vec<u8>)> = Rows

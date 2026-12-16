@@ -23,6 +23,7 @@ crate::Family! {
 	Table: Event,
 
 	Title: "Events",
+
 	Projection: "events",
 
 	Keys: Summary,

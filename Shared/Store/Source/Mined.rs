@@ -11,20 +11,33 @@
 //! Declared through `Family!` (`Projection: "mined"`).
 
 crate::Family! {
+
 	Mined,
+
 	Schema: "Land.Knowledge.Mined/dev",
+
 	Table: Mined,
+
 	Title: "Mined",
+
 	Projection: "mined",
+
 	Fields {
 		Motif: String,
+
 		Count: u64,
+
 		Modules: u64,
+
 		Sample: String,
+
 		Claimed: bool,
 	},
+
 	Key: |Each: &Type| Each.Motif.clone(),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Motif.is_empty() {
 			return Err(String::from("a mined motif needs a name"));
@@ -32,6 +45,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every mined motif names itself, its count, modules, sample and claimed flag",
 }
 

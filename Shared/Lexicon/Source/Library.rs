@@ -68,15 +68,25 @@
 use proc_macro::TokenStream;
 
 mod Argument;
+
 mod Block;
+
 mod Declaration;
+
 mod Dollarize;
+
 mod Folder;
+
 mod Global;
+
 mod Hole;
+
 mod Local;
+
 mod Split;
+
 mod StripParen;
+
 mod Substitute;
 
 #[cfg(test)]

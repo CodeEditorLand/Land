@@ -79,6 +79,7 @@ crate::Family! {
 			if Root.is_empty() {
 				return Err(format!(
 					"composition `{}` names an empty root",
+
 					Each.Id
 				));
 			}

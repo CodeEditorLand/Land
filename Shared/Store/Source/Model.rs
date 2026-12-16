@@ -234,7 +234,8 @@ fn Plain(Text:&str) -> String {
 
 					let mut Digits = 0;
 
-					while Look.peek().is_some_and(|Next| Next.is_ascii_digit()) {
+					while Look.peek().is_some_and(|Next| Next.is_ascii_digit())
+					{
 						Look.next();
 
 						Digits += 1;
@@ -294,9 +295,7 @@ fn When_Lines(Text:&str) -> Vec<(usize, String)> {
 /// Break one `Key` expression into `(level, text)` lines: the `When` rules,
 /// plus a chord's `|` starts a new line at the current level so each key
 /// part sits on its own indented line.
-fn Key_Lines(Text:&str) -> Vec<(usize, String)> {
-	Expression_Lines(Text, true)
-}
+fn Key_Lines(Text:&str) -> Vec<(usize, String)> { Expression_Lines(Text, true) }
 
 /// The expression line breaker behind `When_Lines` and `Key_Lines`.
 fn Expression_Lines(Text:&str, Break_Pipe:bool) -> Vec<(usize, String)> {

@@ -1,4 +1,5 @@
-//! The environment: the lifecycle machine drives the chain from facts to declarations.
+//! The environment: the lifecycle machine drives the chain from facts to
+//! declarations.
 //!
 //! The environment test is the primary subject of this crate: the port's hooks
 //! walk a lifecycle, the source facts derive the trees, the trees derive the
@@ -52,7 +53,8 @@ fn the_lifecycle_walks_the_assembly_hooks() {
 
 	let mut State = String::from("Idle");
 
-	for Hook in ["begin", "derive", "gate", "measure", "apply", "settle", "begin"]
+	for Hook in
+		["begin", "derive", "gate", "measure", "apply", "settle", "begin"]
 	{
 		State = Step(&State, Hook);
 
@@ -75,14 +77,25 @@ fn the_lifecycle_walks_the_assembly_hooks() {
 #[test]
 fn the_tree_path_parser_refuses_odd_modules() {
 	for Module in [
-		"", "vs", "vs/", "vs/workbench", "vs/workbench/contrib",
-		"vs/workbench/contrib/", "vs/workbench/services/", "vs/platform/",
-		"not/vs/path", "vs//contrib/x", "vs/\u{00e9}/contrib/x",
+		"",
+		"vs",
+		"vs/",
+		"vs/workbench",
+		"vs/workbench/contrib",
+		"vs/workbench/contrib/",
+		"vs/workbench/services/",
+		"vs/platform/",
+		"not/vs/path",
+		"vs//contrib/x",
+		"vs/\u{00e9}/contrib/x",
 	] {
 		let _ = Store::Tree::Of(Module);
 	}
 
-	assert!(Store::Tree::Of("vs/workbench/contrib/terminal/browser/terminal.ts").is_some());
+	assert!(
+		Store::Tree::Of("vs/workbench/contrib/terminal/browser/terminal.ts")
+			.is_some()
+	);
 
 	assert!(Store::Tree::Of("vs/platform/files/common/files.ts").is_some());
 
@@ -139,15 +152,33 @@ fn the_turns_append_and_export() {
 
 	Store::Session::Ensure(&Store, "s1", "t0", "r", "c").expect("session");
 
-	let First =
-		Store::Turn::Record(&Store, "s1", "Model", "state", &[], "a", "b", &[], "ok")
-			.expect("first turn");
+	let First = Store::Turn::Record(
+		&Store,
+		"s1",
+		"Model",
+		"state",
+		&[],
+		"a",
+		"b",
+		&[],
+		"ok",
+	)
+	.expect("first turn");
 
 	assert_eq!(First.Seq, 1);
 
-	let Second =
-		Store::Turn::Record(&Store, "s1", "Model", "diff", &[], "b", "c", &[], "ok")
-			.expect("second turn");
+	let Second = Store::Turn::Record(
+		&Store,
+		"s1",
+		"Model",
+		"diff",
+		&[],
+		"b",
+		"c",
+		&[],
+		"ok",
+	)
+	.expect("second turn");
 
 	assert_eq!(Second.Seq, 2);
 
@@ -197,8 +228,8 @@ fn admission_requires_provenance() {
 		"an admission without an input digest is refused"
 	);
 
-	let Admitted =
-		Store::Candidate::Admit(&Store, "c1", "review", "in", "out").expect("admits");
+	let Admitted = Store::Candidate::Admit(&Store, "c1", "review", "in", "out")
+		.expect("admits");
 
 	assert_eq!(Admitted.Status, "Admitted");
 
@@ -208,7 +239,8 @@ fn admission_requires_provenance() {
 
 	assert_eq!(Admitted.Output, "out");
 
-	let Admitted_Only = Store::Candidate::Admitted(&Store).expect("admitted view");
+	let Admitted_Only =
+		Store::Candidate::Admitted(&Store).expect("admitted view");
 
 	assert_eq!(Admitted_Only.len(), 1, "the admitted view lists it");
 }
@@ -238,14 +270,18 @@ fn the_adapter_refuses_machine_paths() {
 		"a relative element root is valid"
 	);
 
-	let Machine = Store::Adapter::Type { Root:String::from("/Users/x/Land"), ..Good.clone() };
+	let Machine = Store::Adapter::Type {
+		Root:String::from("/Users/x/Land"),
+		..Good.clone()
+	};
 
 	assert!(
 		Store::Adapter::Validate(std::path::Path::new("."), &Machine).is_err(),
 		"an absolute root is refused"
 	);
 
-	let Home = Store::Adapter::Type { Root:String::from("~/Land"), ..Good.clone() };
+	let Home =
+		Store::Adapter::Type { Root:String::from("~/Land"), ..Good.clone() };
 
 	assert!(
 		Store::Adapter::Validate(std::path::Path::new("."), &Home).is_err(),
@@ -255,7 +291,8 @@ fn the_adapter_refuses_machine_paths() {
 	let No_Phases = Store::Adapter::Type { Phases:Vec::new(), ..Good.clone() };
 
 	assert!(
-		Store::Adapter::Validate(std::path::Path::new("."), &No_Phases).is_err(),
+		Store::Adapter::Validate(std::path::Path::new("."), &No_Phases)
+			.is_err(),
 		"an adapter without phases is refused"
 	);
 }
@@ -364,34 +401,36 @@ fn the_tree_groups_modules_and_folds_contributions() {
 
 	let Store = Fixture.Store();
 
-	let Row = |Id:&str, Symbol:&str, Module:&str| Store::Service::Type {
-		Id:String::from(Id),
+	let Row = |Id:&str, Symbol:&str, Module:&str| {
+		Store::Service::Type {
+			Id:String::from(Id),
 
-		Symbol:String::from(Symbol),
+			Symbol:String::from(Symbol),
 
-		Module:String::from(Module),
+			Module:String::from(Module),
 
-		Line:Some(1),
+			Line:Some(1),
 
-		SourceSha256:None,
+			SourceSha256:None,
 
-		Side:String::from("both"),
+			Side:String::from("both"),
 
-		Dependents:0,
+			Dependents:0,
 
-		Resolution:Store::Service::Resolution {
-			Mechanism:String::from("createDecorator"),
+			Resolution:Store::Service::Resolution {
+				Mechanism:String::from("createDecorator"),
 
-			Module:String::from(
-				"vs/platform/instantiation/common/instantiation.ts",
-			),
+				Module:String::from(
+					"vs/platform/instantiation/common/instantiation.ts",
+				),
 
-			Key:String::from("Id"),
+				Key:String::from("Id"),
 
-			Evidence:String::from("createDecorator('...')"),
-		},
+				Evidence:String::from("createDecorator('...')"),
+			},
 
-		Derivation:String::from("test"),
+			Derivation:String::from("test"),
+		}
 	};
 
 	Store::Service::Write(
@@ -423,12 +462,13 @@ fn the_tree_groups_modules_and_folds_contributions() {
 
 	let Trees = Store::Tree::Derive(&Store).expect("derives trees");
 
-	let Terminal = Trees
-		.iter()
-		.find(|Each| Each.Id == "terminal")
-		.expect("terminal tree");
+	let Terminal =
+		Trees.iter().find(|Each| Each.Id == "terminal").expect("terminal tree");
 
-	assert_eq!(Terminal.Services, 3, "contrib, contribContrib and platform fold");
+	assert_eq!(
+		Terminal.Services, 3,
+		"contrib, contribContrib and platform fold"
+	);
 
 	assert_eq!(
 		Terminal.Prefixes,
@@ -441,10 +481,8 @@ fn the_tree_groups_modules_and_folds_contributions() {
 
 	assert_eq!(Terminal.Element, "Sky", "majority of rows are workbench");
 
-	let Commands = Trees
-		.iter()
-		.find(|Each| Each.Id == "commands")
-		.expect("commands tree");
+	let Commands =
+		Trees.iter().find(|Each| Each.Id == "commands").expect("commands tree");
 
 	assert_eq!(Commands.Element, "Wind", "platform rows are Wind");
 
@@ -461,8 +499,11 @@ fn the_lifecycle_survives_odd_ports() {
 	] {
 		let Port = Store::Port::Type {
 			Id:String::from("P"),
+
 			Hooks,
+
 			Contract:String::from("c"),
+
 			Lifecycle:String::from("P"),
 		};
 
@@ -471,8 +512,11 @@ fn the_lifecycle_survives_odd_ports() {
 
 	let Empty = Store::Port::Type {
 		Id:String::from("P"),
+
 		Hooks:Vec::new(),
+
 		Contract:String::from("c"),
+
 		Lifecycle:String::from("P"),
 	};
 
@@ -480,8 +524,11 @@ fn the_lifecycle_survives_odd_ports() {
 
 	let Duplicate = Store::Port::Type {
 		Id:String::from("D"),
+
 		Hooks:vec![String::from("begin"), String::from("begin")],
+
 		Contract:String::from("c"),
+
 		Lifecycle:String::from("D"),
 	};
 
@@ -492,8 +539,11 @@ fn the_lifecycle_survives_odd_ports() {
 
 	let Blank = Store::Port::Type {
 		Id:String::from("B"),
+
 		Hooks:vec![String::from("")],
+
 		Contract:String::from("c"),
+
 		Lifecycle:String::from("B"),
 	};
 
@@ -528,7 +578,8 @@ fn the_chain_declares_from_the_facts() {
 	Store::Selection::Write(&Store, &Store::Selection::Defaults())
 		.expect("writes selections");
 
-	Store::Route::Write(&Store, &Store::Route::Defaults()).expect("writes routes");
+	Store::Route::Write(&Store, &Store::Route::Defaults())
+		.expect("writes routes");
 
 	let Trees = Store::Tree::Derive(&Store).expect("derives trees");
 
@@ -537,7 +588,8 @@ fn the_chain_declares_from_the_facts() {
 	let Capabilities =
 		Store::Capability::Derive(&Store).expect("derives capabilities");
 
-	Store::Capability::Write(&Store, &Capabilities).expect("writes capabilities");
+	Store::Capability::Write(&Store, &Capabilities)
+		.expect("writes capabilities");
 
 	let Subscriptions = Store::Subscription::Derive(&Capabilities);
 
@@ -561,10 +613,9 @@ fn the_chain_declares_from_the_facts() {
 	.expect("reduces rails");
 
 	assert!(
-		Rails
-			.iter()
-			.any(|Each| Each.Id == "Capability/DocumentService"
-				&& Each.State == "On"),
+		Rails.iter().any(|Each| {
+			Each.Id == "Capability/DocumentService" && Each.State == "On"
+		}),
 		"the active composition provides DocumentService"
 	);
 

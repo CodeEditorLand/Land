@@ -330,13 +330,19 @@ fn the_store_requirements_projection_is_current() {
 
 		let mut Families = Store::StateFamily::Read(&Store).unwrap_or_default();
 
-		for Each in Store::StateFamily::From_Machines(&Store).unwrap_or_default() {
-			if !Families.iter().any(|One| One.Name == Each.Name && One.Module == Each.Module) {
+		for Each in
+			Store::StateFamily::From_Machines(&Store).unwrap_or_default()
+		{
+			if !Families
+				.iter()
+				.any(|One| One.Name == Each.Name && One.Module == Each.Module)
+			{
 				Families.push(Each);
 			}
 		}
 
-		Store::StateFamily::Write(&Store, &Families).expect("writes state families");
+		Store::StateFamily::Write(&Store, &Families)
+			.expect("writes state families");
 
 		Store::Position::Write(
 			&Store,
@@ -384,7 +390,8 @@ fn the_store_requirements_projection_is_current() {
 		Store::Reducer::Write(&Store, &Store::Reducer::Defaults())
 			.expect("writes reducers before checks");
 
-		let Keys = Store::Keys::Collect(&Store).expect("collects keys after reducers");
+		let Keys =
+			Store::Keys::Collect(&Store).expect("collects keys after reducers");
 
 		Store::Keys::Write(&Store, &Keys).expect("writes keys after reducers");
 
@@ -491,7 +498,8 @@ fn the_store_requirements_projection_is_current() {
 		] {
 			let Rows = (Family.Rows)(&Store).expect("reads family rows");
 
-			let Text = Store::Model::Family("Store", "working-tree", &Family, &Rows);
+			let Text =
+				Store::Model::Family("Store", "working-tree", &Family, &Rows);
 
 			let File = format!("{}.md", Family.Title);
 
@@ -589,7 +597,8 @@ fn a_key_chord_is_broken_and_indented() {
 
 	assert!(
 		Text.contains(
-			"`KeyMod.CtrlCmd`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\\| KeyMod.Shift`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\\| KeyCode.LeftArrow`"
+			"`KeyMod.CtrlCmd`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\\| \
+			 KeyMod.Shift`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\\| KeyCode.LeftArrow`"
 		),
 		"a chord breaks one key part per indented line: {Text}"
 	);

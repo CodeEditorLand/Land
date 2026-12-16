@@ -7,7 +7,6 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use salsa::Setter;
-
 use Store::{
 	Publish::Published,
 	Query::{Artefact, Cfg, Database, Tables},

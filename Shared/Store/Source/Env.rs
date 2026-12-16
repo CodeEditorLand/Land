@@ -25,6 +25,7 @@ crate::Family! {
 	Table: Env,
 
 	Title: "Env",
+
 	Projection: "env",
 
 	Keys: Summary,
@@ -354,6 +355,7 @@ pub fn Read_Keys(Root:&std::path::Path) -> Vec<String> {
 /// table does not declare.
 pub fn Undeclared(
 	Store:&std::path::Path,
+
 	Root:&std::path::Path,
 ) -> Vec<String> {
 	let Declared:std::collections::BTreeSet<String> = crate::Env::Read(Store)

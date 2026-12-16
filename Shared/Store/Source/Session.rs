@@ -9,22 +9,37 @@
 //! Declared through `Family!` (`Projection: "sessions"`).
 
 crate::Family! {
+
 	Session,
+
 	Schema: "Land.Knowledge.Session/dev",
+
 	Table: Session,
+
 	Title: "Sessions",
+
 	Projection: "sessions",
+
 	Keys: None,
+
 	Append: true,
+
 	Fields {
 		Id: String,
+
 		Started: String,
+
 		Ended: String,
+
 		Revision: String,
+
 		Selection: String,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.Started.is_empty() {
 			return Err(String::from("a session needs an id and a start"));
@@ -32,6 +47,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every session names its id, start, end, revision and selection",
 }
 
@@ -72,7 +88,11 @@ pub fn Ensure(
 
 /// Mark a session finished with its end text; a missing session is ignored.
 /// One row is written (the table is append-mode), not the whole transcript.
-pub fn Finish(Store:&std::path::Path, Id:&str, Ended:&str) -> Result<(), String> {
+pub fn Finish(
+	Store:&std::path::Path,
+	Id:&str,
+	Ended:&str,
+) -> Result<(), String> {
 	let Rows = Read(Store).unwrap_or_default();
 
 	let Some(One) = Rows.iter().find(|Each| Each.Id == Id) else {

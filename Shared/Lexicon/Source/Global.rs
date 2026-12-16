@@ -58,8 +58,11 @@ pub(crate) fn Fn(Entry:Vec<Declaration>) -> TokenStream {
 				if Argument.len() != #Count {
 					return Err(format!(
 						"atom `{}` expects {} arguments, got {}",
+
 						#Name_Text,
+
 						#Count,
+
 						Argument.len()
 					));
 				}

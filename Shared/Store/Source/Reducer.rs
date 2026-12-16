@@ -121,7 +121,12 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			let Digest = crate::Model::Digest_Of(
 				&Rows
 					.iter()
-					.map(|Each| format!("{}|{}|{}", Each.Id, Each.Element, Each.Services))
+					.map(|Each| {
+						format!(
+							"{}|{}|{}",
+							Each.Id, Each.Element, Each.Services
+						)
+					})
 					.collect::<Vec<_>>()
 					.join(";"),
 			);
@@ -144,7 +149,9 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			let Digest = crate::Model::Digest_Of(
 				&Rows
 					.iter()
-					.map(|Each| format!("{}|{}|{}", Each.Id, Each.Feature, Each.Tree))
+					.map(|Each| {
+						format!("{}|{}|{}", Each.Id, Each.Feature, Each.Tree)
+					})
 					.collect::<Vec<_>>()
 					.join(";"),
 			);
@@ -157,7 +164,8 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			)?;
 
 			Ok(format!(
-				"derive Capability::Derive -> {} capability(ies), reduction {:?}",
+				"derive Capability::Derive -> {} capability(ies), reduction \
+				 {:?}",
 				Rows.len(),
 				Seq
 			))
@@ -174,7 +182,10 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				&Rows
 					.iter()
 					.map(|Each| {
-						format!("{}|{}|{}|{}", Each.Id, Each.Rail, Each.Consumer, Each.Detail)
+						format!(
+							"{}|{}|{}|{}",
+							Each.Id, Each.Rail, Each.Consumer, Each.Detail
+						)
 					})
 					.collect::<Vec<_>>()
 					.join(";"),
@@ -188,7 +199,8 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 			)?;
 
 			Ok(format!(
-				"derive Subscription::Derive -> {} subscription(s), reduction {:?}",
+				"derive Subscription::Derive -> {} subscription(s), reduction \
+				 {:?}",
 				Rows.len(),
 				Seq
 			))
@@ -205,7 +217,10 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 					.map(|Each| {
 						format!(
 							"{}|{}|{}|{}",
-							Each.Family, Each.Discovered, Each.Implemented, Each.Gap
+							Each.Family,
+							Each.Discovered,
+							Each.Implemented,
+							Each.Gap
 						)
 					})
 					.collect::<Vec<_>>()

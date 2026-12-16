@@ -56,7 +56,9 @@ impl Folder<'_> {
 	/// Compose a shape, refusing a cycle by path and a fold beyond the cap.
 	fn Resolve(
 		&self,
+
 		Shape:&Declaration,
+
 		Stack:&mut Vec<String>,
 	) -> Result<Stream, String> {
 		let Name = Shape.Name.to_string();
@@ -94,8 +96,11 @@ impl Folder<'_> {
 	/// Compose a pipe of atoms and shapes into one template.
 	fn Compose(
 		&self,
+
 		Shape:&Declaration,
+
 		Step_List:&[Step],
+
 		Stack:&mut Vec<String>,
 	) -> Result<Stream, String> {
 		let Some(First) = Step_List.first() else {

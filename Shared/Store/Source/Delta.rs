@@ -41,6 +41,7 @@ crate::Family! {
 	Table: Delta,
 
 	Title: "Deltas",
+
 	Projection: "deltas",
 
 	Keys: Summary,

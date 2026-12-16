@@ -102,8 +102,9 @@ fn the_rails_reduce_and_the_emitters_follow() {
 
 	let Routes = Routes();
 
-	let (Rails, _) = Rail::Reduce(&Capabilities, &Compositions, &Routes, "C", &[])
-		.expect("reduces rails");
+	let (Rails, _) =
+		Rail::Reduce(&Capabilities, &Compositions, &Routes, "C", &[])
+			.expect("reduces rails");
 
 	let State = |Id:&str| -> String {
 		Rails
@@ -128,7 +129,10 @@ fn the_rails_reduce_and_the_emitters_follow() {
 		"{Flags}"
 	);
 
-	assert!(Flags.contains("cargo:rustc-cfg=land_cap_command_relay"), "{Flags}");
+	assert!(
+		Flags.contains("cargo:rustc-cfg=land_cap_command_relay"),
+		"{Flags}"
+	);
 
 	assert!(
 		!Flags.contains("cargo:rustc-cfg=land_cap_window"),
@@ -170,8 +174,9 @@ fn a_route_with_an_unknown_capability_is_refused() {
 		State:String::from("Routed"),
 	}];
 
-	let (Rails, _) = Rail::Reduce(&Capabilities, &Compositions, &Routes, "C", &[])
-		.expect("reduces rails");
+	let (Rails, _) =
+		Rail::Reduce(&Capabilities, &Compositions, &Routes, "C", &[])
+			.expect("reduces rails");
 
 	assert!(
 		Emit::Route_Registration_For(&Rails, &Routes, &Capabilities).is_err(),

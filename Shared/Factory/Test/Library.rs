@@ -388,7 +388,9 @@ fn a_crate_can_have_its_own_lexicon() {
 		L! {
 			local
 			atom Key(Key) = quote { #Input.get(#Key) };
+
 			atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
+
 			atom Or(Fallback) = quote { #Input.unwrap_or(#Fallback) };
 
 			shape Texted_At(Value, Key, Fallback) =
@@ -411,7 +413,9 @@ fn a_named_local_lexicon_uses_its_own_macro() {
 		L! {
 			local V
 			atom Key(Key) = quote { #Input.get(#Key) };
+
 			atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
+
 			atom Or(Fallback) = quote { #Input.unwrap_or(#Fallback) };
 
 			shape Texted_At(Value, Key, Fallback) =
@@ -434,12 +438,16 @@ fn a_local_shape_folds_into_another_shape() {
 		L! {
 			local
 			atom Key(Key) = quote { #Input.get(#Key) };
+
 			atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
+
 			atom Or(Fallback) = quote { #Input.unwrap_or(#Fallback) };
+
 			atom Genic = quote { #Input.to_string() };
 
 			shape Texted(Value, Key, Fallback) =
 				Value |> Key(Key) |> Texted |> Or(Fallback);
+
 			shape Owned(Value, Key, Fallback) =
 				Value |> Texted(Key, Fallback) |> Genic;
 		}

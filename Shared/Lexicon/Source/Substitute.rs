@@ -21,7 +21,9 @@ use proc_macro2::{Group, TokenStream as Stream, TokenTree};
 /// Replace `#Input` and `#Param` holes in a template.
 pub(crate) fn Fn(
 	Template:&Stream,
+
 	Input:&Stream,
+
 	Argument:&[(String, Stream)],
 ) -> Stream {
 	let mut Output = Stream::new();

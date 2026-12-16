@@ -33,19 +33,13 @@ use std::path::Path;
 pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 	let Stored = crate::Reducer::Read(Store).unwrap_or_default();
 
-	let Rows = if Stored.is_empty() {
-		crate::Reducer::Defaults()
-	} else {
-		Stored
-	};
+	let Rows =
+		if Stored.is_empty() { crate::Reducer::Defaults() } else { Stored };
 
 	let Defaults = crate::Reducer::Defaults();
 
 	let Rank = |Id:&str| {
-		Defaults
-			.iter()
-			.position(|Each| Each.Id == Id)
-			.unwrap_or(usize::MAX)
+		Defaults.iter().position(|Each| Each.Id == Id).unwrap_or(usize::MAX)
 	};
 
 	let mut Remaining:Vec<&crate::Reducer::Type> = Rows

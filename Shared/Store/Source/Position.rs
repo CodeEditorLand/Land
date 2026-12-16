@@ -26,6 +26,7 @@ crate::Family! {
 	Table: Position,
 
 	Title: "Position",
+
 	Projection: "positions",
 
 	Keys: Summary,

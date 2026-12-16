@@ -37,6 +37,7 @@ impl Parse for Call {
 		let Name:SynIdent = Input.parse()?;
 
 		let Body;
+
 		syn::parenthesized!(Body in Input);
 
 		let mut Argument:Vec<Expr> = Vec::new();

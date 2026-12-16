@@ -10,32 +10,56 @@
 //! Declared through `Family!` (`Projection: "turns"`).
 
 crate::Family! {
+
 	Turn,
+
 	Schema: "Land.Knowledge.Turn/dev",
+
 	Table: Turn,
+
 	Title: "Turns",
+
 	Projection: "turns",
+
 	Keys: None,
+
 	Append: true,
+
 	Fields {
 		Session: String,
+
 		Seq: u64,
+
 		Side: String,
+
 		Form: String,
+
 		Args: Vec<String>,
+
 		Input_Digest: String,
+
 		Output_Digest: String,
+
 		Output: String,
+
 		Wrote: Vec<String>,
+
 		Verdict: String,
 	},
+
 	Key: |Each: &Type| format!("{}#{}", Each.Session, Each.Seq),
+
 	Defaults: Vec::new(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Session.is_empty()
+
 			|| Each.Form.is_empty()
+
 			|| Each.Input_Digest.is_empty()
+
 			|| Each.Output_Digest.is_empty()
+
 		{
 			return Err(String::from(
 				"a turn needs a session, form, input digest and output digest",
@@ -45,12 +69,14 @@ crate::Family! {
 		if !["Model", "Live"].contains(&Each.Side.as_str()) {
 			return Err(format!(
 				"turn `{}#{}` has unknown side `{}`",
+
 				Each.Session, Each.Seq, Each.Side
 			));
 		}
 
 		Ok(())
 	},
+
 	Message: "every turn names its session, sequence, side, form, digests and verdict",
 }
 
@@ -121,9 +147,7 @@ pub fn Record(
 pub fn Export(Store:&std::path::Path, Session:&str) -> Result<String, String> {
 	let mut Out = String::new();
 
-	for Each in Read(Store)?
-		.into_iter()
-		.filter(|Each| Each.Session == Session)
+	for Each in Read(Store)?.into_iter().filter(|Each| Each.Session == Session)
 	{
 		let Line =
 			serde_json::to_string(&Each).map_err(|Each| format!("{Each}"))?;

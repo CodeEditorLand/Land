@@ -46,6 +46,7 @@ impl Parse for Pipe {
 
 			if Input.peek(syn::token::Paren) {
 				let Content;
+
 				syn::parenthesized!(Content in Input);
 
 				while !Content.is_empty() {

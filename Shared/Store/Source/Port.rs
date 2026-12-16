@@ -2,43 +2,59 @@
 //!
 //! ## What this is
 //!
-//! `Port` rows: `{ Id, Hooks, Contract, Lifecycle }` - a stable set of hook names
-//! (the lifecycle port) and the state machine that attaches to it. A hook is an
-//! event: the machine's transitions name the port's hooks, and the port itself
-//! never changes when the machine is improved or regenerated.
+//! `Port` rows: `{ Id, Hooks, Contract, Lifecycle }` - a stable set of hook
+//! names (the lifecycle port) and the state machine that attaches to it. A hook
+//! is an event: the machine's transitions name the port's hooks, and the port
+//! itself never changes when the machine is improved or regenerated.
 //!
 //! ## Why it exists
 //!
 //! An operating procedure (a reducer, an Element's derive/gate/measure
 //! loop) is a lifecycle port plus a state machine attached to it. Improvements
-//! land in the machine (its transitions, guards, or a second machine on the same
-//! hooks), distributed across procedures that share the port; the port contract
-//! stays fixed. `Port::Lifecycle` derives a procedure machine from the hooks, so
-//! the machine is generated, not hand-written.
+//! land in the machine (its transitions, guards, or a second machine on the
+//! same hooks), distributed across procedures that share the port; the port
+//! contract stays fixed. `Port::Lifecycle` derives a procedure machine from the
+//! hooks, so the machine is generated, not hand-written.
 //!
 //! ## What it refuses
 //!
 //! - A port without an id, hooks, contract or machine: refused at write.
 
 crate::Family! {
+
 	Port,
+
 	Schema: "Land.Knowledge.Port/dev",
+
 	Table: Port,
+
 	Title: "Ports",
+
 	Projection: "ports",
+
 	Fields {
 		Id: String,
+
 		Hooks: Vec<String>,
+
 		Contract: String,
+
 		Lifecycle: String,
 	},
+
 	Key: |Each: &Type| Each.Id.clone(),
+
 	Defaults: Defaults_Decl(),
+
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty()
+
 			|| Each.Hooks.is_empty()
+
 			|| Each.Contract.is_empty()
+
 			|| Each.Lifecycle.is_empty()
+
 		{
 			return Err(String::from(
 				"a port needs an id, hooks, contract and lifecycle",
@@ -56,6 +72,7 @@ crate::Family! {
 			if !Seen.insert(Hook.as_str()) {
 				return Err(format!(
 					"port `{}` repeats hook `{Hook}`",
+
 					Each.Id
 				));
 			}
@@ -63,6 +80,7 @@ crate::Family! {
 
 		Ok(())
 	},
+
 	Message: "every port names its id, hooks, contract and the lifecycle attached to it",
 }
 
@@ -82,7 +100,8 @@ fn Defaults_Decl() -> Vec<Type> {
 		],
 
 		Contract:String::from(
-			"a hook is an event; the state machine attached to the port owns the transitions, the port never changes",
+			"a hook is an event; the state machine attached to the port owns \
+			 the transitions, the port never changes",
 		),
 
 		Lifecycle:String::from("Procedure/Assembly"),
@@ -101,8 +120,8 @@ fn Cap(S:&str) -> String {
 	}
 }
 
-/// Derive the procedure's state machine from the port's hooks: `Idle` enters the
-/// first hook's state, the hooks chain in order, the last loops back to the
+/// Derive the procedure's state machine from the port's hooks: `Idle` enters
+/// the first hook's state, the hooks chain in order, the last loops back to the
 /// first (`settle` then `begin`), and every state retires to `Retired`.
 pub fn Lifecycle(Port:&Type) -> Vec<crate::Machine::Type> {
 	let mut Out:Vec<crate::Machine::Type> = Vec::new();

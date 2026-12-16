@@ -210,12 +210,13 @@ fn Add_Token(Tokens:&mut std::collections::BTreeSet<String>, Token:&str) {
 /// capped at 16).
 fn Tokens_Of(Store:&std::path::Path, Tree:&crate::Tree::Type) -> Vec<String> {
 	let Owned = |Module:&str| {
-		Tree.Prefixes
-			.iter()
-			.any(|Prefix| Module == Prefix || Module.starts_with(&format!("{Prefix}/")))
+		Tree.Prefixes.iter().any(|Prefix| {
+			Module == Prefix || Module.starts_with(&format!("{Prefix}/"))
+		})
 	};
 
-	let mut Tokens:std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+	let mut Tokens:std::collections::BTreeSet<String> =
+		std::collections::BTreeSet::new();
 
 	for Each in crate::Service::Read(Store).unwrap_or_default() {
 		if Owned(&Each.Module) {
