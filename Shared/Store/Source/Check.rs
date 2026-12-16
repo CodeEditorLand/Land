@@ -1027,9 +1027,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					continue;
 				};
 
-				let Hand = Text.contains("pub fn Write(Store:&Path, Rows:&[Type])")
-					|| Text.contains("pub fn Write(Store:&Path, Changes:&[Type])")
-					|| Text.contains("pub fn Read(Store:&Path) -> Result<Vec<Type>");
+				let Hand = Text.contains("\npub fn Write(Store:&Path, Rows:&[Type])")
+					|| Text.contains("\npub fn Write(Store:&Path, Changes:&[Type])")
+					|| Text.contains("\npub fn Read(Store:&Path) -> Result<Vec<Type>");
 
 				if Hand {
 					Out.push(One(
