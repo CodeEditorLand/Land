@@ -29,6 +29,8 @@
 	dead_code
 )]
 
+use FactoryMacro::T;
+
 use std::{fmt, path::Path};
 
 pub mod Rust;
@@ -71,13 +73,16 @@ pub fn Fn(Path:&Path) -> Result<Summary::Type, Fault> {
 		return Err(Fault::Missing(Path.display().to_string()));
 	}
 
-	let Text = std::fs::read_to_string(Path)
-		.map_err(|Each| Fault::Read(format!("{}: {Each}", Path.display())))?;
+	let Text = T!(
+		std::fs::read_to_string(Path) |> Context(Path.display())
+	)
+	.map_err(Fault::Read)?;
 
-	let Extension = Path
-		.extension()
-		.map(|Each| Each.to_string_lossy().to_lowercase())
-		.unwrap_or_default();
+	let Extension = T!(
+		Path.extension()
+			|> Map(|Each| Each.to_string_lossy().to_lowercase())
+			|> Default
+	);
 
 	match Extension.as_str() {
 		"rs" => Rust::Fn(&Text),

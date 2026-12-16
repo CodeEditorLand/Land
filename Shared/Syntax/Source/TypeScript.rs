@@ -18,6 +18,7 @@
 //! - A silent `.tsx` fallback: the second attempt is explicit in the code, so a
 //!   file that only parses as JSX is visible rather than quietly reinterpreted.
 
+use FactoryMacro::T;
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{Declaration, Statement};
 use oxc_parser::Parser;
@@ -72,7 +73,7 @@ fn Collect(Body:&[Statement<'_>], Text:&str) -> Summary::Type {
 		match Each {
 			Statement::ImportDeclaration(One) => {
 				Imports.push(
-					One.source.value.as_str().unwrap_or_default().to_string(),
+					T!(One.source.value.as_str() |> Default |> Genic),
 				);
 			},
 

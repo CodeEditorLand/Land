@@ -38,6 +38,7 @@
 
 #![allow(non_snake_case, dead_code, unused_variables)]
 use proc_macro::TokenStream;
+use FactoryMacro::T;
 use syn::{
 	Ident,
 	LitStr,
@@ -603,8 +604,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 		}
 	});
 
-	let Allow_Names:Vec<String> =
-		Allow.iter().map(|Each| Each.to_string()).collect();
+	let Allow_Names:Vec<String> = T!(Texted_List(Allow));
 
 	fn Pascal(Name:&str) -> String {
 		let mut Chars = Name.chars();
@@ -1019,7 +1019,7 @@ pub fn Use(Input:TokenStream) -> TokenStream {
 
 			let Tool:LitStr = Stream.parse()?;
 
-			let _Comma:Option<syn::Token![,]> = Stream.parse().ok();
+			let _Comma:Option<syn::Token![,]> = T!(Stream.parse() |> Ok);
 
 			let Crate:LitStr = Stream.parse()?;
 
@@ -1195,7 +1195,7 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 			continue;
 		}
 
-		let Name = match Directory.file_name().and_then(|Each| Each.to_str()) {
+		let Name = match T!(Name(Directory)) {
 			Some(Each) => Each.to_string(),
 
 			None => continue,

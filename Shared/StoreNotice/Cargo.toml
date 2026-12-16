@@ -9,6 +9,7 @@ path = "Source/Library.rs"
 proc-macro = true
 
 [dependencies]
+FactoryMacro = { path = "../Factory/Macro" }
 proc-macro2 = { workspace = true }
 quote = { workspace = true }
 syn = { workspace = true }
