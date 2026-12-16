@@ -3,9 +3,9 @@
 # Store - Decisions
 
 revision: `working-tree`
-digest: `36414369f99fa020e0d235d4edb150e7ef098b50de73a982831dc8e7eb742ed7`
+digest: `df1838234cd4d901add285574d6013feb2b2fe377f0c448e398f1aa5880db115`
 
 | Id | Subject | Kind | Why | Gate |
 |---|---|---|---|---|
-| Enclosing-Enums | Shared/Store::State | Mapping | State/Delta replay is the document edit flow,<br>mapped from textfiles.ts and textModel.ts | cargo test -p Store --test DocumentState |
-| Rest-Services-Wave | Shared/Store::Service | Waiver | the Service fact is derived by Rest; the store holds the rows,<br>not the scanner | cargo test -p Rest --test Model |
+| Enclosing-Enums | Shared/Store::State | Mapping | State/Delta replay is the document edit flow, mapped from textfiles.ts and textModel.ts | cargo test -p Store --test DocumentState |
+| Rest-Services-Wave | Shared/Store::Service | Waiver | the Service fact is derived by Rest; the store holds the rows, not the scanner | cargo test -p Rest --test Model |

@@ -3,7 +3,7 @@
 # Store - Require
 
 revision: `working-tree`
-digest: `a5498b66b529b69c6565bd19d476e3f3ddc8d0ff1e264e651929e2a3aa4bd5f6`
+digest: `cd6363b8e823fbc74cba8fa77a18c7559c59016da55a9618ebb21dac0fd0dacc`
 
 | Kind | Name | Version | Why | Probe | Installers |
 |---|---|---|---|---|---|
@@ -11,5 +11,5 @@ digest: `a5498b66b529b69c6565bd19d476e3f3ddc8d0ff1e264e651929e2a3aa4bd5f6`
 | Binary | git |  | submodule state is part of what an update leaves behind | ["git","--version"] | ["linux=sudo apt install -y git","macos=brew install git","windows=winget install Git.Git"] |
 | Binary | node |  | runs the update pass | ["node","--version"] | ["linux=sudo apt install -y nodejs","macos=brew install node","windows=winget install OpenJS.NodeJS"] |
 | Binary | pnpm |  | installs the npm workspace and global tooling | ["pnpm","--version"] | ["linux=npm install -g pnpm","macos=brew install pnpm","windows=npm install -g pnpm"] |
-| Package | cargo-edit | 0.13 | provides `cargo upgrade`,<br>the availability layer for Cargo | ["cargo","upgrade","--version"] | [] |
+| Package | cargo-edit | 0.13 | provides `cargo upgrade`, the availability layer for Cargo | ["cargo","upgrade","--version"] | [] |
 | Package | npm-check-updates | 18 | proposes the newest npm release (the 'ncu' command) | ["ncu","--version"] | [] |

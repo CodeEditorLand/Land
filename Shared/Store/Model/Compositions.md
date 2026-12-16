@@ -3,9 +3,9 @@
 # Store - Compositions
 
 revision: `working-tree`
-digest: `7ff22d0a4d7bf9ecc88eb5749cf2fc5484e9fdd5c0a61187053e12ffbad560f5`
+digest: `8241bc9db3d953e40312bbd4a6c705e4089a4804815c4510c24de01a0eb77f8f`
 
 | Id | Capabilities |
 |---|---|
-| Desktop+Sky | CommandRelay,<br>Window,<br>DocumentService |
+| Desktop+Sky | CommandRelay, Window, DocumentService |
 | Headless | DocumentService |

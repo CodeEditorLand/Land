@@ -3,15 +3,15 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `c80599d59af4fcbfb21182ffa1fc3932ad506c0998421795dffe8f147fcd1782`
+digest: `b21460eb01bf77395aa5cb0c54564971e3abd5b6eb4e98811df290d6fdc35827`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
-| Cascade::Run | Store | Reduce | Rail,<br>Capability,<br>Composition,<br>Route,<br>Selection,<br>Subscription,<br>Manifest | Rail,<br>Touch,<br>Reduction,<br>Manifest,<br>Diagnostic |
-| Check::Run | Store | Reduce | Rail,<br>Capability,<br>Composition,<br>Route,<br>Selection,<br>Subscription,<br>Manifest | Diagnostic |
-| Feature::Derive | Store | Derive | Capability,<br>Route,<br>Schema | Feature,<br>Reduction |
-| Keys::Collect | Store | Derive | Capability,<br>Composition,<br>Route,<br>Reducer,<br>Feature,<br>Check,<br>Requirement,<br>Subscription | Keys,<br>Reduction |
-| Manifest::Derive_From_Rails | Store | Reduce | Rail,<br>Capability,<br>Route,<br>Composition | Manifest |
-| Rail::Reduce | Store | Reduce | Rail,<br>Capability,<br>Composition,<br>Route,<br>Selection | Rail,<br>Touch,<br>Reduction |
-| Rest/Model | Rest | Derive | Service,<br>Channel,<br>Schema,<br>Proxy,<br>Condition,<br>Command | Requirement,<br>Receipt,<br>Model |
-| Rest/Scan | Rest | Derive | Source | Service,<br>Channel,<br>Schema,<br>Proxy,<br>Condition,<br>Command |
+| Cascade::Run | Store | Reduce | Rail,Capability,Composition,Route,Selection,Subscription,Manifest | Rail,Touch,Reduction,Manifest,Diagnostic |
+| Check::Run | Store | Reduce | Rail,Capability,Composition,Route,Selection,Subscription,Manifest | Diagnostic |
+| Feature::Derive | Store | Derive | Capability,Route,Schema | Feature,Reduction |
+| Keys::Collect | Store | Derive | Capability,Composition,Route,Reducer,Feature,Check,Requirement,Subscription | Keys,Reduction |
+| Manifest::Derive_From_Rails | Store | Reduce | Rail,Capability,Route,Composition | Manifest |
+| Rail::Reduce | Store | Reduce | Rail,Capability,Composition,Route,Selection | Rail,Touch,Reduction |
+| Rest/Model | Rest | Derive | Service,Channel,Schema,Proxy,Condition,Command | Requirement,Receipt,Model |
+| Rest/Scan | Rest | Derive | Source | Service,Channel,Schema,Proxy,Condition,Command |

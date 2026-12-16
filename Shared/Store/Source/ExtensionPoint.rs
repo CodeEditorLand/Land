@@ -36,3 +36,53 @@ crate::Family! {
 	},
 	Message: "every extension point names its id, owner, module and line",
 }
+
+/// Replace the extension-point table with the records one derivation produced
+/// and record the scan counters in the projection's metadata row.
+pub fn Write_With(
+	Store:&std::path::Path,
+
+	Rows:&[Type],
+
+	Scanned:usize,
+
+	Skipped:usize,
+
+	Derivation:&str,
+
+	Projection:&str,
+) -> Result<usize, String> {
+	let Count = Write(Store, Rows)?;
+
+	let Inner = crate::Open::Write(Store)?;
+
+	let Write_Txn = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+
+	{
+		let Metadata = serde_json::json!({
+			"Schema":SCHEMA,
+			"Scope":"global",
+			"Derivation":Derivation,
+			"Projection":Projection,
+			"Scanned":Scanned,
+			"Skipped":Skipped,
+		});
+
+		let MetadataBytes =
+			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
+
+		let mut Meta = Write_Txn
+			.open_table(crate::Table::Metadata)
+			.map_err(|Each| format!("{Each}"))?;
+
+		Meta.insert(
+			crate::Table::Metadata_For(Projection).as_str(),
+			MetadataBytes.as_slice(),
+		)
+		.map_err(|Each| format!("{Each}"))?;
+	}
+
+	Write_Txn.commit().map_err(|Each| format!("{Each}"))?;
+
+	Ok(Count)
+}
