@@ -18,6 +18,7 @@
 //! - A language guessed from content: the language is stated, because a summary
 //!   that is unsure what it read is not evidence.
 
+use FactoryMacro::T;
 use serde::{Deserialize, Serialize};
 
 /// One declaration.
@@ -64,6 +65,6 @@ impl Type {
 
 	/// How many declarations of one kind the file contains.
 	pub fn Count(&self, Kind:&str) -> usize {
-		self.Items.iter().filter(|Each| Each.Kind == Kind).count()
+		T!(Counted(self.Items, |Each| Each.Kind == Kind))
 	}
 }
