@@ -26,7 +26,6 @@ use std::{
 	path::{Path, PathBuf},
 };
 
-use FactoryMacro::T;
 use proc_macro2::{Ident, Span, TokenStream};
 use quote::quote;
 

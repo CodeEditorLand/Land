@@ -21,7 +21,6 @@
 
 use std::path::Path;
 
-use FactoryMacro::T;
 use redb::ReadableDatabase;
 
 use crate::{Publish::Published, Table};

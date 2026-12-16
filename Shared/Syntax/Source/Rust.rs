@@ -20,7 +20,6 @@
 //!   kept as written (`crate::a::b`), because a consumer resolves paths, not
 //!   prose.
 
-use FactoryMacro::T;
 use syn::{Item, UseTree};
 
 use crate::{Fault, Summary};

@@ -31,7 +31,8 @@
 
 use std::{fmt, path::Path};
 
-use FactoryMacro::T;
+#[macro_use]
+extern crate FactoryMacro;
 
 pub mod Rust;
 

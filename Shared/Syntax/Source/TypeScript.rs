@@ -18,7 +18,6 @@
 //! - A silent `.tsx` fallback: the second attempt is explicit in the code, so a
 //!   file that only parses as JSX is visible rather than quietly reinterpreted.
 
-use FactoryMacro::T;
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{Declaration, Statement};
 use oxc_parser::Parser;

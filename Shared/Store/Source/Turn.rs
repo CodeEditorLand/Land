@@ -9,7 +9,6 @@
 //!
 //! Declared through `Family!` (`Projection: "turns"`).
 
-use FactoryMacro::T;
 
 Family! {
 

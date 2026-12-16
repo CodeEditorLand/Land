@@ -20,7 +20,6 @@
 
 use std::path::Path;
 
-use FactoryMacro::T;
 use redb::ReadableDatabase;
 
 use crate::{Ask, Claim, Publish, Service, Table};

@@ -21,7 +21,6 @@
 
 use std::path::Path;
 
-use FactoryMacro::T;
 
 /// One candidate transition.
 pub struct Row {

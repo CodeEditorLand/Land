@@ -22,7 +22,6 @@
 
 use std::path::Path;
 
-use FactoryMacro::T;
 
 /// Evaluate one key to its value text.
 pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {

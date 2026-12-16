@@ -22,7 +22,6 @@
 //! - `Compiled: true` without a feature: a capability that cannot be cfg-gated
 //!   is refused rather than silently runtime-gated.
 
-use FactoryMacro::T;
 
 Family! {
 

@@ -38,7 +38,8 @@
 
 #![allow(non_snake_case, dead_code, unused_variables)]
 use proc_macro::TokenStream;
-use FactoryMacro::T;
+#[macro_use]
+extern crate FactoryMacro;
 use syn::{
 	Ident,
 	LitStr,

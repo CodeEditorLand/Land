@@ -15,7 +15,6 @@
 //! - A state family without a name or a module.
 //! - A state family with no members.
 
-use FactoryMacro::T;
 
 Family! {
 

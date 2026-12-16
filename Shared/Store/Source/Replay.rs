@@ -18,7 +18,6 @@
 
 use std::path::Path;
 
-use FactoryMacro::T;
 
 /// The state digest and the inputs it was reduced from.
 pub struct State {

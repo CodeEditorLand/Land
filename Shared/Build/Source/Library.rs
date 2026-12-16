@@ -21,7 +21,8 @@
 
 use std::path::{Path, PathBuf};
 
-use FactoryMacro::T;
+#[macro_use]
+extern crate FactoryMacro;
 use Store::{Model, Requirement};
 
 /// One requirement of the build system, declared with its gate.

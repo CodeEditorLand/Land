@@ -34,7 +34,6 @@ use std::{
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
-use FactoryMacro::T;
 
 static ENABLED:AtomicI8 = AtomicI8::new(-1);
 

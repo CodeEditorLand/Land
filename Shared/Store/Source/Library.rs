@@ -26,6 +26,9 @@
 )]
 
 #[macro_use]
+extern crate FactoryMacro;
+
+#[macro_use]
 pub mod Family;
 
 pub mod Address;

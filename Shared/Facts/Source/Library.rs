@@ -26,7 +26,8 @@
 
 use proc_macro::TokenStream;
 use quote::quote;
-use FactoryMacro::T;
+#[macro_use]
+extern crate FactoryMacro;
 use syn::{
 	LitStr,
 	parse::{Parse, ParseStream},

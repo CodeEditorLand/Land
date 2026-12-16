@@ -14,7 +14,6 @@
 //! - A round without an input digest or a state hash.
 //! - Round 0 (rounds count from 1).
 
-use FactoryMacro::T;
 
 Family! {
 

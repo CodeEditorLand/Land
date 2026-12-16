@@ -20,7 +20,6 @@
 
 use std::path::Path;
 
-use FactoryMacro::T;
 
 /// Verify one binary against one composition's manifest; returns (clean, text).
 pub fn Fn(

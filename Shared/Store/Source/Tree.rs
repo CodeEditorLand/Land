@@ -24,7 +24,6 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
-use FactoryMacro::T;
 
 Family! {
 

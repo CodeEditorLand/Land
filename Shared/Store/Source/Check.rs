@@ -23,7 +23,6 @@
 
 use std::path::Path;
 
-use FactoryMacro::T;
 use redb::{ReadableDatabase, ReadableTable};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};

@@ -5,7 +5,6 @@
 
 use std::{sync::Mutex, time::Duration};
 
-use FactoryMacro::T;
 
 use crate::Telemetry;
 

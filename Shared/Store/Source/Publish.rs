@@ -29,7 +29,6 @@
 
 use std::path::Path;
 
-use FactoryMacro::T;
 use rayon::prelude::*;
 
 use crate::Table;

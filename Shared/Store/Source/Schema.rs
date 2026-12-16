@@ -21,7 +21,6 @@
 
 use std::path::Path;
 
-use FactoryMacro::T;
 use serde::{Deserialize, Serialize};
 
 use crate::Table;

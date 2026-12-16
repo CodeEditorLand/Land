@@ -18,7 +18,6 @@
 //! - A language guessed from content: the language is stated, because a summary
 //!   that is unsure what it read is not evidence.
 
-use FactoryMacro::T;
 use serde::{Deserialize, Serialize};
 
 /// One declaration.

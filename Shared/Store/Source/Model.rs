@@ -24,7 +24,6 @@
 
 use std::path::{Path, PathBuf};
 
-use FactoryMacro::T;
 use sha2::Digest as _;
 
 use crate::{Receipt, Requirement};

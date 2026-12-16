@@ -14,7 +14,6 @@
 //!
 //! - A reference without an id, a source or a family.
 
-use FactoryMacro::T;
 
 Family! {
 

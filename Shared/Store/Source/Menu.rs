@@ -12,7 +12,6 @@
 //!
 //! - A menu item without a command.
 
-use FactoryMacro::T;
 
 Family! {
 

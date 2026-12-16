@@ -26,7 +26,6 @@
 
 use std::path::Path;
 
-use FactoryMacro::T;
 use redb::ReadableTable;
 
 use crate::Table;

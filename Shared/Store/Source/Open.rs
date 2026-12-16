@@ -22,7 +22,6 @@
 
 use std::path::Path;
 
-use FactoryMacro::T;
 use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
 
 /// Open the store for writing (create when absent) in `SingleWriter` mode.

@@ -24,7 +24,6 @@
 
 use std::path::Path;
 
-use FactoryMacro::T;
 
 use crate::Table;
 

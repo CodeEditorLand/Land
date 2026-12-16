@@ -25,6 +25,9 @@
 //!
 //! - A second exporter: `Telemetry` is the one raw-HTTP OTLP path.
 
+#[macro_use]
+extern crate FactoryMacro;
+
 pub mod Telemetry;
 
 #[cfg(test)]
