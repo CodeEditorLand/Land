@@ -23,7 +23,7 @@ use crate::{
 	Piece::{Kind, Normalize, Piece},
 };
 
-pub mod Arguments;
+pub mod Argument;
 
 /// One step of a pipe: a name and its raw argument pieces.
 #[derive(Debug, Clone)]
@@ -239,7 +239,7 @@ fn Pipe(Cursor:&mut Cursor::Struct) -> Result<Vec<Step>, String> {
 		if let Some(Group) = Cursor.Eat_Group() {
 			match Group.Delimiter {
 				crate::Piece::Delimiter::Parenthesis => {
-					Argument = Arguments::Fn(&Group.Pieces);
+					Argument = crate::Block::Argument::Fn(&Group.Pieces);
 				},
 
 				_ => {
