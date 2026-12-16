@@ -55,7 +55,7 @@ fn the_shapes_emit_their_templates() {
 
 	assert!(Spanned.contains(". map_err ("), "{Spanned}");
 
-	assert!(Spanned.contains("format ! (\"{}: {}\", \"label\", Problem)"), "{Spanned}");
+	assert!(Spanned.contains("format ! (\"{}: {}\" , \"label\" , Problem)"), "{Spanned}");
 
 	let Keyed = Expand("Keyed(Table)");
 
