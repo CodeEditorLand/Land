@@ -28,7 +28,8 @@
 )]
 
 #[macro_use]
-extern crate FactoryMacro;
+#[path = "Template.rs"]
+mod Template;
 
 fn main() {
 	let Arguments:Vec<String> = std::env::args().skip(1).collect();

@@ -32,7 +32,7 @@
 use std::{fmt, path::Path};
 
 #[macro_use]
-extern crate FactoryMacro;
+pub mod Template;
 
 pub mod Rust;
 

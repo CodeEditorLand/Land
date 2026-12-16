@@ -24,9 +24,6 @@
 	unused_variables
 )] 
 
-#[macro_use]
-extern crate FactoryMacro;
-
 use Factory::Expand;
 use Lexicon::Piece::{Leaf, Piece};
 

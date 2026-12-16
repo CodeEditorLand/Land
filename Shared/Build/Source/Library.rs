@@ -22,7 +22,7 @@
 use std::path::{Path, PathBuf};
 
 #[macro_use]
-extern crate FactoryMacro;
+pub mod Template;
 use Store::{Model, Requirement};
 
 /// One requirement of the build system, declared with its gate.
