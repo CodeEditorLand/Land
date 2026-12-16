@@ -420,11 +420,13 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			crate::Feature::Write(Store, &Rows)?;
 
-			let Holes:Vec<&str> = Rows
-				.iter()
-				.filter(|Each| Each.Type.is_empty())
-				.map(|Each| Each.Id.as_str())
-				.collect();
+			let Holes:Vec<&str> = T!(
+				Rows
+					|> Iterate
+					|> Filtered(|Each| Each.Type.is_empty())
+					|> Map(|Each| Each.Id.as_str())
+					|> Collect
+			);
 
 			let Digest = crate::Model::Digest_Of(
 				&Rows
