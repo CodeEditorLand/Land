@@ -105,3 +105,34 @@ fn Defaults_Decl() -> Vec<Type> {
 		),
 	]
 }
+
+/// Derive the `Cfg` subscriptions mechanically: one per compiled capability
+/// (`land_cap_<Feature>` on rail `Capability/<Id>`), plus the authored
+/// non-`Cfg` rows (projection subscribers and the like).
+pub fn Derive(Capabilities:&[crate::Capability::Type]) -> Vec<Type> {
+	let mut Out:Vec<Type> =
+		Defaults().into_iter().filter(|Each| Each.Consumer != "Cfg").collect();
+
+	for Cap in Capabilities {
+		if !Cap.Compiled || Cap.Feature.is_empty() {
+			continue;
+		}
+
+		let Id = format!("cfg:{}", Cap.Id);
+
+		if Out.iter().any(|Each| Each.Id == Id) {
+			continue;
+		}
+
+		Out.push(Type {
+			Id,
+			Rail:format!("Capability/{}", Cap.Id),
+			Consumer:String::from("Cfg"),
+			Detail:format!("land_cap_{}", Cap.Feature),
+		});
+	}
+
+	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+
+	Out
+}

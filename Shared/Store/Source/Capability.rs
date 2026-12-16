@@ -150,3 +150,98 @@ fn Defaults_Decl() -> Vec<Type> {
 		},
 	]
 }
+
+/// Derive capabilities from the source trees, keeping the authored rows as
+/// overrides: every tree without an authored capability becomes one
+/// (`Compiled: false` until a composition selects it; `Tokens` derived from
+/// the tree's distinctive ids).
+pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+	let Trees = crate::Tree::Read(Store).unwrap_or_default();
+
+	let mut Out:Vec<Type> = Defaults();
+
+	for Tree in &Trees {
+		let Id = Id_Of(&Tree.Id);
+
+		if Out.iter().any(|Each| Each.Id == Id) {
+			continue;
+		}
+
+		Out.push(Type {
+			Id,
+			Provided_By:Tree.Element.clone(),
+			Compiled:false,
+			Feature:Tree.Id.replace('-', "_"),
+			Tree:Tree.Id.clone(),
+			Tokens:Tokens_Of(Store, Tree),
+		});
+	}
+
+	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+
+	Ok(Out)
+}
+
+/// The capability id for a tree id: each `-`/`_` part capitalised.
+fn Id_Of(Tree:&str) -> String {
+	let mut Out = String::new();
+
+	for Part in Tree.split(['-', '_']) {
+		let mut Chars = Part.chars();
+
+		if let Some(First) = Chars.next() {
+			Out.extend(First.to_uppercase());
+
+			Out.push_str(Chars.as_str());
+		}
+	}
+
+	Out
+}
+
+fn Add_Token(Tokens:&mut std::collections::BTreeSet<String>, Token:&str) {
+	if Token.len() >= 4 && !Token.chars().any(|Each| Each.is_whitespace()) {
+		Tokens.insert(Token.to_string());
+	}
+}
+
+/// Distinctive tokens of one tree: service ids and symbols, channel, proxy and
+/// command ids that occur under its prefixes (length >= 4, no whitespace,
+/// capped at 16).
+fn Tokens_Of(Store:&std::path::Path, Tree:&crate::Tree::Type) -> Vec<String> {
+	let Owned = |Module:&str| {
+		Tree.Prefixes
+			.iter()
+			.any(|Prefix| Module == Prefix || Module.starts_with(&format!("{Prefix}/")))
+	};
+
+	let mut Tokens:std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+
+	for Each in crate::Service::Read(Store).unwrap_or_default() {
+		if Owned(&Each.Module) {
+			Add_Token(&mut Tokens, &Each.Id);
+
+			Add_Token(&mut Tokens, &Each.Symbol);
+		}
+	}
+
+	for Each in crate::Channel::Read(Store).unwrap_or_default() {
+		if Owned(&Each.Module) {
+			Add_Token(&mut Tokens, &Each.Id);
+		}
+	}
+
+	for Each in crate::Proxy::Read(Store).unwrap_or_default() {
+		if Owned(&Each.Module) {
+			Add_Token(&mut Tokens, &Each.Id);
+		}
+	}
+
+	for Each in crate::Command::Read(Store).unwrap_or_default() {
+		if Owned(&Each.Module) {
+			Add_Token(&mut Tokens, &Each.Id);
+		}
+	}
+
+	Tokens.into_iter().take(16).collect()
+}
