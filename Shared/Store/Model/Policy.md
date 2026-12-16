@@ -3,8 +3,8 @@
 # Store - Policy
 
 revision: `working-tree`
-digest: `62d8f182e78a606316baa2afd96df67e033c76ce1d3758b4c08f089ed02a6dc3`
+digest: `1a5cf39344b827d1d57b40d19de65cd3958e6edce7735023c394f0a908275bf1`
 
 | Id | Version | Mode | Roots | Digest |
-|---|---|---|---|---|
-| Policy | 1 | defined | [".","Element"] | f6693053805b2c450989de8a9b23051475602eb99b0c621be915bfe29e4017eb |
+|---|---:|---|---|---|
+| `Policy` | 1 | `defined` | `[".","Element"]` | `f6693053805b2c450989de8a9b23051475602eb99b0c621be915bfe29e4017eb` |

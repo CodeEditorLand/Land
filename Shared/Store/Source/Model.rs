@@ -47,10 +47,39 @@ pub fn Render(
 
 	Body.push_str(&format!("| {} |\n", Headers.join(" | ")));
 
-	Body.push_str(&format!(
-		"|{}|\n",
-		Headers.iter().map(|_| "---").collect::<Vec<_>>().join("|")
-	));
+	// A column whose cells are all numbers is right-aligned; every other
+	// column is left-aligned. GitHub reads the alignment from the separator.
+	let Align:Vec<&str> = Headers
+		.iter()
+		.enumerate()
+		.map(|(Index, _)| {
+			let mut Numeric = false;
+
+			let All = !Rows.is_empty()
+				&& Rows.iter().all(|Row| {
+					let Cell =
+						Row.get(Index).map(String::as_str).unwrap_or("").trim();
+
+					if Cell.is_empty() || Cell == "-" {
+						return true;
+					}
+
+					let Number = Cell.parse::<f64>().is_ok();
+
+					Numeric |= Number;
+
+					Number
+				});
+
+			match All && Numeric {
+				true => "---:",
+
+				false => "---",
+			}
+		})
+		.collect();
+
+	Body.push_str(&format!("|{}|\n", Align.join("|")));
 
 	for Row in Rows {
 		let Cells:Vec<String> = Row
@@ -81,7 +110,32 @@ pub fn Render(
 					false => Flat,
 				};
 
-				Text.replace('|', "\\|")
+				if Text.is_empty() {
+					return String::from("-");
+				}
+
+				// A code-like cell (an identifier, path, expression or
+				// scalar - no whitespace) is rendered as inline code so
+				// GitHub shows it in monospace; prose stays plain. A `<br>`
+				// always stays outside the code span.
+				let Escaped = Text.replace('|', "\\|");
+
+				let Code_Cell = !Escaped.chars().any(char::is_whitespace)
+					&& !Escaped
+						.chars()
+						.all(|Each| {
+							Each.is_ascii_digit() || Each == '.' || Each == '-'
+						});
+
+				match Code_Cell {
+					true => Escaped
+						.split("<br>")
+						.map(Code)
+						.collect::<Vec<_>>()
+						.join("<br>"),
+
+					false => Escaped,
+				}
 			})
 			.collect();
 
@@ -94,6 +148,35 @@ pub fn Render(
 		"<!-- {Mark} -->\n\n# {Element} - {Title}\n\nrevision: \
 		 `{Revision}`\ndigest: `{Digest}`\n\n{Body}"
 	)
+}
+
+/// Render one cell segment as inline code, choosing a backtick delimiter
+/// longer than any backtick run inside the text so the span cannot close
+/// early (CommonMark strips one space of padding).
+fn Code(Text:&str) -> String {
+	let mut Longest = 0usize;
+
+	let mut Run = 0usize;
+
+	for Each in Text.chars() {
+		if Each == '`' {
+			Run += 1;
+
+			Longest = Longest.max(Run);
+		} else {
+			Run = 0;
+		}
+	}
+
+	let Delimiter = "`".repeat(Longest + 1);
+
+	let Pad = match Text.starts_with('`') || Text.ends_with('`') {
+		true => " ",
+
+		false => "",
+	};
+
+	format!("{Delimiter}{Pad}{Text}{Pad}{Delimiter}")
 }
 
 /// One column of a projection: the header and a template with `{Field}`

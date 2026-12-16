@@ -3,18 +3,18 @@
 # Build - Requirements
 
 revision: `working-tree`
-digest: `bcfad8dd88d2ea10a570f85c2ff9387c68f2f4caa9b7943f112a7d1077cefec3`
+digest: `3c0d43794cb32920cfccc2647bedc4a0790f6d252e856f4476bff28735d8854c`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
-| Bypass_Wedged_Cache | Build/cargo | Cache_Does_Not_Stall | Declared | review |
-| Rerun_If_Changed | Build/build.rs | Store_Reads_Are_Tracked | Declared | cargo test -p Build |
-| Staging_Swap | Element/Rest::Server | Killed_Build_Leaves_Previous_Tree | Declared | cargo test -p Rest --test Server |
-| Deterministic_Emitter | Shared/Store::Derive | Tokens_And_Text_Agree | Declared | the_projection_says_what_the_macro_says |
-| No_JSON_Facts | Build/facts | Facts_Live_In_Redb | Declared | cargo test -p Build |
-| Per_Projection_Metadata | Build/metadata | Metadata_Keyed_By_Projection | Declared | service_metadata_is_keyed_by_projection |
-| Rails_Are_Build_Input | Element/Mountain/Build.rs | Cfg_From_Rails | Declared | cargo test -p Build |
-| Mountain_Routes_From_Store | Element/Mountain/Command | Registration_From_Route_Records | Declared | cargo test -p Build |
-| Mountain_Commands_Derived | Element/Mountain/Command | No_Literal_Command_Ids | Declared | cargo test -p Build |
-| One_Way_Dependencies | Build/workspace | Shared_Depends_On_No_Element | Declared | cargo test -p Build |
-| No_Scripts | Build/languages | Rust_Only | Declared | cargo test -p Build |
+| `Bypass_Wedged_Cache` | `Build/cargo` | `Cache_Does_Not_Stall` | `Declared` | `review` |
+| `Rerun_If_Changed` | `Build/build.rs` | `Store_Reads_Are_Tracked` | `Declared` | cargo test -p Build |
+| `Staging_Swap` | `Element/Rest::Server` | `Killed_Build_Leaves_Previous_Tree` | `Declared` | cargo test -p Rest --test Server |
+| `Deterministic_Emitter` | `Shared/Store::Derive` | `Tokens_And_Text_Agree` | `Declared` | `the_projection_says_what_the_macro_says` |
+| `No_JSON_Facts` | `Build/facts` | `Facts_Live_In_Redb` | `Declared` | cargo test -p Build |
+| `Per_Projection_Metadata` | `Build/metadata` | `Metadata_Keyed_By_Projection` | `Declared` | `service_metadata_is_keyed_by_projection` |
+| `Rails_Are_Build_Input` | `Element/Mountain/Build.rs` | `Cfg_From_Rails` | `Declared` | cargo test -p Build |
+| `Mountain_Routes_From_Store` | `Element/Mountain/Command` | `Registration_From_Route_Records` | `Declared` | cargo test -p Build |
+| `Mountain_Commands_Derived` | `Element/Mountain/Command` | `No_Literal_Command_Ids` | `Declared` | cargo test -p Build |
+| `One_Way_Dependencies` | `Build/workspace` | `Shared_Depends_On_No_Element` | `Declared` | cargo test -p Build |
+| `No_Scripts` | `Build/languages` | `Rust_Only` | `Declared` | cargo test -p Build |

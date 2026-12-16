@@ -3,11 +3,11 @@
 # Store - Subscriptions
 
 revision: `working-tree`
-digest: `0dec734ba6c80d6b75659e0e843ae1c8df158da56eecbebf3f076f14c14fd5e7`
+digest: `876e6fce780fc38a604fc74a872d961e74c46af9451ee4f7ed2b6a22601d6d1e`
 
 | Id | Rail | Consumer | Detail |
 |---|---|---|---|
-| cfg:CommandRelay | Capability/CommandRelay | Cfg | land_cap_command_relay |
-| cfg:DocumentService | Capability/DocumentService | Cfg | land_cap_document_service |
-| cfg:Window | Capability/Window | Cfg | land_cap_window |
-| projection:Rails | Capability/CommandRelay | Projection | Rails.md |
+| `cfg:CommandRelay` | `Capability/CommandRelay` | `Cfg` | `land_cap_command_relay` |
+| `cfg:DocumentService` | `Capability/DocumentService` | `Cfg` | `land_cap_document_service` |
+| `cfg:Window` | `Capability/Window` | `Cfg` | `land_cap_window` |
+| `projection:Rails` | `Capability/CommandRelay` | `Projection` | `Rails.md` |

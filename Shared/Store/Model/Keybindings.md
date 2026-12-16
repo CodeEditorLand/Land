@@ -3,186 +3,186 @@
 # Store - Keybindings
 
 revision: `working-tree`
-digest: `ad6c5d78ccad1e6603cf7c7d8744cbf32b869466c19f86bc018e2717ab74ced7`
+digest: `a81f38c002195651e297e3351ebddcdbd8955308cf3930fdd706aede27358961`
 
 | Command | Key | When | Platform | Module | Line |
-|---|---|---|---|---|---|
-| breadcrumbs.focusNext | KeyCode.RightArrow | ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,<br>BreadcrumbsControl.CK_BreadcrumbsActive) |  | vs/workbench/browser/parts/editor/breadcrumbsControl.ts | 993 |
-| breadcrumbs.focusNextWithPicker | KeyMod.CtrlCmd \| KeyCode.RightArrow | ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,<br>BreadcrumbsControl.CK_BreadcrumbsActive,<br>WorkbenchListFocusContextKey) |  | vs/workbench/browser/parts/editor/breadcrumbsControl.ts | 1033 |
-| breadcrumbs.focusPrevious | KeyCode.LeftArrow | ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,<br>BreadcrumbsControl.CK_BreadcrumbsActive) |  | vs/workbench/browser/parts/editor/breadcrumbsControl.ts | 1013 |
-| breadcrumbs.focusPreviousWithPicker | KeyMod.CtrlCmd \| KeyCode.LeftArrow | ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,<br>BreadcrumbsControl.CK_BreadcrumbsActive,<br>WorkbenchListFocusContextKey) |  | vs/workbench/browser/parts/editor/breadcrumbsControl.ts | 1051 |
-| breadcrumbs.revealFocused | KeyCode.Space | ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,<br>BreadcrumbsControl.CK_BreadcrumbsActive) |  | vs/workbench/browser/parts/editor/breadcrumbsControl.ts | 1085 |
-| breadcrumbs.revealFocusedFromTreeAside | KeyMod.CtrlCmd \| KeyCode.Enter | ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,<br>BreadcrumbsControl.CK_BreadcrumbsActive,<br>WorkbenchListFocusContextKey) |  | vs/workbench/browser/parts/editor/breadcrumbsControl.ts | 1118 |
-| breadcrumbs.selectEditor | KeyCode.Escape | ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,<br>BreadcrumbsControl.CK_BreadcrumbsActive) |  | vs/workbench/browser/parts/editor/breadcrumbsControl.ts | 1101 |
-| breadcrumbs.selectFocused | KeyCode.Enter | ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,<br>BreadcrumbsControl.CK_BreadcrumbsActive) |  | vs/workbench/browser/parts/editor/breadcrumbsControl.ts | 1069 |
-| breadcrumbs.toggleToOn | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.Period | ContextKeyExpr.not('config.breadcrumbs.enabled') |  | vs/workbench/browser/parts/editor/breadcrumbsControl.ts | 973 |
-| closeQuickDiff | KeyCode.Escape | ContextKeyExpr.and(isQuickDiffVisible) |  | vs/workbench/contrib/scm/browser/quickDiffWidget.ts | 941 |
-| closeReferenceSearch | KeyCode.Escape | ContextKeyExpr.and(PeekContext.inPeekEditor,<br>ContextKeyExpr.not('config.editor.stablePeek')) |  | vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts | 366 |
-| copyActiveEditor | 0 | EditorContextKeys.editorTextFocus |  | vs/workbench/browser/parts/editor/editorCommands.ts | 202 |
-| cursorWordAccessibilityLeft | KeyMod.CtrlCmd \| KeyCode.LeftArrow | ContextKeyExpr.and(EditorContextKeys.textInputFocus,<br>CONTEXT_ACCESSIBILITY_MODE_ENABLED,<br>IsWindowsContext,<br>ContextKeyExpr.equals(FocusedViewContext.key,<br>OUTPUT_VIEW_ID)) |  | vs/workbench/contrib/output/browser/output.contribution.ts | 855 |
-| cursorWordAccessibilityLeftSelect | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.LeftArrow | ContextKeyExpr.and(EditorContextKeys.textInputFocus,<br>CONTEXT_ACCESSIBILITY_MODE_ENABLED,<br>IsWindowsContext,<br>ContextKeyExpr.equals(FocusedViewContext.key,<br>OUTPUT_VIEW_ID)) |  | vs/workbench/contrib/output/browser/output.contribution.ts | 861 |
-| cursorWordAccessibilityRight | KeyMod.CtrlCmd \| KeyCode.RightArrow | ContextKeyExpr.and(EditorContextKeys.textInputFocus,<br>CONTEXT_ACCESSIBILITY_MODE_ENABLED,<br>IsWindowsContext,<br>ContextKeyExpr.equals(FocusedViewContext.key,<br>OUTPUT_VIEW_ID)) |  | vs/workbench/contrib/output/browser/output.contribution.ts | 867 |
-| cursorWordAccessibilityRightSelect | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.RightArrow | ContextKeyExpr.and(EditorContextKeys.textInputFocus,<br>CONTEXT_ACCESSIBILITY_MODE_ENABLED,<br>IsWindowsContext,<br>ContextKeyExpr.equals(FocusedViewContext.key,<br>OUTPUT_VIEW_ID)) |  | vs/workbench/contrib/output/browser/output.contribution.ts | 873 |
-| debug.enableOrDisableBreakpoint | undefined | EditorContextKeys.editorTextFocus |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 809 |
-| debug.installAdditionalDebuggers | undefined | undefined |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 972 |
-| debug.openBreakpointToSide | KeyMod.CtrlCmd \| KeyCode.Enter | CONTEXT_BREAKPOINTS_FOCUSED |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 1060 |
-| debug.openView | KeyCode.F5 | CONTEXT_DEBUGGERS_AVAILABLE.toNegated() |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 1165 |
-| debug.removeBreakpoint | KeyCode.Delete | ContextKeyExpr.and(CONTEXT_BREAKPOINTS_FOCUSED,<br>CONTEXT_BREAKPOINT_INPUT_FOCUSED.toNegated()) |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 947 |
-| debug.removeWatchExpression | KeyCode.Delete | ContextKeyExpr.and(CONTEXT_WATCH_EXPRESSIONS_FOCUSED,<br>CONTEXT_EXPRESSION_SELECTED.toNegated()) |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 888 |
-| debug.renameWatchExpression | KeyCode.F2 | CONTEXT_WATCH_EXPRESSIONS_FOCUSED |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 833 |
-| debug.setVariable | KeyCode.F2 | CONTEXT_VARIABLES_FOCUSED |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 868 |
-| debug.toggleBreakpoint | KeyCode.Space | ContextKeyExpr.and(CONTEXT_BREAKPOINTS_FOCUSED,<br>InputFocusedContext.toNegated()) |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 791 |
-| deleteFile | KeyCode.Delete | ContextKeyExpr.and(FilesExplorerFocusCondition,<br>ExplorerResourceMoveableToTrash.toNegated()) |  | vs/workbench/contrib/files/browser/fileActions.contribution.ts | 91 |
-| deleteFile | KeyMod.Shift \| KeyCode.Delete | FilesExplorerFocusCondition |  | vs/workbench/contrib/files/browser/fileActions.contribution.ts | 80 |
-| diffEditor.viewMode.inlineTemporary | undefined | undefined |  | vs/workbench/browser/parts/editor/diffEditorCommands.ts | 98 |
-| editor.action.hideEmptyEditorHint | KeyCode.Escape | ContextKeyExpr.and(EmptyEditorHintVisible,<br>EditorContextKeys.editorTextFocus,<br>EditorContextKeys.hasNonEmptySelection.toNegated(),<br>EditorContextKeys.hasMultipleSelections.toNegated()) |  | vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHint.ts | 16 |
-| editor.action.pasteAsText | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyV | ChatContextKeys.inputHasFocus |  | vs/workbench/contrib/chat/browser/actions/chatCopyActions.ts | 220 |
-| editor.debug.action.toggleInlineBreakpoint | KeyMod.Shift \| KeyCode.F9 | EditorContextKeys.editorTextFocus |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 1037 |
-| editor.gotoNextSymbolFromResult.cancel | KeyCode.Escape | ctxHasSymbols |  | vs/editor/contrib/gotoSymbol/browser/symbolNavigation.ts | 172 |
-| execCopy | KeyMod.CtrlCmd \| KeyCode.KeyC | undefined |  | vs/workbench/contrib/codeEditor/electron-browser/inputClipboardActions.ts | 24 |
-| execCut | KeyMod.CtrlCmd \| KeyCode.KeyX | undefined |  | vs/workbench/contrib/codeEditor/electron-browser/inputClipboardActions.ts | 17 |
-| execPaste | KeyMod.CtrlCmd \| KeyCode.KeyV | undefined |  | vs/workbench/contrib/codeEditor/electron-browser/inputClipboardActions.ts | 31 |
-| explorer.openAndPassFocus | KeyCode.Enter | ContextKeyExpr.and(FilesExplorerFocusCondition,<br>ExplorerFolderContext.toNegated()) |  | vs/workbench/contrib/files/browser/fileCommands.ts | 122 |
-| filesExplorer.cancelCut | KeyCode.Escape | ContextKeyExpr.and(FilesExplorerFocusCondition,<br>ExplorerResourceCut) |  | vs/workbench/contrib/files/browser/fileActions.contribution.ts | 131 |
-| filesExplorer.copy | KeyMod.CtrlCmd \| KeyCode.KeyC | ContextKeyExpr.and(FilesExplorerFocusCondition,<br>ExplorerRootContext.toNegated()) |  | vs/workbench/contrib/files/browser/fileActions.contribution.ts | 112 |
-| filesExplorer.cut | KeyMod.CtrlCmd \| KeyCode.KeyX | ContextKeyExpr.and(FilesExplorerFocusCondition,<br>ExplorerRootContext.toNegated(),<br>ExplorerResourceWritableContext) |  | vs/workbench/contrib/files/browser/fileActions.contribution.ts | 103 |
-| filesExplorer.openFilePreserveFocus | KeyCode.Space | ContextKeyExpr.and(FilesExplorerFocusCondition,<br>ExplorerFolderContext.toNegated()) |  | vs/workbench/contrib/files/browser/fileActions.contribution.ts | 142 |
-| goToNextReference | KeyCode.F4 | ContextKeyExpr.or(ctxReferenceSearchVisible,<br>PeekContext.inPeekEditor) |  | vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts | 330 |
-| goToPreviousReference | KeyMod.Shift \| KeyCode.F4 | ContextKeyExpr.or(ctxReferenceSearchVisible,<br>PeekContext.inPeekEditor) |  | vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts | 343 |
-| history.showNext | KeyCode.DownArrow | ContextKeyExpr.and( ContextKeyExpr.has(HistoryNavigationWidgetFocusContext),<br>ContextKeyExpr.equals(HistoryNavigationForwardsEnablementContext,<br>true),<br>historyNavigationVisible.isEqualTo(false),<br>) |  | vs/platform/history/browser/contextScopedHistoryWidget.ts | 126 |
-| history.showPrevious | KeyCode.UpArrow | ContextKeyExpr.and( ContextKeyExpr.has(HistoryNavigationWidgetFocusContext),<br>ContextKeyExpr.equals(HistoryNavigationBackwardsEnablementContext,<br>true),<br>historyNavigationVisible.isEqualTo(false),<br>) |  | vs/platform/history/browser/contextScopedHistoryWidget.ts | 111 |
-| jumpToPrevSnippetPlaceholder | KeyMod.Shift \| KeyCode.Tab | ContextKeyExpr.and(SnippetController2.InSnippetMode,<br>SnippetController2.HasPrevTabstop,<br>SnippetController2.InSnippetChoice,<br>EditorContextKeys.textInputFocus) |  | vs/editor/contrib/snippet/browser/snippetController2.ts | 373 |
-| list.clear | KeyCode.Escape | ContextKeyExpr.and(WorkbenchListFocusContextKey,<br>WorkbenchListHasSelectionOrFocus) |  | vs/workbench/browser/actions/listCommands.ts | 806 |
-| list.closeFind | KeyCode.Escape | ContextKeyExpr.and(RawWorkbenchListFocusContextKey,<br>WorkbenchTreeFindOpen) |  | vs/workbench/browser/actions/listCommands.ts | 896 |
-| list.collapse | KeyCode.LeftArrow | ContextKeyExpr.and(WorkbenchListFocusContextKey,<br>ContextKeyExpr.or(WorkbenchTreeElementCanCollapse,<br>WorkbenchTreeElementHasParent)) |  | vs/workbench/browser/actions/listCommands.ts | 349 |
-| list.collapseAll | KeyMod.CtrlCmd \| KeyCode.LeftArrow | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 407 |
-| list.expand | KeyCode.RightArrow | ContextKeyExpr.and(WorkbenchListFocusContextKey,<br>ContextKeyExpr.or(WorkbenchTreeElementCanExpand,<br>WorkbenchTreeElementHasChild)) |  | vs/workbench/browser/actions/listCommands.ts | 474 |
-| list.expandSelectionDown | KeyMod.Shift \| KeyCode.DownArrow | ContextKeyExpr.and(WorkbenchListFocusContextKey,<br>WorkbenchListSupportsMultiSelectContextKey) |  | vs/workbench/browser/actions/listCommands.ts | 289 |
-| list.expandSelectionUp | KeyMod.Shift \| KeyCode.UpArrow | ContextKeyExpr.and(WorkbenchListFocusContextKey,<br>WorkbenchListSupportsMultiSelectContextKey) |  | vs/workbench/browser/actions/listCommands.ts | 319 |
-| list.find.replInputFocus | KeyMod.CtrlCmd \| KeyMod.Alt \| KeyCode.KeyF | ContextKeyExpr.equals('view',<br>REPL_VIEW_ID) |  | vs/workbench/contrib/replNotebook/browser/repl.contribution.ts | 488 |
-| list.find | KeyMod.CtrlCmd \| KeyMod.Alt \| KeyCode.KeyF | ContextKeyExpr.and(RawWorkbenchListFocusContextKey,<br>WorkbenchListSupportsFind) |  | vs/workbench/browser/actions/listCommands.ts | 874 |
-| list.focusAnyDown | KeyMod.Alt \| KeyCode.DownArrow | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 110 |
-| list.focusAnyFirst | KeyMod.Alt \| KeyCode.Home | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 196 |
-| list.focusAnyLast | KeyMod.Alt \| KeyCode.End | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 209 |
-| list.focusAnyUp | KeyMod.Alt \| KeyCode.UpArrow | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 127 |
-| list.focusDown | KeyCode.DownArrow | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 76 |
-| list.focusFirst | KeyCode.Home | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 170 |
-| list.focusLast | KeyCode.End | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 183 |
-| list.focusPageDown | KeyCode.PageDown | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 144 |
-| list.focusPageUp | KeyCode.PageUp | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 157 |
-| list.focusUp | KeyCode.UpArrow | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 93 |
-| list.scrollDown | KeyMod.CtrlCmd \| KeyCode.DownArrow | ContextKeyExpr.and( WorkbenchListFocusContextKey,<br>WorkbenchListScrollAtBottomContextKey?.negate()) |  | vs/workbench/browser/actions/listCommands.ts | 932 |
-| list.scrollUp | KeyMod.CtrlCmd \| KeyCode.UpArrow | ContextKeyExpr.and( WorkbenchListFocusContextKey,<br>WorkbenchListScrollAtTopContextKey?.negate()) |  | vs/workbench/browser/actions/listCommands.ts | 911 |
-| list.select | KeyCode.Enter | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 572 |
-| list.selectAll | KeyMod.CtrlCmd \| KeyCode.KeyA | ContextKeyExpr.and(WorkbenchListFocusContextKey,<br>WorkbenchListSupportsMultiSelectContextKey) |  | vs/workbench/browser/actions/listCommands.ts | 615 |
-| list.showHover | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.CtrlCmd \| KeyCode.KeyI) | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 712 |
-| list.stickyScroll.collapse | KeyCode.LeftArrow | WorkbenchTreeStickyScrollFocused |  | vs/workbench/browser/actions/listCommands.ts | 387 |
-| list.stickyScrollselect | KeyCode.Enter | WorkbenchTreeStickyScrollFocused |  | vs/workbench/browser/actions/listCommands.ts | 586 |
-| list.stickyScrolltoggleExpand | KeyCode.Space | WorkbenchTreeStickyScrollFocused |  | vs/workbench/browser/actions/listCommands.ts | 790 |
-| list.toggleExpand | KeyCode.Space | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 767 |
-| list.toggleSelection | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.Enter | WorkbenchListFocusContextKey |  | vs/workbench/browser/actions/listCommands.ts | 683 |
-| moveActiveEditor | 0 | EditorContextKeys.editorTextFocus |  | vs/workbench/browser/parts/editor/editorCommands.ts | 183 |
-| moveFileToTrash | KeyCode.Delete | ContextKeyExpr.and(FilesExplorerFocusCondition,<br>ExplorerResourceMoveableToTrash) |  | vs/workbench/contrib/files/browser/fileActions.contribution.ts | 67 |
-| notification.acceptPrimaryAction | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyA | ContextKeyExpr.and(CONTEXT_ACCESSIBILITY_MODE_ENABLED,<br>ContextKeyExpr.or(NotificationFocusedContext,<br>NotificationsToastsVisibleContext)) |  | vs/workbench/browser/parts/notifications/notificationsCommands.ts | 181 |
-| notification.clear | KeyCode.Delete | NotificationFocusedContext |  | vs/workbench/browser/parts/notifications/notificationsCommands.ts | 146 |
-| notification.collapse | KeyCode.LeftArrow | NotificationFocusedContext |  | vs/workbench/browser/parts/notifications/notificationsCommands.ts | 203 |
-| notification.expand | KeyCode.RightArrow | NotificationFocusedContext |  | vs/workbench/browser/parts/notifications/notificationsCommands.ts | 166 |
-| notification.toggle | KeyCode.Space | NotificationFocusedContext |  | vs/workbench/browser/parts/notifications/notificationsCommands.ts | 218 |
-| notifications.focusFirstToast | KeyCode.PageUp | ContextKeyExpr.and(NotificationFocusedContext,<br>NotificationsToastsVisibleContext) |  | vs/workbench/browser/parts/notifications/notificationsCommands.ts | 278 |
-| notifications.focusLastToast | KeyCode.PageDown | ContextKeyExpr.and(NotificationFocusedContext,<br>NotificationsToastsVisibleContext) |  | vs/workbench/browser/parts/notifications/notificationsCommands.ts | 290 |
-| notifications.focusNextToast | KeyCode.DownArrow | ContextKeyExpr.and(NotificationFocusedContext,<br>NotificationsToastsVisibleContext) |  | vs/workbench/browser/parts/notifications/notificationsCommands.ts | 256 |
-| notifications.focusPreviousToast | KeyCode.UpArrow | ContextKeyExpr.and(NotificationFocusedContext,<br>NotificationsToastsVisibleContext) |  | vs/workbench/browser/parts/notifications/notificationsCommands.ts | 267 |
-| notifications.hideList | KeyCode.Escape | NotificationsCenterVisibleContext |  | vs/workbench/browser/parts/notifications/notificationsCommands.ts | 127 |
-| notifications.hideToasts | KeyCode.Escape | NotificationsToastsVisibleContext |  | vs/workbench/browser/parts/notifications/notificationsCommands.ts | 238 |
-| notifications.showList | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyN) |  |  | vs/workbench/browser/parts/notifications/notificationsCommands.ts | 116 |
-| openReferenceToSide | KeyMod.CtrlCmd \| KeyCode.Enter | ContextKeyExpr.and(ctxReferenceSearchVisible,<br>WorkbenchListFocusContextKey,<br>WorkbenchTreeElementCanCollapse.negate(),<br>WorkbenchTreeElementCanExpand.negate()) |  | vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts | 407 |
-| quickInput.accept | KeyCode.Enter | ContextKeyExpr.and( // All other kinds of Quick things handle Accept,<br>except Widget. In other words,<br>Accepting is a detail on the things // that extend IQuickInput ContextKeyExpr.notEquals(quickInputTypeContextKeyValue,<br>QuickInputType.QuickWidget),<br>inQuickInputContext ) |  | vs/platform/quickinput/browser/quickInputActions.ts | 212 |
-| renameFile | KeyCode.F2 | ContextKeyExpr.and(FilesExplorerFocusCondition,<br>ExplorerRootContext.toNegated(),<br>ExplorerResourceWritableContext) |  | vs/workbench/contrib/files/browser/fileActions.contribution.ts | 55 |
-| reopenActiveEditorWith | undefined | undefined |  | vs/workbench/browser/parts/editor/editorCommands.ts | 948 |
-| revealFileInOS | KeyMod.CtrlCmd \| KeyMod.Alt \| KeyCode.KeyR | EditorContextKeys.focus.toNegated() |  | vs/workbench/contrib/files/electron-browser/fileActions.contribution.ts | 31 |
-| revealReference | KeyCode.Enter | ContextKeyExpr.and(ctxReferenceSearchVisible,<br>WorkbenchListFocusContextKey,<br>WorkbenchTreeElementCanCollapse.negate(),<br>WorkbenchTreeElementCanExpand.negate()) |  | vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts | 389 |
-| scm.acceptInput | KeyMod.CtrlCmd \| KeyCode.Enter | ContextKeyExpr.has('scmRepository') |  | vs/workbench/contrib/scm/browser/scm.contribution.ts | 423 |
-| scm.clearInput | KeyCode.Escape | ContextKeyExpr.and( ContextKeyExpr.has('scmRepository'),<br>SuggestContext.Visible.toNegated(),<br>InlineCompletionContextKeys.inlineSuggestionVisible.toNegated(),<br>SCMInputContextKeys.SCMInputHasValidationMessage.toNegated(),<br>EditorContextKeys.hasNonEmptySelection.toNegated()) |  | vs/workbench/contrib/scm/browser/scm.contribution.ts | 466 |
-| scm.clearValidation | KeyCode.Escape | ContextKeyExpr.and( ContextKeyExpr.has('scmRepository'),<br>SCMInputContextKeys.SCMInputHasValidationMessage) |  | vs/workbench/contrib/scm/browser/scm.contribution.ts | 453 |
-| scm.forceViewNextCommit | KeyMod.Alt \| KeyCode.DownArrow | ContextKeyExpr.has('scmRepository') |  | vs/workbench/contrib/scm/browser/scm.contribution.ts | 527 |
-| scm.forceViewPreviousCommit | KeyMod.Alt \| KeyCode.UpArrow | ContextKeyExpr.has('scmRepository') |  | vs/workbench/contrib/scm/browser/scm.contribution.ts | 534 |
-| scm.viewNextCommit | KeyCode.DownArrow | ContextKeyExpr.and(ContextKeyExpr.has('scmRepository'),<br>ContextKeyExpr.has('scmInputIsInLastPosition'),<br>SuggestContext.Visible.toNegated()) |  | vs/workbench/contrib/scm/browser/scm.contribution.ts | 513 |
-| scm.viewPreviousCommit | KeyCode.UpArrow | ContextKeyExpr.and(ContextKeyExpr.has('scmRepository'),<br>ContextKeyExpr.has('scmInputIsInFirstPosition'),<br>SuggestContext.Visible.toNegated()) |  | vs/workbench/contrib/scm/browser/scm.contribution.ts | 520 |
-| sessions.agentHost.openAgentPicker | KeyMod.CtrlCmd \| KeyCode.Period | ContextKeyExpr.and(ChatContextKeys.enabled,<br>AgentHostAgentPickerKeybindingContext) |  | vs/workbench/contrib/sessions/providers/agentHost/browser/agentHostAgentPicker.ts | 499 |
-| sessions.chat.replacePromptTemplatePlaceholder | KeyCode.Enter | PromptTemplatePlaceholderFocused |  | vs/workbench/contrib/sessions/browser/chat/promptTemplatePlaceholder.ts | 30 |
-| sessions.chatsPicker.quickNavigateNext | KeyMod.CtrlCmd \| KeyCode.Tab | SessionChatsPickerVisibleContext |  | vs/sessions/contrib/sessions/browser/sessionsActions.ts | 1635 |
-| sessions.chatsPicker.quickNavigatePrevious | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.Tab | SessionChatsPickerVisibleContext |  | vs/sessions/contrib/sessions/browser/sessionsActions.ts | 1643 |
-| sessions.commandCenter.hideSessions | KeyCode.Escape | SessionsCommandCenterDropdownVisibleContext |  | vs/sessions/contrib/sessions/browser/sessionsTitleBarWidget.ts | 1038 |
-| sessions.showSessionsPicker.navigateNext | KeyMod.CtrlCmd \| KeyCode.KeyR | SessionsPickerVisibleContext |  | vs/sessions/contrib/sessions/browser/sessionsActions.ts | 316 |
-| sessions.showSessionsPicker.navigatePrevious | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyR | SessionsPickerVisibleContext |  | vs/sessions/contrib/sessions/browser/sessionsActions.ts | 326 |
-| sessions.workspaceEditor.hideColors | KeyCode.Escape | SessionWorkspaceEditorColorsVisibleContext |  | vs/workbench/contrib/sessions/browser/workspaceEditor/sessionWorkspaceEditor.contribution.ts | 73 |
-| sessionsViewPane.closeFind | KeyCode.Escape | ContextKeyExpr.and(SessionsViewFocusedContext,<br>WorkbenchListFocusContextKey,<br>SessionsListSearchOpenContext) |  | vs/workbench/contrib/sessions/browser/views/sessionsListActions.ts | 1643 |
-| toggle.diff.ignoreTrimWhitespace | undefined | undefined |  | vs/workbench/browser/parts/editor/diffEditorCommands.ts | 130 |
-| toggle.diff.renderSideBySide | undefined | undefined |  | vs/workbench/browser/parts/editor/diffEditorCommands.ts | 76 |
-| togglePeekWidgetFocus | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.F2) | ContextKeyExpr.or(ctxReferenceSearchVisible,<br>PeekContext.inPeekEditor) |  | vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts | 318 |
-| toggleQuickDiffWidgetFocus | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.F2) | isQuickDiffVisible |  | vs/workbench/contrib/scm/browser/quickDiffWidget.ts | 964 |
-| widgetNavigation.focusNext | KeyMod.CtrlCmd \| KeyCode.DownArrow | ContextKeyExpr.and( NavigableContainerFocusedContextKey,<br>ContextKeyExpr.or( WorkbenchListFocusContextKey?.negate(),<br>WorkbenchListScrollAtBottomContextKey,<br>) ) |  | vs/workbench/browser/actions/widgetNavigationCommands.ts | 160 |
-| widgetNavigation.focusPrevious | KeyMod.CtrlCmd \| KeyCode.UpArrow | ContextKeyExpr.and( NavigableContainerFocusedContextKey,<br>ContextKeyExpr.or( WorkbenchListFocusContextKey?.negate(),<br>WorkbenchListScrollAtTopContextKey,<br>) ) |  | vs/workbench/browser/actions/widgetNavigationCommands.ts | 143 |
-| workbench.action.acceptSelectedQuickOpenItem | 0 | inQuickPickContext |  | vs/workbench/browser/actions/quickAccessActions.ts | 42 |
-| workbench.action.agentSessions.runScriptPrimary | KeyCode.F5 | ContextKeyExpr.or(IsAuxiliaryWindowContext.toNegated(),<br>LayoutModeContext) |  | vs/sessions/contrib/chat/browser/runScriptAction.ts | 889 |
-| workbench.action.alternativeAcceptSelectedQuickOpenItem | 0 | inQuickPickContext |  | vs/workbench/browser/actions/quickAccessActions.ts | 53 |
-| workbench.action.chat.automationsDialog.insertNewline | KeyCode.Enter | ContextKeyExpr.and( EditorContextKeys.textInputFocus,<br>ChatContextKeys.inAutomationsDialog,<br>SuggestContext.Visible.toNegated(),<br>) |  | vs/sessions/contrib/automations/browser/automationDialog.ts | 3169 |
-| workbench.action.closeActiveEditor | KeyMod.CtrlCmd \| KeyCode.KeyW | undefined |  | vs/workbench/browser/parts/editor/editorCommands.ts | 840 |
-| workbench.action.closeEditorsInGroup | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.KeyW) | undefined |  | vs/workbench/browser/parts/editor/editorCommands.ts | 855 |
-| workbench.action.closeEditorsToTheRight | undefined | undefined |  | vs/workbench/browser/parts/editor/editorCommands.ts | 920 |
-| workbench.action.closeGroup | KeyMod.CtrlCmd \| KeyCode.KeyW | ContextKeyExpr.and(ActiveEditorGroupEmptyContext,<br>MultipleEditorGroupsContext) |  | vs/workbench/browser/parts/editor/editorCommands.ts | 868 |
-| workbench.action.closeOtherEditors | undefined | undefined |  | vs/workbench/browser/parts/editor/editorCommands.ts | 897 |
-| workbench.action.closeQuickOpen | KeyCode.Escape | inQuickPickContext |  | vs/workbench/browser/actions/quickAccessActions.ts | 31 |
-| workbench.action.closeUnmodifiedEditors | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.KeyU) | undefined |  | vs/workbench/browser/parts/editor/editorCommands.ts | 884 |
-| workbench.action.compareEditor.focusOtherSide | undefined | undefined |  | vs/workbench/browser/parts/editor/diffEditorCommands.ts | 122 |
-| workbench.action.compareEditor.focusPrimarySide | undefined | undefined |  | vs/workbench/browser/parts/editor/diffEditorCommands.ts | 106 |
-| workbench.action.compareEditor.focusSecondarySide | undefined | undefined |  | vs/workbench/browser/parts/editor/diffEditorCommands.ts | 114 |
-| workbench.action.compareEditor.nextChange | KeyMod.Alt \| KeyCode.F5 | TextCompareEditorVisibleContext |  | vs/workbench/browser/parts/editor/diffEditorCommands.ts | 46 |
-| workbench.action.compareEditor.openSide | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.Shift \| KeyCode.KeyO) | EditorContextKeys.inDiffEditor |  | vs/workbench/browser/parts/editor/diffEditorCommands.ts | 31 |
-| workbench.action.compareEditor.previousChange | KeyMod.Alt \| KeyMod.Shift \| KeyCode.F5 | TextCompareEditorVisibleContext |  | vs/workbench/browser/parts/editor/diffEditorCommands.ts | 61 |
-| workbench.action.compareEditor.swapSides | undefined | undefined |  | vs/workbench/browser/parts/editor/diffEditorCommands.ts | 138 |
-| workbench.action.debug.continue | KeyCode.F5 | CONTEXT_DEBUG_STATE.isEqualTo('stopped') |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 684 |
-| workbench.action.debug.disconnect | KeyMod.Shift \| KeyCode.F5 | ContextKeyExpr.and(CONTEXT_FOCUSED_SESSION_IS_ATTACH,<br>CONTEXT_IN_DEBUG_MODE) |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 647 |
-| workbench.action.debug.nextConsole | KeyMod.CtrlCmd \| KeyCode.PageDown | CONTEXT_IN_DEBUG_REPL |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 449 |
-| workbench.action.debug.pause | KeyCode.F6 | CONTEXT_DEBUG_STATE.isEqualTo('running') |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 550 |
-| workbench.action.debug.prevConsole | KeyMod.CtrlCmd \| KeyCode.PageUp | CONTEXT_IN_DEBUG_REPL |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 460 |
-| workbench.action.debug.restart | KeyMod.Shift \| KeyMod.CtrlCmd \| KeyCode.F5 | CONTEXT_IN_DEBUG_MODE |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 471 |
-| workbench.action.debug.run | KeyMod.CtrlCmd \| KeyCode.F5 | ContextKeyExpr.and(CONTEXT_DEBUGGERS_AVAILABLE,<br>CONTEXT_DEBUG_STATE.notEqualsTo(getStateLabel(State.Initializing))) |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 779 |
-| workbench.action.debug.start | KeyCode.F5 | ContextKeyExpr.and(CONTEXT_DEBUGGERS_AVAILABLE,<br>CONTEXT_DEBUG_STATE.isEqualTo('inactive')) |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 764 |
-| workbench.action.debug.stepInto | STEP_INTO_KEYBINDING | CONTEXT_DEBUG_STATE.notEqualsTo('inactive') |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 519 |
-| workbench.action.debug.stepIntoTarget | STEP_INTO_KEYBINDING \| KeyMod.CtrlCmd | ContextKeyExpr.and(CONTEXT_STEP_INTO_TARGETS_SUPPORTED,<br>CONTEXT_IN_DEBUG_MODE,<br>CONTEXT_DEBUG_STATE.isEqualTo('stopped')) |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 561 |
-| workbench.action.debug.stepOut | KeyMod.Shift \| KeyCode.F11 | ContextKeyExpr.and(CONTEXT_DEBUG_STATE.isEqualTo('stopped'),<br>CONTEXT_THREAD_HAS_MULTIPLE_STACK_FRAMES) |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 535 |
-| workbench.action.debug.stepOver | KeyCode.F10 | CONTEXT_DEBUG_STATE.isEqualTo('stopped') |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 501 |
-| workbench.action.debug.stop | KeyMod.Shift \| KeyCode.F5 | ContextKeyExpr.and(CONTEXT_FOCUSED_SESSION_IS_ATTACH.toNegated(),<br>CONTEXT_IN_DEBUG_MODE) |  | vs/workbench/contrib/debug/browser/debugCommands.ts | 660 |
-| workbench.action.exitZenMode | KeyChord(KeyCode.Escape, KeyCode.Escape) | InEditorZenModeContext |  | vs/workbench/browser/workbench.zenMode.contribution.ts | 131 |
-| workbench.action.files.copyPathOfActiveFile | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.KeyP) | undefined |  | vs/workbench/contrib/files/browser/fileCommands.ts | 303 |
-| workbench.action.files.revealActiveFileInWindows | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.KeyR) | undefined |  | vs/workbench/contrib/files/electron-browser/fileActions.contribution.ts | 47 |
-| workbench.action.focusQuickOpen | 0 | inQuickPickContext |  | vs/workbench/browser/actions/quickAccessActions.ts | 64 |
-| workbench.action.issueReporter.captureScreenshot | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyS | IssueReporterOpenContext |  | vs/workbench/contrib/issue/electron-browser/issueReporterKeybindings.ts | 83 |
-| workbench.action.issueReporter.toggleRecording | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyR | IssueReporterOpenContext |  | vs/workbench/contrib/issue/electron-browser/issueReporterKeybindings.ts | 91 |
-| workbench.action.keepEditor | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.Enter) | undefined |  | vs/workbench/browser/parts/editor/editorCommands.ts | 1348 |
-| workbench.action.pinEditor | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.Shift \| KeyCode.Enter) | ActiveEditorStickyContext.toNegated() |  | vs/workbench/browser/parts/editor/editorCommands.ts | 1424 |
-| workbench.action.quickInputBack | 0 | inQuickPickContext |  | vs/workbench/browser/actions/quickAccessActions.ts | 111 |
-| workbench.action.quickOpenNavigateNextInEditorPicker | KeyMod.CtrlCmd \| KeyCode.Tab | editorPickerContext |  | vs/workbench/browser/parts/editor/editor.contribution.ts | 339 |
-| workbench.action.quickOpenNavigateNextInFilePicker | globalQuickAccessKeybinding.primary | defaultQuickAccessContext |  | vs/workbench/browser/actions/quickAccessActions.ts | 76 |
-| workbench.action.quickOpenNavigateNextInRecentFilesPicker | KeyMod.CtrlCmd \| KeyCode.KeyR | recentFilesPickerContext |  | vs/workbench/browser/actions/windowActions.ts | 484 |
-| workbench.action.quickOpenNavigateNextInViewPicker | viewPickerKeybinding.primary | inViewsPickerContext |  | vs/workbench/contrib/quickaccess/browser/quickAccess.contribution.ts | 125 |
-| workbench.action.quickOpenNavigatePreviousInEditorPicker | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.Tab | editorPickerContext |  | vs/workbench/browser/parts/editor/editor.contribution.ts | 349 |
-| workbench.action.quickOpenNavigatePreviousInFilePicker | globalQuickAccessKeybinding.primary \| KeyMod.Shift | defaultQuickAccessContext |  | vs/workbench/browser/actions/quickAccessActions.ts | 87 |
-| workbench.action.quickOpenNavigatePreviousInRecentFilesPicker | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyR | recentFilesPickerContext |  | vs/workbench/browser/actions/windowActions.ts | 494 |
-| workbench.action.quickOpenNavigatePreviousInViewPicker | viewPickerKeybinding.primary \| KeyMod.Shift | inViewsPickerContext |  | vs/workbench/contrib/quickaccess/browser/quickAccess.contribution.ts | 136 |
-| workbench.action.quickPickManyToggle | 0 | inQuickPickContext |  | vs/workbench/browser/actions/quickAccessActions.ts | 100 |
-| workbench.action.reopenWithEditor | undefined | undefined |  | vs/workbench/browser/parts/editor/editorCommands.ts | 938 |
-| workbench.action.showEditorsInGroup | undefined | undefined |  | vs/workbench/browser/parts/editor/editorCommands.ts | 1454 |
-| workbench.action.showHover | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.CtrlCmd \| KeyCode.KeyI) |  |  | vs/platform/hover/browser/hoverService.ts | 116 |
-| workbench.action.tasks.build | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyB | TaskCommandsRegistered |  | vs/workbench/contrib/tasks/browser/task.contribution.ts | 392 |
-| workbench.action.terminal.openNativeConsole | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyC | ContextKeyExpr.and(TerminalContextKeys.notFocus,<br>IsSessionsWindowContext.negate()) |  | vs/workbench/contrib/externalTerminal/electron-browser/externalTerminal.contribution.ts | 29 |
-| workbench.action.unpinEditor | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.Shift \| KeyCode.Enter) | ActiveEditorStickyContext |  | vs/workbench/browser/parts/editor/editorCommands.ts | 1439 |
-| workbench.banner.focusBanner | KeyCode.Escape | BannerFocused |  | vs/workbench/browser/parts/banner/bannerPart.ts | 268 |
-| workbench.banner.focusNextAction | KeyCode.RightArrow | BannerFocused |  | vs/workbench/browser/parts/banner/bannerPart.ts | 279 |
-| workbench.banner.focusPreviousAction | KeyCode.LeftArrow | BannerFocused |  | vs/workbench/browser/parts/banner/bannerPart.ts | 291 |
-| workbench.statusBar.clearFocus | KeyCode.Escape | StatusBarFocused |  | vs/workbench/browser/parts/statusbar/statusbarActions.ts | 112 |
-| workbench.statusBar.focusFirst | KeyCode.Home | StatusBarFocused |  | vs/workbench/browser/parts/statusbar/statusbarActions.ts | 88 |
-| workbench.statusBar.focusLast | KeyCode.End | StatusBarFocused |  | vs/workbench/browser/parts/statusbar/statusbarActions.ts | 100 |
-| workbench.statusBar.focusNext | KeyCode.RightArrow | StatusBarFocused |  | vs/workbench/browser/parts/statusbar/statusbarActions.ts | 76 |
-| workbench.statusBar.focusPrevious | KeyCode.LeftArrow | StatusBarFocused |  | vs/workbench/browser/parts/statusbar/statusbarActions.ts | 64 |
+|---|---|---|---|---|---:|
+| `breadcrumbs.focusNext` | `KeyCode.RightArrow` | `ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,`<br>`BreadcrumbsControl.CK_BreadcrumbsActive)` | - | `vs/workbench/browser/parts/editor/breadcrumbsControl.ts` | 993 |
+| `breadcrumbs.focusNextWithPicker` | KeyMod.CtrlCmd \| KeyCode.RightArrow | `ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,`<br>`BreadcrumbsControl.CK_BreadcrumbsActive,`<br>`WorkbenchListFocusContextKey)` | - | `vs/workbench/browser/parts/editor/breadcrumbsControl.ts` | 1033 |
+| `breadcrumbs.focusPrevious` | `KeyCode.LeftArrow` | `ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,`<br>`BreadcrumbsControl.CK_BreadcrumbsActive)` | - | `vs/workbench/browser/parts/editor/breadcrumbsControl.ts` | 1013 |
+| `breadcrumbs.focusPreviousWithPicker` | KeyMod.CtrlCmd \| KeyCode.LeftArrow | `ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,`<br>`BreadcrumbsControl.CK_BreadcrumbsActive,`<br>`WorkbenchListFocusContextKey)` | - | `vs/workbench/browser/parts/editor/breadcrumbsControl.ts` | 1051 |
+| `breadcrumbs.revealFocused` | `KeyCode.Space` | `ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,`<br>`BreadcrumbsControl.CK_BreadcrumbsActive)` | - | `vs/workbench/browser/parts/editor/breadcrumbsControl.ts` | 1085 |
+| `breadcrumbs.revealFocusedFromTreeAside` | KeyMod.CtrlCmd \| KeyCode.Enter | `ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,`<br>`BreadcrumbsControl.CK_BreadcrumbsActive,`<br>`WorkbenchListFocusContextKey)` | - | `vs/workbench/browser/parts/editor/breadcrumbsControl.ts` | 1118 |
+| `breadcrumbs.selectEditor` | `KeyCode.Escape` | `ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,`<br>`BreadcrumbsControl.CK_BreadcrumbsActive)` | - | `vs/workbench/browser/parts/editor/breadcrumbsControl.ts` | 1101 |
+| `breadcrumbs.selectFocused` | `KeyCode.Enter` | `ContextKeyExpr.and(BreadcrumbsControl.CK_BreadcrumbsVisible,`<br>`BreadcrumbsControl.CK_BreadcrumbsActive)` | - | `vs/workbench/browser/parts/editor/breadcrumbsControl.ts` | 1069 |
+| `breadcrumbs.toggleToOn` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.Period | `ContextKeyExpr.not('config.breadcrumbs.enabled')` | - | `vs/workbench/browser/parts/editor/breadcrumbsControl.ts` | 973 |
+| `closeQuickDiff` | `KeyCode.Escape` | `ContextKeyExpr.and(isQuickDiffVisible)` | - | `vs/workbench/contrib/scm/browser/quickDiffWidget.ts` | 941 |
+| `closeReferenceSearch` | `KeyCode.Escape` | `ContextKeyExpr.and(PeekContext.inPeekEditor,`<br>`ContextKeyExpr.not('config.editor.stablePeek'))` | - | `vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts` | 366 |
+| `copyActiveEditor` | 0 | `EditorContextKeys.editorTextFocus` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 202 |
+| `cursorWordAccessibilityLeft` | KeyMod.CtrlCmd \| KeyCode.LeftArrow | `ContextKeyExpr.and(EditorContextKeys.textInputFocus,`<br>`CONTEXT_ACCESSIBILITY_MODE_ENABLED,`<br>`IsWindowsContext,`<br>`ContextKeyExpr.equals(FocusedViewContext.key,`<br>`OUTPUT_VIEW_ID))` | - | `vs/workbench/contrib/output/browser/output.contribution.ts` | 855 |
+| `cursorWordAccessibilityLeftSelect` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.LeftArrow | `ContextKeyExpr.and(EditorContextKeys.textInputFocus,`<br>`CONTEXT_ACCESSIBILITY_MODE_ENABLED,`<br>`IsWindowsContext,`<br>`ContextKeyExpr.equals(FocusedViewContext.key,`<br>`OUTPUT_VIEW_ID))` | - | `vs/workbench/contrib/output/browser/output.contribution.ts` | 861 |
+| `cursorWordAccessibilityRight` | KeyMod.CtrlCmd \| KeyCode.RightArrow | `ContextKeyExpr.and(EditorContextKeys.textInputFocus,`<br>`CONTEXT_ACCESSIBILITY_MODE_ENABLED,`<br>`IsWindowsContext,`<br>`ContextKeyExpr.equals(FocusedViewContext.key,`<br>`OUTPUT_VIEW_ID))` | - | `vs/workbench/contrib/output/browser/output.contribution.ts` | 867 |
+| `cursorWordAccessibilityRightSelect` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.RightArrow | `ContextKeyExpr.and(EditorContextKeys.textInputFocus,`<br>`CONTEXT_ACCESSIBILITY_MODE_ENABLED,`<br>`IsWindowsContext,`<br>`ContextKeyExpr.equals(FocusedViewContext.key,`<br>`OUTPUT_VIEW_ID))` | - | `vs/workbench/contrib/output/browser/output.contribution.ts` | 873 |
+| `debug.enableOrDisableBreakpoint` | `undefined` | `EditorContextKeys.editorTextFocus` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 809 |
+| `debug.installAdditionalDebuggers` | `undefined` | `undefined` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 972 |
+| `debug.openBreakpointToSide` | KeyMod.CtrlCmd \| KeyCode.Enter | `CONTEXT_BREAKPOINTS_FOCUSED` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 1060 |
+| `debug.openView` | `KeyCode.F5` | `CONTEXT_DEBUGGERS_AVAILABLE.toNegated()` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 1165 |
+| `debug.removeBreakpoint` | `KeyCode.Delete` | `ContextKeyExpr.and(CONTEXT_BREAKPOINTS_FOCUSED,`<br>`CONTEXT_BREAKPOINT_INPUT_FOCUSED.toNegated())` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 947 |
+| `debug.removeWatchExpression` | `KeyCode.Delete` | `ContextKeyExpr.and(CONTEXT_WATCH_EXPRESSIONS_FOCUSED,`<br>`CONTEXT_EXPRESSION_SELECTED.toNegated())` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 888 |
+| `debug.renameWatchExpression` | `KeyCode.F2` | `CONTEXT_WATCH_EXPRESSIONS_FOCUSED` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 833 |
+| `debug.setVariable` | `KeyCode.F2` | `CONTEXT_VARIABLES_FOCUSED` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 868 |
+| `debug.toggleBreakpoint` | `KeyCode.Space` | `ContextKeyExpr.and(CONTEXT_BREAKPOINTS_FOCUSED,`<br>`InputFocusedContext.toNegated())` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 791 |
+| `deleteFile` | `KeyCode.Delete` | `ContextKeyExpr.and(FilesExplorerFocusCondition,`<br>`ExplorerResourceMoveableToTrash.toNegated())` | - | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 91 |
+| `deleteFile` | KeyMod.Shift \| KeyCode.Delete | `FilesExplorerFocusCondition` | - | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 80 |
+| `diffEditor.viewMode.inlineTemporary` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 98 |
+| `editor.action.hideEmptyEditorHint` | `KeyCode.Escape` | `ContextKeyExpr.and(EmptyEditorHintVisible,`<br>`EditorContextKeys.editorTextFocus,`<br>`EditorContextKeys.hasNonEmptySelection.toNegated(),`<br>`EditorContextKeys.hasMultipleSelections.toNegated())` | - | `vs/workbench/contrib/codeEditor/browser/emptyTextEditorHint/emptyTextEditorHint.ts` | 16 |
+| `editor.action.pasteAsText` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyV | `ChatContextKeys.inputHasFocus` | - | `vs/workbench/contrib/chat/browser/actions/chatCopyActions.ts` | 220 |
+| `editor.debug.action.toggleInlineBreakpoint` | KeyMod.Shift \| KeyCode.F9 | `EditorContextKeys.editorTextFocus` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 1037 |
+| `editor.gotoNextSymbolFromResult.cancel` | `KeyCode.Escape` | `ctxHasSymbols` | - | `vs/editor/contrib/gotoSymbol/browser/symbolNavigation.ts` | 172 |
+| `execCopy` | KeyMod.CtrlCmd \| KeyCode.KeyC | `undefined` | - | `vs/workbench/contrib/codeEditor/electron-browser/inputClipboardActions.ts` | 24 |
+| `execCut` | KeyMod.CtrlCmd \| KeyCode.KeyX | `undefined` | - | `vs/workbench/contrib/codeEditor/electron-browser/inputClipboardActions.ts` | 17 |
+| `execPaste` | KeyMod.CtrlCmd \| KeyCode.KeyV | `undefined` | - | `vs/workbench/contrib/codeEditor/electron-browser/inputClipboardActions.ts` | 31 |
+| `explorer.openAndPassFocus` | `KeyCode.Enter` | `ContextKeyExpr.and(FilesExplorerFocusCondition,`<br>`ExplorerFolderContext.toNegated())` | - | `vs/workbench/contrib/files/browser/fileCommands.ts` | 122 |
+| `filesExplorer.cancelCut` | `KeyCode.Escape` | `ContextKeyExpr.and(FilesExplorerFocusCondition,`<br>`ExplorerResourceCut)` | - | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 131 |
+| `filesExplorer.copy` | KeyMod.CtrlCmd \| KeyCode.KeyC | `ContextKeyExpr.and(FilesExplorerFocusCondition,`<br>`ExplorerRootContext.toNegated())` | - | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 112 |
+| `filesExplorer.cut` | KeyMod.CtrlCmd \| KeyCode.KeyX | `ContextKeyExpr.and(FilesExplorerFocusCondition,`<br>`ExplorerRootContext.toNegated(),`<br>`ExplorerResourceWritableContext)` | - | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 103 |
+| `filesExplorer.openFilePreserveFocus` | `KeyCode.Space` | `ContextKeyExpr.and(FilesExplorerFocusCondition,`<br>`ExplorerFolderContext.toNegated())` | - | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 142 |
+| `goToNextReference` | `KeyCode.F4` | `ContextKeyExpr.or(ctxReferenceSearchVisible,`<br>`PeekContext.inPeekEditor)` | - | `vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts` | 330 |
+| `goToPreviousReference` | KeyMod.Shift \| KeyCode.F4 | `ContextKeyExpr.or(ctxReferenceSearchVisible,`<br>`PeekContext.inPeekEditor)` | - | `vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts` | 343 |
+| `history.showNext` | `KeyCode.DownArrow` | ContextKeyExpr.and( ContextKeyExpr.has(HistoryNavigationWidgetFocusContext),<br>ContextKeyExpr.equals(HistoryNavigationForwardsEnablementContext,<br>true),<br>historyNavigationVisible.isEqualTo(false),<br>) | - | `vs/platform/history/browser/contextScopedHistoryWidget.ts` | 126 |
+| `history.showPrevious` | `KeyCode.UpArrow` | ContextKeyExpr.and( ContextKeyExpr.has(HistoryNavigationWidgetFocusContext),<br>ContextKeyExpr.equals(HistoryNavigationBackwardsEnablementContext,<br>true),<br>historyNavigationVisible.isEqualTo(false),<br>) | - | `vs/platform/history/browser/contextScopedHistoryWidget.ts` | 111 |
+| `jumpToPrevSnippetPlaceholder` | KeyMod.Shift \| KeyCode.Tab | `ContextKeyExpr.and(SnippetController2.InSnippetMode,`<br>`SnippetController2.HasPrevTabstop,`<br>`SnippetController2.InSnippetChoice,`<br>`EditorContextKeys.textInputFocus)` | - | `vs/editor/contrib/snippet/browser/snippetController2.ts` | 373 |
+| `list.clear` | `KeyCode.Escape` | `ContextKeyExpr.and(WorkbenchListFocusContextKey,`<br>`WorkbenchListHasSelectionOrFocus)` | - | `vs/workbench/browser/actions/listCommands.ts` | 806 |
+| `list.closeFind` | `KeyCode.Escape` | `ContextKeyExpr.and(RawWorkbenchListFocusContextKey,`<br>`WorkbenchTreeFindOpen)` | - | `vs/workbench/browser/actions/listCommands.ts` | 896 |
+| `list.collapse` | `KeyCode.LeftArrow` | `ContextKeyExpr.and(WorkbenchListFocusContextKey,`<br>`ContextKeyExpr.or(WorkbenchTreeElementCanCollapse,`<br>`WorkbenchTreeElementHasParent))` | - | `vs/workbench/browser/actions/listCommands.ts` | 349 |
+| `list.collapseAll` | KeyMod.CtrlCmd \| KeyCode.LeftArrow | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 407 |
+| `list.expand` | `KeyCode.RightArrow` | `ContextKeyExpr.and(WorkbenchListFocusContextKey,`<br>`ContextKeyExpr.or(WorkbenchTreeElementCanExpand,`<br>`WorkbenchTreeElementHasChild))` | - | `vs/workbench/browser/actions/listCommands.ts` | 474 |
+| `list.expandSelectionDown` | KeyMod.Shift \| KeyCode.DownArrow | `ContextKeyExpr.and(WorkbenchListFocusContextKey,`<br>`WorkbenchListSupportsMultiSelectContextKey)` | - | `vs/workbench/browser/actions/listCommands.ts` | 289 |
+| `list.expandSelectionUp` | KeyMod.Shift \| KeyCode.UpArrow | `ContextKeyExpr.and(WorkbenchListFocusContextKey,`<br>`WorkbenchListSupportsMultiSelectContextKey)` | - | `vs/workbench/browser/actions/listCommands.ts` | 319 |
+| `list.find.replInputFocus` | KeyMod.CtrlCmd \| KeyMod.Alt \| KeyCode.KeyF | `ContextKeyExpr.equals('view',`<br>`REPL_VIEW_ID)` | - | `vs/workbench/contrib/replNotebook/browser/repl.contribution.ts` | 488 |
+| `list.find` | KeyMod.CtrlCmd \| KeyMod.Alt \| KeyCode.KeyF | `ContextKeyExpr.and(RawWorkbenchListFocusContextKey,`<br>`WorkbenchListSupportsFind)` | - | `vs/workbench/browser/actions/listCommands.ts` | 874 |
+| `list.focusAnyDown` | KeyMod.Alt \| KeyCode.DownArrow | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 110 |
+| `list.focusAnyFirst` | KeyMod.Alt \| KeyCode.Home | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 196 |
+| `list.focusAnyLast` | KeyMod.Alt \| KeyCode.End | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 209 |
+| `list.focusAnyUp` | KeyMod.Alt \| KeyCode.UpArrow | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 127 |
+| `list.focusDown` | `KeyCode.DownArrow` | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 76 |
+| `list.focusFirst` | `KeyCode.Home` | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 170 |
+| `list.focusLast` | `KeyCode.End` | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 183 |
+| `list.focusPageDown` | `KeyCode.PageDown` | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 144 |
+| `list.focusPageUp` | `KeyCode.PageUp` | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 157 |
+| `list.focusUp` | `KeyCode.UpArrow` | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 93 |
+| `list.scrollDown` | KeyMod.CtrlCmd \| KeyCode.DownArrow | ContextKeyExpr.and( WorkbenchListFocusContextKey,<br>WorkbenchListScrollAtBottomContextKey?.negate()) | - | `vs/workbench/browser/actions/listCommands.ts` | 932 |
+| `list.scrollUp` | KeyMod.CtrlCmd \| KeyCode.UpArrow | ContextKeyExpr.and( WorkbenchListFocusContextKey,<br>WorkbenchListScrollAtTopContextKey?.negate()) | - | `vs/workbench/browser/actions/listCommands.ts` | 911 |
+| `list.select` | `KeyCode.Enter` | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 572 |
+| `list.selectAll` | KeyMod.CtrlCmd \| KeyCode.KeyA | `ContextKeyExpr.and(WorkbenchListFocusContextKey,`<br>`WorkbenchListSupportsMultiSelectContextKey)` | - | `vs/workbench/browser/actions/listCommands.ts` | 615 |
+| `list.showHover` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.CtrlCmd \| KeyCode.KeyI) | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 712 |
+| `list.stickyScroll.collapse` | `KeyCode.LeftArrow` | `WorkbenchTreeStickyScrollFocused` | - | `vs/workbench/browser/actions/listCommands.ts` | 387 |
+| `list.stickyScrollselect` | `KeyCode.Enter` | `WorkbenchTreeStickyScrollFocused` | - | `vs/workbench/browser/actions/listCommands.ts` | 586 |
+| `list.stickyScrolltoggleExpand` | `KeyCode.Space` | `WorkbenchTreeStickyScrollFocused` | - | `vs/workbench/browser/actions/listCommands.ts` | 790 |
+| `list.toggleExpand` | `KeyCode.Space` | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 767 |
+| `list.toggleSelection` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.Enter | `WorkbenchListFocusContextKey` | - | `vs/workbench/browser/actions/listCommands.ts` | 683 |
+| `moveActiveEditor` | 0 | `EditorContextKeys.editorTextFocus` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 183 |
+| `moveFileToTrash` | `KeyCode.Delete` | `ContextKeyExpr.and(FilesExplorerFocusCondition,`<br>`ExplorerResourceMoveableToTrash)` | - | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 67 |
+| `notification.acceptPrimaryAction` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyA | `ContextKeyExpr.and(CONTEXT_ACCESSIBILITY_MODE_ENABLED,`<br>`ContextKeyExpr.or(NotificationFocusedContext,`<br>`NotificationsToastsVisibleContext))` | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 181 |
+| `notification.clear` | `KeyCode.Delete` | `NotificationFocusedContext` | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 146 |
+| `notification.collapse` | `KeyCode.LeftArrow` | `NotificationFocusedContext` | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 203 |
+| `notification.expand` | `KeyCode.RightArrow` | `NotificationFocusedContext` | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 166 |
+| `notification.toggle` | `KeyCode.Space` | `NotificationFocusedContext` | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 218 |
+| `notifications.focusFirstToast` | `KeyCode.PageUp` | `ContextKeyExpr.and(NotificationFocusedContext,`<br>`NotificationsToastsVisibleContext)` | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 278 |
+| `notifications.focusLastToast` | `KeyCode.PageDown` | `ContextKeyExpr.and(NotificationFocusedContext,`<br>`NotificationsToastsVisibleContext)` | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 290 |
+| `notifications.focusNextToast` | `KeyCode.DownArrow` | `ContextKeyExpr.and(NotificationFocusedContext,`<br>`NotificationsToastsVisibleContext)` | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 256 |
+| `notifications.focusPreviousToast` | `KeyCode.UpArrow` | `ContextKeyExpr.and(NotificationFocusedContext,`<br>`NotificationsToastsVisibleContext)` | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 267 |
+| `notifications.hideList` | `KeyCode.Escape` | `NotificationsCenterVisibleContext` | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 127 |
+| `notifications.hideToasts` | `KeyCode.Escape` | `NotificationsToastsVisibleContext` | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 238 |
+| `notifications.showList` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyN) | - | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 116 |
+| `openReferenceToSide` | KeyMod.CtrlCmd \| KeyCode.Enter | `ContextKeyExpr.and(ctxReferenceSearchVisible,`<br>`WorkbenchListFocusContextKey,`<br>`WorkbenchTreeElementCanCollapse.negate(),`<br>`WorkbenchTreeElementCanExpand.negate())` | - | `vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts` | 407 |
+| `quickInput.accept` | `KeyCode.Enter` | ContextKeyExpr.and( // All other kinds of Quick things handle Accept,<br>except Widget. In other words,<br>Accepting is a detail on the things // that extend IQuickInput ContextKeyExpr.notEquals(quickInputTypeContextKeyValue,<br>QuickInputType.QuickWidget),<br>inQuickInputContext ) | - | `vs/platform/quickinput/browser/quickInputActions.ts` | 212 |
+| `renameFile` | `KeyCode.F2` | `ContextKeyExpr.and(FilesExplorerFocusCondition,`<br>`ExplorerRootContext.toNegated(),`<br>`ExplorerResourceWritableContext)` | - | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 55 |
+| `reopenActiveEditorWith` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 948 |
+| `revealFileInOS` | KeyMod.CtrlCmd \| KeyMod.Alt \| KeyCode.KeyR | `EditorContextKeys.focus.toNegated()` | - | `vs/workbench/contrib/files/electron-browser/fileActions.contribution.ts` | 31 |
+| `revealReference` | `KeyCode.Enter` | `ContextKeyExpr.and(ctxReferenceSearchVisible,`<br>`WorkbenchListFocusContextKey,`<br>`WorkbenchTreeElementCanCollapse.negate(),`<br>`WorkbenchTreeElementCanExpand.negate())` | - | `vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts` | 389 |
+| `scm.acceptInput` | KeyMod.CtrlCmd \| KeyCode.Enter | `ContextKeyExpr.has('scmRepository')` | - | `vs/workbench/contrib/scm/browser/scm.contribution.ts` | 423 |
+| `scm.clearInput` | `KeyCode.Escape` | ContextKeyExpr.and( ContextKeyExpr.has('scmRepository'),<br>SuggestContext.Visible.toNegated(),<br>InlineCompletionContextKeys.inlineSuggestionVisible.toNegated(),<br>SCMInputContextKeys.SCMInputHasValidationMessage.toNegated(),<br>EditorContextKeys.hasNonEmptySelection.toNegated()) | - | `vs/workbench/contrib/scm/browser/scm.contribution.ts` | 466 |
+| `scm.clearValidation` | `KeyCode.Escape` | ContextKeyExpr.and( ContextKeyExpr.has('scmRepository'),<br>SCMInputContextKeys.SCMInputHasValidationMessage) | - | `vs/workbench/contrib/scm/browser/scm.contribution.ts` | 453 |
+| `scm.forceViewNextCommit` | KeyMod.Alt \| KeyCode.DownArrow | `ContextKeyExpr.has('scmRepository')` | - | `vs/workbench/contrib/scm/browser/scm.contribution.ts` | 527 |
+| `scm.forceViewPreviousCommit` | KeyMod.Alt \| KeyCode.UpArrow | `ContextKeyExpr.has('scmRepository')` | - | `vs/workbench/contrib/scm/browser/scm.contribution.ts` | 534 |
+| `scm.viewNextCommit` | `KeyCode.DownArrow` | `ContextKeyExpr.and(ContextKeyExpr.has('scmRepository'),`<br>`ContextKeyExpr.has('scmInputIsInLastPosition'),`<br>`SuggestContext.Visible.toNegated())` | - | `vs/workbench/contrib/scm/browser/scm.contribution.ts` | 513 |
+| `scm.viewPreviousCommit` | `KeyCode.UpArrow` | `ContextKeyExpr.and(ContextKeyExpr.has('scmRepository'),`<br>`ContextKeyExpr.has('scmInputIsInFirstPosition'),`<br>`SuggestContext.Visible.toNegated())` | - | `vs/workbench/contrib/scm/browser/scm.contribution.ts` | 520 |
+| `sessions.agentHost.openAgentPicker` | KeyMod.CtrlCmd \| KeyCode.Period | `ContextKeyExpr.and(ChatContextKeys.enabled,`<br>`AgentHostAgentPickerKeybindingContext)` | - | `vs/workbench/contrib/sessions/providers/agentHost/browser/agentHostAgentPicker.ts` | 499 |
+| `sessions.chat.replacePromptTemplatePlaceholder` | `KeyCode.Enter` | `PromptTemplatePlaceholderFocused` | - | `vs/workbench/contrib/sessions/browser/chat/promptTemplatePlaceholder.ts` | 30 |
+| `sessions.chatsPicker.quickNavigateNext` | KeyMod.CtrlCmd \| KeyCode.Tab | `SessionChatsPickerVisibleContext` | - | `vs/sessions/contrib/sessions/browser/sessionsActions.ts` | 1635 |
+| `sessions.chatsPicker.quickNavigatePrevious` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.Tab | `SessionChatsPickerVisibleContext` | - | `vs/sessions/contrib/sessions/browser/sessionsActions.ts` | 1643 |
+| `sessions.commandCenter.hideSessions` | `KeyCode.Escape` | `SessionsCommandCenterDropdownVisibleContext` | - | `vs/sessions/contrib/sessions/browser/sessionsTitleBarWidget.ts` | 1038 |
+| `sessions.showSessionsPicker.navigateNext` | KeyMod.CtrlCmd \| KeyCode.KeyR | `SessionsPickerVisibleContext` | - | `vs/sessions/contrib/sessions/browser/sessionsActions.ts` | 316 |
+| `sessions.showSessionsPicker.navigatePrevious` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyR | `SessionsPickerVisibleContext` | - | `vs/sessions/contrib/sessions/browser/sessionsActions.ts` | 326 |
+| `sessions.workspaceEditor.hideColors` | `KeyCode.Escape` | `SessionWorkspaceEditorColorsVisibleContext` | - | `vs/workbench/contrib/sessions/browser/workspaceEditor/sessionWorkspaceEditor.contribution.ts` | 73 |
+| `sessionsViewPane.closeFind` | `KeyCode.Escape` | `ContextKeyExpr.and(SessionsViewFocusedContext,`<br>`WorkbenchListFocusContextKey,`<br>`SessionsListSearchOpenContext)` | - | `vs/workbench/contrib/sessions/browser/views/sessionsListActions.ts` | 1643 |
+| `toggle.diff.ignoreTrimWhitespace` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 130 |
+| `toggle.diff.renderSideBySide` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 76 |
+| `togglePeekWidgetFocus` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.F2) | `ContextKeyExpr.or(ctxReferenceSearchVisible,`<br>`PeekContext.inPeekEditor)` | - | `vs/editor/contrib/gotoSymbol/browser/peek/referencesController.ts` | 318 |
+| `toggleQuickDiffWidgetFocus` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.F2) | `isQuickDiffVisible` | - | `vs/workbench/contrib/scm/browser/quickDiffWidget.ts` | 964 |
+| `widgetNavigation.focusNext` | KeyMod.CtrlCmd \| KeyCode.DownArrow | ContextKeyExpr.and( NavigableContainerFocusedContextKey,<br>ContextKeyExpr.or( WorkbenchListFocusContextKey?.negate(),<br>WorkbenchListScrollAtBottomContextKey,<br>) ) | - | `vs/workbench/browser/actions/widgetNavigationCommands.ts` | 160 |
+| `widgetNavigation.focusPrevious` | KeyMod.CtrlCmd \| KeyCode.UpArrow | ContextKeyExpr.and( NavigableContainerFocusedContextKey,<br>ContextKeyExpr.or( WorkbenchListFocusContextKey?.negate(),<br>WorkbenchListScrollAtTopContextKey,<br>) ) | - | `vs/workbench/browser/actions/widgetNavigationCommands.ts` | 143 |
+| `workbench.action.acceptSelectedQuickOpenItem` | 0 | `inQuickPickContext` | - | `vs/workbench/browser/actions/quickAccessActions.ts` | 42 |
+| `workbench.action.agentSessions.runScriptPrimary` | `KeyCode.F5` | `ContextKeyExpr.or(IsAuxiliaryWindowContext.toNegated(),`<br>`LayoutModeContext)` | - | `vs/sessions/contrib/chat/browser/runScriptAction.ts` | 889 |
+| `workbench.action.alternativeAcceptSelectedQuickOpenItem` | 0 | `inQuickPickContext` | - | `vs/workbench/browser/actions/quickAccessActions.ts` | 53 |
+| `workbench.action.chat.automationsDialog.insertNewline` | `KeyCode.Enter` | ContextKeyExpr.and( EditorContextKeys.textInputFocus,<br>ChatContextKeys.inAutomationsDialog,<br>SuggestContext.Visible.toNegated(),<br>) | - | `vs/sessions/contrib/automations/browser/automationDialog.ts` | 3169 |
+| `workbench.action.closeActiveEditor` | KeyMod.CtrlCmd \| KeyCode.KeyW | `undefined` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 840 |
+| `workbench.action.closeEditorsInGroup` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.KeyW) | `undefined` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 855 |
+| `workbench.action.closeEditorsToTheRight` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 920 |
+| `workbench.action.closeGroup` | KeyMod.CtrlCmd \| KeyCode.KeyW | `ContextKeyExpr.and(ActiveEditorGroupEmptyContext,`<br>`MultipleEditorGroupsContext)` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 868 |
+| `workbench.action.closeOtherEditors` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 897 |
+| `workbench.action.closeQuickOpen` | `KeyCode.Escape` | `inQuickPickContext` | - | `vs/workbench/browser/actions/quickAccessActions.ts` | 31 |
+| `workbench.action.closeUnmodifiedEditors` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.KeyU) | `undefined` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 884 |
+| `workbench.action.compareEditor.focusOtherSide` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 122 |
+| `workbench.action.compareEditor.focusPrimarySide` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 106 |
+| `workbench.action.compareEditor.focusSecondarySide` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 114 |
+| `workbench.action.compareEditor.nextChange` | KeyMod.Alt \| KeyCode.F5 | `TextCompareEditorVisibleContext` | - | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 46 |
+| `workbench.action.compareEditor.openSide` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.Shift \| KeyCode.KeyO) | `EditorContextKeys.inDiffEditor` | - | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 31 |
+| `workbench.action.compareEditor.previousChange` | KeyMod.Alt \| KeyMod.Shift \| KeyCode.F5 | `TextCompareEditorVisibleContext` | - | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 61 |
+| `workbench.action.compareEditor.swapSides` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 138 |
+| `workbench.action.debug.continue` | `KeyCode.F5` | `CONTEXT_DEBUG_STATE.isEqualTo('stopped')` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 684 |
+| `workbench.action.debug.disconnect` | KeyMod.Shift \| KeyCode.F5 | `ContextKeyExpr.and(CONTEXT_FOCUSED_SESSION_IS_ATTACH,`<br>`CONTEXT_IN_DEBUG_MODE)` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 647 |
+| `workbench.action.debug.nextConsole` | KeyMod.CtrlCmd \| KeyCode.PageDown | `CONTEXT_IN_DEBUG_REPL` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 449 |
+| `workbench.action.debug.pause` | `KeyCode.F6` | `CONTEXT_DEBUG_STATE.isEqualTo('running')` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 550 |
+| `workbench.action.debug.prevConsole` | KeyMod.CtrlCmd \| KeyCode.PageUp | `CONTEXT_IN_DEBUG_REPL` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 460 |
+| `workbench.action.debug.restart` | KeyMod.Shift \| KeyMod.CtrlCmd \| KeyCode.F5 | `CONTEXT_IN_DEBUG_MODE` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 471 |
+| `workbench.action.debug.run` | KeyMod.CtrlCmd \| KeyCode.F5 | `ContextKeyExpr.and(CONTEXT_DEBUGGERS_AVAILABLE,`<br>`CONTEXT_DEBUG_STATE.notEqualsTo(getStateLabel(State.Initializing)))` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 779 |
+| `workbench.action.debug.start` | `KeyCode.F5` | `ContextKeyExpr.and(CONTEXT_DEBUGGERS_AVAILABLE,`<br>`CONTEXT_DEBUG_STATE.isEqualTo('inactive'))` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 764 |
+| `workbench.action.debug.stepInto` | `STEP_INTO_KEYBINDING` | `CONTEXT_DEBUG_STATE.notEqualsTo('inactive')` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 519 |
+| `workbench.action.debug.stepIntoTarget` | STEP_INTO_KEYBINDING \| KeyMod.CtrlCmd | `ContextKeyExpr.and(CONTEXT_STEP_INTO_TARGETS_SUPPORTED,`<br>`CONTEXT_IN_DEBUG_MODE,`<br>`CONTEXT_DEBUG_STATE.isEqualTo('stopped'))` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 561 |
+| `workbench.action.debug.stepOut` | KeyMod.Shift \| KeyCode.F11 | `ContextKeyExpr.and(CONTEXT_DEBUG_STATE.isEqualTo('stopped'),`<br>`CONTEXT_THREAD_HAS_MULTIPLE_STACK_FRAMES)` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 535 |
+| `workbench.action.debug.stepOver` | `KeyCode.F10` | `CONTEXT_DEBUG_STATE.isEqualTo('stopped')` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 501 |
+| `workbench.action.debug.stop` | KeyMod.Shift \| KeyCode.F5 | `ContextKeyExpr.and(CONTEXT_FOCUSED_SESSION_IS_ATTACH.toNegated(),`<br>`CONTEXT_IN_DEBUG_MODE)` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 660 |
+| `workbench.action.exitZenMode` | KeyChord(KeyCode.Escape, KeyCode.Escape) | `InEditorZenModeContext` | - | `vs/workbench/browser/workbench.zenMode.contribution.ts` | 131 |
+| `workbench.action.files.copyPathOfActiveFile` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.KeyP) | `undefined` | - | `vs/workbench/contrib/files/browser/fileCommands.ts` | 303 |
+| `workbench.action.files.revealActiveFileInWindows` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.KeyR) | `undefined` | - | `vs/workbench/contrib/files/electron-browser/fileActions.contribution.ts` | 47 |
+| `workbench.action.focusQuickOpen` | 0 | `inQuickPickContext` | - | `vs/workbench/browser/actions/quickAccessActions.ts` | 64 |
+| `workbench.action.issueReporter.captureScreenshot` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyS | `IssueReporterOpenContext` | - | `vs/workbench/contrib/issue/electron-browser/issueReporterKeybindings.ts` | 83 |
+| `workbench.action.issueReporter.toggleRecording` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyR | `IssueReporterOpenContext` | - | `vs/workbench/contrib/issue/electron-browser/issueReporterKeybindings.ts` | 91 |
+| `workbench.action.keepEditor` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyCode.Enter) | `undefined` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 1348 |
+| `workbench.action.pinEditor` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.Shift \| KeyCode.Enter) | `ActiveEditorStickyContext.toNegated()` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 1424 |
+| `workbench.action.quickInputBack` | 0 | `inQuickPickContext` | - | `vs/workbench/browser/actions/quickAccessActions.ts` | 111 |
+| `workbench.action.quickOpenNavigateNextInEditorPicker` | KeyMod.CtrlCmd \| KeyCode.Tab | `editorPickerContext` | - | `vs/workbench/browser/parts/editor/editor.contribution.ts` | 339 |
+| `workbench.action.quickOpenNavigateNextInFilePicker` | `globalQuickAccessKeybinding.primary` | `defaultQuickAccessContext` | - | `vs/workbench/browser/actions/quickAccessActions.ts` | 76 |
+| `workbench.action.quickOpenNavigateNextInRecentFilesPicker` | KeyMod.CtrlCmd \| KeyCode.KeyR | `recentFilesPickerContext` | - | `vs/workbench/browser/actions/windowActions.ts` | 484 |
+| `workbench.action.quickOpenNavigateNextInViewPicker` | `viewPickerKeybinding.primary` | `inViewsPickerContext` | - | `vs/workbench/contrib/quickaccess/browser/quickAccess.contribution.ts` | 125 |
+| `workbench.action.quickOpenNavigatePreviousInEditorPicker` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.Tab | `editorPickerContext` | - | `vs/workbench/browser/parts/editor/editor.contribution.ts` | 349 |
+| `workbench.action.quickOpenNavigatePreviousInFilePicker` | globalQuickAccessKeybinding.primary \| KeyMod.Shift | `defaultQuickAccessContext` | - | `vs/workbench/browser/actions/quickAccessActions.ts` | 87 |
+| `workbench.action.quickOpenNavigatePreviousInRecentFilesPicker` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyR | `recentFilesPickerContext` | - | `vs/workbench/browser/actions/windowActions.ts` | 494 |
+| `workbench.action.quickOpenNavigatePreviousInViewPicker` | viewPickerKeybinding.primary \| KeyMod.Shift | `inViewsPickerContext` | - | `vs/workbench/contrib/quickaccess/browser/quickAccess.contribution.ts` | 136 |
+| `workbench.action.quickPickManyToggle` | 0 | `inQuickPickContext` | - | `vs/workbench/browser/actions/quickAccessActions.ts` | 100 |
+| `workbench.action.reopenWithEditor` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 938 |
+| `workbench.action.showEditorsInGroup` | `undefined` | `undefined` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 1454 |
+| `workbench.action.showHover` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.CtrlCmd \| KeyCode.KeyI) | - | - | `vs/platform/hover/browser/hoverService.ts` | 116 |
+| `workbench.action.tasks.build` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyB | `TaskCommandsRegistered` | - | `vs/workbench/contrib/tasks/browser/task.contribution.ts` | 392 |
+| `workbench.action.terminal.openNativeConsole` | KeyMod.CtrlCmd \| KeyMod.Shift \| KeyCode.KeyC | `ContextKeyExpr.and(TerminalContextKeys.notFocus,`<br>`IsSessionsWindowContext.negate())` | - | `vs/workbench/contrib/externalTerminal/electron-browser/externalTerminal.contribution.ts` | 29 |
+| `workbench.action.unpinEditor` | KeyChord(KeyMod.CtrlCmd \| KeyCode.KeyK, KeyMod.Shift \| KeyCode.Enter) | `ActiveEditorStickyContext` | - | `vs/workbench/browser/parts/editor/editorCommands.ts` | 1439 |
+| `workbench.banner.focusBanner` | `KeyCode.Escape` | `BannerFocused` | - | `vs/workbench/browser/parts/banner/bannerPart.ts` | 268 |
+| `workbench.banner.focusNextAction` | `KeyCode.RightArrow` | `BannerFocused` | - | `vs/workbench/browser/parts/banner/bannerPart.ts` | 279 |
+| `workbench.banner.focusPreviousAction` | `KeyCode.LeftArrow` | `BannerFocused` | - | `vs/workbench/browser/parts/banner/bannerPart.ts` | 291 |
+| `workbench.statusBar.clearFocus` | `KeyCode.Escape` | `StatusBarFocused` | - | `vs/workbench/browser/parts/statusbar/statusbarActions.ts` | 112 |
+| `workbench.statusBar.focusFirst` | `KeyCode.Home` | `StatusBarFocused` | - | `vs/workbench/browser/parts/statusbar/statusbarActions.ts` | 88 |
+| `workbench.statusBar.focusLast` | `KeyCode.End` | `StatusBarFocused` | - | `vs/workbench/browser/parts/statusbar/statusbarActions.ts` | 100 |
+| `workbench.statusBar.focusNext` | `KeyCode.RightArrow` | `StatusBarFocused` | - | `vs/workbench/browser/parts/statusbar/statusbarActions.ts` | 76 |
+| `workbench.statusBar.focusPrevious` | `KeyCode.LeftArrow` | `StatusBarFocused` | - | `vs/workbench/browser/parts/statusbar/statusbarActions.ts` | 64 |

@@ -3,15 +3,15 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `b21460eb01bf77395aa5cb0c54564971e3abd5b6eb4e98811df290d6fdc35827`
+digest: `3d99a3a90abb0f32a40e4c2e68bf056d5bd49ab69a7586694d731fccd3768a18`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
-| Cascade::Run | Store | Reduce | Rail,Capability,Composition,Route,Selection,Subscription,Manifest | Rail,Touch,Reduction,Manifest,Diagnostic |
-| Check::Run | Store | Reduce | Rail,Capability,Composition,Route,Selection,Subscription,Manifest | Diagnostic |
-| Feature::Derive | Store | Derive | Capability,Route,Schema | Feature,Reduction |
-| Keys::Collect | Store | Derive | Capability,Composition,Route,Reducer,Feature,Check,Requirement,Subscription | Keys,Reduction |
-| Manifest::Derive_From_Rails | Store | Reduce | Rail,Capability,Route,Composition | Manifest |
-| Rail::Reduce | Store | Reduce | Rail,Capability,Composition,Route,Selection | Rail,Touch,Reduction |
-| Rest/Model | Rest | Derive | Service,Channel,Schema,Proxy,Condition,Command | Requirement,Receipt,Model |
-| Rest/Scan | Rest | Derive | Source | Service,Channel,Schema,Proxy,Condition,Command |
+| `Cascade::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest` | `Rail,Touch,Reduction,Manifest,Diagnostic` |
+| `Check::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest` | `Diagnostic` |
+| `Feature::Derive` | `Store` | `Derive` | `Capability,Route,Schema` | `Feature,Reduction` |
+| `Keys::Collect` | `Store` | `Derive` | `Capability,Composition,Route,Reducer,Feature,Check,Requirement,Subscription` | `Keys,Reduction` |
+| `Manifest::Derive_From_Rails` | `Store` | `Reduce` | `Rail,Capability,Route,Composition` | `Manifest` |
+| `Rail::Reduce` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection` | `Rail,Touch,Reduction` |
+| `Rest/Model` | `Rest` | `Derive` | `Service,Channel,Schema,Proxy,Condition,Command` | `Requirement,Receipt,Model` |
+| `Rest/Scan` | `Rest` | `Derive` | `Source` | `Service,Channel,Schema,Proxy,Condition,Command` |

@@ -3,9 +3,9 @@
 # Store - Manifests
 
 revision: `working-tree`
-digest: `7faf097dd831d2a1cb98aedaa79c900c5636a0ea739243631d936f11398b2462`
+digest: `e47fbdde2ed782bbf36f957b97c9890bebceafc58d5719f20b2b4e0b3d522846`
 
 | Composition | Included | Forbidden |
 |---|---|---|
-| Desktop+Sky | cap:CommandRelay, cap:DocumentService, cap:Window, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VscodeOpen, route:vscode.open\|VscodeOpen, route:workbench.action.closeActiveEditor\|CloseDocument, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.openWalkthrough\|OpenWalkthrough, route:workbench.action.reloadWindow\|ReloadWindow |  |
-| Headless | cap:DocumentService, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VscodeOpen, route:vscode.open\|VscodeOpen, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.openWalkthrough\|OpenWalkthrough, route:workbench.action.reloadWindow\|ReloadWindow | CloseDocument, CommandRelay, SkyCommandRelay, cap:CommandRelay, cap:Window, nativeHost:closeWindow, nativeHost:focusWindow, nativeHost:getWindows, nativeHost:maximizeWindow, nativeHost:minimizeWindow, nativeHost:setTitle, sky://command/execute, workbench.action.closeActiveEditor |
+| `Desktop+Sky` | cap:CommandRelay, cap:DocumentService, cap:Window, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VscodeOpen, route:vscode.open\|VscodeOpen, route:workbench.action.closeActiveEditor\|CloseDocument, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.openWalkthrough\|OpenWalkthrough, route:workbench.action.reloadWindow\|ReloadWindow | - |
+| `Headless` | cap:DocumentService, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VscodeOpen, route:vscode.open\|VscodeOpen, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.openWalkthrough\|OpenWalkthrough, route:workbench.action.reloadWindow\|ReloadWindow | CloseDocument, CommandRelay, SkyCommandRelay, cap:CommandRelay, cap:Window, nativeHost:closeWindow, nativeHost:focusWindow, nativeHost:getWindows, nativeHost:maximizeWindow, nativeHost:minimizeWindow, nativeHost:setTitle, sky://command/execute, workbench.action.closeActiveEditor |

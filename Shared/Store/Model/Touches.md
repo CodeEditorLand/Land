@@ -3,25 +3,25 @@
 # Store - Touches
 
 revision: `working-tree`
-digest: `18aa9d4ec08bb046f6b7280f5530a4866f22d358b1c198a5d51f856459fa7d6a`
+digest: `136aefd5d22fcb658bfecc0cdbef415f6501716ba2fe7e228eef27b4ef84a468`
 
 | Rail | By | Event | State | Seq |
-|---|---|---|---|---|
-| Capability/CommandRelay | Rail::Reduce | Born | On | 1 |
-| Capability/CommandRelay | Rail::Reduce | Changed | Off | 2 |
-| Capability/CommandRelay | Rail::Reduce | Changed | On | 3 |
-| Capability/DocumentService | Rail::Reduce | Born | On | 1 |
-| Capability/Window | Rail::Reduce | Born | On | 1 |
-| Capability/Window | Rail::Reduce | Changed | Off | 2 |
-| Capability/Window | Rail::Reduce | Changed | On | 3 |
-| Route/editor.action.formatDocument | Rail::Reduce | Born | On | 1 |
-| Route/setContext | Rail::Reduce | Born | On | 1 |
-| Route/vscode.open | Rail::Reduce | Born | On | 1 |
-| Route/vscode.openFolder | Rail::Reduce | Born | On | 1 |
-| Route/workbench.action.closeActiveEditor | Rail::Reduce | Born | On | 1 |
-| Route/workbench.action.closeActiveEditor | Rail::Reduce | Changed | Off | 2 |
-| Route/workbench.action.closeActiveEditor | Rail::Reduce | Changed | On | 3 |
-| Route/workbench.action.files.openFile | Rail::Reduce | Born | On | 1 |
-| Route/workbench.action.files.save | Rail::Reduce | Born | On | 1 |
-| Route/workbench.action.openWalkthrough | Rail::Reduce | Born | On | 1 |
-| Route/workbench.action.reloadWindow | Rail::Reduce | Born | On | 1 |
+|---|---|---|---|---:|
+| `Capability/CommandRelay` | `Rail::Reduce` | `Born` | `On` | 1 |
+| `Capability/CommandRelay` | `Rail::Reduce` | `Changed` | `Off` | 2 |
+| `Capability/CommandRelay` | `Rail::Reduce` | `Changed` | `On` | 3 |
+| `Capability/DocumentService` | `Rail::Reduce` | `Born` | `On` | 1 |
+| `Capability/Window` | `Rail::Reduce` | `Born` | `On` | 1 |
+| `Capability/Window` | `Rail::Reduce` | `Changed` | `Off` | 2 |
+| `Capability/Window` | `Rail::Reduce` | `Changed` | `On` | 3 |
+| `Route/editor.action.formatDocument` | `Rail::Reduce` | `Born` | `On` | 1 |
+| `Route/setContext` | `Rail::Reduce` | `Born` | `On` | 1 |
+| `Route/vscode.open` | `Rail::Reduce` | `Born` | `On` | 1 |
+| `Route/vscode.openFolder` | `Rail::Reduce` | `Born` | `On` | 1 |
+| `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Born` | `On` | 1 |
+| `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Changed` | `Off` | 2 |
+| `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Changed` | `On` | 3 |
+| `Route/workbench.action.files.openFile` | `Rail::Reduce` | `Born` | `On` | 1 |
+| `Route/workbench.action.files.save` | `Rail::Reduce` | `Born` | `On` | 1 |
+| `Route/workbench.action.openWalkthrough` | `Rail::Reduce` | `Born` | `On` | 1 |
+| `Route/workbench.action.reloadWindow` | `Rail::Reduce` | `Born` | `On` | 1 |

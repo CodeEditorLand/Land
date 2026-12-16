@@ -3,57 +3,58 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `6c056f6ce37b78945a71fe203ff0077003d20af9e8b3201ff7280640816ffcb5`
+digest: `2ed4174ee462edde6c7d535bfba05581c562c69c5313d6e243ab1f01bc43c939`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
-| Boundary_Consistent | Shared/Store::Boundary | Error | every boundary names its service, channels, proxies, schemas and hole count |
-| Capability_Consistent | Shared/Store::Capability | Error | every capability has an id and provider; a compiled capability has a feature name and tokens |
-| Check_Consistent | Shared/Store::Check | Error | the Check table equals Check::Defaults() ids |
-| Composition_Consistent | Shared/Store::Composition | Error | every composition has an id and capabilities, and names existing capabilities |
-| Decision_Consistent | Shared/Store::Decision | Error | every decision names its id, subject, kind, why and gate |
-| Delta_Consistent | Shared/Store::Delta | Error | every delta names a state and advances its version |
-| Element_Changes_Projection_Current | Shared/Store::Projector | Error | every Element with a Model directory has a Model/Changes.md headed for that Element |
-| Env_Consistent | Shared/Store::Env | Error | every env key names a key, its profiles, a reader and a verdict |
-| Error_Consistent | Shared/Store::Error | Error | every error contract has id, boundary, kind, code, when, recovery and gate |
-| Event_Consistent | Shared/Store::Event | Error | every state event names a service, an event, a signature and a module |
-| Every_Check_Has_An_Evaluator | Shared/Store::Check | Error | every declared check id has an evaluator in Check::Run |
-| Every_Derived_Key_Has_An_Evaluator | Shared/Store::Derived | Error | every derived key family has an evaluator in Derived::Eval |
-| Every_Document_Event_Is_Modelled | Shared/Store::Event | Error | every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row |
-| Every_Element_Publishes_And_Polls | Shared/Store::Poll | Error | every Element that declares a Notice has its needs satisfied in the store |
-| Every_Env_Key_Is_Read | Shared/Store::Env | Error | every env key declared in a .env.Land* file has a reader in the source |
-| Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
-| Every_Family_Has_A_Consistent_Check | Shared/Store::Family | Error | every declared family has a derived consistent check in the Check table |
-| Every_Family_Has_A_Reference | Shared/Store::Reference | Error | every family names a reference model or an explicit none with a reason |
-| Every_Family_Is_Converted | Shared/Store::Family | Error | no Store family module hand-rolls Write/Read outside Family! |
-| Every_Read_Key_Is_Declared | Shared/Store::Env | Error | every Land env key read by the source is declared in a .env.Land* file |
-| Every_Round_Names_Input_And_State | Shared/Store::Round | Error | every round names its input digest and state hash |
-| Every_State_Enum_Is_Modelled | Shared/Store::StateFamily | Error | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
-| Every_State_Event_Is_Modelled | Shared/Store::Event | Error | every Event row matches an onDid* member at its module and line in the pinned source |
-| Every_Stub_Route_Has_A_Decision | Shared/Store::Route | Error | every route in state Stub has a Decision row of kind Stub naming it |
-| ExtensionPoint_Consistent | Shared/Store::ExtensionPoint | Error | every extension point names its id, owner, module and line |
-| Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
-| Keybinding_Consistent | Shared/Store::Keybinding | Error | every keybinding names its command, key, when, platform, module and line |
-| Keys_Consistent | Shared/Store::Keys | Error | the Keys table equals Keys::Collect (no missing or stale key) |
-| Machine_Terminal_States | Shared/Store::Machine | Error | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
-| Manifest_Consistent | Shared/Store::Manifest | Error | manifest equals Derive_From_Rails for the active composition |
-| Menu_Consistent | Shared/Store::Menu | Error | every menu item names its command, group, when, module and line |
-| Need_Consistent | Shared/Store::Need | Error | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
-| Policy_Consistent | Shared/Store::Policy | Error | every policy row names its id, version, mode, roots and digest |
-| Policy_Current | Shared/Store::Policy | Error | the Policy table equals a fresh derivation from Policy.json |
-| Position_Consistent | Shared/Store::Position | Error | every position row has a family and its gap equals discovered minus implemented |
-| Projection_Tables | Shared/Store::Model | Error | every generated Model table is well formed: each row has the same unescaped pipe count as its header |
-| Rails_Current | Shared/Store::Rail | Error | rails equal Rail::Reduce for the active selection |
-| Reducer_Consistent | Shared/Store::Reducer | Error | the Reducer table equals Reducer::Defaults() ids |
-| Reference_Consistent | Shared/Store::Reference | Error | every reference names an id, a source, its concepts and the family it informs |
-| Require_Consistent | Shared/Store::Require | Error | every requirement names its kind, name, probe and installers |
-| Require_Current | Shared/Store::Require | Error | the Require table equals a fresh derivation from Require/*.json |
-| Requirement_Consistent | Shared/Store::Requirement | Error | every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived) |
-| Round_Consistent | Shared/Store::Round | Error | every round names its input digest and state hash |
-| Route_Consistent | Shared/Store::Route | Error | every route names a handler and owner, and an existing capability when set |
-| Selection_Consistent | Shared/Store::Selection | Error | every selection has an id and a composition |
-| StateFamily_Consistent | Shared/Store::StateFamily | Error | every state family has a name, a module and at least one member |
-| State_Consistent | Shared/Store::State | Error | every state has a family, an id and a content digest |
-| Subscription_Consistent | Shared/Store::Subscription | Error | every compiled capability has a rail and a Cfg subscription |
-| Substitution_Consistent | Shared/Store::Substitution | Error | every substitution names its id, boundary, contract, impl, verification and retired flag |
-| Terminal_Consistent | Shared/Store::Terminal | Error | every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps |
+| `Boundary_Consistent` | `Shared/Store::Boundary` | `Error` | every boundary names its service, channels, proxies, schemas and hole count |
+| `Capability_Consistent` | `Shared/Store::Capability` | `Error` | every capability has an id and provider; a compiled capability has a feature name and tokens |
+| `Check_Consistent` | `Shared/Store::Check` | `Error` | the Check table equals Check::Defaults() ids |
+| `Composition_Consistent` | `Shared/Store::Composition` | `Error` | every composition has an id and capabilities, and names existing capabilities |
+| `Decision_Consistent` | `Shared/Store::Decision` | `Error` | every decision names its id, subject, kind, why and gate |
+| `Delta_Consistent` | `Shared/Store::Delta` | `Error` | every delta names a state and advances its version |
+| `Element_Changes_Projection_Current` | `Shared/Store::Projector` | `Error` | every Element with a Model directory has a Model/Changes.md headed for that Element |
+| `Env_Consistent` | `Shared/Store::Env` | `Error` | every env key names a key, its profiles, a reader and a verdict |
+| `Error_Consistent` | `Shared/Store::Error` | `Error` | every error contract has id, boundary, kind, code, when, recovery and gate |
+| `Event_Consistent` | `Shared/Store::Event` | `Error` | every state event names a service, an event, a signature and a module |
+| `Every_Check_Has_An_Evaluator` | `Shared/Store::Check` | `Error` | every declared check id has an evaluator in Check::Run |
+| `Every_Derived_Key_Has_An_Evaluator` | `Shared/Store::Derived` | `Error` | every derived key family has an evaluator in Derived::Eval |
+| `Every_Document_Event_Is_Modelled` | `Shared/Store::Event` | `Error` | every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row |
+| `Every_Element_Publishes_And_Polls` | `Shared/Store::Poll` | `Error` | every Element that declares a Notice has its needs satisfied in the store |
+| `Every_Env_Key_Is_Read` | `Shared/Store::Env` | `Error` | every env key declared in a .env.Land* file has a reader in the source |
+| `Every_Exit_Is_Modelled` | `Shared/Store::Terminal` | `Error` | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
+| `Every_Extension_Point_Is_Modelled` | `Shared/Store::ExtensionPoint` | `Error` | every extensionPoint declaration in the pinned source resolves to an ExtensionPoint row at module:line |
+| `Every_Family_Has_A_Consistent_Check` | `Shared/Store::Family` | `Error` | every declared family has a derived consistent check in the Check table |
+| `Every_Family_Has_A_Reference` | `Shared/Store::Reference` | `Error` | every family names a reference model or an explicit none with a reason |
+| `Every_Family_Is_Converted` | `Shared/Store::Family` | `Error` | no Store family module hand-rolls Write/Read outside Family! |
+| `Every_Read_Key_Is_Declared` | `Shared/Store::Env` | `Error` | every Land env key read by the source is declared in a .env.Land* file |
+| `Every_Round_Names_Input_And_State` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
+| `Every_State_Enum_Is_Modelled` | `Shared/Store::StateFamily` | `Error` | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
+| `Every_State_Event_Is_Modelled` | `Shared/Store::Event` | `Error` | every Event row matches an onDid* member at its module and line in the pinned source |
+| `Every_Stub_Route_Has_A_Decision` | `Shared/Store::Route` | `Error` | every route in state Stub has a Decision row of kind Stub naming it |
+| `ExtensionPoint_Consistent` | `Shared/Store::ExtensionPoint` | `Error` | every extension point names its id, owner, module and line |
+| `Feature_Consistent` | `Shared/Store::Feature` | `Error` | every feature names an existing capability, reducer, check and rail |
+| `Keybinding_Consistent` | `Shared/Store::Keybinding` | `Error` | every keybinding names its command, key, when, platform, module and line |
+| `Keys_Consistent` | `Shared/Store::Keys` | `Error` | the Keys table equals Keys::Collect (no missing or stale key) |
+| `Machine_Terminal_States` | `Shared/Store::Machine` | `Error` | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
+| `Manifest_Consistent` | `Shared/Store::Manifest` | `Error` | manifest equals Derive_From_Rails for the active composition |
+| `Menu_Consistent` | `Shared/Store::Menu` | `Error` | every menu item names its command, group, when, module and line |
+| `Need_Consistent` | `Shared/Store::Need` | `Error` | every Need names a tool, a Use door, a reason and a gate, and has a Need key |
+| `Policy_Consistent` | `Shared/Store::Policy` | `Error` | every policy row names its id, version, mode, roots and digest |
+| `Policy_Current` | `Shared/Store::Policy` | `Error` | the Policy table equals a fresh derivation from Policy.json |
+| `Position_Consistent` | `Shared/Store::Position` | `Error` | every position row has a family and its gap equals discovered minus implemented |
+| `Projection_Tables` | `Shared/Store::Model` | `Error` | every generated Model table is well formed: each row has the same unescaped pipe count as its header |
+| `Rails_Current` | `Shared/Store::Rail` | `Error` | rails equal Rail::Reduce for the active selection |
+| `Reducer_Consistent` | `Shared/Store::Reducer` | `Error` | the Reducer table equals Reducer::Defaults() ids |
+| `Reference_Consistent` | `Shared/Store::Reference` | `Error` | every reference names an id, a source, its concepts and the family it informs |
+| `Require_Consistent` | `Shared/Store::Require` | `Error` | every requirement names its kind, name, probe and installers |
+| `Require_Current` | `Shared/Store::Require` | `Error` | the Require table equals a fresh derivation from Require/*.json |
+| `Requirement_Consistent` | `Shared/Store::Requirement` | `Error` | every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived) |
+| `Round_Consistent` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
+| `Route_Consistent` | `Shared/Store::Route` | `Error` | every route names a handler and owner, and an existing capability when set |
+| `Selection_Consistent` | `Shared/Store::Selection` | `Error` | every selection has an id and a composition |
+| `StateFamily_Consistent` | `Shared/Store::StateFamily` | `Error` | every state family has a name, a module and at least one member |
+| `State_Consistent` | `Shared/Store::State` | `Error` | every state has a family, an id and a content digest |
+| `Subscription_Consistent` | `Shared/Store::Subscription` | `Error` | every compiled capability has a rail and a Cfg subscription |
+| `Substitution_Consistent` | `Shared/Store::Substitution` | `Error` | every substitution names its id, boundary, contract, impl, verification and retired flag |
+| `Terminal_Consistent` | `Shared/Store::Terminal` | `Error` | every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps |
