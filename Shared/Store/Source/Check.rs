@@ -23,6 +23,7 @@
 
 use std::path::Path;
 
+use Factory::T;
 use redb::{ReadableDatabase, ReadableTable};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
@@ -97,7 +98,7 @@ macro_rules! Rows {
 
 			Subject:$Subject.to_string(),
 
-			Reads:$Reads.iter().map(|Each| Each.to_string()).collect(),
+			Reads:T!(Texted_List($Reads)),
 
 			Severity:String::from("Error"),
 
@@ -454,7 +455,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+	if let Some(Root) = T!(Parented(Store)) {
 		let mut Files:Vec<std::path::PathBuf> = Vec::new();
 
 		for Dir in ["Element", "Shared/Store/Model"] {
@@ -567,7 +568,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Terminals = crate::Terminal::Read(Store).unwrap_or_default();
 
-	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+	if let Some(Root) = T!(Parented(Store)) {
 		fn Walk(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
 			if let Ok(Entries) = std::fs::read_dir(Dir) {
 				for Entry in Entries.flatten() {
@@ -661,7 +662,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every const enum with a state-vocabulary suffix in the pinned source is
 	// a StateFamily row at its module and line.
-	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+	if let Some(Root) = T!(Parented(Store)) {
 		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
 
 		if Vs.is_dir() {
@@ -759,7 +760,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every `extensionPoint: '...'` declaration in the pinned source is an
 	// ExtensionPoint row at its module and line.
-	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+	if let Some(Root) = T!(Parented(Store)) {
 		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
 
 		if Vs.is_dir() {
@@ -851,7 +852,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every Keybinding and Menu row names a module in the pinned source and a
 	// line within that file.
-	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+	if let Some(Root) = T!(Parented(Store)) {
 		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
 
 		if Vs.is_dir() {
@@ -877,9 +878,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			for Each in crate::Keybinding::Read(Store).unwrap_or_default() {
 				let Line = Each.Line.unwrap_or(0) as usize;
 
-				let In_Range = Lines_Of(&Each.Module)
-					.map(|Count| Line >= 1 && Line <= Count)
-					.unwrap_or(false);
+				let In_Range = T!(Or_Map(
+					Lines_Of(&Each.Module),
+					|Count| Line >= 1 && Line <= Count,
+					false
+				));
 
 				if !In_Range {
 					Out.push(One(
@@ -895,9 +898,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			for Each in crate::Menu::Read(Store).unwrap_or_default() {
 				let Line = Each.Line.unwrap_or(0) as usize;
 
-				let In_Range = Lines_Of(&Each.Module)
-					.map(|Count| Line >= 1 && Line <= Count)
-					.unwrap_or(false);
+				let In_Range = T!(Or_Map(
+					Lines_Of(&Each.Module),
+					|Count| Line >= 1 && Line <= Count,
+					false
+				));
 
 				if !In_Range {
 					Out.push(One(
@@ -914,7 +919,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every Event row still names a real `onDid*` member at its module and line
 	// in the pinned source.
-	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+	if let Some(Root) = T!(Parented(Store)) {
 		let Vs = Root.join("Dependency/Microsoft/Dependency/Editor/src");
 
 		let mut Cache:std::collections::HashMap<String, Vec<String>> =
@@ -1022,7 +1027,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// Every Element that declares a Notice has its needs satisfied in the
 	// store: the Notice! block in Element/*/Source/Library.rs names the
 	// Element and its needs, and Poll answers whether they are published.
-	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+	if let Some(Root) = T!(Parented(Store)) {
 		let ElementDir = Root.join("Element");
 
 		if let Ok(Entries) = std::fs::read_dir(&ElementDir) {
@@ -1143,14 +1148,14 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every Element with a Model directory has a Model/Changes.md headed for
 	// that Element (the per-Element slice of the Change journal).
-	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+	if let Some(Root) = T!(Parented(Store)) {
 		let ElementDir = Root.join("Element");
 
 		if let Ok(Entries) = std::fs::read_dir(&ElementDir) {
 			for Entry in Entries.flatten() {
 				let At = Entry.path();
 
-				let Some(Name) = At.file_name().and_then(|Each| Each.to_str())
+				let Some(Name) = T!(Name(At))
 				else {
 					continue;
 				};
@@ -1225,22 +1230,18 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	// No family module hand-rolls Write/Read outside Family!.
-	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+	if let Some(Root) = T!(Parented(Store)) {
 		let Dir = Root.join("Shared").join("Store").join("Source");
 
 		if let Ok(Entries) = std::fs::read_dir(&Dir) {
 			for Each in Entries.flatten() {
 				let At = Each.path();
 
-				if At.extension().and_then(|Each| Each.to_str()) != Some("rs") {
+				if T!(Extension(At)) != Some("rs") {
 					continue;
 				}
 
-				let Name = At
-					.file_name()
-					.and_then(|Each| Each.to_str())
-					.unwrap_or("")
-					.to_string();
+				let Name = T!(Name(At)).unwrap_or("").to_string();
 
 				if Name == "Family.rs" {
 					continue;
@@ -1364,11 +1365,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every boundary names a service that exists in the Service table.
 	{
-		let Services:std::collections::BTreeSet<String> = crate::Service::Read(Store)
-			.unwrap_or_default()
-			.into_iter()
-			.map(|Each| Each.Id)
-			.collect();
+		let Services:std::collections::BTreeSet<String> = T!(crate::Service::Read(Store)
+			|> Default
+			|> Into
+			|> Map(|Each| Each.Id)
+			|> Collect);
 
 		for Each in crate::Boundary::Read(Store).unwrap_or_default() {
 			if !Services.contains(&Each.Service) {
@@ -1534,11 +1535,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	let Stored_Checks:std::collections::BTreeSet<String> = Read(Store)
-		.unwrap_or_default()
-		.into_iter()
-		.map(|Each| Each.Id)
-		.collect();
+	let Stored_Checks:std::collections::BTreeSet<String> = T!(Read(Store)
+		|> Default
+		|> Into
+		|> Map(|Each| Each.Id)
+		|> Collect);
 
 	let Declared_Checks:std::collections::BTreeSet<String> =
 		Defaults().into_iter().map(|Each| Each.Id).collect();
@@ -1853,10 +1854,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Derived = crate::Keys::Collect(Store).unwrap_or_default();
 
 	let Stored_Keys:std::collections::BTreeSet<String> =
-		Stored.iter().map(|Each| Each.Key()).collect();
+		T!(Keyed_List(Stored));
 
 	let Derived_Keys:std::collections::BTreeSet<String> =
-		Derived.iter().map(|Each| Each.Key()).collect();
+		T!(Keyed_List(Derived));
 
 	for Missing in Derived_Keys.difference(&Stored_Keys) {
 		Out.push(One(
@@ -1896,7 +1897,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every key the source reads in a Land-owned namespace (`Tier*`,
 	// `Product*`, `Network*`) must be declared in a `.env.Land*` file.
-	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+	if let Some(Root) = T!(Parented(Store)) {
 		for Key in crate::Env::Undeclared(Store, Root) {
 			Out.push(One(
 				"Every_Read_Key_Is_Declared",
@@ -1998,35 +1999,25 @@ pub fn Write_Diagnostics(
 ) -> Result<usize, String> {
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+	let Write = T!(Try(Inner.begin_write()))?;
 
 	{
-		let mut At = Write
-			.open_table(Table::Diagnostic)
-			.map_err(|Each| format!("{Each}"))?;
+		let mut At = T!(Try(Write.open_table(Table::Diagnostic)))?;
 
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
+		let Keys:Vec<String> = T!(Keyed(At))?;
 
 		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
+			T!(Try(At.remove(Key.as_str())))?;
 		}
 
 		for Each in Rows {
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
+			let Bytes = T!(Try(serde_json::to_vec(Each)))?;
 
-			At.insert(Each.Key().as_str(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
+			T!(Try(At.insert(Each.Key().as_str(), Bytes.as_slice())))?;
 		}
 	}
 
-	Write.commit().map_err(|Each| format!("{Each}"))?;
+	T!(Try(Write.commit()))?;
 
 	Ok(Rows.len())
 }
@@ -2035,13 +2026,16 @@ pub fn Write_Diagnostics(
 pub fn Read_Diagnostics(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Inner = crate::Open::Read(Store)?;
 
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
+	let Read = T!(Try(Inner.begin_read()))?;
 
 	let Rows = crate::Rows::Bytes(&Read, Table::Diagnostic)?;
 
 	let mut Out:Vec<Diagnostic> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("diagnostic `{}`: {Problem}", Key))
+		T!(Spanned(
+			serde_json::from_slice(Bytes),
+			"diagnostic `{}`: {}",
+			Key
+		))
 	})?;
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));

@@ -22,6 +22,7 @@
 
 use std::path::Path;
 
+use Factory::T;
 use redb::ReadableDatabase;
 use serde::{Deserialize, Serialize};
 
@@ -66,13 +67,16 @@ pub fn Read(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
 
 	let Inner = crate::Open::Read(Store)?;
 
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
+	let Read = T!(Try(Inner.begin_read()))?;
 
 	let Rows = crate::Rows::Bytes(&Read, Table::Claim)?;
 
 	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("claim `{}`: {Problem}", Key))
+		T!(Spanned(
+			serde_json::from_slice(Bytes),
+			"claim `{}`: {}",
+			Key
+		))
 	})?;
 
 	// The parse cannot filter: the element is a field of the record, so the

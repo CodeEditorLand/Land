@@ -21,6 +21,7 @@
 
 use std::path::Path;
 
+use Factory::T;
 use redb::ReadableDatabase;
 
 use crate::{Publish::Published, Table};
@@ -36,7 +37,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 
 	let Inner = crate::Open::Read(Store)?;
 
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
+	let Read = T!(Try(Inner.begin_read()))?;
 
 	Rows(&Read)
 }
@@ -51,20 +52,11 @@ pub fn Rows(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 	let Rows = crate::Rows::Bytes(Read, Table::Artefact)?;
 
 	let mut Out:Vec<Published> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		let Text = std::str::from_utf8(Bytes)
-			.map_err(|Problem| format!("{Problem}"))?
-			.to_string();
+		let Text = T!(Try(std::str::from_utf8(Bytes)))?.to_string();
 
-		let Value:serde_json::Value = serde_json::from_str(&Text)
-			.map_err(|Problem| format!("{Problem}"))?;
+		let Value:serde_json::Value = T!(Try(serde_json::from_str(&Text)))?;
 
-		let Field = |Name:&str| -> String {
-			Value
-				.get(Name)
-				.and_then(|One| One.as_str())
-				.unwrap_or_default()
-				.to_string()
-		};
+		let Field = |Name:&str| -> String { T!(Owned(Value, Name, "")) };
 
 		// A record whose schema major this build does not know is refused
 		// by name: its digest may have been computed under a different

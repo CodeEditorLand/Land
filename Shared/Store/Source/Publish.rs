@@ -29,6 +29,7 @@
 
 use std::path::Path;
 
+use Factory::T;
 use rayon::prelude::*;
 
 use crate::Table;
@@ -93,28 +94,23 @@ pub fn Fn(
 		"Round":0,
 	});
 
-	let Bytes =
-		serde_json::to_vec(&Record).map_err(|Each| format!("{Each}"))?;
+	let Bytes = T!(Try(serde_json::to_vec(&Record)))?;
 
 	// Open when the store exists, create it when it does not: `create` alone
 	// would truncate a store that already holds other Elements' artefacts.
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+	let Write = T!(Try(Inner.begin_write()))?;
 
 	{
-		let mut Artefacts = Write
-			.open_table(Table::Artefact)
-			.map_err(|Each| format!("{Each}"))?;
+		let mut Artefacts = T!(Try(Write.open_table(Table::Artefact)))?;
 
 		let Key = format!("{Element}/{Kind}");
 
-		Artefacts
-			.insert(Key.as_str(), Bytes.as_slice())
-			.map_err(|Each| format!("{Each}"))?;
+		T!(Try(Artefacts.insert(Key.as_str(), Bytes.as_slice())))?;
 	}
 
-	Write.commit().map_err(|Each| format!("{Each}"))?;
+	T!(Try(Write.commit()))?;
 
 	Ok(Published {
 		Element:Element.to_string(),
@@ -141,25 +137,22 @@ pub fn Forget(Store:&Path, Element:&str, Kind:&str) -> Result<bool, String> {
 
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+	let Write = T!(Try(Inner.begin_write()))?;
 
 	let Removed = {
-		let mut At = Write
-			.open_table(Table::Artefact)
-			.map_err(|Each| format!("{Each}"))?;
+		let mut At = T!(Try(Write.open_table(Table::Artefact)))?;
 
 		let Key = format!("{Element}/{Kind}");
 
 		// The guard borrows the table and is declared after it, so it is
 		// dropped before the table - a tail-expression temporary would outlive
 		// it.
-		let Guard =
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
+		let Guard = T!(Try(At.remove(Key.as_str())))?;
 
 		Guard.is_some()
 	};
 
-	Write.commit().map_err(|Each| format!("{Each}"))?;
+	T!(Try(Write.commit()))?;
 
 	Ok(Removed)
 }
