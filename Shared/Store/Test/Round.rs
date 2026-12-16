@@ -629,7 +629,7 @@ fn service_metadata_is_keyed_by_projection() {
 		Derivation:String::from("oxc:createDecorator"),
 	};
 
-	Store::Service::Write(
+	Store::Service::Write_With(
 		&Fixture.Store(),
 		&[Row.clone()],
 		1,
@@ -662,7 +662,7 @@ fn service_metadata_is_keyed_by_projection() {
 
 	// Writing the service projection again must not overwrite the other
 	// projection.
-	Store::Service::Write(&Fixture.Store(), &[Row], 1, 0, "test", "services")
+	Store::Service::Write_With(&Fixture.Store(), &[Row], 1, 0, "test", "services")
 		.expect("rewrites services");
 
 	let Inner = redb::Database::open(Fixture.Store()).expect("opens");

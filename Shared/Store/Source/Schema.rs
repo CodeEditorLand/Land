@@ -21,13 +21,10 @@
 
 use std::path::Path;
 
-use redb::{ReadableDatabase, ReadableTable};
+use redb::ReadableDatabase;
 use serde::{Deserialize, Serialize};
 
 use crate::Table;
-
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Schema/dev";
 
 /// One member of a declaration.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -49,42 +46,45 @@ pub struct Hole {
 	pub Text:String,
 }
 
-/// One declaration from the pinned source.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	/// `module#Name`.
-	pub Id:String,
+crate::Family! {
+	Schema,
+	Schema: "Land.Knowledge.Schema/dev",
+	Table: Schema,
+	Title: "Schemas",
+	Projection: "schemas",
+	Keys: Summary,
+	Fields {
+		/// `module#Name`.
+		Id: String,
+		/// `interface` | `type` | `class` | `enum`.
+		Kind: String,
+		Name: String,
+		Module: String,
+		Line: Option<u32>,
+		SourceSha256: Option<String>,
+		/// `browser` | `node` | `both` | `unknown`.
+		Side: String,
+		/// Heritage names (`extends` / `implements`), as written.
+		Extends: Vec<String>,
+		Members: Vec<Member>,
+		Holes: Vec<Hole>,
+		Derivation: String,
+	},
+	Key: |Each: &Type| Each.Id.clone(),
+	Defaults: Vec::new(),
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		if Each.Id.is_empty() {
+			return Err(String::from("a schema needs an id"));
+		}
 
-	/// `interface` | `type` | `class` | `enum`.
-	pub Kind:String,
-
-	pub Name:String,
-
-	pub Module:String,
-
-	pub Line:Option<u32>,
-
-	pub SourceSha256:Option<String>,
-
-	/// `browser` | `node` | `both` | `unknown`.
-	pub Side:String,
-
-	/// Heritage names (`extends` / `implements`), as written.
-	pub Extends:Vec<String>,
-
-	pub Members:Vec<Member>,
-
-	pub Holes:Vec<Hole>,
-
-	pub Derivation:String,
+		Ok(())
+	},
+	Message: "every schema names its id, kind, name, module, members, holes and derivation",
 }
 
-impl Type {
-	pub fn Key(&self) -> &str { &self.Id }
-}
-
-/// Replace the schema table with the records one derivation produced.
-pub fn Write(
+/// Replace the schema table with the records one derivation produced and
+/// record the scan counters in the projection's metadata row.
+pub fn Write_With(
 	Store:&Path,
 
 	Schemas:&[Type],
@@ -97,35 +97,13 @@ pub fn Write(
 
 	Projection:&str,
 ) -> Result<usize, String> {
+	let Count = Write(Store, Schemas)?;
+
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+	let Write_Txn = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
 	{
-		let mut At = Write
-			.open_table(Table::Schema)
-			.map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Schemas {
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-
 		let Metadata = serde_json::json!({
 			"Schema":SCHEMA,
 			"Scope":"global",
@@ -138,7 +116,7 @@ pub fn Write(
 		let MetadataBytes =
 			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
 
-		let mut Meta = Write
+		let mut Meta = Write_Txn
 			.open_table(Table::Metadata)
 			.map_err(|Each| format!("{Each}"))?;
 
@@ -149,32 +127,7 @@ pub fn Write(
 		.map_err(|Each| format!("{Each}"))?;
 	}
 
-	Write.commit().map_err(|Each| format!("{Each}"))?;
+	Write_Txn.commit().map_err(|Each| format!("{Each}"))?;
 
-	Ok(Schemas.len())
-}
-
-/// Every schema record the store holds, sorted by key.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	if !Store.is_file() {
-		return Err(format!(
-			"store absent: `{}` - nothing has published yet",
-			Store.display()
-		));
-	}
-
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Schema)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("schema `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(B.Key()));
-
-	Ok(Out)
+	Ok(Count)
 }

@@ -26,16 +26,12 @@
 
 use std::path::Path;
 
-use redb::{ReadableDatabase, ReadableTable};
-use serde::{Deserialize, Serialize};
+use redb::ReadableDatabase;
 
 use crate::Table;
 
-/// The record schema this module writes.
-pub const SCHEMA:&str = "Land.Knowledge.Service/0";
-
 /// How the container resolves a service: the derivation behind the key.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Resolution {
 	/// The mechanism that registers and resolves services (named by the
 	/// producer).
@@ -51,59 +47,55 @@ pub struct Resolution {
 	pub Evidence:String,
 }
 
-/// One substitutable service.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Type {
-	/// The decorator id the container resolves, e.g. `terminalService`.
-	pub Id:String,
+crate::Family! {
+	Service,
+	Schema: "Land.Knowledge.Service/0",
+	Table: Service,
+	Title: "Services",
+	Projection: "services",
+	Keys: Summary,
+	Fields {
+		/// The decorator id the container resolves, e.g. `terminalService`.
+		Id: String,
+		/// The symbol that declares it, e.g. `ITerminalService`.
+		Symbol: String,
+		/// The tree-relative module that declares it.
+		Module: String,
+		/// The line of the declaration, as evidence; `None` when the producer did
+		/// not record it (an unknown, never a fabricated line).
+		Line: Option<u32>,
+		/// The SHA-256 of the declaring file, as evidence; `None` when the
+		/// producer did not record it.
+		SourceSha256: Option<String>,
+		/// Where it runs: `node`, `browser`, `both`, or `unknown`.
+		Side: String,
+		/// How many modules reference the symbol, which is the substitution cost.
+		Dependents: usize,
+		/// The derivation that decides the key: mechanism, module, field,
+		/// evidence.
+		Resolution: Resolution,
+		/// What produced this record, so the record can be audited or replayed.
+		Derivation: String,
+	},
+	Key: |Each: &Type| match Each.Resolution.Key.as_str() {
+		"Symbol" => Each.Symbol.clone(),
 
-	/// The symbol that declares it, e.g. `ITerminalService`.
-	pub Symbol:String,
-
-	/// The tree-relative module that declares it.
-	pub Module:String,
-
-	/// The line of the declaration, as evidence; `None` when the producer did
-	/// not record it (an unknown, never a fabricated line).
-	pub Line:Option<u32>,
-
-	/// The SHA-256 of the declaring file, as evidence; `None` when the
-	/// producer did not record it.
-	pub SourceSha256:Option<String>,
-
-	/// Where it runs: `node`, `browser`, `both`, or `unknown`.
-	pub Side:String,
-
-	/// How many modules reference the symbol, which is the substitution cost.
-	pub Dependents:usize,
-
-	/// The derivation that decides the key: mechanism, module, field,
-	/// evidence.
-	pub Resolution:Resolution,
-
-	/// What produced this record, so the record can be audited or replayed.
-	pub Derivation:String,
-}
-
-impl Type {
-	/// The value this record must be stored under, as the derivation defines
-	/// it.
-	pub fn Key(&self) -> &str {
-		match self.Resolution.Key.as_str() {
-			"Symbol" => &self.Symbol,
-
-			_ => &self.Id,
+		_ => Each.Id.clone(),
+	},
+	Defaults: Vec::new(),
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		if Each.Id.is_empty() {
+			return Err(String::from("a service needs an id"));
 		}
-	}
+
+		Ok(())
+	},
+	Message: "every service names its id, symbol, module, side, resolution and derivation",
 }
 
-/// Replace the service table with the records one derivation produced.
-///
-/// Rows and metadata are replaced in one transaction: a service that left the
-/// derivation leaves the store, and a failed write leaves the previous table
-/// whole. `Scanned` and `Skipped` are the coverage of the derivation, recorded
-/// beside it.
-pub fn Write(
+/// Replace the service table with the records one derivation produced and
+/// record the scan counters in the projection's metadata row.
+pub fn Write_With(
 	Store:&Path,
 
 	Services:&[Type],
@@ -116,35 +108,13 @@ pub fn Write(
 
 	Projection:&str,
 ) -> Result<usize, String> {
+	let Count = Write(Store, Services)?;
+
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+	let Write_Txn = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
 
 	{
-		let mut At = Write
-			.open_table(Table::Service)
-			.map_err(|Each| format!("{Each}"))?;
-
-		let Keys:Vec<String> = At
-			.iter()
-			.map_err(|Each| format!("{Each}"))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
-
-		for Key in Keys {
-			At.remove(Key.as_str()).map_err(|Each| format!("{Each}"))?;
-		}
-
-		for Each in Services {
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Each| format!("{Each}"))?;
-
-			At.insert(Each.Key(), Bytes.as_slice())
-				.map_err(|Each| format!("{Each}"))?;
-		}
-
 		let Metadata = serde_json::json!({
 			"Schema":SCHEMA,
 			"Scope":"global",
@@ -157,7 +127,7 @@ pub fn Write(
 		let MetadataBytes =
 			serde_json::to_vec(&Metadata).map_err(|Each| format!("{Each}"))?;
 
-		let mut Meta = Write
+		let mut Meta = Write_Txn
 			.open_table(Table::Metadata)
 			.map_err(|Each| format!("{Each}"))?;
 
@@ -168,32 +138,8 @@ pub fn Write(
 		.map_err(|Each| format!("{Each}"))?;
 	}
 
-	Write.commit().map_err(|Each| format!("{Each}"))?;
+	Write_Txn.commit().map_err(|Each| format!("{Each}"))?;
 
-	Ok(Services.len())
+	Ok(Count)
 }
 
-/// Every service record the store holds, sorted by key.
-pub fn Read(Store:&Path) -> Result<Vec<Type>, String> {
-	if !Store.is_file() {
-		return Err(format!(
-			"store absent: `{}` - nothing has published yet",
-			Store.display()
-		));
-	}
-
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
-
-	let Rows = crate::Rows::Bytes(&Read, Table::Service)?;
-
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		serde_json::from_slice(Bytes)
-			.map_err(|Problem| format!("service `{}`: {Problem}", Key))
-	})?;
-
-	Out.sort_by(|A, B| A.Key().cmp(B.Key()));
-
-	Ok(Out)
-}

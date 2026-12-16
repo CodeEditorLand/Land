@@ -94,7 +94,7 @@ fn Load_Inner(Store:&Path) -> Result<Type, String> {
 				.map_err(|Problem| format!("service `{}`: {Problem}", Key))
 		})?;
 
-	Services.sort_by(|A, B| A.Key().cmp(B.Key()));
+	Services.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
 	let Rows = crate::Rows::Bytes(&Read, Table::Claim)?;
 

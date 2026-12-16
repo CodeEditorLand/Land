@@ -128,6 +128,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Round_Names_Input_And_State", "Shared/Store::Round", &["Round"], "every round names its input digest and state hash"),
 		("Every_Family_Has_A_Reference", "Shared/Store::Reference", &["Reference"], "every family names a reference model or an explicit none with a reason"),
+		("Every_Family_Is_Converted", "Shared/Store::Family", &["Family"], "no Store family module hand-rolls Write/Read outside Family!"),
 
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
 
@@ -188,6 +189,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Element_Changes_Projection_Current",
 		"Every_Round_Names_Input_And_State",
 		"Every_Family_Has_A_Reference",
+		"Every_Family_Is_Converted",
 		"Every_Family_Has_A_Consistent_Check",
 		"Every_Check_Has_An_Evaluator",
 	]
@@ -996,6 +998,48 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				"Error",
 				"family names no reference model and no none reason",
 			)),
+		}
+	}
+
+	// No family module hand-rolls Write/Read outside Family!.
+	if let Some(Root) = Store.parent().and_then(|Each| Each.parent()) {
+		let Dir = Root.join("Shared").join("Store").join("Source");
+
+		if let Ok(Entries) = std::fs::read_dir(&Dir) {
+			for Each in Entries.flatten() {
+				let At = Each.path();
+
+				if At.extension().and_then(|Each| Each.to_str()) != Some("rs") {
+					continue;
+				}
+
+				let Name = At
+					.file_name()
+					.and_then(|Each| Each.to_str())
+					.unwrap_or("")
+					.to_string();
+
+				if Name == "Family.rs" {
+					continue;
+				}
+
+				let Ok(Text) = std::fs::read_to_string(&At) else {
+					continue;
+				};
+
+				let Hand = Text.contains("pub fn Write(Store:&Path, Rows:&[Type])")
+					|| Text.contains("pub fn Write(Store:&Path, Changes:&[Type])")
+					|| Text.contains("pub fn Read(Store:&Path) -> Result<Vec<Type>");
+
+				if Hand {
+					Out.push(One(
+						"Every_Family_Is_Converted",
+						&Name,
+						"Error",
+						"family module hand-rolls Write/Read outside Family!",
+					));
+				}
+			}
 		}
 	}
 
