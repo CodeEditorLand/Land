@@ -157,7 +157,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			"Mountain",
 			"ExitCode",
 			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
-			 NativeHost/Exit.rs:23",
+			 NativeHost/Exit.rs:22",
 			"n",
 			Steps,
 		),
@@ -224,7 +224,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			"SidecarDownloadFatal",
 			"SideCar",
 			"ExitCode",
-			"Element/SideCar/Configuration/Source/Download.rs:1250",
+			"Element/SideCar/Configuration/Source/Download.rs:1253",
 			"1",
 			&[],
 		),
