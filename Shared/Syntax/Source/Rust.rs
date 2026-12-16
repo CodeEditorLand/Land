@@ -20,6 +20,7 @@
 //!   kept as written (`crate::a::b`), because a consumer resolves paths, not
 //!   prose.
 
+use FactoryMacro::T;
 use syn::{Item, UseTree};
 
 use crate::{Fault, Summary};
@@ -64,11 +65,11 @@ pub fn Fn(Text:&str) -> Result<Summary::Type, Fault> {
 			Item::Impl(One) => {
 				let Name = match &*One.self_ty {
 					syn::Type::Path(Path) => {
-						Path.path
-							.segments
-							.last()
-							.map(|Each| Each.ident.to_string())
-							.unwrap_or_default()
+						T!(
+							Path.path.segments.last()
+								|> Map(|Each| Each.ident.to_string())
+								|> Default
+						)
 					},
 
 					_ => String::new(),
@@ -78,13 +79,11 @@ pub fn Fn(Text:&str) -> Result<Summary::Type, Fault> {
 			},
 
 			Item::Macro(One) => {
-				let Name = One
-					.mac
-					.path
-					.segments
-					.last()
-					.map(|Each| Each.ident.to_string())
-					.unwrap_or_default();
+				let Name = T!(
+					One.mac.path.segments.last()
+						|> Map(|Each| Each.ident.to_string())
+						|> Default
+				);
 
 				Push(&mut Items, "macro", Name);
 			},
