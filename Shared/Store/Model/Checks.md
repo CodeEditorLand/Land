@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `ca5f607adc8e89bbd34e8c42599fc6212a9be2c66ec6a464462a8115d14f1816`
+digest: `6fe907ecab3508f5ae107c1623c7bf521c787443bd872819f9e6ae4d765a6718`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -82,5 +82,5 @@ digest: `ca5f607adc8e89bbd34e8c42599fc6212a9be2c66ec6a464462a8115d14f1816`
 | `Terminal_Consistent` | `Shared/Store::Terminal` | `Error` | every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps |
 | `Tool_Consistent` | `Shared/Store::Tool` | `Error` | every tool names its id, digest, reads, writes and gate |
 | `Tree_Consistent` | `Shared/Store::Tree` | `Error` | every tree names its id, prefixes, element and fact counts |
-| `Turn_Chain_Consistent` | `Shared/Store::Turn` | `Error` | each session's Model turns form a contiguous chain: a turn's input digest equals the previous turn's output digest |
+| `Turn_Chain_Consistent` | `Shared/Store::Turn` | `Error` | each session's Model turns form a contiguous sequence from 1 with recorded input and output digests |
 | `Turn_Consistent` | `Shared/Store::Turn` | `Error` | every turn names its session, sequence, side, form, digests and verdict |

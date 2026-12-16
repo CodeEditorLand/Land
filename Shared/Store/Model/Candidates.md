@@ -3,7 +3,16 @@
 # Store - Candidates
 
 revision: `working-tree`
-digest: `2375623018813b9c2e9b26eee6d3dcf03dd0620307ab0e32d41b909a976431a5`
+digest: `5c05d1e07874074b7c90f76b0711634681695ceee58517b05969a70f8890f4a9`
 
 | Id | Subject | Kind | Phase | Score | Why | Evidence | Gate | Status | Tool | Input | Output |
-|---|---|---|---|---|---|---|---|---|---|---|---|
+|---|---|---|---|---:|---|---|---|---|---|---|---|
+| `action-register` | `registerAction` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
+| `config-register` | `registerConfiguration` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
+| `contrib-viewcontainer` | `registerViewContainer` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
+| `contrib-workbench` | `registerWorkbenchContribution2` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
+| `extension-feature-register` | `registerExtensionFeature` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
+| `participant-register` | `registerParticipant` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
+| `terminal-action` | `registerTerminalAction` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
+| `theme-register` | `registerColor` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
+| `token-type-register` | `registerTokenType` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
