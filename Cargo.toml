@@ -113,7 +113,6 @@ tokio-util = { version = "0.7.18", features = ["full"] }
 config = { version = "0.15.23" }
 json5 = { version = "1.3.1" }
 plist = { version = "1.9.0", features = ["serde"] }
-rhai = { version = "1.25.0", features = ["metadata", "serde"] }
 schemars = { version = "1.2.3", features = ["derive"] }
 serde = { version = "1.0.228", features = ["derive"] }
 serde_json = { version = "1.0.150" }
