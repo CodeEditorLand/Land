@@ -57,7 +57,11 @@ fn the_store_requirements_projection_is_current() {
 
 	// The declaration is also rows in the store: the REPL's `requirements`
 	// observer and every consumer read the same table, not a code constant.
-	let Store = CrateDir.join("../..").join("Target/Knowledge.redb");
+	let Store = match std::env::var("LAND_STORE") {
+		Ok(Path) => std::path::PathBuf::from(Path),
+
+		Err(_) => CrateDir.join("../..").join("Target/Knowledge.redb"),
+	};
 
 	if !Store.is_file() {
 		return;
@@ -81,7 +85,11 @@ fn the_store_requirements_projection_is_current() {
 	);
 
 	// The source-change journal: every landed edit to Land code is a row.
-	let Store = CrateDir.join("../../Target/Knowledge.redb");
+	let Store = match std::env::var("LAND_STORE") {
+		Ok(Path) => std::path::PathBuf::from(Path),
+
+		Err(_) => CrateDir.join("../../Target/Knowledge.redb"),
+	};
 
 	if Store.is_file() {
 		let Rows = Store::Change::Read(&Store).expect("reads changes");

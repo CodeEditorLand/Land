@@ -24,6 +24,10 @@ crate::Family! {
 		/// `Any` | `Member` | `Bare`: the callee form the pattern matches.
 		#[serde(default)]
 		Form: String,
+		/// `Literal` (default) | `Text`: the key is a string literal, or literal
+		/// else the expression's source text.
+		#[serde(default)]
+		Value: String,
 		Fields: Vec<String>,
 		Key: String,
 		Side: String,

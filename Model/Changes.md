@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `1332d776b30cbaba03bf04838813a174db70d5a99f22e8da94cad30756dca39d`
+digest: `d553372d1fcc43d396a9609d1c2a7c5e434c07b3dda4accdf2e729535e4852f0`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -339,6 +339,7 @@ digest: `1332d776b30cbaba03bf04838813a174db70d5a99f22e8da94cad30756dca39d`
 | `14f6c7170ae3` | `Model/Changes.md` | SPIKE-EvalDerivation slice 1: Derived::Eval with provenance (Rail/<id> via Rail::Reduce, Position/<family> via Position::Derive; inputs=Table@digest by=reducer digest=sha) wired into Eval::Fn; Sky/Pages republished to clear Every_Element_Publishes_And_Polls | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `18bea1ee5c59` | `Model/Changes.md` | Events.rs collects onWill* too (Event 5,447 incl. onWillDispose); condense includes already-dirty Model/*.md in its commit | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `1bad12b407eb` | `Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
+| `1bb471c33180` | `Model/Changes.md` | SPIKE-StoreStyle slice 4: Write_Rows keeps Metadata/<Projection>/previous (prior digest observable before replacement) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `1e4103a3aea9` | `Model/Changes.md` | SPIKE-PerElementChanges slice 3: REPL changes [path prefix] filter | `landed` | cargo test -p Build |
 | `28a2f05272f1` | `Model/Changes.md` | SPIKE-LoopVerb slice 2: Round::Advance (input over keys, state over family counts, Round excluded so it can settle), Every_Round_Names_Input_And_State check, REPL explore/rounds (round 4 settled=true); Neil_Deltas_Applied check+requirement removed from Land | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `28d2f06ef8c0` | `Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
@@ -378,6 +379,7 @@ digest: `1332d776b30cbaba03bf04838813a174db70d5a99f22e8da94cad30756dca39d`
 | `943c4ade1f9f` | `Model/Changes.md` | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | `landed` | cargo test -p Build |
 | `963902534ed6` | `Model/Changes.md` | SPIKE-FactFamilies slice 20 (complete): Schema converted to Family! (Keys: Summary, Projection schemas, Member/Hole kept, Write_With metadata); Every_Family_Is_Converted check (line-anchored scan, Check.rs self-match fixed) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `9b446780edcf` | `Model/Changes.md` | SPIKE-FactFamilies slice 11: Reduction converted to Family! (Projection reductions, Append upsert, Validate reducer; Append fn keeps digest-idempotence) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `9c7934d5ef10` | `Model/Changes.md` | SPIKE-Boundary slice 2: Boundary_Matches_Derive check (stored Boundary table equals fresh Boundary::Derive) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `9eeda0bb7c95` | `Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
 | `a176a589b4dc` | `Model/Changes.md` | SPIKE-FactFamilies slice 13: Rail converted to Family! (Projection rails, Validate id, Touch table kept) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `a3c00533fe94` | `Model/Changes.md` | SPIKE-LoopVerb slice 3: Maintain Explore CLI verb (Store::Round::Advance, prints round/input/state/settled; round 5 then round 6 settled=true) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
@@ -483,7 +485,7 @@ digest: `1332d776b30cbaba03bf04838813a174db70d5a99f22e8da94cad30756dca39d`
 | `7bbaff9a7631` | `Shared/Store/Model/Changes.md` | Events.rs collects onWill* too (Event 5,447 incl. onWillDispose); condense includes already-dirty Model/*.md in its commit | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `81d05eb9258e` | `Shared/Store/Model/Changes.md` | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | `landed` | cargo test -p Build |
 | `83bb22f9e498` | `Shared/Store/Model/Changes.md` | SPIKE-PerElementChanges slice 2: Model::Schemas + Model::Conditions renderers and recipes; store project Rest succeeds; Rest/Model/Changes.md rendered (22 rows) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
-| `86cecd5c3563` | `Shared/Store/Model/Changes.md` | SPIKE-StoreStyle slice 3 (complete): Every_Family_Has_A_Digest check + Descriptor.Projection; 11 early families gained Projection so Write_Rows records digests; Family::Rehash; Model test re-collects Keys after Reducer::Write | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `86cecd5c3563` | `Shared/Store/Model/Changes.md` | SPIKE-Boundary slice 2: Boundary_Matches_Derive check (stored Boundary table equals fresh Boundary::Derive) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `875a66a97fc1` | `Shared/Store/Model/Changes.md` | SPIKE-Position: Store::Position family + Derive + Position_Consistent (28 checks) + Position.md projection + REPL position reads stored table | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `87bb3055ca4e` | `Shared/Store/Model/Changes.md` | SPIKE-FactFamilies slice 9: Plan converted to Family! (Projection plans, Append upsert, Validate id/text, Ingest kept) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `8d8d1a2045bb` | `Shared/Store/Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
@@ -520,6 +522,7 @@ digest: `1332d776b30cbaba03bf04838813a174db70d5a99f22e8da94cad30756dca39d`
 | `3208c4b84027` | `Shared/Store/Model/Checks.md` | State terminals: Document machine (Opened->Clean->Dirty->Clean/Closed) + Machine_Terminal_States check (initial + terminal state per machine) | `landed` | cargo test -p Build |
 | `35b08e5c4d4d` | `Shared/Store/Model/Checks.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
 | `38b776b31255` | `Shared/Store/Model/Checks.md` | SPIKE-PerElementChanges slice 4: Element_Changes_Projection_Current check (every Element with Model/ has Model/Changes.md headed for it) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `3b8eb3aaae3a` | `Shared/Store/Model/Checks.md` | SPIKE-Boundary slice 2: Boundary_Matches_Derive check (stored Boundary table equals fresh Boundary::Derive) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `417eca133310` | `Shared/Store/Model/Checks.md` | SPIKE-StateFamily slice 2: Rest facts scanner (StateFamilies 296, Events 5164) + Rest facts verb; Keys: Summary mode (StateFamily/Event 1 key each); ingest landed | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `426812f9afc6` | `Shared/Store/Model/Checks.md` | REPL land command test | `landed` | cargo test -p Build |
 | `443818c85b88` | `Shared/Store/Model/Checks.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
@@ -579,7 +582,7 @@ digest: `1332d776b30cbaba03bf04838813a174db70d5a99f22e8da94cad30756dca39d`
 | `8b52cf558abc` | `Shared/Store/Model/Keys.md` | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | `landed` | cargo test -p Build |
 | `8f4ec23ed693` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 2: Keybindings Rest collector (registerKeybindingRule/registerCommandAndKeybindingRule objects -> 179 rows), Scan/Outcome/Partial wired, facts writes Keybinding via Write_With | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `93c361a9147c` | `Shared/Store/Model/Keys.md` | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
-| `995cce4355f3` | `Shared/Store/Model/Keys.md` | SPIKE-StoreStyle slice 3 (complete): Every_Family_Has_A_Digest check + Descriptor.Projection; 11 early families gained Projection so Write_Rows records digests; Family::Rehash; Model test re-collects Keys after Reducer::Write | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `995cce4355f3` | `Shared/Store/Model/Keys.md` | SPIKE-Boundary slice 2: Boundary_Matches_Derive check (stored Boundary table equals fresh Boundary::Derive) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `a27be8a25ef7` | `Shared/Store/Model/Keys.md` | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | `landed` | cargo test -p Build |
 | `b3bb2bf28b3f` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 5: Every_Extension_Point_Is_Modelled check (source extensionPoint lines vs ExtensionPoint rows at module:line); element projections refreshed after facts rewrites | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `c87e4eefdb09` | `Shared/Store/Model/Keys.md` | SPIKE-Family slice 1: Family! declaration macro (Descriptor, Write_Rows/Read_Rows, All registry); Error converted to one declaration; Check::Derive; Every_Family_Has_A_Consistent_Check + Every_Check_Has_An_Evaluator; Keys via Family::All | `landed` | cargo test -p Store --test Model && cargo test -p Build |
@@ -666,6 +669,7 @@ digest: `1332d776b30cbaba03bf04838813a174db70d5a99f22e8da94cad30756dca39d`
 | `8099d918fbb6` | `Shared/Store/Source/Check.rs` | Model pipe escaping + Projection_Tables + consistency checks (Declared status, capability feature name); projections regenerated | `landed` | cargo test -p Build |
 | `8ce79b0c99c9` | `Shared/Store/Source/Check.rs` | Meaning-aware Feature.Type aliases + Rows! macro for Reducer/Check Defaults + REPL aliases | `landed` | cargo test -p Build |
 | `8d688af16d8d` | `Shared/Store/Source/Check.rs` | SPIKE-FactFamilies slice 5: Check converted to Family! (Projection checks, Validate id/subject, Defaults = Rows! + Derive, Diagnostic/Write_Diagnostics kept) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `9244ccef5618` | `Shared/Store/Source/Check.rs` | SPIKE-Boundary slice 2: Boundary_Matches_Derive check (stored Boundary table equals fresh Boundary::Derive) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `948e04d4f0ba` | `Shared/Store/Source/Check.rs` | SPIKE-StoreStyle slice 2: Write_Rows refuses duplicate keys before the txn (assertions always on); removed duplicate hand Position_Consistent row (derived one authoritative) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `96c96179a479` | `Shared/Store/Source/Check.rs` | Check::Run Feature_Consistent (feature capability/reducer/check/rail exist); REPL diff (rails + manifest drift vs reducer, emulator diff) | `landed` | cargo test -p Store --test Model |
 | `9b1a2eb40afb` | `Shared/Store/Source/Check.rs` | SPIKE-Family slice 7: Validate is Store-aware (cross-table checks in Family!); Composition converted (6th family; hand Composition_Consistent row/loop, Keys push, Eval arm removed) | `landed` | cargo test -p Store --test Model |
@@ -746,6 +750,7 @@ digest: `1332d776b30cbaba03bf04838813a174db70d5a99f22e8da94cad30756dca39d`
 | `d19b09a884eb` | `Shared/Store/Source/Family.rs` | SPIKE-Position: Store::Position family + Derive + Position_Consistent (28 checks) + Position.md projection + REPL position reads stored table | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `d5798274592a` | `Shared/Store/Source/Family.rs` | SPIKE-EnvAudit slice 1: Store::Env family + Derive over the 22 .env.Land* files (91 keys: Key, Profiles, Value); Env.md projection; REPL env [filter] | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `d957b96f426e` | `Shared/Store/Source/Family.rs` | SPIKE-Family slice 7: Validate is Store-aware (cross-table checks in Family!); Composition converted (6th family; hand Composition_Consistent row/loop, Keys push, Eval arm removed) | `landed` | cargo test -p Store --test Model |
+| `e207fef4421d` | `Shared/Store/Source/Family.rs` | SPIKE-StoreStyle slice 4: Write_Rows keeps Metadata/<Projection>/previous (prior digest observable before replacement) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `fe75e3262442` | `Shared/Store/Source/Family.rs` | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `0dc8e4c23a1b` | `Shared/Store/Source/Feature.rs` | REPL: shared telemetry crate (OTLP traces+logs, session span, error detail, flush, endpoint, counters) + REPL rename/telemetry toggle + separate REPL compose stack | `landed` | cargo test -p Store --test Model (3 passed); cargo build -p REPL -p Maintain |
 | `2330565d64cb` | `Shared/Store/Source/Feature.rs` | Meaning-aware Feature.Type aliases + Rows! macro for Reducer/Check Defaults + REPL aliases | `landed` | cargo test -p Build |

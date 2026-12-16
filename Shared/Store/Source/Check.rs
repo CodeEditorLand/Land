@@ -160,6 +160,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Family_Has_A_Consistent_Check", "Shared/Store::Family", &["Family", "Check"], "every declared family has a derived consistent check in the Check table"),
 
 		("Every_Check_Has_An_Evaluator", "Shared/Store::Check", &["Check"], "every declared check id has an evaluator in Check::Run"),
+		("Every_Evaluator_Is_A_Check", "Shared/Store::Check", &["Check"], "every evaluator in Check::Run belongs to a declared check id"),
 
 		("Every_Env_Key_Is_Read", "Shared/Store::Env", &["Env"], "every env key declared in a .env.Land* file has a reader in the source"),
 
@@ -170,6 +171,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Policy_Current", "Shared/Store::Policy", &["Policy"], "the Policy table equals a fresh derivation from Policy.json"),
 
 		("Every_Stub_Route_Has_A_Decision", "Shared/Store::Route", &["Route", "Decision"], "every route in state Stub has a Decision row of kind Stub naming it"),
+		("Boundary_Matches_Derive", "Shared/Store::Boundary", &["Boundary", "Service", "Channel", "Proxy", "Schema"], "the Boundary table equals Boundary::Derive from the service, channel, proxy and schema tables"),
 
 		("Candidate_Admitted_Has_Digests", "Shared/Store::Candidate", &["Candidate"], "every admitted candidate names its tool, input digest and output digest"),
 
@@ -243,6 +245,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_Derived_Key_Has_An_Evaluator",
 		"Every_Family_Has_A_Consistent_Check",
 		"Every_Check_Has_An_Evaluator",
+		"Every_Evaluator_Is_A_Check",
 		"Every_Env_Key_Is_Read",
 		"Every_Read_Key_Is_Declared",
 		"Require_Current",
@@ -252,6 +255,7 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_Port_Has_A_Lifecycle",
 		"Every_Tool_Names_Tables",
 		"Every_Stub_Route_Has_A_Decision",
+		"Boundary_Matches_Derive",
 	]
 }
 
@@ -1328,6 +1332,43 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
+	// The Boundary table equals a fresh derive from its source tables.
+	{
+		let Stored = crate::Boundary::Read(Store).unwrap_or_default();
+
+		let Derived = crate::Boundary::Derive(Store).unwrap_or_default();
+
+		for Each in &Derived {
+			let Matched = Stored.iter().any(|One| {
+				One.Service == Each.Service
+					&& One.Channels == Each.Channels
+					&& One.Proxies == Each.Proxies
+					&& One.Schemas == Each.Schemas
+					&& One.Holes == Each.Holes
+			});
+
+			if !Matched {
+				Out.push(One(
+					"Boundary_Matches_Derive",
+					&Each.Service,
+					"Error",
+					"boundary row is stale: run Boundary::Write with Boundary::Derive",
+				));
+			}
+		}
+
+		for Each in &Stored {
+			if !Derived.iter().any(|One| One.Service == Each.Service) {
+				Out.push(One(
+					"Boundary_Matches_Derive",
+					&Each.Service,
+					"Error",
+					"boundary row names a service Boundary::Derive no longer produces",
+				));
+			}
+		}
+	}
+
 	// Every derived key family has an evaluator: probing an impossible id
 	// must be refused as absent, never as "no derived evaluator".
 	for Family in crate::Derived::Families {
@@ -1447,6 +1488,17 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				&Each.Id,
 				"Error",
 				"declared check has no evaluator in Check::Run",
+			));
+		}
+	}
+
+	for Each in Evaluators() {
+		if !Declared_Checks.contains(*Each) {
+			Out.push(One(
+				"Every_Evaluator_Is_A_Check",
+				Each,
+				"Error",
+				"evaluator in Check::Run has no declared check id",
 			));
 		}
 	}
