@@ -4,7 +4,7 @@
 //!
 //! The global `L!` form: for every atom it emits an `Atom_<Name>` function
 //! and a `Atom` row; for every shape in declaration order it emits an emitter
-//! function and a `Shape` row carrying its stable `Id`.
+//! function and a `Shape` row carrying its stable `ID`.
 //!
 //! ## Why it exists
 //!

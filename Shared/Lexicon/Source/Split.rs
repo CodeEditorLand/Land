@@ -4,7 +4,7 @@
 //!
 //! One pass over the parsed declarations: atoms are copied out as owned
 //! values, shapes keep their declaration order because that order assigns the
-//! stable `Id` of each shape row.
+//! stable `ID` of each shape row.
 //!
 //! ## Why it exists
 //!
@@ -20,7 +20,7 @@
 
 use crate::Declaration::{Body, Declaration};
 
-/// Split the parsed items into the atoms and the shapes (in `Id` order).
+/// Split the parsed items into the atoms and the shapes (in `ID` order).
 pub(crate) fn Fn(
 	Entry:&[Declaration],
 ) -> (Vec<Declaration>, Vec<&Declaration>) {

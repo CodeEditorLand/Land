@@ -40,7 +40,7 @@
 //! emitters, just `macro_rules! T` with one arm per shape, so a crate can
 //! declare its own lexemes without touching the shared lexicon.
 //!
-//! Each `shape` becomes its emitter function and its descriptor row, with `Id`
+//! Each `shape` becomes its emitter function and its descriptor row, with `ID`
 //! assigned in declaration order. The generated `quote_spanned!` wrapper owns
 //! the arity check, the span and the interpolation of `#Param`.
 //!
@@ -81,7 +81,7 @@ mod Substitute;
 mod Test;
 
 /// The lexicon language: `atom` items (composed, not callable) and `shape`
-/// items (callable, in `Id` order), or the `local` form.
+/// items (callable, in `ID` order), or the `local` form.
 ///
 /// The global form generates `fn Name(Call:&Call) -> Result<Stream, String>`
 /// for each shape and `const Shape:&[Shape]`; the invocation site must have
