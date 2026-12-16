@@ -1121,9 +1121,10 @@ fn TemplatePath(
 /// }
 /// ```
 ///
-/// The macro scans `../<Element>/Template.rs` relative to the calling crate's
-/// manifest directory (the `Element/` directory), parses each file with
-/// `syn::parse_file` and emits `pub mod <Element> { ... }`, `Names`,
+/// The macro scans `../<Element>/Source/Template.rs` relative to the calling
+/// crate's manifest directory (the `Element/` directory), falling back to the
+/// legacy `../<Element>/Template.rs` while Elements migrate, parses each file
+/// with `syn::parse_file` and emits `pub mod <Element> { ... }`, `Names`,
 /// `Emoji(Name)` and `Render(Name, Model)`. Each file's bytes are also pulled
 /// in with `include_str!`, so Cargo rebuilds when an Element edits its
 /// template.
@@ -1181,7 +1182,11 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 			continue;
 		}
 
-		let File = Directory.join("Template.rs");
+		let Current = Directory.join("Source/Template.rs");
+
+		let Legacy = Directory.join("Template.rs");
+
+		let File = if Current.is_file() { Current } else { Legacy };
 
 		if !File.is_file() {
 			continue;
