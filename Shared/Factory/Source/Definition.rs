@@ -1,0 +1,132 @@
+//! The shared lexicon: granular atoms and the shapes composed from them.
+//!
+//! This file is data, not a compiled module: `Factory::Lexicon` reads it with
+//! `include_str!` and `Lexicon::Compile` parses the `L!` block.
+
+L! {
+	// --- granular atoms: one step each -------------------------------------
+	atom Key(Key) = quote { #Input.get(#Key) };
+
+	atom First = quote { #Input.first() };
+
+	atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
+
+	atom Numbered = quote { #Input.and_then(::serde_json::Value::as_u64) };
+
+	atom Flagged = quote { #Input.and_then(::serde_json::Value::as_bool) };
+
+	atom Listed = quote { #Input.and_then(::serde_json::Value::as_array) };
+
+	atom Objected = quote { #Input.and_then(::serde_json::Value::as_object) };
+
+	atom Or(Fallback) = quote { #Input.unwrap_or(#Fallback) };
+
+	atom Default = quote { #Input.unwrap_or_default() };
+
+	atom Null = quote { #Input.unwrap_or(::serde_json::Value::Null) };
+
+	atom Genic = quote { #Input.to_string() };
+
+	atom Clone = quote { #Input.cloned() };
+
+	atom Ok = quote { #Input.ok() };
+
+	atom Require(Message) = quote {
+		#Input.ok_or_else(|| ::std::string::String::from(#Message))
+	};
+
+	atom Map(Fn) = quote { #Input.map(#Fn) };
+
+	atom Text = quote { #Input.map_err(|Each| format!("{Each}")) };
+
+	atom Context(Message) = quote {
+		#Input.map_err(|Each| format!("{}: {Each}", #Message))
+	};
+
+	atom Lock = quote { #Input.lock().unwrap_or_else(|Each| Each.into_inner()) };
+
+	atom Parent = quote { #Input.parent() };
+
+	atom Up = quote { #Input.and_then(|Each| Each.parent()) };
+
+	atom Name = quote { #Input.file_name().and_then(|Each| Each.to_str()) };
+
+	atom Extension = quote { #Input.extension().and_then(|Each| Each.to_str()) };
+
+	atom Since(Time) = quote { #Input.duration_since(#Time) };
+
+	atom Second = quote { #Input.as_secs() };
+
+	atom Iterate = quote { #Input.iter() };
+
+	atom Into = quote { #Input.into_iter() };
+
+	atom Collect = quote { #Input.collect() };
+
+	// --- shapes: the callable lexemes, composed from the atoms -------------
+	shape Texted(Value, Key, Fallback) =
+		Value |> Key(Key) |> Texted |> Or(Fallback);
+
+	shape Owned(Value, Key, Fallback) =
+		Value |> Key(Key) |> Texted |> Or(Fallback) |> Genic;
+
+	shape Numbered(Value, Key, Fallback) =
+		Value |> Key(Key) |> Numbered |> Or(Fallback);
+
+	// Digest keeps the owned conversion inside the closure (borrow law): one
+	// template, not a pipe across the temporary `Value`.
+	shape Digest(Prior, Key) = quote {
+		::serde_json::from_slice::<::serde_json::Value>(&#Prior)
+			.ok()
+			.and_then(|Each| {
+				Each.get(#Key)
+					.and_then(::serde_json::Value::as_str)
+					.map(|Each| Each.to_string())
+			})
+			.unwrap_or_default()
+	};
+
+	shape Locked(Cell) = Cell |> Lock;
+
+	shape Since(Time) = Time |> Since(::std::time::UNIX_EPOCH) |> Default |> Second;
+
+	shape Head(Items, Message) = Items |> First |> Texted |> Require(Message);
+
+	shape Valued(Value, At) = Value |> Key(At) |> Clone |> Null;
+
+	shape Parented(Path) = Path |> Parent |> Up;
+
+	shape Try(Value) = Value |> Text;
+
+	shape Or_Map(Value, Fn, Fallback) = Value |> Map(Fn) |> Or(Fallback);
+
+	shape Keyed(Table) =
+		Table |> Iterate |> Text |> Map(|Rows| Rows
+			.filter_map(|Each| Each.ok().map(|(Key, _)| Key.value().to_string()))
+			.collect());
+
+	shape Identified(Value) =
+		Value |> Default |> Into |> Map(|Each| Each.ID) |> Collect;
+
+	shape Spanned(Value, Format, Arg) = quote {
+		(#Value).map_err(|Problem| format!(#Format, #Arg, Problem))
+	};
+
+	shape Texted_List(Items) = Items |> Iterate |> Map(|Each| Each.to_string()) |> Collect;
+
+	shape Keyed_List(Items) = Items |> Iterate |> Map(|Each| Each.Key()) |> Collect;
+
+	shape Name(Path) = Path |> Name;
+
+	shape Extension(Path) = Path |> Extension;
+
+	shape Or(Value, Fallback) = Value |> Or(Fallback);
+
+	shape Default(Value) = Value |> Default;
+
+	shape Lift(Value) = Value |> Ok;
+
+	shape Require(Value, Message) = Value |> Require(Message);
+
+	shape Context(Value, Message) = Value |> Context(Message);
+}

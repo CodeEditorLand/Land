@@ -24,7 +24,7 @@ static GLOBAL:OnceLock<Table> = OnceLock::new();
 /// The compiled shared lexicon.
 pub fn Fn() -> &'static Table {
 	GLOBAL.get_or_init(|| {
-		Lexicon::Compile::Fn(include_str!("../Definition.rs"))
+		Lexicon::Compile::Fn(include_str!("Definition.rs"))
 			.expect("the shared lexicon definition compiles")
 	})
 }

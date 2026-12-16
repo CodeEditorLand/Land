@@ -14,7 +14,7 @@
 //! A proc macro is opaque to `syn`, `Eliminate`, and rust-analyzer's semantic
 //! analysis. Emitting ordinary `.rs` ahead of Cargo gives the generated file
 //! full type hints, hover, go-to-definition and diagnostics, while the
-//! authored `.factory.rs` keeps the compact lexeme form.
+//! authored file keeps the compact lexeme form.
 //!
 //! ## What it refuses
 //!
@@ -25,10 +25,10 @@
 
 use std::collections::{BTreeMap, BTreeSet};
 
+use rowan::TextRange;
 use syntax::ast::{AstNode, MacroCall, Use};
 use syntax::{
 	Edition, NodeOrToken, SourceFile, SyntaxKind, SyntaxNode, SyntaxToken,
-	TextRange,
 };
 
 use Lexicon::Table::Table;
