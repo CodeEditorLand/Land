@@ -9,7 +9,7 @@
 //!
 //! ## Why it exists
 //!
-//! An operating procedure (the miner, a reducer, an Element's derive/gate/measure
+//! An operating procedure (a reducer, an Element's derive/gate/measure
 //! loop) is a lifecycle port plus a state machine attached to it. Improvements
 //! land in the machine (its transitions, guards, or a second machine on the same
 //! hooks), distributed across procedures that share the port; the port contract
@@ -50,10 +50,10 @@ crate::Family! {
 	Message: "every port names its id, hooks, contract and the lifecycle attached to it",
 }
 
-/// The lifecycle port of the miner operating procedure.
+/// The lifecycle port of the assembly operating procedure.
 fn Defaults_Decl() -> Vec<Type> {
 	vec![Type {
-		Id:String::from("Procedure/Miner"),
+		Id:String::from("Procedure/Assembly"),
 
 		Hooks:vec![
 			String::from("begin"),
@@ -69,7 +69,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			"a hook is an event; the state machine attached to the port owns the transitions, the port never changes",
 		),
 
-		Lifecycle:String::from("Procedure/Miner"),
+		Lifecycle:String::from("Procedure/Assembly"),
 	}]
 }
 

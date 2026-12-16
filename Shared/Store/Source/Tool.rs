@@ -4,7 +4,7 @@
 //!
 //! `Tool` rows: `{ Id, Digest, Reads, Writes, Gate }` - a helper that was
 //! admitted as reusable: its content digest, the tables it reads and writes,
-//! and the gate that proved it replayable. Any agent discovers admitted tools
+//! and the gate that proved it replayable. A caller discovers admitted tools
 //! from this table instead of rewriting them.
 //!
 //! Declared through `Family!` (`Projection: "tools"`).
