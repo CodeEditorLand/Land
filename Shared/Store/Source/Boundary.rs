@@ -61,11 +61,11 @@ Family! {
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Services = crate::Service::Read(Store)?;
 
-	let Channels = T!(crate::Channel::Read(Store) |> Default);
+	let Channels = S!(crate::Channel::Read(Store) |> Default);
 
-	let Proxies = T!(crate::Proxy::Read(Store) |> Default);
+	let Proxies = S!(crate::Proxy::Read(Store) |> Default);
 
-	let Schemas = T!(crate::Schema::Read(Store) |> Default);
+	let Schemas = S!(crate::Schema::Read(Store) |> Default);
 
 	let mut Out = Vec::new();
 

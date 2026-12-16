@@ -283,47 +283,47 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 	};
 
-	for Each in T!(crate::Service::Read(Store) |> Default) {
+	for Each in S!(crate::Service::Read(Store) |> Default) {
 		Note(&Each.Module, "Service");
 	}
 
-	for Each in T!(crate::Channel::Read(Store) |> Default) {
+	for Each in S!(crate::Channel::Read(Store) |> Default) {
 		Note(&Each.Module, "Channel");
 	}
 
-	for Each in T!(crate::Proxy::Read(Store) |> Default) {
+	for Each in S!(crate::Proxy::Read(Store) |> Default) {
 		Note(&Each.Module, "Proxy");
 	}
 
-	for Each in T!(crate::Schema::Read(Store) |> Default) {
+	for Each in S!(crate::Schema::Read(Store) |> Default) {
 		Note(&Each.Module, "Schema");
 	}
 
-	for Each in T!(crate::Command::Read(Store) |> Default) {
+	for Each in S!(crate::Command::Read(Store) |> Default) {
 		Note(&Each.Module, "Command");
 	}
 
-	for Each in T!(crate::Condition::Read(Store) |> Default) {
+	for Each in S!(crate::Condition::Read(Store) |> Default) {
 		Note(&Each.Module, "Condition");
 	}
 
-	for Each in T!(crate::Event::Read(Store) |> Default) {
+	for Each in S!(crate::Event::Read(Store) |> Default) {
 		Note(&Each.Module, "Event");
 	}
 
-	for Each in T!(crate::StateFamily::Read(Store) |> Default) {
+	for Each in S!(crate::StateFamily::Read(Store) |> Default) {
 		Note(&Each.Module, "StateFamily");
 	}
 
-	for Each in T!(crate::Keybinding::Read(Store) |> Default) {
+	for Each in S!(crate::Keybinding::Read(Store) |> Default) {
 		Note(&Each.Module, "Keybinding");
 	}
 
-	for Each in T!(crate::ExtensionPoint::Read(Store) |> Default) {
+	for Each in S!(crate::ExtensionPoint::Read(Store) |> Default) {
 		Note(&Each.Module, "ExtensionPoint");
 	}
 
-	for Each in T!(crate::Menu::Read(Store) |> Default) {
+	for Each in S!(crate::Menu::Read(Store) |> Default) {
 		Note(&Each.Module, "Menu");
 	}
 

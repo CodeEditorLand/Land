@@ -74,12 +74,12 @@ pub fn Fn(Path:&Path) -> Result<Summary::Type, Fault> {
 		return Err(Fault::Missing(Path.display().to_string()));
 	}
 
-	let Text = T!(
+	let Text = S!(
 		std::fs::read_to_string(Path) |> Context(Path.display())
 	)
 	.map_err(Fault::Read)?;
 
-	let Extension = T!(
+	let Extension = S!(
 		Path.extension()
 			|> Map(|Each| Each.to_string_lossy().to_lowercase())
 			|> Default

@@ -112,19 +112,19 @@ Recipes! {
 fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 	let Text = match Recipe {
 		Recipe::Routes => {
-			let Rows = T!(crate::Route::Read(Store) |> Default);
+			let Rows = S!(crate::Route::Read(Store) |> Default);
 
 			Model::Routes(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Manifest => {
-			let Routes = T!(crate::Route::Read(Store) |> Default);
+			let Routes = S!(crate::Route::Read(Store) |> Default);
 
 			let Active = crate::Selection::Active(Store)?;
 
-			let Capabilities = T!(crate::Capability::Read(Store) |> Default);
+			let Capabilities = S!(crate::Capability::Read(Store) |> Default);
 
-			let Compositions = T!(crate::Composition::Read(Store) |> Default);
+			let Compositions = S!(crate::Composition::Read(Store) |> Default);
 
 			let (Rails, _) = crate::Rail::Reduce(
 				&Capabilities,
@@ -153,61 +153,61 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Rails => {
-			let Rows = T!(crate::Rail::Read(Store) |> Default);
+			let Rows = S!(crate::Rail::Read(Store) |> Default);
 
 			Model::Rails(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Capabilities => {
-			let Rows = T!(crate::Capability::Read(Store) |> Default);
+			let Rows = S!(crate::Capability::Read(Store) |> Default);
 
 			Model::Capabilities(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Proxies => {
-			let Rows = T!(crate::Proxy::Read(Store) |> Default);
+			let Rows = S!(crate::Proxy::Read(Store) |> Default);
 
 			Model::Proxies(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Services => {
-			let Rows = T!(crate::Service::Read(Store) |> Default);
+			let Rows = S!(crate::Service::Read(Store) |> Default);
 
 			Model::Services(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Channels => {
-			let Rows = T!(crate::Channel::Read(Store) |> Default);
+			let Rows = S!(crate::Channel::Read(Store) |> Default);
 
 			Model::Channels(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Compositions => {
-			let Rows = T!(crate::Composition::Read(Store) |> Default);
+			let Rows = S!(crate::Composition::Read(Store) |> Default);
 
 			Model::Compositions(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Manifests => {
-			let Rows = T!(crate::Manifest::Read(Store) |> Default);
+			let Rows = S!(crate::Manifest::Read(Store) |> Default);
 
 			Model::Manifests(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Terminals => {
-			let Rows = T!(crate::Terminal::Read(Store) |> Default);
+			let Rows = S!(crate::Terminal::Read(Store) |> Default);
 
 			Model::Terminals(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Machines => {
-			let Rows = T!(crate::Machine::Read(Store) |> Default);
+			let Rows = S!(crate::Machine::Read(Store) |> Default);
 
 			Model::Machines(Element, "working-tree", &Rows)
 		},
 
 		Recipe::States => {
-			let Rows = T!(crate::Machine::Read(Store) |> Default);
+			let Rows = S!(crate::Machine::Read(Store) |> Default);
 
 			Model::States(Element, "working-tree", &Rows)
 		},
@@ -219,31 +219,31 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Subscriptions => {
-			let Rows = T!(crate::Subscription::Read(Store) |> Default);
+			let Rows = S!(crate::Subscription::Read(Store) |> Default);
 
 			Model::Subscriptions(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Selections => {
-			let Rows = T!(crate::Selection::Read(Store) |> Default);
+			let Rows = S!(crate::Selection::Read(Store) |> Default);
 
 			Model::Selections(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Reducers => {
-			let Rows = T!(crate::Reducer::Read(Store) |> Default);
+			let Rows = S!(crate::Reducer::Read(Store) |> Default);
 
 			Model::Reducers(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Reductions => {
-			let Rows = T!(crate::Reduction::Read(Store) |> Default);
+			let Rows = S!(crate::Reduction::Read(Store) |> Default);
 
 			Model::Reductions(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Features => {
-			let Rows = T!(crate::Feature::Read(Store) |> Default);
+			let Rows = S!(crate::Feature::Read(Store) |> Default);
 
 			Model::Features(Element, "working-tree", &Rows)
 		},
@@ -255,7 +255,7 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Changes => {
-			let Rows = T!(crate::Change::Read(Store) |> Default);
+			let Rows = S!(crate::Change::Read(Store) |> Default);
 
 			// A per-Element projection shows only that Element's rows: the
 			// journal is one table, each Element's Model/Changes.md is the
@@ -275,7 +275,7 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Checks => {
-			let Rows = T!(crate::Check::Read(Store) |> Default);
+			let Rows = S!(crate::Check::Read(Store) |> Default);
 
 			Model::Checks(Element, "working-tree", &Rows)
 		},
@@ -288,25 +288,25 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Schemas => {
-			let Rows = T!(crate::Schema::Read(Store) |> Default);
+			let Rows = S!(crate::Schema::Read(Store) |> Default);
 
 			Model::Schemas(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Conditions => {
-			let Rows = T!(crate::Condition::Read(Store) |> Default);
+			let Rows = S!(crate::Condition::Read(Store) |> Default);
 
 			Model::Conditions(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Receipts => {
-			let Rows = T!(crate::Receipt::Read(Store) |> Default);
+			let Rows = S!(crate::Receipt::Read(Store) |> Default);
 
 			Model::Receipts(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Keys => {
-			let Rows = T!(crate::Keys::Read(Store) |> Default);
+			let Rows = S!(crate::Keys::Read(Store) |> Default);
 
 			Model::Keys(Element, "working-tree", &Rows)
 		},
@@ -365,11 +365,11 @@ pub fn Fn(
 
 	let mut Files:Vec<(String, Recipe)> = Vec::new();
 
-	for Entry in T!(Context(std::fs::read_dir(&ModelDir), ModelDir.display()))?
+	for Entry in S!(Context(std::fs::read_dir(&ModelDir), ModelDir.display()))?
 	{
-		let At = T!(Try(Entry))?.path();
+		let At = S!(Try(Entry))?.path();
 
-		if T!(Extension(At)) != Some("md") {
+		if S!(Extension(At)) != Some("md") {
 			continue;
 		}
 
@@ -425,12 +425,12 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 	let Manifest = Root.join("Cargo.toml");
 
 	let Text =
-		T!(Context(std::fs::read_to_string(&Manifest), Manifest.display()))?;
+		S!(Context(std::fs::read_to_string(&Manifest), Manifest.display()))?;
 
 	let Parsed:toml::Value =
-		T!(Context(toml::from_str(&Text), Manifest.display()))?;
+		S!(Context(toml::from_str(&Text), Manifest.display()))?;
 
-	let Members = T!(Require(
+	let Members = S!(Require(
 		Parsed
 			.get("workspace")
 			.and_then(|Each| Each.get("members"))
@@ -467,8 +467,8 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 				Entries.filter_map(|Each| Each.ok()).all(|Each| {
 					let Path = Each.path();
 
-					T!(Extension(Path)) != Some("md")
-						|| Recipe_Of(&T!(Path.file_stem()
+					S!(Extension(Path)) != Some("md")
+						|| Recipe_Of(&S!(Path.file_stem()
 								|> Map(|Each| Each.to_str().unwrap_or_default())
 								|> Default))
 						.is_some()
@@ -480,7 +480,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 			let Name = if Trimmed == "Shared/Store" {
 				String::from("Store")
 			} else {
-				T!(Or(Trimmed.rsplit('/').next(), Trimmed)).to_string()
+				S!(Or(Trimmed.rsplit('/').next(), Trimmed)).to_string()
 			};
 
 			Out.push((Name, At));
@@ -501,7 +501,7 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 	let mut Parts:Vec<String> = Vec::new();
 
 	for At in Files {
-		let Name = T!(At |> Name |> Or("Model"));
+		let Name = S!(At |> Name |> Or("Model"));
 
 		let Text = std::fs::read_to_string(At).unwrap_or_default();
 

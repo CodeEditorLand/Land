@@ -93,23 +93,23 @@ pub fn Fn(
 		"Round":0,
 	});
 
-	let Bytes = T!(Try(serde_json::to_vec(&Record)))?;
+	let Bytes = S!(Try(serde_json::to_vec(&Record)))?;
 
 	// Open when the store exists, create it when it does not: `create` alone
 	// would truncate a store that already holds other Elements' artefacts.
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = T!(Try(Inner.begin_write()))?;
+	let Write = S!(Try(Inner.begin_write()))?;
 
 	{
-		let mut Artefacts = T!(Try(Write.open_table(Table::Artefact)))?;
+		let mut Artefacts = S!(Try(Write.open_table(Table::Artefact)))?;
 
 		let Key = format!("{Element}/{Kind}");
 
-		T!(Try(Artefacts.insert(Key.as_str(), Bytes.as_slice())))?;
+		S!(Try(Artefacts.insert(Key.as_str(), Bytes.as_slice())))?;
 	}
 
-	T!(Try(Write.commit()))?;
+	S!(Try(Write.commit()))?;
 
 	Ok(Published {
 		Element:Element.to_string(),
@@ -136,22 +136,22 @@ pub fn Forget(Store:&Path, Element:&str, Kind:&str) -> Result<bool, String> {
 
 	let Inner = crate::Open::Write(Store)?;
 
-	let Write = T!(Try(Inner.begin_write()))?;
+	let Write = S!(Try(Inner.begin_write()))?;
 
 	let Removed = {
-		let mut At = T!(Try(Write.open_table(Table::Artefact)))?;
+		let mut At = S!(Try(Write.open_table(Table::Artefact)))?;
 
 		let Key = format!("{Element}/{Kind}");
 
 		// The guard borrows the table and is declared after it, so it is
 		// dropped before the table - a tail-expression temporary would outlive
 		// it.
-		let Guard = T!(Try(At.remove(Key.as_str())))?;
+		let Guard = S!(Try(At.remove(Key.as_str())))?;
 
 		Guard.is_some()
 	};
 
-	T!(Try(Write.commit()))?;
+	S!(Try(Write.commit()))?;
 
 	Ok(Removed)
 }
@@ -190,7 +190,7 @@ pub fn Digest(At:&Path) -> Result<String, String> {
 	use sha2::Digest as _;
 
 	if At.is_file() {
-		let Bytes = T!(Context(std::fs::read(At), At.display()))?;
+		let Bytes = S!(Context(std::fs::read(At), At.display()))?;
 
 		let mut Hasher = sha2::Sha256::new();
 

@@ -1286,11 +1286,11 @@ pub fn Write(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
 
 	let Dir = Dir.join("Model");
 
-	T!(Context(std::fs::create_dir_all(&Dir), Dir.display()))?;
+	S!(Context(std::fs::create_dir_all(&Dir), Dir.display()))?;
 
 	let At = Dir.join(File);
 
-	T!(Context(std::fs::write(&At, Text), At.display()))?;
+	S!(Context(std::fs::write(&At, Text), At.display()))?;
 
 	Ok(At)
 }

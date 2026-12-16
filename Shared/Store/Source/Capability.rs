@@ -157,7 +157,7 @@ fn Defaults_Decl() -> Vec<Type> {
 /// (`Compiled: false` until a composition selects it; `Tokens` derived from
 /// the tree's distinctive ids).
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-	let Trees = T!(crate::Tree::Read(Store) |> Default);
+	let Trees = S!(crate::Tree::Read(Store) |> Default);
 
 	let mut Out:Vec<Type> = Defaults();
 
@@ -219,7 +219,7 @@ fn Tokens_Of(Store:&std::path::Path, Tree:&crate::Tree::Type) -> Vec<String> {
 	let mut Tokens:std::collections::BTreeSet<String> =
 		std::collections::BTreeSet::new();
 
-	for Each in T!(crate::Service::Read(Store) |> Default) {
+	for Each in S!(crate::Service::Read(Store) |> Default) {
 		if Owned(&Each.Module) {
 			Add_Token(&mut Tokens, &Each.Id);
 
@@ -227,19 +227,19 @@ fn Tokens_Of(Store:&std::path::Path, Tree:&crate::Tree::Type) -> Vec<String> {
 		}
 	}
 
-	for Each in T!(crate::Channel::Read(Store) |> Default) {
+	for Each in S!(crate::Channel::Read(Store) |> Default) {
 		if Owned(&Each.Module) {
 			Add_Token(&mut Tokens, &Each.Id);
 		}
 	}
 
-	for Each in T!(crate::Proxy::Read(Store) |> Default) {
+	for Each in S!(crate::Proxy::Read(Store) |> Default) {
 		if Owned(&Each.Module) {
 			Add_Token(&mut Tokens, &Each.Id);
 		}
 	}
 
-	for Each in T!(crate::Command::Read(Store) |> Default) {
+	for Each in S!(crate::Command::Read(Store) |> Default) {
 		if Owned(&Each.Module) {
 			Add_Token(&mut Tokens, &Each.Id);
 		}

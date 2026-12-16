@@ -118,7 +118,7 @@ pub fn Scan_Binary(
 
 	Forbidden:&[String],
 ) -> Result<Vec<String>, String> {
-	let Bytes = T!(Context(std::fs::read(File), File.display()))?;
+	let Bytes = S!(Context(std::fs::read(File), File.display()))?;
 
 	let mut Hits:Vec<String> = Vec::new();
 
@@ -176,7 +176,7 @@ pub fn Verify(
 
 	Binary:&Path,
 ) -> Result<Report, String> {
-	let Bytes = T!(Context(std::fs::read(Binary), Binary.display()))?;
+	let Bytes = S!(Context(std::fs::read(Binary), Binary.display()))?;
 
 	let Forbidden_Hits:Vec<String> = Manifest
 		.Forbidden
@@ -189,7 +189,7 @@ pub fn Verify(
 
 	for Item in &Manifest.Included {
 		if let Some(Rest) = Item.strip_prefix("route:") {
-			let Command = T!(Or(Rest.split('|').next(), ""));
+			let Command = S!(Or(Rest.split('|').next(), ""));
 
 			if !Contains(&Bytes, Command) {
 				Missing_Included.push(Item.clone());

@@ -139,7 +139,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		},
 
 		"Flag" => {
-			let Rows = T!(crate::Subscription::Read(Store) |> Default);
+			let Rows = S!(crate::Subscription::Read(Store) |> Default);
 
 			let Hits:Vec<_> =
 				Rows.iter().filter(|Each| Each.Detail == Id).collect();

@@ -322,7 +322,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 			syn::Item::Struct(One) => {
 				let Fields = match &One.fields {
 					syn::Fields::Named(Named) => {
-						T!(
+						N!(
 							Named.named
 								|> Iterate
 								|> Filtered_Map(|Each| {
@@ -333,7 +333,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 					},
 
 					syn::Fields::Unnamed(Unnamed) => {
-						T!(Mapped_Into(0..Unnamed.unnamed.len(), |Each| {
+						N!(Mapped_Into(0..Unnamed.unnamed.len(), |Each| {
 							Each.to_string()
 						}))
 					},
@@ -352,7 +352,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 				Items.push((
 					String::from("enum"),
 					One.ident.to_string(),
-					T!(Mapped(One.variants, |Each| Each.ident.to_string())),
+					N!(Mapped(One.variants, |Each| Each.ident.to_string())),
 				));
 			},
 
@@ -360,7 +360,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 				Items.push((
 					String::from("trait"),
 					One.ident.to_string(),
-					T!(
+					N!(
 						One.items
 							|> Iterate
 							|> Filtered_Map(|Each| {
@@ -605,7 +605,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 		}
 	});
 
-	let Allow_Names:Vec<String> = T!(Texted_List(Allow));
+	let Allow_Names:Vec<String> = N!(Texted_List(Allow));
 
 	fn Pascal(Name:&str) -> String {
 		let mut Chars = Name.chars();
@@ -619,7 +619,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 		}
 	}
 
-	let Form_Classes:Vec<Ident> = T!(Mapped(Forms, |(Class, _)| Class.clone()));
+	let Form_Classes:Vec<Ident> = N!(Mapped(Forms, |(Class, _)| Class.clone()));
 
 	let Form_Variants:Vec<Ident> = Forms
 		.iter()
@@ -1019,7 +1019,7 @@ pub fn Use(Input:TokenStream) -> TokenStream {
 
 			let Tool:LitStr = Stream.parse()?;
 
-			let _Comma:Option<syn::Token![,]> = T!(Stream.parse() |> Ok);
+			let _Comma:Option<syn::Token![,]> = N!(Stream.parse() |> Ok);
 
 			let Crate:LitStr = Stream.parse()?;
 
@@ -1195,7 +1195,7 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 			continue;
 		}
 
-		let Name = match T!(Name(Directory)) {
+		let Name = match N!(Name(Directory)) {
 			Some(Each) => Each.to_string(),
 
 			None => continue,

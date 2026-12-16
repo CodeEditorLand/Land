@@ -64,7 +64,7 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 		},
 	};
 
-	let Ids:Vec<String> = T!(
+	let Ids:Vec<String> = F!(
 		Snapshot.Services
 			|> Iterate
 			|> Map(|Each| Each.Id.clone())
@@ -151,7 +151,7 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 
 	let Element = Request.Element.value();
 
-	let Needs:Vec<Store::Poll::Need<'_>> = T!(
+	let Needs:Vec<Store::Poll::Need<'_>> = F!(
 		Snapshot.Claims
 			|> Iterate
 			|> Filtered(|Each| Each.Element == Element)
@@ -180,7 +180,7 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 
 /// Resolve a store path relative to the calling crate's manifest directory.
 fn Locate(Path:&str) -> Result<std::path::PathBuf, String> {
-	let Root = T!(
+	let Root = F!(
 		std::env::var("CARGO_MANIFEST_DIR")
 			|> Context("CARGO_MANIFEST_DIR is not set")
 	)?;
@@ -220,7 +220,7 @@ mod Requirements_Test {
 	];
 
 	fn Records() -> Vec<Store::Requirement::Type> {
-		T!(
+		F!(
 			Specs
 				|> Mapped(|(Id, Subject, Predicate, Expected, Gate)| {
 					Store::Requirement::Type {

@@ -83,21 +83,21 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		};
 
 		let Value:serde_json::Value =
-			T!(Context(serde_json::from_str(&Text), At.display()))?;
+			S!(Context(serde_json::from_str(&Text), At.display()))?;
 
-		let Some(Items) = T!(Value.get(List) |> Listed) else {
+		let Some(Items) = S!(Value.get(List) |> Listed) else {
 			return Err(format!("{}: no `{List}` array", At.display()));
 		};
 
 		for Item in Items {
 			let Text =
-				|Key:&str| -> String { T!(Texted(Item, Key, "")).to_string() };
+				|Key:&str| -> String { S!(Texted(Item, Key, "")).to_string() };
 
-			let Probe:Vec<String> = T!(Item
+			let Probe:Vec<String> = S!(Item
 				|> Key("probe")
 				|> Listed
 				|> Map(|Each| {
-					T!(
+					S!(
 						Each
 							|> Iterate
 							|> Filtered_Map(|One| One.as_str().map(String::from))
@@ -106,11 +106,11 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 				})
 				|> Default);
 
-			let mut Installers:Vec<String> = T!(Item
+			let mut Installers:Vec<String> = S!(Item
 				|> Key("installers")
 				|> Objected
 				|> Map(|Each| {
-					T!(Each |> Mapped(|(Platform, Command)| {
+					S!(Each |> Mapped(|(Platform, Command)| {
 						format!(
 							"{}={}",
 

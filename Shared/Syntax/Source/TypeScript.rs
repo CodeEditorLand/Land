@@ -71,7 +71,7 @@ fn Collect(Body:&[Statement<'_>], Text:&str) -> Summary::Type {
 	for Each in Body {
 		match Each {
 			Statement::ImportDeclaration(One) => {
-				Imports.push(T!(One.source.value.as_str() |> Default |> Genic));
+				Imports.push(S!(One.source.value.as_str() |> Default |> Genic));
 			},
 
 			// `export function foo() {}` is an `ExportDeclaration` - a wrapper

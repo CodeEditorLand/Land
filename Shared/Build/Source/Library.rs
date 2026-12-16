@@ -174,7 +174,7 @@ pub const Specs:&[Spec] = &[
 
 /// The requirement records for this declaration.
 pub fn Records() -> Vec<Requirement::Type> {
-	T!(
+	B!(
 		Specs
 			|> Iterate
 			|> Map(|Each| {
@@ -268,7 +268,7 @@ mod Requirements_Test {
 
 		let Bad:Vec<String> = All
 			.iter()
-			.filter(|Path| T!(Extension(Path)) == Some("json"))
+			.filter(|Path| B!(Extension(Path)) == Some("json"))
 			.map(|Path| Path.to_string_lossy().to_string())
 			.filter(|Text| {
 				Text.contains("/Model/")
@@ -299,7 +299,7 @@ mod Requirements_Test {
 		let Bad:Vec<String> = All
 			.iter()
 			.filter(|Path| {
-				matches!(T!(Extension(Path)), Some("py") | Some("mjs"))
+				matches!(B!(Extension(Path)), Some("py") | Some("mjs"))
 			})
 			.map(|Path| Path.to_string_lossy().to_string())
 			.collect();
@@ -345,7 +345,7 @@ mod Requirements_Test {
 		let Bad:Vec<String> = Manifests
 			.iter()
 			.filter_map(|Path| {
-				let Text = T!(std::fs::read_to_string(Path) |> Ok)?;
+				let Text = B!(std::fs::read_to_string(Path) |> Ok)?;
 
 				if Text.contains("/Element/") || Text.contains("\"Element/") {
 					Some(Path.to_string_lossy().to_string())
@@ -452,7 +452,7 @@ mod Requirements_Test {
 		let Knowledge = Root.join("Target/Knowledge.redb");
 
 		if Knowledge.is_file() {
-			let _Guard = T!(Locked(Store_Lock()));
+			let _Guard = B!(Locked(Store_Lock()));
 
 			let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
 
@@ -479,7 +479,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Capabilities =
 			Store::Capability::Read(&Knowledge).expect("reads capabilities");
@@ -592,7 +592,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Capabilities =
 			Store::Capability::Read(&Knowledge).expect("reads capabilities");
@@ -696,7 +696,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Rows = Store::Route::Read(&Knowledge).expect("reads routes");
 
@@ -704,7 +704,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Mountain/Model/Commands.md");
 
-		let Actual = T!(std::fs::read_to_string(&At) |> Default);
+		let Actual = B!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -723,7 +723,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Capabilities =
 			Store::Capability::Read(&Knowledge).expect("reads capabilities");
@@ -762,7 +762,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Mountain/Model/Manifest.md");
 
-		let Actual = T!(std::fs::read_to_string(&At) |> Default);
+		let Actual = B!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -781,7 +781,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Rows = Store::Rail::Read(&Knowledge).expect("reads rails");
 
@@ -789,7 +789,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Mountain/Model/Rails.md");
 
-		let Actual = T!(std::fs::read_to_string(&At) |> Default);
+		let Actual = B!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -808,7 +808,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Rows = Store::Proxy::Read(&Knowledge).expect("reads proxies");
 
@@ -816,7 +816,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Cocoon/Model/Proxies.md");
 
-		let Actual = T!(std::fs::read_to_string(&At) |> Default);
+		let Actual = B!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -835,7 +835,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Rows = Store::Channel::Read(&Knowledge).expect("reads channels");
 
@@ -843,7 +843,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Wind/Model/Channels.md");
 
-		let Actual = T!(std::fs::read_to_string(&At) |> Default);
+		let Actual = B!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -862,7 +862,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Rows = Store::Service::Read(&Knowledge).expect("reads services");
 
@@ -870,7 +870,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Wind/Model/Services.md");
 
-		let Actual = T!(std::fs::read_to_string(&At) |> Default);
+		let Actual = B!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -889,7 +889,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Rows = Store::Route::Read(&Knowledge).expect("reads routes");
 
@@ -897,7 +897,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Sky/Model/Commands.md");
 
-		let Actual = T!(std::fs::read_to_string(&At) |> Default);
+		let Actual = B!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -916,7 +916,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Rows =
 			Store::Reduction::Read(&Knowledge).expect("reads reductions");
@@ -926,7 +926,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Maintain/Model/Reductions.md");
 
-		let Actual = T!(std::fs::read_to_string(&At) |> Default);
+		let Actual = B!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -945,7 +945,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Rows = Store::Feature::Read(&Knowledge).expect("reads features");
 
@@ -954,7 +954,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Maintain/Model/Features.md");
 
-		let Actual = T!(std::fs::read_to_string(&At) |> Default);
+		let Actual = B!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -973,7 +973,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Rows =
 			Store::Capability::Read(&Knowledge).expect("reads capabilities");
@@ -983,7 +983,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Mountain/Model/Capabilities.md");
 
-		let Actual = T!(std::fs::read_to_string(&At) |> Default);
+		let Actual = B!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -1002,7 +1002,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		let Rows = Store::Service::Read(&Knowledge).expect("reads services");
 
@@ -1010,7 +1010,7 @@ mod Requirements_Test {
 
 		let At = Root.join("Element/Cocoon/Model/Services.md");
 
-		let Actual = T!(std::fs::read_to_string(&At) |> Default);
+		let Actual = B!(std::fs::read_to_string(&At) |> Default);
 
 		assert_eq!(
 			Actual, Expected,
@@ -1037,7 +1037,7 @@ mod Requirements_Test {
 			return;
 		}
 
-		let _Guard = T!(Locked(Store_Lock()));
+		let _Guard = B!(Locked(Store_Lock()));
 
 		Requirement::Write_With(
 			&Knowledge,

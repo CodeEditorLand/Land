@@ -131,7 +131,7 @@ pub fn Propose(
 		Output:String::new(),
 	};
 
-	let mut Rows = T!(Read(Store) |> Default);
+	let mut Rows = S!(Read(Store) |> Default);
 
 	if Rows.iter().any(|Each| Each.Id == One.Id) {
 		return Err(format!("candidate `{Id}` already exists"));

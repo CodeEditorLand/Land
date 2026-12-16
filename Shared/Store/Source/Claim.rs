@@ -66,12 +66,12 @@ pub fn Read(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
 
 	let Inner = crate::Open::Read(Store)?;
 
-	let Read = T!(Try(Inner.begin_read()))?;
+	let Read = S!(Try(Inner.begin_read()))?;
 
 	let Rows = crate::Rows::Bytes(&Read, Table::Claim)?;
 
 	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
-		T!(Spanned(serde_json::from_slice(Bytes), "claim `{}`: {}", Key))
+		S!(Spanned(serde_json::from_slice(Bytes), "claim `{}`: {}", Key))
 	})?;
 
 	// The parse cannot filter: the element is a field of the record, so the

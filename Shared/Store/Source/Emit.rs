@@ -49,7 +49,7 @@ pub fn Rerun(Path:&str) {
 /// Write a generated file into `OUT_DIR`, only when its bytes differ.
 pub fn Out(File:&str, Text:&str) -> Result<PathBuf, String> {
 	let Directory =
-		T!(Context(std::env::var("OUT_DIR"), "OUT_DIR is not set"))?;
+		S!(Context(std::env::var("OUT_DIR"), "OUT_DIR is not set"))?;
 
 	let At = Path::new(&Directory).join(File);
 
@@ -57,7 +57,7 @@ pub fn Out(File:&str, Text:&str) -> Result<PathBuf, String> {
 		Ok(Each) if Each == Text => {},
 
 		_ => {
-			T!(Context(std::fs::write(&At, Text), At.display()))?;
+			S!(Context(std::fs::write(&At, Text), At.display()))?;
 		},
 	}
 
@@ -87,7 +87,7 @@ pub fn Command_Registry(
 	let Count = Ids.len();
 
 	let Pairs:Vec<TokenStream> =
-		T!(Mapped(Ids, |(Id, Side)| quote! { (#Id, #Side) }));
+		S!(Mapped(Ids, |(Id, Side)| quote! { (#Id, #Side) }));
 
 	let mut Seen = std::collections::HashSet::new();
 

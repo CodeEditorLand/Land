@@ -77,7 +77,7 @@ pub fn Enabled() -> bool {
 		0 => false,
 
 		_ => {
-			match T!(std::env::var("REPLTelemetry") |> Ok).as_deref() {
+			match R!(std::env::var("REPLTelemetry") |> Ok).as_deref() {
 				Some("on") | Some("true") | Some("1") => true,
 
 				_ => false,
@@ -91,7 +91,7 @@ pub fn Enabled() -> bool {
 pub fn Endpoint() -> String {
 	let Store = ENDPOINT.get_or_init(|| Mutex::new(Resolve_Endpoint()));
 
-	let Guard = T!(Locked(Store));
+	let Guard = R!(Locked(Store));
 
 	Guard.clone()
 }
@@ -106,7 +106,7 @@ pub fn Set_Endpoint(URL:&str) -> Result<(), String> {
 
 	let Store = ENDPOINT.get_or_init(|| Mutex::new(Resolve_Endpoint()));
 
-	let mut Guard = T!(Locked(Store));
+	let mut Guard = R!(Locked(Store));
 
 	*Guard = URL.to_string();
 
@@ -357,7 +357,7 @@ pub fn Span(
 	}
 
 	let mut AttributeList:Vec<serde_json::Value> =
-		T!(Mapped(Attributes, |(Key, Value)| {
+		R!(Mapped(Attributes, |(Key, Value)| {
 			serde_json::json!({
 				"key": Key,
 				"value": { "stringValue": Value },
@@ -436,7 +436,7 @@ pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
 	};
 
 	let mut AttributeList:Vec<serde_json::Value> =
-		T!(Mapped(Attributes, |(Key, Value)| {
+		R!(Mapped(Attributes, |(Key, Value)| {
 			serde_json::json!({
 				"key": Key,
 				"value": { "stringValue": Value },
@@ -489,7 +489,7 @@ pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
 pub fn Flush() {
 	if let Some(Mutex) = PENDING.get() {
 		let Handles:Vec<std::thread::JoinHandle<()>> = {
-			let mut Guard = T!(Locked(Mutex));
+			let mut Guard = R!(Locked(Mutex));
 
 			Guard.drain(..).collect()
 		};
@@ -504,7 +504,7 @@ pub fn Flush() {
 fn Spawn<Job:FnOnce() + Send + 'static>(Job:Job) {
 	let Mutex = PENDING.get_or_init(|| Mutex::new(Vec::new()));
 
-	let mut Guard = T!(Locked(Mutex));
+	let mut Guard = R!(Locked(Mutex));
 
 	Guard.retain(|Each| !Each.is_finished());
 
@@ -513,7 +513,7 @@ fn Spawn<Job:FnOnce() + Send + 'static>(Job:Job) {
 
 /// One raw HTTP POST to the collector; returns whether it succeeded.
 fn Post(Base:&str, Path:&str, Body:&str) -> bool {
-	let WithoutScheme = T!(Base.strip_prefix("http://") |> Or(Base));
+	let WithoutScheme = R!(Base.strip_prefix("http://") |> Or(Base));
 
 	let HostPort = match WithoutScheme.split_once('/') {
 		Some((Host, _)) => Host,
@@ -597,7 +597,7 @@ fn Next() -> u64 {
 
 /// Wall-clock nanoseconds since the Unix epoch.
 fn Now() -> u64 {
-	T!(
+	R!(
 		SystemTime::now()
 			|> Since(UNIX_EPOCH)
 			|> Map(|Each| Each.as_nanos() as u64)

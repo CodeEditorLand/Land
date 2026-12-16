@@ -64,7 +64,7 @@ pub fn Fn(Text:&str) -> Result<Summary::Type, Fault> {
 			Item::Impl(One) => {
 				let Name = match &*One.self_ty {
 					syn::Type::Path(Path) => {
-						T!(
+						S!(
 							Path.path.segments.last()
 								|> Map(|Each| Each.ident.to_string())
 								|> Default
@@ -78,7 +78,7 @@ pub fn Fn(Text:&str) -> Result<Summary::Type, Fault> {
 			},
 
 			Item::Macro(One) => {
-				let Name = T!(
+				let Name = S!(
 					One.mac.path.segments.last()
 						|> Map(|Each| Each.ident.to_string())
 						|> Default

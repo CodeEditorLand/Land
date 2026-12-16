@@ -83,7 +83,7 @@ Family! {
 
 /// The next sequence number for one session.
 pub fn Next_Seq(Store:&std::path::Path, Session:&str) -> Result<u64, String> {
-	let Rows = T!(Read(Store) |> Default);
+	let Rows = S!(Read(Store) |> Default);
 
 	Ok(Rows
 		.iter()
@@ -150,7 +150,7 @@ pub fn Export(Store:&std::path::Path, Session:&str) -> Result<String, String> {
 
 	for Each in Read(Store)?.into_iter().filter(|Each| Each.Session == Session)
 	{
-		let Line = T!(Try(serde_json::to_string(&Each)))?;
+		let Line = S!(Try(serde_json::to_string(&Each)))?;
 
 		Out.push_str(&Line);
 
