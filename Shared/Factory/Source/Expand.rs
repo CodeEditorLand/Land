@@ -57,7 +57,7 @@ pub fn With(
 ) -> Result<String, String> {
 	let Global_Table = Global::Fn();
 
-	let mut Local_Map:BTreeMap<String, &Table> = BTreeMap::new();
+	let mut Local_Map:BTreeMap<String, Table> = BTreeMap::new();
 
 	for Each in Local {
 		let Name = match &Each.Name {
@@ -66,7 +66,7 @@ pub fn With(
 			None => String::from("T"),
 		};
 
-		Local_Map.insert(Name, Each);
+		Local_Map.insert(Name, Global_Table.Merge(Each));
 	}
 
 	let Stream = Source
@@ -94,7 +94,7 @@ pub fn With(
 fn Rewrite(
 	Stream:Stream,
 
-	Local:&BTreeMap<String, &Table>,
+	Local:&BTreeMap<String, Table>,
 
 	Global:&Table,
 
@@ -114,7 +114,7 @@ fn Rewrite(
 			let Table = match Name.as_str() {
 				"T" => Global,
 
-				_ => Local.get(&Name).copied().unwrap(),
+				_ => Local.get(&Name).unwrap(),
 			};
 
 			let Pieces = From_Group(&Group);
@@ -175,7 +175,7 @@ fn Call_At(
 
 	Start:usize,
 
-	Local:&BTreeMap<String, &Table>,
+	Local:&BTreeMap<String, Table>,
 ) -> Option<(usize, usize, String, Pm_Group)> {
 	let mut Index = Start;
 
@@ -244,7 +244,7 @@ fn L_At(Tokens:&[Pm_Tree], Start:usize) -> Option<(usize, usize)> {
 }
 
 /// Whether any lexeme macro call remains in a token stream.
-fn Has_Lexeme(Stream:&Stream, Local:&BTreeMap<String, &Table>) -> bool {
+fn Has_Lexeme(Stream:&Stream, Local:&BTreeMap<String, Table>) -> bool {
 	let Tokens:Vec<Pm_Tree> = Stream.clone().into_iter().collect();
 
 	let mut Index = 0usize;

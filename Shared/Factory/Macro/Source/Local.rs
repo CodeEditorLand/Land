@@ -75,5 +75,9 @@ fn Local_Table(Name:&str) -> Result<Lexicon::Table::Table, String> {
 		format!("FactoryMacro::Local! needs CARGO_MANIFEST_DIR: {Why}")
 	})?;
 
-	Factory::Local::Find(std::path::Path::new(&Root), Name)
+	let Local = Factory::Local::Find(std::path::Path::new(&Root), Name)?;
+
+	let Global = Factory::Global::Compile();
+
+	Ok(Global.Merge(&Local))
 }

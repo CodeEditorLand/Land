@@ -159,6 +159,35 @@ fn f(Parameter:&serde_json::Value) -> &str {
 }
 
 #[test]
+fn local_lexeme_inherits_shared_shapes() {
+	let Local_Source = r#"
+use FactoryMacro::L;
+
+L! {
+	local V
+
+	shape Twice(Value) = quote { (#Value) * 2 };
+}
+"#;
+
+	let Local = Factory::Local::Fn(Local_Source).expect("local lexemes");
+
+	let Source = r#"fn f(Param:Option<u32>) {
+	let _ = V!(Twice(2));
+	let _ = V!(Param |> Default);
+}
+"#;
+
+	let Out = Expand::Fn(Source, &Local, "test.rs").expect("expansion");
+
+	assert!(!Out.contains("V!("), "{Out}");
+
+	assert!(Has(&Out, "(2) * 2"), "{Out}");
+
+	assert!(Has(&Out, "(Param).unwrap_or_default()"), "{Out}");
+}
+
+#[test]
 fn old_macro_examples_expand() {
 	let Texted = Expand_Only(
 		r#"fn f(P:&serde_json::Value) { let _ = T!(Texted(P, "k", "")); }"#,
