@@ -186,6 +186,8 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Port_Has_A_Lifecycle", "Shared/Store::Port", &["Port", "Machine"], "every port names a machine whose transitions use only the port's hooks"),
 
 		("Every_Tool_Names_Tables", "Shared/Store::Tool", &["Tool"], "every tool reads and writes only known tables or families"),
+
+		("Turn_Chain_Consistent", "Shared/Store::Turn", &["Turn"], "each session's Model turns form a contiguous chain: a turn's input digest equals the previous turn's output digest"),
 	};
 
 	Out.extend(Derive());
@@ -1657,6 +1659,39 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				"Error",
 				"recorded turn carries a personal path",
 			));
+		}
+	}
+
+	// A recorded session is a chain: each Model turn's input digest must equal
+	// the previous Model turn's output digest (the transcript is replayable).
+	let mut Turns_By_Session:std::collections::BTreeMap<
+		String,
+		Vec<crate::Turn::Type>,
+	> = std::collections::BTreeMap::new();
+
+	for One in crate::Turn::Read(Store).unwrap_or_default() {
+		if One.Side != "Model" {
+			continue;
+		}
+
+		Turns_By_Session.entry(One.Session.clone()).or_default().push(One);
+	}
+
+	for (Session, Rows) in &mut Turns_By_Session {
+		Rows.sort_by_key(|Each| Each.Seq);
+
+		for Pair in Rows.windows(2) {
+			if !Pair[0].Output_Digest.is_empty()
+				&& !Pair[1].Input_Digest.is_empty()
+				&& Pair[0].Output_Digest != Pair[1].Input_Digest
+			{
+				Out.push(One(
+					"Turn_Chain_Consistent",
+					&format!("{}#{}", Session, Pair[1].Seq),
+					"Error",
+					"turn input digest does not equal the previous turn's output digest",
+				));
+			}
 		}
 	}
 
