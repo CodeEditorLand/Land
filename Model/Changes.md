@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `b9ed55b5369776ff445386238cb9fea532cc02369c234e69911ba4163c270873`
+digest: `5944b01329fb7d5481e457d97121ce566c125cd4c42560e39f1f23ff84665b19`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -256,6 +256,9 @@ digest: `b9ed55b5369776ff445386238cb9fea532cc02369c234e69911ba4163c270873`
 | `e22a6d9c0d9b` | `Element/Rest/Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
 | `820a0b1675fe` | `Element/Rest/Model/Commands.md` | Procedural derivation: Command fact covers descriptors/API commands/_ID consts (3992 rows); Store::Emit token emitter; Store::Plan replaces Editor.json; Mountain registry generated from Knowledge.redb | `landed` | cargo check -p Mountain; cargo test -p Rest --test Model; cargo test -p Build |
 | `24aa4e364c41` | `Element/Rest/Model/Conditions.md` | SPIKE-PerElementChanges slice 2: Model::Schemas + Model::Conditions renderers and recipes; store project Rest succeeds; Rest/Model/Changes.md rendered (22 rows) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `26d2f4c2fa87` | `Element/Rest/Model/ExtensionPoints.md` | SPIKE-Phase1Facts slice 7 (complete): Rest Model projections ExtensionPoints.md/Keybindings.md/Menus.md created and projected from the fact families | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `119520b16a75` | `Element/Rest/Model/Keybindings.md` | SPIKE-Phase1Facts slice 7 (complete): Rest Model projections ExtensionPoints.md/Keybindings.md/Menus.md created and projected from the fact families | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `6f1f9698babc` | `Element/Rest/Model/Menus.md` | SPIKE-Phase1Facts slice 7 (complete): Rest Model projections ExtensionPoints.md/Keybindings.md/Menus.md created and projected from the fact families | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `1944c0f28704` | `Element/Rest/Model/Receipts.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
 | `1a5dbb4c4831` | `Element/Rest/Model/Receipts.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
 | `2440eaf96a9d` | `Element/Rest/Model/Receipts.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
@@ -381,6 +384,7 @@ digest: `b9ed55b5369776ff445386238cb9fea532cc02369c234e69911ba4163c270873`
 | `a7be79529a0b` | `Model/Changes.md` | SPIKE-Phase1Facts slice 6: Every_Keybinding_Is_Modelled + Every_Menu_Is_Modelled checks (module exists in pinned source, line within file; per-module line-count cache) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `aa79bb77e698` | `Model/Changes.md` | SPIKE-Family slice 3: Need converted to Family! (second family; manual Need loops removed from Check::Run/Keys::Collect/Check::Defaults); Needs.md projection | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `b01e21f49fb3` | `Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
+| `b0a98a1cb0bb` | `Model/Changes.md` | SPIKE-Phase1Facts slice 7 (complete): Rest Model projections ExtensionPoints.md/Keybindings.md/Menus.md created and projected from the fact families | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `b65a7ef0bd22` | `Model/Changes.md` | SPIKE-Boundary slice 1: Store::Boundary { Service, Channels, Proxies, Schemas, Holes } derived from Service/Channel/Proxy/Schema; REPL boundary <Service>; Projector Recipe::Replay (Replay.md recipe) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `bc6c4ee70b51` | `Model/Changes.md` | SPIKE-FactFamilies slice 18: Proxy converted to Family! (Keys: Summary, Projection proxies, Write_With records Scanned/Skipped/Derivation metadata) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `bcc98fa2d75e` | `Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
@@ -478,6 +482,7 @@ digest: `b9ed55b5369776ff445386238cb9fea532cc02369c234e69911ba4163c270873`
 | `7bbaff9a7631` | `Shared/Store/Model/Changes.md` | Events.rs collects onWill* too (Event 5,447 incl. onWillDispose); condense includes already-dirty Model/*.md in its commit | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `81d05eb9258e` | `Shared/Store/Model/Changes.md` | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | `landed` | cargo test -p Build |
 | `83bb22f9e498` | `Shared/Store/Model/Changes.md` | SPIKE-PerElementChanges slice 2: Model::Schemas + Model::Conditions renderers and recipes; store project Rest succeeds; Rest/Model/Changes.md rendered (22 rows) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `86cecd5c3563` | `Shared/Store/Model/Changes.md` | SPIKE-Phase1Facts slice 7 (complete): Rest Model projections ExtensionPoints.md/Keybindings.md/Menus.md created and projected from the fact families | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `875a66a97fc1` | `Shared/Store/Model/Changes.md` | SPIKE-Position: Store::Position family + Derive + Position_Consistent (28 checks) + Position.md projection + REPL position reads stored table | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `87bb3055ca4e` | `Shared/Store/Model/Changes.md` | SPIKE-FactFamilies slice 9: Plan converted to Family! (Projection plans, Append upsert, Validate id/text, Ingest kept) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `8d8d1a2045bb` | `Shared/Store/Model/Changes.md` | condense all: projections regenerated from the store | `landed` | `Store::Model::Gate` |
@@ -572,7 +577,7 @@ digest: `b9ed55b5369776ff445386238cb9fea532cc02369c234e69911ba4163c270873`
 | `8b52cf558abc` | `Shared/Store/Model/Keys.md` | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | `landed` | cargo test -p Build |
 | `8f4ec23ed693` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 2: Keybindings Rest collector (registerKeybindingRule/registerCommandAndKeybindingRule objects -> 179 rows), Scan/Outcome/Partial wired, facts writes Keybinding via Write_With | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `93c361a9147c` | `Shared/Store/Model/Keys.md` | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
-| `995cce4355f3` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 6: Every_Keybinding_Is_Modelled + Every_Menu_Is_Modelled checks (module exists in pinned source, line within file; per-module line-count cache) | `landed` | cargo test -p Store --test Model && cargo test -p Build |
+| `995cce4355f3` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 7 (complete): Rest Model projections ExtensionPoints.md/Keybindings.md/Menus.md created and projected from the fact families | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `a27be8a25ef7` | `Shared/Store/Model/Keys.md` | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | `landed` | cargo test -p Build |
 | `b3bb2bf28b3f` | `Shared/Store/Model/Keys.md` | SPIKE-Phase1Facts slice 5: Every_Extension_Point_Is_Modelled check (source extensionPoint lines vs ExtensionPoint rows at module:line); element projections refreshed after facts rewrites | `landed` | cargo test -p Store --test Model && cargo test -p Build |
 | `c87e4eefdb09` | `Shared/Store/Model/Keys.md` | SPIKE-Family slice 1: Family! declaration macro (Descriptor, Write_Rows/Read_Rows, All registry); Error converted to one declaration; Check::Derive; Every_Family_Has_A_Consistent_Check + Every_Check_Has_An_Evaluator; Keys via Family::All | `landed` | cargo test -p Store --test Model && cargo test -p Build |
