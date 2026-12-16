@@ -157,15 +157,7 @@ impl Table {
 			Each.ID = (Index + 1) as u16;
 		}
 
-		Table {
-			Local:Local.Local,
-
-			Name:Local.Name.clone(),
-
-			Atom,
-
-			Shape,
-		}
+		Table { Local:Local.Local, Name:Local.Name.clone(), Atom, Shape }
 	}
 
 	/// Expand one call or pipe against this table.

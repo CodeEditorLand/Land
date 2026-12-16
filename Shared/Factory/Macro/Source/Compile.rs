@@ -17,6 +17,4 @@
 //! failure, not a call-site refusal.
 
 /// Compile the shared lexicon from its definition file.
-pub(crate) fn Fn() -> Lexicon::Table::Table {
-	Factory::Global::Compile()
-}
+pub(crate) fn Fn() -> Lexicon::Table::Table { Factory::Global::Compile() }

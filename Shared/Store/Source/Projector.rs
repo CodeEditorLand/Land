@@ -469,11 +469,9 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 					let Path = Each.path();
 
 					T!(Extension(Path)) != Some("md")
-						|| Recipe_Of(
-							&T!(Path.file_stem()
+						|| Recipe_Of(&T!(Path.file_stem()
 								|> Map(|Each| Each.to_str().unwrap_or_default())
-								|> Default),
-						)
+								|> Default))
 						.is_some()
 				})
 			})

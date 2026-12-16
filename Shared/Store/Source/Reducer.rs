@@ -266,10 +266,8 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			crate::Rail::Write_Touches(Store, &Touches)?;
 
-			let Rail_Parts:Vec<String> = T!(Mapped(Rails, |Each| format!(
-				"{}={}",
-				Each.Id, Each.State
-			)));
+			let Rail_Parts:Vec<String> =
+				T!(Mapped(Rails, |Each| format!("{}={}", Each.Id, Each.State)));
 
 			let Digest = crate::Model::Digest_Of(&Rail_Parts.join(";"));
 
@@ -355,10 +353,10 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 		"Check::Run" => {
 			let Diagnostics = crate::Check::Run(Store)?;
 
-			let Diagnostic_Parts:Vec<String> = T!(Mapped(Diagnostics, |Each| format!(
-				"{}@{}",
-				Each.Check, Each.Subject
-			)));
+			let Diagnostic_Parts:Vec<String> =
+				T!(Mapped(Diagnostics, |Each| {
+					format!("{}@{}", Each.Check, Each.Subject)
+				}));
 
 			let Digest = crate::Model::Digest_Of(&Diagnostic_Parts.join(";"));
 

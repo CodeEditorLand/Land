@@ -114,7 +114,9 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 					T!(Each |> Mapped(|(Platform, Command)| {
 						format!(
 							"{}={}",
+
 							Platform,
+
 							Command.as_str().unwrap_or_default()
 						)
 					}))
