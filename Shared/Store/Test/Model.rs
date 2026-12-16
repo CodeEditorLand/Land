@@ -378,6 +378,16 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Keys::Write(&Store, &Keys).expect("writes keys after reducers");
 
+		let mut Families = Store::StateFamily::Read(&Store).unwrap_or_default();
+
+		for Each in Store::StateFamily::From_Machines(&Store).unwrap_or_default() {
+			if !Families.iter().any(|One| One.Name == Each.Name && One.Module == Each.Module) {
+				Families.push(Each);
+			}
+		}
+
+		Store::StateFamily::Write(&Store, &Families).expect("writes state families");
+
 		Store::Family::Rehash(&Store).expect("rehashes family digests");
 
 		let Diagnostics = Store::Check::Run(&Store).expect("runs checks");

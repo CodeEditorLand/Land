@@ -62,3 +62,50 @@ crate::Family! {
 
 	Message: "every state family has a name, a module and at least one member",
 }
+
+/// Derive state families from the authored protocol machines: one row per
+/// lifecycle machine (`Lifecycle`, `Workspace`, `Window`, `Configuration`,
+/// `Storage`, `ExtensionHost`), its `Members` the sorted distinct states of
+/// its transitions.
+pub fn From_Machines(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+	let Machines = crate::Machine::Read(Store).unwrap_or_default();
+
+	let mut Out = Vec::new();
+
+	for Name in [
+		"Lifecycle",
+		"Workspace",
+		"Window",
+		"Configuration",
+		"Storage",
+		"ExtensionHost",
+	] {
+		let mut States:Vec<String> = Vec::new();
+
+		for Each in Machines.iter().filter(|Each| Each.Machine == Name) {
+			for State in [&Each.From, &Each.To] {
+				if !States.contains(State) {
+					States.push(State.clone());
+				}
+			}
+		}
+
+		if States.is_empty() {
+			continue;
+		}
+
+		States.sort();
+
+		Out.push(Type {
+			Name:String::from(Name),
+
+			Module:String::from("Machine::Defaults"),
+
+			Line:0,
+
+			Members:States,
+		});
+	}
+
+	Ok(Out)
+}
