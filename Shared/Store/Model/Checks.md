@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `41d1171033d6071d57c15723b6fa4aa466e166c0e93262c751420e684aeb7eb4`
+digest: `df9b029414d23c58cfc4706143a561f695cfd0fcbbfa3dfe0e663765b463e326`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -16,6 +16,7 @@ digest: `41d1171033d6071d57c15723b6fa4aa466e166c0e93262c751420e684aeb7eb4`
 | Error_Consistent | Shared/Store::Error | Error | every error contract has id, boundary, kind, code, when, recovery and gate |
 | Event_Consistent | Shared/Store::Event | Error | every state event names a service, an event, a signature and a module |
 | Every_Check_Has_An_Evaluator | Shared/Store::Check | Error | every declared check id has an evaluator in Check::Run |
+| Every_Derived_Key_Has_An_Evaluator | Shared/Store::Derived | Error | every derived key family has an evaluator in Derived::Eval |
 | Every_Document_Event_Is_Modelled | Shared/Store::Event | Error | every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row |
 | Every_Element_Publishes_And_Polls | Shared/Store::Poll | Error | every Element that declares a Notice has its needs satisfied in the store |
 | Every_Exit_Is_Modelled | Shared/Store::Terminal | Error | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
