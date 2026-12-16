@@ -3,13 +3,15 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `ff9aed6122842e0f6ecf9e35b907449bc597ca2e2df460b87d26b77255cd9603`
+digest: `e56e293205ce7e5bcb91a8d10983dad9cd85138ff7b751bdee303d056c10963a`
 
 | Family | Id | Source |
 |---|---|---|
+| Boundary | 798@a5b14785f030 | Boundary |
 | Capability | CommandRelay | Capability |
 | Capability | DocumentService | Capability |
 | Capability | Window | Capability |
+| Check | Boundary_Consistent | Check |
 | Check | Capability_Consistent | Check |
 | Check | Check_Consistent | Check |
 | Check | Composition_Consistent | Check |
