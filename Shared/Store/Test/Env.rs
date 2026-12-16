@@ -73,6 +73,29 @@ fn the_lifecycle_walks_the_assembly_hooks() {
 }
 
 #[test]
+fn the_tree_path_parser_refuses_odd_modules() {
+	for Module in [
+		"", "vs", "vs/", "vs/workbench", "vs/workbench/contrib",
+		"vs/workbench/contrib/", "vs/workbench/services/", "vs/platform/",
+		"not/vs/path", "vs//contrib/x", "vs/\u{00e9}/contrib/x",
+	] {
+		let _ = Store::Tree::Of(Module);
+	}
+
+	assert!(Store::Tree::Of("vs/workbench/contrib/terminal/browser/terminal.ts").is_some());
+
+	assert!(Store::Tree::Of("vs/platform/files/common/files.ts").is_some());
+
+	assert!(Store::Tree::Of("").is_none());
+
+	assert!(Store::Tree::Of("vs").is_none());
+
+	assert!(Store::Tree::Of("vs/workbench").is_none());
+
+	assert!(Store::Tree::Of("vs/workbench/contrib/").is_none());
+}
+
+#[test]
 fn the_chain_declares_from_the_facts() {
 	let Fixture = Fixture::New("chain");
 

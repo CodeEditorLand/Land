@@ -71,7 +71,7 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 		return None;
 	}
 
-	match Parts[1] {
+	let Found = match Parts[1] {
 		"workbench" => {
 			if Parts.len() >= 4 && Parts[2] == "contrib" {
 				let Raw = Parts[3];
@@ -149,7 +149,9 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 		)),
 
 		_ => None,
-	}
+	};
+
+	Found.filter(|(Id, Prefix, _)| !Id.is_empty() && !Prefix.ends_with('/'))
 }
 
 struct Acc {
