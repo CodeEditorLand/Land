@@ -9,11 +9,10 @@ path = "Source/Library.rs"
 proc-macro = true
 
 [dependencies]
-Factory = { path = ".." }
 Lexicon = { path = "../../Lexicon" }
 proc-macro2 = { workspace = true }
 quote = { workspace = true }
+syn = { workspace = true, features = ["parsing"] }
 
-[[test]]
-name = "Library"
-path = "Test/Library.rs"
+[dev-dependencies]
+serde_json = { workspace = true }

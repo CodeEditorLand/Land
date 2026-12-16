@@ -10,25 +10,31 @@
 //!
 //! Recursion is the one part of the definition compiler that can fail on a
 //! valid-looking block. These tests pin the fold's equality and both refusals
-//! against the proc_macro2-based compiler.
+//! without invoking the proc macro from its own crate.
 //!
 //! ## What it refuses
 //!
-//! Nothing: this file only asserts what `Compile` must answer.
+//! Nothing: this file only asserts what `Folder::Fold` must answer.
 
-use crate::{Compile, Render};
+use proc_macro2::TokenStream as Stream;
+
+use crate::{Block::Block, Folder::Folder, Split::Fn as Split};
 
 /// Fold one named shape from a block written as source.
-fn Fold(Source:&str, Name:&str) -> Result<String, String> {
-	let Wrapped = format!("L! {{\n{Source}\n}}");
+fn Fold(Source:&str, Name:&str) -> Result<Stream, String> {
+	let Parsed = syn::parse_str::<Block>(Source).expect("parses");
 
-	let Table = Compile::Fn(&Wrapped)?;
+	let (Atom, Shape) = Split(&Parsed.Entry);
 
-	let Some(Found) = Table.Shape.iter().find(|Each| Each.Name == Name) else {
-		return Err(format!("no shape `{Name}`"));
+	let Folder = Folder { Atom:&Atom, Shape:&Shape };
+
+	let Some(Found) =
+		Shape.iter().copied().find(|Each| Each.Name.to_string() == Name)
+	else {
+		panic!("no shape `{Name}`");
 	};
 
-	Ok(Render::Text(&Found.Template))
+	Folder.Fold(Found)
 }
 
 #[test]
@@ -47,7 +53,7 @@ fn a_shape_folds_into_a_shape() {
 
 	let Folded = Fold(Source, "Folded").expect("folded folds");
 
-	assert_eq!(Flat, Folded);
+	assert_eq!(Flat.to_string(), Folded.to_string());
 }
 
 #[test]
@@ -64,7 +70,7 @@ fn a_then_pipe_folds_like_the_bar_pipe() {
 
 	let Then_ = Fold(Source, "Then_").expect("then folds");
 
-	assert_eq!(Bar, Then_);
+	assert_eq!(Bar.to_string(), Then_.to_string());
 }
 
 #[test]
