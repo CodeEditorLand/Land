@@ -321,19 +321,18 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 			syn::Item::Struct(One) => {
 				let Fields = match &One.fields {
 					syn::Fields::Named(Named) => {
-						Named
-							.named
-							.iter()
-							.filter_map(|Each| {
-								Each.ident.as_ref().map(|Each| Each.to_string())
-							})
-							.collect()
+						T!(
+							Named.named
+								|> Iterate
+								|> Filtered_Map(|Each| {
+									Each.ident.as_ref().map(|Each| Each.to_string())
+								})
+								|> Collect
+						)
 					},
 
 					syn::Fields::Unnamed(Unnamed) => {
-						(0..Unnamed.unnamed.len())
-							.map(|Each| Each.to_string())
-							.collect()
+						T!(Mapped_Into(0..Unnamed.unnamed.len(), |Each| Each.to_string()))
 					},
 
 					syn::Fields::Unit => Vec::new(),
