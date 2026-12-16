@@ -241,15 +241,23 @@ pub fn Local(Input:TokenStream) -> TokenStream { Local::Fn(Input) }
 pub fn T(Input:TokenStream) -> TokenStream {
 	let Input = Stream::from(Input);
 
-	if let Ok(Parsed) = syn::parse2::<Call>(Input.clone()) {
-		return Expand::Call::Fn(Parsed);
-	}
+	let Output = Global_Table()
+		.and_then(|Table| Table.Expand(&LexiconCore::Piece::From_Stream(Input)));
 
-	match Expand::Pipe::Fn(&Input) {
-		Ok(Stream) => Stream.into(),
+	match Output {
+		Ok(Output) => LexiconCore::Piece::To_Stream(&Output).into(),
 
-		Err(Why) => Why.to_compile_error().into(),
+		Err(Why) => {
+			let Literal = proc_macro2::Literal::string(&Why);
+
+			quote! { compile_error!(#Literal) }.into()
+		},
 	}
+}
+
+/// Compile the shared lexicon from its definition file.
+fn Global_Table() -> Result<LexiconCore::Table::Table, String> {
+	LexiconCore::Compile::Fn(include_str!("../../Source/Definition.rs"))
 }
 
 /// Emit the lexicon reference - the how-to - derived from the tables.
