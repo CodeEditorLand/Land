@@ -26,3 +26,6 @@
 //! - A second exporter: `Telemetry` is the one raw-HTTP OTLP path.
 
 pub mod Telemetry;
+
+#[cfg(test)]
+mod Tests;
