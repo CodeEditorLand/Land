@@ -94,31 +94,32 @@ pub fn Render(
 					.collect::<Vec<_>>()
 					.join(" ");
 
-				// Only the `When` column is a comma-separated expression, and
-				// there each part gets its own line inside the cell (`<br>`
-				// is the line break inside a Markdown table cell). Every other
-				// column is a value and is exempt from the split.
-				let When = Headers.get(Index).copied() == Some("When");
-
-				let Text = match When {
-					true => Flat
-						.split(',')
-						.map(|Each| Each.trim())
-						.collect::<Vec<_>>()
-						.join(",<br>"),
-
-					false => Flat,
-				};
-
-				if Text.is_empty() {
+				if Flat.is_empty() {
 					return String::from("-");
+				}
+
+				// The `When` column is a comma-separated expression: it is
+				// broken after each `(` and `,` and indented per nesting
+				// level, then rendered as inline code with `<br>` line
+				// breaks and `&nbsp;` indentation (GitHub-safe).
+				if Headers.get(Index).copied() == Some("When") {
+					return When_Lines(&Flat)
+						.iter()
+						.map(|(Level, Line)| {
+							let Pad = "&nbsp;".repeat(Level * 4);
+
+							let Escaped = Line.replace('|', "\\|");
+
+							format!("{Pad}{}", Code(&Escaped))
+						})
+						.collect::<Vec<_>>()
+						.join("<br>");
 				}
 
 				// A code-like cell (an identifier, path, expression or
 				// scalar - no whitespace) is rendered as inline code so
-				// GitHub shows it in monospace; prose stays plain. A `<br>`
-				// always stays outside the code span.
-				let Escaped = Text.replace('|', "\\|");
+				// GitHub shows it in monospace; prose stays plain.
+				let Escaped = Flat.replace('|', "\\|");
 
 				let Code_Cell = !Escaped.chars().any(char::is_whitespace)
 					&& !Escaped
@@ -148,6 +149,86 @@ pub fn Render(
 		"<!-- {Mark} -->\n\n# {Element} - {Title}\n\nrevision: \
 		 `{Revision}`\ndigest: `{Digest}`\n\n{Body}"
 	)
+}
+
+/// Break one `When` expression into `(level, text)` lines: after each `(` the
+/// next part starts a new line one level deeper; after each `,` the next part
+/// starts a new line at the current level; a `)` closes at the parent level.
+/// Quoted text is copied verbatim.
+fn When_Lines(Text:&str) -> Vec<(usize, String)> {
+	let mut Lines:Vec<(usize, String)> = Vec::new();
+
+	let mut Level = 0usize;
+
+	let mut Current = String::new();
+
+	let mut Quote:Option<char> = None;
+
+	let mut Escaped = false;
+
+	let mut Flush = |Lines:&mut Vec<(usize, String)>,
+	                 Level:usize,
+	                 Current:&mut String| {
+		let Trim = Current.trim().to_string();
+
+		if !Trim.is_empty() {
+			Lines.push((Level, Trim));
+		}
+
+		Current.clear();
+	};
+
+	for Each in Text.chars() {
+		if let Some(Open) = Quote {
+			Current.push(Each);
+
+			if Escaped {
+				Escaped = false;
+			} else if Each == '\\' {
+				Escaped = true;
+			} else if Each == Open {
+				Quote = None;
+			}
+
+			continue;
+		}
+
+		match Each {
+			'\'' | '"' | '`' => {
+				Quote = Some(Each);
+
+				Current.push(Each);
+			},
+
+			'(' => {
+				Current.push('(');
+
+				Flush(&mut Lines, Level, &mut Current);
+
+				Level += 1;
+			},
+
+			',' => {
+				Current.push(',');
+
+				Flush(&mut Lines, Level, &mut Current);
+			},
+
+			')' => {
+				Flush(&mut Lines, Level, &mut Current);
+
+				Level = Level.saturating_sub(1);
+
+				Current.push(')');
+			},
+
+			_ => Current.push(Each),
+		}
+	}
+
+	Flush(&mut Lines, Level, &mut Current);
+
+	Lines
 }
 
 /// Render one cell segment as inline code, choosing a backtick delimiter
