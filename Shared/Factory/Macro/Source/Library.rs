@@ -79,6 +79,8 @@ mod Expand;
 
 mod Invocation;
 
+mod Local;
+
 mod Pipe;
 
 mod SplitPipe;
@@ -224,6 +226,11 @@ L! {
 
 	shape Context(Value, Message) = Value |> Context(Message);
 }
+
+/// Expand one local lexeme call `Local!(V, Name(...))` against the crate's
+/// local `L! { local V ... }` block.
+#[proc_macro]
+pub fn Local(Input:TokenStream) -> TokenStream { Local::Fn(Input) }
 
 /// Expand one lexeme into the expression it names.
 ///
