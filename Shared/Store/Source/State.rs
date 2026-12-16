@@ -24,6 +24,7 @@ crate::Family! {
 	Table: State,
 
 	Title: "States",
+	Projection: "states",
 
 	Keys: Summary,
 

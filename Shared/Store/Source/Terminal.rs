@@ -30,6 +30,7 @@ crate::Family! {
 	Table: Terminal,
 
 	Title: "Terminals",
+	Projection: "terminals",
 
 	Fields {
 		Id: String,

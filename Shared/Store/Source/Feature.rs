@@ -34,6 +34,7 @@ crate::Family! {
 	Table: Feature,
 
 	Title: "Features",
+	Projection: "features",
 
 	Fields {
 		Id: String,

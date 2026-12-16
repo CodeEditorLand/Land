@@ -23,6 +23,7 @@ crate::Family! {
 	Table: Round,
 
 	Title: "Rounds",
+	Projection: "rounds",
 
 	Keys: Summary,
 

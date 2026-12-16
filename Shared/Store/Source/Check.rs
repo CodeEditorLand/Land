@@ -170,6 +170,10 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Policy_Current", "Shared/Store::Policy", &["Policy"], "the Policy table equals a fresh derivation from Policy.json"),
 
 		("Every_Stub_Route_Has_A_Decision", "Shared/Store::Route", &["Route", "Decision"], "every route in state Stub has a Decision row of kind Stub naming it"),
+
+		("Candidate_Admitted_Has_Digests", "Shared/Store::Candidate", &["Candidate"], "every admitted candidate names its tool, input digest and output digest"),
+
+		("Corpus_Redacted", "Shared/Store::Turn", &["Turn"], "no recorded turn carries a personal path (/Users/, /home/) in its args or output"),
 	};
 
 	Out.extend(Derive());
@@ -239,6 +243,8 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Every_Read_Key_Is_Declared",
 		"Require_Current",
 		"Policy_Current",
+		"Candidate_Admitted_Has_Digests",
+		"Corpus_Redacted",
 		"Every_Stub_Route_Has_A_Decision",
 	]
 }
@@ -1288,7 +1294,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let Actual =
 			crate::Family::Table_Digest(Store, Family.Name).unwrap_or_default();
 
-		match crate::Family::Stored_Digest(Store, Family.Name).unwrap_or(None) {
+		let Key = Family.Projection.unwrap_or(Family.Name);
+
+		match crate::Family::Stored_Digest(Store, Key).unwrap_or(None) {
 			Some(Stored) if Stored == Actual => {},
 
 			Some(Stored) => {
@@ -1483,6 +1491,42 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// Reads/Writes, so a cycle would be a loop with no fixed point.
 	if let Err(Why) = crate::Cascade::Order(Store) {
 		Out.push(One("Reducer_Acyclic", "Reducer", "Error", &Why));
+	}
+
+	// An admitted candidate carries provenance: the tool and the input/output
+	// digests that justify it. A proposal without them is not admissible.
+	for Candidate in crate::Candidate::Read(Store).unwrap_or_default() {
+		if Candidate.Status == "Admitted"
+			&& (Candidate.Tool.is_empty()
+				|| Candidate.Input.is_empty()
+				|| Candidate.Output.is_empty())
+		{
+			Out.push(One(
+				"Candidate_Admitted_Has_Digests",
+				&Candidate.Id,
+				"Error",
+				"admitted candidate has no tool/input/output provenance",
+			));
+		}
+	}
+
+	// A recorded turn is a corpus row: it must not carry a personal path.
+	for Turn in crate::Turn::Read(Store).unwrap_or_default() {
+		let Leaks = Turn
+			.Args
+			.iter()
+			.any(|Each| Each.contains("/Users/") || Each.contains("/home/"))
+			|| Turn.Output.contains("/Users/")
+			|| Turn.Output.contains("/home/");
+
+		if Leaks {
+			Out.push(One(
+				"Corpus_Redacted",
+				&format!("{}#{}", Turn.Session, Turn.Seq),
+				"Error",
+				"recorded turn carries a personal path",
+			));
+		}
 	}
 
 	// The keys table is read once, here: the check below compares it with the

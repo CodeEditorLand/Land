@@ -23,6 +23,7 @@ crate::Family! {
 	Table: Error,
 
 	Title: "Errors",
+	Projection: "errors",
 
 	Fields {
 		Id: String,

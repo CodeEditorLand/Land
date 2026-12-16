@@ -32,3 +32,53 @@ crate::Family! {
 	},
 	Message: "every session names its id, start, end, revision and selection",
 }
+
+/// Ensure a session row exists (idempotent); returns the row.
+pub fn Ensure(
+	Store:&std::path::Path,
+
+	Id:&str,
+
+	Started:&str,
+
+	Revision:&str,
+
+	Selection:&str,
+) -> Result<Type, String> {
+	let mut Rows = Read(Store).unwrap_or_default();
+
+	if let Some(One) = Rows.iter().find(|Each| Each.Id == Id) {
+		return Ok(One.clone());
+	}
+
+	let One = Type {
+		Id:Id.to_string(),
+
+		Started:Started.to_string(),
+
+		Ended:String::new(),
+
+		Revision:Revision.to_string(),
+
+		Selection:Selection.to_string(),
+	};
+
+	Rows.push(One.clone());
+
+	Write(Store, &Rows)?;
+
+	Ok(One)
+}
+
+/// Mark a session finished with its end text; a missing session is ignored.
+pub fn Finish(Store:&std::path::Path, Id:&str, Ended:&str) -> Result<(), String> {
+	let mut Rows = Read(Store).unwrap_or_default();
+
+	if let Some(One) = Rows.iter_mut().find(|Each| Each.Id == Id) {
+		One.Ended = Ended.to_string();
+
+		Write(Store, &Rows)?;
+	}
+
+	Ok(())
+}

@@ -450,6 +450,28 @@ fn the_store_requirements_projection_is_current() {
 		Store::Model::Gate(CrateDir, "Features.md", &Text)
 			.expect("the features projection is current");
 
+		for Family in [
+			Store::Adapter::Descriptor(),
+			Store::Candidate::Descriptor(),
+			Store::Tool::Descriptor(),
+			Store::Session::Descriptor(),
+			Store::Turn::Descriptor(),
+			Store::FactKind::Descriptor(),
+			Store::Mined::Descriptor(),
+		] {
+			let Rows = (Family.Rows)(&Store).expect("reads family rows");
+
+			let Text = Store::Model::Family("Store", "working-tree", &Family, &Rows);
+
+			let File = format!("{}.md", Family.Title);
+
+			Store::Model::Write(CrateDir, &File, &Text)
+				.expect("writes family projection");
+
+			Store::Model::Gate(CrateDir, &File, &Text)
+				.expect("the family projection is current");
+		}
+
 		let State = Store::Replay::Fn(&Store).expect("replays the store");
 
 		let Text = Store::Model::Replay("Store", "working-tree", &State);

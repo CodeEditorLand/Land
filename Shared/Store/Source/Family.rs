@@ -63,6 +63,9 @@ pub struct Descriptor {
 	/// The projection stem the family renders under (`Errors`).
 	pub Title:&'static str,
 
+	/// The projection name the family writes metadata under (`errors`), when declared.
+	pub Projection:Option<&'static str>,
+
 	/// The field names in declaration order.
 	pub Fields:&'static [&'static str],
 
@@ -476,6 +479,8 @@ macro_rules! Family {
 				Message: $Message,
 
 				Title: $Title,
+
+				Projection: None $(.or(Some($Projection)))?,
 
 				Fields: &[$( stringify!($Field) ),*],
 

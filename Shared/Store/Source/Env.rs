@@ -25,6 +25,7 @@ crate::Family! {
 	Table: Env,
 
 	Title: "Env",
+	Projection: "env",
 
 	Keys: Summary,
 

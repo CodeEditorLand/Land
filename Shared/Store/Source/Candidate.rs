@@ -58,6 +58,34 @@ crate::Family! {
 	Message: "every candidate names its subject, kind, why, evidence, gate and status",
 }
 
+/// Move one candidate to a new status (`Admitted`, `Refused`, `Retired`);
+/// returns the row. Admission is a separate actor's act, recorded here.
+pub fn Transition(
+	Store:&std::path::Path,
+
+	Id:&str,
+
+	Status:&str,
+) -> Result<Type, String> {
+	if !["Proposed", "Admitted", "Refused", "Retired"].contains(&Status) {
+		return Err(format!("unknown candidate status `{Status}`"));
+	}
+
+	let mut Rows = Read(Store)?;
+
+	let Some(Index) = Rows.iter().position(|Each| Each.Id == Id) else {
+		return Err(format!("candidate `{Id}` is absent"));
+	};
+
+	Rows[Index].Status = Status.to_string();
+
+	let One = Rows[Index].clone();
+
+	Write(Store, &Rows)?;
+
+	Ok(One)
+}
+
 /// The admitted candidates only: the view the product reads. A proposed row
 /// is visible to review, never to derivation, emission or the build.
 pub fn Admitted(Store:&std::path::Path) -> Result<Vec<Type>, String> {
