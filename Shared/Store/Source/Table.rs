@@ -257,3 +257,11 @@ pub const Keybinding:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One registered menu item.
 pub const Menu:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Menu");
+
+/// One tool or pinned package the update pass requires.
+pub const Require:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Require");
+
+/// The authored dependency policy, recorded as one fact row.
+pub const Policy:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Policy");

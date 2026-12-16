@@ -109,6 +109,8 @@ pub const None_Reference: &[(&str, &str)] = &[
 	("Substitution", "store-internal; boundary replacement records"),
 	("Delta", "store-internal; derived by State::Step"),
 	("Env", "store-internal; derived from environment files"),
+	("Require", "store-internal; derived from Require/*.json"),
+	("Policy", "store-internal; authored Policy.json recorded as a fact"),
 	("Error", "store-internal; no external model"),
 	("Event", "scanned from source by Rest facts"),
 	("ExtensionPoint", "scanned from source by Rest facts"),

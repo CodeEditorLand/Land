@@ -81,6 +81,10 @@ pub mod ExtensionPoint;
 
 pub mod Env;
 
+pub mod Require;
+
+pub mod Policy;
+
 pub mod Round;
 
 pub mod Reference;
