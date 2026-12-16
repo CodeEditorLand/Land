@@ -112,7 +112,7 @@ fn every_shape_has_a_stable_number() {
 
 	ID_List.sort();
 
-	assert_eq!(ID_List, (1..=23).collect::<Vec<u16>>());
+	assert_eq!(ID_List, (1..=25).collect::<Vec<u16>>());
 }
 
 #[test]

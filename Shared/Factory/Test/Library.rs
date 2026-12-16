@@ -450,6 +450,21 @@ fn build_emitter_writes_out_dir() {
 }
 
 #[test]
+fn mapped_shapes_expand() {
+	let Source = r#"fn f(Items:Vec<i32>) -> Vec<i32> { T!(Items |> Mapped(|Each| Each * 2)) }"#;
+
+	let Out = Expand_Only(Source);
+
+	assert!(Has(&Out, ".iter().map(|Each| Each * 2).collect()"), "{Out}");
+
+	let Into = r#"fn g(Items:Vec<i32>) -> Vec<i32> { T!(Items |> Mapped_Into(|Each| Each + 1)) }"#;
+
+	let Out = Expand_Only(Into);
+
+	assert!(Has(&Out, ".into_iter().map(|Each| Each + 1).collect()"), "{Out}");
+}
+
+#[test]
 fn declaration_parses_kind_name_and_fields() {
 	let Source = r#"
 Declare! {

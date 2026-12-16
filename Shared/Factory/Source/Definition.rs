@@ -129,4 +129,8 @@ L! {
 	shape Require(Value, Message) = Value |> Require(Message);
 
 	shape Context(Value, Message) = Value |> Context(Message);
+
+	shape Mapped(Items, Fn) = Items |> Iterate |> Map(Fn) |> Collect;
+
+	shape Mapped_Into(Items, Fn) = Items |> Into |> Map(Fn) |> Collect;
 }
