@@ -16,7 +16,6 @@ members = [
 	"Shared/LandRail",
 	"Shared/REPL",
 	"Shared/Lexicon",
-	"Shared/L",
 	"Shared/Factory",
 	"Element/Document/",
 	"Element/Echo",
