@@ -20,6 +20,17 @@
 
 use std::path::Path;
 
+/// Digest of a table's rows read through its `Read`: the same canonical form
+/// as `Family::Table_Digest` for families not registered in `Family::All()`.
+fn Rows_Digest<T:serde::Serialize>(Rows:&[T], Key:impl Fn(&T) -> String) -> String {
+	let Pairs:Vec<(String, Vec<u8>)> = Rows
+		.iter()
+		.map(|Each| (Key(Each), serde_json::to_vec(Each).unwrap_or_default()))
+		.collect();
+
+	crate::Family::Digest_Rows(Pairs)
+}
+
 /// One derived value: the text, its input tables with digests, and the reducer.
 pub struct Value {
 	pub Text:String,
@@ -125,6 +136,103 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 				Inputs,
 
 				By:String::from("Position::Derive"),
+			})
+		},
+
+		"Manifest" => {
+			let Compositions = crate::Composition::Read(Store)?;
+
+			let Composition = Compositions
+				.into_iter()
+				.find(|Each| Each.Id == Id)
+				.ok_or_else(|| format!("eval: composition `{Id}` is absent"))?;
+
+			let Rails = crate::Rail::Read(Store).unwrap_or_default();
+
+			let Capabilities = crate::Capability::Read(Store).unwrap_or_default();
+
+			let Routes = crate::Route::Read(Store).unwrap_or_default();
+
+			let Row =
+				crate::Manifest::Derive_From_Rails(&Composition, &Rails, &Capabilities, &Routes);
+
+			let Text = format!(
+				"Manifest {} included={} forbidden={}",
+				Row.Composition,
+				Row.Included.join(","),
+				Row.Forbidden.join(",")
+			);
+
+			let Inputs = vec![
+				(
+					String::from("Composition"),
+					crate::Family::Table_Digest(Store, "Composition")?,
+				),
+				(
+					String::from("Rail"),
+					Rows_Digest(&Rails, |Each| Each.Id.clone()),
+				),
+				(
+					String::from("Capability"),
+					crate::Family::Table_Digest(Store, "Capability")?,
+				),
+				(
+					String::from("Route"),
+					crate::Family::Table_Digest(Store, "Route")?,
+				),
+			];
+
+			Ok(Value {
+				Digest:crate::Model::Digest_Of(&Text),
+
+				Text,
+
+				Inputs,
+
+				By:String::from("Manifest::Derive_From_Rails"),
+			})
+		},
+
+		"Feature" => {
+			let Rows = crate::Feature::Derive(Store)?;
+
+			let Row = Rows
+				.into_iter()
+				.find(|Each| Each.Id == Id)
+				.ok_or_else(|| format!("eval: feature `{Id}` is absent"))?;
+
+			let Text = format!(
+				"Feature {} element={} capability={} reducer={} macro={} checks={} rails={} type={}",
+				Row.Id,
+				Row.Element,
+				Row.Capability,
+				Row.Reducer,
+				Row.Macro,
+				Row.Checks.join(","),
+				Row.Rails.join(","),
+				Row.Type
+			);
+
+			let Inputs = vec![
+				(
+					String::from("Capability"),
+					crate::Family::Table_Digest(Store, "Capability")?,
+				),
+				(
+					String::from("Route"),
+					crate::Family::Table_Digest(Store, "Route")?,
+				),
+
+			];
+
+			Ok(Value {
+				Digest:crate::Model::Digest_Of(&Text),
+
+				Text,
+
+				Inputs,
+
+				By:String::from("Feature::Derive"),
 			})
 		},
 
