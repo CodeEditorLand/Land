@@ -3,7 +3,7 @@
 # Store - Changes
 
 revision: `working-tree`
-digest: `78648fd9307627fd77cb0ccd965dfa4cca0f19b879a27abca494e1cd721773df`
+digest: `87e8b96f3fb262a3be35100ffd4213dd5bfce436d15a004d09c9af8be638d363`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -60,6 +60,8 @@ digest: `78648fd9307627fd77cb0ccd965dfa4cca0f19b879a27abca494e1cd721773df`
 | e90b39f65d32 | Element/Maintain/Model/Reductions.md | Feature::Derive alias priority (Window -> IWindowsMainService) + Maintain projections refreshed after Feature::Derive/Keys::Collect reductions | landed | cargo test -p Build |
 | 36400566c924 | Element/Maintain/Source/CLI/Run.rs | REPL: shared telemetry crate (OTLP traces+logs, session span, error detail, flush, endpoint, counters) + REPL rename/telemetry toggle + separate REPL compose stack | landed | cargo test -p Store --test Model (3 passed); cargo build -p REPL -p Maintain |
 | 4825c7b5eeaa | Element/Maintain/Source/CLI/Run.rs | Maintain Repl: live REPL over Knowledge.redb (state, capabilities, compositions, routes, manifests, commands, services, channels, conditions, proxies, schemas, machines, advance, machine add, plans, changes) | landed | cargo build -p Maintain |
+| d186790e3ce4 | Element/Maintain/Source/CLI/Run.rs | SPIKE-LoopVerb slice 3: Maintain Explore CLI verb (Store::Round::Advance, prints round/input/state/settled; round 5 then round 6 settled=true) | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 5f28e50d103e | Element/Maintain/Source/CLI/Verb.rs | SPIKE-LoopVerb slice 3: Maintain Explore CLI verb (Store::Round::Advance, prints round/input/state/settled; round 5 then round 6 settled=true) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | c9fede613b62 | Element/Maintain/Source/CLI/Verb.rs | Maintain Repl: live REPL over Knowledge.redb (state, capabilities, compositions, routes, manifests, commands, services, channels, conditions, proxies, schemas, machines, advance, machine add, plans, changes) | landed | cargo build -p Maintain |
 | ebbbe200f8a5 | Element/Maintain/Source/CLI/Verb.rs | REPL: shared telemetry crate (OTLP traces+logs, session span, error detail, flush, endpoint, counters) + REPL rename/telemetry toggle + separate REPL compose stack | landed | cargo test -p Store --test Model (3 passed); cargo build -p REPL -p Maintain |
 | 0331be7b905f | Element/Maintain/Source/Code.rs | ASCII normalisation: em dash/ellipsis replaced per normalize-write hook | landed | cargo build -p Store -p Maintain |
@@ -345,6 +347,7 @@ digest: `78648fd9307627fd77cb0ccd965dfa4cca0f19b879a27abca494e1cd721773df`
 | 9b446780edcf | Model/Changes.md | SPIKE-FactFamilies slice 11: Reduction converted to Family! (Projection reductions, Append upsert, Validate reducer; Append fn keeps digest-idempotence) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 9eeda0bb7c95 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | a176a589b4dc | Model/Changes.md | SPIKE-FactFamilies slice 13: Rail converted to Family! (Projection rails, Validate id, Touch table kept) | landed | cargo test -p Store --test Model && cargo test -p Build |
+| a3c00533fe94 | Model/Changes.md | SPIKE-LoopVerb slice 3: Maintain Explore CLI verb (Store::Round::Advance, prints round/input/state/settled; round 5 then round 6 settled=true) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | aa79bb77e698 | Model/Changes.md | SPIKE-Family slice 3: Need converted to Family! (second family; manual Need loops removed from Check::Run/Keys::Collect/Check::Defaults); Needs.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
 | b01e21f49fb3 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | b65a7ef0bd22 | Model/Changes.md | SPIKE-Boundary slice 1: Store::Boundary { Service, Channels, Proxies, Schemas, Holes } derived from Service/Channel/Proxy/Schema; REPL boundary <Service>; Projector Recipe::Replay (Replay.md recipe) | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -358,6 +361,7 @@ digest: `78648fd9307627fd77cb0ccd965dfa4cca0f19b879a27abca494e1cd721773df`
 | dc016ec12096 | Model/Changes.md | SPIKE-FactFamilies slice 16: Command converted to Family! (Keys: Summary, Projection commands, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | dda2e6eab4da | Model/Changes.md | SPIKE-FactFamilies slice 12: Keys converted to Family! (Projection keys, Validate family/id, Collect + duplicate refusal kept) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | e17822456a36 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
+| e5795e4123f1 | Model/Changes.md | SPIKE-SelectionProjection slice 1: projection receipt Output digest includes the active selection digest (Composition+Destination) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | e61934c91fdc | Model/Changes.md | SPIKE-StateFamily slice 4: REPL statefamilies [filter] + events [service] commands (help updated) | landed | cargo test -p Build |
 | f1ee21e71cc2 | Model/Changes.md | SPIKE-Position: Store::Position family + Derive + Position_Consistent (28 checks) + Position.md projection + REPL position reads stored table | landed | cargo test -p Store --test Model && cargo test -p Build |
 | fb87376aa57e | Model/Changes.md | SPIKE-EvalDerivation slice 2: Manifest/<composition> and Feature/<id> derived keys (Rows_Digest for families outside Family::All) | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -463,6 +467,7 @@ digest: `78648fd9307627fd77cb0ccd965dfa4cca0f19b879a27abca494e1cd721773df`
 | eaf5fd799be2 | Shared/Store/Model/Changes.md | SPIKE-PerElementChanges slice 1: Recipe::Changes filters Change rows by Element/<X>/ prefix; per-Element Model/Changes.md projected for Cocoon/Maintain/Mountain/Sky/Wind; Receipts recipe added (fixes Rest Receipts.md) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | ede64fe1d4b8 | Shared/Store/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | f08925846925 | Shared/Store/Model/Changes.md | SPIKE-StateFamily slice 3: StateFamily key Module:Line#Name (342 rows, duplicates distinct); Scan dedups by Key; Every_State_Enum_Is_Modelled check (line-based discovery matches 342) | landed | cargo test -p Store --test Model && cargo test -p Build |
+| f35e1c71e21c | Shared/Store/Model/Changes.md | SPIKE-LoopVerb slice 3: Maintain Explore CLI verb (Store::Round::Advance, prints round/input/state/settled; round 5 then round 6 settled=true) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | fc53082e87cd | Shared/Store/Model/Changes.md | CommitREPL::Commit writes the real index after moving HEAD (was: commit built from index copy, disk index left at pre-commit entries so git status showed committed files as staged) | landed | cargo build -p Maintain; condense all commit 8db8aca; git status clean of staged entries |
 | 2075292fd9ab | Shared/Store/Model/Checks.md | PROTECT: Need_Consistent check (Need has Use/reason/gate and a Need key); Checks.md regenerated | landed | cargo test -p Build |
 | 28127583ca5f | Shared/Store/Model/Checks.md | Spike 1+3: Store::Terminal (16 exit boundaries), Terminal_Consistent + Every_Exit_Is_Modelled checks, Terminals.md, REPL exits/terminal | landed | cargo test -p Build |
@@ -518,6 +523,7 @@ digest: `78648fd9307627fd77cb0ccd965dfa4cca0f19b879a27abca494e1cd721773df`
 | 7afad1324ee1 | Shared/Store/Model/Keys.md | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | 7be719468d3d | Shared/Store/Model/Keys.md | SPIKE-Family slice 8: Family! per-field attributes (#[serde(default)]); Feature converted (7th family; cross-table Validate over Capability/Reducer/Schema/Rail/Check; hand Feature_Consistent row/loop, Keys push, Eval arm removed); Route slice verified | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 87a4268b977b | Shared/Store/Model/Keys.md | SPIKE-EvalDerivation slice 2: Manifest/<composition> and Feature/<id> derived keys (Rows_Digest for families outside Family::All) | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 8afc2d5ef0a1 | Shared/Store/Model/Keys.md | SPIKE-LoopVerb slice 3: Maintain Explore CLI verb (Store::Round::Advance, prints round/input/state/settled; round 5 then round 6 settled=true) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 8b52cf558abc | Shared/Store/Model/Keys.md | SPIKE-ErrorProbe: Error_Consistent check (17 checks) | landed | cargo test -p Build |
 | 93c361a9147c | Shared/Store/Model/Keys.md | SPIKE-Family slice 4: Terminal converted to Family! (third family; manual Terminal rows/loops removed from Check::Defaults/Run, Keys::Collect, Eval arm) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | a27be8a25ef7 | Shared/Store/Model/Keys.md | Tuple: Store::Keys (Keys table, Collect from Capability/Composition/Route/Reducer/Feature/Check/Requirement/Subscription/Elements, unique check, Keys::Collect reducer, Keys.md projection) + REPL keys [family] | landed | cargo test -p Build |
@@ -777,6 +783,7 @@ digest: `78648fd9307627fd77cb0ccd965dfa4cca0f19b879a27abca494e1cd721773df`
 | 63a4c8c0cdd1 | Shared/Store/Source/Projector.rs | Correct Projector: declarative Projections! table (Element -> File: Recipe) + uniform Render; no hand-written match Element | landed | cargo test -p Build |
 | 67a803aa9f90 | Shared/Store/Source/Projector.rs | SPIKE-Boundary slice 1: Store::Boundary { Service, Channels, Proxies, Schemas, Holes } derived from Service/Channel/Proxy/Schema; REPL boundary <Service>; Projector Recipe::Replay (Replay.md recipe) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 78c43ba71746 | Shared/Store/Source/Projector.rs | SPIKE-PerElementChanges slice 2: Model::Schemas + Model::Conditions renderers and recipes; store project Rest succeeds; Rest/Model/Changes.md rendered (22 rows) | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 8b6ee5a31dc0 | Shared/Store/Source/Projector.rs | SPIKE-SelectionProjection slice 1: projection receipt Output digest includes the active selection digest (Composition+Destination) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | c28b1fe6ac87 | Shared/Store/Source/Projector.rs | Projector reduction: filesystem-discovered Elements and Model files; recipes for all Model renderers (Compositions, Manifests, Machines, States, Touches, Subscriptions, Selections, ...) | landed | cargo test -p Build |
 | d72f2fcaac2a | Shared/Store/Source/Projector.rs | Cargo-powered reduction: Elements discovered from [workspace] members in Cargo.toml (crate dirs with Model/); Recipes! macro single-source enum+Recipe_Of; no Location table | landed | cargo test -p Build |
 | edee966698a1 | Shared/Store/Source/Projector.rs | Projector reduction: Elements discovered from Element/*/Model and Shared/Store/Model; Model/*.md stems select recipes (no hand-written Projections! table) | landed | cargo test -p Build |

@@ -115,6 +115,20 @@ pub fn Write_Rows<T:Serialize>(
 		Validate(Store, Each)?;
 	}
 
+	// Two rows with the same key would silently overwrite one another: refused
+	// before the write transaction opens.
+	let mut Seen:std::collections::BTreeSet<String> = std::collections::BTreeSet::new();
+
+	for Each in Rows {
+		let At = Key(Each);
+
+		if !Seen.insert(At.clone()) {
+			return Err(format!(
+				"duplicate key `{At}`: a family table holds one row per key"
+			));
+		}
+	}
+
 	let Inner = crate::Open::Write(Store)?;
 
 	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;

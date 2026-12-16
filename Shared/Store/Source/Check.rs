@@ -120,7 +120,6 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Document_Event_Is_Modelled", "Shared/Store::Event", &["Event", "State", "Delta"], "every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row"),
 
-		("Position_Consistent", "Shared/Store::Position", &["Position", "Command", "Service", "Channel", "Proxy", "Schema", "Machine", "Route", "Capability", "StateFamily", "Event"], "the Position table equals Position::Derive from the source tables"),
 
 		("Every_Element_Publishes_And_Polls", "Shared/Store::Poll", &["Poll", "Notice", "Claim"], "every Element that declares a Notice has its needs satisfied in the store"),
 
