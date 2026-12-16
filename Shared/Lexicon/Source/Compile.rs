@@ -9,7 +9,7 @@
 //!
 //! The lexicon declarations live in ordinary Rust files (`L! { ... }`), so
 //! the compiler starts from the lossless CST the rest of Factory uses. One
-//! path reads both the shared definition and each Element's local lexemes.
+//! path reads both the shared definition and each crate's local lexemes.
 //!
 //! ## What it refuses
 //!

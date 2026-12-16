@@ -30,6 +30,8 @@ use Lexicon::Table::Table;
 
 use crate::Expand;
 
+use crate::Provider::{Empty, Provider};
+
 /// What one expansion pass did.
 #[derive(Debug, Default)]
 pub struct Summary {
@@ -49,6 +51,16 @@ pub fn Out(
 	Authored:&Path,
 	Out:&Path,
 	Roots:&[&str],
+) -> Result<Summary, String> {
+	Out_With(Authored, Out, Roots, &Empty)
+}
+
+/// Expand an authored tree with a build-time provider.
+pub fn Out_With(
+	Authored:&Path,
+	Out:&Path,
+	Roots:&[&str],
+	Provider:&dyn Provider,
 ) -> Result<Summary, String> {
 	let mut Summary = Summary::default();
 
@@ -86,7 +98,7 @@ pub fn Out(
 				let Tables:Vec<Table> =
 					Local.get(&Crate_Root).cloned().unwrap_or_default();
 
-				let Expanded = Expand::Fn(&Source, &Tables, &Text)?;
+				let Expanded = Expand::With(&Source, &Tables, &Text, Provider)?;
 
 				let Is_Root = Roots.iter().any(|Each| *Each == Relative_Text);
 

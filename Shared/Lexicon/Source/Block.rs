@@ -8,7 +8,7 @@
 //!
 //! ## Why it exists
 //!
-//! The same grammar declares the shared lexicon and each Element's local
+//! The same grammar declares the shared lexicon and each crate's local
 //! lexemes. Parsing it from rowan token pieces keeps the definition language
 //! independent of any Rust AST crate.
 //!

@@ -5,13 +5,14 @@
 //! Each test expands one authored snippet with `Factory::Expand` and checks
 //! the generated source: the lexeme call is gone, the ordinary Rust chain is
 //! present, the lexeme imports are pruned, and local lexemes resolve against
-//! their Element's `L! { local ... }` block.
+//! their crate's `L! { local ... }` block.
 //!
 //! ## Why it exists
 //!
 //! The generated `.rs` is the product; a shape that expands to the wrong
 //! chain, or a file that keeps a lexeme import, is a compile failure in the
-//! generated tree. These tests pin the expansion text and the reference table.
+//! generated tree. These tests pin the expansion text, the reference table,
+//! the generic declaration parser and the build-time provider hook.
 
 #![allow(
 	non_snake_case,
@@ -23,6 +24,20 @@
 )]
 
 use Factory::Expand;
+
+use Lexicon::Piece::{Leaf, Piece};
+
+struct Flags;
+
+impl Factory::Provider::Provider for Flags {
+	fn Resolve(&self, Key:&str) -> Result<Option<Vec<Piece>>, String> {
+		match Key {
+			"enabled" => Ok(Some(vec![Piece::Leaf(Leaf::Ident("true"))])),
+
+			_ => Ok(None),
+		}
+	}
+}
 
 fn Expand_Only(Source:&str) -> String {
 	Expand::Fn(Source, &[], "test.rs").expect("expansion")
@@ -94,7 +109,7 @@ pub(crate) use V;
 
 	let Local = Factory::Local::Fn(Local_Source).expect("local lexemes");
 
-	let Source = r#"use crate::{Host::VineHost, Template::V, dev_log};
+	let Source = r#"use crate::{Runtime::Host, Template::V, dev_log};
 
 fn f(Parameter:&serde_json::Value) -> &str {
 	V!(Alias_Text(Parameter, "channel", "name", "?"))
@@ -134,4 +149,73 @@ fn reference_is_derived_from_the_tables() {
 	assert!(Reference.contains("T!(Digest(Prior, Key))"), "{Reference}");
 
 	assert!(Reference.contains("Atom: Key(Key), First, Texted"), "{Reference}");
+}
+
+#[test]
+fn provider_bind_resolves_at_build_time() {
+	let Source = r#"//! doc
+use Factory::T;
+
+fn f() -> bool {
+	T!(Bind("enabled"))
+}
+"#;
+
+	let Out = Factory::Expand::With(Source, &[], "test.rs", &Flags)
+		.expect("expansion");
+
+	assert!(!Out.contains("T!("), "{Out}");
+
+	assert!(Out.contains("true"), "{Out}");
+}
+
+#[test]
+fn missing_provider_bind_refuses_by_key() {
+	let Source = r#"fn f() -> bool {
+	T!(Bind("absent"))
+}
+"#;
+
+	let Why = Factory::Expand::With(Source, &[], "test.rs", &Flags)
+		.expect_err("missing bind must refuse");
+
+	assert!(Why.contains("no provider value"), "{Why}");
+
+	assert!(Why.contains("absent"), "{Why}");
+}
+
+#[test]
+fn declaration_parses_kind_name_and_fields() {
+	let Source = r#"
+Declare! {
+	Flag Alpha {
+		Enabled: "yes",
+		Count: 3,
+	}
+}
+"#;
+
+	let Rows = Factory::Declaration::All(Source).expect("declarations");
+
+	assert_eq!(Rows.len(), 1, "{Rows:?}");
+
+	let One = &Rows[0];
+
+	assert_eq!(One.Kind, "Flag");
+
+	assert_eq!(One.Name, "Alpha");
+
+	assert_eq!(
+		One.Field,
+		vec![
+			Factory::Declaration::Binding {
+				Name:String::from("Enabled"),
+				Value:String::from("\"yes\""),
+			},
+			Factory::Declaration::Binding {
+				Name:String::from("Count"),
+				Value:String::from("3"),
+			},
+		]
+	);
 }

@@ -1,15 +1,16 @@
-//! # Factory::Local: an Element's local lexemes
+//! # Factory::Local: a crate's local lexemes
 //!
 //! ## What this is
 //!
-//! Reads the `L! { local V ... }` / `L! { local M ... }` blocks out of an
-//! Element's authored source and compiles each into a `Lexicon::Table`.
+//! Reads the `L! { local ... }` blocks out of a crate's authored source and
+//! compiles each into a `Lexicon::Table`.
 //!
 //! ## Why it exists
 //!
-//! Local lexemes live beside the Element that owns them; the expander needs
-//! their tables by macro name without a hand list. One scan of the Element's
-//! authored files is enough.
+//! Local lexemes live beside the crate that owns them; the expander needs
+//! their tables by macro name without a hand list. One scan of the crate's
+//! authored files is enough. The language kernel itself names no crate and no
+//! domain concept.
 //!
 //! ## What it refuses
 //!
