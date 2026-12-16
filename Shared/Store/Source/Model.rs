@@ -53,8 +53,24 @@ pub fn Render(
 	));
 
 	for Row in Rows {
-		let Cells:Vec<String> =
-			Row.iter().map(|Each| Each.replace('|', "\\|")).collect();
+		let Cells:Vec<String> = Row
+			.iter()
+			.map(|Each| {
+				// A cell is one line: collapse embedded whitespace (a
+				// multi-line `when` clause in the pinned source carried CRLF
+				// and tabs into the table and broke every row it touched).
+				let Flat:String = Each
+					.split_whitespace()
+					.collect::<Vec<_>>()
+					.join(" ");
+
+				// Each comma-separated part gets its own line in the cell:
+				// `<br>` is the line break inside a Markdown table cell.
+				Flat.replace(", ", ",<br>")
+					.replace(',', ",<br>")
+					.replace('|', "\\|")
+			})
+			.collect();
 
 		Body.push_str(&format!("| {} |\n", Cells.join(" | ")));
 	}

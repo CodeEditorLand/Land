@@ -3,7 +3,7 @@
 # Land - Changes
 
 revision: `working-tree`
-digest: `b0554a9385636947e46f4f7f17386abd7510e23de80324043ebc99f466964b14`
+digest: `5f5d16f3dc05693edcc9fea8ccc80c83906828f4e75ab66c73eca43037b4ec1b`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
@@ -120,6 +120,7 @@ digest: `b0554a9385636947e46f4f7f17386abd7510e23de80324043ebc99f466964b14`
 | b45e348c0c72 | Element/Maintain/Source/REPL.rs | Position observer: position command (derived vs implemented per family) | landed | cargo test -p Build |
 | b5567768030d | Element/Maintain/Source/REPL.rs | Remove literal quine module/command: the loop is the development process (source -> parse -> AST -> graph -> macros -> crates -> REPL -> land/project -> source), not a code artifact; keep StoreNotice::Source! macro as mechanism | landed | cargo test -p Build |
 | b6bd37b4d46e | Element/Maintain/Source/REPL.rs | Tuple: remove hand-authored Feature::Defaults (features seeded by Feature::Derive from Schema/Capability/Route) + REPL holes (feature type holes, stub routes, uncompiled capabilities) | landed | cargo test -p Build |
+| cb6b8b37c547 | Element/Maintain/Source/REPL.rs | SPIKE-ErrorProbe slice 2: REPL errors [id] exact filter (errors Storage.Corrupt -> 1 contract) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | d2f47d9e7ac7 | Element/Maintain/Source/REPL.rs | Tuple: Store requirements written to Requirement table (shared projection + rows; Test/Model asserts Rail_Coverage row) + REPL checks listing | landed | cargo test -p Store --test Model |
 | da96424efb24 | Element/Maintain/Source/REPL.rs | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | e25ad30aa58c | Element/Maintain/Source/REPL.rs | SPIKE-Journal slice 2 (complete): Replay::Fn state digest over Keys/Change/Selection/Families (replay twice = 71750130...), Model::Replay projection + Replay.md, REPL replay | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -363,6 +364,7 @@ digest: `b0554a9385636947e46f4f7f17386abd7510e23de80324043ebc99f466964b14`
 | bfd0a1619c31 | Model/Changes.md | SPIKE-PerElementChanges slice 4: Element_Changes_Projection_Current check (every Element with Model/ has Model/Changes.md headed for it) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | c8b2c54a0804 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | cc7bb00268ba | Model/Changes.md | SPIKE-Family slices 5-6: Family! optional Projection metadata (Metadata/<proj> in same write txn); Selection and Capability converted (4th/5th families; hand Capability check/loop, Keys push, Eval arm removed) | landed | cargo test -p Store --test Model && cargo test -p Build |
+| cee37432cd12 | Model/Changes.md | SPIKE-ErrorProbe slice 2: REPL errors [id] exact filter (errors Storage.Corrupt -> 1 contract) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | d0b65a34f373 | Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | da55c022492d | Model/Changes.md | SPIKE-StateTransitions slice 1: Transitions::Derive(Store, Family) - candidate rows { From, Event, To: Any, Guard } from StateFamily members + events in the same module; REPL machines <family> | landed | cargo test -p Store --test Model && cargo test -p Build |
 | dc016ec12096 | Model/Changes.md | SPIKE-FactFamilies slice 16: Command converted to Family! (Keys: Summary, Projection commands, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -413,7 +415,7 @@ digest: `b0554a9385636947e46f4f7f17386abd7510e23de80324043ebc99f466964b14`
 | 086038700cf3 | Shared/Store/Model/Changes.md | SPIKE-FactFamilies slice 18: Proxy converted to Family! (Keys: Summary, Projection proxies, Write_With records Scanned/Skipped/Derivation metadata) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 0d292faf7a72 | Shared/Store/Model/Changes.md | SPIKE-FactFamilies slice 13: Rail converted to Family! (Projection rails, Validate id, Touch table kept) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 0fe27ad03e84 | Shared/Store/Model/Changes.md | SPIKE-Journal slice 2 (complete): Replay::Fn state digest over Keys/Change/Selection/Families (replay twice = 71750130...), Model::Replay projection + Replay.md, REPL replay | landed | cargo test -p Store --test Model && cargo test -p Build |
-| 11409a6153fc | Shared/Store/Model/Changes.md | SPIKE-NoticeChain slice 4: Claim::Declare_Notices scans Element/*/Source/Library.rs Notice! blocks; Maintain Claim --All declares them (1 claim: Mountain <- Sky/Pages) | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 11409a6153fc | Shared/Store/Model/Changes.md | SPIKE-ErrorProbe slice 2: REPL errors [id] exact filter (errors Storage.Corrupt -> 1 contract) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 1842825e84be | Shared/Store/Model/Changes.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 19d263480b99 | Shared/Store/Model/Changes.md | SPIKE-EnvAudit slice 2: Env Reader+Verdict (single source walk; Read vs Orphan), REPL env shows verdict+reader; 90 keys, 16 orphans (15 TierSwallow* + NetworkCocoonPort) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 1b50a2a116f2 | Shared/Store/Model/Changes.md | SPIKE-StoreStyle: Write_Rows hashes Rows directly for replacing writes (only appending writes read the table back) - Model test back to 15 s from 102 s | landed | cargo test -p Store --test Model && cargo test -p Build |
@@ -529,7 +531,7 @@ digest: `b0554a9385636947e46f4f7f17386abd7510e23de80324043ebc99f466964b14`
 | 60b501b8fdd6 | Shared/Store/Model/Keys.md | SPIKE-PerElementChanges slice 4: Element_Changes_Projection_Current check (every Element with Model/ has Model/Changes.md headed for it) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 6b9ba087e4f8 | Shared/Store/Model/Keys.md | condense all: projections regenerated from the store | landed | Store::Model::Gate |
 | 712f95e4fc5e | Shared/Store/Model/Keys.md | SPIKE-Family slice 3: Need converted to Family! (second family; manual Need loops removed from Check::Run/Keys::Collect/Check::Defaults); Needs.md projection | landed | cargo test -p Store --test Model && cargo test -p Build |
-| 76f4957c1298 | Shared/Store/Model/Keys.md | SPIKE-NoticeChain slice 4: Claim::Declare_Notices scans Element/*/Source/Library.rs Notice! blocks; Maintain Claim --All declares them (1 claim: Mountain <- Sky/Pages) | landed | cargo test -p Store --test Model && cargo test -p Build |
+| 76f4957c1298 | Shared/Store/Model/Keys.md | SPIKE-ErrorProbe slice 2: REPL errors [id] exact filter (errors Storage.Corrupt -> 1 contract) | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 7afad1324ee1 | Shared/Store/Model/Keys.md | Tuple: Keys_Consistent check (Keys table == Keys::Collect) + REPL diff reports key drift + REPL eval <key> (value behind Element name or Family/Id) + Test/Model collects keys before Check::Run | landed | cargo test -p Build |
 | 7be719468d3d | Shared/Store/Model/Keys.md | SPIKE-Family slice 8: Family! per-field attributes (#[serde(default)]); Feature converted (7th family; cross-table Validate over Capability/Reducer/Schema/Rail/Check; hand Feature_Consistent row/loop, Keys push, Eval arm removed); Route slice verified | landed | cargo test -p Store --test Model && cargo test -p Build |
 | 87a4268b977b | Shared/Store/Model/Keys.md | SPIKE-EvalDerivation slice 2: Manifest/<composition> and Feature/<id> derived keys (Rows_Digest for families outside Family::All) | landed | cargo test -p Store --test Model && cargo test -p Build |

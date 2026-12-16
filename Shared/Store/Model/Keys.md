@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `7bdc45378d37f0b57d1a84e2f6cd837b9e70183adafe52f53fce73ed4762992d`
+digest: `a6fdf1f0de4b2b885f0b7acebbc40a97c4d59dc8d97bbf5ff3ce59510993da95`
 
 | Family | Id | Source |
 |---|---|---|
@@ -89,7 +89,7 @@ digest: `7bdc45378d37f0b57d1a84e2f6cd837b9e70183adafe52f53fce73ed4762992d`
 | Feature | Window | Feature |
 | Flag | land_cap_command_relay | Subscription |
 | Flag | land_cap_window | Subscription |
-| Keybinding | 0@e3b0c44298fc | Keybinding |
+| Keybinding | 179@cc6a7f57a795 | Keybinding |
 | Menu | 0@e3b0c44298fc | Menu |
 | Need | ast-grep | Need |
 | Policy | 1@c611981fab98 | Policy |
