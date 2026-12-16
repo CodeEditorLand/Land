@@ -9,6 +9,8 @@
 //!
 //! Declared through `Family!` (`Projection: "turns"`).
 
+use Factory::T;
+
 crate::Family! {
 
 	Turn,
@@ -149,8 +151,7 @@ pub fn Export(Store:&std::path::Path, Session:&str) -> Result<String, String> {
 
 	for Each in Read(Store)?.into_iter().filter(|Each| Each.Session == Session)
 	{
-		let Line =
-			serde_json::to_string(&Each).map_err(|Each| format!("{Each}"))?;
+		let Line = T!(Try(serde_json::to_string(&Each)))?;
 
 		Out.push_str(&Line);
 

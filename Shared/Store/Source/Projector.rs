@@ -22,6 +22,7 @@
 
 use std::path::{Path, PathBuf};
 
+use Factory::T;
 use rayon::prelude::*;
 
 use crate::Model;
@@ -370,9 +371,9 @@ pub fn Fn(
 	for Entry in std::fs::read_dir(&ModelDir)
 		.map_err(|Each| format!("{}: {Each}", ModelDir.display()))?
 	{
-		let At = Entry.map_err(|Each| format!("{Each}"))?.path();
+		let At = T!(Try(Entry))?.path();
 
-		if At.extension().and_then(|Each| Each.to_str()) != Some("md") {
+		if T!(Extension(At)) != Some("md") {
 			continue;
 		}
 

@@ -20,6 +20,7 @@
 
 use std::path::Path;
 
+use Factory::T;
 use redb::ReadableDatabase;
 
 use crate::{Ask, Claim, Publish, Service, Table};
@@ -84,14 +85,17 @@ fn Load_Inner(Store:&Path) -> Result<Type, String> {
 
 	let Inner = crate::Open::Read(Store)?;
 
-	let Read = Inner.begin_read().map_err(|Each| format!("{Each}"))?;
+	let Read = T!(Try(Inner.begin_read()))?;
 
 	let Rows = crate::Rows::Bytes(&Read, Table::Service)?;
 
 	let mut Services:Vec<Service::Type> =
 		crate::Rows::Parse(Rows, |Key, Bytes| {
-			serde_json::from_slice(Bytes)
-				.map_err(|Problem| format!("service `{}`: {Problem}", Key))
+			T!(Spanned(
+				serde_json::from_slice(Bytes),
+				"service `{}`: {}",
+				Key
+			))
 		})?;
 
 	Services.sort_by(|A, B| A.Key().cmp(&B.Key()));
