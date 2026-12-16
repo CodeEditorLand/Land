@@ -14,6 +14,8 @@
 //!
 //! - A reference without an id, a source or a family.
 
+use FactoryMacro::T;
+
 Family! {
 
 	Reference,
@@ -61,7 +63,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Source:String::from(Source),
 
-			Concepts:Concepts.iter().map(|Each| Each.to_string()).collect(),
+			Concepts:T!(Texted_List(Concepts)),
 
 			Family:String::from(Family),
 		}
