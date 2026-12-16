@@ -15,6 +15,7 @@ crate::Family! {
 	Title: "Sessions",
 	Projection: "sessions",
 	Keys: None,
+	Append: true,
 	Fields {
 		Id: String,
 		Started: String,
@@ -46,7 +47,7 @@ pub fn Ensure(
 
 	Selection:&str,
 ) -> Result<Type, String> {
-	let mut Rows = Read(Store).unwrap_or_default();
+	let Rows = Read(Store).unwrap_or_default();
 
 	if let Some(One) = Rows.iter().find(|Each| Each.Id == Id) {
 		return Ok(One.clone());
@@ -64,9 +65,7 @@ pub fn Ensure(
 		Selection:Selection.to_string(),
 	};
 
-	Rows.push(One.clone());
-
-	Write(Store, &Rows)?;
+	Write(Store, &[One.clone()])?;
 
 	Ok(One)
 }

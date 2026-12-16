@@ -16,6 +16,7 @@ crate::Family! {
 	Title: "Turns",
 	Projection: "turns",
 	Keys: None,
+	Append: true,
 	Fields {
 		Session: String,
 		Seq: u64,
@@ -110,11 +111,7 @@ pub fn Record(
 		Verdict:Verdict.to_string(),
 	};
 
-	let mut Rows = Read(Store).unwrap_or_default();
-
-	Rows.push(One.clone());
-
-	Write(Store, &Rows)?;
+	Write(Store, &[One.clone()])?;
 
 	Ok(One)
 }

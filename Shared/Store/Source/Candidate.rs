@@ -114,6 +114,47 @@ pub fn Propose(
 	Ok(One)
 }
 
+/// Admit one candidate with its provenance: the tool that reviewed it and
+/// the input/output digests observed at admission. An admitted candidate
+/// without provenance is refused by `Candidate_Admitted_Has_Digests`.
+pub fn Admit(
+	Store:&std::path::Path,
+
+	Id:&str,
+
+	Tool:&str,
+
+	Input:&str,
+
+	Output:&str,
+) -> Result<Type, String> {
+	if Tool.is_empty() || Input.is_empty() || Output.is_empty() {
+		return Err(String::from(
+			"admission needs a tool, an input digest and an output digest",
+		));
+	}
+
+	let mut Rows = Read(Store)?;
+
+	let Some(Index) = Rows.iter().position(|Each| Each.Id == Id) else {
+		return Err(format!("candidate `{Id}` is absent"));
+	};
+
+	Rows[Index].Status = String::from("Admitted");
+
+	Rows[Index].Tool = Tool.to_string();
+
+	Rows[Index].Input = Input.to_string();
+
+	Rows[Index].Output = Output.to_string();
+
+	let One = Rows[Index].clone();
+
+	Write(Store, &Rows)?;
+
+	Ok(One)
+}
+
 /// Move one candidate to a new status (`Admitted`, `Refused`, `Retired`);
 /// returns the row. Admission is a separate actor's act, recorded here.
 pub fn Transition(

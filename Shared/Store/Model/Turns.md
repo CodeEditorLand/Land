@@ -3,7 +3,7 @@
 # Store - Turns
 
 revision: `working-tree`
-digest: `8aad3815f741392532c261f4f96e89551be9ba5dbc9e497630066c4350082fc4`
+digest: `df2f1fdcbe349e4d57a20f7acafa9359f677892a58b182562b8d18c4e8b7c018`
 
 | Session | Seq | Side | Form | Args | Input_Digest | Output_Digest | Output | Wrote | Verdict |
 |---|---:|---|---|---|---|---|---|---|---|
@@ -64,3 +64,11 @@ digest: `8aad3815f741392532c261f4f96e89551be9ba5dbc9e497630066c4350082fc4`
 | `session-1797396991` | 3 | `Model` | `claim` | `["registerEditorSettingMigration"]` | `0cf42d657300be7c97ad66b17f95db2b84e2204ab767c5bd70ca71732c11474b` | `0cf42d657300be7c97ad66b17f95db2b84e2204ab767c5bd70ca71732c11474b` | - | `[]` | `ok` |
 | `session-1797396991` | 4 | `Model` | `claim` | `["registerSimpleEditorSettingMigration"]` | `2b69692bf9cd5f1871d3466cbdef1761db86b0d48966cb2eab33b2b60fc67d8d` | `2b69692bf9cd5f1871d3466cbdef1761db86b0d48966cb2eab33b2b60fc67d8d` | - | `[]` | `ok` |
 | `session-1797396991` | 5 | `Model` | `review` | `[]` | `9851fb7a8c923610d99fdecd7a2a94f03cf19e718a78ff90c52127c65e7c399f` | `9851fb7a8c923610d99fdecd7a2a94f03cf19e718a78ff90c52127c65e7c399f` | - | `[]` | `ok` |
+| `session-1797397216` | 1 | `Model` | `reduce` | `["Keys::Collect"]` | `9ee1751679fb4330e07bc9fe7ec52210f57b0309612e0f0d8208dab67ad56d09` | `9ee1751679fb4330e07bc9fe7ec52210f57b0309612e0f0d8208dab67ad56d09` | - | `[]` | `ok` |
+| `session-1797397216` | 2 | `Model` | `check` | `[]` | `3d39fc76d5a1c1d98eb35b9614e5e810a81cde5b6bcac400ec7c0f3936deb654` | `3d39fc76d5a1c1d98eb35b9614e5e810a81cde5b6bcac400ec7c0f3936deb654` | - | `[]` | `ok` |
+| `session-1797397268` | 1 | `Model` | `reduce` | `["Keys::Collect"]` | `ffe3b35ef0fcae85631f976a8ccf8015f7a1d9a23f9d49adb2bec0f8de0a3e37` | `ffe3b35ef0fcae85631f976a8ccf8015f7a1d9a23f9d49adb2bec0f8de0a3e37` | - | `[]` | `ok` |
+| `session-1797397268` | 2 | `Model` | `check` | `[]` | `de9f23957fa40b2a94ac94433e4dcb808d74e4b1ede8b1f747dfc18cd75e512e` | `de9f23957fa40b2a94ac94433e4dcb808d74e4b1ede8b1f747dfc18cd75e512e` | - | `[]` | `ok` |
+| `session-1797397311` | 1 | `Model` | `reduce` | `["Position::Derive"]` | `02431e12e871a4e11ee5cd40555aa2a1f9a60e3940f16c8f3010cd32cd18e090` | `02431e12e871a4e11ee5cd40555aa2a1f9a60e3940f16c8f3010cd32cd18e090` | - | `[]` | `ok` |
+| `session-1797397311` | 2 | `Model` | `check` | `[]` | `8da39d630d5dadc3cb5b7cb448c0a695de7af0c90bc0cce4a93ef7104d3c9f66` | `8da39d630d5dadc3cb5b7cb448c0a695de7af0c90bc0cce4a93ef7104d3c9f66` | - | `[]` | `ok` |
+| `session-1797397342` | 1 | `Model` | `reduce` | `["Keys::Collect"]` | `06954395ee242dc8cb24e35d7ec68f5fa41f5cc17e697ce49eb368392471fd6f` | `06954395ee242dc8cb24e35d7ec68f5fa41f5cc17e697ce49eb368392471fd6f` | - | `[]` | `ok` |
+| `session-1797397342` | 2 | `Model` | `check` | `[]` | `3a1639dc464e779fb9ed151e6ce7aeb3f51b32929cb8cc6717558963ed9842f9` | `3a1639dc464e779fb9ed151e6ce7aeb3f51b32929cb8cc6717558963ed9842f9` | - | `[]` | `ok` |

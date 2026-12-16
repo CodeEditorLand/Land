@@ -96,6 +96,28 @@ fn the_tree_path_parser_refuses_odd_modules() {
 }
 
 #[test]
+fn the_port_emits_tokens() {
+	let Port = Store::Port::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Procedure/Assembly")
+		.expect("the assembly port");
+
+	let Text = Store::Emit::Port(&Port).expect("emits the port tokens");
+
+	for Expected in [
+		"pub const PORT",
+		"Procedure/Assembly",
+		"pub const LIFECYCLE",
+		"pub const HOOKS",
+		"pub const TRANSITIONS",
+		"hook:retire",
+		"Retired",
+	] {
+		assert!(Text.contains(Expected), "missing `{Expected}` in:\n{Text}");
+	}
+}
+
+#[test]
 fn the_closure_refuses_unknown_roots() {
 	let Capabilities = Store::Capability::Defaults();
 

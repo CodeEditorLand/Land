@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `8c7e4ee2336f0213ca7b1246406f4b9608f7c7240cef7d1e484b748c0d78f885`
+digest: `1a7a97c39b86e7b1dd4546d21b266b5831df16e1df6d1e8b833e3e416c9540a0`
 
 | Family | Id | Source |
 |---|---|---|
@@ -390,31 +390,23 @@ digest: `8c7e4ee2336f0213ca7b1246406f4b9608f7c7240cef7d1e484b748c0d78f885`
 | `Mined` | `connect` | `Mined` |
 | `Mined` | `constObservable` | `Mined` |
 | `Mined` | `copyObject` | `Mined` |
-| `Mined` | `create` | `Mined` |
-| `Mined` | `createById` | `Mined` |
 | `Mined` | `createChatMementoKey` | `Mined` |
-| `Mined` | `createCommandUri` | `Mined` |
 | `Mined` | `createDecoration` | `Mined` |
 | `Mined` | `createDecorator` | `Mined` |
 | `Mined` | `createElementNS` | `Mined` |
-| `Mined` | `createFileSystemProviderError` | `Mined` |
-| `Mined` | `createHash` | `Mined` |
-| `Mined` | `createKey` | `Mined` |
 | `Mined` | `createMarkdownCommandLink` | `Mined` |
-| `Mined` | `createModel` | `Mined` |
 | `Mined` | `createOverlayWidget` | `Mined` |
 | `Mined` | `createProxyIdentifier` | `Mined` |
-| `Mined` | `createQuickPick` | `Mined` |
 | `Mined` | `createSchema` | `Mined` |
-| `Mined` | `createSession` | `Mined` |
 | `Mined` | `createStateSpriteSources` | `Mined` |
-| `Mined` | `createTerminal` | `Mined` |
-| `Mined` | `createTextNode` | `Mined` |
 | `Mined` | `createTrustedTypesPolicy` | `Mined` |
+| `Mined` | `createWorkbenchDialogOptions` | `Mined` |
 | `Mined` | `denyAll` | `Mined` |
 | `Mined` | `derivedOpts` | `Mined` |
 | `Mined` | `devContainersCliOptions` | `Mined` |
 | `Mined` | `digest` | `Mined` |
+| `Mined` | `doPositionOverlay` | `Mined` |
+| `Mined` | `enable` | `Mined` |
 | `Mined` | `exact` | `Mined` |
 | `Mined` | `execCommand` | `Mined` |
 | `Mined` | `executeEdits` | `Mined` |
@@ -431,6 +423,7 @@ digest: `8c7e4ee2336f0213ca7b1246406f4b9608f7c7240cef7d1e484b748c0d78f885`
 | `Mined` | `getBreakpoints` | `Mined` |
 | `Mined` | `getButtonStyles` | `Mined` |
 | `Mined` | `getChannel` | `Mined` |
+| `Mined` | `getConfiguration` | `Mined` |
 | `Mined` | `getContext` | `Mined` |
 | `Mined` | `getContextKeyValue` | `Mined` |
 | `Mined` | `getCredential` | `Mined` |
@@ -439,6 +432,7 @@ digest: `8c7e4ee2336f0213ca7b1246406f4b9608f7c7240cef7d1e484b748c0d78f885`
 | `Mined` | `getElementsByTagName` | `Mined` |
 | `Mined` | `getInputBoxStyle` | `Mined` |
 | `Mined` | `getMetadataObject` | `Mined` |
+| `Mined` | `getNumber` | `Mined` |
 | `Mined` | `getPropertyValue` | `Mined` |
 | `Mined` | `getProviders` | `Mined` |
 | `Mined` | `getSessions` | `Mined` |
@@ -452,8 +446,11 @@ digest: `8c7e4ee2336f0213ca7b1246406f4b9608f7c7240cef7d1e484b748c0d78f885`
 | `Mined` | `initialize` | `Mined` |
 | `Mined` | `input` | `Mined` |
 | `Mined` | `inspect` | `Mined` |
+| `Mined` | `invalid` | `Mined` |
 | `Mined` | `isEqualTo` | `Mined` |
 | `Mined` | `layoutChange` | `Mined` |
+| `Mined` | `length` | `Mined` |
+| `Mined` | `logAction` | `Mined` |
 | `Mined` | `logToConsole` | `Mined` |
 | `Mined` | `lookupKeybinding` | `Mined` |
 | `Mined` | `markMilestone` | `Mined` |
@@ -472,6 +469,7 @@ digest: `8c7e4ee2336f0213ca7b1246406f4b9608f7c7240cef7d1e484b748c0d78f885`
 | `Mined` | `onNotification` | `Mined` |
 | `Mined` | `onState` | `Mined` |
 | `Mined` | `oneOf` | `Mined` |
+| `Mined` | `openAgentsWindow` | `Mined` |
 | `Mined` | `openCodeEditor` | `Mined` |
 | `Mined` | `openNewSession` | `Mined` |
 | `Mined` | `openSearch` | `Mined` |
@@ -480,8 +478,10 @@ digest: `8c7e4ee2336f0213ca7b1246406f4b9608f7c7240cef7d1e484b748c0d78f885`
 | `Mined` | `postMessage` | `Mined` |
 | `Mined` | `postNotebookMessage` | `Mined` |
 | `Mined` | `prepare` | `Mined` |
+| `Mined` | `progress` | `Mined` |
 | `Mined` | `prompt` | `Mined` |
 | `Mined` | `publicLogError2` | `Mined` |
+| `Mined` | `publishRootTransientValues` | `Mined` |
 | `Mined` | `readDragData` | `Mined` |
 | `Mined` | `record` | `Mined` |
 | `Mined` | `refresh` | `Mined` |
@@ -571,6 +571,7 @@ digest: `8c7e4ee2336f0213ca7b1246406f4b9608f7c7240cef7d1e484b748c0d78f885`
 | `Reducer` | `Feature::Derive` | `Reducer` |
 | `Reducer` | `Keys::Collect` | `Reducer` |
 | `Reducer` | `Manifest::Derive_From_Rails` | `Reducer` |
+| `Reducer` | `Position::Derive` | `Reducer` |
 | `Reducer` | `Rail::Reduce` | `Reducer` |
 | `Reducer` | `Rest/Model` | `Reducer` |
 | `Reducer` | `Rest/Scan` | `Reducer` |
@@ -625,15 +626,6 @@ digest: `8c7e4ee2336f0213ca7b1246406f4b9608f7c7240cef7d1e484b748c0d78f885`
 | `Route` | `workbench.action.openWalkthrough` | `Route` |
 | `Route` | `workbench.action.reloadWindow` | `Route` |
 | `Selection` | `Active` | `Selection` |
-| `Session` | `session-1797393846` | `Session` |
-| `Session` | `session-1797393867` | `Session` |
-| `Session` | `session-1797394042` | `Session` |
-| `Session` | `session-1797396376` | `Session` |
-| `Session` | `session-1797396390` | `Session` |
-| `Session` | `session-1797396782` | `Session` |
-| `Session` | `session-1797396842` | `Session` |
-| `Session` | `session-1797396862` | `Session` |
-| `Session` | `session-1797396991` | `Session` |
 | `State` | `0@e3b0c44298fc` | `State` |
 | `StateFamily` | `356@edfd8c1d4714` | `StateFamily` |
 | `Substitution` | `Rest-Command-Scan` | `Substitution` |
@@ -884,60 +876,3 @@ digest: `8c7e4ee2336f0213ca7b1246406f4b9608f7c7240cef7d1e484b748c0d78f885`
 | `Tree` | `workingCopy` | `Tree` |
 | `Tree` | `workspace` | `Tree` |
 | `Tree` | `workspaces` | `Tree` |
-| `Turn` | `session-1797393846#1` | `Turn` |
-| `Turn` | `session-1797393846#2` | `Turn` |
-| `Turn` | `session-1797393867#1` | `Turn` |
-| `Turn` | `session-1797394042#1` | `Turn` |
-| `Turn` | `session-1797396376#1` | `Turn` |
-| `Turn` | `session-1797396376#2` | `Turn` |
-| `Turn` | `session-1797396376#3` | `Turn` |
-| `Turn` | `session-1797396390#1` | `Turn` |
-| `Turn` | `session-1797396390#10` | `Turn` |
-| `Turn` | `session-1797396390#11` | `Turn` |
-| `Turn` | `session-1797396390#12` | `Turn` |
-| `Turn` | `session-1797396390#13` | `Turn` |
-| `Turn` | `session-1797396390#14` | `Turn` |
-| `Turn` | `session-1797396390#15` | `Turn` |
-| `Turn` | `session-1797396390#16` | `Turn` |
-| `Turn` | `session-1797396390#2` | `Turn` |
-| `Turn` | `session-1797396390#3` | `Turn` |
-| `Turn` | `session-1797396390#4` | `Turn` |
-| `Turn` | `session-1797396390#5` | `Turn` |
-| `Turn` | `session-1797396390#6` | `Turn` |
-| `Turn` | `session-1797396390#7` | `Turn` |
-| `Turn` | `session-1797396390#8` | `Turn` |
-| `Turn` | `session-1797396390#9` | `Turn` |
-| `Turn` | `session-1797396782#1` | `Turn` |
-| `Turn` | `session-1797396782#10` | `Turn` |
-| `Turn` | `session-1797396782#11` | `Turn` |
-| `Turn` | `session-1797396782#2` | `Turn` |
-| `Turn` | `session-1797396782#3` | `Turn` |
-| `Turn` | `session-1797396782#4` | `Turn` |
-| `Turn` | `session-1797396782#5` | `Turn` |
-| `Turn` | `session-1797396782#6` | `Turn` |
-| `Turn` | `session-1797396782#7` | `Turn` |
-| `Turn` | `session-1797396782#8` | `Turn` |
-| `Turn` | `session-1797396782#9` | `Turn` |
-| `Turn` | `session-1797396842#1` | `Turn` |
-| `Turn` | `session-1797396842#2` | `Turn` |
-| `Turn` | `session-1797396842#3` | `Turn` |
-| `Turn` | `session-1797396862#1` | `Turn` |
-| `Turn` | `session-1797396862#10` | `Turn` |
-| `Turn` | `session-1797396862#11` | `Turn` |
-| `Turn` | `session-1797396862#12` | `Turn` |
-| `Turn` | `session-1797396862#13` | `Turn` |
-| `Turn` | `session-1797396862#14` | `Turn` |
-| `Turn` | `session-1797396862#15` | `Turn` |
-| `Turn` | `session-1797396862#2` | `Turn` |
-| `Turn` | `session-1797396862#3` | `Turn` |
-| `Turn` | `session-1797396862#4` | `Turn` |
-| `Turn` | `session-1797396862#5` | `Turn` |
-| `Turn` | `session-1797396862#6` | `Turn` |
-| `Turn` | `session-1797396862#7` | `Turn` |
-| `Turn` | `session-1797396862#8` | `Turn` |
-| `Turn` | `session-1797396862#9` | `Turn` |
-| `Turn` | `session-1797396991#1` | `Turn` |
-| `Turn` | `session-1797396991#2` | `Turn` |
-| `Turn` | `session-1797396991#3` | `Turn` |
-| `Turn` | `session-1797396991#4` | `Turn` |
-| `Turn` | `session-1797396991#5` | `Turn` |
