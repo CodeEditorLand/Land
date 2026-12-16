@@ -131,4 +131,3 @@ L! {
 
 	shape Context(Value, Message) = Value |> Context(Message);
 }
-
