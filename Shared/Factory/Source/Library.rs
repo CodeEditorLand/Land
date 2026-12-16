@@ -98,7 +98,6 @@ mod Test;
 // String policy; an Element that uses anyhow or a typed error declares its own
 // `Context`.
 L! {
-
 	// --- granular atoms: one step each -------------------------------------
 	atom Key(Key) = quote { #Input.get(#Key) };
 

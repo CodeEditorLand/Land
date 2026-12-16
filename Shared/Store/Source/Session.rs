@@ -90,7 +90,9 @@ pub fn Ensure(
 /// One row is written (the table is append-mode), not the whole transcript.
 pub fn Finish(
 	Store:&std::path::Path,
+
 	Id:&str,
+
 	Ended:&str,
 ) -> Result<(), String> {
 	let Rows = Read(Store).unwrap_or_default();

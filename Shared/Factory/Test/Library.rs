@@ -387,6 +387,7 @@ fn a_crate_can_have_its_own_lexicon() {
 
 		L! {
 			local
+
 			atom Key(Key) = quote { #Input.get(#Key) };
 
 			atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
@@ -412,6 +413,7 @@ fn a_named_local_lexicon_uses_its_own_macro() {
 
 		L! {
 			local V
+
 			atom Key(Key) = quote { #Input.get(#Key) };
 
 			atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
@@ -437,6 +439,7 @@ fn a_local_shape_folds_into_another_shape() {
 
 		L! {
 			local
+
 			atom Key(Key) = quote { #Input.get(#Key) };
 
 			atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };

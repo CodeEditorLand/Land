@@ -41,19 +41,12 @@ fn Fold(Source:&str, Name:&str) -> Result<Stream, String> {
 fn a_shape_folds_into_a_shape() {
 	let Source = r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
-
 		atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
-
 		atom Or(Fallback) = quote { #Input.unwrap_or(#Fallback) };
-
 		atom Genic = quote { #Input.to_string() };
-
 		shape Texted(Value, Key, Fallback) = Value |> Key(Key) |> Texted |> Or(Fallback);
-
 		shape Flat(Value, Key, Fallback) = Value |> Key(Key) |> Texted |> Or(Fallback) |> Genic;
-
 		shape Folded(Value, Key, Fallback) = Value |> Texted(Key, Fallback) |> Genic;
-
 	"#;
 
 	let Flat = Fold(Source, "Flat").expect("flat folds");
@@ -67,15 +60,10 @@ fn a_shape_folds_into_a_shape() {
 fn a_then_pipe_folds_like_the_bar_pipe() {
 	let Source = r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
-
 		atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
-
 		atom Or(Fallback) = quote { #Input.unwrap_or(#Fallback) };
-
 		shape Bar(Value, Key, Fallback) = Value |> Key(Key) |> Texted |> Or(Fallback);
-
 		shape Then_(Value, Key, Fallback) = Value Then Key(Key) Then Texted Then Or(Fallback);
-
 	"#;
 
 	let Bar = Fold(Source, "Bar").expect("bar folds");
@@ -89,11 +77,8 @@ fn a_then_pipe_folds_like_the_bar_pipe() {
 fn a_cycle_is_refused_by_path() {
 	let Source = r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
-
 		shape A(X) = X |> B;
-
 		shape B(X) = X |> A;
-
 	"#;
 
 	let Why = Fold(Source, "A").expect_err("refused");
