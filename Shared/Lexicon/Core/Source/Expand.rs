@@ -21,6 +21,8 @@
 //! - Trailing tokens after a pipe.
 
 
+use proc_macro2::Span;
+
 use crate::{
 	Block::Arguments,
 	Cursor,
@@ -33,8 +35,8 @@ use crate::{
 pub fn Fn(Table:&Table, Input:&[Piece]) -> Result<Vec<Piece>, String> {
 	let Input = Normalize(Input);
 
-	if let Some((Name, Argument)) = Call_Form(&Input) {
-		return Call(Table, &Name, &Argument);
+	if let Some((Name, Span, Argument)) = Call_Form(&Input) {
+		return Call(Table, &Name, Span, &Argument);
 	}
 
 	match Split_Pipe(&Input) {
@@ -50,10 +52,19 @@ pub fn Fn(Table:&Table, Input:&[Piece]) -> Result<Vec<Piece>, String> {
 }
 
 /// Parse `Name(Arg, ...)` when the whole input is one call.
-fn Call_Form(Input:&[Piece]) -> Option<(String, Vec<Vec<Piece>>)> {
+fn Call_Form(Input:&[Piece]) -> Option<(String, Span, Vec<Vec<Piece>>)> {
 	let mut Cursor = Cursor::Struct::New(Input);
 
 	let Name = Cursor.Peek_Ident()?.to_string();
+
+	let Span = Input
+		.iter()
+		.find_map(|Each| match Each {
+			Piece::Leaf(Leaf) if Leaf.Kind == Kind::Ident => Some(Leaf.Span),
+
+			_ => None,
+		})
+		.unwrap_or_else(proc_macro2::Span::call_site);
 
 	Cursor.Next();
 
@@ -67,7 +78,7 @@ fn Call_Form(Input:&[Piece]) -> Option<(String, Vec<Vec<Piece>>)> {
 		return None;
 	}
 
-	Some((Name, Arguments(&Group.Pieces)))
+	Some((Name, Span, Arguments(&Group.Pieces)))
 }
 
 /// Expand one named shape call.
@@ -75,6 +86,8 @@ fn Call(
 	Table:&Table,
 
 	Name:&str,
+
+	Span:Span,
 
 	Argument:&[Vec<Piece>],
 ) -> Result<Vec<Piece>, String> {
@@ -106,7 +119,7 @@ fn Call(
 		.map(|(Parameter, Value)| (Parameter.clone(), Normalize(Value)))
 		.collect();
 
-	Ok(Substitute(&Shape.Template, &[], &Pairs))
+	Ok(Substitute(&Shape.Template, &[], &Pairs, Some(Span)))
 }
 
 /// Find the first top-level `|>` or `Then`.
@@ -161,7 +174,7 @@ fn Pipe(
 				.map(|(Parameter, Value)| (Parameter.clone(), Normalize(Value)))
 				.collect();
 
-			Accumulator = Substitute(&Atom.Template, &Accumulator, &Pairs);
+			Accumulator = Substitute(&Atom.Template, &Accumulator, &Pairs, Some(Step.Span));
 		} else if let Some(Shape) =
 			Table.Shape.iter().find(|Each| Each.Name == Step.Name)
 		{
@@ -185,7 +198,7 @@ fn Pipe(
 				Pairs.push((Parameter.clone(), Normalize(Value)));
 			}
 
-			Accumulator = Substitute(&Shape.Template, &[], &Pairs);
+			Accumulator = Substitute(&Shape.Template, &[], &Pairs, Some(Step.Span));
 		} else {
 			let Known_Atom:Vec<&str> =
 				Table.Atom.iter().map(|Each| Each.Name.as_str()).collect();
@@ -210,6 +223,8 @@ fn Pipe(
 struct Step {
 	Name:String,
 
+	Span:Span,
+
 	Argument:Vec<Vec<Piece>>,
 }
 
@@ -220,9 +235,9 @@ fn Parse_Steps(Steps:&[Piece]) -> Result<Vec<Step>, String> {
 	let mut Output = Vec::new();
 
 	loop {
-		let Name = match Cursor.Next() {
+		let (Name, Span) = match Cursor.Next() {
 			Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
-				Leaf.Text.clone()
+				(Leaf.Text.clone(), Leaf.Span)
 			},
 
 			_ => return Err(String::from("expected a pipe step name")),
@@ -244,7 +259,7 @@ fn Parse_Steps(Steps:&[Piece]) -> Result<Vec<Step>, String> {
 			}
 		}
 
-		Output.push(Step { Name, Argument });
+		Output.push(Step { Name, Span, Argument });
 
 		let Is_Bar = Cursor.Peek_Text("|")
 			&& matches!(

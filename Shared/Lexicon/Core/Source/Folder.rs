@@ -21,6 +21,8 @@
 //! - A shape that folds into itself, or deeper than 64.
 
 
+use proc_macro2::Span;
+
 use crate::{
 	Block::{Body, Declaration, Step},
 	Piece::{Delimiter, Group, Kind, Leaf, Normalize, Piece, Trim},
@@ -136,7 +138,7 @@ impl Folder<'_> {
 					.collect();
 
 				Accumulator =
-					Substitute(Template, &Accumulator, &Argument_List);
+					Substitute(Template, &Accumulator, &Argument_List, None);
 			} else if let Some(Folded) =
 				self.Shape.iter().copied().find(|Each| Each.Name == Step.Name)
 			{
@@ -172,7 +174,7 @@ impl Folder<'_> {
 						.push((Parameter.clone(), Argument(Value, Shape)));
 				}
 
-				Accumulator = Substitute(&Template, &[], &Argument_List);
+				Accumulator = Substitute(&Template, &[], &Argument_List, None);
 			} else {
 				return Err(format!(
 					"shape `{}` pipes into unknown atom or shape `{}`",
@@ -197,6 +199,8 @@ pub fn Substitute(
 	Input:&[Piece],
 
 	Argument:&[(String, Vec<Piece>)],
+
+	Stamp:Option<Span>,
 ) -> Vec<Piece> {
 	let mut Output = Vec::new();
 
@@ -241,7 +245,13 @@ pub fn Substitute(
 					}
 				}
 
-				Output.push(Template[Index].clone());
+				let mut Token = Template[Index].clone();
+
+				if let (Some(Span), Piece::Leaf(Leaf)) = (Stamp, &mut Token) {
+					Leaf.Span = Span;
+				}
+
+				Output.push(Token);
 
 				Index += 1;
 			},
@@ -250,14 +260,20 @@ pub fn Substitute(
 				Output.push(Piece::Group(crate::Piece::Group {
 					Delimiter:Group.Delimiter,
 
-					Pieces:Substitute(&Group.Pieces, Input, Argument),
+					Pieces:Substitute(&Group.Pieces, Input, Argument, Stamp),
 				}));
 
 				Index += 1;
 			},
 
 			Other => {
-				Output.push(Other.clone());
+				let mut Token = Other.clone();
+
+				if let (Some(Span), Piece::Leaf(Leaf)) = (Stamp, &mut Token) {
+					Leaf.Span = Span;
+				}
+
+				Output.push(Token);
 
 				Index += 1;
 			},
