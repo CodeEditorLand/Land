@@ -182,6 +182,10 @@ pub const FactKind:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Mined:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Mined");
 
+/// The lifecycle port of an operating procedure: hooks, contract, machine.
+pub const Port:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Port");
+
 /// A build composition: id and the capabilities it provides.
 pub const Composition:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Composition");

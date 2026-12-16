@@ -3,15 +3,18 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `3d99a3a90abb0f32a40e4c2e68bf056d5bd49ab69a7586694d731fccd3768a18`
+digest: `8b8b81471034037f62cb310d3db91e7b7a95adbc3c5d9b30cf463c2e36895291`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
+| `Capability::Derive` | `Store` | `Reduce` | `Tree` | `Capability` |
 | `Cascade::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest` | `Rail,Touch,Reduction,Manifest,Diagnostic` |
-| `Check::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest` | `Diagnostic` |
-| `Feature::Derive` | `Store` | `Derive` | `Capability,Route,Schema` | `Feature,Reduction` |
+| `Check::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest,Feature,Keys,Check,Reducer,Requirement,Terminal,StateFamily,ExtensionPoint,Keybinding,Menu,Event,Position,Reference,Machine,Env,Require,Policy,Decision,Tree,Adapter,Candidate,Tool,Session,Turn,FactKind,Mined` | `Diagnostic` |
+| `Feature::Derive` | `Store` | `Reduce` | `Capability,Route,Schema` | `Feature,Reduction` |
 | `Keys::Collect` | `Store` | `Derive` | `Capability,Composition,Route,Reducer,Feature,Check,Requirement,Subscription` | `Keys,Reduction` |
 | `Manifest::Derive_From_Rails` | `Store` | `Reduce` | `Rail,Capability,Route,Composition` | `Manifest` |
 | `Rail::Reduce` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection` | `Rail,Touch,Reduction` |
 | `Rest/Model` | `Rest` | `Derive` | `Service,Channel,Schema,Proxy,Condition,Command` | `Requirement,Receipt,Model` |
 | `Rest/Scan` | `Rest` | `Derive` | `Source` | `Service,Channel,Schema,Proxy,Condition,Command` |
+| `Subscription::Derive` | `Store` | `Reduce` | `Capability` | `Subscription` |
+| `Tree::Derive` | `Store` | `Reduce` | `Service,Channel,Proxy,Schema,Command,Condition,Event,StateFamily,Keybinding,ExtensionPoint,Menu` | `Tree` |

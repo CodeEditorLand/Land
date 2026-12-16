@@ -58,6 +58,62 @@ crate::Family! {
 	Message: "every candidate names its subject, kind, why, evidence, gate and status",
 }
 
+/// Append a `Proposed` candidate (review's write path): id, subject, kind,
+/// why, evidence and gate; the status starts at `Proposed`.
+pub fn Propose(
+	Store:&std::path::Path,
+
+	Id:&str,
+
+	Subject:&str,
+
+	Kind:&str,
+
+	Why:&str,
+
+	Evidence:&[String],
+
+	Gate:&str,
+) -> Result<Type, String> {
+	let One = Type {
+		Id:Id.to_string(),
+
+		Subject:Subject.to_string(),
+
+		Kind:Kind.to_string(),
+
+		Phase:String::from("review"),
+
+		Score:0,
+
+		Why:Why.to_string(),
+
+		Evidence:Evidence.to_vec(),
+
+		Gate:Gate.to_string(),
+
+		Status:String::from("Proposed"),
+
+		Tool:String::new(),
+
+		Input:String::new(),
+
+		Output:String::new(),
+	};
+
+	let mut Rows = Read(Store).unwrap_or_default();
+
+	if Rows.iter().any(|Each| Each.Id == One.Id) {
+		return Err(format!("candidate `{Id}` already exists"));
+	}
+
+	Rows.push(One.clone());
+
+	Write(Store, &Rows)?;
+
+	Ok(One)
+}
+
 /// Move one candidate to a new status (`Admitted`, `Refused`, `Retired`);
 /// returns the row. Admission is a separate actor's act, recorded here.
 pub fn Transition(

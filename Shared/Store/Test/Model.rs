@@ -98,7 +98,11 @@ fn the_store_requirements_projection_is_current() {
 
 		// The protocol machines: defaults are authored; the projection is
 		// generated.
-		let Machines = Store::Machine::Defaults();
+		let mut Machines = Store::Machine::Defaults();
+
+		for Port in Store::Port::Defaults() {
+			Machines.extend(Store::Port::Machine(&Port));
+		}
 
 		Store::Machine::Write(&Store, &Machines).expect("writes machines");
 
@@ -362,6 +366,12 @@ fn the_store_requirements_projection_is_current() {
 		Store::Reducer::Write(&Store, &Store::Reducer::Defaults())
 			.expect("writes reducers before checks");
 
+		let Keys = Store::Keys::Collect(&Store).expect("collects keys after reducers");
+
+		Store::Keys::Write(&Store, &Keys).expect("writes keys after reducers");
+
+		Store::Family::Rehash(&Store).expect("rehashes family digests");
+
 		let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
 
 		assert!(Diagnostics.is_empty(), "checks must pass: {Diagnostics:?}");
@@ -458,6 +468,7 @@ fn the_store_requirements_projection_is_current() {
 			Store::Turn::Descriptor(),
 			Store::FactKind::Descriptor(),
 			Store::Mined::Descriptor(),
+			Store::Port::Descriptor(),
 		] {
 			let Rows = (Family.Rows)(&Store).expect("reads family rows");
 

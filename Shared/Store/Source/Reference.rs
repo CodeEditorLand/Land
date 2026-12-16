@@ -143,4 +143,5 @@ pub const None_Reference:&[(&str, &str)] = &[
 	("Turn", "store-internal; recorded REPL turn"),
 	("FactKind", "store-internal; fact-family declaration over the source AST"),
 	("Mined", "store-internal; unclaimed AST motif counted by the scan"),
+	("Port", "store-internal; lifecycle port of an operating procedure (hooks + machine)"),
 ];

@@ -421,6 +421,44 @@ pub fn Cfg_Flags_From(
 	Out
 }
 
+/// The lifecycle port and its generated machine as Rust tokens: the port id,
+/// the machine id, the hooks const and the transition table, rendered by the
+/// same `quote!` + `prettyplease` emitter as the route tables. A procedure's
+/// logic is emitted from the port and its machine rows - declarative, stored,
+/// and hooked into by further transitions.
+pub fn Port(One:&crate::Port::Type) -> Result<String, String> {
+	use quote::quote;
+
+	let Id = &One.Id;
+
+	let Machine = &One.Machine;
+
+	let Hooks:Vec<proc_macro2::TokenStream> =
+		One.Hooks.iter().map(|Each| quote! { #Each }).collect();
+
+	let Transitions:Vec<proc_macro2::TokenStream> = crate::Port::Machine(One)
+		.iter()
+		.map(|Each| {
+			let (From, Event, To, Guard) =
+				(&Each.From, &Each.Event, &Each.To, &Each.Guard);
+
+			quote! { (#From, #Event, #To, #Guard) }
+		})
+		.collect();
+
+	let Tokens = quote! {
+		pub const PORT:&str = #Id;
+
+		pub const MACHINE:&str = #Machine;
+
+		pub const HOOKS:&[&str] = &[ #(#Hooks),* ];
+
+		pub const TRANSITIONS:&[(&str, &str, &str, &str)] = &[ #(#Transitions),* ];
+	};
+
+	Render(Tokens)
+}
+
 /// Render the terminal-state registry from `Store::Terminal` rows.
 pub fn Terminal_Registry(
 	Rows:&[crate::Terminal::Type],

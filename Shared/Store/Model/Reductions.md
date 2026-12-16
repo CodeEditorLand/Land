@@ -3,7 +3,7 @@
 # Store - Reductions
 
 revision: `working-tree`
-digest: `eb523d2d4ea5c50fee3524fdfe066387442dd076ed11cc24999293c878c10cbe`
+digest: `d26ec3105815c9206215d1af5f6a2840d2ca6cb64ac044e4e403c1804a5bfdd4`
 
 | Reducer | Seq | Output_Digest | Touches |
 |---|---:|---|---|
@@ -14,3 +14,4 @@ digest: `eb523d2d4ea5c50fee3524fdfe066387442dd076ed11cc24999293c878c10cbe`
 | `Keys::Collect` | 1 | `48f3db0dca6ba0236c9dd170c447b236939f0831773816cbcd8eeae3bf827f9d` | - |
 | `Manifest::Derive_From_Rails` | 1 | `bc46d9e266651ddbeffe0b10108d4587ff10cb27afeca5345f6a1fbb0aab1b17` | - |
 | `Rail::Reduce` | 1 | `1fc9d2751f57df9eccb9ece19d54426ac1d9bbbc13c6cfd96ee23fd50168f393` | - |
+| `Rail::Reduce` | 2 | `a994d3ad938b8bbf520b1755f2e1d6551db5ac34b8f8260da55a8a5e1c1deaba` | - |

@@ -3,7 +3,7 @@
 # Store - States
 
 revision: `working-tree`
-digest: `66e80188a1c286f5717736034eb27fa1890f6acc0124ed400896d750cea72d67`
+digest: `a63ee1e48a2ccf8630a2ac5d5495cacd201a84ebba39ca8c90e6f9abc9fd4ebc`
 
 | Machine | State | Kind | Transitions |
 |---|---|---|---:|
@@ -47,6 +47,14 @@ digest: `66e80188a1c286f5717736034eb27fa1890f6acc0124ed400896d750cea72d67`
 | `Norm` | `Instantiated` | `state` | 4 |
 | `Norm` | `Open` | `terminal` | 4 |
 | `Norm` | `Satisfied` | `terminal` | 4 |
+| `Procedure/Miner` | `Apply` | `state` | 14 |
+| `Procedure/Miner` | `Begin` | `state` | 14 |
+| `Procedure/Miner` | `Derive` | `state` | 14 |
+| `Procedure/Miner` | `Gate` | `state` | 14 |
+| `Procedure/Miner` | `Idle` | `state` | 14 |
+| `Procedure/Miner` | `Measure` | `state` | 14 |
+| `Procedure/Miner` | `Retired` | `terminal` | 14 |
+| `Procedure/Miner` | `Settle` | `state` | 14 |
 | `Requirement` | `Open` | `state` | 5 |
 | `Requirement` | `Satisfied` | `state` | 5 |
 | `Requirement` | `Violated` | `state` | 5 |

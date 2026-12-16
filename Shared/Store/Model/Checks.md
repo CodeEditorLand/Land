@@ -3,14 +3,16 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `bb29f9291566f4b5517aa2bcc2ed2c7abc75524c9232496147d747308b08a3ad`
+digest: `454c4908f309e5e320b52ac77660602c2b02f63d9b3fb8a28cc144ad397b1a61`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
 | `Boundary_Consistent` | `Shared/Store::Boundary` | `Error` | every boundary names its service, channels, proxies, schemas and hole count |
+| `Candidate_Admitted_Has_Digests` | `Shared/Store::Candidate` | `Error` | every admitted candidate names its tool, input digest and output digest |
 | `Capability_Consistent` | `Shared/Store::Capability` | `Error` | every capability has an id and provider; a compiled capability has a feature name and tokens |
 | `Check_Consistent` | `Shared/Store::Check` | `Error` | the Check table equals Check::Defaults() ids |
-| `Composition_Consistent` | `Shared/Store::Composition` | `Error` | every composition has an id and capabilities, and names existing capabilities |
+| `Composition_Consistent` | `Shared/Store::Composition` | `Error` | every composition has an id and capabilities or roots, and names existing capabilities |
+| `Corpus_Redacted` | `Shared/Store::Turn` | `Error` | no recorded turn carries a personal path (/Users/, /home/) in its args or output |
 | `Decision_Consistent` | `Shared/Store::Decision` | `Error` | every decision names its id, subject, kind, why and gate |
 | `Delta_Consistent` | `Shared/Store::Delta` | `Error` | every delta names a state and advances its version |
 | `Element_Changes_Projection_Current` | `Shared/Store::Projector` | `Error` | every Element with a Model directory has a Model/Changes.md headed for that Element |
@@ -25,6 +27,7 @@ digest: `bb29f9291566f4b5517aa2bcc2ed2c7abc75524c9232496147d747308b08a3ad`
 | `Every_Exit_Is_Modelled` | `Shared/Store::Terminal` | `Error` | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | `Every_Extension_Point_Is_Modelled` | `Shared/Store::ExtensionPoint` | `Error` | every extensionPoint declaration in the pinned source resolves to an ExtensionPoint row at module:line |
 | `Every_Family_Has_A_Consistent_Check` | `Shared/Store::Family` | `Error` | every declared family has a derived consistent check in the Check table |
+| `Every_Family_Has_A_Digest` | `Shared/Store::Family` | `Error` | every non-empty family records Metadata/<Family>/digest equal to its table digest |
 | `Every_Family_Has_A_Reference` | `Shared/Store::Reference` | `Error` | every family names a reference model or an explicit none with a reason |
 | `Every_Family_Is_Converted` | `Shared/Store::Family` | `Error` | no Store family module hand-rolls Write/Read outside Family! |
 | `Every_Keybinding_Is_Modelled` | `Shared/Store::Keybinding` | `Error` | every Keybinding row names a module in the pinned source and a line within it |
@@ -47,6 +50,7 @@ digest: `bb29f9291566f4b5517aa2bcc2ed2c7abc75524c9232496147d747308b08a3ad`
 | `Position_Consistent` | `Shared/Store::Position` | `Error` | every position row has a family and its gap equals discovered minus implemented |
 | `Projection_Tables` | `Shared/Store::Model` | `Error` | every generated Model table is well formed: each row has the same unescaped pipe count as its header |
 | `Rails_Current` | `Shared/Store::Rail` | `Error` | rails equal Rail::Reduce for the active selection |
+| `Reducer_Acyclic` | `Shared/Store::Reducer` | `Error` | the reducer graph has no cycle (Reads/Writes over the Reducer table) |
 | `Reducer_Consistent` | `Shared/Store::Reducer` | `Error` | the Reducer table equals Reducer::Defaults() ids |
 | `Reference_Consistent` | `Shared/Store::Reference` | `Error` | every reference names an id, a source, its concepts and the family it informs |
 | `Require_Consistent` | `Shared/Store::Require` | `Error` | every requirement names its kind, name, probe and installers |

@@ -3,7 +3,7 @@
 # Store - Machines
 
 revision: `working-tree`
-digest: `d574e91ccb8394e988a5bc7ec255c01a791564dcfe16697bc7b977a4fedce214`
+digest: `a5e9de1a706a03f48ca28f6a385b126ed55dd763dafe0f26179df8ebdb8d7d8b`
 
 | Machine | From | Event | To | Guard |
 |---|---|---|---|---|
@@ -47,6 +47,20 @@ digest: `d574e91ccb8394e988a5bc7ec255c01a791564dcfe16697bc7b977a4fedce214`
 | `Norm` | `Enforced` | `Fail` | `Open` | `Gate` |
 | `Norm` | `Enforced` | `Gate` | `Satisfied` | `Gate` |
 | `Norm` | `Instantiated` | `Enforce` | `Enforced` | `Gate` |
+| `Procedure/Miner` | `Apply` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Miner` | `Apply` | `settle` | `Settle` | `hook:settle` |
+| `Procedure/Miner` | `Begin` | `derive` | `Derive` | `hook:derive` |
+| `Procedure/Miner` | `Begin` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Miner` | `Derive` | `gate` | `Gate` | `hook:gate` |
+| `Procedure/Miner` | `Derive` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Miner` | `Gate` | `measure` | `Measure` | `hook:measure` |
+| `Procedure/Miner` | `Gate` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Miner` | `Idle` | `begin` | `Begin` | `hook:begin` |
+| `Procedure/Miner` | `Idle` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Miner` | `Measure` | `apply` | `Apply` | `hook:apply` |
+| `Procedure/Miner` | `Measure` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Miner` | `Settle` | `begin` | `Begin` | `hook:begin` |
+| `Procedure/Miner` | `Settle` | `retire` | `Retired` | `hook:retire` |
 | `Requirement` | `Open` | `Fail` | `Violated` | `Gate` |
 | `Requirement` | `Open` | `Gate` | `Satisfied` | `Model::Gate` |
 | `Requirement` | `Open` | `Waive` | `Waived` | `Decision` |

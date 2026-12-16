@@ -57,6 +57,8 @@ pub mod FactKind;
 
 pub mod Mined;
 
+pub mod Port;
+
 pub mod Cascade;
 
 pub mod Check;

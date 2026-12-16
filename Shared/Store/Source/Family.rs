@@ -231,11 +231,29 @@ pub fn Write_Rows<T:Serialize>(
 			let Digest_Bytes = serde_json::to_vec(&Digest_Row)
 				.map_err(|Each| format!("{Each}"))?;
 
-			Meta.insert(
-				format!("Metadata/{Name}/digest").as_str(),
-				Digest_Bytes.as_slice(),
-			)
-			.map_err(|Each| format!("{Each}"))?;
+			// Keep the prior digest observable: the previous version's digest
+			// is recorded beside the new one before it is replaced.
+			let Digest_Key = format!("Metadata/{Name}/digest");
+
+			let Prior:Option<Vec<u8>> = match Meta
+				.get(Digest_Key.as_str())
+				.map_err(|Each| format!("{Each}"))?
+			{
+				Some(Value) => Some(Value.value().to_vec()),
+
+				None => None,
+			};
+
+			if let Some(Prior) = Prior {
+				Meta.insert(
+					format!("Metadata/{Name}/previous").as_str(),
+					Prior.as_slice(),
+				)
+				.map_err(|Each| format!("{Each}"))?;
+			}
+
+			Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())
+				.map_err(|Each| format!("{Each}"))?;
 		}
 	}
 
@@ -305,6 +323,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Boundary::Descriptor(),
 		crate::Decision::Descriptor(),
 		crate::Substitution::Descriptor(),
+		crate::Port::Descriptor(),
 	]
 }
 
@@ -597,4 +616,58 @@ pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 
 		None => Ok(None),
 	}
+}
+
+/// Recompute and record `Metadata/<Projection>/digest` for every non-empty
+/// family, so a table written before its declaration carried a `Projection`
+/// still gets its canonical digest.
+pub fn Rehash(Store:&Path) -> Result<usize, String> {
+	let Families = All();
+
+	let mut Digests:Vec<(String, String)> = Vec::new();
+
+	for One in &Families {
+		let Some(Projection) = One.Projection else {
+			continue;
+		};
+
+		let Rows = (One.Count)(Store).unwrap_or(0);
+
+		if Rows == 0 {
+			continue;
+		}
+
+		let Digest = Table_Digest(Store, One.Name)?;
+
+		Digests.push((Projection.to_string(), Digest));
+	}
+
+	if Digests.is_empty() {
+		return Ok(0);
+	}
+
+	let Inner = crate::Open::Write(Store)?;
+
+	let Write = Inner.begin_write().map_err(|Each| format!("{Each}"))?;
+
+	{
+		let mut Meta = Write
+			.open_table(crate::Table::Metadata)
+			.map_err(|Each| format!("{Each}"))?;
+
+		for (Projection, Digest) in &Digests {
+			let Bytes = serde_json::to_vec(&serde_json::json!({ "Digest": Digest }))
+				.map_err(|Each| format!("{Each}"))?;
+
+			Meta.insert(
+				format!("Metadata/{Projection}/digest").as_str(),
+				Bytes.as_slice(),
+			)
+			.map_err(|Each| format!("{Each}"))?;
+		}
+	}
+
+	Write.commit().map_err(|Each| format!("{Each}"))?;
+
+	Ok(Digests.len())
 }

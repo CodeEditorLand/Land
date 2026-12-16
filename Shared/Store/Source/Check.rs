@@ -174,6 +174,10 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Candidate_Admitted_Has_Digests", "Shared/Store::Candidate", &["Candidate"], "every admitted candidate names its tool, input digest and output digest"),
 
 		("Corpus_Redacted", "Shared/Store::Turn", &["Turn"], "no recorded turn carries a personal path (/Users/, /home/) in its args or output"),
+
+		("Every_Port_Has_A_Machine", "Shared/Store::Port", &["Port", "Machine"], "every port names a machine whose transitions use only the port's hooks"),
+
+		("Every_Tool_Names_Tables", "Shared/Store::Tool", &["Tool"], "every tool reads and writes only known tables or families"),
 	};
 
 	Out.extend(Derive());
@@ -245,6 +249,8 @@ pub fn Evaluators() -> &'static [&'static str] {
 		"Policy_Current",
 		"Candidate_Admitted_Has_Digests",
 		"Corpus_Redacted",
+		"Every_Port_Has_A_Machine",
+		"Every_Tool_Names_Tables",
 		"Every_Stub_Route_Has_A_Decision",
 	]
 }
@@ -1526,6 +1532,69 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				"Error",
 				"recorded turn carries a personal path",
 			));
+		}
+	}
+
+	// A tool is a replayable helper: the tables it names must exist.
+	let Known_Tables:std::collections::BTreeSet<String> = crate::Family::All()
+		.iter()
+		.map(|Each| Each.Name.to_string())
+		.chain(
+			[
+				"Rail", "Touch", "Reduction", "Selection", "Diagnostic", "Source",
+				"Model", "Metadata",
+			]
+			.iter()
+			.map(|Each| Each.to_string()),
+		)
+		.collect();
+
+	for Tool in crate::Tool::Read(Store).unwrap_or_default() {
+		for Name in Tool.Reads.iter().chain(Tool.Writes.iter()) {
+			if !Known_Tables.contains(Name) {
+				Out.push(One(
+					"Every_Tool_Names_Tables",
+					&Tool.Id,
+					"Error",
+					&format!("tool names unknown table `{Name}`"),
+				));
+			}
+		}
+	}
+
+	// A port is a stable lifecycle contract: the machine attached to it must
+	// exist and may use only the port's hooks as events.
+	let All_Machines = crate::Machine::Read(Store).unwrap_or_default();
+
+	for Port in crate::Port::Read(Store).unwrap_or_default() {
+		let Attached:Vec<&crate::Machine::Type> = All_Machines
+			.iter()
+			.filter(|Each| Each.Machine == Port.Machine)
+			.collect();
+
+		if Attached.is_empty() {
+			Out.push(One(
+				"Every_Port_Has_A_Machine",
+				&Port.Id,
+				"Error",
+				"port names a machine with no transitions in the Machine table",
+			));
+
+			continue;
+		}
+
+		for Each in Attached {
+			if !Port.Hooks.iter().any(|Hook| Hook == &Each.Event) {
+				Out.push(One(
+					"Every_Port_Has_A_Machine",
+					&Port.Id,
+					"Error",
+					&format!(
+						"machine `{}` uses event `{}` that is not a port hook",
+						Port.Machine, Each.Event
+					),
+				));
+			}
 		}
 	}
 
