@@ -30,7 +30,7 @@ crate::Family! {
 
 		Subject: String,
 
-		/// `Waiver` | `Stub` | `Refusal` | `Mapping`.
+		/// `Waiver` | `Stub` | `Refusal` | `Mapping` | `Ignore`.
 		Kind: String,
 
 		Why: String,
@@ -47,7 +47,7 @@ crate::Family! {
 			return Err(String::from("a decision needs an id, subject, kind, why and gate"));
 		}
 
-		if !["Waiver", "Stub", "Refusal", "Mapping"].contains(&Each.Kind.as_str()) {
+		if !["Waiver", "Stub", "Refusal", "Mapping", "Ignore"].contains(&Each.Kind.as_str()) {
 			return Err(format!("decision `{}` has unknown kind `{}`", Each.Id, Each.Kind));
 		}
 

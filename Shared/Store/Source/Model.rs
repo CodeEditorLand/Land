@@ -121,13 +121,13 @@ fn Render_Cells(
 			.iter()
 			.enumerate()
 			.map(|(Index, Each)| {
+				let Raw = Cell_Text(Each);
+
 				// A cell is one line: collapse embedded whitespace (a
-				// multi-line `when` clause in the pinned source carried CRLF
+				// multi-line expression in the pinned source carried CRLF
 				// and tabs into the table and broke every row it touched).
-				let Flat:String = Cell_Text(Each)
-					.split_whitespace()
-					.collect::<Vec<_>>()
-					.join(" ");
+				let Flat:String =
+					Raw.split_whitespace().collect::<Vec<_>>().join(" ");
 
 				if Flat.is_empty() {
 					return String::from("-");
@@ -136,9 +136,11 @@ fn Render_Cells(
 				// The `When` column is a comma-separated expression: it is
 				// broken after each `(` and `,` and indented per nesting
 				// level, then rendered as inline code with `<br>` line
-				// breaks and `&nbsp;` indentation (GitHub-safe).
+				// breaks and `&nbsp;` indentation (GitHub-safe). It reads
+				// the raw text so source line breaks and `//` comments
+				// survive.
 				if Headers.get(Index).copied() == Some("When") {
-					return When_Lines(&Flat)
+					return When_Lines(Raw)
 						.iter()
 						.map(|(Level, Line)| {
 							let Pad = "&nbsp;".repeat(Level * 4);
@@ -172,7 +174,7 @@ fn Render_Cells(
 							.join("<br>")
 					},
 
-					false => Escaped,
+					false => Plain(&Flat),
 				}
 			})
 			.collect();
@@ -193,6 +195,38 @@ fn Cell_Text(Cell:&Cell) -> &str {
 	match Cell {
 		Cell::Auto(Text) | Cell::Code(Text) => Text,
 	}
+}
+
+/// Escape one prose cell for a Markdown table: HTML-significant characters
+/// become entities (a placeholder like `<X>` must render, not vanish as a
+/// tag), Markdown inline punctuation is backslash-escaped, and `|` is escaped
+/// for the table cell boundary.
+fn Plain(Text:&str) -> String {
+	let mut Out = String::new();
+
+	for Each in Text.chars() {
+		match Each {
+			'&' => Out.push_str("&amp;"),
+
+			'<' => Out.push_str("&lt;"),
+
+			'>' => Out.push_str("&gt;"),
+
+			'|' => Out.push_str("\\|"),
+
+			'\\' => Out.push_str("\\\\"),
+
+			'*' | '`' | '[' | ']' | '~' => {
+				Out.push('\\');
+
+				Out.push(Each);
+			},
+
+			_ => Out.push(Each),
+		}
+	}
+
+	Out
 }
 
 /// Break one `When` expression into `(level, text)` lines: after each `(` the

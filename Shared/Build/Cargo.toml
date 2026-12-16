@@ -12,3 +12,7 @@ Store = { path = "../Store" }
 
 [dev-dependencies]
 walkdir = { workspace = true }
+
+[[test]]
+name = "Env"
+path = "Test/Env.rs"
