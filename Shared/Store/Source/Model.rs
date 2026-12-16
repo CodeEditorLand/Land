@@ -526,8 +526,6 @@ pub fn Schemas(
 
 	Rows:&[crate::Schema::Type],
 ) -> String {
-	let Headers = ["Id", "Kind", "Side", "Module:Line"];
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -540,7 +538,13 @@ pub fn Schemas(
 		})
 		.collect();
 
-	Render(Element, "Schemas", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Schemas",
+		Revision,
+		&["Id", "Kind", "Side", "Module:Line"],
+		&Table,
+	)
 }
 
 /// Render the host-condition sites (Kind, Expression, Module:Line).
@@ -551,8 +555,6 @@ pub fn Conditions(
 
 	Rows:&[crate::Condition::Type],
 ) -> String {
-	let Headers = ["Kind", "Expression", "Module:Line"];
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -564,7 +566,13 @@ pub fn Conditions(
 		})
 		.collect();
 
-	Render(Element, "Conditions", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Conditions",
+		Revision,
+		&["Kind", "Expression", "Module:Line"],
+		&Table,
+	)
 }
 
 /// Render one projection from record values and a plan.
@@ -718,9 +726,13 @@ pub fn Requirements(
 		})
 		.collect();
 
-	let Headers = ["Id", "Subject", "Predicate", "Status", "Gate"];
-
-	Render(Element, "Requirements", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Requirements",
+		Revision,
+		&["Id", "Subject", "Predicate", "Status", "Gate"],
+		&Table,
+	)
 }
 
 /// Render the Capability projection.
@@ -744,9 +756,13 @@ pub fn Capabilities(
 		})
 		.collect();
 
-	let Headers = ["Id", "Provided_By", "Compiled", "Feature", "Tokens"];
-
-	Render(Element, "Capabilities", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Capabilities",
+		Revision,
+		&["Id", "Provided_By", "Compiled", "Feature", "Tokens"],
+		&Table,
+	)
 }
 
 /// Render the Composition projection.
@@ -762,9 +778,7 @@ pub fn Compositions(
 		.map(|Each| vec![Each.Id.clone(), Each.Capabilities.join(", ")])
 		.collect();
 
-	let Headers = ["Id", "Capabilities"];
-
-	Render(Element, "Compositions", Revision, &Headers, &Table)
+	Render(Element, "Compositions", Revision, &["Id", "Capabilities"], &Table)
 }
 
 /// Render the Terminal projection.
@@ -789,9 +803,13 @@ pub fn Terminals(
 		})
 		.collect();
 
-	let Headers = ["Id", "Owner", "Kind", "Trigger", "Code", "Cleanup"];
-
-	Render(Element, "Terminals", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Terminals",
+		Revision,
+		&["Id", "Owner", "Kind", "Trigger", "Code", "Cleanup"],
+		&Table,
+	)
 }
 
 /// Render the Manifest projection.
@@ -813,9 +831,13 @@ pub fn Manifests(
 		})
 		.collect();
 
-	let Headers = ["Composition", "Included", "Forbidden"];
-
-	Render(Element, "Manifests", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Manifests",
+		Revision,
+		&["Composition", "Included", "Forbidden"],
+		&Table,
+	)
 }
 
 /// Render the Reducers projection.
@@ -839,9 +861,13 @@ pub fn Reducers(
 		})
 		.collect();
 
-	let Headers = ["Id", "Element", "Kind", "Reads", "Writes"];
-
-	Render(Element, "Reducers", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Reducers",
+		Revision,
+		&["Id", "Element", "Kind", "Reads", "Writes"],
+		&Table,
+	)
 }
 
 /// Render the Features projection.
@@ -871,10 +897,13 @@ pub fn Features(
 		})
 		.collect();
 
-	let Headers =
-		["Id", "Element", "Capability", "Reducer", "Macro", "Type", "Rails"];
-
-	Render(Element, "Features", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Features",
+		Revision,
+		&["Id", "Element", "Capability", "Reducer", "Macro", "Type", "Rails"],
+		&Table,
+	)
 }
 
 /// Render the Reduction journal projection.
@@ -897,9 +926,13 @@ pub fn Reductions(
 		})
 		.collect();
 
-	let Headers = ["Reducer", "Seq", "Output_Digest", "Touches"];
-
-	Render(Element, "Reductions", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Reductions",
+		Revision,
+		&["Reducer", "Seq", "Output_Digest", "Touches"],
+		&Table,
+	)
 }
 
 /// Render the Keys projection.
@@ -911,9 +944,7 @@ pub fn Keys(Element:&str, Revision:&str, Rows:&[crate::Keys::Type]) -> String {
 		})
 		.collect();
 
-	let Headers = ["Family", "Id", "Source"];
-
-	Render(Element, "Keys", Revision, &Headers, &Table)
+	Render(Element, "Keys", Revision, &["Family", "Id", "Source"], &Table)
 }
 
 /// Render the Checks projection.
@@ -936,9 +967,13 @@ pub fn Checks(
 		})
 		.collect();
 
-	let Headers = ["Id", "Subject", "Severity", "Message"];
-
-	Render(Element, "Checks", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Checks",
+		Revision,
+		&["Id", "Subject", "Severity", "Message"],
+		&Table,
+	)
 }
 
 /// Render the Diagnostics projection.
@@ -961,9 +996,13 @@ pub fn Diagnostics(
 		})
 		.collect();
 
-	let Headers = ["Check", "Subject", "Severity", "Message"];
-
-	Render(Element, "Diagnostics", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Diagnostics",
+		Revision,
+		&["Check", "Subject", "Severity", "Message"],
+		&Table,
+	)
 }
 
 /// Render the Rail projection.
@@ -980,9 +1019,13 @@ pub fn Rails(Element:&str, Revision:&str, Rows:&[crate::Rail::Type]) -> String {
 		})
 		.collect();
 
-	let Headers = ["Id", "State", "Seq", "Digest"];
-
-	Render(Element, "Rails", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Rails",
+		Revision,
+		&["Id", "State", "Seq", "Digest"],
+		&Table,
+	)
 }
 
 /// Render the Touch journal projection.
@@ -1006,9 +1049,13 @@ pub fn Touches(
 		})
 		.collect();
 
-	let Headers = ["Rail", "By", "Event", "State", "Seq"];
-
-	Render(Element, "Touches", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Touches",
+		Revision,
+		&["Rail", "By", "Event", "State", "Seq"],
+		&Table,
+	)
 }
 
 /// Render the Subscription projection.
@@ -1031,9 +1078,13 @@ pub fn Subscriptions(
 		})
 		.collect();
 
-	let Headers = ["Id", "Rail", "Consumer", "Detail"];
-
-	Render(Element, "Subscriptions", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Subscriptions",
+		Revision,
+		&["Id", "Rail", "Consumer", "Detail"],
+		&Table,
+	)
 }
 
 /// Render the Selection projection.
@@ -1055,9 +1106,13 @@ pub fn Selections(
 		})
 		.collect();
 
-	let Headers = ["Id", "Composition", "Destination"];
-
-	Render(Element, "Selections", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Selections",
+		Revision,
+		&["Id", "Composition", "Destination"],
+		&Table,
+	)
 }
 
 /// Render the Service projection.
@@ -1081,9 +1136,13 @@ pub fn Services(
 		})
 		.collect();
 
-	let Headers = ["Id", "Symbol", "Side", "Module:Line", "Dependents"];
-
-	Render(Element, "Services", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Services",
+		Revision,
+		&["Id", "Symbol", "Side", "Module:Line", "Dependents"],
+		&Table,
+	)
 }
 
 /// Render the Channel projection.
@@ -1106,9 +1165,13 @@ pub fn Channels(
 		})
 		.collect();
 
-	let Headers = ["Id", "Service", "Side", "Module:Line"];
-
-	Render(Element, "Channels", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Channels",
+		Revision,
+		&["Id", "Service", "Side", "Module:Line"],
+		&Table,
+	)
 }
 
 /// Render the Proxy projection.
@@ -1131,9 +1194,13 @@ pub fn Proxies(
 		})
 		.collect();
 
-	let Headers = ["Id", "Interface", "Side", "Module:Line"];
-
-	Render(Element, "Proxies", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Proxies",
+		Revision,
+		&["Id", "Interface", "Side", "Module:Line"],
+		&Table,
+	)
 }
 
 /// Render the Route projection: command id, handler, owner, capability, state.
@@ -1157,9 +1224,13 @@ pub fn Routes(
 		})
 		.collect();
 
-	let Headers = ["Command", "Handler", "Owner", "Capability", "State"];
-
-	Render(Element, "Routes", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Routes",
+		Revision,
+		&["Command", "Handler", "Owner", "Capability", "State"],
+		&Table,
+	)
 }
 
 /// Render the Machine transitions projection.
@@ -1183,9 +1254,13 @@ pub fn Machines(
 		})
 		.collect();
 
-	let Headers = ["Machine", "From", "Event", "To", "Guard"];
-
-	Render(Element, "Machines", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Machines",
+		Revision,
+		&["Machine", "From", "Event", "To", "Guard"],
+		&Table,
+	)
 }
 
 /// Render the States projection: each machine's states and which are terminal.
@@ -1226,9 +1301,13 @@ pub fn States(
 		}
 	}
 
-	let Headers = ["Machine", "State", "Kind", "Transitions"];
-
-	Render(Element, "States", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"States",
+		Revision,
+		&["Machine", "State", "Kind", "Transitions"],
+		&Table,
+	)
 }
 
 /// Render the Change journal projection (one row per landed edit).
@@ -1252,9 +1331,13 @@ pub fn Changes(
 		})
 		.collect();
 
-	let Headers = ["Id", "Subject", "Predicate", "Status", "Gate"];
-
-	Render(Element, "Changes", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Changes",
+		Revision,
+		&["Id", "Subject", "Predicate", "Status", "Gate"],
+		&Table,
+	)
 }
 
 /// Render the Receipts projection for one owner.
@@ -1273,9 +1356,13 @@ pub fn Receipts(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
 		})
 		.collect();
 
-	let Headers = ["Id", "Rule", "Revision", "Output", "Gate", "Verdict"];
-
-	Render(Element, "Receipts", Revision, &Headers, &Table)
+	Render(
+		Element,
+		"Receipts",
+		Revision,
+		&["Id", "Rule", "Revision", "Output", "Gate", "Verdict"],
+		&Table,
+	)
 }
 
 /// Write one projection into `<Dir>/Model/<File>`.
@@ -1340,15 +1427,14 @@ pub fn Replay(
 
 	State:&crate::Replay::State,
 ) -> String {
-	let Headers = ["Input", "Digest"];
-
 	let Rows:Vec<Vec<String>> = State
 		.Inputs
 		.iter()
 		.map(|(Name, Digest)| vec![Name.clone(), Digest.clone()])
 		.collect();
 
-	let Table = Render(Element, "Replay", Revision, &Headers, &Rows);
+	let Table =
+		Render(Element, "Replay", Revision, &["Input", "Digest"], &Rows);
 
 	format!("{Table}\nstate digest: `{}`\n", State.Digest)
 }

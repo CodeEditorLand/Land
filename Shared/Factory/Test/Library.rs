@@ -55,15 +55,15 @@ fn Has(Out:&str, Needle:&str) -> bool {
 
 #[test]
 fn named_shape_expands() {
-	let Source = r#"//! doc
+	let Out = Expand_Only(
+		r#"//! doc
 use Factory::T;
 
 fn f(Param:&serde_json::Value) -> &str {
 	T!(Texted(Param, "commandId", ""))
 }
-"#;
-
-	let Out = Expand_Only(Source);
+"#,
+	);
 
 	assert!(!Out.contains("T!("), "{Out}");
 
@@ -79,12 +79,12 @@ fn f(Param:&serde_json::Value) -> &str {
 
 #[test]
 fn pipe_form_expands() {
-	let Source = r#"fn f(Param:&serde_json::Value) {
+	let Out = Expand_Only(
+		r#"fn f(Param:&serde_json::Value) {
 	let _ = T!(Param |> Key("value") |> Texted |> Or(""));
 }
-"#;
-
-	let Out = Expand_Only(Source);
+"#,
+	);
 
 	assert!(
 		Has(
@@ -98,12 +98,12 @@ fn pipe_form_expands() {
 
 #[test]
 fn then_pipe_form_expands() {
-	let Source = r#"fn f(Param:&serde_json::Value) {
+	let Out = Expand_Only(
+		r#"fn f(Param:&serde_json::Value) {
 	let _ = T!(Param Then Key("value") Then Texted Then Or(""));
 }
-"#;
-
-	let Out = Expand_Only(Source);
+"#,
+	);
 
 	assert!(
 		Has(
@@ -117,7 +117,8 @@ fn then_pipe_form_expands() {
 
 #[test]
 fn local_lexeme_expands() {
-	let Local_Source = r#"
+	let Local = Factory::Local::Fn(
+		r#"
 use FactoryMacro::L;
 
 L! {
@@ -132,18 +133,21 @@ L! {
 }
 
 pub(crate) use V;
-"#;
+"#,
+	)
+	.expect("local lexemes");
 
-	let Local = Factory::Local::Fn(Local_Source).expect("local lexemes");
-
-	let Source = r#"use crate::{Runtime::Host, Template::V, dev_log};
+	let Out = Expand::Fn(
+		r#"use crate::{Runtime::Host, Template::V, dev_log};
 
 fn f(Parameter:&serde_json::Value) -> &str {
 	V!(Alias_Text(Parameter, "channel", "name", "?"))
 }
-"#;
-
-	let Out = Expand::Fn(Source, &Local, "test.rs").expect("expansion");
+"#,
+		&Local,
+		"test.rs",
+	)
+	.expect("expansion");
 
 	assert!(!Out.contains("V!("), "{Out}");
 
@@ -160,7 +164,8 @@ fn f(Parameter:&serde_json::Value) -> &str {
 
 #[test]
 fn local_lexeme_inherits_shared_shapes() {
-	let Local_Source = r#"
+	let Local = Factory::Local::Fn(
+		r#"
 use FactoryMacro::L;
 
 L! {
@@ -168,17 +173,20 @@ L! {
 
 	shape Twice(Value) = quote { (#Value) * 2 };
 }
-"#;
+"#,
+	)
+	.expect("local lexemes");
 
-	let Local = Factory::Local::Fn(Local_Source).expect("local lexemes");
-
-	let Source = r#"fn f(Param:Option<u32>) {
+	let Out = Expand::Fn(
+		r#"fn f(Param:Option<u32>) {
 	let _ = V!(Twice(2));
 	let _ = V!(Param |> Default);
 }
-"#;
-
-	let Out = Expand::Fn(Source, &Local, "test.rs").expect("expansion");
+"#,
+		&Local,
+		"test.rs",
+	)
+	.expect("expansion");
 
 	assert!(!Out.contains("V!("), "{Out}");
 
@@ -257,7 +265,7 @@ fn wrong_arity_is_refused() {
 
 #[test]
 fn s2_lexicon_authored_only_in_factory() {
-	let S2_Source = r#"
+	let Local = Factory::Local::Fn(r#"
 use FactoryMacro::L;
 
 L! {
@@ -323,11 +331,9 @@ L! {
 }
 
 pub(crate) use V;
-"#;
+"#).expect("s2 local lexicon");
 
-	let Local = Factory::Local::Fn(S2_Source).expect("s2 local lexicon");
-
-	let Source = r#"
+	let Out = Expand::Fn(r#"
 fn f(Lat:f64, Lng:f64, Token:&str, Region:&dyn ::s2rst::s2::Region, Point:::s2rst::s2::Point) {
 	let P = V!(Point(Lat, Lng));
 	let C = V!(Cell_From(Token));
@@ -338,9 +344,7 @@ fn f(Lat:f64, Lng:f64, Token:&str, Region:&dyn ::s2rst::s2::Region, Point:::s2rs
 	let Cells = V!(Cells_To_Tokens(Region));
 	let Text = V!(Genic_Default(Some(P)));
 }
-"#;
-
-	let Out = Expand::Fn(Source, &Local, "test.rs").expect("s2 expansion");
+"#, &Local, "test.rs").expect("s2 expansion");
 
 	assert!(
 		Has(&Out, "::s2rst::s2::LatLng::from_degrees(Lat, Lng).to_point()"),
@@ -415,16 +419,19 @@ L! {
 
 #[test]
 fn provider_bind_resolves_at_build_time() {
-	let Source = r#"//! doc
+	let Out = Factory::Expand::With(
+		r#"//! doc
 use Factory::T;
 
 fn f() -> bool {
 	T!(Bind("enabled"))
 }
-"#;
-
-	let Out = Factory::Expand::With(Source, &[], "test.rs", &Flags)
-		.expect("expansion");
+"#,
+		&[],
+		"test.rs",
+		&Flags,
+	)
+	.expect("expansion");
 
 	assert!(!Out.contains("T!("), "{Out}");
 
@@ -433,13 +440,16 @@ fn f() -> bool {
 
 #[test]
 fn missing_provider_bind_refuses_by_key() {
-	let Source = r#"fn f() -> bool {
+	let Why = Factory::Expand::With(
+		r#"fn f() -> bool {
 	T!(Bind("absent"))
 }
-"#;
-
-	let Why = Factory::Expand::With(Source, &[], "test.rs", &Flags)
-		.expect_err("missing bind must refuse");
+"#,
+		&[],
+		"test.rs",
+		&Flags,
+	)
+	.expect_err("missing bind must refuse");
 
 	assert!(Why.contains("no provider value"), "{Why}");
 
@@ -448,9 +458,7 @@ fn missing_provider_bind_refuses_by_key() {
 
 #[test]
 fn nested_lexeme_expands_to_fixpoint() {
-	let Source = r#"fn f() -> i32 { T!(Or(T!(Or(Some(1), 0)), 2)) }"#;
-
-	let Out = Expand_Only(Source);
+	let Out = Expand_Only(r#"fn f() -> i32 { T!(Or(T!(Or(Some(1), 0)), 2)) }"#);
 
 	assert!(!Out.contains("T!("), "{Out}");
 
@@ -459,9 +467,8 @@ fn nested_lexeme_expands_to_fixpoint() {
 
 #[test]
 fn qualified_lexeme_path_expands() {
-	let Source = r#"fn f() -> i32 { FactoryMacro::T!(Or(Some(1), 0)) }"#;
-
-	let Out = Expand_Only(Source);
+	let Out =
+		Expand_Only(r#"fn f() -> i32 { FactoryMacro::T!(Or(Some(1), 0)) }"#);
 
 	assert!(!Out.contains("T!("), "{Out}");
 
@@ -510,40 +517,41 @@ fn build_emitter_writes_out_dir() {
 
 #[test]
 fn mapped_shapes_expand() {
-	let Source = r#"fn f(Items:Vec<i32>) -> Vec<i32> { T!(Items |> Mapped(|Each| Each * 2)) }"#;
-
-	let Out = Expand_Only(Source);
+	let Out = Expand_Only(
+		r#"fn f(Items:Vec<i32>) -> Vec<i32> { T!(Items |> Mapped(|Each| Each * 2)) }"#,
+	);
 
 	assert!(Has(&Out, ".iter().map(|Each| Each * 2).collect()"), "{Out}");
 
-	let Into = r#"fn g(Items:Vec<i32>) -> Vec<i32> { T!(Items |> Mapped_Into(|Each| Each + 1)) }"#;
-
-	let Out = Expand_Only(Into);
+	let Out = Expand_Only(
+		r#"fn g(Items:Vec<i32>) -> Vec<i32> { T!(Items |> Mapped_Into(|Each| Each + 1)) }"#,
+	);
 
 	assert!(Has(&Out, ".into_iter().map(|Each| Each + 1).collect()"), "{Out}");
 }
 
 #[test]
 fn counted_shape_expands() {
-	let Source = r#"fn f(Items:&[i32]) -> usize { T!(Items |> Counted(|Each| *Each > 0)) }"#;
-
-	let Out = Expand_Only(Source);
+	let Out = Expand_Only(
+		r#"fn f(Items:&[i32]) -> usize { T!(Items |> Counted(|Each| *Each > 0)) }"#,
+	);
 
 	assert!(Has(&Out, ".iter().filter(|Each| *Each > 0).count()"), "{Out}");
 }
 
 #[test]
 fn declaration_parses_kind_name_and_fields() {
-	let Source = r#"
+	let Rows = Factory::Declaration::All(
+		r#"
 Declare! {
 	Flag Alpha {
 		Enabled: "yes",
 		Count: 3,
 	}
 }
-"#;
-
-	let Rows = Factory::Declaration::All(Source).expect("declarations");
+"#,
+	)
+	.expect("declarations");
 
 	assert_eq!(Rows.len(), 1, "{Rows:?}");
 
