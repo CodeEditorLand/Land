@@ -724,6 +724,14 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 				#(#Form_Classes),*
 			}
 
+			impl Action {
+				pub fn Name(self) -> &'static str {
+					match self {
+						#(Action::#Form_Classes => stringify!(#Form_Classes)),*
+					}
+				}
+			}
+
 			#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 			pub enum Form {
 				#(#Form_Variants),*
