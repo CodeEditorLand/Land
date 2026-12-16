@@ -114,15 +114,14 @@ pub fn Render(
 						.join("<br>");
 				}
 
-				// A code-like cell (an identifier, path, expression or
-				// scalar - no whitespace) is rendered as inline code so
-				// GitHub shows it in monospace; prose stays plain.
-				let Escaped = Flat.replace('|', "\\|");
+				// A code-like cell (an identifier, path, expression,
+				// scalar or JSON value) is rendered as inline code so
+				// GitHub shows it in monospace; prose stays plain. The
+				// check runs on the unescaped text: a JSON array/object
+				// may hold spaces inside its strings and is still code.
+				let Code_Cell = Is_Code(&Flat);
 
-				let Code_Cell = !Escaped.chars().any(char::is_whitespace)
-					&& !Escaped.chars().all(|Each| {
-						Each.is_ascii_digit() || Each == '.' || Each == '-'
-					});
+				let Escaped = Flat.replace('|', "\\|");
 
 				match Code_Cell {
 					true => {
@@ -243,6 +242,26 @@ fn When_Lines(Text:&str) -> Vec<(usize, String)> {
 	Flush(&mut Lines, Level, &mut Current);
 
 	Lines
+}
+
+/// Whether one flat cell is code-like: a scalar or identifier (no whitespace,
+/// not a bare number or dash) or a JSON array/object value, whose strings may
+/// carry spaces (`["count=15 modules=5 sample=..."]`) and still be code.
+fn Is_Code(Text:&str) -> bool {
+	let Numeric = Text
+		.chars()
+		.all(|Each| Each.is_ascii_digit() || Each == '.' || Each == '-');
+
+	if Numeric {
+		return false;
+	}
+
+	if !Text.chars().any(char::is_whitespace) {
+		return true;
+	}
+
+	matches!(Text.chars().next(), Some('[') | Some('{'))
+		&& serde_json::from_str::<serde_json::Value>(Text).is_ok()
 }
 
 /// Render one cell segment as inline code, choosing a backtick delimiter
