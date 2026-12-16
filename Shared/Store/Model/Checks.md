@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `fa6fe6c47957692487a6ec2a9d484bb91fa0746d891c254583e60a1f81fe7a68`
+digest: `854e95bb20d40fdd5a3b39d4d006f4248b3310638c670bc0e956d0c30a5848b1`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -33,7 +33,7 @@ digest: `fa6fe6c47957692487a6ec2a9d484bb91fa0746d891c254583e60a1f81fe7a68`
 | `Every_Exit_Is_Modelled` | `Shared/Store::Terminal` | `Error` | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
 | `Every_Extension_Point_Is_Modelled` | `Shared/Store::ExtensionPoint` | `Error` | every extensionPoint declaration in the pinned source resolves to an ExtensionPoint row at module:line |
 | `Every_Family_Has_A_Consistent_Check` | `Shared/Store::Family` | `Error` | every declared family has a derived consistent check in the Check table |
-| `Every_Family_Has_A_Digest` | `Shared/Store::Family` | `Error` | every non-empty family records Metadata/&lt;Family&gt;/digest equal to its table digest |
+| `Every_Family_Has_A_Digest` | `Shared/Store::Family` | `Error` | every non-empty family records Metadata/&lt;Family>/digest equal to its table digest |
 | `Every_Family_Has_A_Reference` | `Shared/Store::Reference` | `Error` | every family names a reference model or an explicit none with a reason |
 | `Every_Family_Is_Converted` | `Shared/Store::Family` | `Error` | no Store family module hand-rolls Write/Read outside Family! |
 | `Every_Keybinding_Is_Modelled` | `Shared/Store::Keybinding` | `Error` | every Keybinding row names a module in the pinned source and a line within it |
