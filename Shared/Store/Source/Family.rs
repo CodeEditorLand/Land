@@ -141,11 +141,15 @@ pub fn Write_Rows<T:Serialize>(
 	{
 		let mut Table = FactoryMacro::T!(Try(Write.open_table(At)))?;
 
-		let Keys:Vec<String> = FactoryMacro::T!(Try(Table.iter()))?
-			.filter_map(|Each| {
-				Each.ok().map(|(Key, _)| Key.value().to_string())
-			})
-			.collect();
+		let Range = FactoryMacro::T!(Try(Table.iter()))?;
+
+		let Keys:Vec<String> = FactoryMacro::T!(
+			Range
+				|> Filtered_Map(|Each| {
+					Each.ok().map(|(Key, _)| Key.value().to_string())
+				})
+				|> Collect
+		);
 
 		if !Append {
 			// `Scope` names a field whose value is the key's first segment:
