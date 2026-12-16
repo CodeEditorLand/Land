@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `102ea2fb9500cb0f89ee4b8a978b7d8c26d2421763038970d9aa16d66a5879cc`
+digest: `6c056f6ce37b78945a71fe203ff0077003d20af9e8b3201ff7280640816ffcb5`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -30,6 +30,7 @@ digest: `102ea2fb9500cb0f89ee4b8a978b7d8c26d2421763038970d9aa16d66a5879cc`
 | Every_Round_Names_Input_And_State | Shared/Store::Round | Error | every round names its input digest and state hash |
 | Every_State_Enum_Is_Modelled | Shared/Store::StateFamily | Error | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
 | Every_State_Event_Is_Modelled | Shared/Store::Event | Error | every Event row matches an onDid* member at its module and line in the pinned source |
+| Every_Stub_Route_Has_A_Decision | Shared/Store::Route | Error | every route in state Stub has a Decision row of kind Stub naming it |
 | ExtensionPoint_Consistent | Shared/Store::ExtensionPoint | Error | every extension point names its id, owner, module and line |
 | Feature_Consistent | Shared/Store::Feature | Error | every feature names an existing capability, reducer, check and rail |
 | Keybinding_Consistent | Shared/Store::Keybinding | Error | every keybinding names its command, key, when, platform, module and line |

@@ -3,7 +3,7 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `a6fdf1f0de4b2b885f0b7acebbc40a97c4d59dc8d97bbf5ff3ce59510993da95`
+digest: `96e2049d4dd5af67edbd3acea4f41de5b8f28c28f658d45fbe1fb1adecfaba2d`
 
 | Family | Id | Source |
 |---|---|---|
@@ -34,6 +34,7 @@ digest: `a6fdf1f0de4b2b885f0b7acebbc40a97c4d59dc8d97bbf5ff3ce59510993da95`
 | Check | Every_Round_Names_Input_And_State | Check |
 | Check | Every_State_Enum_Is_Modelled | Check |
 | Check | Every_State_Event_Is_Modelled | Check |
+| Check | Every_Stub_Route_Has_A_Decision | Check |
 | Check | ExtensionPoint_Consistent | Check |
 | Check | Feature_Consistent | Check |
 | Check | Keybinding_Consistent | Check |
@@ -64,6 +65,7 @@ digest: `a6fdf1f0de4b2b885f0b7acebbc40a97c4d59dc8d97bbf5ff3ce59510993da95`
 | Composition | Headless | Composition |
 | Decision | Enclosing-Enums | Decision |
 | Decision | Rest-Services-Wave | Decision |
+| Decision | Route-OpenWalkthrough-Stub | Decision |
 | Delta | 0@e3b0c44298fc | Delta |
 | Element | Mountain | Capability/Reducer/Feature |
 | Element | Rest | Capability/Reducer/Feature |
@@ -83,11 +85,12 @@ digest: `a6fdf1f0de4b2b885f0b7acebbc40a97c4d59dc8d97bbf5ff3ce59510993da95`
 | Error | Storage.Corrupt | Error |
 | Error | Terminal.SpawnFailed | Error |
 | Event | 5447@9974af12b90e | Event |
-| ExtensionPoint | 0@e3b0c44298fc | ExtensionPoint |
+| ExtensionPoint | 53@c8c27026b46e | ExtensionPoint |
 | Feature | CommandRelay | Feature |
 | Feature | DocumentService | Feature |
 | Feature | Window | Feature |
 | Flag | land_cap_command_relay | Subscription |
+| Flag | land_cap_document_service | Subscription |
 | Flag | land_cap_window | Subscription |
 | Keybinding | 179@cc6a7f57a795 | Keybinding |
 | Menu | 0@e3b0c44298fc | Menu |

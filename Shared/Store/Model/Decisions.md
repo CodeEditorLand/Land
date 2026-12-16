@@ -3,9 +3,10 @@
 # Store - Decisions
 
 revision: `working-tree`
-digest: `df1838234cd4d901add285574d6013feb2b2fe377f0c448e398f1aa5880db115`
+digest: `ee13d695175988d7ad04669654d5eb8f397fd508780f534d6a7db915c6a9d5e7`
 
 | Id | Subject | Kind | Why | Gate |
 |---|---|---|---|---|
 | Enclosing-Enums | Shared/Store::State | Mapping | State/Delta replay is the document edit flow, mapped from textfiles.ts and textModel.ts | cargo test -p Store --test DocumentState |
 | Rest-Services-Wave | Shared/Store::Service | Waiver | the Service fact is derived by Rest; the store holds the rows, not the scanner | cargo test -p Rest --test Model |
+| Route-OpenWalkthrough-Stub | Shared/Store::Route::workbench.action.openWalkthrough | Stub | Mountain's CommandOpenWalkthrough is a native no-op: the walkthrough UI is a webview contribution not yet realised, so the route stays Stub rather than claiming Routed | cargo test -p Store --test Model |
