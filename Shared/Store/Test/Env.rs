@@ -96,6 +96,98 @@ fn the_tree_path_parser_refuses_odd_modules() {
 }
 
 #[test]
+fn admission_requires_provenance() {
+	let Fixture = Fixture::New("admit");
+
+	let Store = Fixture.Store();
+
+	let Evidence = vec![String::from("review")];
+
+	Store::Candidate::Propose(
+		&Store,
+		"c1",
+		"registerFoo",
+		"FactKind",
+		"mined",
+		&Evidence,
+		"Rest-facts",
+	)
+	.expect("proposes");
+
+	assert!(
+		Store::Candidate::Admit(&Store, "c1", "", "in", "out").is_err(),
+		"an admission without a tool is refused"
+	);
+
+	assert!(
+		Store::Candidate::Admit(&Store, "c1", "review", "", "out").is_err(),
+		"an admission without an input digest is refused"
+	);
+
+	let Admitted =
+		Store::Candidate::Admit(&Store, "c1", "review", "in", "out").expect("admits");
+
+	assert_eq!(Admitted.Status, "Admitted");
+
+	assert_eq!(Admitted.Tool, "review");
+
+	assert_eq!(Admitted.Input, "in");
+
+	assert_eq!(Admitted.Output, "out");
+
+	let Admitted_Only = Store::Candidate::Admitted(&Store).expect("admitted view");
+
+	assert_eq!(Admitted_Only.len(), 1, "the admitted view lists it");
+}
+
+#[test]
+fn the_adapter_refuses_machine_paths() {
+	let Good = Store::Adapter::Type {
+		Id:String::from("Maintain"),
+
+		Element:String::from("Maintain"),
+
+		Root:String::from("Element/Maintain"),
+
+		Phases:vec![String::from("derive"), String::from("gate")],
+
+		Derive:String::from("derive"),
+
+		Gate:String::from("gate"),
+
+		Metric:String::from("metric"),
+
+		Apply:String::from("apply"),
+	};
+
+	assert!(
+		Store::Adapter::Validate(std::path::Path::new("."), &Good).is_ok(),
+		"a relative element root is valid"
+	);
+
+	let Machine = Store::Adapter::Type { Root:String::from("/Users/x/Land"), ..Good.clone() };
+
+	assert!(
+		Store::Adapter::Validate(std::path::Path::new("."), &Machine).is_err(),
+		"an absolute root is refused"
+	);
+
+	let Home = Store::Adapter::Type { Root:String::from("~/Land"), ..Good.clone() };
+
+	assert!(
+		Store::Adapter::Validate(std::path::Path::new("."), &Home).is_err(),
+		"a home root is refused"
+	);
+
+	let No_Phases = Store::Adapter::Type { Phases:Vec::new(), ..Good.clone() };
+
+	assert!(
+		Store::Adapter::Validate(std::path::Path::new("."), &No_Phases).is_err(),
+		"an adapter without phases is refused"
+	);
+}
+
+#[test]
 fn the_port_emits_tokens() {
 	let Port = Store::Port::Defaults()
 		.into_iter()
@@ -312,6 +404,30 @@ fn the_lifecycle_survives_odd_ports() {
 	};
 
 	assert!(Store::Port::Lifecycle(&Empty).is_empty(), "no hooks, no machine");
+
+	let Duplicate = Store::Port::Type {
+		Id:String::from("D"),
+		Hooks:vec![String::from("begin"), String::from("begin")],
+		Contract:String::from("c"),
+		Lifecycle:String::from("D"),
+	};
+
+	assert!(
+		Store::Port::Validate(std::path::Path::new("."), &Duplicate).is_err(),
+		"duplicate hooks are refused at write"
+	);
+
+	let Blank = Store::Port::Type {
+		Id:String::from("B"),
+		Hooks:vec![String::from("")],
+		Contract:String::from("c"),
+		Lifecycle:String::from("B"),
+	};
+
+	assert!(
+		Store::Port::Validate(std::path::Path::new("."), &Blank).is_err(),
+		"empty hooks are refused at write"
+	);
 }
 
 #[test]

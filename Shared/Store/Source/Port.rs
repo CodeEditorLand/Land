@@ -45,6 +45,22 @@ crate::Family! {
 			));
 		}
 
+		let mut Seen:std::collections::BTreeSet<&str> =
+			std::collections::BTreeSet::new();
+
+		for Hook in &Each.Hooks {
+			if Hook.is_empty() {
+				return Err(format!("port `{}` has an empty hook", Each.Id));
+			}
+
+			if !Seen.insert(Hook.as_str()) {
+				return Err(format!(
+					"port `{}` repeats hook `{Hook}`",
+					Each.Id
+				));
+			}
+		}
+
 		Ok(())
 	},
 	Message: "every port names its id, hooks, contract and the lifecycle attached to it",

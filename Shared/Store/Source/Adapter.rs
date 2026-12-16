@@ -39,6 +39,23 @@ crate::Family! {
 			));
 		}
 
+		if Each.Phases.is_empty() {
+			return Err(format!(
+				"adapter `{}` declares no phases",
+				Each.Id
+			));
+		}
+
+		if Each.Root.starts_with('/')
+			|| Each.Root.starts_with("~/")
+			|| Each.Root.contains("/Users/")
+		{
+			return Err(format!(
+				"adapter `{}` names an absolute or machine-local root `{}`",
+				Each.Id, Each.Root
+			));
+		}
+
 		Ok(())
 	},
 	Message: "every adapter names its id, element, root, phases, derive, gate, metric and apply",
