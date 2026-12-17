@@ -57,4 +57,18 @@ fn Message_Standard_Refuses_Drift() {
 	assert!(Message::Check("ends with a period.").is_err());
 
 	assert!(Message::Check("FATAL: broke").is_err());
+
+	assert!(Message::Check("Cannot read file.").is_err());
+
+	assert!(Message::Code("Land.Maintain.Graph.Cycle").is_ok());
+
+	assert!(Message::Code("Other.Maintain.Cycle").is_err());
+
+	assert!(Message::Code("Land..Cycle").is_err());
+
+	assert!(Message::ID("graph-cycle").is_ok());
+
+	assert!(Message::ID("Graph_Cycle").is_err());
+
+	assert!(Message::ID("-graph").is_err());
 }
