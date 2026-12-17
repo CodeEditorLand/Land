@@ -3,7 +3,7 @@
 # Store - Capabilities
 
 revision: `working-tree`
-digest: `105491a93de9ecec1317b5c41b451bec4811422dbb9488e35c2e9cf730658441`
+digest: `4561565f006aec73d448c93f4ef7638414f353ce1ac8e130e9676f61ff636e3e`
 
 | Id | Provided_By | Compiled | Feature | Tokens |
 |---|---|---|---|---|
@@ -34,7 +34,7 @@ digest: `105491a93de9ecec1317b5c41b451bec4811422dbb9488e35c2e9cf730658441`
 | `BaseBrowser` | `Unknown` | `false` | `base_browser` | selectOption.entry.template, toolbar.toggle.more |
 | `BaseCommon` | `Unknown` | `false` | `base_common` | vs.actions.empty, vs.actions.separator |
 | `BaseNode` | `Unknown` | `false` | `base_node` | - |
-| `BaseParts` | `Unknown` | `false` | `base_parts` | channel, client1, client2, subscriptions, test |
+| `BaseParts` | `Unknown` | `false` | `base_parts` | channel, client1, client2, subscriptions, test, testchannel |
 | `BaseTest` | `Unknown` | `false` | `base_test` | aa.txt, ab.txt, b.txt, ba.txt, bb.txt, c.txt, ca.txt, cb.txt, nest.txt, web.nav |
 | `BracketPairColorizer2Telemetry` | `Sky` | `false` | `bracketPairColorizer2Telemetry` | `workbench.contrib.bracketPairColorizer2Telemetry` |
 | `BrowserView` | `Sky` | `false` | `browserView` | IBrowserAutoReloadService, IBrowserOverlayManager, IBrowserViewCDPService, IBrowserViewGroupMainService, IBrowserViewMainService, IBrowserViewWorkbenchService, IBrowserZoomService, IPlaywrightService, browser.configureSearchEngine, browser.favorites.delete, browser.history.delete, browser.toggleFavorite, browserAutoReloadService, browserOverlayManager, browserView, browserView.chatAgentTools |
@@ -45,7 +45,7 @@ digest: `105491a93de9ecec1317b5c41b451bec4811422dbb9488e35c2e9cf730658441`
 | `ChatWindow` | `Sky` | `false` | `chatWindow` | IChatWindowService, chatWindowService, workbench.action.chatWindow.resetLayout, workbench.action.chatWindow.showChatOnly, workbench.action.chatWindow.showEditorAboveChat, workbench.action.chatWindow.showEditorOnly, workbench.action.chatWindow.showSideBySide, workbench.action.chatWindow.toggleArrangement, workbench.action.chatWindow.toggleChat, workbench.action.chatWindow.toggleConversation, workbench.action.chatWindow.toggleEditor, workbench.editors.terminal |
 | `Checksum` | `Wind` | `false` | `checksum` | IChecksumService, checksumService |
 | `Clipboard` | `Sky` | `false` | `clipboard` | IClipboardService, clipboardService |
-| `Code` | `Mountain` | `false` | `code` | IUserDataSyncResourceProviderService, checksum, customEndpointTelemetry, diagnostics, encryption, extensionTipsService, extensionhostdebugservice, extensions, externalTerminal, fileManagedSettings, keyboardLayout, languagePacks, launch, localGit, logger, mcpManagement |
+| `Code` | `Mountain` | `false` | `code` | IUserDataSyncResourceProviderService, checksum, customEndpointTelemetry, diagnostics, encryption, extensionTipsService, extensionhostdebugservice, extensions, externalTerminal, fileManagedSettings, keyboardLayout, languagePacks, launch, localGit, localPty, logger |
 | `CodeActions` | `Sky` | `false` | `codeActions` | `workbench.contrib.codeActions.kindsSchema` |
 | `CodeEditor` | `Sky` | `false` | `codeEditor` | diffeditor.contrib.toggleWordWrapController, editor.action.announceCursorPosition, editor.action.hideEmptyEditorHint, editor.action.inspectTMScopes, editor.action.renderWhitespace.all, editor.action.renderWhitespace.boundary, editor.action.renderWhitespace.none, editor.action.renderWhitespace.selection, editor.action.renderWhitespace.trailing, editor.action.selectionClipboardPaste, editor.action.startDebugTextMate, editor.action.toggleColumnSelection, editor.action.toggleMinimap, editor.action.toggleOvertypeInsertMode, editor.action.toggleRenderControlCharacter, editor.action.toggleRenderWhitespace |
 | `CommandRelay` | `Sky` | `true` | `command_relay` | sky://command/execute, CommandRelay, SkyCommandRelay, CloseDocument |

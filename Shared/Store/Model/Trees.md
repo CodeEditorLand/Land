@@ -3,7 +3,7 @@
 # Store - Trees
 
 revision: `working-tree`
-digest: `26f914845e6583d77eb77d20d9126a48794992fcd8031325c240401cecfd6e85`
+digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
 
 | Id | Prefixes | Element | Services | Channels | Proxies | Schemas | Commands | Conditions | Events | StateFamilies | Keybindings | ExtensionPoints | Menus |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -16,7 +16,7 @@ digest: `26f914845e6583d77eb77d20d9126a48794992fcd8031325c240401cecfd6e85`
 | `actions` | `["vs/platform/actions","vs/workbench/services/actions"]` | `Wind` | 2 | 0 | 0 | 77 | 7 | 2 | 16 | 0 | 0 | 3 | 38 |
 | `activity` | `["vs/workbench/services/activity"]` | `Sky` | 1 | 0 | 0 | 14 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | `agentEditorComments` | `["vs/workbench/services/agentEditorComments"]` | `Sky` | 1 | 0 | 0 | 9 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
-| `agentHost` | `["vs/platform/agentHost","vs/workbench/services/agentHost"]` | `Wind` | 124 | 1 | 0 | 6937 | 153 | 375 | 669 | 64 | 0 | 0 | 0 |
+| `agentHost` | `["vs/platform/agentHost","vs/workbench/services/agentHost"]` | `Wind` | 124 | 6 | 0 | 6937 | 153 | 375 | 669 | 64 | 0 | 0 | 0 |
 | `agentPlugins` | `["vs/platform/agentPlugins"]` | `Wind` | 0 | 0 | 0 | 18 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | `agentsMode` | `["vs/workbench/services/agentsMode"]` | `Sky` | 1 | 0 | 0 | 13 | 2 | 0 | 6 | 0 | 0 | 0 | 0 |
 | `agentsVoice` | `["vs/workbench/contrib/agentsVoice"]` | `Sky` | 2 | 0 | 0 | 38 | 23 | 0 | 1 | 0 | 0 | 0 | 1 |
@@ -34,7 +34,7 @@ digest: `26f914845e6583d77eb77d20d9126a48794992fcd8031325c240401cecfd6e85`
 | `base-browser` | `["vs/base/browser"]` | `Unknown` | 0 | 0 | 0 | 721 | 2 | 24 | 211 | 2 | 0 | 0 | 0 |
 | `base-common` | `["vs/base/common"]` | `Unknown` | 0 | 0 | 0 | 815 | 2 | 33 | 23 | 8 | 0 | 0 | 0 |
 | `base-node` | `["vs/base/node"]` | `Unknown` | 0 | 0 | 0 | 38 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
-| `base-parts` | `["vs/base/parts"]` | `Unknown` | 0 | 5 | 0 | 180 | 0 | 12 | 22 | 3 | 0 | 0 | 0 |
+| `base-parts` | `["vs/base/parts"]` | `Unknown` | 0 | 6 | 0 | 180 | 0 | 12 | 22 | 3 | 0 | 0 | 0 |
 | `base-test` | `["vs/base/test"]` | `Unknown` | 0 | 0 | 0 | 120 | 10 | 86 | 5 | 0 | 0 | 0 | 0 |
 | `bracketPairColorizer2Telemetry` | `["vs/workbench/contrib/bracketPairColorizer2Telemetry"]` | `Sky` | 0 | 0 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `browserView` | `["vs/platform/browserView","vs/workbench/contrib/browserView","vs/workbench/services/browserView"]` | `Sky` | 8 | 1 | 0 | 407 | 23 | 4 | 158 | 1 | 0 | 0 | 8 |
@@ -45,7 +45,7 @@ digest: `26f914845e6583d77eb77d20d9126a48794992fcd8031325c240401cecfd6e85`
 | `chatWindow` | `["vs/workbench/contrib/chatWindow"]` | `Sky` | 1 | 0 | 0 | 62 | 10 | 0 | 18 | 1 | 0 | 0 | 0 |
 | `checksum` | `["vs/platform/checksum"]` | `Wind` | 1 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `clipboard` | `["vs/platform/clipboard","vs/workbench/services/clipboard"]` | `Sky` | 1 | 0 | 0 | 5 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
-| `code` | `["vs/code"]` | `Mountain` | 0 | 42 | 0 | 43 | 0 | 48 | 3 | 1 | 0 | 0 | 0 |
+| `code` | `["vs/code"]` | `Mountain` | 0 | 43 | 0 | 43 | 0 | 48 | 3 | 1 | 0 | 0 | 0 |
 | `codeActions` | `["vs/workbench/contrib/codeActions"]` | `Sky` | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `codeEditor` | `["vs/workbench/contrib/codeEditor"]` | `Sky` | 0 | 0 | 0 | 119 | 56 | 12 | 10 | 0 | 4 | 0 | 5 |
 | `commands` | `["vs/platform/commands","vs/workbench/contrib/commands","vs/workbench/services/commands"]` | `Wind` | 1 | 0 | 0 | 11 | 6 | 0 | 5 | 0 | 0 | 0 | 0 |
@@ -198,7 +198,7 @@ digest: `26f914845e6583d77eb77d20d9126a48794992fcd8031325c240401cecfd6e85`
 | `tags` | `["vs/workbench/contrib/tags"]` | `Sky` | 1 | 0 | 0 | 5 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
 | `tasks` | `["vs/workbench/contrib/tasks"]` | `Sky` | 1 | 0 | 0 | 221 | 33 | 1 | 22 | 2 | 1 | 3 | 23 |
 | `telemetry` | `["vs/platform/telemetry","vs/workbench/contrib/telemetry","vs/workbench/services/telemetry"]` | `Wind` | 2 | 0 | 0 | 92 | 8 | 4 | 5 | 0 | 0 | 0 | 0 |
-| `terminal` | `["vs/platform/terminal","vs/workbench/contrib/terminal","vs/workbench/contrib/terminalContrib","vs/workbench/services/terminal"]` | `Sky` | 21 | 0 | 0 | 962 | 65 | 173 | 246 | 42 | 0 | 1 | 16 |
+| `terminal` | `["vs/platform/terminal","vs/workbench/contrib/terminal","vs/workbench/contrib/terminalContrib","vs/workbench/services/terminal"]` | `Sky` | 21 | 5 | 0 | 962 | 65 | 173 | 246 | 42 | 0 | 1 | 16 |
 | `test` | `["vs/platform/test"]` | `Wind` | 0 | 0 | 0 | 2 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | `testing` | `["vs/workbench/contrib/testing"]` | `Sky` | 9 | 0 | 0 | 387 | 25 | 1 | 41 | 8 | 0 | 0 | 0 |
 | `textMate` | `["vs/workbench/services/textMate"]` | `Sky` | 1 | 0 | 0 | 34 | 2 | 3 | 1 | 0 | 0 | 1 | 0 |
