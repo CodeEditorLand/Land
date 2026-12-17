@@ -564,8 +564,9 @@ pub fn Manifest_Version(Manifest:&str) -> Result<String, String> {
 		.ok_or_else(|| String::from("Cargo.toml states no package.version"))
 }
 
-/// Watch `Cargo.toml` and emit `CARGO_PKG_VERSION` from its version.
-pub fn Package_Boilerplate(Directives:&mut Build) -> Result<(), String> {
+/// Watch `Cargo.toml`, emit `CARGO_PKG_VERSION` from its version and return
+/// that version.
+pub fn Package_Boilerplate(Directives:&mut Build) -> Result<String, String> {
 	Directives.Watch("Cargo.toml");
 
 	let Text = std::fs::read_to_string("Cargo.toml")
@@ -575,5 +576,5 @@ pub fn Package_Boilerplate(Directives:&mut Build) -> Result<(), String> {
 
 	Directives.Set("CARGO_PKG_VERSION", &Version);
 
-	Ok(())
+	Ok(Version)
 }
