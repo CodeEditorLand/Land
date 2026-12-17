@@ -308,7 +308,7 @@ fn Fold_Deduplicates_Nodes_And_Connections() {
 	let Connection = Connection::New(Assembly.clone(), Edge::Uses, Material.clone());
 
 	let Graph = Backplane::Fold(
-		vec![Assembly.clone(), Material.clone(), Assembly],
+		vec![Assembly.clone(), Material.clone(), Assembly.clone()],
 		vec![Connection.clone(), Connection],
 	)
 	.expect("fold");

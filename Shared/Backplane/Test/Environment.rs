@@ -72,7 +72,7 @@ fn Prewarm_Rows_Include_Discovered_And_Named_Keys() {
 fn Emit_Tier_Features_Adds_Declared_Features_Only() {
 	let mut Environment_Map = std::collections::BTreeMap::new();
 
-	Environment_Map.insert(String::from("TierTerminal"), String::from("Node"));
+	Environment_Map.insert(String::from("TierTerminal"), String::from("Mountain"));
 
 	Environment_Map.insert(String::from("TierTelemetry"), String::from("Disabled"));
 
