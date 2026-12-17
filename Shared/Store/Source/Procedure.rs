@@ -131,6 +131,12 @@ pub const Export_Handlers:&[&str] = &[
 	"settle",
 ];
 
+/// The hooks the infer runner wires: every non-retire hook of
+/// `Procedure/Infer`, in port order. `retire` is terminal and has no handler.
+pub const Infer_Handlers:&[&str] = &[
+	"scan", "parse", "extract", "lower", "project", "verify", "settle",
+];
+
 /// Advance one step of a procedure plan: the pure transition function over
 /// `Step` rows.
 ///

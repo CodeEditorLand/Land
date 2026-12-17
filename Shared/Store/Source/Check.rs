@@ -197,6 +197,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Export_Hook_Has_A_Handler", "Shared/Store::Procedure", &["Port", "Step"], "every non-retire hook of Procedure/Export has a handler in Procedure::Export_Handlers"),
 
+		("Every_Infer_Hook_Has_A_Handler", "Shared/Store::Procedure", &["Port", "Step"], "every non-retire hook of Procedure/Infer has a handler in Procedure::Infer_Handlers"),
+
 		("Every_Settled_Step_Has_A_Receipt", "Shared/Store::Procedure", &["Step", "Receipt"], "a fully settled procedure plan has a receipt whose output is its plan digest and rule its procedure"),
 
 		("Every_Host_Has_An_Entry", "Shared/Store::Host", &["Host", "Host_Entry"], "every host adapter declares at least one entry"),
@@ -1876,60 +1878,76 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	// Every non-retire hook of Procedure/Export has a handler in the export
-	// runner's handler list, and no handler names a hook the port does not
-	// declare.
+	// Every non-retire hook of each declared procedure port has a handler in
+	// its runner's handler list, and no handler names a hook the port does
+	// not declare.
 	{
-		let Export_Port = crate::Port::Defaults()
-			.into_iter()
-			.find(|Each| Each.Id == "Procedure/Export");
+		let Procedures:[(&str, &[&str], &str); 2] = [
+			(
+				"Procedure/Export",
+				crate::Procedure::Export_Handlers,
+				"Every_Export_Hook_Has_A_Handler",
+			),
+			(
+				"Procedure/Infer",
+				crate::Procedure::Infer_Handlers,
+				"Every_Infer_Hook_Has_A_Handler",
+			),
+		];
 
-		match Export_Port {
-			Some(Port) => {
-				for Hook in &Port.Hooks {
-					if Hook.as_str() == "retire" {
-						continue;
+		for (Port_Id, Handlers, Check) in Procedures {
+			let Port = crate::Port::Defaults()
+				.into_iter()
+				.find(|Each| Each.Id == Port_Id);
+
+			match Port {
+				Some(Port) => {
+					for Hook in &Port.Hooks {
+						if Hook.as_str() == "retire" {
+							continue;
+						}
+
+						if !Handlers.contains(&Hook.as_str()) {
+							Out.push(One(
+								Check,
+								Hook,
+								"Error",
+								&format!(
+									"hook `{Hook}` of `{Port_Id}` has no \
+									 handler in the runner's handler list"
+								),
+							));
+						}
 					}
 
-					if !crate::Procedure::Export_Handlers
-						.contains(&Hook.as_str())
-					{
-						Out.push(One(
-							"Every_Export_Hook_Has_A_Handler",
-							Hook,
-							"Error",
-							&format!(
-								"export hook `{Hook}` has no handler in \
-								 Procedure::Export_Handlers"
-							),
-						));
+					for Handler in Handlers {
+						if !Port
+							.Hooks
+							.iter()
+							.any(|Hook| Hook.as_str() == *Handler)
+						{
+							Out.push(One(
+								Check,
+								Handler,
+								"Error",
+								&format!(
+									"handler `{Handler}` is not a hook of \
+									 `{Port_Id}`"
+								),
+							));
+						}
 					}
-				}
+				},
 
-				for Handler in crate::Procedure::Export_Handlers {
-					if !Port.Hooks.iter().any(|Hook| Hook.as_str() == *Handler)
-					{
-						Out.push(One(
-							"Every_Export_Hook_Has_A_Handler",
-							Handler,
-							"Error",
-							&format!(
-								"handler `{Handler}` is not a hook of \
-								 Procedure/Export"
-							),
-						));
-					}
-				}
-			},
-
-			None => {
-				Out.push(One(
-					"Every_Export_Hook_Has_A_Handler",
-					"Procedure/Export",
-					"Error",
-					"Procedure/Export port is not declared",
-				));
-			},
+				None => {
+					Out.push(One(
+						Check,
+						Port_Id,
+						"Error",
+						&format!("`{Port_Id}` port is not declared"),
+					));
+				},
+			}
 		}
 	}
 
