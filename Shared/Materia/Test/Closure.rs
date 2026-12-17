@@ -10,7 +10,7 @@
 //! - The catalogue is valid and has 48 operation addresses (12 Divisions x 4
 //!   Operations).
 
-use Materia::Catalogue;
+use Materia::{Catalogue, Closure, Closures_Independent};
 
 const ALLOWED_DEPENDENCIES:&[&str] = &["Report", "sha2"];
 
@@ -108,4 +108,42 @@ fn Catalogue_Is_Valid_And_Complete() {
 	assert_eq!(Catalogue::Validate(), Ok(()));
 
 	assert_eq!(Catalogue::Count(), 48);
+}
+
+#[test]
+fn Material_Closures_Are_Independent() {
+	let Five:Vec<Closure> = [
+		"Metrics|",
+		"Seal|",
+		"Store|",
+		"Route|",
+		"Verify|",
+	]
+	.iter()
+	.map(|Each| Closure::Parse(Each).expect("closure"))
+	.collect();
+
+	assert!(Closures_Independent(&Five).is_ok());
+
+	let Round = Closure::Parse(&Five[0].Text()).expect("round");
+
+	assert_eq!(Round, Five[0]);
+
+	let mut Leak = Closure::New("Metrics");
+
+	Leak.Depend("Land::Mountain");
+
+	assert!(Leak.Check().is_err());
+
+	let mut Heavy = Closure::New("Store");
+
+	Heavy.Depend("tokio");
+
+	assert!(Heavy.Check().is_err());
+
+	let mut Duplicate = Closure::New("Seal");
+
+	Duplicate.Depend("sha2").Depend("sha2");
+
+	assert!(Duplicate.Check().is_err());
 }

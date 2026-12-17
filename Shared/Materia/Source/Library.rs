@@ -1172,6 +1172,117 @@ pub fn Providers_Qualified(Providers:&[Provider]) -> Result<(), String> {
 	Ok(())
 }
 
+/// One material's dependency closure: the material name and the external
+/// crates its provider would pull in.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Closure {
+	/// The material this closure describes.
+	pub Material:String,
+
+	/// The external dependencies of its provider (empty for a pure material).
+	pub Dependencies:Vec<String>,
+}
+
+impl Closure {
+	/// Build a closure record for one material.
+	pub fn New(Material:&str) -> Self {
+		Self { Material:Material.to_string(), ..Self::default() }
+	}
+
+	/// Add one dependency name.
+	pub fn Depend(&mut self, Dependency:&str) -> &mut Self {
+		self.Dependencies.push(Dependency.to_string());
+
+		self
+	}
+
+	/// Check that the material is named and no dependency leaks Land/Neil or a
+	/// heavy product runtime into the closure.
+	pub fn Check(&self) -> Result<(), String> {
+		if self.Material.is_empty() {
+			return Err(String::from("closure has no material"));
+		}
+
+		let Forbidden = [
+			"Land", "Element", "Store", "Backplane", "Maintain", "tokio",
+			"redb",
+		];
+
+		let mut Seen = std::collections::BTreeSet::new();
+
+		for Dependency in &self.Dependencies {
+			if Dependency.is_empty() {
+				return Err(format!(
+					"closure for `{}` names an empty dependency",
+					self.Material
+				));
+			}
+
+			for Word in Forbidden {
+				let Bound = Dependency
+					.split(|Ch:char| !Ch.is_alphanumeric() && Ch != '_')
+					.any(|Each| Each == Word);
+
+				if Bound {
+					return Err(format!(
+						"closure for `{}` depends on `{Dependency}`; Materia must not know Land or Neil",
+						self.Material
+					));
+				}
+			}
+
+			if !Seen.insert(Dependency.as_str()) {
+				return Err(format!(
+					"closure for `{}` repeats dependency `{Dependency}`",
+					self.Material
+				));
+			}
+		}
+
+		Ok(())
+	}
+
+	/// The closure's single-line text form.
+	pub fn Text(&self) -> String {
+		format!("{}|{}", self.Material, self.Dependencies.join(","))
+	}
+
+	/// Parse a closure from its single-line text form.
+	pub fn Parse(Text:&str) -> Option<Self> {
+		let (Material, Rest) = Text.split_once('|')?;
+
+		let mut Out = Self::New(Material);
+
+		if !Rest.is_empty() {
+			for Each in Rest.split(',') {
+				Out.Depend(Each);
+			}
+		}
+
+		Out.Check().ok()?;
+
+		Some(Out)
+	}
+}
+
+/// Check every material closure is independent and unique.
+pub fn Closures_Independent(Closures:&[Closure]) -> Result<(), String> {
+	let mut Seen = std::collections::BTreeSet::new();
+
+	for Each in Closures {
+		Each.Check()?;
+
+		if !Seen.insert(Each.Material.as_str()) {
+			return Err(format!(
+				"closure for `{}` is declared twice",
+				Each.Material
+			));
+		}
+	}
+
+	Ok(())
+}
+
 /// M1 native interfaces: clock, environment and storage, as traits only.
 pub mod Native {
 
