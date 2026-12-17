@@ -78,6 +78,34 @@ pub const Specs:&[Spec] = &[
 		Gate:"cargo test -p Rest --test Server",
 	},
 	Spec {
+		Id:"Rest_Compiler_Options_Are_Read",
+
+		Subject:"Element/Rest/Configuration",
+
+		Predicate:"Every_Compiler_Option_Reaches_Oxc",
+
+		Expected:"every field of Configuration::Compiler::Struct is read by \
+		          Parse/Transform/Generate; no dead field (Strict, \
+		          TreeShaking removed); Effective declares the pinned \
+		          tsconfig values Rest overrides",
+
+		Gate:"cargo test -p Rest --test Compile && cargo test -p Rest --test \
+		      Effective",
+	},
+	Spec {
+		Id:"Rest_SourceMap_Is_Switchable",
+
+		Subject:"Element/Rest/Configuration",
+
+		Predicate:"SourceMap_Flag_And_Gate_Set_Codegen",
+
+		Expected:"--source-maps (compile, watch) and the SourceMaps env gate \
+		          set Compiler::Struct::SourceMap; Generate copies it; on \
+		          writes <file>.js.map + sourceMappingURL, off writes neither",
+
+		Gate:"cargo test -p Rest --test Compile",
+	},
+	Spec {
 		Id:"Deterministic_Emitter",
 
 		Subject:"Shared/Store::Derive",
