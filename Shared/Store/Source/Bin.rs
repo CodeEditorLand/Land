@@ -67,6 +67,8 @@ fn main() {
 
 		Some("steps") => Steps(&Arguments),
 
+		Some("schema") => Schema_Show(&Arguments),
+
 		Some("host") => Host(&Arguments),
 
 		Some("routes") => Routes(&Arguments),
@@ -154,6 +156,8 @@ fn Usage() -> ! {
 	eprintln!("store reach <store> [filter]");
 
 	eprintln!("store steps <store> [procedure]");
+
+	eprintln!("store schema <store> [filter]");
 
 	eprintln!("store host <store> <id>");
 
@@ -923,6 +927,57 @@ fn Plan(Arguments:&[String]) {
 		Err(Why) => {
 			Backplane::Fatal!("store: {Why}", 1);
 		},
+	}
+}
+
+/// Print schema rows (`store schema <store> [filter]`): kind, module:line,
+/// extends, members (kind name signature) and hole count.
+fn Schema_Show(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Path = std::path::Path::new(&Arguments[1]);
+
+	let Filter = Arguments.get(2).map(|Each| Each.as_str());
+
+	let Rows = match Store::Schema::Read(Path) {
+		Ok(Rows) => Rows,
+
+		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
+	};
+
+	let Shown:Vec<&Store::Schema::Type> = Rows
+		.iter()
+		.filter(|Each| match Filter {
+			Some(Needle) => {
+				Each.Name.contains(Needle) || Each.Id.contains(Needle)
+			},
+
+			None => true,
+		})
+		.collect();
+
+	println!("{} schema(s)", Shown.len());
+
+	for Each in Shown.iter().take(12) {
+		println!(
+			"  {} {} {}:{} members={} holes={} extends={:?}",
+			Each.Kind,
+			Each.Name,
+			Each.Module,
+			Each.Line.map(|L| L.to_string()).unwrap_or_default(),
+			Each.Members.len(),
+			Each.Holes.len(),
+			Each.Extends
+		);
+
+		for Member in Each.Members.iter().take(30) {
+			println!(
+				"    {:<9} {:<24} {}",
+				Member.Kind, Member.Name, Member.Signature
+			);
+		}
 	}
 }
 
