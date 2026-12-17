@@ -203,6 +203,10 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Host_Has_An_Entry", "Shared/Store::Host", &["Host", "Host_Entry"], "every host adapter declares at least one entry"),
 
+		("Every_Consumer_Names_A_Service", "Shared/Store::Consumer", &["Consumer", "Service"], "every consumer row names a service row key that exists"),
+
+		("Every_Consumer_Names_A_Context", "Shared/Store::Consumer", &["Consumer"], "every consumer row names a known context"),
+
 		("Every_Host_Entry_Points_At_An_Artefact", "Shared/Store::Host_Entry", &["Host_Entry"], "every host entry's source address exists under the Land root"),
 
 		("Every_Tool_Names_Tables", "Shared/Store::Tool", &["Tool"], "every tool reads and writes only known tables or families"),
@@ -1999,6 +2003,46 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						 digest {Prefix}"
 					),
 				));
+			}
+		}
+	}
+
+	// Every consumer row names a service row key that exists and a known
+	// context; an empty table (no facts pass yet) is fine.
+	{
+		let Rows = S!(crate::Consumer::Read(Store) |> Default);
+
+		if !Rows.is_empty() {
+			let Services = S!(crate::Service::Read(Store) |> Default);
+
+			let Keys:std::collections::BTreeSet<String> = Services
+				.iter()
+				.map(|Each| format!("{}@{}", Each.Id, Each.Module))
+				.collect();
+
+			for Row in &Rows {
+				if !Keys.contains(&Row.Service) {
+					Out.push(One(
+						"Every_Consumer_Names_A_Service",
+						&format!("{}/{}", Row.Service, Row.Module),
+						"Error",
+						"consumer names a service row that does not exist",
+					));
+				}
+
+				if !matches!(
+					Row.Context.as_str(),
+					"node" | "electron-main"
+						| "electron-utility" | "electron-browser"
+						| "worker" | "browser/common"
+				) {
+					Out.push(One(
+						"Every_Consumer_Names_A_Context",
+						&format!("{}/{}", Row.Service, Row.Module),
+						"Error",
+						"consumer has an unknown context",
+					));
+				}
 			}
 		}
 	}

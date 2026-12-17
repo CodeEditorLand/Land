@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `6717e41ee05b8e97b716dc0878d347605732c29fc7620fdbb60d473059c7da7f`
+digest: `08a28f93ec0e5ea54ec3d4ce073a21e75bc1bbf913973402e1be75024c94429d`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -26,6 +26,8 @@ digest: `6717e41ee05b8e97b716dc0878d347605732c29fc7620fdbb60d473059c7da7f`
 | `Event_Consistent` | `Shared/Store::Event` | `Error` | every state event names a service, an event, a signature and a module |
 | `Every_Boundary_Names_A_Service` | `Shared/Store::Boundary` | `Error` | every boundary names a service that exists in the Service table |
 | `Every_Check_Has_An_Evaluator` | `Shared/Store::Check` | `Error` | every declared check id has an evaluator in Check::Run |
+| `Every_Consumer_Names_A_Context` | `Shared/Store::Consumer` | `Error` | every consumer row names a known context |
+| `Every_Consumer_Names_A_Service` | `Shared/Store::Consumer` | `Error` | every consumer row names a service row key that exists |
 | `Every_Derived_Key_Has_An_Evaluator` | `Shared/Store::Derived` | `Error` | every derived key family has an evaluator in Derived::Eval |
 | `Every_Document_Event_Is_Modelled` | `Shared/Store::Event` | `Error` | every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row |
 | `Every_Element_Publishes_And_Polls` | `Shared/Store::Poll` | `Error` | every Element that declares a Notice has its needs satisfied in the store |

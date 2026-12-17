@@ -161,3 +161,103 @@ fn derive_records_every_referrer_with_its_context() {
 
 	assert_eq!(Rows[1].Context, "browser/common");
 }
+
+#[test]
+fn the_consumer_checks_name_an_unknown_service_and_context() {
+	let Fixture = Fixture::New("checks");
+
+	let Store = Fixture.Store();
+
+	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+		.expect("writes capabilities");
+
+	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+		.expect("writes compositions");
+
+	Store::Route::Write(&Store, &Store::Route::Defaults())
+		.expect("writes routes");
+
+	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+		.expect("writes selections");
+
+	let Service = Store::Service::Type {
+		Id:String::from("terminalService"),
+
+		Symbol:String::from("ITerminalService"),
+
+		Module:String::from("vs/platform/terminal/common/terminal.ts"),
+
+		Line:Some(10),
+
+		SourceSha256:None,
+
+		Side:String::from("both"),
+
+		Dependents:1,
+
+		Resolution:Store::Service::Resolution {
+			Mechanism:String::from("createDecorator"),
+
+			Module:String::from("vs/platform/instantiation/common/instantiation.ts"),
+
+			Key:String::from("Id"),
+
+			Evidence:String::from("createDecorator('terminalService')"),
+		},
+
+		Derivation:String::from("test"),
+	};
+
+	Store::Service::Write(&Store, &[Service]).expect("writes the service");
+
+	Store::Consumer::Write(
+		&Store,
+		&[
+			Row(
+				"terminalService@vs/platform/terminal/common/terminal.ts",
+				"ITerminalService",
+				"vs/platform/terminal/node/terminalProcess.ts",
+				"node",
+			),
+			Row(
+				"missingService@vs/other/thing.ts",
+				"IMissing",
+				"vs/platform/terminal/node/terminalProcess.ts",
+				"node",
+			),
+			Row(
+				"terminalService@vs/platform/terminal/common/terminal.ts",
+				"ITerminalService",
+				"vs/workbench/contrib/a/browser/a.ts",
+				"cosmic",
+			),
+		],
+	)
+	.expect("writes the consumers");
+
+	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+
+	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+		.iter()
+		.filter(|Each| {
+			Each.Check == "Every_Consumer_Names_A_Service"
+				|| Each.Check == "Every_Consumer_Names_A_Context"
+		})
+		.collect();
+
+	assert_eq!(
+		Bad.len(),
+		2,
+		"one unknown service and one unknown context: {Bad:?}"
+	);
+
+	assert!(
+		Bad.iter()
+			.any(|Each| Each.Check == "Every_Consumer_Names_A_Service")
+	);
+
+	assert!(
+		Bad.iter()
+			.any(|Each| Each.Check == "Every_Consumer_Names_A_Context")
+	);
+}
