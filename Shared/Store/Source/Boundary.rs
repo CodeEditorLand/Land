@@ -99,6 +99,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 						None => false,
 					}
+					|| (!Service.Type.is_empty() && Each.Name == Service.Type)
 			})
 			.collect();
 

@@ -583,6 +583,8 @@ fn the_tree_groups_modules_and_folds_contributions() {
 
 			Symbol:String::from(Symbol),
 
+			Type:String::new(),
+
 			Module:String::from(Module),
 
 			Line:Some(1),

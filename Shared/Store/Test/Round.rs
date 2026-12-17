@@ -602,6 +602,8 @@ fn service_metadata_is_keyed_by_projection() {
 
 		Symbol:String::from("IFileService"),
 
+		Type:String::new(),
+
 		Module:String::from("vs/platform/files/common/files.ts"),
 
 		Line:Some(26),

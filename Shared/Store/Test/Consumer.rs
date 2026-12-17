@@ -51,6 +51,8 @@ fn Row(Service:&str, Symbol:&str, Module:&str, Context:&str) -> Store::Consumer:
 
 		Symbol:String::from(Symbol),
 
+		Type:String::new(),
+
 		Module:String::from(Module),
 
 		Context:String::from(Context),
@@ -111,6 +113,8 @@ fn derive_records_every_referrer_with_its_context() {
 		Id:String::from("terminalService"),
 
 		Symbol:String::from("ITerminalService"),
+
+		Type:String::new(),
 
 		Module:String::from("vs/platform/terminal/common/terminal.ts"),
 
@@ -184,6 +188,8 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 		Id:String::from("terminalService"),
 
 		Symbol:String::from("ITerminalService"),
+
+		Type:String::new(),
 
 		Module:String::from("vs/platform/terminal/common/terminal.ts"),
 
@@ -284,6 +290,8 @@ fn the_dependents_count_matches_the_consumer_rows() {
 		Id:String::from("terminalService"),
 
 		Symbol:String::from("ITerminalService"),
+
+		Type:String::new(),
 
 		Module:String::from("vs/platform/terminal/common/terminal.ts"),
 

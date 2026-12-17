@@ -43,6 +43,8 @@ fn Service_Row(Id:&str, Symbol:&str, Module:&str) -> Store::Service::Type {
 
 		Symbol:String::from(Symbol),
 
+		Type:String::new(),
+
 		Module:String::from(Module),
 
 		Line:Some(1),

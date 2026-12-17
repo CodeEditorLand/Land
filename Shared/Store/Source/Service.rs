@@ -66,6 +66,11 @@ Family! {
 		/// The symbol that declares it, e.g. `ITerminalService`.
 		Symbol: String,
 
+		/// The decorator's type argument, e.g. `ICustomizationMarketplaceService`
+		/// (the interface or class the `createDecorator<T>` call is typed with;
+		/// empty when not written).
+		Type: String,
+
 		/// The tree-relative module that declares it.
 		Module: String,
 

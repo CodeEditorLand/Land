@@ -38,6 +38,8 @@ fn Row(Id:&str, Symbol:&str, Module:&str) -> Store::Service::Type {
 
 		Symbol:String::from(Symbol),
 
+		Type:String::new(),
+
 		Module:String::from(Module),
 
 		Line:Some(1),
@@ -198,5 +200,62 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 		Boundary.Schemas,
 		vec![format!("{Module}#AgentHostStateManager")],
 		"a service whose symbol is `I<Class>` attaches the `<Class>` schema"
+	);
+
+	// A decorator whose type argument names another interface attaches that
+	// interface's schema too.
+	let Other = "vs/platform/customizationMarketplace/common/platformCustomizationMarketplaceService.ts";
+
+	let mut Decorator = Row(
+		"platformCustomizationMarketplaceService",
+		"IPlatformCustomizationMarketplaceService",
+		Other,
+	);
+
+	Decorator.Type = String::from("ICustomizationMarketplaceService");
+
+	Store::Service::Write(&Store, &[Decorator]).expect("writes the service");
+
+	Store::Schema::Write(
+		&Store,
+		&[Store::Schema::Type {
+			Id:format!("{Other}#ICustomizationMarketplaceService"),
+
+			Kind:String::from("interface"),
+
+			Name:String::from("ICustomizationMarketplaceService"),
+
+			Module:String::from("vs/platform/customizationMarketplace/common/customizationMarketplaceService.ts"),
+
+			Line:Some(1),
+
+			SourceSha256:None,
+
+			Side:String::from("both"),
+
+			Extends:Vec::new(),
+
+			Members:Vec::new(),
+
+			Holes:Vec::new(),
+
+			Derivation:String::from("test"),
+		}],
+	)
+	.expect("writes the schema");
+
+	let Derived = Store::Boundary::Derive(&Store).expect("derives boundaries");
+
+	let Typed = Derived
+		.iter()
+		.find(|Each| {
+			Each.Service == format!("platformCustomizationMarketplaceService@{Other}")
+		})
+		.expect("the decorator-typed service has a boundary");
+
+	assert_eq!(
+		Typed.Schemas,
+		vec![format!("{Other}#ICustomizationMarketplaceService")],
+		"a service whose decorator type argument names an interface attaches its schema"
 	);
 }
