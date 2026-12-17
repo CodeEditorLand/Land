@@ -946,7 +946,7 @@ fn Reach(Arguments:&[String]) {
 
 	println!("{} reach pair(s)", Pairs.len());
 
-	for (Channel, Service) in Pairs.iter().take(20) {
+	for (Channel, Service) in Pairs.iter() {
 		println!("  {Channel} -> {Service}");
 	}
 }
