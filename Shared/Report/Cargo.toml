@@ -9,3 +9,7 @@ edition = "2021"
 [lib]
 name = "Report"
 path = "Source/Library.rs"
+
+[[test]]
+name = "Round"
+path = "Test/Round.rs"
