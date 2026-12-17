@@ -49,6 +49,17 @@ fn Vocabulary_Names_Round_Trip() {
 }
 
 #[test]
+fn Cue_And_Guard_Round_Trip() {
+	let Cue = Cue::New("build.cell", Machine::Build);
+
+	assert_eq!(Cue::Parse(&Cue.Text()), Some(Cue));
+
+	let Guard = Guard::New("allowed", true);
+
+	assert_eq!(Guard::Parse(&Guard.Text()), Some(Guard));
+}
+
+#[test]
 fn Parse_Refuses_Malformed_Records() {
 	assert!(Activation::Parse("bad").is_none());
 

@@ -284,6 +284,33 @@ fn Assembly_Graph_Builds_Materials_And_Providers() {
 }
 
 #[test]
+fn Fold_Refuses_A_Cycle() {
+	let Why = Backplane::Fold(
+		vec![
+			Node::Assembly("A".to_string()),
+			Node::Assembly("B".to_string()),
+		],
+		vec![
+			Connection::New(
+				Node::Assembly("A".to_string()),
+				Edge::Uses,
+				Node::Assembly("B".to_string()),
+			),
+			Connection::New(
+				Node::Assembly("B".to_string()),
+				Edge::Uses,
+				Node::Assembly("A".to_string()),
+			),
+		],
+	)
+	.expect_err("cycle refused");
+
+	assert!(Why.Text().contains("cycle"));
+
+	assert!(format!("{Why}").contains("A"));
+}
+
+#[test]
 fn Subgraph_Empty_Keep_Is_Empty() {
 	let Graph = Backplane::Fold(
 		vec![Node::Assembly("Cache".to_string())],

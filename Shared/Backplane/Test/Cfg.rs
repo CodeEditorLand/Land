@@ -142,6 +142,19 @@ fn Queries_Report_Presence_And_Values() {
 }
 
 #[test]
+fn Digest_Tracks_Flag_Changes() {
+	let mut Set = Cfg::From_Names(&["alpha"]);
+
+	let Before = Set.Digest();
+
+	Set.Flag("beta");
+
+	assert_ne!(Before, Set.Digest());
+
+	assert_eq!(Set.Digest(), Cfg::From_Names(&["alpha", "beta"]).Digest());
+}
+
+#[test]
 fn Capability_Name_Uses_The_Prefix() {
 	assert_eq!(Backplane::Cfg::Capability_Name("window"), "land_cap_window");
 }
