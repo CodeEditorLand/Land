@@ -25,3 +25,7 @@ path = "Test/Provider.rs"
 [[test]]
 name = "Closure"
 path = "Test/Closure.rs"
+
+[[test]]
+name = "Catalogue"
+path = "Test/Catalogue.rs"

@@ -385,7 +385,10 @@ fn reference_is_derived_from_the_tables() {
 
 	assert!(Reference.contains("T!(Digest(Prior, Key))"), "{Reference}");
 
-	assert!(Reference.contains("Atom: Key(Key), First, Texted"), "{Reference}");
+	assert!(
+		Reference.contains("Atom: Key(Key), Child(Key), First, Texted"),
+		"{Reference}"
+	);
 }
 
 #[test]

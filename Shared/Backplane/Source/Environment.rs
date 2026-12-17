@@ -550,3 +550,30 @@ pub fn Emit_Tiers(
 		Directives.Flag("no_node_host");
 	}
 }
+
+/// Read `[package].version` from a `Cargo.toml` text.
+pub fn Manifest_Version(Manifest:&str) -> Result<String, String> {
+	let Value:toml::Value = toml::from_str(Manifest)
+		.map_err(|Why| format!("Cargo.toml does not parse: {Why}"))?;
+
+	Value
+		.get("package")
+		.and_then(|Each| Each.get("version"))
+		.and_then(|Each| Each.as_str())
+		.map(|Each| Each.to_string())
+		.ok_or_else(|| String::from("Cargo.toml states no package.version"))
+}
+
+/// Watch `Cargo.toml` and emit `CARGO_PKG_VERSION` from its version.
+pub fn Package_Boilerplate(Directives:&mut Build) -> Result<(), String> {
+	Directives.Watch("Cargo.toml");
+
+	let Text = std::fs::read_to_string("Cargo.toml")
+		.map_err(|Why| format!("Cargo.toml cannot be read: {Why}"))?;
+
+	let Version = Manifest_Version(&Text)?;
+
+	Directives.Set("CARGO_PKG_VERSION", &Version);
+
+	Ok(())
+}

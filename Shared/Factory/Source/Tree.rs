@@ -153,6 +153,8 @@ pub fn Out_With(
 
 	Summary.Manifest.Check()?;
 
+	Summary.Manifest.Write(&Out.join("Report.tsv"))?;
+
 	Ok(Summary)
 }
 

@@ -23,3 +23,7 @@ serde_json = { workspace = true }
 [[test]]
 name = "Library"
 path = "Test/Library.rs"
+
+[[test]]
+name = "Expand"
+path = "Test/Expand.rs"
