@@ -62,3 +62,69 @@ Family! {
 
 	Message: "every consumer names its service, symbol, module and context",
 }
+
+/// The context a module path belongs to: the first matching process segment,
+/// else `browser/common`.
+pub fn Context_Of(Module:&str) -> &'static str {
+	for Seg in Module.split('/') {
+		match Seg {
+			"node" => return "node",
+
+			"electron-main" => return "electron-main",
+
+			"electron-utility" => return "electron-utility",
+
+			"electron-browser" => return "electron-browser",
+
+			"worker" => return "worker",
+
+			_ => {},
+		}
+	}
+
+	"browser/common"
+}
+
+/// Derive the consumer rows from the service rows and the references map: one
+/// row per referrer module (the declaring module itself excluded), with the
+/// context taken from the referrer's path.
+pub fn Derive(
+	Services:&[crate::Service::Type],
+
+	References:&std::collections::HashMap<
+		String,
+		std::collections::HashSet<String>,
+	>,
+) -> Vec<Type> {
+	let mut Out:Vec<Type> = Vec::new();
+
+	for One in Services {
+		let Some(Files) = References.get(&One.Symbol) else {
+			continue;
+		};
+
+		let Key = format!("{}@{}", One.Id, One.Module);
+
+		for File in Files {
+			if File == &One.Module {
+				continue;
+			}
+
+			Out.push(Type {
+				Service:Key.clone(),
+
+				Symbol:One.Symbol.clone(),
+
+				Module:File.clone(),
+
+				Context:String::from(Context_Of(File)),
+			});
+		}
+	}
+
+	Out.sort_by(|A, B| {
+		A.Service.cmp(&B.Service).then(A.Module.cmp(&B.Module))
+	});
+
+	Out
+}

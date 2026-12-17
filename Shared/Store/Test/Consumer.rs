@@ -104,3 +104,60 @@ fn consumers_round_trip_and_refuse_a_missing_service_or_module() {
 		"a consumer needs a module"
 	);
 }
+
+#[test]
+fn derive_records_every_referrer_with_its_context() {
+	let One = Store::Service::Type {
+		Id:String::from("terminalService"),
+
+		Symbol:String::from("ITerminalService"),
+
+		Module:String::from("vs/platform/terminal/common/terminal.ts"),
+
+		Line:Some(10),
+
+		SourceSha256:None,
+
+		Side:String::from("both"),
+
+		Dependents:2,
+
+		Resolution:Store::Service::Resolution {
+			Mechanism:String::from("createDecorator"),
+
+			Module:String::from("vs/platform/instantiation/common/instantiation.ts"),
+
+			Key:String::from("Id"),
+
+			Evidence:String::from("createDecorator('terminalService')"),
+		},
+
+		Derivation:String::from("test"),
+	};
+
+	let mut Files = std::collections::HashSet::new();
+
+	Files.insert(String::from("vs/platform/terminal/common/terminal.ts"));
+
+	Files.insert(String::from("vs/platform/terminal/node/terminalProcess.ts"));
+
+	Files.insert(String::from("vs/workbench/contrib/terminal/browser/terminalView.ts"));
+
+	let mut References = std::collections::HashMap::new();
+
+	References.insert(String::from("ITerminalService"), Files);
+
+	let Rows = Store::Consumer::Derive(&[One], &References);
+
+	assert_eq!(Rows.len(), 2, "the declaring module is not its own consumer");
+
+	assert_eq!(Rows[0].Module, "vs/platform/terminal/node/terminalProcess.ts");
+
+	assert_eq!(Rows[0].Context, "node");
+
+	assert_eq!(Rows[0].Service, "terminalService@vs/platform/terminal/common/terminal.ts");
+
+	assert_eq!(Rows[1].Module, "vs/workbench/contrib/terminal/browser/terminalView.ts");
+
+	assert_eq!(Rows[1].Context, "browser/common");
+}
