@@ -3,19 +3,19 @@
 //! ## What this is
 //!
 //! The first Materia level: pure, domain-neutral materials with no I/O,
-//! no Land names and no Neil names. This crate provides `Seal`, `Coordinate`,
+//! no product names. This crate provides `Seal`, `Coordinate`,
 //! `Delta`, `Predicate` and the 12 Divisions x 4 Operations catalogue.
 //!
 //! ## Why it exists
 //!
 //! Materia describes what exists (Materials, Providers, Alloys, Assemblies);
-//! the Backplane describes how it connects. Keeping M0 free of Land and Neil
-//! lets every later assembly - Maintain, Mountain, Rest, Air, Grove, Vine,
-//! Cache - reuse the same pure materials without importing an Element.
+//! the Backplane describes how it connects. Keeping M0 free of product names
+//! lets every later assembly reuse the same pure materials without importing
+//! a product crate.
 //!
 //! ## What it refuses
 //!
-//! - Any dependency on an Element, a Land crate or a Neil crate.
+//! - Any dependency on a product crate or element.
 //! - Any I/O, clock, random source or environment read in M0.
 //! - A non-deterministic digest: `Seal::Digest_Of` hashes canonical text only.
 
@@ -526,17 +526,17 @@ pub mod Catalogue {
 /// The five Materia levels, outer to inner.
 pub mod Level {
 
-	/// One level in Products -> Land -> Neil -> Assemblies -> Materia.
+	/// One level in Products -> Application -> Orchestration -> Assemblies -> Materia.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 	pub enum Level {
 		/// The shipped application or product.
 		Products,
 
-		/// The Land workspace and its Elements.
-		Land,
+		/// An application workspace and its elements.
+		Application,
 
-		/// The Neil composition layer.
-		Neil,
+		/// The orchestration composition layer.
+		Orchestration,
 
 		/// A named group of Materia materials.
 		Assemblies,
@@ -553,9 +553,9 @@ pub mod Level {
 
 				Level::Assemblies => 1,
 
-				Level::Neil => 2,
+				Level::Orchestration => 2,
 
-				Level::Land => 3,
+				Level::Application => 3,
 
 				Level::Products => 4,
 			}
@@ -566,9 +566,9 @@ pub mod Level {
 			match self {
 				Level::Products => "Products",
 
-				Level::Land => "Land",
+				Level::Application => "Application",
 
-				Level::Neil => "Neil",
+				Level::Orchestration => "Orchestration",
 
 				Level::Assemblies => "Assemblies",
 
@@ -580,8 +580,8 @@ pub mod Level {
 		pub fn All() -> [Self; 5] {
 			[
 				Level::Products,
-				Level::Land,
-				Level::Neil,
+				Level::Application,
+				Level::Orchestration,
 				Level::Assemblies,
 				Level::Materia,
 			]
@@ -1196,17 +1196,13 @@ impl Closure {
 		self
 	}
 
-	/// Check that the material is named and no dependency leaks Land/Neil or a
-	/// heavy product runtime into the closure.
+	/// Check that the material is named and its dependencies are non-empty and
+	/// unique. Which dependencies are admissible is a caller policy, not
+	/// Materia's knowledge.
 	pub fn Check(&self) -> Result<(), String> {
 		if self.Material.is_empty() {
 			return Err(String::from("closure has no material"));
 		}
-
-		let Forbidden = [
-			"Land", "Element", "Store", "Backplane", "Maintain", "tokio",
-			"redb",
-		];
 
 		let mut Seen = std::collections::BTreeSet::new();
 
@@ -1216,19 +1212,6 @@ impl Closure {
 					"closure for `{}` names an empty dependency",
 					self.Material
 				));
-			}
-
-			for Word in Forbidden {
-				let Bound = Dependency
-					.split(|Ch:char| !Ch.is_alphanumeric() && Ch != '_')
-					.any(|Each| Each == Word);
-
-				if Bound {
-					return Err(format!(
-						"closure for `{}` depends on `{Dependency}`; Materia must not know Land or Neil",
-						self.Material
-					));
-				}
 			}
 
 			if !Seen.insert(Dependency.as_str()) {
