@@ -207,6 +207,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Consumer_Names_A_Context", "Shared/Store::Consumer", &["Consumer"], "every consumer row names a known context"),
 
+		("Service_Dependents_Match_Consumers", "Shared/Store::Consumer", &["Service", "Consumer"], "each service's Dependents count equals its Consumer rows"),
+
 		("Every_Host_Entry_Points_At_An_Artefact", "Shared/Store::Host_Entry", &["Host_Entry"], "every host entry's source address exists under the Land root"),
 
 		("Every_Tool_Names_Tables", "Shared/Store::Tool", &["Tool"], "every tool reads and writes only known tables or families"),
@@ -2041,6 +2043,41 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						&format!("{}/{}", Row.Service, Row.Module),
 						"Error",
 						"consumer has an unknown context",
+					));
+				}
+			}
+		}
+	}
+
+	// Each service's Dependents count equals its Consumer rows (both derived
+	// from the same references; empty tables skip).
+	{
+		let Rows = S!(crate::Consumer::Read(Store) |> Default);
+
+		let Services = S!(crate::Service::Read(Store) |> Default);
+
+		if !Rows.is_empty() && !Services.is_empty() {
+			let mut Counts:std::collections::BTreeMap<String, usize> =
+				std::collections::BTreeMap::new();
+
+			for Row in &Rows {
+				*Counts.entry(Row.Service.clone()).or_default() += 1;
+			}
+
+			for Service in &Services {
+				let Key = format!("{}@{}", Service.Id, Service.Module);
+
+				let Count = Counts.get(&Key).copied().unwrap_or(0);
+
+				if Service.Dependents != Count {
+					Out.push(One(
+						"Service_Dependents_Match_Consumers",
+						&Key,
+						"Error",
+						&format!(
+							"dependents={} but consumer rows={Count}",
+							Service.Dependents
+						),
 					));
 				}
 			}

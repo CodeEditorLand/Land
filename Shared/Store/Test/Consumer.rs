@@ -261,3 +261,98 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 			.any(|Each| Each.Check == "Every_Consumer_Names_A_Context")
 	);
 }
+
+#[test]
+fn the_dependents_count_matches_the_consumer_rows() {
+	let Fixture = Fixture::New("dependents");
+
+	let Store = Fixture.Store();
+
+	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+		.expect("writes capabilities");
+
+	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+		.expect("writes compositions");
+
+	Store::Route::Write(&Store, &Store::Route::Defaults())
+		.expect("writes routes");
+
+	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+		.expect("writes selections");
+
+	let Service = Store::Service::Type {
+		Id:String::from("terminalService"),
+
+		Symbol:String::from("ITerminalService"),
+
+		Module:String::from("vs/platform/terminal/common/terminal.ts"),
+
+		Line:Some(10),
+
+		SourceSha256:None,
+
+		Side:String::from("both"),
+
+		Dependents:2,
+
+		Resolution:Store::Service::Resolution {
+			Mechanism:String::from("createDecorator"),
+
+			Module:String::from("vs/platform/instantiation/common/instantiation.ts"),
+
+			Key:String::from("Id"),
+
+			Evidence:String::from("createDecorator('terminalService')"),
+		},
+
+		Derivation:String::from("test"),
+	};
+
+	Store::Service::Write(&Store, &[Service.clone()])
+		.expect("writes the service");
+
+	Store::Consumer::Write(
+		&Store,
+		&[
+			Row(
+				"terminalService@vs/platform/terminal/common/terminal.ts",
+				"ITerminalService",
+				"vs/platform/terminal/node/terminalProcess.ts",
+				"node",
+			),
+			Row(
+				"terminalService@vs/platform/terminal/common/terminal.ts",
+				"ITerminalService",
+				"vs/workbench/contrib/terminal/browser/terminalView.ts",
+				"browser/common",
+			),
+		],
+	)
+	.expect("writes the consumers");
+
+	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+
+	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+		.iter()
+		.filter(|Each| Each.Check == "Service_Dependents_Match_Consumers")
+		.collect();
+
+	assert!(Bad.is_empty(), "two consumers match Dependents=2: {Bad:?}");
+
+	let Mutated = Store::Service::Type {
+		Dependents:5,
+
+		..Service.clone()
+	};
+
+	Store::Service::Write(&Store, &[Mutated]).expect("writes the service");
+
+	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+
+	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+		.iter()
+		.filter(|Each| Each.Check == "Service_Dependents_Match_Consumers")
+		.collect();
+
+	assert_eq!(Bad.len(), 1, "Dependents=5 vs 2 consumer rows: {Bad:?}");
+}

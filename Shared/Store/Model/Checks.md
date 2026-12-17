@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `08a28f93ec0e5ea54ec3d4ce073a21e75bc1bbf913973402e1be75024c94429d`
+digest: `00f29d1aaa2ef8302bfa90bc5054d1d186dc8147b2ef41ba724f85cdb11796b1`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -88,6 +88,7 @@ digest: `08a28f93ec0e5ea54ec3d4ce073a21e75bc1bbf913973402e1be75024c94429d`
 | `Round_Consistent` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
 | `Route_Consistent` | `Shared/Store::Route` | `Error` | every route names a handler and owner, and an existing capability when set |
 | `Selection_Consistent` | `Shared/Store::Selection` | `Error` | every selection has an id and a composition |
+| `Service_Dependents_Match_Consumers` | `Shared/Store::Consumer` | `Error` | each service's Dependents count equals its Consumer rows |
 | `Session_Consistent` | `Shared/Store::Session` | `Error` | every session names its id, start, end, revision and selection |
 | `StateFamily_Consistent` | `Shared/Store::StateFamily` | `Error` | every state family has a name, a module and at least one member |
 | `State_Consistent` | `Shared/Store::State` | `Error` | every state has a family, an id and a content digest |
