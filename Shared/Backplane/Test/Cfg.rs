@@ -57,3 +57,30 @@ fn Check_Lines_Parse_Back_To_Bare_Flags() {
 fn Capability_Name_Uses_The_Prefix() {
 	assert_eq!(Backplane::Cfg::Capability_Name("window"), "land_cap_window");
 }
+
+#[test]
+fn Capability_Flag_Derives_From_The_Capability_Name() {
+	assert_eq!(Backplane::Cfg::Capability_Feature("Window"), "window");
+
+	assert_eq!(
+		Backplane::Cfg::Capability_Feature("CommandRelay"),
+		"command_relay"
+	);
+
+	assert_eq!(
+		Backplane::Cfg::Capability_Feature("DocumentService"),
+		"document_service"
+	);
+
+	assert_eq!(Backplane::Cfg::Capability_Flag("Window"), "land_cap_window");
+
+	assert_eq!(
+		Backplane::Cfg::Capability_Flag("CommandRelay"),
+		"land_cap_command_relay"
+	);
+
+	assert_eq!(
+		Backplane::Cfg::Capability_Flag("DocumentService"),
+		"land_cap_document_service"
+	);
+}
