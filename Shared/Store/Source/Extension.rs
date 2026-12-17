@@ -74,9 +74,18 @@ Family! {
 		}
 
 		for Dependency in &Each.Dependencies {
-			if Dependency.is_empty() || Dependency.starts_with('@') {
+			let Valid = match Dependency.rsplit_once('@') {
+				Some((Name, Range)) => {
+					!Name.is_empty() && !Range.is_empty()
+				},
+
+				None => false,
+			};
+
+			if !Valid {
 				return Err(format!(
 					"extension {} has a malformed dependency entry `{}`",
+
 					Each.Id, Dependency
 				));
 			}

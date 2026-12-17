@@ -179,6 +179,98 @@ pub fn Emit_Terminals(
 	Ok(())
 }
 
+/// Emit the service registry from the stored service rows.
+pub fn Emit_Service_Registry(
+	Directives:&mut Build,
+
+	Knowledge:&Path,
+
+	Dir:Option<&Path>,
+) -> Result<(), String> {
+	Directives.Watch(&Knowledge.to_string_lossy());
+
+	let Rows = if Knowledge.is_file() {
+		Store::Service::Read(Knowledge)?
+	} else {
+		Vec::new()
+	};
+
+	let Text = Store::Emit::Service_Registry(&Rows)?;
+
+	Write("Services.rs", &Text, Dir)?;
+
+	Ok(())
+}
+
+/// Emit the boundary registry from the stored boundary rows.
+pub fn Emit_Boundary_Registry(
+	Directives:&mut Build,
+
+	Knowledge:&Path,
+
+	Dir:Option<&Path>,
+) -> Result<(), String> {
+	Directives.Watch(&Knowledge.to_string_lossy());
+
+	let Rows = if Knowledge.is_file() {
+		Store::Boundary::Read(Knowledge)?
+	} else {
+		Vec::new()
+	};
+
+	let Text = Store::Emit::Boundary_Registry(&Rows)?;
+
+	Write("Boundaries.rs", &Text, Dir)?;
+
+	Ok(())
+}
+
+/// Emit the channel registry from the stored channel rows.
+pub fn Emit_Channel_Registry(
+	Directives:&mut Build,
+
+	Knowledge:&Path,
+
+	Dir:Option<&Path>,
+) -> Result<(), String> {
+	Directives.Watch(&Knowledge.to_string_lossy());
+
+	let Rows = if Knowledge.is_file() {
+		Store::Channel::Read(Knowledge)?
+	} else {
+		Vec::new()
+	};
+
+	let Text = Store::Emit::Channel_Registry(&Rows)?;
+
+	Write("Channels.rs", &Text, Dir)?;
+
+	Ok(())
+}
+
+/// Emit the proxy registry from the stored proxy rows.
+pub fn Emit_Proxy_Registry(
+	Directives:&mut Build,
+
+	Knowledge:&Path,
+
+	Dir:Option<&Path>,
+) -> Result<(), String> {
+	Directives.Watch(&Knowledge.to_string_lossy());
+
+	let Rows = if Knowledge.is_file() {
+		Store::Proxy::Read(Knowledge)?
+	} else {
+		Vec::new()
+	};
+
+	let Text = Store::Emit::Proxy_Registry(&Rows)?;
+
+	Write("Proxies.rs", &Text, Dir)?;
+
+	Ok(())
+}
+
 /// Refuse when the store still waits for another Element's artefact.
 pub fn Verify_Notice(Knowledge:&Path) -> Result<(), String> {
 	if !Knowledge.is_file() {
