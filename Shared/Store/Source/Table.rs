@@ -310,3 +310,11 @@ pub const Require:TableDefinition<'static, &'static str, &'static [u8]> =
 /// The authored dependency policy, recorded as one fact row.
 pub const Policy:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Policy");
+
+/// One host adapter a dispersion packs for: destination root and frontend dist.
+pub const Host:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Host");
+
+/// One artefact a host adapter places: source address, destination and mode.
+pub const Host_Entry:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Host_Entry");

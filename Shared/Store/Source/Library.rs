@@ -67,6 +67,10 @@ pub mod Port;
 
 pub mod Export;
 
+pub mod Host;
+
+pub mod HostEntry;
+
 pub mod Cascade;
 
 pub mod Check;
