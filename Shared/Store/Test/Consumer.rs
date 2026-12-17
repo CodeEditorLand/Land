@@ -356,3 +356,33 @@ fn the_dependents_count_matches_the_consumer_rows() {
 
 	assert_eq!(Bad.len(), 1, "Dependents=5 vs 2 consumer rows: {Bad:?}");
 }
+
+#[test]
+fn write_with_records_the_metadata_and_returns_the_count() {
+	let Fixture = Fixture::New("write-with");
+
+	let Store = Fixture.Store();
+
+	let One = Row(
+		"terminalService@vs/platform/terminal/common/terminal.ts",
+		"ITerminalService",
+		"vs/platform/terminal/node/terminalProcess.ts",
+		"node",
+	);
+
+	let Count = Store::Consumer::Write_With(
+		&Store,
+		&[One],
+		10,
+		1,
+		"rest:oxc:createDecorator",
+		"consumers",
+	)
+	.expect("writes consumers with metadata");
+
+	assert_eq!(Count, 1);
+
+	let Rows = Store::Consumer::Read(&Store).expect("reads consumers");
+
+	assert_eq!(Rows.len(), 1);
+}

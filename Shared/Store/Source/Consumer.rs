@@ -20,6 +20,8 @@
 //!
 //! Schema index: `Consumer` declares the referrer rows of the service graph.
 
+use crate::Table;
+
 Family! {
 
 	Consumer,
@@ -127,4 +129,50 @@ pub fn Derive(
 	});
 
 	Out
+}
+
+/// Replace the consumer table with the records one derivation produced and
+/// record the scan counters in the projection's metadata row.
+pub fn Write_With(
+	Store:&std::path::Path,
+
+	Rows:&[Type],
+
+	Scanned:usize,
+
+	Skipped:usize,
+
+	Derivation:&str,
+
+	Projection:&str,
+) -> Result<usize, String> {
+	let Count = Write(Store, Rows)?;
+
+	let Inner = crate::Open::Write(Store)?;
+
+	let Write_Txn = S!(Try(Inner.begin_write()))?;
+
+	{
+		let Metadata = serde_json::json!({
+			"Schema":SCHEMA,
+			"Scope":"global",
+			"Derivation":Derivation,
+			"Projection":Projection,
+			"Scanned":Scanned,
+			"Skipped":Skipped,
+		});
+
+		let MetadataBytes = S!(Try(serde_json::to_vec(&Metadata)))?;
+
+		let mut Meta = S!(Try(Write_Txn.open_table(Table::Metadata)))?;
+
+		S!(Try(Meta.insert(
+			Table::Metadata_For(Projection).as_str(),
+			MetadataBytes.as_slice(),
+		)))?;
+	}
+
+	S!(Try(Write_Txn.commit()))?;
+
+	Ok(Count)
 }
