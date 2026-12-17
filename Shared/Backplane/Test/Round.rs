@@ -47,6 +47,8 @@ fn Graph_Text_Round_Trips() {
 	assert!(Parsed.Check_Digest());
 
 	assert!(Parsed.Validate().is_ok());
+
+	assert!(Backplane::Parse("not-a-graph-line").is_err());
 }
 
 #[test]

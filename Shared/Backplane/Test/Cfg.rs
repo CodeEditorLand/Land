@@ -82,6 +82,25 @@ fn From_Names_Builds_Bare_Flags() {
 }
 
 #[test]
+fn Merge_Overrides_Flags_And_Keeps_Others() {
+	let mut Left = Cfg::New();
+
+	Left.Flag("alpha").Value("mode", "slow");
+
+	let mut Right = Cfg::New();
+
+	Right.Flag("beta").Value("mode", "fast");
+
+	Left.Merge(&Right);
+
+	assert!(Left.Has("alpha"));
+
+	assert!(Left.Has("beta"));
+
+	assert_eq!(Left.Get("mode"), Some("fast"));
+}
+
+#[test]
 fn Capability_Name_Uses_The_Prefix() {
 	assert_eq!(Backplane::Cfg::Capability_Name("window"), "land_cap_window");
 }

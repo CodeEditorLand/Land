@@ -163,11 +163,13 @@ L! {
 
 	// A URI parameter arrives as `{ "uri": "file://..." }` or as a bare
 	// string; the `file://` scheme never reaches the filesystem.
-	shape Uri_Value(Value) =
-		Value
-			|> Text_Value("uri")
-			|> Map(|S| S.replace("file://", ""))
-			|> Default;
+	shape Uri_Value(Value) = quote {
+		(#Value)
+			.as_str()
+			.or_else(|| (#Value).get("uri").and_then(::serde_json::Value::as_str))
+			.unwrap_or("")
+			.replace("file://", "")
+	};
 
 	// A text field may itself be `{ "value": "..." }`; read either shape.
 	shape Text_Nested(Value, Key) = quote {
