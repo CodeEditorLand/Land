@@ -194,28 +194,17 @@ pub fn Emit_Tier_Defaults(Directives:&mut Build) {
 		Files.sort_by(|A, B| A.0.cmp(&B.0));
 
 		for (_, At) in Files {
-			let Ok(Contents) = std::fs::read_to_string(&At) else {
+			let mut Parsed:BTreeMap<String, String> = BTreeMap::new();
+
+			let mut Discovered:BTreeSet<String> = BTreeSet::new();
+
+			if Apply_Strict(&mut Parsed, &mut Discovered, &At).is_err() {
 				continue;
-			};
+			}
 
-			for Line in Contents.lines() {
-				let Trimmed = Line.trim();
-
-				if Trimmed.is_empty() || Trimmed.starts_with('#') {
-					continue;
-				}
-
-				let Trimmed =
-					Trimmed.strip_prefix("export ").unwrap_or(Trimmed);
-
-				let Some((Key, Value)) = Trimmed.split_once('=') else {
-					continue;
-				};
-
-				let Key = Key.trim();
-
-				if Key.starts_with("Tier") && !Defaults.contains_key(Key) {
-					Defaults.insert(Key.to_string(), Unquote(Value));
+			for (Key, Value) in Parsed {
+				if Key.starts_with("Tier") && !Defaults.contains_key(&Key) {
+					Defaults.insert(Key, Value);
 				}
 			}
 		}

@@ -282,6 +282,23 @@ fn Assembly_Graph_Builds_Materials_And_Providers() {
 }
 
 #[test]
+fn Subgraph_Empty_Keep_Is_Empty() {
+	let Graph = Backplane::Fold(
+		vec![Node::Assembly("Cache".to_string())],
+		Vec::new(),
+	)
+	.expect("fold");
+
+	let Empty = Graph.Subgraph(&[]).expect("subgraph");
+
+	assert!(Empty.Nodes.is_empty());
+
+	assert!(Empty.Connections.is_empty());
+
+	assert!(Empty.Validate().is_ok());
+}
+
+#[test]
 fn Validate_Refuses_Dangling_Connection() {
 	let Graph = Backplane {
 		Nodes:vec![Node::Assembly("Cache".to_string())],
