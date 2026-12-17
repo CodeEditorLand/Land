@@ -1067,6 +1067,21 @@ Registry! {
 	)
 }
 
+Registry! {
+	Consumer_Registry,
+	Consumer_Template,
+	"Consumers",
+	Consumer,
+	For,
+	(&str, &str, &str, &str),
+	(
+		|Each:&crate::Consumer::Type| Each.Service.clone(),
+		|Each:&crate::Consumer::Type| Each.Symbol.clone(),
+		|Each:&crate::Consumer::Type| Each.Module.clone(),
+		|Each:&crate::Consumer::Type| Each.Context.clone()
+	)
+}
+
 /// Fold a generated registry back into its rows: parse the text, read
 /// `COUNT`, `DIGEST` and `ALL`, and verify that `COUNT` matches the row count
 /// and `DIGEST` matches the `|`-joined cells. A mismatch is a failed

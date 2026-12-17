@@ -246,6 +246,13 @@ Emit_Registry!(
 
 Emit_Registry!(Emit_Hook_Registry, Hook, Hook_Registry, "Hooks.rs");
 
+Emit_Registry!(
+	Emit_Consumer_Registry,
+	Consumer,
+	Consumer_Registry,
+	"Consumers.rs"
+);
+
 /// Declare the expanded and template renderers for one registry: read
 /// `$Family` rows from `Knowledge`, render the expanded text with
 /// `$Expanded_Emit` (written into `Target`) and the unexpanded store+walker
