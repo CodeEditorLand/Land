@@ -249,7 +249,8 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				.find(|Each| Each.Id == "Active")
 				.ok_or_else(|| {
 					String::from(
-						"no `Active` constraint row: seed Constraint::Defaults()",
+						"no `Active` constraint row: seed \
+						 Constraint::Defaults()",
 					)
 				})?;
 

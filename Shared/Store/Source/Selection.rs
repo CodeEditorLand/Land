@@ -109,7 +109,9 @@ pub fn Active(Store:&std::path::Path) -> Result<Type, String> {
 /// rather than picking by order.
 pub fn Derive(
 	Wanted:&crate::Constraint::Type,
+
 	Compositions:&[crate::Composition::Type],
+
 	Capabilities:&[crate::Capability::Type],
 ) -> Result<Type, String> {
 	if Wanted.Host.is_empty() {
@@ -122,13 +124,14 @@ pub fn Derive(
 		.collect::<Vec<_>>()
 		.join(", ");
 
-	let Satisfies = |Each:&crate::Composition::Type| {
-		Wanted.Required.iter().all(|Id| {
-			crate::Composition::Provides_With(Capabilities, Each, Id)
-		}) && Wanted.Forbidden.iter().all(|Id| {
-			!crate::Composition::Provides_With(Capabilities, Each, Id)
-		})
-	};
+	let Satisfies =
+		|Each:&crate::Composition::Type| {
+			Wanted.Required.iter().all(|Id| {
+				crate::Composition::Provides_With(Capabilities, Each, Id)
+			}) && Wanted.Forbidden.iter().all(|Id| {
+				!crate::Composition::Provides_With(Capabilities, Each, Id)
+			})
+		};
 
 	let Candidates:Vec<&crate::Composition::Type> =
 		Compositions.iter().filter(|Each| Satisfies(Each)).collect();
@@ -149,20 +152,16 @@ pub fn Derive(
 				})
 			})
 			.or_else(|| {
-				Wanted
-					.Forbidden
-					.iter()
-					.map(|Id| Id.as_str())
-					.find(|Id| {
-						!Compositions.iter().any(|Each| {
-							Satisfies(Each)
-								&& !crate::Composition::Provides_With(
-									Capabilities,
-									Each,
-									Id,
-								)
-						})
+				Wanted.Forbidden.iter().map(|Id| Id.as_str()).find(|Id| {
+					!Compositions.iter().any(|Each| {
+						Satisfies(Each)
+							&& !crate::Composition::Provides_With(
+								Capabilities,
+								Each,
+								Id,
+							)
 					})
+				})
 			})
 			.unwrap_or("the requested constraints");
 
@@ -180,8 +179,8 @@ pub fn Derive(
 			.join(", ");
 
 		return Err(format!(
-			"selection is ambiguous: {} compositions satisfy the \
-			 constraints ({Ids})",
+			"selection is ambiguous: {} compositions satisfy the constraints \
+			 ({Ids})",
 			Candidates.len()
 		));
 	}

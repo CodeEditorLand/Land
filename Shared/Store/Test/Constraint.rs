@@ -54,10 +54,8 @@ fn desired_refuses_an_empty_host_or_conflicting_lists() {
 		.next()
 		.expect("default constraint row");
 
-	let No_Host = Store::Constraint::Type {
-		Host:String::new(),
-		..Base.clone()
-	};
+	let No_Host =
+		Store::Constraint::Type { Host:String::new(), ..Base.clone() };
 
 	let Error = Store::Constraint::Write(&Store, &[No_Host])
 		.expect_err("an empty host is refused at write");
@@ -72,7 +70,10 @@ fn desired_refuses_an_empty_host_or_conflicting_lists() {
 	let Error = Store::Constraint::Write(&Store, &[Both])
 		.expect_err("an id in both lists is refused at write");
 
-	assert!(Error.contains("Window"), "error names the conflicting id: {Error}");
+	assert!(
+		Error.contains("Window"),
+		"error names the conflicting id: {Error}"
+	);
 }
 
 #[test]
@@ -86,12 +87,9 @@ fn selection_defaults_equal_the_solver_on_default_rows() {
 
 	let Capabilities = Store::Capability::Defaults();
 
-	let Derived = Store::Selection::Derive(
-		&Wanted,
-		&Compositions,
-		&Capabilities,
-	)
-	.expect("derives the default selection");
+	let Derived =
+		Store::Selection::Derive(&Wanted, &Compositions, &Capabilities)
+			.expect("derives the default selection");
 
 	let Defaults = Store::Selection::Defaults();
 
@@ -137,8 +135,7 @@ fn selection_derive_reducer_writes_the_active_selection_and_a_reduction() {
 
 	assert_eq!(Active.Host, "Desktop");
 
-	let Reductions =
-		Store::Reduction::Read(&Store).expect("reads reductions");
+	let Reductions = Store::Reduction::Read(&Store).expect("reads reductions");
 
 	assert!(
 		Reductions
@@ -265,12 +262,9 @@ fn from_round_trips_through_selection_derive() {
 	)
 	.expect("Mountain maps to a constraint row");
 
-	let Derived = Store::Selection::Derive(
-		&Mountain,
-		&Compositions,
-		&Capabilities,
-	)
-	.expect("Mountain row derives a selection");
+	let Derived =
+		Store::Selection::Derive(&Mountain, &Compositions, &Capabilities)
+			.expect("Mountain row derives a selection");
 
 	assert_eq!(Derived.Composition, "Desktop+Sky");
 
@@ -285,12 +279,9 @@ fn from_round_trips_through_selection_derive() {
 	)
 	.expect("web-browser maps to a constraint row");
 
-	let Derived = Store::Selection::Derive(
-		&Web_Browser,
-		&Compositions,
-		&Capabilities,
-	)
-	.expect("web-browser row derives a selection");
+	let Derived =
+		Store::Selection::Derive(&Web_Browser, &Compositions, &Capabilities)
+			.expect("web-browser row derives a selection");
 
 	assert_eq!(Derived.Composition, "Headless");
 

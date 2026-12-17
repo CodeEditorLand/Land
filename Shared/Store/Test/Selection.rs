@@ -8,13 +8,18 @@
 /// One composition fixture row.
 fn Composition(
 	Id:&str,
+
 	Capabilities:&[&str],
+
 	Roots:&[&str],
 ) -> Store::Composition::Type {
 	Store::Composition::Type {
 		Id:String::from(Id),
 
-		Capabilities:Capabilities.iter().map(|Each| String::from(*Each)).collect(),
+		Capabilities:Capabilities
+			.iter()
+			.map(|Each| String::from(*Each))
+			.collect(),
 
 		Roots:Roots.iter().map(|Each| String::from(*Each)).collect(),
 	}
@@ -40,7 +45,9 @@ fn Capability(Id:&str, Tree:&str) -> Store::Capability::Type {
 /// One constraint fixture row: the active constraint set the solver consumes.
 fn Wanted(
 	Host:&str,
+
 	Required:&[&str],
+
 	Forbidden:&[&str],
 ) -> Store::Constraint::Type {
 	Store::Constraint::Type {
@@ -102,15 +109,9 @@ fn a_capability_provided_twice_is_refused_as_ambiguous() {
 	)
 	.expect_err("both compositions provide DocumentService");
 
-	assert!(
-		Error.contains("ambiguous"),
-		"error names the ambiguity: {Error}"
-	);
+	assert!(Error.contains("ambiguous"), "error names the ambiguity: {Error}");
 
-	assert!(
-		Error.contains("Desktop+Sky"),
-		"error names Desktop+Sky: {Error}"
-	);
+	assert!(Error.contains("Desktop+Sky"), "error names Desktop+Sky: {Error}");
 
 	assert!(Error.contains("Headless"), "error names Headless: {Error}");
 }
@@ -170,10 +171,7 @@ fn an_empty_host_is_refused() {
 	)
 	.expect_err("an empty host is refused");
 
-	assert!(
-		Error.contains("host"),
-		"error names the missing host: {Error}"
-	);
+	assert!(Error.contains("host"), "error names the missing host: {Error}");
 }
 
 #[test]

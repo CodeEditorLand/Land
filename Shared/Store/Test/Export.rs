@@ -92,8 +92,8 @@ fn the_export_port_declares_its_hooks_and_chains_its_lifecycle() {
 	let mut State = String::from("Idle");
 
 	for Hook in [
-		"resolve", "derive", "compile", "stage", "build", "package",
-		"verify", "settle", "resolve",
+		"resolve", "derive", "compile", "stage", "build", "package", "verify",
+		"settle", "resolve",
 	] {
 		State = Step(&State, Hook);
 
@@ -174,8 +174,7 @@ fn an_export_step_refuses_an_empty_id_or_profile() {
 		"an empty id is refused at write"
 	);
 
-	let No_Profile =
-		Store::Export::Type { Profile:String::new(), ..Step() };
+	let No_Profile = Store::Export::Type { Profile:String::new(), ..Step() };
 
 	assert!(
 		Store::Export::Write(&Store, &[No_Profile]).is_err(),
@@ -189,10 +188,8 @@ fn an_export_step_refuses_an_unknown_outcome_by_name() {
 
 	let Store = Fixture.Store();
 
-	let Unknown = Store::Export::Type {
-		Outcome:String::from("Bogus"),
-		..Step()
-	};
+	let Unknown =
+		Store::Export::Type { Outcome:String::from("Bogus"), ..Step() };
 
 	let Fault = Store::Export::Write(&Store, &[Unknown]).unwrap_err();
 
@@ -201,10 +198,7 @@ fn an_export_step_refuses_an_unknown_outcome_by_name() {
 		"the refusal must name the outcome, got: {Fault}"
 	);
 
-	let Empty = Store::Export::Type {
-		Outcome:String::new(),
-		..Step()
-	};
+	let Empty = Store::Export::Type { Outcome:String::new(), ..Step() };
 
 	assert!(
 		Store::Export::Write(&Store, &[Empty]).is_err(),
@@ -434,24 +428,12 @@ fn advance_moves_ran_to_settled() {
 	let Steps = Planned();
 
 	let Ran = Store::Export::Advance(
-		&Steps,
-		"settle",
-		"Ran",
-		"digest-1",
-		"cmd",
-		"gate",
-		"r1",
+		&Steps, "settle", "Ran", "digest-1", "cmd", "gate", "r1",
 	)
 	.expect("moves settle to Ran");
 
 	let Settled = Store::Export::Advance(
-		&Ran,
-		"settle",
-		"Settled",
-		"digest-2",
-		"cmd2",
-		"gate2",
-		"r2",
+		&Ran, "settle", "Settled", "digest-2", "cmd2", "gate2", "r2",
 	)
 	.expect("moves settle to Settled");
 
@@ -471,9 +453,10 @@ fn advance_moves_ran_to_settled() {
 fn advance_refuses_an_unknown_hook_by_name() {
 	let Steps = Planned();
 
-	let Fault =
-		Store::Export::Advance(&Steps, "bogus", "Ran", "digest-1", "cmd", "gate", "r1")
-			.unwrap_err();
+	let Fault = Store::Export::Advance(
+		&Steps, "bogus", "Ran", "digest-1", "cmd", "gate", "r1",
+	)
+	.unwrap_err();
 
 	assert!(
 		Fault.contains("bogus"),
@@ -486,13 +469,7 @@ fn advance_refuses_an_invalid_outcome_by_name() {
 	let Steps = Planned();
 
 	let Fault = Store::Export::Advance(
-		&Steps,
-		"derive",
-		"Bogus",
-		"digest-1",
-		"cmd",
-		"gate",
-		"r1",
+		&Steps, "derive", "Bogus", "digest-1", "cmd", "gate", "r1",
 	)
 	.unwrap_err();
 
@@ -507,24 +484,12 @@ fn advance_refuses_a_step_that_is_not_pending() {
 	let Steps = Planned();
 
 	let Ran = Store::Export::Advance(
-		&Steps,
-		"derive",
-		"Ran",
-		"digest-1",
-		"cmd",
-		"gate",
-		"r1",
+		&Steps, "derive", "Ran", "digest-1", "cmd", "gate", "r1",
 	)
 	.expect("moves derive to Ran");
 
 	let Fault = Store::Export::Advance(
-		&Ran,
-		"derive",
-		"Ran",
-		"digest-2",
-		"cmd2",
-		"gate2",
-		"r2",
+		&Ran, "derive", "Ran", "digest-2", "cmd2", "gate2", "r2",
 	)
 	.unwrap_err();
 
@@ -534,13 +499,7 @@ fn advance_refuses_a_step_that_is_not_pending() {
 	);
 
 	let Pending_Settled = Store::Export::Advance(
-		&Steps,
-		"compile",
-		"Settled",
-		"digest-1",
-		"cmd",
-		"gate",
-		"r1",
+		&Steps, "compile", "Settled", "digest-1", "cmd", "gate", "r1",
 	)
 	.unwrap_err();
 
@@ -556,9 +515,10 @@ fn advance_refuses_a_step_that_is_not_pending() {
 fn advance_refuses_an_empty_digest_on_ran_or_settled() {
 	let Steps = Planned();
 
-	let Fault =
-		Store::Export::Advance(&Steps, "derive", "Ran", "", "cmd", "gate", "r1")
-			.unwrap_err();
+	let Fault = Store::Export::Advance(
+		&Steps, "derive", "Ran", "", "cmd", "gate", "r1",
+	)
+	.unwrap_err();
 
 	assert!(
 		Fault.contains("export/derive") && Fault.contains("needs a digest"),
@@ -566,19 +526,14 @@ fn advance_refuses_an_empty_digest_on_ran_or_settled() {
 	);
 
 	let Ran = Store::Export::Advance(
-		&Steps,
-		"derive",
-		"Ran",
-		"digest-1",
-		"cmd",
-		"gate",
-		"r1",
+		&Steps, "derive", "Ran", "digest-1", "cmd", "gate", "r1",
 	)
 	.expect("moves derive to Ran");
 
-	let Fault =
-		Store::Export::Advance(&Ran, "derive", "Settled", "", "cmd", "gate", "r2")
-			.unwrap_err();
+	let Fault = Store::Export::Advance(
+		&Ran, "derive", "Settled", "", "cmd", "gate", "r2",
+	)
+	.unwrap_err();
 
 	assert!(
 		Fault.contains("export/derive") && Fault.contains("needs a digest"),
@@ -591,13 +546,7 @@ fn advance_accepts_refused_from_pending_without_a_digest() {
 	let Steps = Planned();
 
 	let Refused = Store::Export::Advance(
-		&Steps,
-		"compile",
-		"Refused",
-		"",
-		"cmd",
-		"gate",
-		"r1",
+		&Steps, "compile", "Refused", "", "cmd", "gate", "r1",
 	)
 	.expect("a refused step needs no digest");
 
@@ -711,13 +660,7 @@ fn receipt_refuses_a_pending_or_ran_step_by_name() {
 	);
 
 	let Ran = Store::Export::Advance(
-		&Pending,
-		"derive",
-		"Ran",
-		"digest-1",
-		"cmd",
-		"gate",
-		"r1",
+		&Pending, "derive", "Ran", "digest-1", "cmd", "gate", "r1",
 	)
 	.expect("moves derive to Ran");
 
@@ -733,10 +676,7 @@ fn receipt_refuses_a_pending_or_ran_step_by_name() {
 		.into_iter()
 		.map(|Each| {
 			if Each.Id == "export/derive" {
-				Store::Export::Type {
-					Outcome:String::from("Ran"),
-					..Each
-				}
+				Store::Export::Type { Outcome:String::from("Ran"), ..Each }
 			} else {
 				Each
 			}
@@ -914,8 +854,8 @@ fn settle_refuses_an_empty_plan() {
 fn settle_refuses_a_pending_step_by_name() {
 	let Steps = Planned();
 
-	let Fault = Store::Export::Settle(&Steps, "debug-mountain-abc")
-		.unwrap_err();
+	let Fault =
+		Store::Export::Settle(&Steps, "debug-mountain-abc").unwrap_err();
 
 	assert_eq!(
 		Fault,
@@ -929,18 +869,15 @@ fn settle_refuses_a_refused_step_by_name() {
 		.into_iter()
 		.map(|Each| {
 			if Each.Id == "export/compile" {
-				Store::Export::Type {
-					Outcome:String::from("Refused"),
-					..Each
-				}
+				Store::Export::Type { Outcome:String::from("Refused"), ..Each }
 			} else {
 				Each
 			}
 		})
 		.collect();
 
-	let Fault = Store::Export::Settle(&Refused, "debug-mountain-abc")
-		.unwrap_err();
+	let Fault =
+		Store::Export::Settle(&Refused, "debug-mountain-abc").unwrap_err();
 
 	assert!(
 		Fault.contains("export/compile") && Fault.contains("Refused"),
@@ -963,8 +900,8 @@ fn settle_refuses_a_step_id_without_the_export_prefix() {
 
 	Steps[0].Id = String::from("derive");
 
-	let Fault = Store::Export::Settle(&Steps, "debug-mountain-abc")
-		.unwrap_err();
+	let Fault =
+		Store::Export::Settle(&Steps, "debug-mountain-abc").unwrap_err();
 
 	assert!(
 		Fault.contains("derive") && Fault.contains("has no hook id"),

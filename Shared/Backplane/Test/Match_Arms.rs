@@ -14,8 +14,10 @@
 	unused_variables
 )]
 
-use std::collections::BTreeMap;
-use std::path::{Path, PathBuf};
+use std::{
+	collections::BTreeMap,
+	path::{Path, PathBuf},
+};
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Kind {
@@ -27,25 +29,25 @@ enum Kind {
 
 #[derive(Clone, Debug)]
 struct Token {
-	Kind: Kind,
-	Text: String,
-	Line: usize,
+	Kind:Kind,
+	Text:String,
+	Line:usize,
 }
 
 #[derive(Clone, Debug)]
 struct Duplicate {
-	File: String,
-	Literal: String,
-	Line: usize,
-	Row_Line: usize,
+	File:String,
+	Literal:String,
+	Line:usize,
+	Row_Line:usize,
 }
 
 /// One file's checker: rows declared in tables versus hand-written arms.
-fn Check_Source(Source: &str) -> Vec<Duplicate> {
+fn Check_Source(Source:&str) -> Vec<Duplicate> {
 	let Tokens = Tokenize(Source);
 	let (Rows, Marked) = Collect_Tables(&Tokens);
 
-	let mut Declared: BTreeMap<String, usize> = BTreeMap::new();
+	let mut Declared:BTreeMap<String, usize> = BTreeMap::new();
 	for (Literal, Line) in Rows {
 		Declared.entry(Literal).or_insert(Line);
 	}
@@ -54,10 +56,10 @@ fn Check_Source(Source: &str) -> Vec<Duplicate> {
 	for (Literal, Line) in Collect_Hand_Written_Arms(&Tokens, &Marked) {
 		if let Some(Row_Line) = Declared.get(&Literal) {
 			Duplicates.push(Duplicate {
-				File: String::new(),
+				File:String::new(),
 				Literal,
 				Line,
-				Row_Line: *Row_Line,
+				Row_Line:*Row_Line,
 			});
 		}
 	}
@@ -67,7 +69,7 @@ fn Check_Source(Source: &str) -> Vec<Duplicate> {
 
 /// Collect row key literals from `Lookup!`/`Trigger!`/`Routes!`/`Keyed!`
 /// `Rows: { ... }` blocks and mark their pattern tokens as table-owned.
-fn Collect_Tables(Tokens: &[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
+fn Collect_Tables(Tokens:&[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
 	let mut Rows = Vec::new();
 	let mut Marked = vec![false; Tokens.len()];
 
@@ -128,12 +130,12 @@ fn Collect_Tables(Tokens: &[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
 }
 
 fn Collect_Rows(
-	Tokens: &[Token],
-	Macro_Name: &str,
-	Start: usize,
-	End: usize,
-	Rows: &mut Vec<(String, usize)>,
-	Marked: &mut [bool],
+	Tokens:&[Token],
+	Macro_Name:&str,
+	Start:usize,
+	End:usize,
+	Rows:&mut Vec<(String, usize)>,
+	Marked:&mut [bool],
 ) {
 	let Segments = Split_Top_Level(Tokens, Start, End, ",");
 
@@ -176,7 +178,8 @@ fn Collect_Rows(
 			}
 		}
 
-		for Slot in Marked.iter_mut().take((Arrow + 2).min(End)).skip(Seg_Start) {
+		for Slot in Marked.iter_mut().take((Arrow + 2).min(End)).skip(Seg_Start)
+		{
 			*Slot = true;
 		}
 	}
@@ -184,7 +187,10 @@ fn Collect_Rows(
 
 /// Hand-written string-literal patterns: `"lit" =>` or `"a" | "b" =>`, not
 /// inside a row table's pattern.
-fn Collect_Hand_Written_Arms(Tokens: &[Token], Marked: &[bool]) -> Vec<(String, usize)> {
+fn Collect_Hand_Written_Arms(
+	Tokens:&[Token],
+	Marked:&[bool],
+) -> Vec<(String, usize)> {
 	let mut Arms = Vec::new();
 
 	for i in 0..Tokens.len() {
@@ -196,7 +202,8 @@ fn Collect_Hand_Written_Arms(Tokens: &[Token], Marked: &[bool]) -> Vec<(String, 
 			false
 		} else {
 			let Prev = &Tokens[i - 1];
-			Prev.Kind == Kind::Punct && matches!(Prev.Text.as_str(), "{" | "," | "}")
+			Prev.Kind == Kind::Punct
+				&& matches!(Prev.Text.as_str(), "{" | "," | "}")
 		};
 
 		if !At_Arm_Start {
@@ -226,7 +233,7 @@ fn Collect_Hand_Written_Arms(Tokens: &[Token], Marked: &[bool]) -> Vec<(String, 
 	Arms
 }
 
-fn At_Arrow(Tokens: &[Token], From: usize) -> bool {
+fn At_Arrow(Tokens:&[Token], From:usize) -> bool {
 	if From + 1 < Tokens.len()
 		&& Tokens[From].Kind == Kind::Punct
 		&& Tokens[From].Text == "="
@@ -236,7 +243,10 @@ fn At_Arrow(Tokens: &[Token], From: usize) -> bool {
 		return true;
 	}
 
-	if From < Tokens.len() && Tokens[From].Kind == Kind::Ident && Tokens[From].Text == "if" {
+	if From < Tokens.len()
+		&& Tokens[From].Kind == Kind::Ident
+		&& Tokens[From].Text == "if"
+	{
 		let mut Depth = 0usize;
 		let mut k = From + 1;
 		while k + 1 < Tokens.len() {
@@ -248,15 +258,15 @@ fn At_Arrow(Tokens: &[Token], From: usize) -> bool {
 							return false;
 						}
 						Depth -= 1;
-					}
+					},
 					"," if Depth == 0 => return false,
 					"=" if Depth == 0
 						&& Tokens[k + 1].Kind == Kind::Punct
 						&& Tokens[k + 1].Text == ">" =>
 					{
 						return true;
-					}
-					_ => {}
+					},
+					_ => {},
 				}
 			}
 			k += 1;
@@ -266,11 +276,11 @@ fn At_Arrow(Tokens: &[Token], From: usize) -> bool {
 	false
 }
 
-fn Find_Top_Level<F: Fn(&Token) -> bool>(
-	Tokens: &[Token],
-	Start: usize,
-	End: usize,
-	Predicate: F,
+fn Find_Top_Level<F:Fn(&Token) -> bool>(
+	Tokens:&[Token],
+	Start:usize,
+	End:usize,
+	Predicate:F,
 ) -> Option<usize> {
 	let mut Depth = 0usize;
 	let mut i = Start;
@@ -279,7 +289,7 @@ fn Find_Top_Level<F: Fn(&Token) -> bool>(
 			match Tokens[i].Text.as_str() {
 				"(" | "[" | "{" => Depth += 1,
 				")" | "]" | "}" => Depth = Depth.saturating_sub(1),
-				_ => {}
+				_ => {},
 			}
 		}
 		if Depth == 0 && Predicate(&Tokens[i]) {
@@ -290,7 +300,12 @@ fn Find_Top_Level<F: Fn(&Token) -> bool>(
 	None
 }
 
-fn Split_Top_Level(Tokens: &[Token], Start: usize, End: usize, Sep: &str) -> Vec<(usize, usize)> {
+fn Split_Top_Level(
+	Tokens:&[Token],
+	Start:usize,
+	End:usize,
+	Sep:&str,
+) -> Vec<(usize, usize)> {
 	let mut Parts = Vec::new();
 	let mut Depth = 0usize;
 	let mut Part_Start = Start;
@@ -303,8 +318,8 @@ fn Split_Top_Level(Tokens: &[Token], Start: usize, End: usize, Sep: &str) -> Vec
 				_ if Tokens[i].Text == Sep && Depth == 0 => {
 					Parts.push((Part_Start, i));
 					Part_Start = i + 1;
-				}
-				_ => {}
+				},
+				_ => {},
 			}
 		}
 	}
@@ -313,8 +328,8 @@ fn Split_Top_Level(Tokens: &[Token], Start: usize, End: usize, Sep: &str) -> Vec
 	Parts
 }
 
-fn Matching_Close(Tokens: &[Token], Open: usize) -> Option<usize> {
-	let mut Stack: Vec<char> = Vec::new();
+fn Matching_Close(Tokens:&[Token], Open:usize) -> Option<usize> {
+	let mut Stack:Vec<char> = Vec::new();
 	let mut i = Open;
 	while i < Tokens.len() {
 		if Tokens[i].Kind == Kind::Punct {
@@ -331,8 +346,8 @@ fn Matching_Close(Tokens: &[Token], Open: usize) -> Option<usize> {
 					} else {
 						return None;
 					}
-				}
-				_ => {}
+				},
+				_ => {},
 			}
 		}
 		i += 1;
@@ -340,8 +355,8 @@ fn Matching_Close(Tokens: &[Token], Open: usize) -> Option<usize> {
 	None
 }
 
-fn Tokenize(Source: &str) -> Vec<Token> {
-	let Chars: Vec<char> = Source.chars().collect();
+fn Tokenize(Source:&str) -> Vec<Token> {
+	let Chars:Vec<char> = Source.chars().collect();
 	let mut Tokens = Vec::new();
 	let mut i = 0usize;
 	let mut Line = 1usize;
@@ -374,12 +389,14 @@ fn Tokenize(Source: &str) -> Vec<Token> {
 				if Chars[i] == '\n' {
 					Line += 1;
 				}
-				if Chars[i] == '/' && i + 1 < Chars.len() && Chars[i + 1] == '*' {
+				if Chars[i] == '/' && i + 1 < Chars.len() && Chars[i + 1] == '*'
+				{
 					Depth += 1;
 					i += 2;
 					continue;
 				}
-				if Chars[i] == '*' && i + 1 < Chars.len() && Chars[i + 1] == '/' {
+				if Chars[i] == '*' && i + 1 < Chars.len() && Chars[i + 1] == '/'
+				{
 					Depth -= 1;
 					i += 2;
 					continue;
@@ -390,7 +407,10 @@ fn Tokenize(Source: &str) -> Vec<Token> {
 		}
 
 		// Raw string: r"..." / r#"..."#.
-		if c == 'r' && i + 1 < Chars.len() && (Chars[i + 1] == '"' || Chars[i + 1] == '#') {
+		if c == 'r'
+			&& i + 1 < Chars.len()
+			&& (Chars[i + 1] == '"' || Chars[i + 1] == '#')
+		{
 			let mut j = i + 1;
 			let mut Hashes = 0usize;
 			while j < Chars.len() && Chars[j] == '#' {
@@ -405,7 +425,10 @@ fn Tokenize(Source: &str) -> Vec<Token> {
 					if Chars[j] == '"' {
 						let mut k = j + 1;
 						let mut Count = 0usize;
-						while k < Chars.len() && Chars[k] == '#' && Count < Hashes {
+						while k < Chars.len()
+							&& Chars[k] == '#'
+							&& Count < Hashes
+						{
 							Count += 1;
 							k += 1;
 						}
@@ -420,11 +443,7 @@ fn Tokenize(Source: &str) -> Vec<Token> {
 					Text.push(Chars[j]);
 					j += 1;
 				}
-				Tokens.push(Token {
-					Kind: Kind::Str,
-					Text,
-					Line: Start_Line,
-				});
+				Tokens.push(Token { Kind:Kind::Str, Text, Line:Start_Line });
 				i = j;
 				continue;
 			}
@@ -461,17 +480,16 @@ fn Tokenize(Source: &str) -> Vec<Token> {
 				Text.push(d);
 				i += 1;
 			}
-			Tokens.push(Token {
-				Kind: Kind::Str,
-				Text,
-				Line: Start_Line,
-			});
+			Tokens.push(Token { Kind:Kind::Str, Text, Line:Start_Line });
 			continue;
 		}
 
 		if c == '\'' {
 			let mut Is_Char = false;
-			if i + 2 < Chars.len() && Chars[i + 1] != '\\' && Chars[i + 2] == '\'' {
+			if i + 2 < Chars.len()
+				&& Chars[i + 1] != '\\'
+				&& Chars[i + 2] == '\''
+			{
 				Is_Char = true;
 			} else if i + 1 < Chars.len() && Chars[i + 1] == '\\' {
 				let mut j = i + 2;
@@ -500,63 +518,51 @@ fn Tokenize(Source: &str) -> Vec<Token> {
 					i += 1;
 				}
 				Tokens.push(Token {
-					Kind: Kind::Other,
-					Text: "'".to_string(),
+					Kind:Kind::Other,
+					Text:"'".to_string(),
 					Line,
 				});
 				continue;
 			}
-			Tokens.push(Token {
-				Kind: Kind::Punct,
-				Text: "'".to_string(),
-				Line,
-			});
+			Tokens.push(Token { Kind:Kind::Punct, Text:"'".to_string(), Line });
 			i += 1;
 			continue;
 		}
 
 		if c.is_alphabetic() || c == '_' {
 			let mut Text = String::new();
-			while i < Chars.len() && (Chars[i].is_alphanumeric() || Chars[i] == '_') {
+			while i < Chars.len()
+				&& (Chars[i].is_alphanumeric() || Chars[i] == '_')
+			{
 				Text.push(Chars[i]);
 				i += 1;
 			}
-			Tokens.push(Token {
-				Kind: Kind::Ident,
-				Text,
-				Line,
-			});
+			Tokens.push(Token { Kind:Kind::Ident, Text, Line });
 			continue;
 		}
 
 		if c.is_ascii_digit() {
 			let mut Text = String::new();
 			while i < Chars.len()
-				&& (Chars[i].is_alphanumeric() || Chars[i] == '_' || Chars[i] == '.')
+				&& (Chars[i].is_alphanumeric()
+					|| Chars[i] == '_'
+					|| Chars[i] == '.')
 			{
 				Text.push(Chars[i]);
 				i += 1;
 			}
-			Tokens.push(Token {
-				Kind: Kind::Other,
-				Text,
-				Line,
-			});
+			Tokens.push(Token { Kind:Kind::Other, Text, Line });
 			continue;
 		}
 
-		Tokens.push(Token {
-			Kind: Kind::Punct,
-			Text: c.to_string(),
-			Line,
-		});
+		Tokens.push(Token { Kind:Kind::Punct, Text:c.to_string(), Line });
 		i += 1;
 	}
 
 	Tokens
 }
 
-fn Walk_Rust_Files(Dir: &Path, Out: &mut Vec<PathBuf>) {
+fn Walk_Rust_Files(Dir:&Path, Out:&mut Vec<PathBuf>) {
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
 		return;
 	};
@@ -566,7 +572,12 @@ fn Walk_Rust_Files(Dir: &Path, Out: &mut Vec<PathBuf>) {
 		if Path.is_dir() {
 			let Skipped = matches!(
 				Name.as_str(),
-				"Target" | "Dependency" | "node_modules" | "Documentation" | "dist" | "build"
+				"Target"
+					| "Dependency"
+					| "node_modules"
+					| "Documentation"
+					| "dist"
+					| "build"
 			);
 			if Skipped {
 				continue;
@@ -587,25 +598,29 @@ fn Land_Root() -> PathBuf {
 }
 
 /// Legitimate duplicates, allowed explicitly with a reason.
-const Allowlisted: &[(&str, &str)] = &[
+const Allowlisted:&[(&str, &str)] = &[
 	// The inner event-name match inside this Trigger! row's RHS maps the
 	// same four tree-event literals to `$treeView:*` names; the outer row
 	// declares the route and the inner match is a value map, not a second
 	// route declaration.
 	(
-		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs",
+		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
+		 DispatchMatch.rs",
 		"tree:selectionChanged",
 	),
 	(
-		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs",
+		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
+		 DispatchMatch.rs",
 		"tree:collapseElement",
 	),
 	(
-		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs",
+		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
+		 DispatchMatch.rs",
 		"tree:expandElement",
 	),
 	(
-		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs",
+		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
+		 DispatchMatch.rs",
 		"tree:visibilityChanged",
 	),
 	// `State` declares `Failed => "failed"`; the hand-written `Outcome::Parse`
@@ -616,18 +631,24 @@ const Allowlisted: &[(&str, &str)] = &[
 #[test]
 fn Match_Arms_Are_Derived() {
 	let Root = Land_Root();
+
 	let mut Files = Vec::new();
+
 	Walk_Rust_Files(&Root.join("Shared"), &mut Files);
+
 	Walk_Rust_Files(&Root.join("Element"), &mut Files);
+
 	Files.sort();
 
 	let mut Failures = Vec::new();
+
 	let mut Allowed_Hits = Vec::new();
 
 	for Path in &Files {
 		let Ok(Source) = std::fs::read_to_string(Path) else {
 			continue;
 		};
+
 		let Relative = Path
 			.strip_prefix(&Root)
 			.unwrap_or(Path)
@@ -636,9 +657,11 @@ fn Match_Arms_Are_Derived() {
 
 		for mut Duplicate in Check_Source(&Source) {
 			Duplicate.File = Relative.clone();
-			let Is_Allowed = Allowlisted
-				.iter()
-				.any(|(File, Literal)| *File == Relative && *Literal == Duplicate.Literal);
+
+			let Is_Allowed = Allowlisted.iter().any(|(File, Literal)| {
+				*File == Relative && *Literal == Duplicate.Literal
+			});
+
 			if Is_Allowed {
 				Allowed_Hits.push(Duplicate);
 			} else {
@@ -649,26 +672,38 @@ fn Match_Arms_Are_Derived() {
 
 	for Duplicate in &Allowed_Hits {
 		println!(
-			"allowlisted duplicate: {} literal {:?} at line {} (declared row at line {})",
-			Duplicate.File, Duplicate.Literal, Duplicate.Line, Duplicate.Row_Line
+			"allowlisted duplicate: {} literal {:?} at line {} (declared row \
+			 at line {})",
+			Duplicate.File,
+			Duplicate.Literal,
+			Duplicate.Line,
+			Duplicate.Row_Line
 		);
 	}
 
 	if !Failures.is_empty() {
 		let mut Message = String::from(
-			"Match_Arms_Are_Derived: a hand-written match arm duplicates a declared row:\n",
+			"Match_Arms_Are_Derived: a hand-written match arm duplicates a \
+			 declared row:\n",
 		);
+
 		for Duplicate in &Failures {
 			Message.push_str(&format!(
-				"  {}: literal {:?} at line {} duplicates declared row at line {}\n",
-				Duplicate.File, Duplicate.Literal, Duplicate.Line, Duplicate.Row_Line
+				"  {}: literal {:?} at line {} duplicates declared row at \
+				 line {}\n",
+				Duplicate.File,
+				Duplicate.Literal,
+				Duplicate.Line,
+				Duplicate.Row_Line
 			));
 		}
+
 		panic!("{}", Message);
 	}
 
 	println!(
-		"Match_Arms_Are_Derived: {} files scanned, {} duplicates, {} allowlisted",
+		"Match_Arms_Are_Derived: {} files scanned, {} duplicates, {} \
+		 allowlisted",
 		Files.len(),
 		Failures.len(),
 		Allowed_Hits.len()
@@ -696,8 +731,16 @@ fn Hand(k: &str) -> i32 {
 "#;
 
 	let Duplicates = Check_Source(Source);
-	assert_eq!(Duplicates.len(), 2, "expected two duplicates, got {:?}", Duplicates);
+
+	assert_eq!(
+		Duplicates.len(),
+		2,
+		"expected two duplicates, got {:?}",
+		Duplicates
+	);
+
 	assert!(Duplicates.iter().any(|d| d.Literal == "x"));
+
 	assert!(Duplicates.iter().any(|d| d.Literal == "y"));
 }
 

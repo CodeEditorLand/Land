@@ -95,8 +95,7 @@ fn two_service_rows_sharing_an_id_derive_two_boundaries() {
 	)
 	.expect("writes services");
 
-	let Derived =
-		Store::Boundary::Derive(&Store).expect("derives boundaries");
+	let Derived = Store::Boundary::Derive(&Store).expect("derives boundaries");
 
 	assert_eq!(Derived.len(), 2, "one boundary per service row");
 

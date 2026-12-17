@@ -40,12 +40,18 @@ pub enum Machine {
 // The machine's name, and its parse from that lowercase name.
 crate::Keyed! {
 	Enum: Machine,
+
 	Get: Name,
+
 	Param: Name,
+
 	Rows: {
 		Build => "build",
+
 		Runtime => "runtime",
+
 		Dev => "dev",
+
 		Recovery => "recovery",
 	},
 }
@@ -82,14 +88,22 @@ pub enum State {
 // The state's lowercase name, and its parse from that name.
 crate::Keyed! {
 	Enum: State,
+
 	Get: Name,
+
 	Param: Name,
+
 	Rows: {
 		Idle => "idle",
+
 		Ready => "ready",
+
 		Active => "active",
+
 		Suspended => "suspended",
+
 		Stopped => "stopped",
+
 		Failed => "failed",
 	},
 }
@@ -156,14 +170,22 @@ pub enum Reason {
 // The reason's lowercase name, and its parse from that name.
 crate::Keyed! {
 	Enum: Reason,
+
 	Get: Name,
+
 	Param: Name,
+
 	Rows: {
 		Requested => "requested",
+
 		Cued => "cued",
+
 		Allowed => "allowed",
+
 		Blocked => "blocked",
+
 		Excluded => "excluded",
+
 		Reused => "reused",
 	},
 }

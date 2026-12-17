@@ -4,8 +4,10 @@
 //! waiting junction is closed through the producer seam: the caller supplies
 //! the producer, the store owns the match and the byte check.
 
-use std::cell::Cell;
-use std::path::{Path, PathBuf};
+use std::{
+	cell::Cell,
+	path::{Path, PathBuf},
+};
 
 use Store::Junction::{self, Producer, State};
 
@@ -76,7 +78,8 @@ impl Producer for Realize {
 	) -> Result<(), String> {
 		self.Calls.set(self.Calls.get() + 1);
 
-		Store::Publish::Fn(Store, "Rest", "Tree", &self.Tree, "Server").map(|_| ())
+		Store::Publish::Fn(Store, "Rest", "Tree", &self.Tree, "Server")
+			.map(|_| ())
 	}
 }
 

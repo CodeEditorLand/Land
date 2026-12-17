@@ -69,5 +69,9 @@ pub fn Fn(Store:&Path, Needs:&[Need<'_>]) -> Result<Readiness, String> {
 		}
 	}
 
-	Ok(Readiness { Ready:Waiting.is_empty(), Waiting, Published:Board.Published })
+	Ok(Readiness {
+		Ready:Waiting.is_empty(),
+		Waiting,
+		Published:Board.Published,
+	})
 }

@@ -597,6 +597,7 @@ pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 
 	let Table = Backplane::Recover! {
 		Result: Read.open_table(One.Table),
+
 		Miss: return Ok(String::new()),
 	};
 
@@ -619,6 +620,7 @@ pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 
 	let Meta = Backplane::Recover! {
 		Result: Read.open_table(crate::Table::Metadata),
+
 		Miss: return Ok(None),
 	};
 

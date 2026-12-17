@@ -40,9 +40,9 @@
 //! - `Plan` without a profile: refused, a plan needs one.
 //! - `Plan` on a port whose hooks are only `retire`: refused, naming the port.
 //! - `Advance` on a hook with no step, an outcome outside `Ran`, `Refused` or
-//!   `Settled`, a transition other than `Pending -> Ran|Refused` or
-//!   `Ran -> Settled`, or a `Ran`/`Settled` step without a digest: refused,
-//!   naming the step or outcome.
+//!   `Settled`, a transition other than `Pending -> Ran|Refused` or `Ran ->
+//!   Settled`, or a `Ran`/`Settled` step without a digest: refused, naming the
+//!   step or outcome.
 //! - `Settle` on an empty plan, an empty receipt id, a step whose outcome is
 //!   not `Ran`, or a step id without the `export/` prefix: refused, naming the
 //!   step or receipt.
@@ -95,6 +95,7 @@ Family! {
 
 			Other => Err(format!(
 				"export step `{}` has unknown outcome `{Other}`",
+
 				Each.Id
 			)),
 		}
@@ -120,7 +121,9 @@ Family! {
 ///   port.
 pub fn Plan(
 	Port:&crate::Port::Type,
+
 	Profile:&str,
+
 	Input:&str,
 ) -> Result<Vec<Type>, String> {
 	if Profile.is_empty() {
@@ -203,11 +206,17 @@ pub const Handlers:&[&str] = &[
 /// - A `Ran` or `Settled` step without a digest: refused, naming the step.
 pub fn Advance(
 	Steps:&[Type],
+
 	Hook:&str,
+
 	Outcome:&str,
+
 	Digest:&str,
+
 	Command:&str,
+
 	Gate:&str,
+
 	Receipt:&str,
 ) -> Result<Vec<Type>, String> {
 	let Id = format!("export/{Hook}");

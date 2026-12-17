@@ -133,10 +133,8 @@ pub fn All(Store:&Path, Needs:&[Need<'_>]) -> Result<Board, String> {
 
 	let Published = Artefacts.len();
 
-	let Junctions:Vec<Junction> = Needs
-		.iter()
-		.map(|Each| Resolve(Store, &Artefacts, Each))
-		.collect();
+	let Junctions:Vec<Junction> =
+		Needs.iter().map(|Each| Resolve(Store, &Artefacts, Each)).collect();
 
 	Ok(Board { Junctions, Published })
 }
@@ -179,7 +177,10 @@ fn Resolve(
 
 	Need:&Need<'_>,
 ) -> Junction {
-	let One = |State:State, At:Option<String>, Digest:Option<String>, Why:Option<String>| {
+	let One = |State:State,
+	           At:Option<String>,
+	           Digest:Option<String>,
+	           Why:Option<String>| {
 		Junction {
 			From:Need.From.to_string(),
 
@@ -216,19 +217,23 @@ fn Resolve(
 	// leaves a half-written tree while the record still names the previous
 	// digest, and proceeding on it would ship corruption.
 	match Verify(Store, Found) {
-		Ok(()) => One(
-			State::Closed,
-			Some(Found.At.clone()),
-			Some(Found.Digest.clone()),
-			None,
-		),
+		Ok(()) => {
+			One(
+				State::Closed,
+				Some(Found.At.clone()),
+				Some(Found.Digest.clone()),
+				None,
+			)
+		},
 
-		Err(Why) => One(
-			State::Stale,
-			Some(Found.At.clone()),
-			Some(Found.Digest.clone()),
-			Some(Why),
-		),
+		Err(Why) => {
+			One(
+				State::Stale,
+				Some(Found.At.clone()),
+				Some(Found.Digest.clone()),
+				Some(Why),
+			)
+		},
 	}
 }
 

@@ -15,8 +15,11 @@ use Store::{
 
 fn Capability_Row(
 	Id:&str,
+
 	Compiled:bool,
+
 	Feature:&str,
+
 	Tree:&str,
 ) -> Capability {
 	Capability {

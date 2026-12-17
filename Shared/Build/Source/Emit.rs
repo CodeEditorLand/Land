@@ -134,7 +134,8 @@ pub fn Emit_Route_Registration(
 		.0;
 	}
 
-	let Text = Store::Emit::Route_Registration_For(&Rails, &Rows, &Capabilities)?;
+	let Text =
+		Store::Emit::Route_Registration_For(&Rails, &Rows, &Capabilities)?;
 
 	Store::Emit::Out("Routes.rs", &Text)?;
 
@@ -192,8 +193,8 @@ pub fn Verify_Protocol_Authority(
 ) -> Result<(), String> {
 	if !Owner.exists() {
 		Directives.Warn(
-			"Vine is not checked out beside Mountain; `Proto/Vine.proto` \
-			 was not verified against its owner",
+			"Vine is not checked out beside Mountain; `Proto/Vine.proto` was \
+			 not verified against its owner",
 		);
 
 		return Ok(());
@@ -208,11 +209,11 @@ pub fn Verify_Protocol_Authority(
 			Ok(())
 		},
 
-		false => Err(
-			"`Proto/Vine.proto` differs from `../Vine/Proto/Vine.proto`: \
-			 Vine owns the schema and Mountain ships a copy. Copy the \
-			 owner's bytes instead of editing the copy here."
-				.into(),
-		),
+		false => {
+			Err("`Proto/Vine.proto` differs from `../Vine/Proto/Vine.proto`: \
+			     Vine owns the schema and Mountain ships a copy. Copy the \
+			     owner's bytes instead of editing the copy here."
+				.into())
+		},
 	}
 }

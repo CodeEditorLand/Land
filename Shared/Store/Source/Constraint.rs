@@ -72,6 +72,7 @@ Family! {
 			if Each.Forbidden.iter().any(|Each| Each == Id) {
 				return Err(format!(
 					"constraint `{}` requires and forbids `{Id}`",
+
 					Each.Id
 				));
 			}
@@ -106,6 +107,7 @@ fn Defaults_Decl() -> Vec<Type> {
 /// has no destination yet; any other workbench is refused by name.
 pub fn From(
 	Workbench:&str,
+
 	Features:&[(String, bool)],
 ) -> Result<Type, String> {
 	if Features.is_empty() {
@@ -114,18 +116,20 @@ pub fn From(
 		));
 	}
 
-	let Desktop = || Type {
-		Id:String::from("Active"),
+	let Desktop = || {
+		Type {
+			Id:String::from("Active"),
 
-		Host:String::from("Desktop"),
+			Host:String::from("Desktop"),
 
-		Required:vec![
-			String::from("CommandRelay"),
-			String::from("Window"),
-			String::from("DocumentService"),
-		],
+			Required:vec![
+				String::from("CommandRelay"),
+				String::from("Window"),
+				String::from("DocumentService"),
+			],
 
-		Forbidden:Vec::new(),
+			Forbidden:Vec::new(),
+		}
 	};
 
 	match Workbench {
@@ -157,14 +161,14 @@ pub fn From(
 			} else {
 				Ok(Desktop())
 			}
-		}
+		},
 
-		"Electron" => {
-			Err(String::from("Electron host has no destination yet"))
-		}
+		"Electron" => Err(String::from("Electron host has no destination yet")),
 
-		Other => Err(format!(
-			"unknown workbench `{Other}`: no constraint record declared"
-		)),
+		Other => {
+			Err(format!(
+				"unknown workbench `{Other}`: no constraint record declared"
+			))
+		},
 	}
 }

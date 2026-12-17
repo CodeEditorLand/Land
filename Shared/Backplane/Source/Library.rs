@@ -158,32 +158,58 @@ impl Node {
 // hands the two halves to `From`.
 crate::Keyed! {
 	Enum: Node,
+
 	Get: Kind,
+
 	Param: Kind,
+
 	Payload: Name,
+
 	Rows: {
 		Material(Name.to_string()) => "material",
+
 		Provider(Name.to_string()) => "provider",
+
 		Operation(Name.to_string()) => "operation",
+
 		Assembly(Name.to_string()) => "assembly",
+
 		Cell(Name.to_string()) => "cell",
+
 		Rail(Name.to_string()) => "rail",
+
 		Report(Name.to_string()) => "report",
+
 		Evidence(Name.to_string()) => "evidence",
+
 		Machine(Name.to_string()) => "machine",
+
 		Cue(Name.to_string()) => "cue",
+
 		Guard(Name.to_string()) => "guard",
+
 		Activation(Name.to_string()) => "activation",
+
 		Invocation(Name.to_string()) => "invocation",
+
 		Receipt(Name.to_string()) => "receipt",
+
 		Parameter(Name.to_string()) => "parameter",
+
 		Binding(Name.to_string()) => "binding",
+
 		Check(Name.to_string()) => "check",
+
 		Capability(Name.to_string()) => "capability",
+
 		Composition(Name.to_string()) => "composition",
+
 		Route(Name.to_string()) => "route",
+
 		Manifest(Name.to_string()) => "manifest",
+
 		Error(Name.to_string()) => "error",
+
 		Telemetry(Name.to_string()) => "telemetry",
 	},
 }
@@ -243,25 +269,44 @@ pub enum Edge {
 // lowercase name.
 crate::Keyed! {
 	Enum: Edge,
+
 	Get: Name,
+
 	Param: Name,
+
 	Rows: {
 		Requires => "requires",
+
 		Provides => "provides",
+
 		Binds => "binds",
+
 		Activates => "activates",
+
 		Guards => "guards",
+
 		Protects => "protects",
+
 		Uses => "uses",
+
 		Subscribes => "subscribes",
+
 		Emits => "emits",
+
 		Derives => "derives",
+
 		Evidences => "evidences",
+
 		Owns => "owns",
+
 		Borrows => "borrows",
+
 		Selects => "selects",
+
 		Includes => "includes",
+
 		Excludes => "excludes",
+
 		Reconciles => "reconciles",
 	},
 }
@@ -792,11 +837,16 @@ pub enum Port_Direction {
 // The direction's lowercase name, and its parse from that name.
 crate::Keyed! {
 	Enum: Port_Direction,
+
 	Get: Name,
+
 	Param: Name,
+
 	Rows: {
 		In => "in",
+
 		Out => "out",
+
 		InOut => "inout",
 	},
 }
@@ -829,15 +879,24 @@ pub enum Port_Kind {
 // The kind's lowercase name, and its parse from that name.
 crate::Keyed! {
 	Enum: Port_Kind,
+
 	Get: Name,
+
 	Param: Name,
+
 	Rows: {
 		Fact => "fact",
+
 		Token => "token",
+
 		Env => "env",
+
 		Path => "path",
+
 		Attribute => "attribute",
+
 		Error => "error",
+
 		Telemetry => "telemetry",
 	},
 }
@@ -1379,6 +1438,7 @@ macro_rules! Keyed {
 /// on the arm), optional `if` guards, and keeps row order as written.
 #[macro_export]
 macro_rules! Lookup {
+
 	($($t:tt)*) => {
 		$crate::Trigger!($($t)*)
 	};
@@ -1397,6 +1457,7 @@ macro_rules! Lookup {
 /// spellings of this one table.
 #[macro_export]
 macro_rules! Trigger {
+
 	(
 		Match: $Key:expr,
 
@@ -1441,25 +1502,31 @@ macro_rules! Trigger {
 /// `Recover! { Option: Expr, Miss: fallback }` discard the miss. The miss
 /// expression is only evaluated on the miss arm, so `return None` or a panic
 /// stays lazy. A compile-error unwrap has no shape of its own:
-/// `Recover! { Result: Expr, Miss: |Why| return Why.to_compile_error().into() }`
-/// is the whole of `match Expr { Ok(Each) => Each, Err(Why) => return ... }`.
+/// `Recover! { Result: Expr, Miss: |Why| return Why.to_compile_error().into()
+/// }` is the whole of `match Expr { Ok(Each) => Each, Err(Why) => return ...
+/// }`.
 #[macro_export]
 macro_rules! Recover {
-	(Result: $Expr:expr, Miss: |$Why:ident| $Miss:expr $(,)?) => {
+	(Result: $Expr:expr,Miss: | $Why:ident | $Miss:expr $(,)?) => {
 		match $Expr {
 			Ok(Each) => Each,
+
 			Err($Why) => $Miss,
 		}
 	};
-	(Result: $Expr:expr, Miss: $Miss:expr $(,)?) => {
+
+	(Result: $Expr:expr,Miss: $Miss:expr $(,)?) => {
 		match $Expr {
 			Ok(Each) => Each,
+
 			Err(_) => $Miss,
 		}
 	};
-	(Option: $Expr:expr, Miss: $Miss:expr $(,)?) => {
+
+	(Option: $Expr:expr,Miss: $Miss:expr $(,)?) => {
 		match $Expr {
 			Some(Each) => Each,
+
 			None => $Miss,
 		}
 	};
@@ -1474,9 +1541,12 @@ macro_rules! Recover {
 /// single `Miss` expression.
 #[macro_export]
 macro_rules! Ladder {
+
 	(
 		Miss: $Miss:expr,
+
 		Steps: { $( $Var:ident = $Kind:ident: $Expr:expr ),* $(,)? },
+
 		Then: $Then:block $(,)?
 	) => {{
 		$( let $Var = $crate::Recover!($Kind: $Expr, Miss: $Miss); )*
@@ -1495,6 +1565,7 @@ macro_rules! Ladder {
 /// miss.
 #[macro_export]
 macro_rules! Routes {
+
 	($($t:tt)*) => {
 		$crate::Trigger!($($t)*)
 	};
@@ -1511,6 +1582,7 @@ macro_rules! Routes {
 /// `impl` fn), distinct from the `Trigger!` match tables.
 #[macro_export]
 macro_rules! Names {
+
 	(
 		Enum: $Enum:ident,
 
@@ -1538,6 +1610,7 @@ macro_rules! Names {
 /// placeholder count is checked.
 #[macro_export]
 macro_rules! Logged {
+
 	(
 		$Log:ident,
 
@@ -1556,6 +1629,7 @@ macro_rules! Logged {
 /// value to pipe, so the shape is a macro beside the expression templates.
 #[macro_export]
 macro_rules! Panicked {
+
 	($Format:literal $(, $Arg:expr)* $(,)?) => {
 		panic!($Format $(, $Arg)*)
 	};
@@ -1584,6 +1658,7 @@ macro_rules! Fatal {
 /// names an Element-local RPC type.
 #[macro_export]
 macro_rules! Internal {
+
 	($Status:ident, $Format:literal $(, $Arg:expr)* $(,)?) => {
 		Err($Status::internal(format!($Format $(, $Arg)*)))
 	};
@@ -1597,6 +1672,7 @@ macro_rules! Internal {
 /// pipe stage.
 #[macro_export]
 macro_rules! Refused {
+
 	($Format:literal $(, $Arg:expr)* $(,)?) => {{
 		return Err(format!($Format $(, $Arg)*));
 	}};
@@ -1622,6 +1698,7 @@ macro_rules! Element_Assembly {
 			$(
 				const _: () = assert!(
 					::Materia::Catalogue::Division::$Division.Valid_Operation($Operation),
+
 					"material Operation is outside its Division"
 				);
 			)*

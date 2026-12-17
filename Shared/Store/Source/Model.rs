@@ -1098,11 +1098,7 @@ pub fn Selections(
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
-			vec![
-				Each.Id.clone(),
-				Each.Composition.clone(),
-				Each.Host.clone(),
-			]
+			vec![Each.Id.clone(), Each.Composition.clone(), Each.Host.clone()]
 		})
 		.collect();
 

@@ -87,67 +87,71 @@ Family! {
 /// The lifecycle ports of the assembly, export and inference operating
 /// procedures.
 fn Defaults_Decl() -> Vec<Type> {
-	vec![Type {
-		Id:String::from("Procedure/Assembly"),
+	vec![
+		Type {
+			Id:String::from("Procedure/Assembly"),
 
-		Hooks:vec![
-			String::from("begin"),
-			String::from("derive"),
-			String::from("gate"),
-			String::from("measure"),
-			String::from("apply"),
-			String::from("settle"),
-			String::from("retire"),
-		],
+			Hooks:vec![
+				String::from("begin"),
+				String::from("derive"),
+				String::from("gate"),
+				String::from("measure"),
+				String::from("apply"),
+				String::from("settle"),
+				String::from("retire"),
+			],
 
-		Contract:String::from(
-			"a hook is an event; the state machine attached to the port owns \
-			 the transitions, the port never changes",
-		),
+			Contract:String::from(
+				"a hook is an event; the state machine attached to the port \
+				 owns the transitions, the port never changes",
+			),
 
-		Lifecycle:String::from("Procedure/Assembly"),
-	}, Type {
-		Id:String::from("Procedure/Export"),
+			Lifecycle:String::from("Procedure/Assembly"),
+		},
+		Type {
+			Id:String::from("Procedure/Export"),
 
-		Hooks:vec![
-			String::from("resolve"),
-			String::from("derive"),
-			String::from("compile"),
-			String::from("stage"),
-			String::from("build"),
-			String::from("package"),
-			String::from("verify"),
-			String::from("settle"),
-			String::from("retire"),
-		],
+			Hooks:vec![
+				String::from("resolve"),
+				String::from("derive"),
+				String::from("compile"),
+				String::from("stage"),
+				String::from("build"),
+				String::from("package"),
+				String::from("verify"),
+				String::from("settle"),
+				String::from("retire"),
+			],
 
-		Contract:String::from(
-			"a hook is an event; the state machine attached to the port owns \
-			 the transitions, the port never changes",
-		),
+			Contract:String::from(
+				"a hook is an event; the state machine attached to the port \
+				 owns the transitions, the port never changes",
+			),
 
-		Lifecycle:String::from("Procedure/Export"),
-	}, Type {
-		Id:String::from("Procedure/Infer"),
+			Lifecycle:String::from("Procedure/Export"),
+		},
+		Type {
+			Id:String::from("Procedure/Infer"),
 
-		Hooks:vec![
-			String::from("scan"),
-			String::from("parse"),
-			String::from("extract"),
-			String::from("lower"),
-			String::from("project"),
-			String::from("verify"),
-			String::from("settle"),
-			String::from("retire"),
-		],
+			Hooks:vec![
+				String::from("scan"),
+				String::from("parse"),
+				String::from("extract"),
+				String::from("lower"),
+				String::from("project"),
+				String::from("verify"),
+				String::from("settle"),
+				String::from("retire"),
+			],
 
-		Contract:String::from(
-			"a hook is an event; the state machine attached to the port owns \
-			 the transitions, the port never changes",
-		),
+			Contract:String::from(
+				"a hook is an event; the state machine attached to the port \
+				 owns the transitions, the port never changes",
+			),
 
-		Lifecycle:String::from("Procedure/Infer"),
-	}]
+			Lifecycle:String::from("Procedure/Infer"),
+		},
+	]
 }
 
 fn Cap(S:&str) -> String {

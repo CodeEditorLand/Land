@@ -1900,7 +1900,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				}
 
 				for Handler in crate::Export::Handlers {
-					if !Port.Hooks.iter().any(|Hook| Hook.as_str() == *Handler) {
+					if !Port.Hooks.iter().any(|Hook| Hook.as_str() == *Handler)
+					{
 						Out.push(One(
 							"Every_Export_Hook_Has_A_Handler",
 							Handler,
@@ -1939,9 +1940,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 			let Prefix:String = Digest.chars().take(12).collect();
 
-			let Found = S!(crate::Receipt::Read(Store) |> Default)
-				.iter()
-				.any(|Each| {
+			let Found =
+				S!(crate::Receipt::Read(Store) |> Default).iter().any(|Each| {
 					Each.Rule == "Procedure/Export" && Each.Output == Digest
 				});
 
@@ -1951,7 +1951,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					&format!("Procedure/Export/{Prefix}"),
 					"Error",
 					&format!(
-						"settled export plan has no receipt for digest {Prefix}"
+						"settled export plan has no receipt for digest \
+						 {Prefix}"
 					),
 				));
 			}

@@ -92,6 +92,7 @@ fn a_found_binary_is_absolute() {
 
 	assert!(
 		std::path::Path::new(&Resolved).is_absolute(),
-		"a target binary resolves under the root, not the caller's cwd: {Resolved}"
+		"a target binary resolves under the root, not the caller's cwd: \
+		 {Resolved}"
 	);
 }
