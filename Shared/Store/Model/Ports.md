@@ -3,10 +3,11 @@
 # Store - Ports
 
 revision: `working-tree`
-digest: `e9e16085f99ff0a2d2b28457d4280271c171b2fa894b81b8610e20033a36b2cc`
+digest: `99c3d9ebcf9ce3aeb8197813369eed6c987125d0173ee6d275b70f35605fcbe8`
 
 | Id | Hooks | Contract | Lifecycle |
 |---|---|---|---|
 | `Procedure/Assembly` | `["begin","derive","gate","measure","apply","settle","retire"]` | a hook is an event; the state machine attached to the port owns the transitions, the port never changes | `Procedure/Assembly` |
 | `Procedure/Export` | `["resolve","derive","compile","stage","build","package","verify","settle","retire"]` | a hook is an event; the state machine attached to the port owns the transitions, the port never changes | `Procedure/Export` |
 | `Procedure/Infer` | `["scan","parse","extract","lower","project","verify","settle","retire"]` | a hook is an event; the state machine attached to the port owns the transitions, the port never changes | `Procedure/Infer` |
+| `Procedure/Substitute` | `["resolve","contract","lower","wire","verify","settle","retire"]` | a hook is an event; the state machine attached to the port owns the transitions, the port never changes | `Procedure/Substitute` |

@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `00f29d1aaa2ef8302bfa90bc5054d1d186dc8147b2ef41ba724f85cdb11796b1`
+digest: `c69a9acf6537212ea65dcb32c9921af43967b34e9d630798fc7a83be67d1445d`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -58,6 +58,7 @@ digest: `00f29d1aaa2ef8302bfa90bc5054d1d186dc8147b2ef41ba724f85cdb11796b1`
 | `Every_State_Enum_Is_Modelled` | `Shared/Store::StateFamily` | `Error` | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
 | `Every_State_Event_Is_Modelled` | `Shared/Store::Event` | `Error` | every Event row matches an onDid\* member at its module and line in the pinned source |
 | `Every_Stub_Route_Has_A_Decision` | `Shared/Store::Route` | `Error` | every route in state Stub has a Decision row of kind Stub naming it |
+| `Every_Substitute_Hook_Has_A_Handler` | `Shared/Store::Procedure` | `Error` | every non-retire hook of Procedure/Substitute has a handler in Procedure::Substitute_Handlers |
 | `Every_Tool_Names_Tables` | `Shared/Store::Tool` | `Error` | every tool reads and writes only known tables or families |
 | `ExtensionPoint_Consistent` | `Shared/Store::ExtensionPoint` | `Error` | every extension point names its id, owner, module and line |
 | `FactKind_Consistent` | `Shared/Store::FactKind` | `Error` | every fact kind names its id, node, callee, arg, fields, key, side and derivation |
