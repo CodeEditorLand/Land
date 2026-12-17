@@ -1,110 +1,53 @@
-//! # Store::Export: one step of the export operating procedure
+//! # Store::Procedure: the pure machinery every operating procedure shares
 //!
 //! ## What this is
 //!
-//! `Export` rows: `{ Id, Profile, Input, Digest, Command, Gate, Outcome,
-//! Receipt }` - one step record for each hook of the `Procedure/Export` port:
-//! what it ran over, what it produced, which gate judged it and how it settled.
+//! The functions over `Step` rows that any procedure on a `Port` uses:
 //!
 //! `Plan` derives the steps from the port's own hook list: one `Pending` step
-//! per hook in port order, excluding the terminal `retire`, each carrying a
-//! digest over `profile|input|hook`. `Plan_Digest` seals the whole plan as a
-//! digest over each step's `Id|Profile|Digest` joined by `;`.
+//! per hook in port order, excluding the terminal `retire`, each carrying
+//! `Id = <Port.Id>/<Hook>`, `Procedure = <Port.Id>` and a digest over
+//! `profile|input|hook`. `Plan_Digest` seals the whole plan as a digest over
+//! each step's `Id|Profile|Digest` joined by `;` (sorted, order-independent).
 //!
 //! `Advance` is the pure transition function over those rows: one hook's
 //! outcome moves its step from `Pending` to `Ran` or `Refused`, and `Ran` to
-//! `Settled`, recording digest, command, gate and receipt. `Handlers` names the
-//! hooks the runner wires - every non-retire hook of `Procedure/Export`, in
-//! port order (`retire` is terminal and has no handler).
+//! `Settled`, recording digest, command, gate and receipt. `Export_Handlers`
+//! names the hooks the export runner wires - every non-retire hook of
+//! `Procedure/Export`, in port order (`retire` is terminal and has no
+//! handler).
 //!
 //! `Settle` transitions a completed plan to `Settled` with one receipt id:
 //! only a fully `Ran` plan settles, each step keeps its own digest, command
 //! and gate and takes the given receipt id.
 //!
-//! `Receipt` derives the run's receipt from a fully settled plan: the output is
-//! the plan digest, the revision is the plan's input, the rule is
-//! `Procedure/Export`, the element is `Maintain` and the verdict is `admitted`.
+//! `Receipt` derives the run's receipt from a fully settled plan: the output
+//! is the plan digest, the revision is the plan's input, the rule is the
+//! procedure id (`Step.Procedure`), the element is `Maintain` and the verdict
+//! is `admitted`.
 //!
 //! ## Why it exists
 //!
-//! The export procedure is a lifecycle port plus per-hook step records, not a
-//! hand-ordered transaction. Each hook writes one row naming its input, digest,
-//! command, gate and outcome, so the procedure can be read, verified and
-//! re-run from the store instead of from a caller's local variables.
+//! Every procedure (export, infer, ...) is a lifecycle port plus per-hook
+//! step records, not a hand-ordered transaction. The plan, the transition and
+//! the receipt are functions of the rows, so the same machinery serves every
+//! procedure and a procedure's runner only supplies the per-hook handlers.
 //!
 //! ## What it refuses
 //!
-//! - A step without an id or profile: refused at write.
-//! - An outcome outside `Pending`, `Ran`, `Refused` or `Settled`: refused at
-//!   write, naming the outcome.
 //! - `Plan` without a profile: refused, a plan needs one.
 //! - `Plan` on a port whose hooks are only `retire`: refused, naming the port.
-//! - `Advance` on a hook with no step, an outcome outside `Ran`, `Refused` or
-//!   `Settled`, a transition other than `Pending -> Ran|Refused` or `Ran ->
-//!   Settled`, or a `Ran`/`Settled` step without a digest: refused, naming the
-//!   step or outcome.
+//! - `Advance` on an empty plan, a hook with no step, an outcome outside
+//!   `Ran`, `Refused` or `Settled`, a transition other than `Pending ->
+//!   Ran|Refused` or `Ran -> Settled`, or a `Ran`/`Settled` step without a
+//!   digest: refused, naming the step or outcome.
 //! - `Settle` on an empty plan, an empty receipt id, a step whose outcome is
-//!   not `Ran`, or a step id without the `export/` prefix: refused, naming the
-//!   step or receipt.
+//!   not `Ran`, or a step id without the `<Procedure>/` prefix: refused,
+//!   naming the step or receipt.
 //! - `Receipt` on an empty plan, or on a plan with any step not `Settled`:
 //!   refused, naming the first unsettled step and its outcome.
 
-Family! {
-
-	Export,
-
-	Schema: "Land.Knowledge.Export/dev",
-
-	Table: Export,
-
-	Title: "Exports",
-
-	Projection: "exports",
-
-	Fields {
-		Id: String,
-
-		Profile: String,
-
-		Input: String,
-
-		Digest: String,
-
-		Command: String,
-
-		Gate: String,
-
-		Outcome: String,
-
-		Receipt: String,
-	},
-
-	Key: |Each: &Type| Each.Id.clone(),
-
-	Defaults: Vec::new(),
-
-	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Profile.is_empty() {
-			return Err(String::from(
-				"an export step needs an id and a profile",
-			));
-		}
-
-		match Each.Outcome.as_str() {
-			"Pending" | "Ran" | "Refused" | "Settled" => Ok(()),
-
-			Other => Err(format!(
-				"export step `{}` has unknown outcome `{Other}`",
-
-				Each.Id
-			)),
-		}
-	},
-
-	Message: "every Export step names its id, profile, input, digest, command, gate, outcome and receipt",
-}
-
-/// Derive the export plan from the port's hooks: one `Pending` step per hook
+/// Derive a procedure plan from the port's hooks: one `Pending` step per hook
 /// in port order, excluding the terminal `retire`.
 ///
 /// ## Why this exists
@@ -125,18 +68,20 @@ pub fn Plan(
 	Profile:&str,
 
 	Input:&str,
-) -> Result<Vec<Type>, String> {
+) -> Result<Vec<crate::Step::Type>, String> {
 	if Profile.is_empty() {
-		return Err(String::from("an export plan needs a profile"));
+		return Err(String::from("a procedure plan needs a profile"));
 	}
 
-	let Steps:Vec<Type> = Port
+	let Steps:Vec<crate::Step::Type> = Port
 		.Hooks
 		.iter()
 		.filter(|Each| Each.as_str() != "retire")
 		.map(|Hook| {
-			Type {
-				Id:format!("export/{Hook}"),
+			crate::Step::Type {
+				Id:format!("{}/{}", Port.Id, Hook),
+
+				Procedure:Port.Id.clone(),
 
 				Profile:Profile.to_string(),
 
@@ -166,7 +111,7 @@ pub fn Plan(
 
 /// The digest of a whole plan: `Model::Digest_Of` over each step's
 /// `Id|Profile|Digest` joined by `;`.
-pub fn Plan_Digest(Steps:&[Type]) -> String {
+pub fn Plan_Digest(Steps:&[crate::Step::Type]) -> String {
 	let mut Lines:Vec<String> = Steps
 		.iter()
 		.map(|Each| format!("{}|{}|{}", Each.Id, Each.Profile, Each.Digest))
@@ -181,23 +126,24 @@ pub fn Plan_Digest(Steps:&[Type]) -> String {
 
 /// The hooks the export runner wires: every non-retire hook of
 /// `Procedure/Export`, in port order. `retire` is terminal and has no handler.
-pub const Handlers:&[&str] = &[
+pub const Export_Handlers:&[&str] = &[
 	"resolve", "derive", "compile", "stage", "build", "package", "verify",
 	"settle",
 ];
 
-/// Advance one step of the export plan: the pure transition function over
-/// `Export` rows.
+/// Advance one step of a procedure plan: the pure transition function over
+/// `Step` rows.
 ///
 /// ## Why this exists
 ///
 /// The runner folds the plan, calls one handler per hook and records what the
-/// handler produced. `Advance` is that record: it finds the step for the hook,
-/// checks the lifecycle transition and stamps the outcome, digest, command,
-/// gate and receipt onto a clone of the plan.
+/// handler produced. `Advance` is that record: it finds the step for the hook
+/// in the plan's procedure, checks the lifecycle transition and stamps the
+/// outcome, digest, command, gate and receipt onto a clone of the plan.
 ///
 /// ## What it refuses
 ///
+/// - An empty plan: refused, a plan needs steps.
 /// - A hook with no step in the plan: refused, naming the hook.
 /// - An outcome outside `Ran`, `Refused` or `Settled`: refused, naming the
 ///   outcome.
@@ -205,7 +151,7 @@ pub const Handlers:&[&str] = &[
 ///   refused, naming the step id and the current and next outcome.
 /// - A `Ran` or `Settled` step without a digest: refused, naming the step.
 pub fn Advance(
-	Steps:&[Type],
+	Steps:&[crate::Step::Type],
 
 	Hook:&str,
 
@@ -218,18 +164,25 @@ pub fn Advance(
 	Gate:&str,
 
 	Receipt:&str,
-) -> Result<Vec<Type>, String> {
-	let Id = format!("export/{Hook}");
+) -> Result<Vec<crate::Step::Type>, String> {
+	let Some(First) = Steps.first() else {
+		return Err(String::from("a procedure plan needs steps"));
+	};
+
+	let Id = format!("{}/{}", First.Procedure, Hook);
 
 	let mut Updated = Steps.to_vec();
 
 	let Some(Step) = Updated.iter_mut().find(|Each| Each.Id == Id) else {
-		return Err(format!("export plan has no step for hook `{Hook}`"));
+		return Err(format!(
+			"procedure plan `{}` has no step for hook `{Hook}`",
+			First.Procedure
+		));
 	};
 
 	if !matches!(Outcome, "Ran" | "Refused" | "Settled") {
 		return Err(format!(
-			"export step `{}` has unknown outcome `{Outcome}`",
+			"step `{}` has unknown outcome `{Outcome}`",
 			Step.Id
 		));
 	}
@@ -244,7 +197,7 @@ pub fn Advance(
 
 	if !Allowed {
 		return Err(format!(
-			"export step `{}` cannot move from `{}` to `{Outcome}`",
+			"step `{}` cannot move from `{}` to `{Outcome}`",
 			Step.Id, Step.Outcome
 		));
 	}
@@ -266,7 +219,7 @@ pub fn Advance(
 	Ok(Updated)
 }
 
-/// Settle a completed export plan: every step must be `Ran`; each becomes
+/// Settle a completed procedure plan: every step must be `Ran`; each becomes
 /// `Settled` with its own digest, command and gate preserved and the given
 /// receipt id stamped onto it.
 ///
@@ -279,32 +232,41 @@ pub fn Advance(
 ///
 /// ## What it refuses
 ///
-/// - An empty plan: refused, an export plan needs steps.
+/// - An empty plan: refused, a procedure plan needs steps.
 /// - An empty receipt id: refused, a settled step needs a receipt id.
 /// - A step whose outcome is not `Ran`: refused, naming the step and its
 ///   outcome.
-/// - A step id without the `export/` prefix: refused, naming the step.
-pub fn Settle(Steps:&[Type], Receipt:&str) -> Result<Vec<Type>, String> {
+/// - A step id without the `<Procedure>/` prefix: refused, naming the step.
+pub fn Settle(
+	Steps:&[crate::Step::Type],
+
+	Receipt:&str,
+) -> Result<Vec<crate::Step::Type>, String> {
 	if Steps.is_empty() {
-		return Err(String::from("an export plan needs steps"));
+		return Err(String::from("a procedure plan needs steps"));
 	}
 
 	if Receipt.is_empty() {
 		return Err(String::from("a settled step needs a receipt id"));
 	}
 
-	let mut Out:Vec<Type> = Steps.to_vec();
+	let mut Out:Vec<crate::Step::Type> = Steps.to_vec();
 
 	for Step in Steps {
 		if Step.Outcome != "Ran" {
 			return Err(format!(
-				"export step `{}` is {}: only a ran step settles",
+				"step `{}` is {}: only a ran step settles",
 				Step.Id, Step.Outcome
 			));
 		}
 
-		let Some(Hook) = Step.Id.strip_prefix("export/") else {
-			return Err(format!("export step `{}` has no hook id", Step.Id));
+		let Prefix = format!("{}/", Step.Procedure);
+
+		let Some(Hook) = Step.Id.strip_prefix(&Prefix) else {
+			return Err(format!(
+				"step `{}` has no `{Prefix}` hook id",
+				Step.Id
+			));
 		};
 
 		Out = Advance(
@@ -321,9 +283,9 @@ pub fn Settle(Steps:&[Type], Receipt:&str) -> Result<Vec<Type>, String> {
 	Ok(Out)
 }
 
-/// Derive the export receipt from a fully settled plan: the receipt's output
-/// is the plan digest, its revision the plan's input, its rule
-/// `Procedure/Export`, its element `Maintain` and its verdict `admitted`.
+/// Derive the receipt from a fully settled plan: the receipt's output is the
+/// plan digest, its revision the plan's input, its rule the procedure id, its
+/// element `Maintain` and its verdict `admitted`.
 ///
 /// ## Why this exists
 ///
@@ -336,15 +298,15 @@ pub fn Settle(Steps:&[Type], Receipt:&str) -> Result<Vec<Type>, String> {
 /// - An empty plan: refused, a receipt needs steps.
 /// - Any step not `Settled`: refused, naming the first such step and its
 ///   outcome.
-pub fn Receipt(Steps:&[Type]) -> Result<crate::Receipt::Type, String> {
+pub fn Receipt(Steps:&[crate::Step::Type]) -> Result<crate::Receipt::Type, String> {
 	if Steps.is_empty() {
-		return Err(String::from("an export receipt needs steps"));
+		return Err(String::from("a procedure receipt needs steps"));
 	}
 
 	for Step in Steps {
 		if Step.Outcome != "Settled" {
 			return Err(format!(
-				"export step `{}` is {}: only a settled plan has a receipt",
+				"step `{}` is {}: only a settled plan has a receipt",
 				Step.Id, Step.Outcome
 			));
 		}
@@ -359,13 +321,13 @@ pub fn Receipt(Steps:&[Type]) -> Result<crate::Receipt::Type, String> {
 
 		Id:format!("{}-{}", Steps[0].Profile, Prefix),
 
-		Rule:String::from("Procedure/Export"),
+		Rule:Steps[0].Procedure.clone(),
 
 		Revision:Steps[0].Input.clone(),
 
 		Output,
 
-		Gate:String::from("Every_Settled_Export_Has_A_Receipt"),
+		Gate:String::from("Every_Settled_Step_Has_A_Receipt"),
 
 		Verdict:String::from("admitted"),
 	})

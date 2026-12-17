@@ -195,9 +195,9 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Port_Has_A_Lifecycle", "Shared/Store::Port", &["Port", "Machine"], "every port names a machine whose transitions use only the port's hooks"),
 
-		("Every_Export_Hook_Has_A_Handler", "Shared/Store::Export", &["Port", "Export"], "every non-retire hook of Procedure/Export has a handler arm in the export runner"),
+		("Every_Export_Hook_Has_A_Handler", "Shared/Store::Procedure", &["Port", "Step"], "every non-retire hook of Procedure/Export has a handler in Procedure::Export_Handlers"),
 
-		("Every_Settled_Export_Has_A_Receipt", "Shared/Store::Export", &["Export", "Receipt"], "a fully settled export plan has a receipt whose output is its plan digest"),
+		("Every_Settled_Step_Has_A_Receipt", "Shared/Store::Procedure", &["Step", "Receipt"], "a fully settled procedure plan has a receipt whose output is its plan digest and rule its procedure"),
 
 		("Every_Host_Has_An_Entry", "Shared/Store::Host", &["Host", "Host_Entry"], "every host adapter declares at least one entry"),
 
@@ -1876,8 +1876,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	// Every non-retire hook of Procedure/Export has a handler arm in the
-	// export runner, and no handler names a hook the port does not declare.
+	// Every non-retire hook of Procedure/Export has a handler in the export
+	// runner's handler list, and no handler names a hook the port does not
+	// declare.
 	{
 		let Export_Port = crate::Port::Defaults()
 			.into_iter()
@@ -1890,20 +1891,22 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						continue;
 					}
 
-					if !crate::Export::Handlers.contains(&Hook.as_str()) {
+					if !crate::Procedure::Export_Handlers
+						.contains(&Hook.as_str())
+					{
 						Out.push(One(
 							"Every_Export_Hook_Has_A_Handler",
 							Hook,
 							"Error",
 							&format!(
 								"export hook `{Hook}` has no handler in \
-								 Export::Handlers"
+								 Procedure::Export_Handlers"
 							),
 						));
 					}
 				}
 
-				for Handler in crate::Export::Handlers {
+				for Handler in crate::Procedure::Export_Handlers {
 					if !Port.Hooks.iter().any(|Hook| Hook.as_str() == *Handler)
 					{
 						Out.push(One(
@@ -1930,33 +1933,52 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	// A fully settled export plan has a receipt whose output is its plan
-	// digest: a plan that ran every hook has one journal entry derived from
-	// its step rows, not a missing or stale one.
+	// A fully settled procedure plan has a receipt whose output is its plan
+	// digest and whose rule is the procedure: a plan that ran every hook has
+	// one journal entry derived from its step rows, not a missing or stale
+	// one.
 	{
-		let Rows = S!(crate::Export::Read(Store) |> Default);
+		let Rows = S!(crate::Step::Read(Store) |> Default);
 
-		let Settled = !Rows.is_empty()
-			&& Rows.iter().all(|Each| Each.Outcome == "Settled");
+		let Procedures:Vec<String> = Rows
+			.iter()
+			.map(|Each| Each.Procedure.clone())
+			.collect::<std::collections::BTreeSet<_>>()
+			.into_iter()
+			.collect();
 
-		if Settled {
-			let Digest = crate::Export::Plan_Digest(&Rows);
+		for Procedure in Procedures {
+			let Plan:Vec<&crate::Step::Type> = Rows
+				.iter()
+				.filter(|Each| Each.Procedure == Procedure)
+				.collect();
+
+			let Settled = !Plan.is_empty()
+				&& Plan.iter().all(|Each| Each.Outcome == "Settled");
+
+			if !Settled {
+				continue;
+			}
+
+			let Plan:Vec<crate::Step::Type> =
+				Plan.into_iter().cloned().collect();
+
+			let Digest = crate::Procedure::Plan_Digest(&Plan);
 
 			let Prefix:String = Digest.chars().take(12).collect();
 
-			let Found =
-				S!(crate::Receipt::Read(Store) |> Default).iter().any(|Each| {
-					Each.Rule == "Procedure/Export" && Each.Output == Digest
-				});
+			let Found = S!(crate::Receipt::Read(Store) |> Default)
+				.iter()
+				.any(|Each| Each.Rule == Procedure && Each.Output == Digest);
 
 			if !Found {
 				Out.push(One(
-					"Every_Settled_Export_Has_A_Receipt",
-					&format!("Procedure/Export/{Prefix}"),
+					"Every_Settled_Step_Has_A_Receipt",
+					&format!("{Procedure}/{Prefix}"),
 					"Error",
 					&format!(
-						"settled export plan has no receipt for digest \
-						 {Prefix}"
+						"settled plan of `{Procedure}` has no receipt for \
+						 digest {Prefix}"
 					),
 				));
 			}
