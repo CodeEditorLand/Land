@@ -2041,9 +2041,12 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 				if !matches!(
 					Row.Context.as_str(),
-					"node" | "electron-main"
-						| "electron-utility" | "electron-browser"
-						| "worker" | "browser/common"
+					"node"
+						| "electron-main"
+						| "electron-utility"
+						| "electron-browser"
+						| "worker"
+						| "browser/common"
 				) {
 					Out.push(One(
 						"Every_Consumer_Names_A_Context",

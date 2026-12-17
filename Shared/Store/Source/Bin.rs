@@ -953,20 +953,24 @@ fn Boundary_Show(Arguments:&[String]) {
 
 	let Shown:Vec<&Store::Boundary::Type> = Rows
 		.iter()
-		.filter(|Each| match Filter {
-			Some("noschema") => Each.Schemas.is_empty(),
+		.filter(|Each| {
+			match Filter {
+				Some("noschema") => Each.Schemas.is_empty(),
 
-			Some("channels") => !Each.Channels.is_empty(),
+				Some("channels") => !Each.Channels.is_empty(),
 
-			Some(Needle) => Each.Service.contains(Needle),
+				Some(Needle) => Each.Service.contains(Needle),
 
-			None => true,
+				None => true,
+			}
 		})
 		.collect();
 
-	let With_Schemas = Shown.iter().filter(|Each| !Each.Schemas.is_empty()).count();
+	let With_Schemas =
+		Shown.iter().filter(|Each| !Each.Schemas.is_empty()).count();
 
-	let With_Channels = Shown.iter().filter(|Each| !Each.Channels.is_empty()).count();
+	let With_Channels =
+		Shown.iter().filter(|Each| !Each.Channels.is_empty()).count();
 
 	println!(
 		"{} boundary(ies), {} with schemas, {} with channels",
@@ -1010,12 +1014,14 @@ fn Schema_Show(Arguments:&[String]) {
 
 	let Shown:Vec<&Store::Schema::Type> = Rows
 		.iter()
-		.filter(|Each| match Filter {
-			Some(Needle) => {
-				Each.Name.contains(Needle) || Each.Id.contains(Needle)
-			},
+		.filter(|Each| {
+			match Filter {
+				Some(Needle) => {
+					Each.Name.contains(Needle) || Each.Id.contains(Needle)
+				},
 
-			None => true,
+				None => true,
+			}
 		})
 		.collect();
 
@@ -1060,12 +1066,14 @@ fn Steps(Arguments:&[String]) {
 
 	let Shown:Vec<&Store::Step::Type> = Rows
 		.iter()
-		.filter(|Each| match Filter {
-			Some(Prefix) => {
-				Each.Procedure == Prefix || Each.Id.starts_with(Prefix)
-			},
+		.filter(|Each| {
+			match Filter {
+				Some(Prefix) => {
+					Each.Procedure == Prefix || Each.Id.starts_with(Prefix)
+				},
 
-			None => true,
+				None => true,
+			}
 		})
 		.collect();
 
@@ -1105,16 +1113,19 @@ fn Reach(Arguments:&[String]) {
 		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
 	};
 
-	let Pairs:Vec<(String, String)> = Store::Channel::Reach(&Channels, &Services)
-		.into_iter()
-		.filter(|(Channel, Service)| match Arguments.get(2) {
-			Some(Filter) => {
-				Service.contains(Filter) || Channel.contains(Filter)
-			},
+	let Pairs:Vec<(String, String)> =
+		Store::Channel::Reach(&Channels, &Services)
+			.into_iter()
+			.filter(|(Channel, Service)| {
+				match Arguments.get(2) {
+					Some(Filter) => {
+						Service.contains(Filter) || Channel.contains(Filter)
+					},
 
-			None => true,
-		})
-		.collect();
+					None => true,
+				}
+			})
+			.collect();
 
 	println!("{} reach pair(s)", Pairs.len());
 
@@ -1171,8 +1182,7 @@ fn Surface(Arguments:&[String]) {
 		Map
 	};
 
-	let mut Counts:BTreeMap<String, BTreeMap<String, usize>> =
-		BTreeMap::new();
+	let mut Counts:BTreeMap<String, BTreeMap<String, usize>> = BTreeMap::new();
 
 	for Row in &Consumers {
 		*Counts
@@ -1190,10 +1200,8 @@ fn Surface(Arguments:&[String]) {
 
 			let Mix = Counts.get(&Key);
 
-			let Node = Mix
-				.and_then(|Each| Each.get("node"))
-				.copied()
-				.unwrap_or(0);
+			let Node =
+				Mix.and_then(|Each| Each.get("node")).copied().unwrap_or(0);
 
 			let Total =
 				Mix.map(|Each| Each.values().sum::<usize>()).unwrap_or(0);
@@ -1203,9 +1211,7 @@ fn Surface(Arguments:&[String]) {
 		.collect();
 
 	Ranked.sort_by(|A, B| {
-		B.1.cmp(&A.1)
-			.then(B.2.cmp(&A.2))
-			.then(A.0.Id.cmp(&B.0.Id))
+		B.1.cmp(&A.1).then(B.2.cmp(&A.2)).then(A.0.Id.cmp(&B.0.Id))
 	});
 
 	println!("{} node-declared service(s)", Ranked.len());
@@ -1228,7 +1234,8 @@ fn Surface(Arguments:&[String]) {
 		let Reach = Reached.get(&Key).copied().unwrap_or(0);
 
 		println!(
-			"  {:<52} node={Node:<4} total={Total:<4} holes={Holes:<2} reach={Reach:<2} {Text}",
+			"  {:<52} node={Node:<4} total={Total:<4} holes={Holes:<2} \
+			 reach={Reach:<2} {Text}",
 			Key
 		);
 	}
@@ -1245,10 +1252,8 @@ fn Consumer_Show(Arguments:&[String]) {
 
 	match Store::Consumer::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
-			let Owned:Vec<&Store::Consumer::Type> = Rows
-				.iter()
-				.filter(|Each| &Each.Service == Key)
-				.collect();
+			let Owned:Vec<&Store::Consumer::Type> =
+				Rows.iter().filter(|Each| &Each.Service == Key).collect();
 
 			println!("{} consumer(s) of {Key}", Owned.len());
 
@@ -1276,17 +1281,18 @@ fn Consumers(Arguments:&[String]) {
 
 			let Rows:Vec<&Store::Consumer::Type> = Rows
 				.iter()
-				.filter(|Each| match Filter {
-					Some(Context) => Each.Context == Context,
+				.filter(|Each| {
+					match Filter {
+						Some(Context) => Each.Context == Context,
 
-					None => true,
+						None => true,
+					}
 				})
 				.collect();
 
 			println!("{} consumer(s)", Rows.len());
 
-			let mut Context_Totals:BTreeMap<String, usize> =
-				BTreeMap::new();
+			let mut Context_Totals:BTreeMap<String, usize> = BTreeMap::new();
 
 			let mut By_Service:BTreeMap<String, BTreeMap<String, usize>> =
 				BTreeMap::new();
@@ -1311,9 +1317,7 @@ fn Consumers(Arguments:&[String]) {
 
 			let mut Ranked:Vec<(String, usize)> = By_Service
 				.iter()
-				.map(|(Key, Mix)| {
-					(Key.clone(), Mix.values().sum::<usize>())
-				})
+				.map(|(Key, Mix)| (Key.clone(), Mix.values().sum::<usize>()))
 				.collect();
 
 			Ranked.sort_by(|A, B| B.1.cmp(&A.1).then(A.0.cmp(&B.0)));
@@ -1508,10 +1512,12 @@ fn Channels(Arguments:&[String]) {
 
 			let Shown:Vec<&Store::Channel::Type> = Rows
 				.iter()
-				.filter(|Each| match Filter {
-					Some(Id) => Each.Id == Id,
+				.filter(|Each| {
+					match Filter {
+						Some(Id) => Each.Id == Id,
 
-					None => true,
+						None => true,
+					}
 				})
 				.collect();
 

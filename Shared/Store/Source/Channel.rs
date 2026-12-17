@@ -150,10 +150,7 @@ pub fn Reach(
 					let Target_Hit = Service.Id.len() >= 6
 						&& One.Target.contains(&Service.Id);
 
-					let Stem = Service
-						.Id
-						.strip_suffix("Service")
-						.unwrap_or("");
+					let Stem = Service.Id.strip_suffix("Service").unwrap_or("");
 
 					let Name_Hit = Stem.len() >= 6
 						&& (One.Id == Stem
@@ -173,7 +170,6 @@ pub fn Reach(
 
 			let Pair = (
 				format!("{}@{}", One.Id, One.Module),
-
 				format!("{}@{}", Service.Id, Service.Module),
 			);
 

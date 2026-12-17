@@ -74,7 +74,11 @@ fn reach_pairs_named_and_target_named_channels_with_services() {
 	let Services = vec![
 		Service_Row("downloadService", "IDownloadService", "vs/download.ts"),
 		Service_Row("checksumService", "IChecksumService", "vs/checksum.ts"),
-		Service_Row("encryptionService", "IEncryptionService", "vs/encryption.ts"),
+		Service_Row(
+			"encryptionService",
+			"IEncryptionService",
+			"vs/encryption.ts",
+		),
 	];
 
 	let Channels = vec![

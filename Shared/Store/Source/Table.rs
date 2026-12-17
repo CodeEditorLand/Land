@@ -191,7 +191,8 @@ pub const Mined:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Port:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Port");
 
-/// One procedure step: procedure, profile, input, digest, command, gate, outcome.
+/// One procedure step: procedure, profile, input, digest, command, gate,
+/// outcome.
 pub const Step:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Step");
 

@@ -61,8 +61,11 @@ Family! {
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty()
+
 			|| Each.Procedure.is_empty()
+
 			|| Each.Profile.is_empty()
+
 		{
 			return Err(String::from(
 				"a step needs an id, a procedure and a profile",

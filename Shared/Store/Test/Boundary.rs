@@ -204,7 +204,8 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 
 	// A decorator whose type argument names another interface attaches that
 	// interface's schema too.
-	let Other = "vs/platform/customizationMarketplace/common/platformCustomizationMarketplaceService.ts";
+	let Other = "vs/platform/customizationMarketplace/common/\
+	             platformCustomizationMarketplaceService.ts";
 
 	let mut Decorator = Row(
 		"platformCustomizationMarketplaceService",
@@ -225,7 +226,10 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 
 			Name:String::from("ICustomizationMarketplaceService"),
 
-			Module:String::from("vs/platform/customizationMarketplace/common/customizationMarketplaceService.ts"),
+			Module:String::from(
+				"vs/platform/customizationMarketplace/common/\
+				 customizationMarketplaceService.ts",
+			),
 
 			Line:Some(1),
 
@@ -249,13 +253,15 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 	let Typed = Derived
 		.iter()
 		.find(|Each| {
-			Each.Service == format!("platformCustomizationMarketplaceService@{Other}")
+			Each.Service
+				== format!("platformCustomizationMarketplaceService@{Other}")
 		})
 		.expect("the decorator-typed service has a boundary");
 
 	assert_eq!(
 		Typed.Schemas,
 		vec![format!("{Other}#ICustomizationMarketplaceService")],
-		"a service whose decorator type argument names an interface attaches its schema"
+		"a service whose decorator type argument names an interface attaches \
+		 its schema"
 	);
 }

@@ -220,10 +220,9 @@ fn the_substitute_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 	let mut State = String::from("Idle");
 
-	for Hook in [
-		"resolve", "contract", "lower", "wire", "verify", "settle",
-		"resolve",
-	] {
+	for Hook in
+		["resolve", "contract", "lower", "wire", "verify", "settle", "resolve"]
+	{
 		State = Step(&State, Hook);
 
 		assert!(!State.is_empty(), "no transition for `{Hook}`");
@@ -231,9 +230,9 @@ fn the_substitute_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 	assert_eq!(State, "Resolve", "settle loops back to resolve");
 
-	for Source in [
-		"Idle", "Resolve", "Contract", "Lower", "Wire", "Verify", "Settle",
-	] {
+	for Source in
+		["Idle", "Resolve", "Contract", "Lower", "Wire", "Verify", "Settle"]
+	{
 		assert_eq!(
 			Step(Source, "retire"),
 			"Retired",

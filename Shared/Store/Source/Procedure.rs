@@ -37,13 +37,13 @@
 //!
 //! - `Plan` without a profile: refused, a plan needs one.
 //! - `Plan` on a port whose hooks are only `retire`: refused, naming the port.
-//! - `Advance` on an empty plan, a hook with no step, an outcome outside
-//!   `Ran`, `Refused` or `Settled`, a transition other than `Pending ->
-//!   Ran|Refused` or `Ran -> Settled`, or a `Ran`/`Settled` step without a
-//!   digest: refused, naming the step or outcome.
+//! - `Advance` on an empty plan, a hook with no step, an outcome outside `Ran`,
+//!   `Refused` or `Settled`, a transition other than `Pending -> Ran|Refused`
+//!   or `Ran -> Settled`, or a `Ran`/`Settled` step without a digest: refused,
+//!   naming the step or outcome.
 //! - `Settle` on an empty plan, an empty receipt id, a step whose outcome is
-//!   not `Ran`, or a step id without the `<Procedure>/` prefix: refused,
-//!   naming the step or receipt.
+//!   not `Ran`, or a step id without the `<Procedure>/` prefix: refused, naming
+//!   the step or receipt.
 //! - `Receipt` on an empty plan, or on a plan with any step not `Settled`:
 //!   refused, naming the first unsettled step and its outcome.
 
@@ -133,16 +133,14 @@ pub const Export_Handlers:&[&str] = &[
 
 /// The hooks the infer runner wires: every non-retire hook of
 /// `Procedure/Infer`, in port order. `retire` is terminal and has no handler.
-pub const Infer_Handlers:&[&str] = &[
-	"scan", "parse", "extract", "lower", "project", "verify", "settle",
-];
+pub const Infer_Handlers:&[&str] =
+	&["scan", "parse", "extract", "lower", "project", "verify", "settle"];
 
 /// The hooks the substitute runner wires: every non-retire hook of
 /// `Procedure/Substitute`, in port order. `retire` is terminal and has no
 /// handler.
-pub const Substitute_Handlers:&[&str] = &[
-	"resolve", "contract", "lower", "wire", "verify", "settle",
-];
+pub const Substitute_Handlers:&[&str] =
+	&["resolve", "contract", "lower", "wire", "verify", "settle"];
 
 /// Advance one step of a procedure plan: the pure transition function over
 /// `Step` rows.
@@ -311,7 +309,9 @@ pub fn Settle(
 /// - An empty plan: refused, a receipt needs steps.
 /// - Any step not `Settled`: refused, naming the first such step and its
 ///   outcome.
-pub fn Receipt(Steps:&[crate::Step::Type]) -> Result<crate::Receipt::Type, String> {
+pub fn Receipt(
+	Steps:&[crate::Step::Type],
+) -> Result<crate::Receipt::Type, String> {
 	if Steps.is_empty() {
 		return Err(String::from("a procedure receipt needs steps"));
 	}

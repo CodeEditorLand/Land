@@ -197,8 +197,7 @@ fn an_export_step_refuses_an_unknown_outcome_by_name() {
 
 	let Store = Fixture.Store();
 
-	let Unknown =
-		Store::Step::Type { Outcome:String::from("Bogus"), ..Step() };
+	let Unknown = Store::Step::Type { Outcome:String::from("Bogus"), ..Step() };
 
 	let Fault = Store::Step::Write(&Store, &[Unknown]).unwrap_err();
 
@@ -530,7 +529,8 @@ fn advance_refuses_an_empty_digest_on_ran_or_settled() {
 	.unwrap_err();
 
 	assert!(
-		Fault.contains("Procedure/Export/derive") && Fault.contains("needs a digest"),
+		Fault.contains("Procedure/Export/derive")
+			&& Fault.contains("needs a digest"),
 		"the refusal must name the step and the digest, got: {Fault}"
 	);
 
@@ -545,7 +545,8 @@ fn advance_refuses_an_empty_digest_on_ran_or_settled() {
 	.unwrap_err();
 
 	assert!(
-		Fault.contains("Procedure/Export/derive") && Fault.contains("needs a digest"),
+		Fault.contains("Procedure/Export/derive")
+			&& Fault.contains("needs a digest"),
 		"a Settled step also needs a digest, got: {Fault}"
 	);
 }
@@ -630,7 +631,8 @@ fn receipt_derives_from_all_eight_settled_steps() {
 		"every step is Settled"
 	);
 
-	let Receipt = Store::Procedure::Receipt(&Steps).expect("derives the receipt");
+	let Receipt =
+		Store::Procedure::Receipt(&Steps).expect("derives the receipt");
 
 	assert_eq!(Receipt.Element, "Maintain");
 
@@ -664,8 +666,8 @@ fn receipt_refuses_a_pending_or_ran_step_by_name() {
 
 	assert_eq!(
 		Fault,
-		"step `Procedure/Export/resolve` is Pending: only a settled plan has a \
-		 receipt"
+		"step `Procedure/Export/resolve` is Pending: only a settled plan has \
+		 a receipt"
 	);
 
 	let Ran = Store::Procedure::Advance(
@@ -677,8 +679,8 @@ fn receipt_refuses_a_pending_or_ran_step_by_name() {
 
 	assert_eq!(
 		Fault,
-		"step `Procedure/Export/resolve` is Pending: only a settled plan has a \
-		 receipt"
+		"step `Procedure/Export/resolve` is Pending: only a settled plan has \
+		 a receipt"
 	);
 
 	let Ran_Only:Vec<Store::Step::Type> = Settled()
@@ -696,7 +698,8 @@ fn receipt_refuses_a_pending_or_ran_step_by_name() {
 
 	assert_eq!(
 		Fault,
-		"step `Procedure/Export/derive` is Ran: only a settled plan has a receipt"
+		"step `Procedure/Export/derive` is Ran: only a settled plan has a \
+		 receipt"
 	);
 }
 
@@ -760,7 +763,8 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 		Bad[0].Message
 	);
 
-	let Receipt = Store::Procedure::Receipt(&Rows).expect("derives the receipt");
+	let Receipt =
+		Store::Procedure::Receipt(&Rows).expect("derives the receipt");
 
 	Store::Receipt::Write(&Store, &[Receipt]).expect("writes the receipt");
 
@@ -818,7 +822,10 @@ fn settle_moves_all_eight_ran_steps_to_settled_with_the_receipt_id() {
 
 		assert_eq!(Step.Receipt, "debug-mountain-abc");
 
-		let Hook = Step.Id.strip_prefix("Procedure/Export/").expect("step has hook id");
+		let Hook = Step
+			.Id
+			.strip_prefix("Procedure/Export/")
+			.expect("step has hook id");
 
 		assert_eq!(Step.Digest, format!("d-{Hook}"));
 
@@ -854,7 +861,8 @@ fn settle_moves_all_eight_ran_steps_to_settled_with_the_receipt_id() {
 
 #[test]
 fn settle_refuses_an_empty_plan() {
-	let Fault = Store::Procedure::Settle(&[], "debug-mountain-abc").unwrap_err();
+	let Fault =
+		Store::Procedure::Settle(&[], "debug-mountain-abc").unwrap_err();
 
 	assert_eq!(Fault, "a procedure plan needs steps");
 }

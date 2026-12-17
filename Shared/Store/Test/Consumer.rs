@@ -45,7 +45,12 @@ impl Drop for Fixture {
 	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
 }
 
-fn Row(Service:&str, Symbol:&str, Module:&str, Context:&str) -> Store::Consumer::Type {
+fn Row(
+	Service:&str,
+	Symbol:&str,
+	Module:&str,
+	Context:&str,
+) -> Store::Consumer::Type {
 	Store::Consumer::Type {
 		Service:String::from(Service),
 
@@ -72,7 +77,8 @@ fn consumers_round_trip_and_refuse_a_missing_service_or_module() {
 
 	assert_eq!(
 		One.Key(),
-		"IThing@vs/platform/thing/common/thing.ts/vs/workbench/contrib/a/browser/a.ts"
+		"IThing@vs/platform/thing/common/thing.ts/vs/workbench/contrib/a/\
+		 browser/a.ts"
 	);
 
 	Store::Consumer::Write(&Store, &[One.clone()])
@@ -82,22 +88,16 @@ fn consumers_round_trip_and_refuse_a_missing_service_or_module() {
 
 	assert_eq!(Rows, vec![One.clone()]);
 
-	let No_Service = Store::Consumer::Type {
-		Service:String::new(),
-
-		..One.clone()
-	};
+	let No_Service =
+		Store::Consumer::Type { Service:String::new(), ..One.clone() };
 
 	assert!(
 		Store::Consumer::Write(&Store, &[No_Service]).is_err(),
 		"a consumer needs a service"
 	);
 
-	let No_Module = Store::Consumer::Type {
-		Module:String::new(),
-
-		..One.clone()
-	};
+	let No_Module =
+		Store::Consumer::Type { Module:String::new(), ..One.clone() };
 
 	assert!(
 		Store::Consumer::Write(&Store, &[No_Module]).is_err(),
@@ -127,7 +127,9 @@ fn derive_records_every_referrer_with_its_context() {
 		Resolution:Store::Service::Resolution {
 			Mechanism:String::from("createDecorator"),
 
-			Module:String::from("vs/platform/instantiation/common/instantiation.ts"),
+			Module:String::from(
+				"vs/platform/instantiation/common/instantiation.ts",
+			),
 
 			Key:String::from("Id"),
 
@@ -143,7 +145,9 @@ fn derive_records_every_referrer_with_its_context() {
 
 	Files.insert(String::from("vs/platform/terminal/node/terminalProcess.ts"));
 
-	Files.insert(String::from("vs/workbench/contrib/terminal/browser/terminalView.ts"));
+	Files.insert(String::from(
+		"vs/workbench/contrib/terminal/browser/terminalView.ts",
+	));
 
 	let mut References = std::collections::HashMap::new();
 
@@ -157,9 +161,15 @@ fn derive_records_every_referrer_with_its_context() {
 
 	assert_eq!(Rows[0].Context, "node");
 
-	assert_eq!(Rows[0].Service, "terminalService@vs/platform/terminal/common/terminal.ts");
+	assert_eq!(
+		Rows[0].Service,
+		"terminalService@vs/platform/terminal/common/terminal.ts"
+	);
 
-	assert_eq!(Rows[1].Module, "vs/workbench/contrib/terminal/browser/terminalView.ts");
+	assert_eq!(
+		Rows[1].Module,
+		"vs/workbench/contrib/terminal/browser/terminalView.ts"
+	);
 
 	assert_eq!(Rows[1].Context, "browser/common");
 }
@@ -202,7 +212,9 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 		Resolution:Store::Service::Resolution {
 			Mechanism:String::from("createDecorator"),
 
-			Module:String::from("vs/platform/instantiation/common/instantiation.ts"),
+			Module:String::from(
+				"vs/platform/instantiation/common/instantiation.ts",
+			),
 
 			Key:String::from("Id"),
 
@@ -256,13 +268,11 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 	);
 
 	assert!(
-		Bad.iter()
-			.any(|Each| Each.Check == "Every_Consumer_Names_A_Service")
+		Bad.iter().any(|Each| Each.Check == "Every_Consumer_Names_A_Service")
 	);
 
 	assert!(
-		Bad.iter()
-			.any(|Each| Each.Check == "Every_Consumer_Names_A_Context")
+		Bad.iter().any(|Each| Each.Check == "Every_Consumer_Names_A_Context")
 	);
 }
 
@@ -304,7 +314,9 @@ fn the_dependents_count_matches_the_consumer_rows() {
 		Resolution:Store::Service::Resolution {
 			Mechanism:String::from("createDecorator"),
 
-			Module:String::from("vs/platform/instantiation/common/instantiation.ts"),
+			Module:String::from(
+				"vs/platform/instantiation/common/instantiation.ts",
+			),
 
 			Key:String::from("Id"),
 
@@ -345,11 +357,7 @@ fn the_dependents_count_matches_the_consumer_rows() {
 
 	assert!(Bad.is_empty(), "two consumers match Dependents=2: {Bad:?}");
 
-	let Mutated = Store::Service::Type {
-		Dependents:5,
-
-		..Service.clone()
-	};
+	let Mutated = Store::Service::Type { Dependents:5, ..Service.clone() };
 
 	Store::Service::Write(&Store, &[Mutated]).expect("writes the service");
 
@@ -410,10 +418,8 @@ fn keys_collect_includes_consumer_rows() {
 
 	let Keys = Store::Keys::Collect(&Store).expect("collects keys");
 
-	let Consumer_Keys:Vec<&Store::Keys::Type> = Keys
-		.iter()
-		.filter(|Each| Each.Family == "Consumer")
-		.collect();
+	let Consumer_Keys:Vec<&Store::Keys::Type> =
+		Keys.iter().filter(|Each| Each.Family == "Consumer").collect();
 
 	assert_eq!(
 		Consumer_Keys.len(),
@@ -422,18 +428,15 @@ fn keys_collect_includes_consumer_rows() {
 	);
 
 	assert!(
-		Consumer_Keys[0]
-			.Id
-			.contains("terminalService@vs/platform/terminal/common/terminal.ts")
+		Consumer_Keys[0].Id.contains(
+			"terminalService@vs/platform/terminal/common/terminal.ts"
+		)
 	);
 }
 
 #[test]
 fn context_of_maps_each_process_segment() {
-	assert_eq!(
-		Store::Consumer::Context_Of("vs/platform/x/node/y.ts"),
-		"node"
-	);
+	assert_eq!(Store::Consumer::Context_Of("vs/platform/x/node/y.ts"), "node");
 
 	assert_eq!(
 		Store::Consumer::Context_Of("vs/code/electron-main/main.ts"),

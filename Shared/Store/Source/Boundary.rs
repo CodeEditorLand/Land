@@ -83,11 +83,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			.collect();
 
 		let Stripped = Service.Symbol.strip_prefix('I').filter(|Rest| {
-			Rest
-				.chars()
-				.next()
-				.map(|Each| Each.is_uppercase())
-				.unwrap_or(false)
+			Rest.chars().next().map(|Each| Each.is_uppercase()).unwrap_or(false)
 		});
 
 		let Own_Schemas:Vec<&crate::Schema::Type> = Schemas

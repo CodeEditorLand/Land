@@ -124,9 +124,7 @@ pub fn Derive(
 		}
 	}
 
-	Out.sort_by(|A, B| {
-		A.Service.cmp(&B.Service).then(A.Module.cmp(&B.Module))
-	});
+	Out.sort_by(|A, B| A.Service.cmp(&B.Service).then(A.Module.cmp(&B.Module)));
 
 	Out
 }
