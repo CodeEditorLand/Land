@@ -26,6 +26,9 @@ pub struct Build {
 	/// Paths Cargo must watch (`cargo:rerun-if-changed=...`).
 	pub Rerun:Vec<String>,
 
+	/// Environment names Cargo must watch (`cargo:rerun-if-env-changed=...`).
+	pub Env_Watch:Vec<String>,
+
 	/// Environment values for the crate (`cargo:rustc-env=K=V`).
 	pub Env:Vec<(String, String)>,
 
@@ -34,6 +37,9 @@ pub struct Build {
 
 	/// Known cfg names (`cargo:rustc-check-cfg=cfg(...)`).
 	pub Check:Vec<String>,
+
+	/// Build-script warnings (`cargo:warning=...`).
+	pub Warning:Vec<String>,
 }
 
 impl Build {
@@ -44,6 +50,15 @@ impl Build {
 	pub fn Watch(&mut self, Path:&str) -> &mut Self {
 		if !self.Rerun.iter().any(|Each| Each == Path) {
 			self.Rerun.push(Path.to_string());
+		}
+
+		self
+	}
+
+	/// Add a watched environment name, ignoring a duplicate.
+	pub fn Watch_Env(&mut self, Name:&str) -> &mut Self {
+		if !self.Env_Watch.iter().any(|Each| Each == Name) {
+			self.Env_Watch.push(Name.to_string());
 		}
 
 		self
@@ -91,12 +106,25 @@ impl Build {
 		self
 	}
 
+	/// Add a build-script warning, ignoring a duplicate.
+	pub fn Warn(&mut self, Message:&str) -> &mut Self {
+		if !self.Warning.iter().any(|Each| Each == Message) {
+			self.Warning.push(Message.to_string());
+		}
+
+		self
+	}
+
 	/// Render the Cargo directive lines in stable order.
 	pub fn Lines(&self) -> Vec<String> {
 		let mut Out = Vec::new();
 
 		for Path in &self.Rerun {
 			Out.push(format!("cargo:rerun-if-changed={Path}"));
+		}
+
+		for Name in &self.Env_Watch {
+			Out.push(format!("cargo:rerun-if-env-changed={Name}"));
 		}
 
 		for (Key, Value) in &self.Env {
@@ -115,6 +143,10 @@ impl Build {
 
 		for Name in &self.Check {
 			Out.push(format!("cargo:rustc-check-cfg=cfg({Name})"));
+		}
+
+		for Message in &self.Warning {
+			Out.push(format!("cargo:warning={Message}"));
 		}
 
 		Out
@@ -139,6 +171,12 @@ impl Build {
 
 			if let Some(Path) = Line.strip_prefix("cargo:rerun-if-changed=") {
 				Out.Watch(Path);
+
+				continue;
+			}
+
+			if let Some(Name) = Line.strip_prefix("cargo:rerun-if-env-changed=") {
+				Out.Watch_Env(Name);
 
 				continue;
 			}
@@ -194,6 +232,12 @@ impl Build {
 				continue;
 			}
 
+			if let Some(Message) = Line.strip_prefix("cargo:warning=") {
+				Out.Warn(Message);
+
+				continue;
+			}
+
 			return Err(format!("unknown build directive `{Line}`"));
 		}
 
@@ -204,7 +248,12 @@ impl Build {
 
 	/// Number of recorded directives across every category.
 	pub fn Len(&self) -> usize {
-		self.Rerun.len() + self.Env.len() + self.Cfg.len() + self.Check.len()
+		self.Rerun.len()
+			+ self.Env_Watch.len()
+			+ self.Env.len()
+			+ self.Cfg.len()
+			+ self.Check.len()
+			+ self.Warning.len()
 	}
 
 	/// Check that no directive field contains a line break or tab.
@@ -219,6 +268,14 @@ impl Build {
 			if Invalid(Path) {
 				return Err(format!(
 					"build watch path `{Path}` contains a line break or tab"
+				));
+			}
+		}
+
+		for Name in &self.Env_Watch {
+			if Invalid(Name) {
+				return Err(format!(
+					"build env watch `{Name}` contains a line break or tab"
 				));
 			}
 		}
@@ -247,21 +304,35 @@ impl Build {
 			}
 		}
 
+		for Message in &self.Warning {
+			if Invalid(Message) {
+				return Err(format!(
+					"build warning `{Message}` contains a line break or tab"
+				));
+			}
+		}
+
 		Ok(())
 	}
 
 	/// Whether the record names no input at all.
 	pub fn Is_Empty(&self) -> bool {
 		self.Rerun.is_empty()
+			&& self.Env_Watch.is_empty()
 			&& self.Env.is_empty()
 			&& self.Cfg.is_empty()
 			&& self.Check.is_empty()
+			&& self.Warning.is_empty()
 	}
 
 	/// Merge another record into this one, preserving this record's order.
 	pub fn Merge(&mut self, Other:&Build) -> &mut Self {
 		for Path in &Other.Rerun {
 			self.Watch(Path);
+		}
+
+		for Name in &Other.Env_Watch {
+			self.Watch_Env(Name);
 		}
 
 		for (Key, Value) in &Other.Env {
@@ -282,6 +353,10 @@ impl Build {
 
 		for Name in &Other.Check {
 			self.Check(Name);
+		}
+
+		for Message in &Other.Warning {
+			self.Warn(Message);
 		}
 
 		self
