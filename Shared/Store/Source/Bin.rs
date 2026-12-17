@@ -151,7 +151,7 @@ fn Usage() -> ! {
 
 	eprintln!("store surface <store>");
 
-	eprintln!("store reach <store>");
+	eprintln!("store reach <store> [filter]");
 
 	eprintln!("store steps <store> [procedure]");
 
@@ -989,7 +989,16 @@ fn Reach(Arguments:&[String]) {
 		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
 	};
 
-	let Pairs = Store::Channel::Reach(&Channels, &Services);
+	let Pairs:Vec<(String, String)> = Store::Channel::Reach(&Channels, &Services)
+		.into_iter()
+		.filter(|(Channel, Service)| match Arguments.get(2) {
+			Some(Filter) => {
+				Service.contains(Filter) || Channel.contains(Filter)
+			},
+
+			None => true,
+		})
+		.collect();
 
 	println!("{} reach pair(s)", Pairs.len());
 
