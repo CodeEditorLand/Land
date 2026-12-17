@@ -151,6 +151,26 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Lifecycle:String::from("Procedure/Infer"),
 		},
+		Type {
+			Id:String::from("Procedure/Substitute"),
+
+			Hooks:vec![
+				String::from("resolve"),
+				String::from("contract"),
+				String::from("lower"),
+				String::from("wire"),
+				String::from("verify"),
+				String::from("settle"),
+				String::from("retire"),
+			],
+
+			Contract:String::from(
+				"a hook is an event; the state machine attached to the port \
+				 owns the transitions, the port never changes",
+			),
+
+			Lifecycle:String::from("Procedure/Substitute"),
+		},
 	]
 }
 

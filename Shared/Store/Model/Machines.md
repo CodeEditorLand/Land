@@ -3,7 +3,7 @@
 # Store - Machines
 
 revision: `working-tree`
-digest: `76ef4f2b18a018e0dffc47c61647a1e85898f9aafa2c866991d85edd0ac0e444`
+digest: `525ece82edf968f91c7f959a01e21ecfb5f948af359bea59ba5a6ce885ec5cb2`
 
 | Machine | From | Event | To | Guard |
 |---|---|---|---|---|
@@ -95,6 +95,20 @@ digest: `76ef4f2b18a018e0dffc47c61647a1e85898f9aafa2c866991d85edd0ac0e444`
 | `Procedure/Infer` | `Settle` | `scan` | `Scan` | `hook:scan` |
 | `Procedure/Infer` | `Verify` | `retire` | `Retired` | `hook:retire` |
 | `Procedure/Infer` | `Verify` | `settle` | `Settle` | `hook:settle` |
+| `Procedure/Substitute` | `Contract` | `lower` | `Lower` | `hook:lower` |
+| `Procedure/Substitute` | `Contract` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Substitute` | `Idle` | `resolve` | `Resolve` | `hook:resolve` |
+| `Procedure/Substitute` | `Idle` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Substitute` | `Lower` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Substitute` | `Lower` | `wire` | `Wire` | `hook:wire` |
+| `Procedure/Substitute` | `Resolve` | `contract` | `Contract` | `hook:contract` |
+| `Procedure/Substitute` | `Resolve` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Substitute` | `Settle` | `resolve` | `Resolve` | `hook:resolve` |
+| `Procedure/Substitute` | `Settle` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Substitute` | `Verify` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Substitute` | `Verify` | `settle` | `Settle` | `hook:settle` |
+| `Procedure/Substitute` | `Wire` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Substitute` | `Wire` | `verify` | `Verify` | `hook:verify` |
 | `Requirement` | `Open` | `Fail` | `Violated` | `Gate` |
 | `Requirement` | `Open` | `Gate` | `Satisfied` | `Model::Gate` |
 | `Requirement` | `Open` | `Waive` | `Waived` | `Decision` |

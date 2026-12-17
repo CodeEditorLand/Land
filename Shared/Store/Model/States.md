@@ -3,7 +3,7 @@
 # Store - States
 
 revision: `working-tree`
-digest: `7735535a40c269ba77e6abe278d9473621f942a72fbeab6e448ed9bd79ef1093`
+digest: `04a61962ada749009eb16b82e9cc03d589989164df076c2cadd7820e6e4da522`
 
 | Machine | State | Kind | Transitions |
 |---|---|---|---:|
@@ -74,6 +74,14 @@ digest: `7735535a40c269ba77e6abe278d9473621f942a72fbeab6e448ed9bd79ef1093`
 | `Procedure/Infer` | `Scan` | `state` | 16 |
 | `Procedure/Infer` | `Settle` | `state` | 16 |
 | `Procedure/Infer` | `Verify` | `state` | 16 |
+| `Procedure/Substitute` | `Contract` | `state` | 14 |
+| `Procedure/Substitute` | `Idle` | `state` | 14 |
+| `Procedure/Substitute` | `Lower` | `state` | 14 |
+| `Procedure/Substitute` | `Resolve` | `state` | 14 |
+| `Procedure/Substitute` | `Retired` | `terminal` | 14 |
+| `Procedure/Substitute` | `Settle` | `state` | 14 |
+| `Procedure/Substitute` | `Verify` | `state` | 14 |
+| `Procedure/Substitute` | `Wire` | `state` | 14 |
 | `Requirement` | `Open` | `state` | 5 |
 | `Requirement` | `Satisfied` | `state` | 5 |
 | `Requirement` | `Violated` | `state` | 5 |

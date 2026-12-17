@@ -199,6 +199,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Infer_Hook_Has_A_Handler", "Shared/Store::Procedure", &["Port", "Step"], "every non-retire hook of Procedure/Infer has a handler in Procedure::Infer_Handlers"),
 
+		("Every_Substitute_Hook_Has_A_Handler", "Shared/Store::Procedure", &["Port", "Step"], "every non-retire hook of Procedure/Substitute has a handler in Procedure::Substitute_Handlers"),
+
 		("Every_Settled_Step_Has_A_Receipt", "Shared/Store::Procedure", &["Step", "Receipt"], "a fully settled procedure plan has a receipt whose output is its plan digest and rule its procedure"),
 
 		("Every_Host_Has_An_Entry", "Shared/Store::Host", &["Host", "Host_Entry"], "every host adapter declares at least one entry"),
@@ -1888,7 +1890,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// its runner's handler list, and no handler names a hook the port does
 	// not declare.
 	{
-		let Procedures:[(&str, &[&str], &str); 2] = [
+		let Procedures:[(&str, &[&str], &str); 3] = [
 			(
 				"Procedure/Export",
 				crate::Procedure::Export_Handlers,
@@ -1898,6 +1900,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				"Procedure/Infer",
 				crate::Procedure::Infer_Handlers,
 				"Every_Infer_Hook_Has_A_Handler",
+			),
+			(
+				"Procedure/Substitute",
+				crate::Procedure::Substitute_Handlers,
+				"Every_Substitute_Hook_Has_A_Handler",
 			),
 		];
 

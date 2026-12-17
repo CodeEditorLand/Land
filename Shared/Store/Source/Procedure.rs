@@ -137,6 +137,13 @@ pub const Infer_Handlers:&[&str] = &[
 	"scan", "parse", "extract", "lower", "project", "verify", "settle",
 ];
 
+/// The hooks the substitute runner wires: every non-retire hook of
+/// `Procedure/Substitute`, in port order. `retire` is terminal and has no
+/// handler.
+pub const Substitute_Handlers:&[&str] = &[
+	"resolve", "contract", "lower", "wire", "verify", "settle",
+];
+
 /// Advance one step of a procedure plan: the pure transition function over
 /// `Step` rows.
 ///
