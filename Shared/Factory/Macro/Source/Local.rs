@@ -77,7 +77,7 @@ fn Local_Table(Name:&str) -> Result<Lexicon::Table::Table, String> {
 
 	let Local = Factory::Local::Find(std::path::Path::new(&Root), Name)?;
 
-	let Global = Factory::Global::Compile();
+	let Global = Factory::Global::Compile()?;
 
 	Ok(Global.Merge(&Local))
 }

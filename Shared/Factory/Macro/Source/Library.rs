@@ -42,7 +42,7 @@ mod Test;
 pub fn T(Input:TokenStream) -> TokenStream {
 	let Stream = Stream::from(Input);
 
-	match Compile::Fn().Expand(&From_Stream(Stream)) {
+	match Compile::Fn().and_then(|Table| Table.Expand(&From_Stream(Stream))) {
 		Ok(Output) => To_Stream(&Output).into(),
 
 		Err(Why) => Error::Fn(Why),
@@ -56,11 +56,15 @@ pub fn Local(Input:TokenStream) -> TokenStream { Local::Fn(Input) }
 /// Emit the shared lexicon's reference table (derived from the table).
 #[proc_macro]
 pub fn reference(_Input:TokenStream) -> TokenStream {
-	let Table = Compile::Fn();
+	match Compile::Fn() {
+		Ok(Table) => {
+			let Literal = proc_macro2::Literal::string(&Table.Reference());
 
-	let Literal = proc_macro2::Literal::string(&Table.Reference());
+			quote! { pub const Reference:&str = #Literal; }.into()
+		},
 
-	quote! { pub const Reference:&str = #Literal; }.into()
+		Err(Why) => Error::Fn(Why),
+	}
 }
 
 /// Compile a local `L! { local V ... }` block into a forwarding wrapper.

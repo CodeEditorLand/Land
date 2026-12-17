@@ -1,0 +1,243 @@
+//! # Backplane::Cfg: cfg names as a pure set
+//!
+//! ## What this is
+//!
+//! A set of cfg names and values, with the two questions a build or a runtime
+//! asks: does a name match, and which `cargo:rustc-check-cfg` lines declare
+//! the set?
+//!
+//! ## Why it exists
+//!
+//! Capability flags currently travel as raw `land_cap_*` strings at dozens of
+//! call sites. A set derived from declarations can be matched, emitted and
+//! compared once; a raw flag has no owner and no closure.
+//!
+//! ## What it refuses
+//!
+//! - A duplicate flag: the set deduplicates.
+//! - An empty name: `Add` ignores it.
+//! - A runtime read: the caller supplies the names and values.
+
+use std::collections::BTreeMap;
+
+/// A deterministic set of cfg names with optional values.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Cfg {
+	/// Names mapped to an optional value (`None` means the flag is set bare).
+	pub Flags: BTreeMap<String, Option<String>>,
+}
+
+impl Cfg {
+	/// Build an empty cfg set.
+	pub fn New() -> Self { Self::default() }
+
+	/// Build a cfg set with one bare flag per name.
+	pub fn From_Names(Names:&[&str]) -> Self {
+		let mut Cfg = Self::New();
+
+		for Name in Names {
+			Cfg.Flag(Name);
+		}
+
+		Cfg
+	}
+
+	/// Remove a flag if present.
+	pub fn Remove(&mut self, Name:&str) -> &mut Self {
+		self.Flags.remove(Name);
+
+		self
+	}
+
+	/// Add a bare flag.
+	pub fn Flag(&mut self, Name:&str) -> &mut Self {
+		if !Name.is_empty() {
+			self.Flags.insert(Name.to_string(), None);
+		}
+
+		self
+	}
+
+	/// Add a flag with a value.
+	pub fn Value(&mut self, Name:&str, Value:&str) -> &mut Self {
+		if !Name.is_empty() {
+			self.Flags.insert(Name.to_string(), Some(Value.to_string()));
+		}
+
+		self
+	}
+
+	/// Whether a bare flag is present.
+	pub fn Has(&self, Name:&str) -> bool {
+		self.Flags.get(Name).is_some_and(Option::is_none)
+	}
+
+	/// Whether a flag is present with the given value.
+	pub fn Equals(&self, Name:&str, Value:&str) -> bool {
+		self.Flags
+			.get(Name)
+			.and_then(Option::as_deref)
+			.is_some_and(|Each| Each == Value)
+	}
+
+	/// Whether a flag is present, bare or with a value.
+	pub fn Matches(&self, Name:&str) -> bool { self.Flags.contains_key(Name) }
+
+	/// Number of flags in the set.
+	pub fn Len(&self) -> usize { self.Flags.len() }
+
+	/// Whether the set contains no flags.
+	pub fn Is_Empty(&self) -> bool { self.Flags.is_empty() }
+
+	/// The flag names in sorted order.
+	pub fn Names(&self) -> Vec<&str> {
+		self.Flags.keys().map(String::as_str).collect()
+	}
+
+	/// Merge another cfg set into this one, replacing same-named flags.
+	pub fn Merge(&mut self, Other:&Cfg) -> &mut Self {
+		for (Name, Value) in &Other.Flags {
+			self.Flags.insert(Name.clone(), Value.clone());
+		}
+
+		self
+	}
+
+	/// Render the `cargo:rustc-cfg` lines in stable name order.
+	pub fn Lines(&self) -> Vec<String> {
+		let mut Out = Vec::with_capacity(self.Flags.len());
+
+		for (Name, Value) in &self.Flags {
+			match Value {
+				Some(Value) => Out.push(format!("cargo:rustc-cfg={Name}=\"{Value}\"")),
+
+				None => Out.push(format!("cargo:rustc-cfg={Name}")),
+			}
+		}
+
+		Out
+	}
+
+	/// The rendered `cargo:rustc-cfg` lines as one newline-joined string.
+	pub fn Text(&self) -> String { self.Lines().join("\n") }
+
+	/// Parse rendered `cargo:rustc-cfg` lines back into a cfg set.
+	pub fn Parse(Text:&str) -> Result<Self, String> {
+		let mut Out = Self::New();
+
+		for Line in Text.lines() {
+			let Line = Line.trim();
+
+			if Line.is_empty() {
+				continue;
+			}
+
+			let Rest = Line
+				.strip_prefix("cargo:rustc-cfg=")
+				.ok_or_else(|| format!("unknown cfg directive `{Line}`"))?;
+
+			if let Some(Pos) = Rest.find("=\"") {
+				if Rest.ends_with('"') && Rest.len() > Pos + 2 {
+					let Name = &Rest[..Pos];
+
+					let Value = &Rest[Pos + 2..Rest.len() - 1];
+
+					Out.Value(Name, Value);
+
+					continue;
+				}
+			}
+
+			Out.Flag(Rest);
+		}
+
+		Out.Validate()?;
+
+		Ok(Out)
+	}
+
+	/// Render the `cargo:rustc-check-cfg=cfg(...)` declarations for the set.
+	pub fn Check(&self) -> Vec<String> {
+		let Names:Vec<String> = self
+			.Flags
+			.keys()
+			.map(|Each| format!("cfg({Each})"))
+			.collect();
+
+		if Names.is_empty() {
+			return Vec::new();
+		}
+
+		vec![format!("cargo:rustc-check-cfg={}", Names.join(", "))]
+	}
+
+	/// Parse rendered `cargo:rustc-check-cfg` declarations back into bare flags.
+	pub fn Parse_Check(Text:&str) -> Result<Self, String> {
+		let mut Out = Self::New();
+
+		for Line in Text.lines() {
+			let Line = Line.trim();
+
+			if Line.is_empty() {
+				continue;
+			}
+
+			let Rest = Line
+				.strip_prefix("cargo:rustc-check-cfg=")
+				.ok_or_else(|| format!("unknown check-cfg directive `{Line}`"))?;
+
+			for Part in Rest.split(',') {
+				let Part = Part.trim();
+
+				let Name = Part
+					.strip_prefix("cfg(")
+					.and_then(|Each| Each.strip_suffix(')'))
+					.ok_or_else(|| {
+						format!("check-cfg entry `{Part}` is not cfg(name)")
+					})?;
+
+				if Name.is_empty() {
+					return Err(format!(
+						"check-cfg entry `{Part}` has no name"
+					));
+				}
+
+				Out.Flag(Name);
+			}
+		}
+
+		Out.Validate()?;
+
+		Ok(Out)
+	}
+
+	/// Check that no flag name or value contains a line break or tab.
+	pub fn Validate(&self) -> Result<(), String> {
+		let Invalid = |Value:&str| {
+			Value.contains(char::from(10))
+				|| Value.contains(char::from(13))
+				|| Value.contains(char::from(9))
+		};
+
+		for (Name, Value) in &self.Flags {
+			if Invalid(Name) {
+				return Err(format!(
+					"cfg name `{Name}` contains a line break or tab"
+				));
+			}
+
+			if let Some(Value) = Value {
+				if Invalid(Value) {
+					return Err(format!(
+						"cfg value for `{Name}` contains a line break or tab"
+					));
+				}
+			}
+		}
+
+		Ok(())
+	}
+
+	/// The cfg set's stable digest over its text form.
+	pub fn Digest(&self) -> crate::Digest { crate::Digest_Of(&self.Text()) }
+}

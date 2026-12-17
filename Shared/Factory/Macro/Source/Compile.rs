@@ -13,8 +13,8 @@
 //!
 //! ## What it refuses
 //!
-//! Nothing beyond `Factory::Global::Compile`; a bad definition is a build
-//! failure, not a call-site refusal.
+//! A definition that does not compile is returned as `Err(String)` and
+//! rendered by `Error::Fn` as `compile_error!`.
 
 /// Compile the shared lexicon from its definition file.
-pub(crate) fn Fn() -> Lexicon::Table::Table { Factory::Global::Compile() }
+pub(crate) fn Fn() -> Result<Lexicon::Table::Table, String> { Factory::Global::Compile() }

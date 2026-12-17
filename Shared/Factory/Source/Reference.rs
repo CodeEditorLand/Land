@@ -12,7 +12,9 @@
 //!
 //! ## What it refuses
 //!
-//! Nothing: a missing table is a compile-time failure in `Global`.
+//! A definition that does not compile is returned as `Err(String)`.
 
 /// The shared lexicon's reference table, derived from the compiled rows.
-pub fn Fn() -> String { crate::Global::Fn().Reference() }
+pub fn Fn() -> Result<String, String> {
+	crate::Global::Fn().map(|Table| Table.Reference())
+}

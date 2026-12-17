@@ -58,4 +58,6 @@ pub mod Provider;
 
 pub mod Reference;
 
+pub mod Report;
+
 pub mod Tree;

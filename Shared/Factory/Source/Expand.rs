@@ -54,7 +54,7 @@ pub fn With(
 
 	Provider:&dyn Provider,
 ) -> Result<String, String> {
-	let Global_Table = Global::Fn();
+	let Global_Table = Global::Fn()?;
 
 	let mut Local_Map:BBTreeMap<String, Table> = BBTreeMap::new();
 
@@ -113,7 +113,15 @@ fn Rewrite(
 			let Table = match Name.as_str() {
 				"T" => Global,
 
-				_ => Local.get(&Name).unwrap(),
+				_ => match Local.get(&Name) {
+					Some(Each) => Each,
+
+					None => {
+						return Err(format!(
+							"{Path}: local lexicon `{Name}` is not loaded"
+						));
+					},
+				},
 			};
 
 			let Pieces = From_Group(&Group);

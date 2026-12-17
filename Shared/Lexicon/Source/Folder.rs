@@ -22,6 +22,7 @@
 
 use crate::{
 	Block::{Body, Declaration, Step},
+	Index::Index,
 	Piece::{Delimiter, Group, Piece},
 };
 
@@ -45,9 +46,19 @@ pub struct Folder<'a> {
 
 	/// The shape declarations, in `ID` order.
 	pub Shape:&'a [&'a Declaration],
+
+	/// Name-to-declaration lookup built once for this block.
+	pub Lookup:Index<'a>,
 }
 
-impl Folder<'_> {
+impl<'a> Folder<'a> {
+	/// Build a folder and its lookup index.
+	pub fn New(Atom:&'a [Declaration], Shape:&'a [&'a Declaration]) -> Self {
+		let Lookup = Index::New(Atom, Shape);
+
+		Self { Atom, Shape, Lookup }
+	}
+
 	/// The template of one shape, composed from atoms and shapes.
 	pub fn Fold(&self, Shape:&Declaration) -> Result<Vec<Piece>, String> {
 		self.Resolve(Shape, &mut Vec::new())
@@ -126,12 +137,14 @@ impl Folder<'_> {
 		})];
 
 		for Step in &Step_List[1..] {
-			if let Some(Atom) = self.Atom.iter().find(|Each| {
-				Each.Name == Step.Name
-					&& Each.Parameter.len() == Step.Argument.len()
-			}) {
+			if let Some(Atom) =
+				self.Lookup.Atom(Step.Name.as_str(), Step.Argument.len())
+			{
 				let Body::Template(Template) = &Atom.Body else {
-					unreachable!()
+					return Err(format!(
+						"atom `{}` must be a `quote {{ ... }}` template",
+						Atom.Name
+					));
 				};
 
 				let Argument_List:Vec<(String, Vec<Piece>)> = Atom
@@ -149,9 +162,7 @@ impl Folder<'_> {
 					&Argument_List,
 					None,
 				);
-			} else if let Some(Folded) =
-				self.Shape.iter().copied().find(|Each| Each.Name == Step.Name)
-			{
+			} else if let Some(Folded) = self.Lookup.Shape(Step.Name.as_str()) {
 				if Folded.Parameter.is_empty() {
 					return Err(format!(
 						"shape `{}` has no parameter to bind the pipe input",

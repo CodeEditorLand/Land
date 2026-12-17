@@ -1,0 +1,14 @@
+[lints]
+workspace = true
+
+[package]
+name = "Dev"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "Dev"
+path = "Source/Library.rs"
+
+[dependencies]
+Report = { workspace = true }

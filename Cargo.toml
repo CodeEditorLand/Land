@@ -20,6 +20,10 @@ members = [
 	"Shared/Lexicon",
 	"Shared/Factory",
 	"Shared/Factory/Macro",
+	"Shared/Report",
+	"Shared/Dev",
+	"Shared/Backplane",
+	"Shared/Materia",
 	"Element/Document/",
 	"Element/Echo",
 	"Element/Grove",
@@ -63,12 +67,16 @@ SideCar = { path = "Element/SideCar" }
 Vine = { path = "Element/Vine" }
 
 # --- Shared crates -----------------------------------------------------------
+Backplane = { path = "Shared/Backplane" }
 Build = { path = "Shared/Build" }
+Dev = { path = "Shared/Dev" }
 Facts = { path = "Shared/Facts" }
 Factory = { path = "Shared/Factory" }
 FactoryMacro = { path = "Shared/Factory/Macro" }
 LandRail = { path = "Shared/LandRail" }
 Lexicon = { path = "Shared/Lexicon" }
+Materia = { path = "Shared/Materia" }
+Report = { path = "Shared/Report" }
 REPL = { path = "Shared/REPL" }
 Store = { path = "Shared/Store" }
 StoreNotice = { path = "Shared/StoreNotice" }

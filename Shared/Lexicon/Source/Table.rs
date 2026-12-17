@@ -81,13 +81,18 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 	let Shape_List:Vec<&Declaration> =
 		Block.Entry.iter().filter(|Each| !Each.Is_Atom).collect();
 
-	let Folder = Folder { Atom:&Atom_List, Shape:&Shape_List };
+	let Folder = Folder::New(&Atom_List, &Shape_List);
 
 	let mut Atom = Vec::new();
 
 	for Each in &Atom_List {
+		Check_Declaration(Each)?;
+
 		let Body::Template(Template) = &Each.Body else {
-			unreachable!()
+			return Err(format!(
+				"atom `{}` must be a `quote {{ ... }}` template",
+				Each.Name
+			));
 		};
 
 		Atom.push(Atom {
@@ -102,6 +107,8 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 	let mut Shape = Vec::new();
 
 	for (Index, Each) in Shape_List.iter().enumerate() {
+		Check_Declaration(Each)?;
+
 		let Template = Folder.Fold(Each)?;
 
 		Shape.push(Shape {
@@ -118,6 +125,78 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 	}
 
 	Ok(Table { Local:Block.Local, Name:Block.Name, Atom, Shape })
+}
+
+/// Refuse panic-prone tokens inside a lexeme body.
+///
+/// A lexicon is the one place that may not reintroduce `.expect(`,
+/// `.unwrap(`, `panic!`, `todo!`, `unimplemented!` or `unreachable!`: a
+/// refusal is returned by the expander instead. The explicit `Fatal` and
+/// `Invariant` declarations are the only allowlisted names.
+fn Check_Declaration(Each:&Declaration) -> Result<(), String> {
+	if matches!(Each.Name.as_str(), "Fatal" | "Invariant") {
+		return Ok(());
+	}
+
+	match &Each.Body {
+		Body::Template(Pieces) => Check_Panic(&Each.Name, Pieces),
+
+		Body::Pipe(Steps) => {
+			for Step in Steps {
+				for Argument in &Step.Argument {
+					Check_Panic(&Each.Name, Argument)?;
+				}
+			}
+
+			Ok(())
+		},
+	}
+}
+
+fn Check_Panic(Name:&str, Pieces:&[Piece::Piece]) -> Result<(), String> {
+	let mut Previous:Option<String> = None;
+
+	let mut Index = 0;
+
+	while Index < Pieces.len() {
+		match &Pieces[Index] {
+			Piece::Piece::Group(Group) => Check_Panic(Name, &Group.Pieces)?,
+
+			Piece::Piece::Leaf(Leaf) => {
+				let Text = Leaf.Text.as_str();
+
+				if Leaf.Kind == crate::Piece::Kind::Ident {
+					if matches!(Text, "panic" | "todo" | "unimplemented" | "unreachable") {
+						if let Some(Piece::Piece::Leaf(Next)) = Pieces.get(Index + 1) {
+							if Next.Text == "!" {
+								return Err(format!(
+									"lexeme `{Name}` uses forbidden panic token `{Text}!`; return a refusal or call `Fatal`/`Invariant`"
+								));
+							}
+						}
+					}
+
+					if matches!(
+						Text,
+						"expect" | "unwrap" | "expect_err" | "unwrap_err"
+					) && Previous.as_deref() == Some(".")
+					{
+						return Err(format!(
+							"lexeme `{Name}` uses forbidden panic token `.{Text}`; return a refusal or call `Fatal`/`Invariant`"
+						));
+					}
+				}
+
+				if !Leaf.Trivia() {
+					Previous = Some(Leaf.Text.clone());
+				}
+			},
+		}
+
+		Index += 1;
+	}
+
+	Ok(())
 }
 
 impl Table {

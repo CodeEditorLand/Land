@@ -64,6 +64,22 @@ L! {
 
 	atom Lock = quote { #Input.lock().unwrap_or_else(|Each| Each.into_inner()) };
 
+	atom Read = quote { #Input.read().unwrap_or_else(|Each| Each.into_inner()) };
+
+	atom Write = quote { #Input.write().unwrap_or_else(|Each| Each.into_inner()) };
+
+	atom Context_Anyhow(Message) = quote {
+		#Input.map_err(|Each| ::anyhow::Error::new(Each).context(#Message))
+	};
+
+	atom Require_Anyhow_New(Message) = quote {
+		#Input.ok_or_else(|| ::anyhow::anyhow!(#Message))
+	};
+
+	atom Require_With(Fn) = quote { #Input.ok_or_else(#Fn) };
+
+	atom Or_Else(Fn) = quote { #Input.unwrap_or_else(#Fn) };
+
 	atom Parent = quote { #Input.parent() };
 
 	atom Up = quote { #Input.and_then(|Each| Each.parent()) };
@@ -154,6 +170,18 @@ L! {
 	shape Require(Value, Message) = Value |> Require(Message);
 
 	shape Context(Value, Message) = Value |> Context(Message);
+
+	shape Context_Anyhow(Value, Message) = Value |> Context_Anyhow(Message);
+
+	shape Require_Anyhow_New(Value, Message) = Value |> Require_Anyhow_New(Message);
+
+	shape Require_With(Value, Fn) = Value |> Require_With(Fn);
+
+	shape Or_Else(Value, Fn) = Value |> Or_Else(Fn);
+
+	shape Read(Value) = Value |> Read;
+
+	shape Write(Value) = Value |> Write;
 
 	shape Mapped(Items, Fn) = Items |> Iterate |> Map(Fn) |> Collect;
 

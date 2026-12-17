@@ -62,6 +62,65 @@ pub fn All(Source:&str) -> Result<Vec<Declaration>, String> {
 	Ok(Output)
 }
 
+/// One authored error declaration: the stable code, message key and extras.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Error_Declaration {
+	/// The error enum variant name.
+	pub Name: String,
+
+	/// The stable `Land.Owner.Domain.Condition` code.
+	pub Code: String,
+
+	/// The kebab-case message id.
+	pub Message: String,
+
+	/// Every field as authored, including `Code` and `Message`.
+	pub Field: Vec<Binding>,
+}
+
+/// Every `Declare! { Error Name { Code: ..., Message: ..., ... } }` block.
+pub fn Errors(Source:&str) -> Result<Vec<Error_Declaration>, String> {
+	let mut Out = Vec::new();
+
+	for Declaration in All(Source)? {
+		if Declaration.Kind != "Error" {
+			continue;
+		}
+
+		let Code = Declaration
+			.Field
+			.iter()
+			.find(|Each| Each.Name == "Code")
+			.map(|Each| Each.Value.clone())
+			.ok_or_else(|| format!("error `{}` needs `Code: ...`", Declaration.Name))?;
+
+		let Message = Declaration
+			.Field
+			.iter()
+			.find(|Each| Each.Name == "Message")
+			.map(|Each| Each.Value.clone())
+			.ok_or_else(|| {
+				format!("error `{}` needs `Message: ...`", Declaration.Name)
+			})?;
+
+		::Report::Message::Code(&Code)?;
+
+		::Report::Message::Check(&Message)?;
+
+		Out.push(Error_Declaration {
+			Name: Declaration.Name,
+
+			Code,
+
+			Message,
+
+			Field: Declaration.Field,
+		});
+	}
+
+	Ok(Out)
+}
+
 /// Parse one `Kind Name { Field: value, ... }` body.
 pub fn Parse(Pieces:&[Piece]) -> Result<Declaration, String> {
 	let Significant:Vec<&Piece> = Pieces

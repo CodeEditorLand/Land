@@ -41,6 +41,9 @@ pub struct Summary {
 
 	/// Output files written or changed.
 	pub Changed:usize,
+
+	/// Compile-time expansion records for this pass.
+	pub Manifest:crate::Report::Manifest,
 }
 
 /// Expand an authored tree into an output tree, mirroring every file.
@@ -106,6 +109,24 @@ pub fn Out_With(
 
 				let Expanded = Expand::With(&Source, &Tables, &Text, Provider)?;
 
+				Summary.Manifest.Push(crate::Report::Record::New(
+					crate::Report::Word::Expanded,
+
+					"file",
+
+					0,
+
+					Text.as_ref(),
+
+					&Relative_Text,
+
+					"authored",
+
+					&crate::Report::Digest_Of(&Source),
+
+					&crate::Report::Digest_Of(&Expanded),
+				));
+
 				let Is_Root = Roots.iter().any(|Each| *Each == Relative_Text);
 
 				match Is_Root {
@@ -136,6 +157,8 @@ pub fn Out_With(
 			},
 		}
 	}
+
+	Summary.Manifest.Check()?;
 
 	Ok(Summary)
 }

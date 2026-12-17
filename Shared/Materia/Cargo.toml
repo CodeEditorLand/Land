@@ -1,0 +1,14 @@
+[lints]
+workspace = true
+
+[package]
+name = "Materia"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "Materia"
+path = "Source/Library.rs"
+
+[dependencies]
+sha2 = { workspace = true }

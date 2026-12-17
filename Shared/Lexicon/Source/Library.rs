@@ -51,6 +51,8 @@ pub mod Expand;
 
 pub mod Folder;
 
+pub mod Index;
+
 pub mod Piece;
 
 pub mod Render;

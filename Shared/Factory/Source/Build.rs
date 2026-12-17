@@ -55,10 +55,18 @@ pub fn With(
 		return Ok(Tree::Summary::default());
 	}
 
-	println!("cargo:rerun-if-changed={}", Authored.display());
+	let mut Directives = ::Backplane::Build::Build::New();
+
+	Directives.Watch(&Authored.display().to_string());
 
 	for Each in Provider.Watch() {
-		println!("cargo:rerun-if-changed={Each}");
+		Directives.Watch(Each);
+	}
+
+	Directives.Check()?;
+
+	for Line in Directives.Lines() {
+		println!("{Line}");
 	}
 
 	Tree::Out_With(

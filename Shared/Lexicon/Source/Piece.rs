@@ -380,19 +380,19 @@ pub fn Normalize(Pieces:&[Piece]) -> Vec<Piece> {
 			Piece::Leaf(Leaf) => {
 				let Current = Piece::Leaf(Leaf.clone());
 
-				if Pending && !Output.is_empty() {
-					let Last = Output.last().unwrap();
+				if Pending {
+					if let Some(Last) = Output.last() {
+						if Needs_Space(Last, &Current) {
+							Output.push(Piece::Leaf(Leaf {
+								Kind:Kind::Trivia,
 
-					if Needs_Space(Last, &Current) {
-						Output.push(Piece::Leaf(Leaf {
-							Kind:Kind::Trivia,
+								Text:String::from(" "),
 
-							Text:String::from(" "),
+								Span:Span::call_site(),
 
-							Span:Span::call_site(),
-
-							Joint:false,
-						}));
+								Joint:false,
+							}));
+						}
 					}
 				}
 
@@ -408,19 +408,19 @@ pub fn Normalize(Pieces:&[Piece]) -> Vec<Piece> {
 					Pieces:Normalize(&Group.Pieces),
 				});
 
-				if Pending && !Output.is_empty() {
-					let Last = Output.last().unwrap();
+				if Pending {
+					if let Some(Last) = Output.last() {
+						if Needs_Space(Last, &Current) {
+							Output.push(Piece::Leaf(Leaf {
+								Kind:Kind::Trivia,
 
-					if Needs_Space(Last, &Current) {
-						Output.push(Piece::Leaf(Leaf {
-							Kind:Kind::Trivia,
+								Text:String::from(" "),
 
-							Text:String::from(" "),
+								Span:Span::call_site(),
 
-							Span:Span::call_site(),
-
-							Joint:false,
-						}));
+								Joint:false,
+							}));
+						}
 					}
 				}
 
