@@ -1389,6 +1389,31 @@ macro_rules! Lookup {
 	};
 }
 
+/// One row per key derives a guarded dispatch match.
+///
+/// `Trigger! { Match: Key, Rows: { "a" => "value", "b" if Ready => "other" },
+/// Fallback: "default" }` emits `match Key { "a" => "value", "b" if Ready =>
+/// "other", _ => "default" }`. `Lookup!` plus an optional `if` guard per row,
+/// so prefix gates and pattern rows share one table; rows carry outer
+/// attributes and or-patterns, and row order is kept as written.
+#[macro_export]
+macro_rules! Trigger {
+	(
+		Match: $Key:expr,
+
+		Rows: {
+			$( $(#[$Attr:meta])* $Pat:pat $(if $Guard:expr)? => $Rhs:expr ),* $(,)?
+		},
+
+		Fallback: $Fallback:expr $(,)?
+	) => {
+		match $Key {
+			$($(#[$Attr])* $Pat $(if $Guard)? => $Rhs,)*
+			_ => $Fallback,
+		}
+	};
+}
+
 /// One miss arm unwraps a `Result` or `Option` or yields the miss value.
 ///
 /// `Recover! { Result: Expr, Miss: |Why| fallback }` binds the error to `Why`
