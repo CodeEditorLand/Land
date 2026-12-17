@@ -51,8 +51,6 @@ fn Row(Service:&str, Symbol:&str, Module:&str, Context:&str) -> Store::Consumer:
 
 		Symbol:String::from(Symbol),
 
-		Type:String::new(),
-
 		Module:String::from(Module),
 
 		Context:String::from(Context),
