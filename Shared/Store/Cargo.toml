@@ -10,6 +10,7 @@ edition = "2021"
 # an Element may depend on this; it may not depend on Maintain.
 [dependencies]
 FactoryMacro = { path = "../Factory/Macro" }
+Backplane = { workspace = true }
 
 bbtree = { workspace = true }
 prettyplease = { workspace = true }
