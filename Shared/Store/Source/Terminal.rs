@@ -184,7 +184,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			"Mountain",
 			"Signal",
 			"Element/Mountain/Configuration/Source/ProcessManagement/\
-			 CocoonManagement/HardKillCocoon.rs:31",
+			 CocoonManagement/HardKillCocoon.rs:41",
 			"SIGKILL",
 			&[],
 		),

@@ -1990,7 +1990,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					"Every_Host_Entry_Points_At_An_Artefact",
 					&format!("{}/{}", Entry.Host, Entry.From),
 					"Error",
-					"host entry source address does not exist under the Land root",
+					"host entry source address does not exist under the Land \
+					 root",
 				));
 			}
 		}

@@ -76,9 +76,9 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 	);
 
 	assert!(
-		Hosts
-			.iter()
-			.any(|Each| Each.Id == "Tauri-Embed" && Each.FrontendDist == "../Sky/Target"),
+		Hosts.iter().any(|Each| {
+			Each.Id == "Tauri-Embed" && Each.FrontendDist == "../Sky/Target"
+		}),
 		"the embedded Tauri host names its frontend directory"
 	);
 
@@ -109,7 +109,8 @@ fn a_host_without_a_root_and_a_bad_entry_are_refused() {
 
 	let Store = Fixture.Store();
 
-	let Fault = Store::Host::Write(&Store, &[Host("Tauri", "", "")]).unwrap_err();
+	let Fault =
+		Store::Host::Write(&Store, &[Host("Tauri", "", "")]).unwrap_err();
 
 	assert!(Fault.contains("root"), "error names the root: {Fault}");
 
@@ -143,7 +144,8 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 	Store::Composition::Write(&Store, &Store::Composition::Defaults())
 		.expect("writes compositions");
 
-	Store::Route::Write(&Store, &Store::Route::Defaults()).expect("writes routes");
+	Store::Route::Write(&Store, &Store::Route::Defaults())
+		.expect("writes routes");
 
 	Store::Selection::Write(&Store, &Store::Selection::Defaults())
 		.expect("writes selections");
@@ -154,10 +156,7 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 
 	Store::Host::Write(
 		&Store,
-		&[
-			Host("Tauri", "Contents/Resources", ""),
-			Host("Empty", "Out", ""),
-		],
+		&[Host("Tauri", "Contents/Resources", ""), Host("Empty", "Out", "")],
 	)
 	.expect("writes hosts");
 
@@ -180,11 +179,7 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 		})
 		.collect();
 
-	assert_eq!(
-		Bad.len(),
-		2,
-		"one empty host and one missing source: {Bad:?}"
-	);
+	assert_eq!(Bad.len(), 2, "one empty host and one missing source: {Bad:?}");
 
 	assert!(Bad.iter().any(|Each| {
 		Each.Check == "Every_Host_Has_An_Entry" && Each.Subject == "Empty"

@@ -128,9 +128,7 @@ pub const None_Reference:&[(&str, &str)] = &[
 	("Policy", "store-internal; authored Policy.json recorded as a fact"),
 	("Error", "store-internal; no external model"),
 	("Export", "store-internal; procedure export step of a port"),
-
 	("Host", "store-internal; host adapter of a dispersion"),
-
 	("Host_Entry", "store-internal; artefact placement of a host adapter"),
 	("Event", "scanned from source by Rest facts"),
 	("ExtensionPoint", "scanned from source by Rest facts"),
