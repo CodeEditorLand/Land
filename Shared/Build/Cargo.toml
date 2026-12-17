@@ -13,7 +13,7 @@ path = "Source/Library.rs"
 [dependencies]
 FactoryMacro = { path = "../Factory/Macro" }
 Backplane = { workspace = true }
-Store = { path = "../Store" }
+Store = { path = "../Store", features = ["Query"] }
 
 [dev-dependencies]
 walkdir = { workspace = true }
