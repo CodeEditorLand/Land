@@ -132,8 +132,10 @@ pub fn Write_With(
 }
 
 /// Derive the channel -> service reach: a channel whose handler names a
-/// service pairs with that service row, otherwise every service whose id
-/// (six characters or longer) appears in the handler target text.
+/// service pairs with that service row; otherwise a channel pairs with every
+/// service whose id (six characters or longer) appears in the handler target
+/// text, or whose id stem (the id without a trailing `Service`, six characters
+/// or longer) equals the channel id, with or without a `Service` suffix.
 pub fn Reach(
 	Channels:&[Type],
 
@@ -145,8 +147,19 @@ pub fn Reach(
 		for Service in Services {
 			let Matched = match One.Service.is_empty() {
 				true => {
-					Service.Id.len() >= 6
-						&& One.Target.contains(&Service.Id)
+					let Target_Hit = Service.Id.len() >= 6
+						&& One.Target.contains(&Service.Id);
+
+					let Stem = Service
+						.Id
+						.strip_suffix("Service")
+						.unwrap_or("");
+
+					let Name_Hit = Stem.len() >= 6
+						&& (One.Id == Stem
+							|| One.Id == format!("{Stem}Service"));
+
+					Target_Hit || Name_Hit
 				},
 
 				false => {

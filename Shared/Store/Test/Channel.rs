@@ -72,6 +72,7 @@ fn reach_pairs_named_and_target_named_channels_with_services() {
 	let Services = vec![
 		Service_Row("downloadService", "IDownloadService", "vs/download.ts"),
 		Service_Row("checksumService", "IChecksumService", "vs/checksum.ts"),
+		Service_Row("encryptionService", "IEncryptionService", "vs/encryption.ts"),
 	];
 
 	let Channels = vec![
@@ -81,6 +82,7 @@ fn reach_pairs_named_and_target_named_channels_with_services() {
 			"new DownloadServiceChannel(downloadService)",
 		),
 		Channel_Row("checksum", "IChecksumService", "checksumChannel"),
+		Channel_Row("encryption", "", "encryptionChannel"),
 		Channel_Row("other", "", "nothing"),
 	];
 
@@ -97,7 +99,12 @@ fn reach_pairs_named_and_target_named_channels_with_services() {
 				String::from("download@vs/x.ts"),
 				String::from("downloadService@vs/download.ts"),
 			),
+			(
+				String::from("encryption@vs/x.ts"),
+				String::from("encryptionService@vs/encryption.ts"),
+			),
 		],
-		"one pair per channel whose target names a service id or symbol"
+		"one pair per channel whose target names a service id or symbol, or \
+		 whose id contains the service id stem"
 	);
 }
