@@ -1053,6 +1053,11 @@ impl Qualification {
 		format!("{}|{}", self.Operation, self.Evidence)
 	}
 
+	/// The qualification's stable digest over its text form.
+	pub fn Digest(&self) -> crate::Seal::Digest {
+		crate::Seal::Digest_Of(&self.Text())
+	}
+
 	/// Parse a qualification from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let (Operation, Evidence) = Text.split_once('|')?;

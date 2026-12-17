@@ -1557,6 +1557,15 @@ macro_rules! Element_Assembly {
 				.collect()
 		}
 
+		/// One closure record per material (pure material closure; provider
+		/// dependency closure is filled when providers are extracted).
+		pub fn Closures() -> Vec<::Materia::Closure> {
+			Materials()
+				.into_iter()
+				.map(|Each| ::Materia::Closure::New(&Each.Name))
+				.collect()
+		}
+
 		/// The Element's assembly over its materials.
 		pub fn Declaration() -> ::Materia::Assembly {
 			::Materia::Assembly::From_Materials(
@@ -1576,6 +1585,8 @@ macro_rules! Element_Assembly {
 			::Materia::Check_Materials(&Materials)?;
 
 			::Materia::Check_Providers(&Materials, &Providers())?;
+
+			::Materia::Closures_Independent(&Closures())?;
 
 			let Provider_Pairs:Vec<(String, String)> = Providers()
 				.into_iter()
@@ -1641,6 +1652,18 @@ macro_rules! Element_Assembly_Test {
 				::Materia::Providers_Qualified(&$Crate::Assembly::Providers())
 					.is_ok(),
 				"every provider is uniquely named and qualified"
+			);
+
+			assert_eq!(
+				$Crate::Assembly::Closures().len(),
+				$Crate::Assembly::Materials().len(),
+				"every material has a closure record"
+			);
+
+			assert!(
+				::Materia::Closures_Independent(&$Crate::Assembly::Closures())
+					.is_ok(),
+				"every material closure is independent"
 			);
 
 			$Crate::Assembly::Declaration()
