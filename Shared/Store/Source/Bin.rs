@@ -51,6 +51,10 @@ fn main() {
 
 		Some("plans") => Plans(&Arguments),
 
+		Some("hosts") => Hosts(&Arguments),
+
+		Some("host") => Host(&Arguments),
+
 		Some("routes") => Routes(&Arguments),
 
 		Some("rails") => Rails(&Arguments),
@@ -122,6 +126,10 @@ fn Usage() -> ! {
 	eprintln!("store plan <store> <id> <file> <revision> [derivation]");
 
 	eprintln!("store plans <store>");
+
+	eprintln!("store hosts <store>");
+
+	eprintln!("store host <store> <id>");
 
 	eprintln!("store route <store>");
 
@@ -852,6 +860,83 @@ fn Plan(Arguments:&[String]) {
 			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
+}
+
+/// List the host adapters a dispersion packs for.
+fn Hosts(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Host::Read(std::path::Path::new(&Arguments[1])) {
+		Ok(Rows) => {
+			println!("{} host(s)", Rows.len());
+
+			for Each in Rows {
+				println!(
+					"  {:<16} {:<24} {}",
+					Each.Id, Each.Root, Each.FrontendDist
+				);
+			}
+		},
+
+		Err(Why) => {
+			Backplane::Fatal!("store: {Why}", 1);
+		},
+	}
+}
+
+/// Print one host adapter and its entries as JSON: the reader for the non-Rust
+/// Elements (Sky's build, scripts) that place artefacts from the contract.
+fn Host(Arguments:&[String]) {
+	if Arguments.len() < 3 {
+		Usage();
+	}
+
+	let Store = std::path::Path::new(&Arguments[1]);
+
+	let Id = &Arguments[2];
+
+	let Hosts = match Store::Host::Read(Store) {
+		Ok(Rows) => Rows,
+
+		Err(Why) => {
+			Backplane::Fatal!("store: {Why}", 1);
+		},
+	};
+
+	let Some(Host) = Hosts.into_iter().find(|Each| &Each.Id == Id) else {
+		Backplane::Fatal!("store: no host `{Id}`", 1);
+	};
+
+	let Entries = match Store::HostEntry::Read(Store) {
+		Ok(Rows) => Rows,
+
+		Err(Why) => {
+			Backplane::Fatal!("store: {Why}", 1);
+		},
+	};
+
+	let Entries:Vec<serde_json::Value> = Entries
+		.into_iter()
+		.filter(|Each| Each.Host == *Id)
+		.map(|Each| {
+			serde_json::json!({
+				"From":Each.From,
+				"To":Each.To,
+				"Mode":Each.Mode,
+			})
+		})
+		.collect();
+
+	let Value = serde_json::json!({
+		"Id":Host.Id,
+		"Root":Host.Root,
+		"FrontendDist":Host.FrontendDist,
+		"Entries":Entries,
+	});
+
+	println!("{Value}");
 }
 
 fn Machines(Arguments:&[String]) {
