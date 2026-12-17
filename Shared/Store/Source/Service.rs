@@ -91,10 +91,18 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| match Each.Resolution.Key.as_str() {
-		"Symbol" => Each.Symbol.clone(),
+	Key: |Each: &Type| {
+		let Base = match Each.Resolution.Key.as_str() {
+			"Symbol" => Each.Symbol.clone(),
 
-		_ => Each.Id.clone(),
+			_ => Each.Id.clone(),
+		};
+
+		match Each.Module.is_empty() {
+			true => Base,
+
+			false => format!("{}@{}", Base, Each.Module),
+		}
 	},
 
 	Defaults: Vec::new(),
