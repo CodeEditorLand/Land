@@ -12,3 +12,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 sha2 = { workspace = true }
+
+[[test]]
+name = "Round"
+path = "Test/Round.rs"

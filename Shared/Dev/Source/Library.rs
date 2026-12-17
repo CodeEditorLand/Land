@@ -105,18 +105,27 @@ impl Ring {
 	}
 
 	/// Push one record, dropping the oldest when full.
+	/// Fields are cleaned of tabs and newlines before the entry is built; an
+	/// entry that still fails its check is dropped.
 	pub fn Push(&mut self, Word:Word, Fields:&[&str]) {
+		let Cleaned:Vec<String> =
+			Fields.iter().map(|Each| ::Report::Clean(Each)).collect();
+
+		let Borrowed:Vec<&str> = Cleaned.iter().map(String::as_str).collect();
+
+		let Entry = Entry::New(Word, &Borrowed);
+
+		if Entry.Check().is_err() {
+			return;
+		}
+
 		if self.Entries.len() >= self.Capacity {
 			self.Entries.pop_front();
 
 			self.Dropped += 1;
 		}
 
-		self.Entries.push_back(Entry {
-			Word,
-
-			Fields:Fields.iter().map(|Each| Each.to_string()).collect(),
-		});
+		self.Entries.push_back(Entry);
 	}
 
 	/// Drain every retained entry, oldest first.

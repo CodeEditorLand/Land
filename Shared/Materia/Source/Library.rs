@@ -3,9 +3,8 @@
 //! ## What this is
 //!
 //! The first Materia level: pure, domain-neutral materials with no I/O,
-//! no Land names and no Neil names. This crate is the M0 extraction target
-//! from spike 145: `Seal`, `Coordinate`, `Delta`, `Predicate` and the
-//! 12 Divisions x 4 Operations catalogue.
+//! no Land names and no Neil names. This crate provides `Seal`, `Coordinate`,
+//! `Delta`, `Predicate` and the 12 Divisions x 4 Operations catalogue.
 //!
 //! ## Why it exists
 //!
