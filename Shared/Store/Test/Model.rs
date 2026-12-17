@@ -486,6 +486,9 @@ fn the_store_requirements_projection_is_current() {
 		Store::Model::Gate(CrateDir, "Features.md", &Text)
 			.expect("the features projection is current");
 
+		Store::Port::Write(&Store, &Store::Port::Defaults())
+			.expect("writes ports");
+
 		for Family in [
 			Store::Adapter::Descriptor(),
 			Store::Candidate::Descriptor(),
@@ -495,6 +498,7 @@ fn the_store_requirements_projection_is_current() {
 			Store::FactKind::Descriptor(),
 			Store::Mined::Descriptor(),
 			Store::Port::Descriptor(),
+			Store::Boundary::Descriptor(),
 		] {
 			let Rows = (Family.Rows)(&Store).expect("reads family rows");
 
