@@ -629,3 +629,187 @@ fn handlers_equal_the_non_retire_hooks_of_the_export_port_in_order() {
 		"Handlers is the non-retire hooks of Procedure/Export in port order"
 	);
 }
+
+/// The planned steps advanced through `Ran` to `Settled`, one hook at a time.
+fn Settled() -> Vec<Store::Export::Type> {
+	let mut Steps = Planned();
+
+	for Hook in Store::Export::Handlers {
+		let Ran = Store::Export::Advance(
+			&Steps,
+			Hook,
+			"Ran",
+			&format!("ran-{Hook}"),
+			&format!("cmd-{Hook}"),
+			&format!("gate-{Hook}"),
+			&format!("r-{Hook}"),
+		)
+		.expect("advances the step to Ran");
+
+		Steps = Store::Export::Advance(
+			&Ran,
+			Hook,
+			"Settled",
+			&format!("settled-{Hook}"),
+			&format!("cmd-{Hook}"),
+			&format!("gate-{Hook}"),
+			&format!("r-{Hook}"),
+		)
+		.expect("advances the step to Settled");
+	}
+
+	Steps
+}
+
+#[test]
+fn receipt_derives_from_all_eight_settled_steps() {
+	let Steps = Settled();
+
+	assert_eq!(Steps.len(), 8, "the plan has eight non-retire steps");
+
+	assert!(
+		Steps.iter().all(|Each| Each.Outcome == "Settled"),
+		"every step is Settled"
+	);
+
+	let Receipt = Store::Export::Receipt(&Steps).expect("derives the receipt");
+
+	assert_eq!(Receipt.Element, "Maintain");
+
+	assert_eq!(Receipt.Rule, "Procedure/Export");
+
+	assert_eq!(Receipt.Revision, "input-abc");
+
+	assert_eq!(Receipt.Output, Store::Export::Plan_Digest(&Steps));
+
+	assert_eq!(Receipt.Gate, "Every_Settled_Export_Has_A_Receipt");
+
+	assert_eq!(Receipt.Verdict, "admitted");
+
+	let Prefix:String = Receipt.Output.chars().take(12).collect();
+
+	assert_eq!(Receipt.Id, format!("debug-mountain-{Prefix}"));
+}
+
+#[test]
+fn receipt_refuses_an_empty_plan() {
+	let Fault = Store::Export::Receipt(&[]).unwrap_err();
+
+	assert_eq!(Fault, "an export receipt needs steps");
+}
+
+#[test]
+fn receipt_refuses_a_pending_or_ran_step_by_name() {
+	let Pending = Planned();
+
+	let Fault = Store::Export::Receipt(&Pending).unwrap_err();
+
+	assert_eq!(
+		Fault,
+		"export step `export/resolve` is Pending: only a settled plan has a \
+		 receipt"
+	);
+
+	let Ran = Store::Export::Advance(
+		&Pending,
+		"derive",
+		"Ran",
+		"digest-1",
+		"cmd",
+		"gate",
+		"r1",
+	)
+	.expect("moves derive to Ran");
+
+	let Fault = Store::Export::Receipt(&Ran).unwrap_err();
+
+	assert_eq!(
+		Fault,
+		"export step `export/resolve` is Pending: only a settled plan has a \
+		 receipt"
+	);
+
+	let Ran_Only:Vec<Store::Export::Type> = Settled()
+		.into_iter()
+		.map(|Each| {
+			if Each.Id == "export/derive" {
+				Store::Export::Type {
+					Outcome:String::from("Ran"),
+					..Each
+				}
+			} else {
+				Each
+			}
+		})
+		.collect();
+
+	let Fault = Store::Export::Receipt(&Ran_Only).unwrap_err();
+
+	assert_eq!(
+		Fault,
+		"export step `export/derive` is Ran: only a settled plan has a receipt"
+	);
+}
+
+#[test]
+fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
+	let Fixture = Fixture::New("receipt-check");
+
+	let Store = Fixture.Store();
+
+	Store::Export::Write(&Store, &Planned()).expect("writes the pending plan");
+
+	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+
+	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+		.iter()
+		.filter(|Each| Each.Check == "Every_Settled_Export_Has_A_Receipt")
+		.collect();
+
+	assert!(
+		Bad.is_empty(),
+		"a plan with a Pending step requires no receipt: {Bad:?}"
+	);
+
+	let Steps = Settled();
+
+	Store::Export::Write(&Store, &Steps).expect("writes the settled steps");
+
+	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+
+	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+		.iter()
+		.filter(|Each| Each.Check == "Every_Settled_Export_Has_A_Receipt")
+		.collect();
+
+	assert_eq!(
+		Bad.len(),
+		1,
+		"a settled plan without a receipt is diagnosed: {Bad:?}"
+	);
+
+	let Prefix:String =
+		Store::Export::Plan_Digest(&Steps).chars().take(12).collect();
+
+	assert!(
+		Bad[0].Message.contains(&Prefix),
+		"the diagnostic names the digest prefix `{Prefix}`, got: {}",
+		Bad[0].Message
+	);
+
+	let Receipt = Store::Export::Receipt(&Steps).expect("derives the receipt");
+
+	Store::Receipt::Write(&Store, &[Receipt]).expect("writes the receipt");
+
+	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+
+	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+		.iter()
+		.filter(|Each| Each.Check == "Every_Settled_Export_Has_A_Receipt")
+		.collect();
+
+	assert!(
+		Bad.is_empty(),
+		"a settled plan with its receipt is clean: {Bad:?}"
+	);
+}

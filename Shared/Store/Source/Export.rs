@@ -17,6 +17,10 @@
 //! hooks the runner wires - every non-retire hook of `Procedure/Export`, in
 //! port order (`retire` is terminal and has no handler).
 //!
+//! `Receipt` derives the run's receipt from a fully settled plan: the output is
+//! the plan digest, the revision is the plan's input, the rule is
+//! `Procedure/Export`, the element is `Maintain` and the verdict is `admitted`.
+//!
 //! ## Why it exists
 //!
 //! The export procedure is a lifecycle port plus per-hook step records, not a
@@ -35,6 +39,8 @@
 //!   `Settled`, a transition other than `Pending -> Ran|Refused` or
 //!   `Ran -> Settled`, or a `Ran`/`Settled` step without a digest: refused,
 //!   naming the step or outcome.
+//! - `Receipt` on an empty plan, or on a plan with any step not `Settled`:
+//!   refused, naming the first unsettled step and its outcome.
 
 Family! {
 
@@ -239,4 +245,54 @@ pub fn Advance(
 	Step.Receipt = Receipt.to_string();
 
 	Ok(Updated)
+}
+
+/// Derive the export receipt from a fully settled plan: the receipt's output
+/// is the plan digest, its revision the plan's input, its rule
+/// `Procedure/Export`, its element `Maintain` and its verdict `admitted`.
+///
+/// ## Why this exists
+///
+/// A plan that ran every hook has one outcome: its receipt. Deriving the
+/// receipt from the step rows keeps the journal entry a function of what the
+/// steps recorded, instead of a separate fact a caller could disagree with.
+///
+/// ## What it refuses
+///
+/// - An empty plan: refused, a receipt needs steps.
+/// - Any step not `Settled`: refused, naming the first such step and its
+///   outcome.
+pub fn Receipt(Steps:&[Type]) -> Result<crate::Receipt::Type, String> {
+	if Steps.is_empty() {
+		return Err(String::from("an export receipt needs steps"));
+	}
+
+	for Step in Steps {
+		if Step.Outcome != "Settled" {
+			return Err(format!(
+				"export step `{}` is {}: only a settled plan has a receipt",
+				Step.Id, Step.Outcome
+			));
+		}
+	}
+
+	let Output = Plan_Digest(Steps);
+
+	let Prefix:String = Output.chars().take(12).collect();
+
+	Ok(crate::Receipt::Type {
+		Element:String::from("Maintain"),
+
+		Id:format!("{}-{}", Steps[0].Profile, Prefix),
+
+		Rule:String::from("Procedure/Export"),
+
+		Revision:Steps[0].Input.clone(),
+
+		Output,
+
+		Gate:String::from("Every_Settled_Export_Has_A_Receipt"),
+
+		Verdict:String::from("admitted"),
+	})
 }

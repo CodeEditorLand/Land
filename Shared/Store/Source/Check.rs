@@ -197,6 +197,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Export_Hook_Has_A_Handler", "Shared/Store::Export", &["Port", "Export"], "every non-retire hook of Procedure/Export has a handler arm in the export runner"),
 
+		("Every_Settled_Export_Has_A_Receipt", "Shared/Store::Export", &["Export", "Receipt"], "a fully settled export plan has a receipt whose output is its plan digest"),
+
 		("Every_Tool_Names_Tables", "Shared/Store::Tool", &["Tool"], "every tool reads and writes only known tables or families"),
 
 		("Turn_Chain_Consistent", "Shared/Store::Turn", &["Turn"], "each session's Model turns form a contiguous sequence from 1 with recorded input and output digests"),
@@ -1920,6 +1922,39 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					"Procedure/Export port is not declared",
 				));
 			},
+		}
+	}
+
+	// A fully settled export plan has a receipt whose output is its plan
+	// digest: a plan that ran every hook has one journal entry derived from
+	// its step rows, not a missing or stale one.
+	{
+		let Rows = S!(crate::Export::Read(Store) |> Default);
+
+		let Settled = !Rows.is_empty()
+			&& Rows.iter().all(|Each| Each.Outcome == "Settled");
+
+		if Settled {
+			let Digest = crate::Export::Plan_Digest(&Rows);
+
+			let Prefix:String = Digest.chars().take(12).collect();
+
+			let Found = S!(crate::Receipt::Read(Store) |> Default)
+				.iter()
+				.any(|Each| {
+					Each.Rule == "Procedure/Export" && Each.Output == Digest
+				});
+
+			if !Found {
+				Out.push(One(
+					"Every_Settled_Export_Has_A_Receipt",
+					&format!("Procedure/Export/{Prefix}"),
+					"Error",
+					&format!(
+						"settled export plan has no receipt for digest {Prefix}"
+					),
+				));
+			}
 		}
 	}
 
