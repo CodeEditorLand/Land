@@ -23,14 +23,6 @@ fn Manifest() -> String {
 		.expect("Materia Cargo.toml")
 }
 
-fn Source() -> String {
-	std::fs::read_to_string(concat!(
-		env!("CARGO_MANIFEST_DIR"),
-		"/Source/Library.rs"
-	))
-	.expect("Materia Library.rs")
-}
-
 #[test]
 fn Dependencies_Are_The_Minimal_Closure() {
 	let Text = Manifest();
