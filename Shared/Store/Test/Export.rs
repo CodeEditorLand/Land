@@ -827,3 +827,147 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 		"a settled plan with its receipt is clean: {Bad:?}"
 	);
 }
+
+/// The planned steps advanced through `Ran` only, one hook at a time.
+fn Ran() -> Vec<Store::Export::Type> {
+	let mut Steps = Planned();
+
+	for Hook in Store::Export::Handlers {
+		Steps = Store::Export::Advance(
+			&Steps,
+			Hook,
+			"Ran",
+			&format!("d-{Hook}"),
+			&format!("cmd-{Hook}"),
+			&format!("gate-{Hook}"),
+			"",
+		)
+		.expect("advances the step to Ran");
+	}
+
+	Steps
+}
+
+#[test]
+fn settle_moves_all_eight_ran_steps_to_settled_with_the_receipt_id() {
+	let Steps = Ran();
+
+	assert_eq!(Steps.len(), 8, "the plan has eight non-retire steps");
+
+	assert!(
+		Steps.iter().all(|Each| Each.Outcome == "Ran"),
+		"every step is Ran before settling"
+	);
+
+	let Settled = Store::Export::Settle(&Steps, "debug-mountain-abc")
+		.expect("settles the ran plan");
+
+	assert_eq!(Settled.len(), Steps.len(), "the plan keeps its steps");
+
+	for Step in &Settled {
+		assert_eq!(Step.Outcome, "Settled");
+
+		assert_eq!(Step.Receipt, "debug-mountain-abc");
+
+		let Hook = Step.Id.strip_prefix("export/").expect("step has hook id");
+
+		assert_eq!(Step.Digest, format!("d-{Hook}"));
+
+		assert_eq!(Step.Command, format!("cmd-{Hook}"));
+
+		assert_eq!(Step.Gate, format!("gate-{Hook}"));
+
+		let Before = Steps
+			.iter()
+			.find(|One| One.Id == Step.Id)
+			.expect("every step existed before");
+
+		assert_eq!(Step.Profile, Before.Profile);
+
+		assert_eq!(Step.Input, Before.Input);
+
+		assert_eq!(Step.Digest, Before.Digest);
+
+		assert_eq!(Step.Command, Before.Command);
+
+		assert_eq!(Step.Gate, Before.Gate);
+	}
+
+	let Receipt =
+		Store::Export::Receipt(&Settled).expect("derives the receipt");
+
+	assert_eq!(
+		Receipt.Output,
+		Store::Export::Plan_Digest(&Settled),
+		"the receipt output is the settled plan digest"
+	);
+}
+
+#[test]
+fn settle_refuses_an_empty_plan() {
+	let Fault = Store::Export::Settle(&[], "debug-mountain-abc").unwrap_err();
+
+	assert_eq!(Fault, "an export plan needs steps");
+}
+
+#[test]
+fn settle_refuses_a_pending_step_by_name() {
+	let Steps = Planned();
+
+	let Fault = Store::Export::Settle(&Steps, "debug-mountain-abc")
+		.unwrap_err();
+
+	assert_eq!(
+		Fault,
+		"export step `export/resolve` is Pending: only a ran step settles"
+	);
+}
+
+#[test]
+fn settle_refuses_a_refused_step_by_name() {
+	let Refused:Vec<Store::Export::Type> = Ran()
+		.into_iter()
+		.map(|Each| {
+			if Each.Id == "export/compile" {
+				Store::Export::Type {
+					Outcome:String::from("Refused"),
+					..Each
+				}
+			} else {
+				Each
+			}
+		})
+		.collect();
+
+	let Fault = Store::Export::Settle(&Refused, "debug-mountain-abc")
+		.unwrap_err();
+
+	assert!(
+		Fault.contains("export/compile") && Fault.contains("Refused"),
+		"the refusal must name the step and outcome, got: {Fault}"
+	);
+}
+
+#[test]
+fn settle_refuses_an_empty_receipt_id() {
+	let Steps = Ran();
+
+	let Fault = Store::Export::Settle(&Steps, "").unwrap_err();
+
+	assert_eq!(Fault, "a settled step needs a receipt id");
+}
+
+#[test]
+fn settle_refuses_a_step_id_without_the_export_prefix() {
+	let mut Steps = Ran();
+
+	Steps[0].Id = String::from("derive");
+
+	let Fault = Store::Export::Settle(&Steps, "debug-mountain-abc")
+		.unwrap_err();
+
+	assert!(
+		Fault.contains("derive") && Fault.contains("has no hook id"),
+		"the refusal must name the step, got: {Fault}"
+	);
+}

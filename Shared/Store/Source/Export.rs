@@ -17,6 +17,10 @@
 //! hooks the runner wires - every non-retire hook of `Procedure/Export`, in
 //! port order (`retire` is terminal and has no handler).
 //!
+//! `Settle` transitions a completed plan to `Settled` with one receipt id:
+//! only a fully `Ran` plan settles, each step keeps its own digest, command
+//! and gate and takes the given receipt id.
+//!
 //! `Receipt` derives the run's receipt from a fully settled plan: the output is
 //! the plan digest, the revision is the plan's input, the rule is
 //! `Procedure/Export`, the element is `Maintain` and the verdict is `admitted`.
@@ -39,6 +43,9 @@
 //!   `Settled`, a transition other than `Pending -> Ran|Refused` or
 //!   `Ran -> Settled`, or a `Ran`/`Settled` step without a digest: refused,
 //!   naming the step or outcome.
+//! - `Settle` on an empty plan, an empty receipt id, a step whose outcome is
+//!   not `Ran`, or a step id without the `export/` prefix: refused, naming the
+//!   step or receipt.
 //! - `Receipt` on an empty plan, or on a plan with any step not `Settled`:
 //!   refused, naming the first unsettled step and its outcome.
 
@@ -248,6 +255,61 @@ pub fn Advance(
 	Step.Receipt = Receipt.to_string();
 
 	Ok(Updated)
+}
+
+/// Settle a completed export plan: every step must be `Ran`; each becomes
+/// `Settled` with its own digest, command and gate preserved and the given
+/// receipt id stamped onto it.
+///
+/// ## Why this exists
+///
+/// `Run` leaves each executed step `Ran` and `Advance` only moves one hook at
+/// a time; `Receipt` needs every step `Settled`. `Settle` is the pure bridge:
+/// it folds the whole ran plan into settled rows under one receipt id so the
+/// receipt can be derived from the plan itself.
+///
+/// ## What it refuses
+///
+/// - An empty plan: refused, an export plan needs steps.
+/// - An empty receipt id: refused, a settled step needs a receipt id.
+/// - A step whose outcome is not `Ran`: refused, naming the step and its
+///   outcome.
+/// - A step id without the `export/` prefix: refused, naming the step.
+pub fn Settle(Steps:&[Type], Receipt:&str) -> Result<Vec<Type>, String> {
+	if Steps.is_empty() {
+		return Err(String::from("an export plan needs steps"));
+	}
+
+	if Receipt.is_empty() {
+		return Err(String::from("a settled step needs a receipt id"));
+	}
+
+	let mut Out:Vec<Type> = Steps.to_vec();
+
+	for Step in Steps {
+		if Step.Outcome != "Ran" {
+			return Err(format!(
+				"export step `{}` is {}: only a ran step settles",
+				Step.Id, Step.Outcome
+			));
+		}
+
+		let Some(Hook) = Step.Id.strip_prefix("export/") else {
+			return Err(format!("export step `{}` has no hook id", Step.Id));
+		};
+
+		Out = Advance(
+			&Out,
+			Hook,
+			"Settled",
+			&Step.Digest,
+			&Step.Command,
+			&Step.Gate,
+			Receipt,
+		)?;
+	}
+
+	Ok(Out)
 }
 
 /// Derive the export receipt from a fully settled plan: the receipt's output
