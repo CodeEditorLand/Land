@@ -3,7 +3,7 @@
 # Store - HostEntries
 
 revision: `working-tree`
-digest: `97e6f5e18252ca849e4b578bdf5eb118446630f691be2e92519f80099a989ef4`
+digest: `f3f44a93736e2fe317c25a37a4496279f8a82aa3f6f353964cc8f876116687be`
 
 | Host | From | To | Mode |
 |---|---|---|---|
@@ -21,19 +21,19 @@ digest: `97e6f5e18252ca849e4b578bdf5eb118446630f691be2e92519f80099a989ef4`
 | `Sky` | `Element/Rest/Target/Microsoft/VSCode/node_modules.asar` | `Static/Application/node_modules.asar` | `Disk` |
 | `Sky` | `Element/Rest/Target/Microsoft/VSCode/out/vs` | `Static/Application/vs` | `Disk` |
 | `Sky` | `Element/Worker/Target/Worker.js` | `Worker.js` | `Disk` |
-| `Tauri-Embed` | `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon` | `Cocoon/Target/Bootstrap/Implementation/Cocoon` | `Embed` |
-| `Tauri-Embed` | `Element/Mountain/Proto/Vine.proto` | `MountainRoute/Proto/Vine.proto` | `Embed` |
-| `Tauri-Embed` | `Element/Mountain/scripts/cocoon/bootstrap-fork.js` | `scripts/cocoon/bootstrap-fork.js` | `Embed` |
+| `Tauri-Embed` | `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon` | `Cocoon/Target/Bootstrap/Implementation/Cocoon` | `Disk` |
+| `Tauri-Embed` | `Element/Mountain/Proto/Vine.proto` | `MountainRoute/Proto/Vine.proto` | `Disk` |
+| `Tauri-Embed` | `Element/Mountain/scripts/cocoon/bootstrap-fork.js` | `scripts/cocoon/bootstrap-fork.js` | `Disk` |
 | `Tauri-Embed` | `Element/Rest/Target/Microsoft/VSCode/extensions` | `Static/Application/extensions` | `Embed` |
-| `Tauri-Embed` | `Element/Rest/Target/Microsoft/VSCode/extensions.manifest.json` | `extensions.manifest.json` | `Embed` |
+| `Tauri-Embed` | `Element/Rest/Target/Microsoft/VSCode/extensions.manifest.json` | `extensions.manifest.json` | `Disk` |
 | `Tauri-Embed` | `Element/Rest/Target/Microsoft/VSCode/node_modules.asar` | `Static/Application/node_modules.asar` | `Embed` |
 | `Tauri-Embed` | `Element/Rest/Target/Microsoft/VSCode/out/vs` | `Static/Application/vs` | `Embed` |
-| `Tauri-Embed` | `Element/Sky/Target/Favicon` | `Favicon` | `Embed` |
-| `Tauri-Embed` | `Element/Sky/Target/Isolation` | `Isolation` | `Embed` |
-| `Tauri-Embed` | `Element/Sky/Target/Manifest.json` | `Manifest.json` | `Embed` |
+| `Tauri-Embed` | `Element/Sky/Target/Favicon` | `Favicon` | `Disk` |
+| `Tauri-Embed` | `Element/Sky/Target/Isolation` | `Isolation` | `Disk` |
+| `Tauri-Embed` | `Element/Sky/Target/Manifest.json` | `Manifest.json` | `Disk` |
 | `Tauri-Embed` | `Element/Sky/Target/_astro` | `_astro` | `Embed` |
 | `Tauri-Embed` | `Element/Sky/Target/index.html` | `index.html` | `Embed` |
-| `Tauri-Embed` | `Element/Sky/Target/product.json` | `product.json` | `Embed` |
+| `Tauri-Embed` | `Element/Sky/Target/product.json` | `product.json` | `Disk` |
 | `Tauri-Embed` | `Element/Worker/Target/Worker.js` | `Worker.js` | `Embed` |
 | `Tauri` | `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon` | `Cocoon/Target/Bootstrap/Implementation/Cocoon` | `Disk` |
 | `Tauri` | `Element/Mountain/Proto/Vine.proto` | `MountainRoute/Proto/Vine.proto` | `Disk` |
