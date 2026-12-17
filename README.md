@@ -225,47 +225,6 @@
 				</b>
 			</a>
 		</td>
-		<td valign="top" colspan="1">
-			<a href="https://GitHub.Com/CodeEditorLand/Output" target="_blank">
-				<picture>
-					<source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/last-commit/CodeEditorLand/Output?label=Update&color=black&labelColor=black&logoColor=white&logoWidth=0" />
-					<source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/last-commit/CodeEditorLand/Output?label=Update&color=white&labelColor=white&logoColor=black&logoWidth=0" />
-					<img src="https://img.shields.io/github/last-commit/CodeEditorLand/Output?label=Update&color=black&labelColor=black&logoColor=white&logoWidth=0" alt="Update" title="Update" />
-				</picture>
-			</a>
-			<br />
-			<a href="https://GitHub.Com/CodeEditorLand/Output" target="_blank">
-				<picture>
-					<source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/issues/CodeEditorLand/Output?label=Issue&color=black&labelColor=black&logoColor=white&logoWidth=0" />
-					<source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/issues/CodeEditorLand/Output?label=Issue&color=white&labelColor=white&logoColor=black&logoWidth=0" />
-					<img src="https://img.shields.io/github/issues/CodeEditorLand/Output?label=Issue&color=black&labelColor=black&logoColor=white&logoWidth=0" alt="Issue" title="Issue" />
-				</picture>
-			</a>
-			<br />
-		</td>
-		<td valign="top" colspan="1">
-			<a href="https://github.com/CodeEditorLand/Output" target="_blank">
-				<picture>
-					<source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/stars/CodeEditorLand/Output?style=flat&label=Star&logo=github&color=black&labelColor=black&logoColor=white&logoWidth=0" />
-					<source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/stars/CodeEditorLand/Output?style=flat&label=Star&logo=github&color=white&labelColor=white&logoColor=black&logoWidth=0" />
-					<img src="https://img.shields.io/github/stars/CodeEditorLand/Output?style=flat&label=Star&logo=github&color=black&labelColor=black&logoColor=white&logoWidth=0" alt="Star" />
-				</picture>
-			</a>
-			<br />
-			<a href="https://GitHub.Com/CodeEditorLand/Output" target="_blank">
-				<picture>
-					<source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/downloads/CodeEditorLand/Output/total?label=Download&color=black&labelColor=black&logoColor=white&logoWidth=0" />
-					<source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/github/downloads/CodeEditorLand/Output/total?label=Download&color=white&labelColor=white&logoColor=black&logoWidth=0" />
-					<img src="https://img.shields.io/github/downloads/CodeEditorLand/Output/total?label=Download&color=black&labelColor=black&logoColor=white&logoWidth=0" alt="Download" title="Download" />
-				</picture>
-			</a>
-			<br />
-			<a href="https://github.com/CodeEditorLand/Output" target="_blank">
-				<b>
-					Output&#x2001;⚫
-				</b>
-			</a>
-		</td>
 	</tr>
 	<tr>
 		<td valign="top" colspan="1">
@@ -1169,7 +1128,6 @@ documentation.
 | ⛰️  | [`Land/Element/Mountain`][Mountain] | **The Native Backend Application (`Rust`).** This is the main `Tauri` application. It **implements** the traits from `Common`, manages the application window, orchestrates native OS operations, hosts the `gRPC` server, and manages the lifecycle of all sidecar processes.                               |
 | 💻  | [`Editor`][Editor]                  | **The `VS Code` Source Submodule.** Contains a specific version of the Microsoft `VS Code` source code. This is a critical dependency used by `Rest` to build `Cocoon`'s runtime and by `Wind` to leverage `VS Code`'s core UI components and services.                                                      |
 | ⛱️  | [`Land/Element/Rest`][Rest]         | **The JS Bundler Configuration.** This element contains the build scripts and configurations (e.g., for `esbuild`) used to bundle the necessary `VS Code` platform code from the `Dependency` submodule for `Cocoon` to consume.                                                                             |
-| ⚫  | [`Land/Element/Output`][Output]     | **The Bundled JS Output.** This directory is the destination for the bundled JavaScript artifacts created by the `Rest` build process. It is the code that `Cocoon` actually loads at runtime.                                                                                                               |
 | 🦋  | [`Land/Element/Cocoon`][Cocoon]     | **The `Node.js` Extension Host (`TypeScript`).** A sidecar process that runs standard `VS Code` extensions. It is built entirely with `Effect-TS` and provides a high-fidelity `vscode` API, proxying privileged calls to `Mountain` via `gRPC`.                                                             |
 | 🍃  | [`Land/Element/Wind`][Wind]         | **The UI Service Layer (`TypeScript`).** A complete, `Effect-TS` native re-implementation of the `VS Code` workbench services. It runs in the `Tauri` webview and manages the entire state and logic of the user interface.                                                                                  |
 | 🍩  | [`Land/Element/Worker`][Worker]     | **Web Worker Implementations.** This element holds the source code for any dedicated web workers used by the `Wind`/`Sky` frontend for computationally intensive tasks.                                                                                                                                      |
@@ -1183,7 +1141,7 @@ graph TB
     Land["Land"]
     Native["Rust Elements: Common, Echo, Vine, Mountain, Air, Cache, Mist, SideCar, Maintain, Grove"]
     TypeScript["TypeScript Elements: Cocoon, Wind, Sky, Worker"]
-    Build["Build Elements: Rest, Output"]
+    Build["Build Elements: Rest"]
     Vendor["Dependency: Microsoft, Tauri, SWC, OXC, Rolldown"]
     Docs["Documentation + Maintain"]
     Land --> Native
@@ -1256,7 +1214,6 @@ Source:
 [Maintain]: https://github.com/CodeEditorLand/Maintain
 [Mist]: https://github.com/CodeEditorLand/Mist
 [Mountain]: https://github.com/CodeEditorLand/Mountain
-[Output]: https://github.com/CodeEditorLand/Output
 [Rest]: https://github.com/CodeEditorLand/Rest
 [Sky]: https://github.com/CodeEditorLand/Sky
 [SideCar]: https://github.com/CodeEditorLand/SideCar
@@ -1376,7 +1333,6 @@ Maintain Build --Profile debug-electron-bundled
 | `Wind`       | github.com/CodeEditorLand/Wind                       |
 | `Cocoon`     | github.com/CodeEditorLand/Cocoon                     |
 | `Rest`       | github.com/CodeEditorLand/Rest                       |
-| `Output`     | github.com/CodeEditorLand/Output                     |
 | `Dependency` | github.com/CodeEditorLand/Dependency                 |
 | `Editor`     | github.com/CodeEditorLand/Editor (inside Dependency) |
 

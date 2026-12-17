@@ -135,6 +135,8 @@ pub mod Plan;
 
 pub mod Poll;
 
+pub mod Junction;
+
 pub mod Project;
 
 pub mod Projector;
