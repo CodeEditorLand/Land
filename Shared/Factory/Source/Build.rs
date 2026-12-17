@@ -63,11 +63,7 @@ pub fn With(
 		Directives.Watch(&Each);
 	}
 
-	Directives.Validate()?;
-
-	for Line in Directives.Lines() {
-		println!("{Line}");
-	}
+	Directives.Emit()?;
 
 	Tree::Out_With(
 		Authored,
