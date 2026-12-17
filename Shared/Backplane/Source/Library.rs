@@ -710,6 +710,11 @@ impl Backplane {
 		Self::Fold(Nodes, Connections)
 	}
 
+	/// The node with the given canonical key, when present.
+	pub fn Find(&self, Key:&str) -> Option<&Node> {
+		self.Nodes.iter().find(|Each| Each.Key() == Key)
+	}
+
 	/// Whether a node is present.
 	pub fn Has(&self, Node:&Node) -> bool {
 		self.Nodes.iter().any(|Each| Each == Node)
@@ -1473,4 +1478,121 @@ fn Visit(
 pub fn Unique_Nodes(Nodes:&[Node]) -> BTreeSet<String> {
 
 	Nodes.iter().map(Node::Key).collect()
+}
+
+/// Declare one Element's Materia assembly: its materials, requires/provides
+/// keys, and the folded Backplane graph. One macro keeps every Element's
+/// assembly file to its declaration instead of a copy of the same functions.
+#[macro_export]
+macro_rules! Element_Assembly {
+	(
+		Name: $Name:literal,
+		Materials: [ $( ( $Material:literal, $Division:ident, $Operation:literal, $Input:literal, $Output:literal ) ),* $(,)? ],
+		Requires: [ $($Require:literal),* $(,)? ],
+		Provides: [ $($Provide:literal),* $(,)? ]
+	) => {
+		/// The materials this Element implements.
+		pub fn Materials() -> Vec<::Materia::Material> {
+			vec![
+				$( ::Materia::Material::New(
+					$Material,
+					::Materia::Catalogue::Division::$Division,
+					$Operation,
+					$Input,
+					$Output,
+				) ),*
+			]
+		}
+
+		/// The Division/Operation address of each material.
+		pub fn Addresses() -> Vec<String> {
+			::Materia::Addresses(&Materials())
+		}
+
+		/// The Element's assembly over its materials.
+		pub fn Declaration() -> ::Materia::Assembly {
+			::Materia::Assembly::From_Materials(
+				$Name,
+				&Materials(),
+				&[$($Require),*],
+				&[$($Provide),*],
+			)
+		}
+
+		/// Fold the assembly into a Backplane graph and validate it.
+		pub fn Graph() -> Result<$crate::Backplane, String> {
+			let Declaration = Declaration();
+
+			::Materia::Check_Materials(&Materials())?;
+
+			let Out = $crate::Assembly_Graph(
+				&Declaration.Name,
+				&Declaration.Materials,
+				&Declaration.Requires,
+				&Declaration.Provides,
+			)
+			.map_err(|Why| Why.Text())?;
+
+			Out.Validate()?;
+
+			Ok(Out)
+		}
+	};
+}
+
+/// Expand the shared assembly integration test for one Element crate.
+#[macro_export]
+macro_rules! Element_Assembly_Test {
+	($Crate:ident, $Name:literal) => {
+		#[test]
+		fn Assembly_Graph_Validates() {
+			let Graph = $Crate::Assembly::Graph()
+				.expect("the Element graph folds and validates");
+
+			assert!(!Graph.Nodes.is_empty());
+
+			assert!(Graph.Validate().is_ok());
+
+			assert!(!$Crate::Assembly::Materials().is_empty());
+
+			assert!(!$Crate::Assembly::Addresses().is_empty());
+
+			::Materia::Check_Materials(&$Crate::Assembly::Materials())
+				.expect("every material passes Check");
+
+			assert_eq!(
+				$Crate::Assembly::Addresses().len(),
+				$Crate::Assembly::Materials().len(),
+				"every material resolves an address"
+			);
+
+			$Crate::Assembly::Declaration()
+				.Check()
+				.expect("the Element declaration passes Check");
+
+			let Declaration = $Crate::Assembly::Declaration();
+
+			let Root = ::Backplane::Node::Assembly($Name.to_string());
+
+			let Closed = Graph.Closure(&Root);
+
+			for Each in &Declaration.Materials {
+				assert!(
+					Closed
+						.iter()
+						.any(|One| One == &::Backplane::Node::Material(Each.clone())),
+					"material `{Each}` is in the closure"
+				);
+			}
+
+			for Each in &Declaration.Provides {
+				assert!(
+					Closed
+						.iter()
+						.any(|One| One == &::Backplane::Node::Provider(Each.clone())),
+					"provider `{Each}` is in the closure"
+				);
+			}
+		}
+	};
 }

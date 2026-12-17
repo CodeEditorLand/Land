@@ -59,26 +59,6 @@ pub fn Is_Production() -> bool {
 		|| Profile.contains("Release")
 }
 
-/// Strip the shell quoting an `.env.Land*` value may carry.
-pub fn Unquote(Value:&str) -> String {
-	let Value = Value.trim();
-
-	for Quote in ['"', '\''] {
-		if Value.len() >= 2
-			&& Value.starts_with(Quote)
-			&& Value.ends_with(Quote)
-		{
-			return Value[1..Value.len() - 1].to_string();
-		}
-	}
-
-	match Value.find(" #") {
-		Some(Index) => Value[..Index].trim_end().to_string(),
-
-		None => Value.to_string(),
-	}
-}
-
 /// Discover and merge every `.env.Land*` input with the strict parser,
 /// watching every file read and every `.env.Land*` overlay in the root.
 pub fn Resolve(
@@ -172,6 +152,24 @@ pub fn Prewarm_Text(
 	);
 
 	Text
+}
+
+/// Emit every prewarm row as a build directive and return the generated
+/// `Environment.rs` text for the caller to write into `OUT_DIR`.
+pub fn Prewarm(
+	Directives:&mut Build,
+
+	Environment:&BTreeMap<String, String>,
+
+	Discovered:&BTreeSet<String>,
+) -> String {
+	for (Key, Value) in Prewarm_Rows(Environment, Discovered) {
+		Directives.Set(&Key, &Value);
+
+		Directives.Watch_Env(&Key);
+	}
+
+	Prewarm_Text(Environment, Discovered)
 }
 
 /// Emit compile-time defaults for every `Tier*` key declared in any

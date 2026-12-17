@@ -80,7 +80,11 @@ pub struct Error_Declaration {
 
 /// Every `Declare! { Error Name { Code: ..., Message: ..., ... } }` block.
 pub fn Errors(Source:&str) -> Result<Vec<Error_Declaration>, String> {
-	let mut Out = Vec::new();
+	let mut Out:Vec<Error_Declaration> = Vec::new();
+
+	let mut Names:Vec<String> = Vec::new();
+
+	let mut Codes:Vec<String> = Vec::new();
 
 	for Declaration in All(Source)? {
 		if Declaration.Kind != "Error" {
@@ -108,6 +112,23 @@ pub fn Errors(Source:&str) -> Result<Vec<Error_Declaration>, String> {
 		::Report::Message::Code(&Code)?;
 
 		::Report::Message::Check(&Message)?;
+
+		if Names.iter().any(|Each| Each == &Declaration.Name) {
+			return Err(format!(
+				"error `{}` is declared twice",
+				Declaration.Name
+			));
+		}
+
+		if Codes.iter().any(|Each| Each == &Code) {
+			return Err(format!(
+				"error code `{Code}` is declared twice"
+			));
+		}
+
+		Names.push(Declaration.Name.clone());
+
+		Codes.push(Code.clone());
 
 		Out.push(Error_Declaration {
 			Name:Declaration.Name,

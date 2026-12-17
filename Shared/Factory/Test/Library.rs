@@ -608,3 +608,23 @@ fn Manifest_Round_Trips() {
 
 	assert!(Factory::Report::Manifest::Parse("bad\tline").is_err());
 }
+#[test]
+fn Errors_Refuse_Duplicates() {
+	let Source = r#"
+		Declare! { Error First { Code: "Land.Maintain.One", Message: "first message" } }
+		Declare! { Error Second { Code: "Land.Maintain.One", Message: "second message" } }
+	"#;
+
+	let Why = Factory::Declaration::Errors(Source).expect_err("duplicate code refused");
+
+	assert!(Why.contains("declared twice"), "{Why}");
+
+	let Names = r#"
+		Declare! { Error Same { Code: "Land.Maintain.One", Message: "first message" } }
+		Declare! { Error Same { Code: "Land.Maintain.Two", Message: "second message" } }
+	"#;
+
+	let Why = Factory::Declaration::Errors(Names).expect_err("duplicate name refused");
+
+	assert!(Why.contains("declared twice"), "{Why}");
+}

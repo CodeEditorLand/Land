@@ -444,6 +444,11 @@ pub mod Catalogue {
 		pub fn Find(Name:&str) -> Option<Division> {
 			Division::All().into_iter().find(|Each| Each.Name() == Name)
 		}
+
+		/// The Division with the given two-digit number.
+		pub fn From_Number(Number:&str) -> Option<Division> {
+			Division::All().into_iter().find(|Each| Each.Number() == Number)
+		}
 	}
 
 	/// All 48 operation addresses in Division order.
@@ -730,6 +735,16 @@ pub struct Assembly {
 
 	/// Keys this assembly provides.
 	pub Provides:Vec<String>,
+}
+
+/// Check every material in an assembly: non-empty name, an Operation that
+/// belongs to its Division and non-empty input/output kinds.
+pub fn Check_Materials(Materials:&[Material]) -> Result<(), String> {
+	for Each in Materials {
+		Each.Check()?;
+	}
+
+	Ok(())
 }
 
 /// The Division/Operation address of each material, in order.
@@ -1267,6 +1282,37 @@ pub fn Closures_Independent(Closures:&[Closure]) -> Result<(), String> {
 }
 
 /// M1 native interfaces: clock, environment and storage, as traits only.
+/// Check that every material resolves an address and has at least one
+/// qualified provider implementing that Division/Operation.
+pub fn Check_Providers(
+	Materials:&[Material],
+
+	Providers:&[Provider],
+) -> Result<(), String> {
+	Providers_Qualified(Providers)?;
+
+	for Each in Materials {
+		Each.Check()?;
+
+		let Address = Each.Address().ok_or_else(|| {
+			format!("material `{}` has no address", Each.Name)
+		})?;
+
+		let Covered = Providers
+			.iter()
+			.any(|Provider| Provider.Check().is_ok() && Provider.Operation == Address);
+
+		if !Covered {
+			return Err(format!(
+				"material `{}` ({Address}) has no qualified provider",
+				Each.Name
+			));
+		}
+	}
+
+	Ok(())
+}
+
 pub mod Native {
 
 	/// A clock supplied by the host.

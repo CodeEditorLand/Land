@@ -284,6 +284,46 @@ fn Assembly_Graph_Builds_Materials_And_Providers() {
 }
 
 #[test]
+fn Fold_Refuses_A_Dangling_Connection() {
+	let Why = Backplane::Fold(
+		vec![Node::Assembly("A".to_string())],
+		vec![Connection::New(
+			Node::Assembly("A".to_string()),
+			Edge::Uses,
+			Node::Material("Missing".to_string()),
+		)],
+	)
+	.expect_err("dangling refused");
+
+	assert!(Why.Text().contains("missing node"));
+}
+
+#[test]
+fn Fold_Deduplicates_Nodes_And_Connections() {
+	let Assembly = Node::Assembly("A".to_string());
+
+	let Material = Node::Material("Seal".to_string());
+
+	let Connection = Connection::New(Assembly.clone(), Edge::Uses, Material.clone());
+
+	let Graph = Backplane::Fold(
+		vec![Assembly.clone(), Material.clone(), Assembly],
+		vec![Connection.clone(), Connection],
+	)
+	.expect("fold");
+
+	assert_eq!(Graph.Nodes.len(), 2);
+
+	assert_eq!(Graph.Connections.len(), 1);
+
+	assert!(Graph.Check_Digest());
+
+	assert_eq!(Graph.Find(&Assembly.Key()), Some(&Assembly));
+
+	assert!(Graph.Find("missing:x").is_none());
+}
+
+#[test]
 fn Fold_Refuses_A_Cycle() {
 	let Why = Backplane::Fold(
 		vec![

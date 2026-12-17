@@ -201,7 +201,11 @@ fn Catalogue_Resolves_Every_Address() {
 	assert!(Division.Has_Operation(Division.Operations()[0]));
 
 	assert!(
-		Materia::Catalogue::Address(Division, Division.Operations()[0])
+		assert!(Materia::Catalogue::Address(Division, Division.Operations()[0]).is_some());
+
+		assert_eq!(Materia::Catalogue::Division::From_Number("03"), Some(Division));
+
+		assert_eq!(Materia::Catalogue::Division::From_Number("99"), None);
 			.is_some()
 	);
 }

@@ -23,17 +23,6 @@ fn Temp_Root(Name:&str) -> PathBuf {
 }
 
 #[test]
-fn Unquote_Strips_Quotes_And_Trailing_Comments() {
-	assert_eq!(Environment::Unquote("\"value\""), "value");
-
-	assert_eq!(Environment::Unquote("'value'"), "value");
-
-	assert_eq!(Environment::Unquote("value # comment"), "value");
-
-	assert_eq!(Environment::Unquote(" value "), "value");
-}
-
-#[test]
 fn Manifest_Version_Reads_Package_Version() {
 	let Text = "[package]\nname = \"Mountain\"\nversion = \"1.2.3\"\n";
 
