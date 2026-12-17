@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `14b23d5f6d98b603f62fda7d9678fa8f92f15021c8be2c3176c87b5d880f8f49`
+digest: `895a63d14d9dda48096d6033d4f7e80fe9fd6d76e41a94d77de39c48ec469435`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -32,7 +32,7 @@ digest: `14b23d5f6d98b603f62fda7d9678fa8f92f15021c8be2c3176c87b5d880f8f49`
 | `Every_Evaluator_Is_A_Check` | `Shared/Store::Check` | `Error` | every evaluator in Check::Run belongs to a declared check id |
 | `Every_Event_Names_A_StateFamily` | `Shared/Store::Event` | `Error` | every event names a service and a module and is an onDid\*/onWill\* member |
 | `Every_Exit_Is_Modelled` | `Shared/Store::Terminal` | `Error` | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
-| `Every_Export_Hook_Has_A_Handler` | `Shared/Store::Export` | `Error` | every non-retire hook of Procedure/Export has a handler arm in the export runner |
+| `Every_Export_Hook_Has_A_Handler` | `Shared/Store::Procedure` | `Error` | every non-retire hook of Procedure/Export has a handler in Procedure::Export_Handlers |
 | `Every_Extension_Point_Is_Modelled` | `Shared/Store::ExtensionPoint` | `Error` | every extensionPoint declaration in the pinned source resolves to an ExtensionPoint row at module:line |
 | `Every_Family_Has_A_Consistent_Check` | `Shared/Store::Family` | `Error` | every declared family has a derived consistent check in the Check table |
 | `Every_Family_Has_A_Digest` | `Shared/Store::Family` | `Error` | every non-empty family records Metadata/&lt;Family>/digest equal to its table digest |
@@ -49,13 +49,12 @@ digest: `14b23d5f6d98b603f62fda7d9678fa8f92f15021c8be2c3176c87b5d880f8f49`
 | `Every_Reducer_Has_A_Dispatcher` | `Shared/Store::Reducer` | `Error` | every Store-owned reducer declared in the Reducer table has a dispatcher in Reducer::Run |
 | `Every_Round_Names_Input_And_State` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
 | `Every_Schema_Has_A_Major` | `Shared/Store::Family` | `Error` | every family schema id names a major suffix |
-| `Every_Settled_Export_Has_A_Receipt` | `Shared/Store::Export` | `Error` | a fully settled export plan has a receipt whose output is its plan digest |
+| `Every_Settled_Step_Has_A_Receipt` | `Shared/Store::Procedure` | `Error` | a fully settled procedure plan has a receipt whose output is its plan digest and rule its procedure |
 | `Every_StateFamily_Has_A_Machine` | `Shared/Store::StateFamily` | `Error` | every StateFamily derived from a machine names a machine that has transitions |
 | `Every_State_Enum_Is_Modelled` | `Shared/Store::StateFamily` | `Error` | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
 | `Every_State_Event_Is_Modelled` | `Shared/Store::Event` | `Error` | every Event row matches an onDid\* member at its module and line in the pinned source |
 | `Every_Stub_Route_Has_A_Decision` | `Shared/Store::Route` | `Error` | every route in state Stub has a Decision row of kind Stub naming it |
 | `Every_Tool_Names_Tables` | `Shared/Store::Tool` | `Error` | every tool reads and writes only known tables or families |
-| `Export_Consistent` | `Shared/Store::Export` | `Error` | every Export step names its id, profile, input, digest, command, gate, outcome and receipt |
 | `ExtensionPoint_Consistent` | `Shared/Store::ExtensionPoint` | `Error` | every extension point names its id, owner, module and line |
 | `FactKind_Consistent` | `Shared/Store::FactKind` | `Error` | every fact kind names its id, node, callee, arg, fields, key, side and derivation |
 | `Feature_Consistent` | `Shared/Store::Feature` | `Error` | every feature names an existing capability, reducer, check and rail |
@@ -88,6 +87,7 @@ digest: `14b23d5f6d98b603f62fda7d9678fa8f92f15021c8be2c3176c87b5d880f8f49`
 | `Session_Consistent` | `Shared/Store::Session` | `Error` | every session names its id, start, end, revision and selection |
 | `StateFamily_Consistent` | `Shared/Store::StateFamily` | `Error` | every state family has a name, a module and at least one member |
 | `State_Consistent` | `Shared/Store::State` | `Error` | every state has a family, an id and a content digest |
+| `Step_Consistent` | `Shared/Store::Step` | `Error` | every step names its id, procedure, profile, input, digest, command, gate, outcome and receipt |
 | `Subscription_Consistent` | `Shared/Store::Subscription` | `Error` | every compiled capability has a rail and a Cfg subscription |
 | `Substitution_Consistent` | `Shared/Store::Substitution` | `Error` | every substitution names its id, boundary, contract, impl, verification and retired flag |
 | `Terminal_Consistent` | `Shared/Store::Terminal` | `Error` | every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps |
