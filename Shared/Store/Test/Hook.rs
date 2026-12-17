@@ -1,0 +1,95 @@
+//! # Store::Hook test: hook rows attach a reducer to a table write
+
+use std::path::PathBuf;
+
+use Store::Hook;
+
+fn Scratch(Name:&str) -> PathBuf {
+	let At = std::env::temp_dir().join(format!(
+		"land-store-hook-{Name}-{}.redb",
+		std::process::id()
+	));
+
+	let _ = std::fs::remove_file(&At);
+
+	At
+}
+
+fn Row(Id:&str, Order:u32) -> Hook::Type {
+	Hook::Type {
+		Id: Id.to_string(),
+		Module: "Store".to_string(),
+		Table: "HostEntry".to_string(),
+		Phase: "After".to_string(),
+		Event: "Write".to_string(),
+		Reducer: "Keys::Collect".to_string(),
+		Order,
+	}
+}
+
+#[test]
+fn attached_orders_by_order_then_id() {
+	let At = Scratch("order");
+
+	Hook::Write(&At, &[Row("B", 2), Row("A", 1)]).expect("write hooks");
+
+	let Rows = Hook::Attached(&At, "HostEntry", "After").expect("attached");
+
+	let Ids:Vec<&str> = Rows.iter().map(|Each| Each.Id.as_str()).collect();
+
+	assert_eq!(Ids, vec!["A", "B"]);
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn dispatch_runs_the_attached_reducer() {
+	let At = Scratch("dispatch");
+
+	Hook::Write(&At, &[Row("Store/HostEntry/Keys", 1)]).expect("write hook");
+
+	let Ran = Hook::Dispatch(&At, "HostEntry", "After").expect("dispatch");
+
+	assert_eq!(Ran.len(), 1);
+
+	assert_eq!(Ran[0].0, "Store/HostEntry/Keys");
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn a_write_runs_the_attached_reducer() {
+	let At = Scratch("write");
+
+	Hook::Write(&At, &[Row("Store/HostEntry/Keys", 1)]).expect("write hook");
+
+	Store::HostEntry::Write(
+		&At,
+		&[Store::HostEntry::Type {
+			Host: "Tauri".to_string(),
+			From: "a".to_string(),
+			To: "b".to_string(),
+			Mode: "Copy".to_string(),
+		}],
+	)
+	.expect("write host entry");
+
+	let Keys = Store::Keys::Read(&At).expect("keys");
+
+	assert!(!Keys.is_empty(), "the attached Keys::Collect reducer ran");
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn a_hook_with_an_unknown_phase_is_refused() {
+	let At = Scratch("refuse");
+
+	let mut Bad = Row("Bad", 1);
+
+	Bad.Phase = "During".to_string();
+
+	assert!(Hook::Write(&At, &[Bad]).is_err());
+
+	let _ = std::fs::remove_file(&At);
+}

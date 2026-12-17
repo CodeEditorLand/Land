@@ -98,6 +98,8 @@ pub struct Descriptor {
 pub fn Write_Rows<T:Serialize>(
 	Store:&Path,
 
+	Name:&str,
+
 	At:TableDefinition<'static, &'static str, &'static [u8]>,
 
 	Rows:&[T],
@@ -177,7 +179,7 @@ pub fn Write_Rows<T:Serialize>(
 			S!(Try(Table.insert(Key(Each).as_str(), Bytes.as_slice())))?;
 		}
 
-		if let Some((Name, Schema)) = Projection {
+		if let Some((Projection_Name, Schema)) = Projection {
 			let Metadata =
 				serde_json::json!({ "Schema": Schema, "Scope": "global" });
 
@@ -186,7 +188,7 @@ pub fn Write_Rows<T:Serialize>(
 			let mut Meta = S!(Try(Write.open_table(crate::Table::Metadata)))?;
 
 			S!(Try(Meta.insert(
-				crate::Table::Metadata_For(Name).as_str(),
+				crate::Table::Metadata_For(Projection_Name).as_str(),
 				Bytes.as_slice(),
 			)))?;
 
@@ -226,7 +228,7 @@ pub fn Write_Rows<T:Serialize>(
 
 			// Keep the prior digest observable: the previous version's digest
 			// is recorded beside the new one before it is replaced.
-			let Digest_Key = format!("Metadata/{Name}/digest");
+			let Digest_Key = format!("Metadata/{Projection_Name}/digest");
 
 			let Prior:Option<Vec<u8>> =
 				match S!(Try(Meta.get(Digest_Key.as_str())))? {
@@ -237,14 +239,14 @@ pub fn Write_Rows<T:Serialize>(
 
 			if let Some(Prior) = Prior {
 				S!(Try(Meta.insert(
-					format!("Metadata/{Name}/previous").as_str(),
+					format!("Metadata/{Projection_Name}/previous").as_str(),
 					Prior.as_slice(),
 				)))?;
 
 				// The version chain: every digest this table ever held, oldest
 				// first, bounded to the last 32 entries. A reader can walk the
 				// chain to see which version a digest belonged to.
-				let History_Key = format!("Metadata/{Name}/history");
+				let History_Key = format!("Metadata/{Projection_Name}/history");
 
 				let mut History:Vec<String> =
 					match S!(Try(Meta.get(History_Key.as_str())))? {
@@ -280,6 +282,11 @@ pub fn Write_Rows<T:Serialize>(
 	}
 
 	S!(Try(Write.commit()))?;
+
+	// The write is committed: run the reducers attached to this family
+	// (`After` / `Write`) through the one dispatcher. A hook failure is
+	// reported, never silently dropped; the depth guard stops recursion.
+	crate::Hook::Dispatch(Store, Name, "After")?;
 
 	Ok(Rows.len())
 }
@@ -359,6 +366,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Mined::Descriptor(),
 		crate::Host::Descriptor(),
 		crate::HostEntry::Descriptor(),
+		crate::Hook::Descriptor(),
 		crate::Consumer::Descriptor(),
 	]
 }
@@ -411,6 +419,8 @@ macro_rules! Family {
 		pub fn Write(Store:&std::path::Path, Rows:&[Type]) -> Result<usize, String> {
 			$crate::Family::Write_Rows(
 				Store,
+
+				stringify!($Name),
 
 				$crate::Table::$Table,
 

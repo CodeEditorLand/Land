@@ -300,6 +300,10 @@ pub const Boundary:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const ExtensionPoint:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("ExtensionPoint");
 
+/// A reducer attached to a table write: module, table, phase, event, reducer.
+pub const Hook:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Hook");
+
 /// One built-in extension the pinned upstream editor declares.
 pub const Extension:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Extension");
