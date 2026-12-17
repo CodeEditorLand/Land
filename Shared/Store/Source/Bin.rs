@@ -960,7 +960,16 @@ fn Boundary_Show(Arguments:&[String]) {
 		})
 		.collect();
 
-	println!("{} boundary(ies)", Shown.len());
+	let With_Schemas = Shown.iter().filter(|Each| !Each.Schemas.is_empty()).count();
+
+	let With_Channels = Shown.iter().filter(|Each| !Each.Channels.is_empty()).count();
+
+	println!(
+		"{} boundary(ies), {} with schemas, {} with channels",
+		Shown.len(),
+		With_Schemas,
+		With_Channels
+	);
 
 	for Each in Shown.iter().take(20) {
 		println!(
