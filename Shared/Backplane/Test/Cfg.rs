@@ -69,6 +69,19 @@ fn Validate_Refuses_Line_Breaks() {
 }
 
 #[test]
+fn From_Names_Builds_Bare_Flags() {
+	let Set = Cfg::From_Names(&["alpha", "beta", ""]);
+
+	assert_eq!(Set.Len(), 2);
+
+	assert!(Set.Has("alpha"));
+
+	assert!(Set.Has("beta"));
+
+	assert!(!Set.Matches(""));
+}
+
+#[test]
 fn Capability_Name_Uses_The_Prefix() {
 	assert_eq!(Backplane::Cfg::Capability_Name("window"), "land_cap_window");
 }
