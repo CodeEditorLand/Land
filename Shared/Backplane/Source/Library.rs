@@ -1435,6 +1435,50 @@ macro_rules! Ladder {
 	}};
 }
 
+/// One row per command key derives a routed dispatch match, optionally
+/// logging each hit on one channel.
+///
+/// `Routes! { Match: Key, Log: dev_log, Channel: "git", Rows: { "a" =>
+/// result_a, "b" => result_b }, Fallback: None }` emits `match Key { "a" =>
+/// { dev_log!("git", "{}", Key); result_a }, "b" => { ... }, _ => None }`.
+/// Without `Log`/`Channel` it emits the plain lookup match. Row order is
+/// kept as written and the fallback arm catches every miss.
+#[macro_export]
+macro_rules! Routes {
+	(
+		Match: $Key:expr,
+
+		Log: $Log:ident,
+
+		Channel: $Channel:literal,
+
+		Rows: {
+			$($Pat:pat => $Rhs:expr),* $(,)?
+		},
+
+		Fallback: $Fallback:expr $(,)?
+	) => {
+		match $Key {
+			$($Pat => { $Log!($Channel, "{}", $Key); $Rhs },)*
+			_ => $Fallback,
+		}
+	};
+	(
+		Match: $Key:expr,
+
+		Rows: {
+			$($Pat:pat => $Rhs:expr),* $(,)?
+		},
+
+		Fallback: $Fallback:expr $(,)?
+	) => {
+		match $Key {
+			$($Pat => $Rhs,)*
+			_ => $Fallback,
+		}
+	};
+}
+
 /// Declare one Element's Materia assembly: its materials, requires/provides
 /// keys, and the folded Backplane graph. One macro keeps every Element's
 /// assembly file to its declaration instead of a copy of the same functions.
