@@ -86,6 +86,10 @@ path = "Test/Static.rs"
 name = "Selection"
 path = "Test/Selection.rs"
 
+[[test]]
+name = "Desired"
+path = "Test/Desired.rs"
+
 # The tool a shell build calls: a non-Rust Element can publish through it, which is
 # what keeps the daisy chain from stopping at the first pnpm-driven Element.
 [[bin]]

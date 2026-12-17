@@ -89,6 +89,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Position::Derive", "Store", "Reduce", &["Command", "Route", "Service", "Capability", "Channel", "Proxy", "Schema", "Machine", "StateFamily", "Event"], &["Position"]),
 
+		("Selection::Derive", "Store", "Reduce", &["Desired", "Composition", "Capability"], &["Selection"]),
+
 		("Rail::Reduce", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection"], &["Rail", "Touch", "Reduction"]),
 
 		("Manifest::Derive_From_Rails", "Store", "Reduce", &["Rail", "Capability", "Route", "Composition"], &["Manifest"]),
@@ -238,6 +240,54 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				"derive Position::Derive -> {} family(ies), reduction {:?}",
 				Rows.len(),
 				Seq
+			))
+		},
+
+		"Selection::Derive" => {
+			let Desired = crate::Desired::Read(Store)?
+				.into_iter()
+				.find(|Each| Each.Id == "Active")
+				.ok_or_else(|| {
+					String::from(
+						"no `Active` desired row: seed Desired::Defaults()",
+					)
+				})?;
+
+			let Compositions = crate::Composition::Read(Store)?;
+
+			let Capabilities = crate::Capability::Read(Store)?;
+
+			let Required:Vec<&str> =
+				Desired.Required.iter().map(|Each| Each.as_str()).collect();
+
+			let Forbidden:Vec<&str> =
+				Desired.Forbidden.iter().map(|Each| Each.as_str()).collect();
+
+			let Row = crate::Selection::Derive(
+				&Desired.Host,
+				&Required,
+				&Forbidden,
+				&Compositions,
+				&Capabilities,
+			)?;
+
+			crate::Selection::Write(Store, &[Row.clone()])?;
+
+			let Digest = crate::Model::Digest_Of(&format!(
+				"{}|{}|{}",
+				Row.Id, Row.Composition, Row.Destination
+			));
+
+			let Seq = crate::Reduction::Append(
+				Store,
+				"Selection::Derive",
+				&Digest,
+				&[],
+			)?;
+
+			Ok(format!(
+				"reduce Selection::Derive -> {} for {}, reduction {:?}",
+				Row.Composition, Row.Destination, Seq
 			))
 		},
 

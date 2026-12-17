@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `413bab06dd0c568aee6a2de3656eed162914d3733bbb1cbf44f3639e7da100bc`
+digest: `eae9cad6f4ac5086c8961b55ffc6e3b538398bfc46a06a12cd659bed6811d647`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -18,6 +18,7 @@ digest: `413bab06dd0c568aee6a2de3656eed162914d3733bbb1cbf44f3639e7da100bc`
 | `Corpus_Redacted` | `Shared/Store::Turn` | `Error` | no recorded turn carries a personal path (/Users/, /home/) in its args or output |
 | `Decision_Consistent` | `Shared/Store::Decision` | `Error` | every decision names its id, subject, kind, why and gate |
 | `Delta_Consistent` | `Shared/Store::Delta` | `Error` | every delta names a state and advances its version |
+| `Desired_Consistent` | `Shared/Store::Desired` | `Error` | every desired record has an id and host; no id is both required and forbidden |
 | `Element_Changes_Projection_Current` | `Shared/Store::Projector` | `Error` | every Element with a Model directory has a Model/Changes.md headed for that Element |
 | `Env_Consistent` | `Shared/Store::Env` | `Error` | every env key names a key, its profiles, a reader and a verdict |
 | `Error_Consistent` | `Shared/Store::Error` | `Error` | every error contract has id, boundary, kind, code, when, recovery and gate |

@@ -3,7 +3,7 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `48972abab71fd6e0ba034fb8cca8714c02cffa1b438d6c356fdfb8040318ec88`
+digest: `1ec559d7d338d9953c8673480332ab71ea2310fa8f1fe70b57e143e23d9d97c7`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
@@ -17,5 +17,6 @@ digest: `48972abab71fd6e0ba034fb8cca8714c02cffa1b438d6c356fdfb8040318ec88`
 | `Rail::Reduce` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection` | `Rail,Touch,Reduction` |
 | `Rest/Model` | `Rest` | `Derive` | `Service,Channel,Schema,Proxy,Condition,Command` | `Requirement,Receipt,Model` |
 | `Rest/Scan` | `Rest` | `Derive` | `Source` | `Service,Channel,Schema,Proxy,Condition,Command` |
+| `Selection::Derive` | `Store` | `Reduce` | `Desired,Composition,Capability` | `Selection` |
 | `Subscription::Derive` | `Store` | `Reduce` | `Capability` | `Subscription` |
 | `Tree::Derive` | `Store` | `Reduce` | `Service,Channel,Proxy,Schema,Command,Condition,Event,StateFamily,Keybinding,ExtensionPoint,Menu` | `Tree` |
