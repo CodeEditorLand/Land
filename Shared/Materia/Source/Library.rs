@@ -440,6 +440,91 @@ pub mod Catalogue {
 			self.Operations().into_iter().any(|Each| Each == Operation)
 		}
 
+		/// Compile-time check that the Division owns the Operation literal.
+		pub const fn Valid_Operation(self, Operation:&str) -> bool {
+			const fn Same(Left:&[u8], Right:&[u8]) -> bool {
+				if Left.len() != Right.len() {
+					return false;
+				}
+
+				let mut Index = 0;
+
+				while Index < Left.len() {
+					if Left[Index] != Right[Index] {
+						return false;
+					}
+
+					Index += 1;
+				}
+
+				true
+			}
+
+			let Op = Operation.as_bytes();
+
+			match self {
+				Division::Survey => {
+					Same(Op, b"Locate") || Same(Op, b"Inventory")
+						|| Same(Op, b"Watch") || Same(Op, b"Acquire")
+				},
+
+				Division::Notation => {
+					Same(Op, b"Encode") || Same(Op, b"Seal")
+						|| Same(Op, b"Resolve") || Same(Op, b"Convert")
+				},
+
+				Division::Archive => {
+					Same(Op, b"Store") || Same(Op, b"Index")
+						|| Same(Op, b"Project") || Same(Op, b"Recover")
+				},
+
+				Division::Reason => {
+					Same(Op, b"Parse") || Same(Op, b"Extract")
+						|| Same(Op, b"Query") || Same(Op, b"Infer")
+				},
+
+				Division::Formation => {
+					Same(Op, b"Bind") || Same(Op, b"Constrain")
+						|| Same(Op, b"Resolve") || Same(Op, b"Specialise")
+				},
+
+				Division::Fabrication => {
+					Same(Op, b"Lower") || Same(Op, b"Emit")
+						|| Same(Op, b"Patch") || Same(Op, b"Compile")
+				},
+
+				Division::Motion => {
+					Same(Op, b"Enqueue") || Same(Op, b"Schedule")
+						|| Same(Op, b"Invoke") || Same(Op, b"Cancel")
+				},
+
+				Division::Continuity => {
+					Same(Op, b"Transition") || Same(Op, b"Replicate")
+						|| Same(Op, b"Merge") || Same(Op, b"Reconcile")
+				},
+
+				Division::Exchange => {
+					Same(Op, b"Route") || Same(Op, b"Stream")
+						|| Same(Op, b"Batch") || Same(Op, b"Deliver")
+				},
+
+				Division::Custody => {
+					Same(Op, b"Grant") || Same(Op, b"Acquire")
+						|| Same(Op, b"Isolate") || Same(Op, b"Release")
+				},
+
+				Division::Interaction => {
+					Same(Op, b"Edit") || Same(Op, b"Render")
+						|| Same(Op, b"Input") || Same(Op, b"Present")
+				},
+
+				Division::Evidence => {
+					Same(Op, b"Measure") || Same(Op, b"Verify")
+						|| Same(Op, b"Explain") || Same(Op, b"Publish")
+				},
+			}
+		}
+
 		/// The Division with the given name.
 		pub fn Find(Name:&str) -> Option<Division> {
 			Division::All().into_iter().find(|Each| Each.Name() == Name)
@@ -736,16 +821,6 @@ pub struct Assembly {
 
 	/// Keys this assembly provides.
 	pub Provides:Vec<String>,
-}
-
-/// Check every material in an assembly: non-empty name, an Operation that
-/// belongs to its Division and non-empty input/output kinds.
-pub fn Check_Materials(Materials:&[Material]) -> Result<(), String> {
-	for Each in Materials {
-		Each.Check()?;
-	}
-
-	Ok(())
 }
 
 /// The Division/Operation address of each material, in order.
@@ -1112,14 +1187,6 @@ impl Provider {
 	/// Whether this provider carries a qualification for its operation.
 	pub fn Is_Qualified(&self) -> bool { self.Check().is_ok() }
 
-	/// Whether this provider implements `Material` and its qualification
-	/// evidence is that material's digest.
-	pub fn Qualifies(&self, Material:&Material) -> bool {
-		Material.Address().as_deref() == Some(self.Operation.as_str())
-			&& self.Qualification.Evidence
-				== format!("material:{}", Material.Digest())
-	}
-
 	/// Check that the provider is named, implements a real Operation and is
 	/// qualified for that same Operation.
 	pub fn Check(&self) -> Result<(), String> {
@@ -1206,137 +1273,7 @@ pub fn Providers_Qualified(Providers:&[Provider]) -> Result<(), String> {
 	Ok(())
 }
 
-/// One material's dependency closure: the material name and the external
-/// crates its provider would pull in.
-#[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Closure {
-	/// The material this closure describes.
-	pub Material:String,
-
-	/// The external dependencies of its provider (empty for a pure material).
-	pub Dependencies:Vec<String>,
-}
-
-impl Closure {
-	/// Build a closure record for one material.
-	pub fn New(Material:&str) -> Self {
-		Self { Material:Material.to_string(), ..Self::default() }
-	}
-
-	/// Add one dependency name.
-	pub fn Depend(&mut self, Dependency:&str) -> &mut Self {
-		self.Dependencies.push(Dependency.to_string());
-
-		self
-	}
-
-	/// Check that the material is named and its dependencies are non-empty and
-	/// unique. Which dependencies are admissible is a caller policy, not
-	/// Materia's knowledge.
-	pub fn Check(&self) -> Result<(), String> {
-		if self.Material.is_empty() {
-			return Err(String::from("closure has no material"));
-		}
-
-		let mut Seen = std::collections::BTreeSet::new();
-
-		for Dependency in &self.Dependencies {
-			if Dependency.is_empty() {
-				return Err(format!(
-					"closure for `{}` names an empty dependency",
-					self.Material
-				));
-			}
-
-			if !Seen.insert(Dependency.as_str()) {
-				return Err(format!(
-					"closure for `{}` repeats dependency `{Dependency}`",
-					self.Material
-				));
-			}
-		}
-
-		Ok(())
-	}
-
-	/// The closure's single-line text form.
-	pub fn Text(&self) -> String {
-		format!("{}|{}", self.Material, self.Dependencies.join(","))
-	}
-
-	/// The closure's stable digest over its text form.
-	pub fn Digest(&self) -> crate::Seal::Digest {
-		crate::Seal::Digest_Of(&self.Text())
-	}
-
-	/// Parse a closure from its single-line text form.
-	pub fn Parse(Text:&str) -> Option<Self> {
-		let (Material, Rest) = Text.split_once('|')?;
-
-		let mut Out = Self::New(Material);
-
-		if !Rest.is_empty() {
-			for Each in Rest.split(',') {
-				Out.Depend(Each);
-			}
-		}
-
-		Out.Check().ok()?;
-
-		Some(Out)
-	}
-}
-
-/// Check every material closure is independent and unique.
-pub fn Closures_Independent(Closures:&[Closure]) -> Result<(), String> {
-	let mut Seen = std::collections::BTreeSet::new();
-
-	for Each in Closures {
-		Each.Check()?;
-
-		if !Seen.insert(Each.Material.as_str()) {
-			return Err(format!(
-				"closure for `{}` is declared twice",
-				Each.Material
-			));
-		}
-	}
-
-	Ok(())
-}
-
 /// M1 native interfaces: clock, environment and storage, as traits only.
-/// Check that every material resolves an address and has at least one
-/// qualified provider implementing that Division/Operation.
-pub fn Check_Providers(
-	Materials:&[Material],
-
-	Providers:&[Provider],
-) -> Result<(), String> {
-	Providers_Qualified(Providers)?;
-
-	for Each in Materials {
-		Each.Check()?;
-
-		let Address = Each.Address().ok_or_else(|| {
-			format!("material `{}` has no address", Each.Name)
-		})?;
-
-		let Covered = Providers.iter().any(|Provider| {
-			Provider.Check().is_ok() && Provider.Qualifies(Each)
-		});
-
-		if !Covered {
-			return Err(format!(
-				"material `{}` ({Address}) has no qualified provider",
-				Each.Name
-			));
-		}
-	}
-
-	Ok(())
-}
-
 pub mod Native {
 
 	/// A clock supplied by the host.
