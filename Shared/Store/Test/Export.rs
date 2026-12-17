@@ -371,3 +371,261 @@ fn export_write_accepts_planned_rows_in_a_scratch_store() {
 		);
 	}
 }
+
+/// The planned steps for `Procedure/Export`.
+fn Planned() -> Vec<Store::Export::Type> {
+	let Port = Store::Port::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Procedure/Export")
+		.expect("the export port is declared");
+
+	Store::Export::Plan(&Port, "debug-mountain", "input-abc")
+		.expect("plans the export steps")
+}
+
+#[test]
+fn advance_moves_pending_to_ran_and_records_its_evidence() {
+	let Steps = Planned();
+
+	let Updated = Store::Export::Advance(
+		&Steps,
+		"derive",
+		"Ran",
+		"digest-1",
+		"store export derive",
+		"cargo test -p Store",
+		"r1",
+	)
+	.expect("advances the derive step");
+
+	assert_eq!(Updated.len(), Steps.len(), "the plan keeps its steps");
+
+	let Step = Updated
+		.iter()
+		.find(|Each| Each.Id == "export/derive")
+		.expect("the derive step survives");
+
+	assert_eq!(Step.Outcome, "Ran");
+
+	assert_eq!(Step.Digest, "digest-1");
+
+	assert_eq!(Step.Command, "store export derive");
+
+	assert_eq!(Step.Gate, "cargo test -p Store");
+
+	assert_eq!(Step.Receipt, "r1");
+
+	for Each in &Updated {
+		if Each.Id == "export/derive" {
+			continue;
+		}
+
+		let Before = Steps
+			.iter()
+			.find(|One| One.Id == Each.Id)
+			.expect("every step existed before");
+
+		assert_eq!(Each, Before, "other steps are untouched");
+	}
+}
+
+#[test]
+fn advance_moves_ran_to_settled() {
+	let Steps = Planned();
+
+	let Ran = Store::Export::Advance(
+		&Steps,
+		"settle",
+		"Ran",
+		"digest-1",
+		"cmd",
+		"gate",
+		"r1",
+	)
+	.expect("moves settle to Ran");
+
+	let Settled = Store::Export::Advance(
+		&Ran,
+		"settle",
+		"Settled",
+		"digest-2",
+		"cmd2",
+		"gate2",
+		"r2",
+	)
+	.expect("moves settle to Settled");
+
+	let Step = Settled
+		.iter()
+		.find(|Each| Each.Id == "export/settle")
+		.expect("the settle step survives");
+
+	assert_eq!(Step.Outcome, "Settled");
+
+	assert_eq!(Step.Digest, "digest-2");
+
+	assert_eq!(Step.Receipt, "r2");
+}
+
+#[test]
+fn advance_refuses_an_unknown_hook_by_name() {
+	let Steps = Planned();
+
+	let Fault =
+		Store::Export::Advance(&Steps, "bogus", "Ran", "digest-1", "cmd", "gate", "r1")
+			.unwrap_err();
+
+	assert!(
+		Fault.contains("bogus"),
+		"the refusal must name the hook, got: {Fault}"
+	);
+}
+
+#[test]
+fn advance_refuses_an_invalid_outcome_by_name() {
+	let Steps = Planned();
+
+	let Fault = Store::Export::Advance(
+		&Steps,
+		"derive",
+		"Bogus",
+		"digest-1",
+		"cmd",
+		"gate",
+		"r1",
+	)
+	.unwrap_err();
+
+	assert!(
+		Fault.contains("Bogus"),
+		"the refusal must name the outcome, got: {Fault}"
+	);
+}
+
+#[test]
+fn advance_refuses_a_step_that_is_not_pending() {
+	let Steps = Planned();
+
+	let Ran = Store::Export::Advance(
+		&Steps,
+		"derive",
+		"Ran",
+		"digest-1",
+		"cmd",
+		"gate",
+		"r1",
+	)
+	.expect("moves derive to Ran");
+
+	let Fault = Store::Export::Advance(
+		&Ran,
+		"derive",
+		"Ran",
+		"digest-2",
+		"cmd2",
+		"gate2",
+		"r2",
+	)
+	.unwrap_err();
+
+	assert!(
+		Fault.contains("export/derive") && Fault.contains("Ran"),
+		"the refusal must name the step and outcomes, got: {Fault}"
+	);
+
+	let Pending_Settled = Store::Export::Advance(
+		&Steps,
+		"compile",
+		"Settled",
+		"digest-1",
+		"cmd",
+		"gate",
+		"r1",
+	)
+	.unwrap_err();
+
+	assert!(
+		Pending_Settled.contains("export/compile")
+			&& Pending_Settled.contains("Pending")
+			&& Pending_Settled.contains("Settled"),
+		"a Pending step cannot jump to Settled, got: {Pending_Settled}"
+	);
+}
+
+#[test]
+fn advance_refuses_an_empty_digest_on_ran_or_settled() {
+	let Steps = Planned();
+
+	let Fault =
+		Store::Export::Advance(&Steps, "derive", "Ran", "", "cmd", "gate", "r1")
+			.unwrap_err();
+
+	assert!(
+		Fault.contains("export/derive") && Fault.contains("needs a digest"),
+		"the refusal must name the step and the digest, got: {Fault}"
+	);
+
+	let Ran = Store::Export::Advance(
+		&Steps,
+		"derive",
+		"Ran",
+		"digest-1",
+		"cmd",
+		"gate",
+		"r1",
+	)
+	.expect("moves derive to Ran");
+
+	let Fault =
+		Store::Export::Advance(&Ran, "derive", "Settled", "", "cmd", "gate", "r2")
+			.unwrap_err();
+
+	assert!(
+		Fault.contains("export/derive") && Fault.contains("needs a digest"),
+		"a Settled step also needs a digest, got: {Fault}"
+	);
+}
+
+#[test]
+fn advance_accepts_refused_from_pending_without_a_digest() {
+	let Steps = Planned();
+
+	let Refused = Store::Export::Advance(
+		&Steps,
+		"compile",
+		"Refused",
+		"",
+		"cmd",
+		"gate",
+		"r1",
+	)
+	.expect("a refused step needs no digest");
+
+	let Step = Refused
+		.iter()
+		.find(|Each| Each.Id == "export/compile")
+		.expect("the compile step survives");
+
+	assert_eq!(Step.Outcome, "Refused");
+}
+
+#[test]
+fn handlers_equal_the_non_retire_hooks_of_the_export_port_in_order() {
+	let Port = Store::Port::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Procedure/Export")
+		.expect("the export port is declared");
+
+	let Expected:Vec<&str> = Port
+		.Hooks
+		.iter()
+		.filter(|Each| Each.as_str() != "retire")
+		.map(|Each| Each.as_str())
+		.collect();
+
+	assert_eq!(
+		Store::Export::Handlers,
+		Expected.as_slice(),
+		"Handlers is the non-retire hooks of Procedure/Export in port order"
+	);
+}

@@ -11,6 +11,12 @@
 //! digest over `profile|input|hook`. `Plan_Digest` seals the whole plan as a
 //! digest over each step's `Id|Profile|Digest` joined by `;`.
 //!
+//! `Advance` is the pure transition function over those rows: one hook's
+//! outcome moves its step from `Pending` to `Ran` or `Refused`, and `Ran` to
+//! `Settled`, recording digest, command, gate and receipt. `Handlers` names the
+//! hooks the runner wires - every non-retire hook of `Procedure/Export`, in
+//! port order (`retire` is terminal and has no handler).
+//!
 //! ## Why it exists
 //!
 //! The export procedure is a lifecycle port plus per-hook step records, not a
@@ -25,6 +31,10 @@
 //!   write, naming the outcome.
 //! - `Plan` without a profile: refused, a plan needs one.
 //! - `Plan` on a port whose hooks are only `retire`: refused, naming the port.
+//! - `Advance` on a hook with no step, an outcome outside `Ran`, `Refused` or
+//!   `Settled`, a transition other than `Pending -> Ran|Refused` or
+//!   `Ran -> Settled`, or a `Ran`/`Settled` step without a digest: refused,
+//!   naming the step or outcome.
 
 Family! {
 
@@ -148,4 +158,85 @@ pub fn Plan_Digest(Steps:&[Type]) -> String {
 			.collect::<Vec<_>>()
 			.join(";"),
 	)
+}
+
+/// The hooks the export runner wires: every non-retire hook of
+/// `Procedure/Export`, in port order. `retire` is terminal and has no handler.
+pub const Handlers:&[&str] = &[
+	"resolve", "derive", "compile", "stage", "build", "package", "verify",
+	"settle",
+];
+
+/// Advance one step of the export plan: the pure transition function over
+/// `Export` rows.
+///
+/// ## Why this exists
+///
+/// The runner folds the plan, calls one handler per hook and records what the
+/// handler produced. `Advance` is that record: it finds the step for the hook,
+/// checks the lifecycle transition and stamps the outcome, digest, command,
+/// gate and receipt onto a clone of the plan.
+///
+/// ## What it refuses
+///
+/// - A hook with no step in the plan: refused, naming the hook.
+/// - An outcome outside `Ran`, `Refused` or `Settled`: refused, naming the
+///   outcome.
+/// - A transition other than `Pending -> Ran|Refused` or `Ran -> Settled`:
+///   refused, naming the step id and the current and next outcome.
+/// - A `Ran` or `Settled` step without a digest: refused, naming the step.
+pub fn Advance(
+	Steps:&[Type],
+	Hook:&str,
+	Outcome:&str,
+	Digest:&str,
+	Command:&str,
+	Gate:&str,
+	Receipt:&str,
+) -> Result<Vec<Type>, String> {
+	let Id = format!("export/{Hook}");
+
+	let mut Updated = Steps.to_vec();
+
+	let Some(Step) = Updated.iter_mut().find(|Each| Each.Id == Id) else {
+		return Err(format!("export plan has no step for hook `{Hook}`"));
+	};
+
+	if !matches!(Outcome, "Ran" | "Refused" | "Settled") {
+		return Err(format!(
+			"export step `{}` has unknown outcome `{Outcome}`",
+			Step.Id
+		));
+	}
+
+	let Allowed = match Step.Outcome.as_str() {
+		"Pending" => matches!(Outcome, "Ran" | "Refused"),
+
+		"Ran" => Outcome == "Settled",
+
+		_ => false,
+	};
+
+	if !Allowed {
+		return Err(format!(
+			"export step `{}` cannot move from `{}` to `{Outcome}`",
+			Step.Id, Step.Outcome
+		));
+	}
+
+	if matches!(Outcome, "Ran" | "Settled") && Digest.is_empty() {
+		return Err(format!("step `{}` needs a digest", Step.Id));
+	}
+
+	Step.Outcome = Outcome.to_string();
+
+	Step.Digest = Digest.to_string();
+
+	Step.Command = Command.to_string();
+
+	Step.Gate = Gate.to_string();
+
+	Step.Receipt = Receipt.to_string();
+
+	Ok(Updated)
 }

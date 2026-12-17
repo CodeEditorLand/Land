@@ -195,6 +195,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Port_Has_A_Lifecycle", "Shared/Store::Port", &["Port", "Machine"], "every port names a machine whose transitions use only the port's hooks"),
 
+		("Every_Export_Hook_Has_A_Handler", "Shared/Store::Export", &["Port", "Export"], "every non-retire hook of Procedure/Export has a handler arm in the export runner"),
+
 		("Every_Tool_Names_Tables", "Shared/Store::Tool", &["Tool"], "every tool reads and writes only known tables or families"),
 
 		("Turn_Chain_Consistent", "Shared/Store::Turn", &["Turn"], "each session's Model turns form a contiguous sequence from 1 with recorded input and output digests"),
@@ -1865,6 +1867,59 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					),
 				));
 			}
+		}
+	}
+
+	// Every non-retire hook of Procedure/Export has a handler arm in the
+	// export runner, and no handler names a hook the port does not declare.
+	{
+		let Export_Port = crate::Port::Defaults()
+			.into_iter()
+			.find(|Each| Each.Id == "Procedure/Export");
+
+		match Export_Port {
+			Some(Port) => {
+				for Hook in &Port.Hooks {
+					if Hook.as_str() == "retire" {
+						continue;
+					}
+
+					if !crate::Export::Handlers.contains(&Hook.as_str()) {
+						Out.push(One(
+							"Every_Export_Hook_Has_A_Handler",
+							Hook,
+							"Error",
+							&format!(
+								"export hook `{Hook}` has no handler in \
+								 Export::Handlers"
+							),
+						));
+					}
+				}
+
+				for Handler in crate::Export::Handlers {
+					if !Port.Hooks.iter().any(|Hook| Hook.as_str() == *Handler) {
+						Out.push(One(
+							"Every_Export_Hook_Has_A_Handler",
+							Handler,
+							"Error",
+							&format!(
+								"handler `{Handler}` is not a hook of \
+								 Procedure/Export"
+							),
+						));
+					}
+				}
+			},
+
+			None => {
+				Out.push(One(
+					"Every_Export_Hook_Has_A_Handler",
+					"Procedure/Export",
+					"Error",
+					"Procedure/Export port is not declared",
+				));
+			},
 		}
 	}
 
