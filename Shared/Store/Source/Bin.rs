@@ -954,16 +954,29 @@ fn Consumers(Arguments:&[String]) {
 		Ok(Rows) => {
 			println!("{} consumer(s)", Rows.len());
 
+			let mut Context_Totals:BTreeMap<String, usize> =
+				BTreeMap::new();
+
 			let mut By_Service:BTreeMap<String, BTreeMap<String, usize>> =
 				BTreeMap::new();
 
 			for Row in &Rows {
+				*Context_Totals.entry(Row.Context.clone()).or_default() += 1;
+
 				*By_Service
 					.entry(Row.Service.clone())
 					.or_default()
 					.entry(Row.Context.clone())
 					.or_default() += 1;
 			}
+
+			let Contexts = Context_Totals
+				.iter()
+				.map(|(Context, Count)| format!("{Context}={Count}"))
+				.collect::<Vec<_>>()
+				.join(" ");
+
+			println!("contexts	{Contexts}");
 
 			let mut Ranked:Vec<(String, usize)> = By_Service
 				.iter()
