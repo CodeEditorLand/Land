@@ -252,4 +252,50 @@ L! {
 	shape Require_Anyhow(Value, Message) = quote {
 		(#Value).ok_or_else(|| ::anyhow::anyhow!(#Message))
 	};
+
+	shape Valued_Or(Value, Key, Fallback) =
+		Value |> Key(Key) |> Clone |> Or(Fallback);
+
+	// A field that arrives under two names (camelCase / snake_case, or
+	// PascalCase / camelCase): read the first present, then the second.
+	shape Alias_Option(Value, Primary, Secondary) = quote {
+		(#Value).get(#Primary)
+			.or_else(|| (#Value).get(#Secondary))
+			.and_then(::serde_json::Value::as_str)
+	};
+
+	shape Alias_Text(Value, Primary, Secondary, Fallback) = quote {
+		(#Value).get(#Primary)
+			.or_else(|| (#Value).get(#Secondary))
+			.and_then(::serde_json::Value::as_str)
+			.unwrap_or(#Fallback)
+	};
+
+	shape Alias_Owned(Value, Primary, Secondary, Fallback) = quote {
+		(#Value).get(#Primary)
+			.or_else(|| (#Value).get(#Secondary))
+			.and_then(::serde_json::Value::as_str)
+			.unwrap_or(#Fallback)
+			.to_string()
+	};
+
+	shape Alias_Number(Value, Primary, Secondary, Fallback) = quote {
+		(#Value).get(#Primary)
+			.or_else(|| (#Value).get(#Secondary))
+			.and_then(::serde_json::Value::as_u64)
+			.unwrap_or(#Fallback)
+	};
+
+	shape Alias_Clone(Value, Primary, Secondary) = quote {
+		(#Value).get(#Primary)
+			.or_else(|| (#Value).get(#Secondary))
+			.cloned()
+	};
+
+	shape Alias_Valued(Value, Primary, Secondary, Fallback) = quote {
+		(#Value).get(#Primary)
+			.or_else(|| (#Value).get(#Secondary))
+			.cloned()
+			.unwrap_or(#Fallback)
+	};
 }
