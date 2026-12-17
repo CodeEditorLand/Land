@@ -954,6 +954,10 @@ fn Boundary_Show(Arguments:&[String]) {
 	let Shown:Vec<&Store::Boundary::Type> = Rows
 		.iter()
 		.filter(|Each| match Filter {
+			Some("noschema") => Each.Schemas.is_empty(),
+
+			Some("channels") => !Each.Channels.is_empty(),
+
 			Some(Needle) => Each.Service.contains(Needle),
 
 			None => true,
