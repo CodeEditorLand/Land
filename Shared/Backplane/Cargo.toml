@@ -16,3 +16,11 @@ sha2 = { workspace = true }
 [[test]]
 name = "Round"
 path = "Test/Round.rs"
+
+[[test]]
+name = "Activation"
+path = "Test/Activation.rs"
+
+[[test]]
+name = "Cfg"
+path = "Test/Cfg.rs"
