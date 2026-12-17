@@ -461,9 +461,9 @@ fn Level_All_Depth_Parse_And_Name() {
 
 	assert_eq!(Level::Assemblies.Depth(), 1);
 
-	assert_eq!(Level::Neil.Depth(), 2);
+	assert_eq!(Level::Orchestration.Depth(), 2);
 
-	assert_eq!(Level::Land.Depth(), 3);
+	assert_eq!(Level::Application.Depth(), 3);
 
 	assert_eq!(Level::Products.Depth(), 4);
 

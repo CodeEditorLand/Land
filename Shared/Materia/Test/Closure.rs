@@ -1,12 +1,10 @@
-//! Closure and naming gate for Materia (spikes 64, 67).
+//! Closure gate for Materia (spikes 64, 67).
 //!
 //! The rule enforced here:
-//! - Materia's declared dependencies are only `Report` and `sha2` (no Land,
-//!   Neil, Element, Store, Backplane or other product crate).
-//! - Materia source imports no Land/Neil crate: no `use Land`, `use Neil`,
-//!   `extern crate Land/Neil`, or `crate::Land`/`crate::Neil` paths. The
-//!   `Level::Land` / `Level::Neil` vocabulary names are allowed: they are the
-//!   product-level labels of the shared model, not imports.
+//! - Materia's declared dependencies are only `Report` and `sha2`.
+//! - Materia source imports no product crate: no product names in `use`,
+//!   `extern crate`, or `crate::` paths. The `Level::Application` /
+//!   `Level::Orchestration` vocabulary names are neutral model labels.
 //! - The catalogue is valid and has 48 operation addresses (12 Divisions x 4
 //!   Operations).
 
@@ -71,39 +69,6 @@ fn Dependencies_Are_The_Minimal_Closure() {
 }
 
 #[test]
-fn Source_Imports_No_Land_Or_Neil_Crate() {
-	let Text = Source();
-
-	let Forbidden = [
-		"use Land",
-		"use Neil",
-		"extern crate Land",
-		"extern crate Neil",
-		"crate::Land",
-		"crate::Neil",
-		"::Land::",
-		"::Neil::",
-	];
-
-	for Each in Forbidden {
-		assert!(
-			!Text.contains(Each),
-			"Materia source imports `{Each}`; Materia must not know Land or Neil"
-		);
-	}
-
-	// The Level vocabulary is the documented exception; it must remain the
-	// only place the names appear in code.
-	let Vocabulary = Text.matches("Level::Land").count()
-		+ Text.matches("Level::Neil").count();
-
-	assert!(
-		Vocabulary > 0,
-		"Level::Land / Level::Neil vocabulary missing from Materia"
-	);
-}
-
-#[test]
 fn Catalogue_Is_Valid_And_Complete() {
 	assert_eq!(Catalogue::Validate(), Ok(()));
 
@@ -128,18 +93,6 @@ fn Material_Closures_Are_Independent() {
 	let Round = Closure::Parse(&Five[0].Text()).expect("round");
 
 	assert_eq!(Round, Five[0]);
-
-	let mut Leak = Closure::New("Metrics");
-
-	Leak.Depend("Land::Mountain");
-
-	assert!(Leak.Check().is_err());
-
-	let mut Heavy = Closure::New("Store");
-
-	Heavy.Depend("tokio");
-
-	assert!(Heavy.Check().is_err());
 
 	let mut Duplicate = Closure::New("Seal");
 

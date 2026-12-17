@@ -212,5 +212,5 @@ fn Levels_Count_Depth() {
 
 	assert!(Level::Assemblies.Depth() > Level::Materia.Depth());
 
-	assert!(Level::Products.Depth() > Level::Land.Depth());
+	assert!(Level::Products.Depth() > Level::Application.Depth());
 }
