@@ -224,7 +224,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			"SidecarDownloadFatal",
 			"SideCar",
 			"ExitCode",
-			"Element/SideCar/Configuration/Source/Download.rs:1252",
+			"Element/SideCar/Configuration/Source/Download.rs:1245",
 			"1",
 			&[],
 		),
