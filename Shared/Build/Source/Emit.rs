@@ -118,12 +118,7 @@ macro_rules! Emit_Registry {
 	};
 }
 
-Emit_Registry!(
-	Emit_Command_Registry,
-	Command,
-	Command_Registry,
-	"Commands.rs"
-);
+Emit_Registry!(Emit_Command_Registry, Command, Command_Registry, "Commands.rs");
 
 /// Emit the route registration from the stored route rows and active rails.
 pub fn Emit_Route_Registration(
@@ -170,19 +165,9 @@ pub fn Emit_Route_Registration(
 	Ok(())
 }
 
-Emit_Registry!(
-	Emit_Terminals,
-	Terminal,
-	Terminal_Registry,
-	"Terminals.rs"
-);
+Emit_Registry!(Emit_Terminals, Terminal, Terminal_Registry, "Terminals.rs");
 
-Emit_Registry!(
-	Emit_Service_Registry,
-	Service,
-	Service_Registry,
-	"Services.rs"
-);
+Emit_Registry!(Emit_Service_Registry, Service, Service_Registry, "Services.rs");
 
 Emit_Registry!(
 	Emit_Boundary_Registry,
@@ -191,19 +176,9 @@ Emit_Registry!(
 	"Boundaries.rs"
 );
 
-Emit_Registry!(
-	Emit_Channel_Registry,
-	Channel,
-	Channel_Registry,
-	"Channels.rs"
-);
+Emit_Registry!(Emit_Channel_Registry, Channel, Channel_Registry, "Channels.rs");
 
-Emit_Registry!(
-	Emit_Proxy_Registry,
-	Proxy,
-	Proxy_Registry,
-	"Proxies.rs"
-);
+Emit_Registry!(Emit_Proxy_Registry, Proxy, Proxy_Registry, "Proxies.rs");
 
 Emit_Registry!(
 	Emit_ExtensionPoint_Registry,

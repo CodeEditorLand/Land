@@ -82,9 +82,13 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		for (Field, Value) in [
 			("Id", &Each.Id),
+
 			("Element", &Each.Element),
+
 			("Kind", &Each.Kind),
+
 			("Cause", &Each.Cause),
+
 			("Retire", &Each.Retire),
 		] {
 			if Value.is_empty() {
@@ -98,6 +102,7 @@ Family! {
 			Other => {
 				return Err(format!(
 					"workaround {} has unknown kind `{Other}`",
+
 					Each.Id
 				));
 			},
@@ -109,6 +114,7 @@ Family! {
 			Other => {
 				return Err(format!(
 					"workaround {} has unknown status `{Other}`",
+
 					Each.Id
 				));
 			},

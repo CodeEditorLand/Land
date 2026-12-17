@@ -69,9 +69,13 @@ Family! {
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty()
+
 			|| Each.Module.is_empty()
+
 			|| Each.Table.is_empty()
+
 			|| Each.Reducer.is_empty()
+
 		{
 			return Err(String::from(
 				"a hook needs an id, a module, a table and a reducer",
@@ -81,6 +85,7 @@ Family! {
 		if Each.Phase != "Before" && Each.Phase != "After" {
 			return Err(format!(
 				"a hook phase is Before or After (got `{}`)",
+
 				Each.Phase
 			));
 		}
@@ -88,6 +93,7 @@ Family! {
 		if Each.Event != "Write" && Each.Event != "Commit" {
 			return Err(format!(
 				"a hook event is Write or Commit (got `{}`)",
+
 				Each.Event
 			));
 		}
@@ -150,7 +156,8 @@ pub fn Dispatch(
 	let Outcome = Hooks
 		.into_iter()
 		.map(|Each| {
-			crate::Reducer::Run(Store, &Each.Reducer).map(|Text| (Each.Id, Text))
+			crate::Reducer::Run(Store, &Each.Reducer)
+				.map(|Text| (Each.Id, Text))
 		})
 		.collect::<Result<Vec<_>, _>>();
 

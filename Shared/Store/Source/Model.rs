@@ -37,15 +37,20 @@ use crate::{Receipt, Requirement};
 /// the projection title the requirements and the Model file use.
 #[macro_export]
 macro_rules! Projection {
+
 	(
 		$Name:ident,
+
 		$Title:literal,
+
 		$Rows:path,
+
 		[$(($Header:literal, $Template:literal)),+ $(,)?]
 	) => {
 		/// Render this projection from the store rows.
 		pub fn $Name(
 			Store:&std::path::Path,
+
 			Revision:&str,
 		) -> Result<String, String> {
 			const PLAN:$crate::Model::Plan = $crate::Model::Plan {

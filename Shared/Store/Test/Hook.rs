@@ -5,10 +5,8 @@ use std::path::PathBuf;
 use Store::Hook;
 
 fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir().join(format!(
-		"land-store-hook-{Name}-{}.redb",
-		std::process::id()
-	));
+	let At = std::env::temp_dir()
+		.join(format!("land-store-hook-{Name}-{}.redb", std::process::id()));
 
 	let _ = std::fs::remove_file(&At);
 
@@ -17,12 +15,18 @@ fn Scratch(Name:&str) -> PathBuf {
 
 fn Row(Id:&str, Order:u32) -> Hook::Type {
 	Hook::Type {
-		Id: Id.to_string(),
-		Module: "Store".to_string(),
-		Table: "Host_Entry".to_string(),
-		Phase: "After".to_string(),
-		Event: "Write".to_string(),
-		Reducer: "Keys::Collect".to_string(),
+		Id:Id.to_string(),
+
+		Module:"Store".to_string(),
+
+		Table:"Host_Entry".to_string(),
+
+		Phase:"After".to_string(),
+
+		Event:"Write".to_string(),
+
+		Reducer:"Keys::Collect".to_string(),
+
 		Order,
 	}
 }
@@ -66,10 +70,10 @@ fn a_write_runs_the_attached_reducer() {
 	Store::HostEntry::Write(
 		&At,
 		&[Store::HostEntry::Type {
-			Host: "Tauri".to_string(),
-			From: "a".to_string(),
-			To: "b".to_string(),
-			Mode: "Disk".to_string(),
+			Host:"Tauri".to_string(),
+			From:"a".to_string(),
+			To:"b".to_string(),
+			Mode:"Disk".to_string(),
 		}],
 	)
 	.expect("write host entry");
