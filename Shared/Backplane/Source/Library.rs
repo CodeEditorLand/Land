@@ -1506,6 +1506,33 @@ macro_rules! Routes {
 	};
 }
 
+/// One row per variant derives a variant -> literal getter.
+///
+/// `Names! { Enum: Word, Get: Name, Rows: { Kind => "kind", Repository =>
+/// "repo" } }` emits `impl Word { pub fn Name(&self) -> &'static str { match
+/// self { Self::Kind { .. } => "kind", Self::Repository { .. } => "repo" } }
+/// }`. The literal is explicit in the row, so exceptions and case transforms
+/// stay rows; `Self::$V { .. }` matches unit and payload variants alike, and
+/// row order is kept as written.
+#[macro_export]
+macro_rules! Names {
+	(
+		Enum: $Enum:ident,
+
+		Get: $Get:ident,
+
+		Rows: { $($V:ident => $s:literal),* $(,)? } $(,)?
+	) => {
+		impl $Enum {
+			pub fn $Get(&self) -> &'static str {
+				match self {
+					$(Self::$V { .. } => $s,)*
+				}
+			}
+		}
+	};
+}
+
 /// Declare one Element's Materia assembly: its materials, requires/provides
 /// keys, and the folded Backplane graph. One macro keeps every Element's
 /// assembly file to its declaration instead of a copy of the same functions.
