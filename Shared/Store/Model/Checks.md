@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `321cdbd7b7e28f197d5a983f3abde547c9024caefcdf281ee1cc452c14011b70`
+digest: `445e836969377a6eaaf0ac6c003715b65c9b5b085876e00b4d2422a3a6c7bc84`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -32,6 +32,7 @@ digest: `321cdbd7b7e28f197d5a983f3abde547c9024caefcdf281ee1cc452c14011b70`
 | `Every_Evaluator_Is_A_Check` | `Shared/Store::Check` | `Error` | every evaluator in Check::Run belongs to a declared check id |
 | `Every_Event_Names_A_StateFamily` | `Shared/Store::Event` | `Error` | every event names a service and a module and is an onDid\*/onWill\* member |
 | `Every_Exit_Is_Modelled` | `Shared/Store::Terminal` | `Error` | every exit-shaped call site in Mountain, Cocoon and SideCar resolves to a Terminal row at path:line |
+| `Every_Export_Hook_Has_A_Handler` | `Shared/Store::Export` | `Error` | every non-retire hook of Procedure/Export has a handler arm in the export runner |
 | `Every_Extension_Point_Is_Modelled` | `Shared/Store::ExtensionPoint` | `Error` | every extensionPoint declaration in the pinned source resolves to an ExtensionPoint row at module:line |
 | `Every_Family_Has_A_Consistent_Check` | `Shared/Store::Family` | `Error` | every declared family has a derived consistent check in the Check table |
 | `Every_Family_Has_A_Digest` | `Shared/Store::Family` | `Error` | every non-empty family records Metadata/&lt;Family>/digest equal to its table digest |
