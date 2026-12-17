@@ -237,6 +237,10 @@ pub const Requirement:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Channel:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Channel");
 
+/// One service referrer: service row key, symbol, referrer module, context.
+pub const Consumer:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Consumer");
+
 /// A substitutable service: decorator id, symbol, module, side, dependents.
 ///
 /// The table's key **follows the derivation, not this comment**: each record's

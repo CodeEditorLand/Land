@@ -358,6 +358,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Mined::Descriptor(),
 		crate::Host::Descriptor(),
 		crate::HostEntry::Descriptor(),
+		crate::Consumer::Descriptor(),
 	]
 }
 

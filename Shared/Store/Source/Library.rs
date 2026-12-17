@@ -73,6 +73,8 @@ pub mod Host;
 
 pub mod HostEntry;
 
+pub mod Consumer;
+
 pub mod Cascade;
 
 pub mod Check;

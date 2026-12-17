@@ -130,6 +130,8 @@ pub const None_Reference:&[(&str, &str)] = &[
 	("Step", "store-internal; procedure step of a port"),
 	("Host", "store-internal; host adapter of a dispersion"),
 	("Host_Entry", "store-internal; artefact placement of a host adapter"),
+
+	("Consumer", "store-internal; referrer of a service symbol derived by Rest facts"),
 	("Event", "scanned from source by Rest facts"),
 	("ExtensionPoint", "scanned from source by Rest facts"),
 	("Keybinding", "scanned from source by Rest facts"),

@@ -1,0 +1,106 @@
+//! The consumer graph family: service referrers recorded as rows.
+//!
+//! ## What this is
+//!
+//! `Consumer` rows: `{ Service, Symbol, Module, Context }`, keyed by
+//! `Service/Module`. The test writes one row, reads it back, pins the key and
+//! checks that a row without a service or a module is refused at write.
+//!
+//! ## What it refuses
+//!
+//! - A row without a service or a module: refused at write.
+
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals,
+	dead_code,
+	unused_imports,
+	unused_variables,
+	unused_assignments
+)]
+
+use std::path::PathBuf;
+
+struct Fixture {
+	Root:PathBuf,
+}
+
+impl Fixture {
+	fn New(Name:&str) -> Self {
+		let Root = std::env::temp_dir()
+			.join(format!("store-consumer-{Name}-{}", std::process::id()));
+
+		let _ = std::fs::remove_dir_all(&Root);
+
+		std::fs::create_dir_all(&Root).expect("scratch directory");
+
+		Self { Root }
+	}
+
+	fn Store(&self) -> PathBuf { self.Root.join("Knowledge.redb") }
+}
+
+impl Drop for Fixture {
+	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
+}
+
+fn Row(Service:&str, Symbol:&str, Module:&str, Context:&str) -> Store::Consumer::Type {
+	Store::Consumer::Type {
+		Service:String::from(Service),
+
+		Symbol:String::from(Symbol),
+
+		Module:String::from(Module),
+
+		Context:String::from(Context),
+	}
+}
+
+#[test]
+fn consumers_round_trip_and_refuse_a_missing_service_or_module() {
+	let Fixture = Fixture::New("round");
+
+	let Store = Fixture.Store();
+
+	let One = Row(
+		"IThing@vs/platform/thing/common/thing.ts",
+		"IThing",
+		"vs/workbench/contrib/a/browser/a.ts",
+		"browser/common",
+	);
+
+	assert_eq!(
+		One.Key(),
+		"IThing@vs/platform/thing/common/thing.ts/vs/workbench/contrib/a/browser/a.ts"
+	);
+
+	Store::Consumer::Write(&Store, &[One.clone()])
+		.expect("writes the consumer");
+
+	let Rows = Store::Consumer::Read(&Store).expect("reads consumers");
+
+	assert_eq!(Rows, vec![One.clone()]);
+
+	let No_Service = Store::Consumer::Type {
+		Service:String::new(),
+
+		..One.clone()
+	};
+
+	assert!(
+		Store::Consumer::Write(&Store, &[No_Service]).is_err(),
+		"a consumer needs a service"
+	);
+
+	let No_Module = Store::Consumer::Type {
+		Module:String::new(),
+
+		..One.clone()
+	};
+
+	assert!(
+		Store::Consumer::Write(&Store, &[No_Module]).is_err(),
+		"a consumer needs a module"
+	);
+}
