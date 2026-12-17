@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `895a63d14d9dda48096d6033d4f7e80fe9fd6d76e41a94d77de39c48ec469435`
+digest: `e073a2575080de64a10adb848385742190dd8041b3935f788a28343953ba3478`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -40,6 +40,7 @@ digest: `895a63d14d9dda48096d6033d4f7e80fe9fd6d76e41a94d77de39c48ec469435`
 | `Every_Family_Is_Converted` | `Shared/Store::Family` | `Error` | no Store family module hand-rolls Write/Read outside Family! |
 | `Every_Host_Entry_Points_At_An_Artefact` | `Shared/Store::Host_Entry` | `Error` | every host entry's source address exists under the Land root |
 | `Every_Host_Has_An_Entry` | `Shared/Store::Host` | `Error` | every host adapter declares at least one entry |
+| `Every_Infer_Hook_Has_A_Handler` | `Shared/Store::Procedure` | `Error` | every non-retire hook of Procedure/Infer has a handler in Procedure::Infer_Handlers |
 | `Every_Keybinding_Is_Modelled` | `Shared/Store::Keybinding` | `Error` | every Keybinding row names a module in the pinned source and a line within it |
 | `Every_Landed_Edit_Is_A_Row` | `Shared/Store::Change` | `Error` | every change row names a path, a 64-hex after digest and a date |
 | `Every_Menu_Is_Modelled` | `Shared/Store::Menu` | `Error` | every Menu row names a module in the pinned source and a line within it |
