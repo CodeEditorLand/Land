@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `e073a2575080de64a10adb848385742190dd8041b3935f788a28343953ba3478`
+digest: `6717e41ee05b8e97b716dc0878d347605732c29fc7620fdbb60d473059c7da7f`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -16,6 +16,7 @@ digest: `e073a2575080de64a10adb848385742190dd8041b3935f788a28343953ba3478`
 | `Check_Consistent` | `Shared/Store::Check` | `Error` | the Check table equals Check::Defaults() ids |
 | `Composition_Consistent` | `Shared/Store::Composition` | `Error` | every composition has an id and capabilities or roots, and names existing capabilities |
 | `Constraint_Consistent` | `Shared/Store::Constraint` | `Error` | every constraint record has an id and host; no id is both required and forbidden |
+| `Consumer_Consistent` | `Shared/Store::Consumer` | `Error` | every consumer names its service, symbol, module and context |
 | `Corpus_Redacted` | `Shared/Store::Turn` | `Error` | no recorded turn carries a personal path (/Users/, /home/) in its args or output |
 | `Decision_Consistent` | `Shared/Store::Decision` | `Error` | every decision names its id, subject, kind, why and gate |
 | `Delta_Consistent` | `Shared/Store::Delta` | `Error` | every delta names a state and advances its version |

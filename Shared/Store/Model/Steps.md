@@ -3,14 +3,14 @@
 # Store - Steps
 
 revision: `working-tree`
-digest: `4dd5036bf4c9d008311b9624079919d6889f3125876d804a68414b9cce0e08d1`
+digest: `75cee0401190ad5f6ddc53b95174afc92ae90eb6d1ebc37ab509be1aeaf5c43a`
 
 | Id | Procedure | Profile | Input | Digest | Command | Gate | Outcome | Receipt |
 |---|---|---|---|---|---|---|---|---|
-| `Procedure/Infer/extract` | `Procedure/Infer` | `Infer` | `working-tree` | `7d4fe9a526728db72a6925990d28a86539c0225f7f5c36b68168514ce33e7971` | `Store::Keys::Collect` | fact tables readable | `Ran` | - |
-| `Procedure/Infer/lower` | `Procedure/Infer` | `Infer` | `working-tree` | - | - | - | `Refused` | - |
-| `Procedure/Infer/parse` | `Procedure/Infer` | `Infer` | `working-tree` | `2ffb9f309c4e787a7e78d195a5d85f06d598bc6d0821fa12486df5ca320b69ba` | Rest facts | Rest facts exited 0 | `Ran` | - |
-| `Procedure/Infer/project` | `Procedure/Infer` | `Infer` | `working-tree` | `31a21caec6046173601d9e2ca50b7fca956198f8436ba509c74948b9e84affd6` | - | - | `Pending` | - |
-| `Procedure/Infer/scan` | `Procedure/Infer` | `Infer` | `working-tree` | `376e1a993006130bcd52639b7a9e5ab37dae68737768a0ff058c6423b49058bd` | Rest facts scan | upstream present | `Ran` | - |
-| `Procedure/Infer/settle` | `Procedure/Infer` | `Infer` | `working-tree` | `a1c673b7858ca3cbb4f2905e0d0304588dd9fbe0e81cf659ecd034db259f2c2b` | - | - | `Pending` | - |
-| `Procedure/Infer/verify` | `Procedure/Infer` | `Infer` | `working-tree` | `70c8cd7f867fdc7cdaf9456a97aaf21b58f9502de27d84d64f2711532bd95cf0` | - | - | `Pending` | - |
+| `Procedure/Infer/extract` | `Procedure/Infer` | `Infer` | `working-tree` | `7d4fe9a526728db72a6925990d28a86539c0225f7f5c36b68168514ce33e7971` | `Store::Keys::Collect` | fact tables readable | `Settled` | `infer-5b1dba71c871` |
+| `Procedure/Infer/lower` | `Procedure/Infer` | `Infer` | `working-tree` | `e4bcde32bf45a656a9c0eae905dbcd51bc1984e8e4e57375a4c4f4a83912a8be` | Derive::Run + Store::Plan::Ingest | plan Editor ingested | `Settled` | `infer-5b1dba71c871` |
+| `Procedure/Infer/parse` | `Procedure/Infer` | `Infer` | `working-tree` | `2ffb9f309c4e787a7e78d195a5d85f06d598bc6d0821fa12486df5ca320b69ba` | Rest facts | Rest facts exited 0 | `Settled` | `infer-5b1dba71c871` |
+| `Procedure/Infer/project` | `Procedure/Infer` | `Infer` | `working-tree` | `363271c65f3dc02e0ae87a7040024d8618b28ca556a6d4ca73d7b8d438f3216d` | Rest model | Rest model exited 0 | `Settled` | `infer-5b1dba71c871` |
+| `Procedure/Infer/scan` | `Procedure/Infer` | `Infer` | `working-tree` | `376e1a993006130bcd52639b7a9e5ab37dae68737768a0ff058c6423b49058bd` | Rest facts scan | upstream present | `Settled` | `infer-5b1dba71c871` |
+| `Procedure/Infer/settle` | `Procedure/Infer` | `Infer` | `working-tree` | `e67b8e141c956539e606d6e7d6de85e070e068d12348f40eec1b1bc6ff416e60` | `Infer::Settle` | `Every_Settled_Step_Has_A_Receipt` | `Settled` | `infer-5b1dba71c871` |
+| `Procedure/Infer/verify` | `Procedure/Infer` | `Infer` | `working-tree` | `7862fbc407f9888dfc2140f67e54d66144ec6ed51e28544c6928ac2a6f357020` | `Store::Check::Run` | 0 diagnostics | `Settled` | `infer-5b1dba71c871` |
