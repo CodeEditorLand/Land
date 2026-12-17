@@ -175,7 +175,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			"Mountain",
 			"Shutdown",
 			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/UI/\
-			 LifecycleRequestShutdown.rs:7",
+			 LifecycleRequestShutdown.rs:16",
 			"0",
 			Steps,
 		),
