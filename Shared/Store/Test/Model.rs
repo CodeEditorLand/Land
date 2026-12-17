@@ -508,6 +508,7 @@ fn the_store_requirements_projection_is_current() {
 			Store::FactKind::Descriptor(),
 			Store::Mined::Descriptor(),
 			Store::Port::Descriptor(),
+			Store::Step::Descriptor(),
 			Store::Constraint::Descriptor(),
 			Store::Boundary::Descriptor(),
 			Store::Host::Descriptor(),

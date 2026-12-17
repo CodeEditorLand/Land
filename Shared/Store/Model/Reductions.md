@@ -3,7 +3,7 @@
 # Store - Reductions
 
 revision: `working-tree`
-digest: `a5299a3d22d8201beb43637dd263548cf10365273f0da8d5323cac16f0939e8c`
+digest: `057c8f360e3b2eaa02f360435961e2f8ae0afba2c6362ebc95da4815bde6eb80`
 
 | Reducer | Seq | Output_Digest | Touches |
 |---|---:|---|---|
@@ -12,6 +12,7 @@ digest: `a5299a3d22d8201beb43637dd263548cf10365273f0da8d5323cac16f0939e8c`
 | `Check::Run` | 2 | `f6afaa1edd1ef2aadc206f863190df36227a4c66f4d8c5ac7c1974c009377d7d` | - |
 | `Check::Run` | 3 | `8f64707742773479f4ecf90a46f00c7c305856e229a594e051fb2438c504f8e3` | - |
 | `Check::Run` | 4 | `8809bd81eee0360a30268eeef6b3557d32104e7636a8d60128e9d311ad066cf9` | - |
+| `Check::Run` | 5 | `a0293d2b77072eb84e0b70eca7f55c9ffda3f91d8f9c36429d83576a3da4407a` | - |
 | `Feature::Derive` | 1 | `91d982f459a1a32dd1f4d0e95991f51e274ac74c263055860ef95feec31cdca8` | - |
 | `Feature::Derive` | 2 | `3f96e5d5925f91edbc48a02827fdd43b05dd7b63cc9aaaabd02ccb1984de73af` | - |
 | `Feature::Derive` | 3 | `02a8e9063bf84310dd0961bf37f944924b42b7b4e1fa5a0a61ea461c300d5e77` | - |
@@ -44,6 +45,10 @@ digest: `a5299a3d22d8201beb43637dd263548cf10365273f0da8d5323cac16f0939e8c`
 | `Keys::Collect` | 32 | `1b554c15caf711cae8f8d381296c9c618c292ce5faf0806c0ae6ac0144decd88` | - |
 | `Keys::Collect` | 33 | `cda921f8bc6112354aaebf0d9bb7f70f7ddda294a0d86fdc7e03b718854562db` | - |
 | `Keys::Collect` | 34 | `b56e03fbf70a1dc4a7f536267ed8522853d14da1598e7e6fe4155fb07317e1b0` | - |
+| `Keys::Collect` | 35 | `d6b67935cb7325c682b7ad36d9513ec14423ed01363badb407a784cd6b16d92c` | - |
+| `Keys::Collect` | 36 | `ed9d0f545224aff9b480ab47d0bd7d79158f848e5de3aa9ee4ff8977e1e5776a` | - |
+| `Keys::Collect` | 37 | `d6b67935cb7325c682b7ad36d9513ec14423ed01363badb407a784cd6b16d92c` | - |
+| `Keys::Collect` | 38 | `ed9d0f545224aff9b480ab47d0bd7d79158f848e5de3aa9ee4ff8977e1e5776a` | - |
 | `Keys::Collect` | 4 | `d7411cac6dbc82313636cb7b0fea2d72d74c8a374d68af8e9d0035e4cac1bbe0` | - |
 | `Keys::Collect` | 5 | `a94567bd946d6ec15a770df3c8a976988a5ee8fd91b3e5f4b40b87df005db425` | - |
 | `Keys::Collect` | 6 | `53ed359a7433d024d65e30ce7e04c758552ab1d43001d6cba8edaf92cf1d9255` | - |
@@ -65,5 +70,6 @@ digest: `a5299a3d22d8201beb43637dd263548cf10365273f0da8d5323cac16f0939e8c`
 | `Rail::Reduce` | 6 | `e1f5e4765f8c550acde92a08600b52701372ce88297304b0fdc3dc8d8e0a931b` | Capability/CommandRelay#6, Capability/Files#4, Capability/Window#6, Route/workbench.action.closeActiveEditor#6 |
 | `Rail::Reduce` | 7 | `4eb8d2b806cbdec62c9a6b24a579b8ea47e35f0b842851252ba880d09644507d` | - |
 | `Selection::Derive` | 1 | `1567b385f8ba43cb6b4a673b6b2fee51c8efebc8dd3acab2c173b1ebcd0d0c6f` | - |
+| `Selection::Derive` | 2 | `4a98a71712a6c56bc3cc1fa36b88842412b65bbec545cc0b9d05db5613524b64` | - |
 | `Subscription::Derive` | 1 | `5900c5bcfce76c370492e90cdf6b972eeb817c1255d2257fb92a380969db2a54` | - |
 | `Tree::Derive` | 1 | `5e4e62f64d6a16585c8cbcfa0a2dfe7095cbf1c4b70bb595054a8aae0d98862b` | - |
