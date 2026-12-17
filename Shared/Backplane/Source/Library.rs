@@ -1368,20 +1368,22 @@ macro_rules! Keyed {
 /// `Lookup! { Match: Key, Rows: { "a" => "value", "b" | "c" => "other" },
 /// Fallback: "default" }` emits `match Key { "a" => "value", "b" | "c" =>
 /// "other", _ => "default" }`. Rows carry or-patterns (`$Pat:pat` accepts
-/// top-level or-patterns in edition 2021); row order is kept as written.
+/// top-level or-patterns in edition 2021) and optional outer attributes
+/// (`#[cfg(...)]` on a gated row, emitted verbatim on the arm); row order is
+/// kept as written.
 #[macro_export]
 macro_rules! Lookup {
 	(
 		Match: $Key:expr,
 
 		Rows: {
-			$($Pat:pat => $Rhs:expr),* $(,)?
+			$( $(#[$Attr:meta])* $Pat:pat => $Rhs:expr ),* $(,)?
 		},
 
 		Fallback: $Fallback:expr $(,)?
 	) => {
 		match $Key {
-			$($Pat => $Rhs,)*
+			$($(#[$Attr])* $Pat => $Rhs,)*
 			_ => $Fallback,
 		}
 	};

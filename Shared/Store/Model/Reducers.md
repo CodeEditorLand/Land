@@ -3,7 +3,7 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `1ec559d7d338d9953c8673480332ab71ea2310fa8f1fe70b57e143e23d9d97c7`
+digest: `9d9859b72f33e6c45a6cc9a2536c71ff95d5a5237a4588fd24d081cb4444c4e6`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
@@ -17,6 +17,6 @@ digest: `1ec559d7d338d9953c8673480332ab71ea2310fa8f1fe70b57e143e23d9d97c7`
 | `Rail::Reduce` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection` | `Rail,Touch,Reduction` |
 | `Rest/Model` | `Rest` | `Derive` | `Service,Channel,Schema,Proxy,Condition,Command` | `Requirement,Receipt,Model` |
 | `Rest/Scan` | `Rest` | `Derive` | `Source` | `Service,Channel,Schema,Proxy,Condition,Command` |
-| `Selection::Derive` | `Store` | `Reduce` | `Desired,Composition,Capability` | `Selection` |
+| `Selection::Derive` | `Store` | `Reduce` | `Constraint,Composition,Capability` | `Selection` |
 | `Subscription::Derive` | `Store` | `Reduce` | `Capability` | `Subscription` |
 | `Tree::Derive` | `Store` | `Reduce` | `Service,Channel,Proxy,Schema,Command,Condition,Event,StateFamily,Keybinding,ExtensionPoint,Menu` | `Tree` |

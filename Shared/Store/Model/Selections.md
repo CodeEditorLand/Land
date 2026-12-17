@@ -3,8 +3,8 @@
 # Store - Selections
 
 revision: `working-tree`
-digest: `535ced88b05d2a405013160c3dfb7a12196473273ac060ba23c7b3b526344d7f`
+digest: `c650b708404a950d25db1dcea3701320f2c87c5cb2f2234d8c8de125f3d14bf0`
 
-| Id | Composition | Destination |
+| Id | Composition | Host |
 |---|---|---|
 | `Active` | `Desktop+Sky` | `Desktop` |

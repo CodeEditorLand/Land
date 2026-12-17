@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `eae9cad6f4ac5086c8961b55ffc6e3b538398bfc46a06a12cd659bed6811d647`
+digest: `321cdbd7b7e28f197d5a983f3abde547c9024caefcdf281ee1cc452c14011b70`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -15,10 +15,10 @@ digest: `eae9cad6f4ac5086c8961b55ffc6e3b538398bfc46a06a12cd659bed6811d647`
 | `Capability_Consistent` | `Shared/Store::Capability` | `Error` | every capability has an id and provider; a compiled capability has a feature name and tokens |
 | `Check_Consistent` | `Shared/Store::Check` | `Error` | the Check table equals Check::Defaults() ids |
 | `Composition_Consistent` | `Shared/Store::Composition` | `Error` | every composition has an id and capabilities or roots, and names existing capabilities |
+| `Constraint_Consistent` | `Shared/Store::Constraint` | `Error` | every constraint record has an id and host; no id is both required and forbidden |
 | `Corpus_Redacted` | `Shared/Store::Turn` | `Error` | no recorded turn carries a personal path (/Users/, /home/) in its args or output |
 | `Decision_Consistent` | `Shared/Store::Decision` | `Error` | every decision names its id, subject, kind, why and gate |
 | `Delta_Consistent` | `Shared/Store::Delta` | `Error` | every delta names a state and advances its version |
-| `Desired_Consistent` | `Shared/Store::Desired` | `Error` | every desired record has an id and host; no id is both required and forbidden |
 | `Element_Changes_Projection_Current` | `Shared/Store::Projector` | `Error` | every Element with a Model directory has a Model/Changes.md headed for that Element |
 | `Env_Consistent` | `Shared/Store::Env` | `Error` | every env key names a key, its profiles, a reader and a verdict |
 | `Error_Consistent` | `Shared/Store::Error` | `Error` | every error contract has id, boundary, kind, code, when, recovery and gate |
