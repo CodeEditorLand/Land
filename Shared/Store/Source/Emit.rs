@@ -1036,25 +1036,34 @@ Registry! {
 
 Registry! {
 	Requirement_Registry,
-
 	Requirement_Template,
-
 	"Requirements",
-
 	Requirement,
-
 	Known,
-
 	(&str, &str, &str, &str),
-
 	(
 		|Each:&crate::Requirement::Type| Each.Id.clone(),
-
 		|Each:&crate::Requirement::Type| Each.Element.clone(),
-
 		|Each:&crate::Requirement::Type| Each.Gate.clone(),
-
 		|Each:&crate::Requirement::Type| Each.Status.clone()
+	)
+}
+
+Registry! {
+	Hook_Registry,
+	Hook_Template,
+	"Hooks",
+	Hook,
+	Known,
+	(&str, &str, &str, &str, &str, &str, u32),
+	(
+		|Each:&crate::Hook::Type| Each.Id.clone(),
+		|Each:&crate::Hook::Type| Each.Module.clone(),
+		|Each:&crate::Hook::Type| Each.Table.clone(),
+		|Each:&crate::Hook::Type| Each.Phase.clone(),
+		|Each:&crate::Hook::Type| Each.Event.clone(),
+		|Each:&crate::Hook::Type| Each.Reducer.clone(),
+		|Each:&crate::Hook::Type| Each.Order
 	)
 }
 
