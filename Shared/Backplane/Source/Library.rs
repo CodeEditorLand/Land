@@ -563,6 +563,8 @@ pub fn Assembly_Graph(
 	Requires:&[String],
 
 	Provides:&[String],
+
+	Providers:&[(String, String)],
 ) -> Result<Backplane, Fold_Error> {
 
 	let mut Nodes = vec![Node::Assembly(Assembly.to_string())];
@@ -578,6 +580,26 @@ pub fn Assembly_Graph(
 			Edge::Uses,
 
 			Node::Material(Each.clone()),
+		));
+	}
+
+	for (Provider, Material) in Providers {
+		Nodes.push(Node::Provider(Provider.clone()));
+
+		Connections.push(Connection::New(
+			Node::Assembly(Assembly.to_string()),
+
+			Edge::Uses,
+
+			Node::Provider(Provider.clone()),
+		));
+
+		Connections.push(Connection::New(
+			Node::Provider(Provider.clone()),
+
+			Edge::Provides,
+
+			Node::Material(Material.clone()),
 		));
 	}
 
@@ -1489,7 +1511,7 @@ macro_rules! Element_Assembly {
 		Name: $Name:literal,
 		Materials: [ $( ( $Material:literal, $Division:ident, $Operation:literal, $Input:literal, $Output:literal ) ),* $(,)? ],
 		Requires: [ $($Require:literal),* $(,)? ],
-		Provides: [ $($Provide:literal),* $(,)? ]
+		Provides: [ $($Provide:literal),* $(,)? ] $(,)?
 	) => {
 		/// The materials this Element implements.
 		pub fn Materials() -> Vec<::Materia::Material> {
@@ -1525,7 +1547,10 @@ macro_rules! Element_Assembly {
 						&format!("{Element}::{}", Each.Name),
 						::Materia::Qualification::New(
 							&Address,
-							&format!("receipt:{Element}/Assembly#Material_Check"),
+							&format!(
+								"receipt:{Element}/{}#Provider_Check",
+								Each.Name
+							),
 						),
 					))
 				})
@@ -1552,11 +1577,18 @@ macro_rules! Element_Assembly {
 
 			::Materia::Check_Providers(&Materials, &Providers())?;
 
+			let Provider_Pairs:Vec<(String, String)> = Providers()
+				.into_iter()
+				.zip(Materials.iter().cloned())
+				.map(|(Each, Material)| (Each.Name, Material.Name))
+				.collect();
+
 			let Out = $crate::Assembly_Graph(
 				&Declaration.Name,
 				&Declaration.Materials,
 				&Declaration.Requires,
 				&Declaration.Provides,
+				&Provider_Pairs,
 			)
 			.map_err(|Why| Why.Text())?;
 
@@ -1605,6 +1637,12 @@ macro_rules! Element_Assembly_Test {
 			)
 			.expect("every material has a qualified provider");
 
+			assert!(
+				::Materia::Providers_Qualified(&$Crate::Assembly::Providers())
+					.is_ok(),
+				"every provider is uniquely named and qualified"
+			);
+
 			$Crate::Assembly::Declaration()
 				.Check()
 				.expect("the Element declaration passes Check");
@@ -1630,6 +1668,16 @@ macro_rules! Element_Assembly_Test {
 						.iter()
 						.any(|One| One == &::Backplane::Node::Provider(Each.clone())),
 					"provider `{Each}` is in the closure"
+				);
+			}
+
+			for Each in &$Crate::Assembly::Providers() {
+				assert!(
+					Closed.iter().any(|One| {
+						One == &::Backplane::Node::Provider(Each.Name.clone())
+					}),
+					"material provider `{}` is in the closure",
+					Each.Name
 				);
 			}
 		}

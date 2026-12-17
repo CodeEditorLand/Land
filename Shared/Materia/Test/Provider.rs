@@ -19,6 +19,8 @@ fn Qualification_Checks_Division_Operation_And_Evidence() {
 	let Parsed = Qualification::Parse(&Good.Text()).expect("parse");
 
 	assert_eq!(Parsed, Good);
+
+	assert_eq!(Parsed.Digest(), Good.Digest());
 }
 
 #[test]
@@ -35,6 +37,8 @@ fn Provider_Requires_A_Matching_Qualification() {
 	let Parsed = Provider::Parse(&Good.Text()).expect("parse");
 
 	assert_eq!(Parsed, Good);
+
+	assert_eq!(Parsed.Digest(), Good.Digest());
 
 	// An unqualified provider is refused.
 	let Unqualified = Provider::New(

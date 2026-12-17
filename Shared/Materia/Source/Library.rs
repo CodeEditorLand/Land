@@ -1143,6 +1143,11 @@ impl Provider {
 		)
 	}
 
+	/// The provider's stable digest over its text form.
+	pub fn Digest(&self) -> crate::Seal::Digest {
+		crate::Seal::Digest_Of(&self.Text())
+	}
+
 	/// Parse a provider from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let mut Parts = Text.split('|');
@@ -1243,6 +1248,11 @@ impl Closure {
 	/// The closure's single-line text form.
 	pub fn Text(&self) -> String {
 		format!("{}|{}", self.Material, self.Dependencies.join(","))
+	}
+
+	/// The closure's stable digest over its text form.
+	pub fn Digest(&self) -> crate::Seal::Digest {
+		crate::Seal::Digest_Of(&self.Text())
 	}
 
 	/// Parse a closure from its single-line text form.

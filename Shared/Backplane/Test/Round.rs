@@ -267,6 +267,7 @@ fn Assembly_Graph_Builds_Materials_And_Providers() {
 		&["Seal".to_string()],
 		&["clock".to_string()],
 		&["table".to_string()],
+		&[],
 	)
 	.expect("assembly graph");
 

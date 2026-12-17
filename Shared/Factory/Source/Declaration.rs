@@ -91,23 +91,27 @@ pub fn Errors(Source:&str) -> Result<Vec<Error_Declaration>, String> {
 			continue;
 		}
 
-		let Code = Declaration
-			.Field
-			.iter()
-			.find(|Each| Each.Name == "Code")
-			.map(|Each| Each.Value.clone())
-			.ok_or_else(|| {
-				format!("error `{}` needs `Code: ...`", Declaration.Name)
-			})?;
+		let Code = Unquote(
+			&Declaration
+				.Field
+				.iter()
+				.find(|Each| Each.Name == "Code")
+				.map(|Each| Each.Value.clone())
+				.ok_or_else(|| {
+					format!("error `{}` needs `Code: ...`", Declaration.Name)
+				})?,
+		);
 
-		let Message = Declaration
-			.Field
-			.iter()
-			.find(|Each| Each.Name == "Message")
-			.map(|Each| Each.Value.clone())
-			.ok_or_else(|| {
-				format!("error `{}` needs `Message: ...`", Declaration.Name)
-			})?;
+		let Message = Unquote(
+			&Declaration
+				.Field
+				.iter()
+				.find(|Each| Each.Name == "Message")
+				.map(|Each| Each.Value.clone())
+				.ok_or_else(|| {
+					format!("error `{}` needs `Message: ...`", Declaration.Name)
+				})?,
+		);
 
 		::Report::Message::Code(&Code)?;
 
@@ -142,6 +146,17 @@ pub fn Errors(Source:&str) -> Result<Vec<Error_Declaration>, String> {
 	}
 
 	Ok(Out)
+}
+
+/// Strip one pair of surrounding quotes from a declaration literal.
+fn Unquote(Value:&str) -> String {
+	let Trimmed = Value.trim();
+
+	match Trimmed.strip_prefix('"').and_then(|Each| Each.strip_suffix('"')) {
+		Some(Inner) => Inner.to_string(),
+
+		None => Trimmed.to_string(),
+	}
 }
 
 /// Parse one `Kind Name { Field: value, ... }` body.
