@@ -10,7 +10,7 @@
 //!
 //! A record is read by a consumer that did not run where the producer ran.
 //! Measured 2026-12-15: `Rest` published `../Rest/Target/Microsoft/VSCode`
-//! (relative to `Element/Output`) while `Sky` published `Target` (relative to
+//! (relative to `Element/Rest`) while `Sky` published `Target` (relative to
 //! `Element/Sky`). Both named real trees, yet neither could be resolved by
 //! anyone else: the digest was evidence, but the address was not locatable -
 //! half a record.

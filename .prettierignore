@@ -111,7 +111,6 @@ Element/*/Configuration/**
 # authored, the .js is a compiled parallel copy.
 Element/Cocoon/Source/ESBuild.js
 Element/Wind/Source/ESBuild.js
-Element/Output/Source/ESBuild/Output.js
 Element/*/Source/Configuration/ESBuild/*.js
 
 # ---------------------------------------------------------------------------
