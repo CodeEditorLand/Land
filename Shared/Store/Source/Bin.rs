@@ -61,6 +61,8 @@ fn main() {
 
 		Some("consumer") => Consumer_Show(&Arguments),
 
+		Some("surface") => Surface(&Arguments),
+
 		Some("host") => Host(&Arguments),
 
 		Some("routes") => Routes(&Arguments),
@@ -142,6 +144,8 @@ fn Usage() -> ! {
 	eprintln!("store consumers <store> [context]");
 
 	eprintln!("store consumer <store> <service>");
+
+	eprintln!("store surface <store>");
 
 	eprintln!("store host <store> <id>");
 
@@ -911,6 +915,99 @@ fn Plan(Arguments:&[String]) {
 		Err(Why) => {
 			Backplane::Fatal!("store: {Why}", 1);
 		},
+	}
+}
+
+/// List the node-declared services joined with their consumer counts and
+/// boundary holes (`store surface <store>`).
+fn Surface(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Path = std::path::Path::new(&Arguments[1]);
+
+	let Services = match Store::Service::Read(Path) {
+		Ok(Rows) => Rows,
+
+		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
+	};
+
+	let Consumers = match Store::Consumer::Read(Path) {
+		Ok(Rows) => Rows,
+
+		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
+	};
+
+	let Boundaries = match Store::Boundary::Read(Path) {
+		Ok(Rows) => Rows,
+
+		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
+	};
+
+	let Holes:BTreeMap<String, usize> = Boundaries
+		.iter()
+		.map(|Each| (Each.Service.clone(), Each.Holes))
+		.collect();
+
+	let mut Counts:BTreeMap<String, BTreeMap<String, usize>> =
+		BTreeMap::new();
+
+	for Row in &Consumers {
+		*Counts
+			.entry(Row.Service.clone())
+			.or_default()
+			.entry(Row.Context.clone())
+			.or_default() += 1;
+	}
+
+	let mut Ranked:Vec<(&Store::Service::Type, usize, usize)> = Services
+		.iter()
+		.filter(|Each| Each.Side == "node")
+		.map(|Each| {
+			let Key = format!("{}@{}", Each.Id, Each.Module);
+
+			let Mix = Counts.get(&Key);
+
+			let Node = Mix
+				.and_then(|Each| Each.get("node"))
+				.copied()
+				.unwrap_or(0);
+
+			let Total =
+				Mix.map(|Each| Each.values().sum::<usize>()).unwrap_or(0);
+
+			(Each, Node, Total)
+		})
+		.collect();
+
+	Ranked.sort_by(|A, B| {
+		B.1.cmp(&A.1)
+			.then(B.2.cmp(&A.2))
+			.then(A.0.Id.cmp(&B.0.Id))
+	});
+
+	println!("{} node-declared service(s)", Ranked.len());
+
+	for (Each, Node, Total) in Ranked.iter().take(20) {
+		let Key = format!("{}@{}", Each.Id, Each.Module);
+
+		let Holes = Holes.get(&Key).copied().unwrap_or(0);
+
+		let Text = Counts
+			.get(&Key)
+			.map(|Mix| {
+				Mix.iter()
+					.map(|(Context, Count)| format!("{Context}={Count}"))
+					.collect::<Vec<_>>()
+					.join(" ")
+			})
+			.unwrap_or_default();
+
+		println!(
+			"  {:<52} node={Node:<4} total={Total:<4} holes={Holes:<2} {Text}",
+			Key
+		);
 	}
 }
 
