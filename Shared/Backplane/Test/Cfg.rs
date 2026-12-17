@@ -54,6 +54,21 @@ fn Check_Lines_Parse_Back_To_Bare_Flags() {
 }
 
 #[test]
+fn Validate_Refuses_Line_Breaks() {
+	let mut Bad = Cfg::New();
+
+	Bad.Flag("bad\nname");
+
+	assert!(Bad.Validate().is_err());
+
+	let mut Good = Cfg::New();
+
+	Good.Flag("good");
+
+	assert!(Good.Validate().is_ok());
+}
+
+#[test]
 fn Capability_Name_Uses_The_Prefix() {
 	assert_eq!(Backplane::Cfg::Capability_Name("window"), "land_cap_window");
 }
