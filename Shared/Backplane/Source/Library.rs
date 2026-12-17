@@ -1424,7 +1424,9 @@ macro_rules! Trigger {
 /// and evaluates `fallback`; `Recover! { Result: Expr, Miss: fallback }` and
 /// `Recover! { Option: Expr, Miss: fallback }` discard the miss. The miss
 /// expression is only evaluated on the miss arm, so `return None` or a panic
-/// stays lazy.
+/// stays lazy. A compile-error unwrap has no shape of its own:
+/// `Recover! { Result: Expr, Miss: |Why| return Why.to_compile_error().into() }`
+/// is the whole of `match Expr { Ok(Each) => Each, Err(Why) => return ... }`.
 #[macro_export]
 macro_rules! Recover {
 	(Result: $Expr:expr, Miss: |$Why:ident| $Miss:expr $(,)?) => {
@@ -1537,6 +1539,79 @@ macro_rules! Names {
 			}
 		}
 	};
+}
+
+/// One logging macro call on a named channel.
+///
+/// `Logged!(dev_log, "air", "{}", msg)` emits `dev_log!("air", "{}", msg)`;
+/// extra arguments repeat the format tail verbatim. The log macro is a header
+/// (`$Log:ident`), so the shared lexicon never names an Element-local macro,
+/// and the format plus its arguments stay at the call site where the
+/// placeholder count is checked.
+#[macro_export]
+macro_rules! Logged {
+	(
+		$Log:ident,
+
+		$Channel:literal,
+
+		$Format:literal $(, $Arg:expr)* $(,)?
+	) => {
+		$Log!($Channel, $Format $(, $Arg)*)
+	};
+}
+
+/// One `panic!` call with a format and its arguments.
+///
+/// `Panicked!("expected a rewrite, got {:?}", Other)` emits
+/// `panic!("expected a rewrite, got {:?}", Other)`. A macro invocation has no
+/// value to pipe, so the shape is a macro beside the expression templates.
+#[macro_export]
+macro_rules! Panicked {
+	($Format:literal $(, $Arg:expr)* $(,)?) => {
+		panic!($Format $(, $Arg)*)
+	};
+}
+
+/// Print one argument-free line to stderr and exit with the code.
+///
+/// `Fatal!("store: {Why}", 1)` emits `{ eprintln!("store: {Why}");
+/// std::process::exit(1); }`. Two statements cannot be an expression
+/// template, so the shape is a block; the format carries its own inline
+/// captures (`{Why}`) because the line is printed without arguments.
+#[macro_export]
+macro_rules! Fatal {
+	($Format:literal, $Code:expr $(,)?) => {{
+		eprintln!($Format);
+
+		std::process::exit($Code);
+	}};
+}
+
+/// A gRPC internal refusal from one format and its arguments.
+///
+/// `Internal!(Status, "workspace symbols failed: {}", Error)` emits
+/// `Err(Status::internal(format!("workspace symbols failed: {}", Error)))`.
+/// The status type is a header (`$Status:ident`), so the shared lexicon never
+/// names an Element-local RPC type.
+#[macro_export]
+macro_rules! Internal {
+	($Status:ident, $Format:literal $(, $Arg:expr)* $(,)?) => {
+		Err($Status::internal(format!($Format $(, $Arg)*)))
+	};
+}
+
+/// Refuse the enclosing function with one formatted message.
+///
+/// `Refused!("invalid circuit breaker config: {}", e)` emits
+/// `{ return Err(format!("invalid circuit breaker config: {}", e)); }`. The
+/// `return` lives in the block, so the shape is a statement rather than a
+/// pipe stage.
+#[macro_export]
+macro_rules! Refused {
+	($Format:literal $(, $Arg:expr)* $(,)?) => {{
+		return Err(format!($Format $(, $Arg)*));
+	}};
 }
 
 /// Declare one Element's Materia assembly: its materials, requires/provides

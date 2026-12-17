@@ -201,9 +201,7 @@ fn Publish(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -262,9 +260,7 @@ fn Poll(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -287,9 +283,7 @@ fn Changes(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -321,9 +315,7 @@ fn Change(Arguments:&[String]) {
 		Ok(Count) => println!("change\t{Count} record(s) written"),
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -348,9 +340,7 @@ fn Land(Arguments:&[String]) {
 		Ok(Count) => println!("land\t{Count} change record(s) written"),
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -364,9 +354,7 @@ fn Normalise(Arguments:&[String]) {
 		Ok(Count) => println!("normalise\t{Count} change record(s) rewritten"),
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -383,9 +371,7 @@ fn Composition(Arguments:&[String]) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	};
 
@@ -406,9 +392,7 @@ fn Composition(Arguments:&[String]) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	};
 
@@ -455,9 +439,7 @@ fn Project(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -473,9 +455,7 @@ fn Rails(Arguments:&[String]) {
 		Ok(Each) => Each.Composition,
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	};
 
@@ -497,22 +477,16 @@ fn Rails(Arguments:&[String]) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	};
 
 	if let Err(Why) = Store::Rail::Write(Store, &Rows) {
-		eprintln!("store: {Why}");
-
-		std::process::exit(1);
+		Backplane::Fatal!("store: {Why}", 1);
 	}
 
 	if let Err(Why) = Store::Rail::Write_Touches(Store, &Touches) {
-		eprintln!("store: {Why}");
-
-		std::process::exit(1);
+		Backplane::Fatal!("store: {Why}", 1);
 	}
 
 	println!(
@@ -552,9 +526,7 @@ fn Select(Arguments:&[String]) {
 	}
 
 	if let Err(Why) = Store::Selection::Write(Store, &Rows) {
-		eprintln!("store: {Why}");
-
-		std::process::exit(1);
+		Backplane::Fatal!("store: {Why}", 1);
 	}
 
 	let Capabilities = S!(Store::Capability::Read(Store) |> Default);
@@ -573,9 +545,7 @@ fn Select(Arguments:&[String]) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	};
 
@@ -609,9 +579,7 @@ fn Subscriptions(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -634,9 +602,7 @@ fn Touches(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -661,9 +627,7 @@ fn Manifests(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -678,9 +642,7 @@ fn Eval(Arguments:&[String]) {
 		Ok(Text) => println!("{Text}"),
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -696,9 +658,7 @@ fn Check(Arguments:&[String]) {
 			Ok(Each) => Each,
 
 			Err(Why) => {
-				eprintln!("store: {Why}");
-
-				std::process::exit(1);
+				Backplane::Fatal!("store: {Why}", 1);
 			},
 		};
 
@@ -740,9 +700,7 @@ fn Checks(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -757,9 +715,7 @@ fn Keys(Arguments:&[String]) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	};
 
@@ -802,9 +758,7 @@ fn Verify(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -831,9 +785,7 @@ fn Routes(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -850,9 +802,7 @@ fn Route(Arguments:&[String]) {
 		Ok(Count) => println!("route\t{Count} record(s) written"),
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -875,9 +825,7 @@ fn Plans(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -901,9 +849,7 @@ fn Plan(Arguments:&[String]) {
 		Ok(Count) => println!("plan\t{Count} record(s) written"),
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -936,9 +882,7 @@ fn Machines(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -954,9 +898,7 @@ fn Machine(Arguments:&[String]) {
 		Ok(Count) => println!("machine\t{Count} transition(s) written"),
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -984,17 +926,13 @@ fn Advance(Arguments:&[String]) {
 				},
 
 				Err(Why) => {
-					eprintln!("store: {Why}");
-
-					std::process::exit(1);
+					Backplane::Fatal!("store: {Why}", 1);
 				},
 			}
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1017,9 +955,7 @@ fn Channels(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1046,9 +982,7 @@ fn Services(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1071,9 +1005,7 @@ fn Ask(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
+			Backplane::Fatal!("store: {Why}", 1);
 		},
 	}
 }

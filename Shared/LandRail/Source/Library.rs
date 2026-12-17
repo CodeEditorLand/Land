@@ -68,16 +68,14 @@ fn Flag_From_Path(Path:&str) -> Result<String, syn::Error> {
 /// Wrap an item in `#[cfg(<flag>)]` for the named capability.
 #[proc_macro_attribute]
 pub fn when(Attr:TokenStream, Item:TokenStream) -> TokenStream {
-	let Path = match syn::parse::<LitStr>(Attr) {
-		Ok(Path) => Path,
-
-		Err(Error) => return Error.to_compile_error().into(),
+	let Path = Backplane::Recover! {
+		Result: syn::parse::<LitStr>(Attr),
+		Miss: |Error| return Error.to_compile_error().into()
 	};
 
-	let Flag = match Flag_From_Path(&Path.value()) {
-		Ok(Flag) => Ident::new(&Flag, Path.span()),
-
-		Err(Error) => return Error.to_compile_error().into(),
+	let Flag = Backplane::Recover! {
+		Result: Flag_From_Path(&Path.value()),
+		Miss: |Error| return Error.to_compile_error().into()
 	};
 
 	let Item:TokenStream2 = Item.into();
@@ -92,16 +90,14 @@ pub fn when(Attr:TokenStream, Item:TokenStream) -> TokenStream {
 /// Wrap an item in `#[cfg(not(<flag>))]` for the named capability.
 #[proc_macro_attribute]
 pub fn unless(Attr:TokenStream, Item:TokenStream) -> TokenStream {
-	let Path = match syn::parse::<LitStr>(Attr) {
-		Ok(Path) => Path,
-
-		Err(Error) => return Error.to_compile_error().into(),
+	let Path = Backplane::Recover! {
+		Result: syn::parse::<LitStr>(Attr),
+		Miss: |Error| return Error.to_compile_error().into()
 	};
 
-	let Flag = match Flag_From_Path(&Path.value()) {
-		Ok(Flag) => Ident::new(&Flag, Path.span()),
-
-		Err(Error) => return Error.to_compile_error().into(),
+	let Flag = Backplane::Recover! {
+		Result: Flag_From_Path(&Path.value()),
+		Miss: |Error| return Error.to_compile_error().into()
 	};
 
 	let Item:TokenStream2 = Item.into();

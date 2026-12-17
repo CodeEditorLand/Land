@@ -757,6 +757,18 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 
 	let Store = Fixture.Store();
 
+	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+		.expect("writes capabilities");
+
+	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+		.expect("writes compositions");
+
+	Store::Route::Write(&Store, &Store::Route::Defaults())
+		.expect("writes routes");
+
+	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+		.expect("writes selections");
+
 	Store::Export::Write(&Store, &Planned()).expect("writes the pending plan");
 
 	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
@@ -775,6 +787,8 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 
 	Store::Export::Write(&Store, &Steps).expect("writes the settled steps");
 
+	let Rows = Store::Export::Read(&Store).expect("reads the settled steps");
+
 	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
 
 	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
@@ -789,7 +803,7 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 	);
 
 	let Prefix:String =
-		Store::Export::Plan_Digest(&Steps).chars().take(12).collect();
+		Store::Export::Plan_Digest(&Rows).chars().take(12).collect();
 
 	assert!(
 		Bad[0].Message.contains(&Prefix),
@@ -797,7 +811,7 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 		Bad[0].Message
 	);
 
-	let Receipt = Store::Export::Receipt(&Steps).expect("derives the receipt");
+	let Receipt = Store::Export::Receipt(&Rows).expect("derives the receipt");
 
 	Store::Receipt::Write(&Store, &[Receipt]).expect("writes the receipt");
 
