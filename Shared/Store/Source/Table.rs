@@ -105,6 +105,11 @@ pub const Touch:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Subscription:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Subscription");
 
+/// The desired constraints of a composition: id, host, required and forbidden
+/// capability ids.
+pub const Desired:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Desired");
+
 /// The active composition and destination: id, composition, destination.
 pub const Selection:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Selection");

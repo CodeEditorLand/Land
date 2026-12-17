@@ -77,6 +77,8 @@ pub mod Composition;
 
 pub mod Derive;
 
+pub mod Desired;
+
 pub mod Feature;
 
 pub mod Keybinding;

@@ -325,6 +325,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Need::Descriptor(),
 		crate::Terminal::Descriptor(),
 		crate::Selection::Descriptor(),
+		crate::Desired::Descriptor(),
 		crate::Capability::Descriptor(),
 		crate::Composition::Descriptor(),
 		crate::Route::Descriptor(),

@@ -69,15 +69,35 @@ Family! {
 	Message: "every selection has an id and a composition",
 }
 
-/// The authored default selection.
+/// The default selection, derived from the default `Desired` constraints.
 fn Defaults_Decl() -> Vec<Type> {
-	vec![Type {
-		Id:String::from("Active"),
+	let Desired = crate::Desired::Defaults();
 
-		Composition:String::from("Desktop+Sky"),
+	let Some(Active) = Desired.iter().find(|Each| Each.Id == "Active") else {
+		return Vec::new();
+	};
 
-		Destination:String::from("Desktop"),
-	}]
+	let Required:Vec<&str> =
+		Active.Required.iter().map(|Each| Each.as_str()).collect();
+
+	let Forbidden:Vec<&str> =
+		Active.Forbidden.iter().map(|Each| Each.as_str()).collect();
+
+	let Compositions = crate::Composition::Defaults();
+
+	let Capabilities = crate::Capability::Defaults();
+
+	match Derive(
+		&Active.Host,
+		&Required,
+		&Forbidden,
+		&Compositions,
+		&Capabilities,
+	) {
+		Ok(Row) => vec![Row],
+
+		Err(_) => Vec::new(),
+	}
 }
 
 /// The active selection, or an explicit error naming the absent row.
