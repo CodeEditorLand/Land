@@ -74,7 +74,8 @@ pub fn when(Attr:TokenStream, Item:TokenStream) -> TokenStream {
 	};
 
 	let Flag = Backplane::Recover! {
-		Result: Flag_From_Path(&Path.value()),
+		Result: Flag_From_Path(&Path.value())
+			.map(|Flag| Ident::new(&Flag, Path.span())),
 		Miss: |Error| return Error.to_compile_error().into()
 	};
 
@@ -96,7 +97,8 @@ pub fn unless(Attr:TokenStream, Item:TokenStream) -> TokenStream {
 	};
 
 	let Flag = Backplane::Recover! {
-		Result: Flag_From_Path(&Path.value()),
+		Result: Flag_From_Path(&Path.value())
+			.map(|Flag| Ident::new(&Flag, Path.span())),
 		Miss: |Error| return Error.to_compile_error().into()
 	};
 
