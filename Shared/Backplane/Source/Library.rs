@@ -757,7 +757,8 @@ impl Backplane {
 	}
 
 	/// The transitive dependency closure of a node: the node itself plus every
-	/// node reachable from it through `Requires`, `Uses` or `Includes` edges.
+	/// node reachable from it through `Requires`, `Uses`, `Includes` or
+	/// `Provides` edges.
 	pub fn Closure(&self, Start:&Node) -> Vec<Node> {
 		let mut Seen = vec![Start.clone()];
 
@@ -773,7 +774,10 @@ impl Backplane {
 					continue;
 				}
 
-				if !matches!(Each.Edge, Edge::Requires | Edge::Uses | Edge::Includes) {
+				if !matches!(
+					Each.Edge,
+					Edge::Requires | Edge::Uses | Edge::Includes | Edge::Provides
+				) {
 					continue;
 				}
 

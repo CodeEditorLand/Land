@@ -95,7 +95,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Compiled:true,
 
-			Feature:String::from("command_relay"),
+			Feature:Backplane::Cfg::Capability_Feature("CommandRelay"),
 
 			Tree:String::from("commands"),
 
@@ -113,7 +113,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Compiled:true,
 
-			Feature:String::from("window"),
+			Feature:Backplane::Cfg::Capability_Feature("Window"),
 
 			Tree:String::from("windows"),
 
@@ -133,7 +133,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Compiled:true,
 
-			Feature:String::from("document_service"),
+			Feature:Backplane::Cfg::Capability_Feature("DocumentService"),
 
 			Tree:String::from("files"),
 

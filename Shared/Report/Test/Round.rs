@@ -38,7 +38,12 @@ fn Records_Clean_Fields_Into_One_Line() {
 
 	assert_eq!(Clean("a\tb\nc\rd"), "a b c d");
 
-	assert_eq!(Join("kind", &["a", "b"]), "kind\ta\tb");
+	assert_eq!(Join("kind", &["a", "b"]), "kind	a	b");
+
+	assert_eq!(
+		Report::Error_Line("E42", "graph-cycle", "graph", "cycle in nodes"),
+		"error	E42	graph-cycle	graph	cycle in nodes"
+	);
 }
 
 #[test]

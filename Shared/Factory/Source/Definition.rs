@@ -26,9 +26,14 @@ L! {
 	// --- granular atoms: one step each -------------------------------------
 	atom Key(Key) = quote { #Input.get(#Key) };
 
+	// Nested JSON read: `#Input.and_then(|Each| Each.get(#Key))`.
+	atom Child(Key) = quote { #Input.and_then(|Each| Each.get(#Key)) };
+
 	atom First = quote { #Input.first() };
 
 	atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
+
+	atom Str = quote { #Input.as_str() };
 
 	atom Numbered = quote { #Input.and_then(::serde_json::Value::as_u64) };
 
@@ -114,6 +119,9 @@ L! {
 	shape Numbered(Value, Key, Fallback) =
 		Value |> Key(Key) |> Numbered |> Or(Fallback);
 
+	shape Flagged(Value, Key, Fallback) =
+		Value |> Key(Key) |> Flagged |> Or(Fallback);
+
 	// Digest keeps the owned conversion inside the closure (borrow law): one
 	// template, not a pipe across the temporary `Value`.
 	shape Digest(Prior, Key) = quote {
@@ -135,6 +143,25 @@ L! {
 
 	shape Valued(Value, At) = Value |> Key(At) |> Clone |> Null;
 
+	// A path parameter arrives either as a bare string or as `{ "path": ... }`.
+	shape Path_Value(Value) = quote {
+		(#Value)
+			.as_str()
+			.or_else(|| (#Value).get("path").and_then(::serde_json::Value::as_str))
+			.unwrap_or("")
+	};
+
+	// A URI parameter arrives as `{ "uri": "file://..." }` or as a bare
+	// string; the `file://` scheme never reaches the filesystem.
+	shape Uri_Value(Value) = quote {
+		(#Value)
+			.get("uri")
+			.and_then(::serde_json::Value::as_str)
+			.or_else(|| (#Value).as_str())
+			.unwrap_or("")
+			.replace("file://", "")
+	};
+
 	shape Parented(Path) = Path |> Parent |> Up;
 
 	shape Try(Value) = Value |> Text;
@@ -154,6 +181,15 @@ L! {
 	};
 
 	shape Texted_List(Items) = Items |> Iterate |> Map(|Each| Each.to_string()) |> Collect;
+
+	// A JSON byte array (`[0..255]`) becomes `Vec<u8>`; anything else is empty.
+	shape Bytes(Value, Key) = quote {
+		(#Value)
+			.get(#Key)
+			.and_then(::serde_json::Value::as_array)
+			.map(|A| A.iter().filter_map(|B| B.as_u64().map(|N| N as u8)).collect())
+			.unwrap_or_default()
+	};
 
 	shape Keyed_List(Items) = Items |> Iterate |> Map(|Each| Each.Key()) |> Collect;
 

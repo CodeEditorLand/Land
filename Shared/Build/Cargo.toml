@@ -21,3 +21,7 @@ walkdir = { workspace = true }
 [[test]]
 name = "Static"
 path = "Test/Static.rs"
+
+[[test]]
+name = "CfgGate"
+path = "Test/CfgGate.rs"
