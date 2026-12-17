@@ -1257,6 +1257,8 @@ pub fn Unique_Nodes(Nodes:&[Node]) -> BTreeSet<String> {
 /// `Param:` is a header because macro_rules hygiene keeps a transcriber-local
 /// parameter from seeing the call-site constructor tokens in the rows.
 /// `All()` stays hand-written on each enum: it lists variants, not literals.
+/// This is the enum-getter shape (it emits `impl` fns), distinct from the
+/// `Trigger!` match tables.
 #[macro_export]
 macro_rules! Keyed {
 
@@ -1367,29 +1369,18 @@ macro_rules! Keyed {
 	};
 }
 
-/// One row per key derives a key -> value lookup match.
+/// The Lookup spelling of the single `Trigger!` match table.
 ///
 /// `Lookup! { Match: Key, Rows: { "a" => "value", "b" | "c" => "other" },
 /// Fallback: "default" }` emits `match Key { "a" => "value", "b" | "c" =>
-/// "other", _ => "default" }`. Rows carry or-patterns (`$Pat:pat` accepts
-/// top-level or-patterns in edition 2021) and optional outer attributes
-/// (`#[cfg(...)]` on a gated row, emitted verbatim on the arm); row order is
-/// kept as written.
+/// "other", _ => "default" }`. It delegates to `Trigger!`, which accepts
+/// or-patterns (`$Pat:pat` accepts top-level or-patterns in edition 2021),
+/// optional outer attributes (`#[cfg(...)]` on a gated row, emitted verbatim
+/// on the arm), optional `if` guards, and keeps row order as written.
 #[macro_export]
 macro_rules! Lookup {
-	(
-		Match: $Key:expr,
-
-		Rows: {
-			$( $(#[$Attr:meta])* $Pat:pat => $Rhs:expr ),* $(,)?
-		},
-
-		Fallback: $Fallback:expr $(,)?
-	) => {
-		match $Key {
-			$($(#[$Attr])* $Pat => $Rhs,)*
-			_ => $Fallback,
-		}
+	($($t:tt)*) => {
+		$crate::Trigger!($($t)*)
 	};
 }
 
@@ -1397,11 +1388,36 @@ macro_rules! Lookup {
 ///
 /// `Trigger! { Match: Key, Rows: { "a" => "value", "b" if Ready => "other" },
 /// Fallback: "default" }` emits `match Key { "a" => "value", "b" if Ready =>
-/// "other", _ => "default" }`. `Lookup!` plus an optional `if` guard per row,
-/// so prefix gates and pattern rows share one table; rows carry outer
-/// attributes and or-patterns, and row order is kept as written.
+/// "other", _ => "default" }`. The optional `Log: $Log:ident, Channel:
+/// $Channel:literal` headers emit `{ let Key = $Key; match Key { "a" =>
+/// { $Log!($Channel, "{}", Key); value }, ... _ => "default" } }`, logging
+/// every hit on one channel without re-evaluating the scrutinee. Rows carry
+/// outer attributes, or-patterns and optional `if` guards, and row order is
+/// kept as written. `Lookup!` and `Routes!` are the Lookup and Routes
+/// spellings of this one table.
 #[macro_export]
 macro_rules! Trigger {
+	(
+		Match: $Key:expr,
+
+		Log: $Log:ident,
+
+		Channel: $Channel:literal,
+
+		Rows: {
+			$( $(#[$Attr:meta])* $Pat:pat $(if $Guard:expr)? => $Rhs:expr ),* $(,)?
+		},
+
+		Fallback: $Fallback:expr $(,)?
+	) => {{
+		let Key = $Key;
+
+		match Key {
+			$($(#[$Attr])* $Pat $(if $Guard)? => { $Log!($Channel, "{}", Key); $Rhs },)*
+			_ => $Fallback,
+		}
+	}};
+
 	(
 		Match: $Key:expr,
 
@@ -1468,48 +1484,19 @@ macro_rules! Ladder {
 	}};
 }
 
-/// One row per command key derives a routed dispatch match, optionally
-/// logging each hit on one channel.
+/// The Routes spelling of the single `Trigger!` match table.
 ///
 /// `Routes! { Match: Key, Log: dev_log, Channel: "git", Rows: { "a" =>
-/// result_a, "b" => result_b }, Fallback: None }` emits `match Key { "a" =>
-/// { dev_log!("git", "{}", Key); result_a }, "b" => { ... }, _ => None }`.
-/// Without `Log`/`Channel` it emits the plain lookup match. Row order is
-/// kept as written and the fallback arm catches every miss.
+/// result_a, "b" => result_b }, Fallback: None }` emits `{ let Key = $Key;
+/// match Key { "a" => { dev_log!("git", "{}", Key); result_a }, "b" => { ... },
+/// _ => None } }`. Without `Log`/`Channel` it emits the plain lookup match.
+/// It delegates to `Trigger!`, so rows carry attributes, or-patterns and
+/// guards, row order is kept as written, and the fallback arm catches every
+/// miss.
 #[macro_export]
 macro_rules! Routes {
-	(
-		Match: $Key:expr,
-
-		Log: $Log:ident,
-
-		Channel: $Channel:literal,
-
-		Rows: {
-			$($Pat:pat => $Rhs:expr),* $(,)?
-		},
-
-		Fallback: $Fallback:expr $(,)?
-	) => {{
-		let Key = $Key;
-		match Key {
-			$($Pat => { $Log!($Channel, "{}", Key); $Rhs },)*
-			_ => $Fallback,
-		}
-	}};
-	(
-		Match: $Key:expr,
-
-		Rows: {
-			$($Pat:pat => $Rhs:expr),* $(,)?
-		},
-
-		Fallback: $Fallback:expr $(,)?
-	) => {
-		match $Key {
-			$($Pat => $Rhs,)*
-			_ => $Fallback,
-		}
+	($($t:tt)*) => {
+		$crate::Trigger!($($t)*)
 	};
 }
 
@@ -1520,7 +1507,8 @@ macro_rules! Routes {
 /// self { Self::Kind { .. } => "kind", Self::Repository { .. } => "repo" } }
 /// }`. The literal is explicit in the row, so exceptions and case transforms
 /// stay rows; `Self::$V { .. }` matches unit and payload variants alike, and
-/// row order is kept as written.
+/// row order is kept as written. This is the enum-getter shape (it emits an
+/// `impl` fn), distinct from the `Trigger!` match tables.
 #[macro_export]
 macro_rules! Names {
 	(

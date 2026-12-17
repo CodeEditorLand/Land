@@ -75,6 +75,115 @@ fn the_lifecycle_walks_the_assembly_hooks() {
 }
 
 #[test]
+fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
+	let Port = Store::Port::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Procedure/Infer")
+		.expect("the infer port is declared");
+
+	assert_eq!(
+		Port.Hooks,
+		vec![
+			String::from("scan"),
+			String::from("parse"),
+			String::from("extract"),
+			String::from("lower"),
+			String::from("project"),
+			String::from("verify"),
+			String::from("settle"),
+			String::from("retire"),
+		],
+		"the infer port has its eight hooks"
+	);
+
+	assert_eq!(Port.Lifecycle, "Procedure/Infer");
+
+	let Machine = Store::Port::Lifecycle(&Port);
+
+	assert!(!Machine.is_empty(), "the port derives a lifecycle machine");
+
+	let Step = |From:&str, Event:&str| -> String {
+		Machine
+			.iter()
+			.find(|Each| Each.From == From && Each.Event == Event)
+			.map(|Each| Each.To.clone())
+			.unwrap_or_default()
+	};
+
+	let mut State = String::from("Idle");
+
+	for Hook in [
+		"scan", "parse", "extract", "lower", "project", "verify", "settle",
+		"scan",
+	] {
+		State = Step(&State, Hook);
+
+		assert!(!State.is_empty(), "no transition for `{Hook}`");
+	}
+
+	assert_eq!(State, "Scan", "settle loops back to scan");
+
+	for Source in [
+		"Idle", "Scan", "Parse", "Extract", "Lower", "Project", "Verify",
+		"Settle",
+	] {
+		assert_eq!(
+			Step(Source, "retire"),
+			"Retired",
+			"retire is terminal from `{Source}`"
+		);
+	}
+
+	for Each in &Machine {
+		assert!(
+			Port.Hooks.contains(&Each.Event),
+			"machine event `{}` is not a port hook",
+			Each.Event
+		);
+	}
+
+	let Assembly = Store::Port::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Procedure/Assembly")
+		.expect("the assembly port is still declared");
+
+	assert_eq!(
+		Assembly.Hooks,
+		vec![
+			String::from("begin"),
+			String::from("derive"),
+			String::from("gate"),
+			String::from("measure"),
+			String::from("apply"),
+			String::from("settle"),
+			String::from("retire"),
+		],
+		"the assembly port keeps its hooks"
+	);
+
+	let Export = Store::Port::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Procedure/Export")
+		.expect("the export port is still declared");
+
+	assert_eq!(
+		Export.Hooks,
+		vec![
+			String::from("resolve"),
+			String::from("derive"),
+			String::from("compile"),
+			String::from("stage"),
+			String::from("build"),
+			String::from("package"),
+			String::from("verify"),
+			String::from("settle"),
+			String::from("retire"),
+		],
+		"the export port keeps its hooks"
+	);
+}
+
+#[test]
 fn the_tree_path_parser_refuses_odd_modules() {
 	for Module in [
 		"",

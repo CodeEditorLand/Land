@@ -34,3 +34,7 @@ path = "Test/Build.rs"
 [[test]]
 name = "Environment"
 path = "Test/Environment.rs"
+
+[[test]]
+name = "Match_Arms"
+path = "Test/Match_Arms.rs"

@@ -3,7 +3,7 @@
 # Store - States
 
 revision: `working-tree`
-digest: `ea422240be5ff6a31a9d4262f288235596c2765f28bd09092df2a2f321ac4c07`
+digest: `7735535a40c269ba77e6abe278d9473621f942a72fbeab6e448ed9bd79ef1093`
 
 | Machine | State | Kind | Transitions |
 |---|---|---|---:|
@@ -65,6 +65,15 @@ digest: `ea422240be5ff6a31a9d4262f288235596c2765f28bd09092df2a2f321ac4c07`
 | `Procedure/Export` | `Settle` | `state` | 18 |
 | `Procedure/Export` | `Stage` | `state` | 18 |
 | `Procedure/Export` | `Verify` | `state` | 18 |
+| `Procedure/Infer` | `Extract` | `state` | 16 |
+| `Procedure/Infer` | `Idle` | `state` | 16 |
+| `Procedure/Infer` | `Lower` | `state` | 16 |
+| `Procedure/Infer` | `Parse` | `state` | 16 |
+| `Procedure/Infer` | `Project` | `state` | 16 |
+| `Procedure/Infer` | `Retired` | `terminal` | 16 |
+| `Procedure/Infer` | `Scan` | `state` | 16 |
+| `Procedure/Infer` | `Settle` | `state` | 16 |
+| `Procedure/Infer` | `Verify` | `state` | 16 |
 | `Requirement` | `Open` | `state` | 5 |
 | `Requirement` | `Satisfied` | `state` | 5 |
 | `Requirement` | `Violated` | `state` | 5 |

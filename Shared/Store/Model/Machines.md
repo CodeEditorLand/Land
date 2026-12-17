@@ -3,7 +3,7 @@
 # Store - Machines
 
 revision: `working-tree`
-digest: `ecdcd201551c80e8f3ec8bcb8b2b8ce37bf0dc05c5df39288982c7826ff2709f`
+digest: `76ef4f2b18a018e0dffc47c61647a1e85898f9aafa2c866991d85edd0ac0e444`
 
 | Machine | From | Event | To | Guard |
 |---|---|---|---|---|
@@ -79,6 +79,22 @@ digest: `ecdcd201551c80e8f3ec8bcb8b2b8ce37bf0dc05c5df39288982c7826ff2709f`
 | `Procedure/Export` | `Stage` | `retire` | `Retired` | `hook:retire` |
 | `Procedure/Export` | `Verify` | `retire` | `Retired` | `hook:retire` |
 | `Procedure/Export` | `Verify` | `settle` | `Settle` | `hook:settle` |
+| `Procedure/Infer` | `Extract` | `lower` | `Lower` | `hook:lower` |
+| `Procedure/Infer` | `Extract` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Infer` | `Idle` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Infer` | `Idle` | `scan` | `Scan` | `hook:scan` |
+| `Procedure/Infer` | `Lower` | `project` | `Project` | `hook:project` |
+| `Procedure/Infer` | `Lower` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Infer` | `Parse` | `extract` | `Extract` | `hook:extract` |
+| `Procedure/Infer` | `Parse` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Infer` | `Project` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Infer` | `Project` | `verify` | `Verify` | `hook:verify` |
+| `Procedure/Infer` | `Scan` | `parse` | `Parse` | `hook:parse` |
+| `Procedure/Infer` | `Scan` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Infer` | `Settle` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Infer` | `Settle` | `scan` | `Scan` | `hook:scan` |
+| `Procedure/Infer` | `Verify` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Infer` | `Verify` | `settle` | `Settle` | `hook:settle` |
 | `Requirement` | `Open` | `Fail` | `Violated` | `Gate` |
 | `Requirement` | `Open` | `Gate` | `Satisfied` | `Model::Gate` |
 | `Requirement` | `Open` | `Waive` | `Waived` | `Decision` |
