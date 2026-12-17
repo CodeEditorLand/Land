@@ -386,3 +386,38 @@ fn write_with_records_the_metadata_and_returns_the_count() {
 
 	assert_eq!(Rows.len(), 1);
 }
+
+#[test]
+fn keys_collect_includes_consumer_rows() {
+	let Fixture = Fixture::New("keys");
+
+	let Store = Fixture.Store();
+
+	let One = Row(
+		"terminalService@vs/platform/terminal/common/terminal.ts",
+		"ITerminalService",
+		"vs/platform/terminal/node/terminalProcess.ts",
+		"node",
+	);
+
+	Store::Consumer::Write(&Store, &[One]).expect("writes the consumer");
+
+	let Keys = Store::Keys::Collect(&Store).expect("collects keys");
+
+	let Consumer_Keys:Vec<&Store::Keys::Type> = Keys
+		.iter()
+		.filter(|Each| Each.Family == "Consumer")
+		.collect();
+
+	assert_eq!(
+		Consumer_Keys.len(),
+		1,
+		"one consumer key is collected: {Consumer_Keys:?}"
+	);
+
+	assert!(
+		Consumer_Keys[0]
+			.Id
+			.contains("terminalService@vs/platform/terminal/common/terminal.ts")
+	);
+}
