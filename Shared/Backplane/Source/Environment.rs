@@ -79,123 +79,21 @@ pub fn Unquote(Value:&str) -> String {
 	}
 }
 
-/// Parse `.env.Land*` text into the map and the discovered key set.
-pub fn Parse_Into(
-	Text:&str,
-
-	Out:&mut BTreeMap<String, String>,
-
-	Discovered:&mut BTreeSet<String>,
-) {
-	for Line in Text.lines() {
-		let Trimmed = Line.trim();
-
-		if Trimmed.is_empty() || Trimmed.starts_with('#') {
-			continue;
-		}
-
-		let Trimmed = Trimmed.strip_prefix("export ").unwrap_or(Trimmed);
-
-		let Some((Key, Value)) = Trimmed.split_once('=') else {
-			continue;
-		};
-
-		let Key = Key.trim();
-
-		if Key.is_empty()
-			|| !Key.chars().all(|Each| Each.is_alphanumeric() || Each == '_')
-		{
-			continue;
-		}
-
-		Out.insert(Key.to_string(), Unquote(Value));
-
-		Discovered.insert(Key.to_string());
-	}
-}
-
-/// Read one `.env.Land*` file into the map, ignoring an unreadable file.
-pub fn Read_File(
-	At:&Path,
-
-	Out:&mut BTreeMap<String, String>,
-
-	Discovered:&mut BTreeSet<String>,
-) {
-	let Ok(Contents) = std::fs::read_to_string(At) else {
-		return;
-	};
-
-	Parse_Into(&Contents, Out, Discovered);
-}
-
-/// Discover and merge every `.env.Land*` input: root file, production root
-/// when production, each domain overlay and its production sibling, any other
-/// overlay, then the caller's own environment last.
+/// Discover and merge every `.env.Land*` input with the strict parser,
+/// watching every file read and every `.env.Land*` overlay in the root.
 pub fn Resolve(
 	Directives:&mut Build,
-) -> (BTreeMap<String, String>, BTreeSet<String>) {
-	let mut Resolved:BTreeMap<String, String> = BTreeMap::new();
-
-	let mut Discovered:BTreeSet<String> = BTreeSet::new();
-
+) -> Result<(BTreeMap<String, String>, BTreeSet<String>), String> {
 	let Some(Root) = Land_Root() else {
-		for (Key, Value) in std::env::vars() {
-			Resolved.insert(Key, Value);
-		}
-
-		return (Resolved, Discovered);
+		return Ok((std::env::vars().collect(), BTreeSet::new()));
 	};
 
-	for Name in [".env.Land", ".env.Land.Sample"] {
-		let At = Root.join(Name);
+	let mut Watched = |At:&Path| {
+		Directives.Watch(&At.display().to_string());
+	};
 
-		if At.is_file() {
-			Read_File(&At, &mut Resolved, &mut Discovered);
-
-			Directives.Watch(&At.display().to_string());
-
-			break;
-		}
-	}
-
-	let Release = Is_Production();
-
-	if Release {
-		let At = Root.join(".env.Land.Production");
-
-		if At.is_file() {
-			Read_File(&At, &mut Resolved, &mut Discovered);
-
-			Directives.Watch(&At.display().to_string());
-		}
-	}
-
-	for Domain in Domains {
-		let Base = format!(".env.Land{Domain}");
-
-		for Name in [Base.clone(), format!("{Base}.Sample")] {
-			let At = Root.join(&Name);
-
-			if At.is_file() {
-				Read_File(&At, &mut Resolved, &mut Discovered);
-
-				Directives.Watch(&At.display().to_string());
-
-				break;
-			}
-		}
-
-		if Release {
-			let At = Root.join(format!(".env.Land.Production{Domain}"));
-
-			if At.is_file() {
-				Read_File(&At, &mut Resolved, &mut Discovered);
-
-				Directives.Watch(&At.display().to_string());
-			}
-		}
-	}
+	let (Resolved, Discovered) =
+		Resolve_Files(&Root, Is_Production(), |_| true, &mut Watched)?;
 
 	// Every other `.env.Land*` file is an optional overlay; editing it
 	// invalidates the build script.
@@ -213,12 +111,7 @@ pub fn Resolve(
 		}
 	}
 
-	// Caller environment wins, matching the product merge's last layer.
-	for (Key, Value) in std::env::vars() {
-		Resolved.insert(Key, Value);
-	}
-
-	(Resolved, Discovered)
+	Ok((Resolved, Discovered))
 }
 
 /// The rows pre-warmed into `cargo:rustc-env` and the generated module.
@@ -577,4 +470,327 @@ pub fn Package_Boilerplate(Directives:&mut Build) -> Result<String, String> {
 	Directives.Set("CARGO_PKG_VERSION", &Version);
 
 	Ok(Version)
+}
+
+/// The root environment file names, in the order the shell looked for them.
+pub const Root_Files:[&str; 2] = [".env.Land", ".env.Land.Sample"];
+
+/// Resolve the `.env.Land*` files under `LandRoot` with the strict shell-like
+/// parser: `$`/backticks outside single quotes and malformed lines are refused
+/// with `file:line`, and caller variables win only when `Caller` accepts them.
+pub fn Resolve_Map<F: Fn(&str) -> bool>(
+	LandRoot:&Path,
+
+	Release:bool,
+
+	Caller:F,
+) -> Result<BTreeMap<String, String>, String> {
+	let mut Ignore = |_:&Path| {};
+
+	Resolve_Files(LandRoot, Release, Caller, &mut Ignore).map(|(Map, _)| Map)
+}
+
+/// The one file-order + strict-parse core both `Resolve` and `Resolve_Map`
+/// use: root, production root, each domain overlay and its production sibling,
+/// then the accepted caller variables last. `On_File` is called for every file
+/// read so a build script can watch it.
+fn Resolve_Files<F: Fn(&str) -> bool, G: FnMut(&Path)>(
+	LandRoot:&Path,
+
+	Release:bool,
+
+	Caller:F,
+
+	On_File:&mut G,
+) -> Result<(BTreeMap<String, String>, BTreeSet<String>), String> {
+	let mut Resolved:BTreeMap<String, String> = BTreeMap::new();
+
+	let mut Discovered:BTreeSet<String> = BTreeSet::new();
+
+	if let Some(At) = Root_File(LandRoot) {
+		On_File(&At);
+
+		Apply_Strict(&mut Resolved, &mut Discovered, &At)?;
+	}
+
+	if Release {
+		if let Some(At) = Production_File(LandRoot, "") {
+			On_File(&At);
+
+			Apply_Strict(&mut Resolved, &mut Discovered, &At)?;
+		}
+	}
+
+	for Domain in Domains {
+		if let Some(At) = Overlay_File(LandRoot, Domain) {
+			On_File(&At);
+
+			Apply_Strict(&mut Resolved, &mut Discovered, &At)?;
+		}
+
+		if Release {
+			if let Some(At) = Production_File(LandRoot, Domain) {
+				On_File(&At);
+
+				Apply_Strict(&mut Resolved, &mut Discovered, &At)?;
+			}
+		}
+	}
+
+	for (Key, Value) in std::env::vars() {
+		if Caller(&Key) {
+			Resolved.insert(Key, Value);
+		}
+	}
+
+	Ok((Resolved, Discovered))
+}
+
+fn Root_File(LandRoot:&Path) -> Option<PathBuf> {
+	for Name in Root_Files {
+		let At = LandRoot.join(Name);
+
+		if At.is_file() {
+			return Some(At);
+		}
+	}
+
+	None
+}
+
+fn Overlay_File(LandRoot:&Path, Suffix:&str) -> Option<PathBuf> {
+	let Base = format!(".env.Land{Suffix}");
+
+	for Name in [Base.clone(), format!("{Base}.Sample")] {
+		let At = LandRoot.join(&Name);
+
+		if At.is_file() {
+			return Some(At);
+		}
+	}
+
+	None
+}
+
+fn Production_File(LandRoot:&Path, Suffix:&str) -> Option<PathBuf> {
+	let At = LandRoot.join(format!(".env.Land.Production{Suffix}"));
+
+	match At.is_file() {
+		true => Some(At),
+
+		false => None,
+	}
+}
+
+fn Apply_Strict(
+	Resolved:&mut BTreeMap<String, String>,
+
+	Discovered:&mut BTreeSet<String>,
+
+	At:&Path,
+) -> Result<(), String> {
+	let Text = std::fs::read_to_string(At)
+		.map_err(|Cause| format!("{}: {Cause}", At.display()))?;
+
+	for (Index, Raw) in Text.lines().enumerate() {
+		Parse_Line_Strict(Resolved, Discovered, At, Index + 1, Raw)?;
+	}
+
+	Ok(())
+}
+
+fn Parse_Line_Strict(
+	Resolved:&mut BTreeMap<String, String>,
+
+	Discovered:&mut BTreeSet<String>,
+
+	At:&Path,
+
+	Line:usize,
+
+	Raw:&str,
+) -> Result<(), String> {
+	let Trimmed = Raw.trim();
+
+	if Trimmed.is_empty() || Trimmed.starts_with('#') {
+		return Ok(());
+	}
+
+	let Trimmed = match Trimmed.strip_prefix("export ") {
+		Some(Rest) => Rest.trim_start(),
+
+		None => Trimmed,
+	};
+
+	let (Key, Value) = match Trimmed.split_once('=') {
+		Some(Pair) => Pair,
+
+		None => {
+			return Err(format!(
+				"{}:{Line}: expected `key=value`",
+				At.display()
+			));
+		},
+	};
+
+	let Key = Key.trim();
+
+	if !Valid_Key(Key) {
+		return Err(format!(
+			"{}:{Line}: `{Key}` is not a shell variable name",
+			At.display()
+		));
+	}
+
+	let Value = Literal_Strict(At, Line, Key, Value.trim())?;
+
+	Resolved.insert(Key.to_string(), Value);
+
+	Discovered.insert(Key.to_string());
+
+	Ok(())
+}
+
+fn Literal_Strict(
+	At:&Path,
+
+	Line:usize,
+
+	Key:&str,
+
+	Raw:&str,
+) -> Result<String, String> {
+	let Where = format!("{}:{Line}", At.display());
+
+	let Quote = '"';
+
+	match Raw.strip_prefix(Quote) {
+		Some(Rest) => {
+			let (Body, Tail) = match Rest.rsplit_once(Quote) {
+				Some(Pair) => Pair,
+
+				None => {
+					return Err(format!(
+						"{Where}: unterminated double quote in `{Key}`"
+					));
+				},
+			};
+
+			let Tail = Tail.trim();
+
+			if !Tail.is_empty() && !Tail.starts_with('#') {
+				return Err(format!(
+					"{Where}: trailing text after `{Key}`"
+				));
+			}
+
+			return Unescape_Strict(&Where, Key, Body);
+		},
+
+		None => {},
+	}
+
+	match Raw.strip_prefix('\'') {
+		Some(Rest) => {
+			let (Body, Tail) = match Rest.rsplit_once('\'') {
+				Some(Pair) => Pair,
+
+				None => {
+					return Err(format!(
+						"{Where}: unterminated single quote in `{Key}`"
+					));
+				},
+			};
+
+			let Tail = Tail.trim();
+
+			if !Tail.is_empty() && !Tail.starts_with('#') {
+				return Err(format!(
+					"{Where}: trailing text after `{Key}`"
+				));
+			}
+
+			return Ok(Body.to_string());
+		},
+
+		None => {},
+	}
+
+	let Value = match Raw.find(" #") {
+		Some(Index) => &Raw[..Index],
+
+		None => Raw,
+	};
+
+	let Value = Value.trim_end();
+
+	if Value.contains('$') || Value.contains('`') {
+		return Err(format!(
+			"{Where}: `{Key}` needs shell expansion; write it literally"
+		));
+	}
+
+	Ok(Value.to_string())
+}
+
+fn Unescape_Strict(Where:&str, Key:&str, Body:&str) -> Result<String, String> {
+	let mut Out = String::new();
+
+	let mut Chars = Body.chars();
+
+	while let Some(Ch) = Chars.next() {
+		match Ch {
+			'\\' => {
+				match Chars.next() {
+					Some('n') => Out.push('\n'),
+
+					Some('t') => Out.push('\t'),
+
+					Some('r') => Out.push('\r'),
+
+					Some('"') => Out.push('"'),
+
+					Some('\\') => Out.push('\\'),
+
+					Some('$') => Out.push('$'),
+
+					Some('`') => Out.push('`'),
+
+					Some(Other) => {
+						Out.push('\\');
+
+						Out.push(Other);
+					},
+
+					None => {
+						return Err(format!(
+							"{Where}: trailing backslash in `{Key}`"
+						));
+					},
+				}
+			},
+
+			'$' | '`' => {
+				return Err(format!(
+					"{Where}: `{Key}` needs shell expansion; escape it or use single quotes"
+				));
+			},
+
+			Other => Out.push(Other),
+		}
+	}
+
+	Ok(Out)
+}
+
+fn Valid_Key(Key:&str) -> bool {
+	let mut Chars = Key.chars();
+
+	match Chars.next() {
+		Some(First) if First.is_ascii_alphabetic() || First == '_' => {},
+
+		_ => return false,
+	}
+
+	Chars.all(|Ch| Ch.is_ascii_alphanumeric() || Ch == '_')
 }

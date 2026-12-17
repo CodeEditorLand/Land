@@ -49,6 +49,35 @@ fn Vocabulary_Names_Round_Trip() {
 }
 
 #[test]
+fn Parse_Refuses_Malformed_Records() {
+	assert!(Activation::Parse("bad").is_none());
+
+	assert!(Invocation::Parse("bad").is_none());
+
+	assert!(Receipt::Parse("bad").is_none());
+
+	assert!(Cue::Parse("bad").is_none());
+
+	assert!(Guard::Parse("bad").is_none());
+}
+
+#[test]
+fn Receipt_Passed_Only_For_Completed() {
+	let Active = Activation::New(
+		Cue::New("build.cell", Machine::Build),
+		Guard::New("allowed", true),
+	);
+
+	let Attempt = Invocation::New(Active);
+
+	assert!(Receipt::New(Attempt.clone(), Outcome::Completed, "ok").Passed());
+
+	assert!(!Receipt::New(Attempt.clone(), Outcome::Refused, "no").Passed());
+
+	assert!(!Receipt::New(Attempt, Outcome::Failed, "err").Passed());
+}
+
+#[test]
 fn Cue_And_Guard_Checks_Refuse_Empty_Names() {
 	assert!(Cue::New("", Machine::Build).Check().is_err());
 

@@ -30,3 +30,7 @@ path = "Test/Cfg.rs"
 [[test]]
 name = "Build"
 path = "Test/Build.rs"
+
+[[test]]
+name = "Environment"
+path = "Test/Environment.rs"

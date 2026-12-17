@@ -282,6 +282,35 @@ fn Assembly_Graph_Builds_Materials_And_Providers() {
 }
 
 #[test]
+fn Node_And_Connection_Round_Trip() {
+	for Each in [
+		Node::Material("Seal".to_string()),
+		Node::Provider("clock".to_string()),
+		Node::Assembly("Cache".to_string()),
+		Node::Cell("Build".to_string()),
+		Node::Route("Open".to_string()),
+	] {
+		assert_eq!(Node::Parse(&Each.Key()), Some(Each.clone()));
+
+		assert!(Each.Check().is_ok());
+	}
+
+	let Connection = Connection::New(
+		Node::Assembly("Cache".to_string()),
+		Edge::Uses,
+		Node::Material("Seal".to_string()),
+	);
+
+	assert_eq!(Connection::Parse(&Connection.Key()), Some(Connection.clone()));
+
+	assert!(Connection.Check().is_ok());
+
+	assert!(Node::Parse("unknown:x").is_none());
+
+	assert!(Node::Parse("material:").is_none());
+}
+
+#[test]
 fn Vocabulary_Enums_Round_Trip() {
 	for Each in Edge::All() {
 		assert_eq!(Edge::Parse(Each.Name()), Some(Each));
