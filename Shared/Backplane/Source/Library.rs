@@ -1509,6 +1509,29 @@ macro_rules! Element_Assembly {
 			::Materia::Addresses(&Materials())
 		}
 
+		/// One qualified provider per material: the Element's own implementation
+		/// of each Division/Operation it declares.
+		pub fn Providers() -> Vec<::Materia::Provider> {
+			let Element = $Name;
+
+			Materials()
+				.into_iter()
+				.filter_map(|Each| {
+					let Address = Each.Address()?;
+
+					Some(::Materia::Provider::New(
+						&format!("{Element}.{}", Each.Name),
+						&Address,
+						&format!("{Element}::{}", Each.Name),
+						::Materia::Qualification::New(
+							&Address,
+							&format!("receipt:{Element}/Assembly#Material_Check"),
+						),
+					))
+				})
+				.collect()
+		}
+
 		/// The Element's assembly over its materials.
 		pub fn Declaration() -> ::Materia::Assembly {
 			::Materia::Assembly::From_Materials(
@@ -1523,7 +1546,11 @@ macro_rules! Element_Assembly {
 		pub fn Graph() -> Result<$crate::Backplane, String> {
 			let Declaration = Declaration();
 
-			::Materia::Check_Materials(&Materials())?;
+			let Materials = Materials();
+
+			::Materia::Check_Materials(&Materials)?;
+
+			::Materia::Check_Providers(&Materials, &Providers())?;
 
 			let Out = $crate::Assembly_Graph(
 				&Declaration.Name,
@@ -1565,6 +1592,18 @@ macro_rules! Element_Assembly_Test {
 				$Crate::Assembly::Materials().len(),
 				"every material resolves an address"
 			);
+
+			assert_eq!(
+				$Crate::Assembly::Providers().len(),
+				$Crate::Assembly::Materials().len(),
+				"every material has a qualified provider"
+			);
+
+			::Materia::Check_Providers(
+				&$Crate::Assembly::Materials(),
+				&$Crate::Assembly::Providers(),
+			)
+			.expect("every material has a qualified provider");
 
 			$Crate::Assembly::Declaration()
 				.Check()
