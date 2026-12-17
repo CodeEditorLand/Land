@@ -24,6 +24,12 @@
 //! - A path that is not a string literal: the parser error names the expected
 //!   shape.
 
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals
+)]
+
 use proc_macro::TokenStream;
 use quote::quote;
 

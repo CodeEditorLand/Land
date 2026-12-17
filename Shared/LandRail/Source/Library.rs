@@ -26,6 +26,12 @@
 //! - A path without the `Capability/` prefix: refused at the call site.
 //! - A raw `land_cap_*` flag: refused at the call site.
 
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals
+)]
+
 use proc_macro::TokenStream;
 use proc_macro2::{
 	Delimiter,

@@ -39,7 +39,7 @@
 //!   or shape.
 //! - A shape that folds into itself, or a fold deeper than 64.
 
-#![allow(non_snake_case, non_upper_case_globals)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 pub mod Block;
 

@@ -19,6 +19,12 @@
 //! - A stale projection: the test fails when the committed file no longer
 //!   matches.
 
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals
+)]
+
 use std::path::{Path, PathBuf};
 
 #[macro_use]
