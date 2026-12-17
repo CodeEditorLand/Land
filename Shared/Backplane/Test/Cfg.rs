@@ -101,6 +101,24 @@ fn Merge_Overrides_Flags_And_Keeps_Others() {
 }
 
 #[test]
+fn Names_Are_Sorted() {
+	let Set = Cfg::From_Names(&["beta", "alpha", "gamma"]);
+
+	assert_eq!(Set.Names(), vec!["alpha", "beta", "gamma"]);
+}
+
+#[test]
+fn Remove_Drops_A_Flag() {
+	let mut Set = Cfg::From_Names(&["alpha", "beta"]);
+
+	Set.Remove("alpha");
+
+	assert!(!Set.Matches("alpha"));
+
+	assert!(Set.Has("beta"));
+}
+
+#[test]
 fn Capability_Name_Uses_The_Prefix() {
 	assert_eq!(Backplane::Cfg::Capability_Name("window"), "land_cap_window");
 }
