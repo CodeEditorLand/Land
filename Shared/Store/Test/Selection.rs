@@ -1,0 +1,190 @@
+//! Selection derivation: the solver picks the one composition that provides
+//! every required capability and none of the forbidden ones.
+//!
+//! Fixture rows only - no store is opened. `Desktop+Sky` lists its
+//! capabilities directly; `Headless` provides `DocumentService` by root
+//! closure (`Roots = ["files"]`, capability `Tree = "files"`).
+
+/// One composition fixture row.
+fn Composition(
+	Id:&str,
+	Capabilities:&[&str],
+	Roots:&[&str],
+) -> Store::Composition::Type {
+	Store::Composition::Type {
+		Id:String::from(Id),
+
+		Capabilities:Capabilities.iter().map(|Each| String::from(*Each)).collect(),
+
+		Roots:Roots.iter().map(|Each| String::from(*Each)).collect(),
+	}
+}
+
+/// One capability fixture row.
+fn Capability(Id:&str, Tree:&str) -> Store::Capability::Type {
+	Store::Capability::Type {
+		Id:String::from(Id),
+
+		Provided_By:String::from("Fixture"),
+
+		Compiled:false,
+
+		Feature:String::new(),
+
+		Tree:String::from(Tree),
+
+		Tokens:Vec::new(),
+	}
+}
+
+/// The two compositions and the capability rows of the fixture.
+fn Rows() -> (Vec<Store::Composition::Type>, Vec<Store::Capability::Type>) {
+	(
+		vec![
+			Composition(
+				"Desktop+Sky",
+				&["CommandRelay", "Window", "DocumentService"],
+				&[],
+			),
+			Composition("Headless", &[], &["files"]),
+		],
+		vec![
+			Capability("CommandRelay", ""),
+			Capability("Window", ""),
+			Capability("DocumentService", "files"),
+		],
+	)
+}
+
+#[test]
+fn a_required_capability_selects_the_composition_that_provides_it() {
+	let (Compositions, Capabilities) = Rows();
+
+	let Selection = Store::Selection::Derive(
+		"Desktop",
+		&["Window"],
+		&[],
+		&Compositions,
+		&Capabilities,
+	)
+	.expect("Desktop+Sky provides Window");
+
+	assert_eq!(Selection.Id, "Active");
+
+	assert_eq!(Selection.Composition, "Desktop+Sky");
+
+	assert_eq!(Selection.Destination, "Desktop");
+}
+
+#[test]
+fn a_capability_provided_twice_is_refused_as_ambiguous() {
+	let (Compositions, Capabilities) = Rows();
+
+	let Error = Store::Selection::Derive(
+		"Server",
+		&["DocumentService"],
+		&[],
+		&Compositions,
+		&Capabilities,
+	)
+	.expect_err("both compositions provide DocumentService");
+
+	assert!(
+		Error.contains("ambiguous"),
+		"error names the ambiguity: {Error}"
+	);
+
+	assert!(
+		Error.contains("Desktop+Sky"),
+		"error names Desktop+Sky: {Error}"
+	);
+
+	assert!(Error.contains("Headless"), "error names Headless: {Error}");
+}
+
+#[test]
+fn a_required_and_forbidden_capability_is_refused_as_unsatisfiable() {
+	let (Compositions, Capabilities) = Rows();
+
+	let Error = Store::Selection::Derive(
+		"Desktop",
+		&["Window"],
+		&["Window"],
+		&Compositions,
+		&Capabilities,
+	)
+	.expect_err("no composition both provides and forbids Window");
+
+	assert!(
+		Error.contains("Window"),
+		"error names the unsatisfiable requirement: {Error}"
+	);
+
+	assert!(
+		Error.contains("Desktop+Sky") && Error.contains("Headless"),
+		"error lists the compositions tried: {Error}"
+	);
+}
+
+#[test]
+fn an_unknown_required_capability_is_refused_by_name() {
+	let (Compositions, Capabilities) = Rows();
+
+	let Error = Store::Selection::Derive(
+		"Desktop",
+		&["MissingCapability"],
+		&[],
+		&Compositions,
+		&Capabilities,
+	)
+	.expect_err("no composition provides MissingCapability");
+
+	assert!(
+		Error.contains("MissingCapability"),
+		"error names the missing capability: {Error}"
+	);
+
+	assert!(
+		Error.contains("Desktop+Sky") && Error.contains("Headless"),
+		"error lists the compositions tried: {Error}"
+	);
+}
+
+#[test]
+fn an_empty_destination_is_refused() {
+	let (Compositions, Capabilities) = Rows();
+
+	let Error = Store::Selection::Derive(
+		"",
+		&["Window"],
+		&[],
+		&Compositions,
+		&Capabilities,
+	)
+	.expect_err("an empty host is refused");
+
+	assert!(
+		Error.contains("destination"),
+		"error names the missing destination: {Error}"
+	);
+}
+
+#[test]
+fn a_forbidden_capability_excludes_the_composition_that_provides_it() {
+	let (Compositions, Capabilities) = Rows();
+
+	let Selection = Store::Selection::Derive(
+		"Server",
+		&["DocumentService"],
+		&["Window"],
+		&Compositions,
+		&Capabilities,
+	)
+	.expect("Headless provides DocumentService by root closure");
+
+	assert_eq!(Selection.Id, "Active");
+
+	assert_eq!(Selection.Composition, "Headless");
+
+	assert_eq!(Selection.Destination, "Server");
+}
