@@ -681,6 +681,19 @@ impl Backplane {
 		Seen
 	}
 
+	/// The union of two graphs: nodes and connections folded together.
+	pub fn Merge(&self, Other:&Self) -> Result<Self, Fold_Error> {
+		let mut Nodes = self.Nodes.clone();
+
+		Nodes.extend(Other.Nodes.iter().cloned());
+
+		let mut Connections = self.Connections.clone();
+
+		Connections.extend(Other.Connections.iter().cloned());
+
+		Self::Fold(Nodes, Connections)
+	}
+
 	/// Nodes with no incoming connection.
 	pub fn Roots(&self) -> Vec<&Node> {
 		self.Nodes

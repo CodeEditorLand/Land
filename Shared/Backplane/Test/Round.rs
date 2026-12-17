@@ -1,6 +1,6 @@
 //! Round-trip and validation tests for the backplane vocabulary.
 
-use Backplane::{
+use ::Backplane::{
 	Activation::{
 		Activation,
 		Cue,
@@ -125,6 +125,22 @@ fn Closure_Follows_Dependency_Edges() {
 	assert_eq!(Kept.Nodes.len(), 2);
 	assert_eq!(Kept.Connections.len(), 1);
 	assert!(Kept.Validate().is_ok());
+
+	let Other = Backplane::Fold(
+		vec![Detached.clone(), Node::Material("Extra".to_string())],
+		vec![Connection::New(
+			Detached.clone(),
+			Edge::Evidences,
+			Node::Material("Extra".to_string()),
+		)],
+	)
+	.expect("other");
+
+	let Merged = Graph.Merge(&Other).expect("merge");
+
+	assert_eq!(Merged.Nodes.len(), 5);
+	assert!(Merged.Validate().is_ok());
+	assert!(Merged.Check_Digest());
 }
 
 #[test]
@@ -144,7 +160,7 @@ fn Vocabulary_Enums_Round_Trip() {
 
 #[test]
 fn Build_Text_Round_Trips() {
-	let mut Build = Backplane::Build::Build::New();
+	let mut Build = ::Backplane::Build::Build::New();
 
 	Build
 		.Watch("Cargo.toml")
@@ -154,7 +170,7 @@ fn Build_Text_Round_Trips() {
 
 	let Text = Build.Text();
 
-	let Parsed = Backplane::Build::Build::Parse(&Text).expect("parse");
+	let Parsed = ::Backplane::Build::Build::Parse(&Text).expect("parse");
 
 	assert_eq!(Parsed.Text(), Text);
 

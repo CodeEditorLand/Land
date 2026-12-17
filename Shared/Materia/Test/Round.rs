@@ -56,7 +56,7 @@ fn Coordinate_Parses_And_Joins() {
 
 	assert_eq!(Child.Text(), "Core/Seal");
 
-	assert_eq!(Child.Parse("Core/Seal"), Child);
+	assert_eq!(Coordinate::Parse("Core/Seal"), Child);
 
 	assert_eq!(Child.Digest(), Child.Digest());
 

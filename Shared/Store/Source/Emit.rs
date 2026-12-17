@@ -401,25 +401,38 @@ pub fn Cfg_Flags_From(
 
 	Subscriptions:&[crate::Subscription::Type],
 ) -> String {
-	let mut Out = String::new();
+	let mut Declared = Backplane::Cfg::Cfg::New();
+
+	let mut Provided = Backplane::Cfg::Cfg::New();
 
 	for Subscription in Subscriptions {
 		if Subscription.Consumer != "Cfg" || Subscription.Detail.is_empty() {
 			continue;
 		}
 
-		Out.push_str(&format!(
-			"cargo:rustc-check-cfg=cfg({})\n",
-			Subscription.Detail
-		));
+		Declared.Flag(&Subscription.Detail);
 
 		let On = Rails
 			.iter()
 			.any(|Each| Each.Id == Subscription.Rail && Each.State == "On");
 
 		if On {
-			Out.push_str(&format!("cargo:rustc-cfg={}\n", Subscription.Detail));
+			Provided.Flag(&Subscription.Detail);
 		}
+	}
+
+	let mut Out = String::new();
+
+	for Line in Declared.Check_Lines() {
+		Out.push_str(&Line);
+
+		Out.push('\n');
+	}
+
+	for Line in Provided.Lines() {
+		Out.push_str(&Line);
+
+		Out.push('\n');
 	}
 
 	Out
