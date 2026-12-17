@@ -237,6 +237,13 @@ Emit_Registry!(
 
 Emit_Registry!(Emit_Mined_Registry, Mined, Mined_Registry, "Mined.rs");
 
+Emit_Registry!(
+	Emit_Requirement_Registry,
+	Requirement,
+	Requirement_Registry,
+	"Requirements.rs"
+);
+
 /// Declare the expanded and template renderers for one registry: read
 /// `$Family` rows from `Knowledge`, render the expanded text with
 /// `$Expanded_Emit` (written into `Target`) and the unexpanded store+walker
@@ -367,6 +374,14 @@ Render_Registry!(
 	Keybinding_Template
 );
 
+Render_Registry!(
+	Render_Requirement,
+	Template_Requirement,
+	Requirement,
+	Requirement_Registry,
+	Requirement_Template
+);
+
 type Registry_Render = fn(&Path) -> Result<String, String>;
 
 /// One settled registry: file name, expanded renderer, template renderer.
@@ -386,6 +401,7 @@ const REGISTRIES:&[Registry_Spec] = &[
 	("Capabilities.rs", Render_Capability, Template_Capability),
 	("Extensions.rs", Render_Extension, Template_Extension),
 	("Keybindings.rs", Render_Keybinding, Template_Keybinding),
+	("Requirements.rs", Render_Requirement, Template_Requirement),
 ];
 
 /// Write the expanded form into `Target` (`OUT_DIR/Expanded/<File>`): the

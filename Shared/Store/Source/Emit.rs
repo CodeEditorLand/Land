@@ -1034,6 +1034,30 @@ Registry! {
 	)
 }
 
+Registry! {
+	Requirement_Registry,
+
+	Requirement_Template,
+
+	"Requirements",
+
+	Requirement,
+
+	Known,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Requirement::Type| Each.Id.clone(),
+
+		|Each:&crate::Requirement::Type| Each.Element.clone(),
+
+		|Each:&crate::Requirement::Type| Each.Gate.clone(),
+
+		|Each:&crate::Requirement::Type| Each.Status.clone()
+	)
+}
+
 /// Fold a generated registry back into its rows: parse the text, read
 /// `COUNT`, `DIGEST` and `ALL`, and verify that `COUNT` matches the row count
 /// and `DIGEST` matches the `|`-joined cells. A mismatch is a failed
