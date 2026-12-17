@@ -78,11 +78,23 @@ pub fn Emit_Cfg_Flags(
 	Ok(())
 }
 
+/// Write a generated file to `Dir` when given (a source-tree `Generated`
+/// directory), else to `OUT_DIR`.
+fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
+	match Dir {
+		Some(Dir) => Store::Emit::Out_At(Dir, File, Text).map(|_| ()),
+
+		None => Store::Emit::Out(File, Text).map(|_| ()),
+	}
+}
+
 /// Emit the command registry from the stored command rows.
 pub fn Emit_Command_Registry(
 	Directives:&mut Build,
 
 	Knowledge:&Path,
+
+	Dir:Option<&Path>,
 ) -> Result<(), String> {
 	Directives.Watch(&Knowledge.to_string_lossy());
 
@@ -94,7 +106,7 @@ pub fn Emit_Command_Registry(
 
 	let Text = Store::Emit::Command_Registry(&Rows)?;
 
-	Store::Emit::Out("Commands.rs", &Text)?;
+	Write("Commands.rs", &Text, Dir)?;
 
 	Ok(())
 }
@@ -104,6 +116,8 @@ pub fn Emit_Route_Registration(
 	Directives:&mut Build,
 
 	Knowledge:&Path,
+
+	Dir:Option<&Path>,
 ) -> Result<(), String> {
 	Directives.Watch(&Knowledge.to_string_lossy());
 
@@ -137,7 +151,7 @@ pub fn Emit_Route_Registration(
 	let Text =
 		Store::Emit::Route_Registration_For(&Rails, &Rows, &Capabilities)?;
 
-	Store::Emit::Out("Routes.rs", &Text)?;
+	Write("Routes.rs", &Text, Dir)?;
 
 	Ok(())
 }
@@ -147,6 +161,8 @@ pub fn Emit_Terminals(
 	Directives:&mut Build,
 
 	Knowledge:&Path,
+
+	Dir:Option<&Path>,
 ) -> Result<(), String> {
 	Directives.Watch(&Knowledge.to_string_lossy());
 
@@ -158,7 +174,7 @@ pub fn Emit_Terminals(
 
 	let Text = Store::Emit::Terminal_Registry(&Rows)?;
 
-	Store::Emit::Out("Terminals.rs", &Text)?;
+	Write("Terminals.rs", &Text, Dir)?;
 
 	Ok(())
 }

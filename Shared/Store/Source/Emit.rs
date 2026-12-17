@@ -3,8 +3,10 @@
 //! ## What this is
 //!
 //! The pieces every Element build script repeats: render generated Rust from
-//! tokens (`quote!` + `prettyplease`), write it to `OUT_DIR` only when its
-//! bytes change, and build the command registry from `Store::Command`.
+//! tokens (`quote!` + `prettyplease`), write it to `OUT_DIR` (or to a given
+//! directory through `Out_At`, e.g. a source-tree `Generated` directory) only
+//! when its bytes change, and build the command registry from
+//! `Store::Command`.
 //!
 //! ## Why it exists
 //!
@@ -41,7 +43,16 @@ pub fn Out(File:&str, Text:&str) -> Result<PathBuf, String> {
 	let Directory =
 		S!(Context(std::env::var("OUT_DIR"), "OUT_DIR is not set"))?;
 
-	let At = Path::new(&Directory).join(File);
+	Out_At(Path::new(&Directory), File, Text)
+}
+
+/// Write a generated file into `Dir` (created when missing), only when its
+/// bytes differ. A consumer that keeps its generated files in a
+/// source-tree `Generated` directory calls this instead of `Out`.
+pub fn Out_At(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
+	S!(Context(std::fs::create_dir_all(Dir), Dir.display()))?;
+
+	let At = Dir.join(File);
 
 	match std::fs::read_to_string(&At) {
 		Ok(Each) if Each == Text => {},
@@ -497,6 +508,112 @@ pub fn Terminal_Registry(
 
 		pub fn Terminal(Id:&str) -> Option<&'static (&'static str, &'static str, &'static str, &'static str, &'static str, &'static [&'static str], &'static str)> {
 			TERMINALS.iter().find(|Each| Each.0 == Id)
+		}
+	};
+
+	Render(Tokens)
+}
+
+/// The service registry as generated Rust: `DIGEST`, `COUNT`, `ALL` of
+/// `(Id, Symbol, Module, Side, Dependents)` and `Known(Id)`.
+pub fn Service_Registry(
+	Rows:&[crate::Service::Type],
+) -> Result<String, String> {
+	let List = Rows
+		.iter()
+		.map(|Each| {
+			format!(
+				"{}|{}|{}|{}|{}",
+				Each.Id, Each.Symbol, Each.Module, Each.Side, Each.Dependents
+			)
+		})
+		.collect::<Vec<_>>()
+		.join("\n");
+
+	let Digest = crate::Model::Digest_Of(&List);
+
+	let Count = Rows.len();
+
+	let Pairs:Vec<TokenStream> = Rows
+		.iter()
+		.map(|Each| {
+			let (Id, Symbol, Module, Side, Dependents) = (
+				&Each.Id,
+				&Each.Symbol,
+				&Each.Module,
+				&Each.Side,
+				Each.Dependents,
+			);
+
+			quote! { (#Id, #Symbol, #Module, #Side, #Dependents) }
+		})
+		.collect();
+
+	let Tokens = quote! {
+		pub const DIGEST:&str = #Digest;
+
+		pub const COUNT:usize = #Count;
+
+		pub const ALL:&[(&str, &str, &str, &str, usize)] = &[ #(#Pairs),* ];
+
+		pub fn Known(Id:&str) -> bool {
+			ALL.iter().any(|(Each, ..)| *Each == Id)
+		}
+	};
+
+	Render(Tokens)
+}
+
+/// The boundary registry as generated Rust: `DIGEST`, `COUNT`, `ALL` of
+/// `(Service, Schemas, Channels, Proxies, Holes)` and `Find(Service)`.
+pub fn Boundary_Registry(
+	Rows:&[crate::Boundary::Type],
+) -> Result<String, String> {
+	let List = Rows
+		.iter()
+		.map(|Each| {
+			format!(
+				"{}|{}|{}|{}|{}",
+				Each.Service,
+				Each.Schemas.len(),
+				Each.Channels.len(),
+				Each.Proxies.len(),
+				Each.Holes
+			)
+		})
+		.collect::<Vec<_>>()
+		.join("\n");
+
+	let Digest = crate::Model::Digest_Of(&List);
+
+	let Count = Rows.len();
+
+	let Pairs:Vec<TokenStream> = Rows
+		.iter()
+		.map(|Each| {
+			let Service = &Each.Service;
+
+			let Schemas = Each.Schemas.len();
+
+			let Channels = Each.Channels.len();
+
+			let Proxies = Each.Proxies.len();
+
+			let Holes = Each.Holes;
+
+			quote! { (#Service, #Schemas, #Channels, #Proxies, #Holes) }
+		})
+		.collect();
+
+	let Tokens = quote! {
+		pub const DIGEST:&str = #Digest;
+
+		pub const COUNT:usize = #Count;
+
+		pub const ALL:&[(&str, usize, usize, usize, usize)] = &[ #(#Pairs),* ];
+
+		pub fn Find(Service:&str) -> Option<&'static (&'static str, usize, usize, usize, usize)> {
+			ALL.iter().find(|Each| Each.0 == Service)
 		}
 	};
 

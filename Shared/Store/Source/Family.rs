@@ -340,6 +340,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Policy::Descriptor(),
 		crate::Round::Descriptor(),
 		crate::Reference::Descriptor(),
+		crate::Extension::Descriptor(),
 		crate::ExtensionPoint::Descriptor(),
 		crate::Keybinding::Descriptor(),
 		crate::Menu::Descriptor(),

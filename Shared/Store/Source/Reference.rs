@@ -135,6 +135,10 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"store-internal; referrer of a service symbol derived by Rest facts",
 	),
 	("Event", "scanned from source by Rest facts"),
+	(
+		"Extension",
+		"derived from the pinned upstream extension manifests by Rest",
+	),
 	("ExtensionPoint", "scanned from source by Rest facts"),
 	("Keybinding", "scanned from source by Rest facts"),
 	("Menu", "scanned from source by Rest facts"),

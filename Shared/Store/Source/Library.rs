@@ -111,6 +111,8 @@ pub mod Derived;
 
 pub mod Position;
 
+pub mod Extension;
+
 pub mod ExtensionPoint;
 
 pub mod Env;

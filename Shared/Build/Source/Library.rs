@@ -523,7 +523,7 @@ mod Requirements_Test {
 			.unwrap_or_default();
 
 		assert!(
-			Registry.contains("OUT_DIR"),
+			Registry.contains("Generated/Commands.rs"),
 			"Mountain Command/Registry.rs must include the generated registry"
 		);
 	}

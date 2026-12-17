@@ -300,6 +300,10 @@ pub const Boundary:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const ExtensionPoint:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("ExtensionPoint");
 
+/// One built-in extension the pinned upstream editor declares.
+pub const Extension:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Extension");
+
 /// One registered keybinding rule.
 pub const Keybinding:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Keybinding");
