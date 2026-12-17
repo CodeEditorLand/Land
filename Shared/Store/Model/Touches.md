@@ -3,7 +3,7 @@
 # Store - Touches
 
 revision: `working-tree`
-digest: `6f9320b0d23cd61ea0c89f822baddf2f7f94e48c197a7a379c3b0d81ead697ca`
+digest: `6ab31eb3504a94cda1e904edff7ced308adf537746404f36ce4e2a8783f31488`
 
 | Rail | By | Event | State | Seq |
 |---|---|---|---|---:|
@@ -51,6 +51,8 @@ digest: `6f9320b0d23cd61ea0c89f822baddf2f7f94e48c197a7a379c3b0d81ead697ca`
 | `Capability/CommandRelay` | `Rail::Reduce` | `Born` | `On` | 1 |
 | `Capability/CommandRelay` | `Rail::Reduce` | `Changed` | `Off` | 2 |
 | `Capability/CommandRelay` | `Rail::Reduce` | `Changed` | `On` | 3 |
+| `Capability/CommandRelay` | `Rail::Reduce` | `Changed` | `Off` | 4 |
+| `Capability/CommandRelay` | `Rail::Reduce` | `Changed` | `On` | 5 |
 | `Capability/Commands` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Comments` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Configuration` | `Rail::Reduce` | `Born` | `Off` | 1 |
@@ -93,6 +95,8 @@ digest: `6f9320b0d23cd61ea0c89f822baddf2f7f94e48c197a7a379c3b0d81ead697ca`
 | `Capability/ExternalTerminal` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/ExternalUriOpener` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Files` | `Rail::Reduce` | `Born` | `Off` | 1 |
+| `Capability/Files` | `Rail::Reduce` | `Changed` | `On` | 2 |
+| `Capability/Files` | `Rail::Reduce` | `Changed` | `Off` | 3 |
 | `Capability/FilesConfiguration` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Folding` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Format` | `Rail::Reduce` | `Born` | `Off` | 1 |
@@ -243,6 +247,8 @@ digest: `6f9320b0d23cd61ea0c89f822baddf2f7f94e48c197a7a379c3b0d81ead697ca`
 | `Capability/Window` | `Rail::Reduce` | `Born` | `On` | 1 |
 | `Capability/Window` | `Rail::Reduce` | `Changed` | `Off` | 2 |
 | `Capability/Window` | `Rail::Reduce` | `Changed` | `On` | 3 |
+| `Capability/Window` | `Rail::Reduce` | `Changed` | `Off` | 4 |
+| `Capability/Window` | `Rail::Reduce` | `Changed` | `On` | 5 |
 | `Capability/Windows` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/WorkingCopy` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Workspace` | `Rail::Reduce` | `Born` | `Off` | 1 |
@@ -254,6 +260,8 @@ digest: `6f9320b0d23cd61ea0c89f822baddf2f7f94e48c197a7a379c3b0d81ead697ca`
 | `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Born` | `On` | 1 |
 | `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Changed` | `Off` | 2 |
 | `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Changed` | `On` | 3 |
+| `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Changed` | `Off` | 4 |
+| `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Changed` | `On` | 5 |
 | `Route/workbench.action.files.openFile` | `Rail::Reduce` | `Born` | `On` | 1 |
 | `Route/workbench.action.files.save` | `Rail::Reduce` | `Born` | `On` | 1 |
 | `Route/workbench.action.openWalkthrough` | `Rail::Reduce` | `Born` | `On` | 1 |
