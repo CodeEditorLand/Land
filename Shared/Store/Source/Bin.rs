@@ -59,6 +59,8 @@ fn main() {
 
 		Some("consumers") => Consumers(&Arguments),
 
+		Some("consumer") => Consumer_Show(&Arguments),
+
 		Some("host") => Host(&Arguments),
 
 		Some("routes") => Routes(&Arguments),
@@ -138,6 +140,8 @@ fn Usage() -> ! {
 	eprintln!("store hosts <store>");
 
 	eprintln!("store consumers <store>");
+
+	eprintln!("store consumer <store> <service>");
 
 	eprintln!("store host <store> <id>");
 
@@ -903,6 +907,35 @@ fn Plan(Arguments:&[String]) {
 		Derivation,
 	) {
 		Ok(Count) => println!("plan\t{Count} record(s) written"),
+
+		Err(Why) => {
+			Backplane::Fatal!("store: {Why}", 1);
+		},
+	}
+}
+
+/// Print the consumer rows of one service row key (`store consumer <store>
+/// <service>`).
+fn Consumer_Show(Arguments:&[String]) {
+	if Arguments.len() < 3 {
+		Usage();
+	}
+
+	let Key = &Arguments[2];
+
+	match Store::Consumer::Read(std::path::Path::new(&Arguments[1])) {
+		Ok(Rows) => {
+			let Owned:Vec<&Store::Consumer::Type> = Rows
+				.iter()
+				.filter(|Each| &Each.Service == Key)
+				.collect();
+
+			println!("{} consumer(s) of {Key}", Owned.len());
+
+			for Row in Owned {
+				println!("  {:<12} {}", Row.Context, Row.Module);
+			}
+		},
 
 		Err(Why) => {
 			Backplane::Fatal!("store: {Why}", 1);
