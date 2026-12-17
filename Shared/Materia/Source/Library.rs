@@ -531,7 +531,8 @@ pub mod Catalogue {
 /// The five Materia levels, outer to inner.
 pub mod Level {
 
-	/// One level in Products -> Application -> Orchestration -> Assemblies -> Materia.
+	/// One level in Products -> Application -> Orchestration -> Assemblies ->
+	/// Materia.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 	pub enum Level {
 		/// The shipped application or product.
@@ -1313,9 +1314,9 @@ pub fn Check_Providers(
 			format!("material `{}` has no address", Each.Name)
 		})?;
 
-		let Covered = Providers
-			.iter()
-			.any(|Provider| Provider.Check().is_ok() && Provider.Operation == Address);
+		let Covered = Providers.iter().any(|Provider| {
+			Provider.Check().is_ok() && Provider.Operation == Address
+		});
 
 		if !Covered {
 			return Err(format!(

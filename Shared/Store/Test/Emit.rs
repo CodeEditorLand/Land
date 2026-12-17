@@ -6,11 +6,19 @@
 //! whose rail is `On`.
 
 use Store::{
-	Capability::Type as Capability, Composition::Type as Composition,
-	Emit, Rail::Type as Rail, Subscription::Type as Subscription,
+	Capability::Type as Capability,
+	Composition::Type as Composition,
+	Emit,
+	Rail::Type as Rail,
+	Subscription::Type as Subscription,
 };
 
-fn Capability_Row(Id:&str, Compiled:bool, Feature:&str, Tree:&str) -> Capability {
+fn Capability_Row(
+	Id:&str,
+	Compiled:bool,
+	Feature:&str,
+	Tree:&str,
+) -> Capability {
 	Capability {
 		Id:String::from(Id),
 
@@ -40,8 +48,11 @@ fn Rail_Row(Id:&str, State:&str) -> Rail {
 
 fn Subscription_Row(
 	Id:&str,
+
 	Rail:&str,
+
 	Consumer:&str,
+
 	Detail:&str,
 ) -> Subscription {
 	Subscription {
@@ -125,7 +136,12 @@ fn cfg_flags_from_checks_cfg_subscriptions_and_enables_only_on_rails() {
 	];
 
 	let Subscriptions = vec![
-		Subscription_Row("cfg:Alpha", "Capability/Alpha", "Cfg", "land_cap_alpha"),
+		Subscription_Row(
+			"cfg:Alpha",
+			"Capability/Alpha",
+			"Cfg",
+			"land_cap_alpha",
+		),
 		Subscription_Row("cfg:Beta", "Capability/Beta", "Cfg", "land_cap_beta"),
 		Subscription_Row(
 			"cfg:Missing",
@@ -133,9 +149,19 @@ fn cfg_flags_from_checks_cfg_subscriptions_and_enables_only_on_rails() {
 			"Cfg",
 			"land_cap_missing",
 		),
-		Subscription_Row("projection:Gamma", "Capability/Gamma", "Projection", "Rails.md"),
+		Subscription_Row(
+			"projection:Gamma",
+			"Capability/Gamma",
+			"Projection",
+			"Rails.md",
+		),
 		Subscription_Row("cfg:Empty", "Capability/Gamma", "Cfg", ""),
-		Subscription_Row("cfg:AlphaAgain", "Capability/Alpha", "Cfg", "land_cap_alpha"),
+		Subscription_Row(
+			"cfg:AlphaAgain",
+			"Capability/Alpha",
+			"Cfg",
+			"land_cap_alpha",
+		),
 	];
 
 	let Text = Emit::Cfg_Flags_From(&Rails, &Subscriptions);
@@ -162,10 +188,7 @@ fn cfg_flags_from_checks_cfg_subscriptions_and_enables_only_on_rails() {
 		"a subscription without a rail must not enable its flag"
 	);
 
-	assert!(
-		!Text.contains("Rails.md"),
-		"a non-Cfg consumer must be ignored"
-	);
+	assert!(!Text.contains("Rails.md"), "a non-Cfg consumer must be ignored");
 }
 
 #[test]
@@ -173,7 +196,12 @@ fn cfg_flags_from_is_empty_without_cfg_subscriptions() {
 	let Rails = vec![Rail_Row("Capability/Alpha", "On")];
 
 	let Subscriptions = vec![
-		Subscription_Row("projection:Rails", "Capability/Alpha", "Projection", "Rails.md"),
+		Subscription_Row(
+			"projection:Rails",
+			"Capability/Alpha",
+			"Projection",
+			"Rails.md",
+		),
 		Subscription_Row("cfg:Empty", "Capability/Alpha", "Cfg", ""),
 	];
 

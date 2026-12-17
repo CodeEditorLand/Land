@@ -78,8 +78,8 @@ fn Hex64(Value:&str) -> bool {
 }
 
 fn Temp_Root(Name:&str) -> PathBuf {
-	let Root =
-		std::env::temp_dir().join(format!("FactoryExpand-{Name}-{}", std::process::id()));
+	let Root = std::env::temp_dir()
+		.join(format!("FactoryExpand-{Name}-{}", std::process::id()));
 
 	let _ = fs::remove_dir_all(&Root);
 
@@ -89,11 +89,7 @@ fn Temp_Root(Name:&str) -> PathBuf {
 }
 
 fn Shape_Rows(Table:&Table) -> Vec<(u16, String)> {
-	Table
-		.Shape
-		.iter()
-		.map(|Each| (Each.ID, Each.Name.clone()))
-		.collect()
+	Table.Shape.iter().map(|Each| (Each.ID, Each.Name.clone())).collect()
 }
 
 #[test]
@@ -131,9 +127,14 @@ fn report_record_round_trips_and_refuses_malformed_lines() {
 
 	// Wrong field count.
 	assert_eq!(Report::Record::Parse(""), None);
-	assert_eq!(Report::Record::Parse("expanded\tTexted\t3\there\tthere\torigin\tin"), None);
 	assert_eq!(
-		Report::Record::Parse("expanded\tTexted\t3\there\tthere\torigin\tin\tout\textra"),
+		Report::Record::Parse("expanded\tTexted\t3\there\tthere\torigin\tin"),
+		None
+	);
+	assert_eq!(
+		Report::Record::Parse(
+			"expanded\tTexted\t3\there\tthere\torigin\tin\tout\textra"
+		),
 		None
 	);
 
@@ -143,11 +144,15 @@ fn report_record_round_trips_and_refuses_malformed_lines() {
 		None
 	);
 	assert_eq!(
-		Report::Record::Parse("expanded\tTexted\tx\there\tthere\torigin\tin\tout"),
+		Report::Record::Parse(
+			"expanded\tTexted\tx\there\tthere\torigin\tin\tout"
+		),
 		None
 	);
 	assert_eq!(
-		Report::Record::Parse("expanded\tTexted\t70000\there\tthere\torigin\tin\tout"),
+		Report::Record::Parse(
+			"expanded\tTexted\t70000\there\tthere\torigin\tin\tout"
+		),
 		None
 	);
 
@@ -269,12 +274,16 @@ fn manifest_text_parse_digest_round_trip_and_refusal() {
 	// Blank lines are ignored; the parsed manifest is unchanged.
 	let Padded = format!("\n{Text}\n\n");
 
-	assert_eq!(Report::Manifest::Parse(&Padded).expect("blank lines"), Manifest);
+	assert_eq!(
+		Report::Manifest::Parse(&Padded).expect("blank lines"),
+		Manifest
+	);
 
 	// Malformed line in the middle refuses and names the line.
 	let Broken = format!("{Text}not\ta\trecord\n");
 
-	let Why = Report::Manifest::Parse(&Broken).expect_err("malformed line must refuse");
+	let Why = Report::Manifest::Parse(&Broken)
+		.expect_err("malformed line must refuse");
 
 	assert!(Why.contains("malformed expansion record"), "{Why}");
 	assert!(Why.contains("not\ta\trecord"), "{Why}");
@@ -331,7 +340,8 @@ fn manifest_write_and_read_round_trip() {
 
 	let Missing = Root.join("Nested/Absent.tsv");
 
-	let Why = Report::Manifest::Read(&Missing).expect_err("missing manifest refuses");
+	let Why =
+		Report::Manifest::Read(&Missing).expect_err("missing manifest refuses");
 
 	assert!(Why.contains("cannot read"), "{Why}");
 
@@ -431,7 +441,8 @@ fn expand_fn_simple_sources_and_refusals() {
 	assert!(Has(&Plain, "A + B"), "{Plain}");
 
 	// Empty source is accepted and stays empty.
-	let Empty_Source = Factory::Expand::Fn("", &[], "probe.rs").expect("empty source");
+	let Empty_Source =
+		Factory::Expand::Fn("", &[], "probe.rs").expect("empty source");
 	assert!(Empty_Source.trim().is_empty(), "{Empty_Source:?}");
 
 	// A global lexeme call expands.
@@ -458,8 +469,9 @@ fn expand_fn_simple_sources_and_refusals() {
 
 	// An unknown local macro name with no table loaded is not a lexeme call:
 	// it is left untouched rather than mis-expanded.
-	let Unloaded = Factory::Expand::Fn("fn f() { V!(Twice(2)); }", &[], "probe.rs")
-		.expect("unloaded local macro passes through");
+	let Unloaded =
+		Factory::Expand::Fn("fn f() { V!(Twice(2)); }", &[], "probe.rs")
+			.expect("unloaded local macro passes through");
 
 	assert!(Has(&Unloaded, "V!(Twice(2))"), "{Unloaded}");
 
@@ -474,15 +486,22 @@ L! {
 	)
 	.expect("local lexemes");
 
-	let Local_Out =
-		Factory::Expand::Fn("fn f() { let _ = V!(Twice(2)); }", &Local, "probe.rs")
-			.expect("local lexeme expands");
+	let Local_Out = Factory::Expand::Fn(
+		"fn f() { let _ = V!(Twice(2)); }",
+		&Local,
+		"probe.rs",
+	)
+	.expect("local lexeme expands");
 
 	assert!(!Local_Out.contains("V!("), "{Local_Out}");
 	assert!(Has(&Local_Out, "(2) * 2"), "{Local_Out}");
 
-	let Why = Factory::Expand::Fn("fn f() { let _ = V!(Missing(1)); }", &Local, "probe.rs")
-		.expect_err("unknown shape must refuse");
+	let Why = Factory::Expand::Fn(
+		"fn f() { let _ = V!(Missing(1)); }",
+		&Local,
+		"probe.rs",
+	)
+	.expect_err("unknown shape must refuse");
 
 	assert!(Why.contains("probe.rs"), "{Why}");
 	assert!(Why.contains("unknown shape"), "{Why}");
@@ -490,8 +509,9 @@ L! {
 
 	// An unknown global shape refuses with the path, the call name and the
 	// shape name.
-	let Why = Factory::Expand::Fn("fn f() { let _ = T!(Nope(1)); }", &[], "probe.rs")
-		.expect_err("unknown global shape must refuse");
+	let Why =
+		Factory::Expand::Fn("fn f() { let _ = T!(Nope(1)); }", &[], "probe.rs")
+			.expect_err("unknown global shape must refuse");
 
 	assert!(Why.contains("probe.rs"), "{Why}");
 	assert!(Why.contains("unknown shape"), "{Why}");
@@ -546,11 +566,13 @@ pub(crate) use V;
 
 	fs::write(Authored.join("Consumer.rs"), Consumer_Source).expect("consumer");
 
-	fs::write(Authored.join("Source/Template.rs"), Template_Source).expect("template");
+	fs::write(Authored.join("Source/Template.rs"), Template_Source)
+		.expect("template");
 
 	fs::write(Authored.join("Assets/Data.txt"), Asset_Bytes).expect("asset");
 
-	let Summary = Tree::Out(&Authored, &Out, &["Library.rs"]).expect("tree expands");
+	let Summary =
+		Tree::Out(&Authored, &Out, &["Library.rs"]).expect("tree expands");
 
 	assert_eq!(Summary.Authored, 5, "{Summary:?}");
 	assert_eq!(Summary.Changed, 5, "{Summary:?}");
@@ -558,24 +580,29 @@ pub(crate) use V;
 	assert!(!Summary.Manifest.Is_Empty());
 	Summary.Manifest.Check().expect("manifest checks");
 
-	for Relative in ["Library.rs", "Consumer.rs", "Source/Template.rs", "Assets/Data.txt"] {
+	for Relative in
+		["Library.rs", "Consumer.rs", "Source/Template.rs", "Assets/Data.txt"]
+	{
 		assert!(Out.join(Relative).is_file(), "missing {Relative}");
 	}
 
-	let Library_Out = fs::read_to_string(Out.join("Library.rs")).expect("library out");
+	let Library_Out =
+		fs::read_to_string(Out.join("Library.rs")).expect("library out");
 
 	assert!(!Library_Out.contains("T!("), "{Library_Out}");
 	assert!(Has(&Library_Out, ".get(\"value\")"), "{Library_Out}");
 	assert!(Has(&Library_Out, ".unwrap_or(\"fallback\")"), "{Library_Out}");
 
-	let Consumer_Out = fs::read_to_string(Out.join("Consumer.rs")).expect("consumer out");
+	let Consumer_Out =
+		fs::read_to_string(Out.join("Consumer.rs")).expect("consumer out");
 
 	assert!(!Consumer_Out.contains("V!("), "{Consumer_Out}");
 	assert!(!Consumer_Out.contains("T!("), "{Consumer_Out}");
 	assert!(Has(&Consumer_Out, "(3) * 2"), "{Consumer_Out}");
 	assert!(Has(&Consumer_Out, "(None).unwrap_or(7)"), "{Consumer_Out}");
 
-	let Template_Out = fs::read_to_string(Out.join("Source/Template.rs")).expect("template out");
+	let Template_Out = fs::read_to_string(Out.join("Source/Template.rs"))
+		.expect("template out");
 
 	assert!(!Template_Out.is_empty());
 	assert!(!Template_Out.contains("V!("), "{Template_Out}");
@@ -602,7 +629,8 @@ pub(crate) use V;
 
 	assert_eq!(Read, Summary.Manifest);
 
-	let Theres:Vec<String> = Parsed.Entries.iter().map(|Each| Each.There.clone()).collect();
+	let Theres:Vec<String> =
+		Parsed.Entries.iter().map(|Each| Each.There.clone()).collect();
 
 	assert_eq!(
 		Theres,
@@ -615,11 +643,17 @@ pub(crate) use V;
 
 	for Each in &Parsed.Entries {
 		assert_eq!(Each.Word, Report::Word::Expanded);
+
 		assert_eq!(Each.Shape, "file");
+
 		assert_eq!(Each.ID, 0);
+
 		assert_eq!(Each.Origin, "authored");
+
 		assert!(!Each.Here.is_empty(), "{Each:?}");
+
 		assert!(Hex64(&Each.Input), "{Each:?}");
+
 		assert!(Hex64(&Each.Output), "{Each:?}");
 	}
 
@@ -630,6 +664,7 @@ pub(crate) use V;
 		.expect("consumer record");
 
 	assert_ne!(Consumer_Record.Input, Consumer_Record.Output);
+
 	assert_eq!(Consumer_Record.Input, Report::Digest_Of(Consumer_Source));
 
 	assert_eq!(Consumer_Record.Output, Report::Digest_Of(&Consumer_Out));
@@ -641,13 +676,17 @@ pub(crate) use V;
 		.expect("library record");
 
 	assert_ne!(Library_Record.Input, Library_Record.Output);
+
 	assert_eq!(Library_Record.Input, Report::Digest_Of(Library_Source));
 
 	// A second pass writes nothing new and reproduces the same manifest.
-	let Second = Tree::Out(&Authored, &Out, &["Library.rs"]).expect("second pass");
+	let Second =
+		Tree::Out(&Authored, &Out, &["Library.rs"]).expect("second pass");
 
 	assert_eq!(Second.Authored, 5);
+
 	assert_eq!(Second.Changed, 0);
+
 	assert_eq!(Second.Manifest, Summary.Manifest);
 
 	assert_eq!(
@@ -671,6 +710,7 @@ fn tree_out_with_provider_resolves_and_refuses_bind() {
 	let Root = Temp_Root("TreeProvider");
 
 	let Authored = Root.join("Authored");
+
 	let Out = Root.join("Out");
 
 	fs::create_dir_all(&Authored).expect("authored dir");
@@ -685,19 +725,25 @@ fn tree_out_with_provider_resolves_and_refuses_bind() {
 		.expect("provider tree expands");
 
 	assert_eq!(Summary.Authored, 1);
+
 	assert_eq!(Summary.Changed, 1);
+
 	assert_eq!(Summary.Manifest.Len(), 1);
 
-	let Generated = fs::read_to_string(Out.join("Library.rs")).expect("generated");
+	let Generated =
+		fs::read_to_string(Out.join("Library.rs")).expect("generated");
 
 	assert!(!Generated.contains("T!("), "{Generated}");
+
 	assert!(Has(&Generated, "true"), "{Generated}");
 
 	let Why = Tree::Out(&Authored, &Root.join("OutEmpty"), &["Library.rs"])
 		.expect_err("empty provider must refuse bind");
 
 	assert!(Why.contains("no provider value"), "{Why}");
+
 	assert!(Why.contains("enabled"), "{Why}");
+
 	assert!(Why.contains("Library.rs"), "{Why}");
 
 	let _ = fs::remove_dir_all(&Root);
@@ -711,12 +757,17 @@ fn global_fn_caches_and_compiles_the_shared_lexicon() {
 
 	let Second = Factory::Global::Fn().expect("cached lexicon");
 
-	assert!(Rc::ptr_eq(&First, &Second), "second call must reuse the cached table");
+	assert!(
+		Rc::ptr_eq(&First, &Second),
+		"second call must reuse the cached table"
+	);
 
 	let Expected = Shape_Rows(&First);
 
 	assert!(!Expected.is_empty());
+
 	assert!(Expected.iter().any(|(_, Name)| Name == "Texted"));
+
 	assert!(Expected.iter().any(|(_, Name)| Name == "Or"));
 
 	// Compile is uncached, deterministic and matches the cached table's rows.
@@ -735,6 +786,7 @@ fn global_fn_caches_and_compiles_the_shared_lexicon() {
 	let Third = Factory::Global::Fn().expect("recompiled lexicon");
 
 	assert!(!Rc::ptr_eq(&First, &Third), "Clear must drop the cached table");
+
 	assert_eq!(Shape_Rows(&Third), Expected);
 
 	// The cache is thread-local: another thread compiles and caches its own.

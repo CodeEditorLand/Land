@@ -475,10 +475,7 @@ pub fn Neutralize(Pieces:&[Piece]) -> Vec<Piece> {
 		.map(|Each| {
 			match Each {
 				Piece::Leaf(Leaf) => {
-					Piece::Leaf(Leaf {
-						Span:Span::call_site(),
-						..Leaf.clone()
-					})
+					Piece::Leaf(Leaf { Span:Span::call_site(), ..Leaf.clone() })
 				},
 
 				Piece::Group(Group) => {

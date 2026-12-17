@@ -114,11 +114,8 @@ fn Invocation_Next_Saturates_At_Max() {
 
 	assert_eq!(Second.Attempt, 2);
 
-	let Max = Invocation {
-		Activation:Second.Activation.clone(),
-
-		Attempt:u32::MAX,
-	};
+	let Max =
+		Invocation { Activation:Second.Activation.clone(), Attempt:u32::MAX };
 
 	assert_eq!(Max.Next().Attempt, u32::MAX);
 }

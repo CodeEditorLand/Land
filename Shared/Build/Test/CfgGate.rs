@@ -16,11 +16,10 @@
 //! 3. Every `#[LandRail::when/unless("Capability/<Name>")]` names a capability
 //!    declared in `Shared/Store/Source/Capability.rs` (currently `Window`,
 //!    `CommandRelay`, `DocumentService`) and its derived flag matches that
-//!    declaration's feature
-//!    (`Backplane::Cfg::Capability_Flag(Name) ==
-//!    Backplane::Cfg::Capability_Name(Feature)`). The rule keeps the
-//!    attribute surface a closed set over the authored capability rows
-//!    instead of free strings.
+//!    declaration's feature (`Backplane::Cfg::Capability_Flag(Name) ==
+//!    Backplane::Cfg::Capability_Name(Feature)`). The rule keeps the attribute
+//!    surface a closed set over the authored capability rows instead of free
+//!    strings.
 //!
 //! Uses std only (`std::fs` walk) so the gate adds no dependency.
 
@@ -29,14 +28,15 @@ use std::path::{Path, PathBuf};
 use Backplane::Cfg;
 
 /// Directories never treated as product source.
-const Skip_Dirs: &[&str] =
+const Skip_Dirs:&[&str] =
 	&["Target", "Documentation", "Dependency", "node_modules", ".git"];
 
 /// The authored capability declarations the LandRail paths must match.
-const Declarations_Path: &str = "Shared/Store/Source/Capability.rs";
+const Declarations_Path:&str = "Shared/Store/Source/Capability.rs";
 
 /// The capability declarations that must exist (the authored rows).
-const Expected_Declarations: &[&str] = &["Window", "CommandRelay", "DocumentService"];
+const Expected_Declarations:&[&str] =
+	&["Window", "CommandRelay", "DocumentService"];
 
 /// The Land root: the first ancestor of `CARGO_MANIFEST_DIR` holding
 /// `.env.Land` or `.env.Land.Sample`, falling back to `../..`.
@@ -44,7 +44,9 @@ fn Land_Root() -> PathBuf {
 	let Manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
 
 	for Base in Manifest.ancestors() {
-		if Base.join(".env.Land").is_file() || Base.join(".env.Land.Sample").is_file() {
+		if Base.join(".env.Land").is_file()
+			|| Base.join(".env.Land.Sample").is_file()
+		{
 			return Base.to_path_buf();
 		}
 	}
@@ -57,7 +59,7 @@ fn Land_Root() -> PathBuf {
 
 /// Collect every product `.rs` file under `Dir`, skipping the excluded
 /// directories and every `Test/` directory or `Test*.rs` file.
-fn Product_Files(Dir: &Path, Out: &mut Vec<PathBuf>) {
+fn Product_Files(Dir:&Path, Out:&mut Vec<PathBuf>) {
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
 		return;
 	};
@@ -67,7 +69,8 @@ fn Product_Files(Dir: &Path, Out: &mut Vec<PathBuf>) {
 
 		let Name = Entry.file_name().to_string_lossy().to_string();
 
-		let Is_Dir = Entry.file_type().map(|Each| Each.is_dir()).unwrap_or(false);
+		let Is_Dir =
+			Entry.file_type().map(|Each| Each.is_dir()).unwrap_or(false);
 
 		if Is_Dir {
 			if Skip_Dirs.contains(&Name.as_str()) || Name == "Test" {
@@ -103,7 +106,7 @@ fn All_Product_Files() -> (PathBuf, Vec<PathBuf>) {
 /// Strip a `//` line comment while leaving string and character literals
 /// intact enough to find comment markers. Doc comments (`///`, `//!`) are
 /// comments too, so examples in docs do not trip the gate.
-fn Strip_Comment(Line: &str) -> &str {
+fn Strip_Comment(Line:&str) -> &str {
 	let Bytes = Line.as_bytes();
 
 	let mut Index = 0;
@@ -148,15 +151,12 @@ fn Strip_Comment(Line: &str) -> &str {
 }
 
 /// Relative path from the Land root, using `/` separators for stable checks.
-fn Relative(Root: &Path, Path: &Path) -> String {
-	Path.strip_prefix(Root)
-		.unwrap_or(Path)
-		.to_string_lossy()
-		.replace('\\', "/")
+fn Relative(Root:&Path, Path:&Path) -> String {
+	Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy().replace('\\', "/")
 }
 
 /// The quoted value following `Marker` in `Text`.
-fn Quoted_After(Text: &str, Marker: &str) -> Option<String> {
+fn Quoted_After(Text:&str, Marker:&str) -> Option<String> {
 	let Start = Text.find(Marker)? + Marker.len();
 
 	let Rest = &Text[Start..];
@@ -167,7 +167,7 @@ fn Quoted_After(Text: &str, Marker: &str) -> Option<String> {
 }
 
 /// The `(Id, Feature)` pairs declared in `Capability.rs`.
-fn Declarations(Text: &str) -> Vec<(String, String)> {
+fn Declarations(Text:&str) -> Vec<(String, String)> {
 	let mut Out = Vec::new();
 
 	let mut Pending:Option<String> = None;
@@ -184,13 +184,16 @@ fn Declarations(Text: &str) -> Vec<(String, String)> {
 				continue;
 			};
 
-			let Feature = if let Some(Value) = Quoted_After(Rest, "String::from(\"") {
-				Some(Value)
-			} else if let Some(Value) = Quoted_After(Rest, "Capability_Feature(\"") {
-				Some(Cfg::Capability_Feature(&Value))
-			} else {
-				None
-			};
+			let Feature =
+				if let Some(Value) = Quoted_After(Rest, "String::from(\"") {
+					Some(Value)
+				} else if let Some(Value) =
+					Quoted_After(Rest, "Capability_Feature(\"")
+				{
+					Some(Cfg::Capability_Feature(&Value))
+				} else {
+					None
+				};
 
 			if let Some(Feature) = Feature {
 				Out.push((Id, Feature));
@@ -205,7 +208,10 @@ fn Declarations(Text: &str) -> Vec<(String, String)> {
 
 /// Every `(file, capability, line)` named by a `LandRail::when/unless`
 /// attribute in the product source.
-fn LandRail_Paths(Root: &Path, Files: &[PathBuf]) -> Vec<(String, String, usize)> {
+fn LandRail_Paths(
+	Root:&Path,
+	Files:&[PathBuf],
+) -> Vec<(String, String, usize)> {
 	let mut Out = Vec::new();
 
 	for Path in Files {
@@ -231,7 +237,11 @@ fn LandRail_Paths(Root: &Path, Files: &[PathBuf]) -> Vec<(String, String, usize)
 						break;
 					};
 
-					Out.push((Rel.clone(), After[..End].to_string(), Index + 1));
+					Out.push((
+						Rel.clone(),
+						After[..End].to_string(),
+						Index + 1,
+					));
 
 					Rest = &After[End..];
 				}
@@ -253,11 +263,8 @@ fn no_raw_land_cap_cfg_attributes() {
 			continue;
 		};
 
-		let Code:String = Text
-			.lines()
-			.map(Strip_Comment)
-			.collect::<Vec<_>>()
-			.join("\n");
+		let Code:String =
+			Text.lines().map(Strip_Comment).collect::<Vec<_>>().join("\n");
 
 		let Rel = Relative(&Root, Path);
 
@@ -271,14 +278,18 @@ fn no_raw_land_cap_cfg_attributes() {
 			if Attribute.contains("land_cap_") {
 				let Line = Code[..At].matches('\n').count() + 1;
 
-				Bad.push(format!("{Rel}:{Line}: {}", Attribute.replace('\n', " ")));
+				Bad.push(format!(
+					"{Rel}:{Line}: {}",
+					Attribute.replace('\n', " ")
+				));
 			}
 		}
 	}
 
 	assert!(
 		Bad.is_empty(),
-		"raw #[cfg(...land_cap_...)] attribute sites in product source: {Bad:#?}"
+		"raw #[cfg(...land_cap_...)] attribute sites in product source: \
+		 {Bad:#?}"
 	);
 }
 
@@ -291,7 +302,9 @@ fn no_land_cap_string_literals_outside_owner_crates() {
 	for Path in &Files {
 		let Rel = Relative(&Root, Path);
 
-		if Rel.starts_with("Shared/Backplane/") || Rel.starts_with("Shared/LandRail/") {
+		if Rel.starts_with("Shared/Backplane/")
+			|| Rel.starts_with("Shared/LandRail/")
+		{
 			continue;
 		}
 
@@ -320,7 +333,8 @@ fn land_rail_capabilities_match_declarations() {
 	let (Root, Files) = All_Product_Files();
 
 	let Declarations_Text =
-		std::fs::read_to_string(Root.join(Declarations_Path)).unwrap_or_default();
+		std::fs::read_to_string(Root.join(Declarations_Path))
+			.unwrap_or_default();
 
 	let Declared = Declarations(&Declarations_Text);
 
@@ -334,13 +348,15 @@ fn land_rail_capabilities_match_declarations() {
 
 	assert!(
 		Mut_Missing.is_empty(),
-		"{Declarations_Path} is missing capability declaration(s): {Mut_Missing:?}"
+		"{Declarations_Path} is missing capability declaration(s): \
+		 {Mut_Missing:?}"
 	);
 
 	let mut Bad:Vec<String> = Vec::new();
 
 	for (File, Name, Line) in LandRail_Paths(&Root, &Files) {
-		let Some((_, Feature)) = Declared.iter().find(|(Id, _)| Id == &Name) else {
+		let Some((_, Feature)) = Declared.iter().find(|(Id, _)| Id == &Name)
+		else {
 			Bad.push(format!(
 				"{File}:{Line}: Capability/{Name} is not declared in \
 				 {Declarations_Path}"
@@ -355,8 +371,8 @@ fn land_rail_capabilities_match_declarations() {
 
 		if From_Path != From_Declaration {
 			Bad.push(format!(
-				"{File}:{Line}: Capability/{Name} derives {From_Path} but \
-				 the declaration feature `{Feature}` derives {From_Declaration}"
+				"{File}:{Line}: Capability/{Name} derives {From_Path} but the \
+				 declaration feature `{Feature}` derives {From_Declaration}"
 			));
 		}
 	}

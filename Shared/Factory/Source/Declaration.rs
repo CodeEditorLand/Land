@@ -125,9 +125,7 @@ pub fn Errors(Source:&str) -> Result<Vec<Error_Declaration>, String> {
 		}
 
 		if Codes.iter().any(|Each| Each == &Code) {
-			return Err(format!(
-				"error code `{Code}` is declared twice"
-			));
+			return Err(format!("error code `{Code}` is declared twice"));
 		}
 
 		Names.push(Declaration.Name.clone());

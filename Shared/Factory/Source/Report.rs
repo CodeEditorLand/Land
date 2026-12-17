@@ -118,7 +118,10 @@ impl Record {
 
 		let ID = Parts[2].parse::<u16>().ok()?;
 
-		let Out = Self::New(Word, Parts[1], ID, Parts[3], Parts[4], Parts[5], Parts[6], Parts[7]);
+		let Out = Self::New(
+			Word, Parts[1], ID, Parts[3], Parts[4], Parts[5], Parts[6],
+			Parts[7],
+		);
 
 		Out.Check().ok()?;
 
@@ -202,8 +205,9 @@ impl Manifest {
 	/// Write the manifest to a file, creating parent directories.
 	pub fn Write(&self, Path:&std::path::Path) -> Result<(), String> {
 		if let Some(Parent) = Path.parent() {
-			std::fs::create_dir_all(Parent)
-				.map_err(|Why| format!("cannot create `{}`: {Why}", Parent.display()))?;
+			std::fs::create_dir_all(Parent).map_err(|Why| {
+				format!("cannot create `{}`: {Why}", Parent.display())
+			})?;
 		}
 
 		std::fs::write(Path, self.Text())
@@ -212,8 +216,9 @@ impl Manifest {
 
 	/// Read a manifest from a file.
 	pub fn Read(Path:&std::path::Path) -> Result<Self, String> {
-		let Text = std::fs::read_to_string(Path)
-			.map_err(|Why| format!("cannot read `{}`: {Why}", Path.display()))?;
+		let Text = std::fs::read_to_string(Path).map_err(|Why| {
+			format!("cannot read `{}`: {Why}", Path.display())
+		})?;
 
 		Self::Parse(&Text)
 	}

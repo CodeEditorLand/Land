@@ -3,17 +3,13 @@
 //! Covers the pure parsing/rendering helpers and the strict `.env.Land*`
 //! resolver against a temporary Land root.
 
-use std::fs;
-use std::path::PathBuf;
+use std::{fs, path::PathBuf};
 
-use Backplane::Build::Build;
-use Backplane::Environment;
+use Backplane::{Build::Build, Environment};
 
 fn Temp_Root(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir().join(format!(
-		"land-environment-test-{}-{Name}",
-		std::process::id()
-	));
+	let At = std::env::temp_dir()
+		.join(format!("land-environment-test-{}-{Name}", std::process::id()));
 
 	let _ = fs::remove_dir_all(&At);
 
@@ -26,12 +22,12 @@ fn Temp_Root(Name:&str) -> PathBuf {
 fn Manifest_Version_Reads_Package_Version() {
 	let Text = "[package]\nname = \"Mountain\"\nversion = \"1.2.3\"\n";
 
-	assert_eq!(
-		Environment::Manifest_Version(Text),
-		Ok(String::from("1.2.3"))
-	);
+	assert_eq!(Environment::Manifest_Version(Text), Ok(String::from("1.2.3")));
 
-	assert!(Environment::Manifest_Version("[package]\nname = \"Mountain\"\n").is_err());
+	assert!(
+		Environment::Manifest_Version("[package]\nname = \"Mountain\"\n")
+			.is_err()
+	);
 
 	assert!(Environment::Manifest_Version("not toml").is_err());
 }
@@ -72,9 +68,11 @@ fn Prewarm_Rows_Include_Discovered_And_Named_Keys() {
 fn Emit_Tier_Features_Adds_Declared_Features_Only() {
 	let mut Environment_Map = std::collections::BTreeMap::new();
 
-	Environment_Map.insert(String::from("TierTerminal"), String::from("Mountain"));
+	Environment_Map
+		.insert(String::from("TierTerminal"), String::from("Mountain"));
 
-	Environment_Map.insert(String::from("TierTelemetry"), String::from("Disabled"));
+	Environment_Map
+		.insert(String::from("TierTelemetry"), String::from("Disabled"));
 
 	Environment_Map.insert(String::from("TierUnknown"), String::from("Node"));
 
@@ -86,7 +84,11 @@ fn Emit_Tier_Features_Adds_Declared_Features_Only() {
 
 	let mut Directives = Build::New();
 
-	Environment::Emit_Tier_Features(&mut Directives, &Environment_Map, &Declared);
+	Environment::Emit_Tier_Features(
+		&mut Directives,
+		&Environment_Map,
+		&Declared,
+	);
 
 	assert_eq!(
 		Directives.Cfg,
@@ -104,11 +106,8 @@ fn Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion() {
 	)
 	.expect("root env");
 
-	fs::write(
-		Root.join(".env.Land.Node"),
-		"TierIPC=Node\n",
-	)
-	.expect("node overlay");
+	fs::write(Root.join(".env.Land.Node"), "TierIPC=Node\n")
+		.expect("node overlay");
 
 	fs::write(
 		Root.join(".env.Land.Production"),
@@ -116,7 +115,8 @@ fn Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion() {
 	)
 	.expect("production root");
 
-	let Resolved = Environment::Resolve_Map(&Root, false, |_| false).expect("resolve");
+	let Resolved =
+		Environment::Resolve_Map(&Root, false, |_| false).expect("resolve");
 
 	assert_eq!(
 		Resolved.get("ProductNameLong").map(String::as_str),
@@ -127,18 +127,16 @@ fn Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion() {
 
 	assert_eq!(Resolved.get("TierIPC").map(String::as_str), Some("Node"));
 
-	let Release = Environment::Resolve_Map(&Root, true, |_| false).expect("release");
+	let Release =
+		Environment::Resolve_Map(&Root, true, |_| false).expect("release");
 
 	assert_eq!(
 		Release.get("ProductNameLong").map(String::as_str),
 		Some("RELEASE")
 	);
 
-	fs::write(
-		Root.join(".env.Land.Shim"),
-		"ProductNameLong=$HOME\n",
-	)
-	.expect("bad overlay");
+	fs::write(Root.join(".env.Land.Shim"), "ProductNameLong=$HOME\n")
+		.expect("bad overlay");
 
 	let Refused = Environment::Resolve_Map(&Root, false, |_| false);
 

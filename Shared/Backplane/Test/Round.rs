@@ -305,7 +305,8 @@ fn Fold_Deduplicates_Nodes_And_Connections() {
 
 	let Material = Node::Material("Seal".to_string());
 
-	let Connection = Connection::New(Assembly.clone(), Edge::Uses, Material.clone());
+	let Connection =
+		Connection::New(Assembly.clone(), Edge::Uses, Material.clone());
 
 	let Graph = Backplane::Fold(
 		vec![Assembly.clone(), Material.clone(), Assembly.clone()],
@@ -327,10 +328,7 @@ fn Fold_Deduplicates_Nodes_And_Connections() {
 #[test]
 fn Fold_Refuses_A_Cycle() {
 	let Why = Backplane::Fold(
-		vec![
-			Node::Assembly("A".to_string()),
-			Node::Assembly("B".to_string()),
-		],
+		vec![Node::Assembly("A".to_string()), Node::Assembly("B".to_string())],
 		vec![
 			Connection::New(
 				Node::Assembly("A".to_string()),
@@ -353,11 +351,9 @@ fn Fold_Refuses_A_Cycle() {
 
 #[test]
 fn Subgraph_Empty_Keep_Is_Empty() {
-	let Graph = Backplane::Fold(
-		vec![Node::Assembly("Cache".to_string())],
-		Vec::new(),
-	)
-	.expect("fold");
+	let Graph =
+		Backplane::Fold(vec![Node::Assembly("Cache".to_string())], Vec::new())
+			.expect("fold");
 
 	let Empty = Graph.Subgraph(&[]).expect("subgraph");
 

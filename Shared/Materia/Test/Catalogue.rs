@@ -29,6 +29,7 @@ fn Catalogue_Validates_Twelve_By_Four() {
 
 	for Division in Division::All() {
 		assert_eq!(Division.Operations().len(), 4);
+
 		assert_eq!(Division.Addresses().len(), 4);
 
 		let Operations = Division.Operations();

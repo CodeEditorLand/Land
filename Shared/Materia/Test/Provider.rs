@@ -1,6 +1,13 @@
 //! Qualification tests for Materia providers (spike 65).
 
-use Materia::{Catalogue::Division, Check_Providers, Material, Provider, Providers_Qualified, Qualification};
+use Materia::{
+	Catalogue::Division,
+	Check_Providers,
+	Material,
+	Provider,
+	Providers_Qualified,
+	Qualification,
+};
 
 #[test]
 fn Qualification_Checks_Division_Operation_And_Evidence() {
@@ -105,9 +112,16 @@ fn Providers_Qualified_Rejects_Duplicates_And_Unqualified() {
 
 #[test]
 fn Check_Providers_Requires_A_Qualified_Provider_Per_Material() {
-	let Metrics = Material::New("Metrics", Division::Evidence, "Measure", "sample", "series");
+	let Metrics = Material::New(
+		"Metrics",
+		Division::Evidence,
+		"Measure",
+		"sample",
+		"series",
+	);
 
-	let Seal = Material::New("Seal", Division::Notation, "Seal", "token", "digest");
+	let Seal =
+		Material::New("Seal", Division::Notation, "Seal", "token", "digest");
 
 	let Metrics_Provider = Provider::New(
 		"Evidence.Measure.Local",
@@ -123,17 +137,21 @@ fn Check_Providers_Requires_A_Qualified_Provider_Per_Material() {
 		Qualification::New("Notation/Seal", "receipt:Notation.Seal#1"),
 	);
 
-	assert!(Check_Providers(
-		&[Metrics.clone(), Seal.clone()],
-		&[Metrics_Provider.clone(), Seal_Provider.clone()]
-	)
-	.is_ok());
+	assert!(
+		Check_Providers(
+			&[Metrics.clone(), Seal.clone()],
+			&[Metrics_Provider.clone(), Seal_Provider.clone()]
+		)
+		.is_ok()
+	);
 
-	assert!(Check_Providers(
-		&[Metrics.clone(), Seal.clone()],
-		&[Metrics_Provider.clone()]
-	)
-	.is_err());
+	assert!(
+		Check_Providers(
+			&[Metrics.clone(), Seal.clone()],
+			&[Metrics_Provider.clone()]
+		)
+		.is_err()
+	);
 
 	let Unqualified = Provider::New(
 		"Notation.Seal.Sha2",

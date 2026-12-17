@@ -358,8 +358,11 @@ pub fn Emit_Profile(
 		if Compiler.is_empty() { "default" } else { Compiler.as_str() };
 
 	Directives.Set("Profile", &Named);
+
 	Directives.Set("Pack", Workbench);
+
 	Directives.Set("Bundle", &Bundle);
+
 	Directives.Set("Compiler", CompilerLabel);
 }
 
@@ -390,12 +393,19 @@ pub fn Emit_PostHog(
 	let TraceFilter = Get("Trace", "all");
 
 	Directives.Set("Authorize", &Key);
+
 	Directives.Set("Beam", &Host);
+
 	Directives.Set("Report", &Enabled);
+
 	Directives.Set("Brand", &DistinctID);
+
 	Directives.Set("Pipe", &Pipe);
+
 	Directives.Set("Emit", &Emit);
+
 	Directives.Set("Capture", &TelemetryCapture);
+
 	Directives.Set("Trace", &TraceFilter);
 }
 
@@ -418,6 +428,7 @@ pub fn Emit_Tiers(
 		}
 
 		Directives.Set(Key, Value);
+
 		Directives.Watch_Env(Key);
 	}
 
@@ -465,7 +476,7 @@ pub const Root_Files:[&str; 2] = [".env.Land", ".env.Land.Sample"];
 /// Resolve the `.env.Land*` files under `LandRoot` with the strict shell-like
 /// parser: `$`/backticks outside single quotes and malformed lines are refused
 /// with `file:line`, and caller variables win only when `Caller` accepts them.
-pub fn Resolve_Map<F: Fn(&str) -> bool>(
+pub fn Resolve_Map<F:Fn(&str) -> bool>(
 	LandRoot:&Path,
 
 	Release:bool,
@@ -481,7 +492,7 @@ pub fn Resolve_Map<F: Fn(&str) -> bool>(
 /// use: root, production root, each domain overlay and its production sibling,
 /// then the accepted caller variables last. `On_File` is called for every file
 /// read so a build script can watch it.
-fn Resolve_Files<F: Fn(&str) -> bool, G: FnMut(&Path)>(
+fn Resolve_Files<F:Fn(&str) -> bool, G:FnMut(&Path)>(
 	LandRoot:&Path,
 
 	Release:bool,
@@ -666,9 +677,7 @@ fn Literal_Strict(
 			let Tail = Tail.trim();
 
 			if !Tail.is_empty() && !Tail.starts_with('#') {
-				return Err(format!(
-					"{Where}: trailing text after `{Key}`"
-				));
+				return Err(format!("{Where}: trailing text after `{Key}`"));
 			}
 
 			return Unescape_Strict(&Where, Key, Body);
@@ -692,9 +701,7 @@ fn Literal_Strict(
 			let Tail = Tail.trim();
 
 			if !Tail.is_empty() && !Tail.starts_with('#') {
-				return Err(format!(
-					"{Where}: trailing text after `{Key}`"
-				));
+				return Err(format!("{Where}: trailing text after `{Key}`"));
 			}
 
 			return Ok(Body.to_string());
@@ -759,7 +766,8 @@ fn Unescape_Strict(Where:&str, Key:&str, Body:&str) -> Result<String, String> {
 
 			'$' | '`' => {
 				return Err(format!(
-					"{Where}: `{Key}` needs shell expansion; escape it or use single quotes"
+					"{Where}: `{Key}` needs shell expansion; escape it or use \
+					 single quotes"
 				));
 			},
 

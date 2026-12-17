@@ -13,11 +13,8 @@ use Materia::{Catalogue, Closure, Closures_Independent};
 const ALLOWED_DEPENDENCIES:&[&str] = &["Report", "sha2"];
 
 fn Manifest() -> String {
-	std::fs::read_to_string(concat!(
-		env!("CARGO_MANIFEST_DIR"),
-		"/Cargo.toml"
-	))
-	.expect("Materia Cargo.toml")
+	std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml"))
+		.expect("Materia Cargo.toml")
 }
 
 fn Source() -> String {
@@ -32,10 +29,8 @@ fn Source() -> String {
 fn Dependencies_Are_The_Minimal_Closure() {
 	let Text = Manifest();
 
-	let Deps = Text
-		.split("[dependencies]")
-		.nth(1)
-		.expect("dependencies section");
+	let Deps =
+		Text.split("[dependencies]").nth(1).expect("dependencies section");
 
 	let Deps = Deps.split("\n[").next().unwrap_or(Deps);
 
@@ -77,16 +72,11 @@ fn Catalogue_Is_Valid_And_Complete() {
 
 #[test]
 fn Material_Closures_Are_Independent() {
-	let Five:Vec<Closure> = [
-		"Metrics|",
-		"Seal|",
-		"Store|",
-		"Route|",
-		"Verify|",
-	]
-	.iter()
-	.map(|Each| Closure::Parse(Each).expect("closure"))
-	.collect();
+	let Five:Vec<Closure> =
+		["Metrics|", "Seal|", "Store|", "Route|", "Verify|"]
+			.iter()
+			.map(|Each| Closure::Parse(Each).expect("closure"))
+			.collect();
 
 	assert!(Closures_Independent(&Five).is_ok());
 

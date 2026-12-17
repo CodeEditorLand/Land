@@ -27,8 +27,10 @@ use syn::{
 	Token,
 	parse::{Parse, ParseStream},
 };
-use Lexicon::Piece::{From_Stream, To_Stream};
-use Lexicon::Table::Table;
+use Lexicon::{
+	Piece::{From_Stream, To_Stream},
+	Table::Table,
+};
 
 use crate::Error;
 

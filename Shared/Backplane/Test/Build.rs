@@ -13,8 +13,7 @@
 	unused_variables
 )]
 
-use ::Backplane::Build::Build;
-use ::Backplane::Cfg::Cfg;
+use ::Backplane::{Build::Build, Cfg::Cfg};
 
 #[test]
 fn Watch_And_Watch_Env_Deduplicate_While_Exact_Keeps_Duplicates() {
@@ -31,10 +30,7 @@ fn Watch_And_Watch_Env_Deduplicate_While_Exact_Keeps_Duplicates() {
 	Record.Watch_Exact("Source/Build.rs");
 	Record.Watch_Env_Exact("LAND_ROOT");
 
-	assert_eq!(
-		Record.Rerun,
-		vec!["Source/Build.rs", "Source/Build.rs"]
-	);
+	assert_eq!(Record.Rerun, vec!["Source/Build.rs", "Source/Build.rs"]);
 	assert_eq!(Record.Env_Watch, vec!["LAND_ROOT", "LAND_ROOT"]);
 	assert_eq!(Record.Len(), 4);
 	assert!(!Record.Is_Empty());
@@ -67,7 +63,9 @@ fn Set_Flag_Value_Check_And_Warn_Replace_Or_Deduplicate() {
 			(String::from("feature_b"), Some(String::from("slow"))),
 		]
 	);
+
 	assert_eq!(Record.Check, vec!["feature_a"]);
+
 	assert_eq!(Record.Warning, vec!["first warning"]);
 }
 
@@ -76,11 +74,17 @@ fn Lines_Render_In_Stable_Category_Order() {
 	let mut Record = Build::New();
 
 	Record.Warn("careful");
+
 	Record.Check("feature_a");
+
 	Record.Value("mode", "fast");
+
 	Record.Flag("alpha");
+
 	Record.Set("LAND_MODE", "release");
+
 	Record.Watch_Env("LAND_ROOT");
+
 	Record.Watch("Source/Build.rs");
 
 	let Expected = vec![
@@ -94,6 +98,7 @@ fn Lines_Render_In_Stable_Category_Order() {
 	];
 
 	assert_eq!(Record.Lines(), Expected);
+
 	assert_eq!(Record.Text(), Expected.join("\n"));
 }
 
@@ -102,14 +107,23 @@ fn Text_Parse_And_Digest_Round_Trip() {
 	let mut Original = Build::New();
 
 	Original.Watch("Source/Build.rs");
+
 	Original.Watch("Source/Cfg.rs");
+
 	Original.Watch_Env("LAND_ROOT");
+
 	Original.Set("LAND_MODE", "release");
+
 	Original.Set("LAND_PAIR", "left=right");
+
 	Original.Flag("feature_a");
+
 	Original.Value("mode", "fast");
+
 	Original.Check("feature_a");
+
 	Original.Check("mode");
+
 	Original.Warn("build is experimental");
 
 	Original.Validate().unwrap();
@@ -119,30 +133,35 @@ fn Text_Parse_And_Digest_Round_Trip() {
 	let Parsed = Build::Parse(&Text).unwrap();
 
 	assert_eq!(Parsed, Original);
+
 	assert_eq!(Parsed.Text(), Text);
+
 	assert_eq!(Parsed.Digest(), Original.Digest());
-	assert_eq!(
-		Parsed.Digest(),
-		::Backplane::Digest_Of(&Text)
-	);
+
+	assert_eq!(Parsed.Digest(), ::Backplane::Digest_Of(&Text));
 }
 
 #[test]
 fn Parse_Skips_Blank_Lines_And_Trims_Surrounding_Space() {
 	let Parsed = Build::Parse(
-		"\n  cargo:rerun-if-changed=Source/Build.rs  \n\n  cargo:warning=hello  \n",
+		"\n  cargo:rerun-if-changed=Source/Build.rs  \n\n  \
+		 cargo:warning=hello  \n",
 	)
 	.unwrap();
 
 	assert_eq!(Parsed.Rerun, vec!["Source/Build.rs"]);
+
 	assert_eq!(Parsed.Warning, vec!["hello"]);
 }
 
 #[test]
 fn Parse_Refuses_Unknown_And_Malformed_Directives() {
 	assert!(Build::Parse("cargo:not-a-directive=x").is_err());
+
 	assert!(Build::Parse("cargo:rustc-env=LAND_MODE").is_err());
+
 	assert!(Build::Parse("cargo:rustc-check-cfg=feature_a").is_err());
+
 	assert!(Build::Parse("cargo:rustc-check-cfg=cfg()").is_err());
 }
 
@@ -151,7 +170,9 @@ fn From_Cfg_Adds_Flags_Values_And_Checks() {
 	let mut Set = Cfg::New();
 
 	Set.Flag("feature_b");
+
 	Set.Flag("feature_a");
+
 	Set.Value("mode", "fast");
 
 	let mut Record = Build::New();
@@ -166,7 +187,9 @@ fn From_Cfg_Adds_Flags_Values_And_Checks() {
 			(String::from("mode"), Some(String::from("fast"))),
 		]
 	);
+
 	assert_eq!(Record.Check, vec!["feature_a", "feature_b", "mode"]);
+
 	assert_eq!(
 		Record.Lines(),
 		vec![
@@ -185,32 +208,45 @@ fn Merge_Keeps_This_Records_Order_And_Replaces_Overlapping_Values() {
 	let mut Left = Build::New();
 
 	Left.Watch("Source/Left.rs");
+
 	Left.Watch_Env("LEFT_ROOT");
+
 	Left.Set("SHARED", "left");
+
 	Left.Flag("feature_left");
+
 	Left.Warn("left warning");
 
 	let mut Right = Build::New();
 
 	Right.Watch("Source/Left.rs");
+
 	Right.Watch("Source/Right.rs");
+
 	Right.Watch_Env("LEFT_ROOT");
+
 	Right.Watch_Env("RIGHT_ROOT");
+
 	Right.Set("SHARED", "right");
+
 	Right.Set("RIGHT_ONLY", "yes");
+
 	Right.Value("feature_left", "on");
+
 	Right.Flag("feature_right");
+
 	Right.Check("feature_right");
+
 	Right.Warn("left warning");
+
 	Right.Warn("right warning");
 
 	Left.Merge(&Right);
 
-	assert_eq!(
-		Left.Rerun,
-		vec!["Source/Left.rs", "Source/Right.rs"]
-	);
+	assert_eq!(Left.Rerun, vec!["Source/Left.rs", "Source/Right.rs"]);
+
 	assert_eq!(Left.Env_Watch, vec!["LEFT_ROOT", "RIGHT_ROOT"]);
+
 	assert_eq!(
 		Left.Env,
 		vec![
@@ -218,6 +254,7 @@ fn Merge_Keeps_This_Records_Order_And_Replaces_Overlapping_Values() {
 			(String::from("RIGHT_ONLY"), String::from("yes")),
 		]
 	);
+
 	assert_eq!(
 		Left.Cfg,
 		vec![
@@ -225,61 +262,57 @@ fn Merge_Keeps_This_Records_Order_And_Replaces_Overlapping_Values() {
 			(String::from("feature_right"), None),
 		]
 	);
+
 	assert_eq!(Left.Check, vec!["feature_right"]);
+
 	assert_eq!(Left.Warning, vec!["left warning", "right warning"]);
 }
 
 #[test]
 fn Validate_Refuses_Line_Breaks_And_Tabs_In_Every_Field() {
-	let Cases: Vec<(&str, Build)> = vec![
-		(
-			"build watch path",
-			{
-				let mut Record = Build::New();
-				Record.Watch("Source/Build.rs\ncargo:warning=injected");
-				Record
-			},
-		),
-		(
-			"build env watch",
-			{
-				let mut Record = Build::New();
-				Record.Watch_Env("LAND\tROOT");
-				Record
-			},
-		),
-		(
-			"build environment",
-			{
-				let mut Record = Build::New();
-				Record.Set("LAND_MODE", "release\ncargo:warning=injected");
-				Record
-			},
-		),
-		(
-			"build cfg",
-			{
-				let mut Record = Build::New();
-				Record.Value("mode", "fast\t");
-				Record
-			},
-		),
-		(
-			"build check cfg",
-			{
-				let mut Record = Build::New();
-				Record.Check("feature_a\r");
-				Record
-			},
-		),
-		(
-			"build warning",
-			{
-				let mut Record = Build::New();
-				Record.Warn("first line\nsecond line");
-				Record
-			},
-		),
+	let Cases:Vec<(&str, Build)> = vec![
+		("build watch path", {
+			let mut Record = Build::New();
+
+			Record.Watch("Source/Build.rs\ncargo:warning=injected");
+
+			Record
+		}),
+		("build env watch", {
+			let mut Record = Build::New();
+
+			Record.Watch_Env("LAND\tROOT");
+
+			Record
+		}),
+		("build environment", {
+			let mut Record = Build::New();
+
+			Record.Set("LAND_MODE", "release\ncargo:warning=injected");
+
+			Record
+		}),
+		("build cfg", {
+			let mut Record = Build::New();
+
+			Record.Value("mode", "fast\t");
+
+			Record
+		}),
+		("build check cfg", {
+			let mut Record = Build::New();
+
+			Record.Check("feature_a\r");
+
+			Record
+		}),
+		("build warning", {
+			let mut Record = Build::New();
+
+			Record.Warn("first line\nsecond line");
+
+			Record
+		}),
 	];
 
 	for (Expected, Record) in Cases {
@@ -289,10 +322,12 @@ fn Validate_Refuses_Line_Breaks_And_Tabs_In_Every_Field() {
 			Error.contains(Expected),
 			"error `{Error}` did not mention `{Expected}`"
 		);
+
 		assert!(Error.contains("line break or tab"));
 	}
 
 	let mut Record = Build::New();
+
 	Record.Set("LAND_MODE", "release\ninjected");
 
 	let Text = Record.Text();
