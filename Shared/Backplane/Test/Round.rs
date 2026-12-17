@@ -1,10 +1,6 @@
 //! Round-trip and validation tests for the backplane vocabulary.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use ::Backplane::{
 	Activation::{

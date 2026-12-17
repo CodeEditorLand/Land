@@ -19,11 +19,7 @@
 //! - Any I/O, clock, random source or environment read in M0.
 //! - A non-deterministic digest: `Seal::Digest_Of` hashes canonical text only.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 /// Deterministic sealing, digests and canonical text.
 pub mod Seal {

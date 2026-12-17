@@ -1,10 +1,6 @@
 //! Catalogue, material, assembly, coordinate and seal integration tests.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use Materia::{
 	Assembly,

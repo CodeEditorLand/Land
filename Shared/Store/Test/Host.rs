@@ -3,11 +3,7 @@
 //! A host is `{ Id, Root, FrontendDist }`; each entry is `{ Host, From, To,
 //! Mode }` with `From` a repo-relative source address under the Land root.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use std::path::PathBuf;
 
@@ -214,16 +210,19 @@ fn Resource_Key(From:&str) -> String {
 	match From.strip_prefix("Element/Mountain/") {
 		Some(Rest) => Rest.to_string(),
 
-		None => match From.strip_prefix("Element/") {
-			Some(Rest) => format!("../{Rest}"),
+		None => {
+			match From.strip_prefix("Element/") {
+				Some(Rest) => format!("../{Rest}"),
 
-			None => From.to_string(),
+				None => From.to_string(),
+			}
 		},
 	}
 }
 
 #[test]
-fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy() {
+fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
+{
 	let Entries = Store::HostEntry::Defaults();
 
 	let Map = |Host:&str| -> std::collections::BTreeMap<String, String> {

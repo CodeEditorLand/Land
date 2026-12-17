@@ -5,11 +5,7 @@
 //! derived from those hooks, and the `Export` family stores one validated step
 //! record per hook.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use std::path::PathBuf;
 

@@ -27,11 +27,7 @@
 //! - A non-deterministic digest: nodes and connections are sorted by their
 //!   canonical key before hashing; no timestamps or iteration-order input.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 pub mod Build;
 

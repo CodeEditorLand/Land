@@ -1,11 +1,7 @@
 //! The Build environment: the rails reduce, and the emitters render the
 //! cfg flags and route registration from that one reduced source.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use Store::{Capability, Composition, Emit, Rail, Route, Subscription};
 

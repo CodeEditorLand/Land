@@ -6,11 +6,7 @@
 //! capabilities and subscriptions, the selection closes the rails, and the
 //! manifest is the declaration of what is included and forbidden.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use std::path::PathBuf;
 

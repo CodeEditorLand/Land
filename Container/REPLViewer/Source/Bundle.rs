@@ -27,11 +27,7 @@
 //! - A silent failure: a missing binary or a failed bundle exits non-zero with
 //!   the cause on standard error.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use std::{env, fs, path::PathBuf};
 

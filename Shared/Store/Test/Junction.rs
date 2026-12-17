@@ -4,11 +4,7 @@
 //! waiting junction is closed through the producer seam: the caller supplies
 //! the producer, the store owns the match and the byte check.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use std::{
 	cell::Cell,

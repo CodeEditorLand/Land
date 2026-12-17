@@ -4,11 +4,7 @@
 //! capture must run it again. The counter is the evidence: a memoised call
 //! leaves it where it was, and a new input moves it.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use std::sync::atomic::{AtomicUsize, Ordering};
 

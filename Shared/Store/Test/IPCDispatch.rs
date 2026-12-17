@@ -1,11 +1,7 @@
 //! The Route table emitted as a dispatch match: Routed routes only, capability
 //! arms under their cfg, Stub routes absent.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use Store::Emit;
 

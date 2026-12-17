@@ -5,11 +5,7 @@
 //! `Service` rows; the `Boundary` projection must keep them apart instead of
 //! colliding on the bare id.
 
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals
-)]
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use std::path::PathBuf;
 
