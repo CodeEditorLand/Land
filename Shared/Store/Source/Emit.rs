@@ -510,198 +510,151 @@ pub fn Terminal_Registry(
 	Render(Tokens)
 }
 
-/// The service registry as generated Rust: `DIGEST`, `COUNT`, `ALL` of
-/// `(Id, Symbol, Module, Side, Dependents)` and `Known(Id)`.
-pub fn Service_Registry(
-	Rows:&[crate::Service::Type],
-) -> Result<String, String> {
-	let List = Rows
-		.iter()
-		.map(|Each| {
-			format!(
-				"{}|{}|{}|{}|{}",
-				Each.Id, Each.Symbol, Each.Module, Each.Side, Each.Dependents
-			)
-		})
-		.collect::<Vec<_>>()
-		.join("\n");
+/// Declare a registry emitter: `$Name(Rows)` renders `DIGEST` (over the
+/// `|`-joined cells), `COUNT`, `ALL:&[$Tuple]` built from the column
+/// expressions `$Columns` (evaluated with `Each` in scope) and the extra
+/// items `$Extra` (lookups). One declaration per registry replaces the
+/// hand-written digest/count/quote boilerplate.
+macro_rules! Registry {
+	(
+		$Name:ident,
+		$Family:ident,
+		$Tuple:ty,
+		( $($Column:expr),+ ),
+		{ $($Extra:tt)* }
+	) => {
+		/// The generated registry: `DIGEST`, `COUNT`, `ALL` and lookups.
+		pub fn $Name(Rows:&[crate::$Family::Type]) -> Result<String, String> {
+			let List = Rows
+				.iter()
+				.map(|Each| {
+					let Cells:Vec<String> = vec![ $( format!("{}", $Column) ),+ ];
 
-	let Digest = crate::Model::Digest_Of(&List);
+					Cells.join("|")
+				})
+				.collect::<Vec<_>>()
+				.join("\n");
 
-	let Count = Rows.len();
+			let Digest = crate::Model::Digest_Of(&List);
 
-	let Pairs:Vec<TokenStream> = Rows
-		.iter()
-		.map(|Each| {
-			let (Id, Symbol, Module, Side, Dependents) = (
-				&Each.Id,
-				&Each.Symbol,
-				&Each.Module,
-				&Each.Side,
-				Each.Dependents,
-			);
+			let Count = Rows.len();
 
-			quote! { (#Id, #Symbol, #Module, #Side, #Dependents) }
-		})
-		.collect();
+			let Pairs:Vec<TokenStream> = Rows
+				.iter()
+				.map(|Each| {
+					let Cells:Vec<TokenStream> =
+						vec![ $( quote! { $Column } ),+ ];
 
-	let Tokens = quote! {
-		pub const DIGEST:&str = #Digest;
+					quote! { ( #(#Cells),* ) }
+				})
+				.collect();
 
-		pub const COUNT:usize = #Count;
+			let Tokens = quote! {
+				pub const DIGEST:&str = #Digest;
 
-		pub const ALL:&[(&str, &str, &str, &str, usize)] = &[ #(#Pairs),* ];
+				pub const COUNT:usize = #Count;
 
+				pub const ALL:&[$Tuple] = &[ #(#Pairs),* ];
+
+				$($Extra)*
+			};
+
+			Render(Tokens)
+		}
+	};
+}
+
+Registry! {
+	Service_Registry,
+	Service,
+	(&str, &str, &str, &str, usize),
+	(&Each.Id, &Each.Symbol, &Each.Module, &Each.Side, Each.Dependents),
+	{
 		pub fn Known(Id:&str) -> bool {
 			ALL.iter().any(|(Each, ..)| *Each == Id)
 		}
-	};
-
-	Render(Tokens)
+	}
 }
 
-/// The boundary registry as generated Rust: `DIGEST`, `COUNT`, `ALL` of
-/// `(Service, Schemas, Channels, Proxies, Holes)` and `Find(Service)`.
-pub fn Boundary_Registry(
-	Rows:&[crate::Boundary::Type],
-) -> Result<String, String> {
-	let List = Rows
-		.iter()
-		.map(|Each| {
-			format!(
-				"{}|{}|{}|{}|{}",
-				Each.Service,
-				Each.Schemas.len(),
-				Each.Channels.len(),
-				Each.Proxies.len(),
-				Each.Holes
-			)
-		})
-		.collect::<Vec<_>>()
-		.join("\n");
-
-	let Digest = crate::Model::Digest_Of(&List);
-
-	let Count = Rows.len();
-
-	let Pairs:Vec<TokenStream> = Rows
-		.iter()
-		.map(|Each| {
-			let Service = &Each.Service;
-
-			let Schemas = Each.Schemas.len();
-
-			let Channels = Each.Channels.len();
-
-			let Proxies = Each.Proxies.len();
-
-			let Holes = Each.Holes;
-
-			quote! { (#Service, #Schemas, #Channels, #Proxies, #Holes) }
-		})
-		.collect();
-
-	let Tokens = quote! {
-		pub const DIGEST:&str = #Digest;
-
-		pub const COUNT:usize = #Count;
-
-		pub const ALL:&[(&str, usize, usize, usize, usize)] = &[ #(#Pairs),* ];
-
+Registry! {
+	Boundary_Registry,
+	Boundary,
+	(&str, usize, usize, usize, usize),
+	(
+		&Each.Service,
+		Each.Schemas.len(),
+		Each.Channels.len(),
+		Each.Proxies.len(),
+		Each.Holes
+	),
+	{
 		pub fn Find(Service:&str) -> Option<&'static (&'static str, usize, usize, usize, usize)> {
 			ALL.iter().find(|Each| Each.0 == Service)
 		}
-	};
-
-	Render(Tokens)
+	}
 }
 
-/// The channel registry as generated Rust: `DIGEST`, `COUNT`, `ALL` of
-/// `(Id, Service, Module, Side)` and `Known(Id)`.
-pub fn Channel_Registry(
-	Rows:&[crate::Channel::Type],
-) -> Result<String, String> {
-	let List = Rows
-		.iter()
-		.map(|Each| {
-			format!(
-				"{}|{}|{}|{}",
-				Each.Id, Each.Service, Each.Module, Each.Side
-			)
-		})
-		.collect::<Vec<_>>()
-		.join("\n");
-
-	let Digest = crate::Model::Digest_Of(&List);
-
-	let Count = Rows.len();
-
-	let Pairs:Vec<TokenStream> = Rows
-		.iter()
-		.map(|Each| {
-			let (Id, Service, Module, Side) =
-				(&Each.Id, &Each.Service, &Each.Module, &Each.Side);
-
-			quote! { (#Id, #Service, #Module, #Side) }
-		})
-		.collect();
-
-	let Tokens = quote! {
-		pub const DIGEST:&str = #Digest;
-
-		pub const COUNT:usize = #Count;
-
-		pub const ALL:&[(&str, &str, &str, &str)] = &[ #(#Pairs),* ];
-
+Registry! {
+	Channel_Registry,
+	Channel,
+	(&str, &str, &str, &str),
+	(&Each.Id, &Each.Service, &Each.Module, &Each.Side),
+	{
 		pub fn Known(Id:&str) -> bool {
 			ALL.iter().any(|(Each, ..)| *Each == Id)
 		}
-	};
-
-	Render(Tokens)
+	}
 }
 
-/// The proxy registry as generated Rust: `DIGEST`, `COUNT`, `ALL` of
-/// `(Id, Interface, Module, Side)` and `Known(Id)`.
-pub fn Proxy_Registry(Rows:&[crate::Proxy::Type]) -> Result<String, String> {
-	let List = Rows
-		.iter()
-		.map(|Each| {
-			format!(
-				"{}|{}|{}|{}",
-				Each.Id, Each.Interface, Each.Module, Each.Side
-			)
-		})
-		.collect::<Vec<_>>()
-		.join("\n");
-
-	let Digest = crate::Model::Digest_Of(&List);
-
-	let Count = Rows.len();
-
-	let Pairs:Vec<TokenStream> = Rows
-		.iter()
-		.map(|Each| {
-			let (Id, Interface, Module, Side) =
-				(&Each.Id, &Each.Interface, &Each.Module, &Each.Side);
-
-			quote! { (#Id, #Interface, #Module, #Side) }
-		})
-		.collect();
-
-	let Tokens = quote! {
-		pub const DIGEST:&str = #Digest;
-
-		pub const COUNT:usize = #Count;
-
-		pub const ALL:&[(&str, &str, &str, &str)] = &[ #(#Pairs),* ];
-
+Registry! {
+	Proxy_Registry,
+	Proxy,
+	(&str, &str, &str, &str),
+	(&Each.Id, &Each.Interface, &Each.Module, &Each.Side),
+	{
 		pub fn Known(Id:&str) -> bool {
 			ALL.iter().any(|(Each, ..)| *Each == Id)
 		}
-	};
+	}
+}
 
-	Render(Tokens)
+Registry! {
+	ExtensionPoint_Registry,
+	ExtensionPoint,
+	(&str, &str, &str),
+	(&Each.Id, &Each.Owner, &Each.Module),
+	{
+		pub fn Known(Id:&str) -> bool {
+			ALL.iter().any(|(Each, ..)| *Each == Id)
+		}
+	}
+}
+
+Registry! {
+	StateFamily_Registry,
+	StateFamily,
+	(&str, &str, usize),
+	(&Each.Name, &Each.Module, Each.Members.len()),
+	{
+		pub fn Known(Name:&str) -> bool {
+			ALL.iter().any(|(Each, ..)| *Each == Name)
+		}
+	}
+}
+
+Registry! {
+	Menu_Registry,
+	Menu,
+	(&str, &str, &str, &str),
+	(&Each.Command, &Each.Group, &Each.When, &Each.Module),
+	{
+		pub fn For(
+			Command:&str,
+		) -> impl Iterator<Item = &'static (&'static str, &'static str, &'static str, &'static str)>
+		{
+			ALL.iter().filter(move |Each| Each.0 == Command)
+		}
+	}
 }
 
 /// The error enums per boundary as generated Rust: one `pub enum <Boundary>`

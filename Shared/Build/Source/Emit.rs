@@ -271,6 +271,75 @@ pub fn Emit_Proxy_Registry(
 	Ok(())
 }
 
+/// Emit the extension-point registry from the stored rows.
+pub fn Emit_ExtensionPoint_Registry(
+	Directives:&mut Build,
+
+	Knowledge:&Path,
+
+	Dir:Option<&Path>,
+) -> Result<(), String> {
+	Directives.Watch(&Knowledge.to_string_lossy());
+
+	let Rows = if Knowledge.is_file() {
+		Store::ExtensionPoint::Read(Knowledge)?
+	} else {
+		Vec::new()
+	};
+
+	let Text = Store::Emit::ExtensionPoint_Registry(&Rows)?;
+
+	Write("ExtensionPoints.rs", &Text, Dir)?;
+
+	Ok(())
+}
+
+/// Emit the state-family registry from the stored rows.
+pub fn Emit_StateFamily_Registry(
+	Directives:&mut Build,
+
+	Knowledge:&Path,
+
+	Dir:Option<&Path>,
+) -> Result<(), String> {
+	Directives.Watch(&Knowledge.to_string_lossy());
+
+	let Rows = if Knowledge.is_file() {
+		Store::StateFamily::Read(Knowledge)?
+	} else {
+		Vec::new()
+	};
+
+	let Text = Store::Emit::StateFamily_Registry(&Rows)?;
+
+	Write("StateFamilies.rs", &Text, Dir)?;
+
+	Ok(())
+}
+
+/// Emit the menu registry from the stored rows.
+pub fn Emit_Menu_Registry(
+	Directives:&mut Build,
+
+	Knowledge:&Path,
+
+	Dir:Option<&Path>,
+) -> Result<(), String> {
+	Directives.Watch(&Knowledge.to_string_lossy());
+
+	let Rows = if Knowledge.is_file() {
+		Store::Menu::Read(Knowledge)?
+	} else {
+		Vec::new()
+	};
+
+	let Text = Store::Emit::Menu_Registry(&Rows)?;
+
+	Write("Menus.rs", &Text, Dir)?;
+
+	Ok(())
+}
+
 /// Refuse when the store still waits for another Element's artefact.
 pub fn Verify_Notice(Knowledge:&Path) -> Result<(), String> {
 	if !Knowledge.is_file() {
