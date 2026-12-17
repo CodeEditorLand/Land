@@ -3,7 +3,7 @@
 # Store - Reductions
 
 revision: `working-tree`
-digest: `91aea121e8d4cb28e7531e7dd968963c8098230a864ae42e88099645d4369f19`
+digest: `363a2acb3bbcf2b8b30dbb05563cf1b5a5c99536bd1172d1f8a79165bd91dd3f`
 
 | Reducer | Seq | Output_Digest | Touches |
 |---|---:|---|---|
@@ -11,6 +11,10 @@ digest: `91aea121e8d4cb28e7531e7dd968963c8098230a864ae42e88099645d4369f19`
 | `Check::Run` | 1 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | - |
 | `Check::Run` | 10 | `fd64136b44c9029d02eb85fa7971a55807b3163b489e9edec4b62c8975bf667d` | - |
 | `Check::Run` | 11 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | - |
+| `Check::Run` | 12 | `73d6ddccf6d02d605d3640af9d712c28a08fa555230529388292568e6c474539` | - |
+| `Check::Run` | 13 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | - |
+| `Check::Run` | 14 | `519f8dd90bd21c1e2e9c3f1244f749c71d1dddb604bbe8394decc3ae1cfc4946` | - |
+| `Check::Run` | 15 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | - |
 | `Check::Run` | 2 | `f6afaa1edd1ef2aadc206f863190df36227a4c66f4d8c5ac7c1974c009377d7d` | - |
 | `Check::Run` | 3 | `8f64707742773479f4ecf90a46f00c7c305856e229a594e051fb2438c504f8e3` | - |
 | `Check::Run` | 4 | `8809bd81eee0360a30268eeef6b3557d32104e7636a8d60128e9d311ad066cf9` | - |
@@ -74,10 +78,20 @@ digest: `91aea121e8d4cb28e7531e7dd968963c8098230a864ae42e88099645d4369f19`
 | `Position::Derive` | 4 | `85b7f4fa5cfc32692bd6b0cc3ffcd737c845225ed793f5dc1b9f1e6a92b72223` | - |
 | `Position::Derive` | 5 | `13329b80db60919cec06c6560a096d8a3a2c25edd0dc2f7ca3e3c61b7bddb1d0` | - |
 | `Position::Derive` | 6 | `e54d61aa3aee697b2bc6203e08296e72fedf5d16b7e9739f249995b9e40b5b81` | - |
+| `Position::Derive` | 7 | `4d53a24d23adbe4f6641d9f0bb66d27bc5dbedb0293c1ad6e1751f1cd1b1f50f` | - |
+| `Position::Derive` | 8 | `d59d57931d30f5a292c13b5604a99d325908c7940e8089a80f1ca1f013eecfdf` | - |
 | `Procedure/Export` | 1 | `8c9550d96ed8c233b69995f352e92df86366e569b1e35a6baffaf9a701bdeb0e` | - |
 | `Procedure/Infer` | 1 | `9003fa5abdb32029c7a7a67ad0cafd6c68dd961c9e6fe40a604dd2a3ecbeb9f4` | - |
 | `Procedure/Infer` | 2 | `5b1dba71c871331363cd356fe29f7cbfb01f7f5446790cf4b067a9ba74235b3b` | - |
 | `Procedure/Substitute` | 1 | `c598d31c416084098483450f96cd6f4108c962714445b30057e7deab350ff19a` | - |
+| `Procedure/Substitute` | 2 | `cd99c87c6c7456a5eff69003f29a91b509eea6ef0f0bad766a181edab8feba86` | - |
+| `Procedure/Substitute` | 3 | `842de86ae6f8b19d5b7e9584ac173d308df59145b9e8042d1974b1565794d4bf` | - |
+| `Procedure/Substitute` | 4 | `ce6f8900c95bf473124c740a03560eaefd4696a9b10b958afcbf98781186fd10` | - |
+| `Procedure/Substitute` | 5 | `5daec90ca966f3db6ab69af1c8d963c12332ca29b71ce1afe1b9461854d0f843` | - |
+| `Procedure/Substitute` | 6 | `5fc5d7581819d1aa3ad814a6fa7018ab225e7a9d340be52d2be3690b1ca376e8` | - |
+| `Procedure/Substitute` | 7 | `c2972dacf4cc1b7f480f7ea256ae57fc64a7aff5cd38388abc50101a09d9b9ff` | - |
+| `Procedure/Substitute` | 8 | `441c4f2395af085a1d7d67109a05d3cf5d5e82fceb928a834560a751d59dbd14` | - |
+| `Procedure/Substitute` | 9 | `8d2cf899dbfeffe48d7529ee6275af2b763f968d880995085d934ba9d48ce440` | - |
 | `Rail::Reduce` | 1 | `1fc9d2751f57df9eccb9ece19d54426ac1d9bbbc13c6cfd96ee23fd50168f393` | - |
 | `Rail::Reduce` | 2 | `a994d3ad938b8bbf520b1755f2e1d6551db5ac34b8f8260da55a8a5e1c1deaba` | - |
 | `Rail::Reduce` | 3 | `4eb8d2b806cbdec62c9a6b24a579b8ea47e35f0b842851252ba880d09644507d` | - |
