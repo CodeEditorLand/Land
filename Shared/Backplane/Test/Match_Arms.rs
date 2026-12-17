@@ -443,6 +443,9 @@ fn Tokenize(Source: &str) -> Vec<Token> {
 			while i < Chars.len() {
 				let d = Chars[i];
 				if d == '\\' && i + 1 < Chars.len() {
+					if Chars[i + 1] == '\n' {
+						Line += 1;
+					}
 					Text.push(d);
 					Text.push(Chars[i + 1]);
 					i += 2;
@@ -585,7 +588,29 @@ fn Land_Root() -> PathBuf {
 
 /// Legitimate duplicates, allowed explicitly with a reason.
 const Allowlisted: &[(&str, &str)] = &[
-	// (relative file path, literal)
+	// The inner event-name match inside this Trigger! row's RHS maps the
+	// same four tree-event literals to `$treeView:*` names; the outer row
+	// declares the route and the inner match is a value map, not a second
+	// route declaration.
+	(
+		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs",
+		"tree:selectionChanged",
+	),
+	(
+		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs",
+		"tree:collapseElement",
+	),
+	(
+		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs",
+		"tree:expandElement",
+	),
+	(
+		"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs",
+		"tree:visibilityChanged",
+	),
+	// `State` declares `Failed => "failed"`; the hand-written `Outcome::Parse`
+	// arm maps the same lowercase literal for a different enum.
+	("Shared/Backplane/Source/Activation.rs", "failed"),
 ];
 
 #[test]
