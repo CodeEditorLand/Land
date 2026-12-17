@@ -10,5 +10,9 @@ edition = "2021"
 name = "Dev"
 path = "Source/Library.rs"
 
+[[test]]
+name = "Round"
+path = "Test/Round.rs"
+
 [dependencies]
 Report = { workspace = true }
