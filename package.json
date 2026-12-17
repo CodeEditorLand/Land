@@ -34,7 +34,7 @@
 		"@playform/build": "0.3.6",
 		"@playform/pipe": "0.1.7",
 		"@prettier/plugin-lua": "0.0.3",
-		"@prettier/plugin-oxc": "0.2.4",
+		"@prettier/plugin-oxc": "0.2.5",
 		"@prettier/plugin-php": "0.26.0",
 		"@prettier/plugin-ruby": "4.0.4",
 		"@tailwindcss/aspect-ratio": "0.4.2",
