@@ -1281,12 +1281,30 @@ fn Channels(Arguments:&[String]) {
 
 	match Store::Channel::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
-			println!("{} channel(s)", Rows.len());
+			let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-			for Each in Rows.iter().take(12) {
+			let Shown:Vec<&Store::Channel::Type> = Rows
+				.iter()
+				.filter(|Each| match Filter {
+					Some(Id) => Each.Id == Id,
+
+					None => true,
+				})
+				.collect();
+
+			println!("{} channel(s)", Shown.len());
+
+			for Each in Shown.iter().take(20) {
+				let Target:String = Each
+					.Target
+					.chars()
+					.take(70)
+					.collect::<String>()
+					.replace('\n', " ");
+
 				println!(
-					"  {:<32} {:<24} {:<8} {}",
-					Each.Id, Each.Service, Each.Side, Each.Module
+					"  {:<32} {:<24} {:<8} {:<44} {}",
+					Each.Id, Each.Service, Each.Side, Each.Module, Target
 				);
 			}
 		},
