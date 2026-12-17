@@ -56,6 +56,20 @@ impl Build {
 		self
 	}
 
+	/// Add a watched path exactly as given, keeping duplicates.
+	pub fn Watch_Exact(&mut self, Path:&str) -> &mut Self {
+		self.Rerun.push(Path.to_string());
+
+		self
+	}
+
+	/// Add a watched environment name exactly as given, keeping duplicates.
+	pub fn Watch_Env_Exact(&mut self, Name:&str) -> &mut Self {
+		self.Env_Watch.push(Name.to_string());
+
+		self
+	}
+
 	/// Add a watched environment name, ignoring a duplicate.
 	pub fn Watch_Env(&mut self, Name:&str) -> &mut Self {
 		if !self.Env_Watch.iter().any(|Each| Each == Name) {
@@ -271,11 +285,7 @@ impl Build {
 
 	/// Check that no directive field contains a line break or tab.
 	pub fn Validate(&self) -> Result<(), String> {
-		let Invalid = |Value:&str| {
-			Value.contains(char::from(10))
-				|| Value.contains(char::from(13))
-				|| Value.contains(char::from(9))
-		};
+		let Invalid = |Value:&str| !::Report::Single_Line(Value);
 
 		for Path in &self.Rerun {
 			if Invalid(Path) {

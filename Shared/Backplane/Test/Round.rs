@@ -41,8 +41,11 @@ fn Graph_Text_Round_Trips() {
 	let Parsed = Backplane::Parse(&Graph.Text()).expect("parse");
 
 	assert_eq!(Graph.Text(), Parsed.Text());
+
 	assert_eq!(Graph.Digest, Parsed.Digest);
+
 	assert!(Parsed.Check_Digest());
+
 	assert!(Parsed.Validate().is_ok());
 }
 
@@ -67,6 +70,70 @@ fn Cell_Check_Refuses_An_Unnamed_Port() {
 	);
 
 	assert!(Good.Check().is_ok());
+
+	let Parsed = Cell::Parse(&Good.Text()).expect("parse");
+
+	assert_eq!(Parsed, Good);
+
+	assert_eq!(Parsed.Text(), Good.Text());
+
+	assert_eq!(Parsed.Digest(), Good.Digest());
+}
+
+#[test]
+fn Port_Text_Round_Trips() {
+	let Port = Port::New("input", Port_Direction::In, Port_Kind::Token);
+
+	assert_eq!(Port.Text(), "port\tinput\tin\ttoken");
+
+	assert!(Port.Check().is_ok());
+
+	let Parsed = Port::Parse(&Port.Text()).expect("parse");
+
+	assert_eq!(Parsed, Port);
+
+	assert_eq!(Parsed.Text(), Port.Text());
+
+	assert_eq!(Port::Parse(""), None);
+
+	assert_eq!(Port::Parse("port\tinput\tin"), None);
+
+	assert_eq!(Port::Parse("port\tinput\tsideways\ttoken"), None);
+
+	assert_eq!(Port::Parse("port\tinput\tin\tnonsense"), None);
+
+	assert_eq!(Port::Parse("port\t\tin\ttoken"), None);
+
+	assert_eq!(Port::Parse("node\tinput\tin\ttoken"), None);
+
+	assert_eq!(Port::Parse("port\tinput\tin\ttoken\textra"), None);
+}
+
+#[test]
+fn Attribute_Text_Round_Trips() {
+	let Attribute = Attribute::New("mode", "fast");
+
+	assert_eq!(Attribute.Text(), "attr\tmode\tfast");
+
+	assert!(Attribute.Check().is_ok());
+
+	let Parsed = Attribute::Parse(&Attribute.Text()).expect("parse");
+
+	assert_eq!(Parsed, Attribute);
+
+	assert_eq!(Parsed.Text(), Attribute.Text());
+
+	assert_eq!(Attribute::Parse(""), None);
+
+	assert_eq!(Attribute::Parse("attr\tmode"), None);
+
+	assert_eq!(Attribute::Parse("attr\t\tfast"), None);
+
+	assert_eq!(Attribute::Parse("attr\tmode\tfast\textra"), None);
+
+	assert_eq!(Attribute::Parse("port\tmode\tfast"), None);
+
+	assert_eq!(Attribute::Parse("attr\tmode\tfast\n"), None);
 }
 
 #[test]
@@ -83,24 +150,24 @@ fn Activation_Receipt_Round_Trips() {
 	let Parsed = Receipt::Parse(&R.Text()).expect("parse");
 
 	assert_eq!(R.Text(), Parsed.Text());
+
 	assert!(Parsed.Check().is_ok());
+
 	assert!(R.Passed());
 }
 
 #[test]
 fn Closure_Follows_Dependency_Edges() {
 	let Assembly = Node::Assembly("Maintain".to_string());
+
 	let First = Node::Material("Build".to_string());
+
 	let Second = Node::Material("Store".to_string());
+
 	let Detached = Node::Material("Unrelated".to_string());
 
 	let Graph = Backplane::Fold(
-		vec![
-			Assembly.clone(),
-			First.clone(),
-			Second.clone(),
-			Detached.clone(),
-		],
+		vec![Assembly.clone(), First.clone(), Second.clone(), Detached.clone()],
 		vec![
 			Connection::New(Assembly.clone(), Edge::Uses, First.clone()),
 			Connection::New(First.clone(), Edge::Requires, Second.clone()),
@@ -112,18 +179,26 @@ fn Closure_Follows_Dependency_Edges() {
 	let Closed = Graph.Closure(&Assembly);
 
 	assert_eq!(Closed.len(), 3);
+
 	assert!(Closed.contains(&Assembly));
+
 	assert!(Closed.contains(&First));
+
 	assert!(Closed.contains(&Second));
+
 	assert!(!Closed.contains(&Detached));
 
 	assert_eq!(Graph.Roots(), vec![&Assembly]);
+
 	assert_eq!(Graph.Leaves(), vec![&Detached]);
 
-	let Kept = Graph.Subgraph(&[Assembly.clone(), First.clone()]).expect("subgraph");
+	let Kept =
+		Graph.Subgraph(&[Assembly.clone(), First.clone()]).expect("subgraph");
 
 	assert_eq!(Kept.Nodes.len(), 2);
+
 	assert_eq!(Kept.Connections.len(), 1);
+
 	assert!(Kept.Validate().is_ok());
 
 	let Other = Backplane::Fold(
@@ -139,8 +214,33 @@ fn Closure_Follows_Dependency_Edges() {
 	let Merged = Graph.Merge(&Other).expect("merge");
 
 	assert_eq!(Merged.Nodes.len(), 5);
+
 	assert!(Merged.Validate().is_ok());
+
 	assert!(Merged.Check_Digest());
+}
+
+#[test]
+fn Assembly_Graph_Builds_Materials_And_Providers() {
+	let Graph = ::Backplane::Assembly_Graph(
+		"Core",
+		&["Seal".to_string()],
+		&["clock".to_string()],
+		&["table".to_string()],
+	)
+	.expect("assembly graph");
+
+	assert_eq!(Graph.Nodes.len(), 4);
+
+	assert_eq!(Graph.Connections.len(), 3);
+
+	assert!(Graph.Validate().is_ok());
+
+	assert!(Graph.Check_Digest());
+
+	let Root = Node::Assembly("Core".to_string());
+
+	assert_eq!(Graph.Closure(&Root).len(), 4);
 }
 
 #[test]
@@ -177,4 +277,10 @@ fn Build_Text_Round_Trips() {
 	assert_eq!(Parsed.Digest(), Build.Digest());
 
 	assert!(Parsed.Validate().is_ok());
+
+	let mut Exact = ::Backplane::Build::Build::New();
+
+	Exact.Watch_Exact("Cargo.toml").Watch_Exact("Cargo.toml");
+
+	assert_eq!(Exact.Lines().len(), 2);
 }

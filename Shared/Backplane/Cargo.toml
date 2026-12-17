@@ -11,7 +11,9 @@ name = "Backplane"
 path = "Source/Library.rs"
 
 [dependencies]
-sha2 = { workspace = true }
+Materia = { workspace = true }
+Report = { workspace = true }
+toml = { workspace = true }
 
 [[test]]
 name = "Round"

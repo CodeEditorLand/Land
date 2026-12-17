@@ -83,4 +83,8 @@ fn Capability_Flag_Derives_From_The_Capability_Name() {
 		Backplane::Cfg::Capability_Flag("DocumentService"),
 		"land_cap_document_service"
 	);
+
+	assert_eq!(Backplane::Cfg::Feature_From_Flag("land_cap_window"), "window");
+
+	assert_eq!(Backplane::Cfg::Feature_From_Flag("feature"), "feature");
 }

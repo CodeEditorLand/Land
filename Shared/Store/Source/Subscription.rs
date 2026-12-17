@@ -88,19 +88,19 @@ fn Defaults_Decl() -> Vec<Type> {
 			"cfg:CommandRelay",
 			"Capability/CommandRelay",
 			"Cfg",
-			&Backplane::Cfg::Capability_Name("command_relay"),
+			&Backplane::Cfg::Capability_Flag("CommandRelay"),
 		),
 		Row(
 			"cfg:Window",
 			"Capability/Window",
 			"Cfg",
-			&Backplane::Cfg::Capability_Name("window"),
+			&Backplane::Cfg::Capability_Flag("Window"),
 		),
 		Row(
 			"cfg:DocumentService",
 			"Capability/DocumentService",
 			"Cfg",
-			&Backplane::Cfg::Capability_Name("document_service"),
+			&Backplane::Cfg::Capability_Flag("DocumentService"),
 		),
 		Row(
 			"projection:Rails",

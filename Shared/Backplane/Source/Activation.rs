@@ -261,11 +261,7 @@ impl Cue {
 			return Err(String::from("activation cue has no name"));
 		}
 
-		if self.Name.contains(':')
-			|| self.Name.contains(char::from(9))
-			|| self.Name.contains(char::from(10))
-			|| self.Name.contains(char::from(13))
-		{
+		if self.Name.contains(':') || !::Report::Single_Line(&self.Name) {
 			return Err(String::from(
 				"activation cue name contains a colon, tab, newline or \
 				 carriage return",
@@ -314,11 +310,7 @@ impl Guard {
 			return Err(String::from("activation guard has no name"));
 		}
 
-		if self.Name.contains(':')
-			|| self.Name.contains(char::from(9))
-			|| self.Name.contains(char::from(10))
-			|| self.Name.contains(char::from(13))
-		{
+		if self.Name.contains(':') || !::Report::Single_Line(&self.Name) {
 			return Err(String::from(
 				"activation guard name contains a colon, tab, newline or \
 				 carriage return",
@@ -658,10 +650,7 @@ impl Receipt {
 			));
 		}
 
-		if self.Evidence.contains(char::from(9))
-			|| self.Evidence.contains(char::from(10))
-			|| self.Evidence.contains(char::from(13))
-		{
+		if !::Report::Single_Line(&self.Evidence) {
 			return Err(format!(
 				"receipt for `{}` has evidence with a tab, newline or \
 				 carriage return",

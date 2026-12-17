@@ -2,10 +2,10 @@
 //!
 //! ## What this is
 //!
-//! The pure half of the development telemetry plane: a bounded `Ring` of
-//! `Report::Word` entries, a `Capture` trait with a `Null` sink, `Span` and
-//! `Watch` descriptors. No server, no socket, no clock, no filesystem: the
-//! runtime wiring lives in `Shared/REPL` and the Elements.
+//! The development telemetry plane: a bounded `Ring` of `Report::Word`
+//! entries, a `Capture` trait with a `Null` sink, `Span` and `Watch`
+//! descriptors, and one process-wide ring (`Capture`/`Drained`) that every
+//! runtime surface pushes into. No server, no socket, no clock, no filesystem.
 //!
 //! ## Why it exists
 //!
@@ -21,9 +21,34 @@
 //! - A clock read: a span carries caller-supplied tick values.
 //! - A network or file write: this crate is data and pure methods only.
 
-use std::collections::VecDeque;
+use std::{
+	collections::VecDeque,
+	sync::{Mutex, OnceLock},
+};
 
 use ::Report::Word;
+
+static PLANE:OnceLock<Mutex<Ring>> = OnceLock::new();
+
+fn Plane() -> &'static Mutex<Ring> {
+	PLANE.get_or_init(|| Mutex::new(Ring::New(256)))
+}
+
+/// Capture one record into the process-wide development ring.
+pub fn Capture(Word:Word, Fields:&[&str]) {
+	if let Ok(mut Each) = Plane().lock() {
+		Each.Push(Word, Fields);
+	}
+}
+
+/// Take every record captured in this process, oldest first.
+pub fn Drained() -> Vec<Entry> {
+	match Plane().lock() {
+		Ok(mut Each) => Each.Drain(),
+
+		Err(_) => Vec::new(),
+	}
+}
 
 /// One captured record: a word and its cleaned fields.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -55,10 +80,7 @@ impl Entry {
 	/// Check that no field contains a tab, newline or carriage return.
 	pub fn Check(&self) -> Result<(), String> {
 		for Field in &self.Fields {
-			if Field.contains(char::from(9))
-				|| Field.contains(char::from(10))
-				|| Field.contains(char::from(13))
-			{
+			if !::Report::Single_Line(Field) {
 				return Err(format!(
 					"development entry field `{Field}` contains a tab, \
 					 newline or carriage return"

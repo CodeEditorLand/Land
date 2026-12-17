@@ -576,3 +576,32 @@ Declare! {
 		]
 	);
 }
+#[test]
+fn Manifest_Round_Trips() {
+	let mut Manifest = Factory::Report::Manifest::New();
+
+	Manifest.Push(Factory::Report::Record::New(
+		Factory::Report::Word::Expanded,
+		"Texted",
+		3,
+		"Source/Library.rs:1:1",
+		"Target/Out.rs:1:1",
+		"Provider",
+		"in",
+		"out",
+	));
+
+	let Text = Manifest.Text();
+
+	let Parsed = Factory::Report::Manifest::Parse(&Text).expect("parse");
+
+	assert_eq!(Parsed, Manifest);
+
+	assert_eq!(Parsed.Text(), Text);
+
+	assert_eq!(Parsed.Digest(), Manifest.Digest());
+
+	assert!(Parsed.Check().is_ok());
+
+	assert!(Factory::Report::Manifest::Parse("bad\tline").is_err());
+}

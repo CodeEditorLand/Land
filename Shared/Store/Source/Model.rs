@@ -1404,9 +1404,7 @@ pub fn Gate(Dir:&Path, File:&str, Expected:&str) -> Result<(), String> {
 }
 
 /// The SHA-256 of a whole text, as hex.
-pub fn Digest_Of(Text:&str) -> String {
-	Hex(&sha2::Sha256::digest(Text.as_bytes()))
-}
+pub fn Digest_Of(Text:&str) -> String { ::Backplane::Digest_Of(Text) }
 
 /// Lowercase hex, so a digest is comparable as text.
 pub fn Hex(Bytes:&[u8]) -> String {

@@ -11,8 +11,13 @@ name = "Materia"
 path = "Source/Library.rs"
 
 [dependencies]
+Report = { workspace = true }
 sha2 = { workspace = true }
 
 [[test]]
 name = "Round"
 path = "Test/Round.rs"
+
+[[test]]
+name = "Provider"
+path = "Test/Provider.rs"

@@ -55,26 +55,8 @@ static PENDING:OnceLock<Mutex<Vec<std::thread::JoinHandle<()>>>> =
 
 static COUNTER:AtomicU64 = AtomicU64::new(0);
 
-static LOCAL:OnceLock<Mutex<Dev::Ring>> = OnceLock::new();
-
-fn Local() -> &'static Mutex<Dev::Ring> {
-	LOCAL.get_or_init(|| Mutex::new(Dev::Ring::New(128)))
-}
-
-fn Capture(Word:Report::Word, Fields:&[&str]) {
-	if let Ok(mut Each) = Local().lock() {
-		Each.Push(Word, Fields);
-	}
-}
-
-/// Take every record the local telemetry ring captured in this process.
-pub fn Drained() -> Vec<Dev::Entry> {
-	match Local().lock() {
-		Ok(mut Each) => Each.Drain(),
-
-		Err(_) => Vec::new(),
-	}
-}
+/// Take every record the process-wide development ring captured.
+pub fn Drained() -> Vec<Dev::Entry> { Dev::Drained() }
 
 /// Turn the pipe on or off for this process. Overrides the environment
 /// default (`REPLTelemetry=on`), which is how a non-REPL Element enables it.
@@ -180,7 +162,7 @@ pub fn Record(
 		false => Report::Word::Fail,
 	};
 
-	Capture(CaptureWord, &[Command]);
+	Dev::Capture(CaptureWord, &[Command]);
 
 	if !Enabled() {
 		return;
@@ -386,7 +368,7 @@ pub fn Span(
 		Some(_) => Report::Word::Fail,
 	};
 
-	Capture(CaptureWord, &[Name, Tier]);
+	Dev::Capture(CaptureWord, &[Name, Tier]);
 
 	if !Enabled() {
 		return;
@@ -463,7 +445,7 @@ pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
 		_ => Report::Word::Note,
 	};
 
-	Capture(CaptureWord, &[Tier, Level, Message]);
+	Dev::Capture(CaptureWord, &[Tier, Level, Message]);
 
 	if !Enabled() {
 		return;

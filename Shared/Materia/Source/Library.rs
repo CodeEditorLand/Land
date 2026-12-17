@@ -42,21 +42,7 @@ pub mod Seal {
 
 	/// Fold text into one canonical line: tabs, newlines and carriage returns
 	/// become spaces.
-	pub fn Canonical(Value:&str) -> String {
-		Value
-			.chars()
-			.map(|Each| {
-				if Each == char::from(9)
-					|| Each == char::from(10)
-					|| Each == char::from(13)
-				{
-					' '
-				} else {
-					Each
-				}
-			})
-			.collect()
-	}
+	pub fn Canonical(Value:&str) -> String { ::Report::Clean(Value) }
 
 	/// Whether a digest matches the SHA-256 of the given text.
 	pub fn Verify(Text:&str, Digest:&str) -> bool { Digest_Of(Text) == Digest }
@@ -158,9 +144,7 @@ pub mod Coordinate {
 					));
 				}
 
-				if Segment.contains(char::from(9))
-					|| Segment.contains(char::from(10))
-				{
+				if !::Report::Single_Line(Segment) {
 					return Err(format!(
 						"materia coordinate segment `{Segment}` contains a \
 						 line break or tab"
@@ -748,8 +732,40 @@ pub struct Assembly {
 	pub Provides:Vec<String>,
 }
 
+/// The Division/Operation address of each material, in order.
+pub fn Addresses(Materials:&[Material]) -> Vec<String> {
+	Materials.iter().filter_map(|Each| Each.Address()).collect()
+}
+
 impl Assembly {
-	/// Build one assembly.
+	/// Build one assembly from its name, materials and required/provided keys.
+	pub fn From_Materials(
+		Name:&str,
+
+		Materials:&[Material],
+
+		Requires:&[&str],
+
+		Provides:&[&str],
+	) -> Self {
+		let mut Out = Self::New(Name);
+
+		for Each in Materials {
+			Out.Material(&Each.Name);
+		}
+
+		for Each in Requires {
+			Out.Require(Each);
+		}
+
+		for Each in Provides {
+			Out.Provide(Each);
+		}
+
+		Out
+	}
+
+	/// Build one assembly from its name alone.
 	pub fn New(Name:&str) -> Self {
 		Self { Name:Name.to_string(), ..Self::default() }
 	}
@@ -952,17 +968,208 @@ impl Assembly {
 	}
 }
 
-/// A pure provider: supplies named values to a material or assembly.
-pub trait Provider {
+/// A pure value provider: supplies named values to a material or assembly.
+pub trait Value_Provider {
 	/// Provide one named value, when present.
 	fn Provide(&self, Key:&str) -> Option<String>;
 }
 
-/// A provider with no values.
+/// A value provider with no values.
 pub struct Empty;
 
-impl Provider for Empty {
+impl Value_Provider for Empty {
 	fn Provide(&self, _Key:&str) -> Option<String> { None }
+}
+
+/// The qualification of a provider: the Operation it is admitted for and the
+/// evidence that admitted it.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Qualification {
+	/// The `Division/Operation` address the qualification covers.
+	pub Operation:String,
+
+	/// The evidence (receipt, gate or digest) that qualified the provider.
+	pub Evidence:String,
+}
+
+impl Qualification {
+	/// Build a qualification for one operation and its evidence.
+	pub fn New(Operation:&str, Evidence:&str) -> Self {
+		Self { Operation:Operation.to_string(), Evidence:Evidence.to_string() }
+	}
+
+	/// Check that the operation is a real Division/Operation and evidence is
+	/// named.
+	pub fn Check(&self) -> Result<(), String> {
+		if self.Evidence.is_empty() {
+			return Err(format!(
+				"qualification for `{}` names no evidence",
+				self.Operation
+			));
+		}
+
+		let (Division_Name, Operation_Name) =
+			self.Operation.split_once('/').ok_or_else(|| {
+				format!(
+					"qualification `{}` is not a Division/Operation address",
+					self.Operation
+				)
+			})?;
+
+		let Division = crate::Catalogue::Division::Find(Division_Name)
+			.ok_or_else(|| {
+				format!(
+					"qualification names unknown Division `{Division_Name}`"
+				)
+			})?;
+
+		if !Division.Has_Operation(Operation_Name) {
+			return Err(format!(
+				"qualification names Operation `{Operation_Name}` outside \
+				 Division `{Division_Name}`"
+			));
+		}
+
+		Ok(())
+	}
+
+	/// The qualification's single-line text form.
+	pub fn Text(&self) -> String {
+		format!("{}|{}", self.Operation, self.Evidence)
+	}
+
+	/// Parse a qualification from its single-line text form.
+	pub fn Parse(Text:&str) -> Option<Self> {
+		let (Operation, Evidence) = Text.split_once('|')?;
+
+		let Out = Self::New(Operation, Evidence);
+
+		Out.Check().ok()?;
+
+		Some(Out)
+	}
+}
+
+/// A qualified concrete implementation of one Operation.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct Provider {
+	/// The provider's unique name.
+	pub Name:String,
+
+	/// The `Division/Operation` address it implements.
+	pub Operation:String,
+
+	/// The concrete implementation (type, crate or provider path).
+	pub Implementation:String,
+
+	/// The evidence that admitted the implementation for this operation.
+	pub Qualification:Qualification,
+}
+
+impl Provider {
+	/// Build a provider from its parts.
+	pub fn New(
+		Name:&str,
+
+		Operation:&str,
+
+		Implementation:&str,
+
+		Qualification:Qualification,
+	) -> Self {
+		Self {
+			Name:Name.to_string(),
+
+			Operation:Operation.to_string(),
+
+			Implementation:Implementation.to_string(),
+
+			Qualification,
+		}
+	}
+
+	/// Whether this provider carries a qualification for its operation.
+	pub fn Is_Qualified(&self) -> bool { self.Check().is_ok() }
+
+	/// Check that the provider is named, implements a real Operation and is
+	/// qualified for that same Operation.
+	pub fn Check(&self) -> Result<(), String> {
+		if self.Name.is_empty() {
+			return Err(String::from("provider has no name"));
+		}
+
+		if self.Implementation.is_empty() {
+			return Err(format!(
+				"provider `{}` names no implementation",
+				self.Name
+			));
+		}
+
+		self.Qualification.Check()?;
+
+		if self.Qualification.Operation != self.Operation {
+			return Err(format!(
+				"provider `{}` implements `{}` but is qualified for `{}`",
+				self.Name, self.Operation, self.Qualification.Operation
+			));
+		}
+
+		Ok(())
+	}
+
+	/// The provider's single-line text form.
+	pub fn Text(&self) -> String {
+		format!(
+			"{}|{}|{}|{}",
+			self.Name,
+			self.Operation,
+			self.Implementation,
+			self.Qualification.Text()
+		)
+	}
+
+	/// Parse a provider from its single-line text form.
+	pub fn Parse(Text:&str) -> Option<Self> {
+		let mut Parts = Text.split('|');
+
+		let Name = Parts.next()?;
+
+		let Operation = Parts.next()?;
+
+		let Implementation = Parts.next()?;
+
+		let Qualification = Qualification::Parse(&format!(
+			"{}|{}",
+			Parts.next()?,
+			Parts.next()?
+		))?;
+
+		if Parts.next().is_some() {
+			return None;
+		}
+
+		let Out = Self::New(Name, Operation, Implementation, Qualification);
+
+		Out.Check().ok()?;
+
+		Some(Out)
+	}
+}
+
+/// Check every provider has a unique name and a qualification for its
+/// operation.
+pub fn Providers_Qualified(Providers:&[Provider]) -> Result<(), String> {
+	let mut Seen = std::collections::BTreeSet::new();
+
+	for Each in Providers {
+		Each.Check()?;
+
+		if !Seen.insert(Each.Name.as_str()) {
+			return Err(format!("provider `{}` is declared twice", Each.Name));
+		}
+	}
+
+	Ok(())
 }
 
 /// M1 native interfaces: clock, environment and storage, as traits only.

@@ -1,7 +1,12 @@
 //! Round-trip tests for materials and assemblies.
 
 use Materia::{
-	Assembly, Catalogue::Division, Coordinate::Coordinate, Delta::Delta, Level::Level, Material,
+	Assembly,
+	Catalogue::Division,
+	Coordinate::Coordinate,
+	Delta::Delta,
+	Level::Level,
+	Material,
 	Predicate::{Contains, Equals, Not, Predicate, Prefix},
 	Seal,
 };
@@ -14,6 +19,7 @@ fn Material_Text_Round_Trips() {
 	let Parsed = Material::Parse(&M.Text()).expect("parse");
 
 	assert_eq!(M, Parsed);
+
 	assert_eq!(M.Digest(), Parsed.Digest());
 }
 
@@ -26,7 +32,81 @@ fn Assembly_Text_Round_Trips() {
 	let Parsed = Assembly::Parse(&A.Normalise().Text()).expect("parse");
 
 	assert_eq!(A.Normalise(), Parsed);
+
 	assert_eq!(A.Digest(), Parsed.Digest());
+}
+
+#[test]
+fn Providers_Qualify_And_Round_Trip() {
+	let Qualification =
+		Materia::Qualification::New("Notation/Seal", "receipt:42");
+
+	Qualification.Check().unwrap();
+
+	assert_eq!(
+		Materia::Qualification::Parse(&Qualification.Text()),
+		Some(Qualification.clone())
+	);
+
+	let Provider = Materia::Provider::New(
+		"SealProvider",
+		"Notation/Seal",
+		"Land::Materia::Seal",
+		Qualification,
+	);
+
+	Provider.Check().unwrap();
+
+	assert!(Provider.Is_Qualified());
+
+	let Parsed = Materia::Provider::Parse(&Provider.Text()).expect("parse");
+
+	assert_eq!(Parsed, Provider);
+
+	Materia::Providers_Qualified(&[Provider.clone()]).unwrap();
+
+	assert!(
+		Materia::Providers_Qualified(&[Provider.clone(), Provider]).is_err()
+	);
+}
+
+#[test]
+fn From_Materials_Builds_Declaration() {
+	let Materials = vec![Material::New(
+		"Seal",
+		Division::Notation,
+		"Seal",
+		"token",
+		"digest",
+	)];
+
+	let A =
+		Assembly::From_Materials("Core", &Materials, &["clock"], &["table"]);
+
+	assert_eq!(A.Name, "Core");
+
+	assert_eq!(A.Materials, vec!["Seal".to_string()]);
+
+	assert_eq!(A.Requires, vec!["clock".to_string()]);
+
+	assert_eq!(A.Provides, vec!["table".to_string()]);
+
+	assert!(A.Check().is_ok());
+
+	assert_eq!(Materia::Addresses(&Materials).len(), 1);
+}
+
+#[test]
+fn Native_Traits_Are_Pure() {
+	use Materia::Native::{Clock, Empty_Environment, Environment, Fixed_Clock};
+
+	assert_eq!(Fixed_Clock(42).Now(), 42);
+
+	assert_eq!(Empty_Environment.Get("missing"), None);
+
+	let Empty = Materia::Empty;
+
+	assert_eq!(Materia::Value_Provider::Provide(&Empty, "missing"), None);
 }
 
 #[test]
@@ -75,10 +155,7 @@ fn Delta_Reverses_And_Reports_Change() {
 
 	assert!(Changed.Changed());
 
-	assert_eq!(
-		Changed.Reverse(),
-		Delta::Replaced { Before:2, After:1 }
-	);
+	assert_eq!(Changed.Reverse(), Delta::Replaced { Before:2, After:1 });
 
 	assert_eq!(Delta::Added(3).Reverse(), Delta::Removed(3));
 }
@@ -112,7 +189,8 @@ fn Catalogue_Resolves_Every_Address() {
 		assert!(Materia::Catalogue::Resolve(Address).is_some());
 	}
 
-	let Division = Materia::Catalogue::Division::Find("Archive").expect("division");
+	let Division =
+		Materia::Catalogue::Division::Find("Archive").expect("division");
 
 	assert_eq!(Division.Number(), "03");
 
@@ -122,7 +200,10 @@ fn Catalogue_Resolves_Every_Address() {
 
 	assert!(Division.Has_Operation(Division.Operations()[0]));
 
-	assert!(Materia::Catalogue::Address(Division, Division.Operations()[0]).is_some());
+	assert!(
+		Materia::Catalogue::Address(Division, Division.Operations()[0])
+			.is_some()
+	);
 }
 
 #[test]

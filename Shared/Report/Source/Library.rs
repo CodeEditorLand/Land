@@ -313,6 +313,11 @@ pub fn Error_Line(
 /// Fold the characters that would break the one-line record.
 pub fn Clean(Value:&str) -> String { Value.replace(['\t', '\n', '\r'], " ") }
 
+/// Whether `Value` contains no tab, newline or carriage return.
+pub fn Single_Line(Value:&str) -> bool {
+	!Value.chars().any(|Each| matches!(Each, '\t' | '\n' | '\r'))
+}
+
 /// Validation for the error message standard.
 pub mod Message {
 
@@ -323,10 +328,7 @@ pub mod Message {
 			return Err(String::from("message is empty"));
 		}
 
-		if Text.contains(char::from(9))
-			|| Text.contains(char::from(10))
-			|| Text.contains(char::from(13))
-		{
+		if !crate::Single_Line(Text) {
 			return Err(String::from(
 				"message contains a tab, newline or carriage return",
 			));

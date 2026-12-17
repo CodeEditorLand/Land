@@ -10,9 +10,9 @@
 //!
 //! Rust only accepts built-in `#[cfg]` on enum variants, match arms and
 //! statements, not attribute macros. Put `#[LandRail::gated]` on the enclosing
-//! item; it rewrites nested `#[LandRail::when(...)]` / `#[LandRail::unless(...)]`
-//! attributes into the same `#[cfg(...)]` attributes before the compiler sees
-//! them.
+//! item; it rewrites nested `#[LandRail::when(...)]` /
+//! `#[LandRail::unless(...)]` attributes into the same `#[cfg(...)]` attributes
+//! before the compiler sees them.
 //!
 //! ## Why it exists
 //!
@@ -27,7 +27,14 @@
 //! - A raw `land_cap_*` flag: refused at the call site.
 
 use proc_macro::TokenStream;
-use proc_macro2::{Delimiter, Group, Punct, Span, TokenStream as TokenStream2, TokenTree};
+use proc_macro2::{
+	Delimiter,
+	Group,
+	Ident,
+	Span,
+	TokenStream as TokenStream2,
+	TokenTree,
+};
 use quote::quote;
 use syn::LitStr;
 
@@ -36,7 +43,8 @@ fn Flag_From_Path(Path:&str) -> Result<String, syn::Error> {
 	if Path.starts_with("land_cap_") {
 		return Err(syn::Error::new(
 			Span::call_site(),
-			"raw `land_cap_*` flag refused; name a `Capability/<Name>` path instead",
+			"raw `land_cap_*` flag refused; name a `Capability/<Name>` path \
+			 instead",
 		));
 	}
 
@@ -67,7 +75,7 @@ pub fn when(Attr:TokenStream, Item:TokenStream) -> TokenStream {
 	};
 
 	let Flag = match Flag_From_Path(&Path.value()) {
-		Ok(Flag) => LitStr::new(&Flag, Path.span()),
+		Ok(Flag) => Ident::new(&Flag, Path.span()),
 
 		Err(Error) => return Error.to_compile_error().into(),
 	};
@@ -91,7 +99,7 @@ pub fn unless(Attr:TokenStream, Item:TokenStream) -> TokenStream {
 	};
 
 	let Flag = match Flag_From_Path(&Path.value()) {
-		Ok(Flag) => LitStr::new(&Flag, Path.span()),
+		Ok(Flag) => Ident::new(&Flag, Path.span()),
 
 		Err(Error) => return Error.to_compile_error().into(),
 	};
@@ -107,13 +115,14 @@ pub fn unless(Attr:TokenStream, Item:TokenStream) -> TokenStream {
 
 /// Whether a token is the given punctuation character.
 fn Is_Punct(Token:&TokenTree, Character:char) -> bool {
-	matches!(Token, TokenTree::Punct(Punct) if Punct.as_char() == Character)
+	matches!(Token, TokenTree::Punct(Punctuation) if Punctuation.as_char() == Character)
 }
-
 
 /// Read a nested `#[LandRail::when("...")]` attribute body, if that is what
 /// the bracket group holds.
-fn Nested_Attribute(Stream:&TokenStream2) -> Result<Option<(bool, String)>, syn::Error> {
+fn Nested_Attribute(
+	Stream:&TokenStream2,
+) -> Result<Option<(bool, String)>, syn::Error> {
 	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();
 
 	let Some(TokenTree::Ident(Crate)) = Tokens.first() else {
@@ -178,8 +187,10 @@ fn Rewrite(Stream:TokenStream2) -> Result<TokenStream2, syn::Error> {
 		if Is_Punct(&Tokens[Index], '#') {
 			if let Some(TokenTree::Group(Group_Token)) = Tokens.get(Index + 1) {
 				if Group_Token.delimiter() == Delimiter::Bracket {
-					if let Some((Negate, Flag)) = Nested_Attribute(&Group_Token.stream())? {
-						let Flag = LitStr::new(&Flag, Span::call_site());
+					if let Some((Negate, Flag)) =
+						Nested_Attribute(&Group_Token.stream())?
+					{
+						let Flag = Ident::new(&Flag, Span::call_site());
 
 						let Replacement = if Negate {
 							quote! { #[cfg(not(#Flag))] }
@@ -206,7 +217,7 @@ fn Rewrite(Stream:TokenStream2) -> Result<TokenStream2, syn::Error> {
 				Replacement.set_span(Group_Token.span());
 
 				Out.push(TokenTree::Group(Replacement));
-			}
+			},
 
 			Other => Out.push(Other.clone()),
 		}

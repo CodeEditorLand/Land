@@ -23,7 +23,8 @@ use std::collections::BTreeMap;
 /// The cfg name of a compiled capability feature.
 pub fn Capability_Name(Feature:&str) -> String { format!("land_cap_{Feature}") }
 
-/// The feature spelling of a capability name (`CommandRelay` -> `command_relay`).
+/// The feature spelling of a capability name (`CommandRelay` ->
+/// `command_relay`).
 pub fn Capability_Feature(Name:&str) -> String {
 	let mut Out = String::with_capacity(Name.len() + 4);
 
@@ -43,6 +44,12 @@ pub fn Capability_Feature(Name:&str) -> String {
 /// The cfg flag of a capability name (`Window` -> `land_cap_window`).
 pub fn Capability_Flag(Name:&str) -> String {
 	Capability_Name(&Capability_Feature(Name))
+}
+
+/// The feature spelling of a cfg flag (`land_cap_window` -> `window`; any
+/// other flag is returned unchanged).
+pub fn Feature_From_Flag(Flag:&str) -> &str {
+	Flag.strip_prefix("land_cap_").unwrap_or(Flag)
 }
 
 /// A deterministic set of cfg names with optional values.
@@ -249,13 +256,45 @@ impl Cfg {
 		Ok(Out)
 	}
 
+	/// Parse a mixed stream of `cargo:rustc-check-cfg=` and `cargo:rustc-cfg=`
+	/// directives into the check set and the value set, validating both.
+	pub fn Parse_Directives(Text:&str) -> Result<(Self, Self), String> {
+		let mut Checks = Self::New();
+
+		let mut Values = Self::New();
+
+		for Line in Text.lines() {
+			let Line = Line.trim();
+
+			if Line.is_empty() {
+				continue;
+			}
+
+			if Line.starts_with("cargo:rustc-check-cfg=") {
+				Checks.Merge(&Self::Parse_Check(Line)?);
+
+				continue;
+			}
+
+			if Line.starts_with("cargo:rustc-cfg=") {
+				Values.Merge(&Self::Parse(Line)?);
+
+				continue;
+			}
+
+			return Err(format!("unknown cfg directive `{Line}`"));
+		}
+
+		Checks.Validate()?;
+
+		Values.Validate()?;
+
+		Ok((Checks, Values))
+	}
+
 	/// Check that no flag name or value contains a line break or tab.
 	pub fn Validate(&self) -> Result<(), String> {
-		let Invalid = |Value:&str| {
-			Value.contains(char::from(10))
-				|| Value.contains(char::from(13))
-				|| Value.contains(char::from(9))
-		};
+		let Invalid = |Value:&str| !::Report::Single_Line(Value);
 
 		for (Name, Value) in &self.Flags {
 			if Invalid(Name) {

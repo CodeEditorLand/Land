@@ -179,6 +179,28 @@ pub fn Route_Registration(
 /// The cfg flags a composition selects: `cargo:rustc-check-cfg` for every
 /// compiled capability and `cargo:rustc-cfg=land_cap_<feature>` for the ones it
 /// provides.
+/// Render the declared check-cfg lines and the provided cfg lines for two sets.
+fn Render_Cfg(
+	Declared:&Backplane::Cfg::Cfg,
+	Provided:&Backplane::Cfg::Cfg,
+) -> String {
+	let mut Out = String::new();
+
+	for Line in Declared.Check_Lines() {
+		Out.push_str(&Line);
+
+		Out.push('\n');
+	}
+
+	for Line in Provided.Lines() {
+		Out.push_str(&Line);
+
+		Out.push('\n');
+	}
+
+	Out
+}
+
 pub fn Cfg_Flags(
 	Composition:&crate::Composition::Type,
 
@@ -202,21 +224,7 @@ pub fn Cfg_Flags(
 		}
 	}
 
-	let mut Out = String::new();
-
-	for Line in Declared.Check_Lines() {
-		Out.push_str(&Line);
-
-		Out.push('\n');
-	}
-
-	for Line in Provided.Lines() {
-		Out.push_str(&Line);
-
-		Out.push('\n');
-	}
-
-	Out
+	Render_Cfg(&Declared, &Provided)
 }
 
 /// The route registration list for one composition, cfg-gated per compiled
@@ -421,21 +429,7 @@ pub fn Cfg_Flags_From(
 		}
 	}
 
-	let mut Out = String::new();
-
-	for Line in Declared.Check_Lines() {
-		Out.push_str(&Line);
-
-		Out.push('\n');
-	}
-
-	for Line in Provided.Lines() {
-		Out.push_str(&Line);
-
-		Out.push('\n');
-	}
-
-	Out
+	Render_Cfg(&Declared, &Provided)
 }
 
 /// The lifecycle port and its generated machine as Rust tokens: the port id,

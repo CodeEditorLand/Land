@@ -106,6 +106,25 @@ impl Record {
 		Ok(())
 	}
 
+	/// Parse one record from its tab-separated line.
+	pub fn Parse(Text:&str) -> Option<Self> {
+		let Parts:Vec<&str> = Text.split('\t').collect();
+
+		if Parts.len() != 8 {
+			return None;
+		}
+
+		let Word = Word::Parse(Parts[0])?;
+
+		let ID = Parts[2].parse::<u16>().ok()?;
+
+		let Out = Self::New(Word, Parts[1], ID, Parts[3], Parts[4], Parts[5], Parts[6], Parts[7]);
+
+		Out.Check().ok()?;
+
+		Some(Out)
+	}
+
 	/// Render the record as one tab-separated line.
 	pub fn Text(&self) -> String {
 		let ID = self.ID.to_string();
@@ -160,6 +179,44 @@ impl Manifest {
 
 	/// Stable digest of the rendered manifest.
 	pub fn Digest(&self) -> String { Digest_Of(&self.Text()) }
+
+	/// Parse a manifest from its rendered lines.
+	pub fn Parse(Text:&str) -> Result<Self, String> {
+		let mut Out = Self::New();
+
+		for Line in Text.lines() {
+			if Line.trim().is_empty() {
+				continue;
+			}
+
+			let Record = Record::Parse(Line).ok_or_else(|| {
+				format!("malformed expansion record `{Line}`")
+			})?;
+
+			Out.Push(Record);
+		}
+
+		Ok(Out)
+	}
+
+	/// Write the manifest to a file, creating parent directories.
+	pub fn Write(&self, Path:&std::path::Path) -> Result<(), String> {
+		if let Some(Parent) = Path.parent() {
+			std::fs::create_dir_all(Parent)
+				.map_err(|Why| format!("cannot create `{}`: {Why}", Parent.display()))?;
+		}
+
+		std::fs::write(Path, self.Text())
+			.map_err(|Why| format!("cannot write `{}`: {Why}", Path.display()))
+	}
+
+	/// Read a manifest from a file.
+	pub fn Read(Path:&std::path::Path) -> Result<Self, String> {
+		let Text = std::fs::read_to_string(Path)
+			.map_err(|Why| format!("cannot read `{}`: {Why}", Path.display()))?;
+
+		Self::Parse(&Text)
+	}
 
 	/// Check every record in the manifest.
 	pub fn Check(&self) -> Result<(), String> {

@@ -29,13 +29,13 @@
 
 pub mod Build;
 
+pub mod Environment;
+
 pub mod Cfg;
 
 pub mod Activation;
 
 use std::collections::{BTreeMap, BTreeSet};
-
-use sha2::Digest as _;
 
 /// A stable hex digest of canonical backplane text.
 pub type Digest = String;
@@ -43,6 +43,7 @@ pub type Digest = String;
 /// One node in the connective graph.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Node {
+
 	Material(String),
 
 	Provider(String),
@@ -91,6 +92,7 @@ pub enum Node {
 }
 
 impl Node {
+
 	/// The node kind, one lowercase word.
 	pub fn Kind(&self) -> &'static str {
 		match self {
@@ -146,27 +148,49 @@ impl Node {
 	pub fn Name(&self) -> &str {
 		match self {
 			Node::Material(Name)
+
 			| Node::Provider(Name)
+
 			| Node::Operation(Name)
+
 			| Node::Assembly(Name)
+
 			| Node::Cell(Name)
+
 			| Node::Rail(Name)
+
 			| Node::Report(Name)
+
 			| Node::Evidence(Name)
+
 			| Node::Machine(Name)
+
 			| Node::Cue(Name)
+
 			| Node::Guard(Name)
+
 			| Node::Activation(Name)
+
 			| Node::Invocation(Name)
+
 			| Node::Receipt(Name)
+
 			| Node::Parameter(Name)
+
 			| Node::Binding(Name)
+
 			| Node::Check(Name)
+
 			| Node::Capability(Name)
+
 			| Node::Composition(Name)
+
 			| Node::Route(Name)
+
 			| Node::Manifest(Name)
+
 			| Node::Error(Name)
+
 			| Node::Telemetry(Name) => Name,
 		}
 	}
@@ -179,6 +203,7 @@ impl Node {
 		if self.Name().is_empty() {
 			return Err(format!(
 				"backplane node of kind `{}` has no name",
+
 				self.Kind()
 			));
 		}
@@ -188,13 +213,13 @@ impl Node {
 		if Name.contains(':') || Name.contains('|') {
 			return Err(format!(
 				"backplane node of kind `{}` contains a key delimiter",
+
 				self.Kind()
 			));
 		}
 
-		if Name.contains(char::from(9))
-			|| Name.contains(char::from(10))
-			|| Name.contains(char::from(13))
+		if !::Report::Single_Line(&Name)
+
 		{
 			return Err(format!(
 				"backplane node of kind `{}` contains a tab, newline or \
@@ -271,6 +296,7 @@ impl Node {
 /// One typed edge between two nodes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Edge {
+
 	Requires,
 
 	Provides,
@@ -307,6 +333,7 @@ pub enum Edge {
 }
 
 impl Edge {
+
 	/// The edge's spelling in the canonical graph.
 	pub fn Name(self) -> &'static str {
 		match self {
@@ -391,21 +418,37 @@ impl Edge {
 	pub fn All() -> [Self; 17] {
 		[
 			Edge::Requires,
+
 			Edge::Provides,
+
 			Edge::Binds,
+
 			Edge::Activates,
+
 			Edge::Guards,
+
 			Edge::Protects,
+
 			Edge::Uses,
+
 			Edge::Subscribes,
+
 			Edge::Emits,
+
 			Edge::Derives,
+
 			Edge::Evidences,
+
 			Edge::Owns,
+
 			Edge::Borrows,
+
 			Edge::Selects,
+
 			Edge::Includes,
+
 			Edge::Excludes,
+
 			Edge::Reconciles,
 		]
 	}
@@ -414,6 +457,7 @@ impl Edge {
 /// One directed, typed connection.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Connection {
+
 	/// The source node.
 	pub From:Node,
 
@@ -425,6 +469,7 @@ pub struct Connection {
 }
 
 impl Connection {
+
 	/// Build one connection.
 	pub fn New(From:Node, Edge:Edge, To:Node) -> Self {
 		Self { From, Edge, To }
@@ -465,6 +510,7 @@ impl Connection {
 /// A reason the fold refused the graph.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Fold_Error {
+
 	/// A node has no name.
 	Unnamed(String),
 
@@ -479,6 +525,7 @@ pub enum Fold_Error {
 }
 
 impl Fold_Error {
+
 	/// One-line description of the fold failure.
 	pub fn Text(&self) -> String {
 		match self {
@@ -498,6 +545,7 @@ impl Fold_Error {
 }
 
 impl std::fmt::Display for Fold_Error {
+
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(&self.Text())
 	}
@@ -505,10 +553,66 @@ impl std::fmt::Display for Fold_Error {
 
 impl std::error::Error for Fold_Error {}
 
+/// Fold one assembly graph: an assembly node uses every named material and
+/// connects to a provider node for each required and provided key.
+pub fn Assembly_Graph(
+	Assembly:&str,
+
+	Materials:&[String],
+
+	Requires:&[String],
+
+	Provides:&[String],
+) -> Result<Backplane, Fold_Error> {
+
+	let mut Nodes = vec![Node::Assembly(Assembly.to_string())];
+
+	let mut Connections = Vec::new();
+
+	for Each in Materials {
+		Nodes.push(Node::Material(Each.clone()));
+
+		Connections.push(Connection::New(
+			Node::Assembly(Assembly.to_string()),
+
+			Edge::Uses,
+
+			Node::Material(Each.clone()),
+		));
+	}
+
+	for Key in Requires {
+		Nodes.push(Node::Provider(Key.clone()));
+
+		Connections.push(Connection::New(
+			Node::Assembly(Assembly.to_string()),
+
+			Edge::Requires,
+
+			Node::Provider(Key.clone()),
+		));
+	}
+
+	for Key in Provides {
+		Nodes.push(Node::Provider(Key.clone()));
+
+		Connections.push(Connection::New(
+			Node::Assembly(Assembly.to_string()),
+
+			Edge::Provides,
+
+			Node::Provider(Key.clone()),
+		));
+	}
+
+	Backplane::Fold(Nodes, Connections)
+}
+
 /// The folded graph: unique sorted nodes, unique sorted connections and one
 /// stable digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Backplane {
+
 	/// Every node, sorted by canonical key.
 	pub Nodes:Vec<Node>,
 
@@ -520,6 +624,7 @@ pub struct Backplane {
 }
 
 impl Backplane {
+
 	/// Build and fold a graph. Order of inputs does not change the output.
 	pub fn Fold(
 		Nodes:Vec<Node>,
@@ -742,6 +847,7 @@ impl Backplane {
 			if !self.Has(&Each.From) {
 				return Err(format!(
 					"connection from `{}` starts at a missing node",
+
 					Each.From.Key()
 				));
 			}
@@ -749,6 +855,7 @@ impl Backplane {
 			if !self.Has(&Each.To) {
 				return Err(format!(
 					"connection to `{}` ends at a missing node",
+
 					Each.To.Key()
 				));
 			}
@@ -761,6 +868,7 @@ impl Backplane {
 /// One port on a cell.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Port {
+
 	/// The port name.
 	pub Name:String,
 
@@ -772,6 +880,7 @@ pub struct Port {
 }
 
 impl Port {
+
 	/// Build a typed port.
 	pub fn New(Name:&str, Direction:Port_Direction, Kind:Port_Kind) -> Self {
 		Self { Name:Name.to_string(), Direction, Kind }
@@ -783,23 +892,60 @@ impl Port {
 			return Err(String::from("cell port has no name"));
 		}
 
-		if self.Name.contains(char::from(9))
-			|| self.Name.contains(char::from(10))
-			|| self.Name.contains(char::from(13))
+		if !::Report::Single_Line(&self.Name)
+
 		{
 			return Err(format!(
 				"cell port `{}` contains a tab, newline or carriage return",
+
 				self.Name
 			));
 		}
 
 		Ok(())
 	}
+
+	/// The port's canonical line.
+	pub fn Text(&self) -> String {
+		format!(
+			"port\t{}\t{}\t{}",
+
+			self.Name,
+
+			self.Direction.Name(),
+
+			self.Kind.Name()
+		)
+	}
+
+	/// Parse a port from its canonical line.
+	pub fn Parse(Text:&str) -> Option<Self> {
+		let Parts:Vec<&str> = Text.split('\t').collect();
+
+		match Parts.as_slice() {
+			["port", Name, Direction, Kind] => {
+				let Out = Self::New(
+					Name,
+
+					Port_Direction::Parse(Direction)?,
+
+					Port_Kind::Parse(Kind)?,
+				);
+
+				Out.Check().ok()?;
+
+				Some(Out)
+			},
+
+			_ => None,
+		}
+	}
 }
 
 /// The direction of a cell port.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Port_Direction {
+
 	In,
 
 	Out,
@@ -808,6 +954,7 @@ pub enum Port_Direction {
 }
 
 impl Port_Direction {
+
 	/// The direction's lowercase name.
 	pub fn Name(self) -> &'static str {
 		match self {
@@ -841,6 +988,7 @@ impl Port_Direction {
 /// What a cell port carries.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Port_Kind {
+
 	Fact,
 
 	Token,
@@ -857,6 +1005,7 @@ pub enum Port_Kind {
 }
 
 impl Port_Kind {
+
 	/// The kind's lowercase name.
 	pub fn Name(self) -> &'static str {
 		match self {
@@ -901,11 +1050,17 @@ impl Port_Kind {
 	pub fn All() -> [Self; 7] {
 		[
 			Port_Kind::Fact,
+
 			Port_Kind::Token,
+
 			Port_Kind::Env,
+
 			Port_Kind::Path,
+
 			Port_Kind::Attribute,
+
 			Port_Kind::Error,
+
 			Port_Kind::Telemetry,
 		]
 	}
@@ -914,6 +1069,7 @@ impl Port_Kind {
 /// One attribute on a cell.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Attribute {
+
 	/// The attribute name.
 	pub Name:String,
 
@@ -922,6 +1078,7 @@ pub struct Attribute {
 }
 
 impl Attribute {
+
 	/// Build one attribute.
 	pub fn New(Name:&str, Value:&str) -> Self {
 		Self { Name:Name.to_string(), Value:Value.to_string() }
@@ -933,12 +1090,10 @@ impl Attribute {
 			return Err(String::from("cell attribute has no name"));
 		}
 
-		if self.Name.contains(char::from(9))
-			|| self.Name.contains(char::from(10))
-			|| self.Name.contains(char::from(13))
-			|| self.Value.contains(char::from(9))
-			|| self.Value.contains(char::from(10))
-			|| self.Value.contains(char::from(13))
+		if !::Report::Single_Line(&self.Name)
+
+			|| !::Report::Single_Line(&self.Value)
+
 		{
 			return Err(format!(
 				"cell attribute `{}` contains a tab, newline or carriage \
@@ -949,11 +1104,34 @@ impl Attribute {
 
 		Ok(())
 	}
+
+	/// The attribute's canonical line.
+	pub fn Text(&self) -> String {
+		format!("attr\t{}\t{}", self.Name, self.Value)
+	}
+
+	/// Parse an attribute from its canonical line.
+	pub fn Parse(Text:&str) -> Option<Self> {
+		let Parts:Vec<&str> = Text.split('\t').collect();
+
+		match Parts.as_slice() {
+			["attr", Name, Value] => {
+				let Out = Self::New(Name, Value);
+
+				Out.Check().ok()?;
+
+				Some(Out)
+			},
+
+			_ => None,
+		}
+	}
 }
 
 /// The FPGA-like unit: identity, ports, attributes, body and emitted bitstream.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Cell {
+
 	/// Stable identity (usually an ARRT path or a manifest name).
 	pub Id:String,
 
@@ -971,6 +1149,7 @@ pub struct Cell {
 }
 
 impl Cell {
+
 	/// Build an empty cell with only an identity.
 	pub fn Empty(Id:&str) -> Self {
 		Self {
@@ -1035,14 +1214,20 @@ impl Cell {
 		}
 
 		let Invalid = |Value:&str| {
-			Value.contains(char::from(9))
-				|| Value.contains(char::from(10))
-				|| Value.contains(char::from(13))
+			!::Report::Single_Line(&Value)
 		};
 
 		if Invalid(&self.Id) {
 			return Err(String::from(
 				"cell identity contains a tab, newline or carriage return",
+			));
+		}
+
+		if !::Report::Single_Line(&self.Body) || !::Report::Single_Line(&self.Bitstream) {
+			return Err(format!(
+				"cell `{}` body or bitstream contains a tab, newline or carriage return",
+
+				self.Id
 			));
 		}
 
@@ -1054,6 +1239,7 @@ impl Cell {
 			if !Ports.insert(Port.Name.as_str()) {
 				return Err(format!(
 					"cell `{}` repeats port `{}`",
+
 					self.Id, Port.Name
 				));
 			}
@@ -1067,6 +1253,7 @@ impl Cell {
 			if !Attributes.insert(Attribute.Name.as_str()) {
 				return Err(format!(
 					"cell `{}` repeats attribute `{}`",
+
 					self.Id, Attribute.Name
 				));
 			}
@@ -1077,85 +1264,80 @@ impl Cell {
 
 	/// The cell's canonical description that the digest covers.
 	pub fn Text(&self) -> String {
-		let mut Text = String::new();
-
-		Text.push_str("cell");
-
-		Text.push(char::from(92));
-
-		Text.push('t');
-
-		Text.push_str(&self.Id);
-
-		Text.push(char::from(10));
+		let mut Text = format!("cell\t{}\n", self.Id);
 
 		for Port in &self.Ports {
-			Text.push_str("port");
+			Text.push_str(&format!(
+				"port\t{}\t{}\t{}\n",
 
-			Text.push(char::from(92));
+				Port.Name,
 
-			Text.push('t');
+				Port.Direction.Name(),
 
-			Text.push_str(&Port.Name);
-
-			Text.push(char::from(92));
-
-			Text.push('t');
-
-			Text.push_str(&format!("{:?}", Port.Direction));
-
-			Text.push(char::from(92));
-
-			Text.push('t');
-
-			Text.push_str(&format!("{:?}", Port.Kind));
-
-			Text.push(char::from(92));
-
-			Text.push('n');
+				Port.Kind.Name()
+			));
 		}
 
 		for Attribute in &self.Attributes {
-			Text.push_str("attr");
+			Text.push_str(&format!(
+				"attr\t{}\t{}\n",
 
-			Text.push(char::from(92));
-
-			Text.push('t');
-
-			Text.push_str(&Attribute.Name);
-
-			Text.push(char::from(92));
-
-			Text.push('t');
-
-			Text.push_str(&Attribute.Value);
-
-			Text.push(char::from(92));
-
-			Text.push('n');
+				Attribute.Name, Attribute.Value
+			));
 		}
 
-		Text.push_str("body");
+		Text.push_str(&format!("body\t{}\n", self.Body));
 
-		Text.push(char::from(92));
-
-		Text.push('t');
-
-		Text.push_str(&self.Body);
-
-		Text.push(char::from(10));
-
-		Text.push_str("bitstream");
-
-		Text.push(char::from(92));
-
-		Text.push('t');
-
-		Text.push_str(&self.Bitstream);
-
-		Text.push(char::from(10));
+		Text.push_str(&format!("bitstream\t{}\n", self.Bitstream));
 
 		Text
+	}
+
+	/// Parse a cell from its canonical description.
+	pub fn Parse(Text:&str) -> Option<Self> {
+		let mut Lines = Text.lines();
+
+		let Id = Lines.next()?.strip_prefix("cell\t")?.to_string();
+
+		let mut Ports = Vec::new();
+
+		let mut Attributes = Vec::new();
+
+		let mut Body = None;
+
+		let mut Bitstream = None;
+
+		for Line in Lines {
+			let Parts:Vec<&str> = Line.split('\t').collect();
+
+			match Parts.as_slice() {
+				["port", Name, Direction, Kind] => {
+					Ports.push(Port::New(
+						Name,
+
+						Port_Direction::Parse(Direction)?,
+
+						Port_Kind::Parse(Kind)?,
+					));
+				},
+
+				["attr", Name, Value] => {
+					Attributes.push(Attribute::New(Name, Value));
+				},
+
+				["body", Value] => Body = Some(Value.to_string()),
+
+				["bitstream", Value] => Bitstream = Some(Value.to_string()),
+
+				_ => return None,
+			}
+		}
+
+		let Out = Self::New(Id, Ports, Attributes, Body?, Bitstream?);
+
+		Out.Check().ok()?;
+
+		Some(Out)
 	}
 
 	/// The cell's stable digest over its canonical description.
@@ -1175,6 +1357,7 @@ impl Cell {
 
 /// Canonical text for a sorted graph.
 fn Canonical(Nodes:&[Node], Connections:&[Connection]) -> String {
+
 	let mut Text = String::new();
 
 	for Node in Nodes {
@@ -1197,20 +1380,11 @@ fn Canonical(Nodes:&[Node], Connections:&[Connection]) -> String {
 }
 
 /// SHA-256 of canonical text as lowercase hex.
-pub fn Digest_Of(Text:&str) -> Digest {
-	let Bytes = sha2::Sha256::digest(Text.as_bytes());
-
-	let mut Out = String::with_capacity(Bytes.len() * 2);
-
-	for Byte in Bytes {
-		Out.push_str(&format!("{Byte:02x}"));
-	}
-
-	Out
-}
+pub fn Digest_Of(Text:&str) -> Digest { Materia::Seal::Digest_Of(Text) }
 
 /// Find a cycle in the directed graph using a three-colour DFS.
 fn Find_Cycle(Nodes:&[Node], Connections:&[Connection]) -> Option<Vec<String>> {
+
 	let mut Adjacency:BTreeMap<String, Vec<String>> = BTreeMap::new();
 
 	for Node in Nodes {
@@ -1231,6 +1405,7 @@ fn Find_Cycle(Nodes:&[Node], Connections:&[Connection]) -> Option<Vec<String>> {
 	for Node in Adjacency.keys() {
 		if Colour.get(Node).copied().unwrap_or(0) == 0 {
 			if let Some(Cycle) = Visit(Node, &Adjacency, &mut Colour, &mut Path)
+
 			{
 				return Some(Cycle);
 			}
@@ -1249,6 +1424,7 @@ fn Visit(
 
 	Path:&mut Vec<String>,
 ) -> Option<Vec<String>> {
+
 	Colour.insert(Node.to_string(), 1);
 
 	Path.push(Node.to_string());
@@ -1271,6 +1447,7 @@ fn Visit(
 
 				0 => {
 					if let Some(Cycle) = Visit(Target, Adjacency, Colour, Path)
+
 					{
 						return Some(Cycle);
 					}
@@ -1290,5 +1467,6 @@ fn Visit(
 
 /// A set of nodes, used by censuses and gates.
 pub fn Unique_Nodes(Nodes:&[Node]) -> BTreeSet<String> {
+
 	Nodes.iter().map(Node::Key).collect()
 }
