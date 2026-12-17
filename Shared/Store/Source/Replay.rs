@@ -44,7 +44,7 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 	);
 
 	let Selection = crate::Selection::Active(Store)
-		.map(|Each| format!("{}+{}", Each.Composition, Each.Destination))
+		.map(|Each| format!("{}+{}", Each.Composition, Each.Host))
 		.unwrap_or_else(|_| String::from("none"));
 
 	let Counts = crate::Family::All()

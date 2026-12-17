@@ -512,7 +512,7 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 	// under a different active composition/destination digest to a different
 	// output digest.
 	let Selection = crate::Selection::Active(Store)
-		.map(|Each| format!("{}+{}", Each.Composition, Each.Destination))
+		.map(|Each| format!("{}+{}", Each.Composition, Each.Host))
 		.unwrap_or_else(|_| String::from("none"));
 
 	Parts.push(format!("Selection={}", Model::Digest_Of(&Selection)));

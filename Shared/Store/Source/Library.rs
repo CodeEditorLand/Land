@@ -77,7 +77,7 @@ pub mod Composition;
 
 pub mod Derive;
 
-pub mod Desired;
+pub mod Constraint;
 
 pub mod Feature;
 

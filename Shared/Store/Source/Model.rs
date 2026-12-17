@@ -488,7 +488,7 @@ pub struct Plan<'a> {
 	/// `inspection`, `revision`), or empty when destination-neutral.
 	pub Destination:&'a str,
 
-	/// The selection (`Composition+Destination`) the projection was rendered
+	/// The selection (`Composition+Host`) the projection was rendered
 	/// under, or empty when selection-neutral.
 	pub Selection:&'a str,
 
@@ -1101,7 +1101,7 @@ pub fn Selections(
 			vec![
 				Each.Id.clone(),
 				Each.Composition.clone(),
-				Each.Destination.clone(),
+				Each.Host.clone(),
 			]
 		})
 		.collect();
@@ -1110,7 +1110,7 @@ pub fn Selections(
 		Element,
 		"Selections",
 		Revision,
-		&["Id", "Composition", "Destination"],
+		&["Id", "Composition", "Host"],
 		&Table,
 	)
 }

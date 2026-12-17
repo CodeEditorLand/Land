@@ -89,7 +89,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Position::Derive", "Store", "Reduce", &["Command", "Route", "Service", "Capability", "Channel", "Proxy", "Schema", "Machine", "StateFamily", "Event"], &["Position"]),
 
-		("Selection::Derive", "Store", "Reduce", &["Desired", "Composition", "Capability"], &["Selection"]),
+		("Selection::Derive", "Store", "Reduce", &["Constraint", "Composition", "Capability"], &["Selection"]),
 
 		("Rail::Reduce", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection"], &["Rail", "Touch", "Reduction"]),
 
@@ -244,12 +244,12 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 		},
 
 		"Selection::Derive" => {
-			let Desired = crate::Desired::Read(Store)?
+			let Wanted = crate::Constraint::Read(Store)?
 				.into_iter()
 				.find(|Each| Each.Id == "Active")
 				.ok_or_else(|| {
 					String::from(
-						"no `Active` desired row: seed Desired::Defaults()",
+						"no `Active` constraint row: seed Constraint::Defaults()",
 					)
 				})?;
 
@@ -257,16 +257,8 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let Capabilities = crate::Capability::Read(Store)?;
 
-			let Required:Vec<&str> =
-				Desired.Required.iter().map(|Each| Each.as_str()).collect();
-
-			let Forbidden:Vec<&str> =
-				Desired.Forbidden.iter().map(|Each| Each.as_str()).collect();
-
 			let Row = crate::Selection::Derive(
-				&Desired.Host,
-				&Required,
-				&Forbidden,
+				&Wanted,
 				&Compositions,
 				&Capabilities,
 			)?;
@@ -275,7 +267,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			let Digest = crate::Model::Digest_Of(&format!(
 				"{}|{}|{}",
-				Row.Id, Row.Composition, Row.Destination
+				Row.Id, Row.Composition, Row.Host
 			));
 
 			let Seq = crate::Reduction::Append(
@@ -287,7 +279,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 
 			Ok(format!(
 				"reduce Selection::Derive -> {} for {}, reduction {:?}",
-				Row.Composition, Row.Destination, Seq
+				Row.Composition, Row.Host, Seq
 			))
 		},
 

@@ -1,4 +1,4 @@
-//! The desired constraints family and the selection reducer: a scratch store
+//! The constraint family and the selection reducer: a scratch store
 //! round-trips the family, refuses contradictory constraints, and derives the
 //! active selection through `Selection::Derive`.
 
@@ -12,7 +12,7 @@ struct Fixture {
 impl Fixture {
 	fn New(Name:&str) -> Self {
 		let Root = std::env::temp_dir()
-			.join(format!("store-desired-{Name}-{}", std::process::id()));
+			.join(format!("store-constraint-{Name}-{}", std::process::id()));
 
 		let _ = std::fs::remove_dir_all(&Root);
 
@@ -34,11 +34,11 @@ fn desired_round_trips_through_a_scratch_store() {
 
 	let Store = Fixture.Store();
 
-	let Rows = Store::Desired::Defaults();
+	let Rows = Store::Constraint::Defaults();
 
-	Store::Desired::Write(&Store, &Rows).expect("writes desired");
+	Store::Constraint::Write(&Store, &Rows).expect("writes constraints");
 
-	let Read = Store::Desired::Read(&Store).expect("reads desired");
+	let Read = Store::Constraint::Read(&Store).expect("reads constraints");
 
 	assert_eq!(Read, Rows);
 }
@@ -49,27 +49,27 @@ fn desired_refuses_an_empty_host_or_conflicting_lists() {
 
 	let Store = Fixture.Store();
 
-	let Base = Store::Desired::Defaults()
+	let Base = Store::Constraint::Defaults()
 		.into_iter()
 		.next()
-		.expect("default desired row");
+		.expect("default constraint row");
 
-	let No_Host = Store::Desired::Type {
+	let No_Host = Store::Constraint::Type {
 		Host:String::new(),
 		..Base.clone()
 	};
 
-	let Error = Store::Desired::Write(&Store, &[No_Host])
+	let Error = Store::Constraint::Write(&Store, &[No_Host])
 		.expect_err("an empty host is refused at write");
 
 	assert!(Error.contains("host"), "error names the host: {Error}");
 
-	let Both = Store::Desired::Type {
+	let Both = Store::Constraint::Type {
 		Forbidden:vec![String::from("Window")],
 		..Base.clone()
 	};
 
-	let Error = Store::Desired::Write(&Store, &[Both])
+	let Error = Store::Constraint::Write(&Store, &[Both])
 		.expect_err("an id in both lists is refused at write");
 
 	assert!(Error.contains("Window"), "error names the conflicting id: {Error}");
@@ -77,25 +77,17 @@ fn desired_refuses_an_empty_host_or_conflicting_lists() {
 
 #[test]
 fn selection_defaults_equal_the_solver_on_default_rows() {
-	let Desired = Store::Desired::Defaults()
+	let Wanted = Store::Constraint::Defaults()
 		.into_iter()
 		.find(|Each| Each.Id == "Active")
-		.expect("the active desired row");
+		.expect("the active constraint row");
 
 	let Compositions = Store::Composition::Defaults();
 
 	let Capabilities = Store::Capability::Defaults();
 
-	let Required:Vec<&str> =
-		Desired.Required.iter().map(|Each| Each.as_str()).collect();
-
-	let Forbidden:Vec<&str> =
-		Desired.Forbidden.iter().map(|Each| Each.as_str()).collect();
-
 	let Derived = Store::Selection::Derive(
-		&Desired.Host,
-		&Required,
-		&Forbidden,
+		&Wanted,
 		&Compositions,
 		&Capabilities,
 	)
@@ -111,7 +103,7 @@ fn selection_defaults_equal_the_solver_on_default_rows() {
 
 	assert_eq!(Defaults[0].Composition, "Desktop+Sky");
 
-	assert_eq!(Defaults[0].Destination, "Desktop");
+	assert_eq!(Defaults[0].Host, "Desktop");
 }
 
 #[test]
@@ -120,8 +112,8 @@ fn selection_derive_reducer_writes_the_active_selection_and_a_reduction() {
 
 	let Store = Fixture.Store();
 
-	Store::Desired::Write(&Store, &Store::Desired::Defaults())
-		.expect("writes desired");
+	Store::Constraint::Write(&Store, &Store::Constraint::Defaults())
+		.expect("writes constraints");
 
 	Store::Capability::Write(&Store, &Store::Capability::Defaults())
 		.expect("writes capabilities");
@@ -143,7 +135,7 @@ fn selection_derive_reducer_writes_the_active_selection_and_a_reduction() {
 
 	assert_eq!(Active.Composition, "Desktop+Sky");
 
-	assert_eq!(Active.Destination, "Desktop");
+	assert_eq!(Active.Host, "Desktop");
 
 	let Reductions =
 		Store::Reduction::Read(&Store).expect("reads reductions");
@@ -160,8 +152,8 @@ fn selection_derive_reducer_writes_the_active_selection_and_a_reduction() {
 fn from_mountain_yields_desktop_and_three_required() {
 	let Features = vec![(String::from("tauri_ipc"), true)];
 
-	let Row = Store::Desired::From("Mountain", &Features)
-		.expect("Mountain maps to a desired row");
+	let Row = Store::Constraint::From("Mountain", &Features)
+		.expect("Mountain maps to a constraint row");
 
 	assert_eq!(Row.Id, "Active");
 
@@ -186,8 +178,8 @@ fn from_browser_with_tauri_ipc_yields_desktop() {
 		(String::from("mountain_providers"), false),
 	];
 
-	let Row = Store::Desired::From("Browser", &Features)
-		.expect("Browser with tauri_ipc maps to a desired row");
+	let Row = Store::Constraint::From("Browser", &Features)
+		.expect("Browser with tauri_ipc maps to a constraint row");
 
 	assert_eq!(Row.Id, "Active");
 
@@ -212,8 +204,8 @@ fn from_browser_without_host_features_yields_server() {
 		(String::from("mountain_providers"), false),
 	];
 
-	let Row = Store::Desired::From("Browser", &Features)
-		.expect("Browser without host features maps to a desired row");
+	let Row = Store::Constraint::From("Browser", &Features)
+		.expect("Browser without host features maps to a constraint row");
 
 	assert_eq!(Row.Id, "Active");
 
@@ -226,7 +218,7 @@ fn from_browser_without_host_features_yields_server() {
 
 #[test]
 fn from_empty_features_is_refused_as_bundler() {
-	let Error = Store::Desired::From("Browser", &[])
+	let Error = Store::Constraint::From("Browser", &[])
 		.expect_err("a profile with no features has no host");
 
 	assert!(
@@ -239,7 +231,7 @@ fn from_empty_features_is_refused_as_bundler() {
 fn from_electron_is_refused_by_name() {
 	let Features = vec![(String::from("tauri_ipc"), true)];
 
-	let Error = Store::Desired::From("Electron", &Features)
+	let Error = Store::Constraint::From("Electron", &Features)
 		.expect_err("Electron has no destination yet");
 
 	assert!(
@@ -252,7 +244,7 @@ fn from_electron_is_refused_by_name() {
 fn from_unknown_workbench_is_refused_by_name() {
 	let Features = vec![(String::from("tauri_ipc"), true)];
 
-	let Error = Store::Desired::From("Widget", &Features)
+	let Error = Store::Constraint::From("Widget", &Features)
 		.expect_err("an unknown workbench is refused");
 
 	assert!(
@@ -267,22 +259,14 @@ fn from_round_trips_through_selection_derive() {
 
 	let Capabilities = Store::Capability::Defaults();
 
-	let Mountain = Store::Desired::From(
+	let Mountain = Store::Constraint::From(
 		"Mountain",
 		&[(String::from("tauri_ipc"), true)],
 	)
-	.expect("Mountain maps to a desired row");
-
-	let Required:Vec<&str> =
-		Mountain.Required.iter().map(|Each| Each.as_str()).collect();
-
-	let Forbidden:Vec<&str> =
-		Mountain.Forbidden.iter().map(|Each| Each.as_str()).collect();
+	.expect("Mountain maps to a constraint row");
 
 	let Derived = Store::Selection::Derive(
-		&Mountain.Host,
-		&Required,
-		&Forbidden,
+		&Mountain,
 		&Compositions,
 		&Capabilities,
 	)
@@ -290,27 +274,19 @@ fn from_round_trips_through_selection_derive() {
 
 	assert_eq!(Derived.Composition, "Desktop+Sky");
 
-	assert_eq!(Derived.Destination, "Desktop");
+	assert_eq!(Derived.Host, "Desktop");
 
-	let Web_Browser = Store::Desired::From(
+	let Web_Browser = Store::Constraint::From(
 		"Browser",
 		&[
 			(String::from("tauri_ipc"), false),
 			(String::from("mountain_providers"), false),
 		],
 	)
-	.expect("web-browser maps to a desired row");
-
-	let Required:Vec<&str> =
-		Web_Browser.Required.iter().map(|Each| Each.as_str()).collect();
-
-	let Forbidden:Vec<&str> =
-		Web_Browser.Forbidden.iter().map(|Each| Each.as_str()).collect();
+	.expect("web-browser maps to a constraint row");
 
 	let Derived = Store::Selection::Derive(
-		&Web_Browser.Host,
-		&Required,
-		&Forbidden,
+		&Web_Browser,
 		&Compositions,
 		&Capabilities,
 	)
@@ -318,5 +294,5 @@ fn from_round_trips_through_selection_derive() {
 
 	assert_eq!(Derived.Composition, "Headless");
 
-	assert_eq!(Derived.Destination, "Server");
+	assert_eq!(Derived.Host, "Server");
 }

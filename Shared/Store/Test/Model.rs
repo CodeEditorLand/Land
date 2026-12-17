@@ -237,8 +237,8 @@ fn the_store_requirements_projection_is_current() {
 			.expect("the manifests projection is current");
 
 		// Rails: selections, subscriptions, reducer, journal.
-		Store::Desired::Write(&Store, &Store::Desired::Defaults())
-			.expect("writes desired");
+		Store::Constraint::Write(&Store, &Store::Constraint::Defaults())
+			.expect("writes constraints");
 
 		Store::Selection::Write(&Store, &Store::Selection::Defaults())
 			.expect("writes selections");
@@ -502,7 +502,7 @@ fn the_store_requirements_projection_is_current() {
 			Store::FactKind::Descriptor(),
 			Store::Mined::Descriptor(),
 			Store::Port::Descriptor(),
-			Store::Desired::Descriptor(),
+			Store::Constraint::Descriptor(),
 			Store::Boundary::Descriptor(),
 		] {
 			let Rows = (Family.Rows)(&Store).expect("reads family rows");

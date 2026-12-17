@@ -1,17 +1,17 @@
-//! # Store::Selection: the active composition and destination
+//! # Store::Selection: the active composition and host
 //!
 //! ## What this is
 //!
-//! `Selection` rows: `{ Id: "Active", Composition, Destination }` - the
-//! authored choice of which composition (and destination) the build is for.
+//! `Selection` rows: `{ Id: "Active", Composition, Host }` - the
+//! authored choice of which composition (and host) the build is for.
 //! Switching composition is a record change, not an environment override.
 //!
 //! Declared through `Family!` (with `Projection: "selections"` so the write
 //! also records `Metadata/selections`); `Active` reads the one active row.
-//! `Derive` solves the selection from constraints: given a destination, the
-//! required and forbidden capability ids and the composition and capability
-//! rows, it returns the one composition that provides every required id and
-//! none of the forbidden ones.
+//! `Derive` solves the selection from constraints: given a constraint record
+//! (its host, required and forbidden capability ids) and the composition and
+//! capability rows, it returns the one composition that provides every
+//! required id and none of the forbidden ones.
 //!
 //! ## Why it exists
 //!
@@ -26,7 +26,7 @@
 //!
 //! - A selection without a composition: refused at write.
 //! - Reading when no selection exists: an explicit error naming the absent row.
-//! - `Derive` with an empty destination: refused, a selection needs one.
+//! - `Derive` with an empty host: refused, a selection needs one.
 //! - `Derive` when no composition satisfies the constraints: an error naming
 //!   the first unsatisfied requirement and the composition ids tried.
 //! - `Derive` when more than one composition satisfies them: an error naming
@@ -49,7 +49,7 @@ Family! {
 
 		Composition: String,
 
-		Destination: String,
+		Host: String,
 	},
 
 	Key: |Each: &Type| Each.Id.clone(),
@@ -69,31 +69,19 @@ Family! {
 	Message: "every selection has an id and a composition",
 }
 
-/// The default selection, derived from the default `Desired` constraints.
+/// The default selection, derived from the default `Constraint` constraints.
 fn Defaults_Decl() -> Vec<Type> {
-	let Desired = crate::Desired::Defaults();
+	let Wanted = crate::Constraint::Defaults();
 
-	let Some(Active) = Desired.iter().find(|Each| Each.Id == "Active") else {
+	let Some(Active) = Wanted.iter().find(|Each| Each.Id == "Active") else {
 		return Vec::new();
 	};
-
-	let Required:Vec<&str> =
-		Active.Required.iter().map(|Each| Each.as_str()).collect();
-
-	let Forbidden:Vec<&str> =
-		Active.Forbidden.iter().map(|Each| Each.as_str()).collect();
 
 	let Compositions = crate::Composition::Defaults();
 
 	let Capabilities = crate::Capability::Defaults();
 
-	match Derive(
-		&Active.Host,
-		&Required,
-		&Forbidden,
-		&Compositions,
-		&Capabilities,
-	) {
+	match Derive(Active, &Compositions, &Capabilities) {
 		Ok(Row) => vec![Row],
 
 		Err(_) => Vec::new(),
@@ -115,18 +103,17 @@ pub fn Active(Store:&std::path::Path) -> Result<Type, String> {
 /// Solve the active selection from constraints: the one composition that
 /// provides every required capability id and none of the forbidden ids.
 ///
-/// An empty destination is refused; no candidate names the first unsatisfied
-/// requirement and the compositions tried; more than one candidate names the
-/// ambiguity and the candidate ids rather than picking by order.
+/// The solver consumes the constraint record: an empty host is refused; no
+/// candidate names the first unsatisfied requirement and the compositions
+/// tried; more than one candidate names the ambiguity and the candidate ids
+/// rather than picking by order.
 pub fn Derive(
-	Host:&str,
-	Required:&[&str],
-	Forbidden:&[&str],
+	Wanted:&crate::Constraint::Type,
 	Compositions:&[crate::Composition::Type],
 	Capabilities:&[crate::Capability::Type],
 ) -> Result<Type, String> {
-	if Host.is_empty() {
-		return Err(String::from("a selection needs a destination"));
+	if Wanted.Host.is_empty() {
+		return Err(String::from("a selection needs a host"));
 	}
 
 	let Tried = Compositions
@@ -136,9 +123,9 @@ pub fn Derive(
 		.join(", ");
 
 	let Satisfies = |Each:&crate::Composition::Type| {
-		Required.iter().all(|Id| {
+		Wanted.Required.iter().all(|Id| {
 			crate::Composition::Provides_With(Capabilities, Each, Id)
-		}) && Forbidden.iter().all(|Id| {
+		}) && Wanted.Forbidden.iter().all(|Id| {
 			!crate::Composition::Provides_With(Capabilities, Each, Id)
 		})
 	};
@@ -147,9 +134,10 @@ pub fn Derive(
 		Compositions.iter().filter(|Each| Satisfies(Each)).collect();
 
 	if Candidates.is_empty() {
-		let Unsatisfied = Required
+		let Unsatisfied = Wanted
+			.Required
 			.iter()
-			.copied()
+			.map(|Id| Id.as_str())
 			.find(|Id| {
 				!Compositions.iter().any(|Each| {
 					Satisfies(Each)
@@ -161,16 +149,20 @@ pub fn Derive(
 				})
 			})
 			.or_else(|| {
-				Forbidden.iter().copied().find(|Id| {
-					!Compositions.iter().any(|Each| {
-						Satisfies(Each)
-							&& !crate::Composition::Provides_With(
-								Capabilities,
-								Each,
-								Id,
-							)
+				Wanted
+					.Forbidden
+					.iter()
+					.map(|Id| Id.as_str())
+					.find(|Id| {
+						!Compositions.iter().any(|Each| {
+							Satisfies(Each)
+								&& !crate::Composition::Provides_With(
+									Capabilities,
+									Each,
+									Id,
+								)
+						})
 					})
-				})
 			})
 			.unwrap_or("the requested constraints");
 
@@ -199,6 +191,6 @@ pub fn Derive(
 
 		Composition:Candidates[0].Id.clone(),
 
-		Destination:Host.to_string(),
+		Host:Wanted.Host.clone(),
 	})
 }

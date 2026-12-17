@@ -116,7 +116,7 @@ pub const None_Reference:&[(&str, &str)] = &[
 	("Capability", "store-internal; no external model"),
 	("Boundary", "store-internal; derived from Service/Channel/Proxy/Schema"),
 	("Composition", "store-internal; composed from families"),
-	("Desired", "store-internal; desired constraints of a composition"),
+	("Constraint", "store-internal; constraints a composition must satisfy"),
 	(
 		"Decision",
 		"store-internal; explicit waiver/stub/refusal/mapping records",

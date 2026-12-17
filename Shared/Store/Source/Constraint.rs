@@ -1,16 +1,16 @@
-//! # Store::Desired: the constraints a composition must satisfy
+//! # Store::Constraint: the constraints a composition must satisfy
 //!
 //! ## What this is
 //!
-//! `Desired` rows: `{ Id, Host, Required, Forbidden }` - the declared
+//! `Constraint` rows: `{ Id, Host, Required, Forbidden }` - the declared
 //! constraints a build asks of its composition. `Host` names the destination,
 //! `Required` names the capability ids the composition must provide and
 //! `Forbidden` names the ids it must not provide.
 //!
-//! Declared through `Family!` (with `Projection: "desired"` so the write also
-//! records `Metadata/desired`). `Defaults` holds the one `Active` row for the
-//! desktop build. `From` maps a resolved build request (profile workbench and
-//! feature flags) to the `Desired` row it asks for.
+//! Declared through `Family!` (with `Projection: "constraint"` so the write
+//! also records `Metadata/constraint`). `Defaults` holds the one `Active` row
+//! for the desktop build. `From` maps a resolved build request (profile
+//! workbench and feature flags) to the `Constraint` row it asks for.
 //!
 //! ## Why it exists
 //!
@@ -26,7 +26,7 @@
 //!
 //! ## What it refuses
 //!
-//! - A desired record without an id or a host: refused at write.
+//! - A constraint record without an id or a host: refused at write.
 //! - A capability id present in both `Required` and `Forbidden`: refused at
 //!   write, because no composition can both provide and omit it.
 //! - `From` on a profile with no features: refused, because a bundler profile
@@ -37,15 +37,15 @@
 
 Family! {
 
-	Desired,
+	Constraint,
 
-	Schema: "Land.Knowledge.Desired/dev",
+	Schema: "Land.Knowledge.Constraint/dev",
 
-	Table: Desired,
+	Table: Constraint,
 
-	Title: "Desired",
+	Title: "Constraint",
 
-	Projection: "desired",
+	Projection: "constraint",
 
 	Fields {
 		Id: String,
@@ -64,14 +64,14 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.Host.is_empty() {
 			return Err(String::from(
-				"a desired record needs an id and a host",
+				"a constraint record needs an id and a host",
 			));
 		}
 
 		for Id in &Each.Required {
 			if Each.Forbidden.iter().any(|Each| Each == Id) {
 				return Err(format!(
-					"desired `{}` requires and forbids `{Id}`",
+					"constraint `{}` requires and forbids `{Id}`",
 					Each.Id
 				));
 			}
@@ -80,7 +80,7 @@ Family! {
 		Ok(())
 	},
 
-	Message: "every desired record has an id and host; no id is both required and forbidden",
+	Message: "every constraint record has an id and host; no id is both required and forbidden",
 }
 
 /// The authored default constraints for the active desktop build.
@@ -164,7 +164,7 @@ pub fn From(
 		}
 
 		Other => Err(format!(
-			"unknown workbench `{Other}`: no desired constraints declared"
+			"unknown workbench `{Other}`: no constraint record declared"
 		)),
 	}
 }

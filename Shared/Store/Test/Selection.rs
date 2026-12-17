@@ -37,6 +37,23 @@ fn Capability(Id:&str, Tree:&str) -> Store::Capability::Type {
 	}
 }
 
+/// One constraint fixture row: the active constraint set the solver consumes.
+fn Wanted(
+	Host:&str,
+	Required:&[&str],
+	Forbidden:&[&str],
+) -> Store::Constraint::Type {
+	Store::Constraint::Type {
+		Id:String::from("Active"),
+
+		Host:String::from(Host),
+
+		Required:Required.iter().map(|Each| String::from(*Each)).collect(),
+
+		Forbidden:Forbidden.iter().map(|Each| String::from(*Each)).collect(),
+	}
+}
+
 /// The two compositions and the capability rows of the fixture.
 fn Rows() -> (Vec<Store::Composition::Type>, Vec<Store::Capability::Type>) {
 	(
@@ -61,9 +78,7 @@ fn a_required_capability_selects_the_composition_that_provides_it() {
 	let (Compositions, Capabilities) = Rows();
 
 	let Selection = Store::Selection::Derive(
-		"Desktop",
-		&["Window"],
-		&[],
+		&Wanted("Desktop", &["Window"], &[]),
 		&Compositions,
 		&Capabilities,
 	)
@@ -73,7 +88,7 @@ fn a_required_capability_selects_the_composition_that_provides_it() {
 
 	assert_eq!(Selection.Composition, "Desktop+Sky");
 
-	assert_eq!(Selection.Destination, "Desktop");
+	assert_eq!(Selection.Host, "Desktop");
 }
 
 #[test]
@@ -81,9 +96,7 @@ fn a_capability_provided_twice_is_refused_as_ambiguous() {
 	let (Compositions, Capabilities) = Rows();
 
 	let Error = Store::Selection::Derive(
-		"Server",
-		&["DocumentService"],
-		&[],
+		&Wanted("Server", &["DocumentService"], &[]),
 		&Compositions,
 		&Capabilities,
 	)
@@ -107,9 +120,7 @@ fn a_required_and_forbidden_capability_is_refused_as_unsatisfiable() {
 	let (Compositions, Capabilities) = Rows();
 
 	let Error = Store::Selection::Derive(
-		"Desktop",
-		&["Window"],
-		&["Window"],
+		&Wanted("Desktop", &["Window"], &["Window"]),
 		&Compositions,
 		&Capabilities,
 	)
@@ -131,9 +142,7 @@ fn an_unknown_required_capability_is_refused_by_name() {
 	let (Compositions, Capabilities) = Rows();
 
 	let Error = Store::Selection::Derive(
-		"Desktop",
-		&["MissingCapability"],
-		&[],
+		&Wanted("Desktop", &["MissingCapability"], &[]),
 		&Compositions,
 		&Capabilities,
 	)
@@ -151,21 +160,19 @@ fn an_unknown_required_capability_is_refused_by_name() {
 }
 
 #[test]
-fn an_empty_destination_is_refused() {
+fn an_empty_host_is_refused() {
 	let (Compositions, Capabilities) = Rows();
 
 	let Error = Store::Selection::Derive(
-		"",
-		&["Window"],
-		&[],
+		&Wanted("", &["Window"], &[]),
 		&Compositions,
 		&Capabilities,
 	)
 	.expect_err("an empty host is refused");
 
 	assert!(
-		Error.contains("destination"),
-		"error names the missing destination: {Error}"
+		Error.contains("host"),
+		"error names the missing host: {Error}"
 	);
 }
 
@@ -174,9 +181,7 @@ fn a_forbidden_capability_excludes_the_composition_that_provides_it() {
 	let (Compositions, Capabilities) = Rows();
 
 	let Selection = Store::Selection::Derive(
-		"Server",
-		&["DocumentService"],
-		&["Window"],
+		&Wanted("Server", &["DocumentService"], &["Window"]),
 		&Compositions,
 		&Capabilities,
 	)
@@ -186,5 +191,5 @@ fn a_forbidden_capability_excludes_the_composition_that_provides_it() {
 
 	assert_eq!(Selection.Composition, "Headless");
 
-	assert_eq!(Selection.Destination, "Server");
+	assert_eq!(Selection.Host, "Server");
 }
