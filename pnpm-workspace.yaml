@@ -17,6 +17,7 @@ linkWorkspacePackages: deep
 onlyBuiltDependencies:
     - "@parcel/watcher"
     - "@swc/core"
+    - "@vscode/native-watchdog"
     - esbuild
     - msgpackr-extract
     - protobufjs
@@ -30,6 +31,7 @@ allowBuilds:
     "@swc/core": true
     "@vscode/deviceid": true
     "@vscode/fs-copyfile": true
+    "@vscode/native-watchdog": true
     "@vscode/policy-watcher": true
     "@vscode/spdlog": true
     "@vscode/sqlite3": true
