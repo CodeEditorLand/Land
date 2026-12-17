@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `c3e47c363b7e8e74f16ccedcb2861531f1808208ae7aa3b643fe8ea20d57330c`
+digest: `14b23d5f6d98b603f62fda7d9678fa8f92f15021c8be2c3176c87b5d880f8f49`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -38,6 +38,8 @@ digest: `c3e47c363b7e8e74f16ccedcb2861531f1808208ae7aa3b643fe8ea20d57330c`
 | `Every_Family_Has_A_Digest` | `Shared/Store::Family` | `Error` | every non-empty family records Metadata/&lt;Family>/digest equal to its table digest |
 | `Every_Family_Has_A_Reference` | `Shared/Store::Reference` | `Error` | every family names a reference model or an explicit none with a reason |
 | `Every_Family_Is_Converted` | `Shared/Store::Family` | `Error` | no Store family module hand-rolls Write/Read outside Family! |
+| `Every_Host_Entry_Points_At_An_Artefact` | `Shared/Store::Host_Entry` | `Error` | every host entry's source address exists under the Land root |
+| `Every_Host_Has_An_Entry` | `Shared/Store::Host` | `Error` | every host adapter declares at least one entry |
 | `Every_Keybinding_Is_Modelled` | `Shared/Store::Keybinding` | `Error` | every Keybinding row names a module in the pinned source and a line within it |
 | `Every_Landed_Edit_Is_A_Row` | `Shared/Store::Change` | `Error` | every change row names a path, a 64-hex after digest and a date |
 | `Every_Menu_Is_Modelled` | `Shared/Store::Menu` | `Error` | every Menu row names a module in the pinned source and a line within it |
@@ -57,6 +59,8 @@ digest: `c3e47c363b7e8e74f16ccedcb2861531f1808208ae7aa3b643fe8ea20d57330c`
 | `ExtensionPoint_Consistent` | `Shared/Store::ExtensionPoint` | `Error` | every extension point names its id, owner, module and line |
 | `FactKind_Consistent` | `Shared/Store::FactKind` | `Error` | every fact kind names its id, node, callee, arg, fields, key, side and derivation |
 | `Feature_Consistent` | `Shared/Store::Feature` | `Error` | every feature names an existing capability, reducer, check and rail |
+| `Host_Consistent` | `Shared/Store::Host` | `Error` | every host names its id, root and frontendDist |
+| `Host_Entry_Consistent` | `Shared/Store::Host_Entry` | `Error` | every host entry names its host, source address, destination and mode (Disk or Embed) |
 | `Keybinding_Consistent` | `Shared/Store::Keybinding` | `Error` | every keybinding names its command, key, when, platform, module and line |
 | `Keys_Consistent` | `Shared/Store::Keys` | `Error` | the Keys table equals Keys::Collect (no missing or stale key) |
 | `Machine_Terminal_States` | `Shared/Store::Machine` | `Error` | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |

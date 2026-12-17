@@ -3,13 +3,15 @@
 # Store - Reductions
 
 revision: `working-tree`
-digest: `6d9be25d64c9af29867b520cb72eee406c84584d5a3138dd67219e46a706dd6c`
+digest: `7ffb8bcbc72ee6aae467ad822ed029230c15aa04d5fe26623e3f65cbe4af63f1`
 
 | Reducer | Seq | Output_Digest | Touches |
 |---|---:|---|---|
 | `Capability::Derive` | 1 | `11dd63dfebc996e1c33958568bd490902daa7612c30f7929f00777b74996cc99` | - |
 | `Check::Run` | 1 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | - |
 | `Check::Run` | 2 | `f6afaa1edd1ef2aadc206f863190df36227a4c66f4d8c5ac7c1974c009377d7d` | - |
+| `Check::Run` | 3 | `8f64707742773479f4ecf90a46f00c7c305856e229a594e051fb2438c504f8e3` | - |
+| `Check::Run` | 4 | `8809bd81eee0360a30268eeef6b3557d32104e7636a8d60128e9d311ad066cf9` | - |
 | `Feature::Derive` | 1 | `91d982f459a1a32dd1f4d0e95991f51e274ac74c263055860ef95feec31cdca8` | - |
 | `Feature::Derive` | 2 | `3f96e5d5925f91edbc48a02827fdd43b05dd7b63cc9aaaabd02ccb1984de73af` | - |
 | `Feature::Derive` | 3 | `02a8e9063bf84310dd0961bf37f944924b42b7b4e1fa5a0a61ea461c300d5e77` | - |
@@ -52,11 +54,14 @@ digest: `6d9be25d64c9af29867b520cb72eee406c84584d5a3138dd67219e46a706dd6c`
 | `Position::Derive` | 2 | `6283759e7bd64701ee5044c3e76bc849a61aa78f90616e6e0b675b55a47a3a31` | - |
 | `Position::Derive` | 3 | `ed2bbc18428f2e5153ce9f79c8fe38b072ca8bb4810d65046a51a2c6e5a27c0a` | - |
 | `Position::Derive` | 4 | `85b7f4fa5cfc32692bd6b0cc3ffcd737c845225ed793f5dc1b9f1e6a92b72223` | - |
+| `Procedure/Export` | 1 | `8c9550d96ed8c233b69995f352e92df86366e569b1e35a6baffaf9a701bdeb0e` | - |
 | `Rail::Reduce` | 1 | `1fc9d2751f57df9eccb9ece19d54426ac1d9bbbc13c6cfd96ee23fd50168f393` | - |
 | `Rail::Reduce` | 2 | `a994d3ad938b8bbf520b1755f2e1d6551db5ac34b8f8260da55a8a5e1c1deaba` | - |
 | `Rail::Reduce` | 3 | `4eb8d2b806cbdec62c9a6b24a579b8ea47e35f0b842851252ba880d09644507d` | - |
 | `Rail::Reduce` | 4 | `e1f5e4765f8c550acde92a08600b52701372ce88297304b0fdc3dc8d8e0a931b` | Capability/CommandRelay#4, Capability/Files#2, Capability/Window#4, Route/workbench.action.closeActiveEditor#4 |
 | `Rail::Reduce` | 5 | `4eb8d2b806cbdec62c9a6b24a579b8ea47e35f0b842851252ba880d09644507d` | - |
+| `Rail::Reduce` | 6 | `e1f5e4765f8c550acde92a08600b52701372ce88297304b0fdc3dc8d8e0a931b` | Capability/CommandRelay#6, Capability/Files#4, Capability/Window#6, Route/workbench.action.closeActiveEditor#6 |
+| `Rail::Reduce` | 7 | `4eb8d2b806cbdec62c9a6b24a579b8ea47e35f0b842851252ba880d09644507d` | - |
 | `Selection::Derive` | 1 | `1567b385f8ba43cb6b4a673b6b2fee51c8efebc8dd3acab2c173b1ebcd0d0c6f` | - |
 | `Subscription::Derive` | 1 | `5900c5bcfce76c370492e90cdf6b972eeb817c1255d2257fb92a380969db2a54` | - |
 | `Tree::Derive` | 1 | `5e4e62f64d6a16585c8cbcfa0a2dfe7095cbf1c4b70bb595054a8aae0d98862b` | - |
