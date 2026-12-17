@@ -638,7 +638,7 @@ mod Requirements_Test {
 				Capability.Id
 			);
 
-			let Flag = format!("land_cap_{}", Capability.Feature);
+			let Flag = Backplane::Cfg::Capability_Name(&Capability.Feature);
 
 			assert!(
 				Subscriptions
