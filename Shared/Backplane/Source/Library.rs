@@ -197,7 +197,7 @@ impl Node {
 			return None;
 		}
 
-		Self::From(Kind, Name)
+		Self::From_Kind(Kind, Name)
 	}
 }
 
@@ -1251,7 +1251,7 @@ pub fn Unique_Nodes(Nodes:&[Node]) -> BTreeSet<String> {
 ///
 /// Payload table (`Node`): `Keyed! { Enum: Node, Get: Kind, Param: Kind,
 /// Payload: Name, Rows: { Material(Name.to_string()) => "material", ... } }`
-/// emits `Kind(&self) -> &'static str` and `From(Kind:&str, Name:&str) ->
+/// emits `Kind(&self) -> &'static str` and `From_Kind(Kind:&str, Name:&str) ->
 /// Option<Self>`; the caller keeps its own `Parse` for the `kind:name` split.
 ///
 /// `Param:` is a header because macro_rules hygiene keeps a transcriber-local
@@ -1310,19 +1310,21 @@ macro_rules! Keyed {
 			$($rest)*);
 	};
 
-	// Payload table complete: the getter and `From`.
+	// Payload table complete: the getter and `From_Kind`.
 	(
 		@Payload $Enum:ident $Get:ident $Param:ident $Payload:ident
 		[$($G:tt)*] [$($P:tt)*];
 	) => {
 		impl $Enum {
+			/// The variant's declared literal.
 			pub fn $Get(&self) -> &'static str {
 				match self {
 					$($G)*
 				}
 			}
 
-			pub fn From($Param:&str, $Payload:&str) -> Option<Self> {
+			/// Build the variant from its kind literal and payload.
+			pub fn From_Kind($Param:&str, $Payload:&str) -> Option<Self> {
 				match $Param {
 					$($P)*
 					_ => None,
@@ -1347,12 +1349,14 @@ macro_rules! Keyed {
 		@Unit $Enum:ident $Get:ident $Param:ident [$($G:tt)*] [$($P:tt)*];
 	) => {
 		impl $Enum {
+			/// The variant's declared literal.
 			pub fn $Get(&self) -> &'static str {
 				match self {
 					$($G)*
 				}
 			}
 
+			/// Parse the variant from its declared literal.
 			pub fn Parse($Param:&str) -> Option<Self> {
 				match $Param {
 					$($P)*
@@ -1484,12 +1488,13 @@ macro_rules! Routes {
 		},
 
 		Fallback: $Fallback:expr $(,)?
-	) => {
-		match $Key {
-			$($Pat => { $Log!($Channel, "{}", $Key); $Rhs },)*
+	) => {{
+		let Key = $Key;
+		match Key {
+			$($Pat => { $Log!($Channel, "{}", Key); $Rhs },)*
 			_ => $Fallback,
 		}
-	};
+	}};
 	(
 		Match: $Key:expr,
 
@@ -1524,6 +1529,7 @@ macro_rules! Names {
 		Rows: { $($V:ident => $s:literal),* $(,)? } $(,)?
 	) => {
 		impl $Enum {
+			/// The variant's declared literal.
 			pub fn $Get(&self) -> &'static str {
 				match self {
 					$(Self::$V { .. } => $s,)*
