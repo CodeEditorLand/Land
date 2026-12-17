@@ -106,6 +106,98 @@ pub const Specs:&[Spec] = &[
 		Gate:"cargo test -p Rest --test Compile",
 	},
 	Spec {
+		Id:"Rest_Transform_Families_Wired_Or_Retired",
+
+		Subject:"Element/Rest/Realize",
+
+		Predicate:"Every_Transform_Family_Has_A_Caller",
+
+		Expected:"Hoist, Inject, Expose, Prerequisite, Style and NLS each \
+		          wired into Realize/Apply with a gate or retired; no \
+		          transform family left test-only by accident",
+
+		Gate:"review (cargo test -p Rest --test Realize)",
+	},
+	Spec {
+		Id:"Rest_Exclude_Families_Reach_The_Compile",
+
+		Subject:"Element/Rest/Exclude",
+
+		Predicate:"Exclude_Families_Are_Applied",
+
+		Expected:"Exclude::Families::Fn drives the compile exclusions and the \
+		          placed extension set; Server::Exclude is not a hand-spelled \
+		          const; Path/Content/Matches have a production caller",
+
+		Gate:"cargo test -p Rest --test Exclude",
+	},
+	Spec {
+		Id:"Rest_Configure_Selection_Is_Declared",
+
+		Subject:"Element/Rest/Configure",
+
+		Predicate:"Configure_Selection_Is_A_Product_Decision",
+
+		Expected:"Apply::Policy carries the selected Configure properties (or \
+		          an explicit Decision that none is selected); \
+		          Terminal::Default and EditContext::Flip reach the shipped \
+		          tree or are retired",
+
+		Gate:"cargo test -p Rest --test Realize",
+	},
+	Spec {
+		Id:"Rest_Substitution_Providers_Exist",
+
+		Subject:"Element/Rest/Substitute",
+
+		Predicate:"Every_Contract_Provider_Exists",
+
+		Expected:"every Substitute::Contract::Registry provider module exists \
+		          in the compiled tree before contracts are enabled; \
+		          Contract::Witness reports presence per contract",
+
+		Gate:"cargo test -p Rest --test Substitute",
+	},
+	Spec {
+		Id:"Rest_Facts_Cover_Land_Source",
+
+		Subject:"Element/Rest/Facts",
+
+		Predicate:"Land_Source_Is_Scanned",
+
+		Expected:"Rest facts scans Land's own Element source with \
+		          Land-specific kinds, or a Decision records that the VS Code \
+		          matcher covers the pinned source only",
+
+		Gate:"review",
+	},
+	Spec {
+		Id:"Rest_Bundle_Has_A_Surface",
+
+		Subject:"Element/Rest/Bundle",
+
+		Predicate:"Bundle_Is_Reachable_Or_Retired",
+
+		Expected:"Bundle::Fn has a caller (a CLI verb or an Element) or is \
+		          retired; Single writes real maps through Compiler::Write, \
+		          Whole claims none",
+
+		Gate:"cargo test -p Rest --test Compile",
+	},
+	Spec {
+		Id:"Rest_Options_Are_Represented",
+
+		Subject:"Element/Rest/Configuration",
+
+		Predicate:"Product_Source_Change_Is_Represented",
+
+		Expected:"the Rest option and transform changes are recorded as Store \
+		          Requirement/Check rows and projections before landing; no \
+		          direct product edit without a representation",
+
+		Gate:"cargo test -p Build",
+	},
+	Spec {
 		Id:"Deterministic_Emitter",
 
 		Subject:"Shared/Store::Derive",
