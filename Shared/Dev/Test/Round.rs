@@ -74,6 +74,21 @@ fn Capture_Trait_Writes_Through() {
 }
 
 #[test]
+fn Process_Plane_Captures_And_Drains() {
+	let _ = Dev::Drained();
+
+	Dev::Capture(Word::Note, &["one\ttwo"]);
+
+	let Drained = Dev::Drained();
+
+	assert_eq!(Drained.len(), 1);
+
+	assert_eq!(Drained[0].Fields, vec!["one two".to_string()]);
+
+	assert!(Dev::Drained().is_empty());
+}
+
+#[test]
 fn Spans_Are_Pure_Ticks() {
 	let One = Span::New("build", 10, 20);
 
