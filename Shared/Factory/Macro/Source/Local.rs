@@ -18,6 +18,8 @@
 //! - A local lexicon file with no matching `local <Name>` block.
 //! - Any unknown shape/atom, wrong arity or malformed pipe from Lexicon.
 
+use std::{cell::RefCell, collections::HashMap, path::Path, rc::Rc};
+
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as Stream;
 use syn::{
@@ -26,6 +28,7 @@ use syn::{
 	parse::{Parse, ParseStream},
 };
 use Lexicon::Piece::{From_Stream, To_Stream};
+use Lexicon::Table::Table;
 
 use crate::Error;
 
@@ -70,14 +73,29 @@ impl Parse for Request {
 	}
 }
 
-fn Local_Table(Name:&str) -> Result<Lexicon::Table::Table, String> {
-	let Root = std::env::var("CARGO_MANIFEST_DIR").map_err(|Why| {
-		format!("FactoryMacro::Local! needs CARGO_MANIFEST_DIR: {Why}")
-	})?;
+thread_local! {
+	static LOCAL:RefCell<HashMap<String, Rc<Table>>> =
+		RefCell::new(HashMap::new());
+}
 
-	let Local = Factory::Local::Find(std::path::Path::new(&Root), Name)?;
+fn Local_Table(Name:&str) -> Result<Rc<Table>, String> {
+	LOCAL.with(|Cell| {
+		if let Some(Table) = Cell.borrow().get(Name) {
+			return Ok(Rc::clone(Table));
+		}
 
-	let Global = Factory::Global::Compile()?;
+		let Root = std::env::var("CARGO_MANIFEST_DIR").map_err(|Why| {
+			format!("FactoryMacro::Local! needs CARGO_MANIFEST_DIR: {Why}")
+		})?;
 
-	Ok(Global.Merge(&Local))
+		let Local = Factory::Local::Find(Path::new(&Root), Name)?;
+
+		let Global = crate::Compile::Fn()?;
+
+		let Table = Rc::new(Global.Merge(&Local).Neutral());
+
+		Cell.borrow_mut().insert(Name.to_string(), Rc::clone(&Table));
+
+		Ok(Table)
+	})
 }
