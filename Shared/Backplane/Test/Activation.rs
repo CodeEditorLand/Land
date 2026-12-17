@@ -49,6 +49,17 @@ fn Vocabulary_Names_Round_Trip() {
 }
 
 #[test]
+fn Cue_And_Guard_Checks_Refuse_Empty_Names() {
+	assert!(Cue::New("", Machine::Build).Check().is_err());
+
+	assert!(Cue::New("build.cell", Machine::Build).Check().is_ok());
+
+	assert!(Guard::New("", true).Check().is_err());
+
+	assert!(Guard::New("allowed", true).Check().is_ok());
+}
+
+#[test]
 fn Invocation_Next_Saturates_At_Max() {
 	let Active = Activation::New(
 		Cue::New("build.cell", Machine::Build),
