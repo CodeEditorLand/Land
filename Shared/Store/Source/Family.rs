@@ -595,10 +595,9 @@ pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Table = match Read.open_table(One.Table) {
-		Ok(Table) => Table,
-
-		Err(_) => return Ok(String::new()),
+	let Table = Backplane::Recover! {
+		Result: Read.open_table(One.Table),
+		Miss: return Ok(String::new()),
 	};
 
 	let mut Rows:Vec<(String, Vec<u8>)> = Vec::new();
@@ -618,10 +617,9 @@ pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Meta = match Read.open_table(crate::Table::Metadata) {
-		Ok(Each) => Each,
-
-		Err(_) => return Ok(None),
+	let Meta = Backplane::Recover! {
+		Result: Read.open_table(crate::Table::Metadata),
+		Miss: return Ok(None),
 	};
 
 	let Key = format!("Metadata/{Name}/digest");
