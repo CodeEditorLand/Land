@@ -20,6 +20,12 @@
 //! - A product dependency: this crate lives under `Container/` and is built
 //!   only for the internal compose stack.
 
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals
+)]
+
 use std::sync::OnceLock;
 
 use bbtree::BBTreeMap;
