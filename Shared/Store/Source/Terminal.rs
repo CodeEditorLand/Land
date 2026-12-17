@@ -166,7 +166,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			"Mountain",
 			"Quit",
 			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
-			 NativeHost/Quit.rs:17",
+			 NativeHost/Quit.rs:25",
 			"0",
 			Steps,
 		),

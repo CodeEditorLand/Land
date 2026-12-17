@@ -157,13 +157,16 @@ pub fn Plan(
 /// The digest of a whole plan: `Model::Digest_Of` over each step's
 /// `Id|Profile|Digest` joined by `;`.
 pub fn Plan_Digest(Steps:&[Type]) -> String {
-	crate::Model::Digest_Of(
-		&Steps
-			.iter()
-			.map(|Each| format!("{}|{}|{}", Each.Id, Each.Profile, Each.Digest))
-			.collect::<Vec<_>>()
-			.join(";"),
-	)
+	let mut Lines:Vec<String> = Steps
+		.iter()
+		.map(|Each| format!("{}|{}|{}", Each.Id, Each.Profile, Each.Digest))
+		.collect();
+
+	// Sorted by line, so the digest is independent of slice order: a plan in
+	// port order and the same rows read back in key order agree.
+	Lines.sort();
+
+	crate::Model::Digest_Of(&Lines.join(";"))
 }
 
 /// The hooks the export runner wires: every non-retire hook of

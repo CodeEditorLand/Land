@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `445e836969377a6eaaf0ac6c003715b65c9b5b085876e00b4d2422a3a6c7bc84`
+digest: `c3e47c363b7e8e74f16ccedcb2861531f1808208ae7aa3b643fe8ea20d57330c`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -47,6 +47,7 @@ digest: `445e836969377a6eaaf0ac6c003715b65c9b5b085876e00b4d2422a3a6c7bc84`
 | `Every_Reducer_Has_A_Dispatcher` | `Shared/Store::Reducer` | `Error` | every Store-owned reducer declared in the Reducer table has a dispatcher in Reducer::Run |
 | `Every_Round_Names_Input_And_State` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
 | `Every_Schema_Has_A_Major` | `Shared/Store::Family` | `Error` | every family schema id names a major suffix |
+| `Every_Settled_Export_Has_A_Receipt` | `Shared/Store::Export` | `Error` | a fully settled export plan has a receipt whose output is its plan digest |
 | `Every_StateFamily_Has_A_Machine` | `Shared/Store::StateFamily` | `Error` | every StateFamily derived from a machine names a machine that has transitions |
 | `Every_State_Enum_Is_Modelled` | `Shared/Store::StateFamily` | `Error` | every const enum matching the state suffixes in the pinned source resolves to a StateFamily row at module:line |
 | `Every_State_Event_Is_Modelled` | `Shared/Store::Event` | `Error` | every Event row matches an onDid\* member at its module and line in the pinned source |
