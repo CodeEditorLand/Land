@@ -144,6 +144,10 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"store-internal; declared symptoms of improper mechanisms with cause and retirement",
 	),
 	("ExtensionPoint", "scanned from source by Rest facts"),
+	(
+		"Hook",
+		"store-internal; declared binding of a reducer to a table write",
+	),
 	("Keybinding", "scanned from source by Rest facts"),
 	("Menu", "scanned from source by Rest facts"),
 	("Need", "store-internal; derived from Notices"),
