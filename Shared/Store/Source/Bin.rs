@@ -63,6 +63,8 @@ fn main() {
 
 		Some("surface") => Surface(&Arguments),
 
+		Some("reach") => Reach(&Arguments),
+
 		Some("host") => Host(&Arguments),
 
 		Some("routes") => Routes(&Arguments),
@@ -146,6 +148,8 @@ fn Usage() -> ! {
 	eprintln!("store consumer <store> <service>");
 
 	eprintln!("store surface <store>");
+
+	eprintln!("store reach <store>");
 
 	eprintln!("store host <store> <id>");
 
@@ -915,6 +919,35 @@ fn Plan(Arguments:&[String]) {
 		Err(Why) => {
 			Backplane::Fatal!("store: {Why}", 1);
 		},
+	}
+}
+
+/// List the channel -> service reach pairs (`store reach <store>`).
+fn Reach(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Path = std::path::Path::new(&Arguments[1]);
+
+	let Channels = match Store::Channel::Read(Path) {
+		Ok(Rows) => Rows,
+
+		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
+	};
+
+	let Services = match Store::Service::Read(Path) {
+		Ok(Rows) => Rows,
+
+		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
+	};
+
+	let Pairs = Store::Channel::Reach(&Channels, &Services);
+
+	println!("{} reach pair(s)", Pairs.len());
+
+	for (Channel, Service) in Pairs.iter().take(20) {
+		println!("  {Channel} -> {Service}");
 	}
 }
 

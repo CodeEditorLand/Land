@@ -130,3 +130,47 @@ pub fn Write_With(
 
 	Ok(Count)
 }
+
+/// Derive the channel -> service reach: a channel whose handler names a
+/// service pairs with that service row, otherwise every service whose id
+/// (six characters or longer) appears in the handler target text.
+pub fn Reach(
+	Channels:&[Type],
+
+	Services:&[crate::Service::Type],
+) -> Vec<(String, String)> {
+	let mut Out:Vec<(String, String)> = Vec::new();
+
+	for One in Channels {
+		for Service in Services {
+			let Matched = match One.Service.is_empty() {
+				true => {
+					Service.Id.len() >= 6
+						&& One.Target.contains(&Service.Id)
+				},
+
+				false => {
+					One.Service == Service.Id || One.Service == Service.Symbol
+				},
+			};
+
+			if !Matched {
+				continue;
+			}
+
+			let Pair = (
+				format!("{}@{}", One.Id, One.Module),
+
+				format!("{}@{}", Service.Id, Service.Module),
+			);
+
+			if !Out.contains(&Pair) {
+				Out.push(Pair);
+			}
+		}
+	}
+
+	Out.sort();
+
+	Out
+}

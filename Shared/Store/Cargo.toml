@@ -46,6 +46,10 @@ name = "Consumer"
 path = "Test/Consumer.rs"
 
 [[test]]
+name = "Channel"
+path = "Test/Channel.rs"
+
+[[test]]
 name = "Junction"
 path = "Test/Junction.rs"
 
