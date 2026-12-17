@@ -112,15 +112,17 @@ fn Defaults_Decl() -> Vec<Type> {
 		Row("Tauri", Extensions, "Static/Application/extensions", "Disk"),
 		Row("Tauri", Worker, "Worker.js", "Disk"),
 		Row("Tauri", Asar, "Static/Application/node_modules.asar", "Disk"),
-		// Tauri-Embed: the embedded dispersion, including Rest's tree.
-		Row("Tauri-Embed", Cocoon, "Cocoon/Target/Bootstrap/Implementation/Cocoon", "Embed"),
-		Row("Tauri-Embed", Manifest, "extensions.manifest.json", "Embed"),
-		Row("Tauri-Embed", Product, "product.json", "Embed"),
-		Row("Tauri-Embed", Vine, "MountainRoute/Proto/Vine.proto", "Embed"),
-		Row("Tauri-Embed", Fork, "scripts/cocoon/bootstrap-fork.js", "Embed"),
-		Row("Tauri-Embed", "Element/Sky/Target/Favicon", "Favicon", "Embed"),
-		Row("Tauri-Embed", "Element/Sky/Target/Isolation", "Isolation", "Embed"),
-		Row("Tauri-Embed", "Element/Sky/Target/Manifest.json", "Manifest.json", "Embed"),
+		// Tauri-Embed: the embedded dispersion. The eight files are placed as
+		// resources; the workbench tree and the frontend are declared as
+		// embedded (`Mode: Embed`), not placed on disk.
+		Row("Tauri-Embed", Cocoon, "Cocoon/Target/Bootstrap/Implementation/Cocoon", "Disk"),
+		Row("Tauri-Embed", Manifest, "extensions.manifest.json", "Disk"),
+		Row("Tauri-Embed", Product, "product.json", "Disk"),
+		Row("Tauri-Embed", Vine, "MountainRoute/Proto/Vine.proto", "Disk"),
+		Row("Tauri-Embed", Fork, "scripts/cocoon/bootstrap-fork.js", "Disk"),
+		Row("Tauri-Embed", "Element/Sky/Target/Favicon", "Favicon", "Disk"),
+		Row("Tauri-Embed", "Element/Sky/Target/Isolation", "Isolation", "Disk"),
+		Row("Tauri-Embed", "Element/Sky/Target/Manifest.json", "Manifest.json", "Disk"),
 		Row("Tauri-Embed", "Element/Sky/Target/_astro", "_astro", "Embed"),
 		Row("Tauri-Embed", "Element/Sky/Target/index.html", "index.html", "Embed"),
 		Row("Tauri-Embed", Vs, "Static/Application/vs", "Embed"),
