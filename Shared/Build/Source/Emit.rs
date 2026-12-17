@@ -221,6 +221,22 @@ Emit_Registry!(
 
 Emit_Registry!(Emit_Menu_Registry, Menu, Menu_Registry, "Menus.rs");
 
+Emit_Registry!(Emit_Host_Registry, Host, Host_Registry, "Hosts.rs");
+
+Emit_Registry!(
+	Emit_HostEntry_Registry,
+	HostEntry,
+	HostEntry_Registry,
+	"HostEntries.rs"
+);
+
+Emit_Registry!(
+	Emit_Capability_Registry,
+	Capability,
+	Capability_Registry,
+	"Capabilities.rs"
+);
+
 /// Declare the expanded and template renderers for one registry: read
 /// `$Family` rows from `Knowledge`, render the expanded text with
 /// `$Expanded_Emit` (written into `Target`) and the unexpanded store+walker
@@ -311,6 +327,30 @@ Render_Registry!(
 	Menu_Template
 );
 
+Render_Registry!(
+	Render_Host,
+	Template_Host,
+	Host,
+	Host_Registry,
+	Host_Template
+);
+
+Render_Registry!(
+	Render_HostEntry,
+	Template_HostEntry,
+	HostEntry,
+	HostEntry_Registry,
+	HostEntry_Template
+);
+
+Render_Registry!(
+	Render_Capability,
+	Template_Capability,
+	Capability,
+	Capability_Registry,
+	Capability_Template
+);
+
 type Registry_Render = fn(&Path) -> Result<String, String>;
 
 /// One settled registry: file name, expanded renderer, template renderer.
@@ -325,6 +365,9 @@ const REGISTRIES:&[Registry_Spec] = &[
 	("ExtensionPoints.rs", Render_ExtensionPoint, Template_ExtensionPoint),
 	("StateFamilies.rs", Render_StateFamily, Template_StateFamily),
 	("Menus.rs", Render_Menu, Template_Menu),
+	("Hosts.rs", Render_Host, Template_Host),
+	("HostEntries.rs", Render_HostEntry, Template_HostEntry),
+	("Capabilities.rs", Render_Capability, Template_Capability),
 ];
 
 /// Write the expanded form into `Target` (`OUT_DIR/Expanded/<File>`): the

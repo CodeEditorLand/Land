@@ -769,6 +769,51 @@ Registry! {
 	)
 }
 
+Registry! {
+	Host_Registry,
+	Host_Template,
+	"Hosts",
+	Host,
+	Known,
+	(&str, &str, &str),
+	(
+		|Each:&crate::Host::Type| Each.Id.clone(),
+		|Each:&crate::Host::Type| Each.Root.clone(),
+		|Each:&crate::Host::Type| Each.FrontendDist.clone()
+	)
+}
+
+Registry! {
+	HostEntry_Registry,
+	HostEntry_Template,
+	"HostEntries",
+	HostEntry,
+	For,
+	(&str, &str, &str, &str),
+	(
+		|Each:&crate::HostEntry::Type| Each.Host.clone(),
+		|Each:&crate::HostEntry::Type| Each.From.clone(),
+		|Each:&crate::HostEntry::Type| Each.To.clone(),
+		|Each:&crate::HostEntry::Type| Each.Mode.clone()
+	)
+}
+
+Registry! {
+	Capability_Registry,
+	Capability_Template,
+	"Capabilities",
+	Capability,
+	Known,
+	(&str, bool, &str, &str, usize),
+	(
+		|Each:&crate::Capability::Type| Each.Id.clone(),
+		|Each:&crate::Capability::Type| Each.Compiled,
+		|Each:&crate::Capability::Type| Each.Feature.clone(),
+		|Each:&crate::Capability::Type| Each.Tree.clone(),
+		|Each:&crate::Capability::Type| Each.Tokens.len()
+	)
+}
+
 /// Fold a generated registry back into its rows: parse the text, read
 /// `COUNT`, `DIGEST` and `ALL`, and verify that `COUNT` matches the row count
 /// and `DIGEST` matches the `|`-joined cells. A mismatch is a failed
@@ -838,6 +883,11 @@ pub fn Fold_Registry(
 										lit: syn::Lit::Int(Value),
 										..
 									}) => Row.push(Value.base10_digits().to_string()),
+
+									syn::Expr::Lit(syn::ExprLit {
+										lit: syn::Lit::Bool(Value),
+										..
+									}) => Row.push(Value.value.to_string()),
 
 									_ => {
 										return Err(
