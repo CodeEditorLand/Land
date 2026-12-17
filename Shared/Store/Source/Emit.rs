@@ -842,6 +842,51 @@ Registry! {
 	)
 }
 
+Registry! {
+	Extension_Registry,
+	Extension_Template,
+	"Extensions",
+	Extension,
+	Known,
+	(&str, &str, &str, &str),
+	(
+		|Each:&crate::Extension::Type| Each.Id.clone(),
+		|Each:&crate::Extension::Type| Each.Directory.clone(),
+		|Each:&crate::Extension::Type| Each.Version.clone(),
+		|Each:&crate::Extension::Type| Each.Publisher.clone()
+	)
+}
+
+Registry! {
+	Keybinding_Registry,
+	Keybinding_Template,
+	"Keybindings",
+	Keybinding,
+	For,
+	(&str, &str, &str, &str),
+	(
+		|Each:&crate::Keybinding::Type| Each.Command.clone(),
+		|Each:&crate::Keybinding::Type| Each.Key.clone(),
+		|Each:&crate::Keybinding::Type| Each.When.clone(),
+		|Each:&crate::Keybinding::Type| Each.Platform.clone()
+	)
+}
+
+Registry! {
+	Mined_Registry,
+	Mined_Template,
+	"Mined",
+	Mined,
+	Known,
+	(&str, u64, u64, bool),
+	(
+		|Each:&crate::Mined::Type| Each.Motif.clone(),
+		|Each:&crate::Mined::Type| Each.Count,
+		|Each:&crate::Mined::Type| Each.Modules,
+		|Each:&crate::Mined::Type| Each.Claimed
+	)
+}
+
 /// Fold a generated registry back into its rows: parse the text, read
 /// `COUNT`, `DIGEST` and `ALL`, and verify that `COUNT` matches the row count
 /// and `DIGEST` matches the `|`-joined cells. A mismatch is a failed
