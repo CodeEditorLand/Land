@@ -282,6 +282,23 @@ fn Assembly_Graph_Builds_Materials_And_Providers() {
 }
 
 #[test]
+fn Validate_Refuses_Dangling_Connection() {
+	let Graph = Backplane {
+		Nodes:vec![Node::Assembly("Cache".to_string())],
+
+		Connections:vec![Connection::New(
+			Node::Assembly("Cache".to_string()),
+			Edge::Uses,
+			Node::Material("Missing".to_string()),
+		)],
+
+		Digest:String::new(),
+	};
+
+	assert!(Graph.Validate().is_err());
+}
+
+#[test]
 fn Node_And_Connection_Round_Trip() {
 	for Each in [
 		Node::Material("Seal".to_string()),
