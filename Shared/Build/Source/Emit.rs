@@ -253,6 +253,8 @@ Emit_Registry!(
 	"Consumers.rs"
 );
 
+Emit_Registry!(Emit_Schema_Registry, Schema, Schema_Registry, "Schemas.rs");
+
 /// Declare the expanded and template renderers for one registry: read
 /// `$Family` rows from `Knowledge`, render the expanded text with
 /// `$Expanded_Emit` (written into `Target`) and the unexpanded store+walker
