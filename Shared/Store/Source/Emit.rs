@@ -6,6 +6,11 @@
 //! tokens (`quote!` + `prettyplease`), write it to `OUT_DIR` only when its
 //! bytes change, and build the command registry from `Store::Command`.
 //!
+//! ## Why it exists
+//!
+//! Build scripts repeated the same token render and write-if-changed steps.
+//! One helper keeps the token rule and the write rule in one place.
+//!
 //! ## What it refuses
 //!
 //! - A generated file built by string concatenation: callers pass tokens;
