@@ -84,7 +84,7 @@ Family! {
 	Message: "every port names its id, hooks, contract and the lifecycle attached to it",
 }
 
-/// The lifecycle port of the assembly operating procedure.
+/// The lifecycle ports of the assembly and export operating procedures.
 fn Defaults_Decl() -> Vec<Type> {
 	vec![Type {
 		Id:String::from("Procedure/Assembly"),
@@ -105,6 +105,27 @@ fn Defaults_Decl() -> Vec<Type> {
 		),
 
 		Lifecycle:String::from("Procedure/Assembly"),
+	}, Type {
+		Id:String::from("Procedure/Export"),
+
+		Hooks:vec![
+			String::from("resolve"),
+			String::from("derive"),
+			String::from("compile"),
+			String::from("stage"),
+			String::from("build"),
+			String::from("package"),
+			String::from("verify"),
+			String::from("settle"),
+			String::from("retire"),
+		],
+
+		Contract:String::from(
+			"a hook is an event; the state machine attached to the port owns \
+			 the transitions, the port never changes",
+		),
+
+		Lifecycle:String::from("Procedure/Export"),
 	}]
 }
 

@@ -346,6 +346,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Decision::Descriptor(),
 		crate::Substitution::Descriptor(),
 		crate::Port::Descriptor(),
+		crate::Export::Descriptor(),
 		crate::Tree::Descriptor(),
 		crate::Adapter::Descriptor(),
 		crate::Candidate::Descriptor(),

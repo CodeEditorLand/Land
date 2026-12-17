@@ -186,6 +186,10 @@ pub const Mined:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Port:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Port");
 
+/// One export procedure step: profile, input, digest, command, gate, outcome.
+pub const Export:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Export");
+
 /// A build composition: id and the capabilities it provides.
 pub const Composition:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Composition");
