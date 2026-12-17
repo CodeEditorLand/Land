@@ -421,3 +421,42 @@ fn keys_collect_includes_consumer_rows() {
 			.contains("terminalService@vs/platform/terminal/common/terminal.ts")
 	);
 }
+
+#[test]
+fn context_of_maps_each_process_segment() {
+	assert_eq!(
+		Store::Consumer::Context_Of("vs/platform/x/node/y.ts"),
+		"node"
+	);
+
+	assert_eq!(
+		Store::Consumer::Context_Of("vs/code/electron-main/main.ts"),
+		"electron-main"
+	);
+
+	assert_eq!(
+		Store::Consumer::Context_Of(
+			"vs/code/electron-utility/sharedProcess/sharedProcessMain.ts"
+		),
+		"electron-utility"
+	);
+
+	assert_eq!(
+		Store::Consumer::Context_Of(
+			"vs/platform/browserView/electron-browser/x.ts"
+		),
+		"electron-browser"
+	);
+
+	assert_eq!(
+		Store::Consumer::Context_Of(
+			"vs/workbench/api/worker/extensionHostWorkerMain.ts"
+		),
+		"worker"
+	);
+
+	assert_eq!(
+		Store::Consumer::Context_Of("vs/workbench/contrib/foo/browser/x.ts"),
+		"browser/common"
+	);
+}
