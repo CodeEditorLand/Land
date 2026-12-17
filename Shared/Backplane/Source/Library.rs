@@ -15,11 +15,9 @@
 //!
 //! ## Why it exists
 //!
-//! The build backplane currently has ten-plus hand-wired connection sites
-//! (`Build.rs`, `Store::Emit`, `StoreNotice`, `Facts`, `Mountain::Macro`,
-//! `LandRail`, `Maintain::Derive/Codegen`, runtime `Register/*`). One graph,
-//! one fold and one digest let those sites become declarations and let every
-//! later spike compare before/after bytes.
+//! The build wires its parts together as one graph: declarations become
+//! nodes and typed connections, folded once into a canonical digest so the
+//! same inputs always yield the same bytes.
 //!
 //! ## What it refuses
 //!
@@ -480,6 +478,33 @@ pub enum Fold_Error {
 	Cycle(Vec<String>),
 }
 
+impl Fold_Error {
+	/// One-line description of the fold failure.
+	pub fn Text(&self) -> String {
+		match self {
+			Fold_Error::Unnamed(What) => format!("node has no name: {What}"),
+
+			Fold_Error::Dangling(What) => {
+				format!("connection names a missing node: {What}")
+			},
+
+			Fold_Error::Malformed(Line) => format!("malformed graph line: {Line}"),
+
+			Fold_Error::Cycle(Nodes) => {
+				format!("graph cycle: {}", Nodes.join(" -> "))
+			},
+		}
+	}
+}
+
+impl std::fmt::Display for Fold_Error {
+	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+		Formatter.write_str(&self.Text())
+	}
+}
+
+impl std::error::Error for Fold_Error {}
+
 /// The folded graph: unique sorted nodes, unique sorted connections and one
 /// stable digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -624,6 +649,72 @@ impl Backplane {
 		}
 
 		Out
+	}
+
+	/// The transitive dependency closure of a node: the node itself plus every
+	/// node reachable from it through `Requires`, `Uses` or `Includes` edges.
+	pub fn Closure(&self, Start:&Node) -> Vec<Node> {
+		let mut Seen = vec![Start.clone()];
+
+		let mut Index = 0;
+
+		while Index < Seen.len() {
+			let Current = Seen[Index].clone();
+
+			Index += 1;
+
+			for Each in &self.Connections {
+				if Each.From != Current {
+					continue;
+				}
+
+				if !matches!(Each.Edge, Edge::Requires | Edge::Uses | Edge::Includes) {
+					continue;
+				}
+
+				if !Seen.iter().any(|Known| Known == &Each.To) {
+					Seen.push(Each.To.clone());
+				}
+			}
+		}
+
+		Seen
+	}
+
+	/// Nodes with no incoming connection.
+	pub fn Roots(&self) -> Vec<&Node> {
+		self.Nodes
+			.iter()
+			.filter(|Each| self.In(Each).is_empty())
+			.collect()
+	}
+
+	/// Nodes with no outgoing connection.
+	pub fn Leaves(&self) -> Vec<&Node> {
+		self.Nodes
+			.iter()
+			.filter(|Each| self.Out(Each).is_empty())
+			.collect()
+	}
+
+	/// The induced subgraph over `Keep`: the kept nodes and every connection
+	/// whose both endpoints are kept, folded and validated.
+	pub fn Subgraph(&self, Keep:&[Node]) -> Result<Self, Fold_Error> {
+		let Nodes:Vec<Node> = self
+			.Nodes
+			.iter()
+			.filter(|Each| Keep.iter().any(|One| One == *Each))
+			.cloned()
+			.collect();
+
+		let Connections:Vec<Connection> = self
+			.Connections
+			.iter()
+			.filter(|Each| Keep.contains(&Each.From) && Keep.contains(&Each.To))
+			.cloned()
+			.collect();
+
+		Self::Fold(Nodes, Connections)
 	}
 
 	/// Check that every node and connection endpoint is valid and present.

@@ -8,17 +8,20 @@
 //!
 //! ## Why it exists
 //!
-//! Capability flags currently travel as raw `land_cap_*` strings at dozens of
-//! call sites. A set derived from declarations can be matched, emitted and
-//! compared once; a raw flag has no owner and no closure.
+//! Capability flags are derived from declarations in one place. A set can be
+//! matched, emitted and compared once; a hand-spelled flag has no owner and
+//! no closure.
 //!
 //! ## What it refuses
 //!
 //! - A duplicate flag: the set deduplicates.
-//! - An empty name: `Add` ignores it.
+//! - An empty name: `Flag` ignores it.
 //! - A runtime read: the caller supplies the names and values.
 
 use std::collections::BTreeMap;
+
+/// The cfg name of a compiled capability feature.
+pub fn Capability_Name(Feature:&str) -> String { format!("land_cap_{Feature}") }
 
 /// A deterministic set of cfg names with optional values.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -74,14 +77,16 @@ impl Cfg {
 
 	/// Whether a flag is present with the given value.
 	pub fn Equals(&self, Name:&str, Value:&str) -> bool {
-		self.Flags
-			.get(Name)
-			.and_then(Option::as_deref)
-			.is_some_and(|Each| Each == Value)
+		self.Get(Name).is_some_and(|Each| Each == Value)
 	}
 
 	/// Whether a flag is present, bare or with a value.
 	pub fn Matches(&self, Name:&str) -> bool { self.Flags.contains_key(Name) }
+
+	/// The value bound to `Name`, or `None` when absent or bare.
+	pub fn Get(&self, Name:&str) -> Option<&str> {
+		self.Flags.get(Name).and_then(|Each| Each.as_deref())
+	}
 
 	/// Number of flags in the set.
 	pub fn Len(&self) -> usize { self.Flags.len() }
@@ -122,6 +127,17 @@ impl Cfg {
 
 	/// The rendered `cargo:rustc-cfg` lines as one newline-joined string.
 	pub fn Text(&self) -> String { self.Lines().join("\n") }
+
+	/// Render the `cargo:rustc-check-cfg` lines in stable name order.
+	pub fn Check_Lines(&self) -> Vec<String> {
+		self.Flags
+			.keys()
+			.map(|Name| format!("cargo:rustc-check-cfg=cfg({Name})"))
+			.collect()
+	}
+
+	/// The rendered `cargo:rustc-check-cfg` lines as one newline-joined string.
+	pub fn Check_Text(&self) -> String { self.Check_Lines().join("\n") }
 
 	/// Parse rendered `cargo:rustc-cfg` lines back into a cfg set.
 	pub fn Parse(Text:&str) -> Result<Self, String> {
