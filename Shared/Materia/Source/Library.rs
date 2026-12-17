@@ -1112,6 +1112,14 @@ impl Provider {
 	/// Whether this provider carries a qualification for its operation.
 	pub fn Is_Qualified(&self) -> bool { self.Check().is_ok() }
 
+	/// Whether this provider implements `Material` and its qualification
+	/// evidence is that material's digest.
+	pub fn Qualifies(&self, Material:&Material) -> bool {
+		Material.Address().as_deref() == Some(self.Operation.as_str())
+			&& self.Qualification.Evidence
+				== format!("material:{}", Material.Digest())
+	}
+
 	/// Check that the provider is named, implements a real Operation and is
 	/// qualified for that same Operation.
 	pub fn Check(&self) -> Result<(), String> {
@@ -1315,7 +1323,7 @@ pub fn Check_Providers(
 		})?;
 
 		let Covered = Providers.iter().any(|Provider| {
-			Provider.Check().is_ok() && Provider.Operation == Address
+			Provider.Check().is_ok() && Provider.Qualifies(Each)
 		});
 
 		if !Covered {

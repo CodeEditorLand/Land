@@ -127,14 +127,20 @@ fn Check_Providers_Requires_A_Qualified_Provider_Per_Material() {
 		"Evidence.Measure.Local",
 		"Evidence/Measure",
 		"Local::Measure",
-		Qualification::New("Evidence/Measure", "receipt:Evidence.Measure#1"),
+		Qualification::New(
+			"Evidence/Measure",
+			&format!("material:{}", Metrics.Digest()),
+		),
 	);
 
 	let Seal_Provider = Provider::New(
 		"Notation.Seal.Sha2",
 		"Notation/Seal",
 		"sha2::Digest",
-		Qualification::New("Notation/Seal", "receipt:Notation.Seal#1"),
+		Qualification::New(
+			"Notation/Seal",
+			&format!("material:{}", Seal.Digest()),
+		),
 	);
 
 	assert!(

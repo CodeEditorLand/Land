@@ -1442,6 +1442,8 @@ macro_rules! Element_Assembly {
 				.filter_map(|Each| {
 					let Address = Each.Address()?;
 
+					let Evidence = format!("material:{}", Each.Digest());
+
 					Some(::Materia::Provider::New(
 						&format!("{Element}.{}", Each.Name),
 
@@ -1449,15 +1451,7 @@ macro_rules! Element_Assembly {
 
 						&format!("{Element}::{}", Each.Name),
 
-						::Materia::Qualification::New(
-							&Address,
-
-							&format!(
-								"receipt:{Element}/{}#Provider_Check",
-
-								Each.Name
-							),
-						),
+						::Materia::Qualification::New(&Address, &Evidence),
 					))
 				})
 				.collect()
