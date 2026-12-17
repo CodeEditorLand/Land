@@ -86,3 +86,79 @@ fn Activation_Receipt_Round_Trips() {
 	assert!(Parsed.Check().is_ok());
 	assert!(R.Passed());
 }
+
+#[test]
+fn Closure_Follows_Dependency_Edges() {
+	let Assembly = Node::Assembly("Maintain".to_string());
+	let First = Node::Material("Build".to_string());
+	let Second = Node::Material("Store".to_string());
+	let Detached = Node::Material("Unrelated".to_string());
+
+	let Graph = Backplane::Fold(
+		vec![
+			Assembly.clone(),
+			First.clone(),
+			Second.clone(),
+			Detached.clone(),
+		],
+		vec![
+			Connection::New(Assembly.clone(), Edge::Uses, First.clone()),
+			Connection::New(First.clone(), Edge::Requires, Second.clone()),
+			Connection::New(Second.clone(), Edge::Evidences, Detached.clone()),
+		],
+	)
+	.expect("fold");
+
+	let Closed = Graph.Closure(&Assembly);
+
+	assert_eq!(Closed.len(), 3);
+	assert!(Closed.contains(&Assembly));
+	assert!(Closed.contains(&First));
+	assert!(Closed.contains(&Second));
+	assert!(!Closed.contains(&Detached));
+
+	assert_eq!(Graph.Roots(), vec![&Assembly]);
+	assert_eq!(Graph.Leaves(), vec![&Detached]);
+
+	let Kept = Graph.Subgraph(&[Assembly.clone(), First.clone()]).expect("subgraph");
+
+	assert_eq!(Kept.Nodes.len(), 2);
+	assert_eq!(Kept.Connections.len(), 1);
+	assert!(Kept.Validate().is_ok());
+}
+
+#[test]
+fn Vocabulary_Enums_Round_Trip() {
+	for Each in Edge::All() {
+		assert_eq!(Edge::Parse(Each.Name()), Some(Each));
+	}
+
+	for Each in Port_Direction::All() {
+		assert_eq!(Port_Direction::Parse(Each.Name()), Some(Each));
+	}
+
+	for Each in Port_Kind::All() {
+		assert_eq!(Port_Kind::Parse(Each.Name()), Some(Each));
+	}
+}
+
+#[test]
+fn Build_Text_Round_Trips() {
+	let mut Build = Backplane::Build::Build::New();
+
+	Build
+		.Watch("Cargo.toml")
+		.Check("land_cap_window")
+		.Flag("alpha")
+		.Value("mode", "fast");
+
+	let Text = Build.Text();
+
+	let Parsed = Backplane::Build::Build::Parse(&Text).expect("parse");
+
+	assert_eq!(Parsed.Text(), Text);
+
+	assert_eq!(Parsed.Digest(), Build.Digest());
+
+	assert!(Parsed.Validate().is_ok());
+}

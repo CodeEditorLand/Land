@@ -1,0 +1,59 @@
+//! Tests for `Backplane::Cfg`.
+//!
+//! A cfg set renders to `cargo:rustc-cfg` lines and parses back to the same
+//! set; its check lines parse back to bare flags; and capability names come
+//! from one helper.
+
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals,
+	dead_code,
+	unused_imports,
+	unused_variables
+)]
+
+use Backplane::Cfg::Cfg;
+
+#[test]
+fn Cfg_Text_Round_Trips() {
+	let mut Original = Cfg::New();
+
+	Original.Flag("alpha");
+
+	Original.Value("mode", "fast");
+
+	Original.Validate().unwrap();
+
+	let Parsed = Cfg::Parse(&Original.Text()).unwrap();
+
+	assert_eq!(Parsed, Original);
+
+	assert!(Parsed.Has("alpha"));
+
+	assert_eq!(Parsed.Get("mode"), Some("fast"));
+}
+
+#[test]
+fn Check_Lines_Parse_Back_To_Bare_Flags() {
+	let mut Original = Cfg::New();
+
+	Original.Flag("alpha");
+
+	Original.Flag("beta");
+
+	let Text = Original.Check_Text();
+
+	let Parsed = Cfg::Parse_Check(&Text).unwrap();
+
+	assert!(Parsed.Has("alpha"));
+
+	assert!(Parsed.Has("beta"));
+
+	assert_eq!(Parsed.Len(), 2);
+}
+
+#[test]
+fn Capability_Name_Uses_The_Prefix() {
+	assert_eq!(Backplane::Cfg::Capability_Name("window"), "land_cap_window");
+}

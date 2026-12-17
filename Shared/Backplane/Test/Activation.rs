@@ -1,0 +1,110 @@
+//! Tests for `Backplane::Activation`.
+//!
+//! Every vocabulary enum round-trips through `Name`/`Parse`, and an
+//! activation chain (cue, guard, activation, invocation, receipt) checks and
+//! round-trips through its text.
+
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals,
+	dead_code,
+	unused_imports,
+	unused_variables
+)]
+
+use Backplane::Activation::{
+	Activation,
+	Cue,
+	Guard,
+	Invocation,
+	Machine,
+	Outcome,
+	Reason,
+	Receipt,
+	State,
+};
+
+#[test]
+fn Vocabulary_Names_Round_Trip() {
+	for Each in Machine::All() {
+		assert_eq!(Machine::Parse(Each.Name()), Some(Each));
+	}
+
+	for Each in State::All() {
+		assert_eq!(State::Parse(Each.Name()), Some(Each));
+	}
+
+	for Each in Reason::All() {
+		assert_eq!(Reason::Parse(Each.Name()), Some(Each));
+	}
+
+	for Each in Outcome::All() {
+		assert_eq!(Outcome::Parse(Each.Name()), Some(Each));
+	}
+}
+
+#[test]
+fn Activation_Chain_Checks_And_Round_Trips() {
+	let Cue = Cue::New("build.cell", Machine::Build);
+
+	let Guard = Guard::New("allowed", true);
+
+	let mut Active = Activation::New(Cue, Guard);
+
+	Active.Check().unwrap();
+
+	assert!(!Active.Is_Active());
+
+	Active.Transition(State::Active).unwrap();
+
+	assert!(Active.Is_Active());
+
+	assert_eq!(
+		Activation::Parse(&Active.Text()).unwrap().Text(),
+		Active.Text()
+	);
+
+	let Attempt = Invocation::New(Active);
+
+	Attempt.Check().unwrap();
+
+	assert_eq!(
+		Invocation::Parse(&Attempt.Text()).unwrap().Text(),
+		Attempt.Text()
+	);
+
+	let Receipt = Receipt::New(Attempt, Outcome::Completed, "digest");
+
+	Receipt.Check().unwrap();
+
+	assert!(Receipt.Passed());
+
+	assert_eq!(Receipt::Parse(&Receipt.Text()).unwrap().Text(), Receipt.Text());
+}
+
+#[test]
+fn State_Transitions_Are_Checked() {
+	assert!(State::Idle.Can_Transition(State::Ready));
+
+	assert!(State::Ready.Can_Transition(State::Active));
+
+	assert!(!State::Idle.Can_Transition(State::Active));
+
+	assert!(State::Active.Can_Transition(State::Suspended));
+
+	assert!(State::Suspended.Can_Transition(State::Active));
+
+	assert!(!State::Stopped.Can_Transition(State::Active));
+
+	let mut Active = Activation::New(
+		Cue::New("build.cell", Machine::Build),
+		Guard::New("blocked", false),
+	);
+
+	assert!(Active.Transition(State::Active).is_err());
+
+	Active.Transition(State::Ready).unwrap();
+
+	Active.Transition(State::Active).unwrap();
+}
