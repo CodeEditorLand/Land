@@ -3,13 +3,22 @@
 # Build - Requirements
 
 revision: `working-tree`
-digest: `ad19eac722d45d349538d2d78d4a702a5355e1f29e00867b767a466ce0ccea55`
+digest: `29851dd91af557f9b00893f33b4c9ef16a341f9e7fc177b25f73cad82c6c38de`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
 | `Bypass_Wedged_Cache` | `Build/cargo` | `Cache_Does_Not_Stall` | `Declared` | `review` |
 | `Rerun_If_Changed` | `Build/build.rs` | `Store_Reads_Are_Tracked` | `Declared` | cargo test -p Build |
 | `Staging_Swap` | `Element/Rest::Server` | `Killed_Build_Leaves_Previous_Tree` | `Declared` | cargo test -p Rest --test Server |
+| `Rest_Compiler_Options_Are_Read` | `Element/Rest/Configuration` | `Every_Compiler_Option_Reaches_Oxc` | `Declared` | cargo test -p Rest --test Compile && cargo test -p Rest --test Effective |
+| `Rest_SourceMap_Is_Switchable` | `Element/Rest/Configuration` | `SourceMap_Flag_And_Gate_Set_Codegen` | `Declared` | cargo test -p Rest --test Compile |
+| `Rest_Transform_Families_Wired_Or_Retired` | `Element/Rest/Realize` | `Every_Transform_Family_Has_A_Caller` | `Declared` | review (cargo test -p Rest --test Realize) |
+| `Rest_Exclude_Families_Reach_The_Compile` | `Element/Rest/Exclude` | `Exclude_Families_Are_Applied` | `Declared` | cargo test -p Rest --test Exclude |
+| `Rest_Configure_Selection_Is_Declared` | `Element/Rest/Configure` | `Configure_Selection_Is_A_Product_Decision` | `Declared` | cargo test -p Rest --test Realize |
+| `Rest_Substitution_Providers_Exist` | `Element/Rest/Substitute` | `Every_Contract_Provider_Exists` | `Declared` | cargo test -p Rest --test Substitute |
+| `Rest_Facts_Cover_Land_Source` | `Element/Rest/Facts` | `Land_Source_Is_Scanned` | `Declared` | `review` |
+| `Rest_Bundle_Has_A_Surface` | `Element/Rest/Bundle` | `Bundle_Is_Reachable_Or_Retired` | `Declared` | cargo test -p Rest --test Compile |
+| `Rest_Options_Are_Represented` | `Element/Rest/Configuration` | `Product_Source_Change_Is_Represented` | `Declared` | cargo test -p Build |
 | `Deterministic_Emitter` | `Shared/Store::Derive` | `Tokens_And_Text_Agree` | `Declared` | `the_projection_says_what_the_macro_says` |
 | `No_JSON_Facts` | `Build/facts` | `Facts_Live_In_Redb` | `Declared` | cargo test -p Build |
 | `Per_Projection_Metadata` | `Build/metadata` | `Metadata_Keyed_By_Projection` | `Declared` | `service_metadata_is_keyed_by_projection` |
