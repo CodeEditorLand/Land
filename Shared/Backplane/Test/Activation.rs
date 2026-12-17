@@ -42,6 +42,34 @@ fn Vocabulary_Names_Round_Trip() {
 	for Each in Outcome::All() {
 		assert_eq!(Outcome::Parse(Each.Name()), Some(Each));
 	}
+
+	assert_eq!(Outcome::Parse("Completed"), Some(Outcome::Completed));
+
+	assert_eq!(Outcome::Parse("missing"), None);
+}
+
+#[test]
+fn Invocation_Next_Saturates_At_Max() {
+	let Active = Activation::New(
+		Cue::New("build.cell", Machine::Build),
+		Guard::New("allowed", true),
+	);
+
+	let First = Invocation::New(Active);
+
+	assert_eq!(First.Attempt, 1);
+
+	let Second = First.Next();
+
+	assert_eq!(Second.Attempt, 2);
+
+	let Max = Invocation {
+		Activation:Second.Activation.clone(),
+
+		Attempt:u32::MAX,
+	};
+
+	assert_eq!(Max.Next().Attempt, u32::MAX);
 }
 
 #[test]
