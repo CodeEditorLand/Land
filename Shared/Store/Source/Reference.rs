@@ -139,6 +139,10 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"Extension",
 		"derived from the pinned upstream extension manifests by Rest",
 	),
+	(
+		"Workaround",
+		"store-internal; declared symptoms of improper mechanisms with cause and retirement",
+	),
 	("ExtensionPoint", "scanned from source by Rest facts"),
 	("Keybinding", "scanned from source by Rest facts"),
 	("Menu", "scanned from source by Rest facts"),

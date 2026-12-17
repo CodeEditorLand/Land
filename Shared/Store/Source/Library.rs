@@ -115,6 +115,8 @@ pub mod Position;
 
 pub mod Extension;
 
+pub mod Workaround;
+
 pub mod ExtensionPoint;
 
 pub mod Env;

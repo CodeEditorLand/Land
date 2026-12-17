@@ -304,6 +304,10 @@ pub const ExtensionPoint:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Hook:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Hook");
 
+/// One declared workaround with its cause, regime and retirement.
+pub const Workaround:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Workaround");
+
 /// One built-in extension the pinned upstream editor declares.
 pub const Extension:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Extension");
