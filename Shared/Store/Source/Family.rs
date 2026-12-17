@@ -283,6 +283,10 @@ pub fn Write_Rows<T:Serialize>(
 
 	S!(Try(Write.commit()))?;
 
+	// Release the writer handle before dispatch: a hook runs a reducer that
+	// opens its own write handle on the same store.
+	drop(Inner);
+
 	// The write is committed: run the reducers attached to this family
 	// (`After` / `Write`) through the one dispatcher. A hook failure is
 	// reported, never silently dropped; the depth guard stops recursion.

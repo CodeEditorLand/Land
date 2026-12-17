@@ -19,7 +19,7 @@ fn Row(Id:&str, Order:u32) -> Hook::Type {
 	Hook::Type {
 		Id: Id.to_string(),
 		Module: "Store".to_string(),
-		Table: "HostEntry".to_string(),
+		Table: "Host_Entry".to_string(),
 		Phase: "After".to_string(),
 		Event: "Write".to_string(),
 		Reducer: "Keys::Collect".to_string(),
@@ -33,7 +33,7 @@ fn attached_orders_by_order_then_id() {
 
 	Hook::Write(&At, &[Row("B", 2), Row("A", 1)]).expect("write hooks");
 
-	let Rows = Hook::Attached(&At, "HostEntry", "After").expect("attached");
+	let Rows = Hook::Attached(&At, "Host_Entry", "After").expect("attached");
 
 	let Ids:Vec<&str> = Rows.iter().map(|Each| Each.Id.as_str()).collect();
 
@@ -48,7 +48,7 @@ fn dispatch_runs_the_attached_reducer() {
 
 	Hook::Write(&At, &[Row("Store/HostEntry/Keys", 1)]).expect("write hook");
 
-	let Ran = Hook::Dispatch(&At, "HostEntry", "After").expect("dispatch");
+	let Ran = Hook::Dispatch(&At, "Host_Entry", "After").expect("dispatch");
 
 	assert_eq!(Ran.len(), 1);
 
@@ -69,7 +69,7 @@ fn a_write_runs_the_attached_reducer() {
 			Host: "Tauri".to_string(),
 			From: "a".to_string(),
 			To: "b".to_string(),
-			Mode: "Copy".to_string(),
+			Mode: "Disk".to_string(),
 		}],
 	)
 	.expect("write host entry");
