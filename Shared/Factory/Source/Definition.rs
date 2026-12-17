@@ -43,6 +43,9 @@ L! {
 
 	atom Listed = quote { #Input.and_then(::serde_json::Value::as_array) };
 
+	// A JSON array value: `#Input.as_array()` (no Option wrapper).
+	atom Arrayed = quote { #Input.as_array() };
+
 	atom Objected = quote { #Input.and_then(::serde_json::Value::as_object) };
 
 	atom Or(Fallback) = quote { #Input.unwrap_or(#Fallback) };
@@ -85,7 +88,7 @@ L! {
 
 	atom Require_With(Fn) = quote { #Input.ok_or_else(#Fn) };
 
-	atom Or_Else(Fn) = quote { #Input.unwrap_or_else(#Fn) };
+	atom Or_Else(Fn) = quote { #Input.or_else(#Fn) };
 
 	atom Parent = quote { #Input.parent() };
 
