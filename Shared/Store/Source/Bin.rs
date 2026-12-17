@@ -69,6 +69,8 @@ fn main() {
 
 		Some("schema") => Schema_Show(&Arguments),
 
+		Some("boundary") => Boundary_Show(&Arguments),
+
 		Some("host") => Host(&Arguments),
 
 		Some("routes") => Routes(&Arguments),
@@ -158,6 +160,8 @@ fn Usage() -> ! {
 	eprintln!("store steps <store> [procedure]");
 
 	eprintln!("store schema <store> [filter]");
+
+	eprintln!("store boundary <store> [filter]");
 
 	eprintln!("store host <store> <id>");
 
@@ -927,6 +931,50 @@ fn Plan(Arguments:&[String]) {
 		Err(Why) => {
 			Backplane::Fatal!("store: {Why}", 1);
 		},
+	}
+}
+
+/// Print boundary rows (`store boundary <store> [filter]`): the service key
+/// with its schema, channel and proxy counts, its holes and its schema ids.
+fn Boundary_Show(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Path = std::path::Path::new(&Arguments[1]);
+
+	let Filter = Arguments.get(2).map(|Each| Each.as_str());
+
+	let Rows = match Store::Boundary::Read(Path) {
+		Ok(Rows) => Rows,
+
+		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
+	};
+
+	let Shown:Vec<&Store::Boundary::Type> = Rows
+		.iter()
+		.filter(|Each| match Filter {
+			Some(Needle) => Each.Service.contains(Needle),
+
+			None => true,
+		})
+		.collect();
+
+	println!("{} boundary(ies)", Shown.len());
+
+	for Each in Shown.iter().take(20) {
+		println!(
+			"  {:<64} schemas={} channels={} proxies={} holes={}",
+			Each.Service,
+			Each.Schemas.len(),
+			Each.Channels.len(),
+			Each.Proxies.len(),
+			Each.Holes
+		);
+
+		for Id in Each.Schemas.iter().take(6) {
+			println!("    schema {Id}");
+		}
 	}
 }
 
