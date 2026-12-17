@@ -126,6 +126,7 @@ pub const None_Reference:&[(&str, &str)] = &[
 	("Require", "store-internal; derived from Require/*.json"),
 	("Policy", "store-internal; authored Policy.json recorded as a fact"),
 	("Error", "store-internal; no external model"),
+	("Export", "store-internal; procedure export step of a port"),
 	("Event", "scanned from source by Rest facts"),
 	("ExtensionPoint", "scanned from source by Rest facts"),
 	("Keybinding", "scanned from source by Rest facts"),

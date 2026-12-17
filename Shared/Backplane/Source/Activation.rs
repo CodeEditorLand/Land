@@ -37,35 +37,20 @@ pub enum Machine {
 	Recovery,
 }
 
+// The machine's name, and its parse from that lowercase name.
+crate::Keyed! {
+	Enum: Machine,
+	Get: Name,
+	Param: Name,
+	Rows: {
+		Build => "build",
+		Runtime => "runtime",
+		Dev => "dev",
+		Recovery => "recovery",
+	},
+}
+
 impl Machine {
-	/// The machine's name.
-	pub fn Name(&self) -> &'static str {
-		match self {
-			Machine::Build => "build",
-
-			Machine::Runtime => "runtime",
-
-			Machine::Dev => "dev",
-
-			Machine::Recovery => "recovery",
-		}
-	}
-
-	/// Parse a machine from its lowercase name.
-	pub fn Parse(Name:&str) -> Option<Self> {
-		match Name {
-			"build" => Some(Machine::Build),
-
-			"runtime" => Some(Machine::Runtime),
-
-			"dev" => Some(Machine::Dev),
-
-			"recovery" => Some(Machine::Recovery),
-
-			_ => None,
-		}
-	}
-
 	/// Every machine.
 	pub fn All() -> [Self; 4] {
 		[Machine::Build, Machine::Runtime, Machine::Dev, Machine::Recovery]
@@ -94,6 +79,21 @@ pub enum State {
 	Failed,
 }
 
+// The state's lowercase name, and its parse from that name.
+crate::Keyed! {
+	Enum: State,
+	Get: Name,
+	Param: Name,
+	Rows: {
+		Idle => "idle",
+		Ready => "ready",
+		Active => "active",
+		Suspended => "suspended",
+		Stopped => "stopped",
+		Failed => "failed",
+	},
+}
+
 impl State {
 	/// Whether the transition from `self` to `To` is legal.
 	pub fn Can_Transition(self, To:State) -> bool {
@@ -115,42 +115,6 @@ impl State {
 			State::Stopped => matches!(To, State::Idle | State::Ready),
 
 			State::Failed => matches!(To, State::Idle),
-		}
-	}
-
-	/// The state's lowercase name.
-	pub fn Name(&self) -> &'static str {
-		match self {
-			State::Idle => "idle",
-
-			State::Ready => "ready",
-
-			State::Active => "active",
-
-			State::Suspended => "suspended",
-
-			State::Stopped => "stopped",
-
-			State::Failed => "failed",
-		}
-	}
-
-	/// Parse a state from its lowercase name.
-	pub fn Parse(Name:&str) -> Option<Self> {
-		match Name {
-			"idle" => Some(State::Idle),
-
-			"ready" => Some(State::Ready),
-
-			"active" => Some(State::Active),
-
-			"suspended" => Some(State::Suspended),
-
-			"stopped" => Some(State::Stopped),
-
-			"failed" => Some(State::Failed),
-
-			_ => None,
 		}
 	}
 
@@ -189,43 +153,22 @@ pub enum Reason {
 	Reused,
 }
 
+// The reason's lowercase name, and its parse from that name.
+crate::Keyed! {
+	Enum: Reason,
+	Get: Name,
+	Param: Name,
+	Rows: {
+		Requested => "requested",
+		Cued => "cued",
+		Allowed => "allowed",
+		Blocked => "blocked",
+		Excluded => "excluded",
+		Reused => "reused",
+	},
+}
+
 impl Reason {
-	/// The reason's lowercase name.
-	pub fn Name(&self) -> &'static str {
-		match self {
-			Reason::Requested => "requested",
-
-			Reason::Cued => "cued",
-
-			Reason::Allowed => "allowed",
-
-			Reason::Blocked => "blocked",
-
-			Reason::Excluded => "excluded",
-
-			Reason::Reused => "reused",
-		}
-	}
-
-	/// Parse a reason from its lowercase name.
-	pub fn Parse(Name:&str) -> Option<Self> {
-		match Name {
-			"requested" => Some(Reason::Requested),
-
-			"cued" => Some(Reason::Cued),
-
-			"allowed" => Some(Reason::Allowed),
-
-			"blocked" => Some(Reason::Blocked),
-
-			"excluded" => Some(Reason::Excluded),
-
-			"reused" => Some(Reason::Reused),
-
-			_ => None,
-		}
-	}
-
 	/// Every reason.
 	pub fn All() -> [Self; 6] {
 		[

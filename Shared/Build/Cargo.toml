@@ -19,6 +19,10 @@ Store = { path = "../Store", features = ["Query"] }
 walkdir = { workspace = true }
 
 [[test]]
+name = "Binary"
+path = "Test/Binary.rs"
+
+[[test]]
 name = "Static"
 path = "Test/Static.rs"
 

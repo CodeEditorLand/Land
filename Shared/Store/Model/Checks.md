@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `e4bf1cf7e25393f9a3c4cf50f728850e4ed1aa82bc21f269472c26ffdfcb3ee4`
+digest: `413bab06dd0c568aee6a2de3656eed162914d3733bbb1cbf44f3639e7da100bc`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -50,6 +50,7 @@ digest: `e4bf1cf7e25393f9a3c4cf50f728850e4ed1aa82bc21f269472c26ffdfcb3ee4`
 | `Every_State_Event_Is_Modelled` | `Shared/Store::Event` | `Error` | every Event row matches an onDid\* member at its module and line in the pinned source |
 | `Every_Stub_Route_Has_A_Decision` | `Shared/Store::Route` | `Error` | every route in state Stub has a Decision row of kind Stub naming it |
 | `Every_Tool_Names_Tables` | `Shared/Store::Tool` | `Error` | every tool reads and writes only known tables or families |
+| `Export_Consistent` | `Shared/Store::Export` | `Error` | every Export step names its id, profile, input, digest, command, gate, outcome and receipt |
 | `ExtensionPoint_Consistent` | `Shared/Store::ExtensionPoint` | `Error` | every extension point names its id, owner, module and line |
 | `FactKind_Consistent` | `Shared/Store::FactKind` | `Error` | every fact kind names its id, node, callee, arg, fields, key, side and derivation |
 | `Feature_Consistent` | `Shared/Store::Feature` | `Error` | every feature names an existing capability, reducer, check and rail |

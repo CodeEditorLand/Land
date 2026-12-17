@@ -24,6 +24,8 @@ use std::path::{Path, PathBuf};
 #[macro_use]
 pub mod Template;
 
+pub mod Binary;
+
 pub mod Emit;
 
 use Store::{Model, Requirement};

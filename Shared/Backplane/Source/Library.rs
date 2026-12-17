@@ -91,57 +91,6 @@ pub enum Node {
 }
 
 impl Node {
-	/// The node kind, one lowercase word.
-	pub fn Kind(&self) -> &'static str {
-		match self {
-			Node::Material(_) => "material",
-
-			Node::Provider(_) => "provider",
-
-			Node::Operation(_) => "operation",
-
-			Node::Assembly(_) => "assembly",
-
-			Node::Cell(_) => "cell",
-
-			Node::Rail(_) => "rail",
-
-			Node::Report(_) => "report",
-
-			Node::Evidence(_) => "evidence",
-
-			Node::Machine(_) => "machine",
-
-			Node::Cue(_) => "cue",
-
-			Node::Guard(_) => "guard",
-
-			Node::Activation(_) => "activation",
-
-			Node::Invocation(_) => "invocation",
-
-			Node::Receipt(_) => "receipt",
-
-			Node::Parameter(_) => "parameter",
-
-			Node::Binding(_) => "binding",
-
-			Node::Check(_) => "check",
-
-			Node::Capability(_) => "capability",
-
-			Node::Composition(_) => "composition",
-
-			Node::Route(_) => "route",
-
-			Node::Manifest(_) => "manifest",
-
-			Node::Error(_) => "error",
-
-			Node::Telemetry(_) => "telemetry",
-		}
-	}
-
 	/// The node's name, independent of its kind.
 	pub fn Name(&self) -> &str {
 		match self {
@@ -202,7 +151,44 @@ impl Node {
 
 		Ok(())
 	}
+}
 
+// The node kind, one lowercase word, and `From`: the kind plus its payload.
+// `Parse` below keeps the `kind:name` split and the empty-name refusal and
+// hands the two halves to `From`.
+crate::Keyed! {
+	Enum: Node,
+	Get: Kind,
+	Param: Kind,
+	Payload: Name,
+	Rows: {
+		Material(Name.to_string()) => "material",
+		Provider(Name.to_string()) => "provider",
+		Operation(Name.to_string()) => "operation",
+		Assembly(Name.to_string()) => "assembly",
+		Cell(Name.to_string()) => "cell",
+		Rail(Name.to_string()) => "rail",
+		Report(Name.to_string()) => "report",
+		Evidence(Name.to_string()) => "evidence",
+		Machine(Name.to_string()) => "machine",
+		Cue(Name.to_string()) => "cue",
+		Guard(Name.to_string()) => "guard",
+		Activation(Name.to_string()) => "activation",
+		Invocation(Name.to_string()) => "invocation",
+		Receipt(Name.to_string()) => "receipt",
+		Parameter(Name.to_string()) => "parameter",
+		Binding(Name.to_string()) => "binding",
+		Check(Name.to_string()) => "check",
+		Capability(Name.to_string()) => "capability",
+		Composition(Name.to_string()) => "composition",
+		Route(Name.to_string()) => "route",
+		Manifest(Name.to_string()) => "manifest",
+		Error(Name.to_string()) => "error",
+		Telemetry(Name.to_string()) => "telemetry",
+	},
+}
+
+impl Node {
 	/// Parse a node from `kind:name`, the same form `Key` emits.
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let (Kind, Name) = Text.split_once(':')?;
@@ -211,57 +197,7 @@ impl Node {
 			return None;
 		}
 
-		let Name = Name.to_string();
-
-		match Kind {
-			"material" => Some(Node::Material(Name)),
-
-			"provider" => Some(Node::Provider(Name)),
-
-			"operation" => Some(Node::Operation(Name)),
-
-			"assembly" => Some(Node::Assembly(Name)),
-
-			"cell" => Some(Node::Cell(Name)),
-
-			"rail" => Some(Node::Rail(Name)),
-
-			"report" => Some(Node::Report(Name)),
-
-			"evidence" => Some(Node::Evidence(Name)),
-
-			"machine" => Some(Node::Machine(Name)),
-
-			"cue" => Some(Node::Cue(Name)),
-
-			"guard" => Some(Node::Guard(Name)),
-
-			"activation" => Some(Node::Activation(Name)),
-
-			"invocation" => Some(Node::Invocation(Name)),
-
-			"receipt" => Some(Node::Receipt(Name)),
-
-			"parameter" => Some(Node::Parameter(Name)),
-
-			"binding" => Some(Node::Binding(Name)),
-
-			"check" => Some(Node::Check(Name)),
-
-			"capability" => Some(Node::Capability(Name)),
-
-			"composition" => Some(Node::Composition(Name)),
-
-			"route" => Some(Node::Route(Name)),
-
-			"manifest" => Some(Node::Manifest(Name)),
-
-			"error" => Some(Node::Error(Name)),
-
-			"telemetry" => Some(Node::Telemetry(Name)),
-
-			_ => None,
-		}
+		Self::From(Kind, Name)
 	}
 }
 
@@ -303,87 +239,34 @@ pub enum Edge {
 	Reconciles,
 }
 
+// The edge's spelling in the canonical graph, and its parse from the
+// lowercase name.
+crate::Keyed! {
+	Enum: Edge,
+	Get: Name,
+	Param: Name,
+	Rows: {
+		Requires => "requires",
+		Provides => "provides",
+		Binds => "binds",
+		Activates => "activates",
+		Guards => "guards",
+		Protects => "protects",
+		Uses => "uses",
+		Subscribes => "subscribes",
+		Emits => "emits",
+		Derives => "derives",
+		Evidences => "evidences",
+		Owns => "owns",
+		Borrows => "borrows",
+		Selects => "selects",
+		Includes => "includes",
+		Excludes => "excludes",
+		Reconciles => "reconciles",
+	},
+}
+
 impl Edge {
-	/// The edge's spelling in the canonical graph.
-	pub fn Name(self) -> &'static str {
-		match self {
-			Edge::Requires => "requires",
-
-			Edge::Provides => "provides",
-
-			Edge::Binds => "binds",
-
-			Edge::Activates => "activates",
-
-			Edge::Guards => "guards",
-
-			Edge::Protects => "protects",
-
-			Edge::Uses => "uses",
-
-			Edge::Subscribes => "subscribes",
-
-			Edge::Emits => "emits",
-
-			Edge::Derives => "derives",
-
-			Edge::Evidences => "evidences",
-
-			Edge::Owns => "owns",
-
-			Edge::Borrows => "borrows",
-
-			Edge::Selects => "selects",
-
-			Edge::Includes => "includes",
-
-			Edge::Excludes => "excludes",
-
-			Edge::Reconciles => "reconciles",
-		}
-	}
-
-	/// Parse an edge kind from its lowercase name.
-	pub fn Parse(Name:&str) -> Option<Self> {
-		match Name {
-			"requires" => Some(Edge::Requires),
-
-			"provides" => Some(Edge::Provides),
-
-			"binds" => Some(Edge::Binds),
-
-			"activates" => Some(Edge::Activates),
-
-			"guards" => Some(Edge::Guards),
-
-			"protects" => Some(Edge::Protects),
-
-			"uses" => Some(Edge::Uses),
-
-			"subscribes" => Some(Edge::Subscribes),
-
-			"emits" => Some(Edge::Emits),
-
-			"derives" => Some(Edge::Derives),
-
-			"evidences" => Some(Edge::Evidences),
-
-			"owns" => Some(Edge::Owns),
-
-			"borrows" => Some(Edge::Borrows),
-
-			"selects" => Some(Edge::Selects),
-
-			"includes" => Some(Edge::Includes),
-
-			"excludes" => Some(Edge::Excludes),
-
-			"reconciles" => Some(Edge::Reconciles),
-
-			_ => None,
-		}
-	}
-
 	/// Every edge kind.
 	pub fn All() -> [Self; 17] {
 		[
@@ -906,31 +789,19 @@ pub enum Port_Direction {
 	InOut,
 }
 
+// The direction's lowercase name, and its parse from that name.
+crate::Keyed! {
+	Enum: Port_Direction,
+	Get: Name,
+	Param: Name,
+	Rows: {
+		In => "in",
+		Out => "out",
+		InOut => "inout",
+	},
+}
+
 impl Port_Direction {
-	/// The direction's lowercase name.
-	pub fn Name(self) -> &'static str {
-		match self {
-			Port_Direction::In => "in",
-
-			Port_Direction::Out => "out",
-
-			Port_Direction::InOut => "inout",
-		}
-	}
-
-	/// Parse a direction from its lowercase name.
-	pub fn Parse(Name:&str) -> Option<Self> {
-		match Name {
-			"in" => Some(Port_Direction::In),
-
-			"out" => Some(Port_Direction::Out),
-
-			"inout" => Some(Port_Direction::InOut),
-
-			_ => None,
-		}
-	}
-
 	/// Every direction.
 	pub fn All() -> [Self; 3] {
 		[Port_Direction::In, Port_Direction::Out, Port_Direction::InOut]
@@ -955,47 +826,23 @@ pub enum Port_Kind {
 	Telemetry,
 }
 
+// The kind's lowercase name, and its parse from that name.
+crate::Keyed! {
+	Enum: Port_Kind,
+	Get: Name,
+	Param: Name,
+	Rows: {
+		Fact => "fact",
+		Token => "token",
+		Env => "env",
+		Path => "path",
+		Attribute => "attribute",
+		Error => "error",
+		Telemetry => "telemetry",
+	},
+}
+
 impl Port_Kind {
-	/// The kind's lowercase name.
-	pub fn Name(self) -> &'static str {
-		match self {
-			Port_Kind::Fact => "fact",
-
-			Port_Kind::Token => "token",
-
-			Port_Kind::Env => "env",
-
-			Port_Kind::Path => "path",
-
-			Port_Kind::Attribute => "attribute",
-
-			Port_Kind::Error => "error",
-
-			Port_Kind::Telemetry => "telemetry",
-		}
-	}
-
-	/// Parse a kind from its lowercase name.
-	pub fn Parse(Name:&str) -> Option<Self> {
-		match Name {
-			"fact" => Some(Port_Kind::Fact),
-
-			"token" => Some(Port_Kind::Token),
-
-			"env" => Some(Port_Kind::Env),
-
-			"path" => Some(Port_Kind::Path),
-
-			"attribute" => Some(Port_Kind::Attribute),
-
-			"error" => Some(Port_Kind::Error),
-
-			"telemetry" => Some(Port_Kind::Telemetry),
-
-			_ => None,
-		}
-	}
-
 	/// Every kind.
 	pub fn All() -> [Self; 7] {
 		[
@@ -1393,6 +1240,151 @@ fn Visit(
 /// A set of nodes, used by censuses and gates.
 pub fn Unique_Nodes(Nodes:&[Node]) -> BTreeSet<String> {
 	Nodes.iter().map(Node::Key).collect()
+}
+
+/// One row per variant derives a vocabulary enum's key getter and its parse.
+///
+/// Unit table (`Edge`, `Port_Direction`, `Port_Kind`, `Machine`, `State`,
+/// `Reason`): `Keyed! { Enum: Edge, Get: Name, Param: Name, Rows: { Requires
+/// => "requires", ... } }` emits `Name(&self) -> &'static str` and
+/// `Parse(Name:&str) -> Option<Self>`.
+///
+/// Payload table (`Node`): `Keyed! { Enum: Node, Get: Kind, Param: Kind,
+/// Payload: Name, Rows: { Material(Name.to_string()) => "material", ... } }`
+/// emits `Kind(&self) -> &'static str` and `From(Kind:&str, Name:&str) ->
+/// Option<Self>`; the caller keeps its own `Parse` for the `kind:name` split.
+///
+/// `Param:` is a header because macro_rules hygiene keeps a transcriber-local
+/// parameter from seeing the call-site constructor tokens in the rows.
+/// `All()` stays hand-written on each enum: it lists variants, not literals.
+#[macro_export]
+macro_rules! Keyed {
+
+	(
+		Enum: $Enum:ident,
+
+		Get: $Get:ident,
+
+		Param: $Param:ident,
+
+		Payload: $Payload:ident,
+
+		Rows: { $($Rows:tt)* } $(,)?
+	) => {
+		$crate::Keyed!(@Payload $Enum $Get $Param $Payload [] []; $($Rows)*);
+	};
+
+	(
+		Enum: $Enum:ident,
+
+		Get: $Get:ident,
+
+		Param: $Param:ident,
+
+		Rows: { $($Rows:tt)* } $(,)?
+	) => {
+		$crate::Keyed!(@Unit $Enum $Get $Param [] []; $($Rows)*);
+	};
+
+	// Payload row: `Variant(Ctor tokens) => "literal",`
+	(
+		@Payload $Enum:ident $Get:ident $Param:ident $Payload:ident
+		[$($G:tt)*] [$($P:tt)*];
+		$V:ident ( $($Ctor:tt)* ) => $s:literal, $($rest:tt)*
+	) => {
+		$crate::Keyed!(@Payload $Enum $Get $Param $Payload
+			[$($G)* Self::$V(..) => $s,]
+			[$($P)* $s => Some(Self::$V($($Ctor)*)),];
+			$($rest)*);
+	};
+
+	// Payload row without a payload: `Variant => "literal",`
+	(
+		@Payload $Enum:ident $Get:ident $Param:ident $Payload:ident
+		[$($G:tt)*] [$($P:tt)*];
+		$V:ident => $s:literal, $($rest:tt)*
+	) => {
+		$crate::Keyed!(@Payload $Enum $Get $Param $Payload
+			[$($G)* Self::$V => $s,]
+			[$($P)* $s => Some(Self::$V),];
+			$($rest)*);
+	};
+
+	// Payload table complete: the getter and `From`.
+	(
+		@Payload $Enum:ident $Get:ident $Param:ident $Payload:ident
+		[$($G:tt)*] [$($P:tt)*];
+	) => {
+		impl $Enum {
+			pub fn $Get(&self) -> &'static str {
+				match self {
+					$($G)*
+				}
+			}
+
+			pub fn From($Param:&str, $Payload:&str) -> Option<Self> {
+				match $Param {
+					$($P)*
+					_ => None,
+				}
+			}
+		}
+	};
+
+	// Unit row: `Variant => "literal",`
+	(
+		@Unit $Enum:ident $Get:ident $Param:ident [$($G:tt)*] [$($P:tt)*];
+		$V:ident => $s:literal, $($rest:tt)*
+	) => {
+		$crate::Keyed!(@Unit $Enum $Get $Param
+			[$($G)* Self::$V => $s,]
+			[$($P)* $s => Some(Self::$V),];
+			$($rest)*);
+	};
+
+	// Unit table complete: the getter and `Parse`.
+	(
+		@Unit $Enum:ident $Get:ident $Param:ident [$($G:tt)*] [$($P:tt)*];
+	) => {
+		impl $Enum {
+			pub fn $Get(&self) -> &'static str {
+				match self {
+					$($G)*
+				}
+			}
+
+			pub fn Parse($Param:&str) -> Option<Self> {
+				match $Param {
+					$($P)*
+					_ => None,
+				}
+			}
+		}
+	};
+}
+
+/// One row per key derives a key -> value lookup match.
+///
+/// `Lookup! { Match: Key, Rows: { "a" => "value", "b" | "c" => "other" },
+/// Fallback: "default" }` emits `match Key { "a" => "value", "b" | "c" =>
+/// "other", _ => "default" }`. Rows carry or-patterns (`$Pat:pat` accepts
+/// top-level or-patterns in edition 2021); row order is kept as written.
+#[macro_export]
+macro_rules! Lookup {
+	(
+		Match: $Key:expr,
+
+		Rows: {
+			$($Pat:pat => $Rhs:expr),* $(,)?
+		},
+
+		Fallback: $Fallback:expr $(,)?
+	) => {
+		match $Key {
+			$($Pat => $Rhs,)*
+			_ => $Fallback,
+		}
+	};
 }
 
 /// Declare one Element's Materia assembly: its materials, requires/provides

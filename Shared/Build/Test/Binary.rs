@@ -1,0 +1,97 @@
+//! The binary resolution rule: profile order, fallback, absolute path.
+
+use std::path::PathBuf;
+
+/// A scratch workspace root, removed when the test ends.
+struct Fixture {
+	Root:PathBuf,
+}
+
+impl Fixture {
+	fn New(Name:&str) -> Self {
+		let Root = std::env::temp_dir()
+			.join(format!("build-binary-{Name}-{}", std::process::id()));
+
+		let _ = std::fs::remove_dir_all(&Root);
+
+		std::fs::create_dir_all(&Root).expect("root");
+
+		Self { Root }
+	}
+
+	fn Put(&self, Kind:&str, Name:&str) -> String {
+		let Dir = self.Root.join("Target").join(Kind);
+
+		std::fs::create_dir_all(&Dir).expect("dir");
+
+		let Path = Dir.join(Name);
+
+		std::fs::write(&Path, "bin").expect("file");
+
+		Path.to_string_lossy().to_string()
+	}
+}
+
+impl Drop for Fixture {
+	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
+}
+
+#[test]
+fn a_debug_build_prefers_the_debug_binary() {
+	let Fixture = Fixture::New("debug");
+
+	let Debug = Fixture.Put("debug", "Rest");
+
+	let _Release = Fixture.Put("release", "Rest");
+
+	assert_eq!(Build::Binary::Fn("Rest", &Fixture.Root, false), Debug);
+}
+
+#[test]
+fn a_release_build_prefers_the_release_binary() {
+	let Fixture = Fixture::New("release");
+
+	let _Debug = Fixture.Put("debug", "Maintain");
+
+	let Release = Fixture.Put("release", "Maintain");
+
+	assert_eq!(Build::Binary::Fn("Maintain", &Fixture.Root, true), Release);
+}
+
+#[test]
+fn the_other_directory_is_the_fallback() {
+	let Fixture = Fixture::New("fallback");
+
+	let Release = Fixture.Put("release", "Rest");
+
+	assert_eq!(Build::Binary::Fn("Rest", &Fixture.Root, false), Release);
+
+	let Debug = Fixture.Put("debug", "Maintain");
+
+	assert_eq!(Build::Binary::Fn("Maintain", &Fixture.Root, true), Debug);
+}
+
+#[test]
+fn a_missing_binary_falls_back_to_the_path() {
+	let Fixture = Fixture::New("path");
+
+	assert_eq!(Build::Binary::Fn("Rest", &Fixture.Root, false), "Rest");
+
+	assert_eq!(Build::Binary::Fn("Maintain", &Fixture.Root, true), "Maintain");
+}
+
+#[test]
+fn a_found_binary_is_absolute() {
+	let Fixture = Fixture::New("absolute");
+
+	let Found = Fixture.Put("debug", "Rest");
+
+	let Resolved = Build::Binary::Fn("Rest", &Fixture.Root, false);
+
+	assert_eq!(Resolved, Found);
+
+	assert!(
+		std::path::Path::new(&Resolved).is_absolute(),
+		"a target binary resolves under the root, not the caller's cwd: {Resolved}"
+	);
+}
