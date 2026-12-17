@@ -8,7 +8,7 @@
 //! member names.
 //!
 //! Declared through `Family!`; rows are ingested incrementally by the Rest/OXC
-//! scanner (SPIKE-StateFamily) and gated by `Every_State_Enum_Is_Modelled`.
+//! scanner and gated by `Every_State_Enum_Is_Modelled`.
 //!
 //! ## What it refuses
 //!

@@ -184,24 +184,36 @@ pub fn Cfg_Flags(
 
 	Capabilities:&[crate::Capability::Type],
 ) -> String {
-	let mut Out = String::new();
+	let mut Declared = Backplane::Cfg::Cfg::New();
+
+	let mut Provided = Backplane::Cfg::Cfg::New();
 
 	for Capability in Capabilities {
 		if !Capability.Compiled || Capability.Feature.is_empty() {
 			continue;
 		}
 
-		Out.push_str(&format!(
-			"cargo:rustc-check-cfg=cfg(land_cap_{})\n",
-			Capability.Feature
-		));
+		let Name = Backplane::Cfg::Capability_Name(&Capability.Feature);
+
+		Declared.Flag(&Name);
 
 		if crate::Composition::Provides_Capability(Composition, Capability) {
-			Out.push_str(&format!(
-				"cargo:rustc-cfg=land_cap_{}\n",
-				Capability.Feature
-			));
+			Provided.Flag(&Name);
 		}
+	}
+
+	let mut Out = String::new();
+
+	for Line in Declared.Check_Lines() {
+		Out.push_str(&Line);
+
+		Out.push('\n');
+	}
+
+	for Line in Provided.Lines() {
+		Out.push_str(&Line);
+
+		Out.push('\n');
 	}
 
 	Out
@@ -298,7 +310,9 @@ pub fn Route_Registration_For(
 	for (Feature, Name, Triples) in &Per_Cap {
 		let Const = Ident::new(&format!("ROUTES_{Name}"), Span::call_site());
 
-		let Cfg = Ident::new(&format!("land_cap_{Feature}"), Span::call_site());
+		let Flag = Backplane::Cfg::Capability_Name(Feature);
+
+		let Cfg = Ident::new(&Flag, Span::call_site());
 
 		Items.push(quote! {
 			#[cfg(#Cfg)]
@@ -357,7 +371,7 @@ pub fn Composition_Crate(
 				&& crate::Composition::Provides_Capability(Active, Each)
 		})
 		.map(|Each| {
-			let Flag = format!("land_cap_{}", Each.Feature);
+			let Flag = Backplane::Cfg::Capability_Name(&Each.Feature);
 
 			quote! { #Flag }
 		})
@@ -594,10 +608,9 @@ pub fn Route_Dispatch(
 			));
 		}
 
-		let Cfg = Ident::new(
-			&format!("land_cap_{}", Found.Feature),
-			Span::call_site(),
-		);
+		let Flag = Backplane::Cfg::Capability_Name(&Found.Feature);
+
+		let Cfg = Ident::new(&Flag, Span::call_site());
 
 		Arms.push(quote! {
 			#[cfg(#Cfg)]

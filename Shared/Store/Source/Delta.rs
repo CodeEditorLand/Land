@@ -8,7 +8,7 @@
 //! content digests before and after.
 //!
 //! Declared through `Family!` (`Keys: Summary`); rows are derived by the
-//! document-state replay (SPIKE-DocumentState).
+//! document-state replay.
 //!
 //! ## What it refuses
 //!

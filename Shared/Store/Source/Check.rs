@@ -362,7 +362,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			));
 		}
 
-		let Flag = format!("land_cap_{}", Capability.Feature);
+		let Flag = Backplane::Cfg::Capability_Name(&Capability.Feature);
 
 		if !Subscribed.contains_key(Flag.as_str()) {
 			Out.push(One(

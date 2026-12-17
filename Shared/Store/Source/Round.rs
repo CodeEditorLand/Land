@@ -7,7 +7,7 @@
 //! state stopped moving (settled = the fixed point was reached).
 //!
 //! Declared through `Family!` (`Keys: Summary`); the `Maintain Explore` /
-//! `Derive` verb (SPIKE-LoopVerb) writes a row per round.
+//! `Derive` verb writes a row per round.
 //!
 //! ## What it refuses
 //!

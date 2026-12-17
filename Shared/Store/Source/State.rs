@@ -9,7 +9,7 @@
 //! the content, and the dirty / readonly / orphaned flags.
 //!
 //! Declared through `Family!` (`Keys: Summary`); rows are derived and written
-//! by the document-state replay (SPIKE-DocumentState).
+//! by the document-state replay.
 //!
 //! ## What it refuses
 //!
