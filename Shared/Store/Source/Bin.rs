@@ -1030,6 +1030,22 @@ fn Surface(Arguments:&[String]) {
 		.map(|Each| (Each.Service.clone(), Each.Holes))
 		.collect();
 
+	let Channels = match Store::Channel::Read(Path) {
+		Ok(Rows) => Rows,
+
+		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
+	};
+
+	let Reached:BTreeMap<String, usize> = {
+		let mut Map:BTreeMap<String, usize> = BTreeMap::new();
+
+		for (_, Service) in Store::Channel::Reach(&Channels, &Services) {
+			*Map.entry(Service).or_default() += 1;
+		}
+
+		Map
+	};
+
 	let mut Counts:BTreeMap<String, BTreeMap<String, usize>> =
 		BTreeMap::new();
 
@@ -1084,8 +1100,10 @@ fn Surface(Arguments:&[String]) {
 			})
 			.unwrap_or_default();
 
+		let Reach = Reached.get(&Key).copied().unwrap_or(0);
+
 		println!(
-			"  {:<52} node={Node:<4} total={Total:<4} holes={Holes:<2} {Text}",
+			"  {:<52} node={Node:<4} total={Total:<4} holes={Holes:<2} reach={Reach:<2} {Text}",
 			Key
 		);
 	}
