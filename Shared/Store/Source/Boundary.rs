@@ -3,8 +3,9 @@
 //! ## What this is
 //!
 //! `Boundary` rows: `{ Service, Channels, Proxies, Schemas, Holes }` - derived
-//! from the `Service`, `Channel`, `Proxy` and `Schema` tables: for each
-//! service, the channels whose handler names it, the proxies whose interface
+//! from the `Service`, `Channel`, `Proxy` and `Schema` tables: one boundary per
+//! service row, keyed by the service row's key (`Service::Key()`): the
+//! channels whose handler names the service id, the proxies whose interface
 //! is its symbol, the schemas that declare its symbol, and the number of holes
 //! those schemas still carry.
 //!
@@ -55,8 +56,8 @@ Family! {
 	Message: "every boundary names its service, channels, proxies, schemas and hole count",
 }
 
-/// Derive one boundary per service from the service, channel, proxy and schema
-/// tables.
+/// Derive one boundary per service row from the service, channel, proxy and
+/// schema tables; the boundary's service field is the service row's key.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Services = crate::Service::Read(Store)?;
 
@@ -87,7 +88,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		let Holes:usize = Own_Schemas.iter().map(|Each| Each.Holes.len()).sum();
 
 		Out.push(Type {
-			Service:Service.Id.clone(),
+			Service:Service.Key(),
 
 			Channels:Own_Channels,
 

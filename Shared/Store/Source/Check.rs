@@ -1387,7 +1387,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let Services:std::collections::BTreeSet<String> = S!(crate::Service::Read(Store)
 			|> Default
 			|> Into
-			|> Map(|Each| Each.Id)
+			|> Map(|Each| Each.Key())
 			|> Collect);
 
 		for Each in S!(crate::Boundary::Read(Store) |> Default) {

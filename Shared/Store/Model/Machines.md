@@ -3,7 +3,7 @@
 # Store - Machines
 
 revision: `working-tree`
-digest: `d9fb58f04e333f047d3425ed4484ef47d8ca6aa28f69c7de73174765849abbc4`
+digest: `ecdcd201551c80e8f3ec8bcb8b2b8ce37bf0dc05c5df39288982c7826ff2709f`
 
 | Machine | From | Event | To | Guard |
 |---|---|---|---|---|
@@ -61,6 +61,24 @@ digest: `d9fb58f04e333f047d3425ed4484ef47d8ca6aa28f69c7de73174765849abbc4`
 | `Procedure/Assembly` | `Measure` | `retire` | `Retired` | `hook:retire` |
 | `Procedure/Assembly` | `Settle` | `begin` | `Begin` | `hook:begin` |
 | `Procedure/Assembly` | `Settle` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Export` | `Build` | `package` | `Package` | `hook:package` |
+| `Procedure/Export` | `Build` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Export` | `Compile` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Export` | `Compile` | `stage` | `Stage` | `hook:stage` |
+| `Procedure/Export` | `Derive` | `compile` | `Compile` | `hook:compile` |
+| `Procedure/Export` | `Derive` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Export` | `Idle` | `resolve` | `Resolve` | `hook:resolve` |
+| `Procedure/Export` | `Idle` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Export` | `Package` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Export` | `Package` | `verify` | `Verify` | `hook:verify` |
+| `Procedure/Export` | `Resolve` | `derive` | `Derive` | `hook:derive` |
+| `Procedure/Export` | `Resolve` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Export` | `Settle` | `resolve` | `Resolve` | `hook:resolve` |
+| `Procedure/Export` | `Settle` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Export` | `Stage` | `build` | `Build` | `hook:build` |
+| `Procedure/Export` | `Stage` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Export` | `Verify` | `retire` | `Retired` | `hook:retire` |
+| `Procedure/Export` | `Verify` | `settle` | `Settle` | `hook:settle` |
 | `Requirement` | `Open` | `Fail` | `Violated` | `Gate` |
 | `Requirement` | `Open` | `Gate` | `Satisfied` | `Model::Gate` |
 | `Requirement` | `Open` | `Waive` | `Waived` | `Decision` |

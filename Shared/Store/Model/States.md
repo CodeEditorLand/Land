@@ -3,7 +3,7 @@
 # Store - States
 
 revision: `working-tree`
-digest: `67071dc48969c4bf5be8019f3f1d671b060069bdf66058852448632578ea3cd3`
+digest: `ea422240be5ff6a31a9d4262f288235596c2765f28bd09092df2a2f321ac4c07`
 
 | Machine | State | Kind | Transitions |
 |---|---|---|---:|
@@ -55,6 +55,16 @@ digest: `67071dc48969c4bf5be8019f3f1d671b060069bdf66058852448632578ea3cd3`
 | `Procedure/Assembly` | `Measure` | `state` | 14 |
 | `Procedure/Assembly` | `Retired` | `terminal` | 14 |
 | `Procedure/Assembly` | `Settle` | `state` | 14 |
+| `Procedure/Export` | `Build` | `state` | 18 |
+| `Procedure/Export` | `Compile` | `state` | 18 |
+| `Procedure/Export` | `Derive` | `state` | 18 |
+| `Procedure/Export` | `Idle` | `state` | 18 |
+| `Procedure/Export` | `Package` | `state` | 18 |
+| `Procedure/Export` | `Resolve` | `state` | 18 |
+| `Procedure/Export` | `Retired` | `terminal` | 18 |
+| `Procedure/Export` | `Settle` | `state` | 18 |
+| `Procedure/Export` | `Stage` | `state` | 18 |
+| `Procedure/Export` | `Verify` | `state` | 18 |
 | `Requirement` | `Open` | `state` | 5 |
 | `Requirement` | `Satisfied` | `state` | 5 |
 | `Requirement` | `Violated` | `state` | 5 |
