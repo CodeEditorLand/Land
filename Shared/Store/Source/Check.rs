@@ -199,6 +199,10 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Settled_Export_Has_A_Receipt", "Shared/Store::Export", &["Export", "Receipt"], "a fully settled export plan has a receipt whose output is its plan digest"),
 
+		("Every_Host_Has_An_Entry", "Shared/Store::Host", &["Host", "Host_Entry"], "every host adapter declares at least one entry"),
+
+		("Every_Host_Entry_Points_At_An_Artefact", "Shared/Store::Host_Entry", &["Host_Entry"], "every host entry's source address exists under the Land root"),
+
 		("Every_Tool_Names_Tables", "Shared/Store::Tool", &["Tool"], "every tool reads and writes only known tables or families"),
 
 		("Turn_Chain_Consistent", "Shared/Store::Turn", &["Turn"], "each session's Model turns form a contiguous sequence from 1 with recorded input and output digests"),
@@ -1954,6 +1958,39 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						"settled export plan has no receipt for digest \
 						 {Prefix}"
 					),
+				));
+			}
+		}
+	}
+
+	// Every host adapter declares at least one entry, and every entry's source
+	// address exists under the Land root.
+	{
+		let Hosts = S!(crate::Host::Read(Store) |> Default);
+
+		let Entries = S!(crate::HostEntry::Read(Store) |> Default);
+
+		let Root = crate::Address::Root(Store)
+			.unwrap_or_else(|_| std::path::PathBuf::from("."));
+
+		for Host in &Hosts {
+			if !Entries.iter().any(|Each| Each.Host == Host.Id) {
+				Out.push(One(
+					"Every_Host_Has_An_Entry",
+					&Host.Id,
+					"Error",
+					"host adapter declares no entry",
+				));
+			}
+		}
+
+		for Entry in &Entries {
+			if !Root.join(&Entry.From).exists() {
+				Out.push(One(
+					"Every_Host_Entry_Points_At_An_Artefact",
+					&format!("{}/{}", Entry.Host, Entry.From),
+					"Error",
+					"host entry source address does not exist under the Land root",
 				));
 			}
 		}

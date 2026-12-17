@@ -1,0 +1,208 @@
+//! The host contract: host adapters and their artefact placements.
+//!
+//! A host is `{ Id, Root, FrontendDist }`; each entry is `{ Host, From, To,
+//! Mode }` with `From` a repo-relative source address under the Land root.
+
+use std::path::PathBuf;
+
+/// A scratch store and root, removed when the test ends.
+struct Fixture {
+	Root:PathBuf,
+}
+
+impl Fixture {
+	fn New(Name:&str) -> Self {
+		let Root = std::env::temp_dir()
+			.join(format!("store-host-{Name}-{}", std::process::id()));
+
+		let _ = std::fs::remove_dir_all(&Root);
+
+		std::fs::create_dir_all(&Root).expect("scratch directory");
+
+		Self { Root }
+	}
+
+	fn Store(&self) -> PathBuf { self.Root.join("Knowledge.redb") }
+}
+
+impl Drop for Fixture {
+	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
+}
+
+/// One host row.
+fn Host(Id:&str, Root:&str, FrontendDist:&str) -> Store::Host::Type {
+	Store::Host::Type {
+		Id:String::from(Id),
+
+		Root:String::from(Root),
+
+		FrontendDist:String::from(FrontendDist),
+	}
+}
+
+/// One host entry row.
+fn Entry(Host:&str, From:&str, To:&str, Mode:&str) -> Store::HostEntry::Type {
+	Store::HostEntry::Type {
+		Host:String::from(Host),
+
+		From:String::from(From),
+
+		To:String::from(To),
+
+		Mode:String::from(Mode),
+	}
+}
+
+#[test]
+fn hosts_and_entries_round_trip_on_a_scratch_store() {
+	let Fixture = Fixture::New("round");
+
+	let Store = Fixture.Store();
+
+	Store::Host::Write(&Store, &Store::Host::Defaults()).expect("writes hosts");
+
+	Store::HostEntry::Write(&Store, &Store::HostEntry::Defaults())
+		.expect("writes host entries");
+
+	let Hosts = Store::Host::Read(&Store).expect("reads hosts");
+
+	assert_eq!(Hosts.len(), 4, "four host adapters");
+
+	assert!(
+		Hosts
+			.iter()
+			.any(|Each| Each.Id == "Tauri" && Each.FrontendDist.is_empty()),
+		"the disk Tauri host serves from disk"
+	);
+
+	assert!(
+		Hosts
+			.iter()
+			.any(|Each| Each.Id == "Tauri-Embed" && Each.FrontendDist == "../Sky/Target"),
+		"the embedded Tauri host names its frontend directory"
+	);
+
+	let Entries = Store::HostEntry::Read(&Store).expect("reads host entries");
+
+	assert!(Entries.len() > 10, "entries for every host");
+
+	for One in &Hosts {
+		assert!(
+			Entries.iter().any(|Each| Each.Host == One.Id),
+			"host `{}` has an entry",
+			One.Id
+		);
+	}
+
+	for One in &Entries {
+		assert!(
+			matches!(One.Mode.as_str(), "Disk" | "Embed"),
+			"entry `{}` has a known mode",
+			One.From
+		);
+	}
+}
+
+#[test]
+fn a_host_without_a_root_and_a_bad_entry_are_refused() {
+	let Fixture = Fixture::New("refuse");
+
+	let Store = Fixture.Store();
+
+	let Fault = Store::Host::Write(&Store, &[Host("Tauri", "", "")]).unwrap_err();
+
+	assert!(Fault.contains("root"), "error names the root: {Fault}");
+
+	let Fault =
+		Store::HostEntry::Write(&Store, &[Entry("Tauri", "", "x", "Disk")])
+			.unwrap_err();
+
+	assert!(
+		Fault.contains("source address"),
+		"error names the source address: {Fault}"
+	);
+
+	let Fault =
+		Store::HostEntry::Write(&Store, &[Entry("Tauri", "a", "b", "Magic")])
+			.unwrap_err();
+
+	assert!(Fault.contains("Magic"), "error names the mode: {Fault}");
+}
+
+#[test]
+fn the_host_checks_name_an_empty_host_and_a_missing_source() {
+	let Fixture = Fixture::New("checks");
+
+	let Store = Fixture.Store();
+
+	// `Check::Run` reads the active selection, so the scratch store carries the
+	// default composition chain.
+	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+		.expect("writes capabilities");
+
+	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+		.expect("writes compositions");
+
+	Store::Route::Write(&Store, &Store::Route::Defaults()).expect("writes routes");
+
+	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+		.expect("writes selections");
+
+	std::fs::create_dir_all(Fixture.Root.join("tree")).expect("tree");
+
+	std::fs::write(Fixture.Root.join("tree/one.js"), "alpha").expect("file");
+
+	Store::Host::Write(
+		&Store,
+		&[
+			Host("Tauri", "Contents/Resources", ""),
+			Host("Empty", "Out", ""),
+		],
+	)
+	.expect("writes hosts");
+
+	Store::HostEntry::Write(
+		&Store,
+		&[
+			Entry("Tauri", "tree/one.js", "one.js", "Disk"),
+			Entry("Tauri", "tree/missing.js", "missing.js", "Disk"),
+		],
+	)
+	.expect("writes entries");
+
+	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+
+	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+		.iter()
+		.filter(|Each| {
+			Each.Check == "Every_Host_Has_An_Entry"
+				|| Each.Check == "Every_Host_Entry_Points_At_An_Artefact"
+		})
+		.collect();
+
+	assert_eq!(
+		Bad.len(),
+		2,
+		"one empty host and one missing source: {Bad:?}"
+	);
+
+	assert!(Bad.iter().any(|Each| {
+		Each.Check == "Every_Host_Has_An_Entry" && Each.Subject == "Empty"
+	}));
+
+	assert!(Bad.iter().any(|Each| {
+		Each.Check == "Every_Host_Entry_Points_At_An_Artefact"
+			&& Each.Subject.contains("tree/missing.js")
+	}));
+
+	std::fs::write(Fixture.Root.join("tree/missing.js"), "beta").expect("file");
+
+	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+
+	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+		.iter()
+		.filter(|Each| Each.Check == "Every_Host_Entry_Points_At_An_Artefact")
+		.collect();
+
+	assert!(Bad.is_empty(), "the source exists now: {Bad:?}");
+}

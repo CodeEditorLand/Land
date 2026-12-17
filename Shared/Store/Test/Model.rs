@@ -377,6 +377,12 @@ fn the_store_requirements_projection_is_current() {
 		Store::Decision::Write(&Store, &Store::Decision::Defaults())
 			.expect("writes decisions");
 
+		Store::Host::Write(&Store, &Store::Host::Defaults())
+			.expect("writes hosts");
+
+		Store::HostEntry::Write(&Store, &Store::HostEntry::Defaults())
+			.expect("writes host entries");
+
 		Store::Boundary::Write(
 			&Store,
 			&Store::Boundary::Derive(&Store).expect("derives boundaries"),
@@ -504,6 +510,8 @@ fn the_store_requirements_projection_is_current() {
 			Store::Port::Descriptor(),
 			Store::Constraint::Descriptor(),
 			Store::Boundary::Descriptor(),
+			Store::Host::Descriptor(),
+			Store::HostEntry::Descriptor(),
 		] {
 			let Rows = (Family.Rows)(&Store).expect("reads family rows");
 

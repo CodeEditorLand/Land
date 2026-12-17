@@ -38,6 +38,10 @@ Query = ["dep:salsa"]
 REPL = ["dep:REPL"]
 
 [[test]]
+name = "Host"
+path = "Test/Host.rs"
+
+[[test]]
 name = "Junction"
 path = "Test/Junction.rs"
 
