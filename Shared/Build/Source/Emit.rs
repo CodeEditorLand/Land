@@ -237,6 +237,15 @@ Emit_Registry!(
 	"Capabilities.rs"
 );
 
+Emit_Registry!(Emit_Event_Registry, Event, Event_Registry, "Events.rs");
+
+Emit_Registry!(
+	Emit_Condition_Registry,
+	Condition,
+	Condition_Registry,
+	"Conditions.rs"
+);
+
 /// Declare the expanded and template renderers for one registry: read
 /// `$Family` rows from `Knowledge`, render the expanded text with
 /// `$Expanded_Emit` (written into `Target`) and the unexpanded store+walker

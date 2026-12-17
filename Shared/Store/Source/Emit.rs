@@ -814,6 +814,34 @@ Registry! {
 	)
 }
 
+Registry! {
+	Event_Registry,
+	Event_Template,
+	"Events",
+	Event,
+	Known,
+	(&str, &str, &str),
+	(
+		|Each:&crate::Event::Type| Each.Name.clone(),
+		|Each:&crate::Event::Type| Each.Service.clone(),
+		|Each:&crate::Event::Type| Each.Module.clone()
+	)
+}
+
+Registry! {
+	Condition_Registry,
+	Condition_Template,
+	"Conditions",
+	Condition,
+	None,
+	(&str, &str, &str),
+	(
+		|Each:&crate::Condition::Type| Each.Kind.clone(),
+		|Each:&crate::Condition::Type| Each.Module.clone(),
+		|Each:&crate::Condition::Type| Each.Expression.clone()
+	)
+}
+
 /// Fold a generated registry back into its rows: parse the text, read
 /// `COUNT`, `DIGEST` and `ALL`, and verify that `COUNT` matches the row count
 /// and `DIGEST` matches the `|`-joined cells. A mismatch is a failed
