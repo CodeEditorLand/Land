@@ -264,7 +264,7 @@ pub fn Settle(
 
 		let Some(Hook) = Step.Id.strip_prefix(&Prefix) else {
 			return Err(format!(
-				"step `{}` has no `{Prefix}` hook id",
+				"step `{}` has no hook id under `{Prefix}`",
 				Step.Id
 			));
 		};
