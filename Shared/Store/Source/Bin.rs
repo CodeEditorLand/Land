@@ -31,6 +31,8 @@
 #[path = "Template.rs"]
 mod Template;
 
+use std::collections::BTreeMap;
+
 fn main() {
 	let Arguments:Vec<String> = std::env::args().skip(1).collect();
 
@@ -54,6 +56,8 @@ fn main() {
 		Some("plan-show") => Plan_Show(&Arguments),
 
 		Some("hosts") => Hosts(&Arguments),
+
+		Some("consumers") => Consumers(&Arguments),
 
 		Some("host") => Host(&Arguments),
 
@@ -132,6 +136,8 @@ fn Usage() -> ! {
 	eprintln!("store plan-show <store> <id>");
 
 	eprintln!("store hosts <store>");
+
+	eprintln!("store consumers <store>");
 
 	eprintln!("store host <store> <id>");
 
@@ -897,6 +903,56 @@ fn Plan(Arguments:&[String]) {
 		Derivation,
 	) {
 		Ok(Count) => println!("plan\t{Count} record(s) written"),
+
+		Err(Why) => {
+			Backplane::Fatal!("store: {Why}", 1);
+		},
+	}
+}
+
+/// List the consumer rows: the total and the top services with their context
+/// mix.
+fn Consumers(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Consumer::Read(std::path::Path::new(&Arguments[1])) {
+		Ok(Rows) => {
+			println!("{} consumer(s)", Rows.len());
+
+			let mut By_Service:BTreeMap<String, BTreeMap<String, usize>> =
+				BTreeMap::new();
+
+			for Row in &Rows {
+				*By_Service
+					.entry(Row.Service.clone())
+					.or_default()
+					.entry(Row.Context.clone())
+					.or_default() += 1;
+			}
+
+			let mut Ranked:Vec<(String, usize)> = By_Service
+				.iter()
+				.map(|(Key, Mix)| {
+					(Key.clone(), Mix.values().sum::<usize>())
+				})
+				.collect();
+
+			Ranked.sort_by(|A, B| B.1.cmp(&A.1).then(A.0.cmp(&B.0)));
+
+			for (Key, Total) in Ranked.into_iter().take(15) {
+				let Mix = By_Service.get(&Key).unwrap();
+
+				let Text = Mix
+					.iter()
+					.map(|(Context, Count)| format!("{Context}={Count}"))
+					.collect::<Vec<_>>()
+					.join(" ");
+
+				println!("  {:<48} {:>4}  {Text}", Key, Total);
+			}
+		},
 
 		Err(Why) => {
 			Backplane::Fatal!("store: {Why}", 1);
