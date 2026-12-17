@@ -155,3 +155,168 @@ fn selection_derive_reducer_writes_the_active_selection_and_a_reduction() {
 		"a reduction row was appended: {Reductions:?}"
 	);
 }
+
+#[test]
+fn from_mountain_yields_desktop_and_three_required() {
+	let Features = vec![(String::from("tauri_ipc"), true)];
+
+	let Row = Store::Desired::From("Mountain", &Features)
+		.expect("Mountain maps to a desired row");
+
+	assert_eq!(Row.Id, "Active");
+
+	assert_eq!(Row.Host, "Desktop");
+
+	assert_eq!(
+		Row.Required,
+		vec![
+			String::from("CommandRelay"),
+			String::from("Window"),
+			String::from("DocumentService"),
+		]
+	);
+
+	assert!(Row.Forbidden.is_empty());
+}
+
+#[test]
+fn from_browser_with_tauri_ipc_yields_desktop() {
+	let Features = vec![
+		(String::from("tauri_ipc"), true),
+		(String::from("mountain_providers"), false),
+	];
+
+	let Row = Store::Desired::From("Browser", &Features)
+		.expect("Browser with tauri_ipc maps to a desired row");
+
+	assert_eq!(Row.Id, "Active");
+
+	assert_eq!(Row.Host, "Desktop");
+
+	assert_eq!(
+		Row.Required,
+		vec![
+			String::from("CommandRelay"),
+			String::from("Window"),
+			String::from("DocumentService"),
+		]
+	);
+
+	assert!(Row.Forbidden.is_empty());
+}
+
+#[test]
+fn from_browser_without_host_features_yields_server() {
+	let Features = vec![
+		(String::from("tauri_ipc"), false),
+		(String::from("mountain_providers"), false),
+	];
+
+	let Row = Store::Desired::From("Browser", &Features)
+		.expect("Browser without host features maps to a desired row");
+
+	assert_eq!(Row.Id, "Active");
+
+	assert_eq!(Row.Host, "Server");
+
+	assert_eq!(Row.Required, vec![String::from("DocumentService")]);
+
+	assert_eq!(Row.Forbidden, vec![String::from("Window")]);
+}
+
+#[test]
+fn from_empty_features_is_refused_as_bundler() {
+	let Error = Store::Desired::From("Browser", &[])
+		.expect_err("a profile with no features has no host");
+
+	assert!(
+		Error.contains("no features") && Error.contains("bundler"),
+		"error names the bundler profile: {Error}"
+	);
+}
+
+#[test]
+fn from_electron_is_refused_by_name() {
+	let Features = vec![(String::from("tauri_ipc"), true)];
+
+	let Error = Store::Desired::From("Electron", &Features)
+		.expect_err("Electron has no destination yet");
+
+	assert!(
+		Error.contains("Electron") && Error.contains("destination"),
+		"error names the Electron host: {Error}"
+	);
+}
+
+#[test]
+fn from_unknown_workbench_is_refused_by_name() {
+	let Features = vec![(String::from("tauri_ipc"), true)];
+
+	let Error = Store::Desired::From("Widget", &Features)
+		.expect_err("an unknown workbench is refused");
+
+	assert!(
+		Error.contains("Widget"),
+		"error names the unknown workbench: {Error}"
+	);
+}
+
+#[test]
+fn from_round_trips_through_selection_derive() {
+	let Compositions = Store::Composition::Defaults();
+
+	let Capabilities = Store::Capability::Defaults();
+
+	let Mountain = Store::Desired::From(
+		"Mountain",
+		&[(String::from("tauri_ipc"), true)],
+	)
+	.expect("Mountain maps to a desired row");
+
+	let Required:Vec<&str> =
+		Mountain.Required.iter().map(|Each| Each.as_str()).collect();
+
+	let Forbidden:Vec<&str> =
+		Mountain.Forbidden.iter().map(|Each| Each.as_str()).collect();
+
+	let Derived = Store::Selection::Derive(
+		&Mountain.Host,
+		&Required,
+		&Forbidden,
+		&Compositions,
+		&Capabilities,
+	)
+	.expect("Mountain row derives a selection");
+
+	assert_eq!(Derived.Composition, "Desktop+Sky");
+
+	assert_eq!(Derived.Destination, "Desktop");
+
+	let Web_Browser = Store::Desired::From(
+		"Browser",
+		&[
+			(String::from("tauri_ipc"), false),
+			(String::from("mountain_providers"), false),
+		],
+	)
+	.expect("web-browser maps to a desired row");
+
+	let Required:Vec<&str> =
+		Web_Browser.Required.iter().map(|Each| Each.as_str()).collect();
+
+	let Forbidden:Vec<&str> =
+		Web_Browser.Forbidden.iter().map(|Each| Each.as_str()).collect();
+
+	let Derived = Store::Selection::Derive(
+		&Web_Browser.Host,
+		&Required,
+		&Forbidden,
+		&Compositions,
+		&Capabilities,
+	)
+	.expect("web-browser row derives a selection");
+
+	assert_eq!(Derived.Composition, "Headless");
+
+	assert_eq!(Derived.Destination, "Server");
+}

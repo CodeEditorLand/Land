@@ -1387,6 +1387,54 @@ macro_rules! Lookup {
 	};
 }
 
+/// One miss arm unwraps a `Result` or `Option` or yields the miss value.
+///
+/// `Recover! { Result: Expr, Miss: |Why| fallback }` binds the error to `Why`
+/// and evaluates `fallback`; `Recover! { Result: Expr, Miss: fallback }` and
+/// `Recover! { Option: Expr, Miss: fallback }` discard the miss. The miss
+/// expression is only evaluated on the miss arm, so `return None` or a panic
+/// stays lazy.
+#[macro_export]
+macro_rules! Recover {
+	(Result: $Expr:expr, Miss: |$Why:ident| $Miss:expr $(,)?) => {
+		match $Expr {
+			Ok(Each) => Each,
+			Err($Why) => $Miss,
+		}
+	};
+	(Result: $Expr:expr, Miss: $Miss:expr $(,)?) => {
+		match $Expr {
+			Ok(Each) => Each,
+			Err(_) => $Miss,
+		}
+	};
+	(Option: $Expr:expr, Miss: $Miss:expr $(,)?) => {
+		match $Expr {
+			Some(Each) => Each,
+			None => $Miss,
+		}
+	};
+}
+
+/// A sequence of fallible operand steps that share one miss arm.
+///
+/// `Ladder! { Miss: return None, Steps: { a = Result: expr, b = Option:
+/// expr }, Then: { body } }` emits `let a = Recover!(Result: expr, Miss:
+/// return None); let b = ...; body`. Each step unwraps into its binding and
+/// the whole ladder yields the `Then` block's value; any step's miss runs the
+/// single `Miss` expression.
+#[macro_export]
+macro_rules! Ladder {
+	(
+		Miss: $Miss:expr,
+		Steps: { $( $Var:ident = $Kind:ident: $Expr:expr ),* $(,)? },
+		Then: $Then:block $(,)?
+	) => {{
+		$( let $Var = $crate::Recover!($Kind: $Expr, Miss: $Miss); )*
+		$Then
+	}};
+}
+
 /// Declare one Element's Materia assembly: its materials, requires/provides
 /// keys, and the folded Backplane graph. One macro keeps every Element's
 /// assembly file to its declaration instead of a copy of the same functions.

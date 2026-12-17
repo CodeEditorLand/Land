@@ -9,7 +9,8 @@
 //!
 //! Declared through `Family!` (with `Projection: "desired"` so the write also
 //! records `Metadata/desired`). `Defaults` holds the one `Active` row for the
-//! desktop build.
+//! desktop build. `From` maps a resolved build request (profile workbench and
+//! feature flags) to the `Desired` row it asks for.
 //!
 //! ## Why it exists
 //!
@@ -18,12 +19,21 @@
 //! from the composition and capability tables. As a row, the constraints are
 //! visible to the reducer, the checks and the projections, and changing what a
 //! build requires is a record change rather than an environment override.
+//! `From` keeps that mapping a pure function of the request: the workbench
+//! names the host and the features decide whether a browser build still needs
+//! the desktop shell, so the `web-browser` profile becomes a real constraint
+//! set instead of an environment override.
 //!
 //! ## What it refuses
 //!
 //! - A desired record without an id or a host: refused at write.
 //! - A capability id present in both `Required` and `Forbidden`: refused at
 //!   write, because no composition can both provide and omit it.
+//! - `From` on a profile with no features: refused, because a bundler profile
+//!   has no host.
+//! - `From` on the `Electron` workbench: refused by name, its host has no
+//!   destination yet.
+//! - `From` on any other workbench: refused, naming the workbench.
 
 Family! {
 
@@ -88,4 +98,73 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Forbidden:Vec::new(),
 	}]
+}
+
+/// Map a resolved build request to the constraints it asks for: the workbench
+/// names the host, the feature flags decide whether a browser build still
+/// needs the desktop shell. A profile with no features has no host; `Electron`
+/// has no destination yet; any other workbench is refused by name.
+pub fn From(
+	Workbench:&str,
+	Features:&[(String, bool)],
+) -> Result<Type, String> {
+	if Features.is_empty() {
+		return Err(String::from(
+			"profile declares no features: a bundler profile has no host",
+		));
+	}
+
+	let Desktop = || Type {
+		Id:String::from("Active"),
+
+		Host:String::from("Desktop"),
+
+		Required:vec![
+			String::from("CommandRelay"),
+			String::from("Window"),
+			String::from("DocumentService"),
+		],
+
+		Forbidden:Vec::new(),
+	};
+
+	match Workbench {
+		"Mountain" => Ok(Desktop()),
+
+		"Browser" => {
+			let Feature = |Name:&str| {
+				Features
+					.iter()
+					.find(|Each| Each.0 == Name)
+					.map(|Each| Each.1)
+					.unwrap_or(false)
+			};
+
+			let Tauri_Ipc = Feature("tauri_ipc");
+
+			let Mountain_Providers = Feature("mountain_providers");
+
+			if !Tauri_Ipc && !Mountain_Providers {
+				Ok(Type {
+					Id:String::from("Active"),
+
+					Host:String::from("Server"),
+
+					Required:vec![String::from("DocumentService")],
+
+					Forbidden:vec![String::from("Window")],
+				})
+			} else {
+				Ok(Desktop())
+			}
+		}
+
+		"Electron" => {
+			Err(String::from("Electron host has no destination yet"))
+		}
+
+		Other => Err(format!(
+			"unknown workbench `{Other}`: no desired constraints declared"
+		)),
+	}
 }
