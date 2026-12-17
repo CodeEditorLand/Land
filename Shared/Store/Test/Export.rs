@@ -232,3 +232,142 @@ fn export_consistent_passes_on_a_scratch_store() {
 
 	assert_eq!(Descriptor.Check, "Export_Consistent");
 }
+
+#[test]
+fn plan_derives_one_pending_step_per_export_hook_in_order() {
+	let Port = Store::Port::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Procedure/Export")
+		.expect("the export port is declared");
+
+	let Steps = Store::Export::Plan(&Port, "debug-mountain", "input-abc")
+		.expect("plans the export steps");
+
+	assert_eq!(
+		Steps.iter().map(|Each| Each.Id.as_str()).collect::<Vec<_>>(),
+		vec![
+			"export/resolve",
+			"export/derive",
+			"export/compile",
+			"export/stage",
+			"export/build",
+			"export/package",
+			"export/verify",
+			"export/settle",
+		],
+		"the plan has one step per hook, excluding retire, in port order"
+	);
+
+	for Each in &Steps {
+		assert_eq!(Each.Profile, "debug-mountain");
+
+		assert_eq!(Each.Input, "input-abc");
+
+		assert_eq!(Each.Outcome, "Pending");
+
+		assert!(Each.Command.is_empty());
+
+		assert!(Each.Gate.is_empty());
+
+		assert!(Each.Receipt.is_empty());
+
+		assert_eq!(Each.Digest.len(), 64, "digest `{}` is 64 hex", Each.Digest);
+
+		assert!(
+			Each.Digest.chars().all(|Char| Char.is_ascii_hexdigit()),
+			"digest `{}` is hex",
+			Each.Digest
+		);
+	}
+
+	let Distinct:std::collections::BTreeSet<&str> =
+		Steps.iter().map(|Each| Each.Digest.as_str()).collect();
+
+	assert_eq!(Distinct.len(), Steps.len(), "every step digest is distinct");
+}
+
+#[test]
+fn plan_digest_is_deterministic_and_profile_sensitive() {
+	let Port = Store::Port::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Procedure/Export")
+		.expect("the export port is declared");
+
+	let First = Store::Export::Plan(&Port, "debug-mountain", "input-abc")
+		.expect("plans the export steps");
+
+	let Again = Store::Export::Plan(&Port, "debug-mountain", "input-abc")
+		.expect("plans the same steps again");
+
+	let Other = Store::Export::Plan(&Port, "web-browser", "input-abc")
+		.expect("plans another profile");
+
+	assert_eq!(
+		Store::Export::Plan_Digest(&First),
+		Store::Export::Plan_Digest(&Again),
+		"the same plan has the same digest"
+	);
+
+	assert_ne!(
+		Store::Export::Plan_Digest(&First),
+		Store::Export::Plan_Digest(&Other),
+		"a different profile has a different plan digest"
+	);
+
+	assert_eq!(Store::Export::Plan_Digest(&First).len(), 64);
+}
+
+#[test]
+fn plan_refuses_an_empty_profile_and_a_retire_only_port() {
+	let Port = Store::Port::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Procedure/Export")
+		.expect("the export port is declared");
+
+	let Fault = Store::Export::Plan(&Port, "", "input-abc").unwrap_err();
+
+	assert_eq!(Fault, "an export plan needs a profile");
+
+	let Retire_Only = Store::Port::Type {
+		Id:String::from("Procedure/Retire"),
+
+		Hooks:vec![String::from("retire")],
+
+		..Port.clone()
+	};
+
+	let Fault =
+		Store::Export::Plan(&Retire_Only, "debug-mountain", "input-abc")
+			.unwrap_err();
+
+	assert_eq!(Fault, "port `Procedure/Retire` declares no steps");
+}
+
+#[test]
+fn export_write_accepts_planned_rows_in_a_scratch_store() {
+	let Fixture = Fixture::New("plan");
+
+	let Store = Fixture.Store();
+
+	let Port = Store::Port::Defaults()
+		.into_iter()
+		.find(|Each| Each.Id == "Procedure/Export")
+		.expect("the export port is declared");
+
+	let Steps = Store::Export::Plan(&Port, "debug-mountain", "input-abc")
+		.expect("plans the export steps");
+
+	Store::Export::Write(&Store, &Steps).expect("writes the planned steps");
+
+	let Rows = Store::Export::Read(&Store).expect("reads the planned steps");
+
+	assert_eq!(Rows.len(), Steps.len());
+
+	for Each in &Steps {
+		assert!(
+			Rows.iter().any(|Row| Row == Each),
+			"planned step `{}` round-trips",
+			Each.Id
+		);
+	}
+}
