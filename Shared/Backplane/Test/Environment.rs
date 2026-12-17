@@ -3,6 +3,12 @@
 //! Covers the pure parsing/rendering helpers and the strict `.env.Land*`
 //! resolver against a temporary Land root.
 
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals
+)]
+
 use std::{fs, path::PathBuf};
 
 use Backplane::{Build::Build, Environment};

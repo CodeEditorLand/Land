@@ -4,6 +4,12 @@
 //! read half agree about what an artefact is - which is the whole contract
 //! between two Elements that never talk to each other.
 
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals
+)]
+
 use std::path::{Path, PathBuf};
 
 use quote::ToTokens;

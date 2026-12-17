@@ -3,6 +3,12 @@
 //! A host is `{ Id, Root, FrontendDist }`; each entry is `{ Host, From, To,
 //! Mode }` with `From` a repo-relative source address under the Land root.
 
+#![allow(
+	non_snake_case,
+	non_camel_case_types,
+	non_upper_case_globals
+)]
+
 use std::path::PathBuf;
 
 /// A scratch store and root, removed when the test ends.
