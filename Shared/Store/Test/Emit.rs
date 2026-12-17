@@ -1,0 +1,183 @@
+//! Cfg flags emitted for a composition and for rail subscriptions.
+//!
+//! `Cfg_Flags` declares a check-cfg for every compiled capability and turns on
+//! only the capabilities the composition provides. `Cfg_Flags_From` declares a
+//! check-cfg for every `Cfg` subscription and turns on only the subscriptions
+//! whose rail is `On`.
+
+use Store::{
+	Capability::Type as Capability, Composition::Type as Composition,
+	Emit, Rail::Type as Rail, Subscription::Type as Subscription,
+};
+
+fn Capability_Row(Id:&str, Compiled:bool, Feature:&str, Tree:&str) -> Capability {
+	Capability {
+		Id:String::from(Id),
+
+		Provided_By:String::from("Store"),
+
+		Compiled,
+
+		Feature:String::from(Feature),
+
+		Tree:String::from(Tree),
+
+		Tokens:vec![String::from("token")],
+	}
+}
+
+fn Rail_Row(Id:&str, State:&str) -> Rail {
+	Rail {
+		Id:String::from(Id),
+
+		State:String::from(State),
+
+		Seq:1,
+
+		Digest:String::from("digest"),
+	}
+}
+
+fn Subscription_Row(
+	Id:&str,
+	Rail:&str,
+	Consumer:&str,
+	Detail:&str,
+) -> Subscription {
+	Subscription {
+		Id:String::from(Id),
+
+		Rail:String::from(Rail),
+
+		Consumer:String::from(Consumer),
+
+		Detail:String::from(Detail),
+	}
+}
+
+#[test]
+fn cfg_flags_checks_compiled_capabilities_and_enables_provided_ones() {
+	let Composition = Composition {
+		Id:String::from("Test"),
+
+		Capabilities:vec![String::from("Alpha")],
+
+		Roots:vec![String::from("delta_tree")],
+	};
+
+	let Capabilities = vec![
+		Capability_Row("Alpha", true, "alpha", ""),
+		Capability_Row("Beta", true, "beta", ""),
+		Capability_Row("Delta", true, "delta", "delta_tree"),
+		Capability_Row("Gamma", false, "gamma", ""),
+		Capability_Row("Empty", true, "", ""),
+	];
+
+	let Text = Emit::Cfg_Flags(&Composition, &Capabilities);
+
+	assert_eq!(
+		Text,
+		[
+			"cargo:rustc-check-cfg=cfg(land_cap_alpha)",
+			"cargo:rustc-check-cfg=cfg(land_cap_beta)",
+			"cargo:rustc-check-cfg=cfg(land_cap_delta)",
+			"cargo:rustc-cfg=land_cap_alpha",
+			"cargo:rustc-cfg=land_cap_delta",
+		]
+		.join("\n")
+			+ "\n"
+	);
+
+	assert!(
+		!Text.contains("land_cap_gamma"),
+		"an uncompiled capability must not be declared"
+	);
+
+	assert!(
+		!Text.contains("land_cap_\n") && !Text.contains("cfg(land_cap_)"),
+		"an empty feature must not be declared"
+	);
+}
+
+#[test]
+fn cfg_flags_are_empty_without_compiled_capabilities() {
+	let Composition = Composition {
+		Id:String::from("Empty"),
+
+		Capabilities:Vec::new(),
+
+		Roots:Vec::new(),
+	};
+
+	let Capabilities = vec![Capability_Row("Gamma", false, "gamma", "")];
+
+	assert_eq!(Emit::Cfg_Flags(&Composition, &Capabilities), "");
+
+	assert_eq!(Emit::Cfg_Flags(&Composition, &[]), "");
+}
+
+#[test]
+fn cfg_flags_from_checks_cfg_subscriptions_and_enables_only_on_rails() {
+	let Rails = vec![
+		Rail_Row("Capability/Alpha", "On"),
+		Rail_Row("Capability/Beta", "Off"),
+		Rail_Row("Capability/Gamma", "On"),
+	];
+
+	let Subscriptions = vec![
+		Subscription_Row("cfg:Alpha", "Capability/Alpha", "Cfg", "land_cap_alpha"),
+		Subscription_Row("cfg:Beta", "Capability/Beta", "Cfg", "land_cap_beta"),
+		Subscription_Row(
+			"cfg:Missing",
+			"Capability/Missing",
+			"Cfg",
+			"land_cap_missing",
+		),
+		Subscription_Row("projection:Gamma", "Capability/Gamma", "Projection", "Rails.md"),
+		Subscription_Row("cfg:Empty", "Capability/Gamma", "Cfg", ""),
+		Subscription_Row("cfg:AlphaAgain", "Capability/Alpha", "Cfg", "land_cap_alpha"),
+	];
+
+	let Text = Emit::Cfg_Flags_From(&Rails, &Subscriptions);
+
+	assert_eq!(
+		Text,
+		[
+			"cargo:rustc-check-cfg=cfg(land_cap_alpha)",
+			"cargo:rustc-check-cfg=cfg(land_cap_beta)",
+			"cargo:rustc-check-cfg=cfg(land_cap_missing)",
+			"cargo:rustc-cfg=land_cap_alpha",
+		]
+		.join("\n")
+			+ "\n"
+	);
+
+	assert!(
+		!Text.contains("cargo:rustc-cfg=land_cap_beta"),
+		"an Off rail must not enable its flag"
+	);
+
+	assert!(
+		!Text.contains("cargo:rustc-cfg=land_cap_missing"),
+		"a subscription without a rail must not enable its flag"
+	);
+
+	assert!(
+		!Text.contains("Rails.md"),
+		"a non-Cfg consumer must be ignored"
+	);
+}
+
+#[test]
+fn cfg_flags_from_is_empty_without_cfg_subscriptions() {
+	let Rails = vec![Rail_Row("Capability/Alpha", "On")];
+
+	let Subscriptions = vec![
+		Subscription_Row("projection:Rails", "Capability/Alpha", "Projection", "Rails.md"),
+		Subscription_Row("cfg:Empty", "Capability/Alpha", "Cfg", ""),
+	];
+
+	assert_eq!(Emit::Cfg_Flags_From(&Rails, &Subscriptions), "");
+
+	assert_eq!(Emit::Cfg_Flags_From(&[], &[]), "");
+}

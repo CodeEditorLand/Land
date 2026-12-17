@@ -54,6 +54,10 @@ name = "ErrorProbe"
 path = "Test/ErrorProbe.rs"
 
 [[test]]
+name = "Emit"
+path = "Test/Emit.rs"
+
+[[test]]
 name = "IPCDispatch"
 path = "Test/IPCDispatch.rs"
 

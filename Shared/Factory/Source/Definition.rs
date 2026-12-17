@@ -37,6 +37,8 @@ L! {
 
 	atom Numbered = quote { #Input.and_then(::serde_json::Value::as_u64) };
 
+	atom Signed = quote { #Input.and_then(::serde_json::Value::as_i64) };
+
 	atom Flagged = quote { #Input.and_then(::serde_json::Value::as_bool) };
 
 	atom Listed = quote { #Input.and_then(::serde_json::Value::as_array) };
@@ -122,6 +124,8 @@ L! {
 	shape Flagged(Value, Key, Fallback) =
 		Value |> Key(Key) |> Flagged |> Or(Fallback);
 
+	shape Signed(Value, Key) = Value |> Key(Key) |> Signed;
+
 	// Digest keeps the owned conversion inside the closure (borrow law): one
 	// template, not a pipe across the temporary `Value`.
 	shape Digest(Prior, Key) = quote {
@@ -143,6 +147,14 @@ L! {
 
 	shape Valued(Value, At) = Value |> Key(At) |> Clone |> Null;
 
+	// A scalar parameter arrives either as a bare string or under a field.
+	shape Text_Value(Value, Key) = quote {
+		(#Value)
+			.as_str()
+			.or_else(|| (#Value).get(#Key).and_then(::serde_json::Value::as_str))
+			.unwrap_or("")
+	};
+
 	// A path parameter arrives either as a bare string or as `{ "path": ... }`.
 	shape Path_Value(Value) = quote {
 		(#Value)
@@ -160,6 +172,15 @@ L! {
 			.or_else(|| (#Value).as_str())
 			.unwrap_or("")
 			.replace("file://", "")
+	};
+
+	// A text field may itself be `{ "value": "..." }`; read either shape.
+	shape Text_Nested(Value, Key) = quote {
+		(#Value)
+			.get(#Key)
+			.and_then(|Each| Each.get("value").or(Some(Each)))
+			.and_then(::serde_json::Value::as_str)
+			.unwrap_or("")
 	};
 
 	shape Parented(Path) = Path |> Parent |> Up;
