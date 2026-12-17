@@ -404,38 +404,9 @@ impl Activation {
 
 	/// Check that the activation names its cue and guard.
 	pub fn Check(&self) -> Result<(), String> {
-		let Invalid = |Value:&str| {
-			Value.contains(':')
-				|| Value.contains(char::from(9))
-				|| Value.contains(char::from(10))
-				|| Value.contains(char::from(13))
-		};
+		self.Cue.Check()?;
 
-		if self.Cue.Name.is_empty() {
-			return Err(String::from("activation has no cue name"));
-		}
-
-		if Invalid(&self.Cue.Name) {
-			return Err(String::from(
-				"activation cue name contains a colon, tab, newline or \
-				 carriage return",
-			));
-		}
-
-		if self.Guard.Name.is_empty() {
-			return Err(format!(
-				"activation `{}` has no guard name",
-				self.Cue.Name
-			));
-		}
-
-		if Invalid(&self.Guard.Name) {
-			return Err(format!(
-				"activation `{}` guard name contains a colon, tab, newline or \
-				 carriage return",
-				self.Cue.Name
-			));
-		}
+		self.Guard.Check()?;
 
 		if self.State == State::Idle && self.Reason == Reason::Allowed {
 			return Err(format!(
@@ -678,14 +649,7 @@ impl Receipt {
 
 	/// Check that the receipt names its evidence and a valid attempt.
 	pub fn Check(&self) -> Result<(), String> {
-		self.Invocation.Activation.Check()?;
-
-		if self.Invocation.Attempt == 0 {
-			return Err(format!(
-				"receipt for `{}` has attempt zero",
-				self.Invocation.Activation.Cue.Name
-			));
-		}
+		self.Invocation.Check()?;
 
 		if self.Evidence.is_empty() {
 			return Err(format!(

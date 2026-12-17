@@ -626,9 +626,15 @@ impl Backplane {
 		Out
 	}
 
-	/// Check that every connection endpoint is a node in the graph.
+	/// Check that every node and connection endpoint is valid and present.
 	pub fn Validate(&self) -> Result<(), String> {
+		for Each in &self.Nodes {
+			Each.Check()?;
+		}
+
 		for Each in &self.Connections {
+			Each.Check()?;
+
 			if !self.Has(&Each.From) {
 				return Err(format!(
 					"connection from `{}` starts at a missing node",
@@ -939,17 +945,7 @@ impl Cell {
 		let mut Ports = BTreeSet::new();
 
 		for Port in &self.Ports {
-			if Port.Name.is_empty() {
-				return Err(format!("cell `{}` has an unnamed port", self.Id));
-			}
-
-			if Invalid(&Port.Name) {
-				return Err(format!(
-					"cell `{}` port `{}` contains a tab, newline or carriage \
-					 return",
-					self.Id, Port.Name
-				));
-			}
+			Port.Check()?;
 
 			if !Ports.insert(Port.Name.as_str()) {
 				return Err(format!(
@@ -962,20 +958,7 @@ impl Cell {
 		let mut Attributes = BTreeSet::new();
 
 		for Attribute in &self.Attributes {
-			if Attribute.Name.is_empty() {
-				return Err(format!(
-					"cell `{}` has an unnamed attribute",
-					self.Id
-				));
-			}
-
-			if Invalid(&Attribute.Name) || Invalid(&Attribute.Value) {
-				return Err(format!(
-					"cell `{}` attribute `{}` contains a tab, newline or \
-					 carriage return",
-					self.Id, Attribute.Name
-				));
-			}
+			Attribute.Check()?;
 
 			if !Attributes.insert(Attribute.Name.as_str()) {
 				return Err(format!(

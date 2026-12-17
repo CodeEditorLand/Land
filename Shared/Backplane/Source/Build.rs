@@ -187,7 +187,8 @@ impl Build {
 				continue;
 			}
 
-			if let Some(Name) = Line.strip_prefix("cargo:rerun-if-env-changed=") {
+			if let Some(Name) = Line.strip_prefix("cargo:rerun-if-env-changed=")
+			{
 				Out.Watch_Env(Name);
 
 				continue;
