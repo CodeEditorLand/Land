@@ -3,9 +3,10 @@
 //! ## What this is
 //!
 //! The pure half of the build backplane: a `Build` record of
-//! `rerun-if-changed` paths, `rustc-env` pairs, `rustc-cfg` flags and
-//! `rustc-check-cfg` names, plus `Lines` which renders the exact Cargo
-//! directives a build script prints.
+//! `rerun-if-changed` paths, `rerun-if-env-changed` names, `rustc-env` pairs,
+//! `rustc-cfg` flags, `rustc-check-cfg` names and `cargo:warning` messages,
+//! plus `Lines` which renders the exact Cargo directives a build script
+//! prints and `Emit` which validates and prints them.
 //!
 //! ## Why it exists
 //!
@@ -154,6 +155,17 @@ impl Build {
 
 	/// Stable digest of the rendered directives.
 	pub fn Digest(&self) -> crate::Digest { crate::Digest_Of(&self.Text()) }
+
+	/// Validate the record and print every rendered directive line.
+	pub fn Emit(&self) -> Result<(), String> {
+		self.Validate()?;
+
+		for Line in self.Lines() {
+			println!("{Line}");
+		}
+
+		Ok(())
+	}
 
 	/// The rendered directives as one newline-joined string.
 	pub fn Text(&self) -> String { self.Lines().join("\n") }
