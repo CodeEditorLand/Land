@@ -439,11 +439,16 @@ mod Requirements_Test {
 		)
 		.unwrap_or_default();
 
+		// The build script is a `Backplane::Build` shim: the directive is
+		// declared with `Directives.Watch(..)` (rendered as
+		// `cargo:rerun-if-changed=` by `Backplane::Build::Lines`), not spelled
+		// as a raw `cargo:` line in the file.
 		assert!(
-			Build.contains("rerun-if-changed")
-				&& Build.contains("Knowledge.redb"),
-			"Rest/Build.rs must declare cargo:rerun-if-changed on \
-			 Knowledge.redb"
+			Build.contains("Knowledge.redb")
+				&& (Build.contains("Watch(")
+					|| Build.contains("rerun-if-changed")),
+			"Rest/Build.rs must declare a rerun-if-changed watch on \
+			 Knowledge.redb (Directives.Watch or cargo:rerun-if-changed)"
 		);
 	}
 
@@ -796,16 +801,27 @@ mod Requirements_Test {
 		)
 		.unwrap_or_default();
 
+		let Cfg = std::fs::read_to_string(
+			Root.join("Element/Mountain/Configuration/Build/Cfg.rs"),
+		)
+		.unwrap_or_default();
+
 		assert!(
 			!Build.contains("LAND_COMPOSITION"),
 			"Mountain/Build.rs must not read LAND_COMPOSITION: the Selection \
 			 record is the input"
 		);
 
+		// The cfg emitter lives in `Build/Cfg.rs` (called from the ordered
+		// pipeline in `Build.rs`) and delegates to `Build::Emit` (the
+		// `Cfg_Flags_From` query over the rails).
 		assert!(
-			Build.contains("Cfg_Flags_From"),
-			"Mountain/Build.rs must emit cfg from rails via \
-			 Store::Emit::Cfg_Flags_From"
+			Build.contains("EmitCfgFlags")
+				&& (Cfg.contains("Emit_Cfg_Flags")
+					|| Cfg.contains("Cfg_Flags_From")),
+			"Mountain must emit cfg from rails via the store query \
+			 (Cfg::EmitCfgFlags -> Build::Emit::Emit_Cfg_Flags / \
+			 Cfg_Flags_From)"
 		);
 	}
 
