@@ -221,64 +221,131 @@ Emit_Registry!(
 
 Emit_Registry!(Emit_Menu_Registry, Menu, Menu_Registry, "Menus.rs");
 
-/// Declare a registry renderer: read `$Family` rows from `Knowledge` and render
-/// them with `$Render`, for the settlement loop below.
+/// Declare the expanded and template renderers for one registry: read
+/// `$Family` rows from `Knowledge`, render the expanded text with
+/// `$Expanded_Emit` (written into `Target`) and the unexpanded store+walker
+/// with `$Template_Emit` (written into `Generated/`).
 macro_rules! Render_Registry {
-	($Name:ident, $Family:ident, $Render:ident) => {
-		fn $Name(Knowledge:&Path) -> Result<String, String> {
+	(
+		$Expanded:ident,
+		$Template:ident,
+		$Family:ident,
+		$Expanded_Emit:ident,
+		$Template_Emit:ident
+	) => {
+		fn $Expanded(Knowledge:&Path) -> Result<String, String> {
 			let Rows = if Knowledge.is_file() {
 				Store::$Family::Read(Knowledge)?
 			} else {
 				Vec::new()
 			};
 
-			Store::Emit::$Render(&Rows)
+			Store::Emit::$Expanded_Emit(&Rows)
+		}
+
+		fn $Template(Knowledge:&Path) -> Result<String, String> {
+			let Rows = if Knowledge.is_file() {
+				Store::$Family::Read(Knowledge)?
+			} else {
+				Vec::new()
+			};
+
+			Store::Emit::$Template_Emit(&Rows)
 		}
 	};
 }
 
-Render_Registry!(Render_Command, Command, Command_Registry);
+Render_Registry!(
+	Render_Service,
+	Template_Service,
+	Service,
+	Service_Registry,
+	Service_Template
+);
 
-Render_Registry!(Render_Terminal, Terminal, Terminal_Registry);
+Render_Registry!(
+	Render_Boundary,
+	Template_Boundary,
+	Boundary,
+	Boundary_Registry,
+	Boundary_Template
+);
 
-Render_Registry!(Render_Service, Service, Service_Registry);
+Render_Registry!(
+	Render_Channel,
+	Template_Channel,
+	Channel,
+	Channel_Registry,
+	Channel_Template
+);
 
-Render_Registry!(Render_Boundary, Boundary, Boundary_Registry);
-
-Render_Registry!(Render_Channel, Channel, Channel_Registry);
-
-Render_Registry!(Render_Proxy, Proxy, Proxy_Registry);
+Render_Registry!(
+	Render_Proxy,
+	Template_Proxy,
+	Proxy,
+	Proxy_Registry,
+	Proxy_Template
+);
 
 Render_Registry!(
 	Render_ExtensionPoint,
+	Template_ExtensionPoint,
 	ExtensionPoint,
-	ExtensionPoint_Registry
+	ExtensionPoint_Registry,
+	ExtensionPoint_Template
 );
 
-Render_Registry!(Render_StateFamily, StateFamily, StateFamily_Registry);
+Render_Registry!(
+	Render_StateFamily,
+	Template_StateFamily,
+	StateFamily,
+	StateFamily_Registry,
+	StateFamily_Template
+);
 
-Render_Registry!(Render_Menu, Menu, Menu_Registry);
+Render_Registry!(
+	Render_Menu,
+	Template_Menu,
+	Menu,
+	Menu_Registry,
+	Menu_Template
+);
 
 type Registry_Render = fn(&Path) -> Result<String, String>;
 
+/// One settled registry: file name, expanded renderer, template renderer.
+type Registry_Spec = (&'static str, Registry_Render, Registry_Render);
+
 /// The registry files the settlement loop renders, folds and writes, in order.
-const REGISTRIES:&[(&str, Registry_Render)] = &[
-	("Commands.rs", Render_Command),
-	("Terminals.rs", Render_Terminal),
-	("Services.rs", Render_Service),
-	("Boundaries.rs", Render_Boundary),
-	("Channels.rs", Render_Channel),
-	("Proxies.rs", Render_Proxy),
-	("ExtensionPoints.rs", Render_ExtensionPoint),
-	("StateFamilies.rs", Render_StateFamily),
-	("Menus.rs", Render_Menu),
+const REGISTRIES:&[Registry_Spec] = &[
+	("Services.rs", Render_Service, Template_Service),
+	("Boundaries.rs", Render_Boundary, Template_Boundary),
+	("Channels.rs", Render_Channel, Template_Channel),
+	("Proxies.rs", Render_Proxy, Template_Proxy),
+	("ExtensionPoints.rs", Render_ExtensionPoint, Template_ExtensionPoint),
+	("StateFamilies.rs", Render_StateFamily, Template_StateFamily),
+	("Menus.rs", Render_Menu, Template_Menu),
 ];
 
+/// Write the expanded form into `Target` (`OUT_DIR/Expanded/<File>`): the
+/// final expansion the compiler builds from the template in `Generated/`.
+fn Write_Target(File:&str, Text:&str) -> Result<(), String> {
+	let Out_Dir = std::env::var("OUT_DIR")
+		.map_err(|_| "OUT_DIR is not set".to_string())?;
+
+	let Expanded = Path::new(&Out_Dir).join("Expanded");
+
+	Store::Emit::Out_At(&Expanded, File, Text).map(|_| ())
+}
+
 /// Fold, expand, fold the registry set until it settles: render every
-/// registry, fold each text back (parse + `COUNT`/`DIGEST` verification),
-/// build the settlement receipt from the folded digests, and repeat until two
-/// consecutive passes agree; then write the final texts into `Dir` (or
-/// `OUT_DIR`). Returns the number of passes the settlement took.
+/// registry's expanded text and its unexpanded store+walker template, fold the
+/// expanded text back (parse + `COUNT`/`DIGEST` verification), build the
+/// settlement receipt from the folded digests, and repeat until two
+/// consecutive passes agree. Then write the template into `Dir` (`Generated/`),
+/// the expanded text into `Target` (`OUT_DIR/Expanded/`) and the receipt
+/// template into `Dir` (its expansion into `Target`). Returns the number of
+/// passes the settlement took.
 pub fn Settle_Registries(
 	Directives:&mut Build,
 
@@ -290,20 +357,26 @@ pub fn Settle_Registries(
 
 	let mut Previous:Option<Vec<(String, String)>> = None;
 
-	for Pass in 1..=8u32 {
-		let mut Texts:Vec<(String, String)> = Vec::new();
+	for Pass in 1..=8usize {
+		let mut Expanded:Vec<(String, String)> = Vec::new();
+
+		let mut Templates:Vec<(String, String)> = Vec::new();
 
 		let mut Files:Vec<(String, usize, String)> = Vec::new();
 
-		for (File, Render) in REGISTRIES {
+		for (File, Render, Template) in REGISTRIES {
 			let Text = Render(Knowledge)?;
 
 			let (Count, Digest, _Rows) = Store::Emit::Fold_Registry(&Text)
 				.map_err(|Each| format!("{File}: {Each}"))?;
 
+			let Walker = Template(Knowledge)?;
+
 			Files.push(((*File).to_string(), Count, Digest));
 
-			Texts.push(((*File).to_string(), Text));
+			Expanded.push(((*File).to_string(), Text));
+
+			Templates.push(((*File).to_string(), Walker));
 		}
 
 		let Receipt = Store::Emit::Settlement_Registry(&Files)?;
@@ -311,19 +384,27 @@ pub fn Settle_Registries(
 		Store::Emit::Fold_Registry(&Receipt)
 			.map_err(|Each| format!("Settlement.rs: {Each}"))?;
 
-		Texts.push(("Settlement.rs".to_string(), Receipt));
+		let Receipt_Template = Store::Emit::Settlement_Template(&Files)?;
+
+		Expanded.push(("Settlement.rs".to_string(), Receipt));
+
+		Templates.push(("Settlement.rs".to_string(), Receipt_Template));
 
 		match &Previous {
-			Some(Each) if *Each == Texts => {
-				for (File, Text) in &Texts {
+			Some(Each) if *Each == Expanded => {
+				for (File, Text) in &Templates {
 					Write(File, Text, Dir)?;
+				}
+
+				for (File, Text) in &Expanded {
+					Write_Target(File, Text)?;
 				}
 
 				return Ok(Pass);
 			},
 
 			_ => {
-				Previous = Some(Texts);
+				Previous = Some(Expanded);
 			},
 		}
 	}
