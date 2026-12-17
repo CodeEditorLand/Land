@@ -651,7 +651,7 @@ fn the_chain_declares_from_the_facts() {
 	);
 
 	for Cap in Capabilities.iter().filter(|Each| Each.Compiled) {
-		let Flag = format!("land_cap_{}", Cap.Feature);
+		let Flag = Backplane::Cfg::Capability_Name(&Cap.Feature);
 
 		assert!(
 			Subscriptions
