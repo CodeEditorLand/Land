@@ -132,3 +132,71 @@ fn two_service_rows_sharing_an_id_derive_two_boundaries() {
 
 	assert!(Bad.is_empty(), "boundary checks must pass: {Bad:?}");
 }
+
+#[test]
+fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
+	let Fixture = Fixture::New("symbol");
+
+	let Store = Fixture.Store();
+
+	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+		.expect("writes capabilities");
+
+	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+		.expect("writes compositions");
+
+	Store::Route::Write(&Store, &Store::Route::Defaults())
+		.expect("writes routes");
+
+	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+		.expect("writes selections");
+
+	let Module = "vs/platform/agentHost/node/agentHostStateManager.ts";
+
+	Store::Service::Write(
+		&Store,
+		&[Row("agentHostStateManager", "IAgentHostStateManager", Module)],
+	)
+	.expect("writes services");
+
+	Store::Schema::Write(
+		&Store,
+		&[Store::Schema::Type {
+			Id:format!("{Module}#AgentHostStateManager"),
+
+			Kind:String::from("class"),
+
+			Name:String::from("AgentHostStateManager"),
+
+			Module:String::from(Module),
+
+			Line:Some(375),
+
+			SourceSha256:None,
+
+			Side:String::from("node"),
+
+			Extends:Vec::new(),
+
+			Members:Vec::new(),
+
+			Holes:Vec::new(),
+
+			Derivation:String::from("test"),
+		}],
+	)
+	.expect("writes schemas");
+
+	let Derived = Store::Boundary::Derive(&Store).expect("derives boundaries");
+
+	let Boundary = Derived
+		.iter()
+		.find(|Each| Each.Service == format!("agentHostStateManager@{Module}"))
+		.expect("the service has a boundary");
+
+	assert_eq!(
+		Boundary.Schemas,
+		vec![format!("{Module}#AgentHostStateManager")],
+		"a service whose symbol is `I<Class>` attaches the `<Class>` schema"
+	);
+}

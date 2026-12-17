@@ -82,8 +82,25 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			.map(|Each| Each.Id.clone())
 			.collect();
 
-		let Own_Schemas:Vec<&crate::Schema::Type> =
-			Schemas.iter().filter(|Each| Each.Name == Service.Symbol).collect();
+		let Stripped = Service.Symbol.strip_prefix('I').filter(|Rest| {
+			Rest
+				.chars()
+				.next()
+				.map(|Each| Each.is_uppercase())
+				.unwrap_or(false)
+		});
+
+		let Own_Schemas:Vec<&crate::Schema::Type> = Schemas
+			.iter()
+			.filter(|Each| {
+				Each.Name == Service.Symbol
+					|| match Stripped {
+						Some(Rest) => Each.Name == Rest,
+
+						None => false,
+					}
+			})
+			.collect();
 
 		let Holes:usize = Own_Schemas.iter().map(|Each| Each.Holes.len()).sum();
 
