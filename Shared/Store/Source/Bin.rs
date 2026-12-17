@@ -51,6 +51,8 @@ fn main() {
 
 		Some("plans") => Plans(&Arguments),
 
+		Some("plan-show") => Plan_Show(&Arguments),
+
 		Some("hosts") => Hosts(&Arguments),
 
 		Some("host") => Host(&Arguments),
@@ -126,6 +128,8 @@ fn Usage() -> ! {
 	eprintln!("store plan <store> <id> <file> <revision> [derivation]");
 
 	eprintln!("store plans <store>");
+
+	eprintln!("store plan-show <store> <id>");
 
 	eprintln!("store hosts <store>");
 
@@ -808,6 +812,44 @@ fn Route(Arguments:&[String]) {
 		&Store::Route::Defaults(),
 	) {
 		Ok(Count) => println!("route\t{Count} record(s) written"),
+
+		Err(Why) => {
+			Backplane::Fatal!("store: {Why}", 1);
+		},
+	}
+}
+
+/// Print one plan row: its metadata and its text (`store plan-show <store>
+/// <id>`).
+fn Plan_Show(Arguments:&[String]) {
+	if Arguments.len() < 3 {
+		Usage();
+	}
+
+	let Id = &Arguments[2];
+
+	match Store::Plan::Read(std::path::Path::new(&Arguments[1])) {
+		Ok(Rows) => {
+			match Rows.into_iter().find(|Each| &Each.Id == Id) {
+				Some(Each) => {
+					println!("id\t{}", Each.Id);
+
+					println!("schema\t{}", Each.Schema);
+
+					println!("revision\t{}", Each.Revision);
+
+					println!("digest\t{}", Each.Digest);
+
+					println!("derivation\t{}", Each.Derivation);
+
+					println!("{}", Each.Text);
+				},
+
+				None => {
+					Backplane::Fatal!("store: no plan `{Id}`", 1);
+				},
+			}
+		},
 
 		Err(Why) => {
 			Backplane::Fatal!("store: {Why}", 1);
