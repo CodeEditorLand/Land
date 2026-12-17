@@ -157,7 +157,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			"Mountain",
 			"ExitCode",
 			"Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/\
-			 NativeHost/Exit.rs:22",
+			 NativeHost/Exit.rs:29",
 			"n",
 			Steps,
 		),
