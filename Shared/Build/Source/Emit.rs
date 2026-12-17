@@ -88,28 +88,42 @@ fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
 	}
 }
 
-/// Emit the command registry from the stored command rows.
-pub fn Emit_Command_Registry(
-	Directives:&mut Build,
+/// Declare an `Emit_<Family>_Registry` writer: read `$Family` rows from the
+/// store, render them with `$Render`, and write `$File` into `Dir` (or
+/// `OUT_DIR`). The store is watched so a changed `Knowledge.redb` re-runs the
+/// build script.
+macro_rules! Emit_Registry {
+	($Name:ident, $Family:ident, $Render:ident, $File:literal) => {
+		pub fn $Name(
+			Directives:&mut Build,
 
-	Knowledge:&Path,
+			Knowledge:&Path,
 
-	Dir:Option<&Path>,
-) -> Result<(), String> {
-	Directives.Watch(&Knowledge.to_string_lossy());
+			Dir:Option<&Path>,
+		) -> Result<(), String> {
+			Directives.Watch(&Knowledge.to_string_lossy());
 
-	let Rows = if Knowledge.is_file() {
-		Store::Command::Read(Knowledge)?
-	} else {
-		Vec::new()
+			let Rows = if Knowledge.is_file() {
+				Store::$Family::Read(Knowledge)?
+			} else {
+				Vec::new()
+			};
+
+			let Text = Store::Emit::$Render(&Rows)?;
+
+			Write($File, &Text, Dir)?;
+
+			Ok(())
+		}
 	};
-
-	let Text = Store::Emit::Command_Registry(&Rows)?;
-
-	Write("Commands.rs", &Text, Dir)?;
-
-	Ok(())
 }
+
+Emit_Registry!(
+	Emit_Command_Registry,
+	Command,
+	Command_Registry,
+	"Commands.rs"
+);
 
 /// Emit the route registration from the stored route rows and active rails.
 pub fn Emit_Route_Registration(
@@ -156,188 +170,165 @@ pub fn Emit_Route_Registration(
 	Ok(())
 }
 
-/// Emit the terminal registry from the stored terminal rows.
-pub fn Emit_Terminals(
-	Directives:&mut Build,
+Emit_Registry!(
+	Emit_Terminals,
+	Terminal,
+	Terminal_Registry,
+	"Terminals.rs"
+);
 
-	Knowledge:&Path,
+Emit_Registry!(
+	Emit_Service_Registry,
+	Service,
+	Service_Registry,
+	"Services.rs"
+);
 
-	Dir:Option<&Path>,
-) -> Result<(), String> {
-	Directives.Watch(&Knowledge.to_string_lossy());
+Emit_Registry!(
+	Emit_Boundary_Registry,
+	Boundary,
+	Boundary_Registry,
+	"Boundaries.rs"
+);
 
-	let Rows = if Knowledge.is_file() {
-		Store::Terminal::Read(Knowledge)?
-	} else {
-		Vec::new()
+Emit_Registry!(
+	Emit_Channel_Registry,
+	Channel,
+	Channel_Registry,
+	"Channels.rs"
+);
+
+Emit_Registry!(
+	Emit_Proxy_Registry,
+	Proxy,
+	Proxy_Registry,
+	"Proxies.rs"
+);
+
+Emit_Registry!(
+	Emit_ExtensionPoint_Registry,
+	ExtensionPoint,
+	ExtensionPoint_Registry,
+	"ExtensionPoints.rs"
+);
+
+Emit_Registry!(
+	Emit_StateFamily_Registry,
+	StateFamily,
+	StateFamily_Registry,
+	"StateFamilies.rs"
+);
+
+Emit_Registry!(Emit_Menu_Registry, Menu, Menu_Registry, "Menus.rs");
+
+/// Declare a registry renderer: read `$Family` rows from `Knowledge` and render
+/// them with `$Render`, for the settlement loop below.
+macro_rules! Render_Registry {
+	($Name:ident, $Family:ident, $Render:ident) => {
+		fn $Name(Knowledge:&Path) -> Result<String, String> {
+			let Rows = if Knowledge.is_file() {
+				Store::$Family::Read(Knowledge)?
+			} else {
+				Vec::new()
+			};
+
+			Store::Emit::$Render(&Rows)
+		}
 	};
-
-	let Text = Store::Emit::Terminal_Registry(&Rows)?;
-
-	Write("Terminals.rs", &Text, Dir)?;
-
-	Ok(())
 }
 
-/// Emit the service registry from the stored service rows.
-pub fn Emit_Service_Registry(
+Render_Registry!(Render_Command, Command, Command_Registry);
+
+Render_Registry!(Render_Terminal, Terminal, Terminal_Registry);
+
+Render_Registry!(Render_Service, Service, Service_Registry);
+
+Render_Registry!(Render_Boundary, Boundary, Boundary_Registry);
+
+Render_Registry!(Render_Channel, Channel, Channel_Registry);
+
+Render_Registry!(Render_Proxy, Proxy, Proxy_Registry);
+
+Render_Registry!(
+	Render_ExtensionPoint,
+	ExtensionPoint,
+	ExtensionPoint_Registry
+);
+
+Render_Registry!(Render_StateFamily, StateFamily, StateFamily_Registry);
+
+Render_Registry!(Render_Menu, Menu, Menu_Registry);
+
+type Registry_Render = fn(&Path) -> Result<String, String>;
+
+/// The registry files the settlement loop renders, folds and writes, in order.
+const REGISTRIES:&[(&str, Registry_Render)] = &[
+	("Commands.rs", Render_Command),
+	("Terminals.rs", Render_Terminal),
+	("Services.rs", Render_Service),
+	("Boundaries.rs", Render_Boundary),
+	("Channels.rs", Render_Channel),
+	("Proxies.rs", Render_Proxy),
+	("ExtensionPoints.rs", Render_ExtensionPoint),
+	("StateFamilies.rs", Render_StateFamily),
+	("Menus.rs", Render_Menu),
+];
+
+/// Fold, expand, fold the registry set until it settles: render every
+/// registry, fold each text back (parse + `COUNT`/`DIGEST` verification),
+/// build the settlement receipt from the folded digests, and repeat until two
+/// consecutive passes agree; then write the final texts into `Dir` (or
+/// `OUT_DIR`). Returns the number of passes the settlement took.
+pub fn Settle_Registries(
 	Directives:&mut Build,
 
 	Knowledge:&Path,
 
 	Dir:Option<&Path>,
-) -> Result<(), String> {
+) -> Result<usize, String> {
 	Directives.Watch(&Knowledge.to_string_lossy());
 
-	let Rows = if Knowledge.is_file() {
-		Store::Service::Read(Knowledge)?
-	} else {
-		Vec::new()
-	};
+	let mut Previous:Option<Vec<(String, String)>> = None;
 
-	let Text = Store::Emit::Service_Registry(&Rows)?;
+	for Pass in 1..=8u32 {
+		let mut Texts:Vec<(String, String)> = Vec::new();
 
-	Write("Services.rs", &Text, Dir)?;
+		let mut Files:Vec<(String, usize, String)> = Vec::new();
 
-	Ok(())
-}
+		for (File, Render) in REGISTRIES {
+			let Text = Render(Knowledge)?;
 
-/// Emit the boundary registry from the stored boundary rows.
-pub fn Emit_Boundary_Registry(
-	Directives:&mut Build,
+			let (Count, Digest, _Rows) = Store::Emit::Fold_Registry(&Text)
+				.map_err(|Each| format!("{File}: {Each}"))?;
 
-	Knowledge:&Path,
+			Files.push(((*File).to_string(), Count, Digest));
 
-	Dir:Option<&Path>,
-) -> Result<(), String> {
-	Directives.Watch(&Knowledge.to_string_lossy());
+			Texts.push(((*File).to_string(), Text));
+		}
 
-	let Rows = if Knowledge.is_file() {
-		Store::Boundary::Read(Knowledge)?
-	} else {
-		Vec::new()
-	};
+		let Receipt = Store::Emit::Settlement_Registry(&Files)?;
 
-	let Text = Store::Emit::Boundary_Registry(&Rows)?;
+		Store::Emit::Fold_Registry(&Receipt)
+			.map_err(|Each| format!("Settlement.rs: {Each}"))?;
 
-	Write("Boundaries.rs", &Text, Dir)?;
+		Texts.push(("Settlement.rs".to_string(), Receipt));
 
-	Ok(())
-}
+		match &Previous {
+			Some(Each) if *Each == Texts => {
+				for (File, Text) in &Texts {
+					Write(File, Text, Dir)?;
+				}
 
-/// Emit the channel registry from the stored channel rows.
-pub fn Emit_Channel_Registry(
-	Directives:&mut Build,
+				return Ok(Pass);
+			},
 
-	Knowledge:&Path,
+			_ => {
+				Previous = Some(Texts);
+			},
+		}
+	}
 
-	Dir:Option<&Path>,
-) -> Result<(), String> {
-	Directives.Watch(&Knowledge.to_string_lossy());
-
-	let Rows = if Knowledge.is_file() {
-		Store::Channel::Read(Knowledge)?
-	} else {
-		Vec::new()
-	};
-
-	let Text = Store::Emit::Channel_Registry(&Rows)?;
-
-	Write("Channels.rs", &Text, Dir)?;
-
-	Ok(())
-}
-
-/// Emit the proxy registry from the stored proxy rows.
-pub fn Emit_Proxy_Registry(
-	Directives:&mut Build,
-
-	Knowledge:&Path,
-
-	Dir:Option<&Path>,
-) -> Result<(), String> {
-	Directives.Watch(&Knowledge.to_string_lossy());
-
-	let Rows = if Knowledge.is_file() {
-		Store::Proxy::Read(Knowledge)?
-	} else {
-		Vec::new()
-	};
-
-	let Text = Store::Emit::Proxy_Registry(&Rows)?;
-
-	Write("Proxies.rs", &Text, Dir)?;
-
-	Ok(())
-}
-
-/// Emit the extension-point registry from the stored rows.
-pub fn Emit_ExtensionPoint_Registry(
-	Directives:&mut Build,
-
-	Knowledge:&Path,
-
-	Dir:Option<&Path>,
-) -> Result<(), String> {
-	Directives.Watch(&Knowledge.to_string_lossy());
-
-	let Rows = if Knowledge.is_file() {
-		Store::ExtensionPoint::Read(Knowledge)?
-	} else {
-		Vec::new()
-	};
-
-	let Text = Store::Emit::ExtensionPoint_Registry(&Rows)?;
-
-	Write("ExtensionPoints.rs", &Text, Dir)?;
-
-	Ok(())
-}
-
-/// Emit the state-family registry from the stored rows.
-pub fn Emit_StateFamily_Registry(
-	Directives:&mut Build,
-
-	Knowledge:&Path,
-
-	Dir:Option<&Path>,
-) -> Result<(), String> {
-	Directives.Watch(&Knowledge.to_string_lossy());
-
-	let Rows = if Knowledge.is_file() {
-		Store::StateFamily::Read(Knowledge)?
-	} else {
-		Vec::new()
-	};
-
-	let Text = Store::Emit::StateFamily_Registry(&Rows)?;
-
-	Write("StateFamilies.rs", &Text, Dir)?;
-
-	Ok(())
-}
-
-/// Emit the menu registry from the stored rows.
-pub fn Emit_Menu_Registry(
-	Directives:&mut Build,
-
-	Knowledge:&Path,
-
-	Dir:Option<&Path>,
-) -> Result<(), String> {
-	Directives.Watch(&Knowledge.to_string_lossy());
-
-	let Rows = if Knowledge.is_file() {
-		Store::Menu::Read(Knowledge)?
-	} else {
-		Vec::new()
-	};
-
-	let Text = Store::Emit::Menu_Registry(&Rows)?;
-
-	Write("Menus.rs", &Text, Dir)?;
-
-	Ok(())
+	Err("Generated registries did not settle in 8 passes".to_string())
 }
 
 /// Refuse when the store still waits for another Element's artefact.
