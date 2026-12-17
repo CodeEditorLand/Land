@@ -3,7 +3,7 @@
 # Store - Boundaries
 
 revision: `working-tree`
-digest: `66a03fc0d055eb79347da9cddac556f9a1030eba54952d5d09b75682272a6e02`
+digest: `364ff1f704b5f35d6a88b783c70d891f72768afeaa882d8bf195527265787b7f`
 
 | Service | Channels | Proxies | Schemas | Holes |
 |---|---|---|---|---:|
@@ -87,7 +87,7 @@ digest: `66a03fc0d055eb79347da9cddac556f9a1030eba54952d5d09b75682272a6e02`
 | `IExtensionStatusBarItemService@vs/workbench/api/browser/statusBarExtensionPoint.ts` | `[]` | `[]` | `["vs/workbench/api/browser/statusBarExtensionPoint.ts#IExtensionStatusBarItemService"]` | 0 |
 | `IExtensionStoragePaths@vs/workbench/api/common/extHostStoragePaths.ts` | `[]` | `[]` | `["vs/workbench/api/common/extHostStoragePaths.ts#IExtensionStoragePaths"]` | 0 |
 | `IExtensionStorageService@vs/platform/extensionManagement/common/extensionStorage.ts` | `[]` | `[]` | `["vs/platform/extensionManagement/common/extensionStorage.ts#IExtensionStorageService"]` | 0 |
-| `IExtensionTipsService@vs/platform/extensionManagement/common/extensionManagement.ts` | `[]` | `[]` | `["vs/platform/extensionManagement/common/extensionManagement.ts#IExtensionTipsService"]` | 0 |
+| `IExtensionTipsService@vs/platform/extensionManagement/common/extensionManagement.ts` | `["extensionTipsService"]` | `[]` | `["vs/platform/extensionManagement/common/extensionManagement.ts#IExtensionTipsService"]` | 0 |
 | `IExtensionsProfileScannerService@vs/platform/extensionManagement/common/extensionsProfileScannerService.ts` | `[]` | `[]` | `["vs/platform/extensionManagement/common/extensionsProfileScannerService.ts#IExtensionsProfileScannerService"]` | 0 |
 | `IExtensionsScannerService@vs/platform/extensionManagement/common/extensionsScannerService.ts` | `[]` | `[]` | `["vs/platform/extensionManagement/common/extensionsScannerService.ts#IExtensionsScannerService"]` | 0 |
 | `IFileDecorationsService@vs/workbench/services/decorations/common/decorations.ts` | `[]` | `[]` | `["vs/workbench/services/decorations/common/decorations.ts#IDecorationsService"]` | 0 |
@@ -112,7 +112,7 @@ digest: `66a03fc0d055eb79347da9cddac556f9a1030eba54952d5d09b75682272a6e02`
 | `IMcpElicitationService@vs/workbench/contrib/mcp/common/mcpTypes.ts` | `[]` | `[]` | `["vs/workbench/contrib/mcp/common/mcpTypes.ts#IMcpElicitationService"]` | 0 |
 | `IMcpGalleryManifestService@vs/platform/mcp/common/mcpGalleryManifest.ts` | `[]` | `[]` | `["vs/platform/mcp/common/mcpGalleryManifest.ts#IMcpGalleryManifestService"]` | 0 |
 | `IMcpGalleryService@vs/platform/mcp/common/mcpManagement.ts` | `[]` | `[]` | `["vs/platform/mcp/common/mcpManagement.ts#IMcpGalleryService"]` | 0 |
-| `IMcpManagementService@vs/platform/mcp/common/mcpManagement.ts` | `[]` | `[]` | `["vs/platform/mcp/common/mcpManagement.ts#IMcpManagementService"]` | 0 |
+| `IMcpManagementService@vs/platform/mcp/common/mcpManagement.ts` | `["mcpManagement"]` | `[]` | `["vs/platform/mcp/common/mcpManagement.ts#IMcpManagementService"]` | 0 |
 | `IMcpResourceScannerService@vs/platform/mcp/common/mcpResourceScannerService.ts` | `[]` | `[]` | `["vs/platform/mcp/common/mcpResourceScannerService.ts#IMcpResourceScannerService"]` | 0 |
 | `IMcpServerSampling@vs/workbench/contrib/mcp/common/mcpTypes.ts` | `[]` | `[]` | `["vs/workbench/contrib/mcp/common/mcpTypes.ts#IMcpSamplingService"]` | 0 |
 | `IMcpService@vs/workbench/contrib/mcp/common/mcpTypes.ts` | `[]` | `[]` | `["vs/workbench/contrib/mcp/common/mcpTypes.ts#IMcpService"]` | 0 |
@@ -137,9 +137,9 @@ digest: `66a03fc0d055eb79347da9cddac556f9a1030eba54952d5d09b75682272a6e02`
 | `IPromptsService@vs/workbench/contrib/chat/common/promptSyntax/service/promptsService.ts` | `[]` | `[]` | `["vs/workbench/contrib/chat/common/promptSyntax/service/promptsService.ts#IPromptsService"]` | 0 |
 | `IQuickDiffModelService@vs/workbench/contrib/scm/browser/quickDiffModel.ts` | `[]` | `[]` | `["vs/workbench/contrib/scm/browser/quickDiffModel.ts#IQuickDiffModelService"]` | 0 |
 | `IRemoteExtensionsScannerService@vs/platform/remote/common/remoteExtensionsScanner.ts` | `[]` | `[]` | `["vs/platform/remote/common/remoteExtensionsScanner.ts#IRemoteExtensionsScannerService"]` | 0 |
-| `IRemoteTunnelService@vs/platform/remoteTunnel/common/remoteTunnel.ts` | `[]` | `[]` | `["vs/platform/remoteTunnel/common/remoteTunnel.ts#IRemoteTunnelService"]` | 0 |
+| `IRemoteTunnelService@vs/platform/remoteTunnel/common/remoteTunnel.ts` | `["remoteTunnel"]` | `[]` | `["vs/platform/remoteTunnel/common/remoteTunnel.ts#IRemoteTunnelService"]` | 0 |
 | `IRemoteUserDataProfilesService@vs/workbench/services/userDataProfile/common/remoteUserDataProfiles.ts` | `[]` | `[]` | `["vs/workbench/services/userDataProfile/common/remoteUserDataProfiles.ts#IRemoteUserDataProfilesService"]` | 0 |
-| `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts` | `[]` | `[]` | `["vs/platform/webContentExtractor/common/webContentExtractor.ts#ISharedWebContentExtractorService"]` | 0 |
+| `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts` | `["sharedWebContentExtractor"]` | `[]` | `["vs/platform/webContentExtractor/common/webContentExtractor.ts#ISharedWebContentExtractorService"]` | 0 |
 | `ISplashStorageService@vs/workbench/contrib/splash/browser/splash.ts` | `[]` | `[]` | `["vs/workbench/contrib/splash/browser/splash.ts#ISplashStorageService"]` | 0 |
 | `ISuggestMemories@vs/editor/contrib/suggest/browser/suggestMemory.ts` | `[]` | `[]` | `["vs/editor/contrib/suggest/browser/suggestMemory.ts#ISuggestMemoryService"]` | 0 |
 | `ISymbolNavigationService@vs/editor/contrib/gotoSymbol/browser/symbolNavigation.ts` | `[]` | `[]` | `["vs/editor/contrib/gotoSymbol/browser/symbolNavigation.ts#ISymbolNavigationService"]` | 0 |
@@ -157,19 +157,19 @@ digest: `66a03fc0d055eb79347da9cddac556f9a1030eba54952d5d09b75682272a6e02`
 | `IUserDataProfileService@vs/workbench/services/userDataProfile/common/userDataProfile.ts` | `[]` | `[]` | `["vs/workbench/services/userDataProfile/common/userDataProfile.ts#IUserDataProfileService"]` | 0 |
 | `IUserDataProfileStorageService@vs/platform/userDataProfile/common/userDataProfileStorageService.ts` | `[]` | `[]` | `["vs/platform/userDataProfile/common/userDataProfileStorageService.ts#IUserDataProfileStorageService"]` | 0 |
 | `IUserDataProfilesService@vs/platform/userDataProfile/common/userDataProfile.ts` | `[]` | `[]` | `["vs/platform/userDataProfile/common/userDataProfile.ts#IUserDataProfilesService"]` | 0 |
-| `IUserDataSyncAccountService@vs/platform/userDataSync/common/userDataSyncAccount.ts` | `[]` | `[]` | `["vs/platform/userDataSync/common/userDataSyncAccount.ts#IUserDataSyncAccountService"]` | 0 |
+| `IUserDataSyncAccountService@vs/platform/userDataSync/common/userDataSyncAccount.ts` | `["userDataSyncAccount"]` | `[]` | `["vs/platform/userDataSync/common/userDataSyncAccount.ts#IUserDataSyncAccountService"]` | 0 |
 | `IUserDataSyncEnablementService@vs/platform/userDataSync/common/userDataSync.ts` | `[]` | `[]` | `["vs/platform/userDataSync/common/userDataSync.ts#IUserDataSyncEnablementService"]` | 0 |
 | `IUserDataSyncLocalStoreService@vs/platform/userDataSync/common/userDataSync.ts` | `[]` | `[]` | `["vs/platform/userDataSync/common/userDataSync.ts#IUserDataSyncLocalStoreService"]` | 0 |
 | `IUserDataSyncLogService@vs/platform/userDataSync/common/userDataSync.ts` | `[]` | `[]` | `["vs/platform/userDataSync/common/userDataSync.ts#IUserDataSyncLogService"]` | 0 |
-| `IUserDataSyncMachinesService@vs/platform/userDataSync/common/userDataSyncMachines.ts` | `[]` | `[]` | `["vs/platform/userDataSync/common/userDataSyncMachines.ts#IUserDataSyncMachinesService"]` | 0 |
+| `IUserDataSyncMachinesService@vs/platform/userDataSync/common/userDataSyncMachines.ts` | `["userDataSyncMachines"]` | `[]` | `["vs/platform/userDataSync/common/userDataSyncMachines.ts#IUserDataSyncMachinesService"]` | 0 |
 | `IUserDataSyncResourceProviderService@vs/platform/userDataSync/common/userDataSync.ts` | `["IUserDataSyncResourceProviderService"]` | `[]` | `["vs/platform/userDataSync/common/userDataSync.ts#IUserDataSyncResourceProviderService"]` | 0 |
-| `IUserDataSyncService@vs/platform/userDataSync/common/userDataSync.ts` | `[]` | `[]` | `["vs/platform/userDataSync/common/userDataSync.ts#IUserDataSyncService"]` | 0 |
-| `IUserDataSyncStoreManagementService@vs/platform/userDataSync/common/userDataSync.ts` | `[]` | `[]` | `["vs/platform/userDataSync/common/userDataSync.ts#IUserDataSyncStoreManagementService"]` | 0 |
+| `IUserDataSyncService@vs/platform/userDataSync/common/userDataSync.ts` | `["userDataSync"]` | `[]` | `["vs/platform/userDataSync/common/userDataSync.ts#IUserDataSyncService"]` | 0 |
+| `IUserDataSyncStoreManagementService@vs/platform/userDataSync/common/userDataSync.ts` | `["userDataSyncStoreManagement"]` | `[]` | `["vs/platform/userDataSync/common/userDataSync.ts#IUserDataSyncStoreManagementService"]` | 0 |
 | `IUserDataSyncStoreService@vs/platform/userDataSync/common/userDataSync.ts` | `[]` | `[]` | `["vs/platform/userDataSync/common/userDataSync.ts#IUserDataSyncStoreService"]` | 0 |
 | `IUserDataSyncUtilService@vs/platform/userDataSync/common/userDataSync.ts` | `[]` | `[]` | `["vs/platform/userDataSync/common/userDataSync.ts#IUserDataSyncUtilService"]` | 0 |
 | `IUserDataSyncWorkbenchService@vs/workbench/services/userDataSync/common/userDataSync.ts` | `[]` | `[]` | `["vs/workbench/services/userDataSync/common/userDataSync.ts#IUserDataSyncWorkbenchService"]` | 0 |
-| `IV8InspectProfilingService@vs/platform/profiling/common/profiling.ts` | `[]` | `[]` | `["vs/platform/profiling/common/profiling.ts#IV8InspectProfilingService"]` | 0 |
-| `IWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts` | `[]` | `[]` | `["vs/platform/webContentExtractor/common/webContentExtractor.ts#IWebContentExtractorService"]` | 0 |
+| `IV8InspectProfilingService@vs/platform/profiling/common/profiling.ts` | `["v8InspectProfiling"]` | `[]` | `["vs/platform/profiling/common/profiling.ts#IV8InspectProfilingService"]` | 0 |
+| `IWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts` | `["webContentExtractor"]` | `[]` | `["vs/platform/webContentExtractor/common/webContentExtractor.ts#IWebContentExtractorService"]` | 0 |
 | `IWebExtensionsScannerService@vs/workbench/services/extensionManagement/common/extensionManagement.ts` | `[]` | `[]` | `["vs/workbench/services/extensionManagement/common/extensionManagement.ts#IWebExtensionsScannerService"]` | 0 |
 | `IWebWorkerService@vs/platform/webWorker/browser/webWorkerService.ts` | `[]` | `[]` | `["vs/platform/webWorker/browser/webWorkerService.ts#IWebWorkerService"]` | 1 |
 | `IWorkspaceEditService@vs/editor/browser/services/bulkEditService.ts` | `[]` | `[]` | `["vs/editor/browser/services/bulkEditService.ts#IBulkEditService"]` | 0 |

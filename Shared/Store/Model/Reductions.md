@@ -3,18 +3,22 @@
 # Store - Reductions
 
 revision: `working-tree`
-digest: `5ce9ed9b92c9d3e2c7add03cbe247389cc3554420c0c2523764aca234a3ace09`
+digest: `91aea121e8d4cb28e7531e7dd968963c8098230a864ae42e88099645d4369f19`
 
 | Reducer | Seq | Output_Digest | Touches |
 |---|---:|---|---|
 | `Capability::Derive` | 1 | `11dd63dfebc996e1c33958568bd490902daa7612c30f7929f00777b74996cc99` | - |
 | `Check::Run` | 1 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | - |
+| `Check::Run` | 10 | `fd64136b44c9029d02eb85fa7971a55807b3163b489e9edec4b62c8975bf667d` | - |
+| `Check::Run` | 11 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | - |
 | `Check::Run` | 2 | `f6afaa1edd1ef2aadc206f863190df36227a4c66f4d8c5ac7c1974c009377d7d` | - |
 | `Check::Run` | 3 | `8f64707742773479f4ecf90a46f00c7c305856e229a594e051fb2438c504f8e3` | - |
 | `Check::Run` | 4 | `8809bd81eee0360a30268eeef6b3557d32104e7636a8d60128e9d311ad066cf9` | - |
 | `Check::Run` | 5 | `a0293d2b77072eb84e0b70eca7f55c9ffda3f91d8f9c36429d83576a3da4407a` | - |
 | `Check::Run` | 6 | `546ffe48ac535873cd0fecb9cd2150a163e455949f6ccf2b21f4e4ba1a1c3c44` | - |
 | `Check::Run` | 7 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | - |
+| `Check::Run` | 8 | `e6a6cebb1dba992a6e7b313630569d51f3a6f097bcb9f084f5ddb090212b182a` | - |
+| `Check::Run` | 9 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | - |
 | `Feature::Derive` | 1 | `91d982f459a1a32dd1f4d0e95991f51e274ac74c263055860ef95feec31cdca8` | - |
 | `Feature::Derive` | 2 | `3f96e5d5925f91edbc48a02827fdd43b05dd7b63cc9aaaabd02ccb1984de73af` | - |
 | `Feature::Derive` | 3 | `02a8e9063bf84310dd0961bf37f944924b42b7b4e1fa5a0a61ea461c300d5e77` | - |
@@ -55,6 +59,8 @@ digest: `5ce9ed9b92c9d3e2c7add03cbe247389cc3554420c0c2523764aca234a3ace09`
 | `Keys::Collect` | 4 | `d7411cac6dbc82313636cb7b0fea2d72d74c8a374d68af8e9d0035e4cac1bbe0` | - |
 | `Keys::Collect` | 40 | `ed9d0f545224aff9b480ab47d0bd7d79158f848e5de3aa9ee4ff8977e1e5776a` | - |
 | `Keys::Collect` | 41 | `d1b950211173b4fc49c7005e7bd2be7eb76a1ff503858b267ed849077d9d102f` | - |
+| `Keys::Collect` | 42 | `632286a775aacc73ce7291cdc1fac8924df2ad61700c78d6c9755f484ea892b8` | - |
+| `Keys::Collect` | 43 | `f206ed07c5e157ce46ce21ad31ec507c30adea49b75bba77438a4f7fd013ca5c` | - |
 | `Keys::Collect` | 5 | `a94567bd946d6ec15a770df3c8a976988a5ee8fd91b3e5f4b40b87df005db425` | - |
 | `Keys::Collect` | 6 | `53ed359a7433d024d65e30ce7e04c758552ab1d43001d6cba8edaf92cf1d9255` | - |
 | `Keys::Collect` | 7 | `2fc3e7969bd897d4a8d273bee42c71dd83f6fca6878e14588b98f9f95f8401cc` | - |
@@ -66,9 +72,12 @@ digest: `5ce9ed9b92c9d3e2c7add03cbe247389cc3554420c0c2523764aca234a3ace09`
 | `Position::Derive` | 2 | `6283759e7bd64701ee5044c3e76bc849a61aa78f90616e6e0b675b55a47a3a31` | - |
 | `Position::Derive` | 3 | `ed2bbc18428f2e5153ce9f79c8fe38b072ca8bb4810d65046a51a2c6e5a27c0a` | - |
 | `Position::Derive` | 4 | `85b7f4fa5cfc32692bd6b0cc3ffcd737c845225ed793f5dc1b9f1e6a92b72223` | - |
+| `Position::Derive` | 5 | `13329b80db60919cec06c6560a096d8a3a2c25edd0dc2f7ca3e3c61b7bddb1d0` | - |
+| `Position::Derive` | 6 | `e54d61aa3aee697b2bc6203e08296e72fedf5d16b7e9739f249995b9e40b5b81` | - |
 | `Procedure/Export` | 1 | `8c9550d96ed8c233b69995f352e92df86366e569b1e35a6baffaf9a701bdeb0e` | - |
 | `Procedure/Infer` | 1 | `9003fa5abdb32029c7a7a67ad0cafd6c68dd961c9e6fe40a604dd2a3ecbeb9f4` | - |
 | `Procedure/Infer` | 2 | `5b1dba71c871331363cd356fe29f7cbfb01f7f5446790cf4b067a9ba74235b3b` | - |
+| `Procedure/Substitute` | 1 | `c598d31c416084098483450f96cd6f4108c962714445b30057e7deab350ff19a` | - |
 | `Rail::Reduce` | 1 | `1fc9d2751f57df9eccb9ece19d54426ac1d9bbbc13c6cfd96ee23fd50168f393` | - |
 | `Rail::Reduce` | 2 | `a994d3ad938b8bbf520b1755f2e1d6551db5ac34b8f8260da55a8a5e1c1deaba` | - |
 | `Rail::Reduce` | 3 | `4eb8d2b806cbdec62c9a6b24a579b8ea47e35f0b842851252ba880d09644507d` | - |

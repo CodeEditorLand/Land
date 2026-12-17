@@ -3,14 +3,13 @@
 # Store - Steps
 
 revision: `working-tree`
-digest: `75cee0401190ad5f6ddc53b95174afc92ae90eb6d1ebc37ab509be1aeaf5c43a`
+digest: `b43419bda5b7285b79beb7ea1fe856dd15a562432a60c4463de008395064c353`
 
 | Id | Procedure | Profile | Input | Digest | Command | Gate | Outcome | Receipt |
 |---|---|---|---|---|---|---|---|---|
-| `Procedure/Infer/extract` | `Procedure/Infer` | `Infer` | `working-tree` | `7d4fe9a526728db72a6925990d28a86539c0225f7f5c36b68168514ce33e7971` | `Store::Keys::Collect` | fact tables readable | `Settled` | `infer-5b1dba71c871` |
-| `Procedure/Infer/lower` | `Procedure/Infer` | `Infer` | `working-tree` | `e4bcde32bf45a656a9c0eae905dbcd51bc1984e8e4e57375a4c4f4a83912a8be` | Derive::Run + Store::Plan::Ingest | plan Editor ingested | `Settled` | `infer-5b1dba71c871` |
-| `Procedure/Infer/parse` | `Procedure/Infer` | `Infer` | `working-tree` | `2ffb9f309c4e787a7e78d195a5d85f06d598bc6d0821fa12486df5ca320b69ba` | Rest facts | Rest facts exited 0 | `Settled` | `infer-5b1dba71c871` |
-| `Procedure/Infer/project` | `Procedure/Infer` | `Infer` | `working-tree` | `363271c65f3dc02e0ae87a7040024d8618b28ca556a6d4ca73d7b8d438f3216d` | Rest model | Rest model exited 0 | `Settled` | `infer-5b1dba71c871` |
-| `Procedure/Infer/scan` | `Procedure/Infer` | `Infer` | `working-tree` | `376e1a993006130bcd52639b7a9e5ab37dae68737768a0ff058c6423b49058bd` | Rest facts scan | upstream present | `Settled` | `infer-5b1dba71c871` |
-| `Procedure/Infer/settle` | `Procedure/Infer` | `Infer` | `working-tree` | `e67b8e141c956539e606d6e7d6de85e070e068d12348f40eec1b1bc6ff416e60` | `Infer::Settle` | `Every_Settled_Step_Has_A_Receipt` | `Settled` | `infer-5b1dba71c871` |
-| `Procedure/Infer/verify` | `Procedure/Infer` | `Infer` | `working-tree` | `7862fbc407f9888dfc2140f67e54d66144ec6ed51e28544c6928ac2a6f357020` | `Store::Check::Run` | 0 diagnostics | `Settled` | `infer-5b1dba71c871` |
+| `Procedure/Substitute/contract` | `Procedure/Substitute` | `Substitute` | `loggerService@vs/platform/log/common/log.ts` | `e792c08f6be262db6ba529da44bc5f5702a4ca92f5e6c6f0fdf81c9d7fda7572` | `Contract::Derive` | plan Editor present | `Settled` | `substitute-c598d31c4160` |
+| `Procedure/Substitute/lower` | `Procedure/Substitute` | `Substitute` | `loggerService@vs/platform/log/common/log.ts` | `21909ba94639e66f086331777f667e5ce843edd052d9f84d204ae05e9f3200a2` | `Lower::Provider` | contract present | `Settled` | `substitute-c598d31c4160` |
+| `Procedure/Substitute/resolve` | `Procedure/Substitute` | `Substitute` | `loggerService@vs/platform/log/common/log.ts` | `5c35affb8d5592b3080d79210b62fe050acd3333c25a222bec616ba23629c82d` | `Store::Service::Read` | service declared | `Settled` | `substitute-c598d31c4160` |
+| `Procedure/Substitute/settle` | `Procedure/Substitute` | `Substitute` | `loggerService@vs/platform/log/common/log.ts` | `a5dcc07b4e3a0b3369e1edde805ef5733b50fb3613a366d628c2655debaa74ea` | `Substitute::Settle` | `Every_Settled_Step_Has_A_Receipt` | `Settled` | `substitute-c598d31c4160` |
+| `Procedure/Substitute/verify` | `Procedure/Substitute` | `Substitute` | `loggerService@vs/platform/log/common/log.ts` | `7862fbc407f9888dfc2140f67e54d66144ec6ed51e28544c6928ac2a6f357020` | `Store::Check::Run` | 0 diagnostics | `Settled` | `substitute-c598d31c4160` |
+| `Procedure/Substitute/wire` | `Procedure/Substitute` | `Substitute` | `loggerService@vs/platform/log/common/log.ts` | `4fd11e8b57e224948b70cd6d9ae4b861c8cb1fba33e2a308125c5e677ac33d40` | `Channel::Reach` | channel reach present | `Settled` | `substitute-c598d31c4160` |
