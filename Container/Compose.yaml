@@ -2,7 +2,7 @@
 # Land Telemetry Stack
 # ---------------------------------------------------------------------------
 # Local OTLP collector + UI for the dual-pipe telemetry layer (PostHog +
-# OpenTelemetry). Mountain (Rust), Cocoon (Node), Wind / Sky / Output
+# OpenTelemetry). Mountain (Rust), Cocoon (Node), Wind / Sky
 # (browser + worker), and Build.sh all push spans to the Jaeger HTTP OTLP
 # port at 127.0.0.1:4318 when `OTLPEnabled=true` and `Disable=false`.
 #
@@ -32,7 +32,7 @@ services:
         container_name: Land-Jaeger
         restart: unless-stopped
         ports:
-            # OTLP HTTP - Land/Mountain, Cocoon, Sky, Wind, Output, Build.sh
+            # OTLP HTTP - Land/Mountain, Cocoon, Sky, Wind, Build.sh
             - "127.0.0.1:4318:4318"
             # OTLP gRPC - reserved for high-volume Rust sidecars
             - "127.0.0.1:4317:4317"
