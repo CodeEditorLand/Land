@@ -139,7 +139,7 @@ fn Usage() -> ! {
 
 	eprintln!("store hosts <store>");
 
-	eprintln!("store consumers <store>");
+	eprintln!("store consumers <store> [context]");
 
 	eprintln!("store consumer <store> <service>");
 
@@ -952,6 +952,17 @@ fn Consumers(Arguments:&[String]) {
 
 	match Store::Consumer::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
+			let Filter = Arguments.get(2).map(|Each| Each.as_str());
+
+			let Rows:Vec<&Store::Consumer::Type> = Rows
+				.iter()
+				.filter(|Each| match Filter {
+					Some(Context) => Each.Context == Context,
+
+					None => true,
+				})
+				.collect();
+
 			println!("{} consumer(s)", Rows.len());
 
 			let mut Context_Totals:BTreeMap<String, usize> =
