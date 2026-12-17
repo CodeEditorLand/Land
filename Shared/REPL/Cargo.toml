@@ -14,5 +14,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 FactoryMacro = { path = "../Factory/Macro" }
+Dev = { workspace = true }
+Report = { workspace = true }
 
 serde_json = { workspace = true }
