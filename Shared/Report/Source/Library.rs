@@ -298,7 +298,15 @@ pub fn Join(Record:&str, Fields:&[&str]) -> String {
 
 /// Render the structured boundary record:
 /// `error	<code>	<message-id>	<subject>	<detail>`.
-pub fn Error_Line(Code:&str, Message:&str, Subject:&str, Detail:&str) -> String {
+pub fn Error_Line(
+	Code:&str,
+
+	Message:&str,
+
+	Subject:&str,
+
+	Detail:&str,
+) -> String {
 	Join(Word::Error.Name(), &[Code, Message, Subject, Detail])
 }
 
@@ -307,6 +315,7 @@ pub fn Clean(Value:&str) -> String { Value.replace(['\t', '\n', '\r'], " ") }
 
 /// Validation for the error message standard.
 pub mod Message {
+
 	/// Check a message fragment: non-empty, one line, no trailing period, no
 	/// `FATAL:` or `Cannot X.` drift.
 	pub fn Check(Text:&str) -> Result<(), String> {
@@ -371,10 +380,9 @@ pub mod Message {
 			return Err(format!("message id `{Id}` has an empty word"));
 		}
 
-		if !Id
-			.chars()
-			.all(|Each| Each.is_ascii_lowercase() || Each.is_ascii_digit() || Each == '-')
-		{
+		if !Id.chars().all(|Each| {
+			Each.is_ascii_lowercase() || Each.is_ascii_digit() || Each == '-'
+		}) {
 			return Err(format!(
 				"message id `{Id}` must be lowercase kebab-case"
 			));

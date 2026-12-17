@@ -28,65 +28,65 @@ pub fn Digest_Of(Text:&str) -> String { ::Backplane::Digest_Of(Text) }
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Record {
 	/// The record word (`expanded`, `error`, `shape`, ...).
-	pub Word: Word,
+	pub Word:Word,
 
 	/// The shape or atom name.
-	pub Shape: String,
+	pub Shape:String,
 
 	/// The stable declaration-order shape ID (0 for an atom).
-	pub ID: u16,
+	pub ID:u16,
 
 	/// The authored call-site path and position.
-	pub Here: String,
+	pub Here:String,
 
 	/// The emitted location, when one exists.
-	pub There: String,
+	pub There:String,
 
 	/// The provider/origin that supplied a bound value, when one exists.
-	pub Origin: String,
+	pub Origin:String,
 
 	/// Digest of the expansion input.
-	pub Input: String,
+	pub Input:String,
 
 	/// Digest of the expansion output.
-	pub Output: String,
+	pub Output:String,
 }
 
 impl Record {
 	/// Build one expansion record.
 	pub fn New(
-		Word: Word,
+		Word:Word,
 
-		Shape: &str,
+		Shape:&str,
 
-		ID: u16,
+		ID:u16,
 
-		Here: &str,
+		Here:&str,
 
-		There: &str,
+		There:&str,
 
-		Origin: &str,
+		Origin:&str,
 
-		Input: &str,
+		Input:&str,
 
-		Output: &str,
+		Output:&str,
 	) -> Self {
 		Self {
 			Word,
 
-			Shape: Shape.to_string(),
+			Shape:Shape.to_string(),
 
 			ID,
 
-			Here: Here.to_string(),
+			Here:Here.to_string(),
 
-			There: There.to_string(),
+			There:There.to_string(),
 
-			Origin: Origin.to_string(),
+			Origin:Origin.to_string(),
 
-			Input: Input.to_string(),
+			Input:Input.to_string(),
 
-			Output: Output.to_string(),
+			Output:Output.to_string(),
 		}
 	}
 
@@ -112,7 +112,6 @@ impl Record {
 
 		::Report::Join(
 			self.Word.Name(),
-
 			&[
 				&self.Shape,
 				&ID,
@@ -130,7 +129,7 @@ impl Record {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Manifest {
 	/// Records in emission order.
-	pub Entries: Vec<Record>,
+	pub Entries:Vec<Record>,
 }
 
 impl Manifest {

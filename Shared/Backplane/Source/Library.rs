@@ -179,7 +179,10 @@ impl Node {
 	/// Check that the node has a non-empty name without key delimiters.
 	pub fn Check(&self) -> Result<(), String> {
 		if self.Name().is_empty() {
-			return Err(format!("backplane node of kind `{}` has no name", self.Kind()));
+			return Err(format!(
+				"backplane node of kind `{}` has no name",
+				self.Kind()
+			));
 		}
 
 		let Name = self.Name();
@@ -196,7 +199,8 @@ impl Node {
 			|| Name.contains(char::from(13))
 		{
 			return Err(format!(
-				"backplane node of kind `{}` contains a tab, newline or carriage return",
+				"backplane node of kind `{}` contains a tab, newline or \
+				 carriage return",
 				self.Kind()
 			));
 		}
@@ -216,28 +220,51 @@ impl Node {
 
 		match Kind {
 			"material" => Some(Node::Material(Name)),
+
 			"provider" => Some(Node::Provider(Name)),
+
 			"operation" => Some(Node::Operation(Name)),
+
 			"assembly" => Some(Node::Assembly(Name)),
+
 			"cell" => Some(Node::Cell(Name)),
+
 			"rail" => Some(Node::Rail(Name)),
+
 			"report" => Some(Node::Report(Name)),
+
 			"evidence" => Some(Node::Evidence(Name)),
+
 			"machine" => Some(Node::Machine(Name)),
+
 			"cue" => Some(Node::Cue(Name)),
+
 			"guard" => Some(Node::Guard(Name)),
+
 			"activation" => Some(Node::Activation(Name)),
+
 			"invocation" => Some(Node::Invocation(Name)),
+
 			"receipt" => Some(Node::Receipt(Name)),
+
 			"parameter" => Some(Node::Parameter(Name)),
+
 			"binding" => Some(Node::Binding(Name)),
+
 			"check" => Some(Node::Check(Name)),
+
 			"capability" => Some(Node::Capability(Name)),
+
 			"composition" => Some(Node::Composition(Name)),
+
 			"route" => Some(Node::Route(Name)),
+
 			"manifest" => Some(Node::Manifest(Name)),
+
 			"error" => Some(Node::Error(Name)),
+
 			"telemetry" => Some(Node::Telemetry(Name)),
+
 			_ => None,
 		}
 	}
@@ -325,22 +352,39 @@ impl Edge {
 	pub fn Parse(Name:&str) -> Option<Self> {
 		match Name {
 			"requires" => Some(Edge::Requires),
+
 			"provides" => Some(Edge::Provides),
+
 			"binds" => Some(Edge::Binds),
+
 			"activates" => Some(Edge::Activates),
+
 			"guards" => Some(Edge::Guards),
+
 			"protects" => Some(Edge::Protects),
+
 			"uses" => Some(Edge::Uses),
+
 			"subscribes" => Some(Edge::Subscribes),
+
 			"emits" => Some(Edge::Emits),
+
 			"derives" => Some(Edge::Derives),
+
 			"evidences" => Some(Edge::Evidences),
+
 			"owns" => Some(Edge::Owns),
+
 			"borrows" => Some(Edge::Borrows),
+
 			"selects" => Some(Edge::Selects),
+
 			"includes" => Some(Edge::Includes),
+
 			"excludes" => Some(Edge::Excludes),
+
 			"reconciles" => Some(Edge::Reconciles),
+
 			_ => None,
 		}
 	}
@@ -373,18 +417,20 @@ impl Edge {
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Connection {
 	/// The source node.
-	pub From: Node,
+	pub From:Node,
 
 	/// The edge kind.
-	pub Edge: Edge,
+	pub Edge:Edge,
 
 	/// The destination node.
-	pub To: Node,
+	pub To:Node,
 }
 
 impl Connection {
 	/// Build one connection.
-	pub fn New(From:Node, Edge:Edge, To:Node) -> Self { Self { From, Edge, To } }
+	pub fn New(From:Node, Edge:Edge, To:Node) -> Self {
+		Self { From, Edge, To }
+	}
 
 	/// The canonical key used for ordering and hashing.
 	pub fn Key(&self) -> String {
@@ -439,18 +485,22 @@ pub enum Fold_Error {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Backplane {
 	/// Every node, sorted by canonical key.
-	pub Nodes: Vec<Node>,
+	pub Nodes:Vec<Node>,
 
 	/// Every connection, sorted by canonical key.
-	pub Connections: Vec<Connection>,
+	pub Connections:Vec<Connection>,
 
 	/// The digest of the canonical graph text.
-	pub Digest: Digest,
+	pub Digest:Digest,
 }
 
 impl Backplane {
 	/// Build and fold a graph. Order of inputs does not change the output.
-	pub fn Fold(Nodes:Vec<Node>, Connections:Vec<Connection>) -> Result<Self, Fold_Error> {
+	pub fn Fold(
+		Nodes:Vec<Node>,
+
+		Connections:Vec<Connection>,
+	) -> Result<Self, Fold_Error> {
 		let mut Nodes = Nodes;
 
 		Nodes.sort_by_key(|Each| Each.Key());
@@ -501,9 +551,9 @@ impl Backplane {
 				continue;
 			}
 
-			let (Tag, Body) = Line.split_once(char::from(9)).ok_or_else(|| {
-				Fold_Error::Malformed(Line.to_string())
-			})?;
+			let (Tag, Body) = Line
+				.split_once(char::from(9))
+				.ok_or_else(|| Fold_Error::Malformed(Line.to_string()))?;
 
 			match Tag {
 				"node" => {
@@ -515,9 +565,10 @@ impl Backplane {
 				},
 
 				"edge" => {
-					let Connection = Connection::Parse(Body).ok_or_else(|| {
-						Fold_Error::Malformed(Line.to_string())
-					})?;
+					let Connection =
+						Connection::Parse(Body).ok_or_else(|| {
+							Fold_Error::Malformed(Line.to_string())
+						})?;
 
 					Connections.push(Connection);
 				},
@@ -530,13 +581,17 @@ impl Backplane {
 	}
 
 	/// Whether a node is present.
-	pub fn Has(&self, Node:&Node) -> bool { self.Nodes.iter().any(|Each| Each == Node) }
+	pub fn Has(&self, Node:&Node) -> bool {
+		self.Nodes.iter().any(|Each| Each == Node)
+	}
 
 	/// The canonical graph text that the digest covers.
 	pub fn Text(&self) -> String { Canonical(&self.Nodes, &self.Connections) }
 
 	/// Whether the stored digest matches the canonical graph text.
-	pub fn Check_Digest(&self) -> bool { self.Digest == Digest_Of(&self.Text()) }
+	pub fn Check_Digest(&self) -> bool {
+		self.Digest == Digest_Of(&self.Text())
+	}
 
 	/// Every connection whose source is the node.
 	pub fn Out(&self, Node:&Node) -> Vec<&Connection> {
@@ -597,13 +652,13 @@ impl Backplane {
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Port {
 	/// The port name.
-	pub Name: String,
+	pub Name:String,
 
 	/// The direction from the cell's point of view.
-	pub Direction: Port_Direction,
+	pub Direction:Port_Direction,
 
 	/// What the port carries.
-	pub Kind: Port_Kind,
+	pub Kind:Port_Kind,
 }
 
 impl Port {
@@ -647,7 +702,9 @@ impl Port_Direction {
 	pub fn Name(self) -> &'static str {
 		match self {
 			Port_Direction::In => "in",
+
 			Port_Direction::Out => "out",
+
 			Port_Direction::InOut => "inout",
 		}
 	}
@@ -656,8 +713,11 @@ impl Port_Direction {
 	pub fn Parse(Name:&str) -> Option<Self> {
 		match Name {
 			"in" => Some(Port_Direction::In),
+
 			"out" => Some(Port_Direction::Out),
+
 			"inout" => Some(Port_Direction::InOut),
+
 			_ => None,
 		}
 	}
@@ -691,11 +751,17 @@ impl Port_Kind {
 	pub fn Name(self) -> &'static str {
 		match self {
 			Port_Kind::Fact => "fact",
+
 			Port_Kind::Token => "token",
+
 			Port_Kind::Env => "env",
+
 			Port_Kind::Path => "path",
+
 			Port_Kind::Attribute => "attribute",
+
 			Port_Kind::Error => "error",
+
 			Port_Kind::Telemetry => "telemetry",
 		}
 	}
@@ -704,12 +770,19 @@ impl Port_Kind {
 	pub fn Parse(Name:&str) -> Option<Self> {
 		match Name {
 			"fact" => Some(Port_Kind::Fact),
+
 			"token" => Some(Port_Kind::Token),
+
 			"env" => Some(Port_Kind::Env),
+
 			"path" => Some(Port_Kind::Path),
+
 			"attribute" => Some(Port_Kind::Attribute),
+
 			"error" => Some(Port_Kind::Error),
+
 			"telemetry" => Some(Port_Kind::Telemetry),
+
 			_ => None,
 		}
 	}
@@ -732,10 +805,10 @@ impl Port_Kind {
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Attribute {
 	/// The attribute name.
-	pub Name: String,
+	pub Name:String,
 
 	/// The attribute value.
-	pub Value: String,
+	pub Value:String,
 }
 
 impl Attribute {
@@ -758,7 +831,8 @@ impl Attribute {
 			|| self.Value.contains(char::from(13))
 		{
 			return Err(format!(
-				"cell attribute `{}` contains a tab, newline or carriage return",
+				"cell attribute `{}` contains a tab, newline or carriage \
+				 return",
 				self.Name
 			));
 		}
@@ -771,19 +845,19 @@ impl Attribute {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Cell {
 	/// Stable identity (usually an ARRT path or a manifest name).
-	pub Id: String,
+	pub Id:String,
 
 	/// Typed ports borrowed from the fabric.
-	pub Ports: Vec<Port>,
+	pub Ports:Vec<Port>,
 
 	/// Declarative attributes (cfg feature, policy, tags, gate, error code).
-	pub Attributes: Vec<Attribute>,
+	pub Attributes:Vec<Attribute>,
 
 	/// The forward template/body.
-	pub Body: String,
+	pub Body:String,
 
 	/// The emitted tokens/text/paths/cargo lines.
-	pub Bitstream: String,
+	pub Bitstream:String,
 }
 
 impl Cell {
@@ -791,9 +865,13 @@ impl Cell {
 	pub fn Empty(Id:&str) -> Self {
 		Self {
 			Id:Id.to_string(),
+
 			Ports:Vec::new(),
+
 			Attributes:Vec::new(),
+
 			Body:String::new(),
+
 			Bitstream:String::new(),
 		}
 	}
@@ -827,10 +905,7 @@ impl Cell {
 
 	/// Every port with the given direction, in canonical order.
 	pub fn Ports_Of(&self, Direction:Port_Direction) -> Vec<&Port> {
-		self.Ports
-			.iter()
-			.filter(|Each| Each.Direction == Direction)
-			.collect()
+		self.Ports.iter().filter(|Each| Each.Direction == Direction).collect()
 	}
 
 	/// The cell's attribute by name, if present.
@@ -870,7 +945,8 @@ impl Cell {
 
 			if Invalid(&Port.Name) {
 				return Err(format!(
-					"cell `{}` port `{}` contains a tab, newline or carriage return",
+					"cell `{}` port `{}` contains a tab, newline or carriage \
+					 return",
 					self.Id, Port.Name
 				));
 			}
@@ -895,7 +971,8 @@ impl Cell {
 
 			if Invalid(&Attribute.Name) || Invalid(&Attribute.Value) {
 				return Err(format!(
-					"cell `{}` attribute `{}` contains a tab, newline or carriage return",
+					"cell `{}` attribute `{}` contains a tab, newline or \
+					 carriage return",
 					self.Id, Attribute.Name
 				));
 			}
@@ -916,48 +993,79 @@ impl Cell {
 		let mut Text = String::new();
 
 		Text.push_str("cell");
+
 		Text.push(char::from(92));
+
 		Text.push('t');
+
 		Text.push_str(&self.Id);
+
 		Text.push(char::from(10));
 
 		for Port in &self.Ports {
 			Text.push_str("port");
+
 			Text.push(char::from(92));
+
 			Text.push('t');
+
 			Text.push_str(&Port.Name);
+
 			Text.push(char::from(92));
+
 			Text.push('t');
+
 			Text.push_str(&format!("{:?}", Port.Direction));
+
 			Text.push(char::from(92));
+
 			Text.push('t');
+
 			Text.push_str(&format!("{:?}", Port.Kind));
+
 			Text.push(char::from(92));
+
 			Text.push('n');
 		}
 
 		for Attribute in &self.Attributes {
 			Text.push_str("attr");
+
 			Text.push(char::from(92));
+
 			Text.push('t');
+
 			Text.push_str(&Attribute.Name);
+
 			Text.push(char::from(92));
+
 			Text.push('t');
+
 			Text.push_str(&Attribute.Value);
+
 			Text.push(char::from(92));
+
 			Text.push('n');
 		}
 
 		Text.push_str("body");
+
 		Text.push(char::from(92));
+
 		Text.push('t');
+
 		Text.push_str(&self.Body);
+
 		Text.push(char::from(10));
 
 		Text.push_str("bitstream");
+
 		Text.push(char::from(92));
+
 		Text.push('t');
+
 		Text.push_str(&self.Bitstream);
+
 		Text.push(char::from(10));
 
 		Text
@@ -1035,7 +1143,8 @@ fn Find_Cycle(Nodes:&[Node], Connections:&[Connection]) -> Option<Vec<String>> {
 
 	for Node in Adjacency.keys() {
 		if Colour.get(Node).copied().unwrap_or(0) == 0 {
-			if let Some(Cycle) = Visit(Node, &Adjacency, &mut Colour, &mut Path) {
+			if let Some(Cycle) = Visit(Node, &Adjacency, &mut Colour, &mut Path)
+			{
 				return Some(Cycle);
 			}
 		}
@@ -1061,7 +1170,10 @@ fn Visit(
 		for Target in Next {
 			match Colour.get(Target).copied().unwrap_or(0) {
 				1 => {
-					let Start = Path.iter().position(|Each| Each == Target).unwrap_or(0);
+					let Start = Path
+						.iter()
+						.position(|Each| Each == Target)
+						.unwrap_or(0);
 
 					let mut Cycle = Path[Start..].to_vec();
 
@@ -1071,7 +1183,8 @@ fn Visit(
 				},
 
 				0 => {
-					if let Some(Cycle) = Visit(Target, Adjacency, Colour, Path) {
+					if let Some(Cycle) = Visit(Target, Adjacency, Colour, Path)
+					{
 						return Some(Cycle);
 					}
 				},

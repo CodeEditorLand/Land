@@ -24,7 +24,7 @@ use std::collections::BTreeMap;
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Cfg {
 	/// Names mapped to an optional value (`None` means the flag is set bare).
-	pub Flags: BTreeMap<String, Option<String>>,
+	pub Flags:BTreeMap<String, Option<String>>,
 }
 
 impl Cfg {
@@ -109,7 +109,9 @@ impl Cfg {
 
 		for (Name, Value) in &self.Flags {
 			match Value {
-				Some(Value) => Out.push(format!("cargo:rustc-cfg={Name}=\"{Value}\"")),
+				Some(Value) => {
+					Out.push(format!("cargo:rustc-cfg={Name}=\"{Value}\""))
+				},
 
 				None => Out.push(format!("cargo:rustc-cfg={Name}")),
 			}
@@ -158,11 +160,8 @@ impl Cfg {
 
 	/// Render the `cargo:rustc-check-cfg=cfg(...)` declarations for the set.
 	pub fn Check(&self) -> Vec<String> {
-		let Names:Vec<String> = self
-			.Flags
-			.keys()
-			.map(|Each| format!("cfg({Each})"))
-			.collect();
+		let Names:Vec<String> =
+			self.Flags.keys().map(|Each| format!("cfg({Each})")).collect();
 
 		if Names.is_empty() {
 			return Vec::new();
@@ -171,7 +170,8 @@ impl Cfg {
 		vec![format!("cargo:rustc-check-cfg={}", Names.join(", "))]
 	}
 
-	/// Parse rendered `cargo:rustc-check-cfg` declarations back into bare flags.
+	/// Parse rendered `cargo:rustc-check-cfg` declarations back into bare
+	/// flags.
 	pub fn Parse_Check(Text:&str) -> Result<Self, String> {
 		let mut Out = Self::New();
 
@@ -182,9 +182,9 @@ impl Cfg {
 				continue;
 			}
 
-			let Rest = Line
-				.strip_prefix("cargo:rustc-check-cfg=")
-				.ok_or_else(|| format!("unknown check-cfg directive `{Line}`"))?;
+			let Rest = Line.strip_prefix("cargo:rustc-check-cfg=").ok_or_else(
+				|| format!("unknown check-cfg directive `{Line}`"),
+			)?;
 
 			for Part in Rest.split(',') {
 				let Part = Part.trim();

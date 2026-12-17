@@ -17,4 +17,6 @@
 //! rendered by `Error::Fn` as `compile_error!`.
 
 /// Compile the shared lexicon from its definition file.
-pub(crate) fn Fn() -> Result<Lexicon::Table::Table, String> { Factory::Global::Compile() }
+pub(crate) fn Fn() -> Result<Lexicon::Table::Table, String> {
+	Factory::Global::Compile()
+}

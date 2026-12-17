@@ -39,7 +39,7 @@ pub enum Machine {
 
 impl Machine {
 	/// The machine's name.
-	pub fn Name(self) -> &'static str {
+	pub fn Name(&self) -> &'static str {
 		match self {
 			Machine::Build => "build",
 
@@ -55,9 +55,13 @@ impl Machine {
 	pub fn Parse(Name:&str) -> Option<Self> {
 		match Name {
 			"build" => Some(Machine::Build),
+
 			"runtime" => Some(Machine::Runtime),
+
 			"dev" => Some(Machine::Dev),
+
 			"recovery" => Some(Machine::Recovery),
+
 			_ => None,
 		}
 	}
@@ -96,13 +100,17 @@ impl State {
 		match self {
 			State::Idle => matches!(To, State::Ready | State::Failed),
 
-			State::Ready => matches!(To, State::Active | State::Stopped | State::Failed),
+			State::Ready => {
+				matches!(To, State::Active | State::Stopped | State::Failed)
+			},
 
 			State::Active => {
 				matches!(To, State::Suspended | State::Stopped | State::Failed)
 			},
 
-			State::Suspended => matches!(To, State::Active | State::Stopped | State::Failed),
+			State::Suspended => {
+				matches!(To, State::Active | State::Stopped | State::Failed)
+			},
 
 			State::Stopped => matches!(To, State::Idle | State::Ready),
 
@@ -111,13 +119,18 @@ impl State {
 	}
 
 	/// The state's lowercase name.
-	pub fn Name(self) -> &'static str {
+	pub fn Name(&self) -> &'static str {
 		match self {
 			State::Idle => "idle",
+
 			State::Ready => "ready",
+
 			State::Active => "active",
+
 			State::Suspended => "suspended",
+
 			State::Stopped => "stopped",
+
 			State::Failed => "failed",
 		}
 	}
@@ -126,11 +139,17 @@ impl State {
 	pub fn Parse(Name:&str) -> Option<Self> {
 		match Name {
 			"idle" => Some(State::Idle),
+
 			"ready" => Some(State::Ready),
+
 			"active" => Some(State::Active),
+
 			"suspended" => Some(State::Suspended),
+
 			"stopped" => Some(State::Stopped),
+
 			"failed" => Some(State::Failed),
+
 			_ => None,
 		}
 	}
@@ -172,13 +191,18 @@ pub enum Reason {
 
 impl Reason {
 	/// The reason's lowercase name.
-	pub fn Name(self) -> &'static str {
+	pub fn Name(&self) -> &'static str {
 		match self {
 			Reason::Requested => "requested",
+
 			Reason::Cued => "cued",
+
 			Reason::Allowed => "allowed",
+
 			Reason::Blocked => "blocked",
+
 			Reason::Excluded => "excluded",
+
 			Reason::Reused => "reused",
 		}
 	}
@@ -187,11 +211,17 @@ impl Reason {
 	pub fn Parse(Name:&str) -> Option<Self> {
 		match Name {
 			"requested" => Some(Reason::Requested),
+
 			"cued" => Some(Reason::Cued),
+
 			"allowed" => Some(Reason::Allowed),
+
 			"blocked" => Some(Reason::Blocked),
+
 			"excluded" => Some(Reason::Excluded),
+
 			"reused" => Some(Reason::Reused),
+
 			_ => None,
 		}
 	}
@@ -213,10 +243,10 @@ impl Reason {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Cue {
 	/// The cue name.
-	pub Name: String,
+	pub Name:String,
 
 	/// The machine that received it.
-	pub Machine: Machine,
+	pub Machine:Machine,
 }
 
 impl Cue {
@@ -237,7 +267,8 @@ impl Cue {
 			|| self.Name.contains(char::from(13))
 		{
 			return Err(String::from(
-				"activation cue name contains a colon, tab, newline or carriage return",
+				"activation cue name contains a colon, tab, newline or \
+				 carriage return",
 			));
 		}
 
@@ -265,10 +296,10 @@ impl Cue {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Guard {
 	/// The guard name.
-	pub Name: String,
+	pub Name:String,
 
 	/// Whether the guard allows the activation.
-	pub Allow: bool,
+	pub Allow:bool,
 }
 
 impl Guard {
@@ -289,7 +320,8 @@ impl Guard {
 			|| self.Name.contains(char::from(13))
 		{
 			return Err(String::from(
-				"activation guard name contains a colon, tab, newline or carriage return",
+				"activation guard name contains a colon, tab, newline or \
+				 carriage return",
 			));
 		}
 
@@ -297,9 +329,7 @@ impl Guard {
 	}
 
 	/// The guard's single-line text form.
-	pub fn Text(&self) -> String {
-		format!("{}:{}", self.Name, self.Allow)
-	}
+	pub fn Text(&self) -> String { format!("{}:{}", self.Name, self.Allow) }
 
 	/// Parse a guard from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
@@ -307,7 +337,9 @@ impl Guard {
 
 		let Allow = match Allow {
 			"true" => true,
+
 			"false" => false,
+
 			_ => return None,
 		};
 
@@ -323,16 +355,16 @@ impl Guard {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Activation {
 	/// The cue that selected the cell.
-	pub Cue: Cue,
+	pub Cue:Cue,
 
 	/// The guard that allowed or blocked it.
-	pub Guard: Guard,
+	pub Guard:Guard,
 
 	/// The current state.
-	pub State: State,
+	pub State:State,
 
 	/// Why the activation is in this state.
-	pub Reason: Reason,
+	pub Reason:Reason,
 }
 
 impl Activation {
@@ -385,7 +417,8 @@ impl Activation {
 
 		if Invalid(&self.Cue.Name) {
 			return Err(String::from(
-				"activation cue name contains a colon, tab, newline or carriage return",
+				"activation cue name contains a colon, tab, newline or \
+				 carriage return",
 			));
 		}
 
@@ -398,7 +431,8 @@ impl Activation {
 
 		if Invalid(&self.Guard.Name) {
 			return Err(format!(
-				"activation `{}` guard name contains a colon, tab, newline or carriage return",
+				"activation `{}` guard name contains a colon, tab, newline or \
+				 carriage return",
 				self.Cue.Name
 			));
 		}
@@ -445,7 +479,9 @@ impl Activation {
 
 		let Allow = match Parts.next()? {
 			"true" => true,
+
 			"false" => false,
+
 			_ => return None,
 		};
 
@@ -459,8 +495,11 @@ impl Activation {
 
 		let Out = Self {
 			Cue:Cue::New(Cue_Name, Machine),
+
 			Guard:Guard::New(Guard_Name, Allow),
+
 			State,
+
 			Reason,
 		};
 
@@ -470,7 +509,7 @@ impl Activation {
 	}
 
 	/// Build an activation from its four parts.
-	pub fn New(Cue:Cue, Guard:Guard, State:State, Reason:Reason) -> Self {
+	pub fn New_With(Cue:Cue, Guard:Guard, State:State, Reason:Reason) -> Self {
 		Self { Cue, Guard, State, Reason }
 	}
 
@@ -482,22 +521,21 @@ impl Activation {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Invocation {
 	/// The activation being invoked.
-	pub Activation: Activation,
+	pub Activation:Activation,
 
 	/// The attempt number, starting at one.
-	pub Attempt: u32,
+	pub Attempt:u32,
 }
 
 impl Invocation {
 	/// Start the first invocation attempt for an activation.
-	pub fn New(Activation:Activation) -> Self {
-		Self { Activation, Attempt:1 }
-	}
+	pub fn New(Activation:Activation) -> Self { Self { Activation, Attempt:1 } }
 
 	/// The next invocation attempt, saturating at the maximum attempt.
 	pub fn Next(&self) -> Self {
 		Self {
 			Activation:self.Activation.clone(),
+
 			Attempt:self.Attempt.saturating_add(1),
 		}
 	}
@@ -507,7 +545,9 @@ impl Invocation {
 		self.Activation.Check()?;
 
 		if self.Attempt == 0 {
-			return Err(String::from("invocation attempt must be at least one"));
+			return Err(String::from(
+				"invocation attempt must be at least one",
+			));
 		}
 
 		Ok(())
@@ -524,10 +564,8 @@ impl Invocation {
 
 		let Attempt = Attempt_Text.parse::<u32>().ok()?;
 
-		let Out = Self {
-			Activation:Activation::Parse(Activation_Text)?,
-			Attempt,
-		};
+		let Out =
+			Self { Activation:Activation::Parse(Activation_Text)?, Attempt };
 
 		Out.Check().ok()?;
 
@@ -553,10 +591,12 @@ pub enum Outcome {
 
 impl Outcome {
 	/// The outcome's lowercase name.
-	pub fn Name(self) -> &'static str {
+	pub fn Name(&self) -> &'static str {
 		match self {
 			Outcome::Completed => "completed",
+
 			Outcome::Refused => "refused",
+
 			Outcome::Failed => "failed",
 		}
 	}
@@ -565,8 +605,11 @@ impl Outcome {
 	pub fn Parse(Name:&str) -> Option<Self> {
 		match Name {
 			"completed" | "Completed" => Some(Outcome::Completed),
+
 			"refused" | "Refused" => Some(Outcome::Refused),
+
 			"failed" | "Failed" => Some(Outcome::Failed),
+
 			_ => None,
 		}
 	}
@@ -581,10 +624,10 @@ impl Outcome {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Receipt {
 	/// The invocation that produced this receipt.
-	pub Invocation: Invocation,
+	pub Invocation:Invocation,
 
 	/// What happened.
-	pub Outcome: Outcome,
+	pub Outcome:Outcome,
 
 	/// A stable evidence/digest string.
 	pub Evidence:String,
@@ -656,7 +699,8 @@ impl Receipt {
 			|| self.Evidence.contains(char::from(13))
 		{
 			return Err(format!(
-				"receipt for `{}` has evidence with a tab, newline or carriage return",
+				"receipt for `{}` has evidence with a tab, newline or \
+				 carriage return",
 				self.Invocation.Activation.Cue.Name
 			));
 		}

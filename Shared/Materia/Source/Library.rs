@@ -22,6 +22,7 @@
 
 /// Deterministic sealing, digests and canonical text.
 pub mod Seal {
+
 	use sha2::Digest as _;
 
 	/// A stable lowercase hex digest.
@@ -64,11 +65,12 @@ pub mod Seal {
 
 /// Structural, parametric and operational coordinates.
 pub mod Coordinate {
+
 	/// One address in Materia's three-address model.
 	#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 	pub struct Coordinate {
 		/// Path segments from the root to the addressed material.
-		pub Segments: Vec<String>,
+		pub Segments:Vec<String>,
 	}
 
 	impl Coordinate {
@@ -94,7 +96,7 @@ pub mod Coordinate {
 		/// Parse a slash-separated coordinate.
 		pub fn Parse(Text:&str) -> Self {
 			Self {
-				Segments: Text
+				Segments:Text
 					.split('/')
 					.filter(|Each| !Each.is_empty())
 					.map(ToString::to_string)
@@ -152,7 +154,8 @@ pub mod Coordinate {
 
 				if Segment.contains('/') {
 					return Err(format!(
-						"materia coordinate segment `{Segment}` contains a slash"
+						"materia coordinate segment `{Segment}` contains a \
+						 slash"
 					));
 				}
 
@@ -160,7 +163,8 @@ pub mod Coordinate {
 					|| Segment.contains(char::from(10))
 				{
 					return Err(format!(
-						"materia coordinate segment `{Segment}` contains a line break or tab"
+						"materia coordinate segment `{Segment}` contains a \
+						 line break or tab"
 					));
 				}
 			}
@@ -172,6 +176,7 @@ pub mod Coordinate {
 
 /// One reversible change between two values.
 pub mod Delta {
+
 	/// A pure change record.
 	#[derive(Debug, Clone, PartialEq, Eq)]
 	pub enum Delta<T> {
@@ -181,10 +186,10 @@ pub mod Delta {
 		/// The value was replaced.
 		Replaced {
 			/// The value before the change.
-			Before: T,
+			Before:T,
 
 			/// The value after the change.
-			After: T,
+			After:T,
 		},
 
 		/// A value was added.
@@ -204,8 +209,7 @@ pub mod Delta {
 		/// Build a delta from two comparable values.
 		pub fn Between(Before:T, After:T) -> Self
 		where
-			T: PartialEq,
-		{
+			T: PartialEq, {
 			if Before == After {
 				Delta::Unchanged
 			} else {
@@ -232,6 +236,7 @@ pub mod Delta {
 
 /// Pure predicates over string values.
 pub mod Predicate {
+
 	/// A predicate over one value.
 	pub trait Predicate {
 		/// Whether the value matches.
@@ -294,6 +299,7 @@ pub mod Predicate {
 
 /// The 12 Divisions and their 4 Operations each (48 total).
 pub mod Catalogue {
+
 	/// One Materia Division.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 	pub enum Division {
@@ -410,13 +416,17 @@ pub mod Catalogue {
 
 				Division::Reason => ["Parse", "Extract", "Query", "Infer"],
 
-				Division::Formation => ["Bind", "Constrain", "Resolve", "Specialise"],
+				Division::Formation => {
+					["Bind", "Constrain", "Resolve", "Specialise"]
+				},
 
 				Division::Fabrication => ["Lower", "Emit", "Patch", "Compile"],
 
 				Division::Motion => ["Enqueue", "Schedule", "Invoke", "Cancel"],
 
-				Division::Continuity => ["Transition", "Replicate", "Merge", "Reconcile"],
+				Division::Continuity => {
+					["Transition", "Replicate", "Merge", "Reconcile"]
+				},
 
 				Division::Exchange => ["Route", "Stream", "Batch", "Deliver"],
 
@@ -424,7 +434,9 @@ pub mod Catalogue {
 
 				Division::Interaction => ["Edit", "Render", "Input", "Present"],
 
-				Division::Evidence => ["Measure", "Verify", "Explain", "Publish"],
+				Division::Evidence => {
+					["Measure", "Verify", "Explain", "Publish"]
+				},
 			}
 		}
 
@@ -442,16 +454,12 @@ pub mod Catalogue {
 
 		/// Whether the Division owns the given Operation.
 		pub fn Has_Operation(self, Operation:&str) -> bool {
-			self.Operations()
-				.into_iter()
-				.any(|Each| Each == Operation)
+			self.Operations().into_iter().any(|Each| Each == Operation)
 		}
 
 		/// The Division with the given name.
 		pub fn Find(Name:&str) -> Option<Division> {
-			Division::All()
-				.into_iter()
-				.find(|Each| Each.Name() == Name)
+			Division::All().into_iter().find(|Each| Each.Name() == Name)
 		}
 	}
 
@@ -467,10 +475,10 @@ pub mod Catalogue {
 	}
 
 	/// Whether a `Division/Operation` address exists.
-	pub fn Has(Address:&str) -> bool { Self::Resolve(Address).is_some() }
+	pub fn Has(Address:&str) -> bool { Resolve(Address).is_some() }
 
 	/// Number of declared addresses.
-	pub fn Count() -> usize { Self::All_Addresses().len() }
+	pub fn Count() -> usize { All_Addresses().len() }
 
 	/// Resolve a `Division/Operation` address to its Division and Operation.
 	pub fn Resolve(Address:&str) -> Option<(Division, &'static str)> {
@@ -534,6 +542,7 @@ pub mod Catalogue {
 
 /// The five Materia levels, outer to inner.
 pub mod Level {
+
 	/// One level in Products -> Land -> Neil -> Assemblies -> Materia.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 	pub enum Level {
@@ -606,28 +615,32 @@ pub mod Level {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Material {
 	/// The material's name.
-	pub Name: String,
+	pub Name:String,
 
 	/// The Division that owns it.
-	pub Division: Catalogue::Division,
+	pub Division:Catalogue::Division,
 
 	/// The Operation within the Division.
-	pub Operation: String,
+	pub Operation:String,
 
 	/// The input kind.
-	pub Input: String,
+	pub Input:String,
 
 	/// The output kind.
-	pub Output: String,
+	pub Output:String,
 }
 
 impl Material {
 	/// Build one material.
 	pub fn New(
 		Name:&str,
+
 		Division:Catalogue::Division,
+
 		Operation:&str,
+
 		Input:&str,
+
 		Output:&str,
 	) -> Self {
 		Self {
@@ -721,24 +734,26 @@ impl Material {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Assembly {
 	/// The assembly's name.
-	pub Name: String,
+	pub Name:String,
 
 	/// Material names in this assembly.
-	pub Materials: Vec<String>,
+	pub Materials:Vec<String>,
 
 	/// Assembly names this assembly composes.
-	pub Assemblies: Vec<String>,
+	pub Assemblies:Vec<String>,
 
 	/// Keys this assembly requires from a provider.
-	pub Requires: Vec<String>,
+	pub Requires:Vec<String>,
 
 	/// Keys this assembly provides.
-	pub Provides: Vec<String>,
+	pub Provides:Vec<String>,
 }
 
 impl Assembly {
 	/// Build one assembly.
-	pub fn New(Name:&str) -> Self { Self { Name:Name.to_string(), ..Self::default() } }
+	pub fn New(Name:&str) -> Self {
+		Self { Name:Name.to_string(), ..Self::default() }
+	}
 
 	/// Add a material name.
 	pub fn Material(&mut self, Name:&str) -> &mut Self {
@@ -922,9 +937,13 @@ impl Assembly {
 
 		let Out = Self {
 			Name:Name.to_string(),
+
 			Materials,
+
 			Assemblies,
+
 			Requires,
+
 			Provides,
 		};
 
@@ -949,6 +968,7 @@ impl Provider for Empty {
 
 /// M1 native interfaces: clock, environment and storage, as traits only.
 pub mod Native {
+
 	/// A clock supplied by the host.
 	pub trait Clock {
 		/// Current tick in caller-defined units.

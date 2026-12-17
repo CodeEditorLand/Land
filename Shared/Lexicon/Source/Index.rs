@@ -23,16 +23,17 @@ use crate::Block::Declaration;
 /// A borrowed lookup over one block's atoms and shapes.
 pub struct Index<'a> {
 	/// Atoms grouped by name; a name may carry several arities.
-	pub Atom: BTreeMap<&'a str, Vec<&'a Declaration>>,
+	pub Atom:BTreeMap<&'a str, Vec<&'a Declaration>>,
 
 	/// Shapes by name.
-	pub Shape: BTreeMap<&'a str, &'a Declaration>,
+	pub Shape:BTreeMap<&'a str, &'a Declaration>,
 }
 
 impl<'a> Index<'a> {
 	/// Build an index over the block's atom and shape declarations.
 	pub fn New(Atom:&'a [Declaration], Shape:&'a [&'a Declaration]) -> Self {
-		let mut Atom_Map:BTreeMap<&'a str, Vec<&'a Declaration>> = BTreeMap::new();
+		let mut Atom_Map:BTreeMap<&'a str, Vec<&'a Declaration>> =
+			BTreeMap::new();
 
 		for Each in Atom {
 			Atom_Map.entry(Each.Name.as_str()).or_default().push(Each);
@@ -49,9 +50,9 @@ impl<'a> Index<'a> {
 
 	/// Find an atom by name and argument arity.
 	pub fn Atom(&self, Name:&str, Arity:usize) -> Option<&'a Declaration> {
-		self.Atom
-			.get(Name)
-			.and_then(|List| List.iter().copied().find(|Each| Each.Parameter.len() == Arity))
+		self.Atom.get(Name).and_then(|List| {
+			List.iter().copied().find(|Each| Each.Parameter.len() == Arity)
+		})
 	}
 
 	/// Find a shape by name.

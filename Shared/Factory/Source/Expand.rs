@@ -113,14 +113,16 @@ fn Rewrite(
 			let Table = match Name.as_str() {
 				"T" => Global,
 
-				_ => match Local.get(&Name) {
-					Some(Each) => Each,
+				_ => {
+					match Local.get(&Name) {
+						Some(Each) => Each,
 
-					None => {
-						return Err(format!(
-							"{Path}: local lexicon `{Name}` is not loaded"
-						));
-					},
+						None => {
+							return Err(format!(
+								"{Path}: local lexicon `{Name}` is not loaded"
+							));
+						},
+					}
 				},
 			};
 

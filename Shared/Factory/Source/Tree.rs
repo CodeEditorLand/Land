@@ -111,19 +111,12 @@ pub fn Out_With(
 
 				Summary.Manifest.Push(crate::Report::Record::New(
 					crate::Report::Word::Expanded,
-
 					"file",
-
 					0,
-
 					Text.as_ref(),
-
 					&Relative_Text,
-
 					"authored",
-
 					&crate::Report::Digest_Of(&Source),
-
 					&crate::Report::Digest_Of(&Expanded),
 				));
 

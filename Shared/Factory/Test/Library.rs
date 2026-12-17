@@ -370,7 +370,8 @@ fn f(Lat:f64, Lng:f64, Token:&str, Region:&dyn ::s2rst::s2::Region, Point:::s2rs
 
 #[test]
 fn reference_is_derived_from_the_tables() {
-	let Reference = Factory::Reference::Fn().expect("the shared lexicon compiles");
+	let Reference =
+		Factory::Reference::Fn().expect("the shared lexicon compiles");
 
 	assert!(
 		Reference.contains("| 1 | `Texted` | `Value, Key, Fallback` |"),

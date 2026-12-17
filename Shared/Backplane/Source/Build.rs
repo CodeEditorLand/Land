@@ -24,16 +24,16 @@
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Build {
 	/// Paths Cargo must watch (`cargo:rerun-if-changed=...`).
-	pub Rerun: Vec<String>,
+	pub Rerun:Vec<String>,
 
 	/// Environment values for the crate (`cargo:rustc-env=K=V`).
-	pub Env: Vec<(String, String)>,
+	pub Env:Vec<(String, String)>,
 
 	/// Enabled cfg flags (`cargo:rustc-cfg=K` or `K="V"`).
-	pub Cfg: Vec<(String, Option<String>)>,
+	pub Cfg:Vec<(String, Option<String>)>,
 
 	/// Known cfg names (`cargo:rustc-check-cfg=cfg(...)`).
-	pub Check: Vec<String>,
+	pub Check:Vec<String>,
 }
 
 impl Build {
@@ -105,7 +105,9 @@ impl Build {
 
 		for (Key, Value) in &self.Cfg {
 			match Value {
-				Some(Value) => Out.push(format!("cargo:rustc-cfg={Key}=\"{Value}\"")),
+				Some(Value) => {
+					Out.push(format!("cargo:rustc-cfg={Key}=\"{Value}\""))
+				},
 
 				None => Out.push(format!("cargo:rustc-cfg={Key}")),
 			}
@@ -177,9 +179,7 @@ impl Build {
 						.strip_prefix("cfg(")
 						.and_then(|Each| Each.strip_suffix(')'))
 						.ok_or_else(|| {
-							format!(
-								"check-cfg entry `{Part}` is not cfg(name)"
-							)
+							format!("check-cfg entry `{Part}` is not cfg(name)")
 						})?;
 
 					if Name.is_empty() {
@@ -197,7 +197,7 @@ impl Build {
 			return Err(format!("unknown build directive `{Line}`"));
 		}
 
-		Out.Check()?;
+		Out.Validate()?;
 
 		Ok(Out)
 	}
@@ -208,7 +208,7 @@ impl Build {
 	}
 
 	/// Check that no directive field contains a line break or tab.
-	pub fn Check(&self) -> Result<(), String> {
+	pub fn Validate(&self) -> Result<(), String> {
 		let Invalid = |Value:&str| {
 			Value.contains(char::from(10))
 				|| Value.contains(char::from(13))
@@ -232,9 +232,7 @@ impl Build {
 		}
 
 		for (Key, Value) in &self.Cfg {
-			if Invalid(Key)
-				|| Value.as_deref().is_some_and(Invalid)
-			{
+			if Invalid(Key) || Value.as_deref().is_some_and(Invalid) {
 				return Err(format!(
 					"build cfg `{Key}` contains a line break or tab"
 				));

@@ -166,11 +166,18 @@ fn Check_Panic(Name:&str, Pieces:&[Piece::Piece]) -> Result<(), String> {
 				let Text = Leaf.Text.as_str();
 
 				if Leaf.Kind == crate::Piece::Kind::Ident {
-					if matches!(Text, "panic" | "todo" | "unimplemented" | "unreachable") {
-						if let Some(Piece::Piece::Leaf(Next)) = Pieces.get(Index + 1) {
+					if matches!(
+						Text,
+						"panic" | "todo" | "unimplemented" | "unreachable"
+					) {
+						if let Some(Piece::Piece::Leaf(Next)) =
+							Pieces.get(Index + 1)
+						{
 							if Next.Text == "!" {
 								return Err(format!(
-									"lexeme `{Name}` uses forbidden panic token `{Text}!`; return a refusal or call `Fatal`/`Invariant`"
+									"lexeme `{Name}` uses forbidden panic \
+									 token `{Text}!`; return a refusal or \
+									 call `Fatal`/`Invariant`"
 								));
 							}
 						}
@@ -182,7 +189,9 @@ fn Check_Panic(Name:&str, Pieces:&[Piece::Piece]) -> Result<(), String> {
 					) && Previous.as_deref() == Some(".")
 					{
 						return Err(format!(
-							"lexeme `{Name}` uses forbidden panic token `.{Text}`; return a refusal or call `Fatal`/`Invariant`"
+							"lexeme `{Name}` uses forbidden panic token \
+							 `.{Text}`; return a refusal or call \
+							 `Fatal`/`Invariant`"
 						));
 					}
 				}

@@ -60,10 +60,10 @@ pub fn With(
 	Directives.Watch(&Authored.display().to_string());
 
 	for Each in Provider.Watch() {
-		Directives.Watch(Each);
+		Directives.Watch(&Each);
 	}
 
-	Directives.Check()?;
+	Directives.Validate()?;
 
 	for Line in Directives.Lines() {
 		println!("{Line}");

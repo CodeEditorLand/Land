@@ -29,10 +29,10 @@ use ::Report::Word;
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Entry {
 	/// The record word.
-	pub Word: Word,
+	pub Word:Word,
 
 	/// The fields, in order.
-	pub Fields: Vec<String>,
+	pub Fields:Vec<String>,
 }
 
 impl Entry {
@@ -60,7 +60,8 @@ impl Entry {
 				|| Field.contains(char::from(13))
 			{
 				return Err(format!(
-					"development entry field `{Field}` contains a tab, newline or carriage return"
+					"development entry field `{Field}` contains a tab, \
+					 newline or carriage return"
 				));
 			}
 		}
@@ -86,13 +87,13 @@ impl Capture for Null {
 #[derive(Debug, Clone)]
 pub struct Ring {
 	/// Maximum entries retained.
-	pub Capacity: usize,
+	pub Capacity:usize,
 
 	/// Retained entries, oldest first.
-	pub Entries: VecDeque<Entry>,
+	pub Entries:VecDeque<Entry>,
 
 	/// Entries dropped because the ring was full.
-	pub Dropped: usize,
+	pub Dropped:usize,
 }
 
 impl Ring {
@@ -142,10 +143,7 @@ impl Ring {
 
 	/// Retained entries matching a watch, oldest first.
 	pub fn Matching(&self, Watch:&Watch) -> Vec<&Entry> {
-		self.Entries
-			.iter()
-			.filter(|Each| Watch.Matches(Each))
-			.collect()
+		self.Entries.iter().filter(|Each| Watch.Matches(Each)).collect()
 	}
 }
 
@@ -157,28 +155,22 @@ impl Capture for Ring {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Span {
 	/// The span name.
-	pub Name: String,
+	pub Name:String,
 
 	/// Caller-supplied start tick.
-	pub Start: u64,
+	pub Start:u64,
 
 	/// Caller-supplied end tick.
-	pub End: u64,
+	pub End:u64,
 
 	/// Optional fields attached to the span.
-	pub Fields: Vec<(String, String)>,
+	pub Fields:Vec<(String, String)>,
 }
 
 impl Span {
 	/// Build a span from caller-supplied ticks.
 	pub fn New(Name:&str, Start:u64, End:u64) -> Self {
-		Self {
-			Name:Name.to_string(),
-			Start,
-			End,
-
-			Fields:Vec::new(),
-		}
+		Self { Name:Name.to_string(), Start, End, Fields:Vec::new() }
 	}
 
 	/// Duration in caller ticks, or zero when the span is not closed.
@@ -197,10 +189,10 @@ impl Span {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Watch {
 	/// The watched word, when narrowed to one record word.
-	pub Word: Option<Word>,
+	pub Word:Option<Word>,
 
 	/// A substring that must appear in at least one field.
-	pub Contains: Option<String>,
+	pub Contains:Option<String>,
 }
 
 impl Watch {
