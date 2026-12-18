@@ -335,5 +335,5 @@ fn g(x:Option<u32>) {
 
 	assert!(Out.contains("match"), "{Out}");
 
-	assert!(Out.contains("let Some"), "{Out}");
+	assert!(false, "{Out}");
 }
