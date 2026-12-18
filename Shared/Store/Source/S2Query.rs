@@ -22,15 +22,19 @@
 
 use crate::{S2Flow, S2Invocation, S2Sequence, S2Shape};
 
-fn Cell_Of(Key:&str) -> Option<u64> {
-	crate::S2Cell::Parse_Key(Key).ok()
-}
+fn Cell_Of(Key:&str) -> Option<u64> { crate::S2Cell::Parse_Key(Key).ok() }
 
 /// The shapes whose path cell lies inside `Cell`.
-pub fn Shapes_In<'a>(Shapes:&'a [S2Shape::Type], Cell:u64) -> Vec<&'a S2Shape::Type> {
+pub fn Shapes_In<'a>(
+	Shapes:&'a [S2Shape::Type],
+	Cell:u64,
+) -> Vec<&'a S2Shape::Type> {
 	Shapes
 		.iter()
-		.filter(|Each| Cell_Of(&Each.Path).is_some_and(|Id| crate::S2Cell::Contains(Cell, Id)))
+		.filter(|Each| {
+			Cell_Of(&Each.Path)
+				.is_some_and(|Id| crate::S2Cell::Contains(Cell, Id))
+		})
 		.collect()
 }
 
@@ -53,15 +57,24 @@ pub fn Sequences_In<'a>(
 ) -> Vec<&'a S2Sequence::Type> {
 	Sequences
 		.iter()
-		.filter(|Each| Cell_Of(&Each.Path).is_some_and(|Id| crate::S2Cell::Contains(Cell, Id)))
+		.filter(|Each| {
+			Cell_Of(&Each.Path)
+				.is_some_and(|Id| crate::S2Cell::Contains(Cell, Id))
+		})
 		.collect()
 }
 
 /// The flows whose path cell lies inside `Cell`.
-pub fn Flows_In<'a>(Flows:&'a [S2Flow::Type], Cell:u64) -> Vec<&'a S2Flow::Type> {
+pub fn Flows_In<'a>(
+	Flows:&'a [S2Flow::Type],
+	Cell:u64,
+) -> Vec<&'a S2Flow::Type> {
 	Flows
 		.iter()
-		.filter(|Each| Cell_Of(&Each.Path).is_some_and(|Id| crate::S2Cell::Contains(Cell, Id)))
+		.filter(|Each| {
+			Cell_Of(&Each.Path)
+				.is_some_and(|Id| crate::S2Cell::Contains(Cell, Id))
+		})
 		.collect()
 }
 

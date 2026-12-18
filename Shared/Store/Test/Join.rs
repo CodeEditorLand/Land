@@ -192,12 +192,18 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 	let Invocation = S2
 		.Invocations
 		.iter()
-		.find(|Each| Each.Id == "Invocation/RendererMain/ipcRenderer/vscode:message/invoke")
+		.find(|Each| {
+			Each.Id
+				== "Invocation/RendererMain/ipcRenderer/vscode:message/invoke"
+		})
 		.expect("the ipcRenderer call is an invocation");
 
 	assert_eq!(Invocation.Sequence, "S2Sequence/RendererMain");
 
-	assert_eq!(Invocation.Args, vec![String::from("vscode:message"), String::from("invoke")]);
+	assert_eq!(
+		Invocation.Args,
+		vec![String::from("vscode:message"), String::from("invoke")]
+	);
 
 	assert!(
 		Store::S2Invocation::Validate(Path::new(""), Invocation).is_ok(),

@@ -201,12 +201,12 @@ pub fn Child(Parent:u64, Index:u8) -> Result<u64, String> {
 
 /// FNV-1a 64-bit hash of a string: the deterministic embedding input.
 pub fn Hash(Text:&str) -> u64 {
-	let mut Hash = 0xcbf29ce484222325u64;
+	let mut Hash = 0xCBF29CE484222325u64;
 
 	for Byte in Text.as_bytes() {
 		Hash ^= u64::from(*Byte);
 
-		Hash = Hash.wrapping_mul(0x100000001b3);
+		Hash = Hash.wrapping_mul(0x100000001B3);
 	}
 
 	Hash

@@ -54,8 +54,9 @@ fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
 		Module.iter().map(|Each| &Each.Name).collect::<Vec<_>>()
 	);
 
-	let One = S2Query::Shapes_In_Path(&Shapes, &["src/statusbar.ts", "IStatusbar"])
-		.expect("the declaration path fits");
+	let One =
+		S2Query::Shapes_In_Path(&Shapes, &["src/statusbar.ts", "IStatusbar"])
+			.expect("the declaration path fits");
 
 	assert_eq!(One.len(), 1);
 
@@ -78,7 +79,9 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 		let mut Each = Store::S2Cell::Type {
 			Cell:Store::S2Cell::Key(Id),
 
-			Parent:Store::S2Cell::Parent(Id).map(Store::S2Cell::Key).unwrap_or_default(),
+			Parent:Store::S2Cell::Parent(Id)
+				.map(Store::S2Cell::Key)
+				.unwrap_or_default(),
 
 			Level:Store::S2Cell::Level(Id),
 
@@ -103,13 +106,15 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 	let Module = Store::S2Cell::Cell_Of_Path(&["src/statusbar.ts"]).unwrap();
 
 	let Declaration =
-		Store::S2Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"]).unwrap();
+		Store::S2Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
+			.unwrap();
 
 	let Other = Store::S2Cell::Cell_Of_Path(&["src/other.ts"]).unwrap();
 
 	let At = Scratch("s2-query");
 
-	Store::S2Cell::Write(&At, &[Row(Module), Row(Declaration), Row(Other)]).unwrap();
+	Store::S2Cell::Write(&At, &[Row(Module), Row(Declaration), Row(Other)])
+		.unwrap();
 
 	let Inside = S2Query::Cells_In_Path(&At, &["src/statusbar.ts"])
 		.expect("the range scan reads the subtree");
@@ -121,11 +126,12 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 		Inside.iter().map(|Each| &Each.Cell).collect::<Vec<_>>()
 	);
 
-	assert!(Inside.iter().all(|Each| {
-		Each.Cell != Store::S2Cell::Key(Other)
-	}));
+	assert!(
+		Inside.iter().all(|Each| { Each.Cell != Store::S2Cell::Key(Other) })
+	);
 
-	let One = S2Query::Cells_In_Path(&At, &["src/statusbar.ts", "IStatusbar"]).unwrap();
+	let One = S2Query::Cells_In_Path(&At, &["src/statusbar.ts", "IStatusbar"])
+		.unwrap();
 
 	assert_eq!(One.len(), 1);
 

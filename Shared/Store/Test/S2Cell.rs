@@ -87,7 +87,11 @@ fn Child_And_Key_Of_Embed_Text_At_A_Level() {
 
 	assert_eq!(Key.len(), 16);
 
-	assert_eq!(Key, S2Cell::Key_Of("RendererMain", 1), "the embedding is deterministic");
+	assert_eq!(
+		Key,
+		S2Cell::Key_Of("RendererMain", 1),
+		"the embedding is deterministic"
+	);
 
 	let Id = S2Cell::Parse_Key(&Key).expect("key parses");
 
@@ -140,7 +144,10 @@ fn Range_And_Contains_Select_A_Subtree() {
 
 	let Grandchild_Key = S2Cell::Key(Grandchild);
 
-	assert!(Min.as_str() <= Child_Key.as_str() && Child_Key.as_str() <= Max.as_str());
+	assert!(
+		Min.as_str() <= Child_Key.as_str()
+			&& Child_Key.as_str() <= Max.as_str()
+	);
 
 	assert!(
 		Min.as_str() <= Grandchild_Key.as_str()
@@ -163,7 +170,8 @@ fn Range_And_Contains_Select_A_Subtree() {
 
 #[test]
 fn Cell_Of_Path_Makes_A_Prefix_The_Ancestor_Cell() {
-	let Module = S2Cell::Cell_Of_Path(&["src/statusbar.ts"]).expect("one part fits");
+	let Module =
+		S2Cell::Cell_Of_Path(&["src/statusbar.ts"]).expect("one part fits");
 
 	let Declaration = S2Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
 		.expect("two parts fit");

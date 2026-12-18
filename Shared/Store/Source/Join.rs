@@ -27,8 +27,17 @@
 //!   hole, not a guess).
 
 use crate::{
-	Boundary, Command, Proxy, Route, S2Flow, S2Invocation, S2Sequence, S2Shape, Schema,
-	Service, Surface,
+	Boundary,
+	Command,
+	Proxy,
+	Route,
+	S2Flow,
+	S2Invocation,
+	S2Sequence,
+	S2Shape,
+	Schema,
+	Service,
+	Surface,
 };
 
 /// The S2 rows derived from one surface inventory.
@@ -53,10 +62,7 @@ pub fn S2_From_Surfaces(Surfaces:&[Surface::Type]) -> Surface_S2 {
 			continue;
 		}
 
-		By_Plane
-			.entry(Each.Plane.clone())
-			.or_default()
-			.push(Each);
+		By_Plane.entry(Each.Plane.clone()).or_default().push(Each);
 	}
 
 	let mut Invocations:Vec<S2Invocation::Type> = Vec::new();
@@ -121,7 +127,9 @@ pub fn S2_From_Surfaces(Surfaces:&[Surface::Type]) -> Surface_S2 {
 			Digest:String::new(),
 		};
 
-		Sequence.Region = crate::S2Reflow::Cover(&crate::S2Reflow::Path_Cells(&Sequence.Path));
+		Sequence.Region = crate::S2Reflow::Cover(&crate::S2Reflow::Path_Cells(
+			&Sequence.Path,
+		));
 
 		Sequence.Digest = S2Sequence::Digest_For(&Sequence);
 
@@ -251,15 +259,14 @@ pub fn Command_Routes(
 /// One `S2Flow` per sequence: the flow's step is the sequence, its path and
 /// cover are the sequence's, its element the sequence's plane (the
 /// `S2Sequence/` prefix stripped).
-pub fn Flows_From_Sequences(Sequences:&[S2Sequence::Type]) -> Vec<S2Flow::Type> {
+pub fn Flows_From_Sequences(
+	Sequences:&[S2Sequence::Type],
+) -> Vec<S2Flow::Type> {
 	let mut Out:Vec<S2Flow::Type> = Vec::new();
 
 	for Each in Sequences {
-		let Plane = Each
-			.Id
-			.strip_prefix("S2Sequence/")
-			.unwrap_or(&Each.Id)
-			.to_string();
+		let Plane =
+			Each.Id.strip_prefix("S2Sequence/").unwrap_or(&Each.Id).to_string();
 
 		let mut Flow = S2Flow::Type {
 			Id:format!("S2Flow/{Plane}"),

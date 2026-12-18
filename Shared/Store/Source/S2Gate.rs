@@ -96,7 +96,10 @@ pub fn Check(
 
 	for Each in Policies {
 		if crate::S2Cell::Parse_Key(&Each.Cell).is_err() {
-			Issues.push(format!("policy `{}` cell is not a 16-hex key", Each.Rail));
+			Issues.push(format!(
+				"policy `{}` cell is not a 16-hex key",
+				Each.Rail
+			));
 		}
 	}
 
