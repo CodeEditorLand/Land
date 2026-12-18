@@ -433,13 +433,9 @@ fn Composition(Arguments:&[String]) {
 
 	let Store = std::path::Path::new(&Arguments[1]);
 
-	let Compositions = match Store::Composition::Read(Store) {
-		Ok(Each) => Each,
-
-		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
-		},
-	};
+	let Compositions =	S!(Take_Ok(Store::Composition::Read(Store), Each, Why, {
+		Backplane::Fatal!("store: {Why}", 1);
+	}));
 
 	let Active = match Compositions.iter().find(|Each| Each.Id == Arguments[2])
 	{
@@ -454,13 +450,9 @@ fn Composition(Arguments:&[String]) {
 
 	let Capabilities = S!(Store::Capability::Read(Store) |> Default);
 
-	let Text = match Store::Emit::Composition_Crate(Active, &Capabilities) {
-		Ok(Each) => Each,
-
-		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
-		},
-	};
+	let Text =	S!(Take_Ok(Store::Emit::Composition_Crate(Active, &Capabilities), Each, Why, {
+		Backplane::Fatal!("store: {Why}", 1);
+	}));
 
 	let Out = Arguments.get(3).map(|Each| Each.clone()).unwrap_or_else(|| {
 		String::from("Shared/Composition/Source/Library.rs")
@@ -720,13 +712,9 @@ fn Check(Arguments:&[String]) {
 	}
 
 	let Diagnostics =
-		match Store::Check::Run(std::path::Path::new(&Arguments[1])) {
-			Ok(Each) => Each,
-
-			Err(Why) => {
-				Backplane::Fatal!("store: {Why}", 1);
-			},
-		};
+		S!(Take_Ok(Store::Check::Run(std::path::Path::new(&Arguments[1])), Each, Why, {
+			Backplane::Fatal!("store: {Why}", 1);
+		}));
 
 	// The gate's own answer: a check that found something exits non-zero, so a
 	// script reads the same verdict the REPL prints.
@@ -874,15 +862,11 @@ fn Store_Path(Arguments:&[String]) -> &std::path::Path {
 
 /// Unwrap a store result, exiting with the store error on failure.
 fn Unwrap<T>(Result:Result<T, String>) -> T {
-	match Result {
-		Ok(Value) => Value,
+	S!(Take_Ok(Result, Value, Why, {
+		eprintln!("store: {Why}");
 
-		Err(Why) => {
-			eprintln!("store: {Why}");
-
-			std::process::exit(1);
-		},
-	}
+		std::process::exit(1);
+	}))
 }
 
 fn Fanout(Arguments:&[String]) {
@@ -991,13 +975,9 @@ fn Keys(Arguments:&[String]) {
 		Usage();
 	}
 
-	let Rows = match Store::Keys::Read(std::path::Path::new(&Arguments[1])) {
-		Ok(Each) => Each,
-
-		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
-		},
-	};
+	let Rows =	S!(Take_Ok(Store::Keys::Read(std::path::Path::new(&Arguments[1])), Each, Why, {
+		Backplane::Fatal!("store: {Why}", 1);
+	}));
 
 	let Filter =
 		Arguments.get(2).map(|Each| Each.to_lowercase()).unwrap_or_default();
@@ -1183,11 +1163,7 @@ fn Boundary_Show(Arguments:&[String]) {
 
 	let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-	let Rows = match Store::Boundary::Read(Path) {
-		Ok(Rows) => Rows,
-
-		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
-	};
+	let Rows =	S!(Take_Ok(Store::Boundary::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
 
 	let Shown:Vec<&Store::Boundary::Type> = Rows
 		.iter()
@@ -1244,11 +1220,7 @@ fn Schema_Show(Arguments:&[String]) {
 
 	let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-	let Rows = match Store::Schema::Read(Path) {
-		Ok(Rows) => Rows,
-
-		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
-	};
+	let Rows =	S!(Take_Ok(Store::Schema::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
 
 	let Shown:Vec<&Store::Schema::Type> = Rows
 		.iter()
@@ -1296,11 +1268,7 @@ fn Steps(Arguments:&[String]) {
 
 	let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-	let Rows = match Store::Step::Read(Path) {
-		Ok(Rows) => Rows,
-
-		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
-	};
+	let Rows =	S!(Take_Ok(Store::Step::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
 
 	let Shown:Vec<&Store::Step::Type> = Rows
 		.iter()
@@ -1339,17 +1307,9 @@ fn Reach(Arguments:&[String]) {
 
 	let Path = std::path::Path::new(&Arguments[1]);
 
-	let Channels = match Store::Channel::Read(Path) {
-		Ok(Rows) => Rows,
+	let Channels =	S!(Take_Ok(Store::Channel::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
 
-		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
-	};
-
-	let Services = match Store::Service::Read(Path) {
-		Ok(Rows) => Rows,
-
-		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
-	};
+	let Services =	S!(Take_Ok(Store::Service::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
 
 	let Pairs:Vec<(String, String)> =
 		Store::Channel::Reach(&Channels, &Services)
@@ -1381,34 +1341,18 @@ fn Surface(Arguments:&[String]) {
 
 	let Path = std::path::Path::new(&Arguments[1]);
 
-	let Services = match Store::Service::Read(Path) {
-		Ok(Rows) => Rows,
+	let Services =	S!(Take_Ok(Store::Service::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
 
-		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
-	};
+	let Consumers =	S!(Take_Ok(Store::Consumer::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
 
-	let Consumers = match Store::Consumer::Read(Path) {
-		Ok(Rows) => Rows,
-
-		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
-	};
-
-	let Boundaries = match Store::Boundary::Read(Path) {
-		Ok(Rows) => Rows,
-
-		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
-	};
+	let Boundaries =	S!(Take_Ok(Store::Boundary::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
 
 	let Holes:BTreeMap<String, usize> = Boundaries
 		.iter()
 		.map(|Each| (Each.Service.clone(), Each.Holes))
 		.collect();
 
-	let Channels = match Store::Channel::Read(Path) {
-		Ok(Rows) => Rows,
-
-		Err(Why) => Backplane::Fatal!("store: {Why}", 1),
-	};
+	let Channels =	S!(Take_Ok(Store::Channel::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
 
 	let Reached:BTreeMap<String, usize> = {
 		let mut Map:BTreeMap<String, usize> = BTreeMap::new();
@@ -1614,25 +1558,17 @@ fn Host(Arguments:&[String]) {
 
 	let Id = &Arguments[2];
 
-	let Hosts = match Store::Host::Read(Store) {
-		Ok(Rows) => Rows,
+	let Hosts =	S!(Take_Ok(Store::Host::Read(Store), Rows, Why, {
+		Backplane::Fatal!("store: {Why}", 1);
+	}));
 
-		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
-		},
-	};
-
-	let Some(Host) = Hosts.into_iter().find(|Each| &Each.Id == Id) else {
+	let Host = S!(Let_Some(Hosts.into_iter().find(|Each| &Each.Id == Id), Host, {
 		Backplane::Fatal!("store: no host `{Id}`", 1);
-	};
+	}));
 
-	let Entries = match Store::HostEntry::Read(Store) {
-		Ok(Rows) => Rows,
-
-		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
-		},
-	};
+	let Entries = S!(Take_Ok(Store::HostEntry::Read(Store), Rows, Why, {
+		Backplane::Fatal!("store: {Why}", 1);
+	}));
 
 	let Entries:Vec<serde_json::Value> = Entries
 		.into_iter()
