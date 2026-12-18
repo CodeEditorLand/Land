@@ -65,38 +65,33 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		for (Field, Value) in
-			[("Id", &Each.Id), ("Target", &Each.Target), ("Kind", &Each.Kind)]
-		{
-			if Value.is_empty() {
-				return Err(format!("a rule needs a {Field}"));
-			}
-		}
+		crate::Seal::Require(
+			"a rule",
+			&[
+				("Id", &Each.Id),
+				("Target", &Each.Target),
+				("Kind", &Each.Kind),
+			],
+		)?;
+
+		crate::Seal::One_Of(
+			"rule",
+			&Each.Id,
+			"kind",
+			&Each.Kind,
+			&["All", "Any", "Not", "Implies", "Unless"],
+		)?;
 
 		if Each.Inputs.is_empty() {
 			return Err(format!("rule `{}` names no input rail", Each.Id));
 		}
 
 		let Needed = match Each.Kind.as_str() {
-			"All" | "Any" => {
-				if Each.Inputs.len() < 1 {
-					return Err(format!("rule `{}` names no input rail", Each.Id));
-				}
-
-				None
-			},
-
 			"Not" => Some(1),
 
 			"Implies" | "Unless" => Some(2),
 
-			Other => {
-				return Err(format!(
-					"rule `{}` has unknown kind `{Other}`",
-
-					Each.Id
-				));
-			},
+			_ => None,
 		};
 
 		if let Some(Needed) = Needed {
@@ -111,15 +106,7 @@ Family! {
 			}
 		}
 
-		let Computed = Digest_For(Each);
-
-		if Each.Digest != Computed {
-			return Err(format!(
-				"rule `{}` digest `{}` != computed `{Computed}`",
-
-				Each.Id, Each.Digest
-			));
-		}
+		crate::Seal::Sealed("rule", &Each.Id, &Each.Digest, &Digest_For(Each))?;
 
 		Ok(())
 	},
@@ -129,13 +116,9 @@ Family! {
 
 /// SHA-256 over the rule's identity and inputs.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Model::Digest_Of(&format!(
-		"{}|{}|{}|{}",
-		Each.Id,
-		Each.Target,
-		Each.Kind,
-		Each.Inputs.join(",")
-	))
+	let Inputs = Each.Inputs.join(",");
+
+	crate::Seal::Digest(&[&Each.Id, &Each.Target, &Each.Kind, &Inputs])
 }
 
 /// Evaluate one rule against the current rail states: `On` is `true`, `Off` is

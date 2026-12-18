@@ -4,16 +4,9 @@ use std::path::PathBuf;
 
 use Store::Connection;
 
-fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir().join(format!(
-		"land-store-connection-{Name}-{}.redb",
-		std::process::id()
-	));
+mod Support;
 
-	let _ = std::fs::remove_file(&At);
-
-	At
-}
+use Support::Scratch;
 
 fn Row(Id:&str, From:&str, To:&str, Kind:&str, Order:u32) -> Connection::Type {
 	Connection::Type {

@@ -144,13 +144,9 @@ fn Resolve_Prefers_The_Highest_Precedence_Override() {
 		"the refusal names the ambiguity: {Error}"
 	);
 
-	let (Provider_Id, Expr) = HostOverride::Resolve(
-		"Host/Contract",
-		"Invoke",
-		&[],
-		&Providers,
-	)
-	.expect("no override falls back to the provider");
+	let (Provider_Id, Expr) =
+		HostOverride::Resolve("Host/Contract", "Invoke", &[], &Providers)
+			.expect("no override falls back to the provider");
 
 	assert_eq!(Provider_Id, "Tauri");
 
@@ -193,10 +189,7 @@ fn An_Override_Naming_A_Retired_Provider_Refuses() {
 	)
 	.expect_err("a retired provider refuses");
 
-	assert!(
-		Error.contains("Retired"),
-		"the refusal names the state: {Error}"
-	);
+	assert!(Error.contains("Retired"), "the refusal names the state: {Error}");
 }
 
 #[test]
@@ -235,11 +228,9 @@ fn Substitution_Is_Reversible_And_Current_Is_Unique() {
 
 	let Second = Sub_Row("Tauri-to-Node", "Tauri", "Node", "Active");
 
-	let Error = HostSubstitution::Current(
-		"Host/Contract",
-		&[Each.clone(), Second],
-	)
-	.expect_err("two active swaps refuse");
+	let Error =
+		HostSubstitution::Current("Host/Contract", &[Each.clone(), Second])
+			.expect_err("two active swaps refuse");
 
 	assert!(
 		Error.contains("active substitutions"),
@@ -276,7 +267,8 @@ fn Override_And_Substitution_Round_Trip() {
 
 	let _ = std::fs::remove_file(&At);
 
-	HostProvider::Write(&At, &HostProvider::Defaults()).expect("writes providers");
+	HostProvider::Write(&At, &HostProvider::Defaults())
+		.expect("writes providers");
 
 	HostOverride::Write(&At, &[Override_Row("O", "Clipboard", 1, "")])
 		.expect("writes overrides");

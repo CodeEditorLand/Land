@@ -253,3 +253,5 @@ pub mod HostProvider;
 pub mod HostOverride;
 
 pub mod HostSubstitution;
+
+pub mod Seal;

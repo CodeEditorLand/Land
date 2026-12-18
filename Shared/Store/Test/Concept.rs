@@ -4,14 +4,9 @@ use std::path::PathBuf;
 
 use Store::Concept;
 
-fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("land-store-concept-{Name}-{}.redb", std::process::id()));
+mod Support;
 
-	let _ = std::fs::remove_file(&At);
-
-	At
-}
+use Support::Scratch;
 
 #[test]
 fn the_default_concepts_are_organised_and_sealed() {

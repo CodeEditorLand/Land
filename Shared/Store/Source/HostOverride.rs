@@ -214,16 +214,10 @@ pub fn Resolve(
 		return Ok((Provider.Id.clone(), Expr));
 	}
 
-	let Top = Matches
-		.iter()
-		.map(|Each| Each.Precedence)
-		.max()
-		.unwrap_or(0);
+	let Top = Matches.iter().map(|Each| Each.Precedence).max().unwrap_or(0);
 
-	let Winners:Vec<&&Type> = Matches
-		.iter()
-		.filter(|Each| Each.Precedence == Top)
-		.collect();
+	let Winners:Vec<&&Type> =
+		Matches.iter().filter(|Each| Each.Precedence == Top).collect();
 
 	let One = match Winners.as_slice() {
 		[One] => **One,
@@ -233,7 +227,8 @@ pub fn Resolve(
 				Many.iter().map(|Each| Each.Id.as_str()).collect();
 
 			return Err(format!(
-				"port `{Port}` of `{Contract}` has {} overrides at precedence {Top}: {}",
+				"port `{Port}` of `{Contract}` has {} overrides at precedence \
+				 {Top}: {}",
 				Many.len(),
 				Ids.join(", ")
 			));

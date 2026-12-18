@@ -4,14 +4,9 @@ use std::path::PathBuf;
 
 use Store::Hook;
 
-fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("land-store-hook-{Name}-{}.redb", std::process::id()));
+mod Support;
 
-	let _ = std::fs::remove_file(&At);
-
-	At
-}
+use Support::Scratch;
 
 fn Row(Id:&str, Order:u32) -> Hook::Type {
 	Hook::Type {
