@@ -165,6 +165,12 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 				continue;
 			}
 
+			let Name = Member.Name.trim();
+
+			if Name.is_empty() {
+				continue;
+			}
+
 			let Signature = Member.Signature.trim();
 
 			let Some((Before, After)) = Signature.split_once(':') else {
@@ -190,7 +196,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 			Out.push(Type {
 				Table:Schema.Name.clone(),
-				Name:Member.Name.clone(),
+				Name:Name.to_string(),
 				Type:Type_Text.to_string(),
 				Default:Default_Text.to_string(),
 				AutoInc:false,

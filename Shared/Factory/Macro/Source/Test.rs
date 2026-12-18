@@ -325,7 +325,8 @@ L! {
 }
 
 fn g(x:Option<u32>) {
-	M!(Let_Some(x, Inner, { return; }));
+	let Inner = M!(Let_Some(x, Inner, { return; }));
+	let _ = Inner;
 }
 "#,
 		&Local,
@@ -335,5 +336,5 @@ fn g(x:Option<u32>) {
 
 	assert!(Out.contains("match"), "{Out}");
 
-	assert!(false, "{Out}");
+	assert!(Out.contains("let Some"), "{Out}");
 }

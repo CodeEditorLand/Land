@@ -133,12 +133,15 @@ fn f(Result:Result<u32, String>) -> u32 {
 		r#"use Factory::T;
 
 fn f(Value:Option<u32>) {
-	T!(Let_Some(Value, Inner, { return; }))
+	let Inner = T!(Let_Some(Value, Inner, { return; }));
 }
 "#,
 	);
 
-	assert!(Has(&Let, "let Some (Inner) = (Value) else { return; }"), "{Let}");
+	assert!(
+		Has(&Let, "{ let Some (Inner) = (Value) else { return; }; Inner }"),
+		"{Let}"
+	);
 
 	let Guard = Expand_Only(
 		r#"use Factory::T;

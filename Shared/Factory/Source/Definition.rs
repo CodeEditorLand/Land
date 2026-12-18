@@ -309,9 +309,13 @@ L! {
 		}
 	};
 
-	// `let Some(Name) = Value else Else;`
+	// `{ let Some(Name) = Value else Else; Name }`
 	shape Let_Some(Value, Name, Else) = quote {
-		let Some(#Name) = (#Value) else #Else
+		{
+			let Some(#Name) = (#Value) else #Else;
+
+			#Name
+		}
 	};
 
 	// `while let Some(Name) = Value Body`
