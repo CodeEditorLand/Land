@@ -225,3 +225,54 @@ pub fn Settle(
 
 	Err("Generated registries did not settle in 8 passes".to_string())
 }
+
+/// Declare every expanded-only table once (a table with no template form):
+/// its writer (`Emit_<Family>_Registry`) and a renderer list
+/// `Expanded_Registries()` that `Settle_Expanded` writes in one pass. One line
+/// per table replaces one build-script step per table.
+macro_rules! Tables_Expanded {
+	( $( ( $Emit:ident, $Family:ident, $Render:ident, $File:literal ) ),* $(,)? ) => {
+		$( Emit_Registry!($Emit, $Family, $Render, $File); )*
+
+		pub fn Expanded_Registries() -> Vec<(&'static str, $crate::Registry::Registry_Render)> {
+			vec![ $( (
+				$File,
+				|Knowledge:&std::path::Path| -> Result<String, String> {
+					let Rows = if Knowledge.is_file() {
+						Store::$Family::Read(Knowledge)?
+					} else {
+						Vec::new()
+					};
+
+					Store::Emit::$Render(&Rows)
+				}
+			) ),* ]
+		}
+	};
+}
+
+/// Write every expanded-only registry in one pass: render each table's rows
+/// and write the file into `Dir` (or `OUT_DIR`). Returns how many were written.
+pub fn Settle_Expanded(
+	Directives:&mut Build,
+
+	Knowledge:&Path,
+
+	Dir:Option<&Path>,
+
+	Specs:&[(&'static str, Registry_Render)],
+) -> Result<usize, String> {
+	Directives.Watch(&Knowledge.to_string_lossy());
+
+	let mut Written = 0usize;
+
+	for (File, Render) in Specs.iter().copied() {
+		let Text = Render(Knowledge)?;
+
+		Write(File, &Text, Dir)?;
+
+		Written += 1;
+	}
+
+	Ok(Written)
+}

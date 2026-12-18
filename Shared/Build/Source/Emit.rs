@@ -78,9 +78,6 @@ pub fn Emit_Cfg_Flags(
 	Ok(())
 }
 
-// Declare an `Emit_<Family>_Registry` writer (macro in `Registry`).
-Emit_Registry!(Emit_Command_Registry, Command, Command_Registry, "Commands.rs");
-
 /// Emit the route registration from the stored route rows and active rails.
 pub fn Emit_Route_Registration(
 	Directives:&mut Build,
@@ -126,27 +123,40 @@ pub fn Emit_Route_Registration(
 	Ok(())
 }
 
-Emit_Registry!(Emit_Terminals, Terminal, Terminal_Registry, "Terminals.rs");
+// The expanded-only tables (no template form): one declaration per table; a
+// build script writes them all with `Settle_Expanded_Registries`.
+Tables_Expanded! {
+	(Emit_Command_Registry, Command, Command_Registry, "Commands.rs"),
 
-Emit_Registry!(Emit_Event_Registry, Event, Event_Registry, "Events.rs");
+	(Emit_Terminals, Terminal, Terminal_Registry, "Terminals.rs"),
 
-Emit_Registry!(
-	Emit_Condition_Registry,
-	Condition,
-	Condition_Registry,
-	"Conditions.rs"
-);
+	(Emit_Event_Registry, Event, Event_Registry, "Events.rs"),
 
-Emit_Registry!(Emit_Mined_Registry, Mined, Mined_Registry, "Mined.rs");
+	(Emit_Condition_Registry, Condition, Condition_Registry, "Conditions.rs"),
 
-Emit_Registry!(
-	Emit_Consumer_Registry,
-	Consumer,
-	Consumer_Registry,
-	"Consumers.rs"
-);
+	(Emit_Mined_Registry, Mined, Mined_Registry, "Mined.rs"),
 
-Emit_Registry!(Emit_Schema_Registry, Schema, Schema_Registry, "Schemas.rs");
+	(Emit_Consumer_Registry, Consumer, Consumer_Registry, "Consumers.rs"),
+
+	(Emit_Schema_Registry, Schema, Schema_Registry, "Schemas.rs"),
+}
+
+/// Write every expanded-only registry in one pass (the list lives in
+/// `Expanded_Registries`). Returns how many files were written.
+pub fn Settle_Expanded_Registries(
+	Directives:&mut Build,
+
+	Knowledge:&Path,
+
+	Dir:Option<&Path>,
+) -> Result<usize, String> {
+	crate::Registry::Settle_Expanded(
+		Directives,
+		Knowledge,
+		Dir,
+		&Expanded_Registries(),
+	)
+}
 
 // The settled table list: macros and types live in `Registry`; this block
 // declares every family once (`Emit_<Family>_Registry`, `Render_*`,
