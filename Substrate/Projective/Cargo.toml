@@ -13,5 +13,7 @@ path = "Source/Library.rs"
 [dependencies]
 Lexeme = { path = "../Factory/Lexeme" }
 Connective = { workspace = true }
+Tabular = { path = "../Tabular" }
+
 serde_json = { workspace = true }
 sha2 = { workspace = true }

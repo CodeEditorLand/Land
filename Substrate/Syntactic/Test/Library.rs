@@ -129,7 +129,7 @@ fn one_real_element_parses() {
 
 	assert!(!Files.is_empty(), "no Rust files under {}", Root.display());
 
-	let mut Items = 0usize;
+	let mut Item = 0usize;
 
 	let mut Imports = 0usize;
 
@@ -139,12 +139,12 @@ fn one_real_element_parses() {
 
 		assert_eq!(Summary.Language, "Rust");
 
-		Items += Summary.Items.len();
+		Item += Summary.Items.len();
 
 		Imports += Summary.Imports.len();
 	}
 
-	assert!(Items > 0, "a real Element declares items");
+	assert!(Item > 0, "a real Element declares items");
 
 	assert!(Imports > 0, "a real Element imports modules");
 }

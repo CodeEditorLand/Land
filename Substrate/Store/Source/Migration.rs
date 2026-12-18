@@ -18,24 +18,7 @@
 
 use std::path::Path;
 
-/// The schema changes automatic migration allows without a migration step:
-/// adding tables/indexes/auto-inc, dropping auto-inc or unique,
-/// private-to-public, adding reducers, changing a cache policy.
-pub const Safe_Changes:&[&str] = &[
-	"AddTable",
-	"AddIndex",
-	"AddAutoInc",
-	"RemoveAutoInc",
-	"PrivateToPublic",
-	"AddReducer",
-	"RemoveUnique",
-	"ChangeCachePolicy",
-];
-
-/// Whether a change kind is on the automatic-migration allow-list.
-pub fn Safe(Change:&str) -> bool {
-	Safe_Changes.iter().any(|Each| *Each == Change)
-}
+pub use ::Operational::Migration::{Safe, Safe_Changes};
 
 /// The schema string recorded for one projection, when the store has one.
 pub fn Stored_Schema(

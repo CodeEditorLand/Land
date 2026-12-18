@@ -615,13 +615,13 @@ fn build_emitter_writes_out_dir() {
 #[test]
 fn mapped_shapes_expand() {
 	let Out = Expand_Only(
-		r#"fn f(Items:Vec<i32>) -> Vec<i32> { T!(Items |> Mapped(|Each| Each * 2)) }"#,
+		r#"fn f(Item:Vec<i32>) -> Vec<i32> { T!(Item |> Mapped(|Each| Each * 2)) }"#,
 	);
 
 	assert!(Has(&Out, ".iter().map(|Each| Each * 2).collect()"), "{Out}");
 
 	let Out = Expand_Only(
-		r#"fn g(Items:Vec<i32>) -> Vec<i32> { T!(Items |> Mapped_Into(|Each| Each + 1)) }"#,
+		r#"fn g(Item:Vec<i32>) -> Vec<i32> { T!(Item |> Mapped_Into(|Each| Each + 1)) }"#,
 	);
 
 	assert!(Has(&Out, ".into_iter().map(|Each| Each + 1).collect()"), "{Out}");
@@ -630,7 +630,7 @@ fn mapped_shapes_expand() {
 #[test]
 fn counted_shape_expands() {
 	let Out = Expand_Only(
-		r#"fn f(Items:&[i32]) -> usize { T!(Items |> Counted(|Each| *Each > 0)) }"#,
+		r#"fn f(Item:&[i32]) -> usize { T!(Item |> Counted(|Each| *Each > 0)) }"#,
 	);
 
 	assert!(Has(&Out, ".iter().filter(|Each| *Each > 0).count()"), "{Out}");

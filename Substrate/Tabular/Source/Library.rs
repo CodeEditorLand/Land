@@ -32,3 +32,5 @@ pub mod Row;
 pub mod Open;
 
 pub mod Table;
+
+pub mod Descriptor;

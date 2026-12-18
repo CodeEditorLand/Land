@@ -13,6 +13,7 @@ Lexeme = { path = "../Factory/Lexeme" }
 Tabular = { path = "../Tabular" }
 Projective = { path = "../Projective" }
 Operational = { path = "../Operational" }
+Spatial = { path = "../Spatial" }
 Connective = { workspace = true }
 Kernel = { workspace = true }
 Console = { path = "../Console", optional = true }

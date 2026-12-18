@@ -89,6 +89,8 @@ pub use ::Projective::Render::{
 
 	Column,
 
+	Family,
+
 	Mark,
 
 	Plan,
@@ -99,27 +101,6 @@ pub use ::Projective::Render::{
 
 	Table,
 };
-
-pub fn Family(
-	Element:&str,
-
-	Revision:&str,
-
-	Family:&crate::Family::Descriptor,
-
-	Rows:&[serde_json::Value],
-) -> String {
-	let Headers:Vec<&str> = Family.Field.to_vec();
-
-	let Table:Vec<Vec<Cell>> = Rows
-		.iter()
-		.map(|Row| {
-			Family.Field.iter().map(|Field| Cell_Of(Row, Field)).collect()
-		})
-		.collect();
-
-	Render_Cells(Element, Family.Title, Revision, &Headers, &Table)
-}
 
 /// Render the VSCode declarations table (Id, Kind, Side, Module:Line).
 pub fn Schemas(

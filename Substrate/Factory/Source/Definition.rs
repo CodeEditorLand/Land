@@ -149,7 +149,7 @@ L! {
 
 	shape Since(Time) = Time |> Since(::std::time::UNIX_EPOCH) |> Default |> Second;
 
-	shape Head(Items, Message) = Items |> First |> Texted |> Require(Message);
+	shape Head(Item, Message) = Item |> First |> Texted |> Require(Message);
 
 	shape Valued(Value, At) = Value |> Key(At) |> Clone |> Null;
 
@@ -201,7 +201,7 @@ L! {
 		(#Value).map_err(|Problem| format!(#Format, #Arg, Problem))
 	};
 
-	shape Texted_List(Items) = Items |> Iterate |> Map(|Each| Each.to_string()) |> Collect;
+	shape Texted_List(Item) = Item |> Iterate |> Map(|Each| Each.to_string()) |> Collect;
 
 	// A JSON byte array (`[0..255]`) becomes `Vec<u8>`; anything else is empty.
 	shape Bytes(Value, Key) = quote {
@@ -212,7 +212,7 @@ L! {
 			.unwrap_or_default()
 	};
 
-	shape Keyed_List(Items) = Items |> Iterate |> Map(|Each| Each.Key()) |> Collect;
+	shape Keyed_List(Item) = Item |> Iterate |> Map(|Each| Each.Key()) |> Collect;
 
 	shape Name(Path) = Path |> Name;
 
@@ -240,11 +240,11 @@ L! {
 
 	shape Write(Value) = Value |> Write;
 
-	shape Mapped(Items, Fn) = Items |> Iterate |> Map(Fn) |> Collect;
+	shape Mapped(Item, Fn) = Item |> Iterate |> Map(Fn) |> Collect;
 
-	shape Mapped_Into(Items, Fn) = Items |> Into |> Map(Fn) |> Collect;
+	shape Mapped_Into(Item, Fn) = Item |> Into |> Map(Fn) |> Collect;
 
-	shape Counted(Items, Predicate) = Items |> Iterate |> Filtered(Predicate) |> Count;
+	shape Counted(Item, Predicate) = Item |> Iterate |> Filtered(Predicate) |> Count;
 
 	// Anyhow policy: crates that return `anyhow::Result` keep their message
 	// and wrap the error as an `anyhow::Error` instead of a formatted String.

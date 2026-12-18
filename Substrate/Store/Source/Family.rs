@@ -22,77 +22,8 @@ use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde::{Serialize, de::DeserializeOwned};
 
 /// How a family contributes to `Key::Collect`.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Key_Mode {
-	/// One key per row (the default).
-	Full,
+pub use ::Tabular::Descriptor::{Descriptor, Key_Mode};
 
-	/// One key per table: `<Count>@<digest12>` over the sorted row keys.
-	Summary,
-
-	/// No keys.
-	None,
-}
-
-/// One family's declaration: what it is, where it lives, and how to check it.
-pub struct Descriptor {
-	/// The family name (`Error`, `Terminal`, ...).
-	pub Name:&'static str,
-
-	/// The record schema id the family writes.
-	pub Schema:&'static str,
-
-	/// The table the rows live in.
-	pub Table:TableDefinition<'static, &'static str, &'static [u8]>,
-
-	/// The crate path the family belongs to (`Substrate/Store::Error`).
-	pub Subject:&'static str,
-
-	/// The tables this family's check reads.
-	pub Reads:&'static [&'static str],
-
-	/// What the family's consistent check asserts.
-	pub Message:&'static str,
-
-	/// The projection stem the family renders under (`Errors`).
-	pub Title:&'static str,
-
-	/// The projection name the family writes metadata under (`errors`), when
-	/// declared.
-	pub Projection:Option<&'static str>,
-
-	/// `Public` (exposed to consumers and `Generated/`) or `Internal`
-	/// (server-side only: keys, reductions, receipts, steps, plans).
-	pub Visibility:&'static str,
-
-	/// `true` for an event table: rows are visible inside the writing
-	/// transaction (hooks and reducers see them) and cleared before commit.
-	pub Event:bool,
-
-	/// The field names in declaration order.
-	pub Field:&'static [&'static str],
-
-	/// The check id (`Error_Consistent`).
-	pub Check:&'static str,
-
-	/// Number of rows the family currently holds.
-	pub Count:fn(&Path) -> Result<usize, String>,
-
-	/// The keys the family contributes to `Key::Collect`.
-	pub Ids:fn(&Path) -> Result<Vec<String>, String>,
-
-	/// How the family contributes to `Key::Collect` (`Full` by default).
-	pub Key_Mode:Key_Mode,
-
-	/// The rows as JSON values, for the generic `Model::Family` renderer.
-	pub Rows:fn(&Path) -> Result<Vec<serde_json::Value>, String>,
-
-	/// One row formatted as `Family key field=value ...`, for `Eval`.
-	pub Eval:fn(&Path, &str) -> Result<Option<String>, String>,
-
-	/// Every row that fails validation, as `(subject, reason)`.
-	pub Consistent:fn(&Path) -> Result<Vec<(String, String)>, String>,
-}
 
 // The active write transaction of the current thread: a `Write_Rows` (or a
 // reducer driving several writes) owns the transaction; every write and hook
@@ -1005,7 +936,7 @@ macro_rules! Family {
 								Text.clone()
 							},
 
-							Some(serde_json::Value::Array(Items)) => Items
+							Some(serde_json::Value::Array(Item)) => Item
 								.iter()
 								.map(|One| match One {
 									serde_json::Value::String(Text) => {

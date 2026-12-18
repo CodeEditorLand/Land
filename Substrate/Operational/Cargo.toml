@@ -9,3 +9,6 @@ edition = "2021"
 [lib]
 name = "Operational"
 path = "Source/Library.rs"
+
+[dependencies]
+Kernel = { workspace = true }

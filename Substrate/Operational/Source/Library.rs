@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Context` MUST own the thread-local invocation context (`With`, `Current`,
-//!   `For_Lifecycle`) and the deterministic `Random` generator.
-//! - No store or Element dependency; only std.
+//! - `Context`, `Reduce`, `Seal` and `Migration` MUST own the invocation context, pure in-memory reducers, pure sealing helpers and the safe-schema-change allow-list.
+//! - No store or Element dependency; only std and `Kernel`.
 //!
 //! ## Limits
 //!
@@ -23,3 +22,5 @@ pub mod Context;
 pub mod Reduce;
 
 pub mod Seal;
+
+pub mod Migration;

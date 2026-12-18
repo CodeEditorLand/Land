@@ -12,8 +12,6 @@
 //! - In-memory only; no I/O.
 //! - One generic reducer owns ordering and dedup for every fact.
 
-use std::collections::{HashMap, HashSet};
-
 /// Sort rows by a key and drop adjacent duplicates with the same key.
 pub fn By_Key<T, K:Ord + PartialEq, F:Fn(&T) -> K>(
 	Row:Vec<T>,
@@ -29,21 +27,13 @@ pub fn By_Key<T, K:Ord + PartialEq, F:Fn(&T) -> K>(
 	Out
 }
 
-/// How many distinct files reference a name, excluding the declaring file
-/// itself.
-pub fn Referrers(
-	References:&HashMap<String, HashSet<String>>,
+/// How many distinct files in `Files` reference the name, excluding the
+/// declaring file itself. The caller selects the file set for a name; the
+/// reducer stays independent of the map type the caller uses.
+pub fn Referrers<I, S>(Files:I, Own:&str) -> usize
+where
+	I: IntoIterator<Item = S>,
 
-	Name:&str,
-
-	Own:&str,
-) -> usize {
-	References
-		.get(Name)
-		.map(|Files| {
-			let Self_ = if Files.contains(Own) { 1 } else { 0 };
-
-			Files.len().saturating_sub(Self_)
-		})
-		.unwrap_or(0)
+	S: AsRef<str>, {
+	Files.into_iter().filter(|File| File.as_ref() != Own).count()
 }
