@@ -171,6 +171,10 @@ name = "Listener"
 path = "Test/Listener.rs"
 
 [[test]]
+name = "Index"
+path = "Test/Index.rs"
+
+[[test]]
 name = "ProducedBy"
 path = "Test/ProducedBy.rs"
 

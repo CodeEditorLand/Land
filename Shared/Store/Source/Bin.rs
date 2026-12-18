@@ -767,6 +767,11 @@ fn Checks(Arguments:&[String]) {
 				"Column::Derive",
 			);
 
+			let _ = Store::Reducer::Run(
+				std::path::Path::new(&Arguments[1]),
+				"Index::Derive",
+			);
+
 			let Keys = Store::Reducer::Run(
 				std::path::Path::new(&Arguments[1]),
 				"Keys::Collect",

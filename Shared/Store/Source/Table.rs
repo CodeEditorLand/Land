@@ -352,6 +352,10 @@ pub const Filter:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Listener:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Listener");
 
+/// One index declaration: table, name, columns, unique.
+pub const Index:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Index");
+
 /// One declared workaround with its cause, regime and retirement.
 pub const Workaround:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Workaround");

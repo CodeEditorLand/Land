@@ -1,0 +1,61 @@
+//! # Store::Index test: indexes derive from column primary/unique flags
+
+use std::path::PathBuf;
+
+use Store::{Column, Index};
+
+fn Scratch(Name:&str) -> PathBuf {
+	let At = std::env::temp_dir().join(format!(
+		"land-store-index-{Name}-{}.redb",
+		std::process::id()
+	));
+
+	let _ = std::fs::remove_file(&At);
+
+	At
+}
+
+fn Row(Name:&str, Primary:bool, Unique:bool) -> Column::Type {
+	Column::Type {
+		Table:"Position".to_string(),
+		Name:Name.to_string(),
+		Type:"number".to_string(),
+		Default:String::new(),
+		AutoInc:false,
+		Primary,
+		Unique,
+		Position:0,
+	}
+}
+
+#[test]
+fn derive_folds_primary_and_unique_columns_into_indexes() {
+	let At = Scratch("derive");
+
+	Column::Write(&At, &[Row("line", true, false), Row("column", false, true)])
+		.expect("write columns");
+
+	let Rows = Index::Derive(&At).expect("derive");
+
+	assert_eq!(Rows.len(), 2);
+
+	let Primary = Rows.iter().find(|Each| Each.Name == "Position/Primary");
+
+	assert!(Primary.is_some());
+
+	assert!(Primary.unwrap().Unique);
+
+	let Unique = Rows.iter().find(|Each| Each.Name == "Position/Unique/column");
+
+	assert!(Unique.is_some());
+
+	let Count = Index::Write(&At, &Rows).expect("write indexes");
+
+	assert_eq!(Count, 2);
+
+	let For = Index::For_Table(&At, "Position").expect("for table");
+
+	assert_eq!(For.len(), 2);
+
+	let _ = std::fs::remove_file(&At);
+}

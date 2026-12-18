@@ -101,6 +101,8 @@ pub mod Filter;
 
 pub mod Listener;
 
+pub mod Index;
+
 pub mod Fanout;
 
 pub mod Stream;

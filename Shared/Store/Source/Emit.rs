@@ -1432,6 +1432,30 @@ Registry! {
 	)
 }
 
+Registry! {
+	Index_Registry,
+
+	Index_Template,
+
+	"Indexes",
+
+	Index,
+
+	Known,
+
+	(&str, &str, &str, bool),
+
+	(
+		|Each:&crate::Index::Type| Each.Table.clone(),
+
+		|Each:&crate::Index::Type| Each.Name.clone(),
+
+		|Each:&crate::Index::Type| Each.Columns.join(","),
+
+		|Each:&crate::Index::Type| Each.Unique
+	)
+}
+
 /// Fold a generated registry back into its rows: parse the text, read
 /// `COUNT`, `DIGEST` and `ALL`, and verify that `COUNT` matches the row count
 /// and `DIGEST` matches the `|`-joined cells. A mismatch is a failed

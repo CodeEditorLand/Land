@@ -348,6 +348,12 @@ fn the_store_requirements_projection_is_current() {
 		)
 		.expect("writes columns");
 
+		Store::Index::Write(
+			&Store,
+			&Store::Index::Derive(&Store).expect("derives indexes"),
+		)
+		.expect("writes indexes");
+
 		Store::Error::Write(&Store, &Store::Error::Defaults())
 			.expect("writes errors");
 
@@ -547,6 +553,7 @@ fn the_store_requirements_projection_is_current() {
 			Store::Column::Descriptor(),
 			Store::Filter::Descriptor(),
 			Store::Listener::Descriptor(),
+			Store::Index::Descriptor(),
 		] {
 			let Rows = (Family.Rows)(&Store).expect("reads family rows");
 

@@ -577,6 +577,21 @@ Tables! {
 
 		"Listeners.rs"
 	),
+	(
+		Emit_Index_Registry,
+
+		Render_Index,
+
+		Template_Index,
+
+		Index,
+
+		Index_Registry,
+
+		Index_Template,
+
+		"Indexes.rs"
+	),
 }
 
 /// Fold, expand, fold the registry set until it settles (the loop lives in

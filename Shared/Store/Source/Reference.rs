@@ -208,6 +208,11 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"store-internal; subscription listener (id, table, predicate, view) \
 		 with one bundled update per commit",
 	),
+	(
+		"Index",
+		"store-internal; index declaration folded from column flags (table, \
+		 name, columns, unique)",
+	),
 	("Keybinding", "scanned from source by Rest facts"),
 	("Menu", "scanned from source by Rest facts"),
 	("Need", "store-internal; derived from Notices"),
