@@ -96,12 +96,11 @@ pub fn Columns(
 
 	Table:&str,
 ) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> =
-		Read(Store)?.into_iter().filter(|Each| Each.Table == Table).collect();
-
-	crate::Family::Sort_By(&mut Out, |Each| (Each.Position, Each.Name.clone()));
-
-	Ok(Out)
+	Ok(crate::Family::Select(
+		Read(Store)?,
+		|Each| Each.Table == Table,
+		|Each| (Each.Position, Each.Name.clone()),
+	))
 }
 
 /// Fold `Primary`/`Unique` columns into index declarations, ordered by

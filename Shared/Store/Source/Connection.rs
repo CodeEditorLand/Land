@@ -133,12 +133,11 @@ fn Defaults_Decl() -> Vec<Type> {
 
 /// The outgoing edges of one reducer, ordered by `Order` then `Id`.
 pub fn Edges(Store:&std::path::Path, From:&str) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> =
-		Read(Store)?.into_iter().filter(|Each| Each.From == From).collect();
-
-	crate::Family::Sort_By(&mut Out, |Each| (Each.Order, Each.Id.clone()));
-
-	Ok(Out)
+	Ok(crate::Family::Select(
+		Read(Store)?,
+		|Each| Each.From == From,
+		|Each| (Each.Order, Each.Id.clone()),
+	))
 }
 
 /// The outgoing edges of one reducer of one kind (`Compose`, `After`,

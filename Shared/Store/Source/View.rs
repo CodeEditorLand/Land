@@ -205,14 +205,11 @@ pub fn For_Element(
 
 	Element:&str,
 ) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> = Read(Store)?
-		.into_iter()
-		.filter(|Each| Each.Element == Element)
-		.collect();
-
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
-
-	Ok(Out)
+	Ok(crate::Family::Select(
+		Read(Store)?,
+		|Each| Each.Element == Element,
+		|Each| Each.Id.clone(),
+	))
 }
 
 /// The views that read one table, ordered by `Id`: the set an incremental
@@ -223,12 +220,9 @@ pub fn Reading(
 
 	Table:&str,
 ) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> = Read(Store)?
-		.into_iter()
-		.filter(|Each| Each.Reads.iter().any(|Read| Read == Table))
-		.collect();
-
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
-
-	Ok(Out)
+	Ok(crate::Family::Select(
+		Read(Store)?,
+		|Each| Each.Reads.iter().any(|Read| Read == Table),
+		|Each| Each.Id.clone(),
+	))
 }

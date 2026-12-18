@@ -5,31 +5,9 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use std::path::PathBuf;
+mod Support;
 
-/// A scratch store and root, removed when the test ends.
-struct Fixture {
-	Root:PathBuf,
-}
-
-impl Fixture {
-	fn New(Name:&str) -> Self {
-		let Root = std::env::temp_dir()
-			.join(format!("store-host-{Name}-{}", std::process::id()));
-
-		let _ = std::fs::remove_dir_all(&Root);
-
-		std::fs::create_dir_all(&Root).expect("scratch directory");
-
-		Self { Root }
-	}
-
-	fn Store(&self) -> PathBuf { self.Root.join("Knowledge.redb") }
-}
-
-impl Drop for Fixture {
-	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
-}
+use Support::Fixture;
 
 /// One host row.
 fn Host(Id:&str, Root:&str, FrontendDist:&str) -> Store::Host::Type {

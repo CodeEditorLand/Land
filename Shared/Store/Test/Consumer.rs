@@ -20,30 +20,9 @@
 	unused_assignments
 )]
 
-use std::path::PathBuf;
+mod Support;
 
-struct Fixture {
-	Root:PathBuf,
-}
-
-impl Fixture {
-	fn New(Name:&str) -> Self {
-		let Root = std::env::temp_dir()
-			.join(format!("store-consumer-{Name}-{}", std::process::id()));
-
-		let _ = std::fs::remove_dir_all(&Root);
-
-		std::fs::create_dir_all(&Root).expect("scratch directory");
-
-		Self { Root }
-	}
-
-	fn Store(&self) -> PathBuf { self.Root.join("Knowledge.redb") }
-}
-
-impl Drop for Fixture {
-	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
-}
+use Support::Fixture;
 
 fn Row(
 	Service:&str,

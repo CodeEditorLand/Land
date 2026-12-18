@@ -6,12 +6,13 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use std::{
-	cell::Cell,
-	path::{Path, PathBuf},
-};
+use std::{cell::Cell, path::Path};
 
 use Store::Junction::{self, Producer, State};
+
+mod Support;
+
+use Support::Fixture;
 
 /// A need with no variant constraint.
 fn Need(
@@ -24,39 +25,12 @@ fn Need(
 	Store::Poll::Need { From, Kind, Variant }
 }
 
-/// A scratch tree and store, removed when the test ends.
-struct Fixture {
-	Root:PathBuf,
-}
-
 impl Fixture {
-	fn New(Name:&str) -> Self {
-		let Root = std::env::temp_dir()
-			.join(format!("store-junction-{Name}-{}", std::process::id()));
-
-		let _ = std::fs::remove_dir_all(&Root);
-
-		std::fs::create_dir_all(Root.join("tree")).expect("tree");
-
-		std::fs::write(Root.join("tree").join("one.js"), "alpha")
-			.expect("file");
-
-		Self { Root }
-	}
-
-	fn Tree(&self) -> String { self.Root.join("tree").display().to_string() }
-
-	fn Store(&self) -> PathBuf { self.Root.join("Knowledge.redb") }
-
 	/// Create an empty store: a consumer polls a store that exists, and an
 	/// absent store is a different answer.
 	fn Init(&self) {
 		let _ = Store::Open::Write(&self.Store()).expect("store");
 	}
-}
-
-impl Drop for Fixture {
-	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
 }
 
 /// A producer that publishes the fixture tree as `Rest/Tree`, counting calls.

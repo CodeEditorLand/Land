@@ -1005,6 +1005,22 @@ macro_rules! Family {
 	};
 }
 
+/// Filter rows by a predicate and sort by a projected key: the shared body of
+/// every `For_*` / `Reading` helper.
+pub fn Select<T, K:Ord>(
+	Rows:Vec<T>,
+
+	Predicate:impl Fn(&T) -> bool,
+
+	Key:impl Fn(&T) -> K,
+) -> Vec<T> {
+	let mut Out:Vec<T> = Rows.into_iter().filter(|Each| Predicate(Each)).collect();
+
+	Sort_By(&mut Out, Key);
+
+	Out
+}
+
 /// Sort rows in place by a projected key: the shared tail of every `For_*`
 /// / `Reading` helper.
 pub fn Sort_By<T, K:Ord>(Rows:&mut [T], Key:impl Fn(&T) -> K) {

@@ -6,10 +6,14 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 use quote::ToTokens;
 use redb::{ReadableDatabase, ReadableTable};
+
+mod Support;
+
+use Support::Fixture;
 
 /// A need with no variant constraint.
 fn Need(
@@ -20,35 +24,6 @@ fn Need(
 	Variant:&'static str,
 ) -> Store::Poll::Need<'static> {
 	Store::Poll::Need { From, Kind, Variant }
-}
-
-/// A scratch tree and store, removed when the test ends.
-struct Fixture {
-	Root:PathBuf,
-}
-
-impl Fixture {
-	fn New(Name:&str) -> Self {
-		let Root = std::env::temp_dir()
-			.join(format!("store-round-{Name}-{}", std::process::id()));
-
-		let _ = std::fs::remove_dir_all(&Root);
-
-		std::fs::create_dir_all(Root.join("tree")).expect("tree");
-
-		std::fs::write(Root.join("tree").join("one.js"), "alpha")
-			.expect("file");
-
-		Self { Root }
-	}
-
-	fn Tree(&self) -> String { self.Root.join("tree").display().to_string() }
-
-	fn Store(&self) -> PathBuf { self.Root.join("Knowledge.redb") }
-}
-
-impl Drop for Fixture {
-	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
 }
 
 #[test]

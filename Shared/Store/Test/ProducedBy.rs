@@ -1,23 +1,16 @@
 //! # Store::Produced_By test: producer edges record a binary digest and survive an upsert
 
-use std::path::PathBuf;
-
 use Store::ProducedBy;
 
-fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("land-store-producedby-{Name}-{}", std::process::id()));
+mod Support;
 
-	let _ = std::fs::remove_dir_all(&At);
-
-	std::fs::create_dir_all(&At).expect("dir");
-
-	At
-}
+use Support::Fixture;
 
 #[test]
 fn RecordDigestsTheBinaryAndKeepsOtherEdges() {
-	let Root = Scratch("record");
+	let F = Fixture::New("producedby-record");
+
+	let Root = F.Root.clone();
 
 	let Binary = Root.join("Maintain");
 
@@ -68,6 +61,4 @@ fn RecordDigestsTheBinaryAndKeepsOtherEdges() {
 	.expect("rows");
 
 	assert_eq!(Rows.len(), 1, "the first edge survived the second write");
-
-	let _ = std::fs::remove_dir_all(&Root);
 }

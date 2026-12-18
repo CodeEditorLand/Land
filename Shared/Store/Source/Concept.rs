@@ -135,12 +135,11 @@ pub fn For_Family(
 
 	Family:&str,
 ) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> =
-		Read(Store)?.into_iter().filter(|Each| Each.Family == Family).collect();
-
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
-
-	Ok(Out)
+	Ok(crate::Family::Select(
+		Read(Store)?,
+		|Each| Each.Family == Family,
+		|Each| Each.Id.clone(),
+	))
 }
 
 /// The families that have no `Concept` row naming them.

@@ -82,12 +82,11 @@ pub fn For_Table(
 
 	Table:&str,
 ) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> =
-		Read(Store)?.into_iter().filter(|Each| Each.Table == Table).collect();
-
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
-
-	Ok(Out)
+	Ok(crate::Family::Select(
+		Read(Store)?,
+		|Each| Each.Table == Table,
+		|Each| Each.Id.clone(),
+	))
 }
 
 /// The rows a listener's query matches: the watched table's rows as JSON,
