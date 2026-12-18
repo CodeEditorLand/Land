@@ -88,7 +88,7 @@ Family! {
 
 /// The authored routes for Mountain's command surface.
 fn Defaults_Decl() -> Vec<Type> {
-	let Rows:&[(&str, &str, &str, &str, &str)] = &[
+	let Row:&[(&str, &str, &str, &str, &str)] = &[
 		(
 			"workbench.action.files.openFile",
 			"OpenFile",
@@ -120,9 +120,9 @@ fn Defaults_Decl() -> Vec<Type> {
 		(
 			"workbench.action.openWalkthrough",
 			"OpenWalkthrough",
-			"Mountain",
-			"",
-			"Stub",
+			"Sky",
+			"CommandRelay",
+			"Routed",
 		),
 		("setContext", "SetContext", "Mountain", "", "Routed"),
 		("vscode.open", "VSCodeOpen", "Mountain", "", "Routed"),
@@ -136,7 +136,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		),
 	];
 
-	S!(Mapped(Rows, |(Command, Handler, Owner, Capability, State)| {
+	S!(Mapped(Row, |(Command, Handler, Owner, Capability, State)| {
 		Type {
 			Command:Command.to_string(),
 

@@ -142,9 +142,9 @@ pub fn Table_Of(Writes:&[String]) -> Vec<String> {
 /// The tables written by the last committed transaction, read back from the
 /// `Commitlog` row with the highest `Seq`.
 pub fn Last_Written(Store:&Path) -> Result<Vec<String>, String> {
-	let Rows = crate::Commitlog::Read(Store)?;
+	let Row = crate::Commitlog::Read(Store)?;
 
-	let Last = S!(Let_Some(Rows.iter().max_by_key(|Each| Each.Seq), Last, {
+	let Last = S!(Let_Some(Row.iter().max_by_key(|Each| Each.Seq), Last, {
 		return Ok(Vec::new());
 	}));
 

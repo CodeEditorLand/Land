@@ -78,16 +78,16 @@ pub fn Shape(Each:&S2Shape::Type) -> S2Shape::Type {
 }
 
 /// The ids of the sequences whose cover disagrees with their path.
-pub fn Stale_Sequences(Rows:&[S2Sequence::Type]) -> Vec<String> {
-	Rows.iter()
+pub fn Stale_Sequences(Row:&[S2Sequence::Type]) -> Vec<String> {
+	Row.iter()
 		.filter(|Each| Each.Region != Cover(&Path_Cells(&Each.Path)))
 		.map(|Each| Each.Id.clone())
 		.collect()
 }
 
 /// The ids of the flows whose cover disagrees with their path.
-pub fn Stale_Flows(Rows:&[S2Flow::Type]) -> Vec<String> {
-	Rows.iter()
+pub fn Stale_Flows(Row:&[S2Flow::Type]) -> Vec<String> {
+	Row.iter()
 		.filter(|Each| Each.Region != Cover(&Path_Cells(&Each.Path)))
 		.map(|Each| Each.Id.clone())
 		.collect()

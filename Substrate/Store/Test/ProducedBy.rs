@@ -47,18 +47,18 @@ fn RecordDigestsTheBinaryAndKeepsOtherEdges() {
 
 	assert_eq!(Second.Profile, "release");
 
-	let Rows =
+	let Row =
 		ProducedBy::For_Artifact(&At, "Element/Sky/Target").expect("rows");
 
-	assert_eq!(Rows.len(), 1);
+	assert_eq!(Row.len(), 1);
 
-	assert_eq!(Rows[0].Profile, "release");
+	assert_eq!(Row[0].Profile, "release");
 
-	let Rows = ProducedBy::For_Artifact(
+	let Row = ProducedBy::For_Artifact(
 		&At,
 		"Element/Rest/Target/Microsoft/VSCode/out/vs",
 	)
 	.expect("rows");
 
-	assert_eq!(Rows.len(), 1, "the first edge survived the second write");
+	assert_eq!(Row.len(), 1, "the first edge survived the second write");
 }

@@ -87,26 +87,26 @@ fn Load_Inner(Store:&Path) -> Result<Type, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Rows = crate::Rows::Bytes(&Read, Table::Service)?;
+	let Row = crate::Row::Bytes(&Read, Table::Service)?;
 
 	let mut Services:Vec<Service::Type> =
-		crate::Rows::Parse(Rows, |Key, Bytes| {
+		crate::Row::Parse(Row, |Key, Bytes| {
 			S!(Spanned(serde_json::from_slice(Bytes), "service `{}`: {}", Key))
 		})?;
 
 	Services.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
-	let Rows = crate::Rows::Bytes(&Read, Table::Claim)?;
+	let Row = crate::Row::Bytes(&Read, Table::Claim)?;
 
 	let mut Claims:Vec<Claim::Type> =
-		crate::Rows::Parse(Rows, |Key, Bytes| {
+		crate::Row::Parse(Row, |Key, Bytes| {
 			serde_json::from_slice(Bytes)
 				.map_err(|Problem| format!("claim `{}`: {Problem}", Key))
 		})?;
 
 	Claims.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
-	let Artefacts = Ask::Rows(&Read)?;
+	let Artefacts = Ask::Row(&Read)?;
 
 	Ok(Type { Services, Claims, Artefacts })
 }

@@ -207,11 +207,11 @@ pub fn Record() -> Vec<Requirement::Type> {
 
 /// Render and write `Substrate/Store/Model/Requirement.md`.
 pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
-	let Rows = Record();
+	let Row = Record();
 
 	Model::Write(
 		CrateDir,
 		"Requirement.md",
-		&Model::Requirement("Store", Revision, &Rows),
+		&Model::Requirement("Store", Revision, &Row),
 	)
 }

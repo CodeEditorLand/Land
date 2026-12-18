@@ -76,9 +76,9 @@ Family! {
 			)
 		));
 
-		let Rows = crate::Freeze::For_Variant(Store, &Each.Variant)?;
+		let Row = crate::Freeze::For_Variant(Store, &Each.Variant)?;
 
-		if Rows.len() != Each.Count as usize {
+		if Row.len() != Each.Count as usize {
 			return Err(format!(
 				"lock `{}` count {} != {} freeze(s) for variant `{}`",
 
@@ -86,13 +86,13 @@ Family! {
 
 				Each.Count,
 
-				Rows.len(),
+				Row.len(),
 
 				Each.Variant
 			));
 		}
 
-		let Computed = crate::Freeze::Set_Digest(&Rows);
+		let Computed = crate::Freeze::Set_Digest(&Row);
 
 		crate::Seal::Sealed("lock", &Each.Id, &Each.Digest, &Computed)?;
 
@@ -117,13 +117,13 @@ pub fn Seal(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Vec::new();
 
 	for Variant in Variants {
-		let Rows = crate::Freeze::For_Variant(Store, &Variant)?;
+		let Row = crate::Freeze::For_Variant(Store, &Variant)?;
 
 		Out.push(Type {
 			Id:format!("{Variant}/Current"),
 			Variant:Variant.clone(),
-			Count:Rows.len() as u32,
-			Digest:crate::Freeze::Set_Digest(&Rows),
+			Count:Row.len() as u32,
+			Digest:crate::Freeze::Set_Digest(&Row),
 			Derivation:"Lock::Seal".to_string(),
 		});
 	}
@@ -135,18 +135,18 @@ pub fn Seal(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 /// digest mismatch is an error naming the lock.
 pub fn Verify(Store:&std::path::Path) -> Result<(), String> {
 	for Each in Read(Store)? {
-		let Rows = crate::Freeze::For_Variant(Store, &Each.Variant)?;
+		let Row = crate::Freeze::For_Variant(Store, &Each.Variant)?;
 
-		if Rows.len() != Each.Count as usize {
+		if Row.len() != Each.Count as usize {
 			return Err(format!(
 				"lock `{}` count {} != {} freeze(s)",
 				Each.Id,
 				Each.Count,
-				Rows.len()
+				Row.len()
 			));
 		}
 
-		let Computed = crate::Freeze::Set_Digest(&Rows);
+		let Computed = crate::Freeze::Set_Digest(&Row);
 
 		if Computed != Each.Digest {
 			return Err(format!(

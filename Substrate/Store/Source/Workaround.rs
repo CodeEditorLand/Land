@@ -137,7 +137,7 @@ Family! {
 pub fn Write_With(
 	Store:&std::path::Path,
 
-	Rows:&[Type],
+	Row:&[Type],
 
 	Scanned:usize,
 
@@ -147,7 +147,7 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
-	let Count = Write(Store, Rows)?;
+	let Count = Write(Store, Row)?;
 
 	let Inner = crate::Open::Write(Store)?;
 
@@ -182,7 +182,7 @@ pub fn Write_With(
 /// rows: `Obligation`, `Need` (keyed by tool) or `Decision`. Returns the
 /// unresolved causes by row id; an empty list means every cause resolves.
 pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<String>, String> {
-	let Rows = Read(Store)?;
+	let Row = Read(Store)?;
 
 	let Obligations = crate::Obligation::Read(Store)?;
 
@@ -192,7 +192,7 @@ pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<String>, String> {
 
 	let mut Out:Vec<String> = Vec::new();
 
-	for Each in Rows {
+	for Each in Row {
 		let Some((Family, Id)) = Each.Cause.split_once('/') else {
 			Out.push(format!(
 				"{}: cause `{}` is not `Family/Id`",
@@ -226,13 +226,13 @@ pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<String>, String> {
 /// Workaround rows whose `Obligation` cause is `Closed` while the row is not
 /// `Retired`: the fix landed, so the row and its code must be gone.
 pub fn Stale(Store:&std::path::Path) -> Result<Vec<String>, String> {
-	let Rows = Read(Store)?;
+	let Row = Read(Store)?;
 
 	let Obligations = crate::Obligation::Read(Store)?;
 
 	let mut Out:Vec<String> = Vec::new();
 
-	for Each in Rows {
+	for Each in Row {
 		if Each.Status == "Retired" {
 			continue;
 		}
@@ -257,12 +257,12 @@ pub fn Stale(Store:&std::path::Path) -> Result<Vec<String>, String> {
 /// Count workaround rows per Element: the census the projection reports and
 /// the retirement gate expects to shrink, never grow.
 pub fn Census(Store:&std::path::Path) -> Result<Vec<(String, usize)>, String> {
-	let Rows = Read(Store)?;
+	let Row = Read(Store)?;
 
 	let mut Map:std::collections::BTreeMap<String, usize> =
 		std::collections::BTreeMap::new();
 
-	for Each in Rows {
+	for Each in Row {
 		*Map.entry(Each.Element).or_default() += 1;
 	}
 

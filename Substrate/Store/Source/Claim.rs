@@ -68,9 +68,9 @@ pub fn Read(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Rows = crate::Rows::Bytes(&Read, Table::Claim)?;
+	let Row = crate::Row::Bytes(&Read, Table::Claim)?;
 
-	let mut Out:Vec<Type> = crate::Rows::Parse(Rows, |Key, Bytes| {
+	let mut Out:Vec<Type> = crate::Row::Parse(Row, |Key, Bytes| {
 		S!(Spanned(serde_json::from_slice(Bytes), "claim `{}`: {}", Key))
 	})?;
 

@@ -35,9 +35,9 @@ fn the_default_concepts_are_organised_and_sealed() {
 fn a_tampered_concept_breaks_the_seal() {
 	let At = Scratch("seal");
 
-	let mut Rows = Concept::Defaults();
+	let mut Row = Concept::Defaults();
 
-	let mut One = Rows.remove(0);
+	let mut One = Row.remove(0);
 
 	One.Definition.push_str(" (edited)");
 

@@ -29,7 +29,7 @@ use std::path::Path;
 pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 	let Stored = S!(crate::Reducer::Read(Store) |> Default);
 
-	let Rows =
+	let Row =
 		if Stored.is_empty() { crate::Reducer::Defaults() } else { Stored };
 
 	let Defaults = crate::Reducer::Defaults();
@@ -38,7 +38,7 @@ pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 		S!(Or(Defaults.iter().position(|Each| Each.Id == Id), usize::MAX))
 	};
 
-	let mut Remaining:Vec<&crate::Reducer::Type> = Rows
+	let mut Remaining:Vec<&crate::Reducer::Type> = Row
 		.iter()
 		.filter(|Each| Each.Kind == "Reduce" && Each.Id != "Cascade::Run")
 		.collect();

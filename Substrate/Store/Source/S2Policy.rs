@@ -95,8 +95,8 @@ pub fn Digest_For(Each:&Type) -> String {
 }
 
 /// The state of one rail, or `None` when the rail has no policy row.
-pub fn State_Of<'a>(Rows:&'a [Type], Rail:&str) -> Option<&'a str> {
-	Rows.iter().find(|Each| Each.Rail == Rail).map(|Each| Each.State.as_str())
+pub fn State_Of<'a>(Row:&'a [Type], Rail:&str) -> Option<&'a str> {
+	Row.iter().find(|Each| Each.Rail == Rail).map(|Each| Each.State.as_str())
 }
 
 /// The stored seed policies: the three rails the boot `Advance` template

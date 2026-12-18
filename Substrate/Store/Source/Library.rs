@@ -185,7 +185,7 @@ pub mod Manifest;
 
 pub mod Model;
 
-pub mod Open;
+pub use Tabular::Open;
 
 pub mod Plan;
 
@@ -218,7 +218,7 @@ pub mod Requirement;
 
 pub mod Route;
 
-pub mod Rows;
+pub use Tabular::Row;
 
 pub mod Spec;
 

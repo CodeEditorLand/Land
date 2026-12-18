@@ -134,7 +134,7 @@ pub fn Derive(
 pub fn Write_With(
 	Store:&std::path::Path,
 
-	Rows:&[Type],
+	Row:&[Type],
 
 	Scanned:usize,
 
@@ -144,7 +144,7 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
-	let Count = Write(Store, Rows)?;
+	let Count = Write(Store, Row)?;
 
 	let Inner = crate::Open::Write(Store)?;
 

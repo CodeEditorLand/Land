@@ -64,17 +64,17 @@ Family! {
 /// Mark one mined motif claimed (a `Decision` or `FactKind` took it); returns
 /// the row.
 pub fn Claim(Store:&std::path::Path, Motif:&str) -> Result<Type, String> {
-	let mut Rows = Read(Store)?;
+	let mut Row = Read(Store)?;
 
-	let Index = S!(Let_Some(Rows.iter().position(|Each| Each.Motif == Motif), Index, {
+	let Index = S!(Let_Some(Row.iter().position(|Each| Each.Motif == Motif), Index, {
 		return Err(format!("mined motif `{Motif}` is absent"));
 	}));
 
-	Rows[Index].Claimed = true;
+	Row[Index].Claimed = true;
 
-	let One = Rows[Index].clone();
+	let One = Row[Index].clone();
 
-	Write(Store, &Rows)?;
+	Write(Store, &Row)?;
 
 	Ok(One)
 }

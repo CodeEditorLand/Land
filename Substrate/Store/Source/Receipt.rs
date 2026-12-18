@@ -4,7 +4,7 @@
 //!
 //! The `Receipt` table: one row per derivation run - which rule ran, on which
 //! encoding revision, what output digest it produced, which gate decides it,
-//! and the verdict. Rows are upserted by `Element/Id`, so a later run on a new
+//! and the verdict. Row are upserted by `Element/Id`, so a later run on a new
 //! revision adds to the log instead of overwriting the old one.
 //!
 //! ## Why it exists

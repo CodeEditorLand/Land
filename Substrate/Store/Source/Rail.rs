@@ -194,7 +194,7 @@ pub fn Reduce(
 }
 
 /// Append (upsert) touches to the journal.
-pub fn Write_Touches(Store:&Path, Rows:&[Touch]) -> Result<usize, String> {
+pub fn Write_Touches(Store:&Path, Row:&[Touch]) -> Result<usize, String> {
 	let Inner = crate::Open::Write(Store)?;
 
 	let Write = S!(Try(Inner.begin_write()))?;
@@ -202,7 +202,7 @@ pub fn Write_Touches(Store:&Path, Rows:&[Touch]) -> Result<usize, String> {
 	{
 		let mut At = S!(Try(Write.open_table(Table::Touch)))?;
 
-		for Each in Rows {
+		for Each in Row {
 			let Bytes = S!(Try(serde_json::to_vec(Each)))?;
 
 			S!(Try(At.insert(Each.Key().as_str(), Bytes.as_slice())))?;
@@ -211,7 +211,7 @@ pub fn Write_Touches(Store:&Path, Rows:&[Touch]) -> Result<usize, String> {
 
 	S!(Try(Write.commit()))?;
 
-	Ok(Rows.len())
+	Ok(Row.len())
 }
 
 /// Every touch the store holds, sorted by rail then sequence.
@@ -220,9 +220,9 @@ pub fn Read_Touches(Store:&Path) -> Result<Vec<Touch>, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Rows = crate::Rows::Bytes(&Read, Table::Touch)?;
+	let Row = crate::Row::Bytes(&Read, Table::Touch)?;
 
-	let mut Out:Vec<Touch> = crate::Rows::Parse(Rows, |Key, Bytes| {
+	let mut Out:Vec<Touch> = crate::Row::Parse(Row, |Key, Bytes| {
 		S!(Spanned(serde_json::from_slice(Bytes), "touch `{}`: {}", Key))
 	})?;
 

@@ -13,13 +13,13 @@ const Probe:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Event_Probe");
 
 fn Write(At:&std::path::Path, Event:bool) -> Result<usize, String> {
-	let Rows = vec!["a".to_string(), "b".to_string()];
+	let Row = vec!["a".to_string(), "b".to_string()];
 
 	Family::Write_Rows(
 		At,
 		"Event_Probe",
 		Probe,
-		&Rows,
+		&Row,
 		|Each:&String| Each.clone(),
 		|_Store:&std::path::Path, _Each:&String| Ok(()),
 		None,
@@ -35,11 +35,11 @@ fn an_event_write_leaves_no_rows_behind() {
 
 	Write(&At, true).expect("write event");
 
-	let Rows =
+	let Row =
 		Family::Read_Rows::<String>(&At, Probe, |Each:&String| Each.clone())
 			.expect("read probe");
 
-	assert!(Rows.is_empty(), "event rows are cleared at commit");
+	assert!(Row.is_empty(), "event rows are cleared at commit");
 
 	let _ = std::fs::remove_file(&At);
 }
@@ -50,11 +50,11 @@ fn a_plain_write_keeps_its_rows() {
 
 	Write(&At, false).expect("write plain");
 
-	let Rows =
+	let Row =
 		Family::Read_Rows::<String>(&At, Probe, |Each:&String| Each.clone())
 			.expect("read probe");
 
-	assert_eq!(Rows.len(), 2);
+	assert_eq!(Row.len(), 2);
 
 	let _ = std::fs::remove_file(&At);
 }

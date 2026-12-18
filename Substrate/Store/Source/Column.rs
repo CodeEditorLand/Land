@@ -106,11 +106,11 @@ pub fn Columns(
 /// Fold `Primary`/`Unique` columns into index declarations, ordered by
 /// `Table` then `Name`.
 pub fn Indexes(Store:&std::path::Path) -> Result<Vec<Index>, String> {
-	let Rows = Read(Store)?;
+	let Row = Read(Store)?;
 
 	let mut Out:Vec<Index> = Vec::new();
 
-	for Each in &Rows {
+	for Each in &Row {
 		if Each.Primary {
 			Out.push(Index {
 				Table:Each.Table.clone(),

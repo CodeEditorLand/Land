@@ -103,10 +103,10 @@ fn Transition_Refuses_Bad_Kinds_Self_Edge_And_Digest() {
 
 #[test]
 fn Next_Finds_The_Declared_Edge_For_A_Surface() {
-	let Rows = Transition::Defaults();
+	let Row = Transition::Defaults();
 
 	let Found = Transition::Next(
-		&Rows,
+		&Row,
 		"RendererMain/statusbar:set",
 		"Emulated",
 		"Handler_Exists",
@@ -117,7 +117,7 @@ fn Next_Finds_The_Declared_Edge_For_A_Surface() {
 
 	assert!(
 		Transition::Next(
-			&Rows,
+			&Row,
 			"RendererMain/statusbar:set",
 			"Native",
 			"Handler_Exists"
@@ -129,9 +129,9 @@ fn Next_Finds_The_Declared_Edge_For_A_Surface() {
 
 #[test]
 fn Swallow_Rules_Map_Each_Active_Provider_Kind() {
-	let Rows = Provider::Defaults();
+	let Row = Provider::Defaults();
 
-	let Rules = Provider::Swallow_Rules(&Rows);
+	let Rules = Provider::Swallow_Rules(&Row);
 
 	let Find = |Pattern:&str| {
 		Rules
@@ -155,7 +155,7 @@ fn Swallow_Rules_Map_Each_Active_Provider_Kind() {
 		Some((String::from("SWALLOW"), String::from("Mountain")))
 	);
 
-	let mut Retired = Rows[0].clone();
+	let mut Retired = Row[0].clone();
 
 	Retired.State = String::from("Retired");
 
@@ -168,7 +168,7 @@ fn Swallow_Rules_Map_Each_Active_Provider_Kind() {
 		"a retired provider contributes no rule"
 	);
 
-	let Text = Provider::Swallow_Map_Text(&Rows);
+	let Text = Provider::Swallow_Map_Text(&Row);
 
 	assert!(
 		Text.contains(

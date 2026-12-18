@@ -67,7 +67,7 @@ Family! {
 
 /// The authored protocol machines.
 fn Defaults_Decl() -> Vec<Type> {
-	let Rows:&[(&str, &str, &str, &str, &str)] = &[
+	let Row:&[(&str, &str, &str, &str, &str)] = &[
 		("Requirement", "Open", "Gate", "Satisfied", "Model::Gate"),
 		("Requirement", "Open", "Fail", "Violated", "Gate"),
 		("Requirement", "Satisfied", "Drift", "Open", "Model::Gate"),
@@ -140,7 +140,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("ExtensionHost", "Active", "Crash", "Crashed", "Cocoon"),
 	];
 
-	Rows.iter()
+	Row.iter()
 		.map(|(Machine, From, Event, To, Guard)| {
 			Type {
 				Machine:Machine.to_string(),
@@ -160,7 +160,7 @@ fn Defaults_Decl() -> Vec<Type> {
 /// The pure reducer: the state an event leads to from `From`, or a named
 /// refusal.
 pub fn Advance(
-	Rows:&[Type],
+	Row:&[Type],
 
 	Machine:&str,
 
@@ -168,7 +168,7 @@ pub fn Advance(
 
 	Event:&str,
 ) -> Result<String, String> {
-	Rows.iter()
+	Row.iter()
 		.find(|Each| {
 			Each.Machine == Machine && Each.From == From && Each.Event == Event
 		})
@@ -181,10 +181,10 @@ pub fn Advance(
 }
 
 /// The states a machine can be in (every `From` and `To`), sorted.
-pub fn States(Rows:&[Type], Machine:&str) -> Vec<String> {
+pub fn States(Row:&[Type], Machine:&str) -> Vec<String> {
 	let mut Out:Vec<String> = Vec::new();
 
-	for Each in Rows.iter().filter(|Each| Each.Machine == Machine) {
+	for Each in Row.iter().filter(|Each| Each.Machine == Machine) {
 		Out.push(Each.From.clone());
 
 		Out.push(Each.To.clone());

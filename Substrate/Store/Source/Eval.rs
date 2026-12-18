@@ -77,9 +77,9 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		"Element" => return Element(Store, Id, "all"),
 
 		"Reducer" => {
-			let Rows = crate::Reducer::Read(Store)?;
+			let Row = crate::Reducer::Read(Store)?;
 
-			match Rows.iter().find(|Each| Each.Id == Id) {
+			match Row.iter().find(|Each| Each.Id == Id) {
 				Some(One) => {
 					Out.push_str(&format!(
 						"Reducer {} element={} kind={} reads={} writes={}",
@@ -98,9 +98,9 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		},
 
 		"Check" => {
-			let Rows = crate::Check::Read(Store)?;
+			let Row = crate::Check::Read(Store)?;
 
-			match Rows.iter().find(|Each| Each.Id == Id) {
+			match Row.iter().find(|Each| Each.Id == Id) {
 				Some(One) => {
 					Out.push_str(&format!(
 						"Check {} severity={} subject={} message={}",
@@ -113,9 +113,9 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		},
 
 		"Requirement" => {
-			let Rows = crate::Requirement::Read(Store)?;
+			let Row = crate::Requirement::Read(Store)?;
 
-			match Rows.iter().find(|Each| Each.Key() == Key) {
+			match Row.iter().find(|Each| Each.Key() == Key) {
 				Some(One) => {
 					Out.push_str(&format!(
 						"Requirement {} element={} status={} predicate={} \
@@ -138,10 +138,10 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		},
 
 		"Flag" => {
-			let Rows = S!(crate::Subscription::Read(Store) |> Default);
+			let Row = S!(crate::Subscription::Read(Store) |> Default);
 
 			let Hits:Vec<_> =
-				Rows.iter().filter(|Each| Each.Detail == Id).collect();
+				Row.iter().filter(|Each| Each.Detail == Id).collect();
 
 			Out.push_str(&format!(
 				"Flag {} subscription(s)={}",

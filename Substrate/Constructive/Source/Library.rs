@@ -273,8 +273,8 @@ pub const Spec:&[Spec] = &[
 
 		Predicate:"Shared_Depends_On_No_Element",
 
-		Expected:"Shared/* depends on no Element; an Element depends on \
-		          Shared/* only",
+		Expected:"Substrate/* depends on no Element; an Element depends on \
+		          Substrate/* only",
 
 		Gate:"cargo test -p Build",
 	},
@@ -391,7 +391,7 @@ mod Requirements_Test {
 			.filter(|Text| {
 				Text.contains("/Model/")
 					|| Text.contains("/Store/Facts/")
-					|| Text.contains("/Shared/")
+					|| Text.contains("/Substrate/")
 					|| Text.contains("/Plan/")
 			})
 			.collect();
@@ -771,8 +771,8 @@ mod Requirements_Test {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
 		assert!(
-			!Root.join("Shared/Composition").exists(),
-			"Shared/Composition must not exist: cfg comes from rails, not a \
+			!Root.join("Substrate/Composition").exists(),
+			"Substrate/Composition must not exist: cfg comes from rails, not a \
 			 crate"
 		);
 
@@ -781,8 +781,8 @@ mod Requirements_Test {
 				|> Default);
 
 		assert!(
-			!Cargo.contains("Shared/Composition"),
-			"Mountain must not depend on Shared/Composition"
+			!Cargo.contains("Substrate/Composition"),
+			"Mountain must not depend on Substrate/Composition"
 		);
 
 		let Build = B!(std::fs::read_to_string(Root.join(

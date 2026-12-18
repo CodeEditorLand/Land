@@ -14,7 +14,7 @@
 //!    `Connective::Cfg` and the proc macro only; every other caller asks one of
 //!    the helpers.
 //! 3. Every `#[Rail::when/unless("Capability/<Name>")]` names a capability
-//!    declared in `Shared/Store/Source/Capability.rs` (currently `Window`,
+//!    declared in `Substrate/Store/Source/Capability.rs` (currently `Window`,
 //!    `CommandRelay`, `DocumentService`) and its derived flag matches that
 //!    declaration's feature (`Connective::Cfg::Capability_Flag(Name) ==
 //!    Connective::Cfg::Capability_Name(Feature)`). The rule keeps the attribute
@@ -34,7 +34,7 @@ const Skip_Dirs:&[&str] =
 	&["Target", "Documentation", "Dependency", "node_modules", ".git"];
 
 /// The authored capability declarations the Rail paths must match.
-const Declarations_Path:&str = "Shared/Store/Source/Capability.rs";
+const Declarations_Path:&str = "Substrate/Store/Source/Capability.rs";
 
 /// The capability declarations that must exist (the authored rows).
 const Expected_Declarations:&[&str] =

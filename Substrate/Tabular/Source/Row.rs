@@ -1,4 +1,4 @@
-//! # Rows: one table read into owned bytes, then parsed in parallel
+//! # Row: one table read into owned bytes, then parsed in parallel
 //!
 //! ## What this is
 //!
@@ -64,12 +64,12 @@ pub fn Bytes(
 /// `Fault` is the caller's own wording for a row that will not parse, so a
 /// store read keeps naming the record it could not read.
 pub fn Parse<T, F>(
-	Rows:Vec<(String, Vec<u8>)>,
+	Row:Vec<(String, Vec<u8>)>,
 
 	Fault:F,
 ) -> Result<Vec<T>, String>
 where
 	T: Send,
 	F: Fn(&str, &[u8]) -> Result<T, String> + Sync + Send, {
-	Rows.into_par_iter().map(|(Key, Bytes)| Fault(&Key, &Bytes)).collect()
+	Row.into_par_iter().map(|(Key, Bytes)| Fault(&Key, &Bytes)).collect()
 }

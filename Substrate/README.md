@@ -1,11 +1,12 @@
 # Substrate
 
 The shared substrate library: domain-neutral crates every Element may depend on
-through its own `Cargo.toml`. `Kernel` is the common bottom library; substrate
-crates (Connective, Lexical, Tabular, Reactive, Operational, Composite,
-Compositional, Constructive, Evidential, Behavioural, Analytic, Hosted,
-Normative, Projective, Syntactic, Communicative, Interactive) are extracted
-here as they are proven.
+through its own `Cargo.toml`. `Kernel` is the common bottom library; all shared
+crates now live here (`Composite`, `Connective`, `Console`, `Constructive`,
+`Evidential`, `Fact`, `Factory`, `Lexeme`, `Kernel`, `Lexical`, `Pulse`, `Rail`,
+`Store`, `Syntactic`, `Tabular`). The substrate split (`Reactive`, `Operational`,
+`Compositional`, `Normative`, `Projective`, `Hosted`, etc.) is the remaining
+decomposition.
 
 Rules:
 

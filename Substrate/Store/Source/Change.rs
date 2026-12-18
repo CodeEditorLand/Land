@@ -4,7 +4,7 @@
 //!
 //! The `Change` journal: one row per landed edit to Land source (hand-written
 //! Rust or generated) - the path, before/after digests, what the owner
-//! requested (the predicate), and the gate that verified it. Rows are upserted
+//! requested (the predicate), and the gate that verified it. Row are upserted
 //! by `Path@After`, so the journal grows with every edit and never rewrites an
 //! earlier one.
 //!
@@ -138,7 +138,7 @@ pub fn Landed(
 /// Rewrite every stored row in the current shape (drops legacy fields from the
 /// stored JSON; the key stays `Path@After`).
 pub fn Normalise(Store:&Path) -> Result<usize, String> {
-	let Rows = Read(Store)?;
+	let Row = Read(Store)?;
 
 	let Inner = crate::Open::Write(Store)?;
 
@@ -153,7 +153,7 @@ pub fn Normalise(Store:&Path) -> Result<usize, String> {
 			S!(Try(At.remove(Key.as_str())))?;
 		}
 
-		for One in &Rows {
+		for One in &Row {
 			let Bytes = S!(Try(serde_json::to_vec(One)))?;
 
 			S!(Try(At.insert(One.Key().as_str(), Bytes.as_slice())))?;
@@ -162,5 +162,5 @@ pub fn Normalise(Store:&Path) -> Result<usize, String> {
 
 	S!(Try(Write.commit()))?;
 
-	Ok(Rows.len())
+	Ok(Row.len())
 }

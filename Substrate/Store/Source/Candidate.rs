@@ -143,15 +143,15 @@ pub fn Propose(
 		Output:String::new(),
 	};
 
-	let mut Rows = S!(Read(Store) |> Default);
+	let mut Row = S!(Read(Store) |> Default);
 
-	if Rows.iter().any(|Each| Each.Id == One.Id) {
+	if Row.iter().any(|Each| Each.Id == One.Id) {
 		return Err(format!("candidate `{Id}` already exists"));
 	}
 
-	Rows.push(One.clone());
+	Row.push(One.clone());
 
-	Write(Store, &Rows)?;
+	Write(Store, &Row)?;
 
 	Ok(One)
 }
@@ -176,23 +176,23 @@ pub fn Admit(
 		));
 	}
 
-	let mut Rows = Read(Store)?;
+	let mut Row = Read(Store)?;
 
-	let Index = S!(Let_Some(Rows.iter().position(|Each| Each.Id == Id), Index, {
+	let Index = S!(Let_Some(Row.iter().position(|Each| Each.Id == Id), Index, {
 		return Err(format!("candidate `{Id}` is absent"));
 	}));
 
-	Rows[Index].Status = String::from("Admitted");
+	Row[Index].Status = String::from("Admitted");
 
-	Rows[Index].Tool = Tool.to_string();
+	Row[Index].Tool = Tool.to_string();
 
-	Rows[Index].Input = Input.to_string();
+	Row[Index].Input = Input.to_string();
 
-	Rows[Index].Output = Output.to_string();
+	Row[Index].Output = Output.to_string();
 
-	let One = Rows[Index].clone();
+	let One = Row[Index].clone();
 
-	Write(Store, &Rows)?;
+	Write(Store, &Row)?;
 
 	Ok(One)
 }
@@ -211,17 +211,17 @@ pub fn Transition(
 		format!("unknown candidate status `{Status}`")
 	));
 
-	let mut Rows = Read(Store)?;
+	let mut Row = Read(Store)?;
 
-	let Index = S!(Let_Some(Rows.iter().position(|Each| Each.Id == Id), Index, {
+	let Index = S!(Let_Some(Row.iter().position(|Each| Each.Id == Id), Index, {
 		return Err(format!("candidate `{Id}` is absent"));
 	}));
 
-	Rows[Index].Status = Status.to_string();
+	Row[Index].Status = Status.to_string();
 
-	let One = Rows[Index].clone();
+	let One = Row[Index].clone();
 
-	Write(Store, &Rows)?;
+	Write(Store, &Row)?;
 
 	Ok(One)
 }

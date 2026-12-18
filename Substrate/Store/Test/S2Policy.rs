@@ -12,11 +12,11 @@ use Support::Scratch;
 
 #[test]
 fn The_Default_Policies_Validate() {
-	let Rows = S2Policy::Defaults();
+	let Row = S2Policy::Defaults();
 
-	assert_eq!(Rows.len(), 3);
+	assert_eq!(Row.len(), 3);
 
-	for Each in &Rows {
+	for Each in &Row {
 		assert!(
 			S2Policy::Validate(Path::new(""), Each).is_ok(),
 			"policy `{}` validates",
@@ -31,14 +31,14 @@ fn The_Default_Policies_Validate() {
 
 #[test]
 fn State_Of_Finds_A_Rail_Or_Returns_None() {
-	let Rows = S2Policy::Defaults();
+	let Row = S2Policy::Defaults();
 
 	assert_eq!(
-		S2Policy::State_Of(&Rows, "Rail/Capability.TauriIPC"),
+		S2Policy::State_Of(&Row, "Rail/Capability.TauriIPC"),
 		Some("On")
 	);
 
-	assert_eq!(S2Policy::State_Of(&Rows, "Rail/Unknown"), None);
+	assert_eq!(S2Policy::State_Of(&Row, "Rail/Unknown"), None);
 }
 
 #[test]

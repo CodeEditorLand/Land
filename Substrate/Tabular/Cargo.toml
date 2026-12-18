@@ -1,0 +1,21 @@
+[lints]
+workspace = true
+
+[package]
+name = "Tabular"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "Tabular"
+path = "Source/Library.rs"
+
+[dependencies]
+Lexeme = { path = "../Factory/Lexeme" }
+Console = { path = "../Console", optional = true }
+rayon = { workspace = true }
+redb = { workspace = true }
+
+[features]
+default = []
+Console = ["dep:Console"]

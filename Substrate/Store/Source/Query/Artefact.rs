@@ -28,11 +28,11 @@ pub fn All(
 
 	Input:super::Table::Struct,
 ) -> Vec<Published> {
-	let mut Rows = Input.Artefacts(Database).clone();
+	let mut Row = Input.Artefacts(Database).clone();
 
-	Rows.sort_by(|A, B| (&A.Element, &A.Kind).cmp(&(&B.Element, &B.Kind)));
+	Row.sort_by(|A, B| (&A.Element, &A.Kind).cmp(&(&B.Element, &B.Kind)));
 
-	Rows
+	Row
 }
 
 /// One artefact by element and kind.

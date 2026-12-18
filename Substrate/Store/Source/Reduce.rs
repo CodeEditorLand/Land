@@ -20,11 +20,11 @@ use std::collections::{HashMap, HashSet};
 
 /// Sort rows by a key and drop adjacent duplicates with the same key.
 pub fn By_Key<T, K:Ord + PartialEq, F:Fn(&T) -> K>(
-	Rows:Vec<T>,
+	Row:Vec<T>,
 
 	Key:F,
 ) -> Vec<T> {
-	let mut Out = Rows;
+	let mut Out = Row;
 
 	Out.sort_by(|A, B| Key(A).cmp(&Key(B)));
 

@@ -73,9 +73,9 @@ pub fn Ensure(
 
 	Selection:&str,
 ) -> Result<Type, String> {
-	let Rows = S!(Read(Store) |> Default);
+	let Row = S!(Read(Store) |> Default);
 
-	if let Some(One) = Rows.iter().find(|Each| Each.Id == Id) {
+	if let Some(One) = Row.iter().find(|Each| Each.Id == Id) {
 		return Ok(One.clone());
 	}
 
@@ -105,9 +105,9 @@ pub fn Finish(
 
 	Ended:&str,
 ) -> Result<(), String> {
-	let Rows = S!(Read(Store) |> Default);
+	let Row = S!(Read(Store) |> Default);
 
-	let One = S!(Let_Some(Rows.iter().find(|Each| Each.Id == Id), One, {
+	let One = S!(Let_Some(Row.iter().find(|Each| Each.Id == Id), One, {
 		return Ok(());
 	}));
 

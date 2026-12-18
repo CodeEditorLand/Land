@@ -106,7 +106,7 @@ pub fn Write_With(
 			"Scope":"global",
 			"Derivation":Derivation,
 			"Projection":Projection,
-			"Rows":Requirement.len(),
+			"Row":Requirement.len(),
 		});
 
 		let MetadataBytes = S!(Try(serde_json::to_vec(&Metadata)))?;

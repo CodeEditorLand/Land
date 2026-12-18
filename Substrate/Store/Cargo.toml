@@ -10,6 +10,7 @@ edition = "2021"
 # an Element may depend on this; it may not depend on Maintain.
 [dependencies]
 Lexeme = { path = "../Factory/Lexeme" }
+Tabular = { path = "../Tabular" }
 Connective = { workspace = true }
 Kernel = { workspace = true }
 Console = { path = "../Console", optional = true }
@@ -36,7 +37,7 @@ Query = ["dep:salsa"]
 # Internal development/research only: instrument the redb layer into the Console
 # telemetry pipe. Product builds (Mountain, Wind, Cocoon, ...) never enable
 # this, so no Console code is compiled into the shipped editor.
-Console = ["dep:Console"]
+Console = ["dep:Console", "Tabular/Console"]
 
 [[test]]
 name = "Host"

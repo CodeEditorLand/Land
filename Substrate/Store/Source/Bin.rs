@@ -455,7 +455,7 @@ fn Composition(Arguments:&[String]) {
 	}));
 
 	let Out = Arguments.get(3).map(|Each| Each.clone()).unwrap_or_else(|| {
-		String::from("Shared/Composition/Source/Library.rs")
+		String::from("Substrate/Composition/Source/Library.rs")
 	});
 
 	let Path = std::path::Path::new(&Out);

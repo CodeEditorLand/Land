@@ -1,23 +1,19 @@
 //! # Composite: the pure material layer (M0)
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The first Composite level: pure, domain-neutral materials with no I/O,
-//! no product names. This crate provides `Seal`, `Coordinate`,
-//! `Delta`, `Predicate` and the 12 Divisions x 4 Operations catalogue.
+//! - Pure, domain-neutral materials: no I/O, product names or Element imports.
+//! - `Seal::Digest_Of(<Text>) -> <Digest>`: SHA-256 of UTF-8 `<Text>`, 64 lowercase hex chars.
+//! - `Seal::Canonical(<Text>) -> <Text>`: tabs, newlines and carriage returns MUST become spaces.
+//! - `Seal::Verify(<Text>, <Digest>) -> bool`: true iff `Digest_Of(<Text>) == <Digest>`.
+//! - `Coordinate::Parse(<Path>)` MUST refuse a path with an empty or non-canonical segment.
+//! - `Catalogue::All()` MUST return the 12 Divisions x 4 Operations catalogue in declaration order.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Composite describes what exists (Materials, Providers, Alloys, Assemblies);
-//! the Connective describes how it connects. Keeping M0 free of product names
-//! lets every later assembly reuse the same pure materials without importing
-//! a product crate.
-//!
-//! ## What it refuses
-//!
-//! - Any dependency on a product crate or element.
-//! - Any I/O, clock, random source or environment read in M0.
-//! - A non-deterministic digest: `Seal::Digest_Of` hashes canonical text only.
+//! - M0 has no I/O, clock, random source or environment read.
+//! - Digests hash canonical text only; callers MUST canonicalise where whitespace matters.
+//! - The catalogue is declaration data; it does not execute an Operation.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

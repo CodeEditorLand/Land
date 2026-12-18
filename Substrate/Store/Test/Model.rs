@@ -98,11 +98,11 @@ fn the_store_requirements_projection_is_current() {
 	};
 
 	if Store.is_file() {
-		let Rows = Store::Change::Read(&Store).expect("reads changes");
+		let Row = Store::Change::Read(&Store).expect("reads changes");
 
 		let Land = CrateDir.join("../..");
 
-		let Text = Store::Model::Changes("Land", "working-tree", &Rows);
+		let Text = Store::Model::Changes("Land", "working-tree", &Row);
 
 		Store::Model::Write(&Land, "Changes.md", &Text)
 			.expect("writes changes");
@@ -120,9 +120,9 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Machine::Write(&Store, &Machines).expect("writes machines");
 
-		let Rows = Store::Machine::Read(&Store).expect("reads machines");
+		let Row = Store::Machine::Read(&Store).expect("reads machines");
 
-		let Text = Store::Model::Machines("Store", "working-tree", &Rows);
+		let Text = Store::Model::Machines("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "Machines.md", &Text)
 			.expect("writes machines");
@@ -130,7 +130,7 @@ fn the_store_requirements_projection_is_current() {
 		Store::Model::Gate(CrateDir, "Machines.md", &Text)
 			.expect("the machines projection is current");
 
-		let Text = Store::Model::States("Store", "working-tree", &Rows);
+		let Text = Store::Model::States("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "States.md", &Text)
 			.expect("writes states");
@@ -143,13 +143,13 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Tree::Write(&Store, &Trees).expect("writes trees");
 
-		let Tree_Rows = Store::Tree::JSON_Rows(&Store).expect("reads trees");
+		let Tree_Row = Store::Tree::JSON_Rows(&Store).expect("reads trees");
 
 		let Text = Store::Model::Family(
 			"Store",
 			"working-tree",
 			&Store::Tree::Descriptor(),
-			&Tree_Rows,
+			&Tree_Row,
 		);
 
 		Store::Model::Write(CrateDir, "Trees.md", &Text)
@@ -182,9 +182,9 @@ fn the_store_requirements_projection_is_current() {
 		Store::Route::Write(&Store, &Store::Route::Defaults())
 			.expect("writes routes");
 
-		let Rows = Store::Route::Read(&Store).expect("reads routes");
+		let Row = Store::Route::Read(&Store).expect("reads routes");
 
-		let Text = Store::Model::Routes("Store", "working-tree", &Rows);
+		let Text = Store::Model::Routes("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "Routes.md", &Text)
 			.expect("writes routes");
@@ -232,9 +232,9 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Manifest::Write(&Store, &Manifests).expect("writes manifests");
 
-		let Rows = Store::Manifest::Read(&Store).expect("reads manifests");
+		let Row = Store::Manifest::Read(&Store).expect("reads manifests");
 
-		let Text = Store::Model::Manifests("Store", "working-tree", &Rows);
+		let Text = Store::Model::Manifests("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "Manifests.md", &Text)
 			.expect("writes manifests");
@@ -272,18 +272,18 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Rail::Write_Touches(&Store, &Touches).expect("writes touches");
 
-		let Rows = Store::Rail::Read(&Store).expect("reads rails");
+		let Row = Store::Rail::Read(&Store).expect("reads rails");
 
-		let Text = Store::Model::Rails("Store", "working-tree", &Rows);
+		let Text = Store::Model::Rails("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "Rails.md", &Text).expect("writes rails");
 
 		Store::Model::Gate(CrateDir, "Rails.md", &Text)
 			.expect("the rails projection is current");
 
-		let Rows = Store::Rail::Read_Touches(&Store).expect("reads touches");
+		let Row = Store::Rail::Read_Touches(&Store).expect("reads touches");
 
-		let Text = Store::Model::Touches("Store", "working-tree", &Rows);
+		let Text = Store::Model::Touches("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "Touches.md", &Text)
 			.expect("writes touches");
@@ -291,10 +291,10 @@ fn the_store_requirements_projection_is_current() {
 		Store::Model::Gate(CrateDir, "Touches.md", &Text)
 			.expect("the touches projection is current");
 
-		let Rows =
+		let Row =
 			Store::Subscription::Read(&Store).expect("reads subscriptions");
 
-		let Text = Store::Model::Subscriptions("Store", "working-tree", &Rows);
+		let Text = Store::Model::Subscriptions("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "Subscriptions.md", &Text)
 			.expect("writes subscriptions");
@@ -302,9 +302,9 @@ fn the_store_requirements_projection_is_current() {
 		Store::Model::Gate(CrateDir, "Subscriptions.md", &Text)
 			.expect("the subscriptions projection is current");
 
-		let Rows = Store::Selection::Read(&Store).expect("reads selections");
+		let Row = Store::Selection::Read(&Store).expect("reads selections");
 
-		let Text = Store::Model::Selections("Store", "working-tree", &Rows);
+		let Text = Store::Model::Selections("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "Selections.md", &Text)
 			.expect("writes selections");
@@ -446,9 +446,9 @@ fn the_store_requirements_projection_is_current() {
 
 		assert!(Diagnostics.is_empty(), "checks must pass: {Diagnostics:?}");
 
-		let Rows = Store::Check::Read(&Store).expect("reads checks");
+		let Row = Store::Check::Read(&Store).expect("reads checks");
 
-		let Text = Store::Model::Checks("Store", "working-tree", &Rows);
+		let Text = Store::Model::Checks("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "Checks.md", &Text)
 			.expect("writes checks");
@@ -456,10 +456,10 @@ fn the_store_requirements_projection_is_current() {
 		Store::Model::Gate(CrateDir, "Checks.md", &Text)
 			.expect("the checks projection is current");
 
-		let Rows =
+		let Row =
 			Store::Check::Read_Diagnostics(&Store).expect("reads diagnostics");
 
-		let Text = Store::Model::Diagnostics("Store", "working-tree", &Rows);
+		let Text = Store::Model::Diagnostics("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "Diagnostics.md", &Text)
 			.expect("writes diagnostics");
@@ -467,9 +467,9 @@ fn the_store_requirements_projection_is_current() {
 		Store::Model::Gate(CrateDir, "Diagnostics.md", &Text)
 			.expect("the diagnostics projection is current");
 
-		let Rows = Store::Reduction::Read(&Store).expect("reads reductions");
+		let Row = Store::Reduction::Read(&Store).expect("reads reductions");
 
-		let Text = Store::Model::Reductions("Store", "working-tree", &Rows);
+		let Text = Store::Model::Reductions("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "Reductions.md", &Text)
 			.expect("writes reductions");
@@ -481,9 +481,9 @@ fn the_store_requirements_projection_is_current() {
 		Store::Reducer::Write(&Store, &Store::Reducer::Defaults())
 			.expect("writes reducers");
 
-		let Rows = Store::Reducer::Read(&Store).expect("reads reducers");
+		let Row = Store::Reducer::Read(&Store).expect("reads reducers");
 
-		let Text = Store::Model::Reducers("Store", "working-tree", &Rows);
+		let Text = Store::Model::Reducers("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "Reducers.md", &Text)
 			.expect("writes reducers");
@@ -516,7 +516,7 @@ fn the_store_requirements_projection_is_current() {
 		// Seed only when empty: a derived Feature table (Feature::Derive from
 		// the VSCode Schema) must survive a re-run of this gate.
 		if Store::Feature::Read(&Store)
-			.map(|Rows| Rows.is_empty())
+			.map(|Row| Row.is_empty())
 			.unwrap_or(true)
 		{
 			let Seeded =
@@ -525,9 +525,9 @@ fn the_store_requirements_projection_is_current() {
 			Store::Feature::Write(&Store, &Seeded).expect("writes features");
 		}
 
-		let Rows = Store::Feature::Read(&Store).expect("reads features");
+		let Row = Store::Feature::Read(&Store).expect("reads features");
 
-		let Text = Store::Model::Features("Store", "working-tree", &Rows);
+		let Text = Store::Model::Features("Store", "working-tree", &Row);
 
 		Store::Model::Write(CrateDir, "Features.md", &Text)
 			.expect("writes features");
@@ -568,10 +568,10 @@ fn the_store_requirements_projection_is_current() {
 			Store::Listener::Descriptor(),
 			Store::Index::Descriptor(),
 		] {
-			let Rows = (Family.Rows)(&Store).expect("reads family rows");
+			let Row = (Family.Rows)(&Store).expect("reads family rows");
 
 			let Text =
-				Store::Model::Family("Store", "working-tree", &Family, &Rows);
+				Store::Model::Family("Store", "working-tree", &Family, &Row);
 
 			let File = format!("{}.md", Family.Title);
 
@@ -596,7 +596,7 @@ fn the_store_requirements_projection_is_current() {
 
 #[test]
 fn a_json_cell_with_spaces_renders_as_inline_code() {
-	let Rows = vec![serde_json::json!({
+	let Row = vec![serde_json::json!({
 		"Id": "motif-probe",
 		"Subject": "probe",
 		"Kind": "FactKind",
@@ -615,7 +615,7 @@ fn a_json_cell_with_spaces_renders_as_inline_code() {
 		"Store",
 		"working-tree",
 		&Store::Candidate::Descriptor(),
-		&Rows,
+		&Row,
 	);
 
 	assert!(

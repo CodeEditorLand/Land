@@ -13,11 +13,11 @@ use Support::Scratch;
 
 #[test]
 fn The_Default_Templates_Validate() {
-	let Rows = HostTemplate::Defaults();
+	let Row = HostTemplate::Defaults();
 
-	assert_eq!(Rows.len(), 2, "the Tauri template and the Mock overload");
+	assert_eq!(Row.len(), 2, "the Tauri template and the Mock overload");
 
-	for Each in &Rows {
+	for Each in &Row {
 		assert!(
 			HostTemplate::Validate(Path::new(""), Each).is_ok(),
 			"template `{}` validates",
@@ -25,15 +25,15 @@ fn The_Default_Templates_Validate() {
 		);
 	}
 
-	assert_eq!(Rows[0].Id, "HostTemplate/Tauri/IPC");
+	assert_eq!(Row[0].Id, "HostTemplate/Tauri/IPC");
 
-	assert_eq!(Rows[0].State, "Active");
+	assert_eq!(Row[0].State, "Active");
 
-	assert_eq!(Rows[1].Id, "HostTemplate/Mock/IPC");
+	assert_eq!(Row[1].Id, "HostTemplate/Mock/IPC");
 
-	assert_eq!(Rows[1].State, "Overload");
+	assert_eq!(Row[1].State, "Overload");
 
-	assert_eq!(Rows[1].Ports, Rows[0].Ports);
+	assert_eq!(Row[1].Ports, Row[0].Ports);
 }
 
 #[test]
@@ -101,11 +101,11 @@ fn Bad_State_Binding_And_Digest_Are_Refused() {
 
 #[test]
 fn Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One() {
-	let Rows = HostTemplate::Defaults();
+	let Row = HostTemplate::Defaults();
 
-	let Tauri = Rows[0].clone();
+	let Tauri = Row[0].clone();
 
-	let Mock = Rows[1].clone();
+	let Mock = Row[1].clone();
 
 	let Swap =
 		HostTemplate::Substitute(&Tauri, &Mock).expect("Mock binds every port");

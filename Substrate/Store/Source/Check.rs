@@ -2442,9 +2442,9 @@ pub fn Read_Diagnostics(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Rows = crate::Rows::Bytes(&Read, Table::Diagnostic)?;
+	let Rows = crate::Row::Bytes(&Read, Table::Diagnostic)?;
 
-	let mut Out:Vec<Diagnostic> = crate::Rows::Parse(Rows, |Key, Bytes| {
+	let mut Out:Vec<Diagnostic> = crate::Row::Parse(Rows, |Key, Bytes| {
 		S!(Spanned(serde_json::from_slice(Bytes), "diagnostic `{}`: {}", Key))
 	})?;
 

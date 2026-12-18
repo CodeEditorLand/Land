@@ -13,11 +13,11 @@ use Support::Scratch;
 
 #[test]
 fn The_Six_Face_Roots_Validate() {
-	let Rows = S2Cell::Defaults();
+	let Row = S2Cell::Defaults();
 
-	assert_eq!(Rows.len(), 6, "one root per S2 face");
+	assert_eq!(Row.len(), 6, "one root per S2 face");
 
-	for Each in &Rows {
+	for Each in &Row {
 		assert!(
 			S2Cell::Validate(Path::new(""), Each).is_ok(),
 			"root `{}` validates",

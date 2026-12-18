@@ -93,9 +93,9 @@ Family! {
 
 /// The next sequence number for one session.
 pub fn Next_Seq(Store:&std::path::Path, Session:&str) -> Result<u64, String> {
-	let Rows = S!(Read(Store) |> Default);
+	let Row = S!(Read(Store) |> Default);
 
-	Ok(Rows
+	Ok(Row
 		.iter()
 		.filter(|Each| Each.Session == Session)
 		.map(|Each| Each.Seq)

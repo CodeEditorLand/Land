@@ -64,7 +64,7 @@ fn Wanted(
 }
 
 /// The two compositions and the capability rows of the fixture.
-fn Rows() -> (Vec<Store::Composition::Type>, Vec<Store::Capability::Type>) {
+fn Row() -> (Vec<Store::Composition::Type>, Vec<Store::Capability::Type>) {
 	(
 		vec![
 			Composition(
@@ -84,7 +84,7 @@ fn Rows() -> (Vec<Store::Composition::Type>, Vec<Store::Capability::Type>) {
 
 #[test]
 fn a_required_capability_selects_the_composition_that_provides_it() {
-	let (Compositions, Capabilities) = Rows();
+	let (Compositions, Capabilities) = Row();
 
 	let Selection = Store::Selection::Derive(
 		&Wanted("Desktop", &["Window"], &[]),
@@ -102,7 +102,7 @@ fn a_required_capability_selects_the_composition_that_provides_it() {
 
 #[test]
 fn a_capability_provided_twice_is_refused_as_ambiguous() {
-	let (Compositions, Capabilities) = Rows();
+	let (Compositions, Capabilities) = Row();
 
 	let Error = Store::Selection::Derive(
 		&Wanted("Server", &["DocumentService"], &[]),
@@ -120,7 +120,7 @@ fn a_capability_provided_twice_is_refused_as_ambiguous() {
 
 #[test]
 fn a_required_and_forbidden_capability_is_refused_as_unsatisfiable() {
-	let (Compositions, Capabilities) = Rows();
+	let (Compositions, Capabilities) = Row();
 
 	let Error = Store::Selection::Derive(
 		&Wanted("Desktop", &["Window"], &["Window"]),
@@ -142,7 +142,7 @@ fn a_required_and_forbidden_capability_is_refused_as_unsatisfiable() {
 
 #[test]
 fn an_unknown_required_capability_is_refused_by_name() {
-	let (Compositions, Capabilities) = Rows();
+	let (Compositions, Capabilities) = Row();
 
 	let Error = Store::Selection::Derive(
 		&Wanted("Desktop", &["MissingCapability"], &[]),
@@ -164,7 +164,7 @@ fn an_unknown_required_capability_is_refused_by_name() {
 
 #[test]
 fn an_empty_host_is_refused() {
-	let (Compositions, Capabilities) = Rows();
+	let (Compositions, Capabilities) = Row();
 
 	let Error = Store::Selection::Derive(
 		&Wanted("", &["Window"], &[]),
@@ -178,7 +178,7 @@ fn an_empty_host_is_refused() {
 
 #[test]
 fn a_forbidden_capability_excludes_the_composition_that_provides_it() {
-	let (Compositions, Capabilities) = Rows();
+	let (Compositions, Capabilities) = Row();
 
 	let Selection = Store::Selection::Derive(
 		&Wanted("Server", &["DocumentService"], &["Window"]),

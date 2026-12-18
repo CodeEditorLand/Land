@@ -39,19 +39,19 @@ pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	Rows(&Read)
+	Row(&Read)
 }
 
 /// Read every published artefact from an already-open read transaction.
 ///
 /// The one parse of the artefact table: `Ask::Fn` and `Snapshot::Load` both
 /// call it, so a record cannot mean two things to two readers.
-pub fn Rows(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
+pub fn Row(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 	// An absent table and an empty table are the same answer: nothing
-	// published, which `Rows::Bytes` already answers with an empty list.
-	let Rows = crate::Rows::Bytes(Read, Table::Artefact)?;
+	// published, which `Row::Bytes` already answers with an empty list.
+	let Row = crate::Row::Bytes(Read, Table::Artefact)?;
 
-	let mut Out:Vec<Published> = crate::Rows::Parse(Rows, |Key, Bytes| {
+	let mut Out:Vec<Published> = crate::Row::Parse(Row, |Key, Bytes| {
 		let Text = S!(Try(std::str::from_utf8(Bytes)))?.to_string();
 
 		let Value:serde_json::Value = S!(Try(serde_json::from_str(&Text)))?;

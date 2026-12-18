@@ -133,39 +133,39 @@ pub fn Run_Due(
 
 	Now:&str,
 ) -> Result<Vec<(String, String)>, String> {
-	let Due_Rows = Due(Store, Now)?;
+	let Due_Row = Due(Store, Now)?;
 
-	if Due_Rows.is_empty() {
+	if Due_Row.is_empty() {
 		return Ok(Vec::new());
 	}
 
 	let mut Ran:Vec<(String, String)> = Vec::new();
 
-	for Each in Due_Rows.iter().filter(|Each| Each.Kind == "Procedure") {
+	for Each in Due_Row.iter().filter(|Each| Each.Kind == "Procedure") {
 		let Outcome = crate::Procedure::Dispatch(Store, &Each.Target)?;
 
 		Ran.push((Each.Id.clone(), Outcome));
 	}
 
 	crate::Family::Txn(Store, || {
-		for Each in Due_Rows.iter().filter(|Each| Each.Kind == "Reducer") {
+		for Each in Due_Row.iter().filter(|Each| Each.Kind == "Reducer") {
 			let Outcome = crate::Reducer::Run(Store, &Each.Target)?;
 
 			Ran.push((Each.Id.clone(), Outcome));
 		}
 
-		let Ran_Once:Vec<String> = Due_Rows
+		let Ran_Once:Vec<String> = Due_Row
 			.iter()
 			.filter(|Each| Each.Repeat == "Once")
 			.map(|Each| Each.Id.clone())
 			.collect();
 
-		let mut Rows:Vec<Type> = Read(Store)?
+		let mut Row:Vec<Type> = Read(Store)?
 			.into_iter()
 			.filter(|Each| !Ran_Once.contains(&Each.Id))
 			.collect();
 
-		for Each in Rows.iter_mut() {
+		for Each in Row.iter_mut() {
 			if Each.Repeat != "Every" {
 				continue;
 			}
@@ -177,7 +177,7 @@ pub fn Run_Due(
 			}
 		}
 
-		Write(Store, &Rows)?;
+		Write(Store, &Row)?;
 
 		Ok(())
 	})?;

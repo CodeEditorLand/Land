@@ -26,19 +26,19 @@ fn a_committed_write_appends_a_commitlog_row() {
 
 	Store::HostEntry::Write(&At, &[Entry()]).expect("write host entry");
 
-	let Rows = Commitlog::Read(&At).expect("read commitlog");
+	let Row = Commitlog::Read(&At).expect("read commitlog");
 
-	assert_eq!(Rows.len(), 1);
+	assert_eq!(Row.len(), 1);
 
-	assert_eq!(Rows[0].Seq, 1);
+	assert_eq!(Row[0].Seq, 1);
 
 	assert!(
-		Rows[0].Writes.iter().any(|Each| Each.starts_with("Host_Entry:1")),
+		Row[0].Writes.iter().any(|Each| Each.starts_with("Host_Entry:1")),
 		"the write set entry names the table and count: {:?}",
-		Rows[0].Writes
+		Row[0].Writes
 	);
 
-	let Changes = Store::Fanout::Changes_Of(&Rows[0].Writes);
+	let Changes = Store::Fanout::Changes_Of(&Row[0].Writes);
 
 	assert_eq!(Changes.len(), 1);
 

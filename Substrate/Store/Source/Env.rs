@@ -117,7 +117,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Files.sort_by(|A, B| A.0.cmp(&B.0));
 
-	let mut Rows:bbtree::unsync::BBTreeMap<String, (Vec<String>, String)> =
+	let mut Row:bbtree::unsync::BBTreeMap<String, (Vec<String>, String)> =
 		bbtree::unsync::BBTreeMap::new();
 
 	for (Name, At) in Files {
@@ -150,7 +150,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 			let Value = Value.trim().trim_matches('"').to_string();
 
-			let Entry = Rows
+			let Entry = Row
 				.entry(Key.to_string())
 				.or_insert_with(|| (Vec::new(), String::new()));
 
@@ -221,7 +221,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		let Relative =
 			At.strip_prefix(Root).unwrap_or(&At).display().to_string();
 
-		for Key in Rows.keys() {
+		for Key in Row.keys() {
 			if Readers.contains_key(Key) {
 				continue;
 			}
@@ -232,7 +232,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 	}
 
-	Ok(Rows
+	Ok(Row
 		.into_iter()
 		.map(|(Key, (Profiles, Value))| {
 			let Reader = S!(Readers.get(&Key).cloned() |> Default);
@@ -250,7 +250,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 /// Every source file the env reader scan walks:
 /// `Element/*/Configuration/Source` (legacy `Element/*/Source` while Elements
-/// migrate), `Shared/*/Source`, each `Configuration/Build.rs` or legacy
+/// migrate), `Substrate/*/Source`, each `Configuration/Build.rs` or legacy
 /// `Build.rs`, and `package.json`.
 fn Sources(Root:&std::path::Path) -> Vec<std::path::PathBuf> {
 	let mut Source:Vec<std::path::PathBuf> = Vec::new();
