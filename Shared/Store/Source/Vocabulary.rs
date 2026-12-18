@@ -257,6 +257,11 @@ pub mod Marker {
 	/// Used by: Rest (`Boot/Listeners.ts`), Mountain (diagnostics reader).
 	pub const Error_Global:&str = "land:error:global:";
 
+	/// The marker line the sequential loader module carries.
+	///
+	/// Used by: Rest (`Sequential`, `Sequential/Loader.ts`).
+	pub const Sequential_Loader:&str = "/*! Sequential dynamic import loader */";
+
 	/// The boot mark before the window configuration resolves.
 	///
 	/// Used by: Rest (`Boot/ResolveConfig.ts`).
