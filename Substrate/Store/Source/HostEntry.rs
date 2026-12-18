@@ -78,6 +78,8 @@ fn Defaults_Decl() -> Vec<Type> {
 		}
 	};
 
+	let Cocoon = "Element/Cocoon/Target/Bootstrap/Implementation/Cocoon";
+
 	let Manifest =
 		"Element/Rest/Target/Microsoft/VSCode/extensions.manifest.json";
 
@@ -95,6 +97,12 @@ fn Defaults_Decl() -> Vec<Type> {
 
 	vec![
 		// Tauri (FileSystem): the resource map of the disk dispersion.
+		Row(
+			"Tauri",
+			Cocoon,
+			"Cocoon/Target/Bootstrap/Implementation/Cocoon",
+			"Disk",
+		),
 		Row("Tauri", Manifest, "extensions.manifest.json", "Disk"),
 		Row("Tauri", Product, "product.json", "Disk"),
 		Row("Tauri", Vine, "MountainRoute/Proto/Vine.proto", "Disk"),
@@ -115,6 +123,12 @@ fn Defaults_Decl() -> Vec<Type> {
 		// Tauri-Embed: the embedded dispersion. The eight files are placed as
 		// resources; the workbench tree and the frontend are declared as
 		// embedded (`Mode: Embed`), not placed on disk.
+		Row(
+			"Tauri-Embed",
+			Cocoon,
+			"Cocoon/Target/Bootstrap/Implementation/Cocoon",
+			"Disk",
+		),
 		Row("Tauri-Embed", Manifest, "extensions.manifest.json", "Disk"),
 		Row("Tauri-Embed", Product, "product.json", "Disk"),
 		Row("Tauri-Embed", Vine, "MountainRoute/Proto/Vine.proto", "Disk"),
@@ -180,6 +194,12 @@ fn Defaults_Decl() -> Vec<Type> {
 		Row("Sky", Extensions, "Static/Application/extensions", "Disk"),
 		Row("Sky", Asar, "Static/Application/node_modules.asar", "Disk"),
 		Row("Sky", Worker, "Worker.js", "Disk"),
+		Row(
+			"Sky",
+			Cocoon,
+			"Cocoon/Target/Bootstrap/Implementation/Cocoon",
+			"Disk",
+		),
 		Row("Sky", Vine, "MountainRoute/Proto/Vine.proto", "Disk"),
 	]
 }

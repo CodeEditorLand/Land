@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Consumer` rows `{ Service, Symbol, Module, Context }` MUST key by `Service/Module`; the test writes, reads back, pins the key, and checks refusal without service or module.
+//! - `Consumer` rows `{ Service, Symbol, Module, Context }` MUST key by
+//!   `Service/Module`; the test writes, reads back, pins the key, and checks
+//!   refusal without service or module.
 //! - A row without a service or module MUST be refused at write.
 //!
 //! ## Limits

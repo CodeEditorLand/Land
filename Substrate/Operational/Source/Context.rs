@@ -1,4 +1,4 @@
-//! # Store::Context: the invocation context a reducer runs under
+//! # Operational::Context: the invocation context a reducer runs under
 //!
 //! ## Contract
 //!

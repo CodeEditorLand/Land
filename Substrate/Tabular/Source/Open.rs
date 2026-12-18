@@ -1,24 +1,17 @@
-//! # Store::Open: one writer, many read-only readers (redb SingleWriter)
+//! # Tabular::Open: one writer, many read-only readers (redb SingleWriter)
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The two ways a Store handle is opened: `Write` (creates if absent,
-//! `SingleWriter` mode: one writer; read-only handles may share the file and
-//! follow commits) and `Read` (`open_read_only` in the same mode: never takes
-//! the write lock, never creates the file).
+//! - `Write` MUST create if absent in `SingleWriter` mode; `Read` MUST open
+//!   read-only in the same mode, never take the write lock, never create the
+//!   file.
+//! - Reading an absent store MUST error, never silently create; every process
+//!   MUST open in `SingleWriter`.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! redb's default `ExclusiveWriter` locks the whole file: a live writer and a
-//! build script (or the Console) opening the same store collide with "Database
-//! already open. Cannot acquire lock". `SingleWriter` lets the writer keep the
-//! file while readers follow its commits, so rails live in redb and `build.rs`
-//! reads them read-only.
-//!
-//! ## What it refuses
-//!
-//! - Reading an absent store: an error, never a silent create.
-//! - Mixing concurrency modes: every process must open in `SingleWriter`.
+//! - A live writer and readers may share the file; readers follow commits.
+//! - No mixed concurrency modes.
 
 use std::path::Path;
 

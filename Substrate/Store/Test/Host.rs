@@ -213,9 +213,13 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 
 	let Disk = Map("Tauri");
 
-	assert_eq!(Disk.len(), 12, "the disk Tauri map has twelve placements");
+	assert_eq!(Disk.len(), 13, "the disk Tauri map has thirteen placements");
 
 	for (Key, To) in [
+		(
+			"../Cocoon/Target/Bootstrap/Implementation/Cocoon",
+			"Cocoon/Target/Bootstrap/Implementation/Cocoon",
+		),
 		(
 			"../Rest/Target/Microsoft/VSCode/extensions.manifest.json",
 			"extensions.manifest.json",
@@ -249,13 +253,13 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 
 	assert_eq!(
 		Embed.len(),
-		6,
-		"the embedded Tauri map places six resources on disk"
+		7,
+		"the embedded Tauri map places seven resources on disk"
 	);
 
 	assert!(
-		!Embed.contains_key("../Cocoon/Target/Bootstrap/Implementation/Cocoon"),
-		"the retired sidecar is no longer placed in the embedded tier"
+		Embed.contains_key("../Cocoon/Target/Bootstrap/Implementation/Cocoon"),
+		"the sidecar is placed on disk in the embedded tier"
 	);
 
 	assert!(

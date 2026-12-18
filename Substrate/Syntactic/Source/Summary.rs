@@ -1,22 +1,16 @@
 //! # Syntactic::Summary: what a source file declares, in one shape
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The language-neutral answer: which language, which items it declares, which
-//! modules it imports, and how many bytes were read.
+//! - One summary MUST carry language, declared items, imported modules and
+//!   bytes read.
+//! - An item without a kind MUST be refused; a language guessed from content
+//!   MUST be refused (language is stated).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Two parsers with two result types would push the difference onto every
-//! consumer. One summary means an Element can ask "what is in this file"
-//! without knowing whether it is TypeScript or Rust.
-//!
-//! ## What it refuses
-//!
-//! - An item without a kind: a name with no classification cannot be filtered,
-//!   and filtering is the only thing this summary is for.
-//! - A language guessed from content: the language is stated, because a summary
-//!   that is unsure what it read is not evidence.
+//! - One shape for TypeScript and Rust; consumers do not know the parser.
+//! - Filtering is the only purpose of the summary.
 
 use serde::{Deserialize, Serialize};
 

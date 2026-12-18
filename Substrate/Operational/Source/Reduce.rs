@@ -1,4 +1,4 @@
-//! # Store::Reduce: in-memory reducers over record lists
+//! # Operational::Reduce: in-memory reducers over record lists
 //!
 //! ## Contract
 //!

@@ -1,22 +1,15 @@
 //! # Syntactic::TypeScript: a TypeScript file, read as a tree
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! OXC over one file - the same parser Rest compiles with - reduced to the
-//! summary every consumer wants: declarations and import specifiers.
+//! - OXC MUST parse one file into declarations and import specifiers; the
+//!   `.tsx` second attempt MUST be explicit in code.
+//! - A file with parse errors MUST be refused; no silent reinterpretation.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Rest could parse TypeScript and no one else could, so any other Element that
-//! needed to know what a `.ts` file contains had to scan it by hand. This is
-//! that capability in the place every Element can reach.
-//!
-//! ## What it refuses
-//!
-//! - A file with parse errors: a summary of a broken file is a summary of OXC's
-//!   error recovery, and callers cannot tell the difference.
-//! - A silent `.tsx` fallback: the second attempt is explicit in the code, so a
-//!   file that only parses as JSX is visible rather than quietly reinterpreted.
+//! - One parser shared by every Element; no hand scan.
+//! - The summary is the only consumer shape.
 
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{Declaration, Statement};

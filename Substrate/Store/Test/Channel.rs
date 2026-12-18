@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Channel::Reach(Channels, Services)` MUST pair a channel whose handler names a service with that row, and an unnamed channel with every service whose id (6+ chars) appears in the handler target.
+//! - `Channel::Reach(Channels, Services)` MUST pair a channel whose handler
+//!   names a service with that row, and an unnamed channel with every service
+//!   whose id (6+ chars) appears in the handler target.
 //!
 //! ## Limits
 //!

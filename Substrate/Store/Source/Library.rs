@@ -89,7 +89,7 @@ pub mod View;
 
 pub mod ProducedBy;
 
-pub mod Context;
+pub use Operational::Context;
 
 pub mod Concept;
 
@@ -203,7 +203,7 @@ pub mod Reducer;
 
 pub mod Reduction;
 
-pub mod Reduce;
+pub use Operational::Reduce;
 
 pub mod Rail;
 
