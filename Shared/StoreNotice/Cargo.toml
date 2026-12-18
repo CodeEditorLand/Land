@@ -15,6 +15,5 @@ proc-macro = true
 FactoryMacro = { path = "../Factory/Macro" }
 
 proc-macro2 = { workspace = true }
-quote = { workspace = true }
 syn = { workspace = true }
 Store = { path = "../Store" }

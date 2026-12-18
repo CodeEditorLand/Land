@@ -29,6 +29,7 @@ members = [
 	"Element/Grove",
 	"Element/Maintain",
 	"Element/Maintain/Intake",
+	"Element/Maintain/Macro",
 	"Element/Mist",
 	"Element/Mountain",
 	"Element/Mountain/Macro",
@@ -60,6 +61,7 @@ Grove = { path = "Element/Grove" }
 Macro = { path = "Element/Mountain/Macro" }
 Maintain = { path = "Element/Maintain" }
 MaintainIntake = { path = "Element/Maintain/Intake" }
+MaintainMacro = { path = "Element/Maintain/Macro" }
 Mist = { path = "Element/Mist" }
 Mountain = { path = "Element/Mountain" }
 Rest = { path = "Element/Rest" }
