@@ -11,6 +11,7 @@ edition = "2021"
 [dependencies]
 Lexeme = { path = "../Factory/Lexeme" }
 Tabular = { path = "../Tabular" }
+Projective = { path = "../Projective" }
 Connective = { workspace = true }
 Kernel = { workspace = true }
 Console = { path = "../Console", optional = true }

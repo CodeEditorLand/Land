@@ -13,6 +13,7 @@ members = [
 	"Substrate/Syntactic",
 	"Substrate/Store",
 	"Substrate/Tabular",
+	"Substrate/Projective",
 	"Substrate/Fact",
 	"Substrate/Constructive",
 	"Substrate/Rail",
@@ -82,6 +83,7 @@ Evidential = { path = "Substrate/Evidential" }
 Console = { path = "Substrate/Console" }
 Store = { path = "Substrate/Store" }
 Tabular = { path = "Substrate/Tabular" }
+Projective = { path = "Substrate/Projective" }
 Syntactic = { path = "Substrate/Syntactic" }
 
 # --- Desktop shell (Tauri) ---------------------------------------------------

@@ -28,6 +28,8 @@ use sha2::Digest as _;
 
 use crate::{Receipt, Requirement};
 
+pub use ::Projective::File::{Digest_Of, Gate, Hex, Write};
+
 /// Declare one Model projection from one declaration: the plan (columns and
 /// `{Field}` templates) and the render function that reads the rows.
 ///
@@ -1421,58 +1423,6 @@ pub fn Receipts(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
 		&["Id", "Rule", "Revision", "Output", "Gate", "Verdict"],
 		&Table,
 	)
-}
-
-/// Write one projection into `<Dir>/Model/<File>`.
-pub fn Write(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
-	if File.is_empty() {
-		return Err(String::from("a model projection needs a file name"));
-	}
-
-	let Dir = Dir.join("Model");
-
-	S!(Context(std::fs::create_dir_all(&Dir), Dir.display()))?;
-
-	let At = Dir.join(File);
-
-	S!(Context(std::fs::write(&At, Text), At.display()))?;
-
-	Ok(At)
-}
-
-/// Verify that the committed projection equals what the derivation renders now.
-pub fn Gate(Dir:&Path, File:&str, Expected:&str) -> Result<(), String> {
-	let At = Dir.join("Model").join(File);
-
-	let Actual = std::fs::read_to_string(&At).map_err(|Each| {
-		format!("model projection {} is missing: {Each}", At.display())
-	})?;
-
-	if Actual != Expected {
-		return Err(format!(
-			"model projection {} is stale: re-run the Element's derivation \
-			 (digest {} != {})",
-			At.display(),
-			Digest_Of(&Actual),
-			Digest_Of(Expected)
-		));
-	}
-
-	Ok(())
-}
-
-/// The SHA-256 of a whole text, as hex.
-pub fn Digest_Of(Text:&str) -> String { ::Connective::Digest_Of(Text) }
-
-/// Lowercase hex, so a digest is comparable as text.
-pub fn Hex(Bytes:&[u8]) -> String {
-	let mut Out = String::with_capacity(Bytes.len() * 2);
-
-	for Each in Bytes {
-		Out.push_str(&format!("{Each:02x}"));
-	}
-
-	Out
 }
 
 /// Render the Replay projection: the state digest and the inputs it came from.
