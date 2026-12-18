@@ -6,7 +6,7 @@ use Store::{Freeze, Lock};
 
 mod Support;
 
-use Support::Scratch;
+use Support::{Fixture, Scratch};
 
 fn Row(
 	Variant:&str,
@@ -215,26 +215,17 @@ fn lock_verify_detects_a_changed_freeze() {
 
 #[test]
 fn derive_reads_the_product_descriptor_and_overlays_env() {
-	let Root = std::env::temp_dir()
-		.join(format!("land-store-freeze-derive-{}", std::process::id()));
+	let F = Fixture::New("freeze-derive");
 
-	let _ = std::fs::remove_dir_all(&Root);
+	let At = F.Dir("Target").join("Knowledge.redb");
 
-	std::fs::create_dir_all(Root.join("Element/Sky/Public"))
-		.expect("descriptor dir");
+	F.Dir("Shared");
 
-	std::fs::create_dir_all(Root.join("Shared")).expect("shared dir");
-
-	std::fs::create_dir_all(Root.join("Target")).expect("target dir");
-
-	std::fs::write(
-		Root.join("Element/Sky/Public/product.json"),
+	F.File(
+		"Element/Sky/Public/product.json",
 		"{\n	\"dataFolderName\": \".from-file\",\n	\"enableTelemetry\": \
 		 false,\n	\"quality\": \"stable\"\n}\n",
-	)
-	.expect("write descriptor");
-
-	let At = Root.join("Target/Knowledge.redb");
+	);
 
 	let Env = |Key:&str, Value:&str| {
 		Store::Env::Type {
@@ -301,6 +292,4 @@ fn derive_reads_the_product_descriptor_and_overlays_env() {
 			false => "false",
 		}
 	);
-
-	let _ = std::fs::remove_dir_all(&Root);
 }

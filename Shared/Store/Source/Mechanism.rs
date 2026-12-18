@@ -36,7 +36,7 @@ Family! {
 	Keys: Summary,
 
 	Fields {
-		/// Stable mechanism id (`getChannel`, `registerChannel`, ...).
+		/// Stable mechanism id (`getChannel`, `channel-registration`, ...).
 		Id: String,
 
 		/// The plane the mechanism belongs to (`RendererMain`, ...).
@@ -135,11 +135,11 @@ fn Defaults_Decl() -> Vec<Type> {
 			"getChannel(name) caller",
 		),
 		Row(
-			"registerChannel",
+			"channel-registration",
 			"RendererMain",
 			"Channels",
 			"Derived",
-			"registerChannel('id', handler)",
+			"channel-registration('id', handler)",
 		),
 		Row(
 			"registerMainProcessRemoteService",
@@ -205,11 +205,11 @@ fn Defaults_Decl() -> Vec<Type> {
 			"registerExtensionPoint({ extensionPoint })",
 		),
 		Row(
-			"createDecorator",
+			"service-decorator",
 			"Service",
 			"Services",
 			"Derived",
-			"createDecorator<T>('id')",
+			"service-decorator<T>('id')",
 		),
 		Row(
 			"contributes",

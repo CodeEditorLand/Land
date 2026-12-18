@@ -54,14 +54,14 @@ fn Known_Reads_A_Written_Row_And_False_When_Absent() {
 	assert!(!Seal::Known(
 		Path::new(""),
 		Store::Table::Mechanism,
-		"registerChannel"
+		"channel-registration"
 	));
 
 	let At = Scratch("seal");
 
 	Mechanism::Write(&At, &Mechanism::Defaults()).expect("writes mechanisms");
 
-	assert!(Seal::Known(&At, Store::Table::Mechanism, "registerChannel"));
+	assert!(Seal::Known(&At, Store::Table::Mechanism, "channel-registration"));
 
 	assert!(!Seal::Known(&At, Store::Table::Mechanism, "nowhere"));
 

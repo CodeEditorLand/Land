@@ -13,11 +13,11 @@ use Support::Scratch;
 
 fn Row() -> Surface::Type {
 	Surface::Type {
-		Id:Surface::Id_Of("RendererMain", "registerChannel", "statusbar", ""),
+		Id:Surface::Id_Of("RendererMain", "channel-registration", "statusbar", ""),
 
 		Plane:String::from("RendererMain"),
 
-		Mechanism:String::from("registerChannel"),
+		Mechanism:String::from("channel-registration"),
 
 		Key:String::from("statusbar"),
 
@@ -46,7 +46,7 @@ fn A_Complete_Surface_Is_Accepted() {
 fn The_Id_Must_Be_Canonical() {
 	let mut Each = Row();
 
-	Each.Id = String::from("RendererMain/registerChannel/other");
+	Each.Id = String::from("RendererMain/channel-registration/other");
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
 
@@ -57,7 +57,7 @@ fn The_Id_Must_Be_Canonical() {
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
 
 	Each.Id =
-		Surface::Id_Of("RendererMain", "registerChannel", "statusbar", "set");
+		Surface::Id_Of("RendererMain", "channel-registration", "statusbar", "set");
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_ok());
 }
@@ -89,7 +89,7 @@ fn Unknown_Plane_And_Mechanism_Are_Refused() {
 
 	Each.Plane = String::from("Nowhere");
 
-	Each.Id = Surface::Id_Of("Nowhere", "registerChannel", "statusbar", "");
+	Each.Id = Surface::Id_Of("Nowhere", "channel-registration", "statusbar", "");
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
 
@@ -164,7 +164,7 @@ fn The_Mechanism_Defaults_Name_Their_Plane_And_Collector() {
 	}
 
 	for Needed in
-		["getChannel", "registerChannel", "tauri-command", "contributes"]
+		["getChannel", "channel-registration", "tauri-command", "contributes"]
 	{
 		assert!(
 			Rows.iter().any(|Each| Each.Id == Needed),
@@ -205,8 +205,8 @@ fn Surfaces_Write_Read_And_Census_By_Mechanism() {
 
 	let Register = Census
 		.iter()
-		.find(|Each| Each.Mechanism == "registerChannel")
-		.expect("registerChannel is counted");
+		.find(|Each| Each.Mechanism == "channel-registration")
+		.expect("channel-registration is counted");
 
 	assert_eq!(Register.Total, 1);
 

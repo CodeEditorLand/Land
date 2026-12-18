@@ -5,6 +5,10 @@
 
 use std::path::Path;
 
+mod Support;
+
+use Support::Scratch;
+
 #[test]
 fn no_domain_names_in_store_source() {
 	let Dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("Source");
@@ -665,8 +669,7 @@ fn a_key_chord_is_broken_and_indented() {
 
 #[test]
 fn manifest_verify_names_leaks() {
-	let Dir = std::env::temp_dir()
-		.join(format!("land-manifest-verify-probe-{}", std::process::id()));
+	let Dir = Scratch("manifest-verify");
 
 	let Capabilities = Store::Capability::Defaults();
 
@@ -755,6 +758,4 @@ fn manifest_verify_names_leaks() {
 			.any(|Each| Each.contains("workbench.action.files.save")),
 		"missing included routes must be named: {Report:?}"
 	);
-
-	let _ = std::fs::remove_file(&Dir);
 }
