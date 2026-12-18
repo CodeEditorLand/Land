@@ -19,7 +19,7 @@ members = [
 	"Shared/Lexical",
 	"Shared/Factory",
 	"Shared/Factory/Lexeme",
-	"Shared/Report",
+	"Shared/Evidential",
 	"Shared/Pulse",
 	"Shared/Connective",
 	"Shared/Composite",
@@ -77,7 +77,7 @@ Kernel = { path = "Substrate/Kernel" }
 Rail = { path = "Shared/Rail" }
 Lexical = { path = "Shared/Lexical" }
 Composite = { path = "Shared/Composite" }
-Report = { path = "Shared/Report" }
+Evidential = { path = "Shared/Evidential" }
 Console = { path = "Shared/Console" }
 Store = { path = "Shared/Store" }
 Syntactic = { path = "Shared/Syntactic" }

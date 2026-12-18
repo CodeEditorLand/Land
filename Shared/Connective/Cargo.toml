@@ -12,7 +12,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 Composite = { workspace = true }
-Report = { workspace = true }
+Evidential = { workspace = true }
 prettyplease = { workspace = true }
 proc-macro2 = { workspace = true }
 quote = { workspace = true }

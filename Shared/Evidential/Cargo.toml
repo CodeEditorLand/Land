@@ -2,12 +2,12 @@
 workspace = true
 
 [package]
-name = "Report"
+name = "Evidential"
 version = "0.0.1"
 edition = "2021"
 
 [lib]
-name = "Report"
+name = "Evidential"
 path = "Source/Library.rs"
 
 [[test]]

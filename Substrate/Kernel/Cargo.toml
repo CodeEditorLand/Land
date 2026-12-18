@@ -11,7 +11,7 @@ name = "Kernel"
 path = "Source/Library.rs"
 
 [dependencies]
-Report = { workspace = true }
+Evidential = { workspace = true }
 sha2 = { workspace = true }
 
 [[test]]

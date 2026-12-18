@@ -12,7 +12,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 Kernel = { workspace = true }
-Report = { workspace = true }
+Evidential = { workspace = true }
 
 [[test]]
 name = "Round"

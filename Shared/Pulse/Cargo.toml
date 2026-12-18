@@ -15,4 +15,4 @@ name = "Round"
 path = "Test/Round.rs"
 
 [dependencies]
-Report = { workspace = true }
+Evidential = { workspace = true }
