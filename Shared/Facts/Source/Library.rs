@@ -46,27 +46,15 @@ use syn::{
 /// Expands to `pub const Services:&[&str]` and `pub fn Known(Id:&str) -> bool`.
 #[proc_macro]
 pub fn Services(Input:TokenStream) -> TokenStream {
-	let Path:LitStr = match syn::parse::<LitStr>(Input) {
-		Ok(Each) => Each,
+	let Path:LitStr =	F!(Take_Ok(syn::parse::<LitStr>(Input), Each, Why, return Why.to_compile_error().into()));
 
-		Err(Why) => return Why.to_compile_error().into(),
-	};
+	let At =	F!(Take_Ok(Locate(&Path.value()), Each, Why, {
+		return syn::Error::new(Path.span(), Why).to_compile_error().into();
+	}));
 
-	let At = match Locate(&Path.value()) {
-		Ok(Each) => Each,
-
-		Err(Why) => {
-			return syn::Error::new(Path.span(), Why).to_compile_error().into();
-		},
-	};
-
-	let Snapshot = match Store::Snapshot::Load(&At) {
-		Ok(Each) => Each,
-
-		Err(Why) => {
-			return syn::Error::new(Path.span(), Why).to_compile_error().into();
-		},
-	};
+	let Snapshot =	F!(Take_Ok(Store::Snapshot::Load(&At), Each, Why, {
+		return syn::Error::new(Path.span(), Why).to_compile_error().into();
+	}));
 
 	let Ids:Vec<String> = F!(
 		Snapshot.Services
@@ -127,31 +115,19 @@ impl Parse for Request {
 /// names the store and its own identity, not its needs.
 #[proc_macro]
 pub fn Notice(Input:TokenStream) -> TokenStream {
-	let Request = match syn::parse::<Request>(Input) {
-		Ok(Each) => Each,
+	let Request =	F!(Take_Ok(syn::parse::<Request>(Input), Each, Why, return Why.to_compile_error().into()));
 
-		Err(Why) => return Why.to_compile_error().into(),
-	};
+	let At =	F!(Take_Ok(Locate(&Request.Store.value()), Each, Why, {
+		return syn::Error::new(Request.Store.span(), Why)
+			.to_compile_error()
+			.into();
+	}));
 
-	let At = match Locate(&Request.Store.value()) {
-		Ok(Each) => Each,
-
-		Err(Why) => {
-			return syn::Error::new(Request.Store.span(), Why)
-				.to_compile_error()
-				.into();
-		},
-	};
-
-	let Snapshot = match Store::Snapshot::Load(&At) {
-		Ok(Each) => Each,
-
-		Err(Why) => {
-			return syn::Error::new(Request.Store.span(), Why)
-				.to_compile_error()
-				.into();
-		},
-	};
+	let Snapshot =	F!(Take_Ok(Store::Snapshot::Load(&At), Each, Why, {
+		return syn::Error::new(Request.Store.span(), Why)
+			.to_compile_error()
+			.into();
+	}));
 
 	let Element = Request.Element.value();
 

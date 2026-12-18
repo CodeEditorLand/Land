@@ -143,11 +143,7 @@ impl Parse for Declaration {
 /// Expand one Element's Notice.
 #[proc_macro]
 pub fn Notice(Input:TokenStream) -> TokenStream {
-	let Declaration = match syn::parse::<Declaration>(Input) {
-		Ok(Each) => Each,
-
-		Err(Why) => return Why.to_compile_error().into(),
-	};
+	let Declaration =	N!(Take_Ok(syn::parse::<Declaration>(Input), Each, Why, return Why.to_compile_error().into()));
 
 	let Needs:Vec<Store::Poll::Need<'_>> = Declaration
 		.Needs
@@ -258,18 +254,14 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 	use quote::{ToTokens, quote};
 	use syn::LitStr;
 
-	let Path_Literal = match syn::parse::<LitStr>(Input) {
-		Ok(Each) => Each,
-
-		Err(Why) => {
-			return syn::Error::new(
-				proc_macro2::Span::call_site(),
-				format!("Source! expects one string literal path: {Why}"),
-			)
-			.to_compile_error()
-			.into();
-		},
-	};
+	let Path_Literal =	N!(Take_Ok(syn::parse::<LitStr>(Input), Each, Why, {
+		return syn::Error::new(
+			proc_macro2::Span::call_site(),
+			format!("Source! expects one string literal path: {Why}"),
+		)
+		.to_compile_error()
+		.into();
+	}));
 
 	let Root = match std::env::var("CARGO_MANIFEST_DIR") {
 		Ok(Each) => std::path::PathBuf::from(Each),
@@ -288,31 +280,23 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 
 	let At = Root.join(&Relative);
 
-	let Text = match std::fs::read_to_string(&At) {
-		Ok(Each) => Each,
+	let Text =	N!(Take_Ok(std::fs::read_to_string(&At), Each, Why, {
+		return syn::Error::new(
+			Path_Literal.span(),
+			format!("cannot read {}: {Why}", At.display()),
+		)
+		.to_compile_error()
+		.into();
+	}));
 
-		Err(Why) => {
-			return syn::Error::new(
-				Path_Literal.span(),
-				format!("cannot read {}: {Why}", At.display()),
-			)
-			.to_compile_error()
-			.into();
-		},
-	};
-
-	let Parsed = match syn::parse_file(&Text) {
-		Ok(Each) => Each,
-
-		Err(Why) => {
-			return syn::Error::new(
-				Path_Literal.span(),
-				format!("cannot parse {}: {Why}", At.display()),
-			)
-			.to_compile_error()
-			.into();
-		},
-	};
+	let Parsed =	N!(Take_Ok(syn::parse_file(&Text), Each, Why, {
+		return syn::Error::new(
+			Path_Literal.span(),
+			format!("cannot parse {}: {Why}", At.display()),
+		)
+		.to_compile_error()
+		.into();
+	}));
 
 	// Shield-typed acceptance: the AST firewall. Unsafe, FFI and over-budget
 	// files are refused at the call site (compile error), never emitted.
@@ -572,11 +556,7 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 		}
 	}
 
-	let Decl { Deny, Allow, Budget, Forms } = match syn::parse::<Decl>(Input) {
-		Ok(Each) => Each,
-
-		Err(Why) => return Why.to_compile_error().into(),
-	};
+	let Decl { Deny, Allow, Budget, Forms } =	N!(Take_Ok(syn::parse::<Decl>(Input), Each, Why, return Why.to_compile_error().into()));
 
 	let Deny_Arms = Deny.iter().map(|Each| {
 		match Each.to_string().as_str() {
@@ -833,13 +813,14 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 						_ => "Other",
 					};
 
-				if !ALLOW_ITEMS.contains(&Kind) {
-					return Err(format!(
+				N!(Guard(
+					ALLOW_ITEMS.contains(&Kind),
+					format!(
 						"{}: item kind `{Kind}` is not in the allowlist",
 
 						At
-					));
-				}
+					)
+				));
 				}
 			}
 
@@ -1042,17 +1023,9 @@ pub fn Use(Input:TokenStream) -> TokenStream {
 		Input.into(),
 	);
 
-	let (Module, Tool, Crate) = match Parsed {
-		Ok(Each) => Each,
+	let (Module, Tool, Crate) =	N!(Take_Ok(Parsed, Each, Why, return Why.to_compile_error().into()));
 
-		Err(Why) => return Why.to_compile_error().into(),
-	};
-
-	let Module_Ident = match syn::parse_str::<syn::Ident>(&Module) {
-		Ok(Each) => Each,
-
-		Err(Why) => return Why.to_compile_error().into(),
-	};
+	let Module_Ident =	N!(Take_Ok(syn::parse_str::<syn::Ident>(&Module), Each, Why, return Why.to_compile_error().into()));
 
 	quote! {
 		#[allow(non_snake_case)]
@@ -1151,11 +1124,7 @@ fn TemplatePath(
 pub fn Template(Input:TokenStream) -> TokenStream {
 	use quote::quote;
 
-	let Declaration = match syn::parse::<TemplateDecl>(Input) {
-		Ok(Each) => Each,
-
-		Err(Why) => return Why.to_compile_error().into(),
-	};
+	let Declaration =	N!(Take_Ok(syn::parse::<TemplateDecl>(Input), Each, Why, return Why.to_compile_error().into()));
 
 	let Root = match std::env::var("CARGO_MANIFEST_DIR") {
 		Ok(Each) => std::path::PathBuf::from(Each),
@@ -1172,18 +1141,14 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 
 	let Parent = Root.join("..");
 
-	let Entries = match std::fs::read_dir(&Parent) {
-		Ok(Each) => Each,
-
-		Err(Why) => {
-			return syn::Error::new(
-				proc_macro2::Span::call_site(),
-				format!("cannot read {}: {Why}", Parent.display()),
-			)
-			.to_compile_error()
-			.into();
-		},
-	};
+	let Entries =	N!(Take_Ok(std::fs::read_dir(&Parent), Each, Why, {
+		return syn::Error::new(
+			proc_macro2::Span::call_site(),
+			format!("cannot read {}: {Why}", Parent.display()),
+		)
+		.to_compile_error()
+		.into();
+	}));
 
 	let mut Found:Vec<(String, std::path::PathBuf)> = Vec::new();
 
@@ -1233,31 +1198,23 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 	let mut Renders = Vec::new();
 
 	for (Name, File) in &Found {
-		let Text = match std::fs::read_to_string(File) {
-			Ok(Each) => Each,
+		let Text =		N!(Take_Ok(std::fs::read_to_string(File), Each, Why, {
+			return syn::Error::new(
+				proc_macro2::Span::call_site(),
+				format!("cannot read {}: {Why}", File.display()),
+			)
+			.to_compile_error()
+			.into();
+		}));
 
-			Err(Why) => {
-				return syn::Error::new(
-					proc_macro2::Span::call_site(),
-					format!("cannot read {}: {Why}", File.display()),
-				)
-				.to_compile_error()
-				.into();
-			},
-		};
-
-		let Parsed = match syn::parse_file(&Text) {
-			Ok(Each) => Each,
-
-			Err(Why) => {
-				return syn::Error::new(
-					proc_macro2::Span::call_site(),
-					format!("{}: {Why}", File.display()),
-				)
-				.to_compile_error()
-				.into();
-			},
-		};
+		let Parsed =		N!(Take_Ok(syn::parse_file(&Text), Each, Why, {
+			return syn::Error::new(
+				proc_macro2::Span::call_site(),
+				format!("{}: {Why}", File.display()),
+			)
+			.to_compile_error()
+			.into();
+		}));
 
 		let Ident = syn::Ident::new(Name, proc_macro2::Span::call_site());
 

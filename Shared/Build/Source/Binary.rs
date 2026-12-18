@@ -38,7 +38,7 @@ pub fn Fn(Name:&str, Root:&Path, Release:bool) -> String {
 		let Candidate = Root.join("Target").join(Kind).join(Name);
 
 		if Candidate.is_file() {
-			return Candidate.to_string_lossy().to_string();
+			return B!(Candidate |> Lossy);
 		}
 	}
 

@@ -398,7 +398,7 @@ mod Requirements_Test {
 		let Bad:Vec<String> = All
 			.iter()
 			.filter(|Path| B!(Extension(Path)) == Some("json"))
-			.map(|Path| Path.to_string_lossy().to_string())
+			.map(|Path| B!(Path |> Lossy))
 			.filter(|Text| {
 				Text.contains("/Model/")
 					|| Text.contains("/Store/Facts/")
@@ -430,7 +430,7 @@ mod Requirements_Test {
 			.filter(|Path| {
 				matches!(B!(Extension(Path)), Some("py") | Some("mjs"))
 			})
-			.map(|Path| Path.to_string_lossy().to_string())
+			.map(|Path| B!(Path |> Lossy))
 			.collect();
 
 		assert!(Bad.is_empty(), "script helpers present: {Bad:?}");
@@ -440,10 +440,9 @@ mod Requirements_Test {
 	fn rerun_if_changed_declared() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-		let Build = std::fs::read_to_string(
-			Root.join("Element/Rest/Configuration/Build.rs"),
-		)
-		.unwrap_or_default();
+		let Build = B!(std::fs::read_to_string(Root.join(
+			"Element/Rest/Configuration/Build.rs"
+		)) |> Default);
 
 		// The build script is a `Backplane::Build` shim: the directive is
 		// declared with `Directives.Watch(..)` (rendered as
@@ -482,7 +481,7 @@ mod Requirements_Test {
 				let Text = B!(std::fs::read_to_string(Path) |> Ok)?;
 
 				if Text.contains("/Element/") || Text.contains("\"Element/") {
-					Some(Path.to_string_lossy().to_string())
+					Some(B!(Path |> Lossy))
 				} else {
 					None
 				}
@@ -499,10 +498,9 @@ mod Requirements_Test {
 	fn mountain_commands_come_from_store() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-		let Bootstrap = std::fs::read_to_string(Root.join(
-			"Element/Mountain/Configuration/Source/Command/Bootstrap.rs",
-		))
-		.unwrap_or_default();
+		let Bootstrap = B!(std::fs::read_to_string(Root.join(
+			"Element/Mountain/Configuration/Source/Command/Bootstrap.rs"
+		)) |> Default);
 
 		for Forbidden in [
 			"\"workbench.action.",
@@ -519,10 +517,9 @@ mod Requirements_Test {
 		}
 
 		let Registry =
-			std::fs::read_to_string(Root.join(
-				"Element/Mountain/Configuration/Source/Command/Registry.rs",
-			))
-			.unwrap_or_default();
+			B!(std::fs::read_to_string(Root.join(
+				"Element/Mountain/Configuration/Source/Command/Registry.rs"
+			)) |> Default);
 
 		assert!(
 			Registry.contains("Generated/Commands.rs"),
@@ -534,10 +531,9 @@ mod Requirements_Test {
 	fn mountain_editor_plan_comes_from_store() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-		let Build = std::fs::read_to_string(
-			Root.join("Element/Mountain/Configuration/Build.rs"),
-		)
-		.unwrap_or_default();
+		let Build = B!(std::fs::read_to_string(Root.join(
+			"Element/Mountain/Configuration/Build.rs"
+		)) |> Default);
 
 		assert!(
 			!Build.contains("Editor.json"),
@@ -556,10 +552,9 @@ mod Requirements_Test {
 	fn mountain_routes_come_from_store() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-		let Bootstrap = std::fs::read_to_string(Root.join(
-			"Element/Mountain/Configuration/Source/Command/Bootstrap.rs",
-		))
-		.unwrap_or_default();
+		let Bootstrap = B!(std::fs::read_to_string(Root.join(
+			"Element/Mountain/Configuration/Source/Command/Bootstrap.rs"
+		)) |> Default);
 
 		assert!(
 			Bootstrap.contains("super::Registry::Routes()"),
@@ -573,10 +568,9 @@ mod Requirements_Test {
 		);
 
 		let Registry =
-			std::fs::read_to_string(Root.join(
-				"Element/Mountain/Configuration/Source/Command/Registry.rs",
-			))
-			.unwrap_or_default();
+			B!(std::fs::read_to_string(Root.join(
+				"Element/Mountain/Configuration/Source/Command/Registry.rs"
+			)) |> Default);
 
 		assert!(
 			Registry.contains("Routes.rs"),
@@ -794,23 +788,21 @@ mod Requirements_Test {
 		);
 
 		let Cargo =
-			std::fs::read_to_string(Root.join("Element/Mountain/Cargo.toml"))
-				.unwrap_or_default();
+			B!(std::fs::read_to_string(Root.join("Element/Mountain/Cargo.toml"))
+				|> Default);
 
 		assert!(
 			!Cargo.contains("Shared/Composition"),
 			"Mountain must not depend on Shared/Composition"
 		);
 
-		let Build = std::fs::read_to_string(
-			Root.join("Element/Mountain/Configuration/Build.rs"),
-		)
-		.unwrap_or_default();
+		let Build = B!(std::fs::read_to_string(Root.join(
+			"Element/Mountain/Configuration/Build.rs"
+		)) |> Default);
 
-		let Cfg = std::fs::read_to_string(
-			Root.join("Element/Mountain/Configuration/Build/Cfg.rs"),
-		)
-		.unwrap_or_default();
+		let Cfg = B!(std::fs::read_to_string(Root.join(
+			"Element/Mountain/Configuration/Build/Cfg.rs"
+		)) |> Default);
 
 		assert!(
 			!Build.contains("LAND_COMPOSITION"),

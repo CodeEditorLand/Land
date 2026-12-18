@@ -41,11 +41,11 @@ pub fn Emit_Cfg_Flags(
 
 	let Active = Store::Selection::Active(Knowledge)?;
 
-	let Capabilities = Store::Capability::Read(Knowledge).unwrap_or_default();
+	let Capabilities = B!(Store::Capability::Read(Knowledge) |> Default);
 
-	let Compositions = Store::Composition::Read(Knowledge).unwrap_or_default();
+	let Compositions = B!(Store::Composition::Read(Knowledge) |> Default);
 
-	let Routes = Store::Route::Read(Knowledge).unwrap_or_default();
+	let Routes = B!(Store::Route::Read(Knowledge) |> Default);
 
 	let Rails = Store::Rail::Reduce(
 		&Capabilities,
@@ -99,7 +99,7 @@ pub fn Emit_Route_Registration(
 
 		Capabilities = Store::Capability::Read(Knowledge)?;
 
-		let Existing = Store::Rail::Read(Knowledge).unwrap_or_default();
+		let Existing = B!(Store::Rail::Read(Knowledge) |> Default);
 
 		let Active = Store::Selection::Active(Knowledge)?;
 
@@ -618,12 +618,13 @@ pub fn Verify_Notice(Knowledge:&Path) -> Result<(), String> {
 
 	let Readiness = Store::Poll::Fn(Knowledge, &Needs)?;
 
-	if !Readiness.Ready {
-		return Err(format!(
+	B!(Guard(
+		Readiness.Ready,
+		format!(
 			"Mountain waits for: {}",
 			Readiness.Waiting.join(", ")
-		));
-	}
+		)
+	));
 
 	Ok(())
 }
