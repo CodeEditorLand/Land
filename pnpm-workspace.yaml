@@ -53,4 +53,4 @@ allowBuilds:
     utf-8-validate: true
     workerd: true
 
-nodeLinker: hoisted
+nodeLinker: isolated
