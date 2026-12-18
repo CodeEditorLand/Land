@@ -33,6 +33,8 @@ pub mod Build;
 
 pub mod Environment;
 
+pub mod Regime;
+
 pub mod Cfg;
 
 pub mod Activation;
