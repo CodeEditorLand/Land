@@ -143,7 +143,12 @@ impl Parse for Declaration {
 /// Expand one Element's Notice.
 #[proc_macro]
 pub fn Notice(Input:TokenStream) -> TokenStream {
-	let Declaration =	N!(Take_Ok(syn::parse::<Declaration>(Input), Each, Why, return Why.to_compile_error().into()));
+	let Declaration = N!(Take_Ok(
+		syn::parse::<Declaration>(Input),
+		Each,
+		Why,
+		return Why.to_compile_error().into()
+	));
 
 	let Needs:Vec<Store::Poll::Need<'_>> = Declaration
 		.Needs
@@ -254,7 +259,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 	use quote::{ToTokens, quote};
 	use syn::LitStr;
 
-	let Path_Literal =	N!(Take_Ok(syn::parse::<LitStr>(Input), Each, Why, {
+	let Path_Literal = N!(Take_Ok(syn::parse::<LitStr>(Input), Each, Why, {
 		return syn::Error::new(
 			proc_macro2::Span::call_site(),
 			format!("Source! expects one string literal path: {Why}"),
@@ -280,7 +285,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 
 	let At = Root.join(&Relative);
 
-	let Text =	N!(Take_Ok(std::fs::read_to_string(&At), Each, Why, {
+	let Text = N!(Take_Ok(std::fs::read_to_string(&At), Each, Why, {
 		return syn::Error::new(
 			Path_Literal.span(),
 			format!("cannot read {}: {Why}", At.display()),
@@ -289,7 +294,7 @@ pub fn Source(Input:TokenStream) -> TokenStream {
 		.into();
 	}));
 
-	let Parsed =	N!(Take_Ok(syn::parse_file(&Text), Each, Why, {
+	let Parsed = N!(Take_Ok(syn::parse_file(&Text), Each, Why, {
 		return syn::Error::new(
 			Path_Literal.span(),
 			format!("cannot parse {}: {Why}", At.display()),
@@ -556,7 +561,12 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 		}
 	}
 
-	let Decl { Deny, Allow, Budget, Forms } =	N!(Take_Ok(syn::parse::<Decl>(Input), Each, Why, return Why.to_compile_error().into()));
+	let Decl { Deny, Allow, Budget, Forms } = N!(Take_Ok(
+		syn::parse::<Decl>(Input),
+		Each,
+		Why,
+		return Why.to_compile_error().into()
+	));
 
 	let Deny_Arms = Deny.iter().map(|Each| {
 		match Each.to_string().as_str() {
@@ -813,14 +823,9 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 						_ => "Other",
 					};
 
-				N!(Guard(
-					ALLOW_ITEMS.contains(&Kind),
-					format!(
-						"{}: item kind `{Kind}` is not in the allowlist",
-
-						At
-					)
-				));
+				if !ALLOW_ITEMS.contains(&Kind) {
+					return Err(format!("{}: item kind `{Kind}` is not in the allowlist", At));
+				}
 				}
 			}
 
@@ -1023,9 +1028,15 @@ pub fn Use(Input:TokenStream) -> TokenStream {
 		Input.into(),
 	);
 
-	let (Module, Tool, Crate) =	N!(Take_Ok(Parsed, Each, Why, return Why.to_compile_error().into()));
+	let (Module, Tool, Crate) =
+		N!(Take_Ok(Parsed, Each, Why, return Why.to_compile_error().into()));
 
-	let Module_Ident =	N!(Take_Ok(syn::parse_str::<syn::Ident>(&Module), Each, Why, return Why.to_compile_error().into()));
+	let Module_Ident = N!(Take_Ok(
+		syn::parse_str::<syn::Ident>(&Module),
+		Each,
+		Why,
+		return Why.to_compile_error().into()
+	));
 
 	quote! {
 		#[allow(non_snake_case)]
@@ -1124,7 +1135,12 @@ fn TemplatePath(
 pub fn Template(Input:TokenStream) -> TokenStream {
 	use quote::quote;
 
-	let Declaration =	N!(Take_Ok(syn::parse::<TemplateDecl>(Input), Each, Why, return Why.to_compile_error().into()));
+	let Declaration = N!(Take_Ok(
+		syn::parse::<TemplateDecl>(Input),
+		Each,
+		Why,
+		return Why.to_compile_error().into()
+	));
 
 	let Root = match std::env::var("CARGO_MANIFEST_DIR") {
 		Ok(Each) => std::path::PathBuf::from(Each),
@@ -1141,7 +1157,7 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 
 	let Parent = Root.join("..");
 
-	let Entries =	N!(Take_Ok(std::fs::read_dir(&Parent), Each, Why, {
+	let Entries = N!(Take_Ok(std::fs::read_dir(&Parent), Each, Why, {
 		return syn::Error::new(
 			proc_macro2::Span::call_site(),
 			format!("cannot read {}: {Why}", Parent.display()),
@@ -1198,7 +1214,7 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 	let mut Renders = Vec::new();
 
 	for (Name, File) in &Found {
-		let Text =		N!(Take_Ok(std::fs::read_to_string(File), Each, Why, {
+		let Text = N!(Take_Ok(std::fs::read_to_string(File), Each, Why, {
 			return syn::Error::new(
 				proc_macro2::Span::call_site(),
 				format!("cannot read {}: {Why}", File.display()),
@@ -1207,7 +1223,7 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 			.into();
 		}));
 
-		let Parsed =		N!(Take_Ok(syn::parse_file(&Text), Each, Why, {
+		let Parsed = N!(Take_Ok(syn::parse_file(&Text), Each, Why, {
 			return syn::Error::new(
 				proc_macro2::Span::call_site(),
 				format!("{}: {Why}", File.display()),
