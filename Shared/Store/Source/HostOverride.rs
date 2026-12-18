@@ -71,21 +71,16 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |Store: &std::path::Path, Each: &Type| {
-		for (Field, Value) in [
-			("Id", &Each.Id),
-
-			("Contract", &Each.Contract),
-
-			("Port", &Each.Port),
-
-			("Host", &Each.Host),
-
-			("Provider", &Each.Provider),
-		] {
-			if Value.is_empty() {
-				return Err(format!("a host override needs a {Field}"));
-			}
-		}
+		crate::Seal::Require(
+			"a host override",
+			&[
+				("Id", &Each.Id),
+				("Contract", &Each.Contract),
+				("Port", &Each.Port),
+				("Host", &Each.Host),
+				("Provider", &Each.Provider),
+			],
+		)?;
 
 		if Each.Precedence == 0 {
 			return Err(format!(
@@ -106,7 +101,7 @@ Family! {
 		let Known_Contract = crate::HostContract::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Contract)
-			|| S!(crate::Family::Has_Row(Store, crate::Table::Host_Contract, &Each.Contract) |> Default);
+			|| crate::Seal::Known(Store, crate::Table::Host_Contract, &Each.Contract);
 
 		if !Known_Contract {
 			return Err(format!(
@@ -119,7 +114,7 @@ Family! {
 		let Known_Host = crate::Host::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Host)
-			|| S!(crate::Family::Has_Row(Store, crate::Table::Host, &Each.Host) |> Default);
+			|| crate::Seal::Known(Store, crate::Table::Host, &Each.Host);
 
 		if !Known_Host {
 			return Err(format!(
@@ -132,7 +127,7 @@ Family! {
 		let Known_Provider = crate::HostProvider::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Provider)
-			|| S!(crate::Family::Has_Row(Store, crate::Table::Host_Provider, &Each.Provider) |> Default);
+			|| crate::Seal::Known(Store, crate::Table::Host_Provider, &Each.Provider);
 
 		if !Known_Provider {
 			return Err(format!(
@@ -142,15 +137,12 @@ Family! {
 			));
 		}
 
-		let Computed = Digest_For(Each);
-
-		if Each.Digest != Computed {
-			return Err(format!(
-				"host override `{}` digest `{}` != computed `{Computed}`",
-
-				Each.Id, Each.Digest
-			));
-		}
+		crate::Seal::Sealed(
+			"host override",
+			&Each.Id,
+			&Each.Digest,
+			&Digest_For(Each),
+		)?;
 
 		Ok(())
 	},
@@ -160,16 +152,17 @@ Family! {
 
 /// SHA-256 over the override's identity, target and guard.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Model::Digest_Of(&format!(
-		"{}|{}|{}|{}|{}|{}|{}",
-		Each.Id,
-		Each.Contract,
-		Each.Port,
-		Each.Host,
-		Each.Provider,
-		Each.Precedence,
-		Each.Guard
-	))
+	let Precedence = Each.Precedence.to_string();
+
+	crate::Seal::Digest(&[
+		&Each.Id,
+		&Each.Contract,
+		&Each.Port,
+		&Each.Host,
+		&Each.Provider,
+		&Precedence,
+		&Each.Guard,
+	])
 }
 
 /// Resolve one port with overrides first: the highest-precedence override for

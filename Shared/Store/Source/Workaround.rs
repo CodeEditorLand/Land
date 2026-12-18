@@ -82,23 +82,17 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		for (Field, Value) in [
-			("Id", &Each.Id),
-
-			("Element", &Each.Element),
-
-			("Kind", &Each.Kind),
-
-			("Cause", &Each.Cause),
-
-			("Retire", &Each.Retire),
-
-			("Witness", &Each.Witness),
-		] {
-			if Value.is_empty() {
-				return Err(format!("a workaround needs a {Field}"));
-			}
-		}
+		crate::Seal::Require(
+			"a workaround",
+			&[
+				("Id", &Each.Id),
+				("Element", &Each.Element),
+				("Kind", &Each.Kind),
+				("Cause", &Each.Cause),
+				("Retire", &Each.Retire),
+				("Witness", &Each.Witness),
+			],
+		)?;
 
 		Backplane::Regime::Check(&Each.Regime)?;
 

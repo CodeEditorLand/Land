@@ -85,7 +85,7 @@ pub fn For_Table(
 	let mut Out:Vec<Type> =
 		Read(Store)?.into_iter().filter(|Each| Each.Table == Table).collect();
 
-	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
 
 	Ok(Out)
 }

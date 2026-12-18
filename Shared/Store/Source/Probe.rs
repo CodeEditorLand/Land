@@ -54,21 +54,16 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		for (Field, Value) in [
-			("Id", &Each.Id),
-
-			("Template", &Each.Template),
-
-			("Point", &Each.Point),
-
-			("Tag", &Each.Tag),
-
-			("Rail", &Each.Rail),
-		] {
-			if Value.is_empty() {
-				return Err(format!("a probe needs a {Field}"));
-			}
-		}
+		crate::Seal::Require(
+			"a probe",
+			&[
+				("Id", &Each.Id),
+				("Template", &Each.Template),
+				("Point", &Each.Point),
+				("Tag", &Each.Tag),
+				("Rail", &Each.Rail),
+			],
+		)?;
 
 		Ok(())
 	},

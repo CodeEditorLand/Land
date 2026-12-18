@@ -64,21 +64,16 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		for (Field, Value) in [
-			("Id", &Each.Id),
-
-			("Contract", &Each.Contract),
-
-			("From", &Each.From),
-
-			("To", &Each.To),
-
-			("Verification", &Each.Verification),
-		] {
-			if Value.is_empty() {
-				return Err(format!("a host substitution needs a {Field}"));
-			}
-		}
+		crate::Seal::Require(
+			"a host substitution",
+			&[
+				("Id", &Each.Id),
+				("Contract", &Each.Contract),
+				("From", &Each.From),
+				("To", &Each.To),
+				("Verification", &Each.Verification),
+			],
+		)?;
 
 		if Each.From == Each.To {
 			return Err(format!(
@@ -88,23 +83,20 @@ Family! {
 			));
 		}
 
-		if !matches!(Each.State.as_str(), "Active" | "Retired" | "Rollback") {
-			return Err(format!(
-				"host substitution `{}` has unknown state `{}`",
+		crate::Seal::One_Of(
+			"host substitution",
+			&Each.Id,
+			"state",
+			&Each.State,
+			&["Active", "Retired", "Rollback"],
+		)?;
 
-				Each.Id, Each.State
-			));
-		}
-
-		let Computed = Digest_For(Each);
-
-		if Each.Digest != Computed {
-			return Err(format!(
-				"host substitution `{}` digest `{}` != computed `{Computed}`",
-
-				Each.Id, Each.Digest
-			));
-		}
+		crate::Seal::Sealed(
+			"host substitution",
+			&Each.Id,
+			&Each.Digest,
+			&Digest_For(Each),
+		)?;
 
 		Ok(())
 	},
@@ -114,15 +106,14 @@ Family! {
 
 /// SHA-256 over the substitution's identity, endpoints, state and verification.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Model::Digest_Of(&format!(
-		"{}|{}|{}|{}|{}|{}",
-		Each.Id,
-		Each.Contract,
-		Each.From,
-		Each.To,
-		Each.State,
-		Each.Verification
-	))
+	crate::Seal::Digest(&[
+		&Each.Id,
+		&Each.Contract,
+		&Each.From,
+		&Each.To,
+		&Each.State,
+		&Each.Verification,
+	])
 }
 
 /// The active substitution for one contract, if exactly one is active; two

@@ -866,107 +866,87 @@ fn Concepts(Arguments:&[String]) {
 	}
 }
 
-fn Fanout(Arguments:&[String]) {
+/// The store path argument every verb takes.
+fn Store_Path(Arguments:&[String]) -> &std::path::Path {
 	if Arguments.len() < 2 {
 		Usage();
 	}
 
-	match Store::Fanout::Last(std::path::Path::new(&Arguments[1])) {
-		Ok(Plan) => {
-			println!(
-				"fanout\ttables: {}\nfanout\tviews: {}\nfanout\thooks: {}",
-				Plan.Tables.join(", "),
-				Plan.Views.join(", "),
-				Plan.Hooks.join(", ")
-			);
-		},
+	std::path::Path::new(&Arguments[1])
+}
+
+/// Unwrap a store result, exiting with the store error on failure.
+fn Unwrap<T>(Result:Result<T, String>) -> T {
+	match Result {
+		Ok(Value) => Value,
 
 		Err(Why) => {
 			Backplane::Fatal!("store: {Why}", 1);
+
+			unreachable!()
 		},
 	}
 }
 
-fn Columns(Arguments:&[String]) {
-	if Arguments.len() < 2 {
-		Usage();
-	}
+fn Fanout(Arguments:&[String]) {
+	let Plan = Unwrap(Store::Fanout::Last(Store_Path(Arguments)));
 
-	let Store = std::path::Path::new(&Arguments[1]);
+	println!(
+		"fanout	tables: {}\nfanout	views: {}\nfanout	hooks: {}",
+		Plan.Tables.join(", "),
+		Plan.Views.join(", "),
+		Plan.Hooks.join(", ")
+	);
+}
+
+fn Columns(Arguments:&[String]) {
+	let Store = Store_Path(Arguments);
 
 	let Rows = match Arguments.get(2) {
-		Some(Table) => match Store::Column::Columns(Store, Table) {
-			Ok(Rows) => Rows,
+		Some(Table) => Unwrap(Store::Column::Columns(Store, Table)),
 
-			Err(Why) => {
-				Backplane::Fatal!("store: {Why}", 1);
-			},
-		},
-
-		None => match Store::Column::Read(Store) {
-			Ok(Rows) => Rows,
-
-			Err(Why) => {
-				Backplane::Fatal!("store: {Why}", 1);
-			},
-		},
+		None => Unwrap(Store::Column::Read(Store)),
 	};
 
 	for Each in &Rows {
 		println!(
-			"column\t{}/{} type={} default={} primary={} unique={} position={}",
+			"column	{}/{} type={} default={} primary={} unique={} position={}",
 			Each.Table, Each.Name, Each.Type, Each.Default, Each.Primary, Each.Unique, Each.Position
 		);
 	}
 
-	println!("columns\t{} column(s)", Rows.len());
+	println!("columns	{} column(s)", Rows.len());
 }
 
 fn Listeners(Arguments:&[String]) {
-	if Arguments.len() < 2 {
-		Usage();
-	}
-
-	let Store = std::path::Path::new(&Arguments[1]);
+	let Store = Store_Path(Arguments);
 
 	let After:u64 = Arguments
 		.get(2)
 		.and_then(|Each| Each.parse().ok())
 		.unwrap_or(0);
 
-	let Rows = match Store::Listener::Read(Store) {
-		Ok(Rows) => Rows,
-
-		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
-		},
-	};
+	let Rows = Unwrap(Store::Listener::Read(Store));
 
 	for Each in &Rows {
 		println!(
-			"listener\t{} table={} where={} view={}",
+			"listener	{} table={} where={} view={}",
 			Each.Id, Each.Table, Each.Where, Each.View
 		);
 	}
 
-	match Store::Listener::Batch(Store, After) {
-		Ok(Batch) => {
-			for Each in &Batch {
-				println!(
-					"update\tseq={} reducer={} listeners={}",
-					Each.Seq,
-					Each.Reducer,
-					Each.Listeners.join(",")
-				);
-			}
+	let Batch = Unwrap(Store::Listener::Batch(Store, After));
 
-			println!("listeners\t{} listener(s); {} update(s)", Rows.len(), Batch.len());
-		},
-
-		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
-		},
+	for Each in &Batch {
+		println!(
+			"update	seq={} reducer={} listeners={}",
+			Each.Seq,
+			Each.Reducer,
+			Each.Listeners.join(",")
+		);
 	}
+
+	println!("listeners	{} listener(s); {} update(s)", Rows.len(), Batch.len());
 }
 
 fn Refresh(Arguments:&[String]) {
@@ -974,19 +954,13 @@ fn Refresh(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::View::Refresh(std::path::Path::new(&Arguments[1]), &Arguments[2]) {
-		Ok(Snapshot) => {
-			for (Table, Digest) in &Snapshot.Reads {
-				println!("refresh\tread {Table} {Digest}");
-			}
+	let Snapshot = Unwrap(Store::View::Refresh(Store_Path(Arguments), &Arguments[2]));
 
-			println!("refresh\t{} digest={}", Snapshot.Id, Snapshot.Digest);
-		},
-
-		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
-		},
+	for (Table, Digest) in &Snapshot.Reads {
+		println!("refresh	read {Table} {Digest}");
 	}
+
+	println!("refresh	{} digest={}", Snapshot.Id, Snapshot.Digest);
 }
 
 fn Migrate(Arguments:&[String]) {
@@ -994,26 +968,20 @@ fn Migrate(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Migration::Apply(
-		std::path::Path::new(&Arguments[1]),
+	let Applied = Unwrap(Store::Migration::Apply(
+		Store_Path(Arguments),
 		&Arguments[2],
 		&Arguments[3],
 		&Arguments[4],
-	) {
-		Ok(Applied) => {
-			println!(
-				"migrate\t{} {} -> {} ({})",
-				Arguments[2],
-				if Applied { "applied" } else { "no-op" },
-				Arguments[3],
-				Arguments[4]
-			);
-		},
+	));
 
-		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
-		},
-	}
+	println!(
+		"migrate	{} {} -> {} ({})",
+		Arguments[2],
+		if Applied { "applied" } else { "no-op" },
+		Arguments[3],
+		Arguments[4]
+	);
 }
 
 fn Keys(Arguments:&[String]) {

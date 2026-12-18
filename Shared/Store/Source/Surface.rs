@@ -83,21 +83,16 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |Store: &std::path::Path, Each: &Type| {
-		for (Field, Value) in [
-			("Id", &Each.Id),
-
-			("Plane", &Each.Plane),
-
-			("Mechanism", &Each.Mechanism),
-
-			("Key", &Each.Key),
-
-			("Source", &Each.Source),
-		] {
-			if Value.is_empty() {
-				return Err(format!("a surface needs a {Field}"));
-			}
-		}
+		crate::Seal::Require(
+			"a surface",
+			&[
+				("Id", &Each.Id),
+				("Plane", &Each.Plane),
+				("Mechanism", &Each.Mechanism),
+				("Key", &Each.Key),
+				("Source", &Each.Source),
+			],
+		)?;
 
 		let Expected = Id_Of(&Each.Plane, &Each.Mechanism, &Each.Key, &Each.Method);
 
@@ -109,18 +104,18 @@ Family! {
 			));
 		}
 
-		if !crate::Mechanism::Planes.contains(&Each.Plane.as_str()) {
-			return Err(format!(
-				"surface `{}` has unknown plane `{}`",
-
-				Each.Id, Each.Plane
-			));
-		}
+		crate::Seal::One_Of(
+			"surface",
+			&Each.Id,
+			"plane",
+			&Each.Plane,
+			crate::Mechanism::Planes,
+		)?;
 
 		let Known = crate::Mechanism::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Mechanism)
-			|| S!(crate::Family::Has_Row(Store, crate::Table::Mechanism, &Each.Mechanism) |> Default);
+			|| crate::Seal::Known(Store, crate::Table::Mechanism, &Each.Mechanism);
 
 		if !Known {
 			return Err(format!(
@@ -130,27 +125,23 @@ Family! {
 			));
 		}
 
-		if !matches!(
-			Each.Provider.as_str(),
-			"Native" | "Upstream" | "Emulated" | "Remote" | "Discard" | "Unknown"
-		) {
-			return Err(format!(
-				"surface `{}` has unknown provider `{}`",
+		crate::Seal::One_Of(
+			"surface",
+			&Each.Id,
+			"provider",
+			&Each.Provider,
+			&[
+				"Native", "Upstream", "Emulated", "Remote", "Discard", "Unknown",
+			],
+		)?;
 
-				Each.Id, Each.Provider
-			));
-		}
-
-		if !matches!(
-			Each.Status.as_str(),
-			"Derived" | "Declared" | "Observed" | "Hole"
-		) {
-			return Err(format!(
-				"surface `{}` has unknown status `{}`",
-
-				Each.Id, Each.Status
-			));
-		}
+		crate::Seal::One_Of(
+			"surface",
+			&Each.Id,
+			"status",
+			&Each.Status,
+			&["Derived", "Declared", "Observed", "Hole"],
+		)?;
 
 		if Each.Status != "Hole" && Each.Provider == "Unknown" {
 			return Err(format!(

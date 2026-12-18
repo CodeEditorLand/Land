@@ -30,10 +30,7 @@ pub fn Digest(Parts:&[&str]) -> String {
 
 /// Require every named field to be non-empty:
 /// `<Subject> needs a <Field>`.
-pub fn Require(
-	Subject:&str,
-	Values:&[(&str, &str)],
-) -> Result<(), String> {
+pub fn Require(Subject:&str, Values:&[(&str, &str)]) -> Result<(), String> {
 	for (Field, Value) in Values {
 		if Value.is_empty() {
 			return Err(format!("{Subject} needs a {Field}"));
@@ -56,9 +53,7 @@ pub fn One_Of(
 		return Ok(());
 	}
 
-	Err(format!(
-		"{Subject} `{Id}` has unknown {Field} `{Value}`"
-	))
+	Err(format!("{Subject} `{Id}` has unknown {Field} `{Value}`"))
 }
 
 /// Verify a self-sealing row: the stored digest equals the computed one.
@@ -72,9 +67,7 @@ pub fn Sealed(
 		return Ok(());
 	}
 
-	Err(format!(
-		"{Subject} `{Id}` digest `{Stored}` != computed `{Computed}`"
-	))
+	Err(format!("{Subject} `{Id}` digest `{Stored}` != computed `{Computed}`"))
 }
 
 /// Whether a row exists in a table by key; an absent store answers `false`

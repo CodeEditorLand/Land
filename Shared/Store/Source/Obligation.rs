@@ -55,21 +55,16 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		for (Field, Value) in [
-			("Id", &Each.Id),
-
-			("Element", &Each.Element),
-
-			("Subject", &Each.Subject),
-
-			("Detail", &Each.Detail),
-
-			("Gate", &Each.Gate),
-		] {
-			if Value.is_empty() {
-				return Err(format!("an obligation needs a {Field}"));
-			}
-		}
+		crate::Seal::Require(
+			"an obligation",
+			&[
+				("Id", &Each.Id),
+				("Element", &Each.Element),
+				("Subject", &Each.Subject),
+				("Detail", &Each.Detail),
+				("Gate", &Each.Gate),
+			],
+		)?;
 
 		match Each.Status.as_str() {
 			"Open" | "Closed" => {},

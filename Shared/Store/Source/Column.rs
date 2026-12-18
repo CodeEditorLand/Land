@@ -99,8 +99,6 @@ pub fn Columns(
 	let mut Out:Vec<Type> =
 		Read(Store)?.into_iter().filter(|Each| Each.Table == Table).collect();
 
-	Out.sort_by(|A, B| (A.Position, &A.Name).cmp(&(B.Position, &B.Name)));
-
 	crate::Family::Sort_By(&mut Out, |Each| (Each.Position, Each.Name.clone()));
 
 	Ok(Out)
@@ -133,10 +131,7 @@ pub fn Indexes(Store:&std::path::Path) -> Result<Vec<Index>, String> {
 		}
 	}
 
-	Out.sort_by(|A, B| {
-		(A.Table.as_str(), A.Name.as_str())
-			.cmp(&(B.Table.as_str(), B.Name.as_str()))
-	});
+	crate::Family::Sort_By(&mut Out, |Each| (Each.Table.clone(), Each.Name.clone()));
 
 	Ok(Out)
 }
@@ -211,9 +206,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 	}
 
-	Out.sort_by(|A, B| {
-		(A.Table.as_str(), A.Position).cmp(&(B.Table.as_str(), B.Position))
-	});
+	crate::Family::Sort_By(&mut Out, |Each| (Each.Table.clone(), Each.Position));
 
 	Ok(Out)
 }

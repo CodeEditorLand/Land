@@ -72,7 +72,7 @@ pub fn For_Table(
 	let mut Out:Vec<Type> =
 		Read(Store)?.into_iter().filter(|Each| Each.Table == Table).collect();
 
-	Out.sort_by(|A, B| A.Name.cmp(&B.Name));
+	crate::Family::Sort_By(&mut Out, |Each| Each.Name.clone());
 
 	Ok(Out)
 }
@@ -91,7 +91,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		})
 		.collect();
 
-	Out.sort_by(|A, B| A.Name.cmp(&B.Name));
+	crate::Family::Sort_By(&mut Out, |Each| Each.Name.clone());
 
 	Ok(Out)
 }

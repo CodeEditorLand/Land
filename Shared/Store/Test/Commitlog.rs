@@ -32,7 +32,22 @@ fn a_committed_write_appends_a_commitlog_row() {
 
 	assert_eq!(Rows[0].Seq, 1);
 
-	assert!(Rows[0].Writes.iter().any(|Each| Each == "Host_Entry:1"));
+	assert!(
+		Rows[0]
+			.Writes
+			.iter()
+			.any(|Each| Each.starts_with("Host_Entry:1")),
+		"the write set entry names the table and count: {:?}",
+		Rows[0].Writes
+	);
+
+	let Changes = Store::Fanout::Changes_Of(&Rows[0].Writes);
+
+	assert_eq!(Changes.len(), 1);
+
+	assert_eq!(Changes[0].Table, "Host_Entry");
+
+	assert_eq!(Changes[0].Added, vec!["Tauri/a"]);
 
 	let _ = std::fs::remove_file(&At);
 }

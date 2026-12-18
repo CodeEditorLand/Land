@@ -128,15 +128,7 @@ Family! {
 			));
 		}
 
-		let Computed = Digest_For(Each);
-
-		if Each.Digest != Computed {
-			return Err(format!(
-				"freeze `{}` digest `{}` != computed `{Computed}`",
-
-				Each.Id, Each.Digest
-			));
-		}
+		crate::Seal::Sealed("freeze", &Each.Id, &Each.Digest, &Digest_For(Each))?;
 
 		Ok(())
 	},
@@ -146,10 +138,13 @@ Family! {
 
 /// SHA-256 over the frozen constant's identity and value.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Model::Digest_Of(&format!(
-		"{}|{}|{}|{}|{}",
-		Each.Variant, Each.Kind, Each.Target, Each.Key, Each.Value
-	))
+	crate::Seal::Digest(&[
+		&Each.Variant,
+		&Each.Kind,
+		&Each.Target,
+		&Each.Key,
+		&Each.Value,
+	])
 }
 
 /// One variant's freezes, ordered by `Id`.

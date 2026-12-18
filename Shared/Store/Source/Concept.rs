@@ -92,15 +92,12 @@ Family! {
 			));
 		}
 
-		let Computed = Digest_For(Each);
-
-		if Each.Digest != Computed {
-			return Err(format!(
-				"concept `{}` digest `{}` != computed `{Computed}`",
-
-				Each.Id, Each.Digest
-			));
-		}
+		crate::Seal::Sealed(
+			"concept",
+			&Each.Id,
+			&Each.Digest,
+			&Digest_For(Each),
+		)?;
 
 		Ok(())
 	},
@@ -110,15 +107,14 @@ Family! {
 
 /// SHA-256 over the concept's identity and definition.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Model::Digest_Of(&format!(
-		"{}|{}|{}|{}|{}|{}",
-		Each.Id,
-		Each.Title,
-		Each.Family,
-		Each.Source,
-		Each.Definition,
-		Each.Status
-	))
+	crate::Seal::Digest(&[
+		&Each.Id,
+		&Each.Title,
+		&Each.Family,
+		&Each.Source,
+		&Each.Definition,
+		&Each.Status,
+	])
 }
 
 /// The seal of a concept set: SHA-256 over `Id|Digest` lines sorted by `Id`.
@@ -142,7 +138,7 @@ pub fn For_Family(
 	let mut Out:Vec<Type> =
 		Read(Store)?.into_iter().filter(|Each| Each.Family == Family).collect();
 
-	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
 
 	Ok(Out)
 }
@@ -211,7 +207,7 @@ pub fn Fold(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		Out.push(Row);
 	}
 
-	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
 
 	Ok(Out)
 }

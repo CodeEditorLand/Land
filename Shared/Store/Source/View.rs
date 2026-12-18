@@ -132,7 +132,7 @@ pub fn Refresh_For(
 		}
 	}
 
-	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
 
 	Ok(Out)
 }
@@ -194,7 +194,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		});
 	}
 
-	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
 
 	Ok(Out)
 }
@@ -210,7 +210,7 @@ pub fn For_Element(
 		.filter(|Each| Each.Element == Element)
 		.collect();
 
-	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
 
 	Ok(Out)
 }
@@ -228,7 +228,7 @@ pub fn Reading(
 		.filter(|Each| Each.Reads.iter().any(|Read| Read == Table))
 		.collect();
 
-	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
 
 	Ok(Out)
 }

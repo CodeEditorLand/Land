@@ -60,35 +60,31 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		for (Field, Value) in [
-			("Id", &Each.Id),
+		crate::Seal::Require(
+			"a mechanism",
+			&[
+				("Id", &Each.Id),
+				("Plane", &Each.Plane),
+				("Collector", &Each.Collector),
+				("Status", &Each.Status),
+			],
+		)?;
 
-			("Plane", &Each.Plane),
+		crate::Seal::One_Of(
+			"mechanism",
+			&Each.Id,
+			"plane",
+			&Each.Plane,
+			Planes,
+		)?;
 
-			("Collector", &Each.Collector),
-
-			("Status", &Each.Status),
-		] {
-			if Value.is_empty() {
-				return Err(format!("a mechanism needs a {Field}"));
-			}
-		}
-
-		if !Planes.contains(&Each.Plane.as_str()) {
-			return Err(format!(
-				"mechanism `{}` has unknown plane `{}`",
-
-				Each.Id, Each.Plane
-			));
-		}
-
-		if !matches!(Each.Status.as_str(), "Derived" | "Pending" | "Excluded") {
-			return Err(format!(
-				"mechanism `{}` has unknown status `{}`",
-
-				Each.Id, Each.Status
-			));
-		}
+		crate::Seal::One_Of(
+			"mechanism",
+			&Each.Id,
+			"status",
+			&Each.Status,
+			&["Derived", "Pending", "Excluded"],
+		)?;
 
 		Ok(())
 	},
