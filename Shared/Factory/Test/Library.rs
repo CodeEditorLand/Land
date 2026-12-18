@@ -25,7 +25,7 @@
 )]
 
 use Factory::Expand;
-use Lexicon::Piece::{Leaf, Piece};
+use Lexical::Piece::{Leaf, Piece};
 
 struct Flags;
 

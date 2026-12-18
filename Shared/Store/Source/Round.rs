@@ -81,7 +81,7 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 
 	let Round = S!(Or_Map(Previous.as_ref(), |Each| Each.Round + 1, 1));
 
-	// Tables that record the round itself are excluded from both digests: the
+	// Table that records the round itself is excluded from both digests: the
 	// Round row and the Commitlog entry written by this very transaction, or
 	// the fixed point could never be reached.
 	let mut Table:Vec<(String, String)> = Vec::new();

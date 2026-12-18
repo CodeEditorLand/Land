@@ -1,4 +1,4 @@
-//! # Lexicon::Expand: expand one call or pipe
+//! # Lexical::Expand: expand one call or pipe
 //!
 //! ## What this is
 //!

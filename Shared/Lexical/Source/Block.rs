@@ -1,4 +1,4 @@
-//! # Lexicon::Block: one `L!` declaration block
+//! # Lexical::Block: one `L!` declaration block
 //!
 //! ## What this is
 //!

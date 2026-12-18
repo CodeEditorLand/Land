@@ -20,7 +20,7 @@
 //! - `Build` is the one call a crate's `build.rs` makes to expand its source
 //!   directory into `$OUT_DIR/Factory/`.
 //!
-//! The expansion engine lives in `Lexicon`; this crate is the shared instance,
+//! The expansion engine lives in `Lexical`; this crate is the shared instance,
 //! the generic surface and the file rewrite. A proc-macro face lives in
 //! `Factory/Lexeme`; Cargo-driven code generation is `Build`/`Tree`.
 //!

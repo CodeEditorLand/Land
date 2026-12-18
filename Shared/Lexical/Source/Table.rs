@@ -1,4 +1,4 @@
-//! # Lexicon::Table: the compiled lexicon
+//! # Lexical::Table: the compiled lexicon
 //!
 //! ## What this is
 //!

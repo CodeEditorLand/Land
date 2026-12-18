@@ -22,7 +22,7 @@
 //!   message.
 
 use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};
-use Lexicon::Piece::Piece;
+use Lexical::Piece::Piece;
 
 /// One field of a declaration: a name and its literal/token text.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -54,7 +54,7 @@ pub fn All(Source:&str) -> Result<Vec<Declaration>, String> {
 	let mut Output = Vec::new();
 
 	for Group in Groups {
-		let Compiled = Lexicon::Piece::From_Group(&Group);
+		let Compiled = Lexical::Piece::From_Group(&Group);
 
 		Output.push(Parse(&Compiled.Pieces)?);
 	}
@@ -262,7 +262,7 @@ fn Parse_Fields(Pieces:&[Piece]) -> Result<Vec<Binding>, String> {
 					}
 				}
 
-				let Text = Lexicon::Render::Text(&Value).trim().to_string();
+				let Text = Lexical::Render::Text(&Value).trim().to_string();
 
 				if Text.is_empty() {
 					return Err(format!(

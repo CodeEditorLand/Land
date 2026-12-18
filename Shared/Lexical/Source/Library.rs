@@ -1,4 +1,4 @@
-//! # Lexicon: the definition compiler for the shape language
+//! # Lexical: the definition compiler for the shape language
 //!
 //! ## What this is
 //!

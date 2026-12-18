@@ -13,6 +13,7 @@
 //! - `Position`: a zero-based position in a sequence (`Position`).
 //! - `Shape`: the arity shape of a value (`Empty`, `One`, `Many(Count)`).
 //! - `Container`: zero or one owned value (`Empty`, `Full(Value)`).
+//! - `Algebra` / `Coalgebra`: pure fold (`Fold`) and unfold (`Unfold`) traits.
 //! - Every substrate MAY depend on `Kernel`; `Kernel` MUST NOT depend on a
 //!   substrate, a product, a store or an Element.
 //! - `Kernel` MUST stay free of I/O, redb, Tauri, syn/OXC and proc-macro
@@ -21,13 +22,16 @@
 //! ## Limits
 //!
 //! - Declaration file: `Identity`, `Fix`, `Group`, `Carried`, `Lens`,
-//!   `Refusal`, `Position`, `Shape` and `Container` own the behaviour and
-//!   their refusals; all planned Kernel names are extracted.
+//!   `Refusal`, `Position`, `Shape`, `Container`, `Algebra` and `Coalgebra`
+//!   own the behaviour and their refusals; all planned Kernel names are
+//!   extracted.
 //! - No product, store, Element or author names; no runtime services.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
+pub mod Algebra;
 pub mod Carried;
+pub mod Coalgebra;
 pub mod Container;
 pub mod Fix;
 pub mod Group;

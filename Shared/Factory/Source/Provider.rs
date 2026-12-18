@@ -19,7 +19,7 @@
 //!   `Bind` with the key name.
 //! - A provider error: returned to the caller unchanged, naming the key.
 
-use Lexicon::Piece::Piece;
+use Lexical::Piece::Piece;
 
 /// A build-time source of named token values.
 pub trait Provider {

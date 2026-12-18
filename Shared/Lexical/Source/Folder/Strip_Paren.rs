@@ -1,4 +1,4 @@
-//! # Lexicon::Folder::Strip_Paren: drop one redundant outer paren pair
+//! # Lexical::Folder::Strip_Paren: drop one redundant outer paren pair
 //!
 //! ## What this is
 //!

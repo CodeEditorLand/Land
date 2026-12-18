@@ -1,4 +1,4 @@
-//! # Lexicon::Block::Argument: split a parenthesised argument list
+//! # Lexical::Block::Argument: split a parenthesised argument list
 //!
 //! ## What this is
 //!

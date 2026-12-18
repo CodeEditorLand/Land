@@ -16,7 +16,7 @@ members = [
 	"Shared/Build",
 	"Shared/Rail",
 	"Shared/Console",
-	"Shared/Lexicon",
+	"Shared/Lexical",
 	"Shared/Factory",
 	"Shared/Factory/Lexeme",
 	"Shared/Report",
@@ -31,7 +31,7 @@ members = [
 	"Element/Maintain/Grammar",
 	"Element/Mist",
 	"Element/Mountain",
-	"Element/Mountain/Macro",
+	"Element/Mountain/Lower",
 	"Element/Rest",
 	"Element/SideCar",
 	"Element/Vine",
@@ -56,7 +56,7 @@ Cache = { path = "Element/Cache" }
 Common = { path = "Element/Common" }
 Echo = { path = "Element/Echo" }
 Grove = { path = "Element/Grove" }
-Macro = { path = "Element/Mountain/Macro" }
+Lower = { path = "Element/Mountain/Lower" }
 Maintain = { path = "Element/Maintain" }
 Intake = { path = "Element/Maintain/Intake" }
 Grammar = { path = "Element/Maintain/Grammar" }
@@ -75,7 +75,7 @@ Factory = { path = "Shared/Factory" }
 Lexeme = { path = "Shared/Factory/Lexeme" }
 Kernel = { path = "Substrate/Kernel" }
 Rail = { path = "Shared/Rail" }
-Lexicon = { path = "Shared/Lexicon" }
+Lexical = { path = "Shared/Lexical" }
 Composite = { path = "Shared/Composite" }
 Report = { path = "Shared/Report" }
 Console = { path = "Shared/Console" }

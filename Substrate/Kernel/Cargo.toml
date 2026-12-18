@@ -49,3 +49,7 @@ path = "Test/Shape.rs"
 [[test]]
 name = "Container"
 path = "Test/Container.rs"
+
+[[test]]
+name = "Algebra"
+path = "Test/Algebra.rs"

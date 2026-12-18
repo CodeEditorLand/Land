@@ -26,7 +26,7 @@ use std::{
 };
 
 use bbtree::unsync::BBTreeMap;
-use Lexicon::Table::Table;
+use Lexical::Table::Table;
 
 use crate::{
 	Expand,

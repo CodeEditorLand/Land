@@ -2,7 +2,7 @@
 //!
 //! ## What this is
 //!
-//! `T!` expands the shared lexicon through `Factory`/`Lexicon`; `Local!`
+//! `T!` expands the shared lexicon through `Factory`/`Lexical`; `Local!`
 //! expands a crate's local `L! { local V ... }` block through the same engine;
 //! `L!` emits the forwarding `macro_rules! V` wrapper; `reference!` derives the
 //! how-to from the compiled table.
@@ -15,7 +15,7 @@
 //!
 //! ## What it refuses
 //!
-//! - Any unknown shape/atom, wrong arity or malformed pipe from Lexicon.
+//! - Any unknown shape/atom, wrong arity or malformed pipe from Lexical.
 //! - A local lexicon file with no matching `L! { local <Name> ... }` block.
 //! - A non-local `L!` block (the shared lexicon lives in Factory::Definition).
 
@@ -24,7 +24,7 @@
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as Stream;
 use quote::quote;
-use Lexicon::Piece::{From_Stream, To_Stream};
+use Lexical::Piece::{From_Stream, To_Stream};
 
 mod Compile;
 

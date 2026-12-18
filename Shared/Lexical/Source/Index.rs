@@ -1,4 +1,4 @@
-//! # Lexicon::Index: the declaration lookup index
+//! # Lexical::Index: the declaration lookup index
 //!
 //! ## What this is
 //!

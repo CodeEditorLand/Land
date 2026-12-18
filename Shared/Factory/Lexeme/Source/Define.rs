@@ -2,7 +2,7 @@
 //!
 //! ## What this is
 //!
-//! Parses and folds a local `L! { local V ... }` block with `Lexicon` and
+//! Parses and folds a local `L! { local V ... }` block with `Lexical` and
 //! emits the forwarding `macro_rules! V` wrapper.
 //!
 //! ## Why it exists
@@ -15,7 +15,7 @@
 //!
 //! - A non-local `L!` block (the shared lexicon lives in
 //!   `Factory::Definition`).
-//! - A block that fails the `Lexicon` definition grammar or fold.
+//! - A block that fails the `Lexical` definition grammar or fold.
 
 use proc_macro2::{
 	Ident as Pm_Ident,
@@ -25,11 +25,11 @@ use proc_macro2::{
 	TokenStream as Stream,
 };
 use quote::quote;
-use Lexicon::Piece::Piece;
+use Lexical::Piece::Piece;
 
 /// Compile a local block into a forwarding wrapper token stream.
 pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
-	let Block = Lexicon::Block::Fn(Pieces)?;
+	let Block = Lexical::Block::Fn(Pieces)?;
 
 	if !Block.Local {
 		return Err(String::from(
@@ -38,7 +38,7 @@ pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
 		));
 	}
 
-	let Table = Lexicon::Table::From_Block(Block)?;
+	let Table = Lexical::Table::From_Block(Block)?;
 
 	let Macro_Name =
 		Pm_Ident::new(Table.Name.as_deref().unwrap_or("T"), Span::call_site());

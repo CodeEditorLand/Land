@@ -3,7 +3,7 @@
 //! ## What this is
 //!
 //! Detects a whole-call `Bind("key")` and asks the `Provider` for its token
-//! pieces before falling back to `Lexicon::Table::Expand`.
+//! pieces before falling back to `Lexical::Table::Expand`.
 //!
 //! ## Why it exists
 //!
@@ -16,7 +16,7 @@
 //! - A malformed `Bind` call: refused with the expected string-literal shape.
 //! - An unknown key: refused by key when the provider returns `Ok(None)`.
 
-use Lexicon::{
+use Lexical::{
 	Piece::{Delimiter, Piece},
 	Table::Table,
 };

@@ -1,4 +1,4 @@
-//! # Lexicon::Folder::Composition: shape composition text
+//! # Lexical::Folder::Composition: shape composition text
 //!
 //! ## What this is
 //!

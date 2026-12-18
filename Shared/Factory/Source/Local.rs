@@ -3,7 +3,7 @@
 //! ## What this is
 //!
 //! Reads the `L! { local ... }` blocks out of a crate's authored source and
-//! compiles each into a `Lexicon::Table`.
+//! compiles each into a `Lexical::Table`.
 //!
 //! ## Why it exists
 //!
@@ -19,11 +19,11 @@
 
 use std::path::Path;
 
-use Lexicon::Table::Table;
+use Lexical::Table::Table;
 
 /// Every local `L!` block in one source file, compiled in source order.
 pub fn Fn(Source:&str) -> Result<Vec<Table>, String> {
-	let All = Lexicon::Compile::All(Source)?;
+	let All = Lexical::Compile::All(Source)?;
 
 	Ok(All.into_iter().filter(|Each| Each.Local).collect())
 }

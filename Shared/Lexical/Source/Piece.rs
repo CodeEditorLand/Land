@@ -1,4 +1,4 @@
-//! # Lexicon::Piece: an owned token tree
+//! # Lexical::Piece: an owned token tree
 //!
 //! ## What this is
 //!
@@ -177,7 +177,7 @@ pub enum Piece {
 	Group(Group),
 }
 
-/// Convert one proc-macro group into a Lexicon group.
+/// Convert one proc-macro group into a Lexical group.
 pub fn From_Group(Group:&Pm_Group) -> Group {
 	let Delimiter = match Group.delimiter() {
 		Pm_Delimiter::Parenthesis => Delimiter::Parenthesis,
@@ -197,7 +197,7 @@ pub fn Group_Of(Delimiter:Delimiter, Pieces:Vec<Piece>) -> Group {
 	Group { Delimiter, Pieces }
 }
 
-/// Convert a proc-macro token stream into Lexicon pieces.
+/// Convert a proc-macro token stream into Lexical pieces.
 pub fn From_Stream(Stream:Stream) -> Vec<Piece> {
 	let mut Output = Vec::new();
 
@@ -234,7 +234,7 @@ pub fn From_Stream(Stream:Stream) -> Vec<Piece> {
 	Output
 }
 
-/// Convert Lexicon pieces back into a proc-macro token stream.
+/// Convert Lexical pieces back into a proc-macro token stream.
 pub fn To_Stream(Pieces:&[Piece]) -> Stream {
 	let mut Output = Stream::new();
 

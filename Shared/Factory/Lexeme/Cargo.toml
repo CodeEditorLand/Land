@@ -13,7 +13,7 @@ proc-macro = true
 
 [dependencies]
 Factory = { path = ".." }
-Lexicon = { path = "../../Lexicon" }
+Lexical = { path = "../../Lexical" }
 proc-macro2 = { workspace = true }
 quote = { workspace = true }
 syn = { workspace = true, features = ["parsing"] }

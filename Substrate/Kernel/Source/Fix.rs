@@ -19,7 +19,7 @@
 //!   canonicalise.
 //! - No side effects: `<Step>` owns I/O and writes; the driver only sequences
 //!   passes and counts them.
-//! - Not every fold is a fixed point: `Connective::Fold` and `Lexicon::Folder`
+//! - Not every fold is a fixed point: `Connective::Fold` and `Lexical::Folder`
 //!   are single-pass folds and do not use this driver.
 
 use crate::Group::Group;

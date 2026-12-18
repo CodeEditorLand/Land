@@ -3,7 +3,7 @@
 //! ## What this is
 //!
 //! `Local!(V, Alias_Text(...))` reads the calling crate's `L! { local V ... }`
-//! block, compiles it with `Lexicon`, and expands the call through the same
+//! block, compiles it with `Lexical`, and expands the call through the same
 //! `Table::Expand` engine as `T!`, stamping template tokens with the call-site
 //! shape-name span.
 //!
@@ -16,7 +16,7 @@
 //!
 //! - A call that is not `Name(Arg, ...)` or a pipe.
 //! - A local lexicon file with no matching `local <Name>` block.
-//! - Any unknown shape/atom, wrong arity or malformed pipe from Lexicon.
+//! - Any unknown shape/atom, wrong arity or malformed pipe from Lexical.
 
 use std::{cell::RefCell, collections::HashMap, path::Path, rc::Rc};
 
@@ -27,7 +27,7 @@ use syn::{
 	Token,
 	parse::{Parse, ParseStream},
 };
-use Lexicon::{
+use Lexical::{
 	Piece::{From_Stream, To_Stream},
 	Table::Table,
 };

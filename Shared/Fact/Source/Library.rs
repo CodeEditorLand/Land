@@ -95,7 +95,7 @@ mod Requirements_Test {
 
 	/// What is required of the Fact macros, each with the gate that decides
 	/// it.
-	const Specs:&[(&str, &str, &str, &str, &str)] = &[
+	const Spec:&[(&str, &str, &str, &str, &str)] = &[
 		(
 			"Services_Expand",
 			"Shared/Fact::Services",
@@ -114,7 +114,7 @@ mod Requirements_Test {
 
 	fn Records() -> Vec<Store::Requirement::Type> {
 		F!(
-			Specs
+			Spec
 				|> Mapped(|(Id, Subject, Predicate, Expected, Gate)| {
 					Store::Requirement::Type {
 						Element:String::from("Fact"),

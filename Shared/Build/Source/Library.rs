@@ -49,7 +49,7 @@ pub struct Spec {
 }
 
 /// The build system's requirements, each gated by a real test or check.
-pub const Specs:&[Spec] = &[
+pub const Spec:&[Spec] = &[
 	Spec {
 		Id:"Bypass_Wedged_Cache",
 
@@ -294,7 +294,7 @@ pub const Specs:&[Spec] = &[
 /// The requirement records for this declaration.
 pub fn Records() -> Vec<Requirement::Type> {
 	B!(
-		Specs
+		Spec
 			|> Iterate
 			|> Map(|Each| {
 				Requirement::Type {

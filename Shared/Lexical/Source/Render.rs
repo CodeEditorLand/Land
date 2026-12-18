@@ -1,4 +1,4 @@
-//! # Lexicon::Render: pieces back to source text
+//! # Lexical::Render: pieces back to source text
 //!
 //! ## What this is
 //!

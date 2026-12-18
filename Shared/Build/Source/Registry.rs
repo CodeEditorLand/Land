@@ -165,7 +165,7 @@ pub fn Settle(
 
 	Dir:Option<&Path>,
 
-	Specs:&[Registry_Spec],
+	Spec:&[Registry_Spec],
 ) -> Result<usize, String> {
 	Directives.Watch(&Knowledge.to_string_lossy());
 
@@ -181,7 +181,7 @@ pub fn Settle(
 
 			let mut Files:Vec<(String, usize, String)> = Vec::new();
 
-			for (File, Render, Template) in Specs.iter().copied() {
+			for (File, Render, Template) in Spec.iter().copied() {
 				let Text = Render(Knowledge)?;
 
 				let (Count, Digest, _Rows) = Store::Emit::Fold_Registry(&Text)
@@ -275,13 +275,13 @@ pub fn Settle_Expanded(
 
 	Dir:Option<&Path>,
 
-	Specs:&[(&'static str, Registry_Render)],
+	Spec:&[(&'static str, Registry_Render)],
 ) -> Result<usize, String> {
 	Directives.Watch(&Knowledge.to_string_lossy());
 
 	let mut Written = 0usize;
 
-	for (File, Render) in Specs.iter().copied() {
+	for (File, Render) in Spec.iter().copied() {
 		let Text = Render(Knowledge)?;
 
 		Write(File, &Text, Dir)?;

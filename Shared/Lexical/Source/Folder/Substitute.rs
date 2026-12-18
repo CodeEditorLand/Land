@@ -1,4 +1,4 @@
-//! # Lexicon::Folder::Substitute: replace template holes
+//! # Lexical::Folder::Substitute: replace template holes
 //!
 //! ## What this is
 //!

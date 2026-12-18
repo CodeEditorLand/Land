@@ -27,7 +27,7 @@ use proc_macro2::{
 	TokenStream as Stream,
 	TokenTree as Pm_Tree,
 };
-use Lexicon::{
+use Lexical::{
 	Piece::{From_Group, To_Stream},
 	Table::Table,
 };

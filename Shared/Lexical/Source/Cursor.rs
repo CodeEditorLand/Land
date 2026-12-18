@@ -1,4 +1,4 @@
-//! # Lexicon::Cursor: walk a piece list skipping trivia
+//! # Lexical::Cursor: walk a piece list skipping trivia
 //!
 //! ## What this is
 //!

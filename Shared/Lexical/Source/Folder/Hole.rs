@@ -1,4 +1,4 @@
-//! # Lexicon::Folder::Hole: build a `#Name` interpolation
+//! # Lexical::Folder::Hole: build a `#Name` interpolation
 //!
 //! ## What this is
 //!

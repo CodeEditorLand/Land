@@ -1,4 +1,4 @@
-//! # Lexicon::Folder::Argument: pass a pipe argument into a step
+//! # Lexical::Folder::Argument: pass a pipe argument into a step
 //!
 //! ## What this is
 //!

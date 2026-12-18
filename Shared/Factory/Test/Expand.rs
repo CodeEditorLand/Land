@@ -35,7 +35,7 @@ use Factory::{
 	Report,
 	Tree,
 };
-use Lexicon::{
+use Lexical::{
 	Piece::{Leaf, Piece},
 	Table::Table,
 };

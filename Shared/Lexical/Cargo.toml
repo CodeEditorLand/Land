@@ -2,12 +2,12 @@
 workspace = true
 
 [package]
-name = "Lexicon"
+name = "Lexical"
 version = "0.0.1"
 edition = "2021"
 
 [lib]
-name = "Lexicon"
+name = "Lexical"
 path = "Source/Library.rs"
 
 [dependencies]

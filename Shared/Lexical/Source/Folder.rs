@@ -1,4 +1,4 @@
-//! # Lexicon::Folder: fold a shape into its template
+//! # Lexical::Folder: fold a shape into its template
 //!
 //! ## What this is
 //!

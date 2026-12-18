@@ -3,7 +3,7 @@
 //! ## What this is
 //!
 //! The global lexicon table: `Definition.rs` holds the `L!` block and this
-//! module compiles it once with `Lexicon::Compile` into a thread-local cache.
+//! module compiles it once with `Lexical::Compile` into a thread-local cache.
 //!
 //! ## Why it exists
 //!
@@ -18,7 +18,7 @@
 
 use std::{cell::RefCell, rc::Rc};
 
-use Lexicon::Table::Table;
+use Lexical::Table::Table;
 
 thread_local! {
 	static GLOBAL:RefCell<Option<Rc<Table>>> = const { RefCell::new(None) };
@@ -26,7 +26,7 @@ thread_local! {
 
 /// Compile the shared lexicon from its definition file.
 pub fn Compile() -> Result<Table, String> {
-	Lexicon::Compile::Fn(include_str!("Definition.rs"))
+	Lexical::Compile::Fn(include_str!("Definition.rs"))
 }
 
 /// The compiled shared lexicon for this thread, compiling it on first use.

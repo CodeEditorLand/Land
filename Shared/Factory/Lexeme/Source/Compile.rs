@@ -22,7 +22,7 @@
 
 use std::{cell::RefCell, rc::Rc};
 
-use Lexicon::Table::Table;
+use Lexical::Table::Table;
 
 thread_local! {
 	static SHARED:RefCell<Option<Rc<Table>>> = const { RefCell::new(None) };

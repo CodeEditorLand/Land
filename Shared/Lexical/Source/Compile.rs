@@ -1,4 +1,4 @@
-//! # Lexicon::Compile: read `L!` blocks from Rust source
+//! # Lexical::Compile: read `L!` blocks from Rust source
 //!
 //! ## What this is
 //!
