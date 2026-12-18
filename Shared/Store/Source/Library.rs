@@ -257,3 +257,7 @@ pub mod HostOverride;
 pub mod HostSubstitution;
 
 pub mod Seal;
+
+pub mod Provider;
+
+pub mod Transition;

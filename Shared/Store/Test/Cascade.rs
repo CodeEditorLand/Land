@@ -92,6 +92,52 @@ fn a_before_edge_runs_its_target_before_the_step() {
 }
 
 #[test]
+fn an_after_edge_runs_after_the_step_commits() {
+	let At = Scratch("after");
+
+	Seed(&At);
+
+	Connection::Write(
+		&At,
+		&[Edge("A", "Tree::Derive", "Keys::Collect", "After")],
+	)
+	.expect("write connection");
+
+	Cascade::Run(&At).expect("cascade");
+
+	let Keys = Store::Keys::Read(&At).expect("keys");
+
+	assert!(!Keys.is_empty(), "the After target ran");
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn a_failing_after_edge_keeps_the_source_step_committed() {
+	let At = Scratch("after-fail");
+
+	Seed(&At);
+
+	Connection::Write(
+		&At,
+		&[Edge("F", "Tree::Derive", "Nope::Run", "After")],
+	)
+	.expect("write connection");
+
+	let Err(Why) = Cascade::Run(&At) else {
+		panic!("a failing After edge must fail the cascade");
+	};
+
+	assert!(Why.contains("Nope::Run"), "names the failing target: {Why}");
+
+	let Reduction = Store::Reduction::Latest(&At, "Tree::Derive").expect("reduction");
+
+	assert!(Reduction > 0, "the source step committed before the After edge failed");
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
 fn a_failing_compose_edge_fails_the_step() {
 	let At = Scratch("fail");
 

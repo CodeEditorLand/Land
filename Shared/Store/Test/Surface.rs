@@ -124,9 +124,18 @@ fn Provider_And_Status_Are_Checked() {
 
 	Each.Provider = String::from("Unknown");
 
+	Each.Status = String::from("Derived");
+
+	assert!(
+		Surface::Validate(Path::new(""), &Each).is_ok(),
+		"a Derived surface may not know its provider yet"
+	);
+
+	Each.Status = String::from("Declared");
+
 	assert!(
 		Surface::Validate(Path::new(""), &Each).is_err(),
-		"a Derived surface must name a provider"
+		"a Declared surface must name a provider"
 	);
 
 	let mut Each = Row();

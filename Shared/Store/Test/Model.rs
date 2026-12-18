@@ -358,6 +358,12 @@ fn the_store_requirements_projection_is_current() {
 		)
 		.expect("writes indexes");
 
+		Store::Listener::Write(
+			&Store,
+			&Store::Listener::Derive(&Store).expect("derives listeners"),
+		)
+		.expect("writes listeners");
+
 		Store::Error::Write(&Store, &Store::Error::Defaults())
 			.expect("writes errors");
 

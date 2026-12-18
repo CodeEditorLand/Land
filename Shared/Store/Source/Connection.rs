@@ -4,7 +4,9 @@
 //!
 //! `Connection` rows: `{ Id, From, To, Kind, Order }` - one record per
 //! declared reducer-to-reducer edge. `Kind` is `Compose` (From calls To in the
-//! same transaction), `After` or `Before` (sequencing relative to From).
+//! same transaction), `After` or `Before` (sequencing relative to From), or
+//! `Order` (a derived ordering edge folded from the reducer graph: it carries
+//! no dispatch, the cascade already orders by `Reads`/`Writes`).
 //! `Edges(Store, From)` returns the outgoing edges ordered by `Order` then
 //! `Id`.
 //!
@@ -20,7 +22,7 @@
 //! ## What it refuses
 //!
 //! - A connection without an id, a source or a target: refused at write.
-//! - A kind other than `Compose` / `After` / `Before`: refused at write.
+//! - A kind other than `Compose` / `After` / `Before` / `Order`: refused at write.
 //! - A self-edge (`From == To`): refused at write.
 
 Family! {
@@ -73,9 +75,12 @@ Family! {
 			));
 		}
 
-		if !matches!(Each.Kind.as_str(), "Compose" | "After" | "Before") {
+		if !matches!(
+			Each.Kind.as_str(),
+			"Compose" | "After" | "Before" | "Order"
+		) {
 			return Err(format!(
-				"a connection kind is Compose, After or Before (got `{}`)",
+				"a connection kind is Compose, After, Before or Order (got `{}`)",
 
 				Each.Kind
 			));
@@ -242,7 +247,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 				Id:format!("{}->{}", A.Id, B.Id),
 				From:A.Id.clone(),
 				To:B.Id.clone(),
-				Kind:String::from("After"),
+				Kind:String::from("Order"),
 				Order:0,
 			});
 		}

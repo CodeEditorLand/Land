@@ -138,6 +138,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Column::Derive", "Store", "Derive", &["Schema", "Column"], &["Column"]),
 
 		("Index::Derive", "Store", "Derive", &["Column", "Index"], &["Index"]),
+		("Listener::Derive", "Store", "Derive", &["View", "Listener"], &["Listener"]),
 
 		("Lock::Write", "Store", "Derive", &["Freeze", "Lock"], &["Lock"]),
 
@@ -713,6 +714,14 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 				let Count = crate::Index::Write(Store, &Rows)?;
 
 				Ok(format!("derive Index::Derive -> {Count} index(es)"))
+			},
+
+			"Listener::Derive" => {
+				let Rows = crate::Listener::Derive(Store)?;
+
+				let Count = crate::Listener::Write(Store, &Rows)?;
+
+				Ok(format!("derive Listener::Derive -> {Count} listener(s)"))
 			},
 
 			"Lock::Write" => {

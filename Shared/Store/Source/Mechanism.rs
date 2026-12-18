@@ -83,7 +83,11 @@ Family! {
 			&Each.Id,
 			"status",
 			&Each.Status,
-			&["Derived", "Pending", "Excluded"],
+			&[
+				crate::Vocabulary::Status::Derived,
+				crate::Vocabulary::Status::Pending,
+				crate::Vocabulary::Status::Excluded,
+			],
 		)?;
 
 		Ok(())
@@ -128,7 +132,7 @@ fn Defaults_Decl() -> Vec<Type> {
 	};
 
 	vec![
-		Row(M::Get_Channel, P::Renderer_Main, "Pending", S::Pending, "getChannel(name) caller"),
+		Row(M::Get_Channel, P::Renderer_Main, S::Pending, S::Pending, "getChannel(name) caller"),
 		Row(
 			M::Channel_Registration,
 			P::Renderer_Main,
@@ -139,19 +143,19 @@ fn Defaults_Decl() -> Vec<Type> {
 		Row(
 			M::Register_Main_Process_Remote_Service,
 			P::Renderer_Main,
-			"Pending",
+			S::Pending,
 			S::Pending,
 			"main-process remote service declaration",
 		),
 		Row(
 			M::Register_Shared_Process_Remote_Service,
 			P::Shared_Process,
-			"Pending",
+			S::Pending,
 			S::Pending,
 			"shared-process remote service declaration",
 		),
-		Row(M::IPC_Renderer, P::Renderer_Main, "Pending", S::Pending, "ipcRenderer.invoke/send/on"),
-		Row(M::Channel_Call, P::Renderer_Main, "Pending", S::Pending, "IChannel.call(command, arg)"),
+		Row(M::IPC_Renderer, P::Renderer_Main, S::Pending, S::Pending, "ipcRenderer.invoke/send/on"),
+		Row(M::Channel_Call, P::Renderer_Main, S::Pending, S::Pending, "IChannel.call(command, arg)"),
 		Row(
 			M::Create_Proxy_Identifier,
 			P::Ext_Host_Main,
@@ -194,17 +198,17 @@ fn Defaults_Decl() -> Vec<Type> {
 			S::Derived,
 			"service-decorator<T>('id')",
 		),
-		Row(M::Contributes, P::Contribution, "Pending", S::Pending, "extension manifest contributes.*"),
-		Row(M::Tauri_Command, P::Tauri, "Pending", S::Pending, "#[tauri::command] / invoke_handler!"),
-		Row(M::VSCode_API, P::Renderer_Ext_Host, "Pending", S::Pending, "vscode.<namespace>.<member>"),
-		Row(M::Sky_Channel, P::Sky_Bridge, "Pending", S::Pending, "sky:// channel name"),
+		Row(M::Contributes, P::Contribution, S::Pending, S::Pending, "extension manifest contributes.*"),
+		Row(M::Tauri_Command, P::Tauri, S::Pending, S::Pending, "#[tauri::command] / invoke_handler!"),
+		Row(M::VSCode_API, P::Renderer_Ext_Host, S::Pending, S::Pending, "vscode.<namespace>.<member>"),
+		Row(M::Sky_Channel, P::Sky_Bridge, S::Pending, S::Pending, "sky:// channel name"),
 		Row(
 			M::Mountain_IPC_Invoke,
 			P::Tauri,
-			"Pending",
+			S::Pending,
 			S::Pending,
 			"MountainIPCInvoke method literal/prefix",
 		),
-		Row(M::Host_Port, P::Host, "Pending", S::Pending, "Host.Contract port"),
+		Row(M::Host_Port, P::Host, S::Pending, S::Pending, "Host.Contract port"),
 	]
 }

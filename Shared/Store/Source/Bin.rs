@@ -788,6 +788,11 @@ fn Checks(Arguments:&[String]) {
 				"Index::Derive",
 			);
 
+			let _ = Store::Reducer::Run(
+				std::path::Path::new(&Arguments[1]),
+				"Listener::Derive",
+			);
+
 			let Keys = Store::Reducer::Run(
 				std::path::Path::new(&Arguments[1]),
 				"Keys::Collect",
@@ -881,9 +886,9 @@ fn Unwrap<T>(Result:Result<T, String>) -> T {
 		Ok(Value) => Value,
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			eprintln!("store: {Why}");
 
-			unreachable!()
+			std::process::exit(1);
 		},
 	}
 }

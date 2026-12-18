@@ -118,6 +118,13 @@ pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
 
 			let _ = Ran;
 
+			// `After` edges run once the step's transaction has committed:
+			// each target is its own transaction, so a failing `After` target
+			// does not roll the source step back.
+			for Each in crate::Connection::Of_Kind(Store, &Id, "After")? {
+				crate::Reducer::Run(Store, &Each.To)?;
+			}
+
 			let After = crate::Reduction::Latest(Store, &Id)?;
 
 			if After > Before {

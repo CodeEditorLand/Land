@@ -262,4 +262,12 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"Host_Substitution",
 		"store-internal; a reversible host swap with its verification",
 	),
+	(
+		"Provider",
+		"store-internal; one surface's provider kind, handler and state",
+	),
+	(
+		"Transition",
+		"store-internal; a legal provider edge for a surface",
+	),
 ];

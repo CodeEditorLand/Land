@@ -118,7 +118,7 @@ fn derive_folds_the_reducer_graph_into_edges() {
 	assert!(Rows.iter().any(|Each| {
 		Each.From == "Tree::Derive"
 			&& Each.To == "Capability::Derive"
-			&& Each.Kind == "After"
+			&& Each.Kind == "Order"
 	}));
 
 	let Count = Connection::Write(&At, &Rows).expect("write derived");

@@ -131,7 +131,12 @@ Family! {
 			"provider",
 			&Each.Provider,
 			&[
-				"Native", "Upstream", "Emulated", "Remote", "Discard", "Unknown",
+				crate::Vocabulary::Provider::Native,
+				crate::Vocabulary::Provider::Upstream,
+				crate::Vocabulary::Provider::Emulated,
+				crate::Vocabulary::Provider::Remote,
+				crate::Vocabulary::Provider::Discard,
+				crate::Vocabulary::Provider::Unknown,
 			],
 		)?;
 
@@ -140,10 +145,20 @@ Family! {
 			&Each.Id,
 			"status",
 			&Each.Status,
-			&["Derived", "Declared", "Observed", "Hole"],
+			&[
+				crate::Vocabulary::Status::Derived,
+				crate::Vocabulary::Status::Declared,
+				crate::Vocabulary::Status::Observed,
+				crate::Vocabulary::Status::Hole,
+			],
 		)?;
 
-		if Each.Status != "Hole" && Each.Provider == "Unknown" {
+		if matches!(
+			Each.Status.as_str(),
+			crate::Vocabulary::Status::Declared
+				| crate::Vocabulary::Status::Observed
+		) && Each.Provider == crate::Vocabulary::Provider::Unknown
+		{
 			return Err(format!(
 				"surface `{}` is {} but names no provider",
 				Each.Id, Each.Status
@@ -207,13 +222,13 @@ pub fn Census(Store:&std::path::Path) -> Result<Vec<Census_Row>, String> {
 		Entry.Total += 1;
 
 		match Each.Status.as_str() {
-			"Derived" => Entry.Derived += 1,
+			crate::Vocabulary::Status::Derived => Entry.Derived += 1,
 
-			"Declared" => Entry.Declared += 1,
+			crate::Vocabulary::Status::Declared => Entry.Declared += 1,
 
-			"Observed" => Entry.Observed += 1,
+			crate::Vocabulary::Status::Observed => Entry.Observed += 1,
 
-			"Hole" => Entry.Hole += 1,
+			crate::Vocabulary::Status::Hole => Entry.Hole += 1,
 
 			_ => {},
 		}

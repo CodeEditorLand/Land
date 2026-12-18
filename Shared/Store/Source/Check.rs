@@ -132,6 +132,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Reducer_Is_Isolated", "Shared/Store::Reducer", &["Reducer"], "the reducer dispatch body touches the store only: no fs, net or process calls"),
 
+		("Every_View_Reads_A_Family", "Shared/Store::View", &["View"], "every view reads only tables that families own"),
+
 		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived)"),
 
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
@@ -376,6 +378,27 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						 write the store",
 					));
 				}
+			}
+		}
+	}
+
+	// Views read only tables families own: a declared read naming an unknown
+	// table would make `View::Refresh` fail at run time.
+	let Known_Families:Vec<&str> =
+		crate::Family::All().iter().map(|Each| Each.Name).collect();
+
+	for Each in crate::View::Read(Store).unwrap_or_default() {
+		for Read in &Each.Reads {
+			if !Known_Families.contains(&Read.as_str()) {
+				Out.push(One(
+					"Every_View_Reads_A_Family",
+					&Each.Id,
+					"Error",
+					&format!(
+						"view `{}` reads `{Read}`, which no family owns",
+						Each.Id
+					),
+				));
 			}
 		}
 	}

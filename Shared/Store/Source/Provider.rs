@@ -1,0 +1,228 @@
+//! # Store::Provider: one surface's active provider kind
+//!
+//! ## What this is
+//!
+//! `Provider` rows: `{ Id, Plane, Channel, Method, Kind, Handler, Mock, Owner,
+//! State, Checks, Digest }` - one record per surface `(Plane, Channel,
+//! Method)`: which provider owns it (`Native`, `Upstream`, `Emulated`,
+//! `Remote`, `Discard`), the handler and mock it uses, its owner and whether
+//! the row is `Active` or `Retired`. The row is self-sealing.
+//!
+//! ## Why it exists
+//!
+//! The runtime shim already decides per IPC method between a native handler,
+//! a passthrough and an emulated stub, but the decision lived in hand-kept
+//! tables. As rows, `Provider::Evaluate` selects the kind from the build
+//! state, `Transition` records the legal edges, and the generated
+//! `SwallowMap`/`NativeBus` tables read one authority.
+//!
+//! ## What it refuses
+//!
+//! - A provider without an id, plane, channel, owner or kind.
+//! - A kind outside `Native`, `Upstream`, `Emulated`, `Remote`, `Discard`.
+//! - A state outside `Active`, `Retired`.
+//! - A digest that does not match the row.
+
+Family! {
+
+	Provider,
+
+	Schema: "Land.Knowledge.Provider/dev",
+
+	Table: Provider,
+
+	Title: "Providers",
+
+	Projection: "providers",
+
+	Keys: Summary,
+
+	Fields {
+		/// Canonical key `Plane/Channel/Method` (method may be empty).
+		Id: String,
+
+		/// The plane (`RendererMain`, `ExtHostMain`, `Tauri`, ...).
+		Plane: String,
+
+		/// The channel or command id.
+		Channel: String,
+
+		/// The method or event name, empty when channel-level.
+		Method: String,
+
+		/// `Native` | `Upstream` | `Emulated` | `Remote` | `Discard`.
+		Kind: String,
+
+		/// The handler that serves the surface (module/symbol).
+		Handler: String,
+
+		/// The mock or fixture used when the kind is `Emulated`.
+		Mock: String,
+
+		/// The Element or service that owns the provider.
+		Owner: String,
+
+		/// `Active` | `Retired`.
+		State: String,
+
+		/// Checks that must pass for the provider to be admitted.
+		Checks: Vec<String>,
+
+		/// SHA-256 over the provider's identity, kind, handler and state.
+		Digest: String,
+	},
+
+	Key: |Each: &Type| Each.Id.clone(),
+
+	Defaults: Defaults_Decl(),
+
+	Validate: |_Store: &std::path::Path, Each: &Type| {
+		crate::Seal::Require(
+			"a provider",
+			&[
+				("Id", &Each.Id),
+				("Plane", &Each.Plane),
+				("Channel", &Each.Channel),
+				("Owner", &Each.Owner),
+				("Kind", &Each.Kind),
+			],
+		)?;
+
+		crate::Seal::One_Of(
+			"provider",
+			&Each.Id,
+			"kind",
+			&Each.Kind,
+			&["Native", "Upstream", "Emulated", "Remote", "Discard"],
+		)?;
+
+		crate::Seal::One_Of(
+			"provider",
+			&Each.Id,
+			"state",
+			&Each.State,
+			&["Active", "Retired"],
+		)?;
+
+		if Each.Kind == "Emulated" && Each.Mock.is_empty() {
+			return Err(format!(
+				"provider `{}` is Emulated but names no mock",
+
+				Each.Id
+			));
+		}
+
+		crate::Seal::Sealed(
+			"provider",
+			&Each.Id,
+			&Each.Digest,
+			&Digest_For(Each),
+		)?;
+
+		Ok(())
+	},
+
+	Message: "every provider names its id, plane, channel, kind, owner, state and digest",
+}
+
+/// The canonical id of one provider surface.
+pub fn Id_Of(Plane:&str, Channel:&str, Method:&str) -> String {
+	match Method.is_empty() {
+		true => format!("{Plane}/{Channel}"),
+
+		false => format!("{Plane}/{Channel}/{Method}"),
+	}
+}
+
+/// SHA-256 over the provider's identity, kind, handler, mock, owner, state
+/// and checks.
+pub fn Digest_For(Each:&Type) -> String {
+	let mut Checks = Each.Checks.clone();
+
+	Checks.sort();
+
+	let Checks = Checks.join(",");
+
+	crate::Seal::Digest(&[
+		&Each.Id,
+		&Each.Plane,
+		&Each.Channel,
+		&Each.Method,
+		&Each.Kind,
+		&Each.Handler,
+		&Each.Mock,
+		&Each.Owner,
+		&Each.State,
+		&Checks,
+	])
+}
+
+/// The provider rows the inventory starts from: one native, one discarded
+/// telemetry surface, one lifecycle method.
+fn Defaults_Decl() -> Vec<Type> {
+	let Row = |Plane:&str,
+	           Channel:&str,
+	           Method:&str,
+	           Kind:&str,
+	           Handler:&str,
+	           Mock:&str,
+	           Owner:&str| {
+		let mut Each = Type {
+			Id:Id_Of(Plane, Channel, Method),
+
+			Plane:String::from(Plane),
+
+			Channel:String::from(Channel),
+
+			Method:String::from(Method),
+
+			Kind:String::from(Kind),
+
+			Handler:String::from(Handler),
+
+			Mock:String::from(Mock),
+
+			Owner:String::from(Owner),
+
+			State:String::from("Active"),
+
+			Checks:Vec::new(),
+
+			Digest:String::new(),
+		};
+
+		Each.Digest = Digest_For(&Each);
+
+		Each
+	};
+
+	vec![
+		Row(
+			"RendererMain",
+			"statusbar:set",
+			"",
+			"Native",
+			"Wind/Statusbar/Set",
+			"",
+			"Wind",
+		),
+		Row(
+			"RendererMain",
+			"telemetry:*",
+			"",
+			"Discard",
+			"",
+			"",
+			"Wind",
+		),
+		Row(
+			"RendererMain",
+			"MountainIPCInvoke",
+			"lifecycle:advancePhase",
+			"Native",
+			"Mountain/NativeBus/Invoke",
+			"",
+			"Mountain",
+		),
+	]
+}

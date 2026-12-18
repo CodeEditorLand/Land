@@ -203,6 +203,36 @@ pub fn Deltas(
 	Ok(Out)
 }
 
+/// Fold `View` rows into listeners: one listener per view (`Id`
+/// `View/<view.Id>`, `Table` its first read, `Where` empty, `View` its
+/// output). Existing listeners win; sorted by `Id`.
+pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+	let mut Out:Vec<Type> = Read(Store)?;
+
+	for Each in crate::View::Read(Store)? {
+		let Some(Table) = Each.Reads.first() else {
+			continue;
+		};
+
+		let Id = format!("View/{}", Each.Id);
+
+		if Out.iter().any(|One| One.Id == Id) {
+			continue;
+		}
+
+		Out.push(Type {
+			Id,
+			Table:Table.clone(),
+			Where:String::new(),
+			View:Each.Output.clone(),
+		});
+	}
+
+	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
+
+	Ok(Out)
+}
+
 /// The updates committed after `After`: one `Update` per commit that wrote a
 /// watched table, naming every listener whose table changed (deduped,
 /// sorted). Commits that touch no watched table yield no update.

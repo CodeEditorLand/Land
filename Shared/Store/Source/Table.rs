@@ -423,3 +423,11 @@ pub const Host_Override:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One host substitution: a reversible host swap with its verification.
 pub const Host_Substitution:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Host_Substitution");
+
+/// One surface provider: plane, channel, method, kind, handler and state.
+pub const Provider:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Provider");
+
+/// One provider state machine edge: surface, from, event, to, guard.
+pub const Transition:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Transition");

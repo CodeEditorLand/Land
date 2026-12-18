@@ -345,3 +345,16 @@ pub fn Receipt(
 		Verdict:String::from("admitted"),
 	})
 }
+
+/// Run a procedure target: a procedure is not a reducer - it runs outside any
+/// transaction and opens its own via `Family::Txn`. Refuses to run inside an
+/// active transaction (a reducer cannot call a procedure).
+pub fn Dispatch(Store:&std::path::Path, Target:&str) -> Result<String, String> {
+	if crate::Family::In_Txn() {
+		return Err(format!(
+			"procedure `{Target}` cannot run inside a transaction"
+		));
+	}
+
+	crate::Family::Txn(Store, || crate::Reducer::Run(Store, Target))
+}

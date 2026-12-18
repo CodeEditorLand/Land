@@ -791,6 +791,8 @@ pub fn All() -> Vec<Descriptor> {
 		crate::HostProvider::Descriptor(),
 		crate::HostOverride::Descriptor(),
 		crate::HostSubstitution::Descriptor(),
+		crate::Provider::Descriptor(),
+		crate::Transition::Descriptor(),
 	]
 }
 
@@ -1010,6 +1012,11 @@ macro_rules! Family {
 			}
 		}
 	};
+}
+
+/// Whether the current thread is inside an active store transaction.
+pub fn In_Txn() -> bool {
+	Active.with(|Cell| Cell.borrow().is_some())
 }
 
 /// Filter rows by a predicate and sort by a projected key: the shared body of
