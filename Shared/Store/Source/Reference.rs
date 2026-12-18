@@ -203,6 +203,11 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"store-internal; row-level filter declared in the root (id, table, \
 		 predicate)",
 	),
+	(
+		"Listener",
+		"store-internal; subscription listener (id, table, predicate, view) \
+		 with one bundled update per commit",
+	),
 	("Keybinding", "scanned from source by Rest facts"),
 	("Menu", "scanned from source by Rest facts"),
 	("Need", "store-internal; derived from Notices"),

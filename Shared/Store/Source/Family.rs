@@ -756,6 +756,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Concept::Descriptor(),
 		crate::Column::Descriptor(),
 		crate::Filter::Descriptor(),
+		crate::Listener::Descriptor(),
 		crate::Consumer::Descriptor(),
 	]
 }

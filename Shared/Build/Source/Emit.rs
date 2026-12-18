@@ -549,6 +549,21 @@ Tables! {
 
 		"Filters.rs"
 	),
+	(
+		Emit_Listener_Registry,
+
+		Render_Listener,
+
+		Template_Listener,
+
+		Listener,
+
+		Listener_Registry,
+
+		Listener_Template,
+
+		"Listeners.rs"
+	),
 }
 
 /// Fold, expand, fold the registry set until it settles (the loop lives in

@@ -348,6 +348,10 @@ pub const Column:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Filter:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Filter");
 
+/// One subscription listener: id, table, predicate, view.
+pub const Listener:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Listener");
+
 /// One declared workaround with its cause, regime and retirement.
 pub const Workaround:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Workaround");

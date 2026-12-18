@@ -167,6 +167,10 @@ name = "Filter"
 path = "Test/Filter.rs"
 
 [[test]]
+name = "Listener"
+path = "Test/Listener.rs"
+
+[[test]]
 name = "ProducedBy"
 path = "Test/ProducedBy.rs"
 
