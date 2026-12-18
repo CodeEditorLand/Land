@@ -173,6 +173,36 @@ fn Snapshot_Of(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
 	})
 }
 
+/// Fold the public families' projections into `View` rows: one view per
+/// family that declares a `Projection` - `Id` `Store/<Title>`, `Element`
+/// `Store`, `Reads` `[Family]`, `Output` `<Title>.md`, `Derivation`
+/// `Store::Model`, shared (`Anonymous: true`). Sorted by `Id`.
+pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+	let _ = Store;
+
+	let mut Out:Vec<Type> = Vec::new();
+
+	for Each in crate::Family::Public() {
+		if Each.Projection.is_none() {
+			continue;
+		}
+
+		Out.push(Type {
+			Id:format!("Store/{}", Each.Title),
+			Element:String::from("Store"),
+			Reads:vec![Each.Name.to_string()],
+			Output:format!("{}.md", Each.Title),
+			Derivation:String::from("Store::Model"),
+			Anonymous:true,
+			Key:String::new(),
+		});
+	}
+
+	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+
+	Ok(Out)
+}
+
 /// One Element's views, ordered by `Id`.
 pub fn For_Element(
 	Store:&std::path::Path,

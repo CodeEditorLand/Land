@@ -132,6 +132,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Concept::Seal", "Store", "Derive", &["Concept", "Freeze"], &["Freeze"]),
 
 		("Connection::Derive", "Store", "Derive", &["Reducer", "Connection"], &["Connection"]),
+		("View::Derive", "Store", "Derive", &["Family", "View"], &["View"]),
 
 		("Lock::Write", "Store", "Derive", &["Freeze", "Lock"], &["Lock"]),
 
@@ -683,6 +684,14 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 				Ok(format!(
 					"derive Connection::Derive -> {Count} connection(s)"
 				))
+			},
+
+			"View::Derive" => {
+				let Rows = crate::View::Derive(Store)?;
+
+				let Count = crate::View::Write(Store, &Rows)?;
+
+				Ok(format!("derive View::Derive -> {Count} view(s)"))
 			},
 
 			"Lock::Write" => {

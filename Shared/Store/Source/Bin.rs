@@ -757,6 +757,11 @@ fn Checks(Arguments:&[String]) {
 				"Connection::Derive",
 			);
 
+			let _ = Store::Reducer::Run(
+				std::path::Path::new(&Arguments[1]),
+				"View::Derive",
+			);
+
 			let Keys = Store::Reducer::Run(
 				std::path::Path::new(&Arguments[1]),
 				"Keys::Collect",
