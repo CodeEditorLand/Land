@@ -1,14 +1,14 @@
 //! The consumer graph family: service referrers recorded as rows.
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Consumer` rows: `{ Service, Symbol, Module, Context }`, keyed by
-//! `Service/Module`. The test writes one row, reads it back, pins the key and
-//! checks that a row without a service or a module is refused at write.
+//! - `Consumer` rows `{ Service, Symbol, Module, Context }` MUST key by `Service/Module`; the test writes, reads back, pins the key, and checks refusal without service or module.
+//! - A row without a service or module MUST be refused at write.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - A row without a service or a module: refused at write.
+//! - Test fixture only; no production logic.
+//! - Pins the consumer family contract.
 
 #![allow(
 	non_snake_case,

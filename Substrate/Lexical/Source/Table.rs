@@ -1,22 +1,18 @@
 //! # Lexical::Table: the compiled lexicon
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One block compiled to rows: each atom with its template, each shape with
-//! its `ID`, parameters, folded template and composition text. `Expand`
-//! turns one call or pipe into ordinary pieces; `Reference` renders the
-//! how-to table from the rows.
+//! - One compiled block MUST hold each atom's template and each shape's `ID`,
+//!   parameters, folded template and composition text.
+//! - `Expand` MUST turn one call/pipe into pieces; `Reference` MUST render the
+//!   how-to; a fold error MUST return shape name and cycle path;
+//!   duplicate/unknown names MUST be reported by name.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The definition block is folded once and then read many times (every call
-//! site in every authored file). Keeping the folded templates as data is what
-//! makes expansion a pure function of the lexicon and the call.
-//!
-//! ## What it refuses
-//!
-//! - A fold error: returned with the shape name and cycle path.
-//! - A duplicate or unknown name: expansion reports it by name.
+//! - Folded once, read many times; expansion is a pure function of lexicon and
+//!   call.
+//! - No I/O in the table.
 
 use crate::{
 	Block::{Block, Body, Declaration},

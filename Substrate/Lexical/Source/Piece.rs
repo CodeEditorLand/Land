@@ -1,24 +1,16 @@
 //! # Lexical::Piece: an owned token tree
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The token tree a lexeme is written in: leaves carry a neutral `Kind`, the
-//! exact spelling, a span and punctuation jointness; groups carry their
-//! delimiter and children. Pieces come from `proc_macro2::TokenTree`, so the
-//! same representation serves both the in-memory macro face and build-time
-//! expansion.
+//! - Pieces MUST come from `proc_macro2::TokenTree`: leaves carry neutral
+//!   `Kind`, spelling, span and jointness; groups carry delimiter and children.
+//! - Only `(`, `{`, `[` MUST open a group; non-token input MUST fail in the
+//!   lexer before pieces exist.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The definition language and the call language are both token languages:
-//! `#Input.get(#Key)` is a template, `Value |> Key(Key)` is a pipe. A small
-//! owned tree lets substitution, folding and rendering work without depending
-//! on a particular Rust parser or syntax tree.
-//!
-//! ## What it refuses
-//!
-//! - A guessed delimiter: only `(`, `{` and `[` open a group.
-//! - A non-token input: the lexer reports the failure before pieces exist.
+//! - One representation for the in-memory macro face and build-time expansion.
+//! - No dependency on a particular Rust parser or syntax tree.
 
 use proc_macro2::{
 	Delimiter as Pm_Delimiter,

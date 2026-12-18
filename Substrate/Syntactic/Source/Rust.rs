@@ -1,24 +1,15 @@
 //! # Syntactic::Rust: a Rust file, read as a tree
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `syn` over one file: the items it declares and the modules it imports. Until
-//! this existed, nothing in the Element set could read Rust - only rustc could,
-//! and only by compiling it.
+//! - `syn` MUST read one Rust file and report declared items and imported
+//!   modules; a `use` specifier MUST stay as written (`crate::a::b`).
+//! - A file that does not parse MUST be refused; `syn` is strict.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! An Element that must know what its own source declares (for a manifest, a
-//! contract, a machine declaration) cannot ask rustc without compiling. `syn`
-//! reads the file as written, which is what a derivation needs.
-//!
-//! ## What it refuses
-//!
-//! - A file that does not parse: `syn` is strict, and a summary of a broken
-//!   file is a summary of the error recovery, not of the source.
-//! - A `use` tree flattened into one string with no structure: the specifier is
-//!   kept as written (`crate::a::b`), because a consumer resolves paths, not
-//!   prose.
+//! - Reads source as written; no compilation needed.
+//! - No flattened prose `use` string.
 
 use syn::{Item, UseTree};
 

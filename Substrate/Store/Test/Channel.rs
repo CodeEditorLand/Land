@@ -1,11 +1,13 @@
 //! The channel reach derivation: which service a channel's handler names.
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Channel::Reach(Channels, Services)`: a channel whose handler names a
-//! service pairs with that service row; an unnamed channel pairs with every
-//! service whose id (six characters or longer) appears in the handler target
-//! text.
+//! - `Channel::Reach(Channels, Services)` MUST pair a channel whose handler names a service with that row, and an unnamed channel with every service whose id (6+ chars) appears in the handler target.
+//!
+//! ## Limits
+//!
+//! - Test fixture only; no production logic.
+//! - Pins the reach derivation.
 
 #![allow(
 	non_snake_case,

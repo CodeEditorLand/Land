@@ -1,20 +1,15 @@
 //! # Lexical::Render: pieces back to source text
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Walks a piece tree and writes every leaf's text and every group's
-//! delimiters. Because the tree keeps trivia, the rendered template is the
-//! author's layout with holes filled in.
+//! - Rendering MUST walk a piece tree and write every leaf's text and group
+//!   delimiters; the result MUST keep the author's layout with holes filled.
+//! - Rendering MUST be total.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Expansion produces pieces, not strings; the generated `.rs` file needs the
-//! ordinary Rust spelling of those pieces. One renderer is shared by the
-//! expander, the reference table and the tests.
-//!
-//! ## What it refuses
-//!
-//! Nothing: rendering is total.
+//! - One renderer shared by expander, reference table and tests.
+//! - Expansion produces pieces, not strings.
 
 use crate::Piece::Piece;
 

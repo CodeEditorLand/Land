@@ -1,20 +1,15 @@
 //! # Test: the definition compiler's own suite
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Four checks over the fold: a shape folds into another shape, `Then` folds
-//! like `|>`, a cycle is refused with its path, and a fold deeper than 64 is
-//! refused.
+//! - Four checks MUST pin shape folding, `Then` folding like `|>`, cycle
+//!   refusal with path, and refusal beyond depth 64.
+//! - Tests MUST assert what `Compile` answers against the proc_macro2 compiler.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Recursion is the one part of the definition compiler that can fail on a
-//! valid-looking block. These tests pin the fold's equality and both refusals
-//! against the proc_macro2-based compiler.
-//!
-//! ## What it refuses
-//!
-//! Nothing: this file only asserts what `Compile` must answer.
+//! - Recursion is the one part that can fail on a valid-looking block.
+//! - Tests only; no production code.
 
 use crate::{Compile, Render};
 
