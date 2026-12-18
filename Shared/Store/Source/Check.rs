@@ -130,6 +130,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_Reducer_Has_A_Dispatcher", "Shared/Store::Reducer", &["Reducer"], "every Store-owned reducer declared in the Reducer table has a dispatcher in Reducer::Run"),
 
+		("Every_Reducer_Is_Isolated", "Shared/Store::Reducer", &["Reducer"], "the reducer dispatch body touches the store only: no fs, net or process calls"),
+
 		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived)"),
 
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
@@ -348,8 +350,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		&Routes,
 		&Selection.Composition,
 		&Rails,
-	) {
-		Ok((Expected, _)) => {
+	) {		Ok((Expected, _)) => {
 			for Each in &Expected {
 				match Rails_By_ID.get(Each.Id.as_str()) {
 					Some(Found) if Found.State == Each.State => {},
