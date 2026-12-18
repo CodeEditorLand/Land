@@ -70,6 +70,64 @@ pub fn Last(Store:&Path) -> Result<Type, String> {
 	Plan(Store, &Tables)
 }
 
+/// One table's row changes inside a commitlog write set: the keys added and
+/// the keys removed.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Change {
+	pub Table: String,
+
+	pub Added: Vec<String>,
+
+	pub Removed: Vec<String>,
+}
+
+/// Parse commitlog write-set entries (`Name:Count\u{1}added\u{1}removed`) into
+/// per-table row changes. An entry with only `Name:Count` (older rows) has no
+/// keys: it yields a change with empty lists.
+pub fn Changes_Of(Writes:&[String]) -> Vec<Change> {
+	let mut Out:Vec<Change> = Vec::new();
+
+	for Entry in Writes {
+		let Table = Entry.split(':').next().unwrap_or("").to_string();
+
+		if Table.is_empty() {
+			continue;
+		}
+
+		let mut Parts = Entry.split('\u{1}');
+
+		let _ = Parts.next();
+
+		let Added:Vec<String> = Parts
+			.next()
+			.map(|Text| {
+				Text.split('\u{2}')
+					.filter(|Each| !Each.is_empty())
+					.map(|Each| Each.to_string())
+					.collect()
+			})
+			.unwrap_or_default();
+
+		let Removed:Vec<String> = Parts
+			.next()
+			.map(|Text| {
+				Text.split('\u{2}')
+					.filter(|Each| !Each.is_empty())
+					.map(|Each| Each.to_string())
+					.collect()
+			})
+			.unwrap_or_default();
+
+		Out.push(Change {
+			Table,
+			Added,
+			Removed,
+		});
+	}
+
+	Out
+}
+
 /// The table names of a commitlog write set (`Family:Count` entries).
 pub fn Tables_Of(Writes:&[String]) -> Vec<String> {
 	let mut Out:Vec<String> = Writes

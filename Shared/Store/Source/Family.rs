@@ -325,11 +325,20 @@ pub fn Write_Rows<T:Serialize>(
 
 	let Count = Rows.len();
 
-	crate::Family::Txn(Store, || {
-		Write_Active(At, Rows, &Key, Projection, Append, Scope)?;
+	let Added:Vec<String> = Rows.iter().map(|Each| Key(Each)).collect();
 
+	crate::Family::Txn(Store, || {
+		let Removed = Write_Active(At, Rows, &Key, Projection, Append, Scope)?;
+
+		// The write set entry is `Name:Count` plus the added and removed keys
+		// separated by unit/record separators, so a reader can diff rows per
+		// commit (`Fanout::Changes_Of`).
 		Pending_Writes.with(|Cell| {
-			Cell.borrow_mut().push(format!("{Name}:{}", Rows.len()));
+			Cell.borrow_mut().push(format!(
+				"{Name}:{Count}\u{1}{}\u{1}{}",
+				Added.join("\u{2}"),
+				Removed.join("\u{2}")
+			));
 		});
 
 		if Event {
@@ -359,7 +368,7 @@ fn Write_Active<T:Serialize>(
 	Append:bool,
 
 	Scope:Option<fn(&T) -> String>,
-) -> Result<(), String> {
+) -> Result<Vec<String>, String> {
 	Active.with(|Cell| {
 		let Borrow = Cell.borrow();
 
@@ -379,6 +388,8 @@ fn Write_Active<T:Serialize>(
 				|> Collect
 		);
 
+		let mut Removed:Vec<String> = Vec::new();
+
 		if !Append {
 			// `Scope` names a field whose value is the key's first segment:
 			// only rows owned by the incoming rows' scopes are replaced, the
@@ -396,6 +407,8 @@ fn Write_Active<T:Serialize>(
 				}
 
 				S!(Try(Table.remove(One.as_str())))?;
+
+				Removed.push(One);
 			}
 		}
 
@@ -509,7 +522,7 @@ fn Write_Active<T:Serialize>(
 			S!(Try(Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())))?;
 		}
 
-		Ok(())
+		Ok(Removed)
 	})
 }
 
@@ -767,6 +780,8 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Surface::Descriptor(),
 		crate::Rule::Descriptor(),
 		crate::Probe::Descriptor(),
+		crate::Host_Contract::Descriptor(),
+		crate::Host_Provider::Descriptor(),
 	]
 }
 

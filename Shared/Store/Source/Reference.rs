@@ -246,4 +246,12 @@ pub const None_Reference:&[(&str, &str)] = &[
 	),
 	("Rule", "store-internal; a rail derived from other rails by a rule"),
 	("Probe", "store-internal; a telemetry point gated by a rail"),
+	(
+		"Host_Contract",
+		"store-internal; the host-neutral ports a host provider binds",
+	),
+	(
+		"Host_Provider",
+		"store-internal; one host's bindings of the host contract ports",
+	),
 ];

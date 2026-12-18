@@ -164,6 +164,76 @@ fn filters_restrict_the_listeners_rows() {
 }
 
 #[test]
+fn deltas_name_the_keys_added_and_removed_per_commit() {
+	let At = Scratch("deltas");
+
+	Listener::Write(
+		&At,
+		&[Listener::Type {
+			Id:"L1".to_string(),
+			Table:"Host_Entry".to_string(),
+			Where:String::new(),
+			View:"HostEntries.md".to_string(),
+		}],
+	)
+	.expect("write listener");
+
+	Store::HostEntry::Write(
+		&At,
+		&[
+			Store::HostEntry::Type {
+				Host:"Tauri".to_string(),
+				From:"a".to_string(),
+				To:"b".to_string(),
+				Mode:"Disk".to_string(),
+			},
+			Store::HostEntry::Type {
+				Host:"VSCode".to_string(),
+				From:"c".to_string(),
+				To:"d".to_string(),
+				Mode:"Disk".to_string(),
+			},
+		],
+	)
+	.expect("write host entries");
+
+	let First = Listener::Deltas(&At, 0).expect("deltas");
+
+	assert_eq!(First.len(), 1);
+
+	assert_eq!(First[0].Inserts, vec!["Tauri/a", "VSCode/c"]);
+
+	assert!(First[0].Deletes.is_empty());
+
+	let Cursor = First[0].Seq;
+
+	Store::HostEntry::Write(
+		&At,
+		&[Store::HostEntry::Type {
+			Host:"Tauri".to_string(),
+			From:"a".to_string(),
+			To:"b".to_string(),
+			Mode:"Disk".to_string(),
+		}],
+	)
+	.expect("replace host entries");
+
+	let Second = Listener::Deltas(&At, Cursor).expect("deltas");
+
+	assert_eq!(Second.len(), 1);
+
+	assert_eq!(Second[0].Inserts, vec!["Tauri/a"]);
+
+	assert_eq!(Second[0].Deletes, vec!["VSCode/c"]);
+
+	let Last = Second[0].Seq;
+
+	assert!(Listener::Deltas(&At, Last).expect("deltas").is_empty());
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
 fn a_commit_touching_no_watched_table_yields_no_update() {
 	let At = Scratch("quiet");
 

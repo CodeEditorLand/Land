@@ -134,6 +134,76 @@ pub fn Rows(
 	Ok(Out)
 }
 
+/// One listener's row delta for one committed transaction: the keys added and
+/// removed in the watched table.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Delta {
+	pub Seq: u64,
+
+	pub Listener: String,
+
+	pub Inserts: Vec<String>,
+
+	pub Deletes: Vec<String>,
+}
+
+/// The row deltas committed after `After`: for every commit and every
+/// listener whose table changed, the keys the transaction added and removed
+/// (`Fanout::Changes_Of`). A listener's own `Where` predicate is not applied
+/// (keys carry no row values); `Rows` evaluates the query.
+pub fn Deltas(
+	Store:&std::path::Path,
+
+	After:u64,
+) -> Result<Vec<Delta>, String> {
+	let Listeners = Read(Store)?;
+
+	let mut Out:Vec<Delta> = Vec::new();
+
+	for Row in crate::Commitlog::Read(Store)? {
+		if Row.Seq <= After {
+			continue;
+		}
+
+		let Changes = crate::Fanout::Changes_Of(&Row.Writes);
+
+		for Each in &Listeners {
+			let mut Inserts:Vec<String> = Vec::new();
+
+			let mut Deletes:Vec<String> = Vec::new();
+
+			for Change in &Changes {
+				if Change.Table != Each.Table {
+					continue;
+				}
+
+				Inserts.extend(Change.Added.iter().cloned());
+
+				Deletes.extend(Change.Removed.iter().cloned());
+			}
+
+			if Inserts.is_empty() && Deletes.is_empty() {
+				continue;
+			}
+
+			Inserts.sort();
+
+			Deletes.sort();
+
+			Out.push(Delta {
+				Seq:Row.Seq,
+				Listener:Each.Id.clone(),
+				Inserts,
+				Deletes,
+			});
+		}
+	}
+
+	Out.sort_by(|A, B| (A.Seq, A.Listener.as_str()).cmp(&(B.Seq, B.Listener.as_str())));
+
+	Ok(Out)
+}
+
 /// The updates committed after `After`: one `Update` per commit that wrote a
 /// watched table, naming every listener whose table changed (deduped,
 /// sorted). Commits that touch no watched table yield no update.

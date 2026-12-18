@@ -245,3 +245,7 @@ pub mod Surface;
 pub mod Rule;
 
 pub mod Probe;
+
+pub mod HostContract;
+
+pub mod HostProvider;

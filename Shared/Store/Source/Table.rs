@@ -407,3 +407,11 @@ pub const Rule:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One telemetry point gated by a rail: template, point, tag, rail.
 pub const Probe:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Probe");
+
+/// One host contract: the host-neutral ports and their version.
+pub const Host_Contract:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Host_Contract");
+
+/// One host provider: one host's bindings of a host contract's ports.
+pub const Host_Provider:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Host_Provider");
