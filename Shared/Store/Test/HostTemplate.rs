@@ -106,7 +106,8 @@ fn Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One() {
 
 	let Mock = Rows[1].clone();
 
-	let Swap = HostTemplate::Substitute(&Tauri, &Mock).expect("Mock binds every port");
+	let Swap =
+		HostTemplate::Substitute(&Tauri, &Mock).expect("Mock binds every port");
 
 	assert_eq!(Swap.Id, "HostTemplate/Tauri/IPC~Mock");
 

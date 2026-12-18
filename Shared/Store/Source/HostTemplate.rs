@@ -201,7 +201,6 @@ pub fn Substitute(
 	if From.Contract != To.Contract {
 		return Err(format!(
 			"template `{}` contract `{}` != `{}` contract `{}`",
-
 			To.Id, To.Contract, From.Id, From.Contract
 		));
 	}
@@ -216,7 +215,6 @@ pub fn Substitute(
 	if !Missing.is_empty() {
 		return Err(format!(
 			"template `{}` does not bind ports: {}",
-
 			To.Id,
 			Missing.join(", ")
 		));
@@ -317,10 +315,13 @@ fn Defaults_Decl() -> Vec<Type> {
 				),
 				String::from("OpenWindow=globalThis.__TAURI__?.webviewWindow"),
 				String::from("ReadFile=globalThis.__TAURI__?.fs?.readTextFile"),
-				String::from("WriteFile=globalThis.__TAURI__?.fs?.writeTextFile"),
+				String::from(
+					"WriteFile=globalThis.__TAURI__?.fs?.writeTextFile",
+				),
 				String::from("ShowDialog=globalThis.__TAURI__?.dialog?.open"),
 				String::from(
-					"Clipboard=globalThis.__TAURI__?.clipboardManager?.writeText",
+					"Clipboard=globalThis.__TAURI__?.clipboardManager?.\
+					 writeText",
 				),
 				String::from("Emit=globalThis.__TAURI__?.event?.emit"),
 				String::from("Listen=globalThis.__TAURI__?.event?.listen"),

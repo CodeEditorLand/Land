@@ -55,6 +55,7 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"an S2 policy",
+
 			&[("Rail", &Each.Rail), ("Cell", &Each.Cell), ("State", &Each.State)],
 		)?;
 
@@ -62,16 +63,23 @@ Family! {
 
 		crate::Seal::One_Of(
 			"S2 policy",
+
 			&Each.Rail,
+
 			"state",
+
 			&Each.State,
+
 			&["On", "Off"],
 		)?;
 
 		crate::Seal::Sealed(
 			"S2 policy",
+
 			&Each.Rail,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 
@@ -88,9 +96,7 @@ pub fn Digest_For(Each:&Type) -> String {
 
 /// The state of one rail, or `None` when the rail has no policy row.
 pub fn State_Of<'a>(Rows:&'a [Type], Rail:&str) -> Option<&'a str> {
-	Rows.iter()
-		.find(|Each| Each.Rail == Rail)
-		.map(|Each| Each.State.as_str())
+	Rows.iter().find(|Each| Each.Rail == Rail).map(|Each| Each.State.as_str())
 }
 
 /// The stored seed policies: the three rails the boot `Advance` template
