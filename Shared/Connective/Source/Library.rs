@@ -145,7 +145,7 @@ impl Node {
 			));
 		}
 
-		if !::Report::Single_Line(&Name) {
+		if !::Evidential::Single_Line(&Name) {
 			return Err(format!(
 				"backplane node of kind `{}` contains a tab, newline or \
 				 carriage return",
@@ -786,7 +786,7 @@ impl Port {
 			return Err(String::from("cell port has no name"));
 		}
 
-		if !::Report::Single_Line(&self.Name) {
+		if !::Evidential::Single_Line(&self.Name) {
 			return Err(format!(
 				"cell port `{}` contains a tab, newline or carriage return",
 				self.Name
@@ -942,8 +942,8 @@ impl Attribute {
 			return Err(String::from("cell attribute has no name"));
 		}
 
-		if !::Report::Single_Line(&self.Name)
-			|| !::Report::Single_Line(&self.Value)
+		if !::Evidential::Single_Line(&self.Name)
+			|| !::Evidential::Single_Line(&self.Value)
 		{
 			return Err(format!(
 				"cell attribute `{}` contains a tab, newline or carriage \
@@ -1061,7 +1061,7 @@ impl Cell {
 			return Err(String::from("cell has no identity"));
 		}
 
-		let Invalid = |Value:&str| !::Report::Single_Line(&Value);
+		let Invalid = |Value:&str| !::Evidential::Single_Line(&Value);
 
 		if Invalid(&self.Id) {
 			return Err(String::from(
@@ -1069,8 +1069,8 @@ impl Cell {
 			));
 		}
 
-		if !::Report::Single_Line(&self.Body)
-			|| !::Report::Single_Line(&self.Bitstream)
+		if !::Evidential::Single_Line(&self.Body)
+			|| !::Evidential::Single_Line(&self.Bitstream)
 		{
 			return Err(format!(
 				"cell `{}` body or bitstream contains a tab, newline or \

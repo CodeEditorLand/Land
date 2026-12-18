@@ -157,9 +157,9 @@ pub fn Record(
 	Error:Option<&str>,
 ) {
 	let CaptureWord = match Error.is_none() {
-		true => Report::Word::Done,
+		true => Evidential::Word::Done,
 
-		false => Report::Word::Fail,
+		false => Evidential::Word::Fail,
 	};
 
 	Pulse::Capture(CaptureWord, &[Command]);
@@ -363,9 +363,9 @@ pub fn Span(
 	Error:Option<&str>,
 ) {
 	let CaptureWord = match Error {
-		None => Report::Word::Pass,
+		None => Evidential::Word::Pass,
 
-		Some(_) => Report::Word::Fail,
+		Some(_) => Evidential::Word::Fail,
 	};
 
 	Pulse::Capture(CaptureWord, &[Name, Tier]);
@@ -440,9 +440,9 @@ pub fn Span(
 /// `warn` or `error`.
 pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
 	let CaptureWord = match Level.to_lowercase().as_str() {
-		"error" | "warn" | "warning" => Report::Word::Warn,
+		"error" | "warn" | "warning" => Evidential::Word::Warn,
 
-		_ => Report::Word::Note,
+		_ => Evidential::Word::Note,
 	};
 
 	Pulse::Capture(CaptureWord, &[Tier, Level, Message]);

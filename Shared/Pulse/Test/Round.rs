@@ -14,7 +14,7 @@
 )]
 
 use Pulse::{Capture, Entry, Null, Ring, Span, Watch};
-use Report::Word;
+use Evidential::Word;
 
 #[test]
 fn Ring_Bounds_And_Cleans_Records() {

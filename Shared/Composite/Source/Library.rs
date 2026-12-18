@@ -139,7 +139,7 @@ pub mod Coordinate {
 					));
 				}
 
-				if !::Report::Single_Line(Segment) {
+				if !::Evidential::Single_Line(Segment) {
 					return Err(format!(
 						"materia coordinate segment `{Segment}` contains a \
 						 line break or tab"

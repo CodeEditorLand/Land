@@ -12,7 +12,7 @@
 	unused_variables
 )]
 
-use Report::{Clean, Join, Message, Nested, Refused, Text, Word};
+use Evidential::{Clean, Join, Message, Nested, Refused, Text, Word};
 
 #[test]
 fn Words_Round_Trip() {
@@ -41,7 +41,7 @@ fn Records_Clean_Fields_Into_One_Line() {
 	assert_eq!(Join("kind", &["a", "b"]), "kind	a	b");
 
 	assert_eq!(
-		Report::Error_Line("E42", "graph-cycle", "graph", "cycle in nodes"),
+		Evidential::Error_Line("E42", "graph-cycle", "graph", "cycle in nodes"),
 		"error	E42	graph-cycle	graph	cycle in nodes"
 	);
 }

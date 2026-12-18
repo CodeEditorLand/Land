@@ -294,7 +294,7 @@ impl Cfg {
 
 	/// Check that no flag name or value contains a line break or tab.
 	pub fn Validate(&self) -> Result<(), String> {
-		let Invalid = |Value:&str| !::Report::Single_Line(Value);
+		let Invalid = |Value:&str| !::Evidential::Single_Line(Value);
 
 		for (Name, Value) in &self.Flags {
 			if Invalid(Name) {

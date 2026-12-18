@@ -19,7 +19,7 @@
 //! - A non-deterministic field: the caller supplies digests and paths; this
 //!   module never reads the clock or the filesystem.
 
-pub use ::Report::Word;
+pub use ::Evidential::Word;
 
 /// SHA-256 of UTF-8 text as lowercase hex, delegated to the Connective seal.
 pub fn Digest_Of(Text:&str) -> String { ::Connective::Digest_Of(Text) }
@@ -132,7 +132,7 @@ impl Record {
 	pub fn Text(&self) -> String {
 		let ID = self.ID.to_string();
 
-		::Report::Join(
+		::Evidential::Join(
 			self.Word.Name(),
 			&[
 				&self.Shape,

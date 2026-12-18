@@ -113,9 +113,9 @@ pub fn Errors(Source:&str) -> Result<Vec<Error_Declaration>, String> {
 				})?,
 		);
 
-		::Report::Message::Code(&Code)?;
+		::Evidential::Message::Code(&Code)?;
 
-		::Report::Message::Check(&Message)?;
+		::Evidential::Message::Check(&Message)?;
 
 		if Names.iter().any(|Each| Each == &Declaration.Name) {
 			return Err(format!(
