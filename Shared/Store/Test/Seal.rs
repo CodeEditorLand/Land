@@ -7,6 +7,10 @@ use std::path::Path;
 
 use Store::{Mechanism, Seal};
 
+mod Support;
+
+use Support::Scratch;
+
 #[test]
 fn Digest_Joins_The_Parts_With_A_Pipe() {
 	assert_eq!(
@@ -53,10 +57,7 @@ fn Known_Reads_A_Written_Row_And_False_When_Absent() {
 		"registerChannel"
 	));
 
-	let At = std::env::temp_dir()
-		.join(format!("store-seal-{}.redb", std::process::id()));
-
-	let _ = std::fs::remove_file(&At);
+	let At = Scratch("seal");
 
 	Mechanism::Write(&At, &Mechanism::Defaults()).expect("writes mechanisms");
 

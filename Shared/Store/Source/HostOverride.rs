@@ -180,27 +180,7 @@ pub fn Resolve(
 		.collect();
 
 	if Matches.is_empty() {
-		let Active:Vec<&crate::HostProvider::Type> = Providers
-			.iter()
-			.filter(|Each| Each.Contract == Contract && Each.State == "Active")
-			.collect();
-
-		let Provider = match Active.as_slice() {
-			[One] => *One,
-
-			[] => {
-				return Err(format!(
-					"no active host provider for contract `{Contract}`"
-				));
-			},
-
-			Many => {
-				return Err(format!(
-					"contract `{Contract}` has {} active providers",
-					Many.len()
-				));
-			},
-		};
+		let Provider = crate::HostProvider::Active(Contract, Providers)?;
 
 		let Expr = crate::HostProvider::Binding(Provider, Port)?;
 

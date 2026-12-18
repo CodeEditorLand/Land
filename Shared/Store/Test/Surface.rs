@@ -7,6 +7,10 @@ use std::path::Path;
 
 use Store::{Mechanism, Surface};
 
+mod Support;
+
+use Support::Scratch;
+
 fn Row() -> Surface::Type {
 	Surface::Type {
 		Id:Surface::Id_Of("RendererMain", "registerChannel", "statusbar", ""),
@@ -171,10 +175,7 @@ fn The_Mechanism_Defaults_Name_Their_Plane_And_Collector() {
 
 #[test]
 fn Surfaces_Write_Read_And_Census_By_Mechanism() {
-	let At = std::env::temp_dir()
-		.join(format!("store-surface-{}.redb", std::process::id()));
-
-	let _ = std::fs::remove_file(&At);
+	let At = Scratch("surface");
 
 	Mechanism::Write(&At, &Mechanism::Defaults()).expect("writes mechanisms");
 

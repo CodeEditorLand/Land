@@ -222,6 +222,37 @@ pub fn Missing_Ports(
 	Ok(Out)
 }
 
+/// The one active provider for a contract, or a refusal naming the absence or
+/// the ambiguity.
+pub fn Active<'a>(
+	Contract:&str,
+	Providers:&'a [Type],
+) -> Result<&'a Type, String> {
+	let Active:Vec<&Type> = Providers
+		.iter()
+		.filter(|Each| Each.Contract == Contract && Each.State == "Active")
+		.collect();
+
+	match Active.as_slice() {
+		[One] => Ok(*One),
+
+		[] => Err(format!(
+			"no active host provider for contract `{Contract}`"
+		)),
+
+		Many => {
+			let Ids:Vec<&str> =
+				Many.iter().map(|Each| Each.Id.as_str()).collect();
+
+			Err(format!(
+				"contract `{Contract}` has {} active providers: {}",
+				Many.len(),
+				Ids.join(", ")
+			))
+		},
+	}
+}
+
 /// Resolve one port against the active providers of a contract: exactly one
 /// active provider binds it, or the call refuses by name.
 pub fn Resolve(
@@ -229,33 +260,7 @@ pub fn Resolve(
 	Port:&str,
 	Providers:&[Type],
 ) -> Result<String, String> {
-	let Active:Vec<&Type> = Providers
-		.iter()
-		.filter(|Each| Each.Contract == Contract && Each.State == "Active")
-		.collect();
-
-	let Provider = match Active.as_slice() {
-		[] => {
-			return Err(format!(
-				"no active host provider for contract `{Contract}`"
-			));
-		},
-
-		[One] => *One,
-
-		Many => {
-			let Ids:Vec<&str> =
-				Many.iter().map(|Each| Each.Id.as_str()).collect();
-
-			return Err(format!(
-				"contract `{Contract}` has {} active providers: {}",
-				Many.len(),
-				Ids.join(", ")
-			));
-		},
-	};
-
-	Binding(Provider, Port)
+	Binding(Active(Contract, Providers)?, Port)
 }
 
 /// The binding of one port on one provider, or a refusal naming the provider
