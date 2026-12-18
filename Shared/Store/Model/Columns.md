@@ -3,7 +3,61 @@
 # Store - Columns
 
 revision: `working-tree`
-digest: `8acff24b3b69be4852b889a76f48ce67423a14f84a91b276de92e07f5c37077e`
+digest: `3b27f4bf5dd553a826bc17e7b24a00b2ec10a9668fae1d631bf51aea43c827cd`
 
 | Table | Name | Type | Default | AutoInc | Primary | Unique | Position |
-|---|---|---|---|---|---|---|---|
+|---|---|---|---|---|---|---|---:|
+| `Boundary` | `readonly` | `number` | - | `false` | `false` | `false` | 0 |
+| `Connection` | `readonly` | `ChannelServer<TContext>` | - | `false` | `false` | `false` | 0 |
+| `Error` | `code` | `number` | - | `false` | `false` | `false` | 0 |
+| `Error` | `data` | `unknown` | - | `false` | `false` | `false` | 2 |
+| `Error` | `message` | `string` | - | `false` | `false` | `false` | 1 |
+| `Error` | `name` | `string` | - | `false` | `false` | `false` | 0 |
+| `Error` | `readonly` | `Kind.Error` | - | `false` | `false` | `false` | 0 |
+| `Error` | `stack` | `string` | - | `false` | `false` | `false` | 1 |
+| `Event` | `body` | `any` | - | `false` | `false` | `false` | 1 |
+| `Event` | `event` | `string` | - | `false` | `false` | `false` | 0 |
+| `Extension` | `extensionKind` | `ExtensionKind` | - | `false` | `false` | `false` | 0 |
+| `Extension` | `private` | boolean \| undefined | - | `false` | `false` | `false` | 1 |
+| `Extension` | `public` | `EnablementState` | `EnablementState.EnabledGlobally` | `false` | `false` | `false` | 0 |
+| `Extension` | `readonly` | `string` | - | `false` | `false` | `false` | 0 |
+| `ExtensionPoint` | `private` | IExtensionPointHandler&lt;T> \| null | - | `false` | `false` | `false` | 1 |
+| `ExtensionPoint` | `public` | `string` | - | `false` | `false` | `false` | 0 |
+| `Keybinding` | `public` | `Chord[]` | - | `false` | `false` | `false` | 0 |
+| `Lock` | `private` | `IntervalTimer` | - | `false` | `false` | `false` | 0 |
+| `Menu` | `private` | Map&lt;string, Array&lt;BaseMenuActionViewItem>> | - | `false` | `false` | `false` | 0 |
+| `Menu` | `protected` | HTMLStyleElement \| undefined | - | `false` | `false` | `false` | 2 |
+| `Menu` | `static` | `HTMLStyleElement` | - | `false` | `false` | `false` | 1 |
+| `Position` | `private` | `number` | - | `false` | `false` | `false` | 0 |
+| `Position` | `public` | `number` | - | `false` | `false` | `false` | 0 |
+| `Position` | `readonly` | `number` | - | `false` | `false` | `false` | 0 |
+| `Rule` | `private` | RegExp \| DynamicRegExp | new RegExp('') | `false` | `false` | `false` | 0 |
+| `Rule` | `public` | `monarchCommon.FuzzyAction` | { token: '' } | `false` | `false` | `false` | 1 |
+| `Selection` | `private` | `Position` | - | `false` | `false` | `false` | 0 |
+| `Selection` | `public` | `number` | - | `false` | `false` | `false` | 0 |
+| `Selection` | `readonly` | `number` | - | `false` | `false` | `false` | 0 |
+| `Session` | `readonly` | `string` | - | `false` | `false` | `false` | 0 |
+| `State` | `private` | string \| undefined | - | `false` | `false` | `false` | 0 |
+| `State` | `readonly` | { readonly id: string; readonly parts: readonly Part[] } | - | `false` | `false` | `false` | 0 |
+| `Terminal` | `readonly` | `string` | - | `false` | `false` | `false` | 0 |
+| `Tool` | `_meta` | `MetaObject` | - | `false` | `false` | `false` | 5 |
+| `Tool` | `annotations` | `ToolAnnotations` | - | `false` | `false` | `false` | 4 |
+| `Tool` | `description` | `string` | - | `false` | `false` | `false` | 0 |
+| `Tool` | `execution` | `ToolExecution` | - | `false` | `false` | `false` | 2 |
+| `Tool` | `inputSchema` | { $schema?: string; type: "object"; properties?: { [key: string]: object }; required?: string[]; } | - | `false` | `false` | `false` | 1 |
+| `Tool` | `outputSchema` | { $schema?: string; type: "object"; properties?: { [key: string]: object }; required?: string[]; } | - | `false` | `false` | `false` | 3 |
+| `Tool` | `private` | `IToolDataDto` | - | `false` | `false` | `false` | 0 |
+| `Turn` | `duration` | `number` | - | `false` | `false` | `false` | 2 |
+| `Turn` | `id` | `string` | - | `false` | `false` | `false` | 0 |
+| `Turn` | `message` | `Message` | - | `false` | `false` | `false` | 3 |
+| `Turn` | `responseParts` | `ResponsePart[]` | - | `false` | `false` | `false` | 4 |
+| `Turn` | `startedAt` | `string` | - | `false` | `false` | `false` | 1 |
+| `Turn` | `state` | `TurnState` | - | `false` | `false` | `false` | 6 |
+| `Turn` | `usage` | UsageInfo \| undefined | - | `false` | `false` | `false` | 5 |
+| `View` | `onLayoutContainer` | `(()` | > void) \| undefined | `false` | `false` | `false` | 2 |
+| `View` | `onLayoutContents` | `(()` | > void) \| undefined | `false` | `false` | `false` | 3 |
+| `View` | `onVisibilityChange` | ((visible: boolean) | > void) \| undefined | `false` | `false` | `false` | 4 |
+| `View` | `private` | `CodeEditorWidgetFocusTracker` | - | `false` | `false` | `false` | 0 |
+| `View` | `public` | `Event<IClipboardCopyEvent>` | `this._onWillCopy.event` | `false` | `false` | `false` | 1 |
+| `View` | `readonly` | `number[]` | `[]` | `false` | `false` | `false` | 1 |
+| `View` | `size` | 0, height: 0 } | - | `false` | `false` | `false` | 0 |

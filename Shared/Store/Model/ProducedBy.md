@@ -3,10 +3,10 @@
 # Store - ProducedBy
 
 revision: `working-tree`
-digest: `24d64fba356a63741562d3da838fa564fccaf9f2fbdb5523659e11b0eef16f4e`
+digest: `7ccb8ce91c825aef4d805643ec61a22604fecab6071f4d0afaa329a676397a19`
 
 | Id | Artifact | Producer | Profile | Binary_Digest | Lock_Digest |
 |---|---|---|---|---|---|
-| Element/Rest/Target/Microsoft/VSCode/extensions/Rest server | `Element/Rest/Target/Microsoft/VSCode/extensions` | Rest server | `debug` | `01a802f8db898f42df08c890d538e7b601a3b18ea7ac007250b4de0a78b54858` | `611eba2370f169d91d68a752449a9482e075d5385dc0e2b6649ad3f3ed1cdd4d` |
-| Element/Rest/Target/Microsoft/VSCode/node_modules.asar/Rest server | `Element/Rest/Target/Microsoft/VSCode/node_modules.asar` | Rest server | `debug` | `01a802f8db898f42df08c890d538e7b601a3b18ea7ac007250b4de0a78b54858` | `611eba2370f169d91d68a752449a9482e075d5385dc0e2b6649ad3f3ed1cdd4d` |
-| Element/Rest/Target/Microsoft/VSCode/out/vs/Rest server | `Element/Rest/Target/Microsoft/VSCode/out/vs` | Rest server | `debug` | `01a802f8db898f42df08c890d538e7b601a3b18ea7ac007250b4de0a78b54858` | `611eba2370f169d91d68a752449a9482e075d5385dc0e2b6649ad3f3ed1cdd4d` |
+| Element/Rest/Target/Microsoft/VSCode/extensions/Rest server | `Element/Rest/Target/Microsoft/VSCode/extensions` | Rest server | `debug` | `cdeb67cf8c9c100c2b371c4cf98deb2e61dd618213f5ce23c0897b7e99c37827` | `611eba2370f169d91d68a752449a9482e075d5385dc0e2b6649ad3f3ed1cdd4d` |
+| Element/Rest/Target/Microsoft/VSCode/node_modules.asar/Rest server | `Element/Rest/Target/Microsoft/VSCode/node_modules.asar` | Rest server | `debug` | `cdeb67cf8c9c100c2b371c4cf98deb2e61dd618213f5ce23c0897b7e99c37827` | `611eba2370f169d91d68a752449a9482e075d5385dc0e2b6649ad3f3ed1cdd4d` |
+| Element/Rest/Target/Microsoft/VSCode/out/vs/Rest server | `Element/Rest/Target/Microsoft/VSCode/out/vs` | Rest server | `debug` | `cdeb67cf8c9c100c2b371c4cf98deb2e61dd618213f5ce23c0897b7e99c37827` | `611eba2370f169d91d68a752449a9482e075d5385dc0e2b6649ad3f3ed1cdd4d` |

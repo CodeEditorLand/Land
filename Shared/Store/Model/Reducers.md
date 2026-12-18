@@ -3,20 +3,23 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `57567eb887e63fc25c41199d48cffd30b004a3f186e7130e8905aba791824b32`
+digest: `165b24cd086621fe9bce10afbfd55ff40109d300616588d2b4a38c75b4755e8b`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
 | `Capability::Derive` | `Store` | `Reduce` | `Tree` | `Capability` |
 | `Cascade::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest` | `Rail,Touch,Reduction,Manifest,Diagnostic` |
 | `Check::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest,Feature,Keys,Check,Reducer,Requirement,Terminal,StateFamily,ExtensionPoint,Keybinding,Menu,Event,Position,Reference,Machine,Env,Require,Policy,Decision,Tree,Adapter,Candidate,Tool,Session,Turn,FactKind,Mined,Position` | `Diagnostic` |
+| `Column::Derive` | `Store` | `Derive` | `Schema,Column` | `Column` |
 | `Concept::Fold` | `Store` | `Derive` | `Family,Concept` | `Concept` |
 | `Concept::Seal` | `Store` | `Derive` | `Concept,Freeze` | `Freeze` |
 | `Connection::Derive` | `Store` | `Derive` | `Reducer,Connection` | `Connection` |
 | `Feature::Derive` | `Store` | `Reduce` | `Capability,Route,Schema` | `Feature,Reduction` |
 | `Freeze::Derive` | `Store` | `Derive` | `Env,Freeze` | `Freeze` |
 | `Freeze::Run` | `Store` | `Reduce` | `Env,Freeze,Connection` | `Freeze,Lock,Reduction` |
+| `Index::Derive` | `Store` | `Derive` | `Column,Index` | `Index` |
 | `Keys::Collect` | `Store` | `Derive` | `Capability,Composition,Route,Reducer,Feature,Check,Requirement,Subscription` | `Keys,Reduction` |
+| `Listener::Derive` | `Store` | `Derive` | `View,Listener` | `Listener` |
 | `Lock::Verify` | `Store` | `Reduce` | `Lock,Freeze` | `Lock` |
 | `Lock::Write` | `Store` | `Derive` | `Freeze,Lock` | `Lock` |
 | `Manifest::Derive_From_Rails` | `Store` | `Reduce` | `Rail,Capability,Route,Composition` | `Manifest` |

@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `b275835ef4bc272630ad5aa46f1a05c252b90051af5a1bfa7ae2c057c7c115f8`
+digest: `04b18aa149a3ad8766daad77e104281da9d61ee6685495ddb2582fb3bb9f1885`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -22,6 +22,7 @@ digest: `b275835ef4bc272630ad5aa46f1a05c252b90051af5a1bfa7ae2c057c7c115f8`
 | `Connection_Consistent` | `Shared/Store::Connection` | `Error` | every connection names its id, source, target, kind and order |
 | `Constraint_Consistent` | `Shared/Store::Constraint` | `Error` | every constraint record has an id and host; no id is both required and forbidden |
 | `Consumer_Consistent` | `Shared/Store::Consumer` | `Error` | every consumer names its service, symbol, module and context |
+| `ControlFlow_Consistent` | `Shared/Store::ControlFlow` | `Error` | every control-flow template names its id, kind, steps, ports, args, site and digest |
 | `Corpus_Redacted` | `Shared/Store::Turn` | `Error` | no recorded turn carries a personal path (/Users/, /home/) in its args or output |
 | `Decision_Consistent` | `Shared/Store::Decision` | `Error` | every decision names its id, subject, kind, why and gate |
 | `Delta_Consistent` | `Shared/Store::Delta` | `Error` | every delta names a state and advances its version |
@@ -55,6 +56,7 @@ digest: `b275835ef4bc272630ad5aa46f1a05c252b90051af5a1bfa7ae2c057c7c115f8`
 | `Every_Menu_Is_Modelled` | `Shared/Store::Menu` | `Error` | every Menu row names a module in the pinned source and a line within it |
 | `Every_Motif_Is_Claimed_Or_Decided` | `Shared/Store::Mined` | `Error` | every mined motif is claimed or has an Ignore decision: no silent unclaimed motif |
 | `Every_Port_Has_A_Lifecycle` | `Shared/Store::Port` | `Error` | every port names a machine whose transitions use only the port's hooks |
+| `Every_Projection_Matches_A_View` | `Shared/Store::View` | `Error` | every \`Store/&lt;Title>\` view names a projected family and outputs \`&lt;Title>.md\` |
 | `Every_Read_Key_Is_Declared` | `Shared/Store::Env` | `Error` | every Land env key read by the source is declared in a .env.Land\* file |
 | `Every_Reducer_Has_A_Dispatcher` | `Shared/Store::Reducer` | `Error` | every Store-owned reducer declared in the Reducer table has a dispatcher in Reducer::Run |
 | `Every_Reducer_Is_Isolated` | `Shared/Store::Reducer` | `Error` | the reducer dispatch body touches the store only: no fs, net or process calls |
@@ -67,21 +69,29 @@ digest: `b275835ef4bc272630ad5aa46f1a05c252b90051af5a1bfa7ae2c057c7c115f8`
 | `Every_Stub_Route_Has_A_Decision` | `Shared/Store::Route` | `Error` | every route in state Stub has a Decision row of kind Stub naming it |
 | `Every_Substitute_Hook_Has_A_Handler` | `Shared/Store::Procedure` | `Error` | every non-retire hook of Procedure/Substitute has a handler in Procedure::Substitute_Handlers |
 | `Every_Tool_Names_Tables` | `Shared/Store::Tool` | `Error` | every tool reads and writes only known tables or families |
+| `Every_View_Reads_A_Family` | `Shared/Store::View` | `Error` | every view reads only tables that families own |
 | `ExtensionPoint_Consistent` | `Shared/Store::ExtensionPoint` | `Error` | every extension point names its id, owner, module and line |
 | `Extension_Consistent` | `Shared/Store::Extension` | `Error` | every extension names its id, directory, entry points and dependencies |
 | `FactKind_Consistent` | `Shared/Store::FactKind` | `Error` | every fact kind names its id, node, callee, arg, fields, key, side and derivation |
 | `Feature_Consistent` | `Shared/Store::Feature` | `Error` | every feature names an existing capability, reducer, check and rail |
 | `Filter_Consistent` | `Shared/Store::Filter` | `Error` | every filter names its id, table and predicate |
+| `FlowProjection_Consistent` | `Shared/Store::FlowProjection` | `Error` | every flow projection names its id, template, selection, rails, output digest, output kind, status and digest |
 | `Freeze_Consistent` | `Shared/Store::Freeze` | `Error` | every freeze names its id, variant, kind, target, key, value, digest and derivation |
 | `Hook_Consistent` | `Shared/Store::Hook` | `Error` | every hook names its id, module, table, phase, event, reducer and order |
 | `Host_Consistent` | `Shared/Store::Host` | `Error` | every host names its id, root and frontendDist |
+| `Host_Contract_Consistent` | `Shared/Store::Host_Contract` | `Error` | every host contract names its id, operations, version and digest |
 | `Host_Entry_Consistent` | `Shared/Store::Host_Entry` | `Error` | every host entry names its host, source address, destination and mode (Disk or Embed) |
+| `Host_Override_Consistent` | `Shared/Store::Host_Override` | `Error` | every host override names its id, contract, port, host, provider, precedence, guard and digest |
+| `Host_Provider_Consistent` | `Shared/Store::Host_Provider` | `Error` | every host provider names its id, contract, bindings, requires, tokens, owner, state and digest |
+| `Host_Substitution_Consistent` | `Shared/Store::Host_Substitution` | `Error` | every host substitution names its id, contract, from, to, state, verification and digest |
+| `Index_Consistent` | `Shared/Store::Index` | `Error` | every index names its table, name, columns and uniqueness |
 | `Keybinding_Consistent` | `Shared/Store::Keybinding` | `Error` | every keybinding names its command, key, when, platform, module and line |
 | `Keys_Consistent` | `Shared/Store::Keys` | `Error` | the Keys table equals Keys::Collect (no missing or stale key) |
 | `Listener_Consistent` | `Shared/Store::Listener` | `Error` | every listener names its id, table, predicate and view |
 | `Lock_Consistent` | `Shared/Store::Lock` | `Error` | every lock names its id, variant, count, digest and derivation |
 | `Machine_Terminal_States` | `Shared/Store::Machine` | `Error` | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
 | `Manifest_Consistent` | `Shared/Store::Manifest` | `Error` | manifest equals Derive_From_Rails for the active composition |
+| `Mechanism_Consistent` | `Shared/Store::Mechanism` | `Error` | every mechanism names its id, plane, collector, status and evidence |
 | `Menu_Consistent` | `Shared/Store::Menu` | `Error` | every menu item names its command, group, when, module and line |
 | `Mined_Consistent` | `Shared/Store::Mined` | `Error` | every mined motif names itself, its count, modules, sample and claimed flag |
 | `Mining_Replay` | `Shared/Store::Turn` | `Error` | every mine turn's written candidates exist in the Candidate table |
@@ -92,9 +102,11 @@ digest: `b275835ef4bc272630ad5aa46f1a05c252b90051af5a1bfa7ae2c057c7c115f8`
 | `Policy_Current` | `Shared/Store::Policy` | `Error` | the Policy table equals a fresh derivation from Policy.json |
 | `Port_Consistent` | `Shared/Store::Port` | `Error` | every port names its id, hooks, contract and the lifecycle attached to it |
 | `Position_Consistent` | `Shared/Store::Position` | `Error` | every position row has a family and its gap equals discovered minus implemented |
+| `Probe_Consistent` | `Shared/Store::Probe` | `Error` | every probe names its id, template, point, tag and rail |
 | `Produced_By_Consistent` | `Shared/Store::Produced_By` | `Error` | every producer edge names its id, artefact, producer, profile, binary digest and lock digest |
 | `Projection_Honours_Selection` | `Shared/Store::Projector` | `Error` | every projection receipt id names the first 12 of its 64-hex output digest |
 | `Projection_Tables` | `Shared/Store::Model` | `Error` | every generated Model table is well formed: each row has the same unescaped pipe count as its header |
+| `Provider_Consistent` | `Shared/Store::Provider` | `Error` | every provider names its id, plane, channel, kind, owner, state and digest |
 | `Rails_Current` | `Shared/Store::Rail` | `Error` | rails equal Rail::Reduce for the active selection |
 | `Reducer_Acyclic` | `Shared/Store::Reducer` | `Error` | the reducer graph has no cycle (Reads/Writes over the Reducer table) |
 | `Reducer_Consistent` | `Shared/Store::Reducer` | `Error` | the Reducer table equals Reducer::Defaults() ids |
@@ -104,6 +116,13 @@ digest: `b275835ef4bc272630ad5aa46f1a05c252b90051af5a1bfa7ae2c057c7c115f8`
 | `Requirement_Consistent` | `Shared/Store::Requirement` | `Error` | every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived) |
 | `Round_Consistent` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
 | `Route_Consistent` | `Shared/Store::Route` | `Error` | every route names a handler and owner, and an existing capability when set |
+| `Rule_Consistent` | `Shared/Store::Rule` | `Error` | every rule names its id, target, kind, inputs and digest |
+| `S2Cell_Consistent` | `Shared/Store::S2Cell` | `Error` | every S2 cell names its key, parent, level, face, token, kind, family, ref and digest |
+| `S2Flow_Consistent` | `Shared/Store::S2Flow` | `Error` | every S2 flow names its id, element, path, steps, inputs, outputs, reducer, checks, parent, region and digest |
+| `S2Invocation_Consistent` | `Shared/Store::S2Invocation` | `Error` | every S2 invocation names its id, shape, site, args, result, sequence, seq and digest |
+| `S2Link_Consistent` | `Shared/Store::S2Link` | `Error` | every S2 link names its source, target, kind and digest |
+| `S2Sequence_Consistent` | `Shared/Store::S2Sequence` | `Error` | every S2 sequence names its id, path, steps, region and digest |
+| `S2Shape_Consistent` | `Shared/Store::S2Shape` | `Error` | every S2 shape names its id, name, kind, region, path, arity, emit digest, status and digest |
 | `Schedule_Consistent` | `Shared/Store::Schedule` | `Error` | every schedule names its id, time, target, kind and repeat |
 | `Schema_Migration_Safe` | `Shared/Store::Migration` | `Error` | every stored projection schema equals the family's current schema (a breaking change needs a migration) |
 | `Selection_Consistent` | `Shared/Store::Selection` | `Error` | every selection has an id and a composition |
@@ -114,8 +133,10 @@ digest: `b275835ef4bc272630ad5aa46f1a05c252b90051af5a1bfa7ae2c057c7c115f8`
 | `Step_Consistent` | `Shared/Store::Step` | `Error` | every step names its id, procedure, profile, input, digest, command, gate, outcome and receipt |
 | `Subscription_Consistent` | `Shared/Store::Subscription` | `Error` | every compiled capability has a rail and a Cfg subscription |
 | `Substitution_Consistent` | `Shared/Store::Substitution` | `Error` | every substitution names its id, boundary, contract, impl, verification and retired flag |
+| `Surface_Consistent` | `Shared/Store::Surface` | `Error` | every surface names its id, plane, mechanism, key, provider, source and status |
 | `Terminal_Consistent` | `Shared/Store::Terminal` | `Error` | every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps |
 | `Tool_Consistent` | `Shared/Store::Tool` | `Error` | every tool names its id, digest, reads, writes and gate |
+| `Transition_Consistent` | `Shared/Store::Transition` | `Error` | every transition names its id, surface, from, event, to, guard and digest |
 | `Tree_Consistent` | `Shared/Store::Tree` | `Error` | every tree names its id, prefixes, element and fact counts |
 | `Turn_Chain_Consistent` | `Shared/Store::Turn` | `Error` | each session's Model turns form a contiguous sequence from 1 with recorded input and output digests |
 | `Turn_Consistent` | `Shared/Store::Turn` | `Error` | every turn names its session, sequence, side, form, digests and verdict |
