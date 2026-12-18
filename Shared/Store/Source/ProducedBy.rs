@@ -41,7 +41,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The edge id (`Artifact/Producer`).
 		Id: String,
 

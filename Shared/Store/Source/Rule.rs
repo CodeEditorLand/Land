@@ -40,7 +40,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable rule id (`Telemetry.Marks`, ...).
 		Id: String,
 

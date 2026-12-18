@@ -17,7 +17,7 @@
 //! `Procedure` hook sequences, the `Cascade` order) needs the link to be data.
 //! `Hook` is table -> reducer, `Schedule` is time -> reducer, `Connection` is
 //! reducer -> reducer. The edges are written by `Connection::Write` (or a
-//! `Connection::Derive` reducer) and read by `Cascade`, checks and the REPL.
+//! `Connection::Derive` reducer) and read by `Cascade`, checks and the Console.
 //!
 //! ## What it refuses
 //!
@@ -40,7 +40,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The edge id (`From->To/Kind`).
 		Id: String,
 

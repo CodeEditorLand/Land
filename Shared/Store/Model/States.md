@@ -3,9 +3,9 @@
 # Store - States
 
 revision: `working-tree`
-digest: `04a61962ada749009eb16b82e9cc03d589989164df076c2cadd7820e6e4da522`
+digest: `245dbaf2545210ea236092d3628664b69d4765c06cf589f310ade5eaa36b6696`
 
-| Machine | State | Kind | Transitions |
+| Machine | State | Kind | Transition |
 |---|---|---|---:|
 | `Boundary` | `Bridged` | `state` | 4 |
 | `Boundary` | `Contracted` | `state` | 4 |

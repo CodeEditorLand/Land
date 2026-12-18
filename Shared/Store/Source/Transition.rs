@@ -23,6 +23,8 @@
 //!   `Discard`.
 //! - A digest that does not match the row.
 
+pub mod Derive;
+
 Family! {
 
 	Transition,
@@ -31,13 +33,13 @@ Family! {
 
 	Table: Transition,
 
-	Title: "Transitions",
+	Title: "Transition",
 
-	Projection: "transitions",
+	Projection: "transition",
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable transition id (`Emulated-to-Native`).
 		Id: String,
 

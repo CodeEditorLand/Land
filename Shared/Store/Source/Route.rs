@@ -36,7 +36,7 @@ Family! {
 
 	Projection: "routes",
 
-	Fields {
+	Field {
 		Command: String,
 
 		Handler: String,

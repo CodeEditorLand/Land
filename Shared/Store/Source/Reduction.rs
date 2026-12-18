@@ -35,7 +35,7 @@ Family! {
 
 	Append: true,
 
-	Fields {
+	Field {
 		Reducer: String,
 
 		Seq: u64,

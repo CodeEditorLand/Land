@@ -8,7 +8,7 @@
 //!
 //! ## Why it exists
 //!
-//! The REPL, the dispatcher and the gates list reducers from the store instead
+//! The Console, the dispatcher and the gates list reducers from the store instead
 //! of hard-coding them. `Kind::Derive` reads source and writes records;
 //! `Kind::Reduce` reads records and writes state (rails, manifests,
 //! diagnostics).
@@ -31,7 +31,7 @@ Family! {
 
 	Projection: "reducers",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Element: String,
@@ -227,7 +227,7 @@ pub fn Active() -> String {
 	S!(Running.with(|Cell| Cell.borrow().first().cloned()) |> Default)
 }
 
-/// Dispatch one reducer by id: the single entry point for the REPL and any
+/// Dispatch one reducer by id: the single entry point for the Console and any
 /// caller. A reducer the table knows but this build does not implement is
 /// refused by name, naming its Element and Kind; an id the table does not know
 /// is refused too.

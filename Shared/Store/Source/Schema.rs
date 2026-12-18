@@ -59,7 +59,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// `module#Name`.
 		Id: String,
 

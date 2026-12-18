@@ -33,7 +33,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The source address or cell id.
 		From: String,
 

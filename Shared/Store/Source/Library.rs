@@ -220,7 +220,7 @@ pub mod Route;
 
 pub mod Rows;
 
-pub mod Requirements;
+pub mod Spec;
 
 pub mod Schema;
 
@@ -233,8 +233,6 @@ pub mod Subscription;
 pub mod Snapshot;
 
 pub mod Table;
-
-pub mod Transitions;
 
 pub mod Mechanism;
 

@@ -5,7 +5,7 @@
 //! `Adapter` rows: `{ Id, Element, Root, Phases, Derive, Gate, Metric, Apply }`
 //! - the Element's own declaration of how it is derived, gated, measured and
 //! applied. The adapter is a product feature: a developer reads and edits the
-//! Element's declaration, observes it in the REPL, and the projection and the
+//! Element's declaration, observes it in the Console, and the projection and the
 //! gates hold it current.
 //!
 //! Declared through `Family!` (`Projection: "adapters"`).
@@ -32,7 +32,7 @@ Family! {
 
 	Projection: "adapters",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Element: String,

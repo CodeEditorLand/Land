@@ -91,7 +91,7 @@ Recipes! {
 
 	Features("Features"),
 
-	Requirements("Requirements"),
+	Requirement("Requirement"),
 
 	Changes("Changes"),
 
@@ -248,10 +248,10 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 			Model::Features(Element, "working-tree", &Rows)
 		},
 
-		Recipe::Requirements => {
-			let Rows = crate::Requirements::Records();
+		Recipe::Requirement => {
+			let Rows = crate::Spec::Record();
 
-			Model::Requirements(Element, "working-tree", &Rows)
+			Model::Requirement(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Changes => {
@@ -387,7 +387,7 @@ pub fn Fn(
 				return Err(format!(
 					"projection `{}` names no recipe (available: Commands, \
 					 Manifest, Rails, Capabilities, Proxies, Services, \
-					 Channels, Reducers, Reductions, Features, Requirements, \
+					 Channels, Reducers, Reductions, Features, Requirement, \
 					 Changes, Checks, Diagnostics, Keys)",
 					At.display()
 				));

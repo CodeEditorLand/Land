@@ -1,4 +1,4 @@
-//! # Tests: the shared REPL telemetry pipe
+//! # Test: the shared Console telemetry pipe
 //!
 //! ## What this is
 //!

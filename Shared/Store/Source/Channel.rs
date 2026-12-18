@@ -42,7 +42,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The channel id (`registerChannel('id', ...)`).
 		Id: String,
 

@@ -34,7 +34,7 @@ Family! {
 
 	Projection: "capabilities",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Provided_By: String,
@@ -95,7 +95,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Compiled:true,
 
-			Feature:Backplane::Cfg::Capability_Feature("CommandRelay"),
+			Feature:Connective::Cfg::Capability_Feature("CommandRelay"),
 
 			Tree:String::from("commands"),
 
@@ -113,7 +113,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Compiled:true,
 
-			Feature:Backplane::Cfg::Capability_Feature("Window"),
+			Feature:Connective::Cfg::Capability_Feature("Window"),
 
 			Tree:String::from("windows"),
 
@@ -133,7 +133,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Compiled:true,
 
-			Feature:Backplane::Cfg::Capability_Feature("DocumentService"),
+			Feature:Connective::Cfg::Capability_Feature("DocumentService"),
 
 			Tree:String::from("files"),
 

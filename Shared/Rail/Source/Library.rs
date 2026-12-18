@@ -1,17 +1,17 @@
-//! # LandRail: capability-gated items over the Backplane cfg flags
+//! # Rail: capability-gated items over the Connective cfg flags
 //!
 //! ## What this is
 //!
-//! `#[LandRail::when("Capability/CommandRelay")]` expands an item to
-//! `#[cfg(land_cap_command_relay)] <item>`; `#[LandRail::unless(...)]` expands
+//! `#[Rail::when("Capability/CommandRelay")]` expands an item to
+//! `#[cfg(land_cap_command_relay)] <item>`; `#[Rail::unless(...)]` expands
 //! it to `#[cfg(not(land_cap_command_relay))] <item>`. The flag name is derived
-//! by `Backplane::Cfg::Capability_Flag` from the capability name, so the source
+//! by `Connective::Cfg::Capability_Flag` from the capability name, so the source
 //! names a capability, never a hand-spelled `land_cap_*` flag.
 //!
 //! Rust only accepts built-in `#[cfg]` on enum variants, match arms and
-//! statements, not attribute macros. Put `#[LandRail::gated]` on the enclosing
-//! item; it rewrites nested `#[LandRail::when(...)]` /
-//! `#[LandRail::unless(...)]` attributes into the same `#[cfg(...)]` attributes
+//! statements, not attribute macros. Put `#[Rail::gated]` on the enclosing
+//! item; it rewrites nested `#[Rail::when(...)]` /
+//! `#[Rail::unless(...)]` attributes into the same `#[cfg(...)]` attributes
 //! before the compiler sees them.
 //!
 //! ## Why it exists
@@ -64,19 +64,19 @@ fn Flag_From_Path(Path:&str) -> Result<String, syn::Error> {
 		));
 	}
 
-	Ok(Backplane::Cfg::Capability_Flag(Name))
+	Ok(Connective::Cfg::Capability_Flag(Name))
 }
 
 /// Wrap an item in `#[cfg(<flag>)]` for the named capability.
 #[proc_macro_attribute]
 pub fn when(Attr:TokenStream, Item:TokenStream) -> TokenStream {
-	let Path = Backplane::Recover! {
+	let Path = Connective::Recover! {
 		Result: syn::parse::<LitStr>(Attr),
 
 		Miss: |Error| return Error.to_compile_error().into()
 	};
 
-	let Flag = Backplane::Recover! {
+	let Flag = Connective::Recover! {
 		Result: Flag_From_Path(&Path.value())
 			.map(|Flag| Ident::new(&Flag, Path.span())),
 
@@ -95,13 +95,13 @@ pub fn when(Attr:TokenStream, Item:TokenStream) -> TokenStream {
 /// Wrap an item in `#[cfg(not(<flag>))]` for the named capability.
 #[proc_macro_attribute]
 pub fn unless(Attr:TokenStream, Item:TokenStream) -> TokenStream {
-	let Path = Backplane::Recover! {
+	let Path = Connective::Recover! {
 		Result: syn::parse::<LitStr>(Attr),
 
 		Miss: |Error| return Error.to_compile_error().into()
 	};
 
-	let Flag = Backplane::Recover! {
+	let Flag = Connective::Recover! {
 		Result: Flag_From_Path(&Path.value())
 			.map(|Flag| Ident::new(&Flag, Path.span())),
 
@@ -122,7 +122,7 @@ fn Is_Punct(Token:&TokenTree, Character:char) -> bool {
 	matches!(Token, TokenTree::Punct(Punctuation) if Punctuation.as_char() == Character)
 }
 
-/// Read a nested `#[LandRail::when("...")]` attribute body, if that is what
+/// Read a nested `#[Rail::when("...")]` attribute body, if that is what
 /// the bracket group holds.
 fn Nested_Attribute(
 	Stream:&TokenStream2,
@@ -133,7 +133,7 @@ fn Nested_Attribute(
 		return Ok(None);
 	};
 
-	if Crate != "LandRail" && Crate != "Backplane" {
+	if Crate != "Rail" && Crate != "Connective" {
 		return Ok(None);
 	}
 
@@ -178,7 +178,7 @@ fn Nested_Attribute(
 	Ok(Some((Negate, Flag)))
 }
 
-/// Rewrite every nested `#[LandRail::when(...)]` / `#[LandRail::unless(...)]`
+/// Rewrite every nested `#[Rail::when(...)]` / `#[Rail::unless(...)]`
 /// attribute in a token stream into the `#[cfg(...)]` attribute it denotes.
 fn Rewrite(Stream:TokenStream2) -> Result<TokenStream2, syn::Error> {
 	let Tokens:Vec<TokenTree> = Stream.into_iter().collect();

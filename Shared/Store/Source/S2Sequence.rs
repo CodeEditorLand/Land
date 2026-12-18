@@ -33,7 +33,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable sequence id (`S2Sequence/Boot.Advance`).
 		Id: String,
 

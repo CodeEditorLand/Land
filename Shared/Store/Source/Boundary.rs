@@ -29,7 +29,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		Service: String,
 
 		Channels: Vec<String>,

@@ -40,7 +40,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The hook id (`Module/Table/Reducer`).
 		Id: String,
 

@@ -1,9 +1,9 @@
-//! # Store::Turn: one recorded REPL turn
+//! # Store::Turn: one recorded Console turn
 //!
 //! ## What this is
 //!
 //! `Turn` rows: `{ Session, Seq, Side, Form, Args, Input_Digest, Output_Digest,
-//! Output, Wrote, Verdict }` - one prompt answered by a REPL. `Side: Model |
+//! Output, Wrote, Verdict }` - one prompt answered by a Console. `Side: Model |
 //! Live` separates a replayable model turn from a live-process observation;
 //! the digests make a replay comparable.
 //!
@@ -35,7 +35,7 @@ Family! {
 
 	Append: true,
 
-	Fields {
+	Field {
 		Session: String,
 
 		Seq: u64,

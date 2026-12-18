@@ -1,4 +1,4 @@
-//! # Store::Verifier: the artefact gate, shared by the binary and the REPL
+//! # Store::Verifier: the artefact gate, shared by the binary and the Console
 //!
 //! ## What this is
 //!
@@ -9,8 +9,8 @@
 //!
 //! ## Why it exists
 //!
-//! `store verify` and the REPL's `verify` must be the same check; keeping the
-//! logic in `Bin.rs` would mean the REPL either duplicates it or cannot ask the
+//! `store verify` and the Console's `verify` must be the same check; keeping the
+//! logic in `Bin.rs` would mean the Console either duplicates it or cannot ask the
 //! question.
 //!
 //! ## What it refuses

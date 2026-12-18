@@ -2,7 +2,7 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use Materia::{
+use Composite::{
 	Assembly,
 	Catalogue::{self, Division},
 	Coordinate::Coordinate,
@@ -285,9 +285,9 @@ fn Coordinate_Text_Parse_Join_Parent_And_Prefix() {
 
 	assert_eq!(Root.Text(), "");
 
-	let Coord = Coordinate::Parse("/Land/Shared/Materia/");
+	let Coord = Coordinate::Parse("/Land/Shared/Composite/");
 
-	assert_eq!(Coord.Text(), "Land/Shared/Materia");
+	assert_eq!(Coord.Text(), "Land/Shared/Composite");
 
 	assert_eq!(Coord.Depth(), 3);
 
@@ -299,7 +299,7 @@ fn Coordinate_Text_Parse_Join_Parent_And_Prefix() {
 
 	let Child = Coord.Join("Seal");
 
-	assert_eq!(Child.Text(), "Land/Shared/Materia/Seal");
+	assert_eq!(Child.Text(), "Land/Shared/Composite/Seal");
 
 	assert_eq!(Child.Parent(), Some(Coord.clone()));
 
@@ -349,7 +349,7 @@ fn Coordinate_Validate_Refuses_Empty_Slash_And_Line_Breaks() {
 
 #[test]
 fn Seal_Digests_Verify_And_Canonicalise() {
-	let Text = "Land|Shared|Materia";
+	let Text = "Land|Shared|Composite";
 
 	let Digest = Seal::Digest_Of(Text);
 
@@ -458,9 +458,9 @@ fn Level_All_Depth_Parse_And_Name() {
 
 	assert_eq!(Levels[0], Level::Products);
 
-	assert_eq!(Levels[4], Level::Materia);
+	assert_eq!(Levels[4], Level::Composite);
 
-	assert_eq!(Level::Materia.Depth(), 0);
+	assert_eq!(Level::Composite.Depth(), 0);
 
 	assert_eq!(Level::Assemblies.Depth(), 1);
 

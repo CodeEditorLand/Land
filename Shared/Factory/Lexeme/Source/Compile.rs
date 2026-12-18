@@ -1,4 +1,4 @@
-//! # FactoryMacro::Compile: compile the shared lexicon once per thread
+//! # Lexeme::Compile: compile the shared lexicon once per thread
 //!
 //! ## What this is
 //!

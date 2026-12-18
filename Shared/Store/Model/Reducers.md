@@ -3,7 +3,7 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `165b24cd086621fe9bce10afbfd55ff40109d300616588d2b4a38c75b4755e8b`
+digest: `7e2c4f06b6f5b5b3ad0b8260166f0bb63a1f132455ab8a700e18d26563f10bf9`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
@@ -27,6 +27,7 @@ digest: `165b24cd086621fe9bce10afbfd55ff40109d300616588d2b4a38c75b4755e8b`
 | `Rail::Reduce` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection` | `Rail,Touch,Reduction` |
 | `Rest/Model` | `Rest` | `Derive` | `Service,Channel,Schema,Proxy,Condition,Command` | `Requirement,Receipt,Model` |
 | `Rest/Scan` | `Rest` | `Derive` | `Source` | `Service,Channel,Schema,Proxy,Condition,Command` |
+| `S2::Reflow` | `Store` | `Reduce` | `S2Sequence,S2Flow,S2Shape` | `S2Sequence,S2Flow,S2Shape` |
 | `Selection::Derive` | `Store` | `Reduce` | `Constraint,Composition,Capability` | `Selection` |
 | `Subscription::Derive` | `Store` | `Reduce` | `Capability` | `Subscription` |
 | `Tree::Derive` | `Store` | `Reduce` | `Service,Channel,Proxy,Schema,Command,Condition,Event,StateFamily,Keybinding,ExtensionPoint,Menu` | `Tree` |

@@ -9,8 +9,8 @@
 //!
 //! ## Why it exists
 //!
-//! Requirements say what must hold; the receipt says what actually happened and
-//! what was proven. Kept by `(revision, digest)`, the receipts are the
+//! A requirement says what must hold; the receipt says what actually happened
+//! and what was proven. Kept by `(revision, digest)`, the receipts are the
 //! accumulating journal of the provenance log - a later reader can ask what was
 //! believed at revision X.
 //!
@@ -39,7 +39,7 @@ Family! {
 
 	Append: true,
 
-	Fields {
+	Field {
 		/// The Element/owner that ran the derivation.
 		Element: String,
 

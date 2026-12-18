@@ -43,7 +43,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Canonical key `Plane/Mechanism/Key[/Method]`.
 		Id: String,
 

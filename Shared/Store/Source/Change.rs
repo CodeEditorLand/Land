@@ -44,7 +44,7 @@ Family! {
 
 	Append: true,
 
-	Fields {
+	Field {
 		/// The path relative to the Land root (e.g.
 		/// `Shared/Store/Source/Library.rs`).
 		Path: String,

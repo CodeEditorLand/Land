@@ -36,7 +36,7 @@ Family! {
 
 	Append: true,
 
-	Fields {
+	Field {
 		Id: String,
 
 		Schema: String,

@@ -35,7 +35,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		Kind: String,
 
 		Name: String,

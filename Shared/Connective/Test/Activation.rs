@@ -1,4 +1,4 @@
-//! Tests for `Backplane::Activation`.
+//! Tests for `Connective::Activation`.
 //!
 //! Every vocabulary enum round-trips through `Name`/`Parse`, and an
 //! activation chain (cue, guard, activation, invocation, receipt) checks and
@@ -13,7 +13,7 @@
 	unused_variables
 )]
 
-use Backplane::Activation::{
+use Connective::Activation::{
 	Activation,
 	Cue,
 	Guard,

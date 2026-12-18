@@ -36,7 +36,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The proxy name (`createProxyIdentifier('MainThreadX')`).
 		Id: String,
 

@@ -34,7 +34,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable invocation id (`Boot.Advance.Invoke`).
 		Id: String,
 

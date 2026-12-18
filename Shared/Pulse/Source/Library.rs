@@ -1,4 +1,4 @@
-//! # Dev: the development telemetry ring and its pure capture face
+//! # Pulse: the development telemetry ring and its pure capture face
 //!
 //! ## What this is
 //!
@@ -11,7 +11,7 @@
 //!
 //! A dev telemetry plane that is always on becomes a second logging system;
 //! one that is always off cannot answer "what did the build just emit?". The
-//! ring is small, bounded and drained by the debug REPL: capture is a pure
+//! ring is small, bounded and drained by the debug Console: capture is a pure
 //! push, and the live surface only reads it.
 //!
 //! ## What it refuses

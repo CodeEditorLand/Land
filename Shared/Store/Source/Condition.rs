@@ -37,7 +37,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// `isWindows` | `isMacintosh` | `isLinux` | `isWeb` | `isNative` |
 		/// `process.platform`.
 		Kind: String,

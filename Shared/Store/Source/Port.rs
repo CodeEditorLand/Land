@@ -32,7 +32,7 @@ Family! {
 
 	Projection: "ports",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Hooks: Vec<String>,

@@ -41,7 +41,7 @@ Family! {
 
 	Projection: "rails",
 
-	Fields {
+	Field {
 		Id: String,
 
 		/// `On` | `Off`.

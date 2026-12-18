@@ -1,4 +1,4 @@
-//! # Backplane::Regime: typed regime tokens from the declared axes
+//! # Connective::Regime: typed regime tokens from the declared axes
 //!
 //! ## What this is
 //!

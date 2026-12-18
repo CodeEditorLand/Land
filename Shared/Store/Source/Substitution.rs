@@ -27,7 +27,7 @@ Family! {
 
 	Projection: "substitutions",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Boundary: String,

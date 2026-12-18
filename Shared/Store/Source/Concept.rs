@@ -40,7 +40,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The concept id (`Reducer`, `Freeze`, ...).
 		Id: String,
 

@@ -46,7 +46,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		State: String,
 
 		VersionFrom: i64,

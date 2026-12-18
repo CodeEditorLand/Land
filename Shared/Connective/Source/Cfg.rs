@@ -1,4 +1,4 @@
-//! # Backplane::Cfg: cfg names as a pure set
+//! # Connective::Cfg: cfg names as a pure set
 //!
 //! ## What this is
 //!

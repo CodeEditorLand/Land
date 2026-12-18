@@ -30,7 +30,7 @@ Family! {
 
 	Projection: "obligations",
 
-	Fields {
+	Field {
 		/// Stable identity of the obligation.
 		Id: String,
 

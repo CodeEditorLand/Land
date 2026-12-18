@@ -34,7 +34,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable contract id (`Host/Contract`).
 		Id: String,
 

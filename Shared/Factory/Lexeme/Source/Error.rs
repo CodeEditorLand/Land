@@ -1,4 +1,4 @@
-//! # FactoryMacro::Error: compile_error! rendering
+//! # Lexeme::Error: compile_error! rendering
 //!
 //! ## What this is
 //!

@@ -35,7 +35,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable mechanism id (`getChannel`, `channel-registration`, ...).
 		Id: String,
 

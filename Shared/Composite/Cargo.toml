@@ -2,12 +2,12 @@
 workspace = true
 
 [package]
-name = "Materia"
+name = "Composite"
 version = "0.0.1"
 edition = "2021"
 
 [lib]
-name = "Materia"
+name = "Composite"
 path = "Source/Library.rs"
 
 [dependencies]

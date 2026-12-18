@@ -35,7 +35,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The command id (`registerCommand('workbench.action...')`).
 		Id: String,
 

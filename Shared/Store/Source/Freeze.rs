@@ -44,7 +44,7 @@ Family! {
 
 	Scope_By: Variant,
 
-	Fields {
+	Field {
 		/// The freeze id (`Variant/Kind/Target/Key`).
 		Id: String,
 

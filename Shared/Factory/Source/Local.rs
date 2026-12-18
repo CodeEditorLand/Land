@@ -55,18 +55,18 @@ pub fn Find(Root:&Path, Name:&str) -> Result<Table, String> {
 		let Source = std::fs::read_to_string(&At)
 			.map_err(|Why| format!("{}: {Why}", At.display()))?;
 
-		let Tables =
+		let Table =
 			Fn(&Source).map_err(|Why| format!("{}: {Why}", At.display()))?;
 
-		for Table in Tables {
-			let Matches = match Table.Name.as_deref() {
+		for One in Table {
+			let Matches = match One.Name.as_deref() {
 				Some(Each) => Each == Name,
 
 				None => Name == "T",
 			};
 
 			if Matches {
-				return Ok(Table);
+				return Ok(One);
 			}
 		}
 	}

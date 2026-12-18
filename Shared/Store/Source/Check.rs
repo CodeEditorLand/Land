@@ -10,7 +10,7 @@
 //!
 //! ## Why it exists
 //!
-//! Every test we write is a check over the store. The REPL runs them on demand
+//! Every test we write is a check over the store. The Console runs them on demand
 //! and prints compiler-style lines (`error[Rails_Current]: ... at <subject>`);
 //! nothing here parses or compiles code - the store is the symbol table, checks
 //! are diagnostics.
@@ -42,7 +42,7 @@ Family! {
 
 	Projection: "checks",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Subject: String,
@@ -234,7 +234,13 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Motif_Is_Claimed_Or_Decided", "Shared/Store::Mined", &["Mined", "Decision"], "every mined motif is claimed or has an Ignore decision: no silent unclaimed motif"),
 	};
 
-	Out.extend(Derive());
+	for Each in Derive() {
+		if Out.iter().any(|One| One.Id == Each.Id) {
+			continue;
+		}
+
+		Out.push(Each);
+	}
 
 	Out
 }
@@ -487,7 +493,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			));
 		}
 
-		let Flag = Backplane::Cfg::Capability_Name(&Capability.Feature);
+		let Flag = Connective::Cfg::Capability_Name(&Capability.Feature);
 
 		if !Subscribed.contains_key(Flag.as_str()) {
 			Out.push(One(

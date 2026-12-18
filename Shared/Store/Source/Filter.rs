@@ -13,7 +13,7 @@
 //! A subscription or view output must be filtered per caller: which rows a
 //! consumer may see is a fact, not code hidden in a query. A filter row
 //! names its table and predicate, is visible to `Check`, projections and the
-//! REPL, and is evaluated on the read path (views and subscription output).
+//! Console, and is evaluated on the read path (views and subscription output).
 //! Filters belong in the root store: a mounted extension's filters are not
 //! installed, so `Scope` is fixed to `Root`.
 //!
@@ -37,7 +37,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The filter id (`Table/Name`).
 		Id: String,
 

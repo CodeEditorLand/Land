@@ -2,7 +2,7 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use ::Backplane::{
+use ::Connective::{
 	Activation::{
 		Activation,
 		Cue,
@@ -15,7 +15,7 @@ use ::Backplane::{
 		State,
 	},
 	Attribute,
-	Backplane,
+	Connective,
 	Cell,
 	Connection,
 	Edge,
@@ -38,9 +38,9 @@ fn Graph_Text_Round_Trips() {
 		Node::Material("Seal".to_string()),
 	)];
 
-	let Graph = Backplane::Fold(Nodes, Connections).expect("fold");
+	let Graph = Connective::Fold(Nodes, Connections).expect("fold");
 
-	let Parsed = Backplane::Parse(&Graph.Text()).expect("parse");
+	let Parsed = Connective::Parse(&Graph.Text()).expect("parse");
 
 	assert_eq!(Graph.Text(), Parsed.Text());
 
@@ -50,9 +50,9 @@ fn Graph_Text_Round_Trips() {
 
 	assert!(Parsed.Validate().is_ok());
 
-	assert!(Backplane::Parse("not-a-graph-line").is_err());
+	assert!(Connective::Parse("not-a-graph-line").is_err());
 
-	assert!(Backplane::Parse(&format!("{}\n\n", Parsed.Text())).is_ok());
+	assert!(Connective::Parse(&format!("{}\n\n", Parsed.Text())).is_ok());
 }
 
 #[test]
@@ -208,7 +208,7 @@ fn Closure_Follows_Dependency_Edges() {
 
 	let Detached = Node::Material("Unrelated".to_string());
 
-	let Graph = Backplane::Fold(
+	let Graph = Connective::Fold(
 		vec![Assembly.clone(), First.clone(), Second.clone(), Detached.clone()],
 		vec![
 			Connection::New(Assembly.clone(), Edge::Uses, First.clone()),
@@ -243,7 +243,7 @@ fn Closure_Follows_Dependency_Edges() {
 
 	assert!(Kept.Validate().is_ok());
 
-	let Other = Backplane::Fold(
+	let Other = Connective::Fold(
 		vec![Detached.clone(), Node::Material("Extra".to_string())],
 		vec![Connection::New(
 			Detached.clone(),
@@ -264,7 +264,7 @@ fn Closure_Follows_Dependency_Edges() {
 
 #[test]
 fn Assembly_Graph_Builds_Materials_And_Providers() {
-	let Graph = ::Backplane::Assembly_Graph(
+	let Graph = ::Connective::Assembly_Graph(
 		"Core",
 		&["Seal".to_string()],
 		&["clock".to_string()],
@@ -288,7 +288,7 @@ fn Assembly_Graph_Builds_Materials_And_Providers() {
 
 #[test]
 fn Fold_Refuses_A_Dangling_Connection() {
-	let Why = Backplane::Fold(
+	let Why = Connective::Fold(
 		vec![Node::Assembly("A".to_string())],
 		vec![Connection::New(
 			Node::Assembly("A".to_string()),
@@ -310,7 +310,7 @@ fn Fold_Deduplicates_Nodes_And_Connections() {
 	let Connection =
 		Connection::New(Assembly.clone(), Edge::Uses, Material.clone());
 
-	let Graph = Backplane::Fold(
+	let Graph = Connective::Fold(
 		vec![Assembly.clone(), Material.clone(), Assembly.clone()],
 		vec![Connection.clone(), Connection],
 	)
@@ -329,7 +329,7 @@ fn Fold_Deduplicates_Nodes_And_Connections() {
 
 #[test]
 fn Fold_Refuses_A_Cycle() {
-	let Why = Backplane::Fold(
+	let Why = Connective::Fold(
 		vec![Node::Assembly("A".to_string()), Node::Assembly("B".to_string())],
 		vec![
 			Connection::New(
@@ -354,7 +354,7 @@ fn Fold_Refuses_A_Cycle() {
 #[test]
 fn Subgraph_Empty_Keep_Is_Empty() {
 	let Graph =
-		Backplane::Fold(vec![Node::Assembly("Cache".to_string())], Vec::new())
+		Connective::Fold(vec![Node::Assembly("Cache".to_string())], Vec::new())
 			.expect("fold");
 
 	let Empty = Graph.Subgraph(&[]).expect("subgraph");
@@ -368,7 +368,7 @@ fn Subgraph_Empty_Keep_Is_Empty() {
 
 #[test]
 fn Validate_Refuses_Dangling_Connection() {
-	let Graph = Backplane {
+	let Graph = Connective {
 		Nodes:vec![Node::Assembly("Cache".to_string())],
 
 		Connections:vec![Connection::New(
@@ -429,7 +429,7 @@ fn Vocabulary_Enums_Round_Trip() {
 
 #[test]
 fn Build_Text_Round_Trips() {
-	let mut Build = ::Backplane::Build::Build::New();
+	let mut Build = ::Connective::Build::Build::New();
 
 	Build
 		.Watch("Cargo.toml")
@@ -439,7 +439,7 @@ fn Build_Text_Round_Trips() {
 
 	let Text = Build.Text();
 
-	let Parsed = ::Backplane::Build::Build::Parse(&Text).expect("parse");
+	let Parsed = ::Connective::Build::Build::Parse(&Text).expect("parse");
 
 	assert_eq!(Parsed.Text(), Text);
 
@@ -447,7 +447,7 @@ fn Build_Text_Round_Trips() {
 
 	assert!(Parsed.Validate().is_ok());
 
-	let mut Exact = ::Backplane::Build::Build::New();
+	let mut Exact = ::Connective::Build::Build::New();
 
 	Exact.Watch_Exact("Cargo.toml").Watch_Exact("Cargo.toml");
 

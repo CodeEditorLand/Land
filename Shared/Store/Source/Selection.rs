@@ -17,7 +17,7 @@
 //!
 //! The rails are reduced against the selected composition. Keeping the
 //! selection as a row means the same single source drives rails, cfg flags,
-//! routes and the manifest, and the selection is visible to the REPL, the
+//! routes and the manifest, and the selection is visible to the Console, the
 //! emulator and the build alike. Deriving the row from constraints makes the
 //! combination entailed by the composition and capability records instead of
 //! an authored choice that can drift from them.
@@ -44,7 +44,7 @@ Family! {
 
 	Projection: "selections",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Composition: String,

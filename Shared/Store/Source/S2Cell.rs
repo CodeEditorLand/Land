@@ -36,7 +36,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The canonical key: 16 lowercase hex digits of the 64-bit cell id.
 		Cell: String,
 

@@ -41,7 +41,7 @@ Family! {
 
 	Append: true,
 
-	Fields {
+	Field {
 		/// The gapless transaction sequence (1-based).
 		Seq: u64,
 

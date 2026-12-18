@@ -2,7 +2,7 @@
 workspace = true
 
 [package]
-name = "Syntax"
+name = "Syntactic"
 version = "0.0.1"
 edition = "2021"
 
@@ -10,7 +10,7 @@ edition = "2021"
 # OXC for TypeScript (the parser Rest already uses) and syn for Rust (the language
 # no Element could parse before).
 [dependencies]
-FactoryMacro = { path = "../Factory/Macro" }
+Lexeme = { path = "../Factory/Lexeme" }
 
 serde = { workspace = true, features = ["derive"] }
 syn = { workspace = true, features = ["full", "parsing"] }
@@ -20,11 +20,11 @@ oxc_parser = { workspace = true }
 oxc_span = { workspace = true }
 
 [lib]
-name = "Syntax"
+name = "Syntactic"
 path = "Source/Library.rs"
 
 # `Test/` is not a directory Cargo discovers on its own - only `tests/` is - so the
-# target is named here. Without this, `cargo test -p Syntax` reports "0 passed",
+# target is named here. Without this, `cargo test -p Syntactic` reports "0 passed",
 # which reads as success and is not.
 [[test]]
 name = "Library"

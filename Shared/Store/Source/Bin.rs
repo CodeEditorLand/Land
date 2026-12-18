@@ -267,7 +267,7 @@ fn Publish(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -326,7 +326,7 @@ fn Poll(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -349,7 +349,7 @@ fn Changes(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -381,7 +381,7 @@ fn Change(Arguments:&[String]) {
 		Ok(Count) => println!("change\t{Count} record(s) written"),
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -406,7 +406,7 @@ fn Land(Arguments:&[String]) {
 		Ok(Count) => println!("land\t{Count} change record(s) written"),
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -420,7 +420,7 @@ fn Normalise(Arguments:&[String]) {
 		Ok(Count) => println!("normalise\t{Count} change record(s) rewritten"),
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -434,7 +434,7 @@ fn Composition(Arguments:&[String]) {
 	let Store = std::path::Path::new(&Arguments[1]);
 
 	let Compositions =	S!(Take_Ok(Store::Composition::Read(Store), Each, Why, {
-		Backplane::Fatal!("store: {Why}", 1);
+		Connective::Fatal!("store: {Why}", 1);
 	}));
 
 	let Active = match Compositions.iter().find(|Each| Each.Id == Arguments[2])
@@ -451,7 +451,7 @@ fn Composition(Arguments:&[String]) {
 	let Capabilities = S!(Store::Capability::Read(Store) |> Default);
 
 	let Text =	S!(Take_Ok(Store::Emit::Composition_Crate(Active, &Capabilities), Each, Why, {
-		Backplane::Fatal!("store: {Why}", 1);
+		Connective::Fatal!("store: {Why}", 1);
 	}));
 
 	let Out = Arguments.get(3).map(|Each| Each.clone()).unwrap_or_else(|| {
@@ -497,7 +497,7 @@ fn Project(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -513,7 +513,7 @@ fn Rails(Arguments:&[String]) {
 		Ok(Each) => Each.Composition,
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	};
 
@@ -535,16 +535,16 @@ fn Rails(Arguments:&[String]) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	};
 
 	if let Err(Why) = Store::Rail::Write(Store, &Rows) {
-		Backplane::Fatal!("store: {Why}", 1);
+		Connective::Fatal!("store: {Why}", 1);
 	}
 
 	if let Err(Why) = Store::Rail::Write_Touches(Store, &Touches) {
-		Backplane::Fatal!("store: {Why}", 1);
+		Connective::Fatal!("store: {Why}", 1);
 	}
 
 	println!(
@@ -584,7 +584,7 @@ fn Select(Arguments:&[String]) {
 	}
 
 	if let Err(Why) = Store::Selection::Write(Store, &Rows) {
-		Backplane::Fatal!("store: {Why}", 1);
+		Connective::Fatal!("store: {Why}", 1);
 	}
 
 	let Capabilities = S!(Store::Capability::Read(Store) |> Default);
@@ -603,7 +603,7 @@ fn Select(Arguments:&[String]) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	};
 
@@ -637,7 +637,7 @@ fn Subscriptions(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -660,7 +660,7 @@ fn Touches(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -685,7 +685,7 @@ fn Manifests(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -700,7 +700,7 @@ fn Eval(Arguments:&[String]) {
 		Ok(Text) => println!("{Text}"),
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -713,11 +713,11 @@ fn Check(Arguments:&[String]) {
 
 	let Diagnostics =
 		S!(Take_Ok(Store::Check::Run(std::path::Path::new(&Arguments[1])), Each, Why, {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		}));
 
 	// The gate's own answer: a check that found something exits non-zero, so a
-	// script reads the same verdict the REPL prints.
+	// script reads the same verdict the Console prints.
 	for Each in &Diagnostics {
 		println!(
 			"{}\t{}\t{}\t{}",
@@ -786,7 +786,7 @@ fn Checks(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -805,7 +805,7 @@ fn Reducers(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -824,7 +824,7 @@ fn Freeze(Arguments:&[String]) {
 			},
 
 			Err(Why) => {
-				Backplane::Fatal!("store: {Why}", 1);
+				Connective::Fatal!("store: {Why}", 1);
 			},
 		}
 	}
@@ -845,7 +845,7 @@ fn Concepts(Arguments:&[String]) {
 			},
 
 			Err(Why) => {
-				Backplane::Fatal!("store: {Why}", 1);
+				Connective::Fatal!("store: {Why}", 1);
 			},
 		}
 	}
@@ -874,7 +874,7 @@ fn Fanout(Arguments:&[String]) {
 
 	println!(
 		"fanout	tables: {}\nfanout	views: {}\nfanout	hooks: {}",
-		Plan.Tables.join(", "),
+		Plan.Table.join(", "),
 		Plan.Views.join(", "),
 		Plan.Hooks.join(", ")
 	);
@@ -976,7 +976,7 @@ fn Keys(Arguments:&[String]) {
 	}
 
 	let Rows =	S!(Take_Ok(Store::Keys::Read(std::path::Path::new(&Arguments[1])), Each, Why, {
-		Backplane::Fatal!("store: {Why}", 1);
+		Connective::Fatal!("store: {Why}", 1);
 	}));
 
 	let Filter =
@@ -1018,7 +1018,7 @@ fn Verify(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1045,7 +1045,7 @@ fn Routes(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1062,7 +1062,7 @@ fn Route(Arguments:&[String]) {
 		Ok(Count) => println!("route\t{Count} record(s) written"),
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1094,13 +1094,13 @@ fn Plan_Show(Arguments:&[String]) {
 				},
 
 				None => {
-					Backplane::Fatal!("store: no plan `{Id}`", 1);
+					Connective::Fatal!("store: no plan `{Id}`", 1);
 				},
 			}
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1123,7 +1123,7 @@ fn Plans(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1147,7 +1147,7 @@ fn Plan(Arguments:&[String]) {
 		Ok(Count) => println!("plan\t{Count} record(s) written"),
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1163,7 +1163,7 @@ fn Boundary_Show(Arguments:&[String]) {
 
 	let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-	let Rows =	S!(Take_Ok(Store::Boundary::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
+	let Rows =	S!(Take_Ok(Store::Boundary::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
 
 	let Shown:Vec<&Store::Boundary::Type> = Rows
 		.iter()
@@ -1220,7 +1220,7 @@ fn Schema_Show(Arguments:&[String]) {
 
 	let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-	let Rows =	S!(Take_Ok(Store::Schema::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
+	let Rows =	S!(Take_Ok(Store::Schema::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
 
 	let Shown:Vec<&Store::Schema::Type> = Rows
 		.iter()
@@ -1268,7 +1268,7 @@ fn Steps(Arguments:&[String]) {
 
 	let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-	let Rows =	S!(Take_Ok(Store::Step::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
+	let Rows =	S!(Take_Ok(Store::Step::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
 
 	let Shown:Vec<&Store::Step::Type> = Rows
 		.iter()
@@ -1307,9 +1307,9 @@ fn Reach(Arguments:&[String]) {
 
 	let Path = std::path::Path::new(&Arguments[1]);
 
-	let Channels =	S!(Take_Ok(Store::Channel::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
+	let Channels =	S!(Take_Ok(Store::Channel::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
 
-	let Services =	S!(Take_Ok(Store::Service::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
+	let Services =	S!(Take_Ok(Store::Service::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
 
 	let Pairs:Vec<(String, String)> =
 		Store::Channel::Reach(&Channels, &Services)
@@ -1341,18 +1341,18 @@ fn Surface(Arguments:&[String]) {
 
 	let Path = std::path::Path::new(&Arguments[1]);
 
-	let Services =	S!(Take_Ok(Store::Service::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
+	let Services =	S!(Take_Ok(Store::Service::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
 
-	let Consumers =	S!(Take_Ok(Store::Consumer::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
+	let Consumers =	S!(Take_Ok(Store::Consumer::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
 
-	let Boundaries =	S!(Take_Ok(Store::Boundary::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
+	let Boundaries =	S!(Take_Ok(Store::Boundary::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
 
 	let Holes:BTreeMap<String, usize> = Boundaries
 		.iter()
 		.map(|Each| (Each.Service.clone(), Each.Holes))
 		.collect();
 
-	let Channels =	S!(Take_Ok(Store::Channel::Read(Path), Rows, Why, Backplane::Fatal!("store: {Why}", 1)));
+	let Channels =	S!(Take_Ok(Store::Channel::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
 
 	let Reached:BTreeMap<String, usize> = {
 		let mut Map:BTreeMap<String, usize> = BTreeMap::new();
@@ -1445,7 +1445,7 @@ fn Consumer_Show(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1518,7 +1518,7 @@ fn Consumers(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1542,7 +1542,7 @@ fn Hosts(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1559,15 +1559,15 @@ fn Host(Arguments:&[String]) {
 	let Id = &Arguments[2];
 
 	let Hosts =	S!(Take_Ok(Store::Host::Read(Store), Rows, Why, {
-		Backplane::Fatal!("store: {Why}", 1);
+		Connective::Fatal!("store: {Why}", 1);
 	}));
 
 	let Host = S!(Let_Some(Hosts.into_iter().find(|Each| &Each.Id == Id), Host, {
-		Backplane::Fatal!("store: no host `{Id}`", 1);
+		Connective::Fatal!("store: no host `{Id}`", 1);
 	}));
 
 	let Entries = S!(Take_Ok(Store::HostEntry::Read(Store), Rows, Why, {
-		Backplane::Fatal!("store: {Why}", 1);
+		Connective::Fatal!("store: {Why}", 1);
 	}));
 
 	let Entries:Vec<serde_json::Value> = Entries
@@ -1620,7 +1620,7 @@ fn Machines(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1636,7 +1636,7 @@ fn Machine(Arguments:&[String]) {
 		Ok(Count) => println!("machine\t{Count} transition(s) written"),
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1664,13 +1664,13 @@ fn Advance(Arguments:&[String]) {
 				},
 
 				Err(Why) => {
-					Backplane::Fatal!("store: {Why}", 1);
+					Connective::Fatal!("store: {Why}", 1);
 				},
 			}
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1713,7 +1713,7 @@ fn Channels(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1740,7 +1740,7 @@ fn Services(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1763,7 +1763,7 @@ fn Ask(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Backplane::Fatal!("store: {Why}", 1);
+			Connective::Fatal!("store: {Why}", 1);
 		},
 	}
 }

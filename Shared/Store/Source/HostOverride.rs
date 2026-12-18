@@ -37,7 +37,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable override id (`Tauri/Clipboard/macOS`).
 		Id: String,
 

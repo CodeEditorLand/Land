@@ -37,7 +37,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Canonical key `Template/Selection`.
 		Id: String,
 

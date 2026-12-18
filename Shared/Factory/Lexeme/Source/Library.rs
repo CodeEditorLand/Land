@@ -1,4 +1,4 @@
-//! # FactoryMacro: the in-memory proc-macro face of Factory
+//! # Lexeme: the in-memory proc-macro face of Factory
 //!
 //! ## What this is
 //!

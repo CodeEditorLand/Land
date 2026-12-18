@@ -282,7 +282,7 @@ fn every_family_descriptor_is_well_formed() {
 
 		assert!(!One.Title.is_empty(), "{} title", One.Name);
 
-		assert!(!One.Fields.is_empty(), "{} fields", One.Name);
+		assert!(!One.Field.is_empty(), "{} fields", One.Name);
 
 		assert!(
 			One.Check.ends_with("_Consistent"),
@@ -466,7 +466,7 @@ fn the_port_emits_tokens() {
 		"Procedure/Assembly",
 		"pub const LIFECYCLE",
 		"pub const HOOKS",
-		"pub const TRANSITIONS",
+		"pub const TRANSITION",
 		"hook:retire",
 		"Retired",
 	] {
@@ -808,7 +808,7 @@ fn the_chain_declares_from_the_facts() {
 	);
 
 	for Cap in Capabilities.iter().filter(|Each| Each.Compiled) {
-		let Flag = Backplane::Cfg::Capability_Name(&Cap.Feature);
+		let Flag = Connective::Cfg::Capability_Name(&Cap.Feature);
 
 		assert!(
 			Subscriptions

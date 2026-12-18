@@ -35,7 +35,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable flow id (`S2Flow/Boot.Advance`).
 		Id: String,
 

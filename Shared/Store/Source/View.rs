@@ -10,7 +10,7 @@
 //! Element)` returns one Element's views ordered by `Id`; `Refresh(Store, Id)`
 //! recomputes a view's snapshot (the digest of each declared read table and a
 //! combined digest) and refuses a read naming a table no family owns;
-//! `Refresh_For(Store, Tables)` refreshes every view reading one of the
+//! `Refresh_For(Store, Table)` refreshes every view reading one of the
 //! changed tables (`Fanout::Plan` output).
 //!
 //! ## Why it exists
@@ -43,7 +43,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The view id (`Element/Name`).
 		Id: String,
 
@@ -113,17 +113,17 @@ pub fn Refresh(Store:&std::path::Path, Id:&str) -> Result<Snapshot, String> {
 	Snapshot_Of(Store, &View)
 }
 
-/// Recompute every view reading one of `Tables` (the changed tables of a
+/// Recompute every view reading one of `Table` (the changed tables of a
 /// commit, e.g. `Fanout::Plan`), each view once, ordered by `Id`.
 pub fn Refresh_For(
 	Store:&std::path::Path,
 
-	Tables:&[String],
+	Table:&[String],
 ) -> Result<Vec<Snapshot>, String> {
 	let mut Out:Vec<Snapshot> = Vec::new();
 
-	for Table in Tables {
-		for Each in Reading(Store, Table)? {
+	for One in Table {
+		for Each in Reading(Store, One)? {
 			if Out.iter().any(|Seen| Seen.Id == Each.Id) {
 				continue;
 			}

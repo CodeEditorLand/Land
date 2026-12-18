@@ -26,7 +26,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		Command: String,
 
 		Group: String,

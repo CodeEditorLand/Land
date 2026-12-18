@@ -37,7 +37,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The declared type (`Schema.Name`).
 		Table: String,
 

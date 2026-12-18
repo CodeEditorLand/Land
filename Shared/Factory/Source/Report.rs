@@ -21,8 +21,8 @@
 
 pub use ::Report::Word;
 
-/// SHA-256 of UTF-8 text as lowercase hex, delegated to the Backplane seal.
-pub fn Digest_Of(Text:&str) -> String { ::Backplane::Digest_Of(Text) }
+/// SHA-256 of UTF-8 text as lowercase hex, delegated to the Connective seal.
+pub fn Digest_Of(Text:&str) -> String { ::Connective::Digest_Of(Text) }
 
 /// One expansion record.
 #[derive(Debug, Clone, PartialEq, Eq)]

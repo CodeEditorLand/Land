@@ -76,7 +76,7 @@ pub struct Descriptor {
 	pub Event:bool,
 
 	/// The field names in declaration order.
-	pub Fields:&'static [&'static str],
+	pub Field:&'static [&'static str],
 
 	/// The check id (`Error_Consistent`).
 	pub Check:&'static str,
@@ -869,6 +869,24 @@ pub fn All() -> Vec<Descriptor> {
 		crate::S2Link::Descriptor(),
 		crate::HostTemplate::Descriptor(),
 		crate::S2Policy::Descriptor(),
+		crate::Change::Descriptor(),
+		crate::Channel::Descriptor(),
+		crate::Check::Descriptor(),
+		crate::Command::Descriptor(),
+		crate::Condition::Descriptor(),
+		crate::Keys::Descriptor(),
+		crate::Machine::Descriptor(),
+		crate::Manifest::Descriptor(),
+		crate::Plan::Descriptor(),
+		crate::Proxy::Descriptor(),
+		crate::Rail::Descriptor(),
+		crate::Receipt::Descriptor(),
+		crate::Reducer::Descriptor(),
+		crate::Reduction::Descriptor(),
+		crate::Requirement::Descriptor(),
+		crate::Schema::Descriptor(),
+		crate::Service::Descriptor(),
+		crate::Subscription::Descriptor(),
 	]
 }
 
@@ -892,7 +910,7 @@ macro_rules! Family {
 		$(Keys: $Keys:ident,)?
 		$(Append: $Append:literal,)?
 		$(Scope_By: $Scope_By:ident,)?
-		Fields { $( $(#[$Field_Meta:meta])* $Field:ident : $Ty:ty ),* $(,)? },
+		Field { $( $(#[$Field_Meta:meta])* $Field:ident : $Ty:ty ),* $(,)? },
 
 		Key: $Key:expr,
 
@@ -1061,7 +1079,7 @@ macro_rules! Family {
 
 				Event: false $(|| $Event)?,
 
-				Fields: &[$( stringify!($Field) ),*],
+				Field: &[$( stringify!($Field) ),*],
 
 				Check: concat!(stringify!($Name), "_Consistent"),
 
@@ -1151,7 +1169,7 @@ pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Table = Backplane::Recover! {
+	let Table = Connective::Recover! {
 		Result: Read.open_table(One.Table),
 
 		Miss: return Ok(String::new()),
@@ -1174,7 +1192,7 @@ pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Meta = Backplane::Recover! {
+	let Meta = Connective::Recover! {
 		Result: Read.open_table(crate::Table::Metadata),
 
 		Miss: return Ok(None),

@@ -36,7 +36,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The extension identifier (`publisher.name`).
 		Id: String,
 

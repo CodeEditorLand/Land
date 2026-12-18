@@ -27,7 +27,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		Id: String,
 
 		Owner: String,

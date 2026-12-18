@@ -35,12 +35,12 @@ pub struct Type {
 
 /// Load the snapshot from one open of the store.
 pub fn Load(Store:&Path) -> Result<Type, String> {
-	#[cfg(feature = "REPL")]
-	let Started = REPL::Telemetry::Timestamp();
+	#[cfg(feature = "Console")]
+	let Started = Console::Telemetry::Timestamp();
 
 	let Outcome = Load_Inner(Store);
 
-	#[cfg(feature = "REPL")]
+	#[cfg(feature = "Console")]
 	{
 		let Path_Attr = Store.display().to_string();
 
@@ -56,11 +56,11 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 			Err(_) => (String::from("0"), String::from("0"), String::from("0")),
 		};
 
-		REPL::Telemetry::Span(
+		Console::Telemetry::Span(
 			"store.snapshot.load",
 			"store",
 			Started,
-			REPL::Telemetry::Timestamp(),
+			Console::Telemetry::Timestamp(),
 			&[
 				("store.path", Path_Attr.as_str()),
 				("store.services", ServicesAttr.as_str()),

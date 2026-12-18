@@ -1,4 +1,4 @@
-//! # FactoryMacro::Test: the expansion macro's own suite
+//! # Lexeme::Test: the expansion macro's own suite
 //!
 //! ## What this is
 //!
@@ -299,14 +299,14 @@ shape Header_Text(Value, Key) = quote { (#Value).get(#Key) };"#
 
 	assert!(Out.contains("macro_rules ! M"), "{Out}");
 
-	assert!(Out.contains("FactoryMacro :: Local !"), "{Out}");
+	assert!(Out.contains("Lexeme :: Local !"), "{Out}");
 }
 
 #[test]
 fn local_control_flow_expands() {
 	let Local = Factory::Local::Fn(
 		r#"
-use FactoryMacro::L;
+use Lexeme::L;
 
 L! {
 	local M

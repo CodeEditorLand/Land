@@ -1,8 +1,8 @@
-//! Qualification tests for Materia providers (spike 65).
+//! Qualification tests for Composite providers (spike 65).
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use Materia::{Provider, Providers_Qualified, Qualification};
+use Composite::{Provider, Providers_Qualified, Qualification};
 
 #[test]
 fn Qualification_Checks_Division_Operation_And_Evidence() {

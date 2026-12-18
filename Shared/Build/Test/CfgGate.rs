@@ -7,17 +7,17 @@
 //! directory and every `Test*.rs` file) and asserts three rules:
 //!
 //! 1. Zero raw `#[cfg(...land_cap_...)]` attribute sites: a capability gate
-//!    names a capability through `#[LandRail::when/unless("Capability/...")]`,
+//!    names a capability through `#[Rail::when/unless("Capability/...")]`,
 //!    never a hand-spelled `land_cap_*` cfg flag.
-//! 2. Zero `land_cap_` string literals outside `Shared/Backplane` and
-//!    `Shared/LandRail`: the flag prefix and its inverse live in
-//!    `Backplane::Cfg` and the proc macro only; every other caller asks one of
+//! 2. Zero `land_cap_` string literals outside `Shared/Connective` and
+//!    `Shared/Rail`: the flag prefix and its inverse live in
+//!    `Connective::Cfg` and the proc macro only; every other caller asks one of
 //!    the helpers.
-//! 3. Every `#[LandRail::when/unless("Capability/<Name>")]` names a capability
+//! 3. Every `#[Rail::when/unless("Capability/<Name>")]` names a capability
 //!    declared in `Shared/Store/Source/Capability.rs` (currently `Window`,
 //!    `CommandRelay`, `DocumentService`) and its derived flag matches that
-//!    declaration's feature (`Backplane::Cfg::Capability_Flag(Name) ==
-//!    Backplane::Cfg::Capability_Name(Feature)`). The rule keeps the attribute
+//!    declaration's feature (`Connective::Cfg::Capability_Flag(Name) ==
+//!    Connective::Cfg::Capability_Name(Feature)`). The rule keeps the attribute
 //!    surface a closed set over the authored capability rows instead of free
 //!    strings.
 //!
@@ -27,13 +27,13 @@
 
 use std::path::{Path, PathBuf};
 
-use Backplane::Cfg;
+use Connective::Cfg;
 
 /// Directories never treated as product source.
 const Skip_Dirs:&[&str] =
 	&["Target", "Documentation", "Dependency", "node_modules", ".git"];
 
-/// The authored capability declarations the LandRail paths must match.
+/// The authored capability declarations the Rail paths must match.
 const Declarations_Path:&str = "Shared/Store/Source/Capability.rs";
 
 /// The capability declarations that must exist (the authored rows).
@@ -208,9 +208,9 @@ fn Declarations(Text:&str) -> Vec<(String, String)> {
 	Out
 }
 
-/// Every `(file, capability, line)` named by a `LandRail::when/unless`
+/// Every `(file, capability, line)` named by a `Rail::when/unless`
 /// attribute in the product source.
-fn LandRail_Paths(
+fn Rail_Paths(
 	Root:&Path,
 
 	Files:&[PathBuf],
@@ -228,8 +228,8 @@ fn LandRail_Paths(
 			let Code = Strip_Comment(Line);
 
 			for Marker in [
-				"#[LandRail::when(\"Capability/",
-				"#[LandRail::unless(\"Capability/",
+				"#[Rail::when(\"Capability/",
+				"#[Rail::unless(\"Capability/",
 			] {
 				let mut Rest = Code;
 
@@ -305,8 +305,8 @@ fn no_land_cap_string_literals_outside_owner_crates() {
 	for Path in &Files {
 		let Rel = Relative(&Root, Path);
 
-		if Rel.starts_with("Shared/Backplane/")
-			|| Rel.starts_with("Shared/LandRail/")
+		if Rel.starts_with("Shared/Connective/")
+			|| Rel.starts_with("Shared/Rail/")
 		{
 			continue;
 		}
@@ -326,8 +326,8 @@ fn no_land_cap_string_literals_outside_owner_crates() {
 
 	assert!(
 		Bad.is_empty(),
-		"`land_cap_` appears in code outside Shared/Backplane and \
-		 Shared/LandRail: {Bad:#?}"
+		"`land_cap_` appears in code outside Shared/Connective and \
+		 Shared/Rail: {Bad:#?}"
 	);
 }
 
@@ -357,7 +357,7 @@ fn land_rail_capabilities_match_declarations() {
 
 	let mut Bad:Vec<String> = Vec::new();
 
-	for (File, Name, Line) in LandRail_Paths(&Root, &Files) {
+	for (File, Name, Line) in Rail_Paths(&Root, &Files) {
 		let Some((_, Feature)) = Declared.iter().find(|(Id, _)| Id == &Name)
 		else {
 			Bad.push(format!(
@@ -382,6 +382,6 @@ fn land_rail_capabilities_match_declarations() {
 
 	assert!(
 		Bad.is_empty(),
-		"LandRail capability paths do not match the declarations: {Bad:#?}"
+		"Rail capability paths do not match the declarations: {Bad:#?}"
 	);
 }

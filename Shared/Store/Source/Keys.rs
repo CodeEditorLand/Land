@@ -11,7 +11,7 @@
 //! ## Why it exists
 //!
 //! Every family used to be a hand-kept list somewhere. `Keys::Collect` reads
-//! them back from the rows that already exist, so the REPL, the macros and the
+//! them back from the rows that already exist, so the Console, the macros and the
 //! gates can ask "what keys are there" in one place.
 //!
 //! ## What it refuses
@@ -35,7 +35,9 @@ Family! {
 
 	Visibility: Internal,
 
-	Fields {
+	Keys: None,
+
+	Field {
 		/// `Element` | `Capability` | `Composition` | `Route` | `Reducer` |
 		/// `Feature` | `Check` | `Requirement` | `Flag`.
 		Family: String,
@@ -83,8 +85,6 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 	}
 
 	for Each in crate::Reducer::Read(Store)? {
-		Push("Reducer", &Each.Id, "Reducer");
-
 		if !Each.Element.is_empty() {
 			Elements.insert(Each.Element);
 		}
@@ -94,14 +94,6 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 		if !Each.Element.is_empty() {
 			Elements.insert(Each.Element);
 		}
-	}
-
-	for Each in crate::Check::Read(Store)? {
-		Push("Check", &Each.Id, "Check");
-	}
-
-	for Each in crate::Requirement::Read(Store)? {
-		Push("Requirement", &Each.Key(), "Requirement");
 	}
 
 	for Family in crate::Family::All() {

@@ -1,4 +1,4 @@
-//! # FactoryMacro::Local: generic local-lexeme expansion
+//! # Lexeme::Local: generic local-lexeme expansion
 //!
 //! ## What this is
 //!
@@ -87,7 +87,7 @@ fn Local_Table(Name:&str) -> Result<Rc<Table>, String> {
 		}
 
 		let Root = std::env::var("CARGO_MANIFEST_DIR").map_err(|Why| {
-			format!("FactoryMacro::Local! needs CARGO_MANIFEST_DIR: {Why}")
+			format!("Lexeme::Local! needs CARGO_MANIFEST_DIR: {Why}")
 		})?;
 
 		let Local = Factory::Local::Find(Path::new(&Root), Name)?;

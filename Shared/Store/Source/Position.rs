@@ -31,7 +31,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		Family: String,
 
 		Discovered: u64,

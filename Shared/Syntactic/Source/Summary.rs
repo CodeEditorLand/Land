@@ -1,4 +1,4 @@
-//! # Syntax::Summary: what a source file declares, in one shape
+//! # Syntactic::Summary: what a source file declares, in one shape
 //!
 //! ## What this is
 //!

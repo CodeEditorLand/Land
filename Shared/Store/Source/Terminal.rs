@@ -33,7 +33,7 @@ Family! {
 
 	Projection: "terminals",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Owner: String,

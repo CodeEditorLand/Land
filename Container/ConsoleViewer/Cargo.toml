@@ -1,14 +1,14 @@
 [package]
-name = "REPLViewer"
+name = "ConsoleViewer"
 version = "0.0.1"
 edition = "2024"
 
-# Internal development/research only: the live view for the REPL telemetry
+# Internal development/research only: the live view for the Console telemetry
 # pipe. Not a workspace member and never part of a product build.
 [workspace]
 
 [[bin]]
-name = "REPLViewer"
+name = "ConsoleViewer"
 path = "Source/Main.rs"
 
 # The bundle writer: scans a compiled viewer for the assets it was built with

@@ -1,15 +1,15 @@
-//! # Materia: the pure material layer (M0)
+//! # Composite: the pure material layer (M0)
 //!
 //! ## What this is
 //!
-//! The first Materia level: pure, domain-neutral materials with no I/O,
+//! The first Composite level: pure, domain-neutral materials with no I/O,
 //! no product names. This crate provides `Seal`, `Coordinate`,
 //! `Delta`, `Predicate` and the 12 Divisions x 4 Operations catalogue.
 //!
 //! ## Why it exists
 //!
-//! Materia describes what exists (Materials, Providers, Alloys, Assemblies);
-//! the Backplane describes how it connects. Keeping M0 free of product names
+//! Composite describes what exists (Materials, Providers, Alloys, Assemblies);
+//! the Connective describes how it connects. Keeping M0 free of product names
 //! lets every later assembly reuse the same pure materials without importing
 //! a product crate.
 //!
@@ -46,7 +46,7 @@ pub mod Seal {
 
 /// Structural, parametric and operational coordinates.
 pub mod Coordinate {
-	/// One address in Materia's three-address model.
+	/// One address in Composite's three-address model.
 	#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 	pub struct Coordinate {
 		/// Path segments from the root to the addressed material.
@@ -275,7 +275,7 @@ pub mod Predicate {
 
 /// The 12 Divisions and their 4 Operations each (48 total).
 pub mod Catalogue {
-	/// One Materia Division.
+	/// One Composite Division.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 	pub enum Division {
 		Survey,
@@ -598,7 +598,7 @@ pub mod Catalogue {
 
 		if Divisions.len() != 12 {
 			return Err(format!(
-				"Materia catalogue has {} Divisions, expected 12",
+				"Composite catalogue has {} Divisions, expected 12",
 				Divisions.len()
 			));
 		}
@@ -619,7 +619,7 @@ pub mod Catalogue {
 			for Address in Addresses {
 				if !Seen.insert(Address.clone()) {
 					return Err(format!(
-						"Materia address `{Address}` is declared twice"
+						"Composite address `{Address}` is declared twice"
 					));
 				}
 			}
@@ -629,10 +629,10 @@ pub mod Catalogue {
 	}
 }
 
-/// The five Materia levels, outer to inner.
+/// The five Composite levels, outer to inner.
 pub mod Level {
 	/// One level in Products -> Application -> Orchestration -> Assemblies ->
-	/// Materia.
+	/// Composite.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 	pub enum Level {
 		/// The shipped application or product.
@@ -644,18 +644,18 @@ pub mod Level {
 		/// The orchestration composition layer.
 		Orchestration,
 
-		/// A named group of Materia materials.
+		/// A named group of Composite materials.
 		Assemblies,
 
 		/// The pure material layer.
-		Materia,
+		Composite,
 	}
 
 	impl Level {
-		/// Distance from the pure layer (Materia = 0).
+		/// Distance from the pure layer (Composite = 0).
 		pub fn Depth(self) -> u8 {
 			match self {
-				Level::Materia => 0,
+				Level::Composite => 0,
 
 				Level::Assemblies => 1,
 
@@ -678,7 +678,7 @@ pub mod Level {
 
 				Level::Assemblies => "Assemblies",
 
-				Level::Materia => "Materia",
+				Level::Composite => "Composite",
 			}
 		}
 
@@ -689,7 +689,7 @@ pub mod Level {
 				Level::Application,
 				Level::Orchestration,
 				Level::Assemblies,
-				Level::Materia,
+				Level::Composite,
 			]
 		}
 

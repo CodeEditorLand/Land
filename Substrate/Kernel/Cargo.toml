@@ -21,3 +21,31 @@ path = "Test/Identity.rs"
 [[test]]
 name = "Fix"
 path = "Test/Fix.rs"
+
+[[test]]
+name = "Group"
+path = "Test/Group.rs"
+
+[[test]]
+name = "Carried"
+path = "Test/Carried.rs"
+
+[[test]]
+name = "Lens"
+path = "Test/Lens.rs"
+
+[[test]]
+name = "Refusal"
+path = "Test/Refusal.rs"
+
+[[test]]
+name = "Position"
+path = "Test/Position.rs"
+
+[[test]]
+name = "Shape"
+path = "Test/Shape.rs"
+
+[[test]]
+name = "Container"
+path = "Test/Container.rs"

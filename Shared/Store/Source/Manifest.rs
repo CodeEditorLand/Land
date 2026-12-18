@@ -36,7 +36,7 @@ Family! {
 
 	Projection: "manifests",
 
-	Fields {
+	Field {
 		Composition: String,
 
 		Included: Vec<String>,

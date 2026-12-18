@@ -35,7 +35,7 @@ fn since_walks_commits_and_resumes_from_a_cursor() {
 
 	let Last = Steps.last().expect("last step");
 
-	assert_eq!(Last.Tables, vec!["Host_Entry"]);
+	assert_eq!(Last.Table, vec!["Host_Entry"]);
 
 	assert!(Stream::Since(&At, Cursor).expect("since cursor").is_empty());
 

@@ -11,8 +11,8 @@ name = "Build"
 path = "Source/Library.rs"
 
 [dependencies]
-FactoryMacro = { path = "../Factory/Macro" }
-Backplane = { workspace = true }
+Lexeme = { path = "../Factory/Lexeme" }
+Connective = { workspace = true }
 Kernel = { workspace = true }
 Store = { path = "../Store", features = ["Query"] }
 

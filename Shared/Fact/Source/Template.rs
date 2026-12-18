@@ -1,8 +1,8 @@
-//! # Template: Facts's local lexeme
+//! # Template: Fact's local lexeme
 //!
 //! ## What this is
 //!
-//! Facts has no crate-specific shapes; its local `F!` inherits the shared
+//! Fact has no crate-specific shapes; its local `F!` inherits the shared
 //! Factory lexicon through `L! { local F }`.
 //!
 //! ## Why it exists
@@ -16,7 +16,7 @@
 //! - Crate-specific shapes: none are declared here; unknown lexemes fall back
 //!   to the shared Factory lexicon.
 
-use FactoryMacro::L;
+use Lexeme::L;
 
 L! {
 	local F

@@ -23,7 +23,7 @@
 //! - A row without a witness: a symptom nobody probes cannot be retired.
 //! - A kind outside `Mechanism`, `Product`, `Workaround`.
 //! - A status outside `Open`, `Retiring`, `Retired`.
-//! - A regime token outside the declared `Backplane::Regime` axes.
+//! - A regime token outside the declared `Connective::Regime` axes.
 
 Family! {
 
@@ -39,7 +39,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable identity of the workaround.
 		Id: String,
 
@@ -100,7 +100,7 @@ Family! {
 			],
 		)?;
 
-		Backplane::Regime::Check(&Each.Regime)?;
+		Connective::Regime::Check(&Each.Regime)?;
 
 		match Each.Kind.as_str() {
 			"Mechanism" | "Product" | "Workaround" => {},

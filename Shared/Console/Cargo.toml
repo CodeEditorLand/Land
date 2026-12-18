@@ -2,19 +2,19 @@
 workspace = true
 
 [package]
-name = "REPL"
+name = "Console"
 version = "0.0.1"
 edition = "2021"
 
-# The REPL capability lives below every Element so any Element can depend on
-# it through a normal Cargo path, while only the REPL prompts it live.
+# The Console capability lives below every Element so any Element can depend on
+# it through a normal Cargo path, while only the Console prompts it live.
 [lib]
-name = "REPL"
+name = "Console"
 path = "Source/Library.rs"
 
 [dependencies]
-FactoryMacro = { path = "../Factory/Macro" }
-Dev = { workspace = true }
+Lexeme = { path = "../Factory/Lexeme" }
+Pulse = { workspace = true }
 Report = { workspace = true }
 
 serde_json = { workspace = true }

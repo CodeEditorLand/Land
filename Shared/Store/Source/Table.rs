@@ -171,11 +171,11 @@ pub const Candidate:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Tool:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Tool");
 
-/// One recorded REPL session.
+/// One recorded Console session.
 pub const Session:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Session");
 
-/// One recorded REPL turn.
+/// One recorded Console turn.
 pub const Turn:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Turn");
 

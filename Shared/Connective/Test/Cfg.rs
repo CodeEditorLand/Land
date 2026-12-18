@@ -1,4 +1,4 @@
-//! Tests for `Backplane::Cfg`.
+//! Tests for `Connective::Cfg`.
 //!
 //! A cfg set renders to `cargo:rustc-cfg` lines and parses back to the same
 //! set; its check lines parse back to bare flags; and capability names come
@@ -13,7 +13,7 @@
 	unused_variables
 )]
 
-use Backplane::Cfg::Cfg;
+use Connective::Cfg::Cfg;
 
 #[test]
 fn Cfg_Text_Round_Trips() {
@@ -156,36 +156,36 @@ fn Digest_Tracks_Flag_Changes() {
 
 #[test]
 fn Capability_Name_Uses_The_Prefix() {
-	assert_eq!(Backplane::Cfg::Capability_Name("window"), "land_cap_window");
+	assert_eq!(Connective::Cfg::Capability_Name("window"), "land_cap_window");
 }
 
 #[test]
 fn Capability_Flag_Derives_From_The_Capability_Name() {
-	assert_eq!(Backplane::Cfg::Capability_Feature("Window"), "window");
+	assert_eq!(Connective::Cfg::Capability_Feature("Window"), "window");
 
 	assert_eq!(
-		Backplane::Cfg::Capability_Feature("CommandRelay"),
+		Connective::Cfg::Capability_Feature("CommandRelay"),
 		"command_relay"
 	);
 
 	assert_eq!(
-		Backplane::Cfg::Capability_Feature("DocumentService"),
+		Connective::Cfg::Capability_Feature("DocumentService"),
 		"document_service"
 	);
 
-	assert_eq!(Backplane::Cfg::Capability_Flag("Window"), "land_cap_window");
+	assert_eq!(Connective::Cfg::Capability_Flag("Window"), "land_cap_window");
 
 	assert_eq!(
-		Backplane::Cfg::Capability_Flag("CommandRelay"),
+		Connective::Cfg::Capability_Flag("CommandRelay"),
 		"land_cap_command_relay"
 	);
 
 	assert_eq!(
-		Backplane::Cfg::Capability_Flag("DocumentService"),
+		Connective::Cfg::Capability_Flag("DocumentService"),
 		"land_cap_document_service"
 	);
 
-	assert_eq!(Backplane::Cfg::Feature_From_Flag("land_cap_window"), "window");
+	assert_eq!(Connective::Cfg::Feature_From_Flag("land_cap_window"), "window");
 
-	assert_eq!(Backplane::Cfg::Feature_From_Flag("feature"), "feature");
+	assert_eq!(Connective::Cfg::Feature_From_Flag("feature"), "feature");
 }

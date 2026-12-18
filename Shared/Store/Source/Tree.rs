@@ -38,7 +38,7 @@ Family! {
 
 	Projection: "trees",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Prefixes: Vec<String>,

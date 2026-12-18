@@ -37,7 +37,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The listener id.
 		Id: String,
 
@@ -241,7 +241,7 @@ pub fn Batch(Store:&std::path::Path, After:u64) -> Result<Vec<Update>, String> {
 		let mut Hit:Vec<String> = Vec::new();
 
 		for Each in &Listeners {
-			if Step.Tables.iter().any(|Table| *Table == Each.Table)
+			if Step.Table.iter().any(|Table| *Table == Each.Table)
 				&& !Hit.contains(&Each.Id)
 			{
 				Hit.push(Each.Id.clone());

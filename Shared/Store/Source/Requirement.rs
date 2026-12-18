@@ -34,13 +34,13 @@ Family! {
 
 	Table: Requirement,
 
-	Title: "Requirements",
+	Title: "Requirement",
 
-	Projection: "requirements",
+	Projection: "requirement",
 
 	Scope_By: Element,
 
-	Fields {
+	Field {
 		/// The Element that owns the requirement.
 		Element: String,
 
@@ -88,13 +88,13 @@ Family! {
 pub fn Write_With(
 	Store:&Path,
 
-	Requirements:&[Type],
+	Requirement:&[Type],
 
 	Derivation:&str,
 
 	Projection:&str,
 ) -> Result<usize, String> {
-	let Count = Write(Store, Requirements)?;
+	let Count = Write(Store, Requirement)?;
 
 	let Inner = crate::Open::Write(Store)?;
 
@@ -106,7 +106,7 @@ pub fn Write_With(
 			"Scope":"global",
 			"Derivation":Derivation,
 			"Projection":Projection,
-			"Rows":Requirements.len(),
+			"Rows":Requirement.len(),
 		});
 
 		let MetadataBytes = S!(Try(serde_json::to_vec(&Metadata)))?;

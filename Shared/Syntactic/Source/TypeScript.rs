@@ -1,4 +1,4 @@
-//! # Syntax::TypeScript: a TypeScript file, read as a tree
+//! # Syntactic::TypeScript: a TypeScript file, read as a tree
 //!
 //! ## What this is
 //!

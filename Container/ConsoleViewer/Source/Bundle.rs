@@ -3,7 +3,7 @@
 //! ## What this is
 //!
 //! The one build step the viewer cannot do for itself: read a compiled
-//! `REPLViewer` binary, scan it for the assets it was built with, and write
+//! `ConsoleViewer` binary, scan it for the assets it was built with, and write
 //! the `assets` directory `AssetBundle::load` reads beside it.
 //!
 //! ## Why it exists

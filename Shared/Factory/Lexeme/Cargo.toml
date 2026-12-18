@@ -2,12 +2,12 @@
 workspace = true
 
 [package]
-name = "FactoryMacro"
+name = "Lexeme"
 version = "0.0.1"
 edition = "2021"
 
 [lib]
-name = "FactoryMacro"
+name = "Lexeme"
 path = "Source/Library.rs"
 proc-macro = true
 

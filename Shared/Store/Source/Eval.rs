@@ -6,13 +6,13 @@
 //! record (Capability, Composition, Route, Reducer, Feature, Check,
 //! Requirement, Flag), and a bare name reads the Element's owned rows
 //! (features, reducers, routes, capabilities, requirements). The result is one
-//! text block, shared by the `store eval` verb and the REPL.
+//! text block, shared by the `store eval` verb and the Console.
 //!
 //! ## Why it exists
 //!
 //! "Keys of keys" means the values behind the keys: a name like `Mountain` must
 //! evaluate to every row it owns, and a key like `Capability/CommandRelay` to
-//! its record. One implementation keeps the binary and the REPL answering the
+//! its record. One implementation keeps the binary and the Console answering the
 //! same.
 //!
 //! ## What it refuses
@@ -225,7 +225,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 		Vec::new()
 	};
 
-	let Requirements:Vec<_> = if Want("requirements") {
+	let Requirement:Vec<_> = if Want("requirement") {
 		crate::Requirement::Read(Store)?
 			.into_iter()
 			.filter(|Each| Each.Element.to_lowercase() == Lower)
@@ -238,7 +238,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 		+ Reducers.len()
 		+ Routes.len()
 		+ Capabilities.len()
-		+ Requirements.len();
+		+ Requirement.len();
 
 	if Total == 0 {
 		return Ok(format!(
@@ -279,7 +279,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 		));
 	}
 
-	for Each in &Requirements {
+	for Each in &Requirement {
 		Out.push_str(&format!(
 			"\n  requirement  {} status={} gate={}",
 			Each.Id, Each.Status, Each.Gate

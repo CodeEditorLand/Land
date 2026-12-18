@@ -5,7 +5,7 @@
 //! The build system's own requirement declaration: the invariants every build
 //! relies on (cache bypass, rerun triggers, atomic swap, deterministic emitter,
 //! redb-only facts, owner rules), each with the gate that decides it, projected
-//! to `Shared/Build/Model/Requirements.md`.
+//! to `Shared/Build/Model/Requirement.md`.
 //!
 //! ## Why it exists
 //!
@@ -310,7 +310,7 @@ pub fn Records() -> Vec<Requirement::Type> {
 
 					Gate:Each.Gate.to_string(),
 
-					Source:String::from("plan:Build:Requirements"),
+					Source:String::from("plan:Build:Requirement"),
 
 					Status:String::from("Declared"),
 				}
@@ -319,14 +319,14 @@ pub fn Records() -> Vec<Requirement::Type> {
 	)
 }
 
-/// Render and write `Shared/Build/Model/Requirements.md`.
+/// Render and write `Shared/Build/Model/Requirement.md`.
 pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
 	let Rows = Records();
 
 	Model::Write(
 		CrateDir,
-		"Requirements.md",
-		&Model::Requirements("Build", Revision, &Rows),
+		"Requirement.md",
+		&Model::Requirement("Build", Revision, &Rows),
 	)
 }
 
@@ -433,9 +433,9 @@ mod Requirements_Test {
 			"Element/Rest/Configuration/Build.rs"
 		)) |> Default);
 
-		// The build script is a `Backplane::Build` shim: the directive is
+		// The build script is a `Connective::Build` shim: the directive is
 		// declared with `Directives.Watch(..)` (rendered as
-		// `cargo:rerun-if-changed=` by `Backplane::Build::Lines`), not spelled
+		// `cargo:rerun-if-changed=` by `Connective::Build::Lines`), not spelled
 		// as a raw `cargo:` line in the file.
 		assert!(
 			Build.contains("Knowledge.redb")
@@ -754,7 +754,7 @@ mod Requirements_Test {
 				Capability.Id
 			);
 
-			let Flag = Backplane::Cfg::Capability_Name(&Capability.Feature);
+			let Flag = Connective::Cfg::Capability_Name(&Capability.Feature);
 
 			assert!(
 				Subscriptions
@@ -1151,11 +1151,11 @@ mod Requirements_Test {
 
 		let Rows = Records();
 
-		let Text = Model::Requirements("Build", "working-tree", &Rows);
+		let Text = Model::Requirement("Build", "working-tree", &Rows);
 
-		Model::Write(CrateDir, "Requirements.md", &Text).expect("writes");
+		Model::Write(CrateDir, "Requirement.md", &Text).expect("writes");
 
-		Model::Gate(CrateDir, "Requirements.md", &Text).expect("current");
+		Model::Gate(CrateDir, "Requirement.md", &Text).expect("current");
 
 		let Knowledge = CrateDir.join("../..").join("Target/Knowledge.redb");
 
@@ -1169,7 +1169,7 @@ mod Requirements_Test {
 			&Knowledge,
 			&Rows,
 			"build:requirements",
-			"Shared/Build/Model/Requirements.md",
+			"Shared/Build/Model/Requirement.md",
 		)
 		.expect("writes build requirements");
 

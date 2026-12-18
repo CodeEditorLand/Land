@@ -39,7 +39,7 @@ Family! {
 
 	Scope_By: Variant,
 
-	Fields {
+	Field {
 		/// The lock id (`Variant/Profile`).
 		Id: String,
 

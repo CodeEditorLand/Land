@@ -29,7 +29,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		Name: String,
 
 		Module: String,

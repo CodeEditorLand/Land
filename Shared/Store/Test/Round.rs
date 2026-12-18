@@ -434,6 +434,88 @@ fn service_metadata_is_keyed_by_projection() {
 }
 
 #[test]
+fn a_round_settles_when_no_content_changes() {
+	let Fixture = Fixture::New("round-settled");
+
+	Store::Rail::Write(
+		&Fixture.Store(),
+		&[Store::Rail::Type {
+			Id:String::from("cap/One"),
+
+			State:String::from("On"),
+
+			Seq:1,
+
+			Digest:String::from("d1"),
+		}],
+	)
+	.expect("write rail");
+
+	let First = Store::Round::Advance(&Fixture.Store()).expect("first round");
+
+	assert_eq!(First.Round, 1);
+
+	assert!(!First.Settled, "the first round has no previous state");
+
+	let Second = Store::Round::Advance(&Fixture.Store()).expect("second round");
+
+	assert_eq!(Second.Round, 2);
+
+	assert!(Second.Settled, "a second round with no content change settles");
+
+	assert_eq!(Second.State, First.State);
+}
+
+#[test]
+fn a_round_sees_an_in_place_value_change() {
+	let Fixture = Fixture::New("round-value");
+
+	let One = Store::Rail::Type {
+		Id:String::from("cap/One"),
+
+		State:String::from("On"),
+
+		Seq:1,
+
+		Digest:String::from("d1"),
+	};
+
+	Store::Rail::Write(&Fixture.Store(), &[One]).expect("write rail");
+
+	let First = Store::Round::Advance(&Fixture.Store()).expect("first");
+
+	let Second = Store::Round::Advance(&Fixture.Store()).expect("second");
+
+	assert!(Second.Settled, "no change between the first two rounds");
+
+	assert_eq!(Second.State, First.State);
+
+	let Changed = Store::Rail::Type {
+		Id:String::from("cap/One"),
+
+		State:String::from("Off"),
+
+		Seq:2,
+
+		Digest:String::from("d2"),
+	};
+
+	Store::Rail::Write(&Fixture.Store(), &[Changed]).expect("change rail");
+
+	let Third = Store::Round::Advance(&Fixture.Store()).expect("third");
+
+	assert!(!Third.Settled, "an in-place value change must not look settled");
+
+	assert_ne!(Third.State, Second.State);
+
+	let Fourth = Store::Round::Advance(&Fixture.Store()).expect("fourth");
+
+	assert!(Fourth.Settled, "a repeat with no change settles");
+
+	assert_eq!(Fourth.State, Third.State);
+}
+
+#[test]
 fn snapshot_loads_every_table_in_one_open() {
 	let Fixture = Fixture::New("snapshot");
 

@@ -1,4 +1,4 @@
-//! # Syntax: one source file, one summary
+//! # Syntactic: one source file, one summary
 //!
 //! ## What this is
 //!

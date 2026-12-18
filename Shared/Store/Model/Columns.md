@@ -3,11 +3,18 @@
 # Store - Columns
 
 revision: `working-tree`
-digest: `3b27f4bf5dd553a826bc17e7b24a00b2ec10a9668fae1d631bf51aea43c827cd`
+digest: `9258e76eaf625d5939c3f91e2ba4f8683ae171f01c80eae3ba341701b2b6eb07`
 
 | Table | Name | Type | Default | AutoInc | Primary | Unique | Position |
 |---|---|---|---|---|---|---|---:|
 | `Boundary` | `readonly` | `number` | - | `false` | `false` | `false` | 0 |
+| `Command` | `arguments` | `unknown[]` | - | `false` | `false` | `false` | 3 |
+| `Command` | `command` | `string` | - | `false` | `false` | `false` | 0 |
+| `Command` | `id` | `string` | - | `false` | `false` | `false` | 0 |
+| `Command` | `private` | ICommandKeybindingsOptions \| ICommandKeybindingsOptions[] \| undefined | - | `false` | `false` | `false` | 1 |
+| `Command` | `public` | `string` | - | `false` | `false` | `false` | 0 |
+| `Command` | `title` | `string` | - | `false` | `false` | `false` | 1 |
+| `Command` | `tooltip` | `string` | - | `false` | `false` | `false` | 2 |
 | `Connection` | `readonly` | `ChannelServer<TContext>` | - | `false` | `false` | `false` | 0 |
 | `Error` | `code` | `number` | - | `false` | `false` | `false` | 0 |
 | `Error` | `data` | `unknown` | - | `false` | `false` | `false` | 2 |
@@ -31,6 +38,7 @@ digest: `3b27f4bf5dd553a826bc17e7b24a00b2ec10a9668fae1d631bf51aea43c827cd`
 | `Position` | `private` | `number` | - | `false` | `false` | `false` | 0 |
 | `Position` | `public` | `number` | - | `false` | `false` | `false` | 0 |
 | `Position` | `readonly` | `number` | - | `false` | `false` | `false` | 0 |
+| `Reduction` | `readonly` | `number` | - | `false` | `false` | `false` | 0 |
 | `Rule` | `private` | RegExp \| DynamicRegExp | new RegExp('') | `false` | `false` | `false` | 0 |
 | `Rule` | `public` | `monarchCommon.FuzzyAction` | { token: '' } | `false` | `false` | `false` | 1 |
 | `Selection` | `private` | `Position` | - | `false` | `false` | `false` | 0 |

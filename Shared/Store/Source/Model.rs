@@ -5,7 +5,7 @@
 //! The shared template for an owner's committed model files: a digest-pinned
 //! Markdown projection rendered from a `Plan` (columns + `{Field}` templates)
 //! and record values, plus `Gate` (stale check), `Check` (the generated
-//! `Projection_Current` requirement) and `Requirements` (the requirements
+//! `Projection_Current` requirement) and `Requirement` (the requirement
 //! projection).
 //!
 //! ## Why it exists
@@ -568,12 +568,12 @@ pub fn Family(
 
 	Rows:&[serde_json::Value],
 ) -> String {
-	let Headers:Vec<&str> = Family.Fields.to_vec();
+	let Headers:Vec<&str> = Family.Field.to_vec();
 
 	let Table:Vec<Vec<Cell>> = Rows
 		.iter()
 		.map(|Row| {
-			Family.Fields.iter().map(|Field| Cell_Of(Row, Field)).collect()
+			Family.Field.iter().map(|Field| Cell_Of(Row, Field)).collect()
 		})
 		.collect();
 
@@ -767,8 +767,8 @@ pub fn Check(
 	}
 }
 
-/// Render the Requirements projection for one owner.
-pub fn Requirements(
+/// Render the Requirement projection for one owner.
+pub fn Requirement(
 	Element:&str,
 
 	Revision:&str,
@@ -790,7 +790,7 @@ pub fn Requirements(
 
 	Render(
 		Element,
-		"Requirements",
+		"Requirement",
 		Revision,
 		&["Id", "Subject", "Predicate", "Status", "Gate"],
 		&Table,
@@ -1363,7 +1363,7 @@ pub fn States(
 		Element,
 		"States",
 		Revision,
-		&["Machine", "State", "Kind", "Transitions"],
+		&["Machine", "State", "Kind", "Transition"],
 		&Table,
 	)
 }
@@ -1462,7 +1462,7 @@ pub fn Gate(Dir:&Path, File:&str, Expected:&str) -> Result<(), String> {
 }
 
 /// The SHA-256 of a whole text, as hex.
-pub fn Digest_Of(Text:&str) -> String { ::Backplane::Digest_Of(Text) }
+pub fn Digest_Of(Text:&str) -> String { ::Connective::Digest_Of(Text) }
 
 /// Lowercase hex, so a digest is comparable as text.
 pub fn Hex(Bytes:&[u8]) -> String {

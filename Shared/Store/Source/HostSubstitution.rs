@@ -36,7 +36,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable substitution id (`Tauri-to-GPUI`).
 		Id: String,
 

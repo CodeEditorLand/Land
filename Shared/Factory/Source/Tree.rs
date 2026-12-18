@@ -104,10 +104,10 @@ pub fn Out_With(
 
 				let Crate_Root = Crate(File);
 
-				let Tables:Vec<Table> =
+				let Table:Vec<Table> =
 					Local.get(&Crate_Root).cloned().unwrap_or_default();
 
-				let Expanded = Expand::With(&Source, &Tables, &Text, Provider)?;
+				let Expanded = Expand::With(&Source, &Table, &Text, Provider)?;
 
 				Summary.Manifest.Push(crate::Report::Record::New(
 					crate::Report::Word::Expanded,
@@ -308,16 +308,16 @@ fn Locals(Files:&[PathBuf]) -> Result<BBTreeMap<PathBuf, Vec<Table>>, String> {
 			continue;
 		}
 
-		let Tables = crate::Local::Fn(&Text)
+		let Table = crate::Local::Fn(&Text)
 			.map_err(|Why| format!("{}: {Why}", File.display()))?;
 
-		if Tables.is_empty() {
+		if Table.is_empty() {
 			continue;
 		}
 
 		let Crate_Root = Crate(File);
 
-		Output.entry(Crate_Root).or_default().extend(Tables);
+		Output.entry(Crate_Root).or_default().extend(Table);
 	}
 
 	Ok(Output)

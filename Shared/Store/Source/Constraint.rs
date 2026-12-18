@@ -47,7 +47,7 @@ Family! {
 
 	Projection: "constraint",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Host: String,

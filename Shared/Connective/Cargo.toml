@@ -2,16 +2,16 @@
 workspace = true
 
 [package]
-name = "Backplane"
+name = "Connective"
 version = "0.0.1"
 edition = "2021"
 
 [lib]
-name = "Backplane"
+name = "Connective"
 path = "Source/Library.rs"
 
 [dependencies]
-Materia = { workspace = true }
+Composite = { workspace = true }
 Report = { workspace = true }
 prettyplease = { workspace = true }
 proc-macro2 = { workspace = true }

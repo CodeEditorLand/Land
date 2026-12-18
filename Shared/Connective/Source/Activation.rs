@@ -1,4 +1,4 @@
-//! # Backplane::Activation: cues, guards, invocations and receipts
+//! # Connective::Activation: cues, guards, invocations and receipts
 //!
 //! ## What this is
 //!

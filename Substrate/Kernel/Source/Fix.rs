@@ -19,8 +19,10 @@
 //!   canonicalise.
 //! - No side effects: `<Step>` owns I/O and writes; the driver only sequences
 //!   passes and counts them.
-//! - Not every fold is a fixed point: `Backplane::Fold` and `Lexicon::Folder`
+//! - Not every fold is a fixed point: `Connective::Fold` and `Lexicon::Folder`
 //!   are single-pass folds and do not use this driver.
+
+use crate::Group::Group;
 
 /// A step error, an oscillation, or a pass limit that ended without a fixed
 /// point.
@@ -60,7 +62,7 @@ pub fn Fix<State:Clone + PartialEq, Fault>(
 ) -> Result<(State, usize), Fix_Error<State, Fault>> {
 	let mut Current = Initial;
 
-	let mut Seen:Vec<State> = vec![Current.clone()];
+	let mut Seen:Group<State> = Group::New(vec![Current.clone()]);
 
 	for Pass in 1..=Max_Passes {
 		let Next = Step(&Current, Pass).map_err(Fix_Error::Step)?;
@@ -69,11 +71,11 @@ pub fn Fix<State:Clone + PartialEq, Fault>(
 			return Ok((Next, Pass));
 		}
 
-		if Seen.iter().any(|Each| Each == &Next) {
+		if Seen.Contains(&Next) {
 			return Err(Fix_Error::Oscillates { Passes:Pass, State:Next });
 		}
 
-		Seen.push(Next.clone());
+		Seen.Push(Next.clone());
 
 		Current = Next;
 	}

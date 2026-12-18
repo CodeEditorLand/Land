@@ -26,7 +26,7 @@ Family! {
 
 	Projection: "references",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Source: String,
@@ -230,8 +230,8 @@ pub const None_Reference:&[(&str, &str)] = &[
 	),
 	("Candidate", "store-internal; proposal awaiting admission"),
 	("Tool", "store-internal; admitted reusable tool"),
-	("Session", "store-internal; recorded REPL session"),
-	("Turn", "store-internal; recorded REPL turn"),
+	("Session", "store-internal; recorded Console session"),
+	("Turn", "store-internal; recorded Console turn"),
 	("FactKind", "store-internal; fact-family declaration over the source AST"),
 	("Mined", "store-internal; unclaimed AST motif counted by the scan"),
 	(
@@ -299,4 +299,20 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"S2Policy",
 		"store-internal; a rail addressed by an S2 cell with an on/off state",
 	),
+	("Change", "store-internal; journal of landed edits"),
+	("Channel", "store-internal; derived IPC channel between services"),
+	("Check", "store-internal; declared check and its evaluator"),
+	("Command", "scanned from source by Rest facts"),
+	("Condition", "scanned from source by Rest facts"),
+	("Keys", "store-internal; derived key space"),
+	("Machine", "store-internal; declared state machine transitions"),
+	("Manifest", "store-internal; derived from rails and selections"),
+	("Plan", "store-internal; derivation plan rows"),
+	("Proxy", "scanned from source by Rest facts"),
+	("Rail", "store-internal; rail state reduced from capabilities and routes"),
+	("Receipt", "store-internal; provenance record of a run"),
+	("Reduction", "store-internal; reducer event journal"),
+	("Requirement", "store-internal; declared requirement and its gate"),
+	("Service", "scanned from source by Rest facts"),
+	("Subscription", "store-internal; derived subscriber of a rail stop"),
 ];

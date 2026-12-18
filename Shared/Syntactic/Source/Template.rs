@@ -1,8 +1,8 @@
-//! # Template: Syntax's local lexeme
+//! # Template: Syntactic's local lexeme
 //!
 //! ## What this is
 //!
-//! Syntax has no crate-specific shapes; its local `S!` inherits the shared
+//! Syntactic has no crate-specific shapes; its local `S!` inherits the shared
 //! Factory lexicon through `L! { local S }`.
 //!
 //! ## Why it exists
@@ -16,7 +16,7 @@
 //! - Crate-specific shapes: none are declared here; unknown lexemes fall back
 //!   to the shared Factory lexicon.
 
-use FactoryMacro::L;
+use Lexeme::L;
 
 L! {
 	local S

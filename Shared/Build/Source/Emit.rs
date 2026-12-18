@@ -21,7 +21,7 @@
 
 use std::path::Path;
 
-use Backplane::Build::Build;
+use Connective::Build::Build;
 
 /// Emit cfg flags from the store's rails and subscriptions.
 pub fn Emit_Cfg_Flags(
@@ -58,7 +58,7 @@ pub fn Emit_Cfg_Flags(
 
 	let Database = Store::Query::Database::Store::default();
 
-	let Input = Store::Query::Tables::Struct::new(
+	let Input = Store::Query::Table::Struct::new(
 		&Database,
 		Rails,
 		Subscriptions,
@@ -67,7 +67,7 @@ pub fn Emit_Cfg_Flags(
 
 	let CfgText = Store::Query::Cfg::Fn(&Database, Input);
 
-	let (Checks, Values) = Backplane::Cfg::Cfg::Parse_Directives(&CfgText)?;
+	let (Checks, Values) = Connective::Cfg::Cfg::Parse_Directives(&CfgText)?;
 
 	for Name in Checks.Names() {
 		Directives.Check(Name);
@@ -125,7 +125,7 @@ pub fn Emit_Route_Registration(
 
 // The expanded-only tables (no template form): one declaration per table; a
 // build script writes them all with `Settle_Expanded_Registries`.
-Tables_Expanded! {
+Table_Expanded! {
 	(Emit_Command_Registry, Command, Command_Registry, "Commands.rs"),
 
 	(Emit_Terminals, Terminal, Terminal_Registry, "Terminals.rs"),
@@ -161,7 +161,7 @@ pub fn Settle_Expanded_Registries(
 // The settled table list: macros and types live in `Registry`; this block
 // declares every family once (`Emit_<Family>_Registry`, `Render_*`,
 // `Template_*`, and `Registries()`).
-Tables! {
+Table! {
 	(
 		Emit_Service_Registry,
 
@@ -367,7 +367,7 @@ Tables! {
 
 		Requirement_Template,
 
-		"Requirements.rs"
+		"Requirement.rs"
 	),
 
 	(

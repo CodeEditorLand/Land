@@ -32,7 +32,7 @@ Family! {
 
 	Projection: "host_entries",
 
-	Fields {
+	Field {
 		Host: String,
 
 		From: String,

@@ -1,4 +1,4 @@
-//! Tests for `Backplane::Environment`.
+//! Tests for `Connective::Environment`.
 //!
 //! Covers the pure parsing/rendering helpers and the strict `.env.Land*`
 //! resolver against a temporary Land root.
@@ -7,7 +7,7 @@
 
 use std::{fs, path::PathBuf};
 
-use Backplane::{Build::Build, Environment};
+use Connective::{Build::Build, Environment};
 
 fn Temp_Root(Name:&str) -> PathBuf {
 	let At = std::env::temp_dir()

@@ -1,4 +1,4 @@
-//! Tests for `Backplane` match tables: `Match_Arms_Are_Derived`.
+//! Tests for `Connective` match tables: `Match_Arms_Are_Derived`.
 //!
 //! A key literal lives in exactly one place per file: either a declared row
 //! of a `Lookup!`/`Trigger!`/`Routes!`/`Keyed!` table, or a hand-written
@@ -625,7 +625,7 @@ const Allowlisted:&[(&str, &str)] = &[
 	),
 	// `State` declares `Failed => "failed"`; the hand-written `Outcome::Parse`
 	// arm maps the same lowercase literal for a different enum.
-	("Shared/Backplane/Source/Activation.rs", "failed"),
+	("Shared/Connective/Source/Activation.rs", "failed"),
 ];
 
 #[test]
@@ -714,7 +714,7 @@ fn Match_Arms_Are_Derived() {
 fn Hand_Written_Arm_Duplicating_A_Row_Is_Refused() {
 	let Source = r#"
 fn Route(k: &str) -> i32 {
-    Backplane::Lookup! {
+    Connective::Lookup! {
         Match: k,
         Rows: { "x" => 1, "y" => 2 },
         Fallback: 0,
@@ -748,7 +748,7 @@ fn Hand(k: &str) -> i32 {
 fn Declared_Rows_Without_Hand_Written_Arms_Pass() {
 	let Source = r#"
 fn Route(k: &str) -> i32 {
-    Backplane::Trigger! {
+    Connective::Trigger! {
         Match: k,
         Rows: { "x" => 1, "y" if k.len() > 1 => 2 },
         Fallback: 0,

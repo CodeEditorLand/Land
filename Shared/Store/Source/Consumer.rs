@@ -34,7 +34,7 @@ Family! {
 
 	Projection: "consumers",
 
-	Fields {
+	Field {
 		/// The service row key (`Id@Module`) the referrer consumes.
 		Service: String,
 

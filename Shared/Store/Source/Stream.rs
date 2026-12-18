@@ -28,7 +28,7 @@ pub struct Step {
 
 	pub Reducer:String,
 
-	pub Tables:Vec<String>,
+	pub Table:Vec<String>,
 
 	pub Views:Vec<String>,
 
@@ -48,14 +48,14 @@ pub fn Since(Store:&Path, After:u64) -> Result<Vec<Step>, String> {
 			continue;
 		}
 
-		let Tables = crate::Fanout::Tables_Of(&Row.Writes);
+		let Table = crate::Fanout::Table_Of(&Row.Writes);
 
-		let Plan = crate::Fanout::Plan(Store, &Tables)?;
+		let Plan = crate::Fanout::Plan(Store, &Table)?;
 
 		Out.push(Step {
 			Seq:Row.Seq,
 			Reducer:S!(Row.Reducer.clone() |> Default),
-			Tables,
+			Table,
 			Views:Plan.Views,
 			Hooks:Plan.Hooks,
 		});

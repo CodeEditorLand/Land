@@ -16,7 +16,7 @@
 //! - Crate-specific shapes: none are declared here; unknown lexemes fall back
 //!   to the shared Factory lexicon.
 
-use FactoryMacro::L;
+use Lexeme::L;
 
 L! {
 	local S

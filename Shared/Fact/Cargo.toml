@@ -2,17 +2,17 @@
 workspace = true
 
 [package]
-name = "Facts"
+name = "Fact"
 version = "0.0.1"
 edition = "2021"
 
 [lib]
-name = "Facts"
+name = "Fact"
 path = "Source/Library.rs"
 proc-macro = true
 
 [dependencies]
-FactoryMacro = { path = "../Factory/Macro" }
+Lexeme = { path = "../Factory/Lexeme" }
 
 proc-macro2 = { workspace = true }
 quote = { workspace = true }

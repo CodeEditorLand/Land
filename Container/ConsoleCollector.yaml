@@ -1,7 +1,7 @@
-# OpenTelemetry Collector for the Land REPL. `Maintain REPL --Publish`
-# projects this document into Container/REPLCollector.yaml, which the compose
+# OpenTelemetry Collector for the Land Console. `Maintain Console --Publish`
+# projects this document into Container/ConsoleCollector.yaml, which the compose
 # stack mounts; edit it here.
-# Receives OTLP on 4318 (HTTP) / 4317 (gRPC) from `Maintain REPL` and forwards
+# Receives OTLP on 4318 (HTTP) / 4317 (gRPC) from `Maintain Console` and forwards
 # traces and logs to the viewer on 4400 over the compose network.
 
 receivers:

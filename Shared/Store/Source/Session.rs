@@ -1,8 +1,8 @@
-//! # Store::Session: one recorded REPL session
+//! # Store::Session: one recorded Console session
 //!
 //! ## What this is
 //!
-//! `Session` rows: `{ Id, Started, Ended, Revision, Selection }` - one REPL
+//! `Session` rows: `{ Id, Started, Ended, Revision, Selection }` - one Console
 //! session over the store, naming its start/end text, the revision and the
 //! selection it ran under. The turns it recorded are `Turn` rows.
 //!
@@ -34,7 +34,7 @@ Family! {
 
 	Append: true,
 
-	Fields {
+	Field {
 		Id: String,
 
 		Started: String,

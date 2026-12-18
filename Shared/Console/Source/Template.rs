@@ -1,8 +1,8 @@
-//! # Template: REPL's local lexeme
+//! # Template: Console's local lexeme
 //!
 //! ## What this is
 //!
-//! REPL's local `R!` lexeme declaration; REPL has no crate-specific shapes
+//! Console's local `R!` lexeme declaration; Console has no crate-specific shapes
 //! and inherits the shared Factory lexicon through `L! { local R }`.
 //!
 //! ## Why it exists
@@ -16,7 +16,7 @@
 //! - Crate-specific shapes: none are declared here; unknown lexemes fall back
 //!   to the shared Factory lexicon.
 
-use FactoryMacro::L;
+use Lexeme::L;
 
 L! {
 	local R

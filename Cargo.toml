@@ -10,25 +10,25 @@ members = [
 	"Element/Air",
 	"Element/Cache",
 	"Element/Common",
-	"Shared/Syntax",
+	"Shared/Syntactic",
 	"Shared/Store",
-	"Shared/Facts",
+	"Shared/Fact",
 	"Shared/Build",
-	"Shared/LandRail",
-	"Shared/REPL",
+	"Shared/Rail",
+	"Shared/Console",
 	"Shared/Lexicon",
 	"Shared/Factory",
-	"Shared/Factory/Macro",
+	"Shared/Factory/Lexeme",
 	"Shared/Report",
-	"Shared/Dev",
-	"Shared/Backplane",
-	"Shared/Materia",
+	"Shared/Pulse",
+	"Shared/Connective",
+	"Shared/Composite",
 	"Substrate/Kernel",
 	"Element/Echo",
 	"Element/Grove",
 	"Element/Maintain",
 	"Element/Maintain/Intake",
-	"Element/Maintain/Macro",
+	"Element/Maintain/Grammar",
 	"Element/Mist",
 	"Element/Mountain",
 	"Element/Mountain/Macro",
@@ -58,8 +58,8 @@ Echo = { path = "Element/Echo" }
 Grove = { path = "Element/Grove" }
 Macro = { path = "Element/Mountain/Macro" }
 Maintain = { path = "Element/Maintain" }
-MaintainIntake = { path = "Element/Maintain/Intake" }
-MaintainMacro = { path = "Element/Maintain/Macro" }
+Intake = { path = "Element/Maintain/Intake" }
+Grammar = { path = "Element/Maintain/Grammar" }
 Mist = { path = "Element/Mist" }
 Mountain = { path = "Element/Mountain" }
 Rest = { path = "Element/Rest" }
@@ -67,20 +67,20 @@ SideCar = { path = "Element/SideCar" }
 Vine = { path = "Element/Vine" }
 
 # --- Shared crates -----------------------------------------------------------
-Backplane = { path = "Shared/Backplane" }
+Connective = { path = "Shared/Connective" }
 Build = { path = "Shared/Build" }
-Dev = { path = "Shared/Dev" }
-Facts = { path = "Shared/Facts" }
+Pulse = { path = "Shared/Pulse" }
+Fact = { path = "Shared/Fact" }
 Factory = { path = "Shared/Factory" }
-FactoryMacro = { path = "Shared/Factory/Macro" }
+Lexeme = { path = "Shared/Factory/Lexeme" }
 Kernel = { path = "Substrate/Kernel" }
-LandRail = { path = "Shared/LandRail" }
+Rail = { path = "Shared/Rail" }
 Lexicon = { path = "Shared/Lexicon" }
-Materia = { path = "Shared/Materia" }
+Composite = { path = "Shared/Composite" }
 Report = { path = "Shared/Report" }
-REPL = { path = "Shared/REPL" }
+Console = { path = "Shared/Console" }
 Store = { path = "Shared/Store" }
-Syntax = { path = "Shared/Syntax" }
+Syntactic = { path = "Shared/Syntactic" }
 
 # --- Desktop shell (Tauri) ---------------------------------------------------
 tauri = { version = "=2.13.1", features = [

@@ -3,7 +3,7 @@
 # Store - Reductions
 
 revision: `working-tree`
-digest: `27a10a6bbabef30ba01171d14a941f58637bc39882c1b9357062e60bf2a0889f`
+digest: `7d5614befe66b9700d9771de9da2c75194e352db7772c48a76e34fd107f3621d`
 
 | Reducer | Seq | Output_Digest | Touches |
 |---|---:|---|---|
@@ -93,6 +93,10 @@ digest: `27a10a6bbabef30ba01171d14a941f58637bc39882c1b9357062e60bf2a0889f`
 | `Manifest::Derive_From_Rails` | 1 | `bc46d9e266651ddbeffe0b10108d4587ff10cb27afeca5345f6a1fbb0aab1b17` | - |
 | `Manifest::Derive_From_Rails` | 2 | `5e07078cc5bca739ff68d3f8f73bb3bf4daf9efbff8eae2c26af128d7c0fc558` | - |
 | `Placement::Apply` | 1 | `7d553d9bf230facd235d0788c8563b445306106d2fe9e36fc2cd9aa6dc85d53e` | `Sky/NodeShell\|Element/Sky/Target/Node/index.html\|Element/Rest/Target/Microsoft/VSCode/out/vs/code/browser/workbench/workbench.html` |
+| `Placement::Apply` | 2 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | - |
+| `Placement::Apply` | 3 | `7d553d9bf230facd235d0788c8563b445306106d2fe9e36fc2cd9aa6dc85d53e` | `Sky/NodeShell\|Element/Sky/Target/Node/index.html\|Element/Rest/Target/Microsoft/VSCode/out/vs/code/browser/workbench/workbench.html` |
+| `Placement::Apply` | 4 | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` | - |
+| `Placement::Apply` | 5 | `7d553d9bf230facd235d0788c8563b445306106d2fe9e36fc2cd9aa6dc85d53e` | `Sky/NodeShell\|Element/Sky/Target/Node/index.html\|Element/Rest/Target/Microsoft/VSCode/out/vs/code/browser/workbench/workbench.html` |
 | `Position::Derive` | 1 | `2901ade699a4af09e44dd84a4d992764715f1e6b995114ba8cf77ba84acad57b` | - |
 | `Position::Derive` | 10 | `d59d57931d30f5a292c13b5604a99d325908c7940e8089a80f1ca1f013eecfdf` | - |
 | `Position::Derive` | 2 | `6283759e7bd64701ee5044c3e76bc849a61aa78f90616e6e0b675b55a47a3a31` | - |

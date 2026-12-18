@@ -33,7 +33,7 @@ Family! {
 
 	Projection: "tools",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Digest: String,

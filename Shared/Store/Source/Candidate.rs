@@ -34,7 +34,7 @@ Family! {
 
 	Projection: "candidates",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Subject: String,

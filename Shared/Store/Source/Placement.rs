@@ -33,7 +33,7 @@ Family! {
 
 	Projection: "placements",
 
-	Fields {
+	Field {
 		/// Stable identity of the placement.
 		Id: String,
 

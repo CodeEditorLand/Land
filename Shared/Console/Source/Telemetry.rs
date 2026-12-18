@@ -1,8 +1,8 @@
-//! # Telemetry: the shared REPL OTLP trace and log pipe
+//! # Telemetry: the shared Console OTLP trace and log pipe
 //!
 //! ## What this is
 //!
-//! Lives in the `REPL` shared crate below every Element. One fire-and-forget
+//! Lives in the `Console` shared crate below every Element. One fire-and-forget
 //! OTLP JSON POST per command: a span to `/v1/traces` and a log record to
 //! `/v1/logs`, sharing one session trace id and hanging under one
 //! `repl.session` root span. The endpoint is `Pipe` (or
@@ -11,7 +11,7 @@
 //!
 //! ## Why it exists
 //!
-//! The REPL is the live development surface over the Knowledge store. A span
+//! The Console is the live development surface over the Knowledge store. A span
 //! and a log per command turn a session into one continuous trace without
 //! writing anything into the repository: the collector owns the data.
 //!
@@ -56,10 +56,10 @@ static PENDING:OnceLock<Mutex<Vec<std::thread::JoinHandle<()>>>> =
 static COUNTER:AtomicU64 = AtomicU64::new(0);
 
 /// Take every record the process-wide development ring captured.
-pub fn Drained() -> Vec<Dev::Entry> { Dev::Drained() }
+pub fn Drained() -> Vec<Pulse::Entry> { Pulse::Drained() }
 
 /// Turn the pipe on or off for this process. Overrides the environment
-/// default (`REPLTelemetry=on`), which is how a non-REPL Element enables it.
+/// default (`ConsoleTelemetry=on`), which is how a non-Console Element enables it.
 pub fn Set(On:bool) {
 	ENABLED.store(
 		match On {
@@ -79,7 +79,7 @@ pub fn Enabled() -> bool {
 		0 => false,
 
 		_ => {
-			match R!(std::env::var("REPLTelemetry") |> Ok).as_deref() {
+			match R!(std::env::var("ConsoleTelemetry") |> Ok).as_deref() {
 				Some("on") | Some("true") | Some("1") => true,
 
 				_ => false,
@@ -134,7 +134,7 @@ fn Resolve_Endpoint() -> String {
 	}
 }
 
-/// Open the session: remember when the REPL started and mint the root span id.
+/// Open the session: remember when the Console started and mint the root span id.
 pub fn Begin() {
 	let _ = SESSION_START.set(Now());
 
@@ -146,7 +146,7 @@ fn Session() -> &'static str {
 	SESSION.get_or_init(|| format!("{:016x}", Next()))
 }
 
-/// Record one REPL command as a span and a log record.
+/// Record one Console command as a span and a log record.
 pub fn Record(
 	Command:&str,
 
@@ -162,7 +162,7 @@ pub fn Record(
 		false => Report::Word::Fail,
 	};
 
-	Dev::Capture(CaptureWord, &[Command]);
+	Pulse::Capture(CaptureWord, &[Command]);
 
 	if !Enabled() {
 		return;
@@ -289,7 +289,7 @@ pub fn Record(
 	});
 }
 
-/// Close the session with one root span covering the whole REPL run.
+/// Close the session with one root span covering the whole Console run.
 pub fn End() {
 	if !Enabled() {
 		return;
@@ -368,7 +368,7 @@ pub fn Span(
 		Some(_) => Report::Word::Fail,
 	};
 
-	Dev::Capture(CaptureWord, &[Name, Tier]);
+	Pulse::Capture(CaptureWord, &[Name, Tier]);
 
 	if !Enabled() {
 		return;
@@ -445,7 +445,7 @@ pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
 		_ => Report::Word::Note,
 	};
 
-	Dev::Capture(CaptureWord, &[Tier, Level, Message]);
+	Pulse::Capture(CaptureWord, &[Tier, Level, Message]);
 
 	if !Enabled() {
 		return;
@@ -597,7 +597,7 @@ fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 /// Wall-clock nanoseconds since the Unix epoch, for `Span` callers.
 pub fn Timestamp() -> u64 { Now() }
 
-/// The process-wide trace id for one REPL session.
+/// The process-wide trace id for one Console session.
 fn Trace() -> &'static str {
 	TRACE.get_or_init(|| {
 		let High = Next() as u128;

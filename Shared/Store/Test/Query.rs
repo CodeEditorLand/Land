@@ -11,13 +11,13 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use salsa::Setter;
 use Store::{
 	Publish::Published,
-	Query::{Artefact, Cfg, Database, Tables},
+	Query::{Artefact, Cfg, Database, Table},
 };
 
 static RUNS:AtomicUsize = AtomicUsize::new(0);
 
 #[salsa::tracked]
-fn Counted(Database:&dyn Database::DB, Input:Tables::Struct) -> usize {
+fn Counted(Database:&dyn Database::DB, Input:Table::Struct) -> usize {
 	RUNS.fetch_add(1, Ordering::SeqCst);
 
 	Input.Artefacts(Database).len()
@@ -43,7 +43,7 @@ fn a_second_question_over_the_same_capture_does_not_run_again() {
 
 	let mut Database = Database::Store::default();
 
-	let Input = Tables::Struct::new(
+	let Input = Table::Struct::new(
 		&Database,
 		Vec::new(),
 		Vec::new(),
@@ -76,7 +76,7 @@ fn a_second_question_over_the_same_capture_does_not_run_again() {
 fn artefact_answers_are_key_ordered_and_one_finds_by_element_and_kind() {
 	let Database = Database::Store::default();
 
-	let Input = Tables::Struct::new(
+	let Input = Table::Struct::new(
 		&Database,
 		Vec::new(),
 		Vec::new(),
@@ -110,7 +110,7 @@ fn cfg_query_agrees_with_the_one_implementation() {
 	let Database = Database::Store::default();
 
 	let Input =
-		Tables::Struct::new(&Database, Vec::new(), Vec::new(), Vec::new());
+		Table::Struct::new(&Database, Vec::new(), Vec::new(), Vec::new());
 
 	assert_eq!(
 		Cfg::Fn(&Database, Input).as_str(),

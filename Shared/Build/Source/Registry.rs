@@ -3,7 +3,7 @@
 //! ## What this is
 //!
 //! The machinery that turns store rows into `Generated/<Family>.rs` templates:
-//! `Write`, the `Emit_Registry!` / `Render_Registry!` / `Tables!` macros, the
+//! `Write`, the `Emit_Registry!` / `Render_Registry!` / `Table!` macros, the
 //! `Registry_Render` / `Registry_Spec` types, `Write_Target`, and the
 //! `Settle` fold/expand/fold loop. `Build::Emit` declares the table list and
 //! re-exports `Settle_Registries` at its old path.
@@ -23,7 +23,7 @@
 
 use std::path::Path;
 
-use Backplane::Build::Build;
+use Connective::Build::Build;
 
 /// Write a generated file to `Dir` when given (a source-tree `Generated`
 /// directory), else to `OUT_DIR`.
@@ -42,7 +42,7 @@ pub fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
 macro_rules! Emit_Registry {
 	($Name:ident, $Family:ident, $Render:ident, $File:literal) => {
 		pub fn $Name(
-			Directives:&mut Backplane::Build::Build,
+			Directives:&mut Connective::Build::Build,
 
 			Knowledge:&std::path::Path,
 
@@ -110,7 +110,7 @@ pub type Registry_Spec = (&'static str, Registry_Render, Registry_Render);
 /// (`Render_<Family>`, `Template_<Family>`) and its place in the
 /// `Registries()` list the settlement loop walks. One line per table replaces
 /// three separate lists.
-macro_rules! Tables {
+macro_rules! Table {
 
 	(
 		$( (
@@ -243,7 +243,7 @@ pub fn Settle(
 /// its writer (`Emit_<Family>_Registry`) and a renderer list
 /// `Expanded_Registries()` that `Settle_Expanded` writes in one pass. One line
 /// per table replaces one build-script step per table.
-macro_rules! Tables_Expanded {
+macro_rules! Table_Expanded {
 
 	( $( ( $Emit:ident, $Family:ident, $Render:ident, $File:literal ) ),* $(,)? ) => {
 		$( Emit_Registry!($Emit, $Family, $Render, $File); )*

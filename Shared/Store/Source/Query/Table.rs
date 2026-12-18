@@ -1,4 +1,4 @@
-//! # Query::Tables: the rows a caller captured, as one tracked input
+//! # Query::Table: the rows a caller captured, as one tracked input
 //!
 //! ## What this is
 //!

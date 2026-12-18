@@ -4,7 +4,7 @@
 //!
 //! The canonical `L!` block declaring Factory's granular atoms and callable
 //! shapes. It is data, not a compiled module: `Factory::Global` and
-//! `FactoryMacro::T!` compile it through `Lexicon`.
+//! `Lexeme::T!` compile it through `Lexicon`.
 //!
 //! ## Why it exists
 //!

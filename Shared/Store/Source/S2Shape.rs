@@ -38,7 +38,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable shape id (`S2Shape/Texted`).
 		Id: String,
 

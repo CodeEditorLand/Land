@@ -25,11 +25,11 @@ fn The_Default_Providers_And_Transitions_Validate() {
 		);
 	}
 
-	let Transitions = Transition::Defaults();
+	let Transition = Transition::Defaults();
 
-	assert!(!Transitions.is_empty());
+	assert!(!Transition.is_empty());
 
-	for Each in &Transitions {
+	for Each in &Transition {
 		assert!(
 			Transition::Validate(Path::new(""), Each).is_ok(),
 			"transition `{}` validates",

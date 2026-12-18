@@ -11,7 +11,7 @@
 //!
 //! `Test/Library.rs` pins token output; these tests pin the contracts that
 //! surround it: a record renders and parses back byte for byte, a malformed
-//! record is refused, digests delegate to Backplane, a provider's defaults and
+//! record is refused, digests delegate to Connective, a provider's defaults and
 //! errors surface, a tree writes every mirrored file plus `Report.tsv`, and
 //! the global table is compiled once per thread.
 
@@ -350,8 +350,8 @@ fn manifest_write_and_read_round_trip() {
 
 #[test]
 fn digest_of_delegates_to_backplane() {
-	assert_eq!(Report::Digest_Of("abc"), ::Backplane::Digest_Of("abc"));
-	assert_eq!(Report::Digest_Of(""), ::Backplane::Digest_Of(""));
+	assert_eq!(Report::Digest_Of("abc"), ::Connective::Digest_Of("abc"));
+	assert_eq!(Report::Digest_Of(""), ::Connective::Digest_Of(""));
 
 	assert_eq!(
 		Report::Digest_Of("abc"),
@@ -458,7 +458,7 @@ fn expand_fn_simple_sources_and_refusals() {
 
 	// A qualified lexeme path expands too.
 	let Qualified = Factory::Expand::Fn(
-		"fn f() -> i32 { FactoryMacro::T!(Or(Some(1), 0)) }",
+		"fn f() -> i32 { Lexeme::T!(Or(Some(1), 0)) }",
 		&[],
 		"probe.rs",
 	)
@@ -478,7 +478,7 @@ fn expand_fn_simple_sources_and_refusals() {
 	// A loaded local lexeme expands; an unknown shape inside it refuses by name
 	// with the authored path.
 	let Local = Factory::Local::Fn(
-		r#"use FactoryMacro::L;
+		r#"use Lexeme::L;
 L! {
 	local V
 	shape Twice(Value) = quote { (#Value) * 2 };
@@ -546,7 +546,7 @@ pub fn f(Param:&serde_json::Value) -> &str {
 pub fn Fallback() -> i32 { T!(Or(None, 7)) }
 "#;
 
-	let Template_Source = r#"use FactoryMacro::L;
+	let Template_Source = r#"use Lexeme::L;
 L! {
 	local V
 	shape Twice(Value) = quote { (#Value) * 2 };

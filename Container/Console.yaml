@@ -1,25 +1,25 @@
 # ===========================================================================
-# Land REPL Telemetry - separate stack
+# Land Console Telemetry - separate stack
 # ---------------------------------------------------------------------------
-# An OpenTelemetry Collector in front of the live viewer for the REPL
-# (`Maintain REPL`). `Maintain REPL` posts OTLP to the Collector on 4318
+# An OpenTelemetry Collector in front of the live viewer for the Console
+# (`Maintain Console`). `Maintain Console` posts OTLP to the Collector on 4318
 # (HTTP) / 4317 (gRPC); the Collector forwards traces and logs to the Viewer
 # on 4400 over this stack's network, and the Viewer renders them live.
 # Nothing is written into the repository.
 #
 # Usage:
-#     Maintain REPL --Run                 # build and start Collector + Viewer
+#     Maintain Console --Run                 # build and start Collector + Viewer
 #     open http://127.0.0.1:4400          # custom Topcoat live viewer
-#     docker compose -f Land/Container/REPL.yaml logs -f Collector
+#     docker compose -f Land/Container/Console.yaml logs -f Collector
 #
 # Tear down:
-#     docker compose -f Land/Container/REPL.yaml down
+#     docker compose -f Land/Container/Console.yaml down
 # ===========================================================================
 
 services:
     Collector:
         image: otel/opentelemetry-collector-contrib@sha256:f563e1c93442c64c14b6922c9ec92ef611b74af509987e17014e685d64f2b8d0
-        container_name: Land-REPL-Collector
+        container_name: Land-Console-Collector
         restart: unless-stopped
         user: "0:0"
         command: ["--config=/etc/otel/Collector.yaml"]
@@ -27,16 +27,16 @@ services:
             - "127.0.0.1:4318:4318"
             - "127.0.0.1:4317:4317"
         volumes:
-            - ./REPLCollector.yaml:/etc/otel/Collector.yaml:ro
+            - ./ConsoleCollector.yaml:/etc/otel/Collector.yaml:ro
         depends_on:
             - Viewer
 
     Viewer:
         build:
-            context: ./REPLViewer
-            dockerfile: ../REPLViewer.Dockerfile
-        image: land-repl-viewer:local
-        container_name: Land-REPL-Viewer
+            context: ./ConsoleViewer
+            dockerfile: ../ConsoleViewer.Dockerfile
+        image: land-console-viewer:local
+        container_name: Land-Console-Viewer
         restart: unless-stopped
         ports:
             - "127.0.0.1:4400:4400"
@@ -47,7 +47,7 @@ services:
     Jaeger:
         image: jaegertracing/all-in-one@sha256:ab6f1a1f0fb49ea08bcd19f6b84f6081d0d44b364b6de148e1798eb5816bacac
         profiles: ["jaeger"]
-        container_name: Land-REPL-Jaeger
+        container_name: Land-Console-Jaeger
         restart: unless-stopped
         ports:
             - "127.0.0.1:16686:16686"
@@ -57,4 +57,4 @@ services:
             MEMORY_MAX_TRACES: "100000"
 
 volumes:
-    Land-REPL-Telemetry:
+    Land-Console-Telemetry:

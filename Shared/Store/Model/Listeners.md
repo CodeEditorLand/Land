@@ -3,7 +3,7 @@
 # Store - Listeners
 
 revision: `working-tree`
-digest: `14e59c21710b71f7c07e277ab5568f21299f8ae43fcab9a587e37d84197bf13c`
+digest: `111441af480ef858cf962dd84a413bcc82212a1af26c1ad4f27d6b3facbbb991`
 
 | Id | Table | Where | View |
 |---|---|---|---|
@@ -11,9 +11,14 @@ digest: `14e59c21710b71f7c07e277ab5568f21299f8ae43fcab9a587e37d84197bf13c`
 | `View/Store/Boundaries` | `Boundary` | - | `Boundaries.md` |
 | `View/Store/Candidates` | `Candidate` | - | `Candidates.md` |
 | `View/Store/Capabilities` | `Capability` | - | `Capabilities.md` |
+| `View/Store/Changes` | `Change` | - | `Changes.md` |
+| `View/Store/Channels` | `Channel` | - | `Channels.md` |
+| `View/Store/Checks` | `Check` | - | `Checks.md` |
 | `View/Store/Columns` | `Column` | - | `Columns.md` |
+| `View/Store/Commands` | `Command` | - | `Commands.md` |
 | `View/Store/Compositions` | `Composition` | - | `Compositions.md` |
 | `View/Store/Concepts` | `Concept` | - | `Concepts.md` |
+| `View/Store/Conditions` | `Condition` | - | `Conditions.md` |
 | `View/Store/Connections` | `Connection` | - | `Connections.md` |
 | `View/Store/Constraint` | `Constraint` | - | `Constraint.md` |
 | `View/Store/Consumers` | `Consumer` | - | `Consumers.md` |
@@ -36,11 +41,14 @@ digest: `14e59c21710b71f7c07e277ab5568f21299f8ae43fcab9a587e37d84197bf13c`
 | `View/Store/HostOverrides` | `Host_Override` | - | `HostOverrides.md` |
 | `View/Store/HostProviders` | `Host_Provider` | - | `HostProviders.md` |
 | `View/Store/HostSubstitutions` | `Host_Substitution` | - | `HostSubstitutions.md` |
+| `View/Store/HostTemplates` | `HostTemplate` | - | `HostTemplates.md` |
 | `View/Store/Hosts` | `Host` | - | `Hosts.md` |
 | `View/Store/Indexes` | `Index` | - | `Indexes.md` |
 | `View/Store/Keybindings` | `Keybinding` | - | `Keybindings.md` |
 | `View/Store/Listeners` | `Listener` | - | `Listeners.md` |
 | `View/Store/Locks` | `Lock` | - | `Locks.md` |
+| `View/Store/Machines` | `Machine` | - | `Machines.md` |
+| `View/Store/Manifests` | `Manifest` | - | `Manifests.md` |
 | `View/Store/Mechanisms` | `Mechanism` | - | `Mechanisms.md` |
 | `View/Store/Menus` | `Menu` | - | `Menus.md` |
 | `View/Store/Mined` | `Mined` | - | `Mined.md` |
@@ -52,8 +60,12 @@ digest: `14e59c21710b71f7c07e277ab5568f21299f8ae43fcab9a587e37d84197bf13c`
 | `View/Store/Position` | `Position` | - | `Position.md` |
 | `View/Store/Probes` | `Probe` | - | `Probes.md` |
 | `View/Store/Providers` | `Provider` | - | `Providers.md` |
+| `View/Store/Proxies` | `Proxy` | - | `Proxies.md` |
+| `View/Store/Rails` | `Rail` | - | `Rails.md` |
+| `View/Store/Reducers` | `Reducer` | - | `Reducers.md` |
 | `View/Store/References` | `Reference` | - | `References.md` |
 | `View/Store/Require` | `Require` | - | `Require.md` |
+| `View/Store/Requirement` | `Requirement` | - | `Requirement.md` |
 | `View/Store/Rounds` | `Round` | - | `Rounds.md` |
 | `View/Store/Routes` | `Route` | - | `Routes.md` |
 | `View/Store/Rules` | `Rule` | - | `Rules.md` |
@@ -61,17 +73,22 @@ digest: `14e59c21710b71f7c07e277ab5568f21299f8ae43fcab9a587e37d84197bf13c`
 | `View/Store/S2Flows` | `S2Flow` | - | `S2Flows.md` |
 | `View/Store/S2Invocations` | `S2Invocation` | - | `S2Invocations.md` |
 | `View/Store/S2Links` | `S2Link` | - | `S2Links.md` |
+| `View/Store/S2Policies` | `S2Policy` | - | `S2Policies.md` |
 | `View/Store/S2Sequences` | `S2Sequence` | - | `S2Sequences.md` |
 | `View/Store/S2Shapes` | `S2Shape` | - | `S2Shapes.md` |
 | `View/Store/Schedules` | `Schedule` | - | `Schedules.md` |
+| `View/Store/Schemas` | `Schema` | - | `Schemas.md` |
 | `View/Store/Selections` | `Selection` | - | `Selections.md` |
+| `View/Store/Services` | `Service` | - | `Services.md` |
 | `View/Store/Sessions` | `Session` | - | `Sessions.md` |
 | `View/Store/StateFamilies` | `StateFamily` | - | `StateFamilies.md` |
 | `View/Store/States` | `State` | - | `States.md` |
+| `View/Store/Subscriptions` | `Subscription` | - | `Subscriptions.md` |
 | `View/Store/Substitutions` | `Substitution` | - | `Substitutions.md` |
 | `View/Store/Surfaces` | `Surface` | - | `Surfaces.md` |
 | `View/Store/Terminals` | `Terminal` | - | `Terminals.md` |
 | `View/Store/Tools` | `Tool` | - | `Tools.md` |
+| `View/Store/Transition` | `Transition` | - | `Transition.md` |
 | `View/Store/Transitions` | `Transition` | - | `Transitions.md` |
 | `View/Store/Trees` | `Tree` | - | `Trees.md` |
 | `View/Store/Turns` | `Turn` | - | `Turns.md` |

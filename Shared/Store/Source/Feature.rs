@@ -14,7 +14,7 @@
 //! ## Why it exists
 //!
 //! A feature is more than a capability id: it names its owner, its reducer, its
-//! macro and its checks. The REPL and the gates read features from the store;
+//! macro and its checks. The Console and the gates read features from the store;
 //! the implementation stays in the Element.
 //!
 //! ## What it refuses
@@ -37,7 +37,7 @@ Family! {
 
 	Projection: "features",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Element: String,

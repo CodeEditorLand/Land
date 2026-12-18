@@ -32,7 +32,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable probe id (`Boot.Advance.Sent`, ...).
 		Id: String,
 

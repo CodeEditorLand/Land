@@ -34,7 +34,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The rail id (`Rail/Capability.TauriIPC`).
 		Rail: String,
 

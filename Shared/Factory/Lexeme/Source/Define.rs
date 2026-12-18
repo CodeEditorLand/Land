@@ -1,4 +1,4 @@
-//! # FactoryMacro::Define: compile a local `L!` block into a wrapper
+//! # Lexeme::Define: compile a local `L!` block into a wrapper
 //!
 //! ## What this is
 //!
@@ -8,7 +8,7 @@
 //! ## Why it exists
 //!
 //! The local macro name is derived from the block (`local V` -> `V!`); the
-//! wrapper forwards every invocation to `FactoryMacro::Local!`, which stamps
+//! wrapper forwards every invocation to `Lexeme::Local!`, which stamps
 //! call-site spans and expands through the same engine as `T!`.
 //!
 //! ## What it refuses
@@ -33,7 +33,7 @@ pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
 
 	if !Block.Local {
 		return Err(String::from(
-			"FactoryMacro::L! accepts only `L! { local ... }`; the shared \
+			"Lexeme::L! accepts only `L! { local ... }`; the shared \
 			 lexicon lives in Factory::Definition",
 		));
 	}
@@ -51,7 +51,7 @@ pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
 		#[allow(unused_macros)]
 		macro_rules! #Macro_Name {
 			( #Dollar ( #Dollar #Tokens : tt ) * ) => {
-				::FactoryMacro::Local!( #Macro_Name , #Dollar ( #Dollar #Tokens ) * )
+				::Lexeme::Local!( #Macro_Name , #Dollar ( #Dollar #Tokens ) * )
 			};
 		}
 	})

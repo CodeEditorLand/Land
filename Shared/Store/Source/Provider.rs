@@ -37,7 +37,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Canonical key `Plane/Channel/Method` (method may be empty).
 		Id: String,
 

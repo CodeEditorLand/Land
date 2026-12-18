@@ -2,7 +2,7 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use Materia::{
+use Composite::{
 	Assembly,
 	Catalogue::Division,
 	Coordinate::Coordinate,
@@ -41,19 +41,19 @@ fn Assembly_Text_Round_Trips() {
 #[test]
 fn Providers_Qualify_And_Round_Trip() {
 	let Qualification =
-		Materia::Qualification::New("Notation/Seal", "receipt:42");
+		Composite::Qualification::New("Notation/Seal", "receipt:42");
 
 	Qualification.Check().unwrap();
 
 	assert_eq!(
-		Materia::Qualification::Parse(&Qualification.Text()),
+		Composite::Qualification::Parse(&Qualification.Text()),
 		Some(Qualification.clone())
 	);
 
-	let Provider = Materia::Provider::New(
+	let Provider = Composite::Provider::New(
 		"SealProvider",
 		"Notation/Seal",
-		"Land::Materia::Seal",
+		"Land::Composite::Seal",
 		Qualification,
 	);
 
@@ -61,14 +61,14 @@ fn Providers_Qualify_And_Round_Trip() {
 
 	assert!(Provider.Is_Qualified());
 
-	let Parsed = Materia::Provider::Parse(&Provider.Text()).expect("parse");
+	let Parsed = Composite::Provider::Parse(&Provider.Text()).expect("parse");
 
 	assert_eq!(Parsed, Provider);
 
-	Materia::Providers_Qualified(&[Provider.clone()]).unwrap();
+	Composite::Providers_Qualified(&[Provider.clone()]).unwrap();
 
 	assert!(
-		Materia::Providers_Qualified(&[Provider.clone(), Provider]).is_err()
+		Composite::Providers_Qualified(&[Provider.clone(), Provider]).is_err()
 	);
 }
 
@@ -95,20 +95,20 @@ fn From_Materials_Builds_Declaration() {
 
 	assert!(A.Check().is_ok());
 
-	assert_eq!(Materia::Addresses(&Materials).len(), 1);
+	assert_eq!(Composite::Addresses(&Materials).len(), 1);
 }
 
 #[test]
 fn Native_Traits_Are_Pure() {
-	use Materia::Native::{Clock, Empty_Environment, Environment, Fixed_Clock};
+	use Composite::Native::{Clock, Empty_Environment, Environment, Fixed_Clock};
 
 	assert_eq!(Fixed_Clock(42).Now(), 42);
 
 	assert_eq!(Empty_Environment.Get("missing"), None);
 
-	let Empty = Materia::Empty;
+	let Empty = Composite::Empty;
 
-	assert_eq!(Materia::Value_Provider::Provide(&Empty, "missing"), None);
+	assert_eq!(Composite::Value_Provider::Provide(&Empty, "missing"), None);
 }
 
 #[test]
@@ -179,20 +179,20 @@ fn Predicates_Compose() {
 
 #[test]
 fn Catalogue_Resolves_Every_Address() {
-	let Addresses = Materia::Catalogue::All_Addresses();
+	let Addresses = Composite::Catalogue::All_Addresses();
 
 	assert_eq!(Addresses.len(), 48);
 
-	assert_eq!(Materia::Catalogue::Count(), 48);
+	assert_eq!(Composite::Catalogue::Count(), 48);
 
 	for Address in &Addresses {
-		assert!(Materia::Catalogue::Has(Address));
+		assert!(Composite::Catalogue::Has(Address));
 
-		assert!(Materia::Catalogue::Resolve(Address).is_some());
+		assert!(Composite::Catalogue::Resolve(Address).is_some());
 	}
 
 	let Division =
-		Materia::Catalogue::Division::Find("Archive").expect("division");
+		Composite::Catalogue::Division::Find("Archive").expect("division");
 
 	assert_eq!(Division.Number(), "03");
 
@@ -203,20 +203,20 @@ fn Catalogue_Resolves_Every_Address() {
 	assert!(Division.Has_Operation(Division.Operations()[0]));
 
 	assert!(
-		Materia::Catalogue::Address(Division, Division.Operations()[0])
+		Composite::Catalogue::Address(Division, Division.Operations()[0])
 			.is_some()
 	);
 
-	assert_eq!(Materia::Catalogue::Division::From_Number("03"), Some(Division));
+	assert_eq!(Composite::Catalogue::Division::From_Number("03"), Some(Division));
 
-	assert_eq!(Materia::Catalogue::Division::From_Number("99"), None);
+	assert_eq!(Composite::Catalogue::Division::From_Number("99"), None);
 }
 
 #[test]
 fn Levels_Count_Depth() {
-	assert_eq!(Level::Materia.Depth(), 0);
+	assert_eq!(Level::Composite.Depth(), 0);
 
-	assert!(Level::Assemblies.Depth() > Level::Materia.Depth());
+	assert!(Level::Assemblies.Depth() > Level::Composite.Depth());
 
 	assert!(Level::Products.Depth() > Level::Application.Depth());
 }

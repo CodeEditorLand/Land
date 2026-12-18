@@ -1,12 +1,12 @@
-//! # Backplane: the FPGA-like connective substrate
+//! # Connective: the FPGA-like connective substrate
 //!
 //! ## What this is
 //!
-//! The typed graph shared by Factory, Store, Materia assemblies and the build
+//! The typed graph shared by Factory, Store, Composite assemblies and the build
 //! shim: `Node` is a material, provider, operation, assembly, cell, rail,
 //! report, evidence, machine, cue, guard, activation, invocation, receipt,
 //! parameter, binding, check, capability, composition, route or manifest;
-//! `Connection` is a typed edge between two nodes; `Backplane` is the folded,
+//! `Connection` is a typed edge between two nodes; `Connective` is the folded,
 //! canonical graph with one stable digest.
 //!
 //! A `Cell` is the FPGA-like unit: typed `Port`s, `Attribute`s, a `Body` and
@@ -448,7 +448,7 @@ pub fn Assembly_Graph(
 	Provides:&[String],
 
 	Providers:&[(String, String)],
-) -> Result<Backplane, Fold_Error> {
+) -> Result<Connective, Fold_Error> {
 	let mut Nodes = vec![Node::Assembly(Assembly.to_string())];
 
 	let mut Connections = Vec::new();
@@ -499,13 +499,13 @@ pub fn Assembly_Graph(
 		));
 	}
 
-	Backplane::Fold(Nodes, Connections)
+	Connective::Fold(Nodes, Connections)
 }
 
 /// The folded graph: unique sorted nodes, unique sorted connections and one
 /// stable digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Backplane {
+pub struct Connective {
 	/// Every node, sorted by canonical key.
 	pub Nodes:Vec<Node>,
 
@@ -516,7 +516,7 @@ pub struct Backplane {
 	pub Digest:Digest,
 }
 
-impl Backplane {
+impl Connective {
 	/// Build and fold a graph. Order of inputs does not change the output.
 	pub fn Fold(
 		Nodes:Vec<Node>,
@@ -1219,7 +1219,7 @@ fn Canonical(Nodes:&[Node], Connections:&[Connection]) -> String {
 }
 
 /// SHA-256 of canonical text as lowercase hex.
-pub fn Digest_Of(Text:&str) -> Digest { Materia::Seal::Digest_Of(Text) }
+pub fn Digest_Of(Text:&str) -> Digest { Composite::Seal::Digest_Of(Text) }
 
 /// Find a cycle in the directed graph using a three-colour DFS.
 fn Find_Cycle(Nodes:&[Node], Connections:&[Connection]) -> Option<Vec<String>> {
@@ -1682,8 +1682,8 @@ macro_rules! Refused {
 	}};
 }
 
-/// Declare one Element's Materia assembly: its materials, requires/provides
-/// keys, and the folded Backplane graph. One macro keeps every Element's
+/// Declare one Element's Composite assembly: its materials, requires/provides
+/// keys, and the folded Connective graph. One macro keeps every Element's
 /// assembly file to its declaration instead of a copy of the same functions.
 #[macro_export]
 macro_rules! Element_Assembly {
@@ -1698,20 +1698,20 @@ macro_rules! Element_Assembly {
 		Provides: [ $($Provide:literal),* $(,)? ] $(,)?
 	) => {
 		/// The materials this Element implements.
-		pub fn Materials() -> Vec<::Materia::Material> {
+		pub fn Materials() -> Vec<::Composite::Material> {
 			$(
 				const _: () = assert!(
-					::Materia::Catalogue::Division::$Division.Valid_Operation($Operation),
+					::Composite::Catalogue::Division::$Division.Valid_Operation($Operation),
 
 					"material Operation is outside its Division"
 				);
 			)*
 
 			vec![
-				$( ::Materia::Material::New(
+				$( ::Composite::Material::New(
 					$Material,
 
-					::Materia::Catalogue::Division::$Division,
+					::Composite::Catalogue::Division::$Division,
 
 					$Operation,
 
@@ -1724,12 +1724,12 @@ macro_rules! Element_Assembly {
 
 		/// The Division/Operation address of each material.
 		pub fn Addresses() -> Vec<String> {
-			::Materia::Addresses(&Materials())
+			::Composite::Addresses(&Materials())
 		}
 
 		/// One qualified provider per material: the Element's own implementation
 		/// of each Division/Operation it declares.
-		pub fn Providers() -> Vec<::Materia::Provider> {
+		pub fn Providers() -> Vec<::Composite::Provider> {
 			let Element = $Name;
 
 			Materials()
@@ -1739,22 +1739,22 @@ macro_rules! Element_Assembly {
 
 					let Evidence = format!("material:{}", Each.Digest());
 
-					Some(::Materia::Provider::New(
+					Some(::Composite::Provider::New(
 						&format!("{Element}.{}", Each.Name),
 
 						&Address,
 
 						&format!("{Element}::{}", Each.Name),
 
-						::Materia::Qualification::New(&Address, &Evidence),
+						::Composite::Qualification::New(&Address, &Evidence),
 					))
 				})
 				.collect()
 		}
 
 		/// The Element's assembly over its materials.
-		pub fn Declaration() -> ::Materia::Assembly {
-			::Materia::Assembly::From_Materials(
+		pub fn Declaration() -> ::Composite::Assembly {
+			::Composite::Assembly::From_Materials(
 				$Name,
 
 				&Materials(),
@@ -1765,8 +1765,8 @@ macro_rules! Element_Assembly {
 			)
 		}
 
-		/// Fold the assembly into a Backplane graph and validate it.
-		pub fn Graph() -> Result<$crate::Backplane, String> {
+		/// Fold the assembly into a Connective graph and validate it.
+		pub fn Graph() -> Result<$crate::Connective, String> {
 			let Declaration = Declaration();
 
 			let Materials = Materials();
@@ -1820,14 +1820,14 @@ macro_rules! Element_Assembly_Test {
 
 			let Declaration = $Crate::Assembly::Declaration();
 
-			let Root = ::Backplane::Node::Assembly($Name.to_string());
+			let Root = ::Connective::Node::Assembly($Name.to_string());
 
 			let Closed = Graph.Closure(&Root);
 
 			for Each in &Declaration.Materials {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &::Backplane::Node::Material(Each.clone())
+						One == &::Connective::Node::Material(Each.clone())
 					}),
 					"material `{Each}` is in the closure"
 				);
@@ -1836,7 +1836,7 @@ macro_rules! Element_Assembly_Test {
 			for Each in &Declaration.Provides {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &::Backplane::Node::Provider(Each.clone())
+						One == &::Connective::Node::Provider(Each.clone())
 					}),
 					"provider `{Each}` is in the closure"
 				);
@@ -1845,7 +1845,7 @@ macro_rules! Element_Assembly_Test {
 			for Each in &$Crate::Assembly::Providers() {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &::Backplane::Node::Provider(Each.Name.clone())
+						One == &::Connective::Node::Provider(Each.Name.clone())
 					}),
 					"material provider `{}` is in the closure",
 					Each.Name

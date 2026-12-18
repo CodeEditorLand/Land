@@ -32,7 +32,7 @@ Family! {
 
 	Projection: "factkinds",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Node: String,

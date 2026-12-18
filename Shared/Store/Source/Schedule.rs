@@ -17,7 +17,7 @@
 //! Schedule tables bind a table row to a reducer or procedure that fires at a
 //! time. Land had no such row: periodic work lived outside the store. A row
 //! here makes a timed trigger a fact, visible to `Check`, `Keys`, projections
-//! and the REPL, and runnable by whichever driver owns the clock.
+//! and the Console, and runnable by whichever driver owns the clock.
 //!
 //! ## What it refuses
 //!
@@ -41,7 +41,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The trigger id.
 		Id: String,
 

@@ -36,7 +36,7 @@ Family! {
 
 	Projection: "compositions",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Capabilities: Vec<String>,

@@ -6,7 +6,7 @@ use std::path::Path;
 
 #[test]
 fn rust_file_summarises_items_and_imports() {
-	let Summary = Syntax::Rust::Fn(
+	let Summary = Syntactic::Rust::Fn(
 		r#"
 use std::fmt;
 
@@ -53,7 +53,7 @@ impl Beta { fn Zeta(&self) {} }
 
 #[test]
 fn typescript_file_summarises_declarations() {
-	let Summary = Syntax::TypeScript::Fn(
+	let Summary = Syntactic::TypeScript::Fn(
 		r#"
 import { a } from "./a";
 
@@ -82,9 +82,9 @@ const Gamma = 1;
 
 #[test]
 fn a_file_that_does_not_parse_is_refused() {
-	let Fault = Syntax::Rust::Fn("fn broken( {").unwrap_err();
+	let Fault = Syntactic::Rust::Fn("fn broken( {").unwrap_err();
 
-	assert!(matches!(Fault, Syntax::Fault::Parse(_)), "got {Fault:?}");
+	assert!(matches!(Fault, Syntactic::Fault::Parse(_)), "got {Fault:?}");
 }
 
 #[test]
@@ -94,18 +94,18 @@ fn an_unknown_extension_is_refused_by_name() {
 
 	std::fs::write(&At, "whatever").expect("write");
 
-	let Fault = Syntax::Fn(Path::new(&At)).unwrap_err();
+	let Fault = Syntactic::Fn(Path::new(&At)).unwrap_err();
 
 	let _ = std::fs::remove_file(&At);
 
-	assert_eq!(Fault, Syntax::Fault::Unknown(String::from("zzz")));
+	assert_eq!(Fault, Syntactic::Fault::Unknown(String::from("zzz")));
 }
 
 #[test]
 fn an_absent_file_is_refused_before_the_parser() {
-	let Fault = Syntax::Fn(Path::new("/definitely/not/here.rs")).unwrap_err();
+	let Fault = Syntactic::Fn(Path::new("/definitely/not/here.rs")).unwrap_err();
 
-	assert!(matches!(Fault, Syntax::Fault::Missing(_)), "got {Fault:?}");
+	assert!(matches!(Fault, Syntactic::Fault::Missing(_)), "got {Fault:?}");
 }
 
 #[test]
@@ -133,7 +133,7 @@ fn one_real_element_parses() {
 	let mut Imports = 0usize;
 
 	for Each in &Files {
-		let Summary = Syntax::Fn(Each)
+		let Summary = Syntactic::Fn(Each)
 			.unwrap_or_else(|Why| panic!("{}: {Why:?}", Each.display()));
 
 		assert_eq!(Summary.Language, "Rust");

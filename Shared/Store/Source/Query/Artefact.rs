@@ -26,7 +26,7 @@ use crate::Publish::Published;
 pub fn All(
 	Database:&dyn super::Database::DB,
 
-	Input:super::Tables::Struct,
+	Input:super::Table::Struct,
 ) -> Vec<Published> {
 	let mut Rows = Input.Artefacts(Database).clone();
 
@@ -40,7 +40,7 @@ pub fn All(
 pub fn One(
 	Database:&dyn super::Database::DB,
 
-	Input:super::Tables::Struct,
+	Input:super::Table::Struct,
 
 	Element:String,
 

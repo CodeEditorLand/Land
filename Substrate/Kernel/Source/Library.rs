@@ -5,6 +5,14 @@
 //! - `Identity`: digests (`Digest_Of`, `Digest`, `Verify`), canonical text
 //!   (`Canonical`) and the validation checks (`Require`, `One_Of`, `Sealed`).
 //! - `Fix`: the bounded fixed-point driver (`Fix`, `Fix_Error`).
+//! - `Group`: a counted group of values (`Group`); plural names are not a type
+//!   - a group is `Group<T>`.
+//! - `Carried`: an identity carried with its item (`Carried<Identity, Item>`).
+//! - `Lens`: a typed getter/setter pair over a part of a whole (`Lens<Whole, Part>`).
+//! - `Refusal`: a typed refusal (`Refusal`) with a stable `Kind` and detail.
+//! - `Position`: a zero-based position in a sequence (`Position`).
+//! - `Shape`: the arity shape of a value (`Empty`, `One`, `Many(Count)`).
+//! - `Container`: zero or one owned value (`Empty`, `Full(Value)`).
 //! - Every substrate MAY depend on `Kernel`; `Kernel` MUST NOT depend on a
 //!   substrate, a product, a store or an Element.
 //! - `Kernel` MUST stay free of I/O, redb, Tauri, syn/OXC and proc-macro
@@ -12,12 +20,19 @@
 //!
 //! ## Limits
 //!
-//! - Declaration file: `Identity` and `Fix` own the behaviour and their
-//!   refusals; `Shape`/`Position`/`Container`/`Lens` and `Refusal` are not yet
-//!   extracted.
+//! - Declaration file: `Identity`, `Fix`, `Group`, `Carried`, `Lens`,
+//!   `Refusal`, `Position`, `Shape` and `Container` own the behaviour and
+//!   their refusals; all planned Kernel names are extracted.
 //! - No product, store, Element or author names; no runtime services.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
+pub mod Carried;
+pub mod Container;
 pub mod Fix;
+pub mod Group;
 pub mod Identity;
+pub mod Lens;
+pub mod Position;
+pub mod Refusal;
+pub mod Shape;

@@ -32,7 +32,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The indexed table.
 		Table: String,
 

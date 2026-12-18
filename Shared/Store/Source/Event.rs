@@ -28,7 +28,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		Service: String,
 
 		Name: String,

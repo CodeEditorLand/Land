@@ -22,7 +22,7 @@
 //!
 //! The expansion engine lives in `Lexicon`; this crate is the shared instance,
 //! the generic surface and the file rewrite. A proc-macro face lives in
-//! `Factory/Macro`; Cargo-driven code generation is `Build`/`Tree`.
+//! `Factory/Lexeme`; Cargo-driven code generation is `Build`/`Tree`.
 //!
 //! ## Why it exists
 //!

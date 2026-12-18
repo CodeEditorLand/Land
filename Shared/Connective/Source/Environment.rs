@@ -1,4 +1,4 @@
-//! # Backplane::Environment: one reader for `.env.Land*`
+//! # Connective::Environment: one reader for `.env.Land*`
 //!
 //! ## What this is
 //!
@@ -128,7 +128,7 @@ pub fn Prewarm_Rows(
 /// Render the generated `Environment.rs` module text for the resolved rows:
 /// `ALL`, `Get`, `Resolve` (recursive over `${Key}` / `$Key` references, env
 /// first then the table at each level, depth-guarded at 16) and `Tiers`. The
-/// body is tokens rendered through `Backplane::Build::Render` (`quote!` +
+/// body is tokens rendered through `Connective::Build::Render` (`quote!` +
 /// `prettyplease`), never string concatenation.
 pub fn Prewarm_Text(
 	Environment:&BTreeMap<String, String>,

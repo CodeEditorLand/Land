@@ -2,7 +2,7 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use Backplane::Regime;
+use Connective::Regime;
 
 #[test]
 fn Every_Declared_Token_Is_Known() {

@@ -12,7 +12,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 Lexicon = { path = "../Lexicon" }
-Backplane = { workspace = true }
+Connective = { workspace = true }
 Report = { workspace = true }
 proc-macro2 = { workspace = true }
 bbtree = { workspace = true }

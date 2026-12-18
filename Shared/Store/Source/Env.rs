@@ -30,7 +30,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		Key: String,
 
 		Profiles: Vec<String>,

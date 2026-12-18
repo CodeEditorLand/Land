@@ -29,4 +29,4 @@ pub mod Cfg;
 
 pub mod Database;
 
-pub mod Tables;
+pub mod Table;

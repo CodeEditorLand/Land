@@ -1,4 +1,4 @@
-//! # REPL: the shared REPL capability
+//! # Console: the shared Console capability
 
 #![allow(
 	non_snake_case,
@@ -10,16 +10,16 @@
 )]
 //! ## What this is
 //!
-//! The capability below every Element that the REPL (and any Element that
+//! The capability below every Element that the Console (and any Element that
 //! includes this crate) uses: the OTLP trace/log pipe and the session cursor
 //! shared by the live surface.
 //!
 //! ## Why it exists
 //!
-//! The telemetry pipe started inside `Maintain`'s REPL. Moving it here means
+//! The telemetry pipe started inside `Maintain`'s Console. Moving it here means
 //! every Element reaches the same pipe through a normal Cargo dependency
-//! (`REPL = { path = "../../Shared/REPL" }`), while the live prompt
-//! (`telemetry on|off|status`) stays in the REPL alone.
+//! (`Console = { path = "../../Shared/Console" }`), while the live prompt
+//! (`telemetry on|off|status`) stays in the Console alone.
 //!
 //! ## What it refuses
 //!
@@ -31,4 +31,4 @@ pub mod Template;
 pub mod Telemetry;
 
 #[cfg(test)]
-mod Tests;
+mod Test;

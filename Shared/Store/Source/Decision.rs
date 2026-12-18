@@ -25,7 +25,7 @@ Family! {
 
 	Projection: "decisions",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Subject: String,

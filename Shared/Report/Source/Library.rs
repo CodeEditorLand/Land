@@ -2,7 +2,7 @@
 //!
 //! ## What this is
 //!
-//! The neutral record vocabulary shared by Maintain, the Backplane, Factory
+//! The neutral record vocabulary shared by Maintain, the Connective, Factory
 //! expansion reports and development telemetry. One enum names every record a
 //! verb or build step may emit, and `Join` / `Clean` / `Text` / `Nested` /
 //! `Refused` render one line without a format string at the call site.
@@ -86,7 +86,7 @@ pub enum Word {
 
 	Section,
 
-	// Backplane, build and error vocabulary.
+	// Connective, build and error vocabulary.
 	Error,
 
 	Cause,

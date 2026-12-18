@@ -37,7 +37,7 @@ Family! {
 
 	Visibility: Internal,
 
-	Fields {
+	Field {
 		Id: String,
 
 		Procedure: String,

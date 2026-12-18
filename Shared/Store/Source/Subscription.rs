@@ -32,7 +32,7 @@ Family! {
 
 	Projection: "subscriptions",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Rail: String,
@@ -88,19 +88,19 @@ fn Defaults_Decl() -> Vec<Type> {
 			"cfg:CommandRelay",
 			"Capability/CommandRelay",
 			"Cfg",
-			&Backplane::Cfg::Capability_Flag("CommandRelay"),
+			&Connective::Cfg::Capability_Flag("CommandRelay"),
 		),
 		Row(
 			"cfg:Window",
 			"Capability/Window",
 			"Cfg",
-			&Backplane::Cfg::Capability_Flag("Window"),
+			&Connective::Cfg::Capability_Flag("Window"),
 		),
 		Row(
 			"cfg:DocumentService",
 			"Capability/DocumentService",
 			"Cfg",
-			&Backplane::Cfg::Capability_Flag("DocumentService"),
+			&Connective::Cfg::Capability_Flag("DocumentService"),
 		),
 		Row(
 			"projection:Rails",
@@ -133,7 +133,7 @@ pub fn Derive(Capabilities:&[crate::Capability::Type]) -> Vec<Type> {
 			Id,
 			Rail:format!("Capability/{}", Cap.Id),
 			Consumer:String::from("Cfg"),
-			Detail:Backplane::Cfg::Capability_Name(&Cap.Feature),
+			Detail:Connective::Cfg::Capability_Name(&Cap.Feature),
 		});
 	}
 

@@ -1,4 +1,4 @@
-//! # Syntax::Rust: a Rust file, read as a tree
+//! # Syntactic::Rust: a Rust file, read as a tree
 //!
 //! ## What this is
 //!

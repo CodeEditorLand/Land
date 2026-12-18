@@ -1,4 +1,4 @@
-//! Tests for `Dev`.
+//! Tests for `Pulse`.
 //!
 //! A ring keeps a bounded window, drops the oldest entry when full and
 //! cleans fields before storing them; watches select by word and substring;
@@ -13,7 +13,7 @@
 	unused_variables
 )]
 
-use Dev::{Capture, Entry, Null, Ring, Span, Watch};
+use Pulse::{Capture, Entry, Null, Ring, Span, Watch};
 use Report::Word;
 
 #[test]
@@ -75,17 +75,17 @@ fn Capture_Trait_Writes_Through() {
 
 #[test]
 fn Process_Plane_Captures_And_Drains() {
-	let _ = Dev::Drained();
+	let _ = Pulse::Drained();
 
-	Dev::Capture(Word::Note, &["one\ttwo"]);
+	Pulse::Capture(Word::Note, &["one\ttwo"]);
 
-	let Drained = Dev::Drained();
+	let Drained = Pulse::Drained();
 
 	assert_eq!(Drained.len(), 1);
 
 	assert_eq!(Drained[0].Fields, vec!["one two".to_string()]);
 
-	assert!(Dev::Drained().is_empty());
+	assert!(Pulse::Drained().is_empty());
 }
 
 #[test]

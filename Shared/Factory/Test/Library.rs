@@ -215,7 +215,7 @@ fn then_pipe_form_expands() {
 fn local_lexeme_expands() {
 	let Local = Factory::Local::Fn(
 		r#"
-use FactoryMacro::L;
+use Lexeme::L;
 
 L! {
 	local V
@@ -262,7 +262,7 @@ fn f(Parameter:&serde_json::Value) -> &str {
 fn local_lexeme_inherits_shared_shapes() {
 	let Local = Factory::Local::Fn(
 		r#"
-use FactoryMacro::L;
+use Lexeme::L;
 
 L! {
 	local V
@@ -362,7 +362,7 @@ fn wrong_arity_is_refused() {
 #[test]
 fn s2_lexicon_authored_only_in_factory() {
 	let Local = Factory::Local::Fn(r#"
-use FactoryMacro::L;
+use Lexeme::L;
 
 L! {
 	local V
@@ -498,7 +498,7 @@ fn local_loader_finds_named_table() {
 
 	std::fs::write(
 		&Source,
-		r#"use FactoryMacro::L;
+		r#"use Lexeme::L;
 L! {
 	local V
 	shape Twice(Value) = quote { (#Value) * 2 };
@@ -568,11 +568,11 @@ fn nested_lexeme_expands_to_fixpoint() {
 #[test]
 fn qualified_lexeme_path_expands() {
 	let Out =
-		Expand_Only(r#"fn f() -> i32 { FactoryMacro::T!(Or(Some(1), 0)) }"#);
+		Expand_Only(r#"fn f() -> i32 { Lexeme::T!(Or(Some(1), 0)) }"#);
 
 	assert!(!Out.contains("T!("), "{Out}");
 
-	assert!(!Out.contains("FactoryMacro"), "{Out}");
+	assert!(!Out.contains("Lexeme"), "{Out}");
 
 	assert!(Has(&Out, "(Some(1)).unwrap_or(0)"), "{Out}");
 }

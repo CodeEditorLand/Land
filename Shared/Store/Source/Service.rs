@@ -59,7 +59,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// The decorator id the container resolves, e.g. `terminalService`.
 		Id: String,
 

@@ -1,14 +1,14 @@
-//! # Store::Requirements: what is required of the store itself
+//! # Store::Spec: what is required of the store itself
 //!
 //! ## What this is
 //!
 //! The store's own requirement declaration: the invariants a consumer relies
 //! on, each with the gate that decides it, projected to
-//! `Shared/Store/Model/Requirements.md`.
+//! `Shared/Store/Model/Requirement.md`.
 //!
 //! ## Why it exists
 //!
-//! Requirements are not only for Element projections. The helper crates and the
+//! A requirement is not only for Element projections. The helper crates and the
 //! build system are dog-fooded by the same loop: a declared requirement, a
 //! named gate, a receipt - so what is required of the helpers is a procedural
 //! log too, not folklore.
@@ -38,7 +38,7 @@ pub struct Spec {
 }
 
 /// The store's requirements, each gated by a real test or check.
-pub const Specs:&[Spec] = &[
+pub const All:&[Spec] = &[
 	Spec {
 		Id:"Service_Roundtrip",
 
@@ -181,9 +181,8 @@ pub const Specs:&[Spec] = &[
 ];
 
 /// The requirement records for this declaration.
-pub fn Records() -> Vec<Requirement::Type> {
-	Specs
-		.iter()
+pub fn Record() -> Vec<Requirement::Type> {
+	All.iter()
 		.map(|Each| {
 			Requirement::Type {
 				Element:String::from("Store"),
@@ -198,7 +197,7 @@ pub fn Records() -> Vec<Requirement::Type> {
 
 				Gate:Each.Gate.to_string(),
 
-				Source:String::from("plan:Store:Requirements"),
+				Source:String::from("plan:Store:Requirement"),
 
 				Status:String::from("Declared"),
 			}
@@ -206,13 +205,13 @@ pub fn Records() -> Vec<Requirement::Type> {
 		.collect()
 }
 
-/// Render and write `Shared/Store/Model/Requirements.md`.
+/// Render and write `Shared/Store/Model/Requirement.md`.
 pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
-	let Rows = Records();
+	let Rows = Record();
 
 	Model::Write(
 		CrateDir,
-		"Requirements.md",
-		&Model::Requirements("Store", Revision, &Rows),
+		"Requirement.md",
+		&Model::Requirement("Store", Revision, &Rows),
 	)
 }

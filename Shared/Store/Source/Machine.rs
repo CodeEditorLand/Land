@@ -33,7 +33,7 @@ Family! {
 
 	Projection: "machines",
 
-	Fields {
+	Field {
 		Machine: String,
 
 		From: String,

@@ -1,4 +1,4 @@
-//! # Facts: derived facts as Rust realisations
+//! # Fact: derived facts as Rust realisations
 //!
 //! ## What this is
 //!
@@ -35,7 +35,7 @@ use syn::LitStr;
 /// Expand the derived service identifiers into Rust.
 ///
 /// ```ignore
-/// Facts::Services! { "../../Target/Knowledge.redb" }
+/// Fact::Services! { "../../Target/Knowledge.redb" }
 /// ```
 ///
 /// Expands to `pub const Services:&[&str]` and `pub fn Known(Id:&str) -> bool`.
@@ -93,19 +93,19 @@ fn Locate(Path:&str) -> Result<std::path::PathBuf, String> {
 mod Requirements_Test {
 	use std::path::Path;
 
-	/// What is required of the Facts macros, each with the gate that decides
+	/// What is required of the Fact macros, each with the gate that decides
 	/// it.
 	const Specs:&[(&str, &str, &str, &str, &str)] = &[
 		(
 			"Services_Expand",
-			"Shared/Facts::Services",
+			"Shared/Fact::Services",
 			"Expands_From_Snapshot",
 			"const Services + Known from the Service table",
-			"cargo test -p Rest --test Facts",
+			"cargo test -p Rest --test Fact",
 		),
 		(
 			"Snapshot_Once",
-			"Shared/Facts",
+			"Shared/Fact",
 			"Reads_One_Snapshot",
 			"Store::Snapshot::Load, not per-table opens",
 			"cargo test -p Store",
@@ -117,7 +117,7 @@ mod Requirements_Test {
 			Specs
 				|> Mapped(|(Id, Subject, Predicate, Expected, Gate)| {
 					Store::Requirement::Type {
-						Element:String::from("Facts"),
+						Element:String::from("Fact"),
 
 						Id:Id.to_string(),
 
@@ -129,7 +129,7 @@ mod Requirements_Test {
 
 						Gate:Gate.to_string(),
 
-						Source:String::from("plan:Facts:Requirements"),
+						Source:String::from("plan:Fact:Requirement"),
 
 						Status:String::from("Declared"),
 					}
@@ -143,12 +143,12 @@ mod Requirements_Test {
 
 		let Rows = Records();
 
-		let Text = Store::Model::Requirements("Facts", "working-tree", &Rows);
+		let Text = Store::Model::Requirement("Fact", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Requirements.md", &Text)
+		Store::Model::Write(CrateDir, "Requirement.md", &Text)
 			.expect("writes");
 
-		Store::Model::Gate(CrateDir, "Requirements.md", &Text)
+		Store::Model::Gate(CrateDir, "Requirement.md", &Text)
 			.expect("current");
 	}
 }

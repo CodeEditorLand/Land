@@ -1,4 +1,4 @@
-//! # REPLViewer: live web view of the REPL telemetry pipe
+//! # ConsoleViewer: live web view of the Console telemetry pipe
 //!
 //! ## What this is
 //!
@@ -9,7 +9,7 @@
 //!
 //! ## Why it exists
 //!
-//! The REPL emits one span and one log record per command. Watching them
+//! The Console emits one span and one log record per command. Watching them
 //! arrive as they are written shows each prompted command and its trace
 //! without a terminal or an external dashboard.
 //!
@@ -722,10 +722,10 @@ fn Render_Main(
 		"<section aria-label=\"Telemetry overview\" class=\"grid grid-cols-2 \
 		 lg:grid-cols-4 gap-gutter-xl py-gutter-sm\"><div class=\"flex \
 		 flex-col gap-gutter-xs\"><span class=\"font-mono text-mono-sm \
-		 text-light-on-surface-variant uppercase\">ACTIVE REPLS</span><span \
+		 text-light-on-surface-variant uppercase\">ACTIVE ConsoleS</span><span \
 		 class=\"font-headline text-headline-lg text-light-on-surface \
 		 tabular-nums\">{:02}</span><span class=\"font-mono text-mono-sm \
-		 text-light-on-surface-variant\">LAND-REPL \
+		 text-light-on-surface-variant\">LAND-Console \
 		 ··················</span></div>",
 		TotalSessions
 	));
@@ -775,14 +775,14 @@ fn Render_Main(
 	Stream.truncate(12);
 
 	Out.push_str(
-		"<section aria-label=\"Live REPL stream\" class=\"flex flex-col \
+		"<section aria-label=\"Live Console stream\" class=\"flex flex-col \
 		 gap-gutter-sm\">",
 	);
 
 	Out.push_str(&format!(
 		"<div class=\"flex items-center justify-between\"><h2 \
 		 class=\"font-headline text-headline-md text-light-on-surface \
-		 uppercase\">Live REPL Stream</h2><span class=\"font-mono \
+		 uppercase\">Live Console Stream</h2><span class=\"font-mono \
 		 text-mono-sm text-light-on-surface-variant tabular-nums\">TAIL -F · \
 		 {} COMMAND(S)</span></div><div class=\"border-2 \
 		 border-light-on-surface bg-light-surface p-gutter-lg flex flex-col \
@@ -868,10 +868,10 @@ fn Render_Main(
 	Out.push_str("</div></section>");
 
 	Out.push_str(
-		"<section aria-label=\"Live REPL terminals\" class=\"flex flex-col \
+		"<section aria-label=\"Live Console terminals\" class=\"flex flex-col \
 		 gap-gutter-lg\"><div class=\"flex items-center justify-between\"><h2 \
 		 class=\"font-headline text-headline-md text-light-on-surface \
-		 uppercase\">REPL Specimen Plates</h2><span class=\"font-mono \
+		 uppercase\">Console Specimen Plates</h2><span class=\"font-mono \
 		 text-mono-sm text-light-on-surface-variant tabular-nums\">INDEX 01-",
 	);
 
@@ -1091,9 +1091,9 @@ fn Render_Main(
 		None => {
 			Out.push_str(
 				"<div class=\"font-mono text-mono-sm \
-				 text-light-on-surface-variant\">Sessions appear when a REPL \
+				 text-light-on-surface-variant\">Sessions appear when a Console \
 				 emits telemetry (telemetry on) or another Element emits with \
-				 REPLTelemetry=on.</div>",
+				 ConsoleTelemetry=on.</div>",
 			)
 		},
 
@@ -1138,7 +1138,7 @@ fn Render_Main(
 			if Session.Root.is_some() {
 				Out.push_str(
 					"<span class=\"font-mono text-mono-sm uppercase\">ROOT \
-					 REPL.SESSION</span>",
+					 Console.SESSION</span>",
 				);
 			}
 
@@ -1543,7 +1543,7 @@ async fn home(cx:&Cx) -> Result<impl View> {
 			<head>
 				<meta charset="UTF-8" />
 				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-				<title>"Land REPL - live telemetry"</title>
+				<title>"Land Console - live telemetry"</title>
 				topcoat::runtime::script()
 
 				<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -1560,7 +1560,7 @@ async fn home(cx:&Cx) -> Result<impl View> {
 							<path d="M10 2V18M2 10H18" stroke="currentColor" stroke-width="1.5"></path>
 							<path d="M10 2A8 8 0 0 1 18 10H10V2Z" fill="currentColor"></path>
 						</svg>
-						<h1 class="font-headline text-headline-lg text-light-on-surface tracking-tight uppercase">"Land REPL - Live Telemetry"</h1>
+						<h1 class="font-headline text-headline-lg text-light-on-surface tracking-tight uppercase">"Land Console - Live Telemetry"</h1>
 						<div aria-hidden="true" class="hidden md:flex items-center gap-0.5 ml-gutter-sm">
 							<span class="w-2.5 h-3.5 bg-light-surface-container"></span>
 							<span class="w-2.5 h-3.5 bg-light-surface-container-high"></span>
@@ -1636,7 +1636,7 @@ async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
 
 		Err(Why) => {
 			eprintln!(
-				"REPLViewer: /v1/logs body is not JSON ({Why}); {} bytes, \
+				"ConsoleViewer: /v1/logs body is not JSON ({Why}); {} bytes, \
 				 prefix {:?}",
 				Body.len(),
 				String::from_utf8_lossy(&Body[..Body.len().min(24)])
@@ -1654,7 +1654,7 @@ async fn traces(cx:&Cx, Body:Bytes) -> Result<String> {
 
 		Err(Why) => {
 			eprintln!(
-				"REPLViewer: /v1/traces body is not JSON ({Why}); {} bytes, \
+				"ConsoleViewer: /v1/traces body is not JSON ({Why}); {} bytes, \
 				 prefix {:?}",
 				Body.len(),
 				String::from_utf8_lossy(&Body[..Body.len().min(24)])

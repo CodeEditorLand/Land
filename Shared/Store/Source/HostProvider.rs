@@ -39,7 +39,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable provider id (the host name, `Tauri`).
 		Id: String,
 

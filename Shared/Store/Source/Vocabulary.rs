@@ -38,7 +38,7 @@
 /// The mechanism ids the surface inventory enumerates.
 ///
 /// Used by: Store (`Mechanism` rows, `Surface` ids, inventory projections),
-/// Maintain (inventory projections), Rest (Facts collectors name the mechanism
+/// Maintain (inventory projections), Rest (Fact collectors name the mechanism
 /// they feed).
 pub mod Mechanism {
 	/// A `getChannel(name)` caller in the renderer main process.
@@ -48,7 +48,7 @@ pub mod Mechanism {
 
 	/// A `channel-registration('id', handler)` call registering a channel.
 	///
-	/// Used by: Store (Mechanism rows), Rest (`Facts::Channels` collector).
+	/// Used by: Store (Mechanism rows), Rest (`Fact::Channels` collector).
 	pub const Channel_Registration:&str = "channel-registration";
 
 	/// A main-process remote service declaration.
@@ -75,33 +75,33 @@ pub mod Mechanism {
 
 	/// A `createProxyIdentifier('MainThreadX')` declaration.
 	///
-	/// Used by: Store (Mechanism rows), Rest (`Facts::Proxies` collector).
+	/// Used by: Store (Mechanism rows), Rest (`Fact::Proxies` collector).
 	pub const Create_Proxy_Identifier:&str = "createProxyIdentifier";
 
 	/// A `registerCommand('id', handler)` call.
 	///
-	/// Used by: Store (Mechanism rows), Rest (`Facts::Commands` collector).
+	/// Used by: Store (Mechanism rows), Rest (`Fact::Commands` collector).
 	pub const Register_Command:&str = "registerCommand";
 
 	/// A `registerKeybindingRule({ id, key })` call.
 	///
-	/// Used by: Store (Mechanism rows), Rest (`Facts::Keybindings` collector).
+	/// Used by: Store (Mechanism rows), Rest (`Fact::Keybindings` collector).
 	pub const Register_Keybinding_Rule:&str = "registerKeybindingRule";
 
 	/// An `appendMenuItem`/`appendMenuItems` call.
 	///
-	/// Used by: Store (Mechanism rows), Rest (`Facts::Menus` collector).
+	/// Used by: Store (Mechanism rows), Rest (`Fact::Menus` collector).
 	pub const Append_Menu_Item:&str = "appendMenuItem";
 
 	/// A `registerExtensionPoint({ extensionPoint })` call.
 	///
-	/// Used by: Store (Mechanism rows), Rest (`Facts` extension point
+	/// Used by: Store (Mechanism rows), Rest (`Fact` extension point
 	/// collector).
 	pub const Register_Extension_Point:&str = "registerExtensionPoint";
 
 	/// A `service-decorator<T>('id')` declaration.
 	///
-	/// Used by: Store (Mechanism rows), Rest (`Facts::Services` collector).
+	/// Used by: Store (Mechanism rows), Rest (`Fact::Services` collector).
 	pub const Service_Decorator:&str = "service-decorator";
 
 	/// An extension manifest `contributes.*` contribution.
@@ -2926,7 +2926,7 @@ pub mod Status {
 
 /// The collector names the mechanism rows point at.
 ///
-/// Used by: Store (`Mechanism` rows), Rest (`Facts::*` collectors name the
+/// Used by: Store (`Mechanism` rows), Rest (`Fact::*` collectors name the
 /// mechanism they feed).
 pub mod Collector {
 	/// No collector reads this mechanism yet.
@@ -2934,27 +2934,27 @@ pub mod Collector {
 	/// Used by: Store (`Mechanism`).
 	pub const Pending:&str = "Pending";
 
-	/// The channel-registration collector (`Facts::Channels`).
+	/// The channel-registration collector (`Fact::Channels`).
 	///
 	/// Used by: Store (`Mechanism`), Rest.
 	pub const Channels:&str = "Channels";
 
-	/// The proxy-identifier collector (`Facts::Proxies`).
+	/// The proxy-identifier collector (`Fact::Proxies`).
 	///
 	/// Used by: Store (`Mechanism`), Rest.
 	pub const Proxies:&str = "Proxies";
 
-	/// The command-registration collector (`Facts::Commands`).
+	/// The command-registration collector (`Fact::Commands`).
 	///
 	/// Used by: Store (`Mechanism`), Rest.
 	pub const Commands:&str = "Commands";
 
-	/// The keybinding-rule collector (`Facts::Keybindings`).
+	/// The keybinding-rule collector (`Fact::Keybindings`).
 	///
 	/// Used by: Store (`Mechanism`), Rest.
 	pub const Keybindings:&str = "Keybindings";
 
-	/// The menu-item collector (`Facts::Menus`).
+	/// The menu-item collector (`Fact::Menus`).
 	///
 	/// Used by: Store (`Mechanism`), Rest.
 	pub const Menus:&str = "Menus";
@@ -2964,7 +2964,7 @@ pub mod Collector {
 	/// Used by: Store (`Mechanism`), Rest.
 	pub const Extension_Points:&str = "ExtensionPoints";
 
-	/// The service-decorator collector (`Facts::Services`).
+	/// The service-decorator collector (`Fact::Services`).
 	///
 	/// Used by: Store (`Mechanism`), Rest.
 	pub const Services:&str = "Services";

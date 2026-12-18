@@ -36,7 +36,7 @@ Family! {
 
 	Keys: Summary,
 
-	Fields {
+	Field {
 		/// Stable template id (`ControlFlow/Boot.Advance`).
 		Id: String,
 

@@ -34,7 +34,7 @@ Family! {
 
 	Projection: "mined",
 
-	Fields {
+	Field {
 		Motif: String,
 
 		Count: u64,

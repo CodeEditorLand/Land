@@ -68,13 +68,13 @@ fn last_written_reads_the_commitlog_write_set() {
 	)
 	.expect("write host entry");
 
-	let Tables = Fanout::Last_Written(&At).expect("last written");
+	let Table = Fanout::Last_Written(&At).expect("last written");
 
-	assert_eq!(Tables, vec!["Host_Entry"]);
+	assert_eq!(Table, vec!["Host_Entry"]);
 
 	let Fan = Fanout::Last(&At).expect("last fanout");
 
-	assert_eq!(Fan.Tables, vec!["Host_Entry"]);
+	assert_eq!(Fan.Table, vec!["Host_Entry"]);
 
 	let _ = std::fs::remove_file(&At);
 }

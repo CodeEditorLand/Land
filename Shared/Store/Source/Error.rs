@@ -26,7 +26,7 @@ Family! {
 
 	Projection: "errors",
 
-	Fields {
+	Field {
 		Id: String,
 
 		Boundary: String,

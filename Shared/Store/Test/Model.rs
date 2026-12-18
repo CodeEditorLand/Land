@@ -50,18 +50,18 @@ fn no_domain_names_in_store_source() {
 fn the_store_requirements_projection_is_current() {
 	let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 
-	Store::Requirements::Emit(CrateDir, "working-tree").expect("emits");
+	Store::Spec::Emit(CrateDir, "working-tree").expect("emits");
 
-	let Expected = Store::Model::Requirements(
+	let Expected = Store::Model::Requirement(
 		"Store",
 		"working-tree",
-		&Store::Requirements::Records(),
+		&Store::Spec::Record(),
 	);
 
-	Store::Model::Gate(CrateDir, "Requirements.md", &Expected)
-		.expect("the store requirements projection is current");
+	Store::Model::Gate(CrateDir, "Requirement.md", &Expected)
+		.expect("the store requirement projection is current");
 
-	// The declaration is also rows in the store: the REPL's `requirements`
+	// The declaration is also rows in the store: the Console's `requirement`
 	// observer and every consumer read the same table, not a code constant.
 	let Store = match std::env::var("LAND_STORE") {
 		Ok(Path) => std::path::PathBuf::from(Path),
@@ -75,9 +75,9 @@ fn the_store_requirements_projection_is_current() {
 
 	Store::Requirement::Write_With(
 		&Store,
-		&Store::Requirements::Records(),
-		"store:requirements",
-		"Shared/Store/Model/Requirements.md",
+		&Store::Spec::Record(),
+		"store:requirement",
+		"Shared/Store/Model/Requirement.md",
 	)
 	.expect("writes store requirements");
 
@@ -477,7 +477,7 @@ fn the_store_requirements_projection_is_current() {
 		Store::Model::Gate(CrateDir, "Reductions.md", &Text)
 			.expect("the reductions projection is current");
 
-		// Reducers and features: the registries the REPL and gates read.
+		// Reducers and features: the registries the Console and gates read.
 		Store::Reducer::Write(&Store, &Store::Reducer::Defaults())
 			.expect("writes reducers");
 
@@ -506,6 +506,7 @@ fn the_store_requirements_projection_is_current() {
 				"Manifest::Derive_From_Rails",
 				"Feature::Derive",
 				"Check::Run",
+				"S2::Reflow",
 				"Freeze::Run",
 				"Lock::Verify"
 			],
