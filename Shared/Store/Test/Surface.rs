@@ -13,7 +13,12 @@ use Support::Scratch;
 
 fn Row() -> Surface::Type {
 	Surface::Type {
-		Id:Surface::Id_Of("RendererMain", "channel-registration", "statusbar", ""),
+		Id:Surface::Id_Of(
+			"RendererMain",
+			"channel-registration",
+			"statusbar",
+			"",
+		),
 
 		Plane:String::from("RendererMain"),
 
@@ -56,8 +61,12 @@ fn The_Id_Must_Be_Canonical() {
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
 
-	Each.Id =
-		Surface::Id_Of("RendererMain", "channel-registration", "statusbar", "set");
+	Each.Id = Surface::Id_Of(
+		"RendererMain",
+		"channel-registration",
+		"statusbar",
+		"set",
+	);
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_ok());
 }
@@ -89,7 +98,8 @@ fn Unknown_Plane_And_Mechanism_Are_Refused() {
 
 	Each.Plane = String::from("Nowhere");
 
-	Each.Id = Surface::Id_Of("Nowhere", "channel-registration", "statusbar", "");
+	Each.Id =
+		Surface::Id_Of("Nowhere", "channel-registration", "statusbar", "");
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
 

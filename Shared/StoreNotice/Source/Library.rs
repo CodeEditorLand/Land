@@ -115,11 +115,12 @@ impl Parse for Declaration {
 				String::new()
 			};
 
-			if !Paren.is_empty() {
-				return Err(Paren.error(
-					"a need is (producer, kind) or (producer, kind, variant)",
-				));
-			}
+			N!(Guard(
+				Paren.is_empty(),
+				Paren.error(
+					"a need is (producer, kind) or (producer, kind, variant)"
+				)
+			));
 
 			Needs.push((From.value(), Kind.value(), Variant));
 
@@ -130,11 +131,10 @@ impl Parse for Declaration {
 
 		let _ = Input.parse::<Option<Token![,]>>()?;
 
-		if !Input.is_empty() {
-			return Err(
-				Input.error("unexpected tokens after the Notice declaration")
-			);
-		}
+		N!(Guard(
+			Input.is_empty(),
+			Input.error("unexpected tokens after the Notice declaration")
+		));
 
 		Ok(Self { Element:Element.value(), Needs })
 	}
@@ -1092,11 +1092,10 @@ impl syn::parse::Parse for TemplateDecl {
 
 		let _ = Input.parse::<Option<syn::Token![,]>>()?;
 
-		if !Input.is_empty() {
-			return Err(
-				Input.error("unexpected tokens after the Template declaration")
-			);
-		}
+		N!(Guard(
+			Input.is_empty(),
+			Input.error("unexpected tokens after the Template declaration")
+		));
 
 		Ok(Self { Model, Render })
 	}
