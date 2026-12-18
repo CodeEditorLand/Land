@@ -2,8 +2,8 @@
 //!
 //! ## What this is
 //!
-//! The behaviour behind every generated `Notice::Poll`: read the artefacts
-//! table, compare it with the needs the Element declared, and report readiness.
+//! The behaviour behind every consumer's poll: read the artefacts
+//! table, compare it with the needs the consumer declared, and report readiness.
 //!
 //! ## Why it exists
 //!

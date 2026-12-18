@@ -207,17 +207,6 @@ pub const Specs:&[Spec] = &[
 		Gate:"cargo test -p Build",
 	},
 	Spec {
-		Id:"Deterministic_Emitter",
-
-		Subject:"Shared/Store::Derive",
-
-		Predicate:"Tokens_And_Text_Agree",
-
-		Expected:"quote! + prettyplease; no string concatenation",
-
-		Gate:"the_projection_says_what_the_macro_says",
-	},
-	Spec {
 		Id:"No_JSON_Facts",
 
 		Subject:"Build/facts",

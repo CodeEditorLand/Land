@@ -609,21 +609,31 @@ pub fn Settle_Registries(
 }
 
 /// Refuse when the store still waits for another Element's artefact.
-pub fn Verify_Notice(Knowledge:&Path) -> Result<(), String> {
+pub fn Verify_Claims(Knowledge:&Path) -> Result<(), String> {
 	if !Knowledge.is_file() {
 		return Ok(());
 	}
 
-	let Needs = [Store::Poll::Need { From:"Sky", Kind:"Pages", Variant:"" }];
+	let Claims = Store::Claim::Read(Knowledge, "Mountain")?;
+
+	let Needs:Vec<Store::Poll::Need> = Claims
+		.iter()
+		.map(|Each| {
+			Store::Poll::Need {
+				From:Each.From.as_str(),
+
+				Kind:Each.Kind.as_str(),
+
+				Variant:Each.Variant.as_str(),
+			}
+		})
+		.collect();
 
 	let Readiness = Store::Poll::Fn(Knowledge, &Needs)?;
 
 	B!(Guard(
 		Readiness.Ready,
-		format!(
-			"Mountain waits for: {}",
-			Readiness.Waiting.join(", ")
-		)
+		format!("Mountain waits for: {}", Readiness.Waiting.join(", "))
 	));
 
 	Ok(())

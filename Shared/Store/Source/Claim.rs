@@ -4,8 +4,7 @@
 //!
 //! The `Claim` table: one subscription per (consumer, producer, kind) naming
 //! what an Element needs before it can run. Written by whoever declares the
-//! need; read by `Poll` and by a crate that expands its own Notice request at
-//! compile time.
+//! need; read by `Poll` and by the build's readiness checks.
 //!
 //! ## Why it exists
 //!

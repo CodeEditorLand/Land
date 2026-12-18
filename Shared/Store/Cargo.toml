@@ -6,7 +6,7 @@ name = "Store"
 version = "0.0.1"
 edition = "2021"
 
-# The store's schema and the Notice a poller is generated from. Below every Element:
+# The store's schema and the claim/readiness records an Element polls with. Below every Element:
 # an Element may depend on this; it may not depend on Maintain.
 [dependencies]
 FactoryMacro = { path = "../Factory/Macro" }

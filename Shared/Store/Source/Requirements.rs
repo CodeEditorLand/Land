@@ -106,17 +106,6 @@ pub const Specs:&[Spec] = &[
 		Gate:"publishing_an_address_outside_the_land_root_is_refused",
 	},
 	Spec {
-		Id:"Single_Emitter",
-
-		Subject:"Shared/Store::Derive",
-
-		Predicate:"One_Emitter",
-
-		Expected:"tokens and text agree",
-
-		Gate:"the_projection_says_what_the_macro_says",
-	},
-	Spec {
 		Id:"Rail_Coverage",
 
 		Subject:"Shared/Store::Rail",

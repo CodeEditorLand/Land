@@ -5,8 +5,6 @@
 //! Proc macros that read the store and expand a fact into Rust items.
 //! `Services!` reads the `Service` table (written by the discovery pass from
 //! the pinned source) and expands the service id list and a `Known` predicate.
-//! `Notice!` reads an Element's `Claim` rows and expands its Notice through the
-//! one emitter.
 //!
 //! ## Why it exists
 //!
@@ -20,7 +18,7 @@
 //!
 //! - An absent store: reported at the call site, never expanded to an empty
 //!   list (an empty list would silently satisfy nothing).
-//! - No services or no claims for the Element: reported by name.
+//! - No services: reported by name.
 //! - A path that is not a string literal: the parser error names the expected
 //!   shape.
 
@@ -32,10 +30,7 @@ use quote::quote;
 #[macro_use]
 mod Template;
 
-use syn::{
-	LitStr,
-	parse::{Parse, ParseStream},
-};
+use syn::LitStr;
 
 /// Expand the derived service identifiers into Rust.
 ///
@@ -84,80 +79,6 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 	.into()
 }
 
-/// One `Notice!` request: the store and the Element whose claims are expanded.
-struct Request {
-	Store:LitStr,
-
-	Element:LitStr,
-}
-
-impl Parse for Request {
-	fn parse(Input:ParseStream) -> syn::Result<Self> {
-		let Store:LitStr = Input.parse()?;
-
-		Input.parse::<syn::Token![,]>()?;
-
-		let Element:LitStr = Input.parse()?;
-
-		let _ = Input.parse::<Option<syn::Token![,]>>()?;
-
-		Ok(Self { Store, Element })
-	}
-}
-
-/// Expand an Element's generated Notice request into Rust.
-///
-/// ```ignore
-/// Facts::Notice! { "../../Target/Knowledge.redb", "Element" }
-/// ```
-///
-/// The request is the Element's rows in the store's `Claim` table; the crate
-/// names the store and its own identity, not its needs.
-#[proc_macro]
-pub fn Notice(Input:TokenStream) -> TokenStream {
-	let Request =	F!(Take_Ok(syn::parse::<Request>(Input), Each, Why, return Why.to_compile_error().into()));
-
-	let At =	F!(Take_Ok(Locate(&Request.Store.value()), Each, Why, {
-		return syn::Error::new(Request.Store.span(), Why)
-			.to_compile_error()
-			.into();
-	}));
-
-	let Snapshot =	F!(Take_Ok(Store::Snapshot::Load(&At), Each, Why, {
-		return syn::Error::new(Request.Store.span(), Why)
-			.to_compile_error()
-			.into();
-	}));
-
-	let Element = Request.Element.value();
-
-	let Needs:Vec<Store::Poll::Need<'_>> = F!(
-		Snapshot.Claims
-			|> Iterate
-			|> Filtered(|Each| Each.Element == Element)
-			|> Map(|Each| {
-				Store::Poll::Need {
-					From:Each.From.as_str(),
-
-					Kind:Each.Kind.as_str(),
-
-					Variant:Each.Variant.as_str(),
-				}
-			})
-			|> Collect
-	);
-
-	match Store::Derive::Tokens(&Request.Element.value(), &Needs) {
-		Ok(Tokens) => Tokens.into(),
-
-		Err(Why) => {
-			syn::Error::new(Request.Element.span(), Why)
-				.to_compile_error()
-				.into()
-		},
-	}
-}
-
 /// Resolve a store path relative to the calling crate's manifest directory.
 fn Locate(Path:&str) -> Result<std::path::PathBuf, String> {
 	let Root = F!(
@@ -180,13 +101,6 @@ mod Requirements_Test {
 			"Shared/Facts::Services",
 			"Expands_From_Snapshot",
 			"const Services + Known from the Service table",
-			"cargo test -p Rest --test Facts",
-		),
-		(
-			"Notice_Expand",
-			"Shared/Facts::Notice",
-			"Expands_From_Claims",
-			"Notice module from the Element's Claim rows",
 			"cargo test -p Rest --test Facts",
 		),
 		(

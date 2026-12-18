@@ -12,7 +12,6 @@ members = [
 	"Element/Common",
 	"Shared/Syntax",
 	"Shared/Store",
-	"Shared/StoreNotice",
 	"Shared/Facts",
 	"Shared/Build",
 	"Shared/LandRail",
@@ -24,7 +23,6 @@ members = [
 	"Shared/Dev",
 	"Shared/Backplane",
 	"Shared/Materia",
-	"Element/Document/",
 	"Element/Echo",
 	"Element/Grove",
 	"Element/Maintain",
@@ -55,7 +53,6 @@ resolver = "3"
 Air = { path = "Element/Air" }
 Cache = { path = "Element/Cache" }
 Common = { path = "Element/Common" }
-Document = { path = "Element/Document" }
 Echo = { path = "Element/Echo" }
 Grove = { path = "Element/Grove" }
 Macro = { path = "Element/Mountain/Macro" }
@@ -81,7 +78,6 @@ Materia = { path = "Shared/Materia" }
 Report = { path = "Shared/Report" }
 REPL = { path = "Shared/REPL" }
 Store = { path = "Shared/Store" }
-StoreNotice = { path = "Shared/StoreNotice" }
 Syntax = { path = "Shared/Syntax" }
 
 # --- Desktop shell (Tauri) ---------------------------------------------------

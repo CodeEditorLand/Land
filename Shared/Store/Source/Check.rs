@@ -169,7 +169,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Every_Document_Event_Is_Modelled", "Shared/Store::Event", &["Event", "State", "Delta"], "every event the Document state derivation listens to (textfiles.ts, textModel.ts) is an Event row"),
 
 
-		("Every_Element_Publishes_And_Polls", "Shared/Store::Poll", &["Poll", "Notice", "Claim"], "every Element that declares a Notice has its needs satisfied in the store"),
+		("Every_Element_Publishes_And_Polls", "Shared/Store::Poll", &["Poll", "Claim"], "every claim an Element holds has its needs satisfied in the store"),
 
 		("Element_Changes_Projection_Current", "Shared/Store::Projector", &["Change", "Model"], "every Element with a Model directory has a Model/Changes.md headed for that Element"),
 
@@ -1149,126 +1149,57 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	// Every Element that declares a Notice has its needs satisfied in the
-	// store: the Notice! block in Element/*/Source/Library.rs names the
-	// Element and its needs, and Poll answers whether they are published.
-	if let Some(Root) = S!(Parented(Store)) {
-		let ElementDir = Root.join("Element");
+	// Every claim in the store has its needs satisfied: Poll answers whether
+	// the producer's artefact is published and its bytes still match the
+	// record's digest.
+	if let Ok(Snapshot) = crate::Snapshot::Load(Store) {
+		let mut Elements:Vec<String> = Snapshot
+			.Claims
+			.iter()
+			.map(|Each| Each.Element.clone())
+			.collect();
 
-		if let Ok(Entries) = std::fs::read_dir(&ElementDir) {
-			for Entry in Entries.flatten() {
-				let Current = Entry
-					.path()
-					.join("Configuration")
-					.join("Source")
-					.join("Library.rs");
+		Elements.sort();
 
-				let At = if Current.is_file() {
-					Current
-				} else {
-					Entry.path().join("Source").join("Library.rs")
-				};
+		Elements.dedup();
 
-				let Ok(Text) = std::fs::read_to_string(&At) else {
-					continue;
-				};
+		for Element in Elements {
+			let Needs:Vec<crate::Poll::Need> = Snapshot
+				.Claims
+				.iter()
+				.filter(|Each| Each.Element == Element)
+				.map(|Each| crate::Poll::Need {
+					From:Each.From.as_str(),
 
-				let Start = S!(Let_Some(Text.find("StoreNotice::Notice!"), Start, { continue; }));
+					Kind:Each.Kind.as_str(),
 
-				let Rest = &Text[Start..];
+					Variant:Each.Variant.as_str(),
+				})
+				.collect();
 
-				let End = S!(Let_Some(Rest.find('}'), End, { continue; }));
-
-				let Block = &Rest[..End];
-
-				let Element = S!(Block
-					.find("Element:")
-					.and_then(|Open| {
-						let After = &Block[Open + "Element:".len()..];
-
-						let First = After.find('"')?;
-
-						let Last = After[First + 1..].find('"')?;
-
-						Some(After[First + 1..First + 1 + Last].to_string())
-					})
-					|> Default);
-
-				if Element.is_empty() {
-					continue;
-				}
-
-				let mut Owned:Vec<(String, String)> = Vec::new();
-
-				if let Some(Open) = Block.find("Needs:") {
-					let Inside = &Block[Open..];
-
-					if let Some(Close) = Inside.find(']') {
-						let mut List = &Inside[..Close];
-
-						while let Some(Paren) = List.find('(') {
-							let After = &List[Paren + 1..];
-
-							let Comma = S!(Let_Some(After.find(','), Comma, { break; }));
-
-							let From = After[..Comma]
-								.trim()
-								.trim_matches('"')
-								.to_string();
-
-							let After_From = &After[Comma + 1..];
-
-							let Close_Paren = S!(Let_Some(After_From.find(')'), Close_Paren, { break; }));
-
-							let Kind = After_From[..Close_Paren]
-								.trim()
-								.trim_matches('"')
-								.to_string();
-
-							Owned.push((From, Kind));
-
-							List = &After_From[Close_Paren..];
-						}
-					}
-				}
-
-				let Needs:Vec<crate::Poll::Need> = Owned
-					.iter()
-					.map(|(From, Kind)| {
-						crate::Poll::Need {
-							From:From.as_str(),
-
-							Kind:Kind.as_str(),
-
-							Variant:"",
-						}
-					})
-					.collect();
-
-				match crate::Poll::Fn(Store, &Needs) {
-					Ok(Readiness) => {
-						if !Readiness.Ready {
-							Out.push(One(
-								"Every_Element_Publishes_And_Polls",
-								&Element,
-								"Error",
-								&format!(
-									"needs not published: {}",
-									Readiness.Waiting.join(", ")
-								),
-							));
-						}
-					},
-
-					Err(Why) => {
+			match crate::Poll::Fn(Store, &Needs) {
+				Ok(Readiness) => {
+					if !Readiness.Ready {
 						Out.push(One(
 							"Every_Element_Publishes_And_Polls",
 							&Element,
 							"Error",
-							&Why,
-						))
-					},
-				}
+							&format!(
+								"needs not published: {}",
+								Readiness.Waiting.join(", ")
+							),
+						));
+					}
+				},
+
+				Err(Why) => {
+					Out.push(One(
+						"Every_Element_Publishes_And_Polls",
+						&Element,
+						"Error",
+						&Why,
+					))
+				},
 			}
 		}
 	}

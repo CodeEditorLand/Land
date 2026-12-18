@@ -215,7 +215,7 @@ pub const None_Reference:&[(&str, &str)] = &[
 	),
 	("Keybinding", "scanned from source by Rest facts"),
 	("Menu", "scanned from source by Rest facts"),
-	("Need", "store-internal; derived from Notices"),
+	("Need", "store-internal; derived from claims"),
 	("Position", "store-internal; derived from Family::All"),
 	("Reference", "store-internal; this family itself"),
 	("Round", "store-internal; loop fixed-point round"),
