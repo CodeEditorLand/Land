@@ -111,10 +111,10 @@ fn a_failing_hook_rolls_back_the_write() {
 	let Outcome = Store::HostEntry::Write(
 		&At,
 		&[Store::HostEntry::Type {
-			Host: "Tauri".to_string(),
-			From: "a".to_string(),
-			To: "b".to_string(),
-			Mode: "Disk".to_string(),
+			Host:"Tauri".to_string(),
+			From:"a".to_string(),
+			To:"b".to_string(),
+			Mode:"Disk".to_string(),
 		}],
 	);
 

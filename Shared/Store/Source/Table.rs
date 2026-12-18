@@ -312,6 +312,24 @@ pub const Schedule:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Connection:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Connection");
 
+/// One committed transaction: seq, digest, write set.
+pub const Commitlog:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Commitlog");
+
+/// A constant frozen for a build variant: id, variant, kind, target, key,
+/// value, digest, derivation.
+pub const Freeze:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Freeze");
+
+/// The sealed freeze set of one variant: id, variant, count, digest,
+/// derivation.
+pub const Lock:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Lock");
+
+/// A read-only derived declaration: id, element, reads, output, derivation.
+pub const View:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("View");
+
 /// One declared workaround with its cause, regime and retirement.
 pub const Workaround:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Workaround");

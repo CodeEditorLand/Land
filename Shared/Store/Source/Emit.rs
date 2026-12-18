@@ -1228,6 +1228,114 @@ Registry! {
 	)
 }
 
+Registry! {
+	Connection_Registry,
+
+	Connection_Template,
+
+	"Connections",
+
+	Connection,
+
+	Known,
+
+	(&str, &str, &str, &str, u32),
+
+	(
+		|Each:&crate::Connection::Type| Each.Id.clone(),
+
+		|Each:&crate::Connection::Type| Each.From.clone(),
+
+		|Each:&crate::Connection::Type| Each.To.clone(),
+
+		|Each:&crate::Connection::Type| Each.Kind.clone(),
+
+		|Each:&crate::Connection::Type| Each.Order
+	)
+}
+
+Registry! {
+	Freeze_Registry,
+
+	Freeze_Template,
+
+	"Freezes",
+
+	Freeze,
+
+	Known,
+
+	(&str, &str, &str, &str, &str, &str, &str, &str),
+
+	(
+		|Each:&crate::Freeze::Type| Each.Id.clone(),
+
+		|Each:&crate::Freeze::Type| Each.Variant.clone(),
+
+		|Each:&crate::Freeze::Type| Each.Kind.clone(),
+
+		|Each:&crate::Freeze::Type| Each.Target.clone(),
+
+		|Each:&crate::Freeze::Type| Each.Key.clone(),
+
+		|Each:&crate::Freeze::Type| Each.Value.clone(),
+
+		|Each:&crate::Freeze::Type| Each.Digest.clone(),
+
+		|Each:&crate::Freeze::Type| Each.Derivation.clone()
+	)
+}
+
+Registry! {
+	Lock_Registry,
+
+	Lock_Template,
+
+	"Locks",
+
+	Lock,
+
+	Known,
+
+	(&str, &str, u32, &str, &str),
+
+	(
+		|Each:&crate::Lock::Type| Each.Id.clone(),
+
+		|Each:&crate::Lock::Type| Each.Variant.clone(),
+
+		|Each:&crate::Lock::Type| Each.Count,
+
+		|Each:&crate::Lock::Type| Each.Digest.clone(),
+
+		|Each:&crate::Lock::Type| Each.Derivation.clone()
+	)
+}
+
+Registry! {
+	View_Registry,
+
+	View_Template,
+
+	"Views",
+
+	View,
+
+	Known,
+
+	(&str, &str, &str, usize),
+
+	(
+		|Each:&crate::View::Type| Each.Id.clone(),
+
+		|Each:&crate::View::Type| Each.Element.clone(),
+
+		|Each:&crate::View::Type| Each.Output.clone(),
+
+		|Each:&crate::View::Type| Each.Reads.len()
+	)
+}
+
 /// Fold a generated registry back into its rows: parse the text, read
 /// `COUNT`, `DIGEST` and `ALL`, and verify that `COUNT` matches the row count
 /// and `DIGEST` matches the `|`-joined cells. A mismatch is a failed

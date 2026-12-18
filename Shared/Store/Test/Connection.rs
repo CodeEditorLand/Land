@@ -17,10 +17,14 @@ fn Scratch(Name:&str) -> PathBuf {
 
 fn Row(Id:&str, From:&str, To:&str, Kind:&str, Order:u32) -> Connection::Type {
 	Connection::Type {
-		Id: Id.to_string(),
-		From: From.to_string(),
-		To: To.to_string(),
-		Kind: Kind.to_string(),
+		Id:Id.to_string(),
+
+		From:From.to_string(),
+
+		To:To.to_string(),
+
+		Kind:Kind.to_string(),
+
 		Order,
 	}
 }
@@ -73,6 +77,109 @@ fn a_bad_kind_is_refused() {
 			&[Row("Bad", "Tree::Derive", "Keys::Collect", "Calls", 1)]
 		)
 		.is_err()
+	);
+
+	let _ = std::fs::remove_file(&At);
+}
+
+fn Seed_Selection(At:&std::path::Path) {
+	Store::Capability::Write(At, &Store::Capability::Defaults())
+		.expect("capabilities");
+
+	Store::Composition::Write(At, &Store::Composition::Defaults())
+		.expect("compositions");
+
+	Store::Selection::Write(At, &Store::Selection::Defaults())
+		.expect("selection");
+}
+
+#[test]
+fn freeze_run_composes_the_pipeline_in_one_transaction() {
+	let At = Scratch("freeze-run");
+
+	let mut Row = Store::Freeze::Type {
+		Id:"macos-arm64-desktop/Platform/vs/base/common/platform/isMacintosh"
+			.to_string(),
+
+		Variant:"macos-arm64-desktop".to_string(),
+
+		Kind:"Platform".to_string(),
+
+		Target:"vs/base/common/platform".to_string(),
+
+		Key:"isMacintosh".to_string(),
+
+		Value:"true".to_string(),
+
+		Digest:String::new(),
+
+		Derivation:"platform.ts".to_string(),
+	};
+
+	Row.Digest = Store::Freeze::Digest_For(&Row);
+
+	Store::Freeze::Write(&At, &[Row]).expect("write freeze");
+
+	let Out =
+		Store::Reducer::Run(&At, "Freeze::Run").expect("run freezer pipeline");
+
+	assert!(Out.contains("lock"), "pipeline reports locks: {Out}");
+
+	let Locks = Store::Lock::Read(&At).expect("locks");
+
+	assert_eq!(Locks.len(), 1);
+
+	assert_eq!(Locks[0].Variant, "macos-arm64-desktop");
+
+	Store::Lock::Verify(&At).expect("sealed lock verifies");
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn a_connection_naming_an_unknown_reducer_is_a_diagnostic() {
+	let At = Scratch("unknown");
+
+	Connection::Write(
+		&At,
+		&[Row("Ghost", "Freeze::Run", "Ghost::Reducer", "Compose", 1)],
+	)
+	.expect("write connection");
+
+	Seed_Selection(&At);
+
+	let Diagnostics = Store::Check::Run(&At).expect("check run");
+
+	assert!(
+		Diagnostics
+			.iter()
+			.any(|Each| Each.Check == "Every_Connection_Names_A_Reducer"),
+		"unknown reducer is reported"
+	);
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn a_connection_cycle_is_a_diagnostic() {
+	let At = Scratch("cycle");
+
+	Connection::Write(
+		&At,
+		&[
+			Row("A", "Freeze::Run", "Lock::Write", "After", 1),
+			Row("B", "Lock::Write", "Freeze::Run", "After", 2),
+		],
+	)
+	.expect("write connection");
+
+	Seed_Selection(&At);
+
+	let Diagnostics = Store::Check::Run(&At).expect("check run");
+
+	assert!(
+		Diagnostics.iter().any(|Each| Each.Check == "Connection_Acyclic"),
+		"cycle is reported"
 	);
 
 	let _ = std::fs::remove_file(&At);

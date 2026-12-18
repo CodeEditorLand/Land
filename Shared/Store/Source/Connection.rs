@@ -56,7 +56,7 @@ Family! {
 
 	Key: |Each: &Type| Each.Id.clone(),
 
-	Defaults: Vec::new(),
+	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty() || Each.From.is_empty() || Each.To.is_empty() {
@@ -68,6 +68,7 @@ Family! {
 		if Each.From == Each.To {
 			return Err(format!(
 				"connection `{}` points a reducer at itself",
+
 				Each.Id
 			));
 		}
@@ -75,6 +76,7 @@ Family! {
 		if !matches!(Each.Kind.as_str(), "Compose" | "After" | "Before") {
 			return Err(format!(
 				"a connection kind is Compose, After or Before (got `{}`)",
+
 				Each.Kind
 			));
 		}
@@ -85,12 +87,54 @@ Family! {
 	Message: "every connection names its id, source, target, kind and order",
 }
 
+/// The declared reducer-to-reducer edges of the freezer pipeline.
+///
+/// `Freeze::Run` composes the three stages in one transaction: derive the
+/// variant's constants, seal the lock, verify the seal. The edges are data so
+/// the pipeline is inspectable, replayable and gated by
+/// `Every_Connection_Names_A_Reducer` and `Connection_Acyclic`.
+fn Defaults_Decl() -> Vec<Type> {
+	vec![
+		Type {
+			Id:String::from("Freeze::Run/Freeze::Derive"),
+
+			From:String::from("Freeze::Run"),
+
+			To:String::from("Freeze::Derive"),
+
+			Kind:String::from("Compose"),
+
+			Order:1,
+		},
+		Type {
+			Id:String::from("Freeze::Run/Lock::Write"),
+
+			From:String::from("Freeze::Run"),
+
+			To:String::from("Lock::Write"),
+
+			Kind:String::from("Compose"),
+
+			Order:2,
+		},
+		Type {
+			Id:String::from("Freeze::Run/Lock::Verify"),
+
+			From:String::from("Freeze::Run"),
+
+			To:String::from("Lock::Verify"),
+
+			Kind:String::from("Compose"),
+
+			Order:3,
+		},
+	]
+}
+
 /// The outgoing edges of one reducer, ordered by `Order` then `Id`.
 pub fn Edges(Store:&std::path::Path, From:&str) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> = Read(Store)?
-		.into_iter()
-		.filter(|Each| Each.From == From)
-		.collect();
+	let mut Out:Vec<Type> =
+		Read(Store)?.into_iter().filter(|Each| Each.From == From).collect();
 
 	Out.sort_by(|A, B| (A.Order, &A.Id).cmp(&(B.Order, &B.Id)));
 

@@ -146,7 +146,8 @@ pub const None_Reference:&[(&str, &str)] = &[
 	),
 	(
 		"Placement",
-		"store-internal; build-time placements applied by Maintain's Place reducer",
+		"store-internal; build-time placements applied by Maintain's Place \
+		 reducer",
 	),
 	("ExtensionPoint", "scanned from source by Rest facts"),
 	("Hook", "store-internal; declared binding of a reducer to a table write"),
@@ -156,7 +157,27 @@ pub const None_Reference:&[(&str, &str)] = &[
 	),
 	(
 		"Connection",
-		"store-internal; declared edge between two reducers (Compose/After/Before)",
+		"store-internal; declared edge between two reducers \
+		 (Compose/After/Before)",
+	),
+	(
+		"Commitlog",
+		"store-internal; append-only record of committed transactions",
+	),
+	(
+		"Freeze",
+		"store-internal; constant frozen for a build variant \
+		 (Define/Product/Folder/Platform/Exclude/Configure/Substitute)",
+	),
+	(
+		"Lock",
+		"store-internal; sealed freeze set of one build variant (count + set \
+		 digest)",
+	),
+	(
+		"View",
+		"store-internal; read-only derived declaration (reads tables, writes \
+		 nothing)",
 	),
 	("Keybinding", "scanned from source by Rest facts"),
 	("Menu", "scanned from source by Rest facts"),

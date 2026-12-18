@@ -59,9 +59,13 @@ Family! {
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty()
+
 			|| Each.Owner.is_empty()
+
 			|| Each.From.is_empty()
+
 			|| Each.To.is_empty()
+
 		{
 			return Err(String::from(
 				"a placement needs an id, owner, source and destination",
@@ -71,6 +75,7 @@ Family! {
 		if Each.From.starts_with('/') || Each.To.starts_with('/') {
 			return Err(format!(
 				"placement {} is not repo-relative: {} -> {}",
+
 				Each.Id, Each.From, Each.To
 			));
 		}
@@ -84,18 +89,20 @@ Family! {
 /// The placements the build declares, from the inline build-script copies they
 /// replace.
 fn Defaults_Decl() -> Vec<Type> {
-	let Row = |Id:&str, Owner:&str, From:&str, To:&str, Regime:&str| Type {
-		Id:String::from(Id),
+	let Row = |Id:&str, Owner:&str, From:&str, To:&str, Regime:&str| {
+		Type {
+			Id:String::from(Id),
 
-		Owner:String::from(Owner),
+			Owner:String::from(Owner),
 
-		From:String::from(From),
+			From:String::from(From),
 
-		To:String::from(To),
+			To:String::from(To),
 
-		Regime:String::from(Regime),
+			Regime:String::from(Regime),
 
-		Derivation:String::from("store:placement-defaults"),
+			Derivation:String::from("store:placement-defaults"),
+		}
 	};
 
 	vec![
@@ -105,8 +112,8 @@ fn Defaults_Decl() -> Vec<Type> {
 			"Sky/NodeShell",
 			"Sky",
 			"Element/Sky/Target/Node/index.html",
-			"Element/Rest/Target/Microsoft/VSCode/out/vs/code/browser/workbench/\
-			 workbench.html",
+			"Element/Rest/Target/Microsoft/VSCode/out/vs/code/browser/\
+			 workbench/workbench.html",
 			"Variant=Node",
 		),
 	]

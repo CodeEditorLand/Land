@@ -22,9 +22,7 @@
 //!   `Consistent`.
 //! - A family without a check: `Every_Family_Has_A_Consistent_Check` names it.
 
-use std::cell::RefCell;
-
-use std::path::Path;
+use std::{cell::RefCell, path::Path};
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde::{Serialize, de::DeserializeOwned};
@@ -73,6 +71,10 @@ pub struct Descriptor {
 	/// (server-side only: keys, reductions, receipts, steps, plans).
 	pub Visibility:&'static str,
 
+	/// `true` for an event table: rows are visible inside the writing
+	/// transaction (hooks and reducers see them) and cleared before commit.
+	pub Event:bool,
+
 	/// The field names in declaration order.
 	pub Fields:&'static [&'static str],
 
@@ -105,6 +107,114 @@ pub struct Descriptor {
 thread_local! {
 	static Active:RefCell<Option<redb::WriteTransaction>> =
 		const { RefCell::new(None) };
+
+	static Pending_Events:RefCell<
+		Vec<TableDefinition<'static, &'static str, &'static [u8]>>,
+
+	> = const { RefCell::new(Vec::new()) };
+
+	static Pending_Writes:RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+}
+
+/// Append one `Commitlog` row for the transaction's write set before commit.
+/// A transaction with no writes (read-only) appends nothing.
+fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
+	let Writes:Vec<String> =
+		Pending_Writes.with(|Cell| Cell.borrow_mut().drain(..).collect());
+
+	if Writes.is_empty() {
+		return Ok(());
+	}
+
+	let Digest = crate::Model::Digest_Of(&Writes.join("\n"));
+
+	let mut Table = S!(Try(Write.open_table(crate::Table::Commitlog)))?;
+
+	let mut Seq:u64 = 1;
+
+	{
+		let mut Keys:Vec<String> = Vec::new();
+
+		for Each in S!(Try(Table.iter()))? {
+			let (Key, _) = S!(Try(Each))?;
+
+			Keys.push(Key.value().to_string());
+		}
+
+		if let Some(Last) = Keys.last() {
+			if let Ok(Prev) = Last.parse::<u64>() {
+				Seq = Prev + 1;
+			}
+		}
+	}
+
+	let Row = crate::Commitlog::Type { Seq, Digest, Writes };
+
+	let Bytes = S!(Try(serde_json::to_vec(&Row)))?;
+
+	S!(Try(Table.insert(Row.Key().as_str(), Bytes.as_slice())))?;
+
+	// The commitlog is written straight into its table (it cannot call
+	// `Write_Rows` from inside the commit path), so record its metadata and
+	// canonical digest here, in the same transaction.
+	let mut Rows:Vec<(String, Vec<u8>)> = Vec::new();
+
+	for Each in S!(Try(Table.iter()))? {
+		let (Key, Value) = S!(Try(Each))?;
+
+		Rows.push((Key.value().to_string(), Value.value().to_vec()));
+	}
+
+	let Table_Digest = Digest_Rows(Rows);
+
+	let mut Meta = S!(Try(Write.open_table(crate::Table::Metadata)))?;
+
+	let Schema_Row = serde_json::json!({
+		"Schema": crate::Commitlog::SCHEMA,
+		"Scope": "global"
+	});
+
+	let Schema_Bytes = S!(Try(serde_json::to_vec(&Schema_Row)))?;
+
+	S!(Try(Meta.insert(
+		crate::Table::Metadata_For("commitlog").as_str(),
+		Schema_Bytes.as_slice(),
+	)))?;
+
+	let Digest_Row = serde_json::json!({ "Digest": Table_Digest });
+
+	let Digest_Bytes = S!(Try(serde_json::to_vec(&Digest_Row)))?;
+
+	let Digest_Key = format!("Metadata/commitlog/digest");
+
+	S!(Try(Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())))?;
+
+	Ok(())
+}
+
+/// Clear every event table written in the active transaction: event rows are
+/// visible to hooks and reducers inside the transaction and gone at commit.
+fn Clear_Events(Write:&redb::WriteTransaction) -> Result<(), String> {
+	let Events:Vec<TableDefinition<'static, &'static str, &'static [u8]>> =
+		Pending_Events.with(|Cell| Cell.borrow_mut().drain(..).collect());
+
+	for At in Events {
+		let mut Table = S!(Try(Write.open_table(At)))?;
+
+		let mut Keys:Vec<String> = Vec::new();
+
+		for Each in S!(Try(Table.iter()))? {
+			let (Key, _) = S!(Try(Each))?;
+
+			Keys.push(Key.value().to_string());
+		}
+
+		for One in Keys {
+			S!(Try(Table.remove(One.as_str())))?;
+		}
+	}
+
+	Ok(())
 }
 
 /// Run `Work` inside one write transaction: every `Write_Rows` and hook
@@ -131,6 +241,10 @@ pub fn Txn<T>(
 			let Write = Active.with(|Cell| Cell.borrow_mut().take());
 
 			if let Some(Write) = Write {
+				Record_Commitlog(&Write)?;
+
+				Clear_Events(&Write)?;
+
 				S!(Try(Write.commit()))?;
 			}
 
@@ -141,6 +255,10 @@ pub fn Txn<T>(
 
 		Err(Why) => {
 			Active.with(|Cell| *Cell.borrow_mut() = None);
+
+			Pending_Events.with(|Cell| Cell.borrow_mut().clear());
+
+			Pending_Writes.with(|Cell| Cell.borrow_mut().clear());
 
 			drop(Inner);
 
@@ -170,6 +288,8 @@ pub fn Write_Rows<T:Serialize>(
 	Append:bool,
 
 	Scope:Option<fn(&T) -> String>,
+
+	Event:bool,
 ) -> Result<usize, String> {
 	// Validate before opening the write transaction: a cross-table validation
 	// reads other tables, and redb refuses a second handle on the same file
@@ -197,6 +317,14 @@ pub fn Write_Rows<T:Serialize>(
 
 	crate::Family::Txn(Store, || {
 		Write_Active(At, Rows, &Key, Projection, Append, Scope)?;
+
+		Pending_Writes.with(|Cell| {
+			Cell.borrow_mut().push(format!("{Name}:{}", Rows.len()));
+		});
+
+		if Event {
+			Pending_Events.with(|Cell| Cell.borrow_mut().push(At));
+		}
 
 		// The reducers attached to this family (`After` / `Write`) run in the
 		// same transaction; a hook failure aborts the write with it.
@@ -391,14 +519,17 @@ pub fn Read_Rows<T:DeserializeOwned>(
 			let Write = Borrow.as_ref().unwrap();
 
 			if let Ok(Table) = Write.open_table(At) {
-				for Each in Table.iter().map_err(|Problem| format!("{Problem}"))? {
+				for Each in
+					Table.iter().map_err(|Problem| format!("{Problem}"))?
+				{
 					let (RowKey, Bytes) =
 						Each.map_err(|Problem| format!("{Problem}"))?;
 
-					let One:T = serde_json::from_slice(Bytes.value())
-						.map_err(|Problem| {
+					let One:T = serde_json::from_slice(Bytes.value()).map_err(
+						|Problem| {
 							format!("row `{}`: {Problem}", RowKey.value())
-						})?;
+						},
+					)?;
 
 					Out.push(One);
 				}
@@ -416,10 +547,9 @@ pub fn Read_Rows<T:DeserializeOwned>(
 				let (RowKey, Bytes) =
 					Each.map_err(|Problem| format!("{Problem}"))?;
 
-				let One:T =
-					serde_json::from_slice(Bytes.value()).map_err(|Problem| {
-						format!("row `{}`: {Problem}", RowKey.value())
-					})?;
+				let One:T = serde_json::from_slice(Bytes.value()).map_err(
+					|Problem| format!("row `{}`: {Problem}", RowKey.value()),
+				)?;
 
 				Out.push(One);
 			}
@@ -431,20 +561,50 @@ pub fn Read_Rows<T:DeserializeOwned>(
 	Ok(Out)
 }
 
+/// Read one `Metadata` table value by key: from the active transaction when
+/// there is one (a check running inside a reducer sees its uncommitted
+/// writes), else from a read-only snapshot.
+pub fn Read_Metadata(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
+	if Active.with(|Cell| Cell.borrow().is_some()) {
+		return Active.with(|Cell| {
+			let Borrow = Cell.borrow();
+
+			let Write = Borrow.as_ref().unwrap();
+
+			let Table = S!(Try(Write.open_table(crate::Table::Metadata)))?;
+
+			let Value =
+				Table.get(Key).map_err(|Problem| format!("{Problem}"))?;
+
+			Ok(Value.map(|Each| Each.value().to_vec()))
+		});
+	}
+
+	if !Store.is_file() {
+		return Ok(None);
+	}
+
+	let Inner = crate::Open::Read(Store)?;
+
+	let Read = S!(Try(Inner.begin_read()))?;
+
+	let Ok(Table) = Read.open_table(crate::Table::Metadata) else {
+		return Ok(None);
+	};
+
+	let Value = Table.get(Key).map_err(|Problem| format!("{Problem}"))?;
+
+	Ok(Value.map(|Each| Each.value().to_vec()))
+}
+
 /// The families exposed to consumers and `Generated/` (`Visibility: Public`).
 pub fn Public() -> Vec<Descriptor> {
-	All()
-		.into_iter()
-		.filter(|Each| Each.Visibility == "Public")
-		.collect()
+	All().into_iter().filter(|Each| Each.Visibility == "Public").collect()
 }
 
 /// The server-side-only families (`Visibility: Internal`).
 pub fn Internal() -> Vec<Descriptor> {
-	All()
-		.into_iter()
-		.filter(|Each| Each.Visibility == "Internal")
-		.collect()
+	All().into_iter().filter(|Each| Each.Visibility == "Internal").collect()
 }
 
 /// The registry of declared families. A new family is one `Family!`
@@ -494,6 +654,10 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Hook::Descriptor(),
 		crate::Schedule::Descriptor(),
 		crate::Connection::Descriptor(),
+		crate::Commitlog::Descriptor(),
+		crate::Freeze::Descriptor(),
+		crate::Lock::Descriptor(),
+		crate::View::Descriptor(),
 		crate::Consumer::Descriptor(),
 	]
 }
@@ -514,6 +678,7 @@ macro_rules! Family {
 
 		$(Projection: $Projection:literal,)?
 		$(Visibility: $Visibility:ident,)?
+		$(Event: $Event:literal,)?
 		$(Keys: $Keys:ident,)?
 		$(Append: $Append:literal,)?
 		$(Scope_By: $Scope_By:ident,)?
@@ -563,6 +728,8 @@ macro_rules! Family {
 				false $(|| $Append)?,
 
 				None $(.or(Some((|Each: &Type| Each.$Scope_By.clone()) as fn(&Type) -> String)))?,
+
+				false $(|| $Event)?,
 			)
 		}
 
@@ -681,6 +848,8 @@ macro_rules! Family {
 
 					V
 				},
+
+				Event: false $(|| $Event)?,
 
 				Fields: &[$( stringify!($Field) ),*],
 

@@ -120,7 +120,13 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Reducer_Consistent", "Shared/Store::Reducer", &["Reducer"], "the Reducer table equals Reducer::Defaults() ids"),
 
+		("Schema_Migration_Safe", "Shared/Store::Migration", &["Metadata"], "every stored projection schema equals the family's current schema (a breaking change needs a migration)"),
+
 		("Reducer_Acyclic", "Shared/Store::Reducer", &["Reducer"], "the reducer graph has no cycle (Reads/Writes over the Reducer table)"),
+
+		("Every_Connection_Names_A_Reducer", "Shared/Store::Connection", &["Connection", "Reducer"], "every connection names a source and a target reducer that exists"),
+
+		("Connection_Acyclic", "Shared/Store::Connection", &["Connection"], "the connection graph has no cycle"),
 
 		("Every_Reducer_Has_A_Dispatcher", "Shared/Store::Reducer", &["Reducer"], "every Store-owned reducer declared in the Reducer table has a dispatcher in Reducer::Run"),
 
@@ -321,6 +327,20 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		.collect();
 
 	let mut Out:Vec<Diagnostic> = Vec::new();
+
+	// Schema drift: a stored projection whose schema no longer matches the
+	// family's current SCHEMA is a migration that has not been written.
+	for (Family, Stored, Current) in crate::Migration::Drift(Store)? {
+		Out.push(One(
+			"Schema_Migration_Safe",
+			&format!("Schema/{Family}"),
+			"Error",
+			&format!(
+				"stored schema `{Stored}` != current `{Current}`; write a \
+				 migration or bump the schema"
+			),
+		));
+	}
 
 	match crate::Rail::Reduce(
 		&Capabilities,
@@ -1668,6 +1688,114 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// Reads/Writes, so a cycle would be a loop with no fixed point.
 	if let Err(Why) = crate::Cascade::Order(Store) {
 		Out.push(One("Reducer_Acyclic", "Reducer", "Error", &Why));
+	}
+
+	// A connection is an edge between two registered reducers; an edge naming
+	// a reducer nothing declares fails only when someone reads it.
+	let Connections = S!(crate::Connection::Read(Store) |> Default);
+
+	let Known_Reducers:std::collections::BTreeSet<String> = match Reducers
+		.is_empty()
+	{
+		true => {
+			crate::Reducer::Defaults().into_iter().map(|Each| Each.Id).collect()
+		},
+
+		false => Reducers.iter().map(|Each| Each.Id.clone()).collect(),
+	};
+
+	for Each in &Connections {
+		for End in [Each.From.as_str(), Each.To.as_str()] {
+			if !Known_Reducers.contains(End) {
+				Out.push(One(
+					"Every_Connection_Names_A_Reducer",
+					&Each.Id,
+					"Error",
+					&format!(
+						"connection names reducer `{End}` that does not exist"
+					),
+				));
+			}
+		}
+	}
+
+	// A cycle over the declared edges is a loop with no fixed point, even when
+	// the Reads/Writes graph the cascade orders is acyclic.
+	let mut Edges:std::collections::BTreeMap<String, Vec<String>> =
+		std::collections::BTreeMap::new();
+
+	let mut Nodes:std::collections::BTreeSet<String> =
+		std::collections::BTreeSet::new();
+
+	for Each in &Connections {
+		Edges.entry(Each.From.clone()).or_default().push(Each.To.clone());
+
+		Nodes.insert(Each.From.clone());
+
+		Nodes.insert(Each.To.clone());
+	}
+
+	let mut Incoming:std::collections::BTreeMap<String, usize> =
+		Nodes.iter().map(|Each| (Each.clone(), 0)).collect();
+
+	for To in Edges.values().flatten() {
+		match Incoming.get_mut(To) {
+			Some(Count) => {
+				*Count += 1;
+			},
+
+			None => {},
+		}
+	}
+
+	let mut Ready:Vec<String> = Incoming
+		.iter()
+		.filter(|(_, Count)| **Count == 0)
+		.map(|(Name, _)| Name.clone())
+		.collect();
+
+	let mut Seen = 0usize;
+
+	while let Some(Name) = Ready.pop() {
+		Seen += 1;
+
+		match Edges.get(&Name) {
+			Some(Tos) => {
+				for To in Tos {
+					match Incoming.get_mut(To) {
+						Some(Count) => {
+							*Count -= 1;
+
+							if *Count == 0 {
+								Ready.push(To.clone());
+							}
+						},
+
+						None => {},
+					}
+				}
+			},
+
+			None => {},
+		}
+	}
+
+	if Seen < Nodes.len() {
+		let Cyclic:Vec<String> = Incoming
+			.iter()
+			.filter(|(_, Count)| **Count > 0)
+			.map(|(Name, _)| Name.clone())
+			.collect();
+
+		Out.push(One(
+			"Connection_Acyclic",
+			"Connection",
+			"Error",
+			&format!(
+				"connection graph has a cycle among: {}",
+				Cyclic.join(", ")
+			),
+		));
 	}
 
 	// A Store-owned reducer the kernel declares but cannot dispatch is a

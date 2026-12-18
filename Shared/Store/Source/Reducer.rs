@@ -61,10 +61,12 @@ Family! {
 
 		if !matches!(
 			Each.Lifecycle.as_str(),
+
 			"" | "Init" | "Connected" | "Disconnected" | "Upgrade"
 		) {
 			return Err(format!(
 				"a reducer lifecycle is empty, Init, Connected, Disconnected or Upgrade (got `{}`)",
+
 				Each.Lifecycle
 			));
 		}
@@ -122,16 +124,20 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Rest/Scan", "Rest", "Derive", &["Source"], &["Service", "Channel", "Schema", "Proxy", "Condition", "Command"]),
 
 		("Rest/Model", "Rest", "Derive", &["Service", "Channel", "Schema", "Proxy", "Condition", "Command"], &["Requirement", "Receipt", "Model"]),
+
+		("Freeze::Derive", "Store", "Derive", &["Env", "Freeze"], &["Freeze"]),
+
+		("Lock::Write", "Store", "Derive", &["Freeze", "Lock"], &["Lock"]),
+
+		("Lock::Verify", "Store", "Reduce", &["Lock", "Freeze"], &["Lock"]),
+
+		("Freeze::Run", "Store", "Reduce", &["Env", "Freeze", "Connection"], &["Freeze", "Lock", "Reduction"]),
 	}
 }
 
 /// The reducers registered with one lifecycle (`Init`, `Connected`,
 /// `Disconnected`, `Upgrade`).
-pub fn With_Lifecycle(
-	Store:&Path,
-
-	Which:&str,
-) -> Result<Vec<Type>, String> {
+pub fn With_Lifecycle(Store:&Path, Which:&str) -> Result<Vec<Type>, String> {
 	Ok(Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Lifecycle == Which)
@@ -145,415 +151,514 @@ pub fn With_Lifecycle(
 pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 	// A reducer is one transaction: every `Write_Rows` inside joins it and a
 	// failure (including a hook's) rolls the whole reducer back.
-	crate::Family::Txn(Store, || match Id {
-		"Tree::Derive" => {
-			let Rows = crate::Tree::Derive(Store)?;
+	crate::Family::Txn(Store, || {
+		match Id {
+			"Tree::Derive" => {
+				let Rows = crate::Tree::Derive(Store)?;
 
-			crate::Tree::Write(Store, &Rows)?;
+				crate::Tree::Write(Store, &Rows)?;
 
-			let Digest = crate::Model::Digest_Of(
-				&Rows
-					.iter()
-					.map(|Each| {
-						format!(
-							"{}|{}|{}",
-							Each.Id, Each.Element, Each.Services
+				let Digest = crate::Model::Digest_Of(
+					&Rows
+						.iter()
+						.map(|Each| {
+							format!(
+								"{}|{}|{}",
+								Each.Id, Each.Element, Each.Services
+							)
+						})
+						.collect::<Vec<_>>()
+						.join(";"),
+				);
+
+				let Seq = crate::Reduction::Append(
+					Store,
+					"Tree::Derive",
+					&Digest,
+					&[],
+				)?;
+
+				Ok(format!(
+					"derive Tree::Derive -> {} tree(s), reduction {:?}",
+					Rows.len(),
+					Seq
+				))
+			},
+
+			"Capability::Derive" => {
+				let Rows = crate::Capability::Derive(Store)?;
+
+				crate::Capability::Write(Store, &Rows)?;
+
+				let Digest = crate::Model::Digest_Of(
+					&Rows
+						.iter()
+						.map(|Each| {
+							format!(
+								"{}|{}|{}",
+								Each.Id, Each.Feature, Each.Tree
+							)
+						})
+						.collect::<Vec<_>>()
+						.join(";"),
+				);
+
+				let Seq = crate::Reduction::Append(
+					Store,
+					"Capability::Derive",
+					&Digest,
+					&[],
+				)?;
+
+				Ok(format!(
+					"derive Capability::Derive -> {} capability(ies), \
+					 reduction {:?}",
+					Rows.len(),
+					Seq
+				))
+			},
+
+			"Subscription::Derive" => {
+				let Capabilities = crate::Capability::Read(Store)?;
+
+				let Rows = crate::Subscription::Derive(&Capabilities);
+
+				crate::Subscription::Write(Store, &Rows)?;
+
+				let Digest = crate::Model::Digest_Of(
+					&Rows
+						.iter()
+						.map(|Each| {
+							format!(
+								"{}|{}|{}|{}",
+								Each.Id, Each.Rail, Each.Consumer, Each.Detail
+							)
+						})
+						.collect::<Vec<_>>()
+						.join(";"),
+				);
+
+				let Seq = crate::Reduction::Append(
+					Store,
+					"Subscription::Derive",
+					&Digest,
+					&[],
+				)?;
+
+				Ok(format!(
+					"derive Subscription::Derive -> {} subscription(s), \
+					 reduction {:?}",
+					Rows.len(),
+					Seq
+				))
+			},
+
+			"Position::Derive" => {
+				let Rows = crate::Position::Derive(Store)?;
+
+				crate::Position::Write(Store, &Rows)?;
+
+				let Digest = crate::Model::Digest_Of(
+					&Rows
+						.iter()
+						.map(|Each| {
+							format!(
+								"{}|{}|{}|{}",
+								Each.Family,
+								Each.Discovered,
+								Each.Implemented,
+								Each.Gap
+							)
+						})
+						.collect::<Vec<_>>()
+						.join(";"),
+				);
+
+				let Seq = crate::Reduction::Append(
+					Store,
+					"Position::Derive",
+					&Digest,
+					&[],
+				)?;
+
+				Ok(format!(
+					"derive Position::Derive -> {} family(ies), reduction {:?}",
+					Rows.len(),
+					Seq
+				))
+			},
+
+			"Selection::Derive" => {
+				let Wanted = crate::Constraint::Read(Store)?
+					.into_iter()
+					.find(|Each| Each.Id == "Active")
+					.ok_or_else(|| {
+						String::from(
+							"no `Active` constraint row: seed \
+							 Constraint::Defaults()",
 						)
-					})
-					.collect::<Vec<_>>()
-					.join(";"),
-			);
+					})?;
 
-			let Seq =
-				crate::Reduction::Append(Store, "Tree::Derive", &Digest, &[])?;
+				let Compositions = crate::Composition::Read(Store)?;
 
-			Ok(format!(
-				"derive Tree::Derive -> {} tree(s), reduction {:?}",
-				Rows.len(),
-				Seq
-			))
-		},
+				let Capabilities = crate::Capability::Read(Store)?;
 
-		"Capability::Derive" => {
-			let Rows = crate::Capability::Derive(Store)?;
+				let Row = crate::Selection::Derive(
+					&Wanted,
+					&Compositions,
+					&Capabilities,
+				)?;
 
-			crate::Capability::Write(Store, &Rows)?;
+				crate::Selection::Write(Store, &[Row.clone()])?;
 
-			let Digest = crate::Model::Digest_Of(
-				&Rows
-					.iter()
-					.map(|Each| {
-						format!("{}|{}|{}", Each.Id, Each.Feature, Each.Tree)
-					})
-					.collect::<Vec<_>>()
-					.join(";"),
-			);
+				let Digest = crate::Model::Digest_Of(&format!(
+					"{}|{}|{}",
+					Row.Id, Row.Composition, Row.Host
+				));
 
-			let Seq = crate::Reduction::Append(
-				Store,
-				"Capability::Derive",
-				&Digest,
-				&[],
-			)?;
+				let Seq = crate::Reduction::Append(
+					Store,
+					"Selection::Derive",
+					&Digest,
+					&[],
+				)?;
 
-			Ok(format!(
-				"derive Capability::Derive -> {} capability(ies), reduction \
-				 {:?}",
-				Rows.len(),
-				Seq
-			))
-		},
+				Ok(format!(
+					"reduce Selection::Derive -> {} for {}, reduction {:?}",
+					Row.Composition, Row.Host, Seq
+				))
+			},
 
-		"Subscription::Derive" => {
-			let Capabilities = crate::Capability::Read(Store)?;
+			"Rail::Reduce" => {
+				let Active = crate::Selection::Active(Store)?;
 
-			let Rows = crate::Subscription::Derive(&Capabilities);
+				let Capabilities = crate::Capability::Read(Store)?;
 
-			crate::Subscription::Write(Store, &Rows)?;
+				let Compositions = crate::Composition::Read(Store)?;
 
-			let Digest = crate::Model::Digest_Of(
-				&Rows
-					.iter()
-					.map(|Each| {
-						format!(
-							"{}|{}|{}|{}",
-							Each.Id, Each.Rail, Each.Consumer, Each.Detail
-						)
-					})
-					.collect::<Vec<_>>()
-					.join(";"),
-			);
+				let Routes = crate::Route::Read(Store)?;
 
-			let Seq = crate::Reduction::Append(
-				Store,
-				"Subscription::Derive",
-				&Digest,
-				&[],
-			)?;
+				let Existing = S!(crate::Rail::Read(Store) |> Default);
 
-			Ok(format!(
-				"derive Subscription::Derive -> {} subscription(s), reduction \
-				 {:?}",
-				Rows.len(),
-				Seq
-			))
-		},
+				let (Rails, Touches) = crate::Rail::Reduce(
+					&Capabilities,
+					&Compositions,
+					&Routes,
+					&Active.Composition,
+					&Existing,
+				)?;
 
-		"Position::Derive" => {
-			let Rows = crate::Position::Derive(Store)?;
+				crate::Rail::Write(Store, &Rails)?;
 
-			crate::Position::Write(Store, &Rows)?;
+				crate::Rail::Write_Touches(Store, &Touches)?;
 
-			let Digest = crate::Model::Digest_Of(
-				&Rows
-					.iter()
-					.map(|Each| {
-						format!(
-							"{}|{}|{}|{}",
-							Each.Family,
-							Each.Discovered,
-							Each.Implemented,
-							Each.Gap
-						)
-					})
-					.collect::<Vec<_>>()
-					.join(";"),
-			);
-
-			let Seq = crate::Reduction::Append(
-				Store,
-				"Position::Derive",
-				&Digest,
-				&[],
-			)?;
-
-			Ok(format!(
-				"derive Position::Derive -> {} family(ies), reduction {:?}",
-				Rows.len(),
-				Seq
-			))
-		},
-
-		"Selection::Derive" => {
-			let Wanted = crate::Constraint::Read(Store)?
-				.into_iter()
-				.find(|Each| Each.Id == "Active")
-				.ok_or_else(|| {
-					String::from(
-						"no `Active` constraint row: seed \
-						 Constraint::Defaults()",
-					)
-				})?;
-
-			let Compositions = crate::Composition::Read(Store)?;
-
-			let Capabilities = crate::Capability::Read(Store)?;
-
-			let Row = crate::Selection::Derive(
-				&Wanted,
-				&Compositions,
-				&Capabilities,
-			)?;
-
-			crate::Selection::Write(Store, &[Row.clone()])?;
-
-			let Digest = crate::Model::Digest_Of(&format!(
-				"{}|{}|{}",
-				Row.Id, Row.Composition, Row.Host
-			));
-
-			let Seq = crate::Reduction::Append(
-				Store,
-				"Selection::Derive",
-				&Digest,
-				&[],
-			)?;
-
-			Ok(format!(
-				"reduce Selection::Derive -> {} for {}, reduction {:?}",
-				Row.Composition, Row.Host, Seq
-			))
-		},
-
-		"Rail::Reduce" => {
-			let Active = crate::Selection::Active(Store)?;
-
-			let Capabilities = crate::Capability::Read(Store)?;
-
-			let Compositions = crate::Composition::Read(Store)?;
-
-			let Routes = crate::Route::Read(Store)?;
-
-			let Existing = S!(crate::Rail::Read(Store) |> Default);
-
-			let (Rails, Touches) = crate::Rail::Reduce(
-				&Capabilities,
-				&Compositions,
-				&Routes,
-				&Active.Composition,
-				&Existing,
-			)?;
-
-			crate::Rail::Write(Store, &Rails)?;
-
-			crate::Rail::Write_Touches(Store, &Touches)?;
-
-			let Rail_Parts:Vec<String> =
-				S!(Mapped(Rails, |Each| format!("{}={}", Each.Id, Each.State)));
-
-			let Digest = crate::Model::Digest_Of(&Rail_Parts.join(";"));
-
-			let Touch_Keys:Vec<String> = S!(Mapped(Touches, |Each| {
-				format!("{}#{}", Each.Rail, Each.Seq)
-			}));
-
-			let Seq = crate::Reduction::Append(
-				Store,
-				"Rail::Reduce",
-				&Digest,
-				&Touch_Keys,
-			)?;
-
-			Ok(format!(
-				"reduce Rail::Reduce -> {} rail(s), {} touch(es), reduction \
-				 {:?}",
-				Rails.len(),
-				Touches.len(),
-				Seq
-			))
-		},
-
-		"Manifest::Derive_From_Rails" => {
-			let Capabilities = crate::Capability::Read(Store)?;
-
-			let Compositions = crate::Composition::Read(Store)?;
-
-			let Routes = crate::Route::Read(Store)?;
-
-			let Manifests:Vec<crate::Manifest::Type> = Compositions
-				.iter()
-				.map(|One| -> Result<crate::Manifest::Type, String> {
-					let (Rails, _) = crate::Rail::Reduce(
-						&Capabilities,
-						&Compositions,
-						&Routes,
-						&One.Id,
-						&[],
-					)?;
-
-					Ok(crate::Manifest::Derive_From_Rails(
-						One,
-						&Rails,
-						&Capabilities,
-						&Routes,
-					))
-				})
-				.collect::<Result<_, _>>()?;
-
-			crate::Manifest::Write(Store, &Manifests)?;
-
-			let Digest = crate::Model::Digest_Of(
-				&Manifests
-					.iter()
-					.map(|Each| {
-						format!(
-							"{}|{}|{}",
-							Each.Composition,
-							Each.Included.join(","),
-							Each.Forbidden.join(",")
-						)
-					})
-					.collect::<Vec<_>>()
-					.join(";"),
-			);
-
-			let Seq = crate::Reduction::Append(
-				Store,
-				"Manifest::Derive_From_Rails",
-				&Digest,
-				&[],
-			)?;
-
-			Ok(format!(
-				"reduce Manifest::Derive_From_Rails -> {} manifest(s), \
-				 reduction {:?}",
-				Manifests.len(),
-				Seq
-			))
-		},
-
-		"Check::Run" => {
-			let Diagnostics = crate::Check::Run(Store)?;
-
-			let Diagnostic_Parts:Vec<String> =
-				S!(Mapped(Diagnostics, |Each| {
-					format!("{}@{}", Each.Check, Each.Subject)
+				let Rail_Parts:Vec<String> = S!(Mapped(Rails, |Each| {
+					format!("{}={}", Each.Id, Each.State)
 				}));
 
-			let Digest = crate::Model::Digest_Of(&Diagnostic_Parts.join(";"));
+				let Digest = crate::Model::Digest_Of(&Rail_Parts.join(";"));
 
-			let Seq =
-				crate::Reduction::Append(Store, "Check::Run", &Digest, &[])?;
+				let Touch_Keys:Vec<String> = S!(Mapped(Touches, |Each| {
+					format!("{}#{}", Each.Rail, Each.Seq)
+				}));
 
-			let mut Out = format!(
-				"reduce Check::Run -> {} diagnostic(s), reduction {:?}",
-				Diagnostics.len(),
-				Seq
-			);
+				let Seq = crate::Reduction::Append(
+					Store,
+					"Rail::Reduce",
+					&Digest,
+					&Touch_Keys,
+				)?;
 
-			for Each in &Diagnostics {
-				Out.push_str(&format!(
-					"\n{}[{}]: {} at {}",
-					Each.Severity.to_lowercase(),
-					Each.Check,
-					Each.Message,
-					Each.Subject
-				));
-			}
-
-			Ok(Out)
-		},
-
-		"Keys::Collect" => {
-			let Rows = crate::Keys::Collect(Store)?;
-
-			crate::Keys::Write(Store, &Rows)?;
-
-			let Families:BTreeSet<&str> =
-				Rows.iter().map(|Each| Each.Family.as_str()).collect();
-
-			let Digest = crate::Model::Digest_Of(
-				&Rows
-					.iter()
-					.map(|Each| Each.Key())
-					.collect::<Vec<_>>()
-					.join(";"),
-			);
-
-			let Seq =
-				crate::Reduction::Append(Store, "Keys::Collect", &Digest, &[])?;
-
-			Ok(format!(
-				"derive Keys::Collect -> {} key(s) in {} families, reduction \
-				 {:?}",
-				Rows.len(),
-				Families.len(),
-				Seq
-			))
-		},
-
-		"Feature::Derive" => {
-			let Rows = crate::Feature::Derive(Store)?;
-
-			crate::Feature::Write(Store, &Rows)?;
-
-			let Holes:Vec<&str> = S!(
-				Rows
-					|> Iterate
-					|> Filtered(|Each| Each.Type.is_empty())
-					|> Map(|Each| Each.Id.as_str())
-					|> Collect
-			);
-
-			let Digest = crate::Model::Digest_Of(
-				&Rows
-					.iter()
-					.map(|Each| {
-						format!("{}|{}|{}", Each.Id, Each.Element, Each.Type)
-					})
-					.collect::<Vec<_>>()
-					.join(";"),
-			);
-
-			let Seq = crate::Reduction::Append(
-				Store,
-				"Feature::Derive",
-				&Digest,
-				&[],
-			)?;
-
-			Ok(format!(
-				"derive Feature::Derive -> {} feature(s), {} hole(s) [{}], \
-				 reduction {:?}",
-				Rows.len(),
-				Holes.len(),
-				Holes.join(", "),
-				Seq
-			))
-		},
-
-		"Cascade::Run" => {
-			let Steps = crate::Cascade::Run(Store)?;
-
-			if Steps.is_empty() {
-				Ok(String::from(
-					"reduce Cascade::Run -> at fixed point (no new reductions)",
-				))
-			} else {
 				Ok(format!(
-					"reduce Cascade::Run -> {} step(s): {}",
-					Steps.len(),
-					Steps.join(", ")
+					"reduce Rail::Reduce -> {} rail(s), {} touch(es), \
+					 reduction {:?}",
+					Rails.len(),
+					Touches.len(),
+					Seq
 				))
-			}
-		},
+			},
 
-		Other => {
-			let Rows = S!(Read(Store) |> Default);
+			"Manifest::Derive_From_Rails" => {
+				let Capabilities = crate::Capability::Read(Store)?;
 
-			match Rows.iter().find(|Each| Each.Id == Other) {
-				Some(One) => {
-					Err(format!(
-						"reducer `{Other}` is registered ({}, {}) but no \
-						 dispatcher implements it in this build",
-						One.Element, One.Kind
+				let Compositions = crate::Composition::Read(Store)?;
+
+				let Routes = crate::Route::Read(Store)?;
+
+				let Manifests:Vec<crate::Manifest::Type> = Compositions
+					.iter()
+					.map(|One| -> Result<crate::Manifest::Type, String> {
+						let (Rails, _) = crate::Rail::Reduce(
+							&Capabilities,
+							&Compositions,
+							&Routes,
+							&One.Id,
+							&[],
+						)?;
+
+						Ok(crate::Manifest::Derive_From_Rails(
+							One,
+							&Rails,
+							&Capabilities,
+							&Routes,
+						))
+					})
+					.collect::<Result<_, _>>()?;
+
+				crate::Manifest::Write(Store, &Manifests)?;
+
+				let Digest = crate::Model::Digest_Of(
+					&Manifests
+						.iter()
+						.map(|Each| {
+							format!(
+								"{}|{}|{}",
+								Each.Composition,
+								Each.Included.join(","),
+								Each.Forbidden.join(",")
+							)
+						})
+						.collect::<Vec<_>>()
+						.join(";"),
+				);
+
+				let Seq = crate::Reduction::Append(
+					Store,
+					"Manifest::Derive_From_Rails",
+					&Digest,
+					&[],
+				)?;
+
+				Ok(format!(
+					"reduce Manifest::Derive_From_Rails -> {} manifest(s), \
+					 reduction {:?}",
+					Manifests.len(),
+					Seq
+				))
+			},
+
+			"Check::Run" => {
+				let Diagnostics = crate::Check::Run(Store)?;
+
+				let Diagnostic_Parts:Vec<String> =
+					S!(Mapped(Diagnostics, |Each| {
+						format!("{}@{}", Each.Check, Each.Subject)
+					}));
+
+				let Digest =
+					crate::Model::Digest_Of(&Diagnostic_Parts.join(";"));
+
+				let Seq = crate::Reduction::Append(
+					Store,
+					"Check::Run",
+					&Digest,
+					&[],
+				)?;
+
+				let mut Out = format!(
+					"reduce Check::Run -> {} diagnostic(s), reduction {:?}",
+					Diagnostics.len(),
+					Seq
+				);
+
+				for Each in &Diagnostics {
+					Out.push_str(&format!(
+						"\n{}[{}]: {} at {}",
+						Each.Severity.to_lowercase(),
+						Each.Check,
+						Each.Message,
+						Each.Subject
+					));
+				}
+
+				Ok(Out)
+			},
+
+			"Keys::Collect" => {
+				let Rows = crate::Keys::Collect(Store)?;
+
+				crate::Keys::Write(Store, &Rows)?;
+
+				let Families:BTreeSet<&str> =
+					Rows.iter().map(|Each| Each.Family.as_str()).collect();
+
+				let Digest = crate::Model::Digest_Of(
+					&Rows
+						.iter()
+						.map(|Each| Each.Key())
+						.collect::<Vec<_>>()
+						.join(";"),
+				);
+
+				let Seq = crate::Reduction::Append(
+					Store,
+					"Keys::Collect",
+					&Digest,
+					&[],
+				)?;
+
+				Ok(format!(
+					"derive Keys::Collect -> {} key(s) in {} families, \
+					 reduction {:?}",
+					Rows.len(),
+					Families.len(),
+					Seq
+				))
+			},
+
+			"Feature::Derive" => {
+				let Rows = crate::Feature::Derive(Store)?;
+
+				crate::Feature::Write(Store, &Rows)?;
+
+				let Holes:Vec<&str> = S!(
+					Rows
+						|> Iterate
+						|> Filtered(|Each| Each.Type.is_empty())
+						|> Map(|Each| Each.Id.as_str())
+						|> Collect
+				);
+
+				let Digest = crate::Model::Digest_Of(
+					&Rows
+						.iter()
+						.map(|Each| {
+							format!(
+								"{}|{}|{}",
+								Each.Id, Each.Element, Each.Type
+							)
+						})
+						.collect::<Vec<_>>()
+						.join(";"),
+				);
+
+				let Seq = crate::Reduction::Append(
+					Store,
+					"Feature::Derive",
+					&Digest,
+					&[],
+				)?;
+
+				Ok(format!(
+					"derive Feature::Derive -> {} feature(s), {} hole(s) \
+					 [{}], reduction {:?}",
+					Rows.len(),
+					Holes.len(),
+					Holes.join(", "),
+					Seq
+				))
+			},
+
+			"Cascade::Run" => {
+				let Steps = crate::Cascade::Run(Store)?;
+
+				if Steps.is_empty() {
+					Ok(String::from(
+						"reduce Cascade::Run -> at fixed point (no new \
+						 reductions)",
 					))
-				},
+				} else {
+					Ok(format!(
+						"reduce Cascade::Run -> {} step(s): {}",
+						Steps.len(),
+						Steps.join(", ")
+					))
+				}
+			},
 
-				None => {
-					Err(format!("unknown reducer `{Other}` (try `reducers`)"))
-				},
-			}
-		},
+			"Freeze::Derive" => {
+				let Rows = crate::Freeze::Derive(Store)?;
+
+				let Count = crate::Freeze::Write(Store, &Rows)?;
+
+				Ok(format!("derive Freeze::Derive -> {Count} freeze(s)"))
+			},
+
+			"Lock::Write" => {
+				let Rows = crate::Lock::Seal(Store)?;
+
+				let Count = crate::Lock::Write(Store, &Rows)?;
+
+				Ok(format!("derive Lock::Write -> {Count} lock(s)"))
+			},
+
+			"Lock::Verify" => {
+				crate::Lock::Verify(Store)?;
+
+				let Count = crate::Lock::Read(Store)?.len();
+
+				Ok(format!("reduce Lock::Verify -> {Count} lock(s) verified"))
+			},
+
+			"Freeze::Run" => {
+				// One transaction for the whole pipeline: the lock is sealed
+				// against the freezes this run derived (nested `Txn` joins the
+				// active transaction), and a failed verify rolls every stage
+				// back.
+				let Steps = crate::Family::Txn(
+					Store,
+					|| -> Result<Vec<String>, String> {
+						let mut Out:Vec<String> = Vec::new();
+
+						for Id in
+							["Freeze::Derive", "Lock::Write", "Lock::Verify"]
+						{
+							Out.push(crate::Reducer::Run(Store, Id)?);
+						}
+
+						Ok(Out)
+					},
+				)?;
+
+				let Locks = crate::Lock::Read(Store)?;
+
+				let Digest = crate::Model::Digest_Of(
+					&Locks
+						.iter()
+						.map(|Each| {
+							format!(
+								"{}|{}|{}",
+								Each.Id, Each.Count, Each.Digest
+							)
+						})
+						.collect::<Vec<_>>()
+						.join(";"),
+				);
+
+				let Seq = crate::Reduction::Append(
+					Store,
+					"Freeze::Run",
+					&Digest,
+					&[],
+				)?;
+
+				Ok(format!(
+					"reduce Freeze::Run -> {} lock(s), reduction {:?}: {}",
+					Locks.len(),
+					Seq,
+					Steps.join("; ")
+				))
+			},
+
+			Other => {
+				let Rows = S!(Read(Store) |> Default);
+
+				match Rows.iter().find(|Each| Each.Id == Other) {
+					Some(One) => {
+						Err(format!(
+							"reducer `{Other}` is registered ({}, {}) but no \
+							 dispatcher implements it in this build",
+							One.Element, One.Kind
+						))
+					},
+
+					None => {
+						Err(format!(
+							"unknown reducer `{Other}` (try `reducers`)"
+						))
+					},
+				}
+			},
+		}
 	})
 }

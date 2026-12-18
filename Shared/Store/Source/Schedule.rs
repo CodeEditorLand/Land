@@ -70,6 +70,7 @@ Family! {
 		if Each.Kind != "Reducer" && Each.Kind != "Procedure" {
 			return Err(format!(
 				"a schedule kind is Reducer or Procedure (got `{}`)",
+
 				Each.Kind
 			));
 		}
@@ -77,6 +78,7 @@ Family! {
 		if Each.Repeat != "Once" && Each.Repeat != "Every" {
 			return Err(format!(
 				"a schedule repeat is Once or Every (got `{}`)",
+
 				Each.Repeat
 			));
 		}
@@ -100,7 +102,9 @@ pub fn Due(Store:&std::path::Path, Now:&str) -> Result<Vec<Type>, String> {
 		})
 		.collect();
 
-	Out.sort_by(|A, B| (A.At.as_str(), A.Id.as_str()).cmp(&(B.At.as_str(), B.Id.as_str())));
+	Out.sort_by(|A, B| {
+		(A.At.as_str(), A.Id.as_str()).cmp(&(B.At.as_str(), B.Id.as_str()))
+	});
 
 	Ok(Out)
 }
@@ -125,7 +129,8 @@ pub fn Run_Due(
 		for Each in &Due_Rows {
 			if Each.Kind != "Reducer" {
 				return Err(format!(
-					"schedule `{}` targets a {}; only Reducer targets are dispatched in this build",
+					"schedule `{}` targets a {}; only Reducer targets are \
+					 dispatched in this build",
 					Each.Id, Each.Kind
 				));
 			}

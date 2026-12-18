@@ -95,6 +95,10 @@ fn main() {
 
 		Some("checks") => Checks(&Arguments),
 
+		Some("reducers") => Reducers(&Arguments),
+
+		Some("freeze") => Freeze(&Arguments),
+
 		Some("check") => Check(&Arguments),
 
 		Some("eval") => Eval(&Arguments),
@@ -747,8 +751,46 @@ fn Checks(Arguments:&[String]) {
 	}
 }
 
+fn Reducers(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Reducer::Write(
+		std::path::Path::new(&Arguments[1]),
+		&Store::Reducer::Defaults(),
+	) {
+		Ok(Count) => {
+			println!("reducers\t{Count} reducer(s) written");
+		},
+
+		Err(Why) => {
+			Backplane::Fatal!("store: {Why}", 1);
+		},
+	}
+}
+
+fn Freeze(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Store = std::path::Path::new(&Arguments[1]);
+
+	for Id in ["Freeze::Derive", "Lock::Write", "Lock::Verify"] {
+		match Store::Reducer::Run(Store, Id) {
+			Ok(Text) => {
+				println!("freeze\t{Text}");
+			},
+
+			Err(Why) => {
+				Backplane::Fatal!("store: {Why}", 1);
+			},
+		}
+	}
+}
+
 fn Keys(Arguments:&[String]) {
-	// store keys <store> [family]
 	if Arguments.len() < 2 {
 		Usage();
 	}

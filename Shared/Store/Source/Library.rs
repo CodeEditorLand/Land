@@ -79,6 +79,16 @@ pub mod Schedule;
 
 pub mod Connection;
 
+pub mod Commitlog;
+
+pub mod Migration;
+
+pub mod Freeze;
+
+pub mod Lock;
+
+pub mod View;
+
 pub mod Consumer;
 
 pub mod Cascade;

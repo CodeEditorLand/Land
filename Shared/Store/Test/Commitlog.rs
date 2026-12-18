@@ -1,0 +1,78 @@
+//! # Store::Commitlog test: a committed transaction appends one row, a rolled-back one none
+
+use std::path::PathBuf;
+
+use Store::Commitlog;
+
+fn Scratch(Name:&str) -> PathBuf {
+	let At = std::env::temp_dir().join(format!(
+		"land-store-commitlog-{Name}-{}.redb",
+		std::process::id()
+	));
+
+	let _ = std::fs::remove_file(&At);
+
+	At
+}
+
+fn Entry() -> Store::HostEntry::Type {
+	Store::HostEntry::Type {
+		Host:"Tauri".to_string(),
+
+		From:"a".to_string(),
+
+		To:"b".to_string(),
+
+		Mode:"Disk".to_string(),
+	}
+}
+
+#[test]
+fn a_committed_write_appends_a_commitlog_row() {
+	let At = Scratch("commit");
+
+	Store::HostEntry::Write(&At, &[Entry()]).expect("write host entry");
+
+	let Rows = Commitlog::Read(&At).expect("read commitlog");
+
+	assert_eq!(Rows.len(), 1);
+
+	assert_eq!(Rows[0].Seq, 1);
+
+	assert!(Rows[0].Writes.iter().any(|Each| Each == "Host_Entry:1"));
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn a_rolled_back_transaction_leaves_no_commitlog_row() {
+	let At = Scratch("rollback");
+
+	let Hook = Store::Hook::Type {
+		Id:"Store/Host_Entry/Bad".to_string(),
+
+		Module:"Store".to_string(),
+
+		Table:"Host_Entry".to_string(),
+
+		Phase:"After".to_string(),
+
+		Event:"Write".to_string(),
+
+		Reducer:"No::Such_Reducer".to_string(),
+
+		Order:1,
+	};
+
+	Store::Hook::Write(&At, &[Hook]).expect("write hook");
+
+	let Before = Commitlog::Read(&At).expect("read commitlog").len();
+
+	assert!(Store::HostEntry::Write(&At, &[Entry()]).is_err());
+
+	let After = Commitlog::Read(&At).expect("read commitlog").len();
+
+	assert_eq!(Before, After, "the rolled-back write appended no row");
+
+	let _ = std::fs::remove_file(&At);
+}

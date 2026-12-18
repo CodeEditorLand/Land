@@ -17,11 +17,15 @@ fn Scratch(Name:&str) -> PathBuf {
 
 fn Row(Id:&str, At:&str, Repeat:&str) -> Schedule::Type {
 	Schedule::Type {
-		Id: Id.to_string(),
-		At: At.to_string(),
-		Target: "Keys::Collect".to_string(),
-		Kind: "Reducer".to_string(),
-		Repeat: Repeat.to_string(),
+		Id:Id.to_string(),
+
+		At:At.to_string(),
+
+		Target:"Keys::Collect".to_string(),
+
+		Kind:"Reducer".to_string(),
+
+		Repeat:Repeat.to_string(),
 	}
 }
 
@@ -51,11 +55,8 @@ fn due_returns_only_the_rows_at_or_before_now() {
 fn run_due_runs_a_once_reducer_and_removes_the_row() {
 	let At = Scratch("run");
 
-	Schedule::Write(
-		&At,
-		&[Row("Once", "2026-12-18T02:00:00Z", "Once")],
-	)
-	.expect("write schedule");
+	Schedule::Write(&At, &[Row("Once", "2026-12-18T02:00:00Z", "Once")])
+		.expect("write schedule");
 
 	let Ran = Schedule::Run_Due(&At, "2026-12-18T02:00:00Z").expect("run due");
 
