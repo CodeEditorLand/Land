@@ -1,4 +1,4 @@
-//! # Build: what is required of the build system itself
+//! # Constructive: what is required of the build system itself
 //!
 //! ## What this is
 //!
@@ -800,14 +800,14 @@ mod Requirements_Test {
 		);
 
 		// The cfg emitter lives in `Build/Cfg.rs` (called from the ordered
-		// pipeline in `Build.rs`) and delegates to `Build::Emit` (the
+		// pipeline in `Build.rs`) and delegates to `Constructive::Emit` (the
 		// `Cfg_Flags_From` query over the rails).
 		assert!(
 			Build.contains("EmitCfgFlags")
 				&& (Cfg.contains("Emit_Cfg_Flags")
 					|| Cfg.contains("Cfg_Flags_From")),
 			"Mountain must emit cfg from rails via the store query \
-			 (Cfg::EmitCfgFlags -> Build::Emit::Emit_Cfg_Flags / \
+			 (Cfg::EmitCfgFlags -> Constructive::Emit::Emit_Cfg_Flags / \
 			 Cfg_Flags_From)"
 		);
 	}

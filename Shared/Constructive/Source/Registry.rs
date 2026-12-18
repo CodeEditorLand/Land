@@ -5,7 +5,7 @@
 //! The machinery that turns store rows into `Generated/<Family>.rs` templates:
 //! `Write`, the `Emit_Registry!` / `Render_Registry!` / `Table!` macros, the
 //! `Registry_Render` / `Registry_Spec` types, `Write_Target`, and the
-//! `Settle` fold/expand/fold loop. `Build::Emit` declares the table list and
+//! `Settle` fold/expand/fold loop. `Constructive::Emit` declares the table list and
 //! re-exports `Settle_Registries` at its old path.
 //!
 //! ## Why it exists

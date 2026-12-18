@@ -1,4 +1,4 @@
-//! # Build::Emit: generated build artifacts from the knowledge store
+//! # Constructive::Emit: generated build artifacts from the knowledge store
 //!
 //! ## What this is
 //!

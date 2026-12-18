@@ -1,4 +1,4 @@
-//! # Build::Binary: the workspace binary a build runs, chosen by the profile
+//! # Constructive::Binary: the workspace binary a build runs, chosen by the profile
 //!
 //! ## What this is
 //!
