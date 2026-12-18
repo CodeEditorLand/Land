@@ -81,6 +81,7 @@ macro_rules! Projection {
 				})
 				.collect::<Result<Vec<_>, String>>()?
 				.into_iter()
+
 				$( .filter($Selection) )?
 				.collect();
 

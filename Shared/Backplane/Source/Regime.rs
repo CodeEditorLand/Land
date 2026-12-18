@@ -85,9 +85,13 @@ macro_rules! Regime {
 crate::Regime! {
 	Axes: {
 		Product: [Server, Static, IPC],
+
 		TierSchemeAssets: [Embedded, FileSystem],
+
 		TierIPC: [Mountain, Node, NodeDeferred],
+
 		Compiler: [Rest, ESBuild],
+
 		Profile: [Debug, Release],
 	}
 }

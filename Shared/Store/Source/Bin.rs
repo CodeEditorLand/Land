@@ -749,7 +749,8 @@ fn Checks(Arguments:&[String]) {
 			.unwrap_or_else(|Why| Why);
 
 			println!(
-				"checks	{Count} check(s) written; {Terminals} terminal(s) written; {Keys}"
+				"checks	{Count} check(s) written; {Terminals} terminal(s) \
+				 written; {Keys}"
 			);
 		},
 

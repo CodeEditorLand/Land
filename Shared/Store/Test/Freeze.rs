@@ -15,9 +15,13 @@ fn Scratch(Name:&str) -> PathBuf {
 
 fn Row(
 	Variant:&str,
+
 	Kind:&str,
+
 	Target:&str,
+
 	Key:&str,
+
 	Value:&str,
 ) -> Freeze::Type {
 	let mut Each = Freeze::Type {
