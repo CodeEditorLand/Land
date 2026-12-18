@@ -55,7 +55,7 @@
 		"**/Generated": true,
 		"**/Target": false,
 		"**/Thumbs.db": true,
-		"**/cache": true,
+		"**/cache": false,
 		"**/deps": true,
 		"**/gen": true,
 		"**/incremental": true,
