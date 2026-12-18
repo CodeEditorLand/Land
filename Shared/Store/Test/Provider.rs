@@ -118,6 +118,64 @@ fn Next_Finds_The_Declared_Edge_For_A_Surface() {
 }
 
 #[test]
+fn Swallow_Rules_Map_Each_Active_Provider_Kind() {
+	let Rows = Provider::Defaults();
+
+	let Rules = Provider::Swallow_Rules(&Rows);
+
+	let Find = |Pattern:&str| {
+		Rules
+			.iter()
+			.find(|Each| Each.0 == Pattern)
+			.map(|Each| (Each.1.clone(), Each.2.clone()))
+	};
+
+	assert_eq!(
+		Find("statusbar:set"),
+		Some((String::from("SWALLOW"), String::from("Wind")))
+	);
+
+	assert_eq!(
+		Find("telemetry:*"),
+		Some((String::from("DISCARD"), String::from("None")))
+	);
+
+	assert_eq!(
+		Find("MountainIPCInvoke"),
+		Some((String::from("SWALLOW"), String::from("Mountain")))
+	);
+
+	let mut Retired = Rows[0].clone();
+
+	Retired.State = String::from("Retired");
+
+	Retired.Digest = Provider::Digest_For(&Retired);
+
+	assert!(
+		Provider::Swallow_Rules(&[Retired])
+			.iter()
+			.all(|Each| Each.0 != "statusbar:set"),
+		"a retired provider contributes no rule"
+	);
+
+	let Text = Provider::Swallow_Map_Text(&Rows);
+
+	assert!(
+		Text.contains(
+			"{ pattern: \"statusbar:set\", action: \"SWALLOW\", redirectTo: \"Wind\" }"
+		),
+		"the TS projection carries the native rule: {Text}"
+	);
+
+	assert!(
+		Text.contains(
+			"{ pattern: \"telemetry:*\", action: \"DISCARD\", redirectTo: \"None\" }"
+		),
+		"the TS projection carries the discard rule: {Text}"
+	);
+}
+
+#[test]
 fn Provider_And_Transition_Round_Trip() {
 	let At = Scratch("provider");
 

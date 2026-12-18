@@ -2418,6 +2418,52 @@ pub mod Status {
 	pub const Hole:&str = "Hole";
 }
 
+/// The collector names the mechanism rows point at.
+///
+/// Used by: Store (`Mechanism` rows), Rest (`Facts::*` collectors name the
+/// mechanism they feed).
+pub mod Collector {
+	/// No collector reads this mechanism yet.
+	///
+	/// Used by: Store (`Mechanism`).
+	pub const Pending:&str = "Pending";
+
+	/// The channel-registration collector (`Facts::Channels`).
+	///
+	/// Used by: Store (`Mechanism`), Rest.
+	pub const Channels:&str = "Channels";
+
+	/// The proxy-identifier collector (`Facts::Proxies`).
+	///
+	/// Used by: Store (`Mechanism`), Rest.
+	pub const Proxies:&str = "Proxies";
+
+	/// The command-registration collector (`Facts::Commands`).
+	///
+	/// Used by: Store (`Mechanism`), Rest.
+	pub const Commands:&str = "Commands";
+
+	/// The keybinding-rule collector (`Facts::Keybindings`).
+	///
+	/// Used by: Store (`Mechanism`), Rest.
+	pub const Keybindings:&str = "Keybindings";
+
+	/// The menu-item collector (`Facts::Menus`).
+	///
+	/// Used by: Store (`Mechanism`), Rest.
+	pub const Menus:&str = "Menus";
+
+	/// The extension-point collector.
+	///
+	/// Used by: Store (`Mechanism`), Rest.
+	pub const Extension_Points:&str = "ExtensionPoints";
+
+	/// The service-decorator collector (`Facts::Services`).
+	///
+	/// Used by: Store (`Mechanism`), Rest.
+	pub const Services:&str = "Services";
+}
+
 /// The provider words a surface row carries.
 ///
 /// Used by: Store (`Surface` validation), Maintain (inventory projections).

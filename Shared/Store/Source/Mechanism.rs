@@ -113,7 +113,12 @@ pub const Planes:&[&str] = &[
 /// The mechanisms the inventory enumerates: the finite universe a surface can
 /// come from, with the collector that reads it or `Pending` until one exists.
 fn Defaults_Decl() -> Vec<Type> {
-	use crate::Vocabulary::{Mechanism as M, Plane as P, Status as S};
+	use crate::Vocabulary::{
+		Collector as C,
+		Mechanism as M,
+		Plane as P,
+		Status as S,
+	};
 
 	let Row = |Id:&str, Plane:&str, Collector:&str, Status:&str, Evidence:&str| {
 		Type {
@@ -132,83 +137,83 @@ fn Defaults_Decl() -> Vec<Type> {
 	};
 
 	vec![
-		Row(M::Get_Channel, P::Renderer_Main, S::Pending, S::Pending, "getChannel(name) caller"),
+		Row(M::Get_Channel, P::Renderer_Main, C::Pending, S::Pending, "getChannel(name) caller"),
 		Row(
 			M::Channel_Registration,
 			P::Renderer_Main,
-			"Channels",
+			C::Channels,
 			S::Derived,
 			"channel-registration('id', handler)",
 		),
 		Row(
 			M::Register_Main_Process_Remote_Service,
 			P::Renderer_Main,
-			S::Pending,
+			C::Pending,
 			S::Pending,
 			"main-process remote service declaration",
 		),
 		Row(
 			M::Register_Shared_Process_Remote_Service,
 			P::Shared_Process,
-			S::Pending,
+			C::Pending,
 			S::Pending,
 			"shared-process remote service declaration",
 		),
-		Row(M::IPC_Renderer, P::Renderer_Main, S::Pending, S::Pending, "ipcRenderer.invoke/send/on"),
-		Row(M::Channel_Call, P::Renderer_Main, S::Pending, S::Pending, "IChannel.call(command, arg)"),
+		Row(M::IPC_Renderer, P::Renderer_Main, C::Pending, S::Pending, "ipcRenderer.invoke/send/on"),
+		Row(M::Channel_Call, P::Renderer_Main, C::Pending, S::Pending, "IChannel.call(command, arg)"),
 		Row(
 			M::Create_Proxy_Identifier,
 			P::Ext_Host_Main,
-			"Proxies",
+			C::Proxies,
 			S::Derived,
 			"createProxyIdentifier('MainThreadX')",
 		),
 		Row(
 			M::Register_Command,
 			P::Service,
-			"Commands",
+			C::Commands,
 			S::Derived,
 			"registerCommand('id', handler)",
 		),
 		Row(
 			M::Register_Keybinding_Rule,
 			P::Service,
-			"Keybindings",
+			C::Keybindings,
 			S::Derived,
 			"registerKeybindingRule({ id, key })",
 		),
 		Row(
 			M::Append_Menu_Item,
 			P::Service,
-			"Menus",
+			C::Menus,
 			S::Derived,
 			"appendMenuItem/appendMenuItems",
 		),
 		Row(
 			M::Register_Extension_Point,
 			P::Service,
-			"ExtensionPoints",
+			C::Extension_Points,
 			S::Derived,
 			"registerExtensionPoint({ extensionPoint })",
 		),
 		Row(
 			M::Service_Decorator,
 			P::Service,
-			"Services",
+			C::Services,
 			S::Derived,
 			"service-decorator<T>('id')",
 		),
-		Row(M::Contributes, P::Contribution, S::Pending, S::Pending, "extension manifest contributes.*"),
-		Row(M::Tauri_Command, P::Tauri, S::Pending, S::Pending, "#[tauri::command] / invoke_handler!"),
-		Row(M::VSCode_API, P::Renderer_Ext_Host, S::Pending, S::Pending, "vscode.<namespace>.<member>"),
-		Row(M::Sky_Channel, P::Sky_Bridge, S::Pending, S::Pending, "sky:// channel name"),
+		Row(M::Contributes, P::Contribution, C::Pending, S::Pending, "extension manifest contributes.*"),
+		Row(M::Tauri_Command, P::Tauri, C::Pending, S::Pending, "#[tauri::command] / invoke_handler!"),
+		Row(M::VSCode_API, P::Renderer_Ext_Host, C::Pending, S::Pending, "vscode.<namespace>.<member>"),
+		Row(M::Sky_Channel, P::Sky_Bridge, C::Pending, S::Pending, "sky:// channel name"),
 		Row(
 			M::Mountain_IPC_Invoke,
 			P::Tauri,
-			S::Pending,
+			C::Pending,
 			S::Pending,
 			"MountainIPCInvoke method literal/prefix",
 		),
-		Row(M::Host_Port, P::Host, S::Pending, S::Pending, "Host.Contract port"),
+		Row(M::Host_Port, P::Host, C::Pending, S::Pending, "Host.Contract port"),
 	]
 }
