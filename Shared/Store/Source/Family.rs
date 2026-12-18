@@ -1005,6 +1005,12 @@ macro_rules! Family {
 	};
 }
 
+/// Sort rows in place by a projected key: the shared tail of every `For_*`
+/// / `Reading` helper.
+pub fn Sort_By<T, K:Ord>(Rows:&mut [T], Key:impl Fn(&T) -> K) {
+	Rows.sort_by(|A, B| Key(A).cmp(&Key(B)));
+}
+
 /// SHA-256 over `(key, bytes)` pairs sorted by key: the family's canonical
 /// digest.
 pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> String {

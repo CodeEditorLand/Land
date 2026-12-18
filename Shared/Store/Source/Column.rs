@@ -100,7 +100,6 @@ pub fn Columns(
 		Read(Store)?.into_iter().filter(|Each| Each.Table == Table).collect();
 
 	Out.sort_by(|A, B| (A.Position, &A.Name).cmp(&(B.Position, &B.Name)));
-
 	Ok(Out)
 }
 
