@@ -344,13 +344,47 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		));
 	}
 
+	// Reducer isolation: the dispatch body touches the store only.
+	let Isolation_Root = crate::Address::Root(Store);
+
+	if let Ok(Text) =
+		std::fs::read_to_string(Isolation_Root.join("Shared/Store/Source/Reducer.rs"))
+	{
+		let Patterns = [
+			"std::fs::",
+			"std::net::",
+			"std::process::",
+			"Command::new",
+			"TcpStream",
+			"reqwest::",
+			"ureq::",
+		];
+
+		for (Index, Line) in Text.lines().enumerate() {
+			if Line.trim_start().starts_with("//") {
+				continue;
+			}
+
+			if Patterns.iter().any(|Each| Line.contains(Each)) {
+				Out.push(One(
+					"Every_Reducer_Is_Isolated",
+					&format!("Shared/Store/Source/Reducer.rs:{}", Index + 1),
+					"Error",
+					"reducer dispatch touches I/O; reducers only read and write \
+					 the store",
+				));
+			}
+		}
+	}
+
 	match crate::Rail::Reduce(
 		&Capabilities,
 		&Compositions,
 		&Routes,
 		&Selection.Composition,
 		&Rails,
-	) {		Ok((Expected, _)) => {
+	) {
+		Ok((Expected, _)) => {
 			for Each in &Expected {
 				match Rails_By_ID.get(Each.Id.as_str()) {
 					Some(Found) if Found.State == Each.State => {},

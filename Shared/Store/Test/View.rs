@@ -70,27 +70,28 @@ fn refresh_computes_a_snapshot_and_refuses_unknown_reads() {
 	View::Write(
 		&At,
 		&[
-			Row("Store/Services", "Store", &["Service"], "Services.md"),
+			Row("Store/HostEntries", "Store", &["Host_Entry"], "HostEntries.md"),
 			Row("Store/Bogus", "Store", &["NotATable"], "Bogus.md"),
 		],
 	)
 	.expect("write views");
 
-	let Snapshot = View::Refresh(&At, "Store/Services").expect("refresh");
+	let Snapshot = View::Refresh(&At, "Store/HostEntries").expect("refresh");
 
-	assert_eq!(Snapshot.Id, "Store/Services");
+	assert_eq!(Snapshot.Id, "Store/HostEntries");
 
 	assert_eq!(Snapshot.Reads.len(), 1);
 
-	assert_eq!(Snapshot.Reads[0].0, "Service");
+	assert_eq!(Snapshot.Reads[0].0, "Host_Entry");
 
 	assert_eq!(Snapshot.Digest.len(), 64);
 
-	let Refreshed = View::Refresh_For(&At, &["Service".to_string()]).expect("refresh for");
+	let Refreshed =
+		View::Refresh_For(&At, &["Host_Entry".to_string()]).expect("refresh for");
 
 	assert_eq!(Refreshed.len(), 1);
 
-	assert_eq!(Refreshed[0].Id, "Store/Services");
+	assert_eq!(Refreshed[0].Id, "Store/HostEntries");
 
 	let Err(Why) = View::Refresh(&At, "Store/Bogus") else {
 		panic!("an unknown read must be refused");
