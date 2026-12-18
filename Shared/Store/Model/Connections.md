@@ -3,7 +3,7 @@
 # Store - Connections
 
 revision: `working-tree`
-digest: `8f650c24842bbf77501127eee55a336acd8461487625ec0447b16bac0a6bf546`
+digest: `e7e2c1b86fe8c03c0011c22f8d2ed6d6cc6b9bf5145e9f66c931d9c913f4dd0f`
 
 | Id | From | To | Kind | Order |
 |---|---|---|---|---:|
@@ -16,40 +16,24 @@ digest: `8f650c24842bbf77501127eee55a336acd8461487625ec0447b16bac0a6bf546`
 | `Capability::Derive->Rail::Reduce` | `Capability::Derive` | `Rail::Reduce` | `After` | 0 |
 | `Capability::Derive->Selection::Derive` | `Capability::Derive` | `Selection::Derive` | `After` | 0 |
 | `Capability::Derive->Subscription::Derive` | `Capability::Derive` | `Subscription::Derive` | `After` | 0 |
-| `Cascade::Run->Check::Run` | `Cascade::Run` | `Check::Run` | `After` | 0 |
-| `Cascade::Run->Manifest::Derive_From_Rails` | `Cascade::Run` | `Manifest::Derive_From_Rails` | `After` | 0 |
-| `Cascade::Run->Rail::Reduce` | `Cascade::Run` | `Rail::Reduce` | `After` | 0 |
 | `Concept::Fold->Concept::Seal` | `Concept::Fold` | `Concept::Seal` | `After` | 0 |
-| `Concept::Seal->Freeze::Derive` | `Concept::Seal` | `Freeze::Derive` | `After` | 0 |
-| `Concept::Seal->Freeze::Run` | `Concept::Seal` | `Freeze::Run` | `After` | 0 |
-| `Concept::Seal->Lock::Verify` | `Concept::Seal` | `Lock::Verify` | `After` | 0 |
 | `Concept::Seal->Lock::Write` | `Concept::Seal` | `Lock::Write` | `After` | 0 |
-| `Connection::Derive->Freeze::Run` | `Connection::Derive` | `Freeze::Run` | `After` | 0 |
 | `Feature::Derive->Check::Run` | `Feature::Derive` | `Check::Run` | `After` | 0 |
 | `Feature::Derive->Keys::Collect` | `Feature::Derive` | `Keys::Collect` | `After` | 0 |
 | `Freeze::Derive->Concept::Seal` | `Freeze::Derive` | `Concept::Seal` | `After` | 0 |
-| `Freeze::Derive->Freeze::Run` | `Freeze::Derive` | `Freeze::Run` | `After` | 0 |
-| `Freeze::Derive->Lock::Verify` | `Freeze::Derive` | `Lock::Verify` | `After` | 0 |
 | `Freeze::Derive->Lock::Write` | `Freeze::Derive` | `Lock::Write` | `After` | 0 |
 | `Freeze::Run->Concept::Seal` | `Freeze::Run` | `Concept::Seal` | `After` | 0 |
 | `Freeze::Run/Freeze::Derive` | `Freeze::Run` | `Freeze::Derive` | `Compose` | 1 |
 | `Freeze::Run/Lock::Verify` | `Freeze::Run` | `Lock::Verify` | `Compose` | 3 |
 | `Freeze::Run/Lock::Write` | `Freeze::Run` | `Lock::Write` | `Compose` | 2 |
-| `Keys::Collect->Check::Run` | `Keys::Collect` | `Check::Run` | `After` | 0 |
 | `Lock::Verify->Lock::Write` | `Lock::Verify` | `Lock::Write` | `After` | 0 |
-| `Lock::Write->Lock::Verify` | `Lock::Write` | `Lock::Verify` | `After` | 0 |
 | `Manifest::Derive_From_Rails->Cascade::Run` | `Manifest::Derive_From_Rails` | `Cascade::Run` | `After` | 0 |
 | `Manifest::Derive_From_Rails->Check::Run` | `Manifest::Derive_From_Rails` | `Check::Run` | `After` | 0 |
 | `Position::Derive->Check::Run` | `Position::Derive` | `Check::Run` | `After` | 0 |
 | `Rail::Reduce->Cascade::Run` | `Rail::Reduce` | `Cascade::Run` | `After` | 0 |
 | `Rail::Reduce->Check::Run` | `Rail::Reduce` | `Check::Run` | `After` | 0 |
 | `Rail::Reduce->Manifest::Derive_From_Rails` | `Rail::Reduce` | `Manifest::Derive_From_Rails` | `After` | 0 |
-| `Rest/Model->Check::Run` | `Rest/Model` | `Check::Run` | `After` | 0 |
-| `Rest/Model->Keys::Collect` | `Rest/Model` | `Keys::Collect` | `After` | 0 |
-| `Rest/Scan->Feature::Derive` | `Rest/Scan` | `Feature::Derive` | `After` | 0 |
-| `Rest/Scan->Position::Derive` | `Rest/Scan` | `Position::Derive` | `After` | 0 |
 | `Rest/Scan->Rest/Model` | `Rest/Scan` | `Rest/Model` | `After` | 0 |
-| `Rest/Scan->Tree::Derive` | `Rest/Scan` | `Tree::Derive` | `After` | 0 |
 | `Selection::Derive->Cascade::Run` | `Selection::Derive` | `Cascade::Run` | `After` | 0 |
 | `Selection::Derive->Check::Run` | `Selection::Derive` | `Check::Run` | `After` | 0 |
 | `Selection::Derive->Rail::Reduce` | `Selection::Derive` | `Rail::Reduce` | `After` | 0 |
