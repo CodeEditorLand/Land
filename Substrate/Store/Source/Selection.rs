@@ -1,36 +1,15 @@
 //! # Store::Selection: the active composition and host
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Selection` rows: `{ Id: "Active", Composition, Host }` - the
-//! authored choice of which composition (and host) the build is for.
-//! Switching composition is a record change, not an environment override.
+//! - `Selection` rows `{ Id: "Active", Composition, Host }` MUST record the authored composition/host choice; switching is a record change, not an environment override.
+//! - `Active` MUST read the one active row; a selection without a composition MUST be refused at write; a missing selection MUST be an explicit error naming the absent row.
+//! - `Derive` MUST return the one composition satisfying the constraint (host, required/forbidden capabilities); empty host, unsatisfied constraints or ambiguous matches MUST be refused naming the reason and ids.
 //!
-//! Declared through `Family!` (with `Projection: "selections"` so the write
-//! also records `Metadata/selections`); `Active` reads the one active row.
-//! `Derive` solves the selection from constraints: given a constraint record
-//! (its host, required and forbidden capability ids) and the composition and
-//! capability rows, it returns the one composition that provides every
-//! required id and none of the forbidden ones.
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The rails are reduced against the selected composition. Keeping the
-//! selection as a row means the same single source drives rails, cfg flags,
-//! routes and the manifest, and the selection is visible to the Console, the
-//! emulator and the build alike. Deriving the row from constraints makes the
-//! combination entailed by the composition and capability records instead of
-//! an authored choice that can drift from them.
-//!
-//! ## What it refuses
-//!
-//! - A selection without a composition: refused at write.
-//! - Reading when no selection exists: an explicit error naming the absent row.
-//! - `Derive` with an empty host: refused, a selection needs one.
-//! - `Derive` when no composition satisfies the constraints: an error naming
-//!   the first unsatisfied requirement and the composition ids tried.
-//! - `Derive` when more than one composition satisfies them: an error naming
-//!   the ambiguity and the candidate ids, never a pick by order.
+//! - Rows are declared through `Family!` (`Projection: "selections"`); the selection drives rails, cfg flags, routes and manifest.
+//! - Derivation is entailed by composition and capability rows; never a pick by order.
 
 Family! {
 

@@ -1,24 +1,14 @@
 //! # Store::S2Policy: a rail as an S2 cell with an on/off state
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `S2Policy` rows: `{ Rail, Cell, State, Digest }` - one rail (a build
-//! feature flag, capability, or policy) addressed by an S2 cell and set
-//! `On` or `Off`. The row is self-sealing.
+//! - `S2Policy` rows `{ Rail, Cell, State, Digest }` MUST address one rail by a 16-hex S2 cell and set `State` to `On` or `Off`; rows are self-sealing.
+//! - A policy without rail, cell or state, a non-16-hex cell, a state outside `On`/`Off`, or a mismatched digest MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Rails were names in `Rail` rows and defines in the build; the S2 plan
-//! gives every rail a cell so a subtree of rails can be selected, diffed and
-//! reflowed together. A control-flow template's `Ports` reference the rail
-//! ids; the cell is the address that groups them.
-//!
-//! ## What it refuses
-//!
-//! - A policy without a rail, cell or state.
-//! - A cell that is not a 16-hex S2 key.
-//! - A state outside `On`, `Off`.
-//! - A digest that does not match the row.
+//! - Cells let a subtree of rails be selected, diffed and reflowed together.
+//! - Control-flow templates reference rail ids; the cell groups them.
 
 Family! {
 

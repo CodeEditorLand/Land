@@ -213,8 +213,8 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		.filter(|Each| !Each.is_empty())
 		.unwrap_or_else(|| "Default".to_string());
 
-	let mut Fields:std::collections::BTreeMap<String, (String, String)> =
-		std::collections::BTreeMap::new();
+	let mut Fields:bbtree::unsync::BBTreeMap<String, (String, String)> =
+		bbtree::unsync::BBTreeMap::new();
 
 	// The product descriptor, when the store sits in a Land tree.
 	let Descriptor = S!(crate::Address::Root(Store)

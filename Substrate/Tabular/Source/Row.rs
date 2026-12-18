@@ -74,7 +74,10 @@ where
 	// A small table (rails, subscriptions, selections: tens of rows) parses
 	// faster inline than through a rayon dispatch.
 	if Row.len() < 128 {
-		return Row.iter().map(|(Key, Bytes)| Fault(Key, Bytes)).collect();
+		return Row
+			.iter()
+			.map(|(Key, Bytes)| Fault(Key.as_str(), Bytes.as_slice()))
+			.collect();
 	}
 
 	Row.into_par_iter().map(|(Key, Bytes)| Fault(&Key, &Bytes)).collect()

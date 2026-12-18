@@ -1,26 +1,15 @@
 //! # Store::Mined: an unclaimed AST motif the scan counted
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Mined` rows: `{ Motif, Count, Modules, Sample, Claimed }` - a structural
-//! motif the single source pass saw and no `FactKind` claims: the callee or
-//! member name, how many times it occurs, in how many modules, and one sample
-//! line. The queue of candidate fact kinds is derived from this table, never
-//! invented.
+//! - `Mined` rows `{ Motif, Count, Modules, Sample, Claimed }` MUST record one structural motif seen by the source pass and unclaimed by `FactKind`.
+//! - Rows MUST be declared through `Family!` (`Projection: "mined"`); a row not matching declared fields MUST be refused at write.
+//! - A fact kind MUST NOT be invented outside this table; the candidate queue is derived from mined rows.
 //!
-//! Declared through `Family!` (`Projection: "mined"`).
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The row shape, table and projection are declared once here; `Family!`
-//! derives the typed read/write surface so no caller re-declares them.
-//!
-//! ## What it refuses
-//!
-//! - A row that does not match the declared fields: refused at write by the
-//!   generated `Family!` surface.
-//! - A fact kind invented outside this table: the candidate queue is derived
-//!   from the mined rows, never invented.
+//! - Declaration only; `Family!` derives the typed read/write surface.
+//! - The scan owns counts and samples.
 
 Family! {
 

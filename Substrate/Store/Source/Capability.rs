@@ -199,7 +199,7 @@ fn ID_Of(Tree:&str) -> String {
 	Out
 }
 
-fn Add_Token(Tokens:&mut std::collections::BTreeSet<String>, Token:&str) {
+fn Add_Token(Tokens:&mut bbtree::unsync::BBTreeSet<String>, Token:&str) {
 	if Token.len() >= 4 && !Token.chars().any(|Each| Each.is_whitespace()) {
 		Tokens.insert(Token.to_string());
 	}
@@ -215,8 +215,8 @@ fn Tokens_Of(Store:&std::path::Path, Tree:&crate::Tree::Type) -> Vec<String> {
 		})
 	};
 
-	let mut Tokens:std::collections::BTreeSet<String> =
-		std::collections::BTreeSet::new();
+	let mut Tokens:bbtree::unsync::BBTreeSet<String> =
+		bbtree::unsync::BBTreeSet::new();
 
 	for Each in S!(crate::Service::Read(Store) |> Default) {
 		if Owned(&Each.Module) {

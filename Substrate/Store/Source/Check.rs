@@ -1418,7 +1418,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every boundary names a service that exists in the Service table.
 	{
-		let Services:std::collections::BTreeSet<String> = S!(crate::Service::Read(Store)
+		let Services:bbtree::unsync::BBTreeSet<String> = S!(crate::Service::Read(Store)
 			|> Default
 			|> Into
 			|> Map(|Each| Each.Key())
@@ -1542,11 +1542,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	for (Name, Rows) in &Families {
-		let mut Froms:std::collections::BTreeSet<&str> =
-			std::collections::BTreeSet::new();
+		let mut Froms:bbtree::unsync::BBTreeSet<&str> =
+			bbtree::unsync::BBTreeSet::new();
 
-		let mut Tos:std::collections::BTreeSet<&str> =
-			std::collections::BTreeSet::new();
+		let mut Tos:bbtree::unsync::BBTreeSet<&str> =
+			bbtree::unsync::BBTreeSet::new();
 
 		for One in Rows {
 			Froms.insert(One.From.as_str());
@@ -1588,13 +1588,13 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	let Stored_Checks:std::collections::BTreeSet<String> = S!(Read(Store)
+	let Stored_Checks:bbtree::unsync::BBTreeSet<String> = S!(Read(Store)
 		|> Default
 		|> Into
 		|> Map(|Each| Each.Id)
 		|> Collect);
 
-	let Declared_Checks:std::collections::BTreeSet<String> =
+	let Declared_Checks:bbtree::unsync::BBTreeSet<String> =
 		Defaults().into_iter().map(|Each| Each.Id).collect();
 
 	for Family in crate::Family::All() {
@@ -1608,7 +1608,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 	}
 
-	let Evaluated:std::collections::BTreeSet<String> = Evaluators()
+	let Evaluated:bbtree::unsync::BBTreeSet<String> = Evaluators()
 		.iter()
 		.map(|Each| Each.to_string())
 		.chain(
@@ -1656,10 +1656,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		));
 	}
 
-	let Stored_Reducers:std::collections::BTreeSet<String> =
+	let Stored_Reducers:bbtree::unsync::BBTreeSet<String> =
 		Reducers.iter().map(|Each| Each.Id.clone()).collect();
 
-	let Declared_Reducers:std::collections::BTreeSet<String> =
+	let Declared_Reducers:bbtree::unsync::BBTreeSet<String> =
 		crate::Reducer::Defaults().into_iter().map(|Each| Each.Id).collect();
 
 	for Missing in Declared_Reducers.difference(&Stored_Reducers) {
@@ -1690,7 +1690,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// a reducer nothing declares fails only when someone reads it.
 	let Connections = S!(crate::Connection::Read(Store) |> Default);
 
-	let Known_Reducers:std::collections::BTreeSet<String> = match Reducers
+	let Known_Reducers:bbtree::unsync::BBTreeSet<String> = match Reducers
 		.is_empty()
 	{
 		true => {
@@ -1717,11 +1717,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// A cycle over the declared edges is a loop with no fixed point, even when
 	// the Reads/Writes graph the cascade orders is acyclic.
-	let mut Edges:std::collections::BTreeMap<String, Vec<String>> =
-		std::collections::BTreeMap::new();
+	let mut Edges:bbtree::unsync::BBTreeMap<String, Vec<String>> =
+		bbtree::unsync::BBTreeMap::new();
 
-	let mut Nodes:std::collections::BTreeSet<String> =
-		std::collections::BTreeSet::new();
+	let mut Nodes:bbtree::unsync::BBTreeSet<String> =
+		bbtree::unsync::BBTreeSet::new();
 
 	for Each in &Connections {
 		Edges.entry(Each.From.clone()).or_default().push(Each.To.clone());
@@ -1731,7 +1731,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		Nodes.insert(Each.To.clone());
 	}
 
-	let mut Incoming:std::collections::BTreeMap<String, usize> =
+	let mut Incoming:bbtree::unsync::BBTreeMap<String, usize> =
 		Nodes.iter().map(|Each| (Each.clone(), 0)).collect();
 
 	for To in Edges.values().flatten() {
@@ -1889,7 +1889,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Every mined motif is claimed or explicitly ignored: the catalogue has no
 	// silent unclaimed entry.
-	let Ignored:std::collections::BTreeSet<String> =
+	let Ignored:bbtree::unsync::BBTreeSet<String> =
 		S!(crate::Decision::Read(Store) |> Default)
 			.into_iter()
 			.filter(|Each| Each.Kind == "Ignore")
@@ -1941,7 +1941,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	// A tool is a replayable helper: the tables it names must exist.
-	let Known_Tables:std::collections::BTreeSet<String> = crate::Family::All()
+	let Known_Tables:bbtree::unsync::BBTreeSet<String> = crate::Family::All()
 		.iter()
 		.map(|Each| Each.Name.to_string())
 		.chain(
@@ -2097,7 +2097,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let Procedures:Vec<String> = Rows
 			.iter()
 			.map(|Each| Each.Procedure.clone())
-			.collect::<std::collections::BTreeSet<_>>()
+			.collect::<bbtree::unsync::BBTreeSet<_>>()
 			.into_iter()
 			.collect();
 
@@ -2147,7 +2147,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Rows.is_empty() {
 			let Services = S!(crate::Service::Read(Store) |> Default);
 
-			let Keys:std::collections::BTreeSet<String> = Services
+			let Keys:bbtree::unsync::BBTreeSet<String> = Services
 				.iter()
 				.map(|Each| format!("{}@{}", Each.Id, Each.Module))
 				.collect();
@@ -2190,8 +2190,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let Services = S!(crate::Service::Read(Store) |> Default);
 
 		if !Rows.is_empty() && !Services.is_empty() {
-			let mut Counts:std::collections::BTreeMap<String, usize> =
-				std::collections::BTreeMap::new();
+			let mut Counts:bbtree::unsync::BBTreeMap<String, usize> =
+				bbtree::unsync::BBTreeMap::new();
 
 			for Row in &Rows {
 				*Counts.entry(Row.Service.clone()).or_default() += 1;
@@ -2258,9 +2258,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Derived = S!(crate::Key::Collect(Store) |> Default);
 
-	let Stored_Keys:std::collections::BTreeSet<String> = S!(Keyed_List(Stored));
+	let Stored_Keys:bbtree::unsync::BBTreeSet<String> = S!(Keyed_List(Stored));
 
-	let Derived_Keys:std::collections::BTreeSet<String> =
+	let Derived_Keys:bbtree::unsync::BBTreeSet<String> =
 		S!(Keyed_List(Derived));
 
 	for Missing in Derived_Keys.difference(&Stored_Keys) {

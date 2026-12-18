@@ -1,24 +1,14 @@
 //! # Store::S2Invocation: one shape invocation as a stored edge
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `S2Invocation` rows: `{ Id, Shape, Site, Args, Result, Sequence, Seq,
-//! Digest }` - one call of a shape: the shape it invokes, the site cell
-//! (`module:line`), the argument cells/expressions, the result digest, the
-//! enclosing sequence and the invocation order. The row is self-sealing.
+//! - `S2Invocation` rows `{ Id, Shape, Site, Args, Result, Sequence, Seq, Digest }` MUST record one call: shape, site cell, args, result digest, sequence and order; rows are self-sealing.
+//! - An invocation without id, shape or site MUST be refused; digest MUST match the row.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The map of invocations was a census of chains in prose. As rows, every
-//! invocation is an edge `shape -> site` inside a sequence; the sequence and
-//! flow rows reference the same ids, so the chain
-//! `shape <- invocation <- stored <- invocation <- sequence` is queryable and
-//! reflowable.
-//!
-//! ## What it refuses
-//!
-//! - An invocation without an id, shape or site.
-//! - A digest that does not match the row.
+//! - Every invocation is an edge `shape -> site` inside a sequence; flows and sequences reference the same ids.
+//! - No prose census of chains.
 
 Family! {
 

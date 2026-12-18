@@ -1,28 +1,14 @@
 //! # Store::S2Shape: a lexeme shape stored as an S2 path and cover
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `S2Shape` rows: `{ Id, Name, Kind, Region, Path, Arity, Emit_Digest,
-//! Status, Digest }` - one shape of the scripting lexicon: `Kind` is `Atom`,
-//! `Shape`, `Sequence` or `Flow`; `Region` is the cover (comma-joined 16-hex
-//! cell keys); `Path` is the ordered cell path (`>`-joined 16-hex keys);
-//! `Arity` is the parameter count; `Emit_Digest` is the normalized token
-//! digest. The row is self-sealing.
+//! - `S2Shape` rows `{ Id, Name, Kind, Region, Path, Arity, Emit_Digest, Status, Digest }` MUST record one shape; `Kind` is `Atom`, `Shape`, `Sequence` or `Flow`; `Region`/`Path` are 16-hex cell keys.
+//! - A shape without id, name or kind MUST be refused; digest MUST match the row.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A lexeme shape was a macro-time token template with no durable address.
-//! As an S2 row the shape has a hierarchical key (a parent cell contains its
-//! children, a range scan lists a subtree), a cover for region queries and a
-//! path for order; invocations, sequences and flows reference the same cells,
-//! so S2 on S2 can compose them.
-//!
-//! ## What it refuses
-//!
-//! - A shape without an id, name or kind.
-//! - A kind outside `Atom`, `Shape`, `Sequence`, `Flow`.
-//! - A region or path cell that is not a 16-hex S2 key.
-//! - A digest that does not match the row.
+//! - Shapes have hierarchical keys; invocations, sequences and flows reference the same cells.
+//! - No macro-time token template without a durable address; kind/region/path/digest outside the contract are refused.
 
 Family! {
 

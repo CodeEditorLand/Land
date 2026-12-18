@@ -54,8 +54,8 @@ pub struct Surface_S2 {
 /// plane becomes one sequence whose path and cover are the plane's level-1
 /// cell (`S2Cell::Key_Of(plane, 1)`).
 pub fn S2_From_Surfaces(Surfaces:&[Surface::Type]) -> Surface_S2 {
-	let mut By_Plane:std::collections::BTreeMap<String, Vec<&Surface::Type>> =
-		std::collections::BTreeMap::new();
+	let mut By_Plane:bbtree::unsync::BBTreeMap<String, Vec<&Surface::Type>> =
+		bbtree::unsync::BBTreeMap::new();
 
 	for Each in Surfaces {
 		if Each.Status != "Derived" {

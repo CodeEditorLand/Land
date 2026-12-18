@@ -1,25 +1,14 @@
 //! # Store::S2Flow: a flow stored as a cover of sequences
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `S2Flow` rows: `{ Id, Element, Path, Steps, Inputs, Outputs, Reducer,
-//! Checks, Parent, Region, Digest }` - one flow: the ordered path of its
-//! sequence cells, its `S2Sequence` ids, its inputs and outputs, the reducer
-//! that projects it, its checks, its parent flow (for nesting) and its cover.
-//! The row is self-sealing.
+//! - `S2Flow` rows `{ Id, Element, Path, Steps, Inputs, Outputs, Reducer, Checks, Parent, Region, Digest }` MUST record one flow; path and region cells are 16-hex S2 keys; rows are self-sealing.
+//! - A flow without id or element, a non-16-hex path/region cell, or a mismatched digest MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A flow is the process shape: a sequence of sequences with a reducer and
-//! checks. As an S2 row, a parent flow references child flows by cell, and
-//! `S2::Reflow` recomputes the cover when any step cell changes - S2 on S2 on
-//! S2.
-//!
-//! ## What it refuses
-//!
-//! - A flow without an id or element.
-//! - A path or region cell that is not a 16-hex S2 key.
-//! - A digest that does not match the row.
+//! - `S2::Reflow` recomputes the cover when any step cell changes; parent flows reference child flows by cell.
+//! - No flow outside the S2 plan.
 
 Family! {
 

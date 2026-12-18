@@ -1,22 +1,15 @@
 //! # Store::Session: one recorded Console session
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Session` rows: `{ Id, Started, Ended, Revision, Selection }` - one Console
-//! session over the store, naming its start/end text, the revision and the
-//! selection it ran under. The turns it recorded are `Turn` rows.
+//! - `Session` rows `{ Id, Started, Ended, Revision, Selection }` MUST record one Console session over the store, naming start/end, revision and selection.
+//! - Rows MUST be declared through `Family!` (`Projection: "sessions"`); a row not matching declared fields MUST be refused at write.
+//! - The turns a session recorded MUST be `Turn` rows.
 //!
-//! Declared through `Family!` (`Projection: "sessions"`).
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The row shape, table and projection are declared once here; `Family!`
-//! derives the typed read/write surface so no caller re-declares them.
-//!
-//! ## What it refuses
-//!
-//! - A row that does not match the declared fields: refused at write by the
-//!   generated `Family!` surface.
+//! - Declaration only; `Family!` derives the typed read/write surface.
+//! - No second session log.
 
 Family! {
 

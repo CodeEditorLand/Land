@@ -22,7 +22,7 @@
 #[path = "Template.rs"]
 mod Template;
 
-use std::collections::BTreeMap;
+use bbtree::unsync::BBTreeMap;
 
 fn main() {
 	let Arguments:Vec<String> = std::env::args().skip(1).collect();
@@ -1338,15 +1338,15 @@ fn Surface(Arguments:&[String]) {
 
 	let Boundaries =	S!(Take_Ok(Store::Boundary::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
 
-	let Holes:BTreeMap<String, usize> = Boundaries
+	let Holes:BBTreeMap<String, usize> = Boundaries
 		.iter()
 		.map(|Each| (Each.Service.clone(), Each.Holes))
 		.collect();
 
 	let Channels =	S!(Take_Ok(Store::Channel::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
 
-	let Reached:BTreeMap<String, usize> = {
-		let mut Map:BTreeMap<String, usize> = BTreeMap::new();
+	let Reached:BBTreeMap<String, usize> = {
+		let mut Map:BBTreeMap<String, usize> = BBTreeMap::new();
 
 		for (_, Service) in Store::Channel::Reach(&Channels, &Services) {
 			*Map.entry(Service).or_default() += 1;
@@ -1355,7 +1355,7 @@ fn Surface(Arguments:&[String]) {
 		Map
 	};
 
-	let mut Counts:BTreeMap<String, BTreeMap<String, usize>> = BTreeMap::new();
+	let mut Counts:BBTreeMap<String, BBTreeMap<String, usize>> = BBTreeMap::new();
 
 	for Row in &Consumers {
 		*Counts
@@ -1465,10 +1465,10 @@ fn Consumers(Arguments:&[String]) {
 
 			println!("{} consumer(s)", Rows.len());
 
-			let mut Context_Totals:BTreeMap<String, usize> = BTreeMap::new();
+			let mut Context_Totals:BBTreeMap<String, usize> = BBTreeMap::new();
 
-			let mut By_Service:BTreeMap<String, BTreeMap<String, usize>> =
-				BTreeMap::new();
+			let mut By_Service:BBTreeMap<String, BBTreeMap<String, usize>> =
+				BBTreeMap::new();
 
 			for Row in &Rows {
 				*Context_Totals.entry(Row.Context.clone()).or_default() += 1;

@@ -1,22 +1,14 @@
 //! # Store::Verifier: the artefact gate, shared by the binary and the Console
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One function that checks a built binary against a composition's manifest
-//! (`Manifest::Verify`: forbidden tokens absent, included tokens present),
-//! writes a `Receipt` (`manifest:verify`, `admitted` or `refused`) and returns
-//! the verdict with its report lines.
+//! - `Fn` MUST check a built binary against a composition's manifest (forbidden tokens absent, included tokens present), write a `Receipt` (`manifest:verify`, `admitted`/`refused`), and return verdict plus report lines.
+//! - An absent manifest or composition MUST be named; an unreadable binary MUST return the `Manifest::Verify` error.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! `store verify` and the Console's `verify` must be the same check; keeping the
-//! logic in `Bin.rs` would mean the Console either duplicates it or cannot ask the
-//! question.
-//!
-//! ## What it refuses
-//!
-//! - An absent manifest or composition: named.
-//! - A binary that cannot be read: the `Manifest::Verify` error, returned.
+//! - One check shared by `store verify` and the Console's `verify`.
+//! - No duplicate verification in `Bin.rs`.
 
 use std::path::Path;
 

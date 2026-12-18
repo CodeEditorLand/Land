@@ -159,11 +159,9 @@ fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
 	// canonical digest here, in the same transaction. The table iterates in
 	// key order already, so the digest is computed in one streaming pass
 	// instead of copying every row into memory.
-	let mut Hasher = {
-		use sha2::Digest as _;
+	use sha2::Digest as _;
 
-		sha2::Sha256::new()
-	};
+	let mut Hasher = sha2::Sha256::new();
 
 	for Each in S!(Try(Table.iter()))? {
 		let (Key, Value) = S!(Try(Each))?;
@@ -177,11 +175,7 @@ fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
 		Hasher.update([b'\n']);
 	}
 
-	let Table_Digest = {
-		use sha2::Digest as _;
-
-		crate::Model::Hex(&Hasher.finalize())
-	};
+	let Table_Digest = crate::Model::Hex(&Hasher.finalize());
 
 	let mut Meta = S!(Try(Write.open_table(crate::Table::Metadata)))?;
 

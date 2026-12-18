@@ -12,7 +12,7 @@
 //!
 //! - No hand-spelled per-surface flags; derived flags are rules in the store.
 
-use std::collections::BTreeMap;
+use bbtree::unsync::BBTreeMap;
 
 Family! {
 
@@ -123,7 +123,7 @@ pub fn Digest_For(Each:&Type) -> String {
 pub fn Evaluate(
 	One:&Type,
 
-	States:&BTreeMap<String, bool>,
+	States:&BBTreeMap<String, bool>,
 ) -> Result<bool, String> {
 	let mut Values:Vec<bool> = Vec::new();
 
@@ -172,7 +172,7 @@ pub fn Apply(
 
 			let mut Touches = Touches.clone();
 
-			let States:BTreeMap<String, bool> = Rails
+			let States:BBTreeMap<String, bool> = Rails
 				.iter()
 				.map(|Each| (Each.Id.clone(), Each.State == "On"))
 				.collect();

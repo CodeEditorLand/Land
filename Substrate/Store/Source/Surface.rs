@@ -228,8 +228,8 @@ pub struct Census_Row {
 
 /// Count surfaces per mechanism and status, sorted by mechanism.
 pub fn Census(Store:&std::path::Path) -> Result<Vec<Census_Row>, String> {
-	let mut By:std::collections::BTreeMap<String, Census_Row> =
-		std::collections::BTreeMap::new();
+	let mut By:bbtree::unsync::BBTreeMap<String, Census_Row> =
+		bbtree::unsync::BBTreeMap::new();
 
 	for Each in Read(Store)? {
 		let Entry = By.entry(Each.Mechanism.clone()).or_insert_with(|| {
