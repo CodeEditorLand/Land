@@ -328,7 +328,14 @@ pub fn Write_Rows<T:Serialize>(
 	let Added:Vec<String> = Rows.iter().map(|Each| Key(Each)).collect();
 
 	crate::Family::Txn(Store, || {
-		let Removed = Write_Active(At, Rows, &Key, Projection, Append, Scope)?;
+		let Removed_Raw = Write_Active(At, Rows, &Key, Projection, Append, Scope)?;
+
+		// A key removed and re-inserted in the same write is an update, not a
+		// delete: the net removed set excludes the keys the write adds.
+		let Removed:Vec<String> = Removed_Raw
+			.into_iter()
+			.filter(|One| !Added.contains(One))
+			.collect();
 
 		// The write set entry is `Name:Count` plus the added and removed keys
 		// separated by unit/record separators, so a reader can diff rows per
