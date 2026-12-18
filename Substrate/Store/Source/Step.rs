@@ -1,27 +1,14 @@
 //! # Store::Step: one step of a procedure operating procedure
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Step` rows: `{ Id, Procedure, Profile, Input, Digest, Command, Gate,
-//! Outcome, Receipt }` - one step record for each hook of a procedure's port:
-//! what it ran over, what it produced, which gate judged it and how it
-//! settled. `Id` is `<Port.Id>/<Hook>` (e.g. `Procedure/Export/resolve`),
-//! `Procedure` is the port id.
+//! - `Step` rows `{ Id, Procedure, Profile, Input, Digest, Command, Gate, Outcome, Receipt }` MUST record one step per procedure port hook; `Id` is `<Port.Id>/<Hook>`.
+//! - A step without an id, procedure or profile MUST be refused at write; an outcome outside `Pending`, `Ran`, `Refused` or `Settled` MUST be refused naming the outcome.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The export procedure is a lifecycle port plus per-hook step records, not a
-//! hand-ordered transaction. Each hook writes one row naming its input, digest,
-//! command, gate and outcome, so any procedure (export, infer, ...) can be
-//! read, verified and re-run from the store instead of from a caller's local
-//! variables. The plan, transitions and receipt derivation live in
-//! `Store::Procedure`.
-//!
-//! ## What it refuses
-//!
-//! - A step without an id, a procedure or a profile: refused at write.
-//! - An outcome outside `Pending`, `Ran`, `Refused` or `Settled`: refused at
-//!   write, naming the outcome.
+//! - Lifecycle port plus per-hook step rows, not a hand-ordered transaction.
+//! - Plan, transitions and receipt derivation live in `Store::Procedure`.
 
 Family! {
 

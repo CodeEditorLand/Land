@@ -1,28 +1,15 @@
 //! # Store::Service: the service identifiers VSCode declares, in the store
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Service` table: one record per declared service site in the pinned
-//! upstream source, written by the Element that reads that source and read by
-//! anyone who needs the service surface. The store knows the record and the
-//! table; the mechanism that declares services is the producer's knowledge and
-//! is passed in with the write.
+//! - `Service` rows MUST record one declared service site per upstream source fact, written by its producer and readable by any consumer.
+//! - A service without a module MUST be refused; rows and metadata MUST be replaced in one transaction.
+//! - A row that does not decode MUST be reported, never skipped.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A fact written to a JSON file in `Target/` is one `rm` away from gone and a
-//! second format to keep in step. The store is the one durable place facts
-//! live; the file was only ever a transport. Facts belong in redb, JSON only
-//! where the product itself speaks it (`product.json`,
-//! `extensions.manifest.json`).
-//!
-//! ## What it refuses
-//!
-//! - A service without a module: a service whose owner cannot be named is not
-//!   addressable.
-//! - A partial write: the rows and the metadata record are replaced in one
-//!   transaction, so the store never describes a fact it does not hold.
-//! - A row that does not decode: reported, never skipped.
+//! - Facts live in redb; JSON only where the product speaks it.
+//! - The store owns record and table; the mechanism is producer knowledge passed in with the write.
 
 use std::path::Path;
 

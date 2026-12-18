@@ -1,22 +1,15 @@
 //! # Store::Plan: derivation plans, held as records (no JSON file)
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Plan` table: a named derivation plan (e.g. `Editor`), its schema,
-//! revision, text, digest and derivation. The text is what the generator reads;
-//! the digest pins it; the row replaces a committed plan file.
+//! - `Plan` rows MUST carry name, schema, revision, text, digest, and derivation; the text is what the generator reads and the digest pins it.
+//! - A plan without an id or text MUST be refused at write.
+//! - A row that does not decode MUST be reported with its key, never skipped.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Mountain's `Plan/Editor.json` was a JSON plan file read by its build script
-//! - the last JSON plan in the tree. A plan is a fact like any other: it lives
-//! in redb and the build script reads it from the store, so no JSON file can
-//! drift from the facts.
-//!
-//! ## What it refuses
-//!
-//! - A plan without an id or text: refused at write.
-//! - A row that does not decode: reported with its key, never skipped.
+//! - Plans are facts in redb; no committed JSON plan file can drift from them.
+//! - Declaration only; the generator reads the row.
 
 use std::path::Path;
 

@@ -22,3 +22,5 @@
 pub mod Template;
 
 pub mod File;
+
+pub mod Render;

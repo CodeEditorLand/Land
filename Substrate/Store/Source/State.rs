@@ -1,19 +1,15 @@
 //! # Store::State: the state of one document (or other family instance)
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `State` rows: `{ Family, Id, Version, ContentDigest, Dirty, Readonly,
-//! Orphaned, Encoding, LanguageId }` - one row per live instance of a state
-//! family. For `Family: "Document"` it is the edit-flow state the VSCode
-//! `textfiles.ts` / `textModel.ts` events describe: the version, the digest of
-//! the content, and the dirty / readonly / orphaned flags.
+//! - `State` rows `{ Family, Id, Version, ContentDigest, Dirty, Readonly, Orphaned, Encoding, LanguageId }` MUST hold one row per live instance of a state family.
+//! - Rows MUST be declared through `Family!` (`Key_Mode: Summary`) and derived by the document-state replay.
+//! - A state without a family, id or content digest MUST be refused.
 //!
-//! Declared through `Family!` (`Key_Mode: Summary`); rows are derived and written
-//! by the document-state replay.
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A state without a family, an id or a content digest.
+//! - Derived rows only; the replay owns writes.
+//! - For `Family: "Document"` this is the edit-flow state the text-file events describe.
 
 Family! {
 

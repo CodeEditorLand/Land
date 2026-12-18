@@ -1,28 +1,15 @@
 //! # Store::Poll: answer one Element's question against the store
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The behaviour behind every consumer's poll: read the artefacts
-//! table, compare it with the needs the consumer declared, and report readiness.
+//! - `Poll` MUST read the artefacts table, compare it with the consumer's declared needs, and report readiness.
+//! - An absent store MUST be refused by name; a row that does not decode MUST be reported, never skipped.
+//! - A record whose bytes no longer match its digest MUST be refused; a half-written tree is not readiness.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The macro generates *data* - a name and a list of needs - and this function
-//! does the work. Putting the reading inside the macro would inline `redb` at
-//! every expansion site, so each Element would need its own `redb` dependency
-//! and its own copy of the query. One function, one answer. The resolution and
-//! the byte check live in `Junction`; this module is the consumer's reading of
-//! that board.
-//!
-//! ## What it refuses
-//!
-//! - An absent store: refused by name, because "no store" and "no artefacts"
-//!   lead to opposite conclusions about whether an Element may proceed.
-//! - A row that does not decode: reported, never skipped - a skipped artefact
-//!   makes a consumer believe it has everything.
-//! - A record whose bytes no longer match its digest: a killed build leaves a
-//!   half-written tree while the record still names the previous digest, so a
-//!   record is a claim about bytes, and this is where the bytes are checked.
+//! - Resolution and byte checks live in `Junction`; this module is the consumer's reading of that board.
+//! - The macro generates data; this function does the work.
 
 use std::path::Path;
 

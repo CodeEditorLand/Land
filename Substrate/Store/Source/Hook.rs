@@ -1,30 +1,15 @@
 //! # Store::Hook: reducers attached to table writes
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Hook` rows: `{ Id, Module, Table, Phase, Event, Reducer, Order }` - one
-//! record per reducer attached to a table write. `Phase` is `Before` or
-//! `After`, `Event` is `Write` or `Commit`, and `Reducer` names a row in the
-//! `Reducer` table. `Attached(Store, Table, Phase)` returns the hooks for one
-//! table and phase ordered by `Order` then `Id`; `Dispatch` runs each through
-//! `Reducer::Run` with a depth guard so a hook that writes a table with hooks
-//! cannot recurse without bound.
+//! - `Hook` rows `{ Id, Module, Table, Phase, Event, Reducer, Order }` MUST attach one reducer to a table write; `Phase` is `Before`/`After`, `Event` is `Write`/`Commit`.
+//! - `Attached(Store, Table, Phase)` MUST return hooks ordered by `Order` then `Id`; `Dispatch` MUST run each through `Reducer::Run` with a depth guard.
+//! - A hook without an id, module, table or reducer, or an unknown phase/event, MUST be refused at write; recursion deeper than four dispatches MUST stop and return the hooks run so far.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The reducers are the transactions; nothing attached them to the moment a
-//! table changes. The hook table is that binding: `Family::Write_Rows` reads
-//! the hooks for the family it just wrote (`After`, `Write`) and runs them
-//! through the one dispatcher, so an extension plugs into the store by
-//! declaring a row instead of editing a writer.
-//!
-//! ## What it refuses
-//!
-//! - A hook without an id, module, table or reducer: refused at write.
-//! - A phase other than `Before` / `After` or an event other than `Write` /
-//!   `Commit`: refused at write.
-//! - Recursion deeper than four dispatches: stopped, returns the hooks run so
-//!   far.
+//! - Binding only; reducers are the transactions and `Family::Write_Rows` invokes the dispatcher.
+//! - Extensions plug in by declaring a row, not by editing a writer.
 
 Family! {
 

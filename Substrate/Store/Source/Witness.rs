@@ -1,24 +1,15 @@
 //! # Store::Witness: one macro per symptom probe
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Witness!` macro: one invocation emits a witness module with its check
-//! id, its `Requirement` row and its `Probe` function. The probe body is the
-//! only authored code.
+//! - `Witness!` MUST emit a module with its check id, `Requirement` row and `Probe` function; the probe body is the only authored code.
+//! - A witness without an element, subject, expected value or gate MUST be refused.
+//! - A probe MUST be `Fn(&Path) -> Result<(), String>`; the generated `Probe` only calls the authored closure.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A workaround row names a `Witness` that observes its symptom in its regime.
-//! Writing the id, the requirement row and the probe by hand at three sites
-//! lets them drift; one declaration keeps the id, the requirement and the probe
-//! together.
-//!
-//! ## What it refuses
-//!
-//! - A witness without an element, subject, expected value or gate: the
-//!   requirement it emits would name nothing.
-//! - A probe that is not a `Fn(&Path) -> Result<(), String>`: the generated
-//!   `Probe` only calls the authored closure.
+//! - One declaration keeps the id, requirement and probe together; no second hand-written site.
+//! - Declaration only; the workaround row names the witness.
 
 /// Declare one witness: `ID`, `Requirement()` and `Probe(Store)`. Invoke it
 /// inside its own module (`pub mod <Name> { Witness! { ... } }`) so two

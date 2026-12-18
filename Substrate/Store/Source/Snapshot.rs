@@ -1,22 +1,15 @@
 //! # Store::Snapshot: one open, every table in memory
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One redb open that loads the tables a consumer usually needs together -
-//! `Service`, `Claim`, `Artefact` - into a single value.
+//! - `Snapshot::Load` MUST open redb once and load `Service`, `Claim`, and `Artefact` into one value.
+//! - An absent store MUST be refused by name, never answered as empty.
+//! - A row that does not decode MUST be reported with its table and key, never skipped.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Each reader (`Service::Read`, `Claim::Read`, `Ask::Fn`) opened the database
-//! on its own, so a consumer asking three questions paid three opens and three
-//! file reads. A snapshot opens once and answers from memory; a derivation
-//! works from the snapshot, not from repeated I/O.
-//!
-//! ## What it refuses
-//!
-//! - An absent store: refused by name, never answered as empty.
-//! - A row that does not decode: reported with its table and key, never
-//!   skipped.
+//! - One open per snapshot; derivation works from the snapshot, not repeated I/O.
+//! - Snapshot only; no writes.
 
 use std::path::Path;
 

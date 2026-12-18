@@ -1,23 +1,14 @@
 //! # Store::Receipt: what one derivation run did, recorded as a journal entry
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Receipt` table: one row per derivation run - which rule ran, on which
-//! encoding revision, what output digest it produced, which gate decides it,
-//! and the verdict. Row are upserted by `Element/Id`, so a later run on a new
-//! revision adds to the log instead of overwriting the old one.
+//! - `Receipt` rows MUST record one derivation run: rule, encoding revision, output digest, gate and verdict, upserted by `Element/Id`.
+//! - A receipt without a rule or revision MUST be refused; a row that does not decode MUST be reported with its key, never skipped.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A requirement says what must hold; the receipt says what actually happened
-//! and what was proven. Kept by `(revision, digest)`, the receipts are the
-//! accumulating journal of the provenance log - a later reader can ask what was
-//! believed at revision X.
-//!
-//! ## What it refuses
-//!
-//! - A receipt without a rule or revision: an unattributed run is not evidence.
-//! - A row that does not decode: reported with its key, never skipped.
+//! - Kept by `(revision, digest)` as an accumulating journal; a later run adds to the log.
+//! - No unattributed run is evidence.
 
 use std::path::Path;
 

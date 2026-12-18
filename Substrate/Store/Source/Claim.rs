@@ -1,23 +1,15 @@
 //! # Store::Claim: an Element's request for knowledge, read from the store
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Claim` table: one subscription per (consumer, producer, kind) naming
-//! what an Element needs before it can run. Written by whoever declares the
-//! need; read by `Poll` and by the build's readiness checks.
+//! - `Claim` rows MUST be one subscription per `(consumer, producer, kind)` naming what an Element needs before it can run.
+//! - `Poll` and build readiness checks MUST read claims from the store, never from a JSON file beside the crate.
+//! - An absent store MUST be refused by name; a row that does not decode MUST be reported, never skipped.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A request for knowledge is a fact like any other, and it lives in the store
-//! with the rest of them - not in a JSON file beside the crate. The crate's
-//! source names the store and its own identity; the request itself is generated
-//! into the Claim table and read from there.
-//!
-//! ## What it refuses
-//!
-//! - An absent store: refused by name - "no store" and "no claims" are
-//!   different answers.
-//! - A row that does not decode: reported, never skipped.
+//! - Claims are facts in the store; the crate's source names only the store and its own identity.
+//! - No alternate claim source.
 
 use std::path::Path;
 

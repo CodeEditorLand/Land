@@ -1,25 +1,15 @@
 //! # Store::Check: the compiler-like diagnostics pass
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Check` rows: `{ Id, Subject, Reads, Severity, Message }` - the registered
-//! checks. `Diagnostic` rows: `{ Check, Subject, Severity, Message, Digest }` -
-//! the findings of the last `Run`. `Run(Store)` evaluates the built-in checks
-//! against one snapshot and replaces the diagnostics table; an empty table is a
-//! clean pass.
+//! - `Check` rows `{ Id, Subject, Reads, Severity, Message }` MUST name the registered checks; `Diagnostic` rows record findings of the last `Run`.
+//! - `Run(Store)` MUST evaluate the built-in checks against one snapshot and replace the diagnostics table; an empty table is a clean pass.
+//! - A check without an id or subject MUST be refused at write; a stale rail, missing Cfg subscription or stale manifest MUST be named as a diagnostic.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Every test we write is a check over the store. The Console runs them on demand
-//! and prints compiler-style lines (`error[Rails_Current]: ... at <subject>`);
-//! nothing here parses or compiles code - the store is the symbol table, checks
-//! are diagnostics.
-//!
-//! ## What it refuses
-//!
-//! - A check without an id or subject: refused at write.
-//! - A stale rail, missing Cfg subscription or stale manifest: named as a
-//!   diagnostic.
+//! - The store is the symbol table; checks are diagnostics, not a parser or compiler.
+//! - No second diagnostic table; `Run` replaces the one table.
 
 use std::path::Path;
 

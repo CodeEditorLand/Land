@@ -1,28 +1,16 @@
 //! # Store::Rule: a rail derived from other rails
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Rule` rows: `{ Id, Target, Kind, Inputs, Derivation, Digest }` - one rule
-//! that derives a target rail (`Rail/<Target>`) from input rails:
-//! `All` (all inputs On), `Any` (one input On), `Not` (the one input is Off),
-//! `Implies` (first implies second), `Unless` (first On and second Off). The
-//! row is self-sealing over `Id|Target|Kind|Inputs`.
+//! - `Rule` rows `{ Id, Target, Kind, Inputs, Derivation, Digest }` MUST derive a target rail from input rails via `All`, `Any`, `Not`, `Implies` or `Unless`.
+//! - `Rule::Apply` MUST fold rules over existing rails to a bounded fixed point, append `Touch` rows only on state change, and refuse an absent input rail or a cycle.
+//! - A rule without an id, target, kind or input, or with a kind outside the five, MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Flags used to be hand-spelled per surface; a flag derived from other flags
-//! had no record and no gate. As rows, `Rule::Apply` folds the rules over the
-//! existing rails to a fixed point (bounded), appends `Touch` rows only when a
-//! state changes, and refuses an input rail that is absent (`Unknown` refuses)
-//! or a cycle (budget exhausted).
+//! - Rows are self-sealing over `Id|Target|Kind|Inputs`; a digest that does not match the row, a kind outside the five, an absent input rail or an unreached fixed point is refused.
 //!
-//! ## What it refuses
-//!
-//! - A rule without an id, target, kind or input.
-//! - A kind outside `All`, `Any`, `Not`, `Implies`, `Unless`, or a wrong arity
-//!   for the kind.
-//! - A digest that does not match the row.
-//! - An absent input rail, or a fixed point not reached within the budget.
+//! - No hand-spelled per-surface flags; derived flags are rules in the store.
 
 use std::collections::BTreeMap;
 
