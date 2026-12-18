@@ -4,14 +4,9 @@ use std::path::PathBuf;
 
 use Store::{Migration, View};
 
-fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("land-store-view-{Name}-{}.redb", std::process::id()));
+mod Support;
 
-	let _ = std::fs::remove_file(&At);
-
-	At
-}
+use Support::Scratch;
 
 fn Row(Id:&str, Element:&str, Reads:&[&str], Output:&str) -> View::Type {
 	View::Type {

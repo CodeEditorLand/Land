@@ -4,16 +4,9 @@ use std::path::PathBuf;
 
 use Store::Listener;
 
-fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir().join(format!(
-		"land-store-listener-{Name}-{}.redb",
-		std::process::id()
-	));
+mod Support;
 
-	let _ = std::fs::remove_file(&At);
-
-	At
-}
+use Support::Scratch;
 
 fn Row(Id:&str, Table:&str) -> Listener::Type {
 	Listener::Type {

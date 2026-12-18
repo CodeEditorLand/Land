@@ -53,9 +53,10 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Version.is_empty() {
-			return Err(String::from("a host contract needs an id and a version"));
-		}
+		crate::Seal::Require(
+			"a host contract",
+			&[("Id", &Each.Id), ("Version", &Each.Version)],
+		)?;
 
 		if Each.Operations.is_empty() {
 			return Err(format!(
@@ -86,15 +87,12 @@ Family! {
 			}
 		}
 
-		let Computed = Digest_For(Each);
-
-		if Each.Digest != Computed {
-			return Err(format!(
-				"host contract `{}` digest `{}` != computed `{Computed}`",
-
-				Each.Id, Each.Digest
-			));
-		}
+		crate::Seal::Sealed(
+			"host contract",
+			&Each.Id,
+			&Each.Digest,
+			&Digest_For(Each),
+		)?;
 
 		Ok(())
 	},
@@ -108,12 +106,9 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	Operations.sort();
 
-	crate::Model::Digest_Of(&format!(
-		"{}|{}|{}",
-		Each.Id,
-		Each.Version,
-		Operations.join(",")
-	))
+	let Operations = Operations.join(",");
+
+	crate::Seal::Digest(&[&Each.Id, &Each.Version, &Operations])
 }
 
 /// The host-neutral ports the core and the templates may call.

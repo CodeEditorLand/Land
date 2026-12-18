@@ -4,14 +4,9 @@ use std::path::PathBuf;
 
 use Store::Stream;
 
-fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("land-store-stream-{Name}-{}.redb", std::process::id()));
+mod Support;
 
-	let _ = std::fs::remove_file(&At);
-
-	At
-}
+use Support::Scratch;
 
 #[test]
 fn since_walks_commits_and_resumes_from_a_cursor() {

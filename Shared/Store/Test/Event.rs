@@ -5,14 +5,9 @@ use std::path::PathBuf;
 use redb::TableDefinition;
 use Store::Family;
 
-fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("land-store-event-{Name}-{}.redb", std::process::id()));
+mod Support;
 
-	let _ = std::fs::remove_file(&At);
-
-	At
-}
+use Support::Scratch;
 
 const Probe:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Event_Probe");

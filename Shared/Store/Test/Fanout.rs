@@ -4,14 +4,9 @@ use std::path::PathBuf;
 
 use Store::{Fanout, Hook, View};
 
-fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir()
-		.join(format!("land-store-fanout-{Name}-{}.redb", std::process::id()));
+mod Support;
 
-	let _ = std::fs::remove_file(&At);
-
-	At
-}
+use Support::Scratch;
 
 #[test]
 fn a_write_set_fans_out_to_views_and_hooks() {
