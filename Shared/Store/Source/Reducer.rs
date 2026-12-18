@@ -39,6 +39,10 @@ Family! {
 		/// `Derive` | `Reduce`.
 		Kind: String,
 
+		/// `` | `Init` | `Connected` | `Disconnected` | `Upgrade`.
+		#[serde(default)]
+		Lifecycle: String,
+
 		Reads: Vec<String>,
 
 		Writes: Vec<String>,
@@ -55,10 +59,20 @@ Family! {
 			));
 		}
 
+		if !matches!(
+			Each.Lifecycle.as_str(),
+			"" | "Init" | "Connected" | "Disconnected" | "Upgrade"
+		) {
+			return Err(format!(
+				"a reducer lifecycle is empty, Init, Connected, Disconnected or Upgrade (got `{}`)",
+				Each.Lifecycle
+			));
+		}
+
 		Ok(())
 	},
 
-	Message: "every reducer names its id, element, kind, reads and writes",
+	Message: "every reducer names its id, element, kind, lifecycle, reads and writes",
 }
 
 /// The reducers the kernel runs today.
@@ -71,6 +85,8 @@ macro_rules! Rows {
 			Element:$Element.to_string(),
 
 			Kind:$Kind.to_string(),
+
+			Lifecycle:String::new(),
 
 			Reads:$Reads.iter().map(|Each| Each.to_string()).collect(),
 
@@ -107,6 +123,19 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Rest/Model", "Rest", "Derive", &["Service", "Channel", "Schema", "Proxy", "Condition", "Command"], &["Requirement", "Receipt", "Model"]),
 	}
+}
+
+/// The reducers registered with one lifecycle (`Init`, `Connected`,
+/// `Disconnected`, `Upgrade`).
+pub fn With_Lifecycle(
+	Store:&Path,
+
+	Which:&str,
+) -> Result<Vec<Type>, String> {
+	Ok(Read(Store)?
+		.into_iter()
+		.filter(|Each| Each.Lifecycle == Which)
+		.collect())
 }
 
 /// Dispatch one reducer by id: the single entry point for the REPL and any
