@@ -129,6 +129,160 @@ fn A_Route_Without_Its_Command_Produces_No_Row() {
 }
 
 #[test]
+fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
+	let Row = |Plane:&str, Mechanism:&str, Key:&str, Method:&str| {
+		let Plane = String::from(Plane);
+
+		let Mechanism = String::from(Mechanism);
+
+		let Key = String::from(Key);
+
+		let Method = String::from(Method);
+
+		Store::Surface::Type {
+			Id:Store::Surface::Id_Of(&Plane, &Mechanism, &Key, &Method),
+
+			Plane,
+
+			Mechanism,
+
+			Key,
+
+			Method,
+
+			Signature:String::new(),
+
+			Owner:String::new(),
+
+			Provider:String::from("Unknown"),
+
+			Source:String::from("fixture.ts:1"),
+
+			Status:String::from("Derived"),
+
+			Derivation:String::from("test"),
+		}
+	};
+
+	let Surfaces = vec![
+		Row("RendererMain", "ipcRenderer", "vscode:message", "invoke"),
+		Row("RendererMain", "channel-call", "statusbar:set", ""),
+		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument", ""),
+	];
+
+	let S2 = Store::Join::S2_From_Surfaces(&Surfaces);
+
+	assert_eq!(S2.Invocations.len(), 3);
+
+	assert_eq!(S2.Sequences.len(), 2);
+
+	let Main = S2
+		.Sequences
+		.iter()
+		.find(|Each| Each.Id == "S2Sequence/RendererMain")
+		.expect("one sequence per plane");
+
+	assert_eq!(Main.Steps.len(), 2);
+
+	assert!(
+		Store::S2Sequence::Validate(Path::new(""), Main).is_ok(),
+		"the derived sequence validates"
+	);
+
+	let Invocation = S2
+		.Invocations
+		.iter()
+		.find(|Each| Each.Id == "Invocation/RendererMain/ipcRenderer/vscode:message/invoke")
+		.expect("the ipcRenderer call is an invocation");
+
+	assert_eq!(Invocation.Sequence, "S2Sequence/RendererMain");
+
+	assert_eq!(Invocation.Args, vec![String::from("vscode:message"), String::from("invoke")]);
+
+	assert!(
+		Store::S2Invocation::Validate(Path::new(""), Invocation).is_ok(),
+		"the derived invocation validates"
+	);
+}
+
+#[test]
+fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
+	let Interface = Schema::Type {
+		Id:String::from("src/statusbar.ts#IStatusbar"),
+
+		Kind:String::from("interface"),
+
+		Name:String::from("IStatusbar"),
+
+		Module:String::from("src/statusbar.ts"),
+
+		Line:Some(1),
+
+		SourceSha256:Some(String::from("abc")),
+
+		Side:String::from("browser"),
+
+		Extends:Vec::new(),
+
+		Members:vec![Schema::Member {
+			Name:String::from("setEntry"),
+
+			Kind:String::from("method"),
+
+			Signature:String::from("setEntry(e: Entry): void"),
+		}],
+
+		Holes:Vec::new(),
+
+		Derivation:String::from("oxc:schema"),
+	};
+
+	let Enum = Schema::Type {
+		Id:String::from("src/statusbar.ts#EntryKind"),
+
+		Kind:String::from("enum"),
+
+		Name:String::from("EntryKind"),
+
+		Module:String::from("src/statusbar.ts"),
+
+		Line:Some(9),
+
+		SourceSha256:None,
+
+		Side:String::from("browser"),
+
+		Extends:Vec::new(),
+
+		Members:Vec::new(),
+
+		Holes:Vec::new(),
+
+		Derivation:String::from("oxc:schema"),
+	};
+
+	let Rows = Store::Join::Shapes_From_Schemas(&[Interface, Enum]);
+
+	assert_eq!(Rows.len(), 2);
+
+	let Shape = Rows.iter().find(|Each| Each.Name == "IStatusbar").unwrap();
+
+	assert_eq!(Shape.Id, "S2Shape/IStatusbar");
+
+	assert_eq!(Shape.Kind, "Shape");
+
+	assert_eq!(Shape.Arity, 1);
+
+	assert!(Store::S2Shape::Validate(Path::new(""), Shape).is_ok());
+
+	let Atom = Rows.iter().find(|Each| Each.Name == "EntryKind").unwrap();
+
+	assert_eq!(Atom.Kind, "Atom");
+
+	assert_eq!(Atom.Arity, 0);
+}
+
+#[test]
 fn Service_Boundaries_Join_Only_When_The_Service_Exists() {
 	let Boundary = Store::Boundary::Type {
 		Service:String::from("Svc/Statusbar"),
