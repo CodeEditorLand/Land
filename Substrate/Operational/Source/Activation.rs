@@ -14,6 +14,8 @@
 //! - A receipt without an outcome: `Receipt` requires `Outcome`.
 //! - A runtime registry: these are plain values, not a global dispatcher.
 
+use Compositional::Keyed;
+
 /// One of the four machines that may activate a cell.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Machine {
@@ -31,7 +33,7 @@ pub enum Machine {
 }
 
 // The machine's name, and its parse from that lowercase name.
-crate::Keyed! {
+Keyed! {
 	Enum: Machine,
 
 	Get: Name,
@@ -79,7 +81,7 @@ pub enum State {
 }
 
 // The state's lowercase name, and its parse from that name.
-crate::Keyed! {
+Keyed! {
 	Enum: State,
 
 	Get: Name,
@@ -161,7 +163,7 @@ pub enum Reason {
 }
 
 // The reason's lowercase name, and its parse from that name.
-crate::Keyed! {
+Keyed! {
 	Enum: Reason,
 
 	Get: Name,

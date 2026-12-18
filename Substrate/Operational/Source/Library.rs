@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Context`, `Activation`, `Reduce`, `Seal` and `Migration` MUST own the invocation context, activation vocabulary, pure in-memory reducers, pure sealing helpers and the safe-schema-change allow-list.
-//! - No store or Element dependency; only std and `Kernel`.
+//! - No store or Element dependency; only std, `Kernel`, `Evidential` and `Compositional`.
 //!
 //! ## Limits
 //!
@@ -16,6 +16,8 @@
 	non_upper_case_globals,
 	dead_code
 )]
+
+pub use Kernel::Identity::{Digest, Digest_Of};
 
 pub mod Context;
 

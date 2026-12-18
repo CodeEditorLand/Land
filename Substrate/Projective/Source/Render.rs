@@ -17,7 +17,7 @@
 
 use sha2::Digest as _;
 
-use crate::File::{Digest_Of, Hex};
+use crate::File::Hex;
 
 use ::Tabular::Descriptor::Descriptor;
 

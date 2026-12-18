@@ -13,7 +13,7 @@
 //!   in `Projective`.
 //! - An empty file name or non-deterministic render is refused.
 
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 pub use ::Projective::File::{Digest_Of, Gate, Hex, Write};
 

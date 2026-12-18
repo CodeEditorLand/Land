@@ -13,6 +13,10 @@
 
 pub use Compositional::Graph::*;
 
-pub use Compositional::{Build, Cfg, Environment, Regime};
+pub use Compositional::{
+	Build, Cfg, Element_Assembly, Element_Assembly_Test, Environment, Fatal, Internal,
+	Keyed, Ladder, Logged, Lookup, Names, Panicked, Recover, Refused, Regime, Routes,
+	Trigger,
+};
 
 pub use Operational::Activation;

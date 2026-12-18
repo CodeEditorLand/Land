@@ -1200,7 +1200,7 @@ fn Canonical(Nodes:&[Node], Connections:&[Connection]) -> String {
 }
 
 /// SHA-256 of canonical text as lowercase hex.
-pub fn Digest_Of(Text:&str) -> Digest { Composite::Seal::Digest_Of(Text) }
+pub fn Digest_Of(Text:&str) -> Digest { ::Kernel::Identity::Digest_Of(Text) }
 
 /// Find a cycle in the directed graph using a three-colour DFS.
 fn Find_Cycle(Nodes:&[Node], Connections:&[Connection]) -> Option<Vec<String>> {
@@ -1747,7 +1747,7 @@ macro_rules! Element_Assembly {
 		}
 
 		/// Fold the assembly into a Connective graph and validate it.
-		pub fn Graph() -> Result<$crate::Connective, String> {
+		pub fn Graph() -> Result<$crate::Graph::Connective, String> {
 			let Declaration = Declaration();
 
 			let Materials = Materials();
@@ -1758,7 +1758,7 @@ macro_rules! Element_Assembly {
 				.map(|(Each, Material)| (Each.Name, Material.Name))
 				.collect();
 
-			let Out = $crate::Assembly_Graph(
+			let Out = $crate::Graph::Assembly_Graph(
 				&Declaration.Name,
 
 				&Declaration.Materials,

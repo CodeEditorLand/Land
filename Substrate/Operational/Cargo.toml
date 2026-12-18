@@ -12,3 +12,5 @@ path = "Source/Library.rs"
 
 [dependencies]
 Kernel = { workspace = true }
+Evidential = { workspace = true }
+Compositional = { path = "../Compositional" }
