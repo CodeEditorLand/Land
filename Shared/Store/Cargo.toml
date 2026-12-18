@@ -106,6 +106,10 @@ path = "Test/Constraint.rs"
 name = "Hook"
 path = "Test/Hook.rs"
 
+[[test]]
+name = "Schedule"
+path = "Test/Schedule.rs"
+
 # The tool a shell build calls: a non-Rust Element can publish through it, which is
 # what keeps the daisy chain from stopping at the first pnpm-driven Element.
 [[bin]]

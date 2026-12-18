@@ -304,9 +304,17 @@ pub const ExtensionPoint:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Hook:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Hook");
 
+/// A reducer or procedure triggered at a time: id, at, target, kind, repeat.
+pub const Schedule:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Schedule");
+
 /// One declared workaround with its cause, regime and retirement.
 pub const Workaround:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Workaround");
+
+/// One build-time placement a reducer applies.
+pub const Placement:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Placement");
 
 /// One built-in extension the pinned upstream editor declares.
 pub const Extension:TableDefinition<'static, &'static str, &'static [u8]> =

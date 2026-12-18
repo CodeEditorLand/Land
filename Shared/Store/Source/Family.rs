@@ -452,6 +452,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Reference::Descriptor(),
 		crate::Extension::Descriptor(),
 		crate::Workaround::Descriptor(),
+		crate::Placement::Descriptor(),
 		crate::ExtensionPoint::Descriptor(),
 		crate::Keybinding::Descriptor(),
 		crate::Menu::Descriptor(),
@@ -471,6 +472,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Host::Descriptor(),
 		crate::HostEntry::Descriptor(),
 		crate::Hook::Descriptor(),
+		crate::Schedule::Descriptor(),
 		crate::Consumer::Descriptor(),
 	]
 }

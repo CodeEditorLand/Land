@@ -75,6 +75,8 @@ pub mod HostEntry;
 
 pub mod Hook;
 
+pub mod Schedule;
+
 pub mod Consumer;
 
 pub mod Cascade;
@@ -116,6 +118,8 @@ pub mod Position;
 pub mod Extension;
 
 pub mod Workaround;
+
+pub mod Placement;
 
 pub mod ExtensionPoint;
 
