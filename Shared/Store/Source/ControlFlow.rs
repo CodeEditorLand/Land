@@ -66,21 +66,29 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"a control-flow template",
+
 			&[("Id", &Each.Id), ("Kind", &Each.Kind)],
 		)?;
 
 		crate::Seal::One_Of(
 			"control-flow template",
+
 			&Each.Id,
+
 			"kind",
+
 			&Each.Kind,
+
 			&["Call", "Try", "Branch", "Sequence", "Loop"],
 		)?;
 
 		crate::Seal::Sealed(
 			"control-flow template",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 
@@ -112,26 +120,23 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Steps:vec![
 			String::from("Probe(land:wb:phase:{Phase}:sent)"),
-
 			String::from(
 				"Call(MountainIPCInvoke, lifecycle:advancePhase, [Phase])",
 			),
-
 			String::from("Probe(land:wb:phase:{Phase}:threw)"),
 		],
 
 		Ports:vec![
 			String::from("Rail/Capability.TauriIPC"),
-
 			String::from("Rail/Feature.Telemetry.Marks"),
-
 			String::from("Rail/Policy.Catch"),
 		],
 
 		Args:vec![String::from("Phase")],
 
 		Site:String::from(
-			"Element/Rest/Configuration/Source/Rewrite/Programs/Boot/Main.ts:29",
+			"Element/Rest/Configuration/Source/Rewrite/Programs/Boot/Main.ts:\
+			 29",
 		),
 
 		Digest:String::new(),

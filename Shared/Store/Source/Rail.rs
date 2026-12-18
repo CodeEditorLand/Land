@@ -167,8 +167,7 @@ pub fn Reduce(
 
 		One.Seq = Seq;
 
-		One.Digest =
-			crate::Seal::Digest(&[&One.Id, &One.State]);
+		One.Digest = crate::Seal::Digest(&[&One.Id, &One.State]);
 
 		if Changed {
 			Touches.push(Touch {

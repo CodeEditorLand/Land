@@ -74,22 +74,31 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"an S2 shape",
+
 			&[("Id", &Each.Id), ("Name", &Each.Name), ("Kind", &Each.Kind)],
 		)?;
 
 		crate::Seal::One_Of(
 			"S2 shape",
+
 			&Each.Id,
+
 			"kind",
+
 			&Each.Kind,
+
 			&["Atom", "Shape", "Sequence", "Flow"],
 		)?;
 
 		crate::Seal::One_Of(
 			"S2 shape",
+
 			&Each.Id,
+
 			"status",
+
 			&Each.Status,
+
 			&["Draft", "Active", "Retired"],
 		)?;
 
@@ -103,8 +112,11 @@ Family! {
 
 		crate::Seal::Sealed(
 			"S2 shape",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 

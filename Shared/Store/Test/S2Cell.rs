@@ -42,10 +42,7 @@ fn A_Child_Cell_Computes_Its_Level_Parent_And_Token() {
 
 	assert_eq!(S2Cell::Face(Id), 0);
 
-	assert_eq!(
-		S2Cell::Parent(Id).map(S2Cell::Key),
-		Some(S2Cell::Key(Root))
-	);
+	assert_eq!(S2Cell::Parent(Id).map(S2Cell::Key), Some(S2Cell::Key(Root)));
 
 	assert_eq!(S2Cell::Token(Id), "c");
 

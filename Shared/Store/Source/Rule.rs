@@ -67,18 +67,25 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"a rule",
+
 			&[
 				("Id", &Each.Id),
+
 				("Target", &Each.Target),
+
 				("Kind", &Each.Kind),
 			],
 		)?;
 
 		crate::Seal::One_Of(
 			"rule",
+
 			&Each.Id,
+
 			"kind",
+
 			&Each.Kind,
+
 			&["All", "Any", "Not", "Implies", "Unless"],
 		)?;
 
@@ -100,7 +107,9 @@ Family! {
 					"rule `{}` kind `{}` needs {Needed} input(s), got {}",
 
 					Each.Id,
+
 					Each.Kind,
+
 					Each.Inputs.len()
 				));
 			}
@@ -125,6 +134,7 @@ pub fn Digest_For(Each:&Type) -> String {
 /// `false`, an absent input is refused by name.
 pub fn Evaluate(
 	One:&Type,
+
 	States:&BTreeMap<String, bool>,
 ) -> Result<bool, String> {
 	let mut Values:Vec<bool> = Vec::new();
@@ -161,7 +171,9 @@ pub fn Evaluate(
 /// nothing.
 pub fn Apply(
 	Existing:&[crate::Rail::Type],
+
 	Rules:&[Type],
+
 	Budget:usize,
 ) -> Result<(Vec<crate::Rail::Type>, Vec<crate::Rail::Touch>), String> {
 	let mut Rails:Vec<crate::Rail::Type> = Existing.to_vec();
@@ -200,8 +212,7 @@ pub fn Apply(
 				Some(_) => "Changed",
 			};
 
-			let Digest =
-				crate::Seal::Digest(&[&One.Target, State]);
+			let Digest = crate::Seal::Digest(&[&One.Target, State]);
 
 			match Rails.iter_mut().find(|Each| Each.Id == One.Target) {
 				Some(Each) => {

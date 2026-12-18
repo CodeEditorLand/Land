@@ -421,8 +421,11 @@ pub const Host_Override:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Host_Override");
 
 /// One host substitution: a reversible host swap with its verification.
-pub const Host_Substitution:TableDefinition<'static, &'static str, &'static [u8]> =
-	TableDefinition::new("Host_Substitution");
+pub const Host_Substitution:TableDefinition<
+	'static,
+	&'static str,
+	&'static [u8],
+> = TableDefinition::new("Host_Substitution");
 
 /// One surface provider: plane, channel, method, kind, handler and state.
 pub const Provider:TableDefinition<'static, &'static str, &'static [u8]> =
@@ -456,7 +459,8 @@ pub const S2Invocation:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const S2Sequence:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("S2Sequence");
 
-/// One S2 flow: element, path, sequence steps, inputs, outputs, reducer, checks.
+/// One S2 flow: element, path, sequence steps, inputs, outputs, reducer,
+/// checks.
 pub const S2Flow:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("S2Flow");
 

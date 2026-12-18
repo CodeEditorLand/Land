@@ -86,16 +86,23 @@ Family! {
 
 		crate::Seal::One_Of(
 			"concept",
+
 			&Each.Id,
+
 			"status",
+
 			&Each.Status,
+
 			&["Adopted", "Partial", "Planned"],
 		)?;
 
 		crate::Seal::Sealed(
 			"concept",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 

@@ -779,7 +779,10 @@ fn Checks(Arguments:&[String]) {
 				"Index::Derive",
 				"Listener::Derive",
 			] {
-				let _ = Store::Reducer::Run(std::path::Path::new(&Arguments[1]), Derive);
+				let _ = Store::Reducer::Run(
+					std::path::Path::new(&Arguments[1]),
+					Derive,
+				);
 			}
 
 			let Keys = Store::Reducer::Run(
@@ -905,7 +908,13 @@ fn Columns(Arguments:&[String]) {
 	for Each in &Rows {
 		println!(
 			"column	{}/{} type={} default={} primary={} unique={} position={}",
-			Each.Table, Each.Name, Each.Type, Each.Default, Each.Primary, Each.Unique, Each.Position
+			Each.Table,
+			Each.Name,
+			Each.Type,
+			Each.Default,
+			Each.Primary,
+			Each.Unique,
+			Each.Position
 		);
 	}
 
@@ -915,10 +924,8 @@ fn Columns(Arguments:&[String]) {
 fn Listeners(Arguments:&[String]) {
 	let Store = Store_Path(Arguments);
 
-	let After:u64 = Arguments
-		.get(2)
-		.and_then(|Each| Each.parse().ok())
-		.unwrap_or(0);
+	let After:u64 =
+		Arguments.get(2).and_then(|Each| Each.parse().ok()).unwrap_or(0);
 
 	let Rows = Unwrap(Store::Listener::Read(Store));
 
@@ -948,7 +955,8 @@ fn Refresh(Arguments:&[String]) {
 		Usage();
 	}
 
-	let Snapshot = Unwrap(Store::View::Refresh(Store_Path(Arguments), &Arguments[2]));
+	let Snapshot =
+		Unwrap(Store::View::Refresh(Store_Path(Arguments), &Arguments[2]));
 
 	for (Table, Digest) in &Snapshot.Reads {
 		println!("refresh	read {Table} {Digest}");

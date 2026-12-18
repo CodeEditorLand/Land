@@ -70,11 +70,16 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"a transition",
+
 			&[
 				("Id", &Each.Id),
+
 				("Surface", &Each.Surface),
+
 				("From", &Each.From),
+
 				("Event", &Each.Event),
+
 				("To", &Each.To),
 			],
 		)?;
@@ -95,8 +100,11 @@ Family! {
 
 		crate::Seal::Sealed(
 			"transition",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 
@@ -122,8 +130,11 @@ pub fn Digest_For(Each:&Type) -> String {
 /// event, or `None` when the machine has no such edge.
 pub fn Next<'a>(
 	Rows:&'a [Type],
+
 	Surface:&str,
+
 	From:&str,
+
 	Event:&str,
 ) -> Option<&'a Type> {
 	Rows.iter().find(|Each| {

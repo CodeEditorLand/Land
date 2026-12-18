@@ -74,11 +74,11 @@ pub fn Last(Store:&Path) -> Result<Type, String> {
 /// the keys removed.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Change {
-	pub Table: String,
+	pub Table:String,
 
-	pub Added: Vec<String>,
+	pub Added:Vec<String>,
 
-	pub Removed: Vec<String>,
+	pub Removed:Vec<String>,
 }
 
 /// Parse commitlog write-set entries (`Name:Count\u{1}added\u{1}removed`) into
@@ -118,11 +118,7 @@ pub fn Changes_Of(Writes:&[String]) -> Vec<Change> {
 			})
 			.unwrap_or_default();
 
-		Out.push(Change {
-			Table,
-			Added,
-			Removed,
-		});
+		Out.push(Change { Table, Added, Removed });
 	}
 
 	Out

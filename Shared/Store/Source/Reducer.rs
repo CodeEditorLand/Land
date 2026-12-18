@@ -17,7 +17,7 @@
 //!
 //! - A reducer without an id or element: refused at write.
 
-use std::{cell::RefCell, collections::BTreeSet, path::Path};
+use std::{collections::BTreeSet, path::Path};
 
 Family! {
 
@@ -138,6 +138,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Column::Derive", "Store", "Derive", &["Schema", "Column"], &["Column"]),
 
 		("Index::Derive", "Store", "Derive", &["Column", "Index"], &["Index"]),
+
 		("Listener::Derive", "Store", "Derive", &["View", "Listener"], &["Listener"]),
 
 		("Lock::Write", "Store", "Derive", &["Freeze", "Lock"], &["Lock"]),

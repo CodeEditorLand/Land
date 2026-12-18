@@ -55,9 +55,13 @@ Family! {
 
 		crate::Seal::One_Of(
 			"host entry",
+
 			&Each.From,
+
 			"mode",
+
 			&Each.Mode,
+
 			&["Disk", "Embed"],
 		)?;
 

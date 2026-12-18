@@ -79,28 +79,41 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"a provider",
+
 			&[
 				("Id", &Each.Id),
+
 				("Plane", &Each.Plane),
+
 				("Channel", &Each.Channel),
+
 				("Owner", &Each.Owner),
+
 				("Kind", &Each.Kind),
 			],
 		)?;
 
 		crate::Seal::One_Of(
 			"provider",
+
 			&Each.Id,
+
 			"kind",
+
 			&Each.Kind,
+
 			&["Native", "Upstream", "Emulated", "Remote", "Discard"],
 		)?;
 
 		crate::Seal::One_Of(
 			"provider",
+
 			&Each.Id,
+
 			"state",
+
 			&Each.State,
+
 			&["Active", "Retired"],
 		)?;
 
@@ -114,8 +127,11 @@ Family! {
 
 		crate::Seal::Sealed(
 			"provider",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 
@@ -203,7 +219,8 @@ pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
 
 	for (Pattern, Action, Redirect) in Rules {
 		Out.push_str(&format!(
-			"\t{{ pattern: \"{Pattern}\", action: \"{Action}\", redirectTo: \"{Redirect}\" }},\n"
+			"\t{{ pattern: \"{Pattern}\", action: \"{Action}\", redirectTo: \
+			 \"{Redirect}\" }},\n"
 		));
 	}
 
@@ -216,11 +233,17 @@ pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
 /// telemetry surface, one lifecycle method.
 fn Defaults_Decl() -> Vec<Type> {
 	let Row = |Plane:&str,
+
 	           Channel:&str,
+
 	           Method:&str,
+
 	           Kind:&str,
+
 	           Handler:&str,
+
 	           Mock:&str,
+
 	           Owner:&str| {
 		let mut Each = Type {
 			Id:Id_Of(Plane, Channel, Method),
@@ -261,15 +284,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			"",
 			"Wind",
 		),
-		Row(
-			"RendererMain",
-			"telemetry:*",
-			"",
-			"Discard",
-			"",
-			"",
-			"Wind",
-		),
+		Row("RendererMain", "telemetry:*", "", "Discard", "", "", "Wind"),
 		Row(
 			"RendererMain",
 			"MountainIPCInvoke",

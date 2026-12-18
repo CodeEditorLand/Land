@@ -73,11 +73,16 @@ Family! {
 	Validate: |Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"a host override",
+
 			&[
 				("Id", &Each.Id),
+
 				("Contract", &Each.Contract),
+
 				("Port", &Each.Port),
+
 				("Host", &Each.Host),
+
 				("Provider", &Each.Provider),
 			],
 		)?;
@@ -101,6 +106,7 @@ Family! {
 		let Known_Contract = crate::HostContract::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Contract)
+
 			|| crate::Seal::Known(Store, crate::Table::Host_Contract, &Each.Contract);
 
 		if !Known_Contract {
@@ -114,6 +120,7 @@ Family! {
 		let Known_Host = crate::Host::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Host)
+
 			|| crate::Seal::Known(Store, crate::Table::Host, &Each.Host);
 
 		if !Known_Host {
@@ -127,6 +134,7 @@ Family! {
 		let Known_Provider = crate::HostProvider::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Provider)
+
 			|| crate::Seal::Known(Store, crate::Table::Host_Provider, &Each.Provider);
 
 		if !Known_Provider {
@@ -139,8 +147,11 @@ Family! {
 
 		crate::Seal::Sealed(
 			"host override",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 
@@ -170,8 +181,11 @@ pub fn Digest_For(Each:&Type) -> String {
 /// active provider's binding is used. Returns `(provider id, expression)`.
 pub fn Resolve(
 	Contract:&str,
+
 	Port:&str,
+
 	Overrides:&[Type],
+
 	Providers:&[crate::HostProvider::Type],
 ) -> Result<(String, String), String> {
 	let Matches:Vec<&Type> = Overrides

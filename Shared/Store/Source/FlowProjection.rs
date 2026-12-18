@@ -70,28 +70,41 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"a flow projection",
+
 			&[
 				("Id", &Each.Id),
+
 				("Template", &Each.Template),
+
 				("Selection", &Each.Selection),
+
 				("Output_Kind", &Each.Output_Kind),
+
 				("Status", &Each.Status),
 			],
 		)?;
 
 		crate::Seal::One_Of(
 			"flow projection",
+
 			&Each.Id,
+
 			"output kind",
+
 			&Each.Output_Kind,
+
 			&["File", "Token", "None"],
 		)?;
 
 		crate::Seal::One_Of(
 			"flow projection",
+
 			&Each.Id,
+
 			"status",
+
 			&Each.Status,
+
 			&["Current", "Stale", "Refused"],
 		)?;
 
@@ -107,8 +120,11 @@ Family! {
 
 		crate::Seal::Sealed(
 			"flow projection",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 
@@ -154,9 +170,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Rails:vec![
 			String::from("Rail/Capability.TauriIPC=On"),
-
 			String::from("Rail/Feature.Telemetry.Marks=On"),
-
 			String::from("Rail/Policy.Catch=On"),
 		],
 

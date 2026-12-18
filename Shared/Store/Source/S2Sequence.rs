@@ -57,6 +57,7 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"an S2 sequence",
+
 			&[("Id", &Each.Id), ("Path", &Each.Path)],
 		)?;
 
@@ -70,8 +71,11 @@ Family! {
 
 		crate::Seal::Sealed(
 			"S2 sequence",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 

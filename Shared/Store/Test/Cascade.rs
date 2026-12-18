@@ -118,11 +118,8 @@ fn a_failing_after_edge_keeps_the_source_step_committed() {
 
 	Seed(&At);
 
-	Connection::Write(
-		&At,
-		&[Edge("F", "Tree::Derive", "Nope::Run", "After")],
-	)
-	.expect("write connection");
+	Connection::Write(&At, &[Edge("F", "Tree::Derive", "Nope::Run", "After")])
+		.expect("write connection");
 
 	let Err(Why) = Cascade::Run(&At) else {
 		panic!("a failing After edge must fail the cascade");
@@ -130,9 +127,13 @@ fn a_failing_after_edge_keeps_the_source_step_committed() {
 
 	assert!(Why.contains("Nope::Run"), "names the failing target: {Why}");
 
-	let Reduction = Store::Reduction::Latest(&At, "Tree::Derive").expect("reduction");
+	let Reduction =
+		Store::Reduction::Latest(&At, "Tree::Derive").expect("reduction");
 
-	assert!(Reduction > 0, "the source step committed before the After edge failed");
+	assert!(
+		Reduction > 0,
+		"the source step committed before the After edge failed"
+	);
 
 	let _ = std::fs::remove_file(&At);
 }

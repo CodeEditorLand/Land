@@ -137,24 +137,20 @@ pub fn Rows(
 /// removed in the watched table.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Delta {
-	pub Seq: u64,
+	pub Seq:u64,
 
-	pub Listener: String,
+	pub Listener:String,
 
-	pub Inserts: Vec<String>,
+	pub Inserts:Vec<String>,
 
-	pub Deletes: Vec<String>,
+	pub Deletes:Vec<String>,
 }
 
 /// The row deltas committed after `After`: for every commit and every
 /// listener whose table changed, the keys the transaction added and removed
 /// (`Fanout::Changes_Of`). A listener's own `Where` predicate is not applied
 /// (keys carry no row values); `Rows` evaluates the query.
-pub fn Deltas(
-	Store:&std::path::Path,
-
-	After:u64,
-) -> Result<Vec<Delta>, String> {
+pub fn Deltas(Store:&std::path::Path, After:u64) -> Result<Vec<Delta>, String> {
 	let Listeners = Read(Store)?;
 
 	let mut Out:Vec<Delta> = Vec::new();
@@ -198,7 +194,9 @@ pub fn Deltas(
 		}
 	}
 
-	Out.sort_by(|A, B| (A.Seq, A.Listener.as_str()).cmp(&(B.Seq, B.Listener.as_str())));
+	Out.sort_by(|A, B| {
+		(A.Seq, A.Listener.as_str()).cmp(&(B.Seq, B.Listener.as_str()))
+	});
 
 	Ok(Out)
 }

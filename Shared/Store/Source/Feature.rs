@@ -88,6 +88,7 @@ Family! {
 		if !Each.Type.is_empty()
 
 			&& !crate::Seal::Known(Store, crate::Table::Schema, &Each.Type)
+
 		{
 			return Err(format!(
 				"feature type `{}` is not in Schema",

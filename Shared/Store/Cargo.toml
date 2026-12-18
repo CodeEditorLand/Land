@@ -11,6 +11,7 @@ edition = "2021"
 [dependencies]
 FactoryMacro = { path = "../Factory/Macro" }
 Backplane = { workspace = true }
+REPL = { path = "../REPL", optional = true }
 
 bbtree = { workspace = true }
 prettyplease = { workspace = true }
@@ -19,11 +20,10 @@ quote = { workspace = true }
 rayon = { workspace = true }
 redb = { workspace = true }
 serde = { workspace = true }
-serde_json = { version = "1" }
+serde_json = { workspace = true }
 sha2 = { workspace = true }
 syn = { workspace = true }
 toml = { workspace = true }
-REPL = { path = "../REPL", optional = true }
 salsa = { workspace = true, optional = true }
 
 [features]
@@ -213,6 +213,14 @@ path = "Test/S2Cell.rs"
 [[test]]
 name = "S2Stores"
 path = "Test/S2Stores.rs"
+
+[[test]]
+name = "Join"
+path = "Test/Join.rs"
+
+[[test]]
+name = "S2Reflow"
+path = "Test/S2Reflow.rs"
 
 # The tool a shell build calls: a non-Rust Element can publish through it, which is
 # what keeps the daisy chain from stopping at the first pnpm-driven Element.

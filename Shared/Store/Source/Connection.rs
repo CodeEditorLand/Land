@@ -22,7 +22,8 @@
 //! ## What it refuses
 //!
 //! - A connection without an id, a source or a target: refused at write.
-//! - A kind other than `Compose` / `After` / `Before` / `Order`: refused at write.
+//! - A kind other than `Compose` / `After` / `Before` / `Order`: refused at
+//!   write.
 //! - A self-edge (`From == To`): refused at write.
 
 Family! {
@@ -77,6 +78,7 @@ Family! {
 
 		if !matches!(
 			Each.Kind.as_str(),
+
 			"Compose" | "After" | "Before" | "Order"
 		) {
 			return Err(format!(

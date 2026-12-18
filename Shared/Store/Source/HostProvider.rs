@@ -72,18 +72,25 @@ Family! {
 	Validate: |Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"a host provider",
+
 			&[
 				("Id", &Each.Id),
+
 				("Contract", &Each.Contract),
+
 				("Owner", &Each.Owner),
 			],
 		)?;
 
 		crate::Seal::One_Of(
 			"host provider",
+
 			&Each.Id,
+
 			"state",
+
 			&Each.State,
+
 			&["Active", "Retired", "Rollback"],
 		)?;
 
@@ -127,6 +134,7 @@ Family! {
 		let Known = crate::HostContract::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Contract)
+
 			|| crate::Seal::Known(Store, crate::Table::Host_Contract, &Each.Contract);
 
 		if !Known {
@@ -139,8 +147,11 @@ Family! {
 
 		crate::Seal::Sealed(
 			"host provider",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 
@@ -205,6 +216,7 @@ pub fn Bindings_Of(Each:&Type) -> Result<Vec<(String, String)>, String> {
 /// The contract operations a provider does not bind: the named holes.
 pub fn Missing_Ports(
 	Contract:&crate::HostContract::Type,
+
 	Provider:&Type,
 ) -> Result<Vec<String>, String> {
 	let Bound = Bindings_Of(Provider)?;
@@ -226,6 +238,7 @@ pub fn Missing_Ports(
 /// the ambiguity.
 pub fn Active<'a>(
 	Contract:&str,
+
 	Providers:&'a [Type],
 ) -> Result<&'a Type, String> {
 	let Active:Vec<&Type> = Providers
@@ -255,7 +268,9 @@ pub fn Active<'a>(
 /// active provider binds it, or the call refuses by name.
 pub fn Resolve(
 	Contract:&str,
+
 	Port:&str,
+
 	Providers:&[Type],
 ) -> Result<String, String> {
 	Binding(Active(Contract, Providers)?, Port)

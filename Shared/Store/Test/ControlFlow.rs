@@ -95,7 +95,8 @@ fn The_Projection_Id_Is_Template_Slash_Selection() {
 fn ControlFlow_And_Projection_Round_Trip() {
 	let At = Scratch("control-flow");
 
-	ControlFlow::Write(&At, &ControlFlow::Defaults()).expect("writes templates");
+	ControlFlow::Write(&At, &ControlFlow::Defaults())
+		.expect("writes templates");
 
 	FlowProjection::Write(&At, &FlowProjection::Defaults())
 		.expect("writes projections");

@@ -72,6 +72,7 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"an S2 cell",
+
 			&[("Cell", &Each.Cell), ("Kind", &Each.Kind)],
 		)?;
 
@@ -82,7 +83,9 @@ Family! {
 				"S2 cell `{}` level {} != key level {}",
 
 				Each.Cell,
+
 				Each.Level,
+
 				Level(Id)
 			));
 		}
@@ -92,7 +95,9 @@ Family! {
 				"S2 cell `{}` face {} != key face {}",
 
 				Each.Cell,
+
 				Each.Face,
+
 				Face(Id)
 			));
 		}
@@ -119,8 +124,11 @@ Family! {
 
 		crate::Seal::Sealed(
 			"S2 cell",
+
 			&Each.Cell,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 
@@ -137,9 +145,7 @@ pub fn Key(Id:u64) -> String { format!("{Id:016x}") }
 /// Parse a canonical 16-hex cell key back to the 64-bit id.
 pub fn Parse_Key(Cell:&str) -> Result<u64, String> {
 	if Cell.len() != 16 || !Cell.chars().all(|Each| Each.is_ascii_hexdigit()) {
-		return Err(format!(
-			"S2 cell key `{Cell}` is not 16 hex digits"
-		));
+		return Err(format!("S2 cell key `{Cell}` is not 16 hex digits"));
 	}
 
 	u64::from_str_radix(Cell, 16)

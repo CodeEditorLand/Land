@@ -67,13 +67,17 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"an S2 invocation",
+
 			&[("Id", &Each.Id), ("Shape", &Each.Shape), ("Site", &Each.Site)],
 		)?;
 
 		crate::Seal::Sealed(
 			"S2 invocation",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 
@@ -105,7 +109,8 @@ fn Defaults_Decl() -> Vec<Type> {
 		Shape:String::from("S2Shape/Texted"),
 
 		Site:String::from(
-			"Element/Rest/Configuration/Source/Rewrite/Programs/Boot/Main.ts:36",
+			"Element/Rest/Configuration/Source/Rewrite/Programs/Boot/Main.ts:\
+			 36",
 		),
 
 		Args:vec![String::from("Phase")],

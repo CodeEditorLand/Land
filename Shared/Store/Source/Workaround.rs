@@ -84,12 +84,18 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"a workaround",
+
 			&[
 				("Id", &Each.Id),
+
 				("Element", &Each.Element),
+
 				("Kind", &Each.Kind),
+
 				("Cause", &Each.Cause),
+
 				("Retire", &Each.Retire),
+
 				("Witness", &Each.Witness),
 			],
 		)?;

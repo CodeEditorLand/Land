@@ -62,30 +62,44 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"a mechanism",
+
 			&[
 				("Id", &Each.Id),
+
 				("Plane", &Each.Plane),
+
 				("Collector", &Each.Collector),
+
 				("Status", &Each.Status),
 			],
 		)?;
 
 		crate::Seal::One_Of(
 			"mechanism",
+
 			&Each.Id,
+
 			"plane",
+
 			&Each.Plane,
+
 			Planes,
 		)?;
 
 		crate::Seal::One_Of(
 			"mechanism",
+
 			&Each.Id,
+
 			"status",
+
 			&Each.Status,
+
 			&[
 				crate::Vocabulary::Status::Derived,
+
 				crate::Vocabulary::Status::Pending,
+
 				crate::Vocabulary::Status::Excluded,
 			],
 		)?;
@@ -120,24 +134,31 @@ fn Defaults_Decl() -> Vec<Type> {
 		Status as S,
 	};
 
-	let Row = |Id:&str, Plane:&str, Collector:&str, Status:&str, Evidence:&str| {
-		Type {
-			Id:String::from(Id),
+	let Row =
+		|Id:&str, Plane:&str, Collector:&str, Status:&str, Evidence:&str| {
+			Type {
+				Id:String::from(Id),
 
-			Plane:String::from(Plane),
+				Plane:String::from(Plane),
 
-			Collector:String::from(Collector),
+				Collector:String::from(Collector),
 
-			Status:String::from(Status),
+				Status:String::from(Status),
 
-			Evidence:String::from(Evidence),
+				Evidence:String::from(Evidence),
 
-			Derivation:String::from("Store::Mechanism::Defaults"),
-		}
-	};
+				Derivation:String::from("Store::Mechanism::Defaults"),
+			}
+		};
 
 	vec![
-		Row(M::Get_Channel, P::Renderer_Main, C::Pending, S::Pending, "getChannel(name) caller"),
+		Row(
+			M::Get_Channel,
+			P::Renderer_Main,
+			C::Pending,
+			S::Pending,
+			"getChannel(name) caller",
+		),
 		Row(
 			M::Channel_Registration,
 			P::Renderer_Main,
@@ -159,8 +180,20 @@ fn Defaults_Decl() -> Vec<Type> {
 			S::Pending,
 			"shared-process remote service declaration",
 		),
-		Row(M::IPC_Renderer, P::Renderer_Main, C::Pending, S::Pending, "ipcRenderer.invoke/send/on"),
-		Row(M::Channel_Call, P::Renderer_Main, C::Pending, S::Pending, "IChannel.call(command, arg)"),
+		Row(
+			M::IPC_Renderer,
+			P::Renderer_Main,
+			C::Pending,
+			S::Pending,
+			"ipcRenderer.invoke/send/on",
+		),
+		Row(
+			M::Channel_Call,
+			P::Renderer_Main,
+			C::Pending,
+			S::Pending,
+			"IChannel.call(command, arg)",
+		),
 		Row(
 			M::Create_Proxy_Identifier,
 			P::Ext_Host_Main,
@@ -203,10 +236,34 @@ fn Defaults_Decl() -> Vec<Type> {
 			S::Derived,
 			"service-decorator<T>('id')",
 		),
-		Row(M::Contributes, P::Contribution, C::Pending, S::Pending, "extension manifest contributes.*"),
-		Row(M::Tauri_Command, P::Tauri, C::Pending, S::Pending, "#[tauri::command] / invoke_handler!"),
-		Row(M::VSCode_API, P::Renderer_Ext_Host, C::Pending, S::Pending, "vscode.<namespace>.<member>"),
-		Row(M::Sky_Channel, P::Sky_Bridge, C::Pending, S::Pending, "sky:// channel name"),
+		Row(
+			M::Contributes,
+			P::Contribution,
+			C::Pending,
+			S::Pending,
+			"extension manifest contributes.*",
+		),
+		Row(
+			M::Tauri_Command,
+			P::Tauri,
+			C::Pending,
+			S::Pending,
+			"#[tauri::command] / invoke_handler!",
+		),
+		Row(
+			M::VSCode_API,
+			P::Renderer_Ext_Host,
+			C::Pending,
+			S::Pending,
+			"vscode.<namespace>.<member>",
+		),
+		Row(
+			M::Sky_Channel,
+			P::Sky_Bridge,
+			C::Pending,
+			S::Pending,
+			"sky:// channel name",
+		),
 		Row(
 			M::Mountain_IPC_Invoke,
 			P::Tauri,
@@ -214,6 +271,12 @@ fn Defaults_Decl() -> Vec<Type> {
 			S::Pending,
 			"MountainIPCInvoke method literal/prefix",
 		),
-		Row(M::Host_Port, P::Host, C::Pending, S::Pending, "Host.Contract port"),
+		Row(
+			M::Host_Port,
+			P::Host,
+			C::Pending,
+			S::Pending,
+			"Host.Contract port",
+		),
 	]
 }

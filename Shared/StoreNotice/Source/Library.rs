@@ -833,13 +833,13 @@ pub fn Emergent(Input:TokenStream) -> TokenStream {
 						_ => "Other",
 					};
 
-					N!(Guard(
-						ALLOW_ITEMS.contains(&Kind),
-						format!(
-							"{}: item kind `{Kind}` is not in the allowlist",
-							At
-						)
+				if !ALLOW_ITEMS.contains(&Kind) {
+					return Err(format!(
+						"{}: item kind `{Kind}` is not in the allowlist",
+
+						At
 					));
+				}
 				}
 			}
 
@@ -970,6 +970,7 @@ macro_rules! Shield_AST {
 
 				N!(Guard(
 					ALLOW_ITEMS.contains(&Kind),
+
 					format!("{}: item kind `{Kind}` is not in the allowlist", At)
 				));
 			}

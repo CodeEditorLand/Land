@@ -240,7 +240,8 @@ pub mod Marker {
 	/// The icon-stylesheet URL rewrite marker in `iconsStyleSheet.js`.
 	///
 	/// Used by: Rest (`Rewrite::Icon`).
-	pub const Icon_Stylesheet:&str = "/* __LAND_ICONS_STYLESHEET_URL_REWRITE_V2__ */";
+	pub const Icon_Stylesheet:&str =
+		"/* __LAND_ICONS_STYLESHEET_URL_REWRITE_V2__ */";
 
 	/// The file-icon-theme URL rewrite marker in `fileIconThemeData.js`.
 	///
@@ -260,7 +261,8 @@ pub mod Marker {
 	/// The marker line the sequential loader module carries.
 	///
 	/// Used by: Rest (`Sequential`, `Sequential/Loader.ts`).
-	pub const Sequential_Loader:&str = "/*! Sequential dynamic import loader */";
+	pub const Sequential_Loader:&str =
+		"/*! Sequential dynamic import loader */";
 
 	/// The boot mark before the window configuration resolves.
 	///
@@ -349,107 +351,155 @@ pub mod IPC {
 
 	/// Wire method `extensions:activate`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Activate:&str = "extensions:activate";
 
 	/// Wire method `extensions:download`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Download:&str = "extensions:download";
 
 	/// Wire method `extensions:get`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Get:&str = "extensions:get";
 
 	/// Wire method `extensions:getAll`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Get_All:&str = "extensions:getAll";
 
 	/// Wire method `extensions:getCoreTranslation`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
-	pub const Extensions_Get_Core_Translation:&str = "extensions:getCoreTranslation";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
+	pub const Extensions_Get_Core_Translation:&str =
+		"extensions:getCoreTranslation";
 
 	/// Wire method `extensions:getExtensions`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Get_Extensions:&str = "extensions:getExtensions";
 
 	/// Wire method `extensions:getExtensionsControlManifest`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
-	pub const Extensions_Get_Extensions_Control_Manifest:&str = "extensions:getExtensionsControlManifest";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
+	pub const Extensions_Get_Extensions_Control_Manifest:&str =
+		"extensions:getExtensionsControlManifest";
 
 	/// Wire method `extensions:getInstalled`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Get_Installed:&str = "extensions:getInstalled";
 
 	/// Wire method `extensions:getManifest`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Get_Manifest:&str = "extensions:getManifest";
 
 	/// Wire method `extensions:getRecommendations`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
-	pub const Extensions_Get_Recommendations:&str = "extensions:getRecommendations";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
+	pub const Extensions_Get_Recommendations:&str =
+		"extensions:getRecommendations";
 
 	/// Wire method `extensions:getUninstalled`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Get_Uninstalled:&str = "extensions:getUninstalled";
 
 	/// Wire method `extensions:install`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Install:&str = "extensions:install";
 
 	/// Wire method `extensions:isActive`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Is_Active:&str = "extensions:isActive";
 
 	/// Wire method `extensions:query`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Query:&str = "extensions:query";
 
 	/// Wire method `extensions:reinstall`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Reinstall:&str = "extensions:reinstall";
 
 	/// Wire method `extensions:resetPinnedStateForAllUserExtensions`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
-	pub const Extensions_Reset_Pinned_State_For_All_User_Extensions:&str = "extensions:resetPinnedStateForAllUserExtensions";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
+	pub const Extensions_Reset_Pinned_State_For_All_User_Extensions:&str =
+		"extensions:resetPinnedStateForAllUserExtensions";
 
 	/// Wire method `extensions:scanSystemExtensions`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
-	pub const Extensions_Scan_System_Extensions:&str = "extensions:scanSystemExtensions";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
+	pub const Extensions_Scan_System_Extensions:&str =
+		"extensions:scanSystemExtensions";
 
 	/// Wire method `extensions:scanUserExtensions`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
-	pub const Extensions_Scan_User_Extensions:&str = "extensions:scanUserExtensions";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
+	pub const Extensions_Scan_User_Extensions:&str =
+		"extensions:scanUserExtensions";
 
 	/// Wire method `extensions:search`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Search:&str = "extensions:search";
 
 	/// Wire method `extensions:uninstall`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Uninstall:&str = "extensions:uninstall";
 
 	/// Wire method `extensions:updateMetadata`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind (`extensions`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Extensions/ExtensionsRouter.rs`), Wind
+	/// (`extensions`).
 	pub const Extensions_Update_Metadata:&str = "extensions:updateMetadata";
 
 	// ---- git ----
@@ -557,79 +607,94 @@ pub mod IPC {
 
 	/// Wire method `output:appendLine`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Output/OutputRouter.rs`), Wind (`output`).
+	/// Used by: Mountain (`WindServiceHandlers/Output/OutputRouter.rs`), Wind
+	/// (`output`).
 	pub const Output_Append_Line:&str = "output:appendLine";
 
 	/// Wire method `output:clear`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Output/OutputRouter.rs`), Wind (`output`).
+	/// Used by: Mountain (`WindServiceHandlers/Output/OutputRouter.rs`), Wind
+	/// (`output`).
 	pub const Output_Clear:&str = "output:clear";
 
 	/// Wire method `output:create`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Output/OutputRouter.rs`), Wind (`output`).
+	/// Used by: Mountain (`WindServiceHandlers/Output/OutputRouter.rs`), Wind
+	/// (`output`).
 	pub const Output_Create:&str = "output:create";
 
 	/// Wire method `output:dispose`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Output/OutputRouter.rs`), Wind (`output`).
+	/// Used by: Mountain (`WindServiceHandlers/Output/OutputRouter.rs`), Wind
+	/// (`output`).
 	pub const Output_Dispose:&str = "output:dispose";
 
 	/// Wire method `output:replace`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Output/OutputRouter.rs`), Wind (`output`).
+	/// Used by: Mountain (`WindServiceHandlers/Output/OutputRouter.rs`), Wind
+	/// (`output`).
 	pub const Output_Replace:&str = "output:replace";
 
 	/// Wire method `output:show`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Output/OutputRouter.rs`), Wind (`output`).
+	/// Used by: Mountain (`WindServiceHandlers/Output/OutputRouter.rs`), Wind
+	/// (`output`).
 	pub const Output_Show:&str = "output:show";
 
 	// ---- search ----
 
 	/// Wire method `search:cancel`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind (`search`).
+	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind
+	/// (`search`).
 	pub const Search_Cancel:&str = "search:cancel";
 
 	/// Wire method `search:clearCache`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind (`search`).
+	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind
+	/// (`search`).
 	pub const Search_Clear_Cache:&str = "search:clearCache";
 
 	/// Wire method `search:fileSearch`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind (`search`).
+	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind
+	/// (`search`).
 	pub const Search_File_Search:&str = "search:fileSearch";
 
 	/// Wire method `search:findFiles`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind (`search`).
+	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind
+	/// (`search`).
 	pub const Search_Find_Files:&str = "search:findFiles";
 
 	/// Wire method `search:findInFiles`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind (`search`).
+	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind
+	/// (`search`).
 	pub const Search_Find_In_Files:&str = "search:findInFiles";
 
 	/// Wire method `search:onDidChangeResult`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind (`search`).
+	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind
+	/// (`search`).
 	pub const Search_On_Did_Change_Result:&str = "search:onDidChangeResult";
 
 	/// Wire method `search:searchFile`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind (`search`).
+	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind
+	/// (`search`).
 	pub const Search_Search_File:&str = "search:searchFile";
 
 	/// Wire method `search:searchText`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind (`search`).
+	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind
+	/// (`search`).
 	pub const Search_Search_Text:&str = "search:searchText";
 
 	/// Wire method `search:textSearch`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind (`search`).
+	/// Used by: Mountain (`WindServiceHandlers/Search/SearchRouter.rs`), Wind
+	/// (`search`).
 	pub const Search_Text_Search:&str = "search:textSearch";
 
 	// ---- themes ----
@@ -653,13 +718,15 @@ pub mod IPC {
 
 	/// Wire method `workspaces:enterWorkspace`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Workspaces/EnterWorkSpace.rs`), Wind (`workspaces`).
+	/// Used by: Mountain (`WindServiceHandlers/Workspaces/EnterWorkSpace.rs`),
+	/// Wind (`workspaces`).
 	pub const Workspaces_Enter_Workspace:&str = "workspaces:enterWorkspace";
 
 	/// Wire method `workspaces:getDirtyWorkspaces`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/?`), Wind (`workspaces`).
-	pub const Workspaces_Get_Dirty_Workspaces:&str = "workspaces:getDirtyWorkspaces";
+	pub const Workspaces_Get_Dirty_Workspaces:&str =
+		"workspaces:getDirtyWorkspaces";
 
 	/// Wire method `workspaces:getFolders`.
 	///
@@ -673,13 +740,17 @@ pub mod IPC {
 
 	/// Wire method `workspaces:getRecentlyOpened`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind (`workspaces`).
-	pub const Workspaces_Get_Recently_Opened:&str = "workspaces:getRecentlyOpened";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind
+	/// (`workspaces`).
+	pub const Workspaces_Get_Recently_Opened:&str =
+		"workspaces:getRecentlyOpened";
 
 	/// Wire method `workspaces:getWorkSpaceName`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/?`), Wind (`workspaces`).
-	pub const Workspaces_Get_Work_Space_Name:&str = "workspaces:getWorkSpaceName";
+	pub const Workspaces_Get_Work_Space_Name:&str =
+		"workspaces:getWorkSpaceName";
 
 	/// Wire method `workspaces:getWorkspace`.
 	///
@@ -689,22 +760,28 @@ pub mod IPC {
 	/// Wire method `workspaces:getWorkspaceFolders`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/?`), Wind (`workspaces`).
-	pub const Workspaces_Get_Workspace_Folders:&str = "workspaces:getWorkspaceFolders";
+	pub const Workspaces_Get_Workspace_Folders:&str =
+		"workspaces:getWorkspaceFolders";
 
 	/// Wire method `workspaces:getWorkspaceIdentifier`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/?`), Wind (`workspaces`).
-	pub const Workspaces_Get_Workspace_Identifier:&str = "workspaces:getWorkspaceIdentifier";
+	pub const Workspaces_Get_Workspace_Identifier:&str =
+		"workspaces:getWorkspaceIdentifier";
 
 	/// Wire method `workspaces:onDidChangeWorkspaceFolders`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`workspaces`).
-	pub const Workspaces_On_Did_Change_Workspace_Folders:&str = "workspaces:onDidChangeWorkspaceFolders";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`workspaces`).
+	pub const Workspaces_On_Did_Change_Workspace_Folders:&str =
+		"workspaces:onDidChangeWorkspaceFolders";
 
 	/// Wire method `workspaces:onDidChangeWorkspaceName`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`workspaces`).
-	pub const Workspaces_On_Did_Change_Workspace_Name:&str = "workspaces:onDidChangeWorkspaceName";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`workspaces`).
+	pub const Workspaces_On_Did_Change_Workspace_Name:&str =
+		"workspaces:onDidChangeWorkspaceName";
 
 	/// Wire method `workspaces:removeFolder`.
 	///
@@ -713,152 +790,188 @@ pub mod IPC {
 
 	/// Wire method `workspaces:removeRecentlyOpened`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind (`workspaces`).
-	pub const Workspaces_Remove_Recently_Opened:&str = "workspaces:removeRecentlyOpened";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind
+	/// (`workspaces`).
+	pub const Workspaces_Remove_Recently_Opened:&str =
+		"workspaces:removeRecentlyOpened";
 
 	/// Wire method `workspaces:removeWorkSpaceFolders`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/?`), Wind (`workspaces`).
-	pub const Workspaces_Remove_Work_Space_Folders:&str = "workspaces:removeWorkSpaceFolders";
+	pub const Workspaces_Remove_Work_Space_Folders:&str =
+		"workspaces:removeWorkSpaceFolders";
 
 	// ---- auth ----
 
 	/// Wire method `auth:createSession`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`auth`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`auth`).
 	pub const Auth_Create_Session:&str = "auth:createSession";
 
 	/// Wire method `auth:getSessions`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`auth`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`auth`).
 	pub const Auth_Get_Sessions:&str = "auth:getSessions";
 
 	/// Wire method `auth:removeSession`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`auth`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`auth`).
 	pub const Auth_Remove_Session:&str = "auth:removeSession";
 
 	/// Wire method `auth:validateToken`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`auth`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`auth`).
 	pub const Auth_Validate_Token:&str = "auth:validateToken";
 
 	// ---- browserView ----
 
 	/// Wire method `browserView:closeDevTools`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`browserView`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`browserView`).
 	pub const Browser_View_Close_Dev_Tools:&str = "browserView:closeDevTools";
 
 	/// Wire method `browserView:getBrowserViews`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`browserView`).
-	pub const Browser_View_Get_Browser_Views:&str = "browserView:getBrowserViews";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`browserView`).
+	pub const Browser_View_Get_Browser_Views:&str =
+		"browserView:getBrowserViews";
 
 	/// Wire method `browserView:openDevTools`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`browserView`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`browserView`).
 	pub const Browser_View_Open_Dev_Tools:&str = "browserView:openDevTools";
 
 	/// Wire method `browserView:updateConfiguration`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`browserView`).
-	pub const Browser_View_Update_Configuration:&str = "browserView:updateConfiguration";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`browserView`).
+	pub const Browser_View_Update_Configuration:&str =
+		"browserView:updateConfiguration";
 
 	/// Wire method `browserView:updateKeybindings`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`browserView`).
-	pub const Browser_View_Update_Keybindings:&str = "browserView:updateKeybindings";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`browserView`).
+	pub const Browser_View_Update_Keybindings:&str =
+		"browserView:updateKeybindings";
 
 	/// Wire method `browserView:updateTheme`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`browserView`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`browserView`).
 	pub const Browser_View_Update_Theme:&str = "browserView:updateTheme";
 
 	// ---- cocoon ----
 
 	/// Wire method `cocoon:extensionHostMessage`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`cocoon`).
-	pub const Cocoon_Extension_Host_Message:&str = "cocoon:extensionHostMessage";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`cocoon`).
+	pub const Cocoon_Extension_Host_Message:&str =
+		"cocoon:extensionHostMessage";
 
 	// ---- commands ----
 
 	/// Wire method `commands:execute`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`commands`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`commands`).
 	pub const Commands_Execute:&str = "commands:execute";
 
 	/// Wire method `commands:executeCommand`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`commands`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`commands`).
 	pub const Commands_Execute_Command:&str = "commands:executeCommand";
 
 	/// Wire method `commands:getAll`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`commands`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`commands`).
 	pub const Commands_Get_All:&str = "commands:getAll";
 
 	/// Wire method `commands:getCommands`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`commands`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`commands`).
 	pub const Commands_Get_Commands:&str = "commands:getCommands";
 
 	/// Wire method `commands:onDidExecuteCommand`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`commands`).
-	pub const Commands_On_Did_Execute_Command:&str = "commands:onDidExecuteCommand";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`commands`).
+	pub const Commands_On_Did_Execute_Command:&str =
+		"commands:onDidExecuteCommand";
 
 	/// Wire method `commands:onDidRegisterCommand`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`commands`).
-	pub const Commands_On_Did_Register_Command:&str = "commands:onDidRegisterCommand";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`commands`).
+	pub const Commands_On_Did_Register_Command:&str =
+		"commands:onDidRegisterCommand";
 
 	/// Wire method `commands:registerCommand`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`commands`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`commands`).
 	pub const Commands_Register_Command:&str = "commands:registerCommand";
 
 	/// Wire method `commands:unregisterCommand`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`commands`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`commands`).
 	pub const Commands_Unregister_Command:&str = "commands:unregisterCommand";
 
 	// ---- configuration ----
 
 	/// Wire method `configuration:get`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`configuration`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`configuration`).
 	pub const Configuration_Get:&str = "configuration:get";
 
 	/// Wire method `configuration:getValue`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`configuration`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`configuration`).
 	pub const Configuration_Get_Value:&str = "configuration:getValue";
 
 	/// Wire method `configuration:inspect`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`configuration`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`configuration`).
 	pub const Configuration_Inspect:&str = "configuration:inspect";
 
 	/// Wire method `configuration:lookup`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`configuration`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`configuration`).
 	pub const Configuration_Lookup:&str = "configuration:lookup";
 
 	/// Wire method `configuration:onDidChange`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`configuration`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`configuration`).
 	pub const Configuration_On_Did_Change:&str = "configuration:onDidChange";
 
 	/// Wire method `configuration:update`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`configuration`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`configuration`).
 	pub const Configuration_Update:&str = "configuration:update";
 
 	/// Wire method `configuration:updateValue`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`configuration`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`configuration`).
 	pub const Configuration_Update_Value:&str = "configuration:updateValue";
 
 	// ---- debug ----
@@ -897,1494 +1010,1882 @@ pub mod IPC {
 
 	/// Wire method `decorations:clear`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`decorations`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`decorations`).
 	pub const Decorations_Clear:&str = "decorations:clear";
 
 	/// Wire method `decorations:get`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`decorations`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`decorations`).
 	pub const Decorations_Get:&str = "decorations:get";
 
 	/// Wire method `decorations:getMany`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`decorations`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`decorations`).
 	pub const Decorations_Get_Many:&str = "decorations:getMany";
 
 	/// Wire method `decorations:set`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`decorations`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`decorations`).
 	pub const Decorations_Set:&str = "decorations:set";
 
 	// ---- diagnostic ----
 
 	/// Wire method `diagnostic:getBootMarks`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`diagnostic`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`diagnostic`).
 	pub const Diagnostic_Get_Boot_Marks:&str = "diagnostic:getBootMarks";
 
 	// ---- editor ----
 
 	/// Wire method `editor:revealRange`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`editor`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`editor`).
 	pub const Editor_Reveal_Range:&str = "editor:revealRange";
 
 	// ---- encryption ----
 
 	/// Wire method `encryption:decrypt`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`encryption`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`encryption`).
 	pub const Encryption_Decrypt:&str = "encryption:decrypt";
 
 	/// Wire method `encryption:encrypt`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`encryption`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`encryption`).
 	pub const Encryption_Encrypt:&str = "encryption:encrypt";
 
 	// ---- env ----
 
 	/// Wire method `env:asExternalUri`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`env`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`env`).
 	pub const Env_As_External_Uri:&str = "env:asExternalUri";
 
 	/// Wire method `env:resolveExternalUri`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`env`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`env`).
 	pub const Env_Resolve_External_Uri:&str = "env:resolveExternalUri";
 
 	// ---- environment ----
 
 	/// Wire method `environment:get`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`environment`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`environment`).
 	pub const Environment_Get:&str = "environment:get";
 
 	// ---- extensionHostStarter ----
 
 	/// Wire method `extensionHostStarter:createExtensionHost`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind (`extensionHostStarter`).
-	pub const Extension_Host_Starter_Create_Extension_Host:&str = "extensionHostStarter:createExtensionHost";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind
+	/// (`extensionHostStarter`).
+	pub const Extension_Host_Starter_Create_Extension_Host:&str =
+		"extensionHostStarter:createExtensionHost";
 
 	/// Wire method `extensionHostStarter:getExitInfo`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind (`extensionHostStarter`).
-	pub const Extension_Host_Starter_Get_Exit_Info:&str = "extensionHostStarter:getExitInfo";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind
+	/// (`extensionHostStarter`).
+	pub const Extension_Host_Starter_Get_Exit_Info:&str =
+		"extensionHostStarter:getExitInfo";
 
 	/// Wire method `extensionHostStarter:kill`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind (`extensionHostStarter`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind
+	/// (`extensionHostStarter`).
 	pub const Extension_Host_Starter_Kill:&str = "extensionHostStarter:kill";
 
 	/// Wire method `extensionHostStarter:start`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind (`extensionHostStarter`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind
+	/// (`extensionHostStarter`).
 	pub const Extension_Host_Starter_Start:&str = "extensionHostStarter:start";
 
 	/// Wire method `extensionHostStarter:waitForExit`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind (`extensionHostStarter`).
-	pub const Extension_Host_Starter_Wait_For_Exit:&str = "extensionHostStarter:waitForExit";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind
+	/// (`extensionHostStarter`).
+	pub const Extension_Host_Starter_Wait_For_Exit:&str =
+		"extensionHostStarter:waitForExit";
 
 	// ---- extensionhostdebugservice ----
 
 	/// Wire method `extensionhostdebugservice:attachSession`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind (`extensionhostdebugservice`).
-	pub const Extensionhostdebugservice_Attach_Session:&str = "extensionhostdebugservice:attachSession";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind
+	/// (`extensionhostdebugservice`).
+	pub const Extensionhostdebugservice_Attach_Session:&str =
+		"extensionhostdebugservice:attachSession";
 
 	/// Wire method `extensionhostdebugservice:close`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind (`extensionhostdebugservice`).
-	pub const Extensionhostdebugservice_Close:&str = "extensionhostdebugservice:close";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind
+	/// (`extensionhostdebugservice`).
+	pub const Extensionhostdebugservice_Close:&str =
+		"extensionhostdebugservice:close";
 
 	/// Wire method `extensionhostdebugservice:reload`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/ExtensionHost/DebugServiceReload.rs`), Wind (`extensionhostdebugservice`).
-	pub const Extensionhostdebugservice_Reload:&str = "extensionhostdebugservice:reload";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ExtensionHost/DebugServiceReload.rs`), Wind
+	/// (`extensionhostdebugservice`).
+	pub const Extensionhostdebugservice_Reload:&str =
+		"extensionhostdebugservice:reload";
 
 	/// Wire method `extensionhostdebugservice:terminateSession`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind (`extensionhostdebugservice`).
-	pub const Extensionhostdebugservice_Terminate_Session:&str = "extensionhostdebugservice:terminateSession";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ExtensionHost/ExtensionHostRouter.rs`), Wind
+	/// (`extensionhostdebugservice`).
+	pub const Extensionhostdebugservice_Terminate_Session:&str =
+		"extensionhostdebugservice:terminateSession";
 
 	// ---- file ----
 
 	/// Wire method `file:cloneFile`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Clone_File:&str = "file:cloneFile";
 
 	/// Wire method `file:close`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Close:&str = "file:close";
 
 	/// Wire method `file:copy`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Copy:&str = "file:copy";
 
 	/// Wire method `file:delete`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Delete:&str = "file:delete";
 
 	/// Wire method `file:exists`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Exists:&str = "file:exists";
 
 	/// Wire method `file:mkdir`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Mkdir:&str = "file:mkdir";
 
 	/// Wire method `file:move`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Move:&str = "file:move";
 
 	/// Wire method `file:open`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Open:&str = "file:open";
 
 	/// Wire method `file:read`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Read:&str = "file:read";
 
 	/// Wire method `file:readBinary`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Read_Binary:&str = "file:readBinary";
 
 	/// Wire method `file:readFile`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Read_File:&str = "file:readFile";
 
 	/// Wire method `file:readdir`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Readdir:&str = "file:readdir";
 
 	/// Wire method `file:realpath`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Realpath:&str = "file:realpath";
 
 	/// Wire method `file:rename`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Rename:&str = "file:rename";
 
 	/// Wire method `file:stat`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Stat:&str = "file:stat";
 
 	/// Wire method `file:unwatch`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Unwatch:&str = "file:unwatch";
 
 	/// Wire method `file:watch`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Watch:&str = "file:watch";
 
 	/// Wire method `file:write`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Write:&str = "file:write";
 
 	/// Wire method `file:writeBinary`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Write_Binary:&str = "file:writeBinary";
 
 	/// Wire method `file:writeFile`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`file`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`file`).
 	pub const File_Write_File:&str = "file:writeFile";
 
 	// ---- keybinding ----
 
 	/// Wire method `keybinding:add`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Keybinding.rs`), Wind (`keybinding`).
+	/// Used by: Mountain (`WindServiceHandlers/Keybinding.rs`), Wind
+	/// (`keybinding`).
 	pub const Keybinding_Add:&str = "keybinding:add";
 
 	/// Wire method `keybinding:evaluateWhen`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Keybinding.rs`), Wind (`keybinding`).
+	/// Used by: Mountain (`WindServiceHandlers/Keybinding.rs`), Wind
+	/// (`keybinding`).
 	pub const Keybinding_Evaluate_When:&str = "keybinding:evaluateWhen";
 
 	/// Wire method `keybinding:getAll`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Keybinding.rs`), Wind (`keybinding`).
+	/// Used by: Mountain (`WindServiceHandlers/Keybinding.rs`), Wind
+	/// (`keybinding`).
 	pub const Keybinding_Get_All:&str = "keybinding:getAll";
 
 	/// Wire method `keybinding:lookup`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Keybinding.rs`), Wind (`keybinding`).
+	/// Used by: Mountain (`WindServiceHandlers/Keybinding.rs`), Wind
+	/// (`keybinding`).
 	pub const Keybinding_Lookup:&str = "keybinding:lookup";
 
 	/// Wire method `keybinding:remove`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Keybinding.rs`), Wind (`keybinding`).
+	/// Used by: Mountain (`WindServiceHandlers/Keybinding.rs`), Wind
+	/// (`keybinding`).
 	pub const Keybinding_Remove:&str = "keybinding:remove";
 
 	/// Wire method `keybinding:resolve`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Keybinding.rs`), Wind (`keybinding`).
+	/// Used by: Mountain (`WindServiceHandlers/Keybinding.rs`), Wind
+	/// (`keybinding`).
 	pub const Keybinding_Resolve:&str = "keybinding:resolve";
 
 	// ---- language ----
 
 	/// Wire method `language:cancelRequest`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`language`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`language`).
 	pub const Language_Cancel_Request:&str = "language:cancelRequest";
 
 	/// Wire method `language:getLanguages`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`language`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`language`).
 	pub const Language_Get_Languages:&str = "language:getLanguages";
 
 	/// Wire method `language:prepareCallHierarchy`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`language`).
-	pub const Language_Prepare_Call_Hierarchy:&str = "language:prepareCallHierarchy";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`language`).
+	pub const Language_Prepare_Call_Hierarchy:&str =
+		"language:prepareCallHierarchy";
 
 	/// Wire method `language:prepareTypeHierarchy`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`language`).
-	pub const Language_Prepare_Type_Hierarchy:&str = "language:prepareTypeHierarchy";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`language`).
+	pub const Language_Prepare_Type_Hierarchy:&str =
+		"language:prepareTypeHierarchy";
 
 	/// Wire method `language:provideCallHierarchyIncomingCalls`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`language`).
-	pub const Language_Provide_Call_Hierarchy_Incoming_Calls:&str = "language:provideCallHierarchyIncomingCalls";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`language`).
+	pub const Language_Provide_Call_Hierarchy_Incoming_Calls:&str =
+		"language:provideCallHierarchyIncomingCalls";
 
 	/// Wire method `language:provideCallHierarchyOutgoingCalls`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`language`).
-	pub const Language_Provide_Call_Hierarchy_Outgoing_Calls:&str = "language:provideCallHierarchyOutgoingCalls";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`language`).
+	pub const Language_Provide_Call_Hierarchy_Outgoing_Calls:&str =
+		"language:provideCallHierarchyOutgoingCalls";
 
 	/// Wire method `language:provideInlineCompletions`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`language`).
-	pub const Language_Provide_Inline_Completions:&str = "language:provideInlineCompletions";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`language`).
+	pub const Language_Provide_Inline_Completions:&str =
+		"language:provideInlineCompletions";
 
 	/// Wire method `language:provideLinkedEditingRanges`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`language`).
-	pub const Language_Provide_Linked_Editing_Ranges:&str = "language:provideLinkedEditingRanges";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`language`).
+	pub const Language_Provide_Linked_Editing_Ranges:&str =
+		"language:provideLinkedEditingRanges";
 
 	/// Wire method `language:provideTypeHierarchySubtypes`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`language`).
-	pub const Language_Provide_Type_Hierarchy_Subtypes:&str = "language:provideTypeHierarchySubtypes";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`language`).
+	pub const Language_Provide_Type_Hierarchy_Subtypes:&str =
+		"language:provideTypeHierarchySubtypes";
 
 	/// Wire method `language:provideTypeHierarchySupertypes`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`language`).
-	pub const Language_Provide_Type_Hierarchy_Supertypes:&str = "language:provideTypeHierarchySupertypes";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`language`).
+	pub const Language_Provide_Type_Hierarchy_Supertypes:&str =
+		"language:provideTypeHierarchySupertypes";
 
 	// ---- languages ----
 
 	/// Wire method `languages:getAll`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`languages`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`languages`).
 	pub const Languages_Get_All:&str = "languages:getAll";
 
 	/// Wire method `languages:getEncodedLanguageId`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`languages`).
-	pub const Languages_Get_Encoded_Language_Id:&str = "languages:getEncodedLanguageId";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`languages`).
+	pub const Languages_Get_Encoded_Language_Id:&str =
+		"languages:getEncodedLanguageId";
 
 	/// Wire method `languages:getLanguages`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`languages`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`languages`).
 	pub const Languages_Get_Languages:&str = "languages:getLanguages";
 
 	// ---- localPty ----
 
 	/// Wire method `localPty:acknowledgeDataEvent`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Acknowledge_Data_Event:&str = "localPty:acknowledgeDataEvent";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Acknowledge_Data_Event:&str =
+		"localPty:acknowledgeDataEvent";
 
 	/// Wire method `localPty:attachToProcess`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Attach_To_Process:&str = "localPty:attachToProcess";
 
 	/// Wire method `localPty:createProcess`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Create_Process:&str = "localPty:createProcess";
 
 	/// Wire method `localPty:detachFromProcess`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Detach_From_Process:&str = "localPty:detachFromProcess";
 
 	/// Wire method `localPty:dispose`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Dispose:&str = "localPty:dispose";
 
 	/// Wire method `localPty:freePortKillProcess`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Free_Port_Kill_Process:&str = "localPty:freePortKillProcess";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Free_Port_Kill_Process:&str =
+		"localPty:freePortKillProcess";
 
 	/// Wire method `localPty:getBackendOS`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Get_Backend_OS:&str = "localPty:getBackendOS";
 
 	/// Wire method `localPty:getDefaultSystemShell`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Get_Default_System_Shell:&str = "localPty:getDefaultSystemShell";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Get_Default_System_Shell:&str =
+		"localPty:getDefaultSystemShell";
 
 	/// Wire method `localPty:getEnvironment`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Get_Environment:&str = "localPty:getEnvironment";
 
 	/// Wire method `localPty:getLatency`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Get_Latency:&str = "localPty:getLatency";
 
 	/// Wire method `localPty:getPerformanceMarks`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Get_Performance_Marks:&str = "localPty:getPerformanceMarks";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Get_Performance_Marks:&str =
+		"localPty:getPerformanceMarks";
 
 	/// Wire method `localPty:getProfiles`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Get_Profiles:&str = "localPty:getProfiles";
 
 	/// Wire method `localPty:getRevivedPtyNewId`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Get_Revived_Pty_New_Id:&str = "localPty:getRevivedPtyNewId";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Get_Revived_Pty_New_Id:&str =
+		"localPty:getRevivedPtyNewId";
 
 	/// Wire method `localPty:getTerminalLayoutInfo`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Get_Terminal_Layout_Info:&str = "localPty:getTerminalLayoutInfo";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Get_Terminal_Layout_Info:&str =
+		"localPty:getTerminalLayoutInfo";
 
 	/// Wire method `localPty:input`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Input:&str = "localPty:input";
 
 	/// Wire method `localPty:installAutoReply`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Install_Auto_Reply:&str = "localPty:installAutoReply";
 
 	/// Wire method `localPty:listProcesses`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_List_Processes:&str = "localPty:listProcesses";
 
 	/// Wire method `localPty:orphanQuestionReply`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Orphan_Question_Reply:&str = "localPty:orphanQuestionReply";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Orphan_Question_Reply:&str =
+		"localPty:orphanQuestionReply";
 
 	/// Wire method `localPty:processBinary`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Process_Binary:&str = "localPty:processBinary";
 
 	/// Wire method `localPty:reduceConnectionGraceTime`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Reduce_Connection_Grace_Time:&str = "localPty:reduceConnectionGraceTime";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Reduce_Connection_Grace_Time:&str =
+		"localPty:reduceConnectionGraceTime";
 
 	/// Wire method `localPty:refreshProperty`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Refresh_Property:&str = "localPty:refreshProperty";
 
 	/// Wire method `localPty:resize`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Resize:&str = "localPty:resize";
 
 	/// Wire method `localPty:reviveTerminalProcesses`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Revive_Terminal_Processes:&str = "localPty:reviveTerminalProcesses";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Revive_Terminal_Processes:&str =
+		"localPty:reviveTerminalProcesses";
 
 	/// Wire method `localPty:serializeTerminalState`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Serialize_Terminal_State:&str = "localPty:serializeTerminalState";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Serialize_Terminal_State:&str =
+		"localPty:serializeTerminalState";
 
 	/// Wire method `localPty:setActive`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Set_Active:&str = "localPty:setActive";
 
 	/// Wire method `localPty:setCwd`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Set_Cwd:&str = "localPty:setCwd";
 
 	/// Wire method `localPty:setInteracted`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Set_Interacted:&str = "localPty:setInteracted";
 
 	/// Wire method `localPty:setShellIntegrationActive`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Set_Shell_Integration_Active:&str = "localPty:setShellIntegrationActive";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Set_Shell_Integration_Active:&str =
+		"localPty:setShellIntegrationActive";
 
 	/// Wire method `localPty:setTerminalLayoutInfo`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Set_Terminal_Layout_Info:&str = "localPty:setTerminalLayoutInfo";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Set_Terminal_Layout_Info:&str =
+		"localPty:setTerminalLayoutInfo";
 
 	/// Wire method `localPty:shellExecutionEnd`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Shell_Execution_End:&str = "localPty:shellExecutionEnd";
 
 	/// Wire method `localPty:shellExecutionStart`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Shell_Execution_Start:&str = "localPty:shellExecutionStart";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Shell_Execution_Start:&str =
+		"localPty:shellExecutionStart";
 
 	/// Wire method `localPty:shutdown`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Shutdown:&str = "localPty:shutdown";
 
 	/// Wire method `localPty:spawn`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Spawn:&str = "localPty:spawn";
 
 	/// Wire method `localPty:start`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Start:&str = "localPty:start";
 
 	/// Wire method `localPty:uninstallAllAutoReplies`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
-	pub const Local_Pty_Uninstall_All_Auto_Replies:&str = "localPty:uninstallAllAutoReplies";
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
+	pub const Local_Pty_Uninstall_All_Auto_Replies:&str =
+		"localPty:uninstallAllAutoReplies";
 
 	/// Wire method `localPty:updateIcon`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Update_Icon:&str = "localPty:updateIcon";
 
 	/// Wire method `localPty:updateProperty`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Update_Property:&str = "localPty:updateProperty";
 
 	/// Wire method `localPty:updateTitle`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Update_Title:&str = "localPty:updateTitle";
 
 	/// Wire method `localPty:write`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`localPty`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`localPty`).
 	pub const Local_Pty_Write:&str = "localPty:write";
 
 	// ---- log ----
 
 	/// Wire method `log:createLogger`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`log`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`log`).
 	pub const Log_Create_Logger:&str = "log:createLogger";
 
 	/// Wire method `log:registerLogger`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`log`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`log`).
 	pub const Log_Register_Logger:&str = "log:registerLogger";
 
 	// ---- logger ----
 
 	/// Wire method `logger:createLogger`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Create_Logger:&str = "logger:createLogger";
 
 	/// Wire method `logger:critical`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Critical:&str = "logger:critical";
 
 	/// Wire method `logger:debug`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Debug:&str = "logger:debug";
 
 	/// Wire method `logger:deregisterLogger`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Deregister_Logger:&str = "logger:deregisterLogger";
 
 	/// Wire method `logger:error`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Error:&str = "logger:error";
 
 	/// Wire method `logger:flush`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Flush:&str = "logger:flush";
 
 	/// Wire method `logger:getLevel`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Get_Level:&str = "logger:getLevel";
 
 	/// Wire method `logger:getRegisteredLoggers`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
-	pub const Logger_Get_Registered_Loggers:&str = "logger:getRegisteredLoggers";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
+	pub const Logger_Get_Registered_Loggers:&str =
+		"logger:getRegisteredLoggers";
 
 	/// Wire method `logger:info`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Info:&str = "logger:info";
 
 	/// Wire method `logger:log`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Log:&str = "logger:log";
 
 	/// Wire method `logger:registerLogger`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Register_Logger:&str = "logger:registerLogger";
 
 	/// Wire method `logger:setLevel`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Set_Level:&str = "logger:setLevel";
 
 	/// Wire method `logger:setVisibility`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Set_Visibility:&str = "logger:setVisibility";
 
 	/// Wire method `logger:trace`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Trace:&str = "logger:trace";
 
 	/// Wire method `logger:warn`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`logger`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`logger`).
 	pub const Logger_Warn:&str = "logger:warn";
 
 	// ---- menubar ----
 
 	/// Wire method `menubar:updateMenubar`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`menubar`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`menubar`).
 	pub const Menubar_Update_Menubar:&str = "menubar:updateMenubar";
 
 	// ---- model ----
 
 	/// Wire method `model:close`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind (`model`).
+	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind
+	/// (`model`).
 	pub const Model_Close:&str = "model:close";
 
 	/// Wire method `model:get`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind (`model`).
+	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind
+	/// (`model`).
 	pub const Model_Get:&str = "model:get";
 
 	/// Wire method `model:getAll`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind (`model`).
+	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind
+	/// (`model`).
 	pub const Model_Get_All:&str = "model:getAll";
 
 	/// Wire method `model:open`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind (`model`).
+	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind
+	/// (`model`).
 	pub const Model_Open:&str = "model:open";
 
 	/// Wire method `model:updateContent`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind (`model`).
+	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind
+	/// (`model`).
 	pub const Model_Update_Content:&str = "model:updateContent";
 
 	// ---- native ----
 
 	/// Wire method `native:openExternal`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`native`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`native`).
 	pub const Native_Open_External:&str = "native:openExternal";
 
 	/// Wire method `native:showItemInFolder`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`native`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`native`).
 	pub const Native_Show_Item_In_Folder:&str = "native:showItemInFolder";
 
 	// ---- nativeHost ----
 
 	/// Wire method `nativeHost:closeWindow`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Close_Window:&str = "nativeHost:closeWindow";
 
 	/// Wire method `nativeHost:exit`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Exit:&str = "nativeHost:exit";
 
 	/// Wire method `nativeHost:findFreePort`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Find_Free_Port:&str = "nativeHost:findFreePort";
 
 	/// Wire method `nativeHost:focusWindow`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Focus_Window:&str = "nativeHost:focusWindow";
 
 	/// Wire method `nativeHost:getActiveWindowId`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Get_Active_Window_Id:&str = "nativeHost:getActiveWindowId";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Get_Active_Window_Id:&str =
+		"nativeHost:getActiveWindowId";
 
 	/// Wire method `nativeHost:getCurrentThermalState`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Get_Current_Thermal_State:&str = "nativeHost:getCurrentThermalState";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Get_Current_Thermal_State:&str =
+		"nativeHost:getCurrentThermalState";
 
 	/// Wire method `nativeHost:getCursorScreenPoint`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Get_Cursor_Screen_Point:&str = "nativeHost:getCursorScreenPoint";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Get_Cursor_Screen_Point:&str =
+		"nativeHost:getCursorScreenPoint";
 
 	/// Wire method `nativeHost:getEnvironmentPaths`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Get_Environment_Paths:&str = "nativeHost:getEnvironmentPaths";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Get_Environment_Paths:&str =
+		"nativeHost:getEnvironmentPaths";
 
 	/// Wire method `nativeHost:getOSColorScheme`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Get_OS_Color_Scheme:&str = "nativeHost:getOSColorScheme";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Get_OS_Color_Scheme:&str =
+		"nativeHost:getOSColorScheme";
 
 	/// Wire method `nativeHost:getOSProperties`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Get_OS_Properties:&str = "nativeHost:getOSProperties";
 
 	/// Wire method `nativeHost:getOSStatistics`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Get_OS_Statistics:&str = "nativeHost:getOSStatistics";
 
 	/// Wire method `nativeHost:getOSVirtualMachineHint`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Get_OS_Virtual_Machine_Hint:&str = "nativeHost:getOSVirtualMachineHint";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Get_OS_Virtual_Machine_Hint:&str =
+		"nativeHost:getOSVirtualMachineHint";
 
 	/// Wire method `nativeHost:getProcessId`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Get_Process_Id:&str = "nativeHost:getProcessId";
 
 	/// Wire method `nativeHost:getSystemIdleState`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Get_System_Idle_State:&str = "nativeHost:getSystemIdleState";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Get_System_Idle_State:&str =
+		"nativeHost:getSystemIdleState";
 
 	/// Wire method `nativeHost:getSystemIdleTime`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Get_System_Idle_Time:&str = "nativeHost:getSystemIdleTime";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Get_System_Idle_Time:&str =
+		"nativeHost:getSystemIdleTime";
 
 	/// Wire method `nativeHost:getWebSocketConfig`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Get_Web_Socket_Config:&str = "nativeHost:getWebSocketConfig";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Get_Web_Socket_Config:&str =
+		"nativeHost:getWebSocketConfig";
 
 	/// Wire method `nativeHost:getWindowCount`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Get_Window_Count:&str = "nativeHost:getWindowCount";
 
 	/// Wire method `nativeHost:getWindows`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Get_Windows:&str = "nativeHost:getWindows";
 
 	/// Wire method `nativeHost:hasClipboard`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Has_Clipboard:&str = "nativeHost:hasClipboard";
 
 	/// Wire method `nativeHost:hasWSLFeatureInstalled`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Has_WSL_Feature_Installed:&str = "nativeHost:hasWSLFeatureInstalled";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Has_WSL_Feature_Installed:&str =
+		"nativeHost:hasWSLFeatureInstalled";
 
 	/// Wire method `nativeHost:installShellCommand`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Install_Shell_Command:&str = "nativeHost:installShellCommand";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Install_Shell_Command:&str =
+		"nativeHost:installShellCommand";
 
 	/// Wire method `nativeHost:isAdmin`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Is_Admin:&str = "nativeHost:isAdmin";
 
 	/// Wire method `nativeHost:isFullScreen`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Is_Full_Screen:&str = "nativeHost:isFullScreen";
 
 	/// Wire method `nativeHost:isMaximized`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Is_Maximized:&str = "nativeHost:isMaximized";
 
 	/// Wire method `nativeHost:isOnBatteryPower`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Is_On_Battery_Power:&str = "nativeHost:isOnBatteryPower";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Is_On_Battery_Power:&str =
+		"nativeHost:isOnBatteryPower";
 
 	/// Wire method `nativeHost:isPortFree`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Is_Port_Free:&str = "nativeHost:isPortFree";
 
 	/// Wire method `nativeHost:isPowerSaveBlockerStarted`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Is_Power_Save_Blocker_Started:&str = "nativeHost:isPowerSaveBlockerStarted";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Is_Power_Save_Blocker_Started:&str =
+		"nativeHost:isPowerSaveBlockerStarted";
 
 	/// Wire method `nativeHost:isRunningUnderARM64Translation`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Is_Running_Under_ARM64_Translation:&str = "nativeHost:isRunningUnderARM64Translation";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Is_Running_Under_ARM64_Translation:&str =
+		"nativeHost:isRunningUnderARM64Translation";
 
 	/// Wire method `nativeHost:isWindowAlwaysOnTop`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Is_Window_Always_On_Top:&str = "nativeHost:isWindowAlwaysOnTop";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Is_Window_Always_On_Top:&str =
+		"nativeHost:isWindowAlwaysOnTop";
 
 	/// Wire method `nativeHost:killProcess`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Kill_Process:&str = "nativeHost:killProcess";
 
 	/// Wire method `nativeHost:loadCertificates`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Load_Certificates:&str = "nativeHost:loadCertificates";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Load_Certificates:&str =
+		"nativeHost:loadCertificates";
 
 	/// Wire method `nativeHost:lookupAuthorization`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Lookup_Authorization:&str = "nativeHost:lookupAuthorization";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Lookup_Authorization:&str =
+		"nativeHost:lookupAuthorization";
 
 	/// Wire method `nativeHost:lookupKerberosAuthorization`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Lookup_Kerberos_Authorization:&str = "nativeHost:lookupKerberosAuthorization";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Lookup_Kerberos_Authorization:&str =
+		"nativeHost:lookupKerberosAuthorization";
 
 	/// Wire method `nativeHost:maximizeWindow`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Maximize_Window:&str = "nativeHost:maximizeWindow";
 
 	/// Wire method `nativeHost:mergeAllWindowTabs`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Merge_All_Window_Tabs:&str = "nativeHost:mergeAllWindowTabs";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Merge_All_Window_Tabs:&str =
+		"nativeHost:mergeAllWindowTabs";
 
 	/// Wire method `nativeHost:minimizeWindow`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Minimize_Window:&str = "nativeHost:minimizeWindow";
 
 	/// Wire method `nativeHost:moveItemToTrash`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Move_Item_To_Trash:&str = "nativeHost:moveItemToTrash";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Move_Item_To_Trash:&str =
+		"nativeHost:moveItemToTrash";
 
 	/// Wire method `nativeHost:moveWindowTabToNewWindow`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Move_Window_Tab_To_New_Window:&str = "nativeHost:moveWindowTabToNewWindow";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Move_Window_Tab_To_New_Window:&str =
+		"nativeHost:moveWindowTabToNewWindow";
 
 	/// Wire method `nativeHost:moveWindowTop`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Move_Window_Top:&str = "nativeHost:moveWindowTop";
 
 	/// Wire method `nativeHost:newWindowTab`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_New_Window_Tab:&str = "nativeHost:newWindowTab";
 
 	/// Wire method `nativeHost:notifyReady`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Notify_Ready:&str = "nativeHost:notifyReady";
 
 	/// Wire method `nativeHost:onDidChangeMaximizeState`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_On_Did_Change_Maximize_State:&str = "nativeHost:onDidChangeMaximizeState";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_On_Did_Change_Maximize_State:&str =
+		"nativeHost:onDidChangeMaximizeState";
 
 	/// Wire method `nativeHost:openAgentsWindow`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Open_Agents_Window:&str = "nativeHost:openAgentsWindow";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Open_Agents_Window:&str =
+		"nativeHost:openAgentsWindow";
 
 	/// Wire method `nativeHost:openAuxiliaryWindow`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Open_Auxiliary_Window:&str = "nativeHost:openAuxiliaryWindow";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Open_Auxiliary_Window:&str =
+		"nativeHost:openAuxiliaryWindow";
 
 	/// Wire method `nativeHost:openDevTools`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Open_Dev_Tools:&str = "nativeHost:openDevTools";
 
 	/// Wire method `nativeHost:openDevToolsWindow`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Open_Dev_Tools_Window:&str = "nativeHost:openDevToolsWindow";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Open_Dev_Tools_Window:&str =
+		"nativeHost:openDevToolsWindow";
 
 	/// Wire method `nativeHost:openExternal`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Open_External:&str = "nativeHost:openExternal";
 
 	/// Wire method `nativeHost:pickFileAndOpen`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Pick_File_And_Open:&str = "nativeHost:pickFileAndOpen";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Pick_File_And_Open:&str =
+		"nativeHost:pickFileAndOpen";
 
 	/// Wire method `nativeHost:pickFileFolderAndOpen`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Pick_File_Folder_And_Open:&str = "nativeHost:pickFileFolderAndOpen";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Pick_File_Folder_And_Open:&str =
+		"nativeHost:pickFileFolderAndOpen";
 
 	/// Wire method `nativeHost:pickFolderAndOpen`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Pick_Folder_And_Open:&str = "nativeHost:pickFolderAndOpen";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Pick_Folder_And_Open:&str =
+		"nativeHost:pickFolderAndOpen";
 
 	/// Wire method `nativeHost:pickWorkspaceAndOpen`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Pick_Workspace_And_Open:&str = "nativeHost:pickWorkspaceAndOpen";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Pick_Workspace_And_Open:&str =
+		"nativeHost:pickWorkspaceAndOpen";
 
 	/// Wire method `nativeHost:positionWindow`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Position_Window:&str = "nativeHost:positionWindow";
 
 	/// Wire method `nativeHost:quit`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Quit:&str = "nativeHost:quit";
 
 	/// Wire method `nativeHost:readClipboardBuffer`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Read_Clipboard_Buffer:&str = "nativeHost:readClipboardBuffer";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Read_Clipboard_Buffer:&str =
+		"nativeHost:readClipboardBuffer";
 
 	/// Wire method `nativeHost:readClipboardFindText`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Read_Clipboard_Find_Text:&str = "nativeHost:readClipboardFindText";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Read_Clipboard_Find_Text:&str =
+		"nativeHost:readClipboardFindText";
 
 	/// Wire method `nativeHost:readClipboardText`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Read_Clipboard_Text:&str = "nativeHost:readClipboardText";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Read_Clipboard_Text:&str =
+		"nativeHost:readClipboardText";
 
 	/// Wire method `nativeHost:readImage`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Read_Image:&str = "nativeHost:readImage";
 
 	/// Wire method `nativeHost:relaunch`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Relaunch:&str = "nativeHost:relaunch";
 
 	/// Wire method `nativeHost:reload`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Reload:&str = "nativeHost:reload";
 
 	/// Wire method `nativeHost:resolveProxy`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Resolve_Proxy:&str = "nativeHost:resolveProxy";
 
 	/// Wire method `nativeHost:saveWindowSplash`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Save_Window_Splash:&str = "nativeHost:saveWindowSplash";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Save_Window_Splash:&str =
+		"nativeHost:saveWindowSplash";
 
 	/// Wire method `nativeHost:setBackgroundThrottling`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Set_Background_Throttling:&str = "nativeHost:setBackgroundThrottling";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Set_Background_Throttling:&str =
+		"nativeHost:setBackgroundThrottling";
 
 	/// Wire method `nativeHost:setDocumentEdited`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Set_Document_Edited:&str = "nativeHost:setDocumentEdited";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Set_Document_Edited:&str =
+		"nativeHost:setDocumentEdited";
 
 	/// Wire method `nativeHost:setMinimumSize`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Set_Minimum_Size:&str = "nativeHost:setMinimumSize";
 
 	/// Wire method `nativeHost:setRepresentedFilename`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Set_Represented_Filename:&str = "nativeHost:setRepresentedFilename";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Set_Represented_Filename:&str =
+		"nativeHost:setRepresentedFilename";
 
 	/// Wire method `nativeHost:setTitle`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Set_Title:&str = "nativeHost:setTitle";
 
 	/// Wire method `nativeHost:setWindowAlwaysOnTop`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Set_Window_Always_On_Top:&str = "nativeHost:setWindowAlwaysOnTop";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Set_Window_Always_On_Top:&str =
+		"nativeHost:setWindowAlwaysOnTop";
 
 	/// Wire method `nativeHost:showItemInFolder`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Show_Item_In_Folder:&str = "nativeHost:showItemInFolder";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Show_Item_In_Folder:&str =
+		"nativeHost:showItemInFolder";
 
 	/// Wire method `nativeHost:showMessageBox`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Show_Message_Box:&str = "nativeHost:showMessageBox";
 
 	/// Wire method `nativeHost:showNextWindowTab`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Show_Next_Window_Tab:&str = "nativeHost:showNextWindowTab";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Show_Next_Window_Tab:&str =
+		"nativeHost:showNextWindowTab";
 
 	/// Wire method `nativeHost:showOpenDialog`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Show_Open_Dialog:&str = "nativeHost:showOpenDialog";
 
 	/// Wire method `nativeHost:showPreviousWindowTab`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Show_Previous_Window_Tab:&str = "nativeHost:showPreviousWindowTab";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Show_Previous_Window_Tab:&str =
+		"nativeHost:showPreviousWindowTab";
 
 	/// Wire method `nativeHost:showSaveDialog`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Show_Save_Dialog:&str = "nativeHost:showSaveDialog";
 
 	/// Wire method `nativeHost:startPowerSaveBlocker`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Start_Power_Save_Blocker:&str = "nativeHost:startPowerSaveBlocker";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Start_Power_Save_Blocker:&str =
+		"nativeHost:startPowerSaveBlocker";
 
 	/// Wire method `nativeHost:stopPowerSaveBlocker`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Stop_Power_Save_Blocker:&str = "nativeHost:stopPowerSaveBlocker";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Stop_Power_Save_Blocker:&str =
+		"nativeHost:stopPowerSaveBlocker";
 
 	/// Wire method `nativeHost:toggleDevTools`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Toggle_Dev_Tools:&str = "nativeHost:toggleDevTools";
 
 	/// Wire method `nativeHost:toggleFullScreen`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Toggle_Full_Screen:&str = "nativeHost:toggleFullScreen";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Toggle_Full_Screen:&str =
+		"nativeHost:toggleFullScreen";
 
 	/// Wire method `nativeHost:toggleWindowAlwaysOnTop`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Toggle_Window_Always_On_Top:&str = "nativeHost:toggleWindowAlwaysOnTop";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Toggle_Window_Always_On_Top:&str =
+		"nativeHost:toggleWindowAlwaysOnTop";
 
 	/// Wire method `nativeHost:toggleWindowTabsBar`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Toggle_Window_Tabs_Bar:&str = "nativeHost:toggleWindowTabsBar";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Toggle_Window_Tabs_Bar:&str =
+		"nativeHost:toggleWindowTabsBar";
 
 	/// Wire method `nativeHost:triggerPaste`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Trigger_Paste:&str = "nativeHost:triggerPaste";
 
 	/// Wire method `nativeHost:uninstallShellCommand`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Uninstall_Shell_Command:&str = "nativeHost:uninstallShellCommand";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Uninstall_Shell_Command:&str =
+		"nativeHost:uninstallShellCommand";
 
 	/// Wire method `nativeHost:unmaximizeWindow`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Unmaximize_Window:&str = "nativeHost:unmaximizeWindow";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Unmaximize_Window:&str =
+		"nativeHost:unmaximizeWindow";
 
 	/// Wire method `nativeHost:updateTouchBar`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
 	pub const Native_Host_Update_Touch_Bar:&str = "nativeHost:updateTouchBar";
 
 	/// Wire method `nativeHost:updateWindowAccentColor`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Update_Window_Accent_Color:&str = "nativeHost:updateWindowAccentColor";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Update_Window_Accent_Color:&str =
+		"nativeHost:updateWindowAccentColor";
 
 	/// Wire method `nativeHost:updateWindowControls`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Update_Window_Controls:&str = "nativeHost:updateWindowControls";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Update_Window_Controls:&str =
+		"nativeHost:updateWindowControls";
 
 	/// Wire method `nativeHost:writeClipboardBuffer`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Write_Clipboard_Buffer:&str = "nativeHost:writeClipboardBuffer";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Write_Clipboard_Buffer:&str =
+		"nativeHost:writeClipboardBuffer";
 
 	/// Wire method `nativeHost:writeClipboardFindText`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Write_Clipboard_Find_Text:&str = "nativeHost:writeClipboardFindText";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Write_Clipboard_Find_Text:&str =
+		"nativeHost:writeClipboardFindText";
 
 	/// Wire method `nativeHost:writeClipboardText`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind (`nativeHost`).
-	pub const Native_Host_Write_Clipboard_Text:&str = "nativeHost:writeClipboardText";
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/Router.rs`), Wind
+	/// (`nativeHost`).
+	pub const Native_Host_Write_Clipboard_Text:&str =
+		"nativeHost:writeClipboardText";
 
 	// ---- notification ----
 
 	/// Wire method `notification:endProgress`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Notification.rs`), Wind (`notification`).
+	/// Used by: Mountain (`WindServiceHandlers/Notification.rs`), Wind
+	/// (`notification`).
 	pub const Notification_End_Progress:&str = "notification:endProgress";
 
 	/// Wire method `notification:show`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Notification.rs`), Wind (`notification`).
+	/// Used by: Mountain (`WindServiceHandlers/Notification.rs`), Wind
+	/// (`notification`).
 	pub const Notification_Show:&str = "notification:show";
 
 	/// Wire method `notification:showProgress`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Notification.rs`), Wind (`notification`).
+	/// Used by: Mountain (`WindServiceHandlers/Notification.rs`), Wind
+	/// (`notification`).
 	pub const Notification_Show_Progress:&str = "notification:showProgress";
 
 	/// Wire method `notification:updateProgress`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Notification.rs`), Wind (`notification`).
+	/// Used by: Mountain (`WindServiceHandlers/Notification.rs`), Wind
+	/// (`notification`).
 	pub const Notification_Update_Progress:&str = "notification:updateProgress";
 
 	// ---- output ----
 
 	/// Wire method `output:append`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`output`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`output`).
 	pub const Output_Append:&str = "output:append";
 
 	// ---- process ----
 
 	/// Wire method `process:getArch`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`process`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`process`).
 	pub const Process_Get_Arch:&str = "process:getArch";
 
 	/// Wire method `process:getCpuInfo`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`process`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`process`).
 	pub const Process_Get_Cpu_Info:&str = "process:getCpuInfo";
 
 	/// Wire method `process:getExecPath`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`process`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`process`).
 	pub const Process_Get_Exec_Path:&str = "process:getExecPath";
 
 	/// Wire method `process:getMemoryInfo`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`process`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`process`).
 	pub const Process_Get_Memory_Info:&str = "process:getMemoryInfo";
 
 	/// Wire method `process:getPid`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`process`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`process`).
 	pub const Process_Get_Pid:&str = "process:getPid";
 
 	/// Wire method `process:getPlatform`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`process`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`process`).
 	pub const Process_Get_Platform:&str = "process:getPlatform";
 
 	// ---- progress ----
 
 	/// Wire method `progress:begin`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`progress`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`progress`).
 	pub const Progress_Begin:&str = "progress:begin";
 
 	/// Wire method `progress:end`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`progress`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`progress`).
 	pub const Progress_End:&str = "progress:end";
 
 	/// Wire method `progress:report`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`progress`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`progress`).
 	pub const Progress_Report:&str = "progress:report";
 
 	// ---- quickInput ----
 
 	/// Wire method `quickInput:showInputBox`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`quickInput`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`quickInput`).
 	pub const Quick_Input_Show_Input_Box:&str = "quickInput:showInputBox";
 
 	/// Wire method `quickInput:showQuickPick`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`quickInput`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`quickInput`).
 	pub const Quick_Input_Show_Quick_Pick:&str = "quickInput:showQuickPick";
 
 	// ---- scm ----
 
 	/// Wire method `scm:createSourceControl`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`scm`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`scm`).
 	pub const Scm_Create_Source_Control:&str = "scm:createSourceControl";
 
 	/// Wire method `scm:getSourceControls`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`scm`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`scm`).
 	pub const Scm_Get_Source_Controls:&str = "scm:getSourceControls";
 
 	/// Wire method `scm:setActiveProvider`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`scm`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`scm`).
 	pub const Scm_Set_Active_Provider:&str = "scm:setActiveProvider";
 
 	// ---- storage ----
 
 	/// Wire method `storage:close`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`storage`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`storage`).
 	pub const Storage_Close:&str = "storage:close";
 
 	/// Wire method `storage:delete`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`storage`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`storage`).
 	pub const Storage_Delete:&str = "storage:delete";
 
 	/// Wire method `storage:get`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`storage`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`storage`).
 	pub const Storage_Get:&str = "storage:get";
 
 	/// Wire method `storage:getItems`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`storage`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`storage`).
 	pub const Storage_Get_Items:&str = "storage:getItems";
 
 	/// Wire method `storage:isUsed`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`storage`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`storage`).
 	pub const Storage_Is_Used:&str = "storage:isUsed";
 
 	/// Wire method `storage:keys`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`storage`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`storage`).
 	pub const Storage_Keys:&str = "storage:keys";
 
 	/// Wire method `storage:logStorage`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`storage`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`storage`).
 	pub const Storage_Log_Storage:&str = "storage:logStorage";
 
 	/// Wire method `storage:onDidChangeItems`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`storage`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`storage`).
 	pub const Storage_On_Did_Change_Items:&str = "storage:onDidChangeItems";
 
 	/// Wire method `storage:optimize`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`storage`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`storage`).
 	pub const Storage_Optimize:&str = "storage:optimize";
 
 	/// Wire method `storage:set`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`storage`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`storage`).
 	pub const Storage_Set:&str = "storage:set";
 
 	/// Wire method `storage:updateItems`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`storage`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`storage`).
 	pub const Storage_Update_Items:&str = "storage:updateItems";
 
 	// ---- tasks ----
 
 	/// Wire method `tasks:executeTask`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`tasks`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`tasks`).
 	pub const Tasks_Execute_Task:&str = "tasks:executeTask";
 
 	/// Wire method `tasks:getTaskExecution`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`tasks`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`tasks`).
 	pub const Tasks_Get_Task_Execution:&str = "tasks:getTaskExecution";
 
 	/// Wire method `tasks:getTasks`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`tasks`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`tasks`).
 	pub const Tasks_Get_Tasks:&str = "tasks:getTasks";
 
 	// ---- terminal ----
 
 	/// Wire method `terminal:create`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`terminal`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`terminal`).
 	pub const Terminal_Create:&str = "terminal:create";
 
 	/// Wire method `terminal:dispose`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`terminal`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`terminal`).
 	pub const Terminal_Dispose:&str = "terminal:dispose";
 
 	/// Wire method `terminal:hide`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`terminal`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`terminal`).
 	pub const Terminal_Hide:&str = "terminal:hide";
 
 	/// Wire method `terminal:layoutInfo`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`terminal`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`terminal`).
 	pub const Terminal_Layout_Info:&str = "terminal:layoutInfo";
 
 	/// Wire method `terminal:sendText`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`terminal`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`terminal`).
 	pub const Terminal_Send_Text:&str = "terminal:sendText";
 
 	/// Wire method `terminal:show`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`), Wind (`terminal`).
+	/// Used by: Mountain (`WindServiceHandlers/Terminal/TerminalRouter.rs`),
+	/// Wind (`terminal`).
 	pub const Terminal_Show:&str = "terminal:show";
 
 	// ---- text ----
 
 	/// Wire method `text:open`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind (`text`).
+	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind
+	/// (`text`).
 	pub const Text_Open:&str = "text:open";
 
 	// ---- textFile ----
 
 	/// Wire method `textFile:read`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind (`textFile`).
+	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind
+	/// (`textFile`).
 	pub const Text_File_Read:&str = "textFile:read";
 
 	/// Wire method `textFile:save`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`textFile`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`textFile`).
 	pub const Text_File_Save:&str = "textFile:save";
 
 	/// Wire method `textFile:write`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind (`textFile`).
+	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind
+	/// (`textFile`).
 	pub const Text_File_Write:&str = "textFile:write";
 
 	// ---- themes ----
 
 	/// Wire method `themes:getColorTheme`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`themes`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`themes`).
 	pub const Themes_Get_Color_Theme:&str = "themes:getColorTheme";
 
 	// ---- tree ----
 
 	/// Wire method `tree:collapseElement`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`tree`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`tree`).
 	pub const Tree_Collapse_Element:&str = "tree:collapseElement";
 
 	/// Wire method `tree:expandElement`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`tree`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`tree`).
 	pub const Tree_Expand_Element:&str = "tree:expandElement";
 
 	/// Wire method `tree:getChildren`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`tree`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`tree`).
 	pub const Tree_Get_Children:&str = "tree:getChildren";
 
 	/// Wire method `tree:reveal`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`tree`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`tree`).
 	pub const Tree_Reveal:&str = "tree:reveal";
 
 	/// Wire method `tree:selectionChanged`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`tree`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`tree`).
 	pub const Tree_Selection_Changed:&str = "tree:selectionChanged";
 
 	/// Wire method `tree:visibilityChanged`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`tree`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`tree`).
 	pub const Tree_Visibility_Changed:&str = "tree:visibilityChanged";
 
 	// ---- update ----
 
 	/// Wire method `update:applyUpdate`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`update`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`update`).
 	pub const Update_Apply_Update:&str = "update:applyUpdate";
 
 	/// Wire method `update:checkForUpdates`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`update`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`update`).
 	pub const Update_Check_For_Updates:&str = "update:checkForUpdates";
 
 	/// Wire method `update:downloadUpdate`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`update`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`update`).
 	pub const Update_Download_Update:&str = "update:downloadUpdate";
 
 	/// Wire method `update:isLatestVersion`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`update`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`update`).
 	pub const Update_Is_Latest_Version:&str = "update:isLatestVersion";
 
 	/// Wire method `update:quitAndInstall`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`update`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`update`).
 	pub const Update_Quit_And_Install:&str = "update:quitAndInstall";
 
 	// ---- url ----
 
 	/// Wire method `url:openExternal`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/NativeHost/OpenExternal.rs`), Wind (`url`).
+	/// Used by: Mountain (`WindServiceHandlers/NativeHost/OpenExternal.rs`),
+	/// Wind (`url`).
 	pub const Url_Open_External:&str = "url:openExternal";
 
 	/// Wire method `url:registerExternalUriOpener`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`url`).
-	pub const Url_Register_External_Uri_Opener:&str = "url:registerExternalUriOpener";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`url`).
+	pub const Url_Register_External_Uri_Opener:&str =
+		"url:registerExternalUriOpener";
 
 	// ---- window ----
 
 	/// Wire method `window:getActiveWindowCount`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`window`).
-	pub const Window_Get_Active_Window_Count:&str = "window:getActiveWindowCount";
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`window`).
+	pub const Window_Get_Active_Window_Count:&str =
+		"window:getActiveWindowCount";
 
 	/// Wire method `window:revealRange`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`window`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`window`).
 	pub const Window_Reveal_Range:&str = "window:revealRange";
 
 	/// Wire method `window:setTitle`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`window`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`window`).
 	pub const Window_Set_Title:&str = "window:setTitle";
 
 	// ---- workbench ----
 
 	/// Wire method `workbench:getConfiguration`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`workbench`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`workbench`).
 	pub const Workbench_Get_Configuration:&str = "workbench:getConfiguration";
 
 	// ---- workingCopy ----
 
 	/// Wire method `workingCopy:getAllDirty`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`workingCopy`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`workingCopy`).
 	pub const Working_Copy_Get_All_Dirty:&str = "workingCopy:getAllDirty";
 
 	/// Wire method `workingCopy:getDirtyCount`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`workingCopy`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`workingCopy`).
 	pub const Working_Copy_Get_Dirty_Count:&str = "workingCopy:getDirtyCount";
 
 	/// Wire method `workingCopy:isDirty`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`workingCopy`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`workingCopy`).
 	pub const Working_Copy_Is_Dirty:&str = "workingCopy:isDirty";
 
 	/// Wire method `workingCopy:setDirty`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`workingCopy`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`workingCopy`).
 	pub const Working_Copy_Set_Dirty:&str = "workingCopy:setDirty";
 
 	// ---- workspace ----
 
 	/// Wire method `workspace:openTextDocument`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind (`workspace`).
+	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
+	/// (`workspace`).
 	pub const Workspace_Open_Text_Document:&str = "workspace:openTextDocument";
 
 	// ---- workspaces ----
 
 	/// Wire method `workspaces:addFolder`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind (`workspaces`).
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind
+	/// (`workspaces`).
 	pub const Workspaces_Add_Folder:&str = "workspaces:addFolder";
 
 	/// Wire method `workspaces:addRecentlyOpened`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind (`workspaces`).
-	pub const Workspaces_Add_Recently_Opened:&str = "workspaces:addRecentlyOpened";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind
+	/// (`workspaces`).
+	pub const Workspaces_Add_Recently_Opened:&str =
+		"workspaces:addRecentlyOpened";
 
 	/// Wire method `workspaces:addWorkSpaceFolders`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind (`workspaces`).
-	pub const Workspaces_Add_Work_Space_Folders:&str = "workspaces:addWorkSpaceFolders";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind
+	/// (`workspaces`).
+	pub const Workspaces_Add_Work_Space_Folders:&str =
+		"workspaces:addWorkSpaceFolders";
 
 	/// Wire method `workspaces:clearRecentlyOpened`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind (`workspaces`).
-	pub const Workspaces_Clear_Recently_Opened:&str = "workspaces:clearRecentlyOpened";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind
+	/// (`workspaces`).
+	pub const Workspaces_Clear_Recently_Opened:&str =
+		"workspaces:clearRecentlyOpened";
 
 	/// Wire method `workspaces:createUntitledWorkspace`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind (`workspaces`).
-	pub const Workspaces_Create_Untitled_Workspace:&str = "workspaces:createUntitledWorkspace";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind
+	/// (`workspaces`).
+	pub const Workspaces_Create_Untitled_Workspace:&str =
+		"workspaces:createUntitledWorkspace";
 
 	/// Wire method `workspaces:deleteUntitledWorkspace`.
 	///
-	/// Used by: Mountain (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind (`workspaces`).
-	pub const Workspaces_Delete_Untitled_Workspace:&str = "workspaces:deleteUntitledWorkspace";
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/Workspaces/WorkSpacesRouter.rs`), Wind
+	/// (`workspaces`).
+	pub const Workspaces_Delete_Untitled_Workspace:&str =
+		"workspaces:deleteUntitledWorkspace";
 }
 
 /// The status words the surface inventory rows carry.

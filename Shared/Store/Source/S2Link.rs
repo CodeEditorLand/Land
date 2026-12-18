@@ -16,8 +16,7 @@
 //! ## What it refuses
 //!
 //! - A link without a source, target or kind.
-//! - A kind outside `File`, `Artifact`, `Assembly`, `Placement`,
-//!   `Invocation`.
+//! - A kind outside `File`, `Artifact`, `Assembly`, `Placement`, `Invocation`.
 //! - A digest that does not match the row.
 
 Family! {
@@ -55,21 +54,29 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"an S2 link",
+
 			&[("From", &Each.From), ("To", &Each.To), ("Kind", &Each.Kind)],
 		)?;
 
 		crate::Seal::One_Of(
 			"S2 link",
+
 			&Each.From,
+
 			"kind",
+
 			&Each.Kind,
+
 			&["File", "Artifact", "Assembly", "Placement", "Invocation"],
 		)?;
 
 		crate::Seal::Sealed(
 			"S2 link",
+
 			&Each.From,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 

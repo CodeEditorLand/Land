@@ -114,7 +114,8 @@ fn The_S2_Families_Round_Trip_Through_The_Store() {
 
 	S2Shape::Write(&At, &S2Shape::Defaults()).expect("writes shapes");
 
-	S2Invocation::Write(&At, &S2Invocation::Defaults()).expect("writes invocations");
+	S2Invocation::Write(&At, &S2Invocation::Defaults())
+		.expect("writes invocations");
 
 	S2Sequence::Write(&At, &S2Sequence::Defaults()).expect("writes sequences");
 

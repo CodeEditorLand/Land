@@ -277,3 +277,7 @@ pub mod S2Sequence;
 pub mod S2Flow;
 
 pub mod S2Link;
+
+pub mod Join;
+
+pub mod S2Reflow;

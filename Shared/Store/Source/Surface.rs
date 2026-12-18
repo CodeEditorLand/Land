@@ -85,11 +85,16 @@ Family! {
 	Validate: |Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"a surface",
+
 			&[
 				("Id", &Each.Id),
+
 				("Plane", &Each.Plane),
+
 				("Mechanism", &Each.Mechanism),
+
 				("Key", &Each.Key),
+
 				("Source", &Each.Source),
 			],
 		)?;
@@ -106,15 +111,20 @@ Family! {
 
 		crate::Seal::One_Of(
 			"surface",
+
 			&Each.Id,
+
 			"plane",
+
 			&Each.Plane,
+
 			crate::Mechanism::Planes,
 		)?;
 
 		let Known = crate::Mechanism::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Mechanism)
+
 			|| crate::Seal::Known(Store, crate::Table::Mechanism, &Each.Mechanism);
 
 		if !Known {
@@ -127,40 +137,58 @@ Family! {
 
 		crate::Seal::One_Of(
 			"surface",
+
 			&Each.Id,
+
 			"provider",
+
 			&Each.Provider,
+
 			&[
 				crate::Vocabulary::Provider::Native,
+
 				crate::Vocabulary::Provider::Upstream,
+
 				crate::Vocabulary::Provider::Emulated,
+
 				crate::Vocabulary::Provider::Remote,
+
 				crate::Vocabulary::Provider::Discard,
+
 				crate::Vocabulary::Provider::Unknown,
 			],
 		)?;
 
 		crate::Seal::One_Of(
 			"surface",
+
 			&Each.Id,
+
 			"status",
+
 			&Each.Status,
+
 			&[
 				crate::Vocabulary::Status::Derived,
+
 				crate::Vocabulary::Status::Declared,
+
 				crate::Vocabulary::Status::Observed,
+
 				crate::Vocabulary::Status::Hole,
 			],
 		)?;
 
 		if matches!(
 			Each.Status.as_str(),
+
 			crate::Vocabulary::Status::Declared
 				| crate::Vocabulary::Status::Observed
 		) && Each.Provider == crate::Vocabulary::Provider::Unknown
 		{
 			return Err(format!(
 				"surface `{}` is {} but names no provider",
+
 				Each.Id, Each.Status
 			));
 		}

@@ -55,6 +55,7 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"a host contract",
+
 			&[("Id", &Each.Id), ("Version", &Each.Version)],
 		)?;
 
@@ -89,8 +90,11 @@ Family! {
 
 		crate::Seal::Sealed(
 			"host contract",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 

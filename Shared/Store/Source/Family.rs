@@ -100,10 +100,10 @@ pub struct Descriptor {
 	pub Consistent:fn(&Path) -> Result<Vec<(String, String)>, String>,
 }
 
-/// The active write transaction of the current thread: a `Write_Rows` (or a
-/// reducer driving several writes) owns the transaction; every write and hook
-/// dispatch inside joins it, and an error drops it uncommitted so the whole
-/// unit rolls back.
+// The active write transaction of the current thread: a `Write_Rows` (or a
+// reducer driving several writes) owns the transaction; every write and hook
+// dispatch inside joins it, and an error drops it uncommitted so the whole
+// unit rolls back.
 thread_local! {
 	static Active:RefCell<Option<redb::WriteTransaction>> =
 		const { RefCell::new(None) };
@@ -328,7 +328,8 @@ pub fn Write_Rows<T:Serialize>(
 	let Added:Vec<String> = Rows.iter().map(|Each| Key(Each)).collect();
 
 	crate::Family::Txn(Store, || {
-		let Removed_Raw = Write_Active(At, Rows, &Key, Projection, Append, Scope)?;
+		let Removed_Raw =
+			Write_Active(At, Rows, &Key, Projection, Append, Scope)?;
 
 		// A key removed and re-inserted in the same write is an update, not a
 		// delete: the net removed set excludes the keys the write adds.
@@ -1023,9 +1024,7 @@ macro_rules! Family {
 }
 
 /// Whether the current thread is inside an active store transaction.
-pub fn In_Txn() -> bool {
-	Active.with(|Cell| Cell.borrow().is_some())
-}
+pub fn In_Txn() -> bool { Active.with(|Cell| Cell.borrow().is_some()) }
 
 /// Filter rows by a predicate and sort by a projected key: the shared body of
 /// every `For_*` / `Reading` helper.
@@ -1036,7 +1035,8 @@ pub fn Select<T, K:Ord>(
 
 	Key:impl Fn(&T) -> K,
 ) -> Vec<T> {
-	let mut Out:Vec<T> = Rows.into_iter().filter(|Each| Predicate(Each)).collect();
+	let mut Out:Vec<T> =
+		Rows.into_iter().filter(|Each| Predicate(Each)).collect();
 
 	Sort_By(&mut Out, Key);
 

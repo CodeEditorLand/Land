@@ -33,10 +33,7 @@ fn a_committed_write_appends_a_commitlog_row() {
 	assert_eq!(Rows[0].Seq, 1);
 
 	assert!(
-		Rows[0]
-			.Writes
-			.iter()
-			.any(|Each| Each.starts_with("Host_Entry:1")),
+		Rows[0].Writes.iter().any(|Each| Each.starts_with("Host_Entry:1")),
 		"the write set entry names the table and count: {:?}",
 		Rows[0].Writes
 	);

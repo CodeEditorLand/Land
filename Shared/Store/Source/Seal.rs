@@ -44,9 +44,13 @@ pub fn Require(Subject:&str, Values:&[(&str, &str)]) -> Result<(), String> {
 /// `<Subject> `<Id>` has unknown <Field> `<Value>``.
 pub fn One_Of(
 	Subject:&str,
+
 	Id:&str,
+
 	Field:&str,
+
 	Value:&str,
+
 	Allowed:&[&str],
 ) -> Result<(), String> {
 	if Allowed.contains(&Value) {
@@ -59,8 +63,11 @@ pub fn One_Of(
 /// Verify a self-sealing row: the stored digest equals the computed one.
 pub fn Sealed(
 	Subject:&str,
+
 	Id:&str,
+
 	Stored:&str,
+
 	Computed:&str,
 ) -> Result<(), String> {
 	if Stored == Computed {
@@ -74,7 +81,9 @@ pub fn Sealed(
 /// (the caller turns that into a refusal naming the row).
 pub fn Known(
 	Store:&std::path::Path,
+
 	Table:redb::TableDefinition<'static, &'static str, &'static [u8]>,
+
 	Id:&str,
 ) -> bool {
 	crate::Family::Has_Row(Store, Table, Id).unwrap_or(false)

@@ -77,6 +77,7 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"an S2 flow",
+
 			&[("Id", &Each.Id), ("Element", &Each.Element)],
 		)?;
 
@@ -90,8 +91,11 @@ Family! {
 
 		crate::Seal::Sealed(
 			"S2 flow",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 

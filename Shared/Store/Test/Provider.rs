@@ -105,14 +105,24 @@ fn Transition_Refuses_Bad_Kinds_Self_Edge_And_Digest() {
 fn Next_Finds_The_Declared_Edge_For_A_Surface() {
 	let Rows = Transition::Defaults();
 
-	let Found = Transition::Next(&Rows, "RendererMain/statusbar:set", "Emulated", "Handler_Exists")
-		.expect("the mock-to-native edge applies to every surface");
+	let Found = Transition::Next(
+		&Rows,
+		"RendererMain/statusbar:set",
+		"Emulated",
+		"Handler_Exists",
+	)
+	.expect("the mock-to-native edge applies to every surface");
 
 	assert_eq!(Found.To, "Native");
 
 	assert!(
-		Transition::Next(&Rows, "RendererMain/statusbar:set", "Native", "Handler_Exists")
-			.is_none(),
+		Transition::Next(
+			&Rows,
+			"RendererMain/statusbar:set",
+			"Native",
+			"Handler_Exists"
+		)
+		.is_none(),
 		"a native provider has no native-to-native edge"
 	);
 }
@@ -162,14 +172,16 @@ fn Swallow_Rules_Map_Each_Active_Provider_Kind() {
 
 	assert!(
 		Text.contains(
-			"{ pattern: \"statusbar:set\", action: \"SWALLOW\", redirectTo: \"Wind\" }"
+			"{ pattern: \"statusbar:set\", action: \"SWALLOW\", redirectTo: \
+			 \"Wind\" }"
 		),
 		"the TS projection carries the native rule: {Text}"
 	);
 
 	assert!(
 		Text.contains(
-			"{ pattern: \"telemetry:*\", action: \"DISCARD\", redirectTo: \"None\" }"
+			"{ pattern: \"telemetry:*\", action: \"DISCARD\", redirectTo: \
+			 \"None\" }"
 		),
 		"the TS projection carries the discard rule: {Text}"
 	);
@@ -181,7 +193,8 @@ fn Provider_And_Transition_Round_Trip() {
 
 	Provider::Write(&At, &Provider::Defaults()).expect("writes providers");
 
-	Transition::Write(&At, &Transition::Defaults()).expect("writes transitions");
+	Transition::Write(&At, &Transition::Defaults())
+		.expect("writes transitions");
 
 	assert_eq!(
 		Provider::Read(&At).expect("reads providers").len(),

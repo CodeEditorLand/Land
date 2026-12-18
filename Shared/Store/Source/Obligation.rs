@@ -57,11 +57,16 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"an obligation",
+
 			&[
 				("Id", &Each.Id),
+
 				("Element", &Each.Element),
+
 				("Subject", &Each.Subject),
+
 				("Detail", &Each.Detail),
+
 				("Gate", &Each.Gate),
 			],
 		)?;

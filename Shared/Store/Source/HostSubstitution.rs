@@ -66,11 +66,16 @@ Family! {
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		crate::Seal::Require(
 			"a host substitution",
+
 			&[
 				("Id", &Each.Id),
+
 				("Contract", &Each.Contract),
+
 				("From", &Each.From),
+
 				("To", &Each.To),
+
 				("Verification", &Each.Verification),
 			],
 		)?;
@@ -85,16 +90,23 @@ Family! {
 
 		crate::Seal::One_Of(
 			"host substitution",
+
 			&Each.Id,
+
 			"state",
+
 			&Each.State,
+
 			&["Active", "Retired", "Rollback"],
 		)?;
 
 		crate::Seal::Sealed(
 			"host substitution",
+
 			&Each.Id,
+
 			&Each.Digest,
+
 			&Digest_For(Each),
 		)?;
 
@@ -120,6 +132,7 @@ pub fn Digest_For(Each:&Type) -> String {
 /// active swaps refuse by name.
 pub fn Current<'a>(
 	Contract:&str,
+
 	Substitutions:&'a [Type],
 ) -> Result<Option<&'a Type>, String> {
 	let Active:Vec<&Type> = Substitutions
