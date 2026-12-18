@@ -1,7 +1,18 @@
-//! Tests for the shared REPL telemetry pipe.
+//! # Tests: the shared REPL telemetry pipe
 //!
-//! The pipe's switches are process-global, so the tests take one lock and run
-//! one at a time; each restores the switch it changed.
+//! ## What this is
+//!
+//! The unit tests for `Telemetry`: each toggles a process-global switch and
+//! restores it under one shared lock.
+//!
+//! ## Why it exists
+//!
+//! The switches are process-global, so the tests must run one at a time and
+//! leave the defaults as they found them.
+//!
+//! ## What it refuses
+//!
+//! - Concurrent mutation of the switches: serialised through the test lock.
 
 use std::{sync::Mutex, time::Duration};
 
