@@ -101,6 +101,8 @@ fn main() {
 
 		Some("concepts") => Concepts(&Arguments),
 
+		Some("fanout") => Fanout(&Arguments),
+
 		Some("check") => Check(&Arguments),
 
 		Some("eval") => Eval(&Arguments),
@@ -830,6 +832,27 @@ fn Concepts(Arguments:&[String]) {
 				Backplane::Fatal!("store: {Why}", 1);
 			},
 		}
+	}
+}
+
+fn Fanout(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	match Store::Fanout::Last(std::path::Path::new(&Arguments[1])) {
+		Ok(Plan) => {
+			println!(
+				"fanout\ttables: {}\nfanout\tviews: {}\nfanout\thooks: {}",
+				Plan.Tables.join(", "),
+				Plan.Views.join(", "),
+				Plan.Hooks.join(", ")
+			);
+		},
+
+		Err(Why) => {
+			Backplane::Fatal!("store: {Why}", 1);
+		},
 	}
 }
 

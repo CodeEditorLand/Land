@@ -109,3 +109,54 @@ pub fn For_Artifact(
 
 	Ok(Out)
 }
+
+/// Record one producer edge: digest the producing binary from its bytes and
+/// keep the variant's lock digest. The id is `Artifact/Producer`; a second
+/// record for the same pair replaces the first, and the other rows survive.
+pub fn Record(
+	Store:&std::path::Path,
+
+	Artifact:&str,
+
+	Producer:&str,
+
+	Profile:&str,
+
+	Binary:&std::path::Path,
+
+	Lock_Digest:&str,
+) -> Result<Type, String> {
+	let Digest = crate::Publish::Digest(Binary)?;
+
+	let Row = Type {
+		Id:format!("{Artifact}/{Producer}"),
+
+		Artifact:Artifact.to_string(),
+
+		Producer:Producer.to_string(),
+
+		Profile:Profile.to_string(),
+
+		Binary_Digest:Digest,
+
+		Lock_Digest:Lock_Digest.to_string(),
+	};
+
+	let mut Rows = Read(Store)?;
+
+	match Rows.iter().position(|Each| Each.Id == Row.Id) {
+		Some(At) => {
+			Rows[At] = Row.clone();
+		},
+
+		None => {
+			Rows.push(Row.clone());
+		},
+	}
+
+	Rows.sort_by(|A, B| A.Id.cmp(&B.Id));
+
+	Write(Store, &Rows)?;
+
+	Ok(Row)
+}

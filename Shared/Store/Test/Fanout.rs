@@ -77,5 +77,9 @@ fn last_written_reads_the_commitlog_write_set() {
 
 	assert_eq!(Tables, vec!["Host_Entry"]);
 
+	let Fan = Fanout::Last(&At).expect("last fanout");
+
+	assert_eq!(Fan.Tables, vec!["Host_Entry"]);
+
 	let _ = std::fs::remove_file(&At);
 }

@@ -67,6 +67,13 @@ pub fn Plan(Store:&Path, Tables:&[String]) -> Result<Type, String> {
 	})
 }
 
+/// Fan the last committed transaction out: `Plan` over `Last_Written`.
+pub fn Last(Store:&Path) -> Result<Type, String> {
+	let Tables = Last_Written(Store)?;
+
+	Plan(Store, &Tables)
+}
+
 /// The tables written by the last committed transaction, read back from the
 /// `Commitlog` row with the highest `Seq`.
 pub fn Last_Written(Store:&Path) -> Result<Vec<String>, String> {
