@@ -154,6 +154,10 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"Schedule",
 		"store-internal; declared trigger of a reducer or procedure at a time",
 	),
+	(
+		"Connection",
+		"store-internal; declared edge between two reducers (Compose/After/Before)",
+	),
 	("Keybinding", "scanned from source by Rest facts"),
 	("Menu", "scanned from source by Rest facts"),
 	("Need", "store-internal; derived from Notices"),

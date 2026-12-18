@@ -308,6 +308,10 @@ pub const Hook:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Schedule:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Schedule");
 
+/// A declared reducer-to-reducer edge: id, from, to, kind, order.
+pub const Connection:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Connection");
+
 /// One declared workaround with its cause, regime and retirement.
 pub const Workaround:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Workaround");

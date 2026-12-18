@@ -77,6 +77,8 @@ pub mod Hook;
 
 pub mod Schedule;
 
+pub mod Connection;
+
 pub mod Consumer;
 
 pub mod Cascade;
