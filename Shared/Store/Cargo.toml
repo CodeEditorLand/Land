@@ -190,6 +190,10 @@ path = "Test/Rule.rs"
 name = "HostProvider"
 path = "Test/HostProvider.rs"
 
+[[test]]
+name = "HostOverride"
+path = "Test/HostOverride.rs"
+
 # The tool a shell build calls: a non-Rust Element can publish through it, which is
 # what keeps the daisy chain from stopping at the first pnpm-driven Element.
 [[bin]]
