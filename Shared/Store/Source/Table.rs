@@ -339,6 +339,11 @@ pub const Produced_By:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Concept:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Concept");
 
+/// One typed column of a declared type: table, name, type, default, flags,
+/// position.
+pub const Column:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Column");
+
 /// One declared workaround with its cause, regime and retirement.
 pub const Workaround:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Workaround");

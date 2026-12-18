@@ -95,6 +95,8 @@ pub mod Context;
 
 pub mod Concept;
 
+pub mod Column;
+
 pub mod Fanout;
 
 pub mod Stream;

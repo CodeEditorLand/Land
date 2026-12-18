@@ -193,6 +193,11 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"store-internal; organised store concept (family, source, status, \
 		 self-sealing digest)",
 	),
+	(
+		"Column",
+		"store-internal; typed column of a declared type (table, name, type, \
+		 default, flags, position)",
+	),
 	("Keybinding", "scanned from source by Rest facts"),
 	("Menu", "scanned from source by Rest facts"),
 	("Need", "store-internal; derived from Notices"),

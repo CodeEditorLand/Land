@@ -159,6 +159,10 @@ name = "Cascade"
 path = "Test/Cascade.rs"
 
 [[test]]
+name = "Column"
+path = "Test/Column.rs"
+
+[[test]]
 name = "ProducedBy"
 path = "Test/ProducedBy.rs"
 

@@ -519,6 +519,21 @@ Tables! {
 
 		"Concepts.rs"
 	),
+	(
+		Emit_Column_Registry,
+
+		Render_Column,
+
+		Template_Column,
+
+		Column,
+
+		Column_Registry,
+
+		Column_Template,
+
+		"Columns.rs"
+	),
 }
 
 /// Fold, expand, fold the registry set until it settles (the loop lives in

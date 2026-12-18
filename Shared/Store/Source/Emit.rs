@@ -1362,6 +1362,30 @@ Registry! {
 	)
 }
 
+Registry! {
+	Column_Registry,
+
+	Column_Template,
+
+	"Columns",
+
+	Column,
+
+	Known,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Column::Type| Each.Table.clone(),
+
+		|Each:&crate::Column::Type| Each.Name.clone(),
+
+		|Each:&crate::Column::Type| Each.Type.clone(),
+
+		|Each:&crate::Column::Type| Each.Default.clone()
+	)
+}
+
 /// Fold a generated registry back into its rows: parse the text, read
 /// `COUNT`, `DIGEST` and `ALL`, and verify that `COUNT` matches the row count
 /// and `DIGEST` matches the `|`-joined cells. A mismatch is a failed
