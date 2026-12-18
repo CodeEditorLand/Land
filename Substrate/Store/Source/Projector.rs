@@ -3,7 +3,7 @@
 //! ## What this is
 //!
 //! The projector discovers what is on disk and renders it from the store: the
-//! Element directories under `Element/` plus `Shared/Store`, and inside each
+//! Element directories under `Element/` plus `Substrate/Store`, and inside each
 //! one the `Model/*.md` files that already exist. The file stem selects the
 //! recipe (`Commands.md` -> Routes, `Services.md` -> Services, ...); one
 //! uniform `Render` drives the available `Model::*` renderers.
@@ -335,7 +335,7 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 /// Project one Element's Model files from the store; returns the files written.
 ///
 /// For `All`/`all`, `Dir` is the Land root and the Elements are discovered from
-/// `Element/*` and `Shared/Store`; otherwise `Dir` is the Element's crate
+/// `Element/*` and `Substrate/Store`; otherwise `Dir` is the Element's crate
 /// directory and its `Model/*.md` files are the projection list.
 pub fn Fn(
 	Store:&Path,
@@ -446,7 +446,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 
 		let Trimmed = Relative.trim_end_matches('/');
 
-		if !(Trimmed.starts_with("Element/") || Trimmed == "Shared/Store") {
+		if !(Trimmed.starts_with("Element/") || Trimmed == "Substrate/Store") {
 			continue;
 		}
 
@@ -476,7 +476,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 			.unwrap_or(false);
 
 		if Owned {
-			let Name = if Trimmed == "Shared/Store" {
+			let Name = if Trimmed == "Substrate/Store" {
 				String::from("Store")
 			} else {
 				S!(Or(Trimmed.rsplit('/').next(), Trimmed)).to_string()

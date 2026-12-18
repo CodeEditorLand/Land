@@ -7,5 +7,5 @@ digest: `eee2a3c667626ae5428d212414e379350d3229110f804450da182e97ad98d666`
 
 | Id | Subject | Predicate | Status | Gate |
 |---|---|---|---|---|
-| `Services_Expand` | `Shared/Fact::Services` | `Expands_From_Snapshot` | `Declared` | cargo test -p Rest --test Fact |
-| `Snapshot_Once` | `Shared/Fact` | `Reads_One_Snapshot` | `Declared` | cargo test -p Store |
+| `Services_Expand` | `Substrate/Fact::Services` | `Expands_From_Snapshot` | `Declared` | cargo test -p Rest --test Fact |
+| `Snapshot_Once` | `Substrate/Fact` | `Reads_One_Snapshot` | `Declared` | cargo test -p Store |

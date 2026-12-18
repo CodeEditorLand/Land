@@ -4,7 +4,7 @@
 //!
 //! The store's own requirement declaration: the invariants a consumer relies
 //! on, each with the gate that decides it, projected to
-//! `Shared/Store/Model/Requirement.md`.
+//! `Substrate/Store/Model/Requirement.md`.
 //!
 //! ## Why it exists
 //!
@@ -42,7 +42,7 @@ pub const All:&[Spec] = &[
 	Spec {
 		Id:"Service_Roundtrip",
 
-		Subject:"Shared/Store::Service",
+		Subject:"Substrate/Store::Service",
 
 		Predicate:"RoundTrip",
 
@@ -53,7 +53,7 @@ pub const All:&[Spec] = &[
 	Spec {
 		Id:"Schema_Refusal",
 
-		Subject:"Shared/Store::Ask",
+		Subject:"Substrate/Store::Ask",
 
 		Predicate:"Refuses_Older_Schema",
 
@@ -64,7 +64,7 @@ pub const All:&[Spec] = &[
 	Spec {
 		Id:"Verify_Before_Use",
 
-		Subject:"Shared/Store::Poll",
+		Subject:"Substrate/Store::Poll",
 
 		Predicate:"Digest_Verified",
 
@@ -75,7 +75,7 @@ pub const All:&[Spec] = &[
 	Spec {
 		Id:"Metadata_Per_Projection",
 
-		Subject:"Shared/Store::Metadata",
+		Subject:"Substrate/Store::Metadata",
 
 		Predicate:"Keyed_By_Projection",
 
@@ -86,7 +86,7 @@ pub const All:&[Spec] = &[
 	Spec {
 		Id:"Snapshot_One_Open",
 
-		Subject:"Shared/Store::Snapshot",
+		Subject:"Substrate/Store::Snapshot",
 
 		Predicate:"Loads_All_Tables",
 
@@ -97,7 +97,7 @@ pub const All:&[Spec] = &[
 	Spec {
 		Id:"Address_Repo_Relative",
 
-		Subject:"Shared/Store::Address",
+		Subject:"Substrate/Store::Address",
 
 		Predicate:"Refuses_Outside_Root",
 
@@ -108,7 +108,7 @@ pub const All:&[Spec] = &[
 	Spec {
 		Id:"Rail_Coverage",
 
-		Subject:"Shared/Store::Rail",
+		Subject:"Substrate/Store::Rail",
 
 		Predicate:"Every_Compiled_Capability_Has_Rail_And_Cfg_Subscription",
 
@@ -120,7 +120,7 @@ pub const All:&[Spec] = &[
 	Spec {
 		Id:"Compiled_Absence",
 
-		Subject:"Shared/Store::Manifest",
+		Subject:"Substrate/Store::Manifest",
 
 		Predicate:"Absent_Capability_Is_Forbidden_In_Binary",
 
@@ -133,7 +133,7 @@ pub const All:&[Spec] = &[
 	Spec {
 		Id:"Route_Ownership",
 
-		Subject:"Shared/Store::Route",
+		Subject:"Substrate/Store::Route",
 
 		Predicate:"Every_Route_Names_Owner_Handler_Capability",
 
@@ -145,7 +145,7 @@ pub const All:&[Spec] = &[
 	Spec {
 		Id:"Machines_Declared",
 
-		Subject:"Shared/Store::Machine",
+		Subject:"Substrate/Store::Machine",
 
 		Predicate:"Transitions_Gated",
 
@@ -157,7 +157,7 @@ pub const All:&[Spec] = &[
 	Spec {
 		Id:"Source_Change_Recorded",
 
-		Subject:"Shared/Store::Change",
+		Subject:"Substrate/Store::Change",
 
 		Predicate:"Every_Landed_Edit_Is_A_Row",
 
@@ -169,7 +169,7 @@ pub const All:&[Spec] = &[
 	Spec {
 		Id:"No_Domain_Names",
 
-		Subject:"Shared/Store",
+		Subject:"Substrate/Store",
 
 		Predicate:"No_Domain_Knowledge",
 
@@ -205,7 +205,7 @@ pub fn Record() -> Vec<Requirement::Type> {
 		.collect()
 }
 
-/// Render and write `Shared/Store/Model/Requirement.md`.
+/// Render and write `Substrate/Store/Model/Requirement.md`.
 pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
 	let Rows = Record();
 

@@ -51,7 +51,7 @@ pub struct Descriptor {
 	/// The table the rows live in.
 	pub Table:TableDefinition<'static, &'static str, &'static [u8]>,
 
-	/// The crate path the family belongs to (`Shared/Store::Error`).
+	/// The crate path the family belongs to (`Substrate/Store::Error`).
 	pub Subject:&'static str,
 
 	/// The tables this family's check reads.
@@ -1058,7 +1058,7 @@ macro_rules! Family {
 
 				Table: $crate::Table::$Table,
 
-				Subject: concat!("Shared/Store::", stringify!($Name)),
+				Subject: concat!("Substrate/Store::", stringify!($Name)),
 
 				Reads: &[stringify!($Name)],
 

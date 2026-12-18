@@ -64,7 +64,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		Type {
 			Id:String::from("Rest-Services-Wave"),
 
-			Subject:String::from("Shared/Store::Service"),
+			Subject:String::from("Substrate/Store::Service"),
 
 			Kind:String::from("Waiver"),
 
@@ -78,7 +78,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		Type {
 			Id:String::from("Enclosing-Enums"),
 
-			Subject:String::from("Shared/Store::State"),
+			Subject:String::from("Substrate/Store::State"),
 
 			Kind:String::from("Mapping"),
 
@@ -93,7 +93,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			Id:String::from("Route-OpenWalkthrough-Stub"),
 
 			Subject:String::from(
-				"Shared/Store::Route::workbench.action.openWalkthrough",
+				"Substrate/Store::Route::workbench.action.openWalkthrough",
 			),
 
 			Kind:String::from("Stub"),

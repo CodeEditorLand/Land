@@ -9,8 +9,8 @@
 //! 1. Zero raw `#[cfg(...land_cap_...)]` attribute sites: a capability gate
 //!    names a capability through `#[Rail::when/unless("Capability/...")]`,
 //!    never a hand-spelled `land_cap_*` cfg flag.
-//! 2. Zero `land_cap_` string literals outside `Shared/Connective` and
-//!    `Shared/Rail`: the flag prefix and its inverse live in
+//! 2. Zero `land_cap_` string literals outside `Substrate/Connective` and
+//!    `Substrate/Rail`: the flag prefix and its inverse live in
 //!    `Connective::Cfg` and the proc macro only; every other caller asks one of
 //!    the helpers.
 //! 3. Every `#[Rail::when/unless("Capability/<Name>")]` names a capability
@@ -305,8 +305,8 @@ fn no_land_cap_string_literals_outside_owner_crates() {
 	for Path in &Files {
 		let Rel = Relative(&Root, Path);
 
-		if Rel.starts_with("Shared/Connective/")
-			|| Rel.starts_with("Shared/Rail/")
+		if Rel.starts_with("Substrate/Connective/")
+			|| Rel.starts_with("Substrate/Rail/")
 		{
 			continue;
 		}
@@ -326,8 +326,8 @@ fn no_land_cap_string_literals_outside_owner_crates() {
 
 	assert!(
 		Bad.is_empty(),
-		"`land_cap_` appears in code outside Shared/Connective and \
-		 Shared/Rail: {Bad:#?}"
+		"`land_cap_` appears in code outside Substrate/Connective and \
+		 Substrate/Rail: {Bad:#?}"
 	);
 }
 

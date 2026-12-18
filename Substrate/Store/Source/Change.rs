@@ -46,7 +46,7 @@ Family! {
 
 	Field {
 		/// The path relative to the Land root (e.g.
-		/// `Shared/Store/Source/Library.rs`).
+		/// `Substrate/Store/Source/Library.rs`).
 		Path: String,
 
 		/// The digest of the file before the edit, or `unrecorded`/`absent`.

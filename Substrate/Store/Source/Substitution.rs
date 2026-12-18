@@ -75,7 +75,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Boundary:String::from("VSCode-CommandRegistry"),
 
-		Contract:String::from("Shared/Store::Command"),
+		Contract:String::from("Substrate/Store::Command"),
 
 		Impl:String::from(
 			"Element/Rest/Configuration/Source/Facts/Commands.rs",

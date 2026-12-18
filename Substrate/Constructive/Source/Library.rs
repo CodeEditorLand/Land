@@ -5,7 +5,7 @@
 //! The build system's own requirement declaration: the invariants every build
 //! relies on (cache bypass, rerun triggers, atomic swap, deterministic emitter,
 //! redb-only facts, owner rules), each with the gate that decides it, projected
-//! to `Shared/Build/Model/Requirement.md`.
+//! to `Substrate/Constructive/Model/Requirement.md`.
 //!
 //! ## Why it exists
 //!
@@ -319,7 +319,7 @@ pub fn Records() -> Vec<Requirement::Type> {
 	)
 }
 
-/// Render and write `Shared/Build/Model/Requirement.md`.
+/// Render and write `Substrate/Constructive/Model/Requirement.md`.
 pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
 	let Rows = Records();
 
@@ -1169,7 +1169,7 @@ mod Requirements_Test {
 			&Knowledge,
 			&Rows,
 			"build:requirements",
-			"Shared/Build/Model/Requirement.md",
+			"Substrate/Constructive/Model/Requirement.md",
 		)
 		.expect("writes build requirements");
 

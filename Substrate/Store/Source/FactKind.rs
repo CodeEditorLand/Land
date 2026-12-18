@@ -2,7 +2,7 @@
 //!
 //! ## What this is
 //!
-//! `FactKind` rows: `{ Id, Node, Callee, Arg, Fields, Key, Side, Derivation,
+//! `FactKind` rows: `{ Id, Node, Callee, Arg, Field, Key, Side, Derivation,
 //! Claimed }` - a small pattern over the source AST (node kind, callee or
 //! member name, argument position, field extraction) that one generic matcher
 //! interprets. A mined candidate is a `FactKind` with `Claimed: false` until a
@@ -50,7 +50,7 @@ Family! {
 		#[serde(default)]
 		Value: String,
 
-		Fields: Vec<String>,
+		Field: Vec<String>,
 
 		Key: String,
 

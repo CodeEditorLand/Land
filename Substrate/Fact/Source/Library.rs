@@ -98,14 +98,14 @@ mod Requirements_Test {
 	const Spec:&[(&str, &str, &str, &str, &str)] = &[
 		(
 			"Services_Expand",
-			"Shared/Fact::Services",
+			"Substrate/Fact::Services",
 			"Expands_From_Snapshot",
 			"const Services + Known from the Service table",
 			"cargo test -p Rest --test Fact",
 		),
 		(
 			"Snapshot_Once",
-			"Shared/Fact",
+			"Substrate/Fact",
 			"Reads_One_Snapshot",
 			"Store::Snapshot::Load, not per-table opens",
 			"cargo test -p Store",

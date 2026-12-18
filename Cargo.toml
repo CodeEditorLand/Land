@@ -10,19 +10,19 @@ members = [
 	"Element/Air",
 	"Element/Cache",
 	"Element/Common",
-	"Shared/Syntactic",
-	"Shared/Store",
-	"Shared/Fact",
-	"Shared/Constructive",
-	"Shared/Rail",
-	"Shared/Console",
-	"Shared/Lexical",
-	"Shared/Factory",
-	"Shared/Factory/Lexeme",
-	"Shared/Evidential",
-	"Shared/Pulse",
-	"Shared/Connective",
-	"Shared/Composite",
+	"Substrate/Syntactic",
+	"Substrate/Store",
+	"Substrate/Fact",
+	"Substrate/Constructive",
+	"Substrate/Rail",
+	"Substrate/Console",
+	"Substrate/Lexical",
+	"Substrate/Factory",
+	"Substrate/Factory/Lexeme",
+	"Substrate/Evidential",
+	"Substrate/Pulse",
+	"Substrate/Connective",
+	"Substrate/Composite",
 	"Substrate/Kernel",
 	"Element/Echo",
 	"Element/Grove",
@@ -67,20 +67,20 @@ SideCar = { path = "Element/SideCar" }
 Vine = { path = "Element/Vine" }
 
 # --- Shared crates -----------------------------------------------------------
-Connective = { path = "Shared/Connective" }
-Constructive = { path = "Shared/Constructive" }
-Pulse = { path = "Shared/Pulse" }
-Fact = { path = "Shared/Fact" }
-Factory = { path = "Shared/Factory" }
-Lexeme = { path = "Shared/Factory/Lexeme" }
+Connective = { path = "Substrate/Connective" }
+Constructive = { path = "Substrate/Constructive" }
+Pulse = { path = "Substrate/Pulse" }
+Fact = { path = "Substrate/Fact" }
+Factory = { path = "Substrate/Factory" }
+Lexeme = { path = "Substrate/Factory/Lexeme" }
 Kernel = { path = "Substrate/Kernel" }
-Rail = { path = "Shared/Rail" }
-Lexical = { path = "Shared/Lexical" }
-Composite = { path = "Shared/Composite" }
-Evidential = { path = "Shared/Evidential" }
-Console = { path = "Shared/Console" }
-Store = { path = "Shared/Store" }
-Syntactic = { path = "Shared/Syntactic" }
+Rail = { path = "Substrate/Rail" }
+Lexical = { path = "Substrate/Lexical" }
+Composite = { path = "Substrate/Composite" }
+Evidential = { path = "Substrate/Evidential" }
+Console = { path = "Substrate/Console" }
+Store = { path = "Substrate/Store" }
+Syntactic = { path = "Substrate/Syntactic" }
 
 # --- Desktop shell (Tauri) ---------------------------------------------------
 tauri = { version = "=2.13.1", features = [

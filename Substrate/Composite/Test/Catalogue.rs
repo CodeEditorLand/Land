@@ -285,9 +285,9 @@ fn Coordinate_Text_Parse_Join_Parent_And_Prefix() {
 
 	assert_eq!(Root.Text(), "");
 
-	let Coord = Coordinate::Parse("/Land/Shared/Composite/");
+	let Coord = Coordinate::Parse("/Land/Substrate/Composite/");
 
-	assert_eq!(Coord.Text(), "Land/Shared/Composite");
+	assert_eq!(Coord.Text(), "Land/Substrate/Composite");
 
 	assert_eq!(Coord.Depth(), 3);
 
@@ -299,7 +299,7 @@ fn Coordinate_Text_Parse_Join_Parent_And_Prefix() {
 
 	let Child = Coord.Join("Seal");
 
-	assert_eq!(Child.Text(), "Land/Shared/Composite/Seal");
+	assert_eq!(Child.Text(), "Land/Substrate/Composite/Seal");
 
 	assert_eq!(Child.Parent(), Some(Coord.clone()));
 

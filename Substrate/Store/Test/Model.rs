@@ -77,7 +77,7 @@ fn the_store_requirements_projection_is_current() {
 		&Store,
 		&Store::Spec::Record(),
 		"store:requirement",
-		"Shared/Store/Model/Requirement.md",
+		"Substrate/Store/Model/Requirement.md",
 	)
 	.expect("writes store requirements");
 

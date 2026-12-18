@@ -18,7 +18,7 @@
 //!
 //! The telemetry pipe started inside `Maintain`'s Console. Moving it here means
 //! every Element reaches the same pipe through a normal Cargo dependency
-//! (`Console = { path = "../../Shared/Console" }`), while the live prompt
+//! (`Console = { path = "../Substrate/Console" }`), while the live prompt
 //! (`telemetry on|off|status`) stays in the Console alone.
 //!
 //! ## What it refuses
