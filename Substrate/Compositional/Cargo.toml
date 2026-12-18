@@ -1,0 +1,14 @@
+[lints]
+workspace = true
+
+[package]
+name = "Compositional"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "Compositional"
+path = "Source/Library.rs"
+
+[dependencies]
+quote = { workspace = true }

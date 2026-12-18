@@ -1039,40 +1039,19 @@ pub fn Select<T, K:Ord>(
 
 	Key:impl Fn(&T) -> K,
 ) -> Vec<T> {
-	let mut Out:Vec<T> =
-		Rows.into_iter().filter(|Each| Predicate(Each)).collect();
-
-	Sort_By(&mut Out, Key);
-
-	Out
+	::Tabular::Select::Select(Rows, Predicate, Key)
 }
 
 /// Sort rows in place by a projected key: the shared tail of every `For_*`
 /// / `Reading` helper.
 pub fn Sort_By<T, K:Ord>(Rows:&mut [T], Key:impl Fn(&T) -> K) {
-	Rows.sort_by(|A, B| Key(A).cmp(&Key(B)));
+	::Tabular::Select::Sort_By(Rows, Key);
 }
 
 /// SHA-256 over `(key, bytes)` pairs sorted by key: the family's canonical
 /// digest.
-pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> String {
-	use sha2::Digest as _;
-
-	Rows.sort_by(|A, B| A.0.cmp(&B.0));
-
-	let mut Hasher = sha2::Sha256::new();
-
-	for (Key, Bytes) in &Rows {
-		Hasher.update(Key.as_bytes());
-
-		Hasher.update([0u8]);
-
-		Hasher.update(Bytes);
-
-		Hasher.update([b'\n']);
-	}
-
-	crate::Model::Hex(&Hasher.finalize())
+pub fn Digest_Rows(Rows:Vec<(String, Vec<u8>)>) -> String {
+	crate::Seal::Digest_Rows(Rows)
 }
 
 /// The canonical digest of one family's stored table (empty when the family

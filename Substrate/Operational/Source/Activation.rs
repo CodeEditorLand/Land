@@ -1,4 +1,4 @@
-//! # Connective::Activation: cues, guards, invocations and receipts
+//! # Operational::Activation: cues, guards, invocations and receipts
 //!
 //! ## Contract
 //!

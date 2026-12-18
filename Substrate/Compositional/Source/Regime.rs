@@ -1,4 +1,4 @@
-//! # Connective::Regime: typed regime tokens from the declared axes
+//! # Compositional::Regime: typed regime tokens from the declared axes
 //!
 //! ## Contract
 //!

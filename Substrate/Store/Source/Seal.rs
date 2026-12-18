@@ -4,8 +4,7 @@
 //!
 //! - `Known(<Store>, <Table>, <Id>) -> bool`: whether the row exists; an absent
 //!   store answers `false`.
-//! - Pure `Digest`, `Require`, `One_Of` and `Sealed` MUST be re-exported from
-//!   `Operational::Seal`.
+//! - Pure `Digest`, `Digest_Rows`, `Require`, `One_Of` and `Sealed` MUST be re-exported from `Operational::Seal`.
 //!
 //! ## Limits
 //!
@@ -13,7 +12,7 @@
 //!   its refusal.
 //! - No second sealing implementation here.
 
-pub use ::Operational::Seal::{Digest, One_Of, Require, Sealed};
+pub use ::Operational::Seal::{Digest, Digest_Rows, One_Of, Require, Sealed};
 
 /// Whether a row exists in a table by key; an absent store answers `false`
 /// (the caller turns that into a refusal naming the row).

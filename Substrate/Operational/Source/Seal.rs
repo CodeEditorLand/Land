@@ -2,8 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Digest(<Parts>) -> <Digest>`: join `<Parts>` with `|` and hash through
-//!   `Kernel::Identity::Digest`.
+//! - `Digest(<Parts>) -> <Digest>`: join `<Parts>` with `|` and hash through `Kernel::Identity::Digest`; `Digest_Rows` delegates to `Kernel::Identity::Digest_Rows`.
 //! - `Require`, `One_Of` and `Sealed` MUST delegate to `Kernel::Identity` and
 //!   refuse with the named subject/id/field.
 //!
@@ -13,6 +12,10 @@
 //! - `Known` row lookup stays in `Store::Seal`.
 
 pub fn Digest(Parts:&[&str]) -> String { ::Kernel::Identity::Digest(Parts) }
+
+pub fn Digest_Rows(Rows:Vec<(String, Vec<u8>)>) -> String {
+	::Kernel::Identity::Digest_Rows(Rows)
+}
 
 pub fn Require(Subject:&str, Values:&[(&str, &str)]) -> Result<(), String> {
 	::Kernel::Identity::Require(Subject, Values)

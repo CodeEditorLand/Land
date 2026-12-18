@@ -1,4 +1,4 @@
-//! # Connective::Build: the build-script shim as data
+//! # Compositional::Build: the build-script shim as data
 //!
 //! ## Contract
 //!

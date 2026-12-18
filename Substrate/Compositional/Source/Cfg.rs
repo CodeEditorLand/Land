@@ -1,4 +1,4 @@
-//! # Connective::Cfg: cfg names as a pure set
+//! # Compositional::Cfg: cfg names as a pure set
 //!
 //! ## Contract
 //!

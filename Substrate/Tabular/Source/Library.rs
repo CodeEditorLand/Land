@@ -8,11 +8,11 @@
 //! - `Row::Parse(<Rows>, <Fault>) -> Result<Vec<T>, String>`: parses every row
 //!   on the rayon pool and MUST preserve the cursor's order.
 //! - A borrowed cursor slice MUST NOT cross a worker boundary.
+//! - `Select`/`Sort_By` MUST filter by predicate and sort by projected key.
 //!
 //! ## Limits
 //!
-//! - Owns only table-read mechanics; family declarations, tables and schemas
-//!   stay in `Store` until the Tabular decomposition continues.
+//! - Owns table-read mechanics and row select/sort; family declarations, tables and schemas stay in `Store` until the Tabular decomposition continues.
 //! - No I/O, product names or Element imports.
 
 #![allow(
@@ -32,5 +32,7 @@ pub mod Row;
 pub mod Open;
 
 pub mod Table;
+
+pub mod Select;
 
 pub mod Descriptor;

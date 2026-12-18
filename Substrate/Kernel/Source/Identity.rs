@@ -20,8 +20,7 @@
 //!
 //! ## Limits
 //!
-//! - `Digest_Of` hashes `<Text>` as given; callers MUST call `Canonical` first
-//!   where whitespace matters.
+//! - `Digest_Of` hashes `<Text>` as given; `Digest` joins with `|`; `Digest_Rows` sorts `(key, bytes)` pairs by key and hashes key, NUL, bytes and newline per row; callers MUST call `Canonical` first where whitespace matters.
 //! - No I/O, redb, Tauri, syn/OXC or proc-macro tokens; primitives only.
 
 use sha2::Digest as _;
@@ -51,6 +50,33 @@ pub fn Verify(Text:&str, Digest:&str) -> bool { Digest_Of(Text) == Digest }
 
 /// Join the parts with `|` and hash them: the family digest convention.
 pub fn Digest(Parts:&[&str]) -> Digest { Digest_Of(&Parts.join("|")) }
+
+/// SHA-256 over `(key, bytes)` pairs sorted by key: the canonical row digest.
+pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> Digest {
+	Rows.sort_by(|A, B| A.0.cmp(&B.0));
+
+	let mut Hasher = sha2::Sha256::new();
+
+	for (Key, Bytes) in &Rows {
+		Hasher.update(Key.as_bytes());
+
+		Hasher.update([0u8]);
+
+		Hasher.update(Bytes);
+
+		Hasher.update([b'\n']);
+	}
+
+	let Bytes = Hasher.finalize();
+
+	let mut Out = String::with_capacity(Bytes.len() * 2);
+
+	for Byte in Bytes {
+		Out.push_str(&format!("{Byte:02x}"));
+	}
+
+	Out
+}
 
 /// Require every named field to be non-empty:
 /// `<Subject> needs a <Field>`.

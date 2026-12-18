@@ -1,4 +1,4 @@
-//! # Connective::Environment: one reader for `.env.Land*`
+//! # Compositional::Environment: one reader for `.env.Land*`
 //!
 //! ## Contract
 //!

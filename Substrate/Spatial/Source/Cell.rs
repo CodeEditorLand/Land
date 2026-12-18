@@ -4,7 +4,7 @@
 //!
 //! - Cell keys MUST be canonical 16-hex u64; `Parse_Key` MUST refuse anything else.
 //! - `Parent`/`Child`/`Contains`/`Range` MUST implement the u64 S2 layout with no external S2 crate.
-//! - `Cell_Of_Path` MUST derive a cell from path parts deterministically; `Cover` MUST sort/dedup valid 16-hex keys into a comma-joined cover, `Path_Cells` MUST split `>`-joined paths in order, and `Stale` MUST return ids whose region disagrees with their path's cover.
+//! - `Cell_Of_Path` MUST derive a cell from path parts deterministically; `Cover` MUST sort/dedup valid 16-hex keys into a comma-joined cover, and `Path_Cells` MUST split `>`-joined paths in order.
 //!
 //! ## Limits
 //!
@@ -196,12 +196,4 @@ pub fn Cover(Cells:&[String]) -> String {
 /// The path's cells, in path order.
 pub fn Path_Cells(Path:&str) -> Vec<String> {
 	Path.split('>').filter(|Each| !Each.is_empty()).map(String::from).collect()
-}
-
-/// Ids of rows whose region disagrees with the cover of their path.
-pub fn Stale(Rows:&[(String, String, String)]) -> Vec<String> {
-	Rows.iter()
-		.filter(|(_, Path, Region)| Region != &Cover(&Path_Cells(Path)))
-		.map(|(Id, _, _)| Id.clone())
-		.collect()
 }

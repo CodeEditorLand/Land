@@ -1,4 +1,4 @@
-//! # Connective: the FPGA-like connective substrate
+//! # Compositional::Graph: the FPGA-like connective graph
 //!
 //! ## Contract
 //!
@@ -19,16 +19,6 @@
 //!   timestamps or iteration-order input.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
-
-pub mod Build;
-
-pub mod Environment;
-
-pub mod Regime;
-
-pub mod Cfg;
-
-pub mod Activation;
 
 use std::collections::{BTreeMap, BTreeSet};
 

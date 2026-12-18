@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Context`, `Reduce`, `Seal` and `Migration` MUST own the invocation context, pure in-memory reducers, pure sealing helpers and the safe-schema-change allow-list.
+//! - `Context`, `Activation`, `Reduce`, `Seal` and `Migration` MUST own the invocation context, activation vocabulary, pure in-memory reducers, pure sealing helpers and the safe-schema-change allow-list.
 //! - No store or Element dependency; only std and `Kernel`.
 //!
 //! ## Limits
@@ -18,6 +18,8 @@
 )]
 
 pub mod Context;
+
+pub mod Activation;
 
 pub mod Reduce;
 

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Cell` MUST own the pure S2 u64 key, parent/child, range, path and cover helpers.
+//! - `Cell`, `Reflow` and `Query` MUST own the pure S2 u64 key, parent/child, range, path, cover, row-reflow and subtree-query helpers.
 //! - No store, family rows or external S2 crate.
 //!
 //! ## Limits
@@ -17,3 +17,7 @@
 )]
 
 pub mod Cell;
+
+pub mod Reflow;
+
+pub mod Query;

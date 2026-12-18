@@ -7,15 +7,13 @@ exclude = [
 	"Dependency/Development/Dependency/rust-analyzer",
 ]
 members = [
-	"Element/Air",
-	"Element/Cache",
-	"Element/Common",
 	"Substrate/Syntactic",
 	"Substrate/Store",
 	"Substrate/Tabular",
 	"Substrate/Projective",
 	"Substrate/Operational",
 	"Substrate/Spatial",
+	"Substrate/Compositional",
 	"Substrate/Fact",
 	"Substrate/Constructive",
 	"Substrate/Rail",
@@ -28,6 +26,10 @@ members = [
 	"Substrate/Connective",
 	"Substrate/Composite",
 	"Substrate/Kernel",
+
+	"Element/Air",
+	"Element/Cache",
+	"Element/Common",
 	"Element/Echo",
 	"Element/Grove",
 	"Element/Maintain",
@@ -88,6 +90,7 @@ Tabular = { path = "Substrate/Tabular" }
 Projective = { path = "Substrate/Projective" }
 Operational = { path = "Substrate/Operational" }
 Spatial = { path = "Substrate/Spatial" }
+Compositional = { path = "Substrate/Compositional" }
 Syntactic = { path = "Substrate/Syntactic" }
 
 # --- Desktop shell (Tauri) ---------------------------------------------------
