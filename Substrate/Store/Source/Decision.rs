@@ -49,6 +49,7 @@ Family! {
 
 		S!(Guard(
 			["Waiver", "Stub", "Refusal", "Mapping", "Ignore"].contains(&Each.Kind.as_str()),
+
 			format!("decision `{}` has unknown kind `{}`", Each.Id, Each.Kind)
 		));
 

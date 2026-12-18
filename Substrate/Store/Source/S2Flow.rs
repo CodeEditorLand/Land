@@ -2,12 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `S2Flow` rows `{ Id, Element, Path, Steps, Inputs, Outputs, Reducer, Checks, Parent, Region, Digest }` MUST record one flow; path and region cells are 16-hex S2 keys; rows are self-sealing.
-//! - A flow without id or element, a non-16-hex path/region cell, or a mismatched digest MUST be refused.
+//! - `S2Flow` rows `{ Id, Element, Path, Steps, Inputs, Outputs, Reducer,
+//!   Checks, Parent, Region, Digest }` MUST record one flow; path and region
+//!   cells are 16-hex S2 keys; rows are self-sealing.
+//! - A flow without id or element, a non-16-hex path/region cell, or a
+//!   mismatched digest MUST be refused.
 //!
 //! ## Limits
 //!
-//! - `S2::Reflow` recomputes the cover when any step cell changes; parent flows reference child flows by cell.
+//! - `S2::Reflow` recomputes the cover when any step cell changes; parent flows
+//!   reference child flows by cell.
 //! - No flow outside the S2 plan.
 
 Family! {

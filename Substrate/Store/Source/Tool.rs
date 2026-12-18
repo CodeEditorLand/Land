@@ -2,9 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Tool` rows `{ Id, Digest, Reads, Writes, Gate }` MUST record content digest, tables read/written, and the replay gate.
-//! - Rows MUST be declared through `Family!` (`Projection: "tools"`); a row not matching the declared fields MUST be refused at write.
-//! - A tool without its gate proof MUST NOT be admitted or discovered as reusable.
+//! - `Tool` rows `{ Id, Digest, Reads, Writes, Gate }` MUST record content
+//!   digest, tables read/written, and the replay gate.
+//! - Rows MUST be declared through `Family!` (`Projection: "tools"`); a row not
+//!   matching the declared fields MUST be refused at write.
+//! - A tool without its gate proof MUST NOT be admitted or discovered as
+//!   reusable.
 //!
 //! ## Limits
 //!

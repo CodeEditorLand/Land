@@ -2,12 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Transition` rows `{ Id, Surface, From, Event, To, Guard, Derivation, Digest }` MUST record one legal edge of a provider state machine; `Surface` is a provider id or `*`.
-//! - A transition without id, surface, from, event or to MUST be refused; `From`/`To` MUST be in `Native`, `Upstream`, `Emulated`, `Remote`, `Discard`; digest MUST match the row.
+//! - `Transition` rows `{ Id, Surface, From, Event, To, Guard, Derivation,
+//!   Digest }` MUST record one legal edge of a provider state machine;
+//!   `Surface` is a provider id or `*`.
+//! - A transition without id, surface, from, event or to MUST be refused;
+//!   `From`/`To` MUST be in `Native`, `Upstream`, `Emulated`, `Remote`,
+//!   `Discard`; digest MUST match the row.
 //!
 //! ## Limits
 //!
-//! - Rows are self-sealing; the machine is gateable (`Provider_State_Machine_Acyclic`).
+//! - Rows are self-sealing; the machine is gateable
+//!   (`Provider_State_Machine_Acyclic`).
 //! - Guards evaluate to literals at build state; no runtime transition machine.
 
 pub mod Derive;

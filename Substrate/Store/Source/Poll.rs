@@ -2,13 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Poll` MUST read the artefacts table, compare it with the consumer's declared needs, and report readiness.
-//! - An absent store MUST be refused by name; a row that does not decode MUST be reported, never skipped.
-//! - A record whose bytes no longer match its digest MUST be refused; a half-written tree is not readiness.
+//! - `Poll` MUST read the artefacts table, compare it with the consumer's
+//!   declared needs, and report readiness.
+//! - An absent store MUST be refused by name; a row that does not decode MUST
+//!   be reported, never skipped.
+//! - A record whose bytes no longer match its digest MUST be refused; a
+//!   half-written tree is not readiness.
 //!
 //! ## Limits
 //!
-//! - Resolution and byte checks live in `Junction`; this module is the consumer's reading of that board.
+//! - Resolution and byte checks live in `Junction`; this module is the
+//!   consumer's reading of that board.
 //! - The macro generates data; this function does the work.
 
 use std::path::Path;

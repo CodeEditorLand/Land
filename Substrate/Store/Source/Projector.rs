@@ -281,8 +281,7 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Diagnostics => {
-			let Rows =
-				S!(crate::Check::Read_Diagnostics(Store) |> Default);
+			let Rows = S!(crate::Check::Read_Diagnostics(Store) |> Default);
 
 			Model::Diagnostics(Element, "working-tree", &Rows)
 		},
@@ -378,7 +377,7 @@ pub fn Fn(
 			.file_stem()
 			.and_then(|Each| Each.to_str())
 			|> Default)
-			.to_string();
+		.to_string();
 
 		match Recipe_Of(&Stem) {
 			Some(Recipe) => Files.push((format!("{Stem}.md"), Recipe)),
@@ -442,7 +441,9 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 	let mut Out:Vec<(String, PathBuf)> = Vec::new();
 
 	for Member in Members {
-		let Relative = S!(Let_Some(Member.as_str(), Relative, { continue; }));
+		let Relative = S!(Let_Some(Member.as_str(), Relative, {
+			continue;
+		}));
 
 		let Trimmed = Relative.trim_end_matches('/');
 

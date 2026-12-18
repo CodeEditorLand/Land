@@ -2,8 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `S2Policy` rows `{ Rail, Cell, State, Digest }` MUST address one rail by a 16-hex S2 cell and set `State` to `On` or `Off`; rows are self-sealing.
-//! - A policy without rail, cell or state, a non-16-hex cell, a state outside `On`/`Off`, or a mismatched digest MUST be refused.
+//! - `S2Policy` rows `{ Rail, Cell, State, Digest }` MUST address one rail by a
+//!   16-hex S2 cell and set `State` to `On` or `Off`; rows are self-sealing.
+//! - A policy without rail, cell or state, a non-16-hex cell, a state outside
+//!   `On`/`Off`, or a mismatched digest MUST be refused.
 //!
 //! ## Limits
 //!

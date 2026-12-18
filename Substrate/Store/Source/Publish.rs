@@ -2,14 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - An Element MUST name itself, the artefact kind and address; `Publish` MUST digest the bytes at that address and record them.
-//! - An absent address MUST be refused; an address outside the Land root MUST be refused; a record is read from another Element's bytes only when they match.
+//! - An Element MUST name itself, the artefact kind and address; `Publish` MUST
+//!   digest the bytes at that address and record them.
+//! - An absent address MUST be refused; an address outside the Land root MUST
+//!   be refused; a record is read from another Element's bytes only when they
+//!   match.
 //!
 //! ## Limits
 //!
-//! - The producer is the only thing that knows what it produced; no central writer or dispatcher.
-//! - `Poll` answers from evidence, not convention; `At` is repo-relative, and a path leaving the workspace is refused by name.
-//! - A digest supplied by the caller MUST be refused: the digest is computed from the bytes at the address.
+//! - The producer is the only thing that knows what it produced; no central
+//!   writer or dispatcher.
+//! - `Poll` answers from evidence, not convention; `At` is repo-relative, and a
+//!   path leaving the workspace is refused by name.
+//! - A digest supplied by the caller MUST be refused: the digest is computed
+//!   from the bytes at the address.
 
 use std::path::Path;
 
@@ -183,10 +189,7 @@ pub fn Digest(At:&Path) -> Result<String, String> {
 		return Ok(Hex(&Hasher.finalize()));
 	}
 
-	S!(Guard(
-		At.is_dir(),
-		format!("artefact absent: `{}`", At.display())
-	));
+	S!(Guard(At.is_dir(), format!("artefact absent: `{}`", At.display())));
 
 	let mut Files:Vec<std::path::PathBuf> = Vec::new();
 

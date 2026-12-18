@@ -1,19 +1,18 @@
 //! # Store::StateFamily: one VSCode state enum, modelled as a family
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `StateFamily` rows: `{ Name, Module, Line, Members }` - one row per
-//! `export const enum ...State|Phase|Kind|Reason|Mode` in the pinned VSCode
-//! source, with the module (repo-relative path), the declaration line and the
-//! member names.
+//! - `StateFamily` rows `{ Name, Module, Line, Members }` MUST record one
+//!   `export const enum ...State|Phase|Kind|Reason|Mode` in pinned VSCode
+//!   source.
+//! - Rows MUST be declared through `Family!`; the Rest/OXC scanner ingests
+//!   incrementally and `Every_State_Enum_Is_Modelled` gates them.
+//! - A state family without name/module or with no members MUST be refused.
 //!
-//! Declared through `Family!`; rows are ingested incrementally by the Rest/OXC
-//! scanner and gated by `Every_State_Enum_Is_Modelled`.
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A state family without a name or a module.
-//! - A state family with no members.
+//! - Derived facts only; no hand-written enum list.
+//! - Declaration only; the scanner owns ingestion.
 
 Family! {
 

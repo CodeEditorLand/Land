@@ -722,9 +722,10 @@ fn Render_Main(
 		"<section aria-label=\"Telemetry overview\" class=\"grid grid-cols-2 \
 		 lg:grid-cols-4 gap-gutter-xl py-gutter-sm\"><div class=\"flex \
 		 flex-col gap-gutter-xs\"><span class=\"font-mono text-mono-sm \
-		 text-light-on-surface-variant uppercase\">ACTIVE ConsoleS</span><span \
-		 class=\"font-headline text-headline-lg text-light-on-surface \
-		 tabular-nums\">{:02}</span><span class=\"font-mono text-mono-sm \
+		 text-light-on-surface-variant uppercase\">ACTIVE \
+		 ConsoleS</span><span class=\"font-headline text-headline-lg \
+		 text-light-on-surface tabular-nums\">{:02}</span><span \
+		 class=\"font-mono text-mono-sm \
 		 text-light-on-surface-variant\">LAND-Console \
 		 ··················</span></div>",
 		TotalSessions
@@ -1091,9 +1092,9 @@ fn Render_Main(
 		None => {
 			Out.push_str(
 				"<div class=\"font-mono text-mono-sm \
-				 text-light-on-surface-variant\">Sessions appear when a Console \
-				 emits telemetry (telemetry on) or another Element emits with \
-				 ConsoleTelemetry=on.</div>",
+				 text-light-on-surface-variant\">Sessions appear when a \
+				 Console emits telemetry (telemetry on) or another Element \
+				 emits with ConsoleTelemetry=on.</div>",
 			)
 		},
 
@@ -1654,8 +1655,8 @@ async fn traces(cx:&Cx, Body:Bytes) -> Result<String> {
 
 		Err(Why) => {
 			eprintln!(
-				"ConsoleViewer: /v1/traces body is not JSON ({Why}); {} bytes, \
-				 prefix {:?}",
+				"ConsoleViewer: /v1/traces body is not JSON ({Why}); {} \
+				 bytes, prefix {:?}",
 				Body.len(),
 				String::from_utf8_lossy(&Body[..Body.len().min(24)])
 			)

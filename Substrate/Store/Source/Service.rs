@@ -2,14 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Service` rows MUST record one declared service site per upstream source fact, written by its producer and readable by any consumer.
-//! - A service without a module MUST be refused; rows and metadata MUST be replaced in one transaction.
+//! - `Service` rows MUST record one declared service site per upstream source
+//!   fact, written by its producer and readable by any consumer.
+//! - A service without a module MUST be refused; rows and metadata MUST be
+//!   replaced in one transaction.
 //! - A row that does not decode MUST be reported, never skipped.
 //!
 //! ## Limits
 //!
 //! - Facts live in redb; JSON only where the product speaks it.
-//! - The store owns record and table; the mechanism is producer knowledge passed in with the write.
+//! - The store owns record and table; the mechanism is producer knowledge
+//!   passed in with the write.
 
 use std::path::Path;
 

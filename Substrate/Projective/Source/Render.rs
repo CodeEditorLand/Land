@@ -2,13 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Render` MUST emit the Mark banner, the title, revision and a Markdown table with deterministic bytes.
-//! - `Table` MUST fill each column template from the row; a JSON array/object cell is code, other cells are auto.
-//! - `Plan`/`Column` MUST be the only projection shape; `Render_Cells` MUST be the one table writer.
+//! - `Render` MUST emit the Mark banner, the title, revision and a Markdown
+//!   table with deterministic bytes.
+//! - `Table` MUST fill each column template from the row; a JSON array/object
+//!   cell is code, other cells are auto.
+//! - `Plan`/`Column` MUST be the only projection shape; `Render_Cells` MUST be
+//!   the one table writer.
 //!
 //! ## Limits
 //!
-//! - Rendering only; domain projections and their row readers stay in their owners.
+//! - Rendering only; domain projections and their row readers stay in their
+//!   owners.
 //! - No file I/O here; `File::Write`/`Gate` own that.
 
 use sha2::Digest as _;

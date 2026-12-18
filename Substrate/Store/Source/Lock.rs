@@ -2,13 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Lock` rows `{ Id, Variant, Count, Digest, Derivation }` MUST record the freeze count and `Freeze::Set_Digest` for one variant.
-//! - `Validate` MUST recompute count and set digest from the store's `Freeze` rows and refuse a lock that no longer matches.
-//! - A lock without id, variant or digest MUST be refused; a count or digest mismatch MUST be refused by name.
+//! - `Lock` rows `{ Id, Variant, Count, Digest, Derivation }` MUST record the
+//!   freeze count and `Freeze::Set_Digest` for one variant.
+//! - `Validate` MUST recompute count and set digest from the store's `Freeze`
+//!   rows and refuse a lock that no longer matches.
+//! - A lock without id, variant or digest MUST be refused; a count or digest
+//!   mismatch MUST be refused by name.
 //!
 //! ## Limits
 //!
-//! - The `Freeze` rows hold constants; the `Lock` row is the receipt pinning them.
+//! - The `Freeze` rows hold constants; the `Lock` row is the receipt pinning
+//!   them.
 //! - Re-lock after changing a freeze; no silent drift.
 
 Family! {
@@ -57,6 +61,7 @@ Family! {
 
 		S!(Guard(
 			Each.Id.starts_with(&format!("{}/", Each.Variant)),
+
 			format!(
 				"lock id `{}` must start with `{}/`",
 

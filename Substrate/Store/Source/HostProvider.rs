@@ -1,29 +1,20 @@
 //! # Store::Host_Provider: one host's binding of the host contract ports
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Host_Provider` rows: `{ Id, Contract, Bindings, Requires, Tokens, Owner,
-//! State, Digest }` - one host implementation of a `Host_Contract`: each
-//! binding is `Port=Expression` (for Tauri: `Invoke=globalThis.__TAURI__?.core?
-//! .invoke ?? globalThis.__TAURI__?.invoke`), `Requires` names the crates or
-//! plugins the provider needs, `Tokens` are the strings that must be absent
-//! when the provider is not selected, and `State` is `Active`, `Retired` or
-//! `Rollback`. The row is self-sealing.
+//! - `Host_Provider` rows `{ Id, Contract, Bindings, Requires, Tokens, Owner,
+//!   State, Digest }` MUST record one host implementation: `Port=Expression`
+//!   bindings, required crates/plugins, absent tokens, owner and state
+//!   (`Active`, `Retired`, `Rollback`); rows are self-sealing.
+//! - A provider without id, contract, owner or binding, a malformed/duplicate
+//!   binding, a state outside the three, an unknown contract or a mismatched
+//!   digest MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Tauri is one host, not the shape of the code. As a provider row, the same
-//! `Host.*` template compiles against another host by adding a second row;
-//! retiring a provider keeps the row as evidence, so a host swap is a state
-//! change (reversible) and an override is a separate row (overloadable).
-//!
-//! ## What it refuses
-//!
-//! - A provider without an id, contract, owner or binding.
-//! - A binding that is not `Port=Expression`, or repeats a port.
-//! - A state outside `Active`, `Retired`, `Rollback`.
-//! - A contract outside the declared defaults and the store.
-//! - A digest that does not match the row.
+//! - The same `Host.*` template compiles against another host by adding a row.
+//! - Retiring keeps the row as evidence; swap is reversible, override is
+//!   separate.
 
 Family! {
 
@@ -124,6 +115,7 @@ Family! {
 
 			S!(Guard(
 				Seen.insert(Port.trim().to_string()),
+
 				format!(
 					"host provider `{}` repeats port `{Port}`",
 
@@ -140,6 +132,7 @@ Family! {
 
 		S!(Guard(
 			Known,
+
 			format!(
 				"host provider `{}` names unknown contract `{}`",
 

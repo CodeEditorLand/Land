@@ -2,14 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - One barrel MUST hold the string identifiers crossing product boundaries: mechanism ids/planes, Rest rewrite markers, `MountainIPCInvoke` method names, `performance.mark` names.
-//! - Each constant MUST state what the string names and which products use it; one constant per identifier.
-//! - A value without an owner comment, a second spelling, or a TypeScript literal disagreeing with these constants MUST be refused.
+//! - One barrel MUST hold the string identifiers crossing product boundaries:
+//!   mechanism ids/planes, Rest rewrite markers, `MountainIPCInvoke` method
+//!   names, `performance.mark` names.
+//! - Each constant MUST state what the string names and which products use it;
+//!   one constant per identifier.
+//! - A value without an owner comment, a second spelling, or a TypeScript
+//!   literal disagreeing with these constants MUST be refused.
 //!
 //! ## Limits
 //!
 //! - Rename is one edit; modules reference the constant, not the literal.
-//! - Programs are authored against these names; drift is a rename in both places.
+//! - Programs are authored against these names; drift is a rename in both
+//!   places.
 //!
 //! ## Who reads this barrel
 //!

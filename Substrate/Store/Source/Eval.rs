@@ -2,8 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Eval::Fn(store, key)` MUST evaluate `Family/Id` to that record and a bare name to the Element's owned rows, returning one text block.
-//! - An absent record or Element MUST be named with the family list; a key with no value MUST be an explicit `eval: ... is absent`, never a guess.
+//! - `Eval::Fn(store, key)` MUST evaluate `Family/Id` to that record and a bare
+//!   name to the Element's owned rows, returning one text block.
+//! - An absent record or Element MUST be named with the family list; a key with
+//!   no value MUST be an explicit `eval: ... is absent`, never a guess.
 //!
 //! ## Limits
 //!

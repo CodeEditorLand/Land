@@ -2,14 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `Column` rows `{ Table, Name, Type, Default, AutoInc, Primary, Unique, Position }` MUST hold one row per property of a declared `Schema` type.
-//! - `Derive` MUST read `Schema` rows (interface/type/class) and turn each property signature into name, type after `:`, default after `=`, and position.
-//! - `Columns` MUST return one table's columns ordered by `Position`; `Indexes` MUST fold `Primary`/`Unique` columns into index declarations.
-//! - A column without a table or name MUST be refused at write; non-property members and signatures without `:` are skipped.
+//! - `Column` rows `{ Table, Name, Type, Default, AutoInc, Primary, Unique,
+//!   Position }` MUST hold one row per property of a declared `Schema` type.
+//! - `Derive` MUST read `Schema` rows (interface/type/class) and turn each
+//!   property signature into name, type after `:`, default after `=`, and
+//!   position.
+//! - `Columns` MUST return one table's columns ordered by `Position`; `Indexes`
+//!   MUST fold `Primary`/`Unique` columns into index declarations.
+//! - A column without a table or name MUST be refused at write; non-property
+//!   members and signatures without `:` are skipped.
 //!
 //! ## Limits
 //!
-//! - Derived columns only; views, filters, query validation and migration rules read them.
+//! - Derived columns only; views, filters, query validation and migration rules
+//!   read them.
 //! - No second column description.
 
 Family! {

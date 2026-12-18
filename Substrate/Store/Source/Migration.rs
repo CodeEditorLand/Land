@@ -2,13 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Safe` MUST allow only `Safe_Changes`; any other change MUST be refused by name.
-//! - `Stored_Schema` MUST read the recorded `Schema` from `Metadata/<projection>` and skip a family with no projection or no metadata row.
-//! - `Drift` MUST compare stored and current `SCHEMA` for every public family with a projection and return `(Family, Stored, Current)` on mismatch.
+//! - `Safe` MUST allow only `Safe_Changes`; any other change MUST be refused by
+//!   name.
+//! - `Stored_Schema` MUST read the recorded `Schema` from
+//!   `Metadata/<projection>` and skip a family with no projection or no
+//!   metadata row.
+//! - `Drift` MUST compare stored and current `SCHEMA` for every public family
+//!   with a projection and return `(Family, Stored, Current)` on mismatch.
 //!
 //! ## Limits
 //!
-//! - Closed allow-list only; automatic migration never invents a migration step.
+//! - Closed allow-list only; automatic migration never invents a migration
+//!   step.
 //! - A store with no metadata row yet is skipped, not drifted.
 
 use std::path::Path;
@@ -40,9 +45,10 @@ pub fn Stored_Schema(
 ) -> Result<Option<String>, String> {
 	let Key = crate::Table::Metadata_For(Projection);
 
-	let Bytes = S!(Let_Some(crate::Family::Read_Metadata(Store, &Key)?, Bytes, {
-		return Ok(None);
-	}));
+	let Bytes =
+		S!(Let_Some(crate::Family::Read_Metadata(Store, &Key)?, Bytes, {
+			return Ok(None);
+		}));
 
 	let Value:serde_json::Value = S!(Try(serde_json::from_slice(&Bytes)))?;
 
@@ -68,9 +74,7 @@ pub fn Apply(
 ) -> Result<bool, String> {
 	S!(Guard(
 		Safe(Change),
-		format!(
-			"schema change `{Change}` is not on the safe allow-list"
-		)
+		format!("schema change `{Change}` is not on the safe allow-list")
 	));
 
 	let Stored = S!(Let_Some(Stored_Schema(Store, Projection)?, Stored, {
@@ -98,7 +102,9 @@ pub fn Drift(Store:&Path) -> Result<Vec<(String, String, String)>, String> {
 	let mut Out:Vec<(String, String, String)> = Vec::new();
 
 	for Each in crate::Family::Public() {
-		let Projection = S!(Let_Some(Each.Projection, Projection, { continue; }));
+		let Projection = S!(Let_Some(Each.Projection, Projection, {
+			continue;
+		}));
 
 		let Stored = S!(Let_Some(Stored_Schema(Store, Projection)?, Stored, {
 			continue;

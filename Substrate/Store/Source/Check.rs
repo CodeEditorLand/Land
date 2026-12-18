@@ -2,13 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Check` rows `{ Id, Subject, Reads, Severity, Message }` MUST name the registered checks; `Diagnostic` rows record findings of the last `Run`.
-//! - `Run(Store)` MUST evaluate the built-in checks against one snapshot and replace the diagnostics table; an empty table is a clean pass.
-//! - A check without an id or subject MUST be refused at write; a stale rail, missing Cfg subscription or stale manifest MUST be named as a diagnostic.
+//! - `Check` rows `{ Id, Subject, Reads, Severity, Message }` MUST name the
+//!   registered checks; `Diagnostic` rows record findings of the last `Run`.
+//! - `Run(Store)` MUST evaluate the built-in checks against one snapshot and
+//!   replace the diagnostics table; an empty table is a clean pass.
+//! - A check without an id or subject MUST be refused at write; a stale rail,
+//!   missing Cfg subscription or stale manifest MUST be named as a diagnostic.
 //!
 //! ## Limits
 //!
-//! - The store is the symbol table; checks are diagnostics, not a parser or compiler.
+//! - The store is the symbol table; checks are diagnostics, not a parser or
+//!   compiler.
 //! - No second diagnostic table; `Run` replaces the one table.
 
 use std::path::Path;
@@ -842,7 +846,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						.strip_prefix("export const enum ")
 						.or_else(|| Trim.strip_prefix("const enum "));
 
-					let Rest = S!(Let_Some(Rest, Rest, { continue; }));
+					let Rest = S!(Let_Some(Rest, Rest, {
+						continue;
+					}));
 
 					let Name:String = Rest
 						.chars()
@@ -936,15 +942,21 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				};
 
 				for (Index, Line) in Text.lines().enumerate() {
-					let At = S!(Let_Some(Line.find("extensionPoint:"), At, { continue; }));
+					let At = S!(Let_Some(Line.find("extensionPoint:"), At, {
+						continue;
+					}));
 
 					let After = &Line[At + "extensionPoint:".len()..];
 
-					let First = S!(Let_Some(After.find('"'), First, { continue; }));
+					let First = S!(Let_Some(After.find('"'), First, {
+						continue;
+					}));
 
 					let Rest = &After[First + 1..];
 
-					let Last = S!(Let_Some(Rest.find('"'), Last, { continue; }));
+					let Last = S!(Let_Some(Rest.find('"'), Last, {
+						continue;
+					}));
 
 					let Id = &Rest[..Last];
 
@@ -1109,8 +1121,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// The stored Position table equals what Derive computes from the tables.
 	{
-		let Derived_Position =
-			S!(crate::Position::Derive(Store) |> Default);
+		let Derived_Position = S!(crate::Position::Derive(Store) |> Default);
 
 		let Stored_Position = S!(crate::Position::Read(Store) |> Default);
 
@@ -1149,11 +1160,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// the producer's artefact is published and its bytes still match the
 	// record's digest.
 	if let Ok(Snapshot) = crate::Snapshot::Load(Store) {
-		let mut Elements:Vec<String> = Snapshot
-			.Claims
-			.iter()
-			.map(|Each| Each.Element.clone())
-			.collect();
+		let mut Elements:Vec<String> =
+			Snapshot.Claims.iter().map(|Each| Each.Element.clone()).collect();
 
 		Elements.sort();
 
@@ -1164,12 +1172,14 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				.Claims
 				.iter()
 				.filter(|Each| Each.Element == Element)
-				.map(|Each| crate::Poll::Need {
-					From:Each.From.as_str(),
+				.map(|Each| {
+					crate::Poll::Need {
+						From:Each.From.as_str(),
 
-					Kind:Each.Kind.as_str(),
+						Kind:Each.Kind.as_str(),
 
-					Variant:Each.Variant.as_str(),
+						Variant:Each.Variant.as_str(),
+					}
 				})
 				.collect();
 
@@ -1209,7 +1219,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			for Entry in Entries.flatten() {
 				let At = Entry.path();
 
-				let Name = S!(Let_Some(S!(Name(At)), Name, { continue; }));
+				let Name = S!(Let_Some(S!(Name(At)), Name, {
+					continue;
+				}));
 
 				if !At.join("Model").is_dir() {
 					continue;

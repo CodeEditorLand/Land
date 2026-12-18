@@ -2,13 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `store publish <store> <Element> <Kind> <At> [Variant]` MUST be the write half callable from a non-Rust build script.
+//! - `store publish <store> <Element> <Kind> <At> [Variant]` MUST be the write
+//!   half callable from a non-Rust build script.
 //! - `store ask <store>` MUST list what the store holds.
-//! - Fewer arguments than a call needs MUST print usage on stderr and exit 2; an unknown subcommand MUST be refused by name; an absent address MUST fail non-zero.
+//! - Fewer arguments than a call needs MUST print usage on stderr and exit 2;
+//!   an unknown subcommand MUST be refused by name; an absent address MUST fail
+//!   non-zero.
 //!
 //! ## Limits
 //!
-//! - Rust Elements call `Store::Publish::Fn` in-process; this binary serves shell-driven Elements.
+//! - Rust Elements call `Store::Publish::Fn` in-process; this binary serves
+//!   shell-driven Elements.
 //! - No argument guessing and no defaulting an unknown subcommand to a read.
 
 #![allow(
@@ -424,9 +428,10 @@ fn Composition(Arguments:&[String]) {
 
 	let Store = std::path::Path::new(&Arguments[1]);
 
-	let Compositions =	S!(Take_Ok(Store::Composition::Read(Store), Each, Why, {
-		Connective::Fatal!("store: {Why}", 1);
-	}));
+	let Compositions =
+		S!(Take_Ok(Store::Composition::Read(Store), Each, Why, {
+			Connective::Fatal!("store: {Why}", 1);
+		}));
 
 	let Active = match Compositions.iter().find(|Each| Each.Id == Arguments[2])
 	{
@@ -441,9 +446,14 @@ fn Composition(Arguments:&[String]) {
 
 	let Capabilities = S!(Store::Capability::Read(Store) |> Default);
 
-	let Text =	S!(Take_Ok(Store::Emit::Composition_Crate(Active, &Capabilities), Each, Why, {
-		Connective::Fatal!("store: {Why}", 1);
-	}));
+	let Text = S!(Take_Ok(
+		Store::Emit::Composition_Crate(Active, &Capabilities),
+		Each,
+		Why,
+		{
+			Connective::Fatal!("store: {Why}", 1);
+		}
+	));
 
 	let Out = Arguments.get(3).map(|Each| Each.clone()).unwrap_or_else(|| {
 		String::from("Substrate/Composition/Source/Library.rs")
@@ -702,10 +712,14 @@ fn Check(Arguments:&[String]) {
 		Usage();
 	}
 
-	let Diagnostics =
-		S!(Take_Ok(Store::Check::Run(std::path::Path::new(&Arguments[1])), Each, Why, {
+	let Diagnostics = S!(Take_Ok(
+		Store::Check::Run(std::path::Path::new(&Arguments[1])),
+		Each,
+		Why,
+		{
 			Connective::Fatal!("store: {Why}", 1);
-		}));
+		}
+	));
 
 	// The gate's own answer: a check that found something exits non-zero, so a
 	// script reads the same verdict the Console prints.
@@ -966,9 +980,14 @@ fn Key(Arguments:&[String]) {
 		Usage();
 	}
 
-	let Rows =	S!(Take_Ok(Store::Key::Read(std::path::Path::new(&Arguments[1])), Each, Why, {
-		Connective::Fatal!("store: {Why}", 1);
-	}));
+	let Rows = S!(Take_Ok(
+		Store::Key::Read(std::path::Path::new(&Arguments[1])),
+		Each,
+		Why,
+		{
+			Connective::Fatal!("store: {Why}", 1);
+		}
+	));
 
 	let Filter =
 		S!(Arguments.get(2).map(|Each| Each.to_lowercase()) |> Default);
@@ -1154,7 +1173,12 @@ fn Boundary_Show(Arguments:&[String]) {
 
 	let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-	let Rows =	S!(Take_Ok(Store::Boundary::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
+	let Rows = S!(Take_Ok(
+		Store::Boundary::Read(Path),
+		Rows,
+		Why,
+		Connective::Fatal!("store: {Why}", 1)
+	));
 
 	let Shown:Vec<&Store::Boundary::Type> = Rows
 		.iter()
@@ -1211,7 +1235,12 @@ fn Schema_Show(Arguments:&[String]) {
 
 	let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-	let Rows =	S!(Take_Ok(Store::Schema::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
+	let Rows = S!(Take_Ok(
+		Store::Schema::Read(Path),
+		Rows,
+		Why,
+		Connective::Fatal!("store: {Why}", 1)
+	));
 
 	let Shown:Vec<&Store::Schema::Type> = Rows
 		.iter()
@@ -1259,7 +1288,12 @@ fn Steps(Arguments:&[String]) {
 
 	let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-	let Rows =	S!(Take_Ok(Store::Step::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
+	let Rows = S!(Take_Ok(
+		Store::Step::Read(Path),
+		Rows,
+		Why,
+		Connective::Fatal!("store: {Why}", 1)
+	));
 
 	let Shown:Vec<&Store::Step::Type> = Rows
 		.iter()
@@ -1298,9 +1332,19 @@ fn Reach(Arguments:&[String]) {
 
 	let Path = std::path::Path::new(&Arguments[1]);
 
-	let Channels =	S!(Take_Ok(Store::Channel::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
+	let Channels = S!(Take_Ok(
+		Store::Channel::Read(Path),
+		Rows,
+		Why,
+		Connective::Fatal!("store: {Why}", 1)
+	));
 
-	let Services =	S!(Take_Ok(Store::Service::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
+	let Services = S!(Take_Ok(
+		Store::Service::Read(Path),
+		Rows,
+		Why,
+		Connective::Fatal!("store: {Why}", 1)
+	));
 
 	let Pairs:Vec<(String, String)> =
 		Store::Channel::Reach(&Channels, &Services)
@@ -1332,18 +1376,38 @@ fn Surface(Arguments:&[String]) {
 
 	let Path = std::path::Path::new(&Arguments[1]);
 
-	let Services =	S!(Take_Ok(Store::Service::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
+	let Services = S!(Take_Ok(
+		Store::Service::Read(Path),
+		Rows,
+		Why,
+		Connective::Fatal!("store: {Why}", 1)
+	));
 
-	let Consumers =	S!(Take_Ok(Store::Consumer::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
+	let Consumers = S!(Take_Ok(
+		Store::Consumer::Read(Path),
+		Rows,
+		Why,
+		Connective::Fatal!("store: {Why}", 1)
+	));
 
-	let Boundaries =	S!(Take_Ok(Store::Boundary::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
+	let Boundaries = S!(Take_Ok(
+		Store::Boundary::Read(Path),
+		Rows,
+		Why,
+		Connective::Fatal!("store: {Why}", 1)
+	));
 
 	let Holes:BBTreeMap<String, usize> = Boundaries
 		.iter()
 		.map(|Each| (Each.Service.clone(), Each.Holes))
 		.collect();
 
-	let Channels =	S!(Take_Ok(Store::Channel::Read(Path), Rows, Why, Connective::Fatal!("store: {Why}", 1)));
+	let Channels = S!(Take_Ok(
+		Store::Channel::Read(Path),
+		Rows,
+		Why,
+		Connective::Fatal!("store: {Why}", 1)
+	));
 
 	let Reached:BBTreeMap<String, usize> = {
 		let mut Map:BBTreeMap<String, usize> = BBTreeMap::new();
@@ -1355,7 +1419,8 @@ fn Surface(Arguments:&[String]) {
 		Map
 	};
 
-	let mut Counts:BBTreeMap<String, BBTreeMap<String, usize>> = BBTreeMap::new();
+	let mut Counts:BBTreeMap<String, BBTreeMap<String, usize>> =
+		BBTreeMap::new();
 
 	for Row in &Consumers {
 		*Counts
@@ -1549,13 +1614,14 @@ fn Host(Arguments:&[String]) {
 
 	let Id = &Arguments[2];
 
-	let Hosts =	S!(Take_Ok(Store::Host::Read(Store), Rows, Why, {
+	let Hosts = S!(Take_Ok(Store::Host::Read(Store), Rows, Why, {
 		Connective::Fatal!("store: {Why}", 1);
 	}));
 
-	let Host = S!(Let_Some(Hosts.into_iter().find(|Each| &Each.Id == Id), Host, {
-		Connective::Fatal!("store: no host `{Id}`", 1);
-	}));
+	let Host =
+		S!(Let_Some(Hosts.into_iter().find(|Each| &Each.Id == Id), Host, {
+			Connective::Fatal!("store: no host `{Id}`", 1);
+		}));
 
 	let Entries = S!(Take_Ok(Store::HostEntry::Read(Store), Rows, Why, {
 		Connective::Fatal!("store: {Why}", 1);

@@ -2,13 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `Rule` rows `{ Id, Target, Kind, Inputs, Derivation, Digest }` MUST derive a target rail from input rails via `All`, `Any`, `Not`, `Implies` or `Unless`.
-//! - `Rule::Apply` MUST fold rules over existing rails to a bounded fixed point, append `Touch` rows only on state change, and refuse an absent input rail or a cycle.
-//! - A rule without an id, target, kind or input, or with a kind outside the five, MUST be refused.
+//! - `Rule` rows `{ Id, Target, Kind, Inputs, Derivation, Digest }` MUST derive
+//!   a target rail from input rails via `All`, `Any`, `Not`, `Implies` or
+//!   `Unless`.
+//! - `Rule::Apply` MUST fold rules over existing rails to a bounded fixed
+//!   point, append `Touch` rows only on state change, and refuse an absent
+//!   input rail or a cycle.
+//! - A rule without an id, target, kind or input, or with a kind outside the
+//!   five, MUST be refused.
 //!
 //! ## Limits
 //!
-//! - Rows are self-sealing over `Id|Target|Kind|Inputs`; a digest that does not match the row, a kind outside the five, an absent input rail or an unreached fixed point is refused.
+//! - Rows are self-sealing over `Id|Target|Kind|Inputs`; a digest that does not
+//!   match the row, a kind outside the five, an absent input rail or an
+//!   unreached fixed point is refused.
 //!
 //! - No hand-spelled per-surface flags; derived flags are rules in the store.
 

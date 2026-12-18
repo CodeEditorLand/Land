@@ -1,24 +1,19 @@
 //! # Store::Host_Contract: the host-neutral ports a host provider binds
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Host_Contract` rows: `{ Id, Operations, Version, Digest }` - one contract
-//! naming the platform ports the core and the templates may call (`Invoke`,
-//! `OpenWindow`, `ReadFile`, `WriteFile`, `ShowDialog`, `Clipboard`, `Emit`,
-//! `Listen`, `Path`, `Env`, `Exit`). The row is self-sealing over
-//! `Id|Version|Operations`.
+//! - `Host_Contract` rows `{ Id, Operations, Version, Digest }` MUST name the
+//!   host-neutral platform ports; rows are self-sealing over
+//!   `Id|Version|Operations`.
+//! - A contract without id, version or operation, a repeated operation, or a
+//!   mismatched digest MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A template that names `Host.Invoke` must not name Tauri; the contract is the
-//! host-neutral side and `Host_Provider` is the host-specific side. As rows, a
-//! provider covers a contract or leaves a named hole, and a second host is a
-//! second provider row rather than a second code path.
-//!
-//! ## What it refuses
-//!
-//! - A contract without an id, version or operation.
-//! - A repeated operation, or a digest that does not match the row.
+//! - A template names `Host.Invoke`, never Tauri; `Host_Provider` is the
+//!   host-specific side.
+//! - A provider covers a contract or leaves a named hole; a second host is a
+//!   second provider row.
 
 Family! {
 
@@ -81,6 +76,7 @@ Family! {
 
 			S!(Guard(
 				Seen.insert(Operation.as_str()),
+
 				format!(
 					"host contract `{}` repeats operation `{Operation}`",
 

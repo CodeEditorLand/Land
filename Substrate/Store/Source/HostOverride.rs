@@ -1,27 +1,20 @@
 //! # Store::Host_Override: a per-port overload of a host provider binding
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Host_Override` rows: `{ Id, Contract, Port, Host, Provider, Precedence,
-//! Guard, Derivation, Digest }` - one row that overrides one port of a host
-//! contract with a provider binding, guarded by a `Define` expression and
-//! ordered by `Precedence`. The row is self-sealing.
+//! - `Host_Override` rows `{ Id, Contract, Port, Host, Provider, Precedence,
+//!   Guard, Derivation, Digest }` MUST override one port with a guarded
+//!   provider binding ordered by `Precedence`; rows are self-sealing.
+//! - An override without id, contract, port, host or provider, a port outside
+//!   `HostContract::Ports`, zero precedence, an unknown host/contract/provider
+//!   or a mismatched digest MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A host may differ per platform or per composition on a single port (macOS
-//! clipboard vs Linux, `file:*` native vs Node). An override is a row, not a
-//! branch in emitted code: `Resolve` picks the highest-precedence override
-//! whose guard applies, then falls back to the active provider.
-//!
-//! ## What it refuses
-//!
-//! - An override without an id, contract, port, host or provider.
-//! - A port outside `HostContract::Ports`.
-//! - A precedence of zero.
-//! - A host, contract or provider outside the declared defaults and the store.
-//! - Two active overrides at the same top precedence for one port.
-//! - A digest that does not match the row.
+//! - `Resolve` picks the highest-precedence applicable override, then the
+//!   active provider.
+//! - An override is a row, not a branch in emitted code; two active overrides
+//!   at the top precedence or a mismatched digest are refused.
 
 Family! {
 
@@ -97,6 +90,7 @@ Family! {
 
 		S!(Guard(
 			crate::HostContract::Ports.contains(&Each.Port.as_str()),
+
 			format!(
 				"host override `{}` names unknown port `{}`",
 
@@ -112,6 +106,7 @@ Family! {
 
 		S!(Guard(
 			Known_Contract,
+
 			format!(
 				"host override `{}` names unknown contract `{}`",
 
@@ -127,6 +122,7 @@ Family! {
 
 		S!(Guard(
 			Known_Host,
+
 			format!(
 				"host override `{}` names unknown host `{}`",
 
@@ -142,6 +138,7 @@ Family! {
 
 		S!(Guard(
 			Known_Provider,
+
 			format!(
 				"host override `{}` names unknown provider `{}`",
 

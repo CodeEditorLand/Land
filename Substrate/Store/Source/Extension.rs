@@ -15,7 +15,8 @@
 //! manifest gate, the projections) reads the rows instead of re-scanning the
 //! tree.
 //!
-//! Declared through `Family!` (`Projection: "extensions"`, `Key_Mode: Summary`).
+//! Declared through `Family!` (`Projection: "extensions"`, `Key_Mode:
+//! Summary`).
 //!
 //! ## What it refuses
 //!
@@ -84,6 +85,7 @@ Family! {
 
 			S!(Guard(
 				Valid,
+
 				format!(
 					"extension {} has a malformed dependency entry `{}`",
 

@@ -3,13 +3,16 @@
 //! ## Contract
 //!
 //! - `Poll` MUST open the store read-only; a write from a poll MUST be refused.
-//! - `Claim`/`Need`/`Publish`/`Ask` MUST be the readiness records every Element agrees on.
-//! - The store MUST sit below the Elements; Maintain keeps the verbs (Publish, Ask, Claim, Tick).
+//! - `Claim`/`Need`/`Publish`/`Ask` MUST be the readiness records every Element
+//!   agrees on.
+//! - The store MUST sit below the Elements; Maintain keeps the verbs (Publish,
+//!   Ask, Claim, Tick).
 //!
 //! ## Limits
 //!
 //! - An Element asks whether it can run; it does not own the write path.
-//! - Generic table mechanics are owned by `Tabular`; Store owns the concrete family composition.
+//! - Generic table mechanics are owned by `Tabular`; Store owns the concrete
+//!   family composition.
 
 #![allow(
 	non_snake_case,

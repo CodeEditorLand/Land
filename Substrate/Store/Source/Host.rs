@@ -2,9 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Host` rows `{ Id, Root, FrontendDist }` MUST record one row per host adapter (`Tauri`, `Tauri-Embed`, `Node`, `Sky`); `Root` is product-relative, `FrontendDist` empty when served from disk.
+//! - `Host` rows `{ Id, Root, FrontendDist }` MUST record one row per host
+//!   adapter (`Tauri`, `Tauri-Embed`, `Node`, `Sky`); `Root` is
+//!   product-relative, `FrontendDist` empty when served from disk.
 //! - A host without an id or root MUST be refused at write.
-//! - Host rows MUST be the facts the assembler reads and checks gate; no hand-copied map in an Element.
+//! - Host rows MUST be the facts the assembler reads and checks gate; no
+//!   hand-copied map in an Element.
 //!
 //! ## Limits
 //!

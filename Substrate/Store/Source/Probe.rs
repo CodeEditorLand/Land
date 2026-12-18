@@ -2,13 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Probe` rows `{ Id, Template, Point, Tag, Rail }` MUST record one observation point inside a control-flow template, gated by a rail.
-//! - `Tag` MUST be derived from template and point, never concatenated at the call site.
+//! - `Probe` rows `{ Id, Template, Point, Tag, Rail }` MUST record one
+//!   observation point inside a control-flow template, gated by a rail.
+//! - `Tag` MUST be derived from template and point, never concatenated at the
+//!   call site.
 //! - A probe without an id, template, point, tag or rail MUST be refused.
 //!
 //! ## Limits
 //!
-//! - Projection emits a mark only when its rail is `On`; telemetry-off builds carry neither mark nor tag string.
+//! - Projection emits a mark only when its rail is `On`; telemetry-off builds
+//!   carry neither mark nor tag string.
 //! - No branch in emitted output.
 
 Family! {

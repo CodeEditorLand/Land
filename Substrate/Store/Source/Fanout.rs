@@ -1,26 +1,18 @@
 //! # Store::Fanout: the incremental fan-out of one committed write-set
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Plan(Store, Table)` maps a set of changed tables to what must react: the
-//! `View` rows that read those tables (`View::Reading`) and the `Hook` rows
-//! attached to their writes (`Hook::Attached`, `After`). `Last_Written` reads
-//! the most recent `Commitlog` row's write set (`Family:Count`) back into
-//! table names, so a committed transaction's fan-out is derivable from the
-//! log alone.
+//! - `Plan(Store, Table)` MUST map changed tables to the `View` rows reading
+//!   them and `Hook` rows attached (`After`); `Last_Written` MUST read the
+//!   latest `Commitlog` write set back into table names.
+//! - An unknown table MUST yield an empty fan-out; a `Commitlog` row without a
+//!   write set MUST yield no tables.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A write-set has to be fanned out to the read models and triggers that
-//! depend on it. Land had the pieces (views declare `Reads`, hooks declare
-//! `Table`, the commitlog records `Writes`) but no single function answering
-//! "what reacts to this change"; `Plan` is that function and the seed for a
-//! delta stream.
-//!
-//! ## What it refuses
-//!
-//! - Nothing at this level: an unknown table yields an empty fan-out. A
-//!   `Commitlog` row without a write set yields no tables.
+//! - `Plan` is the single function answering what reacts to a change; the seed
+//!   for a delta stream.
+//! - No second fan-out rule.
 
 use std::path::Path;
 

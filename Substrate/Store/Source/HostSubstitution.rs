@@ -1,25 +1,19 @@
 //! # Store::Host_Substitution: a reversible host swap with its verification
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Host_Substitution` rows: `{ Id, Contract, From, To, State, Verification,
-//! Digest }` - one recorded swap of a host provider (`From` -> `To`) for a
-//! contract, the verification that admitted it, and its state: `Active`,
-//! `Retired` or `Rollback`. `Swap` derives the reverse row for a rollback; the
-//! row is self-sealing.
+//! - `Host_Substitution` rows `{ Id, Contract, From, To, State, Verification,
+//!   Digest }` MUST record one host swap (`From` -> `To`), its admitting
+//!   verification and state (`Active`, `Retired`, `Rollback`); `Swap` MUST
+//!   derive the reverse rollback row; rows are self-sealing.
+//! - A substitution without id, contract, from, to or verification, a
+//!   self-swap, or a state outside the three MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Retiring a host provider must not delete it: the old provider row and its
-//! bindings stay in the store as evidence, so going back is a state change
-//! rather than a rewrite. As rows, a swap is recorded with its gate and a
-//! rollback is a derived `Rollback` row with a recomputed digest.
-//!
-//! ## What it refuses
-//!
-//! - A substitution without an id, contract, from, to or verification.
-//! - A swap of a host with itself.
-//! - A state outside `Active`, `Retired`, `Rollback`.
+//! - The old provider row and bindings stay as evidence; going back is a state
+//!   change, not a rewrite.
+//! - Rollback is a derived `Rollback` row with recomputed digest.
 //! - A digest that does not match the row.
 
 Family! {

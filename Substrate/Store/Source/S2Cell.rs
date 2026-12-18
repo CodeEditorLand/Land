@@ -1,26 +1,18 @@
 //! # Store::S2Cell: one S2 cell as an address in the store
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `S2Cell` rows: `{ Cell, Parent, Level, Face, Token, Kind, Family, Ref,
-//! Digest }` - one S2 cell key in the canonical 16-hex form, with its parent
-//! key, level, face, S2 token, the kind of thing it addresses and the
-//! `Family/Ref` of the owning row. The row is self-sealing.
+//! - `S2Cell` rows `{ Cell, Parent, Level, Face, Token, Kind, Family, Ref,
+//!   Digest }` MUST record one canonical 16-hex cell and its parent, level,
+//!   face, token, kind, owning `Family/Ref`; rows are self-sealing.
+//! - A cell without a key or not 16 hex digits, a level/face/token disagreeing
+//!   with the key, a wrong parent or a mismatched digest MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! S2 gives one hierarchical, totally ordered key: a parent cell contains all
-//! descendants (`range_min..=range_max` is a redb range scan), the children are
-//! ordered, and a cover is a canonical set of cells. The helpers here are the
-//! pure u64 arithmetic of that layout (no S2 crate needed for the address
-//! algebra): level, face, parent, token and the 16-hex key.
-//!
-//! ## What it refuses
-//!
-//! - A cell without a key, or a key that is not 16 hex digits.
-//! - A level or face that disagrees with the key.
-//! - A parent that is not the key's parent, or a token that disagrees.
-//! - A digest that does not match the row.
+//! - Pure u64 address algebra; no S2 crate needed.
+//! - Parent contains descendants (`range_min..=range_max` is a redb range
+//!   scan); children are ordered.
 
 Family! {
 

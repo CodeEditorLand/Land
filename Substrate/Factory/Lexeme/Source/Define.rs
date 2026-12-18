@@ -33,8 +33,8 @@ pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
 
 	if !Block.Local {
 		return Err(String::from(
-			"Lexeme::L! accepts only `L! { local ... }`; the shared \
-			 lexicon lives in Factory::Definition",
+			"Lexeme::L! accepts only `L! { local ... }`; the shared lexicon \
+			 lives in Factory::Definition",
 		));
 	}
 

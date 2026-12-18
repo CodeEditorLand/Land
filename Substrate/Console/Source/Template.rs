@@ -2,8 +2,8 @@
 //!
 //! ## What this is
 //!
-//! Console's local `R!` lexeme declaration; Console has no crate-specific shapes
-//! and inherits the shared Factory lexicon through `L! { local R }`.
+//! Console's local `R!` lexeme declaration; Console has no crate-specific
+//! shapes and inherits the shared Factory lexicon through `L! { local R }`.
 //!
 //! ## Why it exists
 //!

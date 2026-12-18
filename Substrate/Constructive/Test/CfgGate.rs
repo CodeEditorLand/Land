@@ -210,11 +210,7 @@ fn Declarations(Text:&str) -> Vec<(String, String)> {
 
 /// Every `(file, capability, line)` named by a `Rail::when/unless`
 /// attribute in the product source.
-fn Rail_Paths(
-	Root:&Path,
-
-	Files:&[PathBuf],
-) -> Vec<(String, String, usize)> {
+fn Rail_Paths(Root:&Path, Files:&[PathBuf]) -> Vec<(String, String, usize)> {
 	let mut Out = Vec::new();
 
 	for Path in Files {
@@ -227,10 +223,9 @@ fn Rail_Paths(
 		for (Index, Line) in Text.lines().enumerate() {
 			let Code = Strip_Comment(Line);
 
-			for Marker in [
-				"#[Rail::when(\"Capability/",
-				"#[Rail::unless(\"Capability/",
-			] {
+			for Marker in
+				["#[Rail::when(\"Capability/", "#[Rail::unless(\"Capability/"]
+			{
 				let mut Rest = Code;
 
 				while let Some(Pos) = Rest.find(Marker) {

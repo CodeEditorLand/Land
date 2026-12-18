@@ -4,7 +4,8 @@
 //!
 //! - `Position(<Index>)` is a zero-based cursor; `New(<Index>)` MUST keep the
 //!   index unchanged.
-//! - `Index()` MUST return the stored index; `Is_Start()` MUST be true iff it is 0.
+//! - `Index()` MUST return the stored index; `Is_Start()` MUST be true iff it
+//!   is 0.
 //! - `Next()` MUST return `Some(Position(Index + 1))`, or `None` when it would
 //!   overflow.
 //! - `Previous()` MUST return `Some(Position(Index - 1))` for `Index > 0`, else
@@ -39,7 +40,8 @@ impl Position {
 	/// The previous position, or `None` at zero.
 	pub fn Previous(self) -> Option<Self> { self.0.checked_sub(1).map(Self) }
 
-	/// Move by a signed delta, returning `None` when the result is out of range.
+	/// Move by a signed delta, returning `None` when the result is out of
+	/// range.
 	pub fn Offset(self, Delta:isize) -> Option<Self> {
 		if Delta >= 0 {
 			self.0.checked_add(Delta as usize).map(Self)
@@ -49,5 +51,7 @@ impl Position {
 	}
 
 	/// The distance from this position to `Other`, when `Other >= Self`.
-	pub fn Distance(self, Other:Self) -> Option<usize> { Other.0.checked_sub(self.0) }
+	pub fn Distance(self, Other:Self) -> Option<usize> {
+		Other.0.checked_sub(self.0)
+	}
 }

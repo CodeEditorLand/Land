@@ -2,13 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - A junction MUST resolve a `Poll::Need` against a `Publish::Published` record and verify the bytes: `Closed` (match and digest), `Waiting` (no match) or `Stale` (match, bytes changed).
-//! - `Close` MUST resolve, ask the producer once when not closed, resolve again, and refuse by name when still not closed.
-//! - A record whose bytes no longer match MUST be `Stale` naming the mismatch; a producer returning success without closing MUST be refused, never reported ready.
+//! - A junction MUST resolve a `Poll::Need` against a `Publish::Published`
+//!   record and verify the bytes: `Closed` (match and digest), `Waiting` (no
+//!   match) or `Stale` (match, bytes changed).
+//! - `Close` MUST resolve, ask the producer once when not closed, resolve
+//!   again, and refuse by name when still not closed.
+//! - A record whose bytes no longer match MUST be `Stale` naming the mismatch;
+//!   a producer returning success without closing MUST be refused, never
+//!   reported ready.
 //!
 //! ## Limits
 //!
-//! - The store owns junction semantics; the caller owns only how to make the bytes via `Producer`.
+//! - The store owns junction semantics; the caller owns only how to make the
+//!   bytes via `Producer`.
 //! - `Ask` and `Publish::Digest` are the only artefact reader and digest rule.
 
 use std::path::Path;

@@ -1,28 +1,21 @@
 //! # Store::Route: who owns a command and what a composition needs to serve it
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Route` table: authored rows mapping a derived command id to its
-//! handler, the owner of the behaviour (Mountain, Sky, Cocoon, ...) and the
-//! capability the composition must provide (e.g. `CommandRelay`) for the route
-//! to be registered.
+//! - `Route` rows MUST map a derived command id to handler, owner and the
+//!   capability the composition must provide; rows MUST be declared through
+//!   `Family!` (`Projection: "routes"`).
+//! - Validation MUST read `Capability`, refusing an unknown capability at write
+//!   and reporting by `Route_Consistent`; a route without command, handler or
+//!   owner MUST be refused; a row that does not decode MUST be reported with
+//!   its key.
 //!
-//! Declared through `Family!` (with `Projection: "routes"`); validation reads
-//! the `Capability` table, so a route naming a capability that does not exist
-//! is refused at write and reported by `Route_Consistent`.
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The command catalogue is derived (`Store::Command`); what an Element *does*
-//! with a command is an authored decision. As records, registration and absence
-//! become generated from data: a route whose capability is absent from a
-//! composition is not registered (the caller sees "command not found"), never a
-//! no-op claiming success.
-//!
-//! ## What it refuses
-//!
-//! - A route without a command, a handler or an owner: refused at write.
-//! - A row that does not decode: reported with its key, never skipped.
+//! - The command catalogue is derived; what an Element does with a command is
+//!   authored.
+//! - A route whose capability is absent from a composition MUST NOT register,
+//!   never a no-op claiming success.
 
 Family! {
 
@@ -72,6 +65,7 @@ Family! {
 
 			S!(Guard(
 				Known.iter().any(|One| One.Id == Each.Capability),
+
 				format!(
 					"route `{}` names capability `{}` that does not exist",
 

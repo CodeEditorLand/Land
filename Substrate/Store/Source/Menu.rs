@@ -2,8 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Menu` rows `{ Command, Group, When, Module, Line }` MUST record one menu item per module append, naming command, group, when-clause and declaration site.
-//! - Rows MUST be declared through `Family!` (`Projection: "menus"`, `Key_Mode: Summary`); a menu item without a command MUST be refused.
+//! - `Menu` rows `{ Command, Group, When, Module, Line }` MUST record one menu
+//!   item per module append, naming command, group, when-clause and declaration
+//!   site.
+//! - Rows MUST be declared through `Family!` (`Projection: "menus"`, `Key_Mode:
+//!   Summary`); a menu item without a command MUST be refused.
 //!
 //! ## Limits
 //!

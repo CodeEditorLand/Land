@@ -2,12 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `S2Sequence` rows `{ Id, Path, Steps, Region, Digest }` MUST record one sequence; `Path` is ordered 16-hex cell keys, `Steps` are `S2Invocation` ids in order, `Region` is the cover; rows are self-sealing.
-//! - A sequence without id or path, a non-16-hex path/region cell, or a mismatched digest MUST be refused.
+//! - `S2Sequence` rows `{ Id, Path, Steps, Region, Digest }` MUST record one
+//!   sequence; `Path` is ordered 16-hex cell keys, `Steps` are `S2Invocation`
+//!   ids in order, `Region` is the cover; rows are self-sealing.
+//! - A sequence without id or path, a non-16-hex path/region cell, or a
+//!   mismatched digest MUST be refused.
 //!
 //! ## Limits
 //!
-//! - A sequence is a shape with a path (order) and cover (membership); a flow references it and reflows when an invocation cell moves.
+//! - A sequence is a shape with a path (order) and cover (membership); a flow
+//!   references it and reflows when an invocation cell moves.
 //! - No sequence outside the S2 plan.
 
 Family! {

@@ -1,27 +1,19 @@
 //! # Store::HostTemplate: a host implementation as a reversible template
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `HostTemplate` rows: `{ Id, Contract, Host, Ports, Bindings, Implementation,
-//! State, Digest }` - one host's implementation of a contract as a template:
-//! the ports it serves, the binding expression per port (`Port=Binding`), the
-//! implementing module/symbol and whether the template is `Active`,
-//! `Retired` or an `Overload`. The row is self-sealing.
+//! - `HostTemplate` rows `{ Id, Contract, Host, Ports, Bindings,
+//!   Implementation, State, Digest }` MUST record one host implementation as
+//!   data; `State` is `Active`, `Retired` or `Overload`; rows are self-sealing.
+//! - A template without id, contract, host, implementation or state, or a state
+//!   outside the three, MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The Tauri implementation was spread across `HostProvider::Defaults`, the
-//! boot program's `__TAURI__` probes and the shim. As a template row, the
-//! implementation is data: `Overload` derives another host's template from
-//! the same ports, `Binding_For` resolves one port, and `HostSubstitution`
-//! swaps hosts reversibly with a rollback row.
-//!
-//! ## What it refuses
-//!
-//! - A template without an id, contract, host, implementation or state.
-//! - A state outside `Active`, `Retired`, `Overload`.
-//! - A binding that is not `Port=Binding`.
-//! - A digest that does not match the row.
+//! - `Overload` derives another host's template from the same ports;
+//!   `Binding_For` resolves one port.
+//! - `HostSubstitution` swaps hosts reversibly with a rollback row; a malformed
+//!   binding or mismatched digest is refused.
 
 Family! {
 
@@ -99,6 +91,7 @@ Family! {
 		for Binding in &Each.Bindings {
 			S!(Guard(
 				Binding.contains('='),
+
 				format!(
 					"host template `{}` binding `{Binding}` is not Port=Binding",
 

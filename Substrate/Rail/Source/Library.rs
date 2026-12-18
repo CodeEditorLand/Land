@@ -2,15 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `#[Rail::when("Capability/<Name>")]` MUST expand to `#[cfg(land_cap_<name>)] <item>`.
-//! - `#[Rail::unless("Capability/<Name>")]` MUST expand to `#[cfg(not(land_cap_<name>))] <item>`.
-//! - `#[Rail::gated]` MUST rewrite nested `when`/`unless` attributes on the enclosing item.
-//! - A non-literal path, a path without `Capability/`, or a raw `land_cap_*` flag MUST be refused at the call site.
+//! - `#[Rail::when("Capability/<Name>")]` MUST expand to
+//!   `#[cfg(land_cap_<name>)] <item>`.
+//! - `#[Rail::unless("Capability/<Name>")]` MUST expand to
+//!   `#[cfg(not(land_cap_<name>))] <item>`.
+//! - `#[Rail::gated]` MUST rewrite nested `when`/`unless` attributes on the
+//!   enclosing item.
+//! - A non-literal path, a path without `Capability/`, or a raw `land_cap_*`
+//!   flag MUST be refused at the call site.
 //!
 //! ## Limits
 //!
 //! - Static syntax sugar only; it does not read state or emit flags.
-//! - The build script owns flag emission; the attribute only names the capability.
+//! - The build script owns flag emission; the attribute only names the
+//!   capability.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

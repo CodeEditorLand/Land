@@ -2,13 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `Composition` rows MUST list the capabilities and source-tree roots one composition provides; a root provides every capability whose `Tree` is that root by closure.
-//! - Rows MUST be declared through `Family!` (`Projection: "compositions"`); validation MUST read `Capability`, refusing an unknown capability at write and reporting it by `Composition_Consistent`.
-//! - A composition without an id MUST be refused at write; a row that does not decode MUST be reported with its key, never skipped.
+//! - `Composition` rows MUST list the capabilities and source-tree roots one
+//!   composition provides; a root provides every capability whose `Tree` is
+//!   that root by closure.
+//! - Rows MUST be declared through `Family!` (`Projection: "compositions"`);
+//!   validation MUST read `Capability`, refusing an unknown capability at write
+//!   and reporting it by `Composition_Consistent`.
+//! - A composition without an id MUST be refused at write; a row that does not
+//!   decode MUST be reported with its key, never skipped.
 //!
 //! ## Limits
 //!
-//! - The selected composition is the single input to cfg generation, route tables and the compile manifest.
+//! - The selected composition is the single input to cfg generation, route
+//!   tables and the compile manifest.
 //! - Declaration only; no second capability list.
 
 Family! {
@@ -55,6 +61,7 @@ Family! {
 		for Named in &Each.Capabilities {
 			S!(Guard(
 				Known.iter().any(|One| &One.Id == Named),
+
 				format!(
 					"composition `{}` names capability `{Named}` that \
 					 does not exist",

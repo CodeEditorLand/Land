@@ -2,13 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Listener` rows `{ Id, Table, Where, View }` MUST declare one subscription; `Where` empty means all rows.
-//! - `For_Table(Store, Table)` MUST return listeners on one table; `Batch(Store, After)` MUST map `Stream::Since` to at most one `Update` per committed transaction, naming every matching listener, resumable by `Seq`.
-//! - A listener without id or table MUST be refused at write; an unwatched table MUST produce no update.
+//! - `Listener` rows `{ Id, Table, Where, View }` MUST declare one
+//!   subscription; `Where` empty means all rows.
+//! - `For_Table(Store, Table)` MUST return listeners on one table;
+//!   `Batch(Store, After)` MUST map `Stream::Since` to at most one `Update` per
+//!   committed transaction, naming every matching listener, resumable by `Seq`.
+//! - A listener without id or table MUST be refused at write; an unwatched
+//!   table MUST produce no update.
 //!
 //! ## Limits
 //!
-//! - `Fanout` answers which views/hooks react; `Stream` walks commits; this owns query rows and batch guarantee.
+//! - `Fanout` answers which views/hooks react; `Stream` walks commits; this
+//!   owns query rows and batch guarantee.
 //! - No second subscription store.
 
 Family! {
@@ -196,7 +201,9 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Read(Store)?;
 
 	for Each in crate::View::Read(Store)? {
-		let Table = S!(Let_Some(Each.Reads.first(), Table, { continue; }));
+		let Table = S!(Let_Some(Each.Reads.first(), Table, {
+			continue;
+		}));
 
 		let Id = format!("View/{}", Each.Id);
 

@@ -2,9 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Records()` MUST declare every build invariant with a subject and a gate, projected to `Substrate/Constructive/Model/Requirement.md`.
-//! - A requirement without a subject or a gate MUST be refused by the declaration.
-//! - A stale projection MUST fail the gate when the committed file no longer matches.
+//! - `Records()` MUST declare every build invariant with a subject and a gate,
+//!   projected to `Substrate/Constructive/Model/Requirement.md`.
+//! - A requirement without a subject or a gate MUST be refused by the
+//!   declaration.
+//! - A stale projection MUST fail the gate when the committed file no longer
+//!   matches.
 //!
 //! ## Limits
 //!
@@ -497,8 +500,7 @@ mod Requirements_Test {
 			);
 		}
 
-		let Registry =
-			B!(std::fs::read_to_string(Root.join(
+		let Registry = B!(std::fs::read_to_string(Root.join(
 				"Element/Mountain/Configuration/Source/Command/Registry.rs"
 			)) |> Default);
 
@@ -548,8 +550,7 @@ mod Requirements_Test {
 			"an extension's command must not be pre-registered by Mountain"
 		);
 
-		let Registry =
-			B!(std::fs::read_to_string(Root.join(
+		let Registry = B!(std::fs::read_to_string(Root.join(
 				"Element/Mountain/Configuration/Source/Command/Registry.rs"
 			)) |> Default);
 
@@ -764,12 +765,11 @@ mod Requirements_Test {
 
 		assert!(
 			!Root.join("Substrate/Composition").exists(),
-			"Substrate/Composition must not exist: cfg comes from rails, not a \
-			 crate"
+			"Substrate/Composition must not exist: cfg comes from rails, not \
+			 a crate"
 		);
 
-		let Cargo =
-			B!(std::fs::read_to_string(Root.join("Element/Mountain/Cargo.toml"))
+		let Cargo = B!(std::fs::read_to_string(Root.join("Element/Mountain/Cargo.toml"))
 				|> Default);
 
 		assert!(

@@ -2,21 +2,22 @@
 //!
 //! ## Contract
 //!
-//! - `Projection!` MUST emit a `Plan` with `Column` templates and render from the Store rows.
+//! - `Projection!` MUST emit a `Plan` with `Column` templates and render from
+//!   the Store rows.
 //! - `Check` MUST refuse a missing or stale projection and name both digests.
 //! - `Requirement` MUST project the generated `Projection_Current` requirement.
 //!
 //! ## Limits
 //!
-//! - Shared projection template only; the generic renderer and file gate live in `Projective`.
+//! - Shared projection template only; the generic renderer and file gate live
+//!   in `Projective`.
 //! - An empty file name or non-deterministic render is refused.
 
 use std::path::{Path, PathBuf};
 
+pub use ::Projective::File::{Digest_Of, Gate, Hex, Write};
 
 use crate::{Receipt, Requirement};
-
-pub use ::Projective::File::{Digest_Of, Gate, Hex, Write};
 
 /// Declare one Model projection from one declaration: the plan (columns and
 /// `{Field}` templates) and the render function that reads the rows.
@@ -81,7 +82,16 @@ macro_rules! Projection {
 }
 
 /// The banner every generated model file carries.
-pub use ::Projective::Render::{Cell, Cell_Of, Column, Mark, Plan, Render, Render_Cells, Table};
+pub use ::Projective::Render::{
+	Cell,
+	Cell_Of,
+	Column,
+	Mark,
+	Plan,
+	Render,
+	Render_Cells,
+	Table,
+};
 
 pub fn Family(
 	Element:&str,

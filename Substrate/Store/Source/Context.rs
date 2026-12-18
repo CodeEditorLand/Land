@@ -2,14 +2,21 @@
 //!
 //! ## Contract
 //!
-//! - `Context::Type` `{ Sender, Timestamp, Connection, Auth, Database, Seed }` MUST describe the caller, time, connection, auth, store identity and RNG seed.
-//! - `With(Context, Work)` MUST make one context current for `Work` and restore the previous one; `Current()` MUST return it or `Anonymous` outside any `With`.
-//! - `Random()` MUST draw from the deterministic `SplitMix` over `Seed + Draw`, never external entropy; `Random_At(Seed, Draw)` MUST be the pure step.
-//! - `For_Lifecycle(Which, Owner, Connection)` MUST give the sender/connection rules for `Init`, `Upgrade`, `Connected`, `Disconnected`, `Scheduled`.
+//! - `Context::Type` `{ Sender, Timestamp, Connection, Auth, Database, Seed }`
+//!   MUST describe the caller, time, connection, auth, store identity and RNG
+//!   seed.
+//! - `With(Context, Work)` MUST make one context current for `Work` and restore
+//!   the previous one; `Current()` MUST return it or `Anonymous` outside any
+//!   `With`.
+//! - `Random()` MUST draw from the deterministic `SplitMix` over `Seed + Draw`,
+//!   never external entropy; `Random_At(Seed, Draw)` MUST be the pure step.
+//! - `For_Lifecycle(Which, Owner, Connection)` MUST give the sender/connection
+//!   rules for `Init`, `Upgrade`, `Connected`, `Disconnected`, `Scheduled`.
 //!
 //! ## Limits
 //!
-//! - The context is descriptive; a consumer requiring a sender refuses an empty `Sender` itself.
+//! - The context is descriptive; a consumer requiring a sender refuses an empty
+//!   `Sender` itself.
 //! - Thread-local only; no signature change on every reducer.
 
 use std::cell::{Cell, RefCell};

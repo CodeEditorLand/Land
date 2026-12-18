@@ -2,12 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Shapes_In`, `Sequences_In`, `Flows_In` and `Invocations_In` MUST filter S2 rows to cells inside the query cell (`S2Cell::Contains`); `*_In_Text` MUST derive the query cell from a path.
-//! - A row whose cell key does not parse MUST be excluded; a query cell with no rows MUST return an empty result, not an error.
+//! - `Shapes_In`, `Sequences_In`, `Flows_In` and `Invocations_In` MUST filter
+//!   S2 rows to cells inside the query cell (`S2Cell::Contains`); `*_In_Text`
+//!   MUST derive the query cell from a path.
+//! - A row whose cell key does not parse MUST be excluded; a query cell with no
+//!   rows MUST return an empty result, not an error.
 //!
 //! ## Limits
 //!
-//! - A cell prefix is a subtree; the same filter is the semantics a redb range scan will use.
+//! - A cell prefix is a subtree; the same filter is the semantics a redb range
+//!   scan will use.
 //! - Query only; validation reports malformed cells.
 
 use crate::{S2Flow, S2Invocation, S2Sequence, S2Shape};

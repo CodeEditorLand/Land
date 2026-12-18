@@ -2,13 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Snapshot::Load` MUST open redb once and load `Service`, `Claim`, and `Artefact` into one value.
+//! - `Snapshot::Load` MUST open redb once and load `Service`, `Claim`, and
+//!   `Artefact` into one value.
 //! - An absent store MUST be refused by name, never answered as empty.
-//! - A row that does not decode MUST be reported with its table and key, never skipped.
+//! - A row that does not decode MUST be reported with its table and key, never
+//!   skipped.
 //!
 //! ## Limits
 //!
-//! - One open per snapshot; derivation works from the snapshot, not repeated I/O.
+//! - One open per snapshot; derivation works from the snapshot, not repeated
+//!   I/O.
 //! - Snapshot only; no writes.
 
 use std::path::Path;
@@ -82,18 +85,16 @@ fn Load_Inner(Store:&Path) -> Result<Type, String> {
 
 	let Row = crate::Row::Bytes(&Read, Table::Service)?;
 
-	let Services:Vec<Service::Type> =
-		crate::Row::Parse(Row, |Key, Bytes| {
-			S!(Spanned(serde_json::from_slice(Bytes), "service `{}`: {}", Key))
-		})?;
+	let Services:Vec<Service::Type> = crate::Row::Parse(Row, |Key, Bytes| {
+		S!(Spanned(serde_json::from_slice(Bytes), "service `{}`: {}", Key))
+	})?;
 
 	let Row = crate::Row::Bytes(&Read, Table::Claim)?;
 
-	let Claims:Vec<Claim::Type> =
-		crate::Row::Parse(Row, |Key, Bytes| {
-			serde_json::from_slice(Bytes)
-				.map_err(|Problem| format!("claim `{}`: {Problem}", Key))
-		})?;
+	let Claims:Vec<Claim::Type> = crate::Row::Parse(Row, |Key, Bytes| {
+		serde_json::from_slice(Bytes)
+			.map_err(|Problem| format!("claim `{}`: {Problem}", Key))
+	})?;
 
 	let Artefacts = Ask::Row(&Read)?;
 

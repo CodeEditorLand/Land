@@ -2,12 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `FactKind` rows `{ Id, Node, Callee, Arg, Field, Key, Side, Derivation, Claimed }` MUST declare one small AST pattern interpreted by the generic matcher.
-//! - Rows MUST be declared through `Family!` (`Projection: "factkinds"`); a row not matching declared fields MUST be refused at write.
+//! - `FactKind` rows `{ Id, Node, Callee, Arg, Field, Key, Side, Derivation,
+//!   Claimed }` MUST declare one small AST pattern interpreted by the generic
+//!   matcher.
+//! - Rows MUST be declared through `Family!` (`Projection: "factkinds"`); a row
+//!   not matching declared fields MUST be refused at write.
 //!
 //! ## Limits
 //!
-//! - A mined candidate is a `FactKind` with `Claimed: false` until a `Decision` promotes it.
+//! - A mined candidate is a `FactKind` with `Claimed: false` until a `Decision`
+//!   promotes it.
 //! - Declaration only; `Family!` derives the typed read/write surface.
 
 Family! {

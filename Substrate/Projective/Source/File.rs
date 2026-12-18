@@ -2,13 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Write(<Dir>, <File>, <Text>)` MUST write `<Dir>/Model/<File>` and MUST refuse an empty file name.
-//! - `Gate(<Dir>, <File>, <Expected>)` MUST refuse a missing or stale projection and MUST name both digests.
-//! - `Digest_Of(<Text>)` MUST delegate to `Connective::Digest_Of`; `Hex(<Bytes>)` MUST return lowercase hex.
+//! - `Write(<Dir>, <File>, <Text>)` MUST write `<Dir>/Model/<File>` and MUST
+//!   refuse an empty file name.
+//! - `Gate(<Dir>, <File>, <Expected>)` MUST refuse a missing or stale
+//!   projection and MUST name both digests.
+//! - `Digest_Of(<Text>)` MUST delegate to `Connective::Digest_Of`;
+//!   `Hex(<Bytes>)` MUST return lowercase hex.
 //!
 //! ## Limits
 //!
-//! - File writing and gating only; rendering and domain projections stay in their owners.
+//! - File writing and gating only; rendering and domain projections stay in
+//!   their owners.
 
 use std::path::{Path, PathBuf};
 

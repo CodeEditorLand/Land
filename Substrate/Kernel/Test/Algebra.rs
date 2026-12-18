@@ -1,8 +1,6 @@
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use Kernel::Algebra::Algebra;
-use Kernel::Coalgebra::Coalgebra;
-use Kernel::Shape::Shape;
+use Kernel::{Algebra::Algebra, Coalgebra::Coalgebra, Shape::Shape};
 
 struct Count;
 

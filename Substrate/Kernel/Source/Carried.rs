@@ -40,6 +40,7 @@ impl<Identity, Item> Carried<Identity, Item> {
 	/// Transform the carried item while keeping the identity unchanged.
 	pub fn Map<Out>(
 		self,
+
 		Fn:impl FnOnce(Item) -> Out,
 	) -> Carried<Identity, Out> {
 		Carried { Identity:self.Identity, Item:Fn(self.Item) }
@@ -48,6 +49,7 @@ impl<Identity, Item> Carried<Identity, Item> {
 	/// Replace the identity with `Identity_Of(<Item>)` after the item changed.
 	pub fn Reidentify(
 		self,
+
 		Identity_Of:impl FnOnce(&Item) -> Identity,
 	) -> Self {
 		let Identity = Identity_Of(&self.Item);

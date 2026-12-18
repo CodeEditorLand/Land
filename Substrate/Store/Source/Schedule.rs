@@ -1,31 +1,22 @@
 //! # Store::Schedule: reducers or procedures triggered at a time
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Schedule` rows: `{ Id, At, Target, Kind, Repeat }` - one record per
-//! scheduled trigger. `At` is an ISO-8601 instant, or `Every:<seconds>` for a
-//! repeating trigger (due at the first check), or `Every:<seconds>@<instant>`
-//! for the next occurrence of a repeating trigger. `Target` names a `Reducer`
-//! row (or a procedure port hook), `Kind` is `Reducer` or `Procedure`, and
-//! `Repeat` is `Once` or `Every`. `Due(Store, Now)` returns the rows whose time
-//! has come, ordered by `At`; `Run_Due(Store, Now)` runs each due target
-//! through the dispatcher inside one transaction, removes the `Once` rows it
-//! ran and advances the `Every` rows to `Now + seconds`.
+//! - `Schedule` rows `{ Id, At, Target, Kind, Repeat }` MUST record one
+//!   trigger; `At` is ISO-8601 or `Every:<seconds>` /
+//!   `Every:<seconds>@<instant>`; `Kind` is `Reducer`/`Procedure`; `Repeat` is
+//!   `Once`/`Every`.
+//! - `Due(Store, Now)` MUST return due rows ordered by `At`; `Run_Due` MUST run
+//!   each due target in one transaction, remove `Once` rows and advance `Every`
+//!   rows to `Now + seconds`.
+//! - A schedule without id, time or target, an unknown kind/repeat, or a
+//!   `Procedure` target MUST be refused (the latter by `Run_Due` by name).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Schedule tables bind a table row to a reducer or procedure that fires at a
-//! time. Land had no such row: periodic work lived outside the store. A row
-//! here makes a timed trigger a fact, visible to `Check`, `Keys`, projections
-//! and the Console, and runnable by whichever driver owns the clock.
-//!
-//! ## What it refuses
-//!
-//! - A schedule without an id, a time or a target: refused at write.
-//! - A kind other than `Reducer` / `Procedure`, or a repeat other than `Once` /
-//!   `Every`: refused at write.
-//! - A `Procedure` target: refused by `Run_Due` by name until a procedure
-//!   dispatcher exists (procedures are non-transactional and manual).
+//! - A timed trigger is a fact visible to `Check`, `Keys`, projections and
+//!   Console.
+//! - Procedures are non-transactional and manual until a dispatcher exists.
 
 Family! {
 
@@ -170,7 +161,9 @@ pub fn Run_Due(
 				continue;
 			}
 
-			let Seconds = S!(Let_Some(Interval(&Each.At), Seconds, { continue; }));
+			let Seconds = S!(Let_Some(Interval(&Each.At), Seconds, {
+				continue;
+			}));
 
 			if let Some(Next) = After(Now, Seconds) {
 				Each.At = format!("Every:{Seconds}@{Next}");

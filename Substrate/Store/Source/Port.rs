@@ -1,24 +1,17 @@
 //! # Store::Port: the lifecycle port of an operating procedure
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Port` rows: `{ Id, Hooks, Contract, Lifecycle }` - a stable set of hook
-//! names (the lifecycle port) and the state machine that attaches to it. A hook
-//! is an event: the machine's transitions name the port's hooks, and the port
-//! itself never changes when the machine is improved or regenerated.
+//! - `Port` rows `{ Id, Hooks, Contract, Lifecycle }` MUST record a stable set
+//!   of hook names and the state machine attached to it.
+//! - A port without id, hooks, contract or machine MUST be refused at write.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! An operating procedure (a reducer, an Element's derive/gate/measure
-//! loop) is a lifecycle port plus a state machine attached to it. Improvements
-//! land in the machine (its transitions, guards, or a second machine on the
-//! same hooks), distributed across procedures that share the port; the port
-//! contract stays fixed. `Port::Lifecycle` derives a procedure machine from the
-//! hooks, so the machine is generated, not hand-written.
-//!
-//! ## What it refuses
-//!
-//! - A port without an id, hooks, contract or machine: refused at write.
+//! - Hooks are events; transitions name the port's hooks; the port never
+//!   changes when the machine is improved.
+//! - `Port::Lifecycle` derives the procedure machine from the hooks; no
+//!   hand-written machine.
 
 Family! {
 
@@ -71,6 +64,7 @@ Family! {
 
 			S!(Guard(
 				Seen.insert(Hook.as_str()),
+
 				format!(
 					"port `{}` repeats hook `{Hook}`",
 

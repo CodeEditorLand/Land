@@ -57,7 +57,10 @@ fn a_release_build_prefers_the_release_binary() {
 
 	let Release = Fixture.Put("release", "Maintain");
 
-	assert_eq!(Constructive::Binary::Fn("Maintain", &Fixture.Root, true), Release);
+	assert_eq!(
+		Constructive::Binary::Fn("Maintain", &Fixture.Root, true),
+		Release
+	);
 }
 
 #[test]
@@ -70,7 +73,10 @@ fn the_other_directory_is_the_fallback() {
 
 	let Debug = Fixture.Put("debug", "Maintain");
 
-	assert_eq!(Constructive::Binary::Fn("Maintain", &Fixture.Root, true), Debug);
+	assert_eq!(
+		Constructive::Binary::Fn("Maintain", &Fixture.Root, true),
+		Debug
+	);
 }
 
 #[test]
@@ -79,7 +85,10 @@ fn a_missing_binary_falls_back_to_the_path() {
 
 	assert_eq!(Constructive::Binary::Fn("Rest", &Fixture.Root, false), "Rest");
 
-	assert_eq!(Constructive::Binary::Fn("Maintain", &Fixture.Root, true), "Maintain");
+	assert_eq!(
+		Constructive::Binary::Fn("Maintain", &Fixture.Root, true),
+		"Maintain"
+	);
 }
 
 #[test]

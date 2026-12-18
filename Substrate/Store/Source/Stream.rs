@@ -1,23 +1,17 @@
 //! # Store::Stream: the per-commit delta feed over the commitlog
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Since(Store, After)` walks `Commitlog` rows with `Seq > After` and, for
-//! each, fans its write set out through `Fanout::Plan`: one `Step` with the
-//! sequence number, the tables written, the views reading them and the hooks
-//! attached to them. `Cursor(Store)` returns the highest committed `Seq`
-//! (0 when the log is empty), so a reader can resume from where it stopped.
+//! - `Since(Store, After)` MUST walk `Commitlog` rows with `Seq > After` and
+//!   fan each write set through `Fanout::Plan` into one `Step`.
+//! - `Cursor(Store)` MUST return the highest committed `Seq` (0 when empty) so
+//!   a reader can resume.
+//! - An empty log MUST yield no steps and a cursor of 0.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! `Fanout` answers "what reacts to this write-set"; a subscriber needs that
-//! answer per committed transaction, in order, resumable. `Stream` is the
-//! delta feed on top of the commitlog and the fan-out, and the seed for a
-//! client-facing subscription stream.
-//!
-//! ## What it refuses
-//!
-//! - Nothing at this level: an empty log yields no steps and a cursor of 0.
+//! - `Stream` is the ordered, resumable feed on top of commitlog and fan-out.
+//! - No second commit feed.
 
 use std::path::Path;
 

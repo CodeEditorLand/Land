@@ -2,12 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Receipt` rows MUST record one derivation run: rule, encoding revision, output digest, gate and verdict, upserted by `Element/Id`.
-//! - A receipt without a rule or revision MUST be refused; a row that does not decode MUST be reported with its key, never skipped.
+//! - `Receipt` rows MUST record one derivation run: rule, encoding revision,
+//!   output digest, gate and verdict, upserted by `Element/Id`.
+//! - A receipt without a rule or revision MUST be refused; a row that does not
+//!   decode MUST be reported with its key, never skipped.
 //!
 //! ## Limits
 //!
-//! - Kept by `(revision, digest)` as an accumulating journal; a later run adds to the log.
+//! - Kept by `(revision, digest)` as an accumulating journal; a later run adds
+//!   to the log.
 //! - No unattributed run is evidence.
 
 use std::path::Path;

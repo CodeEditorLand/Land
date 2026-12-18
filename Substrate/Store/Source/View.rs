@@ -2,13 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `View` rows `{ Id, Element, Reads, Output, Derivation, Anonymous, Key }` MUST record one read-only view; a view declares no writes.
-//! - `For_Element(Store, Element)` MUST return views ordered by `Id`; `Refresh(Store, Id)` MUST recompute read-table and combined digests and refuse a read naming a table no family owns; `Refresh_For(Store, Table)` MUST refresh every view reading that table.
+//! - `View` rows `{ Id, Element, Reads, Output, Derivation, Anonymous, Key }`
+//!   MUST record one read-only view; a view declares no writes.
+//! - `For_Element(Store, Element)` MUST return views ordered by `Id`;
+//!   `Refresh(Store, Id)` MUST recompute read-table and combined digests and
+//!   refuse a read naming a table no family owns; `Refresh_For(Store, Table)`
+//!   MUST refresh every view reading that table.
 //! - A view without id, element, reads or output MUST be refused at write.
 //!
 //! ## Limits
 //!
-//! - `Transform` stays the reusable pure function; `View` declares reads and writes nothing.
+//! - `Transform` stays the reusable pure function; `View` declares reads and
+//!   writes nothing.
 //! - `Generated/Views.rs` materialises the registry; no second view list.
 
 Family! {
@@ -128,10 +133,7 @@ fn Snapshot_Of(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
 	for Table in &Each.Reads {
 		S!(Guard(
 			Known.iter().any(|Name| *Name == Table.as_str()),
-			format!(
-				"view `{}` reads `{Table}`, which no family owns",
-				Each.Id
-			)
+			format!("view `{}` reads `{Table}`, which no family owns", Each.Id)
 		));
 
 		let Digest = crate::Family::Table_Digest(Store, Table)?;

@@ -2,8 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Event` rows `{ Service, Name, Signature, Module, Line }` MUST record one `onDid*` member in the pinned VSCode source.
-//! - Rows MUST be declared through `Family!`; the Rest/OXC scanner ingests incrementally and `Every_State_Event_Is_Modelled` gates them.
+//! - `Event` rows `{ Service, Name, Signature, Module, Line }` MUST record one
+//!   `onDid*` member in the pinned VSCode source.
+//! - Rows MUST be declared through `Family!`; the Rest/OXC scanner ingests
+//!   incrementally and `Every_State_Event_Is_Modelled` gates them.
 //! - An event without a service, name, signature or module MUST be refused.
 //!
 //! ## Limits

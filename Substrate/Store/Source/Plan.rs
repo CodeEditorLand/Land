@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Plan` rows MUST carry name, schema, revision, text, digest, and derivation; the text is what the generator reads and the digest pins it.
+//! - `Plan` rows MUST carry name, schema, revision, text, digest, and
+//!   derivation; the text is what the generator reads and the digest pins it.
 //! - A plan without an id or text MUST be refused at write.
 //! - A row that does not decode MUST be reported with its key, never skipped.
 //!

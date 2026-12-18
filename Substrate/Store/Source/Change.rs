@@ -2,14 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Change` rows MUST record one landed edit: path, before/after digests, owner predicate, and verifying gate, upserted by `Path@After`.
+//! - `Change` rows MUST record one landed edit: path, before/after digests,
+//!   owner predicate, and verifying gate, upserted by `Path@After`.
 //! - A change without a path or after digest MUST be refused.
-//! - The journal MUST record only what the owner requested, never anything about a person.
+//! - The journal MUST record only what the owner requested, never anything
+//!   about a person.
 //!
 //! ## Limits
 //!
 //! - The journal grows with every edit and never rewrites an earlier row.
-//! - Generated files carry a provenance banner; hand-written Rust carries a `Change` row.
+//! - Generated files carry a provenance banner; hand-written Rust carries a
+//!   `Change` row.
 //! - A row that does not decode: reported with its key, never skipped.
 
 use std::path::Path;

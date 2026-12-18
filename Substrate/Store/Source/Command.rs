@@ -1,21 +1,16 @@
 //! # Store::Command: the commands the source registers, in the store
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Command` table: one record per `registerCommand('id', ...)` call in the
-//! pinned upstream source - the command id, module, line, file digest and side.
+//! - `Command` rows MUST record one `registerCommand('id', ...)` call: id,
+//!   module, line, file digest and side.
+//! - A command without a string-literal id MUST be refused; a row that does not
+//!   decode MUST be reported with its key, never skipped.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Commands are part of the capability surface an Element (or a variant build)
-//! must keep, route or explicitly decide. Deriving them from source replaces
-//! hand-written lists and lets a coverage check compare the command table
-//! against the source.
-//!
-//! ## What it refuses
-//!
-//! - A command without a string-literal id: not a declared command.
-//! - A row that does not decode: reported with its key, never skipped.
+//! - Derived from source; the coverage check compares the table against source.
+//! - No hand-written command list.
 
 use std::path::Path;
 

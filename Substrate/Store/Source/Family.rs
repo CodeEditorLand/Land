@@ -2,13 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Family!` MUST expand a family declaration to `Type`, `Key`, `Defaults`, `Validate`, `Write`, `Read`, `Consistent` and a `Descriptor` row.
-//! - `Family::All` MUST be the registry checks, keys and renderers read instead of naming families by hand.
-//! - A row failing validation MUST be refused at write and reported by `Consistent`; a family without a check MUST be named by `Every_Family_Has_A_Consistent_Check`.
+//! - `Family!` MUST expand a family declaration to `Type`, `Key`, `Defaults`,
+//!   `Validate`, `Write`, `Read`, `Consistent` and a `Descriptor` row.
+//! - `Family::All` MUST be the registry checks, keys and renderers read instead
+//!   of naming families by hand.
+//! - A row failing validation MUST be refused at write and reported by
+//!   `Consistent`; a family without a check MUST be named by
+//!   `Every_Family_Has_A_Consistent_Check`.
 //!
 //! ## Limits
 //!
-//! - Declaration macro plus generic read/write engine only; concrete families live in their own modules.
+//! - Declaration macro plus generic read/write engine only; concrete families
+//!   live in their own modules.
 //! - No second registry and no hand-written per-family read/write.
 
 use std::{cell::RefCell, path::Path};
@@ -313,10 +318,8 @@ pub fn Write_Rows<T:Serialize>(
 
 		// A key removed and re-inserted in the same write is an update, not a
 		// delete: the net removed set excludes the keys the write adds.
-		let Removed:Vec<String> = Removed_Raw
-			.into_iter()
-			.filter(|One| !Seen.contains(One))
-			.collect();
+		let Removed:Vec<String> =
+			Removed_Raw.into_iter().filter(|One| !Seen.contains(One)).collect();
 
 		// The write set entry is `Name:Count` plus the added and removed keys
 		// separated by unit/record separators, so a reader can diff rows per
@@ -1146,9 +1149,10 @@ pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> String {
 pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 	let Families = All();
 
-	let One = S!(Let_Some(Families.iter().find(|Each| Each.Name == Name), One, {
-		return Err(format!("unknown family '{Name}'"));
-	}));
+	let One =
+		S!(Let_Some(Families.iter().find(|Each| Each.Name == Name), One, {
+			return Err(format!("unknown family '{Name}'"));
+		}));
 
 	let Inner = crate::Open::Read(Store)?;
 
@@ -1212,7 +1216,9 @@ pub fn Rehash(Store:&Path) -> Result<usize, String> {
 	let mut Digests:Vec<(String, String)> = Vec::new();
 
 	for One in &Families {
-		let Projection = S!(Let_Some(One.Projection, Projection, { continue; }));
+		let Projection = S!(Let_Some(One.Projection, Projection, {
+			continue;
+		}));
 
 		let Rows = (One.Count)(Store).unwrap_or(0);
 

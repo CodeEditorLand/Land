@@ -2,13 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Channel` rows MUST record one registered channel: id, handler expression, named service, module, line, file digest and side.
+//! - `Channel` rows MUST record one registered channel: id, handler expression,
+//!   named service, module, line, file digest and side.
 //! - A channel without an id MUST be refused at derivation, never stored blank.
 //!
 //! ## Limits
 //!
-//! - Derived from source; the registration mechanism is producer knowledge passed in with the write.
-//! - Replaces the hand-written bridge list; rows and projection metadata are replaced in one transaction; a row that does not decode is reported with its key, never skipped.
+//! - Derived from source; the registration mechanism is producer knowledge
+//!   passed in with the write.
+//! - Replaces the hand-written bridge list; rows and projection metadata are
+//!   replaced in one transaction; a row that does not decode is reported with
+//!   its key, never skipped.
 
 use std::path::Path;
 

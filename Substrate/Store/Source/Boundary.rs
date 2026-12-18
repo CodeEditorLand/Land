@@ -9,7 +9,8 @@
 //! is its symbol, the schemas that declare its symbol, and the number of holes
 //! those schemas still carry.
 //!
-//! Declared through `Family!` (`Projection: "boundaries"`, `Key_Mode: Summary`).
+//! Declared through `Family!` (`Projection: "boundaries"`, `Key_Mode:
+//! Summary`).
 //!
 //! ## What it refuses
 //!

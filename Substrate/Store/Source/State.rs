@@ -2,14 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `State` rows `{ Family, Id, Version, ContentDigest, Dirty, Readonly, Orphaned, Encoding, LanguageId }` MUST hold one row per live instance of a state family.
-//! - Rows MUST be declared through `Family!` (`Key_Mode: Summary`) and derived by the document-state replay.
+//! - `State` rows `{ Family, Id, Version, ContentDigest, Dirty, Readonly,
+//!   Orphaned, Encoding, LanguageId }` MUST hold one row per live instance of a
+//!   state family.
+//! - Rows MUST be declared through `Family!` (`Key_Mode: Summary`) and derived
+//!   by the document-state replay.
 //! - A state without a family, id or content digest MUST be refused.
 //!
 //! ## Limits
 //!
 //! - Derived rows only; the replay owns writes.
-//! - For `Family: "Document"` this is the edit-flow state the text-file events describe.
+//! - For `Family: "Document"` this is the edit-flow state the text-file events
+//!   describe.
 
 Family! {
 

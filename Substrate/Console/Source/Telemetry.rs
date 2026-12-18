@@ -59,7 +59,8 @@ static COUNTER:AtomicU64 = AtomicU64::new(0);
 pub fn Drained() -> Vec<Pulse::Entry> { Pulse::Drained() }
 
 /// Turn the pipe on or off for this process. Overrides the environment
-/// default (`ConsoleTelemetry=on`), which is how a non-Console Element enables it.
+/// default (`ConsoleTelemetry=on`), which is how a non-Console Element enables
+/// it.
 pub fn Set(On:bool) {
 	ENABLED.store(
 		match On {
@@ -134,7 +135,8 @@ fn Resolve_Endpoint() -> String {
 	}
 }
 
-/// Open the session: remember when the Console started and mint the root span id.
+/// Open the session: remember when the Console started and mint the root span
+/// id.
 pub fn Begin() {
 	let _ = SESSION_START.set(Now());
 

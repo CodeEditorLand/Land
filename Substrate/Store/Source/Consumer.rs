@@ -2,12 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Consumer` rows MUST record one `(service row, referrer module)` pair: `Id@Module`, symbol, tree-relative module and context.
+//! - `Consumer` rows MUST record one `(service row, referrer module)` pair:
+//!   `Id@Module`, symbol, tree-relative module and context.
 //! - A consumer without a service or module MUST be refused at write.
 //!
 //! ## Limits
 //!
-//! - Rest facts collect references; this family records rows instead of only a count.
+//! - Rest facts collect references; this family records rows instead of only a
+//!   count.
 //! - `Service.Dependents` counts; `Consumer` names the referrers.
 
 use crate::Table;
@@ -91,7 +93,9 @@ pub fn Derive(
 	let mut Out:Vec<Type> = Vec::new();
 
 	for One in Services {
-		let Files = S!(Let_Some(References.get(&One.Symbol), Files, { continue; }));
+		let Files = S!(Let_Some(References.get(&One.Symbol), Files, {
+			continue;
+		}));
 
 		let Key = format!("{}@{}", One.Id, One.Module);
 

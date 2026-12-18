@@ -567,8 +567,7 @@ fn nested_lexeme_expands_to_fixpoint() {
 
 #[test]
 fn qualified_lexeme_path_expands() {
-	let Out =
-		Expand_Only(r#"fn f() -> i32 { Lexeme::T!(Or(Some(1), 0)) }"#);
+	let Out = Expand_Only(r#"fn f() -> i32 { Lexeme::T!(Or(Some(1), 0)) }"#);
 
 	assert!(!Out.contains("T!("), "{Out}");
 

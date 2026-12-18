@@ -11,8 +11,8 @@
 //! ## Why it exists
 //!
 //! Every family used to be a hand-kept list somewhere. `Key::Collect` reads
-//! them back from the rows that already exist, so the Console, the macros and the
-//! gates can ask "what keys are there" in one place.
+//! them back from the rows that already exist, so the Console, the macros and
+//! the gates can ask "what keys are there" in one place.
 //!
 //! ## What it refuses
 //!

@@ -1,24 +1,17 @@
 //! # Store::Host_Entry: one artefact placed by a host adapter
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Host_Entry` rows: `{ Host, From, To, Mode }` - one artefact a host places:
-//! `From` is the repo-relative source address, `To` the product-relative
-//! destination, `Mode` `Disk` or `Embed`. Keyed by `Host/From`.
+//! - `Host_Entry` rows `{ Host, From, To, Mode }` MUST record one artefact
+//!   placement keyed by `Host/From`; `Mode` is `Disk` or `Embed`.
+//! - An entry without host, source or destination, or a mode outside
+//!   `Disk`/`Embed`, MUST be refused at write naming it.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Each entry used to be a literal in a host's own resource map; the same
-//! relation was spelled once per host and drifted. As rows, every placement is
-//! a fact the assembler reads and the checks gate.
-//!
-//! ## What it refuses
-//!
-//! - An entry without a host, a source address or a destination: refused at
-//!   write.
-//! - A mode outside `Disk` or `Embed`: refused at write, naming it.
-//!
-//! Schema index: `Host_Entry` declares the placements of each host adapter.
+//! - Every placement is a fact the assembler reads and checks gate; no per-host
+//!   literal map.
+//! - Declaration only.
 
 Family! {
 

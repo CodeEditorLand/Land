@@ -2,13 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Services!(<Path>)` MUST read the `Service` table from the store at `<Path>` and expand the service ids and `Known(<Id>) -> bool`.
-//! - An absent store or absent services MUST be reported at the call site, never expanded to an empty list.
-//! - A non-string-literal path MUST fail with a parser error naming the expected shape.
+//! - `Services!(<Path>)` MUST read the `Service` table from the store at
+//!   `<Path>` and expand the service ids and `Known(<Id>) -> bool`.
+//! - An absent store or absent services MUST be reported at the call site,
+//!   never expanded to an empty list.
+//! - A non-string-literal path MUST fail with a parser error naming the
+//!   expected shape.
 //!
 //! ## Limits
 //!
-//! - Proc-macro face only; derivation belongs to the discovery owner and the fact lives in redb.
+//! - Proc-macro face only; derivation belongs to the discovery owner and the
+//!   fact lives in redb.
 //! - No store mutation and no runtime lookup; the expansion is compile-time.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
@@ -30,13 +34,18 @@ use syn::LitStr;
 /// Expands to `pub const Services:&[&str]` and `pub fn Known(Id:&str) -> bool`.
 #[proc_macro]
 pub fn Services(Input:TokenStream) -> TokenStream {
-	let Path:LitStr =	F!(Take_Ok(syn::parse::<LitStr>(Input), Each, Why, return Why.to_compile_error().into()));
+	let Path:LitStr = F!(Take_Ok(
+		syn::parse::<LitStr>(Input),
+		Each,
+		Why,
+		return Why.to_compile_error().into()
+	));
 
-	let At =	F!(Take_Ok(Locate(&Path.value()), Each, Why, {
+	let At = F!(Take_Ok(Locate(&Path.value()), Each, Why, {
 		return syn::Error::new(Path.span(), Why).to_compile_error().into();
 	}));
 
-	let Snapshot =	F!(Take_Ok(Store::Snapshot::Load(&At), Each, Why, {
+	let Snapshot = F!(Take_Ok(Store::Snapshot::Load(&At), Each, Why, {
 		return syn::Error::new(Path.span(), Why).to_compile_error().into();
 	}));
 
@@ -134,10 +143,8 @@ mod Requirements_Test {
 
 		let Text = Store::Model::Requirement("Fact", "working-tree", &Rows);
 
-		Store::Model::Write(CrateDir, "Requirement.md", &Text)
-			.expect("writes");
+		Store::Model::Write(CrateDir, "Requirement.md", &Text).expect("writes");
 
-		Store::Model::Gate(CrateDir, "Requirement.md", &Text)
-			.expect("current");
+		Store::Model::Gate(CrateDir, "Requirement.md", &Text).expect("current");
 	}
 }

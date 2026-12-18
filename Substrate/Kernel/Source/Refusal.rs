@@ -4,11 +4,12 @@
 //!
 //! - `Kind` names the refusal class: `Missing`, `Invalid`, `Conflict` or
 //!   `Unsupported`.
-//! - `Refusal` pairs one `Kind` with a non-empty `Detail`; `New(<Kind>, <Detail>)`
-//!   MUST keep both unchanged.
-//! - `Text()` MUST render `<Kind>: <Detail>` (lowercase kind name, colon, space).
-//! - `Is_Empty()` MUST be true iff `Detail` is empty; callers SHOULD refuse
-//!   an empty detail before constructing one.
+//! - `Refusal` pairs one `Kind` with a non-empty `Detail`; `New(<Kind>,
+//!   <Detail>)` MUST keep both unchanged.
+//! - `Text()` MUST render `<Kind>: <Detail>` (lowercase kind name, colon,
+//!   space).
+//! - `Is_Empty()` MUST be true iff `Detail` is empty; callers SHOULD refuse an
+//!   empty detail before constructing one.
 //!
 //! ## Limits
 //!
@@ -63,5 +64,7 @@ impl Refusal {
 	pub fn Is_Empty(&self) -> bool { self.Detail.is_empty() }
 
 	/// Render the refusal as `<Kind>: <Detail>`.
-	pub fn Text(&self) -> String { format!("{}: {}", self.Kind.Name(), self.Detail) }
+	pub fn Text(&self) -> String {
+		format!("{}: {}", self.Kind.Name(), self.Detail)
+	}
 }

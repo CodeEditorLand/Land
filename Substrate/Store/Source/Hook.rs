@@ -2,13 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `Hook` rows `{ Id, Module, Table, Phase, Event, Reducer, Order }` MUST attach one reducer to a table write; `Phase` is `Before`/`After`, `Event` is `Write`/`Commit`.
-//! - `Attached(Store, Table, Phase)` MUST return hooks ordered by `Order` then `Id`; `Dispatch` MUST run each through `Reducer::Run` with a depth guard.
-//! - A hook without an id, module, table or reducer, or an unknown phase/event, MUST be refused at write; recursion deeper than four dispatches MUST stop and return the hooks run so far.
+//! - `Hook` rows `{ Id, Module, Table, Phase, Event, Reducer, Order }` MUST
+//!   attach one reducer to a table write; `Phase` is `Before`/`After`, `Event`
+//!   is `Write`/`Commit`.
+//! - `Attached(Store, Table, Phase)` MUST return hooks ordered by `Order` then
+//!   `Id`; `Dispatch` MUST run each through `Reducer::Run` with a depth guard.
+//! - A hook without an id, module, table or reducer, or an unknown phase/event,
+//!   MUST be refused at write; recursion deeper than four dispatches MUST stop
+//!   and return the hooks run so far.
 //!
 //! ## Limits
 //!
-//! - Binding only; reducers are the transactions and `Family::Write_Rows` invokes the dispatcher.
+//! - Binding only; reducers are the transactions and `Family::Write_Rows`
+//!   invokes the dispatcher.
 //! - Extensions plug in by declaring a row, not by editing a writer.
 
 Family! {

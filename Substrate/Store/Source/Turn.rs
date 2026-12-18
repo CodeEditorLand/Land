@@ -2,9 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Turn` rows `{ Session, Seq, Side, Form, Args, Input_Digest, Output_Digest, Output, Wrote, Verdict }` MUST record one prompt answered by a Console.
-//! - `Side: Model | Live` MUST separate a replayable model turn from a live-process observation; digests MUST make replay comparable.
-//! - Rows MUST be declared through `Family!` (`Projection: "turns"`); a row not matching declared fields MUST be refused at write.
+//! - `Turn` rows `{ Session, Seq, Side, Form, Args, Input_Digest,
+//!   Output_Digest, Output, Wrote, Verdict }` MUST record one prompt answered
+//!   by a Console.
+//! - `Side: Model | Live` MUST separate a replayable model turn from a
+//!   live-process observation; digests MUST make replay comparable.
+//! - Rows MUST be declared through `Family!` (`Projection: "turns"`); a row not
+//!   matching declared fields MUST be refused at write.
 //!
 //! ## Limits
 //!
@@ -70,6 +74,7 @@ Family! {
 
 		S!(Guard(
 			["Model", "Live"].contains(&Each.Side.as_str()),
+
 			format!(
 				"turn `{}#{}` has unknown side `{}`",
 

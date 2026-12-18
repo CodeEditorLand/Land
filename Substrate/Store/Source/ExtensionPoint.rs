@@ -2,8 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `ExtensionPoint` rows `{ Id, Owner, Module, Line }` MUST record one registered extension point with owner and declaration site.
-//! - Rows MUST be declared through `Family!` (`Projection: "extensionpoints"`, `Key_Mode: Summary`); an extension point without id or owner MUST be refused.
+//! - `ExtensionPoint` rows `{ Id, Owner, Module, Line }` MUST record one
+//!   registered extension point with owner and declaration site.
+//! - Rows MUST be declared through `Family!` (`Projection: "extensionpoints"`,
+//!   `Key_Mode: Summary`); an extension point without id or owner MUST be
+//!   refused.
 //!
 //! ## Limits
 //!

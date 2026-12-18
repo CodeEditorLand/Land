@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Reduction` rows `{ Reducer, Seq, Output_Digest, Touches }` MUST record one reducer run whose output digest changed; an idempotent re-run with the same digest MUST append nothing.
+//! - `Reduction` rows `{ Reducer, Seq, Output_Digest, Touches }` MUST record
+//!   one reducer run whose output digest changed; an idempotent re-run with the
+//!   same digest MUST append nothing.
 //! - A reduction without a reducer id MUST be refused at write.
 //!
 //! ## Limits

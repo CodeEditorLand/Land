@@ -2,8 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Fn` MUST check a built binary against a composition's manifest (forbidden tokens absent, included tokens present), write a `Receipt` (`manifest:verify`, `admitted`/`refused`), and return verdict plus report lines.
-//! - An absent manifest or composition MUST be named; an unreadable binary MUST return the `Manifest::Verify` error.
+//! - `Fn` MUST check a built binary against a composition's manifest (forbidden
+//!   tokens absent, included tokens present), write a `Receipt`
+//!   (`manifest:verify`, `admitted`/`refused`), and return verdict plus report
+//!   lines.
+//! - An absent manifest or composition MUST be named; an unreadable binary MUST
+//!   return the `Manifest::Verify` error.
 //!
 //! ## Limits
 //!
@@ -25,7 +29,9 @@ pub fn Fn(
 	let Manifest = S!(Let_Some(
 		Manifests.iter().find(|Each| Each.Composition == Composition),
 		Manifest,
-		{ return Err(format!("manifest `{Composition}` is absent")); }
+		{
+			return Err(format!("manifest `{Composition}` is absent"));
+		}
 	));
 
 	let Capabilities = S!(crate::Capability::Read(Store) |> Default);

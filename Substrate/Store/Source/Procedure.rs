@@ -1,51 +1,25 @@
 //! # Store::Procedure: the pure machinery every operating procedure shares
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The functions over `Step` rows that any procedure on a `Port` uses:
+//! - `Plan` MUST derive one `Pending` step per non-retire hook in port order
+//!   with digest over `profile|input|hook`; `Plan_Digest` MUST seal
+//!   `Id|Profile|Digest` sorted and joined by `;`.
+//! - `Advance` MUST move `Pending -> Ran|Refused` or `Ran -> Settled`,
+//!   recording digest, command, gate and receipt; `Export_Handlers` MUST name
+//!   every non-retire hook of `Procedure/Export`.
+//! - `Settle` MUST settle only a fully `Ran` plan with one receipt id;
+//!   `Receipt` MUST derive output as plan digest, revision as input, rule as
+//!   procedure id, element `Maintain`, verdict `admitted`.
+//! - Empty profile/plan, retire-only port, unknown hook/outcome/transition,
+//!   missing digest, empty receipt id or wrong prefix, or any unsettled step
+//!   MUST be refused naming the step.
 //!
-//! `Plan` derives the steps from the port's own hook list: one `Pending` step
-//! per hook in port order, excluding the terminal `retire`, each carrying
-//! `Id = <Port.Id>/<Hook>`, `Procedure = <Port.Id>` and a digest over
-//! `profile|input|hook`. `Plan_Digest` seals the whole plan as a digest over
-//! each step's `Id|Profile|Digest` joined by `;` (sorted, order-independent).
+//! ## Limits
 //!
-//! `Advance` is the pure transition function over those rows: one hook's
-//! outcome moves its step from `Pending` to `Ran` or `Refused`, and `Ran` to
-//! `Settled`, recording digest, command, gate and receipt. `Export_Handlers`
-//! names the hooks the export runner wires - every non-retire hook of
-//! `Procedure/Export`, in port order (`retire` is terminal and has no
-//! handler).
-//!
-//! `Settle` transitions a completed plan to `Settled` with one receipt id:
-//! only a fully `Ran` plan settles, each step keeps its own digest, command
-//! and gate and takes the given receipt id.
-//!
-//! `Receipt` derives the run's receipt from a fully settled plan: the output
-//! is the plan digest, the revision is the plan's input, the rule is the
-//! procedure id (`Step.Procedure`), the element is `Maintain` and the verdict
-//! is `admitted`.
-//!
-//! ## Why it exists
-//!
-//! Every procedure (export, infer, ...) is a lifecycle port plus per-hook
-//! step records, not a hand-ordered transaction. The plan, the transition and
-//! the receipt are functions of the rows, so the same machinery serves every
-//! procedure and a procedure's runner only supplies the per-hook handlers.
-//!
-//! ## What it refuses
-//!
-//! - `Plan` without a profile: refused, a plan needs one.
-//! - `Plan` on a port whose hooks are only `retire`: refused, naming the port.
-//! - `Advance` on an empty plan, a hook with no step, an outcome outside `Ran`,
-//!   `Refused` or `Settled`, a transition other than `Pending -> Ran|Refused`
-//!   or `Ran -> Settled`, or a `Ran`/`Settled` step without a digest: refused,
-//!   naming the step or outcome.
-//! - `Settle` on an empty plan, an empty receipt id, a step whose outcome is
-//!   not `Ran`, or a step id without the `<Procedure>/` prefix: refused, naming
-//!   the step or receipt.
-//! - `Receipt` on an empty plan, or on a plan with any step not `Settled`:
-//!   refused, naming the first unsettled step and its outcome.
+//! - Plan, transition and receipt are functions of rows; every procedure shares
+//!   this machinery.
+//! - A runner supplies only per-hook handlers.
 
 /// Derive a procedure plan from the port's hooks: one `Pending` step per hook
 /// in port order, excluding the terminal `retire`.
@@ -182,20 +156,19 @@ pub fn Advance(
 
 	let mut Updated = Steps.to_vec();
 
-	let Step = S!(Let_Some(Updated.iter_mut().find(|Each| Each.Id == Id), Step, {
-		return Err(format!(
-			"procedure plan `{}` has no step for hook `{Hook}`",
-			First.Procedure
-		));
-	}));
+	let Step =
+		S!(Let_Some(Updated.iter_mut().find(|Each| Each.Id == Id), Step, {
+			return Err(format!(
+				"procedure plan `{}` has no step for hook `{Hook}`",
+				First.Procedure
+			));
+		}));
 
 	S!(Guard(
 		matches!(Outcome, "Ran" | "Refused" | "Settled"),
-		format!(
-			"step `{}` has unknown outcome `{Outcome}`",
-			Step.Id
-		)
+		format!("step `{}` has unknown outcome `{Outcome}`", Step.Id)
 	));
+
 	let Allowed = match Step.Outcome.as_str() {
 		"Pending" => matches!(Outcome, "Ran" | "Refused"),
 

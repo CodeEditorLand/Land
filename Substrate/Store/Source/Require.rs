@@ -2,9 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Require` rows `{ Kind, Name, Version, Why, Probe, Installers }` MUST record one entry of `Require/Binaries.json` and `Require/Packages.json`.
-//! - Rows MUST be declared through `Family!` (`Projection: "requires"`, `Key_Mode: Summary`); an entry without kind, name or probe MUST be refused at write.
-//! - A missing inventory file MUST derive empty, never a guessed list; a non-JSON file or missing entry array MUST be reported by name.
+//! - `Require` rows `{ Kind, Name, Version, Why, Probe, Installers }` MUST
+//!   record one entry of `Require/Binaries.json` and `Require/Packages.json`.
+//! - Rows MUST be declared through `Family!` (`Projection: "requires"`,
+//!   `Key_Mode: Summary`); an entry without kind, name or probe MUST be refused
+//!   at write.
+//! - A missing inventory file MUST derive empty, never a guessed list; a
+//!   non-JSON file or missing entry array MUST be reported by name.
 //!
 //! ## Limits
 //!

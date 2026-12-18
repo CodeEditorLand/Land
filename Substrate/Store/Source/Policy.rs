@@ -2,13 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `Policy` rows `{ Id, Version, Mode, Roots, Digest }` MUST record the authored `Policy.json` as one fact (`Id: "Policy"`), including the SHA-256 of its text.
-//! - Rows MUST be declared through `Family!` (`Projection: "policies"`, `Key_Mode: Summary`); a policy file that is not JSON MUST be reported by name; an absent file MUST derive no rows, never a default policy.
+//! - `Policy` rows `{ Id, Version, Mode, Roots, Digest }` MUST record the
+//!   authored `Policy.json` as one fact (`Id: "Policy"`), including the SHA-256
+//!   of its text.
+//! - Rows MUST be declared through `Family!` (`Projection: "policies"`,
+//!   `Key_Mode: Summary`); a policy file that is not JSON MUST be reported by
+//!   name; an absent file MUST derive no rows, never a default policy.
 //!
 //! ## Limits
 //!
-//! - `Policy.json` stays the authored input and workspace root marker; the store answers which policy a build saw and detects later changes.
-//! - No guessed default: the resolved policy is `Maintain`'s `Policy::Load`, which merges defaults over the partial file.
+//! - `Policy.json` stays the authored input and workspace root marker; the
+//!   store answers which policy a build saw and detects later changes.
+//! - No guessed default: the resolved policy is `Maintain`'s `Policy::Load`,
+//!   which merges defaults over the partial file.
 
 Family! {
 

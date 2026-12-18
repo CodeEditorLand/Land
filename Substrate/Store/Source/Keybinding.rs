@@ -2,8 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Keybinding` rows `{ Command, Key, When, Platform, Module, Line }` MUST record one keybinding rule with command, chord, when-clause, platform and declaration site.
-//! - Rows MUST be declared through `Family!` (`Projection: "keybindings"`, `Key_Mode: Summary`); a keybinding without command or key MUST be refused.
+//! - `Keybinding` rows `{ Command, Key, When, Platform, Module, Line }` MUST
+//!   record one keybinding rule with command, chord, when-clause, platform and
+//!   declaration site.
+//! - Rows MUST be declared through `Family!` (`Projection: "keybindings"`,
+//!   `Key_Mode: Summary`); a keybinding without command or key MUST be refused.
 //!
 //! ## Limits
 //!

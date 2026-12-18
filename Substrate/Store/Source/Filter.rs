@@ -2,13 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Filter` rows `{ Id, Table, Expr }` MUST record one row-level filter; `Expr` is a conjunction (`&&`) of `Field=Value` and `Field!=Value` terms; `Allows(Expr, Row)` MUST evaluate against the JSON row.
-//! - `For_Table(Store, Table)` MUST return one table's filters ordered by `Id`; `Scope` MUST be fixed to `Root`.
-//! - A filter without id, table or expression MUST be refused at write; a malformed term MUST be refused by `Allows`, never silently allow a row.
+//! - `Filter` rows `{ Id, Table, Expr }` MUST record one row-level filter;
+//!   `Expr` is a conjunction (`&&`) of `Field=Value` and `Field!=Value` terms;
+//!   `Allows(Expr, Row)` MUST evaluate against the JSON row.
+//! - `For_Table(Store, Table)` MUST return one table's filters ordered by `Id`;
+//!   `Scope` MUST be fixed to `Root`.
+//! - A filter without id, table or expression MUST be refused at write; a
+//!   malformed term MUST be refused by `Allows`, never silently allow a row.
 //!
 //! ## Limits
 //!
-//! - Filters belong in the root store; mounted extension filters are not installed.
+//! - Filters belong in the root store; mounted extension filters are not
+//!   installed.
 //! - Evaluated on the read path for views and subscription output.
 
 Family! {

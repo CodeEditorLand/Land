@@ -2,8 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Placement` rows `{ Id, Owner, From, To, Regime, Derivation }` MUST record one artefact placed from repo-relative source to destination when its regime is active.
-//! - A placement without id, owner, source or destination MUST be refused at write; a destination outside the Land tree MUST be refused (repo-relative).
+//! - `Placement` rows `{ Id, Owner, From, To, Regime, Derivation }` MUST record
+//!   one artefact placed from repo-relative source to destination when its
+//!   regime is active.
+//! - A placement without id, owner, source or destination MUST be refused at
+//!   write; a destination outside the Land tree MUST be refused
+//!   (repo-relative).
 //!
 //! ## Limits
 //!

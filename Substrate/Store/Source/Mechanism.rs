@@ -2,8 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Mechanism` rows `{ Id, Plane, Collector, Status, Evidence, Derivation }` MUST record one way a surface can exist; `Status` is `Derived`, `Pending` or `Excluded`.
-//! - A mechanism without id, plane, collector or status, a plane outside `Planes`, or an unknown status MUST be refused.
+//! - `Mechanism` rows `{ Id, Plane, Collector, Status, Evidence, Derivation }`
+//!   MUST record one way a surface can exist; `Status` is `Derived`, `Pending`
+//!   or `Excluded`.
+//! - A mechanism without id, plane, collector or status, a plane outside
+//!   `Planes`, or an unknown status MUST be refused.
 //!
 //! ## Limits
 //!

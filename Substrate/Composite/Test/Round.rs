@@ -100,7 +100,12 @@ fn From_Materials_Builds_Declaration() {
 
 #[test]
 fn Native_Traits_Are_Pure() {
-	use Composite::Native::{Clock, Empty_Environment, Environment, Fixed_Clock};
+	use Composite::Native::{
+		Clock,
+		Empty_Environment,
+		Environment,
+		Fixed_Clock,
+	};
 
 	assert_eq!(Fixed_Clock(42).Now(), 42);
 
@@ -207,7 +212,10 @@ fn Catalogue_Resolves_Every_Address() {
 			.is_some()
 	);
 
-	assert_eq!(Composite::Catalogue::Division::From_Number("03"), Some(Division));
+	assert_eq!(
+		Composite::Catalogue::Division::From_Number("03"),
+		Some(Division)
+	);
 
 	assert_eq!(Composite::Catalogue::Division::From_Number("99"), None);
 }

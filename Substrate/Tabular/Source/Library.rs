@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Row::Bytes(<Read>, <Table>) -> Result<Vec<(String, Vec<u8>)>, String>`:
-//!   drains a table cursor into owned key and value bytes; an absent table is an
-//!   empty vector, never an error.
+//!   drains a table cursor into owned key and value bytes; an absent table is
+//!   an empty vector, never an error.
 //! - `Row::Parse(<Rows>, <Fault>) -> Result<Vec<T>, String>`: parses every row
 //!   on the rayon pool and MUST preserve the cursor's order.
 //! - A borrowed cursor slice MUST NOT cross a worker boundary.

@@ -2,12 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - Each requirement MUST name a subject and a gate and project to `Substrate/Store/Model/Requirement.md`.
-//! - A requirement without a subject or gate MUST be refused by `Requirement::Write` and this table; a projection no longer matching the declaration MUST fail `Model::Gate` by name.
+//! - Each requirement MUST name a subject and a gate and project to
+//!   `Substrate/Store/Model/Requirement.md`.
+//! - A requirement without a subject or gate MUST be refused by
+//!   `Requirement::Write` and this table; a projection no longer matching the
+//!   declaration MUST fail `Model::Gate` by name.
 //!
 //! ## Limits
 //!
-//! - Helper crates and the build system are dog-fooded by the same loop: requirement, gate, receipt.
+//! - Helper crates and the build system are dog-fooded by the same loop:
+//!   requirement, gate, receipt.
 //! - No folklore requirements outside the store.
 
 use std::path::{Path, PathBuf};

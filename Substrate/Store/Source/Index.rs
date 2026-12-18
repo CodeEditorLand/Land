@@ -2,13 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Index` rows `{ Table, Name, Columns, Unique }` MUST record one index folded from `Column` flags (`Primary` -> `Table/Primary`, `Unique` -> `Table/Unique/<Column>`).
-//! - `Derive(Store)` MUST run `Column::Indexes` and map rows; `For_Table(Store, Table)` MUST return one table's indexes ordered by `Name`.
+//! - `Index` rows `{ Table, Name, Columns, Unique }` MUST record one index
+//!   folded from `Column` flags (`Primary` -> `Table/Primary`, `Unique` ->
+//!   `Table/Unique/<Column>`).
+//! - `Derive(Store)` MUST run `Column::Indexes` and map rows; `For_Table(Store,
+//!   Table)` MUST return one table's indexes ordered by `Name`.
 //! - An index without a table, name or column MUST be refused at write.
 //!
 //! ## Limits
 //!
-//! - Views may only use indexed reads; migrations that remove an index are breaking.
+//! - Views may only use indexed reads; migrations that remove an index are
+//!   breaking.
 //! - Derived rows only; `Column` is the authority.
 
 Family! {

@@ -2,14 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `Candidate` rows `{ Id, Subject, Kind, Phase, Score, Why, Evidence, Gate, Status, Tool, Input, Output }` MUST record one proposal; `Status` is `Proposed | Admitted | Refused | Retired`.
-//! - The product MUST read only `Admitted`; a proposal without evidence or a gate MUST be refused at write.
-//! - A status outside the four MUST be refused; an admitted candidate without provenance MUST be refused by `Candidate_Admitted_Has_Digests`.
+//! - `Candidate` rows `{ Id, Subject, Kind, Phase, Score, Why, Evidence, Gate,
+//!   Status, Tool, Input, Output }` MUST record one proposal; `Status` is
+//!   `Proposed | Admitted | Refused | Retired`.
+//! - The product MUST read only `Admitted`; a proposal without evidence or a
+//!   gate MUST be refused at write.
+//! - A status outside the four MUST be refused; an admitted candidate without
+//!   provenance MUST be refused by `Candidate_Admitted_Has_Digests`.
 //!
 //! ## Limits
 //!
 //! - Rows are moved only through the one status owner.
-//! - Declaration only; `Family!` derives the typed surface (`Projection: "candidates"`).
+//! - Declaration only; `Family!` derives the typed surface (`Projection:
+//!   "candidates"`).
 
 Family! {
 
@@ -167,9 +172,10 @@ pub fn Admit(
 
 	let mut Row = Read(Store)?;
 
-	let Index = S!(Let_Some(Row.iter().position(|Each| Each.Id == Id), Index, {
-		return Err(format!("candidate `{Id}` is absent"));
-	}));
+	let Index =
+		S!(Let_Some(Row.iter().position(|Each| Each.Id == Id), Index, {
+			return Err(format!("candidate `{Id}` is absent"));
+		}));
 
 	Row[Index].Status = String::from("Admitted");
 
@@ -202,9 +208,10 @@ pub fn Transition(
 
 	let mut Row = Read(Store)?;
 
-	let Index = S!(Let_Some(Row.iter().position(|Each| Each.Id == Id), Index, {
-		return Err(format!("candidate `{Id}` is absent"));
-	}));
+	let Index =
+		S!(Let_Some(Row.iter().position(|Each| Each.Id == Id), Index, {
+			return Err(format!("candidate `{Id}` is absent"));
+		}));
 
 	Row[Index].Status = Status.to_string();
 

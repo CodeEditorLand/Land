@@ -2,13 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Witness!` MUST emit a module with its check id, `Requirement` row and `Probe` function; the probe body is the only authored code.
-//! - A witness without an element, subject, expected value or gate MUST be refused.
-//! - A probe MUST be `Fn(&Path) -> Result<(), String>`; the generated `Probe` only calls the authored closure.
+//! - `Witness!` MUST emit a module with its check id, `Requirement` row and
+//!   `Probe` function; the probe body is the only authored code.
+//! - A witness without an element, subject, expected value or gate MUST be
+//!   refused.
+//! - A probe MUST be `Fn(&Path) -> Result<(), String>`; the generated `Probe`
+//!   only calls the authored closure.
 //!
 //! ## Limits
 //!
-//! - One declaration keeps the id, requirement and probe together; no second hand-written site.
+//! - One declaration keeps the id, requirement and probe together; no second
+//!   hand-written site.
 //! - Declaration only; the workaround row names the witness.
 
 /// Declare one witness: `ID`, `Requirement()` and `Probe(Store)`. Invoke it

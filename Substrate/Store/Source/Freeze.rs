@@ -2,12 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Freeze` rows `{ Id, Variant, Kind, Target, Key, Value, Digest, Derivation }` MUST record one frozen constant; `Digest` is SHA-256 over `Variant|Kind|Target|Key|Value` checked at write; `For_Variant` MUST return rows ordered by `Id`; `Set_Digest` MUST seal the whole set.
-//! - A freeze without id, variant, kind, target, key or value, a kind outside `Define`/`Product`/`Folder`/`Platform`/`Exclude`/`Configure`/`Substitute`, or a mismatched digest MUST be refused.
+//! - `Freeze` rows `{ Id, Variant, Kind, Target, Key, Value, Digest, Derivation
+//!   }` MUST record one frozen constant; `Digest` is SHA-256 over
+//!   `Variant|Kind|Target|Key|Value` checked at write; `For_Variant` MUST
+//!   return rows ordered by `Id`; `Set_Digest` MUST seal the whole set.
+//! - A freeze without id, variant, kind, target, key or value, a kind outside
+//!   `Define`/`Product`/`Folder`/`Platform`/`Exclude`/`Configure`/`Substitute`,
+//!   or a mismatched digest MUST be refused.
 //!
 //! ## Limits
 //!
-//! - A `Lock` pins `Set_Digest`; `Generated/Freezes.rs` materialises the set for the binary.
+//! - A `Lock` pins `Set_Digest`; `Generated/Freezes.rs` materialises the set
+//!   for the binary.
 //! - Rows are self-sealing; no unsealed edit.
 
 Family! {

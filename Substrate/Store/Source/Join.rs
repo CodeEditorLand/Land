@@ -2,13 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Proxy_Methods` MUST resolve a proxy's `Interface` against `Schema` declarations to one surface per method.
-//! - `Command_Routes` MUST join a `Route` to its `Command` with module and line as source; `Service_Boundaries` MUST join a `Boundary` to its `Service` with channels as signature.
-//! - A proxy without interface declaration, a route without command, or a boundary without service MUST produce no row (a census hole, not a guess).
+//! - `Proxy_Methods` MUST resolve a proxy's `Interface` against `Schema`
+//!   declarations to one surface per method.
+//! - `Command_Routes` MUST join a `Route` to its `Command` with module and line
+//!   as source; `Service_Boundaries` MUST join a `Boundary` to its `Service`
+//!   with channels as signature.
+//! - A proxy without interface declaration, a route without command, or a
+//!   boundary without service MUST produce no row (a census hole, not a guess).
 //!
 //! ## Limits
 //!
-//! - Derived surface rows only; each join is one table scan and the census counts joined rows.
+//! - Derived surface rows only; each join is one table scan and the census
+//!   counts joined rows.
 //! - No prose census.
 
 use crate::{
@@ -152,7 +157,9 @@ pub fn Proxy_Methods(
 					|| One.Id.ends_with(&format!("#{}", Each.Interface))
 			}),
 			Decl,
-			{ continue; }
+			{
+				continue;
+			}
 		));
 
 		for Member in &Decl.Members {
@@ -208,9 +215,13 @@ pub fn Command_Routes(
 	let Mechanism = String::from("route");
 
 	for Each in Routes {
-		let Command = S!(Let_Some(Commands.iter().find(|One| One.Id == Each.Command), Command, {
-			continue;
-		}));
+		let Command = S!(Let_Some(
+			Commands.iter().find(|One| One.Id == Each.Command),
+			Command,
+			{
+				continue;
+			}
+		));
 
 		Out.push(Surface::Type {
 			Id:Surface::Id_Of(&Plane, &Mechanism, &Each.Command, ""),
@@ -353,9 +364,13 @@ pub fn Service_Boundaries(
 	let Mechanism = String::from("boundary");
 
 	for Each in Boundaries {
-		let Service = S!(Let_Some(Services.iter().find(|One| One.Id == Each.Service), Service, {
-			continue;
-		}));
+		let Service = S!(Let_Some(
+			Services.iter().find(|One| One.Id == Each.Service),
+			Service,
+			{
+				continue;
+			}
+		));
 
 		Out.push(Surface::Type {
 			Id:Surface::Id_Of(&Plane, &Mechanism, &Each.Service, ""),

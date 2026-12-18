@@ -26,7 +26,10 @@ fn new_maps_option() {
 
 #[test]
 fn take_consumes_the_value() {
-	assert_eq!(Container::Full(String::from("a")).Take(), Some(String::from("a")));
+	assert_eq!(
+		Container::Full(String::from("a")).Take(),
+		Some(String::from("a"))
+	);
 
 	assert_eq!(Container::<String>::Empty().Take(), None);
 }

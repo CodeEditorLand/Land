@@ -2,13 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Workaround` rows MUST record one declared override: kind (`Mechanism`, `Product`, `Workaround`), regime, improper mechanism (`Cause`), fix (`Retire`), `Witness` and status.
-//! - A row without an element, kind, cause or retirement condition MUST be refused.
+//! - `Workaround` rows MUST record one declared override: kind (`Mechanism`,
+//!   `Product`, `Workaround`), regime, improper mechanism (`Cause`), fix
+//!   (`Retire`), `Witness` and status.
+//! - A row without an element, kind, cause or retirement condition MUST be
+//!   refused.
 //!
 //! ## Limits
 //!
-//! - Rows MUST be declared through `Family!` (`Projection: "workarounds"`, `Key_Mode: Summary`).
-//! - A gate MUST fail when the cause is fixed and the workaround remains; a row without a witness, or a kind/status outside the declared sets, is refused.
+//! - Rows MUST be declared through `Family!` (`Projection: "workarounds"`,
+//!   `Key_Mode: Summary`).
+//! - A gate MUST fail when the cause is fixed and the workaround remains; a row
+//!   without a witness, or a kind/status outside the declared sets, is refused.
 //! - A regime token outside the declared `Connective::Regime` axes.
 
 Family! {

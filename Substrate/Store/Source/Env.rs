@@ -55,6 +55,7 @@ Family! {
 
 		S!(Guard(
 			["Read", "Orphan"].contains(&Each.Verdict.as_str()),
+
 			format!(
 				"env key `{}`: verdict `{}` is not Read or Orphan",
 
@@ -387,7 +388,8 @@ pub fn Undeclared(
 
 	Root:&std::path::Path,
 ) -> Vec<String> {
-	let Declared:std::collections::BTreeSet<String> = S!(crate::Env::Read(Store)
+	let Declared:std::collections::BTreeSet<String> =
+		S!(crate::Env::Read(Store)
 		|> Default)
 		.into_iter()
 		.map(|Each| Each.Key)

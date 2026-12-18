@@ -2,8 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Substitution` rows `{ Id, Boundary, Contract, Impl, Verification, Retired }` MUST record one replacement per boundary: contract, implementation, admitting verification and retirement state.
-//! - Rows MUST be declared through `Family!` (`Projection: "substitutions"`); a substitution without id, boundary, contract, implementation or verification MUST be refused.
+//! - `Substitution` rows `{ Id, Boundary, Contract, Impl, Verification, Retired
+//!   }` MUST record one replacement per boundary: contract, implementation,
+//!   admitting verification and retirement state.
+//! - Rows MUST be declared through `Family!` (`Projection: "substitutions"`); a
+//!   substitution without id, boundary, contract, implementation or
+//!   verification MUST be refused.
 //!
 //! ## Limits
 //!

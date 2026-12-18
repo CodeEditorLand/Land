@@ -2,12 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Proxy` rows MUST record one `createProxyIdentifier` declaration: name, shape interface, module, line, file digest and side.
-//! - A proxy without a name MUST be refused at derivation; a row that does not decode MUST be reported with its key, never skipped.
+//! - `Proxy` rows MUST record one `createProxyIdentifier` declaration: name,
+//!   shape interface, module, line, file digest and side.
+//! - A proxy without a name MUST be refused at derivation; a row that does not
+//!   decode MUST be reported with its key, never skipped.
 //!
 //! ## Limits
 //!
-//! - Derived from source; the coverage check compares the proto against the source.
+//! - Derived from source; the coverage check compares the proto against the
+//!   source.
 //! - No hand-written proxy list.
 
 use std::path::Path;

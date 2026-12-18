@@ -2,16 +2,22 @@
 //!
 //! ## Contract
 //!
-//! - `Word::All()` enumerates every record word; `Word::Parse(<Name>)` returns the matching word or `None`.
-//! - `Join(<Record>, <Field>)` MUST join fields with tabs and MUST fold tabs/newlines/CR in each field to spaces.
-//! - `Text(<Word>, <Field>)` / `Nested(<Word>, <Field>)` MUST render one line; `Nested` prefixes one tab.
-//! - `Refused(<Subject>, <Word>, <Detail>)` MUST render `warn\t<subject>\t<word>\t<detail>` with cleaned fields.
-//! - `Message::Check/Code/ID` MUST refuse empty, multi-line or malformed message ids.
+//! - `Word::All()` enumerates every record word; `Word::Parse(<Name>)` returns
+//!   the matching word or `None`.
+//! - `Join(<Record>, <Field>)` MUST join fields with tabs and MUST fold
+//!   tabs/newlines/CR in each field to spaces.
+//! - `Text(<Word>, <Field>)` / `Nested(<Word>, <Field>)` MUST render one line;
+//!   `Nested` prefixes one tab.
+//! - `Refused(<Subject>, <Word>, <Detail>)` MUST render
+//!   `warn\t<subject>\t<word>\t<detail>` with cleaned fields.
+//! - `Message::Check/Code/ID` MUST refuse empty, multi-line or malformed
+//!   message ids.
 //!
 //! ## Limits
 //!
 //! - No I/O, redb, Tauri, syn/OXC or product names; one record is one line.
-//! - The vocabulary names records; it does not decide when a producer emits one.
+//! - The vocabulary names records; it does not decide when a producer emits
+//!   one.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
@@ -255,9 +261,7 @@ impl Word {
 }
 
 /// Render one record as the line `Line` prints.
-pub fn Text(Record:Word, Field:&[&str]) -> String {
-	Join(Record.Name(), Field)
-}
+pub fn Text(Record:Word, Field:&[&str]) -> String { Join(Record.Name(), Field) }
 
 /// Render one indented record as the line `Detail` prints.
 pub fn Nested(Record:Word, Field:&[&str]) -> String {

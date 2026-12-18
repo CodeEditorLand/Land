@@ -2,8 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Position` rows `{ Family, Discovered, Modelled, Generated, Implemented, Gap }` MUST hold one row per family; `Gap` is `Discovered - Implemented` saturating.
-//! - Rows MUST be declared through `Family!` (`Key_Mode: Summary`); `Derive` MUST compute them from source tables and `Position_Consistent` MUST gate the stored table.
+//! - `Position` rows `{ Family, Discovered, Modelled, Generated, Implemented,
+//!   Gap }` MUST hold one row per family; `Gap` is `Discovered - Implemented`
+//!   saturating.
+//! - Rows MUST be declared through `Family!` (`Key_Mode: Summary`); `Derive`
+//!   MUST compute them from source tables and `Position_Consistent` MUST gate
+//!   the stored table.
 //! - A row whose `Gap` is not `Discovered - Implemented` MUST be refused.
 //!
 //! ## Limits

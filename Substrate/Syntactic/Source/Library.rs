@@ -2,14 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Summary::Fn(<Path>)` MUST parse TypeScript with OXC and Rust with syn and return declarations/imports in one shape.
+//! - `Summary::Fn(<Path>)` MUST parse TypeScript with OXC and Rust with syn and
+//!   return declarations/imports in one shape.
 //! - An unknown extension MUST be refused, never guessed.
-//! - A file that does not parse or is missing MUST be reported, never treated as empty source.
+//! - A file that does not parse or is missing MUST be reported, never treated
+//!   as empty source.
 //!
 //! ## Limits
 //!
 //! - Reads source only; no type checking, no execution, no project graph.
-//! - Two parsers, one summary; each Element depends on this crate rather than rolling its own scan.
+//! - Two parsers, one summary; each Element depends on this crate rather than
+//!   rolling its own scan.
 
 #![allow(
 	non_snake_case,

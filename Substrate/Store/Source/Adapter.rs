@@ -2,8 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Adapter` rows `{ Id, Element, Root, Phases, Derive, Gate, Metric, Apply }` MUST record one Element's derivation, gate, measurement and apply declaration.
-//! - Rows MUST be declared through `Family!` (`Projection: "adapters"`); a row not matching declared fields MUST be refused at write.
+//! - `Adapter` rows `{ Id, Element, Root, Phases, Derive, Gate, Metric, Apply
+//!   }` MUST record one Element's derivation, gate, measurement and apply
+//!   declaration.
+//! - Rows MUST be declared through `Family!` (`Projection: "adapters"`); a row
+//!   not matching declared fields MUST be refused at write.
 //!
 //! ## Limits
 //!

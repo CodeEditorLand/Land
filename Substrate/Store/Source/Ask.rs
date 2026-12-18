@@ -95,9 +95,7 @@ pub fn Row(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 		})
 	})?;
 
-	Out.sort_by(|A, B| {
-		(&A.Element, &A.Kind).cmp(&(&B.Element, &B.Kind))
-	});
+	Out.sort_by(|A, B| (&A.Element, &A.Kind).cmp(&(&B.Element, &B.Kind)));
 
 	Ok(Out)
 }

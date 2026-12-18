@@ -103,7 +103,8 @@ fn an_unknown_extension_is_refused_by_name() {
 
 #[test]
 fn an_absent_file_is_refused_before_the_parser() {
-	let Fault = Syntactic::Fn(Path::new("/definitely/not/here.rs")).unwrap_err();
+	let Fault =
+		Syntactic::Fn(Path::new("/definitely/not/here.rs")).unwrap_err();
 
 	assert!(matches!(Fault, Syntactic::Fault::Missing(_)), "got {Fault:?}");
 }

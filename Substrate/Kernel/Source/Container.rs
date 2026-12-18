@@ -3,11 +3,13 @@
 //! ## Contract
 //!
 //! - `Container<T>` is either `Empty` or `Full(T)`.
-//! - `Empty()` / `Full(<Value>)` / `New(<Option>)` MUST build the matching state.
+//! - `Empty()` / `Full(<Value>)` / `New(<Option>)` MUST build the matching
+//!   state.
 //! - `Is_Empty()` MUST be true iff the container holds no value.
 //! - `Get()` MUST return `Some(&Value)` when full, else `None`.
 //! - `Take()` MUST consume the container and return its value when full.
-//! - `Map(<Change>)` MUST apply `Change` to a full value and keep `Empty` empty.
+//! - `Map(<Change>)` MUST apply `Change` to a full value and keep `Empty`
+//!   empty.
 //!
 //! ## Limits
 //!

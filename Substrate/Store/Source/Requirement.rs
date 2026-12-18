@@ -1,25 +1,18 @@
 //! # Store::Requirement: what must hold of a landed factor, procedurally generated
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Requirement` table: one record per obligation an Element's
-//! plan/schema/selection generated for a subject - a projection file, a record
-//! family, a boundary. Each requirement names a predicate, the expected value,
-//! the gate that decides it, and its status (`Satisfied` / `Open` / `Refused` /
-//! `Waived`).
+//! - `Requirement` rows MUST record one obligation per generated subject:
+//!   predicate, expected value, gate and status (`Satisfied`, `Open`,
+//!   `Refused`, `Waived`).
+//! - A requirement without a subject or gate MUST be refused; rows and metadata
+//!   MUST be replaced in one transaction.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Acceptance criteria written by hand per file drift like any other
-//! hand-written table. The plan that generates a factor also generates the
-//! requirement that says what must hold of it; the gate decides; the receipt
-//! records the verdict.
-//!
-//! ## What it refuses
-//!
-//! - A requirement without a subject or a gate: an obligation nobody can
-//!   evaluate is an opinion, not a requirement.
-//! - A partial write: rows and metadata are replaced in one transaction.
+//! - The plan that generates a factor also generates its requirement; the gate
+//!   decides and the receipt records.
+//! - No hand-written acceptance-criteria table.
 //! - A row that does not decode: reported with its key, never skipped.
 
 use std::path::Path;

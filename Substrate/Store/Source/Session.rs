@@ -2,8 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Session` rows `{ Id, Started, Ended, Revision, Selection }` MUST record one Console session over the store, naming start/end, revision and selection.
-//! - Rows MUST be declared through `Family!` (`Projection: "sessions"`); a row not matching declared fields MUST be refused at write.
+//! - `Session` rows `{ Id, Started, Ended, Revision, Selection }` MUST record
+//!   one Console session over the store, naming start/end, revision and
+//!   selection.
+//! - Rows MUST be declared through `Family!` (`Projection: "sessions"`); a row
+//!   not matching declared fields MUST be refused at write.
 //! - The turns a session recorded MUST be `Turn` rows.
 //!
 //! ## Limits

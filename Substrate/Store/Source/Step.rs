@@ -2,8 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Step` rows `{ Id, Procedure, Profile, Input, Digest, Command, Gate, Outcome, Receipt }` MUST record one step per procedure port hook; `Id` is `<Port.Id>/<Hook>`.
-//! - A step without an id, procedure or profile MUST be refused at write; an outcome outside `Pending`, `Ran`, `Refused` or `Settled` MUST be refused naming the outcome.
+//! - `Step` rows `{ Id, Procedure, Profile, Input, Digest, Command, Gate,
+//!   Outcome, Receipt }` MUST record one step per procedure port hook; `Id` is
+//!   `<Port.Id>/<Hook>`.
+//! - A step without an id, procedure or profile MUST be refused at write; an
+//!   outcome outside `Pending`, `Ran`, `Refused` or `Settled` MUST be refused
+//!   naming the outcome.
 //!
 //! ## Limits
 //!

@@ -2,12 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `ControlFlow` rows `{ Id, Kind, Steps, Ports, Args, Site, Digest }` MUST record one stored template; `Kind` is `Call`, `Try`, `Branch`, `Sequence` or `Loop`; rows are self-sealing.
-//! - A template without id or kind, or a kind outside the five, MUST be refused.
+//! - `ControlFlow` rows `{ Id, Kind, Steps, Ports, Args, Site, Digest }` MUST
+//!   record one stored template; `Kind` is `Call`, `Try`, `Branch`, `Sequence`
+//!   or `Loop`; rows are self-sealing.
+//! - A template without id or kind, or a kind outside the five, MUST be
+//!   refused.
 //!
 //! ## Limits
 //!
-//! - `FlowProjection` emits only the selected path; unchosen steps and strings never reach emitted code.
+//! - `FlowProjection` emits only the selected path; unchosen steps and strings
+//!   never reach emitted code.
 //! - No boot program branching on the filesystem.
 //! - A digest that does not match the row.
 

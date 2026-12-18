@@ -2,8 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Feature` rows `{ Id, Element, Capability, Reducer, Macro, Checks, Rails, Type }` MUST tie capability, reducer, macro and owned rails together.
-//! - Validation MUST read `Capability`, `Reducer`, `Schema`, `Rail` and `Check`; a feature naming an absent row MUST be refused at write and reported by `Feature_Consistent`.
+//! - `Feature` rows `{ Id, Element, Capability, Reducer, Macro, Checks, Rails,
+//!   Type }` MUST tie capability, reducer, macro and owned rails together.
+//! - Validation MUST read `Capability`, `Reducer`, `Schema`, `Rail` and
+//!   `Check`; a feature naming an absent row MUST be refused at write and
+//!   reported by `Feature_Consistent`.
 //! - A feature without an id, element or capability MUST be refused at write.
 //!
 //! ## Limits
@@ -65,6 +68,7 @@ Family! {
 
 		S!(Guard(
 			crate::Seal::Known(Store, crate::Table::Capability, &Each.Capability),
+
 			format!(
 				"capability `{}` is absent",
 
@@ -74,6 +78,7 @@ Family! {
 
 		S!(Guard(
 			crate::Seal::Known(Store, crate::Table::Reducer, &Each.Reducer),
+
 			format!("reducer `{}` is absent", Each.Reducer)
 		));
 
@@ -94,6 +99,7 @@ Family! {
 		for Rail in &Each.Rails {
 			S!(Guard(
 				Rails.iter().any(|One| &One.Id == Rail),
+
 				format!("feature rail `{Rail}` is absent")
 			));
 		}
@@ -103,6 +109,7 @@ Family! {
 		for Check in &Each.Checks {
 			S!(Guard(
 				Checks.iter().any(|One| &One.Id == Check),
+
 				format!("feature check `{Check}` is absent")
 			));
 		}

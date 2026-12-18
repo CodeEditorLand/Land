@@ -2,13 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Produced_By` rows `{ Id, Artifact, Producer, Profile, Binary_Digest, Lock_Digest }` MUST record one produced artefact, its producer, profile, binary digest and lock digest; `For_Artifact` MUST return rows for one artefact.
-//! - A row without id, artefact, producer or profile MUST be refused at write; a profile other than `debug` or `release` MUST be refused.
+//! - `Produced_By` rows `{ Id, Artifact, Producer, Profile, Binary_Digest,
+//!   Lock_Digest }` MUST record one produced artefact, its producer, profile,
+//!   binary digest and lock digest; `For_Artifact` MUST return rows for one
+//!   artefact.
+//! - A row without id, artefact, producer or profile MUST be refused at write;
+//!   a profile other than `debug` or `release` MUST be refused.
 //!
 //! ## Limits
 //!
 //! - Visibility is `Internal`: a build-process fact, not a runtime constant.
-//! - `Host_Entry` owns placement, `Freeze`/`Lock` constants, `Artifact`/`Publish` publication; this owns the producer edge.
+//! - `Host_Entry` owns placement, `Freeze`/`Lock` constants,
+//!   `Artifact`/`Publish` publication; this owns the producer edge.
 
 Family! {
 

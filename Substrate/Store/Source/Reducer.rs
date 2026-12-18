@@ -1,21 +1,17 @@
 //! # Store::Reducer: the registered reducers and what they read and write
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Reducer` rows: `{ Id, Element, Kind: Derive | Reduce, Reads, Writes }` -
-//! the registry of reducers, global access metadata while the implementation
-//! lives in the Element that owns it.
+//! - `Reducer` rows `{ Id, Element, Kind: Derive | Reduce, Reads, Writes }`
+//!   MUST be the reducer registry; implementation stays in the owning Element.
+//! - A reducer without an id or element MUST be refused at write.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The Console, the dispatcher and the gates list reducers from the store instead
-//! of hard-coding them. `Kind::Derive` reads source and writes records;
-//! `Kind::Reduce` reads records and writes state (rails, manifests,
-//! diagnostics).
-//!
-//! ## What it refuses
-//!
-//! - A reducer without an id or element: refused at write.
+//! - `Derive` reads source and writes records; `Reduce` reads records and
+//!   writes state.
+//! - Console, dispatcher and gates list reducers from the store, never
+//!   hard-coded.
 
 use std::{collections::BTreeSet, path::Path, sync::OnceLock};
 
@@ -268,10 +264,7 @@ fn External_For(Id:&str) -> Option<External> {
 		Err(Poisoned) => Poisoned.into_inner(),
 	};
 
-	Guard
-		.iter()
-		.find(|(Known, _)| Known == Id)
-		.map(|(_, Handler)| *Handler)
+	Guard.iter().find(|(Known, _)| Known == Id).map(|(_, Handler)| *Handler)
 }
 
 /// Dispatch one reducer by id: the single entry point for the Console and any

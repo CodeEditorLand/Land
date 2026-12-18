@@ -8,7 +8,8 @@
 //! - `Group`: a counted group of values (`Group`); plural names are not a type
 //!   - a group is `Group<T>`.
 //! - `Carried`: an identity carried with its item (`Carried<Identity, Item>`).
-//! - `Lens`: a typed getter/setter pair over a part of a whole (`Lens<Whole, Part>`).
+//! - `Lens`: a typed getter/setter pair over a part of a whole (`Lens<Whole,
+//!   Part>`).
 //! - `Refusal`: a typed refusal (`Refusal`) with a stable `Kind` and detail.
 //! - `Position`: a zero-based position in a sequence (`Position`).
 //! - `Shape`: the arity shape of a value (`Empty`, `One`, `Many(Count)`).
@@ -22,21 +23,30 @@
 //! ## Limits
 //!
 //! - Declaration file: `Identity`, `Fix`, `Group`, `Carried`, `Lens`,
-//!   `Refusal`, `Position`, `Shape`, `Container`, `Algebra` and `Coalgebra`
-//!   own the behaviour and their refusals; all planned Kernel names are
-//!   extracted.
+//!   `Refusal`, `Position`, `Shape`, `Container`, `Algebra` and `Coalgebra` own
+//!   the behaviour and their refusals; all planned Kernel names are extracted.
 //! - No product, store, Element or author names; no runtime services.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 pub mod Algebra;
+
 pub mod Carried;
+
 pub mod Coalgebra;
+
 pub mod Container;
+
 pub mod Fix;
+
 pub mod Group;
+
 pub mod Identity;
+
 pub mod Lens;
+
 pub mod Position;
+
 pub mod Refusal;
+
 pub mod Shape;

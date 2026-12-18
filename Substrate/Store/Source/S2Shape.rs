@@ -2,13 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `S2Shape` rows `{ Id, Name, Kind, Region, Path, Arity, Emit_Digest, Status, Digest }` MUST record one shape; `Kind` is `Atom`, `Shape`, `Sequence` or `Flow`; `Region`/`Path` are 16-hex cell keys.
-//! - A shape without id, name or kind MUST be refused; digest MUST match the row.
+//! - `S2Shape` rows `{ Id, Name, Kind, Region, Path, Arity, Emit_Digest,
+//!   Status, Digest }` MUST record one shape; `Kind` is `Atom`, `Shape`,
+//!   `Sequence` or `Flow`; `Region`/`Path` are 16-hex cell keys.
+//! - A shape without id, name or kind MUST be refused; digest MUST match the
+//!   row.
 //!
 //! ## Limits
 //!
-//! - Shapes have hierarchical keys; invocations, sequences and flows reference the same cells.
-//! - No macro-time token template without a durable address; kind/region/path/digest outside the contract are refused.
+//! - Shapes have hierarchical keys; invocations, sequences and flows reference
+//!   the same cells.
+//! - No macro-time token template without a durable address;
+//!   kind/region/path/digest outside the contract are refused.
 
 Family! {
 

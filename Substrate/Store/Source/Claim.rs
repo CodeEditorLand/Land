@@ -2,13 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Claim` rows MUST be one subscription per `(consumer, producer, kind)` naming what an Element needs before it can run.
-//! - `Poll` and build readiness checks MUST read claims from the store, never from a JSON file beside the crate.
-//! - An absent store MUST be refused by name; a row that does not decode MUST be reported, never skipped.
+//! - `Claim` rows MUST be one subscription per `(consumer, producer, kind)`
+//!   naming what an Element needs before it can run.
+//! - `Poll` and build readiness checks MUST read claims from the store, never
+//!   from a JSON file beside the crate.
+//! - An absent store MUST be refused by name; a row that does not decode MUST
+//!   be reported, never skipped.
 //!
 //! ## Limits
 //!
-//! - Claims are facts in the store; the crate's source names only the store and its own identity.
+//! - Claims are facts in the store; the crate's source names only the store and
+//!   its own identity.
 //! - No alternate claim source.
 
 use std::path::Path;

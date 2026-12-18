@@ -1,23 +1,17 @@
 //! # Store::Schema: the declarations VSCode's source makes, as typed contracts
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Schema` table: one record per TypeScript declaration (interface, type
-//! alias, class, enum) in the pinned upstream source - its name, kind, module,
-//! line, file digest, side, its members (name + signature text) and its holes
-//! (types this derivation cannot resolve yet, named with what is expected).
+//! - `Schema` rows MUST record one TypeScript declaration: name, kind, module,
+//!   line, file digest, side, members (name + signature) and holes (unresolved
+//!   types with expectations).
+//! - A declaration without a name or module MUST be refused at derivation; a
+//!   row that does not decode MUST be reported with its key, never skipped.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Boundaries, traits and typed holes need the declaration surface, not just
-//! the service ids. The record is evidence (module, line, digest, signature
-//! text) and model (kind, members, holes) together; a hole is explicit and
-//! blocking, never a guess.
-//!
-//! ## What it refuses
-//!
-//! - A declaration without a name or module: refused at derivation.
-//! - A row that does not decode: reported with its key, never skipped.
+//! - A hole is explicit and blocking, never a guess.
+//! - Evidence and model together; no separate declaration list.
 
 use std::path::Path;
 

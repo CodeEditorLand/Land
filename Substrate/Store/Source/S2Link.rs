@@ -1,23 +1,18 @@
 //! # Store::S2Link: an edge between a file/artifact cell and a shape/flow
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `S2Link` rows: `{ From, To, Kind, Digest }` - one link from a source cell
-//! (a file, an artifact, an assembly, a placement) to a target cell (a
-//! shape, a template, a flow, an invocation). `Kind` is `File`, `Artifact`,
-//! `Assembly`, `Placement` or `Invocation`. The row is self-sealing.
+//! - `S2Link` rows `{ From, To, Kind, Digest }` MUST record one edge from a
+//!   source cell to a target cell; `Kind` is `File`, `Artifact`, `Assembly`,
+//!   `Placement` or `Invocation`; rows are self-sealing.
+//! - A link without source, target or kind, a kind outside the five, or a
+//!   mismatched digest MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The links to files and assembly were path strings in several Elements. As
-//! rows keyed by `From/To/Kind`, a move or a reflow updates one edge and every
-//! consumer sees the new relation; a dangling link is a named gate failure.
-//!
-//! ## What it refuses
-//!
-//! - A link without a source, target or kind.
-//! - A kind outside `File`, `Artifact`, `Assembly`, `Placement`, `Invocation`.
-//! - A digest that does not match the row.
+//! - Rows are keyed by `From/To/Kind`; a move or reflow updates one edge and
+//!   every consumer sees it.
+//! - A dangling link is a named gate failure.
 
 Family! {
 

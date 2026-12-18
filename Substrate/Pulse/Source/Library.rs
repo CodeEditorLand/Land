@@ -2,15 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `Ring::New(<Capacity>)` MUST bound the ring to `<Capacity>` entries and drop the oldest on overflow.
-//! - `Capture(<Word>, <Field>)` MUST push one cleaned entry into the process-wide ring.
-//! - `Drained()` MUST take every captured entry, oldest first, and leave the ring empty.
-//! - `Span::New(<Name>, <Start>, <End>)` and `Watch` are pure descriptors; no clock, socket or filesystem.
+//! - `Ring::New(<Capacity>)` MUST bound the ring to `<Capacity>` entries and
+//!   drop the oldest on overflow.
+//! - `Capture(<Word>, <Field>)` MUST push one cleaned entry into the
+//!   process-wide ring.
+//! - `Drained()` MUST take every captured entry, oldest first, and leave the
+//!   ring empty.
+//! - `Span::New(<Name>, <Start>, <End>)` and `Watch` are pure descriptors; no
+//!   clock, socket or filesystem.
 //!
 //! ## Limits
 //!
 //! - The ring is in-process and lossy by capacity; it is not durable storage.
-//! - Entries carry `Evidential::Word` and fields; the ring does not invent records.
+//! - Entries carry `Evidential::Word` and fields; the ring does not invent
+//!   records.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
@@ -56,11 +61,7 @@ pub struct Entry {
 impl Entry {
 	/// Build one entry from a word and borrowed fields.
 	pub fn New(Word:Word, Field:&[&str]) -> Self {
-		Self {
-			Word,
-
-			Field:Field.iter().map(|Each| Each.to_string()).collect(),
-		}
+		Self { Word, Field:Field.iter().map(|Each| Each.to_string()).collect() }
 	}
 
 	/// Render the entry on the shared tab grammar.
@@ -75,8 +76,8 @@ impl Entry {
 		for Each in &self.Field {
 			if !::Evidential::Single_Line(Each) {
 				return Err(format!(
-					"development entry field `{Each}` contains a tab, \
-					 newline or carriage return"
+					"development entry field `{Each}` contains a tab, newline \
+					 or carriage return"
 				));
 			}
 		}

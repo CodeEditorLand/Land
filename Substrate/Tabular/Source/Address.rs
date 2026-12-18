@@ -2,13 +2,16 @@
 //!
 //! ## Contract
 //!
-//! - `Root(<Store>) -> Result<PathBuf, String>` MUST return the nearest ancestor holding `Element` and `Substrate`.
-//! - `Resolve(<Store>, <At>) -> Result<(PathBuf, String), String>` MUST refuse an empty address, the root itself, or any path outside the root.
+//! - `Root(<Store>) -> Result<PathBuf, String>` MUST return the nearest
+//!   ancestor holding `Element` and `Substrate`.
+//! - `Resolve(<Store>, <At>) -> Result<(PathBuf, String), String>` MUST refuse
+//!   an empty address, the root itself, or any path outside the root.
 //! - The returned text MUST be repo-relative with `/` separators.
 //!
 //! ## Limits
 //!
-//! - A store outside the workspace falls back to the store's own directory for scratch tests.
+//! - A store outside the workspace falls back to the store's own directory for
+//!   scratch tests.
 //! - No I/O beyond ancestor directory checks.
 
 use std::path::{Component, Path, PathBuf};

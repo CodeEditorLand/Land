@@ -1,25 +1,18 @@
 //! # Store::Rail: rail states and their reducer journal
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Rail` rows: `{ Id, State: On|Off, Seq, Digest }` for every capability
-//! (`Capability/<Id>`) and route (`Route/<Command>`). `Touch` rows record each
-//! state change `{ Rail, By, Event, State, Seq }` - the reducer journal,
-//! append-only and idempotent (a rail whose state did not change gets no
-//! touch).
+//! - `Rail` rows `{ Id, State: On|Off, Seq, Digest }` MUST exist for every
+//!   capability (`Capability/<Id>`) and route (`Route/<Command>`); `Touch` rows
+//!   `{ Rail, By, Event, State, Seq }` MUST be append-only and idempotent.
+//! - `Rail::Reduce` MUST derive rail states from `Capability`, `Composition`,
+//!   `Route` and `Selection`; a missing composition MUST be an error, never a
+//!   silent Off; a rail without id MUST be refused at write.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! cfg is a stop on a rail: `Rail::Reduce` is the pure reducer from
-//! `Capability`, `Composition`, `Route` and `Selection` records to rail states;
-//! subscribers (cfg flags, projections, gates, the build) read the rails.
-//! `Unknown` is never produced by the reducer - a missing composition is an
-//! error, not a silent Off.
-//!
-//! ## What it refuses
-//!
-//! - A rail without an id: refused at write.
-//! - Reducing for an unknown composition: refused by name.
+//! - cfg is a stop on a rail; subscribers read rails.
+//! - `Unknown` is never produced by the reducer.
 
 use std::path::Path;
 

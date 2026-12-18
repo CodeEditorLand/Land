@@ -3,16 +3,22 @@
 //! ## Contract
 //!
 //! - Pure, domain-neutral materials: no I/O, product names or Element imports.
-//! - `Seal::Digest_Of(<Text>) -> <Digest>`: SHA-256 of UTF-8 `<Text>`, 64 lowercase hex chars.
-//! - `Seal::Canonical(<Text>) -> <Text>`: tabs, newlines and carriage returns MUST become spaces.
-//! - `Seal::Verify(<Text>, <Digest>) -> bool`: true iff `Digest_Of(<Text>) == <Digest>`.
-//! - `Coordinate::Parse(<Path>)` MUST refuse a path with an empty or non-canonical segment.
-//! - `Catalogue::All()` MUST return the 12 Divisions x 4 Operations catalogue in declaration order.
+//! - `Seal::Digest_Of(<Text>) -> <Digest>`: SHA-256 of UTF-8 `<Text>`, 64
+//!   lowercase hex chars.
+//! - `Seal::Canonical(<Text>) -> <Text>`: tabs, newlines and carriage returns
+//!   MUST become spaces.
+//! - `Seal::Verify(<Text>, <Digest>) -> bool`: true iff `Digest_Of(<Text>) ==
+//!   <Digest>`.
+//! - `Coordinate::Parse(<Path>)` MUST refuse a path with an empty or
+//!   non-canonical segment.
+//! - `Catalogue::All()` MUST return the 12 Divisions x 4 Operations catalogue
+//!   in declaration order.
 //!
 //! ## Limits
 //!
 //! - M0 has no I/O, clock, random source or environment read.
-//! - Digests hash canonical text only; callers MUST canonicalise where whitespace matters.
+//! - Digests hash canonical text only; callers MUST canonicalise where
+//!   whitespace matters.
 //! - The catalogue is declaration data; it does not execute an Operation.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]

@@ -37,9 +37,7 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 	let Change_Digest = crate::Family::Digest_Rows(
 		Changes
 			.iter()
-			.map(|Each| {
-				(Each.Key(), S!(serde_json::to_vec(Each) |> Default))
-			})
+			.map(|Each| (Each.Key(), S!(serde_json::to_vec(Each) |> Default)))
 			.collect(),
 	);
 

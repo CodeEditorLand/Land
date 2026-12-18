@@ -2,12 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `FlowProjection` rows `{ Id, Template, Selection, Rails, Output_Digest, Output_Kind, Status, Digest }` MUST record one projection; `Output_Kind` is `File`, `Token` or `None`; `Status` is `Current`, `Stale` or `Refused`; rows are self-sealing.
-//! - A projection without id, template, selection, output kind or status, a kind/status outside the declared sets, or a mismatched digest MUST be refused.
+//! - `FlowProjection` rows `{ Id, Template, Selection, Rails, Output_Digest,
+//!   Output_Kind, Status, Digest }` MUST record one projection; `Output_Kind`
+//!   is `File`, `Token` or `None`; `Status` is `Current`, `Stale` or `Refused`;
+//!   rows are self-sealing.
+//! - A projection without id, template, selection, output kind or status, a
+//!   kind/status outside the declared sets, or a mismatched digest MUST be
+//!   refused.
 //!
 //! ## Limits
 //!
-//! - The projection is the selected path, not alternatives; the filesystem receives only the resolved artefact.
+//! - The projection is the selected path, not alternatives; the filesystem
+//!   receives only the resolved artefact.
 //! - `S2::Reflow` recomputes when a rail or template step changes.
 
 Family! {
@@ -98,6 +104,7 @@ Family! {
 		for Rail in &Each.Rails {
 			S!(Guard(
 				Rail.contains('='),
+
 				format!(
 					"flow projection `{}` rail `{Rail}` is not Rail=State",
 

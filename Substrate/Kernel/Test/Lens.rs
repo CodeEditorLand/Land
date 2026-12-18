@@ -18,11 +18,7 @@ fn Age_Lens() -> Lens<Person, u8> {
 
 #[test]
 fn get_reads_the_part_without_mutating() {
-	let Who = Person {
-		Name:String::from("Ada"),
-
-		Age:36,
-	};
+	let Who = Person { Name:String::from("Ada"), Age:36 };
 
 	let Name = Name_Lens();
 
@@ -33,11 +29,7 @@ fn get_reads_the_part_without_mutating() {
 
 #[test]
 fn set_writes_the_part() {
-	let mut Who = Person {
-		Name:String::from("Ada"),
-
-		Age:36,
-	};
+	let mut Who = Person { Name:String::from("Ada"), Age:36 };
 
 	let Name = Name_Lens();
 
@@ -50,11 +42,7 @@ fn set_writes_the_part() {
 
 #[test]
 fn modify_reads_then_writes() {
-	let mut Who = Person {
-		Name:String::from("Ada"),
-
-		Age:36,
-	};
+	let mut Who = Person { Name:String::from("Ada"), Age:36 };
 
 	let Age = Age_Lens();
 
@@ -65,11 +53,7 @@ fn modify_reads_then_writes() {
 
 #[test]
 fn lens_is_copy_and_keeps_its_pair() {
-	let mut Who = Person {
-		Name:String::from("Ada"),
-
-		Age:36,
-	};
+	let mut Who = Person { Name:String::from("Ada"), Age:36 };
 
 	let Age = Age_Lens();
 
