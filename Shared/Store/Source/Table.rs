@@ -427,6 +427,10 @@ pub const Host_Substitution:TableDefinition<
 	&'static [u8],
 > = TableDefinition::new("Host_Substitution");
 
+/// One host template: a host's implementation of a contract as a template.
+pub const HostTemplate:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("HostTemplate");
+
 /// One surface provider: plane, channel, method, kind, handler and state.
 pub const Provider:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Provider");

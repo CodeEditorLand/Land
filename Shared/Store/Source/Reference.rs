@@ -290,4 +290,9 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"S2Link",
 		"store-internal; an edge between a file/artifact cell and a shape/flow",
 	),
+	(
+		"HostTemplate",
+		"store-internal; a host implementation of a contract as a reversible \
+		 template",
+	),
 ];

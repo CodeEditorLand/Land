@@ -134,7 +134,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_View_Reads_A_Family", "Shared/Store::View", &["View"], "every view reads only tables that families own"),
 
-		("Every_Projection_Matches_A_View", "Shared/Store::View", &["View", "Model"], "every view whose output is a Model projection has that file"),
+		("Every_Projection_Matches_A_View", "Shared/Store::View", &["View", "Family"], "every `Store/<Title>` view names a projected family and outputs `<Title>.md`"),
 
 		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived)"),
 
@@ -387,9 +387,14 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Known_Families:Vec<&str> =
 		crate::Family::All().iter().map(|Each| Each.Name).collect();
 
-	let Model_Root = crate::Address::Root(Store)
-		.ok()
-		.map(|Root| Root.join("Shared/Store/Model"));
+	// Views derived from public families name their projection consistently:
+	// `Id` `Store/<Title>` and `Output` `<Title>.md` for a family that
+	// declares a projection.
+	let Projected:Vec<&str> = crate::Family::Public()
+		.iter()
+		.filter(|Each| Each.Projection.is_some())
+		.map(|Each| Each.Title)
+		.collect();
 
 	for Each in crate::View::Read(Store).unwrap_or_default() {
 		for Read in &Each.Reads {
@@ -406,19 +411,20 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			}
 		}
 
-		if Each.Output.ends_with(".md") {
-			if let Some(Model_Root) = &Model_Root {
-				if !Model_Root.join(&Each.Output).is_file() {
-					Out.push(One(
-						"Every_Projection_Matches_A_View",
-						&Each.Id,
-						"Error",
-						&format!(
-							"view `{}` outputs `{}` but Model/{} is missing",
-							Each.Id, Each.Output, Each.Output
-						),
-					));
-				}
+		if let Some(Title) = Each.Id.strip_prefix("Store/") {
+			if !Projected.contains(&Title)
+				|| Each.Output != format!("{Title}.md")
+			{
+				Out.push(One(
+					"Every_Projection_Matches_A_View",
+					&Each.Id,
+					"Error",
+					&format!(
+						"view `{}` outputs `{}` but no projected family \
+						 `{Title}` matches",
+						Each.Id, Each.Output
+					),
+				));
 			}
 		}
 	}

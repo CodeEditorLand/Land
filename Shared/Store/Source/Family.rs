@@ -802,6 +802,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::S2Sequence::Descriptor(),
 		crate::S2Flow::Descriptor(),
 		crate::S2Link::Descriptor(),
+		crate::HostTemplate::Descriptor(),
 	]
 }
 

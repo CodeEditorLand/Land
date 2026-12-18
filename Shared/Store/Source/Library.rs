@@ -281,3 +281,5 @@ pub mod S2Link;
 pub mod Join;
 
 pub mod S2Reflow;
+
+pub mod HostTemplate;
