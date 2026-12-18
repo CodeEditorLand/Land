@@ -399,3 +399,11 @@ pub const Mechanism:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One inventory surface: plane, mechanism, key, provider, source, status.
 pub const Surface:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Surface");
+
+/// One rail rule: target rail derived from input rails by kind.
+pub const Rule:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Rule");
+
+/// One telemetry point gated by a rail: template, point, tag, rail.
+pub const Probe:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Probe");

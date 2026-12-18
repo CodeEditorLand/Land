@@ -244,4 +244,6 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"Surface",
 		"store-internal; one inventory surface derived from a mechanism",
 	),
+	("Rule", "store-internal; a rail derived from other rails by a rule"),
+	("Probe", "store-internal; a telemetry point gated by a rail"),
 ];

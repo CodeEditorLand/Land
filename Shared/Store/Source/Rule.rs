@@ -19,8 +19,8 @@
 //! ## What it refuses
 //!
 //! - A rule without an id, target, kind or input.
-//! - A kind outside `All`, `Any`, `Not`, `Implies`, `Unless`, or a wrong
-//!   arity for the kind.
+//! - A kind outside `All`, `Any`, `Not`, `Implies`, `Unless`, or a wrong arity
+//!   for the kind.
 //! - A digest that does not match the row.
 //! - An absent input rail, or a fixed point not reached within the budget.
 
@@ -78,11 +78,17 @@ Family! {
 		}
 
 		let Needed = match Each.Kind.as_str() {
-			"All" | "Any" => Each.Inputs.len().max(1),
+			"All" | "Any" => {
+				if Each.Inputs.len() < 1 {
+					return Err(format!("rule `{}` names no input rail", Each.Id));
+				}
 
-			"Not" => 1,
+				None
+			},
 
-			"Implies" | "Unless" => 2,
+			"Not" => Some(1),
+
+			"Implies" | "Unless" => Some(2),
 
 			Other => {
 				return Err(format!(
@@ -93,14 +99,16 @@ Family! {
 			},
 		};
 
-		if Each.Inputs.len() < Needed {
-			return Err(format!(
-				"rule `{}` kind `{}` needs {Needed} input(s), got {}",
+		if let Some(Needed) = Needed {
+			if Each.Inputs.len() != Needed {
+				return Err(format!(
+					"rule `{}` kind `{}` needs {Needed} input(s), got {}",
 
-				Each.Id,
-				Each.Kind,
-				Each.Inputs.len()
-			));
+					Each.Id,
+					Each.Kind,
+					Each.Inputs.len()
+				));
+			}
 		}
 
 		let Computed = Digest_For(Each);
@@ -142,7 +150,6 @@ pub fn Evaluate(
 		let Some(Value) = States.get(Input) else {
 			return Err(format!(
 				"rule `{}` names absent rail `{Input}` (Unknown refuses)",
-
 				One.Id
 			));
 		};
@@ -161,9 +168,7 @@ pub fn Evaluate(
 
 		"Unless" => Ok(Values[0] && !Values[1]),
 
-		Other => {
-			Err(format!("rule `{}` has unknown kind `{Other}`", One.Id))
-		},
+		Other => Err(format!("rule `{}` has unknown kind `{Other}`", One.Id)),
 	}
 }
 
@@ -205,7 +210,8 @@ pub fn Apply(
 
 			let Seq = Previous.map(|Each| Each.Seq + 1).unwrap_or(1);
 
-			let Digest = crate::Model::Digest_Of(&format!("{}|{State}", One.Target));
+			let Digest =
+				crate::Model::Digest_Of(&format!("{}|{State}", One.Target));
 
 			match Rails.iter_mut().find(|Each| Each.Id == One.Target) {
 				Some(Each) => {
@@ -253,7 +259,5 @@ pub fn Apply(
 		}
 	}
 
-	Err(format!(
-		"rule fixed point not reached within {Budget} pass(es)"
-	))
+	Err(format!("rule fixed point not reached within {Budget} pass(es)"))
 }

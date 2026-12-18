@@ -1,0 +1,187 @@
+//! Rule and Probe validation, the rule fold to a fixed point, and the store
+//! round-trip.
+
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
+
+use std::path::Path;
+
+use Store::{Probe, Rail, Rule};
+
+fn Rule_Row(Id:&str, Target:&str, Kind:&str, Inputs:&[&str]) -> Rule::Type {
+	let mut Each = Rule::Type {
+		Id:String::from(Id),
+
+		Target:String::from(Target),
+
+		Kind:String::from(Kind),
+
+		Inputs:Inputs.iter().map(|Each| String::from(*Each)).collect(),
+
+		Derivation:String::from("test"),
+
+		Digest:String::new(),
+	};
+
+	Each.Digest = Rule::Digest_For(&Each);
+
+	Each
+}
+
+fn Rail_Row(Id:&str, State:&str) -> Rail::Type {
+	Rail::Type {
+		Id:String::from(Id),
+
+		State:String::from(State),
+
+		Seq:1,
+
+		Digest:String::from("seed"),
+	}
+}
+
+#[test]
+fn A_Complete_Rule_Is_Accepted() {
+	let Each = Rule_Row(
+		"Telemetry.Marks",
+		"Rail/Feature/Telemetry.Marks",
+		"Any",
+		&["Rail/Dev.Telemetry", "Rail/Profile/Debug"],
+	);
+
+	assert!(Rule::Validate(Path::new(""), &Each).is_ok());
+}
+
+#[test]
+fn A_Tampered_Digest_Is_Refused() {
+	let mut Each = Rule_Row("R", "Rail/T", "Not", &["Rail/A"]);
+
+	Each.Digest = String::from("0000");
+
+	assert!(Rule::Validate(Path::new(""), &Each).is_err());
+}
+
+#[test]
+fn Unknown_Kind_And_Wrong_Arity_Are_Refused() {
+	let Each = Rule_Row("R", "Rail/T", "Maybe", &["Rail/A"]);
+
+	assert!(Rule::Validate(Path::new(""), &Each).is_err());
+
+	let Each = Rule_Row("R", "Rail/T", "Not", &["Rail/A", "Rail/B"]);
+
+	assert!(Rule::Validate(Path::new(""), &Each).is_err());
+
+	let Each = Rule_Row("R", "Rail/T", "Implies", &["Rail/A"]);
+
+	assert!(Rule::Validate(Path::new(""), &Each).is_err());
+
+	let Each = Rule_Row("R", "Rail/T", "All", &[]);
+
+	assert!(Rule::Validate(Path::new(""), &Each).is_err());
+}
+
+#[test]
+fn Apply_Derives_Every_Kind_And_Is_Idempotent() {
+	let Existing = vec![Rail_Row("Rail/A", "On"), Rail_Row("Rail/B", "Off")];
+
+	let Rules = vec![
+		Rule_Row("All", "Rail/All", "All", &["Rail/A", "Rail/B"]),
+		Rule_Row("Any", "Rail/Any", "Any", &["Rail/A", "Rail/B"]),
+		Rule_Row("Not", "Rail/Not", "Not", &["Rail/B"]),
+		Rule_Row("Implies", "Rail/Implies", "Implies", &["Rail/A", "Rail/B"]),
+		Rule_Row("Unless", "Rail/Unless", "Unless", &["Rail/A", "Rail/B"]),
+	];
+
+	let (Rails, Touches) = Rule::Apply(&Existing, &Rules, 4).expect("folds");
+
+	let State = |Id:&str| {
+		Rails.iter().find(|Each| Each.Id == Id).map(|Each| Each.State.clone())
+	};
+
+	assert_eq!(State("Rail/All").as_deref(), Some("Off"));
+
+	assert_eq!(State("Rail/Any").as_deref(), Some("On"));
+
+	assert_eq!(State("Rail/Not").as_deref(), Some("On"));
+
+	assert_eq!(State("Rail/Implies").as_deref(), Some("Off"));
+
+	assert_eq!(State("Rail/Unless").as_deref(), Some("On"));
+
+	assert_eq!(Touches.len(), 5, "five derived rails changed");
+
+	let (Again, Second) = Rule::Apply(&Rails, &Rules, 4).expect("refolds");
+
+	assert!(Second.is_empty(), "a second run changes nothing");
+
+	assert_eq!(Again.len(), Rails.len());
+
+	for (A, B) in Again.iter().zip(Rails.iter()) {
+		assert_eq!(A.Digest, B.Digest, "same state, same digest");
+	}
+}
+
+#[test]
+fn An_Absent_Input_Refuses_By_Name() {
+	let Rules = vec![Rule_Row("R", "Rail/T", "Any", &["Rail/Missing"])];
+
+	let Error = Rule::Apply(&[], &Rules, 4).expect_err("absent rail refuses");
+
+	assert!(
+		Error.contains("Rail/Missing"),
+		"the refusal names the absent rail: {Error}"
+	);
+}
+
+#[test]
+fn A_Cycle_Is_Refused_By_The_Budget() {
+	let Existing = vec![Rail_Row("Rail/A", "On")];
+
+	let Rules = vec![Rule_Row("Flip", "Rail/A", "Not", &["Rail/A"])];
+
+	let Error = Rule::Apply(&Existing, &Rules, 4).expect_err("cycle refuses");
+
+	assert!(
+		Error.contains("fixed point"),
+		"the refusal names the fixed point: {Error}"
+	);
+}
+
+#[test]
+fn Probe_Rows_Validate_And_Round_Trip() {
+	let Each = Probe::Type {
+		Id:String::from("Boot.Advance.Sent"),
+
+		Template:String::from("ControlFlow/Boot.Advance"),
+
+		Point:String::from("sent"),
+
+		Tag:String::from("land:wb:phase:{Phase}:sent"),
+
+		Rail:String::from("Rail/Feature/Telemetry.Marks"),
+	};
+
+	assert!(Probe::Validate(Path::new(""), &Each).is_ok());
+
+	let mut Bad = Each.clone();
+
+	Bad.Tag.clear();
+
+	assert!(Probe::Validate(Path::new(""), &Bad).is_err());
+
+	let At = std::env::temp_dir()
+		.join(format!("store-rule-{}.redb", std::process::id()));
+
+	let _ = std::fs::remove_file(&At);
+
+	let Rule_Row = Rule_Row("Not", "Rail/Not", "Not", &["Rail/B"]);
+
+	Rule::Write(&At, &[Rule_Row]).expect("writes rules");
+
+	Probe::Write(&At, &[Each]).expect("writes probes");
+
+	assert_eq!(Rule::Read(&At).expect("reads rules").len(), 1);
+
+	assert_eq!(Probe::Read(&At).expect("reads probes").len(), 1);
+
+	let _ = std::fs::remove_file(&At);
+}

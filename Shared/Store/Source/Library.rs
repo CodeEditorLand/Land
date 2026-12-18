@@ -241,3 +241,7 @@ pub mod Transitions;
 pub mod Mechanism;
 
 pub mod Surface;
+
+pub mod Rule;
+
+pub mod Probe;

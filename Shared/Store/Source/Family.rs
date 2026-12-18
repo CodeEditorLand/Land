@@ -765,6 +765,8 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Consumer::Descriptor(),
 		crate::Mechanism::Descriptor(),
 		crate::Surface::Descriptor(),
+		crate::Rule::Descriptor(),
+		crate::Probe::Descriptor(),
 	]
 }
 

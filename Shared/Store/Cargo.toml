@@ -182,6 +182,10 @@ path = "Test/ProducedBy.rs"
 name = "Surface"
 path = "Test/Surface.rs"
 
+[[test]]
+name = "Rule"
+path = "Test/Rule.rs"
+
 # The tool a shell build calls: a non-Rust Element can publish through it, which is
 # what keeps the daisy chain from stopping at the first pnpm-driven Element.
 [[bin]]
