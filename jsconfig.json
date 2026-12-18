@@ -12,9 +12,6 @@
 	"files": [],
 	"references": [
 		{
-			"path": "./Element/Output"
-		},
-		{
 			"path": "./Element/Cocoon"
 		},
 		{
