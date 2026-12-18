@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Connective` MUST re-export the graph (`Node`/`Edge`/`Connection`/`Connective`/`Port`) from `Compositional::Graph`, the regime/build modules from `Compositional` and `Activation` from `Operational`.
+//! - `Connective` MUST re-export the graph (`Node`/`Edge`/`Connection`/`Connective`/`Port`) from `Compositional::Graph`, the regime/build modules and exported macros from `Compositional`, and `Activation` from `Operational`.
 //! - Callers MAY keep using `Connective::*`; the owners are `Compositional` and `Operational`.
 //!
 //! ## Limits
