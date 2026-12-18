@@ -3,7 +3,7 @@
 # Store - Menus
 
 revision: `working-tree`
-digest: `b18609e8882e9233acfe5f07052dc90c2d6715b6f4a84833cf0d60a3b40d7dc4`
+digest: `f8d88cdf8bd8d30ad86235496f59211923e527228d19c4cc1539ca426b029dad`
 
 | Command | Group | When | Module | Line |
 |---|---|---|---|---:|
@@ -16,7 +16,9 @@ digest: `b18609e8882e9233acfe5f07052dc90c2d6715b6f4a84833cf0d60a3b40d7dc4`
 | `AutomationsModalCommands.openLatestSession` | `navigation` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`modalEnabled,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`AutomationModalRowHasLatestSessionContext,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`AutomationModalMenuInPanelContext.negate()`<br>`)` | `vs/sessions/contrib/automations/browser/automationsModalActions.ts` | 156 |
 | `AutomationsModalCommands.run` | `navigation` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`modalEnabled,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`AutomationModalMenuInPanelContext.negate()`<br>`)` | `vs/sessions/contrib/automations/browser/automationsModalActions.ts` | 151 |
 | `action.item` | `4_externally_contributed` | - | `vs/workbench/contrib/chat/browser/chatSessions/chatSessions.contribution.ts` | 684 |
+| `addFileTabAction` | `navigation` | - | `vs/sessions/contrib/editor/test/browser/editorHeader.fixture.ts` | 82 |
 | `command` | - | `command.precondition` | `vs/platform/actions/common/actions.ts` | 854 |
+| `command` | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 583 |
 | `command` | - | `ContextKeyExpr.equals(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`'config.window.nativeTabs',`<br>&nbsp;&nbsp;&nbsp;&nbsp;`true`<br>`)` | `vs/workbench/electron-browser/desktop.contribution.ts` | 105 |
 | `command` | `SessionCanvasMenuGroup.Available` | `when` | `vs/sessions/contrib/canvases/browser/windowCanvases.contribution.ts` | 72 |
 | `command` | `navigation` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ChatContextKeys.enabled,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ContextKeyExpr.equals(`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`'view',`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ChatViewId`<br>&nbsp;&nbsp;&nbsp;&nbsp;`),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`IsSessionsWindowContext.negate(),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ChatCustomizationsInChatInputContext.negate(),`<br>`)` | `vs/workbench/contrib/chat/browser/aiCustomization/chatCustomizations.contribution.ts` | 73 |
@@ -28,19 +30,27 @@ digest: `b18609e8882e9233acfe5f07052dc90c2d6715b6f4a84833cf0d60a3b40d7dc4`
 | `copyPathCommand` | `6_copypath` | `ResourceContextKey.IsFileSystemResource` | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 623 |
 | `copyRelativePathCommand` | `1_cutcopypaste` | `ResourceContextKey.IsFileSystemResource` | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 345 |
 | `copyRelativePathCommand` | `6_copypath` | `ResourceContextKey.IsFileSystemResource` | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 630 |
+| `descriptor` | `navigation` | `descriptor.menu[0].when` | `vs/workbench/contrib/chat/test/browser/widget/input/modePickerActionItem.test.ts` | 96 |
+| `hideEditorAction` | `navigation` | - | `vs/sessions/contrib/editor/test/browser/editorHeader.fixture.ts` | 77 |
 | `hidePanelCommand` | `SessionActivityBarGroup.Panel` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`sessionActivityBarPanelWhen,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`PanelVisibleContext`<br>`)` | `vs/sessions/browser/layoutActions.ts` | 449 |
 | `hidePanelCommand` | `navigation` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`titleBarPanelWhen,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`PanelVisibleContext`<br>`)` | `vs/sessions/browser/layoutActions.ts` | 435 |
 | `legacyAction.desc` | - | `copilotCliUnavailable` | `vs/workbench/contrib/terminal/electron-browser/terminalInstallActions.ts` | 161 |
+| `newTabButtonAction` | `navigation` | - | `vs/workbench/test/browser/componentFixtures/editor/tabs.fixture.ts` | 820 |
 | `openToSideCommand` | `navigation` | `isFileOrUntitledResourceContextKey` | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 316 |
+| `primaryAction` | `navigation` | - | `vs/sessions/contrib/editor/test/browser/editorHeader.fixture.ts` | 60 |
 | `reportIssue` | - | - | `vs/workbench/contrib/issue/common/issue.contribution.ts` | 121 |
 | `resizeAllDiffsTogether` | `1_diff` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`desktopMultiDiffEditorTitle,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`MainEditorAreaVisibleContext,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`notInlineDiffView`<br>`)` | `vs/workbench/contrib/sessionChanges/browser/changesEditorActions.ts` | 254 |
 | `resizeAllDiffsTogether` | `secondary/1_diff` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`changesEditorHeaderVisible,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`notInlineDiffView`<br>`)` | `vs/workbench/contrib/sessionChanges/browser/changesEditorActions.ts` | 260 |
 | `revealInFilesViewCommand` | `group` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`when,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`IsSessionsWindowContext`<br>`)` | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 178 |
 | `revealInOsCommand` | `navigation` | `REVEAL_IN_OS_WHEN_CONTEXT` | `vs/workbench/contrib/files/electron-browser/fileActions.contribution.ts` | 69 |
 | `revealInSideBarCommand` | `group` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`when,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`IsSessionsWindowContext.negate()`<br>`)` | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 177 |
+| `secondaryAction` | `1_diff` | - | `vs/sessions/contrib/editor/test/browser/editorHeader.fixture.ts` | 64 |
+| `secondaryAction` | `secondary` | - | `vs/sessions/contrib/editor/test/browser/editorHeader.fixture.ts` | 87 |
+| `secondaryOverflowAction` | `secondary/2_viewMode` | - | `vs/sessions/contrib/editor/test/browser/editorHeader.fixture.ts` | 68 |
 | `selectForCompareCommand` | `3_compare` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ResourceContextKey.HasResource,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`isFileOrUntitledResourceContextKey,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`WorkbenchListDoubleSelection.toNegated()`<br>`)` | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 433 |
 | `showPanelCommand` | `SessionActivityBarGroup.Panel` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`sessionActivityBarPanelWhen,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`PanelVisibleContext.toNegated()`<br>`)` | `vs/sessions/browser/layoutActions.ts` | 442 |
 | `showPanelCommand` | `navigation` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`titleBarPanelWhen,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`PanelVisibleContext.toNegated()`<br>`)` | `vs/sessions/browser/layoutActions.ts` | 428 |
+| `toggleDetailsAction` | `navigation` | - | `vs/sessions/contrib/editor/test/browser/editorHeader.fixture.ts` | 72 |
 | `toggleSessionActivityBarCommand` | `zz_view` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`toggleSessionActivityBarWhen,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ChatContextKeys.contextMenuIsBackground`<br>`)` | `vs/sessions/contrib/chat/browser/chat.contribution.ts` | 326 |
 | { id: 'sessionsViewPane.noApplicationFilters', title: emptySourcesTitle, precondition: ContextKeyExpr.false(), } | `3_applications` | - | `vs/workbench/contrib/sessions/browser/views/sessionsView.ts` | 1360 |
 | { id: RemoteStatusIndicator.CLOSE_REMOTE_COMMAND_ID, title: nls.localize({ key: 'miCloseRemote', comment: ['&& denotes a mnemonic'] }, "Close Re&&mote Connection") } | `6_close` | `IsSessionsWindowContext.negate()` | `vs/workbench/contrib/remote/browser/remoteIndicator.ts` | 222 |
@@ -146,12 +156,15 @@ digest: `b18609e8882e9233acfe5f07052dc90c2d6715b6f4a84833cf0d60a3b40d7dc4`
 | { id: 'update.showUpdateReleaseNotes', title: nls.localize('showUpdateReleaseNotes', "Show Update Release Notes") } | `7_update` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`CONTEXT_UPDATE_STATE.isEqualTo(`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`StateType.Ready`<br>&nbsp;&nbsp;&nbsp;&nbsp;`),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`MAJOR_MINOR_UPDATE_AVAILABLE`<br>`)` | `vs/workbench/contrib/update/browser/update.ts` | 351 |
 | { id: UPDATE_TITLE_BAR_ACTION_ID, title: localize('updateIndicatorTitleBarAction', 'Update'), } | - | `getAdditionalUpdateTitleBarMenuWhen(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`item.when`<br>`)` | `vs/workbench/contrib/update/browser/updateTitleBarEntry.ts` | 135 |
 | { id: WorkspaceSettingsAvailabilityContribution.COMMAND_ID, title: OPEN_USER_SETTINGS_UI_TITLE, icon: preferencesOpenSettingsIcon } | `navigation` | `when` | `vs/workbench/contrib/preferences/browser/workspaceSettingsAvailability.ts` | 73 |
+| { id: \`hidden${i}\`, get title() { hiddenTitleReads++; return \`Hidden ${i}\`; }, } | - | `when` | `vs/platform/actions/test/common/menuService.test.ts` | 58 |
 | { ...legacyAction.desc, title: localize2('installWithCopilot', "Install '{0}' and optionally 'copilot' commands in PATH", product.applicationName) } | - | `copilotCliAvailable` | `vs/workbench/contrib/terminal/electron-browser/terminalInstallActions.ts` | 154 |
 | { id, category: PROFILES_CATEGORY, title: localize2('open', "Open {0} Profile", profile.name), precondition } | - | - | `vs/workbench/contrib/userDataProfile/browser/userDataProfile.ts` | 311 |
 | { id, title } | `2_configuration` | `TaskExecutionSupportedContext` | `vs/workbench/contrib/tasks/browser/task.contribution.ts` | 367 |
 | { id, title: localize('sign in accounts', "Sign in to Sync Settings (1)"), } | `1_settings` | `when` | `vs/workbench/contrib/userDataSync/browser/userDataSync.ts` | 874 |
 | { id, title: localize2('export profile in share', "Export Profile ({0})...", that.userDataProfileService.currentProfile.name), } | - | - | `vs/workbench/contrib/userDataProfile/browser/userDataProfile.ts` | 426 |
 | { id, title: nls.localize('keyboardShortcuts', "Keyboard Shortcuts"), } | `2_configuration` | - | `vs/workbench/contrib/preferences/browser/preferences.contribution.ts` | 917 |
+| { id: 'command', title: 'Command', precondition: ContextKeyExpr.has('enabled'), toggled: { condition: ContextKeyExpr.has('toggled'), title: 'Toggled' }, } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 422 |
+| { id: 'test.extensionContributedAction', title: 'Extension Action', } | - | - | `vs/workbench/contrib/chat/test/browser/aiCustomization/aiCustomizationManagement.contribution.test.ts` | 371 |
 | { id: 'workbench.extensions.installMissingDependencies', category: localize('extensions', "Extensions"), title: localize('auto install missing deps', "Install Missing Dependencies") } | - | - | `vs/workbench/contrib/extensions/browser/extensionsDependencyChecker.ts` | 32 |
 | { id: 'workbench.profiles.actions.manageProfiles', category: Categories.Preferences, title: localize2('open profiles', "Open Profiles (UI)"), } | - | - | `vs/workbench/contrib/userDataProfile/browser/userDataProfile.ts` | 396 |
 | { id: 'workbench.userDataSync.actions.help', title: Categories.Help.value } | `1_help` | `ContextKeyExpr.equals(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`'viewContainer',`<br>&nbsp;&nbsp;&nbsp;&nbsp;`SYNC_VIEW_CONTAINER_ID`<br>`)` | `vs/workbench/contrib/userDataSync/browser/userDataSync.ts` | 1140 |
@@ -190,6 +203,8 @@ digest: `b18609e8882e9233acfe5f07052dc90c2d6715b6f4a84833cf0d60a3b40d7dc4`
 | { id: DIFF_SWAP_SIDES, title: localize2('swapDiffSides', "Swap Left and Right Editor Side"), category: localize('compare', "Compare") } | - | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`TextCompareEditorActiveContext,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ActiveCompareEditorCanSwapContext`<br>`)` | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 155 |
 | { id: GOTO_NEXT_CHANGE, title: localize2('compare.nextChange', 'Go to Next Change'), } | - | - | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 54 |
 | { id: GOTO_PREVIOUS_CHANGE, title: localize2('compare.previousChange', 'Go to Previous Change'), } | - | - | `vs/workbench/browser/parts/editor/diffEditorCommands.ts` | 69 |
+| { id: NEW_UNTITLED_FILE_COMMAND_ID, title: 'New File', icon: Codicon.newFile, } | `navigation` | - | `vs/sessions/contrib/editor/test/browser/editor.contribution.test.ts` | 113 |
+| { id: NEW_UNTITLED_FILE_COMMAND_ID, title: 'New File', icon: Codicon.newFile, } | `navigation` | - | `vs/sessions/contrib/editor/test/electron-browser/emptyStates.fixture.ts` | 111 |
 | { id: PasteAction.id, title: nls.localize('paste', "Paste"), } | `5_cutcopypaste` | `ContextKeyExpr.not(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`PreventDefaultContextMenuItemsContextKeyName`<br>`)` | `vs/workbench/contrib/webview/browser/webview.contribution.ts` | 80 |
 | { id: SET_DIFF_VIEW_MODE_AUTOMATIC, title, toggled: ContextKeyExpr.and( ContextKeyExpr.equals('config.diffEditor.renderSideBySide', true), ContextKeyExpr.equals('config.diffEditor.useInlineViewWhenSpaceIsLimited', true), EditorContextKeys.diffEditorTemporaryInlineMode.toNegated(), ), } | `1_view` | `when` | `vs/workbench/browser/parts/editor/editor.contribution.ts` | 488 |
 | { id: SET_DIFF_VIEW_MODE_AUTOMATIC, title, toggled: ContextKeyExpr.and( SessionsDiffViewModeContext.isEqualTo('automatic'), EditorContextKeys.diffEditorTemporaryInlineMode.toNegated(), ), } | `1_view` | `when` | `vs/workbench/contrib/sessionChanges/browser/changesEditorActions.ts` | 385 |
@@ -381,16 +396,85 @@ digest: `b18609e8882e9233acfe5f07052dc90c2d6715b6f4a84833cf0d60a3b40d7dc4`
 | { ...command, title: menuTitle } | `navigation` | `available` | `vs/workbench/contrib/sessions/browser/chatView/chatViewShowChatInActions.ts` | 67 |
 | { ...item.command, icon: item.icon } | `navigation` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`inChatView,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ChatContextKeys.agentSessionsViewerOrientation.isEqualTo(`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`item.orientation`<br>&nbsp;&nbsp;&nbsp;&nbsp;`),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ChatContextKeys.agentSessionsViewerPosition.isEqualTo(`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`item.position`<br>&nbsp;&nbsp;&nbsp;&nbsp;`)`<br>`)` | `vs/workbench/contrib/sessions/browser/chatView/chatViewSessionsList.contribution.ts` | 227 |
 | { id, title, icon } | `navigation` | `ContextKeyExpr.equals(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`CONFLICT_RESOLUTION_CONTEXT,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`true`<br>`)` | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 211 |
+| { id, title, icon } | `navigation` | - | `vs/workbench/test/browser/parts/auxiliaryBarTestUtils.ts` | 55 |
 | { id, title, icon, precondition } | `inline` | `when` | `vs/workbench/contrib/debug/browser/callStackView.ts` | 1162 |
 | { id, title, precondition } | `group` | `when` | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 193 |
 | { id, title, toggled: key } | `group` | `CHAT_DEBUG_FILTER_ACTIVE` | `vs/workbench/contrib/chat/browser/chatDebug/chatDebugFilters.ts` | 137 |
+| { id, title: id } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 552 |
+| { id, title: id } | `navigation` | - | `vs/workbench/contrib/chat/test/browser/widget/input/modePickerActionItem.test.ts` | 98 |
 | { id, title: this.nativeContextMenu ? layout.name : unmnemonicLabel(layout.name), toggled: ActiveNamedLayoutContext.isEqualTo(layout.id) } | `NamedLayoutsMenuGroup.Layouts` | - | `vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution.ts` | 198 |
 | { id, title: titles[index], icon: Codicon.commentDiscussion, toggled: ContextKeyExpr.and(MainEditorAreaVisibleContext, ContextKeyExpr.equals(ActiveSideChatTabContext.key, resource.toString())) } | `navigation` | - | `vs/sessions/contrib/chat/browser/sideChatActivityBar.contribution.ts` | 100 |
+| { id: 'a', title: 'A' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 70 |
+| { id: 'a', title: 'Explicit' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 759 |
+| { id: 'a', title: 'aaa' } | `Hello` | - | `vs/platform/actions/test/common/menuService.test.ts` | 659 |
+| { id: 'a', title: 'aaa' } | `navigation` | - | `vs/platform/actions/test/common/menuService.test.ts` | 727 |
+| { id: 'b', title: 'B' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 145 |
+| { id: 'b', title: 'fff' } | `Hello` | - | `vs/platform/actions/test/common/menuService.test.ts` | 664 |
+| { id: 'b', title: 'fff' } | `navigation` | - | `vs/platform/actions/test/common/menuService.test.ts` | 733 |
+| { id: 'c', title: 'zzz' } | `Hello` | - | `vs/platform/actions/test/common/menuService.test.ts` | 669 |
+| { id: 'c', title: 'zzz' } | `navigation` | - | `vs/platform/actions/test/common/menuService.test.ts` | 739 |
+| { id: 'child', title: 'Child' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 204 |
+| { id: 'command', title: 'Command' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 484 |
+| { id: 'command', title: 'Long title', shortTitle: 'Short' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 453 |
+| { id: 'create', title: 'Create a Canvas' } | `3_discover` | - | `vs/platform/actions/test/common/menuService.test.ts` | 276 |
+| { id: 'd', title: 'yyy' } | `Hello` | - | `vs/platform/actions/test/common/menuService.test.ts` | 705 |
+| { id: 'defaultHidden', title: 'Default Hidden' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 537 |
 | { id: 'editor.action.openLink', title: localize2('openLink', "Open Link") } | - | `ChatContextKeys.enabled` | `vs/workbench/contrib/chat/browser/widget/input/editor/chatInputSessionLinkProvider.ts` | 209 |
+| { id: 'file', title: 'File' } | - | `ContextKeyExpr.equals(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`'viewItem',`<br>&nbsp;&nbsp;&nbsp;&nbsp;`'file'`<br>`)` | `vs/platform/actions/test/common/menuService.test.ts` | 92 |
+| { id: 'five', title: 'FOO' } | `navigation` | - | `vs/platform/actions/test/common/menuService.test.ts` | 640 |
+| { id: 'fixed', title: 'A' } | `1_first` | - | `vs/platform/actions/test/common/menuService.test.ts` | 369 |
+| { id: 'fixed', title: 'B' } | `primary` | - | `vs/platform/actions/test/common/menuService.test.ts` | 304 |
+| { id: 'folder', title: 'Folder' } | - | `ContextKeyExpr.equals(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`'viewItem',`<br>&nbsp;&nbsp;&nbsp;&nbsp;`'folder'`<br>`)` | `vs/platform/actions/test/common/menuService.test.ts` | 96 |
+| { id: 'four', title: 'FOO' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 635 |
+| { id: 'hiddenByDefault', title: 'Hidden By Default' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 597 |
+| { id: 'inlineChat.accept', title: 'Accept' } | `navigation` | - | `vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | 151 |
+| { id: 'inlineChat.discard', title: 'Discard' } | `navigation` | - | `vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | 155 |
+| { id: 'last', title: 'C' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 370 |
+| { id: 'managementModalFixture.browse', title: 'Browse Marketplace' } | `navigation` | - | `vs/workbench/test/browser/componentFixtures/managementModal.fixture.ts` | 70 |
+| { id: 'managementModalFixture.createSkill', title: 'Create Skill' } | `navigation` | - | `vs/workbench/test/browser/componentFixtures/managementModal.fixture.ts` | 71 |
+| { id: 'nested', title: 'Nested' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 175 |
+| { id: 'one', title: 'FOO' } | `0_hello` | - | `vs/platform/actions/test/common/menuService.test.ts` | 620 |
+| { id: 'registryLeakCheck.test.command', title: 'Command' } | - | - | `vs/platform/actions/test/common/registryLeakCheck.test.ts` | 86 |
+| { id: 'sessions.test.apply', title: 'Apply' } | - | - | `vs/sessions/contrib/sessions/test/browser/sessionsViewMenu.test.ts` | 1237 |
+| { id: 'sessions.test.open', title: 'Open' } | `navigation` | - | `vs/sessions/contrib/sessions/test/browser/sessionsViewMenu.test.ts` | 1231 |
 | { id: 'sessionsViewPane.find', title: localize2('find', "Find Session"), icon: Codicon.search } | `navigation` | `titleContext` | `vs/workbench/contrib/sessions/browser/views/sessionsListActions.ts` | 1150 |
+| { id: 'test.anotherNotebookSource', title: 'Another Kernel' } | - | - | `vs/workbench/contrib/notebook/test/browser/notebookKernelSource.test.ts` | 111 |
+| { id: 'test.automation.agent', title: 'Agent' } | `navigation` | - | `vs/sessions/contrib/automations/test/browser/automationDialog.test.ts` | 3749 |
+| { id: 'test.automation.executionMode', title: 'Interactive' } | `navigation` | - | `vs/sessions/contrib/automations/test/browser/automationDialog.test.ts` | 3753 |
+| { id: 'test.browser', title: 'Browser' } | `navigation` | - | `vs/workbench/test/browser/parts/sessions/emptyEditorGroupAddTab.test.ts` | 41 |
+| { id: 'test.close', title: 'Hide Secondary Side Bar', icon: Codicon.close } | `navigation` | - | `vs/workbench/test/browser/parts/auxiliaryBarPart.test.ts` | 111 |
+| { id: 'test.core.editorTitleAction', title: 'Core Action' } | `navigation` | - | `vs/sessions/test/browser/editorTitleMenuBridge.test.ts` | 43 |
+| { id: 'test.editorHeader.action', title: 'Header Action' } | `navigation` | `ContextKeyExpr.has(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`'test.editorHeader.hasActions'`<br>`)` | `vs/workbench/test/browser/parts/editor/editorHeaderControl.test.ts` | 50 |
+| { id: 'test.ext.disabledLayout', title: 'Extension Action', source: { id: 'pub.ext', title: 'My Extension' } } | `navigation` | - | `vs/sessions/test/browser/editorTitleMenuBridge.test.ts` | 106 |
+| { id: 'test.ext.dynamic', title: 'Dynamic Extension Action', source: { id: 'pub.ext', title: 'My Extension' } } | `navigation` | - | `vs/sessions/test/browser/editorTitleMenuBridge.test.ts` | 69 |
+| { id: 'test.ext.editorTitleAction', title: 'Extension Action', source: { id: 'pub.ext', title: 'My Extension' } } | `navigation` | - | `vs/sessions/test/browser/editorTitleMenuBridge.test.ts` | 47 |
+| { id: 'test.globalCustomization', title: 'Customizations', icon: Codicon.extensions } | `navigation` | - | `vs/sessions/contrib/sessions/test/browser/sessionsViewPane.test.ts` | 90 |
+| { id: 'test.keepHunk', title: 'Keep' } | - | - | `vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingCodeEditorIntegration.test.ts` | 67 |
+| { id: 'test.layout.debug', title: 'Debug' } | - | - | `vs/workbench/test/browser/parts/titlebar/titlebarPart.test.ts` | 592 |
+| { id: 'test.layout.default', title: 'Default' } | - | - | `vs/workbench/test/browser/parts/titlebar/titlebarPart.test.ts` | 591 |
+| { id: 'test.layout.review', title: 'Review' } | - | - | `vs/workbench/test/browser/parts/titlebar/titlebarPart.test.ts` | 615 |
+| { id: 'test.localViewOption', title: 'Local View Option' } | `2_organize` | - | `vs/sessions/contrib/automations/test/browser/automationsTable.test.ts` | 846 |
+| { id: 'test.manage', title: 'Manage' } | `2_manage` | - | `vs/sessions/contrib/sessions/test/browser/sessionsViewMenu.test.ts` | 1729 |
+| { id: 'test.modalAction', title: 'Modal Action' } | `3_copy` | - | `vs/sessions/contrib/automations/test/browser/automationsTable.test.ts` | 766 |
+| { id: 'test.modalButton', title: 'Modal Button' } | `navigation` | - | `vs/sessions/contrib/automations/test/browser/automationsTable.test.ts` | 769 |
+| { id: 'test.notebookSource', title: 'Test Kernel', precondition: ContextKeyExpr.equals('testNotebookKernelEnabled', true) } | - | - | `vs/workbench/contrib/notebook/test/browser/notebookKernelSource.test.ts` | 46 |
+| { id: 'test.other', title: 'Other' } | - | - | `vs/workbench/contrib/chat/test/browser/widget/input/chatInputPart.test.ts` | 118 |
+| { id: 'test.rebuildNotificationsMenu', title: 'Rebuild', icon: Codicon.add } | `navigation` | - | `vs/sessions/test/browser/sessionActivityBar.test.ts` | 870 |
+| { id: 'test.removeCanvasFromSidebar', title: 'Remove from Sidebar', icon: Codicon.unpin } | `navigation` | - | `vs/sessions/contrib/sessions/test/browser/sessionsList.test.ts` | 3467 |
+| { id: 'test.search', title: 'Search' } | `navigation` | - | `vs/workbench/test/browser/parts/sessions/emptyEditorGroupAddTab.test.ts` | 42 |
+| { id: 'test.sendLater', title: 'Send Later...', icon: Codicon.clock, precondition: ChatContextKeys.inputHasText } | - | - | `vs/workbench/contrib/chat/test/browser/widget/input/chatInputPart.test.ts` | 116 |
+| { id: 'three', title: 'FOO' } | `Hello` | - | `vs/platform/actions/test/common/menuService.test.ts` | 630 |
+| { id: 'two', title: 'FOO' } | `hello` | - | `vs/platform/actions/test/common/menuService.test.ts` | 625 |
+| { id: 'userHidden', title: 'User Hidden' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 541 |
+| { id: 'visibleByDefault', title: 'Visible By Default' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 601 |
+| { id: 'workbench.action.chat.attachContext', title: '+', icon: Codicon.add } | `navigation` | - | `vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | 159 |
+| { id: 'workbench.action.chat.attachSelection', title: 'Add Selection to Chat', icon: Codicon.attach } | `0_chat` | `ChatContextKeys.enabled` | `vs/workbench/test/browser/componentFixtures/editor/inlineChatAffordance.fixture.ts` | 41 |
 | { id: 'workbench.action.chat.openInSidebar', title, icon } | menuId === MenuId.CompactWindowEditorTitle ? 'navigation' : undefined | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ActiveEditorContext.isEqualTo(`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`ChatEditorInput.EditorID`<br>&nbsp;&nbsp;&nbsp;&nbsp;`),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`locationContextKey`<br>`)` | `vs/workbench/contrib/chat/browser/actions/chatMoveActions.ts` | 95 |
+| { id: 'workbench.action.chat.openModelPicker', title: 'GPT-4.1' } | `navigation` | - | `vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | 163 |
+| { id: 'workbench.action.chat.submit', title: 'Send', icon: Codicon.newLine } | `navigation` | - | `vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | 167 |
 | { id: 'workbench.action.localHistory.restoreViaPicker', title: localize2('localHistory.restoreViaPickerMenu', 'Local History: Find Entry to Restore...') } | `submenu` | `CTX_LOCAL_HISTORY_ENABLED` | `vs/workbench/contrib/localHistory/browser/localHistoryCommands.ts` | 438 |
 | { id: 'workbench.action.quickOpen', title: nls.localize('openFile', "Open File...") } | `1_file` | - | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 695 |
+| { id: 'z', title: 'Z' } | - | - | `vs/platform/actions/test/common/menuService.test.ts` | 69 |
 | { id: ACCEPT_PRIMARY_ACTION_NOTIFICATION, title: localize2('acceptNotificationPrimaryAction', 'Accept Notification Primary Action'), category } | - | - | `vs/workbench/browser/parts/notifications/notificationsCommands.ts` | 354 |
 | { id: ACTION_ID_NEW_CHAT, title: localize2('agentsView.newSessionMenu', "New Session"), icon: Codicon.add } | `1_new` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`ChatContextKeys.enabled,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`IsSessionsWindowContext.negate()`<br>`)` | `vs/workbench/contrib/sessions/browser/agentsView/agentsChatPartActions.ts` | 221 |
 | { id: AgentsWindowMenus.SessionActivityBarCanvas.id, title, icon: Codicon.preview, toggled: SessionCanvasActivityBarToggledContext } | `SessionActivityBarGroup.SidePanel` | `when` | `vs/sessions/contrib/canvases/electron-browser/sessionCanvasActions.ts` | 328 |
@@ -452,6 +536,7 @@ digest: `b18609e8882e9233acfe5f07052dc90c2d6715b6f4a84833cf0d60a3b40d7dc4`
 | { id: MOVE_EDITOR_INTO_LEFT_GROUP, title: localize('moveLeft', "Move Left") } | `2_move` | - | `vs/workbench/browser/parts/editor/editor.contribution.ts` | 444 |
 | { id: MOVE_EDITOR_INTO_NEW_WINDOW_COMMAND_ID, title: localize('moveToNewWindow', "Move into New Window") } | `7_new_window` | - | `vs/workbench/browser/parts/editor/editor.contribution.ts` | 433 |
 | { id: MOVE_EDITOR_INTO_RIGHT_GROUP, title: localize('moveRight', "Move Right") } | `2_move` | - | `vs/workbench/browser/parts/editor/editor.contribution.ts` | 445 |
+| { id: NEW_CANVAS_SESSION_COMMAND_ID, title: 'Open Canvas', icon: Codicon.add } | `navigation` | `SessionSectionTypeContext.isEqualTo(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`'canvases'`<br>`)` | `vs/sessions/contrib/sessions/test/browser/sessionsList.test.ts` | 3174 |
 | { id: NEW_EMPTY_EDITOR_WINDOW_COMMAND_ID, title: localize('newWindow', "New Window") } | `3_window` | - | `vs/workbench/browser/parts/editor/editor.contribution.ts` | 390 |
 | { id: NEW_FILE_TAB_COMMAND_ID, title: localize2('searchEditor.openFiles', "Open Files"), icon: EmptyFileEditorInput.ICON } | `navigation` | - | `vs/sessions/contrib/search/browser/searchEditorEmptyState.contribution.ts` | 109 |
 | { id: NEW_UNTITLED_FILE_COMMAND_ID, title: nls.localize('newFile', "New Text File") } | `1_file` | - | `vs/workbench/contrib/files/browser/fileActions.contribution.ts` | 694 |
@@ -503,9 +588,15 @@ digest: `b18609e8882e9233acfe5f07052dc90c2d6715b6f4a84833cf0d60a3b40d7dc4`
 | { id: ZenHideEditorTabsAction.ID, title: localize('hideTabs', "Hidden"), toggled: ContextKeyExpr.equals('config.zenMode.showTabs', 'none') } | `1_config` | - | `vs/workbench/browser/parts/editor/editor.contribution.ts` | 411 |
 | { id: ZenShowMultipleEditorTabsAction.ID, title: localize('multipleTabs', "Multiple Tabs"), toggled: ContextKeyExpr.equals('config.zenMode.showTabs', 'multiple') } | `1_config` | - | `vs/workbench/browser/parts/editor/editor.contribution.ts` | 409 |
 | { id: ZenShowSingleEditorTabAction.ID, title: localize('singleTab', "Single Tab"), toggled: ContextKeyExpr.equals('config.zenMode.showTabs', 'single') } | `1_config` | - | `vs/workbench/browser/parts/editor/editor.contribution.ts` | 410 |
+| { id: \`test.${label}\`, title: label } | `navigation` | - | `vs/workbench/test/browser/managementModal/managementModal.test.ts` | 122 |
+| { id: actionId, title: 'Test Session Action', icon: Codicon.edit } | surface === 'toolbar' ? 'navigation' : '1_state' | - | `vs/sessions/contrib/sessions/test/browser/sessionsListContextMenu.test.ts` | 306 |
 | { id: command, title: localize2('newWindow', "New Window"), precondition } | `navigation` | `when` | `vs/sessions/contrib/chatWindow/browser/openChatInWindow.ts` | 43 |
 | { id: command.id, title: command.label } | - | - | `vs/sessions/browser/web.factory.ts` | 32 |
 | { id: command.id, title: command.label } | - | - | `vs/workbench/browser/web.factory.ts` | 54 |
 | { id: commandId, title } | - | - | `vs/workbench/contrib/sessions/browser/views/sessionsListActions.ts` | 885 |
+| { id: commandId, title: 'Stop', icon: Codicon.close } | - | `ContextKeyExpr.equals(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`'portsTableTest.closeable',`<br>&nbsp;&nbsp;&nbsp;&nbsp;`true`<br>`)` | `vs/workbench/contrib/remote/test/browser/portsTable.test.ts` | 29 |
 | { id: commandId, title: label \|\| posix.sep } | `1_file` | - | `vs/workbench/electron-browser/window.ts` | 704 |
+| { id: config.id, title: config.label } | `navigation` | - | `vs/sessions/contrib/sessions/test/browser/aiCustomizationShortcutsWidget.fixture.ts` | 58 |
+| { id: entry.id, title: entry.title } | `entry.group` | - | `vs/sessions/test/browser/sessionActivityBar.test.ts` | 1458 |
 | { id: entry.id, title: entry.title, icon: entry.icon } | `navigation` | `when` | `vs/sessions/contrib/chatWindow/browser/chatWindowActions.ts` | 341 |
+| { id: hideCanvasSession, title: 'Hide Canvas Session' } | - | `SessionItemHasPinnedCanvasContext` | `vs/sessions/contrib/sessions/test/browser/sessionsList.test.ts` | 3534 |

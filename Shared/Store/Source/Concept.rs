@@ -251,10 +251,15 @@ pub fn Seal(Store:&std::path::Path) -> Result<crate::Freeze::Type, String> {
 
 fn Defaults_Decl() -> Vec<Type> {
 	let Row = |Id:&str,
+
 	           Title:&str,
+
 	           Family:&str,
+
 	           Source:&str,
+
 	           Definition:&str,
+
 	           Status:&str| {
 		let mut Each = Type {
 			Id:Id.to_string(),

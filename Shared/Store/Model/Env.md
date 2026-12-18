@@ -3,52 +3,52 @@
 # Store - Env
 
 revision: `working-tree`
-digest: `e1f14004b59a8ba2931f9c88fe884a39339ab7470f48fc139b0f59c4409326b2`
+digest: `aac694a344ae43b67a8715bcb05036599b4d3bba1fd60933c6dfea683c46e8c5`
 
 | Key | Profiles | Value | Reader | Verdict |
 |---|---|---|---|---|
-| `Ask` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | `false` | `Element/Common/Source/TreeView/Provider.rs` | `Read` |
+| `Ask` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | `false` | `Element/Air/Configuration/Source/Client/AirClient/SetResourceLimits.rs` | `Read` |
 | `Authorize` | `[".env.Land.PostHog",".env.Land.Production.PostHog"]` | `phc_mvbuxcLutfZctCVwnC4TTksMtNPPVgcx7gX96tTuCKk4` | `Element/Cocoon/Source/Telemetry/PostHog/Configuration.ts` | `Read` |
-| `Batch` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | 20 | `Element/Air/Source/Indexing/Scan/ScanDirectory.rs` | `Read` |
+| `Batch` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | 20 | `Element/Air/Configuration/Source/Indexing/Store/UpdateIndex.rs` | `Read` |
 | `Beam` | `[".env.Land.PostHog",".env.Land.Production.PostHog"]` | `https://eu.i.posthog.com` | `Element/Cocoon/Source/Telemetry/PostHog/Configuration.ts` | `Read` |
-| `Boot` | `[".env.Land.Bundled",".env.Land.Bundled.Sample",".env.Land.Production.Bundled"]` | `false` | `Element/Air/Source/Binary.rs` | `Read` |
+| `Boot` | `[".env.Land.Bundled",".env.Land.Bundled.Sample",".env.Land.Production.Bundled"]` | `false` | `Element/Air/Configuration/Source/Binary.rs` | `Read` |
 | `Brand` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | `nikola` | `Element/Cocoon/Source/Interfaces/I/Configuration/Service.ts` | `Read` |
-| `Buffer` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | 3000 | `Element/Air/Source/Binary.rs` | `Read` |
-| `Cap` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | 7 | `Element/Air/Source/Binary.rs` | `Read` |
-| `Capture` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | `true` | `Element/Air/Source/Binary.rs` | `Read` |
+| `Buffer` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | 3000 | `Element/Air/Configuration/Source/DevLog.rs` | `Read` |
+| `Cap` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | 7 | `Element/Air/Configuration/Source/Binary.rs` | `Read` |
+| `Capture` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | `true` | `Element/Air/Configuration/Source/Binary.rs` | `Read` |
 | `DebugServer` | `[".env.Land.Production.Diagnostics"]` | `none` | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts` | `Read` |
-| `Disable` | `[".env.Land",".env.Land.Production",".env.Land.Production.Diagnostics",".env.Land.Sample"]` | `true` | `Element/Air/Source/Binary.rs` | `Read` |
-| `Emit` | `[".env.Land.PostHog",".env.Land.Production.PostHog"]` | `true` | `Element/Air/Source/DevLog.rs` | `Read` |
+| `Disable` | `[".env.Land",".env.Land.Production",".env.Land.Production.Diagnostics",".env.Land.Sample"]` | `true` | `Element/Air/Configuration/Source/Binary.rs` | `Read` |
+| `Emit` | `[".env.Land.PostHog",".env.Land.Production.PostHog"]` | `true` | `Element/Air/Configuration/Build.rs` | `Read` |
 | `Inspect` | `[".env.Land.Production.Diagnostics"]` | - | `Element/Cocoon/Source/Generated/RouteManifest.ts` | `Read` |
-| `Install` | `[".env.Land.Extensions",".env.Land.Extensions.Sample",".env.Land.Production.Extensions"]` | `true` | `Element/Air/Source/Configuration/AirConfiguration.rs` | `Read` |
-| `Mute` | `[".env.Land.Production.Extensions"]` | `false` | `Element/Air/Source/ApplicationState/ApplicationState.rs` | `Read` |
-| `NetworkCocoonPort` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | 50052 | `Element/Mountain/Source/ProcessManagement/CocoonManagement.rs` | `Read` |
-| `NetworkMountainPort` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | 50051 | `Element/Mountain/Source/ProcessManagement/CocoonManagement.rs` | `Read` |
+| `Install` | `[".env.Land.Extensions",".env.Land.Extensions.Sample",".env.Land.Production.Extensions"]` | `true` | `Element/Air/Configuration/Source/Configuration/AirConfiguration.rs` | `Read` |
+| `Mute` | `[".env.Land.Production.Extensions"]` | `false` | `Element/Air/Configuration/Source/ApplicationState/ApplicationState.rs` | `Read` |
+| `NetworkCocoonPort` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | 50052 | `Element/Mountain/Configuration/Source/Generated/Environment.rs` | `Read` |
+| `NetworkMountainPort` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | 50051 | `Element/Mountain/Configuration/Source/Generated/Environment.rs` | `Read` |
 | `OTLPEnabled` | `[".env.Land.PostHog.Sample"]` | `true` | `Element/Cocoon/Source/Telemetry/OTLPBridge.ts` | `Read` |
 | `OTLPEndpoint` | `[".env.Land.PostHog.Sample"]` | `http://127.0.0.1:4318` | `Element/Cocoon/Source/Telemetry/OTLPBridge.ts` | `Read` |
-| `Pack` | `[".env.Land.Bundled",".env.Land.Bundled.Sample",".env.Land.Production.Bundled"]` | electron browser sessions workbench | `Element/Air/Build.rs` | `Read` |
-| `Pipe` | `[".env.Land.PostHog",".env.Land.Production.PostHog"]` | `http://127.0.0.1:4318` | `Element/Air/Source/Configuration/HotReload.rs` | `Read` |
-| `ProductApplicationName` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `fiddee` | `Element/Maintain/Source/Codegen/Identity/Generate.rs` | `Read` |
-| `ProductCommit` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `dev` | `Element/Maintain/Source/Codegen/Identity/Generate.rs` | `Read` |
-| `ProductDataFolderName` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `.fiddee` | `Element/Maintain/Source/Codegen/Identity/Generate.rs` | `Read` |
-| `ProductEmbedderIdentifier` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `fiddee-desktop` | `Element/Maintain/Source/Codegen/Identity/Generate.rs` | `Read` |
-| `ProductFlavor` | `[".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"]` | `IWTNMMMMMM` | `Element/Maintain/Source/Codegen/Product/Merge.rs` | `Read` |
-| `ProductNameLong` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `FIDDEE` | `Element/Maintain/Source/Codegen/Identity/Generate.rs` | `Read` |
-| `ProductNameShort` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `FIDDEE` | `Element/Maintain/Source/Codegen/Identity/Generate.rs` | `Read` |
-| `ProductQuality` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `development` | `Element/Maintain/Source/Codegen/Identity/Generate.rs` | `Read` |
-| `ProductServerApplicationName` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `fiddee-server` | `Element/Maintain/Source/Codegen/Identity/Generate.rs` | `Read` |
-| `ProductUrlProtocol` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `fiddee` | `Element/Maintain/Source/Codegen/Identity/Generate.rs` | `Read` |
+| `Pack` | `[".env.Land.Bundled",".env.Land.Bundled.Sample",".env.Land.Production.Bundled"]` | electron browser sessions workbench | `Element/Air/Configuration/Build.rs` | `Read` |
+| `Pipe` | `[".env.Land.PostHog",".env.Land.Production.PostHog"]` | `http://127.0.0.1:4318` | `Element/Cocoon/Source/Services/Handler/Extension/Host/VSCodeModuleHooks.ts` | `Read` |
+| `ProductApplicationName` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `fiddee` | `Element/Maintain/Configuration/Source/Codegen/Identity.rs` | `Read` |
+| `ProductCommit` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `dev` | `Element/Maintain/Configuration/Source/Codegen/Identity.rs` | `Read` |
+| `ProductDataFolderName` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `.fiddee` | `Element/Maintain/Configuration/Source/Codegen/Identity.rs` | `Read` |
+| `ProductEmbedderIdentifier` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `fiddee-desktop` | `Element/Maintain/Configuration/Source/Codegen/Identity.rs` | `Read` |
+| `ProductFlavor` | `[".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"]` | `IWTNMMMMMM` | `Element/Maintain/Configuration/Source/Codegen/Product/Merge.rs` | `Read` |
+| `ProductNameLong` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `FIDDEE` | `Element/Maintain/Configuration/Source/Codegen/Identity.rs` | `Read` |
+| `ProductNameShort` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `FIDDEE` | `Element/Maintain/Configuration/Source/Codegen/Identity.rs` | `Read` |
+| `ProductQuality` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `development` | `Element/Maintain/Configuration/Source/Codegen/Identity.rs` | `Read` |
+| `ProductServerApplicationName` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `fiddee-server` | `Element/Maintain/Configuration/Source/Codegen/Identity.rs` | `Read` |
+| `ProductUrlProtocol` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `fiddee` | `Element/Maintain/Configuration/Source/Codegen/Identity.rs` | `Read` |
 | `ProductVersion` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | 1.118.0 | `Element/Cocoon/Source/Services/Handler/Extension/Host/EnsureVSCodeAPI.ts` | `Read` |
-| `Record` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.Diagnostics",".env.Land.Production.PostHog"]` | 0 | `Element/Air/Source/Binary.rs` | `Read` |
-| `Replay` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | `false` | `Element/Common/Source/Transport/Retry/Decision.rs` | `Read` |
-| `Report` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | `true` | `Element/Air/Source/ApplicationState/ApplicationState.rs` | `Read` |
-| `Require` | `[".env.Land.Node",".env.Land.Node.Sample",".env.Land.Production.Node"]` | 20 | `Element/Air/Source/Binary.rs` | `Read` |
-| `Skip` | `[".env.Land.Production.Extensions"]` | `false` | `Element/Air/Source/Configuration/HotReload.rs` | `Read` |
-| `Smoke` | `[".env.Land.Production.Diagnostics"]` | - | `Element/Maintain/Source/Codegen/Product/Environment.rs` | `Read` |
-| `Throttle` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | 5 | `Element/Air/Source/ApplicationState/ApplicationState.rs` | `Read` |
+| `Record` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.Diagnostics",".env.Land.Production.PostHog"]` | 0 | `Element/Air/Configuration/Source/Binary.rs` | `Read` |
+| `Replay` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | `false` | `Element/Common/Configuration/Source/Transport/Retry/Decision.rs` | `Read` |
+| `Report` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | `true` | `Element/Air/Configuration/Source/ApplicationState/ApplicationState.rs` | `Read` |
+| `Require` | `[".env.Land.Node",".env.Land.Node.Sample",".env.Land.Production.Node"]` | 20 | `Element/Air/Configuration/Source/Assembly.rs` | `Read` |
+| `Skip` | `[".env.Land.Production.Extensions"]` | `false` | `Element/Air/Configuration/Source/Configuration/HotReload.rs` | `Read` |
+| `Smoke` | `[".env.Land.Production.Diagnostics"]` | - | `Element/Maintain/Configuration/Source/Codegen/Product/Environment.rs` | `Read` |
+| `Throttle` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.PostHog"]` | 5 | `Element/Air/Configuration/Source/ApplicationState/ApplicationState.rs` | `Read` |
 | `TierAuth` | `[".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"]` | `Node` | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts` | `Read` |
 | `TierClipboard` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `Layer3` | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts` | `Read` |
-| `TierCommandEventBroadcast` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `Off` | `Element/Mountain/Source/ProcessManagement/CocoonManagement/BuildCocoonEnvironment.rs` | `Read` |
+| `TierCommandEventBroadcast` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `Off` | `Element/Mountain/Configuration/Source/Generated/Environment.rs` | `Read` |
 | `TierConfiguration` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `Cache` | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts` | `Read` |
 | `TierDebug` | `[".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"]` | `Mountain` | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts` | `Read` |
 | `TierDiagnostics` | `[".env.Land",".env.Land.Production",".env.Land.Sample"]` | `Full` | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts` | `Read` |
@@ -81,5 +81,5 @@ digest: `e1f14004b59a8ba2931f9c88fe884a39339ab7470f48fc139b0f59c4409326b2`
 | `TierTerminal` | `[".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"]` | `Mountain` | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts` | `Read` |
 | `TierTreeView` | `[".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"]` | `Mountain` | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts` | `Read` |
 | `TierWebSocket` | `[".env.Land",".env.Land.Full",".env.Land.NodeFirst",".env.Land.Production",".env.Land.RustOnly",".env.Land.Sample",".env.Land.Shim"]` | `Disabled` | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts` | `Read` |
-| `Trace` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.Diagnostics",".env.Land.Production.PostHog"]` | `all` | `Element/Air/Source/Binary.rs` | `Read` |
+| `Trace` | `[".env.Land.PostHog",".env.Land.PostHog.Sample",".env.Land.Production.Diagnostics",".env.Land.Production.PostHog"]` | `all` | `Element/Air/Configuration/Source/Binary.rs` | `Read` |
 | `Wire` | `[".env.Land.Production.Extensions"]` | `false` | `Element/Cocoon/Source/Services/Handler/Notification/Handler.ts` | `Read` |

@@ -105,7 +105,8 @@ fn follow_runs_compose_and_after_edges_in_order() {
 
 	assert!(!Keys.is_empty(), "the Compose target ran");
 
-	let Before = Connection::Of_Kind(&At, "Freeze::Run", "Before").expect("before");
+	let Before =
+		Connection::Of_Kind(&At, "Freeze::Run", "Before").expect("before");
 
 	assert_eq!(Before.len(), 1);
 
@@ -116,7 +117,8 @@ fn follow_runs_compose_and_after_edges_in_order() {
 fn derive_folds_the_reducer_graph_into_edges() {
 	let At = Scratch("derive");
 
-	Store::Reducer::Write(&At, &Store::Reducer::Defaults()).expect("write reducers");
+	Store::Reducer::Write(&At, &Store::Reducer::Defaults())
+		.expect("write reducers");
 
 	let Rows = Connection::Derive(&At).expect("derive");
 
@@ -179,9 +181,7 @@ fn freeze_run_composes_the_pipeline_in_one_transaction() {
 	let Locks = Store::Lock::Read(&At).expect("locks");
 
 	assert!(
-		Locks
-			.iter()
-			.any(|Each| Each.Variant == "macos-arm64-desktop"),
+		Locks.iter().any(|Each| Each.Variant == "macos-arm64-desktop"),
 		"the variant lock was sealed: {Locks:?}"
 	);
 

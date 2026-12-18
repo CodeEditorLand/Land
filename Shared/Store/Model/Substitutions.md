@@ -3,8 +3,8 @@
 # Store - Substitutions
 
 revision: `working-tree`
-digest: `663709c27bf64202055b64b68c4912a5537a49cac1715c95b34e270fe2cf16a0`
+digest: `2c36e318a07d20f93ccf03e14fabcdc86a1e7bd2dd7f5bc344648a547696dac7`
 
 | Id | Boundary | Contract | Impl | Verification | Retired |
 |---|---|---|---|---|---|
-| `Rest-Command-Scan` | `VSCode-CommandRegistry` | `Shared/Store::Command` | `Element/Rest/Source/Facts/Commands.rs` | cargo test -p Rest --test Facts | `false` |
+| `Rest-Command-Scan` | `VSCode-CommandRegistry` | `Shared/Store::Command` | `Element/Rest/Configuration/Source/Facts/Commands.rs` | cargo test -p Rest --test Facts | `false` |

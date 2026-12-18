@@ -3,7 +3,57 @@
 # Store - Concepts
 
 revision: `working-tree`
-digest: `3254a8e793175c14ea4aa5aefc66eb4a32e7463cbe57ae568c3be93404f006e8`
+digest: `1d2aa99cd181cdbb37bc427eee7bc97abe9a72609c17f3e14ca8d93d6e62a01b`
 
 | Id | Title | Family | Source | Definition | Status | Digest |
 |---|---|---|---|---|---|---|
+| `Adapter` | `Adapters` | `Adapter` | `land` | every adapter names its id, element, root, phases, derive, gate, metric and apply | `Adopted` | `6755ddc3371dea5d3dc71d4e4f3e7605620b1b4e9bf7433c721e355d1dc839d9` |
+| `Boundary` | `Boundaries` | `Boundary` | `land` | every boundary names its service, channels, proxies, schemas and hole count | `Adopted` | `58c8a06316937a69a2031791b2fb54776a68ae1296a9f2b6955a25f2caa2dcdc` |
+| `Candidate` | `Candidates` | `Candidate` | `land` | every candidate names its subject, kind, why, evidence, gate and status | `Adopted` | `de6e525e3bc5b2f0274822fb054eb540d4e64a6de280afacdae7a607b022b2b6` |
+| `Capability` | `Capabilities` | `Capability` | `land` | every capability has an id and provider; a compiled capability has a feature name and tokens | `Adopted` | `035198d02ce2d06e7464ee1e033a004579a7264996406d9b889847442f8b3751` |
+| `Commitlog` | `Commitlog` | `Commitlog` | `land` | every commitlog row names its sequence, digest and write set | `Adopted` | `e9cbb68eacae74cab1826c3ef9822d5e7cc2c83a043330977dd745af66678f02` |
+| `Composition` | `Compositions` | `Composition` | `land` | every composition has an id and capabilities or roots, and names existing capabilities | `Adopted` | `9491c2d12444290c0f6258e36f6cfeb093bcda4676b38d00f277f136c4f7ea86` |
+| `Connection` | `Connections` | `Connection` | `land` | every connection names its id, source, target, kind and order | `Adopted` | `338458e16d17727e263d671ba8b11020ee2af3b6e21af179422bc738540ce10f` |
+| `Constraint` | `Constraint` | `Constraint` | `land` | every constraint record has an id and host; no id is both required and forbidden | `Adopted` | `bfde0896f5fda3df8c31fc884f9928ef783a23c1e495c740940a1604bee53054` |
+| `Consumer` | `Consumers` | `Consumer` | `land` | every consumer names its service, symbol, module and context | `Adopted` | `3f7f165a2b132ef5894fc4d5bb2775d3c876dd54d0a6caae05ccca53b7e66c64` |
+| `Decision` | `Decisions` | `Decision` | `land` | every decision names its id, subject, kind, why and gate | `Adopted` | `edfe33b02c324a2d8e711fc9e1ae8a7a952846ea4e4c56e5ad196bb3c533d86d` |
+| `Delta` | `Deltas` | `Delta` | `land` | every delta names a state and advances its version | `Adopted` | `c83ca4186b623581127301c6acaebdc8d0f92c496f6c4ae98ed557d778cf0a82` |
+| `Env` | `Env` | `Env` | `land` | every env key names a key, its profiles, a reader and a verdict | `Adopted` | `6fdbbfa7718393793b941f204f99ae93b3a8ed450ae9e21b559301ef05709936` |
+| `Error` | `Errors` | `Error` | `land` | every error contract has id, boundary, kind, code, when, recovery and gate | `Adopted` | `709a4e7a38488198bc00c7a453afc86b7096a9e2ee3840d43c81c05b346a14a1` |
+| `Event` | `Events` | `Event` | `land` | every state event names a service, an event, a signature and a module | `Adopted` | `f0b7ad63950ebebe521db6fef21bbdc1aa311812fda9e8d950a4167d43629267` |
+| `Extension` | `Extensions` | `Extension` | `land` | every extension names its id, directory, entry points and dependencies | `Adopted` | `6745c0560f1404238a20d9e102bda7f56eb790d106365531209c4ce08d236244` |
+| `ExtensionPoint` | `ExtensionPoints` | `ExtensionPoint` | `land` | every extension point names its id, owner, module and line | `Adopted` | `b1862af37d2782471b0646fc65b72f2dd23ee62a8f938558b72d5f6fbd6eed0d` |
+| `FactKind` | `FactKinds` | `FactKind` | `land` | every fact kind names its id, node, callee, arg, fields, key, side and derivation | `Adopted` | `ba4ae03400c1fa011ec096d599e71a5c4b74a796594e8aecbe0fa737ff63cce6` |
+| `Feature` | `Features` | `Feature` | `land` | every feature names an existing capability, reducer, check and rail | `Adopted` | `41e006d0fe63165c4512bfedf052f709a82bbe120accfd509cfe4d205834d587` |
+| `Freeze` | `Freezes` | `Freeze` | `land` | every freeze names its id, variant, kind, target, key, value, digest and derivation | `Adopted` | `1f2bc178d58b9efd19b228d7dead4317a590d0884606ab5f5e4ddd88f2bed263` |
+| `Hook` | `Hooks` | `Hook` | `land` | every hook names its id, module, table, phase, event, reducer and order | `Adopted` | `3f3c9eeb717a136b1d313c18371720603949a260d2a902483cb3bde6ecbf7920` |
+| `Host` | `Hosts` | `Host` | `land` | every host names its id, root and frontendDist | `Adopted` | `eb6a49157fd1fc6d43bac67649270d6c930aaa8cc12f650ba7ab8f1f6799fd8e` |
+| `Host_Entry` | `HostEntries` | `Host_Entry` | `land` | every host entry names its host, source address, destination and mode (Disk or Embed) | `Adopted` | `2589f55f965d070575797bcc688b78c3f3207d84f58fb8ab13b08fa95de5842f` |
+| `Keybinding` | `Keybindings` | `Keybinding` | `land` | every keybinding names its command, key, when, platform, module and line | `Adopted` | `d98b785c4f63b645060fc39aa1d8a6ed09c3c38480e2391c9f00f87efb6040d2` |
+| `Lock` | `Locks` | `Lock` | `land` | every lock names its id, variant, count, digest and derivation | `Adopted` | `cb01162d8195ac1f0a0e33dfcaff03f395d473f9a16806387f4898b8fe0df11f` |
+| `Menu` | `Menus` | `Menu` | `land` | every menu item names its command, group, when, module and line | `Adopted` | `05845e7c5cee18755cfbf3162937bb4965df98accc05374a89d860377cdbd864` |
+| `Mined` | `Mined` | `Mined` | `land` | every mined motif names itself, its count, modules, sample and claimed flag | `Adopted` | `484b971aeaee305961bf4b1dfb486d776e0f61acb2e2bc528ae9c8b1b3dd36cd` |
+| `Need` | `Needs` | `Need` | `land` | every Need names a tool, a Use door, a reason and a gate, and has a Need key | `Adopted` | `81448a3d10a1796798b79017076d166bd83195ce7d6d845f59f3aecd335a991a` |
+| `Obligation` | `Obligations` | `Obligation` | `land` | every obligation names its id, element, subject, detail, gate and status | `Adopted` | `8fdcc90ba9292ca1c3e9597ab1be01ea2393257c500e65bd14909bfcff497f97` |
+| `Placement` | `Placements` | `Placement` | `land` | every placement names its id, owner, source, destination and regime | `Adopted` | `bccf8f0c59aa4603b0db558e13218e41d1349855b2ef8fed69f97bc5b1e0484f` |
+| `Policy` | `Policy` | `Policy` | `land` | every policy row names its id, version, mode, roots and digest | `Adopted` | `6b622f3d941b5fc91da6c3e66455a1a29a0365ae93398a7b6afeed0c9792871d` |
+| `Port` | `Ports` | `Port` | `land` | every port names its id, hooks, contract and the lifecycle attached to it | `Adopted` | `beb689f9adbd20b4bf93e08baf3535950ee40f280252b7897e2101c486fee45e` |
+| `Position` | `Position` | `Position` | `land` | every position row has a family and its gap equals discovered minus implemented | `Adopted` | `b5edd9d3960d8bdda11709b08c9f8be0511573139abc8cba8f3bc8ae8a501c3b` |
+| `Produced_By` | `ProducedBy` | `Produced_By` | `land` | every producer edge names its id, artefact, producer, profile, binary digest and lock digest | `Adopted` | `a606bc9b46b60215760be289a1467d2ba84593a3fdad1e71b624d4ad3a308635` |
+| `Reference` | `References` | `Reference` | `land` | every reference names an id, a source, its concepts and the family it informs | `Adopted` | `c3d4338ba718edf3a47414230f6c959b1bf74c8e014ff23ef61f93c8ac342545` |
+| `Require` | `Require` | `Require` | `land` | every requirement names its kind, name, probe and installers | `Adopted` | `978709324a52c5b610a38a73d6fb316123d8569bdd9d24d4197affa625de7493` |
+| `Round` | `Rounds` | `Round` | `land` | every round names its input digest and state hash | `Adopted` | `7cece3612e055c6bc36aaea4d8d63b085fb9cf6e653e17b987f823645513cb65` |
+| `Route` | `Routes` | `Route` | `land` | every route names a handler and owner, and an existing capability when set | `Adopted` | `14301f8e959e6d740d4d5a4d95513e86e5653363aabcb771a63a6b5d4fe62883` |
+| `Schedule` | `Schedules` | `Schedule` | `land` | every schedule names its id, time, target, kind and repeat | `Adopted` | `54df898f2c7ba75364ff8417fa23feb8d917f4f89d23beb05f0e11a5257e5030` |
+| `Selection` | `Selections` | `Selection` | `land` | every selection has an id and a composition | `Adopted` | `028bb819a6ce0301cb7ddac9d8a421422d270ca5dbb4047043e9d83b71ba012f` |
+| `Session` | `Sessions` | `Session` | `land` | every session names its id, start, end, revision and selection | `Adopted` | `86770e34ed93eced57a25a9a4f4d539d5a905cd41dd78fb7e28b504ddb73b221` |
+| `State` | `States` | `State` | `land` | every state has a family, an id and a content digest | `Adopted` | `e2bf9f39250e81517e296b86558811cc3c8863de3cd786c528072faa090c7882` |
+| `StateFamily` | `StateFamilies` | `StateFamily` | `land` | every state family has a name, a module and at least one member | `Adopted` | `c35ad60dcdded9e2342cd93b0505ae40dbee0f32c6bdb5aedcd342c731234910` |
+| `Step` | `Steps` | `Step` | `land` | every step names its id, procedure, profile, input, digest, command, gate, outcome and receipt | `Adopted` | `c14af0b063b83aeae7cd931098d23ba6ab219ac1248ab5c8a55ada7d18cbb008` |
+| `Substitution` | `Substitutions` | `Substitution` | `land` | every substitution names its id, boundary, contract, impl, verification and retired flag | `Adopted` | `39d5762459af99688e8d2a505b972f1952da5d08ce6730d462bec1ad59638489` |
+| `Terminal` | `Terminals` | `Terminal` | `land` | every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps | `Adopted` | `29e0079b7c41b115b9e8c819aa70da3ee5263b46ebb9d2b4e8e147716d7b6267` |
+| `Tool` | `Tools` | `Tool` | `land` | every tool names its id, digest, reads, writes and gate | `Adopted` | `9b608735597ae5c18a7eacd0377dc11c8cd21b5042c4473553103b49d80eb697` |
+| `Tree` | `Trees` | `Tree` | `land` | every tree names its id, prefixes, element and fact counts | `Adopted` | `6515ab0bd12824edd04f689de50c7e4fa6b088e5dc04a630d2fd056f64593107` |
+| `Turn` | `Turns` | `Turn` | `land` | every turn names its session, sequence, side, form, digests and verdict | `Adopted` | `c324774aba2886279aea611932abfb21c72eb2df2c0f9b9a71dd279c7042da21` |
+| `View` | `Views` | `View` | `land` | every view names its id, element, reads, output and derivation | `Adopted` | `7937431b6792c7f2daccce41451ee3c7ea42f6125bf8b5a50e43005110d37a5f` |
+| `Workaround` | `Workarounds` | `Workaround` | `land` | every workaround names its element, kind, regime, cause, retirement, witness and status | `Adopted` | `8900609eeb7d501becfad686745bf4409ee15715852127583409cfa3923ca35a` |

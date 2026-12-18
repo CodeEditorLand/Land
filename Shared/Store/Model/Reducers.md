@@ -3,7 +3,7 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `4949ac0f60b2a7197a64e49b664149d52ab00b67905a05aace8d7f865fb83879`
+digest: `b1e44ea1107841dbd42b4bd6ddf1095d7270e96e31d9283548b2ce2e4a5bd5f9`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
@@ -12,6 +12,7 @@ digest: `4949ac0f60b2a7197a64e49b664149d52ab00b67905a05aace8d7f865fb83879`
 | `Check::Run` | `Store` | `Reduce` | `Rail,Capability,Composition,Route,Selection,Subscription,Manifest,Feature,Keys,Check,Reducer,Requirement,Terminal,StateFamily,ExtensionPoint,Keybinding,Menu,Event,Position,Reference,Machine,Env,Require,Policy,Decision,Tree,Adapter,Candidate,Tool,Session,Turn,FactKind,Mined,Position` | `Diagnostic` |
 | `Concept::Fold` | `Store` | `Derive` | `Family,Concept` | `Concept` |
 | `Concept::Seal` | `Store` | `Derive` | `Concept,Freeze` | `Freeze` |
+| `Connection::Derive` | `Store` | `Derive` | `Reducer,Connection` | `Connection` |
 | `Feature::Derive` | `Store` | `Reduce` | `Capability,Route,Schema` | `Feature,Reduction` |
 | `Freeze::Derive` | `Store` | `Derive` | `Env,Freeze` | `Freeze` |
 | `Freeze::Run` | `Store` | `Reduce` | `Env,Freeze,Connection` | `Freeze,Lock,Reduction` |

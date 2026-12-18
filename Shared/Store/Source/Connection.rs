@@ -189,8 +189,10 @@ pub fn Follow(
 
 /// Fold the Reducer graph into Connection rows: for every reducer `A` and
 /// reducer `B` whose `Reads` include a table `A` writes, add `A->B`
-/// (`After`, order 0) unless an edge with the same `From`/`To` exists.
-/// Existing rows win; the result is sorted by `Id`.
+/// (`After`, order 0) unless an edge with the same `From`/`To` exists. Only
+/// forward edges in the cascade order (then the declaration order) are
+/// emitted, so the derived graph is acyclic. Existing rows win; the result is
+/// sorted by `Id`.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Stored = crate::Reducer::Read(Store)?;
 
@@ -200,11 +202,33 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		Stored
 	};
 
+	let Defaults = crate::Reducer::Defaults();
+
+	let Cascade = crate::Cascade::Order(Store).unwrap_or_default();
+
+	let Rank = |Id:&str| -> usize {
+		match Cascade.iter().position(|Each| Each == Id) {
+			Some(At) => At,
+
+			None => {
+				Cascade.len()
+					+ Defaults
+						.iter()
+						.position(|Each| Each.Id == Id)
+						.unwrap_or(usize::MAX / 2)
+			},
+		}
+	};
+
 	let mut Out:Vec<Type> = Read(Store)?;
 
 	for A in &Reducers {
 		for B in &Reducers {
 			if A.Id == B.Id {
+				continue;
+			}
+
+			if Rank(&A.Id) >= Rank(&B.Id) {
 				continue;
 			}
 

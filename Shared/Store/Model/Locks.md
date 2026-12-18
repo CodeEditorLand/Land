@@ -3,8 +3,9 @@
 # Store - Locks
 
 revision: `working-tree`
-digest: `a017ec938cb8d2cdb5ade17b7afb526f3ab72d4cd4a607163384473f05828042`
+digest: `ba09213b1eb2a46163ec31323191c822b5f65e3d16af8615aa85e145710b9710`
 
 | Id | Variant | Count | Digest | Derivation |
 |---|---|---:|---|---|
-| `IWTNMMMMMM/Current` | `IWTNMMMMMM` | 11 | `a45f103105d4876ff33f472c2d22e3456c0bd3ba2708de46fa22999222d25f78` | `Lock::Seal` |
+| `Build/Current` | `Build` | 1 | `8f79b3717b7f0287de723dd608cae547c2d47092457accdc866a11d33a89d63d` | `Lock::Seal` |
+| `IWTNMMMMMM/Current` | `IWTNMMMMMM` | 44 | `611eba2370f169d91d68a752449a9482e075d5385dc0e2b6649ad3f3ed1cdd4d` | `Lock::Seal` |

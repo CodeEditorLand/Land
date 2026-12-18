@@ -286,17 +286,13 @@ fn derive_reads_the_product_descriptor_and_overlays_env() {
 
 	assert_eq!(Quality.Value, "\"stable\"");
 
-	assert!(
-		Rows.iter()
-			.all(|Each| Each.Kind == "Product" && Each.Target == "product"
-				|| Each.Kind == "Platform"
-					&& Each.Target == "vs/base/common/platform")
-	);
+	assert!(Rows.iter().all(|Each| {
+		Each.Kind == "Product" && Each.Target == "product"
+			|| Each.Kind == "Platform"
+				&& Each.Target == "vs/base/common/platform"
+	}));
 
-	let Platform = Rows
-		.iter()
-		.filter(|Each| Each.Kind == "Platform")
-		.count();
+	let Platform = Rows.iter().filter(|Each| Each.Kind == "Platform").count();
 
 	assert_eq!(Platform, 11, "one platform freeze per flag");
 
