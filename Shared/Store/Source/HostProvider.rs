@@ -70,25 +70,22 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |Store: &std::path::Path, Each: &Type| {
-		for (Field, Value) in [
-			("Id", &Each.Id),
+		crate::Seal::Require(
+			"a host provider",
+			&[
+				("Id", &Each.Id),
+				("Contract", &Each.Contract),
+				("Owner", &Each.Owner),
+			],
+		)?;
 
-			("Contract", &Each.Contract),
-
-			("Owner", &Each.Owner),
-		] {
-			if Value.is_empty() {
-				return Err(format!("a host provider needs a {Field}"));
-			}
-		}
-
-		if !matches!(Each.State.as_str(), "Active" | "Retired" | "Rollback") {
-			return Err(format!(
-				"host provider `{}` has unknown state `{}`",
-
-				Each.Id, Each.State
-			));
-		}
+		crate::Seal::One_Of(
+			"host provider",
+			&Each.Id,
+			"state",
+			&Each.State,
+			&["Active", "Retired", "Rollback"],
+		)?;
 
 		if Each.Bindings.is_empty() {
 			return Err(format!(
@@ -130,7 +127,7 @@ Family! {
 		let Known = crate::HostContract::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Contract)
-			|| S!(crate::Family::Has_Row(Store, crate::Table::Host_Contract, &Each.Contract) |> Default);
+			|| crate::Seal::Known(Store, crate::Table::Host_Contract, &Each.Contract);
 
 		if !Known {
 			return Err(format!(
@@ -140,15 +137,12 @@ Family! {
 			));
 		}
 
-		let Computed = Digest_For(Each);
-
-		if Each.Digest != Computed {
-			return Err(format!(
-				"host provider `{}` digest `{}` != computed `{Computed}`",
-
-				Each.Id, Each.Digest
-			));
-		}
+		crate::Seal::Sealed(
+			"host provider",
+			&Each.Id,
+			&Each.Digest,
+			&Digest_For(Each),
+		)?;
 
 		Ok(())
 	},
@@ -170,16 +164,21 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	Tokens.sort();
 
-	crate::Model::Digest_Of(&format!(
-		"{}|{}|{}|{}|{}|{}|{}",
-		Each.Id,
-		Each.Contract,
-		Bindings.join(";"),
-		Requires.join(","),
-		Tokens.join(","),
-		Each.Owner,
-		Each.State
-	))
+	let Bindings = Bindings.join(";");
+
+	let Requires = Requires.join(",");
+
+	let Tokens = Tokens.join(",");
+
+	crate::Seal::Digest(&[
+		&Each.Id,
+		&Each.Contract,
+		&Bindings,
+		&Requires,
+		&Tokens,
+		&Each.Owner,
+		&Each.State,
+	])
 }
 
 /// Parse the provider's `Port=Expression` bindings into `(port, expression)`
