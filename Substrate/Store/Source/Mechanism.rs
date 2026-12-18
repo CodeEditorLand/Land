@@ -1,25 +1,14 @@
 //! # Store::Mechanism: one surface mechanism the inventory enumerates
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Mechanism` rows: `{ Id, Plane, Collector, Status, Evidence, Derivation }` -
-//! one record per way a surface can exist (an IPC call, a channel
-//! registration, a manifest contribution, a host port). The mechanism list is
-//! the finite universe the inventory closes over; instances are `Surface` rows.
+//! - `Mechanism` rows `{ Id, Plane, Collector, Status, Evidence, Derivation }` MUST record one way a surface can exist; `Status` is `Derived`, `Pending` or `Excluded`.
+//! - A mechanism without id, plane, collector or status, a plane outside `Planes`, or an unknown status MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A surface cannot be called complete while the ways it can exist are an
-//! unwritten list. As rows, every mechanism names its plane, the collector that
-//! reads it, and whether it is `Derived`, `Pending` or `Excluded`; the census
-//! counts instances per mechanism and a mechanism without a collector is a
-//! named hole.
-//!
-//! ## What it refuses
-//!
-//! - A mechanism without an id, plane, collector or status.
-//! - A plane outside the declared `Planes` list.
-//! - A status outside `Derived`, `Pending`, `Excluded`.
+//! - Mechanisms are the finite universe; instances are `Surface` rows.
+//! - A mechanism without a collector is a named hole, not silently complete.
 
 Family! {
 

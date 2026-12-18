@@ -1,24 +1,14 @@
 //! # Store::Eval: the value behind a key
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Eval::Fn(store, key)` evaluates a key to its value: `Family/Id` reads that
-//! record (Capability, Composition, Route, Reducer, Feature, Check,
-//! Requirement, Flag), and a bare name reads the Element's owned rows
-//! (features, reducers, routes, capabilities, requirements). The result is one
-//! text block, shared by the `store eval` verb and the Console.
+//! - `Eval::Fn(store, key)` MUST evaluate `Family/Id` to that record and a bare name to the Element's owned rows, returning one text block.
+//! - An absent record or Element MUST be named with the family list; a key with no value MUST be an explicit `eval: ... is absent`, never a guess.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! "Keys of keys" means the values behind the keys: a name like `Mountain` must
-//! evaluate to every row it owns, and a key like `Capability/CommandRelay` to
-//! its record. One implementation keeps the binary and the Console answering the
-//! same.
-//!
-//! ## What it refuses
-//!
-//! - An absent record or Element: named, with the family list.
-//! - A key with no value: an explicit `eval: ... is absent`, never a guess.
+//! - One implementation shared by `store eval` and the Console.
+//! - No second key evaluator.
 
 use std::path::Path;
 

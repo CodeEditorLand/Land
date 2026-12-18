@@ -1,24 +1,14 @@
 //! # Store::FactKind: one fact family as a declaration
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `FactKind` rows: `{ Id, Node, Callee, Arg, Field, Key, Side, Derivation,
-//! Claimed }` - a small pattern over the source AST (node kind, callee or
-//! member name, argument position, field extraction) that one generic matcher
-//! interprets. A mined candidate is a `FactKind` with `Claimed: false` until a
-//! `Decision` promotes it.
+//! - `FactKind` rows `{ Id, Node, Callee, Arg, Field, Key, Side, Derivation, Claimed }` MUST declare one small AST pattern interpreted by the generic matcher.
+//! - Rows MUST be declared through `Family!` (`Projection: "factkinds"`); a row not matching declared fields MUST be refused at write.
 //!
-//! Declared through `Family!` (`Projection: "factkinds"`).
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The row shape, table and projection are declared once here; `Family!`
-//! derives the typed read/write surface so no caller re-declares them.
-//!
-//! ## What it refuses
-//!
-//! - A row that does not match the declared fields: refused at write by the
-//!   generated `Family!` surface.
+//! - A mined candidate is a `FactKind` with `Claimed: false` until a `Decision` promotes it.
+//! - Declaration only; `Family!` derives the typed read/write surface.
 
 Family! {
 

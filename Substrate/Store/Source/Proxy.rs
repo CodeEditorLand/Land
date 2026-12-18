@@ -1,22 +1,14 @@
 //! # Store::Proxy: the extension-host RPC proxies VSCode declares, in the store
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Proxy` table: one record per `createProxyIdentifier<Shape>('Name')`
-//! declaration in the pinned upstream source - the proxy name, the shape
-//! interface it names, the module, line, file digest and side.
+//! - `Proxy` rows MUST record one `createProxyIdentifier` declaration: name, shape interface, module, line, file digest and side.
+//! - A proxy without a name MUST be refused at derivation; a row that does not decode MUST be reported with its key, never skipped.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The extension-host RPC surface (ext host <-> main thread) is what
-//! `Vine.proto` and the IPC component mirror. Deriving the 173 proxy
-//! identifiers from source replaces hand-written lists and lets a coverage
-//! check compare the proto against the source.
-//!
-//! ## What it refuses
-//!
-//! - A proxy without a name: refused at derivation.
-//! - A row that does not decode: reported with its key, never skipped.
+//! - Derived from source; the coverage check compares the proto against the source.
+//! - No hand-written proxy list.
 
 use std::path::Path;
 

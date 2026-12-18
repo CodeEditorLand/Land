@@ -1,28 +1,14 @@
 //! # Store::Workaround: declared symptoms with a cause and a retirement
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Workaround` rows: one record per declared override an Element carries -
-//! its kind (`Mechanism`, `Product`, `Workaround`), the regime it is active in,
-//! the improper mechanism that causes it, the fix that retires it, the witness
-//! that observes the symptom, and its status.
+//! - `Workaround` rows MUST record one declared override: kind (`Mechanism`, `Product`, `Workaround`), regime, improper mechanism (`Cause`), fix (`Retire`), `Witness` and status.
+//! - A row without an element, kind, cause or retirement condition MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A workaround kept only in code is invisible debt: a walker gap becomes a
-//! literal list, a digester defect becomes a hardcoded path, an owner mistake
-//! becomes an env flag. Recording it as a row with `Cause` and `Retire` makes
-//! the symptom reviewable, scopes it to a regime, and lets a gate fail when the
-//! cause is fixed and the workaround still exists.
-//!
-//! Declared through `Family!` (`Projection: "workarounds"`, `Key_Mode: Summary`).
-//!
-//! ## What it refuses
-//!
-//! - A row without an element, kind, cause or retirement condition.
-//! - A row without a witness: a symptom nobody probes cannot be retired.
-//! - A kind outside `Mechanism`, `Product`, `Workaround`.
-//! - A status outside `Open`, `Retiring`, `Retired`.
+//! - Rows MUST be declared through `Family!` (`Projection: "workarounds"`, `Key_Mode: Summary`).
+//! - A gate MUST fail when the cause is fixed and the workaround remains; a row without a witness, or a kind/status outside the declared sets, is refused.
 //! - A regime token outside the declared `Connective::Regime` axes.
 
 Family! {

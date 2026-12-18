@@ -1,27 +1,15 @@
 //! # Store::Listener: a subscription query and its per-commit delta batches
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Listener` rows: `{ Id, Table, Where, View }` - one declared subscription
-//! query: the table it watches, an optional predicate (`Where`, empty means
-//! all rows) and the view/output it feeds. `For_Table(Store, Table)` returns
-//! the listeners on one table; `Batch(Store, After)` maps the commitlog feed
-//! (`Stream::Since`) to one `Update` per committed transaction: `{ Seq,
-//! Reducer, Listeners }` - at most one update per commit, naming every
-//! listener whose table the transaction wrote. A transaction that touches no
-//! watched table yields no update.
+//! - `Listener` rows `{ Id, Table, Where, View }` MUST declare one subscription; `Where` empty means all rows.
+//! - `For_Table(Store, Table)` MUST return listeners on one table; `Batch(Store, After)` MUST map `Stream::Since` to at most one `Update` per committed transaction, naming every matching listener, resumable by `Seq`.
+//! - A listener without id or table MUST be refused at write; an unwatched table MUST produce no update.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! `Fanout` answers "which views/hooks react" and `Stream` walks commits; a
-//! subscriber needs the bundle per commit and the query rows that say what it
-//! watches. `Listener` is the query row and `Batch` is the 0-or-1 update per
-//! commit guarantee, resumable by `Seq`.
-//!
-//! ## What it refuses
-//!
-//! - A listener without an id or a table: refused at write.
-//! - Nothing in `Batch`: an unwatched table produces no update.
+//! - `Fanout` answers which views/hooks react; `Stream` walks commits; this owns query rows and batch guarantee.
+//! - No second subscription store.
 
 Family! {
 

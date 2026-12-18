@@ -1,25 +1,14 @@
 //! # Store::ControlFlow: a control-flow template stored as steps and ports
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `ControlFlow` rows: `{ Id, Kind, Steps, Ports, Args, Site, Digest }` - one
-//! stored control-flow template: `Kind` is `Call`, `Try`, `Branch`, `Sequence`
-//! or `Loop`; `Steps` are the ordered step expressions; `Ports` are the rails
-//! the template's branches depend on; `Args` are its parameters; `Site` is
-//! the authored site the template came from. The row is self-sealing.
+//! - `ControlFlow` rows `{ Id, Kind, Steps, Ports, Args, Site, Digest }` MUST record one stored template; `Kind` is `Call`, `Try`, `Branch`, `Sequence` or `Loop`; rows are self-sealing.
+//! - A template without id or kind, or a kind outside the five, MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A boot program like `Boot/Main.ts` projected `if (typeof Invoke)`,
-//! `try/catch` and `performance.mark` branches onto the filesystem. As a
-//! stored template, the branch is a rail port and `FlowProjection` emits only
-//! the selected path (or nothing); the unchosen steps and strings never reach
-//! the emitted code.
-//!
-//! ## What it refuses
-//!
-//! - A template without an id or kind.
-//! - A kind outside `Call`, `Try`, `Branch`, `Sequence`, `Loop`.
+//! - `FlowProjection` emits only the selected path; unchosen steps and strings never reach emitted code.
+//! - No boot program branching on the filesystem.
 //! - A digest that does not match the row.
 
 Family! {

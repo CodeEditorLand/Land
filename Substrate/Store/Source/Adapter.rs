@@ -1,24 +1,14 @@
 //! # Store::Adapter: how one Element is derived, gated, measured and applied
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Adapter` rows: `{ Id, Element, Root, Phases, Derive, Gate, Metric, Apply }`
-//! - the Element's own declaration of how it is derived, gated, measured and
-//! applied. The adapter is a product feature: a developer reads and edits the
-//! Element's declaration, observes it in the Console, and the projection and the
-//! gates hold it current.
+//! - `Adapter` rows `{ Id, Element, Root, Phases, Derive, Gate, Metric, Apply }` MUST record one Element's derivation, gate, measurement and apply declaration.
+//! - Rows MUST be declared through `Family!` (`Projection: "adapters"`); a row not matching declared fields MUST be refused at write.
 //!
-//! Declared through `Family!` (`Projection: "adapters"`).
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The row shape, table and projection are declared once here; `Family!`
-//! derives the typed read/write surface so no caller re-declares them.
-//!
-//! ## What it refuses
-//!
-//! - A row that does not match the declared fields: refused at write by the
-//!   generated `Family!` surface.
+//! - Declaration only; `Family!` derives the typed read/write surface.
+//! - The adapter is the product feature; projection and gates hold it current.
 
 Family! {
 
