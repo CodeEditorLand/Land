@@ -17,7 +17,7 @@
 //!
 //! - A reducer without an id or element: refused at write.
 
-use std::{collections::BTreeSet, path::Path};
+use std::{cell::RefCell, collections::BTreeSet, path::Path};
 
 Family! {
 
@@ -207,7 +207,9 @@ pub fn Run_Lifecycle_With(
 }
 
 thread_local! {
-	static Running:RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+	static Running:std::cell::RefCell<Vec<String>> = const {
+		std::cell::RefCell::new(Vec::new())
+	};
 }
 
 /// The outermost reducer currently executing (empty outside any `Run`).
