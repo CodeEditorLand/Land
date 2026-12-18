@@ -127,7 +127,7 @@ Family! {
 			}
 		}
 
-		let Known = crate::Host_Contract::Defaults()
+		let Known = crate::HostContract::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Contract)
 			|| S!(crate::Family::Has_Row(Store, crate::Table::Host_Contract, &Each.Contract) |> Default);
@@ -205,7 +205,7 @@ pub fn Bindings_Of(Each:&Type) -> Result<Vec<(String, String)>, String> {
 
 /// The contract operations a provider does not bind: the named holes.
 pub fn Missing_Ports(
-	Contract:&crate::Host_Contract::Type,
+	Contract:&crate::HostContract::Type,
 	Provider:&Type,
 ) -> Result<Vec<String>, String> {
 	let Bound = Bindings_Of(Provider)?;

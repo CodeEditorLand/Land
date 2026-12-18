@@ -200,15 +200,22 @@ pub fn Apply(
 				false => "Off",
 			};
 
-			let Previous = Rails.iter().find(|Each| Each.Id == One.Target);
+			let Previous = Rails
+				.iter()
+				.find(|Each| Each.Id == One.Target)
+				.map(|Each| (Each.State.clone(), Each.Seq));
 
-			let Was = Previous.map(|Each| Each.State.as_str());
-
-			if Was == Some(State) {
+			if Previous.as_ref().map(|(Was, _)| Was.as_str()) == Some(State) {
 				continue;
 			}
 
-			let Seq = Previous.map(|Each| Each.Seq + 1).unwrap_or(1);
+			let Seq = Previous.as_ref().map(|(_, Seq)| Seq + 1).unwrap_or(1);
+
+			let Event = match Previous {
+				None => "Born",
+
+				Some(_) => "Changed",
+			};
 
 			let Digest =
 				crate::Model::Digest_Of(&format!("{}|{State}", One.Target));
@@ -240,11 +247,7 @@ pub fn Apply(
 
 				By:String::from("Rule::Apply"),
 
-				Event:String::from(match Previous {
-					None => "Born",
-
-					Some(_) => "Changed",
-				}),
+				Event:String::from(Event),
 
 				State:String::from(State),
 
