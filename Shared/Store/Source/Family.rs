@@ -782,6 +782,8 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Probe::Descriptor(),
 		crate::HostContract::Descriptor(),
 		crate::HostProvider::Descriptor(),
+		crate::HostOverride::Descriptor(),
+		crate::HostSubstitution::Descriptor(),
 	]
 }
 

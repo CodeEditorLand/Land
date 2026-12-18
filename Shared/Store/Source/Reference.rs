@@ -254,4 +254,12 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"Host_Provider",
 		"store-internal; one host's bindings of the host contract ports",
 	),
+	(
+		"Host_Override",
+		"store-internal; a per-port overload of a host provider binding",
+	),
+	(
+		"Host_Substitution",
+		"store-internal; a reversible host swap with its verification",
+	),
 ];

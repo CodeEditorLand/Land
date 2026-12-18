@@ -415,3 +415,11 @@ pub const Host_Contract:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One host provider: one host's bindings of a host contract's ports.
 pub const Host_Provider:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Host_Provider");
+
+/// One host override: a per-port overload of a provider binding.
+pub const Host_Override:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Host_Override");
+
+/// One host substitution: a reversible host swap with its verification.
+pub const Host_Substitution:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Host_Substitution");
