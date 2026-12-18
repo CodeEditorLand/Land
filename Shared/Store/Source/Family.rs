@@ -412,9 +412,9 @@ fn Write_Active<T:Serialize>(
 			// sorted by key, each as `key \0 json \n` (read back from the open
 			// table so an appending write hashes the whole journal, not just
 			// the new rows).
-			let Digest_Input:Vec<(String, Vec<u8>)> = if Append {
-				// An appending write keeps the other rows: hash what the table
-				// holds.
+			let Digest_Input:Vec<(String, Vec<u8>)> = if Append || Scope.is_some() {
+				// An appending or scoped write keeps other rows in the table: hash
+				// what the table holds after the write, not just the incoming rows.
 				let mut Out = Vec::new();
 
 				for Each in S!(Try(Table.iter()))? {

@@ -288,7 +288,27 @@ fn derive_reads_the_product_descriptor_and_overlays_env() {
 
 	assert!(
 		Rows.iter()
-			.all(|Each| Each.Kind == "Product" && Each.Target == "product")
+			.all(|Each| Each.Kind == "Product" && Each.Target == "product"
+				|| Each.Kind == "Platform"
+					&& Each.Target == "vs/base/common/platform")
+	);
+
+	let Platform = Rows
+		.iter()
+		.filter(|Each| Each.Kind == "Platform")
+		.count();
+
+	assert_eq!(Platform, 11, "one platform freeze per flag");
+
+	let Mac = Find("isMacintosh").expect("isMacintosh row");
+
+	assert_eq!(
+		Mac.Value,
+		match std::env::consts::OS == "macos" {
+			true => "true",
+
+			false => "false",
+		}
 	);
 
 	let _ = std::fs::remove_dir_all(&Root);

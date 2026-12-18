@@ -189,6 +189,7 @@ pub fn Set_Digest(Rows:&[Type]) -> String {
 /// (`ProductDataFolderName` -> `dataFolderName`, ...), so the freeze records
 /// what the build reads after Maintain's merge. A store with no product
 /// descriptor (a scratch store) derives from the `Product*` env keys alone.
+/// The variant's `Platform` flags follow from the host OS (`Platform_Rows`).
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Envs = crate::Env::Read(Store)?;
 
@@ -284,9 +285,67 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		})
 		.collect();
 
+	// The platform constants the host build proves, for the same variant. A
+	// target axis does not exist yet, so a native build freezes the host's
+	// platform; cross-compiling needs a declared target instead of this host.
+	Rows.extend(Platform_Rows(&Variant));
+
 	Rows.sort_by(|A, B| A.Id.cmp(&B.Id));
 
 	Ok(Rows)
+}
+
+/// The `platform.ts` exports a native desktop build proves: one `Platform`
+/// freeze per flag, `true` for the host OS and `false` for the other arms.
+fn Platform_Rows(Variant:&str) -> Vec<Type> {
+	let Os = std::env::consts::OS;
+
+	let Mac = Os == "macos";
+
+	let Windows = Os == "windows";
+
+	let Linux = Os == "linux";
+
+	let Flags:[(&str, bool); 11] = [
+		("isWindows", Windows),
+		("isMacintosh", Mac),
+		("isLinux", Linux),
+		("isLinuxSnap", false),
+		("isChromeOS", false),
+		("isNative", true),
+		("isElectron", false),
+		("isWeb", false),
+		("isIOS", false),
+		("isMobile", false),
+		("isCI", false),
+	];
+
+	Flags
+		.iter()
+		.map(|(Key, Value)| {
+			let mut Row = Type {
+				Id:format!("{Variant}/Platform/vs/base/common/platform/{Key}"),
+
+				Variant:Variant.to_string(),
+
+				Kind:"Platform".to_string(),
+
+				Target:"vs/base/common/platform".to_string(),
+
+				Key:Key.to_string(),
+
+				Value:Value.to_string(),
+
+				Digest:String::new(),
+
+				Derivation:format!("platform.ts/host/{Os}"),
+			};
+
+			Row.Digest = Digest_For(&Row);
+
+			Row
+		})
+		.collect()
 }
 
 /// The product field a `Product*` env key names, or `None` for a key that is

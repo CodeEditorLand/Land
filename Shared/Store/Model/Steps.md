@@ -3,13 +3,13 @@
 # Store - Steps
 
 revision: `working-tree`
-digest: `b6f3966d9d65bc1a9c8464dbd4c2589cf906aa6b82ce4eceafceaa93789d63bc`
+digest: `68a50fc3781671455792d15d62e6c97f1eef75da1de69c3c49c183967fa9e80a`
 
 | Id | Procedure | Profile | Input | Digest | Command | Gate | Outcome | Receipt |
 |---|---|---|---|---|---|---|---|---|
-| `Procedure/Substitute/contract` | `Procedure/Substitute` | `Substitute` | `loggerService@vs/platform/log/common/log.ts` | `1c2659b710ce3512cbdd66821f63e4f72df0449c80b764bac1094228c3843ad5` | `Schema::Members` | boundary schemas present | `Settled` | `substitute-8d2cf899dbfe` |
-| `Procedure/Substitute/lower` | `Procedure/Substitute` | `Substitute` | `loggerService@vs/platform/log/common/log.ts` | `61f4c15b96f00b2eb1e281d65bc27659dbf250daeb2716668e319990da6ece14` | `Lower::Provider` | contract present | `Settled` | `substitute-8d2cf899dbfe` |
-| `Procedure/Substitute/resolve` | `Procedure/Substitute` | `Substitute` | `loggerService@vs/platform/log/common/log.ts` | `5c35affb8d5592b3080d79210b62fe050acd3333c25a222bec616ba23629c82d` | `Store::Service::Read` | service declared | `Settled` | `substitute-8d2cf899dbfe` |
-| `Procedure/Substitute/settle` | `Procedure/Substitute` | `Substitute` | `loggerService@vs/platform/log/common/log.ts` | `a5dcc07b4e3a0b3369e1edde805ef5733b50fb3613a366d628c2655debaa74ea` | `Substitute::Settle` | `Every_Settled_Step_Has_A_Receipt` | `Settled` | `substitute-8d2cf899dbfe` |
-| `Procedure/Substitute/verify` | `Procedure/Substitute` | `Substitute` | `loggerService@vs/platform/log/common/log.ts` | `7862fbc407f9888dfc2140f67e54d66144ec6ed51e28544c6928ac2a6f357020` | `Store::Check::Run` | 0 diagnostics | `Settled` | `substitute-8d2cf899dbfe` |
-| `Procedure/Substitute/wire` | `Procedure/Substitute` | `Substitute` | `loggerService@vs/platform/log/common/log.ts` | `e9af99ea3b8fb902ba7ec44ffecc5728aaf72f751b6b09b59e09cb2a7c478b03` | `Channel::Reach` | channel reach present | `Settled` | `substitute-8d2cf899dbfe` |
+| `Procedure/Substitute/contract` | `Procedure/Substitute` | `Substitute` | `downloadService@vs/platform/download/common/download.ts` | `332d96604b43fed460616db4b8d64533ceea9538d43fed6985f8788910957078` | `Schema::Members` | boundary schemas present | `Settled` | `substitute-02aafa65c052` |
+| `Procedure/Substitute/lower` | `Procedure/Substitute` | `Substitute` | `downloadService@vs/platform/download/common/download.ts` | `4b6620acb38d32fe8d9cf5b774027591fe61206de52086dc59df169fc1147e93` | `Lower::Provider` | contract present | `Settled` | `substitute-02aafa65c052` |
+| `Procedure/Substitute/resolve` | `Procedure/Substitute` | `Substitute` | `downloadService@vs/platform/download/common/download.ts` | `b80be2c4f27c298f6b80ab6b5f56cffb3e73cf12f94f60f3aff81857fe611d8a` | `Store::Service::Read` | service declared | `Settled` | `substitute-02aafa65c052` |
+| `Procedure/Substitute/settle` | `Procedure/Substitute` | `Substitute` | `downloadService@vs/platform/download/common/download.ts` | `78f061a67b2b2d4d06f265305b51517fa307b844f2d7fd76296fbe2d2a8b0c07` | `Substitute::Settle` | `Every_Settled_Step_Has_A_Receipt` | `Settled` | `substitute-02aafa65c052` |
+| `Procedure/Substitute/verify` | `Procedure/Substitute` | `Substitute` | `downloadService@vs/platform/download/common/download.ts` | `7862fbc407f9888dfc2140f67e54d66144ec6ed51e28544c6928ac2a6f357020` | `Store::Check::Run` | 0 diagnostics | `Settled` | `substitute-02aafa65c052` |
+| `Procedure/Substitute/wire` | `Procedure/Substitute` | `Substitute` | `downloadService@vs/platform/download/common/download.ts` | `1d9487392cb77b13c71f1c299c7705ce984d1b8fb8e245ef9545b43a793568bc` | `Channel::Reach` | channel reach present | `Settled` | `substitute-02aafa65c052` |
