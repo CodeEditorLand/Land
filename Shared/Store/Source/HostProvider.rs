@@ -236,9 +236,7 @@ pub fn Active<'a>(
 	match Active.as_slice() {
 		[One] => Ok(*One),
 
-		[] => Err(format!(
-			"no active host provider for contract `{Contract}`"
-		)),
+		[] => Err(format!("no active host provider for contract `{Contract}`")),
 
 		Many => {
 			let Ids:Vec<&str> =
