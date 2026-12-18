@@ -115,3 +115,50 @@ fn No_Hand_Seal_In_Store_Source() {
 		"hand-rolled seal checks in Store code (use Store::Seal): {Bad:?}"
 	);
 }
+
+#[test]
+fn No_Hand_Scratch_In_Store_Tests() {
+	let Dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("Test");
+
+	let mut Bad:Vec<String> = Vec::new();
+
+	let Ok(Entries) = std::fs::read_dir(&Dir) else {
+		return;
+	};
+
+	for Each in Entries.flatten() {
+		let At = Each.path();
+
+		let Some(Name) = At.file_name().and_then(|Each| Each.to_str()) else {
+			continue;
+		};
+
+		if At.extension().and_then(|Each| Each.to_str()) != Some("rs") {
+			continue;
+		}
+
+		if Name == "Support.rs" {
+			continue;
+		}
+
+		let Text = std::fs::read_to_string(&At).unwrap_or_default();
+
+		for (Index, Line) in Text.lines().enumerate() {
+			let Trim = Line.trim_start();
+
+			if Trim.starts_with("//") {
+				continue;
+			}
+
+			if Line.contains("std::env::temp_dir") {
+				Bad.push(format!("{}:{}", At.display(), Index + 1));
+			}
+		}
+	}
+
+	assert!(
+		Bad.is_empty(),
+		"hand-rolled temp dirs in Store tests (use Support::Scratch/Fixture): \
+		 {Bad:?}"
+	);
+}

@@ -462,12 +462,9 @@ fn a_record_carries_a_repo_relative_address() {
 fn publishing_an_address_outside_the_land_root_is_refused() {
 	let Fixture = Fixture::New("outside");
 
-	let Outside = std::env::temp_dir()
-		.join(format!("store-round-beyond-{}", std::process::id()));
+	let Beyond = Fixture::New("beyond");
 
-	let _ = std::fs::remove_dir_all(&Outside);
-
-	std::fs::create_dir_all(&Outside).expect("outside");
+	let Outside = Beyond.Root.clone();
 
 	std::fs::write(Outside.join("one.js"), "alpha").expect("file");
 
@@ -484,8 +481,6 @@ fn publishing_an_address_outside_the_land_root_is_refused() {
 		Fault.contains("outside the Land root"),
 		"expected a refusal naming the root, got: {Fault}"
 	);
-
-	let _ = std::fs::remove_dir_all(&Outside);
 }
 
 #[test]
