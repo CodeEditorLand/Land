@@ -20,8 +20,10 @@
 //! ## What it refuses
 //!
 //! - A row without an element, kind, cause or retirement condition.
+//! - A row without a witness: a symptom nobody probes cannot be retired.
 //! - A kind outside `Mechanism`, `Product`, `Workaround`.
 //! - A status outside `Open`, `Retiring`, `Retired`.
+//! - A regime token outside the declared `Backplane::Regime` axes.
 
 Family! {
 
@@ -90,11 +92,15 @@ Family! {
 			("Cause", &Each.Cause),
 
 			("Retire", &Each.Retire),
+
+			("Witness", &Each.Witness),
 		] {
 			if Value.is_empty() {
 				return Err(format!("a workaround needs a {Field}"));
 			}
 		}
+
+		Backplane::Regime::Check(&Each.Regime)?;
 
 		match Each.Kind.as_str() {
 			"Mechanism" | "Product" | "Workaround" => {},

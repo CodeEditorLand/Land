@@ -46,6 +46,7 @@ macro_rules! Projection {
 		$Rows:path,
 
 		[$(($Header:literal, $Template:literal)),+ $(,)?]
+		$(, Selection: $Selection:expr)? $(,)?
 	) => {
 		/// Render this projection from the store rows.
 		pub fn $Name(
@@ -78,7 +79,10 @@ macro_rules! Projection {
 					serde_json::to_value(One)
 						.map_err(|Each| format!("{Each}"))
 				})
-				.collect::<Result<_, String>>()?;
+				.collect::<Result<Vec<_>, String>>()?
+				.into_iter()
+				$( .filter($Selection) )?
+				.collect();
 
 			Ok($crate::Model::Table(&PLAN, Revision, &Values))
 		}

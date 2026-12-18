@@ -78,6 +78,10 @@ name = "ErrorProbe"
 path = "Test/ErrorProbe.rs"
 
 [[test]]
+name = "Workaround"
+path = "Test/Workaround.rs"
+
+[[test]]
 name = "Emit"
 path = "Test/Emit.rs"
 

@@ -736,13 +736,21 @@ fn Checks(Arguments:&[String]) {
 		&Store::Check::Defaults(),
 	) {
 		Ok(Count) => {
+			let Terminals = Store::Terminal::Write(
+				std::path::Path::new(&Arguments[1]),
+				&Store::Terminal::Defaults(),
+			)
+			.unwrap_or(0);
+
 			let Keys = Store::Reducer::Run(
 				std::path::Path::new(&Arguments[1]),
 				"Keys::Collect",
 			)
 			.unwrap_or_else(|Why| Why);
 
-			println!("checks	{Count} check(s) written; {Keys}");
+			println!(
+				"checks	{Count} check(s) written; {Terminals} terminal(s) written; {Keys}"
+			);
 		},
 
 		Err(Why) => {
