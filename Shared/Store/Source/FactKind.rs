@@ -9,6 +9,16 @@
 //! `Decision` promotes it.
 //!
 //! Declared through `Family!` (`Projection: "factkinds"`).
+//!
+//! ## Why it exists
+//!
+//! The row shape, table and projection are declared once here; `Family!`
+//! derives the typed read/write surface so no caller re-declares them.
+//!
+//! ## What it refuses
+//!
+//! - A row that does not match the declared fields: refused at write by the
+//!   generated `Family!` surface.
 
 Family! {
 

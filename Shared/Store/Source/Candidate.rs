@@ -8,6 +8,19 @@
 //! `Admitted`; a proposal without evidence or a gate is refused at write.
 //!
 //! Declared through `Family!` (`Projection: "candidates"`).
+//!
+//! ## Why it exists
+//!
+//! The row shape, table and projection are declared once here; `Family!`
+//! derives the typed read/write surface, and the status transition is one
+//! owner (`Candidate` rows are moved only through it).
+//!
+//! ## What it refuses
+//!
+//! - A status outside `Proposed | Admitted | Refused | Retired`: refused at
+//!   write.
+//! - An admitted candidate without provenance: refused by
+//!   `Candidate_Admitted_Has_Digests`.
 
 Family! {
 

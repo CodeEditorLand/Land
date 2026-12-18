@@ -8,6 +8,18 @@
 //! from this table instead of rewriting them.
 //!
 //! Declared through `Family!` (`Projection: "tools"`).
+//!
+//! ## Why it exists
+//!
+//! The row shape, table and projection are declared once here; `Family!`
+//! derives the typed read/write surface so no caller re-declares them.
+//!
+//! ## What it refuses
+//!
+//! - A row that does not match the declared fields: refused at write by the
+//!   generated `Family!` surface.
+//! - A tool without its gate proof: not admitted, so no caller discovers it
+//!   as reusable.
 
 Family! {
 
