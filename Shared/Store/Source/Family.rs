@@ -22,6 +22,8 @@
 //!   `Consistent`.
 //! - A family without a check: `Every_Family_Has_A_Consistent_Check` names it.
 
+use std::cell::RefCell;
+
 use std::path::Path;
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
@@ -92,6 +94,57 @@ pub struct Descriptor {
 	pub Consistent:fn(&Path) -> Result<Vec<(String, String)>, String>,
 }
 
+/// The active write transaction of the current thread: a `Write_Rows` (or a
+/// reducer driving several writes) owns the transaction; every write and hook
+/// dispatch inside joins it, and an error drops it uncommitted so the whole
+/// unit rolls back.
+thread_local! {
+	static Active:RefCell<Option<redb::WriteTransaction>> =
+		const { RefCell::new(None) };
+}
+
+/// Run `Work` inside one write transaction: every `Write_Rows` and hook
+/// dispatch inside joins the same transaction; `Ok` commits, `Err` drops the
+/// transaction (redb aborts it) so the whole unit is atomic. A nested call
+/// joins the active transaction instead of opening a second one.
+pub fn Txn<T>(
+	Store:&Path,
+
+	Work:impl FnOnce() -> Result<T, String>,
+) -> Result<T, String> {
+	if Active.with(|Cell| Cell.borrow().is_some()) {
+		return Work();
+	}
+
+	let Inner = crate::Open::Write(Store)?;
+
+	let Write = S!(Try(Inner.begin_write()))?;
+
+	Active.with(|Cell| *Cell.borrow_mut() = Some(Write));
+
+	match Work() {
+		Ok(Value) => {
+			let Write = Active.with(|Cell| Cell.borrow_mut().take());
+
+			if let Some(Write) = Write {
+				S!(Try(Write.commit()))?;
+			}
+
+			drop(Inner);
+
+			Ok(Value)
+		},
+
+		Err(Why) => {
+			Active.with(|Cell| *Cell.borrow_mut() = None);
+
+			drop(Inner);
+
+			Err(Why)
+		},
+	}
+}
+
 /// Replace a table's rows with the validated, JSON-encoded rows. When
 /// `Projection` names `(projection, schema)`, the same transaction writes the
 /// `Metadata/<projection>` row `{ Schema, Scope: "global" }`.
@@ -136,11 +189,42 @@ pub fn Write_Rows<T:Serialize>(
 		}
 	}
 
-	let Inner = crate::Open::Write(Store)?;
+	let Count = Rows.len();
 
-	let Write = S!(Try(Inner.begin_write()))?;
+	crate::Family::Txn(Store, || {
+		Write_Active(At, Rows, &Key, Projection, Append, Scope)?;
 
-	{
+		// The reducers attached to this family (`After` / `Write`) run in the
+		// same transaction; a hook failure aborts the write with it.
+		crate::Hook::Dispatch(Store, Name, "After")?;
+
+		Ok(())
+	})?;
+
+	Ok(Count)
+}
+
+/// The table-writing half of `Write_Rows`, inside the active transaction.
+fn Write_Active<T:Serialize>(
+	At:TableDefinition<'static, &'static str, &'static [u8]>,
+
+	Rows:&[T],
+
+	Key:&impl Fn(&T) -> String,
+
+	Projection:Option<(&'static str, &'static str)>,
+
+	Append:bool,
+
+	Scope:Option<fn(&T) -> String>,
+) -> Result<(), String> {
+	Active.with(|Cell| {
+		let Borrow = Cell.borrow();
+
+		let Write = Borrow
+			.as_ref()
+			.ok_or_else(|| String::from("write outside a transaction"))?;
+
 		let mut Table = S!(Try(Write.open_table(At)))?;
 
 		let Range = S!(Try(Table.iter()))?;
@@ -279,23 +363,14 @@ pub fn Write_Rows<T:Serialize>(
 
 			S!(Try(Meta.insert(Digest_Key.as_str(), Digest_Bytes.as_slice())))?;
 		}
-	}
 
-	S!(Try(Write.commit()))?;
-
-	// Release the writer handle before dispatch: a hook runs a reducer that
-	// opens its own write handle on the same store.
-	drop(Inner);
-
-	// The write is committed: run the reducers attached to this family
-	// (`After` / `Write`) through the one dispatcher. A hook failure is
-	// reported, never silently dropped; the depth guard stops recursion.
-	crate::Hook::Dispatch(Store, Name, "After")?;
-
-	Ok(Rows.len())
+		Ok(())
+	})
 }
 
-/// Read every row of a table, decoded and sorted by key.
+/// Read every row of a table, decoded and sorted by key. Inside an active
+/// transaction the rows are read from that transaction (uncommitted writes are
+/// visible to hooks); outside it, from a read-only snapshot.
 pub fn Read_Rows<T:DeserializeOwned>(
 	Store:&Path,
 
@@ -303,23 +378,47 @@ pub fn Read_Rows<T:DeserializeOwned>(
 
 	Key:impl Fn(&T) -> String,
 ) -> Result<Vec<T>, String> {
-	let Inner = crate::Open::Read(Store)?;
-
-	let Read = S!(Try(Inner.begin_read()))?;
-
 	let mut Out:Vec<T> = Vec::new();
 
-	if let Ok(Table) = Read.open_table(At) {
-		for Each in Table.iter().map_err(|Problem| format!("{Problem}"))? {
-			let (RowKey, Bytes) =
-				Each.map_err(|Problem| format!("{Problem}"))?;
+	if Active.with(|Cell| Cell.borrow().is_some()) {
+		Active.with(|Cell| {
+			let Borrow = Cell.borrow();
 
-			let One:T =
-				serde_json::from_slice(Bytes.value()).map_err(|Problem| {
-					format!("row `{}`: {Problem}", RowKey.value())
-				})?;
+			let Write = Borrow.as_ref().unwrap();
 
-			Out.push(One);
+			if let Ok(Table) = Write.open_table(At) {
+				for Each in Table.iter().map_err(|Problem| format!("{Problem}"))? {
+					let (RowKey, Bytes) =
+						Each.map_err(|Problem| format!("{Problem}"))?;
+
+					let One:T = serde_json::from_slice(Bytes.value())
+						.map_err(|Problem| {
+							format!("row `{}`: {Problem}", RowKey.value())
+						})?;
+
+					Out.push(One);
+				}
+			}
+
+			Ok::<(), String>(())
+		})?;
+	} else {
+		let Inner = crate::Open::Read(Store)?;
+
+		let Read = S!(Try(Inner.begin_read()))?;
+
+		if let Ok(Table) = Read.open_table(At) {
+			for Each in Table.iter().map_err(|Problem| format!("{Problem}"))? {
+				let (RowKey, Bytes) =
+					Each.map_err(|Problem| format!("{Problem}"))?;
+
+				let One:T =
+					serde_json::from_slice(Bytes.value()).map_err(|Problem| {
+						format!("row `{}`: {Problem}", RowKey.value())
+					})?;
+
+				Out.push(One);
+			}
 		}
 	}
 

@@ -97,3 +97,35 @@ fn a_hook_with_an_unknown_phase_is_refused() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+#[test]
+fn a_failing_hook_rolls_back_the_write() {
+	let At = Scratch("rollback");
+
+	let mut Bad = Row("Store/HostEntry/Bad", 1);
+
+	Bad.Reducer = "No::Such_Reducer".to_string();
+
+	Hook::Write(&At, &[Bad]).expect("write hook");
+
+	let Outcome = Store::HostEntry::Write(
+		&At,
+		&[Store::HostEntry::Type {
+			Host: "Tauri".to_string(),
+			From: "a".to_string(),
+			To: "b".to_string(),
+			Mode: "Disk".to_string(),
+		}],
+	);
+
+	assert!(Outcome.is_err(), "the hook fails the write");
+
+	let Entries = Store::HostEntry::Read(&At).expect("read host entries");
+
+	assert!(
+		Entries.is_empty(),
+		"the failed hook rolled the write back with it"
+	);
+
+	let _ = std::fs::remove_file(&At);
+}

@@ -114,7 +114,9 @@ fn Defaults_Decl() -> Vec<Type> {
 /// refused by name, naming its Element and Kind; an id the table does not know
 /// is refused too.
 pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
-	match Id {
+	// A reducer is one transaction: every `Write_Rows` inside joins it and a
+	// failure (including a hook's) rolls the whole reducer back.
+	crate::Family::Txn(Store, || match Id {
 		"Tree::Derive" => {
 			let Rows = crate::Tree::Derive(Store)?;
 
@@ -524,5 +526,5 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				},
 			}
 		},
-	}
+	})
 }
