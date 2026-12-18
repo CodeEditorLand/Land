@@ -95,6 +95,8 @@ pub mod Context;
 
 pub mod Concept;
 
+pub mod Fanout;
+
 pub mod Consumer;
 
 pub mod Cascade;
