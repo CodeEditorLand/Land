@@ -213,7 +213,7 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 		},
 
 		Recipe::Touches => {
-			let Rows = crate::Rail::Read_Touches(Store).unwrap_or_default();
+			let Rows = S!(crate::Rail::Read_Touches(Store) |> Default);
 
 			Model::Touches(Element, "working-tree", &Rows)
 		},
@@ -282,7 +282,7 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 
 		Recipe::Diagnostics => {
 			let Rows =
-				crate::Check::Read_Diagnostics(Store).unwrap_or_default();
+				S!(crate::Check::Read_Diagnostics(Store) |> Default);
 
 			Model::Diagnostics(Element, "working-tree", &Rows)
 		},
@@ -356,12 +356,13 @@ pub fn Fn(
 
 	let ModelDir = Dir.join("Model");
 
-	if !ModelDir.is_dir() {
-		return Err(format!(
+	S!(Guard(
+		ModelDir.is_dir(),
+		format!(
 			"element `{Element}` has no Model directory at {}",
 			ModelDir.display()
-		));
-	}
+		)
+	));
 
 	let mut Files:Vec<(String, Recipe)> = Vec::new();
 
@@ -373,10 +374,10 @@ pub fn Fn(
 			continue;
 		}
 
-		let Stem = At
+		let Stem = S!(At
 			.file_stem()
 			.and_then(|Each| Each.to_str())
-			.unwrap_or_default()
+			|> Default)
 			.to_string();
 
 		match Recipe_Of(&Stem) {
@@ -441,9 +442,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 	let mut Out:Vec<(String, PathBuf)> = Vec::new();
 
 	for Member in Members {
-		let Some(Relative) = Member.as_str() else {
-			continue;
-		};
+		let Relative = S!(Let_Some(Member.as_str(), Relative, { continue; }));
 
 		let Trimmed = Relative.trim_end_matches('/');
 
@@ -503,7 +502,7 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 	for At in Files {
 		let Name = S!(At |> Name |> Or("Model"));
 
-		let Text = std::fs::read_to_string(At).unwrap_or_default();
+		let Text = S!(std::fs::read_to_string(At) |> Default);
 
 		Parts.push(format!("{Name}={}", Model::Digest_Of(&Text)));
 	}

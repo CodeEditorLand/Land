@@ -316,11 +316,12 @@ pub fn Write_Rows<T:Serialize>(
 	for Each in Rows {
 		let At = Key(Each);
 
-		if !Seen.insert(At.clone()) {
-			return Err(format!(
+		S!(Guard(
+			Seen.insert(At.clone()),
+			format!(
 				"duplicate key `{At}`: a family table holds one row per key"
-			));
-		}
+			)
+		));
 	}
 
 	let Count = Rows.len();
@@ -464,7 +465,7 @@ fn Write_Active<T:Serialize>(
 					.map(|Each| {
 						(
 							Key(Each),
-							serde_json::to_vec(Each).unwrap_or_default(),
+							S!(serde_json::to_vec(Each) |> Default),
 						)
 					})
 					.collect()
@@ -501,8 +502,7 @@ fn Write_Active<T:Serialize>(
 				let mut History:Vec<String> =
 					match S!(Try(Meta.get(History_Key.as_str())))? {
 						Some(Value) => {
-							serde_json::from_slice(Value.value())
-								.unwrap_or_default()
+							S!(serde_json::from_slice(Value.value()) |> Default)
 						},
 
 						None => Vec::new(),
@@ -1143,9 +1143,9 @@ pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> String {
 pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 	let Families = All();
 
-	let Some(One) = Families.iter().find(|Each| Each.Name == Name) else {
+	let One = S!(Let_Some(Families.iter().find(|Each| Each.Name == Name), One, {
 		return Err(format!("unknown family '{Name}'"));
-	};
+	}));
 
 	let Inner = crate::Open::Read(Store)?;
 
@@ -1209,9 +1209,7 @@ pub fn Rehash(Store:&Path) -> Result<usize, String> {
 	let mut Digests:Vec<(String, String)> = Vec::new();
 
 	for One in &Families {
-		let Some(Projection) = One.Projection else {
-			continue;
-		};
+		let Projection = S!(Let_Some(One.Projection, Projection, { continue; }));
 
 		let Rows = (One.Count)(Store).unwrap_or(0);
 

@@ -396,7 +396,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		.map(|Each| Each.Title)
 		.collect();
 
-	for Each in crate::View::Read(Store).unwrap_or_default() {
+	for Each in S!(crate::View::Read(Store) |> Default) {
 		for Read in &Each.Reads {
 			if !Known_Families.contains(&Read.as_str()) {
 				Out.push(One(
@@ -846,9 +846,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						.strip_prefix("export const enum ")
 						.or_else(|| Trim.strip_prefix("const enum "));
 
-					let Some(Rest) = Rest else {
-						continue;
-					};
+					let Rest = S!(Let_Some(Rest, Rest, { continue; }));
 
 					let Name:String = Rest
 						.chars()
@@ -942,21 +940,15 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				};
 
 				for (Index, Line) in Text.lines().enumerate() {
-					let Some(At) = Line.find("extensionPoint:") else {
-						continue;
-					};
+					let At = S!(Let_Some(Line.find("extensionPoint:"), At, { continue; }));
 
 					let After = &Line[At + "extensionPoint:".len()..];
 
-					let Some(First) = After.find('"') else {
-						continue;
-					};
+					let First = S!(Let_Some(After.find('"'), First, { continue; }));
 
 					let Rest = &After[First + 1..];
 
-					let Some(Last) = Rest.find('"') else {
-						continue;
-					};
+					let Last = S!(Let_Some(Rest.find('"'), Last, { continue; }));
 
 					let Id = &Rest[..Last];
 
@@ -1060,11 +1052,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		for Each in S!(crate::Event::Read(Store) |> Default) {
 			let Lines = Cache.entry(Each.Module.clone()).or_insert_with(|| {
-				std::fs::read_to_string(Vs.join(&Each.Module))
+				S!(std::fs::read_to_string(Vs.join(&Each.Module))
 					.map(|Text| {
 						Text.lines().map(|Line| Line.to_string()).collect()
 					})
-					.unwrap_or_default()
+					|> Default)
 			});
 
 			let Index = Each.Line.saturating_sub(1) as usize;
@@ -1122,7 +1114,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// The stored Position table equals what Derive computes from the tables.
 	{
 		let Derived_Position =
-			crate::Position::Derive(Store).unwrap_or_default();
+			S!(crate::Position::Derive(Store) |> Default);
 
 		let Stored_Position = S!(crate::Position::Read(Store) |> Default);
 
@@ -1181,19 +1173,15 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					continue;
 				};
 
-				let Some(Start) = Text.find("StoreNotice::Notice!") else {
-					continue;
-				};
+				let Start = S!(Let_Some(Text.find("StoreNotice::Notice!"), Start, { continue; }));
 
 				let Rest = &Text[Start..];
 
-				let Some(End) = Rest.find('}') else {
-					continue;
-				};
+				let End = S!(Let_Some(Rest.find('}'), End, { continue; }));
 
 				let Block = &Rest[..End];
 
-				let Element = Block
+				let Element = S!(Block
 					.find("Element:")
 					.and_then(|Open| {
 						let After = &Block[Open + "Element:".len()..];
@@ -1204,7 +1192,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 						Some(After[First + 1..First + 1 + Last].to_string())
 					})
-					.unwrap_or_default();
+					|> Default);
 
 				if Element.is_empty() {
 					continue;
@@ -1221,9 +1209,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						while let Some(Paren) = List.find('(') {
 							let After = &List[Paren + 1..];
 
-							let Some(Comma) = After.find(',') else {
-								break;
-							};
+							let Comma = S!(Let_Some(After.find(','), Comma, { break; }));
 
 							let From = After[..Comma]
 								.trim()
@@ -1232,9 +1218,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 							let After_From = &After[Comma + 1..];
 
-							let Some(Close_Paren) = After_From.find(')') else {
-								break;
-							};
+							let Close_Paren = S!(Let_Some(After_From.find(')'), Close_Paren, { break; }));
 
 							let Kind = After_From[..Close_Paren]
 								.trim()
@@ -1298,9 +1282,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			for Entry in Entries.flatten() {
 				let At = Entry.path();
 
-				let Some(Name) = S!(Name(At)) else {
-					continue;
-				};
+				let Name = S!(Let_Some(S!(Name(At)), Name, { continue; }));
 
 				if !At.join("Model").is_dir() {
 					continue;
@@ -1423,7 +1405,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 
 		let Actual =
-			crate::Family::Table_Digest(Store, Family.Name).unwrap_or_default();
+			S!(crate::Family::Table_Digest(Store, Family.Name) |> Default);
 
 		let Key = Family.Projection.unwrap_or(Family.Name);
 
@@ -1457,7 +1439,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	{
 		let Stored = S!(crate::Boundary::Read(Store) |> Default);
 
-		let Derived = crate::Boundary::Derive(Store).unwrap_or_default();
+		let Derived = S!(crate::Boundary::Derive(Store) |> Default);
 
 		for Each in &Derived {
 			let Matched = Stored.iter().any(|One| {
@@ -1674,7 +1656,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// returns the rows that fail its validation, and the check id is the
 	// family's derived `<Family>_Consistent`.
 	for Family in crate::Family::All() {
-		for (Subject, Why) in (Family.Consistent)(Store).unwrap_or_default() {
+		for (Subject, Why) in S!((Family.Consistent)(Store) |> Default) {
 			Out.push(One(Family.Check, &Subject, "Error", &Why));
 		}
 	}
@@ -1981,8 +1963,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// Every mined motif is claimed or explicitly ignored: the catalogue has no
 	// silent unclaimed entry.
 	let Ignored:std::collections::BTreeSet<String> =
-		crate::Decision::Read(Store)
-			.unwrap_or_default()
+		S!(crate::Decision::Read(Store) |> Default)
 			.into_iter()
 			.filter(|Each| Each.Kind == "Ignore")
 			.map(|Each| Each.Subject)
@@ -2348,7 +2329,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// and parsed every row again for every key.
 	let Stored = S!(crate::Keys::Read(Store) |> Default);
 
-	let Derived = crate::Keys::Collect(Store).unwrap_or_default();
+	let Derived = S!(crate::Keys::Collect(Store) |> Default);
 
 	let Stored_Keys:std::collections::BTreeSet<String> = S!(Keyed_List(Stored));
 
@@ -2409,7 +2390,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		// The authored files (`Require/*.json`, `Policy.json`) stay the
 		// input; the store records what they said. Re-deriving here names a
 		// file edited after the record was written instead of believing it.
-		let Wanted = crate::Require::Derive(Root).unwrap_or_default();
+		let Wanted = S!(crate::Require::Derive(Root) |> Default);
 
 		let Stored = S!(crate::Require::Read(Store) |> Default);
 
@@ -2426,7 +2407,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			));
 		}
 
-		let Wanted = crate::Policy::Derive(Root).unwrap_or_default();
+		let Wanted = S!(crate::Policy::Derive(Root) |> Default);
 
 		let Stored = S!(crate::Policy::Read(Store) |> Default);
 
@@ -2474,7 +2455,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	Wanted.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
-	let Current = Read_Diagnostics(Store).unwrap_or_default();
+	let Current = S!(Read_Diagnostics(Store) |> Default);
 
 	match Current == Wanted {
 		true => {},

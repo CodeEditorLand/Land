@@ -73,17 +73,19 @@ Family! {
 			));
 		}
 
-		if !crate::Seal::Known(Store, crate::Table::Capability, &Each.Capability) {
-			return Err(format!(
+		S!(Guard(
+			crate::Seal::Known(Store, crate::Table::Capability, &Each.Capability),
+			format!(
 				"capability `{}` is absent",
 
 				Each.Capability
-			));
-		}
+			)
+		));
 
-		if !crate::Seal::Known(Store, crate::Table::Reducer, &Each.Reducer) {
-			return Err(format!("reducer `{}` is absent", Each.Reducer));
-		}
+		S!(Guard(
+			crate::Seal::Known(Store, crate::Table::Reducer, &Each.Reducer),
+			format!("reducer `{}` is absent", Each.Reducer)
+		));
 
 		if !Each.Type.is_empty()
 
@@ -100,17 +102,19 @@ Family! {
 		let Rails = S!(crate::Rail::Read(Store) |> Default);
 
 		for Rail in &Each.Rails {
-			if !Rails.iter().any(|One| &One.Id == Rail) {
-				return Err(format!("feature rail `{Rail}` is absent"));
-			}
+			S!(Guard(
+				Rails.iter().any(|One| &One.Id == Rail),
+				format!("feature rail `{Rail}` is absent")
+			));
 		}
 
 		let Checks = S!(crate::Check::Read(Store) |> Default);
 
 		for Check in &Each.Checks {
-			if !Checks.iter().any(|One| &One.Id == Check) {
-				return Err(format!("feature check `{Check}` is absent"));
-			}
+			S!(Guard(
+				Checks.iter().any(|One| &One.Id == Check),
+				format!("feature check `{Check}` is absent")
+			));
 		}
 
 		Ok(())
@@ -164,11 +168,11 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Vec::new();
 
 	for Capability in &Capabilities {
-		let Aliases:Vec<&str> = Type_Aliases
+		let Aliases:Vec<&str> = S!(Type_Aliases
 			.iter()
 			.find(|(Name, _)| *Name == Capability.Id)
 			.map(|(_, List)| List.to_vec())
-			.unwrap_or_default();
+			|> Default);
 
 		let Named = |Spelling:String| -> Option<&crate::Schema::Type> {
 			Schema_By_Name.get(Spelling.as_str()).copied()

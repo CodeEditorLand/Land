@@ -174,20 +174,20 @@ pub fn Advance(
 
 	Receipt:&str,
 ) -> Result<Vec<crate::Step::Type>, String> {
-	let Some(First) = Steps.first() else {
+	let First = S!(Let_Some(Steps.first(), First, {
 		return Err(String::from("a procedure plan needs steps"));
-	};
+	}));
 
 	let Id = format!("{}/{}", First.Procedure, Hook);
 
 	let mut Updated = Steps.to_vec();
 
-	let Some(Step) = Updated.iter_mut().find(|Each| Each.Id == Id) else {
+	let Step = S!(Let_Some(Updated.iter_mut().find(|Each| Each.Id == Id), Step, {
 		return Err(format!(
 			"procedure plan `{}` has no step for hook `{Hook}`",
 			First.Procedure
 		));
-	};
+	}));
 
 	if !matches!(Outcome, "Ran" | "Refused" | "Settled") {
 		return Err(format!(
@@ -195,7 +195,6 @@ pub fn Advance(
 			Step.Id
 		));
 	}
-
 	let Allowed = match Step.Outcome.as_str() {
 		"Pending" => matches!(Outcome, "Ran" | "Refused"),
 
