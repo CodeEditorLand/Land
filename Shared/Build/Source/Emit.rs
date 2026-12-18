@@ -416,6 +416,42 @@ Tables! {
 		Subscription_Template,
 		"Subscriptions.rs"
 	),
+	(
+		Emit_Connection_Registry,
+		Render_Connection,
+		Template_Connection,
+		Connection,
+		Connection_Registry,
+		Connection_Template,
+		"Connections.rs"
+	),
+	(
+		Emit_Freeze_Registry,
+		Render_Freeze,
+		Template_Freeze,
+		Freeze,
+		Freeze_Registry,
+		Freeze_Template,
+		"Freezes.rs"
+	),
+	(
+		Emit_Lock_Registry,
+		Render_Lock,
+		Template_Lock,
+		Lock,
+		Lock_Registry,
+		Lock_Template,
+		"Locks.rs"
+	),
+	(
+		Emit_View_Registry,
+		Render_View,
+		Template_View,
+		View,
+		View_Registry,
+		View_Template,
+		"Views.rs"
+	),
 }
 
 /// Write the expanded form into `Target` (`OUT_DIR/Expanded/<File>`): the
