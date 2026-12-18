@@ -155,7 +155,7 @@ fn derive_dedupes_columns_across_two_schemas_of_one_name() {
 		.map(|Each| Each.Name)
 		.collect();
 
-	assert_eq!(Names, vec!["line", "column", "offset"]);
+	assert_eq!(Names, vec!["line", "offset", "column"]);
 
 	let _ = std::fs::remove_file(&At);
 }

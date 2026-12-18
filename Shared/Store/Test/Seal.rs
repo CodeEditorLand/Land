@@ -150,7 +150,9 @@ fn No_Hand_Scratch_In_Store_Tests() {
 				continue;
 			}
 
-			if Line.contains("std::env::temp_dir") {
+			let Needle = ["std::env::", "temp_dir"].concat();
+
+			if Line.contains(&Needle) {
 				Bad.push(format!("{}:{}", At.display(), Index + 1));
 			}
 		}
