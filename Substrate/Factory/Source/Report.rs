@@ -1,23 +1,18 @@
 //! # Factory::Report: one expansion record on the shared grammar
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The build-time expansion record: a `Report::Word` plus shape name, stable
-//! shape ID, call-site path, origin and input/output digests. `Text` renders
-//! one tab-separated line through `Report::Join`.
+//! - A record MUST carry `Report::Word`, shape name, stable shape ID, call-site
+//!   path, origin and input/output digests; `Text` MUST render one
+//!   tab-separated line through `Report::Join`.
+//! - A format string at the call site MUST be refused; a non-deterministic
+//!   field MUST be refused (no clock or filesystem reads).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A build expansion currently has no answer to "what did it emit and why?".
-//! One record shape on the shared `Report` vocabulary lets the build manifest,
-//! a refusal and a dev telemetry span join on the same words and IDs.
-//!
-//! ## What it refuses
-//!
-//! - A format string at the call site: fields are passed, `Report::Join` owns
-//!   the separator and cleans tabs/newlines.
-//! - A non-deterministic field: the caller supplies digests and paths; this
-//!   module never reads the clock or the filesystem.
+//! - One record shape lets manifest, refusal and telemetry join on the same
+//!   words and IDs.
+//! - `Report::Join` owns the separator and cleans tabs/newlines.
 
 pub use ::Evidential::Word;
 

@@ -1,23 +1,16 @@
 //! # Lexical::Expand: expand one call or pipe
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The two call forms `T!` accepts: a named shape call `Name(Arg, ...)` or a
-//! pipe `Expr |> Atom |> Atom(Arg, ...)`. A pipe applies atoms first and
-//! shapes second to the accumulated pieces, left to right.
+//! - `T!` MUST accept `Name(Arg, ...)` and `Expr |> Atom |> Atom(Arg, ...)`; a
+//!   pipe MUST apply atoms first and shapes second left to right.
+//! - An input with no pipe separator or shape call, an unknown shape/atom, or
+//!   wrong argument count MUST be refused naming the shape/step/expected count.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The call language is a token grammar, not a Rust expression: `|>` is not
-//! an operator and a pipe step may be an atom with no parentheses. Parsing
-//! it here over pieces keeps expansion independent of `syn` and makes the
-//! refusals name the step or shape that failed.
-//!
-//! ## What it refuses
-//!
-//! - An input with no pipe separator and no shape call: names the two forms.
-//! - An unknown shape or atom: lists the known names.
-//! - A wrong argument count: names the shape or atom and the expected count.
+//! - Token grammar only, independent of `syn`.
+//! - `|>` is not a Rust operator; pipe steps may be bare atoms.
 //! - Trailing tokens after a pipe.
 
 use proc_macro2::Span;

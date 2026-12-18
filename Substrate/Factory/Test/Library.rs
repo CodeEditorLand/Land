@@ -1,19 +1,17 @@
 //! # Factory tests: authored lexemes expand to ordinary Rust
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Expands authored snippets with `Factory::Expand` and checks the generated
-//! tokens: named shapes, pipes, local lexemes, the generic declaration parser,
-//! the build-time provider hook, and the old macro-version examples
-//! (`Digest`, `Locked`, `Since`, `Keyed`, `Spanned`) plus the S2 domain
-//! lexicon as a local Factory fixture.
+//! - Tests MUST expand authored snippets with `Factory::Expand` and check named
+//!   shapes, pipes, local lexemes, declaration parser, provider hook and old
+//!   macro examples; S2 domain lexicon is a local fixture.
+//! - Expanded tokens MUST be pinned whitespace-normalised with the reference
+//!   table, declarations and provider bindings, without a consumer crate.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The expanded tokens are the product; a shape that expands to the wrong
-//! chain or a parser that accepts the wrong shape is a defect. These tests pin
-//! the token output (whitespace-normalised), the reference table, declarations
-//! and provider bindings without depending on a consumer crate.
+//! - Tests only; no production code.
+//! - Wrong chain or wrong accepted shape is a defect.
 
 #![allow(
 	non_snake_case,

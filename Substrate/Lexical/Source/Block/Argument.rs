@@ -1,18 +1,15 @@
 //! # Lexical::Block::Argument: split a parenthesised argument list
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Splits the pieces inside one `( ... )` group on top-level commas and
-//! normalises each argument.
+//! - Pieces inside one `( ... )` group MUST split on top-level commas and
+//!   normalise each argument.
+//! - An empty list MUST yield no arguments; nested groups MUST be preserved.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Call expansion and definition parsing share one argument-list splitter, so
-//! both read `Name(Arg, ...)` the same way.
-//!
-//! ## What it refuses
-//!
-//! Nothing: an empty list yields no arguments; nested groups are preserved.
+//! - One splitter shared by call expansion and definition parsing.
+//! - No error path here; callers report refusals.
 
 use crate::Piece::{Kind, Normalize, Piece};
 

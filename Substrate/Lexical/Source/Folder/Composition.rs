@@ -1,18 +1,15 @@
 //! # Lexical::Folder::Composition: shape composition text
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Renders a shape body as the composition column of the reference table:
-//! `template` for a quote body, or `Atom |> Shape(Arg)` for a pipe.
+//! - `Fn` MUST render a shape body as the reference composition column:
+//!   `template` for a quote body, or `Atom |> Shape(Arg)` for a pipe.
+//! - A template body MUST be reported as `template`.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The reference table is derived from the same body the folder compiles;
-//! keeping the text beside the body grammar avoids a second hand list.
-//!
-//! ## What it refuses
-//!
-//! Nothing: a template body is reported as `template`.
+//! - Text derives from the same body the folder compiles; no hand list.
+//! - Reference table only.
 
 use crate::{Block::Body, Render};
 

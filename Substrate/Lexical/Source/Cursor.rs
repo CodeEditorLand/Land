@@ -1,20 +1,15 @@
 //! # Lexical::Cursor: walk a piece list skipping trivia
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A small forward cursor over a piece slice that skips whitespace and
-//! comment leaves on every look and step, plus the lookahead the grammar
-//! needs (`Peek_N`, identifier and group checks).
+//! - A forward cursor MUST skip whitespace/comment leaves on every look and
+//!   step and provide lookahead (`Peek_N`, identifier and group checks).
+//! - Every refusal MUST be reported by the calling parser.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The declaration grammar is tiny but must tolerate the trivia a lossless
-//! tree keeps. One cursor keeps the skipping rule in one place and gives the
-//! parser error messages that name the token it expected.
-//!
-//! ## What it refuses
-//!
-//! Nothing: every refusal is reported by the parser that calls the cursor.
+//! - One skipping rule for the declaration grammar.
+//! - Parser error messages name the expected token.
 
 use crate::Piece::{Group, Kind, Piece};
 

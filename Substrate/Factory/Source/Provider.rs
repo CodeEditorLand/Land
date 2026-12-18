@@ -1,23 +1,17 @@
 //! # Factory::Provider: generic build-time value source
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The one extension point a project implements when its declarations need
-//! values that are not known until build time: a key resolves to token pieces
-//! and a set of watched paths tells Cargo when to rerun.
+//! - A provider MUST resolve a key to token pieces via `Resolve` and report
+//!   watched paths via `Watch`; Factory calls it while expanding declarations
+//!   and reports paths through `Build`.
+//! - An unknown key MUST return `Ok(None)` and expansion MUST refuse the `Bind`
+//!   by key name; a provider error MUST be returned unchanged naming the key.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Factory itself is domain-neutral. A consumer (a database, a feature-flag
-//! system, a configuration file, a generator) supplies the values; Factory
-//! only calls `Resolve` while expanding declarations and reports `Watch` paths
-//! through `Build`. No consumer concept is named here.
-//!
-//! ## What it refuses
-//!
-//! - An unknown key: `Resolve` returns `Ok(None)` and expansion refuses the
-//!   `Bind` with the key name.
-//! - A provider error: returned to the caller unchanged, naming the key.
+//! - Factory is domain-neutral; no consumer concept named here.
+//! - One extension point for build-time values.
 
 use Lexical::Piece::Piece;
 

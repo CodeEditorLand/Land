@@ -1,19 +1,16 @@
 //! # Lexical::Folder::Substitute: replace template holes
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Replaces `#Input` and `#Param` holes in a template with the accumulated
-//! input and step arguments, optionally stamping template tokens with a span.
+//! - `Substitute` MUST replace `#Input` and `#Param` holes with accumulated
+//!   input and step arguments, optionally stamping spans.
+//! - An unmatched `#` MUST stay as written.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Folding and call expansion share one substitution pass; the optional stamp
-//! preserves call-site spans for the proc-macro face while build-time folding
-//! leaves them untouched.
-//!
-//! ## What it refuses
-//!
-//! Nothing: an unmatched `#` stays as written.
+//! - One pass shared by folding and call expansion.
+//! - Proc-macro face stamps call-site spans; build-time folding leaves them
+//!   untouched.
 
 use proc_macro2::Span;
 

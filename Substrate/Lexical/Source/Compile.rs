@@ -1,22 +1,16 @@
 //! # Lexical::Compile: read `L!` blocks from Rust source
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Lexes a Rust source string with `proc_macro2::TokenStream::from_str`, finds
-//! every `L!` macro call and turns its token tree into a compiled `Table`.
+//! - One Rust source string MUST lex with `proc_macro2::TokenStream::from_str`,
+//!   find every `L!` call and compile its token tree into a `Table`.
+//! - Unlexable source MUST return the lexer message; no `L!` block MUST be
+//!   named as a refusal; a block failing grammar/fold MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The lexicon declarations live in ordinary Rust files (`L! { ... }`). One
-//! token-stream reader serves the shared definition and each crate's local
-//! lexemes without a parser or lossless syntax tree.
-//!
-//! ## What it refuses
-//!
-//! - Source that cannot be lexed as Rust tokens: returned with the lexer's
-//!   message.
-//! - No `L!` block: named as a refusal.
-//! - A block that fails the definition grammar or the fold.
+//! - One token-stream reader serves shared and local lexicons.
+//! - No parser or lossless syntax tree.
 
 use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};
 

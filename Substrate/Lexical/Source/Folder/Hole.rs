@@ -1,17 +1,14 @@
 //! # Lexical::Folder::Hole: build a `#Name` interpolation
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Builds the `#Name` token pair a template interpolates.
+//! - `Fn` MUST build the `#Name` token pair with identical punctuation and span
+//!   for pipe folding and shape arguments.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Pipe folding and shape arguments need the same hole spelling; one builder
-//! keeps punctuation and span identical.
-//!
-//! ## What it refuses
-//!
-//! Nothing: a hole is syntax, not a judgment.
+//! - A hole is syntax, not a judgment.
+//! - One builder; no second hole spelling.
 
 use crate::Piece::{Leaf, Piece};
 

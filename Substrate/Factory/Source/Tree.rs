@@ -1,24 +1,18 @@
 //! # Factory::Tree: expand one authored tree into an output tree
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Walks a crate's authored source directory, compiles its local `L! { local
-//! ... }` blocks, expands every `.rs` file through `Expand` and copies every
-//! other file byte for byte into the output tree, mirroring relative paths.
+//! - `Tree` MUST walk a crate's authored directory, compile its local `L!`
+//!   blocks, expand every `.rs` through `Expand`, and copy every other file
+//!   byte for byte mirroring relative paths.
+//! - An unreadable directory/file, uncompilable local block or failed expansion
+//!   MUST be returned with the path.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A Cargo build script calls this through `Factory::Build`: the authored
-//! source tree is the Factory language, the output tree (`$OUT_DIR/Factory/`)
-//! is ordinary Rust plus the assets `include_str!`/`include_bytes!` beside it
-//! need. Cargo and rust-analyzer run build scripts automatically, so no
-//! `Expand` command exists.
-//!
-//! ## What it refuses
-//!
-//! - A directory or file that cannot be read: returned with the path.
-//! - A local lexeme block that does not compile: returned with the path.
-//! - An authored file whose expansion fails: returned with the path.
+//! - Called through `Factory::Build`; output is ordinary Rust plus assets in
+//!   `$OUT_DIR/Factory/`.
+//! - No `Expand` command; Cargo/rust-analyzer run build scripts.
 
 use std::{
 	fs,

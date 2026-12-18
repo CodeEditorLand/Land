@@ -1,18 +1,16 @@
 //! # Lexical::Folder::Argument: pass a pipe argument into a step
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! If an argument names a parameter of the enclosing shape it becomes a
-//! `#Param` hole; any other expression passes through trimmed.
+//! - An argument naming an enclosing shape parameter MUST become a `#Param`
+//!   hole; any other expression MUST pass through trimmed.
+//! - A non-parameter expression MUST be passed through unchanged.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A pipe is point-free: shape parameters are holes while constants and
-//! closures pass as written. One pass decides that at fold time.
-//!
-//! ## What it refuses
-//!
-//! Nothing: a non-parameter expression is passed through unchanged.
+//! - A pipe is point-free; parameters are holes, constants/closures pass as
+//!   written.
+//! - Decided at fold time.
 
 use crate::{
 	Block::Declaration,

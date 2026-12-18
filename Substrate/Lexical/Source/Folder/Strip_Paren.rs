@@ -1,17 +1,14 @@
 //! # Lexical::Folder::Strip_Paren: drop one redundant outer paren pair
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Returns the trimmed input, unwrapping one outer `( ... )` group.
+//! - `Fn` MUST return trimmed input and unwrap one outer `( ... )` group.
+//! - Input without one outer parenthesised group MUST be returned trimmed.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Pipe folding accumulates parenthesised inputs; stripping one pair keeps the
-//! emitted expression from growing redundant parentheses.
-//!
-//! ## What it refuses
-//!
-//! Nothing: an input without one outer parenthesised group is returned trimmed.
+//! - Keeps emitted expressions from growing redundant parentheses.
+//! - One pair only.
 
 use crate::Piece::{Delimiter, Piece, Trim};
 

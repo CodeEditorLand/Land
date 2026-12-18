@@ -1,20 +1,16 @@
 //! # Lexical::Index: the declaration lookup index
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Maps from an atom or shape name to its declaration, built once per block so
-//! the folder resolves a pipe step without scanning every declaration.
+//! - One map per block MUST map atom/shape name to declaration for folder
+//!   lookup.
+//! - An arity-blind atom hit MUST be refused (atoms keyed by name and filtered
+//!   by arity); a mutable view MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A block with many shapes and atoms previously did a linear scan per pipe
-//! step; every macro invocation paid it again. One map per block keeps lookup
-//! proportional to the name, not to the declaration count.
-//!
-//! ## What it refuses
-//!
-//! - An arity-blind atom hit: atoms are keyed by name and filtered by arity.
-//! - A mutable view: the index borrows the declarations and never owns them.
+//! - Lookup is proportional to name length, not declaration count.
+//! - Borrows declarations; never owns them.
 
 use std::collections::BTreeMap;
 

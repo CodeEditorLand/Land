@@ -1,22 +1,17 @@
 //! # Lexical::Block: one `L!` declaration block
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The declaration grammar of `L!`: the optional `local` marker and macro
-//! name, then `atom Name(Params) = quote { ... };` and `shape Name(Params) =
-//! quote { ... } | pipe;` items.
+//! - The grammar MUST parse optional `local`/macro name, `atom Name(Params) =
+//!   quote { ... };` and `shape Name(Params) = quote { ... } | pipe;` from
+//!   `proc_macro2` pieces.
+//! - A kind neither `atom` nor `shape`, a body neither `quote { ... }` nor
+//!   pipe, or a missing `=`/`;`/malformed parameter list MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The same grammar declares the shared lexicon and each crate's local
-//! lexemes. Parsing it from proc_macro2 token pieces keeps the definition
-//! language independent of any Rust AST crate.
-//!
-//! ## What it refuses
-//!
-//! - A kind that is neither `atom` nor `shape`.
-//! - A body that is not `quote { ... }` or a pipe.
-//! - A missing `=`, `;`, or a malformed parameter list.
+//! - One grammar for shared and local lexicons.
+//! - Independent of any Rust AST crate.
 
 use crate::{
 	Cursor,

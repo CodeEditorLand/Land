@@ -1,23 +1,19 @@
 //! # Lexical::Folder: fold a shape into its template
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Resolves a shape's body into one template of pieces: a `quote { ... }`
-//! body as written, or a pipe of atoms and shapes composed left to right with
-//! `#Input` / `#Param` holes substituted at every step.
+//! - A shape body MUST fold into one template: `quote { ... }` as written, or a
+//!   pipe of atoms/shapes composed left to right with `#Input`/`#Param` holes
+//!   substituted at every step.
+//! - A pipe not starting with a parameter, an unknown atom/shape, or a step
+//!   with wrong arity MUST be refused; cycles and deep chains MUST be refused
+//!   with a named path.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A shape may be written in terms of other shapes; folding them at compile
-//! time gives one template per shape and refuses cycles and deep chains with
-//! a named path. The substitution helpers (`Substitute`, `Argument`,
-//! `Strip_Paren`, `Hole`) live here because the folder is their only caller.
-//!
-//! ## What it refuses
-//!
-//! - A pipe that does not start with a parameter.
-//! - An unknown atom or shape in a pipe.
-//! - A step with the wrong number of arguments.
+//! - One template per shape; substitution helpers live here because the folder
+//!   is their only caller.
+//! - Folding happens at compile time.
 //! - A shape that folds into itself, or deeper than 64.
 
 use crate::{

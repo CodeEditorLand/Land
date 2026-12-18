@@ -1,20 +1,17 @@
 //! # Factory::Global: the shared lexicon, compiled once
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The global lexicon table: `Definition.rs` holds the `L!` block and this
-//! module compiles it once with `Lexical::Compile` into a thread-local cache.
+//! - `Definition.rs` MUST hold the `L!` block; this module MUST compile it once
+//!   with `Lexical::Compile` into a thread-local cache.
+//! - A definition that does not compile MUST return `Err(String)`; the
+//!   proc-macro face renders it as `compile_error!`; no `.expect` in the
+//!   engine.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Every expansion reads the same folded shapes; compiling the definition
-//! block once per process keeps expansion cheap and deterministic.
-//!
-//! ## What it refuses
-//!
-//! A definition that does not compile is returned as `Err(String)` with the
-//! compiler's message. The proc-macro face renders that refusal as
-//! `compile_error!`; no `.expect` sits in the engine.
+//! - One folded shape table per process.
+//! - Deterministic and cheap expansion.
 
 use std::{cell::RefCell, rc::Rc};
 

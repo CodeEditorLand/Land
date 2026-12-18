@@ -1,19 +1,17 @@
 //! # Factory expansion tests: report, provider, expand, tree and global cache
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Integration coverage for the pieces around `Expand`: the expansion record
-//! and manifest (`Report`), the provider hook (`Provider`), source expansion
-//! (`Expand::Fn`/`With`), authored-tree output (`Tree::Out`) and the shared
-//! lexicon cache (`Global`).
+//! - Tests MUST cover `Report`, `Provider`, `Expand::Fn`/`With`, `Tree::Out`
+//!   and `Global`: record round-trip, malformed refusal, Connective digest
+//!   delegation, provider defaults/errors, mirrored tree plus `Report.tsv`, and
+//!   once-per-thread table.
+//! - `Test/Library.rs` MUST pin token output; these pin surrounding contracts.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! `Test/Library.rs` pins token output; these tests pin the contracts that
-//! surround it: a record renders and parses back byte for byte, a malformed
-//! record is refused, digests delegate to Connective, a provider's defaults and
-//! errors surface, a tree writes every mirrored file plus `Report.tsv`, and
-//! the global table is compiled once per thread.
+//! - Integration coverage only; no production code.
+//! - Records render and parse byte for byte.
 
 #![allow(
 	non_snake_case,
