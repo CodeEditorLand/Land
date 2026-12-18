@@ -309,6 +309,15 @@ L! {
 		}
 	};
 
+	// `match Value { Some(Name) => Name, None => None_Value }`
+	shape Take_Some_Or(Value, Name, None_Value) = quote {
+		match (#Value) {
+			Some(#Name) => #Name,
+
+			None => #None_Value
+		}
+	};
+
 	// `{ let Some(Name) = Value else Else; Name }`
 	shape Let_Some(Value, Name, Else) = quote {
 		{
