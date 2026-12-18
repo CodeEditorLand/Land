@@ -107,6 +107,27 @@ fn f(Result:Result<u32, String>) -> u32 {
 		"{Take}"
 	);
 
+	let Body = Expand_Only(
+		r#"use Factory::T;
+
+fn f(Result:Result<u32, String>) -> u32 {
+	T!(Take_Ok(Result, Value, Error, {
+		tracing::debug!("{Error}");
+
+		break;
+	}))
+}
+"#,
+	);
+
+	assert!(
+		Has(
+			&Body,
+			"match (Result) { Ok (Value) => Value, Err (Error) => { tracing::debug! (\"{Error}\"); break; } }"
+		),
+		"{Body}"
+	);
+
 	let Let = Expand_Only(
 		r#"use Factory::T;
 

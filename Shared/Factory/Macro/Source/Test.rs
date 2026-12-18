@@ -285,3 +285,19 @@ fn deep_nesting_is_refused_not_fatal() {
 
 	let _ = Expand_Result(&Unclosed);
 }
+
+#[test]
+fn local_block_emits_wrapper() {
+	let Pieces = From_Stream(
+		r#"local M
+shape Header_Text(Value, Key) = quote { (#Value).get(#Key) };"#
+			.parse::<Stream>()
+			.expect("lex"),
+	);
+
+	let Out = crate::Define::Fn(&Pieces).expect("wrapper").to_string();
+
+	assert!(Out.contains("macro_rules ! M"), "{Out}");
+
+	assert!(Out.contains("FactoryMacro :: Local !"), "{Out}");
+}
