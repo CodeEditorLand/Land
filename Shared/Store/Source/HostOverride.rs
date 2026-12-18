@@ -35,7 +35,7 @@ Family! {
 
 	Projection: "host_overrides",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable override id (`Tauri/Clipboard/macOS`).

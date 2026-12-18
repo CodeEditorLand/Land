@@ -57,7 +57,7 @@ Family! {
 
 	Projection: "schemas",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// `module#Name`.

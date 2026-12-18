@@ -33,7 +33,7 @@ Family! {
 
 	Projection: "commands",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The command id (`registerCommand('workbench.action...')`).

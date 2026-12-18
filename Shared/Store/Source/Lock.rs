@@ -35,7 +35,7 @@ Family! {
 
 	Projection: "locks",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Scope_By: Variant,
 

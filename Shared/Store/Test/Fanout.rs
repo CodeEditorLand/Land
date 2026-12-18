@@ -34,7 +34,7 @@ fn a_write_set_fans_out_to_views_and_hooks() {
 			Table:"Host_Entry".to_string(),
 			Phase:"After".to_string(),
 			Event:"Write".to_string(),
-			Reducer:"Keys::Collect".to_string(),
+			Reducer:"Key::Collect".to_string(),
 			Order:1,
 		}],
 	)

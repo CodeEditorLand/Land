@@ -9,7 +9,7 @@
 //! authored rows (routes for commands, capabilities for services, machines for
 //! machines), and the gap (`Discovered - Implemented`, saturating).
 //!
-//! Declared through `Family!` (`Keys: Summary`); `Derive` computes the rows
+//! Declared through `Family!` (`Key_Mode: Summary`); `Derive` computes the rows
 //! from the source tables and `Position_Consistent` gates the stored table
 //! against it.
 //!
@@ -29,7 +29,7 @@ Family! {
 
 	Projection: "positions",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		Family: String,

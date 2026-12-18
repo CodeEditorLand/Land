@@ -37,7 +37,7 @@ Family! {
 
 	Visibility: Internal,
 
-	Keys: None,
+	Key_Mode: None,
 
 	Append: true,
 

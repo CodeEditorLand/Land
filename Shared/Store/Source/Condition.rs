@@ -35,7 +35,7 @@ Family! {
 
 	Projection: "conditions",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// `isWindows` | `isMacintosh` | `isLinux` | `isWeb` | `isNative` |

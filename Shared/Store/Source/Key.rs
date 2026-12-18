@@ -1,8 +1,8 @@
-//! # Store::Keys: the keys of keys
+//! # Store::Key: the keys of keys
 //!
 //! ## What this is
 //!
-//! The `Keys` table: one row per derived key `{ Family, Id, Source }`,
+//! The `Key` table: one row per derived key `{ Family, Id, Source }`,
 //! collected from the store's own tables - capabilities, compositions, routes,
 //! reducers, features, checks, requirements, cfg flags and the Elements those
 //! name. It is the key space of the software itself, derived rather than
@@ -10,7 +10,7 @@
 //!
 //! ## Why it exists
 //!
-//! Every family used to be a hand-kept list somewhere. `Keys::Collect` reads
+//! Every family used to be a hand-kept list somewhere. `Key::Collect` reads
 //! them back from the rows that already exist, so the Console, the macros and the
 //! gates can ask "what keys are there" in one place.
 //!
@@ -23,19 +23,19 @@ use std::{collections::BTreeSet, path::Path};
 
 Family! {
 
-	Keys,
+	Key,
 
 	Schema: "Land.Knowledge.Key/dev",
 
-	Table: Keys,
+	Table: Key,
 
-	Title: "Keys",
+	Title: "Key",
 
-	Projection: "keys",
+	Projection: "key",
 
 	Visibility: Internal,
 
-	Keys: None,
+	Key_Mode: None,
 
 	Field {
 		/// `Element` | `Capability` | `Composition` | `Route` | `Reducer` |
@@ -97,10 +97,10 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 	}
 
 	for Family in crate::Family::All() {
-		match Family.Keys {
-			crate::Family::Keys_Mode::None => {},
+		match Family.Key_Mode {
+			crate::Family::Key_Mode::None => {},
 
-			crate::Family::Keys_Mode::Summary => {
+			crate::Family::Key_Mode::Summary => {
 				let Ids = S!((Family.Ids)(Store) |> Default);
 
 				let Digest = crate::Model::Digest_Of(&Ids.join("\n"));
@@ -112,7 +112,7 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 				);
 			},
 
-			crate::Family::Keys_Mode::Full => {
+			crate::Family::Key_Mode::Full => {
 				for Id in S!((Family.Ids)(Store) |> Default) {
 					Push(Family.Name, &Id, Family.Name);
 				}

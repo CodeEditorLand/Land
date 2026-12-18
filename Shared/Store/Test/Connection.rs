@@ -29,7 +29,7 @@ fn edges_returns_outgoing_edges_in_order() {
 	Connection::Write(
 		&At,
 		&[
-			Row("B", "Tree::Derive", "Keys::Collect", "After", 2),
+			Row("B", "Tree::Derive", "Key::Collect", "After", 2),
 			Row("A", "Tree::Derive", "Check::Run", "After", 1),
 			Row("Other", "Cascade::Run", "Check::Run", "Compose", 1),
 		],
@@ -67,7 +67,7 @@ fn a_bad_kind_is_refused() {
 	assert!(
 		Connection::Write(
 			&At,
-			&[Row("Bad", "Tree::Derive", "Keys::Collect", "Calls", 1)]
+			&[Row("Bad", "Tree::Derive", "Key::Collect", "Calls", 1)]
 		)
 		.is_err()
 	);
@@ -82,7 +82,7 @@ fn follow_runs_compose_and_after_edges_in_order() {
 	Connection::Write(
 		&At,
 		&[
-			Row("A", "Freeze::Run", "Keys::Collect", "Compose", 1),
+			Row("A", "Freeze::Run", "Key::Collect", "Compose", 1),
 			Row("B", "Freeze::Run", "Check::Run", "Before", 2),
 		],
 	)
@@ -94,7 +94,7 @@ fn follow_runs_compose_and_after_edges_in_order() {
 
 	assert_eq!(Ran[0].0, "A");
 
-	let Keys = Store::Keys::Read(&At).expect("keys");
+	let Keys = Store::Key::Read(&At).expect("keys");
 
 	assert!(!Keys.is_empty(), "the Compose target ran");
 

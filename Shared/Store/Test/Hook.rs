@@ -20,7 +20,7 @@ fn Row(Id:&str, Order:u32) -> Hook::Type {
 
 		Event:"Write".to_string(),
 
-		Reducer:"Keys::Collect".to_string(),
+		Reducer:"Key::Collect".to_string(),
 
 		Order,
 	}
@@ -73,9 +73,9 @@ fn a_write_runs_the_attached_reducer() {
 	)
 	.expect("write host entry");
 
-	let Keys = Store::Keys::Read(&At).expect("keys");
+	let Keys = Store::Key::Read(&At).expect("keys");
 
-	assert!(!Keys.is_empty(), "the attached Keys::Collect reducer ran");
+	assert!(!Keys.is_empty(), "the attached Key::Collect reducer ran");
 
 	let _ = std::fs::remove_file(&At);
 }

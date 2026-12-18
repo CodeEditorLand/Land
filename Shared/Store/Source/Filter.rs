@@ -35,7 +35,7 @@ Family! {
 
 	Projection: "filters",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The filter id (`Table/Name`).

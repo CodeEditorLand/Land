@@ -37,7 +37,7 @@ Family! {
 
 	Projection: "host_providers",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable provider id (the host name, `Tauri`).

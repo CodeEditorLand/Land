@@ -15,7 +15,7 @@
 //! manifest gate, the projections) reads the rows instead of re-scanning the
 //! tree.
 //!
-//! Declared through `Family!` (`Projection: "extensions"`, `Keys: Summary`).
+//! Declared through `Family!` (`Projection: "extensions"`, `Key_Mode: Summary`).
 //!
 //! ## What it refuses
 //!
@@ -34,7 +34,7 @@ Family! {
 
 	Projection: "extensions",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The extension identifier (`publisher.name`).

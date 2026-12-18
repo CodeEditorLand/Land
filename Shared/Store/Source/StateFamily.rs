@@ -27,7 +27,7 @@ Family! {
 
 	Projection: "statefamilies",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		Name: String,

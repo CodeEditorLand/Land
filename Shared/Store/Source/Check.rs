@@ -114,7 +114,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Manifest_Consistent", "Shared/Store::Manifest", &["Manifest", "Rail", "Capability", "Route", "Composition"], "manifest equals Derive_From_Rails for the active composition"),
 
-		("Keys_Consistent", "Shared/Store::Keys", &["Keys", "Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], "the Keys table equals Keys::Collect (no missing or stale key)"),
+		("Key_Consistent", "Shared/Store::Key", &["Key", "Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], "the Key table equals Key::Collect (no missing or stale key)"),
 
 		("Check_Consistent", "Shared/Store::Check", &["Check"], "the Check table equals Check::Defaults() ids"),
 
@@ -2264,9 +2264,9 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// The keys table is read once, here: the check below compares it with the
 	// derived keys, and reading the table inside the loop reopened the store
 	// and parsed every row again for every key.
-	let Stored = S!(crate::Keys::Read(Store) |> Default);
+	let Stored = S!(crate::Key::Read(Store) |> Default);
 
-	let Derived = S!(crate::Keys::Collect(Store) |> Default);
+	let Derived = S!(crate::Key::Collect(Store) |> Default);
 
 	let Stored_Keys:std::collections::BTreeSet<String> = S!(Keyed_List(Stored));
 
@@ -2275,7 +2275,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	for Missing in Derived_Keys.difference(&Stored_Keys) {
 		Out.push(One(
-			"Keys_Consistent",
+			"Key_Consistent",
 			Missing,
 			"Error",
 			"key is derived but not in the Keys table",
@@ -2284,7 +2284,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	for Stale in Stored_Keys.difference(&Derived_Keys) {
 		Out.push(One(
-			"Keys_Consistent",
+			"Key_Consistent",
 			Stale,
 			"Error",
 			"key is in the Keys table but no longer derived",

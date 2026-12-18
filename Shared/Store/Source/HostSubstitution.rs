@@ -34,7 +34,7 @@ Family! {
 
 	Projection: "host_substitutions",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable substitution id (`Tauri-to-GPUI`).

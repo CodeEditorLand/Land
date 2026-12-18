@@ -37,7 +37,7 @@ Family! {
 
 	Projection: "transition",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable transition id (`Emulated-to-Native`).

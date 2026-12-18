@@ -33,7 +33,7 @@ Family! {
 
 	Projection: "mechanisms",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable mechanism id (`getChannel`, `channel-registration`, ...).

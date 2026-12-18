@@ -41,7 +41,7 @@ Family! {
 
 	Projection: "views",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The view id (`Element/Name`).

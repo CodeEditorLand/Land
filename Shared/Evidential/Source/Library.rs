@@ -265,13 +265,13 @@ impl Word {
 }
 
 /// Render one record as the line `Line` prints.
-pub fn Text(Record:Word, Fields:&[&str]) -> String {
-	Join(Record.Name(), Fields)
+pub fn Text(Record:Word, Field:&[&str]) -> String {
+	Join(Record.Name(), Field)
 }
 
 /// Render one indented record as the line `Detail` prints.
-pub fn Nested(Record:Word, Fields:&[&str]) -> String {
-	format!("\t{}", Join(Record.Name(), Fields))
+pub fn Nested(Record:Word, Field:&[&str]) -> String {
+	format!("	{}", Join(Record.Name(), Field))
 }
 
 /// Render a non-fatal failure as the line `Warn` prints.
@@ -286,13 +286,13 @@ pub fn Refused(Subject:&str, Record:Word, Detail:&str) -> String {
 }
 
 /// Join a record and its fields with tabs.
-pub fn Join(Record:&str, Fields:&[&str]) -> String {
+pub fn Join(Record:&str, Field:&[&str]) -> String {
 	let mut Out = String::from(Record);
 
-	for Field in Fields {
+	for Each in Field {
 		Out.push('\t');
 
-		Out.push_str(&Clean(Field));
+		Out.push_str(&Clean(Each));
 	}
 
 	Out

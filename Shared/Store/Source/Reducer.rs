@@ -117,7 +117,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Check::Run", "Store", "Reduce", &["Rail", "Capability", "Composition", "Route", "Selection", "Subscription", "Manifest", "Feature", "Keys", "Check", "Reducer", "Requirement", "Terminal", "StateFamily", "ExtensionPoint", "Keybinding", "Menu", "Event", "Position", "Reference", "Machine", "Env", "Require", "Policy", "Decision", "Tree", "Adapter", "Candidate", "Tool", "Session", "Turn", "FactKind", "Mined", "Position"], &["Diagnostic"]),
 
-		("Keys::Collect", "Store", "Derive", &["Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], &["Keys", "Reduction"]),
+		("Key::Collect", "Store", "Derive", &["Capability", "Composition", "Route", "Reducer", "Feature", "Check", "Requirement", "Subscription"], &["Keys", "Reduction"]),
 
 		("Feature::Derive", "Store", "Reduce", &["Capability", "Route", "Schema"], &["Feature", "Reduction"]),
 
@@ -570,10 +570,10 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 				Ok(Out)
 			},
 
-			"Keys::Collect" => {
-				let Rows = crate::Keys::Collect(Store)?;
+			"Key::Collect" => {
+				let Rows = crate::Key::Collect(Store)?;
 
-				crate::Keys::Write(Store, &Rows)?;
+				crate::Key::Write(Store, &Rows)?;
 
 				let Families:BTreeSet<&str> =
 					Rows.iter().map(|Each| Each.Family.as_str()).collect();
@@ -588,13 +588,13 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Seq = crate::Reduction::Append(
 					Store,
-					"Keys::Collect",
+					"Key::Collect",
 					&Digest,
 					&[],
 				)?;
 
 				Ok(format!(
-					"derive Keys::Collect -> {} key(s) in {} families, \
+					"derive Key::Collect -> {} key(s) in {} families, \
 					 reduction {:?}",
 					Rows.len(),
 					Families.len(),

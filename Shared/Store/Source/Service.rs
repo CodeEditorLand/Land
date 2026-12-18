@@ -57,7 +57,7 @@ Family! {
 
 	Projection: "services",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The decorator id the container resolves, e.g. `terminalService`.

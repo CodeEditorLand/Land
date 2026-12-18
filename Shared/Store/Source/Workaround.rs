@@ -15,7 +15,7 @@
 //! the symptom reviewable, scopes it to a regime, and lets a gate fail when the
 //! cause is fixed and the workaround still exists.
 //!
-//! Declared through `Family!` (`Projection: "workarounds"`, `Keys: Summary`).
+//! Declared through `Family!` (`Projection: "workarounds"`, `Key_Mode: Summary`).
 //!
 //! ## What it refuses
 //!
@@ -37,7 +37,7 @@ Family! {
 
 	Projection: "workarounds",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable identity of the workaround.

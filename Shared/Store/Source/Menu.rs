@@ -6,7 +6,7 @@
 //! item a module appends, naming the command, the group, the when-clause and
 //! the declaration site.
 //!
-//! Declared through `Family!` (`Projection: "menus"`, `Keys: Summary`).
+//! Declared through `Family!` (`Projection: "menus"`, `Key_Mode: Summary`).
 //!
 //! ## What it refuses
 //!
@@ -24,7 +24,7 @@ Family! {
 
 	Projection: "menus",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		Command: String,

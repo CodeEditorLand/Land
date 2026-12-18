@@ -33,7 +33,7 @@ Family! {
 
 	Projection: "s2_flows",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable flow id (`S2Flow/Boot.Advance`).

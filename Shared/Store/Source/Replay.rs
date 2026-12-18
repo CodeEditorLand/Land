@@ -27,7 +27,7 @@ pub struct State {
 
 /// Replay the store's inputs into one state digest.
 pub fn Fn(Store:&Path) -> Result<State, String> {
-	let Keys = S!(crate::Keys::Collect(Store) |> Default);
+	let Keys = S!(crate::Key::Collect(Store) |> Default);
 
 	let Key_Text =
 		Keys.iter().map(|Each| Each.Key()).collect::<Vec<_>>().join("\n");
@@ -57,7 +57,7 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 		.join(";");
 
 	let Inputs = vec![
-		(String::from("Keys"), crate::Model::Digest_Of(&Key_Text)),
+		(String::from("Key"), crate::Model::Digest_Of(&Key_Text)),
 		(String::from("Change"), Change_Digest),
 		(String::from("Selection"), crate::Model::Digest_Of(&Selection)),
 		(String::from("Families"), crate::Model::Digest_Of(&Counts)),

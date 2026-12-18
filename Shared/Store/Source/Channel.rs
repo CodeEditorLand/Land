@@ -40,7 +40,7 @@ Family! {
 
 	Projection: "channels",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The channel id (`registerChannel('id', ...)`).

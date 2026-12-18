@@ -38,7 +38,7 @@ Family! {
 
 	Projection: "connections",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The edge id (`From->To/Kind`).

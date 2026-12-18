@@ -32,7 +32,7 @@ Family! {
 
 	Projection: "host_contracts",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable contract id (`Host/Contract`).

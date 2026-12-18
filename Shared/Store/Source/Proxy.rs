@@ -34,7 +34,7 @@ Family! {
 
 	Projection: "proxies",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The proxy name (`createProxyIdentifier('MainThreadX')`).

@@ -35,7 +35,7 @@ Family! {
 
 	Projection: "columns",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The declared type (`Schema.Name`).

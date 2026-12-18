@@ -6,7 +6,7 @@
 //! extension point a module registers, naming the owner and the declaration
 //! site as evidence.
 //!
-//! Declared through `Family!` (`Projection: "extensionpoints"`, `Keys:
+//! Declared through `Family!` (`Projection: "extensionpoints"`, `Key_Mode:
 //! Summary`).
 //!
 //! ## What it refuses
@@ -25,7 +25,7 @@ Family! {
 
 	Projection: "extensionpoints",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		Id: String,

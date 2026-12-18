@@ -26,7 +26,7 @@ Family! {
 
 	Projection: "events",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		Service: String,

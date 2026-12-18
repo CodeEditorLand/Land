@@ -32,7 +32,7 @@ Family! {
 
 	Projection: "s2_policies",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The rail id (`Rail/Capability.TauriIPC`).

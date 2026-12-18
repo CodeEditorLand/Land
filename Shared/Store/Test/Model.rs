@@ -428,17 +428,17 @@ fn the_store_requirements_projection_is_current() {
 		Store::Substitution::Write(&Store, &Store::Substitution::Defaults())
 			.expect("writes substitutions");
 
-		let Keys = Store::Keys::Collect(&Store).expect("collects keys");
+		let Keys = Store::Key::Collect(&Store).expect("collects keys");
 
-		Store::Keys::Write(&Store, &Keys).expect("writes keys");
+		Store::Key::Write(&Store, &Keys).expect("writes keys");
 
 		Store::Reducer::Write(&Store, &Store::Reducer::Defaults())
 			.expect("writes reducers before checks");
 
 		let Keys =
-			Store::Keys::Collect(&Store).expect("collects keys after reducers");
+			Store::Key::Collect(&Store).expect("collects keys after reducers");
 
-		Store::Keys::Write(&Store, &Keys).expect("writes keys after reducers");
+		Store::Key::Write(&Store, &Keys).expect("writes keys after reducers");
 
 		Store::Family::Rehash(&Store).expect("rehashes family digests");
 

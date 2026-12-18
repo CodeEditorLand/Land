@@ -6,7 +6,7 @@
 //! row per keybinding rule a module registers, naming the command, the key
 //! chord, the when-clause, the platform and the declaration site.
 //!
-//! Declared through `Family!` (`Projection: "keybindings"`, `Keys: Summary`).
+//! Declared through `Family!` (`Projection: "keybindings"`, `Key_Mode: Summary`).
 //!
 //! ## What it refuses
 //!
@@ -24,7 +24,7 @@ Family! {
 
 	Projection: "keybindings",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		Command: String,

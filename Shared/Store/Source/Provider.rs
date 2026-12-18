@@ -35,7 +35,7 @@ Family! {
 
 	Projection: "providers",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Canonical key `Plane/Channel/Method` (method may be empty).

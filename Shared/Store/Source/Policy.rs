@@ -7,7 +7,7 @@
 //! the scope roots, and the SHA-256 of the file text. One row
 //! (`Id: "Policy"`).
 //!
-//! Declared through `Family!` (`Projection: "policies"`, `Keys: Summary`).
+//! Declared through `Family!` (`Projection: "policies"`, `Key_Mode: Summary`).
 //!
 //! ## Why it exists
 //!
@@ -35,7 +35,7 @@ Family! {
 
 	Projection: "policies",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		Id: String,

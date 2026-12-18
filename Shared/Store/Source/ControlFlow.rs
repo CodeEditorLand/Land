@@ -34,7 +34,7 @@ Family! {
 
 	Projection: "control_flows",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable template id (`ControlFlow/Boot.Advance`).

@@ -7,7 +7,7 @@
 //! state, with the ordered `{ Range, RangeLength, Text }` changes and the
 //! content digests before and after.
 //!
-//! Declared through `Family!` (`Keys: Summary`); rows are derived by the
+//! Declared through `Family!` (`Key_Mode: Summary`); rows are derived by the
 //! document-state replay.
 //!
 //! ## What it refuses
@@ -44,7 +44,7 @@ Family! {
 
 	Projection: "deltas",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		State: String,

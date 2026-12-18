@@ -31,7 +31,7 @@ Family! {
 
 	Projection: "s2_links",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The source address or cell id.

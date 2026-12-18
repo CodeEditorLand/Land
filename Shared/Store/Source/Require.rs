@@ -6,7 +6,7 @@
 //! per entry of `Require/Binaries.json` and `Require/Packages.json`, the
 //! authored inventories of what a maintainer's machine must carry.
 //!
-//! Declared through `Family!` (`Projection: "requires"`, `Keys: Summary`).
+//! Declared through `Family!` (`Projection: "requires"`, `Key_Mode: Summary`).
 //!
 //! ## Why it exists
 //!
@@ -33,7 +33,7 @@ Family! {
 
 	Projection: "requires",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		Kind: String,

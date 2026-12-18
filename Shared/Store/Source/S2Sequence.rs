@@ -31,7 +31,7 @@ Family! {
 
 	Projection: "s2_sequences",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable sequence id (`S2Sequence/Boot.Advance`).

@@ -131,8 +131,8 @@ pub const Need:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Need");
 
 /// One derived key: family, id, source.
-pub const Keys:TableDefinition<'static, &'static str, &'static [u8]> =
-	TableDefinition::new("Keys");
+pub const Key:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Key");
 
 /// One registered check: id, subject, reads, severity, message.
 pub const Check:TableDefinition<'static, &'static str, &'static [u8]> =

@@ -35,7 +35,7 @@ Family! {
 
 	Projection: "host_templates",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Canonical key `HostTemplate/<Host>/<Contract>`.

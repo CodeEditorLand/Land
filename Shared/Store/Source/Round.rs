@@ -15,7 +15,7 @@
 //!
 //! ## Limits
 //!
-//! - Declared through `Family!` (`Keys: Summary`); the `Maintain Explore` /
+//! - Declared through `Family!` (`Key_Mode: Summary`); the `Maintain Explore` /
 //!   `Derive` verb writes a row per round.
 //! - A first round has no previous state, so `Settled` is false; the second
 //!   round with unchanged content settles.
@@ -33,7 +33,7 @@ Family! {
 
 	Projection: "rounds",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		Round: u64,

@@ -125,7 +125,7 @@ pub mod Feature;
 
 pub mod Keybinding;
 
-pub mod Keys;
+pub mod Key;
 
 pub mod Error;
 

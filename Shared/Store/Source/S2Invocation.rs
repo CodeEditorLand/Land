@@ -32,7 +32,7 @@ Family! {
 
 	Projection: "s2_invocations",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable invocation id (`Boot.Advance.Invoke`).

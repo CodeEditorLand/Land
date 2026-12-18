@@ -40,7 +40,7 @@ Family! {
 
 	Projection: "freezes",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Scope_By: Variant,
 

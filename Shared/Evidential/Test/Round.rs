@@ -1,4 +1,4 @@
-//! Tests for `Report`.
+//! Tests for `Evidential`.
 //!
 //! Every word round-trips through `Name`/`Parse`; records render one line with
 //! cleaned fields; the message standard refuses the drift it names.

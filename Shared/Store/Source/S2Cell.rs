@@ -34,7 +34,7 @@ Family! {
 
 	Projection: "s2_cells",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The canonical key: 16 lowercase hex digits of the 64-bit cell id.

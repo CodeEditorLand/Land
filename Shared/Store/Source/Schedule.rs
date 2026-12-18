@@ -39,7 +39,7 @@ Family! {
 
 	Projection: "schedules",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The trigger id.

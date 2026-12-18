@@ -9,7 +9,7 @@
 //! (`Reader`, repo-relative), and the verdict: `Read` when a reader exists,
 //! `Orphan` when none does.
 //!
-//! Declared through `Family!` (`Keys: Summary`); `Derive(Root)` reads the
+//! Declared through `Family!` (`Key_Mode: Summary`); `Derive(Root)` reads the
 //! profile files and walks the Element/Shared source once for readers.
 //!
 //! ## What it refuses
@@ -28,7 +28,7 @@ Family! {
 
 	Projection: "env",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		Key: String,

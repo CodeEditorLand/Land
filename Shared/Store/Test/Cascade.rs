@@ -29,7 +29,7 @@ fn Seed(At:&std::path::Path) {
 		At,
 		&[
 			Reducer_Row("Tree::Derive", "Reduce", &["Tree"]),
-			Reducer_Row("Keys::Collect", "Derive", &["Keys"]),
+			Reducer_Row("Key::Collect", "Derive", &["Keys"]),
 		],
 	)
 	.expect("write reducers");
@@ -57,13 +57,13 @@ fn a_compose_edge_runs_its_target_in_the_step() {
 
 	Connection::Write(
 		&At,
-		&[Edge("C", "Tree::Derive", "Keys::Collect", "Compose")],
+		&[Edge("C", "Tree::Derive", "Key::Collect", "Compose")],
 	)
 	.expect("write connection");
 
 	Cascade::Run(&At).expect("cascade");
 
-	let Keys = Store::Keys::Read(&At).expect("keys");
+	let Keys = Store::Key::Read(&At).expect("keys");
 
 	assert!(!Keys.is_empty(), "the Compose target ran");
 
@@ -78,13 +78,13 @@ fn a_before_edge_runs_its_target_before_the_step() {
 
 	Connection::Write(
 		&At,
-		&[Edge("B", "Tree::Derive", "Keys::Collect", "Before")],
+		&[Edge("B", "Tree::Derive", "Key::Collect", "Before")],
 	)
 	.expect("write connection");
 
 	Cascade::Run(&At).expect("cascade");
 
-	let Keys = Store::Keys::Read(&At).expect("keys");
+	let Keys = Store::Key::Read(&At).expect("keys");
 
 	assert!(!Keys.is_empty(), "the Before target ran");
 
@@ -99,13 +99,13 @@ fn an_after_edge_runs_after_the_step_commits() {
 
 	Connection::Write(
 		&At,
-		&[Edge("A", "Tree::Derive", "Keys::Collect", "After")],
+		&[Edge("A", "Tree::Derive", "Key::Collect", "After")],
 	)
 	.expect("write connection");
 
 	Cascade::Run(&At).expect("cascade");
 
-	let Keys = Store::Keys::Read(&At).expect("keys");
+	let Keys = Store::Key::Read(&At).expect("keys");
 
 	assert!(!Keys.is_empty(), "the After target ran");
 

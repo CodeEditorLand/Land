@@ -8,7 +8,7 @@
 //! `textfiles.ts` / `textModel.ts` events describe: the version, the digest of
 //! the content, and the dirty / readonly / orphaned flags.
 //!
-//! Declared through `Family!` (`Keys: Summary`); rows are derived and written
+//! Declared through `Family!` (`Key_Mode: Summary`); rows are derived and written
 //! by the document-state replay.
 //!
 //! ## What it refuses
@@ -27,7 +27,7 @@ Family! {
 
 	Projection: "states",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		Family: String,

@@ -997,8 +997,8 @@ pub fn Reductions(
 	)
 }
 
-/// Render the Keys projection.
-pub fn Keys(Element:&str, Revision:&str, Rows:&[crate::Keys::Type]) -> String {
+/// Render the Key projection.
+pub fn Key(Element:&str, Revision:&str, Rows:&[crate::Key::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -1006,7 +1006,7 @@ pub fn Keys(Element:&str, Revision:&str, Rows:&[crate::Keys::Type]) -> String {
 		})
 		.collect();
 
-	Render(Element, "Keys", Revision, &["Family", "Id", "Source"], &Table)
+	Render(Element, "Key", Revision, &["Family", "Id", "Source"], &Table)
 }
 
 /// Render the Checks projection.

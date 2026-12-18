@@ -27,9 +27,9 @@ use std::{cell::RefCell, path::Path};
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde::{Serialize, de::DeserializeOwned};
 
-/// How a family contributes to `Keys::Collect`.
-#[derive(Clone, Copy, PartialEq, Eq)]
-pub enum Keys_Mode {
+/// How a family contributes to `Key::Collect`.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Key_Mode {
 	/// One key per row (the default).
 	Full,
 
@@ -84,11 +84,11 @@ pub struct Descriptor {
 	/// Number of rows the family currently holds.
 	pub Count:fn(&Path) -> Result<usize, String>,
 
-	/// The keys the family contributes to `Keys::Collect`.
+	/// The keys the family contributes to `Key::Collect`.
 	pub Ids:fn(&Path) -> Result<Vec<String>, String>,
 
-	/// How the family contributes to `Keys::Collect` (`Full` by default).
-	pub Keys:Keys_Mode,
+	/// How the family contributes to `Key::Collect` (`Full` by default).
+	pub Key_Mode:Key_Mode,
 
 	/// The rows as JSON values, for the generic `Model::Family` renderer.
 	pub Rows:fn(&Path) -> Result<Vec<serde_json::Value>, String>,
@@ -874,7 +874,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Check::Descriptor(),
 		crate::Command::Descriptor(),
 		crate::Condition::Descriptor(),
-		crate::Keys::Descriptor(),
+		crate::Key::Descriptor(),
 		crate::Machine::Descriptor(),
 		crate::Manifest::Descriptor(),
 		crate::Plan::Descriptor(),
@@ -907,7 +907,7 @@ macro_rules! Family {
 		$(Projection: $Projection:literal,)?
 		$(Visibility: $Visibility:ident,)?
 		$(Event: $Event:literal,)?
-		$(Keys: $Keys:ident,)?
+		$(Key_Mode: $Keys:ident,)?
 		$(Append: $Append:literal,)?
 		$(Scope_By: $Scope_By:ident,)?
 		Field { $( $(#[$Field_Meta:meta])* $Field:ident : $Ty:ty ),* $(,)? },
@@ -1089,11 +1089,11 @@ macro_rules! Family {
 					Read(Store).map(|Rows| Rows.into_iter().map(|Each| Each.Key()).collect())
 				},
 
-				Keys: {
+				Key_Mode: {
 					#[allow(unused_mut, unused_assignments)]
-					let mut Mode = $crate::Family::Keys_Mode::Full;
+					let mut Mode = $crate::Family::Key_Mode::Full;
 
-					$( Mode = $crate::Family::Keys_Mode::$Keys; )?
+					$( Mode = $crate::Family::Key_Mode::$Keys; )?
 
 					Mode
 				},

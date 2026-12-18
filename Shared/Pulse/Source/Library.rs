@@ -37,9 +37,9 @@ fn Plane() -> &'static Mutex<Ring> {
 }
 
 /// Capture one record into the process-wide development ring.
-pub fn Capture(Word:Word, Fields:&[&str]) {
+pub fn Capture(Word:Word, Field:&[&str]) {
 	if let Ok(mut Each) = Plane().lock() {
-		Each.Push(Word, Fields);
+		Each.Push(Word, Field);
 	}
 }
 
@@ -59,32 +59,32 @@ pub struct Entry {
 	pub Word:Word,
 
 	/// The fields, in order.
-	pub Fields:Vec<String>,
+	pub Field:Vec<String>,
 }
 
 impl Entry {
 	/// Build one entry from a word and borrowed fields.
-	pub fn New(Word:Word, Fields:&[&str]) -> Self {
+	pub fn New(Word:Word, Field:&[&str]) -> Self {
 		Self {
 			Word,
 
-			Fields:Fields.iter().map(|Each| Each.to_string()).collect(),
+			Field:Field.iter().map(|Each| Each.to_string()).collect(),
 		}
 	}
 
 	/// Render the entry on the shared tab grammar.
 	pub fn Text(&self) -> String {
-		let Fields:Vec<&str> = self.Fields.iter().map(String::as_str).collect();
+		let Field:Vec<&str> = self.Field.iter().map(String::as_str).collect();
 
-		::Evidential::Text(self.Word, &Fields)
+		::Evidential::Text(self.Word, &Field)
 	}
 
 	/// Check that no field contains a tab, newline or carriage return.
 	pub fn Check(&self) -> Result<(), String> {
-		for Field in &self.Fields {
-			if !::Evidential::Single_Line(Field) {
+		for Each in &self.Field {
+			if !::Evidential::Single_Line(Each) {
 				return Err(format!(
-					"development entry field `{Field}` contains a tab, \
+					"development entry field `{Each}` contains a tab, \
 					 newline or carriage return"
 				));
 			}
@@ -97,7 +97,7 @@ impl Entry {
 /// A sink for development records.
 pub trait Capture {
 	/// Capture one record.
-	fn Record(&mut self, Word:Word, Fields:&[&str]);
+	fn Record(&mut self, Word:Word, Field:&[&str]);
 }
 
 /// A capture sink that drops every record.
@@ -131,9 +131,9 @@ impl Ring {
 	/// Push one record, dropping the oldest when full.
 	/// Fields are cleaned of tabs and newlines before the entry is built; an
 	/// entry that still fails its check is dropped.
-	pub fn Push(&mut self, Word:Word, Fields:&[&str]) {
+	pub fn Push(&mut self, Word:Word, Field:&[&str]) {
 		let Cleaned:Vec<String> =
-			Fields.iter().map(|Each| ::Evidential::Clean(Each)).collect();
+			Field.iter().map(|Each| ::Evidential::Clean(Each)).collect();
 
 		let Borrowed:Vec<&str> = Cleaned.iter().map(String::as_str).collect();
 
@@ -181,7 +181,7 @@ impl Ring {
 }
 
 impl Capture for Ring {
-	fn Record(&mut self, Word:Word, Fields:&[&str]) { self.Push(Word, Fields); }
+	fn Record(&mut self, Word:Word, Field:&[&str]) { self.Push(Word, Field); }
 }
 
 /// A pure span descriptor: caller-supplied ticks, no clock.
@@ -197,13 +197,13 @@ pub struct Span {
 	pub End:u64,
 
 	/// Optional fields attached to the span.
-	pub Fields:Vec<(String, String)>,
+	pub Field:Vec<(String, String)>,
 }
 
 impl Span {
 	/// Build a span from caller-supplied ticks.
 	pub fn New(Name:&str, Start:u64, End:u64) -> Self {
-		Self { Name:Name.to_string(), Start, End, Fields:Vec::new() }
+		Self { Name:Name.to_string(), Start, End, Field:Vec::new() }
 	}
 
 	/// Duration in caller ticks, or zero when the span is not closed.
@@ -238,7 +238,7 @@ impl Watch {
 		}
 
 		if let Some(Needle) = &self.Contains {
-			return Entry.Fields.iter().any(|Each| Each.contains(Needle));
+			return Entry.Field.iter().any(|Each| Each.contains(Needle));
 		}
 
 		true

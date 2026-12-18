@@ -91,7 +91,7 @@ fn main() {
 
 		Some("verify") => Verify(&Arguments),
 
-		Some("keys") => Keys(&Arguments),
+		Some("keys") => Key(&Arguments),
 
 		Some("checks") => Checks(&Arguments),
 
@@ -775,7 +775,7 @@ fn Checks(Arguments:&[String]) {
 
 			let Keys = Store::Reducer::Run(
 				std::path::Path::new(&Arguments[1]),
-				"Keys::Collect",
+				"Key::Collect",
 			)
 			.unwrap_or_else(|Why| Why);
 
@@ -970,12 +970,12 @@ fn Migrate(Arguments:&[String]) {
 	);
 }
 
-fn Keys(Arguments:&[String]) {
+fn Key(Arguments:&[String]) {
 	if Arguments.len() < 2 {
 		Usage();
 	}
 
-	let Rows =	S!(Take_Ok(Store::Keys::Read(std::path::Path::new(&Arguments[1])), Each, Why, {
+	let Rows =	S!(Take_Ok(Store::Key::Read(std::path::Path::new(&Arguments[1])), Each, Why, {
 		Connective::Fatal!("store: {Why}", 1);
 	}));
 

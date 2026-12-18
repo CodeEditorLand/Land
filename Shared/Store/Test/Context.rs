@@ -52,7 +52,7 @@ fn run_lifecycle_runs_the_registered_init_reducer() {
 	let At = Scratch("lifecycle");
 
 	let Init = Reducer::Type {
-		Id:"Keys::Collect".to_string(),
+		Id:"Key::Collect".to_string(),
 
 		Element:"Store".to_string(),
 
@@ -71,9 +71,9 @@ fn run_lifecycle_runs_the_registered_init_reducer() {
 
 	assert_eq!(Ran.len(), 1);
 
-	assert_eq!(Ran[0].0, "Keys::Collect");
+	assert_eq!(Ran[0].0, "Key::Collect");
 
-	let Keys = Store::Keys::Read(&At).expect("keys");
+	let Keys = Store::Key::Read(&At).expect("keys");
 
 	assert!(!Keys.is_empty(), "the init reducer ran");
 

@@ -35,7 +35,7 @@ Family! {
 
 	Projection: "flow_projections",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Canonical key `Template/Selection`.

@@ -30,7 +30,7 @@ Family! {
 
 	Projection: "indexes",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The indexed table.

@@ -38,7 +38,7 @@ Family! {
 
 	Projection: "concepts",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The concept id (`Reducer`, `Freeze`, ...).

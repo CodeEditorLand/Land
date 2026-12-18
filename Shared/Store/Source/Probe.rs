@@ -30,7 +30,7 @@ Family! {
 
 	Projection: "probes",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable probe id (`Boot.Advance.Sent`, ...).

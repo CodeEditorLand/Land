@@ -41,7 +41,7 @@ Family! {
 
 	Projection: "surfaces",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Canonical key `Plane/Mechanism/Key[/Method]`.

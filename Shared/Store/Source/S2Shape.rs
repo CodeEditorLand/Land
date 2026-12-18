@@ -36,7 +36,7 @@ Family! {
 
 	Projection: "s2_shapes",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable shape id (`S2Shape/Texted`).

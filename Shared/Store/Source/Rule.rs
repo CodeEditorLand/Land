@@ -38,7 +38,7 @@ Family! {
 
 	Projection: "rules",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// Stable rule id (`Telemetry.Marks`, ...).

@@ -38,7 +38,7 @@ Family! {
 
 	Projection: "hooks",
 
-	Keys: Summary,
+	Key_Mode: Summary,
 
 	Field {
 		/// The hook id (`Module/Table/Reducer`).

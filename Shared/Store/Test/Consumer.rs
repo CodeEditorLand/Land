@@ -395,9 +395,9 @@ fn keys_collect_includes_consumer_rows() {
 
 	Store::Consumer::Write(&Store, &[One]).expect("writes the consumer");
 
-	let Keys = Store::Keys::Collect(&Store).expect("collects keys");
+	let Keys = Store::Key::Collect(&Store).expect("collects keys");
 
-	let Consumer_Keys:Vec<&Store::Keys::Type> =
+	let Consumer_Keys:Vec<&Store::Key::Type> =
 		Keys.iter().filter(|Each| Each.Family == "Consumer").collect();
 
 	assert_eq!(

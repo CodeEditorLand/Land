@@ -99,7 +99,7 @@ Recipes! {
 
 	Diagnostics("Diagnostics"),
 
-	Keys("Keys"),
+	Key("Key"),
 
 	Receipts("Receipts"),
 
@@ -305,10 +305,10 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 			Model::Receipts(Element, "working-tree", &Rows)
 		},
 
-		Recipe::Keys => {
-			let Rows = S!(crate::Keys::Read(Store) |> Default);
+		Recipe::Key => {
+			let Rows = S!(crate::Key::Read(Store) |> Default);
 
-			Model::Keys(Element, "working-tree", &Rows)
+			Model::Key(Element, "working-tree", &Rows)
 		},
 
 		Recipe::Replay => {
@@ -388,7 +388,7 @@ pub fn Fn(
 					"projection `{}` names no recipe (available: Commands, \
 					 Manifest, Rails, Capabilities, Proxies, Services, \
 					 Channels, Reducers, Reductions, Features, Requirement, \
-					 Changes, Checks, Diagnostics, Keys)",
+					 Changes, Checks, Diagnostics, Key)",
 					At.display()
 				));
 			},

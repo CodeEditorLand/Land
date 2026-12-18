@@ -32,9 +32,9 @@ fn Ring_Bounds_And_Cleans_Records() {
 
 	assert_eq!(Each.Dropped_Count(), 1);
 
-	assert_eq!(Each.Entries[0].Fields, vec!["two".to_string()]);
+	assert_eq!(Each.Entries[0].Field, vec!["two".to_string()]);
 
-	assert_eq!(Each.Last().unwrap().Fields, vec!["three".to_string()]);
+	assert_eq!(Each.Last().unwrap().Field, vec!["three".to_string()]);
 
 	assert!(Each.Entries.iter().all(|One| One.Check().is_ok()));
 }
@@ -83,7 +83,7 @@ fn Process_Plane_Captures_And_Drains() {
 
 	assert_eq!(Drained.len(), 1);
 
-	assert_eq!(Drained[0].Fields, vec!["one two".to_string()]);
+	assert_eq!(Drained[0].Field, vec!["one two".to_string()]);
 
 	assert!(Pulse::Drained().is_empty());
 }
