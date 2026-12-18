@@ -23,7 +23,6 @@
 
 /// Deterministic sealing, digests and canonical text.
 pub mod Seal {
-
 	use sha2::Digest as _;
 
 	/// A stable lowercase hex digest.
@@ -52,7 +51,6 @@ pub mod Seal {
 
 /// Structural, parametric and operational coordinates.
 pub mod Coordinate {
-
 	/// One address in Materia's three-address model.
 	#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 	pub struct Coordinate {
@@ -161,7 +159,6 @@ pub mod Coordinate {
 
 /// One reversible change between two values.
 pub mod Delta {
-
 	/// A pure change record.
 	#[derive(Debug, Clone, PartialEq, Eq)]
 	pub enum Delta<T> {
@@ -221,7 +218,6 @@ pub mod Delta {
 
 /// Pure predicates over string values.
 pub mod Predicate {
-
 	/// A predicate over one value.
 	pub trait Predicate {
 		/// Whether the value matches.
@@ -284,7 +280,6 @@ pub mod Predicate {
 
 /// The 12 Divisions and their 4 Operations each (48 total).
 pub mod Catalogue {
-
 	/// One Materia Division.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 	pub enum Division {
@@ -641,7 +636,6 @@ pub mod Catalogue {
 
 /// The five Materia levels, outer to inner.
 pub mod Level {
-
 	/// One level in Products -> Application -> Orchestration -> Assemblies ->
 	/// Materia.
 	#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
@@ -1301,7 +1295,6 @@ pub fn Providers_Qualified(Providers:&[Provider]) -> Result<(), String> {
 
 /// M1 native interfaces: clock, environment and storage, as traits only.
 pub mod Native {
-
 	/// A clock supplied by the host.
 	pub trait Clock {
 		/// Current tick in caller-defined units.

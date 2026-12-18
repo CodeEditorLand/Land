@@ -340,7 +340,6 @@ pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
 
 #[cfg(test)]
 mod Requirements_Test {
-
 	use super::*;
 
 	fn Store_Lock() -> &'static std::sync::Mutex<()> {

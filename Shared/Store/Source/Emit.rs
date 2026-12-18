@@ -1036,64 +1036,195 @@ Registry! {
 
 Registry! {
 	Requirement_Registry,
+
 	Requirement_Template,
+
 	"Requirements",
+
 	Requirement,
+
 	Known,
+
 	(&str, &str, &str, &str),
+
 	(
 		|Each:&crate::Requirement::Type| Each.Id.clone(),
+
 		|Each:&crate::Requirement::Type| Each.Element.clone(),
+
 		|Each:&crate::Requirement::Type| Each.Gate.clone(),
+
 		|Each:&crate::Requirement::Type| Each.Status.clone()
 	)
 }
 
 Registry! {
 	Hook_Registry,
+
 	Hook_Template,
+
 	"Hooks",
+
 	Hook,
+
 	Known,
+
 	(&str, &str, &str, &str, &str, &str, u32),
+
 	(
 		|Each:&crate::Hook::Type| Each.Id.clone(),
+
 		|Each:&crate::Hook::Type| Each.Module.clone(),
+
 		|Each:&crate::Hook::Type| Each.Table.clone(),
+
 		|Each:&crate::Hook::Type| Each.Phase.clone(),
+
 		|Each:&crate::Hook::Type| Each.Event.clone(),
+
 		|Each:&crate::Hook::Type| Each.Reducer.clone(),
+
 		|Each:&crate::Hook::Type| Each.Order
 	)
 }
 
 Registry! {
 	Consumer_Registry,
+
 	Consumer_Template,
+
 	"Consumers",
+
 	Consumer,
+
 	For,
+
 	(&str, &str, &str, &str),
+
 	(
 		|Each:&crate::Consumer::Type| Each.Service.clone(),
+
 		|Each:&crate::Consumer::Type| Each.Symbol.clone(),
+
 		|Each:&crate::Consumer::Type| Each.Module.clone(),
+
 		|Each:&crate::Consumer::Type| Each.Context.clone()
 	)
 }
 
 Registry! {
 	Schema_Registry,
+
 	Schema_Template,
+
 	"Schemas",
+
 	Schema,
+
 	Known,
+
 	(&str, &str, &str, &str),
+
 	(
 		|Each:&crate::Schema::Type| Each.Name.clone(),
+
 		|Each:&crate::Schema::Type| Each.Kind.clone(),
+
 		|Each:&crate::Schema::Type| Each.Module.clone(),
+
 		|Each:&crate::Schema::Type| Each.Side.clone()
+	)
+}
+
+Registry! {
+	Composition_Registry,
+
+	Composition_Template,
+
+	"Compositions",
+
+	Composition,
+
+	Known,
+
+	(&str, usize, usize),
+
+	(
+		|Each:&crate::Composition::Type| Each.Id.clone(),
+
+		|Each:&crate::Composition::Type| Each.Capabilities.len(),
+
+		|Each:&crate::Composition::Type| Each.Roots.len()
+	)
+}
+
+Registry! {
+	Selection_Registry,
+
+	Selection_Template,
+
+	"Selections",
+
+	Selection,
+
+	Known,
+
+	(&str, &str, &str),
+
+	(
+		|Each:&crate::Selection::Type| Each.Id.clone(),
+
+		|Each:&crate::Selection::Type| Each.Composition.clone(),
+
+		|Each:&crate::Selection::Type| Each.Host.clone()
+	)
+}
+
+Registry! {
+	Rail_Registry,
+
+	Rail_Template,
+
+	"Rails",
+
+	Rail,
+
+	Known,
+
+	(&str, &str, u64, &str),
+
+	(
+		|Each:&crate::Rail::Type| Each.Id.clone(),
+
+		|Each:&crate::Rail::Type| Each.State.clone(),
+
+		|Each:&crate::Rail::Type| Each.Seq,
+
+		|Each:&crate::Rail::Type| Each.Digest.clone()
+	)
+}
+
+Registry! {
+	Subscription_Registry,
+
+	Subscription_Template,
+
+	"Subscriptions",
+
+	Subscription,
+
+	Known,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Subscription::Type| Each.Id.clone(),
+
+		|Each:&crate::Subscription::Type| Each.Rail.clone(),
+
+		|Each:&crate::Subscription::Type| Each.Consumer.clone(),
+
+		|Each:&crate::Subscription::Type| Each.Detail.clone()
 	)
 }
 

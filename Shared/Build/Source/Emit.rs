@@ -167,94 +167,6 @@ pub fn Emit_Route_Registration(
 
 Emit_Registry!(Emit_Terminals, Terminal, Terminal_Registry, "Terminals.rs");
 
-Emit_Registry!(Emit_Service_Registry, Service, Service_Registry, "Services.rs");
-
-Emit_Registry!(
-	Emit_Boundary_Registry,
-	Boundary,
-	Boundary_Registry,
-	"Boundaries.rs"
-);
-
-Emit_Registry!(Emit_Channel_Registry, Channel, Channel_Registry, "Channels.rs");
-
-Emit_Registry!(Emit_Proxy_Registry, Proxy, Proxy_Registry, "Proxies.rs");
-
-Emit_Registry!(
-	Emit_ExtensionPoint_Registry,
-	ExtensionPoint,
-	ExtensionPoint_Registry,
-	"ExtensionPoints.rs"
-);
-
-Emit_Registry!(
-	Emit_StateFamily_Registry,
-	StateFamily,
-	StateFamily_Registry,
-	"StateFamilies.rs"
-);
-
-Emit_Registry!(Emit_Menu_Registry, Menu, Menu_Registry, "Menus.rs");
-
-Emit_Registry!(Emit_Host_Registry, Host, Host_Registry, "Hosts.rs");
-
-Emit_Registry!(
-	Emit_HostEntry_Registry,
-	HostEntry,
-	HostEntry_Registry,
-	"HostEntries.rs"
-);
-
-Emit_Registry!(
-	Emit_Capability_Registry,
-	Capability,
-	Capability_Registry,
-	"Capabilities.rs"
-);
-
-Emit_Registry!(Emit_Event_Registry, Event, Event_Registry, "Events.rs");
-
-Emit_Registry!(
-	Emit_Condition_Registry,
-	Condition,
-	Condition_Registry,
-	"Conditions.rs"
-);
-
-Emit_Registry!(
-	Emit_Extension_Registry,
-	Extension,
-	Extension_Registry,
-	"Extensions.rs"
-);
-
-Emit_Registry!(
-	Emit_Keybinding_Registry,
-	Keybinding,
-	Keybinding_Registry,
-	"Keybindings.rs"
-);
-
-Emit_Registry!(Emit_Mined_Registry, Mined, Mined_Registry, "Mined.rs");
-
-Emit_Registry!(
-	Emit_Requirement_Registry,
-	Requirement,
-	Requirement_Registry,
-	"Requirements.rs"
-);
-
-Emit_Registry!(Emit_Hook_Registry, Hook, Hook_Registry, "Hooks.rs");
-
-Emit_Registry!(
-	Emit_Consumer_Registry,
-	Consumer,
-	Consumer_Registry,
-	"Consumers.rs"
-);
-
-Emit_Registry!(Emit_Schema_Registry, Schema, Schema_Registry, "Schemas.rs");
-
 /// Declare the expanded and template renderers for one registry: read
 /// `$Family` rows from `Knowledge`, render the expanded text with
 /// `$Expanded_Emit` (written into `Target`) and the unexpanded store+walker
@@ -289,140 +201,202 @@ macro_rules! Render_Registry {
 	};
 }
 
-Render_Registry!(
-	Render_Service,
-	Template_Service,
-	Service,
-	Service_Registry,
-	Service_Template
-);
-
-Render_Registry!(
-	Render_Boundary,
-	Template_Boundary,
-	Boundary,
-	Boundary_Registry,
-	Boundary_Template
-);
-
-Render_Registry!(
-	Render_Channel,
-	Template_Channel,
-	Channel,
-	Channel_Registry,
-	Channel_Template
-);
-
-Render_Registry!(
-	Render_Proxy,
-	Template_Proxy,
-	Proxy,
-	Proxy_Registry,
-	Proxy_Template
-);
-
-Render_Registry!(
-	Render_ExtensionPoint,
-	Template_ExtensionPoint,
-	ExtensionPoint,
-	ExtensionPoint_Registry,
-	ExtensionPoint_Template
-);
-
-Render_Registry!(
-	Render_StateFamily,
-	Template_StateFamily,
-	StateFamily,
-	StateFamily_Registry,
-	StateFamily_Template
-);
-
-Render_Registry!(
-	Render_Menu,
-	Template_Menu,
-	Menu,
-	Menu_Registry,
-	Menu_Template
-);
-
-Render_Registry!(
-	Render_Host,
-	Template_Host,
-	Host,
-	Host_Registry,
-	Host_Template
-);
-
-Render_Registry!(
-	Render_HostEntry,
-	Template_HostEntry,
-	HostEntry,
-	HostEntry_Registry,
-	HostEntry_Template
-);
-
-Render_Registry!(
-	Render_Capability,
-	Template_Capability,
-	Capability,
-	Capability_Registry,
-	Capability_Template
-);
-
-Render_Registry!(
-	Render_Extension,
-	Template_Extension,
-	Extension,
-	Extension_Registry,
-	Extension_Template
-);
-
-Render_Registry!(
-	Render_Keybinding,
-	Template_Keybinding,
-	Keybinding,
-	Keybinding_Registry,
-	Keybinding_Template
-);
-
-Render_Registry!(
-	Render_Requirement,
-	Template_Requirement,
-	Requirement,
-	Requirement_Registry,
-	Requirement_Template
-);
-
-Render_Registry!(
-	Render_Hook,
-	Template_Hook,
-	Hook,
-	Hook_Registry,
-	Hook_Template
-);
-
 type Registry_Render = fn(&Path) -> Result<String, String>;
 
 /// One settled registry: file name, expanded renderer, template renderer.
 type Registry_Spec = (&'static str, Registry_Render, Registry_Render);
 
-/// The registry files the settlement loop renders, folds and writes, in order.
-const REGISTRIES:&[Registry_Spec] = &[
-	("Services.rs", Render_Service, Template_Service),
-	("Boundaries.rs", Render_Boundary, Template_Boundary),
-	("Channels.rs", Render_Channel, Template_Channel),
-	("Proxies.rs", Render_Proxy, Template_Proxy),
-	("ExtensionPoints.rs", Render_ExtensionPoint, Template_ExtensionPoint),
-	("StateFamilies.rs", Render_StateFamily, Template_StateFamily),
-	("Menus.rs", Render_Menu, Template_Menu),
-	("Hosts.rs", Render_Host, Template_Host),
-	("HostEntries.rs", Render_HostEntry, Template_HostEntry),
-	("Capabilities.rs", Render_Capability, Template_Capability),
-	("Extensions.rs", Render_Extension, Template_Extension),
-	("Keybindings.rs", Render_Keybinding, Template_Keybinding),
-	("Requirements.rs", Render_Requirement, Template_Requirement),
-	("Hooks.rs", Render_Hook, Template_Hook),
-];
+/// Declare every settled table once: its store-reading writer
+/// (`Emit_<Family>_Registry`), its expanded and template renderers
+/// (`Render_<Family>`, `Template_<Family>`) and its place in the
+/// `Registries()` list the settlement loop walks. One line per table replaces
+/// three separate lists.
+macro_rules! Tables {
+	(
+		$( (
+			$Emit:ident,
+			$Render:ident,
+			$Template:ident,
+			$Family:ident,
+			$Expanded:ident,
+			$Templated:ident,
+			$File:literal
+		) ),* $(,)?
+	) => {
+		$( Emit_Registry!($Emit, $Family, $Expanded, $File); )*
+
+		$( Render_Registry!($Render, $Template, $Family, $Expanded, $Templated); )*
+
+		pub fn Registries() -> Vec<Registry_Spec> {
+			vec![ $( ( $File, $Render, $Template ) ),* ]
+		}
+	};
+}
+
+Tables! {
+	(
+		Emit_Service_Registry,
+		Render_Service,
+		Template_Service,
+		Service,
+		Service_Registry,
+		Service_Template,
+		"Services.rs"
+	),
+	(
+		Emit_Boundary_Registry,
+		Render_Boundary,
+		Template_Boundary,
+		Boundary,
+		Boundary_Registry,
+		Boundary_Template,
+		"Boundaries.rs"
+	),
+	(
+		Emit_Channel_Registry,
+		Render_Channel,
+		Template_Channel,
+		Channel,
+		Channel_Registry,
+		Channel_Template,
+		"Channels.rs"
+	),
+	(
+		Emit_Proxy_Registry,
+		Render_Proxy,
+		Template_Proxy,
+		Proxy,
+		Proxy_Registry,
+		Proxy_Template,
+		"Proxies.rs"
+	),
+	(
+		Emit_ExtensionPoint_Registry,
+		Render_ExtensionPoint,
+		Template_ExtensionPoint,
+		ExtensionPoint,
+		ExtensionPoint_Registry,
+		ExtensionPoint_Template,
+		"ExtensionPoints.rs"
+	),
+	(
+		Emit_StateFamily_Registry,
+		Render_StateFamily,
+		Template_StateFamily,
+		StateFamily,
+		StateFamily_Registry,
+		StateFamily_Template,
+		"StateFamilies.rs"
+	),
+	(
+		Emit_Menu_Registry,
+		Render_Menu,
+		Template_Menu,
+		Menu,
+		Menu_Registry,
+		Menu_Template,
+		"Menus.rs"
+	),
+	(
+		Emit_Host_Registry,
+		Render_Host,
+		Template_Host,
+		Host,
+		Host_Registry,
+		Host_Template,
+		"Hosts.rs"
+	),
+	(
+		Emit_HostEntry_Registry,
+		Render_HostEntry,
+		Template_HostEntry,
+		HostEntry,
+		HostEntry_Registry,
+		HostEntry_Template,
+		"HostEntries.rs"
+	),
+	(
+		Emit_Capability_Registry,
+		Render_Capability,
+		Template_Capability,
+		Capability,
+		Capability_Registry,
+		Capability_Template,
+		"Capabilities.rs"
+	),
+	(
+		Emit_Extension_Registry,
+		Render_Extension,
+		Template_Extension,
+		Extension,
+		Extension_Registry,
+		Extension_Template,
+		"Extensions.rs"
+	),
+	(
+		Emit_Keybinding_Registry,
+		Render_Keybinding,
+		Template_Keybinding,
+		Keybinding,
+		Keybinding_Registry,
+		Keybinding_Template,
+		"Keybindings.rs"
+	),
+	(
+		Emit_Requirement_Registry,
+		Render_Requirement,
+		Template_Requirement,
+		Requirement,
+		Requirement_Registry,
+		Requirement_Template,
+		"Requirements.rs"
+	),
+	(
+		Emit_Hook_Registry,
+		Render_Hook,
+		Template_Hook,
+		Hook,
+		Hook_Registry,
+		Hook_Template,
+		"Hooks.rs"
+	),
+	(
+		Emit_Composition_Registry,
+		Render_Composition,
+		Template_Composition,
+		Composition,
+		Composition_Registry,
+		Composition_Template,
+		"Compositions.rs"
+	),
+	(
+		Emit_Selection_Registry,
+		Render_Selection,
+		Template_Selection,
+		Selection,
+		Selection_Registry,
+		Selection_Template,
+		"Selections.rs"
+	),
+	(
+		Emit_Rail_Registry,
+		Render_Rail,
+		Template_Rail,
+		Rail,
+		Rail_Registry,
+		Rail_Template,
+		"Rails.rs"
+	),
+	(
+		Emit_Subscription_Registry,
+		Render_Subscription,
+		Template_Subscription,
+		Subscription,
+		Subscription_Registry,
+		Subscription_Template,
+		"Subscriptions.rs"
+	),
+}
 
 /// Write the expanded form into `Target` (`OUT_DIR/Expanded/<File>`): the
 /// final expansion the compiler builds from the template in `Generated/`.
@@ -461,7 +435,7 @@ pub fn Settle_Registries(
 
 		let mut Files:Vec<(String, usize, String)> = Vec::new();
 
-		for (File, Render, Template) in REGISTRIES {
+		for (File, Render, Template) in Registries() {
 			let Text = Render(Knowledge)?;
 
 			let (Count, Digest, _Rows) = Store::Emit::Fold_Registry(&Text)
@@ -469,11 +443,11 @@ pub fn Settle_Registries(
 
 			let Walker = Template(Knowledge)?;
 
-			Files.push(((*File).to_string(), Count, Digest));
+			Files.push((File.to_string(), Count, Digest));
 
-			Expanded.push(((*File).to_string(), Text));
+			Expanded.push((File.to_string(), Text));
 
-			Templates.push(((*File).to_string(), Walker));
+			Templates.push((File.to_string(), Walker));
 		}
 
 		let Receipt = Store::Emit::Settlement_Registry(&Files)?;

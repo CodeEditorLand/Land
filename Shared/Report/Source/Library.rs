@@ -322,7 +322,6 @@ pub fn Single_Line(Value:&str) -> bool {
 
 /// Validation for the error message standard.
 pub mod Message {
-
 	/// Check a message fragment: non-empty, one line, no trailing period, no
 	/// `FATAL:` or `Cannot X.` drift.
 	pub fn Check(Text:&str) -> Result<(), String> {

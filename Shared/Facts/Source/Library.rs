@@ -3,8 +3,8 @@
 //! ## What this is
 //!
 //! Proc macros that read the store and expand a fact into Rust items.
-//! `Services!` reads the `Service` table (written by Rest from VSCode's source
-//! through OXC) and expands the service id list and a `Known` predicate.
+//! `Services!` reads the `Service` table (written by the discovery pass from
+//! the pinned source) and expands the service id list and a `Known` predicate.
 //! `Notice!` reads an Element's `Claim` rows and expands its Notice through the
 //! one emitter.
 //!
@@ -12,9 +12,9 @@
 //!
 //! A consumer that hand-writes VSCode's service ids, routes or method tables
 //! keeps a second declaration of something the source already states. The
-//! derivation lives in Rest; the fact lives in redb; the macro turns it into
-//! Rust at the consumer, so the consumer's code is a declaration of *which*
-//! fact it uses, not a copy of the fact.
+//! derivation belongs to the discovery owner; the fact lives in redb; the
+//! macro turns it into Rust at the consumer, so the consumer's code is a
+//! declaration of *which* fact it uses, not a copy of the fact.
 //!
 //! ## What it refuses
 //!
@@ -120,7 +120,7 @@ impl Parse for Request {
 /// Expand an Element's generated Notice request into Rust.
 ///
 /// ```ignore
-/// Facts::Notice! { "../../Target/Knowledge.redb", "Mountain" }
+/// Facts::Notice! { "../../Target/Knowledge.redb", "Element" }
 /// ```
 ///
 /// The request is the Element's rows in the store's `Claim` table; the crate
@@ -194,7 +194,6 @@ fn Locate(Path:&str) -> Result<std::path::PathBuf, String> {
 
 #[cfg(test)]
 mod Requirements_Test {
-
 	use std::path::Path;
 
 	/// What is required of the Facts macros, each with the gate that decides

@@ -176,7 +176,6 @@ pub fn Notice(Input:TokenStream) -> TokenStream {
 
 #[cfg(test)]
 mod Requirements_Test {
-
 	use std::path::Path;
 
 	/// What is required of the Notice macro, each with the gate that decides
@@ -1314,7 +1313,6 @@ pub fn Template(Input:TokenStream) -> TokenStream {
 
 #[cfg(test)]
 mod Raw_Use_Test {
-
 	#[test]
 	fn raw_use_outside_wrapper_is_refused() {
 		let File = syn::parse_file("use ast_grep::X;").unwrap();
