@@ -468,7 +468,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 
 					S!(Extension(Path)) != Some("md")
 						|| Recipe_Of(&S!(Path.file_stem()
-								|> Map(|Each| Each.to_str().unwrap_or_default())
+								|> Map(|Each| S!(Each.to_str() |> Default))
 								|> Default))
 						.is_some()
 				})

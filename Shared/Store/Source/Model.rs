@@ -666,11 +666,11 @@ fn Fill(Template:&str, Row:&serde_json::Value) -> Cell {
 
 		let After = &Rest[Open + 1..];
 
-		let Some(Close) = After.find('}') else {
+		let Close = S!(Let_Some(After.find('}'), Close, {
 			Out.push_str(&Rest[Open..]);
 
 			return Cell::Auto(Out);
-		};
+		}));
 
 		let Field = &After[..Close];
 

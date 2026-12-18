@@ -73,9 +73,9 @@ Family! {
 fn Defaults_Decl() -> Vec<Type> {
 	let Wanted = crate::Constraint::Defaults();
 
-	let Some(Active) = Wanted.iter().find(|Each| Each.Id == "Active") else {
+	let Active = S!(Let_Some(Wanted.iter().find(|Each| Each.Id == "Active"), Active, {
 		return Vec::new();
-	};
+	}));
 
 	let Compositions = crate::Composition::Defaults();
 

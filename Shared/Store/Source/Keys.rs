@@ -109,7 +109,7 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 			crate::Family::Keys_Mode::None => {},
 
 			crate::Family::Keys_Mode::Summary => {
-				let Ids = (Family.Ids)(Store).unwrap_or_default();
+				let Ids = S!((Family.Ids)(Store) |> Default);
 
 				let Digest = crate::Model::Digest_Of(&Ids.join("\n"));
 
@@ -121,7 +121,7 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 			},
 
 			crate::Family::Keys_Mode::Full => {
-				for Id in (Family.Ids)(Store).unwrap_or_default() {
+				for Id in S!((Family.Ids)(Store) |> Default) {
 					Push(Family.Name, &Id, Family.Name);
 				}
 			},
@@ -147,9 +147,10 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 			return Err(String::from("a key needs a family and an id"));
 		}
 
-		if !Seen.insert(Each.Key()) {
-			return Err(format!("duplicate key `{}`", Each.Key()));
-		}
+		S!(Guard(
+			Seen.insert(Each.Key()),
+			format!("duplicate key `{}`", Each.Key())
+		));
 	}
 
 	Ok(Out)

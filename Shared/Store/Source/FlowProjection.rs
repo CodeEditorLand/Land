@@ -109,13 +109,14 @@ Family! {
 		)?;
 
 		for Rail in &Each.Rails {
-			if !Rail.contains('=') {
-				return Err(format!(
+			S!(Guard(
+				Rail.contains('='),
+				format!(
 					"flow projection `{}` rail `{Rail}` is not Rail=State",
 
 					Each.Id
-				));
-			}
+				)
+			));
 		}
 
 		crate::Seal::Sealed(

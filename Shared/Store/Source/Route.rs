@@ -70,13 +70,14 @@ Family! {
 		if !Each.Capability.is_empty() {
 			let Known = S!(crate::Capability::Read(Store) |> Default);
 
-			if !Known.iter().any(|One| One.Id == Each.Capability) {
-				return Err(format!(
+			S!(Guard(
+				Known.iter().any(|One| One.Id == Each.Capability),
+				format!(
 					"route `{}` names capability `{}` that does not exist",
 
 					Each.Command, Each.Capability
-				));
-			}
+				)
+			));
 		}
 
 		Ok(())

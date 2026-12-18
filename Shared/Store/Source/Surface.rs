@@ -127,13 +127,14 @@ Family! {
 
 			|| crate::Seal::Known(Store, crate::Table::Mechanism, &Each.Mechanism);
 
-		if !Known {
-			return Err(format!(
+		S!(Guard(
+			Known,
+			format!(
 				"surface `{}` names unknown mechanism `{}`",
 
 				Each.Id, Each.Mechanism
-			));
-		}
+			)
+		));
 
 		crate::Seal::One_Of(
 			"surface",

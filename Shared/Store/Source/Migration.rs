@@ -51,9 +51,9 @@ pub fn Stored_Schema(
 ) -> Result<Option<String>, String> {
 	let Key = crate::Table::Metadata_For(Projection);
 
-	let Some(Bytes) = crate::Family::Read_Metadata(Store, &Key)? else {
+	let Bytes = S!(Let_Some(crate::Family::Read_Metadata(Store, &Key)?, Bytes, {
 		return Ok(None);
-	};
+	}));
 
 	let Value:serde_json::Value = S!(Try(serde_json::from_slice(&Bytes)))?;
 
@@ -77,15 +77,16 @@ pub fn Apply(
 
 	Change:&str,
 ) -> Result<bool, String> {
-	if !Safe(Change) {
-		return Err(format!(
+	S!(Guard(
+		Safe(Change),
+		format!(
 			"schema change `{Change}` is not on the safe allow-list"
-		));
-	}
+		)
+	));
 
-	let Some(Stored) = Stored_Schema(Store, Projection)? else {
+	let Stored = S!(Let_Some(Stored_Schema(Store, Projection)?, Stored, {
 		return Ok(false);
-	};
+	}));
 
 	if Stored == Declared {
 		return Ok(false);
@@ -108,13 +109,11 @@ pub fn Drift(Store:&Path) -> Result<Vec<(String, String, String)>, String> {
 	let mut Out:Vec<(String, String, String)> = Vec::new();
 
 	for Each in crate::Family::Public() {
-		let Some(Projection) = Each.Projection else {
-			continue;
-		};
+		let Projection = S!(Let_Some(Each.Projection, Projection, { continue; }));
 
-		let Some(Stored) = Stored_Schema(Store, Projection)? else {
+		let Stored = S!(Let_Some(Stored_Schema(Store, Projection)?, Stored, {
 			continue;
-		};
+		}));
 
 		if Stored != Each.Schema {
 			Out.push((Each.Name.to_string(), Stored, Each.Schema.to_string()));

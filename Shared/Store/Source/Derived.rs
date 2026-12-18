@@ -30,7 +30,7 @@ fn Rows_Digest<T:serde::Serialize>(
 ) -> String {
 	let Pairs:Vec<(String, Vec<u8>)> = Rows
 		.iter()
-		.map(|Each| (Key(Each), serde_json::to_vec(Each).unwrap_or_default()))
+		.map(|Each| (Key(Each), S!(serde_json::to_vec(Each) |> Default)))
 		.collect();
 
 	crate::Family::Digest_Rows(Pairs)

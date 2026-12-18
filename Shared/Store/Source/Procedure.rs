@@ -189,12 +189,13 @@ pub fn Advance(
 		));
 	}));
 
-	if !matches!(Outcome, "Ran" | "Refused" | "Settled") {
-		return Err(format!(
+	S!(Guard(
+		matches!(Outcome, "Ran" | "Refused" | "Settled"),
+		format!(
 			"step `{}` has unknown outcome `{Outcome}`",
 			Step.Id
-		));
-	}
+		)
+	));
 	let Allowed = match Step.Outcome.as_str() {
 		"Pending" => matches!(Outcome, "Ran" | "Refused"),
 
@@ -203,12 +204,13 @@ pub fn Advance(
 		_ => false,
 	};
 
-	if !Allowed {
-		return Err(format!(
+	S!(Guard(
+		Allowed,
+		format!(
 			"step `{}` cannot move from `{}` to `{Outcome}`",
 			Step.Id, Step.Outcome
-		));
-	}
+		)
+	));
 
 	if matches!(Outcome, "Ran" | "Settled") && Digest.is_empty() {
 		return Err(format!("step `{}` needs a digest", Step.Id));
@@ -270,12 +272,12 @@ pub fn Settle(
 
 		let Prefix = format!("{}/", Step.Procedure);
 
-		let Some(Hook) = Step.Id.strip_prefix(&Prefix) else {
+		let Hook = S!(Let_Some(Step.Id.strip_prefix(&Prefix), Hook, {
 			return Err(format!(
 				"step `{}` has no hook id under `{Prefix}`",
 				Step.Id
 			));
-		};
+		}));
 
 		Out = Advance(
 			&Out,

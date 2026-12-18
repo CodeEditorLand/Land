@@ -54,7 +54,7 @@ pub fn Since(Store:&Path, After:u64) -> Result<Vec<Step>, String> {
 
 		Out.push(Step {
 			Seq:Row.Seq,
-			Reducer:Row.Reducer.clone().unwrap_or_default(),
+			Reducer:S!(Row.Reducer.clone() |> Default),
 			Tables,
 			Views:Plan.Views,
 			Hooks:Plan.Hooks,

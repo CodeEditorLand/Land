@@ -67,13 +67,14 @@ Family! {
 			));
 		}
 
-		if !Each.Id.starts_with(&format!("{}/", Each.Variant)) {
-			return Err(format!(
+		S!(Guard(
+			Each.Id.starts_with(&format!("{}/", Each.Variant)),
+			format!(
 				"lock id `{}` must start with `{}/`",
 
 				Each.Id, Each.Variant
-			));
-		}
+			)
+		));
 
 		let Rows = crate::Freeze::For_Variant(Store, &Each.Variant)?;
 

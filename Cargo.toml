@@ -83,7 +83,7 @@ StoreNotice = { path = "Shared/StoreNotice" }
 Syntax = { path = "Shared/Syntax" }
 
 # --- Desktop shell (Tauri) ---------------------------------------------------
-tauri = { version = "=2.13.0", features = [
+tauri = { version = "=2.13.1", features = [
 	"wry",
 	"tray-icon",
 	"devtools",
@@ -288,7 +288,7 @@ tar = { version = "0.4.47" }
 zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
 
 # --- Build scripts -----------------------------------------------------------
-tauri-build = { version = "=2.8.0" }
+tauri-build = { version = "=2.8.1" }
 tonic-build = { version = "0.14.11", features = ["transport"] }
 tonic-prost-build = { version = "0.14.11" }
 vergen = { version = "10.1.0" }
@@ -405,14 +405,14 @@ lto = true
 
 [patch.crates-io]
 # --- Tauri/crates ---------------------------------------------------------
-tauri = { version = "=2.13.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri" }
-tauri-build = { version = "=2.8.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-build" }
-tauri-codegen = { version = "=2.8.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-codegen" }
-tauri-macros = { version = "=2.8.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-macros" }
-tauri-plugin = { version = "=2.8.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-plugin" }
-tauri-runtime = { version = "=2.13.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-runtime" }
-tauri-runtime-wry = { version = "=2.13.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-runtime-wry" }
-tauri-utils = { version = "=2.11.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-utils" }
+tauri = { version = "=2.13.1", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri" }
+tauri-build = { version = "=2.8.1", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-build" }
+tauri-codegen = { version = "=2.8.1", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-codegen" }
+tauri-macros = { version = "=2.8.1", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-macros" }
+tauri-plugin = { version = "=2.8.1", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-plugin" }
+tauri-runtime = { version = "=2.13.1", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-runtime" }
+tauri-runtime-wry = { version = "=2.14.0", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-runtime-wry" }
+tauri-utils = { version = "=2.11.1", path = "Dependency/Tauri/Dependency/Tauri/crates/tauri-utils" }
 
 # --- PluginsWorkspace/plugins -------------------------------------------
 tauri-plugin-dialog = { version = "=2.9.0", path = "Dependency/Tauri/Dependency/PluginsWorkspace/plugins/dialog" }
@@ -424,4 +424,4 @@ tauri-plugin-log = { version = "=2.10.2", path = "Dependency/Tauri/Dependency/Pl
 wry = { version = "=0.58.2", path = "Dependency/Tauri/Dependency/Wry" }
 tao = { version = "=0.38.0", path = "Dependency/Tauri/Dependency/Tao" }
 tao-macros = { version = "=0.1.4", path = "Dependency/Tauri/Dependency/Tao/tao-macros" }
-muda = { version = "=0.22.2", path = "Dependency/Tauri/Dependency/Muda" }
+muda = { version = "=0.22.3", path = "Dependency/Tauri/Dependency/Muda" }

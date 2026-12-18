@@ -27,7 +27,7 @@ pub struct State {
 
 /// Replay the store's inputs into one state digest.
 pub fn Fn(Store:&Path) -> Result<State, String> {
-	let Keys = crate::Keys::Collect(Store).unwrap_or_default();
+	let Keys = S!(crate::Keys::Collect(Store) |> Default);
 
 	let Key_Text =
 		Keys.iter().map(|Each| Each.Key()).collect::<Vec<_>>().join("\n");
@@ -38,7 +38,7 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 		Changes
 			.iter()
 			.map(|Each| {
-				(Each.Key(), serde_json::to_vec(Each).unwrap_or_default())
+				(Each.Key(), S!(serde_json::to_vec(Each) |> Default))
 			})
 			.collect(),
 	);

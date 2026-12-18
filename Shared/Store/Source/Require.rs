@@ -84,9 +84,9 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 		let Value:serde_json::Value =
 			S!(Context(serde_json::from_str(&Text), At.display()))?;
 
-		let Some(Items) = S!(Value.get(List) |> Listed) else {
+		let Items = S!(Let_Some(S!(Value.get(List) |> Listed), Items, {
 			return Err(format!("{}: no `{List}` array", At.display()));
-		};
+		}));
 
 		for Item in Items {
 			let Text =
@@ -115,7 +115,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 
 							Platform,
 
-							Command.as_str().unwrap_or_default()
+							S!(Command.as_str() |> Default)
 						)
 					}))
 				})

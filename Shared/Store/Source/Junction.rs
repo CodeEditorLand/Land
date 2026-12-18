@@ -211,9 +211,9 @@ fn Resolve(
 				|| One.Variant == Need.Variant)
 	});
 
-	let Some(Found) = Found else {
+	let Found = S!(Let_Some(Found, Found, {
 		return One(State::Waiting, None, None, None);
-	};
+	}));
 
 	// A record is a claim about bytes, not the bytes themselves. Verify that
 	// the address still hashes to the digest that was recorded: a killed build

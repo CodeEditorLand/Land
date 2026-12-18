@@ -48,12 +48,13 @@ pub fn Fn(
 		));
 	}
 
-	if !Text.ends_with('\n') {
-		return Err(format!(
+	S!(Guard(
+		Text.ends_with('\n'),
+		format!(
 			"projection of {Element}/{Kind} does not end in a newline: every \
 			 file this workspace writes does"
-		));
-	}
+		)
+	));
 
 	if let Some(Parent) = At.parent() {
 		S!(Context(std::fs::create_dir_all(Parent), Parent.display()))?;

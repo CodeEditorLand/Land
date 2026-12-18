@@ -207,20 +207,16 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	let Defaults = crate::Reducer::Defaults();
 
-	let Cascade = crate::Cascade::Order(Store).unwrap_or_default();
+	let Cascade = S!(crate::Cascade::Order(Store) |> Default);
 
 	let Rank = |Id:&str| -> usize {
-		match Cascade.iter().position(|Each| Each == Id) {
-			Some(At) => At,
-
-			None => {
-				Cascade.len()
-					+ Defaults
-						.iter()
-						.position(|Each| Each.Id == Id)
-						.unwrap_or(usize::MAX / 2)
-			},
-		}
+		S!(Take_Some_Or(Cascade.iter().position(|Each| Each == Id), At, {
+			Cascade.len()
+				+ Defaults
+					.iter()
+					.position(|Each| Each.Id == Id)
+					.unwrap_or(usize::MAX / 2)
+		}))
 	};
 
 	let mut Out:Vec<Type> = Read(Store)?;

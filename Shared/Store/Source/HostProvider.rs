@@ -122,13 +122,14 @@ Family! {
 				));
 			}
 
-			if !Seen.insert(Port.trim().to_string()) {
-				return Err(format!(
+			S!(Guard(
+				Seen.insert(Port.trim().to_string()),
+				format!(
 					"host provider `{}` repeats port `{Port}`",
 
 					Each.Id
-				));
-			}
+				)
+			));
 		}
 
 		let Known = crate::HostContract::Defaults()
@@ -137,13 +138,14 @@ Family! {
 
 			|| crate::Seal::Known(Store, crate::Table::Host_Contract, &Each.Contract);
 
-		if !Known {
-			return Err(format!(
+		S!(Guard(
+			Known,
+			format!(
 				"host provider `{}` names unknown contract `{}`",
 
 				Each.Id, Each.Contract
-			));
-		}
+			)
+		));
 
 		crate::Seal::Sealed(
 			"host provider",

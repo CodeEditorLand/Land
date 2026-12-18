@@ -72,7 +72,7 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 
 	let Round = S!(Or_Map(Previous.as_ref(), |Each| Each.Round + 1, 1));
 
-	let Keys = crate::Keys::Collect(Store).unwrap_or_default();
+	let Keys = S!(crate::Keys::Collect(Store) |> Default);
 
 	// The Round family itself is excluded from both digests: a round that
 	// recorded itself must still see the same state as the round before it,

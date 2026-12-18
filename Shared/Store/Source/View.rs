@@ -144,12 +144,13 @@ fn Snapshot_Of(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
 	let mut Reads:Vec<(String, String)> = Vec::new();
 
 	for Table in &Each.Reads {
-		if !Known.iter().any(|Name| *Name == Table.as_str()) {
-			return Err(format!(
+		S!(Guard(
+			Known.iter().any(|Name| *Name == Table.as_str()),
+			format!(
 				"view `{}` reads `{Table}`, which no family owns",
 				Each.Id
-			));
-		}
+			)
+		));
 
 		let Digest = crate::Family::Table_Digest(Store, Table)?;
 

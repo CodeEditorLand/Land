@@ -170,9 +170,7 @@ pub fn Run_Due(
 				continue;
 			}
 
-			let Some(Seconds) = Interval(&Each.At) else {
-				continue;
-			};
+			let Seconds = S!(Let_Some(Interval(&Each.At), Seconds, { continue; }));
 
 			if let Some(Next) = After(Now, Seconds) {
 				Each.At = format!("Every:{Seconds}@{Next}");

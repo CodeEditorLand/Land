@@ -89,12 +89,13 @@ pub fn Read(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 }
 
 fn Read_Inner(Store:&Path) -> Result<ReadOnlyDatabase, String> {
-	if !Store.is_file() {
-		return Err(format!(
+	S!(Guard(
+		Store.is_file(),
+		format!(
 			"store absent: `{}` - nothing has published yet",
 			Store.display()
-		));
-	}
+		)
+	));
 
 	let mut Builder_ = Builder::new();
 

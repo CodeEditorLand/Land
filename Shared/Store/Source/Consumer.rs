@@ -101,9 +101,7 @@ pub fn Derive(
 	let mut Out:Vec<Type> = Vec::new();
 
 	for One in Services {
-		let Some(Files) = References.get(&One.Symbol) else {
-			continue;
-		};
+		let Files = S!(Let_Some(References.get(&One.Symbol), Files, { continue; }));
 
 		let Key = format!("{}@{}", One.Id, One.Module);
 

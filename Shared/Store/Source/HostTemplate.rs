@@ -97,13 +97,14 @@ Family! {
 		)?;
 
 		for Binding in &Each.Bindings {
-			if !Binding.contains('=') {
-				return Err(format!(
+			S!(Guard(
+				Binding.contains('='),
+				format!(
 					"host template `{}` binding `{Binding}` is not Port=Binding",
 
 					Each.Id
-				));
-			}
+				)
+			));
 		}
 
 		crate::Seal::Sealed(
@@ -212,13 +213,14 @@ pub fn Substitute(
 		.map(|Port| Port.as_str())
 		.collect();
 
-	if !Missing.is_empty() {
-		return Err(format!(
+	S!(Guard(
+		Missing.is_empty(),
+		format!(
 			"template `{}` does not bind ports: {}",
 			To.Id,
 			Missing.join(", ")
-		));
-	}
+		)
+	));
 
 	let mut Out = crate::HostSubstitution::Type {
 		Id:format!("{}~{}", From.Id, To.Host),

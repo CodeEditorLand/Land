@@ -66,9 +66,9 @@ Family! {
 pub fn Claim(Store:&std::path::Path, Motif:&str) -> Result<Type, String> {
 	let mut Rows = Read(Store)?;
 
-	let Some(Index) = Rows.iter().position(|Each| Each.Motif == Motif) else {
+	let Index = S!(Let_Some(Rows.iter().position(|Each| Each.Motif == Motif), Index, {
 		return Err(format!("mined motif `{Motif}` is absent"));
-	};
+	}));
 
 	Rows[Index].Claimed = true;
 

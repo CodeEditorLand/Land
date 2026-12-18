@@ -95,13 +95,14 @@ Family! {
 			));
 		}
 
-		if !crate::HostContract::Ports.contains(&Each.Port.as_str()) {
-			return Err(format!(
+		S!(Guard(
+			crate::HostContract::Ports.contains(&Each.Port.as_str()),
+			format!(
 				"host override `{}` names unknown port `{}`",
 
 				Each.Id, Each.Port
-			));
-		}
+			)
+		));
 
 		let Known_Contract = crate::HostContract::Defaults()
 			.iter()
@@ -109,13 +110,14 @@ Family! {
 
 			|| crate::Seal::Known(Store, crate::Table::Host_Contract, &Each.Contract);
 
-		if !Known_Contract {
-			return Err(format!(
+		S!(Guard(
+			Known_Contract,
+			format!(
 				"host override `{}` names unknown contract `{}`",
 
 				Each.Id, Each.Contract
-			));
-		}
+			)
+		));
 
 		let Known_Host = crate::Host::Defaults()
 			.iter()
@@ -123,13 +125,14 @@ Family! {
 
 			|| crate::Seal::Known(Store, crate::Table::Host, &Each.Host);
 
-		if !Known_Host {
-			return Err(format!(
+		S!(Guard(
+			Known_Host,
+			format!(
 				"host override `{}` names unknown host `{}`",
 
 				Each.Id, Each.Host
-			));
-		}
+			)
+		));
 
 		let Known_Provider = crate::HostProvider::Defaults()
 			.iter()
@@ -137,13 +140,14 @@ Family! {
 
 			|| crate::Seal::Known(Store, crate::Table::Host_Provider, &Each.Provider);
 
-		if !Known_Provider {
-			return Err(format!(
+		S!(Guard(
+			Known_Provider,
+			format!(
 				"host override `{}` names unknown provider `{}`",
 
 				Each.Id, Each.Provider
-			));
-		}
+			)
+		));
 
 		crate::Seal::Sealed(
 			"host override",

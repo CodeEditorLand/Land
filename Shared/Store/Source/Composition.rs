@@ -66,13 +66,14 @@ Family! {
 		let Known = S!(crate::Capability::Read(Store) |> Default);
 
 		for Named in &Each.Capabilities {
-			if !Known.iter().any(|One| &One.Id == Named) {
-				return Err(format!(
+			S!(Guard(
+				Known.iter().any(|One| &One.Id == Named),
+				format!(
 					"composition `{}` names capability `{Named}` that \
 					 does not exist",
 					Each.Id
-				));
-			}
+				)
+			));
 		}
 
 		for Root in &Each.Roots {

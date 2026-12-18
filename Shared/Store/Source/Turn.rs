@@ -76,13 +76,14 @@ Family! {
 			));
 		}
 
-		if !["Model", "Live"].contains(&Each.Side.as_str()) {
-			return Err(format!(
+		S!(Guard(
+			["Model", "Live"].contains(&Each.Side.as_str()),
+			format!(
 				"turn `{}#{}` has unknown side `{}`",
 
 				Each.Session, Each.Seq, Each.Side
-			));
-		}
+			)
+		));
 
 		Ok(())
 	},

@@ -208,9 +208,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Read(Store)?;
 
 	for Each in crate::View::Read(Store)? {
-		let Some(Table) = Each.Reads.first() else {
-			continue;
-		};
+		let Table = S!(Let_Some(Each.Reads.first(), Table, { continue; }));
 
 		let Id = format!("View/{}", Each.Id);
 

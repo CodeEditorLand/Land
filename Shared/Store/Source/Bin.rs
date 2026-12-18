@@ -980,7 +980,7 @@ fn Keys(Arguments:&[String]) {
 	}));
 
 	let Filter =
-		Arguments.get(2).map(|Each| Each.to_lowercase()).unwrap_or_default();
+		S!(Arguments.get(2).map(|Each| Each.to_lowercase()) |> Default);
 
 	let Hits:Vec<_> = Rows
 		.iter()
@@ -1243,7 +1243,7 @@ fn Schema_Show(Arguments:&[String]) {
 			Each.Kind,
 			Each.Name,
 			Each.Module,
-			Each.Line.map(|L| L.to_string()).unwrap_or_default(),
+			S!(Each.Line.map(|L| L.to_string()) |> Default),
 			Each.Members.len(),
 			Each.Holes.len(),
 			Each.Extends
@@ -1403,7 +1403,7 @@ fn Surface(Arguments:&[String]) {
 
 		let Holes = Holes.get(&Key).copied().unwrap_or(0);
 
-		let Text = Counts
+		let Text = S!(Counts
 			.get(&Key)
 			.map(|Mix| {
 				Mix.iter()
@@ -1411,7 +1411,7 @@ fn Surface(Arguments:&[String]) {
 					.collect::<Vec<_>>()
 					.join(" ")
 			})
-			.unwrap_or_default();
+			|> Default);
 
 		let Reach = Reached.get(&Key).copied().unwrap_or(0);
 

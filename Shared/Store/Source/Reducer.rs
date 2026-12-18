@@ -224,7 +224,7 @@ thread_local! {
 
 /// The outermost reducer currently executing (empty outside any `Run`).
 pub fn Active() -> String {
-	Running.with(|Cell| Cell.borrow().first().cloned().unwrap_or_default())
+	S!(Running.with(|Cell| Cell.borrow().first().cloned()) |> Default)
 }
 
 /// Dispatch one reducer by id: the single entry point for the REPL and any

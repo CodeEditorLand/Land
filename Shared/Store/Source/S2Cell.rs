@@ -102,7 +102,7 @@ Family! {
 			));
 		}
 
-		let Expected_Parent = Parent(Id).map(Key).unwrap_or_default();
+		let Expected_Parent = S!(Parent(Id).map(Key) |> Default);
 
 		if Each.Parent != Expected_Parent {
 			return Err(format!(

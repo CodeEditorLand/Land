@@ -217,9 +217,9 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		std::collections::BTreeMap::new();
 
 	// The product descriptor, when the store sits in a Land tree.
-	let Descriptor = crate::Address::Root(Store)
+	let Descriptor = S!(crate::Address::Root(Store)
 		.map(|Root| Root.join("Element/Sky/Public/product.json"))
-		.unwrap_or_default();
+		|> Default);
 
 	if Descriptor.is_file() {
 		let Text = std::fs::read_to_string(&Descriptor).map_err(|Cause| {
@@ -258,11 +258,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	// The env overlay: a `Product*` key names the product field it sets.
 	for Each in Envs.iter().filter(|Each| Each.Key.starts_with("Product")) {
-		let Field = match Field_Of(&Each.Key) {
-			Some(Each) => Each,
-
-			None => continue,
-		};
+		let Field = S!(Take_Some_Or(Field_Of(&Each.Key), Each, continue));
 
 		let Literal = serde_json::to_string(&Each.Value)
 			.unwrap_or_else(|_| String::from("\"\""));

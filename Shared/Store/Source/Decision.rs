@@ -47,9 +47,10 @@ Family! {
 			return Err(String::from("a decision needs an id, subject, kind, why and gate"));
 		}
 
-		if !["Waiver", "Stub", "Refusal", "Mapping", "Ignore"].contains(&Each.Kind.as_str()) {
-			return Err(format!("decision `{}` has unknown kind `{}`", Each.Id, Each.Kind));
-		}
+		S!(Guard(
+			["Waiver", "Stub", "Refusal", "Mapping", "Ignore"].contains(&Each.Kind.as_str()),
+			format!("decision `{}` has unknown kind `{}`", Each.Id, Each.Kind)
+		));
 
 		Ok(())
 	},

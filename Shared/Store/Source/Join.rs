@@ -160,13 +160,15 @@ pub fn Proxy_Methods(
 			continue;
 		}
 
-		let Some(Decl) = Schemas.iter().find(|One| {
-			One.Id == Each.Interface
-				|| One.Name == Each.Interface
-				|| One.Id.ends_with(&format!("#{}", Each.Interface))
-		}) else {
-			continue;
-		};
+		let Decl = S!(Let_Some(
+			Schemas.iter().find(|One| {
+				One.Id == Each.Interface
+					|| One.Name == Each.Interface
+					|| One.Id.ends_with(&format!("#{}", Each.Interface))
+			}),
+			Decl,
+			{ continue; }
+		));
 
 		for Member in &Decl.Members {
 			if Member.Kind != "method" && Member.Kind != "call" {
@@ -221,10 +223,9 @@ pub fn Command_Routes(
 	let Mechanism = String::from("route");
 
 	for Each in Routes {
-		let Some(Command) = Commands.iter().find(|One| One.Id == Each.Command)
-		else {
+		let Command = S!(Let_Some(Commands.iter().find(|One| One.Id == Each.Command), Command, {
 			continue;
-		};
+		}));
 
 		Out.push(Surface::Type {
 			Id:Surface::Id_Of(&Plane, &Mechanism, &Each.Command, ""),
@@ -367,10 +368,9 @@ pub fn Service_Boundaries(
 	let Mechanism = String::from("boundary");
 
 	for Each in Boundaries {
-		let Some(Service) = Services.iter().find(|One| One.Id == Each.Service)
-		else {
+		let Service = S!(Let_Some(Services.iter().find(|One| One.Id == Each.Service), Service, {
 			continue;
-		};
+		}));
 
 		Out.push(Surface::Type {
 			Id:Surface::Id_Of(&Plane, &Mechanism, &Each.Service, ""),

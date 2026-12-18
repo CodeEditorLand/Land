@@ -79,13 +79,14 @@ Family! {
 				));
 			}
 
-			if !Seen.insert(Operation.as_str()) {
-				return Err(format!(
+			S!(Guard(
+				Seen.insert(Operation.as_str()),
+				format!(
 					"host contract `{}` repeats operation `{Operation}`",
 
 					Each.Id
-				));
-			}
+				)
+			));
 		}
 
 		crate::Seal::Sealed(

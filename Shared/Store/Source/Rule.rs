@@ -140,12 +140,12 @@ pub fn Evaluate(
 	let mut Values:Vec<bool> = Vec::new();
 
 	for Input in &One.Inputs {
-		let Some(Value) = States.get(Input) else {
+		let Value = S!(Let_Some(States.get(Input), Value, {
 			return Err(format!(
 				"rule `{}` names absent rail `{Input}` (Unknown refuses)",
 				One.Id
 			));
-		};
+		}));
 
 		Values.push(*Value);
 	}

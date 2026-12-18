@@ -287,12 +287,13 @@ pub fn Route_Registration_For(
 				)
 			})?;
 
-		if !Found.Compiled || Found.Feature.is_empty() {
-			return Err(format!(
+		S!(Guard(
+			Found.Compiled && !Found.Feature.is_empty(),
+			format!(
 				"route `{Command}` depends on capability `{Capability}`, \
 				 which is not compiled"
-			));
-		}
+			)
+		));
 
 		let Name:String = Capability
 			.chars()
@@ -1769,13 +1770,14 @@ pub fn Route_Dispatch(
 			)
 		})?;
 
-		if !Found.Compiled || Found.Feature.is_empty() {
-			return Err(format!(
+		S!(Guard(
+			Found.Compiled && !Found.Feature.is_empty(),
+			format!(
 				"route `{Command}` depends on capability `{}`, which is not \
 				 compiled",
 				Each.Capability
-			));
-		}
+			)
+		));
 
 		let Flag = Backplane::Cfg::Capability_Name(&Found.Feature);
 

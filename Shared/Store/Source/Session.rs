@@ -107,9 +107,9 @@ pub fn Finish(
 ) -> Result<(), String> {
 	let Rows = S!(Read(Store) |> Default);
 
-	let Some(One) = Rows.iter().find(|Each| Each.Id == Id) else {
+	let One = S!(Let_Some(Rows.iter().find(|Each| Each.Id == Id), One, {
 		return Ok(());
-	};
+	}));
 
 	let mut Updated = One.clone();
 

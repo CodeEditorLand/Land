@@ -57,12 +57,13 @@ impl Type {
 
 /// Every claim one Element holds, sorted by key.
 pub fn Read(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
-	if !Store.is_file() {
-		return Err(format!(
+	S!(Guard(
+		Store.is_file(),
+		format!(
 			"store absent: `{}` - nothing has published yet",
 			Store.display()
-		));
-	}
+		)
+	));
 
 	let Inner = crate::Open::Read(Store)?;
 

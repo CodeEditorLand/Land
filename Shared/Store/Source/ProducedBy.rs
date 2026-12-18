@@ -172,7 +172,7 @@ pub fn Record(
 /// The freeze lock digest for one variant, or the first non-`Build` lock when
 /// the variant is empty, or empty when the store has no lock.
 pub fn Lock_Digest(Store:&std::path::Path, Variant:&str) -> String {
-	let Locks = crate::Lock::Read(Store).unwrap_or_default();
+	let Locks = S!(crate::Lock::Read(Store) |> Default);
 
 	let Chosen = match Variant.is_empty() {
 		true => None,

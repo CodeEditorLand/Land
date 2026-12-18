@@ -75,12 +75,13 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 }
 
 fn Load_Inner(Store:&Path) -> Result<Type, String> {
-	if !Store.is_file() {
-		return Err(format!(
+	S!(Guard(
+		Store.is_file(),
+		format!(
 			"store absent: `{}` - nothing has published yet",
 			Store.display()
-		));
-	}
+		)
+	));
 
 	let Inner = crate::Open::Read(Store)?;
 

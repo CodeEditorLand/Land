@@ -69,13 +69,14 @@ Family! {
 				return Err(format!("port `{}` has an empty hook", Each.Id));
 			}
 
-			if !Seen.insert(Hook.as_str()) {
-				return Err(format!(
+			S!(Guard(
+				Seen.insert(Hook.as_str()),
+				format!(
 					"port `{}` repeats hook `{Hook}`",
 
 					Each.Id
-				));
-			}
+				)
+			));
 		}
 
 		Ok(())

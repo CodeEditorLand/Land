@@ -53,13 +53,14 @@ Family! {
 			));
 		}
 
-		if !["Read", "Orphan"].contains(&Each.Verdict.as_str()) {
-			return Err(format!(
+		S!(Guard(
+			["Read", "Orphan"].contains(&Each.Verdict.as_str()),
+			format!(
 				"env key `{}`: verdict `{}` is not Read or Orphan",
 
 				Each.Key, Each.Verdict
-			));
-		}
+			)
+		));
 
 		Ok(())
 	},
@@ -75,7 +76,7 @@ fn Walk(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
 	for Entry in Entries.flatten() {
 		let At = Entry.path();
 
-		let Name = Entry.file_name().to_string_lossy().to_string();
+		let Name = S!(Entry.file_name() |> Lossy);
 
 		if At.is_dir() {
 			if ["Target", "node_modules", "Dependency", ".git", "test"]
@@ -107,7 +108,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 	let mut Files:Vec<(String, std::path::PathBuf)> = Vec::new();
 
 	for Entry in Entries.flatten() {
-		let Name = Entry.file_name().to_string_lossy().to_string();
+		let Name = S!(Entry.file_name() |> Lossy);
 
 		if Name.starts_with(".env.Land") {
 			Files.push((Name, Entry.path()));
@@ -234,7 +235,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 	Ok(Rows
 		.into_iter()
 		.map(|(Key, (Profiles, Value))| {
-			let Reader = Readers.get(&Key).cloned().unwrap_or_default();
+			let Reader = S!(Readers.get(&Key).cloned() |> Default);
 
 			let Verdict = if Reader.is_empty() {
 				String::from("Orphan")
@@ -386,8 +387,8 @@ pub fn Undeclared(
 
 	Root:&std::path::Path,
 ) -> Vec<String> {
-	let Declared:std::collections::BTreeSet<String> = crate::Env::Read(Store)
-		.unwrap_or_default()
+	let Declared:std::collections::BTreeSet<String> = S!(crate::Env::Read(Store)
+		|> Default)
 		.into_iter()
 		.map(|Each| Each.Key)
 		.collect();

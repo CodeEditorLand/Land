@@ -98,7 +98,7 @@ pub fn Changes_Of(Writes:&[String]) -> Vec<Change> {
 
 		let _ = Parts.next();
 
-		let Added:Vec<String> = Parts
+		let Added:Vec<String> = S!(Parts
 			.next()
 			.map(|Text| {
 				Text.split('\u{2}')
@@ -106,9 +106,9 @@ pub fn Changes_Of(Writes:&[String]) -> Vec<Change> {
 					.map(|Each| Each.to_string())
 					.collect()
 			})
-			.unwrap_or_default();
+			|> Default);
 
-		let Removed:Vec<String> = Parts
+		let Removed:Vec<String> = S!(Parts
 			.next()
 			.map(|Text| {
 				Text.split('\u{2}')
@@ -116,7 +116,7 @@ pub fn Changes_Of(Writes:&[String]) -> Vec<Change> {
 					.map(|Each| Each.to_string())
 					.collect()
 			})
-			.unwrap_or_default();
+			|> Default);
 
 		Out.push(Change { Table, Added, Removed });
 	}
@@ -144,9 +144,9 @@ pub fn Tables_Of(Writes:&[String]) -> Vec<String> {
 pub fn Last_Written(Store:&Path) -> Result<Vec<String>, String> {
 	let Rows = crate::Commitlog::Read(Store)?;
 
-	let Some(Last) = Rows.iter().max_by_key(|Each| Each.Seq) else {
+	let Last = S!(Let_Some(Rows.iter().max_by_key(|Each| Each.Seq), Last, {
 		return Ok(Vec::new());
-	};
+	}));
 
 	let Out:Vec<String> = Tables_Of(&Last.Writes);
 

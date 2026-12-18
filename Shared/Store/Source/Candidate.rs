@@ -178,9 +178,9 @@ pub fn Admit(
 
 	let mut Rows = Read(Store)?;
 
-	let Some(Index) = Rows.iter().position(|Each| Each.Id == Id) else {
+	let Index = S!(Let_Some(Rows.iter().position(|Each| Each.Id == Id), Index, {
 		return Err(format!("candidate `{Id}` is absent"));
-	};
+	}));
 
 	Rows[Index].Status = String::from("Admitted");
 
@@ -206,15 +206,16 @@ pub fn Transition(
 
 	Status:&str,
 ) -> Result<Type, String> {
-	if !["Proposed", "Admitted", "Refused", "Retired"].contains(&Status) {
-		return Err(format!("unknown candidate status `{Status}`"));
-	}
+	S!(Guard(
+		["Proposed", "Admitted", "Refused", "Retired"].contains(&Status),
+		format!("unknown candidate status `{Status}`")
+	));
 
 	let mut Rows = Read(Store)?;
 
-	let Some(Index) = Rows.iter().position(|Each| Each.Id == Id) else {
+	let Index = S!(Let_Some(Rows.iter().position(|Each| Each.Id == Id), Index, {
 		return Err(format!("candidate `{Id}` is absent"));
-	};
+	}));
 
 	Rows[Index].Status = Status.to_string();
 

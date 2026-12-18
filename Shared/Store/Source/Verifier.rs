@@ -30,11 +30,11 @@ pub fn Fn(
 ) -> Result<(bool, String), String> {
 	let Manifests = crate::Manifest::Read(Store)?;
 
-	let Some(Manifest) =
-		Manifests.iter().find(|Each| Each.Composition == Composition)
-	else {
-		return Err(format!("manifest `{Composition}` is absent"));
-	};
+	let Manifest = S!(Let_Some(
+		Manifests.iter().find(|Each| Each.Composition == Composition),
+		Manifest,
+		{ return Err(format!("manifest `{Composition}` is absent")); }
+	));
 
 	let Capabilities = S!(crate::Capability::Read(Store) |> Default);
 

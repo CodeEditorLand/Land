@@ -27,12 +27,13 @@ use crate::{Publish::Published, Table};
 
 /// Read every published artefact.
 pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
-	if !Store.is_file() {
-		return Err(format!(
+	S!(Guard(
+		Store.is_file(),
+		format!(
 			"store absent: `{}` - nothing has published yet",
 			Store.display()
-		));
-	}
+		)
+	));
 
 	let Inner = crate::Open::Read(Store)?;
 

@@ -82,13 +82,14 @@ Family! {
 				None => false,
 			};
 
-			if !Valid {
-				return Err(format!(
+			S!(Guard(
+				Valid,
+				format!(
 					"extension {} has a malformed dependency entry `{}`",
 
 					Each.Id, Dependency
-				));
-			}
+				)
+			));
 		}
 
 		Ok(())

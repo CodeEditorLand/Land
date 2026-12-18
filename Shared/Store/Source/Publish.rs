@@ -199,9 +199,10 @@ pub fn Digest(At:&Path) -> Result<String, String> {
 		return Ok(Hex(&Hasher.finalize()));
 	}
 
-	if !At.is_dir() {
-		return Err(format!("artefact absent: `{}`", At.display()));
-	}
+	S!(Guard(
+		At.is_dir(),
+		format!("artefact absent: `{}`", At.display())
+	));
 
 	let mut Files:Vec<std::path::PathBuf> = Vec::new();
 
