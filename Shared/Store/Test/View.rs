@@ -102,6 +102,38 @@ fn refresh_computes_a_snapshot_and_refuses_unknown_reads() {
 }
 
 #[test]
+fn apply_rewrites_only_safe_changes() {
+	let At = Scratch("apply");
+
+	View::Write(&At, &[Row("Store/Services", "Store", &["Service"], "Services.md")])
+		.expect("write views");
+
+	let Stored = Migration::Stored_Schema(&At, "views").expect("stored schema");
+
+	assert_eq!(Stored.as_deref(), Some("Land.Knowledge.View/dev"));
+
+	let Err(Why) = Migration::Apply(&At, "views", "Land.Knowledge.View/v2", "DropColumn") else {
+		panic!("an unsafe change must be refused");
+	};
+
+	assert!(Why.contains("DropColumn"), "names the change: {Why}");
+
+	let Applied = Migration::Apply(&At, "views", "Land.Knowledge.View/v2", "AddTable")
+		.expect("apply safe change");
+
+	assert!(Applied);
+
+	assert_eq!(
+		Migration::Stored_Schema(&At, "views").expect("stored").as_deref(),
+		Some("Land.Knowledge.View/v2")
+	);
+
+	assert!(!Migration::Apply(&At, "views", "Land.Knowledge.View/v2", "AddTable").expect("no-op"));
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
 fn the_safe_change_allow_list_matches_spacetimedb() {
 	assert!(Migration::Safe("AddTable"));
 

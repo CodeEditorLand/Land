@@ -606,6 +606,46 @@ pub fn Read_Metadata(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
 	Ok(Value.map(|Each| Each.value().to_vec()))
 }
 
+/// Write one metadata row (`Metadata/<...>`), inside the active transaction
+/// when one exists, otherwise in its own committed transaction.
+pub fn Write_Metadata(
+	Store:&Path,
+
+	Key:&str,
+
+	Value:&serde_json::Value,
+) -> Result<(), String> {
+	let Bytes = S!(Try(serde_json::to_vec(Value)))?;
+
+	if Active.with(|Cell| Cell.borrow().is_some()) {
+		return Active.with(|Cell| {
+			let Borrow = Cell.borrow();
+
+			let Write = Borrow.as_ref().unwrap();
+
+			let mut Table = S!(Try(Write.open_table(crate::Table::Metadata)))?;
+
+			S!(Try(Table.insert(Key, Bytes.as_slice())))?;
+
+			Ok(())
+		});
+	}
+
+	let Db = crate::Open::Write(Store)?;
+
+	let Write = S!(Try(Db.begin_write()))?;
+
+	{
+		let mut Table = S!(Try(Write.open_table(crate::Table::Metadata)))?;
+
+		S!(Try(Table.insert(Key, Bytes.as_slice())))?;
+	}
+
+	S!(Try(Write.commit()))?;
+
+	Ok(())
+}
+
 /// Whether one row exists in a table by key: a direct lookup, not a full read.
 /// Transaction-aware like `Read_Rows`.
 pub fn Has_Row(
@@ -715,6 +755,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::ProducedBy::Descriptor(),
 		crate::Concept::Descriptor(),
 		crate::Column::Descriptor(),
+		crate::Filter::Descriptor(),
 		crate::Consumer::Descriptor(),
 	]
 }

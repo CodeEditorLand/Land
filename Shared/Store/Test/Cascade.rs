@@ -15,6 +15,28 @@ fn Scratch(Name:&str) -> PathBuf {
 	At
 }
 
+fn Reducer_Row(Id:&str, Kind:&str, Writes:&[&str]) -> Store::Reducer::Type {
+	Store::Reducer::Type {
+		Id:Id.to_string(),
+		Element:"Store".to_string(),
+		Kind:Kind.to_string(),
+		Lifecycle:String::new(),
+		Reads:vec![],
+		Writes:Writes.iter().map(|Each| Each.to_string()).collect(),
+	}
+}
+
+fn Seed(At:&std::path::Path) {
+	Store::Reducer::Write(
+		At,
+		&[
+			Reducer_Row("Tree::Derive", "Reduce", &["Tree"]),
+			Reducer_Row("Keys::Collect", "Derive", &["Keys"]),
+		],
+	)
+	.expect("write reducers");
+}
+
 fn Edge(Id:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
 	Connection::Type {
 		Id:Id.to_string(),
@@ -28,6 +50,8 @@ fn Edge(Id:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
 #[test]
 fn a_compose_edge_runs_its_target_in_the_step() {
 	let At = Scratch("compose");
+
+	Seed(&At);
 
 	Connection::Write(
 		&At,
@@ -48,6 +72,8 @@ fn a_compose_edge_runs_its_target_in_the_step() {
 fn a_before_edge_runs_its_target_before_the_step() {
 	let At = Scratch("before");
 
+	Seed(&At);
+
 	Connection::Write(
 		&At,
 		&[Edge("B", "Tree::Derive", "Keys::Collect", "Before")],
@@ -66,6 +92,8 @@ fn a_before_edge_runs_its_target_before_the_step() {
 #[test]
 fn a_failing_compose_edge_fails_the_step() {
 	let At = Scratch("fail");
+
+	Seed(&At);
 
 	Connection::Write(
 		&At,

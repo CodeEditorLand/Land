@@ -63,6 +63,45 @@ pub fn Stored_Schema(
 		.map(|Each| Each.to_string()))
 }
 
+/// Apply the safe side of a schema change for one projection: when the
+/// stored schema differs from `Declared` and `Change` is on `Safe_Changes`,
+/// rewrite the stored schema id to `Declared` and return `Ok(true)`; an
+/// unlisted change is refused by name; a matching or absent schema is a no-op
+/// (`Ok(false)`).
+pub fn Apply(
+	Store:&Path,
+
+	Projection:&str,
+
+	Declared:&str,
+
+	Change:&str,
+) -> Result<bool, String> {
+	if !Safe(Change) {
+		return Err(format!(
+			"schema change `{Change}` is not on the safe allow-list"
+		));
+	}
+
+	let Some(Stored) = Stored_Schema(Store, Projection)? else {
+		return Ok(false);
+	};
+
+	if Stored == Declared {
+		return Ok(false);
+	}
+
+	let Key = crate::Table::Metadata_For(Projection);
+
+	crate::Family::Write_Metadata(
+		Store,
+		&Key,
+		&serde_json::json!({ "Schema": Declared, "Scope": "global" }),
+	)?;
+
+	Ok(true)
+}
+
 /// Every public family whose stored projection schema differs from its
 /// current `SCHEMA`, as `(Family, Stored, Current)`.
 pub fn Drift(Store:&Path) -> Result<Vec<(String, String, String)>, String> {
