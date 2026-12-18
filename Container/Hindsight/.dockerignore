@@ -1,6 +1,0 @@
-**
-!Dockerfile
-!Extension/
-!Extension/**
-**/__pycache__/
-**/*.pyc
