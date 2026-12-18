@@ -323,6 +323,10 @@ L! {
 		r#"fn f(MessageResult:Result<u32, String>) -> u32 {
 	M!(Take_Ok(MessageResult, M, Error, { break; }))
 }
+
+fn g(x:Option<u32>) {
+	M!(Let_Some(x, Inner, { return; }));
+}
 "#,
 		&Local,
 		"test.rs",
@@ -330,4 +334,6 @@ L! {
 	.expect("expansion");
 
 	assert!(Out.contains("match"), "{Out}");
+
+	assert!(Out.contains("let Some"), "{Out}");
 }
