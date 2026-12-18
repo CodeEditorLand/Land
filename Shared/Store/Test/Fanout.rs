@@ -27,6 +27,8 @@ fn a_write_set_fans_out_to_views_and_hooks() {
 			Reads:vec!["Host_Entry".to_string()],
 			Output:"HostEntries.md".to_string(),
 			Derivation:"test".to_string(),
+			Anonymous:false,
+			Key:String::new(),
 		}],
 	)
 	.expect("write view");

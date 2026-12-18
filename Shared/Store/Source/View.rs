@@ -2,11 +2,16 @@
 //!
 //! ## What this is
 //!
-//! `View` rows: `{ Id, Element, Reads, Output, Derivation }` - one record per
-//! read-only view: which tables it reads, what it outputs (a projection, a
-//! `Generated` table, or a named result) and where it came from. A view
-//! declares no writes. `For_Element(Store, Element)` returns one Element's
-//! views ordered by `Id`.
+//! `View` rows: `{ Id, Element, Reads, Output, Derivation, Anonymous, Key }` -
+//! one record per read-only view: which tables it reads, what it outputs (a
+//! projection, a `Generated` table, or a named result), where it came from,
+//! whether it is shared/anonymous (`Anonymous`, no per-caller context) and
+//! its optional primary key. A view declares no writes. `For_Element(Store,
+//! Element)` returns one Element's views ordered by `Id`; `Refresh(Store, Id)`
+//! recomputes a view's snapshot (the digest of each declared read table and a
+//! combined digest) and refuses a read naming a table no family owns;
+//! `Refresh_For(Store, Tables)` refreshes every view reading one of the
+//! changed tables (`Fanout::Plan` output).
 //!
 //! ## Why it exists
 //!
@@ -53,6 +58,12 @@ Family! {
 
 		/// Where the view came from (`Store::Model`, `Rest`, `Maintain`).
 		Derivation: String,
+
+		/// `true` when the view is shared (no per-caller context).
+		Anonymous: bool,
+
+		/// The view's primary key column/field, empty when none.
+		Key: String,
 	},
 
 	Key: |Each: &Type| Each.Id.clone(),
@@ -78,6 +89,88 @@ Family! {
 	},
 
 	Message: "every view names its id, element, reads, output and derivation",
+}
+
+/// One view's derived state: the digest of each declared read table and a
+/// combined digest over them.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Snapshot {
+	pub Id: String,
+
+	pub Reads: Vec<(String, String)>,
+
+	pub Digest: String,
+}
+
+/// Recompute one view's snapshot from its declared `Reads` only; a read that
+/// names a table no family owns is refused by name.
+pub fn Refresh(
+	Store:&std::path::Path,
+
+	Id:&str,
+) -> Result<Snapshot, String> {
+	let View = Read(Store)?
+		.into_iter()
+		.find(|Each| Each.Id == Id)
+		.ok_or_else(|| format!("unknown view `{Id}`"))?;
+
+	Snapshot_Of(Store, &View)
+}
+
+/// Recompute every view reading one of `Tables` (the changed tables of a
+/// commit, e.g. `Fanout::Plan`), each view once, ordered by `Id`.
+pub fn Refresh_For(
+	Store:&std::path::Path,
+
+	Tables:&[String],
+) -> Result<Vec<Snapshot>, String> {
+	let mut Out:Vec<Snapshot> = Vec::new();
+
+	for Table in Tables {
+		for Each in Reading(Store, Table)? {
+			if Out.iter().any(|Seen| Seen.Id == Each.Id) {
+				continue;
+			}
+
+			Out.push(Snapshot_Of(Store, &Each)?);
+		}
+	}
+
+	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+
+	Ok(Out)
+}
+
+fn Snapshot_Of(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
+	let Known:Vec<&str> =
+		crate::Family::All().iter().map(|One| One.Name).collect();
+
+	let mut Reads:Vec<(String, String)> = Vec::new();
+
+	for Table in &Each.Reads {
+		if !Known.iter().any(|Name| *Name == Table.as_str()) {
+			return Err(format!(
+				"view `{}` reads `{Table}`, which no family owns",
+				Each.Id
+			));
+		}
+
+		let Digest = crate::Family::Table_Digest(Store, Table)?;
+
+		Reads.push((Table.clone(), Digest));
+	}
+
+	let Joined = Reads
+		.iter()
+		.map(|(Table, Digest)| format!("{Table}:{Digest}"))
+		.collect::<Vec<String>>()
+		.join("\n");
+
+	Ok(Snapshot {
+		Id:Each.Id.clone(),
+		Reads,
+		Digest:crate::Model::Digest_Of(&Joined),
+	})
 }
 
 /// One Element's views, ordered by `Id`.

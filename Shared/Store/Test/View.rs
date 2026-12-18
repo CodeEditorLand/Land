@@ -24,6 +24,10 @@ fn Row(Id:&str, Element:&str, Reads:&[&str], Output:&str) -> View::Type {
 		Output:Output.to_string(),
 
 		Derivation:"test".to_string(),
+
+		Anonymous:false,
+
+		Key:String::new(),
 	}
 }
 
@@ -55,6 +59,44 @@ fn reading_returns_the_views_that_read_a_table() {
 	let By_Menu = View::Reading(&At, "Menu").expect("reading menu");
 
 	assert!(By_Menu.is_empty());
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn refresh_computes_a_snapshot_and_refuses_unknown_reads() {
+	let At = Scratch("refresh");
+
+	View::Write(
+		&At,
+		&[
+			Row("Store/Services", "Store", &["Service"], "Services.md"),
+			Row("Store/Bogus", "Store", &["NotATable"], "Bogus.md"),
+		],
+	)
+	.expect("write views");
+
+	let Snapshot = View::Refresh(&At, "Store/Services").expect("refresh");
+
+	assert_eq!(Snapshot.Id, "Store/Services");
+
+	assert_eq!(Snapshot.Reads.len(), 1);
+
+	assert_eq!(Snapshot.Reads[0].0, "Service");
+
+	assert_eq!(Snapshot.Digest.len(), 64);
+
+	let Refreshed = View::Refresh_For(&At, &["Service".to_string()]).expect("refresh for");
+
+	assert_eq!(Refreshed.len(), 1);
+
+	assert_eq!(Refreshed[0].Id, "Store/Services");
+
+	let Err(Why) = View::Refresh(&At, "Store/Bogus") else {
+		panic!("an unknown read must be refused");
+	};
+
+	assert!(Why.contains("NotATable"), "names the read: {Why}");
 
 	let _ = std::fs::remove_file(&At);
 }
