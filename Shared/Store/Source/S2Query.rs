@@ -27,6 +27,7 @@ fn Cell_Of(Key:&str) -> Option<u64> { crate::S2Cell::Parse_Key(Key).ok() }
 /// The shapes whose path cell lies inside `Cell`.
 pub fn Shapes_In<'a>(
 	Shapes:&'a [S2Shape::Type],
+
 	Cell:u64,
 ) -> Vec<&'a S2Shape::Type> {
 	Shapes
@@ -67,6 +68,7 @@ pub fn Sequences_In<'a>(
 /// The flows whose path cell lies inside `Cell`.
 pub fn Flows_In<'a>(
 	Flows:&'a [S2Flow::Type],
+
 	Cell:u64,
 ) -> Vec<&'a S2Flow::Type> {
 	Flows
