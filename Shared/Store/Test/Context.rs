@@ -34,6 +34,10 @@ fn with_sets_the_current_context_for_the_scope() {
 		Connection:"conn-1".to_string(),
 
 		Auth:"token".to_string(),
+
+		Database:"store".to_string(),
+
+		Seed:42,
 	};
 
 	let Seen = Context::With(Ctx.clone(), || Ok(Context::Current()))
@@ -84,4 +88,46 @@ fn run_lifecycle_runs_the_registered_init_reducer() {
 	assert!(Connected.is_empty());
 
 	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn lifecycle_phases_have_sender_and_connection_rules() {
+	let Init = Context::For_Lifecycle("Init", "store-owner", "conn-1");
+
+	assert_eq!(Init.Sender, "store-owner");
+
+	assert!(Init.Connection.is_empty());
+
+	assert_eq!(Init.Database, "store-owner");
+
+	let Connected = Context::For_Lifecycle("Connected", "store-owner", "conn-9");
+
+	assert_eq!(Connected.Sender, "store-owner");
+
+	assert_eq!(Connected.Connection, "conn-9");
+
+	let Scheduled = Context::For_Lifecycle("Scheduled", "store-owner", "conn-9");
+
+	assert_eq!(Scheduled.Sender, "store-owner");
+
+	assert!(Scheduled.Connection.is_empty());
+}
+
+#[test]
+fn the_deterministic_rng_repeats_for_the_same_seed() {
+	assert_eq!(Context::Random_At(42, 0), Context::Random_At(42, 0));
+
+	assert_ne!(Context::Random_At(42, 0), Context::Random_At(42, 1));
+
+	let mut Ctx = Context::Type::Anonymous();
+
+	Ctx.Seed = 7;
+
+	let First = Context::With(Ctx.clone(), || Ok(Context::Random())).expect("draw");
+
+	let Second = Context::With(Ctx, || Ok(Context::Random())).expect("draw");
+
+	assert_eq!(First, Second, "same seed, same first draw");
+
+	assert_eq!(First, Context::Random_At(7, 0));
 }

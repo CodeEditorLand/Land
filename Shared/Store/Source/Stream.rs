@@ -26,6 +26,8 @@ use std::path::Path;
 pub struct Step {
 	pub Seq: u64,
 
+	pub Reducer: String,
+
 	pub Tables: Vec<String>,
 
 	pub Views: Vec<String>,
@@ -52,6 +54,7 @@ pub fn Since(Store:&Path, After:u64) -> Result<Vec<Step>, String> {
 
 		Out.push(Step {
 			Seq:Row.Seq,
+			Reducer:Row.Reducer.clone(),
 			Tables,
 			Views:Plan.Views,
 			Hooks:Plan.Hooks,

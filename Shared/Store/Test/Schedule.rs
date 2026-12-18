@@ -76,6 +76,31 @@ fn run_due_runs_a_once_reducer_and_removes_the_row() {
 }
 
 #[test]
+fn an_interval_runs_and_advances_to_now_plus_seconds() {
+	let At = Scratch("every");
+
+	Schedule::Write(&At, &[Row("Every", "Every:60", "Every")]).expect("write schedule");
+
+	let Now = "2026-12-18T02:00:00Z";
+
+	let Ran = Schedule::Run_Due(&At, Now).expect("run due");
+
+	assert_eq!(Ran.len(), 1);
+
+	let Rows = Schedule::Read(&At).expect("rows");
+
+	assert_eq!(Rows.len(), 1, "the Every row stays");
+
+	assert_eq!(Rows[0].At, "Every:60@2026-12-18T02:01:00Z");
+
+	assert!(Schedule::Due(&At, Now).expect("due").is_empty());
+
+	assert_eq!(Schedule::Due(&At, "2026-12-18T02:01:00Z").expect("due").len(), 1);
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
 fn a_bad_kind_is_refused() {
 	let At = Scratch("refuse");
 

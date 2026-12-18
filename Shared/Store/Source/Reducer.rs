@@ -169,6 +169,21 @@ pub fn Run_Lifecycle(
 
 	Which:&str,
 ) -> Result<Vec<(String, String)>, String> {
+	Run_Lifecycle_With(Store, Which, "", "")
+}
+
+/// Dispatch the `Lifecycle: Which` reducers with the phase's context rules:
+/// `Owner` is the store's own identity, `Connection` the connection id for
+/// `Connected`/`Disconnected`.
+pub fn Run_Lifecycle_With(
+	Store:&Path,
+
+	Which:&str,
+
+	Owner:&str,
+
+	Connection:&str,
+) -> Result<Vec<(String, String)>, String> {
 	let Rows = With_Lifecycle(Store, Which)?;
 
 	if Rows.is_empty() {
@@ -180,7 +195,7 @@ pub fn Run_Lifecycle(
 
 		for Each in &Rows {
 			let Outcome = crate::Context::With(
-				crate::Context::Type::Anonymous(),
+				crate::Context::For_Lifecycle(Which, Owner, Connection),
 				|| Run(Store, &Each.Id),
 			)?;
 
@@ -191,11 +206,32 @@ pub fn Run_Lifecycle(
 	})
 }
 
+thread_local! {
+	static Running:RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
+}
+
+/// The outermost reducer currently executing (empty outside any `Run`).
+pub fn Active() -> String {
+	Running.with(|Cell| Cell.borrow().first().cloned().unwrap_or_default())
+}
+
 /// Dispatch one reducer by id: the single entry point for the REPL and any
 /// caller. A reducer the table knows but this build does not implement is
 /// refused by name, naming its Element and Kind; an id the table does not know
 /// is refused too.
 pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
+	Running.with(|Cell| Cell.borrow_mut().push(Id.to_string()));
+
+	let Outcome = Run_Inner(Store, Id);
+
+	Running.with(|Cell| {
+		Cell.borrow_mut().pop();
+	});
+
+	Outcome
+}
+
+fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 	// A reducer is one transaction: every `Write_Rows` inside joins it and a
 	// failure (including a hook's) rolls the whole reducer back.
 	crate::Family::Txn(Store, || {

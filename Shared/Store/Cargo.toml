@@ -155,6 +155,10 @@ name = "Stream"
 path = "Test/Stream.rs"
 
 [[test]]
+name = "Cascade"
+path = "Test/Cascade.rs"
+
+[[test]]
 name = "ProducedBy"
 path = "Test/ProducedBy.rs"
 

@@ -99,7 +99,24 @@ pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
 		for Id in Order(Store)? {
 			let Before = crate::Reduction::Latest(Store, &Id)?;
 
-			crate::Reducer::Run(Store, &Id)?;
+			// A reducer and its `Before`/`Compose` edges share one transaction:
+			// the edges are part of the unit, so a failing edge rolls the whole
+			// step back.
+			let Ran = crate::Family::Txn(Store, || {
+				for Each in crate::Connection::Of_Kind(Store, &Id, "Before")? {
+					crate::Reducer::Run(Store, &Each.To)?;
+				}
+
+				let Outcome = crate::Reducer::Run(Store, &Id)?;
+
+				for Each in crate::Connection::Of_Kind(Store, &Id, "Compose")? {
+					crate::Reducer::Run(Store, &Each.To)?;
+				}
+
+				Ok(Outcome)
+			})?;
+
+			let _ = Ran;
 
 			let After = crate::Reduction::Latest(Store, &Id)?;
 
