@@ -163,6 +163,10 @@ name = "Column"
 path = "Test/Column.rs"
 
 [[test]]
+name = "Filter"
+path = "Test/Filter.rs"
+
+[[test]]
 name = "ProducedBy"
 path = "Test/ProducedBy.rs"
 

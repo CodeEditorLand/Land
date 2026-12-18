@@ -534,6 +534,21 @@ Tables! {
 
 		"Columns.rs"
 	),
+	(
+		Emit_Filter_Registry,
+
+		Render_Filter,
+
+		Template_Filter,
+
+		Filter,
+
+		Filter_Registry,
+
+		Filter_Template,
+
+		"Filters.rs"
+	),
 }
 
 /// Fold, expand, fold the registry set until it settles (the loop lives in

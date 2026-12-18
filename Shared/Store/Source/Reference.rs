@@ -198,6 +198,11 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"store-internal; typed column of a declared type (table, name, type, \
 		 default, flags, position)",
 	),
+	(
+		"Filter",
+		"store-internal; row-level filter declared in the root (id, table, \
+		 predicate)",
+	),
 	("Keybinding", "scanned from source by Rest facts"),
 	("Menu", "scanned from source by Rest facts"),
 	("Need", "store-internal; derived from Notices"),

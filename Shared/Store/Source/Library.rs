@@ -97,6 +97,8 @@ pub mod Concept;
 
 pub mod Column;
 
+pub mod Filter;
+
 pub mod Fanout;
 
 pub mod Stream;

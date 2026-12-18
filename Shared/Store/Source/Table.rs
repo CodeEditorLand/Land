@@ -344,6 +344,10 @@ pub const Concept:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Column:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Column");
 
+/// One row-level filter: id, table, predicate.
+pub const Filter:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Filter");
+
 /// One declared workaround with its cause, regime and retirement.
 pub const Workaround:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Workaround");
