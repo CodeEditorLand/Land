@@ -176,85 +176,99 @@ pub fn Apply(
 
 	Budget:usize,
 ) -> Result<(Vec<crate::Rail::Type>, Vec<crate::Rail::Touch>), String> {
-	let mut Rails:Vec<crate::Rail::Type> = Existing.to_vec();
+	let Result = ::Kernel::Fix::Fix(
+		(Existing.to_vec(), Vec::new()),
+		Budget.max(1),
+		|(Rails, Touches), _Pass| {
+			let mut Rails = Rails.clone();
 
-	let mut Touches:Vec<crate::Rail::Touch> = Vec::new();
+			let mut Touches = Touches.clone();
 
-	for _ in 0..Budget.max(1) {
-		let States:BTreeMap<String, bool> = Rails
-			.iter()
-			.map(|Each| (Each.Id.clone(), Each.State == "On"))
-			.collect();
-
-		let mut Changed = false;
-
-		for One in Rules {
-			let State = match Evaluate(One, &States)? {
-				true => "On",
-
-				false => "Off",
-			};
-
-			let Previous = Rails
+			let States:BTreeMap<String, bool> = Rails
 				.iter()
-				.find(|Each| Each.Id == One.Target)
-				.map(|Each| (Each.State.clone(), Each.Seq));
+				.map(|Each| (Each.Id.clone(), Each.State == "On"))
+				.collect();
 
-			if Previous.as_ref().map(|(Was, _)| Was.as_str()) == Some(State) {
-				continue;
+			for One in Rules {
+				let State = match Evaluate(One, &States)? {
+					true => "On",
+
+					false => "Off",
+				};
+
+				let Previous = Rails
+					.iter()
+					.find(|Each| Each.Id == One.Target)
+					.map(|Each| (Each.State.clone(), Each.Seq));
+
+				if Previous.as_ref().map(|(Was, _)| Was.as_str()) == Some(State)
+				{
+					continue;
+				}
+
+				let Seq =
+					Previous.as_ref().map(|(_, Seq)| Seq + 1).unwrap_or(1);
+
+				let Event = match Previous {
+					None => "Born",
+
+					Some(_) => "Changed",
+				};
+
+				let Digest = crate::Seal::Digest(&[&One.Target, State]);
+
+				match Rails.iter_mut().find(|Each| Each.Id == One.Target) {
+					Some(Each) => {
+						Each.State = String::from(State);
+
+						Each.Seq = Seq;
+
+						Each.Digest = Digest;
+					},
+
+					None => {
+						Rails.push(crate::Rail::Type {
+							Id:One.Target.clone(),
+
+							State:String::from(State),
+
+							Seq,
+
+							Digest,
+						});
+					},
+				}
+
+				Touches.push(crate::Rail::Touch {
+					Rail:One.Target.clone(),
+
+					By:String::from("Rule::Apply"),
+
+					Event:String::from(Event),
+
+					State:String::from(State),
+
+					Seq,
+				});
 			}
 
-			let Seq = Previous.as_ref().map(|(_, Seq)| Seq + 1).unwrap_or(1);
+			Ok((Rails, Touches))
+		},
+	);
 
-			let Event = match Previous {
-				None => "Born",
+	match Result {
+		Ok((State, _Pass)) => Ok(State),
 
-				Some(_) => "Changed",
-			};
+		Err(::Kernel::Fix::Fix_Error::Step(Why)) => Err(Why),
 
-			let Digest = crate::Seal::Digest(&[&One.Target, State]);
+		Err(::Kernel::Fix::Fix_Error::Oscillates { .. }) => {
+			Err(format!("rule oscillated in {Budget} passes: no fixed point"))
+		},
 
-			match Rails.iter_mut().find(|Each| Each.Id == One.Target) {
-				Some(Each) => {
-					Each.State = String::from(State);
-
-					Each.Seq = Seq;
-
-					Each.Digest = Digest;
-				},
-
-				None => {
-					Rails.push(crate::Rail::Type {
-						Id:One.Target.clone(),
-
-						State:String::from(State),
-
-						Seq,
-
-						Digest,
-					});
-				},
-			}
-
-			Touches.push(crate::Rail::Touch {
-				Rail:One.Target.clone(),
-
-				By:String::from("Rule::Apply"),
-
-				Event:String::from(Event),
-
-				State:String::from(State),
-
-				Seq,
-			});
-
-			Changed = true;
-		}
-
-		if !Changed {
-			return Ok((Rails, Touches));
-		}
+		Err(::Kernel::Fix::Fix_Error::Unsettled { .. }) => {
+			Err(format!(
+				"rule did not settle in {Budget} passes: no fixed point"
+			))
+		},
 	}
-
-	Err(format!("rule fixed point not reached within {Budget} pass(es)"))
 }

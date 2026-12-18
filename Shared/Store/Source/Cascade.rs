@@ -1,28 +1,24 @@
 //! # Store::Cascade: the reducer fixed point
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One driver that runs the `Kind: Reduce` reducers in dependency order -
-//! derived from the `Reducer` table's `Reads`/`Writes`, not a literal list -
-//! until a whole pass appends no new `Reduction` row. Each appended row is
-//! named in the returned step list; an already-consistent store returns an
-//! empty list (fixed point).
+//! - `Order(<Store>) -> Vec<String>`: every `Kind: Reduce` reducer (except
+//!   `Cascade::Run`) in dependency order derived from `Reducer` `Reads`/
+//!   `Writes`; ties break by `Reducer::Defaults()` order, then id.
+//! - `Run(<Store>) -> Vec<String>`: runs each pass through `Kernel::Fix::Fix`
+//!   with at most 4 passes; MUST return the steps that appended rows, and MUST
+//!   return an empty list when the store is already at the fixed point.
+//! - MUST refuse a cycle in the reducer graph with `Order` naming the cycle.
+//! - MUST refuse a runaway after 4 passes naming the steps
+//!   (`Kernel::Fix::Fix_Error::Unsettled`).
+//! - MUST return any reducer error with its step name.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Running one reducer by hand leaves the next one stale until someone
-//! remembers to run it. The cascade is the subscription the journal implies: a
-//! reduction is the event, the next reducer is the subscriber, the fixed point
-//! is the quiet state. The order is a property of the declared graph, so a new
-//! reducer joins the cascade by declaring its `Reads` and `Writes` - no edit
-//! here.
-//!
-//! ## What it refuses
-//!
-//! - A cycle in the reducer graph: `Order` names the reducers in the cycle.
-//! - A runaway: at most four passes; the fifth returns an error naming the
-//!   loop.
-//! - A silent failure: any reducer error is returned with its step name.
+//! - Order is a property of the declared `Reducer` table, not a literal list; a
+//!   new reducer joins by declaring its `Reads` and `Writes`.
+//! - `After` edges run in their own transactions after commit; a failing
+//!   `After` target does not roll the source step back.
 
 use std::path::Path;
 
@@ -91,10 +87,8 @@ pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 /// Run the cascade until a pass appends nothing; returns the steps that
 /// changed.
 pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
-	let mut Steps:Vec<String> = Vec::new();
-
-	for Pass in 1..=4 {
-		let mut Changed = false;
+	let Result = ::Kernel::Fix::Fix(Vec::new(), 4, |Steps, _Pass| {
+		let mut Next = Steps.clone();
 
 		for Id in Order(Store)? {
 			let Before = crate::Reduction::Latest(Store, &Id)?;
@@ -128,22 +122,24 @@ pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
 			let After = crate::Reduction::Latest(Store, &Id)?;
 
 			if After > Before {
-				Steps.push(format!("{Id} #{After}"));
-
-				Changed = true;
+				Next.push(format!("{Id} #{After}"));
 			}
 		}
 
-		if !Changed {
-			return Ok(Steps);
-		}
+		Ok(Next)
+	});
 
-		if Pass == 4 {
-			return Err(format!(
-				"cascade did not reach a fixed point in 4 passes: {Steps:?}"
-			));
-		}
+	match Result {
+		Ok((Steps, _Pass)) => Ok(Steps),
+
+		Err(::Kernel::Fix::Fix_Error::Step(Why)) => Err(Why),
+
+		Err(::Kernel::Fix::Fix_Error::Oscillates { Passes, State }) => {
+			Err(format!("cascade oscillated in {Passes} passes: {State:?}"))
+		},
+
+		Err(::Kernel::Fix::Fix_Error::Unsettled { Passes, State }) => {
+			Err(format!("cascade did not settle in {Passes} passes: {State:?}"))
+		},
 	}
-
-	Ok(Steps)
 }

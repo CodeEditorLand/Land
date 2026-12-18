@@ -154,10 +154,10 @@ fn Write_Target(File:&str, Text:&str) -> Result<(), String> {
 /// registry's expanded text and its unexpanded store+walker template, fold the
 /// expanded text back (parse + `COUNT`/`DIGEST` verification), build the
 /// settlement receipt from the folded digests, and repeat until two
-/// consecutive passes agree. Then write the template into `Dir` (`Generated/`),
-/// the expanded text into `Target` (`OUT_DIR/Expanded/`) and the receipt
-/// template into `Dir` (its expansion into `Target`). Returns the number of
-/// passes the settlement took.
+/// consecutive passes agree (through `Kernel::Fix::Fix`, at most 8 passes).
+/// Then write the template into `Dir` (`Generated/`), the expanded text into
+/// `Target` (`OUT_DIR/Expanded/`) and the receipt template into `Dir` (its
+/// expansion into `Target`). Returns the number of passes the settlement took.
 pub fn Settle(
 	Directives:&mut Build,
 
@@ -169,61 +169,74 @@ pub fn Settle(
 ) -> Result<usize, String> {
 	Directives.Watch(&Knowledge.to_string_lossy());
 
-	let mut Previous:Option<Vec<(String, String)>> = None;
+	let mut Last_Templates:Vec<(String, String)> = Vec::new();
 
-	for Pass in 1..=8usize {
-		let mut Expanded:Vec<(String, String)> = Vec::new();
+	let Result = ::Kernel::Fix::Fix(
+		None::<Vec<(String, String)>>,
+		8,
+		|_Previous, _Pass| {
+			let mut Expanded:Vec<(String, String)> = Vec::new();
 
-		let mut Templates:Vec<(String, String)> = Vec::new();
+			let mut Templates:Vec<(String, String)> = Vec::new();
 
-		let mut Files:Vec<(String, usize, String)> = Vec::new();
+			let mut Files:Vec<(String, usize, String)> = Vec::new();
 
-		for (File, Render, Template) in Specs.iter().copied() {
-			let Text = Render(Knowledge)?;
+			for (File, Render, Template) in Specs.iter().copied() {
+				let Text = Render(Knowledge)?;
 
-			let (Count, Digest, _Rows) = Store::Emit::Fold_Registry(&Text)
-				.map_err(|Each| format!("{File}: {Each}"))?;
+				let (Count, Digest, _Rows) = Store::Emit::Fold_Registry(&Text)
+					.map_err(|Each| format!("{File}: {Each}"))?;
 
-			let Walker = Template(Knowledge)?;
+				let Walker = Template(Knowledge)?;
 
-			Files.push((File.to_string(), Count, Digest));
+				Files.push((File.to_string(), Count, Digest));
 
-			Expanded.push((File.to_string(), Text));
+				Expanded.push((File.to_string(), Text));
 
-			Templates.push((File.to_string(), Walker));
-		}
+				Templates.push((File.to_string(), Walker));
+			}
 
-		let Receipt = Store::Emit::Settlement_Registry(&Files)?;
+			let Receipt = Store::Emit::Settlement_Registry(&Files)?;
 
-		Store::Emit::Fold_Registry(&Receipt)
-			.map_err(|Each| format!("Settlement.rs: {Each}"))?;
+			Store::Emit::Fold_Registry(&Receipt)
+				.map_err(|Each| format!("Settlement.rs: {Each}"))?;
 
-		let Receipt_Template = Store::Emit::Settlement_Template(&Files)?;
+			let Receipt_Template = Store::Emit::Settlement_Template(&Files)?;
 
-		Expanded.push(("Settlement.rs".to_string(), Receipt));
+			Expanded.push(("Settlement.rs".to_string(), Receipt));
 
-		Templates.push(("Settlement.rs".to_string(), Receipt_Template));
+			Templates.push(("Settlement.rs".to_string(), Receipt_Template));
 
-		match &Previous {
-			Some(Each) if *Each == Expanded => {
-				for (File, Text) in &Templates {
-					Write(File, Text, Dir)?;
-				}
+			Last_Templates = Templates;
 
-				for (File, Text) in &Expanded {
-					Write_Target(File, Text)?;
-				}
+			Ok(Some(Expanded))
+		},
+	);
 
-				return Ok(Pass);
-			},
+	match Result {
+		Ok((Some(Expanded), Pass)) => {
+			for (File, Text) in &Last_Templates {
+				Write(File, Text, Dir)?;
+			}
 
-			_ => {
-				Previous = Some(Expanded);
-			},
-		}
+			for (File, Text) in &Expanded {
+				Write_Target(File, Text)?;
+			}
+
+			Ok(Pass)
+		},
+
+		Ok((None, _)) => {
+			Err("generated registries did not settle in 8 passes".to_string())
+		},
+
+		Err(::Kernel::Fix::Fix_Error::Step(Why)) => Err(Why),
+
+		Err(::Kernel::Fix::Fix_Error::Oscillates { .. })
+		| Err(::Kernel::Fix::Fix_Error::Unsettled { .. }) => {
+			Err("generated registries did not settle in 8 passes".to_string())
+		},
 	}
-
-	Err("Generated registries did not settle in 8 passes".to_string())
 }
 
 /// Declare every expanded-only table once (a table with no template form):
