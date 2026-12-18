@@ -11,6 +11,7 @@ edition = "2021"
 [dependencies]
 FactoryMacro = { path = "../Factory/Macro" }
 Backplane = { workspace = true }
+Kernel = { workspace = true }
 REPL = { path = "../REPL", optional = true }
 
 bbtree = { workspace = true }

@@ -1,47 +1,38 @@
 //! # Store::Seal: the shared validation and sealing helpers
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The four checks every family validation repeats: required fields
-//! (`Require`), a value in a closed set (`One_Of`), a self-sealing digest
-//! (`Sealed`), the digest convention (`Digest`), and a row-exists lookup
-//! (`Known`).
+//! - `Digest(<Parts>) -> <Digest>`: join `<Parts>` with `|` and hash through
+//!   `Kernel::Identity::Digest`.
+//! - `Require(<Subject>, <Values>)`: MUST refuse `<Subject> needs a <Field>`
+//!   when any `<Field>` value is empty.
+//! - `One_Of(<Subject>, <Id>, <Field>, <Value>, <Allowed>)`: MUST refuse ``
+//!   `<Subject>` `<Id>` has unknown `<Field>` `<Value>` `` when `<Value>` is
+//!   not in `<Allowed>`.
+//! - `Sealed(<Subject>, <Id>, <Stored>, <Computed>)`: MUST refuse ``
+//!   `<Subject>` `<Id>` digest `<Stored>` != computed `<Computed>` `` when
+//!   `<Stored> != <Computed>`.
+//! - `Known(<Store>, <Table>, <Id>) -> bool`: whether the row exists; an absent
+//!   store answers `false`.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Every self-sealing family carried its own `for (Field, Value)` loop, its own
-//! `matches!` list, its own `Digest_Of(&format!(...))` and its own
-//! `!= Computed` branch. Extracted once, a family's `Validate` is the fields,
-//! the kinds and the seal; a message change is one edit, not one per family.
-//!
-//! ## What it refuses
-//!
-//! - A missing field: `<Subject> needs a <Field>`.
-//! - A value outside its set: `<Subject> `<Id>` has unknown <Field> `<Value>``.
-//! - A digest that does not match: `<Subject> `<Id>` digest `<Stored>` !=
-//!   computed `<Computed>``.
-//! - An absent row: `Known` answers `false` (a caller turns it into a refusal
-//!   naming the row).
+//! - Identity helpers delegate to `Kernel::Identity`; `Known` is Store-specific
+//!   and reads the store.
+//! - `Known` turns a read error into `false`; the caller MUST name the row in
+//!   its refusal.
 
 /// Join the parts with `|` and hash them: the family digest convention.
-pub fn Digest(Parts:&[&str]) -> String {
-	crate::Model::Digest_Of(&Parts.join("|"))
-}
+pub fn Digest(Parts:&[&str]) -> String { ::Kernel::Identity::Digest(Parts) }
 
 /// Require every named field to be non-empty:
 /// `<Subject> needs a <Field>`.
 pub fn Require(Subject:&str, Values:&[(&str, &str)]) -> Result<(), String> {
-	for (Field, Value) in Values {
-		if Value.is_empty() {
-			return Err(format!("{Subject} needs a {Field}"));
-		}
-	}
-
-	Ok(())
+	::Kernel::Identity::Require(Subject, Values)
 }
 
 /// Require a value to be one of the allowed names:
-/// `<Subject> `<Id>` has unknown <Field> `<Value>``.
+/// `` `<Subject>` `<Id>` has unknown `<Field>` `<Value>` ``.
 pub fn One_Of(
 	Subject:&str,
 
@@ -53,11 +44,7 @@ pub fn One_Of(
 
 	Allowed:&[&str],
 ) -> Result<(), String> {
-	if Allowed.contains(&Value) {
-		return Ok(());
-	}
-
-	Err(format!("{Subject} `{Id}` has unknown {Field} `{Value}`"))
+	::Kernel::Identity::One_Of(Subject, Id, Field, Value, Allowed)
 }
 
 /// Verify a self-sealing row: the stored digest equals the computed one.
@@ -70,11 +57,7 @@ pub fn Sealed(
 
 	Computed:&str,
 ) -> Result<(), String> {
-	if Stored == Computed {
-		return Ok(());
-	}
-
-	Err(format!("{Subject} `{Id}` digest `{Stored}` != computed `{Computed}`"))
+	::Kernel::Identity::Sealed(Subject, Id, Stored, Computed)
 }
 
 /// Whether a row exists in a table by key; an absent store answers `false`

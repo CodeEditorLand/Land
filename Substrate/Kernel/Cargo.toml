@@ -1,0 +1,19 @@
+[lints]
+workspace = true
+
+[package]
+name = "Kernel"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "Kernel"
+path = "Source/Library.rs"
+
+[dependencies]
+Report = { workspace = true }
+sha2 = { workspace = true }
+
+[[test]]
+name = "Identity"
+path = "Test/Identity.rs"

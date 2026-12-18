@@ -23,6 +23,7 @@ members = [
 	"Shared/Dev",
 	"Shared/Backplane",
 	"Shared/Materia",
+	"Substrate/Kernel",
 	"Element/Echo",
 	"Element/Grove",
 	"Element/Maintain",
@@ -72,6 +73,7 @@ Dev = { path = "Shared/Dev" }
 Facts = { path = "Shared/Facts" }
 Factory = { path = "Shared/Factory" }
 FactoryMacro = { path = "Shared/Factory/Macro" }
+Kernel = { path = "Substrate/Kernel" }
 LandRail = { path = "Shared/LandRail" }
 Lexicon = { path = "Shared/Lexicon" }
 Materia = { path = "Shared/Materia" }

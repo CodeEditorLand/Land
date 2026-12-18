@@ -21,32 +21,27 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-/// Deterministic sealing, digests and canonical text.
+/// Deterministic sealing, digests and canonical text (delegates to
+/// `Kernel::Identity`).
 pub mod Seal {
-	use sha2::Digest as _;
-
 	/// A stable lowercase hex digest.
-	pub type Digest = String;
+	pub type Digest = ::Kernel::Identity::Digest;
 
 	/// SHA-256 of UTF-8 text as lowercase hex.
 	pub fn Digest_Of(Text:&str) -> Digest {
-		let Bytes = sha2::Sha256::digest(Text.as_bytes());
-
-		let mut Out = String::with_capacity(Bytes.len() * 2);
-
-		for Byte in Bytes {
-			Out.push_str(&format!("{Byte:02x}"));
-		}
-
-		Out
+		::Kernel::Identity::Digest_Of(Text)
 	}
 
 	/// Fold text into one canonical line: tabs, newlines and carriage returns
 	/// become spaces.
-	pub fn Canonical(Value:&str) -> String { ::Report::Clean(Value) }
+	pub fn Canonical(Value:&str) -> String {
+		::Kernel::Identity::Canonical(Value)
+	}
 
 	/// Whether a digest matches the SHA-256 of the given text.
-	pub fn Verify(Text:&str, Digest:&str) -> bool { Digest_Of(Text) == Digest }
+	pub fn Verify(Text:&str, Digest:&str) -> bool {
+		::Kernel::Identity::Verify(Text, Digest)
+	}
 }
 
 /// Structural, parametric and operational coordinates.
