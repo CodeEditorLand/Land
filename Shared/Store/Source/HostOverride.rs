@@ -181,12 +181,12 @@ pub fn Resolve(
 	Overrides:&[Type],
 	Providers:&[crate::HostProvider::Type],
 ) -> Result<(String, String), String> {
-	let Mutches:Vec<&Type> = Overrides
+	let Matches:Vec<&Type> = Overrides
 		.iter()
 		.filter(|Each| Each.Contract == Contract && Each.Port == Port)
 		.collect();
 
-	if Mutches.is_empty() {
+	if Matches.is_empty() {
 		let Active:Vec<&crate::HostProvider::Type> = Providers
 			.iter()
 			.filter(|Each| Each.Contract == Contract && Each.State == "Active")
@@ -214,13 +214,13 @@ pub fn Resolve(
 		return Ok((Provider.Id.clone(), Expr));
 	}
 
-	let Top = Mutches
+	let Top = Matches
 		.iter()
 		.map(|Each| Each.Precedence)
 		.max()
 		.unwrap_or(0);
 
-	let Winners:Vec<&&Type> = Mutches
+	let Winners:Vec<&&Type> = Matches
 		.iter()
 		.filter(|Each| Each.Precedence == Top)
 		.collect();
