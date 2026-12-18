@@ -239,4 +239,9 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"store-internal; lifecycle port of an operating procedure (hooks + \
 		 machine)",
 	),
+	("Mechanism", "store-internal; the finite universe of surface mechanisms"),
+	(
+		"Surface",
+		"store-internal; one inventory surface derived from a mechanism",
+	),
 ];

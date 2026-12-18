@@ -103,6 +103,14 @@ fn main() {
 
 		Some("fanout") => Fanout(&Arguments),
 
+		Some("columns") => Columns(&Arguments),
+
+		Some("listeners") => Listeners(&Arguments),
+
+		Some("refresh") => Refresh(&Arguments),
+
+		Some("migrate") => Migrate(&Arguments),
+
 		Some("check") => Check(&Arguments),
 
 		Some("eval") => Eval(&Arguments),
@@ -146,6 +154,14 @@ fn Usage() -> ! {
 	);
 
 	eprintln!("store normalise <store>");
+
+	eprintln!("store columns <store> [table]");
+
+	eprintln!("store listeners <store> [after]");
+
+	eprintln!("store refresh <store> <view>");
+
+	eprintln!("store migrate <store> <projection> <declared> <change>");
 
 	eprintln!("store machine <store>");
 
@@ -862,6 +878,135 @@ fn Fanout(Arguments:&[String]) {
 				Plan.Tables.join(", "),
 				Plan.Views.join(", "),
 				Plan.Hooks.join(", ")
+			);
+		},
+
+		Err(Why) => {
+			Backplane::Fatal!("store: {Why}", 1);
+		},
+	}
+}
+
+fn Columns(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Store = std::path::Path::new(&Arguments[1]);
+
+	let Rows = match Arguments.get(2) {
+		Some(Table) => match Store::Column::Columns(Store, Table) {
+			Ok(Rows) => Rows,
+
+			Err(Why) => {
+				Backplane::Fatal!("store: {Why}", 1);
+			},
+		},
+
+		None => match Store::Column::Read(Store) {
+			Ok(Rows) => Rows,
+
+			Err(Why) => {
+				Backplane::Fatal!("store: {Why}", 1);
+			},
+		},
+	};
+
+	for Each in &Rows {
+		println!(
+			"column\t{}/{} type={} default={} primary={} unique={} position={}",
+			Each.Table, Each.Name, Each.Type, Each.Default, Each.Primary, Each.Unique, Each.Position
+		);
+	}
+
+	println!("columns\t{} column(s)", Rows.len());
+}
+
+fn Listeners(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Store = std::path::Path::new(&Arguments[1]);
+
+	let After:u64 = Arguments
+		.get(2)
+		.and_then(|Each| Each.parse().ok())
+		.unwrap_or(0);
+
+	let Rows = match Store::Listener::Read(Store) {
+		Ok(Rows) => Rows,
+
+		Err(Why) => {
+			Backplane::Fatal!("store: {Why}", 1);
+		},
+	};
+
+	for Each in &Rows {
+		println!(
+			"listener\t{} table={} where={} view={}",
+			Each.Id, Each.Table, Each.Where, Each.View
+		);
+	}
+
+	match Store::Listener::Batch(Store, After) {
+		Ok(Batch) => {
+			for Each in &Batch {
+				println!(
+					"update\tseq={} reducer={} listeners={}",
+					Each.Seq,
+					Each.Reducer,
+					Each.Listeners.join(",")
+				);
+			}
+
+			println!("listeners\t{} listener(s); {} update(s)", Rows.len(), Batch.len());
+		},
+
+		Err(Why) => {
+			Backplane::Fatal!("store: {Why}", 1);
+		},
+	}
+}
+
+fn Refresh(Arguments:&[String]) {
+	if Arguments.len() < 3 {
+		Usage();
+	}
+
+	match Store::View::Refresh(std::path::Path::new(&Arguments[1]), &Arguments[2]) {
+		Ok(Snapshot) => {
+			for (Table, Digest) in &Snapshot.Reads {
+				println!("refresh\tread {Table} {Digest}");
+			}
+
+			println!("refresh\t{} digest={}", Snapshot.Id, Snapshot.Digest);
+		},
+
+		Err(Why) => {
+			Backplane::Fatal!("store: {Why}", 1);
+		},
+	}
+}
+
+fn Migrate(Arguments:&[String]) {
+	if Arguments.len() < 5 {
+		Usage();
+	}
+
+	match Store::Migration::Apply(
+		std::path::Path::new(&Arguments[1]),
+		&Arguments[2],
+		&Arguments[3],
+		&Arguments[4],
+	) {
+		Ok(Applied) => {
+			println!(
+				"migrate\t{} {} -> {} ({})",
+				Arguments[2],
+				if Applied { "applied" } else { "no-op" },
+				Arguments[3],
+				Arguments[4]
 			);
 		},
 

@@ -1,0 +1,226 @@
+//! Surface and Mechanism row validation: canonical id, plane, provider, status
+//! and the census over a written store.
+
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
+
+use std::path::Path;
+
+use Store::{Mechanism, Surface};
+
+fn Row() -> Surface::Type {
+	Surface::Type {
+		Id:Surface::Id_Of("RendererMain", "registerChannel", "statusbar", ""),
+
+		Plane:String::from("RendererMain"),
+
+		Mechanism:String::from("registerChannel"),
+
+		Key:String::from("statusbar"),
+
+		Method:String::new(),
+
+		Signature:String::new(),
+
+		Owner:String::from("Wind"),
+
+		Provider:String::from("Native"),
+
+		Source:String::from("vs/workbench/browser/statusbar.ts:12"),
+
+		Status:String::from("Derived"),
+
+		Derivation:String::from("test"),
+	}
+}
+
+#[test]
+fn A_Complete_Surface_Is_Accepted() {
+	assert!(Surface::Validate(Path::new(""), &Row()).is_ok());
+}
+
+#[test]
+fn The_Id_Must_Be_Canonical() {
+	let mut Each = Row();
+
+	Each.Id = String::from("RendererMain/registerChannel/other");
+
+	assert!(Surface::Validate(Path::new(""), &Each).is_err());
+
+	let mut Each = Row();
+
+	Each.Method = String::from("set");
+
+	assert!(Surface::Validate(Path::new(""), &Each).is_err());
+
+	Each.Id =
+		Surface::Id_Of("RendererMain", "registerChannel", "statusbar", "set");
+
+	assert!(Surface::Validate(Path::new(""), &Each).is_ok());
+}
+
+#[test]
+fn Missing_Fields_Are_Refused() {
+	for Clear in [0usize, 1, 2, 3, 4] {
+		let mut Each = Row();
+
+		match Clear {
+			0 => Each.Id.clear(),
+
+			1 => Each.Plane.clear(),
+
+			2 => Each.Mechanism.clear(),
+
+			3 => Each.Key.clear(),
+
+			_ => Each.Source.clear(),
+		}
+
+		assert!(Surface::Validate(Path::new(""), &Each).is_err());
+	}
+}
+
+#[test]
+fn Unknown_Plane_And_Mechanism_Are_Refused() {
+	let mut Each = Row();
+
+	Each.Plane = String::from("Nowhere");
+
+	Each.Id = Surface::Id_Of("Nowhere", "registerChannel", "statusbar", "");
+
+	assert!(Surface::Validate(Path::new(""), &Each).is_err());
+
+	let mut Each = Row();
+
+	Each.Mechanism = String::from("telepathy");
+
+	Each.Id = Surface::Id_Of("RendererMain", "telepathy", "statusbar", "");
+
+	assert!(Surface::Validate(Path::new(""), &Each).is_err());
+}
+
+#[test]
+fn Provider_And_Status_Are_Checked() {
+	let mut Each = Row();
+
+	Each.Provider = String::from("Magic");
+
+	assert!(Surface::Validate(Path::new(""), &Each).is_err());
+
+	let mut Each = Row();
+
+	Each.Provider = String::from("Unknown");
+
+	assert!(
+		Surface::Validate(Path::new(""), &Each).is_err(),
+		"a Derived surface must name a provider"
+	);
+
+	let mut Each = Row();
+
+	Each.Status = String::from("Hole");
+
+	Each.Provider = String::from("Unknown");
+
+	assert!(
+		Surface::Validate(Path::new(""), &Each).is_ok(),
+		"a Hole may have no provider yet"
+	);
+
+	let mut Each = Row();
+
+	Each.Status = String::from("Maybe");
+
+	assert!(Surface::Validate(Path::new(""), &Each).is_err());
+}
+
+#[test]
+fn The_Mechanism_Defaults_Name_Their_Plane_And_Collector() {
+	let Rows = Mechanism::Defaults();
+
+	assert!(!Rows.is_empty(), "the mechanism universe is declared");
+
+	for Each in &Rows {
+		assert!(
+			Mechanism::Validate(Path::new(""), Each).is_ok(),
+			"mechanism `{}` validates",
+			Each.Id
+		);
+
+		assert!(
+			Mechanism::Planes.contains(&Each.Plane.as_str()),
+			"mechanism `{}` names a declared plane",
+			Each.Id
+		);
+
+		assert!(
+			!Each.Collector.is_empty(),
+			"mechanism `{}` names a collector or Pending",
+			Each.Id
+		);
+	}
+
+	for Needed in
+		["getChannel", "registerChannel", "tauri-command", "contributes"]
+	{
+		assert!(
+			Rows.iter().any(|Each| Each.Id == Needed),
+			"the universe names `{Needed}`"
+		);
+	}
+}
+
+#[test]
+fn Surfaces_Write_Read_And_Census_By_Mechanism() {
+	let At = std::env::temp_dir()
+		.join(format!("store-surface-{}.redb", std::process::id()));
+
+	let _ = std::fs::remove_file(&At);
+
+	Mechanism::Write(&At, &Mechanism::Defaults()).expect("writes mechanisms");
+
+	let mut Hole = Row();
+
+	Hole.Id = Surface::Id_Of("RendererMain", "getChannel", "unresolved", "");
+
+	Hole.Mechanism = String::from("getChannel");
+
+	Hole.Key = String::from("unresolved");
+
+	Hole.Provider = String::from("Unknown");
+
+	Hole.Status = String::from("Hole");
+
+	Hole.Source = String::from("getChannel(Name) at module.ts:40");
+
+	let Rows = vec![Row(), Hole];
+
+	Surface::Write(&At, &Rows).expect("writes surfaces");
+
+	let Back = Surface::Read(&At).expect("reads surfaces");
+
+	assert_eq!(Back.len(), 2, "both surfaces round-trip");
+
+	let Census = Surface::Census(&At).expect("census");
+
+	let Register = Census
+		.iter()
+		.find(|Each| Each.Mechanism == "registerChannel")
+		.expect("registerChannel is counted");
+
+	assert_eq!(Register.Total, 1);
+
+	assert_eq!(Register.Derived, 1);
+
+	assert_eq!(Register.Hole, 0);
+
+	let Get = Census
+		.iter()
+		.find(|Each| Each.Mechanism == "getChannel")
+		.expect("getChannel is counted");
+
+	assert_eq!(Get.Total, 1);
+
+	assert_eq!(Get.Hole, 1);
+
+	let _ = std::fs::remove_file(&At);
+}

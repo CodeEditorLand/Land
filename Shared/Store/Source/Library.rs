@@ -237,3 +237,7 @@ pub mod Snapshot;
 pub mod Table;
 
 pub mod Transitions;
+
+pub mod Mechanism;
+
+pub mod Surface;

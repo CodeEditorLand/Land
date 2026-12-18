@@ -391,3 +391,11 @@ pub const Host:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One artefact a host adapter places: source address, destination and mode.
 pub const Host_Entry:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Host_Entry");
+
+/// One surface mechanism the inventory enumerates: plane, collector, status.
+pub const Mechanism:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Mechanism");
+
+/// One inventory surface: plane, mechanism, key, provider, source, status.
+pub const Surface:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Surface");
