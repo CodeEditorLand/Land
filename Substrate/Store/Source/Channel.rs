@@ -1,28 +1,14 @@
 //! # Store::Channel: the IPC channels VSCode registers, in the store
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Channel` table: one record per registered channel in the pinned
-//! upstream source
-//! - the channel id, the handler expression, the service the handler is built
-//!   from
-//! (when one is named), the module, line, file digest and side. The
-//! registration mechanism is the producer's knowledge and is passed in with the
-//! write.
+//! - `Channel` rows MUST record one registered channel: id, handler expression, named service, module, line, file digest and side.
+//! - A channel without an id MUST be refused at derivation, never stored blank.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The IPC component (Mountain's `Track`/`Vine`/`Cocoon` bridge) needs to know
-//! what channels VSCode registers and which service each one exposes. That map
-//! is in the source; deriving it here replaces the hand-written bridge list
-//! with a record.
-//!
-//! ## What it refuses
-//!
-//! - A channel without an id: refused at derivation, never stored blank.
-//! - A partial write: rows and the projection's metadata are replaced in one
-//!   transaction.
-//! - A row that does not decode: reported with its key, never skipped.
+//! - Derived from source; the registration mechanism is producer knowledge passed in with the write.
+//! - Replaces the hand-written bridge list; rows and projection metadata are replaced in one transaction; a row that does not decode is reported with its key, never skipped.
 
 use std::path::Path;
 

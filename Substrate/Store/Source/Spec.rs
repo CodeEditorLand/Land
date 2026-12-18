@@ -1,24 +1,14 @@
 //! # Store::Spec: what is required of the store itself
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The store's own requirement declaration: the invariants a consumer relies
-//! on, each with the gate that decides it, projected to
-//! `Substrate/Store/Model/Requirement.md`.
+//! - Each requirement MUST name a subject and a gate and project to `Substrate/Store/Model/Requirement.md`.
+//! - A requirement without a subject or gate MUST be refused by `Requirement::Write` and this table; a projection no longer matching the declaration MUST fail `Model::Gate` by name.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A requirement is not only for Element projections. The helper crates and the
-//! build system are dog-fooded by the same loop: a declared requirement, a
-//! named gate, a receipt - so what is required of the helpers is a procedural
-//! log too, not folklore.
-//!
-//! ## What it refuses
-//!
-//! - A requirement without a subject or a gate: `Requirement::Write` and this
-//!   table keep every row named and gated.
-//! - A projection that no longer matches the declaration: `Model::Gate` fails
-//!   by name.
+//! - Helper crates and the build system are dog-fooded by the same loop: requirement, gate, receipt.
+//! - No folklore requirements outside the store.
 
 use std::path::{Path, PathBuf};
 

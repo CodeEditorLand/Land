@@ -1,18 +1,15 @@
 //! # Store::Event: one VSCode `onDid*` event, modelled as a fact
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Event` rows: `{ Service, Name, Signature, Module, Line }` - one row per
-//! `onDid*` member in the pinned VSCode source, naming the service it belongs
-//! to, the event name, its signature, the module (repo-relative path) and the
-//! line.
+//! - `Event` rows `{ Service, Name, Signature, Module, Line }` MUST record one `onDid*` member in the pinned VSCode source.
+//! - Rows MUST be declared through `Family!`; the Rest/OXC scanner ingests incrementally and `Every_State_Event_Is_Modelled` gates them.
+//! - An event without a service, name, signature or module MUST be refused.
 //!
-//! Declared through `Family!`; rows are ingested incrementally by the Rest/OXC
-//! scanner and gated by `Every_State_Event_Is_Modelled`.
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - An event without a service, a name, a signature or a module.
+//! - Derived facts only; no hand-written event list.
+//! - Declaration only; the scanner owns ingestion.
 
 Family! {
 

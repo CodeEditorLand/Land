@@ -1,23 +1,14 @@
 //! # Store::S2Sequence: an ordered invocation sequence stored as an S2 path
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `S2Sequence` rows: `{ Id, Path, Steps, Region, Digest }` - one sequence of
-//! invocations: `Path` is the ordered cell path (`>`-joined 16-hex keys),
-//! `Steps` are the `S2Invocation` ids in order, `Region` is the cover
-//! (comma-joined keys). The row is self-sealing.
+//! - `S2Sequence` rows `{ Id, Path, Steps, Region, Digest }` MUST record one sequence; `Path` is ordered 16-hex cell keys, `Steps` are `S2Invocation` ids in order, `Region` is the cover; rows are self-sealing.
+//! - A sequence without id or path, a non-16-hex path/region cell, or a mismatched digest MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A call chain is itself a shape: the sequence has an S2 path (order) and a
-//! cover (membership), so a sequence can be referenced by a flow and reflowed
-//! when one of its invocation cells moves.
-//!
-//! ## What it refuses
-//!
-//! - A sequence without an id or path.
-//! - A path or region cell that is not a 16-hex S2 key.
-//! - A digest that does not match the row.
+//! - A sequence is a shape with a path (order) and cover (membership); a flow references it and reflows when an invocation cell moves.
+//! - No sequence outside the S2 plan.
 
 Family! {
 

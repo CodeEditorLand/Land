@@ -1,17 +1,14 @@
 //! # Store::ExtensionPoint: declared extension points
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `ExtensionPoint` rows: `{ Id, Owner, Module, Line }` - one row per
-//! extension point a module registers, naming the owner and the declaration
-//! site as evidence.
+//! - `ExtensionPoint` rows `{ Id, Owner, Module, Line }` MUST record one registered extension point with owner and declaration site.
+//! - Rows MUST be declared through `Family!` (`Projection: "extensionpoints"`, `Key_Mode: Summary`); an extension point without id or owner MUST be refused.
 //!
-//! Declared through `Family!` (`Projection: "extensionpoints"`, `Key_Mode:
-//! Summary`).
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - An extension point without an id or owner.
+//! - Declaration only; evidence is the declaration site.
+//! - No second extension-point registry.
 
 Family! {
 

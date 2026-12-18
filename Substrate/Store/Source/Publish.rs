@@ -1,31 +1,15 @@
 //! # Store::Publish: an Element says what it made
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The write half of the loop. An Element names itself, the kind of artefact,
-//! and the address it produced; this digests the bytes at that address and
-//! records them, so a later `Poll` can answer from evidence rather than from a
-//! convention.
+//! - An Element MUST name itself, the artefact kind and address; `Publish` MUST digest the bytes at that address and record them.
+//! - An absent address MUST be refused; an address outside the Land root MUST be refused; a record is read from another Element's bytes only when they match.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Without it an Element can ask but not answer, so the chain stops at
-//! "waiting". Publishing from the Element - rather than from a central writer -
-//! is what removes the dispatcher: the producer is the only thing that knows
-//! what it produced.
-//!
-//! ## What it refuses
-//!
-//! - An absent address: publishing a path nothing produced is a phantom
-//!   mapping, and it is refused here rather than discovered by a failing
-//!   package step.
-//! - An address outside the Land root: a record is read from another Element's
-//!   working directory, so `At` is stored repo-relative, and a path that leaves
-//!   the workspace is refused by name.
-//! - A digest supplied by the caller: the digest is **computed** from the bytes
-//!   at the address, so an Element cannot claim an artefact it did not produce.
-//! - A half-written record: the record is serialised before the transaction
-//!   opens, so a failure leaves the store as it was.
+//! - The producer is the only thing that knows what it produced; no central writer or dispatcher.
+//! - `Poll` answers from evidence, not convention; `At` is repo-relative, and a path leaving the workspace is refused by name.
+//! - A digest supplied by the caller MUST be refused: the digest is computed from the bytes at the address.
 
 use std::path::Path;
 

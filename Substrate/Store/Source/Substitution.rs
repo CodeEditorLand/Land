@@ -1,19 +1,14 @@
 //! # Store::Substitution: what fills a boundary and how it was verified
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Substitution` rows: `{ Id, Boundary, Contract, Impl, Verification, Retired
-//! }`
-//! - one row per boundary a replacement implementation fills, naming the
-//! contract it satisfies, the implementation, the verification that admitted
-//! it, and whether it has since been retired.
+//! - `Substitution` rows `{ Id, Boundary, Contract, Impl, Verification, Retired }` MUST record one replacement per boundary: contract, implementation, admitting verification and retirement state.
+//! - Rows MUST be declared through `Family!` (`Projection: "substitutions"`); a substitution without id, boundary, contract, implementation or verification MUST be refused.
 //!
-//! Declared through `Family!` (`Projection: "substitutions"`).
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A substitution without an id, boundary, contract, implementation or
-//!   verification.
+//! - Declaration only; verification owns admission.
+//! - No second boundary map.
 
 Family! {
 

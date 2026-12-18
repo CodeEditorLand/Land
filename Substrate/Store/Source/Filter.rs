@@ -1,27 +1,15 @@
 //! # Store::Filter: row-level security filters declared in the root
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Filter` rows: `{ Id, Table, Expr }` - one row per row-level filter on a
-//! table. `Expr` is a conjunction (`&&`) of `Field=Value` and `Field!=Value`
-//! terms; `Allows(Expr, Row)` evaluates them against a row as JSON (each
-//! term compares the field's string form). `For_Table(Store, Table)` returns
-//! one table's filters ordered by `Id`.
+//! - `Filter` rows `{ Id, Table, Expr }` MUST record one row-level filter; `Expr` is a conjunction (`&&`) of `Field=Value` and `Field!=Value` terms; `Allows(Expr, Row)` MUST evaluate against the JSON row.
+//! - `For_Table(Store, Table)` MUST return one table's filters ordered by `Id`; `Scope` MUST be fixed to `Root`.
+//! - A filter without id, table or expression MUST be refused at write; a malformed term MUST be refused by `Allows`, never silently allow a row.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A subscription or view output must be filtered per caller: which rows a
-//! consumer may see is a fact, not code hidden in a query. A filter row
-//! names its table and predicate, is visible to `Check`, projections and the
-//! Console, and is evaluated on the read path (views and subscription output).
-//! Filters belong in the root store: a mounted extension's filters are not
-//! installed, so `Scope` is fixed to `Root`.
-//!
-//! ## What it refuses
-//!
-//! - A filter without an id, a table or an expression: refused at write.
-//! - An expression term that is not `Field=Value` / `Field!=Value`: refused by
-//!   `Allows` (a malformed filter never silently allows a row).
+//! - Filters belong in the root store; mounted extension filters are not installed.
+//! - Evaluated on the read path for views and subscription output.
 
 Family! {
 

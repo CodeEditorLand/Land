@@ -1,24 +1,14 @@
 //! # Store::S2Gate: the closure checks over the S2 rows
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Check(Shapes, Invocations, Sequences, Flows, Policies)` returns the list
-//! of closure issues: an invocation whose sequence is absent, a sequence step
-//! or flow step whose target row is absent, an invocation without a shape, a
-//! cover that disagrees with its path (`S2Reflow` stale), or a policy cell
-//! that is not a 16-hex key. `Run(Store)` reads the five tables and checks
-//! them.
+//! - `Check(Shapes, Invocations, Sequences, Flows, Policies)` MUST return every closure issue: dangling sequence/step/shape edges, stale covers, non-16-hex policy cells.
+//! - `Run(Store)` MUST read the five tables and check them; no issue may be silently dropped; a stale cover MUST be reported by row id.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! S2 on S2 composes only when every edge resolves: shape <- invocation <-
-//! sequence <- flow. One check function turns a dangling edge into a named
-//! issue before the rows are trusted.
-//!
-//! ## What it refuses
-//!
-//! - An issue silently dropped: every gap is one `String` in the result.
-//! - A stale cover: reported by row id.
+//! - One check turns a dangling edge into a named issue before rows are trusted.
+//! - Check only; no repair.
 
 use std::path::Path;
 

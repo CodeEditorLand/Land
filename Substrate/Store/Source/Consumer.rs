@@ -1,24 +1,14 @@
 //! # Store::Consumer: which modules reference a service symbol
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Consumer` table: one row per (service row, referrer module) pair -
-//! the service row key (`Id@Module`), the symbol the referrer names, the
-//! tree-relative referrer module and the context it belongs to.
+//! - `Consumer` rows MUST record one `(service row, referrer module)` pair: `Id@Module`, symbol, tree-relative module and context.
+//! - A consumer without a service or module MUST be refused at write.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! `Service.Dependents` is a count of referrer modules; the substitution
-//! programme needs the referrers themselves (which module, in which context,
-//! consumes which service) to derive reach and to rank candidates. Rest facts
-//! already collects the references per symbol while merging the scan; this
-//! family records them as rows instead of dropping them into a count.
-//!
-//! ## What it refuses
-//!
-//! - A consumer without a service or a module: refused at write.
-//!
-//! Schema index: `Consumer` declares the referrer rows of the service graph.
+//! - Rest facts collect references; this family records rows instead of only a count.
+//! - `Service.Dependents` counts; `Consumer` names the referrers.
 
 use crate::Table;
 

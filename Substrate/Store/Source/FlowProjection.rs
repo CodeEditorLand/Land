@@ -1,27 +1,14 @@
 //! # Store::FlowProjection: the stored projection of one control-flow template
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `FlowProjection` rows: `{ Id, Template, Selection, Rails, Output_Digest,
-//! Output_Kind, Status, Digest }` - one stored projection: a `ControlFlow`
-//! template resolved for one `Selection` with its rail states
-//! (`Rail=On|Off`), the digest of the resolved output, whether the output is a
-//! `File`, a `Token` or `None`, and whether the projection is `Current`,
-//! `Stale` or `Refused`. The row is self-sealing.
+//! - `FlowProjection` rows `{ Id, Template, Selection, Rails, Output_Digest, Output_Kind, Status, Digest }` MUST record one projection; `Output_Kind` is `File`, `Token` or `None`; `Status` is `Current`, `Stale` or `Refused`; rows are self-sealing.
+//! - A projection without id, template, selection, output kind or status, a kind/status outside the declared sets, or a mismatched digest MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The projection is the selected path, not a set of alternatives: the store
-//! holds it so it can be diffed, reflowed and tested; the filesystem receives
-//! only the resolved output as a build artefact. `S2::Reflow` recomputes a
-//! projection when one of its rails or template steps changes.
-//!
-//! ## What it refuses
-//!
-//! - A projection without an id, template, selection, output kind or status.
-//! - An output kind outside `File`, `Token`, `None`.
-//! - A status outside `Current`, `Stale`, `Refused`.
-//! - A digest that does not match the row.
+//! - The projection is the selected path, not alternatives; the filesystem receives only the resolved artefact.
+//! - `S2::Reflow` recomputes when a rail or template step changes.
 
 Family! {
 

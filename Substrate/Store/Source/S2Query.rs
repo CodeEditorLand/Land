@@ -1,24 +1,14 @@
 //! # Store::S2Query: subtree queries over the S2 rows
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Shapes_In`, `Sequences_In`, `Flows_In` and `Invocations_In` filter the S2
-//! rows to those whose cell lies inside a query cell (`S2Cell::Contains`),
-//! with `*_In_Text` helpers that derive the query cell from a path
-//! (`S2Cell::Cell_Of_Path`).
+//! - `Shapes_In`, `Sequences_In`, `Flows_In` and `Invocations_In` MUST filter S2 rows to cells inside the query cell (`S2Cell::Contains`); `*_In_Text` MUST derive the query cell from a path.
+//! - A row whose cell key does not parse MUST be excluded; a query cell with no rows MUST return an empty result, not an error.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A cell prefix is a subtree: querying `[module]` returns every shape of that
-//! module, `[module, name]` returns the one declaration, `["Plane", plane]`
-//! returns the plane's sequence and its invocations. The same filter is the
-//! semantics a redb range scan (`S2Cell::Range`) will use when the rows are
-//! keyed by cell.
-//!
-//! ## What it refuses
-//!
-//! - A row whose cell key does not parse: not a match (validation reports it).
-//! - A query cell with no rows: an empty result, not an error.
+//! - A cell prefix is a subtree; the same filter is the semantics a redb range scan will use.
+//! - Query only; validation reports malformed cells.
 
 use crate::{S2Flow, S2Invocation, S2Sequence, S2Shape};
 

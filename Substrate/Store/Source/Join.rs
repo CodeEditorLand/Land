@@ -1,30 +1,15 @@
 //! # Store::Join: N2 joins that turn typed rows into surface rows
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Three joins over the typed store rows:
+//! - `Proxy_Methods` MUST resolve a proxy's `Interface` against `Schema` declarations to one surface per method.
+//! - `Command_Routes` MUST join a `Route` to its `Command` with module and line as source; `Service_Boundaries` MUST join a `Boundary` to its `Service` with channels as signature.
+//! - A proxy without interface declaration, a route without command, or a boundary without service MUST produce no row (a census hole, not a guess).
 //!
-//! - `Proxy_Methods`: a proxy's `Interface` resolved against the `Schema`
-//!   declarations -> one surface per interface method
-//!   (`Proxy/proxy-method/<proxy>/<method>`).
-//! - `Command_Routes`: a `Route` joined to the `Command` it serves -> one
-//!   surface per routed command (`Route/route/<command>`), with the command's
-//!   module and line as source.
-//! - `Service_Boundaries`: a `Boundary` joined to its `Service` -> one surface
-//!   per boundary (`Boundary/boundary/<service>`), with the boundary's channels
-//!   as signature.
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The census joins (N2) were prose: proxies without methods, routes without
-//! commands, boundaries without services were invisible. As derived surface
-//! rows, each join is one table scan and the census counts the joined rows.
-//!
-//! ## What it refuses
-//!
-//! - A proxy whose interface has no declaration, a route whose command is
-//!   absent, or a boundary whose service is absent: no row (the gap is a census
-//!   hole, not a guess).
+//! - Derived surface rows only; each join is one table scan and the census counts joined rows.
+//! - No prose census.
 
 use crate::{
 	Boundary,

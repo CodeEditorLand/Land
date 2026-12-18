@@ -1,33 +1,15 @@
 //! # Store::Junction: where a need meets the artefact that answers it
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The meeting point of two progressions: a consumer's `Poll::Need` and a
-//! producer's `Publish::Published` record, resolved against the store and
-//! verified against the bytes. A junction is `Closed` (a matching record
-//! exists and its bytes still hash to the recorded digest), `Waiting` (no
-//! record matches) or `Stale` (a record matches but the bytes changed).
+//! - A junction MUST resolve a `Poll::Need` against a `Publish::Published` record and verify the bytes: `Closed` (match and digest), `Waiting` (no match) or `Stale` (match, bytes changed).
+//! - `Close` MUST resolve, ask the producer once when not closed, resolve again, and refuse by name when still not closed.
+//! - A record whose bytes no longer match MUST be `Stale` naming the mismatch; a producer returning success without closing MUST be refused, never reported ready.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! `Poll` answers only the consumer's half - ready or waiting - and leaves the
-//! producer's half to every caller: a build hard-codes the command and the
-//! directory that realizes the tree it waits for, so one relation is spelled
-//! once per consumer. The junction names both sides, and `Producer` is the
-//! seam where the producer is supplied: the store owns the junction's
-//! semantics (match, verify, re-verify) and the caller owns only how to make
-//! the bytes. `Close` is the one contract - resolve, ask the producer once
-//! when the junction is not closed, resolve again, and refuse by name when it
-//! is still not closed.
-//!
-//! ## What it refuses
-//!
-//! - A junction closed on a record whose bytes no longer match: `Stale`, with
-//!   the mismatch named.
-//! - A producer that returns success without closing the junction: refused by
-//!   name, never reported as ready.
-//! - A second reader of the artefact table or a second digest rule: `Ask` and
-//!   `Publish::Digest` are the only ones.
+//! - The store owns junction semantics; the caller owns only how to make the bytes via `Producer`.
+//! - `Ask` and `Publish::Digest` are the only artefact reader and digest rule.
 
 use std::path::Path;
 

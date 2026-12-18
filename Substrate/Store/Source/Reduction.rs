@@ -1,21 +1,14 @@
 //! # Store::Reduction: the reducer event journal
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Reduction` rows: `{ Reducer, Seq, Output_Digest, Touches }` - one row per
-//! reducer run whose output digest changed. An idempotent re-run (same digest)
-//! appends nothing.
+//! - `Reduction` rows `{ Reducer, Seq, Output_Digest, Touches }` MUST record one reducer run whose output digest changed; an idempotent re-run with the same digest MUST append nothing.
+//! - A reduction without a reducer id MUST be refused at write.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Subscribing to the *act* of reducing (not only to rail state) needs an
-//! event. The reduction row is that event: reducers append it, subscribers
-//! (checks, projections, further reducers) watch `Reduction/<Reducer>`.
-//!
-//! ## What it refuses
-//!
-//! - A reduction without a reducer id: refused at write.
-//! - A duplicate digest for the same reducer: skipped, not appended.
+//! - Subscribers watch `Reduction/<Reducer>` for the act of reducing.
+//! - No duplicate digest for the same reducer.
 
 use std::path::Path;
 

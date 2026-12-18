@@ -1,25 +1,15 @@
 //! # Store::Require: the tools and pinned packages the update pass needs
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Require` rows: `{ Kind, Name, Version, Why, Probe, Installers }` - one row
-//! per entry of `Require/Binaries.json` and `Require/Packages.json`, the
-//! authored inventories of what a maintainer's machine must carry.
+//! - `Require` rows `{ Kind, Name, Version, Why, Probe, Installers }` MUST record one entry of `Require/Binaries.json` and `Require/Packages.json`.
+//! - Rows MUST be declared through `Family!` (`Projection: "requires"`, `Key_Mode: Summary`); an entry without kind, name or probe MUST be refused at write.
+//! - A missing inventory file MUST derive empty, never a guessed list; a non-JSON file or missing entry array MUST be reported by name.
 //!
-//! Declared through `Family!` (`Projection: "requires"`, `Key_Mode: Summary`).
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The inventory stays authored JSON (the file is the input, like
-//! `.env.Land*`), and a fact row records what the files say, so the store -
-//! not a second hand-written list - answers which tools and pinned packages
-//! Land requires.
-//!
-//! ## What it refuses
-//!
-//! - An entry without a kind, a name or a probe: refused at write.
-//! - A missing inventory file: an empty derivation, never a guessed list.
-//! - A file that is not JSON or has no entry array: reported by name.
+//! - Authored JSON stays the input; the store answers what the files say.
+//! - No second hand-written requirement list.
 
 Family! {
 

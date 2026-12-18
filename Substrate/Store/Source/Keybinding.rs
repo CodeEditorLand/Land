@@ -1,16 +1,14 @@
 //! # Store::Keybinding: registered keybinding rules
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Keybinding` rows: `{ Command, Key, When, Platform, Module, Line }` - one
-//! row per keybinding rule a module registers, naming the command, the key
-//! chord, the when-clause, the platform and the declaration site.
+//! - `Keybinding` rows `{ Command, Key, When, Platform, Module, Line }` MUST record one keybinding rule with command, chord, when-clause, platform and declaration site.
+//! - Rows MUST be declared through `Family!` (`Projection: "keybindings"`, `Key_Mode: Summary`); a keybinding without command or key MUST be refused.
 //!
-//! Declared through `Family!` (`Projection: "keybindings"`, `Key_Mode: Summary`).
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A keybinding without a command or a key.
+//! - Declaration only; no second keybinding list.
+//! - Producer supplies the rows.
 
 Family! {
 

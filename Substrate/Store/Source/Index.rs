@@ -1,22 +1,15 @@
 //! # Store::Index: the index declarations folded from column flags
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Index` rows: `{ Table, Name, Columns, Unique }` - one row per index
-//! folded from the `Column` flags (`Primary` -> `Table/Primary`, `Unique` ->
-//! `Table/Unique/<Column>`). `Derive(Store)` runs `Column::Indexes` and maps
-//! the result to rows; `For_Table(Store, Table)` returns one table's indexes
-//! ordered by `Name`.
+//! - `Index` rows `{ Table, Name, Columns, Unique }` MUST record one index folded from `Column` flags (`Primary` -> `Table/Primary`, `Unique` -> `Table/Unique/<Column>`).
+//! - `Derive(Store)` MUST run `Column::Indexes` and map rows; `For_Table(Store, Table)` MUST return one table's indexes ordered by `Name`.
+//! - An index without a table, name or column MUST be refused at write.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Views may only use indexed reads, subscription queries need an index on
-//! their join columns, and a migration that removes an index is breaking.
-//! Those rules need index declarations as facts next to the columns.
-//!
-//! ## What it refuses
-//!
-//! - An index without a table, a name or a column: refused at write.
+//! - Views may only use indexed reads; migrations that remove an index are breaking.
+//! - Derived rows only; `Column` is the authority.
 
 Family! {
 

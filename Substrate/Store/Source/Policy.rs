@@ -1,27 +1,14 @@
 //! # Store::Policy: the dependency policy the repository authors
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Policy` rows: `{ Id, Version, Mode, Roots, Digest }` - the authored
-//! `Policy.json` recorded as a fact: the format version, the authority mode,
-//! the scope roots, and the SHA-256 of the file text. One row
-//! (`Id: "Policy"`).
+//! - `Policy` rows `{ Id, Version, Mode, Roots, Digest }` MUST record the authored `Policy.json` as one fact (`Id: "Policy"`), including the SHA-256 of its text.
+//! - Rows MUST be declared through `Family!` (`Projection: "policies"`, `Key_Mode: Summary`); a policy file that is not JSON MUST be reported by name; an absent file MUST derive no rows, never a default policy.
 //!
-//! Declared through `Family!` (`Projection: "policies"`, `Key_Mode: Summary`).
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! `Policy.json` stays the authored input - it is also the workspace root
-//! marker (`Runtime::Root::Resolve` looks for it) - and recording what it says
-//! plus its digest lets the store answer which policy a build saw and lets a
-//! check detect a file that changed after the record was written.
-//!
-//! ## What it refuses
-//!
-//! - A policy file that is not JSON: reported by name.
-//! - A guessed default: an absent file derives no rows, never a default policy
-//!   (the resolved policy is `Maintain`'s `Policy::Load`, which merges defaults
-//!   over the partial file).
+//! - `Policy.json` stays the authored input and workspace root marker; the store answers which policy a build saw and detects later changes.
+//! - No guessed default: the resolved policy is `Maintain`'s `Policy::Load`, which merges defaults over the partial file.
 
 Family! {
 

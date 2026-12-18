@@ -1,33 +1,15 @@
 //! # Store::View: read-only derived declarations
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `View` rows: `{ Id, Element, Reads, Output, Derivation, Anonymous, Key }` -
-//! one record per read-only view: which tables it reads, what it outputs (a
-//! projection, a `Generated` table, or a named result), where it came from,
-//! whether it is shared/anonymous (`Anonymous`, no per-caller context) and
-//! its optional primary key. A view declares no writes. `For_Element(Store,
-//! Element)` returns one Element's views ordered by `Id`; `Refresh(Store, Id)`
-//! recomputes a view's snapshot (the digest of each declared read table and a
-//! combined digest) and refuses a read naming a table no family owns;
-//! `Refresh_For(Store, Table)` refreshes every view reading one of the
-//! changed tables (`Fanout::Plan` output).
+//! - `View` rows `{ Id, Element, Reads, Output, Derivation, Anonymous, Key }` MUST record one read-only view; a view declares no writes.
+//! - `For_Element(Store, Element)` MUST return views ordered by `Id`; `Refresh(Store, Id)` MUST recompute read-table and combined digests and refuse a read naming a table no family owns; `Refresh_For(Store, Table)` MUST refresh every view reading that table.
+//! - A view without id, element, reads or output MUST be refused at write.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A read-only derived function computed from tables, subscribable and
-//! incrementally refreshed, was implicit: a projection rendered from tables, a
-//! `Generated/` table materialised from rows, a `Transform` that only reads.
-//! As rows, views are facts: a consumer can list what is derived and from
-//! what, `Generated/Views.rs` materialises the view registry for the binary,
-//! and a `Subscription` can name a view as its output. `Transform` stays the
-//! reusable pure function; `View` is the declaration that reads tables and
-//! writes nothing.
-//!
-//! ## What it refuses
-//!
-//! - A view without id, element, reads or output: refused at write (a view with
-//!   no reads derives nothing; a view with no output is invisible).
+//! - `Transform` stays the reusable pure function; `View` declares reads and writes nothing.
+//! - `Generated/Views.rs` materialises the registry; no second view list.
 
 Family! {
 

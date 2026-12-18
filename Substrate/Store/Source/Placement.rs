@@ -1,25 +1,14 @@
 //! # Store::Placement: a build-time placement a reducer applies
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Placement` rows: `{ Id, Owner, From, To, Regime, Derivation }` - one
-//! artefact a build step places from a repo-relative source to a repo-relative
-//! destination when its regime is active.
+//! - `Placement` rows `{ Id, Owner, From, To, Regime, Derivation }` MUST record one artefact placed from repo-relative source to destination when its regime is active.
+//! - A placement without id, owner, source or destination MUST be refused at write; a destination outside the Land tree MUST be refused (repo-relative).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Build scripts grew ad-hoc `existsSync`/`copyFile` blocks beside the build
-//! they belonged to (a variant page copied into another Element's tree, a
-//! resource placed by hand). As rows, every placement is declared once, has an
-//! owner, names the regime it applies in, and is applied by Maintain's
-//! `Place` reducer instead of inline in a bundler hook.
-//!
-//! ## What it refuses
-//!
-//! - A placement without an id, owner, source or destination: refused at write.
-//! - A destination outside the Land tree: refused at write (repo-relative).
-//!
-//! Schema index: `Placement` declares the placements the build applies.
+//! - Applied by Maintain's `Place` reducer, not inline in a bundler hook.
+//! - No ad-hoc `existsSync`/`copyFile` block beside a build.
 
 Family! {
 

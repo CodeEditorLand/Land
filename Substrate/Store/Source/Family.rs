@@ -1,26 +1,15 @@
 //! # Store::Family: one declaration per record family
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Family!` declaration: a family names its schema, its table, its
-//! fields, its key, its defaults and its validation, and the macro expands to
-//! the `Type` struct, `Key`, `Defaults`, `Validate`, `Write`, `Read`,
-//! `Consistent` and a `Descriptor` row. `Family::All` is the registry the
-//! checks, the keys and the renderers read instead of naming families by hand.
+//! - `Family!` MUST expand a family declaration to `Type`, `Key`, `Defaults`, `Validate`, `Write`, `Read`, `Consistent` and a `Descriptor` row.
+//! - `Family::All` MUST be the registry checks, keys and renderers read instead of naming families by hand.
+//! - A row failing validation MUST be refused at write and reported by `Consistent`; a family without a check MUST be named by `Every_Family_Has_A_Consistent_Check`.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Every family used to repeat the same ~150 lines of table open, scoped
-//! replace, JSON encode/decode, sort and field validation, and each check was
-//! written out again in `Check::Run`. One declaration makes a new family a
-//! declaration plus a registration line, and makes "every family has a
-//! consistent check" a question over the registry rather than a hope.
-//!
-//! ## What it refuses
-//!
-//! - A row that fails the family's validation: refused at write and reported by
-//!   `Consistent`.
-//! - A family without a check: `Every_Family_Has_A_Consistent_Check` names it.
+//! - Declaration macro plus generic read/write engine only; concrete families live in their own modules.
+//! - No second registry and no hand-written per-family read/write.
 
 use std::{cell::RefCell, path::Path};
 

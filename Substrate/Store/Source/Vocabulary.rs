@@ -1,29 +1,15 @@
 //! # Store::Vocabulary: the identifiers and markers the products share
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One barrel for the string identifiers that cross product boundaries: the
-//! mechanism ids and planes the surface inventory closes over, the markers the
-//! Rest programs leave in rewritten modules, the `MountainIPCInvoke` method
-//! names the shell calls, and the `performance.mark` names the boot programs
-//! emit. Each constant says what the string names and which products use it.
+//! - One barrel MUST hold the string identifiers crossing product boundaries: mechanism ids/planes, Rest rewrite markers, `MountainIPCInvoke` method names, `performance.mark` names.
+//! - Each constant MUST state what the string names and which products use it; one constant per identifier.
+//! - A value without an owner comment, a second spelling, or a TypeScript literal disagreeing with these constants MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A string that names the same thing in two products is a contract written as
-//! a literal: `"channel-registration"` in the inventory, a marker in a rewrite,
-//! an IPC method in the shell, a mark name in a diagnostics reader. Collected
-//! here, a rename is one edit, a reader sees the whole vocabulary in one place,
-//! and a comment states who depends on each name.
-//!
-//! ## What it refuses
-//!
-//! - A value with no owner comment: every constant names its products.
-//! - A second spelling: one constant per identifier; modules reference the
-//!   constant instead of repeating the literal.
-//! - A literal in the TypeScript programs that disagrees with these constants:
-//!   the programs are authored against these names (their `// @ts-nocheck`
-//!   headers carry the same spelling); a drift is a rename in both places.
+//! - Rename is one edit; modules reference the constant, not the literal.
+//! - Programs are authored against these names; drift is a rename in both places.
 //!
 //! ## Who reads this barrel
 //!

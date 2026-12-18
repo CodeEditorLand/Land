@@ -1,34 +1,16 @@
 //! # Store::Context: the invocation context a reducer runs under
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Context::Type`: `{ Sender, Timestamp, Connection, Auth, Database, Seed }`
-//! - who invoked a reducer, when, over which connection, under which auth
-//! context, the store's own identity and the deterministic RNG seed.
-//! `With(Context, Work)` makes one context current for the duration of `Work`
-//! (restoring the previous one after); `Current()` returns it, or the
-//! `Anonymous` context outside any `With` (host-invoked `init`, scheduled
-//! reducers, checks). `Random()` draws the next value of the deterministic
-//! generator (`SplitMix` over `Seed + Draw`), never external entropy;
-//! `Random_At(Seed, Draw)` is the pure step. `For_Lifecycle(Which, Owner,
-//! Connection)` gives the sender/connection rules: `Init`/`Upgrade` run as the
-//! owner with no connection; `Connected`/`Disconnected` run as the owner with
-//! the connection id; `Scheduled` runs as the store's own identity with no
-//! connection.
+//! - `Context::Type` `{ Sender, Timestamp, Connection, Auth, Database, Seed }` MUST describe the caller, time, connection, auth, store identity and RNG seed.
+//! - `With(Context, Work)` MUST make one context current for `Work` and restore the previous one; `Current()` MUST return it or `Anonymous` outside any `With`.
+//! - `Random()` MUST draw from the deterministic `SplitMix` over `Seed + Draw`, never external entropy; `Random_At(Seed, Draw)` MUST be the pure step.
+//! - `For_Lifecycle(Which, Owner, Connection)` MUST give the sender/connection rules for `Init`, `Upgrade`, `Connected`, `Disconnected`, `Scheduled`.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Reducers only received the store path, so a reducer could not tell who
-//! called it or when. The thread-local context gives reducers that information
-//! without changing every reducer signature, and `Reducer::Run_In_Context` sets
-//! it per call. A deterministic generator keeps a reducer reproducible: the
-//! same seed and draw sequence give the same value on every replay.
-//!
-//! ## What it refuses
-//!
-//! - Nothing at this level: the context is descriptive. A consumer that
-//!   requires a sender refuses an empty `Sender` itself (an anonymous call has
-//!   no identity, never a fabricated one).
+//! - The context is descriptive; a consumer requiring a sender refuses an empty `Sender` itself.
+//! - Thread-local only; no signature change on every reducer.
 
 use std::cell::{Cell, RefCell};
 

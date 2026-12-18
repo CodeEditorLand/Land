@@ -1,29 +1,14 @@
 //! # Store::Produced_By: which tool produced an artefact, under which freeze
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Produced_By` rows: `{ Id, Artifact, Producer, Profile, Binary_Digest,
-//! Lock_Digest }` - one record per produced artefact: the artefact path
-//! (matching a `Host_Entry.From`), the producer verb or binary (`Rest server`,
-//! `Maintain Place`, `Build`), the profile (`debug` | `release`), the digest of
-//! the producing binary, and the `Lock` digest of the build variant it ran
-//! under. `For_Artifact(Store, Artifact)` returns the rows for one artefact.
+//! - `Produced_By` rows `{ Id, Artifact, Producer, Profile, Binary_Digest, Lock_Digest }` MUST record one produced artefact, its producer, profile, binary digest and lock digest; `For_Artifact` MUST return rows for one artefact.
+//! - A row without id, artefact, producer or profile MUST be refused at write; a profile other than `debug` or `release` MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! `Host_Entry` says where each artefact goes in the product; `Freeze`/`Lock`
-//! say what constants a variant froze; `Artifact`/`Publish` say what was
-//! published. The missing edge was the producer: which binary built
-//! `Element/Rest/Target/Microsoft/VSCode/out/vs` or `Sky/Target/product.json`,
-//! at which profile, and under which freeze lock. A ready `.app` can then
-//! answer for each dependency "which code produced this, under which lock, and
-//! do the bytes match" (artifact digest + placement + lock + commitlog).
-//! Visibility is `Internal`: a build-process fact, not a runtime constant.
-//!
-//! ## What it refuses
-//!
-//! - A row without id, artefact, producer or profile: refused at write.
-//! - A profile other than `debug` or `release`: refused at write.
+//! - Visibility is `Internal`: a build-process fact, not a runtime constant.
+//! - `Host_Entry` owns placement, `Freeze`/`Lock` constants, `Artifact`/`Publish` publication; this owns the producer edge.
 
 Family! {
 

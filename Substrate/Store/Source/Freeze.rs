@@ -1,32 +1,14 @@
 //! # Store::Freeze: constants frozen for a build variant
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Freeze` rows: `{ Id, Variant, Kind, Target, Key, Value, Digest, Derivation
-//! }`
-//! - one record per constant a build freezes for a variant (for example
-//! `isMacintosh = true` for `macos-arm64-desktop`, `product.dataFolderName =
-//! ".fiddee"`, or a `Define` for a module export). `Digest` is SHA-256 over
-//! `Variant|Kind|Target|Key|Value` and is checked at write, so a row cannot be
-//! edited without re-sealing. `For_Variant(Store, Variant)` returns one
-//! variant's freezes ordered by `Id`; `Set_Digest(Rows)` seals the whole set
-//! (the value a `Lock` row pins).
+//! - `Freeze` rows `{ Id, Variant, Kind, Target, Key, Value, Digest, Derivation }` MUST record one frozen constant; `Digest` is SHA-256 over `Variant|Kind|Target|Key|Value` checked at write; `For_Variant` MUST return rows ordered by `Id`; `Set_Digest` MUST seal the whole set.
+//! - A freeze without id, variant, kind, target, key or value, a kind outside `Define`/`Product`/`Folder`/`Platform`/`Exclude`/`Configure`/`Substitute`, or a mismatched digest MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The other half of the build - Rest, Maintain - locks VS Code's runtime by
-//! folding product fields, folder names and platform detection into constants
-//! and pruning the dead branches. Those constants were implicit in code. As
-//! rows they are facts: a variant's frozen set has one identity (`Set_Digest`),
-//! a `Lock` can pin it, `Generated/Freezes.rs` materialises it for the binary,
-//! and a consumer can read exactly what a build froze.
-//!
-//! ## What it refuses
-//!
-//! - A freeze without id, variant, kind, target, key or value: refused.
-//! - A kind outside `Define` / `Product` / `Folder` / `Platform` / `Exclude` /
-//!   `Configure` / `Substitute`: refused.
-//! - A digest that does not match the row: refused (the row is self-sealing).
+//! - A `Lock` pins `Set_Digest`; `Generated/Freezes.rs` materialises the set for the binary.
+//! - Rows are self-sealing; no unsealed edit.
 
 Family! {
 
