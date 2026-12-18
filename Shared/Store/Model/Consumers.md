@@ -3,7 +3,7 @@
 # Store - Consumers
 
 revision: `working-tree`
-digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
+digest: `fe191671ba4433ec5474ffb67c336e90475e97f39271bfde360867a873b436e5`
 
 | Service | Symbol | Module | Context |
 |---|---|---|---|
@@ -697,6 +697,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts` | `IChatService` | `vs/workbench/contrib/chat/test/browser/widget/chatWidgetService.test.ts` | `browser/common` |
 | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts` | `IChatService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatOptimisticInput.test.ts` | `browser/common` |
 | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts` | `IChatService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatSelectedTools.test.ts` | `browser/common` |
+| `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts` | `IChatService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `browser/common` |
 | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts` | `IChatService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputCompletions.test.ts` | `browser/common` |
 | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts` | `IChatService` | `vs/workbench/contrib/chat/test/browser/widgetHosts/editor/chatEditorInput.test.ts` | `browser/common` |
 | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts` | `IChatService` | `vs/workbench/contrib/chat/test/common/chatArtifactExtraction.test.ts` | `browser/common` |
@@ -968,8 +969,13 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `IExtHostEditorTabs@vs/workbench/api/common/extHostEditorTabs.ts` | `IExtHostEditorTabs` | `vs/workbench/api/test/browser/extHostDebugTreeSessions.test.ts` | `browser/common` |
 | `IExtHostEditorTabs@vs/workbench/api/common/extHostEditorTabs.ts` | `IExtHostEditorTabs` | `vs/workbench/api/test/browser/extHostDebugVisualization.test.ts` | `browser/common` |
 | `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts` | `IExtHostExtensionLocks` | `vs/workbench/api/common/extHost.common.services.ts` | `browser/common` |
+| `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts` | `IExtHostExtensionLocks` | `vs/workbench/api/common/extHostAuthentication.ts` | `browser/common` |
 | `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts` | `IExtHostExtensionLocks` | `vs/workbench/api/common/extHostExtensionLockService.ts` | `browser/common` |
 | `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts` | `IExtHostExtensionLocks` | `vs/workbench/api/common/extHostExtensionService.ts` | `browser/common` |
+| `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts` | `IExtHostExtensionLocks` | `vs/workbench/api/node/extHostAuthentication.ts` | `node` |
+| `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts` | `IExtHostExtensionLocks` | `vs/workbench/api/test/browser/extHostAuthentication.integrationTest.ts` | `browser/common` |
+| `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts` | `IExtHostExtensionLocks` | `vs/workbench/api/test/browser/extHostAuthentication.test.ts` | `browser/common` |
+| `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts` | `IExtHostExtensionLocks` | `vs/workbench/api/test/common/testExtensionLocks.ts` | `browser/common` |
 | `IExtHostExtensionService@vs/workbench/api/common/extHostExtensionService.ts` | `IExtHostExtensionService` | `vs/workbench/api/common/extHost.api.impl.ts` | `browser/common` |
 | `IExtHostExtensionService@vs/workbench/api/common/extHostExtensionService.ts` | `IExtHostExtensionService` | `vs/workbench/api/common/extHostDebugService.ts` | `browser/common` |
 | `IExtHostExtensionService@vs/workbench/api/common/extHostExtensionService.ts` | `IExtHostExtensionService` | `vs/workbench/api/common/extHostRequireInterceptor.ts` | `browser/common` |
@@ -1767,6 +1773,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts` | `ILanguageModelToolsService` | `vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `browser/common` |
 | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts` | `ILanguageModelToolsService` | `vs/workbench/contrib/chat/test/browser/widget/chatListWidget.test.ts` | `browser/common` |
 | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts` | `ILanguageModelToolsService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatSelectedTools.test.ts` | `browser/common` |
+| `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts` | `ILanguageModelToolsService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `browser/common` |
 | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts` | `ILanguageModelToolsService` | `vs/workbench/contrib/chat/test/common/chatService/chatService.test.ts` | `browser/common` |
 | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts` | `ILanguageModelToolsService` | `vs/workbench/contrib/chat/test/common/promptSyntax/computeAutomaticInstructions.test.ts` | `browser/common` |
 | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts` | `ILanguageModelToolsService` | `vs/workbench/contrib/chat/test/common/tools/mockLanguageModelToolsService.ts` | `browser/common` |
@@ -1849,6 +1856,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/browser/defaultModelContribution.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/browser/exploreAgentDefaultModel.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/browser/feedbackSurvey/chatModelFeedbackSurveyService.ts` | `browser/common` |
+| `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/browser/hasByokModelsContribution.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/browser/languageModelsConfigurationService.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/browser/planAgentDefaultModel.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/browser/planAwareness/chatPlanAwarenessService.ts` | `browser/common` |
@@ -1886,6 +1894,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHostByokLmHandler.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatContribution.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHostClientTools.test.ts` | `browser/common` |
+| `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHostLanguageModelProvider.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHostModelSourceRegistrar.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHostRemoteByokNotification.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHostSdkSetupNotification.test.ts` | `browser/common` |
@@ -1905,6 +1914,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/chatUserInteractionTestUtils.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/defaultModelContribution.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/feedbackSurvey/chatModelFeedbackSurveyService.test.ts` | `browser/common` |
+| `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/hasByokModelsContribution.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/promptSyntax/languageProviders/promptHeaderAutocompletion.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/promptSyntax/languageProviders/promptHovers.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/promptSyntax/languageProviders/promptValidator.test.ts` | `browser/common` |
@@ -1922,6 +1932,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatInputPart.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatModelConfigurationStore.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/widget/input/delegationSessionPickerActionItem.test.ts` | `browser/common` |
+| `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/widget/input/modelPicker/modelPickerActionItem.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/widget/input/modelPicker/modelPickerItems.test.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/chat/test/browser/widget/input/modelPicker/modelPickerLocalModelItems.test.ts` | `browser/common` |
@@ -1962,6 +1973,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/runInTerminalTool.test.ts` | `electron-browser` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/test/browser/componentFixtures/chat/chatAgentLifecycle.fixture.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/test/browser/componentFixtures/chat/chatFixtureUtils.ts` | `browser/common` |
+| `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/test/browser/componentFixtures/chat/renderChatInput.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/test/browser/componentFixtures/chat/tabbedModelPicker.fixture.ts` | `browser/common` |
 | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts` | `ILanguageModelsService` | `vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | `browser/common` |
@@ -2202,6 +2214,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `INotebookEditorWidgetService@vs/workbench/contrib/notebook/browser/services/notebookEditorService.ts` | `INotebookEditorService` | `vs/workbench/contrib/search/test/browser/searchTestCommon.ts` | `browser/common` |
 | `INotebookEditorWidgetService@vs/workbench/contrib/notebook/browser/services/notebookEditorService.ts` | `INotebookEditorService` | `vs/workbench/contrib/search/test/browser/searchViewlet.test.ts` | `browser/common` |
 | `INotebookEditorWidgetService@vs/workbench/contrib/notebook/browser/services/notebookEditorService.ts` | `INotebookEditorService` | `vs/workbench/contrib/search/test/browser/textSearchQuickAccess.test.ts` | `browser/common` |
+| `INotebookEditorWidgetService@vs/workbench/contrib/notebook/browser/services/notebookEditorService.ts` | `INotebookEditorService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `browser/common` |
+| `INotebookEditorWidgetService@vs/workbench/contrib/notebook/browser/services/notebookEditorService.ts` | `INotebookEditorService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `browser/common` |
 | `INotebookExecutionService@vs/workbench/contrib/notebook/common/notebookExecutionService.ts` | `INotebookExecutionService` | `vs/sessions/agents.web.mobile.main.ts` | `browser/common` |
 | `INotebookExecutionService@vs/workbench/contrib/notebook/common/notebookExecutionService.ts` | `INotebookExecutionService` | `vs/workbench/contrib/notebook/browser/contrib/format/formatting.ts` | `browser/common` |
 | `INotebookExecutionService@vs/workbench/contrib/notebook/common/notebookExecutionService.ts` | `INotebookExecutionService` | `vs/workbench/contrib/notebook/browser/notebook.contribution.ts` | `browser/common` |
@@ -2251,6 +2265,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts` | `INotebookExecutionStateService` | `vs/workbench/contrib/notebook/test/browser/contrib/notebookSymbols.test.ts` | `browser/common` |
 | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts` | `INotebookExecutionStateService` | `vs/workbench/contrib/notebook/test/browser/notebookCellAnchor.test.ts` | `browser/common` |
 | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts` | `INotebookExecutionStateService` | `vs/workbench/contrib/notebook/test/browser/notebookEditor.test.ts` | `browser/common` |
+| `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts` | `INotebookExecutionStateService` | `vs/workbench/contrib/notebook/test/browser/notebookEditorModel.test.ts` | `browser/common` |
 | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts` | `INotebookExecutionStateService` | `vs/workbench/contrib/notebook/test/browser/notebookEditorWidgetWarmup.test.ts` | `browser/common` |
 | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts` | `INotebookExecutionStateService` | `vs/workbench/contrib/notebook/test/browser/notebookExecutionService.test.ts` | `browser/common` |
 | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts` | `INotebookExecutionStateService` | `vs/workbench/contrib/notebook/test/browser/notebookExecutionStateService.test.ts` | `browser/common` |
@@ -2322,6 +2337,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts` | `INotebookLoggingService` | `vs/workbench/contrib/notebook/test/browser/cellEditorOverflowWidgets.test.ts` | `browser/common` |
 | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts` | `INotebookLoggingService` | `vs/workbench/contrib/notebook/test/browser/notebookCellLayoutManager.test.ts` | `browser/common` |
 | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts` | `INotebookLoggingService` | `vs/workbench/contrib/notebook/test/browser/notebookEditor.test.ts` | `browser/common` |
+| `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts` | `INotebookLoggingService` | `vs/workbench/contrib/notebook/test/browser/notebookEditorModel.test.ts` | `browser/common` |
 | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts` | `INotebookLoggingService` | `vs/workbench/contrib/notebook/test/browser/notebookEditorWidgetWarmup.test.ts` | `browser/common` |
 | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts` | `INotebookLoggingService` | `vs/workbench/contrib/notebook/test/browser/notebookExecutionService.test.ts` | `browser/common` |
 | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts` | `INotebookLoggingService` | `vs/workbench/contrib/notebook/test/browser/notebookExecutionStateService.test.ts` | `browser/common` |
@@ -2341,6 +2357,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts` | `INotebookEditorModelResolverService` | `vs/workbench/contrib/notebook/browser/services/notebookServiceImpl.ts` | `browser/common` |
 | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts` | `INotebookEditorModelResolverService` | `vs/workbench/contrib/notebook/common/notebookEditorInput.ts` | `browser/common` |
 | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts` | `INotebookEditorModelResolverService` | `vs/workbench/contrib/notebook/common/notebookEditorModelResolverServiceImpl.ts` | `browser/common` |
+| `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts` | `INotebookEditorModelResolverService` | `vs/workbench/contrib/notebook/test/browser/notebookEditorModel.test.ts` | `browser/common` |
 | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts` | `INotebookEditorModelResolverService` | `vs/workbench/contrib/notebook/test/browser/notebookServiceImpl.test.ts` | `browser/common` |
 | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts` | `INotebookEditorModelResolverService` | `vs/workbench/contrib/replNotebook/browser/repl.contribution.ts` | `browser/common` |
 | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts` | `INotebookEditorModelResolverService` | `vs/workbench/contrib/replNotebook/browser/replEditorInput.ts` | `browser/common` |
@@ -2572,6 +2589,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts` | `ISharedWebContentExtractorService` | `vs/workbench/contrib/chat/test/browser/chatImageActions.test.ts` | `browser/common` |
 | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts` | `ISharedWebContentExtractorService` | `vs/workbench/contrib/chat/test/browser/widget/chatArtifactsWidget.test.ts` | `browser/common` |
 | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts` | `ISharedWebContentExtractorService` | `vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `browser/common` |
+| `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts` | `ISharedWebContentExtractorService` | `vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `browser/common` |
 | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts` | `ISharedWebContentExtractorService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `browser/common` |
 | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts` | `ISharedWebContentExtractorService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputCompletions.test.ts` | `browser/common` |
 | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts` | `ISharedWebContentExtractorService` | `vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor.ts` | `browser/common` |
@@ -2810,6 +2828,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts` | `IUriIdentityService` | `vs/workbench/contrib/debug/common/debugModel.ts` | `browser/common` |
 | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts` | `IUriIdentityService` | `vs/workbench/contrib/debug/common/debugSource.ts` | `browser/common` |
 | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts` | `IUriIdentityService` | `vs/workbench/contrib/debug/common/debugStorage.ts` | `browser/common` |
+| `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts` | `IUriIdentityService` | `vs/workbench/contrib/debug/test/browser/breakpoints.test.ts` | `browser/common` |
 | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts` | `IUriIdentityService` | `vs/workbench/contrib/editSessions/browser/editSessions.contribution.ts` | `browser/common` |
 | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts` | `IUriIdentityService` | `vs/workbench/contrib/editSessions/common/workspaceStateSync.ts` | `browser/common` |
 | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts` | `IUriIdentityService` | `vs/workbench/contrib/editSessions/test/browser/editSessions.test.ts` | `browser/common` |
@@ -3813,6 +3832,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/chat/test/browser/widget/chatListWidget.test.ts` | `browser/common` |
 | `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/chat/test/browser/widget/chatPetWidget.test.ts` | `browser/common` |
 | `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatInputNotificationWidget.test.ts` | `browser/common` |
+| `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatInputPart.test.ts` | `browser/common` |
 | `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatSessionArchiveNudge.test.ts` | `browser/common` |
 | `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/chat/test/browser/widget/input/modelPicker/modelPickerTabbedWidget.test.ts` | `browser/common` |
 | `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/codeEditor/browser/accessibility/accessibility.ts` | `browser/common` |
@@ -3837,6 +3857,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/notebook/browser/notebookAccessibilityProvider.ts` | `browser/common` |
 | `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/notebook/browser/services/notebookServiceImpl.ts` | `browser/common` |
 | `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/notebook/browser/view/cellParts/markupCell.ts` | `browser/common` |
+| `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/notebook/test/browser/cellToolbars.test.ts` | `browser/common` |
 | `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/notebook/test/browser/notebookServiceImpl.test.ts` | `browser/common` |
 | `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/preferences/browser/keybindingsEditor.ts` | `browser/common` |
 | `accessibilityService@vs/platform/accessibility/common/accessibility.ts` | `IAccessibilityService` | `vs/workbench/contrib/replNotebook/browser/replEditor.ts` | `browser/common` |
@@ -4174,6 +4195,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `activeLanguageService@vs/workbench/services/localization/common/locale.ts` | `IActiveLanguagePackService` | `vs/workbench/services/remote/common/remoteExtensionsScanner.ts` | `browser/common` |
 | `activityService@vs/workbench/services/activity/common/activity.ts` | `IActivityService` | `vs/workbench/api/test/browser/extHostAuthentication.integrationTest.ts` | `browser/common` |
 | `activityService@vs/workbench/services/activity/common/activity.ts` | `IActivityService` | `vs/workbench/api/test/browser/mainThreadAuthentication.integrationTest.ts` | `browser/common` |
+| `activityService@vs/workbench/services/activity/common/activity.ts` | `IActivityService` | `vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `browser/common` |
 | `activityService@vs/workbench/services/activity/common/activity.ts` | `IActivityService` | `vs/workbench/browser/parts/globalCompositeBar.ts` | `browser/common` |
 | `activityService@vs/workbench/services/activity/common/activity.ts` | `IActivityService` | `vs/workbench/browser/parts/paneCompositeBar.ts` | `browser/common` |
 | `activityService@vs/workbench/services/activity/common/activity.ts` | `IActivityService` | `vs/workbench/browser/parts/views/treeView.ts` | `browser/common` |
@@ -4349,7 +4371,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `agentEditAttributionService@vs/platform/agentHost/common/fileEditAttribution.ts` | `IAgentEditAttributionService` | `vs/platform/agentHost/test/node/claudeSdkMessageRouter.test.ts` | `node` |
 | `agentEditAttributionService@vs/platform/agentHost/common/fileEditAttribution.ts` | `IAgentEditAttributionService` | `vs/platform/agentHost/test/node/copilotAgentSession.test.ts` | `node` |
 | `agentEditAttributionService@vs/platform/agentHost/common/fileEditAttribution.ts` | `IAgentEditAttributionService` | `vs/platform/agentHost/test/node/fileEditTracker.test.ts` | `node` |
-| `agentEditorCommentsBridge@vs/workbench/services/agentEditorComments/common/agentEditorComments.ts` | `IAgentEditorCommentsBridge` | `vs/workbench/api/browser/mainThreadAgentEditorComments.ts` | `browser/common` |
+| `agentEditorCommentsBridge@vs/workbench/services/agentEditorComments/common/agentEditorComments.ts` | `IAgentEditorCommentsBridge` | `vs/workbench/api/browser/mainThreadCommentThreadsView.ts` | `browser/common` |
 | `agentEditorCommentsBridge@vs/workbench/services/agentEditorComments/common/agentEditorComments.ts` | `IAgentEditorCommentsBridge` | `vs/workbench/contrib/chat/browser/planReviewFeedback/planReviewFeedbackService.ts` | `browser/common` |
 | `agentEditorCommentsBridge@vs/workbench/services/agentEditorComments/common/agentEditorComments.ts` | `IAgentEditorCommentsBridge` | `vs/workbench/contrib/chat/browser/widget/chatContentParts/chatPlanReviewPart.ts` | `browser/common` |
 | `agentEditorCommentsBridge@vs/workbench/services/agentEditorComments/common/agentEditorComments.ts` | `IAgentEditorCommentsBridge` | `vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatPlanReviewPart.test.ts` | `browser/common` |
@@ -4398,6 +4420,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts` | `IAgentFeedbackService` | `vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackEditorWidget.test.ts` | `browser/common` |
 | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts` | `IAgentFeedbackService` | `vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackEditorWidgetContribution.test.ts` | `browser/common` |
 | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts` | `IAgentFeedbackService` | `vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackInputWidget.fixture.ts` | `browser/common` |
+| `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts` | `IAgentFeedbackService` | `vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackOverviewRulerContribution.test.ts` | `browser/common` |
 | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts` | `IAgentFeedbackService` | `vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackPRReviewSeeder.test.ts` | `browser/common` |
 | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts` | `IAgentFeedbackService` | `vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackPRThreadResolver.test.ts` | `browser/common` |
 | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts` | `IAgentFeedbackService` | `vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackReviewCommands.test.ts` | `browser/common` |
@@ -4812,6 +4835,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts` | `IAgentHostConnectionsService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostEditReview.ts` | `browser/common` |
 | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts` | `IAgentHostConnectionsService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostMcpAppToolsService.ts` | `browser/common` |
 | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts` | `IAgentHostConnectionsService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModeSynchronizer.ts` | `browser/common` |
+| `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts` | `IAgentHostConnectionsService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelGateway.contribution.ts` | `browser/common` |
 | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts` | `IAgentHostConnectionsService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelRouterRegistrar.ts` | `browser/common` |
 | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts` | `IAgentHostConnectionsService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelSourceRegistrar.ts` | `browser/common` |
 | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts` | `IAgentHostConnectionsService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostNewChatActions.ts` | `browser/common` |
@@ -5097,6 +5121,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `agentHostEditorActivityService@vs/workbench/contrib/chat/electron-browser/agentSessions/agentHostEditorActivity.ts` | `IAgentHostEditorActivityService` | `vs/workbench/contrib/chat/test/electron-browser/agentSessionsDraftHandoff.test.ts` | `electron-browser` |
 | `agentHostEditorActivityService@vs/workbench/contrib/chat/electron-browser/agentSessions/agentHostEditorActivity.ts` | `IAgentHostEditorActivityService` | `vs/workbench/contrib/chat/test/electron-browser/agentsWindowInvitation.test.ts` | `electron-browser` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/platform/agentHost/browser/agentHostEnablementService.ts` | `browser/common` |
+| `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/platform/agentHost/electron-browser/localAgentHostService.ts` | `electron-browser` |
+| `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/platform/agentHost/test/electron-browser/localAgentHostService.test.ts` | `electron-browser` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/sessions/contrib/providers/agentHost/test/browser/agentHostModePicker.fixture.ts` | `browser/common` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/sessions/contrib/providers/agentHost/test/browser/mobileChatPhoneInputPresenter.test.ts` | `browser/common` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/browser/actions/developerActions.ts` | `browser/common` |
@@ -5120,6 +5146,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/chat/browser/widgetHosts/editor/chatEditorInput.ts` | `browser/common` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatViewPane.ts` | `browser/common` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/chat/common/constants.ts` | `browser/common` |
+| `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl.ts` | `browser/common` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/chat/test/browser/actions/chatMoveActions.test.ts` | `browser/common` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHost/agentHostChatMoveEditors.test.ts` | `browser/common` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHost/agentHostNewChatActions.test.ts` | `browser/common` |
@@ -5142,6 +5169,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/chat/test/browser/widget/input/sessionTargetPickerActionItem.test.ts` | `browser/common` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/chat/test/browser/widgetHosts/editor/chatEditorInput.test.ts` | `browser/common` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/chat/test/common/constants.test.ts` | `browser/common` |
+| `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/chat/test/common/plugins/copilotCliAgentPluginDiscovery.test.ts` | `browser/common` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/chat/test/electron-browser/agentsWindowInvitation.test.ts` | `electron-browser` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/inlineChat/browser/inlineChatSessionService.ts` | `browser/common` |
 | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts` | `IAgentHostEnablementService` | `vs/workbench/contrib/inlineChat/test/browser/inlineChatSessionService.test.ts` | `browser/common` |
@@ -6229,6 +6257,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts` | `ITestService` | `vs/sessions/sessions.common.main.ts` | `browser/common` |
 | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts` | `ITestService` | `vs/sessions/sessions.core.main.ts` | `browser/common` |
 | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts` | `ITestService` | `vs/workbench/api/browser/mainThreadTesting.ts` | `browser/common` |
+| `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts` | `ITestService` | `vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `browser/common` |
 | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts` | `ITestService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostActiveClientService.ts` | `browser/common` |
 | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts` | `ITestService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHostClientTools.test.ts` | `browser/common` |
 | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts` | `ITestService` | `vs/workbench/contrib/chat/test/common/promptSyntax/utils/mock.test.ts` | `browser/common` |
@@ -6657,6 +6686,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts` | `IAgentSessionsService` | `vs/workbench/contrib/chat/test/browser/remoteAgentHost/editorCloudSandboxContribution.test.ts` | `browser/common` |
 | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts` | `IAgentSessionsService` | `vs/workbench/contrib/chat/test/browser/voiceClient/voiceSessionController.test.ts` | `browser/common` |
 | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts` | `IAgentSessionsService` | `vs/workbench/contrib/chat/test/browser/voiceClient/voiceToolDispatchService.test.ts` | `browser/common` |
+| `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts` | `IAgentSessionsService` | `vs/workbench/contrib/chat/test/browser/widgetHosts/viewPane/chatViewTitleControl.test.ts` | `browser/common` |
 | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts` | `IAgentSessionsService` | `vs/workbench/contrib/chat/test/electron-browser/agentSessionsDraftHandoff.test.ts` | `electron-browser` |
 | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts` | `IAgentSessionsService` | `vs/workbench/contrib/chat/test/electron-browser/agentsWindowInvitation.test.ts` | `electron-browser` |
 | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts` | `IAgentSessionsService` | `vs/workbench/contrib/sessions/browser/views/sessionsListRenderers.ts` | `browser/common` |
@@ -6893,6 +6923,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts` | `IAiEditTelemetryService` | `vs/workbench/contrib/chat/browser/widget/chatContentParts/chatMarkdownContentPart.ts` | `browser/common` |
 | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts` | `IAiEditTelemetryService` | `vs/workbench/contrib/chat/test/browser/actions/chatCodeblockActions.test.ts` | `browser/common` |
 | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts` | `IAiEditTelemetryService` | `vs/workbench/contrib/chat/test/browser/agentHost/agentHostEditReview.test.ts` | `browser/common` |
+| `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts` | `IAiEditTelemetryService` | `vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingService.test.ts` | `browser/common` |
 | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts` | `IAiEditTelemetryService` | `vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatMarkdownContentPart.test.ts` | `browser/common` |
 | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts` | `IAiEditTelemetryService` | `vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatTerminalToolProgressPart.test.ts` | `browser/common` |
 | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts` | `IAiEditTelemetryService` | `vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `browser/common` |
@@ -7260,6 +7291,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts` | `IChangesViewService` | `vs/workbench/contrib/sessionChanges/browser/sessionChangesService.ts` | `browser/common` |
 | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts` | `IChangesViewService` | `vs/workbench/contrib/sessionChanges/test/browser/changesMultiDiffSourceResolver.test.ts` | `browser/common` |
 | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts` | `IChangesViewService` | `vs/workbench/contrib/sessionChanges/test/browser/changesRepositoryPicker.test.ts` | `browser/common` |
+| `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts` | `IChangesViewService` | `vs/workbench/contrib/sessionChanges/test/browser/changesViewPane.test.ts` | `browser/common` |
 | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts` | `IChangesViewService` | `vs/workbench/contrib/sessions/browser/editorWindow/editorWindowSessions.contribution.ts` | `browser/common` |
 | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts` | `IChangesViewService` | `vs/workbench/test/browser/componentFixtures/sessions/changesRepositoryPicker.fixture.ts` | `browser/common` |
 | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts` | `IChangesViewService` | `vs/workbench/test/browser/componentFixtures/sessions/changesView.fixture.ts` | `browser/common` |
@@ -7338,6 +7370,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts` | `IChatAgentService` | `vs/workbench/contrib/chat/test/browser/widget/chatListWidget.test.ts` | `browser/common` |
 | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts` | `IChatAgentService` | `vs/workbench/contrib/chat/test/browser/widget/chatLiveResponseStats.test.ts` | `browser/common` |
 | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts` | `IChatAgentService` | `vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `browser/common` |
+| `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts` | `IChatAgentService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `browser/common` |
 | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts` | `IChatAgentService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputCompletions.test.ts` | `browser/common` |
 | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts` | `IChatAgentService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputEditorContrib.test.ts` | `browser/common` |
 | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts` | `IChatAgentService` | `vs/workbench/contrib/chat/test/browser/widget/input/modePickerActionItem.test.ts` | `browser/common` |
@@ -8114,12 +8147,15 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/sessions/contrib/sessions/test/browser/sessionsList.test.ts` | `browser/common` |
 | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/sessions/contrib/sessions/test/browser/sessionsListFixtureUtils.ts` | `browser/common` |
 | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/sessions/contrib/sessions/test/browser/sessionsListTestUtils.ts` | `browser/common` |
+| `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/sessions/contrib/sessions/test/browser/sessionsWindowNotifier.test.ts` | `browser/common` |
 | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostNextActionPrediction.ts` | `browser/common` |
 | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/workbench/contrib/chat/browser/agentSessions/agentSessionsViewer.ts` | `browser/common` |
 | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/workbench/contrib/chat/browser/chat.shared.contribution.ts` | `browser/common` |
+| `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/workbench/contrib/chat/browser/chatWindowNotifier.ts` | `browser/common` |
 | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/workbench/contrib/chat/browser/sessionObserver/chatSessionAttentionService.ts` | `browser/common` |
 | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHost/agentHostNextActionPrediction.test.ts` | `browser/common` |
 | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentSessionsRenderer.test.ts` | `browser/common` |
+| `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/workbench/contrib/chat/test/browser/chatWindowNotifier.test.ts` | `browser/common` |
 | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/workbench/contrib/sessions/browser/views/sessionsListRenderers.ts` | `browser/common` |
 | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/workbench/test/browser/componentFixtures/sessions/agentSessionsViewer.fixture.ts` | `browser/common` |
 | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSessionAttentionService` | `vs/workbench/test/browser/componentFixtures/sessions/blockedSessionsList.fixture.ts` | `browser/common` |
@@ -8402,6 +8438,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSuggestedRequestService` | `vs/workbench/contrib/chat/browser/actions/chatQueueActions.ts` | `browser/common` |
 | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSuggestedRequestService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostNextActionPrediction.ts` | `browser/common` |
 | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSuggestedRequestService` | `vs/workbench/contrib/chat/browser/chat.shared.contribution.ts` | `browser/common` |
+| `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSuggestedRequestService` | `vs/workbench/contrib/chat/browser/sessionObserver/chatInputSuggestionService.ts` | `browser/common` |
 | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSuggestedRequestService` | `vs/workbench/contrib/chat/browser/sessionObserver/chatSuggestedRequestService.ts` | `browser/common` |
 | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSuggestedRequestService` | `vs/workbench/contrib/chat/browser/widget/chatWidget.ts` | `browser/common` |
 | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts` | `IChatSuggestedRequestService` | `vs/workbench/contrib/chat/common/model/chatViewModel.ts` | `browser/common` |
@@ -8585,6 +8622,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/sessions/contrib/chat/browser/activeSessionChatRevealer.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/sessions/contrib/chat/browser/branchChatSessionAction.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/sessions/contrib/chat/browser/chatFolders.contribution.ts` | `browser/common` |
+| `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/sessions/contrib/chat/browser/promptTimelineLayoutEdgeTabs.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/sessions/contrib/chat/browser/runScriptAction.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/sessions/contrib/chat/browser/sharedChatInputComposer.contribution.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/sessions/contrib/chat/browser/sideChatProvider.contribution.ts` | `browser/common` |
@@ -8816,6 +8854,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingActions.test.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingCodeEditorIntegration.test.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/contrib/chat/test/browser/chatImageCarouselService.test.ts` | `browser/common` |
+| `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/contrib/chat/test/browser/chatManagement/modelRoutersWidget.test.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/contrib/chat/test/browser/chatPetColors.test.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/contrib/chat/test/browser/chatQuick.test.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/contrib/chat/test/browser/chatSessions/chatSessionsService.test.ts` | `browser/common` |
@@ -8927,6 +8966,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/test/browser/componentFixtures/chat/chatTerminalFullOutput.fixture.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/test/browser/componentFixtures/chat/chatWidget.fixture.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/test/browser/componentFixtures/chat/chatWorkPresentation.fixture.ts` | `browser/common` |
+| `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/test/browser/componentFixtures/sessions/aiCustomizationManagementEditor.fixture.ts` | `browser/common` |
 | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts` | `IChatWidgetService` | `vs/workbench/test/browser/workbenchTestServices.ts` | `browser/common` |
@@ -9319,6 +9359,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `codeEditorService@vs/editor/browser/services/codeEditorService.ts` | `ICodeEditorService` | `vs/workbench/contrib/chat/test/browser/attachments/chatVariables.test.ts` | `browser/common` |
 | `codeEditorService@vs/editor/browser/services/codeEditorService.ts` | `ICodeEditorService` | `vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatQuestionCarouselPart.test.ts` | `browser/common` |
 | `codeEditorService@vs/editor/browser/services/codeEditorService.ts` | `ICodeEditorService` | `vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `browser/common` |
+| `codeEditorService@vs/editor/browser/services/codeEditorService.ts` | `ICodeEditorService` | `vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `browser/common` |
 | `codeEditorService@vs/editor/browser/services/codeEditorService.ts` | `ICodeEditorService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputCompletions.test.ts` | `browser/common` |
 | `codeEditorService@vs/editor/browser/services/codeEditorService.ts` | `ICodeEditorService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputEditorContrib.test.ts` | `browser/common` |
 | `codeEditorService@vs/editor/browser/services/codeEditorService.ts` | `ICodeEditorService` | `vs/workbench/contrib/codeEditor/browser/accessibility/accessibility.ts` | `browser/common` |
@@ -9514,6 +9555,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/platform/keybinding/test/common/abstractKeybindingService.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/platform/keybinding/test/common/keybindingsTestUtils.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/platform/quickinput/browser/commandsQuickAccess.ts` | `browser/common` |
+| `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/browser/layoutEdgeTabs.contribution.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/browser/notificationsActivityBar.contribution.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/browser/parts/mobile/mobileTitlebarPart.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/browser/sessionsSetUpService.ts` | `browser/common` |
@@ -9575,6 +9617,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/contrib/getStarted/test/browser/getStartedChecklistService.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/contrib/getStarted/test/browser/getStartedTourRunner.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/contrib/github/browser/createSessionFromPullRequestAction.ts` | `browser/common` |
+| `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/contrib/github/test/browser/pullRequestPicker.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/contrib/mobile/browser/mobile.contribution.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/contrib/mobile/browser/mobileAutomationsView.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/contrib/mobile/browser/mobileChatEditPresenter.ts` | `browser/common` |
@@ -9626,6 +9669,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/test/browser/chatGroupsView.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/test/browser/desktopEditorPart.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/test/browser/emptyEditorGroupAddTab.fixture.ts` | `browser/common` |
+| `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/test/browser/mobileTitlebarPart.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/test/browser/parts/panelPart.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/sessions/test/browser/sessionActivityBar.test.ts` | `browser/common` |
@@ -9640,6 +9684,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/api/test/browser/extHostApiCommands.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/api/test/browser/extHostMessagerService.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/api/test/browser/mainThreadCommands.test.ts` | `browser/common` |
+| `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/api/test/browser/mainThreadProgress.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/browser/actions/developerActions.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/browser/actions/helpActions.ts` | `browser/common` |
@@ -9865,6 +9910,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingCodeEditorIntegration.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingService.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/chatImageCarouselService.test.ts` | `browser/common` |
+| `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/chatManagement/modelRoutersWidget.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/chatPetAchievementsContribution.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/chatPetAchievementsEditor.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/chatPetColors.test.ts` | `browser/common` |
@@ -9907,6 +9953,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatInputTipPresenter.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatSessionWorkingSet.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/widget/input/delegationSessionPickerActionItem.test.ts` | `browser/common` |
+| `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/widget/input/modePickerActionItem.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/widget/input/modelPicker/modelPickerActionItem.test.ts` | `browser/common` |
 | `commandService@vs/platform/commands/common/commands.ts` | `ICommandService` | `vs/workbench/contrib/chat/test/browser/widget/input/modelPicker/modelPickerLocalModelItems.test.ts` | `browser/common` |
@@ -10211,6 +10258,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/browser/commentThreadRangeDecorator.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/browser/commentThreadWidget.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/browser/commentThreadZoneWidget.ts` | `browser/common` |
+| `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/browser/commentThreadsView.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/browser/comments.contribution.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/browser/commentsAccessibleView.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/browser/commentsController.ts` | `browser/common` |
@@ -10220,11 +10268,14 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/test/browser/commentNode.test.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/test/browser/commentReply.test.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/test/browser/commentThreadFloatingWidget.test.ts` | `browser/common` |
+| `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/test/browser/commentThreadsView.test.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/test/browser/commentsController.test.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/comments/test/browser/commentsView.test.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/notebook/browser/view/cellParts/cellComments.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/notebook/test/browser/notebookEditorWidgetWarmup.test.ts` | `browser/common` |
+| `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/sessions/browser/agentFeedback/agentEditorCommentsProvider.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/sessions/browser/agentFeedback/agentFeedbackWorkbenchComments.ts` | `browser/common` |
+| `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/sessions/test/browser/agentFeedback/agentEditorCommentsProvider.test.ts` | `browser/common` |
 | `commentService@vs/workbench/contrib/comments/browser/commentService.ts` | `ICommentService` | `vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackWorkbenchComments.test.ts` | `browser/common` |
 | `computerUseSetupService@vs/workbench/contrib/chat/browser/agentSessions/agentHost/computerUseSetup.ts` | `IComputerUseSetupService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts` | `browser/common` |
 | `computerUseSetupService@vs/workbench/contrib/chat/browser/agentSessions/agentHost/computerUseSetup.ts` | `IComputerUseSetupService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/computerUseSetup.contribution.ts` | `browser/common` |
@@ -10478,6 +10529,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/server/node/remoteTerminalChannel.ts` | `node` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/server/node/serverServices.ts` | `node` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/browser/layoutActions.ts` | `browser/common` |
+| `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/browser/layoutEdgeTabs.contribution.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/browser/parts/applicationMenu.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/browser/parts/auxiliaryBarPart.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/browser/parts/desktopEditorPart.ts` | `browser/common` |
@@ -10526,6 +10578,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/chat/browser/chat.contribution.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/chat/browser/chatBackgroundTool.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/chat/browser/getThemeColorsTool.ts` | `browser/common` |
+| `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/chat/browser/promptTimelineLayoutEdgeTabs.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/chat/browser/screenshotWindowTool.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/chat/browser/sessionsChatAccessibilityHelp.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/chat/browser/voiceBridge.contribution.ts` | `browser/common` |
@@ -10577,6 +10630,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/getStarted/test/browser/getStartedChecklistWidget.test.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/layout/browser/baseSessionLayoutController.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/layout/browser/desktop/desktopDetailPanelCoordinator.ts` | `browser/common` |
+| `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/layout/browser/layoutEdgeTabsWebviewPointer.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/layout/browser/sessions.layout.contribution.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/layout/test/browser/desktopLayoutController.test.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/contrib/layout/test/browser/layoutControllerTestUtils.ts` | `browser/common` |
@@ -10690,6 +10744,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/services/sessions/test/browser/sessionsManagementService.test.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/test/browser/chatGroupsView.test.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/test/browser/desktopEditorPart.test.ts` | `browser/common` |
+| `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/test/browser/mobileTitlebarPart.test.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/test/browser/sessionActivityBar.test.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/sessions/test/browser/sessionViewTestUtils.ts` | `browser/common` |
@@ -10835,6 +10890,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostLocalModelSupport.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostMcpServerMigrationProvider.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostMcpServerSupportScope.ts` | `browser/common` |
+| `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelGateway.contribution.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelRouterRegistrar.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelSourceRegistrar.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostNewWorktreeToggle.ts` | `browser/common` |
@@ -11858,6 +11914,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/terminalContrib/suggest/test/browser/terminalCompletionService.test.ts` | `browser/common` |
+| `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/terminalContrib/suggest/test/browser/terminalSuggestAddon.test.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/terminalContrib/telemetry/browser/terminalProfileConfigurationTelemetry.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/terminalContrib/telemetry/browser/terminalTelemetry.ts` | `browser/common` |
 | `configurationService@vs/platform/configuration/common/configuration.ts` | `IConfigurationService` | `vs/workbench/contrib/terminalContrib/typeAhead/browser/terminal.typeAhead.contribution.ts` | `browser/common` |
@@ -12301,6 +12358,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/contrib/providers/agentHost/test/browser/mobileChatPhoneInputPresenter.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/contrib/providers/copilotChatSessions/test/browser/copilotChatSessionsProvider.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/contrib/providers/remoteAgentHost/browser/connectionDiagnostics.contribution.ts` | `browser/common` |
+| `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/contrib/providers/remoteAgentHost/browser/createDevContainerTool.ts` | `browser/common` |
+| `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/contrib/providers/remoteAgentHost/electron-browser/devContainerAgentHostConnector.contribution.ts` | `electron-browser` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/contrib/providers/remoteAgentHost/test/browser/connectionDiagnosticsReport.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/contrib/providers/remoteAgentHost/test/browser/hostFilter.contribution.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/contrib/search/test/browser/searchEditor.fixture.ts` | `browser/common` |
@@ -12335,6 +12394,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/test/browser/chatGroupsView.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/test/browser/desktopEditorPart.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/test/browser/emptyEditorGroupAddTab.fixture.ts` | `browser/common` |
+| `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/test/browser/mainWindowSessionHost.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/test/browser/mobileTitlebarPart.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/sessions/test/browser/parts/panelPart.test.ts` | `browser/common` |
@@ -12438,6 +12498,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostExistingSessionHarnessPickerEnablement.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostFolderPickerActionItem.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostManagedPluginRetry.ts` | `browser/common` |
+| `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelGateway.contribution.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelSourceRegistrar.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSignedOutModelsNotification.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostWindowFolder.ts` | `browser/common` |
@@ -12661,6 +12722,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/comments/browser/commentThreadHeader.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/comments/browser/commentThreadWidget.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/comments/browser/commentThreadZoneWidget.ts` | `browser/common` |
+| `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/comments/browser/commentThreadsView.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/comments/browser/commentsAccessibleView.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/comments/browser/commentsController.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/comments/browser/commentsTreeViewer.ts` | `browser/common` |
@@ -12884,6 +12946,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/sessionChanges/browser/sessionActionsHost.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/sessionChanges/browser/sessionChangesEditor.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/sessionChanges/test/browser/changesRepositoryPicker.test.ts` | `browser/common` |
+| `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/sessionChanges/test/browser/changesViewPane.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/sessionChanges/test/browser/changesViewService.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/sessions/browser/agentFeedback/agentFeedbackEditorActions.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/sessions/browser/agentFeedback/agentFeedbackEditorCommentButton.ts` | `browser/common` |
@@ -13057,6 +13120,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/webviewPanel/browser/webviewEditor.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/webviewView/browser/webviewViewPane.ts` | `browser/common` |
+| `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/webviewView/test/browser/webviewViewPane.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedAccessibleView.ts` | `browser/common` |
@@ -13124,7 +13188,6 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/componentFixtures/sessions/changesRepositoryPicker.fixture.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/contextkeys.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/managementModal/managementModal.test.ts` | `browser/common` |
-| `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/parts/auxiliaryBarPart.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/parts/auxiliaryBarTestUtils.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/parts/editor/diffEditorCommandsService.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/parts/editor/editorGroupWatermark.test.ts` | `browser/common` |
@@ -13134,6 +13197,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/parts/sessions/emptyEditorGroupAddTab.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/parts/titlebar/menubarControl.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/parts/titlebar/titlebarPart.test.ts` | `browser/common` |
+| `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/parts/views/viewPaneContainer.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/quickAccess.test.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/browser/workbenchTestServices.ts` | `browser/common` |
 | `contextKeyService@vs/platform/contextkey/common/contextkey.ts` | `IContextKeyService` | `vs/workbench/test/electron-browser/workbenchTestServices.ts` | `electron-browser` |
@@ -13215,6 +13279,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `contextMenuService@vs/platform/contextview/browser/contextView.ts` | `IContextMenuService` | `vs/sessions/sessions.core.web.main.ts` | `browser/common` |
 | `contextMenuService@vs/platform/contextview/browser/contextView.ts` | `IContextMenuService` | `vs/sessions/sessions.web.main.ts` | `browser/common` |
 | `contextMenuService@vs/platform/contextview/browser/contextView.ts` | `IContextMenuService` | `vs/sessions/test/browser/chatCompositeBar.test.ts` | `browser/common` |
+| `contextMenuService@vs/platform/contextview/browser/contextView.ts` | `IContextMenuService` | `vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `browser/common` |
 | `contextMenuService@vs/platform/contextview/browser/contextView.ts` | `IContextMenuService` | `vs/sessions/test/browser/sessionActivityBar.test.ts` | `browser/common` |
 | `contextMenuService@vs/platform/contextview/browser/contextView.ts` | `IContextMenuService` | `vs/sessions/test/browser/sessionsListSidePaneLink.test.ts` | `browser/common` |
 | `contextMenuService@vs/platform/contextview/browser/contextView.ts` | `IContextMenuService` | `vs/workbench/browser/actions/textInputActions.ts` | `browser/common` |
@@ -13784,6 +13849,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `contextService@vs/platform/workspace/common/workspace.ts` | `IWorkspaceContextService` | `vs/workbench/contrib/mcp/test/common/mcpResourceFilesystem.test.ts` | `browser/common` |
 | `contextService@vs/platform/workspace/common/workspace.ts` | `IWorkspaceContextService` | `vs/workbench/contrib/mcp/test/common/mcpService.test.ts` | `browser/common` |
 | `contextService@vs/platform/workspace/common/workspace.ts` | `IWorkspaceContextService` | `vs/workbench/contrib/mcp/test/common/workspaceDotMcpDiscovery.test.ts` | `browser/common` |
+| `contextService@vs/platform/workspace/common/workspace.ts` | `IWorkspaceContextService` | `vs/workbench/contrib/multiDiffEditor/browser/multiDiffDocumentSource.ts` | `browser/common` |
 | `contextService@vs/platform/workspace/common/workspace.ts` | `IWorkspaceContextService` | `vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorFileList.ts` | `browser/common` |
 | `contextService@vs/platform/workspace/common/workspace.ts` | `IWorkspaceContextService` | `vs/workbench/contrib/multiDiffEditor/test/browser/multiDiffEditorWithFileList.test.ts` | `browser/common` |
 | `contextService@vs/platform/workspace/common/workspace.ts` | `IWorkspaceContextService` | `vs/workbench/contrib/notebook/browser/view/renderers/backLayerWebView.ts` | `browser/common` |
@@ -14178,6 +14244,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/browser/componentFixtures/chat/chatArtifacts.fixture.ts` | `browser/common` |
 | `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/browser/componentFixtures/chat/chatProgressContentPart.fixture.ts` | `browser/common` |
 | `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/browser/componentFixtures/chat/mcpServerInstallForm.fixture.ts` | `browser/common` |
+| `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `browser/common` |
 | `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/browser/componentFixtures/chat/promptFilePickers.fixture.ts` | `browser/common` |
 | `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/browser/componentFixtures/chat/renderChatInput.ts` | `browser/common` |
 | `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/browser/componentFixtures/chat/tabbedModelPicker.fixture.ts` | `browser/common` |
@@ -14193,6 +14260,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/browser/parts/editor/breadcrumbsControl.test.ts` | `browser/common` |
 | `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/browser/parts/editor/multiEditorTabsControl.test.ts` | `browser/common` |
 | `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/browser/parts/views/inlineEditInputBox.test.ts` | `browser/common` |
+| `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/browser/parts/views/viewPaneContainer.test.ts` | `browser/common` |
 | `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/browser/workbenchTestServices.ts` | `browser/common` |
 | `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/test/electron-browser/parts/views/inlineEditInputBox.test.ts` | `electron-browser` |
 | `contextViewService@vs/platform/contextview/browser/contextView.ts` | `IContextViewService` | `vs/workbench/workbench.common.main.ts` | `browser/common` |
@@ -14338,6 +14406,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `customEndpointTelemetryService@vs/platform/telemetry/common/telemetry.ts` | `ICustomEndpointTelemetryService` | `vs/platform/telemetry/node/customEndpointTelemetryService.ts` | `node` |
 | `customEndpointTelemetryService@vs/platform/telemetry/common/telemetry.ts` | `ICustomEndpointTelemetryService` | `vs/sessions/sessions.core.web.main.ts` | `browser/common` |
 | `customEndpointTelemetryService@vs/platform/telemetry/common/telemetry.ts` | `ICustomEndpointTelemetryService` | `vs/sessions/sessions.web.main.ts` | `browser/common` |
+| `customEndpointTelemetryService@vs/platform/telemetry/common/telemetry.ts` | `ICustomEndpointTelemetryService` | `vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `browser/common` |
 | `customEndpointTelemetryService@vs/platform/telemetry/common/telemetry.ts` | `ICustomEndpointTelemetryService` | `vs/workbench/contrib/debug/browser/debugSession.ts` | `browser/common` |
 | `customEndpointTelemetryService@vs/platform/telemetry/common/telemetry.ts` | `ICustomEndpointTelemetryService` | `vs/workbench/workbench.web.main.ts` | `browser/common` |
 | `customViewGridPartService@vs/sessions/services/customView/browser/customViewGridPartService.ts` | `ICustomViewGridPartService` | `vs/sessions/browser/parts/customViewGridParts.ts` | `browser/common` |
@@ -14645,7 +14714,10 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `debugService@vs/workbench/contrib/debug/common/debug.ts` | `IDebugService` | `vs/workbench/contrib/debug/common/replAccessibilityAnnouncer.ts` | `browser/common` |
 | `debugService@vs/workbench/contrib/debug/common/debug.ts` | `IDebugService` | `vs/workbench/contrib/debug/test/browser/breakpoints.test.ts` | `browser/common` |
 | `debugService@vs/workbench/contrib/debug/common/debug.ts` | `IDebugService` | `vs/workbench/contrib/debug/test/browser/callStack.test.ts` | `browser/common` |
+| `debugService@vs/workbench/contrib/debug/common/debug.ts` | `IDebugService` | `vs/workbench/contrib/debug/test/browser/callStackView.test.ts` | `browser/common` |
 | `debugService@vs/workbench/contrib/debug/common/debug.ts` | `IDebugService` | `vs/workbench/contrib/debug/test/browser/debugChatIntegration.test.ts` | `browser/common` |
+| `debugService@vs/workbench/contrib/debug/common/debug.ts` | `IDebugService` | `vs/workbench/contrib/debug/test/browser/debugCommands.test.ts` | `browser/common` |
+| `debugService@vs/workbench/contrib/debug/common/debug.ts` | `IDebugService` | `vs/workbench/contrib/debug/test/browser/debugHover.test.ts` | `browser/common` |
 | `debugService@vs/workbench/contrib/debug/common/debug.ts` | `IDebugService` | `vs/workbench/contrib/debug/test/browser/debugSource.test.ts` | `browser/common` |
 | `debugService@vs/workbench/contrib/debug/common/debug.ts` | `IDebugService` | `vs/workbench/contrib/debug/test/browser/disassemblyView.test.ts` | `browser/common` |
 | `debugService@vs/workbench/contrib/debug/common/debug.ts` | `IDebugService` | `vs/workbench/contrib/debug/test/browser/variablesView.test.ts` | `browser/common` |
@@ -14725,6 +14797,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts` | `IDefaultAccountService` | `vs/workbench/contrib/chat/browser/chatSetup/chatSetupProviders.ts` | `browser/common` |
 | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts` | `IDefaultAccountService` | `vs/workbench/contrib/chat/browser/chatSetup/chatSetupRunner.ts` | `browser/common` |
 | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts` | `IDefaultAccountService` | `vs/workbench/contrib/chat/browser/chatStatus/chatStatusDashboard.ts` | `browser/common` |
+| `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts` | `IDefaultAccountService` | `vs/workbench/contrib/chat/browser/planAwareness/chatPlanWelcome.ts` | `browser/common` |
 | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts` | `IDefaultAccountService` | `vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxApiService.ts` | `browser/common` |
 | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts` | `IDefaultAccountService` | `vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxDraftPreparationService.ts` | `browser/common` |
 | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts` | `IDefaultAccountService` | `vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxRepositoryPicker.ts` | `browser/common` |
@@ -14983,6 +15056,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `dialogService@vs/platform/dialogs/common/dialogs.ts` | `IDialogService` | `vs/workbench/contrib/chat/browser/agentHostCompletionAction.ts` | `browser/common` |
 | `dialogService@vs/platform/dialogs/common/dialogs.ts` | `IDialogService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputPicker.ts` | `browser/common` |
 | `dialogService@vs/platform/dialogs/common/dialogs.ts` | `IDialogService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostCustomizationMarketplaceInstallProvider.ts` | `browser/common` |
+| `dialogService@vs/platform/dialogs/common/dialogs.ts` | `IDialogService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelGateway.contribution.ts` | `browser/common` |
 | `dialogService@vs/platform/dialogs/common/dialogs.ts` | `IDialogService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSandboxNotification.ts` | `browser/common` |
 | `dialogService@vs/platform/dialogs/common/dialogs.ts` | `IDialogService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts` | `browser/common` |
 | `dialogService@vs/platform/dialogs/common/dialogs.ts` | `IDialogService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/applyAgentHostSubmitConfig.ts` | `browser/common` |
@@ -15511,6 +15585,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/customEditor/browser/customEditorInput.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/customEditor/browser/customEditors.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/customEditor/test/browser/customEditorService.test.ts` | `browser/common` |
+| `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/debug/browser/debugEditorActions.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/editTelemetry/browser/helpers/annotatedDocuments.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/extensions/browser/extensionsViewlet.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/externalTerminal/browser/externalTerminal.contribution.ts` | `browser/common` |
@@ -15610,6 +15685,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/webviewPanel/browser/webviewPanel.contribution.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/webviewPanel/test/browser/webviewEditorInputSerializer.test.ts` | `browser/common` |
+| `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/webviewPanel/test/browser/webviewWorkbenchService.test.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/welcomeWalkthrough/browser/walkThroughPart.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/contrib/workspaces/browser/folderLocationWorkingSets.ts` | `browser/common` |
@@ -15654,6 +15730,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/test/browser/contributions.test.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/test/browser/parts/editor/breadcrumbsControl.test.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/test/browser/parts/editor/editor.test.ts` | `browser/common` |
+| `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/test/browser/parts/editor/editorCommands.test.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/test/browser/parts/editor/editorCommandsContext.test.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/test/browser/parts/editor/editorDropTarget.test.ts` | `browser/common` |
 | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts` | `IEditorGroupsService` | `vs/workbench/test/browser/parts/editor/editorPane.test.ts` | `browser/common` |
@@ -15699,6 +15776,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `editorProgressService@vs/platform/progress/common/progress.ts` | `IEditorProgressService` | `vs/workbench/contrib/preferences/browser/settingsEditor2.ts` | `browser/common` |
 | `editorProgressService@vs/platform/progress/common/progress.ts` | `IEditorProgressService` | `vs/workbench/contrib/preferences/test/browser/settingsEditor2.test.ts` | `browser/common` |
 | `editorProgressService@vs/platform/progress/common/progress.ts` | `IEditorProgressService` | `vs/workbench/contrib/searchEditor/browser/searchEditor.ts` | `browser/common` |
+| `editorProgressService@vs/platform/progress/common/progress.ts` | `IEditorProgressService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `browser/common` |
+| `editorProgressService@vs/platform/progress/common/progress.ts` | `IEditorProgressService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `browser/common` |
 | `editorProgressService@vs/platform/progress/common/progress.ts` | `IEditorProgressService` | `vs/workbench/contrib/sessionChanges/browser/sessionChangesEditor.ts` | `browser/common` |
 | `editorProgressService@vs/platform/progress/common/progress.ts` | `IEditorProgressService` | `vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditor.ts` | `browser/common` |
 | `editorProgressService@vs/platform/progress/common/progress.ts` | `IEditorProgressService` | `vs/workbench/test/browser/componentFixtures/editor/diffEditor.fixture.ts` | `browser/common` |
@@ -16125,6 +16204,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/debug/common/debugUtils.ts` | `browser/common` |
 | `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/debug/common/loadedScriptsPicker.ts` | `browser/common` |
 | `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/debug/test/browser/disassemblyView.test.ts` | `browser/common` |
+| `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/debug/test/browser/linkDetector.test.ts` | `browser/common` |
 | `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/editSessions/browser/editSessions.contribution.ts` | `browser/common` |
 | `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/editSessions/test/browser/editSessions.test.ts` | `browser/common` |
 | `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/editTelemetry/browser/telemetry/editSourceTrackingFeature.ts` | `browser/common` |
@@ -16407,6 +16487,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/webviewPanel/browser/webviewPanel.contribution.ts` | `browser/common` |
 | `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.ts` | `browser/common` |
 | `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/webviewPanel/test/browser/webviewEditorInputSerializer.test.ts` | `browser/common` |
+| `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/webviewPanel/test/browser/webviewWorkbenchService.test.ts` | `browser/common` |
 | `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts` | `browser/common` |
 | `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedAccessibleView.ts` | `browser/common` |
 | `editorService@vs/workbench/services/editor/common/editorService.ts` | `IEditorService` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedService.ts` | `browser/common` |
@@ -16608,6 +16689,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `encryptionMainService@vs/platform/encryption/common/encryptionService.ts` | `IEncryptionMainService` | `vs/platform/native/electron-main/auth.ts` | `electron-main` |
 | `encryptionService@vs/platform/encryption/common/encryptionService.ts` | `IEncryptionService` | `vs/platform/secrets/common/secrets.ts` | `browser/common` |
 | `encryptionService@vs/platform/encryption/common/encryptionService.ts` | `IEncryptionService` | `vs/platform/secrets/test/common/secrets.test.ts` | `browser/common` |
+| `encryptionService@vs/platform/encryption/common/encryptionService.ts` | `IEncryptionService` | `vs/platform/storage/test/electron-main/storageMainService.test.ts` | `electron-main` |
 | `encryptionService@vs/platform/encryption/common/encryptionService.ts` | `IEncryptionService` | `vs/workbench/browser/web.main.ts` | `browser/common` |
 | `encryptionService@vs/platform/encryption/common/encryptionService.ts` | `IEncryptionService` | `vs/workbench/services/encryption/browser/encryptionService.ts` | `browser/common` |
 | `encryptionService@vs/platform/encryption/common/encryptionService.ts` | `IEncryptionService` | `vs/workbench/services/encryption/electron-browser/encryptionService.ts` | `electron-browser` |
@@ -16951,6 +17033,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `extensionGalleryService@vs/platform/extensionManagement/common/extensionManagement.ts` | `IExtensionGalleryService` | `vs/workbench/services/userDataProfile/browser/extensionsResource.ts` | `browser/common` |
 | `extensionGalleryService@vs/platform/extensionManagement/common/extensionManagement.ts` | `IExtensionGalleryService` | `vs/workbench/services/userDataSync/browser/userDataSyncInit.ts` | `browser/common` |
 | `extensionHostDebugService@vs/platform/debug/common/extensionHostDebug.ts` | `IExtensionHostDebugService` | `vs/platform/debug/common/extensionHostDebugIpc.ts` | `browser/common` |
+| `extensionHostDebugService@vs/platform/debug/common/extensionHostDebug.ts` | `IExtensionHostDebugService` | `vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `browser/common` |
 | `extensionHostDebugService@vs/platform/debug/common/extensionHostDebug.ts` | `IExtensionHostDebugService` | `vs/workbench/contrib/debug/browser/debugCommands.ts` | `browser/common` |
 | `extensionHostDebugService@vs/platform/debug/common/extensionHostDebug.ts` | `IExtensionHostDebugService` | `vs/workbench/contrib/debug/browser/debugService.ts` | `browser/common` |
 | `extensionHostDebugService@vs/platform/debug/common/extensionHostDebug.ts` | `IExtensionHostDebugService` | `vs/workbench/contrib/debug/browser/extensionHostDebugService.ts` | `browser/common` |
@@ -16972,6 +17055,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `extensionHostStatusService@vs/server/node/extensionHostStatusService.ts` | `IExtensionHostStatusService` | `vs/server/node/remoteAgentEnvironmentImpl.ts` | `node` |
 | `extensionHostStatusService@vs/server/node/extensionHostStatusService.ts` | `IExtensionHostStatusService` | `vs/server/node/serverServices.ts` | `node` |
 | `extensionLockMainService@vs/platform/extensions/electron-main/extensionLockMainService.ts` | `IExtensionLockMainService` | `vs/code/electron-main/app.ts` | `electron-main` |
+| `extensionLockService@vs/platform/extensions/common/extensionLock.ts` | `IExtensionLockService` | `vs/platform/storage/test/electron-main/storageMainService.test.ts` | `electron-main` |
 | `extensionLockService@vs/platform/extensions/common/extensionLock.ts` | `IExtensionLockService` | `vs/workbench/api/browser/mainThreadExtensionLocks.ts` | `browser/common` |
 | `extensionLockService@vs/platform/extensions/common/extensionLock.ts` | `IExtensionLockService` | `vs/workbench/api/browser/mainThreadExtensionService.ts` | `browser/common` |
 | `extensionLockService@vs/platform/extensions/common/extensionLock.ts` | `IExtensionLockService` | `vs/workbench/api/test/browser/extensionLocks.test.ts` | `browser/common` |
@@ -17969,6 +18053,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/api/browser/mainThreadDocumentsAndEditors.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/api/browser/mainThreadFileSystem.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/api/browser/mainThreadFileSystemEventService.ts` | `browser/common` |
+| `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/api/browser/mainThreadLanguageModelTools.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/api/browser/mainThreadLocalization.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/api/browser/mainThreadWorkspace.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/api/test/browser/mainThreadBulkEdits.test.ts` | `browser/common` |
@@ -18183,6 +18268,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatWorkPresentationPart.test.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/chat/test/browser/widget/chatListWidget.test.ts` | `browser/common` |
+| `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatInputModeValidation.test.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputCompletions.test.ts` | `browser/common` |
@@ -18213,6 +18299,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/debug/browser/debugService.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/debug/browser/extensionHostDebugService.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/debug/browser/linkDetector.ts` | `browser/common` |
+| `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/debug/test/browser/linkDetector.test.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/editSessions/browser/editSessions.contribution.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/editSessions/browser/editSessionsStorageService.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/editSessions/browser/editSessionsViews.ts` | `browser/common` |
@@ -18312,6 +18399,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/mergeEditor/electron-browser/devCommands.ts` | `electron-browser` |
+| `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/multiDiffEditor/browser/multiDiffDocumentSource.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/notebook/browser/controller/cellOutputActions.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/contrib/notebook/browser/notebookEditor.ts` | `browser/common` |
@@ -18549,6 +18637,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/test/browser/componentFixtures/chat/chatRendering.fixture.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/test/browser/componentFixtures/chat/chatWidget.fixture.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/test/browser/componentFixtures/chat/chatWorkPresentation.fixture.ts` | `browser/common` |
+| `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/test/browser/componentFixtures/chat/promptFilePickers.fixture.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | `browser/common` |
 | `fileService@vs/platform/files/common/files.ts` | `IFileService` | `vs/workbench/test/browser/componentFixtures/imageCarousel.fixture.ts` | `browser/common` |
@@ -18778,6 +18867,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `gitHubService@vs/platform/github/common/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/github/test/browser/githubContribution.test.ts` | `browser/common` |
 | `gitHubService@vs/platform/github/common/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/github/test/browser/pullRequestActions.test.ts` | `browser/common` |
 | `gitHubService@vs/platform/github/common/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/github/test/browser/pullRequestChangesMultiDiffSourceResolver.test.ts` | `browser/common` |
+| `gitHubService@vs/platform/github/common/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/github/test/browser/pullRequestPicker.test.ts` | `browser/common` |
 | `gitHubService@vs/platform/github/common/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/layout/browser/desktop/desktopDetailPanelCoordinator.ts` | `browser/common` |
 | `gitHubService@vs/platform/github/common/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/layout/test/browser/layoutControllerTestUtils.ts` | `browser/common` |
 | `gitHubService@vs/platform/github/common/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/onboardingTours/browser/newSessionViewV3Prompt.ts` | `browser/common` |
@@ -18984,6 +19074,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `hostService@vs/workbench/services/host/browser/host.ts` | `IHostService` | `vs/workbench/contrib/chat/test/browser/sessionObserver/sessionObserver.test.ts` | `browser/common` |
 | `hostService@vs/workbench/services/host/browser/host.ts` | `IHostService` | `vs/workbench/contrib/chat/test/browser/widget/chatPetWidget.test.ts` | `browser/common` |
 | `hostService@vs/workbench/services/host/browser/host.ts` | `IHostService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatInputModeValidation.test.ts` | `browser/common` |
+| `hostService@vs/workbench/services/host/browser/host.ts` | `IHostService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `browser/common` |
 | `hostService@vs/workbench/services/host/browser/host.ts` | `IHostService` | `vs/workbench/contrib/chat/test/electron-browser/agentsWindowInvitation.test.ts` | `electron-browser` |
 | `hostService@vs/workbench/services/host/browser/host.ts` | `IHostService` | `vs/workbench/contrib/chatWindow/browser/chatWindowService.ts` | `browser/common` |
 | `hostService@vs/workbench/services/host/browser/host.ts` | `IHostService` | `vs/workbench/contrib/codeEditor/browser/saveParticipants.ts` | `browser/common` |
@@ -19791,6 +19882,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/server/node/remoteExtensionHostAgentServer.ts` | `node` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/server/node/serverServices.ts` | `node` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/sessions/browser/actions/vscodeActions.ts` | `browser/common` |
+| `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/sessions/browser/layoutEdgeTabs.contribution.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/sessions/browser/mobile/mobileWorkbench.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/sessions/browser/notificationsActivityBar.contribution.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/sessions/browser/paneCompositePartService.ts` | `browser/common` |
@@ -19939,6 +20031,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/api/browser/mainThreadCLICommands.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/api/browser/mainThreadChatAgents2.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/api/browser/mainThreadChatSessions.ts` | `browser/common` |
+| `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/api/browser/mainThreadCommentThreadsView.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/api/browser/mainThreadComments.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/api/browser/mainThreadCustomEditors.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/api/browser/mainThreadEditSessionIdentityParticipant.ts` | `browser/common` |
@@ -20389,6 +20482,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/comments/browser/commentThreadHeader.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/comments/browser/commentThreadWidget.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/comments/browser/commentThreadZoneWidget.ts` | `browser/common` |
+| `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/comments/browser/commentThreadsView.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/comments/browser/commentsAccessibility.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/comments/browser/commentsController.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/comments/browser/commentsTreeViewer.ts` | `browser/common` |
@@ -20922,6 +21016,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/webview/electron-browser/webviewElement.ts` | `electron-browser` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/webviewPanel/browser/webviewEditorInputSerializer.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.ts` | `browser/common` |
+| `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/webviewPanel/test/browser/webviewWorkbenchService.test.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/webviewView/browser/webviewViewPane.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts` | `browser/common` |
 | `instantiationService@vs/platform/instantiation/common/instantiation.ts` | `IInstantiationService` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedService.ts` | `browser/common` |
@@ -21177,6 +21272,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/platform/quickinput/browser/helpQuickAccess.ts` | `browser/common` |
 | `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/platform/quickinput/test/browser/quickinput.test.ts` | `browser/common` |
 | `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/platform/quickinput/test/electron-browser/quickInputFocusOut.test.ts` | `electron-browser` |
+| `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/sessions/browser/layoutEdgeTabs.contribution.ts` | `browser/common` |
 | `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/sessions/browser/notificationsActivityBar.contribution.ts` | `browser/common` |
 | `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/sessions/browser/parts/auxiliaryBarPart.ts` | `browser/common` |
 | `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/sessions/browser/parts/panelPart.ts` | `browser/common` |
@@ -21236,6 +21332,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/sessions/test/browser/chatCompositeBar.test.ts` | `browser/common` |
 | `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/sessions/test/browser/desktopEditorPart.test.ts` | `browser/common` |
 | `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/sessions/test/browser/emptyEditorGroupAddTab.fixture.ts` | `browser/common` |
+| `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `browser/common` |
 | `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/sessions/test/browser/sessionsListSidePaneLink.test.ts` | `browser/common` |
 | `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/sessions/test/browser/vscodeActions.test.ts` | `browser/common` |
 | `keybindingService@vs/platform/keybinding/common/keybinding.ts` | `IKeybindingService` | `vs/workbench/browser/actions/developerActions.ts` | `browser/common` |
@@ -21725,6 +21822,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `labelService@vs/platform/label/common/label.ts` | `ILabelService` | `vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatAttachmentsContentPart.test.ts` | `browser/common` |
 | `labelService@vs/platform/label/common/label.ts` | `ILabelService` | `vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatInlineAnchorWidget.test.ts` | `browser/common` |
 | `labelService@vs/platform/label/common/label.ts` | `ILabelService` | `vs/workbench/contrib/chat/test/browser/widget/chatMarkdownRenderer.test.ts` | `browser/common` |
+| `labelService@vs/platform/label/common/label.ts` | `ILabelService` | `vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `browser/common` |
 | `labelService@vs/platform/label/common/label.ts` | `ILabelService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `browser/common` |
 | `labelService@vs/platform/label/common/label.ts` | `ILabelService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputCompletions.test.ts` | `browser/common` |
 | `labelService@vs/platform/label/common/label.ts` | `ILabelService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputEditorContrib.test.ts` | `browser/common` |
@@ -22404,6 +22502,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `layoutService@vs/platform/layout/browser/layoutService.ts` | `ILayoutService` | `vs/workbench/test/browser/componentFixtures/chat/chatProgressContentPart.fixture.ts` | `browser/common` |
 | `layoutService@vs/platform/layout/browser/layoutService.ts` | `ILayoutService` | `vs/workbench/test/browser/componentFixtures/chat/chatWorkPresentation.fixture.ts` | `browser/common` |
 | `layoutService@vs/platform/layout/browser/layoutService.ts` | `ILayoutService` | `vs/workbench/test/browser/componentFixtures/chat/mcpServerInstallForm.fixture.ts` | `browser/common` |
+| `layoutService@vs/platform/layout/browser/layoutService.ts` | `ILayoutService` | `vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `browser/common` |
 | `layoutService@vs/platform/layout/browser/layoutService.ts` | `ILayoutService` | `vs/workbench/test/browser/componentFixtures/chat/promptFilePickers.fixture.ts` | `browser/common` |
 | `layoutService@vs/platform/layout/browser/layoutService.ts` | `ILayoutService` | `vs/workbench/test/browser/componentFixtures/chat/renderChatInput.ts` | `browser/common` |
 | `layoutService@vs/platform/layout/browser/layoutService.ts` | `ILayoutService` | `vs/workbench/test/browser/componentFixtures/chat/tabbedModelPicker.fixture.ts` | `browser/common` |
@@ -22700,6 +22799,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/contrib/comments/browser/commentsTreeViewer.ts` | `browser/common` |
 | `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/contrib/debug/browser/breakpointsView.ts` | `browser/common` |
 | `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/contrib/debug/browser/debugCommands.ts` | `browser/common` |
+| `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/contrib/debug/browser/debugEditorActions.ts` | `browser/common` |
 | `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/contrib/debug/test/browser/disassemblyView.test.ts` | `browser/common` |
 | `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/contrib/debug/test/browser/variablesView.test.ts` | `browser/common` |
 | `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/contrib/extensions/browser/extensionsViewer.ts` | `browser/common` |
@@ -22732,6 +22832,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/test/browser/actions/listCommands.test.ts` | `browser/common` |
 | `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/test/browser/componentFixtures/chat/chatArtifacts.fixture.ts` | `browser/common` |
 | `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/test/browser/componentFixtures/chat/chatFixtureUtils.ts` | `browser/common` |
+| `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `browser/common` |
 | `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/test/browser/componentFixtures/chat/promptFilePickers.fixture.ts` | `browser/common` |
 | `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | `browser/common` |
 | `listService@vs/platform/list/browser/listService.ts` | `IListService` | `vs/workbench/test/browser/componentFixtures/editor/multiDiffEditorFixtureUtils.ts` | `browser/common` |
@@ -24745,6 +24846,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts` | `IMarkdownRendererService` | `vs/workbench/contrib/chat/test/browser/widget/chatMarkdownRenderer.test.ts` | `browser/common` |
 | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts` | `IMarkdownRendererService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatInputNotificationWidget.test.ts` | `browser/common` |
 | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts` | `IMarkdownRendererService` | `vs/workbench/contrib/chat/test/electron-browser/actions/chatAppWindowScreenshotHint.test.ts` | `electron-browser` |
+| `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts` | `IMarkdownRendererService` | `vs/workbench/contrib/comments/browser/commentBodyRenderer.ts` | `browser/common` |
 | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts` | `IMarkdownRendererService` | `vs/workbench/contrib/comments/browser/commentNode.ts` | `browser/common` |
 | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts` | `IMarkdownRendererService` | `vs/workbench/contrib/comments/test/browser/commentHeadingStyles.test.ts` | `browser/common` |
 | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts` | `IMarkdownRendererService` | `vs/workbench/contrib/comments/test/browser/commentNode.test.ts` | `browser/common` |
@@ -25017,6 +25119,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/sessions/test/browser/chatGroupsView.test.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/sessions/test/browser/desktopEditorPart.test.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/sessions/test/browser/emptyEditorGroupAddTab.fixture.ts` | `browser/common` |
+| `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/sessions/test/browser/mobileTitlebarPart.test.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/sessions/test/browser/sessionActivityBar.test.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/sessions/test/browser/sessionView.test.ts` | `browser/common` |
@@ -25076,6 +25179,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/chat/test/browser/widget/input/modePickerActionItem.test.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/codeEditor/browser/editorLineNumberMenu.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/comments/browser/commentMenus.ts` | `browser/common` |
+| `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/comments/browser/commentThreadsView.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/comments/browser/commentsAccessibleView.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/comments/browser/commentsController.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/comments/browser/commentsTreeViewer.ts` | `browser/common` |
@@ -25139,6 +25243,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/search/browser/anythingQuickAccess.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/search/browser/searchView.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/search/common/search.ts` | `browser/common` |
+| `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `browser/common` |
+| `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/sessionChanges/browser/changesView.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/sessionChanges/test/browser/createPullRequestWidget.test.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/contrib/sessions/browser/chat/sessionEnvironmentPicker.ts` | `browser/common` |
@@ -25198,6 +25304,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/test/browser/parts/sessions/emptyEditorGroupAddTab.test.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/test/browser/parts/titlebar/menubarControl.test.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/test/browser/parts/titlebar/titlebarPart.test.ts` | `browser/common` |
+| `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/test/browser/parts/views/viewPaneContainer.test.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/test/browser/workbenchTestServices.ts` | `browser/common` |
 | `menuService@vs/platform/actions/common/actions.ts` | `IMenuService` | `vs/workbench/test/electron-browser/nativeMenubarControl.test.ts` | `electron-browser` |
 | `menubarMainService@vs/platform/menubar/electron-main/menubarMainService.ts` | `IMenubarMainService` | `vs/code/electron-main/app.ts` | `electron-main` |
@@ -25815,6 +25922,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `notebookSearchService@vs/workbench/contrib/search/common/notebookSearch.ts` | `INotebookSearchService` | `vs/workbench/contrib/search/browser/searchTreeModel/searchModel.ts` | `browser/common` |
 | `notebookSearchService@vs/workbench/contrib/search/common/notebookSearch.ts` | `INotebookSearchService` | `vs/workbench/contrib/search/test/browser/searchModel.test.ts` | `browser/common` |
 | `notebookSearchService@vs/workbench/contrib/search/common/notebookSearch.ts` | `INotebookSearchService` | `vs/workbench/contrib/search/test/browser/textSearchQuickAccess.test.ts` | `browser/common` |
+| `notebookSearchService@vs/workbench/contrib/search/common/notebookSearch.ts` | `INotebookSearchService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `browser/common` |
+| `notebookSearchService@vs/workbench/contrib/search/common/notebookSearch.ts` | `INotebookSearchService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `browser/common` |
 | `notebookService@vs/workbench/contrib/notebook/common/notebookService.ts` | `INotebookService` | `vs/sessions/agents.web.mobile.main.ts` | `browser/common` |
 | `notebookService@vs/workbench/contrib/notebook/common/notebookService.ts` | `INotebookService` | `vs/workbench/api/browser/mainThreadNotebook.ts` | `browser/common` |
 | `notebookService@vs/workbench/contrib/notebook/common/notebookService.ts` | `INotebookService` | `vs/workbench/api/browser/mainThreadNotebookDocumentsAndEditors.ts` | `browser/common` |
@@ -26272,6 +26381,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/debug/browser/callStackView.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/debug/browser/callStackWidget.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/debug/browser/debugCommands.ts` | `browser/common` |
+| `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/debug/browser/debugEditorActions.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/debug/browser/debugQuickAccess.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/debug/browser/debugService.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/debug/browser/debugSession.ts` | `browser/common` |
@@ -26348,6 +26458,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/mcp/test/common/mcpRegistry.test.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/mergeEditor/browser/commands/devCommands.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/mergeEditor/browser/view/viewModel.ts` | `browser/common` |
+| `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/multiDiffEditor/browser/multiDiffDocumentSource.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/notebook/browser/contrib/cellCommands/cellCommands.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/notebook/browser/controller/cellOperations.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/notebook/browser/controller/editActions.ts` | `browser/common` |
@@ -26356,6 +26467,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/notebook/browser/services/notebookKeymapServiceImpl.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/notebook/browser/view/cellParts/cellStatusPart.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/notebook/browser/view/renderers/cellRenderer.ts` | `browser/common` |
+| `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/notebook/test/browser/cellToolbars.test.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/onboarding/browser/onboardingTryout.contribution.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/onboarding/browser/onboardingTryoutRunner.ts` | `browser/common` |
 | `notificationService@vs/platform/notification/common/notification.ts` | `INotificationService` | `vs/workbench/contrib/onboarding/browser/onboardingTryoutUrlHandler.ts` | `browser/common` |
@@ -26688,6 +26800,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/api/browser/mainThreadWindow.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/api/test/browser/extHostAuthentication.integrationTest.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/api/test/browser/mainThreadAuthentication.integrationTest.ts` | `browser/common` |
+| `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/api/test/browser/mainThreadUriOpeners.test.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/browser/actions/helpActions.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/browser/parts/dialogs/dialogHandler.ts` | `browser/common` |
@@ -26843,6 +26956,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/contrib/chat/test/common/languageModels.test.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/contrib/chat/test/electron-browser/agentSessionsDraftHandoff.test.ts` | `electron-browser` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/contrib/chat/test/electron-browser/toggleRemoteConnectionsActionViewItem.test.ts` | `electron-browser` |
+| `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/contrib/comments/browser/commentBodyRenderer.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/contrib/comments/browser/commentsView.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/contrib/debug/browser/breakpointsView.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/contrib/debug/browser/callStackView.ts` | `browser/common` |
@@ -27027,6 +27141,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/services/secrets/electron-browser/secretStorageService.ts` | `electron-browser` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/services/url/browser/urlService.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/services/url/electron-browser/urlService.ts` | `electron-browser` |
+| `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/services/url/test/browser/urlService.test.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/test/browser/componentFixtures/chat/chatAgentLifecycle.fixture.ts` | `browser/common` |
 | `openerService@vs/platform/opener/common/opener.ts` | `IOpenerService` | `vs/workbench/test/browser/componentFixtures/chat/localModelNoticeFixtures.ts` | `browser/common` |
@@ -27096,6 +27211,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts` | `IPaneCompositePartService` | `vs/workbench/browser/parts/sidebar/sidebarActions.ts` | `browser/common` |
 | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts` | `IPaneCompositePartService` | `vs/workbench/contrib/bulkEdit/browser/preview/bulkEdit.contribution.ts` | `browser/common` |
 | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts` | `IPaneCompositePartService` | `vs/workbench/contrib/chat/browser/agentSessions/agentSessionsActions.ts` | `browser/common` |
+| `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts` | `IPaneCompositePartService` | `vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatViewPane.ts` | `browser/common` |
 | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts` | `IPaneCompositePartService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentSessionsActions.test.ts` | `browser/common` |
 | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts` | `IPaneCompositePartService` | `vs/workbench/contrib/debug/browser/debugCommands.ts` | `browser/common` |
 | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts` | `IPaneCompositePartService` | `vs/workbench/contrib/debug/browser/debugService.ts` | `browser/common` |
@@ -27243,6 +27359,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `pathService@vs/platform/path/common/pathService.ts` | `IPathService` | `vs/workbench/services/workingCopy/common/fileWorkingCopyManager.ts` | `browser/common` |
 | `pathService@vs/platform/path/common/pathService.ts` | `IPathService` | `vs/workbench/services/workingCopy/common/workingCopyHistoryTracker.ts` | `browser/common` |
 | `pathService@vs/platform/path/common/pathService.ts` | `IPathService` | `vs/workbench/test/browser/componentFixtures/chat/chatFixtureUtils.ts` | `browser/common` |
+| `pathService@vs/platform/path/common/pathService.ts` | `IPathService` | `vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `browser/common` |
 | `pathService@vs/platform/path/common/pathService.ts` | `IPathService` | `vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | `browser/common` |
 | `pathService@vs/platform/path/common/pathService.ts` | `IPathService` | `vs/workbench/test/browser/componentFixtures/sessions/aiCustomizationListWidget.fixture.ts` | `browser/common` |
 | `pathService@vs/platform/path/common/pathService.ts` | `IPathService` | `vs/workbench/test/browser/componentFixtures/sessions/aiCustomizationManagementEditor.fixture.ts` | `browser/common` |
@@ -27441,6 +27558,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `preferencesService@vs/workbench/services/preferences/common/preferences.ts` | `IPreferencesService` | `vs/workbench/contrib/browserView/test/electron-browser/features/browserNavigationFeatures.test.ts` | `electron-browser` |
 | `preferencesService@vs/workbench/services/preferences/common/preferences.ts` | `IPreferencesService` | `vs/workbench/contrib/chat/browser/actions/chatActions.ts` | `browser/common` |
 | `preferencesService@vs/workbench/services/preferences/common/preferences.ts` | `IPreferencesService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputPicker.ts` | `browser/common` |
+| `preferencesService@vs/workbench/services/preferences/common/preferences.ts` | `IPreferencesService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelGateway.contribution.ts` | `browser/common` |
 | `preferencesService@vs/workbench/services/preferences/common/preferences.ts` | `IPreferencesService` | `vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets.ts` | `browser/common` |
 | `preferencesService@vs/workbench/services/preferences/common/preferences.ts` | `IPreferencesService` | `vs/workbench/contrib/chat/browser/chatDebug/chatDebugEditor.ts` | `browser/common` |
 | `preferencesService@vs/workbench/services/preferences/common/preferences.ts` | `IPreferencesService` | `vs/workbench/contrib/chat/browser/chatDebug/chatDebugEnablement.ts` | `browser/common` |
@@ -27923,6 +28041,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/contrib/remote/browser/remoteStartEntry.ts` | `browser/common` |
 | `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/contrib/remoteTunnel/electron-browser/remoteTunnel.contribution.ts` | `electron-browser` |
 | `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/contrib/remoteTunnel/test/electron-browser/remoteTunnel.contribution.test.ts` | `electron-browser` |
+| `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/contrib/scm/browser/scmInput.ts` | `browser/common` |
+| `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/contrib/scm/test/browser/scmInputActionRunner.test.ts` | `browser/common` |
 | `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/contrib/sessions/browser/chat/externalSessionBanner.ts` | `browser/common` |
 | `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/contrib/sessions/browser/chat/newChatConnectorRecommendations.ts` | `browser/common` |
 | `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/contrib/sessions/browser/chat/noAgentHostEmptyState.ts` | `browser/common` |
@@ -28082,6 +28202,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/services/timer/electron-browser/timerService.ts` | `electron-browser` |
 | `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/services/url/browser/urlService.ts` | `browser/common` |
 | `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/services/url/electron-browser/urlService.ts` | `electron-browser` |
+| `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/services/url/test/browser/urlService.test.ts` | `browser/common` |
 | `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService.ts` | `browser/common` |
 | `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/services/userDataProfile/browser/userDataProfileManagement.ts` | `browser/common` |
 | `productService@vs/platform/product/common/productService.ts` | `IProductService` | `vs/workbench/services/userDataProfile/common/userDataProfile.ts` | `browser/common` |
@@ -28345,6 +28466,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/sessions/contrib/editor/test/browser/editor.contribution.test.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/sessions/contrib/editor/test/electron-browser/emptyStates.fixture.ts` | `electron-browser` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/sessions/contrib/github/browser/createSessionFromPullRequestAction.ts` | `browser/common` |
+| `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/sessions/contrib/github/test/browser/pullRequestPicker.test.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/sessions/contrib/mobile/browser/mobile.contribution.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/sessions/contrib/mobile/browser/mobileAutomationsView.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/sessions/contrib/mobile/browser/mobileSessionsListPresentation.ts` | `browser/common` |
@@ -28423,6 +28545,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/browser/actions/codeBlockOperations.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/browser/actions/configureVoiceInstructionsAction.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/browser/actions/createPluginAction.ts` | `browser/common` |
+| `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelGateway.contribution.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostPolicyContinuation.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/localModelActions.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/browser/agentSessions/agentSessionsActions.ts` | `browser/common` |
@@ -28469,17 +28592,21 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/test/browser/remoteAgentHost/missionControlEnvironmentActions.test.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/test/browser/tools/languageModelToolsConfirmationService.test.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `browser/common` |
+| `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/test/browser/widgetHosts/viewPane/chatViewTitleControl.test.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/test/common/languageModels.test.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/test/common/tools/builtinTools/chatUrlFetchingConfirmation.test.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/chat/test/electron-browser/toggleRemoteConnectionsActionViewItem.test.ts` | `electron-browser` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/codeEditor/browser/quickaccess/gotoLineQuickAccess.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/codeEditor/browser/quickaccess/gotoSymbolQuickAccess.ts` | `browser/common` |
+| `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/comments/browser/commentThreadsView.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/comments/browser/commentsController.ts` | `browser/common` |
+| `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/comments/test/browser/commentThreadsView.test.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/comments/test/browser/commentsController.test.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/debug/browser/breakpointsView.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/debug/browser/debugAdapterManager.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/debug/browser/debugCommands.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/debug/browser/debugConfigurationManager.ts` | `browser/common` |
+| `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/debug/browser/debugEditorActions.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/debug/browser/debugService.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/debug/browser/debugSessionPicker.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/contrib/debug/browser/debugViewlet.ts` | `browser/common` |
@@ -28642,6 +28769,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/services/extensionManagement/test/electron-browser/extensionGalleryAccountService.test.ts` | `electron-browser` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/services/extensionRecommendations/common/workspaceExtensionsConfig.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/services/extensions/browser/extensionUrlHandler.ts` | `browser/common` |
+| `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/services/extensions/test/browser/extensionUrlHandler.test.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/services/quickinput/browser/quickInputService.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/services/userDataProfile/browser/iconPicker.ts` | `browser/common` |
 | `quickInputService@vs/platform/quickinput/common/quickInput.ts` | `IQuickInputService` | `vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService.ts` | `browser/common` |
@@ -29093,6 +29221,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `replaceService@vs/workbench/contrib/search/browser/replace.ts` | `IReplaceService` | `vs/workbench/contrib/search/browser/searchTreeModel/textSearchHeading.ts` | `browser/common` |
 | `replaceService@vs/workbench/contrib/search/browser/replace.ts` | `IReplaceService` | `vs/workbench/contrib/search/browser/searchView.ts` | `browser/common` |
 | `replaceService@vs/workbench/contrib/search/browser/replace.ts` | `IReplaceService` | `vs/workbench/contrib/search/test/browser/searchResult.test.ts` | `browser/common` |
+| `replaceService@vs/workbench/contrib/search/browser/replace.ts` | `IReplaceService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `browser/common` |
+| `replaceService@vs/workbench/contrib/search/browser/replace.ts` | `IReplaceService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `browser/common` |
 | `requestService@vs/platform/request/common/request.ts` | `IRequestService` | `vs/code/electron-main/main.ts` | `electron-main` |
 | `requestService@vs/platform/request/common/request.ts` | `IRequestService` | `vs/code/electron-utility/sharedProcess/sharedProcessMain.ts` | `electron-utility` |
 | `requestService@vs/platform/request/common/request.ts` | `IRequestService` | `vs/code/node/cliProcessMain.ts` | `node` |
@@ -29254,6 +29384,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `scm@vs/workbench/contrib/scm/common/scm.ts` | `ISCMService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHost/agentHostFolderPickerActionItem.test.ts` | `browser/common` |
 | `scm@vs/workbench/contrib/scm/common/scm.ts` | `ISCMService` | `vs/workbench/contrib/chat/test/browser/remoteAgentHost/editorCloudSandboxContribution.test.ts` | `browser/common` |
 | `scm@vs/workbench/contrib/scm/common/scm.ts` | `ISCMService` | `vs/workbench/contrib/chat/test/browser/widget/input/delegationSessionPickerActionItem.test.ts` | `browser/common` |
+| `scm@vs/workbench/contrib/scm/common/scm.ts` | `ISCMService` | `vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `browser/common` |
 | `scm@vs/workbench/contrib/scm/common/scm.ts` | `ISCMService` | `vs/workbench/contrib/chat/test/electron-browser/actions/chatExportZip.test.ts` | `electron-browser` |
 | `scm@vs/workbench/contrib/scm/common/scm.ts` | `ISCMService` | `vs/workbench/contrib/editSessions/browser/editSessions.contribution.ts` | `browser/common` |
 | `scm@vs/workbench/contrib/scm/common/scm.ts` | `ISCMService` | `vs/workbench/contrib/editSessions/test/browser/editSessions.test.ts` | `browser/common` |
@@ -29348,6 +29479,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `searchService@vs/workbench/services/search/common/search.ts` | `ISearchService` | `vs/workbench/contrib/search/test/browser/searchChatContext.test.ts` | `browser/common` |
 | `searchService@vs/workbench/services/search/common/search.ts` | `ISearchService` | `vs/workbench/contrib/search/test/browser/searchModel.test.ts` | `browser/common` |
 | `searchService@vs/workbench/services/search/common/search.ts` | `ISearchService` | `vs/workbench/contrib/search/test/browser/textSearchQuickAccess.test.ts` | `browser/common` |
+| `searchService@vs/workbench/services/search/common/search.ts` | `ISearchService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `browser/common` |
+| `searchService@vs/workbench/services/search/common/search.ts` | `ISearchService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `browser/common` |
 | `searchService@vs/workbench/services/search/common/search.ts` | `ISearchService` | `vs/workbench/contrib/terminalContrib/links/browser/terminalLinkOpeners.ts` | `browser/common` |
 | `searchService@vs/workbench/services/search/common/search.ts` | `ISearchService` | `vs/workbench/contrib/terminalContrib/links/test/browser/terminalLinkOpeners.test.ts` | `browser/common` |
 | `searchService@vs/workbench/services/search/common/search.ts` | `ISearchService` | `vs/workbench/services/agentHost/common/agentHostFileSystemService.ts` | `browser/common` |
@@ -29410,6 +29543,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts` | `ISessionAgentMergeService` | `vs/sessions/contrib/changes/test/browser/sessionActionContextKeys.test.ts` | `browser/common` |
 | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts` | `ISessionAgentMergeService` | `vs/sessions/contrib/chat/browser/sessionLinkAttachmentWidget.ts` | `browser/common` |
 | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts` | `ISessionAgentMergeService` | `vs/sessions/contrib/chat/browser/sideChatPane.contribution.ts` | `browser/common` |
+| `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts` | `ISessionAgentMergeService` | `vs/sessions/contrib/chat/test/browser/sessionLinkAttachmentWidget.test.ts` | `browser/common` |
 | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts` | `ISessionAgentMergeService` | `vs/sessions/contrib/chatWindow/browser/sessionsChatWindowProvider.ts` | `browser/common` |
 | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts` | `ISessionAgentMergeService` | `vs/sessions/contrib/chatWindow/test/browser/chatWindowChangesetActions.test.ts` | `browser/common` |
 | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts` | `ISessionAgentMergeService` | `vs/sessions/contrib/chatWindow/test/browser/sessionsChatWindowProvider.test.ts` | `browser/common` |
@@ -29740,6 +29874,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts` | `ISessionGroupsService` | `vs/workbench/contrib/sessions/browser/views/sessionsList.ts` | `browser/common` |
 | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts` | `ISessionGroupsService` | `vs/workbench/contrib/sessions/browser/views/sessionsListActions.ts` | `browser/common` |
 | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts` | `ISessionGroupsService` | `vs/workbench/contrib/sessions/browser/views/sessionsListHelpers.ts` | `browser/common` |
+| `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts` | `ISessionGroupsService` | `vs/workbench/contrib/sessions/browser/views/sessionsListStateStorage.ts` | `browser/common` |
 | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts` | `ISessionGroupsService` | `vs/workbench/contrib/sessions/browser/workspaceEditor/sessionWorkspaceEditor.contribution.ts` | `browser/common` |
 | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts` | `ISessionGroupsService` | `vs/workbench/contrib/sessions/browser/workspaceEditor/sessionWorkspaceEditor.ts` | `browser/common` |
 | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts` | `ISessionGroupsService` | `vs/workbench/contrib/sessions/browser/workspaceEditor/sessionWorkspaceRenamePlacement.ts` | `browser/common` |
@@ -30024,6 +30159,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts` | `ISessionSectionOrderService` | `vs/workbench/contrib/sessions/browser/sessionGroupsService.ts` | `browser/common` |
 | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts` | `ISessionSectionOrderService` | `vs/workbench/contrib/sessions/browser/views/sessionsList.ts` | `browser/common` |
 | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts` | `ISessionSectionOrderService` | `vs/workbench/contrib/sessions/browser/views/sessionsListModel.ts` | `browser/common` |
+| `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts` | `ISessionSectionOrderService` | `vs/workbench/contrib/sessions/browser/views/sessionsListStateStorage.ts` | `browser/common` |
 | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts` | `ISessionSectionOrderService` | `vs/workbench/contrib/sessions/browser/workspaceEditor/sessionWorkspaceRenamePlacement.ts` | `browser/common` |
 | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts` | `ISessionSectionOrderService` | `vs/workbench/contrib/sessions/test/browser/editorWindow/editorWindowSessions.test.ts` | `browser/common` |
 | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts` | `ISessionSectionOrderService` | `vs/workbench/contrib/sessions/test/browser/sessionGroupsService.test.ts` | `browser/common` |
@@ -30160,6 +30296,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/github/test/browser/githubContribution.test.ts` | `browser/common` |
 | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/github/test/browser/pullRequestActions.test.ts` | `browser/common` |
 | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/github/test/browser/pullRequestChangesMultiDiffSourceResolver.test.ts` | `browser/common` |
+| `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/github/test/browser/pullRequestPicker.test.ts` | `browser/common` |
 | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/layout/browser/desktop/desktopDetailPanelCoordinator.ts` | `browser/common` |
 | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/layout/test/browser/layoutControllerTestUtils.ts` | `browser/common` |
 | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts` | `IGitHubService` | `vs/sessions/contrib/onboardingTours/browser/newSessionViewV3Prompt.ts` | `browser/common` |
@@ -30250,6 +30387,10 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `sessionsHostLayoutService@vs/workbench/services/sessions/browser/sessionsHostLayoutService.ts` | `ISessionsHostLayoutService` | `vs/workbench/contrib/sessions/test/browser/editorWindow/editorWindowSessions.test.ts` | `browser/common` |
 | `sessionsHostLayoutService@vs/workbench/services/sessions/browser/sessionsHostLayoutService.ts` | `ISessionsHostLayoutService` | `vs/workbench/test/browser/componentFixtures/fixtureUtils.ts` | `browser/common` |
 | `sessionsHostLayoutService@vs/workbench/services/sessions/browser/sessionsHostLayoutService.ts` | `ISessionsHostLayoutService` | `vs/workbench/test/browser/parts/sessions/sessionsPart.test.ts` | `browser/common` |
+| `sessionsLayoutEdgeTabsService@vs/sessions/browser/layoutEdgeTabsService.ts` | `ILayoutEdgeTabsService` | `vs/sessions/browser/layoutEdgeTabs.contribution.ts` | `browser/common` |
+| `sessionsLayoutEdgeTabsService@vs/sessions/browser/layoutEdgeTabsService.ts` | `ILayoutEdgeTabsService` | `vs/sessions/contrib/chat/browser/promptTimelineLayoutEdgeTabs.ts` | `browser/common` |
+| `sessionsLayoutEdgeTabsService@vs/sessions/browser/layoutEdgeTabsService.ts` | `ILayoutEdgeTabsService` | `vs/sessions/contrib/layout/browser/layoutEdgeTabsWebviewPointer.ts` | `browser/common` |
+| `sessionsLayoutEdgeTabsService@vs/sessions/browser/layoutEdgeTabsService.ts` | `ILayoutEdgeTabsService` | `vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `browser/common` |
 | `sessionsListModelService@vs/workbench/contrib/sessions/browser/sessionsListModelService.ts` | `ISessionsListModelService` | `vs/sessions/contrib/automations/test/browser/automationsTableTestUtils.ts` | `browser/common` |
 | `sessionsListModelService@vs/workbench/contrib/sessions/browser/sessionsListModelService.ts` | `ISessionsListModelService` | `vs/sessions/contrib/canvases/browser/pinnedCanvasService.ts` | `browser/common` |
 | `sessionsListModelService@vs/workbench/contrib/sessions/browser/sessionsListModelService.ts` | `ISessionsListModelService` | `vs/sessions/contrib/canvases/electron-browser/newCanvasSessionAction.ts` | `electron-browser` |
@@ -30428,6 +30569,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts` | `ISessionsManagementService` | `vs/sessions/contrib/github/browser/createSessionFromPullRequestAction.ts` | `browser/common` |
 | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts` | `ISessionsManagementService` | `vs/sessions/contrib/github/browser/github.contribution.ts` | `browser/common` |
 | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts` | `ISessionsManagementService` | `vs/sessions/contrib/github/test/browser/githubContribution.test.ts` | `browser/common` |
+| `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts` | `ISessionsManagementService` | `vs/sessions/contrib/github/test/browser/pullRequestPicker.test.ts` | `browser/common` |
 | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts` | `ISessionsManagementService` | `vs/sessions/contrib/layout/browser/baseSessionLayoutController.ts` | `browser/common` |
 | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts` | `ISessionsManagementService` | `vs/sessions/contrib/layout/test/browser/layoutControllerTestUtils.ts` | `browser/common` |
 | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts` | `ISessionsManagementService` | `vs/sessions/contrib/mobile/browser/mobileAutomationsAccessibility.ts` | `browser/common` |
@@ -31081,6 +31223,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts` | `ISessionsService` | `vs/sessions/contrib/github/browser/createSessionFromPullRequestAction.ts` | `browser/common` |
 | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts` | `ISessionsService` | `vs/sessions/contrib/github/test/browser/issueActions.test.ts` | `browser/common` |
 | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts` | `ISessionsService` | `vs/sessions/contrib/github/test/browser/pullRequestActions.test.ts` | `browser/common` |
+| `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts` | `ISessionsService` | `vs/sessions/contrib/github/test/browser/pullRequestPicker.test.ts` | `browser/common` |
 | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts` | `ISessionsService` | `vs/sessions/contrib/layout/browser/baseSessionLayoutController.ts` | `browser/common` |
 | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts` | `ISessionsService` | `vs/sessions/contrib/layout/test/browser/desktopLayoutController.test.ts` | `browser/common` |
 | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts` | `ISessionsService` | `vs/sessions/contrib/layout/test/browser/layoutControllerTestUtils.ts` | `browser/common` |
@@ -31830,6 +31973,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/chat/browser/onboarding/agentPickerSpotlight.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/chat/browser/onboarding/chatOnboardingEligibility.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/chat/browser/planAwareness/chatPlanAwarenessService.ts` | `browser/common` |
+| `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/chat/browser/planAwareness/chatPlanWelcome.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/chat/browser/pluginGitCommandService.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxSessionContribution.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/chat/browser/remoteAgentHost/editorCloudSandboxContribution.ts` | `browser/common` |
@@ -32161,6 +32305,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/sessions/browser/views/sessionsList.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/sessions/browser/views/sessionsListActions.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/sessions/browser/views/sessionsListFilters.ts` | `browser/common` |
+| `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/sessions/browser/views/sessionsListStateStorage.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/sessions/browser/views/sessionsView.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/sessions/browser/views/sessionsWindowChats.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/sessions/browser/views/sessionsWindowScopeController.ts` | `browser/common` |
@@ -32282,7 +32427,6 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/testing/common/testServiceImpl.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/testing/common/testingContinuousRunService.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/timeline/browser/timelinePane.ts` | `browser/common` |
-| `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/timeline/test/browser/timelinePane.test.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/typeHierarchy/browser/typeHierarchy.contribution.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/typeHierarchy/browser/typeHierarchyPeek.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/contrib/update/browser/outdatedBuildReminder.ts` | `browser/common` |
@@ -32367,6 +32511,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/services/extensions/browser/webWorkerExtensionHost.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/services/extensions/common/extensionStorageMigration.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/services/extensions/test/browser/extensionStorageMigration.test.ts` | `browser/common` |
+| `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/services/extensions/test/browser/extensionUrlHandler.test.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/services/history/browser/historyService.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/services/history/test/browser/historyService.test.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/services/integrity/electron-browser/integrityService.ts` | `electron-browser` |
@@ -32438,6 +32583,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/test/browser/parts/sessions/emptyEditorGroupAddTab.test.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/test/browser/parts/sessions/sessionsPart.test.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/test/browser/parts/titlebar/menubarControl.test.ts` | `browser/common` |
+| `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/test/browser/parts/views/viewPaneContainer.test.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/test/browser/workbenchTestServices.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/test/common/memento.test.ts` | `browser/common` |
 | `storageService@vs/platform/storage/common/storage.ts` | `IStorageService` | `vs/workbench/test/electron-browser/workbenchTestServices.ts` | `electron-browser` |
@@ -32447,6 +32593,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `taskService@vs/workbench/contrib/tasks/common/taskService.ts` | `ITaskService` | `vs/workbench/api/test/browser/mainThreadTask.test.ts` | `browser/common` |
 | `taskService@vs/workbench/contrib/tasks/common/taskService.ts` | `ITaskService` | `vs/workbench/contrib/debug/browser/debugAdapterManager.ts` | `browser/common` |
 | `taskService@vs/workbench/contrib/tasks/common/taskService.ts` | `ITaskService` | `vs/workbench/contrib/debug/browser/debugTaskRunner.ts` | `browser/common` |
+| `taskService@vs/workbench/contrib/tasks/common/taskService.ts` | `ITaskService` | `vs/workbench/contrib/debug/test/browser/debugAdapterManager.test.ts` | `browser/common` |
 | `taskService@vs/workbench/contrib/tasks/common/taskService.ts` | `ITaskService` | `vs/workbench/contrib/tasks/browser/abstractTaskService.ts` | `browser/common` |
 | `taskService@vs/workbench/contrib/tasks/common/taskService.ts` | `ITaskService` | `vs/workbench/contrib/tasks/browser/runAutomaticTasks.ts` | `browser/common` |
 | `taskService@vs/workbench/contrib/tasks/common/taskService.ts` | `ITaskService` | `vs/workbench/contrib/tasks/browser/task.contribution.ts` | `browser/common` |
@@ -32543,6 +32690,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/node/copilot/copilotSdkTelemetry.ts` | `node` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/node/copilot/copilotSecondaryAssignmentContext.ts` | `node` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/node/copilot/copilotSessionLauncher.ts` | `node` |
+| `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/node/copilot/copilotSessionSync.ts` | `node` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/node/copilot/copilotTodoStoreTelemetry.ts` | `node` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/node/copilot/localModelBridge/localModelSetupService.ts` | `node` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/node/copilot/localModelBridge/shim/copilotRequestHandler.ts` | `node` |
@@ -32600,6 +32748,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts` | `node` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/test/node/missionControlHost.test.ts` | `node` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/test/node/missionControlProtocolServer.test.ts` | `node` |
+| `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/test/node/missionControlSessionPublisher.test.ts` | `node` |
+| `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/test/node/protocolServerHandler.test.ts` | `node` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/test/node/providerIntegration/copilotAgentIntegrationTestHarness.ts` | `node` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/test/node/shared/copilotApiService.test.ts` | `node` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/platform/agentHost/test/node/testAgentHostStartupTelemetryService.ts` | `node` |
@@ -32724,8 +32874,10 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/contrib/extensions/test/browser/agentsWindowExtensionsWidget.test.ts` | `browser/common` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/contrib/getStarted/browser/getStartedChecklistService.ts` | `browser/common` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/contrib/layout/browser/baseSessionLayoutController.ts` | `browser/common` |
+| `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/contrib/layout/browser/layoutTelemetry.ts` | `browser/common` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/contrib/layout/test/browser/baseSessionLayoutController.test.ts` | `browser/common` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/contrib/layout/test/browser/layoutControllerTestUtils.ts` | `browser/common` |
+| `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/contrib/layout/test/browser/layoutTelemetry.test.ts` | `browser/common` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/contrib/mobile/browser/mobileAutomationsView.ts` | `browser/common` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/contrib/mobile/browser/mobileKeybindingService.ts` | `browser/common` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/contrib/mobile/test/browser/mobileRepositoryPicker.test.ts` | `browser/common` |
@@ -32773,6 +32925,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/electron-browser/actions/vscodeActions.ts` | `electron-browser` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/services/chatBackground/test/browser/sessionsChatSurface.test.ts` | `browser/common` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/test/browser/desktopEditorPart.test.ts` | `browser/common` |
+| `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `browser/common` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/test/browser/titlebarPart.test.ts` | `browser/common` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/sessions/test/browser/vscodeActions.test.ts` | `browser/common` |
 | `telemetryService@vs/platform/telemetry/common/telemetry.ts` | `ITelemetryService` | `vs/workbench/api/browser/mainThreadAuthentication.ts` | `browser/common` |
@@ -33423,6 +33576,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `terminalCompletionService@vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.ts` | `ITerminalCompletionService` | `vs/workbench/api/test/browser/mainThreadTerminalService.test.ts` | `browser/common` |
 | `terminalCompletionService@vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.ts` | `ITerminalCompletionService` | `vs/workbench/contrib/terminalContrib/suggest/browser/terminal.suggest.contribution.ts` | `browser/common` |
 | `terminalCompletionService@vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.ts` | `ITerminalCompletionService` | `vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.ts` | `browser/common` |
+| `terminalCompletionService@vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.ts` | `ITerminalCompletionService` | `vs/workbench/contrib/terminalContrib/suggest/test/browser/terminalSuggestAddon.test.ts` | `browser/common` |
 | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts` | `ITerminalConfigurationService` | `vs/workbench/contrib/chat/browser/widget/chatContentParts/toolInvocationParts/chatTerminalToolProgressPart.ts` | `browser/common` |
 | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts` | `ITerminalConfigurationService` | `vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatTerminalToolProgressPart.test.ts` | `browser/common` |
 | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts` | `ITerminalConfigurationService` | `vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `browser/common` |
@@ -33454,6 +33608,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts` | `ITerminalConfigurationService` | `vs/workbench/contrib/terminalContrib/links/test/browser/terminalLinkManager.test.ts` | `browser/common` |
 | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts` | `ITerminalConfigurationService` | `vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollOverlay.ts` | `browser/common` |
 | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts` | `ITerminalConfigurationService` | `vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.ts` | `browser/common` |
+| `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts` | `ITerminalConfigurationService` | `vs/workbench/contrib/terminalContrib/suggest/test/browser/terminalSuggestAddon.test.ts` | `browser/common` |
 | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts` | `ITerminalConfigurationService` | `vs/workbench/test/browser/componentFixtures/chat/chatTerminalFullOutput.fixture.ts` | `browser/common` |
 | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts` | `ITerminalConfigurationService` | `vs/workbench/test/browser/componentFixtures/chat/chatWidget.fixture.ts` | `browser/common` |
 | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts` | `ITerminalConfigurationService` | `vs/workbench/test/browser/workbenchTestServices.ts` | `browser/common` |
@@ -33602,6 +33757,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `terminalLogService@vs/platform/terminal/common/terminal.ts` | `ITerminalLogService` | `vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.ts` | `browser/common` |
 | `terminalLogService@vs/platform/terminal/common/terminal.ts` | `ITerminalLogService` | `vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.ts` | `browser/common` |
 | `terminalLogService@vs/platform/terminal/common/terminal.ts` | `ITerminalLogService` | `vs/workbench/contrib/terminalContrib/suggest/test/browser/terminalCompletionService.test.ts` | `browser/common` |
+| `terminalLogService@vs/platform/terminal/common/terminal.ts` | `ITerminalLogService` | `vs/workbench/contrib/terminalContrib/suggest/test/browser/terminalSuggestAddon.test.ts` | `browser/common` |
 | `terminalLogService@vs/platform/terminal/common/terminal.ts` | `ITerminalLogService` | `vs/workbench/test/browser/workbenchTestServices.ts` | `browser/common` |
 | `terminalProfileResolverService@vs/workbench/contrib/terminal/common/terminal.ts` | `ITerminalProfileResolverService` | `vs/workbench/api/browser/mainThreadTerminalService.ts` | `browser/common` |
 | `terminalProfileResolverService@vs/workbench/contrib/terminal/common/terminal.ts` | `ITerminalProfileResolverService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostTerminalContribution.ts` | `browser/common` |
@@ -33802,6 +33958,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts` | `ITestResultService` | `vs/sessions/sessions.common.main.ts` | `browser/common` |
 | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts` | `ITestResultService` | `vs/sessions/sessions.core.main.ts` | `browser/common` |
 | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts` | `ITestResultService` | `vs/workbench/api/browser/mainThreadTesting.ts` | `browser/common` |
+| `testResultService@vs/workbench/contrib/testing/common/testResultService.ts` | `ITestResultService` | `vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `browser/common` |
 | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts` | `ITestResultService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostActiveClientService.ts` | `browser/common` |
 | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts` | `ITestResultService` | `vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets.ts` | `browser/common` |
 | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts` | `ITestResultService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHostClientTools.test.ts` | `browser/common` |
@@ -33834,6 +33991,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `testService@vs/workbench/contrib/testing/common/testService.ts` | `ITestService` | `vs/sessions/sessions.common.main.ts` | `browser/common` |
 | `testService@vs/workbench/contrib/testing/common/testService.ts` | `ITestService` | `vs/sessions/sessions.core.main.ts` | `browser/common` |
 | `testService@vs/workbench/contrib/testing/common/testService.ts` | `ITestService` | `vs/workbench/api/browser/mainThreadTesting.ts` | `browser/common` |
+| `testService@vs/workbench/contrib/testing/common/testService.ts` | `ITestService` | `vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `browser/common` |
 | `testService@vs/workbench/contrib/testing/common/testService.ts` | `ITestService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostActiveClientService.ts` | `browser/common` |
 | `testService@vs/workbench/contrib/testing/common/testService.ts` | `ITestService` | `vs/workbench/contrib/chat/test/browser/agentSessions/agentHostClientTools.test.ts` | `browser/common` |
 | `testService@vs/workbench/contrib/testing/common/testService.ts` | `ITestService` | `vs/workbench/contrib/chat/test/common/promptSyntax/utils/mock.test.ts` | `browser/common` |
@@ -33929,6 +34087,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/debug/browser/debugConfigurationManager.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/debug/common/debugModel.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/debug/common/debugStorage.ts` | `browser/common` |
+| `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/debug/test/browser/breakpoints.test.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/debug/test/browser/mockDebugModel.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/debug/test/common/debugModel.test.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/editTelemetry/browser/telemetry/editSourceTrackingImpl.ts` | `browser/common` |
@@ -33946,6 +34105,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/inlineChat/test/browser/inlineChatEditReviewSession.test.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/mergeEditor/browser/mergeEditorInputModel.ts` | `browser/common` |
+| `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/multiDiffEditor/browser/multiDiffDocumentSource.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/multiDiffEditor/test/browser/multiDiffEditorInput.test.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/contrib/notebook/browser/diff/notebookMultiDiffEditorInput.ts` | `browser/common` |
@@ -33996,6 +34156,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/test/browser/componentFixtures/chat/chatAgentFeedbackReviewConfirmation.fixture.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/test/browser/componentFixtures/chat/chatConnectorSuggestionConfirmation.fixture.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/test/browser/componentFixtures/chat/chatFixtureUtils.ts` | `browser/common` |
+| `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/test/browser/componentFixtures/editor/multiDiffEditorFixtureUtils.ts` | `browser/common` |
 | `textFileService@vs/workbench/services/textfile/common/textfiles.ts` | `ITextFileService` | `vs/workbench/test/browser/componentFixtures/scm/scmResourceDecorations.fixture.ts` | `browser/common` |
@@ -34327,6 +34488,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/jumpToView.ts` | `browser/common` |
 | `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/longDistanceHint/inlineEditsLongDistanceHint.ts` | `browser/common` |
 | `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.ts` | `browser/common` |
+| `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/editor/contrib/inlineCompletions/test/browser/ghostTextView.test.ts` | `browser/common` |
 | `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/editor/contrib/inlineCompletions/test/browser/inlineEdits.test.ts` | `browser/common` |
 | `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/editor/contrib/rename/browser/renameWidget.ts` | `browser/common` |
 | `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/editor/contrib/semanticTokens/browser/documentSemanticTokens.ts` | `browser/common` |
@@ -34456,6 +34618,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/workbench/contrib/browserView/electron-browser/browserEditor.ts` | `electron-browser` |
 | `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/workbench/contrib/browserView/electron-browser/browserViewWorkbenchService.ts` | `electron-browser` |
 | `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/workbench/contrib/browserView/electron-browser/features/webContentsViewRendererFeature.ts` | `electron-browser` |
+| `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/workbench/contrib/browserView/test/electron-browser/browserViewWorkbenchService.test.ts` | `electron-browser` |
 | `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/workbench/contrib/browserView/test/electron-browser/webContentsViewRendererFeature.test.ts` | `electron-browser` |
 | `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPane.ts` | `browser/common` |
 | `themeService@vs/platform/theme/common/themeService.ts` | `IThemeService` | `vs/workbench/contrib/bulkEdit/browser/preview/bulkEditTree.ts` | `browser/common` |
@@ -34833,6 +34996,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `tunnelService@vs/platform/tunnel/common/tunnel.ts` | `ITunnelService` | `vs/platform/webview/common/webviewPortMapping.ts` | `browser/common` |
 | `tunnelService@vs/platform/tunnel/common/tunnel.ts` | `ITunnelService` | `vs/workbench/api/browser/mainThreadTunnelService.ts` | `browser/common` |
 | `tunnelService@vs/platform/tunnel/common/tunnel.ts` | `ITunnelService` | `vs/workbench/contrib/debug/browser/linkDetector.ts` | `browser/common` |
+| `tunnelService@vs/platform/tunnel/common/tunnel.ts` | `ITunnelService` | `vs/workbench/contrib/debug/test/browser/baseDebugView.test.ts` | `browser/common` |
+| `tunnelService@vs/platform/tunnel/common/tunnel.ts` | `ITunnelService` | `vs/workbench/contrib/debug/test/browser/debugANSIHandling.test.ts` | `browser/common` |
 | `tunnelService@vs/platform/tunnel/common/tunnel.ts` | `ITunnelService` | `vs/workbench/contrib/debug/test/browser/linkDetector.test.ts` | `browser/common` |
 | `tunnelService@vs/platform/tunnel/common/tunnel.ts` | `ITunnelService` | `vs/workbench/contrib/remote/browser/remoteExplorer.ts` | `browser/common` |
 | `tunnelService@vs/platform/tunnel/common/tunnel.ts` | `ITunnelService` | `vs/workbench/contrib/remote/browser/tunnelFactory.ts` | `browser/common` |
@@ -34888,6 +35053,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts` | `IUndoRedoService` | `vs/workbench/contrib/chat/browser/chatEditing/chatEditingModifiedDocumentEntry.ts` | `browser/common` |
 | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts` | `IUndoRedoService` | `vs/workbench/contrib/chat/browser/chatEditing/chatEditingModifiedFileEntry.ts` | `browser/common` |
 | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts` | `IUndoRedoService` | `vs/workbench/contrib/chat/browser/chatEditing/chatEditingModifiedNotebookEntry.ts` | `browser/common` |
+| `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts` | `IUndoRedoService` | `vs/workbench/contrib/chat/browser/widget/chatWidget.ts` | `browser/common` |
+| `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts` | `IUndoRedoService` | `vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `browser/common` |
 | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts` | `IUndoRedoService` | `vs/workbench/contrib/customEditor/browser/customEditorDiffInput.ts` | `browser/common` |
 | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts` | `IUndoRedoService` | `vs/workbench/contrib/customEditor/browser/customEditorInput.ts` | `browser/common` |
 | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts` | `IUndoRedoService` | `vs/workbench/contrib/files/browser/files.contribution.ts` | `browser/common` |
@@ -35041,6 +35208,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatQuestionCarouselPart.test.ts` | `browser/common` |
 | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `browser/common` |
 | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/chat/test/browser/widget/chatListWidget.test.ts` | `browser/common` |
+| `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/chat/test/browser/widget/input/chatInputPart.test.ts` | `browser/common` |
 | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/codeEditor/test/browser/suggestEnabledInput.test.ts` | `browser/common` |
 | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/comments/browser/simpleCommentEditor.ts` | `browser/common` |
 | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/issue/test/browser/issueReporterOverlay.test.ts` | `browser/common` |
@@ -35048,6 +35216,8 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/multiDiffEditor/test/browser/multiDiffEditorWithFileList.test.ts` | `browser/common` |
 | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/notebook/test/browser/cellEditorOverflowWidgets.test.ts` | `browser/common` |
 | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/scm/test/browser/scmInputLayout.test.ts` | `browser/common` |
+| `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `browser/common` |
+| `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `browser/common` |
 | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/contrib/testing/test/browser/testingExplorerView.test.ts` | `browser/common` |
 | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/test/browser/componentFixtures/editor/inlineCompletions/other.fixture.ts` | `browser/common` |
 | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts` | `IUserInteractionService` | `vs/workbench/test/browser/componentFixtures/fixtureFocus.ts` | `browser/common` |
@@ -35073,6 +35243,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/sessions/test/browser/auxiliaryBarPart.test.ts` | `browser/common` |
 | `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/sessions/test/browser/parts/panelPart.test.ts` | `browser/common` |
 | `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/workbench/api/browser/mainThreadComments.ts` | `browser/common` |
+| `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `browser/common` |
 | `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/workbench/api/test/browser/mainThreadTerminalService.test.ts` | `browser/common` |
 | `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/workbench/api/test/browser/mainThreadTreeViews.test.ts` | `browser/common` |
 | `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/workbench/browser/actions/layoutActions.ts` | `browser/common` |
@@ -35125,6 +35296,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/workbench/contrib/debug/browser/variablesView.ts` | `browser/common` |
 | `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/workbench/contrib/debug/browser/watchExpressionsView.ts` | `browser/common` |
 | `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/workbench/contrib/debug/browser/welcomeView.ts` | `browser/common` |
+| `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/workbench/contrib/debug/test/browser/callStackView.test.ts` | `browser/common` |
 | `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/workbench/contrib/debug/test/browser/debugSource.test.ts` | `browser/common` |
 | `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/workbench/contrib/editSessions/test/browser/editSessions.test.ts` | `browser/common` |
 | `viewDescriptorService@vs/workbench/common/views.ts` | `IViewDescriptorService` | `vs/workbench/contrib/extensions/browser/extensionsViewer.ts` | `browser/common` |
@@ -35248,6 +35420,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `viewsService@vs/workbench/services/views/common/viewsService.ts` | `IViewsService` | `vs/workbench/api/browser/mainThreadOutputService.ts` | `browser/common` |
 | `viewsService@vs/workbench/services/views/common/viewsService.ts` | `IViewsService` | `vs/workbench/api/browser/mainThreadTreeViews.ts` | `browser/common` |
 | `viewsService@vs/workbench/services/views/common/viewsService.ts` | `IViewsService` | `vs/workbench/api/test/browser/mainThreadChatSessions.test.ts` | `browser/common` |
+| `viewsService@vs/workbench/services/views/common/viewsService.ts` | `IViewsService` | `vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `browser/common` |
 | `viewsService@vs/workbench/services/views/common/viewsService.ts` | `IViewsService` | `vs/workbench/api/test/browser/mainThreadTerminalService.test.ts` | `browser/common` |
 | `viewsService@vs/workbench/services/views/common/viewsService.ts` | `IViewsService` | `vs/workbench/browser/actions/layoutActions.ts` | `browser/common` |
 | `viewsService@vs/workbench/services/views/common/viewsService.ts` | `IViewsService` | `vs/workbench/browser/parts/activitybar/activitybarPart.ts` | `browser/common` |
@@ -35517,6 +35690,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `webviewService@vs/workbench/contrib/webview/browser/webview.ts` | `IWebviewService` | `vs/workbench/contrib/webviewPanel/browser/webviewCommands.ts` | `browser/common` |
 | `webviewService@vs/workbench/contrib/webview/browser/webview.ts` | `IWebviewService` | `vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.ts` | `browser/common` |
 | `webviewService@vs/workbench/contrib/webview/browser/webview.ts` | `IWebviewService` | `vs/workbench/contrib/webviewPanel/test/browser/webviewEditorInputSerializer.test.ts` | `browser/common` |
+| `webviewService@vs/workbench/contrib/webview/browser/webview.ts` | `IWebviewService` | `vs/workbench/contrib/webviewPanel/test/browser/webviewWorkbenchService.test.ts` | `browser/common` |
 | `webviewService@vs/workbench/contrib/webview/browser/webview.ts` | `IWebviewService` | `vs/workbench/contrib/webviewView/browser/webviewViewPane.ts` | `browser/common` |
 | `webviewService@vs/workbench/contrib/webview/browser/webview.ts` | `IWebviewService` | `vs/workbench/contrib/webviewView/test/browser/webviewViewPane.test.ts` | `browser/common` |
 | `webviewService@vs/workbench/contrib/webview/browser/webview.ts` | `IWebviewService` | `vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts` | `browser/common` |
@@ -35559,6 +35733,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `windowsMainService@vs/platform/windows/electron-main/windows.ts` | `IWindowsMainService` | `vs/platform/native/electron-main/nativeHostMainService.ts` | `electron-main` |
 | `windowsMainService@vs/platform/windows/electron-main/windows.ts` | `IWindowsMainService` | `vs/platform/onboarding/electron-main/onboardingTryoutHandoff.ts` | `electron-main` |
 | `windowsMainService@vs/platform/windows/electron-main/windows.ts` | `IWindowsMainService` | `vs/platform/onboarding/test/electron-main/onboardingTryoutHandoff.test.ts` | `electron-main` |
+| `windowsMainService@vs/platform/windows/electron-main/windows.ts` | `IWindowsMainService` | `vs/platform/storage/test/electron-main/storageMainService.test.ts` | `electron-main` |
 | `windowsMainService@vs/platform/windows/electron-main/windows.ts` | `IWindowsMainService` | `vs/platform/update/electron-main/notAvailableUpdateDialog.ts` | `electron-main` |
 | `windowsMainService@vs/platform/windows/electron-main/windows.ts` | `IWindowsMainService` | `vs/platform/update/electron-main/unattendedRestartScheduler.ts` | `electron-main` |
 | `windowsMainService@vs/platform/windows/electron-main/windows.ts` | `IWindowsMainService` | `vs/platform/update/test/electron-main/unattendedRestartScheduler.test.ts` | `electron-main` |
@@ -35709,6 +35884,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts` | `IWorkspaceEditingService` | `vs/sessions/browser/web.main.ts` | `browser/common` |
 | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts` | `IWorkspaceEditingService` | `vs/sessions/electron-browser/sessions.main.ts` | `electron-browser` |
 | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts` | `IWorkspaceEditingService` | `vs/workbench/api/browser/mainThreadWorkspace.ts` | `browser/common` |
+| `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts` | `IWorkspaceEditingService` | `vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `browser/common` |
 | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts` | `IWorkspaceEditingService` | `vs/workbench/api/test/browser/mainThreadWorkspace.test.ts` | `browser/common` |
 | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts` | `IWorkspaceEditingService` | `vs/workbench/browser/actions/workspaceActions.ts` | `browser/common` |
 | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts` | `IWorkspaceEditingService` | `vs/workbench/browser/actions/workspaceCommands.ts` | `browser/common` |
@@ -35855,8 +36031,10 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/sessions/contrib/providers/agentHost/test/browser/mobileChatPhoneInputPresenter.test.ts` | `browser/common` |
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/sessions/contrib/providers/copilotChatSessions/test/browser/copilotChatSessionsProvider.test.ts` | `browser/common` |
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/sessions/contrib/providers/remoteAgentHost/browser/createDevContainerTool.ts` | `browser/common` |
+| `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/sessions/contrib/providers/remoteAgentHost/electron-browser/devContainerAgentHostConnector.contribution.ts` | `electron-browser` |
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/sessions/contrib/providers/remoteAgentHost/test/browser/createDevContainerTool.test.ts` | `browser/common` |
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/sessions/contrib/providers/remoteAgentHost/test/browser/remoteAgentHostSessionsProvider.test.ts` | `browser/common` |
+| `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/sessions/contrib/providers/remoteAgentHost/test/electron-browser/devContainerAgentHostConnector.test.ts` | `electron-browser` |
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/sessions/contrib/remoteSessions/browser/remoteSessionMessageRouter.ts` | `browser/common` |
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/sessions/contrib/remoteSessions/browser/remoteSessionService.ts` | `browser/common` |
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/sessions/contrib/remoteSessions/test/browser/remoteSessionMessageRouter.test.ts` | `browser/common` |
@@ -35924,6 +36102,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/workbench/contrib/issue/test/electron-browser/issueService.test.ts` | `electron-browser` |
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/workbench/contrib/mcp/common/mcpRegistry.ts` | `browser/common` |
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/workbench/contrib/mcp/test/common/mcpRegistry.test.ts` | `browser/common` |
+| `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/workbench/contrib/multiDiffEditor/browser/multiDiffDocumentSource.ts` | `browser/common` |
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/workbench/contrib/notebook/browser/contrib/saveParticipants/saveParticipants.ts` | `browser/common` |
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/workbench/contrib/notebook/browser/view/renderers/backLayerWebView.ts` | `browser/common` |
 | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustManagementService` | `vs/workbench/contrib/performance/browser/startupTimings.ts` | `browser/common` |
@@ -36003,6 +36182,7 @@ digest: `292c9b74908964d2885531429903add1dbcca637d0cca107660551040076828c`
 | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustRequestService` | `vs/sessions/contrib/remoteSessions/test/browser/remoteSessionService.test.ts` | `browser/common` |
 | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustRequestService` | `vs/sessions/services/sessions/test/browser/sessionsManagementService.test.ts` | `browser/common` |
 | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustRequestService` | `vs/workbench/api/browser/mainThreadWorkspace.ts` | `browser/common` |
+| `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustRequestService` | `vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `browser/common` |
 | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustRequestService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostCustomizationMarketplaceInstallProvider.ts` | `browser/common` |
 | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustRequestService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostPolicyContinuation.ts` | `browser/common` |
 | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts` | `IWorkspaceTrustRequestService` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts` | `browser/common` |

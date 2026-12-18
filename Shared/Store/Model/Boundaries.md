@@ -3,7 +3,7 @@
 # Store - Boundaries
 
 revision: `working-tree`
-digest: `daf65f737f051f9e5ef100b76094b7afd3034a498d556c52b452b13311215e5c`
+digest: `cbf0ce2f593c0c35d136c29b1fc2d8ce695caa2af4c0753e8de1bfb5e74d1425`
 
 | Service | Channels | Proxies | Schemas | Holes |
 |---|---|---|---|---:|
@@ -699,6 +699,7 @@ digest: `daf65f737f051f9e5ef100b76094b7afd3034a498d556c52b452b13311215e5c`
 | `sessionsChatViewStateService@vs/workbench/contrib/sessions/browser/chat/chatViewStateService.ts` | `[]` | `[]` | `["vs/workbench/contrib/sessions/browser/chat/chatViewStateService.ts#ISessionsChatViewStateService","vs/workbench/contrib/sessions/browser/chat/chatViewStateService.ts#SessionsChatViewStateService"]` | 0 |
 | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts` | `[]` | `[]` | `["vs/platform/github/common/githubService.ts#GitHubService","vs/platform/github/common/githubService.ts#IGitHubService","vs/workbench/contrib/sessions/browser/github/githubService.ts#GitHubService","vs/workbench/contrib/sessions/browser/github/githubService.ts#IGitHubService"]` | 2 |
 | `sessionsHostLayoutService@vs/workbench/services/sessions/browser/sessionsHostLayoutService.ts` | `[]` | `[]` | `["vs/workbench/services/sessions/browser/sessionsHostLayoutService.ts#ISessionsHostLayoutService"]` | 0 |
+| `sessionsLayoutEdgeTabsService@vs/sessions/browser/layoutEdgeTabsService.ts` | `[]` | `[]` | `["vs/sessions/browser/layoutEdgeTabsService.ts#ILayoutEdgeTabsService","vs/sessions/browser/layoutEdgeTabsService.ts#LayoutEdgeTabsService"]` | 0 |
 | `sessionsListModelService@vs/workbench/contrib/sessions/browser/sessionsListModelService.ts` | `[]` | `[]` | `["vs/workbench/contrib/sessions/browser/sessionsListModelService.ts#ISessionsListModelService","vs/workbench/contrib/sessions/browser/sessionsListModelService.ts#SessionsListModelService"]` | 5 |
 | `sessionsListPresentation@vs/workbench/contrib/sessions/browser/sessionsListPresentation.ts` | `[]` | `[]` | `["vs/workbench/contrib/sessions/browser/sessionsListPresentation.ts#ISessionsListPresentation"]` | 0 |
 | `sessionsListUndoService@vs/workbench/contrib/sessions/browser/sessionsListUndoService.ts` | `[]` | `[]` | `["vs/workbench/contrib/sessions/browser/sessionsListUndoService.ts#ISessionsListUndoService","vs/workbench/contrib/sessions/browser/sessionsListUndoService.ts#SessionsListUndoService"]` | 0 |

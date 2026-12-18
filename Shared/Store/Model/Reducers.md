@@ -3,7 +3,7 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `b1e44ea1107841dbd42b4bd6ddf1095d7270e96e31d9283548b2ce2e4a5bd5f9`
+digest: `57567eb887e63fc25c41199d48cffd30b004a3f186e7130e8905aba791824b32`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
@@ -27,3 +27,4 @@ digest: `b1e44ea1107841dbd42b4bd6ddf1095d7270e96e31d9283548b2ce2e4a5bd5f9`
 | `Selection::Derive` | `Store` | `Reduce` | `Constraint,Composition,Capability` | `Selection` |
 | `Subscription::Derive` | `Store` | `Reduce` | `Capability` | `Subscription` |
 | `Tree::Derive` | `Store` | `Reduce` | `Service,Channel,Proxy,Schema,Command,Condition,Event,StateFamily,Keybinding,ExtensionPoint,Menu` | `Tree` |
+| `View::Derive` | `Store` | `Derive` | `Family,View` | `View` |

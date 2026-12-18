@@ -3,7 +3,7 @@
 # Store - Capabilities
 
 revision: `working-tree`
-digest: `4561565f006aec73d448c93f4ef7638414f353ce1ac8e130e9676f61ff636e3e`
+digest: `1013232e1e0712214bc8396a275965f9299c28b673a14b948636f50f03cb9424`
 
 | Id | Provided_By | Compiled | Feature | Tokens |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ digest: `4561565f006aec73d448c93f4ef7638414f353ce1ac8e130e9676f61ff636e3e`
 | `AiRelatedInformation` | `Sky` | `false` | `aiRelatedInformation` | `IAiRelatedInformationService` |
 | `AiSettingsSearch` | `Sky` | `false` | `aiSettingsSearch` | `IAiSettingsSearchService` |
 | `AiToolUsage` | `Sky` | `false` | `aiToolUsage` | IAiToolUsageService, aiToolUsageService, anthropic.claude-code, google.gemini-cli-vscode-ide-companion, google.geminicodeassist, join.aiToolUsage, openai.chatgpt, workbench.action.showAiToolUsageProfile, workbench.contrib.aiToolUsage, workbench.contrib.aiToolUsageDesktopCollectors |
-| `Api` | `Cocoon` | `false` | `api` | ExtHostAgentEditorComments, ExtHostAiEmbeddingVector, ExtHostAiRelatedInformation, ExtHostAiSettingsSearch, ExtHostAuthentication, ExtHostBrowserTunnelProxy, ExtHostBrowsers, ExtHostChatAgents, ExtHostChatArtifactIntegrations, ExtHostChatContext, ExtHostChatDebug, ExtHostChatOutputRenderer, ExtHostChatProvider, ExtHostChatQuota, ExtHostChatSessions, ExtHostChatSkills |
+| `Api` | `Cocoon` | `false` | `api` | ExtHostAiEmbeddingVector, ExtHostAiRelatedInformation, ExtHostAiSettingsSearch, ExtHostAuthentication, ExtHostBrowserTunnelProxy, ExtHostBrowsers, ExtHostChatAgents, ExtHostChatArtifactIntegrations, ExtHostChatContext, ExtHostChatDebug, ExtHostChatOutputRenderer, ExtHostChatProvider, ExtHostChatQuota, ExtHostChatSessions, ExtHostChatSkills, ExtHostCodeMapper |
 | `ArtifactIntegrations` | `Wind` | `false` | `artifactIntegrations` | IArtifactIntegrationRegistry, artifactIntegrationRegistry |
 | `Assignment` | `Sky` | `false` | `assignment` | IAssignmentService, assignmentService |
 | `Authentication` | `Sky` | `false` | `authentication` | IAuthenticationAccessService, IAuthenticationExtensionsService, IAuthenticationMcpAccessService, IAuthenticationMcpService, IAuthenticationMcpUsageService, IAuthenticationQueryService, IAuthenticationService, IAuthenticationUsageService, IDynamicAuthenticationProviderStorageService, agent-host-mcp:remote/GitHub/https://api.example/mcp, dynamicAuthenticationProviderStorageService, workbench.action.manageAccounts, workbench.action.removeDynamicAuthenticationProviders, workbench.contrib.authentication, workbench.contrib.authenticationUsage, workbench.getCodeExchangeProxyEndpoints |
@@ -60,7 +60,7 @@ digest: `4561565f006aec73d448c93f4ef7638414f353ce1ac8e130e9676f61ff636e3e`
 | `CustomEditor` | `Sky` | `false` | `customEditor` | ICustomEditorService, customEditorService, test.markdownEditor, test.pdfEditor, workbench.contrib.complexCustomWorkingCopyEditorHandler, workbench.contrib.customEditorOutlineCreator, workbench.contrib.customEditorResolver |
 | `CustomizationMarketplace` | `Wind` | `false` | `customizationMarketplace` | ICustomizationMarketplaceService, IPlatformCustomizationMarketplaceService, customizationMarketplaceService, gallery.custom, gallery.default, mcpGallery.default, platformCustomizationMarketplaceService |
 | `DataChannel` | `Wind` | `false` | `dataChannel` | IDataChannelService, ILinkPresentationService, dataChannelService, linkPresentationService |
-| `Debug` | `Sky` | `false` | `debug` | IDebugService, IDebugVisualizerService, IExtensionHostDebugService, IPrivateBreakpointWidgetService, _executeInlineValueProvider, breakpointWidget.action.acceptInput, callStack.collapse, callStackWidget.goToFile, debug.action.openDisassemblyView, debug.action.toggleDisassemblyViewSourceCode, debug.addConfiguration, debug.addToWatchExpressions, debug.attachToCurrentCodeRenderer, debug.breakWhenValueChanges, debug.breakWhenValueIsAccessed, debug.breakWhenValueIsRead |
+| `Debug` | `Sky` | `false` | `debug` | IDebugService, IDebugVisualizerService, IExtensionHostDebugService, IPrivateBreakpointWidgetService, _executeInlineValueProvider, breakpointWidget.action.acceptInput, callStack.collapse, callStackWidget.goToFile, debug.action.goToDisassemblyAddress, debug.action.openDisassemblyView, debug.action.toggleDisassemblyViewSourceCode, debug.addConfiguration, debug.addToWatchExpressions, debug.attachToCurrentCodeRenderer, debug.breakWhenValueChanges, debug.breakWhenValueIsAccessed |
 | `Decorations` | `Sky` | `false` | `decorations` | IDecorationsService, IFileDecorationsService |
 | `DefaultAccount` | `Wind` | `false` | `defaultAccount` | IDefaultAccountService, defaultAccountService |
 | `Diagnostics` | `Wind` | `false` | `diagnostics` | - |
@@ -194,7 +194,7 @@ digest: `4561565f006aec73d448c93f4ef7638414f353ce1ac8e130e9676f61ff636e3e`
 | `Splash` | `Sky` | `false` | `splash` | ISplashStorageService, workbench.contrib.partsSplash |
 | `State` | `Wind` | `false` | `state` | IStateReadService, IStateService, stateReadService, stateService |
 | `Statusbar` | `Sky` | `false` | `statusbar` | IStatusbarService, statusBar.entry.showTooltip, statusBar.entry.toggleTooltip, statusbarService |
-| `Storage` | `Wind` | `false` | `storage` | IApplicationStorageMainService, IStorageMainService, IStorageService, applicationStorageMainService, storageMainService, storageService |
+| `Storage` | `Wind` | `false` | `storage` | IApplicationStorageMainService, IStorageMainService, IStorageService, applicationStorageMainService, storage, storageMainService, storageService |
 | `Suggest` | `Sky` | `false` | `suggest` | - |
 | `Surveys` | `Sky` | `false` | `surveys` | _workbench.action.openCopilotSurvey, workbench.action.openSurvey, workbench.contrib.languageSurveys, workbench.contrib.npsSurvey, workbench.editor.survey, workbench.input.survey |
 | `Tags` | `Sky` | `false` | `tags` | IWorkspaceTagsService, workbench.contrib.workspaceTags, workspaceTagsService |

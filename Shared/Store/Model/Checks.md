@@ -3,7 +3,7 @@
 # Store - Checks
 
 revision: `working-tree`
-digest: `2ab662b7a7300dc3c96e8e7334bb1eadc05bc0428505554f2073bb16b13cb482`
+digest: `b275835ef4bc272630ad5aa46f1a05c252b90051af5a1bfa7ae2c057c7c115f8`
 
 | Id | Subject | Severity | Message |
 |---|---|---|---|
@@ -14,6 +14,7 @@ digest: `2ab662b7a7300dc3c96e8e7334bb1eadc05bc0428505554f2073bb16b13cb482`
 | `Candidate_Consistent` | `Shared/Store::Candidate` | `Error` | every candidate names its subject, kind, why, evidence, gate and status |
 | `Capability_Consistent` | `Shared/Store::Capability` | `Error` | every capability has an id and provider; a compiled capability has a feature name and tokens |
 | `Check_Consistent` | `Shared/Store::Check` | `Error` | the Check table equals Check::Defaults() ids |
+| `Column_Consistent` | `Shared/Store::Column` | `Error` | every column names its table, name, type, default, flags and position |
 | `Commitlog_Consistent` | `Shared/Store::Commitlog` | `Error` | every commitlog row names its sequence, digest and write set |
 | `Composition_Consistent` | `Shared/Store::Composition` | `Error` | every composition has an id and capabilities or roots, and names existing capabilities |
 | `Concept_Consistent` | `Shared/Store::Concept` | `Error` | every concept names its id, title, family, source, definition, status and digest |
@@ -56,6 +57,7 @@ digest: `2ab662b7a7300dc3c96e8e7334bb1eadc05bc0428505554f2073bb16b13cb482`
 | `Every_Port_Has_A_Lifecycle` | `Shared/Store::Port` | `Error` | every port names a machine whose transitions use only the port's hooks |
 | `Every_Read_Key_Is_Declared` | `Shared/Store::Env` | `Error` | every Land env key read by the source is declared in a .env.Land\* file |
 | `Every_Reducer_Has_A_Dispatcher` | `Shared/Store::Reducer` | `Error` | every Store-owned reducer declared in the Reducer table has a dispatcher in Reducer::Run |
+| `Every_Reducer_Is_Isolated` | `Shared/Store::Reducer` | `Error` | the reducer dispatch body touches the store only: no fs, net or process calls |
 | `Every_Round_Names_Input_And_State` | `Shared/Store::Round` | `Error` | every round names its input digest and state hash |
 | `Every_Schema_Has_A_Major` | `Shared/Store::Family` | `Error` | every family schema id names a major suffix |
 | `Every_Settled_Step_Has_A_Receipt` | `Shared/Store::Procedure` | `Error` | a fully settled procedure plan has a receipt whose output is its plan digest and rule its procedure |
@@ -69,12 +71,14 @@ digest: `2ab662b7a7300dc3c96e8e7334bb1eadc05bc0428505554f2073bb16b13cb482`
 | `Extension_Consistent` | `Shared/Store::Extension` | `Error` | every extension names its id, directory, entry points and dependencies |
 | `FactKind_Consistent` | `Shared/Store::FactKind` | `Error` | every fact kind names its id, node, callee, arg, fields, key, side and derivation |
 | `Feature_Consistent` | `Shared/Store::Feature` | `Error` | every feature names an existing capability, reducer, check and rail |
+| `Filter_Consistent` | `Shared/Store::Filter` | `Error` | every filter names its id, table and predicate |
 | `Freeze_Consistent` | `Shared/Store::Freeze` | `Error` | every freeze names its id, variant, kind, target, key, value, digest and derivation |
 | `Hook_Consistent` | `Shared/Store::Hook` | `Error` | every hook names its id, module, table, phase, event, reducer and order |
 | `Host_Consistent` | `Shared/Store::Host` | `Error` | every host names its id, root and frontendDist |
 | `Host_Entry_Consistent` | `Shared/Store::Host_Entry` | `Error` | every host entry names its host, source address, destination and mode (Disk or Embed) |
 | `Keybinding_Consistent` | `Shared/Store::Keybinding` | `Error` | every keybinding names its command, key, when, platform, module and line |
 | `Keys_Consistent` | `Shared/Store::Keys` | `Error` | the Keys table equals Keys::Collect (no missing or stale key) |
+| `Listener_Consistent` | `Shared/Store::Listener` | `Error` | every listener names its id, table, predicate and view |
 | `Lock_Consistent` | `Shared/Store::Lock` | `Error` | every lock names its id, variant, count, digest and derivation |
 | `Machine_Terminal_States` | `Shared/Store::Machine` | `Error` | every machine has an initial state and at least one terminal state (a state with no outgoing transition) |
 | `Manifest_Consistent` | `Shared/Store::Manifest` | `Error` | manifest equals Derive_From_Rails for the active composition |

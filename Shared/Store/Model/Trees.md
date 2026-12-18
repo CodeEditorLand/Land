@@ -3,7 +3,7 @@
 # Store - Trees
 
 revision: `working-tree`
-digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
+digest: `8315093263f27564507a1fd4ab8df1f863af919464aff72ec0ea3438c089aa3f`
 
 | Id | Prefixes | Element | Services | Channels | Proxies | Schemas | Commands | Conditions | Events | StateFamilies | Keybindings | ExtensionPoints | Menus |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -16,7 +16,7 @@ digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
 | `actions` | `["vs/platform/actions","vs/workbench/services/actions"]` | `Wind` | 2 | 0 | 0 | 77 | 7 | 2 | 16 | 0 | 0 | 3 | 38 |
 | `activity` | `["vs/workbench/services/activity"]` | `Sky` | 1 | 0 | 0 | 14 | 0 | 0 | 4 | 0 | 0 | 0 | 0 |
 | `agentEditorComments` | `["vs/workbench/services/agentEditorComments"]` | `Sky` | 1 | 0 | 0 | 9 | 0 | 0 | 6 | 0 | 0 | 0 | 0 |
-| `agentHost` | `["vs/platform/agentHost","vs/workbench/services/agentHost"]` | `Wind` | 124 | 6 | 0 | 6937 | 153 | 375 | 669 | 64 | 0 | 0 | 0 |
+| `agentHost` | `["vs/platform/agentHost","vs/workbench/services/agentHost"]` | `Wind` | 124 | 6 | 0 | 6942 | 153 | 377 | 672 | 64 | 0 | 0 | 0 |
 | `agentPlugins` | `["vs/platform/agentPlugins"]` | `Wind` | 0 | 0 | 0 | 18 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | `agentsMode` | `["vs/workbench/services/agentsMode"]` | `Sky` | 1 | 0 | 0 | 13 | 2 | 0 | 6 | 0 | 0 | 0 | 0 |
 | `agentsVoice` | `["vs/workbench/contrib/agentsVoice"]` | `Sky` | 2 | 0 | 0 | 38 | 23 | 0 | 1 | 0 | 0 | 0 | 1 |
@@ -24,7 +24,7 @@ digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
 | `aiRelatedInformation` | `["vs/workbench/services/aiRelatedInformation"]` | `Sky` | 1 | 0 | 0 | 8 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `aiSettingsSearch` | `["vs/workbench/services/aiSettingsSearch"]` | `Sky` | 1 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `aiToolUsage` | `["vs/workbench/contrib/aiToolUsage"]` | `Sky` | 1 | 0 | 0 | 48 | 8 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `api` | `["vs/workbench/api"]` | `Cocoon` | 43 | 0 | 170 | 1649 | 144 | 23 | 238 | 5 | 0 | 7 | 0 |
+| `api` | `["vs/workbench/api"]` | `Cocoon` | 43 | 0 | 170 | 1654 | 145 | 23 | 241 | 5 | 0 | 7 | 0 |
 | `artifactIntegrations` | `["vs/platform/artifactIntegrations"]` | `Wind` | 1 | 0 | 0 | 119 | 0 | 2 | 12 | 0 | 0 | 0 | 0 |
 | `assignment` | `["vs/platform/assignment","vs/workbench/services/assignment"]` | `Sky` | 1 | 0 | 0 | 28 | 0 | 0 | 9 | 1 | 0 | 0 | 0 |
 | `authentication` | `["vs/workbench/contrib/authentication","vs/workbench/services/authentication"]` | `Sky` | 9 | 0 | 0 | 105 | 7 | 0 | 30 | 0 | 0 | 1 | 4 |
@@ -32,16 +32,16 @@ digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
 | `backup` | `["vs/platform/backup"]` | `Wind` | 1 | 0 | 0 | 10 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
 | `banner` | `["vs/workbench/services/banner"]` | `Sky` | 1 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `base-browser` | `["vs/base/browser"]` | `Unknown` | 0 | 0 | 0 | 721 | 2 | 24 | 211 | 2 | 0 | 0 | 0 |
-| `base-common` | `["vs/base/common"]` | `Unknown` | 0 | 0 | 0 | 815 | 2 | 33 | 23 | 8 | 0 | 0 | 0 |
+| `base-common` | `["vs/base/common"]` | `Unknown` | 0 | 0 | 0 | 816 | 2 | 33 | 23 | 8 | 0 | 0 | 0 |
 | `base-node` | `["vs/base/node"]` | `Unknown` | 0 | 0 | 0 | 38 | 0 | 20 | 0 | 0 | 0 | 0 | 0 |
-| `base-parts` | `["vs/base/parts"]` | `Unknown` | 0 | 6 | 0 | 180 | 0 | 12 | 22 | 3 | 0 | 0 | 0 |
-| `base-test` | `["vs/base/test"]` | `Unknown` | 0 | 0 | 0 | 120 | 10 | 86 | 5 | 0 | 0 | 0 | 0 |
+| `base-parts` | `["vs/base/parts"]` | `Unknown` | 0 | 6 | 0 | 181 | 0 | 12 | 22 | 3 | 0 | 0 | 0 |
+| `base-test` | `["vs/base/test"]` | `Unknown` | 0 | 0 | 0 | 120 | 10 | 89 | 5 | 0 | 0 | 0 | 0 |
 | `bracketPairColorizer2Telemetry` | `["vs/workbench/contrib/bracketPairColorizer2Telemetry"]` | `Sky` | 0 | 0 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `browserView` | `["vs/platform/browserView","vs/workbench/contrib/browserView","vs/workbench/services/browserView"]` | `Sky` | 8 | 1 | 0 | 407 | 23 | 4 | 158 | 1 | 0 | 0 | 8 |
+| `browserView` | `["vs/platform/browserView","vs/workbench/contrib/browserView","vs/workbench/services/browserView"]` | `Sky` | 8 | 1 | 0 | 411 | 24 | 4 | 162 | 1 | 0 | 0 | 8 |
 | `bulkEdit` | `["vs/workbench/contrib/bulkEdit"]` | `Sky` | 0 | 0 | 0 | 55 | 7 | 1 | 2 | 1 | 0 | 0 | 0 |
 | `callHierarchy` | `["vs/workbench/contrib/callHierarchy"]` | `Sky` | 0 | 0 | 0 | 20 | 8 | 0 | 0 | 1 | 0 | 0 | 0 |
 | `canvases` | `["vs/workbench/contrib/canvases"]` | `Sky` | 2 | 0 | 0 | 42 | 7 | 0 | 4 | 0 | 0 | 0 | 1 |
-| `chat` | `["vs/platform/chat","vs/workbench/contrib/chat","vs/workbench/services/chat"]` | `Sky` | 143 | 0 | 0 | 5310 | 1013 | 133 | 812 | 52 | 2 | 10 | 43 |
+| `chat` | `["vs/platform/chat","vs/workbench/contrib/chat","vs/workbench/services/chat"]` | `Sky` | 143 | 0 | 0 | 5319 | 1014 | 134 | 817 | 52 | 2 | 10 | 43 |
 | `chatWindow` | `["vs/workbench/contrib/chatWindow"]` | `Sky` | 1 | 0 | 0 | 62 | 10 | 0 | 18 | 1 | 0 | 0 | 0 |
 | `checksum` | `["vs/platform/checksum"]` | `Wind` | 1 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `clipboard` | `["vs/platform/clipboard","vs/workbench/services/clipboard"]` | `Sky` | 1 | 0 | 0 | 5 | 0 | 2 | 0 | 0 | 0 | 0 | 0 |
@@ -49,8 +49,8 @@ digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
 | `codeActions` | `["vs/workbench/contrib/codeActions"]` | `Sky` | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `codeEditor` | `["vs/workbench/contrib/codeEditor"]` | `Sky` | 0 | 0 | 0 | 119 | 56 | 12 | 10 | 0 | 4 | 0 | 5 |
 | `commands` | `["vs/platform/commands","vs/workbench/contrib/commands","vs/workbench/services/commands"]` | `Wind` | 1 | 0 | 0 | 11 | 6 | 0 | 5 | 0 | 0 | 0 | 0 |
-| `comments` | `["vs/workbench/contrib/comments"]` | `Sky` | 1 | 0 | 0 | 108 | 9 | 1 | 52 | 0 | 0 | 0 | 0 |
-| `configuration` | `["vs/platform/configuration","vs/workbench/services/configuration"]` | `Sky` | 4 | 0 | 0 | 114 | 12 | 9 | 64 | 0 | 0 | 0 | 0 |
+| `comments` | `["vs/workbench/contrib/comments"]` | `Sky` | 1 | 0 | 0 | 120 | 9 | 1 | 57 | 0 | 0 | 0 | 0 |
+| `configuration` | `["vs/platform/configuration","vs/workbench/services/configuration"]` | `Sky` | 4 | 0 | 0 | 115 | 12 | 9 | 64 | 0 | 0 | 0 | 0 |
 | `configurationResolver` | `["vs/workbench/services/configurationResolver"]` | `Sky` | 1 | 0 | 0 | 27 | 0 | 11 | 2 | 0 | 0 | 0 | 0 |
 | `contextkey` | `["vs/platform/contextkey"]` | `Wind` | 1 | 0 | 0 | 52 | 2 | 19 | 3 | 0 | 0 | 0 | 0 |
 | `contextmenu` | `["vs/workbench/services/contextmenu"]` | `Sky` | 0 | 0 | 0 | 2 | 0 | 7 | 2 | 0 | 0 | 0 | 0 |
@@ -59,7 +59,7 @@ digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
 | `customEditor` | `["vs/workbench/contrib/customEditor"]` | `Sky` | 1 | 0 | 0 | 47 | 5 | 0 | 12 | 0 | 0 | 1 | 0 |
 | `customizationMarketplace` | `["vs/platform/customizationMarketplace"]` | `Wind` | 2 | 0 | 0 | 34 | 3 | 0 | 2 | 0 | 0 | 0 | 0 |
 | `dataChannel` | `["vs/platform/dataChannel","vs/workbench/services/dataChannel"]` | `Wind` | 2 | 0 | 0 | 26 | 0 | 0 | 5 | 0 | 0 | 1 | 0 |
-| `debug` | `["vs/platform/debug","vs/workbench/contrib/debug"]` | `Sky` | 4 | 1 | 0 | 592 | 146 | 50 | 116 | 3 | 20 | 3 | 25 |
+| `debug` | `["vs/platform/debug","vs/workbench/contrib/debug"]` | `Sky` | 4 | 1 | 0 | 594 | 151 | 55 | 116 | 3 | 21 | 3 | 25 |
 | `decorations` | `["vs/workbench/services/decorations"]` | `Sky` | 1 | 0 | 0 | 11 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
 | `defaultAccount` | `["vs/platform/defaultAccount"]` | `Wind` | 1 | 0 | 0 | 5 | 0 | 0 | 10 | 0 | 0 | 0 | 0 |
 | `diagnostics` | `["vs/platform/diagnostics"]` | `Wind` | 0 | 0 | 0 | 29 | 0 | 4 | 0 | 0 | 0 | 0 | 0 |
@@ -73,7 +73,7 @@ digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
 | `editTelemetry` | `["vs/workbench/contrib/editTelemetry"]` | `Sky` | 2 | 0 | 0 | 78 | 7 | 0 | 9 | 0 | 0 | 0 | 0 |
 | `editor` | `["vs/platform/editor","vs/workbench/services/editor"]` | `Sky` | 7 | 0 | 0 | 143 | 38 | 3 | 58 | 2 | 0 | 0 | 0 |
 | `editor-browser` | `["vs/editor/browser"]` | `Unknown` | 5 | 0 | 0 | 659 | 11 | 2 | 107 | 9 | 0 | 0 | 5 |
-| `editor-common` | `["vs/editor/common"]` | `Unknown` | 14 | 0 | 0 | 1202 | 1 | 0 | 83 | 22 | 0 | 0 | 0 |
+| `editor-common` | `["vs/editor/common"]` | `Unknown` | 14 | 0 | 0 | 1202 | 1 | 1 | 83 | 22 | 0 | 0 | 0 |
 | `editor-contrib` | `["vs/editor/contrib"]` | `Unknown` | 8 | 0 | 0 | 961 | 247 | 13 | 69 | 8 | 8 | 0 | 1 |
 | `editor-editor.api.ts` | `["vs/editor/editor.api.ts"]` | `Unknown` | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `editor-standalone` | `["vs/editor/standalone"]` | `Unknown` | 1 | 0 | 0 | 121 | 11 | 2 | 34 | 0 | 0 | 0 | 0 |
@@ -88,7 +88,7 @@ digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
 | `extensions` | `["vs/platform/extensions","vs/workbench/contrib/extensions","vs/workbench/services/extensions"]` | `Sky` | 9 | 1 | 0 | 502 | 176 | 25 | 64 | 4 | 0 | 0 | 3 |
 | `externalTerminal` | `["vs/platform/externalTerminal","vs/workbench/contrib/externalTerminal"]` | `Wind` | 3 | 0 | 0 | 12 | 3 | 1 | 0 | 0 | 1 | 0 | 1 |
 | `externalUriOpener` | `["vs/workbench/contrib/externalUriOpener"]` | `Sky` | 1 | 0 | 0 | 14 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
-| `files` | `["vs/platform/files","vs/workbench/contrib/files","vs/workbench/services/files"]` | `Sky` | 4 | 1 | 0 | 283 | 78 | 131 | 71 | 0 | 12 | 0 | 46 |
+| `files` | `["vs/platform/files","vs/workbench/contrib/files","vs/workbench/services/files"]` | `Sky` | 4 | 1 | 0 | 283 | 78 | 133 | 71 | 0 | 12 | 0 | 46 |
 | `filesConfiguration` | `["vs/workbench/services/filesConfiguration"]` | `Sky` | 1 | 0 | 0 | 9 | 0 | 1 | 8 | 2 | 0 | 0 | 0 |
 | `folding` | `["vs/workbench/contrib/folding"]` | `Sky` | 0 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `format` | `["vs/workbench/contrib/format"]` | `Sky` | 1 | 0 | 0 | 4 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
@@ -133,16 +133,16 @@ digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
 | `markers` | `["vs/platform/markers","vs/workbench/contrib/markers"]` | `Sky` | 1 | 0 | 0 | 76 | 17 | 0 | 19 | 1 | 0 | 0 | 0 |
 | `mcp` | `["vs/platform/mcp","vs/workbench/contrib/mcp","vs/workbench/services/mcp"]` | `Sky` | 15 | 1 | 0 | 745 | 40 | 4 | 94 | 12 | 0 | 0 | 1 |
 | `mediaPreview` | `["vs/workbench/contrib/mediaPreview"]` | `Sky` | 0 | 0 | 0 | 41 | 15 | 16 | 3 | 0 | 0 | 0 | 0 |
-| `menubar` | `["vs/platform/menubar"]` | `Wind` | 2 | 0 | 0 | 16 | 0 | 17 | 2 | 0 | 0 | 0 | 0 |
+| `menubar` | `["vs/platform/menubar"]` | `Wind` | 2 | 0 | 0 | 16 | 0 | 18 | 2 | 0 | 0 | 0 | 0 |
 | `mergeEditor` | `["vs/workbench/contrib/mergeEditor"]` | `Sky` | 0 | 0 | 0 | 125 | 30 | 0 | 1 | 4 | 0 | 0 | 0 |
 | `meteredConnection` | `["vs/platform/meteredConnection","vs/workbench/contrib/meteredConnection"]` | `Wind` | 1 | 0 | 0 | 16 | 3 | 0 | 3 | 0 | 0 | 0 | 0 |
 | `model` | `["vs/workbench/services/model"]` | `Sky` | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `modernUI` | `["vs/workbench/contrib/modernUI"]` | `Sky` | 0 | 0 | 0 | 7 | 2 | 5 | 2 | 0 | 0 | 0 | 0 |
-| `multiDiffEditor` | `["vs/workbench/contrib/multiDiffEditor"]` | `Sky` | 1 | 0 | 0 | 59 | 18 | 0 | 1 | 0 | 0 | 0 | 0 |
+| `multiDiffEditor` | `["vs/workbench/contrib/multiDiffEditor"]` | `Sky` | 1 | 0 | 0 | 63 | 18 | 0 | 1 | 0 | 0 | 0 | 0 |
 | `namedLayouts` | `["vs/workbench/contrib/namedLayouts"]` | `Sky` | 1 | 0 | 0 | 24 | 15 | 2 | 15 | 0 | 0 | 0 | 1 |
-| `native` | `["vs/platform/native"]` | `Wind` | 3 | 0 | 0 | 45 | 0 | 20 | 51 | 1 | 0 | 0 | 0 |
+| `native` | `["vs/platform/native"]` | `Wind` | 3 | 0 | 0 | 42 | 0 | 21 | 49 | 1 | 0 | 0 | 0 |
 | `networkFilter` | `["vs/platform/networkFilter"]` | `Wind` | 1 | 0 | 0 | 3 | 0 | 0 | 3 | 0 | 0 | 0 | 0 |
-| `notebook` | `["vs/workbench/contrib/notebook","vs/workbench/services/notebook"]` | `Sky` | 16 | 0 | 0 | 859 | 197 | 6 | 231 | 3 | 0 | 3 | 11 |
+| `notebook` | `["vs/workbench/contrib/notebook","vs/workbench/services/notebook"]` | `Sky` | 16 | 0 | 0 | 860 | 197 | 6 | 231 | 3 | 0 | 3 | 11 |
 | `notification` | `["vs/platform/notification","vs/workbench/services/notification"]` | `Wind` | 1 | 0 | 0 | 33 | 0 | 0 | 7 | 0 | 0 | 0 | 0 |
 | `observable` | `["vs/platform/observable"]` | `Wind` | 0 | 0 | 0 | 10 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `onboarding` | `["vs/platform/onboarding","vs/workbench/contrib/onboarding"]` | `Sky` | 3 | 0 | 0 | 118 | 31 | 0 | 34 | 1 | 0 | 0 | 0 |
@@ -175,14 +175,14 @@ digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
 | `request` | `["vs/platform/request","vs/workbench/services/request"]` | `Wind` | 1 | 0 | 0 | 20 | 1 | 3 | 3 | 0 | 0 | 0 | 0 |
 | `sandbox` | `["vs/platform/sandbox"]` | `Wind` | 3 | 0 | 0 | 46 | 0 | 1 | 5 | 0 | 0 | 0 | 0 |
 | `sash` | `["vs/workbench/contrib/sash"]` | `Sky` | 0 | 0 | 0 | 2 | 2 | 0 | 2 | 0 | 0 | 0 | 0 |
-| `scm` | `["vs/workbench/contrib/scm"]` | `Sky` | 4 | 0 | 0 | 227 | 42 | 2 | 72 | 2 | 9 | 0 | 4 |
+| `scm` | `["vs/workbench/contrib/scm"]` | `Sky` | 4 | 0 | 0 | 227 | 43 | 2 | 72 | 2 | 9 | 0 | 4 |
 | `screenshotTool` | `["vs/workbench/contrib/screenshotTool"]` | `Sky` | 2 | 0 | 0 | 43 | 0 | 3 | 9 | 0 | 0 | 0 | 0 |
 | `scrollLocking` | `["vs/workbench/contrib/scrollLocking"]` | `Sky` | 0 | 0 | 0 | 1 | 3 | 0 | 1 | 0 | 0 | 0 | 0 |
 | `search` | `["vs/workbench/contrib/search","vs/workbench/services/search"]` | `Sky` | 5 | 0 | 0 | 314 | 7 | 16 | 17 | 1 | 0 | 0 | 0 |
-| `searchEditor` | `["vs/workbench/contrib/searchEditor"]` | `Sky` | 0 | 0 | 0 | 16 | 10 | 0 | 2 | 0 | 0 | 0 | 0 |
-| `secrets` | `["vs/platform/secrets","vs/workbench/services/secrets"]` | `Wind` | 1 | 0 | 0 | 10 | 0 | 2 | 5 | 0 | 0 | 0 | 0 |
+| `searchEditor` | `["vs/workbench/contrib/searchEditor"]` | `Sky` | 0 | 0 | 0 | 17 | 10 | 0 | 2 | 0 | 0 | 0 | 0 |
+| `secrets` | `["vs/platform/secrets","vs/workbench/services/secrets"]` | `Wind` | 1 | 0 | 0 | 11 | 0 | 2 | 5 | 0 | 0 | 0 | 0 |
 | `sessionChanges` | `["vs/workbench/contrib/sessionChanges"]` | `Sky` | 0 | 0 | 0 | 108 | 19 | 8 | 10 | 0 | 0 | 0 | 7 |
-| `sessions` | `["vs/sessions","vs/workbench/contrib/sessions","vs/workbench/services/sessions"]` | `Sky` | 89 | 0 | 0 | 3382 | 999 | 276 | 654 | 33 | 11 | 0 | 137 |
+| `sessions` | `["vs/sessions","vs/workbench/contrib/sessions","vs/workbench/services/sessions"]` | `Sky` | 90 | 0 | 0 | 3417 | 1005 | 276 | 659 | 33 | 11 | 0 | 137 |
 | `share` | `["vs/workbench/contrib/share"]` | `Sky` | 1 | 0 | 0 | 7 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `sharedProcess` | `["vs/platform/sharedProcess","vs/workbench/services/sharedProcess"]` | `Wind` | 0 | 0 | 0 | 3 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | `shell` | `["vs/platform/shell"]` | `Wind` | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -192,7 +192,7 @@ digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
 | `splash` | `["vs/workbench/contrib/splash"]` | `Sky` | 1 | 0 | 0 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `state` | `["vs/platform/state"]` | `Wind` | 2 | 0 | 0 | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `statusbar` | `["vs/workbench/services/statusbar"]` | `Sky` | 1 | 0 | 0 | 10 | 2 | 0 | 1 | 0 | 0 | 0 | 0 |
-| `storage` | `["vs/platform/storage","vs/workbench/services/storage"]` | `Wind` | 3 | 0 | 0 | 58 | 0 | 0 | 20 | 0 | 0 | 0 | 0 |
+| `storage` | `["vs/platform/storage","vs/workbench/services/storage"]` | `Wind` | 3 | 1 | 0 | 61 | 0 | 0 | 19 | 0 | 0 | 0 | 0 |
 | `suggest` | `["vs/workbench/services/suggest"]` | `Sky` | 0 | 0 | 0 | 24 | 0 | 1 | 8 | 2 | 0 | 0 | 0 |
 | `surveys` | `["vs/workbench/contrib/surveys"]` | `Sky` | 0 | 0 | 0 | 16 | 6 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `tags` | `["vs/workbench/contrib/tags"]` | `Sky` | 1 | 0 | 0 | 5 | 1 | 1 | 0 | 0 | 0 | 0 | 0 |
@@ -225,10 +225,10 @@ digest: `c33f7da4ab46d89c9a2a9d0b78a22afc10e987c593306927e6adcacfe31ceb01`
 | `userDataSync` | `["vs/platform/userDataSync","vs/workbench/contrib/userDataSync","vs/workbench/services/userDataSync"]` | `Wind` | 13 | 1 | 0 | 197 | 23 | 16 | 55 | 1 | 0 | 0 | 2 |
 | `userInteraction` | `["vs/platform/userInteraction"]` | `Wind` | 1 | 0 | 0 | 4 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `utilityProcess` | `["vs/platform/utilityProcess","vs/workbench/services/utilityProcess"]` | `Wind` | 2 | 0 | 0 | 24 | 0 | 1 | 3 | 0 | 0 | 0 | 0 |
-| `views` | `["vs/workbench/services/views"]` | `Sky` | 1 | 0 | 0 | 15 | 3 | 0 | 38 | 0 | 0 | 0 | 2 |
+| `views` | `["vs/workbench/services/views"]` | `Sky` | 1 | 0 | 0 | 15 | 3 | 0 | 41 | 0 | 0 | 0 | 2 |
 | `webContentExtractor` | `["vs/platform/webContentExtractor"]` | `Wind` | 2 | 0 | 0 | 29 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | `webWorker` | `["vs/platform/webWorker"]` | `Wind` | 1 | 0 | 0 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| `webview` | `["vs/platform/webview","vs/workbench/contrib/webview"]` | `Sky` | 2 | 0 | 0 | 67 | 2 | 6 | 26 | 0 | 0 | 0 | 3 |
+| `webview` | `["vs/platform/webview","vs/workbench/contrib/webview"]` | `Sky` | 2 | 0 | 0 | 67 | 2 | 7 | 26 | 0 | 0 | 0 | 3 |
 | `webviewPanel` | `["vs/workbench/contrib/webviewPanel"]` | `Sky` | 1 | 0 | 0 | 21 | 6 | 1 | 3 | 0 | 0 | 0 | 0 |
 | `webviewView` | `["vs/workbench/contrib/webviewView"]` | `Sky` | 1 | 0 | 0 | 8 | 0 | 0 | 2 | 0 | 0 | 0 | 0 |
 | `welcomeBanner` | `["vs/workbench/contrib/welcomeBanner"]` | `Sky` | 0 | 0 | 0 | 1 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
