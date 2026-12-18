@@ -51,12 +51,13 @@ Family! {
 		/// The write set: `Family:Count` per `Write_Rows` call.
 		Writes: Vec<String>,
 
-		/// The outermost reducer that ran the transaction (empty when the
-		/// write bypassed `Reducer::Run`).
-		Reducer: String,
+		/// The outermost reducer that ran the transaction (absent on rows
+		/// written before the field existed).
+		Reducer: Option<String>,
 
-		/// The transaction outcome (`Ok` for every committed row).
-		Outcome: String,
+		/// The transaction outcome (`Ok` for every committed row; absent on
+		/// older rows).
+		Outcome: Option<String>,
 	},
 
 	Key: |Each: &Type| format!("{:010}", Each.Seq),

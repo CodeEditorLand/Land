@@ -5,10 +5,8 @@ use std::path::PathBuf;
 use Store::{Column, Schema};
 
 fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir().join(format!(
-		"land-store-column-{Name}-{}.redb",
-		std::process::id()
-	));
+	let At = std::env::temp_dir()
+		.join(format!("land-store-column-{Name}-{}.redb", std::process::id()));
 
 	let _ = std::fs::remove_file(&At);
 
@@ -18,7 +16,9 @@ fn Scratch(Name:&str) -> PathBuf {
 fn Member(Name:&str, Kind:&str, Signature:&str) -> Schema::Member {
 	Schema::Member {
 		Name:Name.to_string(),
+
 		Kind:Kind.to_string(),
+
 		Signature:Signature.to_string(),
 	}
 }

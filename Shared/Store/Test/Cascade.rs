@@ -5,10 +5,8 @@ use std::path::PathBuf;
 use Store::{Cascade, Connection};
 
 fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir().join(format!(
-		"land-store-cascade-{Name}-{}.redb",
-		std::process::id()
-	));
+	let At = std::env::temp_dir()
+		.join(format!("land-store-cascade-{Name}-{}.redb", std::process::id()));
 
 	let _ = std::fs::remove_file(&At);
 
@@ -18,10 +16,15 @@ fn Scratch(Name:&str) -> PathBuf {
 fn Reducer_Row(Id:&str, Kind:&str, Writes:&[&str]) -> Store::Reducer::Type {
 	Store::Reducer::Type {
 		Id:Id.to_string(),
+
 		Element:"Store".to_string(),
+
 		Kind:Kind.to_string(),
+
 		Lifecycle:String::new(),
+
 		Reads:vec![],
+
 		Writes:Writes.iter().map(|Each| Each.to_string()).collect(),
 	}
 }
@@ -40,9 +43,13 @@ fn Seed(At:&std::path::Path) {
 fn Edge(Id:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
 	Connection::Type {
 		Id:Id.to_string(),
+
 		From:From.to_string(),
+
 		To:To.to_string(),
+
 		Kind:Kind.to_string(),
+
 		Order:1,
 	}
 }

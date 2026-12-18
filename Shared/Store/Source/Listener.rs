@@ -69,11 +69,11 @@ Family! {
 /// One committed transaction's bundled update: at most one per commit.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Update {
-	pub Seq: u64,
+	pub Seq:u64,
 
-	pub Reducer: String,
+	pub Reducer:String,
 
-	pub Listeners: Vec<String>,
+	pub Listeners:Vec<String>,
 }
 
 /// The listeners on one table, ordered by `Id`.
@@ -82,12 +82,54 @@ pub fn For_Table(
 
 	Table:&str,
 ) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> = Read(Store)?
-		.into_iter()
-		.filter(|Each| Each.Table == Table)
-		.collect();
+	let mut Out:Vec<Type> =
+		Read(Store)?.into_iter().filter(|Each| Each.Table == Table).collect();
 
 	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+
+	Ok(Out)
+}
+
+/// The rows a listener's query matches: the watched table's rows as JSON,
+/// filtered by `Where` (`Filter::Allows`) when non-empty. A listener whose
+/// table is not a family is refused by name.
+pub fn Rows(
+	Store:&std::path::Path,
+
+	Id:&str,
+) -> Result<Vec<serde_json::Value>, String> {
+	let One = Read(Store)?
+		.into_iter()
+		.find(|Each| Each.Id == Id)
+		.ok_or_else(|| format!("unknown listener `{Id}`"))?;
+
+	let Family = crate::Family::All()
+		.into_iter()
+		.find(|Each| Each.Name == One.Table)
+		.ok_or_else(|| {
+			format!(
+				"listener `{Id}` watches `{}`, which no family owns",
+				One.Table
+			)
+		})?;
+
+	let Rows = (Family.Rows)(Store)?;
+
+	let mut Out:Vec<serde_json::Value> = Vec::new();
+
+	for Row in Rows {
+		if !One.Where.is_empty() && !crate::Filter::Allows(&One.Where, &Row) {
+			continue;
+		}
+
+		// Row-level security: a filter on the watched table hides rows the
+		// query would otherwise return.
+		if !crate::Filter::Permits(Store, &One.Table, &Row)? {
+			continue;
+		}
+
+		Out.push(Row);
+	}
 
 	Ok(Out)
 }
@@ -95,11 +137,7 @@ pub fn For_Table(
 /// The updates committed after `After`: one `Update` per commit that wrote a
 /// watched table, naming every listener whose table changed (deduped,
 /// sorted). Commits that touch no watched table yield no update.
-pub fn Batch(
-	Store:&std::path::Path,
-
-	After:u64,
-) -> Result<Vec<Update>, String> {
+pub fn Batch(Store:&std::path::Path, After:u64) -> Result<Vec<Update>, String> {
 	let Listeners = Read(Store)?;
 
 	let mut Out:Vec<Update> = Vec::new();
@@ -121,11 +159,7 @@ pub fn Batch(
 
 		Hit.sort();
 
-		Out.push(Update {
-			Seq:Step.Seq,
-			Reducer:Step.Reducer,
-			Listeners:Hit,
-		});
+		Out.push(Update { Seq:Step.Seq, Reducer:Step.Reducer, Listeners:Hit });
 	}
 
 	Ok(Out)

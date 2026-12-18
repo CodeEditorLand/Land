@@ -3,7 +3,7 @@
 # Store - Reductions
 
 revision: `working-tree`
-digest: `5ec8a03896c918e75250b7c18f6891e40715eea1fd8b378de9811e27bcd90c9f`
+digest: `be1a8b63c4bd21054c5a57c85a03afe36d2b5988c44f9ba1877d890532baebf6`
 
 | Reducer | Seq | Output_Digest | Touches |
 |---|---:|---|---|
@@ -83,6 +83,7 @@ digest: `5ec8a03896c918e75250b7c18f6891e40715eea1fd8b378de9811e27bcd90c9f`
 | `Keys::Collect` | 58 | `d145af85b6f914dea0144aaf84f42baabb79a868557a018135593697e264d740` | - |
 | `Keys::Collect` | 59 | `f8e99babcc90487da3396beec42361196ea82d3a15e608f7a5323047cec50fe9` | - |
 | `Keys::Collect` | 6 | `53ed359a7433d024d65e30ce7e04c758552ab1d43001d6cba8edaf92cf1d9255` | - |
+| `Keys::Collect` | 60 | `8d311e68fd59b481c936561683574aa8959d83dfa72a173d1c69bf86613651bd` | - |
 | `Keys::Collect` | 7 | `2fc3e7969bd897d4a8d273bee42c71dd83f6fca6878e14588b98f9f95f8401cc` | - |
 | `Keys::Collect` | 8 | `aac76f428608dec0cf61c9aebca329738fb955f0daddee8c435a502f87205b5f` | - |
 | `Keys::Collect` | 9 | `b96172414ed84db6e371795c163bc80e35a3309a93091c2997ddb3e799620ca0` | - |

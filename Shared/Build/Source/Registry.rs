@@ -231,12 +231,14 @@ pub fn Settle(
 /// `Expanded_Registries()` that `Settle_Expanded` writes in one pass. One line
 /// per table replaces one build-script step per table.
 macro_rules! Tables_Expanded {
+
 	( $( ( $Emit:ident, $Family:ident, $Render:ident, $File:literal ) ),* $(,)? ) => {
 		$( Emit_Registry!($Emit, $Family, $Render, $File); )*
 
 		pub fn Expanded_Registries() -> Vec<(&'static str, $crate::Registry::Registry_Render)> {
 			vec![ $( (
 				$File,
+
 				|Knowledge:&std::path::Path| -> Result<String, String> {
 					let Rows = if Knowledge.is_file() {
 						Store::$Family::Read(Knowledge)?

@@ -78,6 +78,63 @@ fn f(Param:&serde_json::Value) -> &str {
 }
 
 #[test]
+fn lossy_shape_expands() {
+	let Out = Expand_Only(
+		r#"use Factory::T;
+
+fn f(Path:&std::path::Path) -> String {
+	T!(Path |> Lossy)
+}
+"#,
+	);
+
+	assert!(Has(&Out, "(Path).to_string_lossy().to_string()"), "{Out}");
+}
+
+#[test]
+fn control_flow_shapes_expand() {
+	let Take = Expand_Only(
+		r#"use Factory::T;
+
+fn f(Result:Result<u32, String>) -> u32 {
+	T!(Take_Ok_Or(Result, Value, _, 0))
+}
+"#,
+	);
+
+	assert!(
+		Has(&Take, "match (Result) { Ok (Value) => Value, Err (_) => 0 }"),
+		"{Take}"
+	);
+
+	let Let = Expand_Only(
+		r#"use Factory::T;
+
+fn f(Value:Option<u32>) {
+	T!(Let_Some(Value, Inner, { return; }))
+}
+"#,
+	);
+
+	assert!(Has(&Let, "let Some (Inner) = (Value) else { return; }"), "{Let}");
+
+	let Guard = Expand_Only(
+		r#"use Factory::T;
+
+fn f(Empty:bool) -> Result<(), String> {
+	T!(Guard(Empty, "empty".to_string()));
+	Ok(())
+}
+"#,
+	);
+
+	assert!(
+		Has(&Guard, "if ! (Empty) { return Err (\"empty\".to_string ()); }"),
+		"{Guard}"
+	);
+}
+
+#[test]
 fn pipe_form_expands() {
 	let Out = Expand_Only(
 		r#"fn f(Param:&serde_json::Value) {

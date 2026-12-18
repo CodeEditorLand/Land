@@ -100,13 +100,15 @@ fn lifecycle_phases_have_sender_and_connection_rules() {
 
 	assert_eq!(Init.Database, "store-owner");
 
-	let Connected = Context::For_Lifecycle("Connected", "store-owner", "conn-9");
+	let Connected =
+		Context::For_Lifecycle("Connected", "store-owner", "conn-9");
 
 	assert_eq!(Connected.Sender, "store-owner");
 
 	assert_eq!(Connected.Connection, "conn-9");
 
-	let Scheduled = Context::For_Lifecycle("Scheduled", "store-owner", "conn-9");
+	let Scheduled =
+		Context::For_Lifecycle("Scheduled", "store-owner", "conn-9");
 
 	assert_eq!(Scheduled.Sender, "store-owner");
 
@@ -123,7 +125,8 @@ fn the_deterministic_rng_repeats_for_the_same_seed() {
 
 	Ctx.Seed = 7;
 
-	let First = Context::With(Ctx.clone(), || Ok(Context::Random())).expect("draw");
+	let First =
+		Context::With(Ctx.clone(), || Ok(Context::Random())).expect("draw");
 
 	let Second = Context::With(Ctx, || Ok(Context::Random())).expect("draw");
 

@@ -3,7 +3,7 @@
 # Store - StateFamilies
 
 revision: `working-tree`
-digest: `ed5c22f458f4dc866e0f7f348f6220b8048a362748abe7b8a06284ead42523eb`
+digest: `6f54517c6cb009ebfe54a2eda368cf0fabe3e61b245fb9fb4e0a356e994cead4`
 
 | Name | Module | Line | Members |
 |---|---|---:|---|
@@ -15,7 +15,7 @@ digest: `ed5c22f458f4dc866e0f7f348f6220b8048a362748abe7b8a06284ead42523eb`
 | `Workspace` | `Machine::Defaults` | 0 | `["Absent","Changed","Closed","Open"]` |
 | `EventPhase` | `vs/base/browser/performance.ts` | 33 | `["Before","InProgress","Finished"]` |
 | `SashState` | `vs/base/browser/ui/sash/sash.ts` | 118 | `["Disabled","AtMinimum","AtMaximum","Enabled"]` |
-| `AsyncIterableSourceState` | `vs/base/common/async.ts` | 2033 | `["Initial","DoneOK","DoneError"]` |
+| `AsyncIterableSourceState` | `vs/base/common/async.ts` | 2057 | `["Initial","DoneOK","DoneError"]` |
 | `LocalConstants` | `vs/base/common/diff/diff.ts` | 191 | `["MaxDifferencesHistory"]` |
 | `SyntaxKind` | `vs/base/common/json.ts` | 16 | `["OpenBraceToken","CloseBraceToken","OpenBracketToken","CloseBracketToken","CommaToken","ColonToken","NullKeyword","TrueKeyword","FalseKeyword","StringLiteral","NumericLiteral","LineCommentTrivia","BlockCommentTrivia","LineBreakTrivia","Trivia","Unknown","EOF"]` |
 | `DerivedState` | `vs/base/common/observableInternal/observables/derivedImpl.ts` | 21 | `["initial","dependenciesMightHaveChanged","stale","upToDate"]` |
@@ -26,7 +26,7 @@ digest: `ed5c22f458f4dc866e0f7f348f6220b8048a362748abe7b8a06284ead42523eb`
 | `SocketTimeoutReason` | `vs/base/parts/ipc/common/ipc.net.ts` | 139 | `["UNACKNOWLEDGED_MESSAGE","KEEP_ALIVE"]` |
 | `ProtocolConstants` | `vs/base/parts/ipc/common/ipc.net.ts` | 289 | `["HeaderLength","AcknowledgeTime","TimeoutTime","ReconnectionGraceTime","ReconnectionShortGraceTime","KeepAliveSendTime"]` |
 | `Constants` | `vs/base/parts/ipc/node/ipc.net.ts` | 270 | `["MaxWebSocketMessageLength"]` |
-| `AESConstants` | `vs/code/browser/workbench/workbench.ts` | 42 | `["ALGORITHM","KEY_LENGTH","IV_LENGTH"]` |
+| `AESConstants` | `vs/code/browser/workbench/workbench.ts` | 43 | `["ALGORITHM","KEY_LENGTH","IV_LENGTH"]` |
 | `Constants` | `vs/editor/browser/coreCommands.ts` | 651 | `["PAGE_SIZE_MARKER"]` |
 | `DiffEditorState` | `vs/editor/browser/editorBrowser.ts` | 1355 | `["Idle","ComputingDiff","DiffComputed"]` |
 | `Constants` | `vs/editor/browser/gpu/renderStrategy/fullFileRenderStrategy.ts` | 27 | `["IndicesPerCell"]` |
@@ -67,8 +67,8 @@ digest: `ed5c22f458f4dc866e0f7f348f6220b8048a362748abe7b8a06284ead42523eb`
 | `State` | `vs/editor/contrib/suggest/browser/suggestModel.ts` | 104 | `["Idle","Manual","Auto"]` |
 | `State` | `vs/editor/contrib/suggest/browser/suggestWidget.ts` | 56 | `["Hidden","Loading","Empty","Open","Frozen","Details","onDetailsKeyDown"]` |
 | `ActionListItemKind` | `vs/platform/actionWidget/browser/actionList.ts` | 284 | `["Action","Header","Separator"]` |
-| `AgentHostClientState` | `vs/platform/agentHost/browser/agentHostProtocolClient.ts` | 226 | `["Connecting","Incompatible","Connected","Reconnecting","Closed"]` |
-| `AgentPermissionKind` | `vs/platform/agentHost/common/agent.ts` | 2002 | `["Shell","Write","Mcp","Read","Url","Skill","CustomTool","Hook","Memory","Workflow","ExtensionManagement","ExtensionLaunch","ExtensionEnvAccess"]` |
+| `AgentHostClientState` | `vs/platform/agentHost/browser/agentHostProtocolClient.ts` | 227 | `["Connecting","Incompatible","Connected","Reconnecting","Closed"]` |
+| `AgentPermissionKind` | `vs/platform/agentHost/common/agent.ts` | 2008 | `["Shell","Write","Mcp","Read","Url","Skill","CustomTool","Hook","Memory","Workflow","ExtensionManagement","ExtensionLaunch","ExtensionEnvAccess"]` |
 | `AgentHostAccessMode` | `vs/platform/agentHost/common/agentHostResourceService.ts` | 27 | `["Read","ReadWrite"]` |
 | `AgentHostPermissionMode` | `vs/platform/agentHost/common/agentHostResourceService.ts` | 47 | `["Read","Write"]` |
 | `AgentHostResumeSessionsMode` | `vs/platform/agentHost/common/agentHostSchema.ts` | 779 | `["AfterRestart","AfterShutdown","Off"]` |
@@ -127,11 +127,11 @@ digest: `ed5c22f458f4dc866e0f7f348f6220b8048a362748abe7b8a06284ead42523eb`
 | `ChatRemovalReason` | `vs/platform/agentHost/node/agentHostStateManager.ts` | 368 | `["Deleted","Moved"]` |
 | `AgentHostUtilityModelUnavailableReason` | `vs/platform/agentHost/node/agentHostUtilityModelService.ts` | 54 | `["CopilotSignInRequired","CopilotUtilityModelUnavailable","NotConfigured","ByokModelUnavailable"]` |
 | `StitchConstants` | `vs/platform/agentHost/node/copilot/copilotNonPtyShellTerminals.ts` | 157 | `["MinimumOverlapLength"]` |
-| `ChannelKind` | `vs/platform/agentHost/node/protocolServerHandler.ts` | 427 | `["State","ResourceWatch","OtlpLogs","McpServerLogs"]` |
+| `ChannelKind` | `vs/platform/agentHost/node/protocolServerHandler.ts` | 428 | `["State","ResourceWatch","OtlpLogs","McpServerLogs"]` |
 | `OrchestrationLimitKind` | `vs/platform/agentHost/node/shared/orchestrationLimitGate.ts` | 17 | `["Messages","Sessions","Chats"]` |
-| `WorktreeCreationPhase` | `vs/platform/agentHost/node/shared/worktreeIsolation.ts` | 428 | `["Starting","NamingBranch","FetchingPullRequest","CheckingOut","SymlinkingFolders","CopyingIncludeFiles"]` |
+| `WorktreeCreationPhase` | `vs/platform/agentHost/node/shared/worktreeIsolation.ts` | 430 | `["Starting","NamingBranch","FetchingPullRequest","CheckingOut","SymlinkingFolders","CopyingIncludeFiles"]` |
 | `WindowKind` | `vs/platform/assignment/common/assignment.ts` | 118 | `["Editor","Agents"]` |
-| `ChatExternalSessionsMode` | `vs/platform/chat/common/chatSettings.ts` | 118 | `["Recent","None","Last24Hours","Last7Days","Last30Days"]` |
+| `ChatExternalSessionsMode` | `vs/platform/chat/common/chatSettings.ts` | 120 | `["Recent","None","Last24Hours","Last7Days","Last30Days"]` |
 | `ChatMicrosoftAuthenticationMode` | `vs/platform/chat/common/chatSettings.ts` | 24 | `["Auto","Always","Never"]` |
 | `VersionKind` | `vs/platform/extensionManagement/common/extensionGalleryService.ts` | 249 | `["Release","Prerelease","Latest"]` |
 | `GitTreeEntryMode` | `vs/platform/github/common/content/content.ts` | 79 | `["File","ExecutableFile","Directory","SymbolicLink","Submodule"]` |
@@ -172,8 +172,8 @@ digest: `ed5c22f458f4dc866e0f7f348f6220b8048a362748abe7b8a06284ead42523eb`
 | `AcknowledgementKind` | `vs/sessions/contrib/sessions/browser/blockedSessionsIndicatorModel.ts` | 29 | `["Ignored","Viewed"]` |
 | `RequiresInputKind` | `vs/sessions/contrib/sessions/browser/blockedSessionsIndicatorModel.ts` | 39 | `["TerminalApproval","Question","FailingCI"]` |
 | `StatusBarUpdateKind` | `vs/workbench/api/browser/statusBarExtensionPoint.ts` | 43 | `["DidDefine","DidUpdate"]` |
-| `TabInputKind` | `vs/workbench/api/common/extHost.protocol.ts` | 918 | `["UnknownInput","TextInput","TextDiffInput","TextMergeInput","NotebookInput","NotebookDiffInput","CustomEditorInput","WebviewEditorInput","TerminalEditorInput","InteractiveEditorInput","ChatEditorInput","MultiDiffEditorInput"]` |
-| `TabModelOperationKind` | `vs/workbench/api/common/extHost.protocol.ts` | 933 | `["TAB_OPEN","TAB_CLOSE","TAB_UPDATE","TAB_MOVE"]` |
+| `TabInputKind` | `vs/workbench/api/common/extHost.protocol.ts` | 920 | `["UnknownInput","TextInput","TextDiffInput","TextMergeInput","NotebookInput","NotebookDiffInput","CustomEditorInput","WebviewEditorInput","TerminalEditorInput","InteractiveEditorInput","ChatEditorInput","MultiDiffEditorInput"]` |
+| `TabModelOperationKind` | `vs/workbench/api/common/extHost.protocol.ts` | 935 | `["TAB_OPEN","TAB_CLOSE","TAB_UPDATE","TAB_MOVE"]` |
 | `HttpMode` | `vs/workbench/api/common/extHostMcp.ts` | 285 | `["Unknown","Http","SSE"]` |
 | `TestRunTrackerState` | `vs/workbench/api/common/extHostTesting.ts` | 608 | `["Running","Cancelling","Ended"]` |
 | `FocusTextDiffEditorMode` | `vs/workbench/browser/parts/editor/diffEditorCommandsService.ts` | 44 | `["Original","Modified","Toggle"]` |
@@ -185,7 +185,7 @@ digest: `ed5c22f458f4dc866e0f7f348f6220b8048a362748abe7b8a06284ead42523eb`
 | `SaveReason` | `vs/workbench/common/editor.ts` | 725 | `["EXPLICIT","AUTO","FOCUS_CHANGE","WINDOW_CHANGE"]` |
 | `NotificationViewItemContentChangeKind` | `vs/workbench/common/notifications.ts` | 355 | `["SEVERITY","MESSAGE","ACTIONS","PROGRESS"]` |
 | `SessionCustomizationKind` | `vs/workbench/common/sessionChatCustomizations.ts` | 9 | `["Agent","Skill","Instruction","Hook","Prompt","McpServer","Plugin"]` |
-| `BrowserViewSharingState` | `vs/workbench/contrib/browserView/common/browserView.ts` | 90 | `["Shared","Available","BlockedByNetworkPolicy","Unavailable"]` |
+| `BrowserViewSharingState` | `vs/workbench/contrib/browserView/common/browserView.ts` | 91 | `["Shared","Available","BlockedByNetworkPolicy","Unavailable"]` |
 | `State` | `vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPane.ts` | 44 | `["Data","Message"]` |
 | `State` | `vs/workbench/contrib/callHierarchy/browser/callHierarchyPeek.ts` | 37 | `["Loading","Message","Data"]` |
 | `AgentPluginItemKind` | `vs/workbench/contrib/chat/browser/agentPluginEditor/agentPluginItems.ts` | 11 | `["Installed","Marketplace"]` |
@@ -195,7 +195,7 @@ digest: `ed5c22f458f4dc866e0f7f348f6220b8048a362748abe7b8a06284ead42523eb`
 | `RouterFileState` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelRouterRegistrar.ts` | 59 | `["Gone","Unreadable","Same"]` |
 | `SignedOutModelsNotificationState` | `vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSignedOutModelsNotification.ts` | 44 | `["Hidden","Waiting","Visible","VisibleMissingPermissions"]` |
 | `AgentSessionApprovalKind` | `vs/workbench/contrib/chat/browser/agentSessions/agentSessionApprovalModel.ts` | 20 | `["Terminal","Question","Other"]` |
-| `TerminalConstants` | `vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets.ts` | 445 | `["MaxAttachmentOutputLineCount","MaxAttachmentOutputLineLength"]` |
+| `TerminalConstants` | `vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets.ts` | 493 | `["MaxAttachmentOutputLineCount","MaxAttachmentOutputLineLength"]` |
 | `AgentHostLogSourceKind` | `vs/workbench/contrib/chat/browser/chatDebug/agentHostLogSources.ts` | 54 | `["Events","WireLog","CliLog","ProcessChannel","RemoteProcessLog"]` |
 | `CacheDiffKind` | `vs/workbench/contrib/chat/browser/chatDebug/chatDebugCacheDiff.ts` | 33 | `["Identical","ContentDrift","LengthChange","OnlyInA","OnlyInB"]` |
 | `VolatileValueKind` | `vs/workbench/contrib/chat/browser/chatDebug/chatDebugCacheInsights.ts` | 203 | `["Timestamp","Uuid","Counter"]` |
@@ -212,17 +212,17 @@ digest: `ed5c22f458f4dc866e0f7f348f6220b8048a362748abe7b8a06284ead42523eb`
 | `FilterReason` | `vs/workbench/contrib/chat/common/chatErrorMessages.ts` | 44 | `["Hate","SelfHarm","Sexual","Violence","Copyright","Prompt"]` |
 | `ChatNotificationKind` | `vs/workbench/contrib/chat/common/chatNotification.ts` | 20 | `["NeedsInput","Idle","Attention"]` |
 | `ChatRequestOriginKind` | `vs/workbench/contrib/chat/common/chatRequestOrigin.ts` | 10 | `["Delegation"]` |
-| `ToolConfirmKind` | `vs/workbench/contrib/chat/common/chatService/chatService.ts` | 1002 | `["Denied","ConfirmationNotNeeded","Setting","LmServicePerTool","UserAction","Skipped"]` |
-| `StateKind` | `vs/workbench/contrib/chat/common/chatService/chatService.ts` | 1070 | `["Streaming","WaitingForConfirmation","Executing","WaitingForPostApproval","Completed","Cancelled","WaitingForAuthentication"]` |
-| `ResponseModelState` | `vs/workbench/contrib/chat/common/chatService/chatService.ts` | 2022 | `["Pending","Complete","Cancelled","Failed","NeedsInput"]` |
-| `ChatRequestQueueKind` | `vs/workbench/contrib/chat/common/chatService/chatService.ts` | 2131 | `["Queued","Steering"]` |
+| `ToolConfirmKind` | `vs/workbench/contrib/chat/common/chatService/chatService.ts` | 1007 | `["Denied","ConfirmationNotNeeded","Setting","LmServicePerTool","UserAction","Skipped"]` |
+| `StateKind` | `vs/workbench/contrib/chat/common/chatService/chatService.ts` | 1075 | `["Streaming","WaitingForConfirmation","Executing","WaitingForPostApproval","Completed","Cancelled","WaitingForAuthentication"]` |
+| `ResponseModelState` | `vs/workbench/contrib/chat/common/chatService/chatService.ts` | 2027 | `["Pending","Complete","Cancelled","Failed","NeedsInput"]` |
+| `ChatRequestQueueKind` | `vs/workbench/contrib/chat/common/chatService/chatService.ts` | 2136 | `["Queued","Steering"]` |
 | `ElicitationState` | `vs/workbench/contrib/chat/common/chatService/chatService.ts` | 680 | `["Pending","Accepted","Rejected"]` |
 | `RestoreState` | `vs/workbench/contrib/chat/common/chatService/remoteChatSessionRestorer.ts` | 92 | `["Replaying","Published","Disposed"]` |
 | `CopilotHarnessIntroductionMode` | `vs/workbench/contrib/chat/common/constants.ts` | 233 | `["Off","NewSession","AfterRequest"]` |
 | `CustomizationMcpServerState` | `vs/workbench/contrib/chat/common/customizationHarness/customizationMcpServerOperations.ts` | 14 | `["Stopped","Starting","Running","AuthenticationRequired","Error"]` |
 | `ModifiedFileEntryState` | `vs/workbench/contrib/chat/common/editing/chatEditingService.ts` | 317 | `["Modified","Accepted","Rejected"]` |
-| `ChatEditingSessionState` | `vs/workbench/contrib/chat/common/editing/chatEditingService.ts` | 432 | `["Initial","StreamingEdits","Idle","Disposed"]` |
-| `ChatEditKind` | `vs/workbench/contrib/chat/common/editing/chatEditingService.ts` | 450 | `["Created","Modified","Deleted"]` |
+| `ChatEditingSessionState` | `vs/workbench/contrib/chat/common/editing/chatEditingService.ts` | 437 | `["Initial","StreamingEdits","Idle","Disposed"]` |
+| `ChatEditKind` | `vs/workbench/contrib/chat/common/editing/chatEditingService.ts` | 455 | `["Created","Modified","Deleted"]` |
 | `ContributionEnablementState` | `vs/workbench/contrib/chat/common/enablement.ts` | 11 | `["DisabledProfile","DisabledWorkspace","EnabledProfile","EnabledWorkspace"]` |
 | `ChatModelFeedbackSurveyStepKind` | `vs/workbench/contrib/chat/common/feedbackSurvey/chatModelFeedbackSurveyConfig.ts` | 33 | `["Choice","Text"]` |
 | `ChatRequestRemovalReason` | `vs/workbench/contrib/chat/common/model/chatModel.ts` | 2748 | `["Removal","Resend","Adoption","Replacement"]` |
@@ -239,8 +239,8 @@ digest: `ed5c22f458f4dc866e0f7f348f6220b8048a362748abe7b8a06284ead42523eb`
 | `AgentHostProfileState` | `vs/workbench/contrib/chat/electron-browser/actions/profileAgentHostAction.ts` | 32 | `["None","Starting","Running","Stopping"]` |
 | `ChatWindowLayoutMode` | `vs/workbench/contrib/chatWindow/common/chatWindowLayout.ts` | 7 | `["Stacked","SideBySide","EditorOnly","ChatOnly"]` |
 | `PickerMode` | `vs/workbench/contrib/debug/browser/debugChatIntegration.ts` | 34 | `["Main","Expression"]` |
-| `DebugTreeItemCollapsibleState` | `vs/workbench/contrib/debug/common/debug.ts` | 1425 | `["None","Collapsed","Expanded"]` |
-| `State` | `vs/workbench/contrib/debug/common/debug.ts` | 219 | `["Inactive","Initializing","Stopped","Running"]` |
+| `DebugTreeItemCollapsibleState` | `vs/workbench/contrib/debug/common/debug.ts` | 1439 | `["None","Collapsed","Expanded"]` |
+| `State` | `vs/workbench/contrib/debug/common/debug.ts` | 227 | `["Inactive","Initializing","Stopped","Running"]` |
 | `ExtensionState` | `vs/workbench/contrib/extensions/common/extensions.ts` | 40 | `["Installing","Installed","Uninstalling","Uninstalled"]` |
 | `RecordingState` | `vs/workbench/contrib/issue/browser/recordingService.ts` | 29 | `["Idle","Recording","Stopped"]` |
 | `MarkersViewMode` | `vs/workbench/contrib/markers/common/markers.ts` | 8 | `["Table","Tree"]` |
@@ -281,9 +281,9 @@ digest: `ed5c22f458f4dc866e0f7f348f6220b8048a362748abe7b8a06284ead42523eb`
 | `GitHubIssueStateReason` | `vs/workbench/contrib/sessions/common/github/types.ts` | 214 | `["Completed","NotPlanned","Duplicate","Reopened"]` |
 | `GitHubPullRequestState` | `vs/workbench/contrib/sessions/common/github/types.ts` | 70 | `["Open","Closed","Merged"]` |
 | `SessionComparisonValidationState` | `vs/workbench/contrib/sessions/common/sessionComparison.ts` | 23 | `["Passed","Failed","NotRun","NotApplicable","Unknown"]` |
-| `ExternalSessionApplicationBadgeMode` | `vs/workbench/contrib/sessions/common/sessionConfig.ts` | 119 | `["Off","Title","Details"]` |
-| `SessionsChatTabsMode` | `vs/workbench/contrib/sessions/common/sessionConfig.ts` | 147 | `["Multiple","Single"]` |
-| `AutomationSessionsListMode` | `vs/workbench/contrib/sessions/common/sessionConfig.ts` | 93 | `["Always","AfterReply","Never"]` |
+| `ExternalSessionApplicationBadgeMode` | `vs/workbench/contrib/sessions/common/sessionConfig.ts` | 122 | `["Off","Title","Details"]` |
+| `SessionsChatTabsMode` | `vs/workbench/contrib/sessions/common/sessionConfig.ts` | 150 | `["Multiple","Single"]` |
+| `AutomationSessionsListMode` | `vs/workbench/contrib/sessions/common/sessionConfig.ts` | 96 | `["Always","AfterReply","Never"]` |
 | `SessionPortsViewState` | `vs/workbench/contrib/sessions/common/sessionPorts.ts` | 33 | `["Loading","Empty","Loaded","Unavailable","Error"]` |
 | `ProblemCollectorEventKind` | `vs/workbench/contrib/tasks/common/problemCollectors.ts` | 20 | `["BackgroundProcessingBegins","BackgroundProcessingEnds"]` |
 | `TaskExecuteKind` | `vs/workbench/contrib/tasks/common/taskSystem.ts` | 101 | `["Started","Active"]` |
@@ -350,11 +350,11 @@ digest: `ed5c22f458f4dc866e0f7f348f6220b8048a362748abe7b8a06284ead42523eb`
 | `SessionGridPaneKind` | `vs/workbench/services/sessions/browser/sessionGridPane.ts` | 10 | `["Slot","Detached"]` |
 | `SessionHostKind` | `vs/workbench/services/sessions/browser/sessionHost.ts` | 22 | `["MainWindow","ChatWindow","Pane","Composer","AutomationDialog"]` |
 | `ConditionalAuthState` | `vs/workbench/services/sessions/browser/sessionsAuthGate.ts` | 75 | `["Unresolved","SignedIn","SignedOut"]` |
-| `SessionRemoteConnectionFailureReason` | `vs/workbench/services/sessions/common/session.ts` | 117 | `["Unknown","HostNotRunning"]` |
-| `SessionRepositoryKind` | `vs/workbench/services/sessions/common/session.ts` | 365 | `["Folder","Nested"]` |
-| `SessionWorkspaceKind` | `vs/workbench/services/sessions/common/session.ts` | 413 | `["Virtual","Folder","Worktree"]` |
-| `SessionArtifactKind` | `vs/workbench/services/sessions/common/session.ts` | 451 | `["PullRequest","Issue","Commit","Website","File","Resource"]` |
-| `ChatOriginKind` | `vs/workbench/services/sessions/common/session.ts` | 877 | `["Tool","User","Fork","SideChat"]` |
+| `SessionRemoteConnectionFailureReason` | `vs/workbench/services/sessions/common/session.ts` | 118 | `["Unknown","HostNotRunning"]` |
+| `SessionRepositoryKind` | `vs/workbench/services/sessions/common/session.ts` | 366 | `["Folder","Nested"]` |
+| `SessionWorkspaceKind` | `vs/workbench/services/sessions/common/session.ts` | 414 | `["Virtual","Folder","Worktree"]` |
+| `SessionArtifactKind` | `vs/workbench/services/sessions/common/session.ts` | 452 | `["PullRequest","Issue","Commit","Website","File","Resource"]` |
+| `ChatOriginKind` | `vs/workbench/services/sessions/common/session.ts` | 878 | `["Tool","User","Fork","SideChat"]` |
 | `State` | `vs/workbench/services/suggest/browser/simpleSuggestWidget.ts` | 35 | `["Hidden","Loading","Empty","Open","Frozen","Details"]` |
 | `SuggestSelectionMode` | `vs/workbench/services/suggest/browser/simpleSuggestWidget.ts` | 94 | `["Partial","Always","Never"]` |
 | `DecodeStreamErrorKind` | `vs/workbench/services/textfile/common/encoding.ts` | 46 | `["STREAM_IS_BINARY"]` |

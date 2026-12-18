@@ -367,7 +367,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				if Patterns.iter().any(|Each| Line.contains(Each)) {
 					Out.push(One(
 						"Every_Reducer_Is_Isolated",
-						&format!("Shared/Store/Source/Reducer.rs:{}", Index + 1),
+						&format!(
+							"Shared/Store/Source/Reducer.rs:{}",
+							Index + 1
+						),
 						"Error",
 						"reducer dispatch touches I/O; reducers only read and \
 						 write the store",

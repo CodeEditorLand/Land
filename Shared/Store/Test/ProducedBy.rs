@@ -5,10 +5,8 @@ use std::path::PathBuf;
 use Store::ProducedBy;
 
 fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir().join(format!(
-		"land-store-producedby-{Name}-{}",
-		std::process::id()
-	));
+	let At = std::env::temp_dir()
+		.join(format!("land-store-producedby-{Name}-{}", std::process::id()));
 
 	let _ = std::fs::remove_dir_all(&At);
 

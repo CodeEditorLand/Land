@@ -5,10 +5,8 @@ use std::path::PathBuf;
 use Store::Stream;
 
 fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir().join(format!(
-		"land-store-stream-{Name}-{}.redb",
-		std::process::id()
-	));
+	let At = std::env::temp_dir()
+		.join(format!("land-store-stream-{Name}-{}.redb", std::process::id()));
 
 	let _ = std::fs::remove_file(&At);
 

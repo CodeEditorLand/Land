@@ -28,11 +28,11 @@ use std::path::Path;
 /// the hooks attached to them.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Type {
-	pub Tables: Vec<String>,
+	pub Tables:Vec<String>,
 
-	pub Views: Vec<String>,
+	pub Views:Vec<String>,
 
-	pub Hooks: Vec<String>,
+	pub Hooks:Vec<String>,
 }
 
 /// Fan a write-set out to the views reading those tables and the hooks
@@ -60,11 +60,7 @@ pub fn Plan(Store:&Path, Tables:&[String]) -> Result<Type, String> {
 
 	Hooks.sort();
 
-	Ok(Type {
-		Tables: Tables.to_vec(),
-		Views,
-		Hooks,
-	})
+	Ok(Type { Tables:Tables.to_vec(), Views, Hooks })
 }
 
 /// Fan the last committed transaction out: `Plan` over `Last_Written`.

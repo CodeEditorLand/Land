@@ -336,8 +336,17 @@ fn the_store_requirements_projection_is_current() {
 		Store::Reducer::Run(&Store, "Connection::Derive")
 			.expect("derives connections");
 
-		Store::View::Write(&Store, &Store::View::Derive(&Store).expect("derives views"))
-			.expect("writes views");
+		Store::View::Write(
+			&Store,
+			&Store::View::Derive(&Store).expect("derives views"),
+		)
+		.expect("writes views");
+
+		Store::Column::Write(
+			&Store,
+			&Store::Column::Derive(&Store).expect("derives columns"),
+		)
+		.expect("writes columns");
 
 		Store::Error::Write(&Store, &Store::Error::Defaults())
 			.expect("writes errors");

@@ -56,6 +56,9 @@ L! {
 
 	atom Genic = quote { #Input.to_string() };
 
+	// Lossy path/Cow to owned String: `#Input.to_string_lossy().to_string()`.
+	atom Lossy = quote { #Input.to_string_lossy().to_string() };
+
 	atom Clone = quote { #Input.cloned() };
 
 	atom Ok = quote { #Input.ok() };
@@ -120,6 +123,8 @@ L! {
 
 	shape Owned(Value, Key, Fallback) =
 		Value |> Key(Key) |> Texted |> Or(Fallback) |> Genic;
+
+	shape Lossy(Value) = Value |> Lossy;
 
 	shape Numbered(Value, Key, Fallback) =
 		Value |> Key(Key) |> Numbered |> Or(Fallback);
@@ -282,5 +287,42 @@ L! {
 			.or_else(|| (#Value).get(#Secondary))
 			.cloned()
 			.unwrap_or(#Fallback)
+	};
+
+	// --- control flow: the statement shapes reused across Elements ---------
+
+	// `match Value { Ok(Name) => Name, Err(Err_Name) => Body }`
+	shape Take_Ok(Value, Name, Err_Name, Body) = quote {
+		match (#Value) {
+			Ok(#Name) => #Name,
+
+			Err(#Err_Name) => #Body
+		}
+	};
+
+	// `match Value { Ok(Name) => Name, Err(Err_Name) => Error }`
+	shape Take_Ok_Or(Value, Name, Err_Name, Error) = quote {
+		match (#Value) {
+			Ok(#Name) => #Name,
+
+			Err(#Err_Name) => #Error
+		}
+	};
+
+	// `let Some(Name) = Value else Else;`
+	shape Let_Some(Value, Name, Else) = quote {
+		let Some(#Name) = (#Value) else #Else
+	};
+
+	// `while let Some(Name) = Value Body`
+	shape While_Some(Value, Name, Body) = quote {
+		while let Some(#Name) = (#Value) #Body
+	};
+
+	// `if !(Cond) { return Err(Value); }`
+	shape Guard(Cond, Value) = quote {
+		if !(#Cond) {
+			return Err(#Value);
+		}
 	};
 }

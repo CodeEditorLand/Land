@@ -70,7 +70,12 @@ fn refresh_computes_a_snapshot_and_refuses_unknown_reads() {
 	View::Write(
 		&At,
 		&[
-			Row("Store/HostEntries", "Store", &["Host_Entry"], "HostEntries.md"),
+			Row(
+				"Store/HostEntries",
+				"Store",
+				&["Host_Entry"],
+				"HostEntries.md",
+			),
 			Row("Store/Bogus", "Store", &["NotATable"], "Bogus.md"),
 		],
 	)
@@ -86,8 +91,8 @@ fn refresh_computes_a_snapshot_and_refuses_unknown_reads() {
 
 	assert_eq!(Snapshot.Digest.len(), 64);
 
-	let Refreshed =
-		View::Refresh_For(&At, &["Host_Entry".to_string()]).expect("refresh for");
+	let Refreshed = View::Refresh_For(&At, &["Host_Entry".to_string()])
+		.expect("refresh for");
 
 	assert_eq!(Refreshed.len(), 1);
 
@@ -106,21 +111,27 @@ fn refresh_computes_a_snapshot_and_refuses_unknown_reads() {
 fn apply_rewrites_only_safe_changes() {
 	let At = Scratch("apply");
 
-	View::Write(&At, &[Row("Store/Services", "Store", &["Service"], "Services.md")])
-		.expect("write views");
+	View::Write(
+		&At,
+		&[Row("Store/Services", "Store", &["Service"], "Services.md")],
+	)
+	.expect("write views");
 
 	let Stored = Migration::Stored_Schema(&At, "views").expect("stored schema");
 
 	assert_eq!(Stored.as_deref(), Some("Land.Knowledge.View/dev"));
 
-	let Err(Why) = Migration::Apply(&At, "views", "Land.Knowledge.View/v2", "DropColumn") else {
+	let Err(Why) =
+		Migration::Apply(&At, "views", "Land.Knowledge.View/v2", "DropColumn")
+	else {
 		panic!("an unsafe change must be refused");
 	};
 
 	assert!(Why.contains("DropColumn"), "names the change: {Why}");
 
-	let Applied = Migration::Apply(&At, "views", "Land.Knowledge.View/v2", "AddTable")
-		.expect("apply safe change");
+	let Applied =
+		Migration::Apply(&At, "views", "Land.Knowledge.View/v2", "AddTable")
+			.expect("apply safe change");
 
 	assert!(Applied);
 
@@ -129,7 +140,10 @@ fn apply_rewrites_only_safe_changes() {
 		Some("Land.Knowledge.View/v2")
 	);
 
-	assert!(!Migration::Apply(&At, "views", "Land.Knowledge.View/v2", "AddTable").expect("no-op"));
+	assert!(
+		!Migration::Apply(&At, "views", "Land.Knowledge.View/v2", "AddTable")
+			.expect("no-op")
+	);
 
 	let _ = std::fs::remove_file(&At);
 }

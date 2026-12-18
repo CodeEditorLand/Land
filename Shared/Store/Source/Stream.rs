@@ -24,15 +24,15 @@ use std::path::Path;
 /// One committed transaction's fan-out: its sequence, tables, views, hooks.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Step {
-	pub Seq: u64,
+	pub Seq:u64,
 
-	pub Reducer: String,
+	pub Reducer:String,
 
-	pub Tables: Vec<String>,
+	pub Tables:Vec<String>,
 
-	pub Views: Vec<String>,
+	pub Views:Vec<String>,
 
-	pub Hooks: Vec<String>,
+	pub Hooks:Vec<String>,
 }
 
 /// The steps committed after `After`, ordered by `Seq`.
@@ -54,7 +54,7 @@ pub fn Since(Store:&Path, After:u64) -> Result<Vec<Step>, String> {
 
 		Out.push(Step {
 			Seq:Row.Seq,
-			Reducer:Row.Reducer.clone(),
+			Reducer:Row.Reducer.clone().unwrap_or_default(),
 			Tables,
 			Views:Plan.Views,
 			Hooks:Plan.Hooks,

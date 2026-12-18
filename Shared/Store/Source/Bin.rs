@@ -762,6 +762,11 @@ fn Checks(Arguments:&[String]) {
 				"View::Derive",
 			);
 
+			let _ = Store::Reducer::Run(
+				std::path::Path::new(&Arguments[1]),
+				"Column::Derive",
+			);
+
 			let Keys = Store::Reducer::Run(
 				std::path::Path::new(&Arguments[1]),
 				"Keys::Collect",

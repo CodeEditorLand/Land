@@ -150,10 +150,14 @@ fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	let Row = crate::Commitlog::Type {
 		Seq,
+
 		Digest,
+
 		Writes,
-		Reducer:crate::Reducer::Active(),
-		Outcome:String::from("Ok"),
+
+		Reducer:Some(crate::Reducer::Active()),
+
+		Outcome:Some(String::from("Ok")),
 	};
 
 	let Bytes = S!(Try(serde_json::to_vec(&Row)))?;

@@ -112,21 +112,13 @@ pub fn Current() -> Type {
 }
 
 /// The store's own identity from the current context (empty when unnamed).
-pub fn Database() -> String {
-	Current().Database
-}
+pub fn Database() -> String { Current().Database }
 
 /// The sender/connection rules per lifecycle phase: `Init`/`Upgrade` run as
 /// the owner with no connection; `Connected`/`Disconnected` run as the owner
 /// with the given connection id; `Scheduled` runs as the store's own identity
 /// with no connection.
-pub fn For_Lifecycle(
-	Which:&str,
-
-	Owner:&str,
-
-	Connection:&str,
-) -> Type {
+pub fn For_Lifecycle(Which:&str, Owner:&str, Connection:&str) -> Type {
 	let mut Out = Type::Anonymous();
 
 	Out.Database = Owner.to_string();

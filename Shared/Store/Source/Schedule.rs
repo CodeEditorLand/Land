@@ -93,11 +93,7 @@ Family! {
 
 /// The interval of an `Every:<seconds>` (or `Every:<seconds>@<instant>`) time.
 pub fn Interval(At:&str) -> Option<i64> {
-	At.strip_prefix("Every:")?
-		.split('@')
-		.next()?
-		.parse::<i64>()
-		.ok()
+	At.strip_prefix("Every:")?.split('@').next()?.parse::<i64>().ok()
 }
 
 /// Whether a schedule time is due at `Now`: an instant compares `<= Now`; an
@@ -105,10 +101,12 @@ pub fn Interval(At:&str) -> Option<i64> {
 /// when `<instant> <= Now`.
 pub fn Is_Due(At:&str, Now:&str) -> bool {
 	match At.strip_prefix("Every:") {
-		Some(Rest) => match Rest.split_once('@') {
-			Some((_, Next)) => Next <= Now,
+		Some(Rest) => {
+			match Rest.split_once('@') {
+				Some((_, Next)) => Next <= Now,
 
-			None => true,
+				None => true,
+			}
 		},
 
 		None => At <= Now,
@@ -117,10 +115,8 @@ pub fn Is_Due(At:&str, Now:&str) -> bool {
 
 /// The schedules whose time has come at `Now`, ordered by `At` then `Id`.
 pub fn Due(Store:&std::path::Path, Now:&str) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> = Read(Store)?
-		.into_iter()
-		.filter(|Each| Is_Due(&Each.At, Now))
-		.collect();
+	let mut Out:Vec<Type> =
+		Read(Store)?.into_iter().filter(|Each| Is_Due(&Each.At, Now)).collect();
 
 	Out.sort_by(|A, B| {
 		(A.At.as_str(), A.Id.as_str()).cmp(&(B.At.as_str(), B.Id.as_str()))
@@ -207,7 +203,8 @@ fn Epoch(At:&str) -> Option<i64> {
 
 			let Hours:i64 = Text.get(Pos + 1..Pos + 3)?.parse().ok()?;
 
-			let Minutes:i64 = Text.get(Pos + 4..Pos + 6).unwrap_or("00").parse().ok()?;
+			let Minutes:i64 =
+				Text.get(Pos + 4..Pos + 6).unwrap_or("00").parse().ok()?;
 
 			(&Text[..Pos], Sign * (Hours * 3600 + Minutes * 60))
 		},
@@ -267,7 +264,8 @@ fn Days_From_Civil(Year:i64, Month:i64, Day:i64) -> i64 {
 
 	let Yoe = Year - Era * 400;
 
-	let Doy = (153 * (Month + if Month > 2 { -3 } else { 9 }) + 2) / 5 + Day - 1;
+	let Doy =
+		(153 * (Month + if Month > 2 { -3 } else { 9 }) + 2) / 5 + Day - 1;
 
 	let Doe = Yoe * 365 + Yoe / 4 - Yoe / 100 + Doy;
 
@@ -293,9 +291,5 @@ fn Civil_From_Days(Days:i64) -> (i64, i64, i64) {
 
 	let Month = Mp + if Mp < 10 { 3 } else { -9 };
 
-	(
-		if Month <= 2 { Year + 1 } else { Year },
-		Month,
-		Day,
-	)
+	(if Month <= 2 { Year + 1 } else { Year }, Month, Day)
 }

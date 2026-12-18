@@ -81,13 +81,13 @@ Family! {
 /// One index declaration folded from the columns' `Primary`/`Unique` flags.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Index {
-	pub Table: String,
+	pub Table:String,
 
-	pub Name: String,
+	pub Name:String,
 
-	pub Columns: Vec<String>,
+	pub Columns:Vec<String>,
 
-	pub Unique: bool,
+	pub Unique:bool,
 }
 
 /// One table's columns, ordered by `Position` then `Name`.
@@ -96,10 +96,8 @@ pub fn Columns(
 
 	Table:&str,
 ) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> = Read(Store)?
-		.into_iter()
-		.filter(|Each| Each.Table == Table)
-		.collect();
+	let mut Out:Vec<Type> =
+		Read(Store)?.into_iter().filter(|Each| Each.Table == Table).collect();
 
 	Out.sort_by(|A, B| (A.Position, &A.Name).cmp(&(B.Position, &B.Name)));
 
@@ -133,18 +131,30 @@ pub fn Indexes(Store:&std::path::Path) -> Result<Vec<Index>, String> {
 		}
 	}
 
-	Out.sort_by(|A, B| (A.Table.as_str(), A.Name.as_str()).cmp(&(B.Table.as_str(), B.Name.as_str())));
+	Out.sort_by(|A, B| {
+		(A.Table.as_str(), A.Name.as_str())
+			.cmp(&(B.Table.as_str(), B.Name.as_str()))
+	});
 
 	Ok(Out)
 }
 
 /// Derive columns from the `Schema` rows: each property member with a `:`
 /// type becomes a column, its type and default parsed from the signature.
+/// Only types whose `Name` is a family table are derived (the typed rows the
+/// store actually holds), so the column set stays bounded to real tables.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+	let Families:Vec<&str> =
+		crate::Family::All().iter().map(|Each| Each.Name).collect();
+
 	let mut Out:Vec<Type> = Vec::new();
 
 	for Schema in crate::Schema::Read(Store)? {
 		if !matches!(Schema.Kind.as_str(), "interface" | "type" | "class") {
+			continue;
+		}
+
+		if !Families.iter().any(|Each| *Each == Schema.Name.as_str()) {
 			continue;
 		}
 
@@ -165,7 +175,10 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 			let (Type_Text, Default_Text) = match After.split_once('=') {
 				Some((Type_Part, Default_Part)) => {
-					(Type_Part.trim().trim_end_matches([';', ',']).trim(), Default_Part.trim().trim_end_matches([';', ',']).trim())
+					(
+						Type_Part.trim().trim_end_matches([';', ',']).trim(),
+						Default_Part.trim().trim_end_matches([';', ',']).trim(),
+					)
 				},
 
 				None => (After.trim().trim_end_matches([';', ',']).trim(), ""),
@@ -190,7 +203,9 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 	}
 
-	Out.sort_by(|A, B| (A.Table.as_str(), A.Position).cmp(&(B.Table.as_str(), B.Position)));
+	Out.sort_by(|A, B| {
+		(A.Table.as_str(), A.Position).cmp(&(B.Table.as_str(), B.Position))
+	});
 
 	Ok(Out)
 }

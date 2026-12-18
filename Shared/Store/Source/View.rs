@@ -95,20 +95,16 @@ Family! {
 /// combined digest over them.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot {
-	pub Id: String,
+	pub Id:String,
 
-	pub Reads: Vec<(String, String)>,
+	pub Reads:Vec<(String, String)>,
 
-	pub Digest: String,
+	pub Digest:String,
 }
 
 /// Recompute one view's snapshot from its declared `Reads` only; a read that
 /// names a table no family owns is refused by name.
-pub fn Refresh(
-	Store:&std::path::Path,
-
-	Id:&str,
-) -> Result<Snapshot, String> {
+pub fn Refresh(Store:&std::path::Path, Id:&str) -> Result<Snapshot, String> {
 	let View = Read(Store)?
 		.into_iter()
 		.find(|Each| Each.Id == Id)

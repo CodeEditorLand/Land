@@ -196,11 +196,8 @@ pub fn Follow(
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Stored = crate::Reducer::Read(Store)?;
 
-	let Reducers = if Stored.is_empty() {
-		crate::Reducer::Defaults()
-	} else {
-		Stored
-	};
+	let Reducers =
+		if Stored.is_empty() { crate::Reducer::Defaults() } else { Stored };
 
 	let Defaults = crate::Reducer::Defaults();
 
@@ -232,8 +229,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 				continue;
 			}
 
-			let Overlap =
-				A.Writes.iter().any(|Write| B.Reads.contains(Write));
+			let Overlap = A.Writes.iter().any(|Write| B.Reads.contains(Write));
 
 			if !Overlap {
 				continue;

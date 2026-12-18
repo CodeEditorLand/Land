@@ -18,8 +18,11 @@ fn Scratch(Name:&str) -> PathBuf {
 fn Row(Id:&str, Table:&str) -> Listener::Type {
 	Listener::Type {
 		Id:Id.to_string(),
+
 		Table:Table.to_string(),
+
 		Where:String::new(),
+
 		View:"HostEntries.md".to_string(),
 	}
 }
@@ -30,11 +33,7 @@ fn a_commit_bundles_every_listener_on_its_tables() {
 
 	Listener::Write(
 		&At,
-		&[
-			Row("L1", "Host_Entry"),
-			Row("L2", "Host_Entry"),
-			Row("L3", "Menu"),
-		],
+		&[Row("L1", "Host_Entry"), Row("L2", "Host_Entry"), Row("L3", "Menu")],
 	)
 	.expect("write listeners");
 
@@ -58,6 +57,108 @@ fn a_commit_bundles_every_listener_on_its_tables() {
 	let Cursor = Batch[0].Seq;
 
 	assert!(Listener::Batch(&At, Cursor).expect("batch").is_empty());
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn rows_evaluates_the_listeners_query() {
+	let At = Scratch("rows");
+
+	Listener::Write(
+		&At,
+		&[Listener::Type {
+			Id:"HostEntry/Tauri".to_string(),
+			Table:"Host_Entry".to_string(),
+			Where:"Host=Tauri".to_string(),
+			View:"HostEntries.md".to_string(),
+		}],
+	)
+	.expect("write listener");
+
+	Store::HostEntry::Write(
+		&At,
+		&[
+			Store::HostEntry::Type {
+				Host:"Tauri".to_string(),
+				From:"a".to_string(),
+				To:"b".to_string(),
+				Mode:"Disk".to_string(),
+			},
+			Store::HostEntry::Type {
+				Host:"VSCode".to_string(),
+				From:"c".to_string(),
+				To:"d".to_string(),
+				Mode:"Disk".to_string(),
+			},
+		],
+	)
+	.expect("write host entries");
+
+	let Rows = Listener::Rows(&At, "HostEntry/Tauri").expect("rows");
+
+	assert_eq!(Rows.len(), 1);
+
+	assert_eq!(Rows[0]["Host"], "Tauri");
+
+	let Err(Why) = Listener::Rows(&At, "Missing") else {
+		panic!("an unknown listener must be refused");
+	};
+
+	assert!(Why.contains("Missing"));
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn filters_restrict_the_listeners_rows() {
+	let At = Scratch("filtered");
+
+	Store::Filter::Write(
+		&At,
+		&[Store::Filter::Type {
+			Id:"Host_Entry/TauriOnly".to_string(),
+			Table:"Host_Entry".to_string(),
+			Expr:"Host=Tauri".to_string(),
+		}],
+	)
+	.expect("write filter");
+
+	Listener::Write(
+		&At,
+		&[Listener::Type {
+			Id:"HostEntry/All".to_string(),
+			Table:"Host_Entry".to_string(),
+			Where:String::new(),
+			View:"HostEntries.md".to_string(),
+		}],
+	)
+	.expect("write listener");
+
+	Store::HostEntry::Write(
+		&At,
+		&[
+			Store::HostEntry::Type {
+				Host:"Tauri".to_string(),
+				From:"a".to_string(),
+				To:"b".to_string(),
+				Mode:"Disk".to_string(),
+			},
+			Store::HostEntry::Type {
+				Host:"VSCode".to_string(),
+				From:"c".to_string(),
+				To:"d".to_string(),
+				Mode:"Disk".to_string(),
+			},
+		],
+	)
+	.expect("write host entries");
+
+	let Rows = Listener::Rows(&At, "HostEntry/All").expect("rows");
+
+	assert_eq!(Rows.len(), 1, "the filter hides the VSCode row");
+
+	assert_eq!(Rows[0]["Host"], "Tauri");
 
 	let _ = std::fs::remove_file(&At);
 }

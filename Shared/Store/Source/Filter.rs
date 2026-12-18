@@ -20,8 +20,8 @@
 //! ## What it refuses
 //!
 //! - A filter without an id, a table or an expression: refused at write.
-//! - An expression term that is not `Field=Value` / `Field!=Value`: refused
-//!   by `Allows` (a malformed filter never silently allows a row).
+//! - An expression term that is not `Field=Value` / `Field!=Value`: refused by
+//!   `Allows` (a malformed filter never silently allows a row).
 
 Family! {
 
@@ -71,10 +71,8 @@ pub fn For_Table(
 
 	Table:&str,
 ) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> = Read(Store)?
-		.into_iter()
-		.filter(|Each| Each.Table == Table)
-		.collect();
+	let mut Out:Vec<Type> =
+		Read(Store)?.into_iter().filter(|Each| Each.Table == Table).collect();
 
 	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
 
@@ -91,13 +89,14 @@ pub fn Allows(Expr:&str, Row:&serde_json::Value) -> bool {
 			continue;
 		}
 
-		let (Field, Expected, Equal) = if let Some((Field, Value)) = Term.split_once("!=") {
-			(Field.trim(), Value.trim(), false)
-		} else if let Some((Field, Value)) = Term.split_once('=') {
-			(Field.trim(), Value.trim(), true)
-		} else {
-			return false;
-		};
+		let (Field, Expected, Equal) =
+			if let Some((Field, Value)) = Term.split_once("!=") {
+				(Field.trim(), Value.trim(), false)
+			} else if let Some((Field, Value)) = Term.split_once('=') {
+				(Field.trim(), Value.trim(), true)
+			} else {
+				return false;
+			};
 
 		if Field.is_empty() || Expected.is_empty() {
 			return false;
@@ -127,7 +126,5 @@ pub fn Permits(
 
 	Row:&serde_json::Value,
 ) -> Result<bool, String> {
-	Ok(For_Table(Store, Table)?
-		.iter()
-		.all(|Each| Allows(&Each.Expr, Row)))
+	Ok(For_Table(Store, Table)?.iter().all(|Each| Allows(&Each.Expr, Row)))
 }

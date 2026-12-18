@@ -3,11 +3,11 @@
 # Store - Keys
 
 revision: `working-tree`
-digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
+digest: `72700e4985c60f8a5f313bdb19e10a758a40808a3b243e18b61447724fab10e4`
 
 | Family | Id | Source |
 |---|---|---|
-| `Boundary` | `825@6628b88faa73` | `Boundary` |
+| `Boundary` | `826@b61eaa237ee7` | `Boundary` |
 | `Candidate` | `action-register` | `Candidate` |
 | `Candidate` | `canonical-uri-provider` | `Candidate` |
 | `Candidate` | `chat-context-item-register` | `Candidate` |
@@ -289,6 +289,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Check` | `Candidate_Consistent` | `Check` |
 | `Check` | `Capability_Consistent` | `Check` |
 | `Check` | `Check_Consistent` | `Check` |
+| `Check` | `Column_Consistent` | `Check` |
 | `Check` | `Commitlog_Consistent` | `Check` |
 | `Check` | `Composition_Consistent` | `Check` |
 | `Check` | `Concept_Consistent` | `Check` |
@@ -331,6 +332,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Check` | `Every_Port_Has_A_Lifecycle` | `Check` |
 | `Check` | `Every_Read_Key_Is_Declared` | `Check` |
 | `Check` | `Every_Reducer_Has_A_Dispatcher` | `Check` |
+| `Check` | `Every_Reducer_Is_Isolated` | `Check` |
 | `Check` | `Every_Round_Names_Input_And_State` | `Check` |
 | `Check` | `Every_Schema_Has_A_Major` | `Check` |
 | `Check` | `Every_Settled_Step_Has_A_Receipt` | `Check` |
@@ -344,12 +346,14 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Check` | `Extension_Consistent` | `Check` |
 | `Check` | `FactKind_Consistent` | `Check` |
 | `Check` | `Feature_Consistent` | `Check` |
+| `Check` | `Filter_Consistent` | `Check` |
 | `Check` | `Freeze_Consistent` | `Check` |
 | `Check` | `Hook_Consistent` | `Check` |
 | `Check` | `Host_Consistent` | `Check` |
 | `Check` | `Host_Entry_Consistent` | `Check` |
 | `Check` | `Keybinding_Consistent` | `Check` |
 | `Check` | `Keys_Consistent` | `Check` |
+| `Check` | `Listener_Consistent` | `Check` |
 | `Check` | `Lock_Consistent` | `Check` |
 | `Check` | `Machine_Terminal_States` | `Check` |
 | `Check` | `Manifest_Consistent` | `Check` |
@@ -392,6 +396,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Check` | `Turn_Consistent` | `Check` |
 | `Check` | `View_Consistent` | `Check` |
 | `Check` | `Workaround_Consistent` | `Check` |
+| `Column` | `0@e3b0c44298fc` | `Column` |
 | `Composition` | `Desktop+Sky` | `Composition` |
 | `Composition` | `Headless` | `Composition` |
 | `Concept` | `50@1e9bf4f268f1` | `Concept` |
@@ -1087,6 +1092,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts/vs/workbench/contrib/chat/test/browser/widget/chatWidgetService.test.ts` | `Consumer` |
 | `Consumer` | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatOptimisticInput.test.ts` | `Consumer` |
 | `Consumer` | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatSelectedTools.test.ts` | `Consumer` |
+| `Consumer` | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `Consumer` |
 | `Consumer` | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputCompletions.test.ts` | `Consumer` |
 | `Consumer` | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts/vs/workbench/contrib/chat/test/browser/widgetHosts/editor/chatEditorInput.test.ts` | `Consumer` |
 | `Consumer` | `IChatService@vs/workbench/contrib/chat/common/chatService/chatService.ts/vs/workbench/contrib/chat/test/common/chatArtifactExtraction.test.ts` | `Consumer` |
@@ -1358,8 +1364,13 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `IExtHostEditorTabs@vs/workbench/api/common/extHostEditorTabs.ts/vs/workbench/api/test/browser/extHostDebugTreeSessions.test.ts` | `Consumer` |
 | `Consumer` | `IExtHostEditorTabs@vs/workbench/api/common/extHostEditorTabs.ts/vs/workbench/api/test/browser/extHostDebugVisualization.test.ts` | `Consumer` |
 | `Consumer` | `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts/vs/workbench/api/common/extHost.common.services.ts` | `Consumer` |
+| `Consumer` | `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts/vs/workbench/api/common/extHostAuthentication.ts` | `Consumer` |
 | `Consumer` | `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts/vs/workbench/api/common/extHostExtensionLockService.ts` | `Consumer` |
 | `Consumer` | `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts/vs/workbench/api/common/extHostExtensionService.ts` | `Consumer` |
+| `Consumer` | `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts/vs/workbench/api/node/extHostAuthentication.ts` | `Consumer` |
+| `Consumer` | `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts/vs/workbench/api/test/browser/extHostAuthentication.integrationTest.ts` | `Consumer` |
+| `Consumer` | `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts/vs/workbench/api/test/browser/extHostAuthentication.test.ts` | `Consumer` |
+| `Consumer` | `IExtHostExtensionLocks@vs/workbench/api/common/extHostExtensionLock.ts/vs/workbench/api/test/common/testExtensionLocks.ts` | `Consumer` |
 | `Consumer` | `IExtHostExtensionService@vs/workbench/api/common/extHostExtensionService.ts/vs/workbench/api/common/extHost.api.impl.ts` | `Consumer` |
 | `Consumer` | `IExtHostExtensionService@vs/workbench/api/common/extHostExtensionService.ts/vs/workbench/api/common/extHostDebugService.ts` | `Consumer` |
 | `Consumer` | `IExtHostExtensionService@vs/workbench/api/common/extHostExtensionService.ts/vs/workbench/api/common/extHostRequireInterceptor.ts` | `Consumer` |
@@ -2157,6 +2168,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts/vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts/vs/workbench/contrib/chat/test/browser/widget/chatListWidget.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatSelectedTools.test.ts` | `Consumer` |
+| `Consumer` | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts/vs/workbench/contrib/chat/test/common/chatService/chatService.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts/vs/workbench/contrib/chat/test/common/promptSyntax/computeAutomaticInstructions.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelToolsService@vs/workbench/contrib/chat/common/tools/languageModelToolsService.ts/vs/workbench/contrib/chat/test/common/tools/mockLanguageModelToolsService.ts` | `Consumer` |
@@ -2239,6 +2251,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/browser/defaultModelContribution.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/browser/exploreAgentDefaultModel.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/browser/feedbackSurvey/chatModelFeedbackSurveyService.ts` | `Consumer` |
+| `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/browser/hasByokModelsContribution.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/browser/languageModelsConfigurationService.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/browser/planAgentDefaultModel.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/browser/planAwareness/chatPlanAwarenessService.ts` | `Consumer` |
@@ -2276,6 +2289,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostByokLmHandler.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostChatContribution.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostClientTools.test.ts` | `Consumer` |
+| `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostLanguageModelProvider.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostModelSourceRegistrar.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostRemoteByokNotification.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostSdkSetupNotification.test.ts` | `Consumer` |
@@ -2295,6 +2309,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/chatUserInteractionTestUtils.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/defaultModelContribution.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/feedbackSurvey/chatModelFeedbackSurveyService.test.ts` | `Consumer` |
+| `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/hasByokModelsContribution.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/promptSyntax/languageProviders/promptHeaderAutocompletion.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/promptSyntax/languageProviders/promptHovers.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/promptSyntax/languageProviders/promptValidator.test.ts` | `Consumer` |
@@ -2312,6 +2327,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatInputPart.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatModelConfigurationStore.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/widget/input/delegationSessionPickerActionItem.test.ts` | `Consumer` |
+| `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/widget/input/modelPicker/modelPickerActionItem.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/widget/input/modelPicker/modelPickerItems.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/chat/test/browser/widget/input/modelPicker/modelPickerLocalModelItems.test.ts` | `Consumer` |
@@ -2352,6 +2368,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/contrib/terminalContrib/chatAgentTools/test/electron-browser/runInTerminalTool.test.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/test/browser/componentFixtures/chat/chatAgentLifecycle.fixture.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/test/browser/componentFixtures/chat/chatFixtureUtils.ts` | `Consumer` |
+| `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/test/browser/componentFixtures/chat/renderChatInput.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/test/browser/componentFixtures/chat/tabbedModelPicker.fixture.ts` | `Consumer` |
 | `Consumer` | `ILanguageModelsService@vs/workbench/contrib/chat/common/languageModels.ts/vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | `Consumer` |
@@ -2592,6 +2609,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `INotebookEditorWidgetService@vs/workbench/contrib/notebook/browser/services/notebookEditorService.ts/vs/workbench/contrib/search/test/browser/searchTestCommon.ts` | `Consumer` |
 | `Consumer` | `INotebookEditorWidgetService@vs/workbench/contrib/notebook/browser/services/notebookEditorService.ts/vs/workbench/contrib/search/test/browser/searchViewlet.test.ts` | `Consumer` |
 | `Consumer` | `INotebookEditorWidgetService@vs/workbench/contrib/notebook/browser/services/notebookEditorService.ts/vs/workbench/contrib/search/test/browser/textSearchQuickAccess.test.ts` | `Consumer` |
+| `Consumer` | `INotebookEditorWidgetService@vs/workbench/contrib/notebook/browser/services/notebookEditorService.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `Consumer` |
+| `Consumer` | `INotebookEditorWidgetService@vs/workbench/contrib/notebook/browser/services/notebookEditorService.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `Consumer` |
 | `Consumer` | `INotebookExecutionService@vs/workbench/contrib/notebook/common/notebookExecutionService.ts/vs/sessions/agents.web.mobile.main.ts` | `Consumer` |
 | `Consumer` | `INotebookExecutionService@vs/workbench/contrib/notebook/common/notebookExecutionService.ts/vs/workbench/contrib/notebook/browser/contrib/format/formatting.ts` | `Consumer` |
 | `Consumer` | `INotebookExecutionService@vs/workbench/contrib/notebook/common/notebookExecutionService.ts/vs/workbench/contrib/notebook/browser/notebook.contribution.ts` | `Consumer` |
@@ -2641,6 +2660,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts/vs/workbench/contrib/notebook/test/browser/contrib/notebookSymbols.test.ts` | `Consumer` |
 | `Consumer` | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts/vs/workbench/contrib/notebook/test/browser/notebookCellAnchor.test.ts` | `Consumer` |
 | `Consumer` | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts/vs/workbench/contrib/notebook/test/browser/notebookEditor.test.ts` | `Consumer` |
+| `Consumer` | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts/vs/workbench/contrib/notebook/test/browser/notebookEditorModel.test.ts` | `Consumer` |
 | `Consumer` | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts/vs/workbench/contrib/notebook/test/browser/notebookEditorWidgetWarmup.test.ts` | `Consumer` |
 | `Consumer` | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts/vs/workbench/contrib/notebook/test/browser/notebookExecutionService.test.ts` | `Consumer` |
 | `Consumer` | `INotebookExecutionStateService@vs/workbench/contrib/notebook/common/notebookExecutionStateService.ts/vs/workbench/contrib/notebook/test/browser/notebookExecutionStateService.test.ts` | `Consumer` |
@@ -2712,6 +2732,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts/vs/workbench/contrib/notebook/test/browser/cellEditorOverflowWidgets.test.ts` | `Consumer` |
 | `Consumer` | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts/vs/workbench/contrib/notebook/test/browser/notebookCellLayoutManager.test.ts` | `Consumer` |
 | `Consumer` | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts/vs/workbench/contrib/notebook/test/browser/notebookEditor.test.ts` | `Consumer` |
+| `Consumer` | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts/vs/workbench/contrib/notebook/test/browser/notebookEditorModel.test.ts` | `Consumer` |
 | `Consumer` | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts/vs/workbench/contrib/notebook/test/browser/notebookEditorWidgetWarmup.test.ts` | `Consumer` |
 | `Consumer` | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts/vs/workbench/contrib/notebook/test/browser/notebookExecutionService.test.ts` | `Consumer` |
 | `Consumer` | `INotebookLoggingService@vs/workbench/contrib/notebook/common/notebookLoggingService.ts/vs/workbench/contrib/notebook/test/browser/notebookExecutionStateService.test.ts` | `Consumer` |
@@ -2731,6 +2752,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts/vs/workbench/contrib/notebook/browser/services/notebookServiceImpl.ts` | `Consumer` |
 | `Consumer` | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts/vs/workbench/contrib/notebook/common/notebookEditorInput.ts` | `Consumer` |
 | `Consumer` | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts/vs/workbench/contrib/notebook/common/notebookEditorModelResolverServiceImpl.ts` | `Consumer` |
+| `Consumer` | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts/vs/workbench/contrib/notebook/test/browser/notebookEditorModel.test.ts` | `Consumer` |
 | `Consumer` | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts/vs/workbench/contrib/notebook/test/browser/notebookServiceImpl.test.ts` | `Consumer` |
 | `Consumer` | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts/vs/workbench/contrib/replNotebook/browser/repl.contribution.ts` | `Consumer` |
 | `Consumer` | `INotebookModelResolverService@vs/workbench/contrib/notebook/common/notebookEditorModelResolverService.ts/vs/workbench/contrib/replNotebook/browser/replEditorInput.ts` | `Consumer` |
@@ -2962,6 +2984,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts/vs/workbench/contrib/chat/test/browser/chatImageActions.test.ts` | `Consumer` |
 | `Consumer` | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts/vs/workbench/contrib/chat/test/browser/widget/chatArtifactsWidget.test.ts` | `Consumer` |
 | `Consumer` | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts/vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `Consumer` |
+| `Consumer` | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts/vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `Consumer` |
 | `Consumer` | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `Consumer` |
 | `Consumer` | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputCompletions.test.ts` | `Consumer` |
 | `Consumer` | `ISharedWebContentExtractorService@vs/platform/webContentExtractor/common/webContentExtractor.ts/vs/workbench/contrib/imageCarousel/browser/imageCarouselEditor.ts` | `Consumer` |
@@ -3200,6 +3223,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts/vs/workbench/contrib/debug/common/debugModel.ts` | `Consumer` |
 | `Consumer` | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts/vs/workbench/contrib/debug/common/debugSource.ts` | `Consumer` |
 | `Consumer` | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts/vs/workbench/contrib/debug/common/debugStorage.ts` | `Consumer` |
+| `Consumer` | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts/vs/workbench/contrib/debug/test/browser/breakpoints.test.ts` | `Consumer` |
 | `Consumer` | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts/vs/workbench/contrib/editSessions/browser/editSessions.contribution.ts` | `Consumer` |
 | `Consumer` | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts/vs/workbench/contrib/editSessions/common/workspaceStateSync.ts` | `Consumer` |
 | `Consumer` | `IUriIdentityService@vs/platform/uriIdentity/common/uriIdentity.ts/vs/workbench/contrib/editSessions/test/browser/editSessions.test.ts` | `Consumer` |
@@ -4203,6 +4227,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/chat/test/browser/widget/chatListWidget.test.ts` | `Consumer` |
 | `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/chat/test/browser/widget/chatPetWidget.test.ts` | `Consumer` |
 | `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatInputNotificationWidget.test.ts` | `Consumer` |
+| `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatInputPart.test.ts` | `Consumer` |
 | `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatSessionArchiveNudge.test.ts` | `Consumer` |
 | `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/chat/test/browser/widget/input/modelPicker/modelPickerTabbedWidget.test.ts` | `Consumer` |
 | `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/codeEditor/browser/accessibility/accessibility.ts` | `Consumer` |
@@ -4227,6 +4252,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/notebook/browser/notebookAccessibilityProvider.ts` | `Consumer` |
 | `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/notebook/browser/services/notebookServiceImpl.ts` | `Consumer` |
 | `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/notebook/browser/view/cellParts/markupCell.ts` | `Consumer` |
+| `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/notebook/test/browser/cellToolbars.test.ts` | `Consumer` |
 | `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/notebook/test/browser/notebookServiceImpl.test.ts` | `Consumer` |
 | `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/preferences/browser/keybindingsEditor.ts` | `Consumer` |
 | `Consumer` | `accessibilityService@vs/platform/accessibility/common/accessibility.ts/vs/workbench/contrib/replNotebook/browser/replEditor.ts` | `Consumer` |
@@ -4564,6 +4590,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `activeLanguageService@vs/workbench/services/localization/common/locale.ts/vs/workbench/services/remote/common/remoteExtensionsScanner.ts` | `Consumer` |
 | `Consumer` | `activityService@vs/workbench/services/activity/common/activity.ts/vs/workbench/api/test/browser/extHostAuthentication.integrationTest.ts` | `Consumer` |
 | `Consumer` | `activityService@vs/workbench/services/activity/common/activity.ts/vs/workbench/api/test/browser/mainThreadAuthentication.integrationTest.ts` | `Consumer` |
+| `Consumer` | `activityService@vs/workbench/services/activity/common/activity.ts/vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `Consumer` |
 | `Consumer` | `activityService@vs/workbench/services/activity/common/activity.ts/vs/workbench/browser/parts/globalCompositeBar.ts` | `Consumer` |
 | `Consumer` | `activityService@vs/workbench/services/activity/common/activity.ts/vs/workbench/browser/parts/paneCompositeBar.ts` | `Consumer` |
 | `Consumer` | `activityService@vs/workbench/services/activity/common/activity.ts/vs/workbench/browser/parts/views/treeView.ts` | `Consumer` |
@@ -4739,7 +4766,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `agentEditAttributionService@vs/platform/agentHost/common/fileEditAttribution.ts/vs/platform/agentHost/test/node/claudeSdkMessageRouter.test.ts` | `Consumer` |
 | `Consumer` | `agentEditAttributionService@vs/platform/agentHost/common/fileEditAttribution.ts/vs/platform/agentHost/test/node/copilotAgentSession.test.ts` | `Consumer` |
 | `Consumer` | `agentEditAttributionService@vs/platform/agentHost/common/fileEditAttribution.ts/vs/platform/agentHost/test/node/fileEditTracker.test.ts` | `Consumer` |
-| `Consumer` | `agentEditorCommentsBridge@vs/workbench/services/agentEditorComments/common/agentEditorComments.ts/vs/workbench/api/browser/mainThreadAgentEditorComments.ts` | `Consumer` |
+| `Consumer` | `agentEditorCommentsBridge@vs/workbench/services/agentEditorComments/common/agentEditorComments.ts/vs/workbench/api/browser/mainThreadCommentThreadsView.ts` | `Consumer` |
 | `Consumer` | `agentEditorCommentsBridge@vs/workbench/services/agentEditorComments/common/agentEditorComments.ts/vs/workbench/contrib/chat/browser/planReviewFeedback/planReviewFeedbackService.ts` | `Consumer` |
 | `Consumer` | `agentEditorCommentsBridge@vs/workbench/services/agentEditorComments/common/agentEditorComments.ts/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatPlanReviewPart.ts` | `Consumer` |
 | `Consumer` | `agentEditorCommentsBridge@vs/workbench/services/agentEditorComments/common/agentEditorComments.ts/vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatPlanReviewPart.test.ts` | `Consumer` |
@@ -4788,6 +4815,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts/vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackEditorWidget.test.ts` | `Consumer` |
 | `Consumer` | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts/vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackEditorWidgetContribution.test.ts` | `Consumer` |
 | `Consumer` | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts/vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackInputWidget.fixture.ts` | `Consumer` |
+| `Consumer` | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts/vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackOverviewRulerContribution.test.ts` | `Consumer` |
 | `Consumer` | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts/vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackPRReviewSeeder.test.ts` | `Consumer` |
 | `Consumer` | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts/vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackPRThreadResolver.test.ts` | `Consumer` |
 | `Consumer` | `agentFeedbackService@vs/workbench/contrib/sessions/browser/agentFeedback.ts/vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackReviewCommands.test.ts` | `Consumer` |
@@ -5202,6 +5230,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostEditReview.ts` | `Consumer` |
 | `Consumer` | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostMcpAppToolsService.ts` | `Consumer` |
 | `Consumer` | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModeSynchronizer.ts` | `Consumer` |
+| `Consumer` | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelGateway.contribution.ts` | `Consumer` |
 | `Consumer` | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelRouterRegistrar.ts` | `Consumer` |
 | `Consumer` | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelSourceRegistrar.ts` | `Consumer` |
 | `Consumer` | `agentHostConnectionsService@vs/platform/agentHost/common/agentHostConnectionsService.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostNewChatActions.ts` | `Consumer` |
@@ -5487,6 +5516,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `agentHostEditorActivityService@vs/workbench/contrib/chat/electron-browser/agentSessions/agentHostEditorActivity.ts/vs/workbench/contrib/chat/test/electron-browser/agentSessionsDraftHandoff.test.ts` | `Consumer` |
 | `Consumer` | `agentHostEditorActivityService@vs/workbench/contrib/chat/electron-browser/agentSessions/agentHostEditorActivity.ts/vs/workbench/contrib/chat/test/electron-browser/agentsWindowInvitation.test.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/platform/agentHost/browser/agentHostEnablementService.ts` | `Consumer` |
+| `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/platform/agentHost/electron-browser/localAgentHostService.ts` | `Consumer` |
+| `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/platform/agentHost/test/electron-browser/localAgentHostService.test.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/sessions/contrib/providers/agentHost/test/browser/agentHostModePicker.fixture.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/sessions/contrib/providers/agentHost/test/browser/mobileChatPhoneInputPresenter.test.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/browser/actions/developerActions.ts` | `Consumer` |
@@ -5510,6 +5541,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/chat/browser/widgetHosts/editor/chatEditorInput.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatViewPane.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/chat/common/constants.ts` | `Consumer` |
+| `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/chat/test/browser/actions/chatMoveActions.test.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHost/agentHostChatMoveEditors.test.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHost/agentHostNewChatActions.test.ts` | `Consumer` |
@@ -5532,6 +5564,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/chat/test/browser/widget/input/sessionTargetPickerActionItem.test.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/chat/test/browser/widgetHosts/editor/chatEditorInput.test.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/chat/test/common/constants.test.ts` | `Consumer` |
+| `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/chat/test/common/plugins/copilotCliAgentPluginDiscovery.test.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/chat/test/electron-browser/agentsWindowInvitation.test.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/inlineChat/browser/inlineChatSessionService.ts` | `Consumer` |
 | `Consumer` | `agentHostEnablementService@vs/platform/agentHost/common/agentHostEnablementService.ts/vs/workbench/contrib/inlineChat/test/browser/inlineChatSessionService.test.ts` | `Consumer` |
@@ -6619,6 +6652,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts/vs/sessions/sessions.common.main.ts` | `Consumer` |
 | `Consumer` | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts/vs/sessions/sessions.core.main.ts` | `Consumer` |
 | `Consumer` | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts/vs/workbench/api/browser/mainThreadTesting.ts` | `Consumer` |
+| `Consumer` | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts/vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `Consumer` |
 | `Consumer` | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostActiveClientService.ts` | `Consumer` |
 | `Consumer` | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostClientTools.test.ts` | `Consumer` |
 | `Consumer` | `agentHostTestService@vs/platform/agentHost/test/node/agentHostServices.test.ts/vs/workbench/contrib/chat/test/common/promptSyntax/utils/mock.test.ts` | `Consumer` |
@@ -7047,6 +7081,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts/vs/workbench/contrib/chat/test/browser/remoteAgentHost/editorCloudSandboxContribution.test.ts` | `Consumer` |
 | `Consumer` | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts/vs/workbench/contrib/chat/test/browser/voiceClient/voiceSessionController.test.ts` | `Consumer` |
 | `Consumer` | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts/vs/workbench/contrib/chat/test/browser/voiceClient/voiceToolDispatchService.test.ts` | `Consumer` |
+| `Consumer` | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts/vs/workbench/contrib/chat/test/browser/widgetHosts/viewPane/chatViewTitleControl.test.ts` | `Consumer` |
 | `Consumer` | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts/vs/workbench/contrib/chat/test/electron-browser/agentSessionsDraftHandoff.test.ts` | `Consumer` |
 | `Consumer` | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts/vs/workbench/contrib/chat/test/electron-browser/agentsWindowInvitation.test.ts` | `Consumer` |
 | `Consumer` | `agentSessions@vs/workbench/contrib/chat/browser/agentSessions/agentSessionsService.ts/vs/workbench/contrib/sessions/browser/views/sessionsListRenderers.ts` | `Consumer` |
@@ -7283,6 +7318,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts/vs/workbench/contrib/chat/browser/widget/chatContentParts/chatMarkdownContentPart.ts` | `Consumer` |
 | `Consumer` | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts/vs/workbench/contrib/chat/test/browser/actions/chatCodeblockActions.test.ts` | `Consumer` |
 | `Consumer` | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts/vs/workbench/contrib/chat/test/browser/agentHost/agentHostEditReview.test.ts` | `Consumer` |
+| `Consumer` | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingService.test.ts` | `Consumer` |
 | `Consumer` | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts/vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatMarkdownContentPart.test.ts` | `Consumer` |
 | `Consumer` | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts/vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatTerminalToolProgressPart.test.ts` | `Consumer` |
 | `Consumer` | `aiEditTelemetryService@vs/workbench/contrib/editTelemetry/browser/telemetry/aiEditTelemetry/aiEditTelemetryService.ts/vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `Consumer` |
@@ -7650,6 +7686,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts/vs/workbench/contrib/sessionChanges/browser/sessionChangesService.ts` | `Consumer` |
 | `Consumer` | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts/vs/workbench/contrib/sessionChanges/test/browser/changesMultiDiffSourceResolver.test.ts` | `Consumer` |
 | `Consumer` | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts/vs/workbench/contrib/sessionChanges/test/browser/changesRepositoryPicker.test.ts` | `Consumer` |
+| `Consumer` | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts/vs/workbench/contrib/sessionChanges/test/browser/changesViewPane.test.ts` | `Consumer` |
 | `Consumer` | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts/vs/workbench/contrib/sessions/browser/editorWindow/editorWindowSessions.contribution.ts` | `Consumer` |
 | `Consumer` | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts/vs/workbench/test/browser/componentFixtures/sessions/changesRepositoryPicker.fixture.ts` | `Consumer` |
 | `Consumer` | `changesViewService@vs/workbench/contrib/sessions/common/changesViewService.ts/vs/workbench/test/browser/componentFixtures/sessions/changesView.fixture.ts` | `Consumer` |
@@ -7728,6 +7765,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts/vs/workbench/contrib/chat/test/browser/widget/chatListWidget.test.ts` | `Consumer` |
 | `Consumer` | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts/vs/workbench/contrib/chat/test/browser/widget/chatLiveResponseStats.test.ts` | `Consumer` |
 | `Consumer` | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts/vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `Consumer` |
+| `Consumer` | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `Consumer` |
 | `Consumer` | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputCompletions.test.ts` | `Consumer` |
 | `Consumer` | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputEditorContrib.test.ts` | `Consumer` |
 | `Consumer` | `chatAgentService@vs/workbench/contrib/chat/common/participants/chatAgents.ts/vs/workbench/contrib/chat/test/browser/widget/input/modePickerActionItem.test.ts` | `Consumer` |
@@ -8504,12 +8542,15 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/sessions/contrib/sessions/test/browser/sessionsList.test.ts` | `Consumer` |
 | `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/sessions/contrib/sessions/test/browser/sessionsListFixtureUtils.ts` | `Consumer` |
 | `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/sessions/contrib/sessions/test/browser/sessionsListTestUtils.ts` | `Consumer` |
+| `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/sessions/contrib/sessions/test/browser/sessionsWindowNotifier.test.ts` | `Consumer` |
 | `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostNextActionPrediction.ts` | `Consumer` |
 | `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/browser/agentSessions/agentSessionsViewer.ts` | `Consumer` |
 | `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts` | `Consumer` |
+| `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/browser/chatWindowNotifier.ts` | `Consumer` |
 | `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/browser/sessionObserver/chatSessionAttentionService.ts` | `Consumer` |
 | `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHost/agentHostNextActionPrediction.test.ts` | `Consumer` |
 | `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentSessionsRenderer.test.ts` | `Consumer` |
+| `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/test/browser/chatWindowNotifier.test.ts` | `Consumer` |
 | `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/sessions/browser/views/sessionsListRenderers.ts` | `Consumer` |
 | `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/test/browser/componentFixtures/sessions/agentSessionsViewer.fixture.ts` | `Consumer` |
 | `Consumer` | `chatSessionAttentionService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/test/browser/componentFixtures/sessions/blockedSessionsList.fixture.ts` | `Consumer` |
@@ -8792,6 +8833,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/browser/actions/chatQueueActions.ts` | `Consumer` |
 | `Consumer` | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostNextActionPrediction.ts` | `Consumer` |
 | `Consumer` | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/browser/chat.shared.contribution.ts` | `Consumer` |
+| `Consumer` | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/browser/sessionObserver/chatInputSuggestionService.ts` | `Consumer` |
 | `Consumer` | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/browser/sessionObserver/chatSuggestedRequestService.ts` | `Consumer` |
 | `Consumer` | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/browser/widget/chatWidget.ts` | `Consumer` |
 | `Consumer` | `chatSuggestedRequestService@vs/workbench/contrib/chat/common/sessionObserver/chatSessionObserver.ts/vs/workbench/contrib/chat/common/model/chatViewModel.ts` | `Consumer` |
@@ -8975,6 +9017,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/sessions/contrib/chat/browser/activeSessionChatRevealer.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/sessions/contrib/chat/browser/branchChatSessionAction.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/sessions/contrib/chat/browser/chatFolders.contribution.ts` | `Consumer` |
+| `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/sessions/contrib/chat/browser/promptTimelineLayoutEdgeTabs.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/sessions/contrib/chat/browser/runScriptAction.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/sessions/contrib/chat/browser/sharedChatInputComposer.contribution.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/sessions/contrib/chat/browser/sideChatProvider.contribution.ts` | `Consumer` |
@@ -9206,6 +9249,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingActions.test.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingCodeEditorIntegration.test.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/contrib/chat/test/browser/chatImageCarouselService.test.ts` | `Consumer` |
+| `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/contrib/chat/test/browser/chatManagement/modelRoutersWidget.test.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/contrib/chat/test/browser/chatPetColors.test.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/contrib/chat/test/browser/chatQuick.test.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/contrib/chat/test/browser/chatSessions/chatSessionsService.test.ts` | `Consumer` |
@@ -9317,6 +9361,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/test/browser/componentFixtures/chat/chatTerminalFullOutput.fixture.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/test/browser/componentFixtures/chat/chatWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/test/browser/componentFixtures/chat/chatWorkPresentation.fixture.ts` | `Consumer` |
+| `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/test/browser/componentFixtures/sessions/aiCustomizationManagementEditor.fixture.ts` | `Consumer` |
 | `Consumer` | `chatWidgetService@vs/workbench/contrib/chat/browser/chat.ts/vs/workbench/test/browser/workbenchTestServices.ts` | `Consumer` |
@@ -9709,6 +9754,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `codeEditorService@vs/editor/browser/services/codeEditorService.ts/vs/workbench/contrib/chat/test/browser/attachments/chatVariables.test.ts` | `Consumer` |
 | `Consumer` | `codeEditorService@vs/editor/browser/services/codeEditorService.ts/vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatQuestionCarouselPart.test.ts` | `Consumer` |
 | `Consumer` | `codeEditorService@vs/editor/browser/services/codeEditorService.ts/vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `Consumer` |
+| `Consumer` | `codeEditorService@vs/editor/browser/services/codeEditorService.ts/vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `Consumer` |
 | `Consumer` | `codeEditorService@vs/editor/browser/services/codeEditorService.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputCompletions.test.ts` | `Consumer` |
 | `Consumer` | `codeEditorService@vs/editor/browser/services/codeEditorService.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputEditorContrib.test.ts` | `Consumer` |
 | `Consumer` | `codeEditorService@vs/editor/browser/services/codeEditorService.ts/vs/workbench/contrib/codeEditor/browser/accessibility/accessibility.ts` | `Consumer` |
@@ -9904,6 +9950,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/platform/keybinding/test/common/abstractKeybindingService.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/platform/keybinding/test/common/keybindingsTestUtils.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/platform/quickinput/browser/commandsQuickAccess.ts` | `Consumer` |
+| `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/browser/layoutEdgeTabs.contribution.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/browser/notificationsActivityBar.contribution.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/browser/parts/mobile/mobileTitlebarPart.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/browser/sessionsSetUpService.ts` | `Consumer` |
@@ -9965,6 +10012,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/contrib/getStarted/test/browser/getStartedChecklistService.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/contrib/getStarted/test/browser/getStartedTourRunner.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/contrib/github/browser/createSessionFromPullRequestAction.ts` | `Consumer` |
+| `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/contrib/github/test/browser/pullRequestPicker.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/contrib/mobile/browser/mobile.contribution.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/contrib/mobile/browser/mobileAutomationsView.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/contrib/mobile/browser/mobileChatEditPresenter.ts` | `Consumer` |
@@ -10016,6 +10064,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/test/browser/chatGroupsView.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/test/browser/desktopEditorPart.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/test/browser/emptyEditorGroupAddTab.fixture.ts` | `Consumer` |
+| `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/test/browser/mobileTitlebarPart.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/test/browser/parts/panelPart.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/sessions/test/browser/sessionActivityBar.test.ts` | `Consumer` |
@@ -10030,6 +10079,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/api/test/browser/extHostApiCommands.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/api/test/browser/extHostMessagerService.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/api/test/browser/mainThreadCommands.test.ts` | `Consumer` |
+| `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/api/test/browser/mainThreadProgress.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/browser/actions/developerActions.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/browser/actions/helpActions.ts` | `Consumer` |
@@ -10255,6 +10305,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingCodeEditorIntegration.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/chatEditing/chatEditingService.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/chatImageCarouselService.test.ts` | `Consumer` |
+| `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/chatManagement/modelRoutersWidget.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/chatPetAchievementsContribution.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/chatPetAchievementsEditor.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/chatPetColors.test.ts` | `Consumer` |
@@ -10297,6 +10348,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatInputTipPresenter.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatSessionWorkingSet.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/widget/input/delegationSessionPickerActionItem.test.ts` | `Consumer` |
+| `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/widget/input/modePickerActionItem.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/widget/input/modelPicker/modelPickerActionItem.test.ts` | `Consumer` |
 | `Consumer` | `commandService@vs/platform/commands/common/commands.ts/vs/workbench/contrib/chat/test/browser/widget/input/modelPicker/modelPickerLocalModelItems.test.ts` | `Consumer` |
@@ -10601,6 +10653,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/browser/commentThreadRangeDecorator.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/browser/commentThreadWidget.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/browser/commentThreadZoneWidget.ts` | `Consumer` |
+| `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/browser/commentThreadsView.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/browser/comments.contribution.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/browser/commentsAccessibleView.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/browser/commentsController.ts` | `Consumer` |
@@ -10610,11 +10663,14 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/test/browser/commentNode.test.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/test/browser/commentReply.test.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/test/browser/commentThreadFloatingWidget.test.ts` | `Consumer` |
+| `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/test/browser/commentThreadsView.test.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/test/browser/commentsController.test.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/comments/test/browser/commentsView.test.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/notebook/browser/view/cellParts/cellComments.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/notebook/test/browser/notebookEditorWidgetWarmup.test.ts` | `Consumer` |
+| `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/sessions/browser/agentFeedback/agentEditorCommentsProvider.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/sessions/browser/agentFeedback/agentFeedbackWorkbenchComments.ts` | `Consumer` |
+| `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/sessions/test/browser/agentFeedback/agentEditorCommentsProvider.test.ts` | `Consumer` |
 | `Consumer` | `commentService@vs/workbench/contrib/comments/browser/commentService.ts/vs/workbench/contrib/sessions/test/browser/agentFeedback/agentFeedbackWorkbenchComments.test.ts` | `Consumer` |
 | `Consumer` | `computerUseSetupService@vs/workbench/contrib/chat/browser/agentSessions/agentHost/computerUseSetup.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts` | `Consumer` |
 | `Consumer` | `computerUseSetupService@vs/workbench/contrib/chat/browser/agentSessions/agentHost/computerUseSetup.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/computerUseSetup.contribution.ts` | `Consumer` |
@@ -10868,6 +10924,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/server/node/remoteTerminalChannel.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/server/node/serverServices.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/browser/layoutActions.ts` | `Consumer` |
+| `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/browser/layoutEdgeTabs.contribution.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/browser/parts/applicationMenu.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/browser/parts/auxiliaryBarPart.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/browser/parts/desktopEditorPart.ts` | `Consumer` |
@@ -10916,6 +10973,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/chat/browser/chat.contribution.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/chat/browser/chatBackgroundTool.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/chat/browser/getThemeColorsTool.ts` | `Consumer` |
+| `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/chat/browser/promptTimelineLayoutEdgeTabs.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/chat/browser/screenshotWindowTool.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/chat/browser/sessionsChatAccessibilityHelp.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/chat/browser/voiceBridge.contribution.ts` | `Consumer` |
@@ -10967,6 +11025,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/getStarted/test/browser/getStartedChecklistWidget.test.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/layout/browser/baseSessionLayoutController.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/layout/browser/desktop/desktopDetailPanelCoordinator.ts` | `Consumer` |
+| `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/layout/browser/layoutEdgeTabsWebviewPointer.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/layout/browser/sessions.layout.contribution.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/layout/test/browser/desktopLayoutController.test.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/contrib/layout/test/browser/layoutControllerTestUtils.ts` | `Consumer` |
@@ -11080,6 +11139,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/services/sessions/test/browser/sessionsManagementService.test.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/test/browser/chatGroupsView.test.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/test/browser/desktopEditorPart.test.ts` | `Consumer` |
+| `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/test/browser/mobileTitlebarPart.test.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/test/browser/sessionActivityBar.test.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/sessions/test/browser/sessionViewTestUtils.ts` | `Consumer` |
@@ -11225,6 +11285,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostLocalModelSupport.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostMcpServerMigrationProvider.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostMcpServerSupportScope.ts` | `Consumer` |
+| `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelGateway.contribution.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelRouterRegistrar.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelSourceRegistrar.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostNewWorktreeToggle.ts` | `Consumer` |
@@ -12248,6 +12309,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/terminalContrib/suggest/test/browser/terminalCompletionService.test.ts` | `Consumer` |
+| `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/terminalContrib/suggest/test/browser/terminalSuggestAddon.test.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/terminalContrib/telemetry/browser/terminalProfileConfigurationTelemetry.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/terminalContrib/telemetry/browser/terminalTelemetry.ts` | `Consumer` |
 | `Consumer` | `configurationService@vs/platform/configuration/common/configuration.ts/vs/workbench/contrib/terminalContrib/typeAhead/browser/terminal.typeAhead.contribution.ts` | `Consumer` |
@@ -12691,6 +12753,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/contrib/providers/agentHost/test/browser/mobileChatPhoneInputPresenter.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/contrib/providers/copilotChatSessions/test/browser/copilotChatSessionsProvider.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/contrib/providers/remoteAgentHost/browser/connectionDiagnostics.contribution.ts` | `Consumer` |
+| `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/contrib/providers/remoteAgentHost/browser/createDevContainerTool.ts` | `Consumer` |
+| `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/contrib/providers/remoteAgentHost/electron-browser/devContainerAgentHostConnector.contribution.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/contrib/providers/remoteAgentHost/test/browser/connectionDiagnosticsReport.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/contrib/providers/remoteAgentHost/test/browser/hostFilter.contribution.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/contrib/search/test/browser/searchEditor.fixture.ts` | `Consumer` |
@@ -12725,6 +12789,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/test/browser/chatGroupsView.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/test/browser/desktopEditorPart.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/test/browser/emptyEditorGroupAddTab.fixture.ts` | `Consumer` |
+| `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/test/browser/mainWindowSessionHost.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/test/browser/mobileTitlebarPart.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/sessions/test/browser/parts/panelPart.test.ts` | `Consumer` |
@@ -12828,6 +12893,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostExistingSessionHarnessPickerEnablement.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostFolderPickerActionItem.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostManagedPluginRetry.ts` | `Consumer` |
+| `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelGateway.contribution.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelSourceRegistrar.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSignedOutModelsNotification.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostWindowFolder.ts` | `Consumer` |
@@ -13051,6 +13117,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/comments/browser/commentThreadHeader.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/comments/browser/commentThreadWidget.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/comments/browser/commentThreadZoneWidget.ts` | `Consumer` |
+| `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/comments/browser/commentThreadsView.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/comments/browser/commentsAccessibleView.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/comments/browser/commentsController.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/comments/browser/commentsTreeViewer.ts` | `Consumer` |
@@ -13274,6 +13341,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/sessionChanges/browser/sessionActionsHost.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/sessionChanges/browser/sessionChangesEditor.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/sessionChanges/test/browser/changesRepositoryPicker.test.ts` | `Consumer` |
+| `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/sessionChanges/test/browser/changesViewPane.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/sessionChanges/test/browser/changesViewService.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/sessions/browser/agentFeedback/agentFeedbackEditorActions.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/sessions/browser/agentFeedback/agentFeedbackEditorCommentButton.ts` | `Consumer` |
@@ -13447,6 +13515,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/webviewPanel/browser/webviewEditor.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/webviewPanel/browser/webviewEditorInput.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/webviewView/browser/webviewViewPane.ts` | `Consumer` |
+| `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/webviewView/test/browser/webviewViewPane.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedAccessibleView.ts` | `Consumer` |
@@ -13514,7 +13583,6 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/componentFixtures/sessions/changesRepositoryPicker.fixture.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/contextkeys.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/managementModal/managementModal.test.ts` | `Consumer` |
-| `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/parts/auxiliaryBarPart.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/parts/auxiliaryBarTestUtils.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/parts/editor/diffEditorCommandsService.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/parts/editor/editorGroupWatermark.test.ts` | `Consumer` |
@@ -13524,6 +13592,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/parts/sessions/emptyEditorGroupAddTab.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/parts/titlebar/menubarControl.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/parts/titlebar/titlebarPart.test.ts` | `Consumer` |
+| `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/parts/views/viewPaneContainer.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/quickAccess.test.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/browser/workbenchTestServices.ts` | `Consumer` |
 | `Consumer` | `contextKeyService@vs/platform/contextkey/common/contextkey.ts/vs/workbench/test/electron-browser/workbenchTestServices.ts` | `Consumer` |
@@ -13605,6 +13674,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `contextMenuService@vs/platform/contextview/browser/contextView.ts/vs/sessions/sessions.core.web.main.ts` | `Consumer` |
 | `Consumer` | `contextMenuService@vs/platform/contextview/browser/contextView.ts/vs/sessions/sessions.web.main.ts` | `Consumer` |
 | `Consumer` | `contextMenuService@vs/platform/contextview/browser/contextView.ts/vs/sessions/test/browser/chatCompositeBar.test.ts` | `Consumer` |
+| `Consumer` | `contextMenuService@vs/platform/contextview/browser/contextView.ts/vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `Consumer` |
 | `Consumer` | `contextMenuService@vs/platform/contextview/browser/contextView.ts/vs/sessions/test/browser/sessionActivityBar.test.ts` | `Consumer` |
 | `Consumer` | `contextMenuService@vs/platform/contextview/browser/contextView.ts/vs/sessions/test/browser/sessionsListSidePaneLink.test.ts` | `Consumer` |
 | `Consumer` | `contextMenuService@vs/platform/contextview/browser/contextView.ts/vs/workbench/browser/actions/textInputActions.ts` | `Consumer` |
@@ -14174,6 +14244,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `contextService@vs/platform/workspace/common/workspace.ts/vs/workbench/contrib/mcp/test/common/mcpResourceFilesystem.test.ts` | `Consumer` |
 | `Consumer` | `contextService@vs/platform/workspace/common/workspace.ts/vs/workbench/contrib/mcp/test/common/mcpService.test.ts` | `Consumer` |
 | `Consumer` | `contextService@vs/platform/workspace/common/workspace.ts/vs/workbench/contrib/mcp/test/common/workspaceDotMcpDiscovery.test.ts` | `Consumer` |
+| `Consumer` | `contextService@vs/platform/workspace/common/workspace.ts/vs/workbench/contrib/multiDiffEditor/browser/multiDiffDocumentSource.ts` | `Consumer` |
 | `Consumer` | `contextService@vs/platform/workspace/common/workspace.ts/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorFileList.ts` | `Consumer` |
 | `Consumer` | `contextService@vs/platform/workspace/common/workspace.ts/vs/workbench/contrib/multiDiffEditor/test/browser/multiDiffEditorWithFileList.test.ts` | `Consumer` |
 | `Consumer` | `contextService@vs/platform/workspace/common/workspace.ts/vs/workbench/contrib/notebook/browser/view/renderers/backLayerWebView.ts` | `Consumer` |
@@ -14568,6 +14639,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/browser/componentFixtures/chat/chatArtifacts.fixture.ts` | `Consumer` |
 | `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/browser/componentFixtures/chat/chatProgressContentPart.fixture.ts` | `Consumer` |
 | `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/browser/componentFixtures/chat/mcpServerInstallForm.fixture.ts` | `Consumer` |
+| `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/browser/componentFixtures/chat/promptFilePickers.fixture.ts` | `Consumer` |
 | `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/browser/componentFixtures/chat/renderChatInput.ts` | `Consumer` |
 | `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/browser/componentFixtures/chat/tabbedModelPicker.fixture.ts` | `Consumer` |
@@ -14583,6 +14655,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/browser/parts/editor/breadcrumbsControl.test.ts` | `Consumer` |
 | `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/browser/parts/editor/multiEditorTabsControl.test.ts` | `Consumer` |
 | `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/browser/parts/views/inlineEditInputBox.test.ts` | `Consumer` |
+| `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/browser/parts/views/viewPaneContainer.test.ts` | `Consumer` |
 | `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/browser/workbenchTestServices.ts` | `Consumer` |
 | `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/test/electron-browser/parts/views/inlineEditInputBox.test.ts` | `Consumer` |
 | `Consumer` | `contextViewService@vs/platform/contextview/browser/contextView.ts/vs/workbench/workbench.common.main.ts` | `Consumer` |
@@ -14728,6 +14801,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `customEndpointTelemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/telemetry/node/customEndpointTelemetryService.ts` | `Consumer` |
 | `Consumer` | `customEndpointTelemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/sessions.core.web.main.ts` | `Consumer` |
 | `Consumer` | `customEndpointTelemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/sessions.web.main.ts` | `Consumer` |
+| `Consumer` | `customEndpointTelemetryService@vs/platform/telemetry/common/telemetry.ts/vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `Consumer` |
 | `Consumer` | `customEndpointTelemetryService@vs/platform/telemetry/common/telemetry.ts/vs/workbench/contrib/debug/browser/debugSession.ts` | `Consumer` |
 | `Consumer` | `customEndpointTelemetryService@vs/platform/telemetry/common/telemetry.ts/vs/workbench/workbench.web.main.ts` | `Consumer` |
 | `Consumer` | `customViewGridPartService@vs/sessions/services/customView/browser/customViewGridPartService.ts/vs/sessions/browser/parts/customViewGridParts.ts` | `Consumer` |
@@ -15035,7 +15109,10 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `debugService@vs/workbench/contrib/debug/common/debug.ts/vs/workbench/contrib/debug/common/replAccessibilityAnnouncer.ts` | `Consumer` |
 | `Consumer` | `debugService@vs/workbench/contrib/debug/common/debug.ts/vs/workbench/contrib/debug/test/browser/breakpoints.test.ts` | `Consumer` |
 | `Consumer` | `debugService@vs/workbench/contrib/debug/common/debug.ts/vs/workbench/contrib/debug/test/browser/callStack.test.ts` | `Consumer` |
+| `Consumer` | `debugService@vs/workbench/contrib/debug/common/debug.ts/vs/workbench/contrib/debug/test/browser/callStackView.test.ts` | `Consumer` |
 | `Consumer` | `debugService@vs/workbench/contrib/debug/common/debug.ts/vs/workbench/contrib/debug/test/browser/debugChatIntegration.test.ts` | `Consumer` |
+| `Consumer` | `debugService@vs/workbench/contrib/debug/common/debug.ts/vs/workbench/contrib/debug/test/browser/debugCommands.test.ts` | `Consumer` |
+| `Consumer` | `debugService@vs/workbench/contrib/debug/common/debug.ts/vs/workbench/contrib/debug/test/browser/debugHover.test.ts` | `Consumer` |
 | `Consumer` | `debugService@vs/workbench/contrib/debug/common/debug.ts/vs/workbench/contrib/debug/test/browser/debugSource.test.ts` | `Consumer` |
 | `Consumer` | `debugService@vs/workbench/contrib/debug/common/debug.ts/vs/workbench/contrib/debug/test/browser/disassemblyView.test.ts` | `Consumer` |
 | `Consumer` | `debugService@vs/workbench/contrib/debug/common/debug.ts/vs/workbench/contrib/debug/test/browser/variablesView.test.ts` | `Consumer` |
@@ -15115,6 +15192,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts/vs/workbench/contrib/chat/browser/chatSetup/chatSetupProviders.ts` | `Consumer` |
 | `Consumer` | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts/vs/workbench/contrib/chat/browser/chatSetup/chatSetupRunner.ts` | `Consumer` |
 | `Consumer` | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts/vs/workbench/contrib/chat/browser/chatStatus/chatStatusDashboard.ts` | `Consumer` |
+| `Consumer` | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts/vs/workbench/contrib/chat/browser/planAwareness/chatPlanWelcome.ts` | `Consumer` |
 | `Consumer` | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts/vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxApiService.ts` | `Consumer` |
 | `Consumer` | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts/vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxDraftPreparationService.ts` | `Consumer` |
 | `Consumer` | `defaultAccountService@vs/platform/defaultAccount/common/defaultAccount.ts/vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxRepositoryPicker.ts` | `Consumer` |
@@ -15373,6 +15451,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `dialogService@vs/platform/dialogs/common/dialogs.ts/vs/workbench/contrib/chat/browser/agentHostCompletionAction.ts` | `Consumer` |
 | `Consumer` | `dialogService@vs/platform/dialogs/common/dialogs.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputPicker.ts` | `Consumer` |
 | `Consumer` | `dialogService@vs/platform/dialogs/common/dialogs.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostCustomizationMarketplaceInstallProvider.ts` | `Consumer` |
+| `Consumer` | `dialogService@vs/platform/dialogs/common/dialogs.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelGateway.contribution.ts` | `Consumer` |
 | `Consumer` | `dialogService@vs/platform/dialogs/common/dialogs.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSandboxNotification.ts` | `Consumer` |
 | `Consumer` | `dialogService@vs/platform/dialogs/common/dialogs.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionInputPills.ts` | `Consumer` |
 | `Consumer` | `dialogService@vs/platform/dialogs/common/dialogs.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/applyAgentHostSubmitConfig.ts` | `Consumer` |
@@ -15901,6 +15980,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/customEditor/browser/customEditorInput.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/customEditor/browser/customEditors.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/customEditor/test/browser/customEditorService.test.ts` | `Consumer` |
+| `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/debug/browser/debugEditorActions.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/editTelemetry/browser/helpers/annotatedDocuments.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/extensions/browser/extensionsViewlet.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/externalTerminal/browser/externalTerminal.contribution.ts` | `Consumer` |
@@ -16000,6 +16080,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/webviewPanel/browser/webviewPanel.contribution.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/webviewPanel/test/browser/webviewEditorInputSerializer.test.ts` | `Consumer` |
+| `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/webviewPanel/test/browser/webviewWorkbenchService.test.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/welcomeWalkthrough/browser/walkThroughPart.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/contrib/workspaces/browser/folderLocationWorkingSets.ts` | `Consumer` |
@@ -16044,6 +16125,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/test/browser/contributions.test.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/test/browser/parts/editor/breadcrumbsControl.test.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/test/browser/parts/editor/editor.test.ts` | `Consumer` |
+| `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/test/browser/parts/editor/editorCommands.test.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/test/browser/parts/editor/editorCommandsContext.test.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/test/browser/parts/editor/editorDropTarget.test.ts` | `Consumer` |
 | `Consumer` | `editorGroupsService@vs/workbench/services/editor/common/editorGroupsService.ts/vs/workbench/test/browser/parts/editor/editorPane.test.ts` | `Consumer` |
@@ -16089,6 +16171,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `editorProgressService@vs/platform/progress/common/progress.ts/vs/workbench/contrib/preferences/browser/settingsEditor2.ts` | `Consumer` |
 | `Consumer` | `editorProgressService@vs/platform/progress/common/progress.ts/vs/workbench/contrib/preferences/test/browser/settingsEditor2.test.ts` | `Consumer` |
 | `Consumer` | `editorProgressService@vs/platform/progress/common/progress.ts/vs/workbench/contrib/searchEditor/browser/searchEditor.ts` | `Consumer` |
+| `Consumer` | `editorProgressService@vs/platform/progress/common/progress.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `Consumer` |
+| `Consumer` | `editorProgressService@vs/platform/progress/common/progress.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `Consumer` |
 | `Consumer` | `editorProgressService@vs/platform/progress/common/progress.ts/vs/workbench/contrib/sessionChanges/browser/sessionChangesEditor.ts` | `Consumer` |
 | `Consumer` | `editorProgressService@vs/platform/progress/common/progress.ts/vs/workbench/contrib/userDataProfile/browser/userDataProfilesEditor.ts` | `Consumer` |
 | `Consumer` | `editorProgressService@vs/platform/progress/common/progress.ts/vs/workbench/test/browser/componentFixtures/editor/diffEditor.fixture.ts` | `Consumer` |
@@ -16515,6 +16599,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/debug/common/debugUtils.ts` | `Consumer` |
 | `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/debug/common/loadedScriptsPicker.ts` | `Consumer` |
 | `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/debug/test/browser/disassemblyView.test.ts` | `Consumer` |
+| `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/debug/test/browser/linkDetector.test.ts` | `Consumer` |
 | `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/editSessions/browser/editSessions.contribution.ts` | `Consumer` |
 | `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/editSessions/test/browser/editSessions.test.ts` | `Consumer` |
 | `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/editTelemetry/browser/telemetry/editSourceTrackingFeature.ts` | `Consumer` |
@@ -16797,6 +16882,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/webviewPanel/browser/webviewPanel.contribution.ts` | `Consumer` |
 | `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.ts` | `Consumer` |
 | `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/webviewPanel/test/browser/webviewEditorInputSerializer.test.ts` | `Consumer` |
+| `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/webviewPanel/test/browser/webviewWorkbenchService.test.ts` | `Consumer` |
 | `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.contribution.ts` | `Consumer` |
 | `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedAccessibleView.ts` | `Consumer` |
 | `Consumer` | `editorService@vs/workbench/services/editor/common/editorService.ts/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedService.ts` | `Consumer` |
@@ -16998,6 +17084,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `encryptionMainService@vs/platform/encryption/common/encryptionService.ts/vs/platform/native/electron-main/auth.ts` | `Consumer` |
 | `Consumer` | `encryptionService@vs/platform/encryption/common/encryptionService.ts/vs/platform/secrets/common/secrets.ts` | `Consumer` |
 | `Consumer` | `encryptionService@vs/platform/encryption/common/encryptionService.ts/vs/platform/secrets/test/common/secrets.test.ts` | `Consumer` |
+| `Consumer` | `encryptionService@vs/platform/encryption/common/encryptionService.ts/vs/platform/storage/test/electron-main/storageMainService.test.ts` | `Consumer` |
 | `Consumer` | `encryptionService@vs/platform/encryption/common/encryptionService.ts/vs/workbench/browser/web.main.ts` | `Consumer` |
 | `Consumer` | `encryptionService@vs/platform/encryption/common/encryptionService.ts/vs/workbench/services/encryption/browser/encryptionService.ts` | `Consumer` |
 | `Consumer` | `encryptionService@vs/platform/encryption/common/encryptionService.ts/vs/workbench/services/encryption/electron-browser/encryptionService.ts` | `Consumer` |
@@ -17341,6 +17428,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `extensionGalleryService@vs/platform/extensionManagement/common/extensionManagement.ts/vs/workbench/services/userDataProfile/browser/extensionsResource.ts` | `Consumer` |
 | `Consumer` | `extensionGalleryService@vs/platform/extensionManagement/common/extensionManagement.ts/vs/workbench/services/userDataSync/browser/userDataSyncInit.ts` | `Consumer` |
 | `Consumer` | `extensionHostDebugService@vs/platform/debug/common/extensionHostDebug.ts/vs/platform/debug/common/extensionHostDebugIpc.ts` | `Consumer` |
+| `Consumer` | `extensionHostDebugService@vs/platform/debug/common/extensionHostDebug.ts/vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `Consumer` |
 | `Consumer` | `extensionHostDebugService@vs/platform/debug/common/extensionHostDebug.ts/vs/workbench/contrib/debug/browser/debugCommands.ts` | `Consumer` |
 | `Consumer` | `extensionHostDebugService@vs/platform/debug/common/extensionHostDebug.ts/vs/workbench/contrib/debug/browser/debugService.ts` | `Consumer` |
 | `Consumer` | `extensionHostDebugService@vs/platform/debug/common/extensionHostDebug.ts/vs/workbench/contrib/debug/browser/extensionHostDebugService.ts` | `Consumer` |
@@ -17362,6 +17450,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `extensionHostStatusService@vs/server/node/extensionHostStatusService.ts/vs/server/node/remoteAgentEnvironmentImpl.ts` | `Consumer` |
 | `Consumer` | `extensionHostStatusService@vs/server/node/extensionHostStatusService.ts/vs/server/node/serverServices.ts` | `Consumer` |
 | `Consumer` | `extensionLockMainService@vs/platform/extensions/electron-main/extensionLockMainService.ts/vs/code/electron-main/app.ts` | `Consumer` |
+| `Consumer` | `extensionLockService@vs/platform/extensions/common/extensionLock.ts/vs/platform/storage/test/electron-main/storageMainService.test.ts` | `Consumer` |
 | `Consumer` | `extensionLockService@vs/platform/extensions/common/extensionLock.ts/vs/workbench/api/browser/mainThreadExtensionLocks.ts` | `Consumer` |
 | `Consumer` | `extensionLockService@vs/platform/extensions/common/extensionLock.ts/vs/workbench/api/browser/mainThreadExtensionService.ts` | `Consumer` |
 | `Consumer` | `extensionLockService@vs/platform/extensions/common/extensionLock.ts/vs/workbench/api/test/browser/extensionLocks.test.ts` | `Consumer` |
@@ -18359,6 +18448,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/api/browser/mainThreadDocumentsAndEditors.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/api/browser/mainThreadFileSystem.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/api/browser/mainThreadFileSystemEventService.ts` | `Consumer` |
+| `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/api/browser/mainThreadLanguageModelTools.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/api/browser/mainThreadLocalization.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/api/browser/mainThreadWorkspace.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/api/test/browser/mainThreadBulkEdits.test.ts` | `Consumer` |
@@ -18573,6 +18663,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatWorkPresentationPart.test.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/chat/test/browser/widget/chatListWidget.test.ts` | `Consumer` |
+| `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatInputModeValidation.test.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputCompletions.test.ts` | `Consumer` |
@@ -18603,6 +18694,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/debug/browser/debugService.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/debug/browser/extensionHostDebugService.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/debug/browser/linkDetector.ts` | `Consumer` |
+| `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/debug/test/browser/linkDetector.test.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/editSessions/browser/editSessions.contribution.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/editSessions/browser/editSessionsStorageService.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/editSessions/browser/editSessionsViews.ts` | `Consumer` |
@@ -18702,6 +18794,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/mergeEditor/browser/view/mergeEditor.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/mergeEditor/electron-browser/devCommands.ts` | `Consumer` |
+| `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/multiDiffEditor/browser/multiDiffDocumentSource.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/namedLayouts/browser/namedLayouts.contribution.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/notebook/browser/controller/cellOutputActions.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/contrib/notebook/browser/notebookEditor.ts` | `Consumer` |
@@ -18939,6 +19032,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/test/browser/componentFixtures/chat/chatRendering.fixture.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/test/browser/componentFixtures/chat/chatWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/test/browser/componentFixtures/chat/chatWorkPresentation.fixture.ts` | `Consumer` |
+| `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/test/browser/componentFixtures/chat/promptFilePickers.fixture.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `fileService@vs/platform/files/common/files.ts/vs/workbench/test/browser/componentFixtures/imageCarousel.fixture.ts` | `Consumer` |
@@ -19168,6 +19262,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `gitHubService@vs/platform/github/common/githubService.ts/vs/sessions/contrib/github/test/browser/githubContribution.test.ts` | `Consumer` |
 | `Consumer` | `gitHubService@vs/platform/github/common/githubService.ts/vs/sessions/contrib/github/test/browser/pullRequestActions.test.ts` | `Consumer` |
 | `Consumer` | `gitHubService@vs/platform/github/common/githubService.ts/vs/sessions/contrib/github/test/browser/pullRequestChangesMultiDiffSourceResolver.test.ts` | `Consumer` |
+| `Consumer` | `gitHubService@vs/platform/github/common/githubService.ts/vs/sessions/contrib/github/test/browser/pullRequestPicker.test.ts` | `Consumer` |
 | `Consumer` | `gitHubService@vs/platform/github/common/githubService.ts/vs/sessions/contrib/layout/browser/desktop/desktopDetailPanelCoordinator.ts` | `Consumer` |
 | `Consumer` | `gitHubService@vs/platform/github/common/githubService.ts/vs/sessions/contrib/layout/test/browser/layoutControllerTestUtils.ts` | `Consumer` |
 | `Consumer` | `gitHubService@vs/platform/github/common/githubService.ts/vs/sessions/contrib/onboardingTours/browser/newSessionViewV3Prompt.ts` | `Consumer` |
@@ -19374,6 +19469,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `hostService@vs/workbench/services/host/browser/host.ts/vs/workbench/contrib/chat/test/browser/sessionObserver/sessionObserver.test.ts` | `Consumer` |
 | `Consumer` | `hostService@vs/workbench/services/host/browser/host.ts/vs/workbench/contrib/chat/test/browser/widget/chatPetWidget.test.ts` | `Consumer` |
 | `Consumer` | `hostService@vs/workbench/services/host/browser/host.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatInputModeValidation.test.ts` | `Consumer` |
+| `Consumer` | `hostService@vs/workbench/services/host/browser/host.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `Consumer` |
 | `Consumer` | `hostService@vs/workbench/services/host/browser/host.ts/vs/workbench/contrib/chat/test/electron-browser/agentsWindowInvitation.test.ts` | `Consumer` |
 | `Consumer` | `hostService@vs/workbench/services/host/browser/host.ts/vs/workbench/contrib/chatWindow/browser/chatWindowService.ts` | `Consumer` |
 | `Consumer` | `hostService@vs/workbench/services/host/browser/host.ts/vs/workbench/contrib/codeEditor/browser/saveParticipants.ts` | `Consumer` |
@@ -20181,6 +20277,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/server/node/remoteExtensionHostAgentServer.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/server/node/serverServices.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/sessions/browser/actions/vscodeActions.ts` | `Consumer` |
+| `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/sessions/browser/layoutEdgeTabs.contribution.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/sessions/browser/mobile/mobileWorkbench.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/sessions/browser/notificationsActivityBar.contribution.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/sessions/browser/paneCompositePartService.ts` | `Consumer` |
@@ -20329,6 +20426,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/api/browser/mainThreadCLICommands.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/api/browser/mainThreadChatAgents2.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/api/browser/mainThreadChatSessions.ts` | `Consumer` |
+| `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/api/browser/mainThreadCommentThreadsView.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/api/browser/mainThreadComments.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/api/browser/mainThreadCustomEditors.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/api/browser/mainThreadEditSessionIdentityParticipant.ts` | `Consumer` |
@@ -20779,6 +20877,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/comments/browser/commentThreadHeader.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/comments/browser/commentThreadWidget.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/comments/browser/commentThreadZoneWidget.ts` | `Consumer` |
+| `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/comments/browser/commentThreadsView.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/comments/browser/commentsAccessibility.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/comments/browser/commentsController.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/comments/browser/commentsTreeViewer.ts` | `Consumer` |
@@ -21312,6 +21411,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/webview/electron-browser/webviewElement.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/webviewPanel/browser/webviewEditorInputSerializer.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.ts` | `Consumer` |
+| `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/webviewPanel/test/browser/webviewWorkbenchService.test.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/webviewView/browser/webviewViewPane.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts` | `Consumer` |
 | `Consumer` | `instantiationService@vs/platform/instantiation/common/instantiation.ts/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStartedService.ts` | `Consumer` |
@@ -21567,6 +21667,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/platform/quickinput/browser/helpQuickAccess.ts` | `Consumer` |
 | `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/platform/quickinput/test/browser/quickinput.test.ts` | `Consumer` |
 | `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/platform/quickinput/test/electron-browser/quickInputFocusOut.test.ts` | `Consumer` |
+| `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/sessions/browser/layoutEdgeTabs.contribution.ts` | `Consumer` |
 | `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/sessions/browser/notificationsActivityBar.contribution.ts` | `Consumer` |
 | `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/sessions/browser/parts/auxiliaryBarPart.ts` | `Consumer` |
 | `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/sessions/browser/parts/panelPart.ts` | `Consumer` |
@@ -21626,6 +21727,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/sessions/test/browser/chatCompositeBar.test.ts` | `Consumer` |
 | `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/sessions/test/browser/desktopEditorPart.test.ts` | `Consumer` |
 | `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/sessions/test/browser/emptyEditorGroupAddTab.fixture.ts` | `Consumer` |
+| `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `Consumer` |
 | `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/sessions/test/browser/sessionsListSidePaneLink.test.ts` | `Consumer` |
 | `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/sessions/test/browser/vscodeActions.test.ts` | `Consumer` |
 | `Consumer` | `keybindingService@vs/platform/keybinding/common/keybinding.ts/vs/workbench/browser/actions/developerActions.ts` | `Consumer` |
@@ -22115,6 +22217,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `labelService@vs/platform/label/common/label.ts/vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatAttachmentsContentPart.test.ts` | `Consumer` |
 | `Consumer` | `labelService@vs/platform/label/common/label.ts/vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatInlineAnchorWidget.test.ts` | `Consumer` |
 | `Consumer` | `labelService@vs/platform/label/common/label.ts/vs/workbench/contrib/chat/test/browser/widget/chatMarkdownRenderer.test.ts` | `Consumer` |
+| `Consumer` | `labelService@vs/platform/label/common/label.ts/vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `Consumer` |
 | `Consumer` | `labelService@vs/platform/label/common/label.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `Consumer` |
 | `Consumer` | `labelService@vs/platform/label/common/label.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputCompletions.test.ts` | `Consumer` |
 | `Consumer` | `labelService@vs/platform/label/common/label.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInputEditorContrib.test.ts` | `Consumer` |
@@ -22794,6 +22897,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `layoutService@vs/platform/layout/browser/layoutService.ts/vs/workbench/test/browser/componentFixtures/chat/chatProgressContentPart.fixture.ts` | `Consumer` |
 | `Consumer` | `layoutService@vs/platform/layout/browser/layoutService.ts/vs/workbench/test/browser/componentFixtures/chat/chatWorkPresentation.fixture.ts` | `Consumer` |
 | `Consumer` | `layoutService@vs/platform/layout/browser/layoutService.ts/vs/workbench/test/browser/componentFixtures/chat/mcpServerInstallForm.fixture.ts` | `Consumer` |
+| `Consumer` | `layoutService@vs/platform/layout/browser/layoutService.ts/vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `layoutService@vs/platform/layout/browser/layoutService.ts/vs/workbench/test/browser/componentFixtures/chat/promptFilePickers.fixture.ts` | `Consumer` |
 | `Consumer` | `layoutService@vs/platform/layout/browser/layoutService.ts/vs/workbench/test/browser/componentFixtures/chat/renderChatInput.ts` | `Consumer` |
 | `Consumer` | `layoutService@vs/platform/layout/browser/layoutService.ts/vs/workbench/test/browser/componentFixtures/chat/tabbedModelPicker.fixture.ts` | `Consumer` |
@@ -23090,6 +23194,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/contrib/comments/browser/commentsTreeViewer.ts` | `Consumer` |
 | `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/contrib/debug/browser/breakpointsView.ts` | `Consumer` |
 | `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/contrib/debug/browser/debugCommands.ts` | `Consumer` |
+| `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/contrib/debug/browser/debugEditorActions.ts` | `Consumer` |
 | `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/contrib/debug/test/browser/disassemblyView.test.ts` | `Consumer` |
 | `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/contrib/debug/test/browser/variablesView.test.ts` | `Consumer` |
 | `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/contrib/extensions/browser/extensionsViewer.ts` | `Consumer` |
@@ -23122,6 +23227,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/test/browser/actions/listCommands.test.ts` | `Consumer` |
 | `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/test/browser/componentFixtures/chat/chatArtifacts.fixture.ts` | `Consumer` |
 | `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/test/browser/componentFixtures/chat/chatFixtureUtils.ts` | `Consumer` |
+| `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/test/browser/componentFixtures/chat/promptFilePickers.fixture.ts` | `Consumer` |
 | `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `listService@vs/platform/list/browser/listService.ts/vs/workbench/test/browser/componentFixtures/editor/multiDiffEditorFixtureUtils.ts` | `Consumer` |
@@ -25135,6 +25241,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts/vs/workbench/contrib/chat/test/browser/widget/chatMarkdownRenderer.test.ts` | `Consumer` |
 | `Consumer` | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatInputNotificationWidget.test.ts` | `Consumer` |
 | `Consumer` | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts/vs/workbench/contrib/chat/test/electron-browser/actions/chatAppWindowScreenshotHint.test.ts` | `Consumer` |
+| `Consumer` | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts/vs/workbench/contrib/comments/browser/commentBodyRenderer.ts` | `Consumer` |
 | `Consumer` | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts/vs/workbench/contrib/comments/browser/commentNode.ts` | `Consumer` |
 | `Consumer` | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts/vs/workbench/contrib/comments/test/browser/commentHeadingStyles.test.ts` | `Consumer` |
 | `Consumer` | `markdownRendererService@vs/platform/markdown/browser/markdownRenderer.ts/vs/workbench/contrib/comments/test/browser/commentNode.test.ts` | `Consumer` |
@@ -25407,6 +25514,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/sessions/test/browser/chatGroupsView.test.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/sessions/test/browser/desktopEditorPart.test.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/sessions/test/browser/emptyEditorGroupAddTab.fixture.ts` | `Consumer` |
+| `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/sessions/test/browser/mobileTitlebarPart.test.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/sessions/test/browser/sessionActivityBar.test.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/sessions/test/browser/sessionView.test.ts` | `Consumer` |
@@ -25466,6 +25574,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/chat/test/browser/widget/input/modePickerActionItem.test.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/codeEditor/browser/editorLineNumberMenu.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/comments/browser/commentMenus.ts` | `Consumer` |
+| `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/comments/browser/commentThreadsView.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/comments/browser/commentsAccessibleView.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/comments/browser/commentsController.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/comments/browser/commentsTreeViewer.ts` | `Consumer` |
@@ -25529,6 +25638,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/search/browser/anythingQuickAccess.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/search/browser/searchView.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/search/common/search.ts` | `Consumer` |
+| `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `Consumer` |
+| `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/sessionChanges/browser/changesView.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/sessionChanges/test/browser/createPullRequestWidget.test.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/contrib/sessions/browser/chat/sessionEnvironmentPicker.ts` | `Consumer` |
@@ -25588,6 +25699,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/test/browser/parts/sessions/emptyEditorGroupAddTab.test.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/test/browser/parts/titlebar/menubarControl.test.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/test/browser/parts/titlebar/titlebarPart.test.ts` | `Consumer` |
+| `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/test/browser/parts/views/viewPaneContainer.test.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/test/browser/workbenchTestServices.ts` | `Consumer` |
 | `Consumer` | `menuService@vs/platform/actions/common/actions.ts/vs/workbench/test/electron-browser/nativeMenubarControl.test.ts` | `Consumer` |
 | `Consumer` | `menubarMainService@vs/platform/menubar/electron-main/menubarMainService.ts/vs/code/electron-main/app.ts` | `Consumer` |
@@ -26205,6 +26317,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `notebookSearchService@vs/workbench/contrib/search/common/notebookSearch.ts/vs/workbench/contrib/search/browser/searchTreeModel/searchModel.ts` | `Consumer` |
 | `Consumer` | `notebookSearchService@vs/workbench/contrib/search/common/notebookSearch.ts/vs/workbench/contrib/search/test/browser/searchModel.test.ts` | `Consumer` |
 | `Consumer` | `notebookSearchService@vs/workbench/contrib/search/common/notebookSearch.ts/vs/workbench/contrib/search/test/browser/textSearchQuickAccess.test.ts` | `Consumer` |
+| `Consumer` | `notebookSearchService@vs/workbench/contrib/search/common/notebookSearch.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `Consumer` |
+| `Consumer` | `notebookSearchService@vs/workbench/contrib/search/common/notebookSearch.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `Consumer` |
 | `Consumer` | `notebookService@vs/workbench/contrib/notebook/common/notebookService.ts/vs/sessions/agents.web.mobile.main.ts` | `Consumer` |
 | `Consumer` | `notebookService@vs/workbench/contrib/notebook/common/notebookService.ts/vs/workbench/api/browser/mainThreadNotebook.ts` | `Consumer` |
 | `Consumer` | `notebookService@vs/workbench/contrib/notebook/common/notebookService.ts/vs/workbench/api/browser/mainThreadNotebookDocumentsAndEditors.ts` | `Consumer` |
@@ -26662,6 +26776,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/debug/browser/callStackView.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/debug/browser/callStackWidget.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/debug/browser/debugCommands.ts` | `Consumer` |
+| `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/debug/browser/debugEditorActions.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/debug/browser/debugQuickAccess.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/debug/browser/debugService.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/debug/browser/debugSession.ts` | `Consumer` |
@@ -26738,6 +26853,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/mcp/test/common/mcpRegistry.test.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/mergeEditor/browser/commands/devCommands.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/mergeEditor/browser/view/viewModel.ts` | `Consumer` |
+| `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/multiDiffEditor/browser/multiDiffDocumentSource.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/notebook/browser/contrib/cellCommands/cellCommands.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/notebook/browser/controller/cellOperations.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/notebook/browser/controller/editActions.ts` | `Consumer` |
@@ -26746,6 +26862,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/notebook/browser/services/notebookKeymapServiceImpl.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/notebook/browser/view/cellParts/cellStatusPart.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/notebook/browser/view/renderers/cellRenderer.ts` | `Consumer` |
+| `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/notebook/test/browser/cellToolbars.test.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/onboarding/browser/onboardingTryout.contribution.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/onboarding/browser/onboardingTryoutRunner.ts` | `Consumer` |
 | `Consumer` | `notificationService@vs/platform/notification/common/notification.ts/vs/workbench/contrib/onboarding/browser/onboardingTryoutUrlHandler.ts` | `Consumer` |
@@ -27078,6 +27195,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/api/browser/mainThreadWindow.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/api/test/browser/extHostAuthentication.integrationTest.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/api/test/browser/mainThreadAuthentication.integrationTest.ts` | `Consumer` |
+| `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/api/test/browser/mainThreadUriOpeners.test.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/browser/actions/helpActions.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/browser/parts/dialogs/dialogHandler.ts` | `Consumer` |
@@ -27233,6 +27351,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/contrib/chat/test/common/languageModels.test.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/contrib/chat/test/electron-browser/agentSessionsDraftHandoff.test.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/contrib/chat/test/electron-browser/toggleRemoteConnectionsActionViewItem.test.ts` | `Consumer` |
+| `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/contrib/comments/browser/commentBodyRenderer.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/contrib/comments/browser/commentsView.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/contrib/debug/browser/breakpointsView.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/contrib/debug/browser/callStackView.ts` | `Consumer` |
@@ -27417,6 +27536,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/services/secrets/electron-browser/secretStorageService.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/services/url/browser/urlService.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/services/url/electron-browser/urlService.ts` | `Consumer` |
+| `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/services/url/test/browser/urlService.test.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/test/browser/componentFixtures/chat/chatAgentLifecycle.fixture.ts` | `Consumer` |
 | `Consumer` | `openerService@vs/platform/opener/common/opener.ts/vs/workbench/test/browser/componentFixtures/chat/localModelNoticeFixtures.ts` | `Consumer` |
@@ -27486,6 +27606,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts/vs/workbench/browser/parts/sidebar/sidebarActions.ts` | `Consumer` |
 | `Consumer` | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts/vs/workbench/contrib/bulkEdit/browser/preview/bulkEdit.contribution.ts` | `Consumer` |
 | `Consumer` | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts/vs/workbench/contrib/chat/browser/agentSessions/agentSessionsActions.ts` | `Consumer` |
+| `Consumer` | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts/vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatViewPane.ts` | `Consumer` |
 | `Consumer` | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentSessionsActions.test.ts` | `Consumer` |
 | `Consumer` | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts/vs/workbench/contrib/debug/browser/debugCommands.ts` | `Consumer` |
 | `Consumer` | `paneCompositePartService@vs/workbench/services/panecomposite/browser/panecomposite.ts/vs/workbench/contrib/debug/browser/debugService.ts` | `Consumer` |
@@ -27633,6 +27754,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `pathService@vs/platform/path/common/pathService.ts/vs/workbench/services/workingCopy/common/fileWorkingCopyManager.ts` | `Consumer` |
 | `Consumer` | `pathService@vs/platform/path/common/pathService.ts/vs/workbench/services/workingCopy/common/workingCopyHistoryTracker.ts` | `Consumer` |
 | `Consumer` | `pathService@vs/platform/path/common/pathService.ts/vs/workbench/test/browser/componentFixtures/chat/chatFixtureUtils.ts` | `Consumer` |
+| `Consumer` | `pathService@vs/platform/path/common/pathService.ts/vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `pathService@vs/platform/path/common/pathService.ts/vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `pathService@vs/platform/path/common/pathService.ts/vs/workbench/test/browser/componentFixtures/sessions/aiCustomizationListWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `pathService@vs/platform/path/common/pathService.ts/vs/workbench/test/browser/componentFixtures/sessions/aiCustomizationManagementEditor.fixture.ts` | `Consumer` |
@@ -27831,6 +27953,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `preferencesService@vs/workbench/services/preferences/common/preferences.ts/vs/workbench/contrib/browserView/test/electron-browser/features/browserNavigationFeatures.test.ts` | `Consumer` |
 | `Consumer` | `preferencesService@vs/workbench/services/preferences/common/preferences.ts/vs/workbench/contrib/chat/browser/actions/chatActions.ts` | `Consumer` |
 | `Consumer` | `preferencesService@vs/workbench/services/preferences/common/preferences.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostChatInputPicker.ts` | `Consumer` |
+| `Consumer` | `preferencesService@vs/workbench/services/preferences/common/preferences.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelGateway.contribution.ts` | `Consumer` |
 | `Consumer` | `preferencesService@vs/workbench/services/preferences/common/preferences.ts/vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets.ts` | `Consumer` |
 | `Consumer` | `preferencesService@vs/workbench/services/preferences/common/preferences.ts/vs/workbench/contrib/chat/browser/chatDebug/chatDebugEditor.ts` | `Consumer` |
 | `Consumer` | `preferencesService@vs/workbench/services/preferences/common/preferences.ts/vs/workbench/contrib/chat/browser/chatDebug/chatDebugEnablement.ts` | `Consumer` |
@@ -28313,6 +28436,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/contrib/remote/browser/remoteStartEntry.ts` | `Consumer` |
 | `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/contrib/remoteTunnel/electron-browser/remoteTunnel.contribution.ts` | `Consumer` |
 | `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/contrib/remoteTunnel/test/electron-browser/remoteTunnel.contribution.test.ts` | `Consumer` |
+| `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/contrib/scm/browser/scmInput.ts` | `Consumer` |
+| `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/contrib/scm/test/browser/scmInputActionRunner.test.ts` | `Consumer` |
 | `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/contrib/sessions/browser/chat/externalSessionBanner.ts` | `Consumer` |
 | `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/contrib/sessions/browser/chat/newChatConnectorRecommendations.ts` | `Consumer` |
 | `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/contrib/sessions/browser/chat/noAgentHostEmptyState.ts` | `Consumer` |
@@ -28472,6 +28597,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/services/timer/electron-browser/timerService.ts` | `Consumer` |
 | `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/services/url/browser/urlService.ts` | `Consumer` |
 | `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/services/url/electron-browser/urlService.ts` | `Consumer` |
+| `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/services/url/test/browser/urlService.test.ts` | `Consumer` |
 | `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService.ts` | `Consumer` |
 | `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/services/userDataProfile/browser/userDataProfileManagement.ts` | `Consumer` |
 | `Consumer` | `productService@vs/platform/product/common/productService.ts/vs/workbench/services/userDataProfile/common/userDataProfile.ts` | `Consumer` |
@@ -28735,6 +28861,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/sessions/contrib/editor/test/browser/editor.contribution.test.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/sessions/contrib/editor/test/electron-browser/emptyStates.fixture.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/sessions/contrib/github/browser/createSessionFromPullRequestAction.ts` | `Consumer` |
+| `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/sessions/contrib/github/test/browser/pullRequestPicker.test.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/sessions/contrib/mobile/browser/mobile.contribution.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/sessions/contrib/mobile/browser/mobileAutomationsView.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/sessions/contrib/mobile/browser/mobileSessionsListPresentation.ts` | `Consumer` |
@@ -28813,6 +28940,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/browser/actions/codeBlockOperations.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/browser/actions/configureVoiceInstructionsAction.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/browser/actions/createPluginAction.ts` | `Consumer` |
+| `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostModelGateway.contribution.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostPolicyContinuation.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/localModelActions.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/browser/agentSessions/agentSessionsActions.ts` | `Consumer` |
@@ -28859,17 +28987,21 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/test/browser/remoteAgentHost/missionControlEnvironmentActions.test.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/test/browser/tools/languageModelToolsConfirmationService.test.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `Consumer` |
+| `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/test/browser/widgetHosts/viewPane/chatViewTitleControl.test.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/test/common/languageModels.test.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/test/common/tools/builtinTools/chatUrlFetchingConfirmation.test.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/chat/test/electron-browser/toggleRemoteConnectionsActionViewItem.test.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/codeEditor/browser/quickaccess/gotoLineQuickAccess.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/codeEditor/browser/quickaccess/gotoSymbolQuickAccess.ts` | `Consumer` |
+| `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/comments/browser/commentThreadsView.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/comments/browser/commentsController.ts` | `Consumer` |
+| `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/comments/test/browser/commentThreadsView.test.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/comments/test/browser/commentsController.test.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/debug/browser/breakpointsView.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/debug/browser/debugAdapterManager.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/debug/browser/debugCommands.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/debug/browser/debugConfigurationManager.ts` | `Consumer` |
+| `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/debug/browser/debugEditorActions.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/debug/browser/debugService.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/debug/browser/debugSessionPicker.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/contrib/debug/browser/debugViewlet.ts` | `Consumer` |
@@ -29032,6 +29164,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/services/extensionManagement/test/electron-browser/extensionGalleryAccountService.test.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/services/extensionRecommendations/common/workspaceExtensionsConfig.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/services/extensions/browser/extensionUrlHandler.ts` | `Consumer` |
+| `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/services/extensions/test/browser/extensionUrlHandler.test.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/services/quickinput/browser/quickInputService.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/services/userDataProfile/browser/iconPicker.ts` | `Consumer` |
 | `Consumer` | `quickInputService@vs/platform/quickinput/common/quickInput.ts/vs/workbench/services/userDataProfile/browser/userDataProfileImportExportService.ts` | `Consumer` |
@@ -29483,6 +29616,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `replaceService@vs/workbench/contrib/search/browser/replace.ts/vs/workbench/contrib/search/browser/searchTreeModel/textSearchHeading.ts` | `Consumer` |
 | `Consumer` | `replaceService@vs/workbench/contrib/search/browser/replace.ts/vs/workbench/contrib/search/browser/searchView.ts` | `Consumer` |
 | `Consumer` | `replaceService@vs/workbench/contrib/search/browser/replace.ts/vs/workbench/contrib/search/test/browser/searchResult.test.ts` | `Consumer` |
+| `Consumer` | `replaceService@vs/workbench/contrib/search/browser/replace.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `Consumer` |
+| `Consumer` | `replaceService@vs/workbench/contrib/search/browser/replace.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `Consumer` |
 | `Consumer` | `requestService@vs/platform/request/common/request.ts/vs/code/electron-main/main.ts` | `Consumer` |
 | `Consumer` | `requestService@vs/platform/request/common/request.ts/vs/code/electron-utility/sharedProcess/sharedProcessMain.ts` | `Consumer` |
 | `Consumer` | `requestService@vs/platform/request/common/request.ts/vs/code/node/cliProcessMain.ts` | `Consumer` |
@@ -29644,6 +29779,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `scm@vs/workbench/contrib/scm/common/scm.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHost/agentHostFolderPickerActionItem.test.ts` | `Consumer` |
 | `Consumer` | `scm@vs/workbench/contrib/scm/common/scm.ts/vs/workbench/contrib/chat/test/browser/remoteAgentHost/editorCloudSandboxContribution.test.ts` | `Consumer` |
 | `Consumer` | `scm@vs/workbench/contrib/scm/common/scm.ts/vs/workbench/contrib/chat/test/browser/widget/input/delegationSessionPickerActionItem.test.ts` | `Consumer` |
+| `Consumer` | `scm@vs/workbench/contrib/scm/common/scm.ts/vs/workbench/contrib/chat/test/browser/widget/input/editor/chatInlineAttachments.test.ts` | `Consumer` |
 | `Consumer` | `scm@vs/workbench/contrib/scm/common/scm.ts/vs/workbench/contrib/chat/test/electron-browser/actions/chatExportZip.test.ts` | `Consumer` |
 | `Consumer` | `scm@vs/workbench/contrib/scm/common/scm.ts/vs/workbench/contrib/editSessions/browser/editSessions.contribution.ts` | `Consumer` |
 | `Consumer` | `scm@vs/workbench/contrib/scm/common/scm.ts/vs/workbench/contrib/editSessions/test/browser/editSessions.test.ts` | `Consumer` |
@@ -29738,6 +29874,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `searchService@vs/workbench/services/search/common/search.ts/vs/workbench/contrib/search/test/browser/searchChatContext.test.ts` | `Consumer` |
 | `Consumer` | `searchService@vs/workbench/services/search/common/search.ts/vs/workbench/contrib/search/test/browser/searchModel.test.ts` | `Consumer` |
 | `Consumer` | `searchService@vs/workbench/services/search/common/search.ts/vs/workbench/contrib/search/test/browser/textSearchQuickAccess.test.ts` | `Consumer` |
+| `Consumer` | `searchService@vs/workbench/services/search/common/search.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `Consumer` |
+| `Consumer` | `searchService@vs/workbench/services/search/common/search.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `Consumer` |
 | `Consumer` | `searchService@vs/workbench/services/search/common/search.ts/vs/workbench/contrib/terminalContrib/links/browser/terminalLinkOpeners.ts` | `Consumer` |
 | `Consumer` | `searchService@vs/workbench/services/search/common/search.ts/vs/workbench/contrib/terminalContrib/links/test/browser/terminalLinkOpeners.test.ts` | `Consumer` |
 | `Consumer` | `searchService@vs/workbench/services/search/common/search.ts/vs/workbench/services/agentHost/common/agentHostFileSystemService.ts` | `Consumer` |
@@ -29800,6 +29938,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts/vs/sessions/contrib/changes/test/browser/sessionActionContextKeys.test.ts` | `Consumer` |
 | `Consumer` | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts/vs/sessions/contrib/chat/browser/sessionLinkAttachmentWidget.ts` | `Consumer` |
 | `Consumer` | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts/vs/sessions/contrib/chat/browser/sideChatPane.contribution.ts` | `Consumer` |
+| `Consumer` | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts/vs/sessions/contrib/chat/test/browser/sessionLinkAttachmentWidget.test.ts` | `Consumer` |
 | `Consumer` | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts/vs/sessions/contrib/chatWindow/browser/sessionsChatWindowProvider.ts` | `Consumer` |
 | `Consumer` | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts/vs/sessions/contrib/chatWindow/test/browser/chatWindowChangesetActions.test.ts` | `Consumer` |
 | `Consumer` | `sessionAgentMergeService@vs/workbench/contrib/sessions/browser/sessionAgentMerge.ts/vs/sessions/contrib/chatWindow/test/browser/sessionsChatWindowProvider.test.ts` | `Consumer` |
@@ -30130,6 +30269,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts/vs/workbench/contrib/sessions/browser/views/sessionsList.ts` | `Consumer` |
 | `Consumer` | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts/vs/workbench/contrib/sessions/browser/views/sessionsListActions.ts` | `Consumer` |
 | `Consumer` | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts/vs/workbench/contrib/sessions/browser/views/sessionsListHelpers.ts` | `Consumer` |
+| `Consumer` | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts/vs/workbench/contrib/sessions/browser/views/sessionsListStateStorage.ts` | `Consumer` |
 | `Consumer` | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts/vs/workbench/contrib/sessions/browser/workspaceEditor/sessionWorkspaceEditor.contribution.ts` | `Consumer` |
 | `Consumer` | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts/vs/workbench/contrib/sessions/browser/workspaceEditor/sessionWorkspaceEditor.ts` | `Consumer` |
 | `Consumer` | `sessionGroupsService@vs/workbench/contrib/sessions/browser/sessionGroupsService.ts/vs/workbench/contrib/sessions/browser/workspaceEditor/sessionWorkspaceRenamePlacement.ts` | `Consumer` |
@@ -30414,6 +30554,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts/vs/workbench/contrib/sessions/browser/sessionGroupsService.ts` | `Consumer` |
 | `Consumer` | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts/vs/workbench/contrib/sessions/browser/views/sessionsList.ts` | `Consumer` |
 | `Consumer` | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts/vs/workbench/contrib/sessions/browser/views/sessionsListModel.ts` | `Consumer` |
+| `Consumer` | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts/vs/workbench/contrib/sessions/browser/views/sessionsListStateStorage.ts` | `Consumer` |
 | `Consumer` | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts/vs/workbench/contrib/sessions/browser/workspaceEditor/sessionWorkspaceRenamePlacement.ts` | `Consumer` |
 | `Consumer` | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts/vs/workbench/contrib/sessions/test/browser/editorWindow/editorWindowSessions.test.ts` | `Consumer` |
 | `Consumer` | `sessionSectionOrderService@vs/workbench/services/sessions/browser/sessionSectionOrderService.ts/vs/workbench/contrib/sessions/test/browser/sessionGroupsService.test.ts` | `Consumer` |
@@ -30550,6 +30691,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts/vs/sessions/contrib/github/test/browser/githubContribution.test.ts` | `Consumer` |
 | `Consumer` | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts/vs/sessions/contrib/github/test/browser/pullRequestActions.test.ts` | `Consumer` |
 | `Consumer` | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts/vs/sessions/contrib/github/test/browser/pullRequestChangesMultiDiffSourceResolver.test.ts` | `Consumer` |
+| `Consumer` | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts/vs/sessions/contrib/github/test/browser/pullRequestPicker.test.ts` | `Consumer` |
 | `Consumer` | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts/vs/sessions/contrib/layout/browser/desktop/desktopDetailPanelCoordinator.ts` | `Consumer` |
 | `Consumer` | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts/vs/sessions/contrib/layout/test/browser/layoutControllerTestUtils.ts` | `Consumer` |
 | `Consumer` | `sessionsGitHubService@vs/workbench/contrib/sessions/browser/github/githubService.ts/vs/sessions/contrib/onboardingTours/browser/newSessionViewV3Prompt.ts` | `Consumer` |
@@ -30640,6 +30782,10 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `sessionsHostLayoutService@vs/workbench/services/sessions/browser/sessionsHostLayoutService.ts/vs/workbench/contrib/sessions/test/browser/editorWindow/editorWindowSessions.test.ts` | `Consumer` |
 | `Consumer` | `sessionsHostLayoutService@vs/workbench/services/sessions/browser/sessionsHostLayoutService.ts/vs/workbench/test/browser/componentFixtures/fixtureUtils.ts` | `Consumer` |
 | `Consumer` | `sessionsHostLayoutService@vs/workbench/services/sessions/browser/sessionsHostLayoutService.ts/vs/workbench/test/browser/parts/sessions/sessionsPart.test.ts` | `Consumer` |
+| `Consumer` | `sessionsLayoutEdgeTabsService@vs/sessions/browser/layoutEdgeTabsService.ts/vs/sessions/browser/layoutEdgeTabs.contribution.ts` | `Consumer` |
+| `Consumer` | `sessionsLayoutEdgeTabsService@vs/sessions/browser/layoutEdgeTabsService.ts/vs/sessions/contrib/chat/browser/promptTimelineLayoutEdgeTabs.ts` | `Consumer` |
+| `Consumer` | `sessionsLayoutEdgeTabsService@vs/sessions/browser/layoutEdgeTabsService.ts/vs/sessions/contrib/layout/browser/layoutEdgeTabsWebviewPointer.ts` | `Consumer` |
+| `Consumer` | `sessionsLayoutEdgeTabsService@vs/sessions/browser/layoutEdgeTabsService.ts/vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `Consumer` |
 | `Consumer` | `sessionsListModelService@vs/workbench/contrib/sessions/browser/sessionsListModelService.ts/vs/sessions/contrib/automations/test/browser/automationsTableTestUtils.ts` | `Consumer` |
 | `Consumer` | `sessionsListModelService@vs/workbench/contrib/sessions/browser/sessionsListModelService.ts/vs/sessions/contrib/canvases/browser/pinnedCanvasService.ts` | `Consumer` |
 | `Consumer` | `sessionsListModelService@vs/workbench/contrib/sessions/browser/sessionsListModelService.ts/vs/sessions/contrib/canvases/electron-browser/newCanvasSessionAction.ts` | `Consumer` |
@@ -30818,6 +30964,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts/vs/sessions/contrib/github/browser/createSessionFromPullRequestAction.ts` | `Consumer` |
 | `Consumer` | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts/vs/sessions/contrib/github/browser/github.contribution.ts` | `Consumer` |
 | `Consumer` | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts/vs/sessions/contrib/github/test/browser/githubContribution.test.ts` | `Consumer` |
+| `Consumer` | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts/vs/sessions/contrib/github/test/browser/pullRequestPicker.test.ts` | `Consumer` |
 | `Consumer` | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts/vs/sessions/contrib/layout/browser/baseSessionLayoutController.ts` | `Consumer` |
 | `Consumer` | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts/vs/sessions/contrib/layout/test/browser/layoutControllerTestUtils.ts` | `Consumer` |
 | `Consumer` | `sessionsManagementService@vs/workbench/contrib/sessions/common/sessionsManagement.ts/vs/sessions/contrib/mobile/browser/mobileAutomationsAccessibility.ts` | `Consumer` |
@@ -31471,6 +31618,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts/vs/sessions/contrib/github/browser/createSessionFromPullRequestAction.ts` | `Consumer` |
 | `Consumer` | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts/vs/sessions/contrib/github/test/browser/issueActions.test.ts` | `Consumer` |
 | `Consumer` | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts/vs/sessions/contrib/github/test/browser/pullRequestActions.test.ts` | `Consumer` |
+| `Consumer` | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts/vs/sessions/contrib/github/test/browser/pullRequestPicker.test.ts` | `Consumer` |
 | `Consumer` | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts/vs/sessions/contrib/layout/browser/baseSessionLayoutController.ts` | `Consumer` |
 | `Consumer` | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts/vs/sessions/contrib/layout/test/browser/desktopLayoutController.test.ts` | `Consumer` |
 | `Consumer` | `sessionsService@vs/workbench/contrib/sessions/browser/sessionsService.ts/vs/sessions/contrib/layout/test/browser/layoutControllerTestUtils.ts` | `Consumer` |
@@ -32220,6 +32368,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/chat/browser/onboarding/agentPickerSpotlight.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/chat/browser/onboarding/chatOnboardingEligibility.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/chat/browser/planAwareness/chatPlanAwarenessService.ts` | `Consumer` |
+| `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/chat/browser/planAwareness/chatPlanWelcome.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/chat/browser/pluginGitCommandService.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/chat/browser/remoteAgentHost/cloudSandboxSessionContribution.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/chat/browser/remoteAgentHost/editorCloudSandboxContribution.ts` | `Consumer` |
@@ -32551,6 +32700,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/sessions/browser/views/sessionsList.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/sessions/browser/views/sessionsListActions.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/sessions/browser/views/sessionsListFilters.ts` | `Consumer` |
+| `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/sessions/browser/views/sessionsListStateStorage.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/sessions/browser/views/sessionsView.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/sessions/browser/views/sessionsWindowChats.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/sessions/browser/views/sessionsWindowScopeController.ts` | `Consumer` |
@@ -32672,7 +32822,6 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/testing/common/testServiceImpl.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/testing/common/testingContinuousRunService.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/timeline/browser/timelinePane.ts` | `Consumer` |
-| `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/timeline/test/browser/timelinePane.test.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/typeHierarchy/browser/typeHierarchy.contribution.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/typeHierarchy/browser/typeHierarchyPeek.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/contrib/update/browser/outdatedBuildReminder.ts` | `Consumer` |
@@ -32757,6 +32906,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/services/extensions/browser/webWorkerExtensionHost.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/services/extensions/common/extensionStorageMigration.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/services/extensions/test/browser/extensionStorageMigration.test.ts` | `Consumer` |
+| `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/services/extensions/test/browser/extensionUrlHandler.test.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/services/history/browser/historyService.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/services/history/test/browser/historyService.test.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/services/integrity/electron-browser/integrityService.ts` | `Consumer` |
@@ -32828,6 +32978,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/test/browser/parts/sessions/emptyEditorGroupAddTab.test.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/test/browser/parts/sessions/sessionsPart.test.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/test/browser/parts/titlebar/menubarControl.test.ts` | `Consumer` |
+| `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/test/browser/parts/views/viewPaneContainer.test.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/test/browser/workbenchTestServices.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/test/common/memento.test.ts` | `Consumer` |
 | `Consumer` | `storageService@vs/platform/storage/common/storage.ts/vs/workbench/test/electron-browser/workbenchTestServices.ts` | `Consumer` |
@@ -32837,6 +32988,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `taskService@vs/workbench/contrib/tasks/common/taskService.ts/vs/workbench/api/test/browser/mainThreadTask.test.ts` | `Consumer` |
 | `Consumer` | `taskService@vs/workbench/contrib/tasks/common/taskService.ts/vs/workbench/contrib/debug/browser/debugAdapterManager.ts` | `Consumer` |
 | `Consumer` | `taskService@vs/workbench/contrib/tasks/common/taskService.ts/vs/workbench/contrib/debug/browser/debugTaskRunner.ts` | `Consumer` |
+| `Consumer` | `taskService@vs/workbench/contrib/tasks/common/taskService.ts/vs/workbench/contrib/debug/test/browser/debugAdapterManager.test.ts` | `Consumer` |
 | `Consumer` | `taskService@vs/workbench/contrib/tasks/common/taskService.ts/vs/workbench/contrib/tasks/browser/abstractTaskService.ts` | `Consumer` |
 | `Consumer` | `taskService@vs/workbench/contrib/tasks/common/taskService.ts/vs/workbench/contrib/tasks/browser/runAutomaticTasks.ts` | `Consumer` |
 | `Consumer` | `taskService@vs/workbench/contrib/tasks/common/taskService.ts/vs/workbench/contrib/tasks/browser/task.contribution.ts` | `Consumer` |
@@ -32933,6 +33085,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/node/copilot/copilotSdkTelemetry.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/node/copilot/copilotSecondaryAssignmentContext.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/node/copilot/copilotSessionLauncher.ts` | `Consumer` |
+| `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/node/copilot/copilotSessionSync.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/node/copilot/copilotTodoStoreTelemetry.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/node/copilot/localModelBridge/localModelSetupService.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/node/copilot/localModelBridge/shim/copilotRequestHandler.ts` | `Consumer` |
@@ -32990,6 +33143,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/test/node/localModelBridge/serverSupervisor.test.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/test/node/missionControlHost.test.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/test/node/missionControlProtocolServer.test.ts` | `Consumer` |
+| `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/test/node/missionControlSessionPublisher.test.ts` | `Consumer` |
+| `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/test/node/protocolServerHandler.test.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/test/node/providerIntegration/copilotAgentIntegrationTestHarness.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/test/node/shared/copilotApiService.test.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/platform/agentHost/test/node/testAgentHostStartupTelemetryService.ts` | `Consumer` |
@@ -33114,8 +33269,10 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/contrib/extensions/test/browser/agentsWindowExtensionsWidget.test.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/contrib/getStarted/browser/getStartedChecklistService.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/contrib/layout/browser/baseSessionLayoutController.ts` | `Consumer` |
+| `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/contrib/layout/browser/layoutTelemetry.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/contrib/layout/test/browser/baseSessionLayoutController.test.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/contrib/layout/test/browser/layoutControllerTestUtils.ts` | `Consumer` |
+| `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/contrib/layout/test/browser/layoutTelemetry.test.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/contrib/mobile/browser/mobileAutomationsView.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/contrib/mobile/browser/mobileKeybindingService.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/contrib/mobile/test/browser/mobileRepositoryPicker.test.ts` | `Consumer` |
@@ -33163,6 +33320,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/electron-browser/actions/vscodeActions.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/services/chatBackground/test/browser/sessionsChatSurface.test.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/test/browser/desktopEditorPart.test.ts` | `Consumer` |
+| `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/test/browser/layoutEdgeTabs.test.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/test/browser/titlebarPart.test.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/sessions/test/browser/vscodeActions.test.ts` | `Consumer` |
 | `Consumer` | `telemetryService@vs/platform/telemetry/common/telemetry.ts/vs/workbench/api/browser/mainThreadAuthentication.ts` | `Consumer` |
@@ -33813,6 +33971,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `terminalCompletionService@vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.ts/vs/workbench/api/test/browser/mainThreadTerminalService.test.ts` | `Consumer` |
 | `Consumer` | `terminalCompletionService@vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.ts/vs/workbench/contrib/terminalContrib/suggest/browser/terminal.suggest.contribution.ts` | `Consumer` |
 | `Consumer` | `terminalCompletionService@vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.ts/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.ts` | `Consumer` |
+| `Consumer` | `terminalCompletionService@vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.ts/vs/workbench/contrib/terminalContrib/suggest/test/browser/terminalSuggestAddon.test.ts` | `Consumer` |
 | `Consumer` | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts/vs/workbench/contrib/chat/browser/widget/chatContentParts/toolInvocationParts/chatTerminalToolProgressPart.ts` | `Consumer` |
 | `Consumer` | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts/vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatTerminalToolProgressPart.test.ts` | `Consumer` |
 | `Consumer` | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts/vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `Consumer` |
@@ -33844,6 +34003,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts/vs/workbench/contrib/terminalContrib/links/test/browser/terminalLinkManager.test.ts` | `Consumer` |
 | `Consumer` | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts/vs/workbench/contrib/terminalContrib/stickyScroll/browser/terminalStickyScrollOverlay.ts` | `Consumer` |
 | `Consumer` | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.ts` | `Consumer` |
+| `Consumer` | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts/vs/workbench/contrib/terminalContrib/suggest/test/browser/terminalSuggestAddon.test.ts` | `Consumer` |
 | `Consumer` | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts/vs/workbench/test/browser/componentFixtures/chat/chatTerminalFullOutput.fixture.ts` | `Consumer` |
 | `Consumer` | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts/vs/workbench/test/browser/componentFixtures/chat/chatWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `terminalConfigurationService@vs/workbench/contrib/terminal/browser/terminal.ts/vs/workbench/test/browser/workbenchTestServices.ts` | `Consumer` |
@@ -33992,6 +34152,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `terminalLogService@vs/platform/terminal/common/terminal.ts/vs/workbench/contrib/terminalContrib/suggest/browser/terminalCompletionService.ts` | `Consumer` |
 | `Consumer` | `terminalLogService@vs/platform/terminal/common/terminal.ts/vs/workbench/contrib/terminalContrib/suggest/browser/terminalSuggestAddon.ts` | `Consumer` |
 | `Consumer` | `terminalLogService@vs/platform/terminal/common/terminal.ts/vs/workbench/contrib/terminalContrib/suggest/test/browser/terminalCompletionService.test.ts` | `Consumer` |
+| `Consumer` | `terminalLogService@vs/platform/terminal/common/terminal.ts/vs/workbench/contrib/terminalContrib/suggest/test/browser/terminalSuggestAddon.test.ts` | `Consumer` |
 | `Consumer` | `terminalLogService@vs/platform/terminal/common/terminal.ts/vs/workbench/test/browser/workbenchTestServices.ts` | `Consumer` |
 | `Consumer` | `terminalProfileResolverService@vs/workbench/contrib/terminal/common/terminal.ts/vs/workbench/api/browser/mainThreadTerminalService.ts` | `Consumer` |
 | `Consumer` | `terminalProfileResolverService@vs/workbench/contrib/terminal/common/terminal.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostTerminalContribution.ts` | `Consumer` |
@@ -34192,6 +34353,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts/vs/sessions/sessions.common.main.ts` | `Consumer` |
 | `Consumer` | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts/vs/sessions/sessions.core.main.ts` | `Consumer` |
 | `Consumer` | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts/vs/workbench/api/browser/mainThreadTesting.ts` | `Consumer` |
+| `Consumer` | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts/vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `Consumer` |
 | `Consumer` | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostActiveClientService.ts` | `Consumer` |
 | `Consumer` | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts/vs/workbench/contrib/chat/browser/attachments/chatAttachmentWidgets.ts` | `Consumer` |
 | `Consumer` | `testResultService@vs/workbench/contrib/testing/common/testResultService.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostClientTools.test.ts` | `Consumer` |
@@ -34224,6 +34386,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `testService@vs/workbench/contrib/testing/common/testService.ts/vs/sessions/sessions.common.main.ts` | `Consumer` |
 | `Consumer` | `testService@vs/workbench/contrib/testing/common/testService.ts/vs/sessions/sessions.core.main.ts` | `Consumer` |
 | `Consumer` | `testService@vs/workbench/contrib/testing/common/testService.ts/vs/workbench/api/browser/mainThreadTesting.ts` | `Consumer` |
+| `Consumer` | `testService@vs/workbench/contrib/testing/common/testService.ts/vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `Consumer` |
 | `Consumer` | `testService@vs/workbench/contrib/testing/common/testService.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostActiveClientService.ts` | `Consumer` |
 | `Consumer` | `testService@vs/workbench/contrib/testing/common/testService.ts/vs/workbench/contrib/chat/test/browser/agentSessions/agentHostClientTools.test.ts` | `Consumer` |
 | `Consumer` | `testService@vs/workbench/contrib/testing/common/testService.ts/vs/workbench/contrib/chat/test/common/promptSyntax/utils/mock.test.ts` | `Consumer` |
@@ -34319,6 +34482,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/debug/browser/debugConfigurationManager.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/debug/common/debugModel.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/debug/common/debugStorage.ts` | `Consumer` |
+| `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/debug/test/browser/breakpoints.test.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/debug/test/browser/mockDebugModel.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/debug/test/common/debugModel.test.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/editTelemetry/browser/telemetry/editSourceTrackingImpl.ts` | `Consumer` |
@@ -34336,6 +34500,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/inlineChat/test/browser/inlineChatEditReviewSession.test.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/mergeEditor/browser/mergeEditorInput.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/mergeEditor/browser/mergeEditorInputModel.ts` | `Consumer` |
+| `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/multiDiffEditor/browser/multiDiffDocumentSource.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/multiDiffEditor/browser/multiDiffEditorInput.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/multiDiffEditor/test/browser/multiDiffEditorInput.test.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/contrib/notebook/browser/diff/notebookMultiDiffEditorInput.ts` | `Consumer` |
@@ -34386,6 +34551,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/test/browser/componentFixtures/chat/chatAgentFeedbackReviewConfirmation.fixture.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/test/browser/componentFixtures/chat/chatConnectorSuggestionConfirmation.fixture.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/test/browser/componentFixtures/chat/chatFixtureUtils.ts` | `Consumer` |
+| `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/test/browser/componentFixtures/chat/modelRoutersWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/test/browser/componentFixtures/editor/inlineChatZoneWidget.fixture.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/test/browser/componentFixtures/editor/multiDiffEditorFixtureUtils.ts` | `Consumer` |
 | `Consumer` | `textFileService@vs/workbench/services/textfile/common/textfiles.ts/vs/workbench/test/browser/componentFixtures/scm/scmResourceDecorations.fixture.ts` | `Consumer` |
@@ -34717,6 +34883,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/jumpToView.ts` | `Consumer` |
 | `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/inlineEditsViews/longDistanceHint/inlineEditsLongDistanceHint.ts` | `Consumer` |
 | `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/editor/contrib/inlineCompletions/browser/view/inlineEdits/theme.ts` | `Consumer` |
+| `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/editor/contrib/inlineCompletions/test/browser/ghostTextView.test.ts` | `Consumer` |
 | `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/editor/contrib/inlineCompletions/test/browser/inlineEdits.test.ts` | `Consumer` |
 | `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/editor/contrib/rename/browser/renameWidget.ts` | `Consumer` |
 | `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/editor/contrib/semanticTokens/browser/documentSemanticTokens.ts` | `Consumer` |
@@ -34846,6 +35013,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/workbench/contrib/browserView/electron-browser/browserEditor.ts` | `Consumer` |
 | `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/workbench/contrib/browserView/electron-browser/browserViewWorkbenchService.ts` | `Consumer` |
 | `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/workbench/contrib/browserView/electron-browser/features/webContentsViewRendererFeature.ts` | `Consumer` |
+| `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/workbench/contrib/browserView/test/electron-browser/browserViewWorkbenchService.test.ts` | `Consumer` |
 | `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/workbench/contrib/browserView/test/electron-browser/webContentsViewRendererFeature.test.ts` | `Consumer` |
 | `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditPane.ts` | `Consumer` |
 | `Consumer` | `themeService@vs/platform/theme/common/themeService.ts/vs/workbench/contrib/bulkEdit/browser/preview/bulkEditTree.ts` | `Consumer` |
@@ -35223,6 +35391,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `tunnelService@vs/platform/tunnel/common/tunnel.ts/vs/platform/webview/common/webviewPortMapping.ts` | `Consumer` |
 | `Consumer` | `tunnelService@vs/platform/tunnel/common/tunnel.ts/vs/workbench/api/browser/mainThreadTunnelService.ts` | `Consumer` |
 | `Consumer` | `tunnelService@vs/platform/tunnel/common/tunnel.ts/vs/workbench/contrib/debug/browser/linkDetector.ts` | `Consumer` |
+| `Consumer` | `tunnelService@vs/platform/tunnel/common/tunnel.ts/vs/workbench/contrib/debug/test/browser/baseDebugView.test.ts` | `Consumer` |
+| `Consumer` | `tunnelService@vs/platform/tunnel/common/tunnel.ts/vs/workbench/contrib/debug/test/browser/debugANSIHandling.test.ts` | `Consumer` |
 | `Consumer` | `tunnelService@vs/platform/tunnel/common/tunnel.ts/vs/workbench/contrib/debug/test/browser/linkDetector.test.ts` | `Consumer` |
 | `Consumer` | `tunnelService@vs/platform/tunnel/common/tunnel.ts/vs/workbench/contrib/remote/browser/remoteExplorer.ts` | `Consumer` |
 | `Consumer` | `tunnelService@vs/platform/tunnel/common/tunnel.ts/vs/workbench/contrib/remote/browser/tunnelFactory.ts` | `Consumer` |
@@ -35278,6 +35448,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts/vs/workbench/contrib/chat/browser/chatEditing/chatEditingModifiedDocumentEntry.ts` | `Consumer` |
 | `Consumer` | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts/vs/workbench/contrib/chat/browser/chatEditing/chatEditingModifiedFileEntry.ts` | `Consumer` |
 | `Consumer` | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts/vs/workbench/contrib/chat/browser/chatEditing/chatEditingModifiedNotebookEntry.ts` | `Consumer` |
+| `Consumer` | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts/vs/workbench/contrib/chat/browser/widget/chatWidget.ts` | `Consumer` |
+| `Consumer` | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts/vs/workbench/contrib/chat/test/browser/widget/chatWidget.test.ts` | `Consumer` |
 | `Consumer` | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts/vs/workbench/contrib/customEditor/browser/customEditorDiffInput.ts` | `Consumer` |
 | `Consumer` | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts/vs/workbench/contrib/customEditor/browser/customEditorInput.ts` | `Consumer` |
 | `Consumer` | `undoRedoService@vs/platform/undoRedo/common/undoRedo.ts/vs/workbench/contrib/files/browser/files.contribution.ts` | `Consumer` |
@@ -35431,6 +35603,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/chat/test/browser/widget/chatContentParts/chatQuestionCarouselPart.test.ts` | `Consumer` |
 | `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/chat/test/browser/widget/chatListRenderer.test.ts` | `Consumer` |
 | `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/chat/test/browser/widget/chatListWidget.test.ts` | `Consumer` |
+| `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/chat/test/browser/widget/input/chatInputPart.test.ts` | `Consumer` |
 | `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/codeEditor/test/browser/suggestEnabledInput.test.ts` | `Consumer` |
 | `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/comments/browser/simpleCommentEditor.ts` | `Consumer` |
 | `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/issue/test/browser/issueReporterOverlay.test.ts` | `Consumer` |
@@ -35438,6 +35611,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/multiDiffEditor/test/browser/multiDiffEditorWithFileList.test.ts` | `Consumer` |
 | `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/notebook/test/browser/cellEditorOverflowWidgets.test.ts` | `Consumer` |
 | `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/scm/test/browser/scmInputLayout.test.ts` | `Consumer` |
+| `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditor.test.ts` | `Consumer` |
+| `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/searchEditor/test/browser/searchEditorModel.test.ts` | `Consumer` |
 | `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/contrib/testing/test/browser/testingExplorerView.test.ts` | `Consumer` |
 | `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/test/browser/componentFixtures/editor/inlineCompletions/other.fixture.ts` | `Consumer` |
 | `Consumer` | `userInteractionService@vs/platform/userInteraction/browser/userInteractionService.ts/vs/workbench/test/browser/componentFixtures/fixtureFocus.ts` | `Consumer` |
@@ -35463,6 +35638,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/sessions/test/browser/auxiliaryBarPart.test.ts` | `Consumer` |
 | `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/sessions/test/browser/parts/panelPart.test.ts` | `Consumer` |
 | `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/workbench/api/browser/mainThreadComments.ts` | `Consumer` |
+| `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `Consumer` |
 | `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/workbench/api/test/browser/mainThreadTerminalService.test.ts` | `Consumer` |
 | `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/workbench/api/test/browser/mainThreadTreeViews.test.ts` | `Consumer` |
 | `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/workbench/browser/actions/layoutActions.ts` | `Consumer` |
@@ -35515,6 +35691,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/workbench/contrib/debug/browser/variablesView.ts` | `Consumer` |
 | `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/workbench/contrib/debug/browser/watchExpressionsView.ts` | `Consumer` |
 | `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/workbench/contrib/debug/browser/welcomeView.ts` | `Consumer` |
+| `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/workbench/contrib/debug/test/browser/callStackView.test.ts` | `Consumer` |
 | `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/workbench/contrib/debug/test/browser/debugSource.test.ts` | `Consumer` |
 | `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/workbench/contrib/editSessions/test/browser/editSessions.test.ts` | `Consumer` |
 | `Consumer` | `viewDescriptorService@vs/workbench/common/views.ts/vs/workbench/contrib/extensions/browser/extensionsViewer.ts` | `Consumer` |
@@ -35638,6 +35815,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `viewsService@vs/workbench/services/views/common/viewsService.ts/vs/workbench/api/browser/mainThreadOutputService.ts` | `Consumer` |
 | `Consumer` | `viewsService@vs/workbench/services/views/common/viewsService.ts/vs/workbench/api/browser/mainThreadTreeViews.ts` | `Consumer` |
 | `Consumer` | `viewsService@vs/workbench/services/views/common/viewsService.ts/vs/workbench/api/test/browser/mainThreadChatSessions.test.ts` | `Consumer` |
+| `Consumer` | `viewsService@vs/workbench/services/views/common/viewsService.ts/vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `Consumer` |
 | `Consumer` | `viewsService@vs/workbench/services/views/common/viewsService.ts/vs/workbench/api/test/browser/mainThreadTerminalService.test.ts` | `Consumer` |
 | `Consumer` | `viewsService@vs/workbench/services/views/common/viewsService.ts/vs/workbench/browser/actions/layoutActions.ts` | `Consumer` |
 | `Consumer` | `viewsService@vs/workbench/services/views/common/viewsService.ts/vs/workbench/browser/parts/activitybar/activitybarPart.ts` | `Consumer` |
@@ -35907,6 +36085,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `webviewService@vs/workbench/contrib/webview/browser/webview.ts/vs/workbench/contrib/webviewPanel/browser/webviewCommands.ts` | `Consumer` |
 | `Consumer` | `webviewService@vs/workbench/contrib/webview/browser/webview.ts/vs/workbench/contrib/webviewPanel/browser/webviewWorkbenchService.ts` | `Consumer` |
 | `Consumer` | `webviewService@vs/workbench/contrib/webview/browser/webview.ts/vs/workbench/contrib/webviewPanel/test/browser/webviewEditorInputSerializer.test.ts` | `Consumer` |
+| `Consumer` | `webviewService@vs/workbench/contrib/webview/browser/webview.ts/vs/workbench/contrib/webviewPanel/test/browser/webviewWorkbenchService.test.ts` | `Consumer` |
 | `Consumer` | `webviewService@vs/workbench/contrib/webview/browser/webview.ts/vs/workbench/contrib/webviewView/browser/webviewViewPane.ts` | `Consumer` |
 | `Consumer` | `webviewService@vs/workbench/contrib/webview/browser/webview.ts/vs/workbench/contrib/webviewView/test/browser/webviewViewPane.test.ts` | `Consumer` |
 | `Consumer` | `webviewService@vs/workbench/contrib/webview/browser/webview.ts/vs/workbench/contrib/welcomeGettingStarted/browser/gettingStarted.ts` | `Consumer` |
@@ -35949,6 +36128,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `windowsMainService@vs/platform/windows/electron-main/windows.ts/vs/platform/native/electron-main/nativeHostMainService.ts` | `Consumer` |
 | `Consumer` | `windowsMainService@vs/platform/windows/electron-main/windows.ts/vs/platform/onboarding/electron-main/onboardingTryoutHandoff.ts` | `Consumer` |
 | `Consumer` | `windowsMainService@vs/platform/windows/electron-main/windows.ts/vs/platform/onboarding/test/electron-main/onboardingTryoutHandoff.test.ts` | `Consumer` |
+| `Consumer` | `windowsMainService@vs/platform/windows/electron-main/windows.ts/vs/platform/storage/test/electron-main/storageMainService.test.ts` | `Consumer` |
 | `Consumer` | `windowsMainService@vs/platform/windows/electron-main/windows.ts/vs/platform/update/electron-main/notAvailableUpdateDialog.ts` | `Consumer` |
 | `Consumer` | `windowsMainService@vs/platform/windows/electron-main/windows.ts/vs/platform/update/electron-main/unattendedRestartScheduler.ts` | `Consumer` |
 | `Consumer` | `windowsMainService@vs/platform/windows/electron-main/windows.ts/vs/platform/update/test/electron-main/unattendedRestartScheduler.test.ts` | `Consumer` |
@@ -36099,6 +36279,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts/vs/sessions/browser/web.main.ts` | `Consumer` |
 | `Consumer` | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts/vs/sessions/electron-browser/sessions.main.ts` | `Consumer` |
 | `Consumer` | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts/vs/workbench/api/browser/mainThreadWorkspace.ts` | `Consumer` |
+| `Consumer` | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts/vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `Consumer` |
 | `Consumer` | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts/vs/workbench/api/test/browser/mainThreadWorkspace.test.ts` | `Consumer` |
 | `Consumer` | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts/vs/workbench/browser/actions/workspaceActions.ts` | `Consumer` |
 | `Consumer` | `workspaceEditingService@vs/workbench/services/workspaces/common/workspaceEditing.ts/vs/workbench/browser/actions/workspaceCommands.ts` | `Consumer` |
@@ -36245,8 +36426,10 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/sessions/contrib/providers/agentHost/test/browser/mobileChatPhoneInputPresenter.test.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/sessions/contrib/providers/copilotChatSessions/test/browser/copilotChatSessionsProvider.test.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/sessions/contrib/providers/remoteAgentHost/browser/createDevContainerTool.ts` | `Consumer` |
+| `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/sessions/contrib/providers/remoteAgentHost/electron-browser/devContainerAgentHostConnector.contribution.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/sessions/contrib/providers/remoteAgentHost/test/browser/createDevContainerTool.test.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/sessions/contrib/providers/remoteAgentHost/test/browser/remoteAgentHostSessionsProvider.test.ts` | `Consumer` |
+| `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/sessions/contrib/providers/remoteAgentHost/test/electron-browser/devContainerAgentHostConnector.test.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/sessions/contrib/remoteSessions/browser/remoteSessionMessageRouter.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/sessions/contrib/remoteSessions/browser/remoteSessionService.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/sessions/contrib/remoteSessions/test/browser/remoteSessionMessageRouter.test.ts` | `Consumer` |
@@ -36314,6 +36497,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/workbench/contrib/issue/test/electron-browser/issueService.test.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/workbench/contrib/mcp/common/mcpRegistry.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/workbench/contrib/mcp/test/common/mcpRegistry.test.ts` | `Consumer` |
+| `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/workbench/contrib/multiDiffEditor/browser/multiDiffDocumentSource.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/workbench/contrib/notebook/browser/contrib/saveParticipants/saveParticipants.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/workbench/contrib/notebook/browser/view/renderers/backLayerWebView.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustManagementService@vs/platform/workspace/common/workspaceTrust.ts/vs/workbench/contrib/performance/browser/startupTimings.ts` | `Consumer` |
@@ -36393,6 +36577,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Consumer` | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts/vs/sessions/contrib/remoteSessions/test/browser/remoteSessionService.test.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts/vs/sessions/services/sessions/test/browser/sessionsManagementService.test.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts/vs/workbench/api/browser/mainThreadWorkspace.ts` | `Consumer` |
+| `Consumer` | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts/vs/workbench/api/test/browser/mainThreadDebugService.test.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostCustomizationMarketplaceInstallProvider.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostPolicyContinuation.ts` | `Consumer` |
 | `Consumer` | `workspaceTrustRequestService@vs/platform/workspace/common/workspaceTrust.ts/vs/workbench/contrib/chat/browser/agentSessions/agentHost/agentHostSessionHandler.ts` | `Consumer` |
@@ -36543,7 +36728,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Error` | `Route.NoHandler` | `Error` |
 | `Error` | `Storage.Corrupt` | `Error` |
 | `Error` | `Terminal.SpawnFailed` | `Error` |
-| `Event` | `6513@9dee6a8df783` | `Event` |
+| `Event` | `6539@b152f43ce063` | `Event` |
 | `Extension` | `96@84f148aeaef0` | `Extension` |
 | `ExtensionPoint` | `53@c8c27026b46e` | `ExtensionPoint` |
 | `FactKind` | `registerWorkbenchContribution2` | `FactKind` |
@@ -36783,6 +36968,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Feature` | `WorkingCopy` | `Feature` |
 | `Feature` | `Workspace` | `Feature` |
 | `Feature` | `Workspaces` | `Feature` |
+| `Filter` | `0@e3b0c44298fc` | `Filter` |
 | `Flag` | `land_cap_command_relay` | `Subscription` |
 | `Flag` | `land_cap_document_service` | `Subscription` |
 | `Flag` | `land_cap_window` | `Subscription` |
@@ -36834,7 +37020,8 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Host_Entry` | `Tauri/Element/Sky/Target/index.html` | `Host_Entry` |
 | `Host_Entry` | `Tauri/Element/Sky/Target/product.json` | `Host_Entry` |
 | `Host_Entry` | `Tauri/Element/Worker/Target/Worker.js` | `Host_Entry` |
-| `Keybinding` | `177@5be7da31a885` | `Keybinding` |
+| `Keybinding` | `178@4443b4a92ed0` | `Keybinding` |
+| `Listener` | `0@e3b0c44298fc` | `Listener` |
 | `Lock` | `2@36a7468e1c43` | `Lock` |
 | `Menu` | `593@cc3474146a1e` | `Menu` |
 | `Mined` | `AnyCallRPCProtocol` | `Mined` |
@@ -45011,7 +45198,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Port` | `Procedure/Infer` | `Port` |
 | `Port` | `Procedure/Substitute` | `Port` |
 | `Position` | `8@e6f6539b5c0d` | `Position` |
-| `Produced_By` | `0@e3b0c44298fc` | `Produced_By` |
+| `Produced_By` | `3@b3d099c69e61` | `Produced_By` |
 | `Reducer` | `Capability::Derive` | `Reducer` |
 | `Reducer` | `Cascade::Run` | `Reducer` |
 | `Reducer` | `Check::Run` | `Reducer` |
@@ -45032,6 +45219,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Reducer` | `Selection::Derive` | `Reducer` |
 | `Reducer` | `Subscription::Derive` | `Reducer` |
 | `Reducer` | `Tree::Derive` | `Reducer` |
+| `Reducer` | `View::Derive` | `Reducer` |
 | `Reference` | `effect-ts` | `Reference` |
 | `Reference` | `foldkit` | `Reference` |
 | `Reference` | `oxc` | `Reference` |
@@ -45067,6 +45255,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Requirement` | `Rest/Proxies.Projection_Current` | `Requirement` |
 | `Requirement` | `Rest/Schemas.Projection_Current` | `Requirement` |
 | `Requirement` | `Rest/Services.Projection_Current` | `Requirement` |
+| `Requirement` | `Rest/Workarounds.Projection_Current` | `Requirement` |
 | `Requirement` | `Store/Address_Repo_Relative` | `Requirement` |
 | `Requirement` | `Store/Compiled_Absence` | `Requirement` |
 | `Requirement` | `Store/Machines_Declared` | `Requirement` |
@@ -45093,7 +45282,7 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Schedule` | `0@e3b0c44298fc` | `Schedule` |
 | `Selection` | `Active` | `Selection` |
 | `State` | `0@e3b0c44298fc` | `State` |
-| `StateFamily` | `356@edfd8c1d4714` | `StateFamily` |
+| `StateFamily` | `356@ee59e7bc3b70` | `StateFamily` |
 | `Step` | `Procedure/Substitute/contract` | `Step` |
 | `Step` | `Procedure/Substitute/lower` | `Step` |
 | `Step` | `Procedure/Substitute/resolve` | `Step` |
@@ -45357,5 +45546,5 @@ digest: `93ce29876aa56acdfe3691f441e14bfb5ebb91ce11cde7948c5eb03a3f0e4a56`
 | `Tree` | `workingCopy` | `Tree` |
 | `Tree` | `workspace` | `Tree` |
 | `Tree` | `workspaces` | `Tree` |
-| `View` | `0@e3b0c44298fc` | `View` |
+| `View` | `51@bf8eb8e2cae1` | `View` |
 | `Workaround` | `14@91c8d3690cec` | `Workaround` |

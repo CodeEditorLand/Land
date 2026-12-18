@@ -5,10 +5,8 @@ use std::path::PathBuf;
 use Store::{Fanout, Hook, View};
 
 fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir().join(format!(
-		"land-store-fanout-{Name}-{}.redb",
-		std::process::id()
-	));
+	let At = std::env::temp_dir()
+		.join(format!("land-store-fanout-{Name}-{}.redb", std::process::id()));
 
 	let _ = std::fs::remove_file(&At);
 
