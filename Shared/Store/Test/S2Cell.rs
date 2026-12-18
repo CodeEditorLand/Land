@@ -72,6 +72,122 @@ fn A_Child_Cell_Computes_Its_Level_Parent_And_Token() {
 }
 
 #[test]
+fn Child_And_Key_Of_Embed_Text_At_A_Level() {
+	let Root = 1u64 << 60;
+
+	let Child = S2Cell::Child(Root, 1).expect("root has children");
+
+	assert_eq!(S2Cell::Level(Child), 1);
+
+	assert_eq!(S2Cell::Parent(Child), Some(Root));
+
+	assert!(S2Cell::Child(Root, 4).is_err(), "index 4 is not a child");
+
+	let Key = S2Cell::Key_Of("RendererMain", 1);
+
+	assert_eq!(Key.len(), 16);
+
+	assert_eq!(Key, S2Cell::Key_Of("RendererMain", 1), "the embedding is deterministic");
+
+	let Id = S2Cell::Parse_Key(&Key).expect("key parses");
+
+	assert_eq!(S2Cell::Level(Id), 1);
+
+	assert_eq!(S2Cell::Face(Id), 0);
+
+	let Deeper = S2Cell::Key_Of("RendererMain", 4);
+
+	assert_eq!(S2Cell::Level(S2Cell::Parse_Key(&Deeper).unwrap()), 4);
+
+	assert_ne!(Key, Deeper);
+
+	let mut Each = S2Cell::Defaults().remove(0);
+
+	Each.Cell = Key;
+
+	Each.Parent = S2Cell::Key(Root);
+
+	Each.Level = 1;
+
+	Each.Token = S2Cell::Token(Id);
+
+	Each.Digest = S2Cell::Digest_For(&Each);
+
+	assert!(S2Cell::Validate(Path::new(""), &Each).is_ok());
+}
+
+#[test]
+fn Range_And_Contains_Select_A_Subtree() {
+	let Root = 1u64 << 60;
+
+	let Child = S2Cell::Child(Root, 2).expect("root has children");
+
+	let Grandchild = S2Cell::Child(Child, 1).expect("child has children");
+
+	assert!(S2Cell::Contains(Root, Child));
+
+	assert!(S2Cell::Contains(Root, Grandchild));
+
+	assert!(S2Cell::Contains(Child, Grandchild));
+
+	assert!(!S2Cell::Contains(Child, Root));
+
+	assert!(!S2Cell::Contains(Child, S2Cell::Child(Root, 1).unwrap()));
+
+	let (Min, Max) = S2Cell::Range(Child);
+
+	let Child_Key = S2Cell::Key(Child);
+
+	let Grandchild_Key = S2Cell::Key(Grandchild);
+
+	assert!(Min.as_str() <= Child_Key.as_str() && Child_Key.as_str() <= Max.as_str());
+
+	assert!(
+		Min.as_str() <= Grandchild_Key.as_str()
+			&& Grandchild_Key.as_str() <= Max.as_str(),
+		"a descendant is inside the range"
+	);
+
+	let (Root_Min, Root_Max) = S2Cell::Range(Root);
+
+	assert_eq!(Root_Min, "1000000000000000");
+
+	assert_eq!(Root_Max, "1fffffffffffffff");
+
+	let (Text_Min, Text_Max) = S2Cell::Range_Of("RendererMain", 1);
+
+	assert!(Text_Min <= Text_Max);
+
+	assert!(Text_Min <= S2Cell::Key_Of("RendererMain", 1));
+}
+
+#[test]
+fn Cell_Of_Path_Makes_A_Prefix_The_Ancestor_Cell() {
+	let Module = S2Cell::Cell_Of_Path(&["src/statusbar.ts"]).expect("one part fits");
+
+	let Declaration = S2Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
+		.expect("two parts fit");
+
+	assert!(S2Cell::Contains(Module, Declaration));
+
+	assert_eq!(S2Cell::Level(Module), S2Cell::Part_Levels);
+
+	assert_eq!(S2Cell::Level(Declaration), S2Cell::Part_Levels * 2);
+
+	assert_eq!(
+		S2Cell::Key_Of_Path(&["src/statusbar.ts", "IStatusbar"]).unwrap(),
+		S2Cell::Key(Declaration)
+	);
+
+	let Too_Deep = vec!["p"; 8];
+
+	assert!(
+		S2Cell::Cell_Of_Path(&Too_Deep).is_err(),
+		"8 parts * 4 levels exceeds 30"
+	);
+}
+
+#[test]
 fn A_Key_That_Is_Not_16_Hex_Is_Refused() {
 	assert!(S2Cell::Parse_Key("xyz").is_err());
 

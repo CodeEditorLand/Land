@@ -1,0 +1,196 @@
+//! S2Query: subtree queries over derived shapes and plane invocations.
+
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
+
+use Store::{S2Query, Schema};
+
+mod Support;
+
+use Support::Scratch;
+
+fn Decl(Module:&str, Name:&str) -> Schema::Type {
+	Schema::Type {
+		Id:format!("{Module}#{Name}"),
+
+		Kind:String::from("interface"),
+
+		Name:String::from(Name),
+
+		Module:String::from(Module),
+
+		Line:Some(1),
+
+		SourceSha256:None,
+
+		Side:String::from("browser"),
+
+		Extends:Vec::new(),
+
+		Members:Vec::new(),
+
+		Holes:Vec::new(),
+
+		Derivation:String::from("test"),
+	}
+}
+
+#[test]
+fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
+	let Schemas = vec![
+		Decl("src/statusbar.ts", "IStatusbar"),
+		Decl("src/statusbar.ts", "EntryKind"),
+		Decl("src/other.ts", "IOther"),
+	];
+
+	let Shapes = Store::Join::Shapes_From_Schemas(&Schemas);
+
+	let Module = S2Query::Shapes_In_Path(&Shapes, &["src/statusbar.ts"])
+		.expect("the module path fits");
+
+	assert_eq!(
+		Module.len(),
+		2,
+		"both statusbar declarations: {:?}",
+		Module.iter().map(|Each| &Each.Name).collect::<Vec<_>>()
+	);
+
+	let One = S2Query::Shapes_In_Path(&Shapes, &["src/statusbar.ts", "IStatusbar"])
+		.expect("the declaration path fits");
+
+	assert_eq!(One.len(), 1);
+
+	assert_eq!(One[0].Name, "IStatusbar");
+
+	let Other = S2Query::Shapes_In_Path(&Shapes, &["src/other.ts"]).unwrap();
+
+	assert_eq!(Other.len(), 1);
+
+	assert_eq!(Other[0].Name, "IOther");
+
+	let None = S2Query::Shapes_In_Path(&Shapes, &["src/absent.ts"]).unwrap();
+
+	assert!(None.is_empty());
+}
+
+#[test]
+fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
+	let Row = |Id:u64| {
+		let mut Each = Store::S2Cell::Type {
+			Cell:Store::S2Cell::Key(Id),
+
+			Parent:Store::S2Cell::Parent(Id).map(Store::S2Cell::Key).unwrap_or_default(),
+
+			Level:Store::S2Cell::Level(Id),
+
+			Face:Store::S2Cell::Face(Id),
+
+			Token:Store::S2Cell::Token(Id),
+
+			Kind:String::from("Shape"),
+
+			Family:String::from("S2Shape"),
+
+			Ref:String::from("test"),
+
+			Digest:String::new(),
+		};
+
+		Each.Digest = Store::S2Cell::Digest_For(&Each);
+
+		Each
+	};
+
+	let Module = Store::S2Cell::Cell_Of_Path(&["src/statusbar.ts"]).unwrap();
+
+	let Declaration =
+		Store::S2Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"]).unwrap();
+
+	let Other = Store::S2Cell::Cell_Of_Path(&["src/other.ts"]).unwrap();
+
+	let At = Scratch("s2-query");
+
+	Store::S2Cell::Write(&At, &[Row(Module), Row(Declaration), Row(Other)]).unwrap();
+
+	let Inside = S2Query::Cells_In_Path(&At, &["src/statusbar.ts"])
+		.expect("the range scan reads the subtree");
+
+	assert_eq!(
+		Inside.len(),
+		2,
+		"the module cell and its declaration: {:?}",
+		Inside.iter().map(|Each| &Each.Cell).collect::<Vec<_>>()
+	);
+
+	assert!(Inside.iter().all(|Each| {
+		Each.Cell != Store::S2Cell::Key(Other)
+	}));
+
+	let One = S2Query::Cells_In_Path(&At, &["src/statusbar.ts", "IStatusbar"]).unwrap();
+
+	assert_eq!(One.len(), 1);
+
+	assert_eq!(One[0].Cell, Store::S2Cell::Key(Declaration));
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn Invocations_In_Follows_Their_Sequence_Cell() {
+	let Row = |Plane:&str, Mechanism:&str, Key:&str| {
+		let Plane = String::from(Plane);
+
+		let Mechanism = String::from(Mechanism);
+
+		let Key = String::from(Key);
+
+		Store::Surface::Type {
+			Id:Store::Surface::Id_Of(&Plane, &Mechanism, &Key, ""),
+
+			Plane,
+
+			Mechanism,
+
+			Key,
+
+			Method:String::new(),
+
+			Signature:String::new(),
+
+			Owner:String::new(),
+
+			Provider:String::from("Unknown"),
+
+			Source:String::from("fixture.ts:1"),
+
+			Status:String::from("Derived"),
+
+			Derivation:String::from("test"),
+		}
+	};
+
+	let S2 = Store::Join::S2_From_Surfaces(&[
+		Row("RendererMain", "ipcRenderer", "vscode:message"),
+		Row("RendererMain", "channel-call", "statusbar:set"),
+		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument"),
+	]);
+
+	let Cell = Store::S2Cell::Cell_Of_Path(&["Plane", "RendererMain"]).unwrap();
+
+	let Main = S2Query::Invocations_In(&S2.Invocations, &S2.Sequences, Cell);
+
+	assert_eq!(Main.len(), 2);
+
+	assert!(
+		Main.iter().all(|Each| Each.Sequence == "S2Sequence/RendererMain"),
+		"only the plane's invocations: {:?}",
+		Main.iter().map(|Each| &Each.Sequence).collect::<Vec<_>>()
+	);
+
+	let Sequences = S2Query::Sequences_In(&S2.Sequences, Cell);
+
+	assert_eq!(Sequences.len(), 1);
+
+	let Flows = Store::Join::Flows_From_Sequences(&S2.Sequences);
+
+	assert_eq!(S2Query::Flows_In(&Flows, Cell).len(), 1);
+}

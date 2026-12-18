@@ -285,3 +285,7 @@ pub mod S2Reflow;
 pub mod HostTemplate;
 
 pub mod S2Policy;
+
+pub mod S2Gate;
+
+pub mod S2Query;

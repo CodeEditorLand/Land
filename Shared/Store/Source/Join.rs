@@ -27,8 +27,8 @@
 //!   hole, not a guess).
 
 use crate::{
-	Boundary, Command, Proxy, Route, S2Invocation, S2Sequence, S2Shape, Schema, Service,
-	Surface,
+	Boundary, Command, Proxy, Route, S2Flow, S2Invocation, S2Sequence, S2Shape, Schema,
+	Service, Surface,
 };
 
 /// The S2 rows derived from one surface inventory.
@@ -42,10 +42,9 @@ pub struct Surface_S2 {
 
 /// Derive `S2Invocation` and `S2Sequence` rows from the surface inventory:
 /// surfaces are grouped by plane, sorted by id and numbered per plane; each
-/// plane becomes one sequence whose path and cover are the face-0 root.
+/// plane becomes one sequence whose path and cover are the plane's level-1
+/// cell (`S2Cell::Key_Of(plane, 1)`).
 pub fn S2_From_Surfaces(Surfaces:&[Surface::Type]) -> Surface_S2 {
-	let Root = crate::S2Cell::Key(1u64 << 60);
-
 	let mut By_Plane:std::collections::BTreeMap<String, Vec<&Surface::Type>> =
 		std::collections::BTreeMap::new();
 
@@ -112,14 +111,17 @@ pub fn S2_From_Surfaces(Surfaces:&[Surface::Type]) -> Surface_S2 {
 		let mut Sequence = S2Sequence::Type {
 			Id:Sequence_Id,
 
-			Path:Root.clone(),
+			Path:crate::S2Cell::Key_Of_Path(&["Plane", &Plane])
+				.unwrap_or_else(|_| crate::S2Cell::Key_Of(&Plane, 1)),
 
 			Steps,
 
-			Region:Root.clone(),
+			Region:String::new(),
 
 			Digest:String::new(),
 		};
+
+		Sequence.Region = crate::S2Reflow::Cover(&crate::S2Reflow::Path_Cells(&Sequence.Path));
 
 		Sequence.Digest = S2Sequence::Digest_For(&Sequence);
 
@@ -246,12 +248,57 @@ pub fn Command_Routes(
 	Out
 }
 
+/// One `S2Flow` per sequence: the flow's step is the sequence, its path and
+/// cover are the sequence's, its element the sequence's plane (the
+/// `S2Sequence/` prefix stripped).
+pub fn Flows_From_Sequences(Sequences:&[S2Sequence::Type]) -> Vec<S2Flow::Type> {
+	let mut Out:Vec<S2Flow::Type> = Vec::new();
+
+	for Each in Sequences {
+		let Plane = Each
+			.Id
+			.strip_prefix("S2Sequence/")
+			.unwrap_or(&Each.Id)
+			.to_string();
+
+		let mut Flow = S2Flow::Type {
+			Id:format!("S2Flow/{Plane}"),
+
+			Element:String::from("Rest"),
+
+			Path:Each.Path.clone(),
+
+			Steps:vec![Each.Id.clone()],
+
+			Inputs:Vec::new(),
+
+			Outputs:Vec::new(),
+
+			Reducer:String::from("FlowProjection::Project"),
+
+			Checks:Vec::new(),
+
+			Parent:String::new(),
+
+			Region:Each.Region.clone(),
+
+			Digest:String::new(),
+		};
+
+		Flow.Digest = S2Flow::Digest_For(&Flow);
+
+		Out.push(Flow);
+	}
+
+	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+
+	Out
+}
+
 /// One `S2Shape` per schema declaration: interfaces/types/classes become
 /// `Shape`, enums become `Atom`; arity is the member count, the cover/path is
-/// the face-0 root, the emit digest is the declaration's identity.
+/// the name's level-4 cell, the emit digest is the declaration's identity.
 pub fn Shapes_From_Schemas(Schemas:&[Schema::Type]) -> Vec<S2Shape::Type> {
-	let Root = crate::S2Cell::Key(1u64 << 60);
-
 	let mut Out:Vec<S2Shape::Type> = Vec::new();
 
 	for Each in Schemas {
@@ -267,6 +314,9 @@ pub fn Shapes_From_Schemas(Schemas:&[Schema::Type]) -> Vec<S2Shape::Type> {
 			Each.SourceSha256.as_deref().unwrap_or(""),
 		]);
 
+		let Cell = crate::S2Cell::Key_Of_Path(&[&Each.Module, &Each.Name])
+			.unwrap_or_else(|_| crate::S2Cell::Key_Of(&Each.Name, 4));
+
 		let mut Shape = S2Shape::Type {
 			Id:format!("S2Shape/{}", Each.Name),
 
@@ -274,9 +324,9 @@ pub fn Shapes_From_Schemas(Schemas:&[Schema::Type]) -> Vec<S2Shape::Type> {
 
 			Kind:String::from(Kind),
 
-			Region:Root.clone(),
+			Region:Cell.clone(),
 
-			Path:Root.clone(),
+			Path:Cell,
 
 			Arity:Each.Members.len() as u16,
 

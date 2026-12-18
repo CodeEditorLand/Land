@@ -310,7 +310,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Bindings:vec![
 				String::from(
-					"Invoke=globalThis.__TAURI__?.core?.invoke ?? \
+					"Invoke=globalThis.__TAURI_INTERNALS__?.invoke ?? \
+					 globalThis.__TAURI__?.core?.invoke ?? \
 					 globalThis.__TAURI__?.invoke",
 				),
 				String::from("OpenWindow=globalThis.__TAURI__?.webviewWindow"),

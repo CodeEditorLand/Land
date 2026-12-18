@@ -203,6 +203,26 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 		Store::S2Invocation::Validate(Path::new(""), Invocation).is_ok(),
 		"the derived invocation validates"
 	);
+
+	let Flows = Store::Join::Flows_From_Sequences(&S2.Sequences);
+
+	assert_eq!(Flows.len(), 2);
+
+	let Flow = Flows
+		.iter()
+		.find(|Each| Each.Id == "S2Flow/RendererMain")
+		.expect("one flow per sequence");
+
+	assert_eq!(Flow.Element, "Rest");
+
+	assert_eq!(Flow.Steps, vec![String::from("S2Sequence/RendererMain")]);
+
+	assert_eq!(Flow.Region, Main.Region);
+
+	assert!(
+		Store::S2Flow::Validate(Path::new(""), Flow).is_ok(),
+		"the derived flow validates"
+	);
 }
 
 #[test]
