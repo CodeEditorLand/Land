@@ -1,22 +1,15 @@
 //! # Connective::Cfg: cfg names as a pure set
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A set of cfg names and values, with the two questions a build or a runtime
-//! asks: does a name match, and which `cargo:rustc-check-cfg` lines declare
-//! the set?
+//! - A cfg set MUST answer name matching and `cargo:rustc-check-cfg`
+//!   declaration; `Flag` MUST ignore an empty name; the set MUST deduplicate.
+//! - A runtime read MUST be refused; the caller supplies names and values.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Capability flags are derived from declarations in one place. A set can be
-//! matched, emitted and compared once; a hand-spelled flag has no owner and
-//! no closure.
-//!
-//! ## What it refuses
-//!
-//! - A duplicate flag: the set deduplicates.
-//! - An empty name: `Flag` ignores it.
-//! - A runtime read: the caller supplies the names and values.
+//! - Pure set only; no file or process I/O.
+//! - A hand-spelled flag has no owner and no closure.
 
 use std::collections::BTreeMap;
 

@@ -1,18 +1,15 @@
 //! # Lexeme::Error: compile_error! rendering
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Renders one lexicon refusal as a `compile_error!` token stream at the
-//! macro call site.
+//! - `Fn` MUST render one lexicon refusal as a `compile_error!` token stream at
+//!   the macro call site.
+//! - `T!`, `Local!`, `L!` and `reference!` MUST share this one refusal shape.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! `T!`, `Local!`, `L!` and `reference!` share one refusal shape; keeping it
-//! here leaves each macro entry point to its own parsing/expansion concern.
-//!
-//! ## What it refuses
-//!
-//! Nothing: it only formats a message the lexicon already produced.
+//! - Formats a message the lexicon already produced; no refusal logic here.
+//! - No second error renderer.
 
 use proc_macro::TokenStream;
 use proc_macro2::Literal as Pm_Literal;

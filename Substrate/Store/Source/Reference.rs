@@ -1,18 +1,16 @@
 //! # Store::Reference: external reference models, catalogued as rows
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Reference` rows: `{ Id, Source, Concepts, Family }` - one row per external
-//! model the store's design borrows from (statecharts, table/reducer stores,
-//! effect-ts Layer/Schema, oxc AST, foldkit model/update/view, tauri-docs,
-//! ratatui), naming the family it informs.
+//! - `Reference` rows `{ Id, Source, Concepts, Family }` MUST catalogue one
+//!   external model by id and source name only, naming the informed family.
+//! - Rows MUST be declared through `Family!` (`Projection: "references"`); a
+//!   reference without id, source or family MUST be refused.
 //!
-//! Declared through `Family!` (`Projection: "references"`). References are by
-//! id and source name only - never a machine-local path.
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A reference without an id, a source or a family.
+//! - Never a machine-local path.
+//! - Declaration only; no reference outside the catalogue.
 
 Family! {
 

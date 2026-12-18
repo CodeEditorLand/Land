@@ -1,23 +1,20 @@
 //! # Constructive::Emit: generated build artifacts from the knowledge store
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The Store-backed build emitters shared by Element build scripts: cfg flags,
-//! command registry, route registration, terminal registry, the Sky/Pages
-//! notice check, and the protocol-authority comparison. Each takes the build
-//! directive record and the store path; none reads a hardcoded project path.
+//! - Store-backed emitters MUST cover cfg flags, command registry, route
+//!   registration, terminal registry, Sky/Pages notice check and
+//!   protocol-authority comparison; each MUST take the directive record and
+//!   store path; none reads a hardcoded project path.
+//! - A missing store MUST emit nothing for registry/cfg and refuse the notice
+//!   check naming the missing artefact; a malformed cfg directive MUST fail
+//!   before recording.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! These emitters are identical for every Element that builds from
-//! `Knowledge.redb`; keeping them beside `Build` lets a build script stay a
-//! declaration pipeline instead of carrying Store orchestration.
-//!
-//! ## What it refuses
-//!
-//! - A missing store: registry/cfg emitters emit nothing rather than failing;
-//!   the notice check refuses naming the missing artefact.
-//! - A malformed cfg directive: parsing fails before any directive is recorded.
+//! - One implementation per Element build script; no Store orchestration in the
+//!   script.
+//! - No hardcoded project path.
 
 use std::path::Path;
 

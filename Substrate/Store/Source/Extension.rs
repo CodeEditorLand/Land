@@ -1,27 +1,18 @@
 //! # Store::Extension: the built-in extensions the product derives
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Extension` rows: one record per extension directory the pinned upstream
-//! editor declares - its identifier, directory, version, declared entry points
-//! and runtime dependencies.
+//! - `Extension` rows MUST record one extension directory the pinned upstream
+//!   editor declares: identifier, directory, version, entry points and runtime
+//!   dependencies.
+//! - Rows MUST be declared through `Family!` (`Projection: "extensions"`,
+//!   `Key_Mode: Summary`); an extension without identifier or directory, or a
+//!   dependency without a name, MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The extension list and its dependency set are knowledge about the pinned
-//! source, not a hand-written list in a build script or a package manifest. A
-//! derivation reads the manifests once, the store holds the answer, and every
-//! consumer (the compile step, the placement of runtime packages, the package
-//! manifest gate, the projections) reads the rows instead of re-scanning the
-//! tree.
-//!
-//! Declared through `Family!` (`Projection: "extensions"`, `Key_Mode:
-//! Summary`).
-//!
-//! ## What it refuses
-//!
-//! - An extension without an identifier or a directory.
-//! - A dependency entry without a name.
+//! - Derived from manifests once; consumers read rows instead of rescanning.
+//! - No hand-written extension list.
 
 Family! {
 

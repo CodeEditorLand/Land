@@ -1,24 +1,19 @@
 //! # Store::Transition::Derive: candidate transitions from state families and
 //! events
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Candidates(Store, Family)` reads one `StateFamily` (its `Members` are the
-//! states) and the `Event` rows declared in the same module, and emits
-//! candidate transitions `{ From, Event, To, Guard }`: every state may take
-//! every event of its module, targetless (`To: "Any"`) and guarded by the event
-//! name. The candidates are derived on demand - the authored `Machine` table is
-//! not rewritten by this pass.
+//! - `Candidates(Store, Family)` MUST read one `StateFamily` and same-module
+//!   `Event` rows and emit candidate transitions `{ From, Event, To, Guard }`
+//!   targetless (`To: "Any"`), guarded by event name.
+//! - An unknown family name MUST be refused; a family with no events in its
+//!   module MUST yield an empty list, never a guess.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The state families and the `onDid*` events are facts already in the store;
-//! the candidate transitions between them are a pure read of those two tables.
-//!
-//! ## What it refuses
-//!
-//! - An unknown family name: refused by name.
-//! - A family with no events in its module: an empty list, never a guess.
+//! - Derived on demand; the authored `Machine` table is not rewritten by this
+//!   pass.
+//! - Pure read of two tables.
 
 use std::path::Path;
 

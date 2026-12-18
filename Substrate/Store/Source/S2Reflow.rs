@@ -1,25 +1,20 @@
 //! # Store::S2Reflow: recompute an S2 row's cover and digest from its path
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Cover(Cells)` sorts and dedups a set of 16-hex cell keys into the
-//! comma-joined cover string; `Sequence`, `Flow` and `Shape` rebuild a row's
-//! `Region` (cover) from its `Path` cells and recompute its `Digest`;
-//! `Stale` lists the rows whose cover disagrees with their path; `All`
-//! reflows a batch and counts the rows that changed.
+//! - `Cover(Cells)` MUST sort and dedup 16-hex cell keys into a comma-joined
+//!   cover; `Sequence`/`Flow`/`Shape` MUST rebuild `Region` from `Path` and
+//!   recompute `Digest`.
+//! - `Stale` MUST list rows whose cover disagrees with their path; `All` MUST
+//!   reflow a batch and count changed rows.
+//! - A non-16-hex path cell MUST be left out of the cover; validation refuses
+//!   the row separately.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A path and a cover are two projections of the same cell set: the path
-//! keeps order, the cover is the canonical set. When a step cell moves, the
-//! cover and the digest go stale. Reflow recomputes both from the path, so
-//! the store stays self-consistent and `S2::Reflow` is a pure function of
-//! the rows.
-//!
-//! ## What it refuses
-//!
-//! - A path cell that is not a 16-hex key: left out of the cover (validation
-//!   refuses the row separately).
+//! - Reflow is a pure function of the rows; path keeps order, cover is the
+//!   canonical set.
+//! - No runtime repair outside the reflow.
 //! - A row with no path cells: cover is empty.
 
 use crate::{S2Flow, S2Sequence, S2Shape};

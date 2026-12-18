@@ -1,39 +1,20 @@
 //! # Store::Constraint: the constraints a composition must satisfy
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Constraint` rows: `{ Id, Host, Required, Forbidden }` - the declared
-//! constraints a build asks of its composition. `Host` names the destination,
-//! `Required` names the capability ids the composition must provide and
-//! `Forbidden` names the ids it must not provide.
+//! - `Constraint` rows `{ Id, Host, Required, Forbidden }` MUST record the
+//!   destination host and required/forbidden capability ids; `Defaults` holds
+//!   the active desktop row; `From` maps a resolved build request to the row.
+//! - A constraint without id or host, or a capability in both `Required` and
+//!   `Forbidden`, MUST be refused at write; `From` MUST refuse a profile with
+//!   no features, the `Electron` workbench, or any other unknown workbench by
+//!   name.
 //!
-//! Declared through `Family!` (with `Projection: "constraint"` so the write
-//! also records `Metadata/constraint`). `Defaults` holds the one `Active` row
-//! for the desktop build. `From` maps a resolved build request (profile
-//! workbench and feature flags) to the `Constraint` row it asks for.
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! `Selection::Derive` needs declared ground to solve against. Without a
-//! constraint record, the active selection is an authored answer that can drift
-//! from the composition and capability tables. As a row, the constraints are
-//! visible to the reducer, the checks and the projections, and changing what a
-//! build requires is a record change rather than an environment override.
-//! `From` keeps that mapping a pure function of the request: the workbench
-//! names the host and the features decide whether a browser build still needs
-//! the desktop shell, so the `web-browser` profile becomes a real constraint
-//! set instead of an environment override.
-//!
-//! ## What it refuses
-//!
-//! - A constraint record without an id or a host: refused at write.
-//! - A capability id present in both `Required` and `Forbidden`: refused at
-//!   write, because no composition can both provide and omit it.
-//! - `From` on a profile with no features: refused, because a bundler profile
-//!   has no host.
-//! - `From` on the `Electron` workbench: refused by name, its host has no
-//!   destination yet.
-//! - `From` on any other workbench: refused, naming the workbench.
+//! - `Selection::Derive` solves against declared ground; changing requirements
+//!   is a record change.
+//! - Rows are declared through `Family!` (`Projection: "constraint"`).
 
 Family! {
 

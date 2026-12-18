@@ -1,19 +1,16 @@
 //! # Lexeme::Test: the expansion macro's own suite
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Eleven checks over the shared engine: emitted token text, pipe/shape
-//! equality, stable shape numbering, the atoms, refusals and robustness
-//! checks.
+//! - Eleven checks MUST pin emitted token text, pipe/shape equality, stable
+//!   shape numbering, atoms, refusals and robustness.
+//! - The macro MUST remain a pure function of its input tokens; tests pin
+//!   output and refusals.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The macro is a pure function of its input tokens; these tests pin its
-//! output and its refusals without needing a consumer crate for every case.
-//!
-//! ## What it refuses
-//!
-//! Nothing: this file only asserts what the macro must answer.
+//! - No consumer crate needed for every case.
+//! - Asserts only what the macro must answer.
 
 use super::*;
 

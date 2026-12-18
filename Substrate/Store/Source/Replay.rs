@@ -1,20 +1,17 @@
 //! # Store::Replay: the state digest a replay of the store yields
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Replay::Fn(Store)` reduces the store's observable inputs - the keys table,
-//! the change journal, the active selection and every family's row count -
-//! into one state digest, naming each input's digest. Replaying the same
-//! store twice yields the same digest.
+//! - `Replay::Fn(Store)` MUST reduce keys table, change journal, active
+//!   selection and every family's row count into one state digest, naming each
+//!   input's digest.
+//! - Replaying the same store twice MUST yield the same digest; an absent store
+//!   MUST be named.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A replay that cannot be compared is not evidence. One digest over named
-//! inputs makes "the same state" checkable and a drifted input visible.
-//!
-//! ## What it refuses
-//!
-//! - An absent store: the error names it.
+//! - One digest over named inputs makes same-state checkable and drift visible.
+//! - No replay without a digest.
 
 use std::path::Path;
 

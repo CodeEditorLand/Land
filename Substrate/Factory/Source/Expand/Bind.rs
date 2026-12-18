@@ -1,20 +1,18 @@
 //! # Factory::Expand::Bind: resolve build-time `Bind("key")` calls
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Detects a whole-call `Bind("key")` and asks the `Provider` for its token
-//! pieces before falling back to `Lexical::Table::Expand`.
+//! - A whole-call `Bind("key")` MUST ask the `Provider` for token pieces before
+//!   falling back to `Lexical::Table::Expand`.
+//! - A malformed `Bind` call MUST be refused with the expected string-literal
+//!   shape; an unknown key MUST be refused by key when the provider returns
+//!   `Ok(None)`.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Build-time values are the one place expansion leaves the static lexicon;
-//! keeping the key parser and provider lookup separate leaves `Expand` as the
-//! token-stream rewriter.
-//!
-//! ## What it refuses
-//!
-//! - A malformed `Bind` call: refused with the expected string-literal shape.
-//! - An unknown key: refused by key when the provider returns `Ok(None)`.
+//! - Key parsing and provider lookup stay separate; `Expand` remains the
+//!   token-stream rewriter.
+//! - No static lexicon entry for build-time values.
 
 use Lexical::{
 	Piece::{Delimiter, Piece},

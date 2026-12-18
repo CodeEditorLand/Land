@@ -1,18 +1,16 @@
 //! # Store::Error: tailored, boundary-specific error contracts
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Error` rows: `{ Id, Boundary, Kind, Code, When, Recovery, Gate }`. One row
-//! per modelled runtime error a boundary can raise (Document.SaveError,
-//! IPC.UnhandledMethod, ExtensionHost.Crash, ...), so a probe emits typed niche
-//! errors, not generic panics.
+//! - `Error` rows `{ Id, Boundary, Kind, Code, When, Recovery, Gate }` MUST
+//!   model one runtime error a boundary can raise; rows MUST be declared
+//!   through `Family!`.
+//! - An error without boundary, kind or code MUST be refused.
 //!
-//! Declared through `Family!`: the struct, key, table read/write, validation
-//! and `Error_Consistent` check all come from the one declaration below.
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - An error without a boundary, kind or code.
+//! - Probes emit typed niche errors, not generic panics.
+//! - Declaration only; `Error_Consistent` gates it.
 
 Family! {
 

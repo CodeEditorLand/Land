@@ -1,27 +1,20 @@
 //! # Store::Provider: one surface's active provider kind
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Provider` rows: `{ Id, Plane, Channel, Method, Kind, Handler, Mock, Owner,
-//! State, Checks, Digest }` - one record per surface `(Plane, Channel,
-//! Method)`: which provider owns it (`Native`, `Upstream`, `Emulated`,
-//! `Remote`, `Discard`), the handler and mock it uses, its owner and whether
-//! the row is `Active` or `Retired`. The row is self-sealing.
+//! - `Provider` rows `{ Id, Plane, Channel, Method, Kind, Handler, Mock, Owner,
+//!   State, Checks, Digest }` MUST record one provider per surface; `Kind` is
+//!   `Native`, `Upstream`, `Emulated`, `Remote` or `Discard`; rows are
+//!   self-sealing.
+//! - A provider without id, plane, channel, owner or kind, or a kind outside
+//!   the five, MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The runtime shim already decides per IPC method between a native handler,
-//! a passthrough and an emulated stub, but the decision lived in hand-kept
-//! tables. As rows, `Provider::Evaluate` selects the kind from the build
-//! state, `Transition` records the legal edges, and the generated
-//! `SwallowMap`/`NativeBus` tables read one authority.
-//!
-//! ## What it refuses
-//!
-//! - A provider without an id, plane, channel, owner or kind.
-//! - A kind outside `Native`, `Upstream`, `Emulated`, `Remote`, `Discard`.
-//! - A state outside `Active`, `Retired`.
-//! - A digest that does not match the row.
+//! - `Provider::Evaluate` selects the kind from build state; `Transition`
+//!   records legal edges; `SwallowMap`/`NativeBus` read one authority.
+//! - No hand-kept provider tables; a state outside `Active`/`Retired` or a
+//!   mismatched digest is refused.
 
 Family! {
 

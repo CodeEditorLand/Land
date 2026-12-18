@@ -1,25 +1,15 @@
 //! # Telemetry: the shared Console OTLP trace and log pipe
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Lives in the `Console` shared crate below every Element. One fire-and-forget
-//! OTLP JSON POST per command: a span to `/v1/traces` and a log record to
-//! `/v1/logs`, sharing one session trace id and hanging under one
-//! `repl.session` root span. The endpoint is `Pipe` (or
-//! `OTEL_EXPORTER_OTLP_ENDPOINT`), defaulting to the local collector at
-//! `http://127.0.0.1:4318`.
+//! - One fire-and-forget OTLP JSON POST per command MUST emit a span to `/v1/traces` and a log to `/v1/logs`, sharing one session trace id under one `repl.session` root span; endpoint is `Pipe`/`OTEL_EXPORTER_OTLP_ENDPOINT` defaulting to `http://127.0.0.1:4318`.
+//! - A silent tree write, a blocking emit, or a second toggle MUST be refused;
+//!   `Set` is the one switch.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The Console is the live development surface over the Knowledge store. A span
-//! and a log per command turn a session into one continuous trace without
-//! writing anything into the repository: the collector owns the data.
-//!
-//! ## What it refuses
-//!
-//! - A silent write into the tree: the exporter only speaks HTTP.
-//! - A blocking emit: the POST runs on its own thread with short timeouts.
-//! - A second toggle: `Set` is the one switch, flipped by `telemetry on|off`.
+//! - HTTP only; the collector owns data.
+//! - The POST runs on its own thread with short timeouts.
 
 use std::{
 	collections::hash_map::DefaultHasher,

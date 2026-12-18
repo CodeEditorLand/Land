@@ -1,25 +1,18 @@
 //! # Store::Commitlog: one append-only record per committed transaction
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Commitlog` rows: `{ Seq, Digest, Writes }` - one row per committed
-//! `Family::Txn`, written inside the same transaction just before commit.
-//! `Seq` is the gapless sequence number (1, 2, 3, ...), `Digest` is SHA-256
-//! over the transaction's write set (`Name:Count` per `Write_Rows` call,
-//! newline-joined), and `Writes` is that write set. `Append: true`, key
-//! `{:010}` of `Seq`, `Visibility: Internal`.
+//! - `Commitlog` rows `{ Seq, Digest, Writes }` MUST be written in the same
+//!   transaction as each committed `Family::Txn`, with gapless `Seq` from 1,
+//!   `Digest` over `Name:Count` write set, `Writes` that set, `Append: true`,
+//!   key `{:010}`, `Visibility: Internal`.
+//! - `Seq == 0` or an empty `Digest` MUST be refused at write.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A commitlog is the durable record of committed transactions (replay,
-//! replication, history). redb already writes its own WAL; this family is the
-//! *semantic* log on top: which logical transaction committed, what it wrote,
-//! and its digest, so a reader can walk history or verify a replay without
-//! decoding redb pages. A rolled-back transaction leaves no row.
-//!
-//! ## What it refuses
-//!
-//! - `Seq == 0` or an empty `Digest`: refused at write.
+//! - Semantic log on top of redb's WAL: which logical transaction committed,
+//!   what it wrote, its digest.
+//! - A rolled-back transaction leaves no row.
 //! - A rewrite of an existing sequence: `Append: true` plus the key makes the
 //!   log monotonic; a commit reads the highest key and appends the next.
 

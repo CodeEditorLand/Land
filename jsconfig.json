@@ -12,6 +12,9 @@
 	"files": [],
 	"references": [
 		{
+			"path": "./Element/Cocoon"
+		},
+		{
 			"path": "./Element/Wind"
 		},
 		{

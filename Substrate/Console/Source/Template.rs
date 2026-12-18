@@ -1,20 +1,14 @@
 //! # Template: Console's local lexeme
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Console's local `R!` lexeme declaration; Console has no crate-specific
-//! shapes and inherits the shared Factory lexicon through `L! { local R }`.
+//! - `R!(...)` MUST resolve the shared Factory shapes; Console declares no
+//!   crate-specific shapes.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The crate's call sites read `R!(...)` for the shared shapes; one local
-//! declaration keeps that name stable while the shared lexicon owns every
-//! atom and shape.
-//!
-//! ## What it refuses
-//!
-//! - Crate-specific shapes: none are declared here; unknown lexemes fall back
-//!   to the shared Factory lexicon.
+//! - The shared lexicon owns every atom and shape; this file only names `R`.
+//! - Unknown lexemes fall back to the shared Factory lexicon.
 
 use Lexeme::L;
 

@@ -1,23 +1,17 @@
 //! # Store::Key: the keys of keys
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Key` table: one row per derived key `{ Family, Id, Source }`,
-//! collected from the store's own tables - capabilities, compositions, routes,
-//! reducers, features, checks, requirements, cfg flags and the Elements those
-//! name. It is the key space of the software itself, derived rather than
-//! hand-listed.
+//! - `Key` rows `{ Family, Id, Source }` MUST be derived from the store's own
+//!   tables (capabilities, compositions, routes, reducers, features, checks,
+//!   requirements, cfg flags and named Elements).
+//! - A key without a family or id MUST be refused at write; duplicate ids
+//!   inside a family MUST be refused by `Collect`.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Every family used to be a hand-kept list somewhere. `Key::Collect` reads
-//! them back from the rows that already exist, so the Console, the macros and
-//! the gates can ask "what keys are there" in one place.
-//!
-//! ## What it refuses
-//!
-//! - A key without a family or id: refused at write.
-//! - Duplicate ids inside a family: refused by `Collect`.
+//! - Derived key space only; no hand-kept list.
+//! - Console, macros and gates ask one place for keys.
 
 use std::{collections::BTreeSet, path::Path};
 

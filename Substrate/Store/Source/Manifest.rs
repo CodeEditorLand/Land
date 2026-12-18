@@ -1,24 +1,18 @@
 //! # Store::Manifest: the expected contents of a composition's compiled binary
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Manifest` table: for each composition, the derived `Included` items
-//! (routes and capabilities that must be compiled) and `Forbidden` tokens
-//! (capability tokens, route ids and handler names that must not appear in that
-//! composition's binary). `Scan_Binary` measures a built binary against the
-//! forbidden list in Rust, with no external tool.
+//! - `Manifest` rows MUST record per composition the derived `Included` items
+//!   and `Forbidden` tokens; `Scan_Binary` MUST measure a built binary against
+//!   the forbidden list in Rust with no external tool.
+//! - A manifest without a composition MUST be refused at write; a forbidden
+//!   token found in the binary MUST be named, never summarised away.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The model knows what was generated; the toolchain decides what survives. The
-//! manifest is the expected side of that comparison: generation gates prove we
-//! generated absence, `Scan_Binary` proves the build honoured it (or names what
-//! leaked).
-//!
-//! ## What it refuses
-//!
-//! - A manifest without a composition: refused at write.
-//! - A forbidden token found in the binary: named, never summarised away.
+//! - The manifest is the expected side; `Scan_Binary` proves the build honoured
+//!   absence.
+//! - No external scanner.
 
 use std::path::Path;
 

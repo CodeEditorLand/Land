@@ -1,23 +1,17 @@
 //! # Store::Derived: derived values evaluated with provenance
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Derived::Eval(Store, Family, Id)` evaluates a key whose value is not a
-//! stored row but the output of a reducer: `Rail/<id>` (from `Rail::Reduce`)
-//! and `Position/<family>` (from `Position::Derive`). The result names the
-//! value, the input tables with their digests, and the reducer that produced
-//! it.
+//! - `Derived::Eval(Store, Family, Id)` MUST evaluate `Rail/<id>` and
+//!   `Position/<family>` by their reducer and name value, input tables with
+//!   digests, and producing reducer.
+//! - A key with no derived evaluator MUST be refused by name; an id the reducer
+//!   does not produce MUST be named absent.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Asking for a derived value used to mean running a reducer and reading the
-//! table it wrote. The value is the same; naming its inputs makes the answer
-//! checkable.
-//!
-//! ## What it refuses
-//!
-//! - A key with no derived evaluator: refused by name.
-//! - An id the reducer does not produce: named as absent.
+//! - Asking a derived value names its inputs so the answer is checkable.
+//! - No stored row for derived values.
 
 use std::path::Path;
 

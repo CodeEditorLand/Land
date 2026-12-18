@@ -1,24 +1,18 @@
 //! # Store::Emit: shared build-script helpers (tokens, OUT_DIR, generated tables)
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The pieces every Element build script repeats: render generated Rust from
-//! tokens (`quote!` + `prettyplease`), write it to `OUT_DIR` (or to a given
-//! directory through `Out_At`, e.g. a source-tree `Generated` directory) only
-//! when its bytes change, and build the command registry from
-//! `Store::Command`.
+//! - `Render` MUST parse tokens as Rust and format them; `Write`/`Out_At` MUST
+//!   write only when bytes change; the command registry MUST build from
+//!   `Store::Command`.
+//! - A generated file built by string concatenation MUST be refused; a stale
+//!   `OUT_DIR` file MUST NOT be written.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Build scripts repeated the same token render and write-if-changed steps.
-//! One helper keeps the token rule and the write rule in one place.
-//!
-//! ## What it refuses
-//!
-//! - A generated file built by string concatenation: callers pass tokens;
-//!   `Render` parses them as Rust and formats them.
-//! - A stale `OUT_DIR` file: bytes are compared and only a changed render is
-//!   written.
+//! - One helper owns the token rule and write rule repeated by every Element
+//!   build script.
+//! - No second token renderer.
 
 use std::path::{Path, PathBuf};
 

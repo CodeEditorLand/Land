@@ -734,7 +734,6 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		for Element in [
 			"Element/Mountain/Configuration/Source",
 			"Element/SideCar/Configuration/Source",
-			"Element/Cocoon/Source",
 		] {
 			let mut Files = Vec::new();
 

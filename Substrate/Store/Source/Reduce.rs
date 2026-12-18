@@ -1,20 +1,16 @@
 //! # Store::Reduce: in-memory reducers over record lists
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The reductions every derivation repeats: sort-and-dedup by a key, and the
-//! count of distinct referrers of a name (excluding the declaring file).
+//! - `By_Key` MUST sort and dedup by key; the referrer-count reducer MUST count
+//!   distinct referrers excluding the declaring file; both MUST be pure
+//!   functions over the given slice.
+//! - The same rows MUST always reduce to the same bytes.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Each fact wrote its own sort/dedup loop; one generic reducer keeps the
-//! ordering and dedup rule in one place, and it runs over values already in
-//! memory - no I/O.
-//!
-//! ## What it refuses
-//!
-//! Nothing hidden: a reducer is a pure function over the slice it is given, so
-//! the same rows always reduce to the same bytes.
+//! - In-memory only; no I/O.
+//! - One generic reducer owns ordering and dedup for every fact.
 
 use std::collections::{HashMap, HashSet};
 

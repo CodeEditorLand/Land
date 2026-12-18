@@ -1,25 +1,19 @@
 //! # Store::Machine: explicit lifecycles and transitions for every artefact
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Machine` table: one row per transition - `Machine, From, Event, To,
-//! Guard`. `Advance` is the pure reducer `(state, event) -> state`, refusing an
-//! event that has no transition for that state; `States` derives the state set
-//! from the transitions; `Defaults` is the authored table for the protocol's
-//! machines (Requirement, Hole, Boundary, Route, Fact, Norm, Round).
+//! - `Machine` rows MUST record one transition (`Machine, From, Event, To,
+//!   Guard`); `Advance` MUST be the pure `(state, event) -> state` reducer;
+//!   `States` MUST derive the state set; `Defaults` MUST be the authored table.
+//! - An event with no transition from current state MUST be refused by name; a
+//!   transition without a guard MUST be refused at write; a row that does not
+//!   decode MUST be reported with its key.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Every step of the protocol was prose or a convention. As records, a missing
-//! gate or handler is an explicit state (Open/Undecided), a transition without
-//! a guard is refused, and a run is the driver advancing machines until no
-//! transition fires.
-//!
-//! ## What it refuses
-//!
-//! - An event with no transition from the current state: refused by name.
-//! - A transition without a guard: refused at write.
-//! - A row that does not decode: reported with its key, never skipped.
+//! - Missing gate/handler is an explicit state (`Open`/`Undecided`); a run
+//!   advances until no transition fires.
+//! - No prose lifecycle.
 
 Family! {
 
@@ -134,10 +128,10 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Storage", "Loaded", "Write", "Written", "Storage"),
 		("Storage", "Written", "Write", "Written", "Storage"),
 		("Storage", "Written", "Flush", "Flushed", "Storage"),
-		("ExtensionHost", "Absent", "Start", "Starting", "Cocoon"),
-		("ExtensionHost", "Starting", "Activate", "Active", "Cocoon"),
-		("ExtensionHost", "Active", "Deactivate", "Stopped", "Cocoon"),
-		("ExtensionHost", "Active", "Crash", "Crashed", "Cocoon"),
+		("ExtensionHost", "Absent", "Start", "Starting", "ExtensionHost"),
+		("ExtensionHost", "Starting", "Activate", "Active", "ExtensionHost"),
+		("ExtensionHost", "Active", "Deactivate", "Stopped", "ExtensionHost"),
+		("ExtensionHost", "Active", "Crash", "Crashed", "ExtensionHost"),
 	];
 
 	Row.iter()

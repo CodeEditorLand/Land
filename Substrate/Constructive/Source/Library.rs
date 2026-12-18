@@ -917,33 +917,6 @@ mod Requirements_Test {
 	}
 
 	#[test]
-	fn cocoon_model_current() {
-		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-
-		let Knowledge = Root.join("Target/Knowledge.redb");
-
-		if !Knowledge.is_file() {
-			return;
-		}
-
-		let _Guard = B!(Locked(Store_Lock()));
-
-		let Rows = Store::Proxy::Read(&Knowledge).expect("reads proxies");
-
-		let Expected = Store::Model::Proxies("Cocoon", "working-tree", &Rows);
-
-		let At = Root.join("Element/Cocoon/Model/Proxies.md");
-
-		let Actual = B!(std::fs::read_to_string(&At) |> Default);
-
-		assert_eq!(
-			Actual, Expected,
-			"Element/Cocoon/Model/Proxies.md is stale: re-run `store project \
-			 <store> Cocoon Element/Cocoon`"
-		);
-	}
-
-	#[test]
 	fn wind_model_current() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
@@ -1107,33 +1080,6 @@ mod Requirements_Test {
 			Actual, Expected,
 			"Element/Mountain/Model/Capabilities.md is stale: re-run `store \
 			 project <store> Mountain Element/Mountain`"
-		);
-	}
-
-	#[test]
-	fn cocoon_services_current() {
-		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-
-		let Knowledge = Root.join("Target/Knowledge.redb");
-
-		if !Knowledge.is_file() {
-			return;
-		}
-
-		let _Guard = B!(Locked(Store_Lock()));
-
-		let Rows = Store::Service::Read(&Knowledge).expect("reads services");
-
-		let Expected = Store::Model::Services("Cocoon", "working-tree", &Rows);
-
-		let At = Root.join("Element/Cocoon/Model/Services.md");
-
-		let Actual = B!(std::fs::read_to_string(&At) |> Default);
-
-		assert_eq!(
-			Actual, Expected,
-			"Element/Cocoon/Model/Services.md is stale: re-run `store project \
-			 <store> Cocoon Element/Cocoon`"
 		);
 	}
 

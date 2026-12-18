@@ -1,30 +1,20 @@
 //! # Store::Concept: the store's model concepts, organised as rows
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Concept` rows: `{ Id, Title, Family, Source, Definition, Status, Digest }`
-//! - one record per design concept the store carries. `Family` is the Store
-//! family that implements it (or the related one), `Source` the `Reference` id
-//! it is grafted to (`spacetime`, `xstate`, `land`), `Definition` one line in
-//! Land's voice, `Status` is `Adopted`, `Partial` or `Planned`, and `Digest`
-//! is SHA-256 over `Id|Title|Family|Source|Definition|Status` checked at write
-//! so a concept cannot be edited without re-sealing. `For_Family(Store,
-//! Family)` returns the concepts of one family; `Set_Digest(Rows)` seals the
-//! whole concept set.
+//! - `Concept` rows `{ Id, Title, Family, Source, Definition, Status, Digest }`
+//!   MUST record one concept; `Status` is `Adopted`, `Partial` or `Planned`;
+//!   `Digest` is SHA-256 over `Id|Title|Family|Source|Definition|Status`
+//!   checked at write; `For_Family` MUST return one family's concepts;
+//!   `Set_Digest` MUST seal the set.
+//! - A concept without id, title, family, source or definition, a status
+//!   outside the three, or a mismatched digest MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The concepts were prose in doc boxes and a free-text `Concepts` list on
-//! `Reference`: impossible to gate, count or freeze. As rows each concept has
-//! an identity, an owning family, a reference graft, a status and a seal; the
-//! set has one digest a build can pin; `Generated/Concepts.rs` materialises
-//! the registry for the binary like every other table.
-//!
-//! ## What it refuses
-//!
-//! - A concept without id, title, family, source or definition: refused.
-//! - A status outside `Adopted` / `Partial` / `Planned`: refused.
-//! - A digest that does not match the row: refused (self-sealing).
+//! - Each concept has identity, owning family, reference graft, status and
+//!   seal.
+//! - `Generated/Concepts.rs` materialises the registry like every other table.
 
 Family! {
 

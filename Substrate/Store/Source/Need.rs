@@ -1,24 +1,17 @@
 //! # Store::Need: why the system needs a tool, and the only door to it
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Need` rows: `{ Tool, Use, Reason, Gate }`. One row per tool/dependency the
-//! system uses; `Use` names the single sanctioned wrapper (the sealed `Use!`
-//! module), so nothing calls the raw crate directly.
+//! - `Need` rows `{ Tool, Use, Reason, Gate }` MUST record one tool/dependency;
+//!   `Use` MUST name the single sanctioned wrapper (the sealed `Use!` module).
+//! - Rows MUST be declared through `Family!`; a Need without tool, use, reason
+//!   or gate MUST be refused at write.
 //!
-//! Declared through `Family!`: the struct, key, table read/write, validation
-//! and `Need_Consistent` check all come from the one declaration below.
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! PROTECT.md: every usage/flow (past, present, future, x N) has a Need and
-//! goes through one Use door, so coupling stays hub-and-spoke through typed
-//! records and never becomes direct crate-to-crate imports (no spaghetti, no
-//! backtracking).
-//!
-//! ## What it refuses
-//!
-//! - A Need without a tool, use, reason or gate: refused at write.
+//! - Coupling stays hub-and-spoke through typed records; no direct
+//!   crate-to-crate import.
+//! - `Need_Consistent` gates the declaration.
 
 Family! {
 

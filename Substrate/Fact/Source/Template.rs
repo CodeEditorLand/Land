@@ -1,20 +1,14 @@
 //! # Template: Fact's local lexeme
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Fact has no crate-specific shapes; its local `F!` inherits the shared
-//! Factory lexicon through `L! { local F }`.
+//! - `F!(...)` MUST resolve the shared Factory shapes; Fact declares no
+//!   crate-specific shapes.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The crate's call sites read `F!(...)` for the shared shapes; one local
-//! declaration keeps that name stable while the shared lexicon owns every
-//! atom and shape.
-//!
-//! ## What it refuses
-//!
-//! - Crate-specific shapes: none are declared here; unknown lexemes fall back
-//!   to the shared Factory lexicon.
+//! - The shared lexicon owns every atom and shape; this file only names `F`.
+//! - Unknown lexemes fall back to the shared Factory lexicon.
 
 use Lexeme::L;
 

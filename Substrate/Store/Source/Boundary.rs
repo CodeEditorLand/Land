@@ -1,20 +1,18 @@
 //! # Store::Boundary: one IPC boundary per service, with its holes
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Boundary` rows: `{ Service, Channels, Proxies, Schemas, Holes }` - derived
-//! from the `Service`, `Channel`, `Proxy` and `Schema` tables: one boundary per
-//! service row, keyed by the service row's key (`Service::Key()`): the
-//! channels whose handler names the service id, the proxies whose interface
-//! is its symbol, the schemas that declare its symbol, and the number of holes
-//! those schemas still carry.
+//! - `Boundary` rows `{ Service, Channels, Proxies, Schemas, Holes }` MUST be
+//!   derived from `Service`, `Channel`, `Proxy` and `Schema`, keyed by service
+//!   key.
+//! - Rows MUST be declared through `Family!` (`Projection: "boundaries"`,
+//!   `Key_Mode: Summary`); a boundary without a service MUST be refused.
 //!
-//! Declared through `Family!` (`Projection: "boundaries"`, `Key_Mode:
-//! Summary`).
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A boundary without a service.
+//! - Channels name the service id, proxies its interface, schemas its symbol;
+//!   holes count unresolved schema holes.
+//! - Derived rows only.
 
 Family! {
 

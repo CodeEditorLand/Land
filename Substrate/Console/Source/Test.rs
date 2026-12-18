@@ -1,18 +1,16 @@
 //! # Test: the shared Console telemetry pipe
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The unit tests for `Telemetry`: each toggles a process-global switch and
-//! restores it under one shared lock.
+//! - Each test MUST toggle a process-global switch and restore it under one
+//!   shared lock.
+//! - Concurrent mutation of the switches MUST be refused; tests leave defaults
+//!   as found.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The switches are process-global, so the tests must run one at a time and
-//! leave the defaults as they found them.
-//!
-//! ## What it refuses
-//!
-//! - Concurrent mutation of the switches: serialised through the test lock.
+//! - Serialised through the test lock.
+//! - Telemetry tests only; no production code.
 
 use std::{sync::Mutex, time::Duration};
 

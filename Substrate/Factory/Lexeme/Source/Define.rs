@@ -1,21 +1,16 @@
 //! # Lexeme::Define: compile a local `L!` block into a wrapper
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Parses and folds a local `L! { local V ... }` block with `Lexical` and
-//! emits the forwarding `macro_rules! V` wrapper.
+//! - A local `L! { local V ... }` block MUST parse and fold with `Lexical` and
+//!   emit the forwarding `macro_rules! V` wrapper to `Lexeme::Local!`.
+//! - A non-local `L!` block or a block failing the `Lexical` grammar/fold MUST
+//!   be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The local macro name is derived from the block (`local V` -> `V!`); the
-//! wrapper forwards every invocation to `Lexeme::Local!`, which stamps
-//! call-site spans and expands through the same engine as `T!`.
-//!
-//! ## What it refuses
-//!
-//! - A non-local `L!` block (the shared lexicon lives in
-//!   `Factory::Definition`).
-//! - A block that fails the `Lexical` definition grammar or fold.
+//! - The local macro name is derived from the block (`local V` -> `V!`).
+//! - The shared lexicon lives in `Factory::Definition`, not here.
 
 use proc_macro2::{
 	Ident as Pm_Ident,

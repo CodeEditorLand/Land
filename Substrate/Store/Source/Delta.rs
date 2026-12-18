@@ -1,18 +1,18 @@
 //! # Store::Delta: one edit step from one state version to the next
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Delta` rows: `{ State, VersionFrom, VersionTo, Changes, BeforeDigest,
-//! AfterDigest, DirtyFrom, DirtyTo }` - one row per applied edit step on a
-//! state, with the ordered `{ Range, RangeLength, Text }` changes and the
-//! content digests before and after.
+//! - `Delta` rows `{ State, VersionFrom, VersionTo, Changes, BeforeDigest,
+//!   AfterDigest, DirtyFrom, DirtyTo }` MUST record one applied edit step with
+//!   ordered changes and content digests.
+//! - Rows MUST be declared through `Family!` (`Key_Mode: Summary`) and derived
+//!   by document-state replay; a delta without a state or with a non-advancing
+//!   version MUST be refused.
 //!
-//! Declared through `Family!` (`Key_Mode: Summary`); rows are derived by the
-//! document-state replay.
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A delta whose version does not advance or that names no state.
+//! - Derived rows only; replay owns writes.
+//! - No hand-written delta journal.
 
 use serde::{Deserialize, Serialize};
 

@@ -1,33 +1,20 @@
 //! # Store::Surface: one inventory surface, its plane and its provider state
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Surface` rows: one record per callable or exposed surface the product can
-//! see - an IPC channel, a channel method, a Tauri command, a manifest
-//! contribution, a service, a host port. `Id` is the canonical key
-//! `Plane/Mechanism/Key[/Method]`; `Mechanism` names a `Mechanism` row;
-//! `Provider` is the section 7 provider state (`Native`, `Upstream`,
-//! `Emulated`, `Remote`, `Discard`, `Unknown`); `Status` says whether the row
-//! came from a scan (`Derived`), an authored declaration (`Declared`), a
-//! runtime probe (`Observed`) or an unresolved expression (`Hole`).
+//! - `Surface` rows MUST record one callable/exposed surface keyed
+//!   `Plane/Mechanism/Key[/Method]`; `Provider` is `Native`, `Upstream`,
+//!   `Emulated`, `Remote`, `Discard` or `Unknown`; `Status` is `Derived`,
+//!   `Declared`, `Observed` or `Hole`.
+//! - A surface without id, plane, mechanism, key or source, a malformed id, an
+//!   unknown plane/mechanism/provider/status, or a non-hole with `Unknown`
+//!   provider MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The inventory is only complete when every mechanism's instances are rows
-//! with a source and a provider state, and every unresolved id is a named
-//! hole rather than a dropped expression. As rows, `Every_Surface_Has_A_Row`,
-//! `Every_GetChannel_Has_A_Provider` and `Inventory_Closure_Current` are
-//! queries over one table; the census counts instances per mechanism.
-//!
-//! ## What it refuses
-//!
-//! - A surface without an id, plane, mechanism, key or source.
-//! - An id that is not `Plane/Mechanism/Key[/Method]`.
-//! - A plane outside `Mechanism::Planes`, or a mechanism outside the declared
-//!   defaults and the store.
-//! - A provider outside `Native`, `Upstream`, `Emulated`, `Remote`, `Discard`,
-//!   `Unknown`; a non-hole surface with provider `Unknown`.
-//! - A status outside `Derived`, `Declared`, `Observed`, `Hole`.
+//! - Inventory completeness is queries over one table; census counts per
+//!   mechanism.
+//! - No dropped expression; unresolved ids are named holes.
 
 Family! {
 

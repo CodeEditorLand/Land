@@ -1,22 +1,18 @@
 //! # Store::Obligation: the improper mechanism a workaround is caused by
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Obligation` rows: one record per improper mechanism an Element's walker,
-//! digester, deriver or owner still has - its element, subject, detail, the
-//! gate that decides it and its status (`Open` / `Closed`).
+//! - `Obligation` rows MUST record one improper mechanism: element, subject,
+//!   detail, gate and status (`Open`/`Closed`).
+//! - An obligation without element, subject, detail or gate, or a status
+//!   outside the two, MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A workaround's `Cause` must resolve to a declared row, never a free string.
-//! An obligation is that row: it names the mechanism to fix, and the
-//! retirement gate fails while a `Closed` obligation still has an open
-//! workaround row.
-//!
-//! ## What it refuses
-//!
-//! - An obligation without an element, subject, detail or gate.
-//! - A status outside `Open`, `Closed`.
+//! - A workaround's `Cause` MUST resolve to a declared obligation row, never a
+//!   free string.
+//! - The retirement gate fails while a `Closed` obligation still has an open
+//!   workaround.
 
 Family! {
 

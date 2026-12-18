@@ -76,6 +76,8 @@ fn main() {
 
 		Some("select") => Select(&Arguments),
 
+		Some("defaults") => Defaults(&Arguments),
+
 		Some("subscriptions") => Subscriptions(&Arguments),
 
 		Some("touches") => Touches(&Arguments),
@@ -554,6 +556,66 @@ fn Rails(Arguments:&[String]) {
 		Touches.len(),
 		Active
 	);
+}
+
+/// Seed the authored default rows into a store that has none of them. A
+/// fresh store created by `Rest facts` holds derived fact tables only; the
+/// authored defaults (constraint, composition, capability, selection, check,
+/// reducer, route, machine, terminal, connection, placement, port,
+/// subscription) are what the build script and the reducers read. Each
+/// family is written only when its table is empty, so running this twice is
+/// safe.
+fn Defaults(Arguments:&[String]) {
+	if Arguments.len() < 2 {
+		Usage();
+	}
+
+	let Path = std::path::Path::new(&Arguments[1]);
+
+	macro_rules! Seed {
+		($Module:ident) => {
+			if Store::$Module::Read(Path)
+				.map(|Rows| Rows.is_empty())
+				.unwrap_or(false)
+			{
+				match Store::$Module::Write(Path, &Store::$Module::Defaults()) {
+					Ok(Count) => {
+						println!(
+							"seed	{}	{} row(s)",
+							stringify!($Module),
+							Count
+						);
+					},
+
+					Err(Why) => {
+						eprintln!(
+							"seed	{}	refused: {}",
+							stringify!($Module),
+							Why
+						);
+					},
+				}
+			}
+		};
+	}
+
+	Seed!(Constraint);
+	Seed!(Composition);
+	Seed!(Capability);
+	Seed!(Selection);
+	Seed!(Route);
+	Seed!(Subscription);
+	Seed!(Check);
+	Seed!(Reducer);
+	Seed!(Machine);
+	Seed!(Terminal);
+	Seed!(Connection);
+	Seed!(Placement);
+	Seed!(Port);
+
+	let _ = Store::Reducer::Run(Path, "Key::Collect");
+
+	println!("defaults	seeded");
 }
 
 fn Select(Arguments:&[String]) {

@@ -1,23 +1,19 @@
 //! # Lexeme: the in-memory proc-macro face of Factory
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `T!` expands the shared lexicon through `Factory`/`Lexical`; `Local!`
-//! expands a crate's local `L! { local V ... }` block through the same engine;
-//! `L!` emits the forwarding `macro_rules! V` wrapper; `reference!` derives the
-//! how-to from the compiled table.
+//! - `T!` MUST expand the shared lexicon through Factory/Lexical; `Local!` MUST
+//!   expand a crate's local `L!` block through the same engine; `L!` MUST emit
+//!   the forwarding `macro_rules! V` wrapper; `reference!` MUST derive how-to
+//!   from the compiled table.
+//! - An unknown shape/atom, wrong arity, malformed pipe, local lexicon without
+//!   matching `L!` block, or non-local `L!` block MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! rust-analyzer expands proc macros in memory, so authored files using `T!`,
-//! `Local!`, `L!` and pipes get normal Rust highlighting, type hints and clicks
-//! on Rust tokens; template tokens carry the call-site shape/atom span.
-//!
-//! ## What it refuses
-//!
-//! - Any unknown shape/atom, wrong arity or malformed pipe from Lexical.
-//! - A local lexicon file with no matching `L! { local <Name> ... }` block.
-//! - A non-local `L!` block (the shared lexicon lives in Factory::Definition).
+//! - rust-analyzer expands proc macros in memory; template tokens carry
+//!   call-site span.
+//! - The shared lexicon lives in Factory::Definition.
 
 #![allow(non_snake_case, non_upper_case_globals)]
 

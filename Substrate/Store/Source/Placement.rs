@@ -82,32 +82,10 @@ Family! {
 /// The placements the build declares, from the inline build-script copies they
 /// replace.
 fn Defaults_Decl() -> Vec<Type> {
-	let Row = |Id:&str, Owner:&str, From:&str, To:&str, Regime:&str| {
-		Type {
-			Id:String::from(Id),
-
-			Owner:String::from(Owner),
-
-			From:String::from(From),
-
-			To:String::from(To),
-
-			Regime:String::from(Regime),
-
-			Derivation:String::from("store:placement-defaults"),
-		}
-	};
-
-	vec![
-		// Sky's Node shell is the page the node server renders; the build
-		// places it where `webClientServer` reads it (`NodeShell.Placement`).
-		Row(
-			"Sky/NodeShell",
-			"Sky",
-			"Element/Sky/Target/Node/index.html",
-			"Element/Rest/Target/Microsoft/VSCode/out/vs/code/browser/\
-			 workbench/workbench.html",
-			"Variant=Node",
-		),
-	]
+	// No placements: the node server renders the vanilla
+	// `out/vs/code/browser/workbench/workbench.html` that `Rest` carries from
+	// the pinned editor tree. Sky's Node shell used to overwrite that template
+	// with a re-rendered subset of the same slots; it is retired so the
+	// served page is the vanilla one.
+	Vec::new()
 }

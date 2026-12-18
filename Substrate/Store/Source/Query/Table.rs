@@ -1,24 +1,16 @@
 //! # Query::Table: the rows a caller captured, as one tracked input
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One Salsa input holding the rows the caller read from redb: rails,
-//! subscriptions and published artefacts.
+//! - One Salsa input MUST hold the caller's captured rows (rails,
+//!   subscriptions, published artefacts) whole.
+//! - A capture inside a query MUST be refused; a partial capture MUST be
+//!   refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Salsa invalidates from inputs, and the capture is the only thing that reads
-//! the world. Putting the rows here means the boundary between "what the caller
-//! observed" and "what a query derived" is a type, not a convention: two
-//! captures with the same rows are the same input, and a changed row is a new
-//! one.
-//!
-//! ## What it refuses
-//!
-//! - A capture inside a query: the input is set by the caller, so no tracked
-//!   function performs I/O.
-//! - A partial capture: each table arrives whole, so a query cannot answer from
-//!   half a table and memoise the other half.
+//! - The boundary between observed and derived is a type, not a convention.
+//! - Two captures with the same rows are the same input.
 
 use crate::{Publish::Published, Rail, Subscription};
 

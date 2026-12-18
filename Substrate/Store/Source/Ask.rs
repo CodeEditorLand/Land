@@ -1,23 +1,17 @@
 //! # Store::Ask: every artefact the store holds
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The one reader. `Poll` asks it a question about needs, `Claim` asks it which
-//! artefacts exist, and a tool prints it. None of them parses the table itself.
+//! - `Ask` MUST be the one reader of the artefact table; `Poll`, `Claim` and
+//!   tools MUST ask it, never parse the table themselves.
+//! - An absent store MUST be refused by name; a row that does not decode MUST
+//!   be reported, never skipped.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Three readers over one table is three chances to disagree about what a
-//! record means - and this project has already paid for that class of defect
-//! (`BuiltIn` against the placement list, `SourceType` in three helpers). One
-//! parse, one shape.
-//!
-//! ## What it refuses
-//!
-//! - An absent store: refused by name. "No store" and "no artefacts" are
-//!   different answers, and only one of them means an Element may proceed.
-//! - A row that does not decode: reported, never skipped. A skipped artefact
-//!   makes a consumer believe it has everything.
+//! - One parse, one shape; three readers over one table are three chances to
+//!   disagree.
+//! - No second artefact reader.
 
 use std::path::Path;
 

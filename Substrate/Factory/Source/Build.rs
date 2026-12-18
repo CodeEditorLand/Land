@@ -1,25 +1,19 @@
 //! # Factory::Build: the build-script entry point
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The one call a crate's `build.rs` makes: expand its authored source
-//! directory (Factory-language files plus any assets beside them) into
-//! `$OUT_DIR/Factory/`, report the authored directory and any provider watch
-//! paths to Cargo, and return a summary of what changed.
+//! - One call MUST expand a crate's authored source directory into
+//!   `$OUT_DIR/Factory/`, report the authored directory and provider watch
+//!   paths to Cargo, and return a summary of changes.
+//! - An expansion failure MUST return the authored path; a provider error MUST
+//!   return the key name; a missing authored directory MUST yield an empty
+//!   summary, not an error.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Cargo already runs build scripts before compilation and rust-analyzer runs
-//! them too. Generating into `OUT_DIR` therefore needs no separate `Expand`
-//! command: editing an authored file triggers the build script, ordinary Rust
-//! lands in `OUT_DIR/Factory/`, and the crate root includes it with
-//! `include!(concat!(env!("OUT_DIR"), "/Factory/Library.rs"))`.
-//!
-//! ## What it refuses
-//!
-//! - An expansion failure: returned with the authored path.
-//! - A provider error: returned with the key name.
-//! - A missing authored directory: an empty summary, not an error.
+//! - Cargo runs build scripts before compilation; ordinary Rust lands in
+//!   `OUT_DIR/Factory/`.
+//! - No separate `Expand` command.
 
 use std::path::Path;
 

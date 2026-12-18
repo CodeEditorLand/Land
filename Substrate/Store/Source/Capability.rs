@@ -1,26 +1,18 @@
 //! # Store::Capability: what a composition can provide, and whether it compiles in
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Capability` table: one authored row per capability - who provides it,
-//! whether absence means **compiled out** (`Compiled: true`) or only
-//! runtime-gated, the cfg feature name, and the tokens (strings/symbols) that
-//! must not appear in a binary where the capability is absent.
+//! - `Capability` rows MUST record provider, `Compiled` (absence compiled out
+//!   vs runtime-gated), cfg feature name, and forbidden tokens.
+//! - Rows MUST be declared through `Family!` (`Projection: "capabilities"`); a
+//!   capability without id or provider, or `Compiled: true` without a feature,
+//!   MUST be refused.
 //!
-//! Declared through `Family!` (with `Projection: "capabilities"`).
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! A capability absent from a composition must be absent from the compiled
-//! artefact, not just skipped at runtime. The record is the constraint:
-//! generated cfg flags, per-capability route tables and the expected compile
-//! manifest all derive from it.
-//!
-//! ## What it refuses
-//!
-//! - A capability without an id or a provider: refused at write.
-//! - `Compiled: true` without a feature: a capability that cannot be cfg-gated
-//!   is refused rather than silently runtime-gated.
+//! - A capability absent from a composition MUST be absent from the compiled
+//!   artefact, not skipped at runtime.
+//! - Generated cfg flags, route tables and compile manifest derive from it.
 
 Family! {
 

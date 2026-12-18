@@ -1,17 +1,17 @@
 //! # Store::Decision: the record of a deliberate waiver, stub, refusal or mapping
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Decision` rows: `{ Id, Subject, Kind, Why, Gate }` - one row per explicit
-//! decision about a subject (a requirement, a hole, a boundary): a `Waiver`, a
-//! `Stub`, a `Refusal`, or a `Mapping`, with the reason and the gate that
-//! enforces it.
+//! - `Decision` rows `{ Id, Subject, Kind, Why, Gate }` MUST record one
+//!   explicit decision (`Waiver`, `Stub`, `Refusal`, `Mapping`) with reason and
+//!   enforcing gate.
+//! - Rows MUST be declared through `Family!` (`Projection: "decisions"`); a
+//!   decision without id, subject, kind, reason or gate MUST be refused.
 //!
-//! Declared through `Family!` (`Projection: "decisions"`).
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A decision without an id, subject, kind, reason or gate.
+//! - One row per deliberate decision; no silent waiver.
+//! - Declaration only.
 
 Family! {
 

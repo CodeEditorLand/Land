@@ -1,23 +1,17 @@
 //! # Connective::Build: the build-script shim as data
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The pure half of the build backplane: a `Build` record of
-//! `rerun-if-changed` paths, `rerun-if-env-changed` names, `rustc-env` pairs,
-//! `rustc-cfg` flags, `rustc-check-cfg` names and `cargo:warning` messages,
-//! plus `Lines` which renders the exact Cargo directives a build script
-//! prints and `Emit` which validates and prints them.
+//! - `Build` MUST hold `rerun-if-changed` paths, `rerun-if-env-changed` names,
+//!   `rustc-env` pairs, `rustc-cfg` flags, `rustc-check-cfg` names and
+//!   `cargo:warning` messages; `Lines` MUST be the only renderer of Cargo
+//!   directives; `Emit` MUST validate and print.
+//! - A direct `println!` in a build script MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Nine `Configuration/Build.rs` scripts repeat the same forty-odd
-//! `println!("cargo:...")` calls. Collecting them in one data record lets a
-//! build script become a declaration and lets the manifest record the same
-//! inputs the build actually watched.
-//!
-//! ## What it refuses
-//!
-//! - A direct `println!` in a build script: `Lines` is the only renderer.
+//! - Pure half of the build backplane; a build script becomes a declaration.
+//! - No hand-printed Cargo directives.
 //! - A hidden input: every watched path, env and cfg is in the record.
 //! - A filesystem or environment read: the caller supplies the values.
 

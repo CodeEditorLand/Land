@@ -84,12 +84,19 @@ macro_rules! Projection {
 /// The banner every generated model file carries.
 pub use ::Projective::Render::{
 	Cell,
+
 	Cell_Of,
+
 	Column,
+
 	Mark,
+
 	Plan,
+
 	Render,
+
 	Render_Cells,
+
 	Table,
 };
 

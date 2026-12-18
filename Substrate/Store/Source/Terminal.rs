@@ -1,25 +1,19 @@
 //! # Store::Terminal: every place the process can end, modelled as a fact
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Terminal` rows: `{ Id, Owner, Kind, Trigger, Code, Cleanup, Gate }`. One
-//! row per exit boundary in Mountain, Cocoon and SideCar; `Trigger` is the
-//! `path:line` of the call site, `Cleanup` the ordered steps the funnel runs.
+//! - `Terminal` rows `{ Id, Owner, Kind, Trigger, Code, Cleanup, Gate }` MUST
+//!   record one exit boundary; `Trigger` is the call-site `path:line`;
+//!   `Cleanup` is the ordered funnel steps; rows MUST be declared through
+//!   `Family!`.
+//! - A terminal without owner, kind, trigger or gate, or an empty cleanup step,
+//!   MUST be refused.
 //!
-//! Declared through `Family!`: the struct, key, table read/write, validation
-//! and `Terminal_Consistent` check all come from the one declaration below.
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! Exits were scattered across `app_handle.exit`, `std::process::exit`,
-//! `process.exit` and `expect("FATAL")`. Modelling them makes the set closed:
-//! `Every_Exit_Is_Modelled` refuses an unmodelled call site, and one funnel
-//! (`Exit::Fn`) runs the declared cleanup.
-//!
-//! ## What it refuses
-//!
-//! - A terminal without an owner, kind, trigger or gate.
-//! - A cleanup step that is empty.
+//! - `Every_Exit_Is_Modelled` refuses an unmodelled call site; one funnel
+//!   (`Exit::Fn`) runs cleanup.
+//! - Declaration only; `Terminal_Consistent` gates it.
 
 Family! {
 
@@ -178,39 +172,6 @@ fn Defaults_Decl() -> Vec<Type> {
 			 LifecycleRequestShutdown.rs:16",
 			"0",
 			Steps,
-		),
-		Row(
-			"HardKillCocoon",
-			"Mountain",
-			"Signal",
-			"Element/Mountain/Configuration/Source/ProcessManagement/\
-			 CocoonManagement/HardKillCocoon.rs:41",
-			"SIGKILL",
-			&[],
-		),
-		Row(
-			"CocoonExit0",
-			"Cocoon",
-			"ExitCode",
-			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts:554",
-			"0",
-			&[],
-		),
-		Row(
-			"CocoonFatal1",
-			"Cocoon",
-			"ExitCode",
-			"Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts:588",
-			"1",
-			&[],
-		),
-		Row(
-			"CocoonBootstrapFatal",
-			"Cocoon",
-			"ExitCode",
-			"Element/Cocoon/Source/Service/Effect/Bootstrap.ts:537",
-			"1",
-			&[],
 		),
 		Row(
 			"SidecarFatal",

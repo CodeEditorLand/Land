@@ -1,26 +1,19 @@
 //! # Store::Tree: the source tree a capability owns
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Tree` rows: `{ Id, Prefixes, Element, Services, Channels, Proxies, Schemas,
-//! Commands, Conditions, Events, StateFamilies, Keybindings, ExtensionPoints,
-//! Menus }` - one row per VSCode source area, derived by grouping the `Module`
-//! column of the source facts on the path convention. A tree is the unit a
-//! capability owns: its prefixes, the Element that provides it, and how many
-//! fact rows each kind contributed.
+//! - `Tree` rows MUST record one VSCode source area derived by grouping
+//!   source-fact modules on path convention: prefixes, providing Element and
+//!   counts per fact kind.
+//! - Rows MUST be declared through `Family!` (`Projection: "trees"`); a tree
+//!   without id or prefix MUST be refused at write.
 //!
-//! Declared through `Family!` (`Projection: "trees"`).
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The capability set was hand-picked; the source already says which modules
-//! form one feature. Grouping the facts by their module prefix derives the
-//! ownership edge (`Tree` -> `Capability` -> `Subscription` -> `Rail` ->
-//! `Manifest`) from what Rest already recorded.
-//!
-//! ## What it refuses
-//!
-//! - A tree without an id or a prefix: refused at write.
+//! - The source says which modules form one feature; no hand-picked capability
+//!   set.
+//! - Derives the ownership edge `Tree -> Capability -> Subscription -> Rail ->
+//!   Manifest`.
 
 use std::collections::BTreeSet;
 
@@ -118,7 +111,7 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 				Some((
 					String::from("api"),
 					String::from("vs/workbench/api"),
-					String::from("Cocoon"),
+					String::from("Rest"),
 				))
 			} else {
 				None

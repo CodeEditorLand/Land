@@ -1,30 +1,20 @@
 //! # Store::Connection: declared edges between reducers
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Connection` rows: `{ Id, From, To, Kind, Order }` - one record per
-//! declared reducer-to-reducer edge. `Kind` is `Compose` (From calls To in the
-//! same transaction), `After` or `Before` (sequencing relative to From), or
-//! `Order` (a derived ordering edge folded from the reducer graph: it carries
-//! no dispatch, the cascade already orders by `Reads`/`Writes`).
-//! `Edges(Store, From)` returns the outgoing edges ordered by `Order` then
-//! `Id`.
+//! - `Connection` rows `{ Id, From, To, Kind, Order }` MUST record one
+//!   reducer-to-reducer edge; `Kind` is `Compose`, `After`, `Before` or
+//!   `Order`; `Edges(Store, From)` MUST return outgoing edges ordered by
+//!   `Order` then `Id`.
+//! - A connection without id, source or target, an unknown kind, or a self-edge
+//!   (`From == To`) MUST be refused at write.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A reducer calling another reducer is code-level composition and needs no
-//! row; but a pipeline that must be inspected, generated or replayed (the
-//! `Procedure` hook sequences, the `Cascade` order) needs the link to be data.
-//! `Hook` is table -> reducer, `Schedule` is time -> reducer, `Connection` is
-//! reducer -> reducer. The edges are written by `Connection::Write` (or a
-//! `Connection::Derive` reducer) and read by `Cascade`, checks and the Console.
-//!
-//! ## What it refuses
-//!
-//! - A connection without an id, a source or a target: refused at write.
-//! - A kind other than `Compose` / `After` / `Before` / `Order`: refused at
-//!   write.
-//! - A self-edge (`From == To`): refused at write.
+//! - `Hook` is table -> reducer, `Schedule` time -> reducer, `Connection`
+//!   reducer -> reducer.
+//! - Written by `Connection::Write` or `Connection::Derive`, read by `Cascade`,
+//!   checks and Console.
 
 Family! {
 

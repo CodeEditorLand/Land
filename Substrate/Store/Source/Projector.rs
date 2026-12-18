@@ -1,24 +1,18 @@
 //! # Store::Projector: render one Element's Model projections from the store
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The projector discovers what is on disk and renders it from the store: the
-//! Element directories under `Element/` plus `Substrate/Store`, and inside each
-//! one the `Model/*.md` files that already exist. The file stem selects the
-//! recipe (`Commands.md` -> Routes, `Services.md` -> Services, ...); one
-//! uniform `Render` drives the available `Model::*` renderers.
+//! - The projector MUST discover Element directories under `Element/` plus
+//!   `Substrate/Store` and their existing `Model/*.md`, selecting the recipe by
+//!   file stem and driving the uniform `Render`.
+//! - A `Model/*.md` whose stem names no recipe MUST be named, never silently
+//!   skipped; a write failure MUST be returned, never swallowed.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The table of Elements and projections was hand-written (`Projections! {
-//! "Mountain" => ... }`). Now the layout itself is the table: add an Element
-//! directory or a `Model/*.md` file and the projector sees it; nothing lists
-//! names by hand.
-//!
-//! ## What it refuses
-//!
-//! - A `Model/*.md` whose stem names no recipe: named, never silently skipped.
-//! - A write failure: returned, never swallowed.
+//! - The layout itself is the table; adding an Element directory or model file
+//!   needs no hand-written list.
+//! - No `Projections!` name table.
 
 use std::path::{Path, PathBuf};
 

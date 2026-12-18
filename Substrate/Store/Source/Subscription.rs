@@ -1,24 +1,19 @@
 //! # Store::Subscription: who listens to a rail
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Subscription` rows: `{ Id, Rail, Consumer, Detail }` - a declared
-//! subscriber to a rail stop. `Consumer: Cfg` means `Detail` is the cfg flag
-//! (`land_cap_command_relay`) emitted when the rail is `On`; other consumers
-//! are `Projection`, `Gate`, `Build`, `Agent`.
+//! - `Subscription` rows `{ Id, Rail, Consumer, Detail }` MUST declare one rail
+//!   subscriber; `Consumer` is `Cfg`, `Projection`, `Gate`, `Build` or `Agent`;
+//!   a `Cfg` row's `Detail` is the cfg flag.
+//! - Rows MUST be declared through `Family!` (`Projection: "subscriptions"`); a
+//!   subscription without rail or consumer, or a `Cfg` subscription without a
+//!   flag name, MUST be refused at write.
 //!
-//! Declared through `Family!` (`Projection: "subscriptions"`).
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The cfg flag is not a special case: it is a subscriber like any other. The
-//! build script, the emulator, projections and gates all read the same rails
-//! and the same subscription rows, so they cannot disagree about what is on.
-//!
-//! ## What it refuses
-//!
-//! - A subscription without a rail or consumer: refused at write.
-//! - A `Cfg` subscription without a flag name: refused at write.
+//! - The cfg flag is a subscriber like any other; build, emulator, projections
+//!   and gates read the same rails.
+//! - No special-case cfg path.
 
 Family! {
 

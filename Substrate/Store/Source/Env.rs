@@ -1,20 +1,19 @@
 //! # Store::Env: the keys the `.env.Land*` profiles declare, and who reads them
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Env` rows: `{ Key, Profiles, Value, Reader, Verdict }` - one row per key
-//! declared in any `.env.Land*` file at the Land root, listing the profiles
-//! (file names) that declare it, the value from the primary `.env.Land` (or
-//! the first profile that sets one), the first source file that reads the key
-//! (`Reader`, repo-relative), and the verdict: `Read` when a reader exists,
-//! `Orphan` when none does.
+//! - `Env` rows `{ Key, Profiles, Value, Reader, Verdict }` MUST record one key
+//!   per `.env.Land*` file, profiles, primary value, first reader and verdict
+//!   (`Read`/`Orphan`).
+//! - Rows MUST be declared through `Family!` (`Key_Mode: Summary`);
+//!   `Derive(Root)` MUST read profile files and walk source once for readers; a
+//!   key without name or declaring profile MUST be refused.
 //!
-//! Declared through `Family!` (`Key_Mode: Summary`); `Derive(Root)` reads the
-//! profile files and walks the Element/Shared source once for readers.
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A key without a name or without a profile that declares it.
+//! - Authored `.env.Land*` stays the input; the store answers who reads each
+//!   key.
+//! - No hand-written env list.
 
 Family! {
 

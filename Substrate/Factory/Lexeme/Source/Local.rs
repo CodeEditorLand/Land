@@ -1,22 +1,17 @@
 //! # Lexeme::Local: generic local-lexeme expansion
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Local!(V, Alias_Text(...))` reads the calling crate's `L! { local V ... }`
-//! block, compiles it with `Lexical`, and expands the call through the same
-//! `Table::Expand` engine as `T!`, stamping template tokens with the call-site
-//! shape-name span.
+//! - `Local!(V, Alias_Text(...))` MUST read the calling crate's `L! { local V
+//!   ... }`, compile with `Lexical`, and expand through `Table::Expand`
+//!   stamping call-site shape-name span.
+//! - A call not `Name(Arg, ...)` or pipe, a local lexicon without matching
+//!   `local <Name>`, or unknown shape/atom/arity/pipe MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! One generic proc macro serves every local lexicon name; `L!` emits the
-//! forwarding `macro_rules!` wrapper automatically.
-//!
-//! ## What it refuses
-//!
-//! - A call that is not `Name(Arg, ...)` or a pipe.
-//! - A local lexicon file with no matching `local <Name>` block.
-//! - Any unknown shape/atom, wrong arity or malformed pipe from Lexical.
+//! - One generic proc macro serves every local lexicon name.
+//! - `L!` emits the forwarding wrapper automatically.
 
 use std::{cell::RefCell, collections::HashMap, path::Path, rc::Rc};
 

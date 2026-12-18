@@ -1,25 +1,17 @@
 //! # Connective::Regime: typed regime tokens from the declared axes
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The declared regime axes (`Product`, `TierSchemeAssets`, `TierIPC`,
-//! `Compiler`, `Profile`) and their tokens, generated from one `Regime!`
-//! invocation: one module per axis with `ALL`, a `Contains` probe and one
-//! `pub const` per token, plus `Axes()`, `Known` and `Check` for a token list.
+//! - One `Regime!` invocation MUST generate one module per axis (`Product`,
+//!   `TierSchemeAssets`, `TierIPC`, `Compiler`, `Profile`) with `ALL`,
+//!   `Contains`, one `pub const` per token, plus `Axes()`, `Known` and `Check`.
+//! - A token not `Axis=Value`, an axis/value outside the table, or a
+//!   hand-written token list MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A workaround row names the regimes it is active in, and a witness probes
-//! one of them. Those names were free strings in code and in `.env.Land*`
-//! files; `Regime!` gives them one typed declaration so a misspelt axis or
-//! token is refused by `Check` instead of silently matching nothing.
-//!
-//! ## What it refuses
-//!
-//! - A token that is not `Axis=Value`.
-//! - An axis or value outside the declared table.
-//! - A hand-written token list at a call site: callers name
-//!   `Regime::TierIPC::Node`, never a bare string.
+//! - Callers name `Regime::TierIPC::Node`, never a bare string.
+//! - One typed declaration; no free-string regimes.
 
 /// Declare the regime axes and their tokens: one module per axis, `Axes()`,
 /// `Known` and `Check` in the invoking module.

@@ -1,24 +1,17 @@
 //! # Lexeme::Compile: compile the shared lexicon once per thread
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Compiles the shared `Factory/Source/Definition.rs` block through
-//! `Factory::Global::Compile()` and caches the folded table in a thread-local
-//! `Rc`, stripped of invocation spans (`Table::Neutral`).
+//! - The shared `Factory/Source/Definition.rs` block MUST compile through
+//!   `Factory::Global::Compile()` and cache the folded table in a thread-local
+//!   `Rc` stripped of invocation spans (`Table::Neutral`).
+//! - A definition that does not compile MUST return `Err(String)` and be
+//!   rendered by `Error::Fn` as `compile_error!`.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Every `T!`, `reference!` and `Local!` call needs the same folded table.
-//! Compiling the `L!` block from source on every invocation made the whole
-//! Element fleet pay the parse + fold cost per macro call. Caching the table
-//! with call-site spans keeps it valid across invocations (the rustc
-//! use-after-free ICE came from spans owned by an earlier invocation), and
-//! `Expand` stamps every template token with the call-site span at expansion.
-//!
-//! ## What it refuses
-//!
-//! A definition that does not compile is returned as `Err(String)` and
-//! rendered by `Error::Fn` as `compile_error!`.
+//! - `Expand` stamps every template token with call-site span at expansion.
+//! - One table per thread; no per-call recompile.
 
 use std::{cell::RefCell, rc::Rc};
 

@@ -1,23 +1,16 @@
 //! # Query::Artefact: the published artefacts, as tracked queries
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Two tracked functions over a capture: every artefact in key order, and one
-//! artefact by element and kind.
+//! - `All` MUST sort captured artefacts by `(Element, Kind)` once; the
+//!   by-element-and-kind query MUST answer from the same capture.
+//! - A second order or a re-shaped key MUST be refused: the row is
+//!   `Publish::Published`.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! `Ask` re-sorted the rows on every call. The rows are a value and the answer
-//! is a function of that value, so the question belongs in the graph: the
-//! capture is the input, the answers are memoised against it, and a second
-//! question over the same capture does no work.
-//!
-//! ## What it refuses
-//!
-//! - A second order: `All` sorts by `(Element, Kind)` once, so every caller
-//!   sees the same order without sorting again.
-//! - A second key: the row is `Publish::Published`, the store's own record,
-//!   never a re-shaped copy.
+//! - The capture is the input; answers are memoised against it.
+//! - No sorting per caller.
 
 use crate::Publish::Published;
 

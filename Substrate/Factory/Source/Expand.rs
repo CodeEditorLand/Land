@@ -1,23 +1,17 @@
 //! # Factory::Expand: authored token stream to expanded token stream
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Lexes one authored Rust source string with `proc_macro2`, replaces every
-//! lexeme macro call (`T!`, local lexemes, `Factory::T!`, ...) with the tokens
-//! its lexicon expands to, resolves `Bind("key")` through a `Provider`, and
-//! renders the result.
+//! - One authored Rust source string MUST lex with `proc_macro2`, replace every
+//!   lexeme macro call with its expansion, resolve `Bind("key")` through a
+//!   `Provider`, and render.
+//! - Source that cannot be lexed, an unknown shape/atom, wrong arity or
+//!   malformed pipe MUST be refused with path/message.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The proc-macro face and the optional build-time emitter share one expander.
-//! It needs no syntax tree: a lexeme call is a token sequence, and the
-//! expansion is another token sequence.
-//!
-//! ## What it refuses
-//!
-//! - Source that cannot be lexed: returned with the path.
-//! - An unknown shape or atom, wrong arity, or malformed pipe: returned with
-//!   the path and the lexicon's message.
+//! - Proc-macro face and build-time emitter share one expander; no syntax tree.
+//! - Lexeme call and expansion are token sequences.
 //! - A `Bind` without a provider value: refused by key.
 
 use bbtree::unsync::BBTreeMap;

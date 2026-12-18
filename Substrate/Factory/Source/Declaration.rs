@@ -1,23 +1,16 @@
 //! # Factory::Declaration: generic authored declarations
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Parses `Declare! { Kind Name { Field: value, ... } }` blocks out of a
-//! source string into owned `Declaration` records. Kinds and field names are
-//! open: the consumer decides what they mean.
+//! - `Declare! { Kind Name { Field: value, ... } }` MUST parse into owned
+//!   `Declaration` records; kinds and field names stay open.
+//! - A block not `Kind Name { ... }` MUST be refused with the expected shape; a
+//!   field not `Name: value` MUST be refused with its position.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A program written in Factory should be able to state structured
-//! declarations (an item, a flag, a binding, a table, any consumer-defined
-//! kind) without Factory knowing any of those domain words. The declaration
-//! layer is pure data; a provider or build adapter maps the records to the
-//! consumer's own model.
-//!
-//! ## What it refuses
-//!
-//! - A block that is not `Kind Name { ... }`: refused with the expected shape.
-//! - A field that is not `Name: value`: refused with the field position.
+//! - Pure data; no domain words known here.
+//! - A provider or build adapter maps records to the consumer model.
 //! - Source that cannot be lexed as Rust tokens: returned with the lexer's
 //!   message.
 

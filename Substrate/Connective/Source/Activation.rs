@@ -1,23 +1,16 @@
 //! # Connective::Activation: cues, guards, invocations and receipts
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The pure activation vocabulary: four machines, the states each may occupy,
-//! a `Cue` that requests, a `Guard` that decides, an `Activation` that records
-//! why a cell is active, an `Invocation` attempt and a `Receipt` that proves
-//! the outcome.
+//! - Four machines MUST cover the activation vocabulary: `Cue`, `Guard`,
+//!   `Activation`, `Invocation`, `Receipt`; an `Activation` MUST carry a
+//!   `Reason`.
+//! - An illegal transition MUST be refused, returning the refused edge.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Activation is currently a boolean flag inside each Element; an excluded
-//! cell, a blocked cell and a reused cell are indistinguishable. One small
-//! state machine and one receipt shape make activation explainable and give
-//! the build and runtime the same evidence.
-//!
-//! ## What it refuses
-//!
-//! - An illegal transition: `Transition` returns the refused edge.
-//! - An unexplained activation: every `Activation` carries a `Reason`.
+//! - One small state machine and one receipt shape shared by build and runtime.
+//! - No boolean activation flag inside an Element.
 //! - A receipt without an outcome: `Receipt` requires `Outcome`.
 //! - A runtime registry: these are plain values, not a global dispatcher.
 

@@ -1,23 +1,18 @@
 //! # Store::Condition: the host conditions the source asks about, in the store
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Condition` table: one record per platform/host condition site in the
-//! pinned upstream source - `isWindows`, `isMacintosh`, `isLinux`, `isWeb`,
-//! `isNative` and `process.platform` - with its module, line, file digest and
-//! side.
+//! - `Condition` rows MUST record one platform/host condition site
+//!   (`isWindows`, `isMacintosh`, `isLinux`, `isWeb`, `isNative`,
+//!   `process.platform`) with module, line, file digest and side.
+//! - A condition without kind or module MUST be refused at derivation; a row
+//!   that does not decode MUST be reported with its key, never skipped.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A variant build (`Product=Headless`, `Host=macOS`, ...) may only keep what
-//! its host can reach; the condition sites are the evidence for what is
-//! reachable and what is pruned, and an unresolved dynamic condition becomes a
-//! refusal, never a guess.
-//!
-//! ## What it refuses
-//!
-//! - A condition without a kind or module: refused at derivation.
-//! - A row that does not decode: reported with its key, never skipped.
+//! - Sites are evidence for reachability and pruning; an unresolved dynamic
+//!   condition is a refusal, never a guess.
+//! - Derived from source; no hand-written condition list.
 
 use std::path::Path;
 

@@ -1,25 +1,18 @@
 //! # Registry: the settled table machinery shared by every build script
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The machinery that turns store rows into `Generated/<Family>.rs` templates:
-//! `Write`, the `Emit_Registry!` / `Render_Registry!` / `Table!` macros, the
-//! `Registry_Render` / `Registry_Spec` types, `Write_Target`, and the
-//! `Settle` fold/expand/fold loop. `Constructive::Emit` declares the table list
-//! and re-exports `Settle_Registries` at its old path.
+//! - `Write`, `Emit_Registry!`, `Render_Registry!`, `Table!`,
+//!   `Registry_Render`, `Registry_Spec`, `Write_Target` and `Settle` MUST turn
+//!   store rows into `Generated/<Family>.rs` templates; `Constructive::Emit`
+//!   MUST re-export `Settle_Registries`.
+//! - A registry set not settling in eight passes MUST be refused by name; a
+//!   missing `OUT_DIR` MUST be refused where the expanded form is written.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The macros and the settlement loop lived in `Emit.rs` beside the
-//! Element-specific emitters, so adding a family and changing the loop read as
-//! one file. They are one mechanism; a second build script that wants the same
-//! machinery imports this module instead of copying the loop.
-//!
-//! ## What it refuses
-//!
-//! - A registry set that does not settle in eight passes: refused by name.
-//! - A missing `OUT_DIR`: the expanded form is written to `Target`, so the
-//!   variable is required there.
+//! - One mechanism shared by build scripts; no copied loop.
+//! - No family-specific logic in the loop.
 
 use std::path::Path;
 

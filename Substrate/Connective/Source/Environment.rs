@@ -1,25 +1,18 @@
 //! # Connective::Environment: one reader for `.env.Land*`
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The build-script half that discovers the Land root, merges the `.env.Land*`
-//! files in the documented order, parses their key/value lines, pre-warms the
-//! discovered keys into `cargo:rustc-env` and renders the generated
-//! `Environment.rs` module. Every build script reads the same files through
-//! this one module instead of carrying its own copy of the discovery order.
+//! - The reader MUST discover the Land root, merge `.env.Land*` in documented
+//!   order, parse key/value lines, pre-warm keys into `cargo:rustc-env` and
+//!   render the generated `Environment.rs` module.
+//! - A hardcoded key list MUST be refused; keys come from files and caller; a
+//!   missing root MUST fall back to caller environment with no watches.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The env-file order (root, production root, six domain overlays, production
-//! siblings, arbitrary overlays, caller environment) and the shell unquoting
-//! rules are the same for every Element. One reader keeps them in one place
-//! and lets a new `Tier*`, `Product*` or sentinel key be discovered rather
-//! than listed.
-//!
-//! ## What it refuses
-//!
-//! - A hardcoded key list: keys come from the files and the caller.
-//! - A missing root: falls back to the caller environment with no watches.
+//! - One reader keeps the env-file order and shell unquoting rules for every
+//!   Element.
+//! - No per-build-script copy of the discovery order.
 
 use std::{
 	collections::{BTreeMap, BTreeSet},

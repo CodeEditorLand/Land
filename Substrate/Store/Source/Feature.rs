@@ -190,7 +190,7 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 		let (Type, Element) = match Found {
 			Some(One) => {
 				let Element = if One.Module.starts_with("vs/workbench/api") {
-					"Cocoon"
+					"Rest"
 				} else if One.Module.starts_with("vs/workbench") {
 					"Sky"
 				} else if One.Module.starts_with("vs/platform") {
