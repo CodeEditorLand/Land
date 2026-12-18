@@ -1,16 +1,14 @@
 //! # Store::Menu: registered menu items
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Menu` rows: `{ Command, Group, When, Module, Line }` - one row per menu
-//! item a module appends, naming the command, the group, the when-clause and
-//! the declaration site.
+//! - `Menu` rows `{ Command, Group, When, Module, Line }` MUST record one menu item per module append, naming command, group, when-clause and declaration site.
+//! - Rows MUST be declared through `Family!` (`Projection: "menus"`, `Key_Mode: Summary`); a menu item without a command MUST be refused.
 //!
-//! Declared through `Family!` (`Projection: "menus"`, `Key_Mode: Summary`).
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A menu item without a command.
+//! - Declaration only; the producer supplies the rows.
+//! - No second menu list.
 
 Family! {
 

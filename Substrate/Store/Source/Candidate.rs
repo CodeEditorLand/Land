@@ -1,26 +1,15 @@
 //! # Store::Candidate: a proposal awaiting admission
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Candidate` rows: `{ Id, Subject, Kind, Phase, Score, Why, Evidence, Gate,
-//! Status, Tool, Input, Output }` - a proposal produced by mining or review.
-//! `Status: Proposed | Admitted | Refused | Retired`. The product reads only
-//! `Admitted`; a proposal without evidence or a gate is refused at write.
+//! - `Candidate` rows `{ Id, Subject, Kind, Phase, Score, Why, Evidence, Gate, Status, Tool, Input, Output }` MUST record one proposal; `Status` is `Proposed | Admitted | Refused | Retired`.
+//! - The product MUST read only `Admitted`; a proposal without evidence or a gate MUST be refused at write.
+//! - A status outside the four MUST be refused; an admitted candidate without provenance MUST be refused by `Candidate_Admitted_Has_Digests`.
 //!
-//! Declared through `Family!` (`Projection: "candidates"`).
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The row shape, table and projection are declared once here; `Family!`
-//! derives the typed read/write surface, and the status transition is one
-//! owner (`Candidate` rows are moved only through it).
-//!
-//! ## What it refuses
-//!
-//! - A status outside `Proposed | Admitted | Refused | Retired`: refused at
-//!   write.
-//! - An admitted candidate without provenance: refused by
-//!   `Candidate_Admitted_Has_Digests`.
+//! - Rows are moved only through the one status owner.
+//! - Declaration only; `Family!` derives the typed surface (`Projection: "candidates"`).
 
 Family! {
 

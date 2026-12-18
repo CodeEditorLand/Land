@@ -1,22 +1,15 @@
 //! # Store::Probe: a telemetry point a rail turns on or off
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Probe` rows: `{ Id, Template, Point, Tag, Rail }` - one observation point
-//! (`performance.mark`, a dev log, a span) inside a control-flow template,
-//! gated by a rail. `Tag` is derived from the template and point, never
-//! concatenated at the call site.
+//! - `Probe` rows `{ Id, Template, Point, Tag, Rail }` MUST record one observation point inside a control-flow template, gated by a rail.
+//! - `Tag` MUST be derived from template and point, never concatenated at the call site.
+//! - A probe without an id, template, point, tag or rail MUST be refused.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Telemetry points used to be `performance.mark("..." + Phase + ":sent")`
-//! branches inside emitted code. As rows, the projection emits a mark only
-//! when its rail is `On`, and a build with telemetry off carries neither the
-//! mark nor its tag string; `No_Branch_In_Output` and the manifest prove it.
-//!
-//! ## What it refuses
-//!
-//! - A probe without an id, template, point, tag or rail.
+//! - Projection emits a mark only when its rail is `On`; telemetry-off builds carry neither mark nor tag string.
+//! - No branch in emitted output.
 
 Family! {
 

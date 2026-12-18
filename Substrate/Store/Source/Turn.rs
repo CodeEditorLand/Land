@@ -1,23 +1,15 @@
 //! # Store::Turn: one recorded Console turn
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Turn` rows: `{ Session, Seq, Side, Form, Args, Input_Digest, Output_Digest,
-//! Output, Wrote, Verdict }` - one prompt answered by a Console. `Side: Model |
-//! Live` separates a replayable model turn from a live-process observation;
-//! the digests make a replay comparable.
+//! - `Turn` rows `{ Session, Seq, Side, Form, Args, Input_Digest, Output_Digest, Output, Wrote, Verdict }` MUST record one prompt answered by a Console.
+//! - `Side: Model | Live` MUST separate a replayable model turn from a live-process observation; digests MUST make replay comparable.
+//! - Rows MUST be declared through `Family!` (`Projection: "turns"`); a row not matching declared fields MUST be refused at write.
 //!
-//! Declared through `Family!` (`Projection: "turns"`).
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The row shape, table and projection are declared once here; `Family!`
-//! derives the typed read/write surface so no caller re-declares them.
-//!
-//! ## What it refuses
-//!
-//! - A row that does not match the declared fields: refused at write by the
-//!   generated `Family!` surface.
+//! - Declaration only; `Family!` derives the typed read/write surface.
+//! - No caller re-declares the row shape, table or projection.
 
 Family! {
 

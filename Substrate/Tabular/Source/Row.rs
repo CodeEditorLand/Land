@@ -71,5 +71,11 @@ pub fn Parse<T, F>(
 where
 	T: Send,
 	F: Fn(&str, &[u8]) -> Result<T, String> + Sync + Send, {
+	// A small table (rails, subscriptions, selections: tens of rows) parses
+	// faster inline than through a rayon dispatch.
+	if Row.len() < 128 {
+		return Row.iter().map(|(Key, Bytes)| Fault(Key, Bytes)).collect();
+	}
+
 	Row.into_par_iter().map(|(Key, Bytes)| Fault(&Key, &Bytes)).collect()
 }

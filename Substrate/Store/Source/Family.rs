@@ -132,19 +132,9 @@ fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	let mut Seq:u64 = 1;
 
-	{
-		let mut Keys:Vec<String> = Vec::new();
-
-		for Each in S!(Try(Table.iter()))? {
-			let (Key, _) = S!(Try(Each))?;
-
-			Keys.push(Key.value().to_string());
-		}
-
-		if let Some(Last) = Keys.last() {
-			if let Ok(Prev) = Last.parse::<u64>() {
-				Seq = Prev + 1;
-			}
+	if let Some((Last, _)) = S!(Try(Table.last()))? {
+		if let Ok(Prev) = Last.value().parse::<u64>() {
+			Seq = Prev + 1;
 		}
 	}
 
@@ -166,16 +156,32 @@ fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	// The commitlog is written straight into its table (it cannot call
 	// `Write_Rows` from inside the commit path), so record its metadata and
-	// canonical digest here, in the same transaction.
-	let mut Rows:Vec<(String, Vec<u8>)> = Vec::new();
+	// canonical digest here, in the same transaction. The table iterates in
+	// key order already, so the digest is computed in one streaming pass
+	// instead of copying every row into memory.
+	let mut Hasher = {
+		use sha2::Digest as _;
+
+		sha2::Sha256::new()
+	};
 
 	for Each in S!(Try(Table.iter()))? {
 		let (Key, Value) = S!(Try(Each))?;
 
-		Rows.push((Key.value().to_string(), Value.value().to_vec()));
+		Hasher.update(Key.value().as_bytes());
+
+		Hasher.update([0u8]);
+
+		Hasher.update(Value.value());
+
+		Hasher.update([b'\n']);
 	}
 
-	let Table_Digest = Digest_Rows(Rows);
+	let Table_Digest = {
+		use sha2::Digest as _;
+
+		crate::Model::Hex(&Hasher.finalize())
+	};
 
 	let mut Meta = S!(Try(Write.open_table(crate::Table::Metadata)))?;
 
@@ -211,17 +217,7 @@ fn Clear_Events(Write:&redb::WriteTransaction) -> Result<(), String> {
 	for At in Events {
 		let mut Table = S!(Try(Write.open_table(At)))?;
 
-		let mut Keys:Vec<String> = Vec::new();
-
-		for Each in S!(Try(Table.iter()))? {
-			let (Key, _) = S!(Try(Each))?;
-
-			Keys.push(Key.value().to_string());
-		}
-
-		for One in Keys {
-			S!(Try(Table.remove(One.as_str())))?;
-		}
+		Table.retain(|_, _| false).map_err(|Problem| format!("{Problem}"))?;
 	}
 
 	Ok(())
@@ -310,8 +306,8 @@ pub fn Write_Rows<T:Serialize>(
 
 	// Two rows with the same key would silently overwrite one another: refused
 	// before the write transaction opens.
-	let mut Seen:std::collections::BTreeSet<String> =
-		std::collections::BTreeSet::new();
+	let mut Seen:bbtree::unsync::BBTreeSet<String> =
+		bbtree::unsync::BBTreeSet::new();
 
 	for Each in Rows {
 		let At = Key(Each);
@@ -336,7 +332,7 @@ pub fn Write_Rows<T:Serialize>(
 		// delete: the net removed set excludes the keys the write adds.
 		let Removed:Vec<String> = Removed_Raw
 			.into_iter()
-			.filter(|One| !Added.contains(One))
+			.filter(|One| !Seen.contains(One))
 			.collect();
 
 		// The write set entry is `Name:Count` plus the added and removed keys
@@ -403,7 +399,7 @@ fn Write_Active<T:Serialize>(
 			// `Scope` names a field whose value is the key's first segment:
 			// only rows owned by the incoming rows' scopes are replaced, the
 			// other scopes in the same table survive.
-			let Owners:Option<std::collections::BTreeSet<String>> = Scope
+			let Owners:Option<bbtree::unsync::BBTreeSet<String>> = Scope
 				.map(|Scope| Rows.iter().map(|Each| Scope(Each)).collect());
 
 			for One in Keys {
@@ -421,10 +417,18 @@ fn Write_Active<T:Serialize>(
 			}
 		}
 
+		// Serialize each row once: the bytes go to the table and, for a
+		// replacing write, straight into the digest input.
+		let mut Encoded:Vec<(String, Vec<u8>)> = Vec::with_capacity(Rows.len());
+
 		for Each in Rows {
+			let Row_Key = Key(Each);
+
 			let Bytes = S!(Try(serde_json::to_vec(Each)))?;
 
-			S!(Try(Table.insert(Key(Each).as_str(), Bytes.as_slice())))?;
+			S!(Try(Table.insert(Row_Key.as_str(), Bytes.as_slice())))?;
+
+			Encoded.push((Row_Key, Bytes));
 		}
 
 		if let Some((Projection_Name, Schema)) = Projection {
@@ -441,37 +445,32 @@ fn Write_Active<T:Serialize>(
 			)))?;
 
 			// The family's canonical digest: SHA-256 over the table's rows
-			// sorted by key, each as `key \0 json \n` (read back from the open
-			// table so an appending write hashes the whole journal, not just
-			// the new rows).
-			let Digest_Input:Vec<(String, Vec<u8>)> = if Append
-				|| Scope.is_some()
-			{
-				// An appending or scoped write keeps other rows in the table:
-				// hash what the table holds after the write, not just the
-				// incoming rows.
-				let mut Out = Vec::new();
+			// sorted by key, each as `key \0 json \n`. An appending or
+			// scoped write hashes the open table in one streaming pass; a
+			// replacing write hashes the rows it already serialized.
+			let Digest = if Append || Scope.is_some() {
+				use sha2::Digest as _;
+
+				let mut Hasher = sha2::Sha256::new();
 
 				for Each in S!(Try(Table.iter()))? {
-					let (Key, Value) = S!(Try(Each))?;
+					let (RowKey, Value) = S!(Try(Each))?;
 
-					Out.push((Key.value().to_string(), Value.value().to_vec()));
+					Hasher.update(RowKey.value().as_bytes());
+
+					Hasher.update([0u8]);
+
+					Hasher.update(Value.value());
+
+					Hasher.update([b'\n']);
 				}
 
-				Out
+				crate::Model::Hex(&Hasher.finalize())
 			} else {
-				// A replacing write leaves the table equal to `Rows`.
-				Rows.iter()
-					.map(|Each| {
-						(
-							Key(Each),
-							S!(serde_json::to_vec(Each) |> Default),
-						)
-					})
-					.collect()
-			};
+				Encoded.sort_by(|A, B| A.0.cmp(&B.0));
 
-			let Digest = Digest_Rows(Digest_Input);
+				Digest_Rows(Encoded)
+			};
 
 			let Digest_Row = serde_json::json!({ "Digest": Digest });
 
@@ -542,7 +541,7 @@ pub fn Read_Rows<T:DeserializeOwned>(
 
 	At:TableDefinition<'static, &'static str, &'static [u8]>,
 
-	Key:impl Fn(&T) -> String,
+	_Key:impl Fn(&T) -> String,
 ) -> Result<Vec<T>, String> {
 	let mut Out:Vec<T> = Vec::new();
 
@@ -590,7 +589,10 @@ pub fn Read_Rows<T:DeserializeOwned>(
 		}
 	}
 
-	Out.sort_by(|A, B| Key(A).cmp(&Key(B)));
+	// Rows were written with `Key(row)` as the redb key, and redb iterates
+	// string keys in lexicographic order, so the result is already sorted by
+	// key. Sorting again recomputed and allocated two key strings per
+	// comparison.
 
 	Ok(Out)
 }

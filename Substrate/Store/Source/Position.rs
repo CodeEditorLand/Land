@@ -1,21 +1,15 @@
 //! # Store::Position: the derived position of each family (derived -> implemented)
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Position` rows: `{ Family, Discovered, Modelled, Generated, Implemented,
-//! Gap }`
-//! - one row per family: how many rows the source-derived facts hold
-//! (`Discovered`), how many are modelled/generated, how many are implemented by
-//! authored rows (routes for commands, capabilities for services, machines for
-//! machines), and the gap (`Discovered - Implemented`, saturating).
+//! - `Position` rows `{ Family, Discovered, Modelled, Generated, Implemented, Gap }` MUST hold one row per family; `Gap` is `Discovered - Implemented` saturating.
+//! - Rows MUST be declared through `Family!` (`Key_Mode: Summary`); `Derive` MUST compute them from source tables and `Position_Consistent` MUST gate the stored table.
+//! - A row whose `Gap` is not `Discovered - Implemented` MUST be refused.
 //!
-//! Declared through `Family!` (`Key_Mode: Summary`); `Derive` computes the rows
-//! from the source tables and `Position_Consistent` gates the stored table
-//! against it.
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A row whose `Gap` is not `Discovered - Implemented` (saturating).
+//! - Derived rows only; source tables are the authority.
+//! - No hand-maintained position rows.
 
 Family! {
 

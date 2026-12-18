@@ -1,27 +1,15 @@
 //! # Store::Lock: the sealed freeze set of one build variant
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Lock` rows: `{ Id, Variant, Count, Digest, Derivation }` - one record per
-//! frozen variant: how many `Freeze` rows it locked, the `Freeze::Set_Digest`
-//! of that set, and what produced the lock. `Validate` recomputes the count
-//! and the set digest from the store's `Freeze` rows, so a lock that no longer
-//! matches its variant's freezes is refused at write.
+//! - `Lock` rows `{ Id, Variant, Count, Digest, Derivation }` MUST record the freeze count and `Freeze::Set_Digest` for one variant.
+//! - `Validate` MUST recompute count and set digest from the store's `Freeze` rows and refuse a lock that no longer matches.
+//! - A lock without id, variant or digest MUST be refused; a count or digest mismatch MUST be refused by name.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A final build freezes a variant: product fields, folder names, platform
-//! detection and folded defines become constants. The `Freeze` rows hold the
-//! constants; the `Lock` row is the receipt that pins them (count + set
-//! digest). A consumer reads one row to know which variant is frozen and can
-//! verify the seal against the freezes; a build-twice check compares the
-//! digest; a lock that drifts from its freezes cannot be written.
-//!
-//! ## What it refuses
-//!
-//! - A lock without id, variant or digest: refused.
-//! - A count or digest that does not match the variant's current freezes:
-//!   refused by name (re-lock after changing a freeze).
+//! - The `Freeze` rows hold constants; the `Lock` row is the receipt pinning them.
+//! - Re-lock after changing a freeze; no silent drift.
 
 Family! {
 

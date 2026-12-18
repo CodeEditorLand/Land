@@ -1,25 +1,15 @@
 //! # Store::Tool: an admitted, reusable mining or review tool
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Tool` rows: `{ Id, Digest, Reads, Writes, Gate }` - a helper that was
-//! admitted as reusable: its content digest, the tables it reads and writes,
-//! and the gate that proved it replayable. A caller discovers admitted tools
-//! from this table instead of rewriting them.
+//! - `Tool` rows `{ Id, Digest, Reads, Writes, Gate }` MUST record content digest, tables read/written, and the replay gate.
+//! - Rows MUST be declared through `Family!` (`Projection: "tools"`); a row not matching the declared fields MUST be refused at write.
+//! - A tool without its gate proof MUST NOT be admitted or discovered as reusable.
 //!
-//! Declared through `Family!` (`Projection: "tools"`).
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The row shape, table and projection are declared once here; `Family!`
-//! derives the typed read/write surface so no caller re-declares them.
-//!
-//! ## What it refuses
-//!
-//! - A row that does not match the declared fields: refused at write by the
-//!   generated `Family!` surface.
-//! - A tool without its gate proof: not admitted, so no caller discovers it
-//!   as reusable.
+//! - Declaration only; `Family!` derives the typed read/write surface.
+//! - No caller re-declares the row shape, table or projection.
 
 Family! {
 

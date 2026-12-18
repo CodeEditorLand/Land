@@ -1,27 +1,15 @@
 //! # Store::Change: provenance for edits to the code that builds the code
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The `Change` journal: one row per landed edit to Land source (hand-written
-//! Rust or generated) - the path, before/after digests, what the owner
-//! requested (the predicate), and the gate that verified it. Row are upserted
-//! by `Path@After`, so the journal grows with every edit and never rewrites an
-//! earlier one.
+//! - `Change` rows MUST record one landed edit: path, before/after digests, owner predicate, and verifying gate, upserted by `Path@After`.
+//! - A change without a path or after digest MUST be refused.
+//! - The journal MUST record only what the owner requested, never anything about a person.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The derivation journal records what was derived from VSCode; requirements
-//! record what must hold of the helpers. Neither recorded edits to the build
-//! inputs themselves (`Store/Source/Library.rs`, `Model.rs`, ...). This closes
-//! the asymmetry: generated files carried a provenance banner, hand-written
-//! Rust carried nothing.
-//!
-//! ## What it refuses
-//!
-//! - A change without a path or an after digest: refused, because it names
-//!   nothing.
-//! - Anything but the request: the journal records what the owner requested,
-//!   nothing about a person.
+//! - The journal grows with every edit and never rewrites an earlier row.
+//! - Generated files carry a provenance banner; hand-written Rust carries a `Change` row.
 //! - A row that does not decode: reported with its key, never skipped.
 
 use std::path::Path;

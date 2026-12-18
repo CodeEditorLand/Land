@@ -1,25 +1,15 @@
 //! # Store::Feature: a capability as an Element-owned unit
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Feature` rows: `{ Id, Element, Capability, Reducer, Macro, Checks, Rails,
-//! Type }`
-//! - one authored row per feature tying together the capability, the reducer
-//! that reduces it, the macro that expands it and the rails it owns.
+//! - `Feature` rows `{ Id, Element, Capability, Reducer, Macro, Checks, Rails, Type }` MUST tie capability, reducer, macro and owned rails together.
+//! - Validation MUST read `Capability`, `Reducer`, `Schema`, `Rail` and `Check`; a feature naming an absent row MUST be refused at write and reported by `Feature_Consistent`.
+//! - A feature without an id, element or capability MUST be refused at write.
 //!
-//! Declared through `Family!`; validation reads `Capability`, `Reducer`,
-//! `Schema`, `Rail` and `Check`, so a feature naming an absent row is refused
-//! at write and reported by `Feature_Consistent`.
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! A feature is more than a capability id: it names its owner, its reducer, its
-//! macro and its checks. The Console and the gates read features from the store;
-//! the implementation stays in the Element.
-//!
-//! ## What it refuses
-//!
-//! - A feature without an id, element or capability: refused at write.
+//! - Rows live in the store; implementation stays in the Element.
+//! - The Console and gates read features; no second registry.
 
 use std::path::Path;
 

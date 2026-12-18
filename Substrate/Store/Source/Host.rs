@@ -1,24 +1,15 @@
 //! # Store::Host: the dispersion contract of one host adapter
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Host` rows: `{ Id, Root, FrontendDist }` - one row per host adapter a
-//! dispersion packs for (`Tauri`, `Tauri-Embed`, `Node`, `Sky`). `Root` is the
-//! product-relative destination root; `FrontendDist` is the Tauri frontend
-//! directory (empty when the host serves from disk).
+//! - `Host` rows `{ Id, Root, FrontendDist }` MUST record one row per host adapter (`Tauri`, `Tauri-Embed`, `Node`, `Sky`); `Root` is product-relative, `FrontendDist` empty when served from disk.
+//! - A host without an id or root MUST be refused at write.
+//! - Host rows MUST be the facts the assembler reads and checks gate; no hand-copied map in an Element.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The dispersion layout lived in hand-copied maps in several Elements
-//! (Mountain `Build/Tauri.rs`, Maintain `TauriConfigOverride`, Rest
-//! `Artifact/Server/Candidate`, Sky `astro.config.ts`). As rows, the host and
-//! its entries are facts the assembler reads and the checks gate.
-//!
-//! ## What it refuses
-//!
-//! - A host without an id or a root: refused at write.
-//!
-//! Schema index: `Host` declares the host adapters of the dispersion.
+//! - Declaration only; the dispersion assembler owns consumption.
+//! - `Host` declares host adapters; entries are separate rows.
 
 Family! {
 

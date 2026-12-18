@@ -1,27 +1,14 @@
 //! # Store::Transition: a legal provider edge for a surface
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Transition` rows: `{ Id, Surface, From, Event, To, Guard, Derivation,
-//! Digest }` - one legal edge of a surface's provider state machine: from
-//! `From` to `To` on `Event`, guarded by a `Define` expression. `Surface` is a
-//! provider id or `*` for every surface. The row is self-sealing.
+//! - `Transition` rows `{ Id, Surface, From, Event, To, Guard, Derivation, Digest }` MUST record one legal edge of a provider state machine; `Surface` is a provider id or `*`.
+//! - A transition without id, surface, from, event or to MUST be refused; `From`/`To` MUST be in `Native`, `Upstream`, `Emulated`, `Remote`, `Discard`; digest MUST match the row.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The provider states (`Emulated`, `Native`, `Upstream`, `Remote`,
-//! `Discard`) move only along declared edges: a mock becomes native when a
-//! handler exists and its tests pass; a native provider falls back to a mock
-//! when a test fails; a capability can retire back to upstream. As rows, the
-//! machine is gateable (`Provider_State_Machine_Acyclic`) and the build state
-//! evaluates the guards to literals.
-//!
-//! ## What it refuses
-//!
-//! - A transition without an id, surface, from, event or to.
-//! - A `From` or `To` outside `Native`, `Upstream`, `Emulated`, `Remote`,
-//!   `Discard`.
-//! - A digest that does not match the row.
+//! - Rows are self-sealing; the machine is gateable (`Provider_State_Machine_Acyclic`).
+//! - Guards evaluate to literals at build state; no runtime transition machine.
 
 pub mod Derive;
 

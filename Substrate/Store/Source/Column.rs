@@ -1,27 +1,16 @@
 //! # Store::Column: the typed columns of a declared type
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `Column` rows: `{ Table, Name, Type, Default, AutoInc, Primary, Unique,
-//! Position }` - one row per property of a declared `Schema` type. `Derive`
-//! reads the `Schema` rows (Kind `interface`, `type`, `class`) and turns each
-//! property member's signature text into a column: the name, the type text
-//! after `:`, the default after `=`, and the declaration position. `Columns`
-//! returns one table's columns ordered by `Position`; `Indexes` folds the
-//! `Primary`/`Unique` columns into index declarations.
+//! - `Column` rows `{ Table, Name, Type, Default, AutoInc, Primary, Unique, Position }` MUST hold one row per property of a declared `Schema` type.
+//! - `Derive` MUST read `Schema` rows (interface/type/class) and turn each property signature into name, type after `:`, default after `=`, and position.
+//! - `Columns` MUST return one table's columns ordered by `Position`; `Indexes` MUST fold `Primary`/`Unique` columns into index declarations.
+//! - A column without a table or name MUST be refused at write; non-property members and signatures without `:` are skipped.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Families were untyped `&str -> bytes` maps with a `Key` closure, and the
-//! schema was TS signature text. Views that may only use indexed reads, row
-//! filters, query validation and migration column rules all need to know a
-//! table's columns and which of them are keys.
-//!
-//! ## What it refuses
-//!
-//! - A column without a table or a name: refused at write.
-//! - `Derive` skips members that are not properties (methods, calls, indexes)
-//!   and properties whose signature has no `:` type.
+//! - Derived columns only; views, filters, query validation and migration rules read them.
+//! - No second column description.
 
 Family! {
 
