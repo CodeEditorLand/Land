@@ -67,3 +67,51 @@ fn Known_Reads_A_Written_Row_And_False_When_Absent() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+#[test]
+fn No_Hand_Seal_In_Store_Source() {
+	let Dir = Path::new(env!("CARGO_MANIFEST_DIR")).join("Source");
+
+	let mut Bad:Vec<String> = Vec::new();
+
+	let Ok(Entries) = std::fs::read_dir(&Dir) else {
+		return;
+	};
+
+	for Each in Entries.flatten() {
+		let At = Each.path();
+
+		let Some(Name) = At.file_name().and_then(|Each| Each.to_str()) else {
+			continue;
+		};
+
+		if At.extension().and_then(|Each| Each.to_str()) != Some("rs") {
+			continue;
+		}
+
+		if Name == "Seal.rs" || Name == "Emit.rs" {
+			continue;
+		}
+
+		let Text = std::fs::read_to_string(&At).unwrap_or_default();
+
+		for (Index, Line) in Text.lines().enumerate() {
+			let Trim = Line.trim_start();
+
+			if Trim.starts_with("//") {
+				continue;
+			}
+
+			if Line.contains("for (Field, Value) in")
+				|| Line.contains("!= Computed")
+			{
+				Bad.push(format!("{}:{}", At.display(), Index + 1));
+			}
+		}
+	}
+
+	assert!(
+		Bad.is_empty(),
+		"hand-rolled seal checks in Store code (use Store::Seal): {Bad:?}"
+	);
+}

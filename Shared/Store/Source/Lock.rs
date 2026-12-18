@@ -93,13 +93,7 @@ Family! {
 
 		let Computed = crate::Freeze::Set_Digest(&Rows);
 
-		if Each.Digest != Computed {
-			return Err(format!(
-				"lock `{}` digest does not match the frozen set ({Computed})",
-
-				Each.Id
-			));
-		}
+		crate::Seal::Sealed("lock", &Each.Id, &Each.Digest, &Computed)?;
 
 		Ok(())
 	},
