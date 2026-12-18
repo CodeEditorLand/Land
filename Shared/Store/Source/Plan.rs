@@ -32,6 +32,8 @@ Family! {
 
 	Projection: "plans",
 
+	Visibility: Internal,
+
 	Append: true,
 
 	Fields {

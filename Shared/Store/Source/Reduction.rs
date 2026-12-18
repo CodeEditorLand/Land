@@ -31,6 +31,8 @@ Family! {
 
 	Projection: "reductions",
 
+	Visibility: Internal,
+
 	Append: true,
 
 	Fields {

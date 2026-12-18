@@ -35,6 +35,8 @@ Family! {
 
 	Projection: "receipts",
 
+	Visibility: Internal,
+
 	Append: true,
 
 	Fields {

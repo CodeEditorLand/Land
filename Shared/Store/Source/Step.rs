@@ -35,6 +35,8 @@ Family! {
 
 	Projection: "steps",
 
+	Visibility: Internal,
+
 	Fields {
 		Id: String,
 

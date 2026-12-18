@@ -69,6 +69,10 @@ pub struct Descriptor {
 	/// declared.
 	pub Projection:Option<&'static str>,
 
+	/// `Public` (exposed to consumers and `Generated/`) or `Internal`
+	/// (server-side only: keys, reductions, receipts, steps, plans).
+	pub Visibility:&'static str,
+
 	/// The field names in declaration order.
 	pub Fields:&'static [&'static str],
 
@@ -427,6 +431,22 @@ pub fn Read_Rows<T:DeserializeOwned>(
 	Ok(Out)
 }
 
+/// The families exposed to consumers and `Generated/` (`Visibility: Public`).
+pub fn Public() -> Vec<Descriptor> {
+	All()
+		.into_iter()
+		.filter(|Each| Each.Visibility == "Public")
+		.collect()
+}
+
+/// The server-side-only families (`Visibility: Internal`).
+pub fn Internal() -> Vec<Descriptor> {
+	All()
+		.into_iter()
+		.filter(|Each| Each.Visibility == "Internal")
+		.collect()
+}
+
 /// The registry of declared families. A new family is one `Family!`
 /// declaration and one line here.
 pub fn All() -> Vec<Descriptor> {
@@ -473,6 +493,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::HostEntry::Descriptor(),
 		crate::Hook::Descriptor(),
 		crate::Schedule::Descriptor(),
+		crate::Connection::Descriptor(),
 		crate::Consumer::Descriptor(),
 	]
 }
@@ -492,6 +513,7 @@ macro_rules! Family {
 		Title: $Title:literal,
 
 		$(Projection: $Projection:literal,)?
+		$(Visibility: $Visibility:ident,)?
 		$(Keys: $Keys:ident,)?
 		$(Append: $Append:literal,)?
 		$(Scope_By: $Scope_By:ident,)?
@@ -650,6 +672,15 @@ macro_rules! Family {
 				Title: $Title,
 
 				Projection: None $(.or(Some($Projection)))?,
+
+				Visibility: {
+					#[allow(unused_mut, unused_assignments)]
+					let mut V = "Public";
+
+					$( V = stringify!($Visibility); )?
+
+					V
+				},
 
 				Fields: &[$( stringify!($Field) ),*],
 

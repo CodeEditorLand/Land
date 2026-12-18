@@ -33,6 +33,8 @@ Family! {
 
 	Projection: "keys",
 
+	Visibility: Internal,
+
 	Fields {
 		/// `Element` | `Capability` | `Composition` | `Route` | `Reducer` |
 		/// `Feature` | `Check` | `Requirement` | `Flag`.
