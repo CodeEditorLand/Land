@@ -2,12 +2,12 @@
 workspace = true
 
 [package]
-name = "Build"
+name = "Constructive"
 version = "0.0.1"
 edition = "2021"
 
 [lib]
-name = "Build"
+name = "Constructive"
 path = "Source/Library.rs"
 
 [dependencies]

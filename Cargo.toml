@@ -13,7 +13,7 @@ members = [
 	"Shared/Syntactic",
 	"Shared/Store",
 	"Shared/Fact",
-	"Shared/Build",
+	"Shared/Constructive",
 	"Shared/Rail",
 	"Shared/Console",
 	"Shared/Lexical",
@@ -68,7 +68,7 @@ Vine = { path = "Element/Vine" }
 
 # --- Shared crates -----------------------------------------------------------
 Connective = { path = "Shared/Connective" }
-Build = { path = "Shared/Build" }
+Constructive = { path = "Shared/Constructive" }
 Pulse = { path = "Shared/Pulse" }
 Fact = { path = "Shared/Fact" }
 Factory = { path = "Shared/Factory" }
