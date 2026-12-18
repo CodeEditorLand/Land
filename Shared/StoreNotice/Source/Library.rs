@@ -964,9 +964,10 @@ macro_rules! Shield_AST {
 					_ => "Other",
 				};
 
-				if !ALLOW_ITEMS.contains(&Kind) {
-					return Err(format!("{}: item kind `{Kind}` is not in the allowlist", At));
-				}
+				N!(Guard(
+					ALLOW_ITEMS.contains(&Kind),
+					format!("{}: item kind `{Kind}` is not in the allowlist", At)
+				));
 			}
 
 			fn First(Tree:&syn::UseTree) -> Option<String> {

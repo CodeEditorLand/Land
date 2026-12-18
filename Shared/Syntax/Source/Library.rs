@@ -70,9 +70,7 @@ impl fmt::Display for Fault {
 
 /// Parse one file, choosing the backend by extension.
 pub fn Fn(Path:&Path) -> Result<Summary::Type, Fault> {
-	if !Path.is_file() {
-		return Err(Fault::Missing(Path.display().to_string()));
-	}
+	S!(Guard(Path.is_file(), Fault::Missing(Path.display().to_string())));
 
 	let Text = S!(
 		std::fs::read_to_string(Path) |> Context(Path.display())
