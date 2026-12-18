@@ -87,3 +87,75 @@ fn derive_reads_property_signatures_and_indexes_fold_flags() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+#[test]
+fn derive_dedupes_columns_across_two_schemas_of_one_name() {
+	let At = Scratch("dedupe");
+
+	let Row = |Id:&str, Module:&str, Members:Vec<Schema::Member>| {
+		Schema::Type {
+			Id:Id.to_string(),
+
+			Kind:"interface".to_string(),
+
+			Name:"Position".to_string(),
+
+			Module:Module.to_string(),
+
+			Line:Some(1),
+
+			SourceSha256:None,
+
+			Side:"both".to_string(),
+
+			Extends:vec![],
+
+			Members,
+
+			Holes:vec![],
+
+			Derivation:"test".to_string(),
+		}
+	};
+
+	Schema::Write(
+		&At,
+		&[
+			Row(
+				"a#Position",
+				"a",
+				vec![
+					Member("line", "property", "readonly line: number;"),
+					Member("column", "property", "readonly column: number;"),
+				],
+			),
+			Row(
+				"b#Position",
+				"b",
+				vec![
+					Member("line", "property", "readonly line: number;"),
+					Member("offset", "property", "readonly offset: number;"),
+				],
+			),
+		],
+	)
+	.expect("write schemas");
+
+	let Rows = Column::Derive(&At).expect("derive");
+
+	assert_eq!(Rows.len(), 3, "one column per table/name, no duplicate key");
+
+	let Count = Column::Write(&At, &Rows).expect("writes deduped columns");
+
+	assert_eq!(Count, 3);
+
+	let Names:Vec<String> = Column::Columns(&At, "Position")
+		.expect("columns")
+		.into_iter()
+		.map(|Each| Each.Name)
+		.collect();
+
+	assert_eq!(Names, vec!["line", "column", "offset"]);
+
+	let _ = std::fs::remove_file(&At);
+}

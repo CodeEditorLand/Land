@@ -35,6 +35,8 @@ pub mod Address;
 
 pub mod Ask;
 
+pub mod Vocabulary;
+
 pub mod Change;
 
 pub mod Channel;

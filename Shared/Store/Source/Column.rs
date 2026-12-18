@@ -130,7 +130,9 @@ pub fn Indexes(Store:&std::path::Path) -> Result<Vec<Index>, String> {
 		}
 	}
 
-	crate::Family::Sort_By(&mut Out, |Each| (Each.Table.clone(), Each.Name.clone()));
+	crate::Family::Sort_By(&mut Out, |Each| {
+		(Each.Table.clone(), Each.Name.clone())
+	});
 
 	Ok(Out)
 }
@@ -144,6 +146,9 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		crate::Family::All().iter().map(|Each| Each.Name).collect();
 
 	let mut Out:Vec<Type> = Vec::new();
+
+	let mut Seen:std::collections::BTreeSet<(String, String)> =
+		std::collections::BTreeSet::new();
 
 	for Schema in crate::Schema::Read(Store)? {
 		if !matches!(Schema.Kind.as_str(), "interface" | "type" | "class") {
@@ -190,6 +195,10 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 				continue;
 			}
 
+			if !Seen.insert((Schema.Name.clone(), Name.to_string())) {
+				continue;
+			}
+
 			Out.push(Type {
 				Table:Schema.Name.clone(),
 				Name:Name.to_string(),
@@ -205,7 +214,9 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 	}
 
-	crate::Family::Sort_By(&mut Out, |Each| (Each.Table.clone(), Each.Position));
+	crate::Family::Sort_By(&mut Out, |Each| {
+		(Each.Table.clone(), Each.Position)
+	});
 
 	Ok(Out)
 }
