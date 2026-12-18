@@ -97,6 +97,8 @@ pub mod Concept;
 
 pub mod Fanout;
 
+pub mod Stream;
+
 pub mod Consumer;
 
 pub mod Cascade;

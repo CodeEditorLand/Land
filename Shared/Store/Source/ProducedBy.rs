@@ -142,7 +142,11 @@ pub fn Record(
 		Lock_Digest:Lock_Digest.to_string(),
 	};
 
-	let mut Rows = Read(Store)?;
+	let mut Rows = match Store.is_file() {
+		true => Read(Store)?,
+
+		false => Vec::new(),
+	};
 
 	match Rows.iter().position(|Each| Each.Id == Row.Id) {
 		Some(At) => {

@@ -2,7 +2,7 @@
 
 use std::path::PathBuf;
 
-use Store::Produced_By;
+use Store::ProducedBy;
 
 fn Scratch(Name:&str) -> PathBuf {
 	let At = std::env::temp_dir().join(format!(
@@ -27,7 +27,7 @@ fn RecordDigestsTheBinaryAndKeepsOtherEdges() {
 
 	let At = Root.join("Knowledge.redb");
 
-	let First = Produced_By::Record(
+	let First = ProducedBy::Record(
 		&At,
 		"Element/Rest/Target/Microsoft/VSCode/out/vs",
 		"Rest server",
@@ -44,7 +44,7 @@ fn RecordDigestsTheBinaryAndKeepsOtherEdges() {
 
 	assert_eq!(First.Binary_Digest.len(), 64);
 
-	let Second = Produced_By::Record(
+	let Second = ProducedBy::Record(
 		&At,
 		"Element/Sky/Target",
 		"Sky build",
@@ -57,13 +57,13 @@ fn RecordDigestsTheBinaryAndKeepsOtherEdges() {
 	assert_eq!(Second.Profile, "release");
 
 	let Rows =
-		Produced_By::For_Artifact(&At, "Element/Sky/Target").expect("rows");
+		ProducedBy::For_Artifact(&At, "Element/Sky/Target").expect("rows");
 
 	assert_eq!(Rows.len(), 1);
 
 	assert_eq!(Rows[0].Profile, "release");
 
-	let Rows = Produced_By::For_Artifact(
+	let Rows = ProducedBy::For_Artifact(
 		&At,
 		"Element/Rest/Target/Microsoft/VSCode/out/vs",
 	)

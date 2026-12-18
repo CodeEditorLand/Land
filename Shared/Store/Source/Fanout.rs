@@ -74,6 +74,21 @@ pub fn Last(Store:&Path) -> Result<Type, String> {
 	Plan(Store, &Tables)
 }
 
+/// The table names of a commitlog write set (`Family:Count` entries).
+pub fn Tables_Of(Writes:&[String]) -> Vec<String> {
+	let mut Out:Vec<String> = Writes
+		.iter()
+		.filter_map(|Each| Each.split(':').next().map(|Name| Name.to_string()))
+		.filter(|Each| !Each.is_empty())
+		.collect();
+
+	Out.sort();
+
+	Out.dedup();
+
+	Out
+}
+
 /// The tables written by the last committed transaction, read back from the
 /// `Commitlog` row with the highest `Seq`.
 pub fn Last_Written(Store:&Path) -> Result<Vec<String>, String> {
@@ -83,16 +98,7 @@ pub fn Last_Written(Store:&Path) -> Result<Vec<String>, String> {
 		return Ok(Vec::new());
 	};
 
-	let mut Out:Vec<String> = Last
-		.Writes
-		.iter()
-		.filter_map(|Each| Each.split(':').next().map(|Name| Name.to_string()))
-		.filter(|Each| !Each.is_empty())
-		.collect();
-
-	Out.sort();
-
-	Out.dedup();
+	let mut Out:Vec<String> = Tables_Of(&Last.Writes);
 
 	Ok(Out)
 }

@@ -151,6 +151,10 @@ name = "Fanout"
 path = "Test/Fanout.rs"
 
 [[test]]
+name = "Stream"
+path = "Test/Stream.rs"
+
+[[test]]
 name = "ProducedBy"
 path = "Test/ProducedBy.rs"
 
