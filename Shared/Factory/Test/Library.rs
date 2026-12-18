@@ -123,7 +123,8 @@ fn f(Result:Result<u32, String>) -> u32 {
 	assert!(
 		Has(
 			&Body,
-			"match (Result) { Ok (Value) => Value, Err (Error) => { tracing::debug! (\"{Error}\"); break; } }"
+			"match (Result) { Ok (Value) => Value, Err (Error) => { \
+			 tracing::debug! (\"{Error}\"); break; } }"
 		),
 		"{Body}"
 	);

@@ -69,10 +69,8 @@ pub fn For_Table(
 
 	Table:&str,
 ) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> = Read(Store)?
-		.into_iter()
-		.filter(|Each| Each.Table == Table)
-		.collect();
+	let mut Out:Vec<Type> =
+		Read(Store)?.into_iter().filter(|Each| Each.Table == Table).collect();
 
 	Out.sort_by(|A, B| A.Name.cmp(&B.Name));
 
@@ -83,11 +81,13 @@ pub fn For_Table(
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = crate::Column::Indexes(Store)?
 		.into_iter()
-		.map(|Each| Type {
-			Table:Each.Table,
-			Name:Each.Name,
-			Columns:Each.Columns,
-			Unique:Each.Unique,
+		.map(|Each| {
+			Type {
+				Table:Each.Table,
+				Name:Each.Name,
+				Columns:Each.Columns,
+				Unique:Each.Unique,
+			}
 		})
 		.collect();
 

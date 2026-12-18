@@ -136,6 +136,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("View::Derive", "Store", "Derive", &["Family", "View"], &["View"]),
 
 		("Column::Derive", "Store", "Derive", &["Schema", "Column"], &["Column"]),
+
 		("Index::Derive", "Store", "Derive", &["Column", "Index"], &["Index"]),
 
 		("Lock::Write", "Store", "Derive", &["Freeze", "Lock"], &["Lock"]),

@@ -577,6 +577,7 @@ Tables! {
 
 		"Listeners.rs"
 	),
+
 	(
 		Emit_Index_Registry,
 

@@ -5,10 +5,8 @@ use std::path::PathBuf;
 use Store::{Column, Index};
 
 fn Scratch(Name:&str) -> PathBuf {
-	let At = std::env::temp_dir().join(format!(
-		"land-store-index-{Name}-{}.redb",
-		std::process::id()
-	));
+	let At = std::env::temp_dir()
+		.join(format!("land-store-index-{Name}-{}.redb", std::process::id()));
 
 	let _ = std::fs::remove_file(&At);
 
@@ -18,12 +16,19 @@ fn Scratch(Name:&str) -> PathBuf {
 fn Row(Name:&str, Primary:bool, Unique:bool) -> Column::Type {
 	Column::Type {
 		Table:"Position".to_string(),
+
 		Name:Name.to_string(),
+
 		Type:"number".to_string(),
+
 		Default:String::new(),
+
 		AutoInc:false,
+
 		Primary,
+
 		Unique,
+
 		Position:0,
 	}
 }
