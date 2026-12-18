@@ -403,10 +403,11 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				crate::Selection::Write(Store, &[Row.clone()])?;
 
-				let Digest = crate::Model::Digest_Of(&format!(
-					"{}|{}|{}",
-					Row.Id, Row.Composition, Row.Host
-				));
+				let Digest = crate::Seal::Digest(&[
+					&Row.Id,
+					&Row.Composition,
+					&Row.Host,
+				]);
 
 				let Seq = crate::Reduction::Append(
 					Store,

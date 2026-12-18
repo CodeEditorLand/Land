@@ -793,6 +793,14 @@ pub fn All() -> Vec<Descriptor> {
 		crate::HostSubstitution::Descriptor(),
 		crate::Provider::Descriptor(),
 		crate::Transition::Descriptor(),
+		crate::ControlFlow::Descriptor(),
+		crate::FlowProjection::Descriptor(),
+		crate::S2Cell::Descriptor(),
+		crate::S2Shape::Descriptor(),
+		crate::S2Invocation::Descriptor(),
+		crate::S2Sequence::Descriptor(),
+		crate::S2Flow::Descriptor(),
+		crate::S2Link::Descriptor(),
 	]
 }
 

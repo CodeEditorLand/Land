@@ -104,6 +104,8 @@ fn No_Hand_Seal_In_Store_Source() {
 
 			if Line.contains("for (Field, Value) in")
 				|| Line.contains("!= Computed")
+				|| Line.contains("Model::Digest_Of(&format!")
+				|| Line.contains("S!(crate::Family::Has_Row")
 			{
 				Bad.push(format!("{}:{}", At.display(), Index + 1));
 			}

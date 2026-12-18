@@ -270,4 +270,36 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"Transition",
 		"store-internal; a legal provider edge for a surface",
 	),
+	(
+		"ControlFlow",
+		"store-internal; a control-flow template stored as steps and ports",
+	),
+	(
+		"FlowProjection",
+		"store-internal; the stored projection of a control-flow template",
+	),
+	(
+		"S2Cell",
+		"store-internal; one S2 cell address in the store",
+	),
+	(
+		"S2Shape",
+		"store-internal; a lexeme shape stored as an S2 path and cover",
+	),
+	(
+		"S2Invocation",
+		"store-internal; one shape invocation stored as an edge",
+	),
+	(
+		"S2Sequence",
+		"store-internal; an ordered invocation sequence stored as an S2 path",
+	),
+	(
+		"S2Flow",
+		"store-internal; a flow stored as a cover of sequences",
+	),
+	(
+		"S2Link",
+		"store-internal; an edge between a file/artifact cell and a shape/flow",
+	),
 ];

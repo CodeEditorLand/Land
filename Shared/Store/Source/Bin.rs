@@ -773,25 +773,14 @@ fn Checks(Arguments:&[String]) {
 				"Connection::Derive",
 			);
 
-			let _ = Store::Reducer::Run(
-				std::path::Path::new(&Arguments[1]),
+			for Derive in [
 				"View::Derive",
-			);
-
-			let _ = Store::Reducer::Run(
-				std::path::Path::new(&Arguments[1]),
 				"Column::Derive",
-			);
-
-			let _ = Store::Reducer::Run(
-				std::path::Path::new(&Arguments[1]),
 				"Index::Derive",
-			);
-
-			let _ = Store::Reducer::Run(
-				std::path::Path::new(&Arguments[1]),
 				"Listener::Derive",
-			);
+			] {
+				let _ = Store::Reducer::Run(std::path::Path::new(&Arguments[1]), Derive);
+			}
 
 			let Keys = Store::Reducer::Run(
 				std::path::Path::new(&Arguments[1]),

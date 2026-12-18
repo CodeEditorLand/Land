@@ -87,9 +87,7 @@ pub fn Plan(
 
 				Input:Input.to_string(),
 
-				Digest:crate::Model::Digest_Of(&format!(
-					"{Profile}|{Input}|{Hook}"
-				)),
+				Digest:crate::Seal::Digest(&[Profile, Input, Hook]),
 
 				Command:String::new(),
 

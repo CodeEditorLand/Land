@@ -134,6 +134,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Every_View_Reads_A_Family", "Shared/Store::View", &["View"], "every view reads only tables that families own"),
 
+		("Every_Projection_Matches_A_View", "Shared/Store::View", &["View", "Model"], "every view whose output is a Model projection has that file"),
+
 		("Requirement_Consistent", "Shared/Store::Requirement", &["Requirement"], "every requirement has element/id/subject/predicate/gate/status and a valid status (Declared, Satisfied, Open, Refused, Waived)"),
 
 		("Projection_Tables", "Shared/Store::Model", &["Model"], "every generated Model table is well formed: each row has the same unescaped pipe count as its header"),
@@ -283,9 +285,7 @@ fn One(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagnostic {
 
 		Message:Message.to_string(),
 
-		Digest:crate::Model::Digest_Of(&format!(
-			"{Check}|{Subject}|{Severity}|{Message}"
-		)),
+		Digest:crate::Seal::Digest(&[Check, Subject, Severity, Message]),
 	}
 }
 
@@ -387,6 +387,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Known_Families:Vec<&str> =
 		crate::Family::All().iter().map(|Each| Each.Name).collect();
 
+	let Model_Root = crate::Address::Root(Store)
+		.ok()
+		.map(|Root| Root.join("Shared/Store/Model"));
+
 	for Each in crate::View::Read(Store).unwrap_or_default() {
 		for Read in &Each.Reads {
 			if !Known_Families.contains(&Read.as_str()) {
@@ -399,6 +403,22 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						Each.Id
 					),
 				));
+			}
+		}
+
+		if Each.Output.ends_with(".md") {
+			if let Some(Model_Root) = &Model_Root {
+				if !Model_Root.join(&Each.Output).is_file() {
+					Out.push(One(
+						"Every_Projection_Matches_A_View",
+						&Each.Id,
+						"Error",
+						&format!(
+							"view `{}` outputs `{}` but Model/{} is missing",
+							Each.Id, Each.Output, Each.Output
+						),
+					));
+				}
 			}
 		}
 	}

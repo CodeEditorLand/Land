@@ -94,17 +94,23 @@ Family! {
 			));
 		}
 
-		if !matches!(
-			Each.Kind.as_str(),
-
-			"Define" | "Product" | "Folder" | "Platform" | "Exclude" | "Configure" | "Substitute" | "Binary" | "Concept"
-		) {
-			return Err(format!(
-				"a freeze kind is Define, Product, Folder, Platform, Exclude, Configure, Substitute, Binary or Concept (got `{}`)",
-
-				Each.Kind
-			));
-		}
+		crate::Seal::One_Of(
+			"freeze",
+			&Each.Id,
+			"kind",
+			&Each.Kind,
+			&[
+				"Define",
+				"Product",
+				"Folder",
+				"Platform",
+				"Exclude",
+				"Configure",
+				"Substitute",
+				"Binary",
+				"Concept",
+			],
+		)?;
 
 		let Expected = format!(
 			"{}/{}/{}/{}",
@@ -158,7 +164,7 @@ pub fn For_Variant(
 		.filter(|Each| Each.Variant == Variant)
 		.collect();
 
-	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
 
 	Ok(Out)
 }
@@ -285,7 +291,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	// platform; cross-compiling needs a declared target instead of this host.
 	Rows.extend(Platform_Rows(&Variant));
 
-	Rows.sort_by(|A, B| A.Id.cmp(&B.Id));
+	crate::Family::Sort_By(&mut Rows, |Each| Each.Id.clone());
 
 	Ok(Rows)
 }

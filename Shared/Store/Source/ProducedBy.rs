@@ -80,13 +80,13 @@ Family! {
 			));
 		}
 
-		if !matches!(Each.Profile.as_str(), "debug" | "release") {
-			return Err(format!(
-				"a producer profile is debug or release (got `{}`)",
-
-				Each.Profile
-			));
-		}
+		crate::Seal::One_Of(
+			"produced-by",
+			&Each.Id,
+			"profile",
+			&Each.Profile,
+			&["debug", "release"],
+		)?;
 
 		Ok(())
 	},
@@ -105,7 +105,7 @@ pub fn For_Artifact(
 		.filter(|Each| Each.Artifact == Artifact)
 		.collect();
 
-	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
 
 	Ok(Out)
 }
@@ -158,7 +158,7 @@ pub fn Record(
 		},
 	}
 
-	Rows.sort_by(|A, B| A.Id.cmp(&B.Id));
+	crate::Family::Sort_By(&mut Rows, |Each| Each.Id.clone());
 
 	Write(Store, &Rows)?;
 

@@ -84,13 +84,13 @@ Family! {
 			));
 		}
 
-		if !matches!(Each.Status.as_str(), "Adopted" | "Partial" | "Planned") {
-			return Err(format!(
-				"a concept status is Adopted, Partial or Planned (got `{}`)",
-
-				Each.Status
-			));
-		}
+		crate::Seal::One_Of(
+			"concept",
+			&Each.Id,
+			"status",
+			&Each.Status,
+			&["Adopted", "Partial", "Planned"],
+		)?;
 
 		crate::Seal::Sealed(
 			"concept",

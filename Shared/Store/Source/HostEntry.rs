@@ -53,13 +53,13 @@ Family! {
 			));
 		}
 
-		if !matches!(Each.Mode.as_str(), "Disk" | "Embed") {
-			return Err(format!(
-				"host entry `{}` has unknown mode `{}`",
-
-				Each.From, Each.Mode
-			));
-		}
+		crate::Seal::One_Of(
+			"host entry",
+			&Each.From,
+			"mode",
+			&Each.Mode,
+			&["Disk", "Embed"],
+		)?;
 
 		Ok(())
 	},

@@ -87,7 +87,7 @@ impl Touch {
 }
 
 fn Rail_Of(Id:&str, State:&str, Seq:u64) -> Type {
-	let Digest = crate::Model::Digest_Of(&format!("{Id}|{State}"));
+	let Digest = crate::Seal::Digest(&[Id, State]);
 
 	Type { Id:Id.to_string(), State:State.to_string(), Seq, Digest }
 }
@@ -168,7 +168,7 @@ pub fn Reduce(
 		One.Seq = Seq;
 
 		One.Digest =
-			crate::Model::Digest_Of(&format!("{}|{}", One.Id, One.State));
+			crate::Seal::Digest(&[&One.Id, &One.State]);
 
 		if Changed {
 			Touches.push(Touch {
@@ -227,7 +227,7 @@ pub fn Read_Touches(Store:&Path) -> Result<Vec<Touch>, String> {
 		S!(Spanned(serde_json::from_slice(Bytes), "touch `{}`: {}", Key))
 	})?;
 
-	Out.sort_by(|A, B| (A.Rail.clone(), A.Seq).cmp(&(B.Rail.clone(), B.Seq)));
+	crate::Family::Sort_By(&mut Out, |Each| (Each.Rail.clone(), Each.Seq));
 
 	Ok(Out)
 }

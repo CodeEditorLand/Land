@@ -124,7 +124,9 @@ pub fn Derive(
 		}
 	}
 
-	Out.sort_by(|A, B| A.Service.cmp(&B.Service).then(A.Module.cmp(&B.Module)));
+	crate::Family::Sort_By(&mut Out, |Each| {
+		(Each.Service.clone(), Each.Module.clone())
+	});
 
 	Out
 }

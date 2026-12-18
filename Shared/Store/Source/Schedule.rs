@@ -118,16 +118,16 @@ pub fn Due(Store:&std::path::Path, Now:&str) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> =
 		Read(Store)?.into_iter().filter(|Each| Is_Due(&Each.At, Now)).collect();
 
-	Out.sort_by(|A, B| {
-		(A.At.as_str(), A.Id.as_str()).cmp(&(B.At.as_str(), B.Id.as_str()))
-	});
+	crate::Family::Sort_By(&mut Out, |Each| (Each.At.clone(), Each.Id.clone()));
 
 	Ok(Out)
 }
 
-/// Run every schedule due at `Now` through `Reducer::Run` inside one
-/// transaction, remove the `Once` rows that ran and advance the `Every` rows
-/// to `Now + seconds`. Returns `(Id, output)` per ran schedule.
+/// Run every schedule due at `Now`: `Procedure` targets run outside any
+/// transaction (`Procedure::Dispatch`, each opening its own), `Reducer`
+/// targets run through `Reducer::Run` inside one transaction. Removes the
+/// `Once` rows that ran and advances the `Every` rows to `Now + seconds`.
+/// Returns `(Id, output)` per ran schedule.
 pub fn Run_Due(
 	Store:&std::path::Path,
 
@@ -139,18 +139,16 @@ pub fn Run_Due(
 		return Ok(Vec::new());
 	}
 
+	let mut Ran:Vec<(String, String)> = Vec::new();
+
+	for Each in Due_Rows.iter().filter(|Each| Each.Kind == "Procedure") {
+		let Outcome = crate::Procedure::Dispatch(Store, &Each.Target)?;
+
+		Ran.push((Each.Id.clone(), Outcome));
+	}
+
 	crate::Family::Txn(Store, || {
-		let mut Ran:Vec<(String, String)> = Vec::new();
-
-		for Each in &Due_Rows {
-			if Each.Kind != "Reducer" {
-				return Err(format!(
-					"schedule `{}` targets a {}; only Reducer targets are \
-					 dispatched in this build",
-					Each.Id, Each.Kind
-				));
-			}
-
+		for Each in Due_Rows.iter().filter(|Each| Each.Kind == "Reducer") {
 			let Outcome = crate::Reducer::Run(Store, &Each.Target)?;
 
 			Ran.push((Each.Id.clone(), Outcome));
@@ -183,8 +181,10 @@ pub fn Run_Due(
 
 		Write(Store, &Rows)?;
 
-		Ok(Ran)
-	})
+		Ok(())
+	})?;
+
+	Ok(Ran)
 }
 
 /// `At` advanced by `Seconds`, when `At` is an ISO-8601 UTC instant

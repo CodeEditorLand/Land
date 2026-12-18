@@ -237,6 +237,16 @@ pub mod Marker {
 	/// Used by: Rest (`Rewrite::OutputFolder`).
 	pub const Output_Folder_Catch:&str = "/* __LAND_OUTPUT_FOLDER_CATCH__ */";
 
+	/// The icon-stylesheet URL rewrite marker in `iconsStyleSheet.js`.
+	///
+	/// Used by: Rest (`Rewrite::Icon`).
+	pub const Icon_Stylesheet:&str = "/* __LAND_ICONS_STYLESHEET_URL_REWRITE_V2__ */";
+
+	/// The file-icon-theme URL rewrite marker in `fileIconThemeData.js`.
+	///
+	/// Used by: Rest (`Rewrite::Icon`).
+	pub const Icon_Theme:&str = "/* __LAND_FILE_ICON_THEME_URL_REWRITE_V2__ */";
+
 	/// The `performance.mark` prefix for a rejected promise.
 	///
 	/// Used by: Rest (`Boot/Listeners.ts`), Mountain (diagnostics reader).

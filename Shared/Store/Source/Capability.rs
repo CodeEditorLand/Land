@@ -177,7 +177,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		});
 	}
 
-	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
 
 	Ok(Out)
 }

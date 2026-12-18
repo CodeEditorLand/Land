@@ -152,7 +152,7 @@ pub fn Last_Written(Store:&Path) -> Result<Vec<String>, String> {
 		return Ok(Vec::new());
 	};
 
-	let mut Out:Vec<String> = Tables_Of(&Last.Writes);
+	let Out:Vec<String> = Tables_Of(&Last.Writes);
 
 	Ok(Out)
 }

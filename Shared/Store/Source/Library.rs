@@ -261,3 +261,19 @@ pub mod Seal;
 pub mod Provider;
 
 pub mod Transition;
+
+pub mod ControlFlow;
+
+pub mod FlowProjection;
+
+pub mod S2Cell;
+
+pub mod S2Shape;
+
+pub mod S2Invocation;
+
+pub mod S2Sequence;
+
+pub mod S2Flow;
+
+pub mod S2Link;

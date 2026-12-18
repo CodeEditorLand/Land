@@ -202,6 +202,18 @@ path = "Test/Seal.rs"
 name = "Provider"
 path = "Test/Provider.rs"
 
+[[test]]
+name = "ControlFlow"
+path = "Test/ControlFlow.rs"
+
+[[test]]
+name = "S2Cell"
+path = "Test/S2Cell.rs"
+
+[[test]]
+name = "S2Stores"
+path = "Test/S2Stores.rs"
+
 # The tool a shell build calls: a non-Rust Element can publish through it, which is
 # what keeps the daisy chain from stopping at the first pnpm-driven Element.
 [[bin]]

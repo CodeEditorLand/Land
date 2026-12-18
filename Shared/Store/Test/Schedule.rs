@@ -98,6 +98,45 @@ fn an_interval_runs_and_advances_to_now_plus_seconds() {
 }
 
 #[test]
+fn a_procedure_schedule_runs_outside_the_reducer_transaction() {
+	let At = Scratch("procedure");
+
+	let mut Proc = Row("Proc", "2026-12-18T02:00:00Z", "Once");
+
+	Proc.Kind = "Procedure".to_string();
+
+	Schedule::Write(&At, &[Proc]).expect("write schedule");
+
+	let Ran = Schedule::Run_Due(&At, "2026-12-18T02:00:00Z").expect("run due");
+
+	assert_eq!(Ran.len(), 1);
+
+	assert!(Schedule::Read(&At).expect("rows").is_empty());
+
+	assert!(!Store::Keys::Read(&At).expect("keys").is_empty());
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn a_procedure_refuses_to_run_inside_a_transaction() {
+	let At = Scratch("proc-txn");
+
+	Store::Family::Txn(&At, || {
+		let Err(Why) = Store::Procedure::Dispatch(&At, "Keys::Collect") else {
+			panic!("a procedure must not run inside a transaction");
+		};
+
+		assert!(Why.contains("inside a transaction"), "{Why}");
+
+		Ok(())
+	})
+	.expect("txn");
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
 fn a_bad_kind_is_refused() {
 	let At = Scratch("refuse");
 

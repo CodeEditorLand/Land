@@ -431,3 +431,35 @@ pub const Provider:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One provider state machine edge: surface, from, event, to, guard.
 pub const Transition:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Transition");
+
+/// One control-flow template: kind, steps, ports, args, site.
+pub const ControlFlow:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("ControlFlow");
+
+/// One stored projection of a control-flow template for a selection.
+pub const FlowProjection:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("FlowProjection");
+
+/// One S2 cell address: key, parent, level, face, token, kind, family, ref.
+pub const S2Cell:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("S2Cell");
+
+/// One S2 shape: name, kind, region cover, path, arity, emit digest, status.
+pub const S2Shape:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("S2Shape");
+
+/// One S2 invocation: shape, site, args, result, sequence and order.
+pub const S2Invocation:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("S2Invocation");
+
+/// One S2 sequence: ordered path, invocation steps and region cover.
+pub const S2Sequence:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("S2Sequence");
+
+/// One S2 flow: element, path, sequence steps, inputs, outputs, reducer, checks.
+pub const S2Flow:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("S2Flow");
+
+/// One S2 link: a source-to-target edge between files/artifacts and shapes.
+pub const S2Link:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("S2Link");

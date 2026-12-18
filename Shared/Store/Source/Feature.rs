@@ -73,7 +73,7 @@ Family! {
 			));
 		}
 
-		if !S!(crate::Family::Has_Row(Store, crate::Table::Capability, &Each.Capability) |> Default) {
+		if !crate::Seal::Known(Store, crate::Table::Capability, &Each.Capability) {
 			return Err(format!(
 				"capability `{}` is absent",
 
@@ -81,14 +81,13 @@ Family! {
 			));
 		}
 
-		if !S!(crate::Family::Has_Row(Store, crate::Table::Reducer, &Each.Reducer) |> Default) {
+		if !crate::Seal::Known(Store, crate::Table::Reducer, &Each.Reducer) {
 			return Err(format!("reducer `{}` is absent", Each.Reducer));
 		}
 
 		if !Each.Type.is_empty()
 
-			&& !S!(crate::Family::Has_Row(Store, crate::Table::Schema, &Each.Type) |> Default)
-
+			&& !crate::Seal::Known(Store, crate::Table::Schema, &Each.Type)
 		{
 			return Err(format!(
 				"feature type `{}` is not in Schema",

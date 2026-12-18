@@ -201,7 +201,7 @@ pub fn Apply(
 			};
 
 			let Digest =
-				crate::Model::Digest_Of(&format!("{}|{State}", One.Target));
+				crate::Seal::Digest(&[&One.Target, State]);
 
 			match Rails.iter_mut().find(|Each| Each.Id == One.Target) {
 				Some(Each) => {

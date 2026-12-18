@@ -42,14 +42,21 @@ pub fn Fn(
 
 	let Clean = Report.Clean();
 
-	let Digest = crate::Model::Digest_Of(&format!(
-		"{}|{}|{:?}|{:?}|{:?}",
-		Report.Composition,
-		Report.Binary_Bytes,
-		Report.Forbidden_Hits,
-		Report.Missing_Included,
-		Report.Missing_Tokens
-	));
+	let Bytes = Report.Binary_Bytes.to_string();
+
+	let Hits = format!("{:?}", Report.Forbidden_Hits);
+
+	let Included = format!("{:?}", Report.Missing_Included);
+
+	let Tokens = format!("{:?}", Report.Missing_Tokens);
+
+	let Digest = crate::Seal::Digest(&[
+		&Report.Composition,
+		&Bytes,
+		&Hits,
+		&Included,
+		&Tokens,
+	]);
 
 	let Receipt = crate::Receipt::Type {
 		Element:String::from("Build"),

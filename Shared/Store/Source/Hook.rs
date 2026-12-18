@@ -117,7 +117,7 @@ pub fn Attached(
 		.filter(|Each| Each.Table == Table && Each.Phase == Phase)
 		.collect();
 
-	Out.sort_by(|A, B| (A.Order, &A.Id).cmp(&(B.Order, &B.Id)));
+	crate::Family::Sort_By(&mut Out, |Each| (Each.Order, Each.Id.clone()));
 
 	Ok(Out)
 }

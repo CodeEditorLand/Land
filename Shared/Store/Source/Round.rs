@@ -93,7 +93,7 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 		.collect::<Vec<_>>()
 		.join(";");
 
-	let State = crate::Model::Digest_Of(&format!("{Input}|{Counts}"));
+	let State = crate::Seal::Digest(&[Input.as_str(), Counts.as_str()]);
 
 	let Settled =
 		S!(Or_Map(Previous.as_ref(), |Each| Each.State == State, false));
