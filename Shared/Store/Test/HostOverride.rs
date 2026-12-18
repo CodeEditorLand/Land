@@ -7,6 +7,10 @@ use std::path::Path;
 
 use Store::{HostOverride, HostProvider, HostSubstitution};
 
+mod Support;
+
+use Support::Scratch;
+
 fn Provider() -> HostProvider::Type {
 	HostProvider::Defaults()
 		.into_iter()
@@ -262,10 +266,7 @@ fn Substitution_Is_Reversible_And_Current_Is_Unique() {
 
 #[test]
 fn Override_And_Substitution_Round_Trip() {
-	let At = std::env::temp_dir()
-		.join(format!("store-host-override-{}.redb", std::process::id()));
-
-	let _ = std::fs::remove_file(&At);
+	let At = Scratch("host-override");
 
 	HostProvider::Write(&At, &HostProvider::Defaults())
 		.expect("writes providers");

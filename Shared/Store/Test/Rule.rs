@@ -7,6 +7,10 @@ use std::path::Path;
 
 use Store::{Probe, Rail, Rule};
 
+mod Support;
+
+use Support::Scratch;
+
 fn Rule_Row(Id:&str, Target:&str, Kind:&str, Inputs:&[&str]) -> Rule::Type {
 	let mut Each = Rule::Type {
 		Id:String::from(Id),
@@ -168,10 +172,7 @@ fn Probe_Rows_Validate_And_Round_Trip() {
 
 	assert!(Probe::Validate(Path::new(""), &Bad).is_err());
 
-	let At = std::env::temp_dir()
-		.join(format!("store-rule-{}.redb", std::process::id()));
-
-	let _ = std::fs::remove_file(&At);
+	let At = Scratch("rule");
 
 	let Rule_Row = Rule_Row("Not", "Rail/Not", "Not", &["Rail/B"]);
 

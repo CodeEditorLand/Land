@@ -7,6 +7,10 @@ use std::path::Path;
 
 use Store::{HostContract, HostProvider};
 
+mod Support;
+
+use Support::Scratch;
+
 fn Provider() -> HostProvider::Type {
 	HostProvider::Defaults()
 		.into_iter()
@@ -158,10 +162,7 @@ fn Resolve_Binds_The_Port_And_Refuses_Ambiguity() {
 
 #[test]
 fn Contract_And_Provider_Round_Trip() {
-	let At = std::env::temp_dir()
-		.join(format!("store-host-provider-{}.redb", std::process::id()));
-
-	let _ = std::fs::remove_file(&At);
+	let At = Scratch("host-provider");
 
 	HostContract::Write(&At, &HostContract::Defaults())
 		.expect("writes contracts");
