@@ -78,46 +78,7 @@ pub fn Emit_Cfg_Flags(
 	Ok(())
 }
 
-/// Write a generated file to `Dir` when given (a source-tree `Generated`
-/// directory), else to `OUT_DIR`.
-fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
-	match Dir {
-		Some(Dir) => Store::Emit::Out_At(Dir, File, Text).map(|_| ()),
-
-		None => Store::Emit::Out(File, Text).map(|_| ()),
-	}
-}
-
-/// Declare an `Emit_<Family>_Registry` writer: read `$Family` rows from the
-/// store, render them with `$Render`, and write `$File` into `Dir` (or
-/// `OUT_DIR`). The store is watched so a changed `Knowledge.redb` re-runs the
-/// build script.
-macro_rules! Emit_Registry {
-	($Name:ident, $Family:ident, $Render:ident, $File:literal) => {
-		pub fn $Name(
-			Directives:&mut Build,
-
-			Knowledge:&Path,
-
-			Dir:Option<&Path>,
-		) -> Result<(), String> {
-			Directives.Watch(&Knowledge.to_string_lossy());
-
-			let Rows = if Knowledge.is_file() {
-				Store::$Family::Read(Knowledge)?
-			} else {
-				Vec::new()
-			};
-
-			let Text = Store::Emit::$Render(&Rows)?;
-
-			Write($File, &Text, Dir)?;
-
-			Ok(())
-		}
-	};
-}
-
+// Declare an `Emit_<Family>_Registry` writer (macro in `Registry`).
 Emit_Registry!(Emit_Command_Registry, Command, Command_Registry, "Commands.rs");
 
 /// Emit the route registration from the stored route rows and active rails.
@@ -160,7 +121,7 @@ pub fn Emit_Route_Registration(
 	let Text =
 		Store::Emit::Route_Registration_For(&Rails, &Rows, &Capabilities)?;
 
-	Write("Routes.rs", &Text, Dir)?;
+	crate::Registry::Write("Routes.rs", &Text, Dir)?;
 
 	Ok(())
 }
@@ -187,79 +148,9 @@ Emit_Registry!(
 
 Emit_Registry!(Emit_Schema_Registry, Schema, Schema_Registry, "Schemas.rs");
 
-/// Declare the expanded and template renderers for one registry: read
-/// `$Family` rows from `Knowledge`, render the expanded text with
-/// `$Expanded_Emit` (written into `Target`) and the unexpanded store+walker
-/// with `$Template_Emit` (written into `Generated/`).
-macro_rules! Render_Registry {
-	(
-		$Expanded:ident,
-		$Template:ident,
-		$Family:ident,
-		$Expanded_Emit:ident,
-		$Template_Emit:ident
-	) => {
-		fn $Expanded(Knowledge:&Path) -> Result<String, String> {
-			let Rows = if Knowledge.is_file() {
-				Store::$Family::Read(Knowledge)?
-			} else {
-				Vec::new()
-			};
-
-			Store::Emit::$Expanded_Emit(&Rows)
-		}
-
-		fn $Template(Knowledge:&Path) -> Result<String, String> {
-			let Rows = if Knowledge.is_file() {
-				Store::$Family::Read(Knowledge)?
-			} else {
-				Vec::new()
-			};
-
-			Store::Emit::$Template_Emit(&Rows)
-		}
-	};
-}
-
-type Registry_Render = fn(&Path) -> Result<String, String>;
-
-/// One settled registry: file name, expanded renderer, template renderer.
-type Registry_Spec = (&'static str, Registry_Render, Registry_Render);
-
-/// Declare every settled table once: its store-reading writer
-/// (`Emit_<Family>_Registry`), its expanded and template renderers
-/// (`Render_<Family>`, `Template_<Family>`) and its place in the
-/// `Registries()` list the settlement loop walks. One line per table replaces
-/// three separate lists.
-macro_rules! Tables {
-
-	(
-		$( (
-			$Emit:ident,
-
-			$Render:ident,
-
-			$Template:ident,
-
-			$Family:ident,
-
-			$Expanded:ident,
-
-			$Templated:ident,
-
-			$File:literal
-		) ),* $(,)?
-	) => {
-		$( Emit_Registry!($Emit, $Family, $Expanded, $File); )*
-
-		$( Render_Registry!($Render, $Template, $Family, $Expanded, $Templated); )*
-
-		pub fn Registries() -> Vec<Registry_Spec> {
-			vec![ $( ( $File, $Render, $Template ) ),* ]
-		}
-	};
-}
-
+// The settled table list: macros and types live in `Registry`; this block
+// declares every family once (`Emit_<Family>_Registry`, `Render_*`,
+// `Template_*`, and `Registries()`).
 Tables! {
 	(
 		Emit_Service_Registry,
@@ -630,25 +521,9 @@ Tables! {
 	),
 }
 
-/// Write the expanded form into `Target` (`OUT_DIR/Expanded/<File>`): the
-/// final expansion the compiler builds from the template in `Generated/`.
-fn Write_Target(File:&str, Text:&str) -> Result<(), String> {
-	let Out_Dir = std::env::var("OUT_DIR")
-		.map_err(|_| "OUT_DIR is not set".to_string())?;
-
-	let Expanded = Path::new(&Out_Dir).join("Expanded");
-
-	Store::Emit::Out_At(&Expanded, File, Text).map(|_| ())
-}
-
-/// Fold, expand, fold the registry set until it settles: render every
-/// registry's expanded text and its unexpanded store+walker template, fold the
-/// expanded text back (parse + `COUNT`/`DIGEST` verification), build the
-/// settlement receipt from the folded digests, and repeat until two
-/// consecutive passes agree. Then write the template into `Dir` (`Generated/`),
-/// the expanded text into `Target` (`OUT_DIR/Expanded/`) and the receipt
-/// template into `Dir` (its expansion into `Target`). Returns the number of
-/// passes the settlement took.
+/// Fold, expand, fold the registry set until it settles (the loop lives in
+/// `Registry::Settle`), then write the templates into `Dir` and the expanded
+/// forms into `Target`. Returns the number of passes the settlement took.
 pub fn Settle_Registries(
 	Directives:&mut Build,
 
@@ -656,63 +531,7 @@ pub fn Settle_Registries(
 
 	Dir:Option<&Path>,
 ) -> Result<usize, String> {
-	Directives.Watch(&Knowledge.to_string_lossy());
-
-	let mut Previous:Option<Vec<(String, String)>> = None;
-
-	for Pass in 1..=8usize {
-		let mut Expanded:Vec<(String, String)> = Vec::new();
-
-		let mut Templates:Vec<(String, String)> = Vec::new();
-
-		let mut Files:Vec<(String, usize, String)> = Vec::new();
-
-		for (File, Render, Template) in Registries() {
-			let Text = Render(Knowledge)?;
-
-			let (Count, Digest, _Rows) = Store::Emit::Fold_Registry(&Text)
-				.map_err(|Each| format!("{File}: {Each}"))?;
-
-			let Walker = Template(Knowledge)?;
-
-			Files.push((File.to_string(), Count, Digest));
-
-			Expanded.push((File.to_string(), Text));
-
-			Templates.push((File.to_string(), Walker));
-		}
-
-		let Receipt = Store::Emit::Settlement_Registry(&Files)?;
-
-		Store::Emit::Fold_Registry(&Receipt)
-			.map_err(|Each| format!("Settlement.rs: {Each}"))?;
-
-		let Receipt_Template = Store::Emit::Settlement_Template(&Files)?;
-
-		Expanded.push(("Settlement.rs".to_string(), Receipt));
-
-		Templates.push(("Settlement.rs".to_string(), Receipt_Template));
-
-		match &Previous {
-			Some(Each) if *Each == Expanded => {
-				for (File, Text) in &Templates {
-					Write(File, Text, Dir)?;
-				}
-
-				for (File, Text) in &Expanded {
-					Write_Target(File, Text)?;
-				}
-
-				return Ok(Pass);
-			},
-
-			_ => {
-				Previous = Some(Expanded);
-			},
-		}
-	}
-
-	Err("Generated registries did not settle in 8 passes".to_string())
+	crate::Registry::Settle(Directives, Knowledge, Dir, &Registries())
 }
 
 /// Refuse when the store still waits for another Element's artefact.

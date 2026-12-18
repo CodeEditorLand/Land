@@ -82,6 +82,57 @@ fn a_bad_kind_is_refused() {
 	let _ = std::fs::remove_file(&At);
 }
 
+#[test]
+fn follow_runs_compose_and_after_edges_in_order() {
+	let At = Scratch("follow");
+
+	Connection::Write(
+		&At,
+		&[
+			Row("A", "Freeze::Run", "Keys::Collect", "Compose", 1),
+			Row("B", "Freeze::Run", "Check::Run", "Before", 2),
+		],
+	)
+	.expect("write connections");
+
+	let Ran = Connection::Follow(&At, "Freeze::Run").expect("follow");
+
+	assert_eq!(Ran.len(), 1);
+
+	assert_eq!(Ran[0].0, "A");
+
+	let Keys = Store::Keys::Read(&At).expect("keys");
+
+	assert!(!Keys.is_empty(), "the Compose target ran");
+
+	let Before = Connection::Of_Kind(&At, "Freeze::Run", "Before").expect("before");
+
+	assert_eq!(Before.len(), 1);
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn derive_folds_the_reducer_graph_into_edges() {
+	let At = Scratch("derive");
+
+	Store::Reducer::Write(&At, &Store::Reducer::Defaults()).expect("write reducers");
+
+	let Rows = Connection::Derive(&At).expect("derive");
+
+	assert!(Rows.iter().any(|Each| {
+		Each.From == "Tree::Derive"
+			&& Each.To == "Capability::Derive"
+			&& Each.Kind == "After"
+	}));
+
+	let Count = Connection::Write(&At, &Rows).expect("write derived");
+
+	assert_eq!(Count, Rows.len());
+
+	let _ = std::fs::remove_file(&At);
+}
+
 fn Seed_Selection(At:&std::path::Path) {
 	Store::Capability::Write(At, &Store::Capability::Defaults())
 		.expect("capabilities");

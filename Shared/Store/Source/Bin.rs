@@ -744,6 +744,17 @@ fn Checks(Arguments:&[String]) {
 			)
 			.unwrap_or(0);
 
+			let Connections = Store::Connection::Write(
+				std::path::Path::new(&Arguments[1]),
+				&Store::Connection::Defaults(),
+			)
+			.unwrap_or(0);
+
+			let _ = Store::Reducer::Run(
+				std::path::Path::new(&Arguments[1]),
+				"Connection::Derive",
+			);
+
 			let Keys = Store::Reducer::Run(
 				std::path::Path::new(&Arguments[1]),
 				"Keys::Collect",
@@ -752,7 +763,7 @@ fn Checks(Arguments:&[String]) {
 
 			println!(
 				"checks	{Count} check(s) written; {Terminals} terminal(s) \
-				 written; {Keys}"
+				 written; {Connections} connection(s) written; {Keys}"
 			);
 		},
 

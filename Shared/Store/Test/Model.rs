@@ -330,6 +330,9 @@ fn the_store_requirements_projection_is_current() {
 		Store::Terminal::Write(&Store, &Store::Terminal::Defaults())
 			.expect("writes terminals");
 
+		Store::Connection::Write(&Store, &Store::Connection::Defaults())
+			.expect("writes connections");
+
 		Store::Error::Write(&Store, &Store::Error::Defaults())
 			.expect("writes errors");
 

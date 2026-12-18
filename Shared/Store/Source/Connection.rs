@@ -140,3 +140,96 @@ pub fn Edges(Store:&std::path::Path, From:&str) -> Result<Vec<Type>, String> {
 
 	Ok(Out)
 }
+
+/// The outgoing edges of one reducer of one kind (`Compose`, `After`,
+/// `Before`), ordered by `Order` then `Id`.
+pub fn Of_Kind(
+	Store:&std::path::Path,
+
+	From:&str,
+
+	Kind:&str,
+) -> Result<Vec<Type>, String> {
+	Ok(Edges(Store, From)?
+		.into_iter()
+		.filter(|Each| Each.Kind == Kind)
+		.collect())
+}
+
+/// Follow the outgoing `Compose` and `After` edges of `From`: each `To` runs
+/// through `Reducer::Run` in `Order` inside one transaction, so a failing edge
+/// rolls the whole unit back. `Before` edges are returned by `Of_Kind` for a
+/// dispatcher to run before `From`.
+pub fn Follow(
+	Store:&std::path::Path,
+
+	From:&str,
+) -> Result<Vec<(String, String)>, String> {
+	let Outgoing:Vec<Type> = Edges(Store, From)?
+		.into_iter()
+		.filter(|Each| Each.Kind == "Compose" || Each.Kind == "After")
+		.collect();
+
+	if Outgoing.is_empty() {
+		return Ok(Vec::new());
+	}
+
+	crate::Family::Txn(Store, || {
+		let mut Ran:Vec<(String, String)> = Vec::new();
+
+		for Each in &Outgoing {
+			let Outcome = crate::Reducer::Run(Store, &Each.To)?;
+
+			Ran.push((Each.Id.clone(), Outcome));
+		}
+
+		Ok(Ran)
+	})
+}
+
+/// Fold the Reducer graph into Connection rows: for every reducer `A` and
+/// reducer `B` whose `Reads` include a table `A` writes, add `A->B`
+/// (`After`, order 0) unless an edge with the same `From`/`To` exists.
+/// Existing rows win; the result is sorted by `Id`.
+pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+	let Stored = crate::Reducer::Read(Store)?;
+
+	let Reducers = if Stored.is_empty() {
+		crate::Reducer::Defaults()
+	} else {
+		Stored
+	};
+
+	let mut Out:Vec<Type> = Read(Store)?;
+
+	for A in &Reducers {
+		for B in &Reducers {
+			if A.Id == B.Id {
+				continue;
+			}
+
+			let Overlap =
+				A.Writes.iter().any(|Write| B.Reads.contains(Write));
+
+			if !Overlap {
+				continue;
+			}
+
+			if Out.iter().any(|Each| Each.From == A.Id && Each.To == B.Id) {
+				continue;
+			}
+
+			Out.push(Type {
+				Id:format!("{}->{}", A.Id, B.Id),
+				From:A.Id.clone(),
+				To:B.Id.clone(),
+				Kind:String::from("After"),
+				Order:0,
+			});
+		}
+	}
+
+	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+
+	Ok(Out)
+}

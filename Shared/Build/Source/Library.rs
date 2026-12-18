@@ -28,6 +28,9 @@ pub mod Template;
 
 pub mod Binary;
 
+#[macro_use]
+pub mod Registry;
+
 pub mod Emit;
 
 use Store::{Model, Requirement};

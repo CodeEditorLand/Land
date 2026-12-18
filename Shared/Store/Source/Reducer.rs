@@ -130,6 +130,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Concept::Fold", "Store", "Derive", &["Family", "Concept"], &["Concept"]),
 
 		("Concept::Seal", "Store", "Derive", &["Concept", "Freeze"], &["Freeze"]),
+		("Connection::Derive", "Store", "Derive", &["Reducer", "Connection"], &["Connection"]),
 
 		("Lock::Write", "Store", "Derive", &["Freeze", "Lock"], &["Lock"]),
 
@@ -633,6 +634,14 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				crate::Freeze::Write(Store, &[Row])?;
 
 				Ok(String::from("derive Concept::Seal -> 1 concept freeze"))
+			},
+
+			"Connection::Derive" => {
+				let Rows = crate::Connection::Derive(Store)?;
+
+				let Count = crate::Connection::Write(Store, &Rows)?;
+
+				Ok(format!("derive Connection::Derive -> {Count} connection(s)"))
 			},
 
 			"Lock::Write" => {
