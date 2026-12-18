@@ -127,6 +127,10 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Freeze::Derive", "Store", "Derive", &["Env", "Freeze"], &["Freeze"]),
 
+		("Concept::Fold", "Store", "Derive", &["Family", "Concept"], &["Concept"]),
+
+		("Concept::Seal", "Store", "Derive", &["Concept", "Freeze"], &["Freeze"]),
+
 		("Lock::Write", "Store", "Derive", &["Freeze", "Lock"], &["Lock"]),
 
 		("Lock::Verify", "Store", "Reduce", &["Lock", "Freeze"], &["Lock"]),
@@ -142,6 +146,47 @@ pub fn With_Lifecycle(Store:&Path, Which:&str) -> Result<Vec<Type>, String> {
 		.into_iter()
 		.filter(|Each| Each.Lifecycle == Which)
 		.collect())
+}
+
+/// Run `Id` with `Context` as the current invocation context.
+pub fn Run_In_Context(
+	Store:&Path,
+
+	Id:&str,
+
+	Context:&crate::Context::Type,
+) -> Result<String, String> {
+	crate::Context::With(Context.clone(), || Run(Store, Id))
+}
+
+/// Run every reducer registered with one lifecycle (`Init`, `Connected`,
+/// `Disconnected`, `Upgrade`) in one transaction, under the anonymous
+/// context. Returns `(Reducer.Id, output)` per ran reducer.
+pub fn Run_Lifecycle(
+	Store:&Path,
+
+	Which:&str,
+) -> Result<Vec<(String, String)>, String> {
+	let Rows = With_Lifecycle(Store, Which)?;
+
+	if Rows.is_empty() {
+		return Ok(Vec::new());
+	}
+
+	crate::Family::Txn(Store, || {
+		let mut Ran:Vec<(String, String)> = Vec::new();
+
+		for Each in &Rows {
+			let Outcome = crate::Context::With(
+				crate::Context::Type::Anonymous(),
+				|| Run(Store, &Each.Id),
+			)?;
+
+			Ran.push((Each.Id.clone(), Outcome));
+		}
+
+		Ok(Ran)
+	})
 }
 
 /// Dispatch one reducer by id: the single entry point for the REPL and any
@@ -572,6 +617,22 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 				let Count = crate::Freeze::Write(Store, &Rows)?;
 
 				Ok(format!("derive Freeze::Derive -> {Count} freeze(s)"))
+			},
+
+			"Concept::Fold" => {
+				let Rows = crate::Concept::Fold(Store)?;
+
+				let Count = crate::Concept::Write(Store, &Rows)?;
+
+				Ok(format!("derive Concept::Fold -> {Count} concept(s)"))
+			},
+
+			"Concept::Seal" => {
+				let Row = crate::Concept::Seal(Store)?;
+
+				crate::Freeze::Write(Store, &[Row])?;
+
+				Ok(String::from("derive Concept::Seal -> 1 concept freeze"))
 			},
 
 			"Lock::Write" => {

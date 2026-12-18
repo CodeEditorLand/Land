@@ -86,7 +86,9 @@ Family! {
 		}
 
 		if !Each.Type.is_empty()
+
 			&& !S!(crate::Family::Has_Row(Store, crate::Table::Schema, &Each.Type) |> Default)
+
 		{
 			return Err(format!(
 				"feature type `{}` is not in Schema",

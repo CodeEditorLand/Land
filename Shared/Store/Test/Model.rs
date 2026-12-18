@@ -471,7 +471,9 @@ fn the_store_requirements_projection_is_current() {
 				"Rail::Reduce",
 				"Manifest::Derive_From_Rails",
 				"Feature::Derive",
-				"Check::Run"
+				"Check::Run",
+				"Freeze::Run",
+				"Lock::Verify"
 			],
 			"the cascade order is derived from the Reducer graph"
 		);
@@ -523,6 +525,7 @@ fn the_store_requirements_projection_is_current() {
 			Store::Lock::Descriptor(),
 			Store::View::Descriptor(),
 			Store::ProducedBy::Descriptor(),
+			Store::Concept::Descriptor(),
 		] {
 			let Rows = (Family.Rows)(&Store).expect("reads family rows");
 

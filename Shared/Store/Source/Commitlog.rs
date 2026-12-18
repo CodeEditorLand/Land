@@ -11,12 +11,11 @@
 //!
 //! ## Why it exists
 //!
-//! SpacetimeDB keeps a commitlog as the durable record of committed
-//! transactions (replay, replication, history). redb already writes its own
-//! WAL; this family is the *semantic* log on top: which logical transaction
-//! committed, what it wrote, and its digest, so a reader can walk history or
-//! verify a replay without decoding redb pages. A rolled-back transaction
-//! leaves no row.
+//! A commitlog is the durable record of committed transactions (replay,
+//! replication, history). redb already writes its own WAL; this family is the
+//! *semantic* log on top: which logical transaction committed, what it wrote,
+//! and its digest, so a reader can walk history or verify a replay without
+//! decoding redb pages. A rolled-back transaction leaves no row.
 //!
 //! ## What it refuses
 //!

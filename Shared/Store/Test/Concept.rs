@@ -1,0 +1,102 @@
+//! # Store::Concept test: organised concepts are self-sealing rows
+
+use std::path::PathBuf;
+
+use Store::Concept;
+
+fn Scratch(Name:&str) -> PathBuf {
+	let At = std::env::temp_dir()
+		.join(format!("land-store-concept-{Name}-{}.redb", std::process::id()));
+
+	let _ = std::fs::remove_file(&At);
+
+	At
+}
+
+#[test]
+fn the_default_concepts_are_organised_and_sealed() {
+	let At = Scratch("defaults");
+
+	Concept::Write(&At, &Concept::Defaults()).expect("write concepts");
+
+	let All = Concept::Read(&At).expect("read concepts");
+
+	assert!(All.len() >= 10);
+
+	let Schedule = Concept::For_Family(&At, "Schedule").expect("by family");
+
+	assert_eq!(Schedule.len(), 1);
+
+	assert_eq!(Schedule[0].Id, "Schedule");
+
+	let Digest = Concept::Set_Digest(&All);
+
+	assert_eq!(Digest.len(), 64);
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn a_tampered_concept_breaks_the_seal() {
+	let At = Scratch("seal");
+
+	let mut Rows = Concept::Defaults();
+
+	let mut One = Rows.remove(0);
+
+	One.Definition.push_str(" (edited)");
+
+	assert!(Concept::Write(&At, &[One]).is_err());
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn a_bad_status_is_refused() {
+	let At = Scratch("status");
+
+	let mut One = Concept::Defaults().remove(0);
+
+	One.Status = "Maybe".to_string();
+
+	One.Digest = Concept::Digest_For(&One);
+
+	assert!(Concept::Write(&At, &[One]).is_err());
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn fold_covers_every_family_and_seal_freezes_the_set() {
+	let At = Scratch("fold");
+
+	Concept::Write(&At, &Concept::Defaults()).expect("write concepts");
+
+	assert!(!Concept::Families_Without_Concept(&At).expect("gaps").is_empty());
+
+	let Folded = Concept::Fold(&At).expect("fold");
+
+	Concept::Write(&At, &Folded).expect("write folded concepts");
+
+	assert!(
+		Concept::Families_Without_Concept(&At).expect("gaps").is_empty(),
+		"every family has a concept after fold"
+	);
+
+	let Seal = Concept::Seal(&At).expect("seal");
+
+	assert_eq!(Seal.Kind, "Concept");
+
+	assert_eq!(Seal.Target, "concepts");
+
+	let Expected = serde_json::to_string(&Concept::Set_Digest(
+		&Concept::Read(&At).expect("read"),
+	))
+	.expect("json");
+
+	assert_eq!(Seal.Value, Expected);
+
+	Store::Freeze::Write(&At, &[Seal]).expect("write concept freeze");
+
+	let _ = std::fs::remove_file(&At);
+}

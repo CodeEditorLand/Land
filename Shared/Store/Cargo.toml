@@ -82,6 +82,10 @@ name = "Workaround"
 path = "Test/Workaround.rs"
 
 [[test]]
+name = "Witness"
+path = "Test/Witness.rs"
+
+[[test]]
 name = "Emit"
 path = "Test/Emit.rs"
 
@@ -129,6 +133,18 @@ path = "Test/Commitlog.rs"
 [[test]]
 name = "Freeze"
 path = "Test/Freeze.rs"
+
+[[test]]
+name = "Context"
+path = "Test/Context.rs"
+
+[[test]]
+name = "View"
+path = "Test/View.rs"
+
+[[test]]
+name = "Concept"
+path = "Test/Concept.rs"
 
 # The tool a shell build calls: a non-Rust Element can publish through it, which is
 # what keeps the daisy chain from stopping at the first pnpm-driven Element.

@@ -67,9 +67,13 @@ Family! {
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Id.is_empty()
+
 			|| Each.Artifact.is_empty()
+
 			|| Each.Producer.is_empty()
+
 			|| Each.Profile.is_empty()
+
 		{
 			return Err(String::from(
 				"a producer edge needs an id, an artefact, a producer and a profile",
@@ -79,6 +83,7 @@ Family! {
 		if !matches!(Each.Profile.as_str(), "debug" | "release") {
 			return Err(format!(
 				"a producer profile is debug or release (got `{}`)",
+
 				Each.Profile
 			));
 		}

@@ -91,6 +91,10 @@ pub mod View;
 
 pub mod ProducedBy;
 
+pub mod Context;
+
+pub mod Concept;
+
 pub mod Consumer;
 
 pub mod Cascade;
@@ -132,6 +136,10 @@ pub mod Position;
 pub mod Extension;
 
 pub mod Workaround;
+
+pub mod Obligation;
+
+pub mod Witness;
 
 pub mod Placement;
 

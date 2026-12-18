@@ -10,14 +10,14 @@
 //!
 //! ## Why it exists
 //!
-//! SpacetimeDB views are read-only functions computed from tables, subscribable
-//! and incrementally refreshed. Land's read side was implicit: a projection
-//! rendered from tables, a `Generated/` table materialised from rows, a
-//! `Transform` that only reads. As rows, views are facts: a consumer can list
-//! what is derived and from what, `Generated/Views.rs` materialises the view
-//! registry for the binary, and a `Subscription` can name a view as its
-//! output. `Transform` stays the reusable pure function; `View` is the
-//! declaration that reads tables and writes nothing.
+//! A read-only derived function computed from tables, subscribable and
+//! incrementally refreshed, was implicit: a projection rendered from tables, a
+//! `Generated/` table materialised from rows, a `Transform` that only reads.
+//! As rows, views are facts: a consumer can list what is derived and from
+//! what, `Generated/Views.rs` materialises the view registry for the binary,
+//! and a `Subscription` can name a view as its output. `Transform` stays the
+//! reusable pure function; `View` is the declaration that reads tables and
+//! writes nothing.
 //!
 //! ## What it refuses
 //!
@@ -89,6 +89,24 @@ pub fn For_Element(
 	let mut Out:Vec<Type> = Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Element == Element)
+		.collect();
+
+	Out.sort_by(|A, B| A.Id.cmp(&B.Id));
+
+	Ok(Out)
+}
+
+/// The views that read one table, ordered by `Id`: the set an incremental
+/// refresh recomputes when that table changes (a transaction's write-set maps
+/// to the views reading those tables).
+pub fn Reading(
+	Store:&std::path::Path,
+
+	Table:&str,
+) -> Result<Vec<Type>, String> {
+	let mut Out:Vec<Type> = Read(Store)?
+		.into_iter()
+		.filter(|Each| Each.Reads.iter().any(|Read| Read == Table))
 		.collect();
 
 	Out.sort_by(|A, B| A.Id.cmp(&B.Id));

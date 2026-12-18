@@ -1,0 +1,64 @@
+//! Witness macro: generated id, requirement row and probe call.
+
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
+
+use std::path::Path;
+
+pub mod Example {
+	Store::Witness! {
+		Name: Example_Probe,
+
+		Element: "Store",
+
+		Subject: "Test/Witness",
+
+		Expected: "the probe body runs and returns Ok",
+
+		Gate: "cargo test -p Store --test Witness",
+
+		Probe: |_Store: &std::path::Path| Ok(())
+	}
+}
+
+#[test]
+fn Requirement_Names_Its_Id_Element_And_Gate() {
+	let Row = Example::Requirement();
+
+	assert_eq!(Example::ID, "Example_Probe");
+
+	assert_eq!(Row.Element, "Store");
+
+	assert_eq!(Row.Id, "Example_Probe");
+
+	assert_eq!(Row.Predicate, "Example_Probe");
+
+	assert_eq!(Row.Status, "Open");
+
+	assert_eq!(Row.Source, "Witness!");
+}
+
+#[test]
+fn Probe_Runs_The_Authored_Body() {
+	assert!(Example::Probe(Path::new("")).is_ok());
+}
+
+pub mod Failing {
+	Store::Witness! {
+		Name: Failing_Probe,
+
+		Element: "Store",
+
+		Subject: "Test/Witness",
+
+		Expected: "a probe that refuses names the symptom",
+
+		Gate: "cargo test -p Store --test Witness",
+
+		Probe: |_Store: &std::path::Path| Err(String::from("symptom observed"))
+	}
+}
+
+#[test]
+fn Failing_Probe_Reports_Its_Error() {
+	assert_eq!(Failing::Probe(Path::new("")).unwrap_err(), "symptom observed");
+}

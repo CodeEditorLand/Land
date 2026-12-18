@@ -612,6 +612,22 @@ Tables! {
 
 		"Views.rs"
 	),
+
+	(
+		Emit_Concept_Registry,
+
+		Render_Concept,
+
+		Template_Concept,
+
+		Concept,
+
+		Concept_Registry,
+
+		Concept_Template,
+
+		"Concepts.rs"
+	),
 }
 
 /// Write the expanded form into `Target` (`OUT_DIR/Expanded/<File>`): the

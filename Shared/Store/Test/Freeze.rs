@@ -217,3 +217,79 @@ fn lock_verify_detects_a_changed_freeze() {
 
 	let _ = std::fs::remove_file(&At);
 }
+
+#[test]
+fn derive_reads_the_product_descriptor_and_overlays_env() {
+	let Root = std::env::temp_dir()
+		.join(format!("land-store-freeze-derive-{}", std::process::id()));
+
+	let _ = std::fs::remove_dir_all(&Root);
+
+	std::fs::create_dir_all(Root.join("Element/Sky/Public"))
+		.expect("descriptor dir");
+
+	std::fs::create_dir_all(Root.join("Shared")).expect("shared dir");
+
+	std::fs::create_dir_all(Root.join("Target")).expect("target dir");
+
+	std::fs::write(
+		Root.join("Element/Sky/Public/product.json"),
+		"{\n	\"dataFolderName\": \".from-file\",\n	\"enableTelemetry\": \
+		 false,\n	\"quality\": \"stable\"\n}\n",
+	)
+	.expect("write descriptor");
+
+	let At = Root.join("Target/Knowledge.redb");
+
+	let Env = |Key:&str, Value:&str| {
+		Store::Env::Type {
+			Key:Key.to_string(),
+
+			Profiles:vec!["test".to_string()],
+
+			Value:Value.to_string(),
+
+			Reader:"test".to_string(),
+
+			Verdict:"Read".to_string(),
+		}
+	};
+
+	Store::Env::Write(
+		&At,
+		&[
+			Env("ProductFlavor", "macos-arm64-desktop"),
+			Env("ProductDataFolderName", ".from-env"),
+		],
+	)
+	.expect("write env");
+
+	let Rows = Freeze::Derive(&At).expect("derive");
+
+	let Find = |Key:&str| Rows.iter().find(|Each| Each.Key == Key).cloned();
+
+	let Folder = Find("dataFolderName").expect("dataFolderName row");
+
+	assert_eq!(Folder.Variant, "macos-arm64-desktop");
+
+	assert_eq!(Folder.Value, "\".from-env\"");
+
+	assert_eq!(Folder.Derivation, "Env/ProductDataFolderName");
+
+	let Telemetry = Find("enableTelemetry").expect("enableTelemetry row");
+
+	assert_eq!(Telemetry.Value, "false");
+
+	assert_eq!(Telemetry.Derivation, "Element/Sky/Public/product.json");
+
+	let Quality = Find("quality").expect("quality row");
+
+	assert_eq!(Quality.Value, "\"stable\"");
+
+	assert!(
+		Rows.iter()
+			.all(|Each| Each.Kind == "Product" && Each.Target == "product")
+	);
+
+	let _ = std::fs::remove_dir_all(&Root);
+}

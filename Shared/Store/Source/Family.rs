@@ -635,10 +635,8 @@ pub fn Has_Row(
 		return Ok(false);
 	};
 
-	let Found = Table
-		.get(Key)
-		.map_err(|Problem| format!("{Problem}"))?
-		.is_some();
+	let Found =
+		Table.get(Key).map_err(|Problem| format!("{Problem}"))?.is_some();
 
 	Ok(Found)
 }
@@ -678,6 +676,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Reference::Descriptor(),
 		crate::Extension::Descriptor(),
 		crate::Workaround::Descriptor(),
+		crate::Obligation::Descriptor(),
 		crate::Placement::Descriptor(),
 		crate::ExtensionPoint::Descriptor(),
 		crate::Keybinding::Descriptor(),
@@ -705,6 +704,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Lock::Descriptor(),
 		crate::View::Descriptor(),
 		crate::ProducedBy::Descriptor(),
+		crate::Concept::Descriptor(),
 		crate::Consumer::Descriptor(),
 	]
 }

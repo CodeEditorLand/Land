@@ -1,0 +1,73 @@
+//! # Store::View / Store::Migration test: incremental view refresh primitive and the safe-change allow-list
+
+use std::path::PathBuf;
+
+use Store::{Migration, View};
+
+fn Scratch(Name:&str) -> PathBuf {
+	let At = std::env::temp_dir()
+		.join(format!("land-store-view-{Name}-{}.redb", std::process::id()));
+
+	let _ = std::fs::remove_file(&At);
+
+	At
+}
+
+fn Row(Id:&str, Element:&str, Reads:&[&str], Output:&str) -> View::Type {
+	View::Type {
+		Id:Id.to_string(),
+
+		Element:Element.to_string(),
+
+		Reads:Reads.iter().map(|Each| Each.to_string()).collect(),
+
+		Output:Output.to_string(),
+
+		Derivation:"test".to_string(),
+	}
+}
+
+#[test]
+fn reading_returns_the_views_that_read_a_table() {
+	let At = Scratch("reading");
+
+	View::Write(
+		&At,
+		&[
+			Row(
+				"Store/Services",
+				"Store",
+				&["Service", "Boundary"],
+				"Services.md",
+			),
+			Row("Store/Schemas", "Store", &["Schema"], "Schemas.md"),
+			Row("Store/Both", "Store", &["Schema", "Service"], "Both.md"),
+		],
+	)
+	.expect("write views");
+
+	let By_Schema = View::Reading(&At, "Schema").expect("reading schema");
+
+	let Ids:Vec<&str> = By_Schema.iter().map(|Each| Each.Id.as_str()).collect();
+
+	assert_eq!(Ids, vec!["Store/Both", "Store/Schemas"]);
+
+	let By_Menu = View::Reading(&At, "Menu").expect("reading menu");
+
+	assert!(By_Menu.is_empty());
+
+	let _ = std::fs::remove_file(&At);
+}
+
+#[test]
+fn the_safe_change_allow_list_matches_spacetimedb() {
+	assert!(Migration::Safe("AddTable"));
+
+	assert!(Migration::Safe("PrivateToPublic"));
+
+	assert!(Migration::Safe("RemoveUnique"));
+
+	assert!(!Migration::Safe("DropColumn"));
+
+	assert!(!Migration::Safe("RenameTable"));
+}

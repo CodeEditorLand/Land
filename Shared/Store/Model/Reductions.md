@@ -3,7 +3,7 @@
 # Store - Reductions
 
 revision: `working-tree`
-digest: `363a2acb3bbcf2b8b30dbb05563cf1b5a5c99536bd1172d1f8a79165bd91dd3f`
+digest: `7184f62fe61702ca519dd5d0e4f2abaa302eecef02123774edf346b212632ab9`
 
 | Reducer | Seq | Output_Digest | Touches |
 |---|---:|---|---|
@@ -65,14 +65,24 @@ digest: `363a2acb3bbcf2b8b30dbb05563cf1b5a5c99536bd1172d1f8a79165bd91dd3f`
 | `Keys::Collect` | 41 | `d1b950211173b4fc49c7005e7bd2be7eb76a1ff503858b267ed849077d9d102f` | - |
 | `Keys::Collect` | 42 | `632286a775aacc73ce7291cdc1fac8924df2ad61700c78d6c9755f484ea892b8` | - |
 | `Keys::Collect` | 43 | `f206ed07c5e157ce46ce21ad31ec507c30adea49b75bba77438a4f7fd013ca5c` | - |
+| `Keys::Collect` | 44 | `632286a775aacc73ce7291cdc1fac8924df2ad61700c78d6c9755f484ea892b8` | - |
+| `Keys::Collect` | 45 | `778db5f0fb95e8e7a7978cd9b970e8da245e01d084ffefa5195518ffca13e4db` | - |
+| `Keys::Collect` | 46 | `3dc1259c9dd9acb6d685032a3a02f8ee11847396b6a6d5cc14726fc1b4d2417f` | - |
+| `Keys::Collect` | 47 | `bbbac449724590405c8c12e0854fb0bd688795abf63d6319731f787fcbf06414` | - |
+| `Keys::Collect` | 48 | `ed51832cbe666f90f9c9b6107f6fda710653d318edc7d9d0802e4601bba57e5f` | - |
+| `Keys::Collect` | 49 | `d1119910e9e7a557d124c86cc1108d5f7a05782ba6518696aa561528ebcb2443` | - |
 | `Keys::Collect` | 5 | `a94567bd946d6ec15a770df3c8a976988a5ee8fd91b3e5f4b40b87df005db425` | - |
+| `Keys::Collect` | 50 | `e51b30e7e9749d0a947eb9143776b4e4d2bae4d4da2a287517320a329b825856` | - |
+| `Keys::Collect` | 51 | `7e4d94e0081809b1be975fb46bab9534d6dcaa6b44024c9ce0314ce270361afa` | - |
 | `Keys::Collect` | 6 | `53ed359a7433d024d65e30ce7e04c758552ab1d43001d6cba8edaf92cf1d9255` | - |
 | `Keys::Collect` | 7 | `2fc3e7969bd897d4a8d273bee42c71dd83f6fca6878e14588b98f9f95f8401cc` | - |
 | `Keys::Collect` | 8 | `aac76f428608dec0cf61c9aebca329738fb955f0daddee8c435a502f87205b5f` | - |
 | `Keys::Collect` | 9 | `b96172414ed84db6e371795c163bc80e35a3309a93091c2997ddb3e799620ca0` | - |
 | `Manifest::Derive_From_Rails` | 1 | `bc46d9e266651ddbeffe0b10108d4587ff10cb27afeca5345f6a1fbb0aab1b17` | - |
 | `Manifest::Derive_From_Rails` | 2 | `5e07078cc5bca739ff68d3f8f73bb3bf4daf9efbff8eae2c26af128d7c0fc558` | - |
+| `Placement::Apply` | 1 | `7d553d9bf230facd235d0788c8563b445306106d2fe9e36fc2cd9aa6dc85d53e` | `Sky/NodeShell\|Element/Sky/Target/Node/index.html\|Element/Rest/Target/Microsoft/VSCode/out/vs/code/browser/workbench/workbench.html` |
 | `Position::Derive` | 1 | `2901ade699a4af09e44dd84a4d992764715f1e6b995114ba8cf77ba84acad57b` | - |
+| `Position::Derive` | 10 | `d59d57931d30f5a292c13b5604a99d325908c7940e8089a80f1ca1f013eecfdf` | - |
 | `Position::Derive` | 2 | `6283759e7bd64701ee5044c3e76bc849a61aa78f90616e6e0b675b55a47a3a31` | - |
 | `Position::Derive` | 3 | `ed2bbc18428f2e5153ce9f79c8fe38b072ca8bb4810d65046a51a2c6e5a27c0a` | - |
 | `Position::Derive` | 4 | `85b7f4fa5cfc32692bd6b0cc3ffcd737c845225ed793f5dc1b9f1e6a92b72223` | - |
@@ -80,10 +90,12 @@ digest: `363a2acb3bbcf2b8b30dbb05563cf1b5a5c99536bd1172d1f8a79165bd91dd3f`
 | `Position::Derive` | 6 | `e54d61aa3aee697b2bc6203e08296e72fedf5d16b7e9739f249995b9e40b5b81` | - |
 | `Position::Derive` | 7 | `4d53a24d23adbe4f6641d9f0bb66d27bc5dbedb0293c1ad6e1751f1cd1b1f50f` | - |
 | `Position::Derive` | 8 | `d59d57931d30f5a292c13b5604a99d325908c7940e8089a80f1ca1f013eecfdf` | - |
+| `Position::Derive` | 9 | `83e925c40c0c1ade62318318b43be1f8510ba3285559c42c7ade3a84f784d91c` | - |
 | `Procedure/Export` | 1 | `8c9550d96ed8c233b69995f352e92df86366e569b1e35a6baffaf9a701bdeb0e` | - |
 | `Procedure/Infer` | 1 | `9003fa5abdb32029c7a7a67ad0cafd6c68dd961c9e6fe40a604dd2a3ecbeb9f4` | - |
 | `Procedure/Infer` | 2 | `5b1dba71c871331363cd356fe29f7cbfb01f7f5446790cf4b067a9ba74235b3b` | - |
 | `Procedure/Substitute` | 1 | `c598d31c416084098483450f96cd6f4108c962714445b30057e7deab350ff19a` | - |
+| `Procedure/Substitute` | 10 | `02aafa65c052f8a479acd15f6473cc1ac12b1502fa92b08afb791b7112b2e0d4` | - |
 | `Procedure/Substitute` | 2 | `cd99c87c6c7456a5eff69003f29a91b509eea6ef0f0bad766a181edab8feba86` | - |
 | `Procedure/Substitute` | 3 | `842de86ae6f8b19d5b7e9584ac173d308df59145b9e8042d1974b1565794d4bf` | - |
 | `Procedure/Substitute` | 4 | `ce6f8900c95bf473124c740a03560eaefd4696a9b10b958afcbf98781186fd10` | - |

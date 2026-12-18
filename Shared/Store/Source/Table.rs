@@ -334,6 +334,11 @@ pub const View:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Produced_By:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Produced_By");
 
+/// One organised store concept: id, title, family, source, definition, status,
+/// digest.
+pub const Concept:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Concept");
+
 /// One declared workaround with its cause, regime and retirement.
 pub const Workaround:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Workaround");

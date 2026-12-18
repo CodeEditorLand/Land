@@ -177,3 +177,94 @@ pub fn Write_With(
 
 	Ok(Count)
 }
+
+/// Resolve every workaround row's `Cause` (`Family/Id`) against the declared
+/// rows: `Obligation`, `Need` (keyed by tool) or `Decision`. Returns the
+/// unresolved causes by row id; an empty list means every cause resolves.
+pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<String>, String> {
+	let Rows = Read(Store)?;
+
+	let Obligations = crate::Obligation::Read(Store)?;
+
+	let Needs = crate::Need::Read(Store)?;
+
+	let Decisions = crate::Decision::Read(Store)?;
+
+	let mut Out:Vec<String> = Vec::new();
+
+	for Each in Rows {
+		let Some((Family, Id)) = Each.Cause.split_once('/') else {
+			Out.push(format!(
+				"{}: cause `{}` is not `Family/Id`",
+				Each.Id, Each.Cause
+			));
+
+			continue;
+		};
+
+		let Known = match Family {
+			"Obligation" => Obligations.iter().any(|One| One.Id == Id),
+
+			"Need" => Needs.iter().any(|One| One.Tool == Id),
+
+			"Decision" => Decisions.iter().any(|One| One.Id == Id),
+
+			_ => false,
+		};
+
+		if !Known {
+			Out.push(format!(
+				"{}: cause `{}` does not resolve",
+				Each.Id, Each.Cause
+			));
+		}
+	}
+
+	Ok(Out)
+}
+
+/// Workaround rows whose `Obligation` cause is `Closed` while the row is not
+/// `Retired`: the fix landed, so the row and its code must be gone.
+pub fn Stale(Store:&std::path::Path) -> Result<Vec<String>, String> {
+	let Rows = Read(Store)?;
+
+	let Obligations = crate::Obligation::Read(Store)?;
+
+	let mut Out:Vec<String> = Vec::new();
+
+	for Each in Rows {
+		if Each.Status == "Retired" {
+			continue;
+		}
+
+		let Some(("Obligation", Id)) = Each.Cause.split_once('/') else {
+			continue;
+		};
+
+		if let Some(One) = Obligations.iter().find(|One| One.Id == Id) {
+			if One.Status == "Closed" {
+				Out.push(format!(
+					"{}: cause `{}` is Closed but the workaround is {}",
+					Each.Id, Each.Cause, Each.Status
+				));
+			}
+		}
+	}
+
+	Ok(Out)
+}
+
+/// Count workaround rows per Element: the census the projection reports and
+/// the retirement gate expects to shrink, never grow.
+pub fn Census(Store:&std::path::Path) -> Result<Vec<(String, usize)>, String> {
+	let Rows = Read(Store)?;
+
+	let mut Map:std::collections::BTreeMap<String, usize> =
+		std::collections::BTreeMap::new();
+
+	for Each in Rows {
+		*Map.entry(Each.Element).or_default() += 1;
+	}
+
+	Ok(Map.into_iter().collect())
+}

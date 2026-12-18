@@ -3,9 +3,9 @@
 //! ## What this is
 //!
 //! `Reference` rows: `{ Id, Source, Concepts, Family }` - one row per external
-//! model the store's design borrows from (xstate statecharts, SpacetimeDB
-//! tables/reducers/deep-core style, effect-ts Layer/Schema, oxc AST, foldkit
-//! model/update/view, tauri-docs, ratatui), naming the family it informs.
+//! model the store's design borrows from (statecharts, table/reducer stores,
+//! effect-ts Layer/Schema, oxc AST, foldkit model/update/view, tauri-docs,
+//! ratatui), naming the family it informs.
 //!
 //! Declared through `Family!` (`Projection: "references"`). References are by
 //! id and source name only - never a machine-local path.
@@ -145,6 +145,10 @@ pub const None_Reference:&[(&str, &str)] = &[
 		 and retirement",
 	),
 	(
+		"Obligation",
+		"store-internal; improper mechanisms that cause a declared workaround",
+	),
+	(
 		"Placement",
 		"store-internal; build-time placements applied by Maintain's Place \
 		 reducer",
@@ -183,6 +187,11 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"Produced_By",
 		"store-internal; producer edge of an artefact (producer, profile, \
 		 binary digest, lock digest)",
+	),
+	(
+		"Concept",
+		"store-internal; organised store concept (family, source, status, \
+		 self-sealing digest)",
 	),
 	("Keybinding", "scanned from source by Rest facts"),
 	("Menu", "scanned from source by Rest facts"),

@@ -10,8 +10,8 @@
 //!
 //! ## Why it exists
 //!
-//! SpacetimeDB allows a closed allow-list of safe schema changes on republish
-//! and refuses the rest. Land writes a schema id (`Land.Knowledge.X/dev`) into
+//! A closed allow-list of safe schema changes on republish, and a refusal for
+//! the rest. Land writes a schema id (`Land.Knowledge.X/dev`) into
 //! `Metadata/<projection>` on every write; when a family's declaration changes
 //! without a migration or a version bump the stored and current strings differ,
 //! and `Check` reports `Schema_Migration_Safe` by name instead of silently
@@ -23,6 +23,25 @@
 //! - A store with no metadata row yet: skipped (nothing stored to drift from).
 
 use std::path::Path;
+
+/// The schema changes automatic migration allows without a migration step:
+/// adding tables/indexes/auto-inc, dropping auto-inc or unique,
+/// private-to-public, adding reducers, changing a cache policy.
+pub const Safe_Changes:&[&str] = &[
+	"AddTable",
+	"AddIndex",
+	"AddAutoInc",
+	"RemoveAutoInc",
+	"PrivateToPublic",
+	"AddReducer",
+	"RemoveUnique",
+	"ChangeCachePolicy",
+];
+
+/// Whether a change kind is on the automatic-migration allow-list.
+pub fn Safe(Change:&str) -> bool {
+	Safe_Changes.iter().any(|Each| *Each == Change)
+}
 
 /// The schema string recorded for one projection, when the store has one.
 pub fn Stored_Schema(

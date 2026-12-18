@@ -97,10 +97,10 @@ Family! {
 		if !matches!(
 			Each.Kind.as_str(),
 
-			"Define" | "Product" | "Folder" | "Platform" | "Exclude" | "Configure" | "Substitute" | "Binary"
+			"Define" | "Product" | "Folder" | "Platform" | "Exclude" | "Configure" | "Substitute" | "Binary" | "Concept"
 		) {
 			return Err(format!(
-				"a freeze kind is Define, Product, Folder, Platform, Exclude, Configure, Substitute or Binary (got `{}`)",
+				"a freeze kind is Define, Product, Folder, Platform, Exclude, Configure, Substitute, Binary or Concept (got `{}`)",
 
 				Each.Kind
 			));
@@ -180,9 +180,15 @@ pub fn Set_Digest(Rows:&[Type]) -> String {
 	crate::Model::Digest_Of(&Lines.join("\n"))
 }
 
-/// Derive `Freeze` rows from the `Env` facts: every `Product*` key becomes a
-/// `Product` freeze for the variant named by `ProductFlavor` (or `Default`),
-/// its value sealed as a JSON string literal.
+/// Derive `Freeze` rows from the product descriptor and the `Env` facts.
+///
+/// The single source of truth is `Element/Sky/Public/product.json` beside the
+/// store's Land root: every top-level field becomes a `Product` freeze for the
+/// variant named by `ProductFlavor` (or `Default`), its value sealed as JSON
+/// text. A `Product*` env key overlays the field it names
+/// (`ProductDataFolderName` -> `dataFolderName`, ...), so the freeze records
+/// what the build reads after Maintain's merge. A store with no product
+/// descriptor (a scratch store) derives from the `Product*` env keys alone.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Envs = crate::Env::Read(Store)?;
 
@@ -193,36 +199,122 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		.filter(|Each| !Each.is_empty())
 		.unwrap_or_else(|| "Default".to_string());
 
-	let mut Rows:Vec<Type> = Vec::new();
+	let mut Fields:std::collections::BTreeMap<String, (String, String)> =
+		std::collections::BTreeMap::new();
 
+	// The product descriptor, when the store sits in a Land tree.
+	let Descriptor = crate::Address::Root(Store)
+		.map(|Root| Root.join("Element/Sky/Public/product.json"))
+		.unwrap_or_default();
+
+	if Descriptor.is_file() {
+		let Text = std::fs::read_to_string(&Descriptor).map_err(|Cause| {
+			format!("product descriptor {}: {Cause}", Descriptor.display())
+		})?;
+
+		let Value:serde_json::Value =
+			serde_json::from_str(&Text).map_err(|Cause| {
+				format!("product descriptor {}: {Cause}", Descriptor.display())
+			})?;
+
+		match Value {
+			serde_json::Value::Object(Object) => {
+				for (Key, Field) in Object {
+					let Literal = serde_json::to_string(&Field)
+						.unwrap_or_else(|_| String::from("null"));
+
+					Fields.insert(
+						Key,
+						(
+							Literal,
+							String::from("Element/Sky/Public/product.json"),
+						),
+					);
+				}
+			},
+
+			_ => {
+				return Err(format!(
+					"product descriptor {} is not an object",
+					Descriptor.display()
+				));
+			},
+		}
+	}
+
+	// The env overlay: a `Product*` key names the product field it sets.
 	for Each in Envs.iter().filter(|Each| Each.Key.starts_with("Product")) {
-		let Value = serde_json::to_string(&Each.Value)
-			.unwrap_or_else(|_| "\"\"".to_string());
+		let Field = match Field_Of(&Each.Key) {
+			Some(Each) => Each,
 
-		let mut Row = Type {
-			Id:format!("{Variant}/Product/product/{}", Each.Key),
-
-			Variant:Variant.clone(),
-
-			Kind:"Product".to_string(),
-
-			Target:"product".to_string(),
-
-			Key:Each.Key.clone(),
-
-			Value,
-
-			Digest:String::new(),
-
-			Derivation:format!("Env/{}", Each.Key),
+			None => continue,
 		};
 
-		Row.Digest = Digest_For(&Row);
+		let Literal = serde_json::to_string(&Each.Value)
+			.unwrap_or_else(|_| String::from("\"\""));
 
-		Rows.push(Row);
+		Fields
+			.insert(Field.to_string(), (Literal, format!("Env/{}", Each.Key)));
 	}
+
+	let mut Rows:Vec<Type> = Fields
+		.into_iter()
+		.map(|(Key, (Value, Derivation))| {
+			let mut Row = Type {
+				Id:format!("{Variant}/Product/product/{Key}"),
+
+				Variant:Variant.clone(),
+
+				Kind:"Product".to_string(),
+
+				Target:"product".to_string(),
+
+				Key,
+
+				Value,
+
+				Digest:String::new(),
+
+				Derivation,
+			};
+
+			Row.Digest = Digest_For(&Row);
+
+			Row
+		})
+		.collect();
 
 	Rows.sort_by(|A, B| A.Id.cmp(&B.Id));
 
 	Ok(Rows)
+}
+
+/// The product field a `Product*` env key names, or `None` for a key that is
+/// not a product field (`ProductFlavor` names the variant).
+fn Field_Of(Key:&str) -> Option<&'static str> {
+	match Key {
+		"ProductVersion" => Some("version"),
+
+		"ProductCommit" => Some("commit"),
+
+		"ProductQuality" => Some("quality"),
+
+		"ProductNameShort" => Some("nameShort"),
+
+		"ProductNameLong" => Some("nameLong"),
+
+		"ProductApplicationName" => Some("applicationName"),
+
+		"ProductDataFolderName" => Some("dataFolderName"),
+
+		"ProductSharedDataFolderName" => Some("sharedDataFolderName"),
+
+		"ProductUrlProtocol" => Some("urlProtocol"),
+
+		"ProductServerApplicationName" => Some("serverApplicationName"),
+
+		"ProductEmbedderIdentifier" => Some("embedderIdentifier"),
+
+		_ => None,
+	}
 }
