@@ -97,10 +97,10 @@ Family! {
 		if !matches!(
 			Each.Kind.as_str(),
 
-			"Define" | "Product" | "Folder" | "Platform" | "Exclude" | "Configure" | "Substitute"
+			"Define" | "Product" | "Folder" | "Platform" | "Exclude" | "Configure" | "Substitute" | "Binary"
 		) {
 			return Err(format!(
-				"a freeze kind is Define, Product, Folder, Platform, Exclude, Configure or Substitute (got `{}`)",
+				"a freeze kind is Define, Product, Folder, Platform, Exclude, Configure, Substitute or Binary (got `{}`)",
 
 				Each.Kind
 			));

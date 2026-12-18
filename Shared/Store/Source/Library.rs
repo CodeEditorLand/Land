@@ -89,6 +89,8 @@ pub mod Lock;
 
 pub mod View;
 
+pub mod ProducedBy;
+
 pub mod Consumer;
 
 pub mod Cascade;

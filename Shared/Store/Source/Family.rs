@@ -597,6 +597,52 @@ pub fn Read_Metadata(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
 	Ok(Value.map(|Each| Each.value().to_vec()))
 }
 
+/// Whether one row exists in a table by key: a direct lookup, not a full read.
+/// Transaction-aware like `Read_Rows`.
+pub fn Has_Row(
+	Store:&Path,
+
+	At:TableDefinition<'static, &'static str, &'static [u8]>,
+
+	Key:&str,
+) -> Result<bool, String> {
+	if Active.with(|Cell| Cell.borrow().is_some()) {
+		return Active.with(|Cell| {
+			let Borrow = Cell.borrow();
+
+			let Write = Borrow.as_ref().unwrap();
+
+			let Table = S!(Try(Write.open_table(At)))?;
+
+			let Found = Table
+				.get(Key)
+				.map_err(|Problem| format!("{Problem}"))?
+				.is_some();
+
+			Ok(Found)
+		});
+	}
+
+	if !Store.is_file() {
+		return Ok(false);
+	}
+
+	let Inner = crate::Open::Read(Store)?;
+
+	let Read = S!(Try(Inner.begin_read()))?;
+
+	let Ok(Table) = Read.open_table(At) else {
+		return Ok(false);
+	};
+
+	let Found = Table
+		.get(Key)
+		.map_err(|Problem| format!("{Problem}"))?
+		.is_some();
+
+	Ok(Found)
+}
+
 /// The families exposed to consumers and `Generated/` (`Visibility: Public`).
 pub fn Public() -> Vec<Descriptor> {
 	All().into_iter().filter(|Each| Each.Visibility == "Public").collect()
@@ -658,6 +704,7 @@ pub fn All() -> Vec<Descriptor> {
 		crate::Freeze::Descriptor(),
 		crate::Lock::Descriptor(),
 		crate::View::Descriptor(),
+		crate::ProducedBy::Descriptor(),
 		crate::Consumer::Descriptor(),
 	]
 }

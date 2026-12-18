@@ -330,6 +330,10 @@ pub const Lock:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const View:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("View");
 
+/// Which tool produced an artefact, at which profile, under which freeze lock.
+pub const Produced_By:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Produced_By");
+
 /// One declared workaround with its cause, regime and retirement.
 pub const Workaround:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Workaround");

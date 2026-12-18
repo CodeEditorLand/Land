@@ -73,9 +73,7 @@ Family! {
 			));
 		}
 
-		let Capabilities = S!(crate::Capability::Read(Store) |> Default);
-
-		if !Capabilities.iter().any(|One| One.Id == Each.Capability) {
+		if !S!(crate::Family::Has_Row(Store, crate::Table::Capability, &Each.Capability) |> Default) {
 			return Err(format!(
 				"capability `{}` is absent",
 
@@ -83,22 +81,18 @@ Family! {
 			));
 		}
 
-		let Reducers = S!(crate::Reducer::Read(Store) |> Default);
-
-		if !Reducers.iter().any(|One| One.Id == Each.Reducer) {
+		if !S!(crate::Family::Has_Row(Store, crate::Table::Reducer, &Each.Reducer) |> Default) {
 			return Err(format!("reducer `{}` is absent", Each.Reducer));
 		}
 
-		if !Each.Type.is_empty() {
-			let Schema = S!(crate::Schema::Read(Store) |> Default);
+		if !Each.Type.is_empty()
+			&& !S!(crate::Family::Has_Row(Store, crate::Table::Schema, &Each.Type) |> Default)
+		{
+			return Err(format!(
+				"feature type `{}` is not in Schema",
 
-			if !Schema.iter().any(|One| One.Id == Each.Type) {
-				return Err(format!(
-					"feature type `{}` is not in Schema",
-
-					Each.Type
-				));
-			}
+				Each.Type
+			));
 		}
 
 		let Rails = S!(crate::Rail::Read(Store) |> Default);

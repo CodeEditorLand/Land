@@ -179,6 +179,11 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"store-internal; read-only derived declaration (reads tables, writes \
 		 nothing)",
 	),
+	(
+		"Produced_By",
+		"store-internal; producer edge of an artefact (producer, profile, \
+		 binary digest, lock digest)",
+	),
 	("Keybinding", "scanned from source by Rest facts"),
 	("Menu", "scanned from source by Rest facts"),
 	("Need", "store-internal; derived from Notices"),

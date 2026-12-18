@@ -522,6 +522,7 @@ fn the_store_requirements_projection_is_current() {
 			Store::Freeze::Descriptor(),
 			Store::Lock::Descriptor(),
 			Store::View::Descriptor(),
+			Store::ProducedBy::Descriptor(),
 		] {
 			let Rows = (Family.Rows)(&Store).expect("reads family rows");
 
