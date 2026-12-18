@@ -431,6 +431,10 @@ pub const Host_Substitution:TableDefinition<
 pub const HostTemplate:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("HostTemplate");
 
+/// One S2 policy: a rail addressed by an S2 cell with an on/off state.
+pub const S2Policy:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("S2Policy");
+
 /// One surface provider: plane, channel, method, kind, handler and state.
 pub const Provider:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Provider");

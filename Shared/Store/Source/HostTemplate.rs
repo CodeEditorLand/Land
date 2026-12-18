@@ -190,6 +190,99 @@ pub fn Overload(
 	Out
 }
 
+/// Derive a `HostSubstitution` row from two host templates of the same
+/// contract: the swap is admitted only when the target binds every port the
+/// source declares; the verification names the shared ports.
+pub fn Substitute(
+	From:&Type,
+
+	To:&Type,
+) -> Result<crate::HostSubstitution::Type, String> {
+	if From.Contract != To.Contract {
+		return Err(format!(
+			"template `{}` contract `{}` != `{}` contract `{}`",
+
+			To.Id, To.Contract, From.Id, From.Contract
+		));
+	}
+
+	let Missing:Vec<&str> = From
+		.Ports
+		.iter()
+		.filter(|Port| Binding_For(To, Port).is_none())
+		.map(|Port| Port.as_str())
+		.collect();
+
+	if !Missing.is_empty() {
+		return Err(format!(
+			"template `{}` does not bind ports: {}",
+
+			To.Id,
+			Missing.join(", ")
+		));
+	}
+
+	let mut Out = crate::HostSubstitution::Type {
+		Id:format!("{}~{}", From.Id, To.Host),
+
+		Contract:From.Contract.clone(),
+
+		From:From.Host.clone(),
+
+		To:To.Host.clone(),
+
+		State:String::from("Active"),
+
+		Verification:format!("ports:{}", From.Ports.join(",")),
+
+		Digest:String::new(),
+	};
+
+	Out.Digest = crate::HostSubstitution::Digest_For(&Out);
+
+	Ok(Out)
+}
+
+/// Derive a `HostProvider` row from a host template: same host id, contract,
+/// bindings and state, with the caller's requires, tokens and owner.
+pub fn Provider_For(
+	Template:&Type,
+
+	Contract:&str,
+
+	Requires:&[String],
+
+	Tokens:&[String],
+
+	Owner:&str,
+) -> crate::HostProvider::Type {
+	let mut Out = crate::HostProvider::Type {
+		Id:Template.Host.clone(),
+
+		Contract:String::from(Contract),
+
+		Bindings:Template.Bindings.clone(),
+
+		Requires:Requires.to_vec(),
+
+		Tokens:Tokens.to_vec(),
+
+		Owner:String::from(Owner),
+
+		State:match Template.State.as_str() {
+			"Active" => String::from("Active"),
+
+			_ => String::from("Retired"),
+		},
+
+		Digest:String::new(),
+	};
+
+	Out.Digest = crate::HostProvider::Digest_For(&Out);
+
+	Out
+}
+
 /// The stored templates: the active Tauri IPC template and a Mock overload of
 /// the same ports.
 fn Defaults_Decl() -> Vec<Type> {
@@ -200,6 +293,11 @@ fn Defaults_Decl() -> Vec<Type> {
 		String::from("WriteFile"),
 		String::from("ShowDialog"),
 		String::from("Clipboard"),
+		String::from("Emit"),
+		String::from("Listen"),
+		String::from("Path"),
+		String::from("Env"),
+		String::from("Exit"),
 	];
 
 	let Tauri = {
@@ -217,14 +315,21 @@ fn Defaults_Decl() -> Vec<Type> {
 					"Invoke=globalThis.__TAURI__?.core?.invoke ?? \
 					 globalThis.__TAURI__?.invoke",
 				),
-				String::from("OpenWindow=__TAURI__.webviewWindow"),
-				String::from("ReadFile=__TAURI__.fs.readTextFile"),
-				String::from("WriteFile=__TAURI__.fs.writeTextFile"),
-				String::from("ShowDialog=__TAURI__.dialog"),
-				String::from("Clipboard=__TAURI__.clipboardManager"),
+				String::from("OpenWindow=globalThis.__TAURI__?.webviewWindow"),
+				String::from("ReadFile=globalThis.__TAURI__?.fs?.readTextFile"),
+				String::from("WriteFile=globalThis.__TAURI__?.fs?.writeTextFile"),
+				String::from("ShowDialog=globalThis.__TAURI__?.dialog?.open"),
+				String::from(
+					"Clipboard=globalThis.__TAURI__?.clipboardManager?.writeText",
+				),
+				String::from("Emit=globalThis.__TAURI__?.event?.emit"),
+				String::from("Listen=globalThis.__TAURI__?.event?.listen"),
+				String::from("Path=globalThis.__TAURI__?.path"),
+				String::from("Env=globalThis.__TAURI__?.env"),
+				String::from("Exit=globalThis.__TAURI__?.process?.exit"),
 			],
 
-			Implementation:String::from("Store::HostProvider::Defaults"),
+			Implementation:String::from("Store::HostTemplate::Defaults"),
 
 			State:String::from("Active"),
 
@@ -246,6 +351,11 @@ fn Defaults_Decl() -> Vec<Type> {
 			String::from("WriteFile=globalThis.__LandMockWriteFile__"),
 			String::from("ShowDialog=globalThis.__LandMockShowDialog__"),
 			String::from("Clipboard=globalThis.__LandMockClipboard__"),
+			String::from("Emit=globalThis.__LandMockEmit__"),
+			String::from("Listen=globalThis.__LandMockListen__"),
+			String::from("Path=globalThis.__LandMockPath__"),
+			String::from("Env=globalThis.__LandMockEnv__"),
+			String::from("Exit=globalThis.__LandMockExit__"),
 		],
 		"Store::HostTemplate::Mock",
 	);

@@ -283,3 +283,5 @@ pub mod Join;
 pub mod S2Reflow;
 
 pub mod HostTemplate;
+
+pub mod S2Policy;

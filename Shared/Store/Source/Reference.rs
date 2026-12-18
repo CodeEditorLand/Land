@@ -295,4 +295,8 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"store-internal; a host implementation of a contract as a reversible \
 		 template",
 	),
+	(
+		"S2Policy",
+		"store-internal; a rail addressed by an S2 cell with an on/off state",
+	),
 ];

@@ -133,6 +133,8 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Connection::Derive", "Store", "Derive", &["Reducer", "Connection"], &["Connection"]),
 
+		("S2::Reflow", "Store", "Reduce", &["S2Sequence", "S2Flow", "S2Shape"], &["S2Sequence", "S2Flow", "S2Shape"]),
+
 		("View::Derive", "Store", "Derive", &["Family", "View"], &["View"]),
 
 		("Column::Derive", "Store", "Derive", &["Schema", "Column"], &["Column"]),
@@ -740,6 +742,27 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 				let Count = crate::Lock::Read(Store)?.len();
 
 				Ok(format!("reduce Lock::Verify -> {Count} lock(s) verified"))
+			},
+
+			"S2::Reflow" => {
+				let Sequences = crate::S2Sequence::Read(Store)?;
+
+				let Flows = crate::S2Flow::Read(Store)?;
+
+				let Shapes = crate::S2Shape::Read(Store)?;
+
+				let Outcome = crate::S2Reflow::All(&Sequences, &Flows, &Shapes);
+
+				crate::S2Sequence::Write(Store, &Outcome.Sequences)?;
+
+				crate::S2Flow::Write(Store, &Outcome.Flows)?;
+
+				crate::S2Shape::Write(Store, &Outcome.Shapes)?;
+
+				Ok(format!(
+					"reduce S2::Reflow -> {} row(s) changed",
+					Outcome.Changed
+				))
 			},
 
 			"Freeze::Run" => {

@@ -291,57 +291,33 @@ pub fn Binding(Provider:&Type, Port:&str) -> Result<String, String> {
 	))
 }
 
-/// The Tauri provider: the bindings, requirements and tokens the current host
-/// carries, recorded as a row so another host can be a second row.
+/// The Tauri provider derived from the active `HostTemplate`: the template
+/// owns the host id and bindings; the provider adds the requires, tokens and
+/// owner the current host carries.
 fn Defaults_Decl() -> Vec<Type> {
-	let mut Row = Type {
-		Id:String::from("Tauri"),
+	let Template = crate::HostTemplate::Defaults().remove(0);
 
-		Contract:String::from("Host/Contract"),
+	let Requires = vec![
+		String::from("tauri"),
+		String::from("wry"),
+		String::from("tauri-plugin-dialog"),
+		String::from("tauri-plugin-fs"),
+		String::from("tauri-plugin-localhost"),
+	];
 
-		Bindings:vec![
-			String::from(
-				"Invoke=globalThis.__TAURI__?.core?.invoke ?? \
-				 globalThis.__TAURI__?.invoke",
-			),
-			String::from("OpenWindow=globalThis.__TAURI__?.webviewWindow"),
-			String::from("ReadFile=globalThis.__TAURI__?.fs?.readTextFile"),
-			String::from("WriteFile=globalThis.__TAURI__?.fs?.writeTextFile"),
-			String::from("ShowDialog=globalThis.__TAURI__?.dialog?.open"),
-			String::from(
-				"Clipboard=globalThis.__TAURI__?.clipboardManager?.writeText",
-			),
-			String::from("Emit=globalThis.__TAURI__?.event?.emit"),
-			String::from("Listen=globalThis.__TAURI__?.event?.listen"),
-			String::from("Path=globalThis.__TAURI__?.path"),
-			String::from("Env=globalThis.__TAURI__?.env"),
-			String::from("Exit=globalThis.__TAURI__?.process?.exit"),
-		],
+	let Tokens = vec![
+		String::from("__TAURI__"),
+		String::from("MountainIPCInvoke"),
+		String::from("@tauri-apps/api"),
+		String::from("tauri"),
+		String::from("wry"),
+	];
 
-		Requires:vec![
-			String::from("tauri"),
-			String::from("wry"),
-			String::from("tauri-plugin-dialog"),
-			String::from("tauri-plugin-fs"),
-			String::from("tauri-plugin-localhost"),
-		],
-
-		Tokens:vec![
-			String::from("__TAURI__"),
-			String::from("MountainIPCInvoke"),
-			String::from("@tauri-apps/api"),
-			String::from("tauri"),
-			String::from("wry"),
-		],
-
-		Owner:String::from("Mountain"),
-
-		State:String::from("Active"),
-
-		Digest:String::new(),
-	};
-
-	Row.Digest = Digest_For(&Row);
-
-	vec![Row]
+	vec![crate::HostTemplate::Provider_For(
+		&Template,
+		"Host/Contract",
+		&Requires,
+		&Tokens,
+		"Mountain",
+	)]
 }

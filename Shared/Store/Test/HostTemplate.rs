@@ -99,6 +99,63 @@ fn Bad_State_Binding_And_Digest_Are_Refused() {
 }
 
 #[test]
+fn Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One() {
+	let Rows = HostTemplate::Defaults();
+
+	let Tauri = Rows[0].clone();
+
+	let Mock = Rows[1].clone();
+
+	let Swap = HostTemplate::Substitute(&Tauri, &Mock).expect("Mock binds every port");
+
+	assert_eq!(Swap.Id, "HostTemplate/Tauri/IPC~Mock");
+
+	assert_eq!(Swap.Contract, "IPC");
+
+	assert_eq!(Swap.From, "Tauri");
+
+	assert_eq!(Swap.To, "Mock");
+
+	assert_eq!(Swap.State, "Active");
+
+	assert!(
+		Store::HostSubstitution::Validate(Path::new(""), &Swap).is_ok(),
+		"the derived substitution validates"
+	);
+
+	let mut Partial = Mock.clone();
+
+	Partial.Bindings.pop();
+
+	Partial.Digest = HostTemplate::Digest_For(&Partial);
+
+	assert!(
+		HostTemplate::Substitute(&Tauri, &Partial).is_err(),
+		"a target missing a port is refused by name"
+	);
+}
+
+#[test]
+fn A_Template_Derives_The_HostProvider_Row() {
+	let Tauri = HostTemplate::Defaults().remove(0);
+
+	let Base = Store::HostProvider::Defaults().remove(0);
+
+	let Derived = HostTemplate::Provider_For(
+		&Tauri,
+		&Base.Contract,
+		&Base.Requires,
+		&Base.Tokens,
+		&Base.Owner,
+	);
+
+	assert_eq!(
+		Derived, Base,
+		"the Tauri template and the Tauri provider row are one authority"
+	);
+}
+
+#[test]
 fn Templates_Round_Trip_Through_The_Store() {
 	let At = Scratch("host-template");
 
