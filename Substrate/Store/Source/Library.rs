@@ -1,22 +1,15 @@
 //! # Store: the store's schema and the readiness an Element polls with
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The part of the knowledge store every Element must agree on: the table
-//! names, the claim and readiness records (`Claim`, `Poll`), and the read-only
-//! polling an Element asks with.
+//! - `Poll` MUST open the store read-only; a write from a poll MUST be refused.
+//! - `Claim`/`Need`/`Publish`/`Ask` MUST be the readiness records every Element agrees on.
+//! - The store MUST sit below the Elements; Maintain keeps the verbs (Publish, Ask, Claim, Tick).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! It sits below the Elements so any of them may depend on it. Maintain keeps
-//! the verbs (Publish, Ask, Claim, Tick); an Element only needs to ask whether
-//! it can run.
-//!
-//! ## What it refuses
-//!
-//! - A write from a poll: `Poll` opens the store read-only, because an
-//!   Element whose answer depended on its own writes would never be told "not
-//!   yet".
+//! - An Element asks whether it can run; it does not own the write path.
+//! - Generic table mechanics are owned by `Tabular`; Store owns the concrete family composition.
 
 #![allow(
 	non_snake_case,
@@ -31,7 +24,7 @@ pub mod Template;
 #[macro_use]
 pub mod Family;
 
-pub mod Address;
+pub use Tabular::Address;
 
 pub mod Ask;
 
@@ -232,7 +225,7 @@ pub mod Subscription;
 
 pub mod Snapshot;
 
-pub mod Table;
+pub use Tabular::Table;
 
 pub mod Mechanism;
 

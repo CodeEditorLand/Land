@@ -1,25 +1,16 @@
 //! # Pulse: the development telemetry ring and its pure capture face
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The development telemetry plane: a bounded `Ring` of `Report::Word`
-//! entries, a `Capture` trait with a `Null` sink, `Span` and `Watch`
-//! descriptors, and one process-wide ring (`Capture`/`Drained`) that every
-//! runtime surface pushes into. No server, no socket, no clock, no filesystem.
+//! - `Ring::New(<Capacity>)` MUST bound the ring to `<Capacity>` entries and drop the oldest on overflow.
+//! - `Capture(<Word>, <Field>)` MUST push one cleaned entry into the process-wide ring.
+//! - `Drained()` MUST take every captured entry, oldest first, and leave the ring empty.
+//! - `Span::New(<Name>, <Start>, <End>)` and `Watch` are pure descriptors; no clock, socket or filesystem.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A dev telemetry plane that is always on becomes a second logging system;
-//! one that is always off cannot answer "what did the build just emit?". The
-//! ring is small, bounded and drained by the debug Console: capture is a pure
-//! push, and the live surface only reads it.
-//!
-//! ## What it refuses
-//!
-//! - An unbounded queue: `Ring` drops the oldest entry and counts drops.
-//! - A second record vocabulary: entries carry `Report::Word` and fields.
-//! - A clock read: a span carries caller-supplied tick values.
-//! - A network or file write: this crate is data and pure methods only.
+//! - The ring is in-process and lossy by capacity; it is not durable storage.
+//! - Entries carry `Evidential::Word` and fields; the ring does not invent records.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

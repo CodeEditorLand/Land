@@ -1,29 +1,16 @@
 //! # Console: the shared Console capability
-
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals,
-	dead_code,
-	unused_imports,
-	unused_variables
-)]
-//! ## What this is
 //!
-//! The capability below every Element that the Console (and any Element that
-//! includes this crate) uses: the OTLP trace/log pipe and the session cursor
-//! shared by the live surface.
+//! ## Contract
 //!
-//! ## Why it exists
+//! - `Telemetry::Span/Log/Event` MUST emit OTLP JSON over HTTP to the configured collector and MUST be fire-and-forget.
+//! - `Set(<On>)` is the one telemetry switch; the environment default is `ConsoleTelemetry=on`.
+//! - `Begin` MUST record the session start and mint the root span id.
 //!
-//! The telemetry pipe started inside `Maintain`'s Console. Moving it here means
-//! every Element reaches the same pipe through a normal Cargo dependency
-//! (`Console = { path = "../Substrate/Console" }`), while the live prompt
-//! (`telemetry on|off|status`) stays in the Console alone.
+//! ## Limits
 //!
-//! ## What it refuses
-//!
-//! - A second exporter: `Telemetry` is the one raw-HTTP OTLP path.
+//! - No silent write into the tree; the exporter speaks HTTP only.
+//! - The live prompt (`telemetry on|off|status`) stays in Maintain's Console, not here.
+//! - A second exporter is forbidden; `Telemetry` is the one raw-HTTP OTLP path.
 
 #[macro_use]
 pub mod Template;

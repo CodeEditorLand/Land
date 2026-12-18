@@ -1,26 +1,15 @@
 //! # Fact: derived facts as Rust realisations
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! Proc macros that read the store and expand a fact into Rust items.
-//! `Services!` reads the `Service` table (written by the discovery pass from
-//! the pinned source) and expands the service id list and a `Known` predicate.
+//! - `Services!(<Path>)` MUST read the `Service` table from the store at `<Path>` and expand the service ids and `Known(<Id>) -> bool`.
+//! - An absent store or absent services MUST be reported at the call site, never expanded to an empty list.
+//! - A non-string-literal path MUST fail with a parser error naming the expected shape.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A consumer that hand-writes VSCode's service ids, routes or method tables
-//! keeps a second declaration of something the source already states. The
-//! derivation belongs to the discovery owner; the fact lives in redb; the
-//! macro turns it into Rust at the consumer, so the consumer's code is a
-//! declaration of *which* fact it uses, not a copy of the fact.
-//!
-//! ## What it refuses
-//!
-//! - An absent store: reported at the call site, never expanded to an empty
-//!   list (an empty list would silently satisfy nothing).
-//! - No services: reported by name.
-//! - A path that is not a string literal: the parser error names the expected
-//!   shape.
+//! - Proc-macro face only; derivation belongs to the discovery owner and the fact lives in redb.
+//! - No store mutation and no runtime lookup; the expansion is compile-time.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

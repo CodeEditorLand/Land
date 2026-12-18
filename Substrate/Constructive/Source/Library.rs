@@ -1,23 +1,15 @@
 //! # Constructive: what is required of the build system itself
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The build system's own requirement declaration: the invariants every build
-//! relies on (cache bypass, rerun triggers, atomic swap, deterministic emitter,
-//! redb-only facts, owner rules), each with the gate that decides it, projected
-//! to `Substrate/Constructive/Model/Requirement.md`.
+//! - `Records()` MUST declare every build invariant with a subject and a gate, projected to `Substrate/Constructive/Model/Requirement.md`.
+//! - A requirement without a subject or a gate MUST be refused by the declaration.
+//! - A stale projection MUST fail the gate when the committed file no longer matches.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Dogfooding: the helpers and the build are not exempt from the loop. What is
-//! required of them is a procedural log with named gates, not folklore in a
-//! chat or a comment.
-//!
-//! ## What it refuses
-//!
-//! - A requirement without a subject or a gate: every spec names both.
-//! - A stale projection: the test fails when the committed file no longer
-//!   matches.
+//! - Declaration and projection only; it does not run builds or cache state.
+//! - Gate execution belongs to the build system and `Maintain`.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

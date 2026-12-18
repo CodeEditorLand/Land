@@ -1,26 +1,15 @@
 //! # Syntactic: one source file, one summary
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The capability every Element needs and none owned: read a source file, say
-//! what it declares and what it imports. TypeScript is parsed with OXC - the
-//! same parser Rest already uses - and Rust with syn, because until now nothing
-//! in the Element set could read Rust at all.
+//! - `Summary::Fn(<Path>)` MUST parse TypeScript with OXC and Rust with syn and return declarations/imports in one shape.
+//! - An unknown extension MUST be refused, never guessed.
+//! - A file that does not parse or is missing MUST be reported, never treated as empty source.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! Two languages, two parsers, one shape. An Element that wants to know what
-//! its own source contains should not have to know which crate parses it, and a
-//! second hand-rolled scan over the same files is the repetition this crate
-//! exists to prevent.
-//!
-//! ## What it refuses
-//!
-//! - An unknown extension: guessing a language from content is how a `.d.ts`
-//!   gets read as JavaScript and a `.tsx` as a script.
-//! - A file that does not parse: a summary of a broken file is a summary of the
-//!   parser's recovery, not of the source.
-//! - A missing file: reported, never treated as empty source.
+//! - Reads source only; no type checking, no execution, no project graph.
+//! - Two parsers, one summary; each Element depends on this crate rather than rolling its own scan.
 
 #![allow(
 	non_snake_case,

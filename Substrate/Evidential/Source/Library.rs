@@ -1,27 +1,17 @@
 //! # Evidential: one record vocabulary and the tab join
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The neutral record vocabulary shared by Maintain, the Connective, Factory
-//! expansion reports and development telemetry. One enum names every record a
-//! verb or build step may emit, and `Join` / `Clean` / `Text` / `Nested` /
-//! `Refused` render one line without a format string at the call site.
+//! - `Word::All()` enumerates every record word; `Word::Parse(<Name>)` returns the matching word or `None`.
+//! - `Join(<Record>, <Field>)` MUST join fields with tabs and MUST fold tabs/newlines/CR in each field to spaces.
+//! - `Text(<Word>, <Field>)` / `Nested(<Word>, <Field>)` MUST render one line; `Nested` prefixes one tab.
+//! - `Refused(<Subject>, <Word>, <Detail>)` MUST render `warn\t<subject>\t<word>\t<detail>` with cleaned fields.
+//! - `Message::Check/Code/ID` MUST refuse empty, multi-line or malformed message ids.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A grammar with a name table in every module is a grammar that drifts. The
-//! vocabulary lives below the Elements and the fabric so every producer -
-//! Maintain's runtime, Factory's build manifest, the dev telemetry ring -
-//! speaks the same tab-separated record grammar.
-//!
-//! ## What it refuses
-//!
-//! - A format string: a caller passes fields, and the join is here.
-//! - A second spelling: the record word is the enum's own `Name`.
-//! - A tab or a newline in a field: `Clean` folds both to a space before the
-//!   join, so one record is always one line.
-//! - A prose line outside `note`: a sentence is a `note` record, not a
-//!   `println!` of its own.
+//! - No I/O, redb, Tauri, syn/OXC or product names; one record is one line.
+//! - The vocabulary names records; it does not decide when a producer emits one.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

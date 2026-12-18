@@ -1,30 +1,16 @@
 //! # Rail: capability-gated items over the Connective cfg flags
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! `#[Rail::when("Capability/CommandRelay")]` expands an item to
-//! `#[cfg(land_cap_command_relay)] <item>`; `#[Rail::unless(...)]` expands
-//! it to `#[cfg(not(land_cap_command_relay))] <item>`. The flag name is derived
-//! by `Connective::Cfg::Capability_Flag` from the capability name, so the source
-//! names a capability, never a hand-spelled `land_cap_*` flag.
+//! - `#[Rail::when("Capability/<Name>")]` MUST expand to `#[cfg(land_cap_<name>)] <item>`.
+//! - `#[Rail::unless("Capability/<Name>")]` MUST expand to `#[cfg(not(land_cap_<name>))] <item>`.
+//! - `#[Rail::gated]` MUST rewrite nested `when`/`unless` attributes on the enclosing item.
+//! - A non-literal path, a path without `Capability/`, or a raw `land_cap_*` flag MUST be refused at the call site.
 //!
-//! Rust only accepts built-in `#[cfg]` on enum variants, match arms and
-//! statements, not attribute macros. Put `#[Rail::gated]` on the enclosing
-//! item; it rewrites nested `#[Rail::when(...)]` /
-//! `#[Rail::unless(...)]` attributes into the same `#[cfg(...)]` attributes
-//! before the compiler sees them.
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The macro does **not** read state: it is static syntax sugar over the cfg
-//! flag the build script emits from the declarations. One reader (build.rs)
-//! keeps cargo's tracking honest; the attribute names the capability in code.
-//!
-//! ## What it refuses
-//!
-//! - A non-literal capability path: refused at the call site.
-//! - A path without the `Capability/` prefix: refused at the call site.
-//! - A raw `land_cap_*` flag: refused at the call site.
+//! - Static syntax sugar only; it does not read state or emit flags.
+//! - The build script owns flag emission; the attribute only names the capability.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

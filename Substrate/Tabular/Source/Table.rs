@@ -1,26 +1,15 @@
-//! # Knowledge::Table: the closed set of record families
+//! # Tabular::Table: the closed set of record tables
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One table definition per record family - metadata, source, operation,
-//! route, obligation, receipt - each keyed by a semantic identity and valued
-//! by canonical bytes.
+//! - Every table MUST be a `const TableDefinition<'static, &'static str, &'static [u8]>`; names are compile-time constants.
+//! - Values MUST be canonical JSON bytes; keys MUST be the semantic identity string.
+//! - Adding or renaming a table MUST be treated as a migration of the stored format.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A table name is part of the stored format: renaming one is a migration, and
-//! spelling one at a call site is how two writers come to disagree. Declaring
-//! them once, as constants, makes the name a fact of this file and the key and
-//! value types checkable where the table is opened.
-//!
-//! ## What it refuses
-//!
-//! - A table built at runtime: every definition is a constant, so a name cannot
-//!   depend on the data being written.
-//! - A second value encoding: values are canonical JSON bytes, the same bytes
-//!   the identity kernel seals.
-//! - An open family: adding a record family is a constant here and a reader
-//!   that names it, not a string a caller invents.
+//! - Table definitions only; readers/writers and family schemas stay in their owners.
+//! - No runtime table construction and no second value encoding.
 
 use redb::TableDefinition;
 

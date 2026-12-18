@@ -539,6 +539,11 @@ pub mod IPC {
 	/// Used by: Mountain (`WindServiceHandlers/Git/Router.rs`), Wind (`git`).
 	pub const Git_Pull:&str = "git:pull";
 
+	/// Wire method `git:push`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/Git/Router.rs`), Wind (`git`).
+	pub const Git_Push:&str = "git:push";
+
 	/// Wire method `git:revListCount`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/Git/Router.rs`), Wind (`git`).

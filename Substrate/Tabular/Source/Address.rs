@@ -1,35 +1,20 @@
-//! # Store::Address: where an artefact lives, said once
+//! # Tabular::Address: where an artefact lives, said once
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One convention for an artefact's address: **relative to the Land root**,
-//! with `/` separators - `Element/Rest/Target/Microsoft/VSCode`, never
-//! `../Rest/...`.
+//! - `Root(<Store>) -> Result<PathBuf, String>` MUST return the nearest ancestor holding `Element` and `Substrate`.
+//! - `Resolve(<Store>, <At>) -> Result<(PathBuf, String), String>` MUST refuse an empty address, the root itself, or any path outside the root.
+//! - The returned text MUST be repo-relative with `/` separators.
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! A record is read by a consumer that did not run where the producer ran.
-//! Measured 2026-12-15: `Rest` published `../Rest/Target/Microsoft/VSCode`
-//! (relative to `Element/Rest`) while `Sky` published `Target` (relative to
-//! `Element/Sky`). Both named real trees, yet neither could be resolved by
-//! anyone else: the digest was evidence, but the address was not locatable -
-//! half a record.
-//!
-//! ## What it refuses
-//!
-//! - An address outside the Land root: a record pointing out of the workspace
-//!   is refused by name rather than recorded, because a consumer resolving it
-//!   would read bytes the workspace does not own.
-//! - An empty address, or one naming the root itself: neither names an
-//!   artefact.
-//! - A store with no Land root above it falls back to the store's own
-//!   directory; that is what keeps a scratch store and its tree self-contained
-//!   in tests.
+//! - A store outside the workspace falls back to the store's own directory for scratch tests.
+//! - No I/O beyond ancestor directory checks.
 
 use std::path::{Component, Path, PathBuf};
 
 /// The Land root for one store: the nearest ancestor holding `Element` and
-/// `Shared`.
+/// `Substrate`.
 pub fn Root(Store:&Path) -> Result<PathBuf, String> {
 	let Absolute = Absolute(Store)?;
 
@@ -39,7 +24,7 @@ pub fn Root(Store:&Path) -> Result<PathBuf, String> {
 		.unwrap_or_else(|| Absolute.clone());
 
 	for Each in Start.ancestors() {
-		if Each.join("Element").is_dir() && Each.join("Shared").is_dir() {
+		if Each.join("Element").is_dir() && Each.join("Substrate").is_dir() {
 			return Ok(Each.to_path_buf());
 		}
 	}

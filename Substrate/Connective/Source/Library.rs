@@ -1,31 +1,16 @@
 //! # Connective: the FPGA-like connective substrate
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The typed graph shared by Factory, Store, Composite assemblies and the build
-//! shim: `Node` is a material, provider, operation, assembly, cell, rail,
-//! report, evidence, machine, cue, guard, activation, invocation, receipt,
-//! parameter, binding, check, capability, composition, route or manifest;
-//! `Connection` is a typed edge between two nodes; `Connective` is the folded,
-//! canonical graph with one stable digest.
+//! - `Node` MUST cover material, provider, operation, assembly, cell, rail, report, evidence, machine, cue, guard, activation, invocation, receipt, parameter, binding, check, capability, composition, route and manifest.
+//! - `Connection` MUST be a typed edge between two nodes; `Connective` MUST fold to one canonical graph with one stable digest.
+//! - `Fold` MUST deduplicate nodes/connections and MUST report a cycle instead of emitting a non-terminating closure.
+//! - `Cell` MUST own its state and borrow its ports; the graph is compiled/folded at build time, not interpreted at run time.
 //!
-//! A `Cell` is the FPGA-like unit: typed `Port`s, `Attribute`s, a `Body` and
-//! the emitted `Bitstream`. Cells own their state and borrow their ports; the
-//! graph is compiled and folded at build time, not interpreted at run time.
+//! ## Limits
 //!
-//! ## Why it exists
-//!
-//! The build wires its parts together as one graph: declarations become
-//! nodes and typed connections, folded once into a canonical digest so the
-//! same inputs always yield the same bytes.
-//!
-//! ## What it refuses
-//!
-//! - A duplicate node or connection after folding: the fold deduplicates, and
-//!   `Fold` reports a cycle rather than emitting a non-terminating closure.
-//! - A runtime registry or interpreter: this crate is data and pure fold only.
-//! - A non-deterministic digest: nodes and connections are sorted by their
-//!   canonical key before hashing; no timestamps or iteration-order input.
+//! - Data and pure fold only; no runtime registry or interpreter.
+//! - Digests MUST sort nodes/connections by canonical key before hashing; no timestamps or iteration-order input.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

@@ -17,7 +17,7 @@
 //!
 //! - A reducer without an id or element: refused at write.
 
-use std::{collections::BTreeSet, path::Path};
+use std::{collections::BTreeSet, path::Path, sync::OnceLock};
 
 Family! {
 
@@ -225,6 +225,53 @@ thread_local! {
 /// The outermost reducer currently executing (empty outside any `Run`).
 pub fn Active() -> String {
 	S!(Running.with(|Cell| Cell.borrow().first().cloned()) |> Default)
+}
+
+/// A reducer handler an Element registers for a reducer whose derivation
+/// lives in that Element rather than in this shared crate.
+pub type External = fn(&Path) -> Result<String, String>;
+
+/// The handlers Elements registered at startup, keyed by reducer id.
+static Registered:OnceLock<std::sync::Mutex<Vec<(String, External)>>> =
+	OnceLock::new();
+
+/// Register `Handler` for reducer `Id`. An Element calls this at startup so
+/// `Reducer::Run` can dispatch its reducers without this crate depending on
+/// the Element.
+pub fn Register(Id:&str, Handler:External) {
+	let Registry = Registered.get_or_init(|| std::sync::Mutex::new(Vec::new()));
+
+	let mut Guard = match Registry.lock() {
+		Ok(Guard) => Guard,
+
+		Err(Poisoned) => Poisoned.into_inner(),
+	};
+
+	match Guard.iter_mut().find(|(Known, _)| Known == Id) {
+		Some(Entry) => {
+			Entry.1 = Handler;
+		},
+
+		None => {
+			Guard.push((Id.to_string(), Handler));
+		},
+	}
+}
+
+/// The handler registered for `Id`, when an Element registered one.
+fn External_For(Id:&str) -> Option<External> {
+	let Registry = Registered.get_or_init(|| std::sync::Mutex::new(Vec::new()));
+
+	let Guard = match Registry.lock() {
+		Ok(Guard) => Guard,
+
+		Err(Poisoned) => Poisoned.into_inner(),
+	};
+
+	Guard
+		.iter()
+		.find(|(Known, _)| Known == Id)
+		.map(|(_, Handler)| *Handler)
 }
 
 /// Dispatch one reducer by id: the single entry point for the Console and any
@@ -816,6 +863,10 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 			},
 
 			Other => {
+				if let Some(Handler) = External_For(Other) {
+					return Handler(Store);
+				}
+
 				let Rows = S!(Read(Store) |> Default);
 
 				match Rows.iter().find(|Each| Each.Id == Other) {
