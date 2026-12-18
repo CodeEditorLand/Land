@@ -301,3 +301,33 @@ shape Header_Text(Value, Key) = quote { (#Value).get(#Key) };"#
 
 	assert!(Out.contains("FactoryMacro :: Local !"), "{Out}");
 }
+
+#[test]
+fn local_control_flow_expands() {
+	let Local = Factory::Local::Fn(
+		r#"
+use FactoryMacro::L;
+
+L! {
+	local M
+
+	shape Header_Text(Value, Key) = quote {
+		(#Value).get(#Key).and_then(|Each| Each.to_str().ok())
+	};
+}
+"#,
+	)
+	.expect("local lexemes");
+
+	let Out = Factory::Expand::Fn(
+		r#"fn f(MessageResult:Result<u32, String>) -> u32 {
+	M!(Take_Ok(MessageResult, M, Error, { break; }))
+}
+"#,
+		&Local,
+		"test.rs",
+	)
+	.expect("expansion");
+
+	assert!(Out.contains("match"), "{Out}");
+}
