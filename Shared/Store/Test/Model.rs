@@ -333,6 +333,9 @@ fn the_store_requirements_projection_is_current() {
 		Store::Connection::Write(&Store, &Store::Connection::Defaults())
 			.expect("writes connections");
 
+		Store::Reducer::Run(&Store, "Connection::Derive")
+			.expect("derives connections");
+
 		Store::Error::Write(&Store, &Store::Error::Defaults())
 			.expect("writes errors");
 
