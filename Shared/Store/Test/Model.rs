@@ -538,6 +538,9 @@ fn the_store_requirements_projection_is_current() {
 		Store::Port::Write(&Store, &Store::Port::Defaults())
 			.expect("writes ports");
 
+		// Commitlog is not projected: its `Writes` field carries the full
+		// added/removed key list per transaction, so the table grows without
+		// bound and cannot be committed.
 		for Family in [
 			Store::Adapter::Descriptor(),
 			Store::Candidate::Descriptor(),
@@ -555,7 +558,6 @@ fn the_store_requirements_projection_is_current() {
 			Store::Consumer::Descriptor(),
 			Store::Schedule::Descriptor(),
 			Store::Connection::Descriptor(),
-			Store::Commitlog::Descriptor(),
 			Store::Freeze::Descriptor(),
 			Store::Lock::Descriptor(),
 			Store::View::Descriptor(),

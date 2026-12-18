@@ -72,3 +72,6 @@ Maintain/Format/__pycache__
 
 # rustc ICE dumps (compiler panics write rustc-ice-*.txt into the cwd)
 rustc-ice-*.txt
+
+# Generated projection whose rows carry full write sets; unbounded in size
+Shared/Store/Model/Commitlog.md
