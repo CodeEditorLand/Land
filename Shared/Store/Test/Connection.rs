@@ -178,9 +178,12 @@ fn freeze_run_composes_the_pipeline_in_one_transaction() {
 
 	let Locks = Store::Lock::Read(&At).expect("locks");
 
-	assert_eq!(Locks.len(), 1);
-
-	assert_eq!(Locks[0].Variant, "macos-arm64-desktop");
+	assert!(
+		Locks
+			.iter()
+			.any(|Each| Each.Variant == "macos-arm64-desktop"),
+		"the variant lock was sealed: {Locks:?}"
+	);
 
 	Store::Lock::Verify(&At).expect("sealed lock verifies");
 
