@@ -893,7 +893,7 @@ graph LR
 - Source:
   [`Element/Common/Source/Effect/ActionEffect.rs`](https://github.com/CodeEditorLand/Common/tree/Current/Source/Effect/ActionEffect.rs)
 
-```rs
+```rust
 pub struct ActionEffect<TCapability, TError, TOutput> {
 	pub Function:
 		Arc<dyn Fn(TCapability) -> Pin<Box<dyn Future<Output = Result<TOutput, TError>> + Send>> + Send + Sync>,
@@ -976,7 +976,7 @@ graph TB
 - Source:
   [`Element/Mountain/Source/Track/mod.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Track/mod.rs)
 
-```rs
+```rust
 //! Central request dispatcher that routes commands from the Sky frontend and
 //! Cocoon sidecar into strongly-typed ActionEffects executed by the runtime.
 pub mod FrontendCommand;
@@ -1099,7 +1099,7 @@ documentation.
 - Source:
   [`Element/Grove/Source/Library.rs`](https://github.com/CodeEditorLand/Grove/tree/Current/Source/Library.rs)
 
-```rs
+```rust
 //! Grove provides a secure, sandboxed environment for running VS Code
 //! extensions compiled to WebAssembly or native Rust. It complements the
 //! Node.js-based extension host (Cocoon) by offering a native extension
@@ -1168,7 +1168,7 @@ graph TB
 Source:
 [`Element/Cache/Source/Library.rs`](https://github.com/CodeEditorLand/Cache/tree/Current/Source/Library.rs)
 
-```rs
+```rust
 //! - [`AssetMemoryMap`] - file-backed mmap cache for bundled static assets.
 //! - [`PathCanon`] - process-wide canonical-path cache. Collapses repeated
 //!   `dunce::canonicalize` calls used by fs-scope security gates.
@@ -1189,7 +1189,7 @@ Source:
 - Source:
   [`Element/Mist/Source/Server.rs`](https://github.com/CodeEditorLand/Mist/tree/Current/Source/Server.rs)
 
-```rs
+```rust
 //! Builds and serves the private DNS catalog for CodeEditorLand.
 //! Binds exclusively to loopback (`127.0.0.1`) to prevent LAN exposure.
 ```

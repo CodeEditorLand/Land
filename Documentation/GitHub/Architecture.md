@@ -119,7 +119,7 @@ submodule.
 
 **`Common/Source/FileSystem/FileSystemReader.rs`**
 
-```rs
+```rust
 #[async_trait]
 pub trait FileSystemReader: Environment + Send + Sync {
 	async fn ReadFile(&self, Path:&PathBuf) -> Result<Vec<u8>, CommonError>;
@@ -135,7 +135,7 @@ pub trait FileSystemReader: Environment + Send + Sync {
 
 **`Echo/Source/Task/Priority.rs`**
 
-```rs
+```rust
 pub enum Priority {
 	High,
 	Normal,
@@ -614,7 +614,7 @@ gets first priority in the gRPC domain chain.
 
 **`Mountain/Source/Track/Effect/CreateEffectForRequest/Shim.rs`**
 
-```rs
+```rust
 pub fn Matches(_method:&str) -> bool { Gate::is_enabled() }
 ```
 
@@ -625,7 +625,7 @@ pub fn Matches(_method:&str) -> bool { Gate::is_enabled() }
 
 **`Mountain/Source/Shim/SwallowMap.rs`**
 
-```rs
+```rust
 pub enum SwallowAction {
 	Swallow,
 	Passthrough,

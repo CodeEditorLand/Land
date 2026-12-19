@@ -141,7 +141,7 @@ The classifier itself lives in
 and the allow-list check it guards lives in
 [`Source/Environment/Utility/PathSecurity.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/Utility/PathSecurity.rs).
 
-```rs
+```rust
 let ErrorCode = if LooksLike404 { -32004 } else { -32000 };
 ```
 
@@ -188,7 +188,7 @@ The watcher backing implementation is
 [`Source/Environment/FileWatcherProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/FileWatcherProvider.rs);
 the document shim it feeds is in `Cocoon`'s Workspace namespace.
 
-```rs
+```rust
 //! Native filesystem notifications are delegated to the `notify` crate, which
 //! picks up inotify on Linux, FSEvents on macOS, and ReadDirectoryChangesW
 //! on Windows.
@@ -261,7 +261,7 @@ const DesktopMainImportMarker = "import { localize } from '../../nls.js';";
 The DTO carrying that field is
 [`Source/SourceControlManagement/DTO/SourceControlManagementProviderDTO.rs`](https://github.com/CodeEditorLand/Common/tree/Current/Source/SourceControlManagement/DTO/SourceControlManagementProviderDTO.rs).
 
-```rs
+```rust
 #[serde(default)]
 pub Identifier:String,
 ```
@@ -373,7 +373,7 @@ Those handler trees are
 and
 [`Source/RPC/CocoonService`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/RPC/CocoonService).
 
-```rs
+```rust
 pub enum ProviderType {
 	Completion = 0,
 	Hover = 1,
@@ -516,7 +516,7 @@ export const IsRustDeferralEnabled = (Method: string): boolean => {
 The channel name for the VSIX reader is registered in
 [`Source/IPC/Channel.rs`](https://github.com/CodeEditorLand/Common/tree/Current/Source/IPC/Channel.rs).
 
-```rs
+```rust
 ExtensionsGetManifest                         => "extensions:getManifest",
 ```
 

@@ -110,7 +110,7 @@ const ipcRenderer = {
 
 **[`Mountain/Source/FileSystem/FileExplorerViewProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/FileSystem/FileExplorerViewProvider.rs)**
 
-```rs
+```rust
 impl Struct {
 	/// new.
 	pub fn New(AppicationHandle:AppHandle) -> Self { Self { AppicationHandle } }
@@ -123,7 +123,7 @@ impl Struct {
 
 **[`Mountain/Source/IPC/Encryption/SecureChannel.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/Encryption/SecureChannel.rs)**
 
-```rs
+```rust
 pub struct SecureMessageChannel {
 	encryption_key:LessSafeKey,
 	hmac_key:Vec<u8>,
@@ -137,7 +137,7 @@ pub struct SecureMessageChannel {
 
 **[`Grove/Source/WASM/Runtime.rs`](https://github.com/CodeEditorLand/Grove/tree/Current/Source/WASM/Runtime.rs)**
 
-```rs
+```rust
 pub struct WASMConfig {
 	pub memory_limit_mb:u64,
 	pub max_execution_time_ms:u64,
