@@ -40,6 +40,8 @@ members = [
 	"Element/Mountain/Lower",
 	"Element/Rest",
 	"Element/SideCar",
+	"Element/Water",
+	"Element/Water/Compile",
 	"Element/Vine",
 ]
 resolver = "3"
@@ -60,6 +62,7 @@ resolver = "3"
 Air = { path = "Element/Air" }
 Cache = { path = "Element/Cache" }
 Common = { path = "Element/Common" }
+Compile = { path = "Element/Water/Compile" }
 Echo = { path = "Element/Echo" }
 Grove = { path = "Element/Grove" }
 Lower = { path = "Element/Mountain/Lower" }
