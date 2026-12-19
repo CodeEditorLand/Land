@@ -130,31 +130,20 @@ pub fn Write_With(
 ) -> Result<usize, String> {
 	let Count = Write(Store, Services)?;
 
-	let Inner = crate::Open::Write(Store)?;
+	let Metadata = serde_json::json!({
+		"Derivation":Derivation,
+		"Projection":Projection,
+		"Scanned":Scanned,
+		"Schema":SCHEMA,
+		"Scope":"global",
+		"Skipped":Skipped,
+	});
 
-	let Write_Txn = S!(Try(Inner.begin_write()))?;
-
-	{
-		let Metadata = serde_json::json!({
-			"Derivation":Derivation,
-			"Projection":Projection,
-			"Scanned":Scanned,
-			"Schema":SCHEMA,
-			"Scope":"global",
-			"Skipped":Skipped,
-		});
-
-		let MetadataBytes = S!(Try(serde_json::to_vec(&Metadata)))?;
-
-		let mut Meta = S!(Try(Write_Txn.open_table(Table::Metadata)))?;
-
-		S!(Try(Meta.insert(
-			Table::Metadata_For(Projection).as_str(),
-			MetadataBytes.as_slice(),
-		)))?;
-	}
-
-	S!(Try(Write_Txn.commit()))?;
+	crate::Family::Write_Metadata(
+		Store,
+		&Table::Metadata_For(Projection),
+		&Metadata,
+	)?;
 
 	Ok(Count)
 }

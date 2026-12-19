@@ -69,33 +69,11 @@ Family! {
 }
 
 fn Walk(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
-	let Ok(Entries) = std::fs::read_dir(Dir) else {
-		return;
-	};
-
-	for Entry in Entries.flatten() {
-		let At = Entry.path();
-
-		let Name = S!(Entry.file_name() |> Lossy);
-
-		if At.is_dir() {
-			if ["Target", "node_modules", "Dependency", ".git", "test"]
-				.contains(&Name.as_str())
-			{
-				continue;
-			}
-
-			Walk(&At, Out);
-		} else if At.extension().is_some_and(|Each| {
-			Each == "rs"
-				|| Each == "ts"
-				|| Each == "json"
-				|| Each == "sh"
-				|| Each == "toml"
-		}) {
-			Out.push(At);
-		}
-	}
+	Out.extend(::Hosted::Walk::Files_Any_Skipping(
+		Dir,
+		&["rs", "ts", "json", "sh", "toml"],
+		&["Target", "node_modules", "Dependency", ".git", "test"],
+	));
 }
 
 /// Read every `.env.Land*` file at `Root` into one row per key, then walk the
@@ -218,8 +196,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			continue;
 		};
 
-		let Relative =
-			At.strip_prefix(Root).unwrap_or(&At).display().to_string();
+		let Relative = Spatial::Path::Relative_Or(Root, &At);
 
 		for Key in Row.keys() {
 			if Readers.contains_key(Key) {
@@ -305,63 +282,14 @@ fn Sources(Root:&std::path::Path) -> Vec<std::path::PathBuf> {
 /// `Network*`): a prefix followed by an uppercase letter or digit, so the
 /// bare runtime spellings (`Product`, `Tier`) are not namespace keys.
 fn Land_Key(Key:&str) -> bool {
-	for Prefix in ["Tier", "Product", "Network"] {
-		if let Some(Tail) = Key.strip_prefix(Prefix) {
-			let mut Chars = Tail.chars();
-
-			return match Chars.next() {
-				Some(First) => {
-					(First.is_ascii_uppercase() || First.is_ascii_digit())
-						&& Chars.all(|Each| {
-							Each.is_ascii_alphanumeric() || Each == '_'
-						})
-				},
-
-				None => false,
-			};
-		}
-	}
-
-	false
+	::Hosted::Code::Env_Key(Key, &["Tier", "Product", "Network"])
 }
 
 /// Collect the literal keys one text reads in the Land-owned namespaces:
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
 /// `process.env.X`.
 fn Scan(Text:&str, Into:&mut std::collections::BTreeSet<String>) {
-	for Marker in ["option_env!(\"", "env!(\"", "env::var(\"", "process.env[\""]
-	{
-		let mut Rest = Text;
-
-		while let Some(At) = Rest.find(Marker) {
-			Rest = &Rest[At + Marker.len()..];
-
-			if let Some(End) = Rest.find('"') {
-				let Key = &Rest[..End];
-
-				if Land_Key(Key) {
-					Into.insert(Key.to_string());
-				}
-			}
-		}
-	}
-
-	let Marker = "process.env.";
-
-	let mut Rest = Text;
-
-	while let Some(At) = Rest.find(Marker) {
-		Rest = &Rest[At + Marker.len()..];
-
-		let Key:String = Rest
-			.chars()
-			.take_while(|Each| Each.is_ascii_alphanumeric() || *Each == '_')
-			.collect();
-
-		if Land_Key(&Key) {
-			Into.insert(Key);
-		}
-	}
+	::Hosted::Code::Env_Keys(Text, &["Tier", "Product", "Network"], Into);
 }
 
 /// Every key the source reads literally in the Land-owned namespaces.

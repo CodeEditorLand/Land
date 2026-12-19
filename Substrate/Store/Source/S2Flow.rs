@@ -74,13 +74,9 @@ Family! {
 			&[("Id", &Each.Id), ("Element", &Each.Element)],
 		)?;
 
-		for Cell in Each.Path.split('>').filter(|Each| !Each.is_empty()) {
-			crate::S2Cell::Parse_Key(Cell)?;
-		}
+		crate::S2Cell::Validate_Path(&Each.Path)?;
 
-		for Cell in Each.Region.split(',').filter(|Each| !Each.is_empty()) {
-			crate::S2Cell::Parse_Key(Cell)?;
-		}
+		crate::S2Cell::Validate_Region(&Each.Region)?;
 
 		crate::Seal::Sealed(
 			"S2 flow",

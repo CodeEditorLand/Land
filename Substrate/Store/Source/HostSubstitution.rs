@@ -134,22 +134,13 @@ pub fn Current<'a>(
 		.filter(|Each| Each.Contract == Contract && Each.State == "Active")
 		.collect();
 
-	match Active.as_slice() {
-		[] => Ok(None),
-
-		[One] => Ok(Some(*One)),
-
-		Many => {
-			let Ids:Vec<&str> =
-				Many.iter().map(|Each| Each.Id.as_str()).collect();
-
-			Err(format!(
-				"contract `{Contract}` has {} active substitutions: {}",
-				Many.len(),
-				Ids.join(", ")
-			))
-		},
-	}
+	Ok(::Kernel::Identity::Unique(
+		&Active,
+		|Each| Each.Id.as_str(),
+		&format!("contract `{Contract}`"),
+		"active substitutions",
+	)?
+	.copied())
 }
 
 /// Derive the reverse row for a rollback: `From` and `To` swapped, state

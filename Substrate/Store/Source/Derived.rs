@@ -22,12 +22,7 @@ fn Rows_Digest<T:serde::Serialize>(
 
 	Key:impl Fn(&T) -> String,
 ) -> String {
-	let Pairs:Vec<(String, Vec<u8>)> = Rows
-		.iter()
-		.map(|Each| (Key(Each), S!(serde_json::to_vec(Each) |> Default)))
-		.collect();
-
-	crate::Family::Digest_Rows(Pairs)
+	::Tabular::Row::Digest(Rows, Key).unwrap_or_default()
 }
 
 /// The derived key families `Eval` answers: `Family/Id` names one of these.

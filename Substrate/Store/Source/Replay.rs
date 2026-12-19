@@ -31,12 +31,7 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 
 	let Changes = S!(crate::Change::Read(Store) |> Default);
 
-	let Change_Digest = crate::Family::Digest_Rows(
-		Changes
-			.iter()
-			.map(|Each| (Each.Key(), S!(serde_json::to_vec(Each) |> Default)))
-			.collect(),
-	);
+	let Change_Digest = ::Tabular::Row::Digest(&Changes, |Each| Each.Key())?;
 
 	let Selection = crate::Selection::Active(Store)
 		.map(|Each| format!("{}+{}", Each.Composition, Each.Host))

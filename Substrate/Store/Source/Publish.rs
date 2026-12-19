@@ -182,22 +182,12 @@ pub fn Digest(At:&Path) -> Result<String, String> {
 	if At.is_file() {
 		let Bytes = S!(Context(std::fs::read(At), At.display()))?;
 
-		let mut Hasher = sha2::Sha256::new();
-
-		Hasher.update(&Bytes);
-
-		return Ok(Hex(&Hasher.finalize()));
+		return Ok(Kernel::Identity::Digest_Bytes(&Bytes));
 	}
 
 	S!(Guard(At.is_dir(), format!("artefact absent: `{}`", At.display())));
 
-	let mut Files:Vec<std::path::PathBuf> = Vec::new();
-
-	Walk(At, At, &mut Files)?;
-
-	// Sorted *before* hashing, so the fold below is order-independent of the
-	// threads.
-	Files.sort();
+	let Files = ::Hosted::Walk::Files_Any_Result(At, &[])?;
 
 	// One digest per file, computed concurrently.
 	let Hashed = Hash_All(At, &Files)?;
@@ -230,8 +220,6 @@ fn Hash_All(
 
 	Files:&[std::path::PathBuf],
 ) -> Result<Vec<(String, String)>, String> {
-	use sha2::Digest as _;
-
 	if Files.is_empty() {
 		return Ok(Vec::new());
 	}
@@ -246,20 +234,12 @@ fn Hash_All(
 			let Bytes = std::fs::read(Each)
 				.map_err(|Problem| format!("{}: {Problem}", Each.display()))?;
 
-			let mut Hasher = sha2::Sha256::new();
-
-			Hasher.update(&Bytes);
-
 			// The *relative path*, not the file name: two files sharing a
 			// name in different directories must not collapse, or the digest
 			// stops being a function of the tree's shape.
-			let Relative = Each
-				.strip_prefix(Root)
-				.unwrap_or(Each)
-				.to_string_lossy()
-				.to_string();
+			let Relative = Spatial::Path::Relative_Or(Root, Each);
 
-			Ok((Relative, Hex(&Hasher.finalize())))
+			Ok((Relative, Kernel::Identity::Digest_Bytes(&Bytes)))
 		})
 		.collect();
 

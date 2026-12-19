@@ -169,17 +169,7 @@ fn Defaults_Decl() -> Vec<Type> {
 	]
 }
 
-fn Cap(S:&str) -> String {
-	let mut Chars = S.chars();
-
-	match Chars.next() {
-		Some(First) => {
-			First.to_uppercase().collect::<String>() + Chars.as_str()
-		},
-
-		None => String::new(),
-	}
-}
+fn Cap(S:&str) -> String { ::Lexical::Token::Capitalise(S) }
 
 /// Derive the procedure's state machine from the port's hooks: `Idle` enters
 /// the first hook's state, the hooks chain in order, the last loops back to the

@@ -702,23 +702,6 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Terminals = S!(crate::Terminal::Read(Store) |> Default);
 
 	if let Some(Root) = S!(Parented(Store)) {
-		fn Walk(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
-			if let Ok(Entries) = std::fs::read_dir(Dir) {
-				for Entry in Entries.flatten() {
-					let Path = Entry.path();
-
-					if Path.is_dir() {
-						Walk(&Path, Out);
-					} else if Path
-						.extension()
-						.is_some_and(|Each| Each == "rs" || Each == "ts")
-					{
-						Out.push(Path);
-					}
-				}
-			}
-		}
-
 		let Patterns = [
 			"process::exit(",
 			"process.exit(",
@@ -735,9 +718,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			"Element/Mountain/Configuration/Source",
 			"Element/SideCar/Configuration/Source",
 		] {
-			let mut Files = Vec::new();
-
-			Walk(&Root.join(Element), &mut Files);
+			let Files = ::Hosted::Walk::Files_Any(
+				&Root.join(Element),
+				&["rs", "ts"],
+			);
 
 			// Every source file is its own read and line scan, so the checks
 			// run on rayon's pool and the diagnostics are collected in walk
@@ -800,34 +784,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Vs.is_dir() {
 			let Families = S!(crate::StateFamily::Read(Store) |> Default);
 
-			let mut Files:Vec<std::path::PathBuf> = Vec::new();
-
-			fn Walk_Ts(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
-				if let Ok(Entries) = std::fs::read_dir(Dir) {
-					for Entry in Entries.flatten() {
-						let Path = Entry.path();
-
-						if Path.is_dir() {
-							Walk_Ts(&Path, Out);
-						} else if Path
-							.extension()
-							.is_some_and(|Each| Each == "ts")
-						{
-							Out.push(Path);
-						}
-					}
-				}
-			}
-
-			Walk_Ts(&Vs, &mut Files);
+			let Files = ::Hosted::Walk::Files_Any(&Vs, &["ts"]);
 
 			for File in Files {
-				let Relative = File
-					.strip_prefix(&Vs)
-					.unwrap_or(&File)
-					.display()
-					.to_string()
-					.replace('\\', "/");
+				let Relative = Spatial::Path::Relative_Or(&Vs, &File);
 
 				if Relative.contains("/test/") || Relative.starts_with("test/")
 				{
@@ -898,38 +858,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Vs.is_dir() {
 			let Points = S!(crate::ExtensionPoint::Read(Store) |> Default);
 
-			let mut Files:Vec<std::path::PathBuf> = Vec::new();
-
-			fn Walk_Points(
-				Dir:&std::path::Path,
-
-				Out:&mut Vec<std::path::PathBuf>,
-			) {
-				if let Ok(Entries) = std::fs::read_dir(Dir) {
-					for Entry in Entries.flatten() {
-						let Path = Entry.path();
-
-						if Path.is_dir() {
-							Walk_Points(&Path, Out);
-						} else if Path
-							.extension()
-							.is_some_and(|Each| Each == "ts")
-						{
-							Out.push(Path);
-						}
-					}
-				}
-			}
-
-			Walk_Points(&Vs, &mut Files);
+			let Files = ::Hosted::Walk::Files_Any(&Vs, &["ts"]);
 
 			for File in Files {
-				let Relative = File
-					.strip_prefix(&Vs)
-					.unwrap_or(&File)
-					.display()
-					.to_string()
-					.replace('\\', "/");
+				let Relative = Spatial::Path::Relative_Or(&Vs, &File);
 
 				if Relative.contains("/test/") || Relative.starts_with("test/")
 				{

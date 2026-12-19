@@ -14,6 +14,9 @@ Tabular = { workspace = true }
 Projective = { workspace = true }
 Operational = { workspace = true }
 Spatial = { workspace = true }
+Reactive = { workspace = true }
+Lexical = { workspace = true }
+Hosted = { workspace = true }
 Connective = { workspace = true }
 Kernel = { workspace = true }
 Console = { workspace = true, optional = true }

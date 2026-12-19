@@ -175,21 +175,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 }
 
 /// The capability id for a tree id: each `-`/`_` part capitalised.
-fn ID_Of(Tree:&str) -> String {
-	let mut Out = String::new();
-
-	for Part in Tree.split(['-', '_']) {
-		let mut Chars = Part.chars();
-
-		if let Some(First) = Chars.next() {
-			Out.extend(First.to_uppercase());
-
-			Out.push_str(Chars.as_str());
-		}
-	}
-
-	Out
-}
+fn ID_Of(Tree:&str) -> String { ::Lexical::Token::Pascal(Tree) }
 
 fn Add_Token(Tokens:&mut bbtree::unsync::BBTreeSet<String>, Token:&str) {
 	if Token.len() >= 4 && !Token.chars().any(|Each| Each.is_whitespace()) {

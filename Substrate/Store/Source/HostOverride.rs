@@ -204,24 +204,23 @@ pub fn Resolve(
 
 	let Top = Matches.iter().map(|Each| Each.Precedence).max().unwrap_or(0);
 
-	let Winners:Vec<&&Type> =
-		Matches.iter().filter(|Each| Each.Precedence == Top).collect();
+	let Winners:Vec<&Type> = Matches
+		.iter()
+		.filter(|Each| Each.Precedence == Top)
+		.copied()
+		.collect();
 
-	let One = match Winners.as_slice() {
-		[One] => **One,
-
-		Many => {
-			let Ids:Vec<&str> =
-				Many.iter().map(|Each| Each.Id.as_str()).collect();
-
-			return Err(format!(
-				"port `{Port}` of `{Contract}` has {} overrides at precedence \
-				 {Top}: {}",
-				Many.len(),
-				Ids.join(", ")
-			));
-		},
-	};
+	let One = ::Kernel::Identity::Unique(
+		&Winners,
+		|Each| Each.Id.as_str(),
+		&format!("port `{Port}` of `{Contract}`"),
+		&format!("overrides at precedence {Top}"),
+	)?
+	.ok_or_else(|| {
+		format!(
+			"port `{Port}` of `{Contract}` has no override at precedence {Top}"
+		)
+	})?;
 
 	let Provider = Providers
 		.iter()

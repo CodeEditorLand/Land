@@ -187,6 +187,13 @@ pub fn Digest_For(Each:&Type) -> String {
 	])
 }
 
+/// The binding expression for one port in a `Port=Expression` list.
+pub fn Binding_For<'a>(Bindings:&'a [String], Port:&str) -> Option<&'a str> {
+	let Prefix = format!("{Port}=");
+
+	Bindings.iter().find_map(|Binding| Binding.strip_prefix(&Prefix))
+}
+
 /// Parse the provider's `Port=Expression` bindings into `(port, expression)`
 /// pairs, sorted by port.
 pub fn Bindings_Of(Each:&Type) -> Result<Vec<(String, String)>, String> {
@@ -241,21 +248,17 @@ pub fn Active<'a>(
 		.filter(|Each| Each.Contract == Contract && Each.State == "Active")
 		.collect();
 
-	match Active.as_slice() {
-		[One] => Ok(*One),
+	match ::Kernel::Identity::Unique(
+		&Active,
+		|Each| Each.Id.as_str(),
+		&format!("contract `{Contract}`"),
+		"active providers",
+	)? {
+		Some(One) => Ok(*One),
 
-		[] => Err(format!("no active host provider for contract `{Contract}`")),
-
-		Many => {
-			let Ids:Vec<&str> =
-				Many.iter().map(|Each| Each.Id.as_str()).collect();
-
-			Err(format!(
-				"contract `{Contract}` has {} active providers: {}",
-				Many.len(),
-				Ids.join(", ")
-			))
-		},
+		None => Err(format!(
+			"no active host provider for contract `{Contract}`"
+		)),
 	}
 }
 

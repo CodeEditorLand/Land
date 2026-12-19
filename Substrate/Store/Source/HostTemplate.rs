@@ -144,9 +144,7 @@ pub fn Digest_For(Each:&Type) -> String {
 /// The binding expression for one port, or `None` when the template has no
 /// binding for it.
 pub fn Binding_For<'a>(Each:&'a Type, Port:&str) -> Option<&'a str> {
-	let Prefix = format!("{Port}=");
-
-	Each.Bindings.iter().find_map(|Binding| Binding.strip_prefix(&Prefix))
+	crate::HostProvider::Binding_For(&Each.Bindings, Port)
 }
 
 /// Derive another host's template from one template's ports: the new host
