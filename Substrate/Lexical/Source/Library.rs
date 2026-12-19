@@ -57,5 +57,7 @@ pub mod Render;
 
 pub mod Table;
 
+pub mod Token;
+
 #[cfg(test)]
 pub mod Test;

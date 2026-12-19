@@ -37,6 +37,8 @@
 #[macro_use]
 pub mod Template;
 
+pub mod DevLog;
+
 pub mod Telemetry;
 
 #[cfg(test)]

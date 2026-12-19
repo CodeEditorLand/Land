@@ -4,6 +4,7 @@
 //!
 //! - `Digest_Of(<Text>) -> <Digest>`: SHA-256 of UTF-8 `<Text>`, 64 lowercase
 //!   hex chars.
+//! - `Hex(<Bytes>) -> <Text>`: one byte slice as lowercase hex.
 //! - `Digest(<Parts>) -> <Digest>`: `Digest_Of(<Parts>.join("|"))`.
 //! - `Canonical(<Text>) -> <Text>`: tabs, newlines and carriage returns MUST
 //!   become spaces.
@@ -31,10 +32,8 @@ use sha2::Digest as _;
 /// A stable lowercase hex digest.
 pub type Digest = String;
 
-/// SHA-256 of UTF-8 text as lowercase hex.
-pub fn Digest_Of(Text:&str) -> Digest {
-	let Bytes = sha2::Sha256::digest(Text.as_bytes());
-
+/// One byte slice as lowercase hex.
+pub fn Hex(Bytes:&[u8]) -> String {
 	let mut Out = String::with_capacity(Bytes.len() * 2);
 
 	for Byte in Bytes {
@@ -42,6 +41,11 @@ pub fn Digest_Of(Text:&str) -> Digest {
 	}
 
 	Out
+}
+
+/// SHA-256 of UTF-8 text as lowercase hex.
+pub fn Digest_Of(Text:&str) -> Digest {
+	Hex(&sha2::Sha256::digest(Text.as_bytes()))
 }
 
 /// Fold text into one canonical line: tabs, newlines and carriage returns

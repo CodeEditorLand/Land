@@ -1105,10 +1105,10 @@ pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 
 	match Found {
 		Some(Bytes) => {
-			let Json:serde_json::Value =
+			let JSON:serde_json::Value =
 				S!(Try(serde_json::from_slice(&Bytes)))?;
 
-			Ok(S!(Json.get("Digest") |> Texted |> Map(|Each| Each.to_string())))
+			Ok(S!(JSON.get("Digest") |> Texted |> Map(|Each| Each.to_string())))
 		},
 
 		None => Ok(None),

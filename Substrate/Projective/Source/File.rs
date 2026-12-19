@@ -4,6 +4,9 @@
 //!
 //! - `Write(<Dir>, <File>, <Text>)` MUST write `<Dir>/Model/<File>` and MUST
 //!   refuse an empty file name.
+//! - `Write_Changed(<At>, <Text>)` and `Write_Changed_Bytes(<At>, <Bytes>)`
+//!   MUST create missing parents, write only when the bytes differ, and
+//!   answer whether the file changed.
 //! - `Gate(<Dir>, <File>, <Expected>)` MUST refuse a missing or stale
 //!   projection and MUST name both digests.
 //! - `Digest_Of(<Text>)` MUST delegate to `Connective::Digest_Of`;
@@ -15,6 +18,34 @@
 //!   their owners.
 
 use std::path::{Path, PathBuf};
+
+/// Write `Text` to `At`, creating missing parents, only when the bytes
+/// differ; answer whether the file changed.
+pub fn Write_Changed(At:&Path, Text:&str) -> Result<bool, String> {
+	Write_Changed_Bytes(At, Text.as_bytes())
+}
+
+/// Write `Bytes` to `At`, creating missing parents, only when the bytes
+/// differ; answer whether the file changed.
+pub fn Write_Changed_Bytes(At:&Path, Bytes:&[u8]) -> Result<bool, String> {
+	match std::fs::read(At) {
+		Ok(Existing) if Existing == Bytes => {
+			return Ok(false);
+		},
+
+		_ => {},
+	}
+
+	if let Some(Parent) = At.parent() {
+		if !Parent.as_os_str().is_empty() {
+			S!(Context(std::fs::create_dir_all(Parent), Parent.display()))?;
+		}
+	}
+
+	S!(Context(std::fs::write(At, Bytes), At.display()))?;
+
+	Ok(true)
+}
 
 /// Write one projection into `<Dir>/Model/<File>`.
 pub fn Write(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
@@ -58,12 +89,4 @@ pub fn Gate(Dir:&Path, File:&str, Expected:&str) -> Result<(), String> {
 pub fn Digest_Of(Text:&str) -> String { Connective::Digest_Of(Text) }
 
 /// Lowercase hex, so a digest is comparable as text.
-pub fn Hex(Bytes:&[u8]) -> String {
-	let mut Out = String::with_capacity(Bytes.len() * 2);
-
-	for Each in Bytes {
-		Out.push_str(&format!("{Each:02x}"));
-	}
-
-	Out
-}
+pub fn Hex(Bytes:&[u8]) -> String { Kernel::Identity::Hex(Bytes) }

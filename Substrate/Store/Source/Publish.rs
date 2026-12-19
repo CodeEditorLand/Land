@@ -301,12 +301,4 @@ fn Walk(
 }
 
 /// Lowercase hex, so the digest is comparable as text.
-fn Hex(Bytes:&[u8]) -> String {
-	let mut Out = String::with_capacity(Bytes.len() * 2);
-
-	for Each in Bytes {
-		Out.push_str(&format!("{Each:02x}"));
-	}
-
-	Out
-}
+fn Hex(Bytes:&[u8]) -> String { Kernel::Identity::Hex(Bytes) }

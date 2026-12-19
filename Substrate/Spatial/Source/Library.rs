@@ -34,3 +34,5 @@ pub mod Cell;
 pub mod Reflow;
 
 pub mod Query;
+
+pub mod Path;

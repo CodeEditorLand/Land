@@ -52,17 +52,9 @@ pub fn Out(File:&str, Text:&str) -> Result<PathBuf, String> {
 /// bytes differ. A consumer that keeps its generated files in a
 /// source-tree `Generated` directory calls this instead of `Out`.
 pub fn Out_At(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
-	S!(Context(std::fs::create_dir_all(Dir), Dir.display()))?;
-
 	let At = Dir.join(File);
 
-	match std::fs::read_to_string(&At) {
-		Ok(Each) if Each == Text => {},
-
-		_ => {
-			S!(Context(std::fs::write(&At, Text), At.display()))?;
-		},
-	}
+	Projective::File::Write_Changed(&At, Text)?;
 
 	Ok(At)
 }

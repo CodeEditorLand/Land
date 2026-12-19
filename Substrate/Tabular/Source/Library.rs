@@ -49,3 +49,5 @@ pub mod Table;
 pub mod Select;
 
 pub mod Descriptor;
+
+pub mod JSON;
