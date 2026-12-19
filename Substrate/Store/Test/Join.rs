@@ -22,6 +22,8 @@
 
 use Store::{Command, Proxy, Route, Schema, Service};
 
+use std::path::Path;
+
 #[test]
 fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 	let Proxy = Proxy::Type {
@@ -339,9 +341,9 @@ fn Service_Boundaries_Join_Only_When_The_Service_Exists() {
 		Service:String::from("Svc/Statusbar"),
 	};
 
-	let None = Store::Join::Service_Boundaries(&[Boundary.clone()], &[]);
+	let Empty = Store::Join::Service_Boundaries(&[Boundary.clone()], &[]);
 
-	assert!(None.is_empty());
+	assert!(Empty.is_empty());
 
 	let Service = Service::Type {
 		Dependents:0,
@@ -356,9 +358,21 @@ fn Service_Boundaries_Join_Only_When_The_Service_Exists() {
 			"src/vs/workbench/services/statusbar/common/statusbar.ts",
 		),
 
-		Resolution:Service::Resolution::default(),
+		Resolution:Service::Resolution {
+			Evidence:String::from("registerSingleton(...)"),
+
+			Key:String::from("Id"),
+
+			Mechanism:String::from("registerSingleton"),
+
+			Module:String::from(
+				"vs/platform/instantiation/common/instantiation.ts",
+			),
+		},
 
 		Side:String::from("browser"),
+
+		SourceSha256:None,
 
 		Symbol:String::from("StatusbarService"),
 

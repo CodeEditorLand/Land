@@ -19,34 +19,28 @@
 /// A container holding zero or one owned value.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Container<T> {
-	Empty,
+	Empty(),
 
 	Full(T),
 }
 
 impl<T> Container<T> {
-	/// The empty container.
-	pub fn Empty() -> Self { Self::Empty }
-
-	/// A container holding `Value`.
-	pub fn Full(Value:T) -> Self { Self::Full(Value) }
-
 	/// Build from an optional value.
 	pub fn New(Value:Option<T>) -> Self {
 		match Value {
 			Some(Value) => Self::Full(Value),
 
-			None => Self::Empty,
+			None => Self::Empty(),
 		}
 	}
 
 	/// Whether the container holds no value.
-	pub fn Is_Empty(&self) -> bool { matches!(self, Self::Empty) }
+	pub fn Is_Empty(&self) -> bool { matches!(self, Self::Empty()) }
 
 	/// Borrow the held value.
 	pub fn Get(&self) -> Option<&T> {
 		match self {
-			Self::Empty => None,
+			Self::Empty() => None,
 
 			Self::Full(Value) => Some(Value),
 		}
@@ -55,7 +49,7 @@ impl<T> Container<T> {
 	/// Consume the container and return its value.
 	pub fn Take(self) -> Option<T> {
 		match self {
-			Self::Empty => None,
+			Self::Empty() => None,
 
 			Self::Full(Value) => Some(Value),
 		}
@@ -64,7 +58,7 @@ impl<T> Container<T> {
 	/// Map a full value; keep an empty container empty.
 	pub fn Map<U>(self, Change:impl FnOnce(T) -> U) -> Container<U> {
 		match self {
-			Self::Empty => Container::Empty,
+			Self::Empty() => Container::Empty(),
 
 			Self::Full(Value) => Container::Full(Change(Value)),
 		}

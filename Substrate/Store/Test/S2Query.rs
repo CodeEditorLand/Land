@@ -85,9 +85,9 @@ fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
 
 	assert_eq!(Other[0].Name, "IOther");
 
-	let None = S2Query::Shapes_In_Path(&Shapes, &["src/absent.ts"]).unwrap();
+	let Missing = S2Query::Shapes_In_Path(&Shapes, &["src/absent.ts"]).unwrap();
 
-	assert!(None.is_empty());
+	assert!(Missing.is_empty());
 }
 
 #[test]

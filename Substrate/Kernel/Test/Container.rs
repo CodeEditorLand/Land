@@ -59,5 +59,5 @@ fn map_keeps_empty_and_changes_full() {
 
 	let Empty = Container::<u8>::Empty().Map(|Each| Each + 1);
 
-	assert_eq!(Empty, Container::Empty);
+	assert_eq!(Empty, Container::Empty());
 }

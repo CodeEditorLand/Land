@@ -34,7 +34,7 @@ use Connective::{
 	Attribute,
 	Cell,
 	Connection,
-	Connective,
+	Connective as Connective_Type,
 	Edge,
 	Node,
 	Port,
@@ -55,9 +55,9 @@ fn Graph_Text_Round_Trips() {
 		Node::Material("Seal".to_string()),
 	)];
 
-	let Graph = Connective::Fold(Nodes, Connections).expect("fold");
+	let Graph = Connective_Type::Fold(Nodes, Connections).expect("fold");
 
-	let Parsed = Connective::Parse(&Graph.Text()).expect("parse");
+	let Parsed = Connective_Type::Parse(&Graph.Text()).expect("parse");
 
 	assert_eq!(Graph.Text(), Parsed.Text());
 
@@ -67,9 +67,9 @@ fn Graph_Text_Round_Trips() {
 
 	assert!(Parsed.Validate().is_ok());
 
-	assert!(Connective::Parse("not-a-graph-line").is_err());
+	assert!(Connective_Type::Parse("not-a-graph-line").is_err());
 
-	assert!(Connective::Parse(&format!("{}\n\n", Parsed.Text())).is_ok());
+	assert!(Connective_Type::Parse(&format!("{}\n\n", Parsed.Text())).is_ok());
 }
 
 #[test]
@@ -225,7 +225,7 @@ fn Closure_Follows_Dependency_Edges() {
 
 	let Detached = Node::Material("Unrelated".to_string());
 
-	let Graph = Connective::Fold(
+	let Graph = Connective_Type::Fold(
 		vec![Assembly.clone(), First.clone(), Second.clone(), Detached.clone()],
 		vec![
 			Connection::New(Assembly.clone(), Edge::Uses, First.clone()),
@@ -260,7 +260,7 @@ fn Closure_Follows_Dependency_Edges() {
 
 	assert!(Kept.Validate().is_ok());
 
-	let Other = Connective::Fold(
+	let Other = Connective_Type::Fold(
 		vec![Detached.clone(), Node::Material("Extra".to_string())],
 		vec![Connection::New(
 			Detached.clone(),
@@ -305,7 +305,7 @@ fn Assembly_Graph_Builds_Materials_And_Providers() {
 
 #[test]
 fn Fold_Refuses_A_Dangling_Connection() {
-	let Why = Connective::Fold(
+	let Why = Connective_Type::Fold(
 		vec![Node::Assembly("A".to_string())],
 		vec![Connection::New(
 			Node::Assembly("A".to_string()),
@@ -327,7 +327,7 @@ fn Fold_Deduplicates_Nodes_And_Connections() {
 	let Connection =
 		Connection::New(Assembly.clone(), Edge::Uses, Material.clone());
 
-	let Graph = Connective::Fold(
+	let Graph = Connective_Type::Fold(
 		vec![Assembly.clone(), Material.clone(), Assembly.clone()],
 		vec![Connection.clone(), Connection],
 	)
@@ -346,7 +346,7 @@ fn Fold_Deduplicates_Nodes_And_Connections() {
 
 #[test]
 fn Fold_Refuses_A_Cycle() {
-	let Why = Connective::Fold(
+	let Why = Connective_Type::Fold(
 		vec![Node::Assembly("A".to_string()), Node::Assembly("B".to_string())],
 		vec![
 			Connection::New(
@@ -371,7 +371,7 @@ fn Fold_Refuses_A_Cycle() {
 #[test]
 fn Subgraph_Empty_Keep_Is_Empty() {
 	let Graph =
-		Connective::Fold(vec![Node::Assembly("Cache".to_string())], Vec::new())
+		Connective_Type::Fold(vec![Node::Assembly("Cache".to_string())], Vec::new())
 			.expect("fold");
 
 	let Empty = Graph.Subgraph(&[]).expect("subgraph");
@@ -385,7 +385,7 @@ fn Subgraph_Empty_Keep_Is_Empty() {
 
 #[test]
 fn Validate_Refuses_Dangling_Connection() {
-	let Graph = Connective {
+	let Graph = Connective_Type {
 		Connections:vec![Connection::New(
 			Node::Assembly("Cache".to_string()),
 			Edge::Uses,

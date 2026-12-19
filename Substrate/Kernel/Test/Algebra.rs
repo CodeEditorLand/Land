@@ -22,7 +22,7 @@ use Kernel::{Algebra::Algebra, Coalgebra::Coalgebra, Shape::Shape};
 struct Count;
 
 impl Algebra<Shape, usize> for Count {
-	fn Fold(&self, One:Shape) -> usize { One.Count() }
+	fn Fold(&self, Item:Shape) -> usize { Item.Count() }
 }
 
 struct Arity;
