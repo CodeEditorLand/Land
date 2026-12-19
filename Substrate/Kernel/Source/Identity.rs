@@ -48,6 +48,11 @@ pub fn Digest_Of(Text:&str) -> Digest {
 	Hex(&sha2::Sha256::digest(Text.as_bytes()))
 }
 
+/// SHA-256 of raw bytes as lowercase hex.
+pub fn Digest_Bytes(Bytes:&[u8]) -> Digest {
+	Hex(&sha2::Sha256::digest(Bytes))
+}
+
 /// Fold text into one canonical line: tabs, newlines and carriage returns
 /// become spaces.
 pub fn Canonical(Value:&str) -> String { Evidential::Clean(Value) }
@@ -83,6 +88,34 @@ pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> Digest {
 	}
 
 	Out
+}
+
+/// The single item whose id matches, `None` when empty, or a refusal naming
+/// the subject, noun and matching ids when more than one matches.
+pub fn Unique<'a, T>(
+	Items:&'a [T],
+
+	Id:impl Fn(&T) -> &str,
+
+	Subject:&str,
+
+	Noun:&str,
+) -> Result<Option<&'a T>, String> {
+	match Items {
+		[] => Ok(None),
+
+		[One] => Ok(Some(One)),
+
+		Many => {
+			let Ids:Vec<&str> = Many.iter().map(|Each| Id(Each)).collect();
+
+			Err(format!(
+				"{Subject} has {} {Noun}: {}",
+				Many.len(),
+				Ids.join(", ")
+			))
+		},
+	}
 }
 
 /// Require every named field to be non-empty:
