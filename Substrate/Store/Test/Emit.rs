@@ -250,3 +250,19 @@ fn cfg_flags_from_is_empty_without_cfg_subscriptions() {
 
 	assert_eq!(Emit::Cfg_Flags_From(&[], &[]), "");
 }
+
+#[test]
+fn table_header_strips_markdown_fence() {
+	let Text = Emit::Table_Header("Command", "Row", "Known");
+
+	assert!(
+		Text.starts_with("// # Surface::Command: the derived Command table\n"),
+		"unexpected header: {Text}"
+	);
+
+	assert!(Text.contains("`Known(<Key>) -> bool`"), "{Text}");
+
+	assert!(!Text.contains("```"), "fence leaked into header: {Text}");
+
+	assert!(Text.ends_with('\n'), "header must end with one newline");
+}
