@@ -79,8 +79,10 @@ pub fn Fn(
 		"receipts",
 	)?;
 
-	let mut Out = format!(
-		"verify\t{} bytes {} forbidden_hits {} missing_included {} \
+	let mut Out = Hosted::Text::Builder::New();
+
+	Out.Text(&format!(
+		"verify	{} bytes {} forbidden_hits {} missing_included {} \
 		 missing_tokens {} => {}",
 		Report.Composition,
 		Report.Binary_Bytes,
@@ -88,19 +90,19 @@ pub fn Fn(
 		Report.Missing_Included.len(),
 		Report.Missing_Tokens.len(),
 		if Clean { "admitted" } else { "refused" }
-	);
+	));
 
 	for Each in Report.Forbidden_Hits.iter() {
-		Out.push_str(&format!("\n  forbidden present: {Each}"));
+		Out.Text(&format!("\n  forbidden present: {Each}"));
 	}
 
 	for Each in Report.Missing_Included.iter() {
-		Out.push_str(&format!("\n  included missing: {Each}"));
+		Out.Text(&format!("\n  included missing: {Each}"));
 	}
 
 	for Each in Report.Missing_Tokens.iter() {
-		Out.push_str(&format!("\n  token missing: {Each}"));
+		Out.Text(&format!("\n  token missing: {Each}"));
 	}
 
-	Ok((Clean, Out))
+	Ok((Clean, Out.Finish()))
 }

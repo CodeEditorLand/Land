@@ -62,13 +62,6 @@ use topcoat::{
 	view::{Unescaped, View, emit, live, view},
 };
 
-use Hosted::{
-	Escape::HTML as Escape_HTML,
-	HTML as H,
-	Text::Builder as Text_Builder,
-	URL::Query_Encode,
-};
-
 /// One span row extracted from an OTLP trace payload.
 #[derive(Clone, Default)]
 struct SpanRow {
@@ -515,1840 +508,188 @@ fn Matches(Session:&Session, Filter:&str) -> bool {
 }
 
 /// Tailwind configuration injected into the page.
-const TAILWIND:&str = include_str!("Tailwind.js");
+const TAILWIND:&str = r#"
+globalThis.tailwind = globalThis.tailwind || {};
+
+globalThis.tailwind.config = {
+
+  darkMode: 'class',
+
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0057C2',
+
+        'light-on-primary': '#FFFFFF',
+
+        'light-primary-container': '#2C70E2',
+
+        'light-on-primary-container': '#FEFCFF',
+
+        'light-secondary': '#006C4B',
+
+        'light-on-secondary': '#FFFFFF',
+
+        'light-secondary-container': '#64F9BC',
+
+        'light-on-secondary-container': '#00714E',
+
+        'light-tertiary': '#8C4B00',
+
+        'light-on-tertiary': '#FFFFFF',
+
+        'light-tertiary-container': '#B06000',
+
+        'light-on-tertiary-container': '#FFFBFF',
+
+        'light-error': '#A83639',
+
+        'light-on-error': '#FFFFFF',
+
+        'light-error-container': '#FFDAD8',
+
+        'light-on-error-container': '#881D24',
+
+        'light-background': '#FFFFFF',
+
+        'light-on-background': '#161C27',
+
+        'light-surface': '#FFFFFF',
+
+        'light-surface-dim': '#E2E8F0',
+
+        'light-surface-bright': '#FFFFFF',
+
+        'light-surface-container-lowest': '#FFFFFF',
+
+        'light-surface-container-low': '#F8FAFC',
+
+        'light-surface-container': '#F1F5F9',
+
+        'light-surface-container-high': '#E2E8F0',
+
+        'light-surface-container-highest': '#CBD5E1',
+
+        'light-on-surface': '#161C27',
+
+        'light-surface-variant': '#F1F5F9',
+
+        'light-on-surface-variant': '#424753',
+
+        'light-outline': '#5A5F6B',
+
+        'light-outline-variant': '#9BA1AE',
+
+        'light-ok': '#006C4B',
+
+        'light-on-ok': '#FFFFFF',
+
+        'light-ok-container': '#68FCBF',
+
+        'light-on-ok-container': '#002114',
+
+        'light-warning': '#795900',
+
+        'light-on-warning': '#FFFFFF',
+
+        'light-warning-container': '#FFDF9F',
+
+        'light-on-warning-container': '#261A00',
+      },
+
+      borderRadius: {
+        'sm': '0px',
+
+        'DEFAULT': '0px',
+
+        'md': '0px',
+
+        'lg': '0px',
+
+        'full': '9999px',
+      },
+
+      spacing: {
+        'gutter-xs': '4px',
+
+        'gutter-sm': '8px',
+
+        'gutter-md': '12px',
+
+        'gutter-lg': '16px',
+
+        'gutter-xl': '24px',
+
+        'section': '24px',
+
+        'page-margin': '16px',
+      },
+
+      fontFamily: {
+        'headline': ['"Afacad Flux"', 'sans-serif'],
+
+        'title': ['"Instrument Sans"', 'sans-serif'],
+
+        'body': ['"Instrument Sans"', 'sans-serif'],
+
+        'label': ['"Instrument Sans"', 'sans-serif'],
+
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+
+        'title-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+
+      transitionDuration: {
+        'state-change': '100ms',
+
+        'surface-enter': '150ms',
+      },
+
+      transitionDelay: {
+        'state-change': '0ms',
+
+        'surface-enter': '0ms',
+      },
+
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+
+"#;
 
 /// Minimal page CSS for Material Symbols icons and hidden elements.
-const CSS:&str = include_str!("Style.css");
+const CSS:&str = r#"
+.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
 
-fn Class_Parts(Parts:&[&str]) -> H::Attribute {
-	let mut Builder = Text_Builder::New();
+[hidden] { display: none !important; }
 
-	for Part in Parts {
-		Builder.Text(Part);
-	}
-
-	H::Class(&Builder.Finish())
-}
-
-fn Raw_Attr_Parts(Name:&str, Parts:&[&str]) -> H::Attribute {
-	let mut Builder = Text_Builder::New();
-
-	for Part in Parts {
-		Builder.Text(Part);
-	}
-
-	H::Raw_Attr(Name, &Builder.Finish())
-}
-
-fn Text_Parts(Parts:&[&str]) -> String {
-	let mut Builder = Text_Builder::New();
-
-	for Part in Parts {
-		Builder.Text(Part);
-	}
-
-	H::Text(&Builder.Finish())
-}
-
-fn Element(Tag_Name:&str, Attrs:&[H::Attribute], Children:&[String]) -> String {
-	H::Tag(Tag_Name, Attrs, &H::Fragment(Children))
-}
-
-/// Renders the full console page body for the ordered sessions, current
-/// selection and filter.
-fn Render_Main(
-	Ordered:&[Session],
-
-	Current:Option<&Session>,
-
-	Filter:&str,
-) -> String {
-	let TotalSessions = Ordered.len();
-
-	let mut TotalCommands = 0usize;
-
-	let mut OkCount = 0usize;
-
-	let mut ErrCount = 0usize;
-
-	let mut TotalSpans = 0usize;
-
-	let mut RootCount = 0usize;
-
-	let mut TotalDuration = 0u64;
-
-	let mut StoreSpans = 0usize;
-
-	let mut RestSpans = 0usize;
-
-	for Session in Ordered {
-		let Cmds = Commands(Session);
-
-		TotalCommands += Cmds.len();
-
-		for Command in &Cmds {
-			match Command.Outcome == "error" {
-				true => ErrCount += 1,
-
-				false => OkCount += 1,
-			}
-		}
-
-		TotalSpans += Session.Spans.len();
-
-		for SpanRow in &Session.Spans {
-			match SpanRow.Service.as_str() {
-				"land-editor-store" => StoreSpans += 1,
-
-				"land-editor-rest" => RestSpans += 1,
-
-				_ => {},
-			}
-		}
-
-		if Session.Root.is_some() {
-			RootCount += 1;
-		}
-
-		TotalDuration = TotalDuration
-			.saturating_add(Session.End.saturating_sub(Session.Start));
-	}
-
-	let MeanMs = match TotalSessions {
-		0 => 0.0,
-
-		_ => TotalDuration as f64 / TotalSessions as f64 / 1_000_000.0,
-	};
-
-	let ClockNow = Ordered
-		.iter()
-		.map(|Each| Each.End)
-		.max()
-		.map(Clock)
-		.unwrap_or_else(|| String::from("--:--:--"));
-
-	let Filter_Query = Query_Encode(Filter);
-
-	let mut Root:Vec<String> = Vec::new();
-
-	let mut Overview:Vec<String> = Vec::new();
-
-	Overview.push(Element(
-		"div",
-		&[Class_Parts(&["flex flex-col gap-gutter-xs"])],
-		&[
-			Element(
-				"span",
-				&[Class_Parts(&[
-					"font-mono text-mono-sm text-light-on-surface-variant uppercase",
-				])],
-
-				&[H::Text("ACTIVE ConsoleS")],
-			),
-
-			Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-headline text-headline-lg text-light-on-surface tabular-nums",
-				])],
-
-				&[H::Text(&format!("{:02}", TotalSessions))],
-			),
-
-			Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm text-light-on-surface-variant",
-				])],
-
-				&[H::Text("LAND-Console ··················")],
-			),
-		],
-	));
-
-	Overview.push(Element(
-		"div",
-
-		&[Class_Parts(&["flex flex-col gap-gutter-xs"])],
-
-		&[
-			Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm text-light-on-surface-variant uppercase",
-				])],
-
-				&[H::Text("COMMANDS EMITTED")],
-			),
-
-			Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-headline text-headline-lg text-light-on-surface tabular-nums",
-				])],
-
-				&[H::Text(&TotalCommands.to_string())],
-			),
-
-			Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm text-light-on-surface-variant tabular-nums",
-				])],
-
-				&[Text_Parts(&[
-					&format!("{:02}", OkCount),
-
-					" OK / ",
-
-					&format!("{:02}", ErrCount),
-
-					" ERR ·············",
-				])],
-			),
-		],
-	));
-
-	Overview.push(Element(
-		"div",
-
-		&[Class_Parts(&["flex flex-col gap-gutter-xs"])],
-
-		&[
-			Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm text-light-on-surface-variant uppercase",
-				])],
-
-				&[H::Text("SPANS CAPTURED")],
-			),
-
-			Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-headline text-headline-lg text-light-on-surface tabular-nums",
-				])],
-
-				&[H::Text(&TotalSpans.to_string())],
-			),
-
-			Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm text-light-on-surface-variant",
-				])],
-
-				&[Text_Parts(&[
-					"ROOT ",
-
-					&RootCount.to_string(),
-
-					" · STORE ",
-
-					&StoreSpans.to_string(),
-
-					" · REST ",
-
-					&RestSpans.to_string(),
-
-					" ·········",
-				])],
-			),
-		],
-	));
-
-	Overview.push(Element(
-		"div",
-
-		&[Class_Parts(&["flex flex-col gap-gutter-xs"])],
-
-		&[
-			Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm text-light-on-surface-variant uppercase",
-				])],
-
-				&[H::Text("MEAN DURATION")],
-			),
-
-			Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-headline text-headline-lg text-light-on-surface tabular-nums",
-				])],
-
-				&[Text_Parts(&[&format!("{:.2}", MeanMs), " MS"])],
-			),
-
-			Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm text-light-on-surface-variant tabular-nums",
-				])],
-
-				&[Text_Parts(&["CLOCK ", &ClockNow, " ·············"])],
-			),
-		],
-	));
-
-	Root.push(Element(
-		"section",
-
-		&[
-			H::Attr("aria-label", "Telemetry overview"),
-
-			Class_Parts(&[
-				"grid grid-cols-2 lg:grid-cols-4 gap-gutter-xl py-gutter-sm",
-			]),
-		],
-
-		&Overview,
-	));
-
-	let mut Stream:Vec<(u64, String, CommandRow)> = Vec::new();
-
-	for Session in Ordered {
-		for Command in Commands(Session) {
-			Stream.push((Command.Time, Session.Trace.clone(), Command));
-		}
-	}
-
-	Stream.sort_by_key(|(Time, ..)| std::cmp::Reverse(*Time));
-
-	Stream.truncate(12);
-
-	let mut Stream_Header:Vec<String> = Vec::new();
-
-	Stream_Header.push(Element(
-		"h2",
-
-		&[Class_Parts(&[
-			"font-headline text-headline-md text-light-on-surface uppercase",
-		])],
-
-		&[H::Text("Live Console Stream")],
-	));
-
-	Stream_Header.push(Element(
-		"span",
-
-		&[Class_Parts(&[
-			"font-mono text-mono-sm text-light-on-surface-variant tabular-nums",
-		])],
-
-		&[Text_Parts(&[
-			"TAIL -F · ",
-
-			&TotalCommands.to_string(),
-
-			" COMMAND(S)",
-		])],
-	));
-
-	let mut Stream_Body:Vec<String> = Vec::new();
-
-	if Stream.is_empty() {
-		Stream_Body.push(Element(
-			"div",
-
-			&[Class_Parts(&[
-				"font-mono text-mono-sm text-light-on-surface-variant",
-			])],
-
-			&[
-				H::Text("waiting for commands "),
-
-				Element(
-					"span",
-
-					&[Class_Parts(&["text-light-on-surface"])],
-
-					&[H::Text("▌")],
-				),
-			],
-		));
-	}
-
-	for (Time, Trace, Command) in &Stream {
-		let CommandError = Command.Outcome == "error";
-
-		let Short:String = Trace.chars().take(8).collect();
-
-		let mut Timing_Builder = Text_Builder::New();
-
-		Timing_Builder.Text(match CommandError {
-			true => "ERR",
-
-			false => "OK",
-		});
-
-		if !Command.Duration.is_empty() {
-			Timing_Builder.Text(" · ");
-
-			Timing_Builder.Text(&Command.Duration);
-
-			Timing_Builder.Text(" ms");
-		}
-
-		let Timing = Timing_Builder.Finish();
-
-		let Href = Raw_Attr_Parts(
-			"href",
-
-			&["/?session=", &Escape_HTML(Trace), "&filter=", &Filter_Query],
-		);
-
-		let Anchor = Element(
-			"a",
-
-			&[
-				Href,
-
-				Class_Parts(&[
-					"text-light-on-surface-variant hover:underline",
-				]),
-			],
-
-			&[Text_Parts(&[&Clock(*Time), " · ", &Short, " "])],
-		);
-
-		let mut Command_Span:Vec<String> = Vec::new();
-
-		Command_Span.push(Anchor);
-
-		Command_Span.push(H::Text("land> "));
-
-		Command_Span.push(H::Text(&Command.Command));
-
-		Command_Span.push(H::Text(" "));
-
-		Command_Span.push(H::Text(&Command.Args));
-
-		let mut Row:Vec<String> = Vec::new();
-
-		Row.push(Element(
-			"span",
-
-			&[Class_Parts(&[
-				"font-mono text-mono-md",
-
-				match CommandError {
-					true => "",
-
-					false => " text-light-on-surface",
-				},
-			])],
-
-			&Command_Span,
-		));
-
-		Row.push(Element(
-			"span",
-
-			&[Class_Parts(&[
-				"font-mono text-mono-sm tabular-nums shrink-0",
-
-				match CommandError {
-					true => "",
-
-					false => " text-light-on-surface-variant",
-				},
-			])],
-
-			&[H::Text(&Timing)],
-		));
-
-		Stream_Body.push(Element(
-			"div",
-
-			&[Class_Parts(&[
-				"flex items-baseline justify-between gap-gutter-md",
-
-				match CommandError {
-					true =>
-						" bg-light-on-surface text-light-surface px-gutter-xs",
-
-					false => "",
-				},
-			])],
-
-			&Row,
-		));
-
-		if CommandError && !Command.Error.is_empty() {
-			Stream_Body.push(Element(
-				"div",
-
-				&[Class_Parts(&[
-					"pl-gutter-lg font-mono text-mono-sm text-light-on-surface-variant",
-				])],
-
-				&[Text_Parts(&[">>> ", &Command.Error])],
-			));
-		}
-	}
-
-	let mut Stream_Section:Vec<String> = Vec::new();
-
-	Stream_Section.push(Element(
-		"div",
-
-		&[Class_Parts(&["flex items-center justify-between"])],
-
-		&Stream_Header,
-	));
-
-	Stream_Section.push(Element(
-		"div",
-
-		&[Class_Parts(&[
-			"border-2 border-light-on-surface bg-light-surface p-gutter-lg flex flex-col gap-gutter-xs font-mono text-mono-md",
-		])],
-
-		&Stream_Body,
-	));
-
-	Root.push(Element(
-		"section",
-
-		&[
-			H::Attr("aria-label", "Live Console stream"),
-
-			Class_Parts(&["flex flex-col gap-gutter-sm"]),
-		],
-
-		&Stream_Section,
-	));
-
-	let mut Terminals_Header:Vec<String> = Vec::new();
-
-	Terminals_Header.push(Element(
-		"h2",
-
-		&[Class_Parts(&[
-			"font-headline text-headline-md text-light-on-surface uppercase",
-		])],
-
-		&[H::Text("Console Specimen Plates")],
-	));
-
-	Terminals_Header.push(Element(
-		"span",
-
-		&[Class_Parts(&[
-			"font-mono text-mono-sm text-light-on-surface-variant tabular-nums",
-		])],
-
-		&[Text_Parts(&[
-			"INDEX 01-",
-
-			&format!("{:02}", TotalSessions),
-
-			" / OTLP STREAM",
-		])],
-	));
-
-	let mut Sessions_List:Vec<String> = Vec::new();
-
-	for (Index, Session) in Ordered.iter().enumerate() {
-		let Active =
-			Current.map(|Each| Each.Trace == Session.Trace).unwrap_or(false);
-
-		let Error = Is_Error(Session);
-
-		let Cmds = Commands(Session);
-
-		let mut Li:Vec<String> = Vec::new();
-
-		let mut Card_Header:Vec<String> = Vec::new();
-
-		let mut Card_Header_Left:Vec<String> = Vec::new();
-
-		let mut Svg_Children:Vec<String> = Vec::new();
-
-		Svg_Children.push(Element(
-			"circle",
-
-			&[
-				H::Attr("cx", "7"),
-
-				H::Attr("cy", "7"),
-
-				H::Attr("r", "5"),
-
-				H::Attr("stroke", "currentColor"),
-
-				H::Attr("stroke-width", "1.2"),
-			],
-
-			&[],
-		));
-
-		Svg_Children.push(Element(
-			"path",
-
-			&[
-				H::Attr("d", "M7 0V14M0 7H14"),
-
-				H::Attr("stroke", "currentColor"),
-
-				H::Attr("stroke-width", "1.2"),
-			],
-
-			&[],
-		));
-
-		Card_Header_Left.push(Element(
-			"svg",
-
-			&[
-				H::Attr("aria-hidden", "true"),
-
-				H::Attr("width", "14"),
-
-				H::Attr("height", "14"),
-
-				H::Attr("viewBox", "0 0 14 14"),
-
-				H::Attr("fill", "none"),
-
-				Class_Parts(&["text-light-on-surface"]),
-			],
-
-			&Svg_Children,
-		));
-
-		Card_Header_Left.push(Element(
-			"span",
-
-			&[Class_Parts(&[
-				"font-mono text-mono-sm text-light-on-surface uppercase",
-			])],
-
-			&[H::Text(&Session.Service.to_uppercase())],
-		));
-
-		Card_Header.push(Element(
-			"div",
-
-			&[Class_Parts(&["flex items-center gap-gutter-sm"])],
-
-			&Card_Header_Left,
-		));
-
-		let mut Swatches:Vec<String> = Vec::new();
-
-		for Shade in [
-			"w-2 h-2.5 bg-light-surface-container-high",
-
-			"w-2 h-2.5 bg-light-outline-variant",
-
-			"w-2 h-2.5 bg-light-outline",
-
-			"w-2 h-2.5 bg-light-on-surface",
-		] {
-			Swatches.push(Element(
-				"span",
-
-				&[Class_Parts(&[Shade])],
-
-				&[],
-			));
-		}
-
-		Card_Header.push(Element(
-			"div",
-
-			&[
-				H::Attr("aria-hidden", "true"),
-
-				Class_Parts(&["flex items-center gap-0.5"]),
-			],
-
-			&Swatches,
-		));
-
-		Card_Header.push(Element(
-			"span",
-
-			&[Class_Parts(&[
-				"font-mono text-mono-sm text-light-on-surface-variant tabular-nums",
-			])],
-
-			&[Text_Parts(&[
-				"PL. ",
-
-				&format!("{:02}", Index + 1),
-
-				" / ",
-
-				match Index % 4 {
-					0 => "A",
-					1 => "B",
-					2 => "C",
-					_ => "D",
-				},
-			])],
-		));
-
-		Li.push(Element(
-			"div",
-
-			&[Class_Parts(&[
-				"flex items-center justify-between gap-gutter-sm",
-			])],
-
-			&Card_Header,
-		));
-
-		let Card_Href = Raw_Attr_Parts(
-			"href",
-
-			&[
-				"/?session=",
-
-				&Escape_HTML(&Session.Trace),
-
-				"&filter=",
-
-				&Filter_Query,
-			],
-		);
-
-		let mut Card_Body:Vec<String> = Vec::new();
-
-		let mut Card_Lines:Vec<String> = Vec::new();
-
-		if Cmds.is_empty() {
-			Card_Lines.push(Element(
-				"div",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm text-light-on-surface-variant",
-				])],
-
-				&[H::Text("no commands")],
-			));
-		}
-
-		for Command in Cmds.iter().take(6) {
-			let CommandError = Command.Outcome == "error";
-
-			let mut Timing_Builder = Text_Builder::New();
-
-			Timing_Builder.Text(match CommandError {
-				true => "ERR",
-
-				false => "OK",
-			});
-
-			if !Command.Duration.is_empty() {
-				Timing_Builder.Text(" · ");
-
-				Timing_Builder.Text(&Command.Duration);
-
-				Timing_Builder.Text(" ms");
-			}
-
-			let Timing = Timing_Builder.Finish();
-
-			let mut Row:Vec<String> = Vec::new();
-
-			let mut Line_Children:Vec<String> = Vec::new();
-
-			Line_Children.push(H::Text("land> "));
-
-			Line_Children.push(H::Text(&Command.Command));
-
-			Line_Children.push(H::Text(" "));
-
-			Line_Children.push(H::Text(&Command.Args));
-
-			Row.push(Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-md",
-
-					match CommandError {
-						true => "",
-
-						false => " text-light-on-surface",
-					},
-				])],
-
-				&Line_Children,
-			));
-
-			Row.push(Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm tabular-nums shrink-0",
-
-					match CommandError {
-						true => "",
-
-						false => " text-light-on-surface-variant",
-					},
-				])],
-
-				&[H::Text(&Timing)],
-			));
-
-			Card_Lines.push(Element(
-				"div",
-
-				&[Class_Parts(&[
-					"flex items-baseline justify-between gap-gutter-md",
-
-					match CommandError {
-						true =>
-							" bg-light-on-surface text-light-surface px-gutter-xs",
-
-						false => "",
-					},
-				])],
-
-				&Row,
-			));
-
-			if CommandError && !Command.Error.is_empty() {
-				Card_Lines.push(Element(
-					"div",
-
-					&[Class_Parts(&[
-						"pl-gutter-lg font-mono text-mono-sm text-light-on-surface-variant",
-					])],
-
-					&[Text_Parts(&[">>> ", &Command.Error])],
-				));
-			}
-		}
-
-		Card_Body.push(Element(
-			"div",
-
-			&[Class_Parts(&[
-				"flex flex-col gap-gutter-xs font-mono text-mono-md",
-			])],
-
-			&Card_Lines,
-		));
-
-		Li.push(Element(
-			"a",
-
-			&[
-				Card_Href,
-
-				Class_Parts(&[
-					"block bg-light-surface border-2 ",
-
-					match Active {
-						true => "border-light-on-surface",
-
-						false => "border-light-outline",
-					},
-
-					" hover:border-light-on-surface rounded-none p-gutter-lg transition-colors duration-state-change",
-				]),
-			],
-
-			&Card_Body,
-		));
-
-		let mut Meta_Header:Vec<String> = Vec::new();
-
-		let Session_Href = Raw_Attr_Parts(
-			"href",
-
-			&[
-				"/?session=",
-
-				&Escape_HTML(&Session.Trace),
-
-				"&filter=",
-
-				&Filter_Query,
-			],
-		);
-
-		Meta_Header.push(Element(
-			"a",
-
-			&[
-				Session_Href,
-
-				Class_Parts(&[
-					"font-headline text-headline-md text-light-on-surface uppercase hover:underline",
-				]),
-			],
-
-			&[Text_Parts(&[
-				"SESSION ",
-
-				&Session
-					.Trace
-					.chars()
-					.take(8)
-					.collect::<String>()
-					.to_uppercase(),
-			])],
-		));
-
-		Meta_Header.push(Element(
-			"span",
-
-			&[Class_Parts(&[
-				"font-mono text-mono-sm ",
-
-				match Error {
-					true => "text-light-on-surface",
-
-					false => "text-light-on-surface-variant",
-				},
-
-				" tabular-nums",
-			])],
-
-			&[Text_Parts(&[
-				"Nº ",
-
-				&format!("{:02}", Index + 1),
-
-				" · ",
-
-				match Error {
-					true => "ERR",
-
-					false =>
-						match Active {
-							true => "ACTIVE",
-
-							false => "OK",
-						},
-				},
-			])],
-		));
-
-		let Meta_Header_Row = Element(
-			"div",
-
-			&[Class_Parts(&[
-				"flex items-baseline justify-between gap-gutter-sm",
-			])],
-
-			&Meta_Header,
-		);
-
-		let Start_Clock = match Session.Start > 0 {
-			true => Clock(Session.Start),
-
-			false => String::from("--:--:--"),
-		};
-
-		let Span_Duration = match Session.End > Session.Start {
-			true => Millis(Session.Start, Session.End),
-
-			false => String::from("0.00 ms"),
-		};
-
-		let Footer = Element(
-			"div",
-
-			&[Class_Parts(&[
-				"flex items-center justify-between gap-gutter-sm text-light-on-surface-variant font-mono text-mono-sm tabular-nums",
-			])],
-
-			&[
-				Element(
-					"span",
-
-					&[],
-
-					&[Text_Parts(&[
-						&Cmds.len().to_string(),
-
-						" CMD / ",
-
-						&Session.Spans.len().to_string(),
-
-						" SPAN ······················",
-					])],
-				),
-
-				Element(
-					"span",
-
-					&[],
-
-					&[Text_Parts(&[&Start_Clock, " · ", &Span_Duration])],
-				),
-			],
-		);
-
-		Li.push(Element(
-			"div",
-
-			&[Class_Parts(&["flex flex-col gap-gutter-xs"])],
-
-			&[Meta_Header_Row, Footer],
-		));
-
-		Sessions_List.push(Element(
-			"li",
-
-			&[Class_Parts(&["flex flex-col gap-gutter-sm"])],
-
-			&Li,
-		));
-	}
-
-	let mut Terminals_Section:Vec<String> = Vec::new();
-
-	Terminals_Section.push(Element(
-		"div",
-
-		&[Class_Parts(&["flex items-center justify-between"])],
-
-		&Terminals_Header,
-	));
-
-	Terminals_Section.push(Element(
-		"ol",
-
-		&[
-			H::Attr("id", "sessions"),
-
-			Class_Parts(&[
-				"grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl",
-			]),
-		],
-
-		&Sessions_List,
-	));
-
-	if Ordered.is_empty() {
-		Terminals_Section.push(Element(
-			"div",
-
-			&[Class_Parts(&[
-				"font-mono text-mono-sm text-light-on-surface-variant",
-			])],
-
-			&[H::Text("waiting for telemetry...")],
-		));
-	}
-
-	Root.push(Element(
-		"section",
-
-		&[
-			H::Attr("aria-label", "Live Console terminals"),
-
-			Class_Parts(&["flex flex-col gap-gutter-lg"]),
-		],
-
-		&Terminals_Section,
-	));
-
-	let mut Detail:Vec<String> = Vec::new();
-
-	match Current {
-		None => {
-			Detail.push(Element(
-				"div",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm text-light-on-surface-variant",
-				])],
-
-				&[H::Text(
-					"Sessions appear when a Console emits telemetry (telemetry on) or another Element emits with ConsoleTelemetry=on.",
-				)],
-			));
-		},
-
-		Some(Session) => {
-			let mut Header_Inner:Vec<String> = Vec::new();
-
-			Header_Inner.push(Element(
-				"h2",
-
-				&[Class_Parts(&[
-					"font-headline text-headline-md text-light-on-surface uppercase",
-				])],
-
-				&[
-					H::Text("Selected Session · "),
-
-					Element(
-						"span",
-
-						&[Class_Parts(&[
-							"font-mono text-mono-md text-light-on-surface-variant break-all",
-						])],
-
-						&[H::Text(&Session.Trace.to_uppercase())],
-					),
-				],
-			));
-
-			let mut Meta:Vec<String> = Vec::new();
-
-			Meta.push(Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm text-light-on-surface uppercase",
-				])],
-
-				&[H::Text(&Session.Service.to_uppercase())],
-			));
-
-			if Session.Start > 0 {
-				Meta.push(Element(
-					"span",
-
-					&[Class_Parts(&[
-						"font-mono text-mono-sm tabular-nums",
-					])],
-
-					&[Text_Parts(&["STARTED ", &Clock(Session.Start)])],
-				));
-			}
-
-			if Session.End > Session.Start {
-				Meta.push(Element(
-					"span",
-
-					&[Class_Parts(&[
-						"font-mono text-mono-sm tabular-nums",
-					])],
-
-					&[Text_Parts(&[
-						"DURATION ",
-
-						&Millis(Session.Start, Session.End).to_uppercase(),
-					])],
-				));
-			}
-
-			if Session.Root.is_some() {
-				Meta.push(Element(
-					"span",
-
-					&[Class_Parts(&[
-						"font-mono text-mono-sm uppercase",
-					])],
-
-					&[H::Text("ROOT Console.SESSION")],
-				));
-			}
-
-			Meta.push(Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm tabular-nums",
-				])],
-
-				&[Text_Parts(&[
-					&Session.Spans.len().to_string(),
-
-					" SPAN(S) · ",
-
-					&Session.Logs.len().to_string(),
-
-					" LOG(S)",
-				])],
-			));
-
-			Header_Inner.push(Element(
-				"div",
-
-				&[Class_Parts(&[
-					"flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs text-light-on-surface-variant",
-				])],
-
-				&Meta,
-			));
-
-			Detail.push(Element(
-				"div",
-
-				&[Class_Parts(&[
-					"flex flex-wrap items-baseline justify-between gap-gutter-md",
-				])],
-
-				&[Element(
-					"div",
-
-					&[Class_Parts(&["flex flex-col gap-gutter-xs"])],
-
-					&Header_Inner,
-				)],
-			));
-
-			let Cmds = Commands(Session);
-
-			let mut Cmd_Children:Vec<String> = Vec::new();
-
-			Cmd_Children.push(Element(
-				"h3",
-
-				&[Class_Parts(&[
-					"font-title text-title-md text-light-on-surface uppercase",
-				])],
-
-				&[H::Text("Commands")],
-			));
-
-			if Cmds.is_empty() {
-				Cmd_Children.push(Element(
-					"div",
-
-					&[Class_Parts(&[
-						"font-mono text-mono-sm text-light-on-surface-variant",
-					])],
-
-					&[H::Text("no command records in this trace")],
-				));
-			} else {
-				let mut Head_Cells:Vec<String> = Vec::new();
-
-				for (Label, Extra) in [
-					("time", ""),
-
-					("command", ""),
-
-					("args", ""),
-
-					("outcome", ""),
-
-					("duration", " text-right"),
-
-					("error", ""),
-				] {
-					Head_Cells.push(Element(
-						"th",
-
-						&[
-							H::Attr("scope", "col"),
-
-							Class_Parts(&[
-								"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase",
-
-								Extra,
-							]),
-						],
-
-						&[H::Text(Label)],
-					));
-				}
-
-				let Head_Row = Element(
-					"tr",
-
-					&[Class_Parts(&["bg-light-surface-container-low"])],
-
-					&Head_Cells,
-				);
-
-				let Thead = Element("thead", &[], &[Head_Row]);
-
-				let mut Body_Rows:Vec<String> = Vec::new();
-
-				for Command in Cmds {
-					let CommandError = Command.Outcome == "error";
-
-					let mut Cells:Vec<String> = Vec::new();
-
-					Cells.push(Element(
-						"td",
-
-						&[Class_Parts(&[
-							"px-gutter-md py-gutter-sm font-mono text-mono-md",
-
-							match CommandError {
-								true => "",
-
-								false => " text-light-on-surface-variant",
-							},
-
-							" tabular-nums",
-						])],
-
-						&[H::Text(&Clock(Command.Time))],
-					));
-
-					Cells.push(Element(
-						"td",
-
-						&[Class_Parts(&[
-							"px-gutter-md py-gutter-sm font-mono text-mono-md",
-
-							match CommandError {
-								true => "",
-
-								false => " text-light-on-surface",
-							},
-						])],
-
-						&[H::Text(&Command.Command)],
-					));
-
-					Cells.push(Element(
-						"td",
-
-						&[Class_Parts(&[
-							"px-gutter-md py-gutter-sm font-mono text-mono-md",
-
-							match CommandError {
-								true => "",
-
-								false => " text-light-on-surface-variant",
-							},
-						])],
-
-						&[H::Text(&Command.Args)],
-					));
-
-					Cells.push(Element(
-						"td",
-
-						&[Class_Parts(&[
-							"px-gutter-md py-gutter-sm font-mono text-mono-md",
-
-							match CommandError {
-								true => "",
-
-								false => " text-light-on-surface",
-							},
-						])],
-
-						&[H::Text(&Command.Outcome)],
-					));
-
-					let Duration_Cell = match Command.Duration.is_empty() {
-						true => Vec::new(),
-
-						false => vec![Text_Parts(&[
-							&Command.Duration,
-
-							" ms",
-						])],
-					};
-
-					Cells.push(Element(
-						"td",
-
-						&[Class_Parts(&[
-							"px-gutter-md py-gutter-sm font-mono text-mono-md",
-
-							match CommandError {
-								true => "",
-
-								false => " text-light-on-surface",
-							},
-
-							" tabular-nums text-right",
-						])],
-
-						&Duration_Cell,
-					));
-
-					Cells.push(Element(
-						"td",
-
-						&[Class_Parts(&[
-							"px-gutter-md py-gutter-sm font-mono text-mono-md",
-
-							match CommandError {
-								true => "",
-
-								false => " text-light-on-surface-variant",
-							},
-						])],
-
-						&[H::Text(match Command.Error.is_empty() {
-							true => &Command.Body,
-
-							false => &Command.Error,
-						})],
-					));
-
-					Body_Rows.push(Element(
-						"tr",
-
-						&[Class_Parts(&[match CommandError {
-							true => "bg-light-on-surface text-light-surface",
-
-							false =>
-								"hover:bg-light-surface-container-low transition-colors duration-state-change",
-						}])],
-
-						&Cells,
-					));
-				}
-
-				let Tbody = Element("tbody", &[], &Body_Rows);
-
-				let Table = Element(
-					"table",
-
-					&[Class_Parts(&["w-full border-collapse text-left"])],
-
-					&[Thead, Tbody],
-				);
-
-				Cmd_Children.push(Element(
-					"div",
-
-					&[Class_Parts(&[
-						"w-full overflow-x-auto bg-light-surface",
-					])],
-
-					&[Table],
-				));
-			}
-
-			Detail.push(Element(
-				"div",
-
-				&[Class_Parts(&["flex flex-col gap-gutter-sm"])],
-
-				&Cmd_Children,
-			));
-
-			let mut Logs:Vec<&LogRow> = Session.Logs.iter().collect();
-
-			Logs.sort_by_key(|Each| Each.Time);
-
-			let mut Log_Children:Vec<String> = Vec::new();
-
-			Log_Children.push(Element(
-				"h3",
-
-				&[Class_Parts(&[
-					"font-title text-title-md text-light-on-surface uppercase",
-				])],
-
-				&[
-					H::Text("Logs "),
-
-					Element(
-						"span",
-
-						&[Class_Parts(&[
-							"font-mono text-mono-sm text-light-on-surface-variant normal-case",
-						])],
-
-						&[Text_Parts(&[
-							"(",
-
-							&Logs.len().to_string(),
-
-							" record(s) · all services)",
-						])],
-					),
-				],
-			));
-
-			if Logs.is_empty() {
-				Log_Children.push(Element(
-					"div",
-
-					&[Class_Parts(&[
-						"font-mono text-mono-sm text-light-on-surface-variant",
-					])],
-
-					&[H::Text("no log records in this trace")],
-				));
-			} else {
-				let mut Head_Cells:Vec<String> = Vec::new();
-
-				for Label in ["time", "severity", "service", "body"] {
-					Head_Cells.push(Element(
-						"th",
-
-						&[
-							H::Attr("scope", "col"),
-
-							Class_Parts(&[
-								"px-gutter-md py-gutter-sm font-mono text-mono-sm text-light-on-surface-variant uppercase",
-							]),
-						],
-
-						&[H::Text(Label)],
-					));
-				}
-
-				let Head_Row = Element(
-					"tr",
-
-					&[Class_Parts(&["bg-light-surface-container-low"])],
-
-					&Head_Cells,
-				);
-
-				let Thead = Element("thead", &[], &[Head_Row]);
-
-				let mut Body_Rows:Vec<String> = Vec::new();
-
-				for Log in Logs {
-					let LogError = Log.Severity == "ERROR";
-
-					let mut Cells:Vec<String> = Vec::new();
-
-					Cells.push(Element(
-						"td",
-
-						&[Class_Parts(&[
-							"px-gutter-md py-gutter-sm font-mono text-mono-md",
-
-							match LogError {
-								true => "",
-
-								false => " text-light-on-surface-variant",
-							},
-
-							" tabular-nums",
-						])],
-
-						&[H::Text(&Clock(Log.Time))],
-					));
-
-					Cells.push(Element(
-						"td",
-
-						&[Class_Parts(&[
-							"px-gutter-md py-gutter-sm font-mono text-mono-md",
-						])],
-
-						&[H::Text(&Log.Severity)],
-					));
-
-					Cells.push(Element(
-						"td",
-
-						&[Class_Parts(&[
-							"px-gutter-md py-gutter-sm font-mono text-mono-md",
-
-							match LogError {
-								true => "",
-
-								false => " text-light-on-surface-variant",
-							},
-						])],
-
-						&[H::Text(&Log.Service)],
-					));
-
-					Cells.push(Element(
-						"td",
-
-						&[Class_Parts(&[
-							"px-gutter-md py-gutter-sm font-mono text-mono-md",
-						])],
-
-						&[H::Text(&Log.Body)],
-					));
-
-					Body_Rows.push(Element(
-						"tr",
-
-						&[Class_Parts(&[match LogError {
-							true => "bg-light-on-surface text-light-surface",
-
-							false =>
-								"hover:bg-light-surface-container-low transition-colors duration-state-change",
-						}])],
-
-						&Cells,
-					));
-				}
-
-				let Tbody = Element("tbody", &[], &Body_Rows);
-
-				let Table = Element(
-					"table",
-
-					&[Class_Parts(&["w-full border-collapse text-left"])],
-
-					&[Thead, Tbody],
-				);
-
-				Log_Children.push(Element(
-					"div",
-
-					&[Class_Parts(&[
-						"w-full overflow-x-auto bg-light-surface",
-					])],
-
-					&[Table],
-				));
-			}
-
-			Detail.push(Element(
-				"div",
-
-				&[Class_Parts(&["flex flex-col gap-gutter-sm"])],
-
-				&Log_Children,
-			));
-
-			let mut Span_Header:Vec<String> = Vec::new();
-
-			Span_Header.push(Element(
-				"h3",
-
-				&[Class_Parts(&[
-					"font-title text-title-md text-light-on-surface uppercase",
-				])],
-
-				&[H::Text("Spans")],
-			));
-
-			Span_Header.push(Element(
-				"span",
-
-				&[Class_Parts(&[
-					"font-mono text-mono-sm text-light-on-surface-variant tabular-nums",
-				])],
-
-				&[Text_Parts(&[
-					"0.00 MS - ",
-
-					&Millis(Session.Start, Session.End).to_uppercase(),
-				])],
-			));
-
-			let SpanBase =
-				std::cmp::max(1, Session.End.saturating_sub(Session.Start))
-
-					as f64;
-
-			let mut Span_Rows:Vec<String> = Vec::new();
-
-			for SpanRow in &Session.Spans {
-				let SpanError = SpanRow.Error.is_some() || SpanRow.Status == 2;
-
-				let Left = ((SpanRow.Start.saturating_sub(Session.Start)
-					as f64)
-					/ SpanBase
-					* 100.0)
-					.clamp(0.0, 99.8);
-
-				let Width = ((SpanRow.End.saturating_sub(SpanRow.Start)
-					as f64)
-					/ SpanBase
-					* 100.0)
-					.clamp(0.2, 100.0 - Left);
-
-				let mut Depth = 0usize;
-
-				let mut Parent = SpanRow.Parent.clone();
-
-				while !Parent.is_empty() && Depth < 8 {
-					match Session.Spans.iter().find(|Each| Each.Span == Parent)
-
-					{
-						Some(Found) => {
-							Depth += 1;
-
-							Parent = Found.Parent.clone();
-						},
-
-						None => break,
-					}
-				}
-
-				let mut Span_Cells:Vec<String> = Vec::new();
-
-				let mut Name_Children:Vec<String> = Vec::new();
-
-				Name_Children.push(H::Text(&SpanRow.Name));
-
-				Name_Children.push(H::Text(match SpanError {
-					true => " [ERR]",
-
-					false => "",
-				}));
-
-				Name_Children.push(Element(
-					"span",
-
-					&[Class_Parts(&["text-light-on-surface-variant"])],
-
-					&[Text_Parts(&[" ", &SpanRow.Service])],
-				));
-
-				Span_Cells.push(Element(
-					"div",
-
-					&[
-						Class_Parts(&[
-							"font-mono text-mono-md text-light-on-surface truncate",
-						]),
-
-						H::Attr("title", &SpanRow.Name),
-
-						Raw_Attr_Parts(
-							"style",
-
-							&[
-								"padding-left:",
-
-								&(Depth * 12).to_string(),
-
-								"px",
-							],
-						),
-					],
-
-					&Name_Children,
-				));
-
-				let Bar = Element(
-					"div",
-
-					&[Class_Parts(&[
-						"absolute top-0 bottom-0 ",
-
-						match SpanError {
-							true => "bg-light-on-surface",
-
-							false =>
-								match SpanRow.Service.as_str() {
-									"land-editor-maintain" =>
-										"bg-light-outline",
-
-									"land-editor-store" =>
-										"bg-light-outline-variant",
-
-									_ => "bg-light-primary-container",
-								},
-						},
-
-						" rounded-none",
-					])],
-
-					&[],
-				);
-
-				let Bar_Track = Element(
-					"div",
-
-					&[Class_Parts(&[
-						"h-3 bg-light-surface-container rounded-none relative overflow-hidden",
-					])],
-
-					&[Bar],
-				);
-
-				Span_Cells.push(Element(
-					"div",
-
-					&[Class_Parts(&[
-						"font-mono text-mono-sm",
-
-						match SpanError {
-							true => " text-light-on-surface",
-
-							false => " text-light-on-surface-variant",
-						},
-
-						" text-right tabular-nums",
-					])],
-
-					&[H::Text(&Millis(SpanRow.Start, SpanRow.End))],
-				));
-
-				let mut Span_Grid_Children:Vec<String> = Span_Cells;
-
-				if let Some(Why) = &SpanRow.Error {
-					Span_Grid_Children.push(Element(
-						"div",
-
-						&[Class_Parts(&[
-							"sm:col-span-3 font-mono text-mono-sm text-light-on-surface-variant pl-gutter-md",
-						])],
-
-						&[Text_Parts(&[">>> error: ", Why])],
-					));
-				}
-
-				Span_Rows.push(Element(
-					"div",
-
-					&[Class_Parts(&[
-						"grid grid-cols-1 sm:grid-cols-[14rem_1fr_5.5rem] items-center gap-gutter-md",
-					])],
-
-					&Span_Grid_Children,
-				));
-			}
-
-			let mut Span_Section_Children:Vec<String> = Vec::new();
-
-			Span_Section_Children.push(Element(
-				"div",
-
-				&[Class_Parts(&["flex items-center justify-between"])],
-
-				&Span_Header,
-			));
-
-			Span_Section_Children.push(Element(
-				"div",
-
-				&[Class_Parts(&[
-					"bg-light-surface py-gutter-sm flex flex-col gap-gutter-sm",
-				])],
-
-				&Span_Rows,
-			));
-
-			Detail.push(Element(
-				"div",
-
-				&[Class_Parts(&["flex flex-col gap-gutter-sm"])],
-
-				&Span_Section_Children,
-			));
-
-			let mut Attr_Header:Vec<String> = Vec::new();
-
-			Attr_Header.push(Element(
-				"h3",
-
-				&[Class_Parts(&[
-					"font-title text-title-md text-light-on-surface uppercase",
-				])],
-
-				&[H::Text("Span Attributes")],
-
-#[cfg(test)]
-mod Compare_Test {
-	use super::*;
+"#;
 
 /// Escapes HTML special characters in text.
-fn Old_Old_Escape(Text:&str) -> String {
+fn Escape(Text:&str) -> String {
 	Text.replace('&', "&amp;")
 		.replace('<', "&lt;")
 		.replace('>', "&gt;")
@@ -2356,7 +697,7 @@ fn Old_Old_Escape(Text:&str) -> String {
 }
 
 /// Percent-encodes a query value, using `+` for spaces.
-fn Old_Old_Query_Encode(Text:&str) -> String {
+fn Query_Encode(Text:&str) -> String {
 	let mut Out = String::new();
 
 	for Byte in Text.bytes() {
@@ -2382,7 +723,7 @@ fn Old_Old_Query_Encode(Text:&str) -> String {
 
 /// Renders the full console page body for the ordered sessions, current
 /// selection and filter.
-fn Old_Render_Main(
+fn Render_Main(
 	Ordered:&[Session],
 
 	Current:Option<&Session>,
@@ -2501,7 +842,7 @@ fn Old_Render_Main(
 		MeanMs, ClockNow
 	));
 
-	let Filter_Query = Old_Query_Encode(Filter);
+	let Filter_Query = Query_Encode(Filter);
 
 	let mut Stream:Vec<(u64, String, CommandRow)> = Vec::new();
 
@@ -2556,14 +897,12 @@ fn Old_Render_Main(
 			false => {
 				format!(
 					"{} · {} ms",
-
 					match CommandError {
 						true => "ERR",
 
 						false => "OK",
 					},
-
-					Old_Escape(&Command.Duration)
+					Escape(&Command.Duration)
 				)
 			},
 		};
@@ -2580,31 +919,22 @@ fn Old_Render_Main(
 
 				false => "",
 			},
-
 			match CommandError {
 				true => "",
 
 				false => " text-light-on-surface",
 			},
-
-			Old_Escape(Trace),
-
+			Escape(Trace),
 			Filter_Query,
-
 			Clock(*Time),
-
-			Old_Escape(&Short),
-
-			Old_Escape(&Command.Command),
-
-			Old_Escape(&Command.Args),
-
+			Escape(&Short),
+			Escape(&Command.Command),
+			Escape(&Command.Args),
 			match CommandError {
 				true => "",
 
 				false => " text-light-on-surface-variant",
 			},
-
 			Timing
 		));
 
@@ -2612,7 +942,7 @@ fn Old_Render_Main(
 			Out.push_str(&format!(
 				"<div class=\"pl-gutter-lg font-mono text-mono-sm \
 				 text-light-on-surface-variant\">&gt;&gt;&gt; {}</div>",
-				Old_Escape(&Command.Error)
+				Escape(&Command.Error)
 			));
 		}
 	}
@@ -2661,10 +991,8 @@ fn Old_Render_Main(
 			 bg-light-on-surface\"></span></div><span class=\"font-mono \
 			 text-mono-sm text-light-on-surface-variant tabular-nums\">PL. \
 			 {:02} / {}</span></div>",
-			Old_Escape(&Session.Service.to_uppercase()),
-
+			Escape(&Session.Service.to_uppercase()),
 			Index + 1,
-
 			match Index % 4 {
 				0 => "A",
 				1 => "B",
@@ -2678,10 +1006,8 @@ fn Old_Render_Main(
 			 bg-light-surface border-2 {} hover:border-light-on-surface \
 			 rounded-none p-gutter-lg transition-colors \
 			 duration-state-change\">",
-			Old_Escape(&Session.Trace),
-
+			Escape(&Session.Trace),
 			Filter_Query,
-
 			match Active {
 				true => "border-light-on-surface",
 
@@ -2706,10 +1032,8 @@ fn Old_Render_Main(
 
 			let Line = format!(
 				"land&gt; {} {}",
-
-				Old_Escape(&Command.Command),
-
-				Old_Escape(&Command.Args)
+				Escape(&Command.Command),
+				Escape(&Command.Args)
 			);
 
 			let Timing = match Command.Duration.is_empty() {
@@ -2724,14 +1048,12 @@ fn Old_Render_Main(
 				false => {
 					format!(
 						"{} · {} ms",
-
 						match CommandError {
 							true => "ERR",
 
 							false => "OK",
 						},
-
-						Old_Escape(&Command.Duration)
+						Escape(&Command.Duration)
 					)
 				},
 			};
@@ -2747,21 +1069,17 @@ fn Old_Render_Main(
 
 					false => "",
 				},
-
 				match CommandError {
 					true => "",
 
 					false => " text-light-on-surface",
 				},
-
 				Line,
-
 				match CommandError {
 					true => "",
 
 					false => " text-light-on-surface-variant",
 				},
-
 				Timing
 			));
 
@@ -2769,7 +1087,7 @@ fn Old_Render_Main(
 				Out.push_str(&format!(
 					"<div class=\"pl-gutter-lg font-mono text-mono-sm \
 					 text-light-on-surface-variant\">&gt;&gt;&gt; {}</div>",
-					Old_Escape(&Command.Error)
+					Escape(&Command.Error)
 				));
 			}
 		}
@@ -2786,11 +1104,9 @@ fn Old_Render_Main(
 			 text-headline-md text-light-on-surface uppercase \
 			 hover:underline\">SESSION {}</a><span class=\"font-mono \
 			 text-mono-sm {} tabular-nums\">Nº {:02} · {}</span></div>",
-			Old_Escape(&Session.Trace),
-
+			Escape(&Session.Trace),
 			Filter_Query,
-
-			Old_Escape(
+			Escape(
 				&Session
 					.Trace
 					.chars()
@@ -2798,15 +1114,12 @@ fn Old_Render_Main(
 					.collect::<String>()
 					.to_uppercase()
 			),
-
 			match Error {
 				true => "text-light-on-surface",
 
 				false => "text-light-on-surface-variant",
 			},
-
 			Index + 1,
-
 			match Error {
 				true => "ERR",
 
@@ -2826,15 +1139,12 @@ fn Old_Render_Main(
 			 ······················</span><span>{} · \
 			 {}</span></div></div></li>",
 			Cmds.len(),
-
 			Session.Spans.len(),
-
 			match Session.Start > 0 {
 				true => Clock(Session.Start),
 
 				false => String::from("--:--:--"),
 			},
-
 			match Session.End > Session.Start {
 				true => Millis(Session.Start, Session.End),
 
@@ -2880,7 +1190,7 @@ fn Old_Render_Main(
 				 text-light-on-surface uppercase\">Selected Session · <span \
 				 class=\"font-mono text-mono-md text-light-on-surface-variant \
 				 break-all\">{}</span></h2>",
-				Old_Escape(&Session.Trace.to_uppercase())
+				Escape(&Session.Trace.to_uppercase())
 			));
 
 			Out.push_str(&format!(
@@ -2888,7 +1198,7 @@ fn Old_Render_Main(
 				 gap-y-gutter-xs text-light-on-surface-variant\"><span \
 				 class=\"font-mono text-mono-sm text-light-on-surface \
 				 uppercase\">{}</span>",
-				Old_Escape(&Session.Service.to_uppercase())
+				Escape(&Session.Service.to_uppercase())
 			));
 
 			if Session.Start > 0 {
@@ -2918,7 +1228,6 @@ fn Old_Render_Main(
 				"<span class=\"font-mono text-mono-sm tabular-nums\">{} \
 				 SPAN(S) · {} LOG(S)</span></div></div></div>",
 				Session.Spans.len(),
-
 				Session.Logs.len()
 			));
 
@@ -2983,59 +1292,47 @@ fn Old_Render_Main(
 								"hover:bg-light-surface-container-low \
 								 transition-colors duration-state-change",
 						},
-
 						match CommandError {
 							true => "",
 
 							false => " text-light-on-surface-variant",
 						},
-
 						Clock(Command.Time),
-
 						match CommandError {
 							true => "",
 
 							false => " text-light-on-surface",
 						},
-
-						Old_Escape(&Command.Command),
-
+						Escape(&Command.Command),
 						match CommandError {
 							true => "",
 
 							false => " text-light-on-surface-variant",
 						},
-
-						Old_Escape(&Command.Args),
-
+						Escape(&Command.Args),
 						match CommandError {
 							true => "",
 
 							false => " text-light-on-surface",
 						},
-
-						Old_Escape(&Command.Outcome),
-
+						Escape(&Command.Outcome),
 						match CommandError {
 							true => "",
 
 							false => " text-light-on-surface",
 						},
-
 						match Command.Duration.is_empty() {
 							true => String::new(),
 
 							false =>
-								format!("{} ms", Old_Escape(&Command.Duration)),
+								format!("{} ms", Escape(&Command.Duration)),
 						},
-
 						match CommandError {
 							true => "",
 
 							false => " text-light-on-surface-variant",
 						},
-
-						Old_Escape(match Command.Error.is_empty() {
+						Escape(match Command.Error.is_empty() {
 							true => &Command.Body,
 
 							false => &Command.Error,
@@ -3105,26 +1402,20 @@ fn Old_Render_Main(
 								"hover:bg-light-surface-container-low \
 								 transition-colors duration-state-change",
 						},
-
 						match LogError {
 							true => "",
 
 							false => " text-light-on-surface-variant",
 						},
-
 						Clock(Log.Time),
-
-						Old_Escape(&Log.Severity),
-
+						Escape(&Log.Severity),
 						match LogError {
 							true => "",
 
 							false => " text-light-on-surface-variant",
 						},
-
-						Old_Escape(&Log.Service),
-
-						Old_Escape(&Log.Body)
+						Escape(&Log.Service),
+						Escape(&Log.Body)
 					));
 				}
 
@@ -3146,7 +1437,6 @@ fn Old_Render_Main(
 
 			let SpanBase =
 				std::cmp::max(1, Session.End.saturating_sub(Session.Start))
-
 					as f64;
 
 			for SpanRow in &Session.Spans {
@@ -3170,7 +1460,6 @@ fn Old_Render_Main(
 
 				while !Parent.is_empty() && Depth < 8 {
 					match Session.Spans.iter().find(|Each| Each.Span == Parent)
-
 					{
 						Some(Found) => {
 							Depth += 1;
@@ -3195,20 +1484,15 @@ fn Old_Render_Main(
 					 {} rounded-none\" style=\"left: {:.2}%; width: \
 					 {:.2}%;\"></div></div><div class=\"font-mono \
 					 text-mono-sm{} text-right tabular-nums\">{}</div>",
-					Old_Escape(&SpanRow.Name),
-
+					Escape(&SpanRow.Name),
 					Depth * 12,
-
-					Old_Escape(&SpanRow.Name),
-
+					Escape(&SpanRow.Name),
 					match SpanError {
 						true => " [ERR]",
 
 						false => "",
 					},
-
-					Old_Escape(&SpanRow.Service),
-
+					Escape(&SpanRow.Service),
 					match SpanError {
 						true => "bg-light-on-surface",
 
@@ -3222,17 +1506,13 @@ fn Old_Render_Main(
 								_ => "bg-light-primary-container",
 							},
 					},
-
 					Left,
-
 					Width,
-
 					match SpanError {
 						true => " text-light-on-surface",
 
 						false => " text-light-on-surface-variant",
 					},
-
 					Millis(SpanRow.Start, SpanRow.End)
 				));
 
@@ -3241,7 +1521,7 @@ fn Old_Render_Main(
 						"<div class=\"sm:col-span-3 font-mono text-mono-sm \
 						 text-light-on-surface-variant \
 						 pl-gutter-md\">&gt;&gt;&gt; error: {}</div>",
-						Old_Escape(Why)
+						Escape(Why)
 					));
 				}
 
@@ -3275,10 +1555,8 @@ fn Old_Render_Main(
 					 duration-surface-enter\">expand_more</span></\
 					 summary><div class=\"mt-gutter-sm pt-gutter-sm flex \
 					 flex-col gap-gutter-xs\">",
-					Old_Escape(&SpanRow.Name),
-
-					Old_Escape(&SpanRow.Span.chars().take(8).collect::<String>()),
-
+					Escape(&SpanRow.Name),
+					Escape(&SpanRow.Span.chars().take(8).collect::<String>()),
 					match SpanError {
 						true => " [ERR]",
 
@@ -3289,16 +1567,13 @@ fn Old_Render_Main(
 				for (Key, Value) in &SpanRow.Attributes {
 					Out.push_str(&format!(
 						"<div class=\"font-mono text-mono-sm {}\">{}: {}</div>",
-
 						match Key == "repl.error" || Key == "error" {
 							true => "text-light-on-surface",
 
 							false => "text-light-on-surface-variant",
 						},
-
-						Old_Escape(Key),
-
-						Old_Escape(Value)
+						Escape(Key),
+						Escape(Value)
 					));
 				}
 
@@ -3314,119 +1589,167 @@ fn Old_Render_Main(
 	Out
 }
 
+/// Query-string parameters for the home page.
+#[query_params]
+struct Query {
+	/// Optional session filter text.
+	filter:Option<String>,
 
+	/// Optional selected trace id.
+	session:Option<String>,
+}
 
-	fn Sample() -> Vec<Session> {
-		let mut First = Session {
-			Trace: String::from("abc123&def<4"),
-			Service: String::from("land-editor-maintain"),
-			Start: 1_000_000_000,
-			End: 5_500_000_000,
-			..Session::default()
-		};
+/// Starts the Topcoat server with the discovered router and asset bundle.
+#[tokio::main]
+async fn main() {
+	let Router = module_router!()
+		.discover()
+		.assets(AssetBundle::load().expect("asset bundle"))
+		.layer(RuntimeLayer::new())
+		.build();
 
-		First.Spans.push(SpanRow {
-			Name: String::from("repl.session"),
-			Service: String::from("land-editor-maintain"),
-			Trace: First.Trace.clone(),
-			Span: String::from("spanroot123456"),
-			Parent: String::new(),
-			Start: 1_000_000_000,
-			End: 5_500_000_000,
-			Status: 0,
-			Error: None,
-			Attributes: vec![(String::from("repl.command"), String::from("open"))],
-		});
+	topcoat::start(Router).await.unwrap();
+}
 
-		First.Spans.push(SpanRow {
-			Name: String::from("bad <span> & err"),
-			Service: String::from("land-editor-store"),
-			Trace: First.Trace.clone(),
-			Span: String::from("spanchild123456"),
-			Parent: String::from("spanroot123456"),
-			Start: 2_000_000_000,
-			End: 3_000_000_000,
-			Status: 2,
-			Error: Some(String::from("boom & <bad>")),
-			Attributes: vec![
-				(String::from("error"), String::from("boom & <bad>")),
-				(String::from("other"), String::from("value")),
-			],
-		});
+/// Home page handler rendering the live console shell.
+#[page]
+async fn home(cx:&Cx) -> Result<impl View> {
+	let Query = query_params::<Query>(cx).ok();
 
-		First.Root = Some(First.Spans[0].clone());
+	let Filter =
+		Query.as_ref().and_then(|Each| Each.filter.clone()).unwrap_or_default();
 
-		First.Logs.push(LogRow {
-			Service: String::from("land-editor-maintain"),
-			Body: String::from("repl open foo.rs"),
-			Severity: String::from("INFO"),
-			Time: 2_100_000_000,
-			Trace: First.Trace.clone(),
-			Span: String::from("spanroot123456"),
-			Attributes: vec![
-				(String::from("repl.command"), String::from("open")),
-				(String::from("repl.args"), String::from("foo<&>.rs")),
-				(String::from("repl.outcome"), String::from("ok")),
-				(String::from("repl.duration_ms"), String::from("12")),
-			],
-		});
+	let Selected = Query
+		.as_ref()
+		.and_then(|Each| Each.session.clone())
+		.unwrap_or_default();
 
-		First.Logs.push(LogRow {
-			Service: String::from("land-editor-store"),
-			Body: String::from("repl fail"),
-			Severity: String::from("ERROR"),
-			Time: 2_200_000_000,
-			Trace: First.Trace.clone(),
-			Span: String::from("spanchild123456"),
-			Attributes: vec![
-				(String::from("repl.command"), String::from("fail")),
-				(String::from("repl.args"), String::from("--x")),
-				(String::from("repl.outcome"), String::from("error")),
-				(String::from("repl.error"), String::from("bad & <thing>")),
-			],
-		});
+	Ok(view! {
+		<!DOCTYPE html>
+		<html lang="en">
+			<head>
+				<meta charset="UTF-8" />
+				<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+				<title>"Land Console - live telemetry"</title>
+				topcoat::runtime::script()
 
-		let mut Second = Session {
-			Trace: String::from("trace2"),
-			Service: String::from("land-editor-rest"),
-			Start: 0,
-			End: 0,
-			..Session::default()
-		};
+				<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+				<script id="tailwind-config">(Unescaped::new_unchecked(TAILWIND))</script>
+				<link href="https://fonts.googleapis.com/css2?family=Afacad+Flux:wght@500;600;700&family=Instrument+Sans:wght@400;500;600&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+				<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+				<style>(Unescaped::new_unchecked(CSS))</style>
+			</head>
+			<body class="bg-light-surface text-light-on-surface font-body antialiased">
+				<header class="flex flex-wrap items-center justify-between gap-gutter-lg py-gutter-sm max-w-7xl mx-auto px-gutter-xl pt-gutter-xl">
+					<div class="flex items-center gap-gutter-md">
+						<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" class="shrink-0 text-light-on-surface">
+							<circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"></circle>
+							<path d="M10 2V18M2 10H18" stroke="currentColor" stroke-width="1.5"></path>
+							<path d="M10 2A8 8 0 0 1 18 10H10V2Z" fill="currentColor"></path>
+						</svg>
+						<h1 class="font-headline text-headline-lg text-light-on-surface tracking-tight uppercase">"Land Console - Live Telemetry"</h1>
+						<div aria-hidden="true" class="hidden md:flex items-center gap-0.5 ml-gutter-sm">
+							<span class="w-2.5 h-3.5 bg-light-surface-container"></span>
+							<span class="w-2.5 h-3.5 bg-light-surface-container-high"></span>
+							<span class="w-2.5 h-3.5 bg-light-surface-container-highest"></span>
+							<span class="w-2.5 h-3.5 bg-light-outline-variant"></span>
+							<span class="w-2.5 h-3.5 bg-light-outline"></span>
+							<span class="w-2.5 h-3.5 bg-light-on-surface-variant"></span>
+							<span class="w-2.5 h-3.5 bg-light-on-surface"></span>
+						</div>
+					</div>
+					<div class="flex items-center gap-gutter-lg flex-1 justify-end max-w-xl">
+						<form method="get" action="/" class="flex-1 max-w-sm">
+							<label class="relative flex items-center w-full">
+								<span class="sr-only">"Filter sessions, commands, spans"</span>
+								<span aria-hidden="true" class="material-symbols-outlined absolute left-gutter-md text-light-on-surface-variant text-title-md pointer-events-none">"search"</span>
+								<input type="search" name="filter" value=(Filter.clone()) placeholder="FILTER SESSIONS, COMMANDS, SPANS..." class="w-full bg-light-surface-container-low text-light-on-surface placeholder-light-outline font-mono text-mono-sm border-0 rounded-none pl-9 pr-gutter-md py-gutter-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-light-on-surface transition-colors duration-state-change" />
+							</label>
+						</form>
+						<span class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-variant tabular-nums">"PL. 00 / LIVE"</span>
+					</div>
+				</header>
+				(live! {
+					let Hub = Shared();
 
-		Second.Logs.push(LogRow {
-			Service: String::from("land-editor-rest"),
-			Body: String::from("repl status"),
-			Severity: String::from("INFO"),
-			Time: 3_000_000_000,
-			Trace: String::from("trace2"),
-			Span: String::new(),
-			Attributes: vec![],
-		});
+					let mut Changed = Hub.Notify.subscribe();
 
-		vec![First, Second]
+					loop {
+						let Snapshot:Vec<Session> = Hub
+							.Sessions
+							.range_cloned::<String, _>(..)
+							.map(|(_, Session)| Session)
+							.collect();
+
+						let mut Ordered:Vec<Session> = Snapshot
+							.iter()
+							.filter(|Each| Matches(Each, &Filter))
+							.cloned()
+							.collect();
+
+						Ordered.sort_by_key(|Each| std::cmp::Reverse(Each.End));
+
+						let mut Current = Ordered
+							.iter()
+							.find(|Each| Each.Trace == Selected)
+							.or_else(|| Ordered.first())
+							.cloned();
+
+						if let Some(Session) = Current.as_mut() {
+							Session.Spans.sort_by_key(|Each| Each.Start);
+						}
+
+						let token = emit! {
+							(Unescaped::new_unchecked(Render_Main(&Ordered, Current.as_ref(), &Filter)))
+						}?;
+
+						if !connected(cx) {
+							break Ok(token);
+						}
+
+						Changed.recv().await.ok();
+					}
+				})
+
+			</body>
+		</html>
+	})
+}
+
+/// OTLP log ingest endpoint; always returns `ok`.
+#[route(POST "/v1/logs")]
+async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
+	match serde_json::from_slice::<Value>(&Body) {
+		Ok(Parsed) => Ingest_Logs(&Parsed),
+
+		Err(Why) => {
+			eprintln!(
+				"ConsoleViewer: /v1/logs body is not JSON ({Why}); {} bytes, \
+				 prefix {:?}",
+				Body.len(),
+				String::from_utf8_lossy(&Body[..Body.len().min(24)])
+			)
+		},
 	}
 
-	#[test]
-	fn Render_Matches_Original() {
-		let Ordered = Sample();
+	Ok(String::from("ok"))
+}
 
-		for Current in [None, Some(&Ordered[0]), Some(&Ordered[1])] {
-			for Filter in ["", "open", "a&b <c>", "zzz"] {
-				let New = Render_Main(&Ordered, Current, Filter);
+/// OTLP trace ingest endpoint; always returns `ok`.
+#[route(POST "/v1/traces")]
+async fn traces(cx:&Cx, Body:Bytes) -> Result<String> {
+	match serde_json::from_slice::<Value>(&Body) {
+		Ok(Parsed) => Ingest_Spans(&Parsed),
 
-				let Old = Old_Render_Main(&Ordered, Current, Filter);
-
-				if New != Old {
-					let At = New.bytes().zip(Old.bytes()).position(|(A, B)| A != B).unwrap_or(New.len().min(Old.len()));
-
-					panic!("mismatch at {At}:\nNEW {:?}\nOLD {:?}", &New[At.saturating_sub(100)..(At+200).min(New.len())], &Old[At.saturating_sub(100)..(At+200).min(Old.len())]);
-				}
-			}
-		}
-
-		let Empty: Vec<Session> = Vec::new();
-
-		assert_eq!(Render_Main(&Empty, None, ""), Old_Render_Main(&Empty, None, ""));
+		Err(Why) => {
+			eprintln!(
+				"ConsoleViewer: /v1/traces body is not JSON ({Why}); {} \
+				 bytes, prefix {:?}",
+				Body.len(),
+				String::from_utf8_lossy(&Body[..Body.len().min(24)])
+			)
+		},
 	}
+
+	Ok(String::from("ok"))
 }

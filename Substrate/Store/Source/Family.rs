@@ -925,8 +925,13 @@ macro_rules! Family {
 				if Each.Key() == Id {
 					let Value = S!(Try(serde_json::to_value(&Each)))?;
 
-					let mut Out =
-						format!("{} {}", stringify!($Name), Each.Key());
+					let mut Out = Hosted::Text::Builder::New();
+
+					Out.Text(&format!(
+						"{} {}",
+						stringify!($Name),
+						Each.Key()
+					));
 
 					for Field in &[$( stringify!($Field) ),*] {
 						let Text = match Value.get(*Field) {
@@ -951,7 +956,7 @@ macro_rules! Family {
 							None => String::new(),
 						};
 
-						Out.push_str(&format!(
+						Out.Text(&format!(
 							" {}={}",
 
 							Field.to_lowercase(),
@@ -960,7 +965,7 @@ macro_rules! Family {
 						));
 					}
 
-					return Ok(Some(Out));
+					return Ok(Some(Out.Finish()));
 				}
 			}
 

@@ -591,14 +591,16 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					&[],
 				)?;
 
-				let mut Out = format!(
+				let mut Out = Hosted::Text::Builder::New();
+
+				Out.Text(&format!(
 					"reduce Check::Run -> {} diagnostic(s), reduction {:?}",
 					Diagnostics.len(),
 					Seq
-				);
+				));
 
 				for Each in &Diagnostics {
-					Out.push_str(&format!(
+					Out.Text(&format!(
 						"\n{}[{}]: {} at {}",
 						Each.Severity.to_lowercase(),
 						Each.Check,
@@ -607,7 +609,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					));
 				}
 
-				Ok(Out)
+				Ok(Out.Finish())
 			},
 
 			"Key::Collect" => {
