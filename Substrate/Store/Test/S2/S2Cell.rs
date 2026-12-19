@@ -8,12 +8,12 @@
 //!   compute level, face, parent and token; `S2::Cell::Key_Of(<Text>, <Level>)`
 //!   MUST deterministically embed text at a level, and `Child` MUST refuse an
 //!   index outside 0..3 (mechanism: `Result`/`Option`).
-//! - `S2::Cell::Contains(<Ancestor>, <Cell>)` and `Range`/`Range_Of` MUST select
-//!   the subtree; `Cell_Of_Path(<Parts>)` MUST make each prefix the ancestor
-//!   cell and MUST refuse a path exceeding the level limit (mechanism:
+//! - `S2::Cell::Contains(<Ancestor>, <Cell>)` and `Range`/`Range_Of` MUST
+//!   select the subtree; `Cell_Of_Path(<Parts>)` MUST make each prefix the
+//!   ancestor cell and MUST refuse a path exceeding the level limit (mechanism:
 //!   `Result`).
-//! - `S2::Cell::Validate` MUST refuse a wrong level, face, parent, token or stale
-//!   digest (mechanism: `Result`).
+//! - `S2::Cell::Validate` MUST refuse a wrong level, face, parent, token or
+//!   stale digest (mechanism: `Result`).
 //! - `S2::Cell::Write`/`Read` MUST round-trip the six defaults.
 //!
 //! ## Limits
@@ -45,7 +45,8 @@ use std::path::Path;
 
 use Store::S2;
 
-#[path = "../Support.rs"] mod Support;
+#[path = "../Support.rs"]
+mod Support;
 
 use Support::Scratch;
 
@@ -80,7 +81,10 @@ fn A_Child_Cell_Computes_Its_Level_Parent_And_Token() {
 
 	assert_eq!(S2::Cell::Face(Id), 0);
 
-	assert_eq!(S2::Cell::Parent(Id).map(S2::Cell::Key), Some(S2::Cell::Key(Root)));
+	assert_eq!(
+		S2::Cell::Parent(Id).map(S2::Cell::Key),
+		Some(S2::Cell::Key(Root))
+	);
 
 	assert_eq!(S2::Cell::Token(Id), "c");
 
@@ -211,8 +215,9 @@ fn Cell_Of_Path_Makes_A_Prefix_The_Ancestor_Cell() {
 	let Module =
 		S2::Cell::Cell_Of_Path(&["src/statusbar.ts"]).expect("one part fits");
 
-	let Declaration = S2::Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
-		.expect("two parts fit");
+	let Declaration =
+		S2::Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
+			.expect("two parts fit");
 
 	assert!(S2::Cell::Contains(Module, Declaration));
 

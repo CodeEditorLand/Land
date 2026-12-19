@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `S2::Gate::Check(<Shapes>, <Invocations>, <Sequences>, <Flows>, <Policies>)`
-//!   MUST return no issues for the default rows.
+//! - `S2::Gate::Check(<Shapes>, <Invocations>, <Sequences>, <Flows>,
+//!   <Policies>)` MUST return no issues for the default rows.
 //! - It MUST report an invocation naming an absent sequence, a sequence naming
 //!   an absent invocation, a flow naming an absent sequence, a policy with a
 //!   non-16-hex cell, and a flow whose cover disagrees with its path.
-//! - `S2::Gate::Run(<At>)` MUST read the five S2 tables and MUST report a broken
-//!   invocation from the stored rows.
+//! - `S2::Gate::Run(<At>)` MUST read the five S2 tables and MUST report a
+//!   broken invocation from the stored rows.
 //! - Refuses a run when the store or one of the five tables cannot be read
 //!   (mechanism: `Result`).
 //!
@@ -39,7 +39,8 @@
 
 use Store::S2;
 
-#[path = "../Support.rs"] mod Support;
+#[path = "../Support.rs"]
+mod Support;
 
 use Support::Scratch;
 

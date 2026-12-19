@@ -1,4 +1,4 @@
-//! # Store::S2Invocation: one shape invocation as a stored edge
+//! # Store::S2::Invocation: one shape invocation as a stored edge
 //!
 //! ## Contract
 //!

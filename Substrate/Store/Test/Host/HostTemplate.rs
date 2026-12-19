@@ -11,8 +11,8 @@
 //! - `Host::Template::Substitute(<From>, <To>)` MUST derive an active
 //!   substitution when `<To>` binds every port and MUST refuse a partial target
 //!   (mechanism: `Result`).
-//! - `Host::Template::Provider_For(<Template>, <Contract>, <Requires>, <Tokens>,
-//!   <Owner>)` MUST equal the Tauri `HostProvider` row.
+//! - `Host::Template::Provider_For(<Template>, <Contract>, <Requires>,
+//!   <Tokens>, <Owner>)` MUST equal the Tauri `HostProvider` row.
 //! - Refuses unknown state, malformed binding or stale digest (mechanism:
 //!   `Result` from `Host::Template::Validate`).
 //!
@@ -46,7 +46,8 @@ use std::path::Path;
 
 use Store::Host;
 
-#[path = "../Support.rs"] mod Support;
+#[path = "../Support.rs"]
+mod Support;
 
 use Support::Scratch;
 
@@ -146,8 +147,8 @@ fn Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One() {
 
 	let Mock = Row[1].clone();
 
-	let Swap =
-		Host::Template::Substitute(&Tauri, &Mock).expect("Mock binds every port");
+	let Swap = Host::Template::Substitute(&Tauri, &Mock)
+		.expect("Mock binds every port");
 
 	assert_eq!(Swap.Id, "HostTemplate/Tauri/IPC~Mock");
 

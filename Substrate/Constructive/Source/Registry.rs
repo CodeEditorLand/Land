@@ -35,6 +35,7 @@ pub fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
 /// `OUT_DIR`). The store is watched so a changed `Knowledge.redb` re-runs the
 /// build script.
 macro_rules! Emit_Registry {
+
 	($Name:ident, $Family:ident $(:: $Family_Sub:ident)?, $Render:ident, $File:literal) => {
 		pub fn $Name(
 			Directives:&mut Connective::Build::Build,
@@ -65,11 +66,16 @@ macro_rules! Emit_Registry {
 /// `$Expanded_Emit` (written into `Target`) and the unexpanded store+walker
 /// with `$Template_Emit` (written into `Generated/`).
 macro_rules! Render_Registry {
+
 	(
 		$Expanded:ident,
+
 		$Template:ident,
+
 		$Family:ident $(:: $Family_Sub:ident)?,
+
 		$Expanded_Emit:ident,
+
 		$Template_Emit:ident
 	) => {
 		fn $Expanded(Knowledge:&std::path::Path) -> Result<String, String> {

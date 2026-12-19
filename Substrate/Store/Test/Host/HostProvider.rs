@@ -2,12 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Host::Contract::Defaults()` and `Host::Provider::Defaults()` MUST validate,
-//!   and `Host::Provider::Missing_Ports(<Contract>, <Provider>)` MUST report no
-//!   unbound port for the Tauri provider.
-//! - `Host::Contract::Validate` MUST refuse a stale digest or empty `Operations`;
-//!   `Host::Provider::Validate` MUST refuse duplicate or malformed bindings,
-//!   unknown state, unknown contract or stale digest (mechanism: `Result`).
+//! - `Host::Contract::Defaults()` and `Host::Provider::Defaults()` MUST
+//!   validate, and `Host::Provider::Missing_Ports(<Contract>, <Provider>)` MUST
+//!   report no unbound port for the Tauri provider.
+//! - `Host::Contract::Validate` MUST refuse a stale digest or empty
+//!   `Operations`; `Host::Provider::Validate` MUST refuse duplicate or
+//!   malformed bindings, unknown state, unknown contract or stale digest
+//!   (mechanism: `Result`).
 //! - `Host::Provider::Resolve(<Contract>, <Port>, <Providers>)` MUST return the
 //!   bound expression for a bound port, ignore retired providers, and refuse a
 //!   missing port, no active provider or two active providers (mechanism:
@@ -45,7 +46,8 @@ use std::path::Path;
 
 use Store::Host;
 
-#[path = "../Support.rs"] mod Support;
+#[path = "../Support.rs"]
+mod Support;
 
 use Support::Scratch;
 
@@ -79,7 +81,8 @@ fn The_Tauri_Provider_Covers_Every_Contract_Port() {
 
 	let Each = Provider();
 
-	let Missing = Host::Provider::Missing_Ports(&Contract, &Each).expect("binds");
+	let Missing =
+		Host::Provider::Missing_Ports(&Contract, &Each).expect("binds");
 
 	assert!(
 		Missing.is_empty(),
@@ -155,8 +158,9 @@ fn Resolve_Binds_The_Port_And_Refuses_Ambiguity() {
 		"the Tauri binding is returned: {Expr}"
 	);
 
-	let Error = Host::Provider::Resolve("Host/Contract", "Teleport", &Providers)
-		.expect_err("an unbound port refuses");
+	let Error =
+		Host::Provider::Resolve("Host/Contract", "Teleport", &Providers)
+			.expect_err("an unbound port refuses");
 
 	assert!(Error.contains("Teleport"), "the refusal names the port: {Error}");
 

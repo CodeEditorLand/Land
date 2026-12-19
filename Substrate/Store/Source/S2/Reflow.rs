@@ -1,4 +1,4 @@
-//! # Store::S2Reflow: recompute an S2 row's cover and digest from its path
+//! # Store::S2::Reflow: recompute an S2 row's cover and digest from its path
 //!
 //! ## Contract
 //!
@@ -63,7 +63,9 @@ pub fn Sequence(Each:&S2::Sequence::Type) -> S2::Sequence::Type {
 }
 
 /// Recompute a flow's cover from its path and reseal it.
-pub fn Flow(Each:&S2::Flow::Type) -> S2::Flow::Type { Spatial::Reflow::Apply(Each) }
+pub fn Flow(Each:&S2::Flow::Type) -> S2::Flow::Type {
+	Spatial::Reflow::Apply(Each)
+}
 
 /// Recompute a shape's cover from its path and reseal it.
 pub fn Shape(Each:&S2::Shape::Type) -> S2::Shape::Type {

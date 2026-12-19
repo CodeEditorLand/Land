@@ -6,12 +6,12 @@
 //!   complete rows and MUST refuse bad precedence, unknown port/host/provider,
 //!   identical `From`/`To`, unknown state, or stale digest (mechanism:
 //!   `Result`).
-//! - `Host::Override::Resolve(<Contract>, <Port>, <Overrides>, <Providers>)` MUST
-//!   pick the highest-precedence override, MUST fall back to the provider when
-//!   none applies, and MUST refuse ties or a retired provider (mechanism:
+//! - `Host::Override::Resolve(<Contract>, <Port>, <Overrides>, <Providers>)`
+//!   MUST pick the highest-precedence override, MUST fall back to the provider
+//!   when none applies, and MUST refuse ties or a retired provider (mechanism:
 //!   `Result`).
-//! - `Host::Substitution::Swap(<Row>)` MUST reverse `From`/`To` into a `Rollback`
-//!   row with a matching digest.
+//! - `Host::Substitution::Swap(<Row>)` MUST reverse `From`/`To` into a
+//!   `Rollback` row with a matching digest.
 //! - `Host::Substitution::Current(<Contract>, <Rows>)` MUST return the single
 //!   `Active` swap and MUST refuse two active swaps (mechanism: `Result`).
 //!
@@ -44,7 +44,8 @@ use std::path::Path;
 
 use Store::Host;
 
-#[path = "../Support.rs"] mod Support;
+#[path = "../Support.rs"]
+mod Support;
 
 use Support::Scratch;
 
@@ -89,7 +90,12 @@ fn Override_Row(
 	Each
 }
 
-fn Sub_Row(Id:&str, From:&str, To:&str, State:&str) -> Host::Substitution::Type {
+fn Sub_Row(
+	Id:&str,
+	From:&str,
+	To:&str,
+	State:&str,
+) -> Host::Substitution::Type {
 	let mut Each = Host::Substitution::Type {
 		Contract:String::from("Host/Contract"),
 

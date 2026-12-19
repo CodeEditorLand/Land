@@ -1,4 +1,4 @@
-//! # Store::S2Sequence: an ordered invocation sequence stored as an S2 path
+//! # Store::S2::Sequence: an ordered invocation sequence stored as an S2 path
 //!
 //! ## Contract
 //!

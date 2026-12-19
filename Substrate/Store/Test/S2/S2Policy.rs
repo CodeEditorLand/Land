@@ -6,8 +6,8 @@
 //!   cell `1000000000000000`, and each MUST pass `S2::Policy::Validate`.
 //! - `S2::Policy::State_Of(<Rows>, <Rail>)` MUST return `Some(<State>)` for a
 //!   declared rail and `None` for an unknown rail.
-//! - `S2::Policy::Write(<At>, <Rows>)` and `S2::Policy::Read(<At>)` MUST round-trip
-//!   the default policies.
+//! - `S2::Policy::Write(<At>, <Rows>)` and `S2::Policy::Read(<At>)` MUST
+//!   round-trip the default policies.
 //! - Refuses a bad cell key, an unknown state or a stale digest (mechanism:
 //!   `Result` from `S2::Policy::Validate`).
 //!
@@ -40,7 +40,8 @@ use std::path::Path;
 
 use Store::S2;
 
-#[path = "../Support.rs"] mod Support;
+#[path = "../Support.rs"]
+mod Support;
 
 use Support::Scratch;
 

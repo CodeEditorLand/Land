@@ -16,16 +16,7 @@
 //!   counts joined rows.
 //! - No prose census.
 
-use crate::{
-	Boundary,
-	Command,
-	Proxy,
-	Route,
-	S2,
-	Schema,
-	Service,
-	Surface,
-};
+use crate::{Boundary, Command, Proxy, Route, S2, Schema, Service, Surface};
 
 /// The S2 rows derived from one surface inventory.
 pub struct Surface_S2 {
@@ -114,9 +105,9 @@ pub fn S2_From_Surfaces(Surfaces:&[Surface::Type]) -> Surface_S2 {
 			Steps,
 		};
 
-		Sequence.Region = crate::S2::Reflow::Cover(&crate::S2::Reflow::Path_Cells(
-			&Sequence.Path,
-		));
+		Sequence.Region = crate::S2::Reflow::Cover(
+			&crate::S2::Reflow::Path_Cells(&Sequence.Path),
+		);
 
 		Sequence.Digest = S2::Sequence::Digest_For(&Sequence);
 

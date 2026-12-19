@@ -1,4 +1,4 @@
-//! # Store::S2Flow: a flow stored as a cover of sequences
+//! # Store::S2::Flow: a flow stored as a cover of sequences
 //!
 //! ## Contract
 //!

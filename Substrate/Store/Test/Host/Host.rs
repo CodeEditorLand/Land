@@ -40,7 +40,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-#[path = "../Support.rs"] mod Support;
+#[path = "../Support.rs"]
+mod Support;
 
 use Support::Fixture;
 

@@ -2443,8 +2443,8 @@ pub mod IPC {
 	/// Wire method `nativeManagedSettings:updatePolicyDefinitions`.
 	///
 	/// Used by: Mountain
-	/// (`WindServiceHandlers/ManagedSettings/NativeUpdatePolicyDefinitions.rs`),
-	/// Wind (`nativeManagedSettings`).
+	/// (`WindServiceHandlers/ManagedSettings/NativeUpdatePolicyDefinitions.
+	/// rs`), Wind (`nativeManagedSettings`).
 	pub const Native_Managed_Settings_Update_Policy_Definitions:&str =
 		"nativeManagedSettings:updatePolicyDefinitions";
 

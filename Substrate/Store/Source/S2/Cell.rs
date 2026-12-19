@@ -1,4 +1,4 @@
-//! # Store::S2Cell: one S2 cell as an address in the store
+//! # Store::S2::Cell: one S2 cell as an address in the store
 //!
 //! ## Contract
 //!

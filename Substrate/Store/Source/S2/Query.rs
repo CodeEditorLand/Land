@@ -1,4 +1,4 @@
-//! # Store::S2Query: subtree queries over the S2 rows
+//! # Store::S2::Query: subtree queries over the S2 rows
 //!
 //! ## Contract
 //!

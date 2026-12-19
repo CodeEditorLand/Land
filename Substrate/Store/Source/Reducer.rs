@@ -791,7 +791,8 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Shapes = crate::S2::Shape::Read(Store)?;
 
-				let Outcome = crate::S2::Reflow::All(&Sequences, &Flows, &Shapes);
+				let Outcome =
+					crate::S2::Reflow::All(&Sequences, &Flows, &Shapes);
 
 				crate::S2::Sequence::Write(Store, &Outcome.Sequences)?;
 

@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `S2::Query::Shapes_In_Path(<Shapes>, <Parts>)` MUST return the shapes whose
-//!   module or declaration prefix matches `<Parts>` and an empty list for an
-//!   absent path.
-//! - `S2::Query::Cells_In_Path(<At>, <Parts>)` MUST range-scan the store for the
-//!   cells inside the path's subtree.
+//! - `S2::Query::Shapes_In_Path(<Shapes>, <Parts>)` MUST return the shapes
+//!   whose module or declaration prefix matches `<Parts>` and an empty list for
+//!   an absent path.
+//! - `S2::Query::Cells_In_Path(<At>, <Parts>)` MUST range-scan the store for
+//!   the cells inside the path's subtree.
 //! - `S2::Query::Invocations_In`, `Sequences_In` and `Flows_In` MUST return the
 //!   rows whose sequence cell matches the given cell.
 //! - Refuses a store read failure through `Result` from `Cells_In_Path` and a
@@ -41,7 +41,8 @@
 
 use Store::{S2, Schema};
 
-#[path = "../Support.rs"] mod Support;
+#[path = "../Support.rs"]
+mod Support;
 
 use Support::Scratch;
 
@@ -105,7 +106,8 @@ fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
 
 	assert_eq!(Other[0].Name, "IOther");
 
-	let Missing = S2::Query::Shapes_In_Path(&Shapes, &["src/absent.ts"]).unwrap();
+	let Missing =
+		S2::Query::Shapes_In_Path(&Shapes, &["src/absent.ts"]).unwrap();
 
 	assert!(Missing.is_empty());
 }
@@ -167,8 +169,9 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 		Inside.iter().all(|Each| { Each.Cell != Store::S2::Cell::Key(Other) })
 	);
 
-	let One = S2::Query::Cells_In_Path(&At, &["src/statusbar.ts", "IStatusbar"])
-		.unwrap();
+	let One =
+		S2::Query::Cells_In_Path(&At, &["src/statusbar.ts", "IStatusbar"])
+			.unwrap();
 
 	assert_eq!(One.len(), 1);
 
@@ -217,7 +220,8 @@ fn Invocations_In_Follows_Their_Sequence_Cell() {
 		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument"),
 	]);
 
-	let Cell = Store::S2::Cell::Cell_Of_Path(&["Plane", "RendererMain"]).unwrap();
+	let Cell =
+		Store::S2::Cell::Cell_Of_Path(&["Plane", "RendererMain"]).unwrap();
 
 	let Main = S2::Query::Invocations_In(&S2.Invocations, &S2.Sequences, Cell);
 

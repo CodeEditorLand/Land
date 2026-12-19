@@ -4,12 +4,12 @@
 //!
 //! - The default rows of `S2Shape`, `S2Invocation`, `S2Sequence`, `S2Flow` and
 //!   `S2Link` MUST each pass their `Validate`.
-//! - `S2::Shape::Validate` MUST refuse an unknown kind, an invalid `Region` cell,
-//!   an invalid `Path` cell or a stale digest (mechanism: `Result`).
+//! - `S2::Shape::Validate` MUST refuse an unknown kind, an invalid `Region`
+//!   cell, an invalid `Path` cell or a stale digest (mechanism: `Result`).
 //! - `S2::Invocation::Validate` MUST refuse an empty `Shape`;
-//!   `S2::Sequence::Validate` an invalid path cell; `S2::Flow::Validate` an empty
-//!   `Element`; `S2::Link::Validate` an unknown kind or stale digest (mechanism:
-//!   `Result`).
+//!   `S2::Sequence::Validate` an invalid path cell; `S2::Flow::Validate` an
+//!   empty `Element`; `S2::Link::Validate` an unknown kind or stale digest
+//!   (mechanism: `Result`).
 //! - `Write`/`Read` for each of the five families MUST round-trip the defaults.
 //!
 //! ## Limits
@@ -41,7 +41,8 @@ use std::path::Path;
 
 use Store::S2;
 
-#[path = "../Support.rs"] mod Support;
+#[path = "../Support.rs"]
+mod Support;
 
 use Support::Scratch;
 
@@ -151,7 +152,8 @@ fn The_S2_Families_Round_Trip_Through_The_Store() {
 	S2::Invocation::Write(&At, &S2::Invocation::Defaults())
 		.expect("writes invocations");
 
-	S2::Sequence::Write(&At, &S2::Sequence::Defaults()).expect("writes sequences");
+	S2::Sequence::Write(&At, &S2::Sequence::Defaults())
+		.expect("writes sequences");
 
 	S2::Flow::Write(&At, &S2::Flow::Defaults()).expect("writes flows");
 

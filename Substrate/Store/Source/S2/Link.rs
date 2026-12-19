@@ -1,4 +1,4 @@
-//! # Store::S2Link: an edge between a file/artifact cell and a shape/flow
+//! # Store::S2::Link: an edge between a file/artifact cell and a shape/flow
 //!
 //! ## Contract
 //!
