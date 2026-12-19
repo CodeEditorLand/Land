@@ -61,7 +61,6 @@ lto = true
 panic = "abort"
 strip = true
 
-# Grove: WASMtime linker stack size for WASM builds.
 [target.wasm32-wasi]
 rustflags = ["-C", "link-arg=-zstack-size=1048576"]
 
