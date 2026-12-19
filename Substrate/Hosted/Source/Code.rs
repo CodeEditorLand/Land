@@ -9,8 +9,10 @@
 //!
 //! ## What it refuses
 //!
-//! - `Const` returns `None` for a file that does not parse or a const that is
-//!   absent or not a string literal.
+//! - `Env_Key`/`Env_Keys` MUST recognise namespace keys and collect literal env reads (`option_env!`, `env!`, `env::var`, `process.env[...]`, `process.env.X`).
+//! - `Const` returns `None` for a file that does not parse or a const that is absent or not a string literal.
+
+use std::collections::BTreeSet;
 
 use proc_macro2::{Ident as IdentToken, Span, TokenStream};
 
@@ -21,6 +23,74 @@ pub fn Render(Tokens:TokenStream, Header:&str) -> String {
 
 /// Creates a call-site identifier.
 pub fn Ident(Name:&str) -> IdentToken { IdentToken::new(Name, Span::call_site()) }
+
+/// Whether a key is in one of the named env namespaces: a prefix followed by
+/// an uppercase letter or digit, with only alphanumerics/underscore after it.
+pub fn Env_Key(Key:&str, Prefixes:&[&str]) -> bool {
+	for Prefix in Prefixes {
+		if let Some(Tail) = Key.strip_prefix(Prefix) {
+			let mut Chars = Tail.chars();
+
+			return match Chars.next() {
+				Some(First) => {
+					(First.is_ascii_uppercase() || First.is_ascii_digit())
+						&& Chars.all(|Each| {
+							Each.is_ascii_alphanumeric() || Each == '_'
+						})
+				},
+
+				None => false,
+			};
+		}
+	}
+
+	false
+}
+
+/// Collect the literal env keys one text reads in the named namespaces:
+/// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
+/// `process.env.X`.
+pub fn Env_Keys(
+	Text:&str,
+
+	Prefixes:&[&str],
+
+	Into:&mut BTreeSet<String>,
+) {
+	for Marker in ["option_env!(\"", "env!(\"", "env::var(\"", "process.env[\""]
+	{
+		let mut Rest = Text;
+
+		while let Some(At) = Rest.find(Marker) {
+			Rest = &Rest[At + Marker.len()..];
+
+			if let Some(End) = Rest.find('"') {
+				let Key = &Rest[..End];
+
+				if Env_Key(Key, Prefixes) {
+					Into.insert(Key.to_string());
+				}
+			}
+		}
+	}
+
+	let Marker = "process.env.";
+
+	let mut Rest = Text;
+
+	while let Some(At) = Rest.find(Marker) {
+		Rest = &Rest[At + Marker.len()..];
+
+		let Key:String = Rest
+			.chars()
+			.take_while(|Each| Each.is_ascii_alphanumeric() || *Each == '_')
+			.collect();
+
+		if Env_Key(&Key, Prefixes) {
+			Into.insert(Key);
+		}
+	}
+}
 
 /// Reads the string literal value of const `Name` from Rust source text.
 pub fn Const(Text:&str, Name:&str) -> Option<String> {
