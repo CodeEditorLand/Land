@@ -10,6 +10,8 @@
 //! - `Markdown::CodeBlock(<Language>, <Code>)` MUST fence the code with triple
 //!   backticks, trim trailing blank lines and label the fence with
 //!   `<Language>`.
+//! - `Markdown::Fence_Body(<Text>)` MUST strip a leading fenced opening line
+//!   and trailing closing fence, preserving one trailing newline.
 //! - `Markdown::Document(<Blocks>)` MUST join non-empty blocks with a blank
 //!   line and end with a newline; an empty block list or a whitespace-only
 //!   paragraph MUST produce the empty string.
@@ -69,6 +71,21 @@ fn Markdown_Composes_Blocks_Into_A_Document() {
 			"```\n"
 		)
 	);
+}
+
+#[test]
+fn Markdown_Fence_Body_Strips_Opening_Line_And_Closing_Fence() {
+	assert_eq!(
+		Markdown::Fence_Body("```rust\n//! # Title\n//! Body\n```\n"),
+		"//! # Title\n//! Body\n"
+	);
+
+	assert_eq!(
+		Markdown::Fence_Body("```text\nGenerated note.\n```\n"),
+		"Generated note.\n"
+	);
+
+	assert_eq!(Markdown::Fence_Body("Unfenced text.\n\n"), "Unfenced text.\n");
 }
 
 #[test]
