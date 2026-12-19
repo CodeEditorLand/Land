@@ -5,6 +5,9 @@
 //! - `Walk` owns sorted directory traversal (`Files`, `Entries`,
 //!   `Directories`).
 //! - `File` owns file reads, writes, copies and directory setup.
+//! - `Escape` owns canonical HTML and Rust-string escaping (`HTML`, `Rust`).
+//! - `HTML` owns structured HTML elements and prose escaping (`Tag`, `Attr`,
+//!   `Text`, `Raw`, `Fragment`, `Escape`).
 //! - `Hex` owns lowercase hex encoding (`Fn`).
 //! - `JSON` owns JSON file reads and writes over `Tabular::JSON`.
 //! - `Dictionary` owns `dictionary.json` surface-set loading and validation.
@@ -14,6 +17,9 @@
 //!   `Paragraph`, `Bullet`, `CodeBlock`).
 //! - `TS` owns structured TypeScript emitter nodes (`Interface`, `Field`,
 //!   `TypeAlias`, `Method`, `Declare`, `Const`, `Object`, `Call`, `Block`).
+//! - `Text` owns text composition and source splicing (`Builder`, `Join`,
+//!   `Splice`, `Replace_Case_Insensitive`).
+//! - `Line` owns line-oriented output (`Join`, `End`, `Block`).
 //!
 //! ## Limits
 //!
@@ -35,7 +41,11 @@ pub mod Code;
 
 pub mod Dictionary;
 
+pub mod Escape;
+
 pub mod File;
+
+pub mod HTML;
 
 pub mod Hex;
 
@@ -45,6 +55,12 @@ pub mod Map;
 
 pub mod Markdown;
 
+pub mod Line;
+
 pub mod TS;
+
+pub mod Text;
+
+pub mod URL;
 
 pub mod Walk;

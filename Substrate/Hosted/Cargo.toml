@@ -14,9 +14,7 @@ name = "Hosted"
 path = "Source/Library.rs"
 
 [dependencies]
-Projective = { workspace = true }
-Tabular = { workspace = true }
-
+hex = { workspace = true }
 prettyplease = { workspace = true }
 proc-macro2 = { workspace = true }
 quote = { workspace = true }

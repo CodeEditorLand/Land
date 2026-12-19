@@ -10,6 +10,8 @@ edition = "2024"
 # Own workspace root, so the dependencies it inherits live here rather than in
 # Land's root manifest.
 [workspace.dependencies]
+Hosted = { path = "../../Substrate/Hosted" }
+
 bbtree = { path = "../../Dependency/Development/Dependency/bbtree/bbtree" }
 topcoat = { version = "0.12.1" }
 topcoat-asset = { version = "0.12.1" }
@@ -46,3 +48,4 @@ tokio = { workspace = true, features = [
 futures-core = { workspace = true }
 futures-util = { workspace = true }
 serde_json = { workspace = true }
+Hosted = { workspace = true }

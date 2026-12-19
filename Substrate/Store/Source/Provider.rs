@@ -208,18 +208,24 @@ pub fn Swallow_Rules(Providers:&[Type]) -> Vec<(String, String, String)> {
 pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
 	let Rules = Swallow_Rules(Providers);
 
-	let mut Out = String::from("export const Rules = [\n");
+	let Entries:Vec<String> = Rules
+		.iter()
+		.map(|(Pattern, Action, Redirect)| {
+			Hosted::TS::InlineObject(&[
+				Hosted::TS::Property("pattern", &Hosted::TS::Quote(Pattern)),
+				Hosted::TS::Property("action", &Hosted::TS::Quote(Action)),
+				Hosted::TS::Property(
+					"redirectTo",
+					&Hosted::TS::Quote(Redirect),
+				),
+			])
+		})
+		.collect();
 
-	for (Pattern, Action, Redirect) in Rules {
-		Out.push_str(&format!(
-			"\t{{ pattern: \"{Pattern}\", action: \"{Action}\", redirectTo: \
-			 \"{Redirect}\" }},\n"
-		));
-	}
+	let Declaration =
+		Hosted::TS::Const("Rules", None, &Hosted::TS::Array(&Entries));
 
-	Out.push_str("];\n");
-
-	Out
+	Hosted::Line::End(&Hosted::TS::Export(&Declaration))
 }
 
 /// The provider rows the inventory starts from: one native, one discarded

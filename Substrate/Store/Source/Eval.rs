@@ -31,17 +31,39 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 	{
 		let Value = crate::Derived::Eval(Store, Family, Id)?;
 
-		let Inputs = Value
-			.Inputs
-			.iter()
-			.map(|(Name, Digest)| format!("{Name}@{Digest}"))
-			.collect::<Vec<_>>()
-			.join(",");
+		let mut Inputs = Hosted::Text::Builder::New();
 
-		return Ok(format!(
-			"value {} inputs={Inputs} by={} digest={}",
-			Value.Text, Value.By, Value.Digest
-		));
+		for (Index, (Name, Digest)) in Value.Inputs.iter().enumerate() {
+			if Index > 0 {
+				Inputs.Char(',');
+			}
+
+			Inputs.Text(Name);
+
+			Inputs.Char('@');
+
+			Inputs.Text(Digest);
+		}
+
+		let mut Report = Hosted::Text::Builder::New();
+
+		Report.Text("value ");
+
+		Report.Text(&Value.Text);
+
+		Report.Text(" inputs=");
+
+		Report.Text(&Inputs.Finish());
+
+		Report.Text(" by=");
+
+		Report.Text(&Value.By);
+
+		Report.Text(" digest=");
+
+		Report.Text(&Value.Digest);
+
+		return Ok(Report.Finish());
 	}
 
 	// A declared family answers through its descriptor: the `Eval` arm is
@@ -54,16 +76,25 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 				Some(Text) => Ok(Text),
 
 				None => {
-					Ok(format!(
-						"eval: {} `{Id}` is absent",
-						One.Name.to_lowercase()
-					))
+					let mut Report = Hosted::Text::Builder::New();
+
+					Report.Text("eval: ");
+
+					Report.Text(&One.Name.to_lowercase());
+
+					Report.Text(" `");
+
+					Report.Text(Id);
+
+					Report.Text("` is absent");
+
+					Ok(Report.Finish())
 				},
 			};
 		}
 	}
 
-	let mut Out = String::new();
+	let mut Out = Hosted::Text::Builder::New();
 
 	match Family {
 		"Element" => return Element(Store, Id, "all"),
@@ -73,18 +104,33 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 
 			match Row.iter().find(|Each| Each.Id == Id) {
 				Some(One) => {
-					Out.push_str(&format!(
-						"Reducer {} element={} kind={} reads={} writes={}",
-						One.Id,
-						One.Element,
-						One.Kind,
-						One.Reads.join(","),
-						One.Writes.join(",")
-					))
+					Out.Text("Reducer ");
+
+					Out.Text(&One.Id);
+
+					Out.Text(" element=");
+
+					Out.Text(&One.Element);
+
+					Out.Text(" kind=");
+
+					Out.Text(&One.Kind);
+
+					Out.Text(" reads=");
+
+					Out.Text(&One.Reads.join(","));
+
+					Out.Text(" writes=");
+
+					Out.Text(&One.Writes.join(","));
 				},
 
 				None => {
-					Out.push_str(&format!("eval: reducer `{Id}` is absent"))
+					Out.Text("eval: reducer `");
+
+					Out.Text(Id);
+
+					Out.Text("` is absent");
 				},
 			}
 		},
@@ -94,13 +140,30 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 
 			match Row.iter().find(|Each| Each.Id == Id) {
 				Some(One) => {
-					Out.push_str(&format!(
-						"Check {} severity={} subject={} message={}",
-						One.Id, One.Severity, One.Subject, One.Message
-					))
+					Out.Text("Check ");
+
+					Out.Text(&One.Id);
+
+					Out.Text(" severity=");
+
+					Out.Text(&One.Severity);
+
+					Out.Text(" subject=");
+
+					Out.Text(&One.Subject);
+
+					Out.Text(" message=");
+
+					Out.Text(&One.Message);
 				},
 
-				None => Out.push_str(&format!("eval: check `{Id}` is absent")),
+				None => {
+					Out.Text("eval: check `");
+
+					Out.Text(Id);
+
+					Out.Text("` is absent");
+				},
 			}
 		},
 
@@ -109,22 +172,37 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 
 			match Row.iter().find(|Each| Each.Key() == Key) {
 				Some(One) => {
-					Out.push_str(&format!(
-						"Requirement {} element={} status={} predicate={} \
-						 subject={} gate={}",
-						One.Key(),
-						One.Element,
-						One.Status,
-						One.Predicate,
-						One.Subject,
-						One.Gate
-					))
+					Out.Text("Requirement ");
+
+					Out.Text(&One.Key());
+
+					Out.Text(" element=");
+
+					Out.Text(&One.Element);
+
+					Out.Text(" status=");
+
+					Out.Text(&One.Status);
+
+					Out.Text(" predicate=");
+
+					Out.Text(&One.Predicate);
+
+					Out.Text(" subject=");
+
+					Out.Text(&One.Subject);
+
+					Out.Text(" gate=");
+
+					Out.Text(&One.Gate);
 				},
 
 				None => {
-					Out.push_str(&format!(
-						"eval: requirement `{Key}` is absent"
-					))
+					Out.Text("eval: requirement `");
+
+					Out.Text(Key);
+
+					Out.Text("` is absent");
 				},
 			}
 		},
@@ -135,17 +213,24 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			let Hits:Vec<_> =
 				Row.iter().filter(|Each| Each.Detail == Id).collect();
 
-			Out.push_str(&format!(
-				"Flag {} subscription(s)={}",
-				Id,
-				Hits.len()
-			));
+			Out.Text("Flag ");
+
+			Out.Text(Id);
+
+			Out.Text(" subscription(s)=");
+
+			Out.Text(&Hits.len().to_string());
 
 			for Each in Hits {
-				Out.push_str(&format!(
-					"\n  consumer={} detail={}",
-					Each.Consumer, Each.Detail
-				));
+				Out.Char('\n');
+
+				Out.Text("  consumer=");
+
+				Out.Text(&Each.Consumer);
+
+				Out.Text(" detail=");
+
+				Out.Text(&Each.Detail);
 			}
 		},
 
@@ -163,15 +248,18 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 				return Element(Store, Other, Id);
 			}
 
-			Out.push_str(&format!(
-				"eval: unknown key family `{Other}` (Element, Capability, \
-				 Composition, Route, Reducer, Feature, Check, Requirement, \
-				 Flag; or Element/<family>)"
-			));
+			Out.Text("eval: unknown key family `");
+
+			Out.Text(Other);
+
+			Out.Text(
+				"` (Element, Capability, Composition, Route, Reducer, \
+				 Feature, Check, Requirement, Flag; or Element/<family>)",
+			);
 		},
 	}
 
-	Ok(Out)
+	Ok(Out.Finish())
 }
 
 /// Evaluate an Element name to the rows it owns; `Only` filters one family
@@ -233,50 +321,116 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 		+ Requirement.len();
 
 	if Total == 0 {
-		return Ok(format!(
-			"eval: `{Element}` owns no rows for `{Only}` (try `keys` for the \
-			 key families)"
-		));
+		let mut Report = Hosted::Text::Builder::New();
+
+		Report.Text("eval: `");
+
+		Report.Text(Element);
+
+		Report.Text("` owns no rows for `");
+
+		Report.Text(Only);
+
+		Report.Text("` (try `keys` for the key families)");
+
+		return Ok(Report.Finish());
 	}
 
-	let mut Out = format!("eval {Element}/{Only} -> {Total} row(s)");
+	let mut Out = Hosted::Text::Builder::New();
+
+	Out.Text("eval ");
+
+	Out.Text(Element);
+
+	Out.Char('/');
+
+	Out.Text(Only);
+
+	Out.Text(" -> ");
+
+	Out.Text(&Total.to_string());
+
+	Out.Text(" row(s)");
 
 	for Each in &Features {
-		Out.push_str(&format!(
-			"\n  feature      {} type={} rails={}",
-			Each.Id,
-			if Each.Type.is_empty() { "hole" } else { &Each.Type },
-			Each.Rails.join(",")
-		));
+		Out.Char('\n');
+
+		Out.Text("  feature      ");
+
+		Out.Text(&Each.Id);
+
+		Out.Text(" type=");
+
+		Out.Text(if Each.Type.is_empty() { "hole" } else { &Each.Type });
+
+		Out.Text(" rails=");
+
+		Out.Text(&Each.Rails.join(","));
 	}
 
 	for Each in &Reducers {
-		Out.push_str(&format!(
-			"\n  reducer      {} kind={}",
-			Each.Id, Each.Kind
-		));
+		Out.Char('\n');
+
+		Out.Text("  reducer      ");
+
+		Out.Text(&Each.Id);
+
+		Out.Text(" kind=");
+
+		Out.Text(&Each.Kind);
 	}
 
 	for Each in &Routes {
-		Out.push_str(&format!(
-			"\n  route        {} handler={} capability={} state={}",
-			Each.Command, Each.Handler, Each.Capability, Each.State
-		));
+		Out.Char('\n');
+
+		Out.Text("  route        ");
+
+		Out.Text(&Each.Command);
+
+		Out.Text(" handler=");
+
+		Out.Text(&Each.Handler);
+
+		Out.Text(" capability=");
+
+		Out.Text(&Each.Capability);
+
+		Out.Text(" state=");
+
+		Out.Text(&Each.State);
 	}
 
 	for Each in &Capabilities {
-		Out.push_str(&format!(
-			"\n  capability   {} compiled={} feature={}",
-			Each.Id, Each.Compiled, Each.Feature
-		));
+		Out.Char('\n');
+
+		Out.Text("  capability   ");
+
+		Out.Text(&Each.Id);
+
+		Out.Text(" compiled=");
+
+		Out.Text(&Each.Compiled.to_string());
+
+		Out.Text(" feature=");
+
+		Out.Text(&Each.Feature);
 	}
 
 	for Each in &Requirement {
-		Out.push_str(&format!(
-			"\n  requirement  {} status={} gate={}",
-			Each.Id, Each.Status, Each.Gate
-		));
+		Out.Char('\n');
+
+		Out.Text("  requirement  ");
+
+		Out.Text(&Each.Id);
+
+		Out.Text(" status=");
+
+		Out.Text(&Each.Status);
+
+		Out.Text(" gate=");
+
+		Out.Text(&Each.Gate);
 	}
 
-	Ok(Out)
+	Ok(Out.Finish())
 }

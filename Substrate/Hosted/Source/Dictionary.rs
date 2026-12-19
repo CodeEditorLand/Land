@@ -51,7 +51,16 @@ impl Error {
 /// Lenient `surfaces` extraction: missing/mistyped arrays and non-strings are
 /// ignored.
 pub fn Surfaces(Value:&Value) -> BTreeSet<String> {
-	Tabular::JSON::Strings(Value, "surfaces").into_iter().collect()
+	Value
+		.get("surfaces")
+		.and_then(|Item| Item.as_array())
+		.map(|Items| {
+			Items
+				.iter()
+				.filter_map(|Item| Item.as_str().map(|Text| Text.to_string()))
+				.collect()
+		})
+		.unwrap_or_default()
 }
 
 /// Validated `surfaces` extraction: a missing `surfaces` array or a non-string

@@ -5,9 +5,8 @@
 //! - `Read(<Path>) -> Result<String, String>`: reads UTF-8 text.
 //! - `Read_Optional(<Path>) -> Option<String>`: `None` when unreadable.
 //! - `Bytes(<Path>) -> Result<Vec<u8>, String>`: reads raw bytes.
-//! - `Write(<Path>, <Text>) -> Result<(), String>`: writes through
-//!   `Projective::File::Write_Changed`, which creates parent directories and
-//!   skips the write when the bytes already match.
+//! - `Write(<Path>, <Text>) -> Result<(), String>`: creates parent directories
+//!   and skips the write when the bytes already match.
 //! - `Ensure(<Dir>) -> Result<(), String>`: creates the directory and missing
 //!   parents.
 //! - `Clear(<Dir>) -> Result<(), String>`: removes `<Dir>` if present, then
@@ -45,7 +44,25 @@ pub fn Bytes(Path:&Path) -> Result<Vec<u8>, String> {
 /// Creates parent directories and writes `Text` to `Path` when the bytes
 /// differ.
 pub fn Write(Path:&Path, Text:&str) -> Result<(), String> {
-	Projective::File::Write_Changed(Path, Text).map(|_| ())
+	let Bytes = Text.as_bytes();
+
+	match std::fs::read(Path) {
+		Ok(Existing) if Existing == Bytes => {
+			return Ok(());
+		},
+
+		_ => {},
+	}
+
+	if let Some(Parent) = Path.parent() {
+		if !Parent.as_os_str().is_empty() {
+			std::fs::create_dir_all(Parent)
+				.map_err(|Error| format!("{}: {Error}", Parent.display()))?;
+		}
+	}
+
+	std::fs::write(Path, Bytes)
+		.map_err(|Error| format!("{}: {Error}", Path.display()))
 }
 
 /// Creates `Dir` and any missing parents.
