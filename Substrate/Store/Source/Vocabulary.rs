@@ -1154,6 +1154,20 @@ pub mod IPC {
 	pub const Extensionhostdebugservice_Terminate_Session:&str =
 		"extensionhostdebugservice:terminateSession";
 
+	// ---- extensionLock ----
+
+	/// Wire method `extensionLock:acquire`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/ExtensionLock/Acquire.rs`),
+	/// Wind (`extensionLock`).
+	pub const Extension_Lock_Acquire:&str = "extensionLock:acquire";
+
+	/// Wire method `extensionLock:release`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/ExtensionLock/Release.rs`),
+	/// Wind (`extensionLock`).
+	pub const Extension_Lock_Release:&str = "extensionLock:release";
+
 	// ---- file ----
 
 	/// Wire method `file:cloneFile`.
@@ -1275,6 +1289,24 @@ pub mod IPC {
 	/// Used by: Mountain (`WindServiceHandlers/DispatchMatch.rs`), Wind
 	/// (`file`).
 	pub const File_Write_File:&str = "file:writeFile";
+
+	// ---- fileManagedSettings ----
+
+	/// Wire method `fileManagedSettings:getManagedSettings`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ManagedSettings/FileGetManaged.rs`), Wind
+	/// (`fileManagedSettings`).
+	pub const File_Managed_Settings_Get_Managed_Settings:&str =
+		"fileManagedSettings:getManagedSettings";
+
+	/// Wire method `fileManagedSettings:getRawManagedSettings`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ManagedSettings/FileGetRaw.rs`), Wind
+	/// (`fileManagedSettings`).
+	pub const File_Managed_Settings_Get_Raw_Managed_Settings:&str =
+		"fileManagedSettings:getRawManagedSettings";
 
 	// ---- keybinding ----
 
@@ -2397,6 +2429,24 @@ pub mod IPC {
 	/// (`nativeHost`).
 	pub const Native_Host_Write_Clipboard_Text:&str =
 		"nativeHost:writeClipboardText";
+
+	// ---- nativeManagedSettings ----
+
+	/// Wire method `nativeManagedSettings:getManagedSettings`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ManagedSettings/NativeGetManaged.rs`), Wind
+	/// (`nativeManagedSettings`).
+	pub const Native_Managed_Settings_Get_Managed_Settings:&str =
+		"nativeManagedSettings:getManagedSettings";
+
+	/// Wire method `nativeManagedSettings:updatePolicyDefinitions`.
+	///
+	/// Used by: Mountain
+	/// (`WindServiceHandlers/ManagedSettings/NativeUpdatePolicyDefinitions.rs`),
+	/// Wind (`nativeManagedSettings`).
+	pub const Native_Managed_Settings_Update_Policy_Definitions:&str =
+		"nativeManagedSettings:updatePolicyDefinitions";
 
 	// ---- notification ----
 
