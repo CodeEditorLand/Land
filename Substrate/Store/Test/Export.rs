@@ -31,21 +31,21 @@ use Support::Fixture;
 /// One valid step row.
 fn Step() -> Store::Step::Type {
 	Store::Step::Type {
+		Command:String::from("store export"),
+
+		Digest:String::from("abc123"),
+
+		Gate:String::from("cargo test -p Store"),
+
 		Id:String::from("Procedure/Export/derive"),
+
+		Input:String::from("tree"),
+
+		Outcome:String::from("Ran"),
 
 		Procedure:String::from("Procedure/Export"),
 
 		Profile:String::from("Headless"),
-
-		Input:String::from("tree"),
-
-		Digest:String::from("abc123"),
-
-		Command:String::from("store export"),
-
-		Gate:String::from("cargo test -p Store"),
-
-		Outcome:String::from("Ran"),
 
 		Receipt:String::from("r1"),
 	}
@@ -328,9 +328,9 @@ fn plan_refuses_an_empty_profile_and_a_retire_only_port() {
 	assert_eq!(Fault, "a procedure plan needs a profile");
 
 	let Retire_Only = Store::Port::Type {
-		Id:String::from("Procedure/Retire"),
-
 		Hooks:vec![String::from("retire")],
+
+		Id:String::from("Procedure/Retire"),
 
 		..Port.clone()
 	};

@@ -96,15 +96,15 @@ fn Defaults_Decl() -> Vec<Type> {
 	let Root = crate::S2Cell::Key(1u64 << 60);
 
 	let mut Row = Type {
+		Digest:String::new(),
+
 		Id:String::from("S2Sequence/Boot.Advance"),
 
 		Path:Root.clone(),
 
-		Steps:vec![String::from("Boot.Advance.Invoke")],
-
 		Region:Root,
 
-		Digest:String::new(),
+		Steps:vec![String::from("Boot.Advance.Invoke")],
 	};
 
 	Row.Digest = Digest_For(&Row);

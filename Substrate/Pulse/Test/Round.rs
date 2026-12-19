@@ -57,11 +57,11 @@ fn Watch_And_Matching_Select_Records() {
 
 	Each.Push(Word::Fail, &["build", "edge"]);
 
-	let ByWord = Watch { Word:Some(Word::Fail), Contains:None };
+	let ByWord = Watch { Contains:None, Word:Some(Word::Fail) };
 
 	assert_eq!(Each.Matching(&ByWord).len(), 1);
 
-	let ByText = Watch { Word:None, Contains:Some("edge".to_string()) };
+	let ByText = Watch { Contains:Some("edge".to_string()), Word:None };
 
 	assert_eq!(Each.Matching(&ByText).len(), 1);
 

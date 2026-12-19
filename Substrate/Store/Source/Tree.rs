@@ -207,31 +207,31 @@ struct Acc {
 impl Acc {
 	fn New() -> Self {
 		Acc {
-			Prefixes:BTreeSet::new(),
-
-			Elements:BBTreeMap::new(),
-
-			Services:0,
-
 			Channels:0,
-
-			Proxies:0,
-
-			Schemas:0,
 
 			Commands:0,
 
 			Conditions:0,
 
+			Elements:BBTreeMap::new(),
+
 			Events:0,
-
-			StateFamilies:0,
-
-			Keybindings:0,
 
 			ExtensionPoints:0,
 
+			Keybindings:0,
+
 			Menus:0,
+
+			Prefixes:BTreeSet::new(),
+
+			Proxies:0,
+
+			Schemas:0,
+
+			Services:0,
+
+			StateFamilies:0,
 		}
 	}
 }
@@ -337,20 +337,20 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 
 		Out.push(Type {
-			Id,
-			Prefixes:Acc.Prefixes.into_iter().collect(),
-			Element,
-			Services:Acc.Services,
 			Channels:Acc.Channels,
-			Proxies:Acc.Proxies,
-			Schemas:Acc.Schemas,
 			Commands:Acc.Commands,
 			Conditions:Acc.Conditions,
+			Element,
 			Events:Acc.Events,
-			StateFamilies:Acc.StateFamilies,
-			Keybindings:Acc.Keybindings,
 			ExtensionPoints:Acc.ExtensionPoints,
+			Id,
+			Keybindings:Acc.Keybindings,
 			Menus:Acc.Menus,
+			Prefixes:Acc.Prefixes.into_iter().collect(),
+			Proxies:Acc.Proxies,
+			Schemas:Acc.Schemas,
+			Services:Acc.Services,
+			StateFamilies:Acc.StateFamilies,
 		});
 	}
 

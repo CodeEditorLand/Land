@@ -66,21 +66,21 @@ fn A_Child_Cell_Computes_Its_Level_Parent_And_Token() {
 	let mut Each = S2Cell::Type {
 		Cell:S2Cell::Key(Id),
 
-		Parent:S2Cell::Key(Root),
-
-		Level:1,
+		Digest:String::new(),
 
 		Face:0,
 
-		Token:String::from("c"),
+		Family:String::from("S2Shape"),
 
 		Kind:String::from("Shape"),
 
-		Family:String::from("S2Shape"),
+		Level:1,
+
+		Parent:S2Cell::Key(Root),
 
 		Ref:String::from("Shape/1"),
 
-		Digest:String::new(),
+		Token:String::from("c"),
 	};
 
 	Each.Digest = S2Cell::Digest_For(&Each);

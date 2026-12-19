@@ -41,17 +41,17 @@ fn the_current_context_is_anonymous_outside_with() {
 #[test]
 fn with_sets_the_current_context_for_the_scope() {
 	let Ctx = Context::Type {
-		Sender:"alice".to_string(),
-
-		Timestamp:"2026-12-18T03:00:00Z".to_string(),
+		Auth:"token".to_string(),
 
 		Connection:"conn-1".to_string(),
-
-		Auth:"token".to_string(),
 
 		Database:"store".to_string(),
 
 		Seed:42,
+
+		Sender:"alice".to_string(),
+
+		Timestamp:"2026-12-18T03:00:00Z".to_string(),
 	};
 
 	let Seen = Context::With(Ctx.clone(), || Ok(Context::Current()))
@@ -71,9 +71,9 @@ fn run_lifecycle_runs_the_registered_init_reducer() {
 	let At = Scratch("lifecycle");
 
 	let Init = Reducer::Type {
-		Id:"Key::Collect".to_string(),
-
 		Element:"Store".to_string(),
+
+		Id:"Key::Collect".to_string(),
 
 		Kind:"Derive".to_string(),
 

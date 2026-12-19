@@ -76,15 +76,15 @@ pub fn Ensure(
 	}
 
 	let One = Type {
-		Id:Id.to_string(),
-
-		Started:Started.to_string(),
-
 		Ended:String::new(),
+
+		Id:Id.to_string(),
 
 		Revision:Revision.to_string(),
 
 		Selection:Selection.to_string(),
+
+		Started:Started.to_string(),
 	};
 
 	Write(Store, &[One.clone()])?;

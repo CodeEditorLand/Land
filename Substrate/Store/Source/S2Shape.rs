@@ -137,23 +137,23 @@ fn Defaults_Decl() -> Vec<Type> {
 	let Root = S2Root();
 
 	let mut Row = Type {
-		Id:String::from("S2Shape/Texted"),
-
-		Name:String::from("Texted"),
-
-		Kind:String::from("Shape"),
-
-		Region:Root.clone(),
-
-		Path:Root,
-
 		Arity:3,
+
+		Digest:String::new(),
 
 		Emit_Digest:String::from("pending"),
 
-		Status:String::from("Draft"),
+		Id:String::from("S2Shape/Texted"),
 
-		Digest:String::new(),
+		Kind:String::from("Shape"),
+
+		Name:String::from("Texted"),
+
+		Path:Root,
+
+		Region:Root.clone(),
+
+		Status:String::from("Draft"),
 	};
 
 	Row.Digest = Digest_For(&Row);

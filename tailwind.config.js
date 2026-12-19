@@ -24,22 +24,36 @@ export default {
 
 	darkMode: "media",
 
+	plugins: [
+		require("@tailwindcss/forms"),
+
+		require("@tailwindcss/typography"),
+
+		require("@tailwindcss/aspect-ratio"),
+	],
+
 	theme: {
 		container: {
 			center: true,
 		},
 
 		extend: {
+			colors: {
+				backgroundDark: "var(--background-dark)",
+
+				backgroundLight: "var(--background-light)",
+			},
+
+			fontFamily: {
+				sans: ["Fira Sans", "Albert Sans", ...fontFamily.sans],
+			},
+
 			ringWidth: {
 				2: "2.1px",
 			},
 
 			transitionTimingFunction: {
 				Ease: "cubic-bezier(0.21, 0.1, 0.21, 1)",
-			},
-
-			fontFamily: {
-				sans: ["Fira Sans", "Albert Sans", ...fontFamily.sans],
 			},
 
 			typography: {
@@ -51,20 +65,6 @@ export default {
 					},
 				},
 			},
-
-			colors: {
-				backgroundDark: "var(--background-dark)",
-
-				backgroundLight: "var(--background-light)",
-			},
 		},
 	},
-
-	plugins: [
-		require("@tailwindcss/forms"),
-
-		require("@tailwindcss/typography"),
-
-		require("@tailwindcss/aspect-ratio"),
-	],
 };

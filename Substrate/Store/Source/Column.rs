@@ -108,18 +108,18 @@ pub fn Indexes(Store:&std::path::Path) -> Result<Vec<Index>, String> {
 	for Each in &Row {
 		if Each.Primary {
 			Out.push(Index {
-				Table:Each.Table.clone(),
-				Name:format!("{}/Primary", Each.Table),
 				Columns:vec![Each.Name.clone()],
+				Name:format!("{}/Primary", Each.Table),
+				Table:Each.Table.clone(),
 				Unique:true,
 			});
 		}
 
 		if Each.Unique && !Each.Primary {
 			Out.push(Index {
-				Table:Each.Table.clone(),
-				Name:format!("{}/Unique/{}", Each.Table, Each.Name),
 				Columns:vec![Each.Name.clone()],
+				Name:format!("{}/Unique/{}", Each.Table, Each.Name),
+				Table:Each.Table.clone(),
 				Unique:true,
 			});
 		}
@@ -195,14 +195,14 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			}
 
 			Out.push(Type {
-				Table:Schema.Name.clone(),
-				Name:Name.to_string(),
-				Type:Type_Text.to_string(),
-				Default:Default_Text.to_string(),
 				AutoInc:false,
-				Primary:false,
-				Unique:false,
+				Default:Default_Text.to_string(),
+				Name:Name.to_string(),
 				Position,
+				Primary:false,
+				Table:Schema.Name.clone(),
+				Type:Type_Text.to_string(),
+				Unique:false,
 			});
 
 			Position += 1;

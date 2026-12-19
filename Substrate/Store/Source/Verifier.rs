@@ -59,15 +59,15 @@ pub fn Fn(
 	let Receipt = crate::Receipt::Type {
 		Element:String::from("Build"),
 
+		Gate:String::from("Manifest::Verify"),
+
 		Id:format!("manifest:{}", Report.Composition),
-
-		Rule:String::from("manifest:verify"),
-
-		Revision:Report.Composition.clone(),
 
 		Output:Digest,
 
-		Gate:String::from("Manifest::Verify"),
+		Revision:Report.Composition.clone(),
+
+		Rule:String::from("manifest:verify"),
 
 		Verdict:String::from(if Clean { "admitted" } else { "refused" }),
 	};

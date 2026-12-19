@@ -118,17 +118,17 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 			Installers.sort();
 
 			Out.push(Type {
+				Installers,
+
 				Kind:String::from(Kind),
 
 				Name:Text("name"),
 
+				Probe,
+
 				Version:Text("version"),
 
 				Why:Text("why"),
-
-				Probe,
-
-				Installers,
 			});
 		}
 	}

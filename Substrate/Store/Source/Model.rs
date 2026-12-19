@@ -186,19 +186,19 @@ pub fn Check(
 	Requirement::Type {
 		Element:Element.to_string(),
 
-		Id:format!("{Title}.Projection_Current"),
-
-		Subject,
-
-		Predicate:String::from("Projection_Current"),
-
 		Expected:Digest,
 
 		Gate:String::from("Model::Gate"),
 
+		Id:format!("{Title}.Projection_Current"),
+
+		Predicate:String::from("Projection_Current"),
+
 		Source:format!("plan:{Element}:{Title}"),
 
 		Status:String::from(Status),
+
+		Subject,
 	}
 }
 

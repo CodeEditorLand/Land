@@ -74,13 +74,13 @@ pub fn Fn(
 	let Digest = Digest(&Path)?;
 
 	let Record = serde_json::json!({
-		"Schema":SCHEMA,
-		"Element":Element,
-		"Kind":Kind,
 		"At":Relative,
 		"Digest":Digest,
-		"Variant":Variant,
+		"Element":Element,
+		"Kind":Kind,
 		"Round":0,
+		"Schema":SCHEMA,
+		"Variant":Variant,
 	});
 
 	let Bytes = S!(Try(serde_json::to_vec(&Record)))?;
@@ -102,13 +102,13 @@ pub fn Fn(
 	S!(Try(Write.commit()))?;
 
 	Ok(Published {
-		Element:Element.to_string(),
-
-		Kind:Kind.to_string(),
-
 		At:Relative,
 
 		Digest,
+
+		Element:Element.to_string(),
+
+		Kind:Kind.to_string(),
 
 		Variant:Variant.to_string(),
 	})

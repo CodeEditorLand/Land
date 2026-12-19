@@ -178,18 +178,18 @@ fn Row(
 	Recovery:&str,
 ) -> Type {
 	Type {
-		Id:String::from(Id),
-
 		Boundary:String::from(Boundary),
-
-		Kind:String::from(Kind),
 
 		Code:String::from(Code),
 
-		When:String::from(When),
+		Gate:String::from("cargo test -p Build"),
+
+		Id:String::from(Id),
+
+		Kind:String::from(Kind),
 
 		Recovery:String::from(Recovery),
 
-		Gate:String::from("cargo test -p Build"),
+		When:String::from(When),
 	}
 }

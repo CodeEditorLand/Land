@@ -55,13 +55,13 @@ Family! {
 fn Defaults_Decl() -> Vec<Type> {
 	let Row = |Id:&str, Source:&str, Concepts:&[&str], Family:&str| {
 		Type {
-			Id:String::from(Id),
-
-			Source:String::from(Source),
-
 			Concepts:S!(Texted_List(Concepts)),
 
 			Family:String::from(Family),
+
+			Id:String::from(Id),
+
+			Source:String::from(Source),
 		}
 	};
 

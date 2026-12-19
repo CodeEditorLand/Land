@@ -68,13 +68,13 @@ Family! {
 fn Defaults_Decl() -> Vec<Type> {
 	let Row = |Id:&str, Rail:&str, Consumer:&str, Detail:&str| {
 		Type {
-			Id:String::from(Id),
-
-			Rail:String::from(Rail),
-
 			Consumer:String::from(Consumer),
 
 			Detail:String::from(Detail),
+
+			Id:String::from(Id),
+
+			Rail:String::from(Rail),
 		}
 	};
 
@@ -125,10 +125,10 @@ pub fn Derive(Capabilities:&[crate::Capability::Type]) -> Vec<Type> {
 		}
 
 		Out.push(Type {
-			Id,
-			Rail:format!("Capability/{}", Cap.Id),
 			Consumer:String::from("Cfg"),
 			Detail:Connective::Cfg::Capability_Name(&Cap.Feature),
+			Id,
+			Rail:format!("Capability/{}", Cap.Id),
 		});
 	}
 

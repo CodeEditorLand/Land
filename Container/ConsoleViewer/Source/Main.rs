@@ -129,7 +129,7 @@ fn Shared() -> &'static Hub {
 	HUB.get_or_init(|| {
 		let (Notify, _) = broadcast::channel(64);
 
-		Hub { Sessions:BBTreeMap::new(), Notify }
+		Hub { Notify, Sessions:BBTreeMap::new() }
 	})
 }
 
@@ -212,28 +212,28 @@ fn Ingest_Logs(Parsed:&Value) {
 									}
 
 									Entry.Logs.push(LogRow {
-										Service:Name.clone(),
+										Attributes:Attrs(&Record["attributes"]),
 
 										Body:Record["body"]["stringValue"]
 											.as_str()
 											.unwrap_or("")
 											.to_string(),
 
+										Service:Name.clone(),
+
 										Severity:Record["severityText"]
 											.as_str()
 											.unwrap_or("INFO")
 											.to_string(),
-
-										Time,
-
-										Trace,
 
 										Span:Record["spanId"]
 											.as_str()
 											.unwrap_or("")
 											.to_string(),
 
-										Attributes:Attrs(&Record["attributes"]),
+										Time,
+
+										Trace,
 									});
 								},
 							);
@@ -273,18 +273,15 @@ fn Ingest_Spans(Parsed:&Value) {
 							let End = Nano(&Span["endTimeUnixNano"]);
 
 							let Row = SpanRow {
+								Attributes:Attributes.clone(),
+
+								End,
+
+								Error:Error.clone(),
+
 								Name:Span["name"]
 									.as_str()
 									.unwrap_or("span")
-									.to_string(),
-
-								Service:Name.clone(),
-
-								Trace:Trace.clone(),
-
-								Span:Span["spanId"]
-									.as_str()
-									.unwrap_or("")
 									.to_string(),
 
 								Parent:Span["parentSpanId"]
@@ -292,17 +289,20 @@ fn Ingest_Spans(Parsed:&Value) {
 									.unwrap_or("")
 									.to_string(),
 
-								Start,
+								Service:Name.clone(),
 
-								End,
+								Span:Span["spanId"]
+									.as_str()
+									.unwrap_or("")
+									.to_string(),
+
+								Start,
 
 								Status:Span["status"]["code"]
 									.as_u64()
 									.unwrap_or(0),
 
-								Error:Error.clone(),
-
-								Attributes:Attributes.clone(),
+								Trace:Trace.clone(),
 							};
 
 							let Key = match Trace.is_empty() {
@@ -371,13 +371,18 @@ fn Commands(Session:&Session) -> Vec<CommandRow> {
 		}
 
 		Out.push(CommandRow {
-			Time:Log.Time,
+			Args:Attr(&Log.Attributes, "repl.args").unwrap_or_default(),
+
+			Body:Log.Body.clone(),
 
 			Command:Command.unwrap_or_else(|| {
 				Log.Body.split_whitespace().nth(1).unwrap_or("repl").to_string()
 			}),
 
-			Args:Attr(&Log.Attributes, "repl.args").unwrap_or_default(),
+			Duration:Attr(&Log.Attributes, "repl.duration_ms")
+				.unwrap_or_default(),
+
+			Error:Attr(&Log.Attributes, "repl.error").unwrap_or_default(),
 
 			Outcome:Attr(&Log.Attributes, "repl.outcome").unwrap_or_else(
 				|| {
@@ -389,12 +394,7 @@ fn Commands(Session:&Session) -> Vec<CommandRow> {
 				},
 			),
 
-			Duration:Attr(&Log.Attributes, "repl.duration_ms")
-				.unwrap_or_default(),
-
-			Error:Attr(&Log.Attributes, "repl.error").unwrap_or_default(),
-
-			Body:Log.Body.clone(),
+			Time:Log.Time,
 		});
 	}
 

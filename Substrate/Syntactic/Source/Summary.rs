@@ -53,7 +53,7 @@ impl Type {
 
 		Bytes:usize,
 	) -> Self {
-		Self { Language:Language.to_string(), Items, Imports, Bytes }
+		Self { Bytes, Imports, Items, Language:Language.to_string() }
 	}
 
 	/// How many declarations of one kind the file contains.

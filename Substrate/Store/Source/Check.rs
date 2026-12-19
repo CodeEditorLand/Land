@@ -248,13 +248,13 @@ pub fn Derive() -> Vec<Type> {
 			Type {
 				Id:Each.Check.to_string(),
 
-				Subject:Each.Subject.to_string(),
+				Message:Each.Message.to_string(),
 
 				Reads:Each.Reads.iter().map(|One| One.to_string()).collect(),
 
 				Severity:String::from("Error"),
 
-				Message:Each.Message.to_string(),
+				Subject:Each.Subject.to_string(),
 			}
 		})
 		.collect()
@@ -279,13 +279,13 @@ fn One(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagnostic {
 	Diagnostic {
 		Check:Check.to_string(),
 
-		Subject:Subject.to_string(),
-
-		Severity:Severity.to_string(),
+		Digest:crate::Seal::Digest(&[Check, Subject, Severity, Message]),
 
 		Message:Message.to_string(),
 
-		Digest:crate::Seal::Digest(&[Check, Subject, Severity, Message]),
+		Severity:Severity.to_string(),
+
+		Subject:Subject.to_string(),
 	}
 }
 

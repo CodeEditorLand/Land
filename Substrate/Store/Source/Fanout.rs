@@ -52,7 +52,7 @@ pub fn Plan(Store:&Path, Table:&[String]) -> Result<Type, String> {
 
 	Hooks.sort();
 
-	Ok(Type { Table:Table.to_vec(), Views, Hooks })
+	Ok(Type { Hooks, Table:Table.to_vec(), Views })
 }
 
 /// Fan the last committed transaction out: `Plan` over `Last_Written`.
@@ -110,7 +110,7 @@ pub fn Changes_Of(Writes:&[String]) -> Vec<Change> {
 			})
 			|> Default);
 
-		Out.push(Change { Table, Added, Removed });
+		Out.push(Change { Added, Removed, Table });
 	}
 
 	Out

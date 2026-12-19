@@ -29,19 +29,19 @@ use Support::Scratch;
 
 fn Row(Id:&str, Element:&str, Reads:&[&str], Output:&str) -> View::Type {
 	View::Type {
-		Id:Id.to_string(),
-
-		Element:Element.to_string(),
-
-		Reads:Reads.iter().map(|Each| Each.to_string()).collect(),
-
-		Output:Output.to_string(),
+		Anonymous:false,
 
 		Derivation:"test".to_string(),
 
-		Anonymous:false,
+		Element:Element.to_string(),
+
+		Id:Id.to_string(),
 
 		Key:String::new(),
+
+		Output:Output.to_string(),
+
+		Reads:Reads.iter().map(|Each| Each.to_string()).collect(),
 	}
 }
 

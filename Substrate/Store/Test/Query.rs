@@ -42,13 +42,13 @@ fn Counted(Database:&dyn Database::DB, Input:Table::Struct) -> usize {
 
 fn Row(Element:&str, Kind:&str, Digest:&str) -> Published {
 	Published {
-		Element:Element.to_string(),
-
-		Kind:Kind.to_string(),
-
 		At:format!("Element/{Element}/Target/{Kind}"),
 
 		Digest:Digest.to_string(),
+
+		Element:Element.to_string(),
+
+		Kind:Kind.to_string(),
 
 		Variant:String::new(),
 	}

@@ -232,11 +232,11 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			}
 
 			Out.push(Type {
-				Id:format!("{}->{}", A.Id, B.Id),
 				From:A.Id.clone(),
-				To:B.Id.clone(),
+				Id:format!("{}->{}", A.Id, B.Id),
 				Kind:String::from("Order"),
 				Order:0,
+				To:B.Id.clone(),
 			});
 		}
 	}

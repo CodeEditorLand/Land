@@ -143,21 +143,21 @@ pub fn Next<'a>(
 fn Defaults_Decl() -> Vec<Type> {
 	let Row = |Id:&str, From:&str, Event:&str, To:&str, Guard:&str| {
 		let mut Each = Type {
+			Derivation:String::from("Store::Transition::Defaults"),
+
+			Digest:String::new(),
+
+			Event:String::from(Event),
+
+			From:String::from(From),
+
+			Guard:String::from(Guard),
+
 			Id:String::from(Id),
 
 			Surface:String::from("*"),
 
-			From:String::from(From),
-
-			Event:String::from(Event),
-
 			To:String::from(To),
-
-			Guard:String::from(Guard),
-
-			Derivation:String::from("Store::Transition::Defaults"),
-
-			Digest:String::new(),
 		};
 
 		Each.Digest = Digest_For(&Each);

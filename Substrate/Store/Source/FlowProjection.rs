@@ -157,11 +157,13 @@ pub fn Digest_For(Each:&Type) -> String {
 /// selection: the rails are on, the output is a token.
 fn Defaults_Decl() -> Vec<Type> {
 	let mut Row = Type {
+		Digest:String::new(),
+
 		Id:Id_Of("ControlFlow/Boot.Advance", "Desktop"),
 
-		Template:String::from("ControlFlow/Boot.Advance"),
+		Output_Digest:String::from("pending"),
 
-		Selection:String::from("Desktop"),
+		Output_Kind:String::from("Token"),
 
 		Rails:vec![
 			String::from("Rail/Capability.TauriIPC=On"),
@@ -169,13 +171,11 @@ fn Defaults_Decl() -> Vec<Type> {
 			String::from("Rail/Policy.Catch=On"),
 		],
 
-		Output_Digest:String::from("pending"),
-
-		Output_Kind:String::from("Token"),
+		Selection:String::from("Desktop"),
 
 		Status:String::from("Stale"),
 
-		Digest:String::new(),
+		Template:String::from("ControlFlow/Boot.Advance"),
 	};
 
 	Row.Digest = Digest_For(&Row);

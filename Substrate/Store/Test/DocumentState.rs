@@ -29,23 +29,23 @@ use Store::{Delta, State};
 
 fn Start() -> State::Type {
 	State::Type {
-		Family:String::from("Document"),
-
-		Id:String::from("file:///test/a.txt"),
-
-		Version:1,
-
 		ContentDigest:String::from("d0"),
 
 		Dirty:false,
 
-		Readonly:false,
+		Encoding:String::from("utf8"),
+
+		Family:String::from("Document"),
+
+		Id:String::from("file:///test/a.txt"),
+
+		LanguageId:String::from("plaintext"),
 
 		Orphaned:false,
 
-		Encoding:String::from("utf8"),
+		Readonly:false,
 
-		LanguageId:String::from("plaintext"),
+		Version:1,
 	}
 }
 
@@ -61,21 +61,21 @@ fn Step(
 	DirtyTo:bool,
 ) -> Delta::Type {
 	Delta::Type {
+		AfterDigest:String::from(After),
+
+		BeforeDigest:String::from(Before),
+
+		Changes:Vec::new(),
+
+		DirtyFrom:false,
+
+		DirtyTo,
+
 		State:Start().Key(),
 
 		VersionFrom:From,
 
 		VersionTo:To,
-
-		Changes:Vec::new(),
-
-		BeforeDigest:String::from(Before),
-
-		AfterDigest:String::from(After),
-
-		DirtyFrom:false,
-
-		DirtyTo,
 	}
 }
 

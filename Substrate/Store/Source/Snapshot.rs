@@ -98,5 +98,5 @@ fn Load_Inner(Store:&Path) -> Result<Type, String> {
 
 	let Artefacts = Ask::Row(&Read)?;
 
-	Ok(Type { Services, Claims, Artefacts })
+	Ok(Type { Artefacts, Claims, Services })
 }

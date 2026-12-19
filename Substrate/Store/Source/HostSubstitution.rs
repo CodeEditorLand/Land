@@ -157,19 +157,19 @@ pub fn Current<'a>(
 /// row is untouched, so the swap stays reversible.
 pub fn Swap(One:&Type) -> Type {
 	let mut Out = Type {
-		Id:format!("{}~rollback", One.Id),
-
 		Contract:One.Contract.clone(),
+
+		Digest:String::new(),
 
 		From:One.To.clone(),
 
-		To:One.From.clone(),
+		Id:format!("{}~rollback", One.Id),
 
 		State:String::from("Rollback"),
 
-		Verification:One.Verification.clone(),
+		To:One.From.clone(),
 
-		Digest:String::new(),
+		Verification:One.Verification.clone(),
 	};
 
 	Out.Digest = Digest_For(&Out);

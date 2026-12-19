@@ -33,12 +33,12 @@ fn Composition(
 	Roots:&[&str],
 ) -> Store::Composition::Type {
 	Store::Composition::Type {
-		Id:String::from(Id),
-
 		Capabilities:Capabilities
 			.iter()
 			.map(|Each| String::from(*Each))
 			.collect(),
+
+		Id:String::from(Id),
 
 		Roots:Roots.iter().map(|Each| String::from(*Each)).collect(),
 	}
@@ -47,17 +47,17 @@ fn Composition(
 /// One capability fixture row.
 fn Capability(Id:&str, Tree:&str) -> Store::Capability::Type {
 	Store::Capability::Type {
-		Id:String::from(Id),
-
-		Provided_By:String::from("Fixture"),
-
 		Compiled:false,
 
 		Feature:String::new(),
 
-		Tree:String::from(Tree),
+		Id:String::from(Id),
+
+		Provided_By:String::from("Fixture"),
 
 		Tokens:Vec::new(),
+
+		Tree:String::from(Tree),
 	}
 }
 
@@ -70,13 +70,13 @@ fn Wanted(
 	Forbidden:&[&str],
 ) -> Store::Constraint::Type {
 	Store::Constraint::Type {
-		Id:String::from("Active"),
+		Forbidden:Forbidden.iter().map(|Each| String::from(*Each)).collect(),
 
 		Host:String::from(Host),
 
-		Required:Required.iter().map(|Each| String::from(*Each)).collect(),
+		Id:String::from("Active"),
 
-		Forbidden:Forbidden.iter().map(|Each| String::from(*Each)).collect(),
+		Required:Required.iter().map(|Each| String::from(*Each)).collect(),
 	}
 }
 

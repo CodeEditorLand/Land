@@ -61,10 +61,10 @@ fn a_route_with_an_unknown_capability_is_refused() {
 	let mut Routes = Store::Route::Defaults();
 
 	Routes.push(Store::Route::Type {
+		Capability:String::from("NoSuch"),
 		Command:String::from("x.y"),
 		Handler:String::from("X"),
 		Owner:String::from("Mountain"),
-		Capability:String::from("NoSuch"),
 		State:String::from("Routed"),
 	});
 

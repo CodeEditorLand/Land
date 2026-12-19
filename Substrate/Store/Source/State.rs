@@ -137,21 +137,21 @@ pub fn Replay(
 
 	for Step in Steps {
 		let Delta = crate::Delta::Type {
+			AfterDigest:Step.AfterDigest.clone(),
+
+			BeforeDigest:One.ContentDigest.clone(),
+
+			Changes:Step.Changes.clone(),
+
+			DirtyFrom:One.Dirty,
+
+			DirtyTo:Step.Dirty,
+
 			State:One.Key(),
 
 			VersionFrom:One.Version,
 
 			VersionTo:Step.VersionTo,
-
-			Changes:Step.Changes.clone(),
-
-			BeforeDigest:One.ContentDigest.clone(),
-
-			AfterDigest:Step.AfterDigest.clone(),
-
-			DirtyFrom:One.Dirty,
-
-			DirtyTo:Step.Dirty,
 		};
 
 		One = Apply(&One, &Delta)?;

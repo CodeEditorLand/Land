@@ -78,17 +78,17 @@ pub fn Ingest(
 	Write(
 		Store,
 		&[Type {
-			Id:Id.to_string(),
-
-			Schema:String::from("Land.BehaviouralIR/0"),
-
-			Revision:Revision.to_string(),
-
-			Text,
+			Derivation:Derivation.to_string(),
 
 			Digest,
 
-			Derivation:Derivation.to_string(),
+			Id:Id.to_string(),
+
+			Revision:Revision.to_string(),
+
+			Schema:String::from("Land.BehaviouralIR/0"),
+
+			Text,
 		}],
 	)
 }

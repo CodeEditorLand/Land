@@ -94,10 +94,10 @@ pub fn Write_With(
 
 	{
 		let Metadata = serde_json::json!({
-			"Schema":SCHEMA,
-			"Scope":"global",
 			"Derivation":Derivation,
 			"Projection":Projection,
+			"Schema":SCHEMA,
+			"Scope":"global",
 		});
 
 		let MetadataBytes = S!(Try(serde_json::to_vec(&Metadata)))?;

@@ -30,17 +30,17 @@ use Support::Scratch;
 
 fn Rule_Row(Id:&str, Target:&str, Kind:&str, Inputs:&[&str]) -> Rule::Type {
 	let mut Each = Rule::Type {
-		Id:String::from(Id),
-
-		Target:String::from(Target),
-
-		Kind:String::from(Kind),
-
-		Inputs:Inputs.iter().map(|Each| String::from(*Each)).collect(),
-
 		Derivation:String::from("test"),
 
 		Digest:String::new(),
+
+		Id:String::from(Id),
+
+		Inputs:Inputs.iter().map(|Each| String::from(*Each)).collect(),
+
+		Kind:String::from(Kind),
+
+		Target:String::from(Target),
 	};
 
 	Each.Digest = Rule::Digest_For(&Each);
@@ -50,13 +50,13 @@ fn Rule_Row(Id:&str, Target:&str, Kind:&str, Inputs:&[&str]) -> Rule::Type {
 
 fn Rail_Row(Id:&str, State:&str) -> Rail::Type {
 	Rail::Type {
-		Id:String::from(Id),
+		Digest:String::from("seed"),
 
-		State:String::from(State),
+		Id:String::from(Id),
 
 		Seq:1,
 
-		Digest:String::from("seed"),
+		State:String::from(State),
 	}
 }
 
@@ -172,13 +172,13 @@ fn Probe_Rows_Validate_And_Round_Trip() {
 	let Each = Probe::Type {
 		Id:String::from("Boot.Advance.Sent"),
 
-		Template:String::from("ControlFlow/Boot.Advance"),
-
 		Point:String::from("sent"),
+
+		Rail:String::from("Rail/Feature/Telemetry.Marks"),
 
 		Tag:String::from("land:wb:phase:{Phase}:sent"),
 
-		Rail:String::from("Rail/Feature/Telemetry.Marks"),
+		Template:String::from("ControlFlow/Boot.Advance"),
 	};
 
 	assert!(Probe::Validate(Path::new(""), &Each).is_ok());

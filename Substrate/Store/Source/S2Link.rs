@@ -89,15 +89,15 @@ pub fn Digest_For(Each:&Type) -> String {
 /// The stored seed link: the boot program file to its control-flow template.
 fn Defaults_Decl() -> Vec<Type> {
 	let mut Row = Type {
+		Digest:String::new(),
+
 		From:String::from(
 			"Element/Rest/Configuration/Source/Rewrite/Programs/Boot/Main.ts",
 		),
 
-		To:String::from("ControlFlow/Boot.Advance"),
-
 		Kind:String::from("File"),
 
-		Digest:String::new(),
+		To:String::from("ControlFlow/Boot.Advance"),
 	};
 
 	Row.Digest = Digest_For(&Row);

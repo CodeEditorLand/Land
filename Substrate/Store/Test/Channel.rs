@@ -32,53 +32,53 @@
 
 fn Channel_Row(Id:&str, Service:&str, Target:&str) -> Store::Channel::Type {
 	Store::Channel::Type {
+		Derivation:String::from("test"),
+
 		Id:String::from(Id),
-
-		Target:String::from(Target),
-
-		Service:String::from(Service),
-
-		Module:String::from("vs/x.ts"),
 
 		Line:Some(1),
 
-		SourceSha256:None,
+		Module:String::from("vs/x.ts"),
+
+		Service:String::from(Service),
 
 		Side:String::from("both"),
 
-		Derivation:String::from("test"),
+		SourceSha256:None,
+
+		Target:String::from(Target),
 	}
 }
 
 fn Service_Row(Id:&str, Symbol:&str, Module:&str) -> Store::Service::Type {
 	Store::Service::Type {
+		Dependents:0,
+
+		Derivation:String::from("test"),
+
 		Id:String::from(Id),
+
+		Line:Some(1),
+
+		Module:String::from(Module),
+
+		Resolution:Store::Service::Resolution {
+			Evidence:String::from("createDecorator"),
+
+			Key:String::from("Id"),
+
+			Mechanism:String::from("createDecorator"),
+
+			Module:String::from("vs/instantiation.ts"),
+		},
+
+		Side:String::from("both"),
+
+		SourceSha256:None,
 
 		Symbol:String::from(Symbol),
 
 		Type:String::new(),
-
-		Module:String::from(Module),
-
-		Line:Some(1),
-
-		SourceSha256:None,
-
-		Side:String::from("both"),
-
-		Dependents:0,
-
-		Resolution:Store::Service::Resolution {
-			Mechanism:String::from("createDecorator"),
-
-			Module:String::from("vs/instantiation.ts"),
-
-			Key:String::from("Id"),
-
-			Evidence:String::from("createDecorator"),
-		},
-
-		Derivation:String::from("test"),
 	}
 }
 

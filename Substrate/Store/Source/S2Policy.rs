@@ -112,13 +112,13 @@ fn Defaults_Decl() -> Vec<Type> {
 
 	for Rail in Rails {
 		let mut Each = Type {
-			Rail:String::from(Rail),
-
 			Cell:Root.clone(),
 
-			State:String::from("On"),
-
 			Digest:String::new(),
+
+			Rail:String::from(Rail),
+
+			State:String::from("On"),
 		};
 
 		Each.Digest = Digest_For(&Each);

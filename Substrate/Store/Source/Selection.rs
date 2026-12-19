@@ -174,10 +174,10 @@ pub fn Derive(
 	}
 
 	Ok(Type {
-		Id:String::from("Active"),
-
 		Composition:Candidates[0].Id.clone(),
 
 		Host:Wanted.Host.clone(),
+
+		Id:String::from("Active"),
 	})
 }

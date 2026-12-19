@@ -112,29 +112,29 @@ pub fn Propose(
 	Gate:&str,
 ) -> Result<Type, String> {
 	let One = Type {
+		Evidence:Evidence.to_vec(),
+
+		Gate:Gate.to_string(),
+
 		Id:Id.to_string(),
 
-		Subject:Subject.to_string(),
+		Input:String::new(),
 
 		Kind:Kind.to_string(),
+
+		Output:String::new(),
 
 		Phase:String::from("review"),
 
 		Score:0,
 
-		Why:Why.to_string(),
-
-		Evidence:Evidence.to_vec(),
-
-		Gate:Gate.to_string(),
-
 		Status:String::from("Proposed"),
+
+		Subject:Subject.to_string(),
 
 		Tool:String::new(),
 
-		Input:String::new(),
-
-		Output:String::new(),
+		Why:Why.to_string(),
 	};
 
 	let mut Row = S!(Read(Store) |> Default);

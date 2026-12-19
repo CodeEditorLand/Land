@@ -337,7 +337,7 @@ pub struct Connection {
 impl Connection {
 	/// Build one connection.
 	pub fn New(From:Node, Edge:Edge, To:Node) -> Self {
-		Self { From, Edge, To }
+		Self { Edge, From, To }
 	}
 
 	/// The canonical key used for ordering and hashing.
@@ -540,7 +540,7 @@ impl Connective {
 
 		let Digest = Digest_Of(&Text);
 
-		Ok(Self { Nodes, Connections, Digest })
+		Ok(Self { Connections, Digest, Nodes })
 	}
 
 	/// Parse canonical graph text back into a folded graph.
@@ -758,7 +758,7 @@ pub struct Port {
 impl Port {
 	/// Build a typed port.
 	pub fn New(Name:&str, Direction:Port_Direction, Kind:Port_Kind) -> Self {
-		Self { Name:Name.to_string(), Direction, Kind }
+		Self { Direction, Kind, Name:Name.to_string() }
 	}
 
 	/// Check that the port is named and free of control characters.
@@ -982,15 +982,15 @@ impl Cell {
 	/// Build an empty cell with only an identity.
 	pub fn Empty(Id:&str) -> Self {
 		Self {
-			Id:Id.to_string(),
-
-			Ports:Vec::new(),
-
 			Attributes:Vec::new(),
+
+			Bitstream:String::new(),
 
 			Body:String::new(),
 
-			Bitstream:String::new(),
+			Id:Id.to_string(),
+
+			Ports:Vec::new(),
 		}
 	}
 
@@ -1010,7 +1010,7 @@ impl Cell {
 
 		Attributes.sort();
 
-		Self { Id, Ports, Attributes, Body, Bitstream }
+		Self { Attributes, Bitstream, Body, Id, Ports }
 	}
 
 	/// The cell's port by name, if present.

@@ -239,27 +239,27 @@ fn Defaults_Decl() -> Vec<Type> {
 
 	           Owner:&str| {
 		let mut Each = Type {
-			Id:Id_Of(Plane, Channel, Method),
-
-			Plane:String::from(Plane),
-
 			Channel:String::from(Channel),
 
-			Method:String::from(Method),
+			Checks:Vec::new(),
+
+			Digest:String::new(),
+
+			Handler:String::from(Handler),
+
+			Id:Id_Of(Plane, Channel, Method),
 
 			Kind:String::from(Kind),
 
-			Handler:String::from(Handler),
+			Method:String::from(Method),
 
 			Mock:String::from(Mock),
 
 			Owner:String::from(Owner),
 
+			Plane:String::from(Plane),
+
 			State:String::from("Active"),
-
-			Checks:Vec::new(),
-
-			Digest:String::new(),
 		};
 
 		Each.Digest = Digest_For(&Each);

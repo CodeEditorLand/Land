@@ -212,7 +212,7 @@ pub struct Cue {
 impl Cue {
 	/// Build a cue for one machine.
 	pub fn New(Name:&str, Machine:Machine) -> Self {
-		Self { Name:Name.to_string(), Machine }
+		Self { Machine, Name:Name.to_string() }
 	}
 
 	/// Check that the cue is named without key delimiters.
@@ -261,7 +261,7 @@ pub struct Guard {
 impl Guard {
 	/// Build a guard decision.
 	pub fn New(Name:&str, Allow:bool) -> Self {
-		Self { Name:Name.to_string(), Allow }
+		Self { Allow, Name:Name.to_string() }
 	}
 
 	/// Check that the guard is named without key delimiters.
@@ -334,7 +334,7 @@ impl Activation {
 			false => Reason::Blocked,
 		};
 
-		Self { Cue, Guard, State, Reason }
+		Self { Cue, Guard, Reason, State }
 	}
 
 	/// Transition to a new state, refusing an illegal edge.
@@ -421,9 +421,9 @@ impl Activation {
 
 			Guard:Guard::New(Guard_Name, Allow),
 
-			State,
-
 			Reason,
+
+			State,
 		};
 
 		Out.Check().ok()?;
@@ -433,7 +433,7 @@ impl Activation {
 
 	/// Build an activation from its four parts.
 	pub fn New_With(Cue:Cue, Guard:Guard, State:State, Reason:Reason) -> Self {
-		Self { Cue, Guard, State, Reason }
+		Self { Cue, Guard, Reason, State }
 	}
 
 	/// The activation's stable digest over its text form.
@@ -559,7 +559,7 @@ pub struct Receipt {
 impl Receipt {
 	/// Build a receipt.
 	pub fn New(Invocation:Invocation, Outcome:Outcome, Evidence:&str) -> Self {
-		Self { Invocation, Outcome, Evidence:Evidence.to_string() }
+		Self { Evidence:Evidence.to_string(), Invocation, Outcome }
 	}
 
 	/// Whether the invocation succeeded.

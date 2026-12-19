@@ -107,9 +107,24 @@ pub fn Digest_For(Each:&Type) -> String {
 /// the fallback probe, with their rail ports.
 fn Defaults_Decl() -> Vec<Type> {
 	let mut Row = Type {
+		Args:vec![String::from("Phase")],
+
+		Digest:String::new(),
+
 		Id:String::from("ControlFlow/Boot.Advance"),
 
 		Kind:String::from("Sequence"),
+
+		Ports:vec![
+			String::from("Rail/Capability.TauriIPC"),
+			String::from("Rail/Feature.Telemetry.Marks"),
+			String::from("Rail/Policy.Catch"),
+		],
+
+		Site:String::from(
+			"Element/Rest/Configuration/Source/Rewrite/Programs/Boot/Main.ts:\
+			 29",
+		),
 
 		Steps:vec![
 			String::from("Probe(land:wb:phase:{Phase}:sent)"),
@@ -118,21 +133,6 @@ fn Defaults_Decl() -> Vec<Type> {
 			),
 			String::from("Probe(land:wb:phase:{Phase}:threw)"),
 		],
-
-		Ports:vec![
-			String::from("Rail/Capability.TauriIPC"),
-			String::from("Rail/Feature.Telemetry.Marks"),
-			String::from("Rail/Policy.Catch"),
-		],
-
-		Args:vec![String::from("Phase")],
-
-		Site:String::from(
-			"Element/Rest/Configuration/Source/Rewrite/Programs/Boot/Main.ts:\
-			 29",
-		),
-
-		Digest:String::new(),
 	};
 
 	Row.Digest = Digest_For(&Row);

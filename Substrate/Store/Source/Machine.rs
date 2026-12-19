@@ -137,15 +137,15 @@ fn Defaults_Decl() -> Vec<Type> {
 	Row.iter()
 		.map(|(Machine, From, Event, To, Guard)| {
 			Type {
-				Machine:Machine.to_string(),
+				Event:Event.to_string(),
 
 				From:From.to_string(),
 
-				Event:Event.to_string(),
+				Guard:Guard.to_string(),
+
+				Machine:Machine.to_string(),
 
 				To:To.to_string(),
-
-				Guard:Guard.to_string(),
 			}
 		})
 		.collect()

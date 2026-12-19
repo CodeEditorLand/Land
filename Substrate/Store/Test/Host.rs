@@ -29,24 +29,24 @@ use Support::Fixture;
 /// One host row.
 fn Host(Id:&str, Root:&str, FrontendDist:&str) -> Store::Host::Type {
 	Store::Host::Type {
+		FrontendDist:String::from(FrontendDist),
+
 		Id:String::from(Id),
 
 		Root:String::from(Root),
-
-		FrontendDist:String::from(FrontendDist),
 	}
 }
 
 /// One host entry row.
 fn Entry(Host:&str, From:&str, To:&str, Mode:&str) -> Store::HostEntry::Type {
 	Store::HostEntry::Type {
-		Host:String::from(Host),
-
 		From:String::from(From),
 
-		To:String::from(To),
+		Host:String::from(Host),
 
 		Mode:String::from(Mode),
+
+		To:String::from(To),
 	}
 }
 

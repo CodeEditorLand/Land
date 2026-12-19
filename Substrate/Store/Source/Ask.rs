@@ -77,13 +77,13 @@ pub fn Row(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 		}
 
 		Ok(Published {
-			Element,
-
-			Kind:Field("Kind"),
-
 			At:Field("At"),
 
 			Digest:Field("Digest"),
+
+			Element,
+
+			Kind:Field("Kind"),
 
 			Variant:Field("Variant"),
 		})

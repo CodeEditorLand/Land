@@ -67,21 +67,21 @@ impl Record {
 		Output:&str,
 	) -> Self {
 		Self {
-			Word,
-
-			Shape:Shape.to_string(),
+			Here:Here.to_string(),
 
 			ID,
 
-			Here:Here.to_string(),
-
-			There:There.to_string(),
+			Input:Input.to_string(),
 
 			Origin:Origin.to_string(),
 
-			Input:Input.to_string(),
-
 			Output:Output.to_string(),
+
+			Shape:Shape.to_string(),
+
+			There:There.to_string(),
+
+			Word,
 		}
 	}
 

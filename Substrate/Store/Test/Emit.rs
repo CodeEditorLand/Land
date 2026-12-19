@@ -42,29 +42,29 @@ fn Capability_Row(
 	Tree:&str,
 ) -> Capability {
 	Capability {
-		Id:String::from(Id),
-
-		Provided_By:String::from("Store"),
-
 		Compiled,
 
 		Feature:String::from(Feature),
 
-		Tree:String::from(Tree),
+		Id:String::from(Id),
+
+		Provided_By:String::from("Store"),
 
 		Tokens:vec![String::from("token")],
+
+		Tree:String::from(Tree),
 	}
 }
 
 fn Rail_Row(Id:&str, State:&str) -> Rail {
 	Rail {
-		Id:String::from(Id),
+		Digest:String::from("digest"),
 
-		State:String::from(State),
+		Id:String::from(Id),
 
 		Seq:1,
 
-		Digest:String::from("digest"),
+		State:String::from(State),
 	}
 }
 
@@ -78,22 +78,22 @@ fn Subscription_Row(
 	Detail:&str,
 ) -> Subscription {
 	Subscription {
-		Id:String::from(Id),
-
-		Rail:String::from(Rail),
-
 		Consumer:String::from(Consumer),
 
 		Detail:String::from(Detail),
+
+		Id:String::from(Id),
+
+		Rail:String::from(Rail),
 	}
 }
 
 #[test]
 fn cfg_flags_checks_compiled_capabilities_and_enables_provided_ones() {
 	let Composition = Composition {
-		Id:String::from("Test"),
-
 		Capabilities:vec![String::from("Alpha")],
+
+		Id:String::from("Test"),
 
 		Roots:vec![String::from("delta_tree")],
 	};
@@ -135,9 +135,9 @@ fn cfg_flags_checks_compiled_capabilities_and_enables_provided_ones() {
 #[test]
 fn cfg_flags_are_empty_without_compiled_capabilities() {
 	let Composition = Composition {
-		Id:String::from("Empty"),
-
 		Capabilities:Vec::new(),
+
+		Id:String::from("Empty"),
 
 		Roots:Vec::new(),
 	};

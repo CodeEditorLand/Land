@@ -254,18 +254,18 @@ fn Row(
 	Cleanup:&[&str],
 ) -> Type {
 	Type {
-		Id:String::from(Id),
-
-		Owner:String::from(Owner),
-
-		Kind:String::from(Kind),
-
-		Trigger:String::from(Trigger),
+		Cleanup:Cleanup.iter().map(|Each| Each.to_string()).collect(),
 
 		Code:String::from(Code),
 
-		Cleanup:Cleanup.iter().map(|Each| Each.to_string()).collect(),
-
 		Gate:String::from("cargo test -p Build"),
+
+		Id:String::from(Id),
+
+		Kind:String::from(Kind),
+
+		Owner:String::from(Owner),
+
+		Trigger:String::from(Trigger),
 	}
 }

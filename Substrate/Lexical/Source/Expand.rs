@@ -262,7 +262,7 @@ fn Parse_Steps(Steps:&[Piece]) -> Result<Vec<Step>, String> {
 			}
 		}
 
-		Output.push(Step { Name, Span, Argument });
+		Output.push(Step { Argument, Name, Span });
 
 		let Is_Bar = Cursor.Peek_Text("|")
 			&& matches!(

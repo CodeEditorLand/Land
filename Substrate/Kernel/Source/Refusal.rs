@@ -57,7 +57,7 @@ pub struct Refusal {
 impl Refusal {
 	/// Build one refusal.
 	pub fn New(Kind:Kind, Detail:impl Into<String>) -> Self {
-		Self { Kind, Detail:Detail.into() }
+		Self { Detail:Detail.into(), Kind }
 	}
 
 	/// Whether the detail is empty.

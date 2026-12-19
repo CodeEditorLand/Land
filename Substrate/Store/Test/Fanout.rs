@@ -34,13 +34,13 @@ fn a_write_set_fans_out_to_views_and_hooks() {
 	View::Write(
 		&At,
 		&[View::Type {
-			Id:"Store/HostEntries".to_string(),
-			Element:"Store".to_string(),
-			Reads:vec!["Host_Entry".to_string()],
-			Output:"HostEntries.md".to_string(),
-			Derivation:"test".to_string(),
 			Anonymous:false,
+			Derivation:"test".to_string(),
+			Element:"Store".to_string(),
+			Id:"Store/HostEntries".to_string(),
 			Key:String::new(),
+			Output:"HostEntries.md".to_string(),
+			Reads:vec!["Host_Entry".to_string()],
 		}],
 	)
 	.expect("write view");
@@ -48,13 +48,13 @@ fn a_write_set_fans_out_to_views_and_hooks() {
 	Hook::Write(
 		&At,
 		&[Hook::Type {
+			Event:"Write".to_string(),
 			Id:"Store/Host_Entry/Keys".to_string(),
 			Module:"Store".to_string(),
-			Table:"Host_Entry".to_string(),
-			Phase:"After".to_string(),
-			Event:"Write".to_string(),
-			Reducer:"Key::Collect".to_string(),
 			Order:1,
+			Phase:"After".to_string(),
+			Reducer:"Key::Collect".to_string(),
+			Table:"Host_Entry".to_string(),
 		}],
 	)
 	.expect("write hook");
@@ -79,10 +79,10 @@ fn last_written_reads_the_commitlog_write_set() {
 	Store::HostEntry::Write(
 		&At,
 		&[Store::HostEntry::Type {
-			Host:"Tauri".to_string(),
 			From:"a".to_string(),
-			To:"b".to_string(),
+			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),
+			To:"b".to_string(),
 		}],
 	)
 	.expect("write host entry");

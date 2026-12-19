@@ -179,10 +179,10 @@ pub fn Deltas(Store:&std::path::Path, After:u64) -> Result<Vec<Delta>, String> {
 			Deletes.sort();
 
 			Out.push(Delta {
-				Seq:Row.Seq,
-				Listener:Each.Id.clone(),
-				Inserts,
 				Deletes,
+				Inserts,
+				Listener:Each.Id.clone(),
+				Seq:Row.Seq,
 			});
 		}
 	}
@@ -214,8 +214,8 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		Out.push(Type {
 			Id,
 			Table:Table.clone(),
-			Where:String::new(),
 			View:Each.Output.clone(),
+			Where:String::new(),
 		});
 	}
 
@@ -249,7 +249,7 @@ pub fn Batch(Store:&std::path::Path, After:u64) -> Result<Vec<Update>, String> {
 
 		Hit.sort();
 
-		Out.push(Update { Seq:Step.Seq, Reducer:Step.Reducer, Listeners:Hit });
+		Out.push(Update { Listeners:Hit, Reducer:Step.Reducer, Seq:Step.Seq });
 	}
 
 	Ok(Out)

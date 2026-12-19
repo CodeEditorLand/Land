@@ -68,13 +68,13 @@ Family! {
 fn Defaults_Decl() -> Vec<Type> {
 	let Row = |Host:&str, From:&str, To:&str, Mode:&str| {
 		Type {
-			Host:String::from(Host),
-
 			From:String::from(From),
 
-			To:String::from(To),
+			Host:String::from(Host),
 
 			Mode:String::from(Mode),
+
+			To:String::from(To),
 		}
 	};
 

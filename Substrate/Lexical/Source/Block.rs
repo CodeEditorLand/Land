@@ -101,7 +101,7 @@ pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
 		Entry.push(Declaration_Fn(&mut Cursor)?);
 	}
 
-	Ok(Block { Local, Name, Entry })
+	Ok(Block { Entry, Local, Name })
 }
 
 /// Parse one `atom` or `shape` declaration.
@@ -183,7 +183,7 @@ fn Declaration_Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
 		return Err(format!("expected `;` after `{Name}`"));
 	}
 
-	Ok(Declaration { Is_Atom, Name, Parameter, Body })
+	Ok(Declaration { Body, Is_Atom, Name, Parameter })
 }
 
 /// Parse a comma-separated parameter identifier list.
@@ -245,7 +245,7 @@ fn Pipe(Cursor:&mut Cursor::Struct) -> Result<Vec<Step>, String> {
 			}
 		}
 
-		Output.push(Step { Name, Argument });
+		Output.push(Step { Argument, Name });
 
 		let Is_Bar = Cursor.Peek_Text("|")
 			&& matches!(Cursor.Peek_N(1), Some(Piece::Leaf(Leaf)) if Leaf.Text == ">");

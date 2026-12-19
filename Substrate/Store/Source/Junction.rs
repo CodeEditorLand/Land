@@ -173,17 +173,17 @@ fn Resolve(
 
 	           Why:Option<String>| {
 		Junction {
-			From:Need.From.to_string(),
-
-			Kind:Need.Kind.to_string(),
-
-			Variant:Need.Variant.to_string(),
-
 			At,
 
 			Digest,
 
+			From:Need.From.to_string(),
+
+			Kind:Need.Kind.to_string(),
+
 			State,
+
+			Variant:Need.Variant.to_string(),
 
 			Why,
 		}

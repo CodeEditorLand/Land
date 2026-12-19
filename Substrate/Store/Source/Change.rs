@@ -109,19 +109,19 @@ pub fn Landed(
 	Write(
 		Store,
 		&[Type {
-			Path:Path.to_string(),
+			After,
+
+			At:At.to_string(),
 
 			Before:Before.to_string(),
 
-			After,
+			Gate:Gate.to_string(),
+
+			Path:Path.to_string(),
 
 			Predicate:Predicate.to_string(),
 
-			Gate:Gate.to_string(),
-
 			Verdict:Verdict.to_string(),
-
-			At:At.to_string(),
 		}],
 	)
 }

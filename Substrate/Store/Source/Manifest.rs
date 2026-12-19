@@ -104,7 +104,7 @@ pub fn Derive(
 
 	Forbidden.dedup();
 
-	Type { Composition:Composition.Id.clone(), Included, Forbidden }
+	Type { Composition:Composition.Id.clone(), Forbidden, Included }
 }
 
 /// Measure a binary against forbidden tokens (plain Rust byte scan, no tool).
@@ -212,9 +212,9 @@ pub fn Verify(
 	}
 
 	Ok(Report {
-		Composition:Manifest.Composition.clone(),
-
 		Binary_Bytes:Bytes.len() as u64,
+
+		Composition:Manifest.Composition.clone(),
 
 		Forbidden_Hits,
 
@@ -293,5 +293,5 @@ pub fn Derive_From_Rails(
 
 	Forbidden.dedup();
 
-	Type { Composition:Composition.Id.clone(), Included, Forbidden }
+	Type { Composition:Composition.Id.clone(), Forbidden, Included }
 }

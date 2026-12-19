@@ -31,35 +31,35 @@ use Support::Fixture;
 /// One service row: the same id and symbol, declared in a given module.
 fn Row(Id:&str, Symbol:&str, Module:&str) -> Store::Service::Type {
 	Store::Service::Type {
+		Dependents:0,
+
+		Derivation:String::from("test"),
+
 		Id:String::from(Id),
-
-		Symbol:String::from(Symbol),
-
-		Type:String::new(),
-
-		Module:String::from(Module),
 
 		Line:Some(1),
 
-		SourceSha256:None,
-
-		Side:String::from("both"),
-
-		Dependents:0,
+		Module:String::from(Module),
 
 		Resolution:Store::Service::Resolution {
+			Evidence:String::from("createDecorator('...')"),
+
+			Key:String::from("Id"),
+
 			Mechanism:String::from("createDecorator"),
 
 			Module:String::from(
 				"vs/platform/instantiation/common/instantiation.ts",
 			),
-
-			Key:String::from("Id"),
-
-			Evidence:String::from("createDecorator('...')"),
 		},
 
-		Derivation:String::from("test"),
+		Side:String::from("both"),
+
+		SourceSha256:None,
+
+		Symbol:String::from(Symbol),
+
+		Type:String::new(),
 	}
 }
 
@@ -161,27 +161,27 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 	Store::Schema::Write(
 		&Store,
 		&[Store::Schema::Type {
+			Derivation:String::from("test"),
+
+			Extends:Vec::new(),
+
+			Holes:Vec::new(),
+
 			Id:format!("{Module}#AgentHostStateManager"),
 
 			Kind:String::from("class"),
 
-			Name:String::from("AgentHostStateManager"),
-
-			Module:String::from(Module),
-
 			Line:Some(375),
-
-			SourceSha256:None,
-
-			Side:String::from("node"),
-
-			Extends:Vec::new(),
 
 			Members:Vec::new(),
 
-			Holes:Vec::new(),
+			Module:String::from(Module),
 
-			Derivation:String::from("test"),
+			Name:String::from("AgentHostStateManager"),
+
+			Side:String::from("node"),
+
+			SourceSha256:None,
 		}],
 	)
 	.expect("writes schemas");
@@ -217,30 +217,30 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 	Store::Schema::Write(
 		&Store,
 		&[Store::Schema::Type {
+			Derivation:String::from("test"),
+
+			Extends:Vec::new(),
+
+			Holes:Vec::new(),
+
 			Id:format!("{Other}#ICustomizationMarketplaceService"),
 
 			Kind:String::from("interface"),
 
-			Name:String::from("ICustomizationMarketplaceService"),
+			Line:Some(1),
+
+			Members:Vec::new(),
 
 			Module:String::from(
 				"vs/platform/customizationMarketplace/common/\
 				 customizationMarketplaceService.ts",
 			),
 
-			Line:Some(1),
-
-			SourceSha256:None,
+			Name:String::from("ICustomizationMarketplaceService"),
 
 			Side:String::from("both"),
 
-			Extends:Vec::new(),
-
-			Members:Vec::new(),
-
-			Holes:Vec::new(),
-
-			Derivation:String::from("test"),
+			SourceSha256:None,
 		}],
 	)
 	.expect("writes the schema");

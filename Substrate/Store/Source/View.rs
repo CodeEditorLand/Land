@@ -148,9 +148,9 @@ fn Snapshot_Of(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
 		.join("\n");
 
 	Ok(Snapshot {
+		Digest:crate::Model::Digest_Of(&Joined),
 		Id:Each.Id.clone(),
 		Reads,
-		Digest:crate::Model::Digest_Of(&Joined),
 	})
 }
 
@@ -169,13 +169,13 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 
 		Out.push(Type {
-			Id:format!("Store/{}", Each.Title),
-			Element:String::from("Store"),
-			Reads:vec![Each.Name.to_string()],
-			Output:format!("{}.md", Each.Title),
-			Derivation:String::from("Store::Model"),
 			Anonymous:true,
+			Derivation:String::from("Store::Model"),
+			Element:String::from("Store"),
+			Id:format!("Store/{}", Each.Title),
 			Key:String::new(),
+			Output:format!("{}.md", Each.Title),
+			Reads:vec![Each.Name.to_string()],
 		});
 	}
 

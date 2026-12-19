@@ -39,21 +39,21 @@ fn Row(
 	Value:&str,
 ) -> Freeze::Type {
 	let mut Each = Freeze::Type {
+		Derivation:"platform.ts".to_string(),
+
+		Digest:String::new(),
+
 		Id:format!("{Variant}/{Kind}/{Target}/{Key}"),
 
-		Variant:Variant.to_string(),
+		Key:Key.to_string(),
 
 		Kind:Kind.to_string(),
 
 		Target:Target.to_string(),
 
-		Key:Key.to_string(),
-
 		Value:Value.to_string(),
 
-		Digest:String::new(),
-
-		Derivation:"platform.ts".to_string(),
+		Variant:Variant.to_string(),
 	};
 
 	Each.Digest = Freeze::Digest_For(&Each);
@@ -125,15 +125,15 @@ fn a_lock_pins_the_variant_freeze_set() {
 	assert_eq!(Rows.len(), 2);
 
 	let Lock_Row = Lock::Type {
-		Id:"macos-arm64-desktop/Release".to_string(),
-
-		Variant:"macos-arm64-desktop".to_string(),
-
 		Count:Rows.len() as u32,
+
+		Derivation:"Maintain".to_string(),
 
 		Digest:Freeze::Set_Digest(&Rows),
 
-		Derivation:"Maintain".to_string(),
+		Id:"macos-arm64-desktop/Release".to_string(),
+
+		Variant:"macos-arm64-desktop".to_string(),
 	};
 
 	Lock::Write(&At, &[Lock_Row.clone()]).expect("write lock");
@@ -169,11 +169,11 @@ fn a_lock_in_the_same_transaction_sees_uncommitted_freezes() {
 		Lock::Write(
 			&At,
 			&[Lock::Type {
+				Count,
+				Derivation:"test".to_string(),
+				Digest,
 				Id:"macos-arm64-desktop/Current".to_string(),
 				Variant:"macos-arm64-desktop".to_string(),
-				Count,
-				Digest,
-				Derivation:"test".to_string(),
 			}],
 		)?;
 
@@ -206,11 +206,11 @@ fn lock_verify_detects_a_changed_freeze() {
 	Lock::Write(
 		&At,
 		&[Lock::Type {
+			Count:Rows.len() as u32,
+			Derivation:"test".to_string(),
+			Digest:Freeze::Set_Digest(&Rows),
 			Id:"macos-arm64-desktop/Current".to_string(),
 			Variant:"macos-arm64-desktop".to_string(),
-			Count:Rows.len() as u32,
-			Digest:Freeze::Set_Digest(&Rows),
-			Derivation:"test".to_string(),
 		}],
 	)
 	.expect("write lock");
@@ -252,9 +252,9 @@ fn derive_reads_the_product_descriptor_and_overlays_env() {
 
 			Profiles:vec!["test".to_string()],
 
-			Value:Value.to_string(),
-
 			Reader:"test".to_string(),
+
+			Value:Value.to_string(),
 
 			Verdict:"Read".to_string(),
 		}

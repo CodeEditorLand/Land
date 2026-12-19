@@ -78,7 +78,7 @@ pub struct Entry {
 impl Entry {
 	/// Build one entry from a word and borrowed fields.
 	pub fn New(Word:Word, Field:&[&str]) -> Self {
-		Self { Word, Field:Field.iter().map(|Each| Each.to_string()).collect() }
+		Self { Field:Field.iter().map(|Each| Each.to_string()).collect(), Word }
 	}
 
 	/// Render the entry on the shared tab grammar.
@@ -134,7 +134,7 @@ impl Ring {
 	pub fn New(Capacity:usize) -> Self {
 		let Capacity = Capacity.max(1);
 
-		Self { Capacity, Entries:VecDeque::with_capacity(Capacity), Dropped:0 }
+		Self { Capacity, Dropped:0, Entries:VecDeque::with_capacity(Capacity) }
 	}
 
 	/// Push one record, dropping the oldest when full.
@@ -212,7 +212,7 @@ pub struct Span {
 impl Span {
 	/// Build a span from caller-supplied ticks.
 	pub fn New(Name:&str, Start:u64, End:u64) -> Self {
-		Self { Name:Name.to_string(), Start, End, Field:Vec::new() }
+		Self { End, Field:Vec::new(), Name:Name.to_string(), Start }
 	}
 
 	/// Duration in caller ticks, or zero when the span is not closed.

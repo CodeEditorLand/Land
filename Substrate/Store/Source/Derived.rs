@@ -96,13 +96,13 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 			];
 
 			Ok(Value {
-				Digest:crate::Model::Digest_Of(&Text),
+				By:String::from("Rail::Reduce"),
 
-				Text,
+				Digest:crate::Model::Digest_Of(&Text),
 
 				Inputs,
 
-				By:String::from("Rail::Reduce"),
+				Text,
 			})
 		},
 
@@ -132,13 +132,13 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 			)];
 
 			Ok(Value {
-				Digest:crate::Model::Digest_Of(&Text),
+				By:String::from("Position::Derive"),
 
-				Text,
+				Digest:crate::Model::Digest_Of(&Text),
 
 				Inputs,
 
-				By:String::from("Position::Derive"),
+				Text,
 			})
 		},
 
@@ -190,13 +190,13 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 			];
 
 			Ok(Value {
-				Digest:crate::Model::Digest_Of(&Text),
+				By:String::from("Manifest::Derive_From_Rails"),
 
-				Text,
+				Digest:crate::Model::Digest_Of(&Text),
 
 				Inputs,
 
-				By:String::from("Manifest::Derive_From_Rails"),
+				Text,
 			})
 		},
 
@@ -233,13 +233,13 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 			];
 
 			Ok(Value {
-				Digest:crate::Model::Digest_Of(&Text),
+				By:String::from("Feature::Derive"),
 
-				Text,
+				Digest:crate::Model::Digest_Of(&Text),
 
 				Inputs,
 
-				By:String::from("Feature::Derive"),
+				Text,
 			})
 		},
 

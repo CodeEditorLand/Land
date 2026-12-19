@@ -420,21 +420,21 @@ fn admission_requires_provenance() {
 #[test]
 fn the_adapter_refuses_machine_paths() {
 	let Good = Store::Adapter::Type {
-		Id:String::from("Maintain"),
-
-		Element:String::from("Maintain"),
-
-		Root:String::from("Element/Maintain"),
-
-		Phases:vec![String::from("derive"), String::from("gate")],
+		Apply:String::from("apply"),
 
 		Derive:String::from("derive"),
 
+		Element:String::from("Maintain"),
+
 		Gate:String::from("gate"),
+
+		Id:String::from("Maintain"),
 
 		Metric:String::from("metric"),
 
-		Apply:String::from("apply"),
+		Phases:vec![String::from("derive"), String::from("gate")],
+
+		Root:String::from("Element/Maintain"),
 	};
 
 	assert!(
@@ -518,9 +518,9 @@ fn the_closure_refuses_unknown_roots() {
 	);
 
 	let Unknown = Store::Composition::Type {
-		Id:String::from("Unknown"),
-
 		Capabilities:Vec::new(),
+
+		Id:String::from("Unknown"),
 
 		Roots:vec![String::from("nope")],
 	};
@@ -543,17 +543,17 @@ fn the_closure_refuses_unknown_roots() {
 	));
 
 	let Treeless = Store::Capability::Type {
-		Id:String::from("Treeless"),
-
-		Provided_By:String::from("Store"),
-
 		Compiled:false,
 
 		Feature:String::from("treeless"),
 
-		Tree:String::new(),
+		Id:String::from("Treeless"),
+
+		Provided_By:String::from("Store"),
 
 		Tokens:Vec::new(),
+
+		Tree:String::new(),
 	};
 
 	assert!(
@@ -575,35 +575,35 @@ fn the_tree_groups_modules_and_folds_contributions() {
 
 	let Row = |Id:&str, Symbol:&str, Module:&str| {
 		Store::Service::Type {
+			Dependents:0,
+
+			Derivation:String::from("test"),
+
 			Id:String::from(Id),
-
-			Symbol:String::from(Symbol),
-
-			Type:String::new(),
-
-			Module:String::from(Module),
 
 			Line:Some(1),
 
-			SourceSha256:None,
-
-			Side:String::from("both"),
-
-			Dependents:0,
+			Module:String::from(Module),
 
 			Resolution:Store::Service::Resolution {
+				Evidence:String::from("createDecorator('...')"),
+
+				Key:String::from("Id"),
+
 				Mechanism:String::from("createDecorator"),
 
 				Module:String::from(
 					"vs/platform/instantiation/common/instantiation.ts",
 				),
-
-				Key:String::from("Id"),
-
-				Evidence:String::from("createDecorator('...')"),
 			},
 
-			Derivation:String::from("test"),
+			Side:String::from("both"),
+
+			SourceSha256:None,
+
+			Symbol:String::from(Symbol),
+
+			Type:String::new(),
 		}
 	};
 
@@ -672,11 +672,11 @@ fn the_lifecycle_survives_odd_ports() {
 		vec![String::from("a"), String::from("a")],
 	] {
 		let Port = Store::Port::Type {
-			Id:String::from("P"),
+			Contract:String::from("c"),
 
 			Hooks,
 
-			Contract:String::from("c"),
+			Id:String::from("P"),
 
 			Lifecycle:String::from("P"),
 		};
@@ -685,11 +685,11 @@ fn the_lifecycle_survives_odd_ports() {
 	}
 
 	let Empty = Store::Port::Type {
-		Id:String::from("P"),
+		Contract:String::from("c"),
 
 		Hooks:Vec::new(),
 
-		Contract:String::from("c"),
+		Id:String::from("P"),
 
 		Lifecycle:String::from("P"),
 	};
@@ -697,11 +697,11 @@ fn the_lifecycle_survives_odd_ports() {
 	assert!(Store::Port::Lifecycle(&Empty).is_empty(), "no hooks, no machine");
 
 	let Duplicate = Store::Port::Type {
-		Id:String::from("D"),
+		Contract:String::from("c"),
 
 		Hooks:vec![String::from("begin"), String::from("begin")],
 
-		Contract:String::from("c"),
+		Id:String::from("D"),
 
 		Lifecycle:String::from("D"),
 	};
@@ -712,11 +712,11 @@ fn the_lifecycle_survives_odd_ports() {
 	);
 
 	let Blank = Store::Port::Type {
-		Id:String::from("B"),
+		Contract:String::from("c"),
 
 		Hooks:vec![String::from("")],
 
-		Contract:String::from("c"),
+		Id:String::from("B"),
 
 		Lifecycle:String::from("B"),
 	};

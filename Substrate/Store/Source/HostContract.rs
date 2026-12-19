@@ -133,13 +133,13 @@ fn Defaults_Decl() -> Vec<Type> {
 		Ports.iter().map(|Each| String::from(*Each)).collect();
 
 	let mut Row = Type {
+		Digest:String::new(),
+
 		Id:String::from("Host/Contract"),
 
 		Operations,
 
 		Version:String::from("1"),
-
-		Digest:String::new(),
 	};
 
 	Row.Digest = Digest_For(&Row);

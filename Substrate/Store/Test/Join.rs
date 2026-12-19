@@ -25,22 +25,28 @@ use Store::{Command, Proxy, Route, Schema, Service};
 #[test]
 fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 	let Proxy = Proxy::Type {
+		Derivation:String::from("oxc:proxy"),
+
 		Id:String::from("MainThreadStatusbar"),
 
 		Interface:String::from("IStatusbar"),
 
-		Module:String::from("src/vs/workbench/api/common/extHostStatusbar.ts"),
-
 		Line:Some(12),
 
-		SourceSha256:None,
+		Module:String::from("src/vs/workbench/api/common/extHostStatusbar.ts"),
 
 		Side:String::from("browser"),
 
-		Derivation:String::from("oxc:proxy"),
+		SourceSha256:None,
 	};
 
 	let Schema = Schema::Type {
+		Derivation:String::from("oxc:schema"),
+
+		Extends:Vec::new(),
+
+		Holes:Vec::new(),
+
 		Id:String::from(
 			"src/vs/workbench/services/statusbar/common/statusbar.ts#\
 			 IStatusbar",
@@ -48,19 +54,7 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 
 		Kind:String::from("interface"),
 
-		Name:String::from("IStatusbar"),
-
-		Module:String::from(
-			"src/vs/workbench/services/statusbar/common/statusbar.ts",
-		),
-
 		Line:Some(4),
-
-		SourceSha256:None,
-
-		Side:String::from("browser"),
-
-		Extends:Vec::new(),
 
 		Members:vec![
 			Schema::Member {
@@ -81,9 +75,15 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 			},
 		],
 
-		Holes:Vec::new(),
+		Module:String::from(
+			"src/vs/workbench/services/statusbar/common/statusbar.ts",
+		),
 
-		Derivation:String::from("oxc:schema"),
+		Name:String::from("IStatusbar"),
+
+		Side:String::from("browser"),
+
+		SourceSha256:None,
 	};
 
 	let Rows = Store::Join::Proxy_Methods(&[Proxy], &[Schema]);
@@ -107,19 +107,19 @@ fn Command_Routes_Join_Routes_To_Their_Command_Source() {
 	let Routes = Route::Defaults();
 
 	let Command = Command::Type {
+		Derivation:String::from("oxc:command"),
+
 		Id:String::from("workbench.action.files.openFile"),
+
+		Line:Some(40),
 
 		Module:String::from(
 			"src/vs/workbench/browser/actions/workspaceActions.ts",
 		),
 
-		Line:Some(40),
-
-		SourceSha256:None,
-
 		Side:String::from("browser"),
 
-		Derivation:String::from("oxc:command"),
+		SourceSha256:None,
 	};
 
 	let Rows = Store::Join::Command_Routes(&Routes, &[Command]);
@@ -157,27 +157,27 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 		let Method = String::from(Method);
 
 		Store::Surface::Type {
+			Derivation:String::from("test"),
+
 			Id:Store::Surface::Id_Of(&Plane, &Mechanism, &Key, &Method),
-
-			Plane,
-
-			Mechanism,
 
 			Key,
 
-			Method,
+			Mechanism,
 
-			Signature:String::new(),
+			Method,
 
 			Owner:String::new(),
 
+			Plane,
+
 			Provider:String::from("Unknown"),
+
+			Signature:String::new(),
 
 			Source:String::from("fixture.ts:1"),
 
 			Status:String::from("Derived"),
-
-			Derivation:String::from("test"),
 		}
 	};
 
@@ -251,21 +251,17 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 #[test]
 fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
 	let Interface = Schema::Type {
+		Derivation:String::from("oxc:schema"),
+
+		Extends:Vec::new(),
+
+		Holes:Vec::new(),
+
 		Id:String::from("src/statusbar.ts#IStatusbar"),
 
 		Kind:String::from("interface"),
 
-		Name:String::from("IStatusbar"),
-
-		Module:String::from("src/statusbar.ts"),
-
 		Line:Some(1),
-
-		SourceSha256:Some(String::from("abc")),
-
-		Side:String::from("browser"),
-
-		Extends:Vec::new(),
 
 		Members:vec![Schema::Member {
 			Name:String::from("setEntry"),
@@ -275,33 +271,37 @@ fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
 			Signature:String::from("setEntry(e: Entry): void"),
 		}],
 
-		Holes:Vec::new(),
+		Module:String::from("src/statusbar.ts"),
 
-		Derivation:String::from("oxc:schema"),
+		Name:String::from("IStatusbar"),
+
+		Side:String::from("browser"),
+
+		SourceSha256:Some(String::from("abc")),
 	};
 
 	let Enum = Schema::Type {
+		Derivation:String::from("oxc:schema"),
+
+		Extends:Vec::new(),
+
+		Holes:Vec::new(),
+
 		Id:String::from("src/statusbar.ts#EntryKind"),
 
 		Kind:String::from("enum"),
 
-		Name:String::from("EntryKind"),
-
-		Module:String::from("src/statusbar.ts"),
-
 		Line:Some(9),
-
-		SourceSha256:None,
-
-		Side:String::from("browser"),
-
-		Extends:Vec::new(),
 
 		Members:Vec::new(),
 
-		Holes:Vec::new(),
+		Module:String::from("src/statusbar.ts"),
 
-		Derivation:String::from("oxc:schema"),
+		Name:String::from("EntryKind"),
+
+		Side:String::from("browser"),
+
+		SourceSha256:None,
 	};
 
 	let Rows = Store::Join::Shapes_From_Schemas(&[Interface, Enum]);
@@ -328,15 +328,15 @@ fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
 #[test]
 fn Service_Boundaries_Join_Only_When_The_Service_Exists() {
 	let Boundary = Store::Boundary::Type {
-		Service:String::from("Svc/Statusbar"),
-
 		Channels:vec![String::from("statusbar:set")],
+
+		Holes:0,
 
 		Proxies:Vec::new(),
 
 		Schemas:Vec::new(),
 
-		Holes:0,
+		Service:String::from("Svc/Statusbar"),
 	};
 
 	let None = Store::Join::Service_Boundaries(&[Boundary.clone()], &[]);
@@ -344,25 +344,25 @@ fn Service_Boundaries_Join_Only_When_The_Service_Exists() {
 	assert!(None.is_empty());
 
 	let Service = Service::Type {
+		Dependents:0,
+
+		Derivation:String::from("oxc:service"),
+
 		Id:String::from("Svc/Statusbar"),
 
-		Symbol:String::from("StatusbarService"),
-
-		Type:String::new(),
+		Line:Some(9),
 
 		Module:String::from(
 			"src/vs/workbench/services/statusbar/common/statusbar.ts",
 		),
 
-		Line:Some(9),
+		Resolution:Service::Resolution::default(),
 
 		Side:String::from("browser"),
 
-		Dependents:0,
+		Symbol:String::from("StatusbarService"),
 
-		Resolution:Service::Resolution::default(),
-
-		Derivation:String::from("oxc:service"),
+		Type:String::new(),
 	};
 
 	let Rows = Store::Join::Service_Boundaries(&[Boundary], &[Service]);

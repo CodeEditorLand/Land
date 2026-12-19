@@ -42,13 +42,13 @@ fn Row(
 	Context:&str,
 ) -> Store::Consumer::Type {
 	Store::Consumer::Type {
-		Service:String::from(Service),
-
-		Symbol:String::from(Symbol),
+		Context:String::from(Context),
 
 		Module:String::from(Module),
 
-		Context:String::from(Context),
+		Service:String::from(Service),
+
+		Symbol:String::from(Symbol),
 	}
 }
 
@@ -98,35 +98,35 @@ fn consumers_round_trip_and_refuse_a_missing_service_or_module() {
 #[test]
 fn derive_records_every_referrer_with_its_context() {
 	let One = Store::Service::Type {
+		Dependents:2,
+
+		Derivation:String::from("test"),
+
 		Id:String::from("terminalService"),
-
-		Symbol:String::from("ITerminalService"),
-
-		Type:String::new(),
-
-		Module:String::from("vs/platform/terminal/common/terminal.ts"),
 
 		Line:Some(10),
 
-		SourceSha256:None,
-
-		Side:String::from("both"),
-
-		Dependents:2,
+		Module:String::from("vs/platform/terminal/common/terminal.ts"),
 
 		Resolution:Store::Service::Resolution {
+			Evidence:String::from("createDecorator('terminalService')"),
+
+			Key:String::from("Id"),
+
 			Mechanism:String::from("createDecorator"),
 
 			Module:String::from(
 				"vs/platform/instantiation/common/instantiation.ts",
 			),
-
-			Key:String::from("Id"),
-
-			Evidence:String::from("createDecorator('terminalService')"),
 		},
 
-		Derivation:String::from("test"),
+		Side:String::from("both"),
+
+		SourceSha256:None,
+
+		Symbol:String::from("ITerminalService"),
+
+		Type:String::new(),
 	};
 
 	let mut Files = std::collections::HashSet::new();
@@ -183,35 +183,35 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 		.expect("writes selections");
 
 	let Service = Store::Service::Type {
+		Dependents:1,
+
+		Derivation:String::from("test"),
+
 		Id:String::from("terminalService"),
-
-		Symbol:String::from("ITerminalService"),
-
-		Type:String::new(),
-
-		Module:String::from("vs/platform/terminal/common/terminal.ts"),
 
 		Line:Some(10),
 
-		SourceSha256:None,
-
-		Side:String::from("both"),
-
-		Dependents:1,
+		Module:String::from("vs/platform/terminal/common/terminal.ts"),
 
 		Resolution:Store::Service::Resolution {
+			Evidence:String::from("createDecorator('terminalService')"),
+
+			Key:String::from("Id"),
+
 			Mechanism:String::from("createDecorator"),
 
 			Module:String::from(
 				"vs/platform/instantiation/common/instantiation.ts",
 			),
-
-			Key:String::from("Id"),
-
-			Evidence:String::from("createDecorator('terminalService')"),
 		},
 
-		Derivation:String::from("test"),
+		Side:String::from("both"),
+
+		SourceSha256:None,
+
+		Symbol:String::from("ITerminalService"),
+
+		Type:String::new(),
 	};
 
 	Store::Service::Write(&Store, &[Service]).expect("writes the service");
@@ -285,35 +285,35 @@ fn the_dependents_count_matches_the_consumer_rows() {
 		.expect("writes selections");
 
 	let Service = Store::Service::Type {
+		Dependents:2,
+
+		Derivation:String::from("test"),
+
 		Id:String::from("terminalService"),
-
-		Symbol:String::from("ITerminalService"),
-
-		Type:String::new(),
-
-		Module:String::from("vs/platform/terminal/common/terminal.ts"),
 
 		Line:Some(10),
 
-		SourceSha256:None,
-
-		Side:String::from("both"),
-
-		Dependents:2,
+		Module:String::from("vs/platform/terminal/common/terminal.ts"),
 
 		Resolution:Store::Service::Resolution {
+			Evidence:String::from("createDecorator('terminalService')"),
+
+			Key:String::from("Id"),
+
 			Mechanism:String::from("createDecorator"),
 
 			Module:String::from(
 				"vs/platform/instantiation/common/instantiation.ts",
 			),
-
-			Key:String::from("Id"),
-
-			Evidence:String::from("createDecorator('terminalService')"),
 		},
 
-		Derivation:String::from("test"),
+		Side:String::from("both"),
+
+		SourceSha256:None,
+
+		Symbol:String::from("ITerminalService"),
+
+		Type:String::new(),
 	};
 
 	Store::Service::Write(&Store, &[Service.clone()])

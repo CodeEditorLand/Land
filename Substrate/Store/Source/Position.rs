@@ -82,17 +82,17 @@ fn Row(
 	let Implemented = Implemented as u64;
 
 	Type {
-		Family:String::from(Family),
-
 		Discovered,
 
-		Modelled:Modelled as u64,
+		Family:String::from(Family),
+
+		Gap:Discovered.saturating_sub(Implemented),
 
 		Generated:Generated as u64,
 
 		Implemented,
 
-		Gap:Discovered.saturating_sub(Implemented),
+		Modelled:Modelled as u64,
 	}
 }
 

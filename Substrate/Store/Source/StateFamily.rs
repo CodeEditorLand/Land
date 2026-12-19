@@ -97,13 +97,13 @@ pub fn From_Machines(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		States.sort();
 
 		Out.push(Type {
-			Name:String::from(Name),
-
-			Module:String::from("Machine::Defaults"),
-
 			Line:0,
 
 			Members:States,
+
+			Module:String::from("Machine::Defaults"),
+
+			Name:String::from(Name),
 		});
 	}
 

@@ -124,25 +124,25 @@ pub fn Record(
 	let Seq = Next_Seq(Store, Session)?;
 
 	let One = Type {
-		Session:Session.to_string(),
-
-		Seq,
-
-		Side:Side.to_string(),
+		Args:Args.to_vec(),
 
 		Form:Form.to_string(),
 
-		Args:Args.to_vec(),
-
 		Input_Digest:Input_Digest.to_string(),
-
-		Output_Digest:Output_Digest.to_string(),
 
 		Output:String::new(),
 
-		Wrote:Wrote.to_vec(),
+		Output_Digest:Output_Digest.to_string(),
+
+		Seq,
+
+		Session:Session.to_string(),
+
+		Side:Side.to_string(),
 
 		Verdict:Verdict.to_string(),
+
+		Wrote:Wrote.to_vec(),
 	};
 
 	Write(Store, &[One.clone()])?;

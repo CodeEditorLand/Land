@@ -162,21 +162,21 @@ pub fn Overload(
 	Implementation:&str,
 ) -> Type {
 	let mut Out = Type {
-		Id:Id_Of(Host, &One.Contract),
+		Bindings:Bindings.to_vec(),
 
 		Contract:One.Contract.clone(),
 
+		Digest:String::new(),
+
 		Host:String::from(Host),
 
-		Ports:One.Ports.clone(),
-
-		Bindings:Bindings.to_vec(),
+		Id:Id_Of(Host, &One.Contract),
 
 		Implementation:String::from(Implementation),
 
-		State:String::from("Overload"),
+		Ports:One.Ports.clone(),
 
-		Digest:String::new(),
+		State:String::from("Overload"),
 	};
 
 	Out.Digest = Digest_For(&Out);
@@ -216,19 +216,19 @@ pub fn Substitute(
 	));
 
 	let mut Out = crate::HostSubstitution::Type {
-		Id:format!("{}~{}", From.Id, To.Host),
-
 		Contract:From.Contract.clone(),
+
+		Digest:String::new(),
 
 		From:From.Host.clone(),
 
-		To:To.Host.clone(),
+		Id:format!("{}~{}", From.Id, To.Host),
 
 		State:String::from("Active"),
 
-		Verification:format!("ports:{}", From.Ports.join(",")),
+		To:To.Host.clone(),
 
-		Digest:String::new(),
+		Verification:format!("ports:{}", From.Ports.join(",")),
 	};
 
 	Out.Digest = crate::HostSubstitution::Digest_For(&Out);
@@ -250,17 +250,17 @@ pub fn Provider_For(
 	Owner:&str,
 ) -> crate::HostProvider::Type {
 	let mut Out = crate::HostProvider::Type {
-		Id:Template.Host.clone(),
+		Bindings:Template.Bindings.clone(),
 
 		Contract:String::from(Contract),
 
-		Bindings:Template.Bindings.clone(),
+		Digest:String::new(),
 
-		Requires:Requires.to_vec(),
-
-		Tokens:Tokens.to_vec(),
+		Id:Template.Host.clone(),
 
 		Owner:String::from(Owner),
+
+		Requires:Requires.to_vec(),
 
 		State:match Template.State.as_str() {
 			"Active" => String::from("Active"),
@@ -268,7 +268,7 @@ pub fn Provider_For(
 			_ => String::from("Retired"),
 		},
 
-		Digest:String::new(),
+		Tokens:Tokens.to_vec(),
 	};
 
 	Out.Digest = crate::HostProvider::Digest_For(&Out);
@@ -295,14 +295,6 @@ fn Defaults_Decl() -> Vec<Type> {
 
 	let Tauri = {
 		let mut Each = Type {
-			Id:Id_Of("Tauri", "IPC"),
-
-			Contract:String::from("IPC"),
-
-			Host:String::from("Tauri"),
-
-			Ports:Ports.clone(),
-
 			Bindings:vec![
 				String::from(
 					"Invoke=globalThis.__TAURI_INTERNALS__?.invoke ?? \
@@ -326,11 +318,19 @@ fn Defaults_Decl() -> Vec<Type> {
 				String::from("Exit=globalThis.__TAURI__?.process?.exit"),
 			],
 
-			Implementation:String::from("Store::HostTemplate::Defaults"),
-
-			State:String::from("Active"),
+			Contract:String::from("IPC"),
 
 			Digest:String::new(),
+
+			Host:String::from("Tauri"),
+
+			Id:Id_Of("Tauri", "IPC"),
+
+			Implementation:String::from("Store::HostTemplate::Defaults"),
+
+			Ports:Ports.clone(),
+
+			State:String::from("Active"),
 		};
 
 		Each.Digest = Digest_For(&Each);

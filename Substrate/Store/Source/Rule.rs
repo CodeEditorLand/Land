@@ -223,27 +223,27 @@ pub fn Apply(
 
 					None => {
 						Rails.push(crate::Rail::Type {
-							Id:One.Target.clone(),
+							Digest,
 
-							State:String::from(State),
+							Id:One.Target.clone(),
 
 							Seq,
 
-							Digest,
+							State:String::from(State),
 						});
 					},
 				}
 
 				Touches.push(crate::Rail::Touch {
-					Rail:One.Target.clone(),
-
 					By:String::from("Rule::Apply"),
 
 					Event:String::from(Event),
 
-					State:String::from(State),
+					Rail:One.Target.clone(),
 
 					Seq,
+
+					State:String::from(State),
 				});
 			}
 

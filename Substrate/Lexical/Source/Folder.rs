@@ -52,7 +52,7 @@ impl<'a> Folder<'a> {
 	pub fn New(Atom:&'a [Declaration], Shape:&'a [&'a Declaration]) -> Self {
 		let Lookup = Index::New(Atom, Shape);
 
-		Self { Atom, Shape, Lookup }
+		Self { Atom, Lookup, Shape }
 	}
 
 	/// The template of one shape, composed from atoms and shapes.

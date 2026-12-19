@@ -355,35 +355,35 @@ fn service_metadata_is_keyed_by_projection() {
 	let Fixture = Fixture::New("metadata");
 
 	let Row = Store::Service::Type {
+		Dependents:572,
+
+		Derivation:String::from("oxc:createDecorator"),
+
 		Id:String::from("fileService"),
-
-		Symbol:String::from("IFileService"),
-
-		Type:String::new(),
-
-		Module:String::from("vs/platform/files/common/files.ts"),
 
 		Line:Some(26),
 
-		SourceSha256:Some(String::from("abc")),
-
-		Side:String::from("both"),
-
-		Dependents:572,
+		Module:String::from("vs/platform/files/common/files.ts"),
 
 		Resolution:Store::Service::Resolution {
+			Evidence:String::from("createDecorator('fileService')"),
+
+			Key:String::from("Id"),
+
 			Mechanism:String::from("createDecorator"),
 
 			Module:String::from(
 				"vs/platform/instantiation/common/instantiation.ts",
 			),
-
-			Key:String::from("Id"),
-
-			Evidence:String::from("createDecorator('fileService')"),
 		},
 
-		Derivation:String::from("oxc:createDecorator"),
+		Side:String::from("both"),
+
+		SourceSha256:Some(String::from("abc")),
+
+		Symbol:String::from("IFileService"),
+
+		Type:String::new(),
 	};
 
 	Store::Service::Write_With(
@@ -457,13 +457,13 @@ fn a_round_settles_when_no_content_changes() {
 	Store::Rail::Write(
 		&Fixture.Store(),
 		&[Store::Rail::Type {
-			Id:String::from("cap/One"),
+			Digest:String::from("d1"),
 
-			State:String::from("On"),
+			Id:String::from("cap/One"),
 
 			Seq:1,
 
-			Digest:String::from("d1"),
+			State:String::from("On"),
 		}],
 	)
 	.expect("write rail");
@@ -488,13 +488,13 @@ fn a_round_sees_an_in_place_value_change() {
 	let Fixture = Fixture::New("round-value");
 
 	let One = Store::Rail::Type {
-		Id:String::from("cap/One"),
+		Digest:String::from("d1"),
 
-		State:String::from("On"),
+		Id:String::from("cap/One"),
 
 		Seq:1,
 
-		Digest:String::from("d1"),
+		State:String::from("On"),
 	};
 
 	Store::Rail::Write(&Fixture.Store(), &[One]).expect("write rail");
@@ -508,13 +508,13 @@ fn a_round_sees_an_in_place_value_change() {
 	assert_eq!(Second.State, First.State);
 
 	let Changed = Store::Rail::Type {
-		Id:String::from("cap/One"),
+		Digest:String::from("d2"),
 
-		State:String::from("Off"),
+		Id:String::from("cap/One"),
 
 		Seq:2,
 
-		Digest:String::from("d2"),
+		State:String::from("Off"),
 	};
 
 	Store::Rail::Write(&Fixture.Store(), &[Changed]).expect("change rail");

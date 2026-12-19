@@ -33,9 +33,9 @@ fn Row(Id:&str, Table:&str) -> Listener::Type {
 
 		Table:Table.to_string(),
 
-		Where:String::new(),
-
 		View:"HostEntries.md".to_string(),
+
+		Where:String::new(),
 	}
 }
 
@@ -52,10 +52,10 @@ fn a_commit_bundles_every_listener_on_its_tables() {
 	Store::HostEntry::Write(
 		&At,
 		&[Store::HostEntry::Type {
-			Host:"Tauri".to_string(),
 			From:"a".to_string(),
-			To:"b".to_string(),
+			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),
+			To:"b".to_string(),
 		}],
 	)
 	.expect("write host entry");
@@ -82,8 +82,8 @@ fn rows_evaluates_the_listeners_query() {
 		&[Listener::Type {
 			Id:"HostEntry/Tauri".to_string(),
 			Table:"Host_Entry".to_string(),
-			Where:"Host=Tauri".to_string(),
 			View:"HostEntries.md".to_string(),
+			Where:"Host=Tauri".to_string(),
 		}],
 	)
 	.expect("write listener");
@@ -92,16 +92,16 @@ fn rows_evaluates_the_listeners_query() {
 		&At,
 		&[
 			Store::HostEntry::Type {
-				Host:"Tauri".to_string(),
 				From:"a".to_string(),
-				To:"b".to_string(),
+				Host:"Tauri".to_string(),
 				Mode:"Disk".to_string(),
+				To:"b".to_string(),
 			},
 			Store::HostEntry::Type {
-				Host:"VSCode".to_string(),
 				From:"c".to_string(),
-				To:"d".to_string(),
+				Host:"VSCode".to_string(),
 				Mode:"Disk".to_string(),
+				To:"d".to_string(),
 			},
 		],
 	)
@@ -129,9 +129,9 @@ fn filters_restrict_the_listeners_rows() {
 	Store::Filter::Write(
 		&At,
 		&[Store::Filter::Type {
+			Expr:"Host=Tauri".to_string(),
 			Id:"Host_Entry/TauriOnly".to_string(),
 			Table:"Host_Entry".to_string(),
-			Expr:"Host=Tauri".to_string(),
 		}],
 	)
 	.expect("write filter");
@@ -141,8 +141,8 @@ fn filters_restrict_the_listeners_rows() {
 		&[Listener::Type {
 			Id:"HostEntry/All".to_string(),
 			Table:"Host_Entry".to_string(),
-			Where:String::new(),
 			View:"HostEntries.md".to_string(),
+			Where:String::new(),
 		}],
 	)
 	.expect("write listener");
@@ -151,16 +151,16 @@ fn filters_restrict_the_listeners_rows() {
 		&At,
 		&[
 			Store::HostEntry::Type {
-				Host:"Tauri".to_string(),
 				From:"a".to_string(),
-				To:"b".to_string(),
+				Host:"Tauri".to_string(),
 				Mode:"Disk".to_string(),
+				To:"b".to_string(),
 			},
 			Store::HostEntry::Type {
-				Host:"VSCode".to_string(),
 				From:"c".to_string(),
-				To:"d".to_string(),
+				Host:"VSCode".to_string(),
 				Mode:"Disk".to_string(),
+				To:"d".to_string(),
 			},
 		],
 	)
@@ -184,8 +184,8 @@ fn deltas_name_the_keys_added_and_removed_per_commit() {
 		&[Listener::Type {
 			Id:"L1".to_string(),
 			Table:"Host_Entry".to_string(),
-			Where:String::new(),
 			View:"HostEntries.md".to_string(),
+			Where:String::new(),
 		}],
 	)
 	.expect("write listener");
@@ -194,16 +194,16 @@ fn deltas_name_the_keys_added_and_removed_per_commit() {
 		&At,
 		&[
 			Store::HostEntry::Type {
-				Host:"Tauri".to_string(),
 				From:"a".to_string(),
-				To:"b".to_string(),
+				Host:"Tauri".to_string(),
 				Mode:"Disk".to_string(),
+				To:"b".to_string(),
 			},
 			Store::HostEntry::Type {
-				Host:"VSCode".to_string(),
 				From:"c".to_string(),
-				To:"d".to_string(),
+				Host:"VSCode".to_string(),
 				Mode:"Disk".to_string(),
+				To:"d".to_string(),
 			},
 		],
 	)
@@ -222,10 +222,10 @@ fn deltas_name_the_keys_added_and_removed_per_commit() {
 	Store::HostEntry::Write(
 		&At,
 		&[Store::HostEntry::Type {
-			Host:"Tauri".to_string(),
 			From:"a".to_string(),
-			To:"b".to_string(),
+			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),
+			To:"b".to_string(),
 		}],
 	)
 	.expect("replace host entries");
@@ -254,10 +254,10 @@ fn a_commit_touching_no_watched_table_yields_no_update() {
 	Store::HostEntry::Write(
 		&At,
 		&[Store::HostEntry::Type {
-			Host:"Tauri".to_string(),
 			From:"a".to_string(),
-			To:"b".to_string(),
+			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),
+			To:"b".to_string(),
 		}],
 	)
 	.expect("write host entry");

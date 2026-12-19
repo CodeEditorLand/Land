@@ -123,17 +123,17 @@ pub fn Record(
 	let Digest = crate::Publish::Digest(Binary)?;
 
 	let Row = Type {
+		Artifact:Artifact.to_string(),
+
+		Binary_Digest:Digest,
+
 		Id:format!("{Artifact}/{Producer}"),
 
-		Artifact:Artifact.to_string(),
+		Lock_Digest:Lock_Digest.to_string(),
 
 		Producer:Producer.to_string(),
 
 		Profile:Profile.to_string(),
-
-		Binary_Digest:Digest,
-
-		Lock_Digest:Lock_Digest.to_string(),
 	};
 
 	let mut Rows = match Store.is_file() {

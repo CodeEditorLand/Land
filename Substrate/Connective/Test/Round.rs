@@ -386,8 +386,6 @@ fn Subgraph_Empty_Keep_Is_Empty() {
 #[test]
 fn Validate_Refuses_Dangling_Connection() {
 	let Graph = Connective {
-		Nodes:vec![Node::Assembly("Cache".to_string())],
-
 		Connections:vec![Connection::New(
 			Node::Assembly("Cache".to_string()),
 			Edge::Uses,
@@ -395,6 +393,8 @@ fn Validate_Refuses_Dangling_Connection() {
 		)],
 
 		Digest:String::new(),
+
+		Nodes:vec![Node::Assembly("Cache".to_string())],
 	};
 
 	assert!(Graph.Validate().is_err());

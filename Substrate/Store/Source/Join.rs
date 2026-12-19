@@ -80,21 +80,21 @@ pub fn S2_From_Surfaces(Surfaces:&[Surface::Type]) -> Surface_S2 {
 			}
 
 			let mut Invocation = S2Invocation::Type {
+				Args,
+
+				Digest:String::new(),
+
 				Id:Id.clone(),
+
+				Result:String::new(),
+
+				Seq:(Index + 1) as u64,
+
+				Sequence:Sequence_Id.clone(),
 
 				Shape:format!("S2Shape/{}", Each.Mechanism),
 
 				Site:Each.Source.clone(),
-
-				Args,
-
-				Result:String::new(),
-
-				Sequence:Sequence_Id.clone(),
-
-				Seq:(Index + 1) as u64,
-
-				Digest:String::new(),
 			};
 
 			Invocation.Digest = S2Invocation::Digest_For(&Invocation);
@@ -105,16 +105,16 @@ pub fn S2_From_Surfaces(Surfaces:&[Surface::Type]) -> Surface_S2 {
 		}
 
 		let mut Sequence = S2Sequence::Type {
+			Digest:String::new(),
+
 			Id:Sequence_Id,
 
 			Path:crate::S2Cell::Key_Of_Path(&["Plane", &Plane])
 				.unwrap_or_else(|_| crate::S2Cell::Key_Of(&Plane, 1)),
 
-			Steps,
-
 			Region:String::new(),
 
-			Digest:String::new(),
+			Steps,
 		};
 
 		Sequence.Region = crate::S2Reflow::Cover(&crate::S2Reflow::Path_Cells(
@@ -172,27 +172,27 @@ pub fn Proxy_Methods(
 			let Method = Member.Name.clone();
 
 			Out.push(Surface::Type {
+				Derivation:String::from("join:proxy-schema"),
+
 				Id:Surface::Id_Of(&Plane, &Mechanism, &Key, &Method),
-
-				Plane:Plane.clone(),
-
-				Mechanism:Mechanism.clone(),
 
 				Key,
 
-				Method,
+				Mechanism:Mechanism.clone(),
 
-				Signature:Member.Signature.clone(),
+				Method,
 
 				Owner:String::new(),
 
+				Plane:Plane.clone(),
+
 				Provider:String::from("Unknown"),
+
+				Signature:Member.Signature.clone(),
 
 				Source:format!("{}:{}", Each.Module, Each.Line.unwrap_or(0)),
 
 				Status:String::from("Derived"),
-
-				Derivation:String::from("join:proxy-schema"),
 			});
 		}
 	}
@@ -224,27 +224,27 @@ pub fn Command_Routes(
 		));
 
 		Out.push(Surface::Type {
+			Derivation:String::from("join:command-route"),
+
 			Id:Surface::Id_Of(&Plane, &Mechanism, &Each.Command, ""),
-
-			Plane:Plane.clone(),
-
-			Mechanism:Mechanism.clone(),
 
 			Key:Each.Command.clone(),
 
-			Method:String::new(),
+			Mechanism:Mechanism.clone(),
 
-			Signature:Each.Handler.clone(),
+			Method:String::new(),
 
 			Owner:Each.Owner.clone(),
 
+			Plane:Plane.clone(),
+
 			Provider:String::from("Unknown"),
+
+			Signature:Each.Handler.clone(),
 
 			Source:format!("{}:{}", Command.Module, Command.Line.unwrap_or(0)),
 
 			Status:String::from("Derived"),
-
-			Derivation:String::from("join:command-route"),
 		});
 	}
 
@@ -266,27 +266,27 @@ pub fn Flows_From_Sequences(
 			Each.Id.strip_prefix("S2Sequence/").unwrap_or(&Each.Id).to_string();
 
 		let mut Flow = S2Flow::Type {
-			Id:format!("S2Flow/{Plane}"),
+			Checks:Vec::new(),
+
+			Digest:String::new(),
 
 			Element:String::from("Rest"),
 
-			Path:Each.Path.clone(),
-
-			Steps:vec![Each.Id.clone()],
+			Id:format!("S2Flow/{Plane}"),
 
 			Inputs:Vec::new(),
 
 			Outputs:Vec::new(),
 
-			Reducer:String::from("FlowProjection::Project"),
-
-			Checks:Vec::new(),
-
 			Parent:String::new(),
+
+			Path:Each.Path.clone(),
+
+			Reducer:String::from("FlowProjection::Project"),
 
 			Region:Each.Region.clone(),
 
-			Digest:String::new(),
+			Steps:vec![Each.Id.clone()],
 		};
 
 		Flow.Digest = S2Flow::Digest_For(&Flow);
@@ -322,23 +322,23 @@ pub fn Shapes_From_Schemas(Schemas:&[Schema::Type]) -> Vec<S2Shape::Type> {
 			.unwrap_or_else(|_| crate::S2Cell::Key_Of(&Each.Name, 4));
 
 		let mut Shape = S2Shape::Type {
-			Id:format!("S2Shape/{}", Each.Name),
-
-			Name:Each.Name.clone(),
-
-			Kind:String::from(Kind),
-
-			Region:Cell.clone(),
-
-			Path:Cell,
-
 			Arity:Each.Members.len() as u16,
+
+			Digest:String::new(),
 
 			Emit_Digest:Emit,
 
-			Status:String::from("Draft"),
+			Id:format!("S2Shape/{}", Each.Name),
 
-			Digest:String::new(),
+			Kind:String::from(Kind),
+
+			Name:Each.Name.clone(),
+
+			Path:Cell,
+
+			Region:Cell.clone(),
+
+			Status:String::from("Draft"),
 		};
 
 		Shape.Digest = S2Shape::Digest_For(&Shape);
@@ -373,27 +373,27 @@ pub fn Service_Boundaries(
 		));
 
 		Out.push(Surface::Type {
+			Derivation:String::from("join:service-boundary"),
+
 			Id:Surface::Id_Of(&Plane, &Mechanism, &Each.Service, ""),
-
-			Plane:Plane.clone(),
-
-			Mechanism:Mechanism.clone(),
 
 			Key:Each.Service.clone(),
 
-			Method:String::new(),
+			Mechanism:Mechanism.clone(),
 
-			Signature:Each.Channels.join(","),
+			Method:String::new(),
 
 			Owner:Service.Symbol.clone(),
 
+			Plane:Plane.clone(),
+
 			Provider:String::from("Unknown"),
+
+			Signature:Each.Channels.join(","),
 
 			Source:format!("{}:{}", Service.Module, Service.Line.unwrap_or(0)),
 
 			Status:String::from("Derived"),
-
-			Derivation:String::from("join:service-boundary"),
 		});
 	}
 

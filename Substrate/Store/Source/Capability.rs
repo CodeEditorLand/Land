@@ -160,12 +160,12 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 
 		Out.push(Type {
-			Id,
-			Provided_By:Tree.Element.clone(),
 			Compiled:false,
 			Feature:Tree.Id.replace('-', "_"),
-			Tree:Tree.Id.clone(),
+			Id,
+			Provided_By:Tree.Element.clone(),
 			Tokens:Tokens_Of(Store, Tree),
+			Tree:Tree.Id.clone(),
 		});
 	}
 

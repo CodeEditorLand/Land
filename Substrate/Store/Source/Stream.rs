@@ -47,11 +47,11 @@ pub fn Since(Store:&Path, After:u64) -> Result<Vec<Step>, String> {
 		let Plan = crate::Fanout::Plan(Store, &Table)?;
 
 		Out.push(Step {
-			Seq:Row.Seq,
+			Hooks:Plan.Hooks,
 			Reducer:S!(Row.Reducer.clone() |> Default),
+			Seq:Row.Seq,
 			Table,
 			Views:Plan.Views,
-			Hooks:Plan.Hooks,
 		});
 	}
 

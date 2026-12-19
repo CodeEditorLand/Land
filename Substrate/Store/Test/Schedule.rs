@@ -29,15 +29,15 @@ use Support::Scratch;
 
 fn Row(Id:&str, At:&str, Repeat:&str) -> Schedule::Type {
 	Schedule::Type {
-		Id:Id.to_string(),
-
 		At:At.to_string(),
 
-		Target:"Key::Collect".to_string(),
+		Id:Id.to_string(),
 
 		Kind:"Reducer".to_string(),
 
 		Repeat:Repeat.to_string(),
+
+		Target:"Key::Collect".to_string(),
 	}
 }
 

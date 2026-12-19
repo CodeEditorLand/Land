@@ -47,17 +47,17 @@ impl Type {
 	/// The host-invoked context: no sender, no connection, no auth.
 	pub fn Anonymous() -> Type {
 		Type {
-			Sender:String::new(),
-
-			Timestamp:String::new(),
+			Auth:String::new(),
 
 			Connection:String::new(),
-
-			Auth:String::new(),
 
 			Database:String::new(),
 
 			Seed:0,
+
+			Sender:String::new(),
+
+			Timestamp:String::new(),
 		}
 	}
 }

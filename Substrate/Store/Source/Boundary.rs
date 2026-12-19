@@ -101,15 +101,15 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		let Holes:usize = Own_Schemas.iter().map(|Each| Each.Holes.len()).sum();
 
 		Out.push(Type {
-			Service:Service.Key(),
-
 			Channels:Own_Channels,
+
+			Holes,
 
 			Proxies:Own_Proxies,
 
 			Schemas:Own_Schemas.iter().map(|Each| Each.Id.clone()).collect(),
 
-			Holes,
+			Service:Service.Key(),
 		});
 	}
 

@@ -29,9 +29,9 @@ use Support::Scratch;
 
 fn Member(Name:&str, Kind:&str, Signature:&str) -> Schema::Member {
 	Schema::Member {
-		Name:Name.to_string(),
-
 		Kind:Kind.to_string(),
+
+		Name:Name.to_string(),
 
 		Signature:Signature.to_string(),
 	}
@@ -44,22 +44,22 @@ fn derive_reads_property_signatures_and_indexes_fold_flags() {
 	Schema::Write(
 		&At,
 		&[Schema::Type {
+			Derivation:"test".to_string(),
+			Extends:vec![],
+			Holes:vec![],
 			Id:"editor#Position".to_string(),
 			Kind:"interface".to_string(),
-			Name:"Position".to_string(),
-			Module:"editor".to_string(),
 			Line:Some(1),
-			SourceSha256:None,
-			Side:"both".to_string(),
-			Extends:vec![],
 			Members:vec![
 				Member("line", "property", "readonly line: number;"),
 				Member("column", "property", "readonly column: number;"),
 				Member("wrap", "property", "wrap?: boolean = false;"),
 				Member("toString", "method", "toString(): string;"),
 			],
-			Holes:vec![],
-			Derivation:"test".to_string(),
+			Module:"editor".to_string(),
+			Name:"Position".to_string(),
+			Side:"both".to_string(),
+			SourceSha256:None,
 		}],
 	)
 	.expect("write schema");
@@ -113,27 +113,27 @@ fn derive_dedupes_columns_across_two_schemas_of_one_name() {
 
 	let Row = |Id:&str, Module:&str, Members:Vec<Schema::Member>| {
 		Schema::Type {
+			Derivation:"test".to_string(),
+
+			Extends:vec![],
+
+			Holes:vec![],
+
 			Id:Id.to_string(),
 
 			Kind:"interface".to_string(),
 
-			Name:"Position".to_string(),
-
-			Module:Module.to_string(),
-
 			Line:Some(1),
-
-			SourceSha256:None,
-
-			Side:"both".to_string(),
-
-			Extends:vec![],
 
 			Members,
 
-			Holes:vec![],
+			Module:Module.to_string(),
 
-			Derivation:"test".to_string(),
+			Name:"Position".to_string(),
+
+			Side:"both".to_string(),
+
+			SourceSha256:None,
 		}
 	};
 

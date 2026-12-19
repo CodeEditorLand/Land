@@ -222,17 +222,17 @@ pub fn Census(Store:&std::path::Path) -> Result<Vec<Census_Row>, String> {
 	for Each in Read(Store)? {
 		let Entry = By.entry(Each.Mechanism.clone()).or_insert_with(|| {
 			Census_Row {
-				Mechanism:Each.Mechanism.clone(),
-
-				Total:0,
+				Declared:0,
 
 				Derived:0,
 
-				Declared:0,
+				Hole:0,
+
+				Mechanism:Each.Mechanism.clone(),
 
 				Observed:0,
 
-				Hole:0,
+				Total:0,
 			}
 		});
 

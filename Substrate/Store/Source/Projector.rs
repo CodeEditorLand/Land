@@ -518,15 +518,15 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 	let Row = crate::Receipt::Type {
 		Element:Element.to_string(),
 
+		Gate:String::from("cargo test -p Build"),
+
 		Id:format!("project:{Short}"),
-
-		Rule:String::from("store:project"),
-
-		Revision:String::from("working-tree"),
 
 		Output,
 
-		Gate:String::from("cargo test -p Build"),
+		Revision:String::from("working-tree"),
+
+		Rule:String::from("store:project"),
 
 		Verdict:String::from("projected"),
 	};

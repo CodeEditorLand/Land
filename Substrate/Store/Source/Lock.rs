@@ -113,11 +113,11 @@ pub fn Seal(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		let Row = crate::Freeze::For_Variant(Store, &Variant)?;
 
 		Out.push(Type {
+			Count:Row.len() as u32,
+			Derivation:"Lock::Seal".to_string(),
+			Digest:crate::Freeze::Set_Digest(&Row),
 			Id:format!("{Variant}/Current"),
 			Variant:Variant.clone(),
-			Count:Row.len() as u32,
-			Digest:crate::Freeze::Set_Digest(&Row),
-			Derivation:"Lock::Seal".to_string(),
 		});
 	}
 

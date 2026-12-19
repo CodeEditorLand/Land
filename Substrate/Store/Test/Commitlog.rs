@@ -29,13 +29,13 @@ use Support::Scratch;
 
 fn Entry() -> Store::HostEntry::Type {
 	Store::HostEntry::Type {
-		Host:"Tauri".to_string(),
-
 		From:"a".to_string(),
 
-		To:"b".to_string(),
+		Host:"Tauri".to_string(),
 
 		Mode:"Disk".to_string(),
+
+		To:"b".to_string(),
 	}
 }
 
@@ -73,19 +73,19 @@ fn a_rolled_back_transaction_leaves_no_commitlog_row() {
 	let At = Scratch("rollback");
 
 	let Hook = Store::Hook::Type {
+		Event:"Write".to_string(),
+
 		Id:"Store/Host_Entry/Bad".to_string(),
 
 		Module:"Store".to_string(),
 
-		Table:"Host_Entry".to_string(),
+		Order:1,
 
 		Phase:"After".to_string(),
 
-		Event:"Write".to_string(),
-
 		Reducer:"No::Such_Reducer".to_string(),
 
-		Order:1,
+		Table:"Host_Entry".to_string(),
 	};
 
 	Store::Hook::Write(&At, &[Hook]).expect("write hook");

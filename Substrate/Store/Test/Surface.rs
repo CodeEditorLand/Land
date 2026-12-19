@@ -30,6 +30,8 @@ use Support::Scratch;
 
 fn Row() -> Surface::Type {
 	Surface::Type {
+		Derivation:String::from("test"),
+
 		Id:Surface::Id_Of(
 			"RendererMain",
 			"channel-registration",
@@ -37,25 +39,23 @@ fn Row() -> Surface::Type {
 			"",
 		),
 
-		Plane:String::from("RendererMain"),
+		Key:String::from("statusbar"),
 
 		Mechanism:String::from("channel-registration"),
 
-		Key:String::from("statusbar"),
-
 		Method:String::new(),
-
-		Signature:String::new(),
 
 		Owner:String::from("Wind"),
 
+		Plane:String::from("RendererMain"),
+
 		Provider:String::from("Native"),
+
+		Signature:String::new(),
 
 		Source:String::from("vs/workbench/browser/statusbar.ts:12"),
 
 		Status:String::from("Derived"),
-
-		Derivation:String::from("test"),
 	}
 }
 

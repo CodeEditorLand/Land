@@ -34,18 +34,18 @@ fn a_filter_allows_only_matching_rows() {
 	Filter::Write(
 		&At,
 		&[Filter::Type {
+			Expr:"sender=alice && draft!=true".to_string(),
 			Id:"Message/Owner".to_string(),
 			Table:"Message".to_string(),
-			Expr:"sender=alice && draft!=true".to_string(),
 		}],
 	)
 	.expect("write filter");
 
-	let Alice = serde_json::json!({ "sender": "alice", "draft": false });
+	let Alice = serde_json::json!({ "draft": false, "sender": "alice" });
 
-	let Bob = serde_json::json!({ "sender": "bob", "draft": false });
+	let Bob = serde_json::json!({ "draft": false, "sender": "bob" });
 
-	let Draft = serde_json::json!({ "sender": "alice", "draft": true });
+	let Draft = serde_json::json!({ "draft": true, "sender": "alice" });
 
 	assert!(Filter::Permits(&At, "Message", &Alice).expect("permits"));
 

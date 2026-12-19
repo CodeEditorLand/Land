@@ -67,8 +67,8 @@ fn Check_Source(Source:&str) -> Vec<Duplicate> {
 		if let Some(Row_Line) = Declared.get(&Literal) {
 			Duplicates.push(Duplicate {
 				File:String::new(),
-				Literal,
 				Line,
+				Literal,
 				Row_Line:*Row_Line,
 			});
 		}
@@ -453,7 +453,7 @@ fn Tokenize(Source:&str) -> Vec<Token> {
 					Text.push(Chars[j]);
 					j += 1;
 				}
-				Tokens.push(Token { Kind:Kind::Str, Text, Line:Start_Line });
+				Tokens.push(Token { Kind:Kind::Str, Line:Start_Line, Text });
 				i = j;
 				continue;
 			}
@@ -490,7 +490,7 @@ fn Tokenize(Source:&str) -> Vec<Token> {
 				Text.push(d);
 				i += 1;
 			}
-			Tokens.push(Token { Kind:Kind::Str, Text, Line:Start_Line });
+			Tokens.push(Token { Kind:Kind::Str, Line:Start_Line, Text });
 			continue;
 		}
 
@@ -529,12 +529,12 @@ fn Tokenize(Source:&str) -> Vec<Token> {
 				}
 				Tokens.push(Token {
 					Kind:Kind::Other,
-					Text:"'".to_string(),
 					Line,
+					Text:"'".to_string(),
 				});
 				continue;
 			}
-			Tokens.push(Token { Kind:Kind::Punct, Text:"'".to_string(), Line });
+			Tokens.push(Token { Kind:Kind::Punct, Line, Text:"'".to_string() });
 			i += 1;
 			continue;
 		}
@@ -547,7 +547,7 @@ fn Tokenize(Source:&str) -> Vec<Token> {
 				Text.push(Chars[i]);
 				i += 1;
 			}
-			Tokens.push(Token { Kind:Kind::Ident, Text, Line });
+			Tokens.push(Token { Kind:Kind::Ident, Line, Text });
 			continue;
 		}
 
@@ -561,11 +561,11 @@ fn Tokenize(Source:&str) -> Vec<Token> {
 				Text.push(Chars[i]);
 				i += 1;
 			}
-			Tokens.push(Token { Kind:Kind::Other, Text, Line });
+			Tokens.push(Token { Kind:Kind::Other, Line, Text });
 			continue;
 		}
 
-		Tokens.push(Token { Kind:Kind::Punct, Text:c.to_string(), Line });
+		Tokens.push(Token { Kind:Kind::Punct, Line, Text:c.to_string() });
 		i += 1;
 	}
 

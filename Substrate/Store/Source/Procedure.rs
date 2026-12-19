@@ -53,21 +53,21 @@ pub fn Plan(
 		.filter(|Each| Each.as_str() != "retire")
 		.map(|Hook| {
 			crate::Step::Type {
+				Command:String::new(),
+
+				Digest:crate::Seal::Digest(&[Profile, Input, Hook]),
+
+				Gate:String::new(),
+
 				Id:format!("{}/{}", Port.Id, Hook),
+
+				Input:Input.to_string(),
+
+				Outcome:String::from("Pending"),
 
 				Procedure:Port.Id.clone(),
 
 				Profile:Profile.to_string(),
-
-				Input:Input.to_string(),
-
-				Digest:crate::Seal::Digest(&[Profile, Input, Hook]),
-
-				Command:String::new(),
-
-				Gate:String::new(),
-
-				Outcome:String::from("Pending"),
 
 				Receipt:String::new(),
 			}
@@ -304,15 +304,15 @@ pub fn Receipt(
 	Ok(crate::Receipt::Type {
 		Element:String::from("Maintain"),
 
+		Gate:String::from("Every_Settled_Step_Has_A_Receipt"),
+
 		Id:format!("{}-{}", Steps[0].Profile, Prefix),
-
-		Rule:Steps[0].Procedure.clone(),
-
-		Revision:Steps[0].Input.clone(),
 
 		Output,
 
-		Gate:String::from("Every_Settled_Step_Has_A_Receipt"),
+		Revision:Steps[0].Input.clone(),
+
+		Rule:Steps[0].Procedure.clone(),
 
 		Verdict:String::from("admitted"),
 	})

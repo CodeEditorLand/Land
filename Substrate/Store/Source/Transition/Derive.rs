@@ -47,13 +47,13 @@ pub fn Candidates(Store:&Path, Family:&str) -> Result<Vec<Row>, String> {
 		for Event in Events.iter().filter(|Each| Each.Module == One.Module) {
 			for From in &One.Members {
 				Out.push(Row {
-					From:From.clone(),
-
 					Event:Event.Name.clone(),
 
-					To:String::from("Any"),
+					From:From.clone(),
 
 					Guard:Event.Name.clone(),
+
+					To:String::from("Any"),
 				});
 			}
 		}

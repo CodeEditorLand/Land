@@ -29,9 +29,9 @@ use Support::Scratch;
 
 fn Reducer_Row(Id:&str, Kind:&str, Writes:&[&str]) -> Store::Reducer::Type {
 	Store::Reducer::Type {
-		Id:Id.to_string(),
-
 		Element:"Store".to_string(),
+
+		Id:Id.to_string(),
 
 		Kind:Kind.to_string(),
 
@@ -56,15 +56,15 @@ fn Seed(At:&std::path::Path) {
 
 fn Edge(Id:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
 	Connection::Type {
-		Id:Id.to_string(),
-
 		From:From.to_string(),
 
-		To:To.to_string(),
+		Id:Id.to_string(),
 
 		Kind:Kind.to_string(),
 
 		Order:1,
+
+		To:To.to_string(),
 	}
 }
 

@@ -126,13 +126,13 @@ pub fn Errors(Source:&str) -> Result<Vec<Error_Declaration>, String> {
 		Codes.push(Code.clone());
 
 		Out.push(Error_Declaration {
-			Name:Declaration.Name,
-
 			Code,
+
+			Field:Declaration.Field,
 
 			Message,
 
-			Field:Declaration.Field,
+			Name:Declaration.Name,
 		});
 	}
 
@@ -195,7 +195,7 @@ pub fn Parse(Pieces:&[Piece]) -> Result<Declaration, String> {
 
 	let Field = Parse_Fields(&Group.Pieces)?;
 
-	Ok(Declaration { Kind, Name, Field })
+	Ok(Declaration { Field, Kind, Name })
 }
 
 /// Parse comma-separated `Name: value` fields inside the braces.

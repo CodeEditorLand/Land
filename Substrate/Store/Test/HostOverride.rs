@@ -45,23 +45,23 @@ fn Override_Row(
 	Guard:&str,
 ) -> HostOverride::Type {
 	let mut Each = HostOverride::Type {
-		Id:String::from(Id),
-
 		Contract:String::from("Host/Contract"),
-
-		Port:String::from(Port),
-
-		Host:String::from("Tauri"),
-
-		Provider:String::from("Tauri"),
-
-		Precedence,
-
-		Guard:String::from(Guard),
 
 		Derivation:String::from("test"),
 
 		Digest:String::new(),
+
+		Guard:String::from(Guard),
+
+		Host:String::from("Tauri"),
+
+		Id:String::from(Id),
+
+		Port:String::from(Port),
+
+		Precedence,
+
+		Provider:String::from("Tauri"),
 	};
 
 	Each.Digest = HostOverride::Digest_For(&Each);
@@ -71,19 +71,19 @@ fn Override_Row(
 
 fn Sub_Row(Id:&str, From:&str, To:&str, State:&str) -> HostSubstitution::Type {
 	let mut Each = HostSubstitution::Type {
-		Id:String::from(Id),
-
 		Contract:String::from("Host/Contract"),
+
+		Digest:String::new(),
 
 		From:String::from(From),
 
-		To:String::from(To),
+		Id:String::from(Id),
 
 		State:String::from(State),
 
-		Verification:String::from("cargo test -p Store --test HostOverride"),
+		To:String::from(To),
 
-		Digest:String::new(),
+		Verification:String::from("cargo test -p Store --test HostOverride"),
 	};
 
 	Each.Digest = HostSubstitution::Digest_For(&Each);

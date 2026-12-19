@@ -201,15 +201,15 @@ pub fn Lifecycle(Port:&Type) -> Vec<crate::Machine::Type> {
 	let First = Cap(&Hooks[0]);
 
 	Out.push(crate::Machine::Type {
-		Machine:Port.Lifecycle.clone(),
+		Event:Hooks[0].clone(),
 
 		From:String::from("Idle"),
 
-		Event:Hooks[0].clone(),
+		Guard:format!("hook:{}", Hooks[0]),
+
+		Machine:Port.Lifecycle.clone(),
 
 		To:First.clone(),
-
-		Guard:format!("hook:{}", Hooks[0]),
 	});
 
 	for I in 0..Hooks.len() {
@@ -222,15 +222,15 @@ pub fn Lifecycle(Port:&Type) -> Vec<crate::Machine::Type> {
 		};
 
 		Out.push(crate::Machine::Type {
-			Machine:Port.Lifecycle.clone(),
+			Event:Event.clone(),
 
 			From,
 
-			Event:Event.clone(),
+			Guard:format!("hook:{Event}"),
+
+			Machine:Port.Lifecycle.clone(),
 
 			To,
-
-			Guard:format!("hook:{Event}"),
 		});
 	}
 
@@ -243,15 +243,15 @@ pub fn Lifecycle(Port:&Type) -> Vec<crate::Machine::Type> {
 
 		for Source in Sources {
 			Out.push(crate::Machine::Type {
-				Machine:Port.Lifecycle.clone(),
+				Event:String::from("retire"),
 
 				From:Source,
 
-				Event:String::from("retire"),
+				Guard:String::from("hook:retire"),
+
+				Machine:Port.Lifecycle.clone(),
 
 				To:String::from("Retired"),
-
-				Guard:String::from("hook:retire"),
 			});
 		}
 	}

@@ -75,10 +75,6 @@ impl Table {
 	/// with the call-site shape span anyway.
 	pub fn Neutral(&self) -> Table {
 		Table {
-			Local:self.Local,
-
-			Name:self.Name.clone(),
-
 			Atom:self
 				.Atom
 				.iter()
@@ -89,6 +85,10 @@ impl Table {
 					}
 				})
 				.collect(),
+
+			Local:self.Local,
+
+			Name:self.Name.clone(),
 
 			Shape:self
 				.Shape
@@ -143,6 +143,8 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 		let Template = Folder.Fold(Each)?;
 
 		Shape.push(Shape {
+			Composition:Composition::Fn(&Each.Body),
+
 			ID:(Index + 1) as u16,
 
 			Name:Each.Name.clone(),
@@ -150,12 +152,10 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 			Parameter:Each.Parameter.clone(),
 
 			Template,
-
-			Composition:Composition::Fn(&Each.Body),
 		});
 	}
 
-	Ok(Table { Local:Block.Local, Name:Block.Name, Atom, Shape })
+	Ok(Table { Atom, Local:Block.Local, Name:Block.Name, Shape })
 }
 
 /// Refuse panic-prone tokens inside a lexeme body.
@@ -276,7 +276,7 @@ impl Table {
 			Each.ID = (Index + 1) as u16;
 		}
 
-		Table { Local:Local.Local, Name:Local.Name.clone(), Atom, Shape }
+		Table { Atom, Local:Local.Local, Name:Local.Name.clone(), Shape }
 	}
 
 	/// Expand one call or pipe against this table.

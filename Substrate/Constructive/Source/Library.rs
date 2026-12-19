@@ -63,48 +63,42 @@ pub struct Spec {
 /// The build system's requirements, each gated by a real test or check.
 pub const Spec:&[Spec] = &[
 	Spec {
-		Id:"Bypass_Wedged_Cache",
-
-		Subject:"Build/cargo",
-
-		Predicate:"Cache_Does_Not_Stall",
-
 		Expected:"RUSTC_WRAPPER= bypasses a wedged sccache; a 0% CPU cargo \
 		          with sleeping wrappers is wedged",
 
 		Gate:"review",
+
+		Id:"Bypass_Wedged_Cache",
+
+		Predicate:"Cache_Does_Not_Stall",
+
+		Subject:"Build/cargo",
 	},
 	Spec {
-		Id:"Rerun_If_Changed",
-
-		Subject:"Build/build.rs",
-
-		Predicate:"Store_Reads_Are_Tracked",
-
 		Expected:"cargo:rerun-if-changed=../../Target/Knowledge.redb wherever \
 		          a macro reads the store",
 
 		Gate:"cargo test -p Build",
+
+		Id:"Rerun_If_Changed",
+
+		Predicate:"Store_Reads_Are_Tracked",
+
+		Subject:"Build/build.rs",
 	},
 	Spec {
-		Id:"Staging_Swap",
-
-		Subject:"Element/Rest::Server",
-
-		Predicate:"Killed_Build_Leaves_Previous_Tree",
-
 		Expected:"writes go to Staging; Swap only on success; Recover \
 		          restores an interrupted swap",
 
 		Gate:"cargo test -p Rest --test Server",
+
+		Id:"Staging_Swap",
+
+		Predicate:"Killed_Build_Leaves_Previous_Tree",
+
+		Subject:"Element/Rest::Server",
 	},
 	Spec {
-		Id:"Rest_Compiler_Options_Are_Read",
-
-		Subject:"Element/Rest/Configuration",
-
-		Predicate:"Every_Compiler_Option_Reaches_Oxc",
-
 		Expected:"every field of Configuration::Compiler::Struct is read by \
 		          Parse/Transform/Generate; no dead field (Strict, \
 		          TreeShaking removed); Effective declares the pinned \
@@ -112,194 +106,200 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Rest --test Compile && cargo test -p Rest --test \
 		      Effective",
-	},
-	Spec {
-		Id:"Rest_SourceMap_Is_Switchable",
+
+		Id:"Rest_Compiler_Options_Are_Read",
+
+		Predicate:"Every_Compiler_Option_Reaches_Oxc",
 
 		Subject:"Element/Rest/Configuration",
-
-		Predicate:"SourceMap_Flag_And_Gate_Set_Codegen",
-
+	},
+	Spec {
 		Expected:"--source-maps (compile, watch) and the SourceMaps env gate \
 		          set Compiler::Struct::SourceMap; Generate copies it; on \
 		          writes <file>.js.map + sourceMappingURL, off writes neither",
 
 		Gate:"cargo test -p Rest --test Compile",
+
+		Id:"Rest_SourceMap_Is_Switchable",
+
+		Predicate:"SourceMap_Flag_And_Gate_Set_Codegen",
+
+		Subject:"Element/Rest/Configuration",
 	},
 	Spec {
-		Id:"Rest_Transform_Families_Wired_Or_Retired",
-
-		Subject:"Element/Rest/Realize",
-
-		Predicate:"Every_Transform_Family_Has_A_Caller",
-
 		Expected:"Hoist, Inject, Expose, Prerequisite, Style and NLS each \
 		          wired into Realize/Apply with a gate or retired; no \
 		          transform family left test-only by accident",
 
 		Gate:"review (cargo test -p Rest --test Realize)",
+
+		Id:"Rest_Transform_Families_Wired_Or_Retired",
+
+		Predicate:"Every_Transform_Family_Has_A_Caller",
+
+		Subject:"Element/Rest/Realize",
 	},
 	Spec {
-		Id:"Rest_Exclude_Families_Reach_The_Compile",
-
-		Subject:"Element/Rest/Exclude",
-
-		Predicate:"Exclude_Families_Are_Applied",
-
 		Expected:"Exclude::Families::Fn drives the compile exclusions and the \
 		          placed extension set; Server::Exclude is not a hand-spelled \
 		          const; Path/Content/Matches have a production caller",
 
 		Gate:"cargo test -p Rest --test Exclude",
+
+		Id:"Rest_Exclude_Families_Reach_The_Compile",
+
+		Predicate:"Exclude_Families_Are_Applied",
+
+		Subject:"Element/Rest/Exclude",
 	},
 	Spec {
-		Id:"Rest_Configure_Selection_Is_Declared",
-
-		Subject:"Element/Rest/Configure",
-
-		Predicate:"Configure_Selection_Is_A_Product_Decision",
-
 		Expected:"Apply::Policy carries the selected Configure properties (or \
 		          an explicit Decision that none is selected); \
 		          Terminal::Default and EditContext::Flip reach the shipped \
 		          tree or are retired",
 
 		Gate:"cargo test -p Rest --test Realize",
+
+		Id:"Rest_Configure_Selection_Is_Declared",
+
+		Predicate:"Configure_Selection_Is_A_Product_Decision",
+
+		Subject:"Element/Rest/Configure",
 	},
 	Spec {
-		Id:"Rest_Substitution_Providers_Exist",
-
-		Subject:"Element/Rest/Substitute",
-
-		Predicate:"Every_Contract_Provider_Exists",
-
 		Expected:"every Substitute::Contract::Registry provider module exists \
 		          in the compiled tree before contracts are enabled; \
 		          Contract::Witness reports presence per contract",
 
 		Gate:"cargo test -p Rest --test Substitute",
+
+		Id:"Rest_Substitution_Providers_Exist",
+
+		Predicate:"Every_Contract_Provider_Exists",
+
+		Subject:"Element/Rest/Substitute",
 	},
 	Spec {
-		Id:"Rest_Facts_Cover_Land_Source",
-
-		Subject:"Element/Rest/Facts",
-
-		Predicate:"Land_Source_Is_Scanned",
-
 		Expected:"Rest facts scans Land's own Element source with \
 		          Land-specific kinds, or a Decision records that the VS Code \
 		          matcher covers the pinned source only",
 
 		Gate:"review",
+
+		Id:"Rest_Facts_Cover_Land_Source",
+
+		Predicate:"Land_Source_Is_Scanned",
+
+		Subject:"Element/Rest/Facts",
 	},
 	Spec {
-		Id:"Rest_Bundle_Has_A_Surface",
-
-		Subject:"Element/Rest/Bundle",
-
-		Predicate:"Bundle_Is_Reachable_Or_Retired",
-
 		Expected:"Bundle::Fn has a caller (a CLI verb or an Element) or is \
 		          retired; Single writes real maps through Compiler::Write, \
 		          Whole claims none",
 
 		Gate:"cargo test -p Rest --test Compile",
+
+		Id:"Rest_Bundle_Has_A_Surface",
+
+		Predicate:"Bundle_Is_Reachable_Or_Retired",
+
+		Subject:"Element/Rest/Bundle",
 	},
 	Spec {
-		Id:"Rest_Options_Are_Represented",
-
-		Subject:"Element/Rest/Configuration",
-
-		Predicate:"Product_Source_Change_Is_Represented",
-
 		Expected:"the Rest option and transform changes are recorded as Store \
 		          Requirement/Check rows and projections before landing; no \
 		          direct product edit without a representation",
 
 		Gate:"cargo test -p Build",
+
+		Id:"Rest_Options_Are_Represented",
+
+		Predicate:"Product_Source_Change_Is_Represented",
+
+		Subject:"Element/Rest/Configuration",
 	},
 	Spec {
-		Id:"No_JSON_Facts",
-
-		Subject:"Build/facts",
-
-		Predicate:"Facts_Live_In_Redb",
-
 		Expected:"no JSON fact files; JSON only where the product itself \
 		          speaks it",
 
 		Gate:"cargo test -p Build",
+
+		Id:"No_JSON_Facts",
+
+		Predicate:"Facts_Live_In_Redb",
+
+		Subject:"Build/facts",
 	},
 	Spec {
-		Id:"Per_Projection_Metadata",
-
-		Subject:"Build/metadata",
-
-		Predicate:"Metadata_Keyed_By_Projection",
-
 		Expected:"Metadata/<projection>; another projection survives a write",
 
 		Gate:"service_metadata_is_keyed_by_projection",
+
+		Id:"Per_Projection_Metadata",
+
+		Predicate:"Metadata_Keyed_By_Projection",
+
+		Subject:"Build/metadata",
 	},
 	Spec {
-		Id:"Rails_Are_Build_Input",
-
-		Subject:"Element/Mountain/Configuration/Build.rs",
-
-		Predicate:"Cfg_From_Rails",
-
 		Expected:"build.rs reads Rail/Subscription read-only from \
 		          Knowledge.redb and emits Cfg_Flags_From; no Composition \
 		          crate, no env",
 
 		Gate:"cargo test -p Build",
+
+		Id:"Rails_Are_Build_Input",
+
+		Predicate:"Cfg_From_Rails",
+
+		Subject:"Element/Mountain/Configuration/Build.rs",
 	},
 	Spec {
-		Id:"Mountain_Routes_From_Store",
-
-		Subject:"Element/Mountain/Command",
-
-		Predicate:"Registration_From_Route_Records",
-
 		Expected:"commands registered from generated ROUTES (Store::Route); \
 		          capability-dependent routes absent when absent",
 
 		Gate:"cargo test -p Build",
-	},
-	Spec {
-		Id:"Mountain_Commands_Derived",
+
+		Id:"Mountain_Routes_From_Store",
+
+		Predicate:"Registration_From_Route_Records",
 
 		Subject:"Element/Mountain/Command",
-
-		Predicate:"No_Literal_Command_Ids",
-
+	},
+	Spec {
 		Expected:"VS Code command ids come from the generated Registry \
 		          (Knowledge.redb)",
 
 		Gate:"cargo test -p Build",
+
+		Id:"Mountain_Commands_Derived",
+
+		Predicate:"No_Literal_Command_Ids",
+
+		Subject:"Element/Mountain/Command",
 	},
 	Spec {
-		Id:"One_Way_Dependencies",
-
-		Subject:"Build/workspace",
-
-		Predicate:"Shared_Depends_On_No_Element",
-
 		Expected:"Substrate/* depends on no Element; an Element depends on \
 		          Substrate/* only",
 
 		Gate:"cargo test -p Build",
+
+		Id:"One_Way_Dependencies",
+
+		Predicate:"Shared_Depends_On_No_Element",
+
+		Subject:"Build/workspace",
 	},
 	Spec {
-		Id:"No_Scripts",
-
-		Subject:"Build/languages",
-
-		Predicate:"Rust_Only",
-
 		Expected:"no Python, no .mjs helpers; a helper is a Rust verb or macro",
 
 		Gate:"cargo test -p Build",
+
+		Id:"No_Scripts",
+
+		Predicate:"Rust_Only",
+
+		Subject:"Build/languages",
 	},
 ];
 

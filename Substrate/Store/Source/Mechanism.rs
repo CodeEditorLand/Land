@@ -129,17 +129,17 @@ fn Defaults_Decl() -> Vec<Type> {
 	let Row =
 		|Id:&str, Plane:&str, Collector:&str, Status:&str, Evidence:&str| {
 			Type {
+				Collector:String::from(Collector),
+
+				Derivation:String::from("Store::Mechanism::Defaults"),
+
+				Evidence:String::from(Evidence),
+
 				Id:String::from(Id),
 
 				Plane:String::from(Plane),
 
-				Collector:String::from(Collector),
-
 				Status:String::from(Status),
-
-				Evidence:String::from(Evidence),
-
-				Derivation:String::from("Store::Mechanism::Defaults"),
 			}
 		};
 

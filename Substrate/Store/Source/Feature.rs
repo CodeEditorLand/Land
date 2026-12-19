@@ -219,22 +219,22 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 		}
 
 		Out.push(Type {
-			Id:Capability.Id.clone(),
+			Capability:Capability.Id.clone(),
+
+			Checks:vec![String::from("Rails_Current")],
 
 			Element:Element.clone(),
 
-			Capability:Capability.Id.clone(),
-
-			Reducer:String::from("Rail::Reduce"),
+			Id:Capability.Id.clone(),
 
 			Macro:format!(
 				"{}/Macro",
 				if Element.is_empty() { "Unknown" } else { &Element }
 			),
 
-			Checks:vec![String::from("Rails_Current")],
-
 			Rails,
+
+			Reducer:String::from("Rail::Reduce"),
 
 			Type,
 		});

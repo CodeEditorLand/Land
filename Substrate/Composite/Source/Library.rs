@@ -47,9 +47,7 @@ pub mod Seal {
 	pub type Digest = Kernel::Identity::Digest;
 
 	/// SHA-256 of UTF-8 text as lowercase hex.
-	pub fn Digest_Of(Text:&str) -> Digest {
-		Kernel::Identity::Digest_Of(Text)
-	}
+	pub fn Digest_Of(Text:&str) -> Digest { Kernel::Identity::Digest_Of(Text) }
 
 	/// Fold text into one canonical line: tabs, newlines and carriage returns
 	/// become spaces.
@@ -209,7 +207,7 @@ pub mod Delta {
 			if Before == After {
 				Delta::Unchanged
 			} else {
-				Delta::Replaced { Before, After }
+				Delta::Replaced { After, Before }
 			}
 		}
 
@@ -219,7 +217,7 @@ pub mod Delta {
 				Delta::Unchanged => Delta::Unchanged,
 
 				Delta::Replaced { Before, After } => {
-					Delta::Replaced { Before:After, After:Before }
+					Delta::Replaced { After:Before, Before:After }
 				},
 
 				Delta::Added(Value) => Delta::Removed(Value),
@@ -752,13 +750,13 @@ impl Material {
 		Output:&str,
 	) -> Self {
 		Self {
-			Name:Name.to_string(),
-
 			Division,
 
-			Operation:Operation.to_string(),
-
 			Input:Input.to_string(),
+
+			Name:Name.to_string(),
+
+			Operation:Operation.to_string(),
 
 			Output:Output.to_string(),
 		}
@@ -1076,15 +1074,15 @@ impl Assembly {
 		}
 
 		let Out = Self {
-			Name:Name.to_string(),
+			Assemblies,
 
 			Materials,
 
-			Assemblies,
-
-			Requires,
+			Name:Name.to_string(),
 
 			Provides,
+
+			Requires,
 		};
 
 		Out.Check().ok()?;
@@ -1120,7 +1118,7 @@ pub struct Qualification {
 impl Qualification {
 	/// Build a qualification for one operation and its evidence.
 	pub fn New(Operation:&str, Evidence:&str) -> Self {
-		Self { Operation:Operation.to_string(), Evidence:Evidence.to_string() }
+		Self { Evidence:Evidence.to_string(), Operation:Operation.to_string() }
 	}
 
 	/// Check that the operation is a real Division/Operation and evidence is
@@ -1208,11 +1206,11 @@ impl Provider {
 		Qualification:Qualification,
 	) -> Self {
 		Self {
+			Implementation:Implementation.to_string(),
+
 			Name:Name.to_string(),
 
 			Operation:Operation.to_string(),
-
-			Implementation:Implementation.to_string(),
 
 			Qualification,
 		}

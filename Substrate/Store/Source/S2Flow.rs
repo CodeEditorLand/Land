@@ -120,27 +120,27 @@ fn Defaults_Decl() -> Vec<Type> {
 	let Root = crate::S2Cell::Key(1u64 << 60);
 
 	let mut Row = Type {
-		Id:String::from("S2Flow/Boot.Advance"),
+		Checks:Vec::new(),
+
+		Digest:String::new(),
 
 		Element:String::from("Rest"),
 
-		Path:Root.clone(),
-
-		Steps:vec![String::from("S2Sequence/Boot.Advance")],
+		Id:String::from("S2Flow/Boot.Advance"),
 
 		Inputs:vec![String::from("Phase")],
 
 		Outputs:vec![String::from("mark")],
 
-		Reducer:String::from("FlowProjection::Project"),
-
-		Checks:Vec::new(),
-
 		Parent:String::new(),
+
+		Path:Root.clone(),
+
+		Reducer:String::from("FlowProjection::Project"),
 
 		Region:Root,
 
-		Digest:String::new(),
+		Steps:vec![String::from("S2Sequence/Boot.Advance")],
 	};
 
 	Row.Digest = Digest_For(&Row);

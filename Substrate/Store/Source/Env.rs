@@ -243,7 +243,7 @@ pub fn Derive(Root:&std::path::Path) -> Result<Vec<Type>, String> {
 				String::from("Read")
 			};
 
-			Type { Key, Profiles, Value, Reader, Verdict }
+			Type { Key, Profiles, Reader, Value, Verdict }
 		})
 		.collect())
 }

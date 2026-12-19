@@ -66,7 +66,7 @@ impl Parse for Request {
 
 		let Body:Stream = Input.parse()?;
 
-		Ok(Self { Name, Body })
+		Ok(Self { Body, Name })
 	}
 }
 

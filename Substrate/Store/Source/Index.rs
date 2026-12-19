@@ -79,9 +79,9 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		.into_iter()
 		.map(|Each| {
 			Type {
-				Table:Each.Table,
-				Name:Each.Name,
 				Columns:Each.Columns,
+				Name:Each.Name,
+				Table:Each.Table,
 				Unique:Each.Unique,
 			}
 		})

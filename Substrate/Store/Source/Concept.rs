@@ -183,19 +183,19 @@ pub fn Fold(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		}
 
 		let mut Row = Type {
-			Id:Each.Name.to_string(),
+			Definition:Each.Message.to_string(),
 
-			Title:Each.Title.to_string(),
+			Digest:String::new(),
 
 			Family:Each.Name.to_string(),
 
-			Source:String::from("land"),
+			Id:Each.Name.to_string(),
 
-			Definition:Each.Message.to_string(),
+			Source:String::from("land"),
 
 			Status:String::from("Adopted"),
 
-			Digest:String::new(),
+			Title:Each.Title.to_string(),
 		};
 
 		Row.Digest = Digest_For(&Row);
@@ -219,21 +219,21 @@ pub fn Seal(Store:&std::path::Path) -> Result<crate::Freeze::Type, String> {
 		.unwrap_or_else(|_| "\"\"".to_string());
 
 	let mut Row = crate::Freeze::Type {
+		Derivation:String::from("Concept::Seal"),
+
+		Digest:String::new(),
+
 		Id:String::from("Build/Concept/concepts/Set"),
 
-		Variant:String::from("Build"),
+		Key:String::from("Set"),
 
 		Kind:String::from("Concept"),
 
 		Target:String::from("concepts"),
 
-		Key:String::from("Set"),
-
 		Value,
 
-		Digest:String::new(),
-
-		Derivation:String::from("Concept::Seal"),
+		Variant:String::from("Build"),
 	};
 
 	Row.Digest = crate::Freeze::Digest_For(&Row);
@@ -254,19 +254,19 @@ fn Defaults_Decl() -> Vec<Type> {
 
 	           Status:&str| {
 		let mut Each = Type {
-			Id:Id.to_string(),
+			Definition:Definition.to_string(),
 
-			Title:Title.to_string(),
+			Digest:String::new(),
 
 			Family:Family.to_string(),
 
-			Source:Source.to_string(),
+			Id:Id.to_string(),
 
-			Definition:Definition.to_string(),
+			Source:Source.to_string(),
 
 			Status:Status.to_string(),
 
-			Digest:String::new(),
+			Title:Title.to_string(),
 		};
 
 		Each.Digest = Digest_For(&Each);

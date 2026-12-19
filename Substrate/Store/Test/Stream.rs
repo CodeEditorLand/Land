@@ -36,10 +36,10 @@ fn since_walks_commits_and_resumes_from_a_cursor() {
 	Store::HostEntry::Write(
 		&At,
 		&[Store::HostEntry::Type {
-			Host:"Tauri".to_string(),
 			From:"a".to_string(),
-			To:"b".to_string(),
+			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),
+			To:"b".to_string(),
 		}],
 	)
 	.expect("write host entry");

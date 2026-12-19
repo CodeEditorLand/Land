@@ -99,17 +99,17 @@ pub fn From(
 
 	let Desktop = || {
 		Type {
-			Id:String::from("Active"),
+			Forbidden:Vec::new(),
 
 			Host:String::from("Desktop"),
+
+			Id:String::from("Active"),
 
 			Required:vec![
 				String::from("CommandRelay"),
 				String::from("Window"),
 				String::from("DocumentService"),
 			],
-
-			Forbidden:Vec::new(),
 		}
 	};
 
@@ -131,13 +131,13 @@ pub fn From(
 
 			if !Tauri_Ipc && !Mountain_Providers {
 				Ok(Type {
-					Id:String::from("Active"),
+					Forbidden:vec![String::from("Window")],
 
 					Host:String::from("Server"),
 
-					Required:vec![String::from("DocumentService")],
+					Id:String::from("Active"),
 
-					Forbidden:vec![String::from("Window")],
+					Required:vec![String::from("DocumentService")],
 				})
 			} else {
 				Ok(Desktop())

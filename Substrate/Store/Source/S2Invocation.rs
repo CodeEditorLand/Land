@@ -98,7 +98,17 @@ pub fn Digest_For(Each:&Type) -> String {
 /// The stored seed invocation: the boot `Advance` call of the `Texted` shape.
 fn Defaults_Decl() -> Vec<Type> {
 	let mut Row = Type {
+		Args:vec![String::from("Phase")],
+
+		Digest:String::new(),
+
 		Id:String::from("Boot.Advance.Invoke"),
+
+		Result:String::from("pending"),
+
+		Seq:1,
+
+		Sequence:String::from("S2Sequence/Boot.Advance"),
 
 		Shape:String::from("S2Shape/Texted"),
 
@@ -106,16 +116,6 @@ fn Defaults_Decl() -> Vec<Type> {
 			"Element/Rest/Configuration/Source/Rewrite/Programs/Boot/Main.ts:\
 			 36",
 		),
-
-		Args:vec![String::from("Phase")],
-
-		Result:String::from("pending"),
-
-		Sequence:String::from("S2Sequence/Boot.Advance"),
-
-		Seq:1,
-
-		Digest:String::new(),
 	};
 
 	Row.Digest = Digest_For(&Row);

@@ -29,21 +29,21 @@ use Support::Scratch;
 
 fn Row(Name:&str, Primary:bool, Unique:bool) -> Column::Type {
 	Column::Type {
-		Table:"Position".to_string(),
-
-		Name:Name.to_string(),
-
-		Type:"number".to_string(),
+		AutoInc:false,
 
 		Default:String::new(),
 
-		AutoInc:false,
+		Name:Name.to_string(),
+
+		Position:0,
 
 		Primary,
 
-		Unique,
+		Table:"Position".to_string(),
 
-		Position:0,
+		Type:"number".to_string(),
+
+		Unique,
 	}
 }
 

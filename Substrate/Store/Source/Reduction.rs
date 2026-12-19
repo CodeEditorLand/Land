@@ -99,11 +99,11 @@ pub fn Append(
 	let Seq = S!(Or_Map(Last, |Each| Each.Seq + 1, 1));
 
 	let One = Type {
+		Output_Digest:Output_Digest.to_string(),
+
 		Reducer:Reducer.to_string(),
 
 		Seq,
-
-		Output_Digest:Output_Digest.to_string(),
 
 		Touches:Touches.to_vec(),
 	};

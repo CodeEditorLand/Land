@@ -157,21 +157,21 @@ fn Defaults_Decl() -> Vec<Type> {
 		let mut Each = Type {
 			Cell:Key(Id),
 
-			Parent:String::new(),
-
-			Level:0,
+			Digest:String::new(),
 
 			Face:Face as u8,
 
-			Token:Token(Id),
+			Family:String::from("S2Cell"),
 
 			Kind:String::from("Root"),
 
-			Family:String::from("S2Cell"),
+			Level:0,
+
+			Parent:String::new(),
 
 			Ref:format!("Face/{Face}"),
 
-			Digest:String::new(),
+			Token:Token(Id),
 		};
 
 		Each.Digest = Digest_For(&Each);

@@ -122,7 +122,7 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 	let Settled =
 		S!(Or_Map(Previous.as_ref(), |Each| Each.State == State, false));
 
-	let Row = Type { Round, Input, State, Settled };
+	let Row = Type { Input, Round, Settled, State };
 
 	let mut Rows = Existing;
 

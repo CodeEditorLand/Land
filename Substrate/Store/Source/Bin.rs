@@ -371,19 +371,19 @@ fn Change(Arguments:&[String]) {
 	}
 
 	let One = Store::Change::Type {
-		Path:Arguments[2].clone(),
+		After:Arguments[4].clone(),
+
+		At:Arguments[8].clone(),
 
 		Before:Arguments[3].clone(),
 
-		After:Arguments[4].clone(),
+		Gate:Arguments[6].clone(),
+
+		Path:Arguments[2].clone(),
 
 		Predicate:Arguments[5].clone(),
 
-		Gate:Arguments[6].clone(),
-
 		Verdict:Arguments[7].clone(),
-
-		At:Arguments[8].clone(),
 	};
 
 	match Store::Change::Write(std::path::Path::new(&Arguments[1]), &[One]) {
@@ -1707,17 +1707,17 @@ fn Host(Arguments:&[String]) {
 		.map(|Each| {
 			serde_json::json!({
 				"From":Each.From,
-				"To":Each.To,
 				"Mode":Each.Mode,
+				"To":Each.To,
 			})
 		})
 		.collect();
 
 	let Value = serde_json::json!({
+		"Entries":Entries,
+		"FrontendDist":Host.FrontendDist,
 		"Id":Host.Id,
 		"Root":Host.Root,
-		"FrontendDist":Host.FrontendDist,
-		"Entries":Entries,
 	});
 
 	println!("{Value}");

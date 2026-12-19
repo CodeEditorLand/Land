@@ -259,21 +259,21 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		.into_iter()
 		.map(|(Key, (Value, Derivation))| {
 			let mut Row = Type {
+				Derivation,
+
+				Digest:String::new(),
+
 				Id:format!("{Variant}/Product/product/{Key}"),
 
-				Variant:Variant.clone(),
+				Key,
 
 				Kind:"Product".to_string(),
 
 				Target:"product".to_string(),
 
-				Key,
-
 				Value,
 
-				Digest:String::new(),
-
-				Derivation,
+				Variant:Variant.clone(),
 			};
 
 			Row.Digest = Digest_For(&Row);
@@ -321,21 +321,21 @@ fn Platform_Rows(Variant:&str) -> Vec<Type> {
 		.iter()
 		.map(|(Key, Value)| {
 			let mut Row = Type {
+				Derivation:format!("platform.ts/host/{Os}"),
+
+				Digest:String::new(),
+
 				Id:format!("{Variant}/Platform/vs/base/common/platform/{Key}"),
 
-				Variant:Variant.to_string(),
+				Key:Key.to_string(),
 
 				Kind:"Platform".to_string(),
 
 				Target:"vs/base/common/platform".to_string(),
 
-				Key:Key.to_string(),
-
 				Value:Value.to_string(),
 
-				Digest:String::new(),
-
-				Derivation:format!("platform.ts/host/{Os}"),
+				Variant:Variant.to_string(),
 			};
 
 			Row.Digest = Digest_For(&Row);

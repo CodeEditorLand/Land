@@ -29,15 +29,15 @@ use Support::Scratch;
 
 fn Row(Id:&str, From:&str, To:&str, Kind:&str, Order:u32) -> Connection::Type {
 	Connection::Type {
-		Id:Id.to_string(),
-
 		From:From.to_string(),
 
-		To:To.to_string(),
+		Id:Id.to_string(),
 
 		Kind:Kind.to_string(),
 
 		Order,
+
+		To:To.to_string(),
 	}
 }
 
@@ -163,22 +163,22 @@ fn freeze_run_composes_the_pipeline_in_one_transaction() {
 	let At = Scratch("freeze-run");
 
 	let mut Row = Store::Freeze::Type {
+		Derivation:"platform.ts".to_string(),
+
+		Digest:String::new(),
+
 		Id:"macos-arm64-desktop/Platform/vs/base/common/platform/isMacintosh"
 			.to_string(),
 
-		Variant:"macos-arm64-desktop".to_string(),
+		Key:"isMacintosh".to_string(),
 
 		Kind:"Platform".to_string(),
 
 		Target:"vs/base/common/platform".to_string(),
 
-		Key:"isMacintosh".to_string(),
-
 		Value:"true".to_string(),
 
-		Digest:String::new(),
-
-		Derivation:"platform.ts".to_string(),
+		Variant:"macos-arm64-desktop".to_string(),
 	};
 
 	Row.Digest = Store::Freeze::Digest_For(&Row);

@@ -105,13 +105,13 @@ pub fn Derive(
 			}
 
 			Out.push(Type {
-				Service:Key.clone(),
-
-				Symbol:One.Symbol.clone(),
+				Context:String::from(Context_Of(File)),
 
 				Module:File.clone(),
 
-				Context:String::from(Context_Of(File)),
+				Service:Key.clone(),
+
+				Symbol:One.Symbol.clone(),
 			});
 		}
 	}
@@ -146,11 +146,11 @@ pub fn Write_With(
 
 	{
 		let Metadata = serde_json::json!({
-			"Schema":SCHEMA,
-			"Scope":"global",
 			"Derivation":Derivation,
 			"Projection":Projection,
 			"Scanned":Scanned,
+			"Schema":SCHEMA,
+			"Scope":"global",
 			"Skipped":Skipped,
 		});
 

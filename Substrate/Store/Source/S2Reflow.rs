@@ -63,9 +63,7 @@ pub fn Sequence(Each:&S2Sequence::Type) -> S2Sequence::Type {
 }
 
 /// Recompute a flow's cover from its path and reseal it.
-pub fn Flow(Each:&S2Flow::Type) -> S2Flow::Type {
-	Spatial::Reflow::Apply(Each)
-}
+pub fn Flow(Each:&S2Flow::Type) -> S2Flow::Type { Spatial::Reflow::Apply(Each) }
 
 /// Recompute a shape's cover from its path and reseal it.
 pub fn Shape(Each:&S2Shape::Type) -> S2Shape::Type {
@@ -108,12 +106,12 @@ pub fn All(
 	let (Shapes, Shape_Changed) = Spatial::Reflow::Batch(Shapes);
 
 	Outcome {
-		Sequences,
+		Changed:Sequence_Changed + Flow_Changed + Shape_Changed,
 
 		Flows,
 
-		Shapes,
+		Sequences,
 
-		Changed:Sequence_Changed + Flow_Changed + Shape_Changed,
+		Shapes,
 	}
 }

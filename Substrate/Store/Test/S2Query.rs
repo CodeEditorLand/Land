@@ -27,27 +27,27 @@ use Support::Scratch;
 
 fn Decl(Module:&str, Name:&str) -> Schema::Type {
 	Schema::Type {
+		Derivation:String::from("test"),
+
+		Extends:Vec::new(),
+
+		Holes:Vec::new(),
+
 		Id:format!("{Module}#{Name}"),
 
 		Kind:String::from("interface"),
 
-		Name:String::from(Name),
-
-		Module:String::from(Module),
-
 		Line:Some(1),
-
-		SourceSha256:None,
-
-		Side:String::from("browser"),
-
-		Extends:Vec::new(),
 
 		Members:Vec::new(),
 
-		Holes:Vec::new(),
+		Module:String::from(Module),
 
-		Derivation:String::from("test"),
+		Name:String::from(Name),
+
+		Side:String::from("browser"),
+
+		SourceSha256:None,
 	}
 }
 
@@ -96,23 +96,23 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 		let mut Each = Store::S2Cell::Type {
 			Cell:Store::S2Cell::Key(Id),
 
+			Digest:String::new(),
+
+			Face:Store::S2Cell::Face(Id),
+
+			Family:String::from("S2Shape"),
+
+			Kind:String::from("Shape"),
+
+			Level:Store::S2Cell::Level(Id),
+
 			Parent:Store::S2Cell::Parent(Id)
 				.map(Store::S2Cell::Key)
 				.unwrap_or_default(),
 
-			Level:Store::S2Cell::Level(Id),
-
-			Face:Store::S2Cell::Face(Id),
-
-			Token:Store::S2Cell::Token(Id),
-
-			Kind:String::from("Shape"),
-
-			Family:String::from("S2Shape"),
-
 			Ref:String::from("test"),
 
-			Digest:String::new(),
+			Token:Store::S2Cell::Token(Id),
 		};
 
 		Each.Digest = Store::S2Cell::Digest_For(&Each);
@@ -167,27 +167,27 @@ fn Invocations_In_Follows_Their_Sequence_Cell() {
 		let Key = String::from(Key);
 
 		Store::Surface::Type {
+			Derivation:String::from("test"),
+
 			Id:Store::Surface::Id_Of(&Plane, &Mechanism, &Key, ""),
-
-			Plane,
-
-			Mechanism,
 
 			Key,
 
-			Method:String::new(),
+			Mechanism,
 
-			Signature:String::new(),
+			Method:String::new(),
 
 			Owner:String::new(),
 
+			Plane,
+
 			Provider:String::from("Unknown"),
+
+			Signature:String::new(),
 
 			Source:String::from("fixture.ts:1"),
 
 			Status:String::from("Derived"),
-
-			Derivation:String::from("test"),
 		}
 	};
 

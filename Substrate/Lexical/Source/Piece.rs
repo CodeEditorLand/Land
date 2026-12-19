@@ -102,42 +102,42 @@ impl Leaf {
 	/// Build a synthetic punctuation leaf.
 	pub fn Punct(Text:&str) -> Self {
 		Self {
-			Kind:Kind::Punct,
+			Joint:false,
 
-			Text:Text.to_string(),
+			Kind:Kind::Punct,
 
 			Span:Span::call_site(),
 
-			Joint:false,
+			Text:Text.to_string(),
 		}
 	}
 
 	/// Build a synthetic identifier leaf.
 	pub fn Ident(Text:&str) -> Self {
 		Self {
-			Kind:Kind::Ident,
+			Joint:false,
 
-			Text:Text.to_string(),
+			Kind:Kind::Ident,
 
 			Span:Span::call_site(),
 
-			Joint:false,
+			Text:Text.to_string(),
 		}
 	}
 
 	/// Build a leaf from a proc-macro identifier token.
 	pub fn Token_Ident(Text:String, Span:Span) -> Self {
-		Self { Kind:Kind::Ident, Text, Span, Joint:false }
+		Self { Joint:false, Kind:Kind::Ident, Span, Text }
 	}
 
 	/// Build a leaf from a proc-macro punctuation token.
 	pub fn Token_Punct(Text:String, Span:Span, Joint:bool) -> Self {
-		Self { Kind:Kind::Punct, Text, Span, Joint }
+		Self { Joint, Kind:Kind::Punct, Span, Text }
 	}
 
 	/// Build a leaf from a proc-macro literal token.
 	pub fn Token_Literal(Text:String, Span:Span) -> Self {
-		Self { Kind:Kind::Literal, Text, Span, Joint:false }
+		Self { Joint:false, Kind:Kind::Literal, Span, Text }
 	}
 
 	/// Whether the leaf spells an identifier or keyword.
@@ -376,13 +376,13 @@ pub fn Normalize(Pieces:&[Piece]) -> Vec<Piece> {
 					if let Some(Last) = Output.last() {
 						if Needs_Space(Last, &Current) {
 							Output.push(Piece::Leaf(Leaf {
-								Kind:Kind::Trivia,
+								Joint:false,
 
-								Text:String::from(" "),
+								Kind:Kind::Trivia,
 
 								Span:Span::call_site(),
 
-								Joint:false,
+								Text:String::from(" "),
 							}));
 						}
 					}
@@ -404,13 +404,13 @@ pub fn Normalize(Pieces:&[Piece]) -> Vec<Piece> {
 					if let Some(Last) = Output.last() {
 						if Needs_Space(Last, &Current) {
 							Output.push(Piece::Leaf(Leaf {
-								Kind:Kind::Trivia,
+								Joint:false,
 
-								Text:String::from(" "),
+								Kind:Kind::Trivia,
 
 								Span:Span::call_site(),
 
-								Joint:false,
+								Text:String::from(" "),
 							}));
 						}
 					}

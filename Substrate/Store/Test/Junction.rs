@@ -58,7 +58,7 @@ struct Realize {
 }
 
 impl Realize {
-	fn New(Tree:String) -> Self { Self { Tree, Calls:Cell::new(0) } }
+	fn New(Tree:String) -> Self { Self { Calls:Cell::new(0), Tree } }
 }
 
 impl Producer for Realize {

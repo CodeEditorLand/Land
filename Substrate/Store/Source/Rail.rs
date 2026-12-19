@@ -82,7 +82,7 @@ impl Touch {
 fn Rail_Of(Id:&str, State:&str, Seq:u64) -> Type {
 	let Digest = crate::Seal::Digest(&[Id, State]);
 
-	Type { Id:Id.to_string(), State:State.to_string(), Seq, Digest }
+	Type { Digest, Id:Id.to_string(), Seq, State:State.to_string() }
 }
 
 /// The pure reducer: rails and touches from capabilities, compositions, routes
@@ -164,8 +164,6 @@ pub fn Reduce(
 
 		if Changed {
 			Touches.push(Touch {
-				Rail:One.Id.clone(),
-
 				By:String::from("Rail::Reduce"),
 
 				Event:String::from(if Previous.is_none() {
@@ -174,9 +172,11 @@ pub fn Reduce(
 					"Changed"
 				}),
 
-				State:One.State.clone(),
+				Rail:One.Id.clone(),
 
 				Seq,
+
+				State:One.State.clone(),
 			});
 		}
 

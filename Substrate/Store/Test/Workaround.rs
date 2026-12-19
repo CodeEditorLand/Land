@@ -25,29 +25,29 @@ use Store::Workaround::{Type, Validate};
 
 fn Row() -> Type {
 	Type {
-		Id:String::from("Rest/Example"),
+		Cause:String::from("Obligation/Extension::Shared"),
+
+		Derivation:String::from("test"),
 
 		Element:String::from("Rest"),
 
+		Evidence:String::from("marker:typescript-runtime"),
+
+		Id:String::from("Rest/Example"),
+
 		Kind:String::from("Workaround"),
-
-		Regime:vec![String::from("TierIPC=Node")],
-
-		Target:String::from("extensions/node_modules/typescript"),
 
 		Mechanism:String::from("substitute"),
 
-		Cause:String::from("Obligation/Extension::Shared"),
+		Regime:vec![String::from("TierIPC=Node")],
 
 		Retire:String::from("derive the runtime requirement from the manifest"),
 
-		Witness:String::from("Rest/Test/Extension::Runtime_Entry_Exists"),
-
-		Evidence:String::from("marker:typescript-runtime"),
-
 		Status:String::from("Open"),
 
-		Derivation:String::from("test"),
+		Target:String::from("extensions/node_modules/typescript"),
+
+		Witness:String::from("Rest/Test/Extension::Runtime_Entry_Exists"),
 	}
 }
 
