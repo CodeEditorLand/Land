@@ -3,6 +3,7 @@ exclude = [
 	"Dependency/Microsoft/Dependency/Editor/cli",
 	"Dependency/Microsoft/Dependency/Editor/build/win32",
 	"Dependency/Tauri",
+	"Dependency/Development/Dependency/napi-rs",
 	"Dependency/Development/Dependency/rowan",
 	"Dependency/Development/Dependency/rust-analyzer",
 ]
@@ -41,6 +42,7 @@ members = [
 	"Element/Rest",
 	"Element/SideCar",
 	"Element/Water",
+	"Element/Water/Addon",
 	"Element/Water/Compile",
 	"Element/Vine",
 ]
