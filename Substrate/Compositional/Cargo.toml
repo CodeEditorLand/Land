@@ -12,6 +12,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 quote = { workspace = true }
+Hosted = { workspace = true }
 Kernel = { workspace = true }
 Composite = { workspace = true }
 Evidential = { workspace = true }
