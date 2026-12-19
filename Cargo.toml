@@ -45,6 +45,8 @@ members = [
 	"Element/Water/Addon",
 	"Element/Water/Compile",
 	"Element/Water/Events",
+	"Element/Water/Example/Record",
+	"Element/Water/Example/Passthrough",
 	"Element/Vine",
 ]
 resolver = "3"
