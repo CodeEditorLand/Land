@@ -7,6 +7,10 @@
 //! - `File` owns file reads, writes, copies and directory setup.
 //! - `JSON` owns JSON file reads and writes over `Tabular::JSON`.
 //! - `Code` owns Rust source rendering and const reading (`quote` + `syn`).
+//! - `Markdown` owns markdown document composition (`Document`, `Heading`,
+//!   `Paragraph`, `Bullet`, `CodeBlock`).
+//! - `TS` owns structured TypeScript emitter nodes (`Interface`, `Field`,
+//!   `TypeAlias`, `Method`, `Declare`, `Const`, `Object`, `Call`, `Block`).
 //!
 //! ## Limits
 //!
@@ -29,5 +33,9 @@ pub mod Code;
 pub mod File;
 
 pub mod JSON;
+
+pub mod Markdown;
+
+pub mod TS;
 
 pub mod Walk;

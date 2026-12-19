@@ -56,9 +56,13 @@ members = [
 	"Element/Water/Script",
 	"Element/Water/Emit",
 	"Element/Water/Environment",
+	"Element/Water/Flow",
 	"Element/Water/Harness",
 	"Element/Water/Map",
 	"Element/Water/Node",
+	"Element/Water/Parity",
+	"Element/Water/Policy",
+	"Element/Water/Reverse",
 	"Element/Water/Schema",
 	"Element/Water/Shock",
 	"Element/Water/Surface",
@@ -91,9 +95,13 @@ WaterCore = { path = "Element/Water/Core" }
 WaterCoverage = { path = "Element/Water/Coverage" }
 WaterEmit = { path = "Element/Water/Emit" }
 WaterEnvironment = { path = "Element/Water/Environment" }
+WaterFlow = { path = "Element/Water/Flow" }
 WaterHarness = { path = "Element/Water/Harness" }
 WaterMap = { path = "Element/Water/Map" }
 WaterNode = { path = "Element/Water/Node" }
+WaterParity = { path = "Element/Water/Parity" }
+WaterPolicy = { path = "Element/Water/Policy" }
+WaterReverse = { path = "Element/Water/Reverse" }
 WaterSchema = { path = "Element/Water/Schema" }
 WaterShock = { path = "Element/Water/Shock" }
 WaterSurface = { path = "Element/Water/Surface" }

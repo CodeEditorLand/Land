@@ -24,6 +24,17 @@ pub fn Render(Tokens:TokenStream, Header:&str) -> String {
 	format!("{}\n{}\n", Header, Tokens)
 }
 
+/// Renders a token stream under a header comment, formatted with
+/// `prettyplease` after parsing with `syn`; falls back to `Render` when the
+/// tokens are not a complete Rust file.
+pub fn Pretty(Tokens:TokenStream, Header:&str) -> String {
+	match syn::parse2::<syn::File>(Tokens.clone()) {
+		Ok(File) => format!("{}\n{}", Header, prettyplease::unparse(&File)),
+
+		Err(_) => Render(Tokens, Header),
+	}
+}
+
 /// Creates a call-site identifier.
 pub fn Ident(Name:&str) -> IdentToken {
 	IdentToken::new(Name, Span::call_site())
