@@ -26,6 +26,9 @@
 	"[xml]": {
 		"editor.defaultFormatter": "redhat.vscode-xml"
 	},
+	"[yaml]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
 	"editor.defaultFormatter": "esbenp.prettier-vscode",
 	"explorer.excludeGitIgnore": false,
 	"files.exclude": {
@@ -131,7 +134,19 @@
 		"permissions",
 		"commands"
 	],
+	"git.autoRepositoryDetection": "subFolders",
 	"git.countBadge": "all",
+	"git.detectSubmodules": true,
+	"git.detectSubmodulesLimit": 0,
+	"git.repositoryScanIgnoredFolders": [
+		"node_modules",
+		"Target",
+		"target",
+		"dist",
+		"vendor",
+		"Generated"
+	],
+	"git.repositoryScanMaxDepth": 4,
 	"js/ts.tsc.autoDetect": "off",
 	"js/ts.tsdk.path": "node_modules/typescript/lib",
 	"js/ts.tsdk.promptToUseWorkspaceVersion": true,
@@ -188,18 +203,8 @@
 		"**/tauri-codegen-assets": true
 	},
 	"shellformat.path": "/opt/homebrew/bin/shfmt",
-	"typescript.tsserver.pluginPaths": ["./Element/Sky/node_modules"],
-	"vsicons.presets.angular": true,
-	"git.repositoryScanMaxDepth": 4,
-	"git.detectSubmodules": true,
-	"git.detectSubmodulesLimit": 0,
-	"git.repositoryScanIgnoredFolders": [
-		"node_modules",
-		"Target",
-		"target",
-		"dist",
-		"vendor",
-		"Generated"
+	"typescript.tsserver.pluginPaths": [
+		"./Element/Sky/node_modules"
 	],
-	"git.autoRepositoryDetection": "subFolders"
+	"vsicons.presets.angular": true
 }
