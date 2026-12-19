@@ -46,7 +46,7 @@ pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
 		#[allow(unused_macros)]
 		macro_rules! #Macro_Name {
 			( #Dollar ( #Dollar #Tokens : tt ) * ) => {
-				::Lexeme::Local!( #Macro_Name , #Dollar ( #Dollar #Tokens ) * )
+				Lexeme::Local!( #Macro_Name , #Dollar ( #Dollar #Tokens ) * )
 			};
 		}
 	})

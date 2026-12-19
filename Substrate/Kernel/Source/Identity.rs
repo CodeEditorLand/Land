@@ -46,7 +46,7 @@ pub fn Digest_Of(Text:&str) -> Digest {
 
 /// Fold text into one canonical line: tabs, newlines and carriage returns
 /// become spaces.
-pub fn Canonical(Value:&str) -> String { ::Evidential::Clean(Value) }
+pub fn Canonical(Value:&str) -> String { Evidential::Clean(Value) }
 
 /// Whether a digest matches the SHA-256 of the given text.
 pub fn Verify(Text:&str, Digest:&str) -> bool { Digest_Of(Text) == Digest }

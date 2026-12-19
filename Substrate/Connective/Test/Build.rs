@@ -23,7 +23,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use ::Connective::{Build::Build, Cfg::Cfg};
+use Connective::{Build::Build, Cfg::Cfg};
 
 #[test]
 fn Watch_And_Watch_Env_Deduplicate_While_Exact_Keeps_Duplicates() {
@@ -148,7 +148,7 @@ fn Text_Parse_And_Digest_Round_Trip() {
 
 	assert_eq!(Parsed.Digest(), Original.Digest());
 
-	assert_eq!(Parsed.Digest(), ::Connective::Digest_Of(&Text));
+	assert_eq!(Parsed.Digest(), Connective::Digest_Of(&Text));
 }
 
 #[test]

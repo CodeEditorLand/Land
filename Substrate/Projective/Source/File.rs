@@ -55,7 +55,7 @@ pub fn Gate(Dir:&Path, File:&str, Expected:&str) -> Result<(), String> {
 }
 
 /// The SHA-256 of a whole text, as hex.
-pub fn Digest_Of(Text:&str) -> String { ::Connective::Digest_Of(Text) }
+pub fn Digest_Of(Text:&str) -> String { Connective::Digest_Of(Text) }
 
 /// Lowercase hex, so a digest is comparable as text.
 pub fn Hex(Bytes:&[u8]) -> String {

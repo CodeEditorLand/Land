@@ -16,25 +16,25 @@
 
 use crate::{S2Flow, S2Invocation, S2Sequence, S2Shape};
 
-impl ::Spatial::Query::Path_Row for S2Shape::Type {
+impl Spatial::Query::Path_Row for S2Shape::Type {
 	fn Id(&self) -> &str { &self.Id }
 
 	fn Path(&self) -> &str { &self.Path }
 }
 
-impl ::Spatial::Query::Path_Row for S2Sequence::Type {
+impl Spatial::Query::Path_Row for S2Sequence::Type {
 	fn Id(&self) -> &str { &self.Id }
 
 	fn Path(&self) -> &str { &self.Path }
 }
 
-impl ::Spatial::Query::Path_Row for S2Flow::Type {
+impl Spatial::Query::Path_Row for S2Flow::Type {
 	fn Id(&self) -> &str { &self.Id }
 
 	fn Path(&self) -> &str { &self.Path }
 }
 
-impl ::Spatial::Query::Link_Row for S2Invocation::Type {
+impl Spatial::Query::Link_Row for S2Invocation::Type {
 	fn Target(&self) -> &str { &self.Sequence }
 }
 
@@ -44,7 +44,7 @@ pub fn Shapes_In<'a>(
 
 	Cell:u64,
 ) -> Vec<&'a S2Shape::Type> {
-	::Spatial::Query::In(Shapes, Cell)
+	Spatial::Query::In(Shapes, Cell)
 }
 
 /// The shapes inside the cell of `Parts` (`S2Cell::Cell_Of_Path`).
@@ -53,7 +53,7 @@ pub fn Shapes_In_Path<'a>(
 
 	Parts:&[&str],
 ) -> Result<Vec<&'a S2Shape::Type>, String> {
-	::Spatial::Query::In_Path(Shapes, Parts)
+	Spatial::Query::In_Path(Shapes, Parts)
 }
 
 /// The sequences whose path cell lies inside `Cell`.
@@ -62,7 +62,7 @@ pub fn Sequences_In<'a>(
 
 	Cell:u64,
 ) -> Vec<&'a S2Sequence::Type> {
-	::Spatial::Query::In(Sequences, Cell)
+	Spatial::Query::In(Sequences, Cell)
 }
 
 /// The flows whose path cell lies inside `Cell`.
@@ -71,7 +71,7 @@ pub fn Flows_In<'a>(
 
 	Cell:u64,
 ) -> Vec<&'a S2Flow::Type> {
-	::Spatial::Query::In(Flows, Cell)
+	Spatial::Query::In(Flows, Cell)
 }
 
 /// The invocations whose sequence's path cell lies inside `Cell`.
@@ -82,7 +82,7 @@ pub fn Invocations_In<'a>(
 
 	Cell:u64,
 ) -> Vec<&'a S2Invocation::Type> {
-	::Spatial::Query::Linked_In(Invocations, Sequences, Cell)
+	Spatial::Query::Linked_In(Invocations, Sequences, Cell)
 }
 
 /// The `S2Cell` rows whose cell lies inside `Cell`, read by one redb range
@@ -92,7 +92,7 @@ pub fn Cells_In(
 
 	Cell:u64,
 ) -> Result<Vec<crate::S2Cell::Type>, String> {
-	::Spatial::Query::Cells_In(
+	Spatial::Query::Cells_In(
 		|Min, Max| {
 			crate::Family::Read_Range::<crate::S2Cell::Type>(
 				Store,
@@ -111,7 +111,7 @@ pub fn Cells_In_Path(
 
 	Parts:&[&str],
 ) -> Result<Vec<crate::S2Cell::Type>, String> {
-	::Spatial::Query::Cells_In_Path(
+	Spatial::Query::Cells_In_Path(
 		|Min, Max| {
 			crate::Family::Read_Range::<crate::S2Cell::Type>(
 				Store,

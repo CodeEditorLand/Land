@@ -41,7 +41,7 @@ use std::{
 	sync::{Mutex, OnceLock},
 };
 
-use ::Evidential::Word;
+use Evidential::Word;
 
 static PLANE:OnceLock<Mutex<Ring>> = OnceLock::new();
 
@@ -85,13 +85,13 @@ impl Entry {
 	pub fn Text(&self) -> String {
 		let Field:Vec<&str> = self.Field.iter().map(String::as_str).collect();
 
-		::Evidential::Text(self.Word, &Field)
+		Evidential::Text(self.Word, &Field)
 	}
 
 	/// Check that no field contains a tab, newline or carriage return.
 	pub fn Check(&self) -> Result<(), String> {
 		for Each in &self.Field {
-			if !::Evidential::Single_Line(Each) {
+			if !Evidential::Single_Line(Each) {
 				return Err(format!(
 					"development entry field `{Each}` contains a tab, newline \
 					 or carriage return"
@@ -142,7 +142,7 @@ impl Ring {
 	/// entry that still fails its check is dropped.
 	pub fn Push(&mut self, Word:Word, Field:&[&str]) {
 		let Cleaned:Vec<String> =
-			Field.iter().map(|Each| ::Evidential::Clean(Each)).collect();
+			Field.iter().map(|Each| Evidential::Clean(Each)).collect();
 
 		let Borrowed:Vec<&str> = Cleaned.iter().map(String::as_str).collect();
 

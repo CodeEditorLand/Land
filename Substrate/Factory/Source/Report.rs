@@ -14,10 +14,10 @@
 //!   words and IDs.
 //! - `Report::Join` owns the separator and cleans tabs/newlines.
 
-pub use ::Evidential::Word;
+pub use Evidential::Word;
 
 /// SHA-256 of UTF-8 text as lowercase hex, delegated to the Connective seal.
-pub fn Digest_Of(Text:&str) -> String { ::Connective::Digest_Of(Text) }
+pub fn Digest_Of(Text:&str) -> String { Connective::Digest_Of(Text) }
 
 /// One expansion record.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -127,7 +127,7 @@ impl Record {
 	pub fn Text(&self) -> String {
 		let ID = self.ID.to_string();
 
-		::Evidential::Join(
+		Evidential::Join(
 			self.Word.Name(),
 			&[
 				&self.Shape,

@@ -21,7 +21,7 @@ use std::{cell::RefCell, path::Path};
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde::{Serialize, de::DeserializeOwned};
 /// How a family contributes to `Key::Collect`.
-pub use ::Tabular::Descriptor::{Descriptor, Key_Mode};
+pub use Tabular::Descriptor::{Descriptor, Key_Mode};
 
 // The active write transaction of the current thread: a `Write_Rows` (or a
 // reducer driving several writes) owns the transaction; every write and hook
@@ -1037,13 +1037,13 @@ pub fn Select<T, K:Ord>(
 
 	Key:impl Fn(&T) -> K,
 ) -> Vec<T> {
-	::Tabular::Select::Select(Rows, Predicate, Key)
+	Tabular::Select::Select(Rows, Predicate, Key)
 }
 
 /// Sort rows in place by a projected key: the shared tail of every `For_*`
 /// / `Reading` helper.
 pub fn Sort_By<T, K:Ord>(Rows:&mut [T], Key:impl Fn(&T) -> K) {
-	::Tabular::Select::Sort_By(Rows, Key);
+	Tabular::Select::Sort_By(Rows, Key);
 }
 
 /// SHA-256 over `(key, bytes)` pairs sorted by key: the family's canonical

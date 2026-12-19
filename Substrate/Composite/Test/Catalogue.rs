@@ -393,7 +393,7 @@ fn Seal_Digests_Verify_And_Canonicalise() {
 
 #[test]
 fn Delta_Between_And_Reverse() {
-	assert_eq!(Delta::Between("a", "a"), Delta::<&str>::Unchanged);
+	assert_eq!(Delta::Between("a", "a"), Delta::<&str>Unchanged);
 
 	assert!(Delta::Between("a", "a").Is_Unchanged());
 
@@ -409,7 +409,7 @@ fn Delta_Between_And_Reverse() {
 		Delta::Replaced { Before:"b", After:"a" }
 	);
 
-	assert_eq!(Delta::Unchanged.Reverse(), Delta::<&str>::Unchanged);
+	assert_eq!(Delta::Unchanged.Reverse(), Delta::<&str>Unchanged);
 
 	assert_eq!(Delta::Added("x").Reverse(), Delta::Removed("x"));
 

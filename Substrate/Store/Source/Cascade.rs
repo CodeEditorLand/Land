@@ -87,7 +87,7 @@ pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 /// Run the cascade until a pass appends nothing; returns the steps that
 /// changed.
 pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
-	let Result = ::Kernel::Fix::Fix(Vec::new(), 4, |Steps, _Pass| {
+	let Result = Kernel::Fix::Fix(Vec::new(), 4, |Steps, _Pass| {
 		let mut Next = Steps.clone();
 
 		for Id in Order(Store)? {
@@ -132,13 +132,13 @@ pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
 	match Result {
 		Ok((Steps, _Pass)) => Ok(Steps),
 
-		Err(::Kernel::Fix::Fix_Error::Step(Why)) => Err(Why),
+		Err(Kernel::Fix::Fix_Error::Step(Why)) => Err(Why),
 
-		Err(::Kernel::Fix::Fix_Error::Oscillates { Passes, State }) => {
+		Err(Kernel::Fix::Fix_Error::Oscillates { Passes, State }) => {
 			Err(format!("cascade oscillated in {Passes} passes: {State:?}"))
 		},
 
-		Err(::Kernel::Fix::Fix_Error::Unsettled { Passes, State }) => {
+		Err(Kernel::Fix::Fix_Error::Unsettled { Passes, State }) => {
 			Err(format!("cascade did not settle in {Passes} passes: {State:?}"))
 		},
 	}

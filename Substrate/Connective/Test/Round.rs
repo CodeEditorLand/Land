@@ -19,7 +19,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use ::Connective::{
+use Connective::{
 	Activation::{
 		Activation,
 		Cue,
@@ -281,7 +281,7 @@ fn Closure_Follows_Dependency_Edges() {
 
 #[test]
 fn Assembly_Graph_Builds_Materials_And_Providers() {
-	let Graph = ::Connective::Assembly_Graph(
+	let Graph = Connective::Assembly_Graph(
 		"Core",
 		&["Seal".to_string()],
 		&["clock".to_string()],
@@ -446,7 +446,7 @@ fn Vocabulary_Enums_Round_Trip() {
 
 #[test]
 fn Build_Text_Round_Trips() {
-	let mut Build = ::Connective::Build::Build::New();
+	let mut Build = Connective::Build::Build::New();
 
 	Build
 		.Watch("Cargo.toml")
@@ -456,7 +456,7 @@ fn Build_Text_Round_Trips() {
 
 	let Text = Build.Text();
 
-	let Parsed = ::Connective::Build::Build::Parse(&Text).expect("parse");
+	let Parsed = Connective::Build::Build::Parse(&Text).expect("parse");
 
 	assert_eq!(Parsed.Text(), Text);
 
@@ -464,7 +464,7 @@ fn Build_Text_Round_Trips() {
 
 	assert!(Parsed.Validate().is_ok());
 
-	let mut Exact = ::Connective::Build::Build::New();
+	let mut Exact = Connective::Build::Build::New();
 
 	Exact.Watch_Exact("Cargo.toml").Watch_Exact("Cargo.toml");
 

@@ -88,10 +88,10 @@ pub fn Digest_For(Each:&Type) -> String {
 
 /// The state of one rail, or `None` when the rail has no policy row.
 pub fn State_Of<'a>(Row:&'a [Type], Rail:&str) -> Option<&'a str> {
-	::Spatial::Query::Lookup(Row, Rail)
+	Spatial::Query::Lookup(Row, Rail)
 }
 
-impl ::Spatial::Query::Keyed_Row for Type {
+impl Spatial::Query::Keyed_Row for Type {
 	fn Key(&self) -> &str { &self.Rail }
 
 	fn Value(&self) -> &str { &self.State }

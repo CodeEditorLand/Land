@@ -18,7 +18,7 @@
 
 use std::path::Path;
 
-pub use ::Operational::Migration::{Safe, Safe_Changes};
+pub use Operational::Migration::{Safe, Safe_Changes};
 
 /// The schema string recorded for one projection, when the store has one.
 pub fn Stored_Schema(

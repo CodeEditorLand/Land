@@ -164,7 +164,7 @@ pub fn Settle(
 
 	let mut Last_Templates:Vec<(String, String)> = Vec::new();
 
-	let Result = ::Kernel::Fix::Fix(
+	let Result = Kernel::Fix::Fix(
 		None::<Vec<(String, String)>>,
 		8,
 		|_Previous, _Pass| {
@@ -223,10 +223,10 @@ pub fn Settle(
 			Err("generated registries did not settle in 8 passes".to_string())
 		},
 
-		Err(::Kernel::Fix::Fix_Error::Step(Why)) => Err(Why),
+		Err(Kernel::Fix::Fix_Error::Step(Why)) => Err(Why),
 
-		Err(::Kernel::Fix::Fix_Error::Oscillates { .. })
-		| Err(::Kernel::Fix::Fix_Error::Unsettled { .. }) => {
+		Err(Kernel::Fix::Fix_Error::Oscillates { .. })
+		| Err(Kernel::Fix::Fix_Error::Unsettled { .. }) => {
 			Err("generated registries did not settle in 8 passes".to_string())
 		},
 	}

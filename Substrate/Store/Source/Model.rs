@@ -15,7 +15,7 @@
 
 use std::path::Path;
 
-pub use ::Projective::File::{Digest_Of, Gate, Hex, Write};
+pub use Projective::File::{Digest_Of, Gate, Hex, Write};
 
 use crate::{Receipt, Requirement};
 
@@ -82,7 +82,7 @@ macro_rules! Projection {
 }
 
 /// The banner every generated model file carries.
-pub use ::Projective::Render::{
+pub use Projective::Render::{
 	Cell,
 
 	Cell_Of,

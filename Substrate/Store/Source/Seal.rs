@@ -13,7 +13,7 @@
 //!   its refusal.
 //! - No second sealing implementation here.
 
-pub use ::Operational::Seal::{Digest, Digest_Rows, One_Of, Require, Sealed};
+pub use Operational::Seal::{Digest, Digest_Rows, One_Of, Require, Sealed};
 
 /// Whether a row exists in a table by key; an absent store answers `false`
 /// (the caller turns that into a refusal naming the row).

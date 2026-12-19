@@ -16,7 +16,7 @@
 //! - No file I/O here; `File::Write`/`Gate` own that.
 
 use sha2::Digest as _;
-use ::Tabular::Descriptor::Descriptor;
+use Tabular::Descriptor::Descriptor;
 
 use crate::File::Hex;
 

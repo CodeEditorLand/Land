@@ -44,22 +44,22 @@
 /// `Kernel::Identity`).
 pub mod Seal {
 	/// A stable lowercase hex digest.
-	pub type Digest = ::Kernel::Identity::Digest;
+	pub type Digest = Kernel::Identity::Digest;
 
 	/// SHA-256 of UTF-8 text as lowercase hex.
 	pub fn Digest_Of(Text:&str) -> Digest {
-		::Kernel::Identity::Digest_Of(Text)
+		Kernel::Identity::Digest_Of(Text)
 	}
 
 	/// Fold text into one canonical line: tabs, newlines and carriage returns
 	/// become spaces.
 	pub fn Canonical(Value:&str) -> String {
-		::Kernel::Identity::Canonical(Value)
+		Kernel::Identity::Canonical(Value)
 	}
 
 	/// Whether a digest matches the SHA-256 of the given text.
 	pub fn Verify(Text:&str, Digest:&str) -> bool {
-		::Kernel::Identity::Verify(Text, Digest)
+		Kernel::Identity::Verify(Text, Digest)
 	}
 }
 
@@ -158,7 +158,7 @@ pub mod Coordinate {
 					));
 				}
 
-				if !::Evidential::Single_Line(Segment) {
+				if !Evidential::Single_Line(Segment) {
 					return Err(format!(
 						"materia coordinate segment `{Segment}` contains a \
 						 line break or tab"

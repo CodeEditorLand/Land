@@ -171,7 +171,7 @@ pub fn Apply(
 
 	Budget:usize,
 ) -> Result<(Vec<crate::Rail::Type>, Vec<crate::Rail::Touch>), String> {
-	let Result = ::Kernel::Fix::Fix(
+	let Result = Kernel::Fix::Fix(
 		(Existing.to_vec(), Vec::new()),
 		Budget.max(1),
 		|(Rails, Touches), _Pass| {
@@ -254,13 +254,13 @@ pub fn Apply(
 	match Result {
 		Ok((State, _Pass)) => Ok(State),
 
-		Err(::Kernel::Fix::Fix_Error::Step(Why)) => Err(Why),
+		Err(Kernel::Fix::Fix_Error::Step(Why)) => Err(Why),
 
-		Err(::Kernel::Fix::Fix_Error::Oscillates { .. }) => {
+		Err(Kernel::Fix::Fix_Error::Oscillates { .. }) => {
 			Err(format!("rule oscillated in {Budget} passes: no fixed point"))
 		},
 
-		Err(::Kernel::Fix::Fix_Error::Unsettled { .. }) => {
+		Err(Kernel::Fix::Fix_Error::Unsettled { .. }) => {
 			Err(format!(
 				"rule did not settle in {Budget} passes: no fixed point"
 			))

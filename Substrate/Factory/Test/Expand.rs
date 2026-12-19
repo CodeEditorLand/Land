@@ -358,8 +358,8 @@ fn manifest_write_and_read_round_trip() {
 
 #[test]
 fn digest_of_delegates_to_backplane() {
-	assert_eq!(Report::Digest_Of("abc"), ::Connective::Digest_Of("abc"));
-	assert_eq!(Report::Digest_Of(""), ::Connective::Digest_Of(""));
+	assert_eq!(Report::Digest_Of("abc"), Connective::Digest_Of("abc"));
+	assert_eq!(Report::Digest_Of(""), Connective::Digest_Of(""));
 
 	assert_eq!(
 		Report::Digest_Of("abc"),
