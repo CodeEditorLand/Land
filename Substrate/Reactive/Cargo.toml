@@ -1,0 +1,11 @@
+[lints]
+workspace = true
+
+[package]
+name = "Reactive"
+version = "0.0.1"
+edition = "2021"
+
+[lib]
+name = "Reactive"
+path = "Source/Library.rs"
