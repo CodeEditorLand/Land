@@ -13,6 +13,7 @@ path = "Source/Library.rs"
 [dependencies]
 Lexeme = { workspace = true }
 Console = { workspace = true, optional = true }
+Kernel = { workspace = true }
 
 rayon = { workspace = true }
 redb = { workspace = true }

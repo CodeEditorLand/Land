@@ -16,6 +16,7 @@ members = [
 	"Substrate/Operational",
 	"Substrate/Spatial",
 	"Substrate/Compositional",
+	"Substrate/Reactive",
 	"Substrate/Fact",
 	"Substrate/Constructive",
 	"Substrate/Rail",
@@ -52,6 +53,13 @@ members = [
 	"Element/Water/Example/Passthrough",
 	"Element/Water/Extension",
 	"Element/Water/Script",
+	"Element/Water/Emit",
+	"Element/Water/Environment",
+	"Element/Water/Map",
+	"Element/Water/Schema",
+	"Element/Water/Shock",
+	"Element/Water/Surface",
+	"Element/Water/Typecheck",
 	"Element/Vine",
 ]
 resolver = "3"
@@ -77,6 +85,13 @@ Events = { path = "Element/Water/Events" }
 Script = { path = "Element/Water/Script" }
 Water = { path = "Element/Water" }
 WaterCore = { path = "Element/Water/Core" }
+WaterEmit = { path = "Element/Water/Emit" }
+WaterEnvironment = { path = "Element/Water/Environment" }
+WaterMap = { path = "Element/Water/Map" }
+WaterSchema = { path = "Element/Water/Schema" }
+WaterShock = { path = "Element/Water/Shock" }
+WaterSurface = { path = "Element/Water/Surface" }
+WaterTypecheck = { path = "Element/Water/Typecheck" }
 Echo = { path = "Element/Echo" }
 Grove = { path = "Element/Grove" }
 Lower = { path = "Element/Mountain/Lower" }
@@ -109,6 +124,7 @@ Projective = { path = "Substrate/Projective" }
 Operational = { path = "Substrate/Operational" }
 Spatial = { path = "Substrate/Spatial" }
 Compositional = { path = "Substrate/Compositional" }
+Reactive = { path = "Substrate/Reactive" }
 Syntactic = { path = "Substrate/Syntactic" }
 
 # --- Desktop shell (Tauri) ---------------------------------------------------

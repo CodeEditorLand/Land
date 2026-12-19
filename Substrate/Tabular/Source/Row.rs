@@ -2,8 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - Every `Read` MUST drain a redb cursor into owned key/value bytes, then
-//!   parse each row; the answer MUST keep cursor order.
+//! - Every `Read` MUST drain a redb cursor into owned key/value bytes, then parse each row; the answer MUST keep cursor order; `Digest` MUST hash rows as sorted `(key, JSON bytes)` pairs.
 //! - A borrowed value across threads MUST be refused (copy before parse); an
 //!   absent table MUST yield an empty answer, not an error; a reordered answer
 //!   MUST be refused.
@@ -62,4 +61,23 @@ where
 	}
 
 	Row.into_par_iter().map(|(Key, Bytes)| Fault(&Key, &Bytes)).collect()
+}
+
+/// Digest a slice of rows in canonical `(key, JSON bytes)` form.
+pub fn Digest<T:serde::Serialize>(
+	Rows:&[T],
+
+	Key:impl Fn(&T) -> String,
+) -> Result<String, String> {
+	let Pairs:Vec<(String, Vec<u8>)> = Rows
+		.iter()
+		.map(|Each| {
+			let Bytes = serde_json::to_vec(Each)
+				.map_err(|Error| Error.to_string())?;
+
+			Ok((Key(Each), Bytes))
+		})
+		.collect::<Result<Vec<_>, String>>()?;
+
+	Ok(::Kernel::Identity::Digest_Rows(Pairs))
 }

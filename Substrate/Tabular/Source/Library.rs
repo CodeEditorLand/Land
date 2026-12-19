@@ -8,7 +8,7 @@
 //! - `Row::Parse(<Rows>, <Fault>) -> Result<Vec<T>, String>`: parses every row
 //!   on the rayon pool and MUST preserve the cursor's order.
 //! - A borrowed cursor slice MUST NOT cross a worker boundary.
-//! - `Select`/`Sort_By` MUST filter by predicate and sort by projected key.
+//! - `Select`/`Sort_By` MUST filter by predicate and sort by projected key; `Filter::Allows` MUST evaluate JSON predicate expressions.
 //!
 //! ## Limits
 //!
@@ -51,3 +51,5 @@ pub mod Select;
 pub mod Descriptor;
 
 pub mod JSON;
+
+pub mod Filter;
