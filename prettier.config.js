@@ -1,4 +1,6 @@
 /** @type {import('prettier').Config} */
+import * as prettierPluginOxc from "@prettier/plugin-oxc";
+
 export default {
 	// =========================================================================
 	// Core Formatting Options
@@ -75,7 +77,7 @@ export default {
 			files: "*.{js,mjs,cjs,jsx}",
 
 			options: {
-				parser: "babel",
+				parser: "oxc",
 			},
 		},
 
@@ -84,11 +86,9 @@ export default {
 			files: "*.{ts,mts,cts,tsx}",
 
 			options: {
-				// `typescript`, not `babel-ts`: Babel's TS parser rejects valid
-				// TypeScript (it fails on Handler.ts:1929), while Prettier's
-				// own TypeScript parser accepts the tree and is the default
-				// for .ts anyway.
-				parser: "typescript",
+				// OXC parser: accepts the tree the Babel/TS parsers reject and
+				// matches the Land toolchain (oxlint/oxc).
+				parser: "oxc-ts",
 			},
 		},
 
@@ -171,6 +171,8 @@ export default {
 
 	// Indent script and style tags in Vue files.
 	plugins: [
+		prettierPluginOxc,
+
 		"@ianvs/prettier-plugin-sort-imports",
 
 		"prettier-plugin-astro",

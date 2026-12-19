@@ -5,7 +5,10 @@
 //! - `Walk` owns sorted directory traversal (`Files`, `Entries`,
 //!   `Directories`).
 //! - `File` owns file reads, writes, copies and directory setup.
+//! - `Hex` owns lowercase hex encoding (`Fn`).
 //! - `JSON` owns JSON file reads and writes over `Tabular::JSON`.
+//! - `Dictionary` owns `dictionary.json` surface-set loading and validation.
+//! - `Map` owns map-row reading, field access and exact-row filtering.
 //! - `Code` owns Rust source rendering and const reading (`quote` + `syn`).
 //! - `Markdown` owns markdown document composition (`Document`, `Heading`,
 //!   `Paragraph`, `Bullet`, `CodeBlock`).
@@ -30,9 +33,15 @@
 
 pub mod Code;
 
+pub mod Dictionary;
+
 pub mod File;
 
+pub mod Hex;
+
 pub mod JSON;
+
+pub mod Map;
 
 pub mod Markdown;
 
