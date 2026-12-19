@@ -69,7 +69,19 @@ rustflags = ["-C", "link-arg=-zstack-size=1048576"]
 # Apple: share monomorphised generics across crates (from every Element
 # configuration) plus Grove's dynamic_lookup link arguments.
 [target.x86_64-apple-darwin]
-rustflags = ["-Zshare-generics=y", "-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
+rustflags = [
+	"-Zshare-generics=y",
+	"-C",
+	"link-arg=-undefined",
+	"-C",
+	"link-arg=dynamic_lookup"
+]
 
 [target.aarch64-apple-darwin]
-rustflags = ["-Zshare-generics=y", "-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
+rustflags = [
+	"-Zshare-generics=y",
+	"-C",
+	"link-arg=-undefined",
+	"-C",
+	"link-arg=dynamic_lookup"
+]
