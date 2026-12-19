@@ -48,7 +48,7 @@ fn take_consumes_the_value() {
 		Some(String::from("a"))
 	);
 
-	assert_eq!(Container::<String>Empty().Take(), None);
+	assert_eq!(Container::<String>::Empty().Take(), None);
 }
 
 #[test]
@@ -57,7 +57,7 @@ fn map_keeps_empty_and_changes_full() {
 
 	assert_eq!(Mapped, Container::Full(3u8));
 
-	let Empty = Container::<u8>Empty().Map(|Each| Each + 1);
+	let Empty = Container::<u8>::Empty().Map(|Each| Each + 1);
 
 	assert_eq!(Empty, Container::Empty);
 }
