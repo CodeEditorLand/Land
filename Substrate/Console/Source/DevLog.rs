@@ -4,6 +4,8 @@
 //!
 //! - `IsEnabled(<Tag>)` MUST be true only when `Trace` names `<Tag>`, `all`,
 //!   or `short`; an unset or empty `Trace` MUST keep the log silent.
+//! - `ShortModeMutedTags` is the firehose-verbose tag family that `Trace=short`
+//!   keeps muted for embedders that opt into the mute list.
 //! - `IsShort()` MUST be true when `Trace` contains `short`; short mode
 //!   MUST alias the app-data prefix to `$APP` and collapse consecutive
 //!   identical lines into one line plus a `(xN)` tail.
@@ -21,6 +23,33 @@
 //! - Deduplication covers consecutive identical lines, not a windowed count.
 
 use std::sync::{Mutex, OnceLock};
+
+/// Tags that `Trace=short` keeps muted: the firehose-verbose families an
+/// embedder hides when it wants the short stream readable.
+pub const ShortModeMutedTags:&[&str] = &[
+	"grpc-verbose",
+	"vfs-verbose",
+	"fs-route",
+	"tauri-invoke",
+	"rpc-latency",
+	"tree-latency",
+	"nls",
+	"fs-read",
+	"preflight",
+	"wsns",
+	"storage-verbose",
+	"config-prime",
+	"cel-dispatch",
+	"output-verbose",
+	"command-register",
+	"provider-register",
+	"ext-scan-verbose",
+	"channel-stub",
+	"commands-verbose",
+	"scheme-assets",
+	"cocoon-stderr-verbose",
+	"vscode-api-gap",
+];
 
 static TagCache:OnceLock<Vec<String>> = OnceLock::new();
 
