@@ -40,7 +40,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-mod Support;
+#[path = "../Support.rs"] mod Support;
 
 use Support::Fixture;
 
@@ -56,8 +56,8 @@ fn Host(Id:&str, Root:&str, FrontendDist:&str) -> Store::Host::Type {
 }
 
 /// One host entry row.
-fn Entry(Host:&str, From:&str, To:&str, Mode:&str) -> Store::HostEntry::Type {
-	Store::HostEntry::Type {
+fn Entry(Host:&str, From:&str, To:&str, Mode:&str) -> Store::Host::Entry::Type {
+	Store::Host::Entry::Type {
 		From:String::from(From),
 
 		Host:String::from(Host),
@@ -76,7 +76,7 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 
 	Store::Host::Write(&Store, &Store::Host::Defaults()).expect("writes hosts");
 
-	Store::HostEntry::Write(&Store, &Store::HostEntry::Defaults())
+	Store::Host::Entry::Write(&Store, &Store::Host::Entry::Defaults())
 		.expect("writes host entries");
 
 	let Hosts = Store::Host::Read(&Store).expect("reads hosts");
@@ -97,7 +97,7 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 		"the embedded Tauri host names its frontend directory"
 	);
 
-	let Entries = Store::HostEntry::Read(&Store).expect("reads host entries");
+	let Entries = Store::Host::Entry::Read(&Store).expect("reads host entries");
 
 	assert!(Entries.len() > 10, "entries for every host");
 
@@ -130,7 +130,7 @@ fn a_host_without_a_root_and_a_bad_entry_are_refused() {
 	assert!(Fault.contains("root"), "error names the root: {Fault}");
 
 	let Fault =
-		Store::HostEntry::Write(&Store, &[Entry("Tauri", "", "x", "Disk")])
+		Store::Host::Entry::Write(&Store, &[Entry("Tauri", "", "x", "Disk")])
 			.unwrap_err();
 
 	assert!(
@@ -139,7 +139,7 @@ fn a_host_without_a_root_and_a_bad_entry_are_refused() {
 	);
 
 	let Fault =
-		Store::HostEntry::Write(&Store, &[Entry("Tauri", "a", "b", "Magic")])
+		Store::Host::Entry::Write(&Store, &[Entry("Tauri", "a", "b", "Magic")])
 			.unwrap_err();
 
 	assert!(Fault.contains("Magic"), "error names the mode: {Fault}");
@@ -175,7 +175,7 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 	)
 	.expect("writes hosts");
 
-	Store::HostEntry::Write(
+	Store::Host::Entry::Write(
 		&Store,
 		&[
 			Entry("Tauri", "tree/one.js", "one.js", "Disk"),
@@ -236,7 +236,7 @@ fn Resource_Key(From:&str) -> String {
 #[test]
 fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 {
-	let Entries = Store::HostEntry::Defaults();
+	let Entries = Store::Host::Entry::Defaults();
 
 	let Map = |Host:&str| -> std::collections::BTreeMap<String, String> {
 		Entries

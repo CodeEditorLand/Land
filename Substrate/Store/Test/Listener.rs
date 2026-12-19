@@ -67,9 +67,9 @@ fn a_commit_bundles_every_listener_on_its_tables() {
 	)
 	.expect("write listeners");
 
-	Store::HostEntry::Write(
+	Store::Host::Entry::Write(
 		&At,
-		&[Store::HostEntry::Type {
+		&[Store::Host::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),
@@ -106,16 +106,16 @@ fn rows_evaluates_the_listeners_query() {
 	)
 	.expect("write listener");
 
-	Store::HostEntry::Write(
+	Store::Host::Entry::Write(
 		&At,
 		&[
-			Store::HostEntry::Type {
+			Store::Host::Entry::Type {
 				From:"a".to_string(),
 				Host:"Tauri".to_string(),
 				Mode:"Disk".to_string(),
 				To:"b".to_string(),
 			},
-			Store::HostEntry::Type {
+			Store::Host::Entry::Type {
 				From:"c".to_string(),
 				Host:"VSCode".to_string(),
 				Mode:"Disk".to_string(),
@@ -165,16 +165,16 @@ fn filters_restrict_the_listeners_rows() {
 	)
 	.expect("write listener");
 
-	Store::HostEntry::Write(
+	Store::Host::Entry::Write(
 		&At,
 		&[
-			Store::HostEntry::Type {
+			Store::Host::Entry::Type {
 				From:"a".to_string(),
 				Host:"Tauri".to_string(),
 				Mode:"Disk".to_string(),
 				To:"b".to_string(),
 			},
-			Store::HostEntry::Type {
+			Store::Host::Entry::Type {
 				From:"c".to_string(),
 				Host:"VSCode".to_string(),
 				Mode:"Disk".to_string(),
@@ -208,16 +208,16 @@ fn deltas_name_the_keys_added_and_removed_per_commit() {
 	)
 	.expect("write listener");
 
-	Store::HostEntry::Write(
+	Store::Host::Entry::Write(
 		&At,
 		&[
-			Store::HostEntry::Type {
+			Store::Host::Entry::Type {
 				From:"a".to_string(),
 				Host:"Tauri".to_string(),
 				Mode:"Disk".to_string(),
 				To:"b".to_string(),
 			},
-			Store::HostEntry::Type {
+			Store::Host::Entry::Type {
 				From:"c".to_string(),
 				Host:"VSCode".to_string(),
 				Mode:"Disk".to_string(),
@@ -237,9 +237,9 @@ fn deltas_name_the_keys_added_and_removed_per_commit() {
 
 	let Cursor = First[0].Seq;
 
-	Store::HostEntry::Write(
+	Store::Host::Entry::Write(
 		&At,
-		&[Store::HostEntry::Type {
+		&[Store::Host::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),
@@ -269,9 +269,9 @@ fn a_commit_touching_no_watched_table_yields_no_update() {
 
 	Listener::Write(&At, &[Row("L3", "Menu")]).expect("write listeners");
 
-	Store::HostEntry::Write(
+	Store::Host::Entry::Write(
 		&At,
-		&[Store::HostEntry::Type {
+		&[Store::Host::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),

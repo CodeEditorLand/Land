@@ -56,9 +56,9 @@ Family! {
 			&[("Id", &Each.Id), ("Path", &Each.Path)],
 		)?;
 
-		crate::S2Cell::Validate_Path(&Each.Path)?;
+		crate::S2::Cell::Validate_Path(&Each.Path)?;
 
-		crate::S2Cell::Validate_Region(&Each.Region)?;
+		crate::S2::Cell::Validate_Region(&Each.Region)?;
 
 		crate::Seal::Sealed(
 			"S2 sequence",
@@ -89,7 +89,7 @@ pub fn Digest_For(Each:&Type) -> String {
 /// The stored seed sequence: the boot `Advance` invocation under the face-0
 /// root.
 fn Defaults_Decl() -> Vec<Type> {
-	let Root = crate::S2Cell::Key(1u64 << 60);
+	let Root = crate::S2::Cell::Key(1u64 << 60);
 
 	let mut Row = Type {
 		Digest:String::new(),

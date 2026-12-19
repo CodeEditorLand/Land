@@ -50,9 +50,9 @@ fn since_walks_commits_and_resumes_from_a_cursor() {
 
 	assert_eq!(Stream::Cursor(&At).expect("cursor"), 0);
 
-	Store::HostEntry::Write(
+	Store::Host::Entry::Write(
 		&At,
-		&[Store::HostEntry::Type {
+		&[Store::Host::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),

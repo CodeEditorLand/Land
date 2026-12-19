@@ -223,7 +223,7 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 	assert_eq!(Main.Steps.len(), 2);
 
 	assert!(
-		Store::S2Sequence::Validate(Path::new(""), Main).is_ok(),
+		Store::S2::Sequence::Validate(Path::new(""), Main).is_ok(),
 		"the derived sequence validates"
 	);
 
@@ -244,7 +244,7 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 	);
 
 	assert!(
-		Store::S2Invocation::Validate(Path::new(""), Invocation).is_ok(),
+		Store::S2::Invocation::Validate(Path::new(""), Invocation).is_ok(),
 		"the derived invocation validates"
 	);
 
@@ -264,7 +264,7 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 	assert_eq!(Flow.Region, Main.Region);
 
 	assert!(
-		Store::S2Flow::Validate(Path::new(""), Flow).is_ok(),
+		Store::S2::Flow::Validate(Path::new(""), Flow).is_ok(),
 		"the derived flow validates"
 	);
 }
@@ -337,7 +337,7 @@ fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
 
 	assert_eq!(Shape.Arity, 1);
 
-	assert!(Store::S2Shape::Validate(Path::new(""), Shape).is_ok());
+	assert!(Store::S2::Shape::Validate(Path::new(""), Shape).is_ok());
 
 	let Atom = Rows.iter().find(|Each| Each.Name == "EntryKind").unwrap();
 

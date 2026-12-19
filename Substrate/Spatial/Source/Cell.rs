@@ -15,7 +15,7 @@
 //! ## Limits
 //!
 //! - Pure u64 arithmetic only; no store or family rows.
-//! - Row validation and `Digest_For` stay in `Store::S2Cell`.
+//! - Row validation and `Digest_For` stay in `Store::S2::Cell`.
 
 pub fn Key(Id:u64) -> String { format!("{Id:016x}") }
 

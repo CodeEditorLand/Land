@@ -45,8 +45,8 @@ mod Support;
 
 use Support::Scratch;
 
-fn Entry() -> Store::HostEntry::Type {
-	Store::HostEntry::Type {
+fn Entry() -> Store::Host::Entry::Type {
+	Store::Host::Entry::Type {
 		From:"a".to_string(),
 
 		Host:"Tauri".to_string(),
@@ -61,7 +61,7 @@ fn Entry() -> Store::HostEntry::Type {
 fn a_committed_write_appends_a_commitlog_row() {
 	let At = Scratch("commit");
 
-	Store::HostEntry::Write(&At, &[Entry()]).expect("write host entry");
+	Store::Host::Entry::Write(&At, &[Entry()]).expect("write host entry");
 
 	let Row = Commitlog::Read(&At).expect("read commitlog");
 
@@ -110,7 +110,7 @@ fn a_rolled_back_transaction_leaves_no_commitlog_row() {
 
 	let Before = Commitlog::Read(&At).expect("read commitlog").len();
 
-	assert!(Store::HostEntry::Write(&At, &[Entry()]).is_err());
+	assert!(Store::Host::Entry::Write(&At, &[Entry()]).is_err());
 
 	let After = Commitlog::Read(&At).expect("read commitlog").len();
 

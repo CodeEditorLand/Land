@@ -456,7 +456,7 @@ fn the_store_requirements_projection_is_current() {
 		Store::Host::Write(&Store, &Store::Host::Defaults())
 			.expect("writes hosts");
 
-		Store::HostEntry::Write(&Store, &Store::HostEntry::Defaults())
+		Store::Host::Entry::Write(&Store, &Store::Host::Entry::Defaults())
 			.expect("writes host entries");
 
 		Store::Boundary::Write(
@@ -594,7 +594,7 @@ fn the_store_requirements_projection_is_current() {
 			Store::Constraint::Descriptor(),
 			Store::Boundary::Descriptor(),
 			Store::Host::Descriptor(),
-			Store::HostEntry::Descriptor(),
+			Store::Host::Entry::Descriptor(),
 			Store::Consumer::Descriptor(),
 			Store::Schedule::Descriptor(),
 			Store::Connection::Descriptor(),

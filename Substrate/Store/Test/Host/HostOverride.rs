@@ -2,17 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `HostOverride::Validate` and `HostSubstitution::Validate` MUST accept
+//! - `Host::Override::Validate` and `Host::Substitution::Validate` MUST accept
 //!   complete rows and MUST refuse bad precedence, unknown port/host/provider,
 //!   identical `From`/`To`, unknown state, or stale digest (mechanism:
 //!   `Result`).
-//! - `HostOverride::Resolve(<Contract>, <Port>, <Overrides>, <Providers>)` MUST
+//! - `Host::Override::Resolve(<Contract>, <Port>, <Overrides>, <Providers>)` MUST
 //!   pick the highest-precedence override, MUST fall back to the provider when
 //!   none applies, and MUST refuse ties or a retired provider (mechanism:
 //!   `Result`).
-//! - `HostSubstitution::Swap(<Row>)` MUST reverse `From`/`To` into a `Rollback`
+//! - `Host::Substitution::Swap(<Row>)` MUST reverse `From`/`To` into a `Rollback`
 //!   row with a matching digest.
-//! - `HostSubstitution::Current(<Contract>, <Rows>)` MUST return the single
+//! - `Host::Substitution::Current(<Contract>, <Rows>)` MUST return the single
 //!   `Active` swap and MUST refuse two active swaps (mechanism: `Result`).
 //!
 //! ## Limits
@@ -42,14 +42,14 @@
 
 use std::path::Path;
 
-use Store::{HostOverride, HostProvider, HostSubstitution};
+use Store::Host;
 
-mod Support;
+#[path = "../Support.rs"] mod Support;
 
 use Support::Scratch;
 
-fn Provider() -> HostProvider::Type {
-	HostProvider::Defaults()
+fn Provider() -> Host::Provider::Type {
+	Host::Provider::Defaults()
 		.into_iter()
 		.next()
 		.expect("the Tauri provider is declared")
@@ -63,8 +63,8 @@ fn Override_Row(
 	Precedence:u32,
 
 	Guard:&str,
-) -> HostOverride::Type {
-	let mut Each = HostOverride::Type {
+) -> Host::Override::Type {
+	let mut Each = Host::Override::Type {
 		Contract:String::from("Host/Contract"),
 
 		Derivation:String::from("test"),
@@ -84,13 +84,13 @@ fn Override_Row(
 		Provider:String::from("Tauri"),
 	};
 
-	Each.Digest = HostOverride::Digest_For(&Each);
+	Each.Digest = Host::Override::Digest_For(&Each);
 
 	Each
 }
 
-fn Sub_Row(Id:&str, From:&str, To:&str, State:&str) -> HostSubstitution::Type {
-	let mut Each = HostSubstitution::Type {
+fn Sub_Row(Id:&str, From:&str, To:&str, State:&str) -> Host::Substitution::Type {
+	let mut Each = Host::Substitution::Type {
 		Contract:String::from("Host/Contract"),
 
 		Digest:String::new(),
@@ -106,7 +106,7 @@ fn Sub_Row(Id:&str, From:&str, To:&str, State:&str) -> HostSubstitution::Type {
 		Verification:String::from("cargo test -p Store --test HostOverride"),
 	};
 
-	Each.Digest = HostSubstitution::Digest_For(&Each);
+	Each.Digest = Host::Substitution::Digest_For(&Each);
 
 	Each
 }
@@ -115,44 +115,44 @@ fn Sub_Row(Id:&str, From:&str, To:&str, State:&str) -> HostSubstitution::Type {
 fn A_Complete_Override_And_Substitution_Validate() {
 	let Each = Override_Row("Tauri/Clipboard/macOS", "Clipboard", 10, "");
 
-	assert!(HostOverride::Validate(Path::new(""), &Each).is_ok());
+	assert!(Host::Override::Validate(Path::new(""), &Each).is_ok());
 
 	let Each = Sub_Row("Tauri-to-GPUI", "Tauri", "GPUI", "Active");
 
-	assert!(HostSubstitution::Validate(Path::new(""), &Each).is_ok());
+	assert!(Host::Substitution::Validate(Path::new(""), &Each).is_ok());
 }
 
 #[test]
 fn Override_Refuses_Bad_Precedence_Port_Host_And_Digest() {
 	let mut Each = Override_Row("O", "Clipboard", 0, "");
 
-	assert!(HostOverride::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Override::Validate(Path::new(""), &Each).is_err());
 
 	let mut Each = Override_Row("O", "Teleport", 1, "");
 
-	assert!(HostOverride::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Override::Validate(Path::new(""), &Each).is_err());
 
 	let mut Each = Override_Row("O", "Clipboard", 1, "");
 
 	Each.Host = String::from("Nowhere");
 
-	Each.Digest = HostOverride::Digest_For(&Each);
+	Each.Digest = Host::Override::Digest_For(&Each);
 
-	assert!(HostOverride::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Override::Validate(Path::new(""), &Each).is_err());
 
 	let mut Each = Override_Row("O", "Clipboard", 1, "");
 
 	Each.Provider = String::from("Nowhere");
 
-	Each.Digest = HostOverride::Digest_For(&Each);
+	Each.Digest = Host::Override::Digest_For(&Each);
 
-	assert!(HostOverride::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Override::Validate(Path::new(""), &Each).is_err());
 
 	let mut Each = Override_Row("O", "Clipboard", 1, "");
 
 	Each.Digest = String::from("0000");
 
-	assert!(HostOverride::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Override::Validate(Path::new(""), &Each).is_err());
 }
 
 #[test]
@@ -163,7 +163,7 @@ fn Resolve_Prefers_The_Highest_Precedence_Override() {
 
 	let High = Override_Row("O/High", "Clipboard", 10, "Profile=Desktop");
 
-	let (Provider_Id, Expr) = HostOverride::Resolve(
+	let (Provider_Id, Expr) = Host::Override::Resolve(
 		"Host/Contract",
 		"Clipboard",
 		&[Low.clone(), High.clone()],
@@ -175,7 +175,7 @@ fn Resolve_Prefers_The_Highest_Precedence_Override() {
 
 	assert!(Expr.contains("__TAURI__"));
 
-	let Error = HostOverride::Resolve(
+	let Error = Host::Override::Resolve(
 		"Host/Contract",
 		"Clipboard",
 		&[Low.clone(), High, High_Clone(&Low)],
@@ -189,7 +189,7 @@ fn Resolve_Prefers_The_Highest_Precedence_Override() {
 	);
 
 	let (Provider_Id, Expr) =
-		HostOverride::Resolve("Host/Contract", "Invoke", &[], &Providers)
+		Host::Override::Resolve("Host/Contract", "Invoke", &[], &Providers)
 			.expect("no override falls back to the provider");
 
 	assert_eq!(Provider_Id, "Tauri");
@@ -197,14 +197,14 @@ fn Resolve_Prefers_The_Highest_Precedence_Override() {
 	assert!(Expr.contains("__TAURI__"));
 }
 
-fn High_Clone(Low:&HostOverride::Type) -> HostOverride::Type {
+fn High_Clone(Low:&Host::Override::Type) -> Host::Override::Type {
 	let mut Copy = Low.clone();
 
 	Copy.Id = String::from("O/High-2");
 
 	Copy.Precedence = 10;
 
-	Copy.Digest = HostOverride::Digest_For(&Copy);
+	Copy.Digest = Host::Override::Digest_For(&Copy);
 
 	Copy
 }
@@ -217,15 +217,15 @@ fn An_Override_Naming_A_Retired_Provider_Refuses() {
 
 	Retired.State = String::from("Retired");
 
-	Retired.Digest = HostProvider::Digest_For(&Retired);
+	Retired.Digest = Host::Provider::Digest_For(&Retired);
 
 	let mut Each = Override_Row("O", "Clipboard", 1, "");
 
 	Each.Provider = String::from("Tauri-Old");
 
-	Each.Digest = HostOverride::Digest_For(&Each);
+	Each.Digest = Host::Override::Digest_For(&Each);
 
-	let Error = HostOverride::Resolve(
+	let Error = Host::Override::Resolve(
 		"Host/Contract",
 		"Clipboard",
 		&[Each],
@@ -241,14 +241,14 @@ fn Substitution_Is_Reversible_And_Current_Is_Unique() {
 	let Each = Sub_Row("Tauri-to-GPUI", "Tauri", "GPUI", "Active");
 
 	assert_eq!(
-		HostSubstitution::Current("Host/Contract", &[Each.clone()])
+		Host::Substitution::Current("Host/Contract", &[Each.clone()])
 			.expect("current")
 			.map(|One| One.Id.clone())
 			.as_deref(),
 		Some("Tauri-to-GPUI")
 	);
 
-	let Reverse = HostSubstitution::Swap(&Each);
+	let Reverse = Host::Substitution::Swap(&Each);
 
 	assert_eq!(Reverse.State, "Rollback");
 
@@ -256,15 +256,15 @@ fn Substitution_Is_Reversible_And_Current_Is_Unique() {
 
 	assert_eq!(Reverse.To, "Tauri");
 
-	assert_eq!(Reverse.Digest, HostSubstitution::Digest_For(&Reverse));
+	assert_eq!(Reverse.Digest, Host::Substitution::Digest_For(&Reverse));
 
 	assert!(
-		HostSubstitution::Validate(Path::new(""), &Reverse).is_ok(),
+		Host::Substitution::Validate(Path::new(""), &Reverse).is_ok(),
 		"the rollback row validates"
 	);
 
 	assert!(
-		HostSubstitution::Current("Host/Contract", &[Reverse])
+		Host::Substitution::Current("Host/Contract", &[Reverse])
 			.expect("current")
 			.is_none(),
 		"a rollback row is not the active swap"
@@ -273,7 +273,7 @@ fn Substitution_Is_Reversible_And_Current_Is_Unique() {
 	let Second = Sub_Row("Tauri-to-Node", "Tauri", "Node", "Active");
 
 	let Error =
-		HostSubstitution::Current("Host/Contract", &[Each.clone(), Second])
+		Host::Substitution::Current("Host/Contract", &[Each.clone(), Second])
 			.expect_err("two active swaps refuse");
 
 	assert!(
@@ -285,45 +285,45 @@ fn Substitution_Is_Reversible_And_Current_Is_Unique() {
 
 	Bad.To = Bad.From.clone();
 
-	Bad.Digest = HostSubstitution::Digest_For(&Bad);
+	Bad.Digest = Host::Substitution::Digest_For(&Bad);
 
-	assert!(HostSubstitution::Validate(Path::new(""), &Bad).is_err());
+	assert!(Host::Substitution::Validate(Path::new(""), &Bad).is_err());
 
 	let mut Bad = Each.clone();
 
 	Bad.State = String::from("Gone");
 
-	Bad.Digest = HostSubstitution::Digest_For(&Bad);
+	Bad.Digest = Host::Substitution::Digest_For(&Bad);
 
-	assert!(HostSubstitution::Validate(Path::new(""), &Bad).is_err());
+	assert!(Host::Substitution::Validate(Path::new(""), &Bad).is_err());
 
 	let mut Bad = Each.clone();
 
 	Bad.Digest = String::from("0000");
 
-	assert!(HostSubstitution::Validate(Path::new(""), &Bad).is_err());
+	assert!(Host::Substitution::Validate(Path::new(""), &Bad).is_err());
 }
 
 #[test]
 fn Override_And_Substitution_Round_Trip() {
 	let At = Scratch("host-override");
 
-	HostProvider::Write(&At, &HostProvider::Defaults())
+	Host::Provider::Write(&At, &Host::Provider::Defaults())
 		.expect("writes providers");
 
-	HostOverride::Write(&At, &[Override_Row("O", "Clipboard", 1, "")])
+	Host::Override::Write(&At, &[Override_Row("O", "Clipboard", 1, "")])
 		.expect("writes overrides");
 
-	HostSubstitution::Write(
+	Host::Substitution::Write(
 		&At,
 		&[Sub_Row("Tauri-to-GPUI", "Tauri", "GPUI", "Active")],
 	)
 	.expect("writes substitutions");
 
-	assert_eq!(HostOverride::Read(&At).expect("reads overrides").len(), 1);
+	assert_eq!(Host::Override::Read(&At).expect("reads overrides").len(), 1);
 
 	assert_eq!(
-		HostSubstitution::Read(&At).expect("reads substitutions").len(),
+		Host::Substitution::Read(&At).expect("reads substitutions").len(),
 		1
 	);
 

@@ -19,9 +19,9 @@
 
 pub use Spatial::Cell::{Cover, Path_Cells};
 
-use crate::{S2Flow, S2Sequence, S2Shape};
+use crate::S2;
 
-impl Spatial::Reflow::Row for S2Sequence::Type {
+impl Spatial::Reflow::Row for S2::Sequence::Type {
 	fn Id(&self) -> &str { &self.Id }
 
 	fn Path(&self) -> &str { &self.Path }
@@ -30,10 +30,10 @@ impl Spatial::Reflow::Row for S2Sequence::Type {
 
 	fn Set_Region(&mut self, Region:String) { self.Region = Region; }
 
-	fn Reseal(&mut self) { self.Digest = S2Sequence::Digest_For(self); }
+	fn Reseal(&mut self) { self.Digest = S2::Sequence::Digest_For(self); }
 }
 
-impl Spatial::Reflow::Row for S2Flow::Type {
+impl Spatial::Reflow::Row for S2::Flow::Type {
 	fn Id(&self) -> &str { &self.Id }
 
 	fn Path(&self) -> &str { &self.Path }
@@ -42,10 +42,10 @@ impl Spatial::Reflow::Row for S2Flow::Type {
 
 	fn Set_Region(&mut self, Region:String) { self.Region = Region; }
 
-	fn Reseal(&mut self) { self.Digest = S2Flow::Digest_For(self); }
+	fn Reseal(&mut self) { self.Digest = S2::Flow::Digest_For(self); }
 }
 
-impl Spatial::Reflow::Row for S2Shape::Type {
+impl Spatial::Reflow::Row for S2::Shape::Type {
 	fn Id(&self) -> &str { &self.Id }
 
 	fn Path(&self) -> &str { &self.Path }
@@ -54,50 +54,50 @@ impl Spatial::Reflow::Row for S2Shape::Type {
 
 	fn Set_Region(&mut self, Region:String) { self.Region = Region; }
 
-	fn Reseal(&mut self) { self.Digest = S2Shape::Digest_For(self); }
+	fn Reseal(&mut self) { self.Digest = S2::Shape::Digest_For(self); }
 }
 
 /// Recompute a sequence's cover from its path and reseal it.
-pub fn Sequence(Each:&S2Sequence::Type) -> S2Sequence::Type {
+pub fn Sequence(Each:&S2::Sequence::Type) -> S2::Sequence::Type {
 	Spatial::Reflow::Apply(Each)
 }
 
 /// Recompute a flow's cover from its path and reseal it.
-pub fn Flow(Each:&S2Flow::Type) -> S2Flow::Type { Spatial::Reflow::Apply(Each) }
+pub fn Flow(Each:&S2::Flow::Type) -> S2::Flow::Type { Spatial::Reflow::Apply(Each) }
 
 /// Recompute a shape's cover from its path and reseal it.
-pub fn Shape(Each:&S2Shape::Type) -> S2Shape::Type {
+pub fn Shape(Each:&S2::Shape::Type) -> S2::Shape::Type {
 	Spatial::Reflow::Apply(Each)
 }
 
 /// The ids of the sequences whose cover disagrees with their path.
-pub fn Stale_Sequences(Row:&[S2Sequence::Type]) -> Vec<String> {
+pub fn Stale_Sequences(Row:&[S2::Sequence::Type]) -> Vec<String> {
 	Spatial::Reflow::Stale(Row)
 }
 
 /// The ids of the flows whose cover disagrees with their path.
-pub fn Stale_Flows(Row:&[S2Flow::Type]) -> Vec<String> {
+pub fn Stale_Flows(Row:&[S2::Flow::Type]) -> Vec<String> {
 	Spatial::Reflow::Stale(Row)
 }
 
 /// The outcome of reflowing a batch: the resealed rows and how many changed.
 pub struct Outcome {
-	pub Sequences:Vec<S2Sequence::Type>,
+	pub Sequences:Vec<S2::Sequence::Type>,
 
-	pub Flows:Vec<S2Flow::Type>,
+	pub Flows:Vec<S2::Flow::Type>,
 
-	pub Shapes:Vec<S2Shape::Type>,
+	pub Shapes:Vec<S2::Shape::Type>,
 
 	pub Changed:usize,
 }
 
 /// Reflow every sequence, flow and shape in the batch.
 pub fn All(
-	Sequences:&[S2Sequence::Type],
+	Sequences:&[S2::Sequence::Type],
 
-	Flows:&[S2Flow::Type],
+	Flows:&[S2::Flow::Type],
 
-	Shapes:&[S2Shape::Type],
+	Shapes:&[S2::Shape::Type],
 ) -> Outcome {
 	let (Sequences, Sequence_Changed) = Spatial::Reflow::Batch(Sequences);
 

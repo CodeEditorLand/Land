@@ -35,7 +35,7 @@ pub fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
 /// `OUT_DIR`). The store is watched so a changed `Knowledge.redb` re-runs the
 /// build script.
 macro_rules! Emit_Registry {
-	($Name:ident, $Family:ident, $Render:ident, $File:literal) => {
+	($Name:ident, $Family:ident $(:: $Family_Sub:ident)?, $Render:ident, $File:literal) => {
 		pub fn $Name(
 			Directives:&mut Connective::Build::Build,
 
@@ -46,7 +46,7 @@ macro_rules! Emit_Registry {
 			Directives.Watch(&Knowledge.to_string_lossy());
 
 			let Rows = if Knowledge.is_file() {
-				Store::$Family::Read(Knowledge)?
+				Store::$Family $(:: $Family_Sub)?::Read(Knowledge)?
 			} else {
 				Vec::new()
 			};
@@ -68,13 +68,13 @@ macro_rules! Render_Registry {
 	(
 		$Expanded:ident,
 		$Template:ident,
-		$Family:ident,
+		$Family:ident $(:: $Family_Sub:ident)?,
 		$Expanded_Emit:ident,
 		$Template_Emit:ident
 	) => {
 		fn $Expanded(Knowledge:&std::path::Path) -> Result<String, String> {
 			let Rows = if Knowledge.is_file() {
-				Store::$Family::Read(Knowledge)?
+				Store::$Family $(:: $Family_Sub)?::Read(Knowledge)?
 			} else {
 				Vec::new()
 			};
@@ -84,7 +84,7 @@ macro_rules! Render_Registry {
 
 		fn $Template(Knowledge:&std::path::Path) -> Result<String, String> {
 			let Rows = if Knowledge.is_file() {
-				Store::$Family::Read(Knowledge)?
+				Store::$Family $(:: $Family_Sub)?::Read(Knowledge)?
 			} else {
 				Vec::new()
 			};
@@ -115,7 +115,7 @@ macro_rules! Table {
 
 			$Template:ident,
 
-			$Family:ident,
+			$Family:ident $(:: $Family_Sub:ident)?,
 
 			$Expanded:ident,
 
@@ -124,9 +124,9 @@ macro_rules! Table {
 			$File:literal
 		) ),* $(,)?
 	) => {
-		$( Emit_Registry!($Emit, $Family, $Expanded, $File); )*
+		$( Emit_Registry!($Emit, $Family $(:: $Family_Sub)?, $Expanded, $File); )*
 
-		$( Render_Registry!($Render, $Template, $Family, $Expanded, $Templated); )*
+		$( Render_Registry!($Render, $Template, $Family $(:: $Family_Sub)?, $Expanded, $Templated); )*
 
 		pub fn Registries() -> Vec<$crate::Registry::Registry_Spec> {
 			vec![ $( ( $File, $Render, $Template ) ),* ]

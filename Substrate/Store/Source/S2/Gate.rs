@@ -16,19 +16,19 @@
 
 use std::path::Path;
 
-use crate::{S2Flow, S2Invocation, S2Policy, S2Reflow, S2Sequence, S2Shape};
+use crate::S2;
 
 /// Check the five S2 tables for closure and stale covers.
 pub fn Check(
-	Shapes:&[S2Shape::Type],
+	Shapes:&[S2::Shape::Type],
 
-	Invocations:&[S2Invocation::Type],
+	Invocations:&[S2::Invocation::Type],
 
-	Sequences:&[S2Sequence::Type],
+	Sequences:&[S2::Sequence::Type],
 
-	Flows:&[S2Flow::Type],
+	Flows:&[S2::Flow::Type],
 
-	Policies:&[S2Policy::Type],
+	Policies:&[S2::Policy::Type],
 ) -> Vec<String> {
 	let mut Issues:Vec<String> = Vec::new();
 
@@ -69,16 +69,16 @@ pub fn Check(
 		}
 	}
 
-	for Id in S2Reflow::Stale_Sequences(Sequences) {
+	for Id in S2::Reflow::Stale_Sequences(Sequences) {
 		Issues.push(format!("sequence `{Id}` cover disagrees with its path"));
 	}
 
-	for Id in S2Reflow::Stale_Flows(Flows) {
+	for Id in S2::Reflow::Stale_Flows(Flows) {
 		Issues.push(format!("flow `{Id}` cover disagrees with its path"));
 	}
 
 	for Each in Shapes {
-		let Expected = S2Reflow::Cover(&S2Reflow::Path_Cells(&Each.Path));
+		let Expected = S2::Reflow::Cover(&S2::Reflow::Path_Cells(&Each.Path));
 
 		if Each.Region != Expected {
 			Issues.push(format!(
@@ -89,7 +89,7 @@ pub fn Check(
 	}
 
 	for Each in Policies {
-		if crate::S2Cell::Parse_Key(&Each.Cell).is_err() {
+		if crate::S2::Cell::Parse_Key(&Each.Cell).is_err() {
 			Issues.push(format!(
 				"policy `{}` cell is not a 16-hex key",
 				Each.Rail
@@ -102,15 +102,15 @@ pub fn Check(
 
 /// Read the five S2 tables from the store and run the closure check.
 pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
-	let Shapes = S2Shape::Read(Store)?;
+	let Shapes = S2::Shape::Read(Store)?;
 
-	let Invocations = S2Invocation::Read(Store)?;
+	let Invocations = S2::Invocation::Read(Store)?;
 
-	let Sequences = S2Sequence::Read(Store)?;
+	let Sequences = S2::Sequence::Read(Store)?;
 
-	let Flows = S2Flow::Read(Store)?;
+	let Flows = S2::Flow::Read(Store)?;
 
-	let Policies = S2Policy::Read(Store)?;
+	let Policies = S2::Policy::Read(Store)?;
 
 	Ok(Check(&Shapes, &Invocations, &Sequences, &Flows, &Policies))
 }

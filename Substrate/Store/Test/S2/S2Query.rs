@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `S2Query::Shapes_In_Path(<Shapes>, <Parts>)` MUST return the shapes whose
+//! - `S2::Query::Shapes_In_Path(<Shapes>, <Parts>)` MUST return the shapes whose
 //!   module or declaration prefix matches `<Parts>` and an empty list for an
 //!   absent path.
-//! - `S2Query::Cells_In_Path(<At>, <Parts>)` MUST range-scan the store for the
+//! - `S2::Query::Cells_In_Path(<At>, <Parts>)` MUST range-scan the store for the
 //!   cells inside the path's subtree.
-//! - `S2Query::Invocations_In`, `Sequences_In` and `Flows_In` MUST return the
+//! - `S2::Query::Invocations_In`, `Sequences_In` and `Flows_In` MUST return the
 //!   rows whose sequence cell matches the given cell.
 //! - Refuses a store read failure through `Result` from `Cells_In_Path` and a
 //!   path that cannot be mapped through the shape/cell queries' `Result`.
@@ -39,9 +39,9 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Store::{S2Query, Schema};
+use Store::{S2, Schema};
 
-mod Support;
+#[path = "../Support.rs"] mod Support;
 
 use Support::Scratch;
 
@@ -81,7 +81,7 @@ fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
 
 	let Shapes = Store::Join::Shapes_From_Schemas(&Schemas);
 
-	let Module = S2Query::Shapes_In_Path(&Shapes, &["src/statusbar.ts"])
+	let Module = S2::Query::Shapes_In_Path(&Shapes, &["src/statusbar.ts"])
 		.expect("the module path fits");
 
 	assert_eq!(
@@ -92,20 +92,20 @@ fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
 	);
 
 	let One =
-		S2Query::Shapes_In_Path(&Shapes, &["src/statusbar.ts", "IStatusbar"])
+		S2::Query::Shapes_In_Path(&Shapes, &["src/statusbar.ts", "IStatusbar"])
 			.expect("the declaration path fits");
 
 	assert_eq!(One.len(), 1);
 
 	assert_eq!(One[0].Name, "IStatusbar");
 
-	let Other = S2Query::Shapes_In_Path(&Shapes, &["src/other.ts"]).unwrap();
+	let Other = S2::Query::Shapes_In_Path(&Shapes, &["src/other.ts"]).unwrap();
 
 	assert_eq!(Other.len(), 1);
 
 	assert_eq!(Other[0].Name, "IOther");
 
-	let Missing = S2Query::Shapes_In_Path(&Shapes, &["src/absent.ts"]).unwrap();
+	let Missing = S2::Query::Shapes_In_Path(&Shapes, &["src/absent.ts"]).unwrap();
 
 	assert!(Missing.is_empty());
 }
@@ -113,47 +113,47 @@ fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
 #[test]
 fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 	let Row = |Id:u64| {
-		let mut Each = Store::S2Cell::Type {
-			Cell:Store::S2Cell::Key(Id),
+		let mut Each = Store::S2::Cell::Type {
+			Cell:Store::S2::Cell::Key(Id),
 
 			Digest:String::new(),
 
-			Face:Store::S2Cell::Face(Id),
+			Face:Store::S2::Cell::Face(Id),
 
 			Family:String::from("S2Shape"),
 
 			Kind:String::from("Shape"),
 
-			Level:Store::S2Cell::Level(Id),
+			Level:Store::S2::Cell::Level(Id),
 
-			Parent:Store::S2Cell::Parent(Id)
-				.map(Store::S2Cell::Key)
+			Parent:Store::S2::Cell::Parent(Id)
+				.map(Store::S2::Cell::Key)
 				.unwrap_or_default(),
 
 			Ref:String::from("test"),
 
-			Token:Store::S2Cell::Token(Id),
+			Token:Store::S2::Cell::Token(Id),
 		};
 
-		Each.Digest = Store::S2Cell::Digest_For(&Each);
+		Each.Digest = Store::S2::Cell::Digest_For(&Each);
 
 		Each
 	};
 
-	let Module = Store::S2Cell::Cell_Of_Path(&["src/statusbar.ts"]).unwrap();
+	let Module = Store::S2::Cell::Cell_Of_Path(&["src/statusbar.ts"]).unwrap();
 
 	let Declaration =
-		Store::S2Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
+		Store::S2::Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
 			.unwrap();
 
-	let Other = Store::S2Cell::Cell_Of_Path(&["src/other.ts"]).unwrap();
+	let Other = Store::S2::Cell::Cell_Of_Path(&["src/other.ts"]).unwrap();
 
 	let At = Scratch("s2-query");
 
-	Store::S2Cell::Write(&At, &[Row(Module), Row(Declaration), Row(Other)])
+	Store::S2::Cell::Write(&At, &[Row(Module), Row(Declaration), Row(Other)])
 		.unwrap();
 
-	let Inside = S2Query::Cells_In_Path(&At, &["src/statusbar.ts"])
+	let Inside = S2::Query::Cells_In_Path(&At, &["src/statusbar.ts"])
 		.expect("the range scan reads the subtree");
 
 	assert_eq!(
@@ -164,15 +164,15 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 	);
 
 	assert!(
-		Inside.iter().all(|Each| { Each.Cell != Store::S2Cell::Key(Other) })
+		Inside.iter().all(|Each| { Each.Cell != Store::S2::Cell::Key(Other) })
 	);
 
-	let One = S2Query::Cells_In_Path(&At, &["src/statusbar.ts", "IStatusbar"])
+	let One = S2::Query::Cells_In_Path(&At, &["src/statusbar.ts", "IStatusbar"])
 		.unwrap();
 
 	assert_eq!(One.len(), 1);
 
-	assert_eq!(One[0].Cell, Store::S2Cell::Key(Declaration));
+	assert_eq!(One[0].Cell, Store::S2::Cell::Key(Declaration));
 
 	let _ = std::fs::remove_file(&At);
 }
@@ -217,9 +217,9 @@ fn Invocations_In_Follows_Their_Sequence_Cell() {
 		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument"),
 	]);
 
-	let Cell = Store::S2Cell::Cell_Of_Path(&["Plane", "RendererMain"]).unwrap();
+	let Cell = Store::S2::Cell::Cell_Of_Path(&["Plane", "RendererMain"]).unwrap();
 
-	let Main = S2Query::Invocations_In(&S2.Invocations, &S2.Sequences, Cell);
+	let Main = S2::Query::Invocations_In(&S2.Invocations, &S2.Sequences, Cell);
 
 	assert_eq!(Main.len(), 2);
 
@@ -229,11 +229,11 @@ fn Invocations_In_Follows_Their_Sequence_Cell() {
 		Main.iter().map(|Each| &Each.Sequence).collect::<Vec<_>>()
 	);
 
-	let Sequences = S2Query::Sequences_In(&S2.Sequences, Cell);
+	let Sequences = S2::Query::Sequences_In(&S2.Sequences, Cell);
 
 	assert_eq!(Sequences.len(), 1);
 
 	let Flows = Store::Join::Flows_From_Sequences(&S2.Sequences);
 
-	assert_eq!(S2Query::Flows_In(&Flows, Cell).len(), 1);
+	assert_eq!(S2::Query::Flows_In(&Flows, Cell).len(), 1);
 }

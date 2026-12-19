@@ -89,7 +89,7 @@ Family! {
 		}
 
 		S!(Guard(
-			crate::HostContract::Ports.contains(&Each.Port.as_str()),
+			crate::Host::Contract::Ports.contains(&Each.Port.as_str()),
 
 			format!(
 				"host override `{}` names unknown port `{}`",
@@ -98,7 +98,7 @@ Family! {
 			)
 		));
 
-		let Known_Contract = crate::HostContract::Defaults()
+		let Known_Contract = crate::Host::Contract::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Contract)
 
@@ -130,7 +130,7 @@ Family! {
 			)
 		));
 
-		let Known_Provider = crate::HostProvider::Defaults()
+		let Known_Provider = crate::Host::Provider::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Provider)
 
@@ -187,7 +187,7 @@ pub fn Resolve(
 
 	Overrides:&[Type],
 
-	Providers:&[crate::HostProvider::Type],
+	Providers:&[crate::Host::Provider::Type],
 ) -> Result<(String, String), String> {
 	let Matches:Vec<&Type> = Overrides
 		.iter()
@@ -195,9 +195,9 @@ pub fn Resolve(
 		.collect();
 
 	if Matches.is_empty() {
-		let Provider = crate::HostProvider::Active(Contract, Providers)?;
+		let Provider = crate::Host::Provider::Active(Contract, Providers)?;
 
-		let Expr = crate::HostProvider::Binding(Provider, Port)?;
+		let Expr = crate::Host::Provider::Binding(Provider, Port)?;
 
 		return Ok((Provider.Id.clone(), Expr));
 	}
@@ -236,7 +236,7 @@ pub fn Resolve(
 		));
 	}
 
-	let Expr = crate::HostProvider::Binding(Provider, Port)?;
+	let Expr = crate::Host::Provider::Binding(Provider, Port)?;
 
 	Ok((Provider.Id.clone(), Expr))
 }

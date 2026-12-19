@@ -144,7 +144,7 @@ pub fn Digest_For(Each:&Type) -> String {
 /// The binding expression for one port, or `None` when the template has no
 /// binding for it.
 pub fn Binding_For<'a>(Each:&'a Type, Port:&str) -> Option<&'a str> {
-	crate::HostProvider::Binding_For(&Each.Bindings, Port)
+	crate::Host::Provider::Binding_For(&Each.Bindings, Port)
 }
 
 /// Derive another host's template from one template's ports: the new host
@@ -189,7 +189,7 @@ pub fn Substitute(
 	From:&Type,
 
 	To:&Type,
-) -> Result<crate::HostSubstitution::Type, String> {
+) -> Result<crate::Host::Substitution::Type, String> {
 	if From.Contract != To.Contract {
 		return Err(format!(
 			"template `{}` contract `{}` != `{}` contract `{}`",
@@ -213,7 +213,7 @@ pub fn Substitute(
 		)
 	));
 
-	let mut Out = crate::HostSubstitution::Type {
+	let mut Out = crate::Host::Substitution::Type {
 		Contract:From.Contract.clone(),
 
 		Digest:String::new(),
@@ -229,7 +229,7 @@ pub fn Substitute(
 		Verification:format!("ports:{}", From.Ports.join(",")),
 	};
 
-	Out.Digest = crate::HostSubstitution::Digest_For(&Out);
+	Out.Digest = crate::Host::Substitution::Digest_For(&Out);
 
 	Ok(Out)
 }
@@ -246,8 +246,8 @@ pub fn Provider_For(
 	Tokens:&[String],
 
 	Owner:&str,
-) -> crate::HostProvider::Type {
-	let mut Out = crate::HostProvider::Type {
+) -> crate::Host::Provider::Type {
+	let mut Out = crate::Host::Provider::Type {
 		Bindings:Template.Bindings.clone(),
 
 		Contract:String::from(Contract),
@@ -269,7 +269,7 @@ pub fn Provider_For(
 		Tokens:Tokens.to_vec(),
 	};
 
-	Out.Digest = crate::HostProvider::Digest_For(&Out);
+	Out.Digest = crate::Host::Provider::Digest_For(&Out);
 
 	Out
 }
@@ -324,7 +324,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Id:Id_Of("Tauri", "IPC"),
 
-			Implementation:String::from("Store::HostTemplate::Defaults"),
+			Implementation:String::from("Store::Host::Template::Defaults"),
 
 			Ports:Ports.clone(),
 
@@ -352,7 +352,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			String::from("Env=globalThis.__LandMockEnv__"),
 			String::from("Exit=globalThis.__LandMockExit__"),
 		],
-		"Store::HostTemplate::Mock",
+		"Store::Host::Template::Mock",
 	);
 
 	vec![Tauri, Mock]

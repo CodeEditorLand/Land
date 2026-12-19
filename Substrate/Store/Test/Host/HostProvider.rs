@@ -2,17 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `HostContract::Defaults()` and `HostProvider::Defaults()` MUST validate,
-//!   and `HostProvider::Missing_Ports(<Contract>, <Provider>)` MUST report no
+//! - `Host::Contract::Defaults()` and `Host::Provider::Defaults()` MUST validate,
+//!   and `Host::Provider::Missing_Ports(<Contract>, <Provider>)` MUST report no
 //!   unbound port for the Tauri provider.
-//! - `HostContract::Validate` MUST refuse a stale digest or empty `Operations`;
-//!   `HostProvider::Validate` MUST refuse duplicate or malformed bindings,
+//! - `Host::Contract::Validate` MUST refuse a stale digest or empty `Operations`;
+//!   `Host::Provider::Validate` MUST refuse duplicate or malformed bindings,
 //!   unknown state, unknown contract or stale digest (mechanism: `Result`).
-//! - `HostProvider::Resolve(<Contract>, <Port>, <Providers>)` MUST return the
+//! - `Host::Provider::Resolve(<Contract>, <Port>, <Providers>)` MUST return the
 //!   bound expression for a bound port, ignore retired providers, and refuse a
 //!   missing port, no active provider or two active providers (mechanism:
 //!   `Result`).
-//! - `HostContract::Write`/`Read` and `HostProvider::Write`/`Read` MUST
+//! - `Host::Contract::Write`/`Read` and `Host::Provider::Write`/`Read` MUST
 //!   round-trip the defaults.
 //!
 //! ## Limits
@@ -43,14 +43,14 @@
 
 use std::path::Path;
 
-use Store::{HostContract, HostProvider};
+use Store::Host;
 
-mod Support;
+#[path = "../Support.rs"] mod Support;
 
 use Support::Scratch;
 
-fn Provider() -> HostProvider::Type {
-	HostProvider::Defaults()
+fn Provider() -> Host::Provider::Type {
+	Host::Provider::Defaults()
 		.into_iter()
 		.next()
 		.expect("the Tauri provider is declared")
@@ -58,28 +58,28 @@ fn Provider() -> HostProvider::Type {
 
 #[test]
 fn The_Default_Contract_And_Provider_Validate() {
-	let Contract = HostContract::Defaults()
+	let Contract = Host::Contract::Defaults()
 		.into_iter()
 		.next()
 		.expect("the host contract is declared");
 
-	assert!(HostContract::Validate(Path::new(""), &Contract).is_ok());
+	assert!(Host::Contract::Validate(Path::new(""), &Contract).is_ok());
 
 	let Each = Provider();
 
-	assert!(HostProvider::Validate(Path::new(""), &Each).is_ok());
+	assert!(Host::Provider::Validate(Path::new(""), &Each).is_ok());
 }
 
 #[test]
 fn The_Tauri_Provider_Covers_Every_Contract_Port() {
-	let Contract = HostContract::Defaults()
+	let Contract = Host::Contract::Defaults()
 		.into_iter()
 		.next()
 		.expect("the host contract is declared");
 
 	let Each = Provider();
 
-	let Missing = HostProvider::Missing_Ports(&Contract, &Each).expect("binds");
+	let Missing = Host::Provider::Missing_Ports(&Contract, &Each).expect("binds");
 
 	assert!(
 		Missing.is_empty(),
@@ -89,23 +89,23 @@ fn The_Tauri_Provider_Covers_Every_Contract_Port() {
 
 #[test]
 fn A_Tampered_Contract_Digest_Is_Refused() {
-	let mut Contract = HostContract::Defaults()
+	let mut Contract = Host::Contract::Defaults()
 		.into_iter()
 		.next()
 		.expect("the host contract is declared");
 
 	Contract.Digest = String::from("0000");
 
-	assert!(HostContract::Validate(Path::new(""), &Contract).is_err());
+	assert!(Host::Contract::Validate(Path::new(""), &Contract).is_err());
 
-	let mut Contract = HostContract::Defaults()
+	let mut Contract = Host::Contract::Defaults()
 		.into_iter()
 		.next()
 		.expect("the host contract is declared");
 
 	Contract.Operations.clear();
 
-	assert!(HostContract::Validate(Path::new(""), &Contract).is_err());
+	assert!(Host::Contract::Validate(Path::new(""), &Contract).is_err());
 }
 
 #[test]
@@ -114,40 +114,40 @@ fn A_Provider_Refuses_Bad_Bindings_State_And_Digest() {
 
 	Each.Bindings.push(String::from("Invoke=again"));
 
-	assert!(HostProvider::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Provider::Validate(Path::new(""), &Each).is_err());
 
 	let mut Each = Provider();
 
 	Each.Bindings = vec![String::from("no-equals")];
 
-	assert!(HostProvider::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Provider::Validate(Path::new(""), &Each).is_err());
 
 	let mut Each = Provider();
 
 	Each.State = String::from("Gone");
 
-	assert!(HostProvider::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Provider::Validate(Path::new(""), &Each).is_err());
 
 	let mut Each = Provider();
 
 	Each.Digest = String::from("0000");
 
-	assert!(HostProvider::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Provider::Validate(Path::new(""), &Each).is_err());
 
 	let mut Each = Provider();
 
 	Each.Contract = String::from("Host/Unknown");
 
-	Each.Digest = HostProvider::Digest_For(&Each);
+	Each.Digest = Host::Provider::Digest_For(&Each);
 
-	assert!(HostProvider::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Provider::Validate(Path::new(""), &Each).is_err());
 }
 
 #[test]
 fn Resolve_Binds_The_Port_And_Refuses_Ambiguity() {
 	let Providers = vec![Provider()];
 
-	let Expr = HostProvider::Resolve("Host/Contract", "Invoke", &Providers)
+	let Expr = Host::Provider::Resolve("Host/Contract", "Invoke", &Providers)
 		.expect("Invoke resolves");
 
 	assert!(
@@ -155,7 +155,7 @@ fn Resolve_Binds_The_Port_And_Refuses_Ambiguity() {
 		"the Tauri binding is returned: {Expr}"
 	);
 
-	let Error = HostProvider::Resolve("Host/Contract", "Teleport", &Providers)
+	let Error = Host::Provider::Resolve("Host/Contract", "Teleport", &Providers)
 		.expect_err("an unbound port refuses");
 
 	assert!(Error.contains("Teleport"), "the refusal names the port: {Error}");
@@ -166,9 +166,9 @@ fn Resolve_Binds_The_Port_And_Refuses_Ambiguity() {
 
 	Retired.State = String::from("Retired");
 
-	Retired.Digest = HostProvider::Digest_For(&Retired);
+	Retired.Digest = Host::Provider::Digest_For(&Retired);
 
-	let Error = HostProvider::Resolve(
+	let Error = Host::Provider::Resolve(
 		"Host/Contract",
 		"Invoke",
 		&[Retired.clone(), Provider()],
@@ -177,7 +177,7 @@ fn Resolve_Binds_The_Port_And_Refuses_Ambiguity() {
 
 	assert!(Error.contains("__TAURI__"));
 
-	let Error = HostProvider::Resolve("Host/Contract", "Invoke", &[Retired])
+	let Error = Host::Provider::Resolve("Host/Contract", "Invoke", &[Retired])
 		.expect_err("a retired-only contract has no active provider");
 
 	assert!(
@@ -185,7 +185,7 @@ fn Resolve_Binds_The_Port_And_Refuses_Ambiguity() {
 		"the refusal names the missing provider: {Error}"
 	);
 
-	let Error = HostProvider::Resolve(
+	let Error = Host::Provider::Resolve(
 		"Host/Contract",
 		"Invoke",
 		&[Provider(), Provider()],
@@ -202,15 +202,15 @@ fn Resolve_Binds_The_Port_And_Refuses_Ambiguity() {
 fn Contract_And_Provider_Round_Trip() {
 	let At = Scratch("host-provider");
 
-	HostContract::Write(&At, &HostContract::Defaults())
+	Host::Contract::Write(&At, &Host::Contract::Defaults())
 		.expect("writes contracts");
 
-	HostProvider::Write(&At, &HostProvider::Defaults())
+	Host::Provider::Write(&At, &Host::Provider::Defaults())
 		.expect("writes providers");
 
-	assert_eq!(HostContract::Read(&At).expect("reads contracts").len(), 1);
+	assert_eq!(Host::Contract::Read(&At).expect("reads contracts").len(), 1);
 
-	let Back = HostProvider::Read(&At).expect("reads providers");
+	let Back = Host::Provider::Read(&At).expect("reads providers");
 
 	assert_eq!(Back.len(), 1);
 

@@ -93,9 +93,9 @@ Family! {
 			&["Draft", "Active", "Retired"],
 		)?;
 
-		crate::S2Cell::Validate_Region(&Each.Region)?;
+		crate::S2::Cell::Validate_Region(&Each.Region)?;
 
-		crate::S2Cell::Validate_Path(&Each.Path)?;
+		crate::S2::Cell::Validate_Path(&Each.Path)?;
 
 		crate::Seal::Sealed(
 			"S2 shape",
@@ -158,4 +158,4 @@ fn Defaults_Decl() -> Vec<Type> {
 }
 
 /// The face-0 root cell key (level 0).
-fn S2Root() -> String { crate::S2Cell::Key(1u64 << 60) }
+fn S2Root() -> String { crate::S2::Cell::Key(1u64 << 60) }

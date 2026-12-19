@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `S2Reflow::Cover(<Cells>)` MUST sort and deduplicate valid 16-hex cells
+//! - `S2::Reflow::Cover(<Cells>)` MUST sort and deduplicate valid 16-hex cells
 //!   and MUST ignore invalid ones.
-//! - `S2Reflow::Stale_Sequences`, `Stale_Flows` MUST name rows whose `Region`
+//! - `S2::Reflow::Stale_Sequences`, `Stale_Flows` MUST name rows whose `Region`
 //!   disagrees with the cover of their `Path`.
-//! - `S2Reflow::Sequence`, `Flow` and `Shape` MUST recompute `Region` from
+//! - `S2::Reflow::Sequence`, `Flow` and `Shape` MUST recompute `Region` from
 //!   `Path`, reseal `Digest`, and produce a row accepted by the family's
 //!   `Validate`.
-//! - `S2Reflow::All(<Sequences>, <Flows>, <Shapes>)` MUST count only changed
+//! - `S2::Reflow::All(<Sequences>, <Flows>, <Shapes>)` MUST count only changed
 //!   rows and MUST return unchanged rows intact.
 //! - Refuses validation of a reflowed row that still disagrees (mechanism:
 //!   `Result` from the family `Validate`).
@@ -41,7 +41,7 @@
 
 use std::path::Path;
 
-use Store::{S2Flow, S2Reflow, S2Sequence, S2Shape};
+use Store::S2;
 
 const Root:&str = "1000000000000000";
 
@@ -49,7 +49,7 @@ const Child:&str = "0c00000000000000";
 
 #[test]
 fn Cover_Sorts_And_Dedups_Valid_Cells() {
-	let Cover = S2Reflow::Cover(&[
+	let Cover = S2::Reflow::Cover(&[
 		String::from(Root),
 		String::from(Child),
 		String::from(Root),
@@ -61,68 +61,68 @@ fn Cover_Sorts_And_Dedups_Valid_Cells() {
 
 #[test]
 fn A_Stale_Sequence_Is_Reflowed_And_Resealed() {
-	let mut Each = S2Sequence::Defaults().remove(0);
+	let mut Each = S2::Sequence::Defaults().remove(0);
 
 	Each.Path = format!("{Root}>{Child}");
 
 	Each.Region = String::new();
 
-	let Before = S2Reflow::Stale_Sequences(&[Each.clone()]);
+	let Before = S2::Reflow::Stale_Sequences(&[Each.clone()]);
 
 	assert_eq!(Before, vec![String::from("S2Sequence/Boot.Advance")]);
 
-	let Out = S2Reflow::Sequence(&Each);
+	let Out = S2::Reflow::Sequence(&Each);
 
 	assert_eq!(Out.Region, "0c00000000000000,1000000000000000");
 
 	assert_ne!(Out.Digest, Each.Digest);
 
 	assert!(
-		S2Sequence::Validate(Path::new(""), &Out).is_ok(),
+		S2::Sequence::Validate(Path::new(""), &Out).is_ok(),
 		"the reflowed row validates"
 	);
 
-	assert!(S2Reflow::Stale_Sequences(&[Out]).is_empty());
+	assert!(S2::Reflow::Stale_Sequences(&[Out]).is_empty());
 }
 
 #[test]
 fn Flows_And_Shapes_Reflow_The_Same_Way() {
-	let mut Flow = S2Flow::Defaults().remove(0);
+	let mut Flow = S2::Flow::Defaults().remove(0);
 
 	Flow.Path = format!("{Root}>{Child}");
 
 	Flow.Region = String::new();
 
-	assert_eq!(S2Reflow::Stale_Flows(&[Flow.clone()]).len(), 1);
+	assert_eq!(S2::Reflow::Stale_Flows(&[Flow.clone()]).len(), 1);
 
-	let Flow = S2Reflow::Flow(&Flow);
+	let Flow = S2::Reflow::Flow(&Flow);
 
 	assert_eq!(Flow.Region, "0c00000000000000,1000000000000000");
 
-	assert!(S2Flow::Validate(Path::new(""), &Flow).is_ok());
+	assert!(S2::Flow::Validate(Path::new(""), &Flow).is_ok());
 
-	let mut Shape = S2Shape::Defaults().remove(0);
+	let mut Shape = S2::Shape::Defaults().remove(0);
 
 	Shape.Path = format!("{Root}>{Child}");
 
 	Shape.Region = String::new();
 
-	let Shape = S2Reflow::Shape(&Shape);
+	let Shape = S2::Reflow::Shape(&Shape);
 
 	assert_eq!(Shape.Region, "0c00000000000000,1000000000000000");
 
-	assert!(S2Shape::Validate(Path::new(""), &Shape).is_ok());
+	assert!(S2::Shape::Validate(Path::new(""), &Shape).is_ok());
 }
 
 #[test]
 fn Batch_Reflow_Counts_Only_Changed_Rows() {
-	let Clean = S2Sequence::Defaults();
+	let Clean = S2::Sequence::Defaults();
 
-	let mut Dirty = S2Flow::Defaults().remove(0);
+	let mut Dirty = S2::Flow::Defaults().remove(0);
 
 	Dirty.Region = String::new();
 
-	let Outcome = S2Reflow::All(&Clean, &[Dirty], &S2Shape::Defaults());
+	let Outcome = S2::Reflow::All(&Clean, &[Dirty], &S2::Shape::Defaults());
 
 	assert_eq!(Outcome.Changed, 1);
 
@@ -130,5 +130,5 @@ fn Batch_Reflow_Counts_Only_Changed_Rows() {
 
 	assert_eq!(Outcome.Flows[0].Region, "1000000000000000");
 
-	assert_eq!(Outcome.Shapes, S2Shape::Defaults());
+	assert_eq!(Outcome.Shapes, S2::Shape::Defaults());
 }

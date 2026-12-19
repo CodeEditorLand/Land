@@ -81,8 +81,6 @@ pub mod Procedure;
 
 pub mod Host;
 
-pub mod HostEntry;
-
 pub mod Hook;
 
 pub mod Schedule;
@@ -250,14 +248,6 @@ pub mod Rule;
 
 pub mod Probe;
 
-pub mod HostContract;
-
-pub mod HostProvider;
-
-pub mod HostOverride;
-
-pub mod HostSubstitution;
-
 pub mod Seal;
 
 pub mod Provider;
@@ -268,26 +258,6 @@ pub mod ControlFlow;
 
 pub mod FlowProjection;
 
-pub mod S2Cell;
-
-pub mod S2Shape;
-
-pub mod S2Invocation;
-
-pub mod S2Sequence;
-
-pub mod S2Flow;
-
-pub mod S2Link;
+pub mod S2;
 
 pub mod Join;
-
-pub mod S2Reflow;
-
-pub mod HostTemplate;
-
-pub mod S2Policy;
-
-pub mod S2Gate;
-
-pub mod S2Query;

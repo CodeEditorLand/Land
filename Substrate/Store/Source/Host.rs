@@ -14,6 +14,18 @@
 //! - Declaration only; the dispersion assembler owns consumption.
 //! - `Host` declares host adapters; entries are separate rows.
 
+pub mod Contract;
+
+pub mod Entry;
+
+pub mod Override;
+
+pub mod Provider;
+
+pub mod Substitution;
+
+pub mod Template;
+
 Family! {
 
 	Host,

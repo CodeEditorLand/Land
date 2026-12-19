@@ -1697,7 +1697,7 @@ fn Host(Arguments:&[String]) {
 			Connective::Fatal!("store: no host `{Id}`", 1);
 		}));
 
-	let Entries = S!(Take_Ok(Store::HostEntry::Read(Store), Rows, Why, {
+	let Entries = S!(Take_Ok(Store::Host::Entry::Read(Store), Rows, Why, {
 		Connective::Fatal!("store: {Why}", 1);
 	}));
 

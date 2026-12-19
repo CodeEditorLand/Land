@@ -294,7 +294,7 @@ Table! {
 
 		Template_HostEntry,
 
-		HostEntry,
+		Host::Entry,
 
 		HostEntry_Registry,
 

@@ -47,7 +47,7 @@ Console = ["dep:Console", "Tabular/Console"]
 
 [[test]]
 name = "Host"
-path = "Test/Host.rs"
+path = "Test/Host/Host.rs"
 
 [[test]]
 name = "Consumer"
@@ -196,11 +196,11 @@ path = "Test/Rule.rs"
 
 [[test]]
 name = "HostProvider"
-path = "Test/HostProvider.rs"
+path = "Test/Host/HostProvider.rs"
 
 [[test]]
 name = "HostOverride"
-path = "Test/HostOverride.rs"
+path = "Test/Host/HostOverride.rs"
 
 [[test]]
 name = "Seal"
@@ -216,11 +216,11 @@ path = "Test/ControlFlow.rs"
 
 [[test]]
 name = "S2Cell"
-path = "Test/S2Cell.rs"
+path = "Test/S2/S2Cell.rs"
 
 [[test]]
 name = "S2Stores"
-path = "Test/S2Stores.rs"
+path = "Test/S2/S2Stores.rs"
 
 [[test]]
 name = "Join"
@@ -228,23 +228,23 @@ path = "Test/Join.rs"
 
 [[test]]
 name = "S2Reflow"
-path = "Test/S2Reflow.rs"
+path = "Test/S2/S2Reflow.rs"
 
 [[test]]
 name = "HostTemplate"
-path = "Test/HostTemplate.rs"
+path = "Test/Host/HostTemplate.rs"
 
 [[test]]
 name = "S2Policy"
-path = "Test/S2Policy.rs"
+path = "Test/S2/S2Policy.rs"
 
 [[test]]
 name = "S2Gate"
-path = "Test/S2Gate.rs"
+path = "Test/S2/S2Gate.rs"
 
 [[test]]
 name = "S2Query"
-path = "Test/S2Query.rs"
+path = "Test/S2/S2Query.rs"
 
 # The tool a shell build calls: a non-Rust Element can publish through it, which is
 # what keeps the daisy chain from stopping at the first pnpm-driven Element.

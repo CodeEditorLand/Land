@@ -2163,7 +2163,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	{
 		let Hosts = S!(crate::Host::Read(Store) |> Default);
 
-		let Entries = S!(crate::HostEntry::Read(Store) |> Default);
+		let Entries = S!(crate::Host::Entry::Read(Store) |> Default);
 
 		let Root = crate::Address::Root(Store)
 			.unwrap_or_else(|_| std::path::PathBuf::from("."));

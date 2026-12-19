@@ -124,7 +124,7 @@ Family! {
 			));
 		}
 
-		let Known = crate::HostContract::Defaults()
+		let Known = crate::Host::Contract::Defaults()
 			.iter()
 			.any(|One| One.Id == Each.Contract)
 
@@ -217,7 +217,7 @@ pub fn Bindings_Of(Each:&Type) -> Result<Vec<(String, String)>, String> {
 
 /// The contract operations a provider does not bind: the named holes.
 pub fn Missing_Ports(
-	Contract:&crate::HostContract::Type,
+	Contract:&crate::Host::Contract::Type,
 
 	Provider:&Type,
 ) -> Result<Vec<String>, String> {
@@ -293,7 +293,7 @@ pub fn Binding(Provider:&Type, Port:&str) -> Result<String, String> {
 /// owns the host id and bindings; the provider adds the requires, tokens and
 /// owner the current host carries.
 fn Defaults_Decl() -> Vec<Type> {
-	let Template = crate::HostTemplate::Defaults().remove(0);
+	let Template = crate::Host::Template::Defaults().remove(0);
 
 	let Requires = vec![
 		String::from("tauri"),
@@ -311,7 +311,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		String::from("wry"),
 	];
 
-	vec![crate::HostTemplate::Provider_For(
+	vec![crate::Host::Template::Provider_For(
 		&Template,
 		"Host/Contract",
 		&Requires,

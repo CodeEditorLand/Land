@@ -93,9 +93,9 @@ fn a_write_set_fans_out_to_views_and_hooks() {
 fn last_written_reads_the_commitlog_write_set() {
 	let At = Scratch("last");
 
-	Store::HostEntry::Write(
+	Store::Host::Entry::Write(
 		&At,
-		&[Store::HostEntry::Type {
+		&[Store::Host::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),

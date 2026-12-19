@@ -51,7 +51,7 @@ Family! {
 			&[("Rail", &Each.Rail), ("Cell", &Each.Cell), ("State", &Each.State)],
 		)?;
 
-		crate::S2Cell::Parse_Key(&Each.Cell)?;
+		crate::S2::Cell::Parse_Key(&Each.Cell)?;
 
 		crate::Seal::One_Of(
 			"S2 policy",
@@ -100,7 +100,7 @@ impl Spatial::Query::Keyed_Row for Type {
 /// The stored seed policies: the three rails the boot `Advance` template
 /// ports, all on, at the face-0 root cell.
 fn Defaults_Decl() -> Vec<Type> {
-	let Root = crate::S2Cell::Key(1u64 << 60);
+	let Root = crate::S2::Cell::Key(1u64 << 60);
 
 	let Rails = [
 		"Rail/Capability.TauriIPC",

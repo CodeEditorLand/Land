@@ -785,19 +785,19 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 			},
 
 			"S2::Reflow" => {
-				let Sequences = crate::S2Sequence::Read(Store)?;
+				let Sequences = crate::S2::Sequence::Read(Store)?;
 
-				let Flows = crate::S2Flow::Read(Store)?;
+				let Flows = crate::S2::Flow::Read(Store)?;
 
-				let Shapes = crate::S2Shape::Read(Store)?;
+				let Shapes = crate::S2::Shape::Read(Store)?;
 
-				let Outcome = crate::S2Reflow::All(&Sequences, &Flows, &Shapes);
+				let Outcome = crate::S2::Reflow::All(&Sequences, &Flows, &Shapes);
 
-				crate::S2Sequence::Write(Store, &Outcome.Sequences)?;
+				crate::S2::Sequence::Write(Store, &Outcome.Sequences)?;
 
-				crate::S2Flow::Write(Store, &Outcome.Flows)?;
+				crate::S2::Flow::Write(Store, &Outcome.Flows)?;
 
-				crate::S2Shape::Write(Store, &Outcome.Shapes)?;
+				crate::S2::Shape::Write(Store, &Outcome.Shapes)?;
 
 				Ok(format!(
 					"reduce S2::Reflow -> {} row(s) changed",

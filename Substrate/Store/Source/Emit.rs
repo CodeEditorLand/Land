@@ -554,7 +554,7 @@ macro_rules! Registry {
 
 		$Table:literal,
 
-		$Family:ident,
+		$Family:ident $(:: $Family_Sub:ident)?,
 
 		$Lookup:ident,
 
@@ -564,7 +564,7 @@ macro_rules! Registry {
 	) => {
 		/// The expanded registry: `TABLE`, `DIGEST`, `COUNT`, `ALL`, `Walk`
 		/// and the lookup.
-		pub fn $Name(Rows:&[crate::$Family::Type]) -> Result<String, String> {
+		pub fn $Name(Rows:&[crate::$Family $(:: $Family_Sub)?::Type]) -> Result<String, String> {
 			let List = Rows
 				.iter()
 				.map(|Each| {
@@ -615,7 +615,7 @@ macro_rules! Registry {
 		}
 
 		/// The unexpanded store+walker: a `Table!` invocation with the rows.
-		pub fn $Template(Rows:&[crate::$Family::Type]) -> Result<String, String> {
+		pub fn $Template(Rows:&[crate::$Family $(:: $Family_Sub)?::Type]) -> Result<String, String> {
 			let List = Rows
 				.iter()
 				.map(|Each| {
@@ -862,20 +862,20 @@ Registry! {
 
 	"HostEntries",
 
-	HostEntry,
+	Host::Entry,
 
 	For,
 
 	(&str, &str, &str, &str),
 
 	(
-		|Each:&crate::HostEntry::Type| Each.Host.clone(),
+		|Each:&crate::Host::Entry::Type| Each.Host.clone(),
 
-		|Each:&crate::HostEntry::Type| Each.From.clone(),
+		|Each:&crate::Host::Entry::Type| Each.From.clone(),
 
-		|Each:&crate::HostEntry::Type| Each.To.clone(),
+		|Each:&crate::Host::Entry::Type| Each.To.clone(),
 
-		|Each:&crate::HostEntry::Type| Each.Mode.clone()
+		|Each:&crate::Host::Entry::Type| Each.Mode.clone()
 	)
 }
 

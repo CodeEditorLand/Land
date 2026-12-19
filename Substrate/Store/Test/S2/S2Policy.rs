@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `S2Policy::Defaults()` MUST return three policies, each `On` at the root
-//!   cell `1000000000000000`, and each MUST pass `S2Policy::Validate`.
-//! - `S2Policy::State_Of(<Rows>, <Rail>)` MUST return `Some(<State>)` for a
+//! - `S2::Policy::Defaults()` MUST return three policies, each `On` at the root
+//!   cell `1000000000000000`, and each MUST pass `S2::Policy::Validate`.
+//! - `S2::Policy::State_Of(<Rows>, <Rail>)` MUST return `Some(<State>)` for a
 //!   declared rail and `None` for an unknown rail.
-//! - `S2Policy::Write(<At>, <Rows>)` and `S2Policy::Read(<At>)` MUST round-trip
+//! - `S2::Policy::Write(<At>, <Rows>)` and `S2::Policy::Read(<At>)` MUST round-trip
 //!   the default policies.
 //! - Refuses a bad cell key, an unknown state or a stale digest (mechanism:
-//!   `Result` from `S2Policy::Validate`).
+//!   `Result` from `S2::Policy::Validate`).
 //!
 //! ## Limits
 //!
@@ -38,21 +38,21 @@
 
 use std::path::Path;
 
-use Store::S2Policy;
+use Store::S2;
 
-mod Support;
+#[path = "../Support.rs"] mod Support;
 
 use Support::Scratch;
 
 #[test]
 fn The_Default_Policies_Validate() {
-	let Row = S2Policy::Defaults();
+	let Row = S2::Policy::Defaults();
 
 	assert_eq!(Row.len(), 3);
 
 	for Each in &Row {
 		assert!(
-			S2Policy::Validate(Path::new(""), Each).is_ok(),
+			S2::Policy::Validate(Path::new(""), Each).is_ok(),
 			"policy `{}` validates",
 			Each.Rail
 		);
@@ -65,48 +65,48 @@ fn The_Default_Policies_Validate() {
 
 #[test]
 fn State_Of_Finds_A_Rail_Or_Returns_None() {
-	let Row = S2Policy::Defaults();
+	let Row = S2::Policy::Defaults();
 
 	assert_eq!(
-		S2Policy::State_Of(&Row, "Rail/Capability.TauriIPC"),
+		S2::Policy::State_Of(&Row, "Rail/Capability.TauriIPC"),
 		Some("On")
 	);
 
-	assert_eq!(S2Policy::State_Of(&Row, "Rail/Unknown"), None);
+	assert_eq!(S2::Policy::State_Of(&Row, "Rail/Unknown"), None);
 }
 
 #[test]
 fn Bad_Cell_State_And_Digest_Are_Refused() {
-	let mut Each = S2Policy::Defaults().remove(0);
+	let mut Each = S2::Policy::Defaults().remove(0);
 
 	Each.Cell = String::from("not-a-cell");
 
-	Each.Digest = S2Policy::Digest_For(&Each);
+	Each.Digest = S2::Policy::Digest_For(&Each);
 
-	assert!(S2Policy::Validate(Path::new(""), &Each).is_err());
+	assert!(S2::Policy::Validate(Path::new(""), &Each).is_err());
 
-	let mut Each = S2Policy::Defaults().remove(0);
+	let mut Each = S2::Policy::Defaults().remove(0);
 
 	Each.State = String::from("Maybe");
 
-	Each.Digest = S2Policy::Digest_For(&Each);
+	Each.Digest = S2::Policy::Digest_For(&Each);
 
-	assert!(S2Policy::Validate(Path::new(""), &Each).is_err());
+	assert!(S2::Policy::Validate(Path::new(""), &Each).is_err());
 
-	let mut Each = S2Policy::Defaults().remove(0);
+	let mut Each = S2::Policy::Defaults().remove(0);
 
 	Each.Digest = String::from("0000");
 
-	assert!(S2Policy::Validate(Path::new(""), &Each).is_err());
+	assert!(S2::Policy::Validate(Path::new(""), &Each).is_err());
 }
 
 #[test]
 fn Policies_Round_Trip_Through_The_Store() {
 	let At = Scratch("s2-policy");
 
-	S2Policy::Write(&At, &S2Policy::Defaults()).expect("writes policies");
+	S2::Policy::Write(&At, &S2::Policy::Defaults()).expect("writes policies");
 
-	let Back = S2Policy::Read(&At).expect("reads policies");
+	let Back = S2::Policy::Read(&At).expect("reads policies");
 
 	assert_eq!(Back.len(), 3);
 

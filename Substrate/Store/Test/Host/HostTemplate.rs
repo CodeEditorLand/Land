@@ -2,19 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `HostTemplate::Defaults()` MUST declare the active Tauri template and a
+//! - `Host::Template::Defaults()` MUST declare the active Tauri template and a
 //!   Mock overload sharing the same ports, and both MUST validate.
-//! - `HostTemplate::Binding_For(<Template>, <Port>)` MUST return the bound
+//! - `Host::Template::Binding_For(<Template>, <Port>)` MUST return the bound
 //!   expression for a declared port and `None` otherwise.
-//! - `HostTemplate::Overload(<Template>, <Host>, <Bindings>, <Owner>)` MUST
+//! - `Host::Template::Overload(<Template>, <Host>, <Bindings>, <Owner>)` MUST
 //!   derive an `Overload` template with the same ports and a valid digest.
-//! - `HostTemplate::Substitute(<From>, <To>)` MUST derive an active
+//! - `Host::Template::Substitute(<From>, <To>)` MUST derive an active
 //!   substitution when `<To>` binds every port and MUST refuse a partial target
 //!   (mechanism: `Result`).
-//! - `HostTemplate::Provider_For(<Template>, <Contract>, <Requires>, <Tokens>,
+//! - `Host::Template::Provider_For(<Template>, <Contract>, <Requires>, <Tokens>,
 //!   <Owner>)` MUST equal the Tauri `HostProvider` row.
 //! - Refuses unknown state, malformed binding or stale digest (mechanism:
-//!   `Result` from `HostTemplate::Validate`).
+//!   `Result` from `Host::Template::Validate`).
 //!
 //! ## Limits
 //!
@@ -44,21 +44,21 @@
 
 use std::path::Path;
 
-use Store::HostTemplate;
+use Store::Host;
 
-mod Support;
+#[path = "../Support.rs"] mod Support;
 
 use Support::Scratch;
 
 #[test]
 fn The_Default_Templates_Validate() {
-	let Row = HostTemplate::Defaults();
+	let Row = Host::Template::Defaults();
 
 	assert_eq!(Row.len(), 2, "the Tauri template and the Mock overload");
 
 	for Each in &Row {
 		assert!(
-			HostTemplate::Validate(Path::new(""), Each).is_ok(),
+			Host::Template::Validate(Path::new(""), Each).is_ok(),
 			"template `{}` validates",
 			Each.Id
 		);
@@ -77,10 +77,10 @@ fn The_Default_Templates_Validate() {
 
 #[test]
 fn Binding_For_Resolves_One_Port() {
-	let Tauri = HostTemplate::Defaults().remove(0);
+	let Tauri = Host::Template::Defaults().remove(0);
 
 	assert_eq!(
-		HostTemplate::Binding_For(&Tauri, "Invoke"),
+		Host::Template::Binding_For(&Tauri, "Invoke"),
 		Some(
 			"globalThis.__TAURI_INTERNALS__?.invoke ?? \
 			 globalThis.__TAURI__?.core?.invoke ?? \
@@ -88,14 +88,14 @@ fn Binding_For_Resolves_One_Port() {
 		)
 	);
 
-	assert_eq!(HostTemplate::Binding_For(&Tauri, "Missing"), None);
+	assert_eq!(Host::Template::Binding_For(&Tauri, "Missing"), None);
 }
 
 #[test]
 fn Overload_Derives_Another_Host_From_The_Same_Ports() {
-	let Tauri = HostTemplate::Defaults().remove(0);
+	let Tauri = Host::Template::Defaults().remove(0);
 
-	let Web = HostTemplate::Overload(
+	let Web = Host::Template::Overload(
 		&Tauri,
 		"Web",
 		&[String::from("Invoke=fetch('/invoke')")],
@@ -110,44 +110,44 @@ fn Overload_Derives_Another_Host_From_The_Same_Ports() {
 
 	assert_eq!(Web.Ports, Tauri.Ports);
 
-	assert!(HostTemplate::Validate(Path::new(""), &Web).is_ok());
+	assert!(Host::Template::Validate(Path::new(""), &Web).is_ok());
 }
 
 #[test]
 fn Bad_State_Binding_And_Digest_Are_Refused() {
-	let mut Each = HostTemplate::Defaults().remove(0);
+	let mut Each = Host::Template::Defaults().remove(0);
 
 	Each.State = String::from("Enabled");
 
-	Each.Digest = HostTemplate::Digest_For(&Each);
+	Each.Digest = Host::Template::Digest_For(&Each);
 
-	assert!(HostTemplate::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Template::Validate(Path::new(""), &Each).is_err());
 
-	let mut Each = HostTemplate::Defaults().remove(0);
+	let mut Each = Host::Template::Defaults().remove(0);
 
 	Each.Bindings = vec![String::from("Invoke")];
 
-	Each.Digest = HostTemplate::Digest_For(&Each);
+	Each.Digest = Host::Template::Digest_For(&Each);
 
-	assert!(HostTemplate::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Template::Validate(Path::new(""), &Each).is_err());
 
-	let mut Each = HostTemplate::Defaults().remove(0);
+	let mut Each = Host::Template::Defaults().remove(0);
 
 	Each.Digest = String::from("0000");
 
-	assert!(HostTemplate::Validate(Path::new(""), &Each).is_err());
+	assert!(Host::Template::Validate(Path::new(""), &Each).is_err());
 }
 
 #[test]
 fn Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One() {
-	let Row = HostTemplate::Defaults();
+	let Row = Host::Template::Defaults();
 
 	let Tauri = Row[0].clone();
 
 	let Mock = Row[1].clone();
 
 	let Swap =
-		HostTemplate::Substitute(&Tauri, &Mock).expect("Mock binds every port");
+		Host::Template::Substitute(&Tauri, &Mock).expect("Mock binds every port");
 
 	assert_eq!(Swap.Id, "HostTemplate/Tauri/IPC~Mock");
 
@@ -160,7 +160,7 @@ fn Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One() {
 	assert_eq!(Swap.State, "Active");
 
 	assert!(
-		Store::HostSubstitution::Validate(Path::new(""), &Swap).is_ok(),
+		Store::Host::Substitution::Validate(Path::new(""), &Swap).is_ok(),
 		"the derived substitution validates"
 	);
 
@@ -168,21 +168,21 @@ fn Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One() {
 
 	Partial.Bindings.pop();
 
-	Partial.Digest = HostTemplate::Digest_For(&Partial);
+	Partial.Digest = Host::Template::Digest_For(&Partial);
 
 	assert!(
-		HostTemplate::Substitute(&Tauri, &Partial).is_err(),
+		Host::Template::Substitute(&Tauri, &Partial).is_err(),
 		"a target missing a port is refused by name"
 	);
 }
 
 #[test]
 fn A_Template_Derives_The_HostProvider_Row() {
-	let Tauri = HostTemplate::Defaults().remove(0);
+	let Tauri = Host::Template::Defaults().remove(0);
 
-	let Base = Store::HostProvider::Defaults().remove(0);
+	let Base = Store::Host::Provider::Defaults().remove(0);
 
-	let Derived = HostTemplate::Provider_For(
+	let Derived = Host::Template::Provider_For(
 		&Tauri,
 		&Base.Contract,
 		&Base.Requires,
@@ -200,10 +200,10 @@ fn A_Template_Derives_The_HostProvider_Row() {
 fn Templates_Round_Trip_Through_The_Store() {
 	let At = Scratch("host-template");
 
-	HostTemplate::Write(&At, &HostTemplate::Defaults())
+	Host::Template::Write(&At, &Host::Template::Defaults())
 		.expect("writes templates");
 
-	let Back = HostTemplate::Read(&At).expect("reads templates");
+	let Back = Host::Template::Read(&At).expect("reads templates");
 
 	assert_eq!(Back.len(), 2);
 
