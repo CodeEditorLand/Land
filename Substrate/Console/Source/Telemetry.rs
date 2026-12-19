@@ -7,8 +7,8 @@
 //!   `Set` is the one switch.
 //! - `Identifier()` MUST return a nonzero random 64-bit identifier for span
 //!   ids.
-//! - `Span_Gated(<...>, <Gate>)` MUST emit when `<Gate>` is true or the pipe
-//!   is enabled; `Span` is the enabled-pipe-only form.
+//! - `Span_Gated(<...>, <Gate>)` MUST emit when `<Gate>` is true or the pipe is
+//!   enabled; `Span` is the enabled-pipe-only form.
 //!
 //! ## Limits
 //!
@@ -373,8 +373,9 @@ pub fn Span(
 }
 
 /// Emit one span when `Gate` is true or the Console pipe is enabled; the
-/// caller that already evaluated its own gate (e.g. an Element's `Allowed::OTLP`
-/// check) passes `Gate = true` instead of flipping the process-wide switch.
+/// caller that already evaluated its own gate (e.g. an Element's
+/// `Allowed::OTLP` check) passes `Gate = true` instead of flipping the
+/// process-wide switch.
 pub fn Span_Gated(
 	Name:&str,
 

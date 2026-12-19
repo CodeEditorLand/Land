@@ -41,7 +41,10 @@ pub fn Write<T:Serialize + ?Sized>(Path:&Path, Value:&T) -> Result<(), String> {
 }
 
 /// Renders `Value` as compact JSON and writes it to `Path`.
-pub fn Write_Text<T:Serialize + ?Sized>(Path:&Path, Value:&T) -> Result<(), String> {
+pub fn Write_Text<T:Serialize + ?Sized>(
+	Path:&Path,
+	Value:&T,
+) -> Result<(), String> {
 	let Text = Tabular::JSON::Text(Value)?;
 
 	crate::File::Write(Path, &Text)

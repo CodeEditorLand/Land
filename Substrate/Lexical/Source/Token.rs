@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Tokens` MUST split a PascalCase name into lowercase alphanumeric tokens; `Capitalise` MUST uppercase the first character and `Pascal` MUST capitalise each `-`/`_` part.
+//! - `Tokens` MUST split a PascalCase name into lowercase alphanumeric tokens;
+//!   `Capitalise` MUST uppercase the first character and `Pascal` MUST
+//!   capitalise each `-`/`_` part.
 //! - `Same` MUST accept equal tokens and plural pairs (`s` / `es`).
 //! - `Key` MUST lowercase, drop a leading `provide`/`prepare`, and keep only
 //!   alphanumerics.
@@ -14,11 +16,13 @@
 /// Splits a PascalCase name into lowercase tokens.
 pub fn Tokens(Name:&str) -> Vec<String> {
 	let mut Out:Vec<String> = Vec::new();
+
 	let mut Current = String::new();
 
 	for Char in Name.chars() {
 		if Char.is_uppercase() && !Current.is_empty() {
 			Out.push(Current.to_lowercase());
+
 			Current.clear();
 		}
 
@@ -39,7 +43,9 @@ pub fn Capitalise(Text:&str) -> String {
 	let mut Chars = Text.chars();
 
 	match Chars.next() {
-		Some(First) => First.to_uppercase().collect::<String>() + Chars.as_str(),
+		Some(First) => {
+			First.to_uppercase().collect::<String>() + Chars.as_str()
+		},
 
 		None => String::new(),
 	}
@@ -71,7 +77,8 @@ pub fn Same(A:&str, B:&str) -> bool {
 	false
 }
 
-/// The whole-name key: lowercase alphanumeric, `provide`/`prepare` prefix removed.
+/// The whole-name key: lowercase alphanumeric, `provide`/`prepare` prefix
+/// removed.
 pub fn Key(Name:&str) -> String {
 	let Lower = Name.to_lowercase();
 

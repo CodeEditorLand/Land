@@ -20,7 +20,9 @@ pub fn Read(Path:&Path) -> Result<String, String> {
 }
 
 /// Reads a file as UTF-8 text, returning `None` when unreadable.
-pub fn Read_Optional(Path:&Path) -> Option<String> { std::fs::read_to_string(Path).ok() }
+pub fn Read_Optional(Path:&Path) -> Option<String> {
+	std::fs::read_to_string(Path).ok()
+}
 
 /// Reads a file as bytes.
 pub fn Bytes(Path:&Path) -> Result<Vec<u8>, String> {
@@ -49,7 +51,8 @@ pub fn Clear(Dir:&Path) -> Result<(), String> {
 pub fn Copy(From:&Path, To:&Path) -> Result<(), String> {
 	if let Some(Parent) = To.parent() {
 		if !Parent.as_os_str().is_empty() {
-			std::fs::create_dir_all(Parent).map_err(|Error| Error.to_string())?;
+			std::fs::create_dir_all(Parent)
+				.map_err(|Error| Error.to_string())?;
 		}
 	}
 

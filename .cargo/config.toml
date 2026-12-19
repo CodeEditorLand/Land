@@ -8,7 +8,6 @@
 [build]
 target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
-# Parallel jobs (from Grove's configuration).
 jobs = 8
 
 [env]

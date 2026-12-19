@@ -20,9 +20,9 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Store::{Command, Proxy, Route, Schema, Service};
-
 use std::path::Path;
+
+use Store::{Command, Proxy, Route, Schema, Service};
 
 #[test]
 fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {

@@ -369,8 +369,8 @@ pub fn Fold_Registry(
 
 									_ => {
 										return Err("fold: ALL holds a cell \
-									            that is neither a \
-									            string nor an integer"
+										            that is neither a \
+										            string nor an integer"
 											.to_string());
 									},
 								}

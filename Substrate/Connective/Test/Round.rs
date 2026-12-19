@@ -370,9 +370,11 @@ fn Fold_Refuses_A_Cycle() {
 
 #[test]
 fn Subgraph_Empty_Keep_Is_Empty() {
-	let Graph =
-		Connective_Type::Fold(vec![Node::Assembly("Cache".to_string())], Vec::new())
-			.expect("fold");
+	let Graph = Connective_Type::Fold(
+		vec![Node::Assembly("Cache".to_string())],
+		Vec::new(),
+	)
+	.expect("fold");
 
 	let Empty = Graph.Subgraph(&[]).expect("subgraph");
 

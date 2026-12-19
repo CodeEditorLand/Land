@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Walk` owns sorted directory traversal (`Files`, `Entries`, `Directories`).
+//! - `Walk` owns sorted directory traversal (`Files`, `Entries`,
+//!   `Directories`).
 //! - `File` owns file reads, writes, copies and directory setup.
 //! - `JSON` owns JSON file reads and writes over `Tabular::JSON`.
 //! - `Code` owns Rust source rendering and const reading (`quote` + `syn`).

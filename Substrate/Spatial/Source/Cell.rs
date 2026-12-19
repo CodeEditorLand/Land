@@ -9,8 +9,8 @@
 //! - `Cell_Of_Path` MUST derive a cell from path parts deterministically;
 //!   `Cover` MUST sort/dedup valid 16-hex keys into a comma-joined cover,
 //!   `Path_Cells` MUST split `>`-joined paths in order, and
-//!   `Validate_Path`/`Validate_Region` MUST parse every cell key and refuse
-//!   the first invalid one.
+//!   `Validate_Path`/`Validate_Region` MUST parse every cell key and refuse the
+//!   first invalid one.
 //!
 //! ## Limits
 //!

@@ -2,17 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `IsEnabled(<Tag>)` MUST be true only when `Trace` names `<Tag>`, `all`,
-//!   or `short`; an unset or empty `Trace` MUST keep the log silent.
+//! - `IsEnabled(<Tag>)` MUST be true only when `Trace` names `<Tag>`, `all`, or
+//!   `short`; an unset or empty `Trace` MUST keep the log silent.
 //! - `ShortModeMutedTags` is the firehose-verbose tag family that `Trace=short`
 //!   keeps muted for embedders that opt into the mute list.
-//! - `IsShort()` MUST be true when `Trace` contains `short`; short mode
-//!   MUST alias the app-data prefix to `$APP` and collapse consecutive
-//!   identical lines into one line plus a `(xN)` tail.
+//! - `IsShort()` MUST be true when `Trace` contains `short`; short mode MUST
+//!   alias the app-data prefix to `$APP` and collapse consecutive identical
+//!   lines into one line plus a `(xN)` tail.
 //! - `Fn(<Tag>, <Message>)` MUST print `[DEV:<TAG>] <message>` to standard
 //!   error and nothing when the tag is not enabled.
-//! - `dev_log!(<Tag>, ...)` MUST compile to a guarded `format!` that runs
-//!   only when the tag is enabled.
+//! - `dev_log!(<Tag>, ...)` MUST compile to a guarded `format!` that runs only
+//!   when the tag is enabled.
 //!
 //! ## Limits
 //!
@@ -210,6 +210,7 @@ pub fn Fn(Tag:&str, Message:&str) {
 /// collapsed. The body is guarded so a disabled tag formats nothing.
 #[macro_export]
 macro_rules! dev_log {
+
 	($Tag:expr, $($Argument:tt)*) => {
 		if $crate::DevLog::IsEnabled($Tag) {
 			$crate::DevLog::Fn($Tag, &format!($($Argument)*));

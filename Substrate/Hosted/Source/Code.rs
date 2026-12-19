@@ -9,8 +9,11 @@
 //!
 //! ## What it refuses
 //!
-//! - `Env_Key`/`Env_Keys` MUST recognise namespace keys and collect literal env reads (`option_env!`, `env!`, `env::var`, `process.env[...]`, `process.env.X`).
-//! - `Const` returns `None` for a file that does not parse or a const that is absent or not a string literal.
+//! - `Env_Key`/`Env_Keys` MUST recognise namespace keys and collect literal env
+//!   reads (`option_env!`, `env!`, `env::var`, `process.env[...]`,
+//!   `process.env.X`).
+//! - `Const` returns `None` for a file that does not parse or a const that is
+//!   absent or not a string literal.
 
 use std::collections::BTreeSet;
 
@@ -22,7 +25,9 @@ pub fn Render(Tokens:TokenStream, Header:&str) -> String {
 }
 
 /// Creates a call-site identifier.
-pub fn Ident(Name:&str) -> IdentToken { IdentToken::new(Name, Span::call_site()) }
+pub fn Ident(Name:&str) -> IdentToken {
+	IdentToken::new(Name, Span::call_site())
+}
 
 /// Whether a key is in one of the named env namespaces: a prefix followed by
 /// an uppercase letter or digit, with only alphanumerics/underscore after it.
@@ -50,13 +55,7 @@ pub fn Env_Key(Key:&str, Prefixes:&[&str]) -> bool {
 /// Collect the literal env keys one text reads in the named namespaces:
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
 /// `process.env.X`.
-pub fn Env_Keys(
-	Text:&str,
-
-	Prefixes:&[&str],
-
-	Into:&mut BTreeSet<String>,
-) {
+pub fn Env_Keys(Text:&str, Prefixes:&[&str], Into:&mut BTreeSet<String>) {
 	for Marker in ["option_env!(\"", "env!(\"", "env::var(\"", "process.env[\""]
 	{
 		let mut Rest = Text;

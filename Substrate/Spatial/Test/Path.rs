@@ -37,7 +37,10 @@ fn Strip_Suffix_Removes_Only_A_Trailing_Suffix() {
 
 #[test]
 fn Slug_Replaces_Listed_Characters() {
-	assert_eq!(Slug("Node/fs.read$Sync", &['/', '.', '$']), "Node_fs_read_Sync");
+	assert_eq!(
+		Slug("Node/fs.read$Sync", &['/', '.', '$']),
+		"Node_fs_read_Sync"
+	);
 
 	assert_eq!(Slug("receipt:r3/a.b", &['/', ':', '.']), "receipt_r3_a_b");
 }

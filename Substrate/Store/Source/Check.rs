@@ -718,10 +718,8 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			"Element/Mountain/Configuration/Source",
 			"Element/SideCar/Configuration/Source",
 		] {
-			let Files = ::Hosted::Walk::Files_Any(
-				&Root.join(Element),
-				&["rs", "ts"],
-			);
+			let Files =
+				::Hosted::Walk::Files_Any(&Root.join(Element), &["rs", "ts"]);
 
 			// Every source file is its own read and line scan, so the checks
 			// run on rayon's pool and the diagnostics are collected in walk

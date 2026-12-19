@@ -10,7 +10,10 @@
 //!
 //! ## What it refuses
 //!
-//! - `Files`/`Files_Any`/`Files_Any_Skipping` MUST walk a tree and return sorted file paths, optionally filtered by extensions and skipped directories; `Entries` MUST list direct children sorted and `Directories` MUST count direct child directories.
+//! - `Files`/`Files_Any`/`Files_Any_Skipping` MUST walk a tree and return
+//!   sorted file paths, optionally filtered by extensions and skipped
+//!   directories; `Entries` MUST list direct children sorted and `Directories`
+//!   MUST count direct child directories.
 //! - A missing or unreadable directory MUST yield an empty list.
 
 use std::path::{Path, PathBuf};
@@ -104,7 +107,8 @@ pub fn Entries(Dir:&Path) -> Vec<PathBuf> {
 		return Vec::new();
 	};
 
-	let mut Out:Vec<PathBuf> = Items.flatten().map(|Item| Item.path()).collect();
+	let mut Out:Vec<PathBuf> =
+		Items.flatten().map(|Item| Item.path()).collect();
 
 	Out.sort();
 

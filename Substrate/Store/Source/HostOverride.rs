@@ -204,11 +204,8 @@ pub fn Resolve(
 
 	let Top = Matches.iter().map(|Each| Each.Precedence).max().unwrap_or(0);
 
-	let Winners:Vec<&Type> = Matches
-		.iter()
-		.filter(|Each| Each.Precedence == Top)
-		.copied()
-		.collect();
+	let Winners:Vec<&Type> =
+		Matches.iter().filter(|Each| Each.Precedence == Top).copied().collect();
 
 	let One = ::Kernel::Identity::Unique(
 		&Winners,

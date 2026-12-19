@@ -2,9 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Interval` MUST parse `Every:<seconds>` or `Every:<seconds>@<instant>` and return the seconds.
-//! - `Is_Due` MUST compare an instant as `<= Now`; an `Every:<seconds>` with no `@` is due; an `Every:<seconds>@<instant>` is due when `<instant> <= Now`.
-//! - `After` MUST advance an ISO-8601 UTC instant by seconds; `Epoch`/`Stamp` MUST convert between ISO-8601 UTC and Unix seconds.
+//! - `Interval` MUST parse `Every:<seconds>` or `Every:<seconds>@<instant>` and
+//!   return the seconds.
+//! - `Is_Due` MUST compare an instant as `<= Now`; an `Every:<seconds>` with no
+//!   `@` is due; an `Every:<seconds>@<instant>` is due when `<instant> <= Now`.
+//! - `After` MUST advance an ISO-8601 UTC instant by seconds; `Epoch`/`Stamp`
+//!   MUST convert between ISO-8601 UTC and Unix seconds.
 //!
 //! ## Limits
 //!

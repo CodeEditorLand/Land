@@ -23,7 +23,9 @@ pub fn Parse(Text:&str) -> Result<Value, String> {
 }
 
 /// Parses JSON text, returning `None` when it does not parse.
-pub fn Parse_Optional(Text:&str) -> Option<Value> { serde_json::from_str(Text).ok() }
+pub fn Parse_Optional(Text:&str) -> Option<Value> {
+	serde_json::from_str(Text).ok()
+}
 
 /// Renders a value as pretty JSON.
 pub fn Pretty<T:Serialize + ?Sized>(Value:&T) -> Result<String, String> {

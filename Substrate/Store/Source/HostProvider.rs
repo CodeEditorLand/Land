@@ -256,9 +256,9 @@ pub fn Active<'a>(
 	)? {
 		Some(One) => Ok(*One),
 
-		None => Err(format!(
-			"no active host provider for contract `{Contract}`"
-		)),
+		None => {
+			Err(format!("no active host provider for contract `{Contract}`"))
+		},
 	}
 }
 

@@ -3,8 +3,16 @@
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use serde_json::json;
-
-use Tabular::JSON::{Parse, Parse_Optional, Pretty, Str, String_Map, Strings, Strings_Of, Text};
+use Tabular::JSON::{
+	Parse,
+	Parse_Optional,
+	Pretty,
+	Str,
+	String_Map,
+	Strings,
+	Strings_Of,
+	Text,
+};
 
 #[test]
 fn Parse_And_Parse_Optional_Handle_Valid_And_Malformed_Text() {
@@ -31,9 +39,9 @@ fn Pretty_And_Text_Render_JSON() {
 #[test]
 fn Extraction_Helpers_Read_Strings_Arrays_And_Maps() {
 	let Value = json!({
+		"dependencies": { "a": "1.0.0", "b": 2 },
 		"name": "water",
-		"surfaces": ["A/B", 3, "C/D"],
-		"dependencies": { "a": "1.0.0", "b": 2 }
+		"surfaces": ["A/B", 3, "C/D"]
 	});
 
 	assert_eq!(Str(&Value, "name"), Some("water"));
@@ -46,5 +54,8 @@ fn Extraction_Helpers_Read_Strings_Arrays_And_Maps() {
 
 	assert_eq!(String_Map(&Value, "dependencies").len(), 1);
 
-	assert_eq!(String_Map(&Value, "dependencies").get("a").map(String::as_str), Some("1.0.0"));
+	assert_eq!(
+		String_Map(&Value, "dependencies").get("a").map(String::as_str),
+		Some("1.0.0")
+	);
 }

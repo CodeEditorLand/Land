@@ -19,9 +19,7 @@ pub fn Slash(Text:&str) -> String { Text.replace('\\', "/") }
 
 /// The slash-normalised relative path of `Path` under `Root`, if any.
 pub fn Relative(Root:&Path, Path:&Path) -> Option<String> {
-	Path.strip_prefix(Root)
-		.ok()
-		.map(|Item| Slash(&Item.to_string_lossy()))
+	Path.strip_prefix(Root).ok().map(|Item| Slash(&Item.to_string_lossy()))
 }
 
 /// The slash-normalised relative path of `Path` under `Root`, or the full

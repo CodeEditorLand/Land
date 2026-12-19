@@ -49,9 +49,7 @@ pub fn Digest_Of(Text:&str) -> Digest {
 }
 
 /// SHA-256 of raw bytes as lowercase hex.
-pub fn Digest_Bytes(Bytes:&[u8]) -> Digest {
-	Hex(&sha2::Sha256::digest(Bytes))
-}
+pub fn Digest_Bytes(Bytes:&[u8]) -> Digest { Hex(&sha2::Sha256::digest(Bytes)) }
 
 /// Fold text into one canonical line: tabs, newlines and carriage returns
 /// become spaces.
