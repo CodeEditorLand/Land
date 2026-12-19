@@ -2,13 +2,20 @@
 //!
 //! ## Contract
 //!
-//! - `In` MUST keep rows whose path cell parses and lies inside `Cell`; `In_Path` MUST derive `Cell` from path parts; `Linked_In` MUST keep rows whose target row's path cell lies inside `Cell`; `Lookup` MUST return the first matching key's value; `Cells_In`/`Cells_In_Path` MUST derive the range from `Cell` and call the caller's reader.
-//! - A row whose path cell does not parse MUST be excluded; no rows MUST yield an empty result.
+//! - `In` MUST keep rows whose path cell parses and lies inside `Cell`;
+//!   `In_Path` MUST derive `Cell` from path parts; `Linked_In` MUST keep rows
+//!   whose target row's path cell lies inside `Cell`; `Lookup` MUST return the
+//!   first matching key's value; `Cells_In`/`Cells_In_Path` MUST derive the
+//!   range from `Cell` and call the caller's reader.
+//! - A row whose path cell does not parse MUST be excluded; no rows MUST yield
+//!   an empty result.
 //!
 //! ## Limits
 //!
-//! - Generic over `Path_Row`/`Link_Row`/`Keyed_Row`; concrete S2 row families live in `Store`.
-//! - Store reads (`Cells_In` closure) stay with the caller; linked queries use the provided target slice.
+//! - Generic over `Path_Row`/`Link_Row`/`Keyed_Row`; concrete S2 row families
+//!   live in `Store`.
+//! - Store reads (`Cells_In` closure) stay with the caller; linked queries use
+//!   the provided target slice.
 
 use crate::Cell::{Cell_Of_Path, Contains, Parse_Key, Range};
 
@@ -35,8 +42,7 @@ pub trait Keyed_Row {
 pub fn In<'a, T:Path_Row>(Rows:&'a [T], Cell:u64) -> Vec<&'a T> {
 	Rows.iter()
 		.filter(|Each| {
-			Parse_Key(Each.Path())
-				.is_ok_and(|Id| Contains(Cell, Id))
+			Parse_Key(Each.Path()).is_ok_and(|Id| Contains(Cell, Id))
 		})
 		.collect()
 }

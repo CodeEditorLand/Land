@@ -47,6 +47,7 @@ members = [
 	"Element/Water/Events",
 	"Element/Water/Example/Record",
 	"Element/Water/Example/Passthrough",
+	"Element/Water/Script",
 	"Element/Vine",
 ]
 resolver = "3"
@@ -326,6 +327,15 @@ topcoat = { version = "0.12.1", default-features = false, features = ["view"] }
 cargo-args = ["-Zunstable-options", "-Zrustdoc-scrape-examples"]
 all-features = true
 rustdoc-args = ["--cfg", "docsrs"]
+
+[workspace.lints.rust]
+# House style: PascalCase identifiers throughout the tree (crate, module,
+# function, type and local names). Inherited by every crate that declares
+# `[lints] workspace = true`; per-target `#![allow(...)]` headers keep the
+# same list for targets that predate the inheritance.
+non_snake_case = "allow"
+non_camel_case_types = "allow"
+non_upper_case_globals = "allow"
 
 [workspace.lints.cargo]
 unused_workspace_dependencies = "allow"

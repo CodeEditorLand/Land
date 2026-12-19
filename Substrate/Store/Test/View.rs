@@ -1,5 +1,7 @@
 //! # Store::View / Store::Migration test: incremental view refresh primitive and the safe-change allow-list
 
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code, unused_imports, unused_variables, unused_assignments, clippy::single_match)]
+
 use std::path::PathBuf;
 
 use Store::{Migration, View};

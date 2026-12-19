@@ -12,7 +12,8 @@
 //!
 //! ## Limits
 //!
-//! - Owns table-read mechanics and row select/sort; family declarations, tables and schemas stay in `Store` until the Tabular decomposition continues.
+//! - Owns table-read mechanics and row select/sort; family declarations, tables
+//!   and schemas stay in `Store` until the Tabular decomposition continues.
 //! - No I/O, product names or Element imports.
 
 #![allow(

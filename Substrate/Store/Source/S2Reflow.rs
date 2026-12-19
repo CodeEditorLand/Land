@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Cover`/`Path_Cells` are re-exported from `Spatial::Cell`; `Sequence`/`Flow`/`Shape` MUST rebuild `Region` from `Path` and recompute `Digest`.
+//! - `Cover`/`Path_Cells` are re-exported from `Spatial::Cell`;
+//!   `Sequence`/`Flow`/`Shape` MUST rebuild `Region` from `Path` and recompute
+//!   `Digest`.
 //! - `Stale` MUST list rows whose cover disagrees with their path; `All` MUST
 //!   reflow a batch and count changed rows.
 //! - A non-16-hex path cell MUST be left out of the cover; validation refuses
@@ -15,9 +17,9 @@
 //! - No runtime repair outside the reflow.
 //! - A row with no path cells: cover is empty.
 
-use crate::{S2Flow, S2Sequence, S2Shape};
-
 pub use ::Spatial::Cell::{Cover, Path_Cells};
+
+use crate::{S2Flow, S2Sequence, S2Shape};
 
 impl ::Spatial::Reflow::Row for S2Sequence::Type {
 	fn Id(&self) -> &str { &self.Id }
@@ -99,8 +101,7 @@ pub fn All(
 
 	Shapes:&[S2Shape::Type],
 ) -> Outcome {
-	let (Sequences, Sequence_Changed) =
-		::Spatial::Reflow::Batch(Sequences);
+	let (Sequences, Sequence_Changed) = ::Spatial::Reflow::Batch(Sequences);
 
 	let (Flows, Flow_Changed) = ::Spatial::Reflow::Batch(Flows);
 
@@ -108,8 +109,11 @@ pub fn All(
 
 	Outcome {
 		Sequences,
+
 		Flows,
+
 		Shapes,
-		Changed: Sequence_Changed + Flow_Changed + Shape_Changed,
+
+		Changed:Sequence_Changed + Flow_Changed + Shape_Changed,
 	}
 }

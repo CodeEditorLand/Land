@@ -79,6 +79,8 @@ dist
 **/.swc/**
 **/.turbo
 **/.turbo/**
+**/.vscode
+**/.vscode/**
 **/dist
 **/dist/**
 

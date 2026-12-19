@@ -20,10 +20,8 @@ use std::{cell::RefCell, path::Path};
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde::{Serialize, de::DeserializeOwned};
-
 /// How a family contributes to `Key::Collect`.
 pub use ::Tabular::Descriptor::{Descriptor, Key_Mode};
-
 
 // The active write transaction of the current thread: a `Write_Rows` (or a
 // reducer driving several writes) owns the transaction; every write and hook

@@ -2,8 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Regime`, `Cfg`, `Build`, `Environment` and `Graph` MUST own the declared regime axes/token modules, pure cfg-name set, build-script shim data, `.env.Land*` reader and the connective graph (`Node`/`Edge`/`Connection`/`Connective`/`Port`).
-//! - No store, Element or Connective dependency; only std, quote, Kernel, Composite, Evidential, syn, prettyplease, proc-macro2 and toml.
+//! - `Regime`, `Cfg`, `Build`, `Environment` and `Graph` MUST own the declared
+//!   regime axes/token modules, pure cfg-name set, build-script shim data,
+//!   `.env.Land*` reader and the connective graph
+//!   (`Node`/`Edge`/`Connection`/`Connective`/`Port`).
+//! - No store, Element or Connective dependency; only std, quote, Kernel,
+//!   Composite, Evidential, syn, prettyplease, proc-macro2 and toml.
 //!
 //! ## Limits
 //!

@@ -20,7 +20,10 @@
 //!
 //! ## Limits
 //!
-//! - `Digest_Of` hashes `<Text>` as given; `Digest` joins with `|`; `Digest_Rows` sorts `(key, bytes)` pairs by key and hashes key, NUL, bytes and newline per row; callers MUST call `Canonical` first where whitespace matters.
+//! - `Digest_Of` hashes `<Text>` as given; `Digest` joins with `|`;
+//!   `Digest_Rows` sorts `(key, bytes)` pairs by key and hashes key, NUL, bytes
+//!   and newline per row; callers MUST call `Canonical` first where whitespace
+//!   matters.
 //! - No I/O, redb, Tauri, syn/OXC or proc-macro tokens; primitives only.
 
 use sha2::Digest as _;

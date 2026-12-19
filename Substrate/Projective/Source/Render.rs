@@ -16,10 +16,9 @@
 //! - No file I/O here; `File::Write`/`Gate` own that.
 
 use sha2::Digest as _;
+use ::Tabular::Descriptor::Descriptor;
 
 use crate::File::Hex;
-
-use ::Tabular::Descriptor::Descriptor;
 
 /// Render one family's rows as a table using the family's field list and title.
 pub fn Family(

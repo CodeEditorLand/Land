@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Identity`: digests (`Digest_Of`, `Digest`, `Digest_Rows`, `Verify`), canonical text (`Canonical`) and the validation checks (`Require`, `One_Of`, `Sealed`).
+//! - `Identity`: digests (`Digest_Of`, `Digest`, `Digest_Rows`, `Verify`),
+//!   canonical text (`Canonical`) and the validation checks (`Require`,
+//!   `One_Of`, `Sealed`).
 //! - `Fix`: the bounded fixed-point driver (`Fix`, `Fix_Error`).
 //! - `Group`: a counted group of values (`Group`); plural names are not a type
 //!   - a group is `Group<T>`.

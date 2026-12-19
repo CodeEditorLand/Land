@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Cell`, `Reflow` and `Query` MUST own the pure S2 u64 key, parent/child, range, path, cover, row-reflow and subtree-query helpers.
+//! - `Cell`, `Reflow` and `Query` MUST own the pure S2 u64 key, parent/child,
+//!   range, path, cover, row-reflow and subtree-query helpers.
 //! - No store, family rows or external S2 crate.
 //!
 //! ## Limits

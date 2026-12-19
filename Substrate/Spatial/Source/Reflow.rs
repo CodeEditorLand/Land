@@ -2,8 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Apply` MUST clone a row, recompute its region from its path via `Cell::Cover`/`Path_Cells`, then reseal it; `Batch` MUST reflow a slice and count changed rows; `Stale` MUST return ids whose region disagrees with their path's cover.
-//! - A row implementing `Row` MUST supply id, path, region, region setter and reseal.
+//! - `Apply` MUST clone a row, recompute its region from its path via
+//!   `Cell::Cover`/`Path_Cells`, then reseal it; `Batch` MUST reflow a slice
+//!   and count changed rows; `Stale` MUST return ids whose region disagrees
+//!   with their path's cover.
+//! - A row implementing `Row` MUST supply id, path, region, region setter and
+//!   reseal.
 //!
 //! ## Limits
 //!
@@ -12,7 +16,8 @@
 
 use crate::Cell::{Cover, Path_Cells};
 
-/// One reflowable row: its path drives its region, and resealing recomputes its digest.
+/// One reflowable row: its path drives its region, and resealing recomputes its
+/// digest.
 pub trait Row {
 	fn Id(&self) -> &str;
 

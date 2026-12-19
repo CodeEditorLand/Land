@@ -130,8 +130,8 @@ Family! {
 	Message: "every S2 cell names its key, parent, level, face, token, kind, family, ref and digest",
 }
 
-/// The canonical key of a 64-bit S2 cell id: 16 lowercase hex digits, whose
-/// lexicographic order equals the numeric (S2 range) order.
+/// The canonical key of a 64-bit S2 cell id: 16 lowercase hex digits,
+/// whose lexicographic order equals the numeric (S2 range) order.
 pub use ::Spatial::Cell::*;
 
 pub fn Digest_For(Each:&Type) -> String {

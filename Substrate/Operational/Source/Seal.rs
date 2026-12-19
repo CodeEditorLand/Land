@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Digest(<Parts>) -> <Digest>`: join `<Parts>` with `|` and hash through `Kernel::Identity::Digest`; `Digest_Rows` delegates to `Kernel::Identity::Digest_Rows`.
+//! - `Digest(<Parts>) -> <Digest>`: join `<Parts>` with `|` and hash through
+//!   `Kernel::Identity::Digest`; `Digest_Rows` delegates to
+//!   `Kernel::Identity::Digest_Rows`.
 //! - `Require`, `One_Of` and `Sealed` MUST delegate to `Kernel::Identity` and
 //!   refuse with the named subject/id/field.
 //!

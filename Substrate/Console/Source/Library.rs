@@ -15,6 +15,8 @@
 //!   not here.
 //! - A second exporter is forbidden; `Telemetry` is the one raw-HTTP OTLP path.
 
+#![allow(non_snake_case, non_camel_case_types, non_upper_case_globals, dead_code, unused_imports, unused_variables, unused_assignments, clippy::single_match)]
+
 #[macro_use]
 pub mod Template;
 

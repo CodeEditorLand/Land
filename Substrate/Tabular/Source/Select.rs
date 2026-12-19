@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Select` MUST filter by predicate, then sort by projected key; `Sort_By` MUST sort in place by projected key.
+//! - `Select` MUST filter by predicate, then sort by projected key; `Sort_By`
+//!   MUST sort in place by projected key.
 //! - Keys MUST be `Ord`; the original row order MUST NOT matter after sorting.
 //!
 //! ## Limits

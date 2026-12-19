@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Descriptor` MUST describe one family: name, schema, table, subject, reads, message, title, projection, visibility, event, fields, check, count, ids, key mode, rows, eval and consistent.
+//! - `Descriptor` MUST describe one family: name, schema, table, subject,
+//!   reads, message, title, projection, visibility, event, fields, check,
+//!   count, ids, key mode, rows, eval and consistent.
 //! - `Key_Mode` MUST be `Full`, `Summary` or `None` and drive `Key::Collect`.
 //!
 //! ## Limits

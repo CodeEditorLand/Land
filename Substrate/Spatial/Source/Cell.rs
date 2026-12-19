@@ -2,9 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - Cell keys MUST be canonical 16-hex u64; `Parse_Key` MUST refuse anything else.
-//! - `Parent`/`Child`/`Contains`/`Range` MUST implement the u64 S2 layout with no external S2 crate.
-//! - `Cell_Of_Path` MUST derive a cell from path parts deterministically; `Cover` MUST sort/dedup valid 16-hex keys into a comma-joined cover, and `Path_Cells` MUST split `>`-joined paths in order.
+//! - Cell keys MUST be canonical 16-hex u64; `Parse_Key` MUST refuse anything
+//!   else.
+//! - `Parent`/`Child`/`Contains`/`Range` MUST implement the u64 S2 layout with
+//!   no external S2 crate.
+//! - `Cell_Of_Path` MUST derive a cell from path parts deterministically;
+//!   `Cover` MUST sort/dedup valid 16-hex keys into a comma-joined cover, and
+//!   `Path_Cells` MUST split `>`-joined paths in order.
 //!
 //! ## Limits
 //!
@@ -180,11 +184,8 @@ pub fn Token(Id:u64) -> String {
 
 /// Sort and dedup cell keys into a canonical comma-joined cover.
 pub fn Cover(Cells:&[String]) -> String {
-	let mut Sorted:Vec<String> = Cells
-		.iter()
-		.filter(|Each| Parse_Key(Each).is_ok())
-		.cloned()
-		.collect();
+	let mut Sorted:Vec<String> =
+		Cells.iter().filter(|Each| Parse_Key(Each).is_ok()).cloned().collect();
 
 	Sorted.sort();
 

@@ -33,7 +33,6 @@ pub fn By_Key<T, K:Ord + PartialEq, F:Fn(&T) -> K>(
 pub fn Referrers<I, S>(Files:I, Own:&str) -> usize
 where
 	I: IntoIterator<Item = S>,
-
 	S: AsRef<str>, {
 	Files.into_iter().filter(|File| File.as_ref() != Own).count()
 }

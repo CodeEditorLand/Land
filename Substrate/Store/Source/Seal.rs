@@ -4,7 +4,8 @@
 //!
 //! - `Known(<Store>, <Table>, <Id>) -> bool`: whether the row exists; an absent
 //!   store answers `false`.
-//! - Pure `Digest`, `Digest_Rows`, `Require`, `One_Of` and `Sealed` MUST be re-exported from `Operational::Seal`.
+//! - Pure `Digest`, `Digest_Rows`, `Require`, `One_Of` and `Sealed` MUST be
+//!   re-exported from `Operational::Seal`.
 //!
 //! ## Limits
 //!
