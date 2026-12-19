@@ -43,6 +43,7 @@ members = [
 	"Element/Rest",
 	"Element/SideCar",
 	"Element/Water",
+	"Element/Water/Core",
 	"Element/Water/Addon",
 	"Element/Water/Compile",
 	"Element/Water/Events",
@@ -74,6 +75,7 @@ Compile = { path = "Element/Water/Compile" }
 Events = { path = "Element/Water/Events" }
 Script = { path = "Element/Water/Script" }
 Water = { path = "Element/Water" }
+WaterCore = { path = "Element/Water/Core" }
 Echo = { path = "Element/Echo" }
 Grove = { path = "Element/Grove" }
 Lower = { path = "Element/Mountain/Lower" }

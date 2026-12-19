@@ -11,12 +11,17 @@ name = "Tabular"
 path = "Source/Library.rs"
 
 [dependencies]
-Lexeme = { path = "../Factory/Lexeme" }
-Console = { path = "../Console", optional = true }
+Lexeme = { workspace = true }
+Console = { workspace = true, optional = true }
 
 rayon = { workspace = true }
 redb = { workspace = true }
+serde = { workspace = true }
 serde_json = { workspace = true }
+
+[[test]]
+name = "Json"
+path = "Test/Json.rs"
 
 [features]
 default = []

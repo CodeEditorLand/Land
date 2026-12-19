@@ -11,9 +11,9 @@ name = "Projective"
 path = "Source/Library.rs"
 
 [dependencies]
-Lexeme = { path = "../Factory/Lexeme" }
+Lexeme = { workspace = true }
 Connective = { workspace = true }
-Tabular = { path = "../Tabular" }
+Tabular = { workspace = true }
 
 serde_json = { workspace = true }
 sha2 = { workspace = true }

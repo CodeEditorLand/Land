@@ -10,7 +10,7 @@ edition = "2021"
 # OXC for TypeScript (the parser Rest already uses) and syn for Rust (the language
 # no Element could parse before).
 [dependencies]
-Lexeme = { path = "../Factory/Lexeme" }
+Lexeme = { workspace = true }
 
 serde = { workspace = true, features = ["derive"] }
 syn = { workspace = true, features = ["full", "parsing"] }

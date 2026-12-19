@@ -11,10 +11,10 @@ name = "Constructive"
 path = "Source/Library.rs"
 
 [dependencies]
-Lexeme = { path = "../Factory/Lexeme" }
+Lexeme = { workspace = true }
 Connective = { workspace = true }
 Kernel = { workspace = true }
-Store = { path = "../Store", features = ["Query"] }
+Store = { workspace = true, features = ["Query"] }
 
 [dev-dependencies]
 walkdir = { workspace = true }

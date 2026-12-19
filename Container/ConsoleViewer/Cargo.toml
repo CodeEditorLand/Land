@@ -7,6 +7,17 @@ edition = "2024"
 # pipe. Not a workspace member and never part of a product build.
 [workspace]
 
+# Own workspace root, so the dependencies it inherits live here rather than in
+# Land's root manifest.
+[workspace.dependencies]
+bbtree = { path = "../../Dependency/Development/Dependency/bbtree/bbtree" }
+topcoat = { version = "0.12.1" }
+topcoat-asset = { version = "0.12.1" }
+tokio = { version = "1" }
+futures-core = { version = "0.3" }
+futures-util = { version = "0.3" }
+serde_json = { version = "1" }
+
 [[bin]]
 name = "ConsoleViewer"
 path = "Source/Main.rs"
@@ -21,17 +32,17 @@ name = "Bundle"
 path = "Source/Bundle.rs"
 
 [dependencies]
-bbtree = { path = "../../Dependency/Development/Dependency/bbtree/bbtree" }
-topcoat = "0.12.1"
+bbtree = { workspace = true }
+topcoat = { workspace = true }
 # The bundler is a library behind this feature, not a binary, so the crate
 # carries it to give the image a reproducible way to write its own bundle.
-topcoat-asset = { version = "0.12.1", features = ["bundler"] }
-tokio = { version = "1", features = [
+topcoat-asset = { workspace = true, features = ["bundler"] }
+tokio = { workspace = true, features = [
 	"rt-multi-thread",
 	"macros",
 	"time",
 	"sync"
 ] }
-futures-core = "0.3"
-futures-util = "0.3"
-serde_json = "1"
+futures-core = { workspace = true }
+futures-util = { workspace = true }
+serde_json = { workspace = true }

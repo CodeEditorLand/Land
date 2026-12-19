@@ -9,14 +9,14 @@ edition = "2021"
 # The store's schema and the claim/readiness records an Element polls with. Below every Element:
 # an Element may depend on this; it may not depend on Maintain.
 [dependencies]
-Lexeme = { path = "../Factory/Lexeme" }
-Tabular = { path = "../Tabular" }
-Projective = { path = "../Projective" }
-Operational = { path = "../Operational" }
-Spatial = { path = "../Spatial" }
+Lexeme = { workspace = true }
+Tabular = { workspace = true }
+Projective = { workspace = true }
+Operational = { workspace = true }
+Spatial = { workspace = true }
 Connective = { workspace = true }
 Kernel = { workspace = true }
-Console = { path = "../Console", optional = true }
+Console = { workspace = true, optional = true }
 
 bbtree = { workspace = true }
 prettyplease = { workspace = true }

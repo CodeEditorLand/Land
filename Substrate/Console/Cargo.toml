@@ -13,7 +13,7 @@ name = "Console"
 path = "Source/Library.rs"
 
 [dependencies]
-Lexeme = { path = "../Factory/Lexeme" }
+Lexeme = { workspace = true }
 Pulse = { workspace = true }
 Evidential = { workspace = true }
 
