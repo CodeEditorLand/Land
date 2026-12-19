@@ -239,10 +239,15 @@ keyring = { version = "4.2.0" }
 keyring-core = { version = "1.1.0" }
 moka = { version = "0.12.16", features = ["sync"] }
 redb = { version = "=5.0.1" }
+
+tsrs_ast = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_ast" }
 tsrs_contentmapper = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_contentmapper" }
 tsrs_core = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_core" }
+tsrs_diagnostics = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_diagnostics" }
 tsrs_execute = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_execute" }
+tsrs_scanner = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_scanner" }
 tsrs_vfs = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_vfs" }
+
 napi = { path = "Dependency/Development/Dependency/napi-rs/crates/napi", features = [
 	"compat-mode"
 ] }
