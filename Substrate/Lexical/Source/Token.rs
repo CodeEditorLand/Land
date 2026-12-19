@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Tokens` MUST split a PascalCase name into lowercase alphanumeric tokens.
+//! - `Tokens` MUST split a PascalCase name into lowercase alphanumeric tokens; `Capitalise` MUST uppercase the first character and `Pascal` MUST capitalise each `-`/`_` part.
 //! - `Same` MUST accept equal tokens and plural pairs (`s` / `es`).
 //! - `Key` MUST lowercase, drop a leading `provide`/`prepare`, and keep only
 //!   alphanumerics.
@@ -29,6 +29,28 @@ pub fn Tokens(Name:&str) -> Vec<String> {
 
 	if !Current.is_empty() {
 		Out.push(Current.to_lowercase());
+	}
+
+	Out
+}
+
+/// Capitalises the first character and keeps the rest unchanged.
+pub fn Capitalise(Text:&str) -> String {
+	let mut Chars = Text.chars();
+
+	match Chars.next() {
+		Some(First) => First.to_uppercase().collect::<String>() + Chars.as_str(),
+
+		None => String::new(),
+	}
+}
+
+/// Splits on `-`/`_` and capitalises each part.
+pub fn Pascal(Text:&str) -> String {
+	let mut Out = String::new();
+
+	for Part in Text.split(['-', '_']) {
+		Out.push_str(&Capitalise(Part));
 	}
 
 	Out
