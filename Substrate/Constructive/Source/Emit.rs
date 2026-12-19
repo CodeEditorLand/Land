@@ -126,16 +126,6 @@ Table_Expanded! {
 	(Emit_Command_Registry, Command, Command_Registry, "Commands.rs"),
 
 	(Emit_Terminals, Terminal, Terminal_Registry, "Terminals.rs"),
-
-	(Emit_Event_Registry, Event, Event_Registry, "Events.rs"),
-
-	(Emit_Condition_Registry, Condition, Condition_Registry, "Conditions.rs"),
-
-	(Emit_Mined_Registry, Mined, Mined_Registry, "Mined.rs"),
-
-	(Emit_Consumer_Registry, Consumer, Consumer_Registry, "Consumers.rs"),
-
-	(Emit_Schema_Registry, Schema, Schema_Registry, "Schemas.rs"),
 }
 
 /// Write every expanded-only registry in one pass (the list lives in
@@ -159,6 +149,86 @@ pub fn Settle_Expanded_Registries(
 // declares every family once (`Emit_<Family>_Registry`, `Render_*`,
 // `Template_*`, and `Registries()`).
 Table! {
+	(
+		Emit_Event_Registry,
+
+		Render_Event,
+
+		Template_Event,
+
+		Event,
+
+		Event_Registry,
+
+		Event_Template,
+
+		"Events.rs"
+	),
+
+	(
+		Emit_Condition_Registry,
+
+		Render_Condition,
+
+		Template_Condition,
+
+		Condition,
+
+		Condition_Registry,
+
+		Condition_Template,
+
+		"Conditions.rs"
+	),
+
+	(
+		Emit_Mined_Registry,
+
+		Render_Mined,
+
+		Template_Mined,
+
+		Mined,
+
+		Mined_Registry,
+
+		Mined_Template,
+
+		"Mined.rs"
+	),
+
+	(
+		Emit_Consumer_Registry,
+
+		Render_Consumer,
+
+		Template_Consumer,
+
+		Consumer,
+
+		Consumer_Registry,
+
+		Consumer_Template,
+
+		"Consumers.rs"
+	),
+
+	(
+		Emit_Schema_Registry,
+
+		Render_Schema,
+
+		Template_Schema,
+
+		Schema,
+
+		Schema_Registry,
+
+		Schema_Template,
+
+		"Schemas.rs"
+	),
+
 	(
 		Emit_Service_Registry,
 
