@@ -1,14 +1,34 @@
+# Land build configuration - the shared template.
+#
+# Every `.cargo/config.toml` in Land (workspace root and each Element) carries
+# this block verbatim; an Element appends its own `[profile.dev.package.<hot>]`
+# entries at the end. Keep the template identical everywhere: matching flags
+# let sccache serve one Element's dependency artifacts to the next.
+
 [build]
 target-dir = "Target"
 rustdocflags = ["-Zunstable-options", "--enable-index-page"]
+# Parallel jobs (from Grove's configuration).
+jobs = 8
+
+[env]
+# Common / Mountain: pin the macOS deployment target for C dependencies.
+MACOSX_DEPLOYMENT_TARGET = { value = "10.13", force = true }
+# Mountain: Miri needs OS-call isolation disabled so Tauri's
+# `_NSGetExecutablePath` / `std::env::current_exe()` calls succeed.
+MIRIFLAGS = { value = "-Zmiri-disable-isolation", force = false }
+# Keep rustc ICE dumps out of the repository (compiler crashes, not project
+# files). Remove this once the nightly LTO ICE is resolved.
+RUSTC_ICE = "0"
 
 [net]
 git-fetch-with-cli = true
 
-# Keep rustc ICE dumps out of the repository (they are compiler crashes, not
-# project files). Remove this once the nightly LTO ICE is resolved.
-[env]
-RUSTC_ICE = "0"
+[http]
+timeout = 60
+
+[registries.crates-io]
+protocol = "sparse"
 
 [cargo-new]
 vcs = "git"
@@ -23,13 +43,33 @@ debug = 0
 strip = "debuginfo"
 panic = "abort"
 
+# Dev dependencies: dev-default optimisation (0) and no incremental state.
+# Full `opt-level = 3` on all 600+ dependency crates made a cold dev build cost
+# as much as a release build, and `incremental` made every dependency
+# non-cacheable in sccache. Each Element names its hot crates at
+# `opt-level = 3` below; everything else stays at this fast default.
 [profile.dev.package."*"]
-opt-level = 3
+opt-level = 0
+incremental = false
 
 [profile.release]
 opt-level = 3
 codegen-units = 1
 debug = false
-lto = false
+# `lto = true` is fat LTO; it ICEd on rustc 1.102.0-nightly (e25a27c33) in
+# rustc_codegen_llvm::back::lto::thin_lto - set false if it returns.
+lto = true
 panic = "abort"
-strip = false
+strip = true
+
+# Grove: WASMtime linker stack size for WASM builds.
+[target.wasm32-wasi]
+rustflags = ["-C", "link-arg=-zstack-size=1048576"]
+
+# Apple: share monomorphised generics across crates (from every Element
+# configuration) plus Grove's dynamic_lookup link arguments.
+[target.x86_64-apple-darwin]
+rustflags = ["-Zshare-generics=y", "-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
+
+[target.aarch64-apple-darwin]
+rustflags = ["-Zshare-generics=y", "-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
