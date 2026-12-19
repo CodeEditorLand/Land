@@ -47,6 +47,7 @@ members = [
 	"Element/Water/Events",
 	"Element/Water/Example/Record",
 	"Element/Water/Example/Passthrough",
+	"Element/Water/Extension",
 	"Element/Water/Script",
 	"Element/Vine",
 ]
@@ -69,6 +70,9 @@ Air = { path = "Element/Air" }
 Cache = { path = "Element/Cache" }
 Common = { path = "Element/Common" }
 Compile = { path = "Element/Water/Compile" }
+Events = { path = "Element/Water/Events" }
+Script = { path = "Element/Water/Script" }
+Water = { path = "Element/Water" }
 Echo = { path = "Element/Echo" }
 Grove = { path = "Element/Grove" }
 Lower = { path = "Element/Mountain/Lower" }
@@ -234,6 +238,9 @@ keyring = { version = "4.2.0" }
 keyring-core = { version = "1.1.0" }
 moka = { version = "0.12.16", features = ["sync"] }
 redb = { version = "=5.0.1" }
+napi = { path = "Dependency/Development/Dependency/napi-rs/crates/napi", features = ["compat-mode"] }
+napi-derive = { path = "Dependency/Development/Dependency/napi-rs/crates/macro", default-features = false, features = ["compat-mode"] }
+napi-build = { path = "Dependency/Development/Dependency/napi-rs/crates/build" }
 
 # --- Rust source trees -------------------------------------------------------
 # Lossless syntax trees: rowan and the rust-analyzer grammar built on it.
