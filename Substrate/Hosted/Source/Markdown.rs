@@ -10,6 +10,9 @@
 //!   newlines.
 //! - `CodeBlock(<Language>, <Code>) -> String`: a fenced block with trailing
 //!   newlines in `<Code>` trimmed.
+//! - `Fence_Body(<Text>) -> String`: strips a leading fenced code block opening
+//!   line and trailing closing fence from a `.md` asset, preserving one
+//!   trailing newline; unfenced text is returned trimmed with one newline.
 //! - `Document(<Blocks>) -> String`: trims blocks, drops empty ones, joins with
 //!   blank lines and ends with one newline; empty input yields `""`.
 //!
@@ -130,6 +133,28 @@ pub fn CodeBlock(Language:&str, Code:&str) -> String {
 	let Body = Code.trim_end_matches('\n');
 
 	format!("```{Language}\n{Body}\n```")
+}
+
+/// Strips a leading fenced code block opening line and trailing closing fence,
+/// preserving one trailing newline; unfenced text is trimmed with one newline.
+pub fn Fence_Body(Text:&str) -> String {
+	let Trimmed = Text.trim_start_matches('\n');
+
+	let Body = match Trimmed.strip_prefix("```") {
+		Some(Rest) => Rest.split_once('\n').map(|(_, Body)| Body).unwrap_or(""),
+
+		None => Trimmed,
+	};
+
+	let Body = Body.trim_end();
+
+	let Body = Body.strip_suffix("```").unwrap_or(Body).trim_end();
+
+	if Body.is_empty() {
+		return String::new();
+	}
+
+	format!("{Body}\n")
 }
 
 /// Joins blocks with blank lines and ends the document with one newline.
