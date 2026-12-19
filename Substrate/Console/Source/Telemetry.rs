@@ -5,6 +5,8 @@
 //! - One fire-and-forget OTLP JSON POST per command MUST emit a span to `/v1/traces` and a log to `/v1/logs`, sharing one session trace id under one `repl.session` root span; endpoint is `Pipe`/`OTEL_EXPORTER_OTLP_ENDPOINT` defaulting to `http://127.0.0.1:4318`.
 //! - A silent tree write, a blocking emit, or a second toggle MUST be refused;
 //!   `Set` is the one switch.
+//! - `Identifier()` MUST return a nonzero random 64-bit identifier for span
+//!   ids.
 //!
 //! ## Limits
 //!
@@ -47,6 +49,17 @@ static COUNTER:AtomicU64 = AtomicU64::new(0);
 
 /// Take every record the process-wide development ring captured.
 pub fn Drained() -> Vec<Pulse::Entry> { Pulse::Drained() }
+
+/// A nonzero random 64-bit identifier, for span and trace ids.
+pub fn Identifier() -> u64 {
+	loop {
+		let Value:u64 = rand::random();
+
+		if Value != 0 {
+			return Value;
+		}
+	}
+}
 
 /// Turn the pipe on or off for this process. Overrides the environment
 /// default (`ConsoleTelemetry=on`), which is how a non-Console Element enables
