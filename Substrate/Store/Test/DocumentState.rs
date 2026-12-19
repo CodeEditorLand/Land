@@ -1,10 +1,28 @@
-//! Differential replay of the document edit flow: edit -> dirty -> save ->
-//! clean.
+//! # Store::Test::DocumentState: differential replay of edit, dirty, save, clean
 //!
-//! The `State`/`Delta` rows replayed through `Store::State::Apply` must land on
-//! the same version, content digest and dirty flag as the direct sequence of
-//! the DTO's `ApplyChanges` (which takes the workbench's dirty answer per
-//! change rather than assuming every change dirties the document).
+//! ## Contract
+//!
+//! - `State::Apply(<State>, <Delta>) -> Result` MUST advance the version, set
+//!   the content digest to `AfterDigest` and set `Dirty` from `DirtyTo` when
+//!   the delta is valid.
+//! - `State::Apply` MUST refuse a delta whose `VersionFrom` does not match the
+//!   current version and a delta whose `BeforeDigest` does not match the
+//!   current content digest (mechanism: `Result`).
+//! - `Delta::Validate` MUST refuse a delta that does not advance its version
+//!   (mechanism: `Result`).
+//! - `State::Replay(<Start>, <Steps>) -> Result` MUST derive one delta per step
+//!   with chained versions, before/after digests and dirty flags, and return
+//!   the final state with the same key.
+//! - Every derived delta MUST pass `Delta::Validate`.
+//!
+//! ## Limits
+//!
+//! - Covers a single document key and two-step replay; it does not cover
+//!   concurrent edits or multi-document stores.
+//! - No store file is opened; only pure `State`/`Delta` functions are tested.
+//!
+//! Because: replay and direct application must agree, so stale or mismatched
+//! deltas must be refused rather than applied.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

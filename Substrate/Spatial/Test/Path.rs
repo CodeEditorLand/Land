@@ -1,4 +1,25 @@
 //! # Spatial::Test::Path: path normalisation, relative paths and slugs
+//!
+//! ## Contract
+//!
+//! - `Slash(<Text>)` MUST replace backslashes with `/` and leave forward
+//!   slashes unchanged.
+//! - `Relative(<Root>, <Path>)` MUST return the path relative to `<Root>` with
+//!   `/` separators, or `None` when `<Path>` is not under `<Root>` (mechanism:
+//!   `Option`).
+//! - `Relative_Or(<Root>, <Path>)` MUST return the relative path when possible
+//!   and the absolute path otherwise.
+//! - `Strip_Suffix(<Text>, <Suffix>)` MUST remove only a trailing suffix.
+//! - `Slug(<Text>, <Replaced>)` MUST replace each listed character with `_`.
+//!
+//! ## Limits
+//!
+//! - Only Unix-style `/tmp/root` paths and the listed characters are tested;
+//!   Windows drive roots and Unicode separators are not covered.
+//! - No filesystem access or symlink resolution is performed.
+//!
+//! Because: stable relative paths and slugs are used as identifiers and
+//! receipt keys.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

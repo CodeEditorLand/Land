@@ -1,4 +1,29 @@
-//! Qualification tests for Composite providers (spike 65).
+//! # Composite::Test::Provider: qualification and provider validation tests
+//!
+//! ## Contract
+//!
+//! - `Qualification::Check()` MUST accept a known `<Division>/<Operation>` with
+//!   non-empty evidence and MUST refuse an unknown division or operation, a
+//!   bare division without an operation, and empty evidence (mechanism:
+//!   `Result`).
+//! - `Qualification::Parse(<Text>)` MUST round-trip `Text()` and preserve the
+//!   digest.
+//! - `Provider::Check()` MUST refuse a default (unqualified) qualification, a
+//!   qualification for a different operation, and an empty implementation
+//!   (mechanism: `Result`); `Is_Qualified()` MUST be false for the default.
+//! - `Provider::Parse(<Text>)` MUST round-trip `Text()` and preserve the
+//!   digest.
+//! - `Providers_Qualified(<Slice>) -> Result` MUST accept a list of distinct
+//!   qualified providers and MUST refuse duplicates and any unqualified entry.
+//!
+//! ## Limits
+//!
+//! - Tests use a handful of fixed division/operation names; arbitrary provider
+//!   identifiers are not enumerated.
+//! - No store or I/O is exercised.
+//!
+//! Because: a provider is only admissible when its qualification names the same
+//! operation it claims.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

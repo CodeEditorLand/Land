@@ -1,4 +1,23 @@
-//! Witness macro: generated id, requirement row and probe call.
+//! # Store::Test::Witness: `Witness!` generates an id, a requirement row and a probe
+//!
+//! ## Contract
+//!
+//! - `Store::Witness! { Name, Element, Subject, Expected, Gate, Probe }` MUST
+//!   generate an `ID` constant, a `Requirement()` row and a `Probe(<Store>) ->
+//!   Result<(), String>` function.
+//! - `Requirement()` MUST carry the generated id as `Id` and `Predicate`, the
+//!   authored `Element`, `Status = "Open"` and `Source = "Witness!"`.
+//! - `Probe(<Store>)` MUST run the authored closure and return its result,
+//!   preserving the refusal text.
+//! - Refuses a probe body that returns `Err(<Text>)` by returning that text
+//!   unchanged (mechanism: `Result`).
+//!
+//! ## Limits
+//!
+//! - Only an `Ok(())` probe and an `Err("symptom observed")` probe are covered;
+//!   `Subject`, `Expected` and `Gate` field propagation is not asserted.
+//! - The test does not inspect the generated source text beyond the observable
+//!   items.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -21,6 +40,7 @@
 
 use std::path::Path;
 
+/// The passing witness example: an `Ok(())` probe.
 pub mod Example {
 	Store::Witness! {
 		Name: Example_Probe,
@@ -59,6 +79,7 @@ fn Probe_Runs_The_Authored_Body() {
 	assert!(Example::Probe(Path::new("")).is_ok());
 }
 
+/// The failing witness example: an `Err` probe carrying a symptom.
 pub mod Failing {
 	Store::Witness! {
 		Name: Failing_Probe,

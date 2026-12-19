@@ -1,4 +1,24 @@
-//! The binary resolution rule: profile order, fallback, absolute path.
+//! # Constructive::Test::Binary: target binary resolution order
+//!
+//! ## Contract
+//!
+//! - `Binary::Fn(<Name>, <Root>, <Release>) -> String` MUST prefer
+//!   `Target/debug/<Name>` for a debug build and `Target/release/<Name>` for a
+//!   release build.
+//! - When the preferred directory lacks the binary, `Fn` MUST fall back to the
+//!   other target directory.
+//! - When neither directory holds the binary, `Fn` MUST return the bare
+//!   `<Name>` so the caller resolves it from `PATH`.
+//! - A binary found under `<Root>` MUST be returned as an absolute path.
+//!
+//! ## Limits
+//!
+//! - Uses a temporary fixture root under the system temp directory and removes
+//!   it on drop; it does not test permission errors or non-UTF-8 paths.
+//! - The binary file is a placeholder; only path selection is asserted.
+//!
+//! Because: the resolution order is shared by every Element that spawns a
+//! sibling binary.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

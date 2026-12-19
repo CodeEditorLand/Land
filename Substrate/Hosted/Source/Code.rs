@@ -1,19 +1,31 @@
 //! # Hosted::Code: Rust source rendering and const reading (quote + syn)
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One owner for Rust code generation helpers: `Render` wraps a `quote` token
-//! stream with a file header, `Ident` makes a call-site ident, and `Const`
-//! reads a string const out of Rust source with `syn::parse_file`. Callers
-//! emit through this module, never by building Rust source with `format!`.
+//! - `Render(<Tokens>, <Header>) -> String`: renders `<Header>`, a newline,
+//!   `<Tokens>`, and a trailing newline.
+//! - `Pretty(<Tokens>, <Header>) -> String`: parses with `syn::parse2` and
+//!   formats with `prettyplease`, falling back to `Render` when the tokens are
+//!   not a complete Rust file (mechanism: `match` on the parse).
+//! - `Ident(<Name>) -> IdentToken`: a call-site identifier.
+//! - `Env_Key(<Key>, <Prefixes>) -> bool`: a prefix followed by an uppercase
+//!   letter or digit, then only alphanumerics and `_`.
+//! - `Env_Keys(<Text>, <Prefixes>, <Into>)`: inserts the literal keys read via
+//!   `option_env!`, `env!`, `env::var`, `process.env[...]` and `process.env.X`
+//!   in the named namespaces.
+//! - `Const(<Text>, <Name>) -> Option<String>`: the string literal of a
+//!   top-level `const <Name>` parsed with `syn::parse_file`; `None` when the
+//!   file does not parse, the const is absent, or its value is not a string
+//!   literal (mechanism: `Option`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - `Env_Key`/`Env_Keys` MUST recognise namespace keys and collect literal env
-//!   reads (`option_env!`, `env!`, `env::var`, `process.env[...]`,
-//!   `process.env.X`).
-//! - `Const` returns `None` for a file that does not parse or a const that is
-//!   absent or not a string literal.
+//! - `Env_Keys` is textual (marker scan), not AST-based; computed keys and
+//!   aliases are not seen.
+//! - `Const` reads top-level items only; nested modules and `static` are not
+//!   searched.
+//! - Callers MUST emit through this module, never build Rust source with
+//!   `format!`.
 
 use std::collections::BTreeSet;
 

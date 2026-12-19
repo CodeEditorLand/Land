@@ -1,5 +1,27 @@
-//! ControlFlow and FlowProjection validation, the canonical projection id and
-//! the store round-trip.
+//! # Store::Test::ControlFlow: control-flow template and projection validation
+//!
+//! ## Contract
+//!
+//! - Every `ControlFlow::Defaults()` and `FlowProjection::Defaults()` row MUST
+//!   pass `Validate`.
+//! - `ControlFlow::Validate` MUST refuse a `Kind` outside the allowed set and a
+//!   digest that does not match the row, even when the digest is recomputed
+//!   (mechanism: `Result`).
+//! - `FlowProjection::Validate` MUST refuse a rail that is not `Rail=State`, an
+//!   unknown `Output_Kind`, an unknown `Status` and a bad digest (mechanism:
+//!   `Result`).
+//! - `FlowProjection::Id_Of(<Template>, <Selection>)` MUST return
+//!   `<Template>/<Selection>`.
+//! - `Write`/`Read` MUST round-trip both families with the same row count.
+//!
+//! ## Limits
+//!
+//! - Covers only the default rows and one mutated row per refusal; it does not
+//!   enumerate every allowed kind or status.
+//! - Scratch files are removed at the end of the test.
+//!
+//! Because: templates and projections are validated before they enter the
+//! store, so each refusal is the boundary.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

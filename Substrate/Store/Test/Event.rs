@@ -1,4 +1,22 @@
-//! # Store::Family event-table test: rows are visible in the transaction, gone at commit
+//! # Store::Test::Event: event-table rows are visible in the transaction and gone at commit
+//!
+//! ## Contract
+//!
+//! - `Family::Write_Rows(<At>, <Table>, <Definition>, <Rows>, <Key>, <Hook>,
+//!   None, false, None, <Event>)` MUST write the rows in the transaction; with
+//!   `Event = true` the rows MUST be cleared at commit and with `Event = false`
+//!   they MUST persist.
+//! - `Family::Read_Rows::<String>(<At>, <Definition>, <Key>)` MUST return the
+//!   persisted probe rows.
+//! - Refuses the write or read when the store or table cannot be opened
+//!   (mechanism: `Result` from `Family::Write_Rows` / `Family::Read_Rows`).
+//!
+//! ## Limits
+//!
+//! - Only the `Event_Probe` table with two string keys is exercised; events on
+//!   other families are not covered.
+//! - The helper passes `None` for the optional hook and failure parameters, so
+//!   those paths are untested here.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

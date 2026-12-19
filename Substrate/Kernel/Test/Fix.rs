@@ -1,5 +1,27 @@
-//! Kernel::Fix tests: fixed-point detection, pass counting, pass limit and
-//! step errors.
+//! # Kernel::Test::Fix: fixed-point iteration, pass counting and errors
+//!
+//! ## Contract
+//!
+//! - `Fix(<State>, <Max>, <Step>)` MUST stop when `<Step>` returns the same
+//!   state and report `Ok((<State>, <Passes>))`.
+//! - An immediate fixed point MUST return pass count 1.
+//! - When the pass limit is reached, `Fix` MUST return
+//!   `Err(Fix_Error::Unsettled { Passes, State })` with the last state and pass
+//!   count (mechanism: `Result`).
+//! - A step cycle MUST return `Err(Fix_Error::Oscillates { Passes, State })`
+//!   before the limit (mechanism: `Result`).
+//! - A `<Max>` of 0 MUST return `Unsettled` with pass count 0 and the initial
+//!   state.
+//! - A step error MUST stop immediately and return
+//!   `Err(Fix_Error::Step(<Text>))` (mechanism: `Result`).
+//!
+//! ## Limits
+//!
+//! - Only `u32` states and a small number of passes are exercised; it does not
+//!   test large limits or complex cycles.
+//!
+//! Because: convergence and refusal to loop forever are the entire contract of
+//! the fixed-point combinator.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

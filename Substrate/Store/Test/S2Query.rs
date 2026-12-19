@@ -1,4 +1,24 @@
-//! S2Query: subtree queries over derived shapes and plane invocations.
+//! # Store::Test::S2Query: subtree queries over derived shapes and plane invocations
+//!
+//! ## Contract
+//!
+//! - `S2Query::Shapes_In_Path(<Shapes>, <Parts>)` MUST return the shapes whose
+//!   module or declaration prefix matches `<Parts>` and an empty list for an
+//!   absent path.
+//! - `S2Query::Cells_In_Path(<At>, <Parts>)` MUST range-scan the store for the
+//!   cells inside the path's subtree.
+//! - `S2Query::Invocations_In`, `Sequences_In` and `Flows_In` MUST return the
+//!   rows whose sequence cell matches the given cell.
+//! - Refuses a store read failure through `Result` from `Cells_In_Path` and a
+//!   path that cannot be mapped through the shape/cell queries' `Result`.
+//!
+//! ## Limits
+//!
+//! - Uses synthetic schemas/surfaces and one scratch store; only the listed
+//!   module and declaration paths are covered.
+//! - Refusal cases for invalid paths are exercised in `S2Cell`, not here.
+//! - Return ordering is asserted only for the small fixtures, not as a general
+//!   guarantee.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

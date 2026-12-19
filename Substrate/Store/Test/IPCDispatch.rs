@@ -1,5 +1,20 @@
-//! The Route table emitted as a dispatch match: Routed routes only, capability
-//! arms under their cfg, Stub routes absent.
+//! # Store::Test::IPCDispatch: the Route table emitted as a dispatch match
+//!
+//! ## Contract
+//!
+//! - `Emit::Route_Dispatch(<Routes>, <Capabilities>)` MUST emit a `pub fn
+//!   Dispatch(Command: &str)` match containing every `Routed` route, with
+//!   capability-gated arms under their `cfg`.
+//! - A `Stub` route MUST NOT produce a dispatch arm.
+//! - The emitted text MUST be deterministic for identical rows.
+//! - Refuses a route naming an unknown capability (mechanism: `Result` from
+//!   `Emit::Route_Dispatch`).
+//!
+//! ## Limits
+//!
+//! - Assertions are substring checks against the default routes and
+//!   capabilities; the emitted Rust is not compiled.
+//! - Only one unknown-capability refusal is exercised.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

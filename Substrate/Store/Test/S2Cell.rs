@@ -1,5 +1,26 @@
-//! S2Cell: the 16-hex key, level/face/parent/token arithmetic and the store
-//! round-trip.
+//! # Store::Test::S2Cell: 16-hex keys, level/face/parent/token arithmetic and the store round-trip
+//!
+//! ## Contract
+//!
+//! - `S2Cell::Defaults()` MUST return six level-0 face roots with empty
+//!   `Parent`, each valid.
+//! - `S2Cell::Child(<Cell>, <Index>)` and `S2Cell::Parse_Key(<Key>)` MUST
+//!   compute level, face, parent and token; `S2Cell::Key_Of(<Text>, <Level>)`
+//!   MUST deterministically embed text at a level, and `Child` MUST refuse an
+//!   index outside 0..3 (mechanism: `Result`/`Option`).
+//! - `S2Cell::Contains(<Ancestor>, <Cell>)` and `Range`/`Range_Of` MUST select
+//!   the subtree; `Cell_Of_Path(<Parts>)` MUST make each prefix the ancestor
+//!   cell and MUST refuse a path exceeding the level limit (mechanism:
+//!   `Result`).
+//! - `S2Cell::Validate` MUST refuse a wrong level, face, parent, token or stale
+//!   digest (mechanism: `Result`).
+//! - `S2Cell::Write`/`Read` MUST round-trip the six defaults.
+//!
+//! ## Limits
+//!
+//! - Fixed keys and paths are used; exhaustive S2 geometry, Hilbert ordering
+//!   and every invalid key shape are not covered.
+//! - `Parse_Key` refusal is checked for non-hex and wrong-length text only.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

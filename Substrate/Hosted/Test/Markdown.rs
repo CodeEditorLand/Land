@@ -1,4 +1,26 @@
 //! # Hosted::Test::Markdown: markdown block and document composition
+//!
+//! ## Contract
+//!
+//! - `Markdown::Heading(<Level>, <Text>)` MUST clamp the level to at most 6 `#`
+//!   characters and render `#`-prefixed text.
+//! - `Markdown::Paragraph(<Text>)` MUST trim surrounding whitespace and keep
+//!   interior newlines.
+//! - `Markdown::Bullet(<Items>)` MUST render one `- <Item>` line per item.
+//! - `Markdown::CodeBlock(<Language>, <Code>)` MUST fence the code with triple
+//!   backticks, trim trailing blank lines and label the fence with
+//!   `<Language>`.
+//! - `Markdown::Document(<Blocks>)` MUST join non-empty blocks with a blank
+//!   line and end with a newline; an empty block list or a whitespace-only
+//!   paragraph MUST produce the empty string.
+//!
+//! ## Limits
+//!
+//! - Only the listed block kinds and sample texts are asserted; inline markup
+//!   and escaping are not covered.
+//! - No file or terminal output is tested.
+//!
+//! Because: generated documentation pages depend on these exact line breaks.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

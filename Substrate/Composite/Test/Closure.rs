@@ -1,12 +1,25 @@
-//! Closure gate for Composite (spikes 64, 67).
+//! # Composite::Test::Closure: dependency and catalogue closure gate
 //!
-//! The rule enforced here:
-//! - Composite's declared dependencies are only `Report` and `sha2`.
-//! - Composite source imports no product crate: no product names in `use`,
-//!   `extern crate`, or `crate::` paths. The `Level::Application` /
-//!   `Level::Orchestration` vocabulary names are neutral model labels.
-//! - The catalogue is valid and has 48 operation addresses (12 Divisions x 4
-//!   Operations).
+//! ## Contract
+//!
+//! - Composite's `[dependencies]` MUST be exactly `Report` and `sha2`; any
+//!   other entry MUST fail `Dependencies_Are_The_Minimal_Closure` (mechanism:
+//!   `assert_eq!` over the parsed manifest).
+//! - `Catalogue::Validate()` MUST return `Ok(())` and `Catalogue::Count()` MUST
+//!   be 48.
+//! - The manifest reader MUST fail the test when `Cargo.toml` is missing or has
+//!   no `[dependencies]` section (mechanism: `expect`).
+//!
+//! ## Limits
+//!
+//! - Parses only the `[dependencies]` section of the crate manifest; it does
+//!   not inspect `[dev-dependencies]`, `[build-dependencies]` or workspace
+//!   inheritance.
+//! - It does not scan source imports for product crate names despite the
+//!   historical note in this file; the dependency list is the enforced gate.
+//!
+//! Because: Composite sits below the product Elements and its closure must stay
+//! minimal.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

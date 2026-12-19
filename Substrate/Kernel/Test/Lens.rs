@@ -1,3 +1,24 @@
+//! # Kernel::Test::Lens: get, set and modify a part through a lens
+//!
+//! ## Contract
+//!
+//! - `Lens::New(<Get>, <Set>)` MUST build a lens from a getter and a setter.
+//! - `Get(&<Whole>)` MUST read the part without mutating the whole.
+//! - `Set(&mut <Whole>, <Value>)` MUST write the part and leave sibling fields
+//!   unchanged.
+//! - `Modify(&mut <Whole>, <Fn>)` MUST read the part, apply `<Fn>` and write
+//!   the result back.
+//! - A lens MUST be `Copy`: copying it and setting through the copy MUST be
+//!   visible through the original lens.
+//!
+//! ## Limits
+//!
+//! - Tests only `Person` with `Name` and `Age` fields; it does not cover lenses
+//!   over nested structures or fallible getters.
+//!
+//! Because: the `Lens` pair is exercised through field lenses so read, write
+//! and composition semantics are pinned in one place.
+
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
 	non_snake_case,

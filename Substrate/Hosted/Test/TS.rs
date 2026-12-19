@@ -1,4 +1,31 @@
 //! # Hosted::Test::TS: structured TypeScript emitter nodes
+//!
+//! ## Contract
+//!
+//! - `TS::TypeAlias(<Name>, <Type>)` MUST render `type <Name> = <Type>;`.
+//! - `TS::Field(<Name>, <Type>, <Readonly>)` MUST prefix `readonly ` only when
+//!   `<Readonly>` is true and end with `;`.
+//! - `TS::Method(<Signature>, <Body>)` MUST render a bare declaration when the
+//!   body is `None` and append a tab-indented block when `Some`.
+//! - `TS::Interface(<Name>, <Members>)` MUST wrap tab-indented members in
+//!   `interface <Name> { ... }`.
+//! - `TS::Declare(<Kind>, <Item>)` MUST render `declare <Kind> <Item>;`.
+//! - `TS::Call(<Receiver>, <Method>, <Args>, <Return>)` MUST prefix `return `
+//!   only when `<Return>` is true and render `<Receiver>.<Method>(<Args>);`.
+//! - `TS::Block(<Items>)` MUST wrap tab-indented items in braces, rendering
+//!   `{}` for an empty list.
+//! - `TS::Object(<Members>)` MUST join members with commas; `TS::Const` MUST
+//!   render `const <Name>: <Type> = <Object>;` and omit the type when `None`.
+//! - `TS::Return(<Value>)` MUST render `return <Value>;`.
+//!
+//! ## Limits
+//!
+//! - Covers only the emitter node kinds and sample signatures listed; it does
+//!   not validate TypeScript syntax.
+//! - No file I/O is performed.
+//!
+//! Because: generated TypeScript must be stable text, so exact indentation and
+//! separators are asserted.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

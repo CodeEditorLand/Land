@@ -1,5 +1,22 @@
-//! S2 shape, invocation, sequence, flow and link: validation, the cell-key
-//! checks and the store round-trip.
+//! # Store::Test::S2Stores: validation, cell-key checks and store round-trip for the S2 families
+//!
+//! ## Contract
+//!
+//! - The default rows of `S2Shape`, `S2Invocation`, `S2Sequence`, `S2Flow` and
+//!   `S2Link` MUST each pass their `Validate`.
+//! - `S2Shape::Validate` MUST refuse an unknown kind, an invalid `Region` cell,
+//!   an invalid `Path` cell or a stale digest (mechanism: `Result`).
+//! - `S2Invocation::Validate` MUST refuse an empty `Shape`;
+//!   `S2Sequence::Validate` an invalid path cell; `S2Flow::Validate` an empty
+//!   `Element`; `S2Link::Validate` an unknown kind or stale digest (mechanism:
+//!   `Result`).
+//! - `Write`/`Read` for each of the five families MUST round-trip the defaults.
+//!
+//! ## Limits
+//!
+//! - Only defaults and single-field mutations are exercised; cross-family
+//!   references are checked in `S2Gate`, not here.
+//! - One row per family is round-tripped.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

@@ -1,4 +1,24 @@
 //! # Tabular::Test::JSON: JSON parse, render and extraction
+//!
+//! ## Contract
+//!
+//! - `Parse(<Text>)` MUST return the parsed value and MUST refuse malformed
+//!   text (mechanism: `Result`); `Parse_Optional(<Text>)` MUST return `None`
+//!   for malformed text.
+//! - `Text(<Value>)` MUST render compact JSON and `Pretty(<Value>)` MUST render
+//!   indented JSON.
+//! - `Str(<Value>, <Key>)` MUST return `Some(<String>)` only for a string
+//!   field, `Strings` and `Strings_Of` MUST return the string elements of an
+//!   array, and `String_Map` MUST return only string-valued map entries.
+//! - Refuses a render failure through `Result` from `Text` and `Pretty`.
+//!
+//! ## Limits
+//!
+//! - Only the asserted JSON shapes are covered; numeric map values are
+//!   deliberately excluded from `String_Map` and no ordering guarantee is
+//!   tested.
+//! - `Pretty` is checked only for containing a newline, not for exact
+//!   indentation.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

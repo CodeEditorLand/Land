@@ -1,27 +1,35 @@
-//! # CfgGate: the capability cfg surface has one owner
+//! # Constructive::Test::CfgGate: the capability cfg surface has one owner
 //!
-//! ## What this gates
+//! ## Contract
 //!
-//! Walks the Land product source tree (from `CARGO_MANIFEST_DIR` up to the
-//! Land root; skips `Target/`, `Documentation/`, `Dependency/`, every `Test/`
-//! directory and every `Test*.rs` file) and asserts three rules:
+//! - Product source MUST NOT contain a raw `#[cfg(...land_cap_...)]` attribute
+//!   site; any such site fails `no_raw_land_cap_cfg_attributes` (mechanism:
+//!   `assert!` over the collected list).
+//! - The `land_cap_` literal MUST NOT appear in code outside
+//!   `Substrate/Connective` and `Substrate/Rail`;
+//!   `no_land_cap_string_literals_outside_owner_crates` MUST fail otherwise
+//!   (mechanism: `assert!`).
+//! - `Substrate/Store/Source/Capability.rs` MUST declare `Window`,
+//!   `CommandRelay` and `DocumentService`.
+//! - Every `#[Rail::when("Capability/<Name>")]` and
+//!   `#[Rail::unless("Capability/<Name>")]` MUST name a declared capability,
+//!   and `Capability_Flag(<Name>)` MUST equal `Capability_Name(<Feature>)` for
+//!   that declaration (mechanism: `assert!`).
+//! - The file walker MUST skip `Target`, `Documentation`, `Dependency`,
+//!   `node_modules`, `.git`, every `Test/` directory and every `Test*.rs` file,
+//!   and MUST ignore `//` comments.
 //!
-//! 1. Zero raw `#[cfg(...land_cap_...)]` attribute sites: a capability gate
-//!    names a capability through `#[Rail::when/unless("Capability/...")]`,
-//!    never a hand-spelled `land_cap_*` cfg flag.
-//! 2. Zero `land_cap_` string literals outside `Substrate/Connective` and
-//!    `Substrate/Rail`: the flag prefix and its inverse live in
-//!    `Connective::Cfg` and the proc macro only; every other caller asks one of
-//!    the helpers.
-//! 3. Every `#[Rail::when/unless("Capability/<Name>")]` names a capability
-//!    declared in `Substrate/Store/Source/Capability.rs` (currently `Window`,
-//!    `CommandRelay`, `DocumentService`) and its derived flag matches that
-//!    declaration's feature (`Connective::Cfg::Capability_Flag(Name) ==
-//!    Connective::Cfg::Capability_Name(Feature)`). The rule keeps the attribute
-//!    surface a closed set over the authored capability rows instead of free
-//!    strings.
+//! ## Limits
 //!
-//! Uses std only (`std::fs` walk) so the gate adds no dependency.
+//! - Parsing is line-based and heuristic: it strips `//` comments but not block
+//!   comments, and matches `#[cfg` up to the next `]`.
+//! - Only the three authored capability declarations are required; the gate
+//!   does not verify other capability rows beyond those names.
+//! - It depends on the surrounding Land tree being present under
+//!   `CARGO_MANIFEST_DIR`.
+//!
+//! Because: capability gates must stay a closed set derived from authored
+//! capability rows instead of hand-spelled cfg strings.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

@@ -1,15 +1,26 @@
 //! # Hosted::JSON: JSON file reads and writes (serde_json over Tabular::JSON)
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One owner for JSON files: `Read`/`Read_Optional` parse a file with
-//! `Tabular::JSON`, `Write` renders pretty JSON and writes it through
-//! `Hosted::File`, `Write_Text` renders compact JSON, and `Parse` exposes the
-//! shared parser for JSON already in memory.
+//! - `Parse(<Text>) -> Result<Value, String>`: delegates to
+//!   `Tabular::JSON::Parse`.
+//! - `Read(<Path>) -> Result<Value, String>`: reads via `crate::File::Read` and
+//!   parses with `Tabular::JSON::Parse`.
+//! - `Read_Optional(<Path>) -> Option<Value>`: `None` when unreadable or
+//!   malformed (mechanism: `Option`).
+//! - `Write(<Path>, <Value>) -> Result<(), String>`: pretty JSON via
+//!   `Tabular::JSON::Pretty`, written through `crate::File::Write`.
+//! - `Write_Text(<Path>, <Value>) -> Result<(), String>`: compact JSON via
+//!   `Tabular::JSON::Text`, written through `crate::File::Write`.
+//! - Refuses unreadable, unparsable or unwritable JSON as `Err(String)`
+//!   (mechanism: `Result`).
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Unreadable, unparsable or unwritable JSON: returned as `Err`.
+//! - Writes go through `Hosted::File::Write`, which skips bytes that are
+//!   already identical; no schema validation is performed.
+//! - Parsing is delegated to `Tabular::JSON`; this module adds only the file
+//!   boundary.
 
 use std::path::Path;
 

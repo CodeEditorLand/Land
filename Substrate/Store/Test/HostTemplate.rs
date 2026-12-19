@@ -1,5 +1,27 @@
-//! HostTemplate: validation, binding lookup, overload derivation and the
-//! store round-trip.
+//! # Store::Test::HostTemplate: template validation, binding lookup, overload derivation and substitution
+//!
+//! ## Contract
+//!
+//! - `HostTemplate::Defaults()` MUST declare the active Tauri template and a
+//!   Mock overload sharing the same ports, and both MUST validate.
+//! - `HostTemplate::Binding_For(<Template>, <Port>)` MUST return the bound
+//!   expression for a declared port and `None` otherwise.
+//! - `HostTemplate::Overload(<Template>, <Host>, <Bindings>, <Owner>)` MUST
+//!   derive an `Overload` template with the same ports and a valid digest.
+//! - `HostTemplate::Substitute(<From>, <To>)` MUST derive an active
+//!   substitution when `<To>` binds every port and MUST refuse a partial target
+//!   (mechanism: `Result`).
+//! - `HostTemplate::Provider_For(<Template>, <Contract>, <Requires>, <Tokens>,
+//!   <Owner>)` MUST equal the Tauri `HostProvider` row.
+//! - Refuses unknown state, malformed binding or stale digest (mechanism:
+//!   `Result` from `HostTemplate::Validate`).
+//!
+//! ## Limits
+//!
+//! - Only the two default templates are exercised; extra overloads and non-IPC
+//!   contracts are not covered.
+//! - The provider equality check assumes the Tauri provider remains the first
+//!   default row.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

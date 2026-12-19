@@ -1,31 +1,25 @@
 //! # Bundle: write the asset bundle a compiled viewer asks for
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! The one build step the viewer cannot do for itself: read a compiled
-//! `ConsoleViewer` binary, scan it for the assets it was built with, and write
-//! the `assets` directory `AssetBundle::load` reads beside it.
+//! - `main()`: `Bundle <binary> <assets dir>` reads the compiled
+//!   `ConsoleViewer` binary, scans it for the assets it was built with, and
+//!   writes the `assets` directory `AssetBundle::load` reads beside it; the
+//!   bundler cache is `<assets dir>/.cache`.
+//! - `MUST` place the cache beside the bundle, not in the platform cache
+//!   directory (mechanism: `BundlerConfig::cache_dir`).
+//! - Refuses a wrong argument count with the usage line and exit 2 (mechanism:
+//!   `match` on the argument slice).
+//! - Refuses a missing binary or a failed bundle with the cause on standard
+//!   error and exit 1 (mechanism: `Result` mapped to `process::exit`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The manifest is keyed by content hashes that are baked into the binary at
-//! compile time, so a bundle made from any other build cannot answer this one -
-//! the viewer starts, then panics resolving an asset id the catalog does not
-//! hold. The bundler that writes it ships as a library behind `topcoat-asset`'s
-//! `bundler` feature and has no command of its own, so this binary is the
-//! command: `Bundle <binary> <assets dir>`.
+//! - The bundle is keyed by content hashes baked into that exact binary; a
+//!   bundle made from any other build cannot serve it.
 //!
-//! The image build runs it between compiling the viewer and copying the result
-//! into the runtime stage, which is why it lives in this crate rather than
-//! outside it.
-//!
-//! ## What it refuses
-//!
-//! - A default cache location: the bundler's own fallback panics when the
-//!   platform cache directory is absent, so the cache is placed beside the
-//!   bundle where the build can see and discard it.
-//! - A silent failure: a missing binary or a failed bundle exits non-zero with
-//!   the cause on standard error.
+//! Because: `topcoat-asset`'s bundler ships as a library with no command of
+//! its own, and the manifest must match the binary's compile-time hashes.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

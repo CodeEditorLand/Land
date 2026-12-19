@@ -1,4 +1,21 @@
-//! # Store::Stream test: the commitlog feed resumes from a cursor
+//! # Store::Test::Stream: the commitlog feed resumes from a cursor
+//!
+//! ## Contract
+//!
+//! - `Stream::Cursor(<At>)` MUST return `0` for an empty store and a positive
+//!   position after a commit.
+//! - `Stream::Since(<At>, <Cursor>)` MUST walk the commits after `<Cursor>` and
+//!   MUST return an empty list when called with the latest cursor.
+//! - The last step's `Table` field MUST name the tables written by the commit.
+//! - Refuses a cursor or walk when the store cannot be read (mechanism:
+//!   `Result`).
+//!
+//! ## Limits
+//!
+//! - Only a single `Host_Entry` write is exercised; multi-commit ordering and
+//!   cursor monotonicity across reopen are not tested.
+//! - The test asserts that steps are non-empty, not their exact count or
+//!   payload.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

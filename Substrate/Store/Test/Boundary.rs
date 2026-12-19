@@ -1,9 +1,28 @@
-//! The boundary projection: one row per service row, keyed by the service
-//! row's key.
+//! # Store::Test::Boundary: boundary projection keyed by service row
 //!
-//! Two declaration sites of one service id in different modules are two
-//! `Service` rows; the `Boundary` projection must keep them apart instead of
-//! colliding on the bare id.
+//! ## Contract
+//!
+//! - `Boundary::Derive(<Store>) -> Result` MUST produce one boundary per
+//!   `Service` row, keyed `<ServiceId>@<Module>`, so two rows sharing an id in
+//!   different modules MUST remain distinct.
+//! - `Boundary::Write(<Store>, <Rows>)` MUST persist the derived rows, and
+//!   `Store::Check::Run` MUST report no `Boundary_Matches_Derive` or
+//!   `Every_Boundary_Names_A_Service` diagnostics (mechanism: `Result` and
+//!   check list).
+//! - A service symbol `I<Class>` MUST attach the `<Module>#<Class>` schema to
+//!   its boundary.
+//! - A service whose decorator type argument names an interface MUST attach
+//!   that interface's schema instead.
+//!
+//! ## Limits
+//!
+//! - Uses scratch stores and a fixed set of capabilities, compositions, routes
+//!   and selections; it does not cover other schema kinds.
+//! - Removes the scratch file at the end of each test; a panic leaves it
+//!   behind.
+//!
+//! Because: the bare service id collides across modules, so the row key must
+//! include the module.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

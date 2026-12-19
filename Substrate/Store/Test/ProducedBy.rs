@@ -1,4 +1,21 @@
-//! # Store::Produced_By test: producer edges record a binary digest and survive an upsert
+//! # Store::Test::ProducedBy: producer edges record a binary digest and survive an upsert
+//!
+//! ## Contract
+//!
+//! - `ProducedBy::Record(<At>, <Artifact>, <Label>, <Profile>, <Binary>,
+//!   <Lock>)` MUST record an edge whose `Id` is `<Artifact>/<Label>` and whose
+//!   `Binary_Digest` is a 64-character hex digest of the binary.
+//! - Recording a second edge MUST NOT remove the first edge;
+//!   `ProducedBy::For_Artifact(<At>, <Artifact>)` MUST return the recorded rows
+//!   for that artifact.
+//! - Refuses a record or lookup when the store or binary cannot be read
+//!   (mechanism: `Result`).
+//!
+//! ## Limits
+//!
+//! - Only the digest length is asserted, not its value or algorithm.
+//! - Both edges use the same binary and lock, so digest-change and
+//!   lock-rotation behavior are not covered.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

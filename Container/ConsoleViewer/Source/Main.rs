@@ -1,24 +1,26 @@
 //! # ConsoleViewer: live web view of the Console telemetry pipe
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! A Topcoat + Tokio service that receives OTLP JSON over HTTP from the
-//! collector (`POST /v1/traces`, `POST /v1/logs`), keeps the sessions in
-//! Rust state, and renders the page server-side. Live updates are pushed by
-//! Topcoat's `live!` runtime; there is no hand-written JavaScript.
+//! - `POST /v1/traces` and `POST /v1/logs`: parse OTLP JSON into a
+//!   process-global `Hub` (`BBTreeMap<String, Session>` keyed by trace id, or
+//!   `"no-trace"` when absent) and notify `live!` subscribers; return `"ok"`.
+//! - `GET /`: `home` renders the page server-side and pushes updates through
+//!   Topcoat's `live!` runtime; no hand-written client behaviour.
+//! - `MUST` keep all state in memory; `MUST NOT` read from disk.
+//! - Refuses a body that is not JSON by printing the reason and byte prefix to
+//!   standard error and still returning `"ok"` (mechanism: `match` on
+//!   `serde_json::from_slice`).
 //!
-//! ## Why it exists
+//! ## Limits
 //!
-//! The Console emits one span and one log record per command. Watching them
-//! arrive as they are written shows each prompted command and its trace
-//! without a terminal or an external dashboard.
+//! - No authentication, no persistence, and no eviction of `Hub.Sessions`.
+//! - Product dependency: this crate lives under `Container/` and is built only
+//!   for the internal compose stack.
 //!
-//! ## What it refuses
-//!
-//! - A filesystem dependency: nothing is read from disk.
-//! - Hand-written client logic: grouping, filtering and rendering are Rust.
-//! - A product dependency: this crate lives under `Container/` and is built
-//!   only for the internal compose stack.
+//! Because: the Console emits one span and one log record per command, so
+//! watching them arrive shows each prompted command and its trace without a
+//! terminal or an external dashboard.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -60,71 +62,103 @@ use topcoat::{
 	view::{Unescaped, View, emit, live, view},
 };
 
+/// One span row extracted from an OTLP trace payload.
 #[derive(Clone, Default)]
 struct SpanRow {
+	/// Span name.
 	Name:String,
 
+	/// Emitting service name.
 	Service:String,
 
+	/// Trace id.
 	Trace:String,
 
+	/// Span id.
 	Span:String,
 
+	/// Parent span id, or empty for a root span.
 	Parent:String,
 
+	/// Start time in Unix nanoseconds.
 	Start:u64,
 
+	/// End time in Unix nanoseconds.
 	End:u64,
 
+	/// OTLP status code.
 	Status:u64,
 
+	/// Error attribute value, when present.
 	Error:Option<String>,
 
+	/// Key/value span attributes.
 	Attributes:Vec<(String, String)>,
 }
 
+/// One log record extracted from an OTLP log payload.
 #[derive(Clone, Default)]
 struct LogRow {
+	/// Emitting service name.
 	Service:String,
 
+	/// Log body text.
 	Body:String,
 
+	/// Severity text (e.g., `"ERROR"`, `"INFO"`).
 	Severity:String,
 
+	/// Record time in Unix nanoseconds.
 	Time:u64,
 
+	/// Trace id.
 	Trace:String,
 
+	/// Span id.
 	Span:String,
 
+	/// Key/value log attributes.
 	Attributes:Vec<(String, String)>,
 }
 
+/// All spans and logs observed for one trace id.
 #[derive(Clone, Default)]
 struct Session {
+	/// Trace id, or `"no-trace"` when the records carried none.
 	Trace:String,
 
+	/// Emitting service name.
 	Service:String,
 
+	/// Spans recorded for the trace.
 	Spans:Vec<SpanRow>,
 
+	/// Logs recorded for the trace.
 	Logs:Vec<LogRow>,
 
+	/// The `repl.session` root span, when seen.
 	Root:Option<SpanRow>,
 
+	/// Earliest observed timestamp in Unix nanoseconds.
 	Start:u64,
 
+	/// Latest observed timestamp in Unix nanoseconds.
 	End:u64,
 }
 
+/// Process-global telemetry store and change notifier.
 struct Hub {
+	/// Sessions keyed by trace id, or `"no-trace"`.
 	Sessions:BBTreeMap<String, Session>,
 
+	/// Broadcast channel notified after each ingest.
 	Notify:broadcast::Sender<()>,
 }
 
+/// Process-global telemetry hub, initialised on first use.
 static HUB:OnceLock<Hub> = OnceLock::new();
 
+/// Returns the process-global hub, creating it on first use.
 fn Shared() -> &'static Hub {
 	HUB.get_or_init(|| {
 		let (Notify, _) = broadcast::channel(64);
@@ -133,6 +167,8 @@ fn Shared() -> &'static Hub {
 	})
 }
 
+/// Extracts OTLP attribute key/value pairs from a JSON attribute list,
+/// dropping entries with an empty key.
 fn Attrs(List:&Value) -> Vec<(String, String)> {
 	let mut Out = Vec::new();
 
@@ -151,10 +187,13 @@ fn Attrs(List:&Value) -> Vec<(String, String)> {
 	Out
 }
 
+/// Looks up the first attribute value for `Name`.
 fn Attr(Row:&[(String, String)], Name:&str) -> Option<String> {
 	Row.iter().find(|(Key, _)| Key == Name).map(|(_, Value)| Value.clone())
 }
 
+/// Reads `service.name` from a resource's attributes, defaulting to
+/// `"unknown"`.
 fn Service(Resource:&Value) -> String {
 	Attrs(&Resource["attributes"])
 		.into_iter()
@@ -163,6 +202,8 @@ fn Service(Resource:&Value) -> String {
 		.unwrap_or_else(|| String::from("unknown"))
 }
 
+/// Parses a nanosecond timestamp given as a string or number, defaulting to
+/// `0`.
 fn Nano(Value:&Value) -> u64 {
 	Value
 		.as_str()
@@ -171,6 +212,7 @@ fn Nano(Value:&Value) -> u64 {
 		.unwrap_or(0)
 }
 
+/// Folds OTLP log records into the shared sessions and wakes live viewers.
 fn Ingest_Logs(Parsed:&Value) {
 	let Hub = Shared();
 
@@ -247,6 +289,8 @@ fn Ingest_Logs(Parsed:&Value) {
 	let _ = Hub.Notify.send(());
 }
 
+/// Folds OTLP spans into the shared sessions, records `repl.session` as the
+/// root, and wakes live viewers.
 fn Ingest_Spans(Parsed:&Value) {
 	let Hub = Shared();
 
@@ -344,22 +388,31 @@ fn Ingest_Spans(Parsed:&Value) {
 	let _ = Hub.Notify.send(());
 }
 
+/// One Console command rendered from a log record.
 struct CommandRow {
+	/// Record time in Unix nanoseconds.
 	Time:u64,
 
+	/// Command name.
 	Command:String,
 
+	/// Command arguments.
 	Args:String,
 
+	/// Outcome text (e.g., `"ok"`, `"error"`).
 	Outcome:String,
 
+	/// Duration in milliseconds, when reported.
 	Duration:String,
 
+	/// Error text, when reported.
 	Error:String,
 
+	/// Original log body.
 	Body:String,
 }
 
+/// Extracts command rows from a session's logs, sorted by time.
 fn Commands(Session:&Session) -> Vec<CommandRow> {
 	let mut Out = Vec::new();
 
@@ -403,11 +456,13 @@ fn Commands(Session:&Session) -> Vec<CommandRow> {
 	Out
 }
 
+/// Whether any span or log in the session reports an error.
 fn Is_Error(Session:&Session) -> bool {
 	Session.Spans.iter().any(|Each| Each.Error.is_some() || Each.Status == 2)
 		|| Session.Logs.iter().any(|Each| Each.Severity == "ERROR")
 }
 
+/// Formats nanoseconds as `HH:MM:SS` within a day.
 fn Clock(Nanos:u64) -> String {
 	let Seconds = (Nanos / 1_000_000_000) % 86_400;
 
@@ -419,10 +474,13 @@ fn Clock(Nanos:u64) -> String {
 	)
 }
 
+/// Formats the saturated span from `Start` to `End` in milliseconds.
 fn Millis(Start:u64, End:u64) -> String {
 	format!("{:.2} ms", End.saturating_sub(Start) as f64 / 1_000_000.0)
 }
 
+/// Whether a session matches a case-insensitive filter over its trace id,
+/// service, span names and log bodies.
 fn Matches(Session:&Session, Filter:&str) -> bool {
 	if Filter.is_empty() {
 		return true;
@@ -449,6 +507,7 @@ fn Matches(Session:&Session, Filter:&str) -> bool {
 	Session.Logs.iter().any(|Each| Each.Body.to_lowercase().contains(&Needle))
 }
 
+/// Tailwind configuration injected into the page.
 const TAILWIND:&str = r#"
 globalThis.tailwind = globalThis.tailwind || {};
 
@@ -621,6 +680,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 "#;
 
+/// Minimal page CSS for Material Symbols icons and hidden elements.
 const CSS:&str = r#"
 .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
 
@@ -628,6 +688,7 @@ const CSS:&str = r#"
 
 "#;
 
+/// Escapes HTML special characters in text.
 fn Escape(Text:&str) -> String {
 	Text.replace('&', "&amp;")
 		.replace('<', "&lt;")
@@ -635,6 +696,7 @@ fn Escape(Text:&str) -> String {
 		.replace('"', "&quot;")
 }
 
+/// Percent-encodes a query value, using `+` for spaces.
 fn Query_Encode(Text:&str) -> String {
 	let mut Out = String::new();
 
@@ -659,6 +721,8 @@ fn Query_Encode(Text:&str) -> String {
 	Out
 }
 
+/// Renders the full console page body for the ordered sessions, current
+/// selection and filter.
 fn Render_Main(
 	Ordered:&[Session],
 
@@ -1525,13 +1589,17 @@ fn Render_Main(
 	Out
 }
 
+/// Query-string parameters for the home page.
 #[query_params]
 struct Query {
+	/// Optional session filter text.
 	filter:Option<String>,
 
+	/// Optional selected trace id.
 	session:Option<String>,
 }
 
+/// Starts the Topcoat server with the discovered router and asset bundle.
 #[tokio::main]
 async fn main() {
 	let Router = module_router!()
@@ -1543,6 +1611,7 @@ async fn main() {
 	topcoat::start(Router).await.unwrap();
 }
 
+/// Home page handler rendering the live console shell.
 #[page]
 async fn home(cx:&Cx) -> Result<impl View> {
 	let Query = query_params::<Query>(cx).ok();
@@ -1647,6 +1716,7 @@ async fn home(cx:&Cx) -> Result<impl View> {
 	})
 }
 
+/// OTLP log ingest endpoint; always returns `ok`.
 #[route(POST "/v1/logs")]
 async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
 	match serde_json::from_slice::<Value>(&Body) {
@@ -1665,6 +1735,7 @@ async fn logs(cx:&Cx, Body:Bytes) -> Result<String> {
 	Ok(String::from("ok"))
 }
 
+/// OTLP trace ingest endpoint; always returns `ok`.
 #[route(POST "/v1/traces")]
 async fn traces(cx:&Cx, Body:Bytes) -> Result<String> {
 	match serde_json::from_slice::<Value>(&Body) {

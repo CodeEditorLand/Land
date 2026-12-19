@@ -1,9 +1,33 @@
-//! The export procedure: its port row, its derived lifecycle and its step
-//! family.
+//! # Store::Test::Export: the export procedure's port row, lifecycle and step family
 //!
-//! The port names the hooks the export procedure exposes, the lifecycle is
-//! derived from those hooks, and the `Export` family stores one validated step
-//! record per hook.
+//! ## Contract
+//!
+//! - The `Procedure/Export` port MUST declare its nine hooks in order and
+//!   derive a lifecycle that loops from `settle` back to `resolve` and reaches
+//!   `Retired` on `retire` from every live state; `Procedure/Assembly` MUST
+//!   keep its seven hooks.
+//! - `Step::Write` MUST refuse an empty `Id`, `Profile` or `Procedure` and an
+//!   unknown or empty `Outcome`, naming the outcome (mechanism: `Result`); a
+//!   valid step MUST round-trip and pass `Step::Consistent`.
+//! - `Procedure::Plan` MUST emit one `Pending` step per non-retire hook with
+//!   distinct 64-hex digests, MUST have a deterministic, profile-sensitive
+//!   `Plan_Digest`, and MUST refuse an empty profile or a retire-only port
+//!   (mechanism: `Result`).
+//! - `Procedure::Advance` MUST move `Pending -> Ran -> Settled` or `Refused`,
+//!   MUST require a digest for `Ran`/`Settled`, and MUST refuse an unknown
+//!   hook, invalid outcome or non-pending transition (mechanism: `Result`).
+//! - `Procedure::Receipt` MUST require a settled non-empty plan and derive its
+//!   fields; `Procedure::Settle` MUST require `Ran` steps, a receipt id and
+//!   hook-prefixed step ids (mechanism: `Result`).
+//! - `Every_Settled_Step_Has_A_Receipt` MUST diagnose a settled plan without
+//!   its receipt and pass once the receipt is written.
+//!
+//! ## Limits
+//!
+//! - Only `Procedure/Export` with the fixed `debug-mountain`/`input-abc`
+//!   fixture is exercised; other procedure ports and profiles are not covered.
+//! - The check test requires capability, composition, route and selection rows
+//!   in its scratch store.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

@@ -1,6 +1,34 @@
-//! The constraint family and the selection reducer: a scratch store
-//! round-trips the family, refuses contradictory constraints, and derives the
-//! active selection through `Selection::Derive`.
+//! # Store::Test::Constraint: constraint rows, refusals and selection derivation
+//!
+//! ## Contract
+//!
+//! - `Constraint::Defaults()` MUST round-trip through `Write`/`Read`.
+//! - `Constraint::Write` MUST refuse an empty host naming `host` and an id in
+//!   both `Required` and `Forbidden` naming that id (mechanism: `Result`).
+//! - `Selection::Derive(<Constraint>, <Compositions>, <Capabilities>)` MUST
+//!   equal `Selection::Defaults()` for the `Active` row (`Desktop+Sky` on
+//!   `Desktop`).
+//! - `Reducer::Run(<Store>, "Selection::Derive")` MUST write the active
+//!   selection and a `Selection::Derive` reduction row with `Seq` 1.
+//! - `Constraint::From("Mountain", <Features>)` MUST require `CommandRelay`,
+//!   `Window` and `DocumentService` with no forbidden ids.
+//! - `Constraint::From("Browser", ...)` MUST yield `Desktop` when `tauri_ipc`
+//!   is true and `Server` with `DocumentService` required and `Window`
+//!   forbidden when both host features are false.
+//! - `Constraint::From` MUST refuse an empty feature list naming `bundler`,
+//!   `Electron` naming its destination, and an unknown workbench by name
+//!   (mechanism: `Result`).
+//! - `From` MUST round-trip through `Selection::Derive`: `Mountain` derives
+//!   `Desktop+Sky`/`Desktop` and web `Browser` derives `Headless`/`Server`.
+//!
+//! ## Limits
+//!
+//! - Only the `Mountain`, `Browser`, `Electron` and one unknown workbench are
+//!   covered; other workbench names are not enumerated.
+//! - Scratch stores are created per test by the support fixture.
+//!
+//! Because: the selection solver is the contract between constraints,
+//! capabilities and compositions.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

@@ -1,5 +1,28 @@
-//! The store's own requirements projection must equal what its declaration
-//! renders now.
+//! # Store::Test::Model: the requirements projection and markdown model rendering
+//!
+//! ## Contract
+//!
+//! - Store `Source` code MUST NOT contain the domain names `createDecorator` or
+//!   `registerChannel` outside comments.
+//! - `Model::Requirement(<Element>, <Revision>, <Records>)` MUST equal the
+//!   rendered `Requirement.md`, and `Model::Gate` MUST accept only a file whose
+//!   content matches the computed text (mechanism: `Result`).
+//! - `Model::Family` MUST render a JSON cell containing spaces as inline code;
+//!   `Model::Render` MUST escape HTML in plain cells, preserve comments, and
+//!   break key chords into indented code spans.
+//! - `Manifest::Verify` MUST report forbidden and missing included entries by
+//!   name and pass a clean binary.
+//! - When `Target/Knowledge.redb` exists, the store's projections, checks and
+//!   replay MUST be current and checks MUST pass; otherwise those assertions
+//!   are skipped.
+//!
+//! ## Limits
+//!
+//! - Most store-dependent assertions return early when `Target/Knowledge.redb`
+//!   is absent, and the test writes `.md` projection files into the crate
+//!   directory when it is present.
+//! - The source scan reads only top-level `.rs` files in `Source` and skips
+//!   comments.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

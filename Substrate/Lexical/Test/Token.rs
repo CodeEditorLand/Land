@@ -1,4 +1,23 @@
 //! # Lexical::Test::Token: tokenising and plural-tolerant matching
+//!
+//! ## Contract
+//!
+//! - `Tokens(<Name>)` MUST split PascalCase into lowercase words, keeping
+//!   single uppercase letters as separate tokens (`VSCodeAPI` yields `["v",
+//!   "s", "code", "a", "p", "i"]`).
+//! - `Same(<Left>, <Right>)` MUST be true for identical words and for a
+//!   singular/plural pair, and false for unrelated words.
+//! - `Key(<Name>)` MUST drop a `Provide` prefix, keep only alphanumerics in
+//!   lowercase and remove separators such as `-`.
+//!
+//! ## Limits
+//!
+//! - Only the listed sample identifiers are asserted; other acronym patterns
+//!   and irregular plurals are not covered.
+//! - No Unicode identifiers are tested.
+//!
+//! Because: token matching drives lexical lookup, so its split and plural
+//! rules must be exact.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

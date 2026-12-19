@@ -1,4 +1,28 @@
-//! # Store::Concept test: organised concepts are self-sealing rows
+//! # Store::Test::Concept: organised concepts are self-sealing rows
+//!
+//! ## Contract
+//!
+//! - `Concept::Defaults()` MUST write at least 10 concepts, each sealed with a
+//!   64-character `Set_Digest`.
+//! - `Concept::For_Family(<Store>, <Family>)` MUST return the single concept
+//!   row for that family (`Schedule` for `Schedule`).
+//! - A concept whose definition was edited without resealing MUST be refused at
+//!   write (mechanism: `Result`).
+//! - A concept with a status outside the allowed set MUST be refused at write
+//!   even when its digest is recomputed (mechanism: `Result`).
+//! - `Concept::Fold(<Store>)` MUST fill every family gap so
+//!   `Families_Without_Concept` returns empty; `Concept::Seal(<Store>)` MUST
+//!   return a `Concept`/`concepts` freeze whose value equals the JSON of the
+//!   current set digest.
+//!
+//! ## Limits
+//!
+//! - Covers only the default concepts and one tampered row; it does not
+//!   enumerate every family or status.
+//! - Scratch files are removed at the end of each test.
+//!
+//! Because: a concept row carries its own digest, so a tampered row cannot be
+//! written back as valid.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

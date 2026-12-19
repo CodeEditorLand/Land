@@ -1,4 +1,21 @@
-//! # Store::Fanout test: a write-set fans out to the views and hooks that react
+//! # Store::Test::Fanout: a write-set fans out to the views and hooks that react
+//!
+//! ## Contract
+//!
+//! - `Fanout::Plan(<At>, <Tables>)` MUST return the view ids reading any listed
+//!   table and the hook ids attached to any listed table.
+//! - `Fanout::Last_Written(<At>)` MUST return the tables in the last commitlog
+//!   write-set, and `Fanout::Last(<At>)` MUST expose the same set in its
+//!   `Table` field.
+//! - Refuses a plan or lookup when the store cannot be read (mechanism:
+//!   `Result`).
+//!
+//! ## Limits
+//!
+//! - Covers one view and one hook on `Host_Entry`; ordering and multi-table
+//!   fanout beyond the asserted vectors are not tested.
+//! - Does not execute reducers or refresh views; it only inspects the planned
+//!   ids.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

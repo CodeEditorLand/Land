@@ -1,4 +1,28 @@
-//! # Store::Connection test: reducer-to-reducer edges are rows
+//! # Store::Test::Connection: reducer-to-reducer edges are rows
+//!
+//! ## Contract
+//!
+//! - `Connection::Edges(<Store>, <From>)` MUST return outgoing edges ordered by
+//!   `Order`.
+//! - `Connection::Write` MUST refuse a self-edge and an unknown `Kind`
+//!   (mechanism: `Result`).
+//! - `Connection::Follow(<Store>, <From>)` MUST run `Compose` targets and
+//!   return the edge ids; `Of_Kind` MUST filter by kind.
+//! - `Connection::Derive(<Store>)` MUST fold the default reducer graph into
+//!   edges, including `Tree::Derive -> Capability::Derive` of kind `Order`.
+//! - `Reducer::Run(<Store>, "Freeze::Run")` MUST compose the pipeline, seal a
+//!   variant lock and pass `Lock::Verify` (mechanism: `Result`).
+//! - `Store::Check::Run` MUST report `Every_Connection_Names_A_Reducer` for a
+//!   connection to an unknown reducer and `Connection_Acyclic` for a cycle.
+//!
+//! ## Limits
+//!
+//! - Covers only the seeded reducers and a few edge shapes; it does not test
+//!   ordering beyond two edges or multiple cycles.
+//! - Scratch files are removed at the end of each test.
+//!
+//! Because: connections are the graph that drives cascade order and the
+//! checks that guard it.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

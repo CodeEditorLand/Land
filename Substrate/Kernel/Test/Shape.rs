@@ -1,3 +1,24 @@
+//! # Kernel::Test::Shape: count mapping, predicates and saturating addition
+//!
+//! ## Contract
+//!
+//! - `Shape::New(<Count>)` MUST map 0 to `Empty`, 1 to `One` and `<N>` to
+//!   `Many(<N>)`.
+//! - `Count()` MUST return 0, 1 and `<N>` for those variants respectively.
+//! - `Is_Empty()` MUST be true only for `Empty`; `Is_Single()` MUST be true
+//!   only for `One`.
+//! - `Add(<Other>)` MUST sum counts; a sum above `usize::MAX` MUST saturate at
+//!   `usize::MAX`.
+//!
+//! ## Limits
+//!
+//! - Only counts 0, 1, 2, 3, 9 and `usize::MAX` are exercised; arbitrary counts
+//!   are not enumerated.
+//! - No subtraction, iteration or ordering behaviour is covered.
+//!
+//! Because: saturating addition and the zero/one/many encoding are the
+//! invariants downstream folds depend on.
+
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
 	non_snake_case,

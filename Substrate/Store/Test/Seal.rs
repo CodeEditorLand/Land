@@ -1,5 +1,24 @@
-//! Seal helpers: the digest convention, required fields, closed sets,
-//! self-sealing check and the row-exists lookup.
+//! # Store::Test::Seal: digest convention, required fields, closed sets and row lookup
+//!
+//! ## Contract
+//!
+//! - `Seal::Digest(<Parts>)` MUST join the parts with `|` and equal
+//!   `Model::Digest_Of` over the same joined text.
+//! - `Seal::Require(<Subject>, <Fields>)` MUST refuse an empty field naming
+//!   `<Subject>` and the missing field (mechanism: `Result`).
+//! - `Seal::One_Of(<Subject>, <Id>, <Field>, <Value>, <Allowed>)` MUST refuse a
+//!   value outside the set naming the field and value (mechanism: `Result`).
+//! - `Seal::Sealed(<Subject>, <Id>, <Stored>, <Computed>)` MUST refuse a
+//!   mismatch naming both digests (mechanism: `Result`).
+//! - `Seal::Known(<At>, <Table>, <Id>)` MUST return whether the row exists.
+//! - Source scans MUST find no hand-rolled seal checks in `Source` and no
+//!   hand-rolled temp dirs in `Test` outside `Support`.
+//!
+//! ## Limits
+//!
+//! - The source scans inspect only top-level `.rs` entries of `Source`/`Test`,
+//!   not subdirectories, and skip `Seal.rs`/`Emit.rs`/`Support.rs`.
+//! - `Known` is checked on one mechanism row and an empty path.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

@@ -1,5 +1,25 @@
-//! Provider and Transition validation, the state-machine edge lookup and the
-//! store round-trip.
+//! # Store::Test::Provider: provider and transition validation, edge lookup and swallow rules
+//!
+//! ## Contract
+//!
+//! - `Provider::Defaults()` and `Transition::Defaults()` MUST validate;
+//!   `Provider::Validate` MUST refuse unknown kind/state, an `Emulated`
+//!   provider without a mock, or stale digest, and `Transition::Validate` MUST
+//!   refuse unknown states, self-edges or stale digest (mechanism: `Result`).
+//! - `Transition::Next(<Rows>, <Surface>, <From>, <Condition>)` MUST return the
+//!   matching edge and `None` when no edge applies.
+//! - `Provider::Swallow_Rules(<Providers>)` MUST map active provider kinds to
+//!   their rules and MUST ignore retired providers;
+//!   `Provider::Swallow_Map_Text` MUST render those rules in the TypeScript
+//!   form.
+//! - `Provider::Write`/`Read` and `Transition::Write`/`Read` MUST round-trip
+//!   the defaults.
+//!
+//! ## Limits
+//!
+//! - Only the default rows and one surface/condition lookup are exercised;
+//!   custom provider kinds and transition graphs are not covered.
+//! - The emitted swallow map is checked by substring, not compiled or executed.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

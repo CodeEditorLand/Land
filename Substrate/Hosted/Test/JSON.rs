@@ -1,4 +1,25 @@
 //! # Hosted::Test::JSON: JSON file reads, writes and parsing
+//!
+//! ## Contract
+//!
+//! - `JSON::Write(<Path>, <Value>)` MUST create missing parent directories and
+//!   write pretty JSON that `JSON::Read` parses back with the same value.
+//! - `JSON::Read_Optional(<Path>)` MUST return `None` for a missing file
+//!   (mechanism: `Option`).
+//! - `JSON::Parse(<Text>)` MUST parse valid JSON and MUST return `Err` for
+//!   invalid text (mechanism: `Result`).
+//! - `JSON::Write_Text(<Path>, <Value>)` MUST write compact JSON with no
+//!   newline.
+//!
+//! ## Limits
+//!
+//! - Uses a temporary directory keyed by process id and removes it at the end;
+//!   a panic leaves it behind.
+//! - Does not cover schema validation, concurrent writers or permission
+//!   failures.
+//!
+//! Because: file I/O is the only thing `Hosted::JSON` adds over
+//! `Tabular::JSON`, so the test pins that boundary.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 

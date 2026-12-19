@@ -1,7 +1,25 @@
-//! The host contract: host adapters and their artefact placements.
+//! # Store::Test::Host: host adapters and their artefact placements
 //!
-//! A host is `{ Id, Root, FrontendDist }`; each entry is `{ Host, From, To,
-//! Mode }` with `From` a repo-relative source address under the Land root.
+//! ## Contract
+//!
+//! - `Host::Defaults()` MUST declare four adapters, including disk `Tauri`
+//!   (empty `FrontendDist`) and `Tauri-Embed` (`FrontendDist =
+//!   "../Sky/Target"`).
+//! - `HostEntry::Defaults()` MUST give every host at least one entry using mode
+//!   `Disk` or `Embed`, and its disk/embedded maps MUST place the pinned
+//!   resource keys.
+//! - `Host::Write` MUST refuse an empty `Root`, and `HostEntry::Write` MUST
+//!   refuse an empty `From` or an unknown `Mode`, naming the field (mechanism:
+//!   `Result`).
+//! - `Check::Run` MUST report an empty host and a host entry pointing at an
+//!   absent artefact.
+//!
+//! ## Limits
+//!
+//! - Counts and placement maps are pinned to the current defaults, so adding an
+//!   adapter or placement requires updating this test.
+//! - The test inspects declared rows and checks; it does not run Tauri
+//!   packaging or copy resources.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

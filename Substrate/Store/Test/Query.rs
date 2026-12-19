@@ -1,8 +1,20 @@
-//! # Query: the graph memoises and invalidates
+//! # Store::Test::Query: the query graph memoises and invalidates
 //!
-//! Two questions over one capture must run the derivation once; a changed
-//! capture must run it again. The counter is the evidence: a memoised call
-//! leaves it where it was, and a new input moves it.
+//! ## Contract
+//!
+//! - A tracked query over an unchanged capture MUST run once; calling it again
+//!   with the same input MUST NOT increment the run counter.
+//! - Changing the capture input MUST invalidate the query and run it again.
+//! - `Artefact::All(<Database>, <Input>)` MUST return artefacts in key order,
+//!   and `Artefact::One` MUST find a single element/kind or return `None`.
+//! - `Cfg::Fn(<Database>, <Input>)` MUST equal `Emit::Cfg_Flags_From(&[], &[])`
+//!   for an empty capture.
+//!
+//! ## Limits
+//!
+//! - Memoisation is observed through one `AtomicUsize` counter in a
+//!   single-threaded test; concurrent queries are not covered.
+//! - The `Cfg` agreement is checked only for empty inputs.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

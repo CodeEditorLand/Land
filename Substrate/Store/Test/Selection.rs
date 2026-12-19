@@ -1,9 +1,22 @@
-//! Selection derivation: the solver picks the one composition that provides
-//! every required capability and none of the forbidden ones.
+//! # Store::Test::Selection: the solver picks the composition that provides every required capability
 //!
-//! Fixture rows only - no store is opened. `Desktop+Sky` lists its
-//! capabilities directly; `Headless` provides `DocumentService` by root
-//! closure (`Roots = ["files"]`, capability `Tree = "files"`).
+//! ## Contract
+//!
+//! - `Selection::Derive(<Constraint>, <Compositions>, <Capabilities>)` MUST
+//!   pick the composition that provides all required capabilities and none
+//!   forbidden, and MUST resolve a capability through a root-closure tree.
+//! - It MUST refuse an ambiguous capability provided by two compositions, an
+//!   unsatisfiable required-and-forbidden pair, an unknown required capability
+//!   and an empty host, naming the relevant capability or compositions
+//!   (mechanism: `Result`).
+//! - A forbidden capability MUST exclude the composition that provides it.
+//!
+//! ## Limits
+//!
+//! - Fixture rows only; no store is opened, and only two compositions and three
+//!   capabilities are exercised.
+//! - The tests do not cover multiple active constraints or capability
+//!   feature/token requirements.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

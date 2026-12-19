@@ -1,8 +1,30 @@
-//! Tests for `Pulse`.
+//! # Pulse::Test::Round: ring bounds, watches, capture and spans
 //!
-//! A ring keeps a bounded window, drops the oldest entry when full and
-//! cleans fields before storing them; watches select by word and substring;
-//! spans are pure tick arithmetic.
+//! ## Contract
+//!
+//! - `Ring::New(<Capacity>)` MUST hold at most `<Capacity>` entries, drop the
+//!   oldest when full, increment `Dropped_Count()` and keep every entry valid
+//!   via `Check()`.
+//! - `Ring::Push(<Word>, <Fields>)` MUST clean field whitespace before storing.
+//! - `Ring::Matching(&<Watch>)` MUST select entries by `Word` and/or `Contains`
+//!   substring.
+//! - `Capture::Record` MUST write through to a ring; `Null.Record` MUST drop
+//!   the record; `Ring::Drain()` MUST empty the ring and return its entries.
+//! - `Pulse::Capture` MUST add a cleaned entry that `Pulse::Drained()` returns
+//!   once and clears (mechanism: drain semantics).
+//! - `Span::New(<Name>, <Start>, <End>)` MUST report `Ticks()` as `End -
+//!   Start`, `Live()` for a forward span and `Overlaps` for intersecting spans.
+//! - `Entry::New(<Word>, <Fields>).Text()` MUST render a tab-separated line.
+//!
+//! ## Limits
+//!
+//! - `Pulse::Drained` reads a process-wide capture; tests run against that
+//!   shared state and assume an empty start.
+//! - Only fixed capacities and spans are covered; no clock or async timing is
+//!   tested.
+//!
+//! Because: the ring is a bounded diagnostic window, so capacity and drop
+//! accounting are the contract.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

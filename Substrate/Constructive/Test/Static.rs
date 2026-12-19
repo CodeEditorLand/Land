@@ -1,5 +1,26 @@
-//! The Build environment: the rails reduce, and the emitters render the
-//! cfg flags and route registration from that one reduced source.
+//! # Constructive::Test::Static: rail reduction and emitter output
+//!
+//! ## Contract
+//!
+//! - `Rail::Reduce(<Capabilities>, <Compositions>, <Routes>, <Composition>,
+//!   <Extra>)` MUST mark `Capability/CommandRelay` and `Route/a.b` as `On`, and
+//!   `Capability/Window` and `Route/c.d` as `Off` for the fixture composition.
+//! - `Emit::Cfg_Flags_From(<Rails>, <Subscriptions>)` MUST emit a check-cfg and
+//!   a `rustc-cfg` for an `On` capability and MUST emit no `rustc-cfg` for an
+//!   `Off` capability.
+//! - `Emit::Route_Registration_For(<Rails>, <Routes>, <Capabilities>)` MUST be
+//!   deterministic, MUST contain the routed commands, handlers and the
+//!   capability table name, and MUST refuse a route naming an unknown
+//!   capability (mechanism: `Result`).
+//!
+//! ## Limits
+//!
+//! - Uses fixed capability, composition, route and subscription fixtures; it
+//!   does not cover other compositions or rail kinds.
+//! - No generated code is compiled; only its text is asserted.
+//!
+//! Because: the Build environment reduces rails once and both emitters must
+//! read that single reduced source.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

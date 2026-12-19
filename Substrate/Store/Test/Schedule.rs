@@ -1,4 +1,23 @@
-//! # Store::Schedule test: timed triggers are rows, due rows run once
+//! # Store::Test::Schedule: timed triggers are rows and due rows run once
+//!
+//! ## Contract
+//!
+//! - `Schedule::Due(<At>, <Now>)` MUST return only rows whose time is at or
+//!   before `<Now>`.
+//! - `Schedule::Run_Due(<At>, <Now>)` MUST run due `Reducer` rows, remove a
+//!   `Once` row, advance an `Every:<Seconds>` row to `<Now>` plus its interval,
+//!   and report the `(Id, Result)` outcomes.
+//! - A `Procedure` row MUST run outside the reducer transaction, and
+//!   `Procedure::Dispatch` MUST refuse to run inside a transaction (mechanism:
+//!   `Result`).
+//! - `Schedule::Write` MUST refuse an unknown `Kind` (mechanism: `Result`).
+//!
+//! ## Limits
+//!
+//! - Uses fixed ISO timestamps and a fixed reducer; real wall-clock scheduling
+//!   and interval drift are not covered.
+//! - Only `Reducer` and `Procedure` kinds with `Once`/`Every` repeats are
+//!   exercised.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

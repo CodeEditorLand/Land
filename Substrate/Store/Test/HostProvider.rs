@@ -1,5 +1,26 @@
-//! Host contract and provider validation, port coverage, resolution and the
-//! store round-trip.
+//! # Store::Test::HostProvider: host contract and provider validation, port coverage and resolution
+//!
+//! ## Contract
+//!
+//! - `HostContract::Defaults()` and `HostProvider::Defaults()` MUST validate,
+//!   and `HostProvider::Missing_Ports(<Contract>, <Provider>)` MUST report no
+//!   unbound port for the Tauri provider.
+//! - `HostContract::Validate` MUST refuse a stale digest or empty `Operations`;
+//!   `HostProvider::Validate` MUST refuse duplicate or malformed bindings,
+//!   unknown state, unknown contract or stale digest (mechanism: `Result`).
+//! - `HostProvider::Resolve(<Contract>, <Port>, <Providers>)` MUST return the
+//!   bound expression for a bound port, ignore retired providers, and refuse a
+//!   missing port, no active provider or two active providers (mechanism:
+//!   `Result`).
+//! - `HostContract::Write`/`Read` and `HostProvider::Write`/`Read` MUST
+//!   round-trip the defaults.
+//!
+//! ## Limits
+//!
+//! - Only the Tauri provider and one contract are exercised; the resolved
+//!   expression is inspected for `__TAURI__`, not executed.
+//! - Error text is checked only for the named port, provider or ambiguity
+//!   phrase.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

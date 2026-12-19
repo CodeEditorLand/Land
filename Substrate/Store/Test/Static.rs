@@ -1,10 +1,32 @@
-//! The environment: the lifecycle machine drives the chain from facts to
-//! declarations.
+//! # Store::Test::Static: lifecycle machines, tree grouping and the chain from facts to declarations
 //!
-//! The environment test is the primary subject of this crate: the port's hooks
-//! walk a lifecycle, the source facts derive the trees, the trees derive the
-//! capabilities and subscriptions, the selection closes the rails, and the
-//! manifest is the declaration of what is included and forbidden.
+//! ## Contract
+//!
+//! - `Port::Lifecycle` MUST walk the declared hooks for `Procedure/Assembly`,
+//!   `Procedure/Infer`, `Procedure/Substitute` and `Procedure/Export`, loop
+//!   from `settle` to the first hook, reach `Retired` on `retire`, and use only
+//!   declared hooks as events.
+//! - `Tree::Of` MUST accept valid `vs/...` module paths and MUST return `None`
+//!   for empty, too-short or trailing-slash paths.
+//! - Every `Family::All` descriptor MUST have non-empty name/title/field, a
+//!   `_Consistent` check, a unique name and working count/id readers.
+//! - `Turn::Record` MUST append turns with increasing sequence and
+//!   `Turn::Export` MUST emit one JSONL line per turn; `Session::Finish` MUST
+//!   update the session row in place.
+//! - `Candidate::Admit` MUST require a tool, input digest and output;
+//!   `Adapter::Validate` MUST refuse absolute/home roots and empty phases;
+//!   `Composition::Provides_Capability` MUST refuse an unknown root and accept
+//!   an empty capability id.
+//! - `Tree::Derive` MUST group module services into trees and fold contribution
+//!   prefixes; `Rail::Reduce` plus `Manifest::Derive_From_Rails` MUST include
+//!   capabilities reachable through roots and forbid the rest.
+//!
+//! ## Limits
+//!
+//! - Exercises defaults and scratch fixtures; no external tool is invoked and
+//!   counts are tied to the default rows.
+//! - The chain test asserts `Headless` inclusion/forbiddance and Cfg
+//!   subscriptions for compiled capabilities only.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

@@ -1,4 +1,24 @@
-//! # Store::View / Store::Migration test: incremental view refresh primitive and the safe-change allow-list
+//! # Store::Test::View: incremental view refresh and the safe migration allow-list
+//!
+//! ## Contract
+//!
+//! - `View::Reading(<At>, <Table>)` MUST return the views that read `<Table>`.
+//! - `View::Refresh(<At>, <Id>)` MUST compute a snapshot with per-read rows and
+//!   a 64-character digest, and MUST refuse a view reading an unknown table
+//!   naming the read (mechanism: `Result`).
+//! - `View::Refresh_For(<At>, <Tables>)` MUST refresh only the views reading
+//!   the listed tables.
+//! - `Migration::Stored_Schema(<At>, <Projection>)` MUST default to
+//!   `Land.Knowledge.View/dev`.
+//! - `Migration::Apply` MUST apply only changes accepted by `Migration::Safe`,
+//!   MUST refuse an unsafe change naming it, and MUST return `false` when the
+//!   schema is already current (mechanism: `Result`).
+//!
+//! ## Limits
+//!
+//! - `Migration::Safe` is sampled over five change names, not the exhaustive
+//!   allow-list.
+//! - Only the `views` projection and scratch stores are exercised.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

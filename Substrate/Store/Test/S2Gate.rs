@@ -1,4 +1,22 @@
-//! S2Gate: the closure checks over the S2 rows and the store read.
+//! # Store::Test::S2Gate: closure checks over the S2 rows and the store read
+//!
+//! ## Contract
+//!
+//! - `S2Gate::Check(<Shapes>, <Invocations>, <Sequences>, <Flows>, <Policies>)`
+//!   MUST return no issues for the default rows.
+//! - It MUST report an invocation naming an absent sequence, a sequence naming
+//!   an absent invocation, a flow naming an absent sequence, a policy with a
+//!   non-16-hex cell, and a flow whose cover disagrees with its path.
+//! - `S2Gate::Run(<At>)` MUST read the five S2 tables and MUST report a broken
+//!   invocation from the stored rows.
+//! - Refuses a run when the store or one of the five tables cannot be read
+//!   (mechanism: `Result`).
+//!
+//! ## Limits
+//!
+//! - Issues are checked by substring; other closure failures and combined issue
+//!   ordering are not covered.
+//! - All rows derive from defaults with one field mutated at a time.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

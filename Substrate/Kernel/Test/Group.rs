@@ -1,5 +1,23 @@
-//! Kernel::Group tests: count, push, at, contains, slice construction and
-//! iteration.
+//! # Kernel::Test::Group: empty group, push, lookup and slice construction
+//!
+//! ## Contract
+//!
+//! - `Group::Empty()` MUST have `Count()` 0, `Is_Empty()` true and `At(0)`
+//!   `None`.
+//! - `Push(<Item>)` MUST increase the count and preserve insertion order;
+//!   `At(<Index>)` MUST return `None` past the end (mechanism: `Option`).
+//! - `Iter()` MUST yield items in insertion order.
+//! - `From_Slice(<Slice>)` MUST contain every item and `Contains(&<Item>)` MUST
+//!   match by equality.
+//! - `New(<Items>)` MUST keep the given items.
+//!
+//! ## Limits
+//!
+//! - Tests only `u32` and string slices; it does not cover removal, sorting or
+//!   large groups.
+//!
+//! Because: ordering and out-of-range lookup are the properties callers rely
+//! on.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

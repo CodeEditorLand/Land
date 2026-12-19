@@ -1,8 +1,23 @@
-//! The junction: a need meets the artefact that answers it.
+//! # Store::Test::Junction: a need meets the artefact that answers it
 //!
-//! A junction is resolved from the store (closed, waiting or stale), and a
-//! waiting junction is closed through the producer seam: the caller supplies
-//! the producer, the store owns the match and the byte check.
+//! ## Contract
+//!
+//! - `Junction::Fn(<Store>, <Need>)` MUST resolve a published matching artefact
+//!   to `Closed` (with relative `At` and digest), an absent one to `Waiting`,
+//!   and changed bytes or a mismatched variant to `Stale` with a named reason.
+//! - A non-empty `Variant` constraint MUST NOT be silently loosened; an empty
+//!   variant MUST accept any published variant.
+//! - `Junction::All` and `Store::Poll::Fn` MUST agree on need satisfaction,
+//!   with `Ready` false when any need waits.
+//! - `Junction::Close(<Store>, <Need>, <Producer>)` MUST call the producer only
+//!   for a waiting junction and MUST refuse a producer that leaves it waiting
+//!   (mechanism: `Result`).
+//!
+//! ## Limits
+//!
+//! - Producers are test doubles; atomicity between polling and publishing under
+//!   concurrent writers is not tested.
+//! - Only `Rest/Tree` needs and the `tree/` fixture are covered.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

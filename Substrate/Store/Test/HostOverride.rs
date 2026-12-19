@@ -1,5 +1,25 @@
-//! Host override and substitution validation, override resolution, rollback
-//! swap and the store round-trip.
+//! # Store::Test::HostOverride: override and substitution validation, resolution and rollback swap
+//!
+//! ## Contract
+//!
+//! - `HostOverride::Validate` and `HostSubstitution::Validate` MUST accept
+//!   complete rows and MUST refuse bad precedence, unknown port/host/provider,
+//!   identical `From`/`To`, unknown state, or stale digest (mechanism:
+//!   `Result`).
+//! - `HostOverride::Resolve(<Contract>, <Port>, <Overrides>, <Providers>)` MUST
+//!   pick the highest-precedence override, MUST fall back to the provider when
+//!   none applies, and MUST refuse ties or a retired provider (mechanism:
+//!   `Result`).
+//! - `HostSubstitution::Swap(<Row>)` MUST reverse `From`/`To` into a `Rollback`
+//!   row with a matching digest.
+//! - `HostSubstitution::Current(<Contract>, <Rows>)` MUST return the single
+//!   `Active` swap and MUST refuse two active swaps (mechanism: `Result`).
+//!
+//! ## Limits
+//!
+//! - Uses one `Host/Contract` fixture and the Tauri provider; guard expressions
+//!   are recorded but not evaluated here.
+//! - Only two override precedence levels and one rollback swap are exercised.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

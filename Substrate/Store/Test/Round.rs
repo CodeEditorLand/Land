@@ -1,8 +1,27 @@
-//! The round trip: publish an artefact, then poll for it.
+//! # Store::Test::Round: publish an artefact, then poll for it
 //!
-//! This is the loop in miniature. If these three pass, the write half and the
-//! read half agree about what an artefact is - which is the whole contract
-//! between two Elements that never talk to each other.
+//! ## Contract
+//!
+//! - `Publish::Fn(<At>, <Element>, <Kind>, <Address>, <Variant>)` MUST record a
+//!   repo-relative `At` and a 64-hex content digest, and `Poll::Fn(<At>,
+//!   <Needs>)` MUST report `Ready` only when every need is satisfied by current
+//!   bytes and variant.
+//! - Publishing MUST refuse an absent address and an address outside the Land
+//!   root, naming the fault (mechanism: `Result`).
+//! - `Publish::Digest(<Address>)` MUST be independent of the address location.
+//! - A record from an older schema MUST be refused naming the schema found; a
+//!   wrong variant or changed/removed bytes MUST NOT satisfy a need.
+//! - Service metadata MUST be keyed by projection and preserve another
+//!   projection's metadata under the shared key.
+//! - `Round::Advance` MUST settle when a round sees no content change and MUST
+//!   NOT settle after an in-place value change; `Snapshot::Load` MUST load
+//!   artefacts in one open.
+//!
+//! ## Limits
+//!
+//! - Scratch fixtures only; concurrent writers and schema majors beyond `/1`
+//!   are not covered.
+//! - Variant matching and digest checks are exercised for `Rest/Tree` only.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -146,9 +165,8 @@ fn the_same_bytes_hash_the_same_wherever_they_sit() {
 fn a_record_from_an_older_schema_is_refused() {
 	let Fixture = Fixture::New("schema");
 
-	// Write a `/1` record by hand, the way the producer-relative-address
-	// implementation did (`/0` was the byte-fold digest; both are older
-	// majors).
+	// Write an older-major `/1` record by hand (`/0` was the byte-fold
+	// digest; both are older majors).
 	//
 	// The writer is dropped before the reader opens: redb holds a file lock, so
 	// a process cannot read a store it is still writing - which is also why
@@ -194,9 +212,8 @@ fn a_wrong_variant_does_not_satisfy_a_need() {
 	)
 	.expect("publishes");
 
-	// A consumer that asked for Server must not be satisfied by it - this is
-	// the defect that has already shipped once: a variant build consuming
-	// another variant's tree.
+	// A consumer that asked for Server must not be satisfied by a Static
+	// tree: a variant build must not consume another variant's tree.
 	let Readiness =
 		Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
 			.expect("polls");

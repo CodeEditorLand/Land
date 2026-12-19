@@ -1,5 +1,22 @@
-//! Kernel::Carried tests: pair construction, identity-preserving map and
-//! into-parts.
+//! # Kernel::Test::Carried: identity-carrying pair, map, verify and reidentify
+//!
+//! ## Contract
+//!
+//! - `Carried::New(<Identity>, <Item>)` MUST keep both fields unchanged.
+//! - `Map(<Fn>)` MUST apply `<Fn>` to the item and MUST preserve the identity.
+//! - `Into_Parts()` MUST return `(Identity, Item)`.
+//! - `Verify(<Fn>)` MUST be true only when `<Fn>(&Item)` equals the stored
+//!   identity.
+//! - `Reidentify(<Fn>)` MUST set the identity to `<Fn>(&Item)` and keep the
+//!   item; the result MUST pass `Verify(<Fn>)`.
+//!
+//! ## Limits
+//!
+//! - Tests only `u32` and `String` identities and items; it does not cover
+//!   `Eq`/`Hash` behaviour or identity mismatches beyond `Verify`.
+//!
+//! Because: the identity must remain tied to the item across transformations,
+//! so `Verify` is the guard.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

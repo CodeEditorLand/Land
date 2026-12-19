@@ -1,4 +1,20 @@
-//! # Store::Filter test: row-level filters name their table and evaluate a row
+//! # Store::Test::Filter: row-level filters name their table and evaluate a row
+//!
+//! ## Contract
+//!
+//! - `Filter::Permits(<At>, <Table>, <Row>)` MUST allow a row only when every
+//!   filter on `<Table>` accepts it; a table with no filters MUST allow every
+//!   row.
+//! - `Filter::Allows(<Expr>, <Row>)` MUST evaluate `=` and `!=` comparisons and
+//!   MUST return `false` for a malformed expression (mechanism: `bool`).
+//! - Refuses a lookup when the filter table cannot be read (mechanism: `Result`
+//!   from `Filter::Permits`).
+//!
+//! ## Limits
+//!
+//! - Only `sender=alice && draft!=true` and three malformed shapes are covered;
+//!   other operators and escaping are not tested.
+//! - `Allows` reports refusal as `false` without naming the syntax error.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

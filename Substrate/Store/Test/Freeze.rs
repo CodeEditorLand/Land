@@ -1,4 +1,25 @@
-//! # Store::Freeze / Store::Lock test: sealed constants and their variant lock
+//! # Store::Test::Freeze: sealed constants and their variant lock
+//!
+//! ## Contract
+//!
+//! - `Freeze::Write(<At>, <Rows>)` MUST refuse a row whose `Digest` does not
+//!   match `Freeze::Digest_For(<Row>)` (mechanism: `Result`).
+//! - `Freeze::For_Variant(<At>, <Variant>)` MUST return only that variant's
+//!   rows, and `Freeze::Set_Digest(<Rows>)` MUST summarize them for a lock.
+//! - `Lock::Write(<At>, <Rows>)` MUST refuse a lock whose digest does not match
+//!   the variant's current freeze set (mechanism: `Result`).
+//! - `Lock::Verify(<At>)` MUST accept a fresh lock and MUST refuse after the
+//!   freeze set changes.
+//! - A lock written in the same transaction MUST see uncommitted freezes.
+//! - `Freeze::Derive(<At>)` MUST read `product.json`, overlay matching `Env`
+//!   rows, and emit one platform freeze per flag.
+//!
+//! ## Limits
+//!
+//! - The derive test pins the fixture's 11 platform flags and OS-dependent
+//!   `isMacintosh` value; missing or malformed `product.json` is not covered.
+//! - Only one variant (`macos-arm64-desktop`) and a `Server` fixture row are
+//!   exercised.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

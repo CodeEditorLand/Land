@@ -1,4 +1,28 @@
-//! # Store::Context test: reducer context and lifecycle dispatch
+//! # Store::Test::Context: reducer context and lifecycle dispatch
+//!
+//! ## Contract
+//!
+//! - `Context::Current()` MUST return the anonymous context outside `With`.
+//! - `Context::With(<Context>, <Fn>)` MUST set the current context for the
+//!   scope, return `<Fn>`'s result and restore the previous context afterwards
+//!   (mechanism: `Result`).
+//! - `Reducer::Run_Lifecycle(<Store>, "Init")` MUST run registered `Init`
+//!   reducers and write their rows; `"Connected"` with none registered MUST
+//!   return an empty list.
+//! - `Context::For_Lifecycle(<Phase>, <Owner>, <Connection>)` MUST set `Sender`
+//!   and `Database` to `<Owner>`, keep `Connection` only for `Connected`, and
+//!   leave it empty for `Init` and `Scheduled`.
+//! - `Context::Random_At(<Seed>, <Index>)` MUST be deterministic per seed and
+//!   index; `Context::Random()` MUST draw the first value for the current seed.
+//!
+//! ## Limits
+//!
+//! - Covers only the `Init`, `Connected` and `Scheduled` phases; other
+//!   lifecycle names are not exercised.
+//! - Scratch files are removed at the end of each test.
+//!
+//! Because: the context is scoped ambient state, so restoration and the
+//! deterministic RNG are the invariants.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

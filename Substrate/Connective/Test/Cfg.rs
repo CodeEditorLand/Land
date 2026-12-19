@@ -1,8 +1,32 @@
-//! Tests for `Connective::Cfg`.
+//! # Connective::Test::Cfg: cfg set round-trip, queries and capability names
 //!
-//! A cfg set renders to `cargo:rustc-cfg` lines and parses back to the same
-//! set; its check lines parse back to bare flags; and capability names come
-//! from one helper.
+//! ## Contract
+//!
+//! - `Cfg::Text()`/`Cfg::Parse` MUST round-trip a validated cfg set and
+//!   preserve `Has`/`Get` answers.
+//! - `Check_Text()` MUST render check lines that `Parse_Check` parses back to
+//!   bare flags with the same length.
+//! - `Validate()` MUST refuse a flag containing a line break and MUST accept a
+//!   clean set (mechanism: `Result`).
+//! - `From_Names(<Slice>)` MUST build bare flags and skip the empty name.
+//! - `Merge(<Other>)` MUST union flags and let `<Other>` override overlapping
+//!   values.
+//! - `Names()` MUST be sorted; `Remove(<Name>)` MUST drop only that flag.
+//! - `Matches`, `Equals`, `Has`, `Get` and `Len` MUST report presence, value
+//!   equality and count as tested; `Digest()` MUST change when a flag is added.
+//! - `Capability_Name(<Name>)` MUST prefix `land_cap_`; `Capability_Feature`
+//!   MUST convert PascalCase to snake_case; `Capability_Flag` MUST combine
+//!   both; `Feature_From_Flag` MUST strip the `land_cap_` prefix and leave a
+//!   non-prefixed name unchanged.
+//!
+//! ## Limits
+//!
+//! - Only the listed capability names are checked; arbitrary identifiers are
+//!   not enumerated.
+//! - No Cargo build or environment lookup is performed.
+//!
+//! Because: capability flags cross the Cargo feature boundary, so their naming
+//! helpers are a single shared contract.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

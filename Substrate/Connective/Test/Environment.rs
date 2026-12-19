@@ -1,7 +1,32 @@
-//! Tests for `Connective::Environment`.
+//! # Connective::Test::Environment: manifest version, prewarm rows and env
+//! resolution
 //!
-//! Covers the pure parsing/rendering helpers and the strict `.env.Land*`
-//! resolver against a temporary Land root.
+//! ## Contract
+//!
+//! - `Environment::Manifest_Version(<Text>)` MUST return the `[package]`
+//!   `version` value and MUST refuse missing versions or invalid TOML
+//!   (mechanism: `Result`).
+//! - `Prewarm_Rows(<Map>, <Discovered>)` MUST emit only discovered keys and the
+//!   named prewarm keys, sorted; `Prewarm_Text` MUST contain a `pub const ALL`
+//!   declaration.
+//! - `Emit_Tier_Features(<Build>, <Map>, <Declared>)` MUST add a `feature` cfg
+//!   line only for declared tiers that are enabled; an undeclared tier MUST add
+//!   nothing.
+//! - `Resolve_Map(<Root>, <Release>, <Probe>)` MUST read `.env.Land`, merge a
+//!   `.env.Land.<Tier>` overlay, strip `export` and quotes, ignore comments,
+//!   and MUST refuse `$` expansion (mechanism: `Result`).
+//! - The strict resolver MUST return `Ok` for a valid temporary root and `Err`
+//!   once an overlay contains a `$` reference.
+//!
+//! ## Limits
+//!
+//! - Uses a temporary directory under the system temp path and removes it at
+//!   the end of the successful case; a failed assertion leaves it behind.
+//! - Only the listed tier names and env files are covered; arbitrary `.env`
+//!   syntax is not tested.
+//!
+//! Because: `.env.Land*` is the configuration boundary and `$` expansion is
+//! deliberately refused rather than evaluated.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

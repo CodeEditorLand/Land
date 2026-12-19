@@ -1,5 +1,30 @@
-//! Kernel::Identity tests: deterministic digests, canonical text and the four
-//! validation checks.
+//! # Kernel::Test::Identity: digests, canonical text and validation faults
+//!
+//! ## Contract
+//!
+//! - `Identity::Digest_Of(<Text>)` MUST be deterministic and a 64-character
+//!   lowercase hex string.
+//! - `Identity::Digest(<Parts>)` MUST join parts with `|` and digest that text.
+//! - `Identity::Canonical(<Text>)` MUST fold tabs, newlines and carriage
+//!   returns to single spaces.
+//! - `Identity::Verify(<Text>, &<Digest>)` MUST accept only the matching
+//!   digest.
+//! - `Identity::Require(<Subject>, <Fields>)` MUST refuse a missing or empty
+//!   field naming that field (mechanism: `Result`).
+//! - `Identity::One_Of(<Subject>, <Id>, <Field>, <Value>, <Allowed>)` MUST
+//!   refuse a value outside the allowed set, naming `<Field>` (mechanism:
+//!   `Result`).
+//! - `Identity::Sealed(<Subject>, <Id>, <Stored>, <Computed>)` MUST refuse a
+//!   digest mismatch, naming the stored and computed digests (mechanism:
+//!   `Result`).
+//!
+//! ## Limits
+//!
+//! - Covers only the four validation helpers and sample inputs; it does not
+//!   test hash collision behaviour or arbitrary field sets.
+//!
+//! Because: error text is asserted by callers, so the field names and digest
+//! wording are part of the contract.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

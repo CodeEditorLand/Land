@@ -1,9 +1,36 @@
-//! Tests for `Connective` match tables: `Match_Arms_Are_Derived`.
+//! # Connective::Test::Match_Arms: hand-written arms must not duplicate table
+//! rows
 //!
-//! A key literal lives in exactly one place per file: either a declared row
-//! of a `Lookup!`/`Trigger!`/`Routes!`/`Keyed!` table, or a hand-written
-//! `match` arm, never both. A hand-written arm that restates a declared row
-//! is a duplicate and is refused by file, literal and line.
+//! ## Contract
+//!
+//! - `Check_Source(<Source>) -> Vec<Duplicate>` MUST tokenise Rust source,
+//!   collect string literals from `Lookup!`/`Trigger!`/`Routes!`/`Keyed!`
+//!   `Rows: { ... }` blocks, and report every hand-written match arm literal
+//!   that repeats a declared row, with its line and the row's line.
+//! - A hand-written arm MUST NOT restate a literal declared in a table; the
+//!   duplicate is refused by `Match_Arms_Are_Derived` (mechanism: `panic!` with
+//!   file, literal and line).
+//! - `Hand_Written_Arm_Duplicating_A_Row_Is_Refused` MUST find both `"x"` and
+//!   `"y"`; `Declared_Rows_Without_Hand_Written_Arms_Pass` MUST find none.
+//! - The walker MUST skip `Target`, `Dependency`, `node_modules`,
+//!   `Documentation`, `dist` and `build`, and MUST scan only `Shared/` and
+//!   `Element/` under the Land root.
+//! - Explicit allowlisted duplicates MUST be reported to stdout and MUST NOT
+//!   fail the test.
+//!
+//! ## Limits
+//!
+//! - The tokenizer is approximate: it handles line/block comments, raw and byte
+//!   strings, chars, identifiers, numbers and punctuation, not full Rust
+//!   grammar.
+//! - It checks only string-literal match patterns at arm start; guards and
+//!   complex patterns are recognised only as far as `At_Arrow` allows.
+//! - Files that cannot be read are skipped silently.
+//! - The test scans the workspace `Shared/` and `Element/` trees, so its result
+//!   depends on sibling sources being present.
+//!
+//! Because: a key literal belongs in one place per file, so a hand-written arm
+//! beside a declared row is drift.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

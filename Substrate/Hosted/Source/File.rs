@@ -1,16 +1,29 @@
 //! # Hosted::File: file reads, writes, copies and directory setup
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One owner for filesystem side effects: `Read`/`Read_Optional`/`Bytes` read
-//! a file, `Write` creates missing parent directories and writes text, `Copy`
-//! creates the destination parent and copies, `Ensure` creates a directory,
-//! `Clear` wipes and recreates one, and `Canonical` resolves a path. JSON files
-//! go through `Hosted::JSON`, which uses this module for I/O.
+//! - `Read(<Path>) -> Result<String, String>`: reads UTF-8 text.
+//! - `Read_Optional(<Path>) -> Option<String>`: `None` when unreadable.
+//! - `Bytes(<Path>) -> Result<Vec<u8>, String>`: reads raw bytes.
+//! - `Write(<Path>, <Text>) -> Result<(), String>`: writes through
+//!   `Projective::File::Write_Changed`, which creates parent directories and
+//!   skips the write when the bytes already match.
+//! - `Ensure(<Dir>) -> Result<(), String>`: creates the directory and missing
+//!   parents.
+//! - `Clear(<Dir>) -> Result<(), String>`: removes `<Dir>` if present, then
+//!   recreates it empty.
+//! - `Copy(<From>, <To>) -> Result<(), String>`: creates the destination
+//!   parent, then copies.
+//! - `Canonical(<Path>) -> PathBuf`: canonicalises, falling back to `<Path>`
+//!   itself when it cannot.
+//! - Refuses an unreadable or unwritable path as `Err(String)` (mechanism:
+//!   `Result`); `Canonical` and `Clear`'s removal step never error.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - An unreadable or unwritable path: returned as `Err`.
+//! - `Clear` discards the error from removing the old directory.
+//! - `Canonical` hides a canonicalisation failure behind the original path.
+//! - JSON files go through `Hosted::JSON`, which uses this module for I/O.
 
 use std::path::{Path, PathBuf};
 

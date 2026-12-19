@@ -1,4 +1,25 @@
-//! What the two parsers must answer, and what they must refuse.
+//! # Syntactic::Test::Library: what the Rust and TypeScript parsers answer and refuse
+//!
+//! ## Contract
+//!
+//! - `Syntactic::Rust::Fn(<Text>)` MUST report language `Rust`, count top-level
+//!   `mod`/`struct`/`enum`/`trait`/`fn`/`impl` items (not methods inside
+//!   `impl`) and collect import paths.
+//! - `Syntactic::TypeScript::Fn(<Text>)` MUST report language `TypeScript`,
+//!   count `function`/`class`/`variable` declarations and collect import
+//!   specifiers.
+//! - `Syntactic::Fn(<Path>)` MUST parse a real Element source tree (every `.rs`
+//!   file under `Element/Rest/Source`).
+//! - Refuses malformed source as `Fault::Parse`, an unknown extension as
+//!   `Fault::Unknown(<Extension>)`, and an absent file as `Fault::Missing`
+//!   (mechanism: `Result`).
+//!
+//! ## Limits
+//!
+//! - The real-Element check depends on `Element/Rest/Source` existing beside
+//!   the crate; it does not pin exact file counts.
+//! - Item counting is top-level only and covers the syntax shapes present in
+//!   the fixtures and Rest.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -128,9 +149,8 @@ fn an_absent_file_is_refused_before_the_parser() {
 
 #[test]
 fn one_real_element_parses() {
-	// Until now the parsers were only checked against strings this file wrote.
-	// Point them at a real Element's own source: Rest is a Rust Element, and
-	// its `Source/` is the tree every consumer reads.
+	// Point the parsers at a real Element's own source: Rest is a Rust
+	// Element, and its `Source/` is the tree every consumer reads.
 	let Root = Path::new(env!("CARGO_MANIFEST_DIR"))
 		.join("..")
 		.join("..")

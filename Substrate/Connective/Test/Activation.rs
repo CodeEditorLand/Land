@@ -1,8 +1,32 @@
-//! Tests for `Connective::Activation`.
+//! # Connective::Test::Activation: activation vocabulary and chain checks
 //!
-//! Every vocabulary enum round-trips through `Name`/`Parse`, and an
-//! activation chain (cue, guard, activation, invocation, receipt) checks and
-//! round-trips through its text.
+//! ## Contract
+//!
+//! - Every `Machine`, `State`, `Reason` and `Outcome` value MUST round-trip
+//!   through `Name()`/`Parse()`; an unknown name MUST parse to `None`
+//!   (mechanism: `Option`).
+//! - `Cue::New(<Name>, <Machine>)` and `Guard::New(<Name>, <Allowed>)` MUST
+//!   round-trip through `Text()`/`Parse()` and MUST refuse an empty name via
+//!   `Check()` (mechanism: `Result`).
+//! - `Activation::Parse`, `Invocation::Parse` and `Receipt::Parse` MUST return
+//!   `None` for malformed text (mechanism: `Option`).
+//! - `Invocation::New(<Activation>)` MUST start at attempt 1; `Next()` MUST
+//!   increment and saturate at `u32::MAX`.
+//! - `Receipt::Passed()` MUST be true only for `Outcome::Completed`.
+//! - `Activation::Transition(<State>)` MUST follow the allowed state machine
+//!   and MUST refuse a disallowed or guard-blocked transition (mechanism:
+//!   `Result`).
+//! - An activation, invocation and receipt MUST each pass `Check()` and
+//!   round-trip through `Text()`/`Parse()`.
+//!
+//! ## Limits
+//!
+//! - The state machine is checked for the listed edges only; not every state
+//!   pair is enumerated.
+//! - No persistence, clock or store interaction is tested.
+//!
+//! Because: the activation chain is the audit record of a guarded transition,
+//! so parse symmetry and refusal of malformed records are its contract.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

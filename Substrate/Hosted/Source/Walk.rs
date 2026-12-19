@@ -1,20 +1,26 @@
 //! # Hosted::Walk: directory listing and recursive file walking (walkdir)
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One owner for directory traversal: `Files` walks a tree with `walkdir` and
-//! returns sorted file paths (optionally filtered by extension), `Entries`
-//! lists the direct children of a directory, and `Directories` counts direct
-//! child directories. Every listing is sorted so callers get a deterministic
-//! order without re-sorting.
+//! - `Files(<Dir>, <Extension>) -> Vec<PathBuf>`: recursive files, optionally
+//!   keeping one extension.
+//! - `Files_Any_Skipping(<Dir>, <Extensions>, <Skip>) -> Vec<PathBuf>`:
+//!   recursive files keeping any of `<Extensions>` (empty keeps all), never
+//!   descending into directory names in `<Skip>`.
+//! - `Files_Any_Result(<Dir>, <Extensions>) -> Result<Vec<PathBuf>, String>`:
+//!   same filter, but walk errors are returned (mechanism: `Result`).
+//! - `Files_Any(<Dir>, <Extensions>) -> Vec<PathBuf>`: `Files_Any_Skipping`
+//!   with no skipped names.
+//! - `Entries(<Dir>) -> Vec<PathBuf>`: direct children, sorted; a missing or
+//!   unreadable directory yields an empty list (mechanism: `let Ok(...) else`).
+//! - `Directories(<Dir>) -> usize`: counts direct child directories.
+//! - `MUST` return every listing sorted so callers get a deterministic order.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - `Files`/`Files_Any`/`Files_Any_Skipping` MUST walk a tree and return
-//!   sorted file paths, optionally filtered by extensions and skipped
-//!   directories; `Entries` MUST list direct children sorted and `Directories`
-//!   MUST count direct child directories.
-//! - A missing or unreadable directory MUST yield an empty list.
+//! - `Files`, `Files_Any`, `Files_Any_Skipping` and `Entries` skip unreadable
+//!   entries and yield no error; only `Files_Any_Result` reports walk errors.
+//! - `Directories` counts the entries `Entries` returns, not a separate walk.
 
 use std::path::{Path, PathBuf};
 

@@ -1,5 +1,23 @@
-//! Surface and Mechanism row validation: canonical id, plane, provider, status
-//! and the census over a written store.
+//! # Store::Test::Surface: Surface and Mechanism row validation and the store census
+//!
+//! ## Contract
+//!
+//! - `Surface::Validate` MUST accept a complete surface whose `Id` equals
+//!   `Surface::Id_Of(<Plane>, <Mechanism>, <Key>, <Method>)` and MUST refuse a
+//!   non-canonical id, a missing field, an unknown plane or mechanism, an
+//!   unknown provider or an unknown status (mechanism: `Result`).
+//! - A `Derived` or `Hole` surface MAY carry provider `Unknown`, while a
+//!   `Declared` surface MUST name a provider.
+//! - `Mechanism::Defaults()` MUST declare valid mechanisms whose plane is in
+//!   `Mechanism::Planes` and whose collector is non-empty.
+//! - `Surface::Write`/`Read` MUST round-trip rows, and `Surface::Census(<At>)`
+//!   MUST count total/derived/hole surfaces per mechanism.
+//!
+//! ## Limits
+//!
+//! - Only the `RendererMain` fixture, the mechanism defaults and two written
+//!   surfaces are exercised.
+//! - Census assertions cover two mechanisms, not the full mechanism universe.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

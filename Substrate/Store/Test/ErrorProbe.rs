@@ -1,4 +1,23 @@
-//! The Error contracts emitted as Rust enums, one per boundary.
+//! # Store::Test::ErrorProbe: error enums emitted per boundary
+//!
+//! ## Contract
+//!
+//! - `Emit::Error_Enums(<Errors>) -> Result` MUST render one `pub enum
+//!   <Boundary>` for each of `Document`, `IPC`, `ExtensionHost`,
+//!   `Configuration`, `Storage`, `Route`, `Lifecycle` and `Terminal`.
+//! - The rendered text MUST include the `SaveError` variant and the
+//!   `E_DOC_SAVE` code.
+//! - `Error_Enums` MUST be deterministic: the same default rows MUST render
+//!   identical bytes.
+//!
+//! ## Limits
+//!
+//! - Checks only that the enums and two identifiers appear; it does not compile
+//!   the emitted Rust or validate every variant.
+//! - No store file is written.
+//!
+//! Because: error enums are generated from store rows, so determinism and
+//! boundary coverage are the contract.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

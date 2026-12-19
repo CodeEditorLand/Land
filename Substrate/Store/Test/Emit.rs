@@ -1,9 +1,28 @@
-//! Cfg flags emitted for a composition and for rail subscriptions.
+//! # Store::Test::Emit: cfg flag emission for compositions and subscriptions
 //!
-//! `Cfg_Flags` declares a check-cfg for every compiled capability and turns on
-//! only the capabilities the composition provides. `Cfg_Flags_From` declares a
-//! check-cfg for every `Cfg` subscription and turns on only the subscriptions
-//! whose rail is `On`.
+//! ## Contract
+//!
+//! - `Emit::Cfg_Flags(<Composition>, <Capabilities>) -> String` MUST declare a
+//!   `rustc-check-cfg` for every compiled capability with a non-empty feature,
+//!   enable a `rustc-cfg` only for capabilities the composition provides, and
+//!   MUST omit uncompiled capabilities and empty features.
+//! - `Cfg_Flags` MUST return the empty string when no capability is compiled.
+//! - `Emit::Cfg_Flags_From(<Rails>, <Subscriptions>) -> String` MUST declare a
+//!   check-cfg for every `Cfg` subscription with non-empty detail, enable only
+//!   subscriptions whose rail is `On`, and MUST ignore non-`Cfg` consumers and
+//!   subscriptions without a rail.
+//! - `Cfg_Flags_From` MUST return the empty string when there are no `Cfg`
+//!   subscriptions with a detail.
+//! - Output MUST end with a newline and list check-cfgs before cfg lines.
+//!
+//! ## Limits
+//!
+//! - Covers fixed fixtures; it does not cover duplicate capability ids or
+//!   ordering of subscriptions beyond insertion order.
+//! - No Cargo invocation or compiled output is tested.
+//!
+//! Because: emitted cfg lines are consumed by Cargo, so declaring and enabling
+//! flags are separate, ordered steps.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

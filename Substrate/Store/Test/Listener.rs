@@ -1,4 +1,22 @@
-//! # Store::Listener test: one bundled update per commit that touches a watched table
+//! # Store::Test::Listener: one bundled update per commit that touches a watched table
+//!
+//! ## Contract
+//!
+//! - `Listener::Batch(<At>, <Cursor>)` MUST return one update per commit
+//!   touching a watched table, bundle every listener on those tables in that
+//!   update, and resume after `<Cursor>`.
+//! - `Listener::Rows(<At>, <Listener>)` MUST evaluate the listener's query and
+//!   apply matching table filters; it MUST refuse an unknown listener by name
+//!   (mechanism: `Result`).
+//! - `Listener::Deltas(<At>, <Cursor>)` MUST report the keys inserted and
+//!   deleted per commit and resume after `<Cursor>`.
+//! - A commit touching no watched table MUST yield no batch update.
+//!
+//! ## Limits
+//!
+//! - Only `Host_Entry` listeners and a `Host=Tauri` filter are exercised;
+//!   multi-table commits and delta ordering across tables are not covered.
+//! - Error text is checked only for containing the listener id.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

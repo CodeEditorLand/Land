@@ -1,3 +1,24 @@
+//! # Kernel::Test::Refusal: refusal kind names, rendering and empty detail
+//!
+//! ## Contract
+//!
+//! - `Kind::Name()` MUST return the lowercase names `missing`, `invalid`,
+//!   `conflict` and `unsupported`.
+//! - `Refusal::New(<Kind>, <Detail>)` MUST keep both the kind and the detail.
+//! - `Text()` MUST render as `<Kind>: <Detail>`; an empty detail MUST render as
+//!   `<Kind>: ` with the trailing space.
+//! - `Is_Empty()` MUST be true exactly when the detail is the empty string.
+//!
+//! ## Limits
+//!
+//! - The tests do not cover `Display`/`Debug` output or serialisation of a
+//!   refusal.
+//! - Only the four declared kinds are exercised; adding a variant must extend
+//!   this file.
+//!
+//! Because: the string forms are a public wire contract, so their exact
+//! spelling and whitespace are asserted.
+
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
 	non_snake_case,

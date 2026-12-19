@@ -1,4 +1,20 @@
-//! Workaround row validation: required fields, kind, status and regime tokens.
+//! # Store::Test::Workaround: workaround row validation for fields, kind, status and regime tokens
+//!
+//! ## Contract
+//!
+//! - `Workaround::Validate(<Root>, <Row>)` MUST accept a complete row with a
+//!   non-empty `Witness`, a known `Kind` (`Workaround`), a known `Status`
+//!   (`Open`) and either no `Regime` or a valid `<Key>=<Value>` token.
+//! - Refuses an empty `Witness`, an unknown `Kind`, an unknown `Status`, or a
+//!   `Regime` token outside the declared key/value set (mechanism: `Result`
+//!   from `Workaround::Validate`).
+//!
+//! ## Limits
+//!
+//! - Only the single complete fixture row and the four refusal classes are
+//!   covered; other required fields are not cleared individually.
+//! - The accepted regime vocabulary is represented by `TierIPC=Node`; the full
+//!   token table is not asserted here.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

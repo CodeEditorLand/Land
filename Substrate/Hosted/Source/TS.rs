@@ -1,15 +1,31 @@
 //! # Hosted::TS: structured TypeScript emitter nodes
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One owner for TypeScript text construction from structured model data:
-//! `TypeAlias`, `Field`, `Method`, `Interface`, `Declare`, `Const`, `Object`,
-//! `Call`, `Return` and `Block` each render one node. Callers compose nodes
-//! and never embed whole TypeScript blocks in string literals.
+//! - `TypeAlias(<Name>, <Value>) -> String`: `type <Name> = <Value>;`.
+//! - `Field(<Name>, <Type>, <Readonly>) -> String`: one interface field,
+//!   prefixed with `readonly ` when set.
+//! - `Method(<Signature>, <Body>) -> String`: `<Signature> <Body>` when a body
+//!   is given, otherwise `<Signature>;`.
+//! - `Interface(<Name>, <Members>) -> String`: interface with members indented
+//!   one tab.
+//! - `Declare(<Keyword>, <Body>) -> String`: `declare <Keyword> <Body>;`.
+//! - `Const(<Name>, <Type>, <Value>) -> String`: `const <Name>[: <Type>] =
+//!   <Value>;`.
+//! - `Object(<Members>) -> String`: object literal with members indented and
+//!   comma-terminated.
+//! - `Call(<Target>, <Name>, <Args>, <Return>) -> String`:
+//!   `<Target>.<Name>(<Args>);`, optionally prefixed with `return `.
+//! - `Return(<Value>) -> String`: `return <Value>;`.
+//! - `Block(<Statements>) -> String`: brace block with statements indented one
+//!   tab; `{}` when empty.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing: pure string builders.
+//! - Pure string builders: no parsing or validation of the TypeScript they
+//!   receive; indentation is tabs only.
+//! - Callers MUST compose nodes and never embed whole TypeScript blocks in
+//!   string literals.
 
 /// Indents every non-empty line by `Levels` tabs.
 fn Indent(Text:&str, Levels:usize) -> String {

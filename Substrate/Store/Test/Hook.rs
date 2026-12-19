@@ -1,4 +1,22 @@
-//! # Store::Hook test: hook rows attach a reducer to a table write
+//! # Store::Test::Hook: hook rows attach a reducer to a table write
+//!
+//! ## Contract
+//!
+//! - `Hook::Attached(<At>, <Table>, <Phase>)` MUST return the matching hooks
+//!   ordered by `Order` then `Id`.
+//! - `Hook::Dispatch(<At>, <Table>, <Phase>)` MUST run the attached reducers
+//!   and return their `(Id, Result)` outcomes.
+//! - A family write MUST run its attached `After` reducer; a failing reducer
+//!   MUST fail the write and roll back the table rows (mechanism: `Result`).
+//! - Refuses a hook with an unknown phase at write time (mechanism: `Result`
+//!   from `Hook::Write`).
+//!
+//! ## Limits
+//!
+//! - Only `Write`/`After` hooks on `Host_Entry` with `Key::Collect` and one
+//!   unknown reducer are covered.
+//! - Ordering is asserted only for two rows with distinct orders; equal-order
+//!   tie-breaking is not exercised.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

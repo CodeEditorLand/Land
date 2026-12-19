@@ -1,4 +1,28 @@
-//! # Store::Column test: typed columns derive from Schema property signatures
+//! # Store::Test::Column: typed columns derived from schema property signatures
+//!
+//! ## Contract
+//!
+//! - `Column::Derive(<Store>) -> Result` MUST create one column per property
+//!   member, skipping method members, and MUST read `Type` and `Default` from
+//!   the signature (`readonly line: number;` yields type `number`; `wrap?:
+//!   boolean = false;` yields type `boolean` and default `false`).
+//! - `Column::Write(<Store>, <Rows>)` MUST persist the rows and return the
+//!   count.
+//! - `Column::Columns(<Store>, <Table>)` MUST return the stored columns in name
+//!   order.
+//! - `Column::Indexes(<Store>)` MUST fold `Primary` flags into a
+//!   `<Table>/Primary` index listing the primary column names.
+//! - `Derive` MUST deduplicate columns by table and name across two schemas of
+//!   the same name (mechanism: keyed map).
+//!
+//! ## Limits
+//!
+//! - Parses only simple `name: type` and `name?: type = default` signatures;
+//!   unions and generics are not covered.
+//! - Scratch files are removed at the end of each test.
+//!
+//! Because: column derivation is the schema-to-table projection other store
+//! queries read.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

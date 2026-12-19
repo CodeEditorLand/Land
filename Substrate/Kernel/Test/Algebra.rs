@@ -1,3 +1,25 @@
+//! # Kernel::Test::Algebra: `Algebra` fold and `Coalgebra` unfold over `Shape`
+//!
+//! ## Contract
+//!
+//! - `Count::Fold(<Shape>) -> usize` MUST map `Shape::Empty` to 0, `Shape::One`
+//!   to 1 and `Shape::Many(<N>)` to `<N>`.
+//! - `Arity::Unfold(<usize>) -> Shape` MUST map 0 to `Shape::Empty`, 1 to
+//!   `Shape::One` and `<N>` to `Shape::Many(<N>)`.
+//! - `Fold(Unfold(<N>))` MUST equal `<N>` for `N` in `0..5`.
+//! - `Fold` MUST be pure: repeated calls on the same input MUST return the same
+//!   value.
+//!
+//! ## Limits
+//!
+//! - Exercises only `Shape` and `usize`; it does not prove laws for other
+//!   algebras or coalgebras.
+//! - `Fold(Unfold(<N>))` is checked for `N < 5` only; larger values are not
+//!   exercised.
+//!
+//! Because: `Algebra` and `Coalgebra` are exercised through minimal test
+//! implementations so the trait contract is pinned without a production owner.
+
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
 	non_snake_case,

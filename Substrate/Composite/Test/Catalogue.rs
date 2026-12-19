@@ -1,4 +1,41 @@
-//! Catalogue, material, assembly, coordinate and seal integration tests.
+//! # Composite::Test::Catalogue: catalogue, material, assembly, coordinate,
+//! seal, delta, predicate and level tests
+//!
+//! ## Contract
+//!
+//! - `Catalogue::Validate()` MUST succeed; `Catalogue::Count()` MUST be 48 and
+//!   `Catalogue::All_Addresses()` MUST hold 48 unique addresses.
+//! - Every `Division` MUST expose 4 operations and 4 addresses; `Has`,
+//!   `Address` and `Resolve` MUST agree on those addresses and MUST refuse
+//!   unknown or malformed ones with `None`/`false` (mechanism:
+//!   `Option`/`bool`).
+//! - `Material::Check()` MUST refuse an empty name, operation, input or output
+//!   and an operation outside its division (mechanism: `Result`); `Text()` and
+//!   `Parse()` MUST round-trip.
+//! - `Assembly::Check()` MUST refuse an empty name or empty assembly and MUST
+//!   refuse duplicate materials, assemblies, requires or provides (mechanism:
+//!   `Result`); `Normalise()` MUST sort every list and keep the digest stable.
+//! - `Coordinate::Validate()` MUST refuse empty segments, embedded slashes and
+//!   line breaks (mechanism: `Result`); `Parent()` MUST be `None` at the root.
+//! - `Seal::Digest_Of(<Text>) -> <Digest>` MUST return a 64-character lowercase
+//!   hex string; `Verify` MUST accept only the matching digest.
+//! - `Delta::Between(<Before>, <After>)` MUST report `Unchanged` when equal and
+//!   `Replaced` otherwise; `Reverse()` MUST swap the direction.
+//! - `Predicate::Matches` MUST compose `All`, `Any` and `Not` with the empty
+//!   `All` true and the empty `Any` false.
+//! - `Level::All()` MUST list 5 levels, `Depth()` MUST decrease from `Products`
+//!   to `Composite`, and `Parse(<Name>)` MUST invert `Name()`.
+//!
+//! ## Limits
+//!
+//! - Covers only the catalogue vocabulary in this crate; provider
+//!   qualification, native traits and address collection live in `Round.rs`.
+//! - Assertions are value checks on fixed inputs; they do not exhaustively
+//!   enumerate arbitrary strings or digests.
+//! - No test opens a store or performs I/O.
+//!
+//! Because: the catalogue is the contract every provider and assembly resolves
+//! against, so its shape and refusals are pinned at the boundary.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

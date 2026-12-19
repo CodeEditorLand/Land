@@ -1,15 +1,22 @@
 //! # Hosted::Markdown: markdown document composition
 //!
-//! ## What this is
+//! ## Contract
 //!
-//! One owner for markdown text construction: `Heading`, `Paragraph`, `Bullet`
-//! and `CodeBlock` render one block each, and `Document` joins blocks with
-//! blank lines and a final newline. Callers compose blocks from structured
-//! data and prose fragments instead of substituting into a whole template.
+//! - `Heading(<Level>, <Text>) -> String`: renders `#`-prefixed, clamping
+//!   `<Level>` to `1..=6` and trimming `<Text>`.
+//! - `Paragraph(<Text>) -> String`: returns `<Text>` with surrounding
+//!   whitespace trimmed.
+//! - `Bullet(<Items>) -> String`: one `- ` item per entry, trimmed, joined by
+//!   newlines.
+//! - `CodeBlock(<Language>, <Code>) -> String`: a fenced block with trailing
+//!   newlines in `<Code>` trimmed.
+//! - `Document(<Blocks>) -> String`: trims blocks, drops empty ones, joins with
+//!   blank lines and ends with one newline; empty input yields `""`.
 //!
-//! ## What it refuses
+//! ## Limits
 //!
-//! - Nothing: pure string builders.
+//! - Pure string builders: no Markdown parsing, escaping, or validation of
+//!   inline syntax.
 
 /// Renders a `#`-prefixed heading, clamping the level to 1..=6.
 pub fn Heading(Level:usize, Text:&str) -> String {

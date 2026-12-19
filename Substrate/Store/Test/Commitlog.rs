@@ -1,4 +1,22 @@
-//! # Store::Commitlog test: a committed transaction appends one row, a rolled-back one none
+//! # Store::Test::Commitlog: committed writes append a row, rollbacks do not
+//!
+//! ## Contract
+//!
+//! - A committed `HostEntry::Write` MUST append exactly one `Commitlog` row
+//!   with `Seq` 1 and a write-set entry starting with `Host_Entry:1`.
+//! - `Fanout::Changes_Of(<Writes>)` MUST report one change for table
+//!   `Host_Entry` with the added key `Tauri/a`.
+//! - A rolled-back transaction (a failing hook) MUST leave the commitlog length
+//!   unchanged (mechanism: `Result` error from the write).
+//!
+//! ## Limits
+//!
+//! - Covers one table and one failing hook; it does not test sequence numbers
+//!   beyond 1 or concurrent writers.
+//! - Scratch files are removed at the end of each test.
+//!
+//! Because: the commitlog is the append-only record of committed writes, so
+//! rollback must not touch it.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

@@ -1,5 +1,23 @@
-//! Rule and Probe validation, the rule fold to a fixed point, and the store
-//! round-trip.
+//! # Store::Test::Rule: rule and probe validation and the fixed-point rule fold
+//!
+//! ## Contract
+//!
+//! - `Rule::Validate` MUST accept a complete rule and MUST refuse a stale
+//!   digest, unknown kind, wrong arity or empty `All` inputs (mechanism:
+//!   `Result`).
+//! - `Rule::Apply(<Existing>, <Rules>, <Budget>)` MUST derive rails for `All`,
+//!   `Any`, `Not`, `Implies` and `Unless`, MUST be idempotent, and MUST refuse
+//!   an absent input or a cycle exceeding `<Budget>` (mechanism: `Result`).
+//! - `Probe::Validate` MUST accept a complete probe and MUST refuse an empty
+//!   tag (mechanism: `Result`).
+//! - `Rule::Write`/`Read` and `Probe::Write`/`Read` MUST round-trip their rows.
+//!
+//! ## Limits
+//!
+//! - The fold uses a fixed budget of 4 and two seed rails; larger graphs and
+//!   budget boundaries are not covered.
+//! - Refusals are checked for the named rail or phrase, not exact wording
+//!   except where asserted.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

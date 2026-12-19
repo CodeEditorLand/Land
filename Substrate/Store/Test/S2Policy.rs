@@ -1,4 +1,21 @@
-//! S2Policy: validation, rail state lookup and the store round-trip.
+//! # Store::Test::S2Policy: policy validation, rail state lookup and the store round-trip
+//!
+//! ## Contract
+//!
+//! - `S2Policy::Defaults()` MUST return three policies, each `On` at the root
+//!   cell `1000000000000000`, and each MUST pass `S2Policy::Validate`.
+//! - `S2Policy::State_Of(<Rows>, <Rail>)` MUST return `Some(<State>)` for a
+//!   declared rail and `None` for an unknown rail.
+//! - `S2Policy::Write(<At>, <Rows>)` and `S2Policy::Read(<At>)` MUST round-trip
+//!   the default policies.
+//! - Refuses a bad cell key, an unknown state or a stale digest (mechanism:
+//!   `Result` from `S2Policy::Validate`).
+//!
+//! ## Limits
+//!
+//! - Only the three default policies are validated; custom policy sets and rail
+//!   evaluation beyond `State_Of` are not covered.
+//! - The test does not assert exact error text, only refusal.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

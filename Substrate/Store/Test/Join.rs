@@ -1,5 +1,24 @@
-//! Join: the N2 joins over synthetic typed rows (proxy -> schema methods,
-//! route -> command, boundary -> service).
+//! # Store::Test::Join: the N2 joins over synthetic typed rows
+//!
+//! ## Contract
+//!
+//! - `Join::Proxy_Methods(<Proxies>, <Schemas>)` MUST emit one surface per
+//!   matching interface method and skip non-method members.
+//! - `Join::Command_Routes(<Routes>, <Commands>)` MUST join a route to its
+//!   command source and MUST emit no row for a route without a command.
+//! - `Join::S2_From_Surfaces(<Surfaces>)` MUST group invocations into one
+//!   sequence per plane and derive one flow per sequence.
+//! - `Join::Shapes_From_Schemas(<Schemas>)` MUST map an interface with members
+//!   to a `Shape` (arity 1) and an enum to an `Atom` (arity 0).
+//! - `Join::Service_Boundaries(<Boundaries>, <Services>)` MUST emit a row only
+//!   when the named service exists.
+//!
+//! ## Limits
+//!
+//! - All rows are synthetic fixtures; no store is opened, and only the listed
+//!   join pairs are covered.
+//! - The tests assert the specific derived ids and fields, not join ordering
+//!   across multiple inputs.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

@@ -1,7 +1,33 @@
-//! Tests for `Evidential`.
+//! # Evidential::Test::Round: word round-trips, cleaned lines and message rules
 //!
-//! Every word round-trips through `Name`/`Parse`; records render one line with
-//! cleaned fields; the message standard refuses the drift it names.
+//! ## Contract
+//!
+//! - Every `Word` MUST round-trip through `Name()`/`Parse()`.
+//! - `Text(<Word>, <Fields>)` MUST render a tab-separated one-line record with
+//!   cleaned fields; `Nested` MUST prefix a tab; `Refused` MUST render the
+//!   `warn\t<Subject>\t<Word>\t<Detail>` form.
+//! - `Clean(<Text>)` MUST collapse tabs, newlines and carriage returns to
+//!   single spaces; `Join(<Kind>, <Fields>)` MUST join kind and fields with
+//!   tabs.
+//! - `Error_Line(<Id>, <Code>, <Subject>, <Detail>)` MUST render the
+//!   `error\t<Id>\t<Code>\t<Subject>\t<Detail>` form.
+//! - `Message::Check(<Text>)` MUST refuse empty text, multi-line text, a
+//!   trailing period, an uppercase `FATAL:` prefix and `Cannot` phrasing
+//!   (mechanism: `Result`).
+//! - `Message::Code(<Code>)` MUST accept `Land.<Part>.<Part>` and MUST refuse a
+//!   non-`Land` root or an empty segment (mechanism: `Result`).
+//! - `Message::ID(<Id>)` MUST accept lowercase-hyphen identifiers and MUST
+//!   refuse uppercase, underscore or leading-hyphen forms (mechanism:
+//!   `Result`).
+//!
+//! ## Limits
+//!
+//! - Covers only the listed message shapes and sample inputs; arbitrary prose
+//!   is not classified.
+//! - No store, file or network access.
+//!
+//! Because: diagnostic lines and message identifiers are parsed by other
+//! tools, so their spelling rules are enforced at construction.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(

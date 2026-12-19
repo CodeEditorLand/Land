@@ -1,4 +1,25 @@
 //! # Hosted::Test::Code: Rust source rendering, idents and const reading
+//!
+//! ## Contract
+//!
+//! - `Code::Ident(<Name>)` MUST produce an identifier whose `to_string()` is
+//!   `<Name>`.
+//! - `Code::Render(<Tokens>, <Header>)` MUST join the header and the token
+//!   stream with a newline.
+//! - `Code::Pretty(<Tokens>, <Header>)` MUST parse and format the tokens so the
+//!   output contains the header and the formatted item.
+//! - `Code::Const(<Text>, <Name>)` MUST return `Some(<Value>)` for a top-level
+//!   string const and `None` for a non-string const or absent name (mechanism:
+//!   `Option`).
+//!
+//! ## Limits
+//!
+//! - Exercises one const and one token stream; it does not cover `Env_Key` or
+//!   `Env_Keys`.
+//! - The rendered text assertion depends on `prettyplease` output spacing.
+//!
+//! Because: this is the smoke test for the source-rendering helpers other
+//! generators rely on.
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
