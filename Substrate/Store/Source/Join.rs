@@ -334,7 +334,7 @@ pub fn Shapes_From_Schemas(Schemas:&[Schema::Type]) -> Vec<S2Shape::Type> {
 
 			Name:Each.Name.clone(),
 
-			Path:Cell,
+			Path:Cell.clone(),
 
 			Region:Cell.clone(),
 

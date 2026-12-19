@@ -149,7 +149,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Name:String::from("Texted"),
 
-		Path:Root,
+		Path:Root.clone(),
 
 		Region:Root.clone(),
 
