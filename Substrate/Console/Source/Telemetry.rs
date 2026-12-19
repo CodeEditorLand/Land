@@ -7,6 +7,8 @@
 //!   `Set` is the one switch.
 //! - `Identifier()` MUST return a nonzero random 64-bit identifier for span
 //!   ids.
+//! - `Span_Gated(<...>, <Gate>)` MUST emit when `<Gate>` is true or the pipe
+//!   is enabled; `Span` is the enabled-pipe-only form.
 //!
 //! ## Limits
 //!
@@ -367,6 +369,27 @@ pub fn Span(
 
 	Error:Option<&str>,
 ) {
+	Span_Gated(Name, Tier, Start, End, Attributes, Error, false);
+}
+
+/// Emit one span when `Gate` is true or the Console pipe is enabled; the
+/// caller that already evaluated its own gate (e.g. an Element's `Allowed::OTLP`
+/// check) passes `Gate = true` instead of flipping the process-wide switch.
+pub fn Span_Gated(
+	Name:&str,
+
+	Tier:&str,
+
+	Start:u64,
+
+	End:u64,
+
+	Attributes:&[(&str, &str)],
+
+	Error:Option<&str>,
+
+	Gate:bool,
+) {
 	let CaptureWord = match Error {
 		None => Evidential::Word::Pass,
 
@@ -375,7 +398,7 @@ pub fn Span(
 
 	Pulse::Capture(CaptureWord, &[Name, Tier]);
 
-	if !Enabled() {
+	if !(Gate || Enabled()) {
 		return;
 	}
 
