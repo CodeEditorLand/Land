@@ -11,8 +11,8 @@
 //!
 //! ## Limits
 //!
-//! - Digest only: callers compare the hex text; this module does not read
-//!   JSON, normalize line endings or verify a file format.
+//! - Digest only: callers compare the hex text; this module does not read JSON,
+//!   normalize line endings or verify a file format.
 //! - Hashing uses `sha2`; the digest is not keyed or salted.
 
 use std::path::Path;
