@@ -18,7 +18,10 @@ format_code_in_doc_comments = true
 format_generated_files = true
 format_macro_bodies = true
 format_macro_matchers = true
-format_strings = true
+# rustfmt's string formatter corrupts escaped quotes + line continuations
+# (`\"` followed by a wrapped line turns into invalid `\\` tokens), so
+# string literal formatting stays off; literals keep their authored shape.
+format_strings = false
 group_imports = "StdExternalCrate"
 hard_tabs = true
 hex_literal_case = "Upper"

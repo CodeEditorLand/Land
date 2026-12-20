@@ -292,7 +292,7 @@ fn Plain(Text:&str) -> String {
 			},
 
 			'<' => {
-				Out.Text("&lt");
+				Out.Text("&lt;");
 			},
 
 			'|' => {

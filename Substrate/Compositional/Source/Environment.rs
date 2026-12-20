@@ -201,7 +201,9 @@ pub fn Prewarm_Text(
 				}
 
 				match Resolve_Depth(&Name, Depth + 1) {
-					Some(Resolved) => Out.Text(&Resolved),
+					Some(Resolved) => {
+						Out.Text(&Resolved);
+					}
 
 					None => {
 						Out.Char('$');
