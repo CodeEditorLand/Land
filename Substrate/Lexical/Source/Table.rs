@@ -335,7 +335,9 @@ impl Table {
 		);
 
 		Output.Line("");
+
 		Output.Line("");
+
 		Output.Line("Examples:");
 
 		for Each in &self.Shape {

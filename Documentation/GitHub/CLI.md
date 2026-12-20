@@ -5,16 +5,16 @@ tree, PascalCase verbs and flags, one verb enum matched exhaustively by one
 dispatcher. `Element/Maintain` is the canonical implementation; every other
 binary (`Element/*`, `Substrate/Store`, `Container/*`) conforms to it.
 
-This document is the contract for that shape: the files, the spellings, the
-flag vocabulary, the help text and the README tutorial section. Where this
-document and a binary disagree, the binary is a defect.
+This document is the contract for that shape: the files, the spellings, the flag
+vocabulary, the help text and the README tutorial section. Where this document
+and a binary disagree, the binary is a defect.
 
 ---
 
 ## The Tree 📟
 
-One binary owns one `CLI` module beside the crate's entry point. The module
-has four files and the entry point has one job:
+One binary owns one `CLI` module beside the crate's entry point. The module has
+four files and the entry point has one job:
 
 ```
 Configuration/Source/
@@ -29,21 +29,21 @@ Configuration/Source/
 A crate whose binary lives under `Source/` uses `Source/CLI/` instead of
 `Configuration/Source/CLI/`; the file names and responsibilities do not change.
 
-- **`Root.rs`** declares `Struct` with one field: `#[command(subcommand)]
-  Verb: Option<CLI::Verb::Enum>`. The `#[command(...)]` attribute carries
-  `name` (the binary name), `version` (`crate::CLI::Version::Identity`) and
-  `about` (one sentence). It holds no flag fields: flags belong to the verb
-  that reads them.
-- **`Verb.rs`** declares `Enum` with one variant per verb. Every variant
-  carries `#[command(name = "...")]`, every long flag carries
-  `#[arg(long = "...")]`, every value enum variant carries
-  `#[value(name = "...")]`. No `rename_all`, no derived spelling.
+- **`Root.rs`** declares `Struct` with one field:
+  `#[command(subcommand)] Verb: Option<CLI::Verb::Enum>`. The `#[command(...)]`
+  attribute carries `name` (the binary name), `version`
+  (`crate::CLI::Version::Identity`) and `about` (one sentence). It holds no flag
+  fields: flags belong to the verb that reads them.
+- **`Verb.rs`** declares `Enum` with one variant per verb. Every variant carries
+  `#[command(name = "...")]`, every long flag carries `#[arg(long = "...")]`,
+  every value enum variant carries `#[value(name = "...")]`. No `rename_all`, no
+  derived spelling.
 - **`Run.rs`** declares `Fn(Verb: Option<Enum>) -> Type<()>` and matches the
-  enum exhaustively, without a wildcard. A new variant is a compile error
-  until it has a dispatch arm. `Fn` is `async` when the verbs await.
+  enum exhaustively, without a wildcard. A new variant is a compile error until
+  it has a dispatch arm. `Fn` is `async` when the verbs await.
 - **`Version.rs`** declares `Identity`. Where the crate's build script emits
-  `LAND_BUILD_IDENTITY`, `Identity` is `env!("LAND_BUILD_IDENTITY")`;
-  otherwise it is `env!("CARGO_PKG_VERSION")`.
+  `LAND_BUILD_IDENTITY`, `Identity` is `env!("LAND_BUILD_IDENTITY")`; otherwise
+  it is `env!("CARGO_PKG_VERSION")`.
 - **`Main.rs`** parses once and dispatches once:
 
 ```rust
@@ -68,10 +68,10 @@ argument parsing.
 ### The Absent Verb
 
 `Root::Struct` makes the verb optional, so a bare invocation parses to `None`.
-`Run::Fn(None)` either returns `Ok(())` and does nothing (the `Maintain`
-shape), or dispatches the binary's declared default verb. A default verb is
-named in the `Run::Fn` header and has its own variant; it is never inferred
-from flags left at the root.
+`Run::Fn(None)` either returns `Ok(())` and does nothing (the `Maintain` shape),
+or dispatches the binary's declared default verb. A default verb is named in the
+`Run::Fn` header and has its own variant; it is never inferred from flags left
+at the root.
 
 ---
 
@@ -79,8 +79,7 @@ from flags left at the root.
 
 - **Commands, long flags and value-enum variants are PascalCase**, written out
   in explicit `#[command(name = "...")]`, `#[arg(long = "...")]` and
-  `#[value(name = "...")]` attributes. A clap upgrade cannot rename the
-  surface.
+  `#[value(name = "...")]` attributes. A clap upgrade cannot rename the surface.
 - **Acronyms are cased as words**: `VSCode`, `TypeCheck`, `SkipLibCheck`,
   `DryRun`, `Out`, `JSON`. Multi-word names keep every word capitalized:
   `--By-Crate`, `--UseDefineForClassFields`.
@@ -100,87 +99,87 @@ from flags left at the root.
 <Binary> <Verb> [<Operation>] [--Flag <Value>]...
 ```
 
-- **Verb** - a PascalCase subcommand naming what the binary does (`Rest
-  Compile`, `Air Status`, `Store Publish`, `Water Flow`, `Maintain
-  Repository`). One verb per action; nested subcommands are flattened into
-  one level (`Air Config Get` is `Air Config` with a `Get` operation, not a
+- **Verb** - a PascalCase subcommand naming what the binary does
+  (`Rest Compile`, `Air Status`, `Store Publish`, `Water Flow`,
+  `Maintain Repository`). One verb per action; nested subcommands are flattened
+  into one level (`Air Config Get` is `Air Config` with a `Get` operation, not a
   sub-subcommand).
-- **Operation** - the verb's first positional argument when the verb
-  dispatches a closed set of operations: `#[arg(value_enum)] Operation:
-  <Enum>`. It is required when the verb has no default
-  (`Maintain Repository Status`) and optional when it has one, with the
-  default named in the doc comment (`Maintain Policy` -> `Show`). The
-  operation is positional; `--Operation` does not exist.
+- **Operation** - the verb's first positional argument when the verb dispatches
+  a closed set of operations: `#[arg(value_enum)] Operation: <Enum>`. It is
+  required when the verb has no default (`Maintain Repository Status`) and
+  optional when it has one, with the default named in the doc comment
+  (`Maintain Policy` -> `Show`). The operation is positional; `--Operation` does
+  not exist.
 - **Subject** - at most one positional argument beyond the operation, for a
-  required identity the verb names (`Maintain Ignore <Motif>`, `Maintain
-  Promote <Id>`). Every path, store, output, mode, filter and limit is a
-  named flag. No positional paths.
+  required identity the verb names (`Maintain Ignore <Motif>`,
+  `Maintain Promote <Id>`). Every path, store, output, mode, filter and limit is
+  a named flag. No positional paths.
 - **Boolean flags** are `SetTrue` and take no value. Repeatable lists use
   `Vec<String>` with `value_delimiter = ','` where a comma list is natural
-  (`--Only Rust,Prettier`) and a repeated flag where order or structure
-  matters (`--Property KEY=VALUE`).
+  (`--Only Rust,Prettier`) and a repeated flag where order or structure matters
+  (`--Property KEY=VALUE`).
 
 ### Standard Flags
 
-The same name carries the same meaning in every binary. A verb that needs one
-of these uses this spelling, not a synonym.
+The same name carries the same meaning in every binary. A verb that needs one of
+these uses this spelling, not a synonym.
 
-| Flag | Meaning |
-| --- | --- |
-| `--DryRun` | Print the plan and change nothing |
-| `--Check` | Fail when the tree or artefact differs from what would be written |
-| `--Apply` | Perform the change a plan described |
-| `--Out <PATH>` | Where to write the result |
-| `--Path <PATH>` | The input file or directory the verb acts on |
-| `--At <ADDRESS>` | A tree-relative address |
-| `--Root <PATH>` | The tree root the verb resolves against |
-| `--Tree` | Act on the whole tree, not only the current directory or repository |
-| `--Store <PATH>` | The knowledge store path |
-| `--Element <NAME>` | The Element named |
-| `--Kind <KIND>` | Artefact kind: `Tree`, `Pages`, `File`, `Sidecar` |
-| `--Variant <NAME>` | The product variant |
-| `--Name <NAME>` | A name the operation takes (branch, profile, organisation) |
-| `--Verbose` | Print every resolved value |
-| `--Force` | Override a refusal the verb would otherwise make |
-| `--JSON` | Emit machine-readable JSON on standard output |
+| Flag               | Meaning                                                             |
+| ------------------ | ------------------------------------------------------------------- |
+| `--DryRun`         | Print the plan and change nothing                                   |
+| `--Check`          | Fail when the tree or artefact differs from what would be written   |
+| `--Apply`          | Perform the change a plan described                                 |
+| `--Out <PATH>`     | Where to write the result                                           |
+| `--Path <PATH>`    | The input file or directory the verb acts on                        |
+| `--At <ADDRESS>`   | A tree-relative address                                             |
+| `--Root <PATH>`    | The tree root the verb resolves against                             |
+| `--Tree`           | Act on the whole tree, not only the current directory or repository |
+| `--Store <PATH>`   | The knowledge store path                                            |
+| `--Element <NAME>` | The Element named                                                   |
+| `--Kind <KIND>`    | Artefact kind: `Tree`, `Pages`, `File`, `Sidecar`                   |
+| `--Variant <NAME>` | The product variant                                                 |
+| `--Name <NAME>`    | A name the operation takes (branch, profile, organisation)          |
+| `--Verbose`        | Print every resolved value                                          |
+| `--Force`          | Override a refusal the verb would otherwise make                    |
+| `--JSON`           | Emit machine-readable JSON on standard output                       |
 
 ### Value Enums
 
 A closed value set is a `#[derive(ValueEnum)]` enum with one doc comment per
-variant and an explicit `#[value(name = "...")]`. clap renders the variant
-doc comments under `Possible values:`, so the help text and the parser stay
-one definition.
+variant and an explicit `#[value(name = "...")]`. clap renders the variant doc
+comments under `Possible values:`, so the help text and the parser stay one
+definition.
 
 ---
 
 ## Dispatch and Errors ⚠️
 
-- `Run::Fn` returns the crate's error type. `Main.rs` prints
-  `Error: <cause>` to standard error and exits `1`.
+- `Run::Fn` returns the crate's error type. `Main.rs` prints `Error: <cause>` to
+  standard error and exits `1`.
 - **Exit codes**: `0` success; `1` refusal or runtime failure; `2` usage or
   parse error (clap's own exit). `--help` and `--version` exit `0`.
-- A refusal is an error: a verb that prints a problem and exits `0` is a
-  defect, because a script reads the exit status.
-- No panic on user input. A missing required value, an unknown path, an
-  absent record and a failed gate all return an error.
-- A gate verb (`--Check`, `--Verify`, `Selfcheck`) exits non-zero when the
-  gate fails and prints the rows it checked.
+- A refusal is an error: a verb that prints a problem and exits `0` is a defect,
+  because a script reads the exit status.
+- No panic on user input. A missing required value, an unknown path, an absent
+  record and a failed gate all return an error.
+- A gate verb (`--Check`, `--Verify`, `Selfcheck`) exits non-zero when the gate
+  fails and prints the rows it checked.
 
 ---
 
 ## Help and Version ❓
 
-- `about` on `Root::Struct` is one sentence naming the binary and what it
-  owns: `Maintain` - "Land maintenance: the policy, the repositories and the
+- `about` on `Root::Struct` is one sentence naming the binary and what it owns:
+  `Maintain` - "Land maintenance: the policy, the repositories and the
   manifests".
-- Every verb has a one-line doc comment (imperative, naming the object).
-  Every flag has a doc comment. Every value-enum variant has a doc comment.
-  These comments are the help text; there is no second help string, no
-  `USAGE` constant and no hand-written `help` command.
-- `--help`/`-h` and `--version`/`-V` are clap's. `--version` prints the
-  program name and `Version::Identity`.
-- `--help` is the reference. A README example that the parser would refuse is
-  a documentation defect.
+- Every verb has a one-line doc comment (imperative, naming the object). Every
+  flag has a doc comment. Every value-enum variant has a doc comment. These
+  comments are the help text; there is no second help string, no `USAGE`
+  constant and no hand-written `help` command.
+- `--help`/`-h` and `--version`/`-V` are clap's. `--version` prints the program
+  name and `Version::Identity`.
+- `--help` is the reference. A README example that the parser would refuse is a
+  documentation defect.
 
 ---
 
@@ -189,8 +188,8 @@ one definition.
 Every binary's `README.md` carries one `### CLI 📟` section, in the same shape
 and the same order as the verb enum:
 
-- one line per verb, in `CLI::Verb::Enum` order, using the installed binary
-  name or `cargo run -p <Crate> --`:
+- one line per verb, in `CLI::Verb::Enum` order, using the installed binary name
+  or `cargo run -p <Crate> --`:
   `cargo run -p Maintain -- Repository Status --DryRun`;
 - the operation is positional (`Maintain Repository Status`, not
   `--Operation Status`);
@@ -205,11 +204,11 @@ authority; the README is updated in the same change as the parser.
 
 ## Tests 🧪
 
-Every binary's checks live as Rust tests under `Test/` (one `[[test]]` entry
-per suite). There is no ad-hoc shell test or benchmark script in an Element:
-a `run_tests.sh` or `Bench.sh` beside a binary duplicates `cargo test` and
-drifts from the parser. A CLI check is a parse test (`try_parse_from`) or a
-dispatch probe, run by `cargo test`.
+Every binary's checks live as Rust tests under `Test/` (one `[[test]]` entry per
+suite). There is no ad-hoc shell test or benchmark script in an Element: a
+`run_tests.sh` or `Bench.sh` beside a binary duplicates `cargo test` and drifts
+from the parser. A CLI check is a parse test (`try_parse_from`) or a dispatch
+probe, run by `cargo test`.
 
 ---
 
@@ -234,26 +233,26 @@ For each binary, in order:
 
 ## Inventory 🗂️
 
-Every binary under `Element/`, `Substrate/` and `Container/`, with the shape
-it has today and the work it needs. `Maintain` is the reference.
+Every binary under `Element/`, `Substrate/` and `Container/`, with the shape it
+has today and the work it needs. `Maintain` is the reference.
 
-| Binary | Location | Shape today | Work |
-| --- | --- | --- | --- |
-| `Maintain` | `Element/Maintain` | Reference: `CLI/Root`, `CLI/Verb` (62 PascalCase verbs), `CLI/Run`, `CLI/Version`, exhaustive dispatch; `Policy` takes no flags and prints the compiled policy | Conformant; README examples moved to the positional operation spelling; `Policy.json` loading and the `Policy Schema` operation removed (`Policy::Defaults::Fn` replaces `Policy::Load::Fn`) |
-| `Rest` | `Element/Rest` | **Migrated (pilot)**: `CLI/Root`, `CLI/Verb` (10 PascalCase verbs), `CLI/Run` (exhaustive, async), `CLI/Version`; `CLI/Run/*` holds the verb bodies; bare invocation runs `Walk` | Conformant; `prepublishOnly.sh` and README updated; `run_tests.sh` and `Bench.sh` removed (`Test/*.rs` is the test surface) |
-| `Air` | `Element/Air` | **Migrated**: `CLI/Root`, `CLI/Verb` (7 PascalCase verbs; `Config` and `Debug` take a positional operation), `CLI/Run` (`Outcome::Daemon` or `Outcome::Command`), `CLI/Version`; `CLIParser` and the hand-written help screens removed; clap added | Conformant; README and `CLI/Test.rs` updated |
-| `Water` | `Element/Water` | **Migrated**: `CLI/Root`, `CLI/Verb` (21 PascalCase verbs), `CLI/Run` (exhaustive, `Result<(), String>`), `CLI/Version`; `CLI/Run/{Drain,VSCode}.rs` hold the two helpers; all paths and options are named flags | Conformant; README, Mountain comments and `Test/CLI.rs` updated |
-| `Water` `Extension` | `Element/Water/Extension` | Hand-rolled positional `<water-dir> <out-dir> [schema.json] [--policy]` | Derive tree, named flags |
-| `Water` `ExampleRecord` | `Element/Water/Example/Record` | Hand-rolled positional root | Derive tree, named `--Root` |
-| `Water` `ExamplePassthrough` | `Element/Water/Example/Passthrough` | Hand-rolled positional root | Derive tree, named `--Root` |
-| `Grove` | `Element/Grove` | clap derive (`Configuration/Source/Main.rs`), lowercase modes, snake_case flags, global `-v` and `--log-format` | `CLI/Root`, `CLI/Verb`, `CLI/Run`; PascalCase modes and flags; per-verb flags |
-| `DescriptorMain` | `Element/Vine` | Hand-rolled positional `<OutPath>` | Derive tree, `--Out` |
-| `Feature` | `Element/Maintain/Intake` | Hand-rolled positional | Derive tree, named flags |
-| `SideCar` | `Element/SideCar` | No arguments; delegates to `Download` | Root/Verb/Run with the default verb, or an explicit `Vendor` verb |
-| `Download` | `Element/SideCar` | No arguments | Same surface as `SideCar` |
-| `SideCarServe` | `Element/SideCar` | Hand-rolled `--tree`, `--node`, `--port` | Derive tree, PascalCase flags, `--Port` default |
-| `Mountain` | `Element/Mountain` | Hand-rolled GUI arguments (`-F`/`--folder`, positional folder, `.code-workspace`, `-h`/`-V`, `USAGE` constant) | Derive tree for `Open`/`Folder`/`Workspace`; keep the launch path intact; clap help |
-| `ObservationMain` | `Element/Mountain/Lower` | Hand-rolled positional `<MountainRoot> <OutPath>` | Derive tree, named flags |
-| `ConsoleViewer` | `Container/ConsoleViewer` | Server; no arguments | Root/Verb/Run with no verb or a `Serve` verb; clap help |
-| `Bundle` | `Container/ConsoleViewer` | Hand-rolled positional `<binary> <assets dir>` | Derive tree, named flags |
-| `store` | `Substrate/Store` | Hand-rolled `match` over ~47 lowercase subcommands, all positional | `CLI/Root`, `CLI/Verb`, `CLI/Run`; PascalCase verbs; operations positional, paths and options named flags |
+| Binary                       | Location                            | Shape today                                                                                                                                                                                                                                        | Work                                                                                                                                                                                         |
+| ---------------------------- | ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Maintain`                   | `Element/Maintain`                  | Reference: `CLI/Root`, `CLI/Verb` (62 PascalCase verbs), `CLI/Run`, `CLI/Version`, exhaustive dispatch; `Policy` takes no flags and prints the compiled policy                                                                                     | Conformant; README examples moved to the positional operation spelling; `Policy.json` loading and the `Policy Schema` operation removed (`Policy::Defaults::Fn` replaces `Policy::Load::Fn`) |
+| `Rest`                       | `Element/Rest`                      | **Migrated (pilot)**: `CLI/Root`, `CLI/Verb` (10 PascalCase verbs), `CLI/Run` (exhaustive, async), `CLI/Version`; `CLI/Run/*` holds the verb bodies; bare invocation runs `Walk`                                                                   | Conformant; `prepublishOnly.sh` and README updated; `run_tests.sh` and `Bench.sh` removed (`Test/*.rs` is the test surface)                                                                  |
+| `Air`                        | `Element/Air`                       | **Migrated**: `CLI/Root`, `CLI/Verb` (7 PascalCase verbs; `Config` and `Debug` take a positional operation), `CLI/Run` (`Outcome::Daemon` or `Outcome::Command`), `CLI/Version`; `CLIParser` and the hand-written help screens removed; clap added | Conformant; README and `CLI/Test.rs` updated                                                                                                                                                 |
+| `Water`                      | `Element/Water`                     | **Migrated**: `CLI/Root`, `CLI/Verb` (21 PascalCase verbs), `CLI/Run` (exhaustive, `Result<(), String>`), `CLI/Version`; `CLI/Run/{Drain,VSCode}.rs` hold the two helpers; all paths and options are named flags                                   | Conformant; README, Mountain comments and `Test/CLI.rs` updated                                                                                                                              |
+| `Water` `Extension`          | `Element/Water/Extension`           | Hand-rolled positional `<water-dir> <out-dir> [schema.json] [--policy]`                                                                                                                                                                            | Derive tree, named flags                                                                                                                                                                     |
+| `Water` `ExampleRecord`      | `Element/Water/Example/Record`      | Hand-rolled positional root                                                                                                                                                                                                                        | Derive tree, named `--Root`                                                                                                                                                                  |
+| `Water` `ExamplePassthrough` | `Element/Water/Example/Passthrough` | Hand-rolled positional root                                                                                                                                                                                                                        | Derive tree, named `--Root`                                                                                                                                                                  |
+| `Grove`                      | `Element/Grove`                     | clap derive (`Configuration/Source/Main.rs`), lowercase modes, snake_case flags, global `-v` and `--log-format`                                                                                                                                    | `CLI/Root`, `CLI/Verb`, `CLI/Run`; PascalCase modes and flags; per-verb flags                                                                                                                |
+| `DescriptorMain`             | `Element/Vine`                      | Hand-rolled positional `<OutPath>`                                                                                                                                                                                                                 | Derive tree, `--Out`                                                                                                                                                                         |
+| `Feature`                    | `Element/Maintain/Intake`           | Hand-rolled positional                                                                                                                                                                                                                             | Derive tree, named flags                                                                                                                                                                     |
+| `SideCar`                    | `Element/SideCar`                   | No arguments; delegates to `Download`                                                                                                                                                                                                              | Root/Verb/Run with the default verb, or an explicit `Vendor` verb                                                                                                                            |
+| `Download`                   | `Element/SideCar`                   | No arguments                                                                                                                                                                                                                                       | Same surface as `SideCar`                                                                                                                                                                    |
+| `SideCarServe`               | `Element/SideCar`                   | Hand-rolled `--tree`, `--node`, `--port`                                                                                                                                                                                                           | Derive tree, PascalCase flags, `--Port` default                                                                                                                                              |
+| `Mountain`                   | `Element/Mountain`                  | Hand-rolled GUI arguments (`-F`/`--folder`, positional folder, `.code-workspace`, `-h`/`-V`, `USAGE` constant)                                                                                                                                     | Derive tree for `Open`/`Folder`/`Workspace`; keep the launch path intact; clap help                                                                                                          |
+| `ObservationMain`            | `Element/Mountain/Lower`            | Hand-rolled positional `<MountainRoot> <OutPath>`                                                                                                                                                                                                  | Derive tree, named flags                                                                                                                                                                     |
+| `ConsoleViewer`              | `Container/ConsoleViewer`           | Server; no arguments                                                                                                                                                                                                                               | Root/Verb/Run with no verb or a `Serve` verb; clap help                                                                                                                                      |
+| `Bundle`                     | `Container/ConsoleViewer`           | Hand-rolled positional `<binary> <assets dir>`                                                                                                                                                                                                     | Derive tree, named flags                                                                                                                                                                     |
+| `store`                      | `Substrate/Store`                   | Hand-rolled `match` over ~47 lowercase subcommands, all positional                                                                                                                                                                                 | `CLI/Root`, `CLI/Verb`, `CLI/Run`; PascalCase verbs; operations positional, paths and options named flags                                                                                    |

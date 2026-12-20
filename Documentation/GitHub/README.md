@@ -68,7 +68,7 @@ profiles.
 | [`BuildMatrix.md`](BuildMatrix.md)                   | 210+  | Build variant profiles, per-Element build system mapping, environment variable reference                                          |
 | [`EnvironmentVariables.md`](EnvironmentVariables.md) | 650+  | Complete env var catalog, multi-file .env system, tier-gating reference                                                           |
 | [`BuildPipeline.md`](BuildPipeline.md)               | 530+  | Build stages, env propagation to each Element, profile system, artifact layout, Output transforms, Worker build, SideCar binaries |
-| [`CLI.md`](CLI.md)                                   | 190+  | One parser tree, PascalCase verbs and flags, standard flag vocabulary, help and README tutorial shape, migration inventory      |
+| [`CLI.md`](CLI.md)                                   | 190+  | One parser tree, PascalCase verbs and flags, standard flag vocabulary, help and README tutorial shape, migration inventory        |
 
 ---
 

@@ -493,6 +493,7 @@ pub fn Settlement_Template(
 	}
 
 	Text.Line("	],");
+
 	Text.Line("}");
 
 	Ok(Text.Finish())

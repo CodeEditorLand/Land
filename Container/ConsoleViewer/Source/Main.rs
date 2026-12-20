@@ -1520,8 +1520,8 @@ async fn Span_Attr_View(cx:&Cx, Span:SpanAttr) -> Result<impl View> {
 				<span aria-hidden="true" class="material-symbols-outlined text-light-on-surface-variant text-title-md group-open:rotate-180 transition-transform duration-surface-enter">"expand_more"</span>
 			</summary>
 			<div class="mt-gutter-sm pt-gutter-sm flex flex-col gap-gutter-xs">
-				for Attr in Span.Attrs {
-					<div class=(if Attr.IsErrorKey { "font-mono text-mono-sm text-light-on-surface" } else { "font-mono text-mono-sm text-light-on-surface-variant" })>(Attr.Key) ": " (Attr.Value)</div>
+				for attr in Span.Attrs {
+					<div class=(class!("font-mono text-mono-sm", "text-light-on-surface" if attr.IsErrorKey, "text-light-on-surface-variant" if !attr.IsErrorKey))>(attr.Key) ": " (attr.Value)</div>
 				}
 			</div>
 		</details>

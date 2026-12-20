@@ -1105,10 +1105,7 @@ impl Cell {
 		}
 
 		for Attribute in &self.Attributes {
-			Text.Line(&format!(
-				"attr	{}	{}",
-				Attribute.Name, Attribute.Value
-			));
+			Text.Line(&format!("attr	{}	{}", Attribute.Name, Attribute.Value));
 		}
 
 		Text.Line(&format!("body	{}", self.Body));
