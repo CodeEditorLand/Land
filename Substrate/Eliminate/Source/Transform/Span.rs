@@ -158,6 +158,12 @@ fn LineColToByte(Source:&str, Line:usize, Col:usize) -> Option<usize> {
 
 		let Character = Source[ByteOffset..].chars().next()?;
 
+		match Character == '\n' {
+			true => return None,
+
+			false => {},
+		}
+
 		ByteOffset += Character.len_utf8();
 	}
 

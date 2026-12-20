@@ -26,6 +26,23 @@
 
 use crate::{Language, Options, Result, TypeScript};
 
+/// Ensure a Rust parse failure names the file even when the transform left
+/// the path empty.
+fn Stamp(
+	FilePath:&str,
+	Result:Result::Type<Option<String>>,
+) -> Result::Type<Option<String>> {
+	Result.map_err(|Each| match Each {
+		crate::Error::Enum::Parse { Source, .. } => crate::Error::Enum::Parse {
+			Path:FilePath.to_string(),
+
+			Source,
+		},
+
+		Other => Other,
+	})
+}
+
 /// Inline the text by the file extension it will be written with.
 ///
 /// # Errors
@@ -41,7 +58,10 @@ pub fn Fn(
 ) -> Result::Type<Option<String>> {
 	match Language::Of(std::path::Path::new(FilePath)) {
 		Some(Language::Enum::Rust) => {
-			crate::Transform::Preserve::Fn(Source, Options)
+			Stamp(
+				FilePath,
+				crate::Transform::Preserve::Fn(Source, Options),
+			)
 		},
 
 		Some(
@@ -75,7 +95,10 @@ pub fn Checked(
 ) -> Result::Type<Option<String>> {
 	match Language::Of(std::path::Path::new(FilePath)) {
 		Some(Language::Enum::Rust) => {
-			crate::Transform::Preserve::Fn(Source, Options)
+			Stamp(
+				FilePath,
+				crate::Transform::Preserve::Fn(Source, Options),
+			)
 		},
 
 		Some(

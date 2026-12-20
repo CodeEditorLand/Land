@@ -47,6 +47,8 @@ pub fn Fn(Source:&str, Edits:&[Struct]) -> Option<String> {
 
 	let mut Cursor = 0usize;
 
+	let mut LastStart:Option<usize> = None;
+
 	for Each in &Sorted {
 		match Each.Start > Each.End || Each.End > Bytes.len() {
 			true => return None,
@@ -62,11 +64,13 @@ pub fn Fn(Source:&str, Edits:&[Struct]) -> Option<String> {
 			false => return None,
 		}
 
-		match Each.Start < Cursor {
+		match Each.Start < Cursor || LastStart == Some(Each.Start) {
 			true => return None,
 
 			false => {},
 		}
+
+		LastStart = Some(Each.Start);
 
 		match Source.get(Each.Start..Each.End) {
 			Some(Found) if Found == Each.Expected.as_str() => {},
