@@ -27,7 +27,10 @@ pub fn Split(Surface:&str) -> Option<(String, Option<String>)> {
 
 	let (Shape, Method) = match Rest.split_once('/') {
 		Some((Shape, Method)) => {
-			if !Method.starts_with('$') || Method.len() < 2 {
+			if !Method.starts_with('$')
+				|| Method.len() < 2
+				|| Method.contains('/')
+			{
 				return None;
 			}
 

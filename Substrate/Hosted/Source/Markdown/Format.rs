@@ -683,7 +683,11 @@ fn Render(Node:&Node, Depth:usize) -> Vec<String> {
 			);
 
 			match Stripped.is_empty() {
-				true => Lines.push(Open),
+				true => {
+					Lines.push(Open);
+
+					Lines.push(format!("{}</{}>", Indent, Node.Name));
+				},
 
 				false => {
 					Lines.push(Open);

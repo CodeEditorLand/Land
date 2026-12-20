@@ -48,3 +48,7 @@ path = "Test/Markdown.rs"
 [[test]]
 name = "TS"
 path = "Test/TS.rs"
+
+[[test]]
+name = "Behavior"
+path = "Test/Behavior.rs"

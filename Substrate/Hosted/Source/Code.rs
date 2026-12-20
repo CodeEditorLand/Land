@@ -70,16 +70,14 @@ pub fn Env_Key(Key:&str, Prefixes:&[&str]) -> bool {
 		if let Some(Tail) = Key.strip_prefix(Prefix) {
 			let mut Chars = Tail.chars();
 
-			return match Chars.next() {
-				Some(First) => {
-					(First.is_ascii_uppercase() || First.is_ascii_digit())
-						&& Chars.all(|Each| {
-							Each.is_ascii_alphanumeric() || Each == '_'
-						})
-				},
-
-				None => false,
-			};
+			if let Some(First) = Chars.next() {
+				if (First.is_ascii_uppercase() || First.is_ascii_digit())
+					&& Chars
+						.all(|Each| Each.is_ascii_alphanumeric() || Each == '_')
+				{
+					return true;
+				}
+			}
 		}
 	}
 

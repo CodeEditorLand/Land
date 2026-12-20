@@ -63,7 +63,9 @@ pub fn Row(Cells:&[String], Widths:&[usize]) -> String {
 	let mut Parts:Vec<String> = vec![String::from("|")];
 
 	for (Index, Cell) in Cells.iter().enumerate() {
-		let Fill = Widths[Index].saturating_sub(Cell.chars().count());
+		let Width = Widths.get(Index).copied().unwrap_or(0);
+
+		let Fill = Width.saturating_sub(Cell.chars().count());
 
 		Parts.push(format!(" {Cell}{} |", " ".repeat(Fill)));
 	}
@@ -76,7 +78,7 @@ pub fn Rule(Aligns:&[Align], Widths:&[usize]) -> String {
 	let mut Parts:Vec<String> = vec![String::from("|")];
 
 	for (Index, Each) in Aligns.iter().enumerate() {
-		let Wide = Widths[Index].max(3);
+		let Wide = Widths.get(Index).copied().unwrap_or(0).max(3);
 
 		let Dashes = match Each {
 			Align::Plain => "-".repeat(Wide),

@@ -66,7 +66,12 @@ pub fn Splice(
 	let mut Last = 0usize;
 
 	for (Start, End, _) in Edits {
-		match *Start < Last || *End < *Start || *End > Source.len() {
+		match *Start < Last
+			|| *End < *Start
+			|| *End > Source.len()
+			|| !Source.is_char_boundary(*Start)
+			|| !Source.is_char_boundary(*End)
+		{
 			true => return Err("overlapping or out-of-range edit".to_string()),
 
 			false => {},
