@@ -827,7 +827,7 @@ fn Select(Arguments:&[String]) {
 	let _ = crate::Rail::Write_Touches(Store, &Touches);
 
 	println!(
-		"select\t{} · {} rail(s), {} touch(es)",
+		"select\t{} \ {} rail(s), {} touch(es)",
 		Arguments[2],
 		Rails.len(),
 		Touches.len()
