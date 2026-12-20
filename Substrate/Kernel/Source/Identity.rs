@@ -33,15 +33,7 @@ use sha2::Digest as _;
 pub type Digest = String;
 
 /// One byte slice as lowercase hex.
-pub fn Hex(Bytes:&[u8]) -> String {
-	let mut Out = String::with_capacity(Bytes.len() * 2);
-
-	for Byte in Bytes {
-		Out.push_str(&format!("{Byte:02x}"));
-	}
-
-	Out
-}
+pub fn Hex(Bytes:&[u8]) -> String { Hosted::Hex::Fn(Bytes) }
 
 /// SHA-256 of UTF-8 text as lowercase hex.
 pub fn Digest_Of(Text:&str) -> Digest {
@@ -79,13 +71,7 @@ pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> Digest {
 
 	let Bytes = Hasher.finalize();
 
-	let mut Out = String::with_capacity(Bytes.len() * 2);
-
-	for Byte in Bytes {
-		Out.push_str(&format!("{Byte:02x}"));
-	}
-
-	Out
+	Hosted::Hex::Fn(&Bytes)
 }
 
 /// The single item whose id matches, `None` when empty, or a refusal naming

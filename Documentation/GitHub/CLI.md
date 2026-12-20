@@ -232,7 +232,7 @@ it has today and the work it needs. `Maintain` is the reference.
 | `Maintain` | `Element/Maintain` | Reference: `CLI/Root`, `CLI/Verb` (62 PascalCase verbs), `CLI/Run`, `CLI/Version`, exhaustive dispatch | Conformant; README examples moved to the positional operation spelling |
 | `Rest` | `Element/Rest` | **Migrated (pilot)**: `CLI/Root`, `CLI/Verb` (10 PascalCase verbs), `CLI/Run` (exhaustive, async), `CLI/Version`; `CLI/Run/*` holds the verb bodies; bare invocation runs `Walk` | Conformant; `run_tests.sh`, `prepublishOnly.sh` and README updated |
 | `Air` | `Element/Air` | Hand-rolled parser (`CLI/CLIParser.rs`), lowercase commands with nested `config`/`debug`, custom help strings | Derive tree, PascalCase verbs and flags, flattened operations, clap help |
-| `Water` | `Element/Water` | clap derive (`Configuration/Source/Binary.rs`), lowercase/mixed verbs, positional paths, snake flags (`--max-passes`) | `CLI/Root`, `CLI/Verb`, `CLI/Run`; PascalCase verbs and flags; named path flags; README |
+| `Water` | `Element/Water` | **Migrated**: `CLI/Root`, `CLI/Verb` (21 PascalCase verbs), `CLI/Run` (exhaustive, `Result<(), String>`), `CLI/Version`; `CLI/Run/{Drain,VSCode}.rs` hold the two helpers; all paths and options are named flags | Conformant; README, Mountain comments and `Test/CLI.rs` updated |
 | `Water` `Extension` | `Element/Water/Extension` | Hand-rolled positional `<water-dir> <out-dir> [schema.json] [--policy]` | Derive tree, named flags |
 | `Water` `ExampleRecord` | `Element/Water/Example/Record` | Hand-rolled positional root | Derive tree, named `--Root` |
 | `Water` `ExamplePassthrough` | `Element/Water/Example/Passthrough` | Hand-rolled positional root | Derive tree, named `--Root` |

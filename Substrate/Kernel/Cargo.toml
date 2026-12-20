@@ -12,6 +12,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 Evidential = { workspace = true }
+Hosted = { workspace = true }
 sha2 = { workspace = true }
 
 [[test]]

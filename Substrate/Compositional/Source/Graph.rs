@@ -1091,11 +1091,13 @@ impl Cell {
 
 	/// The cell's canonical description that the digest covers.
 	pub fn Text(&self) -> String {
-		let mut Text = format!("cell\t{}\n", self.Id);
+		let mut Text = Hosted::Text::Builder::New();
+
+		Text.Line(&format!("cell	{}", self.Id));
 
 		for Port in &self.Ports {
-			Text.push_str(&format!(
-				"port\t{}\t{}\t{}\n",
+			Text.Line(&format!(
+				"port	{}	{}	{}",
 				Port.Name,
 				Port.Direction.Name(),
 				Port.Kind.Name()
@@ -1103,17 +1105,17 @@ impl Cell {
 		}
 
 		for Attribute in &self.Attributes {
-			Text.push_str(&format!(
-				"attr\t{}\t{}\n",
+			Text.Line(&format!(
+				"attr	{}	{}",
 				Attribute.Name, Attribute.Value
 			));
 		}
 
-		Text.push_str(&format!("body\t{}\n", self.Body));
+		Text.Line(&format!("body	{}", self.Body));
 
-		Text.push_str(&format!("bitstream\t{}\n", self.Bitstream));
+		Text.Line(&format!("bitstream	{}", self.Bitstream));
 
-		Text
+		Text.Finish()
 	}
 
 	/// Parse a cell from its canonical description.
@@ -1178,25 +1180,17 @@ impl Cell {
 
 /// Canonical text for a sorted graph.
 fn Canonical(Nodes:&[Node], Connections:&[Connection]) -> String {
-	let mut Text = String::new();
+	let mut Text = Hosted::Text::Builder::New();
 
 	for Node in Nodes {
-		Text.push_str("node\t");
-
-		Text.push_str(&Node.Key());
-
-		Text.push('\n');
+		Text.Line(&format!("node	{}", Node.Key()));
 	}
 
 	for Connection in Connections {
-		Text.push_str("edge\t");
-
-		Text.push_str(&Connection.Key());
-
-		Text.push('\n');
+		Text.Line(&format!("edge	{}", Connection.Key()));
 	}
 
-	Text
+	Text.Finish()
 }
 
 /// SHA-256 of canonical text as lowercase hex.

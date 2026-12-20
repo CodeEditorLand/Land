@@ -465,34 +465,35 @@ pub fn Settlement_Template(
 
 	let Digest = Store::Model::Digest_Of(&List);
 
-	let mut Text = String::new();
+	let mut Text = Hosted::Text::Builder::New();
 
-	Text.push_str(&Store::Emit::Table_Header(
+	Text.Text(&Store::Emit::Table_Header(
 		"Settlement",
 		"(&str, usize, &str)",
 		"None",
 	));
 
-	Text.push_str("Table! {\n");
+	Text.Line("Table! {");
 
-	Text.push_str("	Table = Settlement,\n");
+	Text.Line("	Table = Settlement,");
 
-	Text.push_str("	Tuple = (&str, usize, &str),\n");
+	Text.Line("	Tuple = (&str, usize, &str),");
 
-	Text.push_str(&format!("	Digest = {:?},\n", Digest));
+	Text.Line(&format!("	Digest = {:?},", Digest));
 
-	Text.push_str("	Lookup = None,\n");
+	Text.Line("	Lookup = None,");
 
-	Text.push_str("	Rows = [\n");
+	Text.Line("	Rows = [");
 
 	for (File, Count, Each_Digest) in Files {
-		Text.push_str(&format!(
-			"		({:?}, {}usize, {:?}),\n",
+		Text.Line(&format!(
+			"		({:?}, {}usize, {:?}),",
 			File, Count, Each_Digest
 		));
 	}
 
-	Text.push_str("	],\n}\n");
+	Text.Line("	],");
+	Text.Line("}");
 
-	Ok(Text)
+	Ok(Text.Finish())
 }

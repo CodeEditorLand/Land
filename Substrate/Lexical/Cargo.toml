@@ -12,6 +12,7 @@ path = "Source/Library.rs"
 
 [dependencies]
 proc-macro2 = { workspace = true }
+Hosted = { workspace = true }
 
 [[test]]
 name = "Token"

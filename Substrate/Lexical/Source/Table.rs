@@ -290,25 +290,30 @@ impl Table {
 
 	/// Render the lexicon reference table.
 	pub fn Reference(&self) -> String {
-		let mut Output = String::new();
-
-		Output.push_str("| ID | Lexeme | Parameter | Composition |\n");
-
-		Output.push_str("| ---: | --- | --- | --- |\n");
+		let mut Table = Hosted::Markdown::Table::New(&[
+			"ID",
+			"Lexeme",
+			"Parameter",
+			"Composition",
+		])
+		.Align(&["---:", "---", "---", "---"]);
 
 		for Each in &self.Shape {
-			Output.push_str(&format!(
-				"| {} | `{}` | `{}` | `{}` |\n",
-				Each.ID,
-				Each.Name,
-				Each.Parameter.join(", "),
-				Each.Composition
-			));
+			Table = Table.Row(&[
+				Each.ID.to_string(),
+				format!("`{}`", Each.Name),
+				format!("`{}`", Each.Parameter.join(", ")),
+				format!("`{}`", Each.Composition),
+			]);
 		}
 
-		Output.push_str("\nAtom: ");
+		let mut Output = Hosted::Text::Builder::New();
 
-		Output.push_str(
+		Output.Text(&Table.Text());
+
+		Output.Text("\nAtom: ");
+
+		Output.Text(
 			&self
 				.Atom
 				.iter()
@@ -329,16 +334,18 @@ impl Table {
 				.join(", "),
 		);
 
-		Output.push_str("\n\nExamples:\n");
+		Output.Line("");
+		Output.Line("");
+		Output.Line("Examples:");
 
 		for Each in &self.Shape {
-			Output.push_str(&format!(
-				"- `T!({}({}))`\n",
+			Output.Line(&format!(
+				"- `T!({}({}))`",
 				Each.Name,
 				Each.Parameter.join(", ")
 			));
 		}
 
-		Output
+		Output.Finish()
 	}
 }

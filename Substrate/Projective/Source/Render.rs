@@ -15,10 +15,9 @@
 //!   owners.
 //! - No file I/O here; `File::Write`/`Gate` own that.
 
+use Hosted::Hex::Fn as Hex;
 use sha2::Digest as _;
 use Tabular::Descriptor::Descriptor;
-
-use crate::File::Hex;
 
 /// Render one family's rows as a table using the family's field list and title.
 pub fn Family(
@@ -89,9 +88,7 @@ pub fn Render_Cells(
 
 	Rows:&[Vec<Cell>],
 ) -> String {
-	let mut Body = String::new();
-
-	Body.push_str(&format!("| {} |\n", Headers.join(" | ")));
+	let mut Table = Hosted::Markdown::Table::New(Headers);
 
 	// A column whose cells are all numbers is right-aligned; every other
 	// column is left-aligned. GitHub reads the alignment from the separator.
@@ -127,7 +124,7 @@ pub fn Render_Cells(
 		})
 		.collect();
 
-	Body.push_str(&format!("|{}|\n", Align.join("|")));
+	Table = Table.Align(&Align);
 
 	for Row in Rows {
 		let Cells:Vec<String> = Row
@@ -178,7 +175,10 @@ pub fn Render_Cells(
 
 							let Escaped = Line.replace('|', "\\|");
 
-							format!("{Pad}{}", Code(&Escaped))
+							format!(
+								"{Pad}{}",
+								Hosted::Markdown::Inline_Code(&Escaped)
+							)
 						})
 						.collect::<Vec<_>>()
 						.join("<br>");
@@ -200,7 +200,7 @@ pub fn Render_Cells(
 					true => {
 						Escaped
 							.split("<br>")
-							.map(Code)
+							.map(Hosted::Markdown::Inline_Code)
 							.collect::<Vec<_>>()
 							.join("<br>")
 					},
@@ -210,15 +210,29 @@ pub fn Render_Cells(
 			})
 			.collect();
 
-		Body.push_str(&format!("| {} |\n", Cells.join(" | ")));
+		Table = Table.Row(&Cells);
 	}
+
+	let Body = Table.Text();
 
 	let Digest = Hex(&sha2::Sha256::digest(Body.as_bytes()));
 
-	format!(
-		"<!-- {Mark} -->\n\n# {Element} - {Title}\n\nrevision: \
-		 `{Revision}`\ndigest: `{Digest}`\n\n{Body}"
-	)
+	let mut Out = Hosted::Text::Builder::New();
+
+	Out.Text("<!-- ")
+		.Text(Mark)
+		.Text(" -->\n\n# ")
+		.Text(Element)
+		.Text(" - ")
+		.Text(Title)
+		.Text("\n\nrevision: `")
+		.Text(Revision)
+		.Text("`\ndigest: `")
+		.Text(&Digest)
+		.Text("`\n\n")
+		.Text(&Body);
+
+	Out.Finish()
 }
 
 /// The text of one cell before rendering.
@@ -233,7 +247,7 @@ fn Cell_Text(Cell:&Cell) -> &str {
 /// reference is neutralised, Markdown inline punctuation is backslash-escaped,
 /// and `|` is escaped for the table cell boundary. Bare `&&` stays readable.
 fn Plain(Text:&str) -> String {
-	let mut Out = String::new();
+	let mut Out = Hosted::Text::Builder::New();
 
 	let mut Chars = Text.chars().peekable();
 
@@ -271,29 +285,29 @@ fn Plain(Text:&str) -> String {
 				};
 
 				if Entity {
-					Out.push_str("&amp;");
+					Out.Text("&amp;");
 				} else {
-					Out.push('&');
+					Out.Char('&');
 				}
 			},
 
-			'<' => Out.push_str("&lt;"),
+			'<' => Out.Text("&lt;"),
 
-			'|' => Out.push_str("\\|"),
+			'|' => Out.Text("\\|"),
 
-			'\\' => Out.push_str("\\\\"),
+			'\\' => Out.Text("\\\\"),
 
 			'*' | '`' | '~' => {
-				Out.push('\\');
+				Out.Char('\\');
 
-				Out.push(Each);
+				Out.Char(Each);
 			},
 
-			_ => Out.push(Each),
+			_ => Out.Char(Each),
 		}
 	}
 
-	Out
+	Out.Finish()
 }
 
 /// Break one `When` expression into `(level, text)` lines: after each `(` the
@@ -450,35 +464,6 @@ fn Is_Code(Text:&str) -> bool {
 			.all(|Each| Each.is_ascii_digit() || Each == '.' || Each == '-')
 }
 
-/// Render one cell segment as inline code, choosing a backtick delimiter
-/// longer than any backtick run inside the text so the span cannot close
-/// early (CommonMark strips one space of padding).
-fn Code(Text:&str) -> String {
-	let mut Longest = 0usize;
-
-	let mut Run = 0usize;
-
-	for Each in Text.chars() {
-		if Each == '`' {
-			Run += 1;
-
-			Longest = Longest.max(Run);
-		} else {
-			Run = 0;
-		}
-	}
-
-	let Delimiter = "`".repeat(Longest + 1);
-
-	let Pad = match Text.starts_with('`') || Text.ends_with('`') {
-		true => " ",
-
-		false => "",
-	};
-
-	format!("{Delimiter}{Pad}{Text}{Pad}{Delimiter}")
-}
-
 /// One column of a projection: the header and a template with `{Field}`
 /// placeholders.
 pub struct Column<'a> {
@@ -528,21 +513,21 @@ pub fn Table(Plan:&Plan, Revision:&str, Rows:&[serde_json::Value]) -> String {
 /// Substitute `{Field}` placeholders from one record value; a missing or null
 /// field is `-`. A substituted JSON array or object makes the cell code.
 fn Fill(Template:&str, Row:&serde_json::Value) -> Cell {
-	let mut Out = String::new();
+	let mut Out = Hosted::Text::Builder::New();
 
 	let mut Code = false;
 
 	let mut Rest = Template;
 
 	while let Some(Open) = Rest.find('{') {
-		Out.push_str(&Rest[..Open]);
+		Out.Text(&Rest[..Open]);
 
 		let After = &Rest[Open + 1..];
 
 		let Close = S!(Let_Some(After.find('}'), Close, {
-			Out.push_str(&Rest[Open..]);
+			Out.Text(&Rest[Open..]);
 
-			return Cell::Auto(Out);
+			return Cell::Auto(Out.Finish());
 		}));
 
 		let Field = &After[..Close];
@@ -555,17 +540,17 @@ fn Fill(Template:&str, Row:&serde_json::Value) -> Cell {
 			Code = true;
 		}
 
-		Out.push_str(&Value_Of(Row, Field));
+		Out.Text(&Value_Of(Row, Field));
 
 		Rest = &After[Close + 1..];
 	}
 
-	Out.push_str(Rest);
+	Out.Text(Rest);
 
 	match Code {
-		true => Cell::Code(Out),
+		true => Cell::Code(Out.Finish()),
 
-		false => Cell::Auto(Out),
+		false => Cell::Auto(Out.Finish()),
 	}
 }
 
