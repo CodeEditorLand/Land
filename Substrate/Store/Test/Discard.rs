@@ -5,9 +5,9 @@
 //! - `Discard::Ack(Reason)` MUST answer `null` and carry its reason text.
 //! - `Discard::Unhandled` and `Discard::Routed(None, ...)` MUST return an
 //!   error, never `null`.
-//! - `Discard::Scan_Source` MUST count raw `Ok(Value::Null)` / `Ok(json!(null))`
-//!   expressions as `Silent` and `Discard::Ack` calls as `Typed`, ignoring
-//!   comments and refusing malformed Rust source.
+//! - `Discard::Scan_Source` MUST count raw `Ok(Value::Null)` /
+//!   `Ok(json!(null))` expressions as `Silent` and `Discard::Ack` calls as
+//!   `Typed`, ignoring comments and refusing malformed Rust source.
 //!
 //! ## Limits
 //!
@@ -62,10 +62,7 @@ fn scan_counts_silent_nulls_and_typed_acks() {
 
 	let Macro = r#"macro_rules! M { () => { Ok(Value::Null) }; }"#;
 
-	assert_eq!(
-		Discard::Scan_Source(Macro).expect("macro scan").Silent,
-		1
-	);
+	assert_eq!(Discard::Scan_Source(Macro).expect("macro scan").Silent, 1);
 
 	assert!(Discard::Scan_Source("not rust").is_err());
 }

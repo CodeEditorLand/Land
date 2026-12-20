@@ -16,8 +16,8 @@
 //!
 //! ## Limits
 //!
-//! - The scan counts exact null-return forms used by the IPC dispatch table;
-//!   it does not prove a handler's reason is semantically true.
+//! - The scan counts exact null-return forms used by the IPC dispatch table; it
+//!   does not prove a handler's reason is semantically true.
 //! - Reason text is static metadata; `Ack` does not log it.
 //! - Macro bodies are token-scanned because `syn` does not parse `macro_rules!`
 //!   arms as expressions.
@@ -37,14 +37,10 @@ pub struct Reason(&'static str);
 
 impl Reason {
 	/// Builds a reason from static text.
-	pub const fn New(Text:&'static str) -> Self {
-		Self(Text)
-	}
+	pub const fn New(Text:&'static str) -> Self { Self(Text) }
 
 	/// Returns the reason text.
-	pub const fn As_Str(self) -> &'static str {
-		self.0
-	}
+	pub const fn As_Str(self) -> &'static str { self.0 }
 }
 
 /// A typed intentional null acknowledgement.
@@ -52,16 +48,11 @@ impl Reason {
 /// The handler accepted the call and has no value to return; the reason is
 /// carried by the call site so a scan can distinguish it from a swallowed
 /// failure.
-pub fn Ack(_Reason:Reason) -> Result<Value, String> {
-	Ok(Value::Null)
-}
+pub fn Ack(_Reason:Reason) -> Result<Value, String> { Ok(Value::Null) }
 
 /// Refuses a channel method no handler serves.
 pub fn Unhandled(Command:&str) -> Result<Value, String> {
-	Err(format!(
-		"IPC channel registered but unimplemented: {}",
-		Command
-	))
+	Err(format!("IPC channel registered but unimplemented: {}", Command))
 }
 
 /// Resolves a router's optional outcome; `None` is an explicit unhandled error.
@@ -131,10 +122,7 @@ impl<'ast> Visit<'ast> for Counter {
 
 				if Path_Ends(&Path.path, &["Ok"])
 					&& Call.args.len() == 1
-					&& Call
-						.args
-						.first()
-						.is_some_and(Is_Null_Value)
+					&& Call.args.first().is_some_and(Is_Null_Value)
 				{
 					self.Silent += 1;
 				}
@@ -170,9 +158,5 @@ pub fn Scan_Source(Source:&str) -> Result<Scan, String> {
 
 	Counter.visit_file(&File);
 
-	Ok(Scan {
-		Silent:Counter.Silent,
-
-		Typed:Counter.Typed,
-	})
+	Ok(Scan { Silent:Counter.Silent, Typed:Counter.Typed })
 }

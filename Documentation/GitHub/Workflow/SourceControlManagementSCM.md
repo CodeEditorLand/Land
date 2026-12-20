@@ -1,6 +1,9 @@
 # Workflow Example #8: Source Control Management (SCM)
 
-> **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host from `Rest`; `Mountain` implements native git (`TierSCM`) and forwards to Cocoon when tiered; `Sky` renders via SkyBridge. Details below are historical where they disagree.
+> **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
+> from `Rest`; `Mountain` implements native git (`TierSCM`) and forwards to
+> Cocoon when tiered; `Sky` renders via SkyBridge. Details below are historical
+> where they disagree.
 
 **Goal:**
 

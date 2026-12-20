@@ -1,6 +1,9 @@
 # Workflow Example #7: Creating and Interacting with an Integrated Terminal
 
-> **Current-state note (2026-12-20):** `Cocoon` is the single-process vanilla extension host from `Rest`; `Mountain` owns native PTY/terminal; `Wind`/`Sky` route via Tauri `MountainIPCInvoke` + `sky://` events. Details below are historical where they disagree.
+> **Current-state note (2026-12-20):** `Cocoon` is the single-process vanilla
+> extension host from `Rest`; `Mountain` owns native PTY/terminal; `Wind`/`Sky`
+> route via Tauri `MountainIPCInvoke` + `sky://` events. Details below are
+> historical where they disagree.
 
 **Goal:**
 

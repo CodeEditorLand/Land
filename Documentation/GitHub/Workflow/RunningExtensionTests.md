@@ -1,6 +1,9 @@
 # Workflow Example #10: Running Extension Tests
 
-> **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host from `Rest`; test/type-check are Turbo tasks with explicit inputs and no added `dependsOn`; PostHog is decommissioned. Details below are historical where they disagree.
+> **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
+> from `Rest`; test/type-check are Turbo tasks with explicit inputs and no added
+> `dependsOn`; PostHog is decommissioned. Details below are historical where
+> they disagree.
 
 > [!IMPORTANT] **Current architecture (supersedes the details below).** Where
 > this document and the source disagree, the source wins.

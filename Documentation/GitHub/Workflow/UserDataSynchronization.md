@@ -1,6 +1,9 @@
 # Workflow Example #9: User Data Synchronization
 
-> **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host from `Rest`; `Mountain` owns storage/configuration; `Wind`/`Sky` route via Tauri IPC/events; `userDataSync` is currently a stub channel in `ChannelStub.rs`. Details below are historical where they disagree.
+> **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
+> from `Rest`; `Mountain` owns storage/configuration; `Wind`/`Sky` route via
+> Tauri IPC/events; `userDataSync` is currently a stub channel in
+> `ChannelStub.rs`. Details below are historical where they disagree.
 
 **Goal:**
 

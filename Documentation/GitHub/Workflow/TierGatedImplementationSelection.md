@@ -1,6 +1,9 @@
 # Workflow Example #11: Tier-Gated Implementation Selection
 
-> **Current-state note (2026-12-20):** Tier/overlay decisions resolve at build time through `Maintain Build --Variant`; runtime `Tier*` constants are generated (`Wind/Source/Utility/Tier.ts`); `.env.Land*` overlays are the current decision source. Details below are historical where they disagree.
+> **Current-state note (2026-12-20):** Tier/overlay decisions resolve at build
+> time through `Maintain Build --Variant`; runtime `Tier*` constants are
+> generated (`Wind/Source/Utility/Tier.ts`); `.env.Land*` overlays are the
+> current decision source. Details below are historical where they disagree.
 
 **Goal:**
 
