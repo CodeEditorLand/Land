@@ -135,9 +135,11 @@ fn Epoch_Honours_Positive_And_Negative_Offsets() {
 		Epoch("2026-12-21T05:00:00Z")
 	);
 
-	assert_eq!(Epoch("2026-12-21T05:00:00+05"), Utc);
+	let Midnight = Epoch("2026-12-21T00:00:00Z");
 
-	assert_eq!(Epoch("2026-12-21T05:00:00+0500"), Utc);
+	assert_eq!(Epoch("2026-12-21T05:00:00+05"), Midnight);
+
+	assert_eq!(Epoch("2026-12-21T05:00:00+0500"), Midnight);
 
 	assert_eq!(
 		After("2026-12-21T00:00:00-05:00", 3600),

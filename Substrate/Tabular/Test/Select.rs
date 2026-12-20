@@ -37,8 +37,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Tabular::Select;
-use Tabular::Select::Sort_By;
+use Tabular::{Select, Select::Sort_By};
 
 fn Row(Id:&str, Group:&str) -> (String, String) {
 	(String::from(Id), String::from(Group))
@@ -53,16 +52,10 @@ fn Select_Filters_Then_Sorts_By_Projected_Key() {
 		Row("d", "keep"),
 	];
 
-	let Out = Select::Select(
-		Rows,
-		|Each| Each.1 == "keep",
-		|Each| Each.0.clone(),
-	);
+	let Out =
+		Select::Select(Rows, |Each| Each.1 == "keep", |Each| Each.0.clone());
 
-	assert_eq!(
-		Out,
-		vec![Row("b", "keep"), Row("c", "keep"), Row("d", "keep")]
-	);
+	assert_eq!(Out, vec![Row("b", "keep"), Row("c", "keep"), Row("d", "keep")]);
 }
 
 #[test]
@@ -89,10 +82,7 @@ fn Sort_By_Sorts_In_Place_And_Handles_Empty_Input() {
 
 	Sort_By(&mut Rows, |Each| Each.0.clone());
 
-	assert_eq!(
-		Rows,
-		vec![Row("a", "x"), Row("b", "x"), Row("c", "x")]
-	);
+	assert_eq!(Rows, vec![Row("a", "x"), Row("b", "x"), Row("c", "x")]);
 
 	let mut Empty:Vec<(String, String)> = Vec::new();
 

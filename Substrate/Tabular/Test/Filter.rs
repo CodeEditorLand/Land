@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - `Filter::Allows(<Expr>, <Row>)` MUST evaluate a conjunction of
-//!   `Field=Value` and `Field!=Value` terms over a JSON object, comparing string
-//!   values directly and other JSON values through their JSON text.
-//! - It MUST return `false` for a malformed term: no operator, an empty field or
-//!   expected value, an empty term, or an empty expression.
+//!   `Field=Value` and `Field!=Value` terms over a JSON object, comparing
+//!   string values directly and other JSON values through their JSON text.
+//! - It MUST return `false` for a malformed term: no operator, an empty field
+//!   or expected value, an empty term, or an empty expression.
 //! - A missing field MUST fail the term for both `=` and `!=`.
 //!
 //! ## Limits

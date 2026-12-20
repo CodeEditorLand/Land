@@ -193,8 +193,7 @@ impl<'a> Folder<'a> {
 
 				Accumulator =
 					Substitute::Fn(&Template, &[], &Argument_List, None);
-			} else if let Some(List) =
-				self.Lookup.Atom.get(Step.Name.as_str())
+			} else if let Some(List) = self.Lookup.Atom.get(Step.Name.as_str())
 			{
 				let Arity:Vec<String> = List
 					.iter()

@@ -44,7 +44,9 @@ use Tabular::Descriptor::{Descriptor, Key_Mode};
 
 fn Count(_:&Path) -> Result<usize, String> { Ok(1) }
 
-fn Ids(_:&Path) -> Result<Vec<String>, String> { Ok(vec![String::from("Error/E1")]) }
+fn Ids(_:&Path) -> Result<Vec<String>, String> {
+	Ok(vec![String::from("Error/E1")])
+}
 
 fn Rows(_:&Path) -> Result<Vec<serde_json::Value>, String> {
 	Ok(vec![serde_json::json!({ "Id": "Error/E1", "Code": "E1" })])
@@ -72,12 +74,12 @@ fn Fixture() -> Descriptor {
 		Event:false,
 		Field:&["Id", "Code"],
 		Check:"Error_Consistent",
-		Count:Count,
-		Ids:Ids,
+		Count,
+		Ids,
 		Key_Mode:Key_Mode::Summary,
-		Rows:Rows,
-		Eval:Eval,
-		Consistent:Consistent,
+		Rows,
+		Eval,
+		Consistent,
 	}
 }
 

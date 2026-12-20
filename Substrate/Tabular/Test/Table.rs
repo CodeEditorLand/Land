@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - Every table MUST be a `TableDefinition<'static, &'static str,
-//!   &'static [u8]>` whose name is a non-empty compile-time constant matching
-//!   the constant's identifier.
+//! - Every table MUST be a `TableDefinition<'static, &'static str, &'static
+//!   [u8]>` whose name is a non-empty compile-time constant matching the
+//!   constant's identifier.
 //! - Table names MUST be unique across the closed set.
 //! - `MetadataKey` and `ClockKey` MUST name the keys those singletons use, and
 //!   `Metadata_For(<Projection>)` MUST produce a distinct metadata key per

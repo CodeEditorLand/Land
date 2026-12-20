@@ -596,9 +596,11 @@ pub(crate) fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 		None => WithoutScheme,
 	};
 
-	let Timeout = Duration::from_millis(200);
+	let Resolve_Timeout = Duration::from_secs(1);
 
-	let Some(Addresses) = Resolve(HostPort, Timeout) else {
+	let Connect_Timeout = Duration::from_millis(200);
+
+	let Some(Addresses) = Resolve(HostPort, Resolve_Timeout) else {
 		FAILED.fetch_add(1, Ordering::Relaxed);
 
 		return false;
@@ -607,7 +609,9 @@ pub(crate) fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 	let mut Connected = None;
 
 	for Address in Addresses {
-		if let Ok(Stream) = TcpStream::connect_timeout(&Address, Timeout) {
+		if let Ok(Stream) =
+			TcpStream::connect_timeout(&Address, Connect_Timeout)
+		{
 			Connected = Some(Stream);
 
 			break;

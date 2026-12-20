@@ -45,10 +45,8 @@
 use Tabular::Address;
 
 fn Scratch(Name:&str) -> std::path::PathBuf {
-	let Root = std::env::temp_dir().join(format!(
-		"TabularAddress-{Name}-{}.dir",
-		std::process::id()
-	));
+	let Root = std::env::temp_dir()
+		.join(format!("TabularAddress-{Name}-{}.dir", std::process::id()));
 
 	let _ = std::fs::remove_dir_all(&Root);
 
@@ -89,10 +87,12 @@ fn Resolve_Returns_Absolute_And_Relative_And_Resolves_Against_Root() {
 
 	let Store = Root.join("Substrate").join("Store").join("Knowledge.redb");
 
-	let File = Root.join("Substrate").join("Store").join("Nested").join("Row.rs");
+	let File =
+		Root.join("Substrate").join("Store").join("Nested").join("Row.rs");
 
-	let (Absolute, Relative) = Address::Resolve(&Store, &File.display().to_string())
-		.expect("absolute resolve");
+	let (Absolute, Relative) =
+		Address::Resolve(&Store, &File.display().to_string())
+			.expect("absolute resolve");
 
 	assert_eq!(Absolute, File);
 

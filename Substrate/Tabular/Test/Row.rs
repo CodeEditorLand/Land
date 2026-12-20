@@ -64,7 +64,8 @@ fn Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table() {
 		let Write = Db.begin_write().expect("begin write");
 
 		{
-			let mut Source = Write.open_table(Table::Source).expect("open table");
+			let mut Source =
+				Write.open_table(Table::Source).expect("open table");
 
 			Source.insert("c", b"{\"n\":3}".as_slice()).expect("insert c");
 
@@ -140,10 +141,9 @@ fn Parse_Preserves_Order_On_Inline_And_Parallel_Paths() {
 		(String::from("c"), vec![3u8]),
 	];
 
-	let Small_Parsed = Row::Parse(Small, |Key, Bytes| {
-		Ok(format!("{Key}:{}", Bytes[0]))
-	})
-	.expect("small parse");
+	let Small_Parsed =
+		Row::Parse(Small, |Key, Bytes| Ok(format!("{Key}:{}", Bytes[0])))
+			.expect("small parse");
 
 	assert_eq!(Small_Parsed, vec!["b:2", "a:1", "c:3"]);
 
@@ -151,21 +151,20 @@ fn Parse_Preserves_Order_On_Inline_And_Parallel_Paths() {
 		.map(|Index| (format!("{Index:03}"), vec![Index as u8]))
 		.collect();
 
-	let Large_Parsed = Row::Parse(Large, |Key, Bytes| {
-		Ok(format!("{Key}:{}", Bytes[0]))
-	})
-	.expect("large parse");
+	let Large_Parsed =
+		Row::Parse(Large, |Key, Bytes| Ok(format!("{Key}:{}", Bytes[0])))
+			.expect("large parse");
 
-	let Expected:Vec<String> = (0..200)
-		.map(|Index| format!("{Index:03}:{}", Index as u8))
-		.collect();
+	let Expected:Vec<String> =
+		(0..200).map(|Index| format!("{Index:03}:{}", Index as u8)).collect();
 
 	assert_eq!(Large_Parsed, Expected);
 }
 
 #[test]
 fn Parse_Propagates_The_Caller_Fault_Text() {
-	let Rows = vec![(String::from("ok"), vec![1u8]), (String::from("bad"), vec![2u8])];
+	let Rows =
+		vec![(String::from("ok"), vec![1u8]), (String::from("bad"), vec![2u8])];
 
 	let Fault = Row::Parse(Rows, |Key, _| {
 		if Key == "bad" {
@@ -205,19 +204,19 @@ struct Item {
 fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
 	let First = vec![
 		Item { Id:String::from("b"), N:2 },
-
 		Item { Id:String::from("a"), N:1 },
 	];
 
 	let Second = vec![
 		Item { Id:String::from("a"), N:1 },
-
 		Item { Id:String::from("b"), N:2 },
 	];
 
-	let One = Row::Digest(&First, |Each| Each.Id.clone()).expect("digest first");
+	let One =
+		Row::Digest(&First, |Each| Each.Id.clone()).expect("digest first");
 
-	let Two = Row::Digest(&Second, |Each| Each.Id.clone()).expect("digest second");
+	let Two =
+		Row::Digest(&Second, |Each| Each.Id.clone()).expect("digest second");
 
 	assert_eq!(One, Two);
 
@@ -229,25 +228,19 @@ fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
 	);
 
 	let Pairs = vec![
-		(
-			String::from("a"),
-			serde_json::to_vec(&Second[0]).expect("encode a"),
-		),
-		(
-			String::from("b"),
-			serde_json::to_vec(&Second[1]).expect("encode b"),
-		),
+		(String::from("a"), serde_json::to_vec(&Second[0]).expect("encode a")),
+		(String::from("b"), serde_json::to_vec(&Second[1]).expect("encode b")),
 	];
 
 	assert_eq!(One, Kernel::Identity::Digest_Rows(Pairs));
 
 	let Changed = vec![
 		Item { Id:String::from("b"), N:2 },
-
 		Item { Id:String::from("a"), N:9 },
 	];
 
-	let Other = Row::Digest(&Changed, |Each| Each.Id.clone()).expect("digest changed");
+	let Other =
+		Row::Digest(&Changed, |Each| Each.Id.clone()).expect("digest changed");
 
 	assert_ne!(One, Other);
 }
