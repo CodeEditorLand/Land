@@ -26,6 +26,9 @@
 //!   `Splice`, `Replace_Case_Insensitive`).
 //! - `Line` owns line-oriented output (`Join`, `End`, `Block`).
 //! - `ProcessKind` owns event row process-kind classification (`Fn`).
+//! - `SourceFamily` owns corroboration source-family classification and
+//!   independence lineage checks (`Family_Of`, `Lineage_Of`,
+//!   `Independent_Families`, `Independent`).
 //! - `Provenance` owns the generated-file banner spellings (`Line`,
 //!   `Markdown`).
 //!
@@ -74,6 +77,8 @@ pub mod Markdown;
 pub mod Line;
 
 pub mod ProcessKind;
+
+pub mod SourceFamily;
 
 pub mod Provenance;
 

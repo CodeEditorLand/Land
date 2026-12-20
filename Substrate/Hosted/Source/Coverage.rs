@@ -6,11 +6,11 @@
 //!   surface containing `/` (e.g. `VSCodeAPI/...`, `ExtHostRPC/...`,
 //!   `Node/...`); bare schema symbols are not canonical.
 //! - `Observed(Value) -> BBTreeSet<String>` extracts the top-level `observed`
-//!   string array leniently: a missing or mistyped array and non-string
-//!   entries are ignored, empty and non-canonical names skipped, and names
-//!   deduplicated and sorted.
-//! - `Read_Observed(Path) -> Result<BBTreeSet<String>, Error>` reads and
-//!   parses `Coverage.json`, then extracts its `observed` array.
+//!   string array leniently: a missing or mistyped array and non-string entries
+//!   are ignored, empty and non-canonical names skipped, and names deduplicated
+//!   and sorted.
+//! - `Read_Observed(Path) -> Result<BBTreeSet<String>, Error>` reads and parses
+//!   `Coverage.json`, then extracts its `observed` array.
 //! - `Observed_In(Dir) -> Result<BBTreeSet<String>, Error>` reads
 //!   `<Dir>/Coverage.json` when present, otherwise `<Dir>/Target/Coverage.json`
 //!   when present; neither present yields an empty set.
@@ -50,9 +50,7 @@ impl Error {
 
 /// Whether `Name` is a canonical path surface containing `/` (e.g.
 /// `VSCodeAPI/...`, `ExtHostRPC/...`, `Node/...`).
-pub fn Canonical(Name:&str) -> bool {
-	Name.contains('/')
-}
+pub fn Canonical(Name:&str) -> bool { Name.contains('/') }
 
 /// Lenient top-level `observed` extraction: missing/mistyped arrays,
 /// non-strings and non-canonical bare names are ignored.

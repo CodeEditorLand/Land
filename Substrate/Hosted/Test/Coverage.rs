@@ -55,8 +55,8 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 
 	assert!(Coverage::Observed(&serde_json::json!({})).is_empty());
 
-	let Root =
-		std::env::temp_dir().join(format!("HostedCoverage-{}", std::process::id()));
+	let Root = std::env::temp_dir()
+		.join(format!("HostedCoverage-{}", std::process::id()));
 
 	let _ = std::fs::remove_dir_all(&Root);
 
@@ -64,7 +64,10 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 
 	Hosted::JSON::Write(&File, &Value).unwrap();
 
-	assert_eq!(Coverage::Read_Observed(&File).unwrap(), Coverage::Observed(&Value));
+	assert_eq!(
+		Coverage::Read_Observed(&File).unwrap(),
+		Coverage::Observed(&Value)
+	);
 
 	assert!(
 		Coverage::Read_Observed(&Root.join("Missing.json")).is_err(),
@@ -85,8 +88,8 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 
 #[test]
 fn Observed_In_Prefers_Root_Then_Target_Then_Empty() {
-	let Root =
-		std::env::temp_dir().join(format!("HostedCoverageDir-{}", std::process::id()));
+	let Root = std::env::temp_dir()
+		.join(format!("HostedCoverageDir-{}", std::process::id()));
 
 	let _ = std::fs::remove_dir_all(&Root);
 
