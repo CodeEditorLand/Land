@@ -42,3 +42,6 @@ pub mod Build;
 pub mod Environment;
 
 pub mod Graph;
+
+#[cfg(test)]
+mod Test;

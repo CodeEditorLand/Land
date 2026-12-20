@@ -50,7 +50,15 @@ pub fn Resolve(Store:&Path, At:&str) -> Result<(PathBuf, String), String> {
 
 	let Root = Root(Store)?;
 
-	let Target = Absolute(Path::new(At))?;
+	let Given = Path::new(At);
+
+	let Target = if Given.is_absolute() {
+		Absolute(Given)?
+	} else {
+		// A relative address is repo-relative, so it is resolved against the
+		// Land root rather than the reader's working directory.
+		Absolute(&Root.join(Given))?
+	};
 
 	let Relative = Target.strip_prefix(&Root).map_err(|_| {
 		format!(
@@ -108,6 +116,13 @@ pub fn Locate(Store:&Path, Relative:&str) -> Result<PathBuf, String> {
 		return Err(format!(
 			"stored address `{Relative}` is not repo-relative: records carry \
 			 paths inside the Land root"
+		));
+	}
+
+	if One.components().all(|Each| matches!(Each, Component::CurDir)) {
+		return Err(format!(
+			"stored address `{Relative}` names the Land root itself, not an \
+			 artefact inside it"
 		));
 	}
 

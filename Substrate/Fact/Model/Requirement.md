@@ -3,9 +3,10 @@
 # Fact - Requirement
 
 revision: `working-tree`
-digest: `eee2a3c667626ae5428d212414e379350d3229110f804450da182e97ad98d666`
 
-| Id | Subject | Predicate | Status | Gate |
-|---|---|---|---|---|
+digest: `a088a7d3c49d18ab29c6e8975f464e9c71882d762c627de63d4fecc0101fa980`
+
+| Id                | Subject                    | Predicate               | Status     | Gate                           |
+| ----------------- | -------------------------- | ----------------------- | ---------- | ------------------------------ |
 | `Services_Expand` | `Substrate/Fact::Services` | `Expands_From_Snapshot` | `Declared` | cargo test -p Rest --test Fact |
-| `Snapshot_Once` | `Substrate/Fact` | `Reads_One_Snapshot` | `Declared` | cargo test -p Store |
+| `Snapshot_Once`   | `Substrate/Fact`           | `Reads_One_Snapshot`    | `Declared` | cargo test -p Store            |

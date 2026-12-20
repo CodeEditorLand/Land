@@ -34,4 +34,10 @@ pub fn Strip_Suffix<'a>(Text:&'a str, Suffix:&str) -> &'a str {
 }
 
 /// Replaces every character in `Replace` with `_`.
-pub fn Slug(Text:&str, Replace:&[char]) -> String { Text.replace(Replace, "_") }
+pub fn Slug(Text:&str, Replace:&[char]) -> String {
+	if Replace.is_empty() {
+		return Text.to_string();
+	}
+
+	Text.replace(Replace, "_")
+}

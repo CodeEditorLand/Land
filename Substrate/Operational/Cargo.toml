@@ -14,3 +14,11 @@ path = "Source/Library.rs"
 Kernel = { workspace = true }
 Evidential = { workspace = true }
 Compositional = { workspace = true }
+
+[[test]]
+name = "Reduce"
+path = "Test/Reduce.rs"
+
+[[test]]
+name = "Context"
+path = "Test/Context.rs"

@@ -17,7 +17,7 @@ pub fn Allows(Expr:&str, Row:&serde_json::Value) -> bool {
 		let Term = Term.trim();
 
 		if Term.is_empty() {
-			continue;
+			return false;
 		}
 
 		let (Field, Expected, Equal) =

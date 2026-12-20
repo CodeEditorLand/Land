@@ -9,3 +9,7 @@ edition = "2021"
 [lib]
 name = "Reactive"
 path = "Source/Library.rs"
+
+[[test]]
+name = "Schedule"
+path = "Test/Schedule.rs"

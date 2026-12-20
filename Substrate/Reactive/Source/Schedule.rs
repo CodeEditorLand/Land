@@ -22,16 +22,24 @@ pub fn Interval(At:&str) -> Option<i64> {
 /// `Every:<seconds>` with no `@` is due; an `Every:<seconds>@<instant>` is due
 /// when `<instant> <= Now`.
 pub fn Is_Due(At:&str, Now:&str) -> bool {
-	match At.strip_prefix("Every:") {
+	let Instant = match At.strip_prefix("Every:") {
 		Some(Rest) => {
 			match Rest.split_once('@') {
-				Some((_, Next)) => Next <= Now,
+				Some((_, Next)) => Next,
 
-				None => true,
+				None => return true,
 			}
 		},
 
-		None => At <= Now,
+		None => At,
+	};
+
+	match (Epoch(Instant), Epoch(Now)) {
+		(Some(Due), Some(Current)) => Due <= Current,
+
+		(None, Some(_)) => false,
+
+		_ => Instant <= Now,
 	}
 }
 
@@ -45,19 +53,49 @@ pub fn After(At:&str, Seconds:i64) -> Option<String> {
 pub fn Epoch(At:&str) -> Option<i64> {
 	let Text = At.trim();
 
-	let (Body, Offset) = match Text.find(['+', '-']) {
-		Some(Pos) if Pos > 10 => {
+	let Sign_At = Text
+		.bytes()
+		.enumerate()
+		.skip(10)
+		.find(|(_, Byte)| *Byte == b'+' || *Byte == b'-')
+		.map(|(Index, _)| Index);
+
+	let (Body, Offset) = match Sign_At {
+		Some(Pos) => {
 			let Sign = if Text.as_bytes()[Pos] == b'+' { 1 } else { -1 };
 
-			let Hours:i64 = Text.get(Pos + 1..Pos + 3)?.parse().ok()?;
+			let Tail = Text.get(Pos + 1..)?;
 
-			let Minutes:i64 =
-				Text.get(Pos + 4..Pos + 6).unwrap_or("00").parse().ok()?;
+			let (Hours_Text, Minutes_Text) = match Tail.split_once(':') {
+				Some(Pair) => Pair,
+
+				None if Tail.len() == 4 => (&Tail[..2], &Tail[2..]),
+
+				None if Tail.len() == 2 => (Tail, "00"),
+
+				None => return None,
+			};
+
+			if Hours_Text.len() != 2
+				|| Minutes_Text.len() != 2
+				|| !Hours_Text.bytes().all(|Byte| Byte.is_ascii_digit())
+				|| !Minutes_Text.bytes().all(|Byte| Byte.is_ascii_digit())
+			{
+				return None;
+			}
+
+			let Hours:i64 = Hours_Text.parse().ok()?;
+
+			let Minutes:i64 = Minutes_Text.parse().ok()?;
+
+			if Hours > 23 || Minutes > 59 {
+				return None;
+			}
 
 			(&Text[..Pos], Sign * (Hours * 3600 + Minutes * 60))
 		},
 
-		_ => (Text, 0),
+		None => (Text, 0),
 	};
 
 	let Body = Body.strip_suffix('Z').unwrap_or(Body);
@@ -72,13 +110,33 @@ pub fn Epoch(At:&str) -> Option<i64> {
 
 	let Day:i64 = Parts.next()?.parse().ok()?;
 
+	if Parts.next().is_some() || !(1..=12).contains(&Month) {
+		return None;
+	}
+
+	if Day < 1 || Day > Days_In_Month(Year, Month) {
+		return None;
+	}
+
 	let mut Clock = Time.split(':');
 
 	let Hour:i64 = Clock.next()?.parse().ok()?;
 
 	let Minute:i64 = Clock.next()?.parse().ok()?;
 
-	let Second:i64 = Clock.next().unwrap_or("0").parse().ok()?;
+	let Second:i64 = match Clock.next() {
+		Some(Text) => Text.parse().ok()?,
+
+		None => 0,
+	};
+
+	if Clock.next().is_some()
+		|| !(0..=23).contains(&Hour)
+		|| !(0..=59).contains(&Minute)
+		|| !(0..=59).contains(&Second)
+	{
+		return None;
+	}
 
 	Some(
 		Days_From_Civil(Year, Month, Day) * 86_400
@@ -103,6 +161,24 @@ pub fn Stamp(Seconds:i64) -> String {
 		(Rest % 3600) / 60,
 		Rest % 60
 	)
+}
+
+fn Days_In_Month(Year:i64, Month:i64) -> i64 {
+	match Month {
+		1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+
+		4 | 6 | 9 | 11 => 30,
+
+		2 => {
+			if (Year % 4 == 0 && Year % 100 != 0) || Year % 400 == 0 {
+				29
+			} else {
+				28
+			}
+		},
+
+		_ => 0,
+	}
 }
 
 fn Days_From_Civil(Year:i64, Month:i64, Day:i64) -> i64 {

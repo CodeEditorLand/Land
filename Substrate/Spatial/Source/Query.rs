@@ -17,7 +17,7 @@
 //! - Store reads (`Cells_In` closure) stay with the caller; linked queries use
 //!   the provided target slice.
 
-use crate::Cell::{Cell_Of_Path, Contains, Parse_Key, Range};
+use crate::Cell::{Cell_Of_Path, Contains, Parse_Key, Path_Cells, Range};
 
 /// One row carrying a `>`-joined S2 path and an id.
 pub trait Path_Row {
@@ -38,11 +38,22 @@ pub trait Keyed_Row {
 	fn Value(&self) -> &str;
 }
 
+/// The deepest cell of a `>`-joined path when every segment parses.
+fn Path_Cell(Path:&str) -> Option<u64> {
+	let mut Last = None;
+
+	for Segment in Path_Cells(Path) {
+		Last = Some(Parse_Key(&Segment).ok()?);
+	}
+
+	Last
+}
+
 /// Rows whose path cell lies inside `Cell`.
 pub fn In<'a, T:Path_Row>(Rows:&'a [T], Cell:u64) -> Vec<&'a T> {
 	Rows.iter()
 		.filter(|Each| {
-			Parse_Key(Each.Path()).is_ok_and(|Id| Contains(Cell, Id))
+			Path_Cell(Each.Path()).is_some_and(|Id| Contains(Cell, Id))
 		})
 		.collect()
 }
@@ -71,7 +82,7 @@ pub fn Linked_In<'a, T:Link_Row, S:Path_Row>(
 			Targets
 				.iter()
 				.find(|One| One.Id() == Each.Target())
-				.and_then(|One| Parse_Key(One.Path()).ok())
+				.and_then(|One| Path_Cell(One.Path()))
 				.is_some_and(|Id| Contains(Cell, Id))
 		})
 		.collect()

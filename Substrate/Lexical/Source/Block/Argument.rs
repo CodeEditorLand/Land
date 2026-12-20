@@ -35,10 +35,8 @@ pub fn Fn(Pieces:&[Piece]) -> Vec<Vec<Piece>> {
 
 	let Last = Normalize(&Current);
 
-	match Last.is_empty() && Output.is_empty() {
-		true => {},
-
-		false => Output.push(Last),
+	if !Last.is_empty() {
+		Output.push(Last);
 	}
 
 	Output

@@ -27,7 +27,9 @@ pub fn Bytes(
 		Ok(Opened) => Opened,
 
 		// Nothing has written this table yet, so it holds nothing.
-		Err(_) => return Ok(Vec::new()),
+		Err(redb::TableError::TableDoesNotExist(_)) => return Ok(Vec::new()),
+
+		Err(Problem) => return Err(format!("{Problem}")),
 	};
 
 	let mut Out:Vec<(String, Vec<u8>)> = Vec::new();

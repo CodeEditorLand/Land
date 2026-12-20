@@ -71,6 +71,10 @@ pub fn Child(Parent:u64, Index:u8) -> Result<u64, String> {
 
 	let Lsb = Parent & Parent.wrapping_neg();
 
+	if Lsb == 0 {
+		return Err(format!("S2 cell {Parent:016x} is not a valid cell id"));
+	}
+
 	let Child_Lsb = Lsb >> 2;
 
 	Ok(Parent - Lsb + (2 * u64::from(Index) + 1) * Child_Lsb)
@@ -122,6 +126,10 @@ pub fn Contains(Parent:u64, Cell:u64) -> bool {
 
 	let Lsb = Parent & Parent.wrapping_neg();
 
+	if Lsb == 0 {
+		return false;
+	}
+
 	let Min = Parent - (Lsb - 1);
 
 	let Max = Parent + (Lsb - 1);
@@ -133,6 +141,10 @@ pub fn Contains(Parent:u64, Cell:u64) -> bool {
 /// `(key(min), key(max))`.
 pub fn Range(Cell:u64) -> (String, String) {
 	let Lsb = Cell & Cell.wrapping_neg();
+
+	if Lsb == 0 {
+		return (Key(Cell), Key(Cell));
+	}
 
 	(Key(Cell - (Lsb - 1)), Key(Cell + (Lsb - 1)))
 }

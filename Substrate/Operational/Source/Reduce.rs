@@ -34,5 +34,15 @@ pub fn Referrers<I, S>(Files:I, Own:&str) -> usize
 where
 	I: IntoIterator<Item = S>,
 	S: AsRef<str>, {
-	Files.into_iter().filter(|File| File.as_ref() != Own).count()
+	let mut Seen = std::collections::BTreeSet::new();
+
+	for File in Files {
+		let Name = File.as_ref();
+
+		if Name != Own {
+			Seen.insert(Name.to_string());
+		}
+	}
+
+	Seen.len()
 }

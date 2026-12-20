@@ -25,6 +25,38 @@ serde_json = { workspace = true }
 name = "JSON"
 path = "Test/JSON.rs"
 
+[[test]]
+name = "Address"
+path = "Test/Address.rs"
+
+[[test]]
+name = "Descriptor"
+path = "Test/Descriptor.rs"
+
+[[test]]
+name = "Filter"
+path = "Test/Filter.rs"
+
+[[test]]
+name = "Open"
+path = "Test/Open.rs"
+
+[[test]]
+name = "Row"
+path = "Test/Row.rs"
+
+[[test]]
+name = "Select"
+path = "Test/Select.rs"
+
+[[test]]
+name = "Table"
+path = "Test/Table.rs"
+
+[[test]]
+name = "Template"
+path = "Test/Template.rs"
+
 [features]
 default = []
 Console = ["dep:Console"]

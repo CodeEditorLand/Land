@@ -12,12 +12,63 @@
 //! - Serialised through the test lock.
 //! - Telemetry tests only; no production code.
 
-use std::{sync::Mutex, time::Duration};
+use std::{
+	io::{Read, Write},
+	net::TcpListener,
+	sync::Mutex,
+	time::Duration,
+};
 
 use crate::Telemetry;
 
 /// One lock for every test that reads or writes the process-global switches.
 static Lock:Mutex<()> = Mutex::new(());
+
+/// Accept one HTTP POST on a loopback port, drain its request and answer 204.
+fn Serve_Once() -> (u16, std::thread::JoinHandle<()>) {
+	let Listener = TcpListener::bind("127.0.0.1:0").expect("bind loopback");
+
+	let Port = Listener.local_addr().expect("local address").port();
+
+	let Handle = std::thread::spawn(move || {
+		let (mut Stream, _) = Listener.accept().expect("accept one client");
+
+		let _ = Stream.set_read_timeout(Some(Duration::from_secs(1)));
+
+		let mut Buffer = Vec::new();
+
+		let mut Chunk = [0u8; 1024];
+
+		loop {
+			let Read = Stream.read(&mut Chunk).unwrap_or(0);
+
+			if Read == 0 {
+				break;
+			}
+
+			Buffer.extend_from_slice(&Chunk[..Read]);
+
+			if let Some(Head) =
+				Buffer.windows(4).position(|Each| Each == b"\r\n\r\n")
+			{
+				let Length = String::from_utf8_lossy(&Buffer[..Head])
+					.lines()
+					.find_map(|Line| Line.strip_prefix("Content-Length: "))
+					.and_then(|Value| Value.trim().parse::<usize>().ok())
+					.unwrap_or(0);
+
+				if Buffer.len() >= Head + 4 + Length {
+					break;
+				}
+			}
+		}
+
+		let _ = Stream
+			.write_all(b"HTTP/1.1 204 No Content\r\nContent-Length: 0\r\n\r\n");
+	});
+
+	(Port, Handle)
+}
 
 #[test]
 fn set_controls_enabled() {
@@ -65,4 +116,54 @@ fn record_is_ignored_when_disabled() {
 		Before,
 		"a disabled pipe records nothing and spawns nothing"
 	);
+}
+
+#[test]
+fn post_resolves_hostname_endpoint() {
+	let _Guard = R!(Locked(Lock));
+
+	let (Port, Server) = Serve_Once();
+
+	let Sent = Telemetry::Stats().0;
+
+	let Endpoint = format!("http://localhost:{Port}");
+
+	assert!(
+		Telemetry::Post(&Endpoint, "/v1/traces", "{}"),
+		"a hostname endpoint resolves through ToSocketAddrs and posts"
+	);
+
+	Server.join().expect("loopback server joins");
+
+	assert!(
+		Telemetry::Stats().0 >= Sent + 1,
+		"a successful hostname post increments sent"
+	);
+}
+
+#[test]
+fn post_refuses_unresolvable_and_unreachable_endpoints() {
+	let _Guard = R!(Locked(Lock));
+
+	let Failed = Telemetry::Stats().1;
+
+	assert!(
+		!Telemetry::Post(
+			"http://no-such-host.invalid:4318",
+			"/v1/traces",
+			"{}"
+		),
+		"an unresolvable hostname fails"
+	);
+
+	assert!(Telemetry::Stats().1 >= Failed + 1);
+
+	let Failed = Telemetry::Stats().1;
+
+	assert!(
+		!Telemetry::Post("http://127.0.0.1:1", "/v1/traces", "{}"),
+		"a refused connection fails"
+	);
+
+	assert!(Telemetry::Stats().1 >= Failed + 1);
 }

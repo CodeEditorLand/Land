@@ -19,11 +19,12 @@ use std::{
 	collections::hash_map::DefaultHasher,
 	hash::{Hash, Hasher},
 	io::{Read, Write},
-	net::{SocketAddr, TcpStream},
+	net::{SocketAddr, TcpStream, ToSocketAddrs},
 	sync::{
 		Mutex,
 		OnceLock,
 		atomic::{AtomicI8, AtomicU64, Ordering},
+		mpsc,
 	},
 	time::{Duration, SystemTime, UNIX_EPOCH},
 };
@@ -566,8 +567,27 @@ fn Spawn<Job:FnOnce() + Send + 'static>(Job:Job) {
 	Guard.push(std::thread::spawn(Job));
 }
 
+/// Resolve `HostPort` through `ToSocketAddrs`, bounded by `Timeout`.
+fn Resolve(HostPort:&str, Timeout:Duration) -> Option<Vec<SocketAddr>> {
+	let (Sender, Receiver) = mpsc::channel();
+
+	let Host = HostPort.to_string();
+
+	std::thread::spawn(move || {
+		let Resolved = Host
+			.as_str()
+			.to_socket_addrs()
+			.ok()
+			.map(|Each| Each.collect::<Vec<_>>());
+
+		let _ = Sender.send(Resolved);
+	});
+
+	Receiver.recv_timeout(Timeout).ok().flatten()
+}
+
 /// One raw HTTP POST to the collector; returns whether it succeeded.
-fn Post(Base:&str, Path:&str, Body:&str) -> bool {
+pub(crate) fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 	let WithoutScheme = R!(Base.strip_prefix("http://") |> Or(Base));
 
 	let HostPort = match WithoutScheme.split_once('/') {
@@ -576,15 +596,25 @@ fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 		None => WithoutScheme,
 	};
 
-	let Ok(Address) = HostPort.parse::<SocketAddr>() else {
+	let Timeout = Duration::from_millis(200);
+
+	let Some(Addresses) = Resolve(HostPort, Timeout) else {
 		FAILED.fetch_add(1, Ordering::Relaxed);
 
 		return false;
 	};
 
-	let Ok(mut Stream) =
-		TcpStream::connect_timeout(&Address, Duration::from_millis(200))
-	else {
+	let mut Connected = None;
+
+	for Address in Addresses {
+		if let Ok(Stream) = TcpStream::connect_timeout(&Address, Timeout) {
+			Connected = Some(Stream);
+
+			break;
+		}
+	}
+
+	let Some(mut Stream) = Connected else {
 		FAILED.fetch_add(1, Ordering::Relaxed);
 
 		return false;

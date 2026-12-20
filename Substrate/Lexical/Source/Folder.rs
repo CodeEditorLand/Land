@@ -193,6 +193,20 @@ impl<'a> Folder<'a> {
 
 				Accumulator =
 					Substitute::Fn(&Template, &[], &Argument_List, None);
+			} else if let Some(List) =
+				self.Lookup.Atom.get(Step.Name.as_str())
+			{
+				let Arity:Vec<String> = List
+					.iter()
+					.map(|Each| Each.Parameter.len().to_string())
+					.collect();
+
+				return Err(format!(
+					"atom `{}` expects {} arguments, got {}",
+					Step.Name,
+					Arity.join(" or "),
+					Step.Argument.len()
+				));
 			} else {
 				return Err(format!(
 					"shape `{}` pipes into unknown atom or shape `{}`",

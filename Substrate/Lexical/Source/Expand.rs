@@ -178,6 +178,13 @@ fn Pipe(
 		} else if let Some(Shape) =
 			Table.Shape.iter().find(|Each| Each.Name == Step.Name)
 		{
+			if Shape.Parameter.is_empty() {
+				return Err(format!(
+					"shape `{}` has no parameter to bind the pipe input",
+					Step.Name
+				));
+			}
+
 			let Expected = Shape.Parameter.len().saturating_sub(1);
 
 			if Step.Argument.len() != Expected {
@@ -202,6 +209,22 @@ fn Pipe(
 
 			Accumulator =
 				Substitute::Fn(&Shape.Template, &[], &Pairs, Some(Step.Span));
+		} else if let Some(Atom) =
+			Table.Atom.iter().find(|Each| Each.Name == Step.Name)
+		{
+			let Arity:Vec<String> = Table
+				.Atom
+				.iter()
+				.filter(|Each| Each.Name == Step.Name)
+				.map(|Each| Each.Parameter.len().to_string())
+				.collect();
+
+			return Err(format!(
+				"atom `{}` expects {} arguments, got {}",
+				Step.Name,
+				Arity.join(" or "),
+				Step.Argument.len()
+			));
 		} else {
 			let Known_Atom:Vec<&str> =
 				Table.Atom.iter().map(|Each| Each.Name.as_str()).collect();

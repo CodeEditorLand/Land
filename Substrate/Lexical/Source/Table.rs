@@ -112,6 +112,35 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 	let Shape_List:Vec<&Declaration> =
 		Block.Entry.iter().filter(|Each| !Each.Is_Atom).collect();
 
+	let mut Atom_Seen:Vec<(&str, usize)> = Vec::new();
+
+	for Each in &Atom_List {
+		let Key = (Each.Name.as_str(), Each.Parameter.len());
+
+		if Atom_Seen.contains(&Key) {
+			return Err(format!(
+				"atom `{}` with {} parameters is declared more than once",
+				Each.Name,
+				Each.Parameter.len()
+			));
+		}
+
+		Atom_Seen.push(Key);
+	}
+
+	let mut Shape_Seen:Vec<&str> = Vec::new();
+
+	for Each in &Shape_List {
+		if Shape_Seen.contains(&Each.Name.as_str()) {
+			return Err(format!(
+				"shape `{}` is declared more than once",
+				Each.Name
+			));
+		}
+
+		Shape_Seen.push(&Each.Name);
+	}
+
 	let Folder = Folder::New(&Atom_List, &Shape_List);
 
 	let mut Atom = Vec::new();

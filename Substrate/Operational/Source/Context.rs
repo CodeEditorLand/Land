@@ -68,6 +68,22 @@ thread_local! {
 	static Draws:Cell<u64> = const { Cell::new(0) };
 }
 
+/// Restores the previous context and draw counter when the scope ends, even
+/// while unwinding from a panic.
+struct Restore {
+	Previous:Option<Type>,
+
+	Draws:u64,
+}
+
+impl Drop for Restore {
+	fn drop(&mut self) {
+		Draws.with(|Cell| Cell.set(self.Draws));
+
+		Active.with(|Cell| *Cell.borrow_mut() = self.Previous.take());
+	}
+}
+
 /// Run `Work` with `Context` as the current invocation context, restoring the
 /// previous one afterwards; the deterministic generator's draw counter starts
 /// at zero for the scope.
@@ -86,13 +102,9 @@ pub fn With<T>(
 		Draw
 	});
 
-	let Outcome = Work();
+	let _Restore = Restore { Draws:Previous_Draws, Previous };
 
-	Draws.with(|Cell| Cell.set(Previous_Draws));
-
-	Active.with(|Cell| *Cell.borrow_mut() = Previous);
-
-	Outcome
+	Work()
 }
 
 /// The current invocation context, or `Anonymous` outside any `With`.
