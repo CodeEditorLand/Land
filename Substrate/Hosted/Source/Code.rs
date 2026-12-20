@@ -33,7 +33,11 @@ use proc_macro2::{Ident as IdentToken, Span, TokenStream};
 
 /// Renders a token stream under a header comment.
 pub fn Render(Tokens:TokenStream, Header:&str) -> String {
-	format!("{}\n{}\n", Header, Tokens)
+	match Header.is_empty() {
+		true => format!("{Tokens}\n"),
+
+		false => format!("{}\n{}\n", Header, Tokens),
+	}
 }
 
 /// Renders a token stream under a header comment, formatted with
@@ -41,7 +45,15 @@ pub fn Render(Tokens:TokenStream, Header:&str) -> String {
 /// tokens are not a complete Rust file.
 pub fn Pretty(Tokens:TokenStream, Header:&str) -> String {
 	match syn::parse2::<syn::File>(Tokens.clone()) {
-		Ok(File) => format!("{}\n{}", Header, prettyplease::unparse(&File)),
+		Ok(File) => {
+			match Header.is_empty() {
+				true => prettyplease::unparse(&File),
+
+				false => {
+					format!("{}\n{}", Header, prettyplease::unparse(&File))
+				},
+			}
+		},
 
 		Err(_) => Render(Tokens, Header),
 	}

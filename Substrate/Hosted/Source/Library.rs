@@ -9,6 +9,7 @@
 //! - `HTML` owns structured HTML elements and prose escaping (`Tag`, `Attr`,
 //!   `Text`, `Raw`, `Fragment`, `Escape`).
 //! - `Hex` owns lowercase hex encoding (`Fn`).
+//! - `Digest` owns SHA-256 file and byte digests (`File`, `Bytes_Fn`).
 //! - `JSON` owns JSON file reads and writes over `Tabular::JSON`.
 //! - `Dictionary` owns `Dictionary.json` surface-set loading and validation.
 //! - `Map` owns map-row reading, field access and exact-row filtering.
@@ -42,6 +43,8 @@
 pub mod Code;
 
 pub mod Dictionary;
+
+pub mod Digest;
 
 pub mod Escape;
 

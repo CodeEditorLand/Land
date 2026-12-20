@@ -34,7 +34,12 @@ pub fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
 		},
 	};
 
-	Eliminate::Emit::Fn(&At, Text, &Eliminate::Options::Struct::Default())
+	Eliminate::Emit::Fn(
+		&At,
+		Text,
+		&Eliminate::Options::Struct::Default(),
+		"Model from Knowledge.redb",
+	)
 		.map(|_| ())
 		.map_err(|Each| Each.to_string())
 }
@@ -161,6 +166,7 @@ fn Write_Target(File:&str, Text:&str) -> Result<(), String> {
 		&Expanded.join(File),
 		Text,
 		&Eliminate::Options::Struct::Default(),
+		"Model from Knowledge.redb",
 	)
 	.map(|_| ())
 	.map_err(|Each| Each.to_string())

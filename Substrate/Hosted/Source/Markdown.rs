@@ -34,15 +34,11 @@
 //!   assembles a compact pipe table.
 //! - `Format::Fn(<Text>) -> String`: normalises every pipe table and `<table>`
 //!   block of one Markdown text (owned by the `Format` child).
-//! - `Emit::Fn(<At>, <Text>) -> Result<bool, String>`: formats then writes when
-//!   the bytes changed (owned by the `Emit` child).
 //!
 //! ## Limits
 //!
 //! - Pure string builders: no Markdown parsing, escaping, or validation of
 //!   inline syntax.
-
-pub mod Emit;
 
 pub mod Format;
 
