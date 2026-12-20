@@ -12,6 +12,8 @@
 //! - `TS::Declare(<Kind>, <Item>)` MUST render `declare <Kind> <Item>;`.
 //! - `TS::Call(<Receiver>, <Method>, <Args>, <Return>)` MUST prefix `return `
 //!   only when `<Return>` is true and render `<Receiver>.<Method>(<Args>);`.
+//! - `TS::Call_Function(<Name>, <Args>, <Return>)` MUST prefix `return ` only
+//!   when `<Return>` is true and render `<Name>(<Args>);`.
 //! - `TS::Block(<Items>)` MUST wrap tab-indented items in braces, rendering
 //!   `{}` for an empty list.
 //! - `TS::Object(<Members>)` MUST join members with commas; `TS::Const` MUST
@@ -103,6 +105,16 @@ fn TS_Renders_Objects_Calls_And_Blocks() {
 	assert_eq!(
 		TS::Call("extHostLanguageFeatures", "registerHoverProvider", "", true),
 		"return extHostLanguageFeatures.registerHoverProvider();"
+	);
+
+	assert_eq!(
+		TS::Call_Function("__WaterSyntheticDispose", "Controller", false),
+		"__WaterSyntheticDispose(Controller);"
+	);
+
+	assert_eq!(
+		TS::Call_Function("__WaterSyntheticDispose", "Controller", true),
+		"return __WaterSyntheticDispose(Controller);"
 	);
 
 	assert_eq!(TS::Return("undefined"), "return undefined;");

@@ -18,6 +18,8 @@
 //! - `InlineArray(<Items>) -> String`: one-line array literal.
 //! - `Call(<Target>, <Name>, <Args>, <Return>) -> String`:
 //!   `<Target>.<Name>(<Args>);`, optionally prefixed with `return `.
+//! - `Call_Function(<Name>, <Args>, <Return>) -> String`: `<Name>(<Args>);`,
+//!   optionally prefixed with `return `.
 //! - `Return(<Value>) -> String`: `return <Value>;`.
 //! - `Block(<Statements>) -> String`: brace block with statements indented one
 //!   tab; `{}` when empty.
@@ -115,6 +117,14 @@ pub fn Call(Target:&str, Name:&str, Args:&str, Return:bool) -> String {
 	let Prefix = if Return { "return " } else { "" };
 
 	format!("{Prefix}{Target}.{Name}({Args});")
+}
+
+/// Renders a bare function call `<Name>(<Args>);`, optionally prefixed with
+/// `return `.
+pub fn Call_Function(Name:&str, Args:&str, Return:bool) -> String {
+	let Prefix = if Return { "return " } else { "" };
+
+	format!("{Prefix}{Name}({Args});")
 }
 
 /// Renders `return <Value>;`.

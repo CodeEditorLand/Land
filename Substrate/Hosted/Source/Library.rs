@@ -16,6 +16,7 @@
 //!   grouping by shape.
 //! - `Map` owns map-row reading, field access and exact-row filtering.
 //! - `Code` owns Rust source rendering and const reading (`quote` + `syn`).
+//! - `Comparison` owns comparison-pair receipt metadata (`Pair`).
 //! - `Markdown` owns markdown document composition (`Document`, `Heading`,
 //!   `Paragraph`, `Bullet`, `CodeBlock`).
 //! - `TS` owns structured TypeScript emitter nodes (`Interface`, `Field`,
@@ -44,6 +45,8 @@
 )]
 
 pub mod Code;
+
+pub mod Comparison;
 
 pub mod Dictionary;
 
