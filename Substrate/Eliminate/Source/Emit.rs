@@ -72,3 +72,81 @@ fn Write(At:&Path, Text:&str) -> Result::Type<bool> {
 		crate::Error::Enum::Write { Path:At.display().to_string(), Source:Why }
 	})
 }
+
+#[cfg(test)]
+mod Tests {
+	use super::*;
+
+	/// A unique scratch file path for one test.
+	fn Scratch(Name:&str) -> std::path::PathBuf {
+		let Dir = std::env::temp_dir()
+			.join(format!("eliminate-emit-{}-{Name}", std::process::id()));
+
+		let _ = std::fs::create_dir_all(&Dir);
+
+		Dir.join(Name)
+	}
+
+	/// A Rust file is inlined on write and a second emit reports unchanged.
+	#[test]
+	fn RustInlinedAndChanged() {
+		let At = Scratch("Out.rs");
+
+		let _ = std::fs::remove_file(&At);
+
+		let Source = "fn f() { let X = 5; g(X); }\n";
+
+		let Changed =
+			Fn(&At, Source, &Options::Struct::Default()).expect("emit");
+
+		assert!(Changed);
+
+		let Written = std::fs::read_to_string(&At).expect("read");
+
+		assert!(Written.contains("g(5)"));
+
+		assert!(!Written.contains("let X"));
+
+		let Again =
+			Fn(&At, Source, &Options::Struct::Default()).expect("again");
+
+		assert!(!Again, "second emit must report unchanged");
+
+		let _ = std::fs::remove_file(&At);
+	}
+
+	/// A TypeScript file is inlined by extension through the same stage.
+	#[test]
+	fn ScriptInlined() {
+		let At = Scratch("Out.ts");
+
+		let _ = std::fs::remove_file(&At);
+
+		let Source = "function f() { const X = 5; g(X); }\n";
+
+		let Changed =
+			Fn(&At, Source, &Options::Struct::Default()).expect("emit");
+
+		assert!(Changed);
+
+		let Written = std::fs::read_to_string(&At).expect("read");
+
+		assert!(Written.contains("g(5)"));
+
+		let _ = std::fs::remove_file(&At);
+	}
+
+	/// A parse failure is refused and the file is not created.
+	#[test]
+	fn ParseFailureRefusedAndNotWritten() {
+		let At = Scratch("Bad.rs");
+
+		let _ = std::fs::remove_file(&At);
+
+		let Out = Fn(&At, "fn f( {", &Options::Struct::Default());
+
+		assert!(Out.is_err());
+
+		assert!(!At.exists());
+	}
+}

@@ -3,19 +3,19 @@
 # Store - Requirement
 
 revision: `working-tree`
-digest: `f963d0778a5cca0db13ed0841b55627d1aceed0dca68348a6d129d9cf52ce80d`
+digest: `cc129daeb36daa78dd36c0886788d6c10426d7f0a27b1a2b2604c360508b34bd`
 
-| Id | Subject | Predicate | Status | Gate |
-|---|---|---|---|---|
-| `Service_Roundtrip` | `Substrate/Store::Service` | `RoundTrip` | `Declared` | cargo test -p Store |
-| `Schema_Refusal` | `Substrate/Store::Ask` | `Refuses_Older_Schema` | `Declared` | `a_record_from_an_older_schema_is_refused` |
-| `Verify_Before_Use` | `Substrate/Store::Poll` | `Digest_Verified` | `Declared` | `a_tree_changed_after_publish_does_not_satisfy_a_need` |
-| `Metadata_Per_Projection` | `Substrate/Store::Metadata` | `Keyed_By_Projection` | `Declared` | `service_metadata_is_keyed_by_projection` |
-| `Snapshot_One_Open` | `Substrate/Store::Snapshot` | `Loads_All_Tables` | `Declared` | `snapshot_loads_every_table_in_one_open` |
-| `Address_Repo_Relative` | `Substrate/Store::Address` | `Refuses_Outside_Root` | `Declared` | `publishing_an_address_outside_the_land_root_is_refused` |
-| `Rail_Coverage` | `Substrate/Store::Rail` | `Every_Compiled_Capability_Has_Rail_And_Cfg_Subscription` | `Declared` | cargo test -p Store |
-| `Compiled_Absence` | `Substrate/Store::Manifest` | `Absent_Capability_Is_Forbidden_In_Binary` | `Declared` | cargo test -p Store |
-| `Route_Ownership` | `Substrate/Store::Route` | `Every_Route_Names_Owner_Handler_Capability` | `Declared` | cargo test -p Store |
-| `Machines_Declared` | `Substrate/Store::Machine` | `Transitions_Gated` | `Declared` | cargo test -p Store |
-| `Source_Change_Recorded` | `Substrate/Store::Change` | `Every_Landed_Edit_Is_A_Row` | `Declared` | store change |
-| `No_Domain_Names` | `Substrate/Store` | `No_Domain_Knowledge` | `Declared` | cargo test -p Store |
+| Id                        | Subject                     | Predicate                                                 | Status     | Gate                                                     |
+| ------------------------- | --------------------------- | --------------------------------------------------------- | ---------- | -------------------------------------------------------- |
+| `Service_Roundtrip`       | `Substrate/Store::Service`  | `RoundTrip`                                               | `Declared` | cargo test -p Store                                      |
+| `Schema_Refusal`          | `Substrate/Store::Ask`      | `Refuses_Older_Schema`                                    | `Declared` | `a_record_from_an_older_schema_is_refused`               |
+| `Verify_Before_Use`       | `Substrate/Store::Poll`     | `Digest_Verified`                                         | `Declared` | `a_tree_changed_after_publish_does_not_satisfy_a_need`   |
+| `Metadata_Per_Projection` | `Substrate/Store::Metadata` | `Keyed_By_Projection`                                     | `Declared` | `service_metadata_is_keyed_by_projection`                |
+| `Snapshot_One_Open`       | `Substrate/Store::Snapshot` | `Loads_All_Tables`                                        | `Declared` | `snapshot_loads_every_table_in_one_open`                 |
+| `Address_Repo_Relative`   | `Substrate/Store::Address`  | `Refuses_Outside_Root`                                    | `Declared` | `publishing_an_address_outside_the_land_root_is_refused` |
+| `Rail_Coverage`           | `Substrate/Store::Rail`     | `Every_Compiled_Capability_Has_Rail_And_Cfg_Subscription` | `Declared` | cargo test -p Store                                      |
+| `Compiled_Absence`        | `Substrate/Store::Manifest` | `Absent_Capability_Is_Forbidden_In_Binary`                | `Declared` | cargo test -p Store                                      |
+| `Route_Ownership`         | `Substrate/Store::Route`    | `Every_Route_Names_Owner_Handler_Capability`              | `Declared` | cargo test -p Store                                      |
+| `Machines_Declared`       | `Substrate/Store::Machine`  | `Transitions_Gated`                                       | `Declared` | cargo test -p Store                                      |
+| `Source_Change_Recorded`  | `Substrate/Store::Change`   | `Every_Landed_Edit_Is_A_Row`                              | `Declared` | store change                                             |
+| `No_Domain_Names`         | `Substrate/Store`           | `No_Domain_Knowledge`                                     | `Declared` | cargo test -p Store                                      |

@@ -116,12 +116,19 @@ fn Run(
 
 	let Path = std::path::Path::new(FilePath);
 
-	let Baseline = Validate.and_then(|Check| Check(&Working, Path));
+	let mut Baseline:Option<Option<std::collections::BTreeMap<String, usize>>> =
+		None;
 
 	loop {
 		match Pass(&Working, FilePath, Options)? {
 			Some(Next) => {
-				let Valid = match &Baseline {
+				// The baseline is taken only when a candidate exists: a file
+				// with no eligible binding never pays for a type-check.
+				let Limit = Baseline.get_or_insert_with(|| {
+					Validate.and_then(|Check| Check(&Working, Path))
+				});
+
+				let Valid = match &*Limit {
 					Some(Limit) => {
 						match Validate.and_then(|Check| Check(&Next, Path)) {
 							Some(Candidate) => {

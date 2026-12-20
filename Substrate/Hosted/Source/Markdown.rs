@@ -32,11 +32,15 @@
 //! - `Comment(<Text>) -> String`: renders an HTML comment block.
 //! - `Table::New(<Headers>)` / `Align(<Aligns>)` / `Row(<Cells>)` / `Text()`:
 //!   assembles a compact pipe table.
+//! - `Format::Fn(<Text>) -> String`: normalises every pipe table and `<table>`
+//!   block of one Markdown text (owned by the `Format` child).
 //!
 //! ## Limits
 //!
 //! - Pure string builders: no Markdown parsing, escaping, or validation of
 //!   inline syntax.
+
+pub mod Format;
 
 /// One table column's alignment, as its delimiter cell states it.
 #[derive(Clone, Copy)]

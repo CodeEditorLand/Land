@@ -3,26 +3,26 @@
 # Build - Requirement
 
 revision: `working-tree`
-digest: `e2eaf515e3e670bc6588238a146c1918e89b20f7f94e2d5515ba3305cf6d40f4`
+digest: `c6e13e92629ac94a37a8218210f7b42069bec051f6069f25701d63a5989980a4`
 
-| Id | Subject | Predicate | Status | Gate |
-|---|---|---|---|---|
-| `Bypass_Wedged_Cache` | `Build/cargo` | `Cache_Does_Not_Stall` | `Declared` | `review` |
-| `Rerun_If_Changed` | `Build/build.rs` | `Store_Reads_Are_Tracked` | `Declared` | cargo test -p Build |
-| `Staging_Swap` | `Element/Rest::Server` | `Killed_Build_Leaves_Previous_Tree` | `Declared` | cargo test -p Rest --test Server |
-| `Rest_Compiler_Options_Are_Read` | `Element/Rest/Configuration` | `Every_Compiler_Option_Reaches_Oxc` | `Declared` | cargo test -p Rest --test Compile && cargo test -p Rest --test Effective |
-| `Rest_SourceMap_Is_Switchable` | `Element/Rest/Configuration` | `SourceMap_Flag_And_Gate_Set_Codegen` | `Declared` | cargo test -p Rest --test Compile |
-| `Rest_Transform_Families_Wired_Or_Retired` | `Element/Rest/Realize` | `Every_Transform_Family_Has_A_Caller` | `Declared` | review (cargo test -p Rest --test Realize) |
-| `Rest_Exclude_Families_Reach_The_Compile` | `Element/Rest/Exclude` | `Exclude_Families_Are_Applied` | `Declared` | cargo test -p Rest --test Exclude |
-| `Rest_Configure_Selection_Is_Declared` | `Element/Rest/Configure` | `Configure_Selection_Is_A_Product_Decision` | `Declared` | cargo test -p Rest --test Realize |
-| `Rest_Substitution_Providers_Exist` | `Element/Rest/Substitute` | `Every_Contract_Provider_Exists` | `Declared` | cargo test -p Rest --test Substitute |
-| `Rest_Facts_Cover_Land_Source` | `Element/Rest/Facts` | `Land_Source_Is_Scanned` | `Declared` | `review` |
-| `Rest_Bundle_Has_A_Surface` | `Element/Rest/Bundle` | `Bundle_Is_Reachable_Or_Retired` | `Declared` | cargo test -p Rest --test Compile |
-| `Rest_Options_Are_Represented` | `Element/Rest/Configuration` | `Product_Source_Change_Is_Represented` | `Declared` | cargo test -p Build |
-| `No_JSON_Facts` | `Build/facts` | `Facts_Live_In_Redb` | `Declared` | cargo test -p Build |
-| `Per_Projection_Metadata` | `Build/metadata` | `Metadata_Keyed_By_Projection` | `Declared` | `service_metadata_is_keyed_by_projection` |
-| `Rails_Are_Build_Input` | `Element/Mountain/Configuration/Build.rs` | `Cfg_From_Rails` | `Declared` | cargo test -p Build |
-| `Mountain_Routes_From_Store` | `Element/Mountain/Command` | `Registration_From_Route_Records` | `Declared` | cargo test -p Build |
-| `Mountain_Commands_Derived` | `Element/Mountain/Command` | `No_Literal_Command_Ids` | `Declared` | cargo test -p Build |
-| `One_Way_Dependencies` | `Build/workspace` | `Shared_Depends_On_No_Element` | `Declared` | cargo test -p Build |
-| `No_Scripts` | `Build/languages` | `Rust_Only` | `Declared` | cargo test -p Build |
+| Id                                         | Subject                                   | Predicate                                   | Status     | Gate                                                                     |
+| ------------------------------------------ | ----------------------------------------- | ------------------------------------------- | ---------- | ------------------------------------------------------------------------ |
+| `Bypass_Wedged_Cache`                      | `Build/cargo`                             | `Cache_Does_Not_Stall`                      | `Declared` | `review`                                                                 |
+| `Rerun_If_Changed`                         | `Build/build.rs`                          | `Store_Reads_Are_Tracked`                   | `Declared` | cargo test -p Build                                                      |
+| `Staging_Swap`                             | `Element/Rest::Server`                    | `Killed_Build_Leaves_Previous_Tree`         | `Declared` | cargo test -p Rest --test Server                                         |
+| `Rest_Compiler_Options_Are_Read`           | `Element/Rest/Configuration`              | `Every_Compiler_Option_Reaches_Oxc`         | `Declared` | cargo test -p Rest --test Compile && cargo test -p Rest --test Effective |
+| `Rest_SourceMap_Is_Switchable`             | `Element/Rest/Configuration`              | `SourceMap_Flag_And_Gate_Set_Codegen`       | `Declared` | cargo test -p Rest --test Compile                                        |
+| `Rest_Transform_Families_Wired_Or_Retired` | `Element/Rest/Realize`                    | `Every_Transform_Family_Has_A_Caller`       | `Declared` | review (cargo test -p Rest --test Realize)                               |
+| `Rest_Exclude_Families_Reach_The_Compile`  | `Element/Rest/Exclude`                    | `Exclude_Families_Are_Applied`              | `Declared` | cargo test -p Rest --test Exclude                                        |
+| `Rest_Configure_Selection_Is_Declared`     | `Element/Rest/Configure`                  | `Configure_Selection_Is_A_Product_Decision` | `Declared` | cargo test -p Rest --test Realize                                        |
+| `Rest_Substitution_Providers_Exist`        | `Element/Rest/Substitute`                 | `Every_Contract_Provider_Exists`            | `Declared` | cargo test -p Rest --test Substitute                                     |
+| `Rest_Facts_Cover_Land_Source`             | `Element/Rest/Facts`                      | `Land_Source_Is_Scanned`                    | `Declared` | `review`                                                                 |
+| `Rest_Bundle_Has_A_Surface`                | `Element/Rest/Bundle`                     | `Bundle_Is_Reachable_Or_Retired`            | `Declared` | cargo test -p Rest --test Compile                                        |
+| `Rest_Options_Are_Represented`             | `Element/Rest/Configuration`              | `Product_Source_Change_Is_Represented`      | `Declared` | cargo test -p Build                                                      |
+| `No_JSON_Facts`                            | `Build/facts`                             | `Facts_Live_In_Redb`                        | `Declared` | cargo test -p Build                                                      |
+| `Per_Projection_Metadata`                  | `Build/metadata`                          | `Metadata_Keyed_By_Projection`              | `Declared` | `service_metadata_is_keyed_by_projection`                                |
+| `Rails_Are_Build_Input`                    | `Element/Mountain/Configuration/Build.rs` | `Cfg_From_Rails`                            | `Declared` | cargo test -p Build                                                      |
+| `Mountain_Routes_From_Store`               | `Element/Mountain/Command`                | `Registration_From_Route_Records`           | `Declared` | cargo test -p Build                                                      |
+| `Mountain_Commands_Derived`                | `Element/Mountain/Command`                | `No_Literal_Command_Ids`                    | `Declared` | cargo test -p Build                                                      |
+| `One_Way_Dependencies`                     | `Build/workspace`                         | `Shared_Depends_On_No_Element`              | `Declared` | cargo test -p Build                                                      |
+| `No_Scripts`                               | `Build/languages`                         | `Rust_Only`                                 | `Declared` | cargo test -p Build                                                      |

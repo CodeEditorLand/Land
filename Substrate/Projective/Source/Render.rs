@@ -215,6 +215,10 @@ pub fn Render_Cells(
 
 	let Body = Table.Text();
 
+	// Emit, then format: the shared table formatter runs after rendering so a
+	// generated projection is aligned by construction.
+	let Body = Hosted::Markdown::Format::Fn(&Body);
+
 	let Digest = Hex(&sha2::Sha256::digest(Body.as_bytes()));
 
 	let mut Out = Hosted::Text::Builder::New();

@@ -576,24 +576,20 @@ mod Requirements_Test {
 			"Mountain Command/Registry.rs must include the generated Routes.rs"
 		);
 
-		let Knowledge = Root.join("Target/Knowledge.redb");
+		// The route projection is a checked-in generated artifact; read it
+		// instead of the retired Store inference path.
+		let Commands = B!(std::fs::read_to_string(Root.join(
+			"Element/Mountain/Model/Commands.md"
+		)) |> Default);
 
-		if Knowledge.is_file() {
-			let _Guard = B!(Locked(Store_Lock()));
-
-			let Routes = Store::Route::Read(&Knowledge).expect("reads routes");
-
-			let Relay = Routes
-				.iter()
-				.find(|Each| {
-					Each.Command == "workbench.action.closeActiveEditor"
-				})
-				.expect("closeActiveEditor route must be authored");
-
-			assert_eq!(Relay.Owner, "Sky");
-
-			assert_eq!(Relay.Capability, "CommandRelay");
-		}
+		assert!(
+			Commands.contains(
+				"| `workbench.action.closeActiveEditor` | `CloseDocument` | \
+				 `Sky` | `CommandRelay` | `Routed` |"
+			),
+			"Element/Mountain/Model/Commands.md must carry the closeActiveEditor \
+			 route owned by Sky under CommandRelay"
+		);
 	}
 
 	#[test]
