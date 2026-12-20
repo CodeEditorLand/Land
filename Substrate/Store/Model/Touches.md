@@ -3,6 +3,7 @@
 # Store - Touches
 
 revision: `working-tree`
+
 digest: `080858c5fce07b16d21421b3d77ad40d1e231008edf60e56d0d32d3e71e8a311`
 
 | Rail                                        | By             | Event  | State | Seq |

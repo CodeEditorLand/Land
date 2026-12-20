@@ -3,6 +3,7 @@
 # Store - Rails
 
 revision: `working-tree`
+
 digest: `34d88bc82f990314f4cd76a9c6d146ffc2f2e9d0119816ae2f42e4f0b18b8a23`
 
 | Id                                          | State | Seq | Digest                                                             |

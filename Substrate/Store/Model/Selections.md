@@ -3,6 +3,7 @@
 # Store - Selections
 
 revision: `working-tree`
+
 digest: `b23000fbed719df2a221380a40270a05201a7423a48ba6b3656dbf53f92c059d`
 
 | Id       | Composition   | Host      |

@@ -3,6 +3,7 @@
 # Store - Subscriptions
 
 revision: `working-tree`
+
 digest: `0baf10e47d0400e4b41453f47c841986fa4070cb2bde6f76bef2dadabcb6b3f3`
 
 | Id                    | Rail                         | Consumer     | Detail                      |
