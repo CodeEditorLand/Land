@@ -740,17 +740,29 @@ fn Defaults(Arguments:&[String]) {
 	}
 
 	Seed!(Constraint);
+
 	Seed!(Composition);
+
 	Seed!(Capability);
+
 	Seed!(Selection);
+
 	Seed!(Route);
+
 	Seed!(Subscription);
+
 	Seed!(Check);
+
 	Seed!(Reducer);
+
 	Seed!(Machine);
+
 	Seed!(Terminal);
+
 	Seed!(Connection);
+
 	Seed!(Placement);
+
 	Seed!(Port);
 
 	let _ = crate::Reducer::Run(Path, "Key::Collect");

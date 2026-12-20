@@ -1,0 +1,62 @@
+name: Water Receipts
+
+concurrency:
+    group: Water-Receipts-${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+on:
+    push:
+        branches: [Current]
+        paths:
+            - "Element/Water/**"
+            - "Cargo.toml"
+            - "Cargo.lock"
+            - ".github/workflows/water-receipts.yml"
+    pull_request:
+        paths:
+            - "Element/Water/**"
+            - "Cargo.toml"
+            - "Cargo.lock"
+            - ".github/workflows/water-receipts.yml"
+    workflow_dispatch:
+
+jobs:
+    Receipts:
+        runs-on: ubuntu-latest
+
+        env:
+            CARGO_TERM_COLOR: always
+
+        steps:
+            - uses: actions/checkout@v7.0.1
+              with:
+                  submodules: recursive
+
+            - name: Build Water
+              run: cargo build -p Water
+
+            - name: Water Docs
+              run: ./target/debug/Water Docs --WaterDir Element/Water/Target --DocsDir Element/Water/Target/Docs
+
+            - name: Water Selfcheck
+              run: ./target/debug/Water Selfcheck --WaterDir Element/Water/Target
+
+            - name: Upload Water receipts
+              if: always()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: water-receipts
+                  if-no-files-found: error
+                  path: |
+                      Element/Water/Target/Flow.json
+                      Element/Water/Target/Selfcheck.json
+                      Element/Water/Target/Parity.json
+                      Element/Water/Target/Coverage.json
+                      Element/Water/Target/Reverse.json
+                      Element/Water/Target/Policy.json
+                      Element/Water/Target/Schema.json
+                      Element/Water/Target/receipts/*.json
+                      Element/Water/Target/Docs/GOALS.md

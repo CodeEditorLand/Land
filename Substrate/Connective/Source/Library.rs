@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - No re-exports here: callers name the owners directly, `Compositional`
-//!   for the graph, regime and build vocabulary and `Operational` for
-//!   `Activation`.
+//! - No re-exports here: callers name the owners directly, `Compositional` for
+//!   the graph, regime and build vocabulary and `Operational` for `Activation`.
 //!
 //! ## Limits
 //!
@@ -28,5 +27,3 @@
 	clippy::tabs_in_doc_comments,
 	clippy::unnecessary_lazy_evaluations
 )]
-
-

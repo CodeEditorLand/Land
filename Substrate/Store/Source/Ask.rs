@@ -16,9 +16,9 @@
 use std::path::Path;
 
 use redb::ReadableDatabase;
+use Tabular::Table;
 
 use crate::Publish::Published;
-use Tabular::Table;
 
 /// Read every published artefact.
 pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {

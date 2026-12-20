@@ -190,7 +190,10 @@ fn Digest_Tracks_Flag_Changes() {
 
 #[test]
 fn Capability_Name_Uses_The_Prefix() {
-	assert_eq!(Compositional::Cfg::Capability_Name("window"), "land_cap_window");
+	assert_eq!(
+		Compositional::Cfg::Capability_Name("window"),
+		"land_cap_window"
+	);
 }
 
 #[test]
@@ -207,7 +210,10 @@ fn Capability_Flag_Derives_From_The_Capability_Name() {
 		"document_service"
 	);
 
-	assert_eq!(Compositional::Cfg::Capability_Flag("Window"), "land_cap_window");
+	assert_eq!(
+		Compositional::Cfg::Capability_Flag("Window"),
+		"land_cap_window"
+	);
 
 	assert_eq!(
 		Compositional::Cfg::Capability_Flag("CommandRelay"),
@@ -219,7 +225,10 @@ fn Capability_Flag_Derives_From_The_Capability_Name() {
 		"land_cap_document_service"
 	);
 
-	assert_eq!(Compositional::Cfg::Feature_From_Flag("land_cap_window"), "window");
+	assert_eq!(
+		Compositional::Cfg::Feature_From_Flag("land_cap_window"),
+		"window"
+	);
 
 	assert_eq!(Compositional::Cfg::Feature_From_Flag("feature"), "feature");
 }

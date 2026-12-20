@@ -11,8 +11,8 @@
 //! - `Migration::Stored_Schema(<At>, <Projection>)` MUST default to
 //!   `Land.Knowledge.View/dev`.
 //! - `Migration::Apply` MUST apply only changes accepted by
-//!   `Operational::Migration::Safe`, MUST refuse an unsafe change naming it, and
-//!   MUST return `false` when the schema is already current (mechanism:
+//!   `Operational::Migration::Safe`, MUST refuse an unsafe change naming it,
+//!   and MUST return `false` when the schema is already current (mechanism:
 //!   `Result`).
 //!
 //! ## Limits

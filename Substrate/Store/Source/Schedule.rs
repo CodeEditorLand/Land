@@ -84,8 +84,10 @@ Family! {
 
 /// The schedules whose time has come at `Now`, ordered by `At` then `Id`.
 pub fn Due(Store:&std::path::Path, Now:&str) -> Result<Vec<Type>, String> {
-	let mut Out:Vec<Type> =
-		Read(Store)?.into_iter().filter(|Each| Reactive::Schedule::Is_Due(&Each.At, Now)).collect();
+	let mut Out:Vec<Type> = Read(Store)?
+		.into_iter()
+		.filter(|Each| Reactive::Schedule::Is_Due(&Each.At, Now))
+		.collect();
 
 	crate::Family::Sort_By(&mut Out, |Each| (Each.At.clone(), Each.Id.clone()));
 
@@ -139,9 +141,13 @@ pub fn Run_Due(
 				continue;
 			}
 
-			let Seconds = S!(Let_Some(Reactive::Schedule::Interval(&Each.At), Seconds, {
-				continue;
-			}));
+			let Seconds = S!(Let_Some(
+				Reactive::Schedule::Interval(&Each.At),
+				Seconds,
+				{
+					continue;
+				}
+			));
 
 			if let Some(Next) = Reactive::Schedule::After(Now, Seconds) {
 				Each.At = format!("Every:{Seconds}@{Next}");

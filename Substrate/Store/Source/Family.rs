@@ -20,6 +20,7 @@ use std::{cell::RefCell, path::Path};
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde::{Serialize, de::DeserializeOwned};
+
 // The active write transaction of the current thread: a `Write_Rows` (or a
 // reducer driving several writes) owns the transaction; every write and hook
 // dispatch inside joins it, and an error drops it uncommitted so the whole
@@ -627,7 +628,8 @@ pub fn Write_Metadata(
 
 			let Write = Borrow.as_ref().unwrap();
 
-			let mut Table = S!(Try(Write.open_table(Tabular::Table::Metadata)))?;
+			let mut Table =
+				S!(Try(Write.open_table(Tabular::Table::Metadata)))?;
 
 			S!(Try(Table.insert(Key, Bytes.as_slice())))?;
 

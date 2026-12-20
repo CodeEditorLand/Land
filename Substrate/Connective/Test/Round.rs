@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Compositional::Graph::Connective::Fold(<Nodes>, <Connections>) -> Result` MUST refuse a
-//!   dangling connection and a cycle (mechanism: `Result`), and MUST
-//!   deduplicate nodes and connections.
-//! - `Compositional::Graph::Connective::Text()`/`Parse` MUST round-trip and keep the digest;
-//!   `Check_Digest()` and `Validate()` MUST accept a folded graph and MUST
-//!   refuse a dangling connection (mechanism: `Result`).
+//! - `Compositional::Graph::Connective::Fold(<Nodes>, <Connections>) -> Result`
+//!   MUST refuse a dangling connection and a cycle (mechanism: `Result`), and
+//!   MUST deduplicate nodes and connections.
+//! - `Compositional::Graph::Connective::Text()`/`Parse` MUST round-trip and
+//!   keep the digest; `Check_Digest()` and `Validate()` MUST accept a folded
+//!   graph and MUST refuse a dangling connection (mechanism: `Result`).
 //! - `Cell::Check()` MUST refuse an unnamed port; `Cell::Normalise()` MUST sort
 //!   ports and attributes and keep the digest stable; `Has_Port`, `Ports_Of`,
 //!   `Has_Attribute` and `Attribute` MUST report the expected members.

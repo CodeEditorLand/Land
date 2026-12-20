@@ -447,8 +447,8 @@ mod Requirements_Test {
 
 		// The build script is a `Compositional::Build` shim: the directive is
 		// declared with `Directives.Watch(..)` (rendered as
-		// `cargo:rerun-if-changed=` by `Compositional::Build::Lines`), not spelled
-		// as a raw `cargo:` line in the file.
+		// `cargo:rerun-if-changed=` by `Compositional::Build::Lines`), not
+		// spelled as a raw `cargo:` line in the file.
 		assert!(
 			Build.contains("Knowledge.redb")
 				&& (Build.contains("Watch(")
@@ -584,10 +584,7 @@ mod Requirements_Test {
 
 		// The table formatter aligns columns, so compare on collapsed
 		// whitespace instead of exact padding.
-		let Flat = Commands
-			.split_whitespace()
-			.collect::<Vec<_>>()
-			.join(" ");
+		let Flat = Commands.split_whitespace().collect::<Vec<_>>().join(" ");
 
 		assert!(
 			Flat.contains(
@@ -1111,9 +1108,11 @@ mod Requirements_Test {
 
 		let Text = Model::Requirement("Build", "working-tree", &Rows);
 
-		Projective::File::Write(CrateDir, "Requirement.md", &Text).expect("writes");
+		Projective::File::Write(CrateDir, "Requirement.md", &Text)
+			.expect("writes");
 
-		Projective::File::Gate(CrateDir, "Requirement.md", &Text).expect("current");
+		Projective::File::Gate(CrateDir, "Requirement.md", &Text)
+			.expect("current");
 
 		let Knowledge = CrateDir.join("../..").join("Target/Knowledge.redb");
 

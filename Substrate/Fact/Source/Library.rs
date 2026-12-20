@@ -160,8 +160,10 @@ mod Requirements_Test {
 
 		let Text = Store::Model::Requirement("Fact", "working-tree", &Rows);
 
-		Projective::File::Write(CrateDir, "Requirement.md", &Text).expect("writes");
+		Projective::File::Write(CrateDir, "Requirement.md", &Text)
+			.expect("writes");
 
-		Projective::File::Gate(CrateDir, "Requirement.md", &Text).expect("current");
+		Projective::File::Gate(CrateDir, "Requirement.md", &Text)
+			.expect("current");
 	}
 }

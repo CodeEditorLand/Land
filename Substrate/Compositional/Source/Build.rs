@@ -162,7 +162,9 @@ impl Build {
 	}
 
 	/// Stable digest of the rendered directives.
-	pub fn Digest(&self) -> Kernel::Identity::Digest { Kernel::Identity::Digest_Of(&self.Text()) }
+	pub fn Digest(&self) -> Kernel::Identity::Digest {
+		Kernel::Identity::Digest_Of(&self.Text())
+	}
 
 	/// Validate the record and print every rendered directive line.
 	pub fn Emit(&self) -> Result<(), String> {

@@ -18,7 +18,6 @@
 use std::path::Path;
 
 use redb::ReadableTable;
-
 use Tabular::Table;
 
 Family! {

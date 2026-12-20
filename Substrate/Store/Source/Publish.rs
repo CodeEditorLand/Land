@@ -20,7 +20,6 @@
 use std::path::Path;
 
 use rayon::prelude::*;
-
 use Tabular::Table;
 
 /// The schema this module writes.

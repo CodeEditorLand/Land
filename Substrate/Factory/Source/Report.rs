@@ -14,7 +14,6 @@
 //!   words and IDs.
 //! - `Report::Join` owns the separator and cleans tabs/newlines.
 
-
 /// SHA-256 of UTF-8 text as lowercase hex, delegated to the Connective seal.
 pub fn Digest_Of(Text:&str) -> String { Compositional::Graph::Digest_Of(Text) }
 

@@ -7,8 +7,8 @@
 //! - `Operational::Seal::Require(<Subject>, <Fields>)` MUST refuse an empty
 //!   field naming `<Subject>` and the missing field (mechanism: `Result`).
 //! - `Operational::Seal::One_Of(<Subject>, <Id>, <Field>, <Value>, <Allowed>)`
-//!   MUST refuse a value outside the set naming the field and value
-//!   (mechanism: `Result`).
+//!   MUST refuse a value outside the set naming the field and value (mechanism:
+//!   `Result`).
 //! - `Operational::Seal::Sealed(<Subject>, <Id>, <Stored>, <Computed>)` MUST
 //!   refuse a mismatch naming both digests (mechanism: `Result`).
 //! - `Seal::Known(<At>, <Table>, <Id>)` MUST return whether the row exists.
@@ -58,20 +58,33 @@ fn Digest_Joins_The_Parts_With_A_Pipe() {
 
 #[test]
 fn Require_Names_The_Missing_Field() {
-	assert!(Operational::Seal::Require("a rule", &[("Id", "r"), ("Target", "t")]).is_ok());
+	assert!(
+		Operational::Seal::Require("a rule", &[("Id", "r"), ("Target", "t")])
+			.is_ok()
+	);
 
-	let Error = Operational::Seal::Require("a rule", &[("Id", "r"), ("Target", "")])
-		.expect_err("an empty field refuses");
+	let Error =
+		Operational::Seal::Require("a rule", &[("Id", "r"), ("Target", "")])
+			.expect_err("an empty field refuses");
 
 	assert_eq!(Error, "a rule needs a Target");
 }
 
 #[test]
 fn One_Of_Refuses_A_Value_Outside_The_Set() {
-	assert!(Operational::Seal::One_Of("rule", "R", "kind", "Not", &["Not", "All"]).is_ok());
+	assert!(
+		Operational::Seal::One_Of("rule", "R", "kind", "Not", &["Not", "All"])
+			.is_ok()
+	);
 
-	let Error = Operational::Seal::One_Of("rule", "R", "kind", "Maybe", &["Not", "All"])
-		.expect_err("an unknown value refuses");
+	let Error = Operational::Seal::One_Of(
+		"rule",
+		"R",
+		"kind",
+		"Maybe",
+		&["Not", "All"],
+	)
+	.expect_err("an unknown value refuses");
 
 	assert_eq!(Error, "rule `R` has unknown kind `Maybe`");
 }
@@ -98,7 +111,11 @@ fn Known_Reads_A_Written_Row_And_False_When_Absent() {
 
 	Mechanism::Write(&At, &Mechanism::Defaults()).expect("writes mechanisms");
 
-	assert!(Seal::Known(&At, Tabular::Table::Mechanism, "channel-registration"));
+	assert!(Seal::Known(
+		&At,
+		Tabular::Table::Mechanism,
+		"channel-registration"
+	));
 
 	assert!(!Seal::Known(&At, Tabular::Table::Mechanism, "nowhere"));
 

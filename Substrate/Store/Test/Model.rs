@@ -320,7 +320,8 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Rails("Store", "working-tree", &Row);
 
-		Projective::File::Write(CrateDir, "Rails.md", &Text).expect("writes rails");
+		Projective::File::Write(CrateDir, "Rails.md", &Text)
+			.expect("writes rails");
 
 		Projective::File::Gate(CrateDir, "Rails.md", &Text)
 			.expect("the rails projection is current");
@@ -608,8 +609,12 @@ fn the_store_requirements_projection_is_current() {
 		] {
 			let Row = (Family.Rows)(&Store).expect("reads family rows");
 
-			let Text =
-				Projective::Render::Family("Store", "working-tree", &Family, &Row);
+			let Text = Projective::Render::Family(
+				"Store",
+				"working-tree",
+				&Family,
+				&Row,
+			);
 
 			let File = format!("{}.md", Family.Title);
 

@@ -309,5 +309,7 @@ impl Cfg {
 	}
 
 	/// The cfg set's stable digest over its text form.
-	pub fn Digest(&self) -> Kernel::Identity::Digest { Kernel::Identity::Digest_Of(&self.Text()) }
+	pub fn Digest(&self) -> Kernel::Identity::Digest {
+		Kernel::Identity::Digest_Of(&self.Text())
+	}
 }

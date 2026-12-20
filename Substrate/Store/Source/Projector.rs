@@ -509,7 +509,8 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 		.map(|Each| format!("{}+{}", Each.Composition, Each.Host))
 		.unwrap_or_else(|_| String::from("none"));
 
-	Parts.push(format!("Selection={}", Projective::File::Digest_Of(&Selection)));
+	Parts
+		.push(format!("Selection={}", Projective::File::Digest_Of(&Selection)));
 
 	let Output = Projective::File::Digest_Of(&Parts.join(";"));
 

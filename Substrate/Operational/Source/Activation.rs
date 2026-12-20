@@ -437,7 +437,9 @@ impl Activation {
 	}
 
 	/// The activation's stable digest over its text form.
-	pub fn Digest(&self) -> Kernel::Identity::Digest { Kernel::Identity::Digest_Of(&self.Text()) }
+	pub fn Digest(&self) -> Kernel::Identity::Digest {
+		Kernel::Identity::Digest_Of(&self.Text())
+	}
 }
 
 /// One invocation attempt of an activation.
@@ -496,7 +498,9 @@ impl Invocation {
 	}
 
 	/// The invocation's stable digest over its text form.
-	pub fn Digest(&self) -> Kernel::Identity::Digest { Kernel::Identity::Digest_Of(&self.Text()) }
+	pub fn Digest(&self) -> Kernel::Identity::Digest {
+		Kernel::Identity::Digest_Of(&self.Text())
+	}
 }
 
 /// The outcome of one invocation.
@@ -597,7 +601,9 @@ impl Receipt {
 	}
 
 	/// Stable digest of the cue name, attempt, outcome and evidence.
-	pub fn Digest(&self) -> Kernel::Identity::Digest { Kernel::Identity::Digest_Of(&self.Text()) }
+	pub fn Digest(&self) -> Kernel::Identity::Digest {
+		Kernel::Identity::Digest_Of(&self.Text())
+	}
 
 	/// Check that the receipt names its evidence and a valid attempt.
 	pub fn Check(&self) -> Result<(), String> {

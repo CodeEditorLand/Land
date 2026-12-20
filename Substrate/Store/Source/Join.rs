@@ -105,9 +105,8 @@ pub fn S2_From_Surfaces(Surfaces:&[Surface::Type]) -> Surface_S2 {
 			Steps,
 		};
 
-		Sequence.Region = Spatial::Cell::Cover(
-			&Spatial::Cell::Path_Cells(&Sequence.Path),
-		);
+		Sequence.Region =
+			Spatial::Cell::Cover(&Spatial::Cell::Path_Cells(&Sequence.Path));
 
 		Sequence.Digest = S2::Sequence::Digest_For(&Sequence);
 

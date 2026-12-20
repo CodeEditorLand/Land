@@ -32,7 +32,6 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-
 pub mod Context;
 
 pub mod Activation;

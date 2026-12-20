@@ -44,7 +44,8 @@ pub fn Emit_Cfg_Flags(
 
 	let Routes = B!(Store::Route::Read(Knowledge) |> Default);
 
-	let Rails = if Compositions.iter().any(|Each| Each.Id == Active.Composition) {
+	let Rails = if Compositions.iter().any(|Each| Each.Id == Active.Composition)
+	{
 		Store::Rail::Reduce(
 			&Capabilities,
 			&Compositions,
@@ -111,7 +112,8 @@ pub fn Emit_Route_Registration(
 
 		let Compositions = Store::Composition::Read(Knowledge)?;
 
-		Rails = if Compositions.iter().any(|Each| Each.Id == Active.Composition) {
+		Rails = if Compositions.iter().any(|Each| Each.Id == Active.Composition)
+		{
 			Store::Rail::Reduce(
 				&Capabilities,
 				&Compositions,

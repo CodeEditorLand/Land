@@ -429,12 +429,14 @@ pub fn Route_Registration_For(
 		{
 			Some((_, _, _, Triples)) => Triples.push(Triple),
 
-			None => Per_Cap.push((
-				Found.Feature.clone(),
-				Found.Id.clone(),
-				Name,
-				vec![Triple],
-			)),
+			None => {
+				Per_Cap.push((
+					Found.Feature.clone(),
+					Found.Id.clone(),
+					Name,
+					vec![Triple],
+				))
+			},
 		}
 	}
 

@@ -19,7 +19,6 @@ use std::path::Path;
 use redb::ReadableDatabase;
 use serde::{Deserialize, Serialize};
 use bbtree::unsync::BBTreeMap;
-
 use Tabular::Table;
 
 Family! {

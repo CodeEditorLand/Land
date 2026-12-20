@@ -4,10 +4,11 @@
 //!
 //! - `S2::Cell::Defaults()` MUST return six level-0 face roots with empty
 //!   `Parent`, each valid.
-//! - `Spatial::Cell::Child(<Cell>, <Index>)` and `Spatial::Cell::Parse_Key(<Key>)` MUST
-//!   compute level, face, parent and token; `Spatial::Cell::Key_Of(<Text>, <Level>)`
-//!   MUST deterministically embed text at a level, and `Child` MUST refuse an
-//!   index outside 0..3 (mechanism: `Result`/`Option`).
+//! - `Spatial::Cell::Child(<Cell>, <Index>)` and
+//!   `Spatial::Cell::Parse_Key(<Key>)` MUST compute level, face, parent and
+//!   token; `Spatial::Cell::Key_Of(<Text>, <Level>)` MUST deterministically
+//!   embed text at a level, and `Child` MUST refuse an index outside 0..3
+//!   (mechanism: `Result`/`Option`).
 //! - `Spatial::Cell::Contains(<Ancestor>, <Cell>)` and `Range`/`Range_Of` MUST
 //!   select the subtree; `Cell_Of_Path(<Parts>)` MUST make each prefix the
 //!   ancestor cell and MUST refuse a path exceeding the level limit (mechanism:
@@ -75,7 +76,8 @@ fn A_Child_Cell_Computes_Its_Level_Parent_And_Token() {
 
 	let Child = Root - Root + 3 * (Root >> 2);
 
-	let Id = Spatial::Cell::Parse_Key(&Spatial::Cell::Key(Child)).expect("parses");
+	let Id =
+		Spatial::Cell::Parse_Key(&Spatial::Cell::Key(Child)).expect("parses");
 
 	assert_eq!(Spatial::Cell::Level(Id), 1);
 
@@ -143,7 +145,10 @@ fn Child_And_Key_Of_Embed_Text_At_A_Level() {
 
 	let Deeper = Spatial::Cell::Key_Of("RendererMain", 4);
 
-	assert_eq!(Spatial::Cell::Level(Spatial::Cell::Parse_Key(&Deeper).unwrap()), 4);
+	assert_eq!(
+		Spatial::Cell::Level(Spatial::Cell::Parse_Key(&Deeper).unwrap()),
+		4
+	);
 
 	assert_ne!(Key, Deeper);
 
@@ -168,7 +173,8 @@ fn Range_And_Contains_Select_A_Subtree() {
 
 	let Child = Spatial::Cell::Child(Root, 2).expect("root has children");
 
-	let Grandchild = Spatial::Cell::Child(Child, 1).expect("child has children");
+	let Grandchild =
+		Spatial::Cell::Child(Child, 1).expect("child has children");
 
 	assert!(Spatial::Cell::Contains(Root, Child));
 
@@ -178,7 +184,10 @@ fn Range_And_Contains_Select_A_Subtree() {
 
 	assert!(!Spatial::Cell::Contains(Child, Root));
 
-	assert!(!Spatial::Cell::Contains(Child, Spatial::Cell::Child(Root, 1).unwrap()));
+	assert!(!Spatial::Cell::Contains(
+		Child,
+		Spatial::Cell::Child(Root, 1).unwrap()
+	));
 
 	let (Min, Max) = Spatial::Cell::Range(Child);
 
@@ -212,8 +221,8 @@ fn Range_And_Contains_Select_A_Subtree() {
 
 #[test]
 fn Cell_Of_Path_Makes_A_Prefix_The_Ancestor_Cell() {
-	let Module =
-		Spatial::Cell::Cell_Of_Path(&["src/statusbar.ts"]).expect("one part fits");
+	let Module = Spatial::Cell::Cell_Of_Path(&["src/statusbar.ts"])
+		.expect("one part fits");
 
 	let Declaration =
 		Spatial::Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
@@ -223,10 +232,14 @@ fn Cell_Of_Path_Makes_A_Prefix_The_Ancestor_Cell() {
 
 	assert_eq!(Spatial::Cell::Level(Module), Spatial::Cell::Part_Levels);
 
-	assert_eq!(Spatial::Cell::Level(Declaration), Spatial::Cell::Part_Levels * 2);
+	assert_eq!(
+		Spatial::Cell::Level(Declaration),
+		Spatial::Cell::Part_Levels * 2
+	);
 
 	assert_eq!(
-		Spatial::Cell::Key_Of_Path(&["src/statusbar.ts", "IStatusbar"]).unwrap(),
+		Spatial::Cell::Key_Of_Path(&["src/statusbar.ts", "IStatusbar"])
+			.unwrap(),
 		Spatial::Cell::Key(Declaration)
 	);
 

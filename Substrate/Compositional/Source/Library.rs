@@ -33,7 +33,6 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-
 pub mod Regime;
 
 pub mod Cfg;

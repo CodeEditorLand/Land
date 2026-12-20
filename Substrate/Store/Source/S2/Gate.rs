@@ -78,7 +78,8 @@ pub fn Check(
 	}
 
 	for Each in Shapes {
-		let Expected = Spatial::Cell::Cover(&Spatial::Cell::Path_Cells(&Each.Path));
+		let Expected =
+			Spatial::Cell::Cover(&Spatial::Cell::Path_Cells(&Each.Path));
 
 		if Each.Region != Expected {
 			Issues.push(format!(

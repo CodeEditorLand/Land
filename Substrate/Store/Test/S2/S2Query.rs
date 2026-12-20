@@ -220,8 +220,7 @@ fn Invocations_In_Follows_Their_Sequence_Cell() {
 		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument"),
 	]);
 
-	let Cell =
-		Spatial::Cell::Cell_Of_Path(&["Plane", "RendererMain"]).unwrap();
+	let Cell = Spatial::Cell::Cell_Of_Path(&["Plane", "RendererMain"]).unwrap();
 
 	let Main = S2::Query::Invocations_In(&S2.Invocations, &S2.Sequences, Cell);
 

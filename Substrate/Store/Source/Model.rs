@@ -252,7 +252,13 @@ pub fn Compositions(
 		.map(|Each| vec![Each.Id.clone(), Each.Capabilities.join(", ")])
 		.collect();
 
-	Projective::Render::Render(Element, "Compositions", Revision, &["Id", "Capabilities"], &Table)
+	Projective::Render::Render(
+		Element,
+		"Compositions",
+		Revision,
+		&["Id", "Capabilities"],
+		&Table,
+	)
 }
 
 /// Render the Terminal projection.
@@ -418,7 +424,13 @@ pub fn Key(Element:&str, Revision:&str, Rows:&[crate::Key::Type]) -> String {
 		})
 		.collect();
 
-	Projective::Render::Render(Element, "Key", Revision, &["Family", "Id", "Source"], &Table)
+	Projective::Render::Render(
+		Element,
+		"Key",
+		Revision,
+		&["Family", "Id", "Source"],
+		&Table,
+	)
 }
 
 /// Render the Checks projection.
@@ -849,8 +861,13 @@ pub fn Replay(
 		.map(|(Name, Digest)| vec![Name.clone(), Digest.clone()])
 		.collect();
 
-	let Table =
-		Projective::Render::Render(Element, "Replay", Revision, &["Input", "Digest"], &Rows);
+	let Table = Projective::Render::Render(
+		Element,
+		"Replay",
+		Revision,
+		&["Input", "Digest"],
+		&Rows,
+	);
 
 	format!("{Table}\nstate digest: `{}`\n", State.Digest)
 }

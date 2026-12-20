@@ -21,7 +21,6 @@ use redb::{ReadableDatabase, ReadableTable};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use bbtree::unsync::BBTreeMap;
-
 use Tabular::Table;
 
 Family! {

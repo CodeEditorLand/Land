@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Spatial::Cell::Cover(<Cells>)` MUST sort and deduplicate valid 16-hex cells
-//!   and MUST ignore invalid ones.
+//! - `Spatial::Cell::Cover(<Cells>)` MUST sort and deduplicate valid 16-hex
+//!   cells and MUST ignore invalid ones.
 //! - `S2::Reflow::Stale_Sequences`, `Stale_Flows` MUST name rows whose `Region`
 //!   disagrees with the cover of their `Path`.
 //! - `S2::Reflow::Sequence`, `Flow` and `Shape` MUST recompute `Region` from
