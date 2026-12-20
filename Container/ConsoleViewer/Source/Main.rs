@@ -886,7 +886,7 @@ async fn Render_Main(
 
 				false => {
 					format!(
-						"{} \ {} ms",
+						"{} \\ {} ms",
 						match CommandError {
 							true => "ERR",
 
@@ -949,7 +949,7 @@ async fn Render_Main(
 
 						false => {
 							format!(
-								"{} \ {} ms",
+								"{} \\ {} ms",
 								match CommandError {
 									true => "ERR",
 
