@@ -55,7 +55,7 @@
 		"**/Documentation/Rust/debug": true,
 		"**/Documentation/Rust/doc": true,
 		"**/Documentation/Rust/release": true,
-		"**/Generated": true,
+		"**/Generated": false,
 		"**/Target": false,
 		"**/Thumbs.db": true,
 		"**/cache": false,
