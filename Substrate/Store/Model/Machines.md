@@ -3,7 +3,7 @@
 # Store - Machines
 
 revision: `working-tree`
-digest: `0676af8e42c578e2dd3091383fe9d1862e347b0c7849a731b89b8bb656abd639`
+digest: `a7c24b6adfc714a6938e7f9030ef94d32f79d1ad5b4a38975f3ba80fda5b0214`
 
 | Machine | From | Event | To | Guard |
 |---|---|---|---|---|
@@ -47,68 +47,6 @@ digest: `0676af8e42c578e2dd3091383fe9d1862e347b0c7849a731b89b8bb656abd639`
 | `Norm` | `Enforced` | `Fail` | `Open` | `Gate` |
 | `Norm` | `Enforced` | `Gate` | `Satisfied` | `Gate` |
 | `Norm` | `Instantiated` | `Enforce` | `Enforced` | `Gate` |
-| `Procedure/Assembly` | `Apply` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Assembly` | `Apply` | `settle` | `Settle` | `hook:settle` |
-| `Procedure/Assembly` | `Begin` | `derive` | `Derive` | `hook:derive` |
-| `Procedure/Assembly` | `Begin` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Assembly` | `Derive` | `gate` | `Gate` | `hook:gate` |
-| `Procedure/Assembly` | `Derive` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Assembly` | `Gate` | `measure` | `Measure` | `hook:measure` |
-| `Procedure/Assembly` | `Gate` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Assembly` | `Idle` | `begin` | `Begin` | `hook:begin` |
-| `Procedure/Assembly` | `Idle` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Assembly` | `Measure` | `apply` | `Apply` | `hook:apply` |
-| `Procedure/Assembly` | `Measure` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Assembly` | `Settle` | `begin` | `Begin` | `hook:begin` |
-| `Procedure/Assembly` | `Settle` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Export` | `Build` | `package` | `Package` | `hook:package` |
-| `Procedure/Export` | `Build` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Export` | `Compile` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Export` | `Compile` | `stage` | `Stage` | `hook:stage` |
-| `Procedure/Export` | `Derive` | `compile` | `Compile` | `hook:compile` |
-| `Procedure/Export` | `Derive` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Export` | `Idle` | `resolve` | `Resolve` | `hook:resolve` |
-| `Procedure/Export` | `Idle` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Export` | `Package` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Export` | `Package` | `verify` | `Verify` | `hook:verify` |
-| `Procedure/Export` | `Resolve` | `derive` | `Derive` | `hook:derive` |
-| `Procedure/Export` | `Resolve` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Export` | `Settle` | `resolve` | `Resolve` | `hook:resolve` |
-| `Procedure/Export` | `Settle` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Export` | `Stage` | `build` | `Build` | `hook:build` |
-| `Procedure/Export` | `Stage` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Export` | `Verify` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Export` | `Verify` | `settle` | `Settle` | `hook:settle` |
-| `Procedure/Infer` | `Extract` | `lower` | `Lower` | `hook:lower` |
-| `Procedure/Infer` | `Extract` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Infer` | `Idle` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Infer` | `Idle` | `scan` | `Scan` | `hook:scan` |
-| `Procedure/Infer` | `Lower` | `project` | `Project` | `hook:project` |
-| `Procedure/Infer` | `Lower` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Infer` | `Parse` | `extract` | `Extract` | `hook:extract` |
-| `Procedure/Infer` | `Parse` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Infer` | `Project` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Infer` | `Project` | `verify` | `Verify` | `hook:verify` |
-| `Procedure/Infer` | `Scan` | `parse` | `Parse` | `hook:parse` |
-| `Procedure/Infer` | `Scan` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Infer` | `Settle` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Infer` | `Settle` | `scan` | `Scan` | `hook:scan` |
-| `Procedure/Infer` | `Verify` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Infer` | `Verify` | `settle` | `Settle` | `hook:settle` |
-| `Procedure/Substitute` | `Contract` | `lower` | `Lower` | `hook:lower` |
-| `Procedure/Substitute` | `Contract` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Substitute` | `Idle` | `resolve` | `Resolve` | `hook:resolve` |
-| `Procedure/Substitute` | `Idle` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Substitute` | `Lower` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Substitute` | `Lower` | `wire` | `Wire` | `hook:wire` |
-| `Procedure/Substitute` | `Resolve` | `contract` | `Contract` | `hook:contract` |
-| `Procedure/Substitute` | `Resolve` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Substitute` | `Settle` | `resolve` | `Resolve` | `hook:resolve` |
-| `Procedure/Substitute` | `Settle` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Substitute` | `Verify` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Substitute` | `Verify` | `settle` | `Settle` | `hook:settle` |
-| `Procedure/Substitute` | `Wire` | `retire` | `Retired` | `hook:retire` |
-| `Procedure/Substitute` | `Wire` | `verify` | `Verify` | `hook:verify` |
 | `Requirement` | `Open` | `Fail` | `Violated` | `Gate` |
 | `Requirement` | `Open` | `Gate` | `Satisfied` | `Model::Gate` |
 | `Requirement` | `Open` | `Waive` | `Waived` | `Decision` |

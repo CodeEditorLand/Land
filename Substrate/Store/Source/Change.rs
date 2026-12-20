@@ -19,7 +19,7 @@ use std::path::Path;
 
 use redb::ReadableTable;
 
-use crate::Table;
+use Tabular::Table;
 
 Family! {
 
@@ -104,7 +104,7 @@ pub fn Landed(
 	let Text =
 		S!(Context(std::fs::read_to_string(&At_Path), At_Path.display()))?;
 
-	let After = crate::Model::Digest_Of(&Text);
+	let After = Projective::File::Digest_Of(&Text);
 
 	Write(
 		Store,
@@ -131,7 +131,7 @@ pub fn Landed(
 pub fn Normalise(Store:&Path) -> Result<usize, String> {
 	let Row = Read(Store)?;
 
-	let Inner = crate::Open::Write(Store)?;
+	let Inner = Tabular::Open::Write(Store)?;
 
 	let Write = S!(Try(Inner.begin_write()))?;
 

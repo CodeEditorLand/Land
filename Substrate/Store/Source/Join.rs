@@ -97,16 +97,16 @@ pub fn S2_From_Surfaces(Surfaces:&[Surface::Type]) -> Surface_S2 {
 
 			Id:Sequence_Id,
 
-			Path:crate::S2::Cell::Key_Of_Path(&["Plane", &Plane])
-				.unwrap_or_else(|_| crate::S2::Cell::Key_Of(&Plane, 1)),
+			Path:Spatial::Cell::Key_Of_Path(&["Plane", &Plane])
+				.unwrap_or_else(|_| Spatial::Cell::Key_Of(&Plane, 1)),
 
 			Region:String::new(),
 
 			Steps,
 		};
 
-		Sequence.Region = crate::S2::Reflow::Cover(
-			&crate::S2::Reflow::Path_Cells(&Sequence.Path),
+		Sequence.Region = Spatial::Cell::Cover(
+			&Spatial::Cell::Path_Cells(&Sequence.Path),
 		);
 
 		Sequence.Digest = S2::Sequence::Digest_For(&Sequence);
@@ -306,8 +306,8 @@ pub fn Shapes_From_Schemas(Schemas:&[Schema::Type]) -> Vec<S2::Shape::Type> {
 			Each.SourceSha256.as_deref().unwrap_or(""),
 		]);
 
-		let Cell = crate::S2::Cell::Key_Of_Path(&[&Each.Module, &Each.Name])
-			.unwrap_or_else(|_| crate::S2::Cell::Key_Of(&Each.Name, 4));
+		let Cell = Spatial::Cell::Key_Of_Path(&[&Each.Module, &Each.Name])
+			.unwrap_or_else(|_| Spatial::Cell::Key_Of(&Each.Name, 4));
 
 		let mut Shape = S2::Shape::Type {
 			Arity:Each.Members.len() as u16,

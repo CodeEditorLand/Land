@@ -3,49 +3,7 @@
 # Store - HostEntries
 
 revision: `working-tree`
-digest: `f3f44a93736e2fe317c25a37a4496279f8a82aa3f6f353964cc8f876116687be`
+digest: `cd29ee606d3bc58e96ca63e72503d6effbe8802a7a60666cc7a9051a72158b60`
 
 | Host | From | To | Mode |
 |---|---|---|---|
-| `Node` | `Element/Rest/Target/Microsoft/VSCode/extensions` | `extensions` | `Disk` |
-| `Node` | `Element/Rest/Target/Microsoft/VSCode/node_modules.asar` | `node_modules.asar` | `Disk` |
-| `Node` | `Element/Rest/Target/Microsoft/VSCode/out` | `out` | `Disk` |
-| `Node` | `Element/Rest/Target/Microsoft/VSCode/package.json` | `package.json` | `Disk` |
-| `Node` | `Element/Rest/Target/Microsoft/VSCode/product.json` | `product.json` | `Disk` |
-| `Node` | `Element/Rest/Target/Microsoft/VSCode/resources/server` | `resources/server` | `Disk` |
-| `Node` | `Element/Rest/Target/Microsoft/VSCode/serve.js` | `serve.js` | `Disk` |
-| `Sky` | `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon` | `Cocoon/Target/Bootstrap/Implementation/Cocoon` | `Disk` |
-| `Sky` | `Element/Mountain/Proto/Vine.proto` | `MountainRoute/Proto/Vine.proto` | `Disk` |
-| `Sky` | `Element/Mountain/scripts/cocoon/bootstrap-fork.js` | `scripts/cocoon/bootstrap-fork.js` | `Disk` |
-| `Sky` | `Element/Rest/Target/Microsoft/VSCode/extensions` | `Static/Application/extensions` | `Disk` |
-| `Sky` | `Element/Rest/Target/Microsoft/VSCode/node_modules.asar` | `Static/Application/node_modules.asar` | `Disk` |
-| `Sky` | `Element/Rest/Target/Microsoft/VSCode/out/vs` | `Static/Application/vs` | `Disk` |
-| `Sky` | `Element/Worker/Target/Worker.js` | `Worker.js` | `Disk` |
-| `Tauri-Embed` | `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon` | `Cocoon/Target/Bootstrap/Implementation/Cocoon` | `Disk` |
-| `Tauri-Embed` | `Element/Mountain/Proto/Vine.proto` | `MountainRoute/Proto/Vine.proto` | `Disk` |
-| `Tauri-Embed` | `Element/Mountain/scripts/cocoon/bootstrap-fork.js` | `scripts/cocoon/bootstrap-fork.js` | `Disk` |
-| `Tauri-Embed` | `Element/Rest/Target/Microsoft/VSCode/extensions` | `Static/Application/extensions` | `Embed` |
-| `Tauri-Embed` | `Element/Rest/Target/Microsoft/VSCode/extensions.manifest.json` | `extensions.manifest.json` | `Disk` |
-| `Tauri-Embed` | `Element/Rest/Target/Microsoft/VSCode/node_modules.asar` | `Static/Application/node_modules.asar` | `Embed` |
-| `Tauri-Embed` | `Element/Rest/Target/Microsoft/VSCode/out/vs` | `Static/Application/vs` | `Embed` |
-| `Tauri-Embed` | `Element/Sky/Target/Favicon` | `Favicon` | `Disk` |
-| `Tauri-Embed` | `Element/Sky/Target/Isolation` | `Isolation` | `Disk` |
-| `Tauri-Embed` | `Element/Sky/Target/Manifest.json` | `Manifest.json` | `Disk` |
-| `Tauri-Embed` | `Element/Sky/Target/_astro` | `_astro` | `Embed` |
-| `Tauri-Embed` | `Element/Sky/Target/index.html` | `index.html` | `Embed` |
-| `Tauri-Embed` | `Element/Sky/Target/product.json` | `product.json` | `Disk` |
-| `Tauri-Embed` | `Element/Worker/Target/Worker.js` | `Worker.js` | `Embed` |
-| `Tauri` | `Element/Cocoon/Target/Bootstrap/Implementation/Cocoon` | `Cocoon/Target/Bootstrap/Implementation/Cocoon` | `Disk` |
-| `Tauri` | `Element/Mountain/Proto/Vine.proto` | `MountainRoute/Proto/Vine.proto` | `Disk` |
-| `Tauri` | `Element/Mountain/scripts/cocoon/bootstrap-fork.js` | `scripts/cocoon/bootstrap-fork.js` | `Disk` |
-| `Tauri` | `Element/Rest/Target/Microsoft/VSCode/extensions` | `Static/Application/extensions` | `Disk` |
-| `Tauri` | `Element/Rest/Target/Microsoft/VSCode/extensions.manifest.json` | `extensions.manifest.json` | `Disk` |
-| `Tauri` | `Element/Rest/Target/Microsoft/VSCode/node_modules.asar` | `Static/Application/node_modules.asar` | `Disk` |
-| `Tauri` | `Element/Rest/Target/Microsoft/VSCode/out/vs` | `Static/Application/vs` | `Disk` |
-| `Tauri` | `Element/Sky/Target/Favicon` | `Favicon` | `Disk` |
-| `Tauri` | `Element/Sky/Target/Isolation` | `Isolation` | `Disk` |
-| `Tauri` | `Element/Sky/Target/Manifest.json` | `Manifest.json` | `Disk` |
-| `Tauri` | `Element/Sky/Target/_astro` | `_astro` | `Disk` |
-| `Tauri` | `Element/Sky/Target/index.html` | `index.html` | `Disk` |
-| `Tauri` | `Element/Sky/Target/product.json` | `product.json` | `Disk` |
-| `Tauri` | `Element/Worker/Target/Worker.js` | `Worker.js` | `Disk` |

@@ -16,7 +16,7 @@
 
 use std::path::Path;
 
-use crate::Table;
+use Tabular::Table;
 
 /// How the container resolves a service: the derivation behind the key.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]

@@ -17,7 +17,8 @@ use std::path::Path;
 
 use redb::ReadableDatabase;
 
-use crate::{Publish::Published, Table};
+use crate::Publish::Published;
+use Tabular::Table;
 
 /// Read every published artefact.
 pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
@@ -29,7 +30,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 		)
 	));
 
-	let Inner = crate::Open::Read(Store)?;
+	let Inner = Tabular::Open::Read(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
@@ -43,9 +44,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<Published>, String> {
 pub fn Row(Read:&redb::ReadTransaction) -> Result<Vec<Published>, String> {
 	// An absent table and an empty table are the same answer: nothing
 	// published, which `Row::Bytes` already answers with an empty list.
-	let Row = crate::Row::Bytes(Read, Table::Artefact)?;
+	let Row = Tabular::Row::Bytes(Read, Table::Artefact)?;
 
-	let mut Out:Vec<Published> = crate::Row::Parse(Row, |Key, Bytes| {
+	let mut Out:Vec<Published> = Tabular::Row::Parse(Row, |Key, Bytes| {
 		let Text = S!(Try(std::str::from_utf8(Bytes)))?.to_string();
 
 		let Value:serde_json::Value = S!(Try(serde_json::from_str(&Text)))?;

@@ -48,7 +48,7 @@ fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	let Digest = Projective::File::Digest_Of(&Writes.join("\n"));
 
-	let mut Table = S!(Try(Write.open_table(crate::Table::Commitlog)))?;
+	let mut Table = S!(Try(Write.open_table(Tabular::Table::Commitlog)))?;
 
 	let mut Seq:u64 = 1;
 
@@ -97,7 +97,7 @@ fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	let Table_Digest = Projective::File::Hex(&Hasher.finalize());
 
-	let mut Meta = S!(Try(Write.open_table(crate::Table::Metadata)))?;
+	let mut Meta = S!(Try(Write.open_table(Tabular::Table::Metadata)))?;
 
 	let Schema_Row = serde_json::json!({
 		"Schema": crate::Commitlog::SCHEMA,
@@ -107,7 +107,7 @@ fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
 	let Schema_Bytes = S!(Try(serde_json::to_vec(&Schema_Row)))?;
 
 	S!(Try(Meta.insert(
-		crate::Table::Metadata_For("commitlog").as_str(),
+		Tabular::Table::Metadata_For("commitlog").as_str(),
 		Schema_Bytes.as_slice(),
 	)))?;
 
@@ -150,7 +150,7 @@ pub fn Txn<T>(
 		return Work();
 	}
 
-	let Inner = crate::Open::Write(Store)?;
+	let Inner = Tabular::Open::Write(Store)?;
 
 	let Write = S!(Try(Inner.begin_write()))?;
 
@@ -349,10 +349,10 @@ fn Write_Active<T:Serialize>(
 
 			let Bytes = S!(Try(serde_json::to_vec(&Metadata)))?;
 
-			let mut Meta = S!(Try(Write.open_table(crate::Table::Metadata)))?;
+			let mut Meta = S!(Try(Write.open_table(Tabular::Table::Metadata)))?;
 
 			S!(Try(Meta.insert(
-				crate::Table::Metadata_For(Projection_Name).as_str(),
+				Tabular::Table::Metadata_For(Projection_Name).as_str(),
 				Bytes.as_slice(),
 			)))?;
 
@@ -483,7 +483,7 @@ pub fn Read_Rows<T:DeserializeOwned>(
 			Ok::<(), String>(())
 		})?;
 	} else {
-		let Inner = crate::Open::Read(Store)?;
+		let Inner = Tabular::Open::Read(Store)?;
 
 		let Read = S!(Try(Inner.begin_read()))?;
 
@@ -550,7 +550,7 @@ pub fn Read_Range<T:DeserializeOwned>(
 			Ok::<(), String>(())
 		})?;
 	} else {
-		let Inner = crate::Open::Read(Store)?;
+		let Inner = Tabular::Open::Read(Store)?;
 
 		let Read = S!(Try(Inner.begin_read()))?;
 
@@ -584,7 +584,7 @@ pub fn Read_Metadata(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
 
 			let Write = Borrow.as_ref().unwrap();
 
-			let Table = S!(Try(Write.open_table(crate::Table::Metadata)))?;
+			let Table = S!(Try(Write.open_table(Tabular::Table::Metadata)))?;
 
 			let Value =
 				Table.get(Key).map_err(|Problem| format!("{Problem}"))?;
@@ -597,11 +597,11 @@ pub fn Read_Metadata(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
 		return Ok(None);
 	}
 
-	let Inner = crate::Open::Read(Store)?;
+	let Inner = Tabular::Open::Read(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Ok(Table) = Read.open_table(crate::Table::Metadata) else {
+	let Ok(Table) = Read.open_table(Tabular::Table::Metadata) else {
 		return Ok(None);
 	};
 
@@ -627,7 +627,7 @@ pub fn Write_Metadata(
 
 			let Write = Borrow.as_ref().unwrap();
 
-			let mut Table = S!(Try(Write.open_table(crate::Table::Metadata)))?;
+			let mut Table = S!(Try(Write.open_table(Tabular::Table::Metadata)))?;
 
 			S!(Try(Table.insert(Key, Bytes.as_slice())))?;
 
@@ -635,12 +635,12 @@ pub fn Write_Metadata(
 		});
 	}
 
-	let Db = crate::Open::Write(Store)?;
+	let Db = Tabular::Open::Write(Store)?;
 
 	let Write = S!(Try(Db.begin_write()))?;
 
 	{
-		let mut Table = S!(Try(Write.open_table(crate::Table::Metadata)))?;
+		let mut Table = S!(Try(Write.open_table(Tabular::Table::Metadata)))?;
 
 		S!(Try(Table.insert(Key, Bytes.as_slice())))?;
 	}
@@ -680,7 +680,7 @@ pub fn Has_Row(
 		return Ok(false);
 	}
 
-	let Inner = crate::Open::Read(Store)?;
+	let Inner = Tabular::Open::Read(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
@@ -1066,11 +1066,11 @@ pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 			return Err(format!("unknown family '{Name}'"));
 		}));
 
-	let Inner = crate::Open::Read(Store)?;
+	let Inner = Tabular::Open::Read(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Table = Connective::Recover! {
+	let Table = Compositional::Recover! {
 		Result: Read.open_table(One.Table),
 
 		Miss: return Ok(String::new()),
@@ -1089,12 +1089,12 @@ pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 
 /// The digest recorded for a family in `Metadata/<Family>/digest`, if any.
 pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
-	let Inner = crate::Open::Read(Store)?;
+	let Inner = Tabular::Open::Read(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Meta = Connective::Recover! {
-		Result: Read.open_table(crate::Table::Metadata),
+	let Meta = Compositional::Recover! {
+		Result: Read.open_table(Tabular::Table::Metadata),
 
 		Miss: return Ok(None),
 	};
@@ -1147,12 +1147,12 @@ pub fn Rehash(Store:&Path) -> Result<usize, String> {
 		return Ok(0);
 	}
 
-	let Inner = crate::Open::Write(Store)?;
+	let Inner = Tabular::Open::Write(Store)?;
 
 	let Write = S!(Try(Inner.begin_write()))?;
 
 	{
-		let mut Meta = S!(Try(Write.open_table(crate::Table::Metadata)))?;
+		let mut Meta = S!(Try(Write.open_table(Tabular::Table::Metadata)))?;
 
 		for (Projection, Digest) in &Digests {
 			let Bytes = S!(Try(serde_json::to_vec(

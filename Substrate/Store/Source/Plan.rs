@@ -73,7 +73,7 @@ pub fn Ingest(
 ) -> Result<usize, String> {
 	let Text = S!(Context(std::fs::read_to_string(File), File.display()))?;
 
-	let Digest = crate::Model::Digest_Of(&Text);
+	let Digest = Projective::File::Digest_Of(&Text);
 
 	Write(
 		Store,

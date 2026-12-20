@@ -3,7 +3,7 @@
 # Store - States
 
 revision: `working-tree`
-digest: `245dbaf2545210ea236092d3628664b69d4765c06cf589f310ade5eaa36b6696`
+digest: `b0ff8517a0a95ea2b54b2bf9f1f844d956a1a4e969f68bc96645e32fabce2c87`
 
 | Machine | State | Kind | Transition |
 |---|---|---|---:|
@@ -47,41 +47,6 @@ digest: `245dbaf2545210ea236092d3628664b69d4765c06cf589f310ade5eaa36b6696`
 | `Norm` | `Instantiated` | `state` | 4 |
 | `Norm` | `Open` | `terminal` | 4 |
 | `Norm` | `Satisfied` | `terminal` | 4 |
-| `Procedure/Assembly` | `Apply` | `state` | 14 |
-| `Procedure/Assembly` | `Begin` | `state` | 14 |
-| `Procedure/Assembly` | `Derive` | `state` | 14 |
-| `Procedure/Assembly` | `Gate` | `state` | 14 |
-| `Procedure/Assembly` | `Idle` | `state` | 14 |
-| `Procedure/Assembly` | `Measure` | `state` | 14 |
-| `Procedure/Assembly` | `Retired` | `terminal` | 14 |
-| `Procedure/Assembly` | `Settle` | `state` | 14 |
-| `Procedure/Export` | `Build` | `state` | 18 |
-| `Procedure/Export` | `Compile` | `state` | 18 |
-| `Procedure/Export` | `Derive` | `state` | 18 |
-| `Procedure/Export` | `Idle` | `state` | 18 |
-| `Procedure/Export` | `Package` | `state` | 18 |
-| `Procedure/Export` | `Resolve` | `state` | 18 |
-| `Procedure/Export` | `Retired` | `terminal` | 18 |
-| `Procedure/Export` | `Settle` | `state` | 18 |
-| `Procedure/Export` | `Stage` | `state` | 18 |
-| `Procedure/Export` | `Verify` | `state` | 18 |
-| `Procedure/Infer` | `Extract` | `state` | 16 |
-| `Procedure/Infer` | `Idle` | `state` | 16 |
-| `Procedure/Infer` | `Lower` | `state` | 16 |
-| `Procedure/Infer` | `Parse` | `state` | 16 |
-| `Procedure/Infer` | `Project` | `state` | 16 |
-| `Procedure/Infer` | `Retired` | `terminal` | 16 |
-| `Procedure/Infer` | `Scan` | `state` | 16 |
-| `Procedure/Infer` | `Settle` | `state` | 16 |
-| `Procedure/Infer` | `Verify` | `state` | 16 |
-| `Procedure/Substitute` | `Contract` | `state` | 14 |
-| `Procedure/Substitute` | `Idle` | `state` | 14 |
-| `Procedure/Substitute` | `Lower` | `state` | 14 |
-| `Procedure/Substitute` | `Resolve` | `state` | 14 |
-| `Procedure/Substitute` | `Retired` | `terminal` | 14 |
-| `Procedure/Substitute` | `Settle` | `state` | 14 |
-| `Procedure/Substitute` | `Verify` | `state` | 14 |
-| `Procedure/Substitute` | `Wire` | `state` | 14 |
 | `Requirement` | `Open` | `state` | 5 |
 | `Requirement` | `Satisfied` | `state` | 5 |
 | `Requirement` | `Violated` | `state` | 5 |

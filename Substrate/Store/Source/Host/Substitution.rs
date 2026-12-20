@@ -112,7 +112,7 @@ Family! {
 
 /// SHA-256 over the substitution's identity, endpoints, state and verification.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Id,
 		&Each.Contract,
 		&Each.From,

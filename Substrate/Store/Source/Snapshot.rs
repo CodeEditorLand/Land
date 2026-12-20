@@ -18,7 +18,8 @@ use std::path::Path;
 
 use redb::ReadableDatabase;
 
-use crate::{Ask, Claim, Publish, Service, Table};
+use crate::{Ask, Claim, Publish, Service};
+use Tabular::Table;
 
 /// Every table a consumer usually needs together, loaded once.
 pub struct Type {
@@ -79,19 +80,19 @@ fn Load_Inner(Store:&Path) -> Result<Type, String> {
 		)
 	));
 
-	let Inner = crate::Open::Read(Store)?;
+	let Inner = Tabular::Open::Read(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Row = crate::Row::Bytes(&Read, Table::Service)?;
+	let Row = Tabular::Row::Bytes(&Read, Table::Service)?;
 
-	let Services:Vec<Service::Type> = crate::Row::Parse(Row, |Key, Bytes| {
+	let Services:Vec<Service::Type> = Tabular::Row::Parse(Row, |Key, Bytes| {
 		S!(Spanned(serde_json::from_slice(Bytes), "service `{}`: {}", Key))
 	})?;
 
-	let Row = crate::Row::Bytes(&Read, Table::Claim)?;
+	let Row = Tabular::Row::Bytes(&Read, Table::Claim)?;
 
-	let Claims:Vec<Claim::Type> = crate::Row::Parse(Row, |Key, Bytes| {
+	let Claims:Vec<Claim::Type> = Tabular::Row::Parse(Row, |Key, Bytes| {
 		serde_json::from_slice(Bytes)
 			.map_err(|Problem| format!("claim `{}`: {Problem}", Key))
 	})?;

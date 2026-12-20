@@ -82,7 +82,7 @@ pub fn Write_With(
 
 	crate::Family::Write_Metadata(
 		Store,
-		&crate::Table::Metadata_For(Projection),
+		&Tabular::Table::Metadata_For(Projection),
 		&Metadata,
 	)?;
 

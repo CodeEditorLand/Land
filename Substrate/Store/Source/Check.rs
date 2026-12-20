@@ -22,7 +22,7 @@ use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use bbtree::unsync::BBTreeMap;
 
-use crate::Table;
+use Tabular::Table;
 
 Family! {
 
@@ -345,7 +345,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	// Reducer isolation: the dispatch body touches the store only.
-	if let Ok(Isolation_Root) = crate::Address::Root(Store) {
+	if let Ok(Isolation_Root) = Tabular::Address::Root(Store) {
 		if let Ok(Text) = std::fs::read_to_string(
 			Isolation_Root.join("Substrate/Store/Source/Reducer.rs"),
 		) {
@@ -485,7 +485,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			));
 		}
 
-		let Flag = Connective::Cfg::Capability_Name(&Capability.Feature);
+		let Flag = Compositional::Cfg::Capability_Name(&Capability.Feature);
 
 		if !Subscribed.contains_key(Flag.as_str()) {
 			Out.push(One(
@@ -2163,7 +2163,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		let Entries = S!(crate::Host::Entry::Read(Store) |> Default);
 
-		let Root = crate::Address::Root(Store)
+		let Root = Tabular::Address::Root(Store)
 			.unwrap_or_else(|_| std::path::PathBuf::from("."));
 
 		for Host in &Hosts {
@@ -2326,7 +2326,7 @@ pub fn Write_Diagnostics(
 
 	Rows:&[Diagnostic],
 ) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
+	let Inner = Tabular::Open::Write(Store)?;
 
 	let Write = S!(Try(Inner.begin_write()))?;
 
@@ -2353,13 +2353,13 @@ pub fn Write_Diagnostics(
 
 /// Every diagnostic from the last check run, sorted by check then subject.
 pub fn Read_Diagnostics(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-	let Inner = crate::Open::Read(Store)?;
+	let Inner = Tabular::Open::Read(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Rows = crate::Row::Bytes(&Read, Table::Diagnostic)?;
+	let Rows = Tabular::Row::Bytes(&Read, Table::Diagnostic)?;
 
-	let mut Out:Vec<Diagnostic> = crate::Row::Parse(Rows, |Key, Bytes| {
+	let mut Out:Vec<Diagnostic> = Tabular::Row::Parse(Rows, |Key, Bytes| {
 		S!(Spanned(serde_json::from_slice(Bytes), "diagnostic `{}`: {}", Key))
 	})?;
 

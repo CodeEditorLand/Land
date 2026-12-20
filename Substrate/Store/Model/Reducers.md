@@ -3,7 +3,7 @@
 # Store - Reducers
 
 revision: `working-tree`
-digest: `7e2c4f06b6f5b5b3ad0b8260166f0bb63a1f132455ab8a700e18d26563f10bf9`
+digest: `c182e4cd0b187a3b92cab0bf9f44abf08244d1ba392ff75d3cb3bf852abcba17`
 
 | Id | Element | Kind | Reads | Writes |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ digest: `7e2c4f06b6f5b5b3ad0b8260166f0bb63a1f132455ab8a700e18d26563f10bf9`
 | `Freeze::Derive` | `Store` | `Derive` | `Env,Freeze` | `Freeze` |
 | `Freeze::Run` | `Store` | `Reduce` | `Env,Freeze,Connection` | `Freeze,Lock,Reduction` |
 | `Index::Derive` | `Store` | `Derive` | `Column,Index` | `Index` |
-| `Keys::Collect` | `Store` | `Derive` | `Capability,Composition,Route,Reducer,Feature,Check,Requirement,Subscription` | `Keys,Reduction` |
+| `Key::Collect` | `Store` | `Derive` | `Capability,Composition,Route,Reducer,Feature,Check,Requirement,Subscription` | `Keys,Reduction` |
 | `Listener::Derive` | `Store` | `Derive` | `View,Listener` | `Listener` |
 | `Lock::Verify` | `Store` | `Reduce` | `Lock,Freeze` | `Lock` |
 | `Lock::Write` | `Store` | `Derive` | `Freeze,Lock` | `Lock` |

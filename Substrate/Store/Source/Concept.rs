@@ -123,7 +123,7 @@ pub fn Set_Digest(Rows:&[Type]) -> String {
 
 	Lines.sort();
 
-	crate::Model::Digest_Of(&Lines.join("\n"))
+	Projective::File::Digest_Of(&Lines.join("\n"))
 }
 
 /// The concepts of one family, ordered by `Id`.

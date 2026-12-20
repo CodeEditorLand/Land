@@ -21,8 +21,7 @@
 //!   immediately after its declaration, only when the read is evaluated before
 //!   any effectful expression of that statement, and only when none of the
 //!   initialiser's free names appears in an expression evaluated before the
-//!   read (mechanism: `Movable`, `Scan`, `Statements`,
-//!   `EnclosingStatement`).
+//!   read (mechanism: `Movable`, `Scan`, `Statements`, `EnclosingStatement`).
 //! - `MUST` accept a candidate only when the type checker, where it runs on
 //!   both texts, reports no error code with a higher count than the original
 //!   had (mechanism: `Validate`, `match`).
@@ -202,6 +201,10 @@ fn Pass(
 
 	let Nodes = Semantic.nodes();
 
+	let mut Scanner = Scan { Effects:vec![], Names:vec![] };
+
+	Scanner.visit_program(&Program);
+
 	for SymbolId in Scoping.symbol_ids() {
 		match Scoping.symbol_is_mutated(SymbolId) {
 			true => continue,
@@ -292,6 +295,71 @@ fn Pass(
 			false => continue,
 		}
 
+		// An impure or non-movable initialiser may only enter the next
+		// statement, must be evaluated before earlier effects in it, and must
+		// not share a free name with an expression evaluated before the read.
+		let Impure = !Pure(Init);
+
+		match Impure || !Movable(Init) {
+			true => {
+				let ContainerId = Nodes.parent_id(DeclParent.id());
+
+				let Some(Spans) = Statements(&Nodes.kind(ContainerId)) else {
+					continue;
+				};
+
+				let DeclSpan = Nodes.get_node(DeclParent.id()).span();
+
+				let Some(DeclIndex) =
+					Spans.iter().position(|Each| *Each == DeclSpan)
+				else {
+					continue;
+				};
+
+				let Some(UseSpan) =
+					EnclosingStatement(Nodes, RefNodeId, ContainerId)
+				else {
+					continue;
+				};
+
+				let Some(UseIndex) =
+					Spans.iter().position(|Each| *Each == UseSpan)
+				else {
+					continue;
+				};
+
+				match UseIndex == DeclIndex + 1 {
+					true => {},
+
+					false => continue,
+				}
+
+				let Before = |Each:&Span| {
+					Each.start >= UseSpan.start && Each.end <= RefSpan.start
+				};
+
+				match Scanner.Effects.iter().any(Before) {
+					true => continue,
+
+					false => {},
+				}
+
+				let Free = FreeNames(Init);
+
+				let Shared = Scanner.Names.iter().any(|(Name, Span)| {
+					Before(Span) && Free.iter().any(|Each| Each == Name)
+				});
+
+				match Shared {
+					true => continue,
+
+					false => {},
+				}
+			},
+
+			false => {},
+		}
+
 		let InitSpan = Init.span();
 
 		let InitText =
@@ -344,19 +412,14 @@ fn Pass(
 
 /// The source type a path's extension names, or a refusal.
 fn LanguageOf(FilePath:&str) -> crate::Result::Type<SourceType> {
-	let Extension = Path::new(FilePath)
-		.extension()
-		.and_then(|Each| Each.to_str())
-		.unwrap_or("");
+	match crate::Language::Of(Path::new(FilePath)) {
+		Some(crate::Language::Enum::TS) => Ok(SourceType::ts()),
 
-	match Extension {
-		"ts" | "mts" | "cts" => Ok(SourceType::ts()),
+		Some(crate::Language::Enum::TSX) => Ok(SourceType::tsx()),
 
-		"tsx" => Ok(SourceType::tsx()),
+		Some(crate::Language::Enum::JS) => Ok(SourceType::unambiguous()),
 
-		"js" | "mjs" | "cjs" => Ok(SourceType::unambiguous()),
-
-		"jsx" => Ok(SourceType::jsx()),
+		Some(crate::Language::Enum::JSX) => Ok(SourceType::jsx()),
 
 		_ => {
 			Err(crate::Error::Enum::Script {
@@ -366,6 +429,137 @@ fn LanguageOf(FilePath:&str) -> crate::Result::Type<SourceType> {
 			})
 		},
 	}
+}
+
+/// Whether the initialiser may move past an intervening statement: a literal,
+/// a bare name or a parenthesised one; a member read copies the property and
+/// leaves the base mutable, so it stays adjacent.
+fn Movable(E:&Expression) -> bool {
+	match E {
+		Expression::StringLiteral(_)
+		| Expression::NumericLiteral(_)
+		| Expression::BooleanLiteral(_)
+		| Expression::NullLiteral(_)
+		| Expression::BigIntLiteral(_)
+		| Expression::RegExpLiteral(_)
+		| Expression::Identifier(_) => true,
+
+		Expression::TemplateLiteral(Template) => {
+			Template.expressions.is_empty()
+		},
+
+		Expression::ParenthesizedExpression(Inner) => {
+			Movable(&Inner.expression)
+		},
+
+		_ => false,
+	}
+}
+
+/// The effectful spans and identifier references of the whole program, scanned
+/// once per pass.
+struct Scan {
+	/// Spans of effectful expressions.
+	Effects:Vec<Span>,
+
+	/// Every identifier reference with its span.
+	Names:Vec<(String, Span)>,
+}
+
+impl<'a> Visit<'a> for Scan {
+	fn enter_node(&mut self, Kind:AstKind<'a>) {
+		match Kind {
+			AstKind::CallExpression(_)
+			| AstKind::NewExpression(_)
+			| AstKind::TaggedTemplateExpression(_)
+			| AstKind::AssignmentExpression(_)
+			| AstKind::UpdateExpression(_)
+			| AstKind::AwaitExpression(_)
+			| AstKind::YieldExpression(_)
+			| AstKind::ImportExpression(_) => self.Effects.push(Kind.span()),
+
+			AstKind::UnaryExpression(Unary)
+				if matches!(Unary.operator, UnaryOperator::Delete) =>
+			{
+				self.Effects.push(Kind.span());
+			},
+
+			AstKind::IdentifierReference(Id) => {
+				self.Names.push((Id.name.to_string(), Id.span));
+			},
+
+			_ => {},
+		}
+	}
+}
+
+/// The spans of the statement list a container holds, or `None` for a
+/// container kind this walker does not index.
+fn Statements(Kind:&AstKind<'_>) -> Option<Vec<Span>> {
+	match Kind {
+		AstKind::BlockStatement(Block) => {
+			Some(Block.body.iter().map(|Each| Each.span()).collect())
+		},
+
+		AstKind::FunctionBody(Body) => {
+			Some(Body.statements.iter().map(|Each| Each.span()).collect())
+		},
+
+		AstKind::Program(Prog) => {
+			Some(Prog.body.iter().map(|Each| Each.span()).collect())
+		},
+
+		AstKind::SwitchCase(Case) => {
+			Some(Case.consequent.iter().map(|Each| Each.span()).collect())
+		},
+
+		_ => None,
+	}
+}
+
+/// The span of the statement that contains `Id` inside `Container`.
+fn EnclosingStatement(
+	Nodes:&AstNodes,
+
+	Id:NodeId,
+
+	Container:NodeId,
+) -> Option<Span> {
+	for Anc in Nodes.ancestors(Id) {
+		match Nodes.parent_id(Anc.id()) == Container {
+			true => return Some(Anc.span()),
+
+			false => {},
+		}
+	}
+
+	None
+}
+
+/// The identifier names an expression reads.
+fn FreeNames(E:&Expression) -> Vec<String> {
+	struct Collector {
+		/// Names seen so far, in visit order.
+		Names:Vec<String>,
+	}
+
+	impl<'a> Visit<'a> for Collector {
+		fn visit_identifier_reference(&mut self, It:&IdentifierReference<'a>) {
+			let Name = It.name.to_string();
+
+			match self.Names.contains(&Name) {
+				true => {},
+
+				false => self.Names.push(Name),
+			}
+		}
+	}
+
+	let mut Collector = Collector { Names:vec![] };
+
+	Collector.visit_expression(E);
+
+	Collector.Names
 }
 
 /// Whether the initialiser is one of the shapes the port inlines.
@@ -413,7 +607,9 @@ fn Pure(E:&Expression) -> bool {
 		| Expression::RegExpLiteral(_)
 		| Expression::Identifier(_) => true,
 
-		Expression::TemplateLiteral(Template) => Template.expressions.is_empty(),
+		Expression::TemplateLiteral(Template) => {
+			Template.expressions.is_empty()
+		},
 
 		Expression::StaticMemberExpression(Member) => Pure(&Member.object),
 
@@ -642,4 +838,80 @@ fn Apply(
 	Sorted.sort_by_key(|Each| Each.0);
 
 	Hosted::Text::Splice(Source, &Sorted)
+}
+
+#[cfg(test)]
+mod Tests {
+	use super::*;
+
+	/// Run the script inliner on one TypeScript snippet.
+	fn Run(Source:&str) -> Option<String> {
+		crate::TypeScript::Fn(
+			Source,
+			"Test.ts",
+			&crate::Options::Struct::Default(),
+		)
+		.expect("transform")
+		.0
+	}
+
+	/// An impure initialiser does not move past an intervening statement.
+	#[test]
+	fn LoaderLoopKept() {
+		let Source = r#"function f() {
+	const _t0 = performance.now();
+	console.log("start");
+	console.log("done in " + (performance.now() - _t0));
+}"#;
+
+		assert!(Run(Source).is_none(), "impure read after another statement");
+	}
+
+	/// An impure initialiser used first in the next statement is inlined.
+	#[test]
+	fn AdjacentFirstInlined() {
+		let Source = r#"function f(Here: string) {
+	const Name = process.platform === "win32" ? "Rest.exe" : "Rest";
+	return join(Here, Name);
+}"#;
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(Out.contains("join(Here, process.platform"));
+	}
+
+	/// A free name mentioned before the read refuses the splice.
+	#[test]
+	fn CollisionBeforeReadKept() {
+		let Source = r#"function f(A: any) {
+	const X = A.b;
+	g(A, X);
+}"#;
+
+		assert!(Run(Source).is_none(), "A is read before X");
+	}
+
+	/// A member read does not move past an intervening statement.
+	#[test]
+	fn MemberReadPastStatementKept() {
+		let Source = r#"function f() {
+	const X = obj.a;
+	mutate();
+	use(X);
+}"#;
+
+		assert!(Run(Source).is_none(), "member read must stay adjacent");
+	}
+
+	/// A template literal with an expression is impure and stays adjacent.
+	#[test]
+	fn TemplateWithExpressionKept() {
+		let Source = r#"function f() {
+	const X = `a${g()}`;
+	h();
+	use(X);
+}"#;
+
+		assert!(Run(Source).is_none(), "template with expression is impure");
+	}
 }

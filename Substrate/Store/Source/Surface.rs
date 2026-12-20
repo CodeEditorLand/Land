@@ -112,7 +112,7 @@ Family! {
 			.iter()
 			.any(|One| One.Id == Each.Mechanism)
 
-			|| crate::Seal::Known(Store, crate::Table::Mechanism, &Each.Mechanism);
+			|| crate::Seal::Known(Store, Tabular::Table::Mechanism, &Each.Mechanism);
 
 		S!(Guard(
 			Known,

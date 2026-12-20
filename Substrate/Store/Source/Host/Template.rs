@@ -130,7 +130,7 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	let Bindings = Bindings.join(";");
 
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Id,
 		&Each.Contract,
 		&Each.Host,

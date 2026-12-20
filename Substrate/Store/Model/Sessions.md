@@ -3,33 +3,7 @@
 # Store - Sessions
 
 revision: `working-tree`
-digest: `da10dbbf5edb0793c80d31d4257dd79464edd099de75d44793f71d7f3d3d6843`
+digest: `543457db5a0a8e9cf901689808c5cbb9152ce38365234d5a773133d9d9d3be26`
 
 | Id | Started | Ended | Revision | Selection |
-|---|---|---|---:|---|
-| `mine-1797400023` | 1797400023 | - | 1 | `Active` |
-| `mine-1797400112` | 1797400112 | - | 1 | `Active` |
-| `mine-1797400148` | 1797400148 | - | 1 | `Active` |
-| `mine-1797403839` | 1797403839 | - | 1 | `Active` |
-| `session-1797393846` | `session-1797393846` | `session-1797393846` | - | `Desktop+Sky` |
-| `session-1797393867` | `session-1797393867` | `session-1797393867` | - | `Desktop+Sky` |
-| `session-1797394042` | `session-1797394042` | `session-1797394042` | - | `Desktop+Sky` |
-| `session-1797396376` | `session-1797396376` | `session-1797396376` | - | `Desktop+Sky` |
-| `session-1797396390` | `session-1797396390` | `session-1797396390` | - | `Desktop+Sky` |
-| `session-1797396782` | `session-1797396782` | `session-1797396782` | - | `Desktop+Sky` |
-| `session-1797396842` | `session-1797396842` | `session-1797396842` | - | `Desktop+Sky` |
-| `session-1797396862` | `session-1797396862` | `session-1797396862` | - | `Desktop+Sky` |
-| `session-1797396991` | `session-1797396991` | `session-1797396991` | - | `Desktop+Sky` |
-| `session-1797397216` | `session-1797397216` | `session-1797397216` | - | `Desktop+Sky` |
-| `session-1797397268` | `session-1797397268` | `session-1797397268` | - | `Desktop+Sky` |
-| `session-1797397311` | `session-1797397311` | `session-1797397311` | - | `Desktop+Sky` |
-| `session-1797397342` | `session-1797397342` | `session-1797397342` | - | `Desktop+Sky` |
-| `session-1797397717` | `session-1797397717` | `session-1797397717` | - | `Desktop+Sky` |
-| `session-1797403584` | `session-1797403584` | `session-1797403584` | - | `Desktop+Sky` |
-| `session-1797403761` | `session-1797403761` | `session-1797403761` | - | `Desktop+Sky` |
-| `session-1797403935` | `session-1797403935` | `session-1797403935` | - | `Desktop+Sky` |
-| `session-1797403998` | `session-1797403998` | `session-1797403998` | - | `Desktop+Sky` |
-| `session-1797404235` | `session-1797404235` | `session-1797404235` | - | `Desktop+Sky` |
-| `session-1797404310` | `session-1797404310` | `session-1797404310` | - | `Desktop+Sky` |
-| `session-1797404386` | `session-1797404386` | `session-1797404386` | - | `Desktop+Sky` |
-| `session-1797404460` | `session-1797404460` | `session-1797404460` | - | `Desktop+Sky` |
+|---|---|---|---|---|

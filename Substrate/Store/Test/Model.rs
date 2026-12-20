@@ -98,7 +98,7 @@ fn the_store_requirements_projection_is_current() {
 		&Store::Spec::Record(),
 	);
 
-	Store::Model::Gate(CrateDir, "Requirement.md", &Expected)
+	Projective::File::Gate(CrateDir, "Requirement.md", &Expected)
 		.expect("the store requirement projection is current");
 
 	// The declaration is also rows in the store: the Console's `requirement`
@@ -144,10 +144,10 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Changes("Land", "working-tree", &Row);
 
-		Store::Model::Write(&Land, "Changes.md", &Text)
+		Projective::File::Write(&Land, "Changes.md", &Text)
 			.expect("writes changes");
 
-		Store::Model::Gate(&Land, "Changes.md", &Text)
+		Projective::File::Gate(&Land, "Changes.md", &Text)
 			.expect("the change journal projection is current");
 
 		// The protocol machines: defaults are authored; the projection is
@@ -164,18 +164,18 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Machines("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "Machines.md", &Text)
+		Projective::File::Write(CrateDir, "Machines.md", &Text)
 			.expect("writes machines");
 
-		Store::Model::Gate(CrateDir, "Machines.md", &Text)
+		Projective::File::Gate(CrateDir, "Machines.md", &Text)
 			.expect("the machines projection is current");
 
 		let Text = Store::Model::States("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "States.md", &Text)
+		Projective::File::Write(CrateDir, "States.md", &Text)
 			.expect("writes states");
 
-		Store::Model::Gate(CrateDir, "States.md", &Text)
+		Projective::File::Gate(CrateDir, "States.md", &Text)
 			.expect("the states projection is current");
 
 		// Trees, capabilities, compositions and the expected compile manifest.
@@ -185,17 +185,17 @@ fn the_store_requirements_projection_is_current() {
 
 		let Tree_Row = Store::Tree::JSON_Rows(&Store).expect("reads trees");
 
-		let Text = Store::Model::Family(
+		let Text = Projective::Render::Family(
 			"Store",
 			"working-tree",
 			&Store::Tree::Descriptor(),
 			&Tree_Row,
 		);
 
-		Store::Model::Write(CrateDir, "Trees.md", &Text)
+		Projective::File::Write(CrateDir, "Trees.md", &Text)
 			.expect("writes trees projection");
 
-		Store::Model::Gate(CrateDir, "Trees.md", &Text)
+		Projective::File::Gate(CrateDir, "Trees.md", &Text)
 			.expect("the trees projection is current");
 
 		let Derived =
@@ -210,10 +210,10 @@ fn the_store_requirements_projection_is_current() {
 		let Text =
 			Store::Model::Capabilities("Store", "working-tree", &Capabilities);
 
-		Store::Model::Write(CrateDir, "Capabilities.md", &Text)
+		Projective::File::Write(CrateDir, "Capabilities.md", &Text)
 			.expect("writes capabilities");
 
-		Store::Model::Gate(CrateDir, "Capabilities.md", &Text)
+		Projective::File::Gate(CrateDir, "Capabilities.md", &Text)
 			.expect("the capabilities projection is current");
 
 		// Authored routes: command -> handler, owner, required capability
@@ -226,10 +226,10 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Routes("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "Routes.md", &Text)
+		Projective::File::Write(CrateDir, "Routes.md", &Text)
 			.expect("writes routes");
 
-		Store::Model::Gate(CrateDir, "Routes.md", &Text)
+		Projective::File::Gate(CrateDir, "Routes.md", &Text)
 			.expect("the routes projection is current");
 
 		Store::Composition::Write(&Store, &Store::Composition::Defaults())
@@ -241,10 +241,10 @@ fn the_store_requirements_projection_is_current() {
 		let Text =
 			Store::Model::Compositions("Store", "working-tree", &Compositions);
 
-		Store::Model::Write(CrateDir, "Compositions.md", &Text)
+		Projective::File::Write(CrateDir, "Compositions.md", &Text)
 			.expect("writes compositions");
 
-		Store::Model::Gate(CrateDir, "Compositions.md", &Text)
+		Projective::File::Gate(CrateDir, "Compositions.md", &Text)
 			.expect("the compositions projection is current");
 
 		let Routes = Store::Route::Read(&Store).expect("reads routes");
@@ -276,10 +276,10 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Manifests("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "Manifests.md", &Text)
+		Projective::File::Write(CrateDir, "Manifests.md", &Text)
 			.expect("writes manifests");
 
-		Store::Model::Gate(CrateDir, "Manifests.md", &Text)
+		Projective::File::Gate(CrateDir, "Manifests.md", &Text)
 			.expect("the manifests projection is current");
 
 		// Rails: selections, subscriptions, reducer, journal.
@@ -316,19 +316,19 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Rails("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "Rails.md", &Text).expect("writes rails");
+		Projective::File::Write(CrateDir, "Rails.md", &Text).expect("writes rails");
 
-		Store::Model::Gate(CrateDir, "Rails.md", &Text)
+		Projective::File::Gate(CrateDir, "Rails.md", &Text)
 			.expect("the rails projection is current");
 
 		let Row = Store::Rail::Read_Touches(&Store).expect("reads touches");
 
 		let Text = Store::Model::Touches("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "Touches.md", &Text)
+		Projective::File::Write(CrateDir, "Touches.md", &Text)
 			.expect("writes touches");
 
-		Store::Model::Gate(CrateDir, "Touches.md", &Text)
+		Projective::File::Gate(CrateDir, "Touches.md", &Text)
 			.expect("the touches projection is current");
 
 		let Row =
@@ -336,27 +336,27 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Subscriptions("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "Subscriptions.md", &Text)
+		Projective::File::Write(CrateDir, "Subscriptions.md", &Text)
 			.expect("writes subscriptions");
 
-		Store::Model::Gate(CrateDir, "Subscriptions.md", &Text)
+		Projective::File::Gate(CrateDir, "Subscriptions.md", &Text)
 			.expect("the subscriptions projection is current");
 
 		let Row = Store::Selection::Read(&Store).expect("reads selections");
 
 		let Text = Store::Model::Selections("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "Selections.md", &Text)
+		Projective::File::Write(CrateDir, "Selections.md", &Text)
 			.expect("writes selections");
 
-		Store::Model::Gate(CrateDir, "Selections.md", &Text)
+		Projective::File::Gate(CrateDir, "Selections.md", &Text)
 			.expect("the selections projection is current");
 
 		// Checks, diagnostics and the reduction journal.
 		Store::Check::Write(&Store, &Store::Check::Defaults())
 			.expect("writes checks");
 
-		let Digest = Store::Model::Digest_Of(
+		let Digest = Projective::File::Digest_Of(
 			&Store::Rail::Read(&Store)
 				.expect("reads rails")
 				.iter()
@@ -484,10 +484,10 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Checks("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "Checks.md", &Text)
+		Projective::File::Write(CrateDir, "Checks.md", &Text)
 			.expect("writes checks");
 
-		Store::Model::Gate(CrateDir, "Checks.md", &Text)
+		Projective::File::Gate(CrateDir, "Checks.md", &Text)
 			.expect("the checks projection is current");
 
 		let Row =
@@ -495,20 +495,20 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Diagnostics("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "Diagnostics.md", &Text)
+		Projective::File::Write(CrateDir, "Diagnostics.md", &Text)
 			.expect("writes diagnostics");
 
-		Store::Model::Gate(CrateDir, "Diagnostics.md", &Text)
+		Projective::File::Gate(CrateDir, "Diagnostics.md", &Text)
 			.expect("the diagnostics projection is current");
 
 		let Row = Store::Reduction::Read(&Store).expect("reads reductions");
 
 		let Text = Store::Model::Reductions("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "Reductions.md", &Text)
+		Projective::File::Write(CrateDir, "Reductions.md", &Text)
 			.expect("writes reductions");
 
-		Store::Model::Gate(CrateDir, "Reductions.md", &Text)
+		Projective::File::Gate(CrateDir, "Reductions.md", &Text)
 			.expect("the reductions projection is current");
 
 		// Reducers and features: the registries the Console and gates read.
@@ -519,10 +519,10 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Reducers("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "Reducers.md", &Text)
+		Projective::File::Write(CrateDir, "Reducers.md", &Text)
 			.expect("writes reducers");
 
-		Store::Model::Gate(CrateDir, "Reducers.md", &Text)
+		Projective::File::Gate(CrateDir, "Reducers.md", &Text)
 			.expect("the reducers projection is current");
 
 		let Order =
@@ -563,10 +563,10 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Features("Store", "working-tree", &Row);
 
-		Store::Model::Write(CrateDir, "Features.md", &Text)
+		Projective::File::Write(CrateDir, "Features.md", &Text)
 			.expect("writes features");
 
-		Store::Model::Gate(CrateDir, "Features.md", &Text)
+		Projective::File::Gate(CrateDir, "Features.md", &Text)
 			.expect("the features projection is current");
 
 		Store::Port::Write(&Store, &Store::Port::Defaults())
@@ -605,14 +605,14 @@ fn the_store_requirements_projection_is_current() {
 			let Row = (Family.Rows)(&Store).expect("reads family rows");
 
 			let Text =
-				Store::Model::Family("Store", "working-tree", &Family, &Row);
+				Projective::Render::Family("Store", "working-tree", &Family, &Row);
 
 			let File = format!("{}.md", Family.Title);
 
-			Store::Model::Write(CrateDir, &File, &Text)
+			Projective::File::Write(CrateDir, &File, &Text)
 				.expect("writes family projection");
 
-			Store::Model::Gate(CrateDir, &File, &Text)
+			Projective::File::Gate(CrateDir, &File, &Text)
 				.expect("the family projection is current");
 		}
 
@@ -620,10 +620,10 @@ fn the_store_requirements_projection_is_current() {
 
 		let Text = Store::Model::Replay("Store", "working-tree", &State);
 
-		Store::Model::Write(CrateDir, "Replay.md", &Text)
+		Projective::File::Write(CrateDir, "Replay.md", &Text)
 			.expect("writes replay");
 
-		Store::Model::Gate(CrateDir, "Replay.md", &Text)
+		Projective::File::Gate(CrateDir, "Replay.md", &Text)
 			.expect("the replay projection is current");
 	}
 }
@@ -645,7 +645,7 @@ fn a_json_cell_with_spaces_renders_as_inline_code() {
 		"Output": "",
 	})];
 
-	let Text = Store::Model::Family(
+	let Text = Projective::Render::Family(
 		"Store",
 		"working-tree",
 		&Store::Candidate::Descriptor(),
@@ -665,7 +665,7 @@ fn a_json_cell_with_spaces_renders_as_inline_code() {
 
 #[test]
 fn a_plain_cell_escapes_html_and_when_keeps_comments() {
-	let Text = Store::Model::Render(
+	let Text = Projective::Render::Render(
 		"Store",
 		"Probe",
 		"working-tree",
@@ -691,7 +691,7 @@ fn a_plain_cell_escapes_html_and_when_keeps_comments() {
 
 #[test]
 fn a_key_chord_is_broken_and_indented() {
-	let Text = Store::Model::Render(
+	let Text = Projective::Render::Render(
 		"Store",
 		"Probe",
 		"working-tree",

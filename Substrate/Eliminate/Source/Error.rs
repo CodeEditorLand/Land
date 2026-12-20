@@ -2,32 +2,28 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the closed set of failures: `IO`, `Parse`, `Script` and
-//!   `GlobPattern`.
-//! - `MUST` keep each conversion's source error (mechanism: `#[from]` on `IO`
-//!   and `GlobPattern`; `Source` fields on `Parse` and `Script`).
-//! - `MUST` name the file in `Parse` and `Script` (mechanism: `Path` field and
-//!   `#[error(...)]` format); `IO` and `GlobPattern` carry the library error.
+//! - `Enum`: the closed set of failures: `Parse` for Rust source, `Script` for
+//!   a script (unsupported extension, parse diagnostic or overlapping edit) and
+//!   `Write` for a failed `Emit` write.
+//! - `MUST` name the file in every variant (mechanism: `Path` field and
+//!   `#[error(...)]` format); `Parse` keeps the `syn` error, `Script` and
+//!   `Write` carry the diagnostic text.
 //!
 //! ## Limits
 //!
-//! - Does not classify a failure beyond the four variants.
-//! - Does not report which inlining stage failed beyond the variant.
+//! - Does not carry read or glob failures; the caller's walk layer owns those.
+//! - Does not classify a failure beyond the three variants.
 //!
-//! Because: the transform walks a tree and writes files back, so a failure
-//! has to say which file and which stage stopped it; one enum keeps the list
-//! closed and lets `?` convert each library error once.
+//! Because: the library transforms text and writes its own `Emit` stage, so
+//! its failure set is the two parse failures and the write; read and pattern
+//! errors belong to the caller.
 
 use thiserror::Error;
 
 /// Every way an inlining pass can fail.
 #[derive(Error, Debug)]
 pub enum Enum {
-	/// An operating-system error.
-	#[error("IO error: {0}")]
-	IO(#[from] std::io::Error),
-
-	/// A source file did not parse.
+	/// A Rust source file did not parse.
 	#[error("Parse error in {Path}: {Source}")]
 	Parse { Path:String, Source:syn::Error },
 
@@ -35,10 +31,7 @@ pub enum Enum {
 	#[error("Parse error in {Path}: {Source}")]
 	Script { Path:String, Source:String },
 
-	/// A glob pattern did not compile.
-	///
-	/// Two tokens because the failure is the pattern, not the glob library;
-	/// no single word carries both.
-	#[error("Glob pattern error: {0}")]
-	GlobPattern(#[from] globset::Error),
+	/// The `Emit` stage could not write the file.
+	#[error("Write error in {Path}: {Source}")]
+	Write { Path:String, Source:String },
 }

@@ -108,7 +108,7 @@ pub fn Advance(Store:&std::path::Path) -> Result<Type, String> {
 		.collect::<Vec<_>>()
 		.join(";");
 
-	let Input = crate::Model::Digest_Of(&Table_Text);
+	let Input = Projective::File::Digest_Of(&Table_Text);
 
 	let Counts = crate::Family::All()
 		.iter()

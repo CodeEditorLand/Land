@@ -67,7 +67,7 @@ Family! {
 		}
 
 		S!(Guard(
-			crate::Seal::Known(Store, crate::Table::Capability, &Each.Capability),
+			crate::Seal::Known(Store, Tabular::Table::Capability, &Each.Capability),
 
 			format!(
 				"capability `{}` is absent",
@@ -77,14 +77,14 @@ Family! {
 		));
 
 		S!(Guard(
-			crate::Seal::Known(Store, crate::Table::Reducer, &Each.Reducer),
+			crate::Seal::Known(Store, Tabular::Table::Reducer, &Each.Reducer),
 
 			format!("reducer `{}` is absent", Each.Reducer)
 		));
 
 		if !Each.Type.is_empty()
 
-			&& !crate::Seal::Known(Store, crate::Table::Schema, &Each.Type)
+			&& !crate::Seal::Known(Store, Tabular::Table::Schema, &Each.Type)
 
 		{
 			return Err(format!(

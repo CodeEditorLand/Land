@@ -148,7 +148,7 @@ fn Snapshot_Of(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
 		.join("\n");
 
 	Ok(Snapshot {
-		Digest:crate::Model::Digest_Of(&Joined),
+		Digest:Projective::File::Digest_Of(&Joined),
 		Id:Each.Id.clone(),
 		Reads,
 	})

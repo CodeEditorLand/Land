@@ -74,9 +74,9 @@ Family! {
 			&[("Id", &Each.Id), ("Element", &Each.Element)],
 		)?;
 
-		crate::S2::Cell::Validate_Path(&Each.Path)?;
+		Spatial::Cell::Validate_Path(&Each.Path)?;
 
-		crate::S2::Cell::Validate_Region(&Each.Region)?;
+		Spatial::Cell::Validate_Region(&Each.Region)?;
 
 		Operational::Seal::Sealed(
 			"S2 flow",
@@ -113,7 +113,7 @@ pub fn Digest_For(Each:&Type) -> String {
 
 /// The stored seed flow: the boot `Advance` sequence owned by Rest.
 fn Defaults_Decl() -> Vec<Type> {
-	let Root = crate::S2::Cell::Key(1u64 << 60);
+	let Root = Spatial::Cell::Key(1u64 << 60);
 
 	let mut Row = Type {
 		Checks:Vec::new(),

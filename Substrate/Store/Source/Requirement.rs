@@ -17,7 +17,7 @@
 
 use std::path::Path;
 
-use crate::Table;
+use Tabular::Table;
 
 Family! {
 

@@ -20,7 +20,7 @@ use redb::ReadableDatabase;
 use serde::{Deserialize, Serialize};
 use bbtree::unsync::BBTreeMap;
 
-use crate::Table;
+use Tabular::Table;
 
 Family! {
 
@@ -188,7 +188,7 @@ pub fn Reduce(
 
 /// Append (upsert) touches to the journal.
 pub fn Write_Touches(Store:&Path, Row:&[Touch]) -> Result<usize, String> {
-	let Inner = crate::Open::Write(Store)?;
+	let Inner = Tabular::Open::Write(Store)?;
 
 	let Write = S!(Try(Inner.begin_write()))?;
 
@@ -209,13 +209,13 @@ pub fn Write_Touches(Store:&Path, Row:&[Touch]) -> Result<usize, String> {
 
 /// Every touch the store holds, sorted by rail then sequence.
 pub fn Read_Touches(Store:&Path) -> Result<Vec<Touch>, String> {
-	let Inner = crate::Open::Read(Store)?;
+	let Inner = Tabular::Open::Read(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Row = crate::Row::Bytes(&Read, Table::Touch)?;
+	let Row = Tabular::Row::Bytes(&Read, Table::Touch)?;
 
-	let mut Out:Vec<Touch> = crate::Row::Parse(Row, |Key, Bytes| {
+	let mut Out:Vec<Touch> = Tabular::Row::Parse(Row, |Key, Bytes| {
 		S!(Spanned(serde_json::from_slice(Bytes), "touch `{}`: {}", Key))
 	})?;
 

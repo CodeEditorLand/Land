@@ -308,7 +308,7 @@ fn every_family_descriptor_is_well_formed() {
 
 	let Store = Fixture.Store();
 
-	Store::Open::Write(&Store).expect("creates the scratch store");
+	Tabular::Open::Write(&Store).expect("creates the scratch store");
 
 	let Families = Store::Family::All();
 
@@ -847,7 +847,7 @@ fn the_chain_declares_from_the_facts() {
 	);
 
 	for Cap in Capabilities.iter().filter(|Each| Each.Compiled) {
-		let Flag = Connective::Cfg::Capability_Name(&Cap.Feature);
+		let Flag = Compositional::Cfg::Capability_Name(&Cap.Feature);
 
 		assert!(
 			Subscriptions

@@ -93,7 +93,7 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 			Ok(Value {
 				By:String::from("Rail::Reduce"),
 
-				Digest:crate::Model::Digest_Of(&Text),
+				Digest:Projective::File::Digest_Of(&Text),
 
 				Inputs,
 
@@ -129,7 +129,7 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 			Ok(Value {
 				By:String::from("Position::Derive"),
 
-				Digest:crate::Model::Digest_Of(&Text),
+				Digest:Projective::File::Digest_Of(&Text),
 
 				Inputs,
 
@@ -187,7 +187,7 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 			Ok(Value {
 				By:String::from("Manifest::Derive_From_Rails"),
 
-				Digest:crate::Model::Digest_Of(&Text),
+				Digest:Projective::File::Digest_Of(&Text),
 
 				Inputs,
 
@@ -230,7 +230,7 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 			Ok(Value {
 				By:String::from("Feature::Derive"),
 
-				Digest:crate::Model::Digest_Of(&Text),
+				Digest:Projective::File::Digest_Of(&Text),
 
 				Inputs,
 

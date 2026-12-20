@@ -318,7 +318,7 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 
 			let Rows = (One.Rows)(Store)?;
 
-			Model::Family(Element, "working-tree", &One, &Rows)
+			Projective::Render::Family(Element, "working-tree", &One, &Rows)
 		},
 	};
 
@@ -398,7 +398,7 @@ pub fn Fn(
 		.map(|(File, Recipe):&(String, Recipe)| -> Result<PathBuf, String> {
 			let Text = Render(Store, Element, *Recipe)?;
 
-			Model::Write(Dir, File.as_str(), &Text)
+			Projective::File::Write(Dir, File.as_str(), &Text)
 		})
 		.collect();
 
@@ -499,7 +499,7 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 
 		let Text = S!(std::fs::read_to_string(At) |> Default);
 
-		Parts.push(format!("{Name}={}", Model::Digest_Of(&Text)));
+		Parts.push(format!("{Name}={}", Projective::File::Digest_Of(&Text)));
 	}
 
 	// The receipt records the selection it was projected under: the same files
@@ -509,9 +509,9 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 		.map(|Each| format!("{}+{}", Each.Composition, Each.Host))
 		.unwrap_or_else(|_| String::from("none"));
 
-	Parts.push(format!("Selection={}", Model::Digest_Of(&Selection)));
+	Parts.push(format!("Selection={}", Projective::File::Digest_Of(&Selection)));
 
-	let Output = Model::Digest_Of(&Parts.join(";"));
+	let Output = Projective::File::Digest_Of(&Parts.join(";"));
 
 	let Short:String = Output.chars().take(12).collect();
 

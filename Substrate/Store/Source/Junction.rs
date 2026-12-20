@@ -234,7 +234,7 @@ fn Resolve(
 /// `Publish` wrote it relative to - so a record can be read from wherever the
 /// consumer runs.
 fn Verify(Store:&Path, One:&crate::Publish::Published) -> Result<(), String> {
-	let Path = crate::Address::Locate(Store, &One.At)?;
+	let Path = Tabular::Address::Locate(Store, &One.At)?;
 
 	let Actual = crate::Publish::Digest(&Path)
 		.map_err(|Why| format!("address unreadable: {Why}"))?;

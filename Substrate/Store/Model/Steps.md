@@ -3,15 +3,7 @@
 # Store - Steps
 
 revision: `working-tree`
-digest: `b405eb872480128192267c3e456dde8a7e658e57b317b046ddfadde2dede4243`
+digest: `7678c52c6371e4504837a1eca53e78a259b326653e31f17fe19fa89ae9d852b2`
 
 | Id | Procedure | Profile | Input | Digest | Command | Gate | Outcome | Receipt |
 |---|---|---|---|---|---|---|---|---|
-| `Procedure/Export/build` | `Procedure/Export` | `debug-mountain` | `4f095420f9f0fcf1fc940760c0b32f6a35661ed777cc6243b24896470f1f19a2` | - | - | - | `Refused` | - |
-| `Procedure/Export/compile` | `Procedure/Export` | `debug-mountain` | `4f095420f9f0fcf1fc940760c0b32f6a35661ed777cc6243b24896470f1f19a2` | `f549bff1c951d366b6a92793fb4acd3c951f1b1375d01fb4cac40257d8f94aa1` | /Volumes/CORSAIR/Developer/macOS/Application/CodeEditorLand/Land/Target/debug/Rest server | junction Rest/Tree closed | `Ran` | - |
-| `Procedure/Export/derive` | `Procedure/Export` | `debug-mountain` | `4f095420f9f0fcf1fc940760c0b32f6a35661ed777cc6243b24896470f1f19a2` | `6ea4b5d9a9a52371f108be0062456116fb95ee8e45860156bdc7da0ada6c18cd` | `Selection::Derive` | cargo test -p Store --test Selection | `Ran` | - |
-| `Procedure/Export/package` | `Procedure/Export` | `debug-mountain` | `4f095420f9f0fcf1fc940760c0b32f6a35661ed777cc6243b24896470f1f19a2` | `988eab38cfcd7a81a037a34c35d938e7629d23b9773583afa7b503324922b0c5` | - | - | `Pending` | - |
-| `Procedure/Export/resolve` | `Procedure/Export` | `debug-mountain` | `4f095420f9f0fcf1fc940760c0b32f6a35661ed777cc6243b24896470f1f19a2` | `e05ee221d4b73878811db410793b0dc3ee70ecfe6f0959ad487a8b200c745b4c` | `Constraint::From` | cargo test -p Store --test Constraint | `Ran` | - |
-| `Procedure/Export/settle` | `Procedure/Export` | `debug-mountain` | `4f095420f9f0fcf1fc940760c0b32f6a35661ed777cc6243b24896470f1f19a2` | `ccfd3d3b03a9a54b813030959663e4fb8fe7b8ee19333ba78e8149bdfee697c0` | - | - | `Pending` | - |
-| `Procedure/Export/stage` | `Procedure/Export` | `debug-mountain` | `4f095420f9f0fcf1fc940760c0b32f6a35661ed777cc6243b24896470f1f19a2` | `f549bff1c951d366b6a92793fb4acd3c951f1b1375d01fb4cac40257d8f94aa1` | junction Rest/Tree | Rest/Tree closed | `Ran` | - |
-| `Procedure/Export/verify` | `Procedure/Export` | `debug-mountain` | `4f095420f9f0fcf1fc940760c0b32f6a35661ed777cc6243b24896470f1f19a2` | `0720816d051ff71d08472efa0b9528909d0904ff83bf6d5444ce1651c66fdfaf` | - | - | `Pending` | - |

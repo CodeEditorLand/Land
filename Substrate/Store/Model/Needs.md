@@ -3,8 +3,7 @@
 # Store - Needs
 
 revision: `working-tree`
-digest: `8e3a24a135fa5435c03dfd2aa6650bcff618ae44f60f1ba4bea353dfcca32ae7`
+digest: `2c0626aa3ff98ed84fbd7540df05e42d7e3e64055556e272613f9c0ce4744836`
 
 | Tool | Use | Reason | Gate |
 |---|---|---|---|
-| `ast-grep` | `Use::ast_grep` | structural AST search and rewrite queries | cargo test -p Build |

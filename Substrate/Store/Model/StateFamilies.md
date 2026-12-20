@@ -3,16 +3,10 @@
 # Store - StateFamilies
 
 revision: `working-tree`
-digest: `6f54517c6cb009ebfe54a2eda368cf0fabe3e61b245fb9fb4e0a356e994cead4`
+digest: `ce71b7aa651cda2fdc821f2d0dc148abcbbbddf34478d670cb7ff4dcee0f0846`
 
 | Name | Module | Line | Members |
 |---|---|---:|---|
-| `Configuration` | `Machine::Defaults` | 0 | `["Applied","Default","Loaded","Updated"]` |
-| `ExtensionHost` | `Machine::Defaults` | 0 | `["Absent","Active","Crashed","Starting","Stopped"]` |
-| `Lifecycle` | `Machine::Defaults` | 0 | `["Eventually","Ready","Restored","Shutdown","ShuttingDown","Starting"]` |
-| `Storage` | `Machine::Defaults` | 0 | `["Empty","Flushed","Loaded","Written"]` |
-| `Window` | `Machine::Defaults` | 0 | `["Absent","Closed","Visible"]` |
-| `Workspace` | `Machine::Defaults` | 0 | `["Absent","Changed","Closed","Open"]` |
 | `EventPhase` | `vs/base/browser/performance.ts` | 33 | `["Before","InProgress","Finished"]` |
 | `SashState` | `vs/base/browser/ui/sash/sash.ts` | 118 | `["Disabled","AtMinimum","AtMaximum","Enabled"]` |
 | `AsyncIterableSourceState` | `vs/base/common/async.ts` | 2057 | `["Initial","DoneOK","DoneError"]` |

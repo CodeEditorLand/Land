@@ -128,7 +128,7 @@ Family! {
 			.iter()
 			.any(|One| One.Id == Each.Contract)
 
-			|| crate::Seal::Known(Store, crate::Table::Host_Contract, &Each.Contract);
+			|| crate::Seal::Known(Store, Tabular::Table::Host_Contract, &Each.Contract);
 
 		S!(Guard(
 			Known,
@@ -176,7 +176,7 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	let Tokens = Tokens.join(",");
 
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Id,
 		&Each.Contract,
 		&Bindings,

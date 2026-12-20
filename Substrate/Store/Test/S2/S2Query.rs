@@ -116,25 +116,25 @@ fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
 fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 	let Row = |Id:u64| {
 		let mut Each = Store::S2::Cell::Type {
-			Cell:Store::S2::Cell::Key(Id),
+			Cell:Spatial::Cell::Key(Id),
 
 			Digest:String::new(),
 
-			Face:Store::S2::Cell::Face(Id),
+			Face:Spatial::Cell::Face(Id),
 
 			Family:String::from("S2Shape"),
 
 			Kind:String::from("Shape"),
 
-			Level:Store::S2::Cell::Level(Id),
+			Level:Spatial::Cell::Level(Id),
 
-			Parent:Store::S2::Cell::Parent(Id)
-				.map(Store::S2::Cell::Key)
+			Parent:Spatial::Cell::Parent(Id)
+				.map(Spatial::Cell::Key)
 				.unwrap_or_default(),
 
 			Ref:String::from("test"),
 
-			Token:Store::S2::Cell::Token(Id),
+			Token:Spatial::Cell::Token(Id),
 		};
 
 		Each.Digest = Store::S2::Cell::Digest_For(&Each);
@@ -142,13 +142,13 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 		Each
 	};
 
-	let Module = Store::S2::Cell::Cell_Of_Path(&["src/statusbar.ts"]).unwrap();
+	let Module = Spatial::Cell::Cell_Of_Path(&["src/statusbar.ts"]).unwrap();
 
 	let Declaration =
-		Store::S2::Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
+		Spatial::Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
 			.unwrap();
 
-	let Other = Store::S2::Cell::Cell_Of_Path(&["src/other.ts"]).unwrap();
+	let Other = Spatial::Cell::Cell_Of_Path(&["src/other.ts"]).unwrap();
 
 	let At = Scratch("s2-query");
 
@@ -166,7 +166,7 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 	);
 
 	assert!(
-		Inside.iter().all(|Each| { Each.Cell != Store::S2::Cell::Key(Other) })
+		Inside.iter().all(|Each| { Each.Cell != Spatial::Cell::Key(Other) })
 	);
 
 	let One =
@@ -175,7 +175,7 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 
 	assert_eq!(One.len(), 1);
 
-	assert_eq!(One[0].Cell, Store::S2::Cell::Key(Declaration));
+	assert_eq!(One[0].Cell, Spatial::Cell::Key(Declaration));
 
 	let _ = std::fs::remove_file(&At);
 }
@@ -221,7 +221,7 @@ fn Invocations_In_Follows_Their_Sequence_Cell() {
 	]);
 
 	let Cell =
-		Store::S2::Cell::Cell_Of_Path(&["Plane", "RendererMain"]).unwrap();
+		Spatial::Cell::Cell_Of_Path(&["Plane", "RendererMain"]).unwrap();
 
 	let Main = S2::Query::Invocations_In(&S2.Invocations, &S2.Sequences, Cell);
 

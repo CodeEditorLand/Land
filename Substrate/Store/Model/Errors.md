@@ -3,18 +3,7 @@
 # Store - Errors
 
 revision: `working-tree`
-digest: `9cdb53608ab3d643860f6194e31fc2e339e0ad8900dbbe2cda0942d6dc6aeedb`
+digest: `5b5fc761f88e4f6f609f81aa81db69873acff7a561799448276c5aecc7aad000`
 
 | Id | Boundary | Kind | Code | When | Recovery | Gate |
 |---|---|---|---|---|---|---|
-| `Configuration.InvalidValue` | `Configuration` | `Refusal` | `E_CFG_VALUE` | `Loaded--Update-->Updated` | `refuse` | cargo test -p Build |
-| `Document.DirtyOnClose` | `Document` | `Refusal` | `E_DOC_DIRTY_CLOSE` | `Dirty--Close-->Closed` | `confirm` | cargo test -p Build |
-| `Document.SaveError` | `Document` | `Error` | `E_DOC_SAVE` | `Dirty--SaveError-->Dirty` | `retry-or-notify` | cargo test -p Build |
-| `ExtensionHost.ActivateFailed` | `ExtensionHost` | `Error` | `E_EXT_ACTIVATE` | `Starting--Activate-->Active` | `report` | cargo test -p Build |
-| `ExtensionHost.Crash` | `ExtensionHost` | `Error` | `E_EXT_CRASH` | `Active--Crash-->Crashed` | `restart-or-report` | cargo test -p Build |
-| `IPC.PayloadMismatch` | `IPC` | `Error` | `E_IPC_PAYLOAD` | `decode` | `refuse` | cargo test -p Build |
-| `IPC.UnhandledMethod` | `IPC` | `Refusal` | `E_IPC_METHOD` | `dispatch-fallback` | `report` | cargo test -p Build |
-| `Lifecycle.BeforeShutdownVeto` | `Lifecycle` | `Refusal` | `E_LIFE_VETO` | `ShuttingDown--Veto-->Eventually` | `cancel` | cargo test -p Build |
-| `Route.NoHandler` | `Route` | `Refusal` | `E_ROUTE_HANDLER` | `Undecided--Decide-->Routed` | `stub` | cargo test -p Build |
-| `Storage.Corrupt` | `Storage` | `Error` | `E_STORAGE_CORRUPT` | `Empty--Load-->Loaded` | `reset` | cargo test -p Build |
-| `Terminal.SpawnFailed` | `Terminal` | `Error` | `E_TERM_SPAWN` | `Terminal--Start-->Running` | `report` | cargo test -p Build |

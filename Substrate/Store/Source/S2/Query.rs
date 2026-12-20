@@ -96,7 +96,7 @@ pub fn Cells_In(
 		|Min, Max| {
 			crate::Family::Read_Range::<crate::S2::Cell::Type>(
 				Store,
-				crate::Table::S2Cell,
+				Tabular::Table::S2Cell,
 				Min,
 				Max,
 			)
@@ -115,7 +115,7 @@ pub fn Cells_In_Path(
 		|Min, Max| {
 			crate::Family::Read_Range::<crate::S2::Cell::Type>(
 				Store,
-				crate::Table::S2Cell,
+				Tabular::Table::S2Cell,
 				Min,
 				Max,
 			)

@@ -2,14 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Seal::Digest(<Parts>)` MUST join the parts with `|` and equal
-//!   `Model::Digest_Of` over the same joined text.
-//! - `Seal::Require(<Subject>, <Fields>)` MUST refuse an empty field naming
-//!   `<Subject>` and the missing field (mechanism: `Result`).
-//! - `Seal::One_Of(<Subject>, <Id>, <Field>, <Value>, <Allowed>)` MUST refuse a
-//!   value outside the set naming the field and value (mechanism: `Result`).
-//! - `Seal::Sealed(<Subject>, <Id>, <Stored>, <Computed>)` MUST refuse a
-//!   mismatch naming both digests (mechanism: `Result`).
+//! - `Operational::Seal::Digest(<Parts>)` MUST join the parts with `|` and
+//!   equal `Model::Digest_Of` over the same joined text.
+//! - `Operational::Seal::Require(<Subject>, <Fields>)` MUST refuse an empty
+//!   field naming `<Subject>` and the missing field (mechanism: `Result`).
+//! - `Operational::Seal::One_Of(<Subject>, <Id>, <Field>, <Value>, <Allowed>)`
+//!   MUST refuse a value outside the set naming the field and value
+//!   (mechanism: `Result`).
+//! - `Operational::Seal::Sealed(<Subject>, <Id>, <Stored>, <Computed>)` MUST
+//!   refuse a mismatch naming both digests (mechanism: `Result`).
 //! - `Seal::Known(<At>, <Table>, <Id>)` MUST return whether the row exists.
 //! - Source scans MUST find no hand-rolled seal checks in `Source` and no
 //!   hand-rolled temp dirs in `Test` outside `Support`.
@@ -50,16 +51,16 @@ use Support::Scratch;
 #[test]
 fn Digest_Joins_The_Parts_With_A_Pipe() {
 	assert_eq!(
-		Seal::Digest(&["a", "b", "c"]),
-		Store::Model::Digest_Of("a|b|c")
+		Operational::Seal::Digest(&["a", "b", "c"]),
+		Projective::File::Digest_Of("a|b|c")
 	);
 }
 
 #[test]
 fn Require_Names_The_Missing_Field() {
-	assert!(Seal::Require("a rule", &[("Id", "r"), ("Target", "t")]).is_ok());
+	assert!(Operational::Seal::Require("a rule", &[("Id", "r"), ("Target", "t")]).is_ok());
 
-	let Error = Seal::Require("a rule", &[("Id", "r"), ("Target", "")])
+	let Error = Operational::Seal::Require("a rule", &[("Id", "r"), ("Target", "")])
 		.expect_err("an empty field refuses");
 
 	assert_eq!(Error, "a rule needs a Target");
@@ -67,9 +68,9 @@ fn Require_Names_The_Missing_Field() {
 
 #[test]
 fn One_Of_Refuses_A_Value_Outside_The_Set() {
-	assert!(Seal::One_Of("rule", "R", "kind", "Not", &["Not", "All"]).is_ok());
+	assert!(Operational::Seal::One_Of("rule", "R", "kind", "Not", &["Not", "All"]).is_ok());
 
-	let Error = Seal::One_Of("rule", "R", "kind", "Maybe", &["Not", "All"])
+	let Error = Operational::Seal::One_Of("rule", "R", "kind", "Maybe", &["Not", "All"])
 		.expect_err("an unknown value refuses");
 
 	assert_eq!(Error, "rule `R` has unknown kind `Maybe`");
@@ -77,9 +78,9 @@ fn One_Of_Refuses_A_Value_Outside_The_Set() {
 
 #[test]
 fn Sealed_Compares_Stored_And_Computed() {
-	assert!(Seal::Sealed("rule", "R", "abc", "abc").is_ok());
+	assert!(Operational::Seal::Sealed("rule", "R", "abc", "abc").is_ok());
 
-	let Error = Seal::Sealed("rule", "R", "abc", "def")
+	let Error = Operational::Seal::Sealed("rule", "R", "abc", "def")
 		.expect_err("a mismatched digest refuses");
 
 	assert_eq!(Error, "rule `R` digest `abc` != computed `def`");
@@ -89,7 +90,7 @@ fn Sealed_Compares_Stored_And_Computed() {
 fn Known_Reads_A_Written_Row_And_False_When_Absent() {
 	assert!(!Seal::Known(
 		Path::new(""),
-		Store::Table::Mechanism,
+		Tabular::Table::Mechanism,
 		"channel-registration"
 	));
 
@@ -97,9 +98,9 @@ fn Known_Reads_A_Written_Row_And_False_When_Absent() {
 
 	Mechanism::Write(&At, &Mechanism::Defaults()).expect("writes mechanisms");
 
-	assert!(Seal::Known(&At, Store::Table::Mechanism, "channel-registration"));
+	assert!(Seal::Known(&At, Tabular::Table::Mechanism, "channel-registration"));
 
-	assert!(!Seal::Known(&At, Store::Table::Mechanism, "nowhere"));
+	assert!(!Seal::Known(&At, Tabular::Table::Mechanism, "nowhere"));
 
 	let _ = std::fs::remove_file(&At);
 }

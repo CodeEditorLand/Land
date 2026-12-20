@@ -14,7 +14,7 @@
 //!   `Key_Mode: Summary`).
 //! - A gate MUST fail when the cause is fixed and the workaround remains; a row
 //!   without a witness, or a kind/status outside the declared sets, is refused.
-//! - A regime token outside the declared `Connective::Regime` axes.
+//! - A regime token outside the declared `Compositional::Regime` axes.
 
 Family! {
 
@@ -91,7 +91,7 @@ Family! {
 			],
 		)?;
 
-		Connective::Regime::Check(&Each.Regime)?;
+		Compositional::Regime::Check(&Each.Regime)?;
 
 		match Each.Kind.as_str() {
 			"Mechanism" | "Product" | "Workaround" => {},
@@ -151,7 +151,7 @@ pub fn Write_With(
 
 	crate::Family::Write_Metadata(
 		Store,
-		&crate::Table::Metadata_For(Projection),
+		&Tabular::Table::Metadata_For(Projection),
 		&Metadata,
 	)?;
 

@@ -20,7 +20,7 @@ use std::path::Path;
 use redb::ReadableDatabase;
 use serde::{Deserialize, Serialize};
 
-use crate::Table;
+use Tabular::Table;
 
 /// The record schema this module reads.
 pub const SCHEMA:&str = "Land.Knowledge.Claim/0";
@@ -60,13 +60,13 @@ pub fn Read(Store:&Path, Element:&str) -> Result<Vec<Type>, String> {
 		)
 	));
 
-	let Inner = crate::Open::Read(Store)?;
+	let Inner = Tabular::Open::Read(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Row = crate::Row::Bytes(&Read, Table::Claim)?;
+	let Row = Tabular::Row::Bytes(&Read, Table::Claim)?;
 
-	let mut Out:Vec<Type> = crate::Row::Parse(Row, |Key, Bytes| {
+	let mut Out:Vec<Type> = Tabular::Row::Parse(Row, |Key, Bytes| {
 		S!(Spanned(serde_json::from_slice(Bytes), "claim `{}`: {}", Key))
 	})?;
 

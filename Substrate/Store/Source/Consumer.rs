@@ -12,7 +12,7 @@
 //!   count.
 //! - `Service.Dependents` counts; `Consumer` names the referrers.
 
-use crate::Table;
+use Tabular::Table;
 
 Family! {
 

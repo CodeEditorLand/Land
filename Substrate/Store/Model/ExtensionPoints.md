@@ -3,7 +3,7 @@
 # Store - ExtensionPoints
 
 revision: `working-tree`
-digest: `7ccd229feb8aa5b81c535d2f2f0e41ccf6013c01c7c78266774db4a608187f0e`
+digest: `cf2c1209dfd82d07759cc2781f617a8ddf2283947cd7a78fe31250756c38d996`
 
 | Id | Owner | Module | Line |
 |---|---|---|---:|
@@ -12,7 +12,7 @@ digest: `7ccd229feb8aa5b81c535d2f2f0e41ccf6013c01c7c78266774db4a608187f0e`
 | `chatContext` | `vs/workbench/contrib/chat/browser/contextContrib/chatContext.contribution.ts` | `vs/workbench/contrib/chat/browser/contextContrib/chatContext.contribution.ts` | 22 |
 | `chatOutputRenderers` | `vs/workbench/contrib/chat/browser/chatOutputItemRenderer.ts` | `vs/workbench/contrib/chat/browser/chatOutputItemRenderer.ts` | 295 |
 | `chatParticipants` | `vs/workbench/contrib/chat/browser/chatParticipant.contribution.ts` | `vs/workbench/contrib/chat/browser/chatParticipant.contribution.ts` | 105 |
-| `chatPlugins` | `vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl.ts` | `vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl.ts` | 1051 |
+| `chatPlugins` | `vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl.ts` | `vs/workbench/contrib/chat/common/plugins/agentPluginServiceImpl.ts` | 1063 |
 | `chatResources` | `vs/workbench/contrib/chat/browser/chatResources/chatResourceContributions.ts` | `vs/workbench/contrib/chat/browser/chatResources/chatResourceContributions.ts` | 101 |
 | `chatSessions` | `vs/workbench/contrib/chat/browser/chatSessions/chatSessions.contribution.ts` | `vs/workbench/contrib/chat/browser/chatSessions/chatSessions.contribution.ts` | 66 |
 | `chatViewsWelcome` | `vs/workbench/contrib/chat/browser/viewsWelcome/chatViewsWelcomeHandler.ts` | `vs/workbench/contrib/chat/browser/viewsWelcome/chatViewsWelcomeHandler.ts` | 46 |

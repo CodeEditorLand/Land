@@ -102,7 +102,7 @@ Family! {
 			.iter()
 			.any(|One| One.Id == Each.Contract)
 
-			|| crate::Seal::Known(Store, crate::Table::Host_Contract, &Each.Contract);
+			|| crate::Seal::Known(Store, Tabular::Table::Host_Contract, &Each.Contract);
 
 		S!(Guard(
 			Known_Contract,
@@ -118,7 +118,7 @@ Family! {
 			.iter()
 			.any(|One| One.Id == Each.Host)
 
-			|| crate::Seal::Known(Store, crate::Table::Host, &Each.Host);
+			|| crate::Seal::Known(Store, Tabular::Table::Host, &Each.Host);
 
 		S!(Guard(
 			Known_Host,
@@ -134,7 +134,7 @@ Family! {
 			.iter()
 			.any(|One| One.Id == Each.Provider)
 
-			|| crate::Seal::Known(Store, crate::Table::Host_Provider, &Each.Provider);
+			|| crate::Seal::Known(Store, Tabular::Table::Host_Provider, &Each.Provider);
 
 		S!(Guard(
 			Known_Provider,
@@ -166,7 +166,7 @@ Family! {
 pub fn Digest_For(Each:&Type) -> String {
 	let Precedence = Each.Precedence.to_string();
 
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Id,
 		&Each.Contract,
 		&Each.Port,

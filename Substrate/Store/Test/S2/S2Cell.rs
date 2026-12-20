@@ -4,11 +4,11 @@
 //!
 //! - `S2::Cell::Defaults()` MUST return six level-0 face roots with empty
 //!   `Parent`, each valid.
-//! - `S2::Cell::Child(<Cell>, <Index>)` and `S2::Cell::Parse_Key(<Key>)` MUST
-//!   compute level, face, parent and token; `S2::Cell::Key_Of(<Text>, <Level>)`
+//! - `Spatial::Cell::Child(<Cell>, <Index>)` and `Spatial::Cell::Parse_Key(<Key>)` MUST
+//!   compute level, face, parent and token; `Spatial::Cell::Key_Of(<Text>, <Level>)`
 //!   MUST deterministically embed text at a level, and `Child` MUST refuse an
 //!   index outside 0..3 (mechanism: `Result`/`Option`).
-//! - `S2::Cell::Contains(<Ancestor>, <Cell>)` and `Range`/`Range_Of` MUST
+//! - `Spatial::Cell::Contains(<Ancestor>, <Cell>)` and `Range`/`Range_Of` MUST
 //!   select the subtree; `Cell_Of_Path(<Parts>)` MUST make each prefix the
 //!   ancestor cell and MUST refuse a path exceeding the level limit (mechanism:
 //!   `Result`).
@@ -75,21 +75,21 @@ fn A_Child_Cell_Computes_Its_Level_Parent_And_Token() {
 
 	let Child = Root - Root + 3 * (Root >> 2);
 
-	let Id = S2::Cell::Parse_Key(&S2::Cell::Key(Child)).expect("parses");
+	let Id = Spatial::Cell::Parse_Key(&Spatial::Cell::Key(Child)).expect("parses");
 
-	assert_eq!(S2::Cell::Level(Id), 1);
+	assert_eq!(Spatial::Cell::Level(Id), 1);
 
-	assert_eq!(S2::Cell::Face(Id), 0);
+	assert_eq!(Spatial::Cell::Face(Id), 0);
 
 	assert_eq!(
-		S2::Cell::Parent(Id).map(S2::Cell::Key),
-		Some(S2::Cell::Key(Root))
+		Spatial::Cell::Parent(Id).map(Spatial::Cell::Key),
+		Some(Spatial::Cell::Key(Root))
 	);
 
-	assert_eq!(S2::Cell::Token(Id), "0c");
+	assert_eq!(Spatial::Cell::Token(Id), "0c");
 
 	let mut Each = S2::Cell::Type {
-		Cell:S2::Cell::Key(Id),
+		Cell:Spatial::Cell::Key(Id),
 
 		Digest:String::new(),
 
@@ -101,7 +101,7 @@ fn A_Child_Cell_Computes_Its_Level_Parent_And_Token() {
 
 		Level:1,
 
-		Parent:S2::Cell::Key(Root),
+		Parent:Spatial::Cell::Key(Root),
 
 		Ref:String::from("Shape/1"),
 
@@ -117,33 +117,33 @@ fn A_Child_Cell_Computes_Its_Level_Parent_And_Token() {
 fn Child_And_Key_Of_Embed_Text_At_A_Level() {
 	let Root = 1u64 << 60;
 
-	let Child = S2::Cell::Child(Root, 1).expect("root has children");
+	let Child = Spatial::Cell::Child(Root, 1).expect("root has children");
 
-	assert_eq!(S2::Cell::Level(Child), 1);
+	assert_eq!(Spatial::Cell::Level(Child), 1);
 
-	assert_eq!(S2::Cell::Parent(Child), Some(Root));
+	assert_eq!(Spatial::Cell::Parent(Child), Some(Root));
 
-	assert!(S2::Cell::Child(Root, 4).is_err(), "index 4 is not a child");
+	assert!(Spatial::Cell::Child(Root, 4).is_err(), "index 4 is not a child");
 
-	let Key = S2::Cell::Key_Of("RendererMain", 1);
+	let Key = Spatial::Cell::Key_Of("RendererMain", 1);
 
 	assert_eq!(Key.len(), 16);
 
 	assert_eq!(
 		Key,
-		S2::Cell::Key_Of("RendererMain", 1),
+		Spatial::Cell::Key_Of("RendererMain", 1),
 		"the embedding is deterministic"
 	);
 
-	let Id = S2::Cell::Parse_Key(&Key).expect("key parses");
+	let Id = Spatial::Cell::Parse_Key(&Key).expect("key parses");
 
-	assert_eq!(S2::Cell::Level(Id), 1);
+	assert_eq!(Spatial::Cell::Level(Id), 1);
 
-	assert_eq!(S2::Cell::Face(Id), 0);
+	assert_eq!(Spatial::Cell::Face(Id), 0);
 
-	let Deeper = S2::Cell::Key_Of("RendererMain", 4);
+	let Deeper = Spatial::Cell::Key_Of("RendererMain", 4);
 
-	assert_eq!(S2::Cell::Level(S2::Cell::Parse_Key(&Deeper).unwrap()), 4);
+	assert_eq!(Spatial::Cell::Level(Spatial::Cell::Parse_Key(&Deeper).unwrap()), 4);
 
 	assert_ne!(Key, Deeper);
 
@@ -151,11 +151,11 @@ fn Child_And_Key_Of_Embed_Text_At_A_Level() {
 
 	Each.Cell = Key;
 
-	Each.Parent = S2::Cell::Key(Root);
+	Each.Parent = Spatial::Cell::Key(Root);
 
 	Each.Level = 1;
 
-	Each.Token = S2::Cell::Token(Id);
+	Each.Token = Spatial::Cell::Token(Id);
 
 	Each.Digest = S2::Cell::Digest_For(&Each);
 
@@ -166,25 +166,25 @@ fn Child_And_Key_Of_Embed_Text_At_A_Level() {
 fn Range_And_Contains_Select_A_Subtree() {
 	let Root = 1u64 << 60;
 
-	let Child = S2::Cell::Child(Root, 2).expect("root has children");
+	let Child = Spatial::Cell::Child(Root, 2).expect("root has children");
 
-	let Grandchild = S2::Cell::Child(Child, 1).expect("child has children");
+	let Grandchild = Spatial::Cell::Child(Child, 1).expect("child has children");
 
-	assert!(S2::Cell::Contains(Root, Child));
+	assert!(Spatial::Cell::Contains(Root, Child));
 
-	assert!(S2::Cell::Contains(Root, Grandchild));
+	assert!(Spatial::Cell::Contains(Root, Grandchild));
 
-	assert!(S2::Cell::Contains(Child, Grandchild));
+	assert!(Spatial::Cell::Contains(Child, Grandchild));
 
-	assert!(!S2::Cell::Contains(Child, Root));
+	assert!(!Spatial::Cell::Contains(Child, Root));
 
-	assert!(!S2::Cell::Contains(Child, S2::Cell::Child(Root, 1).unwrap()));
+	assert!(!Spatial::Cell::Contains(Child, Spatial::Cell::Child(Root, 1).unwrap()));
 
-	let (Min, Max) = S2::Cell::Range(Child);
+	let (Min, Max) = Spatial::Cell::Range(Child);
 
-	let Child_Key = S2::Cell::Key(Child);
+	let Child_Key = Spatial::Cell::Key(Child);
 
-	let Grandchild_Key = S2::Cell::Key(Grandchild);
+	let Grandchild_Key = Spatial::Cell::Key(Grandchild);
 
 	assert!(
 		Min.as_str() <= Child_Key.as_str()
@@ -197,52 +197,52 @@ fn Range_And_Contains_Select_A_Subtree() {
 		"a descendant is inside the range"
 	);
 
-	let (Root_Min, Root_Max) = S2::Cell::Range(Root);
+	let (Root_Min, Root_Max) = Spatial::Cell::Range(Root);
 
 	assert_eq!(Root_Min, "0000000000000001");
 
 	assert_eq!(Root_Max, "1fffffffffffffff");
 
-	let (Text_Min, Text_Max) = S2::Cell::Range_Of("RendererMain", 1);
+	let (Text_Min, Text_Max) = Spatial::Cell::Range_Of("RendererMain", 1);
 
 	assert!(Text_Min <= Text_Max);
 
-	assert!(Text_Min <= S2::Cell::Key_Of("RendererMain", 1));
+	assert!(Text_Min <= Spatial::Cell::Key_Of("RendererMain", 1));
 }
 
 #[test]
 fn Cell_Of_Path_Makes_A_Prefix_The_Ancestor_Cell() {
 	let Module =
-		S2::Cell::Cell_Of_Path(&["src/statusbar.ts"]).expect("one part fits");
+		Spatial::Cell::Cell_Of_Path(&["src/statusbar.ts"]).expect("one part fits");
 
 	let Declaration =
-		S2::Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
+		Spatial::Cell::Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
 			.expect("two parts fit");
 
-	assert!(S2::Cell::Contains(Module, Declaration));
+	assert!(Spatial::Cell::Contains(Module, Declaration));
 
-	assert_eq!(S2::Cell::Level(Module), S2::Cell::Part_Levels);
+	assert_eq!(Spatial::Cell::Level(Module), Spatial::Cell::Part_Levels);
 
-	assert_eq!(S2::Cell::Level(Declaration), S2::Cell::Part_Levels * 2);
+	assert_eq!(Spatial::Cell::Level(Declaration), Spatial::Cell::Part_Levels * 2);
 
 	assert_eq!(
-		S2::Cell::Key_Of_Path(&["src/statusbar.ts", "IStatusbar"]).unwrap(),
-		S2::Cell::Key(Declaration)
+		Spatial::Cell::Key_Of_Path(&["src/statusbar.ts", "IStatusbar"]).unwrap(),
+		Spatial::Cell::Key(Declaration)
 	);
 
 	let Too_Deep = vec!["p"; 8];
 
 	assert!(
-		S2::Cell::Cell_Of_Path(&Too_Deep).is_err(),
+		Spatial::Cell::Cell_Of_Path(&Too_Deep).is_err(),
 		"8 parts * 4 levels exceeds 30"
 	);
 }
 
 #[test]
 fn A_Key_That_Is_Not_16_Hex_Is_Refused() {
-	assert!(S2::Cell::Parse_Key("xyz").is_err());
+	assert!(Spatial::Cell::Parse_Key("xyz").is_err());
 
-	assert!(S2::Cell::Parse_Key("000000000000000").is_err());
+	assert!(Spatial::Cell::Parse_Key("000000000000000").is_err());
 }
 
 #[test]

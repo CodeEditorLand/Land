@@ -751,7 +751,7 @@ fn Match_Arms_Are_Derived() {
 fn Hand_Written_Arm_Duplicating_A_Row_Is_Refused() {
 	let Source = r#"
 fn Route(k: &str) -> i32 {
-    Connective::Lookup! {
+    Compositional::Lookup! {
         Match: k,
         Rows: { "x" => 1, "y" => 2 },
         Fallback: 0,
@@ -785,7 +785,7 @@ fn Hand(k: &str) -> i32 {
 fn Declared_Rows_Without_Hand_Written_Arms_Pass() {
 	let Source = r#"
 fn Route(k: &str) -> i32 {
-    Connective::Trigger! {
+    Compositional::Trigger! {
         Match: k,
         Rows: { "x" => 1, "y" if k.len() > 1 => 2 },
         Fallback: 0,

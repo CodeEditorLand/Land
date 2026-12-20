@@ -9,7 +9,7 @@
 //!   whether the file changed.
 //! - `Gate(<Dir>, <File>, <Expected>)` MUST refuse a missing or stale
 //!   projection and MUST name both digests.
-//! - `Digest_Of(<Text>)` MUST delegate to `Connective::Digest_Of`;
+//! - `Digest_Of(<Text>)` MUST delegate to `Compositional::Graph::Digest_Of`;
 //!   `Hex(<Bytes>)` MUST return lowercase hex.
 //!
 //! ## Limits

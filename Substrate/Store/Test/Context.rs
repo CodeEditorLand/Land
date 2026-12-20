@@ -45,7 +45,8 @@
 
 use std::path::PathBuf;
 
-use Store::{Context, Reducer};
+use Operational::Context;
+use Store::Reducer;
 
 mod Support;
 

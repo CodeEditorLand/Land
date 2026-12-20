@@ -93,7 +93,7 @@ pub fn Plan_Digest(Steps:&[crate::Step::Type]) -> String {
 	// port order and the same rows read back in key order agree.
 	Lines.sort();
 
-	crate::Model::Digest_Of(&Lines.join(";"))
+	Projective::File::Digest_Of(&Lines.join(";"))
 }
 
 /// The hooks the export runner wires: every non-retire hook of

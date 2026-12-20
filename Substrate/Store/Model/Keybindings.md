@@ -3,7 +3,7 @@
 # Store - Keybindings
 
 revision: `working-tree`
-digest: `189aed4b63c8a6ff6c768a6e0b41abfa103e61945db640b1b8d41c92ef8f6466`
+digest: `4a53ce4d136094b7631d015b7ebff09bf51133ef2b15a98c550f54a673268491`
 
 | Command | Key | When | Platform | Module | Line |
 |---|---|---|---|---|---:|
@@ -148,7 +148,7 @@ digest: `189aed4b63c8a6ff6c768a6e0b41abfa103e61945db640b1b8d41c92ef8f6466`
 | `workbench.action.debug.prevConsole` | `KeyMod.CtrlCmd`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\| KeyCode.PageUp` | `CONTEXT_IN_DEBUG_REPL` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 464 |
 | `workbench.action.debug.restart` | `KeyMod.Shift`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\| KeyMod.CtrlCmd`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\| KeyCode.F5` | `CONTEXT_IN_DEBUG_MODE` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 475 |
 | `workbench.action.debug.start` | `KeyCode.F5` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`CONTEXT_DEBUGGERS_AVAILABLE,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`CONTEXT_DEBUG_STATE.isEqualTo(`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`'inactive'`<br>&nbsp;&nbsp;&nbsp;&nbsp;`)`<br>`)` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 773 |
-| `workbench.action.debug.stepInto` | `STEP_INTO_KEYBINDING` | `CONTEXT_DEBUG_STATE.notEqualsTo(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`'inactive'`<br>`)` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 523 |
+| `workbench.action.debug.stepInto` | `STEP_INTO_KEYBINDING` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`CONTEXT_DEBUG_STATE,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`CONTEXT_DEBUG_STATE.notEqualsTo(`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`'inactive'`<br>&nbsp;&nbsp;&nbsp;&nbsp;`)`<br>`)` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 523 |
 | `workbench.action.debug.stepIntoTarget` | `STEP_INTO_KEYBINDING`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\| KeyMod.CtrlCmd` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`CONTEXT_STEP_INTO_TARGETS_SUPPORTED,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`CONTEXT_IN_DEBUG_MODE,`<br>&nbsp;&nbsp;&nbsp;&nbsp;`CONTEXT_DEBUG_STATE.isEqualTo(`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`'stopped'`<br>&nbsp;&nbsp;&nbsp;&nbsp;`)`<br>`)` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 565 |
 | `workbench.action.debug.stepOut` | `KeyMod.Shift`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\| KeyCode.F11` | `ContextKeyExpr.and(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`CONTEXT_DEBUG_STATE.isEqualTo(`<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`'stopped'`<br>&nbsp;&nbsp;&nbsp;&nbsp;`),`<br>&nbsp;&nbsp;&nbsp;&nbsp;`CONTEXT_THREAD_HAS_MULTIPLE_STACK_FRAMES`<br>`)` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 539 |
 | `workbench.action.debug.stepOver` | `KeyCode.F10` | `CONTEXT_DEBUG_STATE.isEqualTo(`<br>&nbsp;&nbsp;&nbsp;&nbsp;`'stopped'`<br>`)` | - | `vs/workbench/contrib/debug/browser/debugCommands.ts` | 505 |

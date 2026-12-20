@@ -83,19 +83,19 @@ fn Defaults_Decl() -> Vec<Type> {
 			"cfg:CommandRelay",
 			"Capability/CommandRelay",
 			"Cfg",
-			&Connective::Cfg::Capability_Flag("CommandRelay"),
+			&Compositional::Cfg::Capability_Flag("CommandRelay"),
 		),
 		Row(
 			"cfg:Window",
 			"Capability/Window",
 			"Cfg",
-			&Connective::Cfg::Capability_Flag("Window"),
+			&Compositional::Cfg::Capability_Flag("Window"),
 		),
 		Row(
 			"cfg:DocumentService",
 			"Capability/DocumentService",
 			"Cfg",
-			&Connective::Cfg::Capability_Flag("DocumentService"),
+			&Compositional::Cfg::Capability_Flag("DocumentService"),
 		),
 		Row(
 			"projection:Rails",
@@ -126,7 +126,7 @@ pub fn Derive(Capabilities:&[crate::Capability::Type]) -> Vec<Type> {
 
 		Out.push(Type {
 			Consumer:String::from("Cfg"),
-			Detail:Connective::Cfg::Capability_Name(&Cap.Feature),
+			Detail:Compositional::Cfg::Capability_Name(&Cap.Feature),
 			Id,
 			Rail:format!("Capability/{}", Cap.Id),
 		});

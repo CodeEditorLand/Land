@@ -1,4 +1,4 @@
-//! # Hosted::Dictionary: dictionary.json surface-set loading
+//! # Hosted::Dictionary: Dictionary.json surface-set loading
 //!
 //! ## Contract
 //!
@@ -8,9 +8,9 @@
 //! - `Checked(Value) -> Result<BTreeSet<String>, String>` validates that
 //!   `surfaces` is an array of strings, deduplicating and skipping empty names.
 //! - `Read_Checked(Path) -> Result<BTreeSet<String>, Error>` reads and parses
-//!   `dictionary.json`, then validates its `surfaces` array.
+//!   `Dictionary.json`, then validates its `surfaces` array.
 //! - `Read_Unchecked(Path) -> Result<BTreeSet<String>, Error>` reads and parses
-//!   `dictionary.json`, then extracts `surfaces` leniently.
+//!   `Dictionary.json`, then extracts `surfaces` leniently.
 //! - Refuses unreadable, malformed or malformed-shape dictionaries with an
 //!   `Error` carrying the exact underlying message (mechanism: `Result`).
 //!
@@ -93,14 +93,14 @@ fn Value_Of(Path:&Path) -> Result<Value, Error> {
 	crate::JSON::Parse(&Text).map_err(Error::Parse)
 }
 
-/// Reads `dictionary.json` and validates its `surfaces` array.
+/// Reads `Dictionary.json` and validates its `surfaces` array.
 pub fn Read_Checked(Path:&Path) -> Result<BTreeSet<String>, Error> {
 	let Value = Value_Of(Path)?;
 
 	Checked(&Value).map_err(Error::Shape)
 }
 
-/// Reads `dictionary.json` and extracts its `surfaces` entries leniently.
+/// Reads `Dictionary.json` and extracts its `surfaces` entries leniently.
 pub fn Read_Unchecked(Path:&Path) -> Result<BTreeSet<String>, Error> {
 	let Value = Value_Of(Path)?;
 

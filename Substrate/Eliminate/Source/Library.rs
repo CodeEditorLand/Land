@@ -29,6 +29,9 @@
 //! emits already-inlined text, so the generated trees never need a post-hoc
 //! tree-wide pass.
 //!
+//! - `Emit::Fn`/`Checked` is the one write stage: inline then write when the
+//!   bytes changed; `Language::Of` is the one extension table.
+//!
 //! Schema index: `Eliminate` declares the single-use inliner.
 
 #![allow(
@@ -42,7 +45,11 @@
 	clippy::single_match
 )]
 
+pub mod Emit;
+
 pub mod Error;
+
+pub mod Language;
 
 pub mod Fallback;
 
@@ -51,8 +58,6 @@ pub mod Options;
 pub mod Result;
 
 pub mod Source;
-
-pub mod Stats;
 
 pub mod Transform;
 

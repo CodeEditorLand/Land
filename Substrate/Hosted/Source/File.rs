@@ -44,11 +44,21 @@ pub fn Bytes(Path:&Path) -> Result<Vec<u8>, String> {
 /// Creates parent directories and writes `Text` to `Path` when the bytes
 /// differ.
 pub fn Write(Path:&Path, Text:&str) -> Result<(), String> {
-	let Bytes = Text.as_bytes();
+	Write_Changed(Path, Text).map(|_| ())
+}
 
+/// Creates parent directories and writes `Text` to `Path` when the bytes
+/// differ; answers whether the file changed.
+pub fn Write_Changed(Path:&Path, Text:&str) -> Result<bool, String> {
+	Write_Changed_Bytes(Path, Text.as_bytes())
+}
+
+/// Creates parent directories and writes `Bytes` to `Path` when they differ;
+/// answers whether the file changed.
+pub fn Write_Changed_Bytes(Path:&Path, Bytes:&[u8]) -> Result<bool, String> {
 	match std::fs::read(Path) {
 		Ok(Existing) if Existing == Bytes => {
-			return Ok(());
+			return Ok(false);
 		},
 
 		_ => {},
@@ -62,7 +72,9 @@ pub fn Write(Path:&Path, Text:&str) -> Result<(), String> {
 	}
 
 	std::fs::write(Path, Bytes)
-		.map_err(|Error| format!("{}: {Error}", Path.display()))
+		.map_err(|Error| format!("{}: {Error}", Path.display()))?;
+
+	Ok(true)
 }
 
 /// Creates `Dir` and any missing parents.

@@ -178,7 +178,7 @@ pub fn Set_Digest(Rows:&[Type]) -> String {
 
 	Lines.sort();
 
-	crate::Model::Digest_Of(&Lines.join("\n"))
+	Projective::File::Digest_Of(&Lines.join("\n"))
 }
 
 /// Derive `Freeze` rows from the product descriptor and the `Env` facts.
@@ -205,7 +205,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		bbtree::unsync::BBTreeMap::new();
 
 	// The product descriptor, when the store sits in a Land tree.
-	let Descriptor = S!(crate::Address::Root(Store)
+	let Descriptor = S!(Tabular::Address::Root(Store)
 		.map(|Root| Root.join("Element/Sky/Public/product.json"))
 		|> Default);
 

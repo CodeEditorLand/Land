@@ -3,11 +3,7 @@
 # Store - ProducedBy
 
 revision: `working-tree`
-digest: `9e575570ae66e69448d5b99f88d0cf50524ea7f15e6dbcf44553ab4654843121`
+digest: `59d3f4e8cda747850621ddb3c501dcf3372c0588357880ffac82995214d8f541`
 
 | Id | Artifact | Producer | Profile | Binary_Digest | Lock_Digest |
 |---|---|---|---|---|---|
-| Element/Rest/Target/Microsoft/VSCode/extensions/Rest server | `Element/Rest/Target/Microsoft/VSCode/extensions` | Rest server | `debug` | `9a12f664f71e792fcb193336912d51dfb24735417f163eb4e6676ba31c51af96` | `611eba2370f169d91d68a752449a9482e075d5385dc0e2b6649ad3f3ed1cdd4d` |
-| Element/Rest/Target/Microsoft/VSCode/node_modules.asar/Rest server | `Element/Rest/Target/Microsoft/VSCode/node_modules.asar` | Rest server | `debug` | `9a12f664f71e792fcb193336912d51dfb24735417f163eb4e6676ba31c51af96` | `611eba2370f169d91d68a752449a9482e075d5385dc0e2b6649ad3f3ed1cdd4d` |
-| Element/Rest/Target/Microsoft/VSCode/out/vs/Rest server | `Element/Rest/Target/Microsoft/VSCode/out/vs` | Rest server | `debug` | `9a12f664f71e792fcb193336912d51dfb24735417f163eb4e6676ba31c51af96` | `611eba2370f169d91d68a752449a9482e075d5385dc0e2b6649ad3f3ed1cdd4d` |
-| Element/Sky/Target/Sky build | `Element/Sky/Target` | Sky build | `debug` | `c15aca2508cc02427ad9b2d352f7b989eb4e2abce421f476190e6d953da0b4f8` | `611eba2370f169d91d68a752449a9482e075d5385dc0e2b6649ad3f3ed1cdd4d` |

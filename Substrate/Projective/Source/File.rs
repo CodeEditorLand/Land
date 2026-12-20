@@ -9,7 +9,7 @@
 //!   whether the file changed.
 //! - `Gate(<Dir>, <File>, <Expected>)` MUST refuse a missing or stale
 //!   projection and MUST name both digests.
-//! - `Digest_Of(<Text>)` MUST delegate to `Connective::Digest_Of`;
+//! - `Digest_Of(<Text>)` MUST delegate to `Compositional::Graph::Digest_Of`;
 //!   `Hex(<Bytes>)` MUST return lowercase hex.
 //!
 //! ## Limits
@@ -22,29 +22,13 @@ use std::path::{Path, PathBuf};
 /// Write `Text` to `At`, creating missing parents, only when the bytes
 /// differ; answer whether the file changed.
 pub fn Write_Changed(At:&Path, Text:&str) -> Result<bool, String> {
-	Write_Changed_Bytes(At, Text.as_bytes())
+	Hosted::File::Write_Changed(At, Text)
 }
 
 /// Write `Bytes` to `At`, creating missing parents, only when the bytes
 /// differ; answer whether the file changed.
 pub fn Write_Changed_Bytes(At:&Path, Bytes:&[u8]) -> Result<bool, String> {
-	match std::fs::read(At) {
-		Ok(Existing) if Existing == Bytes => {
-			return Ok(false);
-		},
-
-		_ => {},
-	}
-
-	if let Some(Parent) = At.parent() {
-		if !Parent.as_os_str().is_empty() {
-			S!(Context(std::fs::create_dir_all(Parent), Parent.display()))?;
-		}
-	}
-
-	S!(Context(std::fs::write(At, Bytes), At.display()))?;
-
-	Ok(true)
+	Hosted::File::Write_Changed_Bytes(At, Bytes)
 }
 
 /// Write one projection into `<Dir>/Model/<File>`.
@@ -86,7 +70,7 @@ pub fn Gate(Dir:&Path, File:&str, Expected:&str) -> Result<(), String> {
 }
 
 /// The SHA-256 of a whole text, as hex.
-pub fn Digest_Of(Text:&str) -> String { Connective::Digest_Of(Text) }
+pub fn Digest_Of(Text:&str) -> String { Compositional::Graph::Digest_Of(Text) }
 
 /// Lowercase hex, so a digest is comparable as text.
 pub fn Hex(Bytes:&[u8]) -> String { Kernel::Identity::Hex(Bytes) }

@@ -215,7 +215,7 @@ pub fn Command_Registry(
 		.collect::<Vec<_>>()
 		.join("\n");
 
-	let Digest = crate::Model::Digest_Of(&List);
+	let Digest = Projective::File::Digest_Of(&List);
 
 	let Count = Ids.len();
 
@@ -296,7 +296,7 @@ pub fn Route_Registration(
 		.collect::<Vec<_>>()
 		.join("\n");
 
-	let Digest = crate::Model::Digest_Of(&List);
+	let Digest = Projective::File::Digest_Of(&List);
 
 	let Quadruples:Vec<TokenStream> = Rows
 		.iter()
@@ -327,9 +327,9 @@ pub fn Route_Registration(
 /// provides.
 /// Render the declared check-cfg lines and the provided cfg lines for two sets.
 fn Render_Cfg(
-	Declared:&Connective::Cfg::Cfg,
+	Declared:&Compositional::Cfg::Cfg,
 
-	Provided:&Connective::Cfg::Cfg,
+	Provided:&Compositional::Cfg::Cfg,
 ) -> String {
 	let mut Out = Hosted::Text::Builder::New();
 
@@ -349,16 +349,16 @@ pub fn Cfg_Flags(
 
 	Capabilities:&[crate::Capability::Type],
 ) -> String {
-	let mut Declared = Connective::Cfg::Cfg::New();
+	let mut Declared = Compositional::Cfg::Cfg::New();
 
-	let mut Provided = Connective::Cfg::Cfg::New();
+	let mut Provided = Compositional::Cfg::Cfg::New();
 
 	for Capability in Capabilities {
 		if !Capability.Compiled || Capability.Feature.is_empty() {
 			continue;
 		}
 
-		let Name = Connective::Cfg::Capability_Name(&Capability.Feature);
+		let Name = Compositional::Cfg::Capability_Name(&Capability.Feature);
 
 		Declared.Flag(&Name);
 
@@ -456,7 +456,7 @@ pub fn Route_Registration_For(
 		.collect::<Vec<_>>()
 		.join("\n");
 
-	let Digest = crate::Model::Digest_Of(&List);
+	let Digest = Projective::File::Digest_Of(&List);
 
 	let mut Items:Vec<TokenStream> = Vec::new();
 
@@ -513,7 +513,7 @@ pub fn Composition_Crate(
 ) -> Result<String, String> {
 	let List = format!("{}|{}", Active.Id, Active.Capabilities.join(","));
 
-	let Digest = crate::Model::Digest_Of(&List);
+	let Digest = Projective::File::Digest_Of(&List);
 
 	let Id = &Active.Id;
 
@@ -528,7 +528,7 @@ pub fn Composition_Crate(
 				&& crate::Composition::Provides_Capability(Active, Each)
 		})
 		.map(|Each| {
-			let Flag = Connective::Cfg::Capability_Name(&Each.Feature);
+			let Flag = Compositional::Cfg::Capability_Name(&Each.Feature);
 
 			quote! { #Flag }
 		})
@@ -558,9 +558,9 @@ pub fn Cfg_Flags_From(
 
 	Subscriptions:&[crate::Subscription::Type],
 ) -> String {
-	let mut Declared = Connective::Cfg::Cfg::New();
+	let mut Declared = Compositional::Cfg::Cfg::New();
 
-	let mut Provided = Connective::Cfg::Cfg::New();
+	let mut Provided = Compositional::Cfg::Cfg::New();
 
 	for Subscription in Subscriptions {
 		if Subscription.Consumer != "Cfg" || Subscription.Detail.is_empty() {
@@ -728,7 +728,7 @@ macro_rules! Registry {
 
 			let List = Hosted::Line::Join(&Cells);
 
-			let Digest = crate::Model::Digest_Of(&List);
+			let Digest = Projective::File::Digest_Of(&List);
 
 			let Count = Rows.len();
 
@@ -784,7 +784,7 @@ macro_rules! Registry {
 
 			let List = Hosted::Line::Join(&Cells);
 
-			let Digest = crate::Model::Digest_Of(&List);
+			let Digest = Projective::File::Digest_Of(&List);
 
 			let mut Text = Hosted::Text::Builder::New();
 

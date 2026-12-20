@@ -109,7 +109,7 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	let Operations = Operations.join(",");
 
-	crate::Seal::Digest(&[&Each.Id, &Each.Version, &Operations])
+	Operational::Seal::Digest(&[&Each.Id, &Each.Version, &Operations])
 }
 
 /// The host-neutral ports the core and the templates may call.

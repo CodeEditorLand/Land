@@ -203,7 +203,7 @@ pub fn Record() -> Vec<Requirement::Type> {
 pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
 	let Row = Record();
 
-	Model::Write(
+	Projective::File::Write(
 		CrateDir,
 		"Requirement.md",
 		&Model::Requirement("Store", Revision, &Row),

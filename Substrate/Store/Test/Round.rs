@@ -179,7 +179,7 @@ fn a_record_from_an_older_schema_is_refused() {
 
 		{
 			let mut At =
-				Write.open_table(Store::Table::Artefact).expect("table");
+				Write.open_table(Tabular::Table::Artefact).expect("table");
 
 			At.insert("Rest/Tree", &br#"{"Schema":"Land.Knowledge.Artefact/1","Element":"Rest","Kind":"Tree","At":"../Rest/Target/Microsoft/VSCode","Digest":"y","Variant":""}"#[..]).expect("insert");
 		}
@@ -422,10 +422,10 @@ fn service_metadata_is_keyed_by_projection() {
 
 		{
 			let mut At =
-				Write.open_table(Store::Table::Metadata).expect("table");
+				Write.open_table(Tabular::Table::Metadata).expect("table");
 
 			At.insert(
-				Store::Table::MetadataKey,
+				Tabular::Table::MetadataKey,
 				br#"{"Schema":"Other/0"}"#.as_slice(),
 			)
 			.expect("insert");
@@ -450,17 +450,17 @@ fn service_metadata_is_keyed_by_projection() {
 
 	let Read = Inner.begin_read().expect("read");
 
-	let At = Read.open_table(Store::Table::Metadata).expect("table");
+	let At = Read.open_table(Tabular::Table::Metadata).expect("table");
 
 	let Other = At
-		.get(Store::Table::MetadataKey)
+		.get(Tabular::Table::MetadataKey)
 		.expect("reads")
 		.expect("other projection's metadata survives");
 
 	assert_eq!(Other.value(), br#"{"Schema":"Other/0"}"#);
 
 	assert!(
-		At.get(Store::Table::Metadata_For("services").as_str())
+		At.get(Tabular::Table::Metadata_For("services").as_str())
 			.expect("reads")
 			.is_some(),
 		"the service projection's metadata is keyed by its projection"

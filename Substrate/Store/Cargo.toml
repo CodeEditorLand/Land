@@ -17,7 +17,7 @@ Spatial = { workspace = true }
 Reactive = { workspace = true }
 Lexical = { workspace = true }
 Hosted = { workspace = true }
-Connective = { workspace = true }
+Compositional = { workspace = true }
 Kernel = { workspace = true }
 Console = { workspace = true, optional = true }
 

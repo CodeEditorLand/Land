@@ -3,8 +3,7 @@
 # Store - FactKinds
 
 revision: `working-tree`
-digest: `322c5f373788ef35cc3e00eaa3bab867803a26ee8663d7898aa2ef46385c14b9`
+digest: `bb3239c073c0a35d0735eddc5f8d639fff9ce9cf21b8945eeec8fe439038f4fe`
 
-| Id | Node | Callee | Arg | Form | Value | Fields | Key | Side | Derivation | Claimed |
-|---|---|---|---:|---|---|---|---|---|---|---|
-| `registerWorkbenchContribution2` | `CallExpression` | `registerWorkbenchContribution2` | 0 | `Any` | `Literal` | `["Id","Module","Line"]` | `Id` | `both` | `mined` | `true` |
+| Id | Node | Callee | Arg | Form | Value | Field | Key | Side | Derivation | Claimed |
+|---|---|---|---|---|---|---|---|---|---|---|

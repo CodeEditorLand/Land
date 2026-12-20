@@ -21,7 +21,7 @@ use std::path::Path;
 
 use rayon::prelude::*;
 
-use crate::Table;
+use Tabular::Table;
 
 /// The schema this module writes.
 ///
@@ -69,7 +69,7 @@ pub fn Fn(
 	// Resolve before digesting: the record stores the repo-relative address,
 	// and an address outside the Land root is refused before any bytes are
 	// read.
-	let (Path, Relative) = crate::Address::Resolve(Store, At)?;
+	let (Path, Relative) = Tabular::Address::Resolve(Store, At)?;
 
 	let Digest = Digest(&Path)?;
 
@@ -87,7 +87,7 @@ pub fn Fn(
 
 	// Open when the store exists, create it when it does not: `create` alone
 	// would truncate a store that already holds other Elements' artefacts.
-	let Inner = crate::Open::Write(Store)?;
+	let Inner = Tabular::Open::Write(Store)?;
 
 	let Write = S!(Try(Inner.begin_write()))?;
 
@@ -124,7 +124,7 @@ pub fn Forget(Store:&Path, Element:&str, Kind:&str) -> Result<bool, String> {
 		return Ok(false);
 	}
 
-	let Inner = crate::Open::Write(Store)?;
+	let Inner = Tabular::Open::Write(Store)?;
 
 	let Write = S!(Try(Inner.begin_write()))?;
 

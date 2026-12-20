@@ -3,11 +3,7 @@
 # Store - Hosts
 
 revision: `working-tree`
-digest: `42ff926c40954b089d8a592ef735274bc9776c2b3b5ca87ff93420afd6479f88`
+digest: `06865796c60353f84ccebdd823291fbfc3a1e29ec1d0e4026576b7be6383f27f`
 
 | Id | Root | FrontendDist |
 |---|---|---|
-| `Node` | `Element/Rest/Target/Microsoft/VSCode` | - |
-| `Sky` | `/Static/Application` | - |
-| `Tauri` | `Contents/Resources` | - |
-| `Tauri-Embed` | `Contents/Resources` | `../Sky/Target` |

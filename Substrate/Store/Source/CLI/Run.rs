@@ -404,7 +404,7 @@ fn Publish(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -463,7 +463,7 @@ fn Poll(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -486,7 +486,7 @@ fn Changes(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -518,7 +518,7 @@ fn Change(Arguments:&[String]) {
 		Ok(Count) => println!("change\t{Count} record(s) written"),
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -543,7 +543,7 @@ fn Land(Arguments:&[String]) {
 		Ok(Count) => println!("land\t{Count} change record(s) written"),
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -557,7 +557,7 @@ fn Normalise(Arguments:&[String]) {
 		Ok(Count) => println!("normalise\t{Count} change record(s) rewritten"),
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -572,7 +572,7 @@ fn Composition(Arguments:&[String]) {
 
 	let Compositions =
 		S!(Take_Ok(crate::Composition::Read(Store), Each, Why, {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		}));
 
 	let Active = match Compositions.iter().find(|Each| Each.Id == Arguments[2])
@@ -593,7 +593,7 @@ fn Composition(Arguments:&[String]) {
 		Each,
 		Why,
 		{
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		}
 	));
 
@@ -617,7 +617,7 @@ fn Composition(Arguments:&[String]) {
 	println!(
 		"composition\t{}\t{}\tchanged {}",
 		Active.Id,
-		crate::Model::Digest_Of(&Text),
+		Projective::File::Digest_Of(&Text),
 		Changed
 	);
 }
@@ -640,7 +640,7 @@ fn Project(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -656,7 +656,7 @@ fn Rails(Arguments:&[String]) {
 		Ok(Each) => Each.Composition,
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	};
 
@@ -678,16 +678,16 @@ fn Rails(Arguments:&[String]) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	};
 
 	if let Err(Why) = crate::Rail::Write(Store, &Rows) {
-		Connective::Fatal!("store: {Why}", 1);
+		Compositional::Fatal!("store: {Why}", 1);
 	}
 
 	if let Err(Why) = crate::Rail::Write_Touches(Store, &Touches) {
-		Connective::Fatal!("store: {Why}", 1);
+		Compositional::Fatal!("store: {Why}", 1);
 	}
 
 	println!(
@@ -787,7 +787,7 @@ fn Select(Arguments:&[String]) {
 	}
 
 	if let Err(Why) = crate::Selection::Write(Store, &Rows) {
-		Connective::Fatal!("store: {Why}", 1);
+		Compositional::Fatal!("store: {Why}", 1);
 	}
 
 	let Capabilities = S!(crate::Capability::Read(Store) |> Default);
@@ -806,7 +806,7 @@ fn Select(Arguments:&[String]) {
 		Ok(Each) => Each,
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	};
 
@@ -840,7 +840,7 @@ fn Subscriptions(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -863,7 +863,7 @@ fn Touches(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -888,7 +888,7 @@ fn Manifests(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -903,7 +903,7 @@ fn Eval(Arguments:&[String]) {
 		Ok(Text) => println!("{Text}"),
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -919,7 +919,7 @@ fn Check(Arguments:&[String]) {
 		Each,
 		Why,
 		{
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		}
 	));
 
@@ -993,7 +993,7 @@ fn Checks(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1012,7 +1012,7 @@ fn Reducers(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1031,7 +1031,7 @@ fn Freeze(Arguments:&[String]) {
 			},
 
 			Err(Why) => {
-				Connective::Fatal!("store: {Why}", 1);
+				Compositional::Fatal!("store: {Why}", 1);
 			},
 		}
 	}
@@ -1052,7 +1052,7 @@ fn Concepts(Arguments:&[String]) {
 			},
 
 			Err(Why) => {
-				Connective::Fatal!("store: {Why}", 1);
+				Compositional::Fatal!("store: {Why}", 1);
 			},
 		}
 	}
@@ -1187,7 +1187,7 @@ fn Key(Arguments:&[String]) {
 		Each,
 		Why,
 		{
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		}
 	));
 
@@ -1230,7 +1230,7 @@ fn Verify(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1257,7 +1257,7 @@ fn Routes(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1274,7 +1274,7 @@ fn Route(Arguments:&[String]) {
 		Ok(Count) => println!("route\t{Count} record(s) written"),
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1306,13 +1306,13 @@ fn Plan_Show(Arguments:&[String]) {
 				},
 
 				None => {
-					Connective::Fatal!("store: no plan `{Id}`", 1);
+					Compositional::Fatal!("store: no plan `{Id}`", 1);
 				},
 			}
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1335,7 +1335,7 @@ fn Plans(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1359,7 +1359,7 @@ fn Plan(Arguments:&[String]) {
 		Ok(Count) => println!("plan\t{Count} record(s) written"),
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1379,7 +1379,7 @@ fn Boundary_Show(Arguments:&[String]) {
 		crate::Boundary::Read(Path),
 		Rows,
 		Why,
-		Connective::Fatal!("store: {Why}", 1)
+		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Shown:Vec<&crate::Boundary::Type> = Rows
@@ -1441,7 +1441,7 @@ fn Schema_Show(Arguments:&[String]) {
 		crate::Schema::Read(Path),
 		Rows,
 		Why,
-		Connective::Fatal!("store: {Why}", 1)
+		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Shown:Vec<&crate::Schema::Type> = Rows
@@ -1494,7 +1494,7 @@ fn Steps(Arguments:&[String]) {
 		crate::Step::Read(Path),
 		Rows,
 		Why,
-		Connective::Fatal!("store: {Why}", 1)
+		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Shown:Vec<&crate::Step::Type> = Rows
@@ -1538,14 +1538,14 @@ fn Reach(Arguments:&[String]) {
 		crate::Channel::Read(Path),
 		Rows,
 		Why,
-		Connective::Fatal!("store: {Why}", 1)
+		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Services = S!(Take_Ok(
 		crate::Service::Read(Path),
 		Rows,
 		Why,
-		Connective::Fatal!("store: {Why}", 1)
+		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Pairs:Vec<(String, String)> =
@@ -1582,21 +1582,21 @@ fn Surface(Arguments:&[String]) {
 		crate::Service::Read(Path),
 		Rows,
 		Why,
-		Connective::Fatal!("store: {Why}", 1)
+		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Consumers = S!(Take_Ok(
 		crate::Consumer::Read(Path),
 		Rows,
 		Why,
-		Connective::Fatal!("store: {Why}", 1)
+		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Boundaries = S!(Take_Ok(
 		crate::Boundary::Read(Path),
 		Rows,
 		Why,
-		Connective::Fatal!("store: {Why}", 1)
+		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Holes:BBTreeMap<String, usize> = Boundaries
@@ -1608,7 +1608,7 @@ fn Surface(Arguments:&[String]) {
 		crate::Channel::Read(Path),
 		Rows,
 		Why,
-		Connective::Fatal!("store: {Why}", 1)
+		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Reached:BBTreeMap<String, usize> = {
@@ -1703,7 +1703,7 @@ fn Consumer_Show(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1776,7 +1776,7 @@ fn Consumers(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1800,7 +1800,7 @@ fn Hosts(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1817,16 +1817,16 @@ fn Host(Arguments:&[String]) {
 	let Id = &Arguments[2];
 
 	let Hosts = S!(Take_Ok(crate::Host::Read(Store), Rows, Why, {
-		Connective::Fatal!("store: {Why}", 1);
+		Compositional::Fatal!("store: {Why}", 1);
 	}));
 
 	let Host =
 		S!(Let_Some(Hosts.into_iter().find(|Each| &Each.Id == Id), Host, {
-			Connective::Fatal!("store: no host `{Id}`", 1);
+			Compositional::Fatal!("store: no host `{Id}`", 1);
 		}));
 
 	let Entries = S!(Take_Ok(crate::Host::Entry::Read(Store), Rows, Why, {
-		Connective::Fatal!("store: {Why}", 1);
+		Compositional::Fatal!("store: {Why}", 1);
 	}));
 
 	let Entries:Vec<serde_json::Value> = Entries
@@ -1879,7 +1879,7 @@ fn Machines(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1895,7 +1895,7 @@ fn Machine(Arguments:&[String]) {
 		Ok(Count) => println!("machine\t{Count} transition(s) written"),
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1923,13 +1923,13 @@ fn Advance(Arguments:&[String]) {
 				},
 
 				Err(Why) => {
-					Connective::Fatal!("store: {Why}", 1);
+					Compositional::Fatal!("store: {Why}", 1);
 				},
 			}
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1972,7 +1972,7 @@ fn Channels(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -1999,7 +1999,7 @@ fn Services(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }
@@ -2022,7 +2022,7 @@ fn Ask(Arguments:&[String]) {
 		},
 
 		Err(Why) => {
-			Connective::Fatal!("store: {Why}", 1);
+			Compositional::Fatal!("store: {Why}", 1);
 		},
 	}
 }

@@ -10,14 +10,15 @@
 //!   the listed tables.
 //! - `Migration::Stored_Schema(<At>, <Projection>)` MUST default to
 //!   `Land.Knowledge.View/dev`.
-//! - `Migration::Apply` MUST apply only changes accepted by `Migration::Safe`,
-//!   MUST refuse an unsafe change naming it, and MUST return `false` when the
-//!   schema is already current (mechanism: `Result`).
+//! - `Migration::Apply` MUST apply only changes accepted by
+//!   `Operational::Migration::Safe`, MUST refuse an unsafe change naming it, and
+//!   MUST return `false` when the schema is already current (mechanism:
+//!   `Result`).
 //!
 //! ## Limits
 //!
-//! - `Migration::Safe` is sampled over five change names, not the exhaustive
-//!   allow-list.
+//! - `Operational::Migration::Safe` is sampled over five change names, not the
+//!   exhaustive allow-list.
 //! - Only the `views` projection and scratch stores are exercised.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -184,13 +185,13 @@ fn apply_rewrites_only_safe_changes() {
 
 #[test]
 fn the_safe_change_allow_list_matches_spacetimedb() {
-	assert!(Migration::Safe("AddTable"));
+	assert!(Operational::Migration::Safe("AddTable"));
 
-	assert!(Migration::Safe("PrivateToPublic"));
+	assert!(Operational::Migration::Safe("PrivateToPublic"));
 
-	assert!(Migration::Safe("RemoveUnique"));
+	assert!(Operational::Migration::Safe("RemoveUnique"));
 
-	assert!(!Migration::Safe("DropColumn"));
+	assert!(!Operational::Migration::Safe("DropColumn"));
 
-	assert!(!Migration::Safe("RenameTable"));
+	assert!(!Operational::Migration::Safe("RenameTable"));
 }

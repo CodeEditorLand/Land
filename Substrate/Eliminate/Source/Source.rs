@@ -3,10 +3,12 @@
 //! ## Contract
 //!
 //! - `Fn(Source:&str, FilePath:&str, Options:&Options::Struct) ->
-//!   Result::Type<Option<String>>`: inline the text by extension: `.rs` runs
-//!   `Transform::Preserve::Fn`; `.ts`, `.tsx`, `.mts`, `.cts`, `.js`, `.jsx`,
-//!   `.mjs` and `.cjs` run `TypeScript::Fn`; any other extension returns
-//!   `Ok(None)`.
+//!   Result::Type<Option<String>>`: inline the text by `Language::Of`: `Rust`
+//!   runs `Transform::Preserve::Fn`; any script kind runs `TypeScript::Fn`; any
+//!   other extension returns `Ok(None)`.
+//! - `Checked(..., Validate:TypeScript::Validator) ->
+//!   Result::Type<Option<String>>`: the same with the script error-count guard
+//!   through `TypeScript::Checked`.
 //! - `MUST` return `Ok(None)` when the text already has no eligible binding
 //!   (mechanism: both branches return `Option`).
 //! - Refuses a parse failure as `Error::Enum::Parse` for Rust and
@@ -14,16 +16,15 @@
 //!
 //! ## Limits
 //!
-//! - Does not read or write a file; the emitter owns the IO and the write.
-//! - Does not run the script type-check guard; call `TypeScript::Checked` when
-//!   the emitter has a type checker.
+//! - Does not read or write a file; `Emit` owns the write and the emitter owns
+//!   the path.
 //! - Does not format the result; pass it through the emitter's formatter, or
-//!   `Maintain`'s `Eliminate::Format` when running the CLI verb.
+//!   `Maintain`'s `CLI::Eliminate::Format` when running the CLI verb.
 //!
 //! Because: an emitter that calls this before writing emits already-inlined
 //! text, so the two steps are `Eliminate` (this call) then `Emit` (the write).
 
-use crate::{Options, Result};
+use crate::{Language, Options, Result, TypeScript};
 
 /// Inline the text by the file extension it will be written with.
 ///
@@ -38,19 +39,55 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> Result::Type<Option<String>> {
-	let Extension = std::path::Path::new(FilePath)
-		.extension()
-		.and_then(|Each| Each.to_str())
-		.unwrap_or("");
+	match Language::Of(std::path::Path::new(FilePath)) {
+		Some(Language::Enum::Rust) => {
+			crate::Transform::Preserve::Fn(Source, Options)
+		},
 
-	match Extension {
-		"rs" => crate::Transform::Preserve::Fn(Source, Options),
-
-		"ts" | "tsx" | "mts" | "cts" | "js" | "jsx" | "mjs" | "cjs" => {
+		Some(
+			Language::Enum::TS
+			| Language::Enum::TSX
+			| Language::Enum::JS
+			| Language::Enum::JSX,
+		) => {
 			crate::TypeScript::Fn(Source, FilePath, Options)
 				.map(|(Text, _)| Text)
 		},
 
-		_ => Ok(None),
+		None => Ok(None),
+	}
+}
+
+/// Inline the text by the file extension with the script error-count guard.
+///
+/// # Errors
+///
+/// Returns `Error::Enum::Parse` for Rust source and `Error::Enum::Script` for
+/// a script that does not parse.
+pub fn Checked(
+	Source:&str,
+
+	FilePath:&str,
+
+	Options:&Options::Struct,
+
+	Validate:TypeScript::Validator,
+) -> Result::Type<Option<String>> {
+	match Language::Of(std::path::Path::new(FilePath)) {
+		Some(Language::Enum::Rust) => {
+			crate::Transform::Preserve::Fn(Source, Options)
+		},
+
+		Some(
+			Language::Enum::TS
+			| Language::Enum::TSX
+			| Language::Enum::JS
+			| Language::Enum::JSX,
+		) => {
+			crate::TypeScript::Checked(Source, FilePath, Options, Validate)
+				.map(|(Text, _)| Text)
+		},
+
+		None => Ok(None),
 	}
 }

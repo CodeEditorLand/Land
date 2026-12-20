@@ -3,13 +3,7 @@
 # Store - Require
 
 revision: `working-tree`
-digest: `9277417d15607cdd524ef7d25781e0824c195a84faa9bd3be51d175c453ea28f`
+digest: `3d05d9c3fc0ea93913f376397a811f32148add2efd5b48693e991286d65382b2`
 
 | Kind | Name | Version | Why | Probe | Installers |
-|---|---|---:|---|---|---|
-| `Binary` | `cargo` | - | resolves and installs the Rust graph | `["cargo","--version"]` | `["linux=curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs \| sh -s -- -y","macos=brew install rustup && rustup-init -y","windows=winget install Rustlang.Rustup"]` |
-| `Binary` | `git` | - | submodule state is part of what an update leaves behind | `["git","--version"]` | `["linux=sudo apt install -y git","macos=brew install git","windows=winget install Git.Git"]` |
-| `Binary` | `node` | - | runs the update pass | `["node","--version"]` | `["linux=sudo apt install -y nodejs","macos=brew install node","windows=winget install OpenJS.NodeJS"]` |
-| `Binary` | `pnpm` | - | installs the npm workspace and global tooling | `["pnpm","--version"]` | `["linux=npm install -g pnpm","macos=brew install pnpm","windows=npm install -g pnpm"]` |
-| `Package` | `cargo-edit` | 0.13 | provides \`cargo upgrade\`, the availability layer for Cargo | `["cargo","upgrade","--version"]` | `[]` |
-| `Package` | `npm-check-updates` | 18 | proposes the newest npm release (the 'ncu' command) | `["ncu","--version"]` | `[]` |
+|---|---|---|---|---|---|

@@ -162,9 +162,9 @@ pub fn Run_In_Context(
 
 	Id:&str,
 
-	Context:&crate::Context::Type,
+	Context:&Operational::Context::Type,
 ) -> Result<String, String> {
-	crate::Context::With(Context.clone(), || Run(Store, Id))
+	Operational::Context::With(Context.clone(), || Run(Store, Id))
 }
 
 /// Run every reducer registered with one lifecycle (`Init`, `Connected`,
@@ -200,8 +200,8 @@ pub fn Run_Lifecycle_With(
 		let mut Ran:Vec<(String, String)> = Vec::new();
 
 		for Each in &Rows {
-			let Outcome = crate::Context::With(
-				crate::Context::For_Lifecycle(Which, Owner, Connection),
+			let Outcome = Operational::Context::With(
+				Operational::Context::For_Lifecycle(Which, Owner, Connection),
 				|| Run(Store, &Each.Id),
 			)?;
 
@@ -293,7 +293,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				crate::Tree::Write(Store, &Rows)?;
 
-				let Digest = crate::Model::Digest_Of(
+				let Digest = Projective::File::Digest_Of(
 					&Rows
 						.iter()
 						.map(|Each| {
@@ -325,7 +325,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				crate::Capability::Write(Store, &Rows)?;
 
-				let Digest = crate::Model::Digest_Of(
+				let Digest = Projective::File::Digest_Of(
 					&Rows
 						.iter()
 						.map(|Each| {
@@ -360,7 +360,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				crate::Subscription::Write(Store, &Rows)?;
 
-				let Digest = crate::Model::Digest_Of(
+				let Digest = Projective::File::Digest_Of(
 					&Rows
 						.iter()
 						.map(|Each| {
@@ -393,7 +393,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				crate::Position::Write(Store, &Rows)?;
 
-				let Digest = crate::Model::Digest_Of(
+				let Digest = Projective::File::Digest_Of(
 					&Rows
 						.iter()
 						.map(|Each| {
@@ -446,7 +446,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				crate::Selection::Write(Store, &[Row.clone()])?;
 
-				let Digest = crate::Seal::Digest(&[
+				let Digest = Operational::Seal::Digest(&[
 					&Row.Id,
 					&Row.Composition,
 					&Row.Host,
@@ -492,7 +492,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					format!("{}={}", Each.Id, Each.State)
 				}));
 
-				let Digest = crate::Model::Digest_Of(&Rail_Parts.join(";"));
+				let Digest = Projective::File::Digest_Of(&Rail_Parts.join(";"));
 
 				let Touch_Keys:Vec<String> = S!(Mapped(Touches, |Each| {
 					format!("{}#{}", Each.Rail, Each.Seq)
@@ -543,7 +543,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				crate::Manifest::Write(Store, &Manifests)?;
 
-				let Digest = crate::Model::Digest_Of(
+				let Digest = Projective::File::Digest_Of(
 					&Manifests
 						.iter()
 						.map(|Each| {
@@ -582,7 +582,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					}));
 
 				let Digest =
-					crate::Model::Digest_Of(&Diagnostic_Parts.join(";"));
+					Projective::File::Digest_Of(&Diagnostic_Parts.join(";"));
 
 				let Seq = crate::Reduction::Append(
 					Store,
@@ -620,7 +620,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 				let Families:BTreeSet<&str> =
 					Rows.iter().map(|Each| Each.Family.as_str()).collect();
 
-				let Digest = crate::Model::Digest_Of(
+				let Digest = Projective::File::Digest_Of(
 					&Rows
 						.iter()
 						.map(|Each| Each.Key())
@@ -657,7 +657,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						|> Collect
 				);
 
-				let Digest = crate::Model::Digest_Of(
+				let Digest = Projective::File::Digest_Of(
 					&Rows
 						.iter()
 						.map(|Each| {
@@ -830,7 +830,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Locks = crate::Lock::Read(Store)?;
 
-				let Digest = crate::Model::Digest_Of(
+				let Digest = Projective::File::Digest_Of(
 					&Locks
 						.iter()
 						.map(|Each| {

@@ -47,10 +47,10 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 		.join(";");
 
 	let Inputs = vec![
-		(String::from("Key"), crate::Model::Digest_Of(&Key_Text)),
+		(String::from("Key"), Projective::File::Digest_Of(&Key_Text)),
 		(String::from("Change"), Change_Digest),
-		(String::from("Selection"), crate::Model::Digest_Of(&Selection)),
-		(String::from("Families"), crate::Model::Digest_Of(&Counts)),
+		(String::from("Selection"), Projective::File::Digest_Of(&Selection)),
+		(String::from("Families"), Projective::File::Digest_Of(&Counts)),
 	];
 
 	let Joined = Inputs
@@ -59,5 +59,5 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 		.collect::<Vec<_>>()
 		.join("|");
 
-	Ok(State { Digest:crate::Model::Digest_Of(&Joined), Inputs })
+	Ok(State { Digest:Projective::File::Digest_Of(&Joined), Inputs })
 }

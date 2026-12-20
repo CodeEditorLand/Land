@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `S2::Reflow::Cover(<Cells>)` MUST sort and deduplicate valid 16-hex cells
+//! - `Spatial::Cell::Cover(<Cells>)` MUST sort and deduplicate valid 16-hex cells
 //!   and MUST ignore invalid ones.
 //! - `S2::Reflow::Stale_Sequences`, `Stale_Flows` MUST name rows whose `Region`
 //!   disagrees with the cover of their `Path`.
@@ -49,7 +49,7 @@ const Child:&str = "0c00000000000000";
 
 #[test]
 fn Cover_Sorts_And_Dedups_Valid_Cells() {
-	let Cover = S2::Reflow::Cover(&[
+	let Cover = Spatial::Cell::Cover(&[
 		String::from(Root),
 		String::from(Child),
 		String::from(Root),

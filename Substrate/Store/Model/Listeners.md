@@ -3,7 +3,7 @@
 # Store - Listeners
 
 revision: `working-tree`
-digest: `111441af480ef858cf962dd84a413bcc82212a1af26c1ad4f27d6b3facbbb991`
+digest: `d6e8c8fc295630b47000e10ca522163f40fb5c78a0d23c67224dadcec11bcbc4`
 
 | Id | Table | Where | View |
 |---|---|---|---|
@@ -89,7 +89,6 @@ digest: `111441af480ef858cf962dd84a413bcc82212a1af26c1ad4f27d6b3facbbb991`
 | `View/Store/Terminals` | `Terminal` | - | `Terminals.md` |
 | `View/Store/Tools` | `Tool` | - | `Tools.md` |
 | `View/Store/Transition` | `Transition` | - | `Transition.md` |
-| `View/Store/Transitions` | `Transition` | - | `Transitions.md` |
 | `View/Store/Trees` | `Tree` | - | `Trees.md` |
 | `View/Store/Turns` | `Turn` | - | `Turns.md` |
 | `View/Store/Views` | `View` | - | `Views.md` |

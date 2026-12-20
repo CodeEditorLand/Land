@@ -61,7 +61,7 @@ impl Fixture {
 	/// Create an empty store: a consumer polls a store that exists, and an
 	/// absent store is a different answer.
 	fn Init(&self) {
-		let _ = Store::Open::Write(&self.Store()).expect("store");
+		let _ = Tabular::Open::Write(&self.Store()).expect("store");
 	}
 }
 

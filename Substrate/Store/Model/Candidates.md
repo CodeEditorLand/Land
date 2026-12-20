@@ -3,45 +3,7 @@
 # Store - Candidates
 
 revision: `working-tree`
-digest: `2898ba277bb4a0a830c406d12f3476d1c2e86df6b3568fef6bfe43536777c81b`
+digest: `2375623018813b9c2e9b26eee6d3dcf03dd0620307ab0e32d41b909a976431a5`
 
 | Id | Subject | Kind | Phase | Score | Why | Evidence | Gate | Status | Tool | Input | Output |
-|---|---|---|---|---:|---|---|---|---|---|---|---|
-| `action-register` | `registerAction` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `canonical-uri-provider` | `registerCanonicalUriProvider` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `chat-context-item-register` | `registerChatContextItem` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `chat-tab-context-provider` | `provideChatTabContext` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `collection-register` | `registerCollection` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `config-register` | `registerConfiguration` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `contrib-viewcontainer` | `registerViewContainer` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `contrib-workbench` | `registerWorkbenchContribution2` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Admitted` | `review` | `06eba2eb62d46e221f93d49b85ccb9bf5f5170b60520f9280e3f7c9737dc76e5` | `06eba2eb62d46e221f93d49b85ccb9bf5f5170b60520f9280e3f7c9737dc76e5` |
-| `csi-handler-register` | `registerCsiHandler` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `decoration-type-register` | `registerDecorationType` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `editor-register` | `registerEditor` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `extension-feature-register` | `registerExtensionFeature` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `external-uri-resolver-register` | `registerExternalUriResolver` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `hooks-register` | `registerHooks` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `media-player-register` | `registerMediaPlayer` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `motif-createChatMementoKey` | `createChatMementoKey` | `FactKind` | `review` | 0 | `mined` | `["count=15 modules=11 sample=vs/platform/agentHost/node/chatContributions/sideChat/sideChatContribution.ts:17"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `motif-createElementNS` | `createElementNS` | `FactKind` | `review` | 0 | `mined` | `["count=15 modules=5 sample=vs/workbench/contrib/chat/browser/widgetHosts/viewPane/chatContextUsageWidget.ts:89"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `motif-createMarkdownCommandLink` | `createMarkdownCommandLink` | `FactKind` | `review` | 0 | `mined` | `["count=13 modules=8 sample=vs/platform/agentHost/common/remoteAgentHostLocationPreferenceDialog.ts:95"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `motif-createOverlayWidget` | `createOverlayWidget` | `FactKind` | `review` | 0 | `mined` | `["count=13 modules=13 sample=vs/sessions/contrib/search/browser/searchEditorEmptyState.contribution.ts:59"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `motif-createStateSpriteSources` | `createStateSpriteSources` | `FactKind` | `review` | 0 | `mined` | `["count=17 modules=1 sample=vs/workbench/contrib/chat/browser/widget/chatPetWidget.ts:458"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `motif-createTrustedTypesPolicy` | `createTrustedTypesPolicy` | `FactKind` | `review` | 0 | `mined` | `["count=15 modules=15 sample=vs/platform/webWorker/browser/webWorkerServiceImpl.ts:72"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `motif-defineComponentFixture` | `defineComponentFixture` | `FactKind` | `review` | 0 | `mined` | `["count=1818 modules=170 sample=vs/sessions/test/browser/popupHover.fixture.ts:73"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `motif-defineThemedFixtureGroup` | `defineThemedFixtureGroup` | `FactKind` | `review` | 0 | `mined` | `["count=196 modules=170 sample=vs/sessions/test/browser/popupHover.fixture.ts:72"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `motif-provider` | `provider` | `FactKind` | `review` | 0 | `mined` | `["count=185 modules=12 sample=vs/platform/agentHost/test/common/agentService.test.ts:49"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `navigable-container-register` | `registerNavigableContainer` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `network-resolver-register` | `registerNetworkResolver` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `opener-register` | `registerOpener` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `participant-register` | `registerParticipant` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `picker-register` | `registerPicker` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `presenter-register` | `registerPresenter` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `schema-contribution-register` | `registerSchemaContribution` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `share-provider` | `provideShare` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `terminal-action` | `registerTerminalAction` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `theme-register` | `registerColor` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `token-modifier-register` | `registerTokenModifier` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `token-type-register` | `registerTokenType` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `view-welcome-content-register` | `registerViewWelcomeContent` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
-| `workspace-backup-register` | `registerWorkspaceBackup` | `FactKind` | `review` | 0 | proposed during review | `["review"]` | `Rest-facts` | `Proposed` | - | - | - |
+|---|---|---|---|---|---|---|---|---|---|---|---|

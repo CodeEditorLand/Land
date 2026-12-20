@@ -78,7 +78,7 @@ pub fn Check(
 	}
 
 	for Each in Shapes {
-		let Expected = S2::Reflow::Cover(&S2::Reflow::Path_Cells(&Each.Path));
+		let Expected = Spatial::Cell::Cover(&Spatial::Cell::Path_Cells(&Each.Path));
 
 		if Each.Region != Expected {
 			Issues.push(format!(
@@ -89,7 +89,7 @@ pub fn Check(
 	}
 
 	for Each in Policies {
-		if crate::S2::Cell::Parse_Key(&Each.Cell).is_err() {
+		if Spatial::Cell::Parse_Key(&Each.Cell).is_err() {
 			Issues.push(format!(
 				"policy `{}` cell is not a 16-hex key",
 				Each.Rail
