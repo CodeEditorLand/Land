@@ -11,6 +11,7 @@
 //! - `Hex` owns lowercase hex encoding (`Fn`).
 //! - `Digest` owns SHA-256 file and byte digests (`File`, `Bytes_Fn`).
 //! - `JSON` owns JSON file reads and writes over `Tabular::JSON`.
+//! - `Coverage` owns `Coverage.json` observed-surface loading.
 //! - `Dictionary` owns `Dictionary.json` surface-set loading and validation.
 //! - `ExtHostRPC` owns `ExtHostRPC/<Shape>[/$<method>]` surface splitting and
 //!   grouping by shape.
@@ -47,6 +48,8 @@
 pub mod Code;
 
 pub mod Comparison;
+
+pub mod Coverage;
 
 pub mod Dictionary;
 

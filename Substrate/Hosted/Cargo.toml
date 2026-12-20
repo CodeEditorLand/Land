@@ -30,6 +30,10 @@ name = "Walk"
 path = "Test/Walk.rs"
 
 [[test]]
+name = "Coverage"
+path = "Test/Coverage.rs"
+
+[[test]]
 name = "JSON"
 path = "Test/JSON.rs"
 
