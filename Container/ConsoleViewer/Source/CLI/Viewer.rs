@@ -15,10 +15,14 @@
 //!
 //! Schema index: `CLI` declares the parser tree and its dispatch.
 
+#[path = "Viewer/Root.rs"]
 pub mod Root;
 
+#[path = "Viewer/Run.rs"]
 pub mod Run;
 
+#[path = "Viewer/Verb.rs"]
 pub mod Verb;
 
+#[path = "Viewer/Version.rs"]
 pub mod Version;
