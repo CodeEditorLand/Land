@@ -310,6 +310,7 @@ pub fn Records() -> Vec<Requirement::Type> {
 			|> Iterate
 			|> Filtered(|Each| {
 				!Each.Subject.trim().is_empty()
+
 					&& !Each.Gate.trim().is_empty()
 			})
 			|> Map(|Each| {

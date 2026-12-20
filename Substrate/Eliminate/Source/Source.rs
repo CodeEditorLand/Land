@@ -30,16 +30,17 @@ use crate::{Language, Options, Result, TypeScript};
 /// the path empty.
 fn Stamp(
 	FilePath:&str,
+
 	Result:Result::Type<Option<String>>,
 ) -> Result::Type<Option<String>> {
-	Result.map_err(|Each| match Each {
-		crate::Error::Enum::Parse { Source, .. } => crate::Error::Enum::Parse {
-			Path:FilePath.to_string(),
+	Result.map_err(|Each| {
+		match Each {
+			crate::Error::Enum::Parse { Source, .. } => {
+				crate::Error::Enum::Parse { Path:FilePath.to_string(), Source }
+			},
 
-			Source,
-		},
-
-		Other => Other,
+			Other => Other,
+		}
 	})
 }
 
@@ -58,10 +59,7 @@ pub fn Fn(
 ) -> Result::Type<Option<String>> {
 	match Language::Of(std::path::Path::new(FilePath)) {
 		Some(Language::Enum::Rust) => {
-			Stamp(
-				FilePath,
-				crate::Transform::Preserve::Fn(Source, Options),
-			)
+			Stamp(FilePath, crate::Transform::Preserve::Fn(Source, Options))
 		},
 
 		Some(
@@ -95,10 +93,7 @@ pub fn Checked(
 ) -> Result::Type<Option<String>> {
 	match Language::Of(std::path::Path::new(FilePath)) {
 		Some(Language::Enum::Rust) => {
-			Stamp(
-				FilePath,
-				crate::Transform::Preserve::Fn(Source, Options),
-			)
+			Stamp(FilePath, crate::Transform::Preserve::Fn(Source, Options))
 		},
 
 		Some(

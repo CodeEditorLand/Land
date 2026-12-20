@@ -204,11 +204,13 @@ fn Cursor_Skips_Trivia_On_Every_Look_And_Step() {
 
 	assert!(matches!(
 		Cursor.Peek_N(0),
+
 		Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident && Leaf.Text == "atom"
 	));
 
 	assert!(matches!(
 		Cursor.Peek_N(1),
+
 		Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Punct && Leaf.Text == "("
 	));
 
