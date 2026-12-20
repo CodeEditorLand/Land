@@ -44,14 +44,23 @@ pub fn Emit_Cfg_Flags(
 
 	let Routes = B!(Store::Route::Read(Knowledge) |> Default);
 
-	let Rails = Store::Rail::Reduce(
-		&Capabilities,
-		&Compositions,
-		&Routes,
-		&Active.Composition,
-		&Rails,
-	)?
-	.0;
+	let Rails = if Compositions.iter().any(|Each| Each.Id == Active.Composition) {
+		Store::Rail::Reduce(
+			&Capabilities,
+			&Compositions,
+			&Routes,
+			&Active.Composition,
+			&Rails,
+		)?
+		.0
+	} else {
+		Directives.Warn(&format!(
+			"composition `{}` is absent from Knowledge.redb; keeping stored rails",
+			Active.Composition
+		));
+
+		Rails
+	};
 
 	let Database = Store::Query::Database::Store::default();
 
@@ -102,14 +111,23 @@ pub fn Emit_Route_Registration(
 
 		let Compositions = Store::Composition::Read(Knowledge)?;
 
-		Rails = Store::Rail::Reduce(
-			&Capabilities,
-			&Compositions,
-			&Rows,
-			&Active.Composition,
-			&Existing,
-		)?
-		.0;
+		Rails = if Compositions.iter().any(|Each| Each.Id == Active.Composition) {
+			Store::Rail::Reduce(
+				&Capabilities,
+				&Compositions,
+				&Rows,
+				&Active.Composition,
+				&Existing,
+			)?
+			.0
+		} else {
+			Directives.Warn(&format!(
+				"composition `{}` is absent from Knowledge.redb; keeping stored rails",
+				Active.Composition
+			));
+
+			Existing
+		};
 	}
 
 	let Text =

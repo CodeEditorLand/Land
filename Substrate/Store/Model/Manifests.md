@@ -3,7 +3,9 @@
 # Store - Manifests
 
 revision: `working-tree`
-digest: `ee61e9972b0d7fa27add3307ea9a36f747f948feaf85950b1bf4acdf98351351`
+digest: `fc09172db69f0c016f074592aa0a627d6320fa029e136fc9ba4eb49712cf4ed6`
 
 | Composition | Included | Forbidden |
 |---|---|---|
+| `Desktop+Sky` | cap:CommandRelay, cap:DocumentService, cap:Window, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VSCodeOpen, route:vscode.open\|VSCodeOpen, route:workbench.action.closeActiveEditor\|CloseDocument, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.openWalkthrough\|OpenWalkthrough, route:workbench.action.reloadWindow\|ReloadWindow | - |
+| `Headless` | cap:DocumentService, cap:Files, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VSCodeOpen, route:vscode.open\|VSCodeOpen, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.reloadWindow\|ReloadWindow | CloseDocument, CommandRelay, OpenWalkthrough, SkyCommandRelay, cap:CommandRelay, cap:Window, nativeHost:closeWindow, nativeHost:focusWindow, nativeHost:getWindows, nativeHost:maximizeWindow, nativeHost:minimizeWindow, nativeHost:setTitle, sky://command/execute, workbench.action.closeActiveEditor, workbench.action.openWalkthrough |
