@@ -1,0 +1,32 @@
+[lints]
+workspace = true
+
+[package]
+name = "Eliminate"
+version = "0.1.0"
+edition = "2024"
+license = "CC0-1.0"
+publish = false
+description = "Eliminate - inline single-use Rust and TypeScript bindings in source text"
+
+[lib]
+name = "Eliminate"
+path = "Source/Library.rs"
+
+[dependencies]
+Hosted = { workspace = true }
+oxc_allocator = { workspace = true }
+oxc_ast = { workspace = true }
+oxc_ast_visit = { workspace = true }
+oxc_parser = { workspace = true }
+oxc_semantic = { workspace = true }
+oxc_span = { workspace = true }
+prettyplease = { workspace = true }
+proc-macro2 = { workspace = true }
+quote = { workspace = true }
+syn = { workspace = true, features = [
+	"full",
+	"visit",
+	"visit-mut",
+	"extra-traits",
+] }

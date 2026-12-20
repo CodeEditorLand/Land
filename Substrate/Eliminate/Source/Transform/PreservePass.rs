@@ -1,0 +1,202 @@
+//! # Eliminate::Transform::PreservePass: one binding, one byte edit
+//!
+//! ## Contract
+//!
+//! - `Fn(Working:&str, Options:&Options::Struct) ->
+//!   Result::Type<Option<String>>`: parse the working text, walk every block
+//!   innermost first, inline the first eligible binding whose read and
+//!   declaration can be located by span, and return the text after the two
+//!   edits; `Ok(None)` when no binding was eligible.
+//! - `MUST` edit only the read (replaced by the initialiser's source text,
+//!   wrapped or prefixed as `Find` requires) and the declaration (removed)
+//!   (mechanism: two `Edit::Struct` values applied by `Edit::Fn`).
+//! - `MUST` carry a type annotation into the replacement as a typed block `{
+//!   let Eliminated: <Type> = <Init>; Eliminated }`, so generic inference at
+//!   the use site still resolves (mechanism: `Candidate::Struct::Type` match).
+//! - `MUST` refuse an impure initialiser in a borrowing position (mechanism:
+//!   `match` on `Found.Borrow && !Safe::Pure`).
+//! - Refuses a parse failure as `Error::Enum::Parse` with an empty `Path`, and
+//!   a drifted range through `Edit::Fn`'s `None` (mechanism: `Result`,
+//!   `Option`).
+//!
+//! ## Limits
+//!
+//! - Applies one binding per call; offsets are recomputed by the caller's
+//!   re-parse before the next binding.
+//! - Does not stamp the file path into a parse error; the caller does.
+//! - Does not batch edits, so a second binding in the same block waits for the
+//!   next pass.
+
+use syn::visit::{self, Visit};
+
+use crate::{Error, Options, Result};
+use super::{Edit, Eligible, Find, Span};
+
+/// Inline the first eligible binding in the source, or report none.
+///
+/// # Errors
+///
+/// Returns `Error::Enum::Parse` with an empty `Path` when `Working` does not
+/// parse.
+pub fn Fn(
+	Working:&str,
+
+	Options:&Options::Struct,
+) -> Result::Type<Option<String>> {
+	let AST:syn::File = syn::parse_str(Working).map_err(|Cause| {
+		Error::Enum::Parse { Path:String::new(), Source:Cause }
+	})?;
+
+	let mut Search = Struct { Found:None, Options, Working };
+
+	Search.visit_file(&AST);
+
+	Ok(Search.Found)
+}
+
+/// The visitor that stops at the first block with a usable binding.
+struct Struct<'a> {
+	/// The options the eligibility decision reads.
+	Options:&'a Options::Struct,
+
+	/// The source text the byte spans are resolved against.
+	Working:&'a str,
+
+	/// The text after the first usable binding, once one is found.
+	Found:Option<String>,
+}
+
+impl<'a, 'ast> Visit<'ast> for Struct<'a> {
+	fn visit_block(&mut self, Block:&'ast syn::Block) {
+		match self.Found {
+			Some(_) => return,
+
+			None => {},
+		}
+
+		// Bottom-up: an inner binding is inlined before the outer binding
+		// whose initialiser contains it, so a read inside the inner block
+		// is rewritten while the block is still parsed as Rust.
+		visit::visit_block(self, Block);
+
+		match self.Found {
+			Some(_) => return,
+
+			None => {},
+		}
+
+		let Candidates = Eligible::Fn(Block, self.Options);
+
+		for Each in &Candidates {
+			match self.Try(Block, Each) {
+				Some(Next) => {
+					self.Found = Some(Next);
+
+					return;
+				},
+
+				None => {},
+			}
+		}
+	}
+}
+
+impl<'a> Struct<'a> {
+	/// Build and apply the two edits for one eligible binding, or refuse it.
+	fn Try(&self, Block:&syn::Block, Each:&Eligible::Struct) -> Option<String> {
+		let UseStmt =
+			Block.stmts.get(Each.Candidate.StmtIndex + 1 + Each.Site)?;
+
+		let Found = Find::Fn(
+			UseStmt,
+			&Each.Candidate.Identifier,
+			&Each.Candidate.Initializer,
+		)?;
+
+		let (UseStart, UseEnd) = Span::Fn(Found.Span, self.Working)?;
+
+		let (InitStart, InitEnd) =
+			Span::Tokens(&Each.Candidate.Initializer, self.Working)?;
+
+		let InitText = self.Working.get(InitStart..InitEnd)?;
+
+		let Replacement = match Found.Literal {
+			true => {
+				let Literal = self.Working.get(UseStart..UseEnd)?.to_string();
+
+				Literal
+					.replace(
+						&format!("{{{}}}", Each.Candidate.Identifier),
+						&format!("{{{InitText}}}"),
+					)
+					.replace(
+						&format!("{{{}:", Each.Candidate.Identifier),
+						&format!("{{{InitText}:"),
+					)
+			},
+
+			false => {
+				// A typed binding keeps its annotation in a typed block so
+				// inference at the use site resolves the same way.
+				let Core = match &Each.Candidate.Type {
+					Some(Type) => {
+						let (TypeStart, TypeEnd) =
+							Span::Tokens(Type, self.Working)?;
+
+						let TypeText = self.Working.get(TypeStart..TypeEnd)?;
+
+						format!(
+							"{{ let Eliminated: {TypeText} = {InitText}; \
+							 Eliminated }}"
+						)
+					},
+
+					None => {
+						match Found.Wrap {
+							true => format!("({InitText})"),
+
+							false => InitText.to_string(),
+						}
+					},
+				};
+
+				match Found.Shorthand {
+					true => {
+						format!("{}: {}", Each.Candidate.Identifier, Core)
+					},
+
+					false => Core,
+				}
+			},
+		};
+
+		let UseEdit = Edit::Struct {
+			End:UseEnd,
+
+			Expected:self.Working.get(UseStart..UseEnd)?.to_string(),
+
+			Replacement,
+
+			Start:UseStart,
+		};
+
+		let LetStmt = Block.stmts.get(Each.Candidate.StmtIndex)?;
+
+		let (LetStart, LetEnd) = Span::Tokens(LetStmt, self.Working)?;
+
+		let (DeleteStart, DeleteEnd) =
+			Span::Delete(LetStart, LetEnd, self.Working);
+
+		let LetEdit = Edit::Struct {
+			End:DeleteEnd,
+
+			Expected:self.Working.get(DeleteStart..DeleteEnd)?.to_string(),
+
+			Replacement:String::new(),
+
+			Start:DeleteStart,
+		};
+
+		Edit::Fn(self.Working, &[UseEdit, LetEdit])
+	}
+}

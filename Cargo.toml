@@ -29,6 +29,7 @@ members = [
 	"Substrate/Pulse",
 	"Substrate/Connective",
 	"Substrate/Composite",
+	"Substrate/Eliminate",
 	"Substrate/Kernel",
 	"Substrate/Hosted",
 
@@ -141,6 +142,7 @@ Spatial = { path = "Substrate/Spatial" }
 Compositional = { path = "Substrate/Compositional" }
 Reactive = { path = "Substrate/Reactive" }
 Syntactic = { path = "Substrate/Syntactic" }
+Eliminate = { path = "Substrate/Eliminate" }
 
 # --- Desktop shell (Tauri) ---------------------------------------------------
 tauri = { version = "=2.13.1", features = [
