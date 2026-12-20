@@ -49,7 +49,7 @@
 
 use std::{fs, path::PathBuf};
 
-use Connective::{Build::Build, Environment};
+use Compositional::{Build::Build, Environment};
 
 fn Temp_Root(Name:&str) -> PathBuf {
 	let At = std::env::temp_dir()

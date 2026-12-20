@@ -688,7 +688,7 @@ fn Manifest_Round_Trips() {
 	let mut Manifest = Factory::Report::Manifest::New();
 
 	Manifest.Push(Factory::Report::Record::New(
-		Factory::Report::Word::Expanded,
+		Evidential::Word::Expanded,
 		"Texted",
 		3,
 		"Source/Library.rs:1:1",

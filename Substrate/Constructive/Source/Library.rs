@@ -335,7 +335,7 @@ pub fn Records() -> Vec<Requirement::Type> {
 pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
 	let Rows = Records();
 
-	Model::Write(
+	Projective::File::Write(
 		CrateDir,
 		"Requirement.md",
 		&Model::Requirement("Build", Revision, &Rows),
@@ -445,9 +445,9 @@ mod Requirements_Test {
 			"Element/Rest/Configuration/Build.rs"
 		)) |> Default);
 
-		// The build script is a `Connective::Build` shim: the directive is
+		// The build script is a `Compositional::Build` shim: the directive is
 		// declared with `Directives.Watch(..)` (rendered as
-		// `cargo:rerun-if-changed=` by `Connective::Build::Lines`), not spelled
+		// `cargo:rerun-if-changed=` by `Compositional::Build::Lines`), not spelled
 		// as a raw `cargo:` line in the file.
 		assert!(
 			Build.contains("Knowledge.redb")
@@ -764,7 +764,7 @@ mod Requirements_Test {
 				Capability.Id
 			);
 
-			let Flag = Connective::Cfg::Capability_Name(&Capability.Feature);
+			let Flag = Compositional::Cfg::Capability_Name(&Capability.Feature);
 
 			assert!(
 				Subscriptions
@@ -1108,9 +1108,9 @@ mod Requirements_Test {
 
 		let Text = Model::Requirement("Build", "working-tree", &Rows);
 
-		Model::Write(CrateDir, "Requirement.md", &Text).expect("writes");
+		Projective::File::Write(CrateDir, "Requirement.md", &Text).expect("writes");
 
-		Model::Gate(CrateDir, "Requirement.md", &Text).expect("current");
+		Projective::File::Gate(CrateDir, "Requirement.md", &Text).expect("current");
 
 		let Knowledge = CrateDir.join("../..").join("Target/Knowledge.redb");
 

@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Connective::Fold(<Nodes>, <Connections>) -> Result` MUST refuse a
+//! - `Compositional::Graph::Connective::Fold(<Nodes>, <Connections>) -> Result` MUST refuse a
 //!   dangling connection and a cycle (mechanism: `Result`), and MUST
 //!   deduplicate nodes and connections.
-//! - `Connective::Text()`/`Parse` MUST round-trip and keep the digest;
+//! - `Compositional::Graph::Connective::Text()`/`Parse` MUST round-trip and keep the digest;
 //!   `Check_Digest()` and `Validate()` MUST accept a folded graph and MUST
 //!   refuse a dangling connection (mechanism: `Result`).
 //! - `Cell::Check()` MUST refuse an unnamed port; `Cell::Normalise()` MUST sort
@@ -55,18 +55,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Connective::{
-	Activation::{
-		Activation,
-		Cue,
-		Guard,
-		Invocation,
-		Machine,
-		Outcome,
-		Reason,
-		Receipt,
-		State,
-	},
+use Compositional::Graph::{
 	Attribute,
 	Cell,
 	Connection,
@@ -76,6 +65,17 @@ use Connective::{
 	Port,
 	Port_Direction,
 	Port_Kind,
+};
+use Operational::Activation::{
+	Activation,
+	Cue,
+	Guard,
+	Invocation,
+	Machine,
+	Outcome,
+	Reason,
+	Receipt,
+	State,
 };
 
 #[test]
@@ -317,7 +317,7 @@ fn Closure_Follows_Dependency_Edges() {
 
 #[test]
 fn Assembly_Graph_Builds_Materials_And_Providers() {
-	let Graph = Connective::Assembly_Graph(
+	let Graph = Compositional::Graph::Assembly_Graph(
 		"Core",
 		&["Seal".to_string()],
 		&["clock".to_string()],
@@ -484,7 +484,7 @@ fn Vocabulary_Enums_Round_Trip() {
 
 #[test]
 fn Build_Text_Round_Trips() {
-	let mut Build = Connective::Build::Build::New();
+	let mut Build = Compositional::Build::Build::New();
 
 	Build
 		.Watch("Cargo.toml")
@@ -494,7 +494,7 @@ fn Build_Text_Round_Trips() {
 
 	let Text = Build.Text();
 
-	let Parsed = Connective::Build::Build::Parse(&Text).expect("parse");
+	let Parsed = Compositional::Build::Build::Parse(&Text).expect("parse");
 
 	assert_eq!(Parsed.Text(), Text);
 
@@ -502,7 +502,7 @@ fn Build_Text_Round_Trips() {
 
 	assert!(Parsed.Validate().is_ok());
 
-	let mut Exact = Connective::Build::Build::New();
+	let mut Exact = Compositional::Build::Build::New();
 
 	Exact.Watch_Exact("Cargo.toml").Watch_Exact("Cargo.toml");
 

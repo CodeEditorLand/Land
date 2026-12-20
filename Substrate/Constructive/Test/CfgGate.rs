@@ -52,7 +52,7 @@
 
 use std::path::{Path, PathBuf};
 
-use Connective::Cfg;
+use Compositional::Cfg;
 
 /// Directories never treated as product source.
 const Skip_Dirs:&[&str] = &[

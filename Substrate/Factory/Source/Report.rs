@@ -16,7 +16,7 @@
 
 
 /// SHA-256 of UTF-8 text as lowercase hex, delegated to the Connective seal.
-pub fn Digest_Of(Text:&str) -> String { Connective::Digest_Of(Text) }
+pub fn Digest_Of(Text:&str) -> String { Compositional::Graph::Digest_Of(Text) }
 
 /// One expansion record.
 #[derive(Debug, Clone, PartialEq, Eq)]

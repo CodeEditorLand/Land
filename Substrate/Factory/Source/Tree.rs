@@ -104,7 +104,7 @@ pub fn Out_With(
 				let Expanded = Expand::With(&Source, &Table, &Text, Provider)?;
 
 				Summary.Manifest.Push(crate::Report::Record::New(
-					crate::Report::Word::Expanded,
+					Evidential::Word::Expanded,
 					"file",
 					0,
 					Text.as_ref(),

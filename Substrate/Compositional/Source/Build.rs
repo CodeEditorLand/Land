@@ -379,7 +379,7 @@ impl Build {
 		self
 	}
 
-	/// Add every flag in a `Connective::Cfg` set and declare its check-cfg.
+	/// Add every flag in a `Compositional::Cfg` set and declare its check-cfg.
 	pub fn From_Cfg(&mut self, Set:&crate::Cfg::Cfg) -> &mut Self {
 		for (Name, Value) in &Set.Flags {
 			match Value {

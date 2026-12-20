@@ -13,9 +13,13 @@ path = "Source/Library.rs"
 [dependencies]
 Lexeme = { workspace = true }
 Connective = { workspace = true }
+Compositional = { workspace = true }
 Kernel = { workspace = true }
 Store = { workspace = true, features = ["Query"] }
+Projective = { workspace = true }
+Eliminate = { workspace = true }
 Hosted = { workspace = true }
+
 proc-macro2 = { workspace = true }
 quote = { workspace = true }
 syn = { workspace = true }

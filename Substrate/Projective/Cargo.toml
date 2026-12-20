@@ -13,6 +13,7 @@ path = "Source/Library.rs"
 [dependencies]
 Lexeme = { workspace = true }
 Connective = { workspace = true }
+Compositional = { workspace = true }
 Kernel = { workspace = true }
 Tabular = { workspace = true }
 Hosted = { workspace = true }

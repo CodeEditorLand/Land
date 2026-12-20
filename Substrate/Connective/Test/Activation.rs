@@ -47,7 +47,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Connective::Activation::{
+use Operational::Activation::{
 	Activation,
 	Cue,
 	Guard,

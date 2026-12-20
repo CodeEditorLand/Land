@@ -16,18 +16,27 @@
 
 use std::path::Path;
 
-use Connective::Build::Build;
+use Compositional::Build::Build;
 use proc_macro2::TokenStream;
 use quote::quote;
 
 /// Write a generated file to `Dir` when given (a source-tree `Generated`
 /// directory), else to `OUT_DIR`.
 pub fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
-	match Dir {
-		Some(Dir) => Store::Emit::Out_At(Dir, File, Text).map(|_| ()),
+	let At = match Dir {
+		Some(Dir) => Dir.join(File),
 
-		None => Store::Emit::Out(File, Text).map(|_| ()),
-	}
+		None => {
+			let Directory = std::env::var("OUT_DIR")
+				.map_err(|_| "OUT_DIR is not set".to_string())?;
+
+			Path::new(&Directory).join(File)
+		},
+	};
+
+	Eliminate::Emit::Fn(&At, Text, &Eliminate::Options::Struct::Default())
+		.map(|_| ())
+		.map_err(|Each| Each.to_string())
 }
 
 /// Declare an `Emit_<Family>_Registry` writer: read `$Family` rows from the
@@ -38,7 +47,7 @@ macro_rules! Emit_Registry {
 
 	($Name:ident, $Family:ident $(:: $Family_Sub:ident)?, $Render:ident, $File:literal) => {
 		pub fn $Name(
-			Directives:&mut Connective::Build::Build,
+			Directives:&mut Compositional::Build::Build,
 
 			Knowledge:&std::path::Path,
 
@@ -148,7 +157,13 @@ fn Write_Target(File:&str, Text:&str) -> Result<(), String> {
 
 	let Expanded = Path::new(&Out_Dir).join("Expanded");
 
-	Store::Emit::Out_At(&Expanded, File, Text).map(|_| ())
+	Eliminate::Emit::Fn(
+		&Expanded.join(File),
+		Text,
+		&Eliminate::Options::Struct::Default(),
+	)
+	.map(|_| ())
+	.map_err(|Each| Each.to_string())
 }
 
 /// Fold, expand, fold the registry set until it settles: render every
@@ -403,7 +418,7 @@ pub fn Fold_Registry(
 	let List =
 		Rows.iter().map(|Cells| Cells.join("|")).collect::<Vec<_>>().join("\n");
 
-	let Computed = Store::Model::Digest_Of(&List);
+	let Computed = Projective::File::Digest_Of(&List);
 
 	if Count != Rows.len() {
 		return Err(format!(
@@ -430,7 +445,7 @@ pub fn Settlement_Registry(
 		.collect::<Vec<_>>()
 		.join("\n");
 
-	let Digest = Store::Model::Digest_Of(&List);
+	let Digest = Projective::File::Digest_Of(&List);
 
 	let Count = Files.len();
 
@@ -463,7 +478,7 @@ pub fn Settlement_Template(
 		.collect::<Vec<_>>()
 		.join("\n");
 
-	let Digest = Store::Model::Digest_Of(&List);
+	let Digest = Projective::File::Digest_Of(&List);
 
 	let mut Text = Hosted::Text::Builder::New();
 

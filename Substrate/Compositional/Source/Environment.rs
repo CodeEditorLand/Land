@@ -125,7 +125,7 @@ pub fn Prewarm_Rows(
 /// Render the generated `Environment.rs` module text for the resolved rows:
 /// `ALL`, `Get`, `Resolve` (recursive over `${Key}` / `$Key` references, env
 /// first then the table at each level, depth-guarded at 16) and `Tiers`. The
-/// body is tokens rendered through `Connective::Build::Render` (`quote!` +
+/// body is tokens rendered through `Compositional::Build::Render` (`quote!` +
 /// `prettyplease`), never string concatenation.
 pub fn Prewarm_Text(
 	Environment:&BTreeMap<String, String>,

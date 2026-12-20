@@ -38,7 +38,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Connective::Regime;
+use Compositional::Regime;
 
 #[test]
 fn Every_Declared_Token_Is_Known() {

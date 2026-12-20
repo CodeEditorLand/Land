@@ -1792,14 +1792,14 @@ macro_rules! Element_Assembly_Test {
 
 			let Declaration = $Crate::Assembly::Declaration();
 
-			let Root = Connective::Node::Assembly($Name.to_string());
+			let Root = $crate::Graph::Node::Assembly($Name.to_string());
 
 			let Closed = Graph.Closure(&Root);
 
 			for Each in &Declaration.Materials {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &Connective::Node::Material(Each.clone())
+						One == &$crate::Graph::Node::Material(Each.clone())
 					}),
 					"material `{Each}` is in the closure"
 				);
@@ -1808,7 +1808,7 @@ macro_rules! Element_Assembly_Test {
 			for Each in &Declaration.Provides {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &Connective::Node::Provider(Each.clone())
+						One == &$crate::Graph::Node::Provider(Each.clone())
 					}),
 					"provider `{Each}` is in the closure"
 				);
@@ -1817,7 +1817,7 @@ macro_rules! Element_Assembly_Test {
 			for Each in &$Crate::Assembly::Providers() {
 				assert!(
 					Closed.iter().any(|One| {
-						One == &Connective::Node::Provider(Each.Name.clone())
+						One == &$crate::Graph::Node::Provider(Each.Name.clone())
 					}),
 					"material provider `{}` is in the closure",
 					Each.Name

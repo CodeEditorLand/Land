@@ -18,7 +18,7 @@
 
 use std::path::Path;
 
-use Connective::Build::Build;
+use Compositional::Build::Build;
 
 /// Emit cfg flags from the store's rails and subscriptions.
 pub fn Emit_Cfg_Flags(
@@ -64,7 +64,7 @@ pub fn Emit_Cfg_Flags(
 
 	let CfgText = Store::Query::Cfg::Fn(&Database, Input);
 
-	let (Checks, Values) = Connective::Cfg::Cfg::Parse_Directives(&CfgText)?;
+	let (Checks, Values) = Compositional::Cfg::Cfg::Parse_Directives(&CfgText)?;
 
 	for Name in Checks.Names() {
 		Directives.Check(Name);

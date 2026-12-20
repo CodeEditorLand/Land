@@ -72,19 +72,19 @@ fn Flag_From_Path(Path:&str) -> Result<String, syn::Error> {
 		));
 	}
 
-	Ok(Connective::Cfg::Capability_Flag(Name))
+	Ok(Compositional::Cfg::Capability_Flag(Name))
 }
 
 /// Wrap an item in `#[cfg(<flag>)]` for the named capability.
 #[proc_macro_attribute]
 pub fn when(Attr:TokenStream, Item:TokenStream) -> TokenStream {
-	let Path = Connective::Recover! {
+	let Path = Compositional::Recover! {
 		Result: syn::parse::<LitStr>(Attr),
 
 		Miss: |Error| return Error.to_compile_error().into()
 	};
 
-	let Flag = Connective::Recover! {
+	let Flag = Compositional::Recover! {
 		Result: Flag_From_Path(&Path.value())
 			.map(|Flag| Ident::new(&Flag, Path.span())),
 
@@ -103,13 +103,13 @@ pub fn when(Attr:TokenStream, Item:TokenStream) -> TokenStream {
 /// Wrap an item in `#[cfg(not(<flag>))]` for the named capability.
 #[proc_macro_attribute]
 pub fn unless(Attr:TokenStream, Item:TokenStream) -> TokenStream {
-	let Path = Connective::Recover! {
+	let Path = Compositional::Recover! {
 		Result: syn::parse::<LitStr>(Attr),
 
 		Miss: |Error| return Error.to_compile_error().into()
 	};
 
-	let Flag = Connective::Recover! {
+	let Flag = Compositional::Recover! {
 		Result: Flag_From_Path(&Path.value())
 			.map(|Flag| Ident::new(&Flag, Path.span())),
 

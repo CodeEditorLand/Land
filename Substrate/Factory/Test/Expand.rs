@@ -103,7 +103,7 @@ fn Shape_Rows(Table:&Table) -> Vec<(u16, String)> {
 #[test]
 fn report_record_round_trips_and_refuses_malformed_lines() {
 	let One = Report::Record::New(
-		Report::Word::Expanded,
+		Evidential::Word::Expanded,
 		"Texted",
 		3,
 		"Source/Library.rs:1:1",
@@ -175,7 +175,7 @@ fn report_record_round_trips_and_refuses_malformed_lines() {
 	);
 
 	let No_Shape = Report::Record::New(
-		Report::Word::Expanded,
+		Evidential::Word::Expanded,
 		"",
 		0,
 		"Here.rs:1:1",
@@ -189,7 +189,7 @@ fn report_record_round_trips_and_refuses_malformed_lines() {
 	assert!(Why.contains("no shape name"), "{Why}");
 
 	let No_Here = Report::Record::New(
-		Report::Word::Expanded,
+		Evidential::Word::Expanded,
 		"Shape",
 		0,
 		"",
@@ -207,7 +207,7 @@ fn report_record_round_trips_and_refuses_malformed_lines() {
 #[test]
 fn report_record_folds_tabs_and_newlines_to_one_line() {
 	let Dirty = Report::Record::New(
-		Report::Word::Expanded,
+		Evidential::Word::Expanded,
 		"Shape\tName",
 		0,
 		"Here\nPath",
@@ -226,7 +226,7 @@ fn report_record_folds_tabs_and_newlines_to_one_line() {
 	assert_eq!(Parsed.Shape, "Shape Name");
 	assert_eq!(Parsed.Here, "Here Path");
 	assert_eq!(Parsed.There, "There Site");
-	assert_eq!(Parsed.Word, Report::Word::Expanded);
+	assert_eq!(Parsed.Word, Evidential::Word::Expanded);
 }
 
 #[test]
@@ -242,7 +242,7 @@ fn manifest_text_parse_digest_round_trip_and_refusal() {
 	let mut Manifest = Report::Manifest::New();
 
 	Manifest.Push(Report::Record::New(
-		Report::Word::Expanded,
+		Evidential::Word::Expanded,
 		"Texted",
 		3,
 		"Source/Library.rs:1:1",
@@ -253,7 +253,7 @@ fn manifest_text_parse_digest_round_trip_and_refusal() {
 	));
 
 	Manifest.Push(Report::Record::New(
-		Report::Word::Shape,
+		Evidential::Word::Shape,
 		"Or",
 		0,
 		"Source/Library.rs:9:5",
@@ -302,7 +302,7 @@ fn manifest_text_parse_digest_round_trip_and_refusal() {
 	let mut Other = Report::Manifest::New();
 
 	Other.Push(Report::Record::New(
-		Report::Word::Expanded,
+		Evidential::Word::Expanded,
 		"Texted",
 		3,
 		"Source/Library.rs:1:1",
@@ -322,7 +322,7 @@ fn manifest_write_and_read_round_trip() {
 	let mut Manifest = Report::Manifest::New();
 
 	Manifest.Push(Report::Record::New(
-		Report::Word::Expanded,
+		Evidential::Word::Expanded,
 		"file",
 		0,
 		"Authored/Library.rs",
@@ -358,8 +358,8 @@ fn manifest_write_and_read_round_trip() {
 
 #[test]
 fn digest_of_delegates_to_backplane() {
-	assert_eq!(Report::Digest_Of("abc"), Connective::Digest_Of("abc"));
-	assert_eq!(Report::Digest_Of(""), Connective::Digest_Of(""));
+	assert_eq!(Report::Digest_Of("abc"), Compositional::Graph::Digest_Of("abc"));
+	assert_eq!(Report::Digest_Of(""), Compositional::Graph::Digest_Of(""));
 
 	assert_eq!(
 		Report::Digest_Of("abc"),
@@ -650,7 +650,7 @@ pub(crate) use V;
 	);
 
 	for Each in &Parsed.Entries {
-		assert_eq!(Each.Word, Report::Word::Expanded);
+		assert_eq!(Each.Word, Evidential::Word::Expanded);
 
 		assert_eq!(Each.Shape, "file");
 

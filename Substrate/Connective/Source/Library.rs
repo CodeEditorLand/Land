@@ -1,13 +1,10 @@
-//! # Connective: the facade over the composition graph
+//! # Connective: retired facade over the composition graph
 //!
 //! ## Contract
 //!
-//! - `Connective` MUST re-export the graph
-//!   (`Node`/`Edge`/`Connection`/`Connective`/`Port`) from
-//!   `Compositional::Graph`, the regime/build modules and exported macros from
-//!   `Compositional`, and `Activation` from `Operational`.
-//! - Callers MAY keep using `Connective::*`; the owners are `Compositional` and
-//!   `Operational`.
+//! - No re-exports here: callers name the owners directly, `Compositional`
+//!   for the graph, regime and build vocabulary and `Operational` for
+//!   `Activation`.
 //!
 //! ## Limits
 //!
@@ -32,25 +29,4 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-pub use Compositional::{
-	Build,
-	Cfg,
-	Element_Assembly,
-	Element_Assembly_Test,
-	Environment,
-	Fatal,
-	Graph::*,
-	Internal,
-	Keyed,
-	Ladder,
-	Logged,
-	Lookup,
-	Names,
-	Panicked,
-	Recover,
-	Refused,
-	Regime,
-	Routes,
-	Trigger,
-};
-pub use Operational::Activation;
+
