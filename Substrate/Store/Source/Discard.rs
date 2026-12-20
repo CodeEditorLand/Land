@@ -50,6 +50,13 @@ impl Reason {
 /// failure.
 pub fn Ack(_Reason:Reason) -> Result<Value, String> { Ok(Value::Null) }
 
+/// A typed intentional null acknowledgement for a handler whose error type is
+/// not `String`.
+///
+/// Same contract as `Ack` with the error type chosen by the caller (for
+/// example `Error_Common::Enum`); `E` is never constructed.
+pub fn Ack_With<E>(_Reason:Reason) -> Result<Value, E> { Ok(Value::Null) }
+
 /// Refuses a channel method no handler serves.
 pub fn Unhandled(Command:&str) -> Result<Value, String> {
 	Err(format!("IPC channel registered but unimplemented: {}", Command))

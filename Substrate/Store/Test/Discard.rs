@@ -3,6 +3,8 @@
 //! ## Contract
 //!
 //! - `Discard::Ack(Reason)` MUST answer `null` and carry its reason text.
+//! - `Discard::Ack_With::<E>(Reason)` MUST answer `null` for a non-`String`
+//!   error type.
 //! - `Discard::Unhandled` and `Discard::Routed(None, ...)` MUST return an
 //!   error, never `null`.
 //! - `Discard::Scan_Source` MUST count raw `Ok(Value::Null)` /
@@ -23,6 +25,19 @@ fn ack_answers_null_and_keeps_its_reason() {
 	assert_eq!(Reason.As_Str(), "Test:NoOp");
 
 	let Value = Discard::Ack(Reason).expect("ack");
+
+	assert!(Value.is_null());
+}
+
+#[test]
+fn ack_with_answers_null_for_a_non_string_error_type() {
+	#[derive(Debug)]
+	enum Other {
+		_Unused,
+	}
+
+	let Value = Discard::Ack_With::<Other>(Discard::Reason::New("Test:NoOp"))
+		.expect("ack_with");
 
 	assert!(Value.is_null());
 }
