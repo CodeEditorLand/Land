@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - Composite's `[dependencies]` MUST be exactly `Report` and `sha2`; any
-//!   other entry MUST fail `Dependencies_Are_The_Minimal_Closure` (mechanism:
-//!   `assert_eq!` over the parsed manifest).
+//! - Composite's `[dependencies]` MUST be exactly `Evidential`, `Kernel` and
+//!   `bbtree`; any other entry MUST fail `Dependencies_Are_The_Minimal_Closure`
+//!   (mechanism: `assert_eq!` over the parsed manifest).
 //! - `Catalogue::Validate()` MUST return `Ok(())` and `Catalogue::Count()` MUST
 //!   be 48.
 //! - The manifest reader MUST fail the test when `Cargo.toml` is missing or has
@@ -42,7 +42,7 @@
 
 use Composite::Catalogue;
 
-const ALLOWED_DEPENDENCIES:&[&str] = &["Report", "sha2"];
+const ALLOWED_DEPENDENCIES:&[&str] = &["Evidential", "Kernel", "bbtree"];
 
 fn Manifest() -> String {
 	std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml"))
@@ -83,7 +83,7 @@ fn Dependencies_Are_The_Minimal_Closure() {
 
 	assert_eq!(
 		Found, Allowed,
-		"Composite dependency closure must stay {{Report, sha2}}"
+		"Composite dependency closure must stay {{Evidential, Kernel, bbtree}}"
 	);
 }
 
