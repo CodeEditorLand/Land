@@ -19,6 +19,9 @@ oxc_ast = { workspace = true }
 oxc_parser = { workspace = true }
 oxc_span = { workspace = true }
 
+[dev-dependencies]
+serde_json = { workspace = true }
+
 [lib]
 name = "Syntactic"
 path = "Source/Library.rs"
@@ -29,3 +32,7 @@ path = "Source/Library.rs"
 [[test]]
 name = "Library"
 path = "Test/Library.rs"
+
+[[test]]
+name = "Summary"
+path = "Test/Summary.rs"
