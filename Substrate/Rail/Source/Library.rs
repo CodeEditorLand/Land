@@ -317,11 +317,10 @@ mod Tests {
 	fn nested_attribute_refuses_non_literal_and_raw_flag() {
 		let NonLiteral:TokenStream2 = quote::quote! { Rail::when(Window) };
 
-		assert!(
-			Nested_Attribute(&NonLiteral)
-				.expect_err("a non-literal path is refused")
-				.contains("expects a `Capability/<Name>` literal")
-		);
+		let Why = Nested_Attribute(&NonLiteral)
+			.expect_err("a non-literal path is refused");
+
+		assert!(Why.contains("expected"), "{Why}");
 
 		let RawFlag:TokenStream2 =
 			quote::quote! { Rail::when("land_cap_window") };

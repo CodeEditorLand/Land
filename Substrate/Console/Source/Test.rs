@@ -31,40 +31,49 @@ fn Serve_Once() -> (u16, std::thread::JoinHandle<()>) {
 	let Port = Listener.local_addr().expect("local address").port();
 
 	let Handle = std::thread::spawn(move || {
-		let (mut Stream, _) = Listener.accept().expect("accept one client");
-
-		let _ = Stream.set_read_timeout(Some(Duration::from_secs(1)));
-
-		let mut Buffer = Vec::new();
-
-		let mut Chunk = [0u8; 1024];
-
 		loop {
-			let Read = Stream.read(&mut Chunk).unwrap_or(0);
+			let (mut Stream, _) = Listener.accept().expect("accept one client");
 
-			if Read == 0 {
-				break;
-			}
+			let _ = Stream.set_read_timeout(Some(Duration::from_secs(1)));
 
-			Buffer.extend_from_slice(&Chunk[..Read]);
+			let mut Buffer = Vec::new();
 
-			if let Some(Head) =
-				Buffer.windows(4).position(|Each| Each == b"\r\n\r\n")
-			{
-				let Length = String::from_utf8_lossy(&Buffer[..Head])
-					.lines()
-					.find_map(|Line| Line.strip_prefix("Content-Length: "))
-					.and_then(|Value| Value.trim().parse::<usize>().ok())
-					.unwrap_or(0);
+			let mut Chunk = [0u8; 1024];
 
-				if Buffer.len() >= Head + 4 + Length {
+			loop {
+				let Read = Stream.read(&mut Chunk).unwrap_or(0);
+
+				if Read == 0 {
 					break;
 				}
-			}
-		}
 
-		let _ = Stream
-			.write_all(b"HTTP/1.1 204 No Content\r\nContent-Length: 0\r\n\r\n");
+				Buffer.extend_from_slice(&Chunk[..Read]);
+
+				if let Some(Head) =
+					Buffer.windows(4).position(|Each| Each == b"\r\n\r\n")
+				{
+					let Length = String::from_utf8_lossy(&Buffer[..Head])
+						.lines()
+						.find_map(|Line| Line.strip_prefix("Content-Length: "))
+						.and_then(|Value| Value.trim().parse::<usize>().ok())
+						.unwrap_or(0);
+
+					if Buffer.len() >= Head + 4 + Length {
+						break;
+					}
+				}
+			}
+
+			if Buffer.is_empty() {
+				continue;
+			}
+
+			let _ = Stream.write_all(
+				b"HTTP/1.1 204 No Content\r\nContent-Length: 0\r\n\r\n",
+			);
+
+			break;
+		}
 	});
 
 	(Port, Handle)
@@ -123,6 +132,13 @@ fn post_resolves_hostname_endpoint() {
 	let _Guard = R!(Locked(Lock));
 
 	let (Port, Server) = Serve_Once();
+
+	// macOS can delay the first loopback connect past the 200 ms budget, so
+	// warm the listener before timing the hostname POST.
+	let Warm = std::net::TcpStream::connect(("127.0.0.1", Port))
+		.expect("warm loopback");
+
+	drop(Warm);
 
 	let Sent = Telemetry::Stats().0;
 
