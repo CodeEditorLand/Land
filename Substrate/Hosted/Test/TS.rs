@@ -17,6 +17,7 @@
 //! - `TS::Object(<Members>)` MUST join members with commas; `TS::Const` MUST
 //!   render `const <Name>: <Type> = <Object>;` and omit the type when `None`.
 //! - `TS::Return(<Value>)` MUST render `return <Value>;`.
+//! - `TS::InlineArray(<Items>)` MUST join items with `, ` inside `[...]`.
 //!
 //! ## Limits
 //!
@@ -146,4 +147,17 @@ fn TS_Renders_Objects_Calls_And_Blocks() {
 	);
 
 	assert_eq!(TS::Block(&[]), "{}");
+}
+
+#[test]
+fn TS_Renders_Inline_Array() {
+	assert_eq!(TS::InlineArray(&[]), "[]");
+
+	assert_eq!(
+		TS::InlineArray(&[
+			TS::Quote("$createSession"),
+			TS::Quote("$getSessions"),
+		]),
+		r#"["$createSession", "$getSessions"]"#
+	);
 }

@@ -1,5 +1,34 @@
 # Land System Architecture
 
+> [!IMPORTANT]
+> **Current architecture (supersedes the details below).** Where this document
+> and the source disagree, the source wins.
+>
+> - **16 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Grove`,
+>   `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`, `Water`,
+>   `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the compiled
+>   VS Code tree.
+> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
+>   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
+>   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
+>   (`LAND_EXTHOST_CHILD` is gone).
+> - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
+>   `extension-host` capability; not a store.
+> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
+>   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
+>   `@codeeditorland/wind/SurfaceTable.js`).
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 127 `sky://`
+>   channels (excluded from CI for now).
+> - **Water**: emits Mountain `Configuration/Generated` and the Wind
+>   `SurfaceTable`.
+> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
+>   `prepublishOnly.sh`.
+> - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
+>   `PostHog*` variables or mentions below are historical and inert.
+> - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
+>   `Maintain Build --Variant <name>`.
+
+
 The complete system architecture of the **Land** code editor. It covers the
 process model, inter-component communication patterns, component
 responsibilities, and the layered design that enables multi-process operation on
@@ -31,7 +60,7 @@ processes:
 
 | Process        | Element        | Language                 | Purpose                                                                    |
 | -------------- | -------------- | ------------------------ | -------------------------------------------------------------------------- |
-| Native Backend | `Mountain`     | `Rust` (`Tauri`)         | Application lifecycle, OS operations, `gRPC` server, sidecar orchestration |
+| Native Backend | `Mountain`     | `Rust` (`Tauri`)         | Application lifecycle, OS operations, `gRPC` server, process supervision (`Air`, `Cocoon`) |
 | Extension Host | `Cocoon`       | `TypeScript` (`Node.js`) | VS Code extension execution, `vscode` API shim                             |
 | UI Renderer    | `Wind` + `Sky` | `TypeScript` (WebView)   | Editor UI rendering, workbench services, `Astro` page composition          |
 
@@ -40,7 +69,7 @@ sidecar for updates and indexing.
 
 ### Routing Between Processes 🌐
 
-The `TierIPC` environment variable controls whether `Wind`/`Output` route IPC
+The `TierIPC` environment variable controls whether `Wind` routes IPC
 through `Mountain` (default), fall back to `Cocoon` on miss (`NodeDeferred`), or
 bypass `Mountain` entirely (`Node`).
 
@@ -110,7 +139,7 @@ submodule.
 | **Mountain** | Binary (`Tauri`) | Primary native application. Implements every trait from `Common`. Hosts the `gRPC` server (`Vine` protocol), manages `AppState`, dispatches `Tauri` commands, orchestrates sidecar lifecycle, owns OS-level capabilities (file system, terminal PTY, clipboard, dialogs).                            |
 | **Mist**     | Library + Binary | Local DNS server for `*.editor.land` resolution. Authoritative DNS for the private zone; resolves all subdomains to `127.0.0.1`. Implements forward allowlisting for controlled external domain access. Used by `Mountain` and `Air` for network isolation.                                          |
 | **Air**      | Binary           | Background daemon. Runs as a persistent sidecar managed by `Mountain`. Handles: update downloads and verification, file indexing and search, cryptographic signing and authentication, background asset downloading, health monitoring, metrics collection. Communicates via `gRPC` on port `50053`. |
-| **Rest**     | Binary + Library | High-performance `TypeScript` compiler built on `OXC` (Oxidation Compiler). Replaces `esbuild`'s `TypeScript` loader with a `Rust`-powered `OXC` pipeline, producing VS Code-compatible output at 2-3x speed improvement. Handles decorators, class field transformations, `JSX`.                    |
+| **Rest**     | Binary + Library | High-performance `TypeScript` compiler built on `OXC` (Oxidation Compiler). Replaces `esbuild`'s `TypeScript` loader with a `Rust`-powered `OXC` pipeline, producing VS Code-compatible output at 2-3x speed improvement. Handles decorators, class field transformations, `JSX`. Owns the compiled VS Code tree (`extensionHostProcess.js`, workbench bundle) that `Cocoon` and `Sky` consume. |
 | **Grove**    | Library + Binary | Native `Rust`/`WASM` extension host. Provides a sandboxed environment via `WASMtime` for running `WASM`-compiled VS Code extensions. Shares the same VS Code API surface as `Cocoon`. Supports `gRPC`, IPC, and `WASM` host function transport strategies.                                           |
 | **SideCar**  | Library          | Vendored runtime binary management. Packages exact `Node.js` binaries per target triple (`aarch64`/`x86_64` for `macOS`/`Linux`/`Windows`). Provides download, caching, version resolution, and `Git LFS` management. Consumed at `Mountain` build time.                                             |
 | **Vine**     | Protocol Library | gRPC protocol definitions for all inter-process communication. Defines `Vine.proto` - the service contracts used between `Mountain` (port 50051) and `Cocoon` (port 50052), and between `Mountain` and `Air` (port 50053). Compiled stubs are consumed by every Element that speaks `gRPC`.          |
@@ -280,7 +309,7 @@ IPCService.invoke(Channels.ExtensionsInstall)([VsixPath]);
 
 ### TierIPC Routing ⚙️
 
-`Wind` and `Output` both support three routing modes, selected by the `TierIPC`
+`Wind` supports three routing modes, selected by the `TierIPC`
 environment variable:
 
 | Value          | Behaviour                                                                                      |
@@ -459,7 +488,7 @@ value in `.env.Land`:
 | `RemoteProcedureCall` | `gRPC`, `SharedMemory`                                               | IPC transport mechanism         |
 | `FileWatcher`         | `Layer4`, `Layer5` (OS-level integration)                            | File system change notification |
 | `Glob`                | JavaScript, Native (`globset` Rust)                                  | Glob pattern compilation        |
-| `Telemetry`           | `PostHog`, `OTLP`, `Disabled`                                        | Telemetry backend selection     |
+| `Telemetry`           | `OTLP`, `Disabled`                                                   | Telemetry backend selection (`PostHog` decommissioned) |
 | `HTTPProxy`           | `Hyper`, `Standard`                                                  | HTTP client implementation      |
 
 The tier selection propagates through every Element's build system

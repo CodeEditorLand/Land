@@ -1,5 +1,34 @@
 # Shim: Deep-Shim Interception System
 
+> [!IMPORTANT]
+> **Current architecture (supersedes the details below).** Where this document
+> and the source disagree, the source wins.
+>
+> - **16 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Grove`,
+>   `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`, `Water`,
+>   `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the compiled
+>   VS Code tree.
+> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
+>   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
+>   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
+>   (`LAND_EXTHOST_CHILD` is gone).
+> - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
+>   `extension-host` capability; not a store.
+> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
+>   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
+>   `@codeeditorland/wind/SurfaceTable.js`).
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 127 `sky://`
+>   channels (excluded from CI for now).
+> - **Water**: emits Mountain `Configuration/Generated` and the Wind
+>   `SurfaceTable`.
+> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
+>   `prepublishOnly.sh`.
+> - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
+>   `PostHog*` variables or mentions below are historical and inert.
+> - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
+>   `Maintain Build --Variant <name>`.
+
+
 `Land` intercepts `VS Code` events at both the `JavaScript` engine level and the
 application service level, enabling complete bidirectional visibility, event
 swallowing, and service redirection to `Land` native ecosystem.

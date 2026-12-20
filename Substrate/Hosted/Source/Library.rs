@@ -23,6 +23,7 @@
 //! - `Text` owns text composition and source splicing (`Builder`, `Join`,
 //!   `Splice`, `Replace_Case_Insensitive`).
 //! - `Line` owns line-oriented output (`Join`, `End`, `Block`).
+//! - `ProcessKind` owns event row process-kind classification (`Fn`).
 //! - `Provenance` owns the generated-file banner spellings (`Line`,
 //!   `Markdown`).
 //!
@@ -65,6 +66,8 @@ pub mod Map;
 pub mod Markdown;
 
 pub mod Line;
+
+pub mod ProcessKind;
 
 pub mod Provenance;
 

@@ -1,5 +1,34 @@
 # Land Documentation
 
+> [!IMPORTANT]
+> **Current architecture (supersedes the details below).** Where this document
+> and the source disagree, the source wins.
+>
+> - **16 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Grove`,
+>   `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`, `Water`,
+>   `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the compiled
+>   VS Code tree.
+> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
+>   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
+>   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
+>   (`LAND_EXTHOST_CHILD` is gone).
+> - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
+>   `extension-host` capability; not a store.
+> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
+>   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
+>   `@codeeditorland/wind/SurfaceTable.js`).
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 127 `sky://`
+>   channels (excluded from CI for now).
+> - **Water**: emits Mountain `Configuration/Generated` and the Wind
+>   `SurfaceTable`.
+> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
+>   `prepublishOnly.sh`.
+> - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
+>   `PostHog*` variables or mentions below are historical and inert.
+> - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
+>   `Maintain Build --Variant <name>`.
+
+
 This is the master index for the Land code editor's GitHub-facing documentation.
 Every document in `Documentation/GitHub/` and all per-Element
 `Documentation/GitHub/` directories is catalogued here.
@@ -49,7 +78,7 @@ interactions.
 | ---------------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`Architecture.md`](Architecture.md)                             | 360+  | Process model, component map, IPC architecture, service layers, data flow patterns                                                                                                                                                                      |
 | [`EditorCore.md`](EditorCore.md)                                 | 440+  | Workbench adaptation, Wind service layer (~40 services), Layer stacks, command dispatch, workbench variants                                                                                                                                             |
-| [`Polyfills.md`](Polyfills.md)                                   | 480+  | Preload.ts shim, SkyBridge, Cocoon prelude, Output transforms, Worker SW, LandFix diagnostics, telemetry bridge                                                                                                                                         |
+| [`Polyfills.md`](Polyfills.md)                                   | 480+  | Preload.ts shim, SkyBridge, Cocoon prelude, Rest compiled tree, Worker SW, LandFix diagnostics, OTLP telemetry bridge                                                                                                                                         |
 | [`RustInfrastructure.md`](RustInfrastructure.md)                 | 640+  | Common traits, Echo scheduler, Mountain internals, Mist DNS, Air daemon, Rest OXC, SideCar, Grove                                                                                                                                                       |
 | [`InterComponentProtocol.md`](InterComponentProtocol.md)         | 610+  | Tauri IPC catalog, Vine gRPC proto definitions, Spine protocol, connection lifecycle, health monitoring                                                                                                                                                 |
 | [`VSCode-API-Coverage-Matrix.md`](VSCode-API-Coverage-Matrix.md) | 420+  | Authoritative map of every top-level `vscode.*` API surface and its implementation split across Sky, Cocoon, and Mountain; Track A vs Track B strategy; coverage delta 75%→88% weighted (TextEditor 95%, Workspace 96%, SCM 95%, Window 95%)            |
@@ -67,7 +96,7 @@ profiles.
 | [`Building.md`](Building.md)                         | 260+  | Prerequisites, two-stage build process, build profiles, running the application, troubleshooting                                  |
 | [`BuildMatrix.md`](BuildMatrix.md)                   | 210+  | Build variant profiles, per-Element build system mapping, environment variable reference                                          |
 | [`EnvironmentVariables.md`](EnvironmentVariables.md) | 650+  | Complete env var catalog, multi-file .env system, tier-gating reference                                                           |
-| [`BuildPipeline.md`](BuildPipeline.md)               | 530+  | Build stages, env propagation to each Element, profile system, artifact layout, Output transforms, Worker build, SideCar binaries |
+| [`BuildPipeline.md`](BuildPipeline.md)               | 530+  | Build stages, env propagation to each Element, profile system, artifact layout, Rest compilation, Worker build, SideCar binaries |
 | [`CLI.md`](CLI.md)                                   | 190+  | One parser tree, PascalCase verbs and flags, standard flag vocabulary, help and README tutorial shape, migration inventory        |
 
 ---
@@ -116,10 +145,9 @@ details.
 
 | Element    | Role                                         | Framework        | Doc                                                                                                             |
 | ---------- | -------------------------------------------- | ---------------- | --------------------------------------------------------------------------------------------------------------- |
-| **Cocoon** | Node.js extension host with vscode API shim  | Effect-TS        | [`Architecture.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md) |
-| **Wind**   | UI service layer with ~40 Effect-TS services | Effect-TS + Vite | [`Architecture.md`](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md)   |
+| **Cocoon** | Single-process Node.js host of vanilla `extensionHostProcess.js` | Node.js          | [`Architecture.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md) |
+| **Wind**   | Electron→Tauri compatibility layer; owns `SurfaceTable.ts`/`Module.ts` | Vite             | [`Architecture.md`](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md)   |
 | **Sky**    | Astro-based UI component layer               | Astro + Vite     | [`Architecture.md`](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md)    |
-| **Output** | Build artifact management, dual-compiler     | ESBuild          | [`Architecture.md`](https://github.com/CodeEditorLand/Output/tree/Current/Documentation/GitHub/Architecture.md) |
 | **Worker** | Service worker: caching, CSS interceptor     | ESBuild          | [`Architecture.md`](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/Architecture.md) |
 
 ### Protocol Layer 🔌
@@ -145,7 +173,6 @@ may contain implementation notes not yet migrated to `Architecture.md`.
 | **Grove**    | [`DeepDive.md`](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/DeepDive.md)    | 5-layer architecture, WASMtime sandbox, transport strategies             |
 | **Mist**     | [`DeepDive.md`](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/DeepDive.md)     | DNS zone, forward allowlisting, DNSSEC signing                           |
 | **Mountain** | [`DeepDive.md`](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/DeepDive.md) | ApplicationRunTime, AppState, vine gRPC, process management              |
-| **Output**   | [`DeepDive.md`](https://github.com/CodeEditorLand/Output/tree/Current/Documentation/GitHub/DeepDive.md)   | ESBuild pipeline, Rest OXC integration, transform configuration          |
 | **Rest**     | [`DeepDive.md`](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/DeepDive.md)     | OXC parser/transformer/codegen pipeline, parallel compilation            |
 | **SideCar**  | [`DeepDive.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/DeepDive.md)  | Binary resolution, download system, spawn configuration                  |
 | **Sky**      | [`DeepDive.md`](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/DeepDive.md)      | Astro page architecture, workbench variants, SkyBridge                   |

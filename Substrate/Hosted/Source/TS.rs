@@ -14,6 +14,8 @@
 //!   <Value>;`.
 //! - `Object(<Members>) -> String`: object literal with members indented and
 //!   comma-terminated.
+//! - `InlineObject(<Members>) -> String`: one-line object literal.
+//! - `InlineArray(<Items>) -> String`: one-line array literal.
 //! - `Call(<Target>, <Name>, <Args>, <Return>) -> String`:
 //!   `<Target>.<Name>(<Args>);`, optionally prefixed with `return `.
 //! - `Return(<Value>) -> String`: `return <Value>;`.
@@ -185,6 +187,11 @@ pub fn InlineObject(Members:&[String]) -> String {
 	} else {
 		format!("{{ {} }}", Members.join(", "))
 	}
+}
+
+/// Renders an inline array literal `[1, 2]`.
+pub fn InlineArray(Items:&[String]) -> String {
+	format!("[{}]", Items.join(", "))
 }
 
 /// Renders an object literal whose members are indented, comma-terminated

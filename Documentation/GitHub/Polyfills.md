@@ -1,5 +1,34 @@
 # Polyfills and Compatibility Shims
 
+> [!IMPORTANT]
+> **Current architecture (supersedes the details below).** Where this document
+> and the source disagree, the source wins.
+>
+> - **16 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Grove`,
+>   `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`, `Water`,
+>   `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the compiled
+>   VS Code tree.
+> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
+>   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
+>   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
+>   (`LAND_EXTHOST_CHILD` is gone).
+> - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
+>   `extension-host` capability; not a store.
+> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
+>   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
+>   `@codeeditorland/wind/SurfaceTable.js`).
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 127 `sky://`
+>   channels (excluded from CI for now).
+> - **Water**: emits Mountain `Configuration/Generated` and the Wind
+>   `SurfaceTable`.
+> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
+>   `prepublishOnly.sh`.
+> - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
+>   `PostHog*` variables or mentions below are historical and inert.
+> - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
+>   `Maintain Build --Variant <name>`.
+
+
 This document catalogues every polyfill, shim, and compatibility layer that
 enables the `VS Code` workbench and extension host to function inside `Land`'s
 `Tauri` WebView and `Node.js` sidecar architecture. These layers translate
@@ -393,26 +422,21 @@ The `dev-log` captures:
 
 ## Telemetry Bridge 📊
 
-`Land` implements a dual-pipe telemetry system through the `PostHog`+`OTEL`
-bridge:
-
-### Wind PostHog Bridge 📈
-
-The `Wind` `PostHog` bridge (`Wind/Source/Telemetry/PostHogBridge.ts`) reuses an
-in-webview `window.posthog` client:
+`Land` telemetry is `OTLP`-only and a development opt-in. `PostHog` is
+decommissioned: no `posthog` client ships and the `PostHogBridge.ts` path is
+historical.
 
 ```mermaid
 flowchart TD
-    Emit[Wind service emits telemetry event] --> Check{Disable flag from TierTelemetry}
-    Check -->|PostHog enabled| PH[Sends to window.posthog.capture()]
+    Emit[Wind service emits telemetry event] --> Check{Telemetry opt-in flag}
     Check -->|OTLP enabled| OTLP[Sends to OTLP collector via gRPC]
     Check -->|disabled| Drop[Silently drops event]
 ```
 
 ### Mountain Telemetry 📈
 
-`Mountain`'s telemetry layer sends events from `Rust` directly to both `PostHog`
-(via `posthog-rs` crate) and `OTLP` (via `opentelemetry` crate).
+`Mountain`'s telemetry layer sends events from `Rust` directly to the `OTLP`
+collector (via the `opentelemetry` crate).
 
 ### Telemetry Kill Switch ⚙️
 
