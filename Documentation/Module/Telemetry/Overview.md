@@ -176,7 +176,7 @@ Runtime kill switches apply as well.
 
 ```sh
 # Once - bring up the local Jaeger collector.
-sh Land/Container/Up.sh
+cargo run -p Maintain -- Container Up
 
 # Every dev session - env vars feed every layer.
 export Trace=all Record=1 Capture=true
