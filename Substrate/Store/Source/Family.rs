@@ -16,7 +16,7 @@
 //!   live in their own modules.
 //! - No second registry and no hand-written per-family read/write.
 
-use std::{cell::RefCell, path::Path};
+use std::{cell::RefCell, path::Path, sync::OnceLock};
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde::{Serialize, de::DeserializeOwned};
@@ -138,6 +138,25 @@ fn Clear_Events(Write:&redb::WriteTransaction) -> Result<(), String> {
 	Ok(())
 }
 
+/// Whether the operator opted into non-durable commits through
+/// `LAND_STORE_DURABILITY=none`; read once per process, default `false`
+/// (`Durability::Immediate`, the durable default).
+///
+/// A non-durable commit skips the fsync per commit, but it exists only in
+/// this process's memory until a later durable commit: a crash or power loss
+/// can lose it and leave `Knowledge.redb` at its previous commit. The store is
+/// regenerable, so that trade-off is opt-in for build pipelines, never the
+/// default.
+fn Non_Durable() -> bool {
+	static Opt_In:OnceLock<bool> = OnceLock::new();
+
+	*Opt_In.get_or_init(|| {
+		std::env::var("LAND_STORE_DURABILITY")
+			.map(|Value| Value.eq_ignore_ascii_case("none"))
+			.unwrap_or(false)
+	})
+}
+
 /// Run `Work` inside one write transaction: every `Write_Rows` and hook
 /// dispatch inside joins the same transaction; `Ok` commits, `Err` drops the
 /// transaction (redb aborts it) so the whole unit is atomic. A nested call
@@ -153,7 +172,15 @@ pub fn Txn<T>(
 
 	let Inner = Tabular::Open::Write(Store)?;
 
-	let Write = S!(Try(Inner.begin_write()))?;
+	let mut Write = S!(Try(Inner.begin_write()))?;
+
+	if Non_Durable() {
+		// redb 5.0.1 refuses `Durability::None` in `SingleWriter` because
+		// readers in other processes share the file and cannot see a commit
+		// held only in this process's memory. Surface the refusal rather than
+		// silently committing durably under an explicit opt-in.
+		S!(Try(Write.set_durability(redb::Durability::None)))?;
+	}
 
 	Active.with(|Cell| *Cell.borrow_mut() = Some(Write));
 

@@ -1,15 +1,10 @@
 # ===========================================================================
 # Land Telemetry Stack
 # ---------------------------------------------------------------------------
-# Local OTLP collector + UI for the dual-pipe telemetry layer (PostHog +
-# OpenTelemetry). Mountain (Rust), Cocoon (Node), Wind / Sky
-# (browser + worker), and Build.sh all push spans to the Jaeger HTTP OTLP
-# port at 127.0.0.1:4318 when `OTLPEnabled=true` and `Disable=false`.
-#
-# PostHog is the *event* sink (counts, distributions, dashboards). Jaeger
-# is the *trace* sink (per-request spans, parent/child causality, attribute
-# search). Same `trace_id` rides both pipes so a PostHog event can be opened
-# in Jaeger with one click.
+# Local OTLP collector + UI for Land's OTLP telemetry (PostHog is
+# decommissioned). Mountain (Rust), Cocoon (Node), Wind / Sky
+# (browser + worker), and Maintain push spans to the Jaeger HTTP OTLP
+# port at 127.0.0.1:4318 when `Emit=true` and `Disable=false`.
 #
 # Usage:
 #     docker compose -f Land/Container/Compose.yaml up -d
