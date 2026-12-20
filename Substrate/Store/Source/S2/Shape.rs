@@ -63,13 +63,13 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"an S2 shape",
 
 			&[("Id", &Each.Id), ("Name", &Each.Name), ("Kind", &Each.Kind)],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"S2 shape",
 
 			&Each.Id,
@@ -81,7 +81,7 @@ Family! {
 			&["Atom", "Shape", "Sequence", "Flow"],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"S2 shape",
 
 			&Each.Id,
@@ -97,7 +97,7 @@ Family! {
 
 		crate::S2::Cell::Validate_Path(&Each.Path)?;
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"S2 shape",
 
 			&Each.Id,
@@ -116,7 +116,7 @@ Family! {
 /// SHA-256 over the shape's identity, kind, region, path, arity, emit digest
 /// and status.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Id,
 		&Each.Name,
 		&Each.Kind,

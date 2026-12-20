@@ -52,7 +52,7 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"a mechanism",
 
 			&[
@@ -66,7 +66,7 @@ Family! {
 			],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"mechanism",
 
 			&Each.Id,
@@ -78,7 +78,7 @@ Family! {
 			Planes,
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"mechanism",
 
 			&Each.Id,

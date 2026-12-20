@@ -14,7 +14,6 @@
 //!   words and IDs.
 //! - `Report::Join` owns the separator and cleans tabs/newlines.
 
-pub use Evidential::Word;
 
 /// SHA-256 of UTF-8 text as lowercase hex, delegated to the Connective seal.
 pub fn Digest_Of(Text:&str) -> String { Connective::Digest_Of(Text) }
@@ -23,7 +22,7 @@ pub fn Digest_Of(Text:&str) -> String { Connective::Digest_Of(Text) }
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Record {
 	/// The record word (`expanded`, `error`, `shape`, ...).
-	pub Word:Word,
+	pub Word:Evidential::Word,
 
 	/// The shape or atom name.
 	pub Shape:String,
@@ -50,7 +49,7 @@ pub struct Record {
 impl Record {
 	/// Build one expansion record.
 	pub fn New(
-		Word:Word,
+		Word:Evidential::Word,
 
 		Shape:&str,
 
@@ -109,7 +108,7 @@ impl Record {
 			return None;
 		}
 
-		let Word = Word::Parse(Parts[0])?;
+		let Word = Evidential::Word::Parse(Parts[0])?;
 
 		let ID = Parts[2].parse::<u16>().ok()?;
 

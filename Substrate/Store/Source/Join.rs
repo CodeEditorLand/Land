@@ -300,7 +300,7 @@ pub fn Shapes_From_Schemas(Schemas:&[Schema::Type]) -> Vec<S2::Shape::Type> {
 			_ => "Shape",
 		};
 
-		let Emit = crate::Seal::Digest(&[
+		let Emit = Operational::Seal::Digest(&[
 			&Each.Id,
 			&Each.Name,
 			Each.SourceSha256.as_deref().unwrap_or(""),

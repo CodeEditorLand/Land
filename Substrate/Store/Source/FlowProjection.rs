@@ -61,7 +61,7 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"a flow projection",
 
 			&[
@@ -77,7 +77,7 @@ Family! {
 			],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"flow projection",
 
 			&Each.Id,
@@ -89,7 +89,7 @@ Family! {
 			&["File", "Token", "None"],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"flow projection",
 
 			&Each.Id,
@@ -113,7 +113,7 @@ Family! {
 			));
 		}
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"flow projection",
 
 			&Each.Id,
@@ -142,7 +142,7 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	let Rails = Rails.join(";");
 
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Id,
 		&Each.Template,
 		&Each.Selection,

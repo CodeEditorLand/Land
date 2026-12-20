@@ -70,7 +70,7 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"a provider",
 
 			&[
@@ -86,7 +86,7 @@ Family! {
 			],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"provider",
 
 			&Each.Id,
@@ -98,7 +98,7 @@ Family! {
 			&["Native", "Upstream", "Emulated", "Remote", "Discard"],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"provider",
 
 			&Each.Id,
@@ -118,7 +118,7 @@ Family! {
 			));
 		}
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"provider",
 
 			&Each.Id,
@@ -152,7 +152,7 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	let Checks = Checks.join(",");
 
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Id,
 		&Each.Plane,
 		&Each.Channel,

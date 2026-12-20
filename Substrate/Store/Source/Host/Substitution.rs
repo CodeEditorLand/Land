@@ -58,7 +58,7 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"a host substitution",
 
 			&[
@@ -82,7 +82,7 @@ Family! {
 			));
 		}
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"host substitution",
 
 			&Each.Id,
@@ -94,7 +94,7 @@ Family! {
 			&["Active", "Retired", "Rollback"],
 		)?;
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"host substitution",
 
 			&Each.Id,

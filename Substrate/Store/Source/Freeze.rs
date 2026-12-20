@@ -82,7 +82,7 @@ Family! {
 			));
 		}
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"freeze",
 
 			&Each.Id,
@@ -134,7 +134,7 @@ Family! {
 			));
 		}
 
-		crate::Seal::Sealed("freeze", &Each.Id, &Each.Digest, &Digest_For(Each))?;
+		Operational::Seal::Sealed("freeze", &Each.Id, &Each.Digest, &Digest_For(Each))?;
 
 		Ok(())
 	},
@@ -144,7 +144,7 @@ Family! {
 
 /// SHA-256 over the frozen constant's identity and value.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Variant,
 		&Each.Kind,
 		&Each.Target,

@@ -74,7 +74,7 @@ Family! {
 			));
 		}
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"concept",
 
 			&Each.Id,
@@ -86,7 +86,7 @@ Family! {
 			&["Adopted", "Partial", "Planned"],
 		)?;
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"concept",
 
 			&Each.Id,
@@ -104,7 +104,7 @@ Family! {
 
 /// SHA-256 over the concept's identity and definition.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Id,
 		&Each.Title,
 		&Each.Family,

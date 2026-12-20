@@ -55,7 +55,7 @@ pub fn Plan(
 			crate::Step::Type {
 				Command:String::new(),
 
-				Digest:crate::Seal::Digest(&[Profile, Input, Hook]),
+				Digest:Operational::Seal::Digest(&[Profile, Input, Hook]),
 
 				Gate:String::new(),
 

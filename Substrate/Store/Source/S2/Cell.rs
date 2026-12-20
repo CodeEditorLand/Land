@@ -62,15 +62,15 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"an S2 cell",
 
 			&[("Cell", &Each.Cell), ("Kind", &Each.Kind)],
 		)?;
 
-		let Id = Parse_Key(&Each.Cell)?;
+		let Id = Spatial::Cell::Parse_Key(&Each.Cell)?;
 
-		if Each.Level != Level(Id) {
+		if Each.Level != Spatial::Cell::Level(Id) {
 			return Err(format!(
 				"S2 cell `{}` level {} != key level {}",
 
@@ -78,11 +78,11 @@ Family! {
 
 				Each.Level,
 
-				Level(Id)
+				Spatial::Cell::Level(Id)
 			));
 		}
 
-		if Each.Face != Face(Id) {
+		if Each.Face != Spatial::Cell::Face(Id) {
 			return Err(format!(
 				"S2 cell `{}` face {} != key face {}",
 
@@ -90,11 +90,11 @@ Family! {
 
 				Each.Face,
 
-				Face(Id)
+				Spatial::Cell::Face(Id)
 			));
 		}
 
-		let Expected_Parent = S!(Parent(Id).map(Key) |> Default);
+		let Expected_Parent = S!(Spatial::Cell::Parent(Id).map(Spatial::Cell::Key) |> Default);
 
 		if Each.Parent != Expected_Parent {
 			return Err(format!(
@@ -104,7 +104,7 @@ Family! {
 			));
 		}
 
-		let Expected_Token = Token(Id);
+		let Expected_Token = Spatial::Cell::Token(Id);
 
 		if Each.Token != Expected_Token {
 			return Err(format!(
@@ -114,7 +114,7 @@ Family! {
 			));
 		}
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"S2 cell",
 
 			&Each.Cell,
@@ -130,12 +130,8 @@ Family! {
 	Message: "every S2 cell names its key, parent, level, face, token, kind, family, ref and digest",
 }
 
-/// The canonical key of a 64-bit S2 cell id: 16 lowercase hex digits,
-/// whose lexicographic order equals the numeric (S2 range) order.
-pub use Spatial::Cell::*;
-
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Cell,
 		&Each.Parent,
 		&Each.Token,
@@ -155,7 +151,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		let Id = (Face << 61) | (1u64 << 60);
 
 		let mut Each = Type {
-			Cell:Key(Id),
+			Cell:Spatial::Cell::Key(Id),
 
 			Digest:String::new(),
 
@@ -171,7 +167,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Ref:format!("Face/{Face}"),
 
-			Token:Token(Id),
+			Token:Spatial::Cell::Token(Id),
 		};
 
 		Each.Digest = Digest_For(&Each);

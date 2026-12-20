@@ -370,9 +370,10 @@ pub fn Cfg_Flags(
 	Render_Cfg(&Declared, &Provided)
 }
 
-/// The route registration list for one composition, cfg-gated per compiled
+/// The route registration list for one composition, rail-gated per compiled
 /// capability: `ROUTES_BASE` plus one `ROUTES_<Capability>` const per compiled
-/// capability (empty under `#[cfg(not(...))]`), and `Routes()` combining them.
+/// capability (empty under `#[Rail::unless(...)]`), and `Routes()` combining
+/// them.
 pub fn Route_Registration_For(
 	Rails:&[crate::Rail::Type],
 
@@ -382,7 +383,8 @@ pub fn Route_Registration_For(
 ) -> Result<String, String> {
 	let mut Base:Vec<TokenStream> = Vec::new();
 
-	let mut Per_Cap:Vec<(String, String, Vec<TokenStream>)> = Vec::new();
+	let mut Per_Cap:Vec<(String, String, String, Vec<TokenStream>)> =
+		Vec::new();
 
 	for Each in Rows {
 		let Command = &Each.Command;
@@ -425,9 +427,14 @@ pub fn Route_Registration_For(
 
 		match Per_Cap.iter_mut().find(|(Feature, ..)| *Feature == Found.Feature)
 		{
-			Some((_, _, Triples)) => Triples.push(Triple),
+			Some((_, _, _, Triples)) => Triples.push(Triple),
 
-			None => Per_Cap.push((Found.Feature.clone(), Name, vec![Triple])),
+			None => Per_Cap.push((
+				Found.Feature.clone(),
+				Found.Id.clone(),
+				Name,
+				vec![Triple],
+			)),
 		}
 	}
 
@@ -459,18 +466,16 @@ pub fn Route_Registration_For(
 
 	let mut Names:Vec<Ident> = Vec::new();
 
-	for (Feature, Name, Triples) in &Per_Cap {
+	for (_Feature, Id, Name, Triples) in &Per_Cap {
 		let Const = Ident::new(&format!("ROUTES_{Name}"), Span::call_site());
 
-		let Flag = Connective::Cfg::Capability_Name(Feature);
-
-		let Cfg = Ident::new(&Flag, Span::call_site());
+		let Path = format!("Capability/{Id}");
 
 		Items.push(quote! {
-			#[cfg(#Cfg)]
+			#[Rail::when(#Path)]
 			pub const #Const:&[(&str, &str, &str, &str)] = &[ #(#Triples),* ];
 
-			#[cfg(not(#Cfg))]
+			#[Rail::unless(#Path)]
 			pub const #Const:&[(&str, &str, &str, &str)] = &[];
 		});
 
@@ -1690,7 +1695,7 @@ pub fn Error_Enums(Rows:&[crate::Error::Type]) -> Result<String, String> {
 /// The route dispatch table as generated Rust: one match arm per `Routed`
 /// route (`Command -> Some((Handler, Owner))`); a route whose capability is not
 /// compiled is refused, and a capability-gated arm is emitted under its
-/// `land_cap_<feature>` cfg.
+/// `#[Rail::when("Capability/<Id>")]` attribute.
 pub fn Route_Dispatch(
 	Rows:&[crate::Route::Type],
 
@@ -1736,12 +1741,10 @@ pub fn Route_Dispatch(
 			)
 		));
 
-		let Flag = Connective::Cfg::Capability_Name(&Found.Feature);
-
-		let Cfg = Ident::new(&Flag, Span::call_site());
+		let Path = format!("Capability/{}", Found.Id);
 
 		Arms.push(quote! {
-			#[cfg(#Cfg)]
+			#[Rail::when(#Path)]
 			#Command => Some((#Handler, #Owner)),
 		});
 	}

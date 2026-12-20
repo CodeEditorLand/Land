@@ -208,7 +208,7 @@ fn Templates_Round_Trip_Through_The_Store() {
 
 	assert_eq!(Back.len(), 2);
 
-	assert_eq!(Back[0].Id, "HostTemplate/Tauri/IPC");
+	assert_eq!(Back[0].Id, "HostTemplate/Mock/IPC");
 
 	let _ = std::fs::remove_file(&At);
 }

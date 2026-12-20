@@ -62,7 +62,7 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"a transition",
 
 			&[
@@ -80,9 +80,9 @@ Family! {
 
 		let Kinds = ["Native", "Upstream", "Emulated", "Remote", "Discard"];
 
-		crate::Seal::One_Of("transition", &Each.Id, "from", &Each.From, &Kinds)?;
+		Operational::Seal::One_Of("transition", &Each.Id, "from", &Each.From, &Kinds)?;
 
-		crate::Seal::One_Of("transition", &Each.Id, "to", &Each.To, &Kinds)?;
+		Operational::Seal::One_Of("transition", &Each.Id, "to", &Each.To, &Kinds)?;
 
 		if Each.From == Each.To {
 			return Err(format!(
@@ -92,7 +92,7 @@ Family! {
 			));
 		}
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"transition",
 
 			&Each.Id,
@@ -110,7 +110,7 @@ Family! {
 
 /// SHA-256 over the transition's identity, endpoints and guard.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Id,
 		&Each.Surface,
 		&Each.From,

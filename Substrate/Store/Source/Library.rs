@@ -36,10 +36,11 @@
 #[macro_use]
 pub mod Template;
 
+/// The parser tree and the dispatch.
+pub mod CLI;
+
 #[macro_use]
 pub mod Family;
-
-pub use Tabular::Address;
 
 pub mod Ask;
 
@@ -98,8 +99,6 @@ pub mod Lock;
 pub mod View;
 
 pub mod ProducedBy;
-
-pub use Operational::Context;
 
 pub mod Concept;
 
@@ -191,8 +190,6 @@ pub mod Manifest;
 
 pub mod Model;
 
-pub use Tabular::Open;
-
 pub mod Plan;
 
 pub mod Poll;
@@ -213,8 +210,6 @@ pub mod Reducer;
 
 pub mod Reduction;
 
-pub use Operational::Reduce;
-
 pub mod Rail;
 
 #[cfg(feature = "Query")]
@@ -223,8 +218,6 @@ pub mod Query;
 pub mod Requirement;
 
 pub mod Route;
-
-pub use Tabular::Row;
 
 pub mod Spec;
 
@@ -237,8 +230,6 @@ pub mod Service;
 pub mod Subscription;
 
 pub mod Snapshot;
-
-pub use Tabular::Table;
 
 pub mod Mechanism;
 

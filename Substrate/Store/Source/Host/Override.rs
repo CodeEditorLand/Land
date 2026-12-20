@@ -64,7 +64,7 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"a host override",
 
 			&[
@@ -146,7 +146,7 @@ Family! {
 			)
 		));
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"host override",
 
 			&Each.Id,

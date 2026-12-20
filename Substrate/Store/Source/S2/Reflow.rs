@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Cover`/`Path_Cells` are re-exported from `Spatial::Cell`;
+//! - `Cover`/`Path_Cells` live in `Spatial::Cell`; callers use that path;
 //!   `Sequence`/`Flow`/`Shape` MUST rebuild `Region` from `Path` and recompute
 //!   `Digest`.
 //! - `Stale` MUST list rows whose cover disagrees with their path; `All` MUST
@@ -16,8 +16,6 @@
 //!   canonical set.
 //! - No runtime repair outside the reflow.
 //! - A row with no path cells: cover is empty.
-
-pub use Spatial::Cell::{Cover, Path_Cells};
 
 use crate::S2;
 

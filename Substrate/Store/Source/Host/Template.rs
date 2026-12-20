@@ -60,7 +60,7 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"a host template",
 
 			&[
@@ -76,7 +76,7 @@ Family! {
 			],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"host template",
 
 			&Each.Id,
@@ -100,7 +100,7 @@ Family! {
 			));
 		}
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"host template",
 
 			&Each.Id,

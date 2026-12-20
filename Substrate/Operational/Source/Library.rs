@@ -32,7 +32,6 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-pub use Kernel::Identity::{Digest, Digest_Of};
 
 pub mod Context;
 

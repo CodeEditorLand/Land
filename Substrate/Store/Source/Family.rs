@@ -20,9 +20,6 @@ use std::{cell::RefCell, path::Path};
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde::{Serialize, de::DeserializeOwned};
-/// How a family contributes to `Key::Collect`.
-pub use Tabular::Descriptor::{Descriptor, Key_Mode};
-
 // The active write transaction of the current thread: a `Write_Rows` (or a
 // reducer driving several writes) owns the transaction; every write and hook
 // dispatch inside joins it, and an error drops it uncommitted so the whole
@@ -49,7 +46,7 @@ fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
 		return Ok(());
 	}
 
-	let Digest = crate::Model::Digest_Of(&Writes.join("\n"));
+	let Digest = Projective::File::Digest_Of(&Writes.join("\n"));
 
 	let mut Table = S!(Try(Write.open_table(crate::Table::Commitlog)))?;
 
@@ -98,7 +95,7 @@ fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
 		Hasher.update([b'\n']);
 	}
 
-	let Table_Digest = crate::Model::Hex(&Hasher.finalize());
+	let Table_Digest = Projective::File::Hex(&Hasher.finalize());
 
 	let mut Meta = S!(Try(Write.open_table(crate::Table::Metadata)))?;
 
@@ -380,7 +377,7 @@ fn Write_Active<T:Serialize>(
 					Hasher.update([b'\n']);
 				}
 
-				crate::Model::Hex(&Hasher.finalize())
+				Projective::File::Hex(&Hasher.finalize())
 			} else {
 				Encoded.sort_by(|A, B| A.0.cmp(&B.0));
 
@@ -698,18 +695,18 @@ pub fn Has_Row(
 }
 
 /// The families exposed to consumers and `Generated/` (`Visibility: Public`).
-pub fn Public() -> Vec<Descriptor> {
+pub fn Public() -> Vec<Tabular::Descriptor::Descriptor> {
 	All().into_iter().filter(|Each| Each.Visibility == "Public").collect()
 }
 
 /// The server-side-only families (`Visibility: Internal`).
-pub fn Internal() -> Vec<Descriptor> {
+pub fn Internal() -> Vec<Tabular::Descriptor::Descriptor> {
 	All().into_iter().filter(|Each| Each.Visibility == "Internal").collect()
 }
 
 /// The registry of declared families. A new family is one `Family!`
 /// declaration and one line here.
-pub fn All() -> Vec<Descriptor> {
+pub fn All() -> Vec<Tabular::Descriptor::Descriptor> {
 	vec![
 		crate::Error::Descriptor(),
 		crate::Need::Descriptor(),
@@ -860,7 +857,7 @@ macro_rules! Family {
 
 				stringify!($Name),
 
-				$crate::Table::$Table,
+				Tabular::Table::$Table,
 
 				Rows,
 
@@ -882,7 +879,7 @@ macro_rules! Family {
 			$crate::Family::Read_Rows(
 				Store,
 
-				$crate::Table::$Table,
+				Tabular::Table::$Table,
 
 				|Each: &Type| Each.Key(),
 			)
@@ -974,13 +971,13 @@ macro_rules! Family {
 			Ok(None)
 		}
 
-		pub fn Descriptor() -> $crate::Family::Descriptor {
-			$crate::Family::Descriptor {
+		pub fn Descriptor() -> Tabular::Descriptor::Descriptor {
+			Tabular::Descriptor::Descriptor {
 				Name: stringify!($Name),
 
 				Schema: SCHEMA,
 
-				Table: $crate::Table::$Table,
+				Table: Tabular::Table::$Table,
 
 				Subject: concat!("Substrate/Store::", stringify!($Name)),
 
@@ -1015,9 +1012,9 @@ macro_rules! Family {
 
 				Key_Mode: {
 					#[allow(unused_mut, unused_assignments)]
-					let mut Mode = $crate::Family::Key_Mode::Full;
+					let mut Mode = Tabular::Descriptor::Key_Mode::Full;
 
-					$( Mode = $crate::Family::Key_Mode::$Keys; )?
+					$( Mode = Tabular::Descriptor::Key_Mode::$Keys; )?
 
 					Mode
 				},
@@ -1056,7 +1053,7 @@ pub fn Sort_By<T, K:Ord>(Rows:&mut [T], Key:impl Fn(&T) -> K) {
 /// SHA-256 over `(key, bytes)` pairs sorted by key: the family's canonical
 /// digest.
 pub fn Digest_Rows(Rows:Vec<(String, Vec<u8>)>) -> String {
-	crate::Seal::Digest_Rows(Rows)
+	Operational::Seal::Digest_Rows(Rows)
 }
 
 /// The canonical digest of one family's stored table (empty when the family

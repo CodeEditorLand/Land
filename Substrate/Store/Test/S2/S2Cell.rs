@@ -86,7 +86,7 @@ fn A_Child_Cell_Computes_Its_Level_Parent_And_Token() {
 		Some(S2::Cell::Key(Root))
 	);
 
-	assert_eq!(S2::Cell::Token(Id), "c");
+	assert_eq!(S2::Cell::Token(Id), "0c");
 
 	let mut Each = S2::Cell::Type {
 		Cell:S2::Cell::Key(Id),
@@ -105,7 +105,7 @@ fn A_Child_Cell_Computes_Its_Level_Parent_And_Token() {
 
 		Ref:String::from("Shape/1"),
 
-		Token:String::from("c"),
+		Token:String::from("0c"),
 	};
 
 	Each.Digest = S2::Cell::Digest_For(&Each);
@@ -199,7 +199,7 @@ fn Range_And_Contains_Select_A_Subtree() {
 
 	let (Root_Min, Root_Max) = S2::Cell::Range(Root);
 
-	assert_eq!(Root_Min, "1000000000000000");
+	assert_eq!(Root_Min, "0000000000000001");
 
 	assert_eq!(Root_Max, "1fffffffffffffff");
 

@@ -441,12 +441,6 @@ fn the_store_requirements_projection_is_current() {
 		)
 		.expect("writes requirements");
 
-		Store::Policy::Write(
-			&Store,
-			&Store::Policy::Derive(&Land).expect("derives policy"),
-		)
-		.expect("writes policy");
-
 		Store::Reference::Write(&Store, &Store::Reference::Defaults())
 			.expect("writes references");
 

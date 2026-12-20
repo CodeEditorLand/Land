@@ -59,13 +59,13 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"an S2 invocation",
 
 			&[("Id", &Each.Id), ("Shape", &Each.Shape), ("Site", &Each.Site)],
 		)?;
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"S2 invocation",
 
 			&Each.Id,
@@ -84,7 +84,7 @@ Family! {
 /// SHA-256 over the invocation's identity, shape, site, args, result,
 /// sequence and order.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Id,
 		&Each.Shape,
 		&Each.Site,

@@ -70,7 +70,7 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"a surface",
 
 			&[
@@ -96,7 +96,7 @@ Family! {
 			));
 		}
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"surface",
 
 			&Each.Id,
@@ -124,7 +124,7 @@ Family! {
 			)
 		));
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"surface",
 
 			&Each.Id,
@@ -148,7 +148,7 @@ Family! {
 			],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"surface",
 
 			&Each.Id,

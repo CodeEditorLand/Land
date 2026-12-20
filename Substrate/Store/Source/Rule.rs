@@ -60,7 +60,7 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"a rule",
 
 			&[
@@ -72,7 +72,7 @@ Family! {
 			],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"rule",
 
 			&Each.Id,
@@ -110,7 +110,7 @@ Family! {
 			}
 		}
 
-		crate::Seal::Sealed("rule", &Each.Id, &Each.Digest, &Digest_For(Each))?;
+		Operational::Seal::Sealed("rule", &Each.Id, &Each.Digest, &Digest_For(Each))?;
 
 		Ok(())
 	},
@@ -122,7 +122,7 @@ Family! {
 pub fn Digest_For(Each:&Type) -> String {
 	let Inputs = Each.Inputs.join(",");
 
-	crate::Seal::Digest(&[&Each.Id, &Each.Target, &Each.Kind, &Inputs])
+	Operational::Seal::Digest(&[&Each.Id, &Each.Target, &Each.Kind, &Inputs])
 }
 
 /// Evaluate one rule against the current rail states: `On` is `true`, `Off` is
@@ -210,7 +210,7 @@ pub fn Apply(
 					Some(_) => "Changed",
 				};
 
-				let Digest = crate::Seal::Digest(&[&One.Target, State]);
+				let Digest = Operational::Seal::Digest(&[&One.Target, State]);
 
 				match Rails.iter_mut().find(|Each| Each.Id == One.Target) {
 					Some(Each) => {

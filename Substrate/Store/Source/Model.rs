@@ -15,8 +15,6 @@
 
 use std::path::Path;
 
-pub use Projective::File::{Digest_Of, Gate, Hex, Write};
-
 use crate::{Receipt, Requirement};
 
 /// Declare one Model projection from one declaration: the plan (columns and
@@ -45,7 +43,7 @@ macro_rules! Projection {
 
 			Revision:&str,
 		) -> Result<String, String> {
-			const PLAN:$crate::Model::Plan = $crate::Model::Plan {
+			const PLAN:Projective::Render::Plan = Projective::Render::Plan {
 				Element:env!("CARGO_PKG_NAME"),
 
 				Title:$Title,
@@ -55,7 +53,7 @@ macro_rules! Projection {
 				Selection:"",
 
 				Columns:&[
-					$($crate::Model::Column {
+					$(Projective::Render::Column {
 						Header:$Header,
 						Template:$Template,
 					}),+
@@ -76,31 +74,10 @@ macro_rules! Projection {
 				$( .filter($Selection) )?
 				.collect();
 
-			Ok($crate::Model::Table(&PLAN, Revision, &Values))
+			Ok(Projective::Render::Table(&PLAN, Revision, &Values))
 		}
 	};
 }
-
-/// The banner every generated model file carries.
-pub use Projective::Render::{
-	Cell,
-
-	Cell_Of,
-
-	Column,
-
-	Family,
-
-	Mark,
-
-	Plan,
-
-	Render,
-
-	Render_Cells,
-
-	Table,
-};
 
 /// Render the VSCode declarations table (Id, Kind, Side, Module:Line).
 pub fn Schemas(
@@ -122,7 +99,7 @@ pub fn Schemas(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Schemas",
 		Revision,
@@ -150,7 +127,7 @@ pub fn Conditions(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Conditions",
 		Revision,
@@ -175,9 +152,9 @@ pub fn Check(
 ) -> Requirement::Type {
 	let Subject = format!("Element/{Element}/Model/{File}");
 
-	let Digest = Digest_Of(Expected);
+	let Digest = Projective::File::Digest_Of(Expected);
 
-	let Status = match Gate(ElementDir, File, Expected) {
+	let Status = match Projective::File::Gate(ElementDir, File, Expected) {
 		Ok(()) => "Satisfied",
 
 		Err(_) => "Open",
@@ -223,7 +200,7 @@ pub fn Requirement(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Requirement",
 		Revision,
@@ -253,7 +230,7 @@ pub fn Capabilities(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Capabilities",
 		Revision,
@@ -275,7 +252,7 @@ pub fn Compositions(
 		.map(|Each| vec![Each.Id.clone(), Each.Capabilities.join(", ")])
 		.collect();
 
-	Render(Element, "Compositions", Revision, &["Id", "Capabilities"], &Table)
+	Projective::Render::Render(Element, "Compositions", Revision, &["Id", "Capabilities"], &Table)
 }
 
 /// Render the Terminal projection.
@@ -300,7 +277,7 @@ pub fn Terminals(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Terminals",
 		Revision,
@@ -328,7 +305,7 @@ pub fn Manifests(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Manifests",
 		Revision,
@@ -358,7 +335,7 @@ pub fn Reducers(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Reducers",
 		Revision,
@@ -394,7 +371,7 @@ pub fn Features(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Features",
 		Revision,
@@ -423,7 +400,7 @@ pub fn Reductions(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Reductions",
 		Revision,
@@ -441,7 +418,7 @@ pub fn Key(Element:&str, Revision:&str, Rows:&[crate::Key::Type]) -> String {
 		})
 		.collect();
 
-	Render(Element, "Key", Revision, &["Family", "Id", "Source"], &Table)
+	Projective::Render::Render(Element, "Key", Revision, &["Family", "Id", "Source"], &Table)
 }
 
 /// Render the Checks projection.
@@ -464,7 +441,7 @@ pub fn Checks(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Checks",
 		Revision,
@@ -493,7 +470,7 @@ pub fn Diagnostics(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Diagnostics",
 		Revision,
@@ -516,7 +493,7 @@ pub fn Rails(Element:&str, Revision:&str, Rows:&[crate::Rail::Type]) -> String {
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Rails",
 		Revision,
@@ -546,7 +523,7 @@ pub fn Touches(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Touches",
 		Revision,
@@ -575,7 +552,7 @@ pub fn Subscriptions(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Subscriptions",
 		Revision,
@@ -599,7 +576,7 @@ pub fn Selections(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Selections",
 		Revision,
@@ -629,7 +606,7 @@ pub fn Services(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Services",
 		Revision,
@@ -658,7 +635,7 @@ pub fn Channels(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Channels",
 		Revision,
@@ -687,7 +664,7 @@ pub fn Proxies(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Proxies",
 		Revision,
@@ -717,7 +694,7 @@ pub fn Routes(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Routes",
 		Revision,
@@ -747,7 +724,7 @@ pub fn Machines(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Machines",
 		Revision,
@@ -794,7 +771,7 @@ pub fn States(
 		}
 	}
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"States",
 		Revision,
@@ -824,7 +801,7 @@ pub fn Changes(
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Changes",
 		Revision,
@@ -849,7 +826,7 @@ pub fn Receipts(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
 		})
 		.collect();
 
-	Render(
+	Projective::Render::Render(
 		Element,
 		"Receipts",
 		Revision,
@@ -873,7 +850,7 @@ pub fn Replay(
 		.collect();
 
 	let Table =
-		Render(Element, "Replay", Revision, &["Input", "Digest"], &Rows);
+		Projective::Render::Render(Element, "Replay", Revision, &["Input", "Digest"], &Rows);
 
 	format!("{Table}\nstate digest: `{}`\n", State.Digest)
 }

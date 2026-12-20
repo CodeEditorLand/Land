@@ -53,16 +53,35 @@ fn routed_routes_become_dispatch_arms() {
 		 \"Mountain\"))"
 	));
 
-	// The capability-gated route sits under its cfg.
-	assert!(Text.contains("land_cap_command_relay"));
+	// The capability-gated route sits under its Rail attribute.
+	assert!(Text.contains("#[Rail::when(\"Capability/CommandRelay\")]"));
 
 	assert!(Text.contains(
 		"\"workbench.action.closeActiveEditor\" => Some((\"CloseDocument\", \
 		 \"Sky\"))"
 	));
 
+	// A routed capability-gated route has a dispatch arm.
+	assert!(Text.contains(
+		"\"workbench.action.openWalkthrough\" => Some((\"OpenWalkthrough\", \
+		 \"Sky\"))"
+	));
+
 	// A Stub route has no dispatch arm.
-	assert!(!Text.contains("workbench.action.openWalkthrough"));
+	let mut Stub = Routes.clone();
+
+	Stub.push(Store::Route::Type {
+		Capability:String::new(),
+		Command:String::from("x.stub"),
+		Handler:String::from("StubHandler"),
+		Owner:String::from("Mountain"),
+		State:String::from("Stub"),
+	});
+
+	let Stub_Text =
+		Emit::Route_Dispatch(&Stub, &Capabilities).expect("emits stubs");
+
+	assert!(!Stub_Text.contains("x.stub"));
 
 	// Deterministic: same rows, same bytes.
 	assert_eq!(

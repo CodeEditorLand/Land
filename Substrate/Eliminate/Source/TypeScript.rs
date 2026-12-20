@@ -17,6 +17,12 @@
 //!   `continue` guards).
 //! - `MUST` keep an impure initialiser out of a loop, closure or function body
 //!   below the declaration (mechanism: `Pure`, `Escapes`).
+//! - `MUST` inline an impure or non-movable initialiser only into the statement
+//!   immediately after its declaration, only when the read is evaluated before
+//!   any effectful expression of that statement, and only when none of the
+//!   initialiser's free names appears in an expression evaluated before the
+//!   read (mechanism: `Movable`, `Scan`, `Statements`,
+//!   `EnclosingStatement`).
 //! - `MUST` accept a candidate only when the type checker, where it runs on
 //!   both texts, reports no error code with a higher count than the original
 //!   had (mechanism: `Validate`, `match`).
@@ -47,6 +53,7 @@ use crate::Options;
 /// checker cannot run.
 pub type Validator = fn(
 	&str,
+
 	&std::path::Path,
 ) -> Option<std::collections::BTreeMap<String, usize>>;
 
@@ -404,8 +411,9 @@ fn Pure(E:&Expression) -> bool {
 		| Expression::NullLiteral(_)
 		| Expression::BigIntLiteral(_)
 		| Expression::RegExpLiteral(_)
-		| Expression::TemplateLiteral(_)
 		| Expression::Identifier(_) => true,
+
+		Expression::TemplateLiteral(Template) => Template.expressions.is_empty(),
 
 		Expression::StaticMemberExpression(Member) => Pure(&Member.object),
 

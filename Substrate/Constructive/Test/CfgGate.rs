@@ -6,7 +6,7 @@
 //!   site; any such site fails `no_raw_land_cap_cfg_attributes` (mechanism:
 //!   `assert!` over the collected list).
 //! - The `land_cap_` literal MUST NOT appear in code outside
-//!   `Substrate/Connective` and `Substrate/Rail`;
+//!   `Substrate/Compositional` and `Substrate/Rail`;
 //!   `no_land_cap_string_literals_outside_owner_crates` MUST fail otherwise
 //!   (mechanism: `assert!`).
 //! - `Substrate/Store/Source/Capability.rs` MUST declare `Window`,
@@ -16,8 +16,8 @@
 //!   and `Capability_Flag(<Name>)` MUST equal `Capability_Name(<Feature>)` for
 //!   that declaration (mechanism: `assert!`).
 //! - The file walker MUST skip `Target`, `Documentation`, `Dependency`,
-//!   `node_modules`, `.git`, every `Test/` directory and every `Test*.rs` file,
-//!   and MUST ignore `//` comments.
+//!   `node_modules`, `.git`, `Generated`, every `Test/` directory and every
+//!   `Test*.rs` file, and MUST ignore `//` comments.
 //!
 //! ## Limits
 //!
@@ -55,8 +55,14 @@ use std::path::{Path, PathBuf};
 use Connective::Cfg;
 
 /// Directories never treated as product source.
-const Skip_Dirs:&[&str] =
-	&["Target", "Documentation", "Dependency", "node_modules", ".git"];
+const Skip_Dirs:&[&str] = &[
+	"Target",
+	"Documentation",
+	"Dependency",
+	"node_modules",
+	".git",
+	"Generated",
+];
 
 /// The authored capability declarations the Rail paths must match.
 const Declarations_Path:&str = "Substrate/Store/Source/Capability.rs";
@@ -325,7 +331,7 @@ fn no_land_cap_string_literals_outside_owner_crates() {
 	for Path in &Files {
 		let Rel = Relative(&Root, Path);
 
-		if Rel.starts_with("Substrate/Connective/")
+		if Rel.starts_with("Substrate/Compositional/")
 			|| Rel.starts_with("Substrate/Rail/")
 		{
 			continue;
@@ -346,7 +352,7 @@ fn no_land_cap_string_literals_outside_owner_crates() {
 
 	assert!(
 		Bad.is_empty(),
-		"`land_cap_` appears in code outside Substrate/Connective and \
+		"`land_cap_` appears in code outside Substrate/Compositional and \
 		 Substrate/Rail: {Bad:#?}"
 	);
 }

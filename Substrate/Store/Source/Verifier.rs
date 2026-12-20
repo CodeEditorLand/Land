@@ -48,7 +48,7 @@ pub fn Fn(
 
 	let Tokens = format!("{:?}", Report.Missing_Tokens);
 
-	let Digest = crate::Seal::Digest(&[
+	let Digest = Operational::Seal::Digest(&[
 		&Report.Composition,
 		&Bytes,
 		&Hits,

@@ -259,7 +259,7 @@ fn derive_reads_the_product_descriptor_and_overlays_env() {
 
 	let At = F.Dir("Target").join("Knowledge.redb");
 
-	F.Dir("Shared");
+	F.Dir("Substrate");
 
 	F.File(
 		"Element/Sky/Public/product.json",

@@ -189,8 +189,6 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Require_Current", "Substrate/Store::Require", &["Require"], "the Require table equals a fresh derivation from Require/*.json"),
 
-		("Policy_Current", "Substrate/Store::Policy", &["Policy"], "the Policy table equals a fresh derivation from Policy.json"),
-
 		("Every_Stub_Route_Has_A_Decision", "Substrate/Store::Route", &["Route", "Decision"], "every route in state Stub has a Decision row of kind Stub naming it"),
 
 		("Boundary_Matches_Derive", "Substrate/Store::Boundary", &["Boundary", "Service", "Channel", "Proxy", "Schema"], "the Boundary table equals Boundary::Derive from the service, channel, proxy and schema tables"),
@@ -279,7 +277,7 @@ fn One(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagnostic {
 	Diagnostic {
 		Check:Check.to_string(),
 
-		Digest:crate::Seal::Digest(&[Check, Subject, Severity, Message]),
+		Digest:Operational::Seal::Digest(&[Check, Subject, Severity, Message]),
 
 		Message:Message.to_string(),
 
@@ -2255,7 +2253,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			));
 		}
 
-		// The authored files (`Require/*.json`, `Policy.json`) stay the
+		// The authored files (`Require/*.json`) stay the
 		// input; the store records what they said. Re-deriving here names a
 		// file edited after the record was written instead of believing it.
 		let Wanted = S!(crate::Require::Derive(Root) |> Default);
@@ -2272,20 +2270,6 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					Stored.len(),
 					Wanted.len()
 				),
-			));
-		}
-
-		let Wanted = S!(crate::Policy::Derive(Root) |> Default);
-
-		let Stored = S!(crate::Policy::Read(Store) |> Default);
-
-		if Stored != Wanted {
-			Out.push(One(
-				"Policy_Current",
-				"Policy",
-				"Error",
-				"Policy table does not match a fresh derivation from \
-				 Policy.json",
 			));
 		}
 	}

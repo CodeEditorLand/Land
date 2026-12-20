@@ -92,12 +92,12 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 
 	for Family in crate::Family::All() {
 		match Family.Key_Mode {
-			crate::Family::Key_Mode::None => {},
+			Tabular::Descriptor::Key_Mode::None => {},
 
-			crate::Family::Key_Mode::Summary => {
+			Tabular::Descriptor::Key_Mode::Summary => {
 				let Ids = S!((Family.Ids)(Store) |> Default);
 
-				let Digest = crate::Model::Digest_Of(&Ids.join("\n"));
+				let Digest = Projective::File::Digest_Of(&Ids.join("\n"));
 
 				Push(
 					Family.Name,
@@ -106,7 +106,7 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 				);
 			},
 
-			crate::Family::Key_Mode::Full => {
+			Tabular::Descriptor::Key_Mode::Full => {
 				for Id in S!((Family.Ids)(Store) |> Default) {
 					Push(Family.Name, &Id, Family.Name);
 				}

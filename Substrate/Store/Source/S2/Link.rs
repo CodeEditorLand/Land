@@ -47,13 +47,13 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"an S2 link",
 
 			&[("From", &Each.From), ("To", &Each.To), ("Kind", &Each.Kind)],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"S2 link",
 
 			&Each.From,
@@ -65,7 +65,7 @@ Family! {
 			&["File", "Artifact", "Assembly", "Placement", "Invocation"],
 		)?;
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"S2 link",
 
 			&Each.From,
@@ -83,7 +83,7 @@ Family! {
 
 /// SHA-256 over the link's endpoints and kind.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Seal::Digest(&[&Each.From, &Each.To, &Each.Kind])
+	Operational::Seal::Digest(&[&Each.From, &Each.To, &Each.Kind])
 }
 
 /// The stored seed link: the boot program file to its control-flow template.

@@ -45,7 +45,7 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"an S2 policy",
 
 			&[("Rail", &Each.Rail), ("Cell", &Each.Cell), ("State", &Each.State)],
@@ -53,7 +53,7 @@ Family! {
 
 		crate::S2::Cell::Parse_Key(&Each.Cell)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"S2 policy",
 
 			&Each.Rail,
@@ -65,7 +65,7 @@ Family! {
 			&["On", "Off"],
 		)?;
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"S2 policy",
 
 			&Each.Rail,
@@ -83,7 +83,7 @@ Family! {
 
 /// SHA-256 over the policy's rail, cell and state.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Seal::Digest(&[&Each.Rail, &Each.Cell, &Each.State])
+	Operational::Seal::Digest(&[&Each.Rail, &Each.Cell, &Each.State])
 }
 
 /// The state of one rail, or `None` when the rail has no policy row.

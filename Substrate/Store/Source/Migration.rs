@@ -18,15 +18,13 @@
 
 use std::path::Path;
 
-pub use Operational::Migration::{Safe, Safe_Changes};
-
 /// The schema string recorded for one projection, when the store has one.
 pub fn Stored_Schema(
 	Store:&Path,
 
 	Projection:&str,
 ) -> Result<Option<String>, String> {
-	let Key = crate::Table::Metadata_For(Projection);
+	let Key = Tabular::Table::Metadata_For(Projection);
 
 	let Bytes =
 		S!(Let_Some(crate::Family::Read_Metadata(Store, &Key)?, Bytes, {
@@ -56,7 +54,7 @@ pub fn Apply(
 	Change:&str,
 ) -> Result<bool, String> {
 	S!(Guard(
-		Safe(Change),
+		Operational::Migration::Safe(Change),
 		format!("schema change `{Change}` is not on the safe allow-list")
 	));
 
@@ -68,7 +66,7 @@ pub fn Apply(
 		return Ok(false);
 	}
 
-	let Key = crate::Table::Metadata_For(Projection);
+	let Key = Tabular::Table::Metadata_For(Projection);
 
 	crate::Family::Write_Metadata(
 		Store,

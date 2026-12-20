@@ -87,7 +87,7 @@ Family! {
 
 		let Computed = crate::Freeze::Set_Digest(&Row);
 
-		crate::Seal::Sealed("lock", &Each.Id, &Each.Digest, &Computed)?;
+		Operational::Seal::Sealed("lock", &Each.Id, &Each.Digest, &Computed)?;
 
 		Ok(())
 	},

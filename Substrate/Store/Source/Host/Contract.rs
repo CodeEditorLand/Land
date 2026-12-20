@@ -48,7 +48,7 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"a host contract",
 
 			&[("Id", &Each.Id), ("Version", &Each.Version)],
@@ -85,7 +85,7 @@ Family! {
 			));
 		}
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"host contract",
 
 			&Each.Id,

@@ -23,7 +23,7 @@
 //! - Tracks bare paths and macro token names only; a qualified path (`a::b`) is
 //!   not tracked.
 //! - Treats a reference (`&x`) and a method receiver as borrows, not moves, and
-//!   skips arithmetic operands in `AtUse`.
+//!   skips arithmetic operands in `AtUse` and `CollidesBefore`.
 //! - Is conservative: keeping a safe binding is preferred to inlining one whose
 //!   free variable has been moved.
 //!
@@ -119,6 +119,11 @@ struct BeforeIdentifiers {
 }
 
 impl<'ast> Visit<'ast> for BeforeIdentifiers {
+	// Arithmetic operands read or borrow; they do not move or collide.
+	fn visit_expr_binary(&mut self, _Node:&'ast syn::ExprBinary) {}
+
+	fn visit_expr_unary(&mut self, _Node:&'ast syn::ExprUnary) {}
+
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		match Node.qself.is_none() {
 			true => {

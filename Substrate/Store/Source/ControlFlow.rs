@@ -57,13 +57,13 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"a control-flow template",
 
 			&[("Id", &Each.Id), ("Kind", &Each.Kind)],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"control-flow template",
 
 			&Each.Id,
@@ -75,7 +75,7 @@ Family! {
 			&["Call", "Try", "Branch", "Sequence", "Loop"],
 		)?;
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"control-flow template",
 
 			&Each.Id,
@@ -93,7 +93,7 @@ Family! {
 
 /// SHA-256 over the template's identity, kind, steps, ports, args and site.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Id,
 		&Each.Kind,
 		&Each.Steps.join(";"),

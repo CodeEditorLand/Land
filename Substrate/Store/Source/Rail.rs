@@ -80,7 +80,7 @@ impl Touch {
 }
 
 fn Rail_Of(Id:&str, State:&str, Seq:u64) -> Type {
-	let Digest = crate::Seal::Digest(&[Id, State]);
+	let Digest = Operational::Seal::Digest(&[Id, State]);
 
 	Type { Digest, Id:Id.to_string(), Seq, State:State.to_string() }
 }
@@ -160,7 +160,7 @@ pub fn Reduce(
 
 		One.Seq = Seq;
 
-		One.Digest = crate::Seal::Digest(&[&One.Id, &One.State]);
+		One.Digest = Operational::Seal::Digest(&[&One.Id, &One.State]);
 
 		if Changed {
 			Touches.push(Touch {

@@ -61,7 +61,7 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"a host provider",
 
 			&[
@@ -73,7 +73,7 @@ Family! {
 			],
 		)?;
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"host provider",
 
 			&Each.Id,
@@ -140,7 +140,7 @@ Family! {
 			)
 		));
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"host provider",
 
 			&Each.Id,

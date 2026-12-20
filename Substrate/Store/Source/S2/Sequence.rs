@@ -50,7 +50,7 @@ Family! {
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		crate::Seal::Require(
+		Operational::Seal::Require(
 			"an S2 sequence",
 
 			&[("Id", &Each.Id), ("Path", &Each.Path)],
@@ -60,7 +60,7 @@ Family! {
 
 		crate::S2::Cell::Validate_Region(&Each.Region)?;
 
-		crate::Seal::Sealed(
+		Operational::Seal::Sealed(
 			"S2 sequence",
 
 			&Each.Id,
@@ -78,7 +78,7 @@ Family! {
 
 /// SHA-256 over the sequence's identity, path, steps and region.
 pub fn Digest_For(Each:&Type) -> String {
-	crate::Seal::Digest(&[
+	Operational::Seal::Digest(&[
 		&Each.Id,
 		&Each.Path,
 		&Each.Steps.join(";"),

@@ -123,7 +123,7 @@ pub const None_Reference:&[(&str, &str)] = &[
 	("Delta", "store-internal; derived by State::Step"),
 	("Env", "store-internal; derived from environment files"),
 	("Require", "store-internal; derived from Require/*.json"),
-	("Policy", "store-internal; authored Policy.json recorded as a fact"),
+	("Policy", "store-internal; policy row recorded as a fact"),
 	("Error", "store-internal; no external model"),
 	("Step", "store-internal; procedure step of a port"),
 	("Host", "store-internal; host adapter of a dispersion"),

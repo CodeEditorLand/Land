@@ -51,9 +51,11 @@ pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
 			}
 
 			// It must have an initialiser.
-			let Initializer = M!(Let_Some(&Local.init, Initializer, {
-				return None;
-			}));
+			let Initializer = match &Local.init {
+				Some(Initializer) => Initializer,
+
+				None => return None,
+			};
 
 			// A diverging pattern is never inlined.
 			match Initializer.diverge.is_some() {

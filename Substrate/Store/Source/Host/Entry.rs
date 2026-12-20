@@ -46,7 +46,7 @@ Family! {
 			));
 		}
 
-		crate::Seal::One_Of(
+		Operational::Seal::One_Of(
 			"host entry",
 
 			&Each.From,

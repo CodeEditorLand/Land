@@ -1,154 +1,282 @@
-//! # Store::Bin: the two calls a shell build can make
+//! # CLI::Run: the one dispatcher
 //!
 //! ## Contract
 //!
-//! - `store publish <store> <Element> <Kind> <At> [Variant]` MUST be the write
-//!   half callable from a non-Rust build script.
-//! - `store ask <store>` MUST list what the store holds.
-//! - Fewer arguments than a call needs MUST print usage on stderr and exit 2;
-//!   an unknown subcommand MUST be refused by name; an absent address MUST fail
-//!   non-zero.
+//! - `Fn(Verb: Option<Enum>) -> Result<(), String>`: dispatch each parsed verb
+//!   to the helper that owns it; `None` is refused because every verb names a
+//!   store (mechanism: exhaustive `match` over `CLI::Verb::Enum`).
+//! - `MUST` cover every `CLI::Verb::Enum` variant with a named arm.
+//! - Refuses an absent verb by returning a message; `Main` prints it as `Error:
+//!   <cause>` and exits 1.
 //!
 //! ## Limits
 //!
 //! - Rust Elements call `Store::Publish::Fn` in-process; this binary serves
 //!   shell-driven Elements.
-//! - No argument guessing and no defaulting an unknown subcommand to a read.
-
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-#![allow(
-	non_snake_case,
-	non_camel_case_types,
-	non_upper_case_globals,
-	dead_code,
-	unused_imports,
-	unused_variables,
-	unused_assignments,
-	unused_mut,
-	clippy::single_match,
-	clippy::collapsible_match,
-	clippy::match_like_matches_macro,
-	clippy::needless_match,
-	clippy::question_mark,
-	clippy::tabs_in_doc_comments,
-	clippy::unnecessary_lazy_evaluations
-)]
-
-#[macro_use]
-#[path = "Template.rs"]
-mod Template;
+//! - The per-verb helpers below still read an argv-shaped `Arguments` slice
+//!   built by `Fn` from the typed `CLI::Verb` fields.
+//!
+//! Because: an exhaustive `match` over `CLI::Verb::Enum` means a new verb
+//! cannot be parsed and then silently ignored.
 
 use bbtree::unsync::BBTreeMap;
 
-fn main() {
-	let Arguments:Vec<String> = std::env::args().skip(1).collect();
+use crate::CLI::Verb::Enum;
 
-	match Arguments.first().map(|Each| Each.as_str()) {
-		Some("publish") => Publish(&Arguments),
+/// Dispatch one parsed verb to the helper that owns it.
+///
+/// # Errors
+///
+/// Returns a message when no verb was given.
+pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
+	macro_rules! Args {
+		($($Word:expr),+ $(,)?) => {
+			vec![$(String::from($Word)),+]
+		};
+	}
 
-		Some("ask") => Ask(&Arguments),
-
-		Some("poll") => Poll(&Arguments),
-
-		Some("services") => Services(&Arguments),
-
-		Some("channels") => Channels(&Arguments),
-
-		Some("changes") => Changes(&Arguments),
-
-		Some("machines") => Machines(&Arguments),
-
-		Some("plans") => Plans(&Arguments),
-
-		Some("plan-show") => Plan_Show(&Arguments),
-
-		Some("hosts") => Hosts(&Arguments),
-
-		Some("consumers") => Consumers(&Arguments),
-
-		Some("consumer") => Consumer_Show(&Arguments),
-
-		Some("surface") => Surface(&Arguments),
-
-		Some("reach") => Reach(&Arguments),
-
-		Some("steps") => Steps(&Arguments),
-
-		Some("schema") => Schema_Show(&Arguments),
-
-		Some("boundary") => Boundary_Show(&Arguments),
-
-		Some("host") => Host(&Arguments),
-
-		Some("routes") => Routes(&Arguments),
-
-		Some("rails") => Rails(&Arguments),
-
-		Some("project") => Project(&Arguments),
-
-		Some("select") => Select(&Arguments),
-
-		Some("defaults") => Defaults(&Arguments),
-
-		Some("subscriptions") => Subscriptions(&Arguments),
-
-		Some("touches") => Touches(&Arguments),
-
-		Some("manifests") => Manifests(&Arguments),
-
-		Some("composition") => Composition(&Arguments),
-
-		Some("verify") => Verify(&Arguments),
-
-		Some("keys") => Key(&Arguments),
-
-		Some("checks") => Checks(&Arguments),
-
-		Some("reducers") => Reducers(&Arguments),
-
-		Some("freeze") => Freeze(&Arguments),
-
-		Some("concepts") => Concepts(&Arguments),
-
-		Some("fanout") => Fanout(&Arguments),
-
-		Some("columns") => Columns(&Arguments),
-
-		Some("listeners") => Listeners(&Arguments),
-
-		Some("refresh") => Refresh(&Arguments),
-
-		Some("migrate") => Migrate(&Arguments),
-
-		Some("check") => Check(&Arguments),
-
-		Some("eval") => Eval(&Arguments),
-
-		Some("route") => Route(&Arguments),
-
-		Some("plan") => Plan(&Arguments),
-
-		Some("machine") => Machine(&Arguments),
-
-		Some("advance") => Advance(&Arguments),
-
-		Some("change") => Change(&Arguments),
-
-		Some("land") => Land(&Arguments),
-
-		Some("normalise") => Normalise(&Arguments),
-
-		Some(Other) => {
-			eprintln!(
-				"store: unknown subcommand `{Other}`; expected `publish` or \
-				 `ask`"
-			);
-
-			std::process::exit(2);
+	match Verb {
+		Some(Enum::Publish { Store, Element, Kind, At, Variant }) => {
+			Publish(&Args!("publish", Store, Element, Kind, At, Variant));
 		},
 
-		None => Usage(),
+		Some(Enum::Ask { Store }) => Ask(&Args!("ask", Store)),
+
+		Some(Enum::Poll { Store, Need }) => {
+			let mut Arguments = Args!("poll", Store);
+
+			Arguments.extend(Need);
+
+			Poll(&Arguments);
+		},
+
+		Some(Enum::Services { Store }) => Services(&Args!("services", Store)),
+
+		Some(Enum::Channels { Store, Filter }) => {
+			let mut Arguments = Args!("channels", Store);
+
+			if let Some(Filter) = Filter {
+				Arguments.push(Filter);
+			}
+
+			Channels(&Arguments);
+		},
+
+		Some(Enum::Changes { Store }) => Changes(&Args!("changes", Store)),
+
+		Some(Enum::Machines { Store }) => Machines(&Args!("machines", Store)),
+
+		Some(Enum::Plans { Store }) => Plans(&Args!("plans", Store)),
+
+		Some(Enum::PlanShow { Store, Id }) => {
+			Plan_Show(&Args!("plan-show", Store, Id))
+		},
+
+		Some(Enum::Hosts { Store }) => Hosts(&Args!("hosts", Store)),
+
+		Some(Enum::Consumers { Store, Context }) => {
+			let mut Arguments = Args!("consumers", Store);
+
+			if let Some(Context) = Context {
+				Arguments.push(Context);
+			}
+
+			Consumers(&Arguments);
+		},
+
+		Some(Enum::Consumer { Store, Service }) => {
+			Consumer_Show(&Args!("consumer", Store, Service))
+		},
+
+		Some(Enum::Surface { Store }) => Surface(&Args!("surface", Store)),
+
+		Some(Enum::Reach { Store, Filter }) => {
+			let mut Arguments = Args!("reach", Store);
+
+			if let Some(Filter) = Filter {
+				Arguments.push(Filter);
+			}
+
+			Reach(&Arguments);
+		},
+
+		Some(Enum::Steps { Store, Procedure }) => {
+			let mut Arguments = Args!("steps", Store);
+
+			if let Some(Procedure) = Procedure {
+				Arguments.push(Procedure);
+			}
+
+			Steps(&Arguments);
+		},
+
+		Some(Enum::Schema { Store, Filter }) => {
+			let mut Arguments = Args!("schema", Store);
+
+			if let Some(Filter) = Filter {
+				Arguments.push(Filter);
+			}
+
+			Schema_Show(&Arguments);
+		},
+
+		Some(Enum::Boundary { Store, Filter }) => {
+			let mut Arguments = Args!("boundary", Store);
+
+			if let Some(Filter) = Filter {
+				Arguments.push(Filter);
+			}
+
+			Boundary_Show(&Arguments);
+		},
+
+		Some(Enum::Host { Store, Id }) => Host(&Args!("host", Store, Id)),
+
+		Some(Enum::Routes { Store }) => Routes(&Args!("routes", Store)),
+
+		Some(Enum::Rails { Store }) => Rails(&Args!("rails", Store)),
+
+		Some(Enum::Project { Store, Element, Dir }) => {
+			Project(&Args!("project", Store, Element, Dir))
+		},
+
+		Some(Enum::Select { Store, Composition }) => {
+			Select(&Args!("select", Store, Composition))
+		},
+
+		Some(Enum::Defaults { Store }) => Defaults(&Args!("defaults", Store)),
+
+		Some(Enum::Subscriptions { Store }) => {
+			Subscriptions(&Args!("subscriptions", Store))
+		},
+
+		Some(Enum::Touches { Store }) => Touches(&Args!("touches", Store)),
+
+		Some(Enum::Manifests { Store }) => {
+			Manifests(&Args!("manifests", Store))
+		},
+
+		Some(Enum::Composition { Store, Id, Out }) => {
+			let mut Arguments = Args!("composition", Store, Id);
+
+			if let Some(Out) = Out {
+				Arguments.push(Out);
+			}
+
+			Composition(&Arguments);
+		},
+
+		Some(Enum::Verify { Store, Composition, Binary }) => {
+			Verify(&Args!("verify", Store, Composition, Binary))
+		},
+
+		Some(Enum::Keys { Store, Family }) => {
+			let mut Arguments = Args!("keys", Store);
+
+			if let Some(Family) = Family {
+				Arguments.push(Family);
+			}
+
+			Key(&Arguments);
+		},
+
+		Some(Enum::Checks { Store }) => Checks(&Args!("checks", Store)),
+
+		Some(Enum::Reducers { Store }) => Reducers(&Args!("reducers", Store)),
+
+		Some(Enum::Freeze { Store }) => Freeze(&Args!("freeze", Store)),
+
+		Some(Enum::Concepts { Store }) => Concepts(&Args!("concepts", Store)),
+
+		Some(Enum::Fanout { Store }) => Fanout(&Args!("fanout", Store)),
+
+		Some(Enum::Columns { Store, Table }) => {
+			let mut Arguments = Args!("columns", Store);
+
+			if let Some(Table) = Table {
+				Arguments.push(Table);
+			}
+
+			Columns(&Arguments);
+		},
+
+		Some(Enum::Listeners { Store, After }) => {
+			let mut Arguments = Args!("listeners", Store);
+
+			if let Some(After) = After {
+				Arguments.push(After.to_string());
+			}
+
+			Listeners(&Arguments);
+		},
+
+		Some(Enum::Refresh { Store, View }) => {
+			Refresh(&Args!("refresh", Store, View))
+		},
+
+		Some(Enum::Migrate { Store, Projection, Declared, Change }) => {
+			Migrate(&Args!("migrate", Store, Projection, Declared, Change))
+		},
+
+		Some(Enum::Check { Store }) => Check(&Args!("check", Store)),
+
+		Some(Enum::Eval { Store, Key }) => Eval(&Args!("eval", Store, Key)),
+
+		Some(Enum::Route { Store }) => Route(&Args!("route", Store)),
+
+		Some(Enum::Plan { Store, Id, File, Revision, Derivation }) => {
+			Plan(&Args!("plan", Store, Id, File, Revision, Derivation))
+		},
+
+		Some(Enum::Machine { Store }) => Machine(&Args!("machine", Store)),
+
+		Some(Enum::Advance { Store, Machine, From, Event }) => {
+			Advance(&Args!("advance", Store, Machine, From, Event))
+		},
+
+		Some(Enum::Change {
+			Store,
+			Path,
+			Before,
+			After,
+			Predicate,
+			Gate,
+			Verdict,
+			At,
+		}) => {
+			Change(&Args!(
+				"change", Store, Path, Before, After, Predicate, Gate, Verdict,
+				At
+			))
+		},
+
+		Some(Enum::Land {
+			Store,
+			Root,
+			Path,
+			Before,
+			Predicate,
+			Gate,
+			Verdict,
+			At,
+		}) => {
+			Land(&Args!(
+				"land", Store, Root, Path, Before, Predicate, Gate, Verdict, At
+			))
+		},
+
+		Some(Enum::Normalise { Store }) => {
+			Normalise(&Args!("normalise", Store))
+		},
+
+		None => {
+			return Err(String::from(
+				"store needs a verb; run `store --help` for the list",
+			));
+		},
 	}
+
+	Ok(())
 }
 
 fn Usage() -> ! {
@@ -258,7 +386,7 @@ fn Publish(Arguments:&[String]) {
 
 	let Variant = Arguments.get(5).map(|Each| Each.as_str()).unwrap_or("");
 
-	match Store::Publish::Fn(
+	match crate::Publish::Fn(
 		std::path::Path::new(Store),
 		Element,
 		Kind,
@@ -305,10 +433,10 @@ fn Poll(Arguments:&[String]) {
 
 	// `Need` borrows its strings, so the parsed arguments are used directly -
 	// no leaked allocation for a CLI that lives for milliseconds.
-	let Needs:Vec<Store::Poll::Need<'_>> = Parsed
+	let Needs:Vec<crate::Poll::Need<'_>> = Parsed
 		.iter()
 		.map(|(From, Kind, Variant)| {
-			Store::Poll::Need {
+			crate::Poll::Need {
 				From:From.as_str(),
 
 				Kind:Kind.as_str(),
@@ -318,7 +446,7 @@ fn Poll(Arguments:&[String]) {
 		})
 		.collect();
 
-	match Store::Poll::Fn(std::path::Path::new(Store), &Needs) {
+	match crate::Poll::Fn(std::path::Path::new(Store), &Needs) {
 		Ok(Readiness) => {
 			if Readiness.Ready {
 				println!(
@@ -345,7 +473,7 @@ fn Changes(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Change::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Change::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
 			println!("{} change(s)", Rows.len());
 
@@ -370,7 +498,7 @@ fn Change(Arguments:&[String]) {
 		Usage();
 	}
 
-	let One = Store::Change::Type {
+	let One = crate::Change::Type {
 		After:Arguments[4].clone(),
 
 		At:Arguments[8].clone(),
@@ -386,7 +514,7 @@ fn Change(Arguments:&[String]) {
 		Verdict:Arguments[7].clone(),
 	};
 
-	match Store::Change::Write(std::path::Path::new(&Arguments[1]), &[One]) {
+	match crate::Change::Write(std::path::Path::new(&Arguments[1]), &[One]) {
 		Ok(Count) => println!("change\t{Count} record(s) written"),
 
 		Err(Why) => {
@@ -402,7 +530,7 @@ fn Land(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Change::Landed(
+	match crate::Change::Landed(
 		std::path::Path::new(&Arguments[1]),
 		std::path::Path::new(&Arguments[2]),
 		&Arguments[3],
@@ -425,7 +553,7 @@ fn Normalise(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Change::Normalise(std::path::Path::new(&Arguments[1])) {
+	match crate::Change::Normalise(std::path::Path::new(&Arguments[1])) {
 		Ok(Count) => println!("normalise\t{Count} change record(s) rewritten"),
 
 		Err(Why) => {
@@ -443,7 +571,7 @@ fn Composition(Arguments:&[String]) {
 	let Store = std::path::Path::new(&Arguments[1]);
 
 	let Compositions =
-		S!(Take_Ok(Store::Composition::Read(Store), Each, Why, {
+		S!(Take_Ok(crate::Composition::Read(Store), Each, Why, {
 			Connective::Fatal!("store: {Why}", 1);
 		}));
 
@@ -458,10 +586,10 @@ fn Composition(Arguments:&[String]) {
 		},
 	};
 
-	let Capabilities = S!(Store::Capability::Read(Store) |> Default);
+	let Capabilities = S!(crate::Capability::Read(Store) |> Default);
 
 	let Text = S!(Take_Ok(
-		Store::Emit::Composition_Crate(Active, &Capabilities),
+		crate::Emit::Composition_Crate(Active, &Capabilities),
 		Each,
 		Why,
 		{
@@ -489,7 +617,7 @@ fn Composition(Arguments:&[String]) {
 	println!(
 		"composition\t{}\t{}\tchanged {}",
 		Active.Id,
-		Store::Model::Digest_Of(&Text),
+		crate::Model::Digest_Of(&Text),
 		Changed
 	);
 }
@@ -504,7 +632,7 @@ fn Project(Arguments:&[String]) {
 
 	let Dir = std::path::Path::new(&Arguments[3]);
 
-	match Store::Projector::Fn(Store, &Arguments[2], Dir) {
+	match crate::Projector::Fn(Store, &Arguments[2], Dir) {
 		Ok(Files) => {
 			for At in Files {
 				println!("project\tprojected {}", At.display());
@@ -524,7 +652,7 @@ fn Rails(Arguments:&[String]) {
 
 	let Store = std::path::Path::new(&Arguments[1]);
 
-	let Active = match Store::Selection::Active(Store) {
+	let Active = match crate::Selection::Active(Store) {
 		Ok(Each) => Each.Composition,
 
 		Err(Why) => {
@@ -532,15 +660,15 @@ fn Rails(Arguments:&[String]) {
 		},
 	};
 
-	let Capabilities = S!(Store::Capability::Read(Store) |> Default);
+	let Capabilities = S!(crate::Capability::Read(Store) |> Default);
 
-	let Compositions = S!(Store::Composition::Read(Store) |> Default);
+	let Compositions = S!(crate::Composition::Read(Store) |> Default);
 
-	let Routes = S!(Store::Route::Read(Store) |> Default);
+	let Routes = S!(crate::Route::Read(Store) |> Default);
 
-	let Existing = S!(Store::Rail::Read(Store) |> Default);
+	let Existing = S!(crate::Rail::Read(Store) |> Default);
 
-	let (Rows, Touches) = match Store::Rail::Reduce(
+	let (Rows, Touches) = match crate::Rail::Reduce(
 		&Capabilities,
 		&Compositions,
 		&Routes,
@@ -554,11 +682,11 @@ fn Rails(Arguments:&[String]) {
 		},
 	};
 
-	if let Err(Why) = Store::Rail::Write(Store, &Rows) {
+	if let Err(Why) = crate::Rail::Write(Store, &Rows) {
 		Connective::Fatal!("store: {Why}", 1);
 	}
 
-	if let Err(Why) = Store::Rail::Write_Touches(Store, &Touches) {
+	if let Err(Why) = crate::Rail::Write_Touches(Store, &Touches) {
 		Connective::Fatal!("store: {Why}", 1);
 	}
 
@@ -586,11 +714,11 @@ fn Defaults(Arguments:&[String]) {
 
 	macro_rules! Seed {
 		($Module:ident) => {
-			if Store::$Module::Read(Path)
+			if crate::$Module::Read(Path)
 				.map(|Rows| Rows.is_empty())
 				.unwrap_or(false)
 			{
-				match Store::$Module::Write(Path, &Store::$Module::Defaults()) {
+				match crate::$Module::Write(Path, &crate::$Module::Defaults()) {
 					Ok(Count) => {
 						println!(
 							"seed	{}	{} row(s)",
@@ -625,7 +753,7 @@ fn Defaults(Arguments:&[String]) {
 	Seed!(Placement);
 	Seed!(Port);
 
-	let _ = Store::Reducer::Run(Path, "Key::Collect");
+	let _ = crate::Reducer::Run(Path, "Key::Collect");
 
 	println!("defaults	seeded");
 }
@@ -638,7 +766,7 @@ fn Select(Arguments:&[String]) {
 
 	let Store = std::path::Path::new(&Arguments[1]);
 
-	let Compositions = S!(Store::Composition::Read(Store) |> Default);
+	let Compositions = S!(crate::Composition::Read(Store) |> Default);
 
 	if !Compositions.iter().any(|Each| Each.Id == Arguments[2]) {
 		eprintln!("store: composition `{}` is absent", Arguments[2]);
@@ -646,10 +774,10 @@ fn Select(Arguments:&[String]) {
 		std::process::exit(1);
 	}
 
-	let mut Rows = S!(Store::Selection::Read(Store) |> Default);
+	let mut Rows = S!(crate::Selection::Read(Store) |> Default);
 
 	if Rows.is_empty() {
-		Rows = Store::Selection::Defaults();
+		Rows = crate::Selection::Defaults();
 	}
 
 	for Each in Rows.iter_mut() {
@@ -658,17 +786,17 @@ fn Select(Arguments:&[String]) {
 		}
 	}
 
-	if let Err(Why) = Store::Selection::Write(Store, &Rows) {
+	if let Err(Why) = crate::Selection::Write(Store, &Rows) {
 		Connective::Fatal!("store: {Why}", 1);
 	}
 
-	let Capabilities = S!(Store::Capability::Read(Store) |> Default);
+	let Capabilities = S!(crate::Capability::Read(Store) |> Default);
 
-	let Routes = S!(Store::Route::Read(Store) |> Default);
+	let Routes = S!(crate::Route::Read(Store) |> Default);
 
-	let Existing = S!(Store::Rail::Read(Store) |> Default);
+	let Existing = S!(crate::Rail::Read(Store) |> Default);
 
-	let (Rails, Touches) = match Store::Rail::Reduce(
+	let (Rails, Touches) = match crate::Rail::Reduce(
 		&Capabilities,
 		&Compositions,
 		&Routes,
@@ -682,9 +810,9 @@ fn Select(Arguments:&[String]) {
 		},
 	};
 
-	let _ = Store::Rail::Write(Store, &Rails);
+	let _ = crate::Rail::Write(Store, &Rails);
 
-	let _ = Store::Rail::Write_Touches(Store, &Touches);
+	let _ = crate::Rail::Write_Touches(Store, &Touches);
 
 	println!(
 		"select\t{} · {} rail(s), {} touch(es)",
@@ -699,7 +827,7 @@ fn Subscriptions(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Subscription::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Subscription::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
 			println!("{} subscription(s)", Rows.len());
 
@@ -722,7 +850,7 @@ fn Touches(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Rail::Read_Touches(std::path::Path::new(&Arguments[1])) {
+	match crate::Rail::Read_Touches(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
 			println!("{} touch(es)", Rows.len());
 
@@ -745,7 +873,7 @@ fn Manifests(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Manifest::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Manifest::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
 			println!("{} manifest(s)", Rows.len());
 
@@ -771,7 +899,7 @@ fn Eval(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Eval::Fn(std::path::Path::new(&Arguments[1]), &Arguments[2]) {
+	match crate::Eval::Fn(std::path::Path::new(&Arguments[1]), &Arguments[2]) {
 		Ok(Text) => println!("{Text}"),
 
 		Err(Why) => {
@@ -787,7 +915,7 @@ fn Check(Arguments:&[String]) {
 	}
 
 	let Diagnostics = S!(Take_Ok(
-		Store::Check::Run(std::path::Path::new(&Arguments[1])),
+		crate::Check::Run(std::path::Path::new(&Arguments[1])),
 		Each,
 		Why,
 		{
@@ -818,24 +946,24 @@ fn Checks(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Check::Write(
+	match crate::Check::Write(
 		std::path::Path::new(&Arguments[1]),
-		&Store::Check::Defaults(),
+		&crate::Check::Defaults(),
 	) {
 		Ok(Count) => {
-			let Terminals = Store::Terminal::Write(
+			let Terminals = crate::Terminal::Write(
 				std::path::Path::new(&Arguments[1]),
-				&Store::Terminal::Defaults(),
+				&crate::Terminal::Defaults(),
 			)
 			.unwrap_or(0);
 
-			let Connections = Store::Connection::Write(
+			let Connections = crate::Connection::Write(
 				std::path::Path::new(&Arguments[1]),
-				&Store::Connection::Defaults(),
+				&crate::Connection::Defaults(),
 			)
 			.unwrap_or(0);
 
-			let _ = Store::Reducer::Run(
+			let _ = crate::Reducer::Run(
 				std::path::Path::new(&Arguments[1]),
 				"Connection::Derive",
 			);
@@ -846,13 +974,13 @@ fn Checks(Arguments:&[String]) {
 				"Index::Derive",
 				"Listener::Derive",
 			] {
-				let _ = Store::Reducer::Run(
+				let _ = crate::Reducer::Run(
 					std::path::Path::new(&Arguments[1]),
 					Derive,
 				);
 			}
 
-			let Keys = Store::Reducer::Run(
+			let Keys = crate::Reducer::Run(
 				std::path::Path::new(&Arguments[1]),
 				"Key::Collect",
 			)
@@ -875,9 +1003,9 @@ fn Reducers(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Reducer::Write(
+	match crate::Reducer::Write(
 		std::path::Path::new(&Arguments[1]),
-		&Store::Reducer::Defaults(),
+		&crate::Reducer::Defaults(),
 	) {
 		Ok(Count) => {
 			println!("reducers\t{Count} reducer(s) written");
@@ -897,7 +1025,7 @@ fn Freeze(Arguments:&[String]) {
 	let Store = std::path::Path::new(&Arguments[1]);
 
 	for Id in ["Freeze::Derive", "Lock::Write", "Lock::Verify"] {
-		match Store::Reducer::Run(Store, Id) {
+		match crate::Reducer::Run(Store, Id) {
 			Ok(Text) => {
 				println!("freeze\t{Text}");
 			},
@@ -918,7 +1046,7 @@ fn Concepts(Arguments:&[String]) {
 
 	for Id in ["Concept::Fold", "Concept::Seal", "Lock::Write", "Lock::Verify"]
 	{
-		match Store::Reducer::Run(Store, Id) {
+		match crate::Reducer::Run(Store, Id) {
 			Ok(Text) => {
 				println!("concepts	{Text}");
 			},
@@ -949,7 +1077,7 @@ fn Unwrap<T>(Result:Result<T, String>) -> T {
 }
 
 fn Fanout(Arguments:&[String]) {
-	let Plan = Unwrap(Store::Fanout::Last(Store_Path(Arguments)));
+	let Plan = Unwrap(crate::Fanout::Last(Store_Path(Arguments)));
 
 	println!(
 		"fanout	tables: {}\nfanout	views: {}\nfanout	hooks: {}",
@@ -963,9 +1091,9 @@ fn Columns(Arguments:&[String]) {
 	let Store = Store_Path(Arguments);
 
 	let Rows = match Arguments.get(2) {
-		Some(Table) => Unwrap(Store::Column::Columns(Store, Table)),
+		Some(Table) => Unwrap(crate::Column::Columns(Store, Table)),
 
-		None => Unwrap(Store::Column::Read(Store)),
+		None => Unwrap(crate::Column::Read(Store)),
 	};
 
 	for Each in &Rows {
@@ -990,7 +1118,7 @@ fn Listeners(Arguments:&[String]) {
 	let After:u64 =
 		Arguments.get(2).and_then(|Each| Each.parse().ok()).unwrap_or(0);
 
-	let Rows = Unwrap(Store::Listener::Read(Store));
+	let Rows = Unwrap(crate::Listener::Read(Store));
 
 	for Each in &Rows {
 		println!(
@@ -999,7 +1127,7 @@ fn Listeners(Arguments:&[String]) {
 		);
 	}
 
-	let Batch = Unwrap(Store::Listener::Batch(Store, After));
+	let Batch = Unwrap(crate::Listener::Batch(Store, After));
 
 	for Each in &Batch {
 		println!(
@@ -1019,7 +1147,7 @@ fn Refresh(Arguments:&[String]) {
 	}
 
 	let Snapshot =
-		Unwrap(Store::View::Refresh(Store_Path(Arguments), &Arguments[2]));
+		Unwrap(crate::View::Refresh(Store_Path(Arguments), &Arguments[2]));
 
 	for (Table, Digest) in &Snapshot.Reads {
 		println!("refresh	read {Table} {Digest}");
@@ -1033,7 +1161,7 @@ fn Migrate(Arguments:&[String]) {
 		Usage();
 	}
 
-	let Applied = Unwrap(Store::Migration::Apply(
+	let Applied = Unwrap(crate::Migration::Apply(
 		Store_Path(Arguments),
 		&Arguments[2],
 		&Arguments[3],
@@ -1055,7 +1183,7 @@ fn Key(Arguments:&[String]) {
 	}
 
 	let Rows = S!(Take_Ok(
-		Store::Key::Read(std::path::Path::new(&Arguments[1])),
+		crate::Key::Read(std::path::Path::new(&Arguments[1])),
 		Each,
 		Why,
 		{
@@ -1088,7 +1216,7 @@ fn Verify(Arguments:&[String]) {
 
 	let Store = std::path::Path::new(&Arguments[1]);
 
-	match Store::Verifier::Fn(
+	match crate::Verifier::Fn(
 		Store,
 		&Arguments[2],
 		std::path::Path::new(&Arguments[3]),
@@ -1112,7 +1240,7 @@ fn Routes(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Route::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Route::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
 			println!("{} route(s)", Rows.len());
 
@@ -1139,9 +1267,9 @@ fn Route(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Route::Write(
+	match crate::Route::Write(
 		std::path::Path::new(&Arguments[1]),
-		&Store::Route::Defaults(),
+		&crate::Route::Defaults(),
 	) {
 		Ok(Count) => println!("route\t{Count} record(s) written"),
 
@@ -1160,7 +1288,7 @@ fn Plan_Show(Arguments:&[String]) {
 
 	let Id = &Arguments[2];
 
-	match Store::Plan::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Plan::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
 			match Rows.into_iter().find(|Each| &Each.Id == Id) {
 				Some(Each) => {
@@ -1194,7 +1322,7 @@ fn Plans(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Plan::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Plan::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
 			println!("{} plan(s)", Rows.len());
 
@@ -1221,7 +1349,7 @@ fn Plan(Arguments:&[String]) {
 	let Derivation =
 		Arguments.get(5).map(|Each| Each.as_str()).unwrap_or("ingest");
 
-	match Store::Plan::Ingest(
+	match crate::Plan::Ingest(
 		std::path::Path::new(&Arguments[1]),
 		&Arguments[2],
 		std::path::Path::new(&Arguments[3]),
@@ -1248,13 +1376,13 @@ fn Boundary_Show(Arguments:&[String]) {
 	let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
 	let Rows = S!(Take_Ok(
-		Store::Boundary::Read(Path),
+		crate::Boundary::Read(Path),
 		Rows,
 		Why,
 		Connective::Fatal!("store: {Why}", 1)
 	));
 
-	let Shown:Vec<&Store::Boundary::Type> = Rows
+	let Shown:Vec<&crate::Boundary::Type> = Rows
 		.iter()
 		.filter(|Each| {
 			match Filter {
@@ -1310,13 +1438,13 @@ fn Schema_Show(Arguments:&[String]) {
 	let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
 	let Rows = S!(Take_Ok(
-		Store::Schema::Read(Path),
+		crate::Schema::Read(Path),
 		Rows,
 		Why,
 		Connective::Fatal!("store: {Why}", 1)
 	));
 
-	let Shown:Vec<&Store::Schema::Type> = Rows
+	let Shown:Vec<&crate::Schema::Type> = Rows
 		.iter()
 		.filter(|Each| {
 			match Filter {
@@ -1363,13 +1491,13 @@ fn Steps(Arguments:&[String]) {
 	let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
 	let Rows = S!(Take_Ok(
-		Store::Step::Read(Path),
+		crate::Step::Read(Path),
 		Rows,
 		Why,
 		Connective::Fatal!("store: {Why}", 1)
 	));
 
-	let Shown:Vec<&Store::Step::Type> = Rows
+	let Shown:Vec<&crate::Step::Type> = Rows
 		.iter()
 		.filter(|Each| {
 			match Filter {
@@ -1407,21 +1535,21 @@ fn Reach(Arguments:&[String]) {
 	let Path = std::path::Path::new(&Arguments[1]);
 
 	let Channels = S!(Take_Ok(
-		Store::Channel::Read(Path),
+		crate::Channel::Read(Path),
 		Rows,
 		Why,
 		Connective::Fatal!("store: {Why}", 1)
 	));
 
 	let Services = S!(Take_Ok(
-		Store::Service::Read(Path),
+		crate::Service::Read(Path),
 		Rows,
 		Why,
 		Connective::Fatal!("store: {Why}", 1)
 	));
 
 	let Pairs:Vec<(String, String)> =
-		Store::Channel::Reach(&Channels, &Services)
+		crate::Channel::Reach(&Channels, &Services)
 			.into_iter()
 			.filter(|(Channel, Service)| {
 				match Arguments.get(2) {
@@ -1451,21 +1579,21 @@ fn Surface(Arguments:&[String]) {
 	let Path = std::path::Path::new(&Arguments[1]);
 
 	let Services = S!(Take_Ok(
-		Store::Service::Read(Path),
+		crate::Service::Read(Path),
 		Rows,
 		Why,
 		Connective::Fatal!("store: {Why}", 1)
 	));
 
 	let Consumers = S!(Take_Ok(
-		Store::Consumer::Read(Path),
+		crate::Consumer::Read(Path),
 		Rows,
 		Why,
 		Connective::Fatal!("store: {Why}", 1)
 	));
 
 	let Boundaries = S!(Take_Ok(
-		Store::Boundary::Read(Path),
+		crate::Boundary::Read(Path),
 		Rows,
 		Why,
 		Connective::Fatal!("store: {Why}", 1)
@@ -1477,7 +1605,7 @@ fn Surface(Arguments:&[String]) {
 		.collect();
 
 	let Channels = S!(Take_Ok(
-		Store::Channel::Read(Path),
+		crate::Channel::Read(Path),
 		Rows,
 		Why,
 		Connective::Fatal!("store: {Why}", 1)
@@ -1486,7 +1614,7 @@ fn Surface(Arguments:&[String]) {
 	let Reached:BBTreeMap<String, usize> = {
 		let mut Map:BBTreeMap<String, usize> = BBTreeMap::new();
 
-		for (_, Service) in Store::Channel::Reach(&Channels, &Services) {
+		for (_, Service) in crate::Channel::Reach(&Channels, &Services) {
 			*Map.entry(Service).or_default() += 1;
 		}
 
@@ -1504,7 +1632,7 @@ fn Surface(Arguments:&[String]) {
 			.or_default() += 1;
 	}
 
-	let mut Ranked:Vec<(&Store::Service::Type, usize, usize)> = Services
+	let mut Ranked:Vec<(&crate::Service::Type, usize, usize)> = Services
 		.iter()
 		.filter(|Each| Each.Side == "node")
 		.map(|Each| {
@@ -1562,9 +1690,9 @@ fn Consumer_Show(Arguments:&[String]) {
 
 	let Key = &Arguments[2];
 
-	match Store::Consumer::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Consumer::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
-			let Owned:Vec<&Store::Consumer::Type> =
+			let Owned:Vec<&crate::Consumer::Type> =
 				Rows.iter().filter(|Each| &Each.Service == Key).collect();
 
 			println!("{} consumer(s) of {Key}", Owned.len());
@@ -1587,11 +1715,11 @@ fn Consumers(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Consumer::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Consumer::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
 			let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-			let Rows:Vec<&Store::Consumer::Type> = Rows
+			let Rows:Vec<&crate::Consumer::Type> = Rows
 				.iter()
 				.filter(|Each| {
 					match Filter {
@@ -1659,7 +1787,7 @@ fn Hosts(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Host::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Host::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
 			println!("{} host(s)", Rows.len());
 
@@ -1688,7 +1816,7 @@ fn Host(Arguments:&[String]) {
 
 	let Id = &Arguments[2];
 
-	let Hosts = S!(Take_Ok(Store::Host::Read(Store), Rows, Why, {
+	let Hosts = S!(Take_Ok(crate::Host::Read(Store), Rows, Why, {
 		Connective::Fatal!("store: {Why}", 1);
 	}));
 
@@ -1697,7 +1825,7 @@ fn Host(Arguments:&[String]) {
 			Connective::Fatal!("store: no host `{Id}`", 1);
 		}));
 
-	let Entries = S!(Take_Ok(Store::Host::Entry::Read(Store), Rows, Why, {
+	let Entries = S!(Take_Ok(crate::Host::Entry::Read(Store), Rows, Why, {
 		Connective::Fatal!("store: {Why}", 1);
 	}));
 
@@ -1728,7 +1856,7 @@ fn Machines(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Machine::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Machine::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
 			println!("{} transition(s)", Rows.len());
 
@@ -1740,7 +1868,7 @@ fn Machines(Arguments:&[String]) {
 			Names.dedup();
 
 			for Name in Names {
-				let States = Store::Machine::States(&Rows, &Name);
+				let States = crate::Machine::States(&Rows, &Name);
 
 				println!(
 					"  {Name}: {} state(s), {} transition(s)",
@@ -1761,9 +1889,9 @@ fn Machine(Arguments:&[String]) {
 		Usage();
 	}
 
-	let Rows = Store::Machine::Defaults();
+	let Rows = crate::Machine::Defaults();
 
-	match Store::Machine::Write(std::path::Path::new(&Arguments[1]), &Rows) {
+	match crate::Machine::Write(std::path::Path::new(&Arguments[1]), &Rows) {
 		Ok(Count) => println!("machine\t{Count} transition(s) written"),
 
 		Err(Why) => {
@@ -1779,9 +1907,9 @@ fn Advance(Arguments:&[String]) {
 
 	let Store = std::path::Path::new(&Arguments[1]);
 
-	match Store::Machine::Read(Store) {
+	match crate::Machine::Read(Store) {
 		Ok(Rows) => {
-			match Store::Machine::Advance(
+			match crate::Machine::Advance(
 				&Rows,
 				&Arguments[2],
 				&Arguments[3],
@@ -1811,11 +1939,11 @@ fn Channels(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Channel::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Channel::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
 			let Filter = Arguments.get(2).map(|Each| Each.as_str());
 
-			let Shown:Vec<&Store::Channel::Type> = Rows
+			let Shown:Vec<&crate::Channel::Type> = Rows
 				.iter()
 				.filter(|Each| {
 					match Filter {
@@ -1854,7 +1982,7 @@ fn Services(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Service::Read(std::path::Path::new(&Arguments[1])) {
+	match crate::Service::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(mut Rows) => {
 			Rows.sort_by(|A, B| {
 				B.Dependents.cmp(&A.Dependents).then(A.Id.cmp(&B.Id))
@@ -1881,7 +2009,7 @@ fn Ask(Arguments:&[String]) {
 		Usage();
 	}
 
-	match Store::Ask::Fn(std::path::Path::new(&Arguments[1])) {
+	match crate::Ask::Fn(std::path::Path::new(&Arguments[1])) {
 		Ok(Artefacts) => {
 			println!("{} artefact(s) published", Artefacts.len());
 
