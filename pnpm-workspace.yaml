@@ -20,6 +20,9 @@ onlyBuiltDependencies:
     - sharp
     - workerd
 
+linkWorkspacePackages: deep
+preferWorkspacePackages: true
+
 allowBuilds:
     "@parcel/watcher": true
     "@swc/core": true
