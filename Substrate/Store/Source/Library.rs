@@ -50,6 +50,8 @@ pub mod Change;
 
 pub mod Channel;
 
+pub mod Discard;
+
 pub mod Command;
 
 pub mod Condition;

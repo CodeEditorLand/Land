@@ -103,6 +103,10 @@ name = "IPCDispatch"
 path = "Test/IPCDispatch.rs"
 
 [[test]]
+name = "Discard"
+path = "Test/Discard.rs"
+
+[[test]]
 name = "Query"
 path = "Test/Query.rs"
 required-features = ["Query"]
