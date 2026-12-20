@@ -13,6 +13,7 @@ edition = "2024"
 Hosted = { path = "../../Substrate/Hosted" }
 
 bbtree = { path = "../../Dependency/Development/Dependency/bbtree/bbtree" }
+clap = { version = "4", features = ["derive"] }
 topcoat = { version = "0.12.1" }
 topcoat-asset = { version = "0.12.1" }
 tokio = { version = "1" }
@@ -35,6 +36,7 @@ path = "Source/Bundle.rs"
 
 [dependencies]
 bbtree = { workspace = true }
+clap = { workspace = true }
 topcoat = { workspace = true }
 # The bundler is a library behind this feature, not a binary, so the crate
 # carries it to give the image a reproducible way to write its own bundle.

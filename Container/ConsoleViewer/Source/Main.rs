@@ -43,6 +43,9 @@
 
 use std::sync::OnceLock;
 
+#[path = "CLI/Viewer.rs"]
+mod CLI;
+
 use bbtree::BBTreeMap;
 use serde_json::Value;
 use tokio::sync::broadcast;
@@ -1541,6 +1544,14 @@ struct Query {
 /// Starts the Topcoat server with the discovered router and asset bundle.
 #[tokio::main]
 async fn main() {
+	let Parsed = <CLI::Root::Struct as clap::Parser>::parse();
+
+	if let Err(Cause) = CLI::Run::Fn(Parsed.Verb) {
+		eprintln!("Error: {}", Cause);
+
+		std::process::exit(1);
+	}
+
 	let Router = module_router!()
 		.discover()
 		.assets(AssetBundle::load().expect("asset bundle"))

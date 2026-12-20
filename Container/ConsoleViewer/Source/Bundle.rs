@@ -40,43 +40,19 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::{env, fs, path::PathBuf};
+use clap::Parser;
+
+#[path = "CLI/Bundle.rs"]
+mod CLI;
 
 fn main() {
-	let Arguments:Vec<String> = env::args().skip(1).collect();
+	let Parsed = CLI::Root::Struct::parse();
 
-	let (Binary, Out) = match Arguments.as_slice() {
-		[Binary, Out] => (PathBuf::from(Binary), PathBuf::from(Out)),
-
-		_ => {
-			eprintln!("usage: Bundle <binary> <assets dir>");
-
-			std::process::exit(2);
-		},
-	};
-
-	let Bytes = match fs::read(&Binary) {
-		Ok(Bytes) => Bytes,
+	match CLI::Run::Fn(Parsed.Verb) {
+		Ok(()) => {},
 
 		Err(Cause) => {
-			eprintln!("Bundle: {}: {Cause}", Binary.display());
-
-			std::process::exit(1);
-		},
-	};
-
-	let Config =
-		topcoat_asset::BundlerConfig::new().cache_dir(Out.join(".cache"));
-
-	let Bundler = topcoat_asset::Bundler::new(&Config);
-
-	match Bundler.bundle(&Bytes, &Out) {
-		Ok(()) => {
-			println!("Bundle: {} -> {}", Binary.display(), Out.display());
-		},
-
-		Err(Cause) => {
-			eprintln!("Bundle: {Cause}");
+			eprintln!("Error: {}", Cause);
 
 			std::process::exit(1);
 		},
