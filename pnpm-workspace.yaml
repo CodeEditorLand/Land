@@ -10,10 +10,6 @@ packages:
 
     - "!**/Target/**"
 
-preferWorkspacePackages: true
-
-linkWorkspacePackages: deep
-
 onlyBuiltDependencies:
     - "@parcel/watcher"
     - "@swc/core"
@@ -23,8 +19,6 @@ onlyBuiltDependencies:
     - protobufjs
     - sharp
     - workerd
-
-minimumReleaseAge: 0
 
 allowBuilds:
     "@parcel/watcher": true
@@ -52,5 +46,3 @@ allowBuilds:
     sharp: true
     utf-8-validate: true
     workerd: true
-
-nodeLinker: isolated

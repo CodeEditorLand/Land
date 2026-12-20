@@ -1,13 +1,12 @@
 # Workflow Example #10: Running Extension Tests
 
-> [!IMPORTANT]
-> **Current architecture (supersedes the details below).** Where this document
-> and the source disagree, the source wins.
+> [!IMPORTANT] **Current architecture (supersedes the details below).** Where
+> this document and the source disagree, the source wins.
 >
 > - **16 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Grove`,
 >   `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`, `Water`,
->   `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the compiled
->   VS Code tree.
+>   `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the compiled VS
+>   Code tree.
 > - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
 >   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
 >   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
@@ -27,7 +26,6 @@
 >   `PostHog*` variables or mentions below are historical and inert.
 > - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
 >   `Maintain Build --Variant <name>`.
-
 
 **Goal:**
 
