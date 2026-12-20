@@ -291,11 +291,17 @@ fn Plain(Text:&str) -> String {
 				}
 			},
 
-			'<' => Out.Text("&lt;"),
+			'<' => {
+				Out.Text("&lt");
+			},
 
-			'|' => Out.Text("\\|"),
+			'|' => {
+				Out.Text("\\|");
+			},
 
-			'\\' => Out.Text("\\\\"),
+			'\\' => {
+				Out.Text("\\\\");
+			},
 
 			'*' | '`' | '~' => {
 				Out.Char('\\');
@@ -303,7 +309,9 @@ fn Plain(Text:&str) -> String {
 				Out.Char(Each);
 			},
 
-			_ => Out.Char(Each),
+			_ => {
+				Out.Char(Each);
+			},
 		}
 	}
 

@@ -53,13 +53,13 @@ pub fn Capitalise(Text:&str) -> String {
 
 /// Splits on `-`/`_` and capitalises each part.
 pub fn Pascal(Text:&str) -> String {
-	let mut Out = String::new();
+	let mut Out = Hosted::Text::Builder::New();
 
 	for Part in Text.split(['-', '_']) {
-		Out.push_str(&Capitalise(Part));
+		Out.Text(&Capitalise(Part));
 	}
 
-	Out
+	Out.Finish()
 }
 
 /// True when two tokens are equal or differ only by a plural suffix.

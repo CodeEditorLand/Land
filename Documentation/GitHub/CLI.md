@@ -203,6 +203,16 @@ authority; the README is updated in the same change as the parser.
 
 ---
 
+## Tests 🧪
+
+Every binary's checks live as Rust tests under `Test/` (one `[[test]]` entry
+per suite). There is no ad-hoc shell test or benchmark script in an Element:
+a `run_tests.sh` or `Bench.sh` beside a binary duplicates `cargo test` and
+drifts from the parser. A CLI check is a parse test (`try_parse_from`) or a
+dispatch probe, run by `cargo test`.
+
+---
+
 ## Migration Checklist ✅
 
 For each binary, in order:
@@ -229,8 +239,8 @@ it has today and the work it needs. `Maintain` is the reference.
 
 | Binary | Location | Shape today | Work |
 | --- | --- | --- | --- |
-| `Maintain` | `Element/Maintain` | Reference: `CLI/Root`, `CLI/Verb` (62 PascalCase verbs), `CLI/Run`, `CLI/Version`, exhaustive dispatch | Conformant; README examples moved to the positional operation spelling |
-| `Rest` | `Element/Rest` | **Migrated (pilot)**: `CLI/Root`, `CLI/Verb` (10 PascalCase verbs), `CLI/Run` (exhaustive, async), `CLI/Version`; `CLI/Run/*` holds the verb bodies; bare invocation runs `Walk` | Conformant; `run_tests.sh`, `prepublishOnly.sh` and README updated |
+| `Maintain` | `Element/Maintain` | Reference: `CLI/Root`, `CLI/Verb` (62 PascalCase verbs), `CLI/Run`, `CLI/Version`, exhaustive dispatch; `Policy` takes no flags and prints the compiled policy | Conformant; README examples moved to the positional operation spelling; `Policy.json` loading and the `Policy Schema` operation removed (`Policy::Defaults::Fn` replaces `Policy::Load::Fn`) |
+| `Rest` | `Element/Rest` | **Migrated (pilot)**: `CLI/Root`, `CLI/Verb` (10 PascalCase verbs), `CLI/Run` (exhaustive, async), `CLI/Version`; `CLI/Run/*` holds the verb bodies; bare invocation runs `Walk` | Conformant; `prepublishOnly.sh` and README updated; `run_tests.sh` and `Bench.sh` removed (`Test/*.rs` is the test surface) |
 | `Air` | `Element/Air` | Hand-rolled parser (`CLI/CLIParser.rs`), lowercase commands with nested `config`/`debug`, custom help strings | Derive tree, PascalCase verbs and flags, flattened operations, clap help |
 | `Water` | `Element/Water` | **Migrated**: `CLI/Root`, `CLI/Verb` (21 PascalCase verbs), `CLI/Run` (exhaustive, `Result<(), String>`), `CLI/Version`; `CLI/Run/{Drain,VSCode}.rs` hold the two helpers; all paths and options are named flags | Conformant; README, Mountain comments and `Test/CLI.rs` updated |
 | `Water` `Extension` | `Element/Water/Extension` | Hand-rolled positional `<water-dir> <out-dir> [schema.json] [--policy]` | Derive tree, named flags |

@@ -81,14 +81,17 @@ fn a_cycle_is_refused_by_path() {
 
 #[test]
 fn a_fold_deeper_than_64_is_refused() {
-	let mut Source =
-		String::from("atom Key(Key) = quote { #Input.get(#Key) };\n");
+	let mut Source = Hosted::Text::Builder::New();
+
+	Source.Line("atom Key(Key) = quote { #Input.get(#Key) };");
 
 	for Index in 0..80 {
-		Source.push_str(&format!("shape S{Index}(X) = X |> S{};\n", Index + 1));
+		Source.Line(&format!("shape S{Index}(X) = X |> S{};", Index + 1));
 	}
 
-	Source.push_str("shape S80(X) = X |> Key(\"k\");\n");
+	Source.Line("shape S80(X) = X |> Key(\"k\");");
+
+	let Source = Source.Finish();
 
 	let Why = Fold(&Source, "S0").expect_err("refused");
 

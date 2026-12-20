@@ -164,12 +164,12 @@ pub fn Prewarm_Text(
 		}
 
 		fn Expand(Value:&str, Depth:u8) -> String {
-			let mut Out = String::with_capacity(Value.len());
+			let mut Out = Hosted::Text::Builder::New();
 
 			let mut Rest = Value;
 
 			while let Some(At) = Rest.find('$') {
-				Out.push_str(&Rest[..At]);
+				Out.Text(&Rest[..At]);
 
 				let After = &Rest[At + 1..];
 
@@ -193,7 +193,7 @@ pub fn Prewarm_Text(
 				};
 
 				if Name.is_empty() {
-					Out.push('$');
+					Out.Char('$');
 
 					Rest = After;
 
@@ -201,21 +201,21 @@ pub fn Prewarm_Text(
 				}
 
 				match Resolve_Depth(&Name, Depth + 1) {
-					Some(Resolved) => Out.push_str(&Resolved),
+					Some(Resolved) => Out.Text(&Resolved),
 
 					None => {
-						Out.push('$');
+						Out.Char('$');
 
-						Out.push_str(&Name);
+						Out.Text(&Name);
 					},
 				}
 
 				Rest = Next;
 			}
 
-			Out.push_str(Rest);
+			Out.Text(Rest);
 
-			Out
+			Out.Finish()
 		}
 
 		pub fn Tiers() -> impl Iterator<Item = (&'static str, &'static str)> {

@@ -15,21 +15,23 @@ use crate::Piece::Piece;
 
 /// Render a piece slice to text.
 pub fn Text(Pieces:&[Piece]) -> String {
-	let mut Output = String::new();
+	let mut Output = Hosted::Text::Builder::New();
 
 	for Each in Pieces {
 		match Each {
-			Piece::Leaf(Leaf) => Output.push_str(&Leaf.Text),
+			Piece::Leaf(Leaf) => {
+				Output.Text(&Leaf.Text);
+			},
 
 			Piece::Group(Group) => {
-				Output.push_str(Group.Delimiter.Open());
+				Output.Text(Group.Delimiter.Open());
 
-				Output.push_str(&Text(&Group.Pieces));
+				Output.Text(&Text(&Group.Pieces));
 
-				Output.push_str(Group.Delimiter.Close());
+				Output.Text(Group.Delimiter.Close());
 			},
 		}
 	}
 
-	Output
+	Output.Finish()
 }
