@@ -13,3 +13,15 @@ path = "Source/Library.rs"
 [[test]]
 name = "Path"
 path = "Test/Path.rs"
+
+[[test]]
+name = "Cell"
+path = "Test/Cell.rs"
+
+[[test]]
+name = "Query"
+path = "Test/Query.rs"
+
+[[test]]
+name = "Reflow"
+path = "Test/Reflow.rs"

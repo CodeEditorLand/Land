@@ -18,3 +18,19 @@ Hosted = { workspace = true }
 [[test]]
 name = "Token"
 path = "Test/Token.rs"
+
+[[test]]
+name = "Piece"
+path = "Test/Piece.rs"
+
+[[test]]
+name = "Block"
+path = "Test/Block.rs"
+
+[[test]]
+name = "Folder"
+path = "Test/Folder.rs"
+
+[[test]]
+name = "Table"
+path = "Test/Table.rs"
