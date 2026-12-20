@@ -34,6 +34,7 @@
 	"files.associations": {
 		"**/Source/Template/**/*.md": "markdown",
 		"**/Source/Template/**/*.npmrc": "properties",
+		"**/Source/Template/**/*.template": "jsonc",
 		"**/Source/Template/**/*.toml": "toml",
 		"**/Workflow/*.yaml": "github-actions-workflow",
 		"**/Workflow/*.yml": "github-actions-workflow",
