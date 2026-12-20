@@ -1239,7 +1239,7 @@ async fn Render_Main(
 				<div class="flex flex-col gap-gutter-xs">
 					<span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">"SPANS CAPTURED"</span>
 					<span class="font-headline text-headline-lg text-light-on-surface tabular-nums">(TotalSpans)</span>
-					<span class="font-mono text-mono-sm text-light-on-surface-variant">(format!("ROOT {} \ STORE {} \ REST {} ·········", RootCount, StoreSpans, RestSpans))</span>
+					<span class="font-mono text-mono-sm text-light-on-surface-variant">(format!("ROOT {} \\ STORE {} \\ REST {} ·········", RootCount, StoreSpans, RestSpans))</span>
 				</div>
 				<div class="flex flex-col gap-gutter-xs">
 					<span class="font-mono text-mono-sm text-light-on-surface-variant uppercase">"MEAN DURATION"</span>
@@ -1250,7 +1250,7 @@ async fn Render_Main(
 			<section aria-label="Live Console stream" class="flex flex-col gap-gutter-sm">
 				<div class="flex items-center justify-between">
 					<h2 class="font-headline text-headline-md text-light-on-surface uppercase">"Live Console Stream"</h2>
-					<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">"TAIL -F \ " (TotalCommands) " COMMAND(S)"</span>
+					<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">"TAIL -F \\ " (TotalCommands) " COMMAND(S)"</span>
 				</div>
 				<div class="border-2 border-light-on-surface bg-light-surface p-gutter-lg flex flex-col gap-gutter-xs font-mono text-mono-md">
 					if StreamEmpty {
@@ -1295,7 +1295,7 @@ async fn Stream_Row_View(cx:&Cx, Row:StreamEntry) -> Result<impl View> {
 	Ok(view! {
 		<div class=(class!("flex items-baseline justify-between gap-gutter-md", "bg-light-on-surface text-light-surface px-gutter-xs" if Row.Error))>
 			<span class=(class!("font-mono text-mono-md", "text-light-on-surface" if !Row.Error))>
-				<a href=(&Row.Href) class="text-light-on-surface-variant hover:underline">(&Row.Time) " \ " (&Row.Short) " "</a>
+				<a href=(&Row.Href) class="text-light-on-surface-variant hover:underline">(&Row.Time) " \\ " (&Row.Short) " "</a>
 				"land> " (&Row.Command) " " (&Row.Args)
 			</span>
 			<span class=(class!("font-mono text-mono-sm tabular-nums shrink-0", "text-light-on-surface-variant" if !Row.Error))>(&Row.Timing)</span>
@@ -1354,11 +1354,11 @@ async fn Session_Card_View(cx:&Cx, Card:SessionCard) -> Result<impl View> {
 			<div class="flex flex-col gap-gutter-xs">
 				<div class="flex items-baseline justify-between gap-gutter-sm">
 					<a href=(&Card.Href) class="font-headline text-headline-md text-light-on-surface uppercase hover:underline">"SESSION " (&Card.ShortUpper)</a>
-					<span class=(class!("font-mono text-mono-sm tabular-nums", if Card.Error { "text-light-on-surface" } else { "text-light-on-surface-variant" }))>"Nº " (&Card.IndexLabel) " \ " (Card.StatusLabel)</span>
+					<span class=(class!("font-mono text-mono-sm tabular-nums", if Card.Error { "text-light-on-surface" } else { "text-light-on-surface-variant" }))>"Nº " (&Card.IndexLabel) " \\ " (Card.StatusLabel)</span>
 				</div>
 				<div class="flex items-center justify-between gap-gutter-sm text-light-on-surface-variant font-mono text-mono-sm tabular-nums">
 					<span>(Card.CommandCount) " CMD / " (Card.SpanCount) " SPAN ······················"</span>
-					<span>(&Card.StartLabel) " \ " (&Card.DurationLabel)</span>
+					<span>(&Card.StartLabel) " \\ " (&Card.DurationLabel)</span>
 				</div>
 			</div>
 		</li>
@@ -1374,7 +1374,7 @@ async fn Session_Detail_View(
 	Ok(view! {
 		<div class="flex flex-wrap items-baseline justify-between gap-gutter-md">
 			<div class="flex flex-col gap-gutter-xs">
-				<h2 class="font-headline text-headline-md text-light-on-surface uppercase">"Selected Session \ " <span class="font-mono text-mono-md text-light-on-surface-variant break-all">(&Detail.TraceUpper)</span></h2>
+				<h2 class="font-headline text-headline-md text-light-on-surface uppercase">"Selected Session \\ " <span class="font-mono text-mono-md text-light-on-surface-variant break-all">(&Detail.TraceUpper)</span></h2>
 				<div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-gutter-xs text-light-on-surface-variant">
 					<span class="font-mono text-mono-sm text-light-on-surface uppercase">(&Detail.ServiceUpper)</span>
 					if Detail.ShowStart {
@@ -1386,7 +1386,7 @@ async fn Session_Detail_View(
 					if Detail.HasRoot {
 						<span class="font-mono text-mono-sm uppercase">"ROOT Console.SESSION"</span>
 					}
-					<span class="font-mono text-mono-sm tabular-nums">(Detail.SpanCount) " SPAN(S) \ " (Detail.LogCount) " LOG(S)"</span>
+					<span class="font-mono text-mono-sm tabular-nums">(Detail.SpanCount) " SPAN(S) \\ " (Detail.LogCount) " LOG(S)"</span>
 				</div>
 			</div>
 		</div>
@@ -1417,7 +1417,7 @@ async fn Session_Detail_View(
 			}
 		</div>
 		<div class="flex flex-col gap-gutter-sm">
-			<h3 class="font-title text-title-md text-light-on-surface uppercase">"Logs " <span class="font-mono text-mono-sm text-light-on-surface-variant normal-case">"(" (Detail.LogCount) " record(s) \ all services)"</span></h3>
+			<h3 class="font-title text-title-md text-light-on-surface uppercase">"Logs " <span class="font-mono text-mono-sm text-light-on-surface-variant normal-case">"(" (Detail.LogCount) " record(s) \\ all services)"</span></h3>
 			if Detail.Logs.is_empty() {
 				<div class="font-mono text-mono-sm text-light-on-surface-variant">"no log records in this trace"</div>
 			} else {
@@ -1454,7 +1454,7 @@ async fn Session_Detail_View(
 		<div class="flex flex-col gap-gutter-sm">
 			<div class="flex items-center justify-between">
 				<h3 class="font-title text-title-md text-light-on-surface uppercase">"Span Attributes"</h3>
-				<span class="font-mono text-mono-sm text-light-on-surface-variant">"NATIVE <DETAILS> \ ZERO JS"</span>
+				<span class="font-mono text-mono-sm text-light-on-surface-variant">"NATIVE <DETAILS> \\ ZERO JS"</span>
 			</div>
 			<div class="flex flex-col gap-gutter-xs">
 				for Span in Detail.SpanAttrs {
@@ -1519,7 +1519,7 @@ async fn Span_Attr_View(cx:&Cx, Span:SpanAttr) -> Result<impl View> {
 	Ok(view! {
 		<details class="group bg-light-surface-container-low rounded-none px-gutter-md py-gutter-sm">
 			<summary class="flex items-center justify-between cursor-pointer list-none select-none text-light-on-surface">
-				<span class="font-mono text-mono-md">(&Span.Name) " \ " (&Span.ShortSpan)(if Span.Error { " [ERR]" } else { "" })</span>
+				<span class="font-mono text-mono-md">(&Span.Name) " \\ " (&Span.ShortSpan)(if Span.Error { " [ERR]" } else { "" })</span>
 				<span aria-hidden="true" class="material-symbols-outlined text-light-on-surface-variant text-title-md group-open:rotate-180 transition-transform duration-surface-enter">"expand_more"</span>
 			</summary>
 			<div class="mt-gutter-sm pt-gutter-sm flex flex-col gap-gutter-xs">
