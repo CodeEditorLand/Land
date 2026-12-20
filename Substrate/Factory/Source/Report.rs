@@ -20,6 +20,7 @@ pub fn Digest_Of(Text:&str) -> String { Compositional::Graph::Digest_Of(Text) }
 /// One expansion record.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Record {
+
 	/// The record word (`expanded`, `error`, `shape`, ...).
 	pub Word:Evidential::Word,
 
@@ -46,6 +47,7 @@ pub struct Record {
 }
 
 impl Record {
+
 	/// Build one expansion record.
 	pub fn New(
 		Word:Evidential::Word,
@@ -92,6 +94,7 @@ impl Record {
 		if self.Here.is_empty() {
 			return Err(format!(
 				"expansion record for `{}` has no call-site path",
+
 				self.Shape
 			));
 		}
@@ -113,6 +116,7 @@ impl Record {
 
 		let Out = Self::New(
 			Word, Parts[1], ID, Parts[3], Parts[4], Parts[5], Parts[6],
+
 			Parts[7],
 		);
 
@@ -127,13 +131,20 @@ impl Record {
 
 		Evidential::Join(
 			self.Word.Name(),
+
 			&[
 				&self.Shape,
+
 				&ID,
+
 				&self.Here,
+
 				&self.There,
+
 				&self.Origin,
+
 				&self.Input,
+
 				&self.Output,
 			],
 		)
@@ -143,11 +154,13 @@ impl Record {
 /// The compile-time expansion manifest: every record emitted by one build.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Manifest {
+
 	/// Records in emission order.
 	pub Entries:Vec<Record>,
 }
 
 impl Manifest {
+
 	/// Build an empty manifest.
 	pub fn New() -> Self { Self::default() }
 

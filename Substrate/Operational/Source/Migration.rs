@@ -15,15 +15,23 @@
 
 pub const Safe_Changes:&[&str] = &[
 	"AddTable",
+
 	"AddIndex",
+
 	"AddAutoInc",
+
 	"RemoveAutoInc",
+
 	"PrivateToPublic",
+
 	"AddReducer",
+
 	"RemoveUnique",
+
 	"ChangeCachePolicy",
 ];
 
 pub fn Safe(Change:&str) -> bool {
+
 	Safe_Changes.iter().any(|Each| *Each == Change)
 }

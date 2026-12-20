@@ -131,20 +131,29 @@ Family! {
 }
 
 pub fn Digest_For(Each:&Type) -> String {
+
 	Operational::Seal::Digest(&[
 		&Each.Cell,
+
 		&Each.Parent,
+
 		&Each.Token,
+
 		&Each.Kind,
+
 		&Each.Family,
+
 		&Each.Ref,
+
 		&Each.Level.to_string(),
+
 		&Each.Face.to_string(),
 	])
 }
 
 /// The six face root cells (level 0): the roots of the address hierarchy.
 fn Defaults_Decl() -> Vec<Type> {
+
 	let mut Out:Vec<Type> = Vec::new();
 
 	for Face in 0..6u64 {

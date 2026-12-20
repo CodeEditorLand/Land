@@ -53,6 +53,7 @@ fn By_Key_Sorts_And_Dedups_By_Key() {
 
 #[test]
 fn By_Key_Is_Deterministic_And_Handles_Empty() {
+
 	let Rows = vec![(2, "two"), (1, "one"), (2, "other")];
 
 	let First = By_Key(Rows.clone(), |Row| Row.0);
@@ -70,12 +71,18 @@ fn By_Key_Is_Deterministic_And_Handles_Empty() {
 
 #[test]
 fn Referrers_Counts_Distinct_Files_Excluding_Own() {
+
 	let Files = vec![
 		"Source/Own.rs",
+
 		"Source/A.rs",
+
 		"Source/A.rs",
+
 		"Source/B.rs",
+
 		"Source/Own.rs",
+
 		"Source/C.rs",
 	];
 
@@ -84,17 +91,20 @@ fn Referrers_Counts_Distinct_Files_Excluding_Own() {
 
 #[test]
 fn Referrers_Handles_Empty_And_Own_Only() {
+
 	let Empty:Vec<&str> = Vec::new();
 
 	assert_eq!(Referrers(Empty, "Source/Own.rs"), 0);
 
 	assert_eq!(
 		Referrers(vec!["Source/Own.rs", "Source/Own.rs"], "Source/Own.rs"),
+
 		0
 	);
 
 	assert_eq!(
 		Referrers(vec!["Source/A.rs", "Source/B.rs"], "Source/Own.rs"),
+
 		2
 	);
 }

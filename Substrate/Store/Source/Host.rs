@@ -63,6 +63,7 @@ Family! {
 
 /// The host adapters the tree disperses for.
 fn Defaults_Decl() -> Vec<Type> {
+
 	vec![
 		Type {
 			Id:String::from("Tauri"),
@@ -71,6 +72,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			FrontendDist:String::new(),
 		},
+
 		Type {
 			Id:String::from("Tauri-Embed"),
 
@@ -78,6 +80,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			FrontendDist:String::from("../Sky/Target"),
 		},
+
 		Type {
 			Id:String::from("Node"),
 
@@ -85,6 +88,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			FrontendDist:String::new(),
 		},
+
 		Type {
 			Id:String::from("Sky"),
 

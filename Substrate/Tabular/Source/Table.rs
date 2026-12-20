@@ -26,6 +26,7 @@ pub const MetadataKey:&str = "Metadata";
 /// The metadata key for one projection, so two projections in one store do not
 /// overwrite each other's schema, scope and coverage.
 pub fn Metadata_For(Projection:&str) -> String {
+
 	format!("Metadata/{Projection}")
 }
 
@@ -416,8 +417,11 @@ pub const Host_Override:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One host substitution: a reversible host swap with its verification.
 pub const Host_Substitution:TableDefinition<
 	'static,
+
 	&'static str,
+
 	&'static [u8],
+
 > = TableDefinition::new("Host_Substitution");
 
 /// One host template: a host's implementation of a contract as a template.

@@ -22,10 +22,12 @@
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
+
 use serde_json::Value;
 
 /// A dictionary read, parse or shape failure.
 pub enum Error {
+
 	/// The file could not be read.
 	Read(String),
 
@@ -37,6 +39,7 @@ pub enum Error {
 }
 
 impl Error {
+
 	/// The underlying failure message without a path prefix.
 	pub fn Message(&self) -> &str {
 		match self {
@@ -52,6 +55,7 @@ impl Error {
 /// Lenient `surfaces` extraction: missing/mistyped arrays and non-strings are
 /// ignored.
 pub fn Surfaces(Value:&Value) -> BBTreeSet<String> {
+
 	Value
 		.get("surfaces")
 		.and_then(|Item| Item.as_array())
@@ -67,6 +71,7 @@ pub fn Surfaces(Value:&Value) -> BBTreeSet<String> {
 /// Validated `surfaces` extraction: a missing `surfaces` array or a non-string
 /// entry refuses with the canonical message.
 pub fn Checked(Value:&Value) -> Result<BBTreeSet<String>, String> {
+
 	let Items = Value
 		.get("surfaces")
 		.and_then(|Item| Item.as_array())
@@ -89,6 +94,7 @@ pub fn Checked(Value:&Value) -> Result<BBTreeSet<String>, String> {
 
 /// Reads `Path` and parses its JSON value.
 fn Value_Of(Path:&Path) -> Result<Value, Error> {
+
 	let Text = crate::File::Read(Path).map_err(Error::Read)?;
 
 	crate::JSON::Parse(&Text).map_err(Error::Parse)
@@ -96,6 +102,7 @@ fn Value_Of(Path:&Path) -> Result<Value, Error> {
 
 /// Reads `Dictionary.json` and validates its `surfaces` array.
 pub fn Read_Checked(Path:&Path) -> Result<BBTreeSet<String>, Error> {
+
 	let Value = Value_Of(Path)?;
 
 	Checked(&Value).map_err(Error::Shape)
@@ -103,6 +110,7 @@ pub fn Read_Checked(Path:&Path) -> Result<BBTreeSet<String>, Error> {
 
 /// Reads `Dictionary.json` and extracts its `surfaces` entries leniently.
 pub fn Read_Unchecked(Path:&Path) -> Result<BBTreeSet<String>, Error> {
+
 	let Value = Value_Of(Path)?;
 
 	Ok(Surfaces(&Value))

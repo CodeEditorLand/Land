@@ -22,10 +22,12 @@
 /// Accumulates text through one canonical interface.
 #[derive(Default)]
 pub struct Builder {
+
 	Parts:Vec<String>,
 }
 
 impl Builder {
+
 	/// An empty builder.
 	pub fn New() -> Self { Self::default() }
 
@@ -63,14 +65,18 @@ pub fn Splice(
 
 	Edits:&[(usize, usize, String)],
 ) -> Result<String, String> {
+
 	let mut Last = 0usize;
 
 	for (Start, End, _) in Edits {
 		match *Start < Last
 			|| *End < *Start
 			|| *End > Source.len()
+
 			|| !Source.is_char_boundary(*Start)
+
 			|| !Source.is_char_boundary(*End)
+
 		{
 			true => return Err("overlapping or out-of-range edit".to_string()),
 
@@ -99,6 +105,7 @@ pub fn Splice(
 
 /// Replaces every case-insensitive occurrence of `From` with `To`.
 pub fn Replace_Case_Insensitive(Text:&str, From:&str, To:&str) -> String {
+
 	if From.is_empty() {
 		return Text.to_string();
 	}

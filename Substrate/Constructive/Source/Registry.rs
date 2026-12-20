@@ -17,7 +17,9 @@
 use std::path::Path;
 
 use Compositional::Build::Build;
+
 use proc_macro2::TokenStream;
+
 use quote::quote;
 
 /// The provenance producer stamped on every settled registry file.
@@ -26,6 +28,7 @@ const Producer:&str = "Model from Knowledge.redb";
 /// Write a generated file to `Dir` when given (a source-tree `Generated`
 /// directory), else to `OUT_DIR`.
 pub fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
+
 	let At = match Dir {
 		Some(Dir) => Dir.join(File),
 
@@ -155,6 +158,7 @@ macro_rules! Table {
 /// Write the expanded form into `Target` (`OUT_DIR/Expanded/<File>`): the
 /// final expansion the compiler builds from the template in `Generated/`.
 fn Write_Target(File:&str, Text:&str) -> Result<(), String> {
+
 	let Out_Dir = std::env::var("OUT_DIR")
 		.map_err(|_| "OUT_DIR is not set".to_string())?;
 
@@ -182,13 +186,16 @@ pub fn Settle(
 
 	Spec:&[Registry_Spec],
 ) -> Result<usize, String> {
+
 	Directives.Watch(&Knowledge.to_string_lossy());
 
 	let mut Last_Templates:Vec<(String, String)> = Vec::new();
 
 	let Result = Kernel::Fix::Fix(
 		None::<Vec<(String, String)>>,
+
 		8,
+
 		|_Previous, _Pass| {
 			let mut Expanded:Vec<(String, String)> = Vec::new();
 
@@ -248,6 +255,7 @@ pub fn Settle(
 		Err(Kernel::Fix::Fix_Error::Step(Why)) => Err(Why),
 
 		Err(Kernel::Fix::Fix_Error::Oscillates { .. })
+
 		| Err(Kernel::Fix::Fix_Error::Unsettled { .. }) => {
 			Err("generated registries did not settle in 8 passes".to_string())
 		},
@@ -292,6 +300,7 @@ pub fn Settle_Expanded(
 
 	Spec:&[(&'static str, Registry_Render)],
 ) -> Result<usize, String> {
+
 	Directives.Watch(&Knowledge.to_string_lossy());
 
 	let mut Written = 0usize;
@@ -314,6 +323,7 @@ pub fn Settle_Expanded(
 pub fn Fold_Registry(
 	Text:&str,
 ) -> Result<(usize, String, Vec<Vec<String>>), String> {
+
 	let File = syn::parse_file(Text).map_err(|Each| {
 		format!("fold: generated text does not parse: {Each}")
 	})?;
@@ -422,6 +432,7 @@ pub fn Fold_Registry(
 	if Count != Rows.len() {
 		return Err(format!(
 			"fold: COUNT {Count} does not match {} folded rows",
+
 			Rows.len()
 		));
 	}
@@ -438,6 +449,7 @@ pub fn Fold_Registry(
 pub fn Settlement_Registry(
 	Files:&[(String, usize, String)],
 ) -> Result<String, String> {
+
 	let List = Files
 		.iter()
 		.map(|(File, Count, Digest)| format!("{File}|{Count}|{Digest}"))
@@ -471,6 +483,7 @@ pub fn Settlement_Registry(
 pub fn Settlement_Template(
 	Files:&[(String, usize, String)],
 ) -> Result<String, String> {
+
 	let List = Files
 		.iter()
 		.map(|(File, Count, Digest)| format!("{File}|{Count}|{Digest}"))
@@ -483,7 +496,9 @@ pub fn Settlement_Template(
 
 	Text.Text(&Store::Emit::Table_Header(
 		"Settlement",
+
 		"(&str, usize, &str)",
+
 		"None",
 	));
 
@@ -502,6 +517,7 @@ pub fn Settlement_Template(
 	for (File, Count, Each_Digest) in Files {
 		Text.Line(&format!(
 			"		({:?}, {}usize, {:?}),",
+
 			File, Count, Each_Digest
 		));
 	}

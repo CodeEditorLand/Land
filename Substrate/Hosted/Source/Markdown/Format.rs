@@ -40,6 +40,7 @@ fn Table(Text:&str) -> String { Blocks(&Pipes(Text)) }
 
 /// The text with every pipe table padded and its delimiter rows rebuilt.
 fn Pipes(Text:&str) -> String {
+
 	let Lines:Vec<&str> = Text.split('\n').collect();
 
 	let mut Out:Vec<String> = Vec::new();
@@ -103,6 +104,7 @@ fn Pipes(Text:&str) -> String {
 
 /// The lines one pipe table renders as.
 fn Reflow(Rows:&[Vec<String>], Marker:&[Align]) -> Vec<String> {
+
 	let mut Widths:Vec<usize> = vec![3; Marker.len()];
 
 	for Row in Rows {
@@ -133,6 +135,7 @@ fn Pad(Row:&[String], Widths:&[usize]) -> String { super::Row(Row, Widths) }
 
 /// The delimiter row, rebuilt at each column's width.
 fn Ruler(Marker:&[Align], Widths:&[usize]) -> String {
+
 	super::Rule(Marker, Widths)
 }
 
@@ -143,6 +146,7 @@ fn Ruler(Marker:&[Align], Widths:&[usize]) -> String {
 /// span: a table row about shell pipelines is otherwise split in the wrong
 /// place and silently rewritten.
 fn Cells(Line:&str) -> Option<Vec<String>> {
+
 	let Chars:Vec<char> = Line.chars().collect();
 
 	let mut Found:Vec<String> = Vec::new();
@@ -220,15 +224,21 @@ fn Cells(Line:&str) -> Option<Vec<String>> {
 	}
 
 	if !Found.is_empty()
+
 		&& Found[0].is_empty()
+
 		&& Line.trim_start().starts_with('|')
+
 	{
 		Found.remove(0);
 	}
 
 	if !Found.is_empty()
+
 		&& Found[Found.len() - 1].is_empty()
+
 		&& Line.trim_end().ends_with('|')
+
 	{
 		Found.pop();
 	}
@@ -239,6 +249,7 @@ fn Cells(Line:&str) -> Option<Vec<String>> {
 /// The alignment each cell of a delimiter row states, or none when the line
 /// is not a delimiter row.
 fn Marks(Line:&str) -> Option<Vec<Align>> {
+
 	let Found = Cells(Line)?;
 
 	if Found.is_empty() {
@@ -292,6 +303,7 @@ const Single:u8 = 0x27;
 
 /// The text with every `<table>` block re-rendered.
 fn Blocks(Text:&str) -> String {
+
 	let mut Out = crate::Text::Builder::New();
 
 	let mut At = 0usize;
@@ -341,11 +353,13 @@ fn Blocks(Text:&str) -> String {
 
 /// The first position of `Pattern` at or after `From`.
 fn Find(Text:&str, From:usize, Pattern:&str) -> Option<usize> {
+
 	Text[From..].find(Pattern).map(|At| From + At)
 }
 
 /// One element or text node of a markup table.
 struct Node {
+
 	/// The lowercased element name, or empty for a text node.
 	Name:String,
 
@@ -364,6 +378,7 @@ struct Node {
 
 /// The tree one `<table>` block parses into, or none when it has no root.
 fn Parse(Source:&str) -> Option<Node> {
+
 	let mut Root:Option<Node> = None;
 
 	let mut Stack:Vec<Node> = Vec::new();
@@ -441,6 +456,7 @@ fn Parse(Source:&str) -> Option<Node> {
 
 /// One text node.
 fn Literal(Text:String) -> Node {
+
 	Node {
 		Attrs:Vec::new(),
 
@@ -459,6 +475,7 @@ fn Literal(Text:String) -> Node {
 /// Quotes are tracked because a `>` inside an attribute value is legal
 /// markup and is not the end of the tag.
 fn End(Source:&str, At:usize) -> Option<usize> {
+
 	let Bytes = Source.as_bytes();
 
 	let mut At = At;
@@ -486,12 +503,15 @@ fn End(Source:&str, At:usize) -> Option<usize> {
 
 /// The element one start tag opens.
 fn Element(Body:&str) -> Node {
+
 	let Bytes = Body.as_bytes();
 
 	let mut At = 0usize;
 
 	while At < Bytes.len()
+
 		&& !Bytes[At].is_ascii_whitespace()
+
 		&& Bytes[At] != b'/'
 	{
 		At += 1;
@@ -523,7 +543,9 @@ fn Element(Body:&str) -> Node {
 		let Start = At;
 
 		while At < Bytes.len()
+
 			&& !Bytes[At].is_ascii_whitespace()
+
 			&& Bytes[At] != b'='
 			&& Bytes[At] != b'/'
 		{
@@ -548,6 +570,7 @@ fn Element(Body:&str) -> Node {
 			}
 
 			if At < Bytes.len() && (Bytes[At] == Double || Bytes[At] == Single)
+
 			{
 				let Quote = Bytes[At];
 
@@ -566,7 +589,9 @@ fn Element(Body:&str) -> Node {
 				let Start = At;
 
 				while At < Bytes.len()
+
 					&& !Bytes[At].is_ascii_whitespace()
+
 					&& Bytes[At] != b'/'
 				{
 					At += 1;
@@ -598,8 +623,10 @@ fn Element(Body:&str) -> Node {
 
 /// Whether `Name` is an element that never has children.
 fn Void(Name:&str) -> bool {
+
 	const Tags:[&str; 14] = [
 		"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+
 		"meta", "param", "source", "track", "wbr",
 	];
 
@@ -608,6 +635,7 @@ fn Void(Name:&str) -> bool {
 
 /// Add one node to the tree the stack is building.
 fn Append(Root:&mut Option<Node>, Stack:&mut Vec<Node>, Node:Node) {
+
 	match Node.SelfClosing || Node.Text.is_some() {
 		true => {
 			match Stack.last_mut() {
@@ -623,6 +651,7 @@ fn Append(Root:&mut Option<Node>, Stack:&mut Vec<Node>, Node:Node) {
 
 /// Close the innermost open element, into its parent or into the root.
 fn Shut(Root:&mut Option<Node>, Stack:&mut Vec<Node>) {
+
 	let Some(Done) = Stack.pop() else {
 		return;
 	};
@@ -636,6 +665,7 @@ fn Shut(Root:&mut Option<Node>, Stack:&mut Vec<Node>) {
 
 /// The lines one node renders as, one tab per level of depth.
 fn Render(Node:&Node, Depth:usize) -> Vec<String> {
+
 	let mut Lines:Vec<String> = Vec::new();
 
 	let Indent = "\t".repeat(Depth);
@@ -658,7 +688,9 @@ fn Render(Node:&Node, Depth:usize) -> Vec<String> {
 		true => {
 			Lines.push(format!(
 				"{}{}",
+
 				Indent,
+
 				super::Tag(&Node.Name, &Node.Attrs, true)
 			));
 
@@ -678,7 +710,9 @@ fn Render(Node:&Node, Depth:usize) -> Vec<String> {
 
 			let Open = format!(
 				"{}{}",
+
 				Indent,
+
 				super::Tag(&Node.Name, &Node.Attrs, false)
 			);
 
@@ -702,7 +736,9 @@ fn Render(Node:&Node, Depth:usize) -> Vec<String> {
 		false => {
 			Lines.push(format!(
 				"{}{}",
+
 				Indent,
+
 				super::Tag(&Node.Name, &Node.Attrs, false)
 			));
 
@@ -722,6 +758,7 @@ fn Attributes(Attrs:&[(String, String)]) -> String { super::Attributes(Attrs) }
 
 /// The text without the whitespace around it, keeping the em quad.
 fn Strip(Text:&str) -> String {
+
 	Text.trim_matches(|Each:char| Each.is_ascii_whitespace()).to_string()
 }
 

@@ -76,6 +76,7 @@ Family! {
 /// One index declaration folded from the columns' `Primary`/`Unique` flags.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Index {
+
 	pub Table:String,
 
 	pub Name:String,
@@ -91,9 +92,12 @@ pub fn Columns(
 
 	Table:&str,
 ) -> Result<Vec<Type>, String> {
+
 	Ok(crate::Family::Select(
 		Read(Store)?,
+
 		|Each| Each.Table == Table,
+
 		|Each| (Each.Position, Each.Name.clone()),
 	))
 }
@@ -101,6 +105,7 @@ pub fn Columns(
 /// Fold `Primary`/`Unique` columns into index declarations, ordered by
 /// `Table` then `Name`.
 pub fn Indexes(Store:&std::path::Path) -> Result<Vec<Index>, String> {
+
 	let Row = Read(Store)?;
 
 	let mut Out:Vec<Index> = Vec::new();
@@ -137,6 +142,7 @@ pub fn Indexes(Store:&std::path::Path) -> Result<Vec<Index>, String> {
 /// Only types whose `Name` is a family table are derived (the typed rows the
 /// store actually holds), so the column set stays bounded to real tables.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+
 	let Families:Vec<&str> =
 		crate::Family::All().iter().map(|Each| Each.Name).collect();
 
@@ -179,6 +185,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 				Some((Type_Part, Default_Part)) => {
 					(
 						Type_Part.trim().trim_end_matches([';', ',']).trim(),
+
 						Default_Part.trim().trim_end_matches([';', ',']).trim(),
 					)
 				},

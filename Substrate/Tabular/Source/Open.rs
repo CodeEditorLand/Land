@@ -19,6 +19,7 @@ use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
 
 /// Open the store for writing (create when absent) in `SingleWriter` mode.
 pub fn Write(Store:&Path) -> Result<Database, String> {
+
 	#[cfg(feature = "Console")]
 	let Started = Console::Telemetry::Timestamp();
 
@@ -32,10 +33,15 @@ pub fn Write(Store:&Path) -> Result<Database, String> {
 
 		Console::Telemetry::Span(
 			"store.open.write",
+
 			"store",
+
 			Started,
+
 			Console::Telemetry::Timestamp(),
+
 			&[("store.path", Path_Attr.as_str())],
+
 			Error,
 		);
 	}
@@ -44,6 +50,7 @@ pub fn Write(Store:&Path) -> Result<Database, String> {
 }
 
 fn Write_Inner(Store:&Path) -> Result<Database, String> {
+
 	let mut Builder_ = Builder::new();
 
 	Builder_.set_concurrency_mode(ConcurrencyMode::SingleWriter);
@@ -57,6 +64,7 @@ fn Write_Inner(Store:&Path) -> Result<Database, String> {
 
 /// Open the store read-only in `SingleWriter` mode (never creates the file).
 pub fn Read(Store:&Path) -> Result<ReadOnlyDatabase, String> {
+
 	#[cfg(feature = "Console")]
 	let Started = Console::Telemetry::Timestamp();
 
@@ -70,10 +78,15 @@ pub fn Read(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 
 		Console::Telemetry::Span(
 			"store.open.read",
+
 			"store",
+
 			Started,
+
 			Console::Telemetry::Timestamp(),
+
 			&[("store.path", Path_Attr.as_str())],
+
 			Error,
 		);
 	}
@@ -82,10 +95,13 @@ pub fn Read(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 }
 
 fn Read_Inner(Store:&Path) -> Result<ReadOnlyDatabase, String> {
+
 	S!(Guard(
 		Store.is_file(),
+
 		format!(
 			"store absent: `{}` - nothing has published yet",
+
 			Store.display()
 		)
 	));

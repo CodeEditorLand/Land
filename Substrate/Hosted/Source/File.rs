@@ -31,34 +31,40 @@ use std::path::{Path, PathBuf};
 
 /// Reads a file as UTF-8 text.
 pub fn Read(Path:&Path) -> Result<String, String> {
+
 	std::fs::read_to_string(Path).map_err(|Error| Error.to_string())
 }
 
 /// Reads a file as UTF-8 text, returning `None` when unreadable.
 pub fn Read_Optional(Path:&Path) -> Option<String> {
+
 	std::fs::read_to_string(Path).ok()
 }
 
 /// Reads a file as bytes.
 pub fn Bytes(Path:&Path) -> Result<Vec<u8>, String> {
+
 	std::fs::read(Path).map_err(|Error| Error.to_string())
 }
 
 /// Creates parent directories and writes `Text` to `Path` when the bytes
 /// differ.
 pub fn Write(Path:&Path, Text:&str) -> Result<(), String> {
+
 	Write_Changed(Path, Text).map(|_| ())
 }
 
 /// Creates parent directories and writes `Text` to `Path` when the bytes
 /// differ; answers whether the file changed.
 pub fn Write_Changed(Path:&Path, Text:&str) -> Result<bool, String> {
+
 	Write_Changed_Bytes(Path, Text.as_bytes())
 }
 
 /// Creates parent directories and writes `Bytes` to `Path` when they differ;
 /// answers whether the file changed.
 pub fn Write_Changed_Bytes(Path:&Path, Bytes:&[u8]) -> Result<bool, String> {
+
 	match std::fs::read(Path) {
 		Ok(Existing) if Existing == Bytes => {
 			return Ok(false);
@@ -82,11 +88,13 @@ pub fn Write_Changed_Bytes(Path:&Path, Bytes:&[u8]) -> Result<bool, String> {
 
 /// Creates `Dir` and any missing parents.
 pub fn Ensure(Dir:&Path) -> Result<(), String> {
+
 	std::fs::create_dir_all(Dir).map_err(|Error| Error.to_string())
 }
 
 /// Removes `Dir` if present, then recreates it empty.
 pub fn Clear(Dir:&Path) -> Result<(), String> {
+
 	let _ = std::fs::remove_dir_all(Dir);
 
 	std::fs::create_dir_all(Dir).map_err(|Error| Error.to_string())
@@ -94,6 +102,7 @@ pub fn Clear(Dir:&Path) -> Result<(), String> {
 
 /// Copies `From` to `To`, creating the destination parent.
 pub fn Copy(From:&Path, To:&Path) -> Result<(), String> {
+
 	if let Some(Parent) = To.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent)
@@ -106,6 +115,7 @@ pub fn Copy(From:&Path, To:&Path) -> Result<(), String> {
 
 /// Canonicalises `Path`, falling back to the path itself when it cannot.
 pub fn Canonical(Path:&Path) -> PathBuf {
+
 	std::fs::canonicalize(Path).unwrap_or_else(|_| Path.to_path_buf())
 }
 
@@ -113,6 +123,7 @@ pub fn Canonical(Path:&Path) -> PathBuf {
 /// marker file exists directly under it, else `Dir/Subdir` when any marker
 /// exists there, else `Dir`.
 pub fn Resolve_Marked(Dir:&Path, Subdir:&str, Markers:&[&str]) -> PathBuf {
+
 	let Has = |Base:&Path| Markers.iter().any(|Name| Base.join(Name).is_file());
 
 	if Has(Dir) {

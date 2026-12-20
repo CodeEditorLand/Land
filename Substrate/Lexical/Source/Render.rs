@@ -15,6 +15,7 @@ use crate::Piece::Piece;
 
 /// Render a piece slice to text.
 pub fn Text(Pieces:&[Piece]) -> String {
+
 	let mut Output = Hosted::Text::Builder::New();
 
 	for Each in Pieces {

@@ -20,6 +20,7 @@
 /// The arity shape of a value.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Shape {
+
 	Empty,
 
 	One,
@@ -28,6 +29,7 @@ pub enum Shape {
 }
 
 impl Shape {
+
 	/// Build the shape for `Count`.
 	pub fn New(Count:usize) -> Self {
 		match Count {

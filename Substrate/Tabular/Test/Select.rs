@@ -60,6 +60,7 @@ fn Select_Filters_Then_Sorts_By_Projected_Key() {
 
 #[test]
 fn Select_Ignores_Original_Order_For_Distinct_Keys() {
+
 	let One = vec![Row("b", "keep"), Row("a", "keep"), Row("c", "keep")];
 
 	let Two = vec![Row("c", "keep"), Row("b", "keep"), Row("a", "keep")];
@@ -72,12 +73,14 @@ fn Select_Ignores_Original_Order_For_Distinct_Keys() {
 
 	assert_eq!(
 		First,
+
 		vec![Row("a", "keep"), Row("b", "keep"), Row("c", "keep")]
 	);
 }
 
 #[test]
 fn Sort_By_Sorts_In_Place_And_Handles_Empty_Input() {
+
 	let mut Rows = vec![Row("b", "x"), Row("c", "x"), Row("a", "x")];
 
 	Sort_By(&mut Rows, |Each| Each.0.clone());
@@ -99,9 +102,12 @@ fn Sort_By_Sorts_In_Place_And_Handles_Empty_Input() {
 
 #[test]
 fn Select_Returns_Empty_When_Nothing_Matches() {
+
 	let Out = Select::Select(
 		vec![Row("a", "drop")],
+
 		|_| false,
+
 		|Each| Each.0.clone(),
 	);
 

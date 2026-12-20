@@ -77,6 +77,7 @@ fn Row(
 
 	Implemented:usize,
 ) -> Type {
+
 	let Discovered = Discovered as u64;
 
 	let Implemented = Implemented as u64;
@@ -99,6 +100,7 @@ fn Row(
 /// Compute the position rows from the source tables: derived facts vs authored
 /// implementations (routes, capabilities, machines).
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+
 	let Commands = S!(crate::Command::Read(Store) |> Default).len();
 
 	let Routes = S!(crate::Route::Read(Store) |> Default).len();
@@ -121,12 +123,19 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	Ok(vec![
 		Row("commands", Commands, Commands, Routes, Routes),
+
 		Row("services", Services, Services, Capabilities, Capabilities),
+
 		Row("channels", Channels, Channels, 0, 0),
+
 		Row("proxies", Proxies, Proxies, 0, 0),
+
 		Row("schemas", Schemas, Schemas, 0, 0),
+
 		Row("machines", 0, Machines, Machines, Machines),
+
 		Row("statefamilies", StateFamilies, StateFamilies, 0, 0),
+
 		Row("events", Events, Events, 0, 0),
 	])
 }

@@ -27,6 +27,7 @@ use Hosted::Code;
 
 #[test]
 fn Code_Renders_Ident_And_Reads_Const() {
+
 	let Ident = Code::Ident("Hosted_Node");
 
 	assert_eq!(Ident.to_string(), "Hosted_Node");
@@ -43,6 +44,7 @@ fn Code_Renders_Ident_And_Reads_Const() {
 
 	assert_eq!(
 		Code::Const("pub const TILE:&str = \"Hosted/A\";\n", "TILE").as_deref(),
+
 		Some("Hosted/A")
 	);
 

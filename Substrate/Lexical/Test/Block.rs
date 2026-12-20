@@ -15,6 +15,7 @@
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use proc_macro2::{Span, TokenStream};
+
 use Lexical::{
 	Block as Block_Module,
 	Block::{Argument, Body},
@@ -24,10 +25,12 @@ use Lexical::{
 };
 
 fn Pieces(Source:&str) -> Vec<Piece> {
+
 	From_Stream(Source.parse::<TokenStream>().expect("source lexes"))
 }
 
 fn Group_Pieces(Source:&str) -> Vec<Piece> {
+
 	let Pieces = Pieces(Source);
 
 	let Some(Piece::Group(Group)) = Pieces.get(1) else {
@@ -39,6 +42,7 @@ fn Group_Pieces(Source:&str) -> Vec<Piece> {
 
 #[test]
 fn Fn_Parses_Atoms_Shapes_And_Pipes() {
+
 	let Source = r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
 		shape S(X) = X |> Key("k");
@@ -96,6 +100,7 @@ fn Fn_Parses_Atoms_Shapes_And_Pipes() {
 
 #[test]
 fn Fn_Reads_Local_Names_And_Flags() {
+
 	let Named = Block_Module::Fn(&Pieces("local V atom A() = quote { x };"))
 		.expect("named local parses");
 
@@ -128,18 +133,27 @@ fn Fn_Reads_Local_Names_And_Flags() {
 
 #[test]
 fn Fn_Refuses_Malformed_Declarations() {
+
 	for Source in [
 		"foo A() = quote { x };",
+
 		"atom A() quote { x };",
+
 		"atom A() = quote { x }",
+
 		"atom A[x] = quote { x };",
+
 		"atom A(1) = quote { x };",
+
 		"atom A(x y) = quote { x };",
+
 		"shape S(X) = X |> 1;",
+
 		"shape S(X) = ;",
 	] {
 		assert!(
 			Block_Module::Fn(&Pieces(Source)).is_err(),
+
 			"must refuse `{Source}`"
 		);
 	}
@@ -147,6 +161,7 @@ fn Fn_Refuses_Malformed_Declarations() {
 
 #[test]
 fn Argument_Splits_Top_Level_Commas_And_Drops_Trailing_Comma() {
+
 	let Trailing = Argument::Fn(&Group_Pieces("Foo(a, b, f(x, y),)"));
 
 	assert_eq!(Trailing.len(), 3);
@@ -174,6 +189,7 @@ fn Argument_Splits_Top_Level_Commas_And_Drops_Trailing_Comma() {
 
 #[test]
 fn Cursor_Skips_Trivia_On_Every_Look_And_Step() {
+
 	let Trivia = || {
 		Piece::Leaf(Leaf {
 			Joint:false,
@@ -188,13 +204,19 @@ fn Cursor_Skips_Trivia_On_Every_Look_And_Step() {
 
 	let Pieces = vec![
 		Trivia(),
+
 		Piece::Leaf(Leaf::Ident("atom")),
+
 		Trivia(),
+
 		Piece::Leaf(Leaf::Punct("(")),
+
 		Piece::Group(Group_Of(
 			Delimiter::Parenthesis,
+
 			vec![Piece::Leaf(Leaf::Ident("x"))],
 		)),
+
 		Piece::Leaf(Leaf::Ident("tail")),
 	];
 

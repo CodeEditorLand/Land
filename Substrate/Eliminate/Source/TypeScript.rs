@@ -43,10 +43,15 @@
 use std::path::Path;
 
 use oxc_allocator::Allocator;
+
 use oxc_ast::{AstKind, ast::*};
+
 use oxc_ast_visit::Visit;
+
 use oxc_parser::Parser;
+
 use oxc_semantic::{AstNode, AstNodes, NodeId, SemanticBuilder};
+
 use oxc_span::{GetSpan, SourceType, Span};
 
 use crate::Options;
@@ -73,6 +78,7 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> crate::Result::Type<(Option<String>, usize)> {
+
 	Run(Source, FilePath, Options, None)
 }
 
@@ -93,6 +99,7 @@ pub fn Checked(
 
 	Validate:Validator,
 ) -> crate::Result::Type<(Option<String>, usize)> {
+
 	Run(Source, FilePath, Options, Some(Validate))
 }
 
@@ -113,6 +120,7 @@ fn Run(
 
 	Validate:Option<Validator>,
 ) -> crate::Result::Type<(Option<String>, usize)> {
+
 	let mut Working = Source.to_string();
 
 	let mut Inlined = 0usize;
@@ -178,6 +186,7 @@ fn Pass(
 
 	Options:&Options::Struct,
 ) -> crate::Result::Type<Option<String>> {
+
 	let Language = LanguageOf(FilePath)?;
 
 	let Allocator = Allocator::default();
@@ -245,8 +254,11 @@ fn Pass(
 		let Reference = Scoping.get_reference(References[0]);
 
 		match Reference.is_read()
+
 			&& !Reference.is_write()
+
 			&& !Reference.is_type()
+
 		{
 			true => {},
 
@@ -267,6 +279,7 @@ fn Pass(
 
 		match GrandNode.kind() {
 			AstKind::ExportNamedDeclaration(_)
+
 			| AstKind::ExportDefaultDeclaration(_) => {
 				continue;
 			},
@@ -322,18 +335,21 @@ fn Pass(
 
 				let Some(DeclIndex) =
 					Spans.iter().position(|Each| *Each == DeclSpan)
+
 				else {
 					continue;
 				};
 
 				let Some(UseSpan) =
 					EnclosingStatement(Nodes, RefNodeId, ContainerId)
+
 				else {
 					continue;
 				};
 
 				let Some(UseIndex) =
 					Spans.iter().position(|Each| *Each == UseSpan)
+
 				else {
 					continue;
 				};
@@ -385,6 +401,7 @@ fn Pass(
 
 				let TypeText = match Source
 					.get(TypeSpan.start as usize..TypeSpan.end as usize)
+
 				{
 					Some(Text) => Text,
 
@@ -440,6 +457,7 @@ fn Pass(
 
 /// The source type a path's extension names, or a refusal.
 fn LanguageOf(FilePath:&str) -> crate::Result::Type<SourceType> {
+
 	match crate::Language::Of(Path::new(FilePath)) {
 		Some(crate::Language::Enum::TS) => Ok(SourceType::ts()),
 
@@ -463,13 +481,20 @@ fn LanguageOf(FilePath:&str) -> crate::Result::Type<SourceType> {
 /// a bare name or a parenthesised one; a member read copies the property and
 /// leaves the base mutable, so it stays adjacent.
 fn Movable(E:&Expression) -> bool {
+
 	match E {
 		Expression::StringLiteral(_)
+
 		| Expression::NumericLiteral(_)
+
 		| Expression::BooleanLiteral(_)
+
 		| Expression::NullLiteral(_)
+
 		| Expression::BigIntLiteral(_)
+
 		| Expression::RegExpLiteral(_)
+
 		| Expression::Identifier(_) => true,
 
 		Expression::TemplateLiteral(Template) => {
@@ -487,6 +512,7 @@ fn Movable(E:&Expression) -> bool {
 /// The effectful spans and identifier references of the whole program, scanned
 /// once per pass.
 struct Scan {
+
 	/// Spans of effectful expressions.
 	Effects:Vec<Span>,
 
@@ -495,18 +521,27 @@ struct Scan {
 }
 
 impl<'a> Visit<'a> for Scan {
+
 	fn enter_node(&mut self, Kind:AstKind<'a>) {
 		match Kind {
 			AstKind::CallExpression(_)
+
 			| AstKind::NewExpression(_)
+
 			| AstKind::TaggedTemplateExpression(_)
+
 			| AstKind::AssignmentExpression(_)
+
 			| AstKind::UpdateExpression(_)
+
 			| AstKind::AwaitExpression(_)
+
 			| AstKind::YieldExpression(_)
+
 			| AstKind::ImportExpression(_) => self.Effects.push(Kind.span()),
 
 			AstKind::UnaryExpression(Unary)
+
 				if matches!(Unary.operator, UnaryOperator::Delete) =>
 			{
 				self.Effects.push(Kind.span());
@@ -524,6 +559,7 @@ impl<'a> Visit<'a> for Scan {
 /// The spans of the statement list a container holds, or `None` for a
 /// container kind this walker does not index.
 fn Statements(Kind:&AstKind<'_>) -> Option<Vec<Span>> {
+
 	match Kind {
 		AstKind::BlockStatement(Block) => {
 			Some(Block.body.iter().map(|Each| Each.span()).collect())
@@ -553,6 +589,7 @@ fn EnclosingStatement(
 
 	Container:NodeId,
 ) -> Option<Span> {
+
 	for Anc in Nodes.ancestors(Id) {
 		match Nodes.parent_id(Anc.id()) == Container {
 			true => return Some(Anc.span()),
@@ -566,6 +603,7 @@ fn EnclosingStatement(
 
 /// The identifier names an expression reads.
 fn FreeNames(E:&Expression) -> Vec<String> {
+
 	struct Collector {
 		/// Names seen so far, in visit order.
 		Names:Vec<String>,
@@ -592,8 +630,10 @@ fn FreeNames(E:&Expression) -> Vec<String> {
 
 /// Whether the initialiser is one of the shapes the port inlines.
 fn Safe(E:&Expression) -> bool {
+
 	matches!(
 		E,
+
 		Expression::StringLiteral(_)
 			| Expression::NumericLiteral(_)
 			| Expression::BooleanLiteral(_)
@@ -626,13 +666,20 @@ fn Safe(E:&Expression) -> bool {
 /// Whether the initialiser is a literal, a name or a member read of one: it
 /// can move past other statements without reordering an effect.
 fn Pure(E:&Expression) -> bool {
+
 	match E {
 		Expression::StringLiteral(_)
+
 		| Expression::NumericLiteral(_)
+
 		| Expression::BooleanLiteral(_)
+
 		| Expression::NullLiteral(_)
+
 		| Expression::BigIntLiteral(_)
+
 		| Expression::RegExpLiteral(_)
+
 		| Expression::Identifier(_) => true,
 
 		Expression::TemplateLiteral(Template) => {
@@ -650,8 +697,10 @@ fn Pure(E:&Expression) -> bool {
 /// Whether the initialiser must be parenthesised where the read sits: only
 /// an operator-like initialiser in an operand position needs the wrap.
 fn NeedsParens(Nodes:&AstNodes, RefNodeId:NodeId, E:&Expression) -> bool {
+
 	let Operator = matches!(
 		E,
+
 		Expression::BinaryExpression(_)
 			| Expression::LogicalExpression(_)
 			| Expression::ConditionalExpression(_)
@@ -668,6 +717,7 @@ fn NeedsParens(Nodes:&AstNodes, RefNodeId:NodeId, E:&Expression) -> bool {
 		true => {
 			matches!(
 				Nodes.parent_kind(RefNodeId),
+
 				AstKind::BinaryExpression(_)
 					| AstKind::LogicalExpression(_)
 					| AstKind::ConditionalExpression(_)
@@ -690,15 +740,18 @@ fn NeedsParens(Nodes:&AstNodes, RefNodeId:NodeId, E:&Expression) -> bool {
 
 /// The node counter behind the size ceiling.
 struct Counter {
+
 	Nodes:usize,
 }
 
 impl<'a> Visit<'a> for Counter {
+
 	fn enter_node(&mut self, _Kind:AstKind<'a>) { self.Nodes += 1; }
 }
 
 /// Whether the statement has a comment on the line directly above it.
 fn LeadingComment(Source:&str, Span:Span) -> bool {
+
 	let Head = Source.get(..Span.start as usize).unwrap_or("");
 
 	let mut Lines = Head.lines().rev();
@@ -715,9 +768,13 @@ fn LeadingComment(Source:&str, Span:Span) -> bool {
 		}
 
 		match Trimmed.starts_with("//")
+
 			|| Trimmed.starts_with("/*")
+
 			|| Trimmed.starts_with('*')
+
 			|| Trimmed.ends_with("*/")
+
 		{
 			true => return true,
 
@@ -731,6 +788,7 @@ fn LeadingComment(Source:&str, Span:Span) -> bool {
 /// Whether the read sits inside a loop or a closure below the declaration's
 /// block.
 fn Escapes<'a>(Nodes:&AstNodes<'a>, Start:NodeId, Stop:NodeId) -> bool {
+
 	for Node in Nodes.ancestors(Start) {
 		match Node.id() == Stop {
 			true => return false,
@@ -740,11 +798,17 @@ fn Escapes<'a>(Nodes:&AstNodes<'a>, Start:NodeId, Stop:NodeId) -> bool {
 
 		match Node.kind() {
 			AstKind::ArrowFunctionExpression(_)
+
 			| AstKind::Function(_)
+
 			| AstKind::ForStatement(_)
+
 			| AstKind::ForInStatement(_)
+
 			| AstKind::ForOfStatement(_)
+
 			| AstKind::WhileStatement(_)
+
 			| AstKind::DoWhileStatement(_) => return true,
 
 			_ => {},
@@ -757,6 +821,7 @@ fn Escapes<'a>(Nodes:&AstNodes<'a>, Start:NodeId, Stop:NodeId) -> bool {
 /// The byte range to delete for a statement: the whole line when only
 /// whitespace surrounds it, otherwise the statement alone.
 fn LineRange(Source:&str, Span:Span) -> (usize, usize) {
+
 	let Bytes = Source.as_bytes();
 
 	let Start = Span.start as usize;
@@ -776,6 +841,7 @@ fn LineRange(Source:&str, Span:Span) -> (usize, usize) {
 	}
 
 	let Alone = Source.get(LineStart..Start).unwrap_or("").trim().is_empty()
+
 		&& Source.get(End..LineEnd).unwrap_or("").trim().is_empty();
 
 	match Alone {
@@ -790,7 +856,9 @@ fn LineRange(Source:&str, Span:Span) -> (usize, usize) {
 			let mut Next = After;
 
 			while Next < Bytes.len()
+
 				&& (Bytes[Next] == b' ' || Bytes[Next] == b'\t')
+
 			{
 				Next += 1;
 			}
@@ -811,6 +879,7 @@ fn LineRange(Source:&str, Span:Span) -> (usize, usize) {
 /// The byte range of one declarator inside a multi-declarator statement,
 /// including its separator comma.
 fn DeclaratorRange(Source:&str, Span:Span) -> Option<(usize, usize)> {
+
 	let Bytes = Source.as_bytes();
 
 	let Start = Span.start as usize;
@@ -820,6 +889,7 @@ fn DeclaratorRange(Source:&str, Span:Span) -> Option<(usize, usize)> {
 	let mut After = End;
 
 	while After < Bytes.len() && (Bytes[After] == b' ' || Bytes[After] == b'\t')
+
 	{
 		After += 1;
 	}
@@ -829,7 +899,9 @@ fn DeclaratorRange(Source:&str, Span:Span) -> Option<(usize, usize)> {
 			After += 1;
 
 			while After < Bytes.len()
+
 				&& (Bytes[After] == b' ' || Bytes[After] == b'\t')
+
 			{
 				After += 1;
 			}
@@ -844,6 +916,7 @@ fn DeclaratorRange(Source:&str, Span:Span) -> Option<(usize, usize)> {
 
 	while Before > 0
 		&& (Bytes[Before - 1] == b' ' || Bytes[Before - 1] == b'\t')
+
 	{
 		Before -= 1;
 	}
@@ -861,6 +934,7 @@ fn Apply(
 
 	Edits:Vec<(usize, usize, String)>,
 ) -> Result<String, String> {
+
 	let mut Sorted = Edits;
 
 	Sorted.sort_by_key(|Each| Each.0);
@@ -876,7 +950,9 @@ mod Tests {
 	fn Run(Source:&str) -> Option<String> {
 		crate::TypeScript::Fn(
 			Source,
+
 			"Test.ts",
+
 			&crate::Options::Struct::Default(),
 		)
 		.expect("transform")

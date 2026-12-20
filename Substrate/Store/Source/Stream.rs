@@ -18,6 +18,7 @@ use std::path::Path;
 /// One committed transaction's fan-out: its sequence, tables, views, hooks.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Step {
+
 	pub Seq:u64,
 
 	pub Reducer:String,
@@ -31,6 +32,7 @@ pub struct Step {
 
 /// The steps committed after `After`, ordered by `Seq`.
 pub fn Since(Store:&Path, After:u64) -> Result<Vec<Step>, String> {
+
 	if !Store.exists() {
 		return Ok(Vec::new());
 	}
@@ -62,6 +64,7 @@ pub fn Since(Store:&Path, After:u64) -> Result<Vec<Step>, String> {
 
 /// The highest committed sequence number, or 0 when the log is empty.
 pub fn Cursor(Store:&Path) -> Result<u64, String> {
+
 	if !Store.exists() {
 		return Ok(0);
 	}

@@ -83,15 +83,18 @@ Family! {
 
 /// SHA-256 over the policy's rail, cell and state.
 pub fn Digest_For(Each:&Type) -> String {
+
 	Operational::Seal::Digest(&[&Each.Rail, &Each.Cell, &Each.State])
 }
 
 /// The state of one rail, or `None` when the rail has no policy row.
 pub fn State_Of<'a>(Row:&'a [Type], Rail:&str) -> Option<&'a str> {
+
 	Spatial::Query::Lookup(Row, Rail)
 }
 
 impl Spatial::Query::Keyed_Row for Type {
+
 	fn Key(&self) -> &str { &self.Rail }
 
 	fn Value(&self) -> &str { &self.State }
@@ -100,11 +103,14 @@ impl Spatial::Query::Keyed_Row for Type {
 /// The stored seed policies: the three rails the boot `Advance` template
 /// ports, all on, at the face-0 root cell.
 fn Defaults_Decl() -> Vec<Type> {
+
 	let Root = Spatial::Cell::Key(1u64 << 60);
 
 	let Rails = [
 		"Rail/Capability.TauriIPC",
+
 		"Rail/Feature.Telemetry.Marks",
+
 		"Rail/Policy.Catch",
 	];
 

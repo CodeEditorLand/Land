@@ -24,6 +24,7 @@
 //! - Does not validate types; parse success is the only check here.
 
 use crate::{Options, Result};
+
 use super::PreservePass;
 
 /// Inline single-use bindings without reformatting the file.
@@ -36,6 +37,7 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> Result::Type<Option<String>> {
+
 	let (Rewritten, _) = Counted(Source, Options)?;
 
 	Ok(Rewritten)
@@ -51,6 +53,7 @@ pub fn Counted(
 
 	Options:&Options::Struct,
 ) -> Result::Type<(Option<String>, usize)> {
+
 	let mut Working = Source.to_owned();
 
 	let mut Inlined = 0usize;
@@ -92,9 +95,11 @@ mod Tests {
 		assert_eq!(
 			Fn(
 				"fn f() {\n	let X = 5;\n	g(X);\n}\n",
+
 				&Options::Struct::Default()
 			)
 			.expect("transform"),
+
 			Some("fn f() {\n	g(5);\n}\n".to_string())
 		);
 	}
@@ -104,23 +109,33 @@ mod Tests {
 	fn InlinesIntoIfScrutinee() {
 		let Input = concat!(
 			"fn f() {\n",
+
 			"	let Flag = true;\n",
+
 			"	if Flag {\n",
+
 			"		return;\n",
+
 			"	}\n",
+
 			"}\n",
 		);
 
 		let Expected = concat!(
 			"fn f() {\n",
+
 			"	if true {\n",
+
 			"		return;\n",
+
 			"	}\n",
+
 			"}\n",
 		);
 
 		assert_eq!(
 			Fn(Input, &Options::Struct::Default()).expect("transform"),
+
 			Some(Expected.to_string())
 		);
 	}
@@ -130,23 +145,33 @@ mod Tests {
 	fn ShorthandFieldGetsItsColon() {
 		let Input = concat!(
 			"fn f() {\n",
+
 			"	let Holes = 5;\n",
+
 			"	Out.push(Type {\n",
+
 			"		Holes,\n",
+
 			"	});\n",
+
 			"}\n",
 		);
 
 		let Expected = concat!(
 			"fn f() {\n",
+
 			"	Out.push(Type {\n",
+
 			"		Holes: 5,\n",
+
 			"	});\n",
+
 			"}\n",
 		);
 
 		assert_eq!(
 			Fn(Input, &Options::Struct::Default()).expect("transform"),
+
 			Some(Expected.to_string())
 		);
 	}
@@ -156,8 +181,11 @@ mod Tests {
 	fn WrapsAReceiverOperand() {
 		let Input = concat!(
 			"fn f() {\n",
+
 			"	let X = &a;\n",
+
 			"	X.to_string();\n",
+
 			"}\n",
 		);
 
@@ -165,6 +193,7 @@ mod Tests {
 
 		assert_eq!(
 			Fn(Input, &Options::Struct::Default()).expect("transform"),
+
 			Some(Expected.to_string())
 		);
 	}

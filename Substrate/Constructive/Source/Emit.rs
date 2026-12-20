@@ -26,6 +26,7 @@ pub fn Emit_Cfg_Flags(
 
 	Knowledge:&Path,
 ) -> Result<(), String> {
+
 	Directives.Watch(&Knowledge.to_string_lossy());
 
 	if !Knowledge.is_file() {
@@ -47,18 +48,24 @@ pub fn Emit_Cfg_Flags(
 	let Routes = Snapshot.Routes;
 
 	let Rails = if Compositions.iter().any(|Each| Each.Id == Active.Composition)
+
 	{
 		Store::Rail::Reduce(
 			&Capabilities,
+
 			&Compositions,
+
 			&Routes,
+
 			&Active.Composition,
+
 			&Rails,
 		)?
 		.0
 	} else {
 		Directives.Warn(&format!(
 			"composition `{}` is absent from Knowledge.redb; keeping stored rails",
+
 			Active.Composition
 		));
 
@@ -69,8 +76,11 @@ pub fn Emit_Cfg_Flags(
 
 	let Input = Store::Query::Table::Struct::new(
 		&Database,
+
 		Rails,
+
 		Subscriptions,
+
 		Vec::new(),
 	);
 
@@ -95,6 +105,7 @@ pub fn Emit_Route_Registration(
 
 	Dir:Option<&Path>,
 ) -> Result<(), String> {
+
 	Directives.Watch(&Knowledge.to_string_lossy());
 
 	let mut Rows = Vec::new();
@@ -117,18 +128,24 @@ pub fn Emit_Route_Registration(
 		let Compositions = Snapshot.Compositions;
 
 		Rails = if Compositions.iter().any(|Each| Each.Id == Active.Composition)
+
 		{
 			Store::Rail::Reduce(
 				&Capabilities,
+
 				&Compositions,
+
 				&Rows,
+
 				&Active.Composition,
+
 				&Existing,
 			)?
 			.0
 		} else {
 			Directives.Warn(&format!(
 				"composition `{}` is absent from Knowledge.redb; keeping stored rails",
+
 				Active.Composition
 			));
 
@@ -161,10 +178,14 @@ pub fn Settle_Expanded_Registries(
 
 	Dir:Option<&Path>,
 ) -> Result<usize, String> {
+
 	crate::Registry::Settle_Expanded(
 		Directives,
+
 		Knowledge,
+
 		Dir,
+
 		&Expanded_Registries(),
 	)
 }
@@ -696,11 +717,13 @@ pub fn Settle_Registries(
 
 	Dir:Option<&Path>,
 ) -> Result<usize, String> {
+
 	crate::Registry::Settle(Directives, Knowledge, Dir, &Registries())
 }
 
 /// Refuse when the store still waits for another Element's artefact.
 pub fn Verify_Claims(Knowledge:&Path) -> Result<(), String> {
+
 	if !Knowledge.is_file() {
 		return Ok(());
 	}
@@ -724,6 +747,7 @@ pub fn Verify_Claims(Knowledge:&Path) -> Result<(), String> {
 
 	B!(Guard(
 		Readiness.Ready,
+
 		format!("Mountain waits for: {}", Readiness.Waiting.join(", "))
 	));
 
@@ -738,6 +762,7 @@ pub fn Verify_Protocol_Authority(
 
 	Owner:&Path,
 ) -> Result<(), String> {
+
 	if !Owner.exists() {
 		Directives.Warn(
 			"Vine is not checked out beside Mountain; `Proto/Vine.proto` was \

@@ -19,6 +19,7 @@ use Compositional::Keyed;
 /// One of the four machines that may activate a cell.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Machine {
+
 	/// The build/expansion machine.
 	Build,
 
@@ -52,6 +53,7 @@ Keyed! {
 }
 
 impl Machine {
+
 	/// Every machine.
 	pub fn All() -> [Self; 4] {
 		[Machine::Build, Machine::Runtime, Machine::Dev, Machine::Recovery]
@@ -61,6 +63,7 @@ impl Machine {
 /// The state of one activation.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum State {
+
 	/// No cue has arrived.
 	Idle,
 
@@ -104,6 +107,7 @@ Keyed! {
 }
 
 impl State {
+
 	/// Whether the transition from `self` to `To` is legal.
 	pub fn Can_Transition(self, To:State) -> bool {
 		match self {
@@ -131,10 +135,15 @@ impl State {
 	pub fn All() -> [Self; 6] {
 		[
 			State::Idle,
+
 			State::Ready,
+
 			State::Active,
+
 			State::Suspended,
+
 			State::Stopped,
+
 			State::Failed,
 		]
 	}
@@ -143,6 +152,7 @@ impl State {
 /// Why an activation happened (or did not).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Reason {
+
 	/// A caller requested it.
 	Requested,
 
@@ -186,14 +196,20 @@ Keyed! {
 }
 
 impl Reason {
+
 	/// Every reason.
 	pub fn All() -> [Self; 6] {
 		[
 			Reason::Requested,
+
 			Reason::Cued,
+
 			Reason::Allowed,
+
 			Reason::Blocked,
+
 			Reason::Excluded,
+
 			Reason::Reused,
 		]
 	}
@@ -202,6 +218,7 @@ impl Reason {
 /// A request to activate a cell.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Cue {
+
 	/// The cue name.
 	pub Name:String,
 
@@ -210,6 +227,7 @@ pub struct Cue {
 }
 
 impl Cue {
+
 	/// Build a cue for one machine.
 	pub fn New(Name:&str, Machine:Machine) -> Self {
 		Self { Machine, Name:Name.to_string() }
@@ -251,6 +269,7 @@ impl Cue {
 /// A condition that must allow activation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Guard {
+
 	/// The guard name.
 	pub Name:String,
 
@@ -259,6 +278,7 @@ pub struct Guard {
 }
 
 impl Guard {
+
 	/// Build a guard decision.
 	pub fn New(Name:&str, Allow:bool) -> Self {
 		Self { Allow, Name:Name.to_string() }
@@ -306,6 +326,7 @@ impl Guard {
 /// One activation: a cue, its guard, its state and its reason.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Activation {
+
 	/// The cue that selected the cell.
 	pub Cue:Cue,
 
@@ -320,6 +341,7 @@ pub struct Activation {
 }
 
 impl Activation {
+
 	/// Build a new activation after evaluating its guard.
 	pub fn New(Cue:Cue, Guard:Guard) -> Self {
 		let State = match Guard.Allow {
@@ -342,6 +364,7 @@ impl Activation {
 		if !self.State.Can_Transition(To) {
 			return Err(format!(
 				"activation `{}` cannot move from `{:?}` to `{:?}`",
+
 				self.Cue.Name, self.State, To
 			));
 		}
@@ -363,6 +386,7 @@ impl Activation {
 		if self.State == State::Idle && self.Reason == Reason::Allowed {
 			return Err(format!(
 				"activation `{}` is idle but claims to be allowed",
+
 				self.Cue.Name
 			));
 		}
@@ -370,6 +394,7 @@ impl Activation {
 		if self.State == State::Ready && self.Reason == Reason::Blocked {
 			return Err(format!(
 				"activation `{}` is ready but claims to be blocked",
+
 				self.Cue.Name
 			));
 		}
@@ -381,11 +406,17 @@ impl Activation {
 	pub fn Text(&self) -> String {
 		format!(
 			"{}:{}:{}:{}:{}:{}",
+
 			self.Cue.Name,
+
 			self.Cue.Machine.Name(),
+
 			self.Guard.Name,
+
 			self.Guard.Allow,
+
 			self.State.Name(),
+
 			self.Reason.Name()
 		)
 	}
@@ -445,6 +476,7 @@ impl Activation {
 /// One invocation attempt of an activation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Invocation {
+
 	/// The activation being invoked.
 	pub Activation:Activation,
 
@@ -453,6 +485,7 @@ pub struct Invocation {
 }
 
 impl Invocation {
+
 	/// Start the first invocation attempt for an activation.
 	pub fn New(Activation:Activation) -> Self { Self { Activation, Attempt:1 } }
 
@@ -506,6 +539,7 @@ impl Invocation {
 /// The outcome of one invocation.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Outcome {
+
 	/// The invocation completed.
 	Completed,
 
@@ -517,6 +551,7 @@ pub enum Outcome {
 }
 
 impl Outcome {
+
 	/// The outcome's lowercase name.
 	pub fn Name(&self) -> &'static str {
 		match self {
@@ -550,6 +585,7 @@ impl Outcome {
 /// Authoritative evidence for one invocation.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Receipt {
+
 	/// The invocation that produced this receipt.
 	pub Invocation:Invocation,
 
@@ -561,6 +597,7 @@ pub struct Receipt {
 }
 
 impl Receipt {
+
 	/// Build a receipt.
 	pub fn New(Invocation:Invocation, Outcome:Outcome, Evidence:&str) -> Self {
 		Self { Evidence:Evidence.to_string(), Invocation, Outcome }
@@ -573,8 +610,11 @@ impl Receipt {
 	pub fn Text(&self) -> String {
 		format!(
 			"{}:{}:{}",
+
 			self.Invocation.Text(),
+
 			self.Outcome.Name(),
+
 			self.Evidence
 		)
 	}
@@ -591,7 +631,9 @@ impl Receipt {
 
 		let Out = Self::New(
 			Invocation::Parse(&Invocation_Text)?,
+
 			Outcome::Parse(Parts[7])?,
+
 			Parts[8],
 		);
 
@@ -612,6 +654,7 @@ impl Receipt {
 		if self.Evidence.is_empty() {
 			return Err(format!(
 				"receipt for `{}` has no evidence",
+
 				self.Invocation.Activation.Cue.Name
 			));
 		}

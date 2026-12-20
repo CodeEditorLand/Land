@@ -100,17 +100,23 @@ fn reading_returns_the_views_that_read_a_table() {
 
 #[test]
 fn refresh_computes_a_snapshot_and_refuses_unknown_reads() {
+
 	let At = Scratch("refresh");
 
 	View::Write(
 		&At,
+
 		&[
 			Row(
 				"Store/HostEntries",
+
 				"Store",
+
 				&["Host_Entry"],
+
 				"HostEntries.md",
 			),
+
 			Row("Store/Bogus", "Store", &["NotATable"], "Bogus.md"),
 		],
 	)
@@ -144,10 +150,12 @@ fn refresh_computes_a_snapshot_and_refuses_unknown_reads() {
 
 #[test]
 fn apply_rewrites_only_safe_changes() {
+
 	let At = Scratch("apply");
 
 	View::Write(
 		&At,
+
 		&[Row("Store/Services", "Store", &["Service"], "Services.md")],
 	)
 	.expect("write views");
@@ -158,6 +166,7 @@ fn apply_rewrites_only_safe_changes() {
 
 	let Err(Why) =
 		Migration::Apply(&At, "views", "Land.Knowledge.View/v2", "DropColumn")
+
 	else {
 		panic!("an unsafe change must be refused");
 	};
@@ -172,6 +181,7 @@ fn apply_rewrites_only_safe_changes() {
 
 	assert_eq!(
 		Migration::Stored_Schema(&At, "views").expect("stored").as_deref(),
+
 		Some("Land.Knowledge.View/v2")
 	);
 
@@ -185,6 +195,7 @@ fn apply_rewrites_only_safe_changes() {
 
 #[test]
 fn the_safe_change_allow_list_matches_spacetimedb() {
+
 	assert!(Operational::Migration::Safe("AddTable"));
 
 	assert!(Operational::Migration::Safe("PrivateToPublic"));

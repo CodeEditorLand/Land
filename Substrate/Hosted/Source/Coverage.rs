@@ -25,11 +25,13 @@
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
+
 use serde_json::Value;
 
 /// A coverage read or parse failure.
 #[derive(Debug)]
 pub enum Error {
+
 	/// The file could not be read.
 	Read(String),
 
@@ -38,6 +40,7 @@ pub enum Error {
 }
 
 impl Error {
+
 	/// The underlying failure message without a path prefix.
 	pub fn Message(&self) -> &str {
 		match self {
@@ -55,6 +58,7 @@ pub fn Canonical(Name:&str) -> bool { Name.contains('/') }
 /// Lenient top-level `observed` extraction: missing/mistyped arrays,
 /// non-strings and non-canonical bare names are ignored.
 pub fn Observed(Value:&Value) -> BBTreeSet<String> {
+
 	Value
 		.get("observed")
 		.and_then(|Item| Item.as_array())
@@ -71,6 +75,7 @@ pub fn Observed(Value:&Value) -> BBTreeSet<String> {
 
 /// Reads `Coverage.json` and extracts its top-level `observed` array.
 pub fn Read_Observed(Path:&Path) -> Result<BBTreeSet<String>, Error> {
+
 	let Text = crate::File::Read(Path).map_err(Error::Read)?;
 
 	let Value = crate::JSON::Parse(&Text).map_err(Error::Parse)?;
@@ -81,6 +86,7 @@ pub fn Read_Observed(Path:&Path) -> Result<BBTreeSet<String>, Error> {
 /// Reads `<Dir>/Coverage.json`, otherwise `<Dir>/Target/Coverage.json`; a
 /// missing file yields an empty set.
 pub fn Observed_In(Dir:&Path) -> Result<BBTreeSet<String>, Error> {
+
 	let Primary = Dir.join("Coverage.json");
 
 	if Primary.is_file() {

@@ -191,6 +191,7 @@ Family! {
 /// The canonical id of one surface: `Plane/Mechanism/Key`, plus `/Method` when
 /// the mechanism is method-level.
 pub fn Id_Of(Plane:&str, Mechanism:&str, Key:&str, Method:&str) -> String {
+
 	match Method.is_empty() {
 		true => format!("{Plane}/{Mechanism}/{Key}"),
 
@@ -201,6 +202,7 @@ pub fn Id_Of(Plane:&str, Mechanism:&str, Key:&str, Method:&str) -> String {
 /// One census row: a mechanism and its surface counts by status.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Census_Row {
+
 	pub Mechanism:String,
 
 	pub Total:usize,
@@ -216,6 +218,7 @@ pub struct Census_Row {
 
 /// Count surfaces per mechanism and status, sorted by mechanism.
 pub fn Census(Store:&std::path::Path) -> Result<Vec<Census_Row>, String> {
+
 	let mut By:bbtree::unsync::BBTreeMap<String, Census_Row> =
 		bbtree::unsync::BBTreeMap::new();
 

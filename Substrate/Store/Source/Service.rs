@@ -21,6 +21,7 @@ use Tabular::Table;
 /// How the container resolves a service: the derivation behind the key.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Resolution {
+
 	/// The mechanism that registers and resolves services (named by the
 	/// producer).
 	pub Mechanism:String,
@@ -128,6 +129,7 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
+
 	let Count = Write(Store, Services)?;
 
 	let Metadata = serde_json::json!({
@@ -141,7 +143,9 @@ pub fn Write_With(
 
 	crate::Family::Write_Metadata(
 		Store,
+
 		&Table::Metadata_For(Projection),
+
 		&Metadata,
 	)?;
 

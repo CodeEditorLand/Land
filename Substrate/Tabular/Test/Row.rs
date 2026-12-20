@@ -101,6 +101,7 @@ fn Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table() {
 
 #[test]
 fn Bytes_Refuses_A_Table_Open_Type_Mismatch() {
+
 	let At = Scratch("mismatch");
 
 	const Odd:redb::TableDefinition<'static, &'static str, u64> =
@@ -135,9 +136,12 @@ fn Bytes_Refuses_A_Table_Open_Type_Mismatch() {
 
 #[test]
 fn Parse_Preserves_Order_On_Inline_And_Parallel_Paths() {
+
 	let Small = vec![
 		(String::from("b"), vec![2u8]),
+
 		(String::from("a"), vec![1u8]),
+
 		(String::from("c"), vec![3u8]),
 	];
 
@@ -163,6 +167,7 @@ fn Parse_Preserves_Order_On_Inline_And_Parallel_Paths() {
 
 #[test]
 fn Parse_Propagates_The_Caller_Fault_Text() {
+
 	let Rows =
 		vec![(String::from("ok"), vec![1u8]), (String::from("bad"), vec![2u8])];
 
@@ -195,6 +200,7 @@ fn Parse_Propagates_The_Caller_Fault_Text() {
 
 #[derive(Serialize)]
 struct Item {
+
 	Id:String,
 
 	N:u32,
@@ -202,13 +208,16 @@ struct Item {
 
 #[test]
 fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
+
 	let First = vec![
 		Item { Id:String::from("b"), N:2 },
+
 		Item { Id:String::from("a"), N:1 },
 	];
 
 	let Second = vec![
 		Item { Id:String::from("a"), N:1 },
+
 		Item { Id:String::from("b"), N:2 },
 	];
 
@@ -229,6 +238,7 @@ fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
 
 	let Pairs = vec![
 		(String::from("a"), serde_json::to_vec(&Second[0]).expect("encode a")),
+
 		(String::from("b"), serde_json::to_vec(&Second[1]).expect("encode b")),
 	];
 
@@ -236,6 +246,7 @@ fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
 
 	let Changed = vec![
 		Item { Id:String::from("b"), N:2 },
+
 		Item { Id:String::from("a"), N:9 },
 	];
 

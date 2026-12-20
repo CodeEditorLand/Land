@@ -90,6 +90,7 @@ Family! {
 
 /// The next sequence number for one session.
 pub fn Next_Seq(Store:&std::path::Path, Session:&str) -> Result<u64, String> {
+
 	let Row = S!(Read(Store) |> Default);
 
 	Ok(Row
@@ -121,6 +122,7 @@ pub fn Record(
 
 	Verdict:&str,
 ) -> Result<Type, String> {
+
 	let Seq = Next_Seq(Store, Session)?;
 
 	let One = Type {
@@ -153,9 +155,11 @@ pub fn Record(
 /// Render one session's turns as JSONL lines: the redacted corpus export
 /// (records carry no personal paths).
 pub fn Export(Store:&std::path::Path, Session:&str) -> Result<String, String> {
+
 	let mut Out = Hosted::Text::Builder::New();
 
 	for Each in Read(Store)?.into_iter().filter(|Each| Each.Session == Session)
+
 	{
 		let Line = S!(Try(serde_json::to_string(&Each)))?;
 

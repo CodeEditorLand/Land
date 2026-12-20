@@ -24,6 +24,7 @@ use crate::Fallback::Size;
 /// The rules of one inlining pass.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// The largest AST node count an initialiser may have and still inline.
 	pub MaxSize:usize,
 
@@ -33,6 +34,7 @@ pub struct Struct {
 }
 
 impl Struct {
+
 	/// The rules an inlining pass starts from.
 	///
 	/// An inherent constructor rather than a `Default` impl: the trait

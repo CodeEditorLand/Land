@@ -33,6 +33,7 @@
 //! are the exported predicates shared with `Find` and `Rewrite`.
 
 use proc_macro2::{TokenStream, TokenTree};
+
 use syn::{
 	Pat,
 	Stmt,
@@ -52,6 +53,7 @@ use syn::{
 /// Returns the count, whether a read sits inside a closure body, and whether
 /// a read sits inside a loop body.
 pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool) {
+
 	let mut Total = 0usize;
 
 	let mut InClosure = false;
@@ -135,6 +137,7 @@ pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool) {
 
 /// Whether the statement re-declares `Target` at this scope depth.
 fn IsTopLevelShadow(Stmt:&Stmt, Target:&str) -> bool {
+
 	match Stmt {
 		Stmt::Local(Local) => {
 			match &Local.pat {
@@ -150,6 +153,7 @@ fn IsTopLevelShadow(Stmt:&Stmt, Target:&str) -> bool {
 
 /// The visitor that counts one identifier.
 struct ExprCounter<'a> {
+
 	/// The identifier name being counted.
 	Target:&'a str,
 
@@ -167,6 +171,7 @@ struct ExprCounter<'a> {
 }
 
 impl<'ast> Visit<'ast> for ExprCounter<'ast> {
+
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		match Node.path.get_ident() {
 			Some(Identifier) => {
@@ -314,6 +319,7 @@ impl<'ast> Visit<'ast> for ExprCounter<'ast> {
 
 /// Count the identifiers in a macro's token stream, descending into groups.
 fn CountIdentifiersInTokenStream(Tokens:&TokenStream, Target:&str) -> usize {
+
 	let mut Count = 0;
 
 	for Tree in Tokens.clone() {
@@ -329,6 +335,7 @@ fn CountIdentifiersInTokenStream(Tokens:&TokenStream, Target:&str) -> usize {
 			TokenTree::Literal(Literal) => {
 				Count += CountIdentifierInFormatLiteral(
 					&Literal.to_string(),
+
 					Target,
 				);
 			},
@@ -342,6 +349,7 @@ fn CountIdentifiersInTokenStream(Tokens:&TokenStream, Target:&str) -> usize {
 
 /// Count the implicit `{Target}` captures inside one format literal.
 fn CountIdentifierInFormatLiteral(Literal:&str, Target:&str) -> usize {
+
 	match Literal.starts_with('"') || Literal.starts_with('r') {
 		true => {},
 
@@ -404,11 +412,13 @@ fn CountIdentifierInFormatLiteral(Literal:&str, Target:&str) -> usize {
 
 /// Whether any statement re-declares `Target`.
 pub fn Block_Shadows(Stmts:&[Stmt], Target:&str) -> bool {
+
 	Stmts.iter().any(|Statement| IsTopLevelShadow(Statement, Target))
 }
 
 /// Whether a closure parameter re-declares `Target`.
 pub fn Closure_Shadows(Closure:&syn::ExprClosure, Target:&str) -> bool {
+
 	Closure.inputs.iter().any(|Input| {
 		match Input {
 			Pat::Ident(Identifier) => Identifier.ident == Target,

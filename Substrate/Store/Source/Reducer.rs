@@ -96,6 +96,7 @@ macro_rules! Rows {
 }
 
 fn Defaults_Decl() -> Vec<Type> {
+
 	Rows! {
 		("Tree::Derive", "Store", "Reduce", &["Service", "Channel", "Proxy", "Schema", "Command", "Condition", "Event", "StateFamily", "Keybinding", "ExtensionPoint", "Menu"], &["Tree"]),
 
@@ -152,6 +153,7 @@ fn Defaults_Decl() -> Vec<Type> {
 /// The reducers registered with one lifecycle (`Init`, `Connected`,
 /// `Disconnected`, `Upgrade`).
 pub fn With_Lifecycle(Store:&Path, Which:&str) -> Result<Vec<Type>, String> {
+
 	Ok(Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Lifecycle == Which)
@@ -166,6 +168,7 @@ pub fn Run_In_Context(
 
 	Context:&Operational::Context::Type,
 ) -> Result<String, String> {
+
 	Operational::Context::With(Context.clone(), || Run(Store, Id))
 }
 
@@ -177,6 +180,7 @@ pub fn Run_Lifecycle(
 
 	Which:&str,
 ) -> Result<Vec<(String, String)>, String> {
+
 	Run_Lifecycle_With(Store, Which, "", "")
 }
 
@@ -192,6 +196,7 @@ pub fn Run_Lifecycle_With(
 
 	Connection:&str,
 ) -> Result<Vec<(String, String)>, String> {
+
 	let Rows = With_Lifecycle(Store, Which)?;
 
 	if Rows.is_empty() {
@@ -204,6 +209,7 @@ pub fn Run_Lifecycle_With(
 		for Each in &Rows {
 			let Outcome = Operational::Context::With(
 				Operational::Context::For_Lifecycle(Which, Owner, Connection),
+
 				|| Run(Store, &Each.Id),
 			)?;
 
@@ -222,6 +228,7 @@ thread_local! {
 
 /// The outermost reducer currently executing (empty outside any `Run`).
 pub fn Active() -> String {
+
 	S!(Running.with(|Cell| Cell.borrow().first().cloned()) |> Default)
 }
 
@@ -237,6 +244,7 @@ static Registered:OnceLock<std::sync::Mutex<Vec<(String, External)>>> =
 /// `Reducer::Run` can dispatch its reducers without this crate depending on
 /// the Element.
 pub fn Register(Id:&str, Handler:External) {
+
 	let Registry = Registered.get_or_init(|| std::sync::Mutex::new(Vec::new()));
 
 	let mut Guard = match Registry.lock() {
@@ -258,6 +266,7 @@ pub fn Register(Id:&str, Handler:External) {
 
 /// The handler registered for `Id`, when an Element registered one.
 fn External_For(Id:&str) -> Option<External> {
+
 	let Registry = Registered.get_or_init(|| std::sync::Mutex::new(Vec::new()));
 
 	let Guard = match Registry.lock() {
@@ -274,6 +283,7 @@ fn External_For(Id:&str) -> Option<External> {
 /// refused by name, naming its Element and Kind; an id the table does not know
 /// is refused too.
 pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
+
 	Running.with(|Cell| Cell.borrow_mut().push(Id.to_string()));
 
 	let Outcome = Run_Inner(Store, Id);
@@ -286,6 +296,7 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 }
 
 fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
+
 	// A reducer is one transaction: every `Write_Rows` inside joins it and a
 	// failure (including a hook's) rolls the whole reducer back.
 	crate::Family::Txn(Store, || {
@@ -301,6 +312,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						.map(|Each| {
 							format!(
 								"{}|{}|{}",
+
 								Each.Id, Each.Element, Each.Services
 							)
 						})
@@ -310,14 +322,19 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Seq = crate::Reduction::Append(
 					Store,
+
 					"Tree::Derive",
+
 					&Digest,
+
 					&[],
 				)?;
 
 				Ok(format!(
 					"derive Tree::Derive -> {} tree(s), reduction {:?}",
+
 					Rows.len(),
+
 					Seq
 				))
 			},
@@ -333,6 +350,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						.map(|Each| {
 							format!(
 								"{}|{}|{}",
+
 								Each.Id, Each.Feature, Each.Tree
 							)
 						})
@@ -342,8 +360,11 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Seq = crate::Reduction::Append(
 					Store,
+
 					"Capability::Derive",
+
 					&Digest,
+
 					&[],
 				)?;
 
@@ -351,6 +372,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					"derive Capability::Derive -> {} capability(ies), \
 					 reduction {:?}",
 					Rows.len(),
+
 					Seq
 				))
 			},
@@ -368,6 +390,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						.map(|Each| {
 							format!(
 								"{}|{}|{}|{}",
+
 								Each.Id, Each.Rail, Each.Consumer, Each.Detail
 							)
 						})
@@ -377,8 +400,11 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Seq = crate::Reduction::Append(
 					Store,
+
 					"Subscription::Derive",
+
 					&Digest,
+
 					&[],
 				)?;
 
@@ -386,6 +412,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					"derive Subscription::Derive -> {} subscription(s), \
 					 reduction {:?}",
 					Rows.len(),
+
 					Seq
 				))
 			},
@@ -401,9 +428,13 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						.map(|Each| {
 							format!(
 								"{}|{}|{}|{}",
+
 								Each.Family,
+
 								Each.Discovered,
+
 								Each.Implemented,
+
 								Each.Gap
 							)
 						})
@@ -413,14 +444,19 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Seq = crate::Reduction::Append(
 					Store,
+
 					"Position::Derive",
+
 					&Digest,
+
 					&[],
 				)?;
 
 				Ok(format!(
 					"derive Position::Derive -> {} family(ies), reduction {:?}",
+
 					Rows.len(),
+
 					Seq
 				))
 			},
@@ -442,7 +478,9 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Row = crate::Selection::Derive(
 					&Wanted,
+
 					&Compositions,
+
 					&Capabilities,
 				)?;
 
@@ -450,19 +488,25 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Digest = Operational::Seal::Digest(&[
 					&Row.Id,
+
 					&Row.Composition,
+
 					&Row.Host,
 				]);
 
 				let Seq = crate::Reduction::Append(
 					Store,
+
 					"Selection::Derive",
+
 					&Digest,
+
 					&[],
 				)?;
 
 				Ok(format!(
 					"reduce Selection::Derive -> {} for {}, reduction {:?}",
+
 					Row.Composition, Row.Host, Seq
 				))
 			},
@@ -480,9 +524,13 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let (Rails, Touches) = crate::Rail::Reduce(
 					&Capabilities,
+
 					&Compositions,
+
 					&Routes,
+
 					&Active.Composition,
+
 					&Existing,
 				)?;
 
@@ -502,8 +550,11 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Seq = crate::Reduction::Append(
 					Store,
+
 					"Rail::Reduce",
+
 					&Digest,
+
 					&Touch_Keys,
 				)?;
 
@@ -511,7 +562,9 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					"reduce Rail::Reduce -> {} rail(s), {} touch(es), \
 					 reduction {:?}",
 					Rails.len(),
+
 					Touches.len(),
+
 					Seq
 				))
 			},
@@ -528,16 +581,23 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					.map(|One| -> Result<crate::Manifest::Type, String> {
 						let (Rails, _) = crate::Rail::Reduce(
 							&Capabilities,
+
 							&Compositions,
+
 							&Routes,
+
 							&One.Id,
+
 							&[],
 						)?;
 
 						Ok(crate::Manifest::Derive_From_Rails(
 							One,
+
 							&Rails,
+
 							&Capabilities,
+
 							&Routes,
 						))
 					})
@@ -551,8 +611,11 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						.map(|Each| {
 							format!(
 								"{}|{}|{}",
+
 								Each.Composition,
+
 								Each.Included.join(","),
+
 								Each.Forbidden.join(",")
 							)
 						})
@@ -562,8 +625,11 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Seq = crate::Reduction::Append(
 					Store,
+
 					"Manifest::Derive_From_Rails",
+
 					&Digest,
+
 					&[],
 				)?;
 
@@ -571,6 +637,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					"reduce Manifest::Derive_From_Rails -> {} manifest(s), \
 					 reduction {:?}",
 					Manifests.len(),
+
 					Seq
 				))
 			},
@@ -588,8 +655,11 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Seq = crate::Reduction::Append(
 					Store,
+
 					"Check::Run",
+
 					&Digest,
+
 					&[],
 				)?;
 
@@ -597,16 +667,22 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				Out.Text(&format!(
 					"reduce Check::Run -> {} diagnostic(s), reduction {:?}",
+
 					Diagnostics.len(),
+
 					Seq
 				));
 
 				for Each in &Diagnostics {
 					Out.Text(&format!(
 						"\n{}[{}]: {} at {}",
+
 						Each.Severity.to_lowercase(),
+
 						Each.Check,
+
 						Each.Message,
+
 						Each.Subject
 					));
 				}
@@ -632,8 +708,11 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Seq = crate::Reduction::Append(
 					Store,
+
 					"Key::Collect",
+
 					&Digest,
+
 					&[],
 				)?;
 
@@ -641,7 +720,9 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					"derive Key::Collect -> {} key(s) in {} families, \
 					 reduction {:?}",
 					Rows.len(),
+
 					Families.len(),
+
 					Seq
 				))
 			},
@@ -665,6 +746,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						.map(|Each| {
 							format!(
 								"{}|{}|{}",
+
 								Each.Id, Each.Element, Each.Type
 							)
 						})
@@ -674,8 +756,11 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Seq = crate::Reduction::Append(
 					Store,
+
 					"Feature::Derive",
+
 					&Digest,
+
 					&[],
 				)?;
 
@@ -683,8 +768,11 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					"derive Feature::Derive -> {} feature(s), {} hole(s) \
 					 [{}], reduction {:?}",
 					Rows.len(),
+
 					Holes.len(),
+
 					Holes.join(", "),
+
 					Seq
 				))
 			},
@@ -700,7 +788,9 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 				} else {
 					Ok(format!(
 						"reduce Cascade::Run -> {} step(s): {}",
+
 						Steps.len(),
+
 						Steps.join(", ")
 					))
 				}
@@ -806,6 +896,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				Ok(format!(
 					"reduce S2::Reflow -> {} row(s) changed",
+
 					Outcome.Changed
 				))
 			},
@@ -817,6 +908,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 				// back.
 				let Steps = crate::Family::Txn(
 					Store,
+
 					|| -> Result<Vec<String>, String> {
 						let mut Out:Vec<String> = Vec::new();
 
@@ -838,6 +930,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						.map(|Each| {
 							format!(
 								"{}|{}|{}",
+
 								Each.Id, Each.Count, Each.Digest
 							)
 						})
@@ -847,15 +940,21 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Seq = crate::Reduction::Append(
 					Store,
+
 					"Freeze::Run",
+
 					&Digest,
+
 					&[],
 				)?;
 
 				Ok(format!(
 					"reduce Freeze::Run -> {} lock(s), reduction {:?}: {}",
+
 					Locks.len(),
+
 					Seq,
+
 					Steps.join("; ")
 				))
 			},

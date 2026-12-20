@@ -37,6 +37,7 @@ use syn::{
 
 /// Whether the initialiser is small enough and free of `unsafe`.
 pub fn Fn(E:&Expr, MaxSize:usize) -> bool {
+
 	NodeCount(E) <= MaxSize && !ContainsUnsafe(E)
 }
 
@@ -48,6 +49,7 @@ pub fn Fn(E:&Expr, MaxSize:usize) -> bool {
 /// block is refused: inlining it can shorten a temporary's lifetime or
 /// reorder its effects.
 pub fn Pure(E:&Expr) -> bool {
+
 	let mut Detector = EffectDetector { Pure:true };
 
 	Detector.visit_expr(E);
@@ -62,6 +64,7 @@ pub fn Pure(E:&Expr) -> bool {
 /// `A` reads a moved value. A literal, a bare path or a reference to one may
 /// move because the binding itself already owns or borrows what it reads.
 pub fn Movable(E:&Expr) -> bool {
+
 	match E {
 		Expr::Lit(_) | Expr::Path(_) => true,
 
@@ -76,10 +79,12 @@ pub fn Movable(E:&Expr) -> bool {
 /// The visitor that refuses every expression form that can act, borrow a
 /// temporary or fail.
 struct EffectDetector {
+
 	Pure:bool,
 }
 
 impl<'ast> Visit<'ast> for EffectDetector {
+
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Pure {
 			false => return,
@@ -103,10 +108,12 @@ impl<'ast> Visit<'ast> for EffectDetector {
 
 /// The visitor that counts every expression node.
 struct NodeCounter {
+
 	Count:usize,
 }
 
 impl<'ast> Visit<'ast> for NodeCounter {
+
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		self.Count += 1;
 
@@ -116,6 +123,7 @@ impl<'ast> Visit<'ast> for NodeCounter {
 
 /// How many expression nodes the tree contains.
 fn NodeCount(E:&Expr) -> usize {
+
 	let mut Counter = NodeCounter { Count:0 };
 
 	Counter.visit_expr(E);
@@ -125,10 +133,12 @@ fn NodeCount(E:&Expr) -> usize {
 
 /// The visitor that notices an `unsafe` block.
 struct UnsafeDetector {
+
 	Found:bool,
 }
 
 impl<'ast> Visit<'ast> for UnsafeDetector {
+
 	fn visit_expr_unsafe(&mut self, _Node:&'ast syn::ExprUnsafe) {
 		self.Found = true;
 	}
@@ -136,6 +146,7 @@ impl<'ast> Visit<'ast> for UnsafeDetector {
 
 /// Whether the tree contains an `unsafe` block.
 fn ContainsUnsafe(E:&Expr) -> bool {
+
 	let mut Detector = UnsafeDetector { Found:false };
 
 	Detector.visit_expr(E);
@@ -246,6 +257,7 @@ mod Tests {
 
 		assert!(crate::Transform::Live::Fn(
 			&ParseExpr("var.clone()"),
+
 			&Between
 		));
 	}
@@ -258,6 +270,7 @@ mod Tests {
 
 		assert!(!crate::Transform::Live::Fn(
 			&ParseExpr("var.clone()"),
+
 			&Between
 		));
 	}
@@ -270,6 +283,7 @@ mod Tests {
 
 		assert!(!crate::Transform::Live::Fn(
 			&ParseExpr("path.clone()"),
+
 			&Between
 		));
 	}
@@ -282,6 +296,7 @@ mod Tests {
 
 		assert!(crate::Transform::Live::Fn(
 			&ParseExpr("path.clone()"),
+
 			&Between
 		));
 	}
@@ -304,6 +319,7 @@ mod Tests {
 
 		assert!(!crate::Transform::Live::Fn(
 			&ParseExpr("path.clone()"),
+
 			&Between
 		));
 	}

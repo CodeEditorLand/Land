@@ -15,6 +15,7 @@ use crate::{Block::Body, Render};
 
 /// The composition text of a shape's body for the reference table.
 pub fn Fn(Body:&Body) -> String {
+
 	match Body {
 		Body::Template(_) => String::from("template"),
 

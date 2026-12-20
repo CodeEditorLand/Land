@@ -439,8 +439,11 @@ pub mod Catalogue {
 
 			[
 				format!("{}/{}", self.Name(), Operations[0]),
+
 				format!("{}/{}", self.Name(), Operations[1]),
+
 				format!("{}/{}", self.Name(), Operations[2]),
+
 				format!("{}/{}", self.Name(), Operations[3]),
 			]
 		}
@@ -475,85 +478,121 @@ pub mod Catalogue {
 			match self {
 				Division::Survey => {
 					Same(Op, b"Locate")
+
 						|| Same(Op, b"Inventory")
+
 						|| Same(Op, b"Watch")
+
 						|| Same(Op, b"Acquire")
 				},
 
 				Division::Notation => {
 					Same(Op, b"Encode")
+
 						|| Same(Op, b"Seal")
+
 						|| Same(Op, b"Resolve")
+
 						|| Same(Op, b"Convert")
 				},
 
 				Division::Archive => {
 					Same(Op, b"Store")
+
 						|| Same(Op, b"Index")
+
 						|| Same(Op, b"Project")
+
 						|| Same(Op, b"Recover")
 				},
 
 				Division::Reason => {
 					Same(Op, b"Parse")
+
 						|| Same(Op, b"Extract")
+
 						|| Same(Op, b"Query")
+
 						|| Same(Op, b"Infer")
 				},
 
 				Division::Formation => {
 					Same(Op, b"Bind")
+
 						|| Same(Op, b"Constrain")
+
 						|| Same(Op, b"Resolve")
+
 						|| Same(Op, b"Specialise")
 				},
 
 				Division::Fabrication => {
 					Same(Op, b"Lower")
+
 						|| Same(Op, b"Emit")
+
 						|| Same(Op, b"Patch")
+
 						|| Same(Op, b"Compile")
 				},
 
 				Division::Motion => {
 					Same(Op, b"Enqueue")
+
 						|| Same(Op, b"Schedule")
+
 						|| Same(Op, b"Invoke")
+
 						|| Same(Op, b"Cancel")
 				},
 
 				Division::Continuity => {
 					Same(Op, b"Transition")
+
 						|| Same(Op, b"Replicate")
+
 						|| Same(Op, b"Merge")
+
 						|| Same(Op, b"Reconcile")
 				},
 
 				Division::Exchange => {
 					Same(Op, b"Route")
+
 						|| Same(Op, b"Stream")
+
 						|| Same(Op, b"Batch")
+
 						|| Same(Op, b"Deliver")
 				},
 
 				Division::Custody => {
 					Same(Op, b"Grant")
+
 						|| Same(Op, b"Acquire")
+
 						|| Same(Op, b"Isolate")
+
 						|| Same(Op, b"Release")
 				},
 
 				Division::Interaction => {
 					Same(Op, b"Edit")
+
 						|| Same(Op, b"Render")
+
 						|| Same(Op, b"Input")
+
 						|| Same(Op, b"Present")
 				},
 
 				Division::Evidence => {
 					Same(Op, b"Measure")
+
 						|| Same(Op, b"Verify")
+
 						|| Same(Op, b"Explain")
+
 						|| Same(Op, b"Publish")
 				},
 			}
@@ -617,6 +656,7 @@ pub mod Catalogue {
 		if Divisions.len() != 12 {
 			return Err(format!(
 				"Composite catalogue has {} Divisions, expected 12",
+
 				Divisions.len()
 			));
 		}
@@ -629,7 +669,9 @@ pub mod Catalogue {
 			if Addresses.len() != 4 {
 				return Err(format!(
 					"Division `{}` has {} Operations, expected 4",
+
 					Division.Name(),
+
 					Addresses.len()
 				));
 			}
@@ -704,9 +746,13 @@ pub mod Level {
 		pub fn All() -> [Self; 5] {
 			[
 				Level::Products,
+
 				Level::Application,
+
 				Level::Orchestration,
+
 				Level::Assemblies,
+
 				Level::Composite,
 			]
 		}
@@ -721,6 +767,7 @@ pub mod Level {
 /// A pure material: one named operation with its typed input and output.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Material {
+
 	/// The material's name.
 	pub Name:String,
 
@@ -738,6 +785,7 @@ pub struct Material {
 }
 
 impl Material {
+
 	/// Build one material.
 	pub fn New(
 		Name:&str,
@@ -782,8 +830,11 @@ impl Material {
 		if !self.Division.Has_Operation(&self.Operation) {
 			return Err(format!(
 				"material `{}` names Operation `{}` outside Division `{}`",
+
 				self.Name,
+
 				self.Operation,
+
 				self.Division.Name()
 			));
 		}
@@ -791,6 +842,7 @@ impl Material {
 		if self.Input.is_empty() || self.Output.is_empty() {
 			return Err(format!(
 				"material `{}` must name its input and output kinds",
+
 				self.Name
 			));
 		}
@@ -802,10 +854,15 @@ impl Material {
 	pub fn Text(&self) -> String {
 		format!(
 			"{}|{}|{}|{}|{}",
+
 			self.Name,
+
 			self.Division.Name(),
+
 			self.Operation,
+
 			self.Input,
+
 			self.Output
 		)
 	}
@@ -825,9 +882,13 @@ impl Material {
 
 		let Out = Self::New(
 			Parts[0],
+
 			Catalogue::Division::Find(Parts[1])?,
+
 			Parts[2],
+
 			Parts[3],
+
 			Parts[4],
 		);
 
@@ -840,6 +901,7 @@ impl Material {
 /// A named assembly of materials and other assemblies.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Assembly {
+
 	/// The assembly's name.
 	pub Name:String,
 
@@ -858,10 +920,12 @@ pub struct Assembly {
 
 /// The Division/Operation address of each material, in order.
 pub fn Addresses(Materials:&[Material]) -> Vec<String> {
+
 	Materials.iter().filter_map(|Each| Each.Address()).collect()
 }
 
 impl Assembly {
+
 	/// Build one assembly from its name, materials and required/provided keys.
 	pub fn From_Materials(
 		Name:&str,
@@ -943,6 +1007,7 @@ impl Assembly {
 			if !Seen.insert(Material.as_str()) {
 				return Err(format!(
 					"assembly `{}` repeats material `{Material}`",
+
 					self.Name
 				));
 			}
@@ -954,6 +1019,7 @@ impl Assembly {
 			if Assembly.is_empty() {
 				return Err(format!(
 					"assembly `{}` names an empty nested assembly",
+
 					self.Name
 				));
 			}
@@ -961,6 +1027,7 @@ impl Assembly {
 			if !Nested.insert(Assembly.as_str()) {
 				return Err(format!(
 					"assembly `{}` repeats assembly `{Assembly}`",
+
 					self.Name
 				));
 			}
@@ -970,6 +1037,7 @@ impl Assembly {
 			if Material.is_empty() {
 				return Err(format!(
 					"assembly `{}` names an empty material",
+
 					self.Name
 				));
 			}
@@ -981,6 +1049,7 @@ impl Assembly {
 			if Key.is_empty() {
 				return Err(format!(
 					"assembly `{}` requires an empty key",
+
 					self.Name
 				));
 			}
@@ -988,6 +1057,7 @@ impl Assembly {
 			if !Required.insert(Key.as_str()) {
 				return Err(format!(
 					"assembly `{}` repeats required key `{Key}`",
+
 					self.Name
 				));
 			}
@@ -999,6 +1069,7 @@ impl Assembly {
 			if Key.is_empty() {
 				return Err(format!(
 					"assembly `{}` provides an empty key",
+
 					self.Name
 				));
 			}
@@ -1006,6 +1077,7 @@ impl Assembly {
 			if !Provided.insert(Key.as_str()) {
 				return Err(format!(
 					"assembly `{}` repeats provided key `{Key}`",
+
 					self.Name
 				));
 			}
@@ -1033,10 +1105,15 @@ impl Assembly {
 	pub fn Text(&self) -> String {
 		format!(
 			"{}|m:{}|a:{}|r:{}|p:{}",
+
 			self.Name,
+
 			self.Materials.join(","),
+
 			self.Assemblies.join(","),
+
 			self.Requires.join(","),
+
 			self.Provides.join(",")
 		)
 	}
@@ -1094,6 +1171,7 @@ impl Assembly {
 
 /// A pure value provider: supplies named values to a material or assembly.
 pub trait Value_Provider {
+
 	/// Provide one named value, when present.
 	fn Provide(&self, Key:&str) -> Option<String>;
 }
@@ -1102,6 +1180,7 @@ pub trait Value_Provider {
 pub struct Empty;
 
 impl Value_Provider for Empty {
+
 	fn Provide(&self, _Key:&str) -> Option<String> { None }
 }
 
@@ -1109,6 +1188,7 @@ impl Value_Provider for Empty {
 /// evidence that admitted it.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Qualification {
+
 	/// The `Division/Operation` address the qualification covers.
 	pub Operation:String,
 
@@ -1117,6 +1197,7 @@ pub struct Qualification {
 }
 
 impl Qualification {
+
 	/// Build a qualification for one operation and its evidence.
 	pub fn New(Operation:&str, Evidence:&str) -> Self {
 		Self { Evidence:Evidence.to_string(), Operation:Operation.to_string() }
@@ -1128,6 +1209,7 @@ impl Qualification {
 		if self.Evidence.is_empty() {
 			return Err(format!(
 				"qualification for `{}` names no evidence",
+
 				self.Operation
 			));
 		}
@@ -1136,6 +1218,7 @@ impl Qualification {
 			self.Operation.split_once('/').ok_or_else(|| {
 				format!(
 					"qualification `{}` is not a Division/Operation address",
+
 					self.Operation
 				)
 			})?;
@@ -1182,6 +1265,7 @@ impl Qualification {
 /// A qualified concrete implementation of one Operation.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Provider {
+
 	/// The provider's unique name.
 	pub Name:String,
 
@@ -1196,6 +1280,7 @@ pub struct Provider {
 }
 
 impl Provider {
+
 	/// Build a provider from its parts.
 	pub fn New(
 		Name:&str,
@@ -1230,6 +1315,7 @@ impl Provider {
 		if self.Implementation.is_empty() {
 			return Err(format!(
 				"provider `{}` names no implementation",
+
 				self.Name
 			));
 		}
@@ -1239,6 +1325,7 @@ impl Provider {
 		if self.Qualification.Operation != self.Operation {
 			return Err(format!(
 				"provider `{}` implements `{}` but is qualified for `{}`",
+
 				self.Name, self.Operation, self.Qualification.Operation
 			));
 		}
@@ -1250,9 +1337,13 @@ impl Provider {
 	pub fn Text(&self) -> String {
 		format!(
 			"{}|{}|{}|{}",
+
 			self.Name,
+
 			self.Operation,
+
 			self.Implementation,
+
 			self.Qualification.Text()
 		)
 	}
@@ -1274,7 +1365,9 @@ impl Provider {
 
 		let Qualification = Qualification::Parse(&format!(
 			"{}|{}",
+
 			Parts.next()?,
+
 			Parts.next()?
 		))?;
 
@@ -1293,6 +1386,7 @@ impl Provider {
 /// Check every provider has a unique name and a qualification for its
 /// operation.
 pub fn Providers_Qualified(Providers:&[Provider]) -> Result<(), String> {
+
 	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for Each in Providers {

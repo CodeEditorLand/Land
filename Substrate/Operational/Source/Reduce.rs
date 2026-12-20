@@ -18,6 +18,7 @@ pub fn By_Key<T, K:Ord + PartialEq, F:Fn(&T) -> K>(
 
 	Key:F,
 ) -> Vec<T> {
+
 	let mut Out = Row;
 
 	Out.sort_by(|A, B| Key(A).cmp(&Key(B)));
@@ -33,7 +34,9 @@ pub fn By_Key<T, K:Ord + PartialEq, F:Fn(&T) -> K>(
 pub fn Referrers<I, S>(Files:I, Own:&str) -> usize
 where
 	I: IntoIterator<Item = S>,
+
 	S: AsRef<str>, {
+
 	let mut Seen = std::collections::BTreeSet::new();
 
 	for File in Files {

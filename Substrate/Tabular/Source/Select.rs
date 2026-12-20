@@ -18,6 +18,7 @@ pub fn Select<T, K:Ord>(
 
 	Key:impl Fn(&T) -> K,
 ) -> Vec<T> {
+
 	let mut Out:Vec<T> =
 		Rows.into_iter().filter(|Each| Predicate(Each)).collect();
 
@@ -28,6 +29,7 @@ pub fn Select<T, K:Ord>(
 
 /// Sort rows in place by a projected key.
 pub fn Sort_By<T, K:Ord>(Rows:&mut [T], Key:impl Fn(&T) -> K) {
+
 	// Cache each projected key once instead of recomputing it on every
 	// comparison: callers project owned tuples and strings, so the naive
 	// comparator allocated two keys per comparison.

@@ -15,6 +15,7 @@
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use proc_macro2::{Span, TokenStream};
+
 use Lexical::{
 	Block as Block_Module,
 	Block::{Body, Declaration},
@@ -25,10 +26,12 @@ use Lexical::{
 };
 
 fn Pieces(Source:&str) -> Vec<Piece> {
+
 	From_Stream(Source.parse::<TokenStream>().expect("source lexes"))
 }
 
 fn Parse(Source:&str) -> Block_Module::Block {
+
 	Block_Module::Fn(&Pieces(Source)).expect("block parses")
 }
 
@@ -37,6 +40,7 @@ fn Word(Text:&str) -> Piece { Piece::Leaf(Leaf::Ident(Text)) }
 fn Punct(Text:&str) -> Piece { Piece::Leaf(Leaf::Punct(Text)) }
 
 fn Split(Block:&Block_Module::Block) -> (Vec<Declaration>, Vec<&Declaration>) {
+
 	let Atom:Vec<Declaration> =
 		Block.Entry.iter().filter(|Each| Each.Is_Atom).cloned().collect();
 
@@ -48,6 +52,7 @@ fn Split(Block:&Block_Module::Block) -> (Vec<Declaration>, Vec<&Declaration>) {
 
 #[test]
 fn Index_Finds_Atoms_By_Arity_And_Shapes_By_Name() {
+
 	let Parsed = Parse(
 		r#"
 		atom A(X) = quote { #X };
@@ -64,11 +69,13 @@ fn Index_Finds_Atoms_By_Arity_And_Shapes_By_Name() {
 
 	assert_eq!(
 		Index.Atom("A", 1).map(|Each| Each.Parameter.clone()),
+
 		Some(vec![String::from("X")])
 	);
 
 	assert_eq!(
 		Index.Atom("A", 2).map(|Each| Each.Parameter.clone()),
+
 		Some(vec![String::from("X"), String::from("Y")])
 	);
 
@@ -83,6 +90,7 @@ fn Index_Finds_Atoms_By_Arity_And_Shapes_By_Name() {
 
 #[test]
 fn Fold_Composes_Atoms_And_Shapes_Into_A_Template() {
+
 	let Parsed = Parse(
 		r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
@@ -106,6 +114,7 @@ fn Fold_Composes_Atoms_And_Shapes_Into_A_Template() {
 
 #[test]
 fn Fold_Refuses_Bad_Pipes_Unknown_Steps_And_Arity() {
+
 	let Parsed = Parse(
 		r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
@@ -149,6 +158,7 @@ fn Fold_Refuses_Bad_Pipes_Unknown_Steps_And_Arity() {
 
 	assert!(
 		Wrong_Atom.contains("atom `Key` expects 1 arguments, got 2"),
+
 		"{Wrong_Atom}"
 	);
 
@@ -158,6 +168,7 @@ fn Fold_Refuses_Bad_Pipes_Unknown_Steps_And_Arity() {
 		Wrong_Shape.contains(
 			"shape `Inner` expects 1 arguments after the input, got 2"
 		),
+
 		"{Wrong_Shape}"
 	);
 
@@ -168,6 +179,7 @@ fn Fold_Refuses_Bad_Pipes_Unknown_Steps_And_Arity() {
 
 #[test]
 fn Fold_Refuses_Empty_Pipes_And_Non_Template_Atoms() {
+
 	let Empty = Declaration {
 		Body:Body::Pipe(Vec::new()),
 
@@ -201,12 +213,14 @@ fn Fold_Refuses_Empty_Pipes_And_Non_Template_Atoms() {
 
 	assert!(
 		Why.contains("atom `A` must be a `quote { ... }` template"),
+
 		"{Why}"
 	);
 }
 
 #[test]
 fn Argument_Turns_Enclosing_Parameters_Into_Holes() {
+
 	let Shape = Declaration {
 		Body:Body::Pipe(Vec::new()),
 
@@ -240,7 +254,9 @@ fn Argument_Turns_Enclosing_Parameters_Into_Holes() {
 
 				Text:String::from(" "),
 			}),
+
 			Word("Y"),
+
 			Piece::Leaf(Leaf {
 				Joint:false,
 
@@ -251,6 +267,7 @@ fn Argument_Turns_Enclosing_Parameters_Into_Holes() {
 				Text:String::from(" "),
 			}),
 		],
+
 		&Shape,
 	);
 
@@ -259,6 +276,7 @@ fn Argument_Turns_Enclosing_Parameters_Into_Holes() {
 
 #[test]
 fn Composition_Renders_Template_And_Pipe_Bodies() {
+
 	let Parsed = Parse(
 		r#"
 		shape Template(X) = quote { #X };
@@ -275,6 +293,7 @@ fn Composition_Renders_Template_And_Pipe_Bodies() {
 
 #[test]
 fn Hole_Builds_The_Hash_Identifier_Pair() {
+
 	let Pieces = Hole::Fn("Input");
 
 	assert_eq!(Pieces.len(), 2);
@@ -304,6 +323,7 @@ fn Hole_Builds_The_Hash_Identifier_Pair() {
 
 #[test]
 fn Strip_Paren_Drops_One_Outer_Paren_Pair_Only() {
+
 	let Inner = Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Word("x")]));
 
 	let Outer =
@@ -319,6 +339,7 @@ fn Strip_Paren_Drops_One_Outer_Paren_Pair_Only() {
 
 	let Bracketed = Strip_Paren::Fn(&[Piece::Group(Group_Of(
 		Delimiter::Bracket,
+
 		vec![Word("x")],
 	))]);
 
@@ -334,7 +355,9 @@ fn Strip_Paren_Drops_One_Outer_Paren_Pair_Only() {
 
 			Text:String::from(" "),
 		}),
+
 		Word("y"),
+
 		Piece::Leaf(Leaf {
 			Joint:false,
 
@@ -351,12 +374,16 @@ fn Strip_Paren_Drops_One_Outer_Paren_Pair_Only() {
 
 #[test]
 fn Substitute_Replaces_Input_And_Arguments_And_Keeps_Unmatched_Hash() {
+
 	let Template = Pieces("#Input.get(#Key)");
 
 	let Output = Substitute::Fn(
 		&Template,
+
 		&[Word("value")],
+
 		&[(String::from("Key"), vec![Word("k")])],
+
 		None,
 	);
 
@@ -364,8 +391,11 @@ fn Substitute_Replaces_Input_And_Arguments_And_Keeps_Unmatched_Hash() {
 
 	let Nested = Substitute::Fn(
 		&Pieces("f(#Input, #Key)"),
+
 		&[Word("a")],
+
 		&[(String::from("Key"), vec![Word("b")])],
+
 		Some(Span::call_site()),
 	);
 
@@ -378,6 +408,7 @@ fn Substitute_Replaces_Input_And_Arguments_And_Keeps_Unmatched_Hash() {
 	let Spaced = Substitute::Fn(
 		&[
 			Punct("#"),
+
 			Piece::Leaf(Leaf {
 				Joint:false,
 
@@ -387,10 +418,14 @@ fn Substitute_Replaces_Input_And_Arguments_And_Keeps_Unmatched_Hash() {
 
 				Text:String::from(" "),
 			}),
+
 			Word("Input"),
 		],
+
 		&[Word("x")],
+
 		&[],
+
 		None,
 	);
 

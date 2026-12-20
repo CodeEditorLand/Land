@@ -27,6 +27,7 @@ pub fn Build(
 
 	Fragment:&str,
 ) -> String {
+
 	let mut Out = format!("{Scheme}://{Authority}{Path}");
 
 	if !Query.is_empty() {
@@ -49,6 +50,7 @@ pub fn File(Path:&str) -> String { format!("file://{Path}") }
 
 /// Percent-encodes a query value, using `+` for spaces.
 pub fn Query_Encode(Text:&str) -> String {
+
 	let mut Out = String::with_capacity(Text.len());
 
 	for Byte in Text.bytes() {

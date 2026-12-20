@@ -17,6 +17,7 @@ use std::fmt::Write as _;
 
 /// Escapes HTML special characters in text.
 pub fn HTML(Text:&str) -> String {
+
 	Text.replace('&', "&amp;")
 		.replace('<', "&lt;")
 		.replace('>', "&gt;")
@@ -25,6 +26,7 @@ pub fn HTML(Text:&str) -> String {
 
 /// Escapes `Text` into the body of a Rust string literal.
 pub fn Rust(Text:&str) -> String {
+
 	let mut Out = String::with_capacity(Text.len());
 
 	for Each in Text.chars() {

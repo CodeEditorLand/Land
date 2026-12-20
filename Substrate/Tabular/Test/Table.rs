@@ -176,6 +176,7 @@ fn Every_Table_Is_Typed_Named_And_Unique() {
 
 #[test]
 fn Metadata_And_Clock_Keys_Name_Their_Singleton_Tables() {
+
 	assert_eq!(Table::MetadataKey, "Metadata");
 
 	assert_eq!(Table::ClockKey, "Clock");
@@ -187,6 +188,7 @@ fn Metadata_And_Clock_Keys_Name_Their_Singleton_Tables() {
 
 #[test]
 fn Metadata_For_Is_Distinct_Per_Projection() {
+
 	assert_eq!(Table::Metadata_For("errors"), "Metadata/errors");
 
 	assert_eq!(Table::Metadata_For("routes"), "Metadata/routes");

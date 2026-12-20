@@ -29,6 +29,7 @@ use std::path::PathBuf;
 
 /// A fresh, non-existent store path for a test.
 pub fn Scratch(Name:&str) -> PathBuf {
+
 	let At = std::env::temp_dir()
 		.join(format!("land-store-{Name}-{}.redb", std::process::id()));
 
@@ -40,11 +41,13 @@ pub fn Scratch(Name:&str) -> PathBuf {
 /// A scratch directory with a seeded `tree/` and a store path, removed when the
 /// value drops: the shared shape the fixture-based tests used to repeat.
 pub struct Fixture {
+
 	/// The fixture's scratch root directory; removed when the value drops.
 	pub Root:PathBuf,
 }
 
 impl Fixture {
+
 	/// Create a fresh fixture directory with a seeded `tree/one.js`.
 	///
 	/// # Panics
@@ -106,5 +109,6 @@ impl Fixture {
 }
 
 impl Drop for Fixture {
+
 	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
 }

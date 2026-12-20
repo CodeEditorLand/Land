@@ -22,6 +22,7 @@ fn Rows_Digest<T:serde::Serialize>(
 
 	Key:impl Fn(&T) -> String,
 ) -> String {
+
 	::Tabular::Row::Digest(Rows, Key).unwrap_or_default()
 }
 
@@ -30,6 +31,7 @@ pub const Families:&[&str] = &["Rail", "Position", "Manifest", "Feature"];
 
 /// One derived value: the text, its input tables with digests, and the reducer.
 pub struct Value {
+
 	pub Text:String,
 
 	pub Inputs:Vec<(String, String)>,
@@ -41,6 +43,7 @@ pub struct Value {
 
 /// Evaluate one derived key (`Rail/<id>`, `Position/<family>`).
 pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
+
 	match Family {
 		"Rail" => {
 			let Capabilities = S!(crate::Capability::Read(Store) |> Default);
@@ -55,9 +58,13 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 
 			let (Rows, _) = crate::Rail::Reduce(
 				&Capabilities,
+
 				&Compositions,
+
 				&Routes,
+
 				&Active,
+
 				&Existing,
 			)?;
 
@@ -68,24 +75,32 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 
 			let Text = format!(
 				"Rail {} state={} seq={} digest={}",
+
 				Row.Id, Row.State, Row.Seq, Row.Digest
 			);
 
 			let Inputs = vec![
 				(
 					String::from("Capability"),
+
 					crate::Family::Table_Digest(Store, "Capability")?,
 				),
+
 				(
 					String::from("Composition"),
+
 					crate::Family::Table_Digest(Store, "Composition")?,
 				),
+
 				(
 					String::from("Route"),
+
 					crate::Family::Table_Digest(Store, "Route")?,
 				),
+
 				(
 					String::from("Selection"),
+
 					crate::Family::Table_Digest(Store, "Selection")?,
 				),
 			];
@@ -113,16 +128,23 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 				"Position {} family={} discovered={} modelled={} generated={} \
 				 implemented={} gap={}",
 				Row.Family,
+
 				Row.Family,
+
 				Row.Discovered,
+
 				Row.Modelled,
+
 				Row.Generated,
+
 				Row.Implemented,
+
 				Row.Gap
 			);
 
 			let Inputs = vec![(
 				String::from("Family"),
+
 				crate::Family::Table_Digest(Store, "Position")?,
 			)];
 
@@ -153,33 +175,46 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 
 			let Row = crate::Manifest::Derive_From_Rails(
 				&Composition,
+
 				&Rails,
+
 				&Capabilities,
+
 				&Routes,
 			);
 
 			let Text = format!(
 				"Manifest {} included={} forbidden={}",
+
 				Row.Composition,
+
 				Row.Included.join(","),
+
 				Row.Forbidden.join(",")
 			);
 
 			let Inputs = vec![
 				(
 					String::from("Composition"),
+
 					crate::Family::Table_Digest(Store, "Composition")?,
 				),
+
 				(
 					String::from("Rail"),
+
 					Rows_Digest(&Rails, |Each| Each.Id.clone()),
 				),
+
 				(
 					String::from("Capability"),
+
 					crate::Family::Table_Digest(Store, "Capability")?,
 				),
+
 				(
 					String::from("Route"),
+
 					crate::Family::Table_Digest(Store, "Route")?,
 				),
 			];
@@ -207,22 +242,32 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 				"Feature {} element={} capability={} reducer={} macro={} \
 				 checks={} rails={} type={}",
 				Row.Id,
+
 				Row.Element,
+
 				Row.Capability,
+
 				Row.Reducer,
+
 				Row.Macro,
+
 				Row.Checks.join(","),
+
 				Row.Rails.join(","),
+
 				Row.Type
 			);
 
 			let Inputs = vec![
 				(
 					String::from("Capability"),
+
 					crate::Family::Table_Digest(Store, "Capability")?,
 				),
+
 				(
 					String::from("Route"),
+
 					crate::Family::Table_Digest(Store, "Route")?,
 				),
 			];
