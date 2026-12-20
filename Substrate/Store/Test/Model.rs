@@ -14,7 +14,8 @@
 //!   name and pass a clean binary.
 //! - When `Target/Knowledge.redb` exists, the store's projections, checks and
 //!   replay MUST be current and checks MUST pass; otherwise those assertions
-//!   are skipped.
+//!   are skipped. This gate is ignored because Store is retired in favor of
+//!   Water Flow/Policy/Selfcheck.
 //!
 //! ## Limits
 //!
@@ -86,7 +87,10 @@ fn no_domain_names_in_store_source() {
 	assert!(Bad.is_empty(), "domain names in Store code: {Bad:?}");
 }
 
+// Retired with Store: live-store checks are superseded by Water's Flow,
+// Policy and Selfcheck gates.
 #[test]
+#[ignore = "Store retired in favor of Water"]
 fn the_store_requirements_projection_is_current() {
 	let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 

@@ -32,3 +32,11 @@ syn = { workspace = true, features = [
 	"extra-traits",
 ] }
 thiserror = { workspace = true }
+
+[[test]]
+name = "Syntactic"
+path = "Test/Syntactic.rs"
+
+[[test]]
+name = "Integration"
+path = "Test/Integration.rs"

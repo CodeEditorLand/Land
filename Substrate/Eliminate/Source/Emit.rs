@@ -149,4 +149,42 @@ mod Tests {
 
 		assert!(!At.exists());
 	}
+
+	/// A validator that rejects any text containing `g(f())` refuses the
+	/// rewrite, so the file keeps the original binding.
+	#[test]
+	fn CheckedRefusesValidatorRegression() {
+		fn Validate(
+			Text:&str,
+			_:&std::path::Path,
+		) -> Option<std::collections::BTreeMap<String, usize>> {
+			let mut Counts = std::collections::BTreeMap::new();
+
+			if Text.contains("g(f())") {
+				Counts.insert("TS1".to_string(), 1);
+			}
+
+			Some(Counts)
+		}
+
+		let At = Scratch("Checked.ts");
+
+		let _ = std::fs::remove_file(&At);
+
+		let Source = "function f() { const X = f(); g(X); }\n";
+
+		let Changed =
+			Checked(&At, Source, &Options::Struct::Default(), Validate)
+				.expect("emit");
+
+		assert!(Changed);
+
+		let Written = std::fs::read_to_string(&At).expect("read");
+
+		assert!(Written.contains("const X"), "got: {Written}");
+
+		assert!(!Written.contains("g(f())"));
+
+		let _ = std::fs::remove_file(&At);
+	}
 }

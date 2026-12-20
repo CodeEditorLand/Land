@@ -17,6 +17,9 @@
 //!   `continue` guards).
 //! - `MUST` keep an impure initialiser out of a loop, closure or function body
 //!   below the declaration (mechanism: `Pure`, `Escapes`).
+//! - `MUST` carry a binding's type annotation into the replacement as `(<init>
+//!   satisfies <Type>)` so the assignment check and the type survive the inline
+//!   (mechanism: `Decl.type_annotation`, `Replacement`).
 //! - `MUST` inline an impure or non-movable initialiser only into the statement
 //!   immediately after its declaration, only when the read is evaluated before
 //!   any effectful expression of that statement, and only when none of the
@@ -376,10 +379,28 @@ fn Pass(
 				None => continue,
 			};
 
-		let Replacement = match NeedsParens(Nodes, RefNodeId, Init) {
-			true => format!("({InitText})"),
+		let Replacement = match &Decl.type_annotation {
+			Some(Annotation) => {
+				let TypeSpan = Annotation.type_annotation.span();
 
-			false => InitText.to_string(),
+				let TypeText = match Source
+					.get(TypeSpan.start as usize..TypeSpan.end as usize)
+				{
+					Some(Text) => Text,
+
+					None => continue,
+				};
+
+				format!("({InitText} satisfies {TypeText})")
+			},
+
+			None => {
+				match NeedsParens(Nodes, RefNodeId, Init) {
+					true => format!("({InitText})"),
+
+					false => InitText.to_string(),
+				}
+			},
 		};
 
 		let mut Edits:Vec<(usize, usize, String)> =
@@ -920,5 +941,15 @@ mod Tests {
 }"#;
 
 		assert!(Run(Source).is_none(), "template with expression is impure");
+	}
+
+	/// A typed binding carries its annotation into the replacement.
+	#[test]
+	fn TypedConstCarriesAnnotation() {
+		let Source = "function f() { const X: number = 5; g(X); }\n";
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(Out.contains("(5 satisfies number)"), "got: {Out}");
 	}
 }
