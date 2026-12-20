@@ -17,7 +17,6 @@ use crate::{Fault, Summary};
 
 /// Parse one Rust file.
 pub fn Fn(Text:&str) -> Result<Summary::Type, Fault> {
-
 	let File = syn::parse_file(Text)
 		.map_err(|Each| Fault::Parse(format!("{Each}")))?;
 
@@ -90,13 +89,11 @@ pub fn Fn(Text:&str) -> Result<Summary::Type, Fault> {
 
 /// Record one declaration.
 fn Push(Into:&mut Vec<Summary::Item>, Kind:&str, Name:String) {
-
 	Into.push(Summary::Item { Kind:Kind.to_string(), Name });
 }
 
 /// Flatten a `use` tree into the paths it names.
 fn Flatten(Tree:&UseTree, Prefix:&mut Vec<String>, Into:&mut Vec<String>) {
-
 	match Tree {
 		UseTree::Path(One) => {
 			Prefix.push(One.ident.to_string());
@@ -134,7 +131,6 @@ fn Flatten(Tree:&UseTree, Prefix:&mut Vec<String>, Into:&mut Vec<String>) {
 
 /// One specifier from a prefix and a leaf.
 fn Join(Prefix:&[String], Leaf:&str) -> String {
-
 	if Prefix.is_empty() {
 		return Leaf.to_string();
 	}

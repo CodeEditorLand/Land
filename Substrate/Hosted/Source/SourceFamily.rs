@@ -42,7 +42,6 @@ pub const UNKNOWN:&str = "Unknown";
 
 /// Classifies a corroboration source label into its declared family.
 pub fn Family_Of(Source:&str) -> &'static str {
-
 	let Trimmed = Source.trim();
 
 	if let Some((Prefix, _)) = Trimmed.split_once(':') {
@@ -85,7 +84,6 @@ pub fn Family_Of(Source:&str) -> &'static str {
 /// Returns the independence lineage of a source: `Replay` collapses into
 /// `Probe` because the replay ledger is derived from the probe ledger.
 pub fn Lineage_Of(Source:&str) -> &'static str {
-
 	match Family_Of(Source) {
 		REPLAY => PROBE,
 
@@ -95,7 +93,6 @@ pub fn Lineage_Of(Source:&str) -> &'static str {
 
 /// Returns the sorted distinct known lineages of the given sources.
 pub fn Independent_Families(Sources:&[String]) -> BBTreeSet<String> {
-
 	let mut Out:BBTreeSet<String> = BBTreeSet::new();
 
 	for Source in Sources {
@@ -111,6 +108,5 @@ pub fn Independent_Families(Sources:&[String]) -> BBTreeSet<String> {
 
 /// Whether the sources span at least two distinct known lineages.
 pub fn Independent(Sources:&[String]) -> bool {
-
 	Independent_Families(Sources).len() >= 2
 }

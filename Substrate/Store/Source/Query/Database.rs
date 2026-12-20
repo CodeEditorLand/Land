@@ -21,7 +21,6 @@ pub trait DB: salsa::Database {}
 #[salsa::db]
 #[derive(Default, Clone)]
 pub struct Store {
-
 	/// Salsa's own storage for this database.
 	pub storage:salsa::Storage<Self>,
 }

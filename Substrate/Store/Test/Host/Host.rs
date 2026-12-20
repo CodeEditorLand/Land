@@ -221,7 +221,6 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 /// The tauri resource key of a repo-relative source address (relative to
 /// `Element/Mountain`, where `tauri.conf.json` lives).
 fn Resource_Key(From:&str) -> String {
-
 	match From.strip_prefix("Element/Mountain/") {
 		Some(Rest) => Rest.to_string(),
 
@@ -237,9 +236,7 @@ fn Resource_Key(From:&str) -> String {
 
 #[test]
 fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
-
 {
-
 	let Entries = Store::Host::Entry::Defaults();
 
 	let Map = |Host:&str| -> bbtree::unsync::BBTreeMap<String, String> {
@@ -257,51 +254,33 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 	for (Key, To) in [
 		(
 			"../Cocoon/Target/Bootstrap/Implementation/Cocoon",
-
 			"Cocoon/Target/Bootstrap/Implementation/Cocoon",
 		),
-
 		(
 			"../Rest/Target/Microsoft/VSCode/extensions.manifest.json",
-
 			"extensions.manifest.json",
 		),
-
 		("../Sky/Target/product.json", "product.json"),
-
 		("Proto/Vine.proto", "MountainRoute/Proto/Vine.proto"),
-
 		("../Sky/Target/Favicon", "Favicon"),
-
 		("../Sky/Target/Isolation", "Isolation"),
-
 		("../Sky/Target/Manifest.json", "Manifest.json"),
-
 		("../Sky/Target/_astro", "_astro"),
-
 		("../Sky/Target/index.html", "index.html"),
-
 		("../Rest/Target/Microsoft/VSCode/out/vs", "Static/Application/vs"),
-
 		(
 			"../Rest/Target/Microsoft/VSCode/extensions",
-
 			"Static/Application/extensions",
 		),
-
 		("../Worker/Target/Worker.js", "Worker.js"),
-
 		(
 			"../Rest/Target/Microsoft/VSCode/node_modules.asar",
-
 			"Static/Application/node_modules.asar",
 		),
 	] {
 		assert_eq!(
 			Disk.get(Key).map(String::as_str),
-
 			Some(To),
-
 			"disk placement `{Key}`"
 		);
 	}
@@ -310,21 +289,17 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 
 	assert_eq!(
 		Embed.len(),
-
 		7,
-
 		"the embedded Tauri map places seven resources on disk"
 	);
 
 	assert!(
 		Embed.contains_key("../Cocoon/Target/Bootstrap/Implementation/Cocoon"),
-
 		"the sidecar is placed on disk in the embedded tier"
 	);
 
 	assert!(
 		!Embed.contains_key("../Rest/Target/Microsoft/VSCode/out/vs"),
-
 		"the workbench tree is embedded, not placed"
 	);
 }

@@ -24,7 +24,6 @@ pub fn Stored_Schema(
 
 	Projection:&str,
 ) -> Result<Option<String>, String> {
-
 	let Key = Tabular::Table::Metadata_For(Projection);
 
 	let Bytes =
@@ -54,10 +53,8 @@ pub fn Apply(
 
 	Change:&str,
 ) -> Result<bool, String> {
-
 	S!(Guard(
 		Operational::Migration::Safe(Change),
-
 		format!("schema change `{Change}` is not on the safe allow-list")
 	));
 
@@ -73,9 +70,7 @@ pub fn Apply(
 
 	crate::Family::Write_Metadata(
 		Store,
-
 		&Key,
-
 		&serde_json::json!({ "Schema": Declared, "Scope": "global" }),
 	)?;
 
@@ -85,7 +80,6 @@ pub fn Apply(
 /// Every public family whose stored projection schema differs from its
 /// current `SCHEMA`, as `(Family, Stored, Current)`.
 pub fn Drift(Store:&Path) -> Result<Vec<(String, String, String)>, String> {
-
 	let mut Out:Vec<(String, String, String)> = Vec::new();
 
 	for Each in crate::Family::Public() {

@@ -83,13 +83,11 @@ Family! {
 
 /// SHA-256 over the link's endpoints and kind.
 pub fn Digest_For(Each:&Type) -> String {
-
 	Operational::Seal::Digest(&[&Each.From, &Each.To, &Each.Kind])
 }
 
 /// The stored seed link: the boot program file to its control-flow template.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let mut Row = Type {
 		Digest:String::new(),
 

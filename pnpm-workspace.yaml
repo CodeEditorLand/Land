@@ -20,6 +20,12 @@ onlyBuiltDependencies:
     - sharp
     - workerd
 
+ignoredOptionalDependencies:
+    - "@codeeditorland/rest-darwin-arm64"
+    - "@codeeditorland/rest-darwin-x64"
+    - "@codeeditorland/rest-linux-x64"
+    - "@codeeditorland/rest-win32-x64"
+
 linkWorkspacePackages: deep
 preferWorkspacePackages: true
 

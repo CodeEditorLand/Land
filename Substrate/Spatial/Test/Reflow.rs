@@ -24,7 +24,6 @@ const Child_Key:&str = "0c00000000000000";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Record {
-
 	Id:String,
 
 	Path:String,
@@ -35,7 +34,6 @@ struct Record {
 }
 
 impl Record {
-
 	fn New(Id:&str, Path:&str, Region:&str) -> Self {
 		Self {
 			Id:Id.to_string(),
@@ -50,14 +48,12 @@ impl Record {
 }
 
 fn Seal_Of(Region:&str) -> u32 {
-
 	Region.bytes().fold(2166136261u32, |Hash, Byte| {
 		(Hash ^ u32::from(Byte)).wrapping_mul(16777619)
 	})
 }
 
 impl Row for Record {
-
 	fn Id(&self) -> &str { &self.Id }
 
 	fn Path(&self) -> &str { &self.Path }
@@ -71,7 +67,6 @@ impl Row for Record {
 
 #[test]
 fn Apply_Recomputes_The_Cover_And_Reseals_Without_Mutating_Input() {
-
 	let Input = Record::New("row", &format!("{Root_Key}>{Child_Key}"), "");
 
 	let Output = Apply(&Input);
@@ -107,7 +102,6 @@ fn Apply_Recomputes_The_Cover_And_Reseals_Without_Mutating_Input() {
 
 #[test]
 fn Batch_Counts_Only_Changed_Rows() {
-
 	let Dirty = Record::New("dirty", &format!("{Root_Key}>{Child_Key}"), "");
 
 	let Clean = Apply(&Dirty);
@@ -141,7 +135,6 @@ fn Batch_Counts_Only_Changed_Rows() {
 
 #[test]
 fn Stale_Names_Rows_Whose_Region_Disagrees_With_Path() {
-
 	let Dirty = Record::New("dirty", &format!("{Root_Key}>{Child_Key}"), "");
 
 	let Wrong = Record::New("wrong", Root_Key, Child_Key);
@@ -163,7 +156,6 @@ fn Stale_Names_Rows_Whose_Region_Disagrees_With_Path() {
 
 #[test]
 fn Key_And_Cover_Helpers_Agree_With_Reflow() {
-
 	let Root = Key(1u64 << 60);
 
 	assert_eq!(Root, Root_Key);
@@ -174,7 +166,6 @@ fn Key_And_Cover_Helpers_Agree_With_Reflow() {
 
 	assert_eq!(
 		Cover(&[Root, Child_Key.to_string()]),
-
 		format!("{Child_Key},{Root_Key}")
 	);
 }

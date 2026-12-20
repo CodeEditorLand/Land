@@ -16,24 +16,20 @@
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use proc_macro2::TokenStream;
-
 use Lexical::{Compile, Expand, Render, Table};
 
 fn Pieces(Source:&str) -> Vec<Lexical::Piece::Piece> {
-
 	Lexical::Piece::From_Stream(
 		Source.parse::<TokenStream>().expect("source lexes"),
 	)
 }
 
 fn Compile_Source(Source:&str) -> Table::Table {
-
 	Compile::Fn(&format!("L! {{\n{Source}\n}}")).expect("compiles")
 }
 
 #[test]
 fn Compile_All_And_Fn_Read_Blocks_In_Source_Order() {
-
 	let Source = r#"
 		fn Nested() {
 			L! { atom First() = quote { first }; }
@@ -75,7 +71,6 @@ fn Compile_All_And_Fn_Read_Blocks_In_Source_Order() {
 
 #[test]
 fn Compile_Body_Parses_One_Block_Without_A_File() {
-
 	let Parsed =
 		Compile::Body(&Pieces("atom A() = quote { a };")).expect("parses");
 
@@ -88,7 +83,6 @@ fn Compile_Body_Parses_One_Block_Without_A_File() {
 
 #[test]
 fn Table_Builds_Atom_Shape_Rows_And_Reference() {
-
 	let Table = Compile_Source(
 		r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
@@ -152,7 +146,6 @@ fn Table_Builds_Atom_Shape_Rows_And_Reference() {
 
 #[test]
 fn Table_Refuses_Duplicates_And_Panic_Tokens() {
-
 	let Duplicate_Shape = Compile::Fn(
 		"L! { shape A(X) = quote { #X }; shape A(Y) = quote { #Y }; }",
 	)
@@ -160,7 +153,6 @@ fn Table_Refuses_Duplicates_And_Panic_Tokens() {
 
 	assert!(
 		Duplicate_Shape.contains("shape `A` is declared more than once"),
-
 		"{Duplicate_Shape}"
 	);
 
@@ -172,7 +164,6 @@ fn Table_Refuses_Duplicates_And_Panic_Tokens() {
 	assert!(
 		Duplicate_Atom
 			.contains("atom `A` with 1 parameters is declared more than once"),
-
 		"{Duplicate_Atom}"
 	);
 
@@ -185,19 +176,12 @@ fn Table_Refuses_Duplicates_And_Panic_Tokens() {
 
 	for Source in [
 		"atom A() = quote { x.unwrap() };",
-
 		"atom A() = quote { x.expect(\"y\") };",
-
 		"atom A() = quote { panic!() };",
-
 		"atom A() = quote { todo!() };",
-
 		"atom A() = quote { unimplemented!() };",
-
 		"atom A() = quote { unreachable!() };",
-
 		"atom A() = quote { f(x.unwrap_err()) };",
-
 		"shape S(X) = X |> A(x.expect(\"y\"));",
 	] {
 		let Why = Compile::Fn(&format!("L! {{ {Source} }}"))
@@ -219,7 +203,6 @@ fn Table_Refuses_Duplicates_And_Panic_Tokens() {
 
 #[test]
 fn Table_Merge_Lets_Local_Rows_Shadow_Base_By_Name() {
-
 	let Base = Compile_Source(
 		r#"
 		atom Base() = quote { base };
@@ -268,7 +251,6 @@ fn Table_Merge_Lets_Local_Rows_Shadow_Base_By_Name() {
 
 #[test]
 fn Expand_Calls_And_Pipes_Produce_The_Same_Template() {
-
 	let Table = Compile_Source(
 		r#"
 		atom Get(Key) = quote { #Input.get(#Key) };
@@ -313,7 +295,6 @@ fn Expand_Calls_And_Pipes_Produce_The_Same_Template() {
 
 #[test]
 fn Expand_Refuses_Unknown_Names_Wrong_Arity_And_Malformed_Pipes() {
-
 	let Table = Compile_Source(
 		r#"
 		atom Get(Key) = quote { #Input.get(#Key) };
@@ -334,7 +315,6 @@ fn Expand_Refuses_Unknown_Names_Wrong_Arity_And_Malformed_Pipes() {
 
 	assert!(
 		Arity.contains("shape `Read` expects 2 arguments, got 1"),
-
 		"{Arity}"
 	);
 
@@ -343,7 +323,6 @@ fn Expand_Refuses_Unknown_Names_Wrong_Arity_And_Malformed_Pipes() {
 
 	assert!(
 		Pipe_Unknown.contains("unknown atom or shape `Nope`"),
-
 		"{Pipe_Unknown}"
 	);
 
@@ -353,7 +332,6 @@ fn Expand_Refuses_Unknown_Names_Wrong_Arity_And_Malformed_Pipes() {
 
 	assert!(
 		Atom_Arity.contains("atom `Get` expects 1 arguments, got 2"),
-
 		"{Atom_Arity}"
 	);
 
@@ -365,7 +343,6 @@ fn Expand_Refuses_Unknown_Names_Wrong_Arity_And_Malformed_Pipes() {
 		Shape_Arity.contains(
 			"shape `Read` expects 1 arguments after the input, got 2"
 		),
-
 		"{Shape_Arity}"
 	);
 
@@ -392,7 +369,6 @@ fn Expand_Refuses_Unknown_Names_Wrong_Arity_And_Malformed_Pipes() {
 
 	assert!(
 		Bad_Group.contains("arguments must be in `( ... )`"),
-
 		"{Bad_Group}"
 	);
 

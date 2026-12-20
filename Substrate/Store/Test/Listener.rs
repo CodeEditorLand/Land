@@ -142,12 +142,10 @@ fn rows_evaluates_the_listeners_query() {
 
 #[test]
 fn filters_restrict_the_listeners_rows() {
-
 	let At = Scratch("filtered");
 
 	Store::Filter::Write(
 		&At,
-
 		&[Store::Filter::Type {
 			Expr:"Host=Tauri".to_string(),
 			Id:"Host_Entry/TauriOnly".to_string(),
@@ -158,7 +156,6 @@ fn filters_restrict_the_listeners_rows() {
 
 	Listener::Write(
 		&At,
-
 		&[Listener::Type {
 			Id:"HostEntry/All".to_string(),
 			Table:"Host_Entry".to_string(),
@@ -170,7 +167,6 @@ fn filters_restrict_the_listeners_rows() {
 
 	Store::Host::Entry::Write(
 		&At,
-
 		&[
 			Store::Host::Entry::Type {
 				From:"a".to_string(),
@@ -178,7 +174,6 @@ fn filters_restrict_the_listeners_rows() {
 				Mode:"Disk".to_string(),
 				To:"b".to_string(),
 			},
-
 			Store::Host::Entry::Type {
 				From:"c".to_string(),
 				Host:"VSCode".to_string(),
@@ -200,12 +195,10 @@ fn filters_restrict_the_listeners_rows() {
 
 #[test]
 fn deltas_name_the_keys_added_and_removed_per_commit() {
-
 	let At = Scratch("deltas");
 
 	Listener::Write(
 		&At,
-
 		&[Listener::Type {
 			Id:"L1".to_string(),
 			Table:"Host_Entry".to_string(),
@@ -217,7 +210,6 @@ fn deltas_name_the_keys_added_and_removed_per_commit() {
 
 	Store::Host::Entry::Write(
 		&At,
-
 		&[
 			Store::Host::Entry::Type {
 				From:"a".to_string(),
@@ -225,7 +217,6 @@ fn deltas_name_the_keys_added_and_removed_per_commit() {
 				Mode:"Disk".to_string(),
 				To:"b".to_string(),
 			},
-
 			Store::Host::Entry::Type {
 				From:"c".to_string(),
 				Host:"VSCode".to_string(),
@@ -248,7 +239,6 @@ fn deltas_name_the_keys_added_and_removed_per_commit() {
 
 	Store::Host::Entry::Write(
 		&At,
-
 		&[Store::Host::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),
@@ -275,14 +265,12 @@ fn deltas_name_the_keys_added_and_removed_per_commit() {
 
 #[test]
 fn a_commit_touching_no_watched_table_yields_no_update() {
-
 	let At = Scratch("quiet");
 
 	Listener::Write(&At, &[Row("L3", "Menu")]).expect("write listeners");
 
 	Store::Host::Entry::Write(
 		&At,
-
 		&[Store::Host::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),

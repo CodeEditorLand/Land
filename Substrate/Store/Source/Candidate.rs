@@ -111,7 +111,6 @@ pub fn Propose(
 
 	Gate:&str,
 ) -> Result<Type, String> {
-
 	let One = Type {
 		Evidence:Evidence.to_vec(),
 
@@ -165,7 +164,6 @@ pub fn Admit(
 
 	Output:&str,
 ) -> Result<Type, String> {
-
 	if Tool.is_empty() || Input.is_empty() || Output.is_empty() {
 		return Err(String::from(
 			"admission needs a tool, an input digest and an output digest",
@@ -203,10 +201,8 @@ pub fn Transition(
 
 	Status:&str,
 ) -> Result<Type, String> {
-
 	S!(Guard(
 		["Proposed", "Admitted", "Refused", "Retired"].contains(&Status),
-
 		format!("unknown candidate status `{Status}`")
 	));
 
@@ -229,7 +225,6 @@ pub fn Transition(
 /// The admitted candidates only: the view the product reads. A proposed row
 /// is visible to review, never to derivation, emission or the build.
 pub fn Admitted(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	Ok(Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Status == "Admitted")

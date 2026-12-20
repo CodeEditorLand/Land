@@ -15,7 +15,6 @@
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use proc_macro2::{Span, TokenStream, TokenTree};
-
 use Lexical::{
 	Piece::{
 		Delimiter,
@@ -39,7 +38,6 @@ fn Word(Text:&str) -> Piece { Piece::Leaf(Leaf::Ident(Text)) }
 fn Punct(Text:&str) -> Piece { Piece::Leaf(Leaf::Punct(Text)) }
 
 fn Space() -> Piece {
-
 	Piece::Leaf(Leaf {
 		Joint:false,
 
@@ -53,7 +51,6 @@ fn Space() -> Piece {
 
 #[test]
 fn Stream_Round_Trips_And_Keeps_All_Delimiters() {
-
 	let Source = "foo(bar, 1) + [x] { y }";
 
 	let Stream:TokenStream = Source.parse().expect("source lexes");
@@ -77,7 +74,6 @@ fn Stream_Round_Trips_And_Keeps_All_Delimiters() {
 
 	assert_eq!(
 		Delimiters,
-
 		vec![Delimiter::Parenthesis, Delimiter::Bracket, Delimiter::Brace]
 	);
 
@@ -96,7 +92,6 @@ fn Stream_Round_Trips_And_Keeps_All_Delimiters() {
 
 #[test]
 fn From_Group_Preserves_Delimiter_And_Children() {
-
 	let Stream:TokenStream = "(x)".parse().expect("lexes");
 
 	let Some(TokenTree::Group(Group)) = Stream.into_iter().next() else {
@@ -118,7 +113,6 @@ fn From_Group_Preserves_Delimiter_And_Children() {
 
 #[test]
 fn Leaf_Constructors_Set_Kinds_And_Predicates() {
-
 	let Punct = Leaf::Punct("=>");
 
 	assert_eq!(Punct.Kind, Kind::Punct);
@@ -171,7 +165,6 @@ fn Leaf_Constructors_Set_Kinds_And_Predicates() {
 }
 
 fn Trivia_Leaf_Is_Trivia(Each:&Piece) -> bool {
-
 	match Each {
 		Piece::Leaf(Leaf) => Leaf.Trivia(),
 
@@ -181,7 +174,6 @@ fn Trivia_Leaf_Is_Trivia(Each:&Piece) -> bool {
 
 #[test]
 fn Trim_And_Normalize_Collapse_Only_Where_Needed() {
-
 	let Pieces = vec![Space(), Word("a"), Space(), Space(), Word("b"), Space()];
 
 	assert_eq!(Trim(&Pieces).len(), 4);
@@ -196,9 +188,7 @@ fn Trim_And_Normalize_Collapse_Only_Where_Needed() {
 
 	let Call = vec![
 		Word("if"),
-
 		Space(),
-
 		Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Word("x")])),
 	];
 
@@ -206,9 +196,7 @@ fn Trim_And_Normalize_Collapse_Only_Where_Needed() {
 
 	let Bang = vec![
 		Punct("!"),
-
 		Space(),
-
 		Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Word("x")])),
 	];
 
@@ -216,7 +204,6 @@ fn Trim_And_Normalize_Collapse_Only_Where_Needed() {
 
 	let Nested = vec![Piece::Group(Group_Of(
 		Delimiter::Parenthesis,
-
 		vec![Word("a"), Space(), Word("b")],
 	))];
 
@@ -225,21 +212,18 @@ fn Trim_And_Normalize_Collapse_Only_Where_Needed() {
 
 #[test]
 fn Is_Punct_Requires_A_Non_Ident_Leaf() {
-
 	assert!(Is_Punct(&Punct("="), "="));
 
 	assert!(!Is_Punct(&Word("="), "="));
 
 	assert!(!Is_Punct(
 		&Piece::Group(Group_Of(Delimiter::Parenthesis, Vec::new())),
-
 		"="
 	));
 }
 
 #[test]
 fn Neutralize_Preserves_Structure_And_Text() {
-
 	let Stream:TokenStream = "foo(bar, [baz])".parse().expect("lexes");
 
 	let Pieces = From_Stream(Stream.clone());

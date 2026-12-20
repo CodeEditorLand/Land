@@ -23,7 +23,6 @@
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
 use serde_json::json;
-
 use Tabular::JSON::{
 	Parse,
 	Parse_Optional,
@@ -37,7 +36,6 @@ use Tabular::JSON::{
 
 #[test]
 fn Parse_And_Parse_Optional_Handle_Valid_And_Malformed_Text() {
-
 	let Value = Parse("{\"a\":1}").unwrap();
 
 	assert_eq!(Value.get("a").and_then(|Item| Item.as_u64()), Some(1));
@@ -51,7 +49,6 @@ fn Parse_And_Parse_Optional_Handle_Valid_And_Malformed_Text() {
 
 #[test]
 fn Pretty_And_Text_Render_JSON() {
-
 	let Value = json!({ "a": 1, "b": ["x"] });
 
 	assert_eq!(Text(&Value).unwrap(), "{\"a\":1,\"b\":[\"x\"]}");
@@ -61,7 +58,6 @@ fn Pretty_And_Text_Render_JSON() {
 
 #[test]
 fn Extraction_Helpers_Read_Strings_Arrays_And_Maps() {
-
 	let Value = json!({
 		"dependencies": { "a": "1.0.0", "b": 2 },
 		"name": "water",
@@ -80,14 +76,12 @@ fn Extraction_Helpers_Read_Strings_Arrays_And_Maps() {
 
 	assert_eq!(
 		String_Map(&Value, "dependencies").get("a").map(String::as_str),
-
 		Some("1.0.0")
 	);
 }
 
 #[test]
 fn Extraction_Helpers_Handle_Missing_And_Mistyped_Fields() {
-
 	let Value = json!({
 		"dependencies": ["not", "an", "object"],
 		"mixed": { "a": "ok", "b": 2, "c": null },
@@ -117,7 +111,6 @@ fn Extraction_Helpers_Handle_Missing_And_Mistyped_Fields() {
 
 	assert_eq!(
 		String_Map(&Value, "mixed").get("a").map(String::as_str),
-
 		Some("ok")
 	);
 }
@@ -125,7 +118,6 @@ fn Extraction_Helpers_Handle_Missing_And_Mistyped_Fields() {
 struct Failing;
 
 impl serde::Serialize for Failing {
-
 	fn serialize<S:serde::Serializer>(&self, _:S) -> Result<S::Ok, S::Error> {
 		Err(serde::ser::Error::custom("cannot render"))
 	}
@@ -133,7 +125,6 @@ impl serde::Serialize for Failing {
 
 #[test]
 fn Render_Failures_Surface_As_Errors() {
-
 	assert!(Text(&Failing).is_err());
 
 	assert!(Pretty(&Failing).is_err());

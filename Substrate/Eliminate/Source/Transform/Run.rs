@@ -18,7 +18,6 @@
 //! - Stamps no file path into the parse error; the caller does.
 
 use crate::{Error, Options, Result};
-
 use super::Rewrite;
 
 /// Inline single-use bindings and render the canonical file.
@@ -32,7 +31,6 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> Result::Type<Option<String>> {
-
 	let mut AST:syn::File = syn::parse_str(Source).map_err(|Cause| {
 		Error::Enum::Parse { Path:String::new(), Source:Cause }
 	})?;

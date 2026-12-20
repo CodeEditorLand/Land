@@ -90,13 +90,11 @@ fn edges_returns_outgoing_edges_in_order() {
 
 #[test]
 fn a_self_edge_is_refused() {
-
 	let At = Scratch("self");
 
 	assert!(
 		Connection::Write(
 			&At,
-
 			&[Row("Loop", "Tree::Derive", "Tree::Derive", "Compose", 1)]
 		)
 		.is_err()
@@ -107,13 +105,11 @@ fn a_self_edge_is_refused() {
 
 #[test]
 fn a_bad_kind_is_refused() {
-
 	let At = Scratch("kind");
 
 	assert!(
 		Connection::Write(
 			&At,
-
 			&[Row("Bad", "Tree::Derive", "Key::Collect", "Calls", 1)]
 		)
 		.is_err()
@@ -124,15 +120,12 @@ fn a_bad_kind_is_refused() {
 
 #[test]
 fn follow_runs_compose_and_after_edges_in_order() {
-
 	let At = Scratch("follow");
 
 	Connection::Write(
 		&At,
-
 		&[
 			Row("A", "Freeze::Run", "Key::Collect", "Compose", 1),
-
 			Row("B", "Freeze::Run", "Check::Run", "Before", 2),
 		],
 	)
@@ -158,7 +151,6 @@ fn follow_runs_compose_and_after_edges_in_order() {
 
 #[test]
 fn derive_folds_the_reducer_graph_into_edges() {
-
 	let At = Scratch("derive");
 
 	Store::Reducer::Write(&At, &Store::Reducer::Defaults())
@@ -180,7 +172,6 @@ fn derive_folds_the_reducer_graph_into_edges() {
 }
 
 fn Seed_Selection(At:&std::path::Path) {
-
 	Store::Capability::Write(At, &Store::Capability::Defaults())
 		.expect("capabilities");
 
@@ -193,7 +184,6 @@ fn Seed_Selection(At:&std::path::Path) {
 
 #[test]
 fn freeze_run_composes_the_pipeline_in_one_transaction() {
-
 	let At = Scratch("freeze-run");
 
 	let mut Row = Store::Freeze::Type {
@@ -228,7 +218,6 @@ fn freeze_run_composes_the_pipeline_in_one_transaction() {
 
 	assert!(
 		Locks.iter().any(|Each| Each.Variant == "macos-arm64-desktop"),
-
 		"the variant lock was sealed: {Locks:?}"
 	);
 
@@ -239,12 +228,10 @@ fn freeze_run_composes_the_pipeline_in_one_transaction() {
 
 #[test]
 fn a_connection_naming_an_unknown_reducer_is_a_diagnostic() {
-
 	let At = Scratch("unknown");
 
 	Connection::Write(
 		&At,
-
 		&[Row("Ghost", "Freeze::Run", "Ghost::Reducer", "Compose", 1)],
 	)
 	.expect("write connection");
@@ -257,7 +244,6 @@ fn a_connection_naming_an_unknown_reducer_is_a_diagnostic() {
 		Diagnostics
 			.iter()
 			.any(|Each| Each.Check == "Every_Connection_Names_A_Reducer"),
-
 		"unknown reducer is reported"
 	);
 
@@ -266,15 +252,12 @@ fn a_connection_naming_an_unknown_reducer_is_a_diagnostic() {
 
 #[test]
 fn a_connection_cycle_is_a_diagnostic() {
-
 	let At = Scratch("cycle");
 
 	Connection::Write(
 		&At,
-
 		&[
 			Row("A", "Freeze::Run", "Lock::Write", "After", 1),
-
 			Row("B", "Lock::Write", "Freeze::Run", "After", 2),
 		],
 	)
@@ -286,7 +269,6 @@ fn a_connection_cycle_is_a_diagnostic() {
 
 	assert!(
 		Diagnostics.iter().any(|Each| Each.Check == "Connection_Acyclic"),
-
 		"cycle is reported"
 	);
 

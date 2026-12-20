@@ -24,7 +24,6 @@ use std::path::Path;
 /// variant-specific consumer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Need<'a> {
-
 	pub From:&'a str,
 
 	pub Kind:&'a str,
@@ -35,7 +34,6 @@ pub struct Need<'a> {
 /// What the store says about one Element's needs.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Readiness {
-
 	/// True when every need is satisfied.
 	pub Ready:bool,
 
@@ -50,7 +48,6 @@ pub struct Readiness {
 
 /// Poll the store for one Element's needs.
 pub fn Fn(Store:&Path, Needs:&[Need<'_>]) -> Result<Readiness, String> {
-
 	// One reader for the whole crate: the junction decides nothing about the
 	// table's shape.
 	let Board = crate::Junction::All(Store, Needs)?;

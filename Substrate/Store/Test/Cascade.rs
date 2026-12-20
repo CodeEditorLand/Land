@@ -74,7 +74,6 @@ fn Seed(At:&std::path::Path) {
 }
 
 fn Edge(Id:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
-
 	Connection::Type {
 		From:From.to_string(),
 
@@ -90,14 +89,12 @@ fn Edge(Id:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
 
 #[test]
 fn a_compose_edge_runs_its_target_in_the_step() {
-
 	let At = Scratch("compose");
 
 	Seed(&At);
 
 	Connection::Write(
 		&At,
-
 		&[Edge("C", "Tree::Derive", "Key::Collect", "Compose")],
 	)
 	.expect("write connection");
@@ -113,14 +110,12 @@ fn a_compose_edge_runs_its_target_in_the_step() {
 
 #[test]
 fn a_before_edge_runs_its_target_before_the_step() {
-
 	let At = Scratch("before");
 
 	Seed(&At);
 
 	Connection::Write(
 		&At,
-
 		&[Edge("B", "Tree::Derive", "Key::Collect", "Before")],
 	)
 	.expect("write connection");
@@ -136,14 +131,12 @@ fn a_before_edge_runs_its_target_before_the_step() {
 
 #[test]
 fn an_after_edge_runs_after_the_step_commits() {
-
 	let At = Scratch("after");
 
 	Seed(&At);
 
 	Connection::Write(
 		&At,
-
 		&[Edge("A", "Tree::Derive", "Key::Collect", "After")],
 	)
 	.expect("write connection");
@@ -159,7 +152,6 @@ fn an_after_edge_runs_after_the_step_commits() {
 
 #[test]
 fn a_failing_after_edge_keeps_the_source_step_committed() {
-
 	let At = Scratch("after-fail");
 
 	Seed(&At);
@@ -178,7 +170,6 @@ fn a_failing_after_edge_keeps_the_source_step_committed() {
 
 	assert!(
 		Reduction > 0,
-
 		"the source step committed before the After edge failed"
 	);
 
@@ -187,14 +178,12 @@ fn a_failing_after_edge_keeps_the_source_step_committed() {
 
 #[test]
 fn a_failing_compose_edge_fails_the_step() {
-
 	let At = Scratch("fail");
 
 	Seed(&At);
 
 	Connection::Write(
 		&At,
-
 		&[Edge("F", "Tree::Derive", "Nope::Run", "Compose")],
 	)
 	.expect("write connection");

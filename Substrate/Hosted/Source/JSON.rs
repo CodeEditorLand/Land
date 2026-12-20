@@ -25,18 +25,15 @@
 use std::path::Path;
 
 use serde::Serialize;
-
 use serde_json::Value;
 
 /// Parses JSON text with `serde_json`.
 pub fn Parse(Text:&str) -> Result<Value, String> {
-
 	serde_json::from_str(Text).map_err(|Error| Error.to_string())
 }
 
 /// Reads and parses a JSON file.
 pub fn Read(Path:&Path) -> Result<Value, String> {
-
 	let Text = crate::File::Read(Path)?;
 
 	Parse(&Text)
@@ -44,7 +41,6 @@ pub fn Read(Path:&Path) -> Result<Value, String> {
 
 /// Reads and parses a JSON file, returning `None` when unreadable or malformed.
 pub fn Read_Optional(Path:&Path) -> Option<Value> {
-
 	let Text = crate::File::Read_Optional(Path)?;
 
 	serde_json::from_str(&Text).ok()
@@ -52,7 +48,6 @@ pub fn Read_Optional(Path:&Path) -> Option<Value> {
 
 /// Renders `Value` as pretty JSON and writes it to `Path`.
 pub fn Write<T:Serialize + ?Sized>(Path:&Path, Value:&T) -> Result<(), String> {
-
 	let Text = serde_json::to_string_pretty(Value)
 		.map_err(|Error| Error.to_string())?;
 
@@ -65,7 +60,6 @@ pub fn Write_Text<T:Serialize + ?Sized>(
 
 	Value:&T,
 ) -> Result<(), String> {
-
 	let Text =
 		serde_json::to_string(Value).map_err(|Error| Error.to_string())?;
 

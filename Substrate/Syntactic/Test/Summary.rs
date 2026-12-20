@@ -57,29 +57,23 @@ fn new_keeps_language_items_imports_and_bytes() {
 
 #[test]
 fn count_counts_only_the_requested_kind() {
-
 	let One = Summary::Type::New(
 		"TypeScript",
-
 		vec![
 			Summary::Item {
 				Kind:String::from("class"),
 				Name:String::from("A"),
 			},
-
 			Summary::Item {
 				Kind:String::from("function"),
 				Name:String::from("f"),
 			},
-
 			Summary::Item {
 				Kind:String::from("class"),
 				Name:String::from("B"),
 			},
 		],
-
 		vec![],
-
 		0,
 	);
 
@@ -92,17 +86,13 @@ fn count_counts_only_the_requested_kind() {
 
 #[test]
 fn summary_round_trips_through_json() {
-
 	let One = Summary::Type::New(
 		"Rust",
-
 		vec![Summary::Item {
 			Kind:String::from("mod"),
 			Name:String::from("Alpha"),
 		}],
-
 		vec![String::from("std::fmt")],
-
 		17,
 	);
 

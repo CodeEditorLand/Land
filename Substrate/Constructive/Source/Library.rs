@@ -305,7 +305,6 @@ pub const Spec:&[Spec] = &[
 
 /// The requirement records for this declaration.
 pub fn Records() -> Vec<Requirement::Type> {
-
 	B!(
 		Spec
 			|> Iterate
@@ -339,14 +338,11 @@ pub fn Records() -> Vec<Requirement::Type> {
 
 /// Render and write `Substrate/Constructive/Model/Requirement.md`.
 pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
-
 	let Rows = Records();
 
 	Projective::File::Write(
 		CrateDir,
-
 		"Requirement.md",
-
 		&Model::Requirement("Build", Revision, &Rows),
 	)
 }
@@ -373,17 +369,11 @@ mod Requirements_Test {
 			let Text = Path.to_string_lossy();
 
 			if Text.contains("/Target/")
-
 				|| Text.contains("/Dependency/")
-
 				|| Text.contains("/node_modules/")
-
 				|| Text.contains("/Documentation/")
-
 				|| Text.contains("/SideCar/")
-
 				|| Text.contains("/NODE/")
-
 			{
 				continue;
 			}
@@ -417,11 +407,8 @@ mod Requirements_Test {
 			.map(|Path| B!(Path |> Lossy))
 			.filter(|Text| {
 				Text.contains("/Model/")
-
 					|| Text.contains("/Store/Facts/")
-
 					|| Text.contains("/Substrate/")
-
 					|| Text.contains("/Plan/")
 			})
 			.collect();
@@ -472,7 +459,6 @@ mod Requirements_Test {
 			Build.contains("Knowledge.redb")
 				&& (Build.contains("Watch(")
 					|| Build.contains("rerun-if-changed")),
-
 			"Rest/Build.rs must declare a rerun-if-changed watch on \
 			 Knowledge.redb (Directives.Watch or cargo:rerun-if-changed)"
 		);
@@ -511,7 +497,6 @@ mod Requirements_Test {
 
 		assert!(
 			Bad.is_empty(),
-
 			"Shared crates depending on an Element: {Bad:?}"
 		);
 	}
@@ -529,7 +514,6 @@ mod Requirements_Test {
 		{
 			assert!(
 				!Bootstrap.contains(Forbidden),
-
 				"literal command id {Forbidden} remains in \
 				 Mountain/Bootstrap.rs"
 			);
@@ -554,7 +538,6 @@ mod Requirements_Test {
 				assert!(
 					Literal.contains(char::is_whitespace)
 						|| Literal.ends_with('.'),
-
 					"literal command id \"{Literal}\" remains in \
 					 Mountain/Bootstrap.rs:{}",
 					Index + 1
@@ -570,7 +553,6 @@ mod Requirements_Test {
 
 		assert!(
 			Registry.contains("Generated/Commands.rs"),
-
 			"Mountain Command/Registry.rs must include the generated registry"
 		);
 	}
@@ -585,14 +567,12 @@ mod Requirements_Test {
 
 		assert!(
 			!Build.contains("Editor.json"),
-
 			"Mountain/Build.rs must read the Editor plan from Knowledge.redb, \
 			 not Plan/Editor.json"
 		);
 
 		assert!(
 			!Root.join("Element/Mountain/Plan/Editor.json").exists(),
-
 			"Element/Mountain/Plan/Editor.json must be deleted (the plan \
 			 lives in redb)"
 		);
@@ -608,14 +588,12 @@ mod Requirements_Test {
 
 		assert!(
 			Bootstrap.contains("super::Registry::Routes()"),
-
 			"Mountain/Bootstrap.rs must register commands from the generated \
 			 Routes() table"
 		);
 
 		assert!(
 			!Bootstrap.contains("claude-vscode.openWalkthrough"),
-
 			"an extension's command must not be pre-registered by Mountain"
 		);
 
@@ -625,7 +603,6 @@ mod Requirements_Test {
 
 		assert!(
 			Registry.contains("Routes.rs"),
-
 			"Mountain Command/Registry.rs must include the generated Routes.rs"
 		);
 
@@ -644,7 +621,6 @@ mod Requirements_Test {
 				"| `workbench.action.closeActiveEditor` | `CloseDocument` | \
 				 `Sky` | `CommandRelay` | `Routed` |"
 			),
-
 			"Element/Mountain/Model/Commands.md must carry the closeActiveEditor \
 			 route owned by Sky under CommandRelay"
 		);
@@ -677,24 +653,17 @@ mod Requirements_Test {
 
 		let (Headless_Rails, _) = Store::Rail::Reduce(
 			&Capabilities,
-
 			&Compositions,
-
 			&Routes,
-
 			&Headless.Id,
-
 			&[],
 		)
 		.expect("reduces Headless rails");
 
 		let Headless_Manifest = Store::Manifest::Derive_From_Rails(
 			Headless,
-
 			&Headless_Rails,
-
 			&Capabilities,
-
 			&Routes,
 		);
 
@@ -702,18 +671,13 @@ mod Requirements_Test {
 
 		for Token in [
 			"sky://command/execute",
-
 			"CommandRelay",
-
 			"SkyCommandRelay",
-
 			"CloseDocument",
-
 			"workbench.action.closeActiveEditor",
 		] {
 			assert!(
 				Manifest.Forbidden.iter().any(|Each| Each == Token),
-
 				"Headless manifest must forbid `{Token}`"
 			);
 		}
@@ -725,24 +689,17 @@ mod Requirements_Test {
 
 		let (Desktop_Rails, _) = Store::Rail::Reduce(
 			&Capabilities,
-
 			&Compositions,
-
 			&Routes,
-
 			&Desktop.Id,
-
 			&[],
 		)
 		.expect("reduces Desktop rails");
 
 		let Desktop_Manifest = Store::Manifest::Derive_From_Rails(
 			Desktop,
-
 			&Desktop_Rails,
-
 			&Capabilities,
-
 			&Routes,
 		);
 
@@ -750,7 +707,6 @@ mod Requirements_Test {
 			Desktop_Manifest.Included.iter().any(|Each| {
 				Each == "route:workbench.action.closeActiveEditor|CloseDocument"
 			}),
-
 			"Desktop+Sky manifest must include the closeActiveEditor route"
 		);
 
@@ -763,7 +719,6 @@ mod Requirements_Test {
 
 		let Hits = Store::Manifest::Scan_Binary(
 			&Scratch,
-
 			&Headless_Manifest.Forbidden,
 		)
 		.expect("scans");
@@ -775,7 +730,6 @@ mod Requirements_Test {
 
 		let Hits = Store::Manifest::Scan_Binary(
 			&Scratch,
-
 			&Headless_Manifest.Forbidden,
 		)
 		.expect("scans");
@@ -812,13 +766,9 @@ mod Requirements_Test {
 
 		let (Expected, _) = Store::Rail::Reduce(
 			&Capabilities,
-
 			&Compositions,
-
 			&Routes,
-
 			&Active.Composition,
-
 			&Rails,
 		)
 		.expect("reduces rails");
@@ -840,9 +790,7 @@ mod Requirements_Test {
 
 			assert!(
 				Rails.iter().any(|Each| Each.Id == Rail),
-
 				"compiled capability `{}` has no rail",
-
 				Capability.Id
 			);
 
@@ -852,9 +800,7 @@ mod Requirements_Test {
 				Subscriptions
 					.iter()
 					.any(|Each| Each.Consumer == "Cfg" && Each.Detail == Flag),
-
 				"compiled capability `{}` has no Cfg subscription for `{Flag}`",
-
 				Capability.Id
 			);
 		}
@@ -866,7 +812,6 @@ mod Requirements_Test {
 
 		assert!(
 			!Root.join("Substrate/Composition").exists(),
-
 			"Substrate/Composition must not exist: cfg comes from rails, not \
 			 a crate"
 		);
@@ -876,7 +821,6 @@ mod Requirements_Test {
 
 		assert!(
 			!Cargo.contains("Substrate/Composition"),
-
 			"Mountain must not depend on Substrate/Composition"
 		);
 
@@ -894,14 +838,12 @@ mod Requirements_Test {
 
 		assert!(
 			!Build.contains("LAND_COMPOSITION"),
-
 			"Mountain/Build.rs must not read LAND_COMPOSITION: the Selection \
 			 record is the input"
 		);
 
 		assert!(
 			Build.contains("Maintain::Build::Mountain::Fn"),
-
 			"Mountain/Build.rs must delegate generation to the Maintain-owned \
 			 Mountain build composition"
 		);
@@ -914,7 +856,6 @@ mod Requirements_Test {
 			Composition.contains("EmitCfgFlags")
 				&& (Cfg.contains("Emit_Cfg_Flags")
 					|| Cfg.contains("Cfg_Flags_From")),
-
 			"Mountain must emit cfg from rails via the store query \
 			 (Cfg::EmitCfgFlags -> Constructive::Emit::Emit_Cfg_Flags / \
 			 Cfg_Flags_From)"
@@ -943,7 +884,6 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-
 			"Element/Mountain/Model/Commands.md is stale: re-run `store \
 			 project <store> Mountain Element/Mountain`"
 		);
@@ -979,24 +919,17 @@ mod Requirements_Test {
 
 		let (Rails, _) = Store::Rail::Reduce(
 			&Capabilities,
-
 			&Compositions,
-
 			&Routes,
-
 			&Composition.Id,
-
 			&[],
 		)
 		.expect("reduces rails");
 
 		let Manifest = Store::Manifest::Derive_From_Rails(
 			Composition,
-
 			&Rails,
-
 			&Capabilities,
-
 			&Routes,
 		);
 
@@ -1009,7 +942,6 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-
 			"Element/Mountain/Model/Manifest.md is stale: re-run `store \
 			 project <store> Mountain Element/Mountain`"
 		);
@@ -1037,7 +969,6 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-
 			"Element/Mountain/Model/Rails.md is stale: re-run `store project \
 			 <store> Mountain Element/Mountain`"
 		);
@@ -1065,7 +996,6 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-
 			"Element/Wind/Model/Channels.md is stale: re-run `store project \
 			 <store> Wind Element/Wind`"
 		);
@@ -1093,7 +1023,6 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-
 			"Element/Wind/Model/Services.md is stale: re-run `store project \
 			 <store> Wind Element/Wind`"
 		);
@@ -1121,7 +1050,6 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-
 			"Element/Sky/Model/Commands.md is stale: re-run `store project \
 			 <store> Sky Element/Sky`"
 		);
@@ -1163,7 +1091,6 @@ mod Requirements_Test {
 			assert!(
 				Actual.contains("# Maintain - Reductions")
 					&& Actual.contains("digest: `"),
-
 				"Element/Maintain/Model/Reductions.md is not a Maintain \
 				 reductions projection"
 			);
@@ -1193,7 +1120,6 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-
 			"Element/Maintain/Model/Features.md is stale: re-run `store \
 			 project <store> Maintain Element/Maintain`"
 		);
@@ -1223,7 +1149,6 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Actual, Expected,
-
 			"Element/Mountain/Model/Capabilities.md is stale: re-run `store \
 			 project <store> Mountain Element/Mountain`"
 		);
@@ -1261,7 +1186,6 @@ mod Requirements_Test {
 
 		assert!(
 			Landed.iter().any(|Each| Each.Element == "Build"),
-
 			"build requirements are rows in the Requirement table"
 		);
 	}
@@ -1273,29 +1197,21 @@ mod Requirements_Test {
 		for Each in Spec {
 			for (Field, Value) in [
 				("Id", Each.Id),
-
 				("Subject", Each.Subject),
-
 				("Predicate", Each.Predicate),
-
 				("Expected", Each.Expected),
-
 				("Gate", Each.Gate),
 			] {
 				assert!(
 					!Value.trim().is_empty(),
-
 					"build spec `{}` has an empty {Field}",
-
 					Each.Id
 				);
 			}
 
 			assert!(
 				Seen.insert(Each.Id),
-
 				"build spec `{}` is declared twice",
-
 				Each.Id
 			);
 		}
@@ -1304,9 +1220,7 @@ mod Requirements_Test {
 
 		assert_eq!(
 			Records().len(),
-
 			Spec.len(),
-
 			"every declared spec with a subject and a gate is projected"
 		);
 	}

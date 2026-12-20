@@ -120,7 +120,6 @@ Family! {
 
 /// SHA-256 over the rule's identity and inputs.
 pub fn Digest_For(Each:&Type) -> String {
-
 	let Inputs = Each.Inputs.join(",");
 
 	Operational::Seal::Digest(&[&Each.Id, &Each.Target, &Each.Kind, &Inputs])
@@ -133,14 +132,12 @@ pub fn Evaluate(
 
 	States:&BBTreeMap<String, bool>,
 ) -> Result<bool, String> {
-
 	let mut Values:Vec<bool> = Vec::new();
 
 	for Input in &One.Inputs {
 		let Value = S!(Let_Some(States.get(Input), Value, {
 			return Err(format!(
 				"rule `{}` names absent rail `{Input}` (Unknown refuses)",
-
 				One.Id
 			));
 		}));
@@ -174,12 +171,9 @@ pub fn Apply(
 
 	Budget:usize,
 ) -> Result<(Vec<crate::Rail::Type>, Vec<crate::Rail::Touch>), String> {
-
 	let Result = Kernel::Fix::Fix(
 		(Existing.to_vec(), Vec::new()),
-
 		Budget.max(1),
-
 		|(Rails, Touches), _Pass| {
 			let mut Rails = Rails.clone();
 
@@ -203,7 +197,6 @@ pub fn Apply(
 					.map(|Each| (Each.State.clone(), Each.Seq));
 
 				if Previous.as_ref().map(|(Was, _)| Was.as_str()) == Some(State)
-
 				{
 					continue;
 				}

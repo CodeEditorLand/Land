@@ -161,21 +161,18 @@ fn Apply_Derives_Every_Kind_And_Is_Idempotent() {
 
 #[test]
 fn An_Absent_Input_Refuses_By_Name() {
-
 	let Rules = vec![Rule_Row("R", "Rail/T", "Any", &["Rail/Missing"])];
 
 	let Error = Rule::Apply(&[], &Rules, 4).expect_err("absent rail refuses");
 
 	assert!(
 		Error.contains("Rail/Missing"),
-
 		"the refusal names the absent rail: {Error}"
 	);
 }
 
 #[test]
 fn A_Cycle_Is_Refused_By_The_Budget() {
-
 	let Existing = vec![Rail_Row("Rail/A", "On")];
 
 	let Rules = vec![Rule_Row("Flip", "Rail/A", "Not", &["Rail/A"])];
@@ -184,14 +181,12 @@ fn A_Cycle_Is_Refused_By_The_Budget() {
 
 	assert!(
 		Error.contains("fixed point"),
-
 		"the refusal names the fixed point: {Error}"
 	);
 }
 
 #[test]
 fn Probe_Rows_Validate_And_Round_Trip() {
-
 	let Each = Probe::Type {
 		Id:String::from("Boot.Advance.Sent"),
 

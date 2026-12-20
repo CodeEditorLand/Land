@@ -103,7 +103,6 @@ Family! {
 
 /// SHA-256 over the contract's identity, version and sorted operations.
 pub fn Digest_For(Each:&Type) -> String {
-
 	let mut Operations = Each.Operations.clone();
 
 	Operations.sort();
@@ -116,31 +115,20 @@ pub fn Digest_For(Each:&Type) -> String {
 /// The host-neutral ports the core and the templates may call.
 pub const Ports:&[&str] = &[
 	"Invoke",
-
 	"OpenWindow",
-
 	"ReadFile",
-
 	"WriteFile",
-
 	"ShowDialog",
-
 	"Clipboard",
-
 	"Emit",
-
 	"Listen",
-
 	"Path",
-
 	"Env",
-
 	"Exit",
 ];
 
 /// The declared host contract: one row naming the platform ports.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let Operations:Vec<String> =
 		Ports.iter().map(|Each| String::from(*Each)).collect();
 

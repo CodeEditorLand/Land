@@ -20,12 +20,10 @@
 
 /// A counted group of values in insertion order.
 pub struct Group<T> {
-
 	Item:Vec<T>,
 }
 
 impl<T> Group<T> {
-
 	/// Build a group from its items.
 	pub fn New(Item:Vec<T>) -> Self { Self { Item } }
 
@@ -56,7 +54,6 @@ impl<T> Group<T> {
 }
 
 impl<T:PartialEq> Group<T> {
-
 	/// Whether an equal item is present.
 	pub fn Contains(&self, One:&T) -> bool { self.Item.contains(One) }
 }

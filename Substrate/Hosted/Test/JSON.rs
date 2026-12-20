@@ -27,7 +27,6 @@ use Hosted::{File, JSON};
 
 #[test]
 fn JSON_Reads_Writes_And_Parses() {
-
 	let Root =
 		std::env::temp_dir().join(format!("HostedJSON-{}", std::process::id()));
 
@@ -42,7 +41,6 @@ fn JSON_Reads_Writes_And_Parses() {
 
 	assert_eq!(
 		Value.get("name").and_then(|Item| Item.as_str()),
-
 		Some("hosted")
 	);
 
@@ -55,7 +53,6 @@ fn JSON_Reads_Writes_And_Parses() {
 			.unwrap()
 			.get("a")
 			.and_then(|Item| Item.as_u64()),
-
 		Some(1)
 	);
 

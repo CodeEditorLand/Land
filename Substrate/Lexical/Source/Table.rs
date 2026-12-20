@@ -24,7 +24,6 @@ use crate::{
 /// One granular atom row.
 #[derive(Debug, Clone)]
 pub struct Atom {
-
 	/// The atom name.
 	pub Name:String,
 
@@ -38,7 +37,6 @@ pub struct Atom {
 /// One callable shape row.
 #[derive(Debug, Clone)]
 pub struct Shape {
-
 	/// Stable declaration-order id (1-based).
 	pub ID:u16,
 
@@ -58,7 +56,6 @@ pub struct Shape {
 /// A compiled lexicon block.
 #[derive(Debug, Clone)]
 pub struct Table {
-
 	/// True for `L! { local ... }`.
 	pub Local:bool,
 
@@ -73,7 +70,6 @@ pub struct Table {
 }
 
 impl Table {
-
 	/// A copy whose templates carry only call-site spans. Safe to cache in a
 	/// proc macro across invocations, where the expander stamps each token
 	/// with the call-site shape span anyway.
@@ -110,7 +106,6 @@ impl Table {
 
 /// Compile one parsed block into a table.
 pub fn From_Block(Block:Block) -> Result<Table, String> {
-
 	let Atom_List:Vec<Declaration> =
 		Block.Entry.iter().filter(|Each| Each.Is_Atom).cloned().collect();
 
@@ -125,9 +120,7 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 		if Atom_Seen.contains(&Key) {
 			return Err(format!(
 				"atom `{}` with {} parameters is declared more than once",
-
 				Each.Name,
-
 				Each.Parameter.len()
 			));
 		}
@@ -141,7 +134,6 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 		if Shape_Seen.contains(&Each.Name.as_str()) {
 			return Err(format!(
 				"shape `{}` is declared more than once",
-
 				Each.Name
 			));
 		}
@@ -159,7 +151,6 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 		let Body::Template(Template) = &Each.Body else {
 			return Err(format!(
 				"atom `{}` must be a `quote {{ ... }}` template",
-
 				Each.Name
 			));
 		};
@@ -203,7 +194,6 @@ pub fn From_Block(Block:Block) -> Result<Table, String> {
 /// refusal is returned by the expander instead. The explicit `Fatal` and
 /// `Invariant` declarations are the only allowlisted names.
 fn Check_Declaration(Each:&Declaration) -> Result<(), String> {
-
 	if matches!(Each.Name.as_str(), "Fatal" | "Invariant") {
 		return Ok(());
 	}
@@ -224,7 +214,6 @@ fn Check_Declaration(Each:&Declaration) -> Result<(), String> {
 }
 
 fn Check_Panic(Name:&str, Pieces:&[Piece::Piece]) -> Result<(), String> {
-
 	let mut Previous:Option<String> = None;
 
 	let mut Index = 0;
@@ -239,12 +228,10 @@ fn Check_Panic(Name:&str, Pieces:&[Piece::Piece]) -> Result<(), String> {
 				if Leaf.Kind == crate::Piece::Kind::Ident {
 					if matches!(
 						Text,
-
 						"panic" | "todo" | "unimplemented" | "unreachable"
 					) {
 						if let Some(Piece::Piece::Leaf(Next)) =
 							Pieces.get(Index + 1)
-
 						{
 							if Next.Text == "!" {
 								return Err(format!(
@@ -258,10 +245,8 @@ fn Check_Panic(Name:&str, Pieces:&[Piece::Piece]) -> Result<(), String> {
 
 					if matches!(
 						Text,
-
 						"expect" | "unwrap" | "expect_err" | "unwrap_err"
 					) && Previous.as_deref() == Some(".")
-
 					{
 						return Err(format!(
 							"lexeme `{Name}` uses forbidden panic token \
@@ -284,7 +269,6 @@ fn Check_Panic(Name:&str, Pieces:&[Piece::Piece]) -> Result<(), String> {
 }
 
 impl Table {
-
 	/// Return this base table with one local table laid over it.
 	///
 	/// Local atoms and shapes win on name; every base row not shadowed stays
@@ -337,11 +321,8 @@ impl Table {
 	pub fn Reference(&self) -> String {
 		let mut Table = Hosted::Markdown::Table::New(&[
 			"ID",
-
 			"Lexeme",
-
 			"Parameter",
-
 			"Composition",
 		])
 		.Align(&["---:", "---", "---", "---"]);
@@ -349,11 +330,8 @@ impl Table {
 		for Each in &self.Shape {
 			Table = Table.Row(&[
 				Each.ID.to_string(),
-
 				format!("`{}`", Each.Name),
-
 				format!("`{}`", Each.Parameter.join(", ")),
-
 				format!("`{}`", Each.Composition),
 			]);
 		}
@@ -375,9 +353,7 @@ impl Table {
 						false => {
 							format!(
 								"{}({})",
-
 								Each.Name,
-
 								Each.Parameter.join(", ")
 							)
 						},
@@ -396,9 +372,7 @@ impl Table {
 		for Each in &self.Shape {
 			Output.Line(&format!(
 				"- `T!({}({}))`",
-
 				Each.Name,
-
 				Each.Parameter.join(", ")
 			));
 		}

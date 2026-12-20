@@ -21,7 +21,6 @@ use crate::Options;
 /// Run the reformatting inliner and render the result, or the unchanged
 /// input when nothing moved.
 fn Transform(Source:&str) -> String {
-
 	let ResolvedOptions = Options::Struct::Default();
 
 	crate::Transform::Run::Fn(Source, &ResolvedOptions)
@@ -36,7 +35,6 @@ fn Transform(Source:&str) -> String {
 /// Render one source through `prettyplease` so expectations compare like
 /// with like.
 fn Normalise(Source:&str) -> String {
-
 	let AST:syn::File = syn::parse_str(Source).unwrap();
 
 	prettyplease::unparse(&AST)
@@ -44,13 +42,11 @@ fn Normalise(Source:&str) -> String {
 
 /// Assert the inliner rewrites `Input` to the rendering of `Expected`.
 fn AssertEliminates(Input:&str, Expected:&str) {
-
 	assert_eq!(Transform(Input), Normalise(Expected));
 }
 
 /// Assert the inliner reports no change for `Input`.
 fn AssertUnchanged(Input:&str) {
-
 	let ResolvedOptions = Options::Struct::Default();
 
 	let Result =
@@ -58,9 +54,7 @@ fn AssertUnchanged(Input:&str) {
 
 	assert!(
 		Result.is_none(),
-
 		"expected no change but got:\n{}",
-
 		Result.unwrap()
 	);
 }
@@ -68,17 +62,14 @@ fn AssertUnchanged(Input:&str) {
 /// A single-use literal binding is replaced at its read.
 #[test]
 fn SimpleInline() {
-
 	AssertEliminates("fn f() { let X = 5; g(X); }", "fn f() { g(5); }");
 }
 
 /// A chain of bindings collapses to the final value in one run.
 #[test]
 fn ChainInline() {
-
 	AssertEliminates(
 		"fn f() { let A = 1; let B = A; g(B); }",
-
 		"fn f() { g(1); }",
 	);
 }
@@ -86,10 +77,8 @@ fn ChainInline() {
 /// A binary initialiser in an operand position is parenthesised.
 #[test]
 fn BinaryExprParens() {
-
 	AssertEliminates(
 		"fn f() { let X = A + B; let _ = Y * X; }",
-
 		"fn f() { let _ = Y * (A + B); }",
 	);
 }
@@ -97,10 +86,8 @@ fn BinaryExprParens() {
 /// A binary initialiser as a call argument needs no parentheses.
 #[test]
 fn BinaryExprNoParensInFnArg() {
-
 	AssertEliminates(
 		"fn f() { let X = A + B; foo(X); }",
-
 		"fn f() { foo(A + B); }",
 	);
 }
@@ -108,7 +95,6 @@ fn BinaryExprNoParensInFnArg() {
 /// A `?` expression is inlined without a wrap.
 #[test]
 fn QuestionMarkInlined() {
-
 	AssertEliminates(
 		"async fn f() -> Result<(), E> { let X = foo().map_err(|e| e)?; \
 		 bar(X); Ok(()) }",
@@ -119,7 +105,6 @@ fn QuestionMarkInlined() {
 /// An identifier token inside a `json!` stream is replaced by the call.
 #[test]
 fn InlineIntoJSONMacro() {
-
 	AssertEliminates(
 		r#"fn f() {
 			let DataString = compute_data();
@@ -134,7 +119,6 @@ fn InlineIntoJSONMacro() {
 /// A binding read in a macro and in an expression is kept.
 #[test]
 fn MacroAndExprMultiUseKept() {
-
 	AssertUnchanged(
 		r#"fn f() {
 			let URI = compute_uri();
@@ -147,7 +131,6 @@ fn MacroAndExprMultiUseKept() {
 /// A binding read twice inside one macro is kept.
 #[test]
 fn MacroDoubleUseKept() {
-
 	AssertUnchanged(
 		r#"fn f() {
 			let X = val();
@@ -160,7 +143,6 @@ fn MacroDoubleUseKept() {
 /// initialiser into the loop would run it once per iteration.
 #[test]
 fn LoopBodyBindingKept() {
-
 	AssertUnchanged(
 		r#"fn f() {
 			let X = expensive();
@@ -172,7 +154,6 @@ fn LoopBodyBindingKept() {
 /// A binding read only inside a `while` body is kept.
 #[test]
 fn WhileBodyBindingKept() {
-
 	AssertUnchanged(
 		r#"fn f() {
 			let X = expensive();
@@ -184,7 +165,6 @@ fn WhileBodyBindingKept() {
 /// A binding read only inside a `loop` body is kept.
 #[test]
 fn LoopExprBindingKept() {
-
 	AssertUnchanged(
 		r#"fn f() {
 			let X = expensive();
@@ -196,7 +176,6 @@ fn LoopExprBindingKept() {
 /// A literal binding read outside any loop is still inlined.
 #[test]
 fn OutsideLoopStillInlined() {
-
 	AssertEliminates("fn f() { let X = 5; g(X); }", "fn f() { g(5); }");
 }
 
@@ -204,7 +183,6 @@ fn OutsideLoopStillInlined() {
 /// struct between the declaration and the log line.
 #[test]
 fn DisplayCloneKeptWhenOriginalMovedFirst() {
-
 	AssertUnchanged(
 		r#"
 			pub async fn get_file_info(
@@ -232,7 +210,6 @@ fn DisplayCloneKeptWhenOriginalMovedFirst() {
 /// The same move-safety rule keeps a clone helper for a second field.
 #[test]
 fn SectionDisplayCloneKeptWhenOriginalMovedFirst() {
-
 	AssertUnchanged(
 		r#"
 			pub async fn get_configuration(
@@ -260,7 +237,6 @@ fn SectionDisplayCloneKeptWhenOriginalMovedFirst() {
 /// A clone call is impure and kept even when the original is not moved.
 #[test]
 fn DisplayCloneInlinedWhenOriginalNotMoved() {
-
 	AssertUnchanged(
 		r#"
 			pub async fn log_path(path: String) -> Result<(), E> {
@@ -277,7 +253,6 @@ fn DisplayCloneInlinedWhenOriginalNotMoved() {
 /// Two chained bindings around `?` inline into the call argument.
 #[test]
 fn URLPatternInlined() {
-
 	AssertEliminates(
 		r#"
 		pub async fn Fn(
@@ -334,7 +309,6 @@ fn URLPatternInlined() {
 /// A binding read by two statements is kept.
 #[test]
 fn MultiUseKept() {
-
 	AssertUnchanged("fn f() { let X = foo(); bar(X); baz(X); }");
 }
 
@@ -346,10 +320,8 @@ fn MutKept() { AssertUnchanged("fn f() { let mut X = 5; X += 1; g(X); }"); }
 /// captures (`X = heavy()`) is not moved into the closure body.
 #[test]
 fn ClosureCaptureKept() {
-
 	AssertEliminates(
 		"fn f() { let X = heavy(); let F = move || X; call(F); }",
-
 		"fn f() { let X = heavy(); call(move || X); }",
 	);
 }
@@ -357,12 +329,10 @@ fn ClosureCaptureKept() {
 /// A second run over already-inlined output reports no change.
 #[test]
 fn Idempotent() {
-
 	let ResolvedOptions = Options::Struct::Default();
 
 	let First = crate::Transform::Run::Fn(
 		r#"fn f() { let X = 5; g(X); }"#,
-
 		&ResolvedOptions,
 	)
 	.unwrap()

@@ -26,7 +26,6 @@ use std::path::{Path, PathBuf};
 
 /// Recursively lists files under `Dir`, optionally keeping one extension.
 pub fn Files(Dir:&Path, Extension:Option<&str>) -> Vec<PathBuf> {
-
 	match Extension {
 		Some(Ext) => Files_Any(Dir, &[Ext]),
 
@@ -43,20 +42,17 @@ pub fn Files_Any_Skipping(
 
 	Skip:&[&str],
 ) -> Vec<PathBuf> {
-
 	let mut Out:Vec<PathBuf> = walkdir::WalkDir::new(Dir)
 		.into_iter()
 		.filter_entry(|Item| {
 			Item.depth() == 0
 				|| !Item.file_type().is_dir()
-
 				|| !Skip.contains(&Item.file_name().to_str().unwrap_or(""))
 		})
 		.filter_map(Result::ok)
 		.filter(|Item| Item.file_type().is_file())
 		.filter(|Item| {
 			Extensions.is_empty()
-
 				|| Item
 					.path()
 					.extension()
@@ -78,7 +74,6 @@ pub fn Files_Any_Result(
 
 	Extensions:&[&str],
 ) -> Result<Vec<PathBuf>, String> {
-
 	let mut Out:Vec<PathBuf> = Vec::new();
 
 	for Item in walkdir::WalkDir::new(Dir) {
@@ -89,13 +84,11 @@ pub fn Files_Any_Result(
 		}
 
 		if !Extensions.is_empty()
-
 			&& !Item
 				.path()
 				.extension()
 				.and_then(|Each| Each.to_str())
 				.is_some_and(|Each| Extensions.contains(&Each))
-
 		{
 			continue;
 		}
@@ -111,13 +104,11 @@ pub fn Files_Any_Result(
 /// Recursively lists files under `Dir`, keeping any of `Extensions`; an empty
 /// list keeps every file.
 pub fn Files_Any(Dir:&Path, Extensions:&[&str]) -> Vec<PathBuf> {
-
 	Files_Any_Skipping(Dir, Extensions, &[])
 }
 
 /// Lists the direct children of `Dir`, sorted.
 pub fn Entries(Dir:&Path) -> Vec<PathBuf> {
-
 	let Ok(Items) = std::fs::read_dir(Dir) else {
 		return Vec::new();
 	};
@@ -132,6 +123,5 @@ pub fn Entries(Dir:&Path) -> Vec<PathBuf> {
 
 /// Counts the direct child directories of `Dir`.
 pub fn Directories(Dir:&Path) -> usize {
-
 	Entries(Dir).iter().filter(|Item| Item.is_dir()).count()
 }

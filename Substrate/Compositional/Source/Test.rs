@@ -15,7 +15,6 @@ use crate::Graph::{Connection, Edge, Node};
 
 #[test]
 fn parse_accepts_valid_key_and_round_trips() {
-
 	let Parsed = Node::Parse("material:surface").expect("a valid node parses");
 
 	assert_eq!(Parsed, Node::Material(String::from("surface")));
@@ -27,7 +26,6 @@ fn parse_accepts_valid_key_and_round_trips() {
 
 #[test]
 fn parse_refuses_empty_and_unknown_kind() {
-
 	assert_eq!(Node::Parse("material:"), None);
 
 	assert_eq!(Node::Parse("material"), None);
@@ -37,20 +35,15 @@ fn parse_refuses_empty_and_unknown_kind() {
 
 #[test]
 fn parse_refuses_key_delimiters() {
-
 	assert_eq!(
 		Node::Parse("material:a:b"),
-
 		None,
-
 		"a second colon in the name is refused"
 	);
 
 	assert_eq!(
 		Node::Parse("material:a|b"),
-
 		None,
-
 		"a pipe in the name is refused"
 	);
 
@@ -59,13 +52,10 @@ fn parse_refuses_key_delimiters() {
 
 #[test]
 fn parse_refuses_control_characters() {
-
 	for Name in ["a\tb", "a\nb", "a\rb"] {
 		assert_eq!(
 			Node::Parse(&format!("material:{Name}")),
-
 			None,
-
 			"control characters in `{Name:?}` are refused"
 		);
 	}
@@ -73,12 +63,9 @@ fn parse_refuses_control_characters() {
 
 #[test]
 fn connection_parse_refuses_extra_and_malformed_parts() {
-
 	let Valid = Connection::New(
 		Node::Material(String::from("a")),
-
 		Edge::Uses,
-
 		Node::Provider(String::from("b")),
 	);
 

@@ -61,7 +61,6 @@ fn Cover_Sorts_And_Dedups_Valid_Cells() {
 
 #[test]
 fn A_Stale_Sequence_Is_Reflowed_And_Resealed() {
-
 	let mut Each = S2::Sequence::Defaults().remove(0);
 
 	Each.Path = format!("{Root}>{Child}");
@@ -80,7 +79,6 @@ fn A_Stale_Sequence_Is_Reflowed_And_Resealed() {
 
 	assert!(
 		S2::Sequence::Validate(Path::new(""), &Out).is_ok(),
-
 		"the reflowed row validates"
 	);
 
@@ -89,7 +87,6 @@ fn A_Stale_Sequence_Is_Reflowed_And_Resealed() {
 
 #[test]
 fn Flows_And_Shapes_Reflow_The_Same_Way() {
-
 	let mut Flow = S2::Flow::Defaults().remove(0);
 
 	Flow.Path = format!("{Root}>{Child}");
@@ -119,7 +116,6 @@ fn Flows_And_Shapes_Reflow_The_Same_Way() {
 
 #[test]
 fn Batch_Reflow_Counts_Only_Changed_Rows() {
-
 	let Clean = S2::Sequence::Defaults();
 
 	let mut Dirty = S2::Flow::Defaults().remove(0);

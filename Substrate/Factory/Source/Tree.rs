@@ -20,7 +20,6 @@ use std::{
 };
 
 use bbtree::unsync::BBTreeMap;
-
 use Lexical::Table::Table;
 
 use crate::{
@@ -31,7 +30,6 @@ use crate::{
 /// What one expansion pass did.
 #[derive(Debug, Default)]
 pub struct Summary {
-
 	/// Authored files read (Rust and assets).
 	pub Authored:usize,
 
@@ -54,7 +52,6 @@ pub fn Out(
 
 	Roots:&[&str],
 ) -> Result<Summary, String> {
-
 	Out_With(Authored, Out, Roots, &Empty)
 }
 
@@ -68,7 +65,6 @@ pub fn Out_With(
 
 	Provider:&dyn Provider,
 ) -> Result<Summary, String> {
-
 	let mut Summary = Summary::default();
 
 	let mut Files:Vec<PathBuf> = Vec::new();
@@ -109,19 +105,12 @@ pub fn Out_With(
 
 				Summary.Manifest.Push(crate::Report::Record::New(
 					Evidential::Word::Expanded,
-
 					"file",
-
 					0,
-
 					Text.as_ref(),
-
 					&Relative_Text,
-
 					"authored",
-
 					&crate::Report::Digest_Of(&Source),
-
 					&crate::Report::Digest_Of(&Expanded),
 				));
 
@@ -166,16 +155,13 @@ pub fn Out_With(
 /// Remove the leading inner attributes and inner doc comments from a crate
 /// root file: `include!` cannot introduce them, so the stub carries them.
 fn Strip_Inner(Source:&str) -> String {
-
 	let Bytes = Source.as_bytes();
 
 	let mut Index = 0usize;
 
 	loop {
 		while Index < Bytes.len()
-
 			&& matches!(Bytes[Index], b' ' | b'\t' | b'\r' | b'\n')
-
 		{
 			Index += 1;
 		}
@@ -230,7 +216,6 @@ fn Walk(
 
 	Files:&mut Vec<PathBuf>,
 ) -> Result<(), String> {
-
 	let Entries = fs::read_dir(Directory)
 		.map_err(|Why| format!("{}: {Why}", Directory.display()))?;
 
@@ -253,7 +238,6 @@ fn Walk(
 		if File_Type.is_dir() {
 			if matches!(
 				Name.as_str(),
-
 				"Dependency"
 					| "Target"
 					| "target"
@@ -281,7 +265,6 @@ fn Walk(
 
 /// The nearest ancestor directory with a `Cargo.toml`.
 fn Crate(File:&Path) -> PathBuf {
-
 	let mut Current = File.parent();
 
 	while let Some(Directory) = Current {
@@ -297,14 +280,12 @@ fn Crate(File:&Path) -> PathBuf {
 
 /// Compile the crate's local `L! { local ... }` blocks.
 fn Locals(Files:&[PathBuf]) -> Result<BBTreeMap<PathBuf, Vec<Table>>, String> {
-
 	let mut Output:BBTreeMap<PathBuf, Vec<Table>> = BBTreeMap::new();
 
 	for File in Files {
 		let Path_Text = File.to_string_lossy();
 
 		let Candidate = Path_Text.ends_with("Template.rs")
-
 			|| Path_Text.ends_with("Lexeme.rs");
 
 		if !Candidate {

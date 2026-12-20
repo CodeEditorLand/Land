@@ -18,7 +18,6 @@ use crate::Block::Declaration;
 
 /// A borrowed lookup over one block's atoms and shapes.
 pub struct Index<'a> {
-
 	/// Atoms grouped by name; a name may carry several arities.
 	pub Atom:BBTreeMap<&'a str, Vec<&'a Declaration>>,
 
@@ -27,7 +26,6 @@ pub struct Index<'a> {
 }
 
 impl<'a> Index<'a> {
-
 	/// Build an index over the block's atom and shape declarations.
 	pub fn New(Atom:&'a [Declaration], Shape:&'a [&'a Declaration]) -> Self {
 		let mut Atom_Map:BBTreeMap<&'a str, Vec<&'a Declaration>> =

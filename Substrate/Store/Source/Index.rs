@@ -66,19 +66,15 @@ pub fn For_Table(
 
 	Table:&str,
 ) -> Result<Vec<Type>, String> {
-
 	Ok(crate::Family::Select(
 		Read(Store)?,
-
 		|Each| Each.Table == Table,
-
 		|Each| Each.Name.clone(),
 	))
 }
 
 /// Derive indexes from the `Column` flags via `Column::Indexes`.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let mut Out:Vec<Type> = crate::Column::Indexes(Store)?
 		.into_iter()
 		.map(|Each| {

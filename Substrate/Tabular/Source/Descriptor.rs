@@ -18,7 +18,6 @@ use redb::TableDefinition;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Key_Mode {
-
 	/// One key per row (the default).
 	Full,
 
@@ -31,7 +30,6 @@ pub enum Key_Mode {
 
 /// One family's declaration: what it is, where it lives, and how to check it.
 pub struct Descriptor {
-
 	/// The family name (`Error`, `Terminal`, ...).
 	pub Name:&'static str,
 

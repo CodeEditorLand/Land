@@ -24,7 +24,6 @@ use crate::{
 
 /// Expand one call or pipe against the table.
 pub fn Fn(Table:&Table, Input:&[Piece]) -> Result<Vec<Piece>, String> {
-
 	let Input = Normalize(Input);
 
 	if let Some((Name, Span, Argument)) = Call_Form(&Input) {
@@ -45,7 +44,6 @@ pub fn Fn(Table:&Table, Input:&[Piece]) -> Result<Vec<Piece>, String> {
 
 /// Parse `Name(Arg, ...)` when the whole input is one call.
 fn Call_Form(Input:&[Piece]) -> Option<(String, Span, Vec<Vec<Piece>>)> {
-
 	let mut Cursor = Cursor::Struct::New(Input);
 
 	let Name = Cursor.Peek_Ident()?.to_string();
@@ -88,7 +86,6 @@ fn Call(
 
 	Argument:&[Vec<Piece>],
 ) -> Result<Vec<Piece>, String> {
-
 	let Some(Shape) = Table.Shape.iter().find(|Each| Each.Name == Name) else {
 		let Known:Vec<String> = Table
 			.Shape
@@ -98,7 +95,6 @@ fn Call(
 
 		return Err(format!(
 			"unknown shape `{Name}`; known shapes: {}",
-
 			Known.join(", ")
 		));
 	};
@@ -106,9 +102,7 @@ fn Call(
 	if Argument.len() != Shape.Parameter.len() {
 		return Err(format!(
 			"shape `{Name}` expects {} arguments, got {}",
-
 			Shape.Parameter.len(),
-
 			Argument.len()
 		));
 	}
@@ -125,10 +119,8 @@ fn Call(
 
 /// Find the first top-level `|>` or `Then`.
 fn Split_Pipe(Input:&[Piece]) -> Option<(&[Piece], &[Piece])> {
-
 	for Index in 0..Input.len() {
 		let Is_Bar = matches!(&Input[Index], Piece::Leaf(Leaf) if Leaf.Text == "|")
-
 			&& matches!(
 				Input.get(Index + 1),
 
@@ -157,7 +149,6 @@ fn Pipe(
 
 	Steps:&[Piece],
 ) -> Result<Vec<Piece>, String> {
-
 	let Steps = Parse_Steps(Steps)?;
 
 	let mut Accumulator = vec![Piece::Group(crate::Piece::Group {
@@ -180,21 +171,16 @@ fn Pipe(
 
 			Accumulator = Substitute::Fn(
 				&Atom.Template,
-
 				&Accumulator,
-
 				&Pairs,
-
 				Some(Step.Span),
 			);
 		} else if let Some(Shape) =
 			Table.Shape.iter().find(|Each| Each.Name == Step.Name)
-
 		{
 			if Shape.Parameter.is_empty() {
 				return Err(format!(
 					"shape `{}` has no parameter to bind the pipe input",
-
 					Step.Name
 				));
 			}
@@ -206,20 +192,17 @@ fn Pipe(
 					"shape `{}` expects {Expected} arguments after the input, \
 					 got {}",
 					Step.Name,
-
 					Step.Argument.len()
 				));
 			}
 
 			let mut Pairs:Vec<(String, Vec<Piece>)> = vec![(
 				Shape.Parameter[0].clone(),
-
 				Strip_Paren::Fn(&Accumulator),
 			)];
 
 			for (Parameter, Value) in
 				Shape.Parameter.iter().skip(1).zip(Step.Argument.iter())
-
 			{
 				Pairs.push((Parameter.clone(), Normalize(Value)));
 			}
@@ -228,7 +211,6 @@ fn Pipe(
 				Substitute::Fn(&Shape.Template, &[], &Pairs, Some(Step.Span));
 		} else if let Some(Atom) =
 			Table.Atom.iter().find(|Each| Each.Name == Step.Name)
-
 		{
 			let Arity:Vec<String> = Table
 				.Atom
@@ -239,11 +221,8 @@ fn Pipe(
 
 			return Err(format!(
 				"atom `{}` expects {} arguments, got {}",
-
 				Step.Name,
-
 				Arity.join(" or "),
-
 				Step.Argument.len()
 			));
 		} else {
@@ -257,9 +236,7 @@ fn Pipe(
 				"unknown atom or shape `{}` in pipe; known atoms: {}; known \
 				 shapes: {}",
 				Step.Name,
-
 				Known_Atom.join(", "),
-
 				Known_Shape.join(", ")
 			));
 		}
@@ -270,7 +247,6 @@ fn Pipe(
 
 /// One parsed pipe step.
 struct Step {
-
 	Name:String,
 
 	Span:Span,
@@ -280,7 +256,6 @@ struct Step {
 
 /// Parse the steps after the first pipe separator.
 fn Parse_Steps(Steps:&[Piece]) -> Result<Vec<Step>, String> {
-
 	let mut Cursor = Cursor::Struct::New(Steps);
 
 	let mut Output = Vec::new();
@@ -313,7 +288,6 @@ fn Parse_Steps(Steps:&[Piece]) -> Result<Vec<Step>, String> {
 		Output.push(Step { Argument, Name, Span });
 
 		let Is_Bar = Cursor.Peek_Text("|")
-
 			&& matches!(
 				Cursor.Peek_N(1),
 

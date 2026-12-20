@@ -23,16 +23,13 @@ use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 /// Splits an `ExtHostRPC/<Shape>` or `ExtHostRPC/<Shape>/$<method>` surface.
 pub fn Split(Surface:&str) -> Option<(String, Option<String>)> {
-
 	let Rest = Surface.strip_prefix("ExtHostRPC/")?;
 
 	let (Shape, Method) = match Rest.split_once('/') {
 		Some((Shape, Method)) => {
 			if !Method.starts_with('$')
-
 				|| Method.len() < 2
 				|| Method.contains('/')
-
 			{
 				return None;
 			}
@@ -54,7 +51,6 @@ pub fn Split(Surface:&str) -> Option<(String, Option<String>)> {
 pub fn Group<'a, I>(Surfaces:I) -> BBTreeMap<String, Vec<String>>
 where
 	I: IntoIterator<Item = &'a str>, {
-
 	let mut Out:BBTreeMap<String, BBTreeSet<String>> = BBTreeMap::new();
 
 	for Surface in Surfaces {

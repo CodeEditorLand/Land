@@ -45,7 +45,6 @@ pub mod Format;
 /// One table column's alignment, as its delimiter cell states it.
 #[derive(Clone, Copy)]
 pub enum Align {
-
 	/// No colon: left-aligned by default.
 	Plain,
 
@@ -61,7 +60,6 @@ pub enum Align {
 
 /// Renders one pipe-table row with every cell padded to its width.
 pub fn Row(Cells:&[String], Widths:&[usize]) -> String {
-
 	let mut Parts:Vec<String> = vec![String::from("|")];
 
 	for (Index, Cell) in Cells.iter().enumerate() {
@@ -77,7 +75,6 @@ pub fn Row(Cells:&[String], Widths:&[usize]) -> String {
 
 /// Renders one pipe-table delimiter row at each column's width.
 pub fn Rule(Aligns:&[Align], Widths:&[usize]) -> String {
-
 	let mut Parts:Vec<String> = vec![String::from("|")];
 
 	for (Index, Each) in Aligns.iter().enumerate() {
@@ -101,7 +98,6 @@ pub fn Rule(Aligns:&[Align], Widths:&[usize]) -> String {
 
 /// Renders one element's attributes, every value quoted, in source order.
 pub fn Attributes(Attrs:&[(String, String)]) -> String {
-
 	let Parts:Vec<String> = Attrs
 		.iter()
 		.map(|(Key, Value)| format!(" {Key}=\"{Value}\""))
@@ -112,7 +108,6 @@ pub fn Attributes(Attrs:&[(String, String)]) -> String {
 
 /// Renders one opening tag or self-closing tag.
 pub fn Tag(Name:&str, Attrs:&[(String, String)], SelfClosing:bool) -> String {
-
 	match SelfClosing {
 		true => format!("<{Name}{} />", Attributes(Attrs)),
 
@@ -122,7 +117,6 @@ pub fn Tag(Name:&str, Attrs:&[(String, String)], SelfClosing:bool) -> String {
 
 /// Renders a `#`-prefixed heading, clamping the level to 1..=6.
 pub fn Heading(Level:usize, Text:&str) -> String {
-
 	let Level = Level.clamp(1, 6);
 
 	format!("{} {}", "#".repeat(Level), Text.trim())
@@ -133,7 +127,6 @@ pub fn Paragraph(Text:&str) -> String { Text.trim().to_string() }
 
 /// Renders a bullet list with one `- ` item per entry.
 pub fn Bullet(Items:&[&str]) -> String {
-
 	Items
 		.iter()
 		.map(|Item| format!("- {}", Item.trim()))
@@ -143,7 +136,6 @@ pub fn Bullet(Items:&[&str]) -> String {
 
 /// Renders a fenced code block; trailing newlines in `Code` are trimmed.
 pub fn CodeBlock(Language:&str, Code:&str) -> String {
-
 	let Body = Code.trim_end_matches('\n');
 
 	format!("```{Language}\n{Body}\n```")
@@ -152,7 +144,6 @@ pub fn CodeBlock(Language:&str, Code:&str) -> String {
 /// Strips a leading fenced code block opening line and trailing closing fence,
 /// preserving one trailing newline; unfenced text is trimmed with one newline.
 pub fn Fence_Body(Text:&str) -> String {
-
 	let Trimmed = Text.trim_start_matches('\n');
 
 	let Body = match Trimmed.strip_prefix("```") {
@@ -174,7 +165,6 @@ pub fn Fence_Body(Text:&str) -> String {
 
 /// Joins blocks with blank lines and ends the document with one newline.
 pub fn Document(Blocks:&[String]) -> String {
-
 	let Blocks:Vec<&str> = Blocks
 		.iter()
 		.map(|Block| Block.trim())
@@ -190,7 +180,6 @@ pub fn Document(Blocks:&[String]) -> String {
 
 /// Escapes Markdown inline punctuation for a prose cell.
 pub fn Escape(Text:&str) -> String {
-
 	Text.chars()
 		.flat_map(|Each| {
 			match Each {
@@ -211,7 +200,6 @@ pub fn Escape_Pipe(Text:&str) -> String { Text.replace('|', "\\|") }
 
 /// Wraps text in a backtick delimiter longer than any backtick run inside it.
 pub fn Inline_Code(Text:&str) -> String {
-
 	let mut Longest = 0usize;
 
 	let mut Run = 0usize;
@@ -245,12 +233,10 @@ pub fn Comment(Text:&str) -> String { format!("<!-- {} -->", Text.trim()) }
 
 /// A compact pipe table being assembled header, separator and rows.
 pub struct Table {
-
 	Lines:Vec<String>,
 }
 
 impl Table {
-
 	/// Starts a table with its header row.
 	pub fn New(Headers:&[&str]) -> Self {
 		Self { Lines:vec![format!("| {} |", Headers.join(" | "))] }

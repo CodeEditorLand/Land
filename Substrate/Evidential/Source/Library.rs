@@ -282,29 +282,22 @@ pub fn Text(Record:Word, Field:&[&str]) -> String { Join(Record.Name(), Field) }
 
 /// Render one indented record as the line `Detail` prints.
 pub fn Nested(Record:Word, Field:&[&str]) -> String {
-
 	format!("	{}", Join(Record.Name(), Field))
 }
 
 /// Render a non-fatal failure as the line `Warn` prints.
 pub fn Refused(Subject:&str, Record:Word, Detail:&str) -> String {
-
 	format!(
 		"{}\t{}\t{}\t{}",
-
 		Word::Warn.Name(),
-
 		Clean(Subject),
-
 		Record.Name(),
-
 		Clean(Detail)
 	)
 }
 
 /// Join a record and its fields with tabs.
 pub fn Join(Record:&str, Field:&[&str]) -> String {
-
 	let mut Out = String::from(Record);
 
 	for Each in Field {
@@ -327,7 +320,6 @@ pub fn Error_Line(
 
 	Detail:&str,
 ) -> String {
-
 	Join(Word::Error.Name(), &[Code, Message, Subject, Detail])
 }
 
@@ -336,7 +328,6 @@ pub fn Clean(Value:&str) -> String { Value.replace(['\t', '\n', '\r'], " ") }
 
 /// Whether `Value` contains no tab, newline or carriage return.
 pub fn Single_Line(Value:&str) -> bool {
-
 	!Value.chars().any(|Each| matches!(Each, '\t' | '\n' | '\r'))
 }
 

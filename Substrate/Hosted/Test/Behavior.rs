@@ -22,7 +22,6 @@ use Hosted::{Code, ExtHostRPC, Markdown, Text};
 
 #[test]
 fn Code_Env_Key_Tries_Later_Prefixes_After_Invalid_Tail() {
-
 	assert!(Code::Env_Key("API_X", &["API", "API_"]));
 
 	assert!(!Code::Env_Key("API_", &["API", "API_"]));
@@ -32,16 +31,13 @@ fn Code_Env_Key_Tries_Later_Prefixes_After_Invalid_Tail() {
 
 #[test]
 fn ExtHostRPC_Split_Refuses_Embedded_Slash_In_Method() {
-
 	assert_eq!(
 		ExtHostRPC::Split("ExtHostRPC/Main"),
-
 		Some(("Main".to_string(), None))
 	);
 
 	assert_eq!(
 		ExtHostRPC::Split("ExtHostRPC/Main/$foo"),
-
 		Some(("Main".to_string(), Some("$foo".to_string())))
 	);
 
@@ -52,7 +48,6 @@ fn ExtHostRPC_Split_Refuses_Embedded_Slash_In_Method() {
 
 #[test]
 fn Text_Splice_Refuses_Multibyte_Boundary() {
-
 	let Edit = vec![(1usize, 1usize, "x".to_string())];
 
 	assert!(Text::Splice("é", &Edit).is_err());
@@ -61,30 +56,22 @@ fn Text_Splice_Refuses_Multibyte_Boundary() {
 
 	assert_eq!(
 		Text::Splice("aé b", &[(0, 1, "A".to_string())]).unwrap(),
-
 		"Aé b"
 	);
 }
 
 #[test]
 fn Markdown_Format_Closes_Whitespace_Only_Child() {
-
 	let Input = "<table><tr><td> </td></tr></table>";
 
 	assert_eq!(
 		Markdown::Format::Fn(Input),
-
 		concat!(
 			"<table>\n",
-
 			"\t<tr>\n",
-
 			"\t\t<td>\n",
-
 			"\t\t</td>\n",
-
 			"\t</tr>\n",
-
 			"</table>"
 		)
 	);
@@ -92,20 +79,16 @@ fn Markdown_Format_Closes_Whitespace_Only_Child() {
 
 #[test]
 fn Markdown_Row_And_Rule_Tolerate_Short_Widths() {
-
 	assert_eq!(
 		Markdown::Row(&["a".to_string(), "b".to_string()], &[5]),
-
 		"| a     | b |"
 	);
 
 	assert_eq!(
 		Markdown::Rule(
 			&[Markdown::Align::Plain, Markdown::Align::Center],
-
 			&[5]
 		),
-
 		"| ----- | :-: |"
 	);
 }

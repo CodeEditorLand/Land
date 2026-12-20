@@ -20,7 +20,6 @@ use std::path::Path;
 /// the hooks attached to them.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Type {
-
 	pub Table:Vec<String>,
 
 	pub Views:Vec<String>,
@@ -31,7 +30,6 @@ pub struct Type {
 /// Fan a write-set out to the views reading those tables and the hooks
 /// attached to their writes (`After`).
 pub fn Plan(Store:&Path, Table:&[String]) -> Result<Type, String> {
-
 	let mut Views:Vec<String> = Vec::new();
 
 	let mut Hooks:Vec<String> = Vec::new();
@@ -59,7 +57,6 @@ pub fn Plan(Store:&Path, Table:&[String]) -> Result<Type, String> {
 
 /// Fan the last committed transaction out: `Plan` over `Last_Written`.
 pub fn Last(Store:&Path) -> Result<Type, String> {
-
 	let Table = Last_Written(Store)?;
 
 	Plan(Store, &Table)
@@ -69,7 +66,6 @@ pub fn Last(Store:&Path) -> Result<Type, String> {
 /// the keys removed.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Change {
-
 	pub Table:String,
 
 	pub Added:Vec<String>,
@@ -81,7 +77,6 @@ pub struct Change {
 /// per-table row changes. An entry with only `Name:Count` (older rows) has no
 /// keys: it yields a change with empty lists.
 pub fn Changes_Of(Writes:&[String]) -> Vec<Change> {
-
 	let mut Out:Vec<Change> = Vec::new();
 
 	for Entry in Writes {
@@ -123,7 +118,6 @@ pub fn Changes_Of(Writes:&[String]) -> Vec<Change> {
 
 /// The table names of a commitlog write set (`Family:Count` entries).
 pub fn Table_Of(Writes:&[String]) -> Vec<String> {
-
 	let mut Out:Vec<String> = Writes
 		.iter()
 		.filter_map(|Each| Each.split(':').next().map(|Name| Name.to_string()))
@@ -140,7 +134,6 @@ pub fn Table_Of(Writes:&[String]) -> Vec<String> {
 /// The tables written by the last committed transaction, read back from the
 /// `Commitlog` row with the highest `Seq`.
 pub fn Last_Written(Store:&Path) -> Result<Vec<String>, String> {
-
 	let Row = crate::Commitlog::Read(Store)?;
 
 	let Last = S!(Let_Some(Row.iter().max_by_key(|Each| Each.Seq), Last, {

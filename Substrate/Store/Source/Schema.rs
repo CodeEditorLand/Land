@@ -16,13 +16,11 @@
 use std::path::Path;
 
 use serde::{Deserialize, Serialize};
-
 use Tabular::Table;
 
 /// One member of a declaration.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Member {
-
 	pub Name:String,
 
 	/// `method` | `property` | `call` | `construct` | `index` | `enum`.
@@ -35,7 +33,6 @@ pub struct Member {
 /// A type the derivation could not resolve yet: named, with what is expected.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Hole {
-
 	pub Expected:String,
 
 	pub Text:String,
@@ -113,7 +110,6 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
-
 	let Count = Write(Store, Schemas)?;
 
 	let Metadata = serde_json::json!({
@@ -127,9 +123,7 @@ pub fn Write_With(
 
 	crate::Family::Write_Metadata(
 		Store,
-
 		&Table::Metadata_For(Projection),
-
 		&Metadata,
 	)?;
 

@@ -136,7 +136,6 @@ Family! {
 
 /// The canonical id of one provider surface.
 pub fn Id_Of(Plane:&str, Channel:&str, Method:&str) -> String {
-
 	match Method.is_empty() {
 		true => format!("{Plane}/{Channel}"),
 
@@ -147,7 +146,6 @@ pub fn Id_Of(Plane:&str, Channel:&str, Method:&str) -> String {
 /// SHA-256 over the provider's identity, kind, handler, mock, owner, state
 /// and checks.
 pub fn Digest_For(Each:&Type) -> String {
-
 	let mut Checks = Each.Checks.clone();
 
 	Checks.sort();
@@ -156,23 +154,14 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	Operational::Seal::Digest(&[
 		&Each.Id,
-
 		&Each.Plane,
-
 		&Each.Channel,
-
 		&Each.Method,
-
 		&Each.Kind,
-
 		&Each.Handler,
-
 		&Each.Mock,
-
 		&Each.Owner,
-
 		&Each.State,
-
 		&Checks,
 	])
 }
@@ -182,7 +171,6 @@ pub fn Digest_For(Each:&Type) -> String {
 /// `Native`/`Remote` swallow to the owner, `Emulated` swallows to the
 /// emulated target, `Upstream` passes through, `Discard` drops.
 pub fn Swallow_Rules(Providers:&[Type]) -> Vec<(String, String, String)> {
-
 	let mut Out:Vec<(String, String, String)> = Vec::new();
 
 	for Each in Providers {
@@ -204,9 +192,7 @@ pub fn Swallow_Rules(Providers:&[Type]) -> Vec<(String, String, String)> {
 
 		Out.push((
 			Each.Channel.clone(),
-
 			String::from(Action),
-
 			String::from(Redirect),
 		));
 	}
@@ -220,7 +206,6 @@ pub fn Swallow_Rules(Providers:&[Type]) -> Vec<(String, String, String)> {
 /// one `{ pattern, action, redirectTo }` entry per active provider, sorted by
 /// pattern. The emitted file is a projection of the rows, not a hand table.
 pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
-
 	let Rules = Swallow_Rules(Providers);
 
 	let Entries:Vec<String> = Rules
@@ -228,12 +213,9 @@ pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
 		.map(|(Pattern, Action, Redirect)| {
 			Hosted::TS::InlineObject(&[
 				Hosted::TS::Property("pattern", &Hosted::TS::Quote(Pattern)),
-
 				Hosted::TS::Property("action", &Hosted::TS::Quote(Action)),
-
 				Hosted::TS::Property(
 					"redirectTo",
-
 					&Hosted::TS::Quote(Redirect),
 				),
 			])
@@ -249,7 +231,6 @@ pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
 /// The provider rows the inventory starts from: one native, one discarded
 /// telemetry surface, one lifecycle method.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let Row = |Plane:&str,
 
 	           Channel:&str,
@@ -295,35 +276,21 @@ fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Row(
 			"RendererMain",
-
 			"statusbar:set",
-
 			"",
-
 			"Native",
-
 			"Wind/Statusbar/Set",
-
 			"",
-
 			"Wind",
 		),
-
 		Row("RendererMain", "telemetry:*", "", "Discard", "", "", "Wind"),
-
 		Row(
 			"RendererMain",
-
 			"MountainIPCInvoke",
-
 			"lifecycle:advancePhase",
-
 			"Native",
-
 			"Mountain/NativeBus/Invoke",
-
 			"",
-
 			"Mountain",
 		),
 	]

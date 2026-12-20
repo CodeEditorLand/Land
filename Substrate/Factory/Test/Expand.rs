@@ -702,7 +702,6 @@ pub(crate) use V;
 
 	assert_eq!(
 		fs::read_to_string(&Report_Path).expect("report text again"),
-
 		Report_Text
 	);
 
@@ -719,7 +718,6 @@ pub(crate) use V;
 
 #[test]
 fn tree_out_with_provider_resolves_and_refuses_bind() {
-
 	let Root = Temp_Root("TreeProvider");
 
 	let Authored = Root.join("Authored");
@@ -730,7 +728,6 @@ fn tree_out_with_provider_resolves_and_refuses_bind() {
 
 	fs::write(
 		Authored.join("Library.rs"),
-
 		"pub fn Enabled() -> bool { T!(Bind(\"enabled\")) }\n",
 	)
 	.expect("library");
@@ -765,7 +762,6 @@ fn tree_out_with_provider_resolves_and_refuses_bind() {
 
 #[test]
 fn global_fn_caches_and_compiles_the_shared_lexicon() {
-
 	Factory::Global::Clear();
 
 	let First = Factory::Global::Fn().expect("global lexicon compiles");
@@ -774,7 +770,6 @@ fn global_fn_caches_and_compiles_the_shared_lexicon() {
 
 	assert!(
 		Rc::ptr_eq(&First, &Second),
-
 		"second call must reuse the cached table"
 	);
 

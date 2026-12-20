@@ -14,6 +14,5 @@
 
 /// The shared lexicon's reference table, derived from the compiled rows.
 pub fn Fn() -> Result<String, String> {
-
 	crate::Global::Fn().map(|Table| Table.Reference())
 }

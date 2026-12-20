@@ -28,12 +28,10 @@
 //!   `format!`.
 
 use bbtree::unsync::BBTreeSet;
-
 use proc_macro2::{Ident as IdentToken, Span, TokenStream};
 
 /// Renders a token stream under a header comment.
 pub fn Render(Tokens:TokenStream, Header:&str) -> String {
-
 	match Header.is_empty() {
 		true => format!("{Tokens}\n"),
 
@@ -45,7 +43,6 @@ pub fn Render(Tokens:TokenStream, Header:&str) -> String {
 /// `prettyplease` after parsing with `syn`; falls back to `Render` when the
 /// tokens are not a complete Rust file.
 pub fn Pretty(Tokens:TokenStream, Header:&str) -> String {
-
 	match syn::parse2::<syn::File>(Tokens.clone()) {
 		Ok(File) => {
 			match Header.is_empty() {
@@ -63,24 +60,20 @@ pub fn Pretty(Tokens:TokenStream, Header:&str) -> String {
 
 /// Creates a call-site identifier.
 pub fn Ident(Name:&str) -> IdentToken {
-
 	IdentToken::new(Name, Span::call_site())
 }
 
 /// Whether a key is in one of the named env namespaces: a prefix followed by
 /// an uppercase letter or digit, with only alphanumerics/underscore after it.
 pub fn Env_Key(Key:&str, Prefixes:&[&str]) -> bool {
-
 	for Prefix in Prefixes {
 		if let Some(Tail) = Key.strip_prefix(Prefix) {
 			let mut Chars = Tail.chars();
 
 			if let Some(First) = Chars.next() {
 				if (First.is_ascii_uppercase() || First.is_ascii_digit())
-
 					&& Chars
 						.all(|Each| Each.is_ascii_alphanumeric() || Each == '_')
-
 				{
 					return true;
 				}
@@ -95,7 +88,6 @@ pub fn Env_Key(Key:&str, Prefixes:&[&str]) -> bool {
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
 /// `process.env.X`.
 pub fn Env_Keys(Text:&str, Prefixes:&[&str], Into:&mut BBTreeSet<String>) {
-
 	for Marker in ["option_env!(\"", "env!(\"", "env::var(\"", "process.env[\""]
 	{
 		let mut Rest = Text;
@@ -133,7 +125,6 @@ pub fn Env_Keys(Text:&str, Prefixes:&[&str], Into:&mut BBTreeSet<String>) {
 
 /// Reads the string literal value of const `Name` from Rust source text.
 pub fn Const(Text:&str, Name:&str) -> Option<String> {
-
 	let File = syn::parse_file(Text).ok()?;
 
 	for Item in File.items {

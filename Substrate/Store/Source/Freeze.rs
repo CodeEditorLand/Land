@@ -144,16 +144,11 @@ Family! {
 
 /// SHA-256 over the frozen constant's identity and value.
 pub fn Digest_For(Each:&Type) -> String {
-
 	Operational::Seal::Digest(&[
 		&Each.Variant,
-
 		&Each.Kind,
-
 		&Each.Target,
-
 		&Each.Key,
-
 		&Each.Value,
 	])
 }
@@ -164,7 +159,6 @@ pub fn For_Variant(
 
 	Variant:&str,
 ) -> Result<Vec<Type>, String> {
-
 	let mut Out:Vec<Type> = Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Variant == Variant)
@@ -177,7 +171,6 @@ pub fn For_Variant(
 
 /// The seal of a frozen set: SHA-256 over `Id|Digest` lines sorted by `Id`.
 pub fn Set_Digest(Rows:&[Type]) -> String {
-
 	let mut Lines:Vec<String> = Rows
 		.iter()
 		.map(|Each| format!("{}|{}", Each.Id, Each.Digest))
@@ -199,7 +192,6 @@ pub fn Set_Digest(Rows:&[Type]) -> String {
 /// descriptor (a scratch store) derives from the `Product*` env keys alone.
 /// The variant's `Platform` flags follow from the host OS (`Platform_Rows`).
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let Envs = crate::Env::Read(Store)?;
 
 	let Variant = Envs
@@ -235,10 +227,8 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 					Fields.insert(
 						Key,
-
 						(
 							Literal,
-
 							String::from("Element/Sky/Public/product.json"),
 						),
 					);
@@ -248,7 +238,6 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			_ => {
 				return Err(format!(
 					"product descriptor {} is not an object",
-
 					Descriptor.display()
 				));
 			},
@@ -306,7 +295,6 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 /// The `platform.ts` exports a native desktop build proves: one `Platform`
 /// freeze per flag, `true` for the host OS and `false` for the other arms.
 fn Platform_Rows(Variant:&str) -> Vec<Type> {
-
 	let Os = std::env::consts::OS;
 
 	let Mac = Os == "macos";
@@ -317,25 +305,15 @@ fn Platform_Rows(Variant:&str) -> Vec<Type> {
 
 	let Flags:[(&str, bool); 11] = [
 		("isWindows", Windows),
-
 		("isMacintosh", Mac),
-
 		("isLinux", Linux),
-
 		("isLinuxSnap", false),
-
 		("isChromeOS", false),
-
 		("isNative", true),
-
 		("isElectron", false),
-
 		("isWeb", false),
-
 		("isIOS", false),
-
 		("isMobile", false),
-
 		("isCI", false),
 	];
 
@@ -370,7 +348,6 @@ fn Platform_Rows(Variant:&str) -> Vec<Type> {
 /// The product field a `Product*` env key names, or `None` for a key that is
 /// not a product field (`ProductFlavor` names the variant).
 fn Field_Of(Key:&str) -> Option<&'static str> {
-
 	match Key {
 		"ProductVersion" => Some("version"),
 

@@ -29,7 +29,6 @@ use crate::CLI::Verb::Enum;
 ///
 /// Returns a message when no verb was given.
 pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
-
 	macro_rules! Args {
 		($($Word:expr),+ $(,)?) => {
 			vec![$(String::from($Word)),+]
@@ -247,7 +246,6 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 		}) => {
 			Change(&Args!(
 				"change", Store, Path, Before, After, Predicate, Gate, Verdict,
-
 				At
 			))
 		},
@@ -374,7 +372,6 @@ fn Usage() -> ! {
 }
 
 fn Publish(Arguments:&[String]) {
-
 	if Arguments.len() < 5 {
 		Usage();
 	}
@@ -391,25 +388,17 @@ fn Publish(Arguments:&[String]) {
 
 	match crate::Publish::Fn(
 		std::path::Path::new(Store),
-
 		Element,
-
 		Kind,
-
 		At,
-
 		Variant,
 	) {
 		Ok(Published) => {
 			println!(
 				"published {} {} at {} digest {}",
-
 				Published.Element,
-
 				Published.Kind,
-
 				Published.At,
-
 				Published.Digest
 			);
 		},
@@ -421,7 +410,6 @@ fn Publish(Arguments:&[String]) {
 }
 
 fn Poll(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -437,9 +425,7 @@ fn Poll(Arguments:&[String]) {
 
 			(
 				Parts.first().copied().unwrap_or("").to_string(),
-
 				Parts.get(1).copied().unwrap_or("").to_string(),
-
 				Parts.get(2).copied().unwrap_or("").to_string(),
 			)
 		})
@@ -465,7 +451,6 @@ fn Poll(Arguments:&[String]) {
 			if Readiness.Ready {
 				println!(
 					"ready: {} artefact(s) published",
-
 					Readiness.Published
 				);
 			} else {
@@ -484,7 +469,6 @@ fn Poll(Arguments:&[String]) {
 }
 
 fn Changes(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -496,7 +480,6 @@ fn Changes(Arguments:&[String]) {
 			for Each in Rows.iter().take(12) {
 				println!(
 					"  {:<48} {} {}",
-
 					Each.Path, Each.Predicate, Each.Verdict
 				);
 			}
@@ -509,7 +492,6 @@ fn Changes(Arguments:&[String]) {
 }
 
 fn Change(Arguments:&[String]) {
-
 	// store change <store> <path> <before> <after> <predicate> <gate> <verdict>
 	// <at>
 	if Arguments.len() < 9 {
@@ -542,7 +524,6 @@ fn Change(Arguments:&[String]) {
 }
 
 fn Land(Arguments:&[String]) {
-
 	// store land <store> <root> <path> <before> <predicate> <gate> <verdict>
 	// <at>
 	if Arguments.len() < 9 {
@@ -551,19 +532,12 @@ fn Land(Arguments:&[String]) {
 
 	match crate::Change::Landed(
 		std::path::Path::new(&Arguments[1]),
-
 		std::path::Path::new(&Arguments[2]),
-
 		&Arguments[3],
-
 		&Arguments[4],
-
 		&Arguments[5],
-
 		&Arguments[6],
-
 		&Arguments[7],
-
 		&Arguments[8],
 	) {
 		Ok(Count) => println!("land\t{Count} change record(s) written"),
@@ -575,7 +549,6 @@ fn Land(Arguments:&[String]) {
 }
 
 fn Normalise(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -590,7 +563,6 @@ fn Normalise(Arguments:&[String]) {
 }
 
 fn Composition(Arguments:&[String]) {
-
 	// store composition <store> <id> [output path]
 	if Arguments.len() < 3 {
 		Usage();
@@ -604,7 +576,6 @@ fn Composition(Arguments:&[String]) {
 		}));
 
 	let Active = match Compositions.iter().find(|Each| Each.Id == Arguments[2])
-
 	{
 		Some(Each) => Each,
 
@@ -619,11 +590,8 @@ fn Composition(Arguments:&[String]) {
 
 	let Text = S!(Take_Ok(
 		crate::Emit::Composition_Crate(Active, &Capabilities),
-
 		Each,
-
 		Why,
-
 		{
 			Compositional::Fatal!("store: {Why}", 1);
 		}
@@ -648,17 +616,13 @@ fn Composition(Arguments:&[String]) {
 
 	println!(
 		"composition\t{}\t{}\tchanged {}",
-
 		Active.Id,
-
 		Projective::File::Digest_Of(&Text),
-
 		Changed
 	);
 }
 
 fn Project(Arguments:&[String]) {
-
 	// store project <store> <element> <dir>
 	if Arguments.len() < 4 {
 		Usage();
@@ -682,7 +646,6 @@ fn Project(Arguments:&[String]) {
 }
 
 fn Rails(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -707,13 +670,9 @@ fn Rails(Arguments:&[String]) {
 
 	let (Rows, Touches) = match crate::Rail::Reduce(
 		&Capabilities,
-
 		&Compositions,
-
 		&Routes,
-
 		&Active,
-
 		&Existing,
 	) {
 		Ok(Each) => Each,
@@ -733,11 +692,8 @@ fn Rails(Arguments:&[String]) {
 
 	println!(
 		"rails\t{} rail(s), {} touch(es) for {}",
-
 		Rows.len(),
-
 		Touches.len(),
-
 		Active
 	);
 }
@@ -750,7 +706,6 @@ fn Rails(Arguments:&[String]) {
 /// family is written only when its table is empty, so running this twice is
 /// safe.
 fn Defaults(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -762,15 +717,12 @@ fn Defaults(Arguments:&[String]) {
 			if crate::$Module::Read(Path)
 				.map(|Rows| Rows.is_empty())
 				.unwrap_or(false)
-
 			{
 				match crate::$Module::Write(Path, &crate::$Module::Defaults()) {
 					Ok(Count) => {
 						println!(
 							"seed	{}	{} row(s)",
-
 							stringify!($Module),
-
 							Count
 						);
 					},
@@ -778,9 +730,7 @@ fn Defaults(Arguments:&[String]) {
 					Err(Why) => {
 						eprintln!(
 							"seed	{}	refused: {}",
-
 							stringify!($Module),
-
 							Why
 						);
 					},
@@ -824,7 +774,6 @@ fn Defaults(Arguments:&[String]) {
 }
 
 fn Select(Arguments:&[String]) {
-
 	// store select <store> <composition>
 	if Arguments.len() < 3 {
 		Usage();
@@ -864,13 +813,9 @@ fn Select(Arguments:&[String]) {
 
 	let (Rails, Touches) = match crate::Rail::Reduce(
 		&Capabilities,
-
 		&Compositions,
-
 		&Routes,
-
 		&Arguments[2],
-
 		&Existing,
 	) {
 		Ok(Each) => Each,
@@ -886,17 +831,13 @@ fn Select(Arguments:&[String]) {
 
 	println!(
 		"select	{} \\ {} rail(s), {} touch(es)",
-
 		Arguments[2],
-
 		Rails.len(),
-
 		Touches.len()
 	);
 }
 
 fn Subscriptions(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -908,7 +849,6 @@ fn Subscriptions(Arguments:&[String]) {
 			for Each in Rows {
 				println!(
 					"  {:<24} {:<32} {:<12} {}",
-
 					Each.Id, Each.Rail, Each.Consumer, Each.Detail
 				);
 			}
@@ -921,7 +861,6 @@ fn Subscriptions(Arguments:&[String]) {
 }
 
 fn Touches(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -933,7 +872,6 @@ fn Touches(Arguments:&[String]) {
 			for Each in Rows.iter().rev().take(16) {
 				println!(
 					"  {:<44} {} {} #{}",
-
 					Each.Rail, Each.Event, Each.State, Each.Seq
 				);
 			}
@@ -946,7 +884,6 @@ fn Touches(Arguments:&[String]) {
 }
 
 fn Manifests(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -958,11 +895,8 @@ fn Manifests(Arguments:&[String]) {
 			for Each in Rows {
 				println!(
 					"  {:<16} included {} forbidden {}",
-
 					Each.Composition,
-
 					Each.Included.len(),
-
 					Each.Forbidden.len()
 				);
 			}
@@ -975,7 +909,6 @@ fn Manifests(Arguments:&[String]) {
 }
 
 fn Eval(Arguments:&[String]) {
-
 	// store eval <store> <key>
 	if Arguments.len() < 3 {
 		Usage();
@@ -991,7 +924,6 @@ fn Eval(Arguments:&[String]) {
 }
 
 fn Check(Arguments:&[String]) {
-
 	// store check <store>
 	if Arguments.len() < 2 {
 		Usage();
@@ -999,11 +931,8 @@ fn Check(Arguments:&[String]) {
 
 	let Diagnostics = S!(Take_Ok(
 		crate::Check::Run(std::path::Path::new(&Arguments[1])),
-
 		Each,
-
 		Why,
-
 		{
 			Compositional::Fatal!("store: {Why}", 1);
 		}
@@ -1014,7 +943,6 @@ fn Check(Arguments:&[String]) {
 	for Each in &Diagnostics {
 		println!(
 			"{}\t{}\t{}\t{}",
-
 			Each.Check, Each.Subject, Each.Severity, Each.Message
 		);
 	}
@@ -1029,56 +957,46 @@ fn Check(Arguments:&[String]) {
 }
 
 fn Checks(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
 
 	match crate::Check::Write(
 		std::path::Path::new(&Arguments[1]),
-
 		&crate::Check::Defaults(),
 	) {
 		Ok(Count) => {
 			let Terminals = crate::Terminal::Write(
 				std::path::Path::new(&Arguments[1]),
-
 				&crate::Terminal::Defaults(),
 			)
 			.unwrap_or(0);
 
 			let Connections = crate::Connection::Write(
 				std::path::Path::new(&Arguments[1]),
-
 				&crate::Connection::Defaults(),
 			)
 			.unwrap_or(0);
 
 			let _ = crate::Reducer::Run(
 				std::path::Path::new(&Arguments[1]),
-
 				"Connection::Derive",
 			);
 
 			for Derive in [
 				"View::Derive",
-
 				"Column::Derive",
-
 				"Index::Derive",
-
 				"Listener::Derive",
 			] {
 				let _ = crate::Reducer::Run(
 					std::path::Path::new(&Arguments[1]),
-
 					Derive,
 				);
 			}
 
 			let Keys = crate::Reducer::Run(
 				std::path::Path::new(&Arguments[1]),
-
 				"Key::Collect",
 			)
 			.unwrap_or_else(|Why| Why);
@@ -1096,14 +1014,12 @@ fn Checks(Arguments:&[String]) {
 }
 
 fn Reducers(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
 
 	match crate::Reducer::Write(
 		std::path::Path::new(&Arguments[1]),
-
 		&crate::Reducer::Defaults(),
 	) {
 		Ok(Count) => {
@@ -1117,7 +1033,6 @@ fn Reducers(Arguments:&[String]) {
 }
 
 fn Freeze(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -1138,7 +1053,6 @@ fn Freeze(Arguments:&[String]) {
 }
 
 fn Concepts(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -1161,7 +1075,6 @@ fn Concepts(Arguments:&[String]) {
 
 /// The store path argument every verb takes.
 fn Store_Path(Arguments:&[String]) -> &std::path::Path {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -1171,7 +1084,6 @@ fn Store_Path(Arguments:&[String]) -> &std::path::Path {
 
 /// Unwrap a store result, exiting with the store error on failure.
 fn Unwrap<T>(Result:Result<T, String>) -> T {
-
 	S!(Take_Ok(Result, Value, Why, {
 		eprintln!("store: {Why}");
 
@@ -1180,22 +1092,17 @@ fn Unwrap<T>(Result:Result<T, String>) -> T {
 }
 
 fn Fanout(Arguments:&[String]) {
-
 	let Plan = Unwrap(crate::Fanout::Last(Store_Path(Arguments)));
 
 	println!(
 		"fanout	tables: {}\nfanout	views: {}\nfanout	hooks: {}",
-
 		Plan.Table.join(", "),
-
 		Plan.Views.join(", "),
-
 		Plan.Hooks.join(", ")
 	);
 }
 
 fn Columns(Arguments:&[String]) {
-
 	let Store = Store_Path(Arguments);
 
 	let Rows = match Arguments.get(2) {
@@ -1207,19 +1114,12 @@ fn Columns(Arguments:&[String]) {
 	for Each in &Rows {
 		println!(
 			"column	{}/{} type={} default={} primary={} unique={} position={}",
-
 			Each.Table,
-
 			Each.Name,
-
 			Each.Type,
-
 			Each.Default,
-
 			Each.Primary,
-
 			Each.Unique,
-
 			Each.Position
 		);
 	}
@@ -1228,7 +1128,6 @@ fn Columns(Arguments:&[String]) {
 }
 
 fn Listeners(Arguments:&[String]) {
-
 	let Store = Store_Path(Arguments);
 
 	let After:u64 =
@@ -1239,7 +1138,6 @@ fn Listeners(Arguments:&[String]) {
 	for Each in &Rows {
 		println!(
 			"listener	{} table={} where={} view={}",
-
 			Each.Id, Each.Table, Each.Where, Each.View
 		);
 	}
@@ -1249,11 +1147,8 @@ fn Listeners(Arguments:&[String]) {
 	for Each in &Batch {
 		println!(
 			"update	seq={} reducer={} listeners={}",
-
 			Each.Seq,
-
 			Each.Reducer,
-
 			Each.Listeners.join(",")
 		);
 	}
@@ -1262,7 +1157,6 @@ fn Listeners(Arguments:&[String]) {
 }
 
 fn Refresh(Arguments:&[String]) {
-
 	if Arguments.len() < 3 {
 		Usage();
 	}
@@ -1278,47 +1172,35 @@ fn Refresh(Arguments:&[String]) {
 }
 
 fn Migrate(Arguments:&[String]) {
-
 	if Arguments.len() < 5 {
 		Usage();
 	}
 
 	let Applied = Unwrap(crate::Migration::Apply(
 		Store_Path(Arguments),
-
 		&Arguments[2],
-
 		&Arguments[3],
-
 		&Arguments[4],
 	));
 
 	println!(
 		"migrate	{} {} -> {} ({})",
-
 		Arguments[2],
-
 		if Applied { "applied" } else { "no-op" },
-
 		Arguments[3],
-
 		Arguments[4]
 	);
 }
 
 fn Key(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
 
 	let Rows = S!(Take_Ok(
 		crate::Key::Read(std::path::Path::new(&Arguments[1])),
-
 		Each,
-
 		Why,
-
 		{
 			Compositional::Fatal!("store: {Why}", 1);
 		}
@@ -1342,7 +1224,6 @@ fn Key(Arguments:&[String]) {
 }
 
 fn Verify(Arguments:&[String]) {
-
 	// store verify <store> <composition> <binary>
 	if Arguments.len() < 4 {
 		Usage();
@@ -1352,9 +1233,7 @@ fn Verify(Arguments:&[String]) {
 
 	match crate::Verifier::Fn(
 		Store,
-
 		&Arguments[2],
-
 		std::path::Path::new(&Arguments[3]),
 	) {
 		Ok((Clean, Text)) => {
@@ -1372,7 +1251,6 @@ fn Verify(Arguments:&[String]) {
 }
 
 fn Routes(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -1384,15 +1262,10 @@ fn Routes(Arguments:&[String]) {
 			for Each in Rows {
 				println!(
 					"  {:<44} {:<18} {:<10} {:<14} {}",
-
 					Each.Command,
-
 					Each.Handler,
-
 					Each.Owner,
-
 					Each.Capability,
-
 					Each.State
 				);
 			}
@@ -1405,14 +1278,12 @@ fn Routes(Arguments:&[String]) {
 }
 
 fn Route(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
 
 	match crate::Route::Write(
 		std::path::Path::new(&Arguments[1]),
-
 		&crate::Route::Defaults(),
 	) {
 		Ok(Count) => println!("route\t{Count} record(s) written"),
@@ -1426,7 +1297,6 @@ fn Route(Arguments:&[String]) {
 /// Print one plan row: its metadata and its text (`store plan-show <store>
 /// <id>`).
 fn Plan_Show(Arguments:&[String]) {
-
 	if Arguments.len() < 3 {
 		Usage();
 	}
@@ -1463,7 +1333,6 @@ fn Plan_Show(Arguments:&[String]) {
 }
 
 fn Plans(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -1475,7 +1344,6 @@ fn Plans(Arguments:&[String]) {
 			for Each in Rows {
 				println!(
 					"  {:<16} {:<24} {} {}",
-
 					Each.Id, Each.Schema, Each.Digest, Each.Revision
 				);
 			}
@@ -1488,7 +1356,6 @@ fn Plans(Arguments:&[String]) {
 }
 
 fn Plan(Arguments:&[String]) {
-
 	// store plan <store> <id> <file> <revision> [derivation]
 	if Arguments.len() < 5 {
 		Usage();
@@ -1499,13 +1366,9 @@ fn Plan(Arguments:&[String]) {
 
 	match crate::Plan::Ingest(
 		std::path::Path::new(&Arguments[1]),
-
 		&Arguments[2],
-
 		std::path::Path::new(&Arguments[3]),
-
 		&Arguments[4],
-
 		Derivation,
 	) {
 		Ok(Count) => println!("plan\t{Count} record(s) written"),
@@ -1519,7 +1382,6 @@ fn Plan(Arguments:&[String]) {
 /// Print boundary rows (`store boundary <store> [filter]`): the service key
 /// with its schema, channel and proxy counts, its holes and its schema ids.
 fn Boundary_Show(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -1530,11 +1392,8 @@ fn Boundary_Show(Arguments:&[String]) {
 
 	let Rows = S!(Take_Ok(
 		crate::Boundary::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
@@ -1561,26 +1420,18 @@ fn Boundary_Show(Arguments:&[String]) {
 
 	println!(
 		"{} boundary(ies), {} with schemas, {} with channels",
-
 		Shown.len(),
-
 		With_Schemas,
-
 		With_Channels
 	);
 
 	for Each in Shown.iter().take(20) {
 		println!(
 			"  {:<64} schemas={} channels={} proxies={} holes={}",
-
 			Each.Service,
-
 			Each.Schemas.len(),
-
 			Each.Channels.len(),
-
 			Each.Proxies.len(),
-
 			Each.Holes
 		);
 
@@ -1593,7 +1444,6 @@ fn Boundary_Show(Arguments:&[String]) {
 /// Print schema rows (`store schema <store> [filter]`): kind, module:line,
 /// extends, members (kind name signature) and hole count.
 fn Schema_Show(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -1604,11 +1454,8 @@ fn Schema_Show(Arguments:&[String]) {
 
 	let Rows = S!(Take_Ok(
 		crate::Schema::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
@@ -1630,26 +1477,18 @@ fn Schema_Show(Arguments:&[String]) {
 	for Each in Shown.iter().take(12) {
 		println!(
 			"  {} {} {}:{} members={} holes={} extends={:?}",
-
 			Each.Kind,
-
 			Each.Name,
-
 			Each.Module,
-
 			S!(Each.Line.map(|L| L.to_string()) |> Default),
-
 			Each.Members.len(),
-
 			Each.Holes.len(),
-
 			Each.Extends
 		);
 
 		for Member in Each.Members.iter().take(30) {
 			println!(
 				"    {:<9} {:<24} {}",
-
 				Member.Kind, Member.Name, Member.Signature
 			);
 		}
@@ -1658,7 +1497,6 @@ fn Schema_Show(Arguments:&[String]) {
 
 /// List the procedure steps (`store steps <store> [procedure]`).
 fn Steps(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -1669,11 +1507,8 @@ fn Steps(Arguments:&[String]) {
 
 	let Rows = S!(Take_Ok(
 		crate::Step::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
@@ -1695,19 +1530,12 @@ fn Steps(Arguments:&[String]) {
 	for Each in Shown.iter() {
 		println!(
 			"  {:<34} {:<20} {:<14} {:<9} {:<22} {:<30} {}",
-
 			Each.Id,
-
 			Each.Procedure,
-
 			Each.Profile,
-
 			Each.Outcome,
-
 			Each.Command,
-
 			Each.Gate,
-
 			Each.Digest.chars().take(12).collect::<String>()
 		);
 	}
@@ -1715,7 +1543,6 @@ fn Steps(Arguments:&[String]) {
 
 /// List the channel -> service reach pairs (`store reach <store>`).
 fn Reach(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -1724,21 +1551,15 @@ fn Reach(Arguments:&[String]) {
 
 	let Channels = S!(Take_Ok(
 		crate::Channel::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Services = S!(Take_Ok(
 		crate::Service::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
@@ -1766,7 +1587,6 @@ fn Reach(Arguments:&[String]) {
 /// List the node-declared services joined with their consumer counts and
 /// boundary holes (`store surface <store>`).
 fn Surface(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -1775,31 +1595,22 @@ fn Surface(Arguments:&[String]) {
 
 	let Services = S!(Take_Ok(
 		crate::Service::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Consumers = S!(Take_Ok(
 		crate::Consumer::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Boundaries = S!(Take_Ok(
 		crate::Boundary::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
@@ -1810,11 +1621,8 @@ fn Surface(Arguments:&[String]) {
 
 	let Channels = S!(Take_Ok(
 		crate::Channel::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
@@ -1891,7 +1699,6 @@ fn Surface(Arguments:&[String]) {
 /// Print the consumer rows of one service row key (`store consumer <store>
 /// <service>`).
 fn Consumer_Show(Arguments:&[String]) {
-
 	if Arguments.len() < 3 {
 		Usage();
 	}
@@ -1919,7 +1726,6 @@ fn Consumer_Show(Arguments:&[String]) {
 /// List the consumer rows: the total and the top services with their context
 /// mix.
 fn Consumers(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -1992,7 +1798,6 @@ fn Consumers(Arguments:&[String]) {
 
 /// List the host adapters a dispersion packs for.
 fn Hosts(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -2004,7 +1809,6 @@ fn Hosts(Arguments:&[String]) {
 			for Each in Rows {
 				println!(
 					"  {:<16} {:<24} {}",
-
 					Each.Id, Each.Root, Each.FrontendDist
 				);
 			}
@@ -2019,7 +1823,6 @@ fn Hosts(Arguments:&[String]) {
 /// Print one host adapter and its entries as JSON: the reader for the non-Rust
 /// Elements (Sky's build, scripts) that place artefacts from the contract.
 fn Host(Arguments:&[String]) {
-
 	if Arguments.len() < 3 {
 		Usage();
 	}
@@ -2064,7 +1867,6 @@ fn Host(Arguments:&[String]) {
 }
 
 fn Machines(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -2085,9 +1887,7 @@ fn Machines(Arguments:&[String]) {
 
 				println!(
 					"  {Name}: {} state(s), {} transition(s)",
-
 					States.len(),
-
 					Rows.iter().filter(|Each| Each.Machine == Name).count()
 				);
 			}
@@ -2100,7 +1900,6 @@ fn Machines(Arguments:&[String]) {
 }
 
 fn Machine(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -2117,7 +1916,6 @@ fn Machine(Arguments:&[String]) {
 }
 
 fn Advance(Arguments:&[String]) {
-
 	if Arguments.len() < 5 {
 		Usage();
 	}
@@ -2128,17 +1926,13 @@ fn Advance(Arguments:&[String]) {
 		Ok(Rows) => {
 			match crate::Machine::Advance(
 				&Rows,
-
 				&Arguments[2],
-
 				&Arguments[3],
-
 				&Arguments[4],
 			) {
 				Ok(To) => {
 					println!(
 						"advance\t{}:{} --{}--> {To}",
-
 						Arguments[2], Arguments[3], Arguments[4]
 					)
 				},
@@ -2156,7 +1950,6 @@ fn Advance(Arguments:&[String]) {
 }
 
 fn Channels(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -2188,7 +1981,6 @@ fn Channels(Arguments:&[String]) {
 
 				println!(
 					"  {:<32} {:<24} {:<8} {:<44} {}",
-
 					Each.Id, Each.Service, Each.Side, Each.Module, Target
 				);
 			}
@@ -2201,7 +1993,6 @@ fn Channels(Arguments:&[String]) {
 }
 
 fn Services(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -2217,7 +2008,6 @@ fn Services(Arguments:&[String]) {
 			for Each in Rows.iter().take(12) {
 				println!(
 					"  {:<36} {:<8} {:>4} dependents  {}",
-
 					Each.Id, Each.Side, Each.Dependents, Each.Module
 				);
 			}
@@ -2230,7 +2020,6 @@ fn Services(Arguments:&[String]) {
 }
 
 fn Ask(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		Usage();
 	}
@@ -2242,7 +2031,6 @@ fn Ask(Arguments:&[String]) {
 			for Each in &Artefacts {
 				println!(
 					"  {:<12} {:<8} {:<44} {}",
-
 					Each.Element, Each.Kind, Each.At, Each.Digest
 				);
 			}

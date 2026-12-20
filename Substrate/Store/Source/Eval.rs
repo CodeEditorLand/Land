@@ -16,7 +16,6 @@ use std::path::Path;
 
 /// Evaluate one key to its value text.
 pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
-
 	let (Family, Id) = match Key.split_once('/') {
 		Some((Left, Right)) => (Left, Right),
 
@@ -72,7 +71,6 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 	if Family != "Element" {
 		if let Some(One) =
 			crate::Family::All().into_iter().find(|Each| Each.Name == Family)
-
 		{
 			return match (One.Eval)(Store, Id)? {
 				Some(Text) => Ok(Text),
@@ -239,19 +237,13 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		Other => {
 			if [
 				"features",
-
 				"reducers",
-
 				"routes",
-
 				"capabilities",
-
 				"requirements",
-
 				"all",
 			]
 			.contains(&Id)
-
 			{
 				return Element(Store, Other, Id);
 			}
@@ -273,7 +265,6 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 /// Evaluate an Element name to the rows it owns; `Only` filters one family
 /// (`features`, `reducers`, `routes`, `capabilities`, `requirements`) or `all`.
 fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
-
 	// Element names are ASCII identifiers, so `eq_ignore_ascii_case` matches
 	// what `to_lowercase()` did without allocating per row.
 	let Want = |Family:&str| Only == "all" || Only == Family;
@@ -324,13 +315,9 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	};
 
 	let Total = Features.len()
-
 		+ Reducers.len()
-
 		+ Routes.len()
-
 		+ Capabilities.len()
-
 		+ Requirement.len();
 
 	if Total == 0 {

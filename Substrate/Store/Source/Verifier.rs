@@ -24,14 +24,11 @@ pub fn Fn(
 
 	Binary:&Path,
 ) -> Result<(bool, String), String> {
-
 	let Manifests = crate::Manifest::Read(Store)?;
 
 	let Manifest = S!(Let_Some(
 		Manifests.iter().find(|Each| Each.Composition == Composition),
-
 		Manifest,
-
 		{
 			return Err(format!("manifest `{Composition}` is absent"));
 		}
@@ -53,13 +50,9 @@ pub fn Fn(
 
 	let Digest = Operational::Seal::Digest(&[
 		&Report.Composition,
-
 		&Bytes,
-
 		&Hits,
-
 		&Included,
-
 		&Tokens,
 	]);
 
@@ -81,11 +74,8 @@ pub fn Fn(
 
 	crate::Receipt::Write_With(
 		Store,
-
 		&[Receipt],
-
 		"manifest:verify",
-
 		"receipts",
 	)?;
 
@@ -95,15 +85,10 @@ pub fn Fn(
 		"verify	{} bytes {} forbidden_hits {} missing_included {} \
 		 missing_tokens {} => {}",
 		Report.Composition,
-
 		Report.Binary_Bytes,
-
 		Report.Forbidden_Hits.len(),
-
 		Report.Missing_Included.len(),
-
 		Report.Missing_Tokens.len(),
-
 		if Clean { "admitted" } else { "refused" }
 	));
 
