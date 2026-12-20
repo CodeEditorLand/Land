@@ -145,11 +145,11 @@ fn Render_Cells_Types_JSON_Cells_And_Aligns_Numeric_Columns() {
 
 	assert!(Lines.len() >= 4, "header, rule and two rows: {Body}");
 
-	let Json_Rule = Lines[1].split('|').nth(1).unwrap_or("");
+	let JSON_Rule = Lines[1].split('|').nth(1).unwrap_or("");
 
 	assert!(
-		!Json_Rule.contains(':'),
-		"JSON column stays plain-aligned: {Json_Rule}"
+		!JSON_Rule.contains(':'),
+		"JSON column stays plain-aligned: {JSON_Rule}"
 	);
 
 	assert!(

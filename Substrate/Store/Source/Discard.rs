@@ -146,7 +146,7 @@ impl<'ast> Visit<'ast> for Counter {
 
 	fn visit_item_macro(&mut self, Item:&'ast syn::ItemMacro) {
 		let Tokens:String = Item
-			.Mac
+			.mac
 			.tokens
 			.to_string()
 			.chars()

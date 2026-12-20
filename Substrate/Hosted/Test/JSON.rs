@@ -28,7 +28,7 @@ use Hosted::{File, JSON};
 #[test]
 fn JSON_Reads_Writes_And_Parses() {
 	let Root =
-		std::env::temp_dir().join(format!("HostedJson-{}", std::process::id()));
+		std::env::temp_dir().join(format!("HostedJSON-{}", std::process::id()));
 
 	let _ = std::fs::remove_dir_all(&Root);
 
