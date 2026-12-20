@@ -1,5 +1,7 @@
 # Workflow Example #6: Creating and Interacting with a Webview Panel
 
+> **Current-state note (2026-12-20):** `Cocoon` is the single-process vanilla extension host from `Rest`; `Mountain` owns the `cocoon:request`/`cocoon:notify` relay and Tauri events; `Wind`/`Sky` render the webview. Details below are historical where they disagree.
+
 **Goal:**
 
 - An extension wants to show a custom user interface, such as a welcome page or

@@ -1,5 +1,7 @@
 # CLI Standard
 
+> **Current-state note (2026-12-20):** Maintain owns the build/codegen/format/eliminate/typecheck/place verbs (`Build --Variant`, `Template`, `Codegen`, `Container`, ...); `Run.sh`/`prepublishOnly.sh` are the only shell scripts and all use bash. Details below are historical where they disagree.
+
 Every binary in `Land` presents one command-line shape: a clap-derive parser
 tree, PascalCase verbs and flags, one verb enum matched exhaustively by one
 dispatcher. `Element/Maintain` is the canonical implementation; every other

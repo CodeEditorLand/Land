@@ -1,5 +1,7 @@
 # Rust Infrastructure
 
+> **Current-state note (2026-12-20):** Shared mechanisms live in `Substrate/*` (`Hosted`, `Eliminate`, `Projective`, `Store`, `Compositional`, `Constructive`, `Lower`, ...); composition lives in `Maintain` (including `Maintain::Build::Mountain`). `Mountain`'s `Configuration/Build.rs` is a thin Tauri hook. Details below are historical where they disagree.
+
 Every `Rust` component in the **Land** system: the abstract common library, the
 native backend application, the task scheduler, and all supporting `Rust`
 services. These components form the native foundation that the entire editor is

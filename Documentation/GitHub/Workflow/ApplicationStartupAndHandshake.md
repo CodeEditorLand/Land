@@ -1,5 +1,7 @@
 # Workflow Example #1: Application Startup and Handshake
 
+> **Current-state note (2026-12-20):** `Cocoon` is a single-process Node host of vanilla VS Code `extensionHostProcess.js` from `Rest`; `Rest` owns the compiled tree; `Mountain` is the Tauri host; `Wind`/`Sky` are the renderer compatibility layer; gRPC is loopback+token+optional TLS. Details below are historical where they disagree.
+
 > [!IMPORTANT] **Current architecture (supersedes the details below).** Where
 > this document and the source disagree, the source wins.
 >

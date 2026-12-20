@@ -20,3 +20,11 @@ Hosted = { workspace = true }
 
 serde_json = { workspace = true }
 sha2 = { workspace = true }
+
+[[test]]
+name = "Render"
+path = "Test/Render.rs"
+
+[[test]]
+name = "File"
+path = "Test/File.rs"

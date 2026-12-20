@@ -1,5 +1,7 @@
 # Workflow Example #2: Opening a File from the UI
 
+> **Current-state note (2026-12-20):** `Wind` is the Electron→Tauri compatibility layer; `Mountain` owns native filesystem; `Sky` renders the workbench loaded from `Rest`. Details below are historical where they disagree.
+
 **Goal:**
 
 - The user clicks a file in the File Explorer.
