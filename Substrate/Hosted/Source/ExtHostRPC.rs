@@ -5,7 +5,7 @@
 //! - `Split(<Surface>) -> Option<(String, Option<String>)>`: splits an
 //!   `ExtHostRPC/<Shape>` surface into `(Shape, None)` or an
 //!   `ExtHostRPC/<Shape>/$<method>` surface into `(Shape, Some("$<method>"))`.
-//! - `Group(<Surfaces>) -> BTreeMap<String, Vec<String>>`: groups `ExtHostRPC`
+//! - `Group(<Surfaces>) -> BBTreeMap<String, Vec<String>>`: groups `ExtHostRPC`
 //!   surfaces by shape, retaining shape-only surfaces as empty method lists and
 //!   sorting/deduplicating method names per shape.
 //! - Refuses malformed, non-RPC or extra-segment surfaces with `None`/skipped
@@ -19,7 +19,7 @@
 //! - `Group` returns only shape -> methods; callers keep the full surface names
 //!   themselves when they need `ExtHostRPC/<Shape>/$<method>`.
 
-use std::collections::{BTreeMap, BTreeSet};
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 /// Splits an `ExtHostRPC/<Shape>` or `ExtHostRPC/<Shape>/$<method>` surface.
 pub fn Split(Surface:&str) -> Option<(String, Option<String>)> {
@@ -45,11 +45,11 @@ pub fn Split(Surface:&str) -> Option<(String, Option<String>)> {
 }
 
 /// Groups `ExtHostRPC` surfaces by shape with sorted, deduplicated methods.
-pub fn Group<'a, I>(Surfaces:I) -> BTreeMap<String, Vec<String>>
+pub fn Group<'a, I>(Surfaces:I) -> BBTreeMap<String, Vec<String>>
 where
 	I: IntoIterator<Item = &'a str>,
 {
-	let mut Out:BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+	let mut Out:BBTreeMap<String, BBTreeSet<String>> = BBTreeMap::new();
 
 	for Surface in Surfaces {
 		let Some((Shape, Method)) = Split(Surface) else {
