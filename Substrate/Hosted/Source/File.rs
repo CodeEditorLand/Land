@@ -15,6 +15,9 @@
 //!   parent, then copies.
 //! - `Canonical(<Path>) -> PathBuf`: canonicalises, falling back to `<Path>`
 //!   itself when it cannot.
+//! - `Resolve_Marked(<Dir>, <Subdir>, <Markers>) -> PathBuf`: returns `<Dir>`
+//!   when any marker file exists directly under it, else `<Dir>/<Subdir>` when
+//!   any marker exists there, else `<Dir>`.
 //! - Refuses an unreadable or unwritable path as `Err(String)` (mechanism:
 //!   `Result`); `Canonical` and `Clear`'s removal step never error.
 //!
@@ -104,4 +107,23 @@ pub fn Copy(From:&Path, To:&Path) -> Result<(), String> {
 /// Canonicalises `Path`, falling back to the path itself when it cannot.
 pub fn Canonical(Path:&Path) -> PathBuf {
 	std::fs::canonicalize(Path).unwrap_or_else(|_| Path.to_path_buf())
+}
+
+/// Resolves the directory holding one of `Markers`: `Dir` itself when any
+/// marker file exists directly under it, else `Dir/Subdir` when any marker
+/// exists there, else `Dir`.
+pub fn Resolve_Marked(Dir:&Path, Subdir:&str, Markers:&[&str]) -> PathBuf {
+	let Has = |Base:&Path| Markers.iter().any(|Name| Base.join(Name).is_file());
+
+	if Has(Dir) {
+		return Dir.to_path_buf();
+	}
+
+	let Nested = Dir.join(Subdir);
+
+	if Has(&Nested) {
+		return Nested;
+	}
+
+	Dir.to_path_buf()
 }
