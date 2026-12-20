@@ -55,3 +55,6 @@ allowBuilds:
     sharp: true
     utf-8-validate: true
     workerd: true
+
+minimumReleaseAgeExclude:
+    - dompurify@3.5.2
