@@ -64,7 +64,8 @@ fn Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows() {
 		let Write = Db.begin_write().expect("begin write");
 
 		{
-			let mut Source = Write.open_table(Table::Source).expect("open table");
+			let mut Source =
+				Write.open_table(Table::Source).expect("open table");
 
 			Source
 				.insert("Element/File", b"{\"Path\":\"a.rs\"}".as_slice())
@@ -128,7 +129,10 @@ fn Read_Refuses_An_Absent_Store_Without_Creating_It() {
 
 	assert!(!At.is_file());
 
-	let Fault = Open::Read(&At).expect_err("absent store must error");
+	let Fault = match Open::Read(&At) {
+		Ok(_) => panic!("absent store must error"),
+		Err(Fault) => Fault,
+	};
 
 	assert!(Fault.contains("store absent"), "got: {Fault}");
 
