@@ -265,14 +265,14 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 /// Evaluate an Element name to the rows it owns; `Only` filters one family
 /// (`features`, `reducers`, `routes`, `capabilities`, `requirements`) or `all`.
 fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
-	let Lower = Element.to_lowercase();
-
+	// Element names are ASCII identifiers, so `eq_ignore_ascii_case` matches
+	// what `to_lowercase()` did without allocating per row.
 	let Want = |Family:&str| Only == "all" || Only == Family;
 
 	let Features:Vec<_> = if Want("features") {
 		crate::Feature::Read(Store)?
 			.into_iter()
-			.filter(|Each| Each.Element.to_lowercase() == Lower)
+			.filter(|Each| Each.Element.eq_ignore_ascii_case(Element))
 			.collect()
 	} else {
 		Vec::new()
@@ -281,7 +281,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	let Reducers:Vec<_> = if Want("reducers") {
 		crate::Reducer::Read(Store)?
 			.into_iter()
-			.filter(|Each| Each.Element.to_lowercase() == Lower)
+			.filter(|Each| Each.Element.eq_ignore_ascii_case(Element))
 			.collect()
 	} else {
 		Vec::new()
@@ -290,7 +290,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	let Routes:Vec<_> = if Want("routes") {
 		crate::Route::Read(Store)?
 			.into_iter()
-			.filter(|Each| Each.Owner.to_lowercase() == Lower)
+			.filter(|Each| Each.Owner.eq_ignore_ascii_case(Element))
 			.collect()
 	} else {
 		Vec::new()
@@ -299,7 +299,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	let Capabilities:Vec<_> = if Want("capabilities") {
 		crate::Capability::Read(Store)?
 			.into_iter()
-			.filter(|Each| Each.Provided_By.to_lowercase() == Lower)
+			.filter(|Each| Each.Provided_By.eq_ignore_ascii_case(Element))
 			.collect()
 	} else {
 		Vec::new()
@@ -308,7 +308,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	let Requirement:Vec<_> = if Want("requirement") {
 		crate::Requirement::Read(Store)?
 			.into_iter()
-			.filter(|Each| Each.Element.to_lowercase() == Lower)
+			.filter(|Each| Each.Element.eq_ignore_ascii_case(Element))
 			.collect()
 	} else {
 		Vec::new()

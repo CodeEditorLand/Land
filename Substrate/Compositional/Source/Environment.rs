@@ -23,7 +23,7 @@ use super::Build::Build;
 
 /// The domain overlays merged in this order.
 pub const Domains:[&str; 6] =
-	[".Node", ".Extensions", ".PostHog", ".Diagnostics", ".Bundled", ".Shim"];
+	[".Node", ".Extensions", ".Telemetry", ".Diagnostics", ".Bundled", ".Shim"];
 
 /// The documented header of the generated `Environment.rs`; prose lives in the
 /// sibling `Environment.md` asset, fenced so editors do not reformat it.
@@ -366,7 +366,7 @@ pub fn Emit_Tier_Features(
 
 		let Routed = matches!(
 			Value.as_str(),
-			"Mountain" | "Node" | "Disabled" | "Process" | "WebWorker"
+			"Mountain" | "Node" | "Disabled" | "Process"
 		);
 
 		if Routed && Declared.contains(Base) {
@@ -446,8 +446,8 @@ pub fn Emit_Profile(
 	Directives.Set("Compiler", CompilerLabel);
 }
 
-/// Emit the PostHog/OTLP sentinel values as `cargo:rustc-env` with defaults.
-pub fn Emit_PostHog(
+/// Emit the OTLP telemetry sentinel values as `cargo:rustc-env` with defaults.
+pub fn Emit_Telemetry(
 	Directives:&mut Build,
 
 	Environment:&BBTreeMap<String, String>,
@@ -456,14 +456,6 @@ pub fn Emit_PostHog(
 		Environment.get(Key).cloned().unwrap_or_else(|| Default.to_string())
 	};
 
-	let Key = Get("Authorize", "");
-
-	let Host = Get("Beam", "https://eu.i.posthog.com");
-
-	let Enabled = Get("Report", "true");
-
-	let DistinctID = Get("Brand", "");
-
 	let Pipe = Get("Pipe", "http://127.0.0.1:4318");
 
 	let Emit = Get("Emit", "true");
@@ -471,14 +463,6 @@ pub fn Emit_PostHog(
 	let TelemetryCapture = Get("Capture", "true");
 
 	let TraceFilter = Get("Trace", "all");
-
-	Directives.Set("Authorize", &Key);
-
-	Directives.Set("Beam", &Host);
-
-	Directives.Set("Report", &Enabled);
-
-	Directives.Set("Brand", &DistinctID);
 
 	Directives.Set("Pipe", &Pipe);
 
@@ -489,8 +473,7 @@ pub fn Emit_PostHog(
 	Directives.Set("Trace", &TraceFilter);
 }
 
-/// Emit tier defaults, tier features, every `Tier*` value as `cargo:rustc-env`
-/// and the `no_node_host` cfg for a `WebWorker` extension host.
+/// Emit tier defaults, tier features and every `Tier*` value as `cargo:rustc-env`.
 pub fn Emit_Tiers(
 	Directives:&mut Build,
 
@@ -510,15 +493,6 @@ pub fn Emit_Tiers(
 		Directives.Set(Key, Value);
 
 		Directives.Watch_Env(Key);
-	}
-
-	let TierExtensionHost = Environment
-		.get("TierExtensionHost")
-		.cloned()
-		.unwrap_or_else(|| String::from("Process"));
-
-	if TierExtensionHost == "WebWorker" {
-		Directives.Flag("no_node_host");
 	}
 }
 
