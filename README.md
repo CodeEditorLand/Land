@@ -712,7 +712,7 @@
 10. [Architectural Workflows](#architectural-workflows)
 11. [Workflow Index](#workflow-index)
 12. [Work in Progress Workflows](#work-in-progress-workflows)
-13. [Future Vision: The `Grove` Native Extension Host](#future-vision-the-grove-native-extension-host)
+13. [The `Grove` Rust/WASM Extension Host](#the-grove-rustwasm-extension-host)
 14. [Project Structure Overview](#project-structure-overview)
 15. [Elements Not Yet in the Table Above](#elements-not-yet-in-the-table-above)
 16. [A Correction to the `Mist` Row](#a-correction-to-the-mist-row)
@@ -755,8 +755,8 @@ The master index groups its links by purpose:
   code editor.
 - **Relationship to `VS Code`.** It keeps the shape of the `VS Code` workbench
   and the `VS Code` extension API.
-- **Runtime.** It replaces the runtime underneath with `Rust`, `Tauri` and
-  `Effect-TS`.
+- **Runtime.** It replaces the runtime underneath with `Rust`, `Tauri`, and
+  `Node.js` extension-host and webview shells.
 - **Umbrella project.** This repository - [`CodeEditorLand/Land`][Land] -
   carries no editor logic of its own.
 - **Carried artifacts.**
@@ -818,10 +818,10 @@ graph TB
 - **Inspiration.** The architecture of `VS Code`, re-imagined with a modern,
   declarative and type-safe stack.
 - **Native backend.** `Rust` and `Tauri` power the native backend (`Mountain`).
-- **Application logic.** `TypeScript` with `Effect-TS` powers all application
-  logic (`Wind` and `Cocoon`).
+- **Application logic.** `TypeScript` powers the UI services (`Wind`), shells
+  (`Sky`), and extension host (`Cocoon`).
 - **Vision.** A lightning-fast and deeply reliable editing experience through
-  declarative, effects-based programming across the entire application.
+  declarative effects in the Rust core and a thin TypeScript/Node host layer.
 - **Side effects.** Filesystem operations, UI updates and network requests are
   handled in a structured, testable and composable way.
 
@@ -830,7 +830,7 @@ graph TB
     Workbench["VS Code workbench shape + extension API"]
     Editor["Land editor"]
     Native["Native backend: Rust + Tauri (Mountain)"]
-    Logic["Application logic: TypeScript + Effect-TS (Wind + Cocoon)"]
+    Logic["Application logic: TypeScript + Node.js (Wind + Sky + Cocoon)"]
     Effects["Effects-based programming"]
     Workbench --> Editor
     Native --> Editor
@@ -844,30 +844,30 @@ graph TB
 ## Key Features and Architectural Highlights 🔐
 
 - **Declarative Effect System.**
-    - The entire application, from the `Rust` backend to the `TypeScript`
-      frontend, is built on an effects-based architecture.
-    - A custom `ActionEffect` system is used in `Rust` and `Effect-TS` is used
-      in `TypeScript`.
-    - The result is compile-time guarantees for error handling, resource
-      management and asynchronicity, leading to exceptional stability.
+    - The `Rust` backend expresses privileged operations as `ActionEffect`
+      values, separating description from execution.
+    - The `TypeScript` layer is a thin host and UI layer rather than a second
+      effect runtime.
+    - The result is compile-time guarantees in the native core and a small,
+      auditable boundary on the JavaScript side.
 - **High-Performance Backend.**
     - The `Mountain` backend is written in `Rust`.
     - It provides native speed for core operations: file I/O, search and process
       management.
 - **High-Fidelity Extension Host.**
-    - The `Cocoon` sidecar is a `Node.js` process designed to run existing
-      `VS Code` extensions with high compatibility.
-    - It provides a sandboxed `vscode` API, built with `Effect-TS`, that
-      communicates with `Mountain` for all native operations.
+    - `Cocoon` is a single-process `Node.js` host for the vanilla VS Code
+      extension host (`extensionHostProcess.js`) compiled by `Rest`.
+    - It uses VS Code's `RPCProtocol`, `MainContext`, and `ExtHostContext`
+      rather than a hand-written `vscode` API.
 - **Modern UI Services.**
-    - The `Wind` project is a from-scratch, `Effect-TS` native re-implementation
-      of the `VS Code` workbench services.
-    - It provides a clean, functional and testable foundation for the UI.
+    - `Wind` owns the UI service layer and the generated `SurfaceTable` tree.
+    - `Sky` renders ten shells from one shared CSP policy and consumes Wind's
+      generated tables.
 - **Strongly-Typed IPC.**
     - All communication between the `Mountain` backend and the `Cocoon`
-      extension host is handled via `gRPC`.
-    - The API contract is robust, performant, strongly typed and defined in a
-      `.proto` file.
+      extension host is handled via `gRPC` (Vine).
+    - The link is loopback-only, token-authenticated, and optionally wrapped in
+      TLS; ports are configurable.
 
 ```mermaid
 graph LR
@@ -946,12 +946,12 @@ sequenceDiagram
 - `Land`'s architecture is composed of several key components that work in
   concert to deliver a modern editing experience.
 
-| Component                           | Role and Key Responsibilities                                                                                                                                                                                                               | Primary Technologies                         |
-| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
-| **`Common` (`Rust`)**               | **The Abstract Core Library.** Defines the application's "language". It contains all abstract `trait` definitions, the `ActionEffect` system, and Data Transfer Objects (DTOs). It has no knowledge of the final implementation.            | `Rust`                                       |
-| **`Mountain` (`Rust`)**             | **The Native Backend.** A `Tauri` application that **implements** the traits from `Common`. It manages native OS operations, hosts the `gRPC` server, manages the `Cocoon` process, and communicates with the `Wind` UI via `Tauri` events. | `Rust`, `Tauri`, `Tokio`, `tonic` (`gRPC`)   |
-| **`Cocoon` (`TypeScript`)**         | **The Extension Host.** A `Node.js` process that provides a high-fidelity `vscode` API to extensions. It is built entirely with `Effect-TS` and communicates with `Mountain` via `gRPC` for all privileged operations.                      | `TypeScript`, `Node.js`, `Effect-TS`, `gRPC` |
-| **`Wind` and `Sky` (`TypeScript`)** | **The UI Layer.** `Wind` is the `Effect-TS` native re-implementation of the `VS Code` workbench services. `Sky` is the UI component layer that renders the state managed by `Wind`. `Wind` communicates with `Mountain` via `Tauri` events. | `TypeScript`, `Effect-TS`                    |
+| Component                           | Role and Key Responsibilities                                                                                                                                                                                                               | Primary Technologies                       |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------ |
+| **`Common` (`Rust`)**               | **The Abstract Core Library.** Defines the application's "language". It contains all abstract `trait` definitions, the `ActionEffect` system, and Data Transfer Objects (DTOs). It has no knowledge of the final implementation.            | `Rust`                                     |
+| **`Mountain` (`Rust`)**             | **The Native Backend.** A `Tauri` application that **implements** the traits from `Common`. It manages native OS operations, hosts the `gRPC` server, manages the `Cocoon` process, and communicates with the `Wind` UI via `Tauri` events. | `Rust`, `Tauri`, `Tokio`, `tonic` (`gRPC`) |
+| **`Cocoon` (`TypeScript`)**         | **The Extension Host.** A single-process `Node.js` host for the vanilla VS Code `extensionHostProcess.js` compiled by `Rest`. It uses `RPCProtocol`/`MainContext`/`ExtHostContext` and communicates with `Mountain` over Vine `gRPC`.       | `TypeScript`, `Node.js`, `gRPC`            |
+| **`Wind` and `Sky` (`TypeScript`)** | **The UI Layer.** `Wind` owns UI services and the generated `SurfaceTable`; `Sky` renders the shells and bridges `sky://` events. `Wind` communicates with `Mountain` via `Tauri` events.                                                   | `TypeScript`, `Astro`                      |
 
 ```mermaid
 graph TB
@@ -1085,17 +1085,13 @@ documentation.
 
 ---
 
-## Future Vision: The `Grove` Native Extension Host 🌳
+## The `Grove` Rust/WASM Extension Host 🌳
 
-- While `Cocoon` provides high compatibility with the existing `VS Code`
-  ecosystem, our long-term vision includes `Grove`, a native `Rust` extension
-  host.
-- `Grove` aims to provide a highly optimized, secure and performant environment
-  for extensions written in `Rust` or compiled to `WASM`.
-- It drastically reduces the overhead of a `Node.js` runtime and enables deeper
-  integration with `Mountain`.
-- Work has started: the repository already carries a host, a `WASM` runtime
-  layer, a transport layer and its own protocol definition.
+- `Grove` is the Rust/WebAssembly extension host for native extensions.
+- It declares `Provides: ["extension-host"]` and runs extensions in a Wasmtime
+  capability sandbox.
+- `Grove` is not a store; it is an extension host that complements `Cocoon`'s
+  single-process Node host of vanilla VS Code `extensionHostProcess.js`.
 - Source:
   [`Element/Grove/Source/Library.rs`](https://github.com/CodeEditorLand/Grove/tree/Current/Source/Library.rs)
 
@@ -1108,8 +1104,8 @@ documentation.
 
 > [!NOTE]
 >
-> `Grove` complements `Cocoon` rather than replacing it - the `Node.js` host
-> stays for extensions that need the `npm` ecosystem.
+> `Grove` complements `Cocoon` rather than replacing it - the Node host stays
+> for extensions that need the `npm` ecosystem.
 
 ---
 
@@ -1126,15 +1122,15 @@ documentation.
 | 📣  | [`Land/Element/Echo`][Echo]         | **The High-Performance Task Scheduler (`Rust`).** A complete `Rust` library that provides a structured concurrency runtime. It features a high-performance, work-stealing queue and is designed to be the core execution engine for all asynchronous tasks within `Mountain`.                                |
 | 🌿  | [`Land/Element/Vine`][Vine]         | **The `gRPC` Protocol and Implementation.** This element contains the `.proto` file defining the `gRPC` contract between `Mountain` and `Cocoon`. It also includes the code produced from that definition and the concrete `Rust` server/client implementations within the `Mountain` and `Cocoon` projects. |
 | ⛰️  | [`Land/Element/Mountain`][Mountain] | **The Native Backend Application (`Rust`).** This is the main `Tauri` application. It **implements** the traits from `Common`, manages the application window, orchestrates native OS operations, hosts the `gRPC` server, and manages the lifecycle of all sidecar processes.                               |
-| 💻  | [`Editor`][Editor]                  | **The `VS Code` Source Submodule.** Contains a specific version of the Microsoft `VS Code` source code. This is a critical dependency used by `Rest` to build `Cocoon`'s runtime and by `Wind` to leverage `VS Code`'s core UI components and services.                                                      |
-| ⛱️  | [`Land/Element/Rest`][Rest]         | **The JS Bundler Configuration.** This element contains the build scripts and configurations (e.g., for `esbuild`) used to bundle the necessary `VS Code` platform code from the `Dependency` submodule for `Cocoon` to consume.                                                                             |
-| 🦋  | [`Land/Element/Cocoon`][Cocoon]     | **The `Node.js` Extension Host (`TypeScript`).** A sidecar process that runs standard `VS Code` extensions. It is built entirely with `Effect-TS` and provides a high-fidelity `vscode` API, proxying privileged calls to `Mountain` via `gRPC`.                                                             |
-| 🍃  | [`Land/Element/Wind`][Wind]         | **The UI Service Layer (`TypeScript`).** A complete, `Effect-TS` native re-implementation of the `VS Code` workbench services. It runs in the `Tauri` webview and manages the entire state and logic of the user interface.                                                                                  |
+| 💻  | [`Editor`][Editor]                  | **The `VS Code` Source Submodule.** Contains a pinned Microsoft `VS Code` source revision used by `Rest` to compile the tree consumed by `Cocoon` and `Sky`.                                                                                                                                                 |
+| ⛱️  | [`Land/Element/Rest`][Rest]         | **The Compiler and Compiled Tree Owner.** `Rest` compiles the VS Code tree consumed by `Cocoon` (vanilla `extensionHostProcess.js`) and `Sky` (workbench), and provides the OXC compiler/server pipeline.                                                                                                    |
+| 🦋  | [`Land/Element/Cocoon`][Cocoon]     | **The `Node.js` Extension Host (`TypeScript`).** A single-process host for vanilla VS Code `extensionHostProcess.js` compiled by `Rest`, using `RPCProtocol`/`MainContext`/`ExtHostContext` and Vine `gRPC`.                                                                                                 |
+| 🍃  | [`Land/Element/Wind`][Wind]         | **The UI Service Layer (`TypeScript`).** Owns the workbench services and generated `SurfaceTable` tree; runs in the `Tauri` webview and manages UI state and logic.                                                                                                                                          |
 | 🍩  | [`Land/Element/Worker`][Worker]     | **Web Worker Implementations.** This element holds the source code for any dedicated web workers used by the `Wind`/`Sky` frontend for computationally intensive tasks.                                                                                                                                      |
 | 🌌  | [`Land/Element/Sky`][Sky]           | **The UI Component Layer (`Astro`).** This project contains the actual UI components that render the editor, side bar, status bar, etc. It is driven by the state managed in the `Wind` service layer.                                                                                                       |
 | 🌫️  | [`Land/Element/Mist`][Mist]         | **WebSocket Communication Logic.** This component handles WebSocket communication. It can be implemented either as a native module within `Mountain` or as a separate sidecar.                                                                                                                               |
-| 💪🏻  | [`Land/Element/Maintain`][Maintain] | **Project Maintenance and CI/CD.** Contains development utilities, `GritQL` queries for automated refactoring, CI/CD pipeline configurations, and other maintenance scripts.                                                                                                                                 |
-| 🌳  | [`Land/Element/Grove`][Grove]       | **(Future Vision) The Native Rust Extension Host.** A planned project to build a high-performance, secure extension host in `Rust`, capable of running extensions compiled to `WASM` or statically linked as a `Rust` library.                                                                               |
+| 💪🏻  | [`Land/Element/Maintain`][Maintain] | **Tree Maintenance CLI (`Rust`).** 62 CLI verbs for policy/update, repository, format, codegen, template, documentation, release, knowledge, build/run, and gates. No `.sh` scripts; only each Element's `prepublishOnly.sh` remains.                                                                        |
+| 🌳  | [`Land/Element/Grove`][Grove]       | **The Rust/WASM Extension Host.** Provides `extension-host` with a Wasmtime capability sandbox for extensions compiled to WASM. It complements Cocoon's Node host and is not a store.                                                                                                                        |
 
 ```mermaid
 graph TB
@@ -1253,13 +1249,13 @@ graph TB
         ProcessMgmt["Process Management"]
     end
     subgraph UI["UI Frontend (Tauri Webview)"]
-        WindServices["Wind (Effect-TS Services)"]
+        WindServices["Wind (UI Services)"]
         SkyUI["Sky (UI Components)"]
     end
     subgraph Host["Extension Host (Node.js Sidecar)"]
         Cocoon["Cocoon Process"]
         VineGRPCClient["Vine gRPC Client"]
-        VSCodeAPI["vscode API Shim"]
+        VSCodeAPI["vanilla extensionHostProcess.js"]
         Extension["Extension Code"]
     end
     Mountain --> TrackDispatcher
@@ -1317,7 +1313,7 @@ pnpm run compile-extensions-build
 
 ```sh
 cd Land # back to repository root
-export Trace=all Record=1 Disable=false
+export Trace=all Record=1
 Maintain Build --Profile debug-electron-bundled
 ```
 
@@ -1490,16 +1486,15 @@ graph LR
 - We are especially grateful for the following foundational technologies and
   projects.
 
-| Technology                                                                        | What it provides                                                                                                                         |
-| --------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| [**Tauri**](https://tauri.app/)                                                   | A secure, performant and resource-efficient framework for building our native desktop application with a web frontend.                   |
-| [**Microsoft Visual Studio Code**](https://github.com/microsoft/vscode)           | Open-sourced workbench UI and platform code, which provides the foundation for our user interface and extension host compatibility.      |
-| [**Effect-TS**](https://www.effect.website/)                                      | A robust, type-safe and declarative application with a powerful structured concurrency and dependency management system in `TypeScript`. |
-| [**Rust**](https://www.rust-lang.org/)                                            | The performance, safety and modern tooling that powers our entire native backend.                                                        |
-| [**Tokio**](https://tokio.rs/) and [**Tonic**](https://github.com/hyperium/tonic) | The asynchronous runtime and `gRPC` framework that are the backbone of our high-performance IPC.                                         |
-| [**Astro**](https://astro.build/)                                                 | A content-driven approach that allows us to build a fast and modern user interface for the `Sky` component.                              |
-| [**PNPM**](https://pnpm.io/)                                                      | Efficient and reliable management of our JavaScript dependencies.                                                                        |
-| and many many more...                                                             | <!-- TODO: Add a full list -->                                                                                                           |
+| Technology                                                                        | What it provides                                                                                                                    |
+| --------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| [**Tauri**](https://tauri.app/)                                                   | A secure, performant and resource-efficient framework for building our native desktop application with a web frontend.              |
+| [**Microsoft Visual Studio Code**](https://github.com/microsoft/vscode)           | Open-sourced workbench UI and platform code, which provides the foundation for our user interface and extension host compatibility. |
+| [**Rust**](https://www.rust-lang.org/)                                            | The performance, safety and modern tooling that powers our entire native backend.                                                   |
+| [**Tokio**](https://tokio.rs/) and [**Tonic**](https://github.com/hyperium/tonic) | The asynchronous runtime and `gRPC` framework that are the backbone of our high-performance IPC.                                    |
+| [**Astro**](https://astro.build/)                                                 | A content-driven approach that allows us to build a fast and modern user interface for the `Sky` component.                         |
+| [**PNPM**](https://pnpm.io/)                                                      | Efficient and reliable management of our JavaScript dependencies.                                                                   |
+| and many many more...                                                             | <!-- TODO: Add a full list -->                                                                                                      |
 
 - We extend our sincere gratitude to the maintainers and contributors of these
   and all the other dependencies we use. ❤️

@@ -473,7 +473,8 @@ pub fn Emit_Telemetry(
 	Directives.Set("Trace", &TraceFilter);
 }
 
-/// Emit tier defaults, tier features and every `Tier*` value as `cargo:rustc-env`.
+/// Emit tier defaults, tier features and every `Tier*` value as
+/// `cargo:rustc-env`.
 pub fn Emit_Tiers(
 	Directives:&mut Build,
 
