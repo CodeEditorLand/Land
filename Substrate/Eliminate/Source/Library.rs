@@ -29,7 +29,7 @@
 //! emits already-inlined text, so the generated trees never need a post-hoc
 //! tree-wide pass.
 //!
-//! - `Emit::Fn`/`Checked` is the one write stage: inline then write when the
+//! - `Emit::Write`/`Write_Checked` is the one write stage: inline, format,
 //!   bytes changed; `Language::Of` is the one extension table.
 //!
 //! Schema index: `Eliminate` declares the single-use inliner.

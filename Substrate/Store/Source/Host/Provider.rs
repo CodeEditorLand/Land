@@ -93,8 +93,8 @@ Family! {
 			));
 		}
 
-		let mut Seen:std::collections::BTreeSet<String> =
-			std::collections::BTreeSet::new();
+		let mut Seen:bbtree::unsync::BBTreeSet<String> =
+			bbtree::unsync::BBTreeSet::new();
 
 		for Binding in &Each.Bindings {
 			let Some((Port, Expr)) = Binding.split_once('=') else {

@@ -239,8 +239,8 @@ pub fn Stale(Store:&std::path::Path) -> Result<Vec<String>, String> {
 pub fn Census(Store:&std::path::Path) -> Result<Vec<(String, usize)>, String> {
 	let Row = Read(Store)?;
 
-	let mut Map:std::collections::BTreeMap<String, usize> =
-		std::collections::BTreeMap::new();
+	let mut Map:bbtree::unsync::BBTreeMap<String, usize> =
+		bbtree::unsync::BBTreeMap::new();
 
 	for Each in Row {
 		*Map.entry(Each.Element).or_default() += 1;

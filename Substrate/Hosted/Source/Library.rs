@@ -12,6 +12,8 @@
 //! - `Digest` owns SHA-256 file and byte digests (`File`, `Bytes_Fn`).
 //! - `JSON` owns JSON file reads and writes over `Tabular::JSON`.
 //! - `Dictionary` owns `Dictionary.json` surface-set loading and validation.
+//! - `ExtHostRPC` owns `ExtHostRPC/<Shape>[/$<method>]` surface splitting and
+//!   grouping by shape.
 //! - `Map` owns map-row reading, field access and exact-row filtering.
 //! - `Code` owns Rust source rendering and const reading (`quote` + `syn`).
 //! - `Markdown` owns markdown document composition (`Document`, `Heading`,
@@ -47,6 +49,8 @@ pub mod Dictionary;
 pub mod Digest;
 
 pub mod Escape;
+
+pub mod ExtHostRPC;
 
 pub mod File;
 

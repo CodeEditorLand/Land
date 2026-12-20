@@ -11,6 +11,7 @@ name = "Lexical"
 path = "Source/Library.rs"
 
 [dependencies]
+bbtree = { workspace = true }
 proc-macro2 = { workspace = true }
 Hosted = { workspace = true }
 

@@ -57,7 +57,7 @@ pub type Validator = fn(
 	&str,
 
 	&std::path::Path,
-) -> Option<std::collections::BTreeMap<String, usize>>;
+) -> Option<bbtree::unsync::BBTreeMap<String, usize>>;
 
 /// Inline single-use bindings in one script source without a type-check
 /// guard; returns the new text and how many bindings moved.
@@ -119,7 +119,7 @@ fn Run(
 
 	let Path = std::path::Path::new(FilePath);
 
-	let mut Baseline:Option<Option<std::collections::BTreeMap<String, usize>>> =
+	let mut Baseline:Option<Option<bbtree::unsync::BBTreeMap<String, usize>>> =
 		None;
 
 	loop {

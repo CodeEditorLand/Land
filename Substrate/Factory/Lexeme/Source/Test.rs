@@ -143,7 +143,7 @@ fn every_atom_is_a_single_step() {
 
 	assert_eq!(
 		Name.len(),
-		Name.iter().collect::<std::collections::BTreeSet<_>>().len()
+		Name.iter().collect::<bbtree::unsync::BBTreeSet<_>>().len()
 	);
 }
 

@@ -78,7 +78,7 @@ fn Catalogue_Validates_Twelve_By_Four() {
 	assert_eq!(
 		Catalogue::All_Addresses()
 			.iter()
-			.collect::<std::collections::BTreeSet<_>>()
+			.collect::<bbtree::unsync::BBTreeSet<_>>()
 			.len(),
 		48
 	);

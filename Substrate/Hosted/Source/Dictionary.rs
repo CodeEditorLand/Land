@@ -2,14 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Surfaces(Value) -> BTreeSet<String>` extracts the string `surfaces`
+//! - `Surfaces(Value) -> BBTreeSet<String>` extracts the string `surfaces`
 //!   entries leniently: a missing or mistyped array and non-string entries are
 //!   ignored.
-//! - `Checked(Value) -> Result<BTreeSet<String>, String>` validates that
+//! - `Checked(Value) -> Result<BBTreeSet<String>, String>` validates that
 //!   `surfaces` is an array of strings, deduplicating and skipping empty names.
-//! - `Read_Checked(Path) -> Result<BTreeSet<String>, Error>` reads and parses
+//! - `Read_Checked(Path) -> Result<BBTreeSet<String>, Error>` reads and parses
 //!   `Dictionary.json`, then validates its `surfaces` array.
-//! - `Read_Unchecked(Path) -> Result<BTreeSet<String>, Error>` reads and parses
+//! - `Read_Unchecked(Path) -> Result<BBTreeSet<String>, Error>` reads and parses
 //!   `Dictionary.json`, then extracts `surfaces` leniently.
 //! - Refuses unreadable, malformed or malformed-shape dictionaries with an
 //!   `Error` carrying the exact underlying message (mechanism: `Result`).
@@ -19,7 +19,9 @@
 //! - Empty surface sets are returned, not refused; callers decide whether an
 //!   empty dictionary is `Dictionary_Missing`.
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
+
+use bbtree::unsync::BBTreeSet;
 
 use serde_json::Value;
 
@@ -50,7 +52,7 @@ impl Error {
 
 /// Lenient `surfaces` extraction: missing/mistyped arrays and non-strings are
 /// ignored.
-pub fn Surfaces(Value:&Value) -> BTreeSet<String> {
+pub fn Surfaces(Value:&Value) -> BBTreeSet<String> {
 	Value
 		.get("surfaces")
 		.and_then(|Item| Item.as_array())
@@ -65,13 +67,13 @@ pub fn Surfaces(Value:&Value) -> BTreeSet<String> {
 
 /// Validated `surfaces` extraction: a missing `surfaces` array or a non-string
 /// entry refuses with the canonical message.
-pub fn Checked(Value:&Value) -> Result<BTreeSet<String>, String> {
+pub fn Checked(Value:&Value) -> Result<BBTreeSet<String>, String> {
 	let Items = Value
 		.get("surfaces")
 		.and_then(|Item| Item.as_array())
 		.ok_or_else(|| "missing `surfaces` array".to_string())?;
 
-	let mut Out:BTreeSet<String> = BTreeSet::new();
+	let mut Out:BBTreeSet<String> = BBTreeSet::new();
 
 	for Item in Items.iter() {
 		let Name = Item
@@ -94,14 +96,14 @@ fn Value_Of(Path:&Path) -> Result<Value, Error> {
 }
 
 /// Reads `Dictionary.json` and validates its `surfaces` array.
-pub fn Read_Checked(Path:&Path) -> Result<BTreeSet<String>, Error> {
+pub fn Read_Checked(Path:&Path) -> Result<BBTreeSet<String>, Error> {
 	let Value = Value_Of(Path)?;
 
 	Checked(&Value).map_err(Error::Shape)
 }
 
 /// Reads `Dictionary.json` and extracts its `surfaces` entries leniently.
-pub fn Read_Unchecked(Path:&Path) -> Result<BTreeSet<String>, Error> {
+pub fn Read_Unchecked(Path:&Path) -> Result<BBTreeSet<String>, Error> {
 	let Value = Value_Of(Path)?;
 
 	Ok(Surfaces(&Value))

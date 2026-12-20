@@ -54,8 +54,8 @@ Family! {
 			));
 		}
 
-		let mut Seen:std::collections::BTreeSet<&str> =
-			std::collections::BTreeSet::new();
+		let mut Seen:bbtree::unsync::BBTreeSet<&str> =
+			bbtree::unsync::BBTreeSet::new();
 
 		for Hook in &Each.Hooks {
 			if Hook.is_empty() {

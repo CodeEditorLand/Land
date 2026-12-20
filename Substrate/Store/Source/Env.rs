@@ -288,14 +288,14 @@ fn Land_Key(Key:&str) -> bool {
 /// Collect the literal keys one text reads in the Land-owned namespaces:
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
 /// `process.env.X`.
-fn Scan(Text:&str, Into:&mut std::collections::BTreeSet<String>) {
+fn Scan(Text:&str, Into:&mut bbtree::unsync::BBTreeSet<String>) {
 	::Hosted::Code::Env_Keys(Text, &["Tier", "Product", "Network"], Into);
 }
 
 /// Every key the source reads literally in the Land-owned namespaces.
 pub fn Read_Keys(Root:&std::path::Path) -> Vec<String> {
-	let mut Out:std::collections::BTreeSet<String> =
-		std::collections::BTreeSet::new();
+	let mut Out:bbtree::unsync::BBTreeSet<String> =
+		bbtree::unsync::BBTreeSet::new();
 
 	for At in Sources(Root) {
 		let Ok(Text) = std::fs::read_to_string(&At) else {
@@ -315,7 +315,7 @@ pub fn Undeclared(
 
 	Root:&std::path::Path,
 ) -> Vec<String> {
-	let Declared:std::collections::BTreeSet<String> =
+	let Declared:bbtree::unsync::BBTreeSet<String> =
 		S!(crate::Env::Read(Store)
 		|> Default)
 		.into_iter()

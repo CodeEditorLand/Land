@@ -32,17 +32,19 @@ pub fn Emit_Cfg_Flags(
 		return Ok(());
 	}
 
-	let Rails = Store::Rail::Read(Knowledge)?;
+	let Snapshot = Store::Snapshot::Emit_Load(Knowledge)?;
 
-	let Subscriptions = Store::Subscription::Read(Knowledge)?;
+	let Rails = Snapshot.Rails;
 
-	let Active = Store::Selection::Active(Knowledge)?;
+	let Subscriptions = Snapshot.Subscriptions;
 
-	let Capabilities = B!(Store::Capability::Read(Knowledge) |> Default);
+	let Active = Snapshot.Active;
 
-	let Compositions = B!(Store::Composition::Read(Knowledge) |> Default);
+	let Capabilities = Snapshot.Capabilities;
 
-	let Routes = B!(Store::Route::Read(Knowledge) |> Default);
+	let Compositions = Snapshot.Compositions;
+
+	let Routes = Snapshot.Routes;
 
 	let Rails = if Compositions.iter().any(|Each| Each.Id == Active.Composition)
 	{
@@ -102,15 +104,17 @@ pub fn Emit_Route_Registration(
 	let mut Rails = Vec::new();
 
 	if Knowledge.is_file() {
-		Rows = Store::Route::Read(Knowledge)?;
+		let Snapshot = Store::Snapshot::Emit_Load(Knowledge)?;
 
-		Capabilities = Store::Capability::Read(Knowledge)?;
+		Rows = Snapshot.Routes;
 
-		let Existing = B!(Store::Rail::Read(Knowledge) |> Default);
+		Capabilities = Snapshot.Capabilities;
 
-		let Active = Store::Selection::Active(Knowledge)?;
+		let Existing = Snapshot.Rails;
 
-		let Compositions = Store::Composition::Read(Knowledge)?;
+		let Active = Snapshot.Active;
+
+		let Compositions = Snapshot.Compositions;
 
 		Rails = if Compositions.iter().any(|Each| Each.Id == Active.Composition)
 		{

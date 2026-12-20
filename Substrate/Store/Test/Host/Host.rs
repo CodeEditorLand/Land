@@ -239,7 +239,7 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 {
 	let Entries = Store::Host::Entry::Defaults();
 
-	let Map = |Host:&str| -> std::collections::BTreeMap<String, String> {
+	let Map = |Host:&str| -> bbtree::unsync::BBTreeMap<String, String> {
 		Entries
 			.iter()
 			.filter(|Each| Each.Host == Host && Each.Mode == "Disk")

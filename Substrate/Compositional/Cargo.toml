@@ -11,6 +11,7 @@ name = "Compositional"
 path = "Source/Library.rs"
 
 [dependencies]
+bbtree = { workspace = true }
 quote = { workspace = true }
 Hosted = { workspace = true }
 Kernel = { workspace = true }

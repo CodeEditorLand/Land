@@ -12,30 +12,30 @@
 //! - Lookup is proportional to name length, not declaration count.
 //! - Borrows declarations; never owns them.
 
-use std::collections::BTreeMap;
+use bbtree::unsync::BBTreeMap;
 
 use crate::Block::Declaration;
 
 /// A borrowed lookup over one block's atoms and shapes.
 pub struct Index<'a> {
 	/// Atoms grouped by name; a name may carry several arities.
-	pub Atom:BTreeMap<&'a str, Vec<&'a Declaration>>,
+	pub Atom:BBTreeMap<&'a str, Vec<&'a Declaration>>,
 
 	/// Shapes by name.
-	pub Shape:BTreeMap<&'a str, &'a Declaration>,
+	pub Shape:BBTreeMap<&'a str, &'a Declaration>,
 }
 
 impl<'a> Index<'a> {
 	/// Build an index over the block's atom and shape declarations.
 	pub fn New(Atom:&'a [Declaration], Shape:&'a [&'a Declaration]) -> Self {
-		let mut Atom_Map:BTreeMap<&'a str, Vec<&'a Declaration>> =
-			BTreeMap::new();
+		let mut Atom_Map:BBTreeMap<&'a str, Vec<&'a Declaration>> =
+			BBTreeMap::new();
 
 		for Each in Atom {
 			Atom_Map.entry(Each.Name.as_str()).or_default().push(Each);
 		}
 
-		let mut Shape_Map:BTreeMap<&'a str, &'a Declaration> = BTreeMap::new();
+		let mut Shape_Map:BBTreeMap<&'a str, &'a Declaration> = BBTreeMap::new();
 
 		for Each in Shape {
 			Shape_Map.insert(Each.Name.as_str(), Each);

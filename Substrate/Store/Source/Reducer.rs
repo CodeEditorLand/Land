@@ -13,7 +13,9 @@
 //! - Console, dispatcher and gates list reducers from the store, never
 //!   hard-coded.
 
-use std::{collections::BTreeSet, path::Path, sync::OnceLock};
+use std::{path::Path, sync::OnceLock};
+
+use bbtree::unsync::BBTreeSet;
 
 Family! {
 
@@ -617,7 +619,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				crate::Key::Write(Store, &Rows)?;
 
-				let Families:BTreeSet<&str> =
+				let Families:BBTreeSet<&str> =
 					Rows.iter().map(|Each| Each.Family.as_str()).collect();
 
 				let Digest = Projective::File::Digest_Of(

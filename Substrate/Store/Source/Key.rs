@@ -13,7 +13,9 @@
 //! - Derived key space only; no hand-kept list.
 //! - Console, macros and gates ask one place for keys.
 
-use std::{collections::BTreeSet, path::Path};
+use std::path::Path;
+
+use bbtree::unsync::BBTreeSet;
 
 Family! {
 
@@ -70,7 +72,7 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 		});
 	};
 
-	let mut Elements:BTreeSet<String> = BTreeSet::new();
+	let mut Elements:BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in crate::Capability::Read(Store)? {
 		if !Each.Provided_By.is_empty() {
@@ -126,7 +128,7 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 
 	Out.sort_by(|A, B| A.Key().cmp(&B.Key()));
 
-	let mut Seen:BTreeSet<String> = BTreeSet::new();
+	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Out {
 		if Each.Family.is_empty() || Each.Id.is_empty() {

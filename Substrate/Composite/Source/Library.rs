@@ -620,7 +620,7 @@ pub mod Catalogue {
 			));
 		}
 
-		let mut Seen = std::collections::BTreeSet::new();
+		let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 		for Division in Divisions {
 			let Addresses = Division.Addresses();
@@ -936,7 +936,7 @@ impl Assembly {
 			return Err(format!("assembly `{}` names no material", self.Name));
 		}
 
-		let mut Seen = std::collections::BTreeSet::new();
+		let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 		for Material in &self.Materials {
 			if !Seen.insert(Material.as_str()) {
@@ -947,7 +947,7 @@ impl Assembly {
 			}
 		}
 
-		let mut Nested = std::collections::BTreeSet::new();
+		let mut Nested = bbtree::unsync::BBTreeSet::new();
 
 		for Assembly in &self.Assemblies {
 			if Assembly.is_empty() {
@@ -974,7 +974,7 @@ impl Assembly {
 			}
 		}
 
-		let mut Required = std::collections::BTreeSet::new();
+		let mut Required = bbtree::unsync::BBTreeSet::new();
 
 		for Key in &self.Requires {
 			if Key.is_empty() {
@@ -992,7 +992,7 @@ impl Assembly {
 			}
 		}
 
-		let mut Provided = std::collections::BTreeSet::new();
+		let mut Provided = bbtree::unsync::BBTreeSet::new();
 
 		for Key in &self.Provides {
 			if Key.is_empty() {
@@ -1292,7 +1292,7 @@ impl Provider {
 /// Check every provider has a unique name and a qualification for its
 /// operation.
 pub fn Providers_Qualified(Providers:&[Provider]) -> Result<(), String> {
-	let mut Seen = std::collections::BTreeSet::new();
+	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for Each in Providers {
 		Each.Check()?;

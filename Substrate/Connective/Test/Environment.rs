@@ -78,7 +78,7 @@ fn Manifest_Version_Reads_Package_Version() {
 
 #[test]
 fn Prewarm_Rows_Include_Discovered_And_Named_Keys() {
-	let mut Map = std::collections::BTreeMap::new();
+	let mut Map = bbtree::unsync::BBTreeMap::new();
 
 	Map.insert(String::from("Disable"), String::from("false"));
 
@@ -88,7 +88,7 @@ fn Prewarm_Rows_Include_Discovered_And_Named_Keys() {
 
 	Map.insert(String::from("Unrelated"), String::from("x"));
 
-	let mut Discovered = std::collections::BTreeSet::new();
+	let mut Discovered = bbtree::unsync::BBTreeSet::new();
 
 	Discovered.insert(String::from("Disable"));
 
@@ -110,7 +110,7 @@ fn Prewarm_Rows_Include_Discovered_And_Named_Keys() {
 
 #[test]
 fn Emit_Tier_Features_Adds_Declared_Features_Only() {
-	let mut Environment_Map = std::collections::BTreeMap::new();
+	let mut Environment_Map = bbtree::unsync::BBTreeMap::new();
 
 	Environment_Map
 		.insert(String::from("TierTerminal"), String::from("Mountain"));
@@ -120,7 +120,7 @@ fn Emit_Tier_Features_Adds_Declared_Features_Only() {
 
 	Environment_Map.insert(String::from("TierUnknown"), String::from("Node"));
 
-	let mut Declared = std::collections::BTreeSet::new();
+	let mut Declared = bbtree::unsync::BBTreeSet::new();
 
 	Declared.insert(String::from("Terminal"));
 

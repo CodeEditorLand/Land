@@ -117,7 +117,7 @@ fn two_service_rows_sharing_an_id_derive_two_boundaries() {
 
 	assert_eq!(Derived.len(), 2, "one boundary per service row");
 
-	let Keys:std::collections::BTreeSet<String> =
+	let Keys:bbtree::unsync::BBTreeSet<String> =
 		Derived.iter().map(|Each| Each.Service.clone()).collect();
 
 	assert_eq!(

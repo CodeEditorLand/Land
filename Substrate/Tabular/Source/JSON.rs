@@ -12,7 +12,7 @@
 //!
 //! - Pure JSON value mechanics; no file I/O.
 
-use std::collections::BTreeMap;
+use bbtree::unsync::BBTreeMap;
 
 use serde::Serialize;
 use serde_json::Value;
@@ -61,7 +61,7 @@ pub fn Strings_Of(Value:&Value) -> Vec<String> {
 }
 
 /// The object of string fields under `Key`, empty when missing or mistyped.
-pub fn String_Map(Value:&Value, Key:&str) -> BTreeMap<String, String> {
+pub fn String_Map(Value:&Value, Key:&str) -> BBTreeMap<String, String> {
 	Value
 		.get(Key)
 		.and_then(|Item| Item.as_object())

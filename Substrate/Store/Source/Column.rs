@@ -142,8 +142,8 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	let mut Out:Vec<Type> = Vec::new();
 
-	let mut Seen:std::collections::BTreeSet<(String, String)> =
-		std::collections::BTreeSet::new();
+	let mut Seen:bbtree::unsync::BBTreeSet<(String, String)> =
+		bbtree::unsync::BBTreeSet::new();
 
 	for Schema in crate::Schema::Read(Store)? {
 		if !matches!(Schema.Kind.as_str(), "interface" | "type" | "class") {

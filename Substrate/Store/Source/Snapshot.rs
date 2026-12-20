@@ -4,6 +4,9 @@
 //!
 //! - `Snapshot::Load` MUST open redb once and load `Service`, `Claim`, and
 //!   `Artefact` into one value.
+//! - `Emit_Load` MUST open redb once and load the emitter tables (`Rail`,
+//!   `Subscription`, `Selection`, `Capability`, `Composition`, `Route`) into
+//!   one value.
 //! - An absent store MUST be refused by name, never answered as empty.
 //! - A row that does not decode MUST be reported with its table and key, never
 //!   skipped.
@@ -28,6 +31,92 @@ pub struct Type {
 	pub Claims:Vec<Claim::Type>,
 
 	pub Artefacts:Vec<Publish::Published>,
+}
+
+/// Every table the build-script emitters read together, loaded once.
+pub struct Emit {
+	pub Rails:Vec<crate::Rail::Type>,
+
+	pub Subscriptions:Vec<crate::Subscription::Type>,
+
+	pub Active:crate::Selection::Type,
+
+	pub Capabilities:Vec<crate::Capability::Type>,
+
+	pub Compositions:Vec<crate::Composition::Type>,
+
+	pub Routes:Vec<crate::Route::Type>,
+}
+
+/// Load the emitter rows from one open of the store: the build scripts read
+/// these tables together, so one read transaction replaces the six separate
+/// opens the emitters used to make.
+pub fn Emit_Load(Store:&Path) -> Result<Emit, String> {
+	S!(Guard(
+		Store.is_file(),
+		format!(
+			"store absent: `{}` - nothing has published yet",
+			Store.display()
+		)
+	));
+
+	let Inner = Tabular::Open::Read(Store)?;
+
+	let Read = S!(Try(Inner.begin_read()))?;
+
+	let Rails = Table_Rows::<crate::Rail::Type>(&Read, Table::Rail, "rail")?;
+
+	let Subscriptions = Table_Rows::<crate::Subscription::Type>(
+		&Read,
+		Table::Subscription,
+		"subscription",
+	)?;
+
+	let Active = Table_Rows::<crate::Selection::Type>(
+		&Read,
+		Table::Selection,
+		"selection",
+	)?
+	.into_iter()
+	.find(|Each| Each.Id == "Active")
+	.ok_or_else(|| {
+		String::from(
+			"no `Active` selection row: run `store select <store> \
+			 <composition>`",
+		)
+	})?;
+
+	let Capabilities = Table_Rows::<crate::Capability::Type>(
+		&Read,
+		Table::Capability,
+		"capability",
+	)?;
+
+	let Compositions = Table_Rows::<crate::Composition::Type>(
+		&Read,
+		Table::Composition,
+		"composition",
+	)?;
+
+	let Routes = Table_Rows::<crate::Route::Type>(&Read, Table::Route, "route")?;
+
+	Ok(Emit { Active, Capabilities, Compositions, Rails, Routes, Subscriptions })
+}
+
+/// Parse every row of one table from an already-open read transaction.
+fn Table_Rows<T:serde::de::DeserializeOwned + Send>(
+	Read:&redb::ReadTransaction,
+
+	At:redb::TableDefinition<'static, &'static str, &'static [u8]>,
+
+	Name:&str,
+) -> Result<Vec<T>, String> {
+	let Row = Tabular::Row::Bytes(Read, At)?;
+
+	Tabular::Row::Parse(Row, |Key, Bytes| {
+		serde_json::from_slice(Bytes)
+			.map_err(|Problem| format!("{Name} `{Key}`: {Problem}"))
+	})
 }
 
 /// Load the snapshot from one open of the store.

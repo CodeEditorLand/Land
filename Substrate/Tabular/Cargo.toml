@@ -15,6 +15,7 @@ Lexeme = { workspace = true }
 Console = { workspace = true, optional = true }
 Kernel = { workspace = true }
 
+bbtree = { workspace = true }
 rayon = { workspace = true }
 redb = { workspace = true }
 serde = { workspace = true }

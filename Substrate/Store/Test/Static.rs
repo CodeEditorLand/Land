@@ -314,7 +314,7 @@ fn every_family_descriptor_is_well_formed() {
 
 	assert!(!Families.is_empty(), "the registry has families");
 
-	let mut Seen = std::collections::BTreeSet::new();
+	let mut Seen = bbtree::unsync::BBTreeSet::new();
 
 	for One in Families {
 		assert!(!One.Name.is_empty(), "family name");

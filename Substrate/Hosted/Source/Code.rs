@@ -27,7 +27,7 @@
 //! - Callers MUST emit through this module, never build Rust source with
 //!   `format!`.
 
-use std::collections::BTreeSet;
+use bbtree::unsync::BBTreeSet;
 
 use proc_macro2::{Ident as IdentToken, Span, TokenStream};
 
@@ -90,7 +90,7 @@ pub fn Env_Key(Key:&str, Prefixes:&[&str]) -> bool {
 /// Collect the literal env keys one text reads in the named namespaces:
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
 /// `process.env.X`.
-pub fn Env_Keys(Text:&str, Prefixes:&[&str], Into:&mut BTreeSet<String>) {
+pub fn Env_Keys(Text:&str, Prefixes:&[&str], Into:&mut BBTreeSet<String>) {
 	for Marker in ["option_env!(\"", "env!(\"", "env::var(\"", "process.env[\""]
 	{
 		let mut Rest = Text;

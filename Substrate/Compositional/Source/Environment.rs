@@ -14,10 +14,9 @@
 //!   Element.
 //! - No per-build-script copy of the discovery order.
 
-use std::{
-	collections::{BTreeMap, BTreeSet},
-	path::{Path, PathBuf},
-};
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 use quote::quote;
 
@@ -62,9 +61,9 @@ pub fn Is_Production() -> bool {
 /// watching every file read and every `.env.Land*` overlay in the root.
 pub fn Resolve(
 	Directives:&mut Build,
-) -> Result<(BTreeMap<String, String>, BTreeSet<String>), String> {
+) -> Result<(BBTreeMap<String, String>, BBTreeSet<String>), String> {
 	let Some(Root) = Land_Root() else {
-		return Ok((std::env::vars().collect(), BTreeSet::new()));
+		return Ok((std::env::vars().collect(), BBTreeSet::new()));
 	};
 
 	let mut Watched = |At:&Path| {
@@ -95,9 +94,9 @@ pub fn Resolve(
 
 /// The rows pre-warmed into `cargo:rustc-env` and the generated module.
 pub fn Prewarm_Rows(
-	Environment:&BTreeMap<String, String>,
+	Environment:&BBTreeMap<String, String>,
 
-	Discovered:&BTreeSet<String>,
+	Discovered:&BBTreeSet<String>,
 ) -> Vec<(String, String)> {
 	let mut Rows:Vec<(String, String)> = Vec::new();
 
@@ -128,9 +127,9 @@ pub fn Prewarm_Rows(
 /// body is tokens rendered through `Compositional::Build::Render` (`quote!` +
 /// `prettyplease`), never string concatenation.
 pub fn Prewarm_Text(
-	Environment:&BTreeMap<String, String>,
+	Environment:&BBTreeMap<String, String>,
 
-	Discovered:&BTreeSet<String>,
+	Discovered:&BBTreeSet<String>,
 ) -> String {
 	let Rows = Prewarm_Rows(Environment, Discovered);
 
@@ -241,9 +240,9 @@ pub fn Prewarm_Text(
 pub fn Prewarm(
 	Directives:&mut Build,
 
-	Environment:&BTreeMap<String, String>,
+	Environment:&BBTreeMap<String, String>,
 
-	Discovered:&BTreeSet<String>,
+	Discovered:&BBTreeSet<String>,
 ) -> String {
 	for (Key, Value) in Prewarm_Rows(Environment, Discovered) {
 		Directives.Set(&Key, &Value);
@@ -257,7 +256,7 @@ pub fn Prewarm(
 /// Emit compile-time defaults for every `Tier*` key declared in any
 /// `.env.Land*` file at the Land root.
 pub fn Emit_Tier_Defaults(Directives:&mut Build) {
-	let mut Defaults:BTreeMap<String, String> = BTreeMap::new();
+	let mut Defaults:BBTreeMap<String, String> = BBTreeMap::new();
 
 	if let Some(Root) = Land_Root() {
 		let mut Files:Vec<(String, PathBuf)> = std::fs::read_dir(&Root)
@@ -274,9 +273,9 @@ pub fn Emit_Tier_Defaults(Directives:&mut Build) {
 		Files.sort_by(|A, B| A.0.cmp(&B.0));
 
 		for (_, At) in Files {
-			let mut Parsed:BTreeMap<String, String> = BTreeMap::new();
+			let mut Parsed:BBTreeMap<String, String> = BBTreeMap::new();
 
-			let mut Discovered:BTreeSet<String> = BTreeSet::new();
+			let mut Discovered:BBTreeSet<String> = BBTreeSet::new();
 
 			if Apply_Strict(&mut Parsed, &mut Discovered, &At).is_err() {
 				continue;
@@ -296,13 +295,13 @@ pub fn Emit_Tier_Defaults(Directives:&mut Build) {
 }
 
 /// The feature names a crate declares in its own `Cargo.toml`.
-pub fn Declared_Features(Manifest:&Path) -> BTreeSet<String> {
+pub fn Declared_Features(Manifest:&Path) -> BBTreeSet<String> {
 	let Ok(Text) = std::fs::read_to_string(Manifest) else {
-		return BTreeSet::new();
+		return BBTreeSet::new();
 	};
 
 	let Ok(Value) = toml::from_str::<toml::Value>(&Text) else {
-		return BTreeSet::new();
+		return BBTreeSet::new();
 	};
 
 	Value
@@ -340,9 +339,9 @@ pub fn Binary_Name(Manifest:&Path) -> Option<String> {
 pub fn Emit_Tier_Features(
 	Directives:&mut Build,
 
-	Environment:&BTreeMap<String, String>,
+	Environment:&BBTreeMap<String, String>,
 
-	Declared:&BTreeSet<String>,
+	Declared:&BBTreeSet<String>,
 ) {
 	for (Key, Value) in Environment {
 		if !Key.starts_with("Tier") || Value.is_empty() {
@@ -386,7 +385,7 @@ pub fn Emit_Tier_Features(
 pub fn Emit_Profile(
 	Directives:&mut Build,
 
-	Environment:&BTreeMap<String, String>,
+	Environment:&BBTreeMap<String, String>,
 ) {
 	let Get = |Key:&str| Environment.get(Key).cloned().unwrap_or_default();
 
@@ -452,7 +451,7 @@ pub fn Emit_Profile(
 pub fn Emit_PostHog(
 	Directives:&mut Build,
 
-	Environment:&BTreeMap<String, String>,
+	Environment:&BBTreeMap<String, String>,
 ) {
 	let Get = |Key:&str, Default:&str| {
 		Environment.get(Key).cloned().unwrap_or_else(|| Default.to_string())
@@ -496,9 +495,9 @@ pub fn Emit_PostHog(
 pub fn Emit_Tiers(
 	Directives:&mut Build,
 
-	Environment:&BTreeMap<String, String>,
+	Environment:&BBTreeMap<String, String>,
 
-	Declared:&BTreeSet<String>,
+	Declared:&BBTreeSet<String>,
 ) {
 	Emit_Tier_Defaults(Directives);
 
@@ -564,7 +563,7 @@ pub fn Resolve_Map<F:Fn(&str) -> bool>(
 	Release:bool,
 
 	Caller:F,
-) -> Result<BTreeMap<String, String>, String> {
+) -> Result<BBTreeMap<String, String>, String> {
 	let mut Ignore = |_:&Path| {};
 
 	Resolve_Files(LandRoot, Release, Caller, &mut Ignore).map(|(Map, _)| Map)
@@ -582,10 +581,10 @@ fn Resolve_Files<F:Fn(&str) -> bool, G:FnMut(&Path)>(
 	Caller:F,
 
 	On_File:&mut G,
-) -> Result<(BTreeMap<String, String>, BTreeSet<String>), String> {
-	let mut Resolved:BTreeMap<String, String> = BTreeMap::new();
+) -> Result<(BBTreeMap<String, String>, BBTreeSet<String>), String> {
+	let mut Resolved:BBTreeMap<String, String> = BBTreeMap::new();
 
-	let mut Discovered:BTreeSet<String> = BTreeSet::new();
+	let mut Discovered:BBTreeSet<String> = BBTreeSet::new();
 
 	if let Some(At) = Root_File(LandRoot) {
 		On_File(&At);
@@ -663,9 +662,9 @@ fn Production_File(LandRoot:&Path, Suffix:&str) -> Option<PathBuf> {
 }
 
 fn Apply_Strict(
-	Resolved:&mut BTreeMap<String, String>,
+	Resolved:&mut BBTreeMap<String, String>,
 
-	Discovered:&mut BTreeSet<String>,
+	Discovered:&mut BBTreeSet<String>,
 
 	At:&Path,
 ) -> Result<(), String> {
@@ -680,9 +679,9 @@ fn Apply_Strict(
 }
 
 fn Parse_Line_Strict(
-	Resolved:&mut BTreeMap<String, String>,
+	Resolved:&mut BBTreeMap<String, String>,
 
-	Discovered:&mut BTreeSet<String>,
+	Discovered:&mut BBTreeSet<String>,
 
 	At:&Path,
 

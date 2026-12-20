@@ -15,9 +15,7 @@
 //! - Derives the ownership edge `Tree -> Capability -> Subscription -> Rail ->
 //!   Manifest`.
 
-use std::collections::BTreeSet;
-
-use bbtree::unsync::BBTreeMap;
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 Family! {
 
@@ -177,7 +175,7 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 }
 
 struct Acc {
-	Prefixes:BTreeSet<String>,
+	Prefixes:BBTreeSet<String>,
 
 	Elements:BBTreeMap<String, u64>,
 
@@ -223,7 +221,7 @@ impl Acc {
 
 			Menus:0,
 
-			Prefixes:BTreeSet::new(),
+			Prefixes:BBTreeSet::new(),
 
 			Proxies:0,
 

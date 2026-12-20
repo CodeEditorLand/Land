@@ -14,6 +14,8 @@ path = "Source/Library.rs"
 Kernel = { workspace = true }
 Evidential = { workspace = true }
 
+bbtree = { workspace = true }
+
 [[test]]
 name = "Round"
 path = "Test/Round.rs"

@@ -303,7 +303,7 @@ fn plan_derives_one_pending_step_per_export_hook_in_order() {
 		);
 	}
 
-	let Distinct:std::collections::BTreeSet<&str> =
+	let Distinct:bbtree::unsync::BBTreeSet<&str> =
 		Steps.iter().map(|Each| Each.Digest.as_str()).collect();
 
 	assert_eq!(Distinct.len(), Steps.len(), "every step digest is distinct");

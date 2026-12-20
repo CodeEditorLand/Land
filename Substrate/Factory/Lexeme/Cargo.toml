@@ -19,4 +19,5 @@ quote = { workspace = true }
 syn = { workspace = true, features = ["parsing"] }
 
 [dev-dependencies]
+bbtree = { workspace = true }
 serde_json = { workspace = true }

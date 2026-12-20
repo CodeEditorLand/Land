@@ -11,7 +11,7 @@
 //! - Pure set only; no file or process I/O.
 //! - A hand-spelled flag has no owner and no closure.
 
-use std::collections::BTreeMap;
+use bbtree::unsync::BBTreeMap;
 
 /// The cfg name of a compiled capability feature.
 pub fn Capability_Name(Feature:&str) -> String { format!("land_cap_{Feature}") }
@@ -49,7 +49,7 @@ pub fn Feature_From_Flag(Flag:&str) -> &str {
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Cfg {
 	/// Names mapped to an optional value (`None` means the flag is set bare).
-	pub Flags:BTreeMap<String, Option<String>>,
+	pub Flags:BBTreeMap<String, Option<String>>,
 }
 
 impl Cfg {

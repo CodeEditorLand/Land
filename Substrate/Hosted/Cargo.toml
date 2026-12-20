@@ -14,6 +14,7 @@ name = "Hosted"
 path = "Source/Library.rs"
 
 [dependencies]
+bbtree = { workspace = true }
 hex = { workspace = true }
 prettyplease = { workspace = true }
 proc-macro2 = { workspace = true }

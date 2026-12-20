@@ -51,10 +51,9 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use std::{
-	collections::BTreeMap,
-	path::{Path, PathBuf},
-};
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::BBTreeMap;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Kind {
@@ -84,7 +83,7 @@ fn Check_Source(Source:&str) -> Vec<Duplicate> {
 	let Tokens = Tokenize(Source);
 	let (Rows, Marked) = Collect_Tables(&Tokens);
 
-	let mut Declared:BTreeMap<String, usize> = BTreeMap::new();
+	let mut Declared:BBTreeMap<String, usize> = BBTreeMap::new();
 	for (Literal, Line) in Rows {
 		Declared.entry(Literal).or_insert(Line);
 	}

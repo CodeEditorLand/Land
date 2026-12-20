@@ -20,7 +20,7 @@
 
 #![allow(non_snake_case, non_camel_case_types, non_upper_case_globals)]
 
-use std::collections::{BTreeMap, BTreeSet};
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 /// A stable hex digest of canonical backplane text.
 pub type Digest = String;
@@ -1060,7 +1060,7 @@ impl Cell {
 			));
 		}
 
-		let mut Ports = BTreeSet::new();
+		let mut Ports = BBTreeSet::new();
 
 		for Port in &self.Ports {
 			Port.Check()?;
@@ -1073,7 +1073,7 @@ impl Cell {
 			}
 		}
 
-		let mut Attributes = BTreeSet::new();
+		let mut Attributes = BBTreeSet::new();
 
 		for Attribute in &self.Attributes {
 			Attribute.Check()?;
@@ -1195,7 +1195,7 @@ pub fn Digest_Of(Text:&str) -> Digest { Kernel::Identity::Digest_Of(Text) }
 
 /// Find a cycle in the directed graph using a three-colour DFS.
 fn Find_Cycle(Nodes:&[Node], Connections:&[Connection]) -> Option<Vec<String>> {
-	let mut Adjacency:BTreeMap<String, Vec<String>> = BTreeMap::new();
+	let mut Adjacency:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
 
 	for Node in Nodes {
 		Adjacency.entry(Node.Key()).or_default();
@@ -1208,7 +1208,7 @@ fn Find_Cycle(Nodes:&[Node], Connections:&[Connection]) -> Option<Vec<String>> {
 			.push(Connection.To.Key());
 	}
 
-	let mut Colour:BTreeMap<String, u8> = BTreeMap::new();
+	let mut Colour:BBTreeMap<String, u8> = BBTreeMap::new();
 
 	let mut Path = Vec::new();
 
@@ -1227,9 +1227,9 @@ fn Find_Cycle(Nodes:&[Node], Connections:&[Connection]) -> Option<Vec<String>> {
 fn Visit(
 	Node:&str,
 
-	Adjacency:&BTreeMap<String, Vec<String>>,
+	Adjacency:&BBTreeMap<String, Vec<String>>,
 
-	Colour:&mut BTreeMap<String, u8>,
+	Colour:&mut BBTreeMap<String, u8>,
 
 	Path:&mut Vec<String>,
 ) -> Option<Vec<String>> {
@@ -1273,7 +1273,7 @@ fn Visit(
 }
 
 /// A set of nodes, used by censuses and gates.
-pub fn Unique_Nodes(Nodes:&[Node]) -> BTreeSet<String> {
+pub fn Unique_Nodes(Nodes:&[Node]) -> BBTreeSet<String> {
 	Nodes.iter().map(Node::Key).collect()
 }
 

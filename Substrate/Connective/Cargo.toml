@@ -22,6 +22,9 @@ quote = { workspace = true }
 syn = { workspace = true }
 toml = { workspace = true }
 
+[dev-dependencies]
+bbtree = { workspace = true }
+
 [[test]]
 name = "Round"
 path = "Test/Round.rs"
