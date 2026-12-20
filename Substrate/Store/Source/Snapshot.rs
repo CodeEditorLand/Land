@@ -98,9 +98,17 @@ pub fn Emit_Load(Store:&Path) -> Result<Emit, String> {
 		"composition",
 	)?;
 
-	let Routes = Table_Rows::<crate::Route::Type>(&Read, Table::Route, "route")?;
+	let Routes =
+		Table_Rows::<crate::Route::Type>(&Read, Table::Route, "route")?;
 
-	Ok(Emit { Active, Capabilities, Compositions, Rails, Routes, Subscriptions })
+	Ok(Emit {
+		Active,
+		Capabilities,
+		Compositions,
+		Rails,
+		Routes,
+		Subscriptions,
+	})
 }
 
 /// Parse every row of one table from an already-open read transaction.

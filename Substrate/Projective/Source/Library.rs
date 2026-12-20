@@ -2,11 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Write(<Dir>, <File>, <Text>)` MUST write `<Dir>/Model/<File>` and MUST
-//!   refuse an empty file name.
-//! - `Write_Changed(<At>, <Text>)` and `Write_Changed_Bytes(<At>, <Bytes>)`
-//!   MUST create missing parents, write only when the bytes differ, and answer
-//!   whether the file changed.
+//! - `Write(<Dir>, <File>, <Text>)` MUST write `<Dir>/Model/<File>` through
+//!   `Hosted::File::Write_Changed` and MUST refuse an empty file name.
 //! - `Gate(<Dir>, <File>, <Expected>)` MUST refuse a missing or stale
 //!   projection and MUST name both digests.
 //! - `Digest_Of(<Text>)` MUST delegate to `Compositional::Graph::Digest_Of`;

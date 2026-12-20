@@ -47,8 +47,7 @@ pub fn Split(Surface:&str) -> Option<(String, Option<String>)> {
 /// Groups `ExtHostRPC` surfaces by shape with sorted, deduplicated methods.
 pub fn Group<'a, I>(Surfaces:I) -> BBTreeMap<String, Vec<String>>
 where
-	I: IntoIterator<Item = &'a str>,
-{
+	I: IntoIterator<Item = &'a str>, {
 	let mut Out:BBTreeMap<String, BBTreeSet<String>> = BBTreeMap::new();
 
 	for Surface in Surfaces {

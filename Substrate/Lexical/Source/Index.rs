@@ -35,7 +35,8 @@ impl<'a> Index<'a> {
 			Atom_Map.entry(Each.Name.as_str()).or_default().push(Each);
 		}
 
-		let mut Shape_Map:BBTreeMap<&'a str, &'a Declaration> = BBTreeMap::new();
+		let mut Shape_Map:BBTreeMap<&'a str, &'a Declaration> =
+			BBTreeMap::new();
 
 		for Each in Shape {
 			Shape_Map.insert(Each.Name.as_str(), Each);

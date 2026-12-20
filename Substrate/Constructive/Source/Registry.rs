@@ -20,6 +20,9 @@ use Compositional::Build::Build;
 use proc_macro2::TokenStream;
 use quote::quote;
 
+/// The provenance producer stamped on every settled registry file.
+const Producer:&str = "Model from Knowledge.redb";
+
 /// Write a generated file to `Dir` when given (a source-tree `Generated`
 /// directory), else to `OUT_DIR`.
 pub fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
@@ -34,7 +37,7 @@ pub fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
 		},
 	};
 
-	Eliminate::Emit::Write(&At, Text, "Model from Knowledge.redb")
+	Eliminate::Emit::Write(&At, Text, Producer)
 		.map(|_| ())
 		.map_err(|Each| Each.to_string())
 }
@@ -157,13 +160,9 @@ fn Write_Target(File:&str, Text:&str) -> Result<(), String> {
 
 	let Expanded = Path::new(&Out_Dir).join("Expanded");
 
-	Eliminate::Emit::Write(
-		&Expanded.join(File),
-		Text,
-		"Model from Knowledge.redb",
-	)
-	.map(|_| ())
-	.map_err(|Each| Each.to_string())
+	Eliminate::Emit::Write(&Expanded.join(File), Text, Producer)
+		.map(|_| ())
+		.map_err(|Each| Each.to_string())
 }
 
 /// Fold, expand, fold the registry set until it settles: render every

@@ -2,11 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Write(<Dir>, <File>, <Text>)` MUST write `<Dir>/Model/<File>` and MUST
-//!   refuse an empty file name.
-//! - `Write_Changed(<At>, <Text>)` and `Write_Changed_Bytes(<At>, <Bytes>)`
-//!   MUST create missing parents, write only when the bytes differ, and answer
-//!   whether the file changed.
+//! - `Write(<Dir>, <File>, <Text>)` MUST write `<Dir>/Model/<File>` through
+//!   `Hosted::File::Write_Changed` and MUST refuse an empty file name.
 //! - `Gate(<Dir>, <File>, <Expected>)` MUST refuse a missing or stale
 //!   projection and MUST name both digests.
 //! - `Digest_Of(<Text>)` MUST delegate to `Compositional::Graph::Digest_Of`;
@@ -19,31 +16,16 @@
 
 use std::path::{Path, PathBuf};
 
-/// Write `Text` to `At`, creating missing parents, only when the bytes
-/// differ; answer whether the file changed.
-pub fn Write_Changed(At:&Path, Text:&str) -> Result<bool, String> {
-	Hosted::File::Write_Changed(At, Text)
-}
-
-/// Write `Bytes` to `At`, creating missing parents, only when the bytes
-/// differ; answer whether the file changed.
-pub fn Write_Changed_Bytes(At:&Path, Bytes:&[u8]) -> Result<bool, String> {
-	Hosted::File::Write_Changed_Bytes(At, Bytes)
-}
-
-/// Write one projection into `<Dir>/Model/<File>`.
+/// Write one projection into `<Dir>/Model/<File>` through
+/// `Hosted::File::Write_Changed`.
 pub fn Write(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
 	if File.is_empty() {
 		return Err(String::from("a model projection needs a file name"));
 	}
 
-	let Dir = Dir.join("Model");
+	let At = Dir.join("Model").join(File);
 
-	S!(Context(std::fs::create_dir_all(&Dir), Dir.display()))?;
-
-	let At = Dir.join(File);
-
-	S!(Context(std::fs::write(&At, Text), At.display()))?;
+	Hosted::File::Write_Changed(&At, Text)?;
 
 	Ok(At)
 }

@@ -28,7 +28,6 @@
 //!   `format!`.
 
 use bbtree::unsync::BBTreeSet;
-
 use proc_macro2::{Ident as IdentToken, Span, TokenStream};
 
 /// Renders a token stream under a header comment.

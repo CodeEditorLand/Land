@@ -315,12 +315,11 @@ pub fn Undeclared(
 
 	Root:&std::path::Path,
 ) -> Vec<String> {
-	let Declared:bbtree::unsync::BBTreeSet<String> =
-		S!(crate::Env::Read(Store)
+	let Declared:bbtree::unsync::BBTreeSet<String> = S!(crate::Env::Read(Store)
 		|> Default)
-		.into_iter()
-		.map(|Each| Each.Key)
-		.collect();
+	.into_iter()
+	.map(|Each| Each.Key)
+	.collect();
 
 	Read_Keys(Root)
 		.into_iter()

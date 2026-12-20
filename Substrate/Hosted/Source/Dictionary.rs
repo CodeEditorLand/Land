@@ -9,8 +9,8 @@
 //!   `surfaces` is an array of strings, deduplicating and skipping empty names.
 //! - `Read_Checked(Path) -> Result<BBTreeSet<String>, Error>` reads and parses
 //!   `Dictionary.json`, then validates its `surfaces` array.
-//! - `Read_Unchecked(Path) -> Result<BBTreeSet<String>, Error>` reads and parses
-//!   `Dictionary.json`, then extracts `surfaces` leniently.
+//! - `Read_Unchecked(Path) -> Result<BBTreeSet<String>, Error>` reads and
+//!   parses `Dictionary.json`, then extracts `surfaces` leniently.
 //! - Refuses unreadable, malformed or malformed-shape dictionaries with an
 //!   `Error` carrying the exact underlying message (mechanism: `Result`).
 //!
@@ -22,7 +22,6 @@
 use std::path::Path;
 
 use bbtree::unsync::BBTreeSet;
-
 use serde_json::Value;
 
 /// A dictionary read, parse or shape failure.
