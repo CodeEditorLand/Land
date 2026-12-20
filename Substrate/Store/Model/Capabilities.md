@@ -3,7 +3,7 @@
 # Store - Capabilities
 
 revision: `working-tree`
-digest: `1013232e1e0712214bc8396a275965f9299c28b673a14b948636f50f03cb9424`
+digest: `36f1add03f5fcc7443f99a9093207fe2e6040be96ad7885dd300cc2081135322`
 
 | Id | Provided_By | Compiled | Feature | Tokens |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ digest: `1013232e1e0712214bc8396a275965f9299c28b673a14b948636f50f03cb9424`
 | `AiRelatedInformation` | `Sky` | `false` | `aiRelatedInformation` | `IAiRelatedInformationService` |
 | `AiSettingsSearch` | `Sky` | `false` | `aiSettingsSearch` | `IAiSettingsSearchService` |
 | `AiToolUsage` | `Sky` | `false` | `aiToolUsage` | IAiToolUsageService, aiToolUsageService, anthropic.claude-code, google.gemini-cli-vscode-ide-companion, google.geminicodeassist, join.aiToolUsage, openai.chatgpt, workbench.action.showAiToolUsageProfile, workbench.contrib.aiToolUsage, workbench.contrib.aiToolUsageDesktopCollectors |
-| `Api` | `Cocoon` | `false` | `api` | ExtHostAiEmbeddingVector, ExtHostAiRelatedInformation, ExtHostAiSettingsSearch, ExtHostAuthentication, ExtHostBrowserTunnelProxy, ExtHostBrowsers, ExtHostChatAgents, ExtHostChatArtifactIntegrations, ExtHostChatContext, ExtHostChatDebug, ExtHostChatOutputRenderer, ExtHostChatProvider, ExtHostChatQuota, ExtHostChatSessions, ExtHostChatSkills, ExtHostCodeMapper |
+| `Api` | `Rest` | `false` | `api` | ExtHostAiEmbeddingVector, ExtHostAiRelatedInformation, ExtHostAiSettingsSearch, ExtHostAuthentication, ExtHostBrowserTunnelProxy, ExtHostBrowsers, ExtHostChatAgents, ExtHostChatArtifactIntegrations, ExtHostChatContext, ExtHostChatDebug, ExtHostChatOutputRenderer, ExtHostChatProvider, ExtHostChatQuota, ExtHostChatSessions, ExtHostChatSkills, ExtHostCodeMapper |
 | `ArtifactIntegrations` | `Wind` | `false` | `artifactIntegrations` | IArtifactIntegrationRegistry, artifactIntegrationRegistry |
 | `Assignment` | `Sky` | `false` | `assignment` | IAssignmentService, assignmentService |
 | `Authentication` | `Sky` | `false` | `authentication` | IAuthenticationAccessService, IAuthenticationExtensionsService, IAuthenticationMcpAccessService, IAuthenticationMcpService, IAuthenticationMcpUsageService, IAuthenticationQueryService, IAuthenticationService, IAuthenticationUsageService, IDynamicAuthenticationProviderStorageService, agent-host-mcp:remote/GitHub/https://api.example/mcp, dynamicAuthenticationProviderStorageService, workbench.action.manageAccounts, workbench.action.removeDynamicAuthenticationProviders, workbench.contrib.authentication, workbench.contrib.authenticationUsage, workbench.getCodeExchangeProxyEndpoints |

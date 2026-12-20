@@ -3,7 +3,7 @@
 # Store - Rails
 
 revision: `working-tree`
-digest: `73830b949fd9df0c56dabc4970da08d6fb465662842fbf58dfac7e70e60dd864`
+digest: `30067ba9b4cddc64b80354f8b0ec1d1cb5439b2a995a7c2dd0ee4058201c30c5`
 
 | Id | State | Seq | Digest |
 |---|---|---:|---|
@@ -48,7 +48,7 @@ digest: `73830b949fd9df0c56dabc4970da08d6fb465662842fbf58dfac7e70e60dd864`
 | `Capability/Code` | `Off` | 1 | `6acebd7d1775e53aa8a341c482050a7f05cb8127f09a7a1e524566cfd438e7af` |
 | `Capability/CodeActions` | `Off` | 1 | `e95a194c2aec0f95f6c5f8925f4b27fd788403f7e4d1de6105f9f7d62b32b17a` |
 | `Capability/CodeEditor` | `Off` | 1 | `f13fcd268c431953f7a98a690b09c41928b3d5621e3508a97bfe32521ef6f2bb` |
-| `Capability/CommandRelay` | `On` | 7 | `4d9f2dc826b68972341c7ce8b233ed30728dbb8c03054956f8c9b3a4ea0a35c0` |
+| `Capability/CommandRelay` | `On` | 1 | `4d9f2dc826b68972341c7ce8b233ed30728dbb8c03054956f8c9b3a4ea0a35c0` |
 | `Capability/Commands` | `Off` | 1 | `a72bafbc2dd97834cc9e19943b68c8d0733c89107e28a2abf5a88ad096b03c46` |
 | `Capability/Comments` | `Off` | 1 | `450b1f601de01c52f53637a86eb1368dfdee4b009641866da951c362c1e48be5` |
 | `Capability/Configuration` | `Off` | 1 | `d815f80e8284b84e2ab06eeb6bfeea366fd964dd22bd506f241a42b4ee6b0326` |
@@ -90,7 +90,7 @@ digest: `73830b949fd9df0c56dabc4970da08d6fb465662842fbf58dfac7e70e60dd864`
 | `Capability/Extensions` | `Off` | 1 | `92f3137d64ed307f0f9ad714cbe9ddd368525e95fa12de320be27ca24bef396d` |
 | `Capability/ExternalTerminal` | `Off` | 1 | `fb0e69ea97ab9b782f5a874ae6a9b8ace48e867f531cb820568d81b4b7638ba0` |
 | `Capability/ExternalUriOpener` | `Off` | 1 | `b9b5764b0783fe46e9d12ca1d1e2de14c69fe3c52f79fbaefa894c5da52493a3` |
-| `Capability/Files` | `Off` | 5 | `73fc1aa1565d77191206b5856f398337a50b7eebff57fe1ffdedf2c500a3e6f8` |
+| `Capability/Files` | `Off` | 1 | `73fc1aa1565d77191206b5856f398337a50b7eebff57fe1ffdedf2c500a3e6f8` |
 | `Capability/FilesConfiguration` | `Off` | 1 | `6a7e3bbd590f7359b261acb77f64b7ca29ba09ded71564861d0edbf1e1af3f4c` |
 | `Capability/Folding` | `Off` | 1 | `4d34ea295ff9843f625a610870123ed95244ffaa2c2c62709de622e0cc3a96fc` |
 | `Capability/Format` | `Off` | 1 | `0fe58617470ce97eecd9c30ed6ec7ac24c870c979386f3b23c8c96473ef1cfd5` |
@@ -238,7 +238,7 @@ digest: `73830b949fd9df0c56dabc4970da08d6fb465662842fbf58dfac7e70e60dd864`
 | `Capability/WelcomeOnboarding` | `Off` | 1 | `549acd3fde2ebcd2c163e379de0d5e9ba4645b54d50f77003733186d6a15ae2a` |
 | `Capability/WelcomeViews` | `Off` | 1 | `366e941b40e32e3d1a7f3115e146aeba3a3a6ccb2efe7f020d4d54a75f8ba9ce` |
 | `Capability/WelcomeWalkthrough` | `Off` | 1 | `9db56b9898ad37ce146ef984f3a7609853993c80e0e2cae9f398ac3336e98371` |
-| `Capability/Window` | `On` | 7 | `9aebf09f757c9952f4ef0e97e4c2d4ea43ba8abed9ffef7d1b23b3be05b2963d` |
+| `Capability/Window` | `On` | 1 | `9aebf09f757c9952f4ef0e97e4c2d4ea43ba8abed9ffef7d1b23b3be05b2963d` |
 | `Capability/Windows` | `Off` | 1 | `4b8b0d4b80cf651f5039436c979b1d41395bfa3cb8c2a33e4549e93740c4a5ad` |
 | `Capability/WorkingCopy` | `Off` | 1 | `86e3498a81a3562668ef64a35362e01a54b8936b9bb4e11e6059306e9d4b9098` |
 | `Capability/Workspace` | `Off` | 1 | `e5e49db757d2a198f9eb70d5c17e5c0d3afd6b37198068ec5c57079ed910b612` |
@@ -247,7 +247,7 @@ digest: `73830b949fd9df0c56dabc4970da08d6fb465662842fbf58dfac7e70e60dd864`
 | `Route/setContext` | `On` | 1 | `a98f4fd7cae0a79b8983edaf4204dbe499550e0b6a553de259cac77b4ba597d3` |
 | `Route/vscode.open` | `On` | 1 | `d6547a2991759240c2ad996c2092090120b49b9a096dc32e79aeabe4fa9093b7` |
 | `Route/vscode.openFolder` | `On` | 1 | `eb2491f60c9d7be9f6dd1d2e017eaa50c7553f7317d6faeab7afc6b034607496` |
-| `Route/workbench.action.closeActiveEditor` | `On` | 7 | `5c5d836b96149bffa336c27aeab0cc80451fe59c0f4e372ae56e504e7f562ebd` |
+| `Route/workbench.action.closeActiveEditor` | `On` | 1 | `5c5d836b96149bffa336c27aeab0cc80451fe59c0f4e372ae56e504e7f562ebd` |
 | `Route/workbench.action.files.openFile` | `On` | 1 | `74d3ff06ae6ec426a30b7f5984d39364764aebfdbc6489cadff4c185cd8c1b71` |
 | `Route/workbench.action.files.save` | `On` | 1 | `7b2ec071c5df806e5d2dd6af11dcb2fee901dc0041d28dc2f6f3cb17796a9e9f` |
 | `Route/workbench.action.openWalkthrough` | `On` | 1 | `b9b6a090ba3b679bc548501e655cd72f3e059c77c3c332d52e3918a895234302` |

@@ -1521,7 +1521,7 @@ async fn Span_Attr_View(cx:&Cx, Span:SpanAttr) -> Result<impl View> {
 			</summary>
 			<div class="mt-gutter-sm pt-gutter-sm flex flex-col gap-gutter-xs">
 				for Attr in Span.Attrs {
-					<div class=(class!("font-mono text-mono-sm", "text-light-on-surface" if Attr.IsErrorKey, "text-light-on-surface-variant" if !Attr.IsErrorKey))>(Attr.Key) ": " (Attr.Value)</div>
+					<div class=(if Attr.IsErrorKey { "font-mono text-mono-sm text-light-on-surface" } else { "font-mono text-mono-sm text-light-on-surface-variant" })>(Attr.Key) ": " (Attr.Value)</div>
 				}
 			</div>
 		</details>

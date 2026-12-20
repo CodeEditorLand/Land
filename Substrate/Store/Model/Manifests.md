@@ -3,9 +3,9 @@
 # Store - Manifests
 
 revision: `working-tree`
-digest: `8fd7f92cb9ed16a531e3208eea692ae406b7baa118d96aeba1388009babb03d1`
+digest: `fc09172db69f0c016f074592aa0a627d6320fa029e136fc9ba4eb49712cf4ed6`
 
 | Composition | Included | Forbidden |
 |---|---|---|
 | `Desktop+Sky` | cap:CommandRelay, cap:DocumentService, cap:Window, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VSCodeOpen, route:vscode.open\|VSCodeOpen, route:workbench.action.closeActiveEditor\|CloseDocument, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.openWalkthrough\|OpenWalkthrough, route:workbench.action.reloadWindow\|ReloadWindow | - |
-| `Headless` | cap:DocumentService, cap:Files, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VSCodeOpen, route:vscode.open\|VSCodeOpen, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.openWalkthrough\|OpenWalkthrough, route:workbench.action.reloadWindow\|ReloadWindow | CloseDocument, CommandRelay, SkyCommandRelay, cap:CommandRelay, cap:Window, nativeHost:closeWindow, nativeHost:focusWindow, nativeHost:getWindows, nativeHost:maximizeWindow, nativeHost:minimizeWindow, nativeHost:setTitle, sky://command/execute, workbench.action.closeActiveEditor |
+| `Headless` | cap:DocumentService, cap:Files, route:editor.action.formatDocument\|FormatDocument, route:setContext\|SetContext, route:vscode.openFolder\|VSCodeOpen, route:vscode.open\|VSCodeOpen, route:workbench.action.files.openFile\|OpenFile, route:workbench.action.files.save\|SaveDocument, route:workbench.action.reloadWindow\|ReloadWindow | CloseDocument, CommandRelay, OpenWalkthrough, SkyCommandRelay, cap:CommandRelay, cap:Window, nativeHost:closeWindow, nativeHost:focusWindow, nativeHost:getWindows, nativeHost:maximizeWindow, nativeHost:minimizeWindow, nativeHost:setTitle, sky://command/execute, workbench.action.closeActiveEditor, workbench.action.openWalkthrough |

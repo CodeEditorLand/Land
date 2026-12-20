@@ -3,7 +3,7 @@
 # Store - Machines
 
 revision: `working-tree`
-digest: `525ece82edf968f91c7f959a01e21ecfb5f948af359bea59ba5a6ce885ec5cb2`
+digest: `0676af8e42c578e2dd3091383fe9d1862e347b0c7849a731b89b8bb656abd639`
 
 | Machine | From | Event | To | Guard |
 |---|---|---|---|---|
@@ -23,10 +23,10 @@ digest: `525ece82edf968f91c7f959a01e21ecfb5f948af359bea59ba5a6ce885ec5cb2`
 | `Document` | `Dirty` | `Save` | `Clean` | `Storage` |
 | `Document` | `Dirty` | `SaveError` | `Dirty` | `Storage` |
 | `Document` | `Opened` | `Open` | `Clean` | `File` |
-| `ExtensionHost` | `Absent` | `Start` | `Starting` | `Cocoon` |
-| `ExtensionHost` | `Active` | `Crash` | `Crashed` | `Cocoon` |
-| `ExtensionHost` | `Active` | `Deactivate` | `Stopped` | `Cocoon` |
-| `ExtensionHost` | `Starting` | `Activate` | `Active` | `Cocoon` |
+| `ExtensionHost` | `Absent` | `Start` | `Starting` | `ExtensionHost` |
+| `ExtensionHost` | `Active` | `Crash` | `Crashed` | `ExtensionHost` |
+| `ExtensionHost` | `Active` | `Deactivate` | `Stopped` | `ExtensionHost` |
+| `ExtensionHost` | `Starting` | `Activate` | `Active` | `ExtensionHost` |
 | `Fact` | `Derived` | `Project` | `Projected` | `Projection` |
 | `Fact` | `Gated` | `Receipt` | `Receipted` | `Receipt` |
 | `Fact` | `Projected` | `Require` | `Required` | `Model::Check` |

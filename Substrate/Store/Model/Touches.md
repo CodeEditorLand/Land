@@ -3,7 +3,7 @@
 # Store - Touches
 
 revision: `working-tree`
-digest: `274c5bae41d902608380fa4b4fdf44b2e76b4ccb63bb4903bd1aac738a1cc87c`
+digest: `beb38d51e96297ba9042326c1303a1a9304997a7222e4b39fe6c3f168acff00e`
 
 | Rail | By | Event | State | Seq |
 |---|---|---|---|---:|
@@ -49,12 +49,6 @@ digest: `274c5bae41d902608380fa4b4fdf44b2e76b4ccb63bb4903bd1aac738a1cc87c`
 | `Capability/CodeActions` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/CodeEditor` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/CommandRelay` | `Rail::Reduce` | `Born` | `On` | 1 |
-| `Capability/CommandRelay` | `Rail::Reduce` | `Changed` | `Off` | 2 |
-| `Capability/CommandRelay` | `Rail::Reduce` | `Changed` | `On` | 3 |
-| `Capability/CommandRelay` | `Rail::Reduce` | `Changed` | `Off` | 4 |
-| `Capability/CommandRelay` | `Rail::Reduce` | `Changed` | `On` | 5 |
-| `Capability/CommandRelay` | `Rail::Reduce` | `Changed` | `Off` | 6 |
-| `Capability/CommandRelay` | `Rail::Reduce` | `Changed` | `On` | 7 |
 | `Capability/Commands` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Comments` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Configuration` | `Rail::Reduce` | `Born` | `Off` | 1 |
@@ -97,10 +91,6 @@ digest: `274c5bae41d902608380fa4b4fdf44b2e76b4ccb63bb4903bd1aac738a1cc87c`
 | `Capability/ExternalTerminal` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/ExternalUriOpener` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Files` | `Rail::Reduce` | `Born` | `Off` | 1 |
-| `Capability/Files` | `Rail::Reduce` | `Changed` | `On` | 2 |
-| `Capability/Files` | `Rail::Reduce` | `Changed` | `Off` | 3 |
-| `Capability/Files` | `Rail::Reduce` | `Changed` | `On` | 4 |
-| `Capability/Files` | `Rail::Reduce` | `Changed` | `Off` | 5 |
 | `Capability/FilesConfiguration` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Folding` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Format` | `Rail::Reduce` | `Born` | `Off` | 1 |
@@ -249,12 +239,6 @@ digest: `274c5bae41d902608380fa4b4fdf44b2e76b4ccb63bb4903bd1aac738a1cc87c`
 | `Capability/WelcomeViews` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/WelcomeWalkthrough` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Window` | `Rail::Reduce` | `Born` | `On` | 1 |
-| `Capability/Window` | `Rail::Reduce` | `Changed` | `Off` | 2 |
-| `Capability/Window` | `Rail::Reduce` | `Changed` | `On` | 3 |
-| `Capability/Window` | `Rail::Reduce` | `Changed` | `Off` | 4 |
-| `Capability/Window` | `Rail::Reduce` | `Changed` | `On` | 5 |
-| `Capability/Window` | `Rail::Reduce` | `Changed` | `Off` | 6 |
-| `Capability/Window` | `Rail::Reduce` | `Changed` | `On` | 7 |
 | `Capability/Windows` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/WorkingCopy` | `Rail::Reduce` | `Born` | `Off` | 1 |
 | `Capability/Workspace` | `Rail::Reduce` | `Born` | `Off` | 1 |
@@ -264,12 +248,6 @@ digest: `274c5bae41d902608380fa4b4fdf44b2e76b4ccb63bb4903bd1aac738a1cc87c`
 | `Route/vscode.open` | `Rail::Reduce` | `Born` | `On` | 1 |
 | `Route/vscode.openFolder` | `Rail::Reduce` | `Born` | `On` | 1 |
 | `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Born` | `On` | 1 |
-| `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Changed` | `Off` | 2 |
-| `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Changed` | `On` | 3 |
-| `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Changed` | `Off` | 4 |
-| `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Changed` | `On` | 5 |
-| `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Changed` | `Off` | 6 |
-| `Route/workbench.action.closeActiveEditor` | `Rail::Reduce` | `Changed` | `On` | 7 |
 | `Route/workbench.action.files.openFile` | `Rail::Reduce` | `Born` | `On` | 1 |
 | `Route/workbench.action.files.save` | `Rail::Reduce` | `Born` | `On` | 1 |
 | `Route/workbench.action.openWalkthrough` | `Rail::Reduce` | `Born` | `On` | 1 |
