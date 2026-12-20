@@ -62,6 +62,7 @@ graph TB
 | [`GitHub/Building.md`](GitHub/Building.md)                         | Build entry points, flavors and profiles    |
 | [`GitHub/BuildMatrix.md`](GitHub/BuildMatrix.md)                   | Build matrix across platforms and targets   |
 | [`GitHub/BuildPipeline.md`](GitHub/BuildPipeline.md)               | Build pipeline and artifact flow            |
+| [`GitHub/CLI.md`](GitHub/CLI.md)                                   | The one CLI shape every binary conforms to  |
 | [`GitHub/EnvironmentVariables.md`](GitHub/EnvironmentVariables.md) | Environment variables, defaults and readers |
 
 ---
