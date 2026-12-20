@@ -231,7 +231,7 @@ pub fn Render_Cells(
 		.Text(Title)
 		.Text("\n\nrevision: `")
 		.Text(Revision)
-		.Text("`\ndigest: `")
+		.Text("`\n\ndigest: `")
 		.Text(&Digest)
 		.Text("`\n\n")
 		.Text(&Body);

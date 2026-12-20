@@ -3,6 +3,7 @@
 # Store - Trees
 
 revision: `working-tree`
+
 digest: `1dbaaaf9b8b03e2f1e1c89e1f581b9c6a574060f9f4160e75a380114b4d02983`
 
 | Id                               | Prefixes                                                                                                                           | Element    | Services | Channels | Proxies | Schemas | Commands | Conditions | Events | StateFamilies | Keybindings | ExtensionPoints | Menus |

@@ -3,6 +3,7 @@
 # Store - Compositions
 
 revision: `working-tree`
+
 digest: `fd9c10ba16a0bec3bc435cfe298d8ebe339d675d95b2373e7f764bb03864af30`
 
 | Id            | Capabilities                          |

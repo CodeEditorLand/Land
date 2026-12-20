@@ -3,6 +3,7 @@
 # Store - Manifests
 
 revision: `working-tree`
+
 digest: `b0af959dccc6384c2101554a42db205e43508d90f95e68a108f4f9f81b6a30f3`
 
 | Composition   | Included                                                                                                                                                                                                                                                                                                                                                                                                                                                                       | Forbidden                                                                                                                                                                                                                                                                                                                                  |

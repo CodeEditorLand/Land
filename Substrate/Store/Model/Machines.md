@@ -3,6 +3,7 @@
 # Store - Machines
 
 revision: `working-tree`
+
 digest: `e2f16c3cdaa4b1f3b43046a23f1801e34b09e025455db1d5330a1bd5cfa66075`
 
 | Machine                | From           | Event           | To             | Guard           |

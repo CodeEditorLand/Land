@@ -3,6 +3,7 @@
 # Store - States
 
 revision: `working-tree`
+
 digest: `67f7b3a806737a07ba7945482a113ad1aa2b6a5edc845c7479b04023f603c8d8`
 
 | Machine                | State          | Kind       | Transition |

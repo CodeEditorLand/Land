@@ -3,6 +3,7 @@
 # Store - Capabilities
 
 revision: `working-tree`
+
 digest: `ac4f83691f5fe9fe7d163871c2a3cab6695041aee9fb6b4b302724675d58cfd3`
 
 | Id                               | Provided_By | Compiled | Feature                          | Tokens                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |

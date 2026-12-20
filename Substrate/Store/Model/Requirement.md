@@ -3,6 +3,7 @@
 # Store - Requirement
 
 revision: `working-tree`
+
 digest: `cc129daeb36daa78dd36c0886788d6c10426d7f0a27b1a2b2604c360508b34bd`
 
 | Id                        | Subject                     | Predicate                                                 | Status     | Gate                                                     |

@@ -582,8 +582,15 @@ mod Requirements_Test {
 			"Element/Mountain/Model/Commands.md"
 		)) |> Default);
 
+		// The table formatter aligns columns, so compare on collapsed
+		// whitespace instead of exact padding.
+		let Flat = Commands
+			.split_whitespace()
+			.collect::<Vec<_>>()
+			.join(" ");
+
 		assert!(
-			Commands.contains(
+			Flat.contains(
 				"| `workbench.action.closeActiveEditor` | `CloseDocument` | \
 				 `Sky` | `CommandRelay` | `Routed` |"
 			),
