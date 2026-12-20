@@ -741,9 +741,12 @@ fn Defaults(Arguments:&[String]) {
 
 	Seed!(Constraint);
 
-	Seed!(Composition);
-
+	// Capability is validated against by Composition, so seed it first: the
+	// authored compositions name capabilities, and Composition's Validate reads
+	// the Capability table.
 	Seed!(Capability);
+
+	Seed!(Composition);
 
 	Seed!(Selection);
 
