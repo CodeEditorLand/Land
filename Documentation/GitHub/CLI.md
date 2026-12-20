@@ -40,7 +40,7 @@ A crate whose binary lives under `Source/` uses `Source/CLI/` instead of
   `#[value(name = "...")]`. No `rename_all`, no derived spelling.
 - **`Run.rs`** declares `Fn(Verb: Option<Enum>) -> Type<()>` and matches the
   enum exhaustively, without a wildcard. A new variant is a compile error
-  until it has a dispatch arm.
+  until it has a dispatch arm. `Fn` is `async` when the verbs await.
 - **`Version.rs`** declares `Identity`. Where the crate's build script emits
   `LAND_BUILD_IDENTITY`, `Identity` is `env!("LAND_BUILD_IDENTITY")`;
   otherwise it is `env!("CARGO_PKG_VERSION")`.
@@ -229,8 +229,8 @@ it has today and the work it needs. `Maintain` is the reference.
 
 | Binary | Location | Shape today | Work |
 | --- | --- | --- | --- |
-| `Maintain` | `Element/Maintain` | Reference: `CLI/Root`, `CLI/Verb` (62 PascalCase verbs), `CLI/Run`, `CLI/Version`, exhaustive dispatch | None in the parser; README examples still spell the operation as `--Operation` and must move to the positional spelling |
-| `Rest` | `Element/Rest` | clap builder (`CLI/Command::Surface`), lowercase subcommands (`compile`, `watch`, `land`, `reach`, `explore`, `model`, `facts`, `server`, `artifact`), mixed `--input` / `--Parallel` flags, no verb enum | Derive tree, PascalCase verbs and flags, exhaustive dispatch, README, `run_tests.sh` |
+| `Maintain` | `Element/Maintain` | Reference: `CLI/Root`, `CLI/Verb` (62 PascalCase verbs), `CLI/Run`, `CLI/Version`, exhaustive dispatch | Conformant; README examples moved to the positional operation spelling |
+| `Rest` | `Element/Rest` | **Migrated (pilot)**: `CLI/Root`, `CLI/Verb` (10 PascalCase verbs), `CLI/Run` (exhaustive, async), `CLI/Version`; `CLI/Run/*` holds the verb bodies; bare invocation runs `Walk` | Conformant; `run_tests.sh`, `prepublishOnly.sh` and README updated |
 | `Air` | `Element/Air` | Hand-rolled parser (`CLI/CLIParser.rs`), lowercase commands with nested `config`/`debug`, custom help strings | Derive tree, PascalCase verbs and flags, flattened operations, clap help |
 | `Water` | `Element/Water` | clap derive (`Configuration/Source/Binary.rs`), lowercase/mixed verbs, positional paths, snake flags (`--max-passes`) | `CLI/Root`, `CLI/Verb`, `CLI/Run`; PascalCase verbs and flags; named path flags; README |
 | `Water` `Extension` | `Element/Water/Extension` | Hand-rolled positional `<water-dir> <out-dir> [schema.json] [--policy]` | Derive tree, named flags |
