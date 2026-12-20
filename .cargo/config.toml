@@ -1,9 +1,16 @@
-# Land build configuration - the shared template.
+# Land build configuration - the workspace root.
 #
-# Every `.cargo/config.toml` in Land (workspace root and each Element) carries
-# this block verbatim; an Element appends its own `[profile.dev.package.<hot>]`
-# entries at the end. Keep the template identical everywhere: matching flags
-# let sccache serve one Element's dependency artifacts to the next.
+# Only `<LandRoot>/.cargo/config.toml` carries this shared block. An Element's
+# `.cargo/config.toml` carries only its own `[profile.dev.package.<hot>]`
+# tables: Cargo merges configs from the working directory upward and
+# concatenates arrays, so repeating `[target.*] rustflags` or `rustdocflags`
+# in an Element would double every flag and change that build's cache key.
+# Keeping the shared block here also gives the whole workspace one
+# `target-dir` (Land/Target); a lane that needs isolation sets
+# `CARGO_TARGET_DIR` in its own shell instead.
+#
+# Do not set `rustc-wrapper` here: sccache's server can wedge and leave cargo
+# at 0% CPU with sleeping wrappers.
 
 [build]
 target-dir = "Target"
@@ -11,6 +18,10 @@ rustdocflags = ["-Zunstable-options", "--enable-index-page"]
 jobs = 8
 
 [env]
+# Incremental compilation is off everywhere: it writes per-crate state that
+# sccache cannot cache and makes every dev compile non-cacheable. A full
+# rebuild of a changed crate is cheaper than keeping the state.
+CARGO_INCREMENTAL = "0"
 # Common / Mountain: pin the macOS deployment target for C dependencies.
 MACOSX_DEPLOYMENT_TARGET = { value = "10.13", force = true }
 # Mountain: Miri needs OS-call isolation disabled so Tauri's
@@ -36,7 +47,7 @@ vcs = "git"
 rustdoc-scrape-examples = true
 
 [profile.dev]
-incremental = true
+incremental = false
 split-debuginfo = "unpacked"
 debug = 0
 strip = "debuginfo"
