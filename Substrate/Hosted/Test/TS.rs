@@ -208,10 +208,7 @@ fn TS_Renders_Documents_Functions_And_Expressions() {
 	assert_eq!(
 		TS::Function_Lines(
 			"Resolve",
-			&[TS::Param(
-				"Env",
-				"Readonly<Record<string, string | undefined>>"
-			)],
+			&[TS::Param("Env", "Readonly<Record<string, string | undefined>>")],
 			Some("Record<string, string>"),
 			"{}",
 		),
@@ -237,19 +234,21 @@ fn TS_Renders_Documents_Functions_And_Expressions() {
 	);
 
 	assert_eq!(
-		TS::Call_Function_Lines("JSON.stringify", &[TS::Binary(
-			"Value",
-			"??",
-			&TS::Member("Row", "Default")
-		)]),
+		TS::Call_Function_Lines(
+			"JSON.stringify",
+			&[TS::Binary("Value", "??", &TS::Member("Row", "Default"))]
+		),
 		"JSON.stringify(\n	Value ?? Row.Default,\n)"
 	);
 
 	assert_eq!(
-		TS::Const_Satisfies(&TS::Array(&[TS::InlineObject(&[TS::Property(
-			"ID",
-			&TS::Quote("a")
-		)])]), "readonly Row[]"),
+		TS::Const_Satisfies(
+			&TS::Array(&[TS::InlineObject(&[TS::Property(
+				"ID",
+				&TS::Quote("a")
+			)])]),
+			"readonly Row[]"
+		),
 		"[\n	{ ID: \"a\" },\n] as const satisfies readonly Row[]"
 	);
 
@@ -261,5 +260,8 @@ fn TS_Renders_Documents_Functions_And_Expressions() {
 
 	assert_eq!(TS::Undefined(), "undefined");
 
-	assert_eq!(TS::Export_From("./Module.js"), "export * from \"./Module.js\";");
+	assert_eq!(
+		TS::Export_From("./Module.js"),
+		"export * from \"./Module.js\";"
+	);
 }

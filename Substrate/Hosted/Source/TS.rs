@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `TypeAlias(<Name>, <Value>) -> String`: `type <Name> = <Value>;`.
-//! - `TypeAlias_Lines(<Name>, <Values>) -> String`: `type <Name> =` followed
-//!   by one `\t| <Value>` line per member and a trailing `;`.
+//! - `TypeAlias_Lines(<Name>, <Values>) -> String`: `type <Name> =` followed by
+//!   one `\t| <Value>` line per member and a trailing `;`.
 //! - `Field(<Name>, <Type>, <Readonly>) -> String`: one interface field,
 //!   prefixed with `readonly ` when set.
 //! - `Method(<Signature>, <Body>) -> String`: `<Signature> <Body>` when a body
@@ -25,19 +25,19 @@
 //! - `Return(<Value>) -> String`: `return <Value>;`.
 //! - `Block(<Statements>) -> String`: brace block with statements indented one
 //!   tab; `{}` when empty.
-//! - `Document(<Blocks>) -> String`: trims blocks, drops empty ones, joins
-//!   them with blank lines and ends with one newline; empty input yields `""`.
+//! - `Document(<Blocks>) -> String`: trims blocks, drops empty ones, joins them
+//!   with blank lines and ends with one newline; empty input yields `""`.
 //! - `Lines(<Items>) -> String`: joins non-empty lines with one newline and
 //!   ends with one newline.
 //! - `Param(<Name>, <Type>) -> String`: `Name: Type`.
 //! - `Param_Default(<Name>, <Type>, <Default>) -> String`: `Name: Type =
 //!   Default`.
-//! - `Signature(<Name>, <Params>, <Return>) -> String`: `<Name>(<Params>)`
-//!   with an optional `: <Return>` suffix.
+//! - `Signature(<Name>, <Params>, <Return>) -> String`: `<Name>(<Params>)` with
+//!   an optional `: <Return>` suffix.
 //! - `Function(<Name>, <Params>, <Return>, <Body>) -> String`: a function
 //!   declaration with inline parameters.
-//! - `Function_Lines(<Name>, <Params>, <Return>, <Body>) -> String`: a
-//!   function declaration with one parameter per line and a trailing comma.
+//! - `Function_Lines(<Name>, <Params>, <Return>, <Body>) -> String`: a function
+//!   declaration with one parameter per line and a trailing comma.
 //! - `Arrow(<TypeParams>, <Params>, <Return>, <Body>) -> String`: an arrow
 //!   function expression.
 //! - `Generic(<Name>, <Args>) -> String`: `Name<arg, arg>`.
@@ -64,8 +64,8 @@
 //!   Type`.
 //! - `Bool(<Value>) -> String`: `true` or `false`.
 //! - `Number(<Value>) -> String`: an unsigned decimal literal.
-//! - `Null() -> String` and `Undefined() -> String`: the `null` and
-//!   `undefined` literals.
+//! - `Null() -> String` and `Undefined() -> String`: the `null` and `undefined`
+//!   literals.
 //! - `Export_From(<Source>) -> String`: `export * from "<Source>";`.
 //!
 //! ## Limits
@@ -482,7 +482,8 @@ pub fn Arrow(
 
 	Body:&str,
 ) -> String {
-	let Generic = TypeParams.map(|Each| format!("<{Each}>")).unwrap_or_default();
+	let Generic =
+		TypeParams.map(|Each| format!("<{Each}>")).unwrap_or_default();
 
 	let Return = Return.map(|Type| format!(": {Type}")).unwrap_or_default();
 
