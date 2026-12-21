@@ -69,7 +69,11 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Root:String::from("Contents/Resources"),
 
-			FrontendDist:String::new(),
+			// A URL, not a directory: the window loads the localhost plugin's
+			// URL (`WindowBuild`), so nothing is embedded in the binary. A
+			// directory here made `tauri-codegen` embed the whole Sky target
+			// while `bundle.resources` copied the same tree to disk.
+			FrontendDist:String::from("http://localhost:8129/"),
 		},
 		Type {
 			Id:String::from("Tauri-Embed"),

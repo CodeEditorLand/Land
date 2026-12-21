@@ -3,7 +3,8 @@
 //! ## Contract
 //!
 //! - `Host::Defaults()` MUST declare five adapters, including disk `Tauri`
-//!   (empty `FrontendDist`), `Tauri-Embed` (`FrontendDist = "../Sky/Target"`)
+//!   (a URL `FrontendDist`: the window loads the localhost plugin, so nothing
+//!   is embedded), `Tauri-Embed` (`FrontendDist = "../Sky/Target"`)
 //!   and `Tauri-Server` (a URL `FrontendDist`: the window loads the node
 //!   server, so no frontend is embedded).
 //! - `HostEntry::Defaults()` MUST give every host at least one entry using mode
@@ -86,10 +87,10 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 	assert_eq!(Hosts.len(), 5, "five host adapters");
 
 	assert!(
-		Hosts
-			.iter()
-			.any(|Each| Each.Id == "Tauri" && Each.FrontendDist.is_empty()),
-		"the disk Tauri host serves from disk"
+		Hosts.iter().any(|Each| {
+			Each.Id == "Tauri" && Each.FrontendDist.starts_with("http://")
+		}),
+		"the disk Tauri host loads a URL and embeds no frontend"
 	);
 
 	assert!(
