@@ -243,6 +243,12 @@ pub mod Marker {
 	/// programs. Same spelling as `IPC::Extensions_Set_Disabled`.
 	pub const Enablement:&str = super::IPC::Extensions_Set_Disabled;
 
+	/// The `Drag` marker: the titlebar drag-region stamp already ran.
+	///
+	/// Used by: Rest (`Rewrite::Programs::Drag`), the `Drag/Titlebar.ts`
+	/// program.
+	pub const Titlebar_Drag:&str = "land:titlebar:drag";
+
 	/// The loader's base-URL marker in `workbench.js`.
 	///
 	/// Used by: Rest (`Rewrite::Loader`).
