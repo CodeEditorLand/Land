@@ -69,6 +69,7 @@ pub mod Mechanism {
 	/// Used by: Store (Mechanism rows), Rest (`Fact::Proxies` collector).
 	pub const Create_Proxy_Identifier:&str = "createProxyIdentifier";
 
+
 	/// A `registerCommand('id', handler)` call.
 	///
 	/// Used by: Store (Mechanism rows), Rest (`Fact::Commands` collector).
@@ -125,6 +126,11 @@ pub mod Mechanism {
 	///
 	/// Used by: Store (Mechanism rows), Host contracts.
 	pub const Host_Port:&str = "host-port";
+
+	/// A proxy interface method joined from `Proxy` and `Schema`.
+	///
+	/// Used by: Store (`Join::Proxy_Methods`, `Mechanism` rows).
+	pub const Proxy_Method:&str = "proxy-method";
 }
 
 /// The planes a mechanism can belong to.
@@ -181,6 +187,11 @@ pub mod Plane {
 	///
 	/// Used by: Store.
 	pub const Artifact:&str = "Artifact";
+
+	/// A proxy interface method surface.
+	///
+	/// Used by: Store (`Join::Proxy_Methods`, `Surface` rows).
+	pub const Proxy:&str = "Proxy";
 }
 
 /// The markers and placeholders the Rest rewrite programs use.

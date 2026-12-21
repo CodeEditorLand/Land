@@ -121,6 +121,21 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 	assert_eq!(Rows[0].Method, "setEntry");
 
 	assert_eq!(Rows[0].Provider, "Unknown");
+
+	assert_eq!(Rows[0].Plane, "Proxy");
+
+	assert!(
+		Store::Mechanism::Planes.contains(&Rows[0].Plane.as_str()),
+		"Proxy plane must be in Mechanism::Planes"
+	);
+
+	assert!(
+		Store::Mechanism::Defaults()
+			.iter()
+			.any(|Each| Each.Id == Rows[0].Mechanism
+				&& Each.Plane == Rows[0].Plane),
+		"proxy-method must be a declared Mechanism row"
+	);
 }
 
 #[test]
