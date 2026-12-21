@@ -13,12 +13,68 @@
 //! - A live writer and readers may share the file; readers follow commits.
 //! - No mixed concurrency modes.
 
-use std::path::Path;
+use std::{
+	collections::HashSet,
+	ops::Deref,
+	path::{Path, PathBuf},
+	sync::{Mutex, OnceLock},
+};
 
 use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
 
+/// The writer handle `Write` returns.
+///
+/// Dereferences to the redb `Database`; the only thing it adds is removing the
+/// store from the in-process open set when dropped.
+pub struct Write_Db {
+	Inner:Database,
+
+	Key:PathBuf,
+}
+
+impl Deref for Write_Db {
+	type Target = Database;
+
+	fn deref(&self) -> &Database { &self.Inner }
+}
+
+impl Drop for Write_Db {
+	fn drop(&mut self) {
+		if let Ok(mut Set) = Open_Set().lock() {
+			Set.remove(&self.Key);
+		}
+	}
+}
+
+/// The stores this process currently has open for writing.
+///
+/// redb refuses a second open of the same store even inside the process that
+/// already holds it, and reports the same error a cross-process lock refusal
+/// produces. Tracking the open paths here lets `Write_Inner` tell the two
+/// apart and fail fast instead of sleeping through the cross-process backoff
+/// on a lock the process itself holds.
+fn Open_Set() -> &'static Mutex<HashSet<PathBuf>> {
+	static Open:OnceLock<Mutex<HashSet<PathBuf>>> = OnceLock::new();
+
+	Open.get_or_init(|| Mutex::new(HashSet::new()))
+}
+
+/// One canonical key per store path: the parent directory is resolved so a
+/// relative path (`../../Target/Knowledge.redb`) and an absolute one name the
+/// same store.
+fn Canonical(Store:&Path) -> PathBuf {
+	match (
+		Store.parent().and_then(|Each| std::fs::canonicalize(Each).ok()),
+		Store.file_name(),
+	) {
+		(Some(Dir), Some(Name)) => Dir.join(Name),
+
+		_ => Store.to_path_buf(),
+	}
+}
+
 /// Open the store for writing (create when absent) in `SingleWriter` mode.
-pub fn Write(Store:&Path) -> Result<Database, String> {
+pub fn Write(Store:&Path) -> Result<Write_Db, String> {
 	#[cfg(feature = "Console")]
 	let Started = Console::Telemetry::Timestamp();
 
@@ -43,15 +99,66 @@ pub fn Write(Store:&Path) -> Result<Database, String> {
 	Outcome
 }
 
-fn Write_Inner(Store:&Path) -> Result<Database, String> {
-	let mut Builder_ = Builder::new();
+/// Whether an open error is the redb single-writer lock refusal.
+fn Locked(Cause:&str) -> bool {
+	Cause.contains("Database already open")
+		|| Cause.contains("Cannot acquire lock")
+		|| Cause.to_lowercase().contains("lock")
+}
 
-	Builder_.set_concurrency_mode(ConcurrencyMode::SingleWriter);
+/// How many times opening the writer waits for another process's lock.
+///
+/// A running `Maintain Build`, `Rest Server` or `Rest Facts` holds the
+/// single-writer lock for the length of its store write; a nested step that
+/// needs the same store retries with bounded exponential backoff instead of
+/// aborting on the first refusal.
+const Lock_Attempts:usize = 12;
 
-	if Store.is_file() {
-		S!(Context(Builder_.open(Store), Store.display()))
-	} else {
-		S!(Context(Builder_.create(Store), Store.display()))
+fn Write_Inner(Store:&Path) -> Result<Write_Db, String> {
+	let Key = Canonical(Store);
+
+	if Open_Set().lock().map(|Set| Set.contains(&Key)).unwrap_or(false) {
+		return Err(format!(
+			"{}: store already open in this process; reuse the held writer \
+			 handle instead of reopening",
+			Store.display()
+		));
+	}
+
+	let mut Delay = 250u64;
+
+	let mut Attempt = 0usize;
+
+	loop {
+		let mut Builder_ = Builder::new();
+
+		Builder_.set_concurrency_mode(ConcurrencyMode::SingleWriter);
+
+		let Outcome = if Store.is_file() {
+			S!(Context(Builder_.open(Store), Store.display()))
+		} else {
+			S!(Context(Builder_.create(Store), Store.display()))
+		};
+
+		match Outcome {
+			Ok(Inner) => {
+				if let Ok(mut Set) = Open_Set().lock() {
+					Set.insert(Key.clone());
+				}
+
+				return Ok(Write_Db { Inner, Key });
+			},
+
+			Err(Cause) if Locked(&Cause) && Attempt < Lock_Attempts => {
+				std::thread::sleep(std::time::Duration::from_millis(Delay));
+
+				Delay = (Delay * 2).min(4000);
+
+				Attempt += 1;
+			},
+
+			Err(Cause) => return Err(Cause),
+		}
 	}
 }
 

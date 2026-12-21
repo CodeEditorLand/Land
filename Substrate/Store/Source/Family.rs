@@ -266,9 +266,29 @@ pub fn Write_Rows<T:Serialize>(
 
 	let Added:Vec<String> = Rows.iter().map(|Each| Key(Each)).collect();
 
+	// Serialize every row before the transaction opens: JSON encoding of a
+	// large table is a real share of a write, and doing it inside the
+	// transaction would hold the single-writer lock for that whole time.
+	let Encoded:Vec<(String, Vec<u8>)> = Rows
+		.iter()
+		.map(|Each| {
+			let Row_Key = Key(Each);
+
+			let Bytes = S!(Try(serde_json::to_vec(Each)))?;
+
+			Ok((Row_Key, Bytes))
+		})
+		.collect::<Result<Vec<_>, String>>()?;
+
+	// `Scope` names a field whose value is the key's first segment: only rows
+	// owned by the incoming rows' scopes are replaced, the other scopes in the
+	// same table survive.
+	let Owners:Option<bbtree::unsync::BBTreeSet<String>> = Scope
+		.map(|Scope| Rows.iter().map(|Each| Scope(Each)).collect());
+
 	crate::Family::Txn(Store, || {
 		let Removed_Raw =
-			Write_Active(At, Rows, &Key, Projection, Append, Scope)?;
+			Write_Active(At, &Encoded, &Owners, Projection, Append)?;
 
 		// A key removed and re-inserted in the same write is an update, not a
 		// delete: the net removed set excludes the keys the write adds.
@@ -301,18 +321,19 @@ pub fn Write_Rows<T:Serialize>(
 }
 
 /// The table-writing half of `Write_Rows`, inside the active transaction.
-fn Write_Active<T:Serialize>(
+///
+/// `Encoded` and `Owners` are computed before the transaction opens so the
+/// single-writer lock is held only for the table writes themselves.
+fn Write_Active(
 	At:TableDefinition<'static, &'static str, &'static [u8]>,
 
-	Rows:&[T],
+	Encoded:&[(String, Vec<u8>)],
 
-	Key:&impl Fn(&T) -> String,
+	Owners:&Option<bbtree::unsync::BBTreeSet<String>>,
 
 	Projection:Option<(&'static str, &'static str)>,
 
 	Append:bool,
-
-	Scope:Option<fn(&T) -> String>,
 ) -> Result<Vec<String>, String> {
 	Active.with(|Cell| {
 		let Borrow = Cell.borrow();
@@ -323,52 +344,40 @@ fn Write_Active<T:Serialize>(
 
 		let mut Table = S!(Try(Write.open_table(At)))?;
 
-		let Range = S!(Try(Table.iter()))?;
-
-		let Keys:Vec<String> = S!(
-			Range
-				|> Filtered_Map(|Each| {
-					Each.ok().map(|(Key, _)| Key.value().to_string())
-				})
-				|> Collect
-		);
-
 		let mut Removed:Vec<String> = Vec::new();
 
 		if !Append {
-			// `Scope` names a field whose value is the key's first segment:
-			// only rows owned by the incoming rows' scopes are replaced, the
-			// other scopes in the same table survive.
-			let Owners:Option<bbtree::unsync::BBTreeSet<String>> = Scope
-				.map(|Scope| Rows.iter().map(|Each| Scope(Each)).collect());
+			// `retain` drops every replaced key in one pass instead of one
+			// `remove` call per row: a replacing write of a large table
+			// otherwise holds the single-writer lock while it deletes and
+			// re-inserts every row.
+			match Owners {
+				Some(Owners) => {
+					S!(Try(Table.retain(|One, _| {
+						let First = One.split('/').next().unwrap_or("");
 
-			for One in Keys {
-				if let Some(Owners) = &Owners {
-					let First = One.split('/').next().unwrap_or("");
+						if Owners.contains(First) {
+							Removed.push(One.to_string());
 
-					if !Owners.contains(First) {
-						continue;
-					}
-				}
+							false
+						} else {
+							true
+						}
+					})))?;
+				},
 
-				S!(Try(Table.remove(One.as_str())))?;
+				None => {
+					S!(Try(Table.retain(|One, _| {
+						Removed.push(One.to_string());
 
-				Removed.push(One);
+						false
+					})))?;
+				},
 			}
 		}
 
-		// Serialize each row once: the bytes go to the table and, for a
-		// replacing write, straight into the digest input.
-		let mut Encoded:Vec<(String, Vec<u8>)> = Vec::with_capacity(Rows.len());
-
-		for Each in Rows {
-			let Row_Key = Key(Each);
-
-			let Bytes = S!(Try(serde_json::to_vec(Each)))?;
-
+		for (Row_Key, Bytes) in Encoded {
 			S!(Try(Table.insert(Row_Key.as_str(), Bytes.as_slice())))?;
-
-			Encoded.push((Row_Key, Bytes));
 		}
 
 		if let Some((Projection_Name, Schema)) = Projection {
@@ -388,7 +397,7 @@ fn Write_Active<T:Serialize>(
 			// sorted by key, each as `key \0 json \n`. An appending or
 			// scoped write hashes the open table in one streaming pass; a
 			// replacing write hashes the rows it already serialized.
-			let Digest = if Append || Scope.is_some() {
+			let Digest = if Append || Owners.is_some() {
 				use sha2::Digest as _;
 
 				let mut Hasher = sha2::Sha256::new();
@@ -407,9 +416,11 @@ fn Write_Active<T:Serialize>(
 
 				Projective::File::Hex(&Hasher.finalize())
 			} else {
-				Encoded.sort_by(|A, B| A.0.cmp(&B.0));
+				let mut Sorted = Encoded.to_vec();
 
-				Digest_Rows(Encoded)
+				Sorted.sort_by(|A, B| A.0.cmp(&B.0));
+
+				Digest_Rows(Sorted)
 			};
 
 			let Digest_Row = serde_json::json!({ "Digest": Digest });
@@ -1060,6 +1071,54 @@ macro_rules! Family {
 
 /// Whether the current thread is inside an active store transaction.
 pub fn In_Txn() -> bool { Active.with(|Cell| Cell.borrow().is_some()) }
+
+/// Write encoded rows into one table inside the active transaction, or in a
+/// transaction of its own when none is active.
+///
+/// A caller already inside `Family::Txn` must use this instead of
+/// `Tabular::Open::Write`: redb refuses a second open of the same store even
+/// inside the process that holds it.
+pub fn Write_Encoded(
+	Store:&Path,
+
+	At:TableDefinition<'static, &'static str, &'static [u8]>,
+
+	Encoded:&[(String, Vec<u8>)],
+) -> Result<usize, String> {
+	if !In_Txn() {
+		let Inner = Tabular::Open::Write(Store)?;
+
+		let Write = S!(Try(Inner.begin_write()))?;
+
+		{
+			let mut Table = S!(Try(Write.open_table(At)))?;
+
+			for (Key, Bytes) in Encoded {
+				S!(Try(Table.insert(Key.as_str(), Bytes.as_slice())))?;
+			}
+		}
+
+		S!(Try(Write.commit()))?;
+
+		return Ok(Encoded.len());
+	}
+
+	Active.with(|Cell| {
+		let Borrow = Cell.borrow();
+
+		let Write = Borrow
+			.as_ref()
+			.ok_or_else(|| String::from("write outside a transaction"))?;
+
+		let mut Table = S!(Try(Write.open_table(At)))?;
+
+		for (Key, Bytes) in Encoded {
+			S!(Try(Table.insert(Key.as_str(), Bytes.as_slice())))?;
+		}
+
+		Ok(Encoded.len())
+	})
+}
 
 /// Filter rows by a predicate and sort by a projected key: the shared body of
 /// every `For_*` / `Reading` helper.

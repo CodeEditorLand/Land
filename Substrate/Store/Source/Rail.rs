@@ -186,24 +186,20 @@ pub fn Reduce(
 }
 
 /// Append (upsert) touches to the journal.
+///
+/// Inside an active transaction (the cascade runs reducers in one) the touches
+/// join that transaction instead of opening the store a second time.
 pub fn Write_Touches(Store:&Path, Row:&[Touch]) -> Result<usize, String> {
-	let Inner = Tabular::Open::Write(Store)?;
-
-	let Write = S!(Try(Inner.begin_write()))?;
-
-	{
-		let mut At = S!(Try(Write.open_table(Table::Touch)))?;
-
-		for Each in Row {
+	let Encoded:Vec<(String, Vec<u8>)> = Row
+		.iter()
+		.map(|Each| {
 			let Bytes = S!(Try(serde_json::to_vec(Each)))?;
 
-			S!(Try(At.insert(Each.Key().as_str(), Bytes.as_slice())))?;
-		}
-	}
+			Ok((Each.Key(), Bytes))
+		})
+		.collect::<Result<Vec<_>, String>>()?;
 
-	S!(Try(Write.commit()))?;
-
-	Ok(Row.len())
+	crate::Family::Write_Encoded(Store, Table::Touch, &Encoded)
 }
 
 /// Every touch the store holds, sorted by rail then sequence.
