@@ -93,6 +93,15 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 	}
 
 	for Family in crate::Family::All() {
+		// Internal families are the store's own journals (Reduction, Commitlog,
+		// Receipt, Step, Plan, ProducedBy): every reducer run appends a row to
+		// one, so deriving their keys would make `Key::Collect` and
+		// `Check::Run` chase each other's writes and the cascade would never
+		// settle.
+		if Family.Visibility == "Internal" {
+			continue;
+		}
+
 		match Family.Key_Mode {
 			Tabular::Descriptor::Key_Mode::None => {},
 
