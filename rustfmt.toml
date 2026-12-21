@@ -108,7 +108,6 @@ ignore = [
 	"Element/Grove/Configuration/Source/Protocol/Generated",
 	"Element/Cocoon/Source/Generated",
 	"Element/Vine/Configuration/Source/Generated",
-	"Element/Wind/Source/Effect/Generated",
 	"**/Generated/",
 	"**/.generated/",
 	"**/gen/",
