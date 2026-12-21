@@ -377,7 +377,16 @@ fn CloneKeptWhenBaseMutated() {
 #[test]
 fn CloneKeptWhenShadowed() {
 	AssertUnchanged(
-		"fn f() { let X = A.clone(); let A = other; use(A); use2(A); g(X); }",
+		"fn f() { let X = A.clone(); let A = other; take(A); take2(A); g(X); }",
+	);
+}
+
+/// A literal container of field reads crosses an unrelated statement.
+#[test]
+fn ContainerCrossesEffectfulStatement() {
+	AssertEliminates(
+		"fn f() { let X = [A.b, C.d]; log(); g(X); }",
+		"fn f() { log(); g([A.b, C.d]); }",
 	);
 }
 
@@ -399,14 +408,36 @@ fn TopConstInlined() {
 	);
 }
 
-/// A field read is not moved into a loop: the loop may mutate its base.
+/// A field read whose base is used later is not moved into a loop: the loop
+/// may mutate its base.
 #[test]
 fn LoopFieldReadKept() {
 	AssertUnchanged(
 		r#"fn f() {
 			let X = A.b;
 			for item in &collection { process(item, X); }
+			take(A);
 		}"#,
+	);
+}
+
+/// A field read whose base is never used after the declaration may move into
+/// a loop.
+#[test]
+fn LoopFieldUnusedBaseInlined() {
+	AssertEliminates(
+		"fn f() { let X = A.b; for item in &collection { process(item, X); } }",
+		"fn f() { for item in &collection { process(item, A.b); } }",
+	);
+}
+
+/// A clone whose base is never used after the declaration may move into a
+/// closure.
+#[test]
+fn ClosureCloneUnusedBaseInlined() {
+	AssertEliminates(
+		"fn f() { let X = A.clone(); call(|| g(X)); }",
+		"fn f() { call(|| g(A.clone())); }",
 	);
 }
 

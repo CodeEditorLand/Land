@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool)`: count the reads
-//!   of `Target` in `Stmts`, and report whether a read sits inside a closure or
-//!   `async` body and whether one sits inside a loop body.
+//! - `Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool, bool)`: count the
+//!   reads of `Target` in `Stmts`, and report whether a read sits inside a
+//!   closure or `async` body, whether one sits inside a loop body, and whether
+//!   one sits inside a `move` closure (or `async` block) that captures it.
 //! - `Block_Shadows(Stmts:&[Stmt], Target:&str) -> bool` and
 //!   `Closure_Shadows(Closure:&ExprClosure, Target:&str) -> bool`: whether the
 //!   block's statements or the closure's parameters re-declare `Target`.
@@ -49,14 +50,17 @@ use syn::{
 
 /// Count the reads of `Target` in `Stmts`.
 ///
-/// Returns the count, whether a read sits inside a closure body, and whether
-/// a read sits inside a loop body.
-pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool) {
+/// Returns the count, whether a read sits inside a closure body, whether a
+/// read sits inside a loop body, and whether a read sits inside a `move`
+/// closure or `async` block.
+pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool, bool) {
 	let mut Total = 0usize;
 
 	let mut InClosure = false;
 
 	let mut InLoop = false;
+
+	let mut InMove = false;
 
 	for Statement in Stmts {
 		match IsTopLevelShadow(Statement, Target) {
@@ -71,6 +75,8 @@ pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool) {
 							InClosure:false,
 
 							InLoop:false,
+
+							InMove:false,
 
 							InsideLoop:false,
 
@@ -92,6 +98,12 @@ pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool) {
 
 							false => {},
 						}
+
+						match Counter.InMove {
+							true => InMove = true,
+
+							false => {},
+						}
 					}
 				}
 
@@ -107,6 +119,8 @@ pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool) {
 			InClosure:false,
 
 			InLoop:false,
+
+			InMove:false,
 
 			InsideLoop:false,
 
@@ -128,9 +142,15 @@ pub fn Fn(Target:&str, Stmts:&[Stmt]) -> (usize, bool, bool) {
 
 			false => {},
 		}
+
+		match Counter.InMove {
+			true => InMove = true,
+
+			false => {},
+		}
 	}
 
-	(Total, InClosure, InLoop)
+	(Total, InClosure, InLoop, InMove)
 }
 
 /// Whether the statement re-declares `Target` at this scope depth.
@@ -161,6 +181,10 @@ struct ExprCounter<'a> {
 
 	/// True when a read of the target sits inside a loop body.
 	InLoop:bool,
+
+	/// True when a read of the target sits inside a `move` closure or an
+	/// `async` block that captures it.
+	InMove:bool,
 
 	/// True while the visitor is descending inside a loop body.
 	InsideLoop:bool,
@@ -259,7 +283,15 @@ impl<'ast> Visit<'ast> for ExprCounter<'ast> {
 				visit_expr_closure(self, Node);
 
 				match self.Count > Before {
-					true => self.InClosure = true,
+					true => {
+						self.InClosure = true;
+
+						match Node.capture.is_some() {
+							true => self.InMove = true,
+
+							false => {},
+						}
+					},
 
 					false => {},
 				}
@@ -275,7 +307,11 @@ impl<'ast> Visit<'ast> for ExprCounter<'ast> {
 		visit_expr_async(self, Node);
 
 		match self.Count > Before {
-			true => self.InClosure = true,
+			true => {
+				self.InClosure = true;
+
+				self.InMove = true;
+			},
 
 			false => {},
 		}
@@ -438,7 +474,7 @@ mod Tests {
 	fn SingleUse() {
 		let S = Stmts("fn f() { let X = 1; g(X); }");
 
-		let (Count, InClosure, InLoop) = Fn("X", &S[1..]);
+		let (Count, InClosure, InLoop, _) = Fn("X", &S[1..]);
 
 		assert_eq!(Count, 1);
 
@@ -539,7 +575,7 @@ mod Tests {
 		let S =
 			Stmts("fn f() { let X = heavy(); let F = move || X; call(F); }");
 
-		let (Count, InClosure, _) = Fn("X", &S[1..]);
+		let (Count, InClosure, ..) = Fn("X", &S[1..]);
 
 		assert_eq!(Count, 1);
 
@@ -582,7 +618,7 @@ mod Tests {
 	fn ClosureParamShadowSkipped() {
 		let S = Stmts("fn f() { let X = 5; let _ = |X| X + 1; g(0); }");
 
-		let (Count, InClosure, _) = Fn("X", &S[1..]);
+		let (Count, InClosure, ..) = Fn("X", &S[1..]);
 
 		assert_eq!(Count, 0);
 
@@ -599,7 +635,7 @@ mod Tests {
             }"#,
 		);
 
-		let (Count, _, InLoop) = Fn("X", &S[1..]);
+		let (Count, _, InLoop, _) = Fn("X", &S[1..]);
 
 		assert_eq!(Count, 1);
 
@@ -616,7 +652,7 @@ mod Tests {
             }"#,
 		);
 
-		let (Count, _, InLoop) = Fn("X", &S[1..]);
+		let (Count, _, InLoop, _) = Fn("X", &S[1..]);
 
 		assert_eq!(Count, 1);
 
@@ -633,7 +669,7 @@ mod Tests {
             }"#,
 		);
 
-		let (Count, _, InLoop) = Fn("X", &S[1..]);
+		let (Count, _, InLoop, _) = Fn("X", &S[1..]);
 
 		assert_eq!(Count, 1);
 
@@ -645,7 +681,7 @@ mod Tests {
 	fn OutsideLoopNotFlagged() {
 		let S = Stmts("fn f() { let X = 1; g(X); }");
 
-		let (_, _, InLoop) = Fn("X", &S[1..]);
+		let (_, _, InLoop, _) = Fn("X", &S[1..]);
 
 		assert!(!InLoop);
 	}
@@ -661,7 +697,7 @@ mod Tests {
             }"#,
 		);
 
-		let (Count, _, InLoop) = Fn("X", &S[1..]);
+		let (Count, _, InLoop, _) = Fn("X", &S[1..]);
 
 		assert_eq!(Count, 2);
 

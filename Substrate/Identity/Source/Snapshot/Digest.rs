@@ -1,0 +1,30 @@
+//! # Identity::Snapshot::Digest: the revision digest
+//!
+//! ## Contract
+//!
+//! - `Fn(Schema::Type, Profile::Enum, &super::Struct) -> Digest::Type`: seals
+//!   one snapshot under the `Revision` question, the given schema and profile.
+//! - `MUST NOT` take the digest under the build key's domain.
+//! - `MUST` derive the domain name from `Domain::Name` so a schema-2 digest
+//!   names its profile.
+//!
+//! ## Limits
+//!
+//! - Does not validate snapshot contents or recompute them from a commit.
+//! - Does not choose the profile or schema; the caller supplies both.
+
+use super::super::{Digest, Domain, Profile, Schema, Seal};
+
+/// The revision digest of one snapshot.
+pub fn Fn(
+	Schema:Schema::Type,
+
+	Profile:Profile::Enum,
+
+	Snapshot:&super::Struct,
+) -> Digest::Type {
+	let Name =
+		Domain::Name::Fn(Domain::Question::Enum::Revision, &Schema, Profile);
+
+	Seal::Fn(Profile, &Name, Snapshot)
+}

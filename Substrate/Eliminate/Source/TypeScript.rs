@@ -402,23 +402,23 @@ fn Pass(
 		}
 
 		// A single-use initialiser may move past other statements; one read
-		// inside a loop or closure must be a literal or a name that is never
-		// rebound or shadowed anywhere, since the move would run it zero or
-		// many times or read a name that changed since.
-		match Stable(Init, &Free, &Hazards, DeclSpan.end)
-			|| !Escapes(Nodes, RefNodeId, GrandNode.id())
-		{
+		// inside a loop or closure must be stable: a literal, or a pure read
+		// whose names cannot change after the declaration.
+		let Stable = Stable(Init, &Free, &Hazards, DeclSpan.end);
+
+		match Stable || !Escapes(Nodes, RefNodeId, GrandNode.id()) {
 			true => {},
 
 			false => continue,
 		}
 
-		// An impure or non-movable initialiser may only enter the next
-		// statement, must be evaluated before earlier effects in it, and must
-		// not share a free name with an expression evaluated before the read.
+		// An impure or non-movable initialiser that is not stable may only
+		// enter the next statement, must be evaluated before earlier effects
+		// in it, and must not share a free name with an expression evaluated
+		// before the read.
 		let Impure = !Pure(Init);
 
-		match Impure || !Movable(Init) {
+		match (Impure || !Movable(Init)) && !Stable {
 			true => {
 				let ContainerId = Nodes.parent_id(DeclParent.id());
 
@@ -461,8 +461,6 @@ fn Pass(
 
 					false => {},
 				}
-
-				let Free = FreeNames(Init);
 
 				let Shared = Scanner.Names.iter().any(|(Name, Span)| {
 					Before(Span) && Free.iter().any(|Each| Each == Name)
@@ -1144,7 +1142,24 @@ fn Stable(
 			Stable(&Inner.expression, Free, Hazards, DeclEnd)
 		},
 
-		_ => false,
+		// A pure read whose base is never used after the declaration cannot
+		// change either: moving the read into the loop or closure is safe.
+		_ => {
+			Pure(E)
+				&& Free.iter().all(|Name| {
+					let Bindings = Hazards
+						.Bindings
+						.iter()
+						.filter(|(Each, _)| Each == Name)
+						.count();
+
+					let Referenced = Hazards.Refs.iter().any(|(Each, Span)| {
+						Each == Name && Span.start > DeclEnd
+					});
+
+					Bindings == 1 && !Referenced
+				})
+		},
 	}
 }
 
@@ -1156,6 +1171,9 @@ struct Hazards {
 
 	/// Every declaration of a symbol, by name and span.
 	Bindings:Vec<(String, Span)>,
+
+	/// Every reference to a symbol, by name and span.
+	Refs:Vec<(String, Span)>,
 }
 
 /// Collect every write target and every binding declaration in the program.
@@ -1168,6 +1186,8 @@ fn CollectHazards(Semantic:&oxc_semantic::Semantic<'_>) -> Hazards {
 
 	let mut Bindings:Vec<(String, Span)> = Vec::new();
 
+	let mut Refs:Vec<(String, Span)> = Vec::new();
+
 	for SymbolId in Scoping.symbol_ids() {
 		let Name = Scoping.symbol_name(SymbolId).to_string();
 
@@ -1178,13 +1198,12 @@ fn CollectHazards(Semantic:&oxc_semantic::Semantic<'_>) -> Hazards {
 		for ReferenceId in Scoping.get_resolved_reference_ids(SymbolId) {
 			let Reference = Scoping.get_reference(*ReferenceId);
 
+			let Span = Semantic.reference_span(Reference);
+
+			Refs.push((Name.clone(), Span));
+
 			match Reference.is_write() {
-				true => {
-					Writes.push((
-						Name.clone(),
-						Semantic.reference_span(Reference),
-					))
-				},
+				true => Writes.push((Name.clone(), Span)),
 
 				false => {},
 			}
@@ -1195,20 +1214,19 @@ fn CollectHazards(Semantic:&oxc_semantic::Semantic<'_>) -> Hazards {
 		for ReferenceId in References.iter() {
 			let Reference = Scoping.get_reference(*ReferenceId);
 
+			let Span = Semantic.reference_span(Reference);
+
+			Refs.push((Name.to_string(), Span));
+
 			match Reference.is_write() {
-				true => {
-					Writes.push((
-						Name.to_string(),
-						Semantic.reference_span(Reference),
-					))
-				},
+				true => Writes.push((Name.to_string(), Span)),
 
 				false => {},
 			}
 		}
 	}
 
-	Hazards { Writes, Bindings }
+	Hazards { Writes, Bindings, Refs }
 }
 
 /// Whether the initialiser must be parenthesised where the read sits: only
@@ -1747,6 +1765,19 @@ mod Tests {
 		assert!(!Out.contains("const X"), "got: {Out}");
 
 		assert!(Out.matches("use(A);").count() >= 2, "got: {Out}");
+	}
+
+	/// A field read whose base is never used after the declaration may move
+	/// into a loop.
+	#[test]
+	fn LoopFieldStableInlined() {
+		let Source = "const A = { b: 1 };\nuse(A);\nconst X = A.b;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n";
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(!Out.contains("const X"), "got: {Out}");
+
+		assert!(Out.contains("use(A.b);"), "got: {Out}");
 	}
 
 	/// A sequence initialiser is parenthesised in argument position.

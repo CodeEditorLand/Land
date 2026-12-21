@@ -12,10 +12,11 @@
 //!   intervening statement - a literal, a bare path, a parenthesised one or a
 //!   reference to one; a field read is not movable because it copies the field
 //!   and leaves the base movable.
-//! - `Crossable(E:&Expr) -> bool`: whether the expression is a pure read or a
-//!   chain of allowlisted pure method calls on one; `Quiet(E, Stmts) -> bool`:
-//!   whether the statements neither write nor shadow a free name of the
-//!   expression (mechanism: `QuietCheck`, `FreeNames`, `Mentions`).
+//! - `Crossable(E:&Expr) -> bool`: whether the expression is a pure read, a
+//!   chain of allowlisted pure method calls on one, or a literal
+//!   array/tuple/struct of them; `Quiet(E, Stmts) -> bool`: whether the
+//!   statements neither write nor shadow a free name of the expression
+//!   (mechanism: `QuietCheck`, `FreeNames`, `Mentions`).
 //! - `MUST` count every expression node the visitor reaches (mechanism:
 //!   `NodeCounter`).
 //! - `MUST` treat an `unsafe` block anywhere in the tree as unsafe (mechanism:
@@ -78,14 +79,24 @@ pub fn Movable(E:&Expr) -> bool {
 }
 
 /// Whether an expression may be evaluated at a later statement without
-/// changing its value: a pure read, or a chain of allowlisted pure method
-/// calls on one (`A.clone()`, `A.as_str().len()`).
+/// changing its value: a pure read, a chain of allowlisted pure method calls
+/// on one (`A.clone()`, `A.as_str().len()`), or a literal container of them.
 pub fn Crossable(E:&Expr) -> bool {
 	match E {
 		Expr::MethodCall(Call) => {
 			super::Splice::PureMethod(&Call.method.to_string())
 				&& Crossable(&Call.receiver)
 		},
+
+		Expr::Array(Array) => Array.elems.iter().all(Crossable),
+
+		Expr::Tuple(Tuple) => Tuple.elems.iter().all(Crossable),
+
+		Expr::Struct(Struct) => {
+			Struct.fields.iter().all(|Field| Crossable(&Field.expr))
+		},
+
+		Expr::Paren(Inner) => Crossable(&Inner.expr),
 
 		_ => Pure(E),
 	}
@@ -159,6 +170,69 @@ impl<'ast> Visit<'ast> for FreeNames<'_> {
 		}
 
 		visit::visit_expr_path(self, Node);
+	}
+}
+
+/// Whether the initialiser's free names are never mentioned in `Stmts`:
+/// moving the read into a loop or closure cannot see a changed value.
+pub fn Unused(E:&Expr, Stmts:&[Stmt]) -> bool {
+	let mut Names = Vec::new();
+
+	let mut Collector = FreeNames { Names:&mut Names };
+
+	Collector.visit_expr(E);
+
+	let mut Check = MentionCheck { Names:&Names, Used:false };
+
+	for Statement in Stmts {
+		Check.visit_stmt(Statement);
+	}
+
+	!Check.Used
+}
+
+/// The visitor that notices any mention of a protected name.
+struct MentionCheck<'a> {
+	/// The names to look for.
+	Names:&'a [String],
+
+	/// True once one is mentioned.
+	Used:bool,
+}
+
+impl<'ast> Visit<'ast> for MentionCheck<'_> {
+	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
+		if let Some(Id) = Node.path.get_ident() {
+			match self.Names.iter().any(|Each| *Each == Id.to_string()) {
+				true => self.Used = true,
+
+				false => {},
+			}
+		}
+
+		visit::visit_expr_path(self, Node);
+	}
+
+	fn visit_pat_ident(&mut self, Node:&'ast syn::PatIdent) {
+		match self.Names.iter().any(|Each| *Each == Node.ident.to_string()) {
+			true => self.Used = true,
+
+			false => {},
+		}
+
+		visit::visit_pat_ident(self, Node);
+	}
+
+	fn visit_macro(&mut self, Node:&'ast syn::Macro) {
+		let Text = Node.tokens.to_string();
+
+		match self.Names.iter().any(|Each| Text.contains(Each.as_str())) {
+			true => self.Used = true,
+
+			false => {},
+		}
+
+		visit::visit_macro(self, Node);
 	}
 }
 

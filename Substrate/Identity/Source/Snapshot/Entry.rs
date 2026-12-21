@@ -1,0 +1,28 @@
+//! # Identity::Snapshot::Entry: one path and the bytes it holds
+//!
+//! ## Contract
+//!
+//! - `Struct` records one package-relative `Path` with `/` separators and the
+//!   `Digest` of its working-tree bytes, or `None` when the path is absent.
+//! - `MUST` distinguish an absent path (`None`) from an empty file (the digest
+//!   of no bytes).
+//! - `MUST NOT` carry a modification time, absolute path or directory.
+//!
+//! ## Limits
+//!
+//! - Does not enforce path relativity, separator form, or that the entry is a
+//!   file; `Snapshot::Fn` constructs entries from git status.
+//! - Does not hash bytes itself; the digest is supplied by the producer.
+
+use serde::{Deserialize, Serialize};
+
+/// One path in the working tree, and the digest of its bytes.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Struct {
+	/// The path, relative to the package root, with `/` separators.
+	pub Path:String,
+
+	/// The digest of the working-tree bytes, or `None` when the path is
+	/// absent.
+	pub Digest:Option<super::super::Digest::Type>,
+}

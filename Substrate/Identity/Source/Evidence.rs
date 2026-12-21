@@ -1,0 +1,38 @@
+//! # Identity::Evidence: the readable values a digest was taken from
+//!
+//! ## Contract
+//!
+//! - `Struct`: the readable values a capture read: `Snapshot`, `Configuration`
+//!   and `Lock`, each optional.
+//! - `MUST` keep an absent domain as `None` rather than an empty value
+//!   (mechanism: `Option` fields).
+//! - Refuses a digest in place of a value and a timestamp (mechanism: field
+//!   types are readable structs and `Option`; there is no time field).
+//!
+//! ## Limits
+//!
+//! - Does not guarantee any value is present; each `Option` may be `None`.
+//! - Does not re-derive or verify a digest; the evidence is returned beside the
+//!   record.
+//! - Does not record the checkout path; the lockfile path is the only path it
+//!   carries.
+//!
+//! Because: a digest answers "which" and not "what", so the readable values
+//! are kept for a consumer that needs one field without re-running capture.
+
+use serde::{Deserialize, Serialize};
+
+/// The readable values one capture was derived from.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Struct {
+	/// The working tree the revision digest was taken over, when it was read.
+	pub Snapshot:Option<super::Snapshot::Struct>,
+
+	/// The compilation parameters the configuration digest was taken over,
+	/// when they were read.
+	pub Configuration:Option<super::Configuration::Struct>,
+
+	/// The lockfile path the inventory declared, or none when no lockfile
+	/// was found.
+	pub Lock:Option<String>,
+}
