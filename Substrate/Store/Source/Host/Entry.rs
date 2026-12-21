@@ -121,7 +121,11 @@ fn Defaults_Decl() -> Vec<Type> {
 		Row("Tauri", "Element/Sky/Target/_astro", "_astro", "Disk"),
 		Row("Tauri", "Element/Sky/Target/index.html", "index.html", "Disk"),
 		Row("Tauri", Vs, "Static/Application/vs", "Disk"),
-		Row("Tauri", Extensions, "Static/Application/extensions", "Disk"),
+		// The renderer's `ExtensionsScannerService` scans
+		// `builtinExtensionsPath` = `/Static/extensions` (AppRoot + ../extensions)
+		// through the file service → `Resources/Static/extensions`; place the
+		// builtin extensions there so they are readable on disk.
+		Row("Tauri", Extensions, "Static/extensions", "Disk"),
 		Row("Tauri", Worker, "Worker.js", "Disk"),
 		Row("Tauri", WorkerDir, "Worker", "Disk"),
 		Row("Tauri", WorkerTelemetry, "Telemetry", "Disk"),
@@ -157,8 +161,8 @@ fn Defaults_Decl() -> Vec<Type> {
 		Row(
 			"Tauri-Embed",
 			Extensions,
-			"Static/Application/extensions",
-			"Embed",
+			"Static/extensions",
+			"Disk",
 		),
 		Row("Tauri-Embed", Worker, "Worker.js", "Embed"),
 		Row("Tauri-Embed", WorkerDir, "Worker", "Embed"),

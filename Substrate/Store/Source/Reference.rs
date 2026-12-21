@@ -120,7 +120,7 @@ pub const None_Reference:&[(&str, &str)] = &[
 		"store-internal; explicit waiver/stub/refusal/mapping records",
 	),
 	("Substitution", "store-internal; boundary replacement records"),
-	("Delta", "store-internal; derived by State::Step"),
+	("Delta", "store-internal; derived by State::Replay::Fn"),
 	("Env", "store-internal; derived from environment files"),
 	("Require", "store-internal; derived from Require/*.json"),
 	("Policy", "store-internal; policy row recorded as a fact"),

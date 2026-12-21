@@ -14,6 +14,17 @@
 //! - Missing gate/handler is an explicit state (`Open`/`Undecided`); a run
 //!   advances until no transition fires.
 //! - No prose lifecycle.
+//! - Schema index: declares the children `Advance` and `States`;
+//!   `Machine::Advance` and `Machine::States` re-export the leaves so existing
+//!   callers keep their path.
+
+pub mod Advance;
+
+pub mod States;
+
+pub use Advance::Fn as Advance;
+
+pub use States::Fn as States;
 
 Family! {
 
@@ -151,42 +162,3 @@ fn Defaults_Decl() -> Vec<Type> {
 		.collect()
 }
 
-/// The pure reducer: the state an event leads to from `From`, or a named
-/// refusal.
-pub fn Advance(
-	Row:&[Type],
-
-	Machine:&str,
-
-	From:&str,
-
-	Event:&str,
-) -> Result<String, String> {
-	Row.iter()
-		.find(|Each| {
-			Each.Machine == Machine && Each.From == From && Each.Event == Event
-		})
-		.map(|Each| Each.To.clone())
-		.ok_or_else(|| {
-			format!(
-				"machine `{Machine}` has no transition `{Event}` from `{From}`"
-			)
-		})
-}
-
-/// The states a machine can be in (every `From` and `To`), sorted.
-pub fn States(Row:&[Type], Machine:&str) -> Vec<String> {
-	let mut Out:Vec<String> = Vec::new();
-
-	for Each in Row.iter().filter(|Each| Each.Machine == Machine) {
-		Out.push(Each.From.clone());
-
-		Out.push(Each.To.clone());
-	}
-
-	Out.sort();
-
-	Out.dedup();
-
-	Out
-}

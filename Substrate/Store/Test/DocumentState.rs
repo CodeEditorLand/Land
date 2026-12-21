@@ -2,15 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `State::Apply(<State>, <Delta>) -> Result` MUST advance the version, set
+//! - `State::Apply::Fn(<State>, <Delta>) -> Result` MUST advance the version, set
 //!   the content digest to `AfterDigest` and set `Dirty` from `DirtyTo` when
 //!   the delta is valid.
-//! - `State::Apply` MUST refuse a delta whose `VersionFrom` does not match the
+//! - `State::Apply::Fn` MUST refuse a delta whose `VersionFrom` does not match the
 //!   current version and a delta whose `BeforeDigest` does not match the
 //!   current content digest (mechanism: `Result`).
 //! - `Delta::Validate` MUST refuse a delta that does not advance its version
 //!   (mechanism: `Result`).
-//! - `State::Replay(<Start>, <Steps>) -> Result` MUST derive one delta per step
+//! - `State::Replay::Fn(<Start>, <Steps>) -> Result` MUST derive one delta per step
 //!   with chained versions, before/after digests and dirty flags, and return
 //!   the final state with the same key.
 //! - Every derived delta MUST pass `Delta::Validate`.
@@ -106,7 +106,7 @@ fn replay_edit_dirty_save_clean() {
 
 	assert!(Delta::Validate(std::path::Path::new(""), &Edit).is_ok());
 
-	One = State::Apply(&One, &Edit).expect("edit applies");
+	One = State::Apply::Fn(&One, &Edit).expect("edit applies");
 
 	assert_eq!((One.Version, One.Dirty), (2, true));
 
@@ -115,7 +115,7 @@ fn replay_edit_dirty_save_clean() {
 	// save: v2 -> v3, content unchanged, clean.
 	let Save = Step(2, 3, "d1", "d1", false);
 
-	One = State::Apply(&One, &Save).expect("save applies");
+	One = State::Apply::Fn(&One, &Save).expect("save applies");
 
 	assert_eq!((One.Version, One.Dirty), (3, false));
 
@@ -124,15 +124,15 @@ fn replay_edit_dirty_save_clean() {
 	// undo back to the saved text: clean again.
 	let Undo = Step(3, 4, "d1", "d0", false);
 
-	One = State::Apply(&One, &Undo).expect("undo applies");
+	One = State::Apply::Fn(&One, &Undo).expect("undo applies");
 
 	assert_eq!((One.Version, One.Dirty), (4, false));
 
 	// A stale delta (from an older version) is refused, never applied.
-	assert!(State::Apply(&One, &Step(2, 3, "d1", "d1", false)).is_err());
+	assert!(State::Apply::Fn(&One, &Step(2, 3, "d1", "d1", false)).is_err());
 
 	// A delta with the wrong before-digest is refused.
-	assert!(State::Apply(&One, &Step(4, 5, "zz", "d2", true)).is_err());
+	assert!(State::Apply::Fn(&One, &Step(4, 5, "zz", "d2", true)).is_err());
 }
 
 #[test]
@@ -147,7 +147,7 @@ fn replay_derives_the_delta_rows_and_final_state() {
 	let Start = Start();
 
 	let Steps = vec![
-		State::Step {
+		State::Step::Struct {
 			VersionTo:2,
 
 			Changes:vec![Delta::Change {
@@ -168,7 +168,7 @@ fn replay_derives_the_delta_rows_and_final_state() {
 
 			Dirty:true,
 		},
-		State::Step {
+		State::Step::Struct {
 			VersionTo:3,
 
 			Changes:Vec::new(),
@@ -179,7 +179,7 @@ fn replay_derives_the_delta_rows_and_final_state() {
 		},
 	];
 
-	let (End, Deltas) = State::Replay(&Start, &Steps).expect("replay succeeds");
+	let (End, Deltas) = State::Replay::Fn(&Start, &Steps).expect("replay succeeds");
 
 	assert_eq!(Deltas.len(), 2);
 

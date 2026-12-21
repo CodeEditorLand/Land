@@ -2,10 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Provider::Defaults()` and `Transition::Defaults()` MUST validate;
-//!   `Provider::Validate` MUST refuse unknown kind/state, an `Emulated`
-//!   provider without a mock, or stale digest, and `Transition::Validate` MUST
-//!   refuse unknown states, self-edges or stale digest (mechanism: `Result`).
+//! - `Provider::Defaults()` MUST be empty (the provider rows are derived by
+//!   `Maintain::Derive::Provider` from `Common::Route::Swallow`) and
+//!   `Transition::Defaults()` MUST validate; `Provider::Validate` MUST refuse
+//!   unknown kind/state, an `Emulated` provider without a mock, or stale
+//!   digest, and `Transition::Validate` MUST refuse unknown states, self-edges
+//!   or stale digest (mechanism: `Result`).
 //! - `Transition::Next(<Rows>, <Surface>, <From>, <Condition>)` MUST return the
 //!   matching edge and `None` when no edge applies.
 //! - `Provider::Swallow_Rules(<Providers>)` MUST map active provider kinds to
@@ -17,8 +19,9 @@
 //!
 //! ## Limits
 //!
-//! - Only the default rows and one surface/condition lookup are exercised;
-//!   custom provider kinds and transition graphs are not covered.
+//! - Only synthetic provider rows and one surface/condition lookup are
+//!   exercised; the derived swallow policy is pinned in
+//!   `Maintain::Test::Knowledge::ExtractorEnvironment`.
 //! - The emitted swallow map is checked by substring, not compiled or executed.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -48,11 +51,61 @@ mod Support;
 
 use Support::Scratch;
 
+/// One active native provider row, sealed with its digest.
+fn Native() -> Provider::Type {
+	let mut Each = Provider::Type {
+		Channel:String::from("statusbar:set"),
+
+		Checks:Vec::new(),
+
+		Digest:String::new(),
+
+		Handler:String::new(),
+
+		ID:Provider::Id_Of("RendererMain", "statusbar:set", ""),
+
+		Kind:String::from("Native"),
+
+		Method:String::new(),
+
+		Mock:String::new(),
+
+		Owner:String::from("Wind"),
+
+		Plane:String::from("RendererMain"),
+
+		State:String::from("Active"),
+	};
+
+	Each.Digest = Provider::Digest_For(&Each);
+
+	Each
+}
+
+/// One active discard provider row, sealed with its digest.
+fn Discard() -> Provider::Type {
+	let mut Each = Native();
+
+	Each.Channel = String::from("telemetry:*");
+
+	Each.Kind = String::from("Discard");
+
+	Each.ID = Provider::Id_Of("RendererMain", &Each.Channel, "");
+
+	Each.Digest = Provider::Digest_For(&Each);
+
+	Each
+}
+
 #[test]
 fn The_Default_Providers_And_Transitions_Validate() {
 	let Providers = Provider::Defaults();
 
-	assert!(!Providers.is_empty());
+	assert!(
+		Providers.is_empty(),
+		"provider defaults are derived by Maintain::Derive::Provider from \
+		 Common::Route::Swallow"
+	);
 
 	for Each in &Providers {
 		assert!(
@@ -77,7 +130,7 @@ fn The_Default_Providers_And_Transitions_Validate() {
 
 #[test]
 fn Provider_Refuses_Bad_Kind_State_Mock_And_Digest() {
-	let mut Each = Provider::Defaults().remove(0);
+	let mut Each = Native();
 
 	Each.Kind = String::from("Magic");
 
@@ -85,7 +138,7 @@ fn Provider_Refuses_Bad_Kind_State_Mock_And_Digest() {
 
 	assert!(Provider::Validate(Path::new(""), &Each).is_err());
 
-	let mut Each = Provider::Defaults().remove(0);
+	let mut Each = Native();
 
 	Each.State = String::from("Gone");
 
@@ -93,7 +146,7 @@ fn Provider_Refuses_Bad_Kind_State_Mock_And_Digest() {
 
 	assert!(Provider::Validate(Path::new(""), &Each).is_err());
 
-	let mut Each = Provider::Defaults().remove(0);
+	let mut Each = Native();
 
 	Each.Kind = String::from("Emulated");
 
@@ -106,7 +159,7 @@ fn Provider_Refuses_Bad_Kind_State_Mock_And_Digest() {
 		"an Emulated provider needs a mock"
 	);
 
-	let mut Each = Provider::Defaults().remove(0);
+	let mut Each = Native();
 
 	Each.Digest = String::from("0000");
 
@@ -166,7 +219,7 @@ fn Next_Finds_The_Declared_Edge_For_A_Surface() {
 
 #[test]
 fn Swallow_Rules_Map_Each_Active_Provider_Kind() {
-	let Row = Provider::Defaults();
+	let Row = vec![Native(), Discard()];
 
 	let Rules = Provider::Swallow_Rules(&Row);
 
@@ -185,11 +238,6 @@ fn Swallow_Rules_Map_Each_Active_Provider_Kind() {
 	assert_eq!(
 		Find("telemetry:*"),
 		Some((String::from("DISCARD"), String::from("None")))
-	);
-
-	assert_eq!(
-		Find("MountainIPCInvoke"),
-		Some((String::from("SWALLOW"), String::from("Mountain")))
 	);
 
 	let mut Retired = Row[0].clone();

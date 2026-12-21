@@ -13,8 +13,11 @@
 //!
 //! - `Provider::Evaluate` selects the kind from build state; `Transition`
 //!   records legal edges; `SwallowMap`/`NativeBus` read one authority.
-//! - No hand-kept provider tables; a state outside `Active`/`Retired` or a
-//!   mismatched digest is refused.
+//! - No hand-kept provider tables: the rows are derived by
+//!   `Maintain::Derive::Provider` from `Common::Route::Swallow`; `Store` sits
+//!   below both crates, so `Provider::Defaults()` is empty and exists only for
+//!   the store contract. A state outside `Active`/`Retired` or a mismatched
+//!   digest is refused.
 
 Family! {
 
@@ -228,134 +231,9 @@ pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
 	Hosted::Line::End(&Hosted::TS::Export(&Declaration))
 }
 
-/// The provider rows the inventory starts from: the built-in Wind swallow
-/// families (status bar, SCM, search, terminal, output, file system,
-/// notifications, dialogs, quick input, keybindings, themes, configuration,
-/// telemetry, extension gallery and product identity) plus the lifecycle
-/// method.
+/// `Provider::Defaults()` is empty: the provider rows are derived by
+/// `Maintain::Derive::Provider` from `Common::Route::Swallow`, and `Store`
+/// cannot depend on `Common` or `Maintain`.
 fn Defaults_Decl() -> Vec<Type> {
-	let Row = |Plane:&str,
-
-	           Channel:&str,
-
-	           Method:&str,
-
-	           Kind:&str,
-
-	           Handler:&str,
-
-	           Mock:&str,
-
-	           Owner:&str| {
-		let mut Each = Type {
-			Channel:String::from(Channel),
-
-			Checks:Vec::new(),
-
-			Digest:String::new(),
-
-			Handler:String::from(Handler),
-
-			ID:Id_Of(Plane, Channel, Method),
-
-			Kind:String::from(Kind),
-
-			Method:String::from(Method),
-
-			Mock:String::from(Mock),
-
-			Owner:String::from(Owner),
-
-			Plane:String::from(Plane),
-
-			State:String::from("Active"),
-		};
-
-		Each.Digest = Digest_For(&Each);
-
-		Each
-	};
-
-	vec![
-		Row(
-			"RendererMain",
-			"statusbar:set",
-			"",
-			"Native",
-			"Wind/Statusbar/Set",
-			"",
-			"Wind",
-		),
-		Row("RendererMain", "telemetry:*", "", "Discard", "", "", "Wind"),
-		Row(
-			"RendererMain",
-			"MountainIPCInvoke",
-			"lifecycle:advancePhase",
-			"Native",
-			"Mountain/NativeBus/Invoke",
-			"",
-			"Mountain",
-		),
-		// Status bar.
-		Row("RendererMain", "statusbar:", "", "Native", "", "", "Wind"),
-		Row(
-			"RendererMain",
-			"$setStatusBarMessage",
-			"",
-			"Native",
-			"",
-			"",
-			"Wind",
-		),
-		Row(
-			"RendererMain",
-			"$disposeStatusBarMessage",
-			"",
-			"Native",
-			"",
-			"",
-			"Wind",
-		),
-		// SCM / source control.
-		Row("RendererMain", "scm:", "", "Native", "", "", "Cocoon"),
-		Row("RendererMain", "$scm:", "", "Native", "", "", "Cocoon"),
-		// Search.
-		Row("RendererMain", "search:", "", "Native", "", "", "Mountain"),
-		Row("RendererMain", "workspace:find", "", "Native", "", "", "Mountain"),
-		// Terminal.
-		Row("RendererMain", "terminal:", "", "Native", "", "", "Mountain"),
-		// Output.
-		Row("RendererMain", "output:", "", "Native", "", "", "Mountain"),
-		Row("RendererMain", "sky:output", "", "Native", "", "", "Mountain"),
-		// File system.
-		Row("RendererMain", "file:read", "", "Native", "", "", "Mountain"),
-		Row("RendererMain", "file:write", "", "Native", "", "", "Mountain"),
-		Row("RendererMain", "file:stat", "", "Native", "", "", "Mountain"),
-		Row("RendererMain", "file:delete", "", "Native", "", "", "Mountain"),
-		Row("RendererMain", "file:mkdir", "", "Native", "", "", "Mountain"),
-		Row("RendererMain", "file:readdir", "", "Native", "", "", "Mountain"),
-		// Notifications.
-		Row("RendererMain", "notification:", "", "Native", "", "", "Wind"),
-		// Dialogs.
-		Row("RendererMain", "dialog:", "", "Native", "", "", "Mountain"),
-		Row("RendererMain", "showOpenDialog", "", "Native", "", "", "Mountain"),
-		Row("RendererMain", "showSaveDialog", "", "Native", "", "", "Mountain"),
-		// Quick input / quick pick.
-		Row("RendererMain", "quickInput:", "", "Native", "", "", "Wind"),
-		Row("RendererMain", "quickpick:", "", "Native", "", "", "Wind"),
-		// Keybindings.
-		Row("RendererMain", "keybinding:", "", "Native", "", "", "Wind"),
-		// Themes.
-		Row("RendererMain", "theme:", "", "Native", "", "", "Wind"),
-		Row("RendererMain", "workbenchTheme:", "", "Native", "", "", "Wind"),
-		// Configuration.
-		Row("RendererMain", "configuration:", "", "Native", "", "", "Wind"),
-		// Telemetry (Microsoft).
-		Row("RendererMain", "telemetry:", "", "Discard", "", "", "Wind"),
-		// Extension gallery.
-		Row("RendererMain", "extensionsGallery:", "", "Native", "", "", "Wind"),
-		Row("RendererMain", "extensionGallery:", "", "Native", "", "", "Wind"),
-		// Product identity.
-		Row("RendererMain", "product:", "", "Native", "", "", "Mountain"),
-	]
+	Vec::new()
 }
