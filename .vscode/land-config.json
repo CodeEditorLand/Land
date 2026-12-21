@@ -1,0 +1,1029 @@
+{
+	/**
+	 * Binary Configuration
+	 * Settings for binary builds and signing.
+	 */
+	"binary": {
+		"identifier_template": "land.editor.binary.{env}.{dependency}.node{version}",
+		"name_template": "{Environment}_{Dependency}_{NodeVersion}_Mountain",
+		"notarize": {
+			"macos": {
+				"apple_id": "",
+				"password_env": "APPLE_ID_PASSWORD",
+				"team_id": ""
+			}
+		},
+		"sign": {
+			"linux": {
+				"gpg_key": "",
+				"gpg_passphrase_env": "GPG_PASSPHRASE"
+			},
+			"macos": {
+				"entitlements": "./Entitlements.plist",
+				"gatekeeper_assess": false,
+				"hardened_runtime": true,
+				"identity": ""
+			},
+			"windows": {
+				"certificate": "",
+				"timestamp_server": "http://timestamp.digicert.com",
+				"tsa_can_only_access_urls": []
+			}
+		},
+		"updater": {
+			"enabled": true,
+			"endpoints": [
+				"https://releases.editor.land/{{target}}/{{arch}}/{{current_version}}"
+			],
+			"pubkey": ""
+		},
+		"version_format": "semver"
+	},
+	/**
+	 * Build command templates.
+	 * These are pre-configured command sequences that can be referenced by profiles.
+	 */
+	"build_commands": {
+		"debug": "pnpm tauri build --debug",
+		"dev": "pnpm tauri dev",
+		"oxc-bundle": "pnpm tauri build",
+		"production": "pnpm tauri build",
+		"release": "pnpm tauri build",
+		"swc-bundle": "pnpm tauri build"
+	},
+	/**
+	 * CLI Configuration
+	 * Settings for the cargo CLI interface.
+	 */
+	"cli": {
+		"colors": true,
+		"config_file": ".vscode/land-config.json",
+		"default_profile": "debug-mountain",
+		"dry_run_default": false,
+		"log_format": "pretty",
+		"profile_aliases": {
+			"d": "debug",
+			"de": "debug-electron",
+			"dm": "debug-mountain",
+			"p": "production",
+			"r": "release",
+			"w": "web-browser"
+		},
+		"progress": true
+	},
+	/**
+	 * Environment variable prefixes for each crate/package.
+	 * Used to namespace environment variables and avoid conflicts.
+	 */
+	"env_prefixes": {
+		"air": "AIR_",
+		"cocoon": "MOUNTAIN_",
+		"grove": "VSCODE_",
+		"maintain": "LAND_"
+	},
+	/**
+	 * Environment Variable Inventory
+	 * Complete list of all environment variables used across the build system.
+	 * This serves as the single source of truth for environment variable management.
+	 */
+	"environment_variables": {
+		/**
+		 * Android Configuration
+		 * Android SDK and NDK settings.
+		 */
+		"android": {
+			"ANDROID_HOME": {
+				"config_path": "android.sdk_home",
+				"description": "Android SDK home directory",
+				"type": "string"
+			},
+			"ANDROID_NDK": {
+				"config_path": "android.ndk_path",
+				"description": "Android NDK path",
+				"type": "string"
+			},
+			"ANDROID_NDK_ROOT": {
+				"config_path": "android.ndk_root",
+				"description": "Android NDK root directory",
+				"type": "string"
+			},
+			"ANDROID_STANDALONE_TOOLCHAIN": {
+				"config_path": "android.toolchain",
+				"description": "Standalone toolchain path",
+				"type": "string"
+			},
+			"JAVA_HOME": {
+				"config_path": "android.java_home",
+				"description": "Java home directory",
+				"type": "string"
+			},
+			"NDK_HOME": {
+				"config_path": "android.ndk_home",
+				"description": "NDK home directory",
+				"type": "string"
+			}
+		},
+		/**
+		 * API Configuration
+		 * External API settings.
+		 */
+		"api": {
+			"API_KEY": {
+				"config_path": "api.key",
+				"description": "API key",
+				"sensitive": true,
+				"type": "string"
+			},
+			"API_PRIVATE_KEYS_DIR": {
+				"config_path": "api.private_keys_dir",
+				"description": "Private keys directory",
+				"type": "string"
+			},
+			"API_URL": {
+				"config_path": "api.url",
+				"description": "API endpoint URL",
+				"type": "string"
+			},
+			"MAX": {
+				"config_path": "api.max_tokens",
+				"description": "Max tokens",
+				"type": "string"
+			},
+			"MODEL": {
+				"config_path": "api.model",
+				"description": "AI model name",
+				"type": "string"
+			},
+			"STREAM": {
+				"config_path": "api.stream",
+				"description": "Streaming enabled",
+				"type": "string"
+			},
+			"TEMPERATURE": {
+				"config_path": "api.temperature",
+				"description": "AI temperature setting",
+				"type": "string"
+			},
+			"TOP_P": {
+				"config_path": "api.top_p",
+				"description": "AI top P setting",
+				"type": "string"
+			}
+		},
+		/**
+		 * Apple Signing Configuration
+		 * Apple developer account and signing settings.
+		 */
+		"apple": {
+			"APPLE_API_ISSUER": {
+				"config_path": "apple.api_issuer",
+				"description": "Apple API issuer ID",
+				"sensitive": true,
+				"type": "string"
+			},
+			"APPLE_API_KEY": {
+				"config_path": "apple.api_key",
+				"description": "Apple API key",
+				"sensitive": true,
+				"type": "string"
+			},
+			"APPLE_API_KEY_PATH": {
+				"config_path": "apple.api_key_path",
+				"description": "Path to API key file",
+				"type": "string"
+			},
+			"APPLE_CERTIFICATE": {
+				"config_path": "apple.certificate",
+				"description": "Base64 encoded certificate",
+				"sensitive": true,
+				"type": "string"
+			},
+			"APPLE_CERTIFICATE_PASSWORD": {
+				"config_path": "apple.certificate_password",
+				"description": "Certificate password",
+				"sensitive": true,
+				"type": "string"
+			},
+			"APPLE_DEVELOPMENT_TEAM": {
+				"config_path": "apple.development_team",
+				"description": "Development team ID",
+				"type": "string"
+			},
+			"APPLE_ID": {
+				"config_path": "apple.id",
+				"description": "Apple ID email",
+				"sensitive": true,
+				"type": "string"
+			},
+			"APPLE_PASSWORD": {
+				"config_path": "apple.password",
+				"description": "Apple ID app-specific password",
+				"sensitive": true,
+				"type": "string"
+			},
+			"APPLE_PROVIDER_SHORT_NAME": {
+				"config_path": "apple.provider_short_name",
+				"description": "Provider short name",
+				"type": "string"
+			},
+			"APPLE_SIGNING_IDENTITY": {
+				"config_path": "apple.signing_identity",
+				"description": "Signing identity",
+				"type": "string"
+			},
+			"APPLE_TEAM_ID": {
+				"config_path": "apple.team_id",
+				"description": "Team ID",
+				"type": "string"
+			}
+		},
+		/**
+		 * Build Configuration
+		 * String values for build configuration.
+		 */
+		"build_config": {
+			"Dependency": {
+				"config_path": "dependency.source",
+				"default": "Microsoft/VSCode",
+				"description": "Dependency source (org/repo format)",
+				"type": "string",
+				"values": [
+					"Microsoft/VSCode",
+					"tauri-apps/tauri",
+					"CodeEditorLand/Editor"
+				]
+			},
+			"Level": {
+				"config_path": "build.log_level",
+				"default": "silent",
+				"description": "Build output log level",
+				"type": "string",
+				"values": ["silent", "info", "debug", "trace"]
+			}
+		},
+		/**
+		 * Build Flags
+		 * Boolean flags that control build behavior.
+		 */
+		"build_flags": {
+			"Browser": {
+				"config_path": "workbench.type.browser",
+				"description": "Enable Browser workbench build",
+				"type": "boolean",
+				"values": ["true", "false"]
+			},
+			"BrowserProxy": {
+				"config_path": "workbench.type.browser_proxy",
+				"description": "Enable Browser workbench with Mountain proxy",
+				"type": "boolean",
+				"values": ["true", "false"]
+			},
+			"Bundle": {
+				"config_path": "build.bundle",
+				"description": "Enable bundling of distribution packages",
+				"type": "boolean",
+				"values": ["true", "false"]
+			},
+			"Clean": {
+				"config_path": "build.clean",
+				"description": "Perform clean build (remove artifacts)",
+				"type": "boolean",
+				"values": ["true", "false"]
+			},
+			"Compile": {
+				"config_path": "build.compile",
+				"description": "Enable compilation step",
+				"type": "boolean",
+				"values": ["true", "false"]
+			},
+			"Debug": {
+				"config_path": "build.debug",
+				"description": "Enable debug build mode",
+				"type": "boolean",
+				"values": ["true", "false"]
+			},
+			"Electron": {
+				"config_path": "workbench.type.electron",
+				"description": "Enable Electron workbench build",
+				"type": "boolean",
+				"values": ["true", "false"]
+			},
+			"Mountain": {
+				"config_path": "workbench.type.mountain",
+				"description": "Enable Mountain workbench build (RECOMMENDED)",
+				"type": "boolean",
+				"values": ["true", "false"]
+			},
+			"Wind": {
+				"config_path": "workbench.type.wind",
+				"description": "Enable Wind workbench build",
+				"type": "boolean",
+				"values": ["true", "false"]
+			}
+		},
+		/**
+		 * CI/CD Configuration
+		 * Continuous integration settings.
+		 */
+		"ci": {
+			"CI": {
+				"config_path": "ci.enabled",
+				"description": "CI environment flag",
+				"type": "string",
+				"values": ["true", "false"]
+			},
+			"CMAKE": {
+				"config_path": "ci.cmake",
+				"description": "CMake configuration",
+				"type": "string"
+			},
+			"OUT_DIR": {
+				"config_path": "ci.out_dir",
+				"description": "Output directory",
+				"type": "string"
+			}
+		},
+		/**
+		 * Mountain/Cocoon Configuration
+		 * Mountain binary and service settings.
+		 */
+		"mountain": {
+			"MOUNTAIN_BUNDLE_ID_PREFIX": {
+				"config_path": "mountain.bundle_prefix",
+				"default": "land.editor.binary",
+				"description": "Bundle identifier prefix",
+				"type": "string"
+			},
+			"MOUNTAIN_CONNECTION_TIMEOUT": {
+				"config_path": "mountain.connection_timeout",
+				"default": "30000",
+				"description": "Connection timeout in milliseconds",
+				"type": "string"
+			},
+			"MOUNTAIN_DIR": {
+				"config_path": "mountain.directory",
+				"default": "Element/Mountain",
+				"description": "Mountain project directory",
+				"type": "string"
+			},
+			"MOUNTAIN_ENABLE_TLS": {
+				"config_path": "mountain.enable_tls",
+				"default": "false",
+				"description": "Enable TLS for gRPC",
+				"type": "string"
+			},
+			"MOUNTAIN_HEALTH_CHECK_PERIOD": {
+				"config_path": "mountain.health_check_period",
+				"default": "30000",
+				"description": "Health check period in milliseconds",
+				"type": "string"
+			},
+			"MOUNTAIN_HOST": {
+				"config_path": "mountain.host",
+				"default": "localhost",
+				"description": "Mountain gRPC host",
+				"type": "string"
+			},
+			"MOUNTAIN_MAX_RETRIES": {
+				"config_path": "mountain.max_retries",
+				"default": "3",
+				"description": "Maximum connection retries",
+				"type": "string"
+			},
+			"MOUNTAIN_ORIGINAL_BASE_NAME": {
+				"config_path": "mountain.base_name",
+				"default": "Mountain",
+				"description": "Mountain base name for product naming",
+				"type": "string"
+			},
+			"MOUNTAIN_PORT": {
+				"config_path": "mountain.port",
+				"default": "50051",
+				"description": "Mountain gRPC port",
+				"type": "string"
+			}
+		},
+		/**
+		 * Node.js Configuration
+		 * Node.js runtime settings.
+		 */
+		"node": {
+			"NODE_ENV": {
+				"config_path": "node.environment",
+				"default": "development",
+				"description": "Node.js environment",
+				"type": "string",
+				"values": ["development", "production", "test"]
+			},
+			"NODE_OPTIONS": {
+				"config_path": "node.options",
+				"default": "--max-old-space-size=16384",
+				"description": "Node.js CLI options",
+				"type": "string"
+			},
+			"NODE_VERSION": {
+				"config_path": "node.version",
+				"default": "22",
+				"description": "Node.js version for sidecar bundling",
+				"type": "string",
+				"values": ["22", "20", "18"]
+			}
+		},
+		/**
+		 * Other Configuration
+		 * Miscellaneous environment variables.
+		 */
+		"other": {
+			"AIR_LOG_DIR": {
+				"config_path": "other.air_log_dir",
+				"description": "AIR log directory",
+				"type": "string"
+			},
+			"AIR_LOG_FILE": {
+				"config_path": "other.air_log_file",
+				"description": "AIR log file path",
+				"type": "string"
+			},
+			"AIR_LOG_JSON": {
+				"config_path": "other.air_log_json",
+				"description": "AIR JSON logging",
+				"type": "string"
+			},
+			"JAEGER_VERSION": {
+				"config_path": "other.jaeger_version",
+				"description": "Jaeger version",
+				"type": "string"
+			},
+			"VITE_CJS_TRACE": {
+				"config_path": "other.vite_cjs_trace",
+				"description": "Vite CJS trace",
+				"type": "string"
+			},
+			"VSCODE_APP_ROOT": {
+				"config_path": "other.vscode_app_root",
+				"description": "VSCode app root",
+				"type": "string"
+			}
+		},
+		/**
+		 * Rust Configuration
+		 * Rust runtime settings.
+		 */
+		"rust": {
+			"MACOSX_DEPLOYMENT_TARGET": {
+				"config_path": "rust.macos_deployment_target",
+				"default": "10.13",
+				"description": "macOS deployment target version",
+				"type": "string"
+			},
+			"RUST_BACKTRACE": {
+				"config_path": "rust.backtrace",
+				"default": "0",
+				"description": "Rust backtrace mode",
+				"type": "string",
+				"values": ["0", "1", "full"]
+			},
+			"RUST_LOG": {
+				"config_path": "rust.log_level",
+				"default": "info",
+				"description": "Rust logging level",
+				"type": "string",
+				"values": ["error", "warn", "info", "debug", "trace"]
+			}
+		},
+		/**
+		 * Tauri Configuration
+		 * Tauri-specific environment variables.
+		 */
+		"tauri": {
+			"TAURI_ANDROID_PROJECT_PATH": {
+				"config_path": "tauri.android_project_path",
+				"description": "Android project path",
+				"type": "string"
+			},
+			"TAURI_BUNDLER_WIX_FIPS_COMPLIANT": {
+				"config_path": "tauri.wix_fips_compliant",
+				"description": "WiX FIPS compliance",
+				"type": "string"
+			},
+			"TAURI_CLI_CONFIG_DEPTH": {
+				"config_path": "tauri.config_depth",
+				"description": "Config search depth",
+				"type": "string"
+			},
+			"TAURI_CLI_NO_DEV_SERVER_WAIT": {
+				"config_path": "tauri.no_dev_server_wait",
+				"description": "Skip dev server wait",
+				"type": "string"
+			},
+			"TAURI_CLI_PORT": {
+				"config_path": "tauri.cli_port",
+				"default": "3000",
+				"description": "Tauri CLI port",
+				"type": "string"
+			},
+			"TAURI_CLI_WATCHER_IGNORE_FILENAME": {
+				"config_path": "tauri.watcher_ignore_file",
+				"description": "Watcher ignore filename",
+				"type": "string"
+			},
+			"TAURI_DEV_HOST": {
+				"config_path": "tauri.dev_host",
+				"description": "Development server host",
+				"type": "string"
+			},
+			"TAURI_DEV_ROOT_CERTIFICATE_PATH": {
+				"config_path": "tauri.dev_cert_path",
+				"description": "Root certificate path for dev server",
+				"type": "string"
+			},
+			"TAURI_ENV_ARCH": {
+				"config_path": "tauri.arch",
+				"description": "Target architecture",
+				"type": "string",
+				"values": ["x86_64", "aarch64", "arm"]
+			},
+			"TAURI_ENV_DEBUG": {
+				"config_path": "tauri.debug",
+				"description": "Tauri debug mode",
+				"type": "string",
+				"values": ["true", "false"]
+			},
+			"TAURI_ENV_FAMILY": {
+				"config_path": "tauri.family",
+				"description": "OS family",
+				"type": "string",
+				"values": ["unix", "windows"]
+			},
+			"TAURI_ENV_PLATFORM": {
+				"config_path": "tauri.platform",
+				"description": "Target platform",
+				"type": "string",
+				"values": ["darwin", "linux", "win32", "android", "ios"]
+			},
+			"TAURI_ENV_PLATFORM_VERSION": {
+				"config_path": "tauri.platform_version",
+				"description": "Platform version",
+				"type": "string"
+			},
+			"TAURI_ENV_TARGET_TRIPLE": {
+				"config_path": "tauri.target_triple",
+				"description": "Target triple (e.g., x86_64-apple-darwin)",
+				"type": "string"
+			},
+			"TAURI_IOS_PROJECT_PATH": {
+				"config_path": "tauri.ios_project_path",
+				"description": "iOS project path",
+				"type": "string"
+			},
+			"TAURI_LINUX_AYATANA_APPINDICATOR": {
+				"config_path": "tauri.linux_appindicator",
+				"description": "Linux Ayatana appindicator support",
+				"type": "string"
+			},
+			"TAURI_SIGNING_PRIVATE_KEY": {
+				"config_path": "tauri.signing.private_key",
+				"description": "Tauri signing private key",
+				"sensitive": true,
+				"type": "string"
+			},
+			"TAURI_SIGNING_PRIVATE_KEY_PASSWORD": {
+				"config_path": "tauri.signing.key_password",
+				"description": "Signing key password",
+				"sensitive": true,
+				"type": "string"
+			},
+			"TAURI_SIGNING_RPM_KEY": {
+				"config_path": "tauri.signing.rpm_key",
+				"description": "RPM signing key",
+				"sensitive": true,
+				"type": "string"
+			},
+			"TAURI_SIGNING_RPM_KEY_PASSPHRASE": {
+				"config_path": "tauri.signing.rpm_passphrase",
+				"description": "RPM key passphrase",
+				"sensitive": true,
+				"type": "string"
+			},
+			"TAURI_SKIP_SIDECAR_SIGNATURE_CHECK": {
+				"config_path": "tauri.skip_signature_check",
+				"description": "Skip sidecar signature check",
+				"type": "string"
+			},
+			"TAURI_WEBVIEW_AUTOMATION": {
+				"config_path": "tauri.webview_automation",
+				"description": "Webview automation enabled",
+				"type": "string"
+			},
+			"TAURI_WINDOWS_SIGNTOOL_PATH": {
+				"config_path": "tauri.windows_signtool_path",
+				"description": "Windows signtool path",
+				"type": "string"
+			}
+		}
+	},
+	/**
+	 * Feature Flags
+	 * Global feature toggles that can be enabled/disabled per profile.
+	 */
+	"features": {
+		"debugger_integration": {
+			"default": true,
+			"depends_on": ["language_servers"],
+			"description": "Enable debugger integration"
+		},
+		"electron_polyfills": {
+			"default": false,
+			"depends_on": [],
+			"description": "Enable Electron API polyfills"
+		},
+		"extension_host": {
+			"default": true,
+			"depends_on": [],
+			"description": "Enable extension host support"
+		},
+		"integrated_terminal": {
+			"default": true,
+			"depends_on": ["wind_services"],
+			"description": "Enable integrated terminal"
+		},
+		"language_servers": {
+			"default": true,
+			"depends_on": [],
+			"description": "Enable language server support"
+		},
+		"mountain_providers": {
+			"default": true,
+			"depends_on": ["wind_services"],
+			"description": "Enable Mountain provider integration"
+		},
+		"remote_development": {
+			"default": false,
+			"depends_on": [],
+			"description": "Enable remote development support"
+		},
+		"source_control": {
+			"default": true,
+			"depends_on": [],
+			"description": "Enable source control integration"
+		},
+		"tauri_ipc": {
+			"default": true,
+			"depends_on": [],
+			"description": "Enable Tauri IPC communication"
+		},
+		"vscode_protocols": {
+			"default": true,
+			"depends_on": [],
+			"description": "Enable VSCode protocol handlers"
+		},
+		"webview_panels": {
+			"default": true,
+			"depends_on": [],
+			"description": "Enable webview panel support"
+		},
+		"wind_services": {
+			"default": true,
+			"depends_on": [],
+			"description": "Enable Wind service integration"
+		}
+	},
+	/**
+	 * Configuration profiles for different build scenarios.
+	 * Each profile contains static environment variables and optional Rhai script references.
+	 */
+	"profiles": {
+		/**
+		 * Bundler Preparation Profile
+		 * Sets up environment for SWC or OXC bundler integration
+		 */
+		"bundler-preparation": {
+			"description": "Prepares build system for SWC/OXC bundler integration",
+			"env": {
+				"BUNDLER_TYPE": "swc",
+				"SWC_MINIFY": "false",
+				"SWC_MODULE": "esnext",
+				"SWC_SOURCE_MAPS": "true",
+				"SWC_TARGET": "esnext",
+				"SWC_TREE_SHAKING": "true"
+			},
+			"rhai_script": "scripts/bundler/bundler-preparation.rhai",
+			"workbench": "Browser"
+		},
+		/**
+		 * Debug build profile
+		 * Optimized for development with verbose logging and source maps
+		 */
+		"debug": {
+			"description": "Debug build profile with full logging and development features",
+			"env": {
+				"AIR_LOG_FILE": "",
+				"AIR_LOG_JSON": "false",
+				"Browser": "true",
+				"Bundle": "true",
+				"Clean": "true",
+				"Compile": "false",
+				"Debug": "true",
+				"Dependency": "Microsoft/VSCode",
+				"Level": "silent",
+				"NODE_ENV": "development",
+				"NODE_OPTIONS": "--max-old-space-size=16384",
+				"NODE_VERSION": "22",
+				"RUST_LOG": "debug"
+			},
+			"features": {
+				"electron_polyfills": false,
+				"mountain_providers": false,
+				"tauri_ipc": true,
+				"wind_services": false
+			},
+			"rhai_script": "scripts/profiles/debug-profile.rhai",
+			"workbench": "Browser"
+		},
+		/**
+		 * Debug Electron Profile
+		 * Debug build with Electron workbench for maximum compatibility testing
+		 */
+		"debug-electron": {
+			"description": "Debug build with Electron workbench for full API testing",
+			"env": {
+				"Bundle": "true",
+				"Clean": "true",
+				"Compile": "false",
+				"Debug": "true",
+				"Dependency": "Microsoft/VSCode",
+				"Electron": "true",
+				"Level": "silent",
+				"NODE_ENV": "development",
+				"NODE_OPTIONS": "--max-old-space-size=16384",
+				"NODE_VERSION": "22",
+				"RUST_LOG": "debug"
+			},
+			"features": {
+				"electron_polyfills": true,
+				"mountain_providers": false,
+				"tauri_ipc": true,
+				"wind_services": true
+			},
+			"rhai_script": "scripts/profiles/debug-electron-profile.rhai",
+			"workbench": "Electron"
+		},
+		/**
+		 * Debug Mountain Profile (RECOMMENDED)
+		 * Debug build with Mountain workbench - recommended for Tauri development
+		 */
+		"debug-mountain": {
+			"description": "Debug build with Mountain workbench (RECOMMENDED for Tauri)",
+			"env": {
+				"Bundle": "true",
+				"Clean": "true",
+				"Compile": "false",
+				"Debug": "true",
+				"Dependency": "Microsoft/VSCode",
+				"Level": "silent",
+				"Mountain": "true",
+				"NODE_ENV": "development",
+				"NODE_OPTIONS": "--max-old-space-size=16384",
+				"NODE_VERSION": "22",
+				"RUST_LOG": "debug"
+			},
+			"features": {
+				"electron_polyfills": true,
+				"mountain_providers": true,
+				"tauri_ipc": true,
+				"wind_services": true
+			},
+			"rhai_script": "scripts/profiles/debug-mountain-profile.rhai",
+			"workbench": "Mountain"
+		},
+		/**
+		 * OXC Bundle Profile
+		 * Uses OXC (next-generation toolchain by Boshen) for bundling
+		 */
+		"oxc-bundle": {
+			"description": "OXC bundler for next-generation JavaScript toolchain",
+			"env": {
+				"BUNDLER_TYPE": "oxc",
+				"NODE_ENV": "production",
+				"OXC_MINIFY": "true",
+				"OXC_MODULE": "esmodule",
+				"OXC_SOURCE_MAPS": "true",
+				"OXC_TARGET": "es2022",
+				"OXC_TREE_SHAKING": "true",
+				"RUST_LOG": "info"
+			},
+			"rhai_script": "scripts/bundler/oxc-bundle.rhai",
+			"workbench": "Mountain"
+		},
+		/**
+		 * Production build profile
+		 * Optimized for release with minimal logging
+		 */
+		"production": {
+			"description": "Production build profile optimized for release deployment",
+			"env": {
+				"AIR_LOG_JSON": "false",
+				"Bundle": "true",
+				"Clean": "true",
+				"Compile": "true",
+				"Debug": "false",
+				"Dependency": "Microsoft/VSCode",
+				"Mountain": "true",
+				"NODE_ENV": "production",
+				"NODE_OPTIONS": "--max-old-space-size=8192",
+				"NODE_VERSION": "22",
+				"RUST_LOG": "info"
+			},
+			"features": {
+				"electron_polyfills": true,
+				"mountain_providers": true,
+				"tauri_ipc": true,
+				"wind_services": true
+			},
+			"rhai_script": "scripts/profiles/production-profile.rhai",
+			"workbench": "Mountain"
+		},
+		/**
+		 * Release build profile
+		 * Complete release with all packaging steps
+		 */
+		"release": {
+			"description": "Release build profile with complete packaging and signing",
+			"env": {
+				"AIR_LOG_JSON": "false",
+				"Bundle": "true",
+				"Clean": "true",
+				"Compile": "true",
+				"Debug": "false",
+				"Dependency": "Microsoft/VSCode",
+				"Mountain": "true",
+				"NODE_ENV": "production",
+				"NODE_OPTIONS": "--max-old-space-size=8192",
+				"NODE_VERSION": "22",
+				"RUST_LOG": "warn"
+			},
+			"features": {
+				"electron_polyfills": true,
+				"mountain_providers": true,
+				"tauri_ipc": true,
+				"wind_services": true
+			},
+			"rhai_script": "scripts/profiles/release-profile.rhai",
+			"workbench": "Mountain"
+		},
+		/**
+		 * SWC Bundle Profile
+		 * Uses SWC (Speedy Web Compiler) for high-performance bundling
+		 */
+		"swc-bundle": {
+			"description": "SWC bundler for ultra-fast compilation and bundling",
+			"env": {
+				"BUNDLER_TYPE": "swc",
+				"NODE_ENV": "production",
+				"RUST_LOG": "info",
+				"SWC_MINIFY": "true",
+				"SWC_MODULE": "esnext",
+				"SWC_SOURCE_MAPS": "true",
+				"SWC_TARGET": "es2022",
+				"SWC_TREE_SHAKING": "true"
+			},
+			"rhai_script": "scripts/bundler/swc-bundle.rhai",
+			"workbench": "Mountain"
+		},
+		/**
+		 * Web Browser Profile
+		 * For web-only deployment without Tauri
+		 */
+		"web-browser": {
+			"description": "Web browser deployment profile without Tauri dependencies",
+			"env": {
+				"Browser": "true",
+				"Bundle": "true",
+				"Clean": "true",
+				"Compile": "true",
+				"Debug": "false",
+				"Dependency": "Microsoft/VSCode",
+				"NODE_ENV": "production",
+				"NODE_VERSION": "22",
+				"RUST_LOG": "warn"
+			},
+			"features": {
+				"electron_polyfills": false,
+				"mountain_providers": false,
+				"tauri_ipc": false,
+				"wind_services": false
+			},
+			"rhai_script": "scripts/profiles/web-browser-profile.rhai",
+			"workbench": "Browser"
+		}
+	},
+	/**
+	 * Default template values used across all profiles.
+	 * These serve as base values that can be overridden by profile-specific env vars.
+	 */
+	"templates": {
+		"env": {
+			"AIR_LOG_DIR": "",
+			"MOUNTAIN_BUNDLE_ID_PREFIX": "land.editor.binary",
+			"MOUNTAIN_CONNECTION_TIMEOUT": "30000",
+			"MOUNTAIN_DIR": "Element/Mountain",
+			"MOUNTAIN_ENABLE_TLS": "false",
+			"MOUNTAIN_HEALTH_CHECK_PERIOD": "30000",
+			"MOUNTAIN_HOST": "localhost",
+			"MOUNTAIN_MAX_RETRIES": "3",
+			"MOUNTAIN_ORIGINAL_BASE_NAME": "Mountain",
+			"MOUNTAIN_PORT": "50051",
+			"VSCODE_APP_ROOT": ""
+		}
+	},
+	/**
+	 * Land Configuration - Single Source of Truth
+	 *
+	 * This file serves as the central configuration for the entire monorepo:
+	 * - Build process configuration
+	 * - Environment variable management
+	 * - Profile-based settings
+	 * - Dynamic Rhai script integration
+	 * - Workbench configuration
+	 * - Feature flags
+	 * - Binary configuration
+	 *
+	 * Supported features:
+	 * - Comments (lines starting with // or /**\/ blocks)
+	 * - Trailing commas
+	 * - Multiple configuration profiles
+	 * - Template-based default values
+	 * - Environment variable prefixes per crate
+	 *
+	 * Version history:
+	 * v1.2.0 - Added comprehensive environment variable inventory and CLI configuration
+	 * v1.1.0 - Added workbench, features, and binary configuration
+	 * v1.0.0 - Initial configuration structure
+	 */
+	"version": "1.2.0",
+	/**
+	 * Workbench Configuration
+	 * Defines available workbenches and their feature sets.
+	 */
+	"workbench": {
+		"available": ["Browser", "Mountain", "Electron", "BrowserProxy"],
+		"default": "Browser",
+		"features": {
+			"Browser": {
+				"complexity": "Low",
+				"coverage": "70-80%",
+				"description": "Standard web-based VSCode workbench",
+				"electron_apis": false,
+				"mountain_providers": false,
+				"polyfills": false,
+				"recommended_for": [
+					"Web deployment",
+					"Quick testing",
+					"Minimal setup"
+				],
+				"wind_services": false
+			},
+			"BrowserProxy": {
+				"complexity": "Medium",
+				"coverage": "70-80%",
+				"description": "Browser workbench with Mountain services proxy",
+				"electron_apis": false,
+				"mountain_providers": true,
+				"polyfills": false,
+				"recommended_for": [
+					"Proxy-based deployment",
+					"Service delegation"
+				],
+				"wind_services": false
+			},
+			"Electron": {
+				"complexity": "High",
+				"coverage": "95%+",
+				"description": "Full Electron workbench with complete polyfills",
+				"electron_apis": true,
+				"mountain_providers": false,
+				"polyfills": true,
+				"recommended_for": [
+					"Maximum VSCode compatibility",
+					"Extension support"
+				],
+				"wind_services": true
+			},
+			"Mountain": {
+				"complexity": "Medium",
+				"coverage": "80-90%",
+				"description": "Browser workbench with direct Mountain providers (RECOMMENDED)",
+				"electron_apis": false,
+				"mountain_providers": true,
+				"polyfills": true,
+				"recommended": true,
+				"recommended_for": [
+					"Tauri desktop",
+					"Production use",
+					"Maximum compatibility"
+				],
+				"wind_services": true
+			}
+		}
+	}
+}
