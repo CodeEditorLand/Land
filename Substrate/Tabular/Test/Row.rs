@@ -58,10 +58,10 @@ fn Scratch(Name:&str) -> std::path::PathBuf {
 fn Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table() {
 	let At = Scratch("bytes");
 
-	let Db = Open::Write(&At).expect("create store");
+	let DB = Open::Write(&At).expect("create store");
 
 	{
-		let Write = Db.begin_write().expect("begin write");
+		let Write = DB.begin_write().expect("begin write");
 
 		{
 			let mut Source =
@@ -77,11 +77,11 @@ fn Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table() {
 		Write.commit().expect("commit");
 	}
 
-	drop(Db);
+	drop(DB);
 
-	let Db = Open::Read(&At).expect("open read-only");
+	let DB = Open::Read(&At).expect("open read-only");
 
-	let Read = Db.begin_read().expect("begin read");
+	let Read = DB.begin_read().expect("begin read");
 
 	let Rows = Row::Bytes(&Read, Table::Source).expect("read rows");
 
@@ -106,10 +106,10 @@ fn Bytes_Refuses_A_Table_Open_Type_Mismatch() {
 	const Odd:redb::TableDefinition<'static, &'static str, u64> =
 		redb::TableDefinition::new("Metadata");
 
-	let Db = Open::Write(&At).expect("create store");
+	let DB = Open::Write(&At).expect("create store");
 
 	{
-		let Write = Db.begin_write().expect("begin write");
+		let Write = DB.begin_write().expect("begin write");
 
 		{
 			let mut Table = Write.open_table(Odd).expect("open odd table");
@@ -120,11 +120,11 @@ fn Bytes_Refuses_A_Table_Open_Type_Mismatch() {
 		Write.commit().expect("commit");
 	}
 
-	drop(Db);
+	drop(DB);
 
-	let Db = Open::Read(&At).expect("open read-only");
+	let DB = Open::Read(&At).expect("open read-only");
 
-	let Read = Db.begin_read().expect("begin read");
+	let Read = DB.begin_read().expect("begin read");
 
 	let Fault = Row::Bytes(&Read, Table::Metadata).expect_err("type mismatch");
 
@@ -195,7 +195,7 @@ fn Parse_Propagates_The_Caller_Fault_Text() {
 
 #[derive(Serialize)]
 struct Item {
-	Id:String,
+	ID:String,
 
 	N:u32,
 }
@@ -203,20 +203,20 @@ struct Item {
 #[test]
 fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
 	let First = vec![
-		Item { Id:String::from("b"), N:2 },
-		Item { Id:String::from("a"), N:1 },
+		Item { ID:String::from("b"), N:2 },
+		Item { ID:String::from("a"), N:1 },
 	];
 
 	let Second = vec![
-		Item { Id:String::from("a"), N:1 },
-		Item { Id:String::from("b"), N:2 },
+		Item { ID:String::from("a"), N:1 },
+		Item { ID:String::from("b"), N:2 },
 	];
 
 	let One =
-		Row::Digest(&First, |Each| Each.Id.clone()).expect("digest first");
+		Row::Digest(&First, |Each| Each.ID.clone()).expect("digest first");
 
 	let Two =
-		Row::Digest(&Second, |Each| Each.Id.clone()).expect("digest second");
+		Row::Digest(&Second, |Each| Each.ID.clone()).expect("digest second");
 
 	assert_eq!(One, Two);
 
@@ -235,12 +235,12 @@ fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
 	assert_eq!(One, Kernel::Identity::Digest_Rows(Pairs));
 
 	let Changed = vec![
-		Item { Id:String::from("b"), N:2 },
-		Item { Id:String::from("a"), N:9 },
+		Item { ID:String::from("b"), N:2 },
+		Item { ID:String::from("a"), N:9 },
 	];
 
 	let Other =
-		Row::Digest(&Changed, |Each| Each.Id.clone()).expect("digest changed");
+		Row::Digest(&Changed, |Each| Each.ID.clone()).expect("digest changed");
 
 	assert_ne!(One, Other);
 }

@@ -58,7 +58,7 @@ fn The_Default_Providers_And_Transitions_Validate() {
 		assert!(
 			Provider::Validate(Path::new(""), Each).is_ok(),
 			"provider `{}` validates",
-			Each.Id
+			Each.ID
 		);
 	}
 
@@ -70,7 +70,7 @@ fn The_Default_Providers_And_Transitions_Validate() {
 		assert!(
 			Transition::Validate(Path::new(""), Each).is_ok(),
 			"transition `{}` validates",
-			Each.Id
+			Each.ID
 		);
 	}
 }

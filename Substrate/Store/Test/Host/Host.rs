@@ -48,11 +48,11 @@ mod Support;
 use Support::Fixture;
 
 /// One host row.
-fn Host(Id:&str, Root:&str, FrontendDist:&str) -> Store::Host::Type {
+fn Host(ID:&str, Root:&str, FrontendDist:&str) -> Store::Host::Type {
 	Store::Host::Type {
 		FrontendDist:String::from(FrontendDist),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Root:String::from(Root),
 	}
@@ -88,21 +88,21 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 
 	assert!(
 		Hosts.iter().any(|Each| {
-			Each.Id == "Tauri" && Each.FrontendDist.starts_with("http://")
+			Each.ID == "Tauri" && Each.FrontendDist.starts_with("http://")
 		}),
 		"the disk Tauri host loads a URL and embeds no frontend"
 	);
 
 	assert!(
 		Hosts.iter().any(|Each| {
-			Each.Id == "Tauri-Embed" && Each.FrontendDist == "../Sky/Target"
+			Each.ID == "Tauri-Embed" && Each.FrontendDist == "../Sky/Target"
 		}),
 		"the embedded Tauri host names its frontend directory"
 	);
 
 	assert!(
 		Hosts.iter().any(|Each| {
-			Each.Id == "Tauri-Server"
+			Each.ID == "Tauri-Server"
 				&& Each.FrontendDist.starts_with("http://")
 		}),
 		"the server Tauri host loads a URL and embeds no frontend"
@@ -114,9 +114,9 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 
 	for One in &Hosts {
 		assert!(
-			Entries.iter().any(|Each| Each.Host == One.Id),
+			Entries.iter().any(|Each| Each.Host == One.ID),
 			"host `{}` has an entry",
-			One.Id
+			One.ID
 		);
 	}
 

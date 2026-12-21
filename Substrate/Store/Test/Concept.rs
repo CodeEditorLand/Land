@@ -65,7 +65,7 @@ fn the_default_concepts_are_organised_and_sealed() {
 
 	assert_eq!(Schedule.len(), 1);
 
-	assert_eq!(Schedule[0].Id, "Schedule");
+	assert_eq!(Schedule[0].ID, "Schedule");
 
 	let Digest = Concept::Set_Digest(&All);
 

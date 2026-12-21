@@ -40,7 +40,7 @@ built upon.
 | `Air`      | Binary         | 2024    | tokio, tonic, reqwest, `Common`, `Mist`              | Background daemon (updates, indexing, crypto)                                                      |
 | `Rest`     | Binary+Library | 2024    | oxc_allocator, oxc_parser, oxc_transformer, `Common` | `OXC`-based `TypeScript` compiler                                                                  |
 | `SideCar`  | Library        | 2024    | tokio, reqwest, zip, `Common`, `Mist`                | Vendored `Node.js` binary manager                                                                  |
-| `Grove`    | Library+Binary | 2024    | `Common`, wasmtime, tonic, clap                      | Wasm sandbox for WASM-compiled extensions                                                          |
+| `Grove`    | Library+Binary | 2024    | `Common`, wasmtime, tonic, clap                      | WASM sandbox for WASM-compiled extensions                                                          |
 | `Vine`     | Library        | 2024    | tonic-build, prost, prost-types                      | `gRPC` protocol definitions (`Vine.proto`); compiled stubs consumed by `Mountain`, `Cocoon`, `Air` |
 
 ### Dependency Graph 🗺️
@@ -148,7 +148,7 @@ A unified error type covering all failure modes:
 pub enum CommonError {
     NotFound(String),
     PermissionDenied(String),
-    IoError(std::io::Error),
+    IOError(std::io::Error),
     ParseError(String),
     ProtocolError(String),
     Timeout(String),

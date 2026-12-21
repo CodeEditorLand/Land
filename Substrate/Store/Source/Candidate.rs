@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Candidate` rows `{ Id, Subject, Kind, Phase, Score, Why, Evidence, Gate,
+//! - `Candidate` rows `{ ID, Subject, Kind, Phase, Score, Why, Evidence, Gate,
 //!   Status, Tool, Input, Output }` MUST record one proposal; `Status` is
 //!   `Proposed | Admitted | Refused | Retired`.
 //! - The product MUST read only `Admitted`; a proposal without evidence or a
@@ -29,7 +29,7 @@ Family! {
 	Projection: "candidates",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Subject: String,
 
@@ -54,12 +54,12 @@ Family! {
 		Output: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Subject.is_empty()
 
@@ -84,7 +84,7 @@ Family! {
 			return Err(format!(
 				"candidate `{}` has unknown status `{}`",
 
-				Each.Id, Each.Status
+				Each.ID, Each.Status
 			));
 		}
 
@@ -99,7 +99,7 @@ Family! {
 pub fn Propose(
 	Store:&std::path::Path,
 
-	Id:&str,
+	ID:&str,
 
 	Subject:&str,
 
@@ -116,7 +116,7 @@ pub fn Propose(
 
 		Gate:Gate.to_string(),
 
-		Id:Id.to_string(),
+		ID:ID.to_string(),
 
 		Input:String::new(),
 
@@ -139,8 +139,8 @@ pub fn Propose(
 
 	let mut Row = S!(Read(Store) |> Default);
 
-	if Row.iter().any(|Each| Each.Id == One.Id) {
-		return Err(format!("candidate `{Id}` already exists"));
+	if Row.iter().any(|Each| Each.ID == One.ID) {
+		return Err(format!("candidate `{ID}` already exists"));
 	}
 
 	Row.push(One.clone());
@@ -156,7 +156,7 @@ pub fn Propose(
 pub fn Admit(
 	Store:&std::path::Path,
 
-	Id:&str,
+	ID:&str,
 
 	Tool:&str,
 
@@ -173,8 +173,8 @@ pub fn Admit(
 	let mut Row = Read(Store)?;
 
 	let Index =
-		S!(Let_Some(Row.iter().position(|Each| Each.Id == Id), Index, {
-			return Err(format!("candidate `{Id}` is absent"));
+		S!(Let_Some(Row.iter().position(|Each| Each.ID == ID), Index, {
+			return Err(format!("candidate `{ID}` is absent"));
 		}));
 
 	Row[Index].Status = String::from("Admitted");
@@ -197,7 +197,7 @@ pub fn Admit(
 pub fn Transition(
 	Store:&std::path::Path,
 
-	Id:&str,
+	ID:&str,
 
 	Status:&str,
 ) -> Result<Type, String> {
@@ -209,8 +209,8 @@ pub fn Transition(
 	let mut Row = Read(Store)?;
 
 	let Index =
-		S!(Let_Some(Row.iter().position(|Each| Each.Id == Id), Index, {
-			return Err(format!("candidate `{Id}` is absent"));
+		S!(Let_Some(Row.iter().position(|Each| Each.ID == ID), Index, {
+			return Err(format!("candidate `{ID}` is absent"));
 		}));
 
 	Row[Index].Status = Status.to_string();

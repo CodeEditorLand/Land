@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Concept` rows `{ Id, Title, Family, Source, Definition, Status, Digest }`
+//! - `Concept` rows `{ ID, Title, Family, Source, Definition, Status, Digest }`
 //!   MUST record one concept; `Status` is `Adopted`, `Partial` or `Planned`;
-//!   `Digest` is SHA-256 over `Id|Title|Family|Source|Definition|Status`
+//!   `Digest` is SHA-256 over `ID|Title|Family|Source|Definition|Status`
 //!   checked at write; `For_Family` MUST return one family's concepts;
 //!   `Set_Digest` MUST seal the set.
 //! - A concept without id, title, family, source or definition, a status
@@ -32,7 +32,7 @@ Family! {
 
 	Field {
 		/// The concept id (`Reducer`, `Freeze`, ...).
-		Id: String,
+		ID: String,
 
 		/// The human title.
 		Title: String,
@@ -49,16 +49,16 @@ Family! {
 		/// `Adopted` | `Partial` | `Planned`.
 		Status: String,
 
-		/// SHA-256 over `Id|Title|Family|Source|Definition|Status`.
+		/// SHA-256 over `ID|Title|Family|Source|Definition|Status`.
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Title.is_empty()
 
@@ -77,7 +77,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"concept",
 
-			&Each.Id,
+			&Each.ID,
 
 			"status",
 
@@ -89,7 +89,7 @@ Family! {
 		Operational::Seal::Sealed(
 			"concept",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -105,7 +105,7 @@ Family! {
 /// SHA-256 over the concept's identity and definition.
 pub fn Digest_For(Each:&Type) -> String {
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Title,
 		&Each.Family,
 		&Each.Source,
@@ -114,12 +114,12 @@ pub fn Digest_For(Each:&Type) -> String {
 	])
 }
 
-/// The seal of a concept set: SHA-256 over `Id|Digest` lines sorted by `Id`.
+/// The seal of a concept set: SHA-256 over `ID|Digest` lines sorted by `ID`.
 pub fn Set_Digest(Rows:&[Type]) -> String {
-	crate::Family::Set_Digest(Rows, |Each| &Each.Id, |Each| &Each.Digest)
+	crate::Family::Set_Digest(Rows, |Each| &Each.ID, |Each| &Each.Digest)
 }
 
-/// The concepts of one family, ordered by `Id`.
+/// The concepts of one family, ordered by `ID`.
 pub fn For_Family(
 	Store:&std::path::Path,
 
@@ -128,7 +128,7 @@ pub fn For_Family(
 	Ok(crate::Family::Select(
 		Read(Store)?,
 		|Each| Each.Family == Family,
-		|Each| Each.Id.clone(),
+		|Each| Each.ID.clone(),
 	))
 }
 
@@ -157,7 +157,7 @@ pub fn Families_Without_Concept(
 }
 
 /// Fold the family registry into the concept set: every family with no
-/// concept gets one derived from its descriptor (`Id`/`Title`/`Family` = the
+/// concept gets one derived from its descriptor (`ID`/`Title`/`Family` = the
 /// family name, `Source` = `land`, `Definition` = the family message,
 /// `Status` = `Adopted`), sealed with `Digest_For`. Existing concepts win.
 pub fn Fold(Store:&std::path::Path) -> Result<Vec<Type>, String> {
@@ -182,7 +182,7 @@ pub fn Fold(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 			Family:Each.Name.to_string(),
 
-			Id:Each.Name.to_string(),
+			ID:Each.Name.to_string(),
 
 			Source:String::from("land"),
 
@@ -196,7 +196,7 @@ pub fn Fold(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 		Out.push(Row);
 	}
 
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
+	crate::Family::Sort_By(&mut Out, |Each| Each.ID.clone());
 
 	Ok(Out)
 }
@@ -216,7 +216,7 @@ pub fn Seal(Store:&std::path::Path) -> Result<crate::Freeze::Type, String> {
 
 		Digest:String::new(),
 
-		Id:String::from("Build/Concept/concepts/Set"),
+		ID:String::from("Build/Concept/concepts/Set"),
 
 		Key:String::from("Set"),
 
@@ -235,7 +235,7 @@ pub fn Seal(Store:&std::path::Path) -> Result<crate::Freeze::Type, String> {
 }
 
 fn Defaults_Decl() -> Vec<Type> {
-	let Row = |Id:&str,
+	let Row = |ID:&str,
 
 	           Title:&str,
 
@@ -253,7 +253,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Family:Family.to_string(),
 
-			Id:Id.to_string(),
+			ID:ID.to_string(),
 
 			Source:Source.to_string(),
 

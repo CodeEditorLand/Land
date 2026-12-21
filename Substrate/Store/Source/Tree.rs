@@ -30,7 +30,7 @@ Family! {
 	Projection: "trees",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Prefixes: Vec<String>,
 
@@ -59,12 +59,12 @@ Family! {
 		Menus: u64,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Prefixes.is_empty() {
+		if Each.ID.is_empty() || Each.Prefixes.is_empty() {
 			return Err(String::from("a tree needs an id and a prefix"));
 		}
 
@@ -74,7 +74,7 @@ Family! {
 	Message: "every tree names its id, prefixes, element and fact counts",
 }
 
-/// The tree one source module belongs to: `(Id, Prefix, Element)`.
+/// The tree one source module belongs to: `(ID, Prefix, Element)`.
 ///
 /// The convention is VSCode's own layout: `vs/workbench/contrib/<x>`,
 /// `vs/workbench/services/<x>`, `vs/platform/<x>`, `vs/workbench/api`,
@@ -92,10 +92,10 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 			if Parts.len() >= 4 && Parts[2] == "contrib" {
 				let Raw = Parts[3];
 
-				let Id = Raw.trim_end_matches("Contrib").to_string();
+				let ID = Raw.trim_end_matches("Contrib").to_string();
 
 				Some((
-					Id,
+					ID,
 					format!("vs/workbench/contrib/{Raw}"),
 					String::from("Sky"),
 				))
@@ -171,7 +171,7 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 		_ => None,
 	};
 
-	Found.filter(|(Id, Prefix, _)| !Id.is_empty() && !Prefix.ends_with('/'))
+	Found.filter(|(ID, Prefix, _)| !ID.is_empty() && !Prefix.ends_with('/'))
 }
 
 struct Acc {
@@ -240,8 +240,8 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let mut By_ID:BBTreeMap<String, Acc> = BBTreeMap::new();
 
 	let mut Note = |Module:&str, What:&str| {
-		if let Some((Id, Prefix, Element)) = Of(Module) {
-			let Entry = By_ID.entry(Id).or_insert_with(Acc::New);
+		if let Some((ID, Prefix, Element)) = Of(Module) {
+			let Entry = By_ID.entry(ID).or_insert_with(Acc::New);
 
 			Entry.Prefixes.insert(Prefix);
 
@@ -321,7 +321,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	let mut Out:Vec<Type> = Vec::new();
 
-	for (Id, Acc) in By_ID {
+	for (ID, Acc) in By_ID {
 		let mut Element = String::from("Unknown");
 
 		let mut Best = 0u64;
@@ -341,7 +341,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			Element,
 			Events:Acc.Events,
 			ExtensionPoints:Acc.ExtensionPoints,
-			Id,
+			ID,
 			Keybindings:Acc.Keybindings,
 			Menus:Acc.Menus,
 			Prefixes:Acc.Prefixes.into_iter().collect(),

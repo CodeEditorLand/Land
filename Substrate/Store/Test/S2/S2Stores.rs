@@ -52,7 +52,7 @@ fn The_Default_S2_Rows_Validate() {
 		assert!(
 			S2::Shape::Validate(Path::new(""), Each).is_ok(),
 			"shape `{}` validates",
-			Each.Id
+			Each.ID
 		);
 	}
 

@@ -6,7 +6,7 @@
 //!   derive a lifecycle that loops from `settle` back to `resolve` and reaches
 //!   `Retired` on `retire` from every live state; `Procedure/Assembly` MUST
 //!   keep its seven hooks.
-//! - `Step::Write` MUST refuse an empty `Id`, `Profile` or `Procedure` and an
+//! - `Step::Write` MUST refuse an empty `ID`, `Profile` or `Procedure` and an
 //!   unknown or empty `Outcome`, naming the outcome (mechanism: `Result`); a
 //!   valid step MUST round-trip and pass `Step::Consistent`.
 //! - `Procedure::Plan` MUST emit one `Pending` step per non-retire hook with
@@ -61,7 +61,7 @@ fn Step() -> Store::Step::Type {
 
 		Gate:String::from("cargo test -p Store"),
 
-		Id:String::from("Procedure/Export/derive"),
+		ID:String::from("Procedure/Export/derive"),
 
 		Input:String::from("tree"),
 
@@ -79,7 +79,7 @@ fn Step() -> Store::Step::Type {
 fn the_export_port_declares_its_hooks_and_chains_its_lifecycle() {
 	let Port = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Export")
+		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
 	assert_eq!(
@@ -149,7 +149,7 @@ fn the_export_port_declares_its_hooks_and_chains_its_lifecycle() {
 fn the_assembly_port_is_unchanged() {
 	let Port = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Assembly")
+		.find(|Each| Each.ID == "Procedure/Assembly")
 		.expect("the assembly port is still declared");
 
 	assert_eq!(
@@ -190,7 +190,7 @@ fn an_export_step_refuses_an_empty_id_or_profile() {
 
 	let Store = Fixture.Store();
 
-	let No_Id = Store::Step::Type { Id:String::new(), ..Step() };
+	let No_Id = Store::Step::Type { ID:String::new(), ..Step() };
 
 	assert!(
 		Store::Step::Write(&Store, &[No_Id]).is_err(),
@@ -260,14 +260,14 @@ fn export_consistent_passes_on_a_scratch_store() {
 fn plan_derives_one_pending_step_per_export_hook_in_order() {
 	let Port = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Export")
+		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
 	let Steps = Store::Procedure::Plan(&Port, "debug-mountain", "input-abc")
 		.expect("plans the export steps");
 
 	assert_eq!(
-		Steps.iter().map(|Each| Each.Id.as_str()).collect::<Vec<_>>(),
+		Steps.iter().map(|Each| Each.ID.as_str()).collect::<Vec<_>>(),
 		vec![
 			"Procedure/Export/resolve",
 			"Procedure/Export/derive",
@@ -313,7 +313,7 @@ fn plan_derives_one_pending_step_per_export_hook_in_order() {
 fn plan_digest_is_deterministic_and_profile_sensitive() {
 	let Port = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Export")
+		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
 	let First = Store::Procedure::Plan(&Port, "debug-mountain", "input-abc")
@@ -344,7 +344,7 @@ fn plan_digest_is_deterministic_and_profile_sensitive() {
 fn plan_refuses_an_empty_profile_and_a_retire_only_port() {
 	let Port = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Export")
+		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
 	let Fault = Store::Procedure::Plan(&Port, "", "input-abc").unwrap_err();
@@ -354,7 +354,7 @@ fn plan_refuses_an_empty_profile_and_a_retire_only_port() {
 	let Retire_Only = Store::Port::Type {
 		Hooks:vec![String::from("retire")],
 
-		Id:String::from("Procedure/Retire"),
+		ID:String::from("Procedure/Retire"),
 
 		..Port.clone()
 	};
@@ -374,7 +374,7 @@ fn export_write_accepts_planned_rows_in_a_scratch_store() {
 
 	let Port = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Export")
+		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
 	let Steps = Store::Procedure::Plan(&Port, "debug-mountain", "input-abc")
@@ -390,7 +390,7 @@ fn export_write_accepts_planned_rows_in_a_scratch_store() {
 		assert!(
 			Rows.iter().any(|Row| Row == Each),
 			"planned step `{}` round-trips",
-			Each.Id
+			Each.ID
 		);
 	}
 }
@@ -399,7 +399,7 @@ fn export_write_accepts_planned_rows_in_a_scratch_store() {
 fn Planned() -> Vec<Store::Step::Type> {
 	let Port = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Export")
+		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
 	Store::Procedure::Plan(&Port, "debug-mountain", "input-abc")
@@ -425,7 +425,7 @@ fn advance_moves_pending_to_ran_and_records_its_evidence() {
 
 	let Step = Updated
 		.iter()
-		.find(|Each| Each.Id == "Procedure/Export/derive")
+		.find(|Each| Each.ID == "Procedure/Export/derive")
 		.expect("the derive step survives");
 
 	assert_eq!(Step.Outcome, "Ran");
@@ -439,13 +439,13 @@ fn advance_moves_pending_to_ran_and_records_its_evidence() {
 	assert_eq!(Step.Receipt, "r1");
 
 	for Each in &Updated {
-		if Each.Id == "Procedure/Export/derive" {
+		if Each.ID == "Procedure/Export/derive" {
 			continue;
 		}
 
 		let Before = Steps
 			.iter()
-			.find(|One| One.Id == Each.Id)
+			.find(|One| One.ID == Each.ID)
 			.expect("every step existed before");
 
 		assert_eq!(Each, Before, "other steps are untouched");
@@ -468,7 +468,7 @@ fn advance_moves_ran_to_settled() {
 
 	let Step = Settled
 		.iter()
-		.find(|Each| Each.Id == "Procedure/Export/settle")
+		.find(|Each| Each.ID == "Procedure/Export/settle")
 		.expect("the settle step survives");
 
 	assert_eq!(Step.Outcome, "Settled");
@@ -583,7 +583,7 @@ fn advance_accepts_refused_from_pending_without_a_digest() {
 
 	let Step = Refused
 		.iter()
-		.find(|Each| Each.Id == "Procedure/Export/compile")
+		.find(|Each| Each.ID == "Procedure/Export/compile")
 		.expect("the compile step survives");
 
 	assert_eq!(Step.Outcome, "Refused");
@@ -593,7 +593,7 @@ fn advance_accepts_refused_from_pending_without_a_digest() {
 fn handlers_equal_the_non_retire_hooks_of_the_export_port_in_order() {
 	let Port = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Export")
+		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
 	let Expected:Vec<&str> = Port
@@ -669,7 +669,7 @@ fn receipt_derives_from_all_eight_settled_steps() {
 
 	let Prefix:String = Receipt.Output.chars().take(12).collect();
 
-	assert_eq!(Receipt.Id, format!("debug-mountain-{Prefix}"));
+	assert_eq!(Receipt.ID, format!("debug-mountain-{Prefix}"));
 }
 
 #[test]
@@ -707,7 +707,7 @@ fn receipt_refuses_a_pending_or_ran_step_by_name() {
 	let Ran_Only:Vec<Store::Step::Type> = Settled()
 		.into_iter()
 		.map(|Each| {
-			if Each.Id == "Procedure/Export/derive" {
+			if Each.ID == "Procedure/Export/derive" {
 				Store::Step::Type { Outcome:String::from("Ran"), ..Each }
 			} else {
 				Each
@@ -844,7 +844,7 @@ fn settle_moves_all_eight_ran_steps_to_settled_with_the_receipt_id() {
 		assert_eq!(Step.Receipt, "debug-mountain-abc");
 
 		let Hook = Step
-			.Id
+			.ID
 			.strip_prefix("Procedure/Export/")
 			.expect("step has hook id");
 
@@ -856,7 +856,7 @@ fn settle_moves_all_eight_ran_steps_to_settled_with_the_receipt_id() {
 
 		let Before = Steps
 			.iter()
-			.find(|One| One.Id == Step.Id)
+			.find(|One| One.ID == Step.ID)
 			.expect("every step existed before");
 
 		assert_eq!(Step.Profile, Before.Profile);
@@ -906,7 +906,7 @@ fn settle_refuses_a_refused_step_by_name() {
 	let Refused:Vec<Store::Step::Type> = Ran()
 		.into_iter()
 		.map(|Each| {
-			if Each.Id == "Procedure/Export/compile" {
+			if Each.ID == "Procedure/Export/compile" {
 				Store::Step::Type { Outcome:String::from("Refused"), ..Each }
 			} else {
 				Each
@@ -936,7 +936,7 @@ fn settle_refuses_an_empty_receipt_id() {
 fn settle_refuses_a_step_id_without_the_export_prefix() {
 	let mut Steps = Ran();
 
-	Steps[0].Id = String::from("derive");
+	Steps[0].ID = String::from("derive");
 
 	let Fault =
 		Store::Procedure::Settle(&Steps, "debug-mountain-abc").unwrap_err();

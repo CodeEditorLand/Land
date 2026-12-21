@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Rail` rows `{ Id, State: On|Off, Seq, Digest }` MUST exist for every
-//!   capability (`Capability/<Id>`) and route (`Route/<Command>`); `Touch` rows
+//! - `Rail` rows `{ ID, State: On|Off, Seq, Digest }` MUST exist for every
+//!   capability (`Capability/<ID>`) and route (`Route/<Command>`); `Touch` rows
 //!   `{ Rail, By, Event, State, Seq }` MUST be append-only and idempotent.
 //! - `Rail::Reduce` MUST derive rail states from `Capability`, `Composition`,
 //!   `Route` and `Selection`; a missing composition MUST be an error, never a
@@ -34,7 +34,7 @@ Family! {
 	Projection: "rails",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		/// `On` | `Off`.
 		State: String,
@@ -44,12 +44,12 @@ Family! {
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() {
+		if Each.ID.is_empty() {
 			return Err(String::from("a rail needs an id"));
 		}
 
@@ -78,10 +78,10 @@ impl Touch {
 	pub fn Key(&self) -> String { format!("{}#{}", self.Rail, self.Seq) }
 }
 
-fn Rail_Of(Id:&str, State:&str, Seq:u64) -> Type {
-	let Digest = Operational::Seal::Digest(&[Id, State]);
+fn Rail_Of(ID:&str, State:&str, Seq:u64) -> Type {
+	let Digest = Operational::Seal::Digest(&[ID, State]);
 
-	Type { Digest, Id:Id.to_string(), Seq, State:State.to_string() }
+	Type { Digest, ID:ID.to_string(), Seq, State:State.to_string() }
 }
 
 /// The pure reducer: rails and touches from capabilities, compositions, routes
@@ -100,7 +100,7 @@ pub fn Reduce(
 ) -> Result<(Vec<Type>, Vec<Touch>), String> {
 	let Composition = Compositions
 		.iter()
-		.find(|Each| Each.Id == Active)
+		.find(|Each| Each.ID == Active)
 		.ok_or_else(|| format!("composition `{Active}` is absent"))?;
 
 	let mut Desired:Vec<Type> = Vec::new();
@@ -110,7 +110,7 @@ pub fn Reduce(
 			crate::Composition::Provides_Capability(Composition, Capability);
 
 		Desired.push(Rail_Of(
-			&format!("Capability/{}", Capability.Id),
+			&format!("Capability/{}", Capability.ID),
 			if Present { "On" } else { "Off" },
 			0,
 		));
@@ -138,10 +138,10 @@ pub fn Reduce(
 	// id once per desired rail, so an indexed lookup replaces a scan of the
 	// whole table for each one.
 	let Existing_By_ID:BBTreeMap<&str, &Type> =
-		Existing.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
+		Existing.iter().map(|Each| (Each.ID.as_str(), Each)).collect();
 
 	for mut One in Desired {
-		let Previous = Existing_By_ID.get(One.Id.as_str());
+		let Previous = Existing_By_ID.get(One.ID.as_str());
 
 		let Changed = match Previous {
 			Some(Before) => Before.State != One.State,
@@ -159,7 +159,7 @@ pub fn Reduce(
 
 		One.Seq = Seq;
 
-		One.Digest = Operational::Seal::Digest(&[&One.Id, &One.State]);
+		One.Digest = Operational::Seal::Digest(&[&One.ID, &One.State]);
 
 		if Changed {
 			Touches.push(Touch {
@@ -171,7 +171,7 @@ pub fn Reduce(
 					"Changed"
 				}),
 
-				Rail:One.Id.clone(),
+				Rail:One.ID.clone(),
 
 				Seq,
 

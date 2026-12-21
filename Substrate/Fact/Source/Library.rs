@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Services!(<Path>)` MUST read the `Service` table from the store at
-//!   `<Path>` and expand the service ids and `Known(<Id>) -> bool`.
+//!   `<Path>` and expand the service ids and `Known(<ID>) -> bool`.
 //! - An absent store or absent services MUST be reported at the call site,
 //!   never expanded to an empty list.
 //! - A non-string-literal path MUST fail with a parser error naming the
@@ -48,7 +48,7 @@ use syn::LitStr;
 /// Fact::Services! { "../../Target/Knowledge.redb" }
 /// ```
 ///
-/// Expands to `pub const Services:&[&str]` and `pub fn Known(Id:&str) -> bool`.
+/// Expands to `pub const Services:&[&str]` and `pub fn Known(ID:&str) -> bool`.
 #[proc_macro]
 pub fn Services(Input:TokenStream) -> TokenStream {
 	let Path:LitStr = F!(Take_Ok(
@@ -66,14 +66,14 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 		return syn::Error::new(Path.span(), Why).to_compile_error().into();
 	}));
 
-	let Ids:Vec<String> = F!(
+	let IDs:Vec<String> = F!(
 		Snapshot.Services
 			|> Iterate
-			|> Map(|Each| Each.Id.clone())
+			|> Map(|Each| Each.ID.clone())
 			|> Collect
 	);
 
-	if Ids.is_empty() {
+	if IDs.is_empty() {
 		return syn::Error::new(
 			Path.span(),
 			"the Service table declares no identifiers",
@@ -84,11 +84,11 @@ pub fn Services(Input:TokenStream) -> TokenStream {
 
 	quote! {
 		/// Every service identifier VSCode declares (`createDecorator('...')`).
-		pub const Services:&[&str] = &[#(#Ids),*];
+		pub const Services:&[&str] = &[#(#IDs),*];
 
 		/// True when the id is one VSCode declares.
-		pub fn Known(Id:&str) -> bool {
-			Services.contains(&Id)
+		pub fn Known(ID:&str) -> bool {
+			Services.contains(&ID)
 		}
 	}
 	.into()
@@ -130,11 +130,11 @@ mod Requirements_Test {
 	fn Records() -> Vec<Store::Requirement::Type> {
 		F!(
 			Spec
-				|> Mapped(|(Id, Subject, Predicate, Expected, Gate)| {
+				|> Mapped(|(ID, Subject, Predicate, Expected, Gate)| {
 					Store::Requirement::Type {
 						Element:String::from("Fact"),
 
-						Id:Id.to_string(),
+						ID:ID.to_string(),
 
 						Subject:Subject.to_string(),
 

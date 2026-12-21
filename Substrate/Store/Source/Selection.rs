@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Selection` rows `{ Id: "Active", Composition, Host }` MUST record the
+//! - `Selection` rows `{ ID: "Active", Composition, Host }` MUST record the
 //!   authored composition/host choice; switching is a record change, not an
 //!   environment override.
 //! - `Active` MUST read the one active row; a selection without a composition
@@ -32,19 +32,19 @@ Family! {
 	Projection: "selections",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Composition: String,
 
 		Host: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Composition.is_empty() {
+		if Each.ID.is_empty() || Each.Composition.is_empty() {
 			return Err(String::from(
 				"a selection needs an id and a composition",
 			));
@@ -61,7 +61,7 @@ fn Defaults_Decl() -> Vec<Type> {
 	let Wanted = crate::Constraint::Defaults();
 
 	let Active =
-		S!(Let_Some(Wanted.iter().find(|Each| Each.Id == "Active"), Active, {
+		S!(Let_Some(Wanted.iter().find(|Each| Each.ID == "Active"), Active, {
 			return Vec::new();
 		}));
 
@@ -80,7 +80,7 @@ fn Defaults_Decl() -> Vec<Type> {
 pub fn Active(Store:&std::path::Path) -> Result<Type, String> {
 	let Rows = Read(Store)?;
 
-	Rows.into_iter().find(|Each| Each.Id == "Active").ok_or_else(|| {
+	Rows.into_iter().find(|Each| Each.ID == "Active").ok_or_else(|| {
 		String::from(
 			"no `Active` selection row: run `store select <store> \
 			 <composition>`",
@@ -108,16 +108,16 @@ pub fn Derive(
 
 	let Tried = Compositions
 		.iter()
-		.map(|Each| Each.Id.clone())
+		.map(|Each| Each.ID.clone())
 		.collect::<Vec<_>>()
 		.join(", ");
 
 	let Satisfies =
 		|Each:&crate::Composition::Type| {
-			Wanted.Required.iter().all(|Id| {
-				crate::Composition::Provides_With(Capabilities, Each, Id)
-			}) && Wanted.Forbidden.iter().all(|Id| {
-				!crate::Composition::Provides_With(Capabilities, Each, Id)
+			Wanted.Required.iter().all(|ID| {
+				crate::Composition::Provides_With(Capabilities, Each, ID)
+			}) && Wanted.Forbidden.iter().all(|ID| {
+				!crate::Composition::Provides_With(Capabilities, Each, ID)
 			})
 		};
 
@@ -128,25 +128,25 @@ pub fn Derive(
 		let Unsatisfied = Wanted
 			.Required
 			.iter()
-			.map(|Id| Id.as_str())
-			.find(|Id| {
+			.map(|ID| ID.as_str())
+			.find(|ID| {
 				!Compositions.iter().any(|Each| {
 					Satisfies(Each)
 						&& crate::Composition::Provides_With(
 							Capabilities,
 							Each,
-							Id,
+							ID,
 						)
 				})
 			})
 			.or_else(|| {
-				Wanted.Forbidden.iter().map(|Id| Id.as_str()).find(|Id| {
+				Wanted.Forbidden.iter().map(|ID| ID.as_str()).find(|ID| {
 					!Compositions.iter().any(|Each| {
 						Satisfies(Each)
 							&& !crate::Composition::Provides_With(
 								Capabilities,
 								Each,
-								Id,
+								ID,
 							)
 					})
 				})
@@ -160,24 +160,24 @@ pub fn Derive(
 	}
 
 	if Candidates.len() > 1 {
-		let Ids = Candidates
+		let IDs = Candidates
 			.iter()
-			.map(|Each| Each.Id.clone())
+			.map(|Each| Each.ID.clone())
 			.collect::<Vec<_>>()
 			.join(", ");
 
 		return Err(format!(
 			"selection is ambiguous: {} compositions satisfy the constraints \
-			 ({Ids})",
+			 ({IDs})",
 			Candidates.len()
 		));
 	}
 
 	Ok(Type {
-		Composition:Candidates[0].Id.clone(),
+		Composition:Candidates[0].ID.clone(),
 
 		Host:Wanted.Host.clone(),
 
-		Id:String::from("Active"),
+		ID:String::from("Active"),
 	})
 }

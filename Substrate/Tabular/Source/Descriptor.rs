@@ -73,7 +73,7 @@ pub struct Descriptor {
 	pub Count:fn(&Path) -> Result<usize, String>,
 
 	/// The keys the family contributes to `Key::Collect`.
-	pub Ids:fn(&Path) -> Result<Vec<String>, String>,
+	pub IDs:fn(&Path) -> Result<Vec<String>, String>,
 
 	/// How the family contributes to `Key::Collect` (`Full` by default).
 	pub Key_Mode:Key_Mode,

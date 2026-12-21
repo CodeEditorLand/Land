@@ -966,7 +966,7 @@ impl Attribute {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Cell {
 	/// Stable identity (usually an ARRT path or a manifest name).
-	pub Id:String,
+	pub ID:String,
 
 	/// Typed ports borrowed from the fabric.
 	pub Ports:Vec<Port>,
@@ -983,7 +983,7 @@ pub struct Cell {
 
 impl Cell {
 	/// Build an empty cell with only an identity.
-	pub fn Empty(Id:&str) -> Self {
+	pub fn Empty(ID:&str) -> Self {
 		Self {
 			Attributes:Vec::new(),
 
@@ -991,7 +991,7 @@ impl Cell {
 
 			Body:String::new(),
 
-			Id:Id.to_string(),
+			ID:ID.to_string(),
 
 			Ports:Vec::new(),
 		}
@@ -999,7 +999,7 @@ impl Cell {
 
 	/// Build one cell and canonicalize its ports and attributes.
 	pub fn New(
-		Id:String,
+		ID:String,
 
 		mut Ports:Vec<Port>,
 
@@ -1013,7 +1013,7 @@ impl Cell {
 
 		Attributes.sort();
 
-		Self { Attributes, Bitstream, Body, Id, Ports }
+		Self { Attributes, Bitstream, Body, ID, Ports }
 	}
 
 	/// The cell's port by name, if present.
@@ -1041,13 +1041,13 @@ impl Cell {
 
 	/// Check that the cell is named and its ports and attributes are unique.
 	pub fn Check(&self) -> Result<(), String> {
-		if self.Id.is_empty() {
+		if self.ID.is_empty() {
 			return Err(String::from("cell has no identity"));
 		}
 
 		let Invalid = |Value:&str| !Evidential::Single_Line(&Value);
 
-		if Invalid(&self.Id) {
+		if Invalid(&self.ID) {
 			return Err(String::from(
 				"cell identity contains a tab, newline or carriage return",
 			));
@@ -1059,7 +1059,7 @@ impl Cell {
 			return Err(format!(
 				"cell `{}` body or bitstream contains a tab, newline or \
 				 carriage return",
-				self.Id
+				self.ID
 			));
 		}
 
@@ -1071,7 +1071,7 @@ impl Cell {
 			if !Ports.insert(Port.Name.as_str()) {
 				return Err(format!(
 					"cell `{}` repeats port `{}`",
-					self.Id, Port.Name
+					self.ID, Port.Name
 				));
 			}
 		}
@@ -1084,7 +1084,7 @@ impl Cell {
 			if !Attributes.insert(Attribute.Name.as_str()) {
 				return Err(format!(
 					"cell `{}` repeats attribute `{}`",
-					self.Id, Attribute.Name
+					self.ID, Attribute.Name
 				));
 			}
 		}
@@ -1096,7 +1096,7 @@ impl Cell {
 	pub fn Text(&self) -> String {
 		let mut Text = Hosted::Text::Builder::New();
 
-		Text.Line(&format!("cell	{}", self.Id));
+		Text.Line(&format!("cell	{}", self.ID));
 
 		for Port in &self.Ports {
 			Text.Line(&format!(
@@ -1122,7 +1122,7 @@ impl Cell {
 	pub fn Parse(Text:&str) -> Option<Self> {
 		let mut Lines = Text.lines();
 
-		let Id = Lines.next()?.strip_prefix("cell\t")?.to_string();
+		let ID = Lines.next()?.strip_prefix("cell\t")?.to_string();
 
 		let mut Ports = Vec::new();
 
@@ -1156,7 +1156,7 @@ impl Cell {
 			}
 		}
 
-		let Out = Self::New(Id, Ports, Attributes, Body?, Bitstream?);
+		let Out = Self::New(ID, Ports, Attributes, Body?, Bitstream?);
 
 		Out.Check().ok()?;
 

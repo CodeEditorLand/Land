@@ -735,7 +735,7 @@ ActionEffect
 
 ### Routing 🔀
 
-The `Cocoon` tier router (`Cocoon/Source/Services/Handler/VscodeAPI/ROUTING.md`)
+The `Cocoon` tier router (`Cocoon/Source/Services/Handler/VSCodeAPI/ROUTING.md`)
 decides per-call whether to:
 
 1. **Track A (Stock Node):** Handle entirely in-process via unmodified

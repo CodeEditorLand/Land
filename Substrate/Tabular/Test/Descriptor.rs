@@ -44,7 +44,7 @@ use Tabular::Descriptor::{Descriptor, Key_Mode};
 
 fn Count(_:&Path) -> Result<usize, String> { Ok(1) }
 
-fn Ids(_:&Path) -> Result<Vec<String>, String> {
+fn IDs(_:&Path) -> Result<Vec<String>, String> {
 	Ok(vec![String::from("Error/E1")])
 }
 
@@ -75,7 +75,7 @@ fn Fixture() -> Descriptor {
 		Field:&["Id", "Code"],
 		Check:"Error_Consistent",
 		Count,
-		Ids,
+		IDs,
 		Key_Mode:Key_Mode::Summary,
 		Rows,
 		Eval,
@@ -115,7 +115,7 @@ fn Descriptor_Carries_Every_Declared_Field_And_Callback() {
 
 	assert_eq!((D.Count)(At).unwrap(), 1);
 
-	assert_eq!((D.Ids)(At).unwrap(), vec![String::from("Error/E1")]);
+	assert_eq!((D.IDs)(At).unwrap(), vec![String::from("Error/E1")]);
 
 	assert_eq!((D.Rows)(At).unwrap().len(), 1);
 

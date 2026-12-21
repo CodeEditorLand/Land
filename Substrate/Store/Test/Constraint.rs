@@ -105,7 +105,7 @@ fn desired_refuses_an_empty_host_or_conflicting_lists() {
 fn selection_defaults_equal_the_solver_on_default_rows() {
 	let Wanted = Store::Constraint::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Active")
+		.find(|Each| Each.ID == "Active")
 		.expect("the active constraint row");
 
 	let Compositions = Store::Composition::Defaults();
@@ -122,7 +122,7 @@ fn selection_defaults_equal_the_solver_on_default_rows() {
 
 	assert_eq!(Defaults.len(), 1);
 
-	assert_eq!(Defaults[0].Id, "Active");
+	assert_eq!(Defaults[0].ID, "Active");
 
 	assert_eq!(Defaults[0].Composition, "Desktop+Sky");
 
@@ -154,7 +154,7 @@ fn selection_derive_reducer_writes_the_active_selection_and_a_reduction() {
 
 	let Active = Store::Selection::Active(&Store).expect("active selection");
 
-	assert_eq!(Active.Id, "Active");
+	assert_eq!(Active.ID, "Active");
 
 	assert_eq!(Active.Composition, "Desktop+Sky");
 
@@ -177,7 +177,7 @@ fn from_mountain_yields_desktop_and_three_required() {
 	let Row = Store::Constraint::From("Mountain", &Features)
 		.expect("Mountain maps to a constraint row");
 
-	assert_eq!(Row.Id, "Active");
+	assert_eq!(Row.ID, "Active");
 
 	assert_eq!(Row.Host, "Desktop");
 
@@ -203,7 +203,7 @@ fn from_browser_with_tauri_ipc_yields_desktop() {
 	let Row = Store::Constraint::From("Browser", &Features)
 		.expect("Browser with tauri_ipc maps to a constraint row");
 
-	assert_eq!(Row.Id, "Active");
+	assert_eq!(Row.ID, "Active");
 
 	assert_eq!(Row.Host, "Desktop");
 
@@ -229,7 +229,7 @@ fn from_browser_without_host_features_yields_server() {
 	let Row = Store::Constraint::From("Browser", &Features)
 		.expect("Browser without host features maps to a constraint row");
 
-	assert_eq!(Row.Id, "Active");
+	assert_eq!(Row.ID, "Active");
 
 	assert_eq!(Row.Host, "Server");
 

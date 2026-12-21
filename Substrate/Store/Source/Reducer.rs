@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Reducer` rows `{ Id, Element, Kind: Derive | Reduce, Reads, Writes }`
+//! - `Reducer` rows `{ ID, Element, Kind: Derive | Reduce, Reads, Writes }`
 //!   MUST be the reducer registry; implementation stays in the owning Element.
 //! - A reducer without an id or element MUST be refused at write.
 //!
@@ -30,7 +30,7 @@ Family! {
 	Projection: "reducers",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Element: String,
 
@@ -46,12 +46,12 @@ Family! {
 		Writes: Vec<String>,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Element.is_empty() {
+		if Each.ID.is_empty() || Each.Element.is_empty() {
 			return Err(String::from(
 				"a reducer needs an id and an element",
 			));
@@ -80,7 +80,7 @@ macro_rules! Rows {
 
 	($( ($Id:literal, $Element:literal, $Kind:literal, $Reads:expr, $Writes:expr) ),* $(,)?) => {
 		vec![$( Type {
-			Id:$Id.to_string(),
+			ID:$Id.to_string(),
 
 			Element:$Element.to_string(),
 
@@ -158,20 +158,20 @@ pub fn With_Lifecycle(Store:&Path, Which:&str) -> Result<Vec<Type>, String> {
 		.collect())
 }
 
-/// Run `Id` with `Context` as the current invocation context.
+/// Run `ID` with `Context` as the current invocation context.
 pub fn Run_In_Context(
 	Store:&Path,
 
-	Id:&str,
+	ID:&str,
 
 	Context:&Operational::Context::Type,
 ) -> Result<String, String> {
-	Operational::Context::With(Context.clone(), || Run(Store, Id))
+	Operational::Context::With(Context.clone(), || Run(Store, ID))
 }
 
 /// Run every reducer registered with one lifecycle (`Init`, `Connected`,
 /// `Disconnected`, `Upgrade`) in one transaction, under the anonymous
-/// context. Returns `(Reducer.Id, output)` per ran reducer.
+/// context. Returns `(Reducer.ID, output)` per ran reducer.
 pub fn Run_Lifecycle(
 	Store:&Path,
 
@@ -204,10 +204,10 @@ pub fn Run_Lifecycle_With(
 		for Each in &Rows {
 			let Outcome = Operational::Context::With(
 				Operational::Context::For_Lifecycle(Which, Owner, Connection),
-				|| Run(Store, &Each.Id),
+				|| Run(Store, &Each.ID),
 			)?;
 
-			Ran.push((Each.Id.clone(), Outcome));
+			Ran.push((Each.ID.clone(), Outcome));
 		}
 
 		Ok(Ran)
@@ -233,10 +233,10 @@ pub type External = fn(&Path) -> Result<String, String>;
 static Registered:OnceLock<std::sync::Mutex<Vec<(String, External)>>> =
 	OnceLock::new();
 
-/// Register `Handler` for reducer `Id`. An Element calls this at startup so
+/// Register `Handler` for reducer `ID`. An Element calls this at startup so
 /// `Reducer::Run` can dispatch its reducers without this crate depending on
 /// the Element.
-pub fn Register(Id:&str, Handler:External) {
+pub fn Register(ID:&str, Handler:External) {
 	let Registry = Registered.get_or_init(|| std::sync::Mutex::new(Vec::new()));
 
 	let mut Guard = match Registry.lock() {
@@ -245,19 +245,19 @@ pub fn Register(Id:&str, Handler:External) {
 		Err(Poisoned) => Poisoned.into_inner(),
 	};
 
-	match Guard.iter_mut().find(|(Known, _)| Known == Id) {
+	match Guard.iter_mut().find(|(Known, _)| Known == ID) {
 		Some(Entry) => {
 			Entry.1 = Handler;
 		},
 
 		None => {
-			Guard.push((Id.to_string(), Handler));
+			Guard.push((ID.to_string(), Handler));
 		},
 	}
 }
 
-/// The handler registered for `Id`, when an Element registered one.
-fn External_For(Id:&str) -> Option<External> {
+/// The handler registered for `ID`, when an Element registered one.
+fn External_For(ID:&str) -> Option<External> {
 	let Registry = Registered.get_or_init(|| std::sync::Mutex::new(Vec::new()));
 
 	let Guard = match Registry.lock() {
@@ -266,17 +266,17 @@ fn External_For(Id:&str) -> Option<External> {
 		Err(Poisoned) => Poisoned.into_inner(),
 	};
 
-	Guard.iter().find(|(Known, _)| Known == Id).map(|(_, Handler)| *Handler)
+	Guard.iter().find(|(Known, _)| Known == ID).map(|(_, Handler)| *Handler)
 }
 
 /// Dispatch one reducer by id: the single entry point for the Console and any
 /// caller. A reducer the table knows but this build does not implement is
 /// refused by name, naming its Element and Kind; an id the table does not know
 /// is refused too.
-pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
-	Running.with(|Cell| Cell.borrow_mut().push(Id.to_string()));
+pub fn Run(Store:&Path, ID:&str) -> Result<String, String> {
+	Running.with(|Cell| Cell.borrow_mut().push(ID.to_string()));
 
-	let Outcome = Run_Inner(Store, Id);
+	let Outcome = Run_Inner(Store, ID);
 
 	Running.with(|Cell| {
 		Cell.borrow_mut().pop();
@@ -285,11 +285,11 @@ pub fn Run(Store:&Path, Id:&str) -> Result<String, String> {
 	Outcome
 }
 
-fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
+fn Run_Inner(Store:&Path, ID:&str) -> Result<String, String> {
 	// A reducer is one transaction: every `Write_Rows` inside joins it and a
 	// failure (including a hook's) rolls the whole reducer back.
 	crate::Family::Txn(Store, || {
-		match Id {
+		match ID {
 			"Tree::Derive" => {
 				let Rows = crate::Tree::Derive(Store)?;
 
@@ -301,7 +301,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						.map(|Each| {
 							format!(
 								"{}|{}|{}",
-								Each.Id, Each.Element, Each.Services
+								Each.ID, Each.Element, Each.Services
 							)
 						})
 						.collect::<Vec<_>>()
@@ -333,7 +333,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						.map(|Each| {
 							format!(
 								"{}|{}|{}",
-								Each.Id, Each.Feature, Each.Tree
+								Each.ID, Each.Feature, Each.Tree
 							)
 						})
 						.collect::<Vec<_>>()
@@ -368,7 +368,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						.map(|Each| {
 							format!(
 								"{}|{}|{}|{}",
-								Each.Id, Each.Rail, Each.Consumer, Each.Detail
+								Each.ID, Each.Rail, Each.Consumer, Each.Detail
 							)
 						})
 						.collect::<Vec<_>>()
@@ -428,7 +428,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 			"Selection::Derive" => {
 				let Wanted = crate::Constraint::Read(Store)?
 					.into_iter()
-					.find(|Each| Each.Id == "Active")
+					.find(|Each| Each.ID == "Active")
 					.ok_or_else(|| {
 						String::from(
 							"no `Active` constraint row: seed \
@@ -449,7 +449,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 				crate::Selection::Write(Store, &[Row.clone()])?;
 
 				let Digest = Operational::Seal::Digest(&[
-					&Row.Id,
+					&Row.ID,
 					&Row.Composition,
 					&Row.Host,
 				]);
@@ -491,7 +491,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 				crate::Rail::Write_Touches(Store, &Touches)?;
 
 				let Rail_Parts:Vec<String> = S!(Mapped(Rails, |Each| {
-					format!("{}={}", Each.Id, Each.State)
+					format!("{}={}", Each.ID, Each.State)
 				}));
 
 				let Digest = Projective::File::Digest_Of(&Rail_Parts.join(";"));
@@ -530,7 +530,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 							&Capabilities,
 							&Compositions,
 							&Routes,
-							&One.Id,
+							&One.ID,
 							&[],
 						)?;
 
@@ -664,7 +664,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					Rows
 						|> Iterate
 						|> Filtered(|Each| Each.Type.is_empty())
-						|> Map(|Each| Each.Id.as_str())
+						|> Map(|Each| Each.ID.as_str())
 						|> Collect
 				);
 
@@ -674,7 +674,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						.map(|Each| {
 							format!(
 								"{}|{}|{}",
-								Each.Id, Each.Element, Each.Type
+								Each.ID, Each.Element, Each.Type
 							)
 						})
 						.collect::<Vec<_>>()
@@ -829,10 +829,10 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 					|| -> Result<Vec<String>, String> {
 						let mut Out:Vec<String> = Vec::new();
 
-						for Id in
+						for ID in
 							["Freeze::Derive", "Lock::Write", "Lock::Verify"]
 						{
-							Out.push(crate::Reducer::Run(Store, Id)?);
+							Out.push(crate::Reducer::Run(Store, ID)?);
 						}
 
 						Ok(Out)
@@ -847,7 +847,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 						.map(|Each| {
 							format!(
 								"{}|{}|{}",
-								Each.Id, Each.Count, Each.Digest
+								Each.ID, Each.Count, Each.Digest
 							)
 						})
 						.collect::<Vec<_>>()
@@ -876,7 +876,7 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 
 				let Rows = S!(Read(Store) |> Default);
 
-				match Rows.iter().find(|Each| Each.Id == Other) {
+				match Rows.iter().find(|Each| Each.ID == Other) {
 					Some(One) => {
 						Err(format!(
 							"reducer `{Other}` is registered ({}, {}) but no \

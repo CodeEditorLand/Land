@@ -39,8 +39,8 @@
 
 use Tabular::{Select, Select::Sort_By};
 
-fn Row(Id:&str, Group:&str) -> (String, String) {
-	(String::from(Id), String::from(Group))
+fn Row(ID:&str, Group:&str) -> (String, String) {
+	(String::from(ID), String::from(Group))
 }
 
 #[test]

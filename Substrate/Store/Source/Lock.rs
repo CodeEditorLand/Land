@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Lock` rows `{ Id, Variant, Count, Digest, Derivation }` MUST record the
+//! - `Lock` rows `{ ID, Variant, Count, Digest, Derivation }` MUST record the
 //!   freeze count and `Freeze::Set_Digest` for one variant.
 //! - `Validate` MUST recompute count and set digest from the store's `Freeze`
 //!   rows and refuse a lock that no longer matches.
@@ -33,7 +33,7 @@ Family! {
 
 	Field {
 		/// The lock id (`Variant/Profile`).
-		Id: String,
+		ID: String,
 
 		/// The build variant whose freezes are locked.
 		Variant: String,
@@ -48,24 +48,24 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Variant.is_empty() || Each.Digest.is_empty() {
+		if Each.ID.is_empty() || Each.Variant.is_empty() || Each.Digest.is_empty() {
 			return Err(String::from(
 				"a lock needs an id, a variant and a digest",
 			));
 		}
 
 		S!(Guard(
-			Each.Id.starts_with(&format!("{}/", Each.Variant)),
+			Each.ID.starts_with(&format!("{}/", Each.Variant)),
 
 			format!(
 				"lock id `{}` must start with `{}/`",
 
-				Each.Id, Each.Variant
+				Each.ID, Each.Variant
 			)
 		));
 
@@ -75,7 +75,7 @@ Family! {
 			return Err(format!(
 				"lock `{}` count {} != {} freeze(s) for variant `{}`",
 
-				Each.Id,
+				Each.ID,
 
 				Each.Count,
 
@@ -87,7 +87,7 @@ Family! {
 
 		let Computed = crate::Freeze::Set_Digest(&Row);
 
-		Operational::Seal::Sealed("lock", &Each.Id, &Each.Digest, &Computed)?;
+		Operational::Seal::Sealed("lock", &Each.ID, &Each.Digest, &Computed)?;
 
 		Ok(())
 	},
@@ -116,7 +116,7 @@ pub fn Seal(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			Count:Row.len() as u32,
 			Derivation:"Lock::Seal".to_string(),
 			Digest:crate::Freeze::Set_Digest(&Row),
-			Id:format!("{Variant}/Current"),
+			ID:format!("{Variant}/Current"),
 			Variant:Variant.clone(),
 		});
 	}
@@ -133,7 +133,7 @@ pub fn Verify(Store:&std::path::Path) -> Result<(), String> {
 		if Row.len() != Each.Count as usize {
 			return Err(format!(
 				"lock `{}` count {} != {} freeze(s)",
-				Each.Id,
+				Each.ID,
 				Each.Count,
 				Row.len()
 			));
@@ -144,7 +144,7 @@ pub fn Verify(Store:&std::path::Path) -> Result<(), String> {
 		if Computed != Each.Digest {
 			return Err(format!(
 				"lock `{}` digest is stale ({Computed})",
-				Each.Id
+				Each.ID
 			));
 		}
 	}

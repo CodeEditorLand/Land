@@ -84,9 +84,9 @@ sequenceDiagram
     - **Action:** The Git extension calls
       `vscode.scm.createSourceControl('git', 'Git')`.
     - This registers the extension as the provider for the Git SCM.
-    - A new `ScmProvider` service in `Cocoon` handles the call.
+    - A new `SCMProvider` service in `Cocoon` handles the call.
     - This service manages the state of all registered SCM providers.
-    - The `ScmProvider` sends a `$registerScmProvider` gRPC request to
+    - The `SCMProvider` sends a `$registerScmProvider` gRPC request to
       `Mountain`.
     - The request informs `Mountain` that a provider for 'git' now exists.
     - `Cocoon` manages that provider.
@@ -153,7 +153,7 @@ sequenceDiagram
 
 7. **`SourceControl.resourceStates` Setter (`Cocoon`).**
     - **Action:** The extension updates the `resourceStates` property.
-    - The `ScmProvider` service in `Cocoon` detects this change.
+    - The `SCMProvider` service in `Cocoon` detects this change.
     - It serializes the entire list of `SourceControlResourceState` objects into
       DTOs.
     - It sends a `$updateScmGroup` gRPC notification to `Mountain`.
@@ -163,7 +163,7 @@ sequenceDiagram
 
 8. **SCM State Update (`Mountain`).**
     - **Action:** `Mountain` receives the `$updateScmGroup` notification.
-    - The `ScmProvider` handler updates its view of the SCM state.
+    - The `SCMProvider` handler updates its view of the SCM state.
     - The state lives in `AppState.ActiveScmProviders`.
     - It then emits a Tauri event to the UI:
       `AppHandle.emit("sky://scm/update-group", { ProviderId: 'git', GroupId: 'Changes', Resources: [...] })`.

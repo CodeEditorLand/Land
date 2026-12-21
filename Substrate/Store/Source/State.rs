@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `State` rows `{ Family, Id, Version, ContentDigest, Dirty, Readonly,
-//!   Orphaned, Encoding, LanguageId }` MUST hold one row per live instance of a
+//! - `State` rows `{ Family, ID, Version, ContentDigest, Dirty, Readonly,
+//!   Orphaned, Encoding, LanguageID }` MUST hold one row per live instance of a
 //!   state family.
 //! - Rows MUST be declared through `Family!` (`Key_Mode: Summary`) and derived
 //!   by the document-state replay.
@@ -32,7 +32,7 @@ Family! {
 	Field {
 		Family: String,
 
-		Id: String,
+		ID: String,
 
 		Version: i64,
 
@@ -46,17 +46,17 @@ Family! {
 
 		Encoding: String,
 
-		LanguageId: String,
+		LanguageID: String,
 	},
 
-	Key: |Each: &Type| format!("{}/{}", Each.Family, Each.Id),
+	Key: |Each: &Type| format!("{}/{}", Each.Family, Each.ID),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Family.is_empty()
 
-			|| Each.Id.is_empty()
+			|| Each.ID.is_empty()
 
 			|| Each.ContentDigest.is_empty()
 

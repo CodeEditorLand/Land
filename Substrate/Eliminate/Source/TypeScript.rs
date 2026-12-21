@@ -330,11 +330,11 @@ fn Pass(
 
 		let RefSpan = Semantic.reference_span(Reference);
 
-		let RefNodeId = Reference.node_id();
+		let RefNodeID = Reference.node_id();
 
 		// A read inside an export declaration is not an ordinary use: splicing
 		// the initialiser into `export { X }` rewrites it into invalid syntax.
-		match Exported(Nodes, RefNodeId) {
+		match Exported(Nodes, RefNodeID) {
 			true => continue,
 
 			false => {},
@@ -446,7 +446,7 @@ fn Pass(
 		// whose names cannot change after the declaration.
 		let Stable = Stable(Init, &Free, &Hazards, DeclSpan.end);
 
-		match Stable || !Escapes(Nodes, RefNodeId, GrandNode.id()) {
+		match Stable || !Escapes(Nodes, RefNodeID, GrandNode.id()) {
 			true => {},
 
 			false => continue,
@@ -460,9 +460,9 @@ fn Pass(
 
 		match (Impure || !Movable(Init)) && !Stable {
 			true => {
-				let ContainerId = Nodes.parent_id(DeclParent.id());
+				let ContainerID = Nodes.parent_id(DeclParent.id());
 
-				let Some(Spans) = Statements(&Nodes.kind(ContainerId)) else {
+				let Some(Spans) = Statements(&Nodes.kind(ContainerID)) else {
 					continue;
 				};
 
@@ -475,7 +475,7 @@ fn Pass(
 				};
 
 				let Some(UseSpan) =
-					EnclosingStatement(Nodes, RefNodeId, ContainerId)
+					EnclosingStatement(Nodes, RefNodeID, ContainerID)
 				else {
 					continue;
 				};
@@ -539,7 +539,7 @@ fn Pass(
 			},
 
 			None => {
-				match NeedsParens(Nodes, RefNodeId, RefSpan, Init) {
+				match NeedsParens(Nodes, RefNodeID, RefSpan, Init) {
 					true => format!("({InitText})"),
 
 					false => InitText.to_string(),
@@ -685,11 +685,11 @@ fn Function(
 
 	let RefSpan = Semantic.reference_span(Reference);
 
-	let RefNodeId = Reference.node_id();
+	let RefNodeID = Reference.node_id();
 
 	// A read in an export name is not an ordinary use: `export { F }` would
 	// become `export { (() => ...) }`.
-	match Exported(Nodes, RefNodeId) {
+	match Exported(Nodes, RefNodeID) {
 		true => return None,
 
 		false => {},
@@ -699,7 +699,7 @@ fn Function(
 	// plain call callee or an argument, never a member base, a `new` target,
 	// a superclass or an optional/typed call, which depend on the
 	// declaration's own function object (`name`, `length`, constructibility).
-	let Position = match Nodes.parent_kind(RefNodeId) {
+	let Position = match Nodes.parent_kind(RefNodeID) {
 		AstKind::CallExpression(Call) => {
 			match Call.callee.span() == RefSpan {
 				true => !Call.optional && Call.type_arguments.is_none(),
@@ -725,7 +725,7 @@ fn Function(
 
 	// A call inside the declaration's own body is recursion: the body would
 	// be spliced into itself while the declaration is removed.
-	match Nodes.ancestors(RefNodeId).any(|Each| Each.id() == DeclNode.id()) {
+	match Nodes.ancestors(RefNodeID).any(|Each| Each.id() == DeclNode.id()) {
 		true => return None,
 
 		false => {},
@@ -743,7 +743,7 @@ fn Function(
 	// site: a nested scope there that declares one of them would shadow it.
 	let Free = FreeBody(Body);
 
-	let Shadowed = Nodes.ancestors(RefNodeId).any(|Each| {
+	let Shadowed = Nodes.ancestors(RefNodeID).any(|Each| {
 		let Span = Each.span();
 
 		let Contains =
@@ -1091,8 +1091,8 @@ impl<'a> Visit<'a> for Scan {
 				self.Effects.push(Kind.span());
 			},
 
-			AstKind::IdentifierReference(Id) => {
-				self.Names.push((Id.name.to_string(), Id.span));
+			AstKind::IdentifierReference(ID) => {
+				self.Names.push((ID.name.to_string(), ID.span));
 			},
 
 			_ => {},
@@ -1124,15 +1124,15 @@ fn Statements(Kind:&AstKind<'_>) -> Option<Vec<Span>> {
 	}
 }
 
-/// The span of the statement that contains `Id` inside `Container`.
+/// The span of the statement that contains `ID` inside `Container`.
 fn EnclosingStatement(
 	Nodes:&AstNodes,
 
-	Id:NodeId,
+	ID:NodeId,
 
 	Container:NodeId,
 ) -> Option<Span> {
-	for Anc in Nodes.ancestors(Id) {
+	for Anc in Nodes.ancestors(ID) {
 		match Nodes.parent_id(Anc.id()) == Container {
 			true => return Some(Anc.span()),
 
@@ -1331,8 +1331,8 @@ fn CollectHazards(Semantic:&oxc_semantic::Semantic<'_>) -> Hazards {
 
 		Bindings.push((Name.clone(), Declaration.span()));
 
-		for ReferenceId in Scoping.get_resolved_reference_ids(SymbolId) {
-			let Reference = Scoping.get_reference(*ReferenceId);
+		for ReferenceID in Scoping.get_resolved_reference_ids(SymbolId) {
+			let Reference = Scoping.get_reference(*ReferenceID);
 
 			let Span = Semantic.reference_span(Reference);
 
@@ -1347,8 +1347,8 @@ fn CollectHazards(Semantic:&oxc_semantic::Semantic<'_>) -> Hazards {
 	}
 
 	for (Name, References) in Scoping.root_unresolved_references().iter() {
-		for ReferenceId in References.iter() {
-			let Reference = Scoping.get_reference(*ReferenceId);
+		for ReferenceID in References.iter() {
+			let Reference = Scoping.get_reference(*ReferenceID);
 
 			let Span = Semantic.reference_span(Reference);
 
@@ -1370,13 +1370,13 @@ fn CollectHazards(Semantic:&oxc_semantic::Semantic<'_>) -> Hazards {
 fn NeedsParens(
 	Nodes:&AstNodes,
 
-	RefNodeId:NodeId,
+	RefNodeID:NodeId,
 
 	RefSpan:Span,
 
 	E:&Expression,
 ) -> bool {
-	let Parent = Nodes.parent_kind(RefNodeId);
+	let Parent = Nodes.parent_kind(RefNodeID);
 
 	let Tight = matches!(
 		Parent,
@@ -1503,9 +1503,9 @@ fn Leading(Source:&str, Start:usize) -> Option<(usize, usize)> {
 /// read: splicing the initialiser into `export { X }` or `export default X`
 /// rewrites it into invalid syntax (`export { 1 }`). A read inside an
 /// exported declaration's initialiser (`export const Y = X`) is ordinary.
-fn Exported(Nodes:&AstNodes, Id:NodeId) -> bool {
+fn Exported(Nodes:&AstNodes, ID:NodeId) -> bool {
 	matches!(
-		Nodes.parent_kind(Id),
+		Nodes.parent_kind(ID),
 		AstKind::ExportSpecifier(_) | AstKind::ExportDefaultDeclaration(_)
 	)
 }
@@ -1855,7 +1855,7 @@ mod Tests {
 
 	/// A JSX element used once is inlined in a `.tsx` file.
 	#[test]
-	fn JsxInlined() {
+	fn JSXInlined() {
 		let Source = "const Element = <div />;\nexport const View = Element;\n";
 
 		let Out = crate::TypeScript::Fn(

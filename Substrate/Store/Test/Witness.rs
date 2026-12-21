@@ -5,7 +5,7 @@
 //! - `Store::Witness! { Name, Element, Subject, Expected, Gate, Probe }` MUST
 //!   generate an `ID` constant, a `Requirement()` row and a `Probe(<Store>) ->
 //!   Result<(), String>` function.
-//! - `Requirement()` MUST carry the generated id as `Id` and `Predicate`, the
+//! - `Requirement()` MUST carry the generated id as `ID` and `Predicate`, the
 //!   authored `Element`, `Status = "Open"` and `Source = "Witness!"`.
 //! - `Probe(<Store>)` MUST run the authored closure and return its result,
 //!   preserving the refusal text.
@@ -65,7 +65,7 @@ fn Requirement_Names_Its_Id_Element_And_Gate() {
 
 	assert_eq!(Row.Element, "Store");
 
-	assert_eq!(Row.Id, "Example_Probe");
+	assert_eq!(Row.ID, "Example_Probe");
 
 	assert_eq!(Row.Predicate, "Example_Probe");
 

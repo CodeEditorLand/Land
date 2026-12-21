@@ -168,7 +168,7 @@ fn Run_Reads_The_Five_Tables_And_Reports() {
 
 	let mut Broken = S2::Invocation::Defaults().remove(0);
 
-	Broken.Id = String::from("Invocation/Broken");
+	Broken.ID = String::from("Invocation/Broken");
 
 	Broken.Sequence = String::from("S2Sequence/Missing");
 

@@ -130,7 +130,7 @@ fn the_store_requirements_projection_is_current() {
 	assert!(
 		Landed
 			.iter()
-			.any(|Each| Each.Element == "Store" && Each.Id == "Rail_Coverage"),
+			.any(|Each| Each.Element == "Store" && Each.ID == "Rail_Coverage"),
 		"store requirements are rows in the Requirement table"
 	);
 
@@ -260,7 +260,7 @@ fn the_store_requirements_projection_is_current() {
 					&Capabilities,
 					&Compositions,
 					&Routes,
-					&One.Id,
+					&One.ID,
 					&[],
 				)
 				.expect("reduces rails");
@@ -365,7 +365,7 @@ fn the_store_requirements_projection_is_current() {
 			&Store::Rail::Read(&Store)
 				.expect("reads rails")
 				.iter()
-				.map(|Each| format!("{}={}", Each.Id, Each.State))
+				.map(|Each| format!("{}={}", Each.ID, Each.State))
 				.collect::<Vec<_>>()
 				.join(";"),
 		);
@@ -640,7 +640,7 @@ fn the_store_requirements_projection_is_current() {
 #[test]
 fn a_json_cell_with_spaces_renders_as_inline_code() {
 	let Row = vec![serde_json::json!({
-		"Id": "motif-probe",
+		"ID": "motif-probe",
 		"Subject": "probe",
 		"Kind": "FactKind",
 		"Phase": "review",
@@ -729,7 +729,7 @@ fn manifest_verify_names_leaks() {
 
 	let Headless = Store::Composition::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Headless")
+		.find(|Each| Each.ID == "Headless")
 		.expect("Headless composition");
 
 	let Manifest = Store::Manifest::Derive(&Headless, &Capabilities, &Routes);
@@ -748,7 +748,7 @@ fn manifest_verify_names_leaks() {
 		if Manifest
 			.Included
 			.iter()
-			.any(|Each| *Each == format!("cap:{}", Capability.Id))
+			.any(|Each| *Each == format!("cap:{}", Capability.ID))
 		{
 			for Token in &Capability.Tokens {
 				Clean.push_str(Token);
@@ -784,7 +784,7 @@ fn manifest_verify_names_leaks() {
 
 	let Desktop = Store::Composition::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Desktop+Sky")
+		.find(|Each| Each.ID == "Desktop+Sky")
 		.expect("Desktop composition");
 
 	let Manifest = Store::Manifest::Derive(&Desktop, &Capabilities, &Routes);

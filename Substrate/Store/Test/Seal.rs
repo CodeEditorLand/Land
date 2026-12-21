@@ -6,12 +6,12 @@
 //!   equal `Model::Digest_Of` over the same joined text.
 //! - `Operational::Seal::Require(<Subject>, <Fields>)` MUST refuse an empty
 //!   field naming `<Subject>` and the missing field (mechanism: `Result`).
-//! - `Operational::Seal::One_Of(<Subject>, <Id>, <Field>, <Value>, <Allowed>)`
+//! - `Operational::Seal::One_Of(<Subject>, <ID>, <Field>, <Value>, <Allowed>)`
 //!   MUST refuse a value outside the set naming the field and value (mechanism:
 //!   `Result`).
-//! - `Operational::Seal::Sealed(<Subject>, <Id>, <Stored>, <Computed>)` MUST
+//! - `Operational::Seal::Sealed(<Subject>, <ID>, <Stored>, <Computed>)` MUST
 //!   refuse a mismatch naming both digests (mechanism: `Result`).
-//! - `Seal::Known(<At>, <Table>, <Id>)` MUST return whether the row exists.
+//! - `Seal::Known(<At>, <Table>, <ID>)` MUST return whether the row exists.
 //! - Source scans MUST find no hand-rolled seal checks in `Source` and no
 //!   hand-rolled temp dirs in `Test` outside `Support`.
 //!

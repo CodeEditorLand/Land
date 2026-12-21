@@ -44,7 +44,7 @@ sequenceDiagram
     else User command
         Src->>Mountain: workbench.action.terminal.new<br/>Tauri command
     end
-    Mountain->>Mountain: Allocate TerminalId<br/>openpty with portable-pty<br/>Spawn shell as PTY child
+    Mountain->>Mountain: Allocate TerminalID<br/>openpty with portable-pty<br/>Spawn shell as PTY child
     Mountain->>Mountain: Create TerminalStateDto<br/>Spawn Writer, Reader, Waiter tasks
     Mountain->>Cocoon: $acceptTerminalOpened<br/>$acceptTerminalProcessId
     Mountain->>Sky: Emit sky://terminal/create
@@ -98,7 +98,7 @@ sequenceDiagram
    (`Mountain`).
     - **Action:** The `CreateTerminal` method is executed on the
       `MountainEnvironment`.
-    - It gets a new unique `TerminalId` from `AppState`.
+    - It gets a new unique `TerminalID` from `AppState`.
     - It determines the shell to launch. The shell comes from the request
       options or the system default.
     - **Crucial Step:** It uses the `portable-pty` crate to spawn a native
@@ -108,7 +108,7 @@ sequenceDiagram
     - **It spawns the shell process as a child of the PTY slave.** The shell now
       believes it is talking to a real terminal.
     - It creates a `TerminalStateDto` to hold all the information. The DTO holds
-      the `TerminalId`. It holds the OS process ID (`pid`) of the shell. It
+      the `TerminalID`. It holds the OS process ID (`pid`) of the shell. It
       holds clones of the PTY master's reader and writer handles.
 
 3. **I/O Task Spawning (`Mountain`).**
@@ -127,7 +127,7 @@ sequenceDiagram
               handle.
             - Whenever it receives data, the shell's output, it sends a
               `$acceptTerminalProcessData` gRPC notification to `Cocoon`.
-            - The notification contains the `TerminalId` and the data string.
+            - The notification contains the `TerminalID` and the data string.
         - **Waiter Task:**
             - Awaits the termination of the child shell process.
             - When the process exits, it sends a `$acceptTerminalClosed` gRPC
@@ -140,7 +140,7 @@ sequenceDiagram
 4. **Initial Notifications (`Mountain` to `Cocoon` and `Sky`).**
     - **Action:** The handler sends a `$acceptTerminalOpened` gRPC notification
       to `Cocoon`.
-    - The notification includes the `TerminalId` and its name.
+    - The notification includes the `TerminalID` and its name.
     - Cocoon's notification handler adds the terminal to the `__terminals`
       cache.
     - It fires the `onDidOpenTerminal` event to any listening extensions.
@@ -172,7 +172,7 @@ sequenceDiagram
     - **Action:** In addition to notifying `Cocoon`, `Mountain`'s Reader Task
       from step 3 also needs to notify the frontend UI.
     - It emits a Tauri event directly to `Sky`:
-      `AppHandle.emit("sky://terminal/data", { Id: TerminalId, Data: ... })`.
+      `AppHandle.emit("sky://terminal/data", { Id: TerminalID, Data: ... })`.
 
 7. **Terminal UI Component (`Wind/Sky`).**
     - **Action:** A `Terminal` component in the UI listens for Tauri events.
@@ -181,7 +181,7 @@ sequenceDiagram
       Xterm.js instance.
     - That event is triggered by the initial user action.
     - When it receives a `sky://terminal/data` event, it finds the correct
-      Xterm.js instance by its `TerminalId`.
+      Xterm.js instance by its `TerminalID`.
     - It calls `xterm.write(data)`.
     - The shell's output now appears in the UI.
 
@@ -197,7 +197,7 @@ sequenceDiagram
     - It uses its `onData` event handler to send the input string to the native
       backend.
     - It does this through a Tauri command:
-      `TauriInvoke("mountain://terminal/send-text", { Id: TerminalId, Text: "ls -la\r" })`.
+      `TauriInvoke("mountain://terminal/send-text", { Id: TerminalID, Text: "ls -la\r" })`.
 
 9. **`track.rs` and `handlers/terminal/TerminalLogic.rs` (`Mountain`).**
     - **Action:** The `mountain://terminal/send-text` command is dispatched to
@@ -205,7 +205,7 @@ sequenceDiagram
     - `track` creates and runs the `Common::terminal::SendTextToTerminal`
       effect.
     - The `SendTextToTerminalLogic` handler is executed.
-    - It looks up the `TerminalStateDto` for the given `TerminalId` in
+    - It looks up the `TerminalStateDto` for the given `TerminalID` in
       `AppState`.
     - It sends the input string, `ls -la\r`, to the `mpsc` sender channel.
     - That channel was stored in the `TerminalStateDto`.

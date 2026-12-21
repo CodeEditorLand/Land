@@ -52,7 +52,7 @@ The two tracks are **not mutually exclusive**. Key points:
 - Individual operations are promoted to `Track B` when a measured benefit
   exists.
 - `Cocoon`'s `<Namespace>Route.ts` tier router, documented in
-  `Cocoon/Source/Services/Handler/VscodeAPI/ROUTING.md`, decides per-call.
+  `Cocoon/Source/Services/Handler/VSCodeAPI/ROUTING.md`, decides per-call.
 
 ## Dual-track routing 🗺️
 
@@ -108,7 +108,7 @@ Status symbols:
 | Partial       | Partial - `RPC` wired but UI render gap, or missing sub-method                          |
 | Stubbed       | Stubbed / dropped-on-floor - registration accepted, no effect                           |
 | Not attempted | Not yet attempted                                                                       |
-| Stock lift    | Pure-function lift (stateless, no `RPC`) landed via `Cocoon/.../VscodeAPI/StockLift.ts` |
+| Stock lift    | Pure-function lift (stateless, no `RPC`) landed via `Cocoon/.../VSCodeAPI/StockLift.ts` |
 
 ---
 
@@ -448,7 +448,7 @@ following glue must exist (most already does):
 Roadmap (concrete, in dependency order):
 
 1. Lift `rpcProtocol.ts` into `Cocoon` -> export from
-   `Cocoon/Source/Services/Handler/VscodeAPI/StockLift.ts`.
+   `Cocoon/Source/Services/Handler/VSCodeAPI/StockLift.ts`.
 2. Lift `extHost.protocol.ts` unchanged; expose `ExtHostContext` and
    `MainContext` as importable constants.
 3. Add `Cocoon` <-> `Sky` `Mountain`-relay lane: pair of `gRPC` notifications

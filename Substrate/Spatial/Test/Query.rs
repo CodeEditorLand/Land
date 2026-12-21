@@ -21,13 +21,13 @@ use Spatial::{
 
 #[derive(Debug)]
 struct Path_Item {
-	Id:String,
+	ID:String,
 
 	Path:String,
 }
 
 impl Spatial::Query::Path_Row for Path_Item {
-	fn Id(&self) -> &str { &self.Id }
+	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
 }
@@ -54,8 +54,8 @@ impl Spatial::Query::Keyed_Row for Keyed_Item {
 	fn Value(&self) -> &str { &self.Value }
 }
 
-fn Row(Id:&str, Path:&str) -> Path_Item {
-	Path_Item { Id:Id.to_string(), Path:Path.to_string() }
+fn Row(ID:&str, Path:&str) -> Path_Item {
+	Path_Item { ID:ID.to_string(), Path:Path.to_string() }
 }
 
 fn Link(Target:&str) -> Link_Item { Link_Item { Target:Target.to_string() } }
@@ -64,8 +64,8 @@ fn Keyed(Key:&str, Value:&str) -> Keyed_Item {
 	Keyed_Item { Key:Key.to_string(), Value:Value.to_string() }
 }
 
-fn Ids<'a>(Rows:&[&'a Path_Item]) -> Vec<&'a str> {
-	Rows.iter().map(|Each| Each.Id.as_str()).collect()
+fn IDs<'a>(Rows:&[&'a Path_Item]) -> Vec<&'a str> {
+	Rows.iter().map(|Each| Each.ID.as_str()).collect()
 }
 
 #[test]
@@ -93,11 +93,11 @@ fn In_Selects_Subtree_Rows_And_Skips_Bad_Paths() {
 		Row("empty", ""),
 	];
 
-	assert_eq!(Ids(&In(&Rows, Module)), vec!["module", "declaration", "deep"]);
+	assert_eq!(IDs(&In(&Rows, Module)), vec!["module", "declaration", "deep"]);
 
-	assert_eq!(Ids(&In(&Rows, Declaration)), vec!["declaration", "deep"]);
+	assert_eq!(IDs(&In(&Rows, Declaration)), vec!["declaration", "deep"]);
 
-	assert_eq!(Ids(&In(&Rows, Other)), vec!["other"]);
+	assert_eq!(IDs(&In(&Rows, Other)), vec!["other"]);
 
 	let Empty = In::<Path_Item>(&[], Module);
 
@@ -119,12 +119,12 @@ fn In_Path_Derives_The_Query_Cell_And_Refuses_Deep_Paths() {
 
 	let Module_Rows = In_Path(&Rows, &["src/statusbar.ts"]).expect("path maps");
 
-	assert_eq!(Ids(&Module_Rows), vec!["module", "declaration", "deep"]);
+	assert_eq!(IDs(&Module_Rows), vec!["module", "declaration", "deep"]);
 
 	let Decl_Rows =
 		In_Path(&Rows, &["src/statusbar.ts", "IStatusbar"]).expect("path maps");
 
-	assert_eq!(Ids(&Decl_Rows), vec!["declaration", "deep"]);
+	assert_eq!(IDs(&Decl_Rows), vec!["declaration", "deep"]);
 
 	let Too_Deep = vec!["p"; 8];
 

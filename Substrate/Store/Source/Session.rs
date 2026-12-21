@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Session` rows `{ Id, Started, Ended, Revision, Selection }` MUST record
+//! - `Session` rows `{ ID, Started, Ended, Revision, Selection }` MUST record
 //!   one Console session over the store, naming start/end, revision and
 //!   selection.
 //! - Rows MUST be declared through `Family!` (`Projection: "sessions"`); a row
@@ -31,7 +31,7 @@ Family! {
 	Append: true,
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Started: String,
 
@@ -42,12 +42,12 @@ Family! {
 		Selection: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Started.is_empty() {
+		if Each.ID.is_empty() || Each.Started.is_empty() {
 			return Err(String::from("a session needs an id and a start"));
 		}
 
@@ -61,7 +61,7 @@ Family! {
 pub fn Ensure(
 	Store:&std::path::Path,
 
-	Id:&str,
+	ID:&str,
 
 	Started:&str,
 
@@ -71,14 +71,14 @@ pub fn Ensure(
 ) -> Result<Type, String> {
 	let Row = S!(Read(Store) |> Default);
 
-	if let Some(One) = Row.iter().find(|Each| Each.Id == Id) {
+	if let Some(One) = Row.iter().find(|Each| Each.ID == ID) {
 		return Ok(One.clone());
 	}
 
 	let One = Type {
 		Ended:String::new(),
 
-		Id:Id.to_string(),
+		ID:ID.to_string(),
 
 		Revision:Revision.to_string(),
 
@@ -97,13 +97,13 @@ pub fn Ensure(
 pub fn Finish(
 	Store:&std::path::Path,
 
-	Id:&str,
+	ID:&str,
 
 	Ended:&str,
 ) -> Result<(), String> {
 	let Row = S!(Read(Store) |> Default);
 
-	let One = S!(Let_Some(Row.iter().find(|Each| Each.Id == Id), One, {
+	let One = S!(Let_Some(Row.iter().find(|Each| Each.ID == ID), One, {
 		return Ok(());
 	}));
 

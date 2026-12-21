@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Reference` rows `{ Id, Source, Concepts, Family }` MUST catalogue one
+//! - `Reference` rows `{ ID, Source, Concepts, Family }` MUST catalogue one
 //!   external model by id and source name only, naming the informed family.
 //! - Rows MUST be declared through `Family!` (`Projection: "references"`); a
 //!   reference without id, source or family MUST be refused.
@@ -25,7 +25,7 @@ Family! {
 	Projection: "references",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Source: String,
 
@@ -34,12 +34,12 @@ Family! {
 		Family: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Source.is_empty() || Each.Family.is_empty() {
+		if Each.ID.is_empty() || Each.Source.is_empty() || Each.Family.is_empty() {
 			return Err(String::from(
 				"a reference needs an id, a source and a family",
 			));
@@ -53,13 +53,13 @@ Family! {
 
 /// The external reference models the store's design borrows from.
 fn Defaults_Decl() -> Vec<Type> {
-	let Row = |Id:&str, Source:&str, Concepts:&[&str], Family:&str| {
+	let Row = |ID:&str, Source:&str, Concepts:&[&str], Family:&str| {
 		Type {
 			Concepts:S!(Texted_List(Concepts)),
 
 			Family:String::from(Family),
 
-			Id:String::from(Id),
+			ID:String::from(ID),
 
 			Source:String::from(Source),
 		}

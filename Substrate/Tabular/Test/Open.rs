@@ -56,12 +56,12 @@ fn Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows() {
 
 	assert!(!At.is_file());
 
-	let Db = Open::Write(&At).expect("create store");
+	let DB = Open::Write(&At).expect("create store");
 
 	assert!(At.is_file());
 
 	{
-		let Write = Db.begin_write().expect("begin write");
+		let Write = DB.begin_write().expect("begin write");
 
 		{
 			let mut Source =
@@ -75,11 +75,11 @@ fn Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows() {
 		Write.commit().expect("commit");
 	}
 
-	drop(Db);
+	drop(DB);
 
-	let Db = Open::Write(&At).expect("reopen store");
+	let DB = Open::Write(&At).expect("reopen store");
 
-	let Read = Db.begin_read().expect("begin read");
+	let Read = DB.begin_read().expect("begin read");
 
 	let Source = Read.open_table(Table::Source).expect("open table");
 
@@ -94,10 +94,10 @@ fn Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows() {
 fn Read_Sees_Committed_Rows() {
 	let At = Scratch("read");
 
-	let Db = Open::Write(&At).expect("create store");
+	let DB = Open::Write(&At).expect("create store");
 
 	{
-		let Write = Db.begin_write().expect("begin write");
+		let Write = DB.begin_write().expect("begin write");
 
 		{
 			let mut Route = Write.open_table(Table::Route).expect("open table");
@@ -108,11 +108,11 @@ fn Read_Sees_Committed_Rows() {
 		Write.commit().expect("commit");
 	}
 
-	drop(Db);
+	drop(DB);
 
-	let Db = Open::Read(&At).expect("open read-only");
+	let DB = Open::Read(&At).expect("open read-only");
 
-	let Read = Db.begin_read().expect("begin read");
+	let Read = DB.begin_read().expect("begin read");
 
 	let Route = Read.open_table(Table::Route).expect("open table");
 

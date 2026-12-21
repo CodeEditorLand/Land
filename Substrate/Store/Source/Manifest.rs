@@ -70,9 +70,9 @@ pub fn Derive(
 			crate::Composition::Provides_Capability(Composition, Capability);
 
 		if Present {
-			Included.push(format!("cap:{}", Capability.Id));
+			Included.push(format!("cap:{}", Capability.ID));
 		} else if Capability.Compiled {
-			Forbidden.push(format!("cap:{}", Capability.Id));
+			Forbidden.push(format!("cap:{}", Capability.ID));
 
 			for Token in &Capability.Tokens {
 				Forbidden.push(Token.clone());
@@ -104,7 +104,7 @@ pub fn Derive(
 
 	Forbidden.dedup();
 
-	Type { Composition:Composition.Id.clone(), Forbidden, Included }
+	Type { Composition:Composition.ID.clone(), Forbidden, Included }
 }
 
 /// Measure a binary against forbidden tokens (plain Rust byte scan, no tool).
@@ -198,7 +198,7 @@ pub fn Verify(
 		let Included = Manifest
 			.Included
 			.iter()
-			.any(|Each| *Each == format!("cap:{}", Capability.Id));
+			.any(|Each| *Each == format!("cap:{}", Capability.ID));
 
 		if !Included {
 			continue;
@@ -243,25 +243,25 @@ pub fn Derive_From_Rails(
 	// One lookup per rail, not one scan: the loop below asks for a capability
 	// or a route by id once for every rail in the composition.
 	let Capabilities_By_ID:BBTreeMap<&str, &crate::Capability::Type> =
-		Capabilities.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
+		Capabilities.iter().map(|Each| (Each.ID.as_str(), Each)).collect();
 
 	let Routes_By_Command:BBTreeMap<&str, &crate::Route::Type> =
 		Routes.iter().map(|Each| (Each.Command.as_str(), Each)).collect();
 
 	for Rail in Rails {
-		if let Some(Id) = Rail.Id.strip_prefix("Capability/") {
+		if let Some(ID) = Rail.ID.strip_prefix("Capability/") {
 			if Rail.State == "On" {
-				Included.push(format!("cap:{Id}"));
-			} else if let Some(Capability) = Capabilities_By_ID.get(Id) {
+				Included.push(format!("cap:{ID}"));
+			} else if let Some(Capability) = Capabilities_By_ID.get(ID) {
 				if Capability.Compiled {
-					Forbidden.push(format!("cap:{Id}"));
+					Forbidden.push(format!("cap:{ID}"));
 
 					for Token in &Capability.Tokens {
 						Forbidden.push(Token.clone());
 					}
 				}
 			}
-		} else if let Some(Command) = Rail.Id.strip_prefix("Route/") {
+		} else if let Some(Command) = Rail.ID.strip_prefix("Route/") {
 			let Route = Routes_By_Command.get(Command);
 
 			if Rail.State == "On" {
@@ -293,5 +293,5 @@ pub fn Derive_From_Rails(
 
 	Forbidden.dedup();
 
-	Type { Composition:Composition.Id.clone(), Forbidden, Included }
+	Type { Composition:Composition.ID.clone(), Forbidden, Included }
 }

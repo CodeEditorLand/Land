@@ -30,7 +30,7 @@ Family! {
 
 	Field {
 		/// The extension identifier (`publisher.name`).
-		Id: String,
+		ID: String,
 
 		/// The directory under the upstream `extensions/` tree.
 		Directory: String,
@@ -54,12 +54,12 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Directory.is_empty() {
+		if Each.ID.is_empty() || Each.Directory.is_empty() {
 			return Err(String::from(
 				"an extension needs an id and a directory",
 			));
@@ -80,7 +80,7 @@ Family! {
 				format!(
 					"extension {} has a malformed dependency entry `{}`",
 
-					Each.Id, Dependency
+					Each.ID, Dependency
 				)
 			));
 		}

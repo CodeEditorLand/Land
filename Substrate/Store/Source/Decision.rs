@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Decision` rows `{ Id, Subject, Kind, Why, Gate }` MUST record one
+//! - `Decision` rows `{ ID, Subject, Kind, Why, Gate }` MUST record one
 //!   explicit decision (`Waiver`, `Stub`, `Refusal`, `Mapping`) with reason and
 //!   enforcing gate.
 //! - Rows MUST be declared through `Family!` (`Projection: "decisions"`); a
@@ -26,7 +26,7 @@ Family! {
 	Projection: "decisions",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Subject: String,
 
@@ -38,19 +38,19 @@ Family! {
 		Gate: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Subject.is_empty() || Each.Kind.is_empty() || Each.Why.is_empty() || Each.Gate.is_empty() {
+		if Each.ID.is_empty() || Each.Subject.is_empty() || Each.Kind.is_empty() || Each.Why.is_empty() || Each.Gate.is_empty() {
 			return Err(String::from("a decision needs an id, subject, kind, why and gate"));
 		}
 
 		S!(Guard(
 			["Waiver", "Stub", "Refusal", "Mapping", "Ignore"].contains(&Each.Kind.as_str()),
 
-			format!("decision `{}` has unknown kind `{}`", Each.Id, Each.Kind)
+			format!("decision `{}` has unknown kind `{}`", Each.ID, Each.Kind)
 		));
 
 		Ok(())
@@ -63,7 +63,7 @@ Family! {
 fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Type {
-			Id:String::from("Rest-Services-Wave"),
+			ID:String::from("Rest-Services-Wave"),
 
 			Subject:String::from("Substrate/Store::Service"),
 
@@ -77,7 +77,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			Gate:String::from("cargo test -p Rest --test Model"),
 		},
 		Type {
-			Id:String::from("Enclosing-Enums"),
+			ID:String::from("Enclosing-Enums"),
 
 			Subject:String::from("Substrate/Store::State"),
 
@@ -91,7 +91,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			Gate:String::from("cargo test -p Store --test DocumentState"),
 		},
 		Type {
-			Id:String::from("Route-OpenWalkthrough-Stub"),
+			ID:String::from("Route-OpenWalkthrough-Stub"),
 
 			Subject:String::from(
 				"Substrate/Store::Route::workbench.action.openWalkthrough",

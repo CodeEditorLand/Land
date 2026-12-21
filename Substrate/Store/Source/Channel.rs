@@ -34,7 +34,7 @@ Family! {
 
 	Field {
 		/// The channel id (`registerChannel('id', ...)`).
-		Id: String,
+		ID: String,
 
 		/// The handler expression, as source text (trimmed) - the evidence for the
 		/// id.
@@ -60,12 +60,12 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| format!("{}@{}", Each.Id, Each.Module),
+	Key: |Each: &Type| format!("{}@{}", Each.ID, Each.Module),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() {
+		if Each.ID.is_empty() {
 			return Err(String::from("a channel needs an id"));
 		}
 
@@ -112,20 +112,20 @@ pub fn Reach(
 		for Service in Services {
 			let Matched = match One.Service.is_empty() {
 				true => {
-					let Target_Hit = Service.Id.len() >= 6
-						&& One.Target.contains(&Service.Id);
+					let Target_Hit = Service.ID.len() >= 6
+						&& One.Target.contains(&Service.ID);
 
-					let Stem = Service.Id.strip_suffix("Service").unwrap_or("");
+					let Stem = Service.ID.strip_suffix("Service").unwrap_or("");
 
 					let Name_Hit = Stem.len() >= 6
-						&& (One.Id == Stem
-							|| One.Id == format!("{Stem}Service"));
+						&& (One.ID == Stem
+							|| One.ID == format!("{Stem}Service"));
 
 					Target_Hit || Name_Hit
 				},
 
 				false => {
-					One.Service == Service.Id || One.Service == Service.Symbol
+					One.Service == Service.ID || One.Service == Service.Symbol
 				},
 			};
 
@@ -134,8 +134,8 @@ pub fn Reach(
 			}
 
 			let Pair = (
-				format!("{}@{}", One.Id, One.Module),
-				format!("{}@{}", Service.Id, Service.Module),
+				format!("{}@{}", One.ID, One.Module),
+				format!("{}@{}", Service.ID, Service.Module),
 			);
 
 			if !Out.contains(&Pair) {

@@ -56,7 +56,7 @@ fn The_Default_Template_And_Projection_Validate() {
 		assert!(
 			ControlFlow::Validate(Path::new(""), Each).is_ok(),
 			"template `{}` validates",
-			Each.Id
+			Each.ID
 		);
 	}
 
@@ -64,7 +64,7 @@ fn The_Default_Template_And_Projection_Validate() {
 		assert!(
 			FlowProjection::Validate(Path::new(""), Each).is_ok(),
 			"projection `{}` validates",
-			Each.Id
+			Each.ID
 		);
 	}
 }

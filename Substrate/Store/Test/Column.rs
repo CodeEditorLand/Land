@@ -71,7 +71,7 @@ fn derive_reads_property_signatures_and_indexes_fold_flags() {
 			Derivation:"test".to_string(),
 			Extends:vec![],
 			Holes:vec![],
-			Id:"editor#Position".to_string(),
+			ID:"editor#Position".to_string(),
 			Kind:"interface".to_string(),
 			Line:Some(1),
 			Members:vec![
@@ -135,7 +135,7 @@ fn derive_reads_property_signatures_and_indexes_fold_flags() {
 fn derive_dedupes_columns_across_two_schemas_of_one_name() {
 	let At = Scratch("dedupe");
 
-	let Row = |Id:&str, Module:&str, Members:Vec<Schema::Member>| {
+	let Row = |ID:&str, Module:&str, Members:Vec<Schema::Member>| {
 		Schema::Type {
 			Derivation:"test".to_string(),
 
@@ -143,7 +143,7 @@ fn derive_dedupes_columns_across_two_schemas_of_one_name() {
 
 			Holes:vec![],
 
-			Id:Id.to_string(),
+			ID:ID.to_string(),
 
 			Kind:"interface".to_string(),
 

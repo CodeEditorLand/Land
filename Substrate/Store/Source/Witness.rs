@@ -37,7 +37,7 @@ macro_rules! Witness {
 			$crate::Requirement::Type {
 				Element:$Element.to_string(),
 
-				Id:ID.to_string(),
+				ID:ID.to_string(),
 
 				Subject:$Subject.to_string(),
 

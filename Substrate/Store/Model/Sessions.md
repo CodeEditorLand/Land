@@ -3,7 +3,7 @@
 # Store - Sessions
 
 revision: `working-tree`
-digest: `543457db5a0a8e9cf901689808c5cbb9152ce38365234d5a773133d9d9d3be26`
+digest: `235c1eb9edc52575c504796513fb11c2828b08e208466bef2876bb8d4cc6ef77`
 
-| Id | Started | Ended | Revision | Selection |
+| ID | Started | Ended | Revision | Selection |
 |---|---|---|---|---|

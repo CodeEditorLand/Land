@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Substitution` rows `{ Id, Boundary, Contract, Impl, Verification, Retired
+//! - `Substitution` rows `{ ID, Boundary, Contract, Impl, Verification, Retired
 //!   }` MUST record one replacement per boundary: contract, implementation,
 //!   admitting verification and retirement state.
 //! - Rows MUST be declared through `Family!` (`Projection: "substitutions"`); a
@@ -27,7 +27,7 @@ Family! {
 	Projection: "substitutions",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Boundary: String,
 
@@ -40,12 +40,12 @@ Family! {
 		Retired: bool,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Boundary.is_empty()
 
@@ -70,7 +70,7 @@ Family! {
 /// The substitutions the store records today.
 fn Defaults_Decl() -> Vec<Type> {
 	vec![Type {
-		Id:String::from("Rest-Command-Scan"),
+		ID:String::from("Rest-Command-Scan"),
 
 		Boundary:String::from("VSCode-CommandRegistry"),
 

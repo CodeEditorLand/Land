@@ -24,7 +24,7 @@ const Child_Key:&str = "0c00000000000000";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 struct Record {
-	Id:String,
+	ID:String,
 
 	Path:String,
 
@@ -34,9 +34,9 @@ struct Record {
 }
 
 impl Record {
-	fn New(Id:&str, Path:&str, Region:&str) -> Self {
+	fn New(ID:&str, Path:&str, Region:&str) -> Self {
 		Self {
-			Id:Id.to_string(),
+			ID:ID.to_string(),
 
 			Path:Path.to_string(),
 
@@ -54,7 +54,7 @@ fn Seal_Of(Region:&str) -> u32 {
 }
 
 impl Row for Record {
-	fn Id(&self) -> &str { &self.Id }
+	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
 
@@ -71,7 +71,7 @@ fn Apply_Recomputes_The_Cover_And_Reseals_Without_Mutating_Input() {
 
 	let Output = Apply(&Input);
 
-	assert_eq!(Output.Id, "row");
+	assert_eq!(Output.ID, "row");
 
 	assert_eq!(Output.Path, Input.Path);
 
@@ -141,9 +141,9 @@ fn Stale_Names_Rows_Whose_Region_Disagrees_With_Path() {
 
 	let Clean = Apply(&Dirty);
 
-	let Ids:Vec<String> = Stale(&[Clean.clone(), Dirty.clone(), Wrong.clone()]);
+	let IDs:Vec<String> = Stale(&[Clean.clone(), Dirty.clone(), Wrong.clone()]);
 
-	assert_eq!(Ids, vec![String::from("dirty"), String::from("wrong")]);
+	assert_eq!(IDs, vec![String::from("dirty"), String::from("wrong")]);
 
 	assert!(Stale(&[Clean]).is_empty());
 

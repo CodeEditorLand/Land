@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Consumer` rows MUST record one `(service row, referrer module)` pair:
-//!   `Id@Module`, symbol, tree-relative module and context.
+//!   `ID@Module`, symbol, tree-relative module and context.
 //! - A consumer without a service or module MUST be refused at write.
 //!
 //! ## Limits
@@ -27,7 +27,7 @@ Family! {
 	Projection: "consumers",
 
 	Field {
-		/// The service row key (`Id@Module`) the referrer consumes.
+		/// The service row key (`ID@Module`) the referrer consumes.
 		Service: String,
 
 		/// The service symbol the referrer names.
@@ -97,7 +97,7 @@ pub fn Derive(
 			continue;
 		}));
 
-		let Key = format!("{}@{}", One.Id, One.Module);
+		let Key = format!("{}@{}", One.ID, One.Module);
 
 		for File in Files {
 			if File == &One.Module {

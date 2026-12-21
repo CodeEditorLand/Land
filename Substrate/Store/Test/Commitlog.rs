@@ -93,7 +93,7 @@ fn a_rolled_back_transaction_leaves_no_commitlog_row() {
 	let Hook = Store::Hook::Type {
 		Event:"Write".to_string(),
 
-		Id:"Store/Host_Entry/Bad".to_string(),
+		ID:"Store/Host_Entry/Bad".to_string(),
 
 		Module:"Store".to_string(),
 

@@ -76,22 +76,22 @@ fn A_Child_Cell_Computes_Its_Level_Parent_And_Token() {
 
 	let Child = Root - Root + 3 * (Root >> 2);
 
-	let Id =
+	let ID =
 		Spatial::Cell::Parse_Key(&Spatial::Cell::Key(Child)).expect("parses");
 
-	assert_eq!(Spatial::Cell::Level(Id), 1);
+	assert_eq!(Spatial::Cell::Level(ID), 1);
 
-	assert_eq!(Spatial::Cell::Face(Id), 0);
+	assert_eq!(Spatial::Cell::Face(ID), 0);
 
 	assert_eq!(
-		Spatial::Cell::Parent(Id).map(Spatial::Cell::Key),
+		Spatial::Cell::Parent(ID).map(Spatial::Cell::Key),
 		Some(Spatial::Cell::Key(Root))
 	);
 
-	assert_eq!(Spatial::Cell::Token(Id), "0c");
+	assert_eq!(Spatial::Cell::Token(ID), "0c");
 
 	let mut Each = S2::Cell::Type {
-		Cell:Spatial::Cell::Key(Id),
+		Cell:Spatial::Cell::Key(ID),
 
 		Digest:String::new(),
 
@@ -137,11 +137,11 @@ fn Child_And_Key_Of_Embed_Text_At_A_Level() {
 		"the embedding is deterministic"
 	);
 
-	let Id = Spatial::Cell::Parse_Key(&Key).expect("key parses");
+	let ID = Spatial::Cell::Parse_Key(&Key).expect("key parses");
 
-	assert_eq!(Spatial::Cell::Level(Id), 1);
+	assert_eq!(Spatial::Cell::Level(ID), 1);
 
-	assert_eq!(Spatial::Cell::Face(Id), 0);
+	assert_eq!(Spatial::Cell::Face(ID), 0);
 
 	let Deeper = Spatial::Cell::Key_Of("RendererMain", 4);
 
@@ -160,7 +160,7 @@ fn Child_And_Key_Of_Embed_Text_At_A_Level() {
 
 	Each.Level = 1;
 
-	Each.Token = Spatial::Cell::Token(Id);
+	Each.Token = Spatial::Cell::Token(ID);
 
 	Each.Digest = S2::Cell::Digest_For(&Each);
 

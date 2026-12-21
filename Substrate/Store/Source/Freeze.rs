@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Freeze` rows `{ Id, Variant, Kind, Target, Key, Value, Digest, Derivation
+//! - `Freeze` rows `{ ID, Variant, Kind, Target, Key, Value, Digest, Derivation
 //!   }` MUST record one frozen constant; `Digest` is SHA-256 over
 //!   `Variant|Kind|Target|Key|Value` checked at write; `For_Variant` MUST
-//!   return rows ordered by `Id`; `Set_Digest` MUST seal the whole set.
+//!   return rows ordered by `ID`; `Set_Digest` MUST seal the whole set.
 //! - A freeze without id, variant, kind, target, key or value, a kind outside
 //!   `Define`/`Product`/`Folder`/`Platform`/`Exclude`/`Configure`/`Substitute`,
 //!   or a mismatched digest MUST be refused.
@@ -34,7 +34,7 @@ Family! {
 
 	Field {
 		/// The freeze id (`Variant/Kind/Target/Key`).
-		Id: String,
+		ID: String,
 
 		/// The build variant this constant is frozen for.
 		Variant: String,
@@ -59,12 +59,12 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Variant.is_empty()
 
@@ -85,7 +85,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"freeze",
 
-			&Each.Id,
+			&Each.ID,
 
 			"kind",
 
@@ -118,11 +118,11 @@ Family! {
 			Each.Variant, Each.Kind, Each.Target, Each.Key
 		);
 
-		if Each.Id != Expected {
+		if Each.ID != Expected {
 			return Err(format!(
 				"freeze id `{}` must be `{Expected}`",
 
-				Each.Id
+				Each.ID
 			));
 		}
 
@@ -130,11 +130,11 @@ Family! {
 			return Err(format!(
 				"freeze `{}` value `{}` is not a JSON literal",
 
-				Each.Id, Each.Value
+				Each.ID, Each.Value
 			));
 		}
 
-		Operational::Seal::Sealed("freeze", &Each.Id, &Each.Digest, &Digest_For(Each))?;
+		Operational::Seal::Sealed("freeze", &Each.ID, &Each.Digest, &Digest_For(Each))?;
 
 		Ok(())
 	},
@@ -153,7 +153,7 @@ pub fn Digest_For(Each:&Type) -> String {
 	])
 }
 
-/// One variant's freezes, ordered by `Id`.
+/// One variant's freezes, ordered by `ID`.
 pub fn For_Variant(
 	Store:&std::path::Path,
 
@@ -164,14 +164,14 @@ pub fn For_Variant(
 		.filter(|Each| Each.Variant == Variant)
 		.collect();
 
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
+	crate::Family::Sort_By(&mut Out, |Each| Each.ID.clone());
 
 	Ok(Out)
 }
 
-/// The seal of a frozen set: SHA-256 over `Id|Digest` lines sorted by `Id`.
+/// The seal of a frozen set: SHA-256 over `ID|Digest` lines sorted by `ID`.
 pub fn Set_Digest(Rows:&[Type]) -> String {
-	crate::Family::Set_Digest(Rows, |Each| &Each.Id, |Each| &Each.Digest)
+	crate::Family::Set_Digest(Rows, |Each| &Each.ID, |Each| &Each.Digest)
 }
 
 /// Derive `Freeze` rows from the product descriptor and the `Env` facts.
@@ -256,7 +256,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 				Digest:String::new(),
 
-				Id:format!("{Variant}/Product/product/{Key}"),
+				ID:format!("{Variant}/Product/product/{Key}"),
 
 				Key,
 
@@ -280,7 +280,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	// platform; cross-compiling needs a declared target instead of this host.
 	Rows.extend(Platform_Rows(&Variant));
 
-	crate::Family::Sort_By(&mut Rows, |Each| Each.Id.clone());
+	crate::Family::Sort_By(&mut Rows, |Each| Each.ID.clone());
 
 	Ok(Rows)
 }
@@ -288,13 +288,13 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 /// The `platform.ts` exports a native desktop build proves: one `Platform`
 /// freeze per flag, `true` for the host OS and `false` for the other arms.
 fn Platform_Rows(Variant:&str) -> Vec<Type> {
-	let Os = std::env::consts::OS;
+	let OS = std::env::consts::OS;
 
-	let Mac = Os == "macos";
+	let Mac = OS == "macos";
 
-	let Windows = Os == "windows";
+	let Windows = OS == "windows";
 
-	let Linux = Os == "linux";
+	let Linux = OS == "linux";
 
 	let Flags:[(&str, bool); 11] = [
 		("isWindows", Windows),
@@ -314,11 +314,11 @@ fn Platform_Rows(Variant:&str) -> Vec<Type> {
 		.iter()
 		.map(|(Key, Value)| {
 			let mut Row = Type {
-				Derivation:format!("platform.ts/host/{Os}"),
+				Derivation:format!("platform.ts/host/{OS}"),
 
 				Digest:String::new(),
 
-				Id:format!("{Variant}/Platform/vs/base/common/platform/{Key}"),
+				ID:format!("{Variant}/Platform/vs/base/common/platform/{Key}"),
 
 				Key:Key.to_string(),
 

@@ -55,7 +55,7 @@ pub fn Emit_Cfg_Flags(
 
 	let Routes = Snapshot.Routes;
 
-	let Rails = if Compositions.iter().any(|Each| Each.Id == Active.Composition)
+	let Rails = if Compositions.iter().any(|Each| Each.ID == Active.Composition)
 	{
 		Store::Rail::Reduce(
 			&Capabilities,
@@ -127,7 +127,7 @@ pub fn Emit_Route_Registration(
 
 				Rails = if Compositions
 					.iter()
-					.any(|Each| Each.Id == Active.Composition)
+					.any(|Each| Each.ID == Active.Composition)
 				{
 					Store::Rail::Reduce(
 						&Capabilities,

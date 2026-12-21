@@ -33,7 +33,7 @@ Family! {
 
 	Field {
 		/// The proxy name (`createProxyIdentifier('MainThreadX')`).
-		Id: String,
+		ID: String,
 
 		/// The shape interface named in the type argument, or empty when absent.
 		Interface: String,
@@ -49,12 +49,12 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| format!("{}@{}", Each.Id, Each.Module),
+	Key: |Each: &Type| format!("{}@{}", Each.ID, Each.Module),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() {
+		if Each.ID.is_empty() {
 			return Err(String::from("a proxy needs an id"));
 		}
 

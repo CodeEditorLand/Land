@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Host_Contract` rows `{ Id, Operations, Version, Digest }` MUST name the
+//! - `Host_Contract` rows `{ ID, Operations, Version, Digest }` MUST name the
 //!   host-neutral platform ports; rows are self-sealing over
-//!   `Id|Version|Operations`.
+//!   `ID|Version|Operations`.
 //! - A contract without id, version or operation, a repeated operation, or a
 //!   mismatched digest MUST be refused.
 //!
@@ -31,7 +31,7 @@ Family! {
 
 	Field {
 		/// Stable contract id (`Host/Contract`).
-		Id: String,
+		ID: String,
 
 		/// The port names the contract requires.
 		Operations: Vec<String>,
@@ -39,11 +39,11 @@ Family! {
 		/// The contract version.
 		Version: String,
 
-		/// SHA-256 over `Id|Version|Operations`.
+		/// SHA-256 over `ID|Version|Operations`.
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
@@ -51,14 +51,14 @@ Family! {
 		Operational::Seal::Require(
 			"a host contract",
 
-			&[("Id", &Each.Id), ("Version", &Each.Version)],
+			&[("Id", &Each.ID), ("Version", &Each.Version)],
 		)?;
 
 		if Each.Operations.is_empty() {
 			return Err(format!(
 				"host contract `{}` declares no operation",
 
-				Each.Id
+				Each.ID
 			));
 		}
 
@@ -70,7 +70,7 @@ Family! {
 				return Err(format!(
 					"host contract `{}` has an empty operation",
 
-					Each.Id
+					Each.ID
 				));
 			}
 
@@ -80,7 +80,7 @@ Family! {
 				format!(
 					"host contract `{}` repeats operation `{Operation}`",
 
-					Each.Id
+					Each.ID
 				)
 			));
 		}
@@ -88,7 +88,7 @@ Family! {
 		Operational::Seal::Sealed(
 			"host contract",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -109,7 +109,7 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	let Operations = Operations.join(",");
 
-	Operational::Seal::Digest(&[&Each.Id, &Each.Version, &Operations])
+	Operational::Seal::Digest(&[&Each.ID, &Each.Version, &Operations])
 }
 
 /// The host-neutral ports the core and the templates may call.
@@ -135,7 +135,7 @@ fn Defaults_Decl() -> Vec<Type> {
 	let mut Row = Type {
 		Digest:String::new(),
 
-		Id:String::from("Host/Contract"),
+		ID:String::from("Host/Contract"),
 
 		Operations,
 

@@ -71,14 +71,14 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	for Service in &Services {
 		let Own_Channels:Vec<String> = Channels
 			.iter()
-			.filter(|Each| Each.Service == Service.Id)
-			.map(|Each| Each.Id.clone())
+			.filter(|Each| Each.Service == Service.ID)
+			.map(|Each| Each.ID.clone())
 			.collect();
 
 		let Own_Proxies:Vec<String> = Proxies
 			.iter()
 			.filter(|Each| Each.Interface == Service.Symbol)
-			.map(|Each| Each.Id.clone())
+			.map(|Each| Each.ID.clone())
 			.collect();
 
 		let Stripped = Service.Symbol.strip_prefix('I').filter(|Rest| {
@@ -107,7 +107,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 			Proxies:Own_Proxies,
 
-			Schemas:Own_Schemas.iter().map(|Each| Each.Id.clone()).collect(),
+			Schemas:Own_Schemas.iter().map(|Each| Each.ID.clone()).collect(),
 
 			Service:Service.Key(),
 		});

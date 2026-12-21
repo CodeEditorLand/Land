@@ -46,13 +46,13 @@ mod Support;
 
 use Support::Scratch;
 
-fn Rule_Row(Id:&str, Target:&str, Kind:&str, Inputs:&[&str]) -> Rule::Type {
+fn Rule_Row(ID:&str, Target:&str, Kind:&str, Inputs:&[&str]) -> Rule::Type {
 	let mut Each = Rule::Type {
 		Derivation:String::from("test"),
 
 		Digest:String::new(),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Inputs:Inputs.iter().map(|Each| String::from(*Each)).collect(),
 
@@ -66,11 +66,11 @@ fn Rule_Row(Id:&str, Target:&str, Kind:&str, Inputs:&[&str]) -> Rule::Type {
 	Each
 }
 
-fn Rail_Row(Id:&str, State:&str) -> Rail::Type {
+fn Rail_Row(ID:&str, State:&str) -> Rail::Type {
 	Rail::Type {
 		Digest:String::from("seed"),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Seq:1,
 
@@ -132,8 +132,8 @@ fn Apply_Derives_Every_Kind_And_Is_Idempotent() {
 
 	let (Rails, Touches) = Rule::Apply(&Existing, &Rules, 4).expect("folds");
 
-	let State = |Id:&str| {
-		Rails.iter().find(|Each| Each.Id == Id).map(|Each| Each.State.clone())
+	let State = |ID:&str| {
+		Rails.iter().find(|Each| Each.ID == ID).map(|Each| Each.State.clone())
 	};
 
 	assert_eq!(State("Rail/All").as_deref(), Some("Off"));
@@ -188,7 +188,7 @@ fn A_Cycle_Is_Refused_By_The_Budget() {
 #[test]
 fn Probe_Rows_Validate_And_Round_Trip() {
 	let Each = Probe::Type {
-		Id:String::from("Boot.Advance.Sent"),
+		ID:String::from("Boot.Advance.Sent"),
 
 		Point:String::from("sent"),
 

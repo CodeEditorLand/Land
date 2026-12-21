@@ -167,8 +167,8 @@ pub(super) fn Occurrences(Source:&str, Name:&str) -> usize {
 	fn Walk(Stream:proc_macro2::TokenStream, Name:&str, Count:&mut usize) {
 		for Tree in Stream {
 			match Tree {
-				proc_macro2::TokenTree::Ident(Id) => {
-					match Id.to_string() == Name {
+				proc_macro2::TokenTree::Ident(ID) => {
+					match ID.to_string() == Name {
 						true => *Count += 1,
 
 						false => {},

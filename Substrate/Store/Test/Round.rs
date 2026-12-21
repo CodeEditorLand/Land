@@ -376,7 +376,7 @@ fn service_metadata_is_keyed_by_projection() {
 
 		Derivation:String::from("oxc:createDecorator"),
 
-		Id:String::from("fileService"),
+		ID:String::from("fileService"),
 
 		Line:Some(26),
 
@@ -476,7 +476,7 @@ fn a_round_settles_when_no_content_changes() {
 		&[Store::Rail::Type {
 			Digest:String::from("d1"),
 
-			Id:String::from("cap/One"),
+			ID:String::from("cap/One"),
 
 			Seq:1,
 
@@ -507,7 +507,7 @@ fn a_round_sees_an_in_place_value_change() {
 	let One = Store::Rail::Type {
 		Digest:String::from("d1"),
 
-		Id:String::from("cap/One"),
+		ID:String::from("cap/One"),
 
 		Seq:1,
 
@@ -527,7 +527,7 @@ fn a_round_sees_an_in_place_value_change() {
 	let Changed = Store::Rail::Type {
 		Digest:String::from("d2"),
 
-		Id:String::from("cap/One"),
+		ID:String::from("cap/One"),
 
 		Seq:2,
 

@@ -20,7 +20,7 @@ use crate::{Model, Requirement};
 
 /// One requirement of the store, declared with its gate.
 pub struct Spec {
-	pub Id:&'static str,
+	pub ID:&'static str,
 
 	pub Subject:&'static str,
 
@@ -38,7 +38,7 @@ pub const All:&[Spec] = &[
 
 		Gate:"cargo test -p Store",
 
-		Id:"Service_Roundtrip",
+		ID:"Service_Roundtrip",
 
 		Predicate:"RoundTrip",
 
@@ -49,7 +49,7 @@ pub const All:&[Spec] = &[
 
 		Gate:"a_record_from_an_older_schema_is_refused",
 
-		Id:"Schema_Refusal",
+		ID:"Schema_Refusal",
 
 		Predicate:"Refuses_Older_Schema",
 
@@ -60,7 +60,7 @@ pub const All:&[Spec] = &[
 
 		Gate:"a_tree_changed_after_publish_does_not_satisfy_a_need",
 
-		Id:"Verify_Before_Use",
+		ID:"Verify_Before_Use",
 
 		Predicate:"Digest_Verified",
 
@@ -71,7 +71,7 @@ pub const All:&[Spec] = &[
 
 		Gate:"service_metadata_is_keyed_by_projection",
 
-		Id:"Metadata_Per_Projection",
+		ID:"Metadata_Per_Projection",
 
 		Predicate:"Keyed_By_Projection",
 
@@ -82,7 +82,7 @@ pub const All:&[Spec] = &[
 
 		Gate:"snapshot_loads_every_table_in_one_open",
 
-		Id:"Snapshot_One_Open",
+		ID:"Snapshot_One_Open",
 
 		Predicate:"Loads_All_Tables",
 
@@ -93,7 +93,7 @@ pub const All:&[Spec] = &[
 
 		Gate:"publishing_an_address_outside_the_land_root_is_refused",
 
-		Id:"Address_Repo_Relative",
+		ID:"Address_Repo_Relative",
 
 		Predicate:"Refuses_Outside_Root",
 
@@ -105,7 +105,7 @@ pub const All:&[Spec] = &[
 
 		Gate:"cargo test -p Store",
 
-		Id:"Rail_Coverage",
+		ID:"Rail_Coverage",
 
 		Predicate:"Every_Compiled_Capability_Has_Rail_And_Cfg_Subscription",
 
@@ -118,7 +118,7 @@ pub const All:&[Spec] = &[
 
 		Gate:"cargo test -p Store",
 
-		Id:"Compiled_Absence",
+		ID:"Compiled_Absence",
 
 		Predicate:"Absent_Capability_Is_Forbidden_In_Binary",
 
@@ -130,7 +130,7 @@ pub const All:&[Spec] = &[
 
 		Gate:"cargo test -p Store",
 
-		Id:"Route_Ownership",
+		ID:"Route_Ownership",
 
 		Predicate:"Every_Route_Names_Owner_Handler_Capability",
 
@@ -142,7 +142,7 @@ pub const All:&[Spec] = &[
 
 		Gate:"cargo test -p Store",
 
-		Id:"Machines_Declared",
+		ID:"Machines_Declared",
 
 		Predicate:"Transitions_Gated",
 
@@ -154,7 +154,7 @@ pub const All:&[Spec] = &[
 
 		Gate:"store change",
 
-		Id:"Source_Change_Recorded",
+		ID:"Source_Change_Recorded",
 
 		Predicate:"Every_Landed_Edit_Is_A_Row",
 
@@ -166,7 +166,7 @@ pub const All:&[Spec] = &[
 
 		Gate:"cargo test -p Store",
 
-		Id:"No_Domain_Names",
+		ID:"No_Domain_Names",
 
 		Predicate:"No_Domain_Knowledge",
 
@@ -185,7 +185,7 @@ pub fn Record() -> Vec<Requirement::Type> {
 
 				Gate:Each.Gate.to_string(),
 
-				Id:Each.Id.to_string(),
+				ID:Each.ID.to_string(),
 
 				Predicate:Each.Predicate.to_string(),
 

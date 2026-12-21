@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Rule` rows `{ Id, Target, Kind, Inputs, Derivation, Digest }` MUST derive
+//! - `Rule` rows `{ ID, Target, Kind, Inputs, Derivation, Digest }` MUST derive
 //!   a target rail from input rails via `All`, `Any`, `Not`, `Implies` or
 //!   `Unless`.
 //! - `Rule::Apply` MUST fold rules over existing rails to a bounded fixed
@@ -13,7 +13,7 @@
 //!
 //! ## Limits
 //!
-//! - Rows are self-sealing over `Id|Target|Kind|Inputs`; a digest that does not
+//! - Rows are self-sealing over `ID|Target|Kind|Inputs`; a digest that does not
 //!   match the row, a kind outside the five, an absent input rail or an
 //!   unreached fixed point is refused.
 //!
@@ -37,7 +37,7 @@ Family! {
 
 	Field {
 		/// Stable rule id (`Telemetry.Marks`, ...).
-		Id: String,
+		ID: String,
 
 		/// The target rail id the rule derives (`Rail/Feature/...`).
 		Target: String,
@@ -51,11 +51,11 @@ Family! {
 		/// What produced this rule.
 		Derivation: String,
 
-		/// SHA-256 over `Id|Target|Kind|Inputs`.
+		/// SHA-256 over `ID|Target|Kind|Inputs`.
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
@@ -64,7 +64,7 @@ Family! {
 			"a rule",
 
 			&[
-				("Id", &Each.Id),
+				("Id", &Each.ID),
 
 				("Target", &Each.Target),
 
@@ -75,7 +75,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"rule",
 
-			&Each.Id,
+			&Each.ID,
 
 			"kind",
 
@@ -85,7 +85,7 @@ Family! {
 		)?;
 
 		if Each.Inputs.is_empty() {
-			return Err(format!("rule `{}` names no input rail", Each.Id));
+			return Err(format!("rule `{}` names no input rail", Each.ID));
 		}
 
 		let Needed = match Each.Kind.as_str() {
@@ -101,7 +101,7 @@ Family! {
 				return Err(format!(
 					"rule `{}` kind `{}` needs {Needed} input(s), got {}",
 
-					Each.Id,
+					Each.ID,
 
 					Each.Kind,
 
@@ -110,7 +110,7 @@ Family! {
 			}
 		}
 
-		Operational::Seal::Sealed("rule", &Each.Id, &Each.Digest, &Digest_For(Each))?;
+		Operational::Seal::Sealed("rule", &Each.ID, &Each.Digest, &Digest_For(Each))?;
 
 		Ok(())
 	},
@@ -122,7 +122,7 @@ Family! {
 pub fn Digest_For(Each:&Type) -> String {
 	let Inputs = Each.Inputs.join(",");
 
-	Operational::Seal::Digest(&[&Each.Id, &Each.Target, &Each.Kind, &Inputs])
+	Operational::Seal::Digest(&[&Each.ID, &Each.Target, &Each.Kind, &Inputs])
 }
 
 /// Evaluate one rule against the current rail states: `On` is `true`, `Off` is
@@ -138,7 +138,7 @@ pub fn Evaluate(
 		let Value = S!(Let_Some(States.get(Input), Value, {
 			return Err(format!(
 				"rule `{}` names absent rail `{Input}` (Unknown refuses)",
-				One.Id
+				One.ID
 			));
 		}));
 
@@ -156,7 +156,7 @@ pub fn Evaluate(
 
 		"Unless" => Ok(Values[0] && !Values[1]),
 
-		Other => Err(format!("rule `{}` has unknown kind `{Other}`", One.Id)),
+		Other => Err(format!("rule `{}` has unknown kind `{Other}`", One.ID)),
 	}
 }
 
@@ -181,7 +181,7 @@ pub fn Apply(
 
 			let States:BBTreeMap<String, bool> = Rails
 				.iter()
-				.map(|Each| (Each.Id.clone(), Each.State == "On"))
+				.map(|Each| (Each.ID.clone(), Each.State == "On"))
 				.collect();
 
 			for One in Rules {
@@ -193,7 +193,7 @@ pub fn Apply(
 
 				let Previous = Rails
 					.iter()
-					.find(|Each| Each.Id == One.Target)
+					.find(|Each| Each.ID == One.Target)
 					.map(|Each| (Each.State.clone(), Each.Seq));
 
 				if Previous.as_ref().map(|(Was, _)| Was.as_str()) == Some(State)
@@ -212,7 +212,7 @@ pub fn Apply(
 
 				let Digest = Operational::Seal::Digest(&[&One.Target, State]);
 
-				match Rails.iter_mut().find(|Each| Each.Id == One.Target) {
+				match Rails.iter_mut().find(|Each| Each.ID == One.Target) {
 					Some(Each) => {
 						Each.State = String::from(State);
 
@@ -225,7 +225,7 @@ pub fn Apply(
 						Rails.push(crate::Rail::Type {
 							Digest,
 
-							Id:One.Target.clone(),
+							ID:One.Target.clone(),
 
 							Seq,
 

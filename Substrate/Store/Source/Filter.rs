@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Filter` rows `{ Id, Table, Expr }` MUST record one row-level filter;
+//! - `Filter` rows `{ ID, Table, Expr }` MUST record one row-level filter;
 //!   `Expr` is a conjunction (`&&`) of `Field=Value` and `Field!=Value` terms;
 //!   `Allows(Expr, Row)` MUST evaluate against the JSON row.
-//! - `For_Table(Store, Table)` MUST return one table's filters ordered by `Id`;
+//! - `For_Table(Store, Table)` MUST return one table's filters ordered by `ID`;
 //!   `Scope` MUST be fixed to `Root`.
 //! - A filter without id, table or expression MUST be refused at write; a
 //!   malformed term MUST be refused by `Allows`, never silently allow a row.
@@ -32,7 +32,7 @@ Family! {
 
 	Field {
 		/// The filter id (`Table/Name`).
-		Id: String,
+		ID: String,
 
 		/// The table the filter applies to.
 		Table: String,
@@ -41,12 +41,12 @@ Family! {
 		Expr: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Table.is_empty() || Each.Expr.is_empty() {
+		if Each.ID.is_empty() || Each.Table.is_empty() || Each.Expr.is_empty() {
 			return Err(String::from(
 				"a filter needs an id, a table and an expression",
 			));
@@ -58,7 +58,7 @@ Family! {
 	Message: "every filter names its id, table and predicate",
 }
 
-/// One table's filters, ordered by `Id`.
+/// One table's filters, ordered by `ID`.
 pub fn For_Table(
 	Store:&std::path::Path,
 
@@ -67,7 +67,7 @@ pub fn For_Table(
 	Ok(crate::Family::Select(
 		Read(Store)?,
 		|Each| Each.Table == Table,
-		|Each| Each.Id.clone(),
+		|Each| Each.ID.clone(),
 	))
 }
 

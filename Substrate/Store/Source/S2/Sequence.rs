@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `S2Sequence` rows `{ Id, Path, Steps, Region, Digest }` MUST record one
+//! - `S2Sequence` rows `{ ID, Path, Steps, Region, Digest }` MUST record one
 //!   sequence; `Path` is ordered 16-hex cell keys, `Steps` are `S2Invocation`
 //!   ids in order, `Region` is the cover; rows are self-sealing.
 //! - A sequence without id or path, a non-16-hex path/region cell, or a
@@ -30,7 +30,7 @@ Family! {
 
 	Field {
 		/// Stable sequence id (`S2Sequence/Boot.Advance`).
-		Id: String,
+		ID: String,
 
 		/// The ordered path: `>`-joined 16-hex cell keys.
 		Path: String,
@@ -45,7 +45,7 @@ Family! {
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
@@ -53,7 +53,7 @@ Family! {
 		Operational::Seal::Require(
 			"an S2 sequence",
 
-			&[("Id", &Each.Id), ("Path", &Each.Path)],
+			&[("Id", &Each.ID), ("Path", &Each.Path)],
 		)?;
 
 		Spatial::Cell::Validate_Path(&Each.Path)?;
@@ -63,7 +63,7 @@ Family! {
 		Operational::Seal::Sealed(
 			"S2 sequence",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -79,7 +79,7 @@ Family! {
 /// SHA-256 over the sequence's identity, path, steps and region.
 pub fn Digest_For(Each:&Type) -> String {
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Path,
 		&Each.Steps.join(";"),
 		&Each.Region,
@@ -94,7 +94,7 @@ fn Defaults_Decl() -> Vec<Type> {
 	let mut Row = Type {
 		Digest:String::new(),
 
-		Id:String::from("S2Sequence/Boot.Advance"),
+		ID:String::from("S2Sequence/Boot.Advance"),
 
 		Path:Root.clone(),
 

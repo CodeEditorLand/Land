@@ -54,7 +54,7 @@ fn Decl(Module:&str, Name:&str) -> Schema::Type {
 
 		Holes:Vec::new(),
 
-		Id:format!("{Module}#{Name}"),
+		ID:format!("{Module}#{Name}"),
 
 		Kind:String::from("interface"),
 
@@ -114,27 +114,27 @@ fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
 
 #[test]
 fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
-	let Row = |Id:u64| {
+	let Row = |ID:u64| {
 		let mut Each = Store::S2::Cell::Type {
-			Cell:Spatial::Cell::Key(Id),
+			Cell:Spatial::Cell::Key(ID),
 
 			Digest:String::new(),
 
-			Face:Spatial::Cell::Face(Id),
+			Face:Spatial::Cell::Face(ID),
 
 			Family:String::from("S2Shape"),
 
 			Kind:String::from("Shape"),
 
-			Level:Spatial::Cell::Level(Id),
+			Level:Spatial::Cell::Level(ID),
 
-			Parent:Spatial::Cell::Parent(Id)
+			Parent:Spatial::Cell::Parent(ID)
 				.map(Spatial::Cell::Key)
 				.unwrap_or_default(),
 
 			Ref:String::from("test"),
 
-			Token:Spatial::Cell::Token(Id),
+			Token:Spatial::Cell::Token(ID),
 		};
 
 		Each.Digest = Store::S2::Cell::Digest_For(&Each);
@@ -192,7 +192,7 @@ fn Invocations_In_Follows_Their_Sequence_Cell() {
 		Store::Surface::Type {
 			Derivation:String::from("test"),
 
-			Id:Store::Surface::Id_Of(&Plane, &Mechanism, &Key, ""),
+			ID:Store::Surface::Id_Of(&Plane, &Mechanism, &Key, ""),
 
 			Key,
 

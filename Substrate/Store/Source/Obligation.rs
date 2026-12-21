@@ -28,7 +28,7 @@ Family! {
 
 	Field {
 		/// Stable identity of the obligation.
-		Id: String,
+		ID: String,
 
 		/// The Element that owns the improper mechanism.
 		Element: String,
@@ -46,7 +46,7 @@ Family! {
 		Status: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
@@ -55,7 +55,7 @@ Family! {
 			"an obligation",
 
 			&[
-				("Id", &Each.Id),
+				("Id", &Each.ID),
 
 				("Element", &Each.Element),
 
@@ -74,7 +74,7 @@ Family! {
 				return Err(format!(
 					"obligation {} has unknown status `{Other}`",
 
-					Each.Id
+					Each.ID
 				));
 			},
 		}

@@ -49,7 +49,7 @@ use Store::{Model, Requirement};
 
 /// One requirement of the build system, declared with its gate.
 pub struct Spec {
-	pub Id:&'static str,
+	pub ID:&'static str,
 
 	pub Subject:&'static str,
 
@@ -68,7 +68,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"review",
 
-		Id:"Bypass_Wedged_Cache",
+		ID:"Bypass_Wedged_Cache",
 
 		Predicate:"Cache_Does_Not_Stall",
 
@@ -80,7 +80,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Build",
 
-		Id:"Rerun_If_Changed",
+		ID:"Rerun_If_Changed",
 
 		Predicate:"Store_Reads_Are_Tracked",
 
@@ -92,7 +92,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Rest --test Server",
 
-		Id:"Staging_Swap",
+		ID:"Staging_Swap",
 
 		Predicate:"Killed_Build_Leaves_Previous_Tree",
 
@@ -107,7 +107,7 @@ pub const Spec:&[Spec] = &[
 		Gate:"cargo test -p Rest --test Compile && cargo test -p Rest --test \
 		      Effective",
 
-		Id:"Rest_Compiler_Options_Are_Read",
+		ID:"Rest_Compiler_Options_Are_Read",
 
 		Predicate:"Every_Compiler_Option_Reaches_Oxc",
 
@@ -120,7 +120,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Rest --test Compile",
 
-		Id:"Rest_SourceMap_Is_Switchable",
+		ID:"Rest_SourceMap_Is_Switchable",
 
 		Predicate:"SourceMap_Flag_And_Gate_Set_Codegen",
 
@@ -133,7 +133,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"review (cargo test -p Rest --test Realize)",
 
-		Id:"Rest_Transform_Families_Wired_Or_Retired",
+		ID:"Rest_Transform_Families_Wired_Or_Retired",
 
 		Predicate:"Every_Transform_Family_Has_A_Caller",
 
@@ -146,7 +146,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Rest --test Exclude",
 
-		Id:"Rest_Exclude_Families_Reach_The_Compile",
+		ID:"Rest_Exclude_Families_Reach_The_Compile",
 
 		Predicate:"Exclude_Families_Are_Applied",
 
@@ -160,7 +160,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Rest --test Realize",
 
-		Id:"Rest_Configure_Selection_Is_Declared",
+		ID:"Rest_Configure_Selection_Is_Declared",
 
 		Predicate:"Configure_Selection_Is_A_Product_Decision",
 
@@ -173,7 +173,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Rest --test Substitute",
 
-		Id:"Rest_Substitution_Providers_Exist",
+		ID:"Rest_Substitution_Providers_Exist",
 
 		Predicate:"Every_Contract_Provider_Exists",
 
@@ -186,7 +186,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"review",
 
-		Id:"Rest_Facts_Cover_Land_Source",
+		ID:"Rest_Facts_Cover_Land_Source",
 
 		Predicate:"Land_Source_Is_Scanned",
 
@@ -199,7 +199,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Rest --test Compile",
 
-		Id:"Rest_Bundle_Has_A_Surface",
+		ID:"Rest_Bundle_Has_A_Surface",
 
 		Predicate:"Bundle_Is_Reachable_Or_Retired",
 
@@ -212,7 +212,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Build",
 
-		Id:"Rest_Options_Are_Represented",
+		ID:"Rest_Options_Are_Represented",
 
 		Predicate:"Product_Source_Change_Is_Represented",
 
@@ -224,7 +224,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Build",
 
-		Id:"No_JSON_Facts",
+		ID:"No_JSON_Facts",
 
 		Predicate:"Facts_Live_In_Redb",
 
@@ -235,7 +235,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"service_metadata_is_keyed_by_projection",
 
-		Id:"Per_Projection_Metadata",
+		ID:"Per_Projection_Metadata",
 
 		Predicate:"Metadata_Keyed_By_Projection",
 
@@ -248,7 +248,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Build",
 
-		Id:"Rails_Are_Build_Input",
+		ID:"Rails_Are_Build_Input",
 
 		Predicate:"Cfg_From_Rails",
 
@@ -260,7 +260,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Build",
 
-		Id:"Mountain_Routes_From_Store",
+		ID:"Mountain_Routes_From_Store",
 
 		Predicate:"Registration_From_Route_Records",
 
@@ -272,7 +272,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Build",
 
-		Id:"Mountain_Commands_Derived",
+		ID:"Mountain_Commands_Derived",
 
 		Predicate:"No_Literal_Command_Ids",
 
@@ -284,7 +284,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Build",
 
-		Id:"One_Way_Dependencies",
+		ID:"One_Way_Dependencies",
 
 		Predicate:"Shared_Depends_On_No_Element",
 
@@ -295,7 +295,7 @@ pub const Spec:&[Spec] = &[
 
 		Gate:"cargo test -p Build",
 
-		Id:"No_Scripts",
+		ID:"No_Scripts",
 
 		Predicate:"Rust_Only",
 
@@ -317,7 +317,7 @@ pub fn Records() -> Vec<Requirement::Type> {
 				Requirement::Type {
 					Element:String::from("Build"),
 
-					Id:Each.Id.to_string(),
+					ID:Each.ID.to_string(),
 
 					Subject:Each.Subject.to_string(),
 
@@ -648,14 +648,14 @@ mod Requirements_Test {
 
 		let Headless = Compositions
 			.iter()
-			.find(|Each| Each.Id == "Headless")
+			.find(|Each| Each.ID == "Headless")
 			.expect("Headless composition must be authored");
 
 		let (Headless_Rails, _) = Store::Rail::Reduce(
 			&Capabilities,
 			&Compositions,
 			&Routes,
-			&Headless.Id,
+			&Headless.ID,
 			&[],
 		)
 		.expect("reduces Headless rails");
@@ -684,14 +684,14 @@ mod Requirements_Test {
 
 		let Desktop = Compositions
 			.iter()
-			.find(|Each| Each.Id == "Desktop+Sky")
+			.find(|Each| Each.ID == "Desktop+Sky")
 			.expect("Desktop+Sky composition must be authored");
 
 		let (Desktop_Rails, _) = Store::Rail::Reduce(
 			&Capabilities,
 			&Compositions,
 			&Routes,
-			&Desktop.Id,
+			&Desktop.ID,
 			&[],
 		)
 		.expect("reduces Desktop rails");
@@ -775,23 +775,23 @@ mod Requirements_Test {
 
 		for One in &Expected {
 			let Found =
-				Rails.iter().find(|Each| Each.Id == One.Id).unwrap_or_else(
-					|| panic!("rail `{}` is absent from the store", One.Id),
+				Rails.iter().find(|Each| Each.ID == One.ID).unwrap_or_else(
+					|| panic!("rail `{}` is absent from the store", One.ID),
 				);
 
-			assert_eq!(Found.State, One.State, "rail `{}` is stale", One.Id);
+			assert_eq!(Found.State, One.State, "rail `{}` is stale", One.ID);
 		}
 
 		let Subscriptions =
 			Store::Subscription::Read(&Knowledge).expect("reads subscriptions");
 
 		for Capability in Capabilities.iter().filter(|Each| Each.Compiled) {
-			let Rail = format!("Capability/{}", Capability.Id);
+			let Rail = format!("Capability/{}", Capability.ID);
 
 			assert!(
-				Rails.iter().any(|Each| Each.Id == Rail),
+				Rails.iter().any(|Each| Each.ID == Rail),
 				"compiled capability `{}` has no rail",
-				Capability.Id
+				Capability.ID
 			);
 
 			let Flag = Compositional::Cfg::Capability_Name(&Capability.Feature);
@@ -801,7 +801,7 @@ mod Requirements_Test {
 					.iter()
 					.any(|Each| Each.Consumer == "Cfg" && Each.Detail == Flag),
 				"compiled capability `{}` has no Cfg subscription for `{Flag}`",
-				Capability.Id
+				Capability.ID
 			);
 		}
 	}
@@ -914,14 +914,14 @@ mod Requirements_Test {
 
 		let Composition = Compositions
 			.iter()
-			.find(|Each| Each.Id == Active.Composition)
+			.find(|Each| Each.ID == Active.Composition)
 			.expect("active composition exists");
 
 		let (Rails, _) = Store::Rail::Reduce(
 			&Capabilities,
 			&Compositions,
 			&Routes,
-			&Composition.Id,
+			&Composition.ID,
 			&[],
 		)
 		.expect("reduces rails");
@@ -1196,7 +1196,7 @@ mod Requirements_Test {
 
 		for Each in Spec {
 			for (Field, Value) in [
-				("Id", Each.Id),
+				("Id", Each.ID),
 				("Subject", Each.Subject),
 				("Predicate", Each.Predicate),
 				("Expected", Each.Expected),
@@ -1205,14 +1205,14 @@ mod Requirements_Test {
 				assert!(
 					!Value.trim().is_empty(),
 					"build spec `{}` has an empty {Field}",
-					Each.Id
+					Each.ID
 				);
 			}
 
 			assert!(
-				Seen.insert(Each.Id),
+				Seen.insert(Each.ID),
 				"build spec `{}` is declared twice",
-				Each.Id
+				Each.ID
 			);
 		}
 

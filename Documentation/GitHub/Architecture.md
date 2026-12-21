@@ -446,7 +446,7 @@ Set cycle guard to prevent circular-dependency deadlocks.
 ### The vscode API Shim: Two-Track Dispatch 🔀
 
 The `vscode` API shim in
-[Cocoon/Source/Services/Handler/VscodeAPI/](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Handler/VscodeAPI)
+[Cocoon/Source/Services/Handler/VSCodeAPI/](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Handler/VSCodeAPI)
 uses a two-track dispatch model:
 
 - **Track A - Stock Node:** Loads unmodified VS Code `extHost*.ts` sources. The
@@ -457,7 +457,7 @@ uses a two-track dispatch model:
   (filesystem, process, terminal, search, git). Faster than bouncing through
   `Node.js`.
 
-The per-call tier router in the same `VscodeAPI/` directory selects the track at
+The per-call tier router in the same `VSCodeAPI/` directory selects the track at
 runtime.
 
 **`Vine/Proto/Vine.proto`**

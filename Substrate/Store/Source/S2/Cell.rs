@@ -68,9 +68,9 @@ Family! {
 			&[("Cell", &Each.Cell), ("Kind", &Each.Kind)],
 		)?;
 
-		let Id = Spatial::Cell::Parse_Key(&Each.Cell)?;
+		let ID = Spatial::Cell::Parse_Key(&Each.Cell)?;
 
-		if Each.Level != Spatial::Cell::Level(Id) {
+		if Each.Level != Spatial::Cell::Level(ID) {
 			return Err(format!(
 				"S2 cell `{}` level {} != key level {}",
 
@@ -78,11 +78,11 @@ Family! {
 
 				Each.Level,
 
-				Spatial::Cell::Level(Id)
+				Spatial::Cell::Level(ID)
 			));
 		}
 
-		if Each.Face != Spatial::Cell::Face(Id) {
+		if Each.Face != Spatial::Cell::Face(ID) {
 			return Err(format!(
 				"S2 cell `{}` face {} != key face {}",
 
@@ -90,11 +90,11 @@ Family! {
 
 				Each.Face,
 
-				Spatial::Cell::Face(Id)
+				Spatial::Cell::Face(ID)
 			));
 		}
 
-		let Expected_Parent = S!(Spatial::Cell::Parent(Id).map(Spatial::Cell::Key) |> Default);
+		let Expected_Parent = S!(Spatial::Cell::Parent(ID).map(Spatial::Cell::Key) |> Default);
 
 		if Each.Parent != Expected_Parent {
 			return Err(format!(
@@ -104,7 +104,7 @@ Family! {
 			));
 		}
 
-		let Expected_Token = Spatial::Cell::Token(Id);
+		let Expected_Token = Spatial::Cell::Token(ID);
 
 		if Each.Token != Expected_Token {
 			return Err(format!(
@@ -148,10 +148,10 @@ fn Defaults_Decl() -> Vec<Type> {
 	let mut Out:Vec<Type> = Vec::new();
 
 	for Face in 0..6u64 {
-		let Id = (Face << 61) | (1u64 << 60);
+		let ID = (Face << 61) | (1u64 << 60);
 
 		let mut Each = Type {
-			Cell:Spatial::Cell::Key(Id),
+			Cell:Spatial::Cell::Key(ID),
 
 			Digest:String::new(),
 
@@ -167,7 +167,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Ref:format!("Face/{Face}"),
 
-			Token:Spatial::Cell::Token(Id),
+			Token:Spatial::Cell::Token(ID),
 		};
 
 		Each.Digest = Digest_For(&Each);

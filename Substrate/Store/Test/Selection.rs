@@ -39,7 +39,7 @@
 
 /// One composition fixture row.
 fn Composition(
-	Id:&str,
+	ID:&str,
 
 	Capabilities:&[&str],
 
@@ -51,20 +51,20 @@ fn Composition(
 			.map(|Each| String::from(*Each))
 			.collect(),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Roots:Roots.iter().map(|Each| String::from(*Each)).collect(),
 	}
 }
 
 /// One capability fixture row.
-fn Capability(Id:&str, Tree:&str) -> Store::Capability::Type {
+fn Capability(ID:&str, Tree:&str) -> Store::Capability::Type {
 	Store::Capability::Type {
 		Compiled:false,
 
 		Feature:String::new(),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Provided_By:String::from("Fixture"),
 
@@ -87,7 +87,7 @@ fn Wanted(
 
 		Host:String::from(Host),
 
-		Id:String::from("Active"),
+		ID:String::from("Active"),
 
 		Required:Required.iter().map(|Each| String::from(*Each)).collect(),
 	}
@@ -123,7 +123,7 @@ fn a_required_capability_selects_the_composition_that_provides_it() {
 	)
 	.expect("Desktop+Sky provides Window");
 
-	assert_eq!(Selection.Id, "Active");
+	assert_eq!(Selection.ID, "Active");
 
 	assert_eq!(Selection.Composition, "Desktop+Sky");
 
@@ -217,7 +217,7 @@ fn a_forbidden_capability_excludes_the_composition_that_provides_it() {
 	)
 	.expect("Headless provides DocumentService by root closure");
 
-	assert_eq!(Selection.Id, "Active");
+	assert_eq!(Selection.ID, "Active");
 
 	assert_eq!(Selection.Composition, "Headless");
 

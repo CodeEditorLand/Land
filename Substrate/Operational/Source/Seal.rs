@@ -26,7 +26,7 @@ pub fn Require(Subject:&str, Values:&[(&str, &str)]) -> Result<(), String> {
 pub fn One_Of(
 	Subject:&str,
 
-	Id:&str,
+	ID:&str,
 
 	Field:&str,
 
@@ -34,17 +34,17 @@ pub fn One_Of(
 
 	Allowed:&[&str],
 ) -> Result<(), String> {
-	Kernel::Identity::One_Of(Subject, Id, Field, Value, Allowed)
+	Kernel::Identity::One_Of(Subject, ID, Field, Value, Allowed)
 }
 
 pub fn Sealed(
 	Subject:&str,
 
-	Id:&str,
+	ID:&str,
 
 	Stored:&str,
 
 	Computed:&str,
 ) -> Result<(), String> {
-	Kernel::Identity::Sealed(Subject, Id, Stored, Computed)
+	Kernel::Identity::Sealed(Subject, ID, Stored, Computed)
 }

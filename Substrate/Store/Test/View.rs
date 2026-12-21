@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `View::Reading(<At>, <Table>)` MUST return the views that read `<Table>`.
-//! - `View::Refresh(<At>, <Id>)` MUST compute a snapshot with per-read rows and
+//! - `View::Refresh(<At>, <ID>)` MUST compute a snapshot with per-read rows and
 //!   a 64-character digest, and MUST refuse a view reading an unknown table
 //!   naming the read (mechanism: `Result`).
 //! - `View::Refresh_For(<At>, <Tables>)` MUST refresh only the views reading
@@ -48,7 +48,7 @@ mod Support;
 
 use Support::Scratch;
 
-fn Row(Id:&str, Element:&str, Reads:&[&str], Output:&str) -> View::Type {
+fn Row(ID:&str, Element:&str, Reads:&[&str], Output:&str) -> View::Type {
 	View::Type {
 		Anonymous:false,
 
@@ -56,7 +56,7 @@ fn Row(Id:&str, Element:&str, Reads:&[&str], Output:&str) -> View::Type {
 
 		Element:Element.to_string(),
 
-		Id:Id.to_string(),
+		ID:ID.to_string(),
 
 		Key:String::new(),
 
@@ -87,9 +87,9 @@ fn reading_returns_the_views_that_read_a_table() {
 
 	let By_Schema = View::Reading(&At, "Schema").expect("reading schema");
 
-	let Ids:Vec<&str> = By_Schema.iter().map(|Each| Each.Id.as_str()).collect();
+	let IDs:Vec<&str> = By_Schema.iter().map(|Each| Each.ID.as_str()).collect();
 
-	assert_eq!(Ids, vec!["Store/Both", "Store/Schemas"]);
+	assert_eq!(IDs, vec!["Store/Both", "Store/Schemas"]);
 
 	let By_Menu = View::Reading(&At, "Menu").expect("reading menu");
 
@@ -118,7 +118,7 @@ fn refresh_computes_a_snapshot_and_refuses_unknown_reads() {
 
 	let Snapshot = View::Refresh(&At, "Store/HostEntries").expect("refresh");
 
-	assert_eq!(Snapshot.Id, "Store/HostEntries");
+	assert_eq!(Snapshot.ID, "Store/HostEntries");
 
 	assert_eq!(Snapshot.Reads.len(), 1);
 
@@ -131,7 +131,7 @@ fn refresh_computes_a_snapshot_and_refuses_unknown_reads() {
 
 	assert_eq!(Refreshed.len(), 1);
 
-	assert_eq!(Refreshed[0].Id, "Store/HostEntries");
+	assert_eq!(Refreshed[0].ID, "Store/HostEntries");
 
 	let Err(Why) = View::Refresh(&At, "Store/Bogus") else {
 		panic!("an unknown read must be refused");

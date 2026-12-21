@@ -102,7 +102,7 @@ fn derive_records_every_referrer_with_its_context() {
 
 		Derivation:String::from("test"),
 
-		Id:String::from("terminalService"),
+		ID:String::from("terminalService"),
 
 		Line:Some(10),
 
@@ -187,7 +187,7 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 
 		Derivation:String::from("test"),
 
-		Id:String::from("terminalService"),
+		ID:String::from("terminalService"),
 
 		Line:Some(10),
 
@@ -289,7 +289,7 @@ fn the_dependents_count_matches_the_consumer_rows() {
 
 		Derivation:String::from("test"),
 
-		Id:String::from("terminalService"),
+		ID:String::from("terminalService"),
 
 		Line:Some(10),
 
@@ -418,7 +418,7 @@ fn keys_collect_includes_consumer_rows() {
 	);
 
 	assert!(
-		Consumer_Keys[0].Id.contains(
+		Consumer_Keys[0].ID.contains(
 			"terminalService@vs/platform/terminal/common/terminal.ts"
 		)
 	);

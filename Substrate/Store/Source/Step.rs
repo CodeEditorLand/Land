@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Step` rows `{ Id, Procedure, Profile, Input, Digest, Command, Gate,
-//!   Outcome, Receipt }` MUST record one step per procedure port hook; `Id` is
-//!   `<Port.Id>/<Hook>`.
+//! - `Step` rows `{ ID, Procedure, Profile, Input, Digest, Command, Gate,
+//!   Outcome, Receipt }` MUST record one step per procedure port hook; `ID` is
+//!   `<Port.ID>/<Hook>`.
 //! - A step without an id, procedure or profile MUST be refused at write; an
 //!   outcome outside `Pending`, `Ran`, `Refused` or `Settled` MUST be refused
 //!   naming the outcome.
@@ -29,7 +29,7 @@ Family! {
 	Visibility: Internal,
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Procedure: String,
 
@@ -48,12 +48,12 @@ Family! {
 		Receipt: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Procedure.is_empty()
 
@@ -71,7 +71,7 @@ Family! {
 			Other => Err(format!(
 				"step `{}` has unknown outcome `{Other}`",
 
-				Each.Id
+				Each.ID
 			)),
 		}
 	},

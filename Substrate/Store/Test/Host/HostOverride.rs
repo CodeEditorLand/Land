@@ -57,7 +57,7 @@ fn Provider() -> Host::Provider::Type {
 }
 
 fn Override_Row(
-	Id:&str,
+	ID:&str,
 
 	Port:&str,
 
@@ -76,7 +76,7 @@ fn Override_Row(
 
 		Host:String::from("Tauri"),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Port:String::from(Port),
 
@@ -91,7 +91,7 @@ fn Override_Row(
 }
 
 fn Sub_Row(
-	Id:&str,
+	ID:&str,
 	From:&str,
 	To:&str,
 	State:&str,
@@ -103,7 +103,7 @@ fn Sub_Row(
 
 		From:String::from(From),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		State:String::from(State),
 
@@ -206,7 +206,7 @@ fn Resolve_Prefers_The_Highest_Precedence_Override() {
 fn High_Clone(Low:&Host::Override::Type) -> Host::Override::Type {
 	let mut Copy = Low.clone();
 
-	Copy.Id = String::from("O/High-2");
+	Copy.ID = String::from("O/High-2");
 
 	Copy.Precedence = 10;
 
@@ -219,7 +219,7 @@ fn High_Clone(Low:&Host::Override::Type) -> Host::Override::Type {
 fn An_Override_Naming_A_Retired_Provider_Refuses() {
 	let mut Retired = Provider();
 
-	Retired.Id = String::from("Tauri-Old");
+	Retired.ID = String::from("Tauri-Old");
 
 	Retired.State = String::from("Retired");
 
@@ -249,7 +249,7 @@ fn Substitution_Is_Reversible_And_Current_Is_Unique() {
 	assert_eq!(
 		Host::Substitution::Current("Host/Contract", &[Each.clone()])
 			.expect("current")
-			.map(|One| One.Id.clone())
+			.map(|One| One.ID.clone())
 			.as_deref(),
 		Some("Tauri-to-GPUI")
 	);

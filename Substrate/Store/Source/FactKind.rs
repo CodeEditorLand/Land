@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `FactKind` rows `{ Id, Node, Callee, Arg, Field, Key, Side, Derivation,
+//! - `FactKind` rows `{ ID, Node, Callee, Arg, Field, Key, Side, Derivation,
 //!   Claimed }` MUST declare one small AST pattern interpreted by the generic
 //!   matcher.
 //! - Rows MUST be declared through `Family!` (`Projection: "factkinds"`); a row
@@ -27,7 +27,7 @@ Family! {
 	Projection: "factkinds",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Node: String,
 
@@ -55,12 +55,12 @@ Family! {
 		Claimed: bool,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Node.is_empty() || Each.Derivation.is_empty() {
+		if Each.ID.is_empty() || Each.Node.is_empty() || Each.Derivation.is_empty() {
 			return Err(String::from(
 				"a fact kind needs an id, a node kind and a derivation",
 			));

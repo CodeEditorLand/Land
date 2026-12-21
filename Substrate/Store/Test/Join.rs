@@ -48,7 +48,7 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 	let Proxy = Proxy::Type {
 		Derivation:String::from("oxc:proxy"),
 
-		Id:String::from("MainThreadStatusbar"),
+		ID:String::from("MainThreadStatusbar"),
 
 		Interface:String::from("IStatusbar"),
 
@@ -68,7 +68,7 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 
 		Holes:Vec::new(),
 
-		Id:String::from(
+		ID:String::from(
 			"src/vs/workbench/services/statusbar/common/statusbar.ts#\
 			 IStatusbar",
 		),
@@ -113,10 +113,10 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 		Rows.len(),
 		1,
 		"only method members become surfaces: {:?}",
-		Rows.iter().map(|Each| &Each.Id).collect::<Vec<_>>()
+		Rows.iter().map(|Each| &Each.ID).collect::<Vec<_>>()
 	);
 
-	assert_eq!(Rows[0].Id, "Proxy/proxy-method/MainThreadStatusbar/setEntry");
+	assert_eq!(Rows[0].ID, "Proxy/proxy-method/MainThreadStatusbar/setEntry");
 
 	assert_eq!(Rows[0].Method, "setEntry");
 
@@ -131,7 +131,7 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 
 	assert!(
 		Store::Mechanism::Defaults().iter().any(|Each| {
-			Each.Id == Rows[0].Mechanism && Each.Plane == Rows[0].Plane
+			Each.ID == Rows[0].Mechanism && Each.Plane == Rows[0].Plane
 		}),
 		"proxy-method must be a declared Mechanism row"
 	);
@@ -144,7 +144,7 @@ fn Command_Routes_Join_Routes_To_Their_Command_Source() {
 	let Command = Command::Type {
 		Derivation:String::from("oxc:command"),
 
-		Id:String::from("workbench.action.files.openFile"),
+		ID:String::from("workbench.action.files.openFile"),
 
 		Line:Some(40),
 
@@ -161,7 +161,7 @@ fn Command_Routes_Join_Routes_To_Their_Command_Source() {
 
 	assert_eq!(Rows.len(), 1);
 
-	assert_eq!(Rows[0].Id, "Route/route/workbench.action.files.openFile");
+	assert_eq!(Rows[0].ID, "Route/route/workbench.action.files.openFile");
 
 	assert_eq!(Rows[0].Signature, "OpenFile");
 
@@ -194,7 +194,7 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 		Store::Surface::Type {
 			Derivation:String::from("test"),
 
-			Id:Store::Surface::Id_Of(&Plane, &Mechanism, &Key, &Method),
+			ID:Store::Surface::Id_Of(&Plane, &Mechanism, &Key, &Method),
 
 			Key,
 
@@ -231,7 +231,7 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 	let Main = S2
 		.Sequences
 		.iter()
-		.find(|Each| Each.Id == "S2Sequence/RendererMain")
+		.find(|Each| Each.ID == "S2Sequence/RendererMain")
 		.expect("one sequence per plane");
 
 	assert_eq!(Main.Steps.len(), 2);
@@ -245,7 +245,7 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 		.Invocations
 		.iter()
 		.find(|Each| {
-			Each.Id
+			Each.ID
 				== "Invocation/RendererMain/ipcRenderer/vscode:message/invoke"
 		})
 		.expect("the ipcRenderer call is an invocation");
@@ -268,7 +268,7 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 
 	let Flow = Flows
 		.iter()
-		.find(|Each| Each.Id == "S2Flow/RendererMain")
+		.find(|Each| Each.ID == "S2Flow/RendererMain")
 		.expect("one flow per sequence");
 
 	assert_eq!(Flow.Element, "Rest");
@@ -292,7 +292,7 @@ fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
 
 		Holes:Vec::new(),
 
-		Id:String::from("src/statusbar.ts#IStatusbar"),
+		ID:String::from("src/statusbar.ts#IStatusbar"),
 
 		Kind:String::from("interface"),
 
@@ -322,7 +322,7 @@ fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
 
 		Holes:Vec::new(),
 
-		Id:String::from("src/statusbar.ts#EntryKind"),
+		ID:String::from("src/statusbar.ts#EntryKind"),
 
 		Kind:String::from("enum"),
 
@@ -345,7 +345,7 @@ fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
 
 	let Shape = Rows.iter().find(|Each| Each.Name == "IStatusbar").unwrap();
 
-	assert_eq!(Shape.Id, "S2Shape/IStatusbar");
+	assert_eq!(Shape.ID, "S2Shape/IStatusbar");
 
 	assert_eq!(Shape.Kind, "Shape");
 
@@ -383,7 +383,7 @@ fn Service_Boundaries_Join_Only_When_The_Service_Exists() {
 
 		Derivation:String::from("oxc:service"),
 
-		Id:String::from("Svc/Statusbar"),
+		ID:String::from("Svc/Statusbar"),
 
 		Line:Some(9),
 
@@ -416,7 +416,7 @@ fn Service_Boundaries_Join_Only_When_The_Service_Exists() {
 
 	assert_eq!(Rows.len(), 1);
 
-	assert_eq!(Rows[0].Id, "Boundary/boundary/Svc/Statusbar");
+	assert_eq!(Rows[0].ID, "Boundary/boundary/Svc/Statusbar");
 
 	assert_eq!(Rows[0].Signature, "statusbar:set");
 

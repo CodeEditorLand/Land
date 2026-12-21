@@ -54,7 +54,7 @@ Family! {
 
 	Field {
 		/// `module#Name`.
-		Id: String,
+		ID: String,
 
 		/// `interface` | `type` | `class` | `enum`.
 		Kind: String,
@@ -80,12 +80,12 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() {
+		if Each.ID.is_empty() {
 			return Err(String::from("a schema needs an id"));
 		}
 

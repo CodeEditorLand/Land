@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `S2Flow` rows `{ Id, Element, Path, Steps, Inputs, Outputs, Reducer,
+//! - `S2Flow` rows `{ ID, Element, Path, Steps, Inputs, Outputs, Reducer,
 //!   Checks, Parent, Region, Digest }` MUST record one flow; path and region
 //!   cells are 16-hex S2 keys; rows are self-sealing.
 //! - A flow without id or element, a non-16-hex path/region cell, or a
@@ -30,7 +30,7 @@ Family! {
 
 	Field {
 		/// Stable flow id (`S2Flow/Boot.Advance`).
-		Id: String,
+		ID: String,
 
 		/// The Element that owns the flow.
 		Element: String,
@@ -63,7 +63,7 @@ Family! {
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
@@ -71,7 +71,7 @@ Family! {
 		Operational::Seal::Require(
 			"an S2 flow",
 
-			&[("Id", &Each.Id), ("Element", &Each.Element)],
+			&[("Id", &Each.ID), ("Element", &Each.Element)],
 		)?;
 
 		Spatial::Cell::Validate_Path(&Each.Path)?;
@@ -81,7 +81,7 @@ Family! {
 		Operational::Seal::Sealed(
 			"S2 flow",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -98,7 +98,7 @@ Family! {
 /// reducer, checks, parent and cover.
 pub fn Digest_For(Each:&Type) -> String {
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Element,
 		&Each.Path,
 		&Each.Steps.join(";"),
@@ -122,7 +122,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Element:String::from("Rest"),
 
-		Id:String::from("S2Flow/Boot.Advance"),
+		ID:String::from("S2Flow/Boot.Advance"),
 
 		Inputs:vec![String::from("Phase")],
 

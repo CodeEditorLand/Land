@@ -46,11 +46,11 @@ mod Support;
 
 use Support::Scratch;
 
-fn Reducer_Row(Id:&str, Kind:&str, Writes:&[&str]) -> Store::Reducer::Type {
+fn Reducer_Row(ID:&str, Kind:&str, Writes:&[&str]) -> Store::Reducer::Type {
 	Store::Reducer::Type {
 		Element:"Store".to_string(),
 
-		Id:Id.to_string(),
+		ID:ID.to_string(),
 
 		Kind:Kind.to_string(),
 
@@ -73,11 +73,11 @@ fn Seed(At:&std::path::Path) {
 	.expect("write reducers");
 }
 
-fn Edge(Id:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
+fn Edge(ID:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
 	Connection::Type {
 		From:From.to_string(),
 
-		Id:Id.to_string(),
+		ID:ID.to_string(),
 
 		Kind:Kind.to_string(),
 

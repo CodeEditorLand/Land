@@ -28,7 +28,7 @@ without per-Element changes.
 | Library | `Element/Common/Source/Telemetry/`          | shared. Provides `Capture*::Fn`, `EmitOTLPSpan::Fn`, `Initialize::Fn(Tier)`                              |
 | Binary  | `Element/Air/Source/Binary.rs`              | calls `CommonLibrary::Telemetry::Initialize::Fn(Tier::Air)` in `Main`                                    |
 | Binary  | `Element/Rest/Source/Main.rs`               | calls `Initialize::Fn(Tier::Rest)`                                                                       |
-| Binary  | `Element/Grove/Source/main.rs`              | calls `Initialize::Fn(Tier::Grove)` after `Cli::parse`                                                   |
+| Binary  | `Element/Grove/Source/main.rs`              | calls `Initialize::Fn(Tier::Grove)` after `CLI::parse`                                                   |
 | Binary  | `Element/SideCar/Source/main.rs`            | sync `main` spawns a short-lived `tokio::Runtime` to call `Initialize::Fn(Tier::SideCar)`                |
 | Binary  | `Element/SideCar/Source/Download.rs`        | `Tier::SideCar` (vendoring binary)                                                                       |
 | Library | `Element/Echo/Source/Library.rs`            | linked into `Mountain`. Emits via `CommonLibrary::Telemetry::CaptureEvent::Fn`, inherits `Mountain` tier |

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Derived::Eval(Store, Family, Id)` MUST evaluate `Rail/<id>` and
+//! - `Derived::Eval(Store, Family, ID)` MUST evaluate `Rail/<id>` and
 //!   `Position/<family>` by their reducer and name value, input tables with
 //!   digests, and producing reducer.
 //! - A key with no derived evaluator MUST be refused by name; an id the reducer
@@ -25,7 +25,7 @@ fn Rows_Digest<T:serde::Serialize>(
 	::Tabular::Row::Digest(Rows, Key).unwrap_or_default()
 }
 
-/// The derived key families `Eval` answers: `Family/Id` names one of these.
+/// The derived key families `Eval` answers: `Family/ID` names one of these.
 pub const Families:&[&str] = &["Rail", "Position", "Manifest", "Feature"];
 
 /// One derived value: the text, its input tables with digests, and the reducer.
@@ -40,7 +40,7 @@ pub struct Value {
 }
 
 /// Evaluate one derived key (`Rail/<id>`, `Position/<family>`).
-pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
+pub fn Eval(Store:&Path, Family:&str, ID:&str) -> Result<Value, String> {
 	match Family {
 		"Rail" => {
 			let Capabilities = S!(crate::Capability::Read(Store) |> Default);
@@ -63,12 +63,12 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 
 			let Row = Rows
 				.into_iter()
-				.find(|Each| Each.Id == Id)
-				.ok_or_else(|| format!("eval: rail `{Id}` is absent"))?;
+				.find(|Each| Each.ID == ID)
+				.ok_or_else(|| format!("eval: rail `{ID}` is absent"))?;
 
 			let Text = format!(
 				"Rail {} state={} seq={} digest={}",
-				Row.Id, Row.State, Row.Seq, Row.Digest
+				Row.ID, Row.State, Row.Seq, Row.Digest
 			);
 
 			let Inputs = vec![
@@ -106,8 +106,8 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 
 			let Row = Rows
 				.into_iter()
-				.find(|Each| Each.Family == Id)
-				.ok_or_else(|| format!("eval: position `{Id}` is absent"))?;
+				.find(|Each| Each.Family == ID)
+				.ok_or_else(|| format!("eval: position `{ID}` is absent"))?;
 
 			let Text = format!(
 				"Position {} family={} discovered={} modelled={} generated={} \
@@ -142,8 +142,8 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 
 			let Composition = Compositions
 				.into_iter()
-				.find(|Each| Each.Id == Id)
-				.ok_or_else(|| format!("eval: composition `{Id}` is absent"))?;
+				.find(|Each| Each.ID == ID)
+				.ok_or_else(|| format!("eval: composition `{ID}` is absent"))?;
 
 			let Rails = S!(crate::Rail::Read(Store) |> Default);
 
@@ -172,7 +172,7 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 				),
 				(
 					String::from("Rail"),
-					Rows_Digest(&Rails, |Each| Each.Id.clone()),
+					Rows_Digest(&Rails, |Each| Each.ID.clone()),
 				),
 				(
 					String::from("Capability"),
@@ -200,13 +200,13 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 
 			let Row = Rows
 				.into_iter()
-				.find(|Each| Each.Id == Id)
-				.ok_or_else(|| format!("eval: feature `{Id}` is absent"))?;
+				.find(|Each| Each.ID == ID)
+				.ok_or_else(|| format!("eval: feature `{ID}` is absent"))?;
 
 			let Text = format!(
 				"Feature {} element={} capability={} reducer={} macro={} \
 				 checks={} rails={} type={}",
-				Row.Id,
+				Row.ID,
 				Row.Element,
 				Row.Capability,
 				Row.Reducer,
@@ -238,6 +238,6 @@ pub fn Eval(Store:&Path, Family:&str, Id:&str) -> Result<Value, String> {
 			})
 		},
 
-		_ => Err(format!("eval: `{Family}/{Id}` has no derived evaluator")),
+		_ => Err(format!("eval: `{Family}/{ID}` has no derived evaluator")),
 	}
 }

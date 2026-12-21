@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Feature` rows `{ Id, Element, Capability, Reducer, Macro, Checks, Rails,
+//! - `Feature` rows `{ ID, Element, Capability, Reducer, Macro, Checks, Rails,
 //!   Type }` MUST tie capability, reducer, macro and owned rails together.
 //! - Validation MUST read `Capability`, `Reducer`, `Schema`, `Rail` and
 //!   `Check`; a feature naming an absent row MUST be refused at write and
@@ -31,7 +31,7 @@ Family! {
 	Projection: "features",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Element: String,
 
@@ -49,12 +49,12 @@ Family! {
 		Type: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Element.is_empty()
 
@@ -98,7 +98,7 @@ Family! {
 
 		for Rail in &Each.Rails {
 			S!(Guard(
-				Rails.iter().any(|One| &One.Id == Rail),
+				Rails.iter().any(|One| &One.ID == Rail),
 
 				format!("feature rail `{Rail}` is absent")
 			));
@@ -108,7 +108,7 @@ Family! {
 
 		for Check in &Each.Checks {
 			S!(Guard(
-				Checks.iter().any(|One| &One.Id == Check),
+				Checks.iter().any(|One| &One.ID == Check),
 
 				format!("feature check `{Check}` is absent")
 			));
@@ -136,7 +136,7 @@ pub const Type_Aliases:&[(&str, &[&str])] = &[
 
 /// Derive Feature rows from the VSCode declarations (`Store::Schema`) and the
 /// capabilities/routes the build already records. The VSCode type is the power
-/// source: a capability id is resolved to a declaration named `Id` or `I{Id}`;
+/// source: a capability id is resolved to a declaration named `ID` or `I{ID}`;
 /// when none exists the row is kept with an empty `Type` (a named hole).
 pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 	let Capabilities = crate::Capability::Read(Store)?;
@@ -167,7 +167,7 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 	for Capability in &Capabilities {
 		let Aliases:Vec<&str> = S!(Type_Aliases
 			.iter()
-			.find(|(Name, _)| *Name == Capability.Id)
+			.find(|(Name, _)| *Name == Capability.ID)
 			.map(|(_, List)| List.to_vec())
 			|> Default);
 
@@ -179,12 +179,12 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 			.iter()
 			.find_map(|Alias| Schema_By_Name.get(*Alias).copied())
 			.or_else(|| {
-				Named(Capability.Id.clone())
-					.or_else(|| Named(format!("I{}", Capability.Id)))
+				Named(Capability.ID.clone())
+					.or_else(|| Named(format!("I{}", Capability.ID)))
 			})
 			.or_else(|| {
-				Named(format!("{}Service", Capability.Id))
-					.or_else(|| Named(format!("I{}Service", Capability.Id)))
+				Named(format!("{}Service", Capability.ID))
+					.or_else(|| Named(format!("I{}Service", Capability.ID)))
 			});
 
 		let (Type, Element) = match Found {
@@ -199,16 +199,16 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 					Capability.Provided_By.as_str()
 				};
 
-				(One.Id.clone(), Element.to_string())
+				(One.ID.clone(), Element.to_string())
 			},
 
 			None => (String::new(), Capability.Provided_By.clone()),
 		};
 
 		let mut Rails:Vec<String> =
-			vec![format!("Capability/{}", Capability.Id)];
+			vec![format!("Capability/{}", Capability.ID)];
 
-		match Routes_By_Capability.get(Capability.Id.as_str()) {
+		match Routes_By_Capability.get(Capability.ID.as_str()) {
 			Some(Named) => {
 				for Route in Named {
 					Rails.push(format!("Route/{}", Route.Command));
@@ -219,13 +219,13 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 		}
 
 		Out.push(Type {
-			Capability:Capability.Id.clone(),
+			Capability:Capability.ID.clone(),
 
 			Checks:vec![String::from("Rails_Current")],
 
 			Element:Element.clone(),
 
-			Id:Capability.Id.clone(),
+			ID:Capability.ID.clone(),
 
 			Macro:format!(
 				"{}/Macro",

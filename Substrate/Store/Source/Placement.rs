@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Placement` rows `{ Id, Owner, From, To, Regime, Derivation }` MUST record
+//! - `Placement` rows `{ ID, Owner, From, To, Regime, Derivation }` MUST record
 //!   one artefact placed from repo-relative source to destination when its
 //!   regime is active.
 //! - A placement without id, owner, source or destination MUST be refused at
@@ -28,7 +28,7 @@ Family! {
 
 	Field {
 		/// Stable identity of the placement.
-		Id: String,
+		ID: String,
 
 		/// The Element whose build output is placed.
 		Owner: String,
@@ -46,12 +46,12 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Owner.is_empty()
 
@@ -69,7 +69,7 @@ Family! {
 			return Err(format!(
 				"placement {} is not repo-relative: {} -> {}",
 
-				Each.Id, Each.From, Each.To
+				Each.ID, Each.From, Each.To
 			));
 		}
 

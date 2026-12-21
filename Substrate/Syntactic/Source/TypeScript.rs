@@ -90,21 +90,21 @@ fn Collect(Body:&[Statement<'_>], Text:&str) -> Summary::Type {
 fn Record(One:&Declaration<'_>, Into:&mut Vec<Summary::Item>) {
 	match One {
 		Declaration::FunctionDeclaration(Each) => {
-			if let Some(Id) = &Each.id {
-				Push(Into, "function", Id.name.to_string());
+			if let Some(ID) = &Each.id {
+				Push(Into, "function", ID.name.to_string());
 			}
 		},
 
 		Declaration::ClassDeclaration(Each) => {
-			if let Some(Id) = &Each.id {
-				Push(Into, "class", Id.name.to_string());
+			if let Some(ID) = &Each.id {
+				Push(Into, "class", ID.name.to_string());
 			}
 		},
 
 		Declaration::VariableDeclaration(Each) => {
 			for One in &Each.declarations {
-				if let Some(Id) = One.id.get_identifier_name() {
-					Push(Into, "variable", Id.to_string());
+				if let Some(ID) = One.id.get_identifier_name() {
+					Push(Into, "variable", ID.to_string());
 				}
 			}
 		},

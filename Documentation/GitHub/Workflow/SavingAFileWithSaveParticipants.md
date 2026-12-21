@@ -136,7 +136,7 @@ sequenceDiagram
 
 `Cocoon` owns this phase.
 
-6. **`IpcProvider` (`Cocoon/src/Service/Ipc/Server.ts`).**
+6. **`IPCProvider` (`Cocoon/src/Service/IPC/Server.ts`).**
     - **Action:** `Cocoon`'s gRPC server receives the `$participateInSave`
       request.
     - It dispatches this request to the `ExtHostDocumentSaveParticipant`

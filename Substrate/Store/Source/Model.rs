@@ -79,7 +79,7 @@ macro_rules! Projection {
 	};
 }
 
-/// Render the VSCode declarations table (Id, Kind, Side, Module:Line).
+/// Render the VSCode declarations table (ID, Kind, Side, Module:Line).
 pub fn Schemas(
 	Element:&str,
 
@@ -91,7 +91,7 @@ pub fn Schemas(
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.Kind.clone(),
 				Each.Side.clone(),
 				format!("{}:{}", Each.Module, Each.Line.unwrap_or(0)),
@@ -167,7 +167,7 @@ pub fn Check(
 
 		Gate:String::from("Model::Gate"),
 
-		Id:format!("{Title}.Projection_Current"),
+		ID:format!("{Title}.Projection_Current"),
 
 		Predicate:String::from("Projection_Current"),
 
@@ -191,7 +191,7 @@ pub fn Requirement(
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.Subject.clone(),
 				Each.Predicate.clone(),
 				Each.Status.clone(),
@@ -221,7 +221,7 @@ pub fn Capabilities(
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.Provided_By.clone(),
 				Each.Compiled.to_string(),
 				Each.Feature.clone(),
@@ -249,7 +249,7 @@ pub fn Compositions(
 ) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
-		.map(|Each| vec![Each.Id.clone(), Each.Capabilities.join(", ")])
+		.map(|Each| vec![Each.ID.clone(), Each.Capabilities.join(", ")])
 		.collect();
 
 	Projective::Render::Render(
@@ -273,7 +273,7 @@ pub fn Terminals(
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.Owner.clone(),
 				Each.Kind.clone(),
 				Each.Trigger.clone(),
@@ -332,7 +332,7 @@ pub fn Reducers(
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.Element.clone(),
 				Each.Kind.clone(),
 				Each.Reads.join(","),
@@ -362,7 +362,7 @@ pub fn Features(
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.Element.clone(),
 				Each.Capability.clone(),
 				Each.Reducer.clone(),
@@ -420,7 +420,7 @@ pub fn Key(Element:&str, Revision:&str, Rows:&[crate::Key::Type]) -> String {
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
-			vec![Each.Family.clone(), Each.Id.clone(), Each.Source.clone()]
+			vec![Each.Family.clone(), Each.ID.clone(), Each.Source.clone()]
 		})
 		.collect();
 
@@ -445,7 +445,7 @@ pub fn Checks(
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.Subject.clone(),
 				Each.Severity.clone(),
 				Each.Message.clone(),
@@ -497,7 +497,7 @@ pub fn Rails(Element:&str, Revision:&str, Rows:&[crate::Rail::Type]) -> String {
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.State.clone(),
 				Each.Seq.to_string(),
 				Each.Digest.clone(),
@@ -556,7 +556,7 @@ pub fn Subscriptions(
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.Rail.clone(),
 				Each.Consumer.clone(),
 				Each.Detail.clone(),
@@ -584,7 +584,7 @@ pub fn Selections(
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
-			vec![Each.Id.clone(), Each.Composition.clone(), Each.Host.clone()]
+			vec![Each.ID.clone(), Each.Composition.clone(), Each.Host.clone()]
 		})
 		.collect();
 
@@ -609,7 +609,7 @@ pub fn Services(
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.Symbol.clone(),
 				Each.Side.clone(),
 				format!("{}:{}", Each.Module, Each.Line.unwrap_or(0)),
@@ -639,7 +639,7 @@ pub fn Channels(
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.Service.clone(),
 				Each.Side.clone(),
 				format!("{}:{}", Each.Module, Each.Line.unwrap_or(0)),
@@ -668,7 +668,7 @@ pub fn Proxies(
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.Interface.clone(),
 				Each.Side.clone(),
 				format!("{}:{}", Each.Module, Each.Line.unwrap_or(0)),
@@ -828,7 +828,7 @@ pub fn Receipts(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
 		.iter()
 		.map(|Each| {
 			vec![
-				Each.Id.clone(),
+				Each.ID.clone(),
 				Each.Rule.clone(),
 				Each.Revision.clone(),
 				Each.Output.clone(),

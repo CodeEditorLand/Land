@@ -49,7 +49,7 @@ fn Row() -> Type {
 
 		Evidence:String::from("marker:typescript-runtime"),
 
-		Id:String::from("Rest/Example"),
+		ID:String::from("Rest/Example"),
 
 		Kind:String::from("Workaround"),
 

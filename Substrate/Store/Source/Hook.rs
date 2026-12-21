@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Hook` rows `{ Id, Module, Table, Phase, Event, Reducer, Order }` MUST
+//! - `Hook` rows `{ ID, Module, Table, Phase, Event, Reducer, Order }` MUST
 //!   attach one reducer to a table write; `Phase` is `Before`/`After`, `Event`
 //!   is `Write`/`Commit`.
 //! - `Attached(Store, Table, Phase)` MUST return hooks ordered by `Order` then
-//!   `Id`; `Dispatch` MUST run each through `Reducer::Run` with a depth guard.
+//!   `ID`; `Dispatch` MUST run each through `Reducer::Run` with a depth guard.
 //! - A hook without an id, module, table or reducer, or an unknown phase/event,
 //!   MUST be refused at write; recursion deeper than four dispatches MUST stop
 //!   and return the hooks run so far.
@@ -33,7 +33,7 @@ Family! {
 
 	Field {
 		/// The hook id (`Module/Table/Reducer`).
-		Id: String,
+		ID: String,
 
 		/// The extension module that owns the hook.
 		Module: String,
@@ -54,12 +54,12 @@ Family! {
 		Order: u32,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Module.is_empty()
 
@@ -95,7 +95,7 @@ Family! {
 	Message: "every hook names its id, module, table, phase, event, reducer and order",
 }
 
-/// The hooks attached to one table and phase, ordered by `Order` then `Id`.
+/// The hooks attached to one table and phase, ordered by `Order` then `ID`.
 pub fn Attached(
 	Store:&std::path::Path,
 
@@ -108,7 +108,7 @@ pub fn Attached(
 		.filter(|Each| Each.Table == Table && Each.Phase == Phase)
 		.collect();
 
-	crate::Family::Sort_By(&mut Out, |Each| (Each.Order, Each.Id.clone()));
+	crate::Family::Sort_By(&mut Out, |Each| (Each.Order, Each.ID.clone()));
 
 	Ok(Out)
 }
@@ -122,7 +122,7 @@ thread_local! {
 pub const Limit:u32 = 4;
 
 /// Run every hook attached to `(Table, Phase)` in order through
-/// `Reducer::Run`. Returns `(Hook.Id, reducer output)` for each hook that ran.
+/// `Reducer::Run`. Returns `(Hook.ID, reducer output)` for each hook that ran.
 pub fn Dispatch(
 	Store:&std::path::Path,
 
@@ -148,7 +148,7 @@ pub fn Dispatch(
 		.into_iter()
 		.map(|Each| {
 			crate::Reducer::Run(Store, &Each.Reducer)
-				.map(|Text| (Each.Id, Text))
+				.map(|Text| (Each.ID, Text))
 		})
 		.collect::<Result<Vec<_>, _>>();
 

@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `View` rows `{ Id, Element, Reads, Output, Derivation, Anonymous, Key }`
+//! - `View` rows `{ ID, Element, Reads, Output, Derivation, Anonymous, Key }`
 //!   MUST record one read-only view; a view declares no writes.
-//! - `For_Element(Store, Element)` MUST return views ordered by `Id`;
-//!   `Refresh(Store, Id)` MUST recompute read-table and combined digests and
+//! - `For_Element(Store, Element)` MUST return views ordered by `ID`;
+//!   `Refresh(Store, ID)` MUST recompute read-table and combined digests and
 //!   refuse a read naming a table no family owns; `Refresh_For(Store, Table)`
 //!   MUST refresh every view reading that table.
 //! - A view without id, element, reads or output MUST be refused at write.
@@ -32,7 +32,7 @@ Family! {
 
 	Field {
 		/// The view id (`Element/Name`).
-		Id: String,
+		ID: String,
 
 		/// The Element that owns the view.
 		Element: String,
@@ -53,12 +53,12 @@ Family! {
 		Key: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Element.is_empty()
 
@@ -82,7 +82,7 @@ Family! {
 /// combined digest over them.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot {
-	pub Id:String,
+	pub ID:String,
 
 	pub Reads:Vec<(String, String)>,
 
@@ -91,17 +91,17 @@ pub struct Snapshot {
 
 /// Recompute one view's snapshot from its declared `Reads` only; a read that
 /// names a table no family owns is refused by name.
-pub fn Refresh(Store:&std::path::Path, Id:&str) -> Result<Snapshot, String> {
+pub fn Refresh(Store:&std::path::Path, ID:&str) -> Result<Snapshot, String> {
 	let View = Read(Store)?
 		.into_iter()
-		.find(|Each| Each.Id == Id)
-		.ok_or_else(|| format!("unknown view `{Id}`"))?;
+		.find(|Each| Each.ID == ID)
+		.ok_or_else(|| format!("unknown view `{ID}`"))?;
 
 	Snapshot_Of(Store, &View)
 }
 
 /// Recompute every view reading one of `Table` (the changed tables of a
-/// commit, e.g. `Fanout::Plan`), each view once, ordered by `Id`.
+/// commit, e.g. `Fanout::Plan`), each view once, ordered by `ID`.
 pub fn Refresh_For(
 	Store:&std::path::Path,
 
@@ -111,7 +111,7 @@ pub fn Refresh_For(
 
 	for One in Table {
 		for Each in Reading(Store, One)? {
-			if Out.iter().any(|Seen| Seen.Id == Each.Id) {
+			if Out.iter().any(|Seen| Seen.ID == Each.ID) {
 				continue;
 			}
 
@@ -119,7 +119,7 @@ pub fn Refresh_For(
 		}
 	}
 
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
+	crate::Family::Sort_By(&mut Out, |Each| Each.ID.clone());
 
 	Ok(Out)
 }
@@ -133,7 +133,7 @@ fn Snapshot_Of(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
 	for Table in &Each.Reads {
 		S!(Guard(
 			Known.iter().any(|Name| *Name == Table.as_str()),
-			format!("view `{}` reads `{Table}`, which no family owns", Each.Id)
+			format!("view `{}` reads `{Table}`, which no family owns", Each.ID)
 		));
 
 		let Digest = crate::Family::Table_Digest(Store, Table)?;
@@ -149,15 +149,15 @@ fn Snapshot_Of(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
 
 	Ok(Snapshot {
 		Digest:Projective::File::Digest_Of(&Joined),
-		Id:Each.Id.clone(),
+		ID:Each.ID.clone(),
 		Reads,
 	})
 }
 
 /// Fold the public families' projections into `View` rows: one view per
-/// family that declares a `Projection` - `Id` `Store/<Title>`, `Element`
+/// family that declares a `Projection` - `ID` `Store/<Title>`, `Element`
 /// `Store`, `Reads` `[Family]`, `Output` `<Title>.md`, `Derivation`
-/// `Store::Model`, shared (`Anonymous: true`). Sorted by `Id`.
+/// `Store::Model`, shared (`Anonymous: true`). Sorted by `ID`.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let _ = Store;
 
@@ -172,19 +172,19 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			Anonymous:true,
 			Derivation:String::from("Store::Model"),
 			Element:String::from("Store"),
-			Id:format!("Store/{}", Each.Title),
+			ID:format!("Store/{}", Each.Title),
 			Key:String::new(),
 			Output:format!("{}.md", Each.Title),
 			Reads:vec![Each.Name.to_string()],
 		});
 	}
 
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
+	crate::Family::Sort_By(&mut Out, |Each| Each.ID.clone());
 
 	Ok(Out)
 }
 
-/// One Element's views, ordered by `Id`.
+/// One Element's views, ordered by `ID`.
 pub fn For_Element(
 	Store:&std::path::Path,
 
@@ -193,11 +193,11 @@ pub fn For_Element(
 	Ok(crate::Family::Select(
 		Read(Store)?,
 		|Each| Each.Element == Element,
-		|Each| Each.Id.clone(),
+		|Each| Each.ID.clone(),
 	))
 }
 
-/// The views that read one table, ordered by `Id`: the set an incremental
+/// The views that read one table, ordered by `ID`: the set an incremental
 /// refresh recomputes when that table changes (a transaction's write-set maps
 /// to the views reading those tables).
 pub fn Reading(
@@ -208,6 +208,6 @@ pub fn Reading(
 	Ok(crate::Family::Select(
 		Read(Store)?,
 		|Each| Each.Reads.iter().any(|Read| Read == Table),
-		|Each| Each.Id.clone(),
+		|Each| Each.ID.clone(),
 	))
 }

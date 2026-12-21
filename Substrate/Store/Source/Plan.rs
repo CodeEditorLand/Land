@@ -31,7 +31,7 @@ Family! {
 	Append: true,
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Schema: String,
 
@@ -44,12 +44,12 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Text.is_empty() {
+		if Each.ID.is_empty() || Each.Text.is_empty() {
 			return Err(String::from("a plan needs an id and a text"));
 		}
 
@@ -63,7 +63,7 @@ Family! {
 pub fn Ingest(
 	Store:&Path,
 
-	Id:&str,
+	ID:&str,
 
 	File:&Path,
 
@@ -82,7 +82,7 @@ pub fn Ingest(
 
 			Digest,
 
-			Id:Id.to_string(),
+			ID:ID.to_string(),
 
 			Revision:Revision.to_string(),
 

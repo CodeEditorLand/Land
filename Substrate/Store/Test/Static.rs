@@ -55,7 +55,7 @@ use Support::Fixture;
 fn the_lifecycle_walks_the_assembly_hooks() {
 	let Port = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Assembly")
+		.find(|Each| Each.ID == "Procedure/Assembly")
 		.expect("the assembly port is declared");
 
 	let Machine = Store::Port::Lifecycle(&Port);
@@ -97,7 +97,7 @@ fn the_lifecycle_walks_the_assembly_hooks() {
 fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 	let Port = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Infer")
+		.find(|Each| Each.ID == "Procedure/Infer")
 		.expect("the infer port is declared");
 
 	assert_eq!(
@@ -163,7 +163,7 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 	let Assembly = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Assembly")
+		.find(|Each| Each.ID == "Procedure/Assembly")
 		.expect("the assembly port is still declared");
 
 	assert_eq!(
@@ -182,7 +182,7 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 	let Export = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Export")
+		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is still declared");
 
 	assert_eq!(
@@ -206,7 +206,7 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 fn the_substitute_port_declares_its_hooks_and_chains_its_lifecycle() {
 	let Port = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Substitute")
+		.find(|Each| Each.ID == "Procedure/Substitute")
 		.expect("the substitute port is declared");
 
 	assert_eq!(
@@ -334,7 +334,7 @@ fn every_family_descriptor_is_well_formed() {
 
 		assert!((One.Count)(&Store).is_ok(), "{} count", One.Name);
 
-		assert!((One.Ids)(&Store).is_ok(), "{} ids", One.Name);
+		assert!((One.IDs)(&Store).is_ok(), "{} ids", One.Name);
 	}
 }
 
@@ -450,7 +450,7 @@ fn the_adapter_refuses_machine_paths() {
 
 		Gate:String::from("gate"),
 
-		Id:String::from("Maintain"),
+		ID:String::from("Maintain"),
 
 		Metric:String::from("metric"),
 
@@ -495,7 +495,7 @@ fn the_adapter_refuses_machine_paths() {
 fn the_port_emits_tokens() {
 	let Port = Store::Port::Defaults()
 		.into_iter()
-		.find(|Each| Each.Id == "Procedure/Assembly")
+		.find(|Each| Each.ID == "Procedure/Assembly")
 		.expect("the assembly port");
 
 	let Text = Store::Emit::Port(&Port).expect("emits the port tokens");
@@ -521,17 +521,17 @@ fn the_closure_refuses_unknown_roots() {
 
 	let Headless = Compositions
 		.iter()
-		.find(|Each| Each.Id == "Headless")
+		.find(|Each| Each.ID == "Headless")
 		.expect("Headless");
 
 	let Desktop = Compositions
 		.iter()
-		.find(|Each| Each.Id == "Desktop+Sky")
+		.find(|Each| Each.ID == "Desktop+Sky")
 		.expect("Desktop+Sky");
 
 	let Doc = Capabilities
 		.iter()
-		.find(|Each| Each.Id == "DocumentService")
+		.find(|Each| Each.ID == "DocumentService")
 		.expect("DocumentService");
 
 	assert!(
@@ -542,7 +542,7 @@ fn the_closure_refuses_unknown_roots() {
 	let Unknown = Store::Composition::Type {
 		Capabilities:Vec::new(),
 
-		Id:String::from("Unknown"),
+		ID:String::from("Unknown"),
 
 		Roots:vec![String::from("nope")],
 	};
@@ -569,7 +569,7 @@ fn the_closure_refuses_unknown_roots() {
 
 		Feature:String::from("treeless"),
 
-		Id:String::from("Treeless"),
+		ID:String::from("Treeless"),
 
 		Provided_By:String::from("Store"),
 
@@ -595,13 +595,13 @@ fn the_tree_groups_modules_and_folds_contributions() {
 
 	let Store = Fixture.Store();
 
-	let Row = |Id:&str, Symbol:&str, Module:&str| {
+	let Row = |ID:&str, Symbol:&str, Module:&str| {
 		Store::Service::Type {
 			Dependents:0,
 
 			Derivation:String::from("test"),
 
-			Id:String::from(Id),
+			ID:String::from(ID),
 
 			Line:Some(1),
 
@@ -659,7 +659,7 @@ fn the_tree_groups_modules_and_folds_contributions() {
 	let Trees = Store::Tree::Derive(&Store).expect("derives trees");
 
 	let Terminal =
-		Trees.iter().find(|Each| Each.Id == "terminal").expect("terminal tree");
+		Trees.iter().find(|Each| Each.ID == "terminal").expect("terminal tree");
 
 	assert_eq!(
 		Terminal.Services, 3,
@@ -678,7 +678,7 @@ fn the_tree_groups_modules_and_folds_contributions() {
 	assert_eq!(Terminal.Element, "Sky", "majority of rows are workbench");
 
 	let Commands =
-		Trees.iter().find(|Each| Each.Id == "commands").expect("commands tree");
+		Trees.iter().find(|Each| Each.ID == "commands").expect("commands tree");
 
 	assert_eq!(Commands.Element, "Wind", "platform rows are Wind");
 
@@ -698,7 +698,7 @@ fn the_lifecycle_survives_odd_ports() {
 
 			Hooks,
 
-			Id:String::from("P"),
+			ID:String::from("P"),
 
 			Lifecycle:String::from("P"),
 		};
@@ -711,7 +711,7 @@ fn the_lifecycle_survives_odd_ports() {
 
 		Hooks:Vec::new(),
 
-		Id:String::from("P"),
+		ID:String::from("P"),
 
 		Lifecycle:String::from("P"),
 	};
@@ -723,7 +723,7 @@ fn the_lifecycle_survives_odd_ports() {
 
 		Hooks:vec![String::from("begin"), String::from("begin")],
 
-		Id:String::from("D"),
+		ID:String::from("D"),
 
 		Lifecycle:String::from("D"),
 	};
@@ -738,7 +738,7 @@ fn the_lifecycle_survives_odd_ports() {
 
 		Hooks:vec![String::from("")],
 
-		Id:String::from("B"),
+		ID:String::from("B"),
 
 		Lifecycle:String::from("B"),
 	};
@@ -810,7 +810,7 @@ fn the_chain_declares_from_the_facts() {
 
 	assert!(
 		Rails.iter().any(|Each| {
-			Each.Id == "Capability/DocumentService" && Each.State == "On"
+			Each.ID == "Capability/DocumentService" && Each.State == "On"
 		}),
 		"the active composition provides DocumentService"
 	);
@@ -826,7 +826,7 @@ fn the_chain_declares_from_the_facts() {
 
 	let Headless = Compositions
 		.iter()
-		.find(|Each| Each.Id == "Headless")
+		.find(|Each| Each.ID == "Headless")
 		.expect("Headless is declared");
 
 	let Manifest = Store::Manifest::Derive_From_Rails(

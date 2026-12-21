@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Host_Override` rows `{ Id, Contract, Port, Host, Provider, Precedence,
+//! - `Host_Override` rows `{ ID, Contract, Port, Host, Provider, Precedence,
 //!   Guard, Derivation, Digest }` MUST override one port with a guarded
 //!   provider binding ordered by `Precedence`; rows are self-sealing.
 //! - An override without id, contract, port, host or provider, a port outside
@@ -32,7 +32,7 @@ Family! {
 
 	Field {
 		/// Stable override id (`Tauri/Clipboard/macOS`).
-		Id: String,
+		ID: String,
 
 		/// The `Host_Contract` id it overrides.
 		Contract: String,
@@ -55,11 +55,11 @@ Family! {
 		/// What produced this row.
 		Derivation: String,
 
-		/// SHA-256 over `Id|Contract|Port|Host|Provider|Precedence|Guard`.
+		/// SHA-256 over `ID|Contract|Port|Host|Provider|Precedence|Guard`.
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
@@ -68,7 +68,7 @@ Family! {
 			"a host override",
 
 			&[
-				("Id", &Each.Id),
+				("Id", &Each.ID),
 
 				("Contract", &Each.Contract),
 
@@ -84,7 +84,7 @@ Family! {
 			return Err(format!(
 				"host override `{}` needs a precedence above zero",
 
-				Each.Id
+				Each.ID
 			));
 		}
 
@@ -94,13 +94,13 @@ Family! {
 			format!(
 				"host override `{}` names unknown port `{}`",
 
-				Each.Id, Each.Port
+				Each.ID, Each.Port
 			)
 		));
 
 		let Known_Contract = crate::Host::Contract::Defaults()
 			.iter()
-			.any(|One| One.Id == Each.Contract)
+			.any(|One| One.ID == Each.Contract)
 
 			|| crate::Seal::Known(Store, Tabular::Table::Host_Contract, &Each.Contract);
 
@@ -110,13 +110,13 @@ Family! {
 			format!(
 				"host override `{}` names unknown contract `{}`",
 
-				Each.Id, Each.Contract
+				Each.ID, Each.Contract
 			)
 		));
 
 		let Known_Host = crate::Host::Defaults()
 			.iter()
-			.any(|One| One.Id == Each.Host)
+			.any(|One| One.ID == Each.Host)
 
 			|| crate::Seal::Known(Store, Tabular::Table::Host, &Each.Host);
 
@@ -126,13 +126,13 @@ Family! {
 			format!(
 				"host override `{}` names unknown host `{}`",
 
-				Each.Id, Each.Host
+				Each.ID, Each.Host
 			)
 		));
 
 		let Known_Provider = crate::Host::Provider::Defaults()
 			.iter()
-			.any(|One| One.Id == Each.Provider)
+			.any(|One| One.ID == Each.Provider)
 
 			|| crate::Seal::Known(Store, Tabular::Table::Host_Provider, &Each.Provider);
 
@@ -142,14 +142,14 @@ Family! {
 			format!(
 				"host override `{}` names unknown provider `{}`",
 
-				Each.Id, Each.Provider
+				Each.ID, Each.Provider
 			)
 		));
 
 		Operational::Seal::Sealed(
 			"host override",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -167,7 +167,7 @@ pub fn Digest_For(Each:&Type) -> String {
 	let Precedence = Each.Precedence.to_string();
 
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Contract,
 		&Each.Port,
 		&Each.Host,
@@ -199,7 +199,7 @@ pub fn Resolve(
 
 		let Expr = crate::Host::Provider::Binding(Provider, Port)?;
 
-		return Ok((Provider.Id.clone(), Expr));
+		return Ok((Provider.ID.clone(), Expr));
 	}
 
 	let Top = Matches.iter().map(|Each| Each.Precedence).max().unwrap_or(0);
@@ -209,7 +209,7 @@ pub fn Resolve(
 
 	let One = ::Kernel::Identity::Unique(
 		&Winners,
-		|Each| Each.Id.as_str(),
+		|Each| Each.ID.as_str(),
 		&format!("port `{Port}` of `{Contract}`"),
 		&format!("overrides at precedence {Top}"),
 	)?
@@ -221,22 +221,22 @@ pub fn Resolve(
 
 	let Provider = Providers
 		.iter()
-		.find(|Each| Each.Id == One.Provider)
+		.find(|Each| Each.ID == One.Provider)
 		.ok_or_else(|| {
 			format!(
 				"host override `{}` names absent provider `{}`",
-				One.Id, One.Provider
+				One.ID, One.Provider
 			)
 		})?;
 
 	if Provider.State != "Active" {
 		return Err(format!(
 			"host override `{}` names provider `{}` which is {}",
-			One.Id, Provider.Id, Provider.State
+			One.ID, Provider.ID, Provider.State
 		));
 	}
 
 	let Expr = crate::Host::Provider::Binding(Provider, Port)?;
 
-	Ok((Provider.Id.clone(), Expr))
+	Ok((Provider.ID.clone(), Expr))
 }

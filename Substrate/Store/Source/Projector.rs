@@ -129,7 +129,7 @@ fn Render(Store:&Path, Element:&str, Recipe:Recipe) -> Result<String, String> {
 			)
 			.unwrap_or((Vec::new(), Vec::new()));
 
-			match Compositions.iter().find(|Each| Each.Id == Active.Composition)
+			match Compositions.iter().find(|Each| Each.ID == Active.Composition)
 			{
 				Some(Composition) => {
 					let Manifest = crate::Manifest::Derive_From_Rails(
@@ -521,7 +521,7 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 
 		Gate:String::from("cargo test -p Build"),
 
-		Id:format!("project:{Short}"),
+		ID:format!("project:{Short}"),
 
 		Output,
 

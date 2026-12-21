@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Connection` rows `{ Id, From, To, Kind, Order }` MUST record one
+//! - `Connection` rows `{ ID, From, To, Kind, Order }` MUST record one
 //!   reducer-to-reducer edge; `Kind` is `Compose`, `After`, `Before` or
 //!   `Order`; `Edges(Store, From)` MUST return outgoing edges ordered by
-//!   `Order` then `Id`.
+//!   `Order` then `ID`.
 //! - A connection without id, source or target, an unknown kind, or a self-edge
 //!   (`From == To`) MUST be refused at write.
 //!
@@ -32,7 +32,7 @@ Family! {
 
 	Field {
 		/// The edge id (`From->To/Kind`).
-		Id: String,
+		ID: String,
 
 		/// The reducer that runs first (the caller for `Compose`).
 		From: String,
@@ -47,12 +47,12 @@ Family! {
 		Order: u32,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.From.is_empty() || Each.To.is_empty() {
+		if Each.ID.is_empty() || Each.From.is_empty() || Each.To.is_empty() {
 			return Err(String::from(
 				"a connection needs an id, a source reducer and a target reducer",
 			));
@@ -62,7 +62,7 @@ Family! {
 			return Err(format!(
 				"connection `{}` points a reducer at itself",
 
-				Each.Id
+				Each.ID
 			));
 		}
 
@@ -93,7 +93,7 @@ Family! {
 fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Type {
-			Id:String::from("Freeze::Run/Freeze::Derive"),
+			ID:String::from("Freeze::Run/Freeze::Derive"),
 
 			From:String::from("Freeze::Run"),
 
@@ -104,7 +104,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			Order:1,
 		},
 		Type {
-			Id:String::from("Freeze::Run/Lock::Write"),
+			ID:String::from("Freeze::Run/Lock::Write"),
 
 			From:String::from("Freeze::Run"),
 
@@ -115,7 +115,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			Order:2,
 		},
 		Type {
-			Id:String::from("Freeze::Run/Lock::Verify"),
+			ID:String::from("Freeze::Run/Lock::Verify"),
 
 			From:String::from("Freeze::Run"),
 
@@ -128,17 +128,17 @@ fn Defaults_Decl() -> Vec<Type> {
 	]
 }
 
-/// The outgoing edges of one reducer, ordered by `Order` then `Id`.
+/// The outgoing edges of one reducer, ordered by `Order` then `ID`.
 pub fn Edges(Store:&std::path::Path, From:&str) -> Result<Vec<Type>, String> {
 	Ok(crate::Family::Select(
 		Read(Store)?,
 		|Each| Each.From == From,
-		|Each| (Each.Order, Each.Id.clone()),
+		|Each| (Each.Order, Each.ID.clone()),
 	))
 }
 
 /// The outgoing edges of one reducer of one kind (`Compose`, `After`,
-/// `Before`), ordered by `Order` then `Id`.
+/// `Before`), ordered by `Order` then `ID`.
 pub fn Of_Kind(
 	Store:&std::path::Path,
 
@@ -176,7 +176,7 @@ pub fn Follow(
 		for Each in &Outgoing {
 			let Outcome = crate::Reducer::Run(Store, &Each.To)?;
 
-			Ran.push((Each.Id.clone(), Outcome));
+			Ran.push((Each.ID.clone(), Outcome));
 		}
 
 		Ok(Ran)
@@ -188,7 +188,7 @@ pub fn Follow(
 /// (`After`, order 0) unless an edge with the same `From`/`To` exists. Only
 /// forward edges in the cascade order (then the declaration order) are
 /// emitted, so the derived graph is acyclic. Existing rows win; the result is
-/// sorted by `Id`.
+/// sorted by `ID`.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Stored = crate::Reducer::Read(Store)?;
 
@@ -199,12 +199,12 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	let Cascade = S!(crate::Cascade::Order(Store) |> Default);
 
-	let Rank = |Id:&str| -> usize {
-		S!(Take_Some_Or(Cascade.iter().position(|Each| Each == Id), At, {
+	let Rank = |ID:&str| -> usize {
+		S!(Take_Some_Or(Cascade.iter().position(|Each| Each == ID), At, {
 			Cascade.len()
 				+ Defaults
 					.iter()
-					.position(|Each| Each.Id == Id)
+					.position(|Each| Each.ID == ID)
 					.unwrap_or(usize::MAX / 2)
 		}))
 	};
@@ -213,11 +213,11 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	for A in &Reducers {
 		for B in &Reducers {
-			if A.Id == B.Id {
+			if A.ID == B.ID {
 				continue;
 			}
 
-			if Rank(&A.Id) >= Rank(&B.Id) {
+			if Rank(&A.ID) >= Rank(&B.ID) {
 				continue;
 			}
 
@@ -227,21 +227,21 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 				continue;
 			}
 
-			if Out.iter().any(|Each| Each.From == A.Id && Each.To == B.Id) {
+			if Out.iter().any(|Each| Each.From == A.ID && Each.To == B.ID) {
 				continue;
 			}
 
 			Out.push(Type {
-				From:A.Id.clone(),
-				Id:format!("{}->{}", A.Id, B.Id),
+				From:A.ID.clone(),
+				ID:format!("{}->{}", A.ID, B.ID),
 				Kind:String::from("Order"),
 				Order:0,
-				To:B.Id.clone(),
+				To:B.ID.clone(),
 			});
 		}
 	}
 
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
+	crate::Family::Sort_By(&mut Out, |Each| Each.ID.clone());
 
 	Ok(Out)
 }

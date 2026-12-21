@@ -51,7 +51,7 @@ fn a_filter_allows_only_matching_rows() {
 		&At,
 		&[Filter::Type {
 			Expr:"sender=alice && draft!=true".to_string(),
-			Id:"Message/Owner".to_string(),
+			ID:"Message/Owner".to_string(),
 			Table:"Message".to_string(),
 		}],
 	)

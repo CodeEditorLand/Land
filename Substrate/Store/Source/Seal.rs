@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Known(<Store>, <Table>, <Id>) -> bool`: whether the row exists; an absent
+//! - `Known(<Store>, <Table>, <ID>) -> bool`: whether the row exists; an absent
 //!   store answers `false`.
 //! - Pure `Digest`, `Digest_Rows`, `Require`, `One_Of` and `Sealed` live in
 //!   `Operational::Seal`; callers use that path directly.
@@ -20,7 +20,7 @@ pub fn Known(
 
 	Table:redb::TableDefinition<'static, &'static str, &'static [u8]>,
 
-	Id:&str,
+	ID:&str,
 ) -> bool {
-	crate::Family::Has_Row(Store, Table, Id).unwrap_or(false)
+	crate::Family::Has_Row(Store, Table, ID).unwrap_or(false)
 }

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Terminal` rows `{ Id, Owner, Kind, Trigger, Code, Cleanup, Gate }` MUST
+//! - `Terminal` rows `{ ID, Owner, Kind, Trigger, Code, Cleanup, Gate }` MUST
 //!   record one exit boundary; `Trigger` is the call-site `path:line`;
 //!   `Cleanup` is the ordered funnel steps; rows MUST be declared through
 //!   `Family!`.
@@ -28,7 +28,7 @@ Family! {
 	Projection: "terminals",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Owner: String,
 
@@ -43,12 +43,12 @@ Family! {
 		Gate: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Owner.is_empty()
 
@@ -231,7 +231,7 @@ fn Defaults_Decl() -> Vec<Type> {
 }
 
 fn Row(
-	Id:&str,
+	ID:&str,
 
 	Owner:&str,
 
@@ -250,7 +250,7 @@ fn Row(
 
 		Gate:String::from("cargo test -p Build"),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Kind:String::from(Kind),
 

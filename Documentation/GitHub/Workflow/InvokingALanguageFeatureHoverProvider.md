@@ -113,7 +113,7 @@ sequenceDiagram
 
 `Mountain` owns this phase.
 
-3. **gRPC Server** (`Mountain/Source/Vine/server/MountainVineGrpcService.rs`).
+3. **gRPC Server** (`Mountain/Source/Vine/server/MountainVinegRPCService.rs`).
     - **Action:** The gRPC server receives the `$registerHoverProvider` request.
     - It passes the request to the `track` dispatcher.
 
@@ -201,7 +201,7 @@ sequenceDiagram
 
 `Cocoon` owns this phase.
 
-11. **gRPC Server (`Cocoon/src/Service/Ipc/Server.ts`).**
+11. **gRPC Server (`Cocoon/src/Service/IPC/Server.ts`).**
     - **Action:** `Cocoon`'s gRPC server receives the `$provideHover` request.
     - It passes the request to its `RpcDispatcher`.
 

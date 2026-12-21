@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Hook::Attached(<At>, <Table>, <Phase>)` MUST return the matching hooks
-//!   ordered by `Order` then `Id`.
+//!   ordered by `Order` then `ID`.
 //! - `Hook::Dispatch(<At>, <Table>, <Phase>)` MUST run the attached reducers
-//!   and return their `(Id, Result)` outcomes.
+//!   and return their `(ID, Result)` outcomes.
 //! - A family write MUST run its attached `After` reducer; a failing reducer
 //!   MUST fail the write and roll back the table rows (mechanism: `Result`).
 //! - Refuses a hook with an unknown phase at write time (mechanism: `Result`
@@ -45,11 +45,11 @@ mod Support;
 
 use Support::Scratch;
 
-fn Row(Id:&str, Order:u32) -> Hook::Type {
+fn Row(ID:&str, Order:u32) -> Hook::Type {
 	Hook::Type {
 		Event:"Write".to_string(),
 
-		Id:Id.to_string(),
+		ID:ID.to_string(),
 
 		Module:"Store".to_string(),
 
@@ -71,9 +71,9 @@ fn attached_orders_by_order_then_id() {
 
 	let Rows = Hook::Attached(&At, "Host_Entry", "After").expect("attached");
 
-	let Ids:Vec<&str> = Rows.iter().map(|Each| Each.Id.as_str()).collect();
+	let IDs:Vec<&str> = Rows.iter().map(|Each| Each.ID.as_str()).collect();
 
-	assert_eq!(Ids, vec!["A", "B"]);
+	assert_eq!(IDs, vec!["A", "B"]);
 
 	let _ = std::fs::remove_file(&At);
 }

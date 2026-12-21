@@ -46,7 +46,7 @@ use Store::{Capability, Composition, Emit, Rail, Route, Subscription};
 fn Capabilities() -> Vec<Capability::Type> {
 	vec![
 		Capability::Type {
-			Id:String::from("CommandRelay"),
+			ID:String::from("CommandRelay"),
 
 			Provided_By:String::from("Store"),
 
@@ -59,7 +59,7 @@ fn Capabilities() -> Vec<Capability::Type> {
 			Tokens:Vec::new(),
 		},
 		Capability::Type {
-			Id:String::from("Window"),
+			ID:String::from("Window"),
 
 			Provided_By:String::from("Store"),
 
@@ -76,7 +76,7 @@ fn Capabilities() -> Vec<Capability::Type> {
 
 fn Compositions() -> Vec<Composition::Type> {
 	vec![Composition::Type {
-		Id:String::from("C"),
+		ID:String::from("C"),
 
 		Capabilities:vec![String::from("CommandRelay")],
 
@@ -114,7 +114,7 @@ fn Routes() -> Vec<Route::Type> {
 fn Subscriptions() -> Vec<Subscription::Type> {
 	vec![
 		Subscription::Type {
-			Id:String::from("cfg:CommandRelay"),
+			ID:String::from("cfg:CommandRelay"),
 
 			Rail:String::from("Capability/CommandRelay"),
 
@@ -123,7 +123,7 @@ fn Subscriptions() -> Vec<Subscription::Type> {
 			Detail:String::from("land_cap_command_relay"),
 		},
 		Subscription::Type {
-			Id:String::from("cfg:Window"),
+			ID:String::from("cfg:Window"),
 
 			Rail:String::from("Capability/Window"),
 
@@ -146,10 +146,10 @@ fn the_rails_reduce_and_the_emitters_follow() {
 		Rail::Reduce(&Capabilities, &Compositions, &Routes, "C", &[])
 			.expect("reduces rails");
 
-	let State = |Id:&str| -> String {
+	let State = |ID:&str| -> String {
 		Rails
 			.iter()
-			.find(|Each| Each.Id == Id)
+			.find(|Each| Each.ID == ID)
 			.map(|Each| Each.State.clone())
 			.unwrap_or_default()
 	};

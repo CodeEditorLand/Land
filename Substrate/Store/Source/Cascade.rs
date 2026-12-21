@@ -34,13 +34,13 @@ pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 
 	let Defaults = crate::Reducer::Defaults();
 
-	let Rank = |Id:&str| {
-		S!(Or(Defaults.iter().position(|Each| Each.Id == Id), usize::MAX))
+	let Rank = |ID:&str| {
+		S!(Or(Defaults.iter().position(|Each| Each.ID == ID), usize::MAX))
 	};
 
 	let mut Remaining:Vec<&crate::Reducer::Type> = Row
 		.iter()
-		.filter(|Each| Each.Kind == "Reduce" && Each.Id != "Cascade::Run")
+		.filter(|Each| Each.Kind == "Reduce" && Each.ID != "Cascade::Run")
 		.collect();
 
 	let mut Out:Vec<String> = Vec::new();
@@ -51,7 +51,7 @@ pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 			.copied()
 			.filter(|Each| {
 				!Remaining.iter().any(|Other| {
-					Other.Id != Each.Id
+					Other.ID != Each.ID
 						&& Other
 							.Writes
 							.iter()
@@ -61,24 +61,24 @@ pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 			.collect();
 
 		if Ready.is_empty() {
-			let Ids:Vec<String> =
-				Remaining.iter().map(|Each| Each.Id.clone()).collect();
+			let IDs:Vec<String> =
+				Remaining.iter().map(|Each| Each.ID.clone()).collect();
 
 			return Err(format!(
 				"reducer graph has a cycle among: {}",
-				Ids.join(", ")
+				IDs.join(", ")
 			));
 		}
 
 		Ready.sort_by(|A, B| {
-			Rank(&A.Id).cmp(&Rank(&B.Id)).then_with(|| A.Id.cmp(&B.Id))
+			Rank(&A.ID).cmp(&Rank(&B.ID)).then_with(|| A.ID.cmp(&B.ID))
 		});
 
 		let Next = Ready[0];
 
-		Out.push(Next.Id.clone());
+		Out.push(Next.ID.clone());
 
-		Remaining.retain(|Each| Each.Id != Next.Id);
+		Remaining.retain(|Each| Each.ID != Next.ID);
 	}
 
 	Ok(Out)
@@ -90,20 +90,20 @@ pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
 	let Result = Kernel::Fix::Fix(Vec::new(), 4, |Steps, _Pass| {
 		let mut Next = Steps.clone();
 
-		for Id in Order(Store)? {
-			let Before = crate::Reduction::Latest(Store, &Id)?;
+		for ID in Order(Store)? {
+			let Before = crate::Reduction::Latest(Store, &ID)?;
 
 			// A reducer and its `Before`/`Compose` edges share one transaction:
 			// the edges are part of the unit, so a failing edge rolls the whole
 			// step back.
 			let Ran = crate::Family::Txn(Store, || {
-				for Each in crate::Connection::Of_Kind(Store, &Id, "Before")? {
+				for Each in crate::Connection::Of_Kind(Store, &ID, "Before")? {
 					crate::Reducer::Run(Store, &Each.To)?;
 				}
 
-				let Outcome = crate::Reducer::Run(Store, &Id)?;
+				let Outcome = crate::Reducer::Run(Store, &ID)?;
 
-				for Each in crate::Connection::Of_Kind(Store, &Id, "Compose")? {
+				for Each in crate::Connection::Of_Kind(Store, &ID, "Compose")? {
 					crate::Reducer::Run(Store, &Each.To)?;
 				}
 
@@ -115,14 +115,14 @@ pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
 			// `After` edges run once the step's transaction has committed:
 			// each target is its own transaction, so a failing `After` target
 			// does not roll the source step back.
-			for Each in crate::Connection::Of_Kind(Store, &Id, "After")? {
+			for Each in crate::Connection::Of_Kind(Store, &ID, "After")? {
 				crate::Reducer::Run(Store, &Each.To)?;
 			}
 
-			let After = crate::Reduction::Latest(Store, &Id)?;
+			let After = crate::Reduction::Latest(Store, &ID)?;
 
 			if After > Before {
-				Next.push(format!("{Id} #{After}"));
+				Next.push(format!("{ID} #{After}"));
 			}
 		}
 

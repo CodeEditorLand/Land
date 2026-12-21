@@ -30,7 +30,7 @@ Family! {
 	Projection: "compositions",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Capabilities: Vec<String>,
 
@@ -39,12 +39,12 @@ Family! {
 		Roots: Vec<String>,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() {
+		if Each.ID.is_empty() {
 			return Err(String::from("a composition needs an id"));
 		}
 
@@ -52,7 +52,7 @@ Family! {
 			return Err(format!(
 				"composition `{}` names no capabilities and no roots",
 
-				Each.Id
+				Each.ID
 			));
 		}
 
@@ -60,12 +60,12 @@ Family! {
 
 		for Named in &Each.Capabilities {
 			S!(Guard(
-				Known.iter().any(|One| &One.Id == Named),
+				Known.iter().any(|One| &One.ID == Named),
 
 				format!(
 					"composition `{}` names capability `{Named}` that \
 					 does not exist",
-					Each.Id
+					Each.ID
 				)
 			));
 		}
@@ -75,7 +75,7 @@ Family! {
 				return Err(format!(
 					"composition `{}` names an empty root",
 
-					Each.Id
+					Each.ID
 				));
 			}
 		}
@@ -90,7 +90,7 @@ Family! {
 fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Type {
-			Id:String::from("Desktop+Sky"),
+			ID:String::from("Desktop+Sky"),
 
 			Capabilities:vec![
 				String::from("CommandRelay"),
@@ -101,7 +101,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			Roots:Vec::new(),
 		},
 		Type {
-			Id:String::from("Headless"),
+			ID:String::from("Headless"),
 
 			Capabilities:Vec::new(),
 
@@ -125,7 +125,7 @@ pub fn Provides_Capability(
 
 	Capability:&crate::Capability::Type,
 ) -> bool {
-	Provides(Composition, &Capability.Id)
+	Provides(Composition, &Capability.ID)
 		|| (!Capability.Tree.is_empty()
 			&& Composition.Roots.iter().any(|Root| Root == &Capability.Tree))
 }
@@ -137,15 +137,15 @@ pub fn Provides_With(
 
 	Composition:&Type,
 
-	Id:&str,
+	ID:&str,
 ) -> bool {
-	if Provides(Composition, Id) {
+	if Provides(Composition, ID) {
 		return true;
 	}
 
 	Capabilities
 		.iter()
-		.find(|Each| Each.Id == Id)
+		.find(|Each| Each.ID == ID)
 		.map(|Each| Provides_Capability(Composition, Each))
 		.unwrap_or(false)
 }

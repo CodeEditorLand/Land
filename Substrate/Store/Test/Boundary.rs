@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Boundary::Derive(<Store>) -> Result` MUST produce one boundary per
-//!   `Service` row, keyed `<ServiceId>@<Module>`, so two rows sharing an id in
+//!   `Service` row, keyed `<ServiceID>@<Module>`, so two rows sharing an id in
 //!   different modules MUST remain distinct.
 //! - `Boundary::Write(<Store>, <Rows>)` MUST persist the derived rows, and
 //!   `Store::Check::Run` MUST report no `Boundary_Matches_Derive` or
@@ -48,13 +48,13 @@ mod Support;
 use Support::Fixture;
 
 /// One service row: the same id and symbol, declared in a given module.
-fn Row(Id:&str, Symbol:&str, Module:&str) -> Store::Service::Type {
+fn Row(ID:&str, Symbol:&str, Module:&str) -> Store::Service::Type {
 	Store::Service::Type {
 		Dependents:0,
 
 		Derivation:String::from("test"),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Line:Some(1),
 
@@ -186,7 +186,7 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 
 			Holes:Vec::new(),
 
-			Id:format!("{Module}#AgentHostStateManager"),
+			ID:format!("{Module}#AgentHostStateManager"),
 
 			Kind:String::from("class"),
 
@@ -242,7 +242,7 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 
 			Holes:Vec::new(),
 
-			Id:format!("{Other}#ICustomizationMarketplaceService"),
+			ID:format!("{Other}#ICustomizationMarketplaceService"),
 
 			Kind:String::from("interface"),
 

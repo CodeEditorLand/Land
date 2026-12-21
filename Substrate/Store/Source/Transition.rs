@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Transition` rows `{ Id, Surface, From, Event, To, Guard, Derivation,
+//! - `Transition` rows `{ ID, Surface, From, Event, To, Guard, Derivation,
 //!   Digest }` MUST record one legal edge of a provider state machine;
 //!   `Surface` is a provider id or `*`.
 //! - A transition without id, surface, from, event or to MUST be refused;
@@ -33,7 +33,7 @@ Family! {
 
 	Field {
 		/// Stable transition id (`Emulated-to-Native`).
-		Id: String,
+		ID: String,
 
 		/// The provider id this edge applies to, or `*` for every surface.
 		Surface: String,
@@ -53,11 +53,11 @@ Family! {
 		/// What produced this row.
 		Derivation: String,
 
-		/// SHA-256 over `Id|Surface|From|Event|To|Guard`.
+		/// SHA-256 over `ID|Surface|From|Event|To|Guard`.
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
@@ -66,7 +66,7 @@ Family! {
 			"a transition",
 
 			&[
-				("Id", &Each.Id),
+				("Id", &Each.ID),
 
 				("Surface", &Each.Surface),
 
@@ -80,22 +80,22 @@ Family! {
 
 		let Kinds = ["Native", "Upstream", "Emulated", "Remote", "Discard"];
 
-		Operational::Seal::One_Of("transition", &Each.Id, "from", &Each.From, &Kinds)?;
+		Operational::Seal::One_Of("transition", &Each.ID, "from", &Each.From, &Kinds)?;
 
-		Operational::Seal::One_Of("transition", &Each.Id, "to", &Each.To, &Kinds)?;
+		Operational::Seal::One_Of("transition", &Each.ID, "to", &Each.To, &Kinds)?;
 
 		if Each.From == Each.To {
 			return Err(format!(
 				"transition `{}` moves `{}` to itself",
 
-				Each.Id, Each.From
+				Each.ID, Each.From
 			));
 		}
 
 		Operational::Seal::Sealed(
 			"transition",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -111,7 +111,7 @@ Family! {
 /// SHA-256 over the transition's identity, endpoints and guard.
 pub fn Digest_For(Each:&Type) -> String {
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Surface,
 		&Each.From,
 		&Each.Event,
@@ -141,7 +141,7 @@ pub fn Next<'a>(
 /// The provider state machine's default edges: mock to native and back,
 /// mock to upstream, native back to upstream.
 fn Defaults_Decl() -> Vec<Type> {
-	let Row = |Id:&str, From:&str, Event:&str, To:&str, Guard:&str| {
+	let Row = |ID:&str, From:&str, Event:&str, To:&str, Guard:&str| {
 		let mut Each = Type {
 			Derivation:String::from("Store::Transition::Defaults"),
 
@@ -153,7 +153,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Guard:String::from(Guard),
 
-			Id:String::from(Id),
+			ID:String::from(ID),
 
 			Surface:String::from("*"),
 

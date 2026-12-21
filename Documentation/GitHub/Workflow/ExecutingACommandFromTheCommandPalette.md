@@ -193,13 +193,13 @@ same here.
     - It finds that the handler is of the type
       `CommandHandler::Proxied { SidecarIdentifier: "cocoon-main", CommandIdentifier: "my-extension.doSomething" }`.
 
-13. **`IpcProvider` (`Mountain`).**
+13. **`IPCProvider` (`Mountain`).**
     - **Action:** The handler knows it must proxy the request.
-    - It uses the `IpcProvider` capability from the `MountainEnvironment`.
+    - It uses the `IPCProvider` capability from the `MountainEnvironment`.
     - It makes a `$executeContributedCommand` gRPC request to `Cocoon`.
     - The request carries the command ID and its arguments.
 
-14. **`IpcProvider` and Command Handler (`Cocoon`).**
+14. **`IPCProvider` and Command Handler (`Cocoon`).**
     - **Action:** `Cocoon`'s gRPC server receives the request.
     - It dispatches the request to the `CommandsProvider`.
     - The `CommandsProvider` looks up `'my-extension.doSomething'` in its own

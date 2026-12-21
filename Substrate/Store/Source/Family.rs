@@ -9,7 +9,7 @@
 //! - `Family::Write_With` MUST replace one family table through its generated
 //!   `Write` and record the scan counters in the projection's metadata row.
 //! - `Family::Set_Digest` MUST seal a row set as SHA-256 over sorted
-//!   `Id|Digest` lines.
+//!   `ID|Digest` lines.
 //! - A row failing validation MUST be refused at write and reported by
 //!   `Consistent`; a family without a check MUST be named by
 //!   `Every_Family_Has_A_Consistent_Check`.
@@ -679,9 +679,9 @@ pub fn Write_Metadata(
 		});
 	}
 
-	let Db = Tabular::Open::Write(Store)?;
+	let DB = Tabular::Open::Write(Store)?;
 
-	let Write = S!(Try(Db.begin_write()))?;
+	let Write = S!(Try(DB.begin_write()))?;
 
 	{
 		let mut Table = S!(Try(Write.open_table(Tabular::Table::Metadata)))?;
@@ -733,17 +733,17 @@ pub fn Write_With<T>(
 	Ok(Count)
 }
 
-/// The seal of a row set: SHA-256 over `Id|Digest` lines sorted by `Id`.
+/// The seal of a row set: SHA-256 over `ID|Digest` lines sorted by `ID`.
 pub fn Set_Digest<T>(
 	Rows:&[T],
 
-	Id:impl Fn(&T) -> &str,
+	ID:impl Fn(&T) -> &str,
 
 	Digest:impl Fn(&T) -> &str,
 ) -> String {
 	let mut Lines:Vec<String> = Rows
 		.iter()
-		.map(|Each| format!("{}|{}", Id(Each), Digest(Each)))
+		.map(|Each| format!("{}|{}", ID(Each), Digest(Each)))
 		.collect();
 
 	Lines.sort();
@@ -1017,10 +1017,10 @@ macro_rules! Family {
 		pub fn Eval(
 			Store:&std::path::Path,
 
-			Id:&str,
+			ID:&str,
 		) -> Result<Option<String>, String> {
 			for Each in Read(Store)? {
-				if Each.Key() == Id {
+				if Each.Key() == ID {
 					let Value = S!(Try(serde_json::to_value(&Each)))?;
 
 					let mut Out = Hosted::Text::Builder::New();
@@ -1107,7 +1107,7 @@ macro_rules! Family {
 
 				Count: |Store: &std::path::Path| Read(Store).map(|Rows| Rows.len()),
 
-				Ids: |Store: &std::path::Path| {
+				IDs: |Store: &std::path::Path| {
 					Read(Store).map(|Rows| Rows.into_iter().map(|Each| Each.Key()).collect())
 				},
 

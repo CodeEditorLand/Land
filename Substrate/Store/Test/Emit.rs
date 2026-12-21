@@ -52,7 +52,7 @@ use Store::{
 };
 
 fn Capability_Row(
-	Id:&str,
+	ID:&str,
 
 	Compiled:bool,
 
@@ -65,7 +65,7 @@ fn Capability_Row(
 
 		Feature:String::from(Feature),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Provided_By:String::from("Store"),
 
@@ -75,11 +75,11 @@ fn Capability_Row(
 	}
 }
 
-fn Rail_Row(Id:&str, State:&str) -> Rail {
+fn Rail_Row(ID:&str, State:&str) -> Rail {
 	Rail {
 		Digest:String::from("digest"),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Seq:1,
 
@@ -88,7 +88,7 @@ fn Rail_Row(Id:&str, State:&str) -> Rail {
 }
 
 fn Subscription_Row(
-	Id:&str,
+	ID:&str,
 
 	Rail:&str,
 
@@ -101,7 +101,7 @@ fn Subscription_Row(
 
 		Detail:String::from(Detail),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Rail:String::from(Rail),
 	}
@@ -112,7 +112,7 @@ fn cfg_flags_checks_compiled_capabilities_and_enables_provided_ones() {
 	let Composition = Composition {
 		Capabilities:vec![String::from("Alpha")],
 
-		Id:String::from("Test"),
+		ID:String::from("Test"),
 
 		Roots:vec![String::from("delta_tree")],
 	};
@@ -156,7 +156,7 @@ fn cfg_flags_are_empty_without_compiled_capabilities() {
 	let Composition = Composition {
 		Capabilities:Vec::new(),
 
-		Id:String::from("Empty"),
+		ID:String::from("Empty"),
 
 		Roots:Vec::new(),
 	};

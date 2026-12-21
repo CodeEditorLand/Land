@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `S2Shape` rows `{ Id, Name, Kind, Region, Path, Arity, Emit_Digest,
+//! - `S2Shape` rows `{ ID, Name, Kind, Region, Path, Arity, Emit_Digest,
 //!   Status, Digest }` MUST record one shape; `Kind` is `Atom`, `Shape`,
 //!   `Sequence` or `Flow`; `Region`/`Path` are 16-hex cell keys.
 //! - A shape without id, name or kind MUST be refused; digest MUST match the
@@ -31,7 +31,7 @@ Family! {
 
 	Field {
 		/// Stable shape id (`S2Shape/Texted`).
-		Id: String,
+		ID: String,
 
 		/// The lexeme name (`Texted`, `Digest`, ...).
 		Name: String,
@@ -58,7 +58,7 @@ Family! {
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
@@ -66,13 +66,13 @@ Family! {
 		Operational::Seal::Require(
 			"an S2 shape",
 
-			&[("Id", &Each.Id), ("Name", &Each.Name), ("Kind", &Each.Kind)],
+			&[("Id", &Each.ID), ("Name", &Each.Name), ("Kind", &Each.Kind)],
 		)?;
 
 		Operational::Seal::One_Of(
 			"S2 shape",
 
-			&Each.Id,
+			&Each.ID,
 
 			"kind",
 
@@ -84,7 +84,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"S2 shape",
 
-			&Each.Id,
+			&Each.ID,
 
 			"status",
 
@@ -100,7 +100,7 @@ Family! {
 		Operational::Seal::Sealed(
 			"S2 shape",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -117,7 +117,7 @@ Family! {
 /// and status.
 pub fn Digest_For(Each:&Type) -> String {
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Name,
 		&Each.Kind,
 		&Each.Region,
@@ -139,7 +139,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Emit_Digest:String::from("pending"),
 
-		Id:String::from("S2Shape/Texted"),
+		ID:String::from("S2Shape/Texted"),
 
 		Kind:String::from("Shape"),
 

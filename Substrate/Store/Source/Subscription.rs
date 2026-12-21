@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Subscription` rows `{ Id, Rail, Consumer, Detail }` MUST declare one rail
+//! - `Subscription` rows `{ ID, Rail, Consumer, Detail }` MUST declare one rail
 //!   subscriber; `Consumer` is `Cfg`, `Projection`, `Gate`, `Build` or `Agent`;
 //!   a `Cfg` row's `Detail` is the cfg flag.
 //! - Rows MUST be declared through `Family!` (`Projection: "subscriptions"`); a
@@ -28,7 +28,7 @@ Family! {
 	Projection: "subscriptions",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Rail: String,
 
@@ -37,16 +37,16 @@ Family! {
 		Detail: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Rail.is_empty() || Each.Consumer.is_empty() {
+		if Each.ID.is_empty() || Each.Rail.is_empty() || Each.Consumer.is_empty() {
 			return Err(format!(
 				"a subscription needs id, rail and consumer (got `{}` / `{}` / `{}`)",
 
-				Each.Id, Each.Rail, Each.Consumer
+				Each.ID, Each.Rail, Each.Consumer
 			));
 		}
 
@@ -54,7 +54,7 @@ Family! {
 			return Err(format!(
 				"subscription `{}` is Cfg but has no flag",
 
-				Each.Id
+				Each.ID
 			));
 		}
 
@@ -66,13 +66,13 @@ Family! {
 
 /// The authored subscriptions for the current rails.
 fn Defaults_Decl() -> Vec<Type> {
-	let Row = |Id:&str, Rail:&str, Consumer:&str, Detail:&str| {
+	let Row = |ID:&str, Rail:&str, Consumer:&str, Detail:&str| {
 		Type {
 			Consumer:String::from(Consumer),
 
 			Detail:String::from(Detail),
 
-			Id:String::from(Id),
+			ID:String::from(ID),
 
 			Rail:String::from(Rail),
 		}
@@ -107,7 +107,7 @@ fn Defaults_Decl() -> Vec<Type> {
 }
 
 /// Derive the `Cfg` subscriptions mechanically: one per compiled capability
-/// (`land_cap_<Feature>` on rail `Capability/<Id>`), plus the authored
+/// (`land_cap_<Feature>` on rail `Capability/<ID>`), plus the authored
 /// non-`Cfg` rows (projection subscribers and the like).
 pub fn Derive(Capabilities:&[crate::Capability::Type]) -> Vec<Type> {
 	let mut Out:Vec<Type> =
@@ -118,21 +118,21 @@ pub fn Derive(Capabilities:&[crate::Capability::Type]) -> Vec<Type> {
 			continue;
 		}
 
-		let Id = format!("cfg:{}", Cap.Id);
+		let ID = format!("cfg:{}", Cap.ID);
 
-		if Out.iter().any(|Each| Each.Id == Id) {
+		if Out.iter().any(|Each| Each.ID == ID) {
 			continue;
 		}
 
 		Out.push(Type {
 			Consumer:String::from("Cfg"),
 			Detail:Compositional::Cfg::Capability_Name(&Cap.Feature),
-			Id,
-			Rail:format!("Capability/{}", Cap.Id),
+			ID,
+			Rail:format!("Capability/{}", Cap.ID),
 		});
 	}
 
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
+	crate::Family::Sort_By(&mut Out, |Each| Each.ID.clone());
 
 	Out
 }

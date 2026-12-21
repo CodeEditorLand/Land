@@ -19,7 +19,7 @@ use crate::Cell::{Cover, Path_Cells};
 /// One reflowable row: its path drives its region, and resealing recomputes its
 /// digest.
 pub trait Row {
-	fn Id(&self) -> &str;
+	fn ID(&self) -> &str;
 
 	fn Path(&self) -> &str;
 
@@ -61,10 +61,10 @@ pub fn Batch<T:Row + Clone + PartialEq>(Rows:&[T]) -> (Vec<T>, usize) {
 	(Out, Changed)
 }
 
-/// Ids of rows whose region disagrees with the cover of their path.
+/// IDs of rows whose region disagrees with the cover of their path.
 pub fn Stale<T:Row>(Rows:&[T]) -> Vec<String> {
 	Rows.iter()
 		.filter(|Each| Each.Region() != Cover(&Path_Cells(Each.Path())))
-		.map(|Each| Each.Id().to_string())
+		.map(|Each| Each.ID().to_string())
 		.collect()
 }

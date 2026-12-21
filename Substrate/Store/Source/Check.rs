@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Check` rows `{ Id, Subject, Reads, Severity, Message }` MUST name the
+//! - `Check` rows `{ ID, Subject, Reads, Severity, Message }` MUST name the
 //!   registered checks; `Diagnostic` rows record findings of the last `Run`.
 //! - `Run(Store)` MUST evaluate the built-in checks against one snapshot and
 //!   replace the diagnostics table; an empty table is a clean pass.
@@ -36,7 +36,7 @@ Family! {
 	Projection: "checks",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Subject: String,
 
@@ -48,12 +48,12 @@ Family! {
 		Message: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Subject.is_empty() {
+		if Each.ID.is_empty() || Each.Subject.is_empty() {
 			return Err(String::from("a check needs an id and a subject"));
 		}
 
@@ -86,7 +86,7 @@ macro_rules! Rows {
 
 	($( ($Id:literal, $Subject:literal, $Reads:expr, $Message:literal) ),* $(,)?) => {
 		vec![$( Type {
-			Id:$Id.to_string(),
+			ID:$Id.to_string(),
 
 			Subject:$Subject.to_string(),
 
@@ -226,7 +226,7 @@ fn Defaults_Decl() -> Vec<Type> {
 	};
 
 	for Each in Derive() {
-		if Out.iter().any(|One| One.Id == Each.Id) {
+		if Out.iter().any(|One| One.ID == Each.ID) {
 			continue;
 		}
 
@@ -243,7 +243,7 @@ pub fn Derive() -> Vec<Type> {
 		.into_iter()
 		.map(|Each| {
 			Type {
-				Id:Each.Check.to_string(),
+				ID:Each.Check.to_string(),
 
 				Message:Each.Message.to_string(),
 
@@ -267,8 +267,8 @@ pub fn Evaluators() -> Vec<String> {
 
 	Defaults()
 		.into_iter()
-		.map(|Each| Each.Id)
-		.filter(|Id| Source.matches(&format!("\"{Id}\"")).count() >= 2)
+		.map(|Each| Each.ID)
+		.filter(|ID| Source.matches(&format!("\"{ID}\"")).count() >= 2)
 		.collect()
 }
 
@@ -308,10 +308,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// n times m. The rows are indexed once, here, and every question after this
 	// is one lookup in a B+-tree.
 	let Rails_By_ID:BBTreeMap<&str, &crate::Rail::Type> =
-		Rails.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
+		Rails.iter().map(|Each| (Each.ID.as_str(), Each)).collect();
 
 	let Compositions_By_ID:BBTreeMap<&str, &crate::Composition::Type> =
-		Compositions.iter().map(|Each| (Each.Id.as_str(), Each)).collect();
+		Compositions.iter().map(|Each| (Each.ID.as_str(), Each)).collect();
 
 	let Manifests_By_Composition:BBTreeMap<&str, &crate::Manifest::Type> =
 		Manifests
@@ -385,7 +385,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		crate::Family::All().iter().map(|Each| Each.Name).collect();
 
 	// Views derived from public families name their projection consistently:
-	// `Id` `Store/<Title>` and `Output` `<Title>.md` for a family that
+	// `ID` `Store/<Title>` and `Output` `<Title>.md` for a family that
 	// declares a projection.
 	let Projected:Vec<&str> = crate::Family::Public()
 		.iter()
@@ -398,28 +398,28 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Known_Families.contains(&Read.as_str()) {
 				Out.push(One(
 					"Every_View_Reads_A_Family",
-					&Each.Id,
+					&Each.ID,
 					"Error",
 					&format!(
 						"view `{}` reads `{Read}`, which no family owns",
-						Each.Id
+						Each.ID
 					),
 				));
 			}
 		}
 
-		if let Some(Title) = Each.Id.strip_prefix("Store/") {
+		if let Some(Title) = Each.ID.strip_prefix("Store/") {
 			if !Projected.contains(&Title)
 				|| Each.Output != format!("{Title}.md")
 			{
 				Out.push(One(
 					"Every_Projection_Matches_A_View",
-					&Each.Id,
+					&Each.ID,
 					"Error",
 					&format!(
 						"view `{}` outputs `{}` but no projected family \
 						 `{Title}` matches",
-						Each.Id, Each.Output
+						Each.ID, Each.Output
 					),
 				));
 			}
@@ -435,13 +435,13 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	) {
 		Ok((Expected, _)) => {
 			for Each in &Expected {
-				match Rails_By_ID.get(Each.Id.as_str()) {
+				match Rails_By_ID.get(Each.ID.as_str()) {
 					Some(Found) if Found.State == Each.State => {},
 
 					Some(Found) => {
 						Out.push(One(
 							"Rails_Current",
-							&Each.Id,
+							&Each.ID,
 							"Error",
 							&format!(
 								"rail is `{}`, reducer says `{}`",
@@ -453,7 +453,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					None => {
 						Out.push(One(
 							"Rails_Current",
-							&Each.Id,
+							&Each.ID,
 							"Error",
 							"rail is absent from the store",
 						))
@@ -473,7 +473,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	for Capability in Capabilities.iter().filter(|Each| Each.Compiled) {
-		let Rail = format!("Capability/{}", Capability.Id);
+		let Rail = format!("Capability/{}", Capability.ID);
 
 		if !Rails_By_ID.contains_key(Rail.as_str()) {
 			Out.push(One(
@@ -503,7 +503,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			&Capabilities,
 			&Compositions,
 			&Routes,
-			&Composition.Id,
+			&Composition.ID,
 			&[],
 		) {
 			Ok((Rails, _)) => {
@@ -514,13 +514,13 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					&Routes,
 				);
 
-				match Manifests_By_Composition.get(Composition.Id.as_str()) {
+				match Manifests_By_Composition.get(Composition.ID.as_str()) {
 					Some(Found) if **Found == Expected => {},
 
 					Some(_) => {
 						Out.push(One(
 							"Manifest_Consistent",
-							&Composition.Id,
+							&Composition.ID,
 							"Error",
 							"manifest differs from Derive_From_Rails",
 						))
@@ -529,7 +529,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					None => {
 						Out.push(One(
 							"Manifest_Consistent",
-							&Composition.Id,
+							&Composition.ID,
 							"Error",
 							"manifest is absent from the store",
 						))
@@ -540,7 +540,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Err(Why) => {
 				Out.push(One(
 					"Manifest_Consistent",
-					&Composition.Id,
+					&Composition.ID,
 					"Error",
 					&Why,
 				))
@@ -553,7 +553,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Requirement in S!(crate::Requirement::Read(Store) |> Default) {
 		if [
 			&Requirement.Element,
-			&Requirement.Id,
+			&Requirement.ID,
 			&Requirement.Subject,
 			&Requirement.Predicate,
 			&Requirement.Gate,
@@ -564,7 +564,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		{
 			Out.push(One(
 				"Requirement_Consistent",
-				&Requirement.Id,
+				&Requirement.ID,
 				"Error",
 				"requirement is missing \
 				 element/id/subject/predicate/gate/status",
@@ -577,7 +577,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		) {
 			Out.push(One(
 				"Requirement_Consistent",
-				&Requirement.Id,
+				&Requirement.ID,
 				"Error",
 				"requirement status is not one of Declared, Satisfied, Open, \
 				 Refused, Waived",
@@ -890,16 +890,16 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						continue;
 					}));
 
-					let Id = &Rest[..Last];
+					let ID = &Rest[..Last];
 
-					if Id.is_empty() {
+					if ID.is_empty() {
 						continue;
 					}
 
 					let Line_No = (Index + 1) as u32;
 
 					if !Points.iter().any(|Each| {
-						Each.Id == Id
+						Each.ID == ID
 							&& Each.Module == Relative
 							&& Each.Line == Some(Line_No)
 					}) {
@@ -1423,10 +1423,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Each.Output.chars().take(12).collect::<String>()
 		);
 
-		if Each.Id != Expected || Each.Output.len() != 64 {
+		if Each.ID != Expected || Each.Output.len() != 64 {
 			Out.push(One(
 				"Projection_Honours_Selection",
-				&Each.Id,
+				&Each.ID,
 				"Error",
 				"projection receipt id does not match its output digest",
 			));
@@ -1535,11 +1535,11 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	let Stored_Checks:bbtree::unsync::BBTreeSet<String> = S!(Read(Store)
 		|> Default
 		|> Into
-		|> Map(|Each| Each.Id)
+		|> Map(|Each| Each.ID)
 		|> Collect);
 
 	let Declared_Checks:bbtree::unsync::BBTreeSet<String> =
-		Defaults().into_iter().map(|Each| Each.Id).collect();
+		Defaults().into_iter().map(|Each| Each.ID).collect();
 
 	for Family in crate::Family::All() {
 		if !Declared_Checks.contains(Family.Check) {
@@ -1561,10 +1561,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		.collect();
 
 	for Each in Defaults() {
-		if !Evaluated.contains(&Each.Id) {
+		if !Evaluated.contains(&Each.ID) {
 			Out.push(One(
 				"Every_Check_Has_An_Evaluator",
-				&Each.Id,
+				&Each.ID,
 				"Error",
 				"declared check has no evaluator in Check::Run",
 			));
@@ -1601,10 +1601,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	}
 
 	let Stored_Reducers:bbtree::unsync::BBTreeSet<String> =
-		Reducers.iter().map(|Each| Each.Id.clone()).collect();
+		Reducers.iter().map(|Each| Each.ID.clone()).collect();
 
 	let Declared_Reducers:bbtree::unsync::BBTreeSet<String> =
-		crate::Reducer::Defaults().into_iter().map(|Each| Each.Id).collect();
+		crate::Reducer::Defaults().into_iter().map(|Each| Each.ID).collect();
 
 	for Missing in Declared_Reducers.difference(&Stored_Reducers) {
 		Out.push(One(
@@ -1638,10 +1638,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		.is_empty()
 	{
 		true => {
-			crate::Reducer::Defaults().into_iter().map(|Each| Each.Id).collect()
+			crate::Reducer::Defaults().into_iter().map(|Each| Each.ID).collect()
 		},
 
-		false => Reducers.iter().map(|Each| Each.Id.clone()).collect(),
+		false => Reducers.iter().map(|Each| Each.ID.clone()).collect(),
 	};
 
 	for Each in &Connections {
@@ -1649,7 +1649,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Known_Reducers.contains(End) {
 				Out.push(One(
 					"Every_Connection_Names_A_Reducer",
-					&Each.Id,
+					&Each.ID,
 					"Error",
 					&format!(
 						"connection names reducer `{End}` that does not exist"
@@ -1741,7 +1741,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	// A Store-owned reducer the kernel declares but cannot dispatch is a
 	// registered id that fails only when someone runs it. The dispatcher is
 	// the `Reducer::Run` match: a Store reducer's id appears there as a match
-	// arm (`"Id" =>`), which the declaration tuple does not contain.
+	// arm (`"ID" =>`), which the declaration tuple does not contain.
 	const Reducer_Source:&str = include_str!("Reducer.rs");
 
 	for Declared in crate::Reducer::Defaults() {
@@ -1749,10 +1749,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			continue;
 		}
 
-		if !Reducer_Source.contains(&format!("\"{}\" =>", Declared.Id)) {
+		if !Reducer_Source.contains(&format!("\"{}\" =>", Declared.ID)) {
 			Out.push(One(
 				"Every_Reducer_Has_A_Dispatcher",
-				&Declared.Id,
+				&Declared.ID,
 				"Error",
 				"Store reducer has no dispatcher arm in Reducer::Run",
 			));
@@ -1769,7 +1769,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		{
 			Out.push(One(
 				"Candidate_Admitted_Has_Digests",
-				&Candidate.Id,
+				&Candidate.ID,
 				"Error",
 				"admitted candidate has no tool/input/output provenance",
 			));
@@ -1861,7 +1861,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		}
 
 		for Wrote in &Turn.Wrote {
-			if !Candidates.iter().any(|Each| Each.Id == *Wrote) {
+			if !Candidates.iter().any(|Each| Each.ID == *Wrote) {
 				Out.push(One(
 					"Mining_Replay",
 					&format!("{}#{}", Turn.Session, Turn.Seq),
@@ -1909,7 +1909,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Known_Tables.contains(Name) {
 				Out.push(One(
 					"Every_Tool_Names_Tables",
-					&Tool.Id,
+					&Tool.ID,
 					"Error",
 					&format!("tool names unknown table `{Name}`"),
 				));
@@ -1930,7 +1930,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Attached.is_empty() {
 			Out.push(One(
 				"Every_Port_Has_A_Lifecycle",
-				&Port.Id,
+				&Port.ID,
 				"Error",
 				"port names a machine with no transitions in the Machine table",
 			));
@@ -1942,7 +1942,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Port.Hooks.iter().any(|Hook| Hook == &Each.Event) {
 				Out.push(One(
 					"Every_Port_Has_A_Lifecycle",
-					&Port.Id,
+					&Port.ID,
 					"Error",
 					&format!(
 						"machine `{}` uses event `{}` that is not a port hook",
@@ -1978,7 +1978,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		for (Port_Id, Handlers, Check) in Procedures {
 			let Port = crate::Port::Defaults()
 				.into_iter()
-				.find(|Each| Each.Id == Port_Id);
+				.find(|Each| Each.ID == Port_Id);
 
 			match Port {
 				Some(Port) => {
@@ -2093,7 +2093,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 			let Keys:bbtree::unsync::BBTreeSet<String> = Services
 				.iter()
-				.map(|Each| format!("{}@{}", Each.Id, Each.Module))
+				.map(|Each| format!("{}@{}", Each.ID, Each.Module))
 				.collect();
 
 			for Row in &Rows {
@@ -2142,7 +2142,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			}
 
 			for Service in &Services {
-				let Key = format!("{}@{}", Service.Id, Service.Module);
+				let Key = format!("{}@{}", Service.ID, Service.Module);
 
 				let Count = Counts.get(&Key).copied().unwrap_or(0);
 
@@ -2172,10 +2172,10 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			.unwrap_or_else(|_| std::path::PathBuf::from("."));
 
 		for Host in &Hosts {
-			if !Entries.iter().any(|Each| Each.Host == Host.Id) {
+			if !Entries.iter().any(|Each| Each.Host == Host.ID) {
 				Out.push(One(
 					"Every_Host_Has_An_Entry",
-					&Host.Id,
+					&Host.ID,
 					"Error",
 					"host adapter declares no entry",
 				));

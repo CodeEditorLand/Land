@@ -3,9 +3,9 @@
 # Store - ExtensionPoints
 
 revision: `working-tree`
-digest: `cf2c1209dfd82d07759cc2781f617a8ddf2283947cd7a78fe31250756c38d996`
+digest: `68387dab1f7a8aacdff23133d0c44d6da9e1d434d8e6f679169fc8b1d6e0f1dd`
 
-| Id | Owner | Module | Line |
+| ID | Owner | Module | Line |
 |---|---|---|---:|
 | `authentication` | `vs/workbench/services/authentication/browser/authenticationService.ts` | `vs/workbench/services/authentication/browser/authenticationService.ts` | 78 |
 | `breakpoints` | `vs/workbench/contrib/debug/common/debugSchemas.ts` | `vs/workbench/contrib/debug/common/debugSchemas.ts` | 137 |

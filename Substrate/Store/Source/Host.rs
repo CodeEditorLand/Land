@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Host` rows `{ Id, Root, FrontendDist }` MUST record one row per host
+//! - `Host` rows `{ ID, Root, FrontendDist }` MUST record one row per host
 //!   adapter (`Tauri`, `Tauri-Embed`, `Tauri-Server`, `Node`, `Sky`); `Root` is
 //!   product-relative, `FrontendDist` empty when served from disk.
 //! - A host without an id or root MUST be refused at write.
@@ -39,19 +39,19 @@ Family! {
 	Projection: "hosts",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Root: String,
 
 		FrontendDist: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Root.is_empty() {
+		if Each.ID.is_empty() || Each.Root.is_empty() {
 			return Err(String::from("a host needs an id and a root"));
 		}
 
@@ -65,7 +65,7 @@ Family! {
 fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Type {
-			Id:String::from("Tauri"),
+			ID:String::from("Tauri"),
 
 			Root:String::from("Contents/Resources"),
 
@@ -76,14 +76,14 @@ fn Defaults_Decl() -> Vec<Type> {
 			FrontendDist:String::from("http://localhost:8129/"),
 		},
 		Type {
-			Id:String::from("Tauri-Embed"),
+			ID:String::from("Tauri-Embed"),
 
 			Root:String::from("Contents/Resources"),
 
 			FrontendDist:String::from("../Sky/Target"),
 		},
 		Type {
-			Id:String::from("Node"),
+			ID:String::from("Node"),
 
 			Root:String::from("Element/Rest/Target/Microsoft/VSCode"),
 
@@ -97,14 +97,14 @@ fn Defaults_Decl() -> Vec<Type> {
 		// server URL (`ServerManagement`), so nothing is embedded in the
 		// binary and the shell stays small.
 		Type {
-			Id:String::from("Tauri-Server"),
+			ID:String::from("Tauri-Server"),
 
 			Root:String::from("Contents/Resources"),
 
 			FrontendDist:String::from("http://127.0.0.1:8129/"),
 		},
 		Type {
-			Id:String::from("Sky"),
+			ID:String::from("Sky"),
 
 			Root:String::from("/Static/Application"),
 

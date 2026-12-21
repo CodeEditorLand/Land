@@ -68,8 +68,8 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 
 		Some(Enum::Plans { Store }) => Plans(&Args!("plans", Store)),
 
-		Some(Enum::PlanShow { Store, Id }) => {
-			Plan_Show(&Args!("plan-show", Store, Id))
+		Some(Enum::PlanShow { Store, ID }) => {
+			Plan_Show(&Args!("plan-show", Store, ID))
 		},
 
 		Some(Enum::Hosts { Store }) => Hosts(&Args!("hosts", Store)),
@@ -130,7 +130,7 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Boundary_Show(&Arguments);
 		},
 
-		Some(Enum::Host { Store, Id }) => Host(&Args!("host", Store, Id)),
+		Some(Enum::Host { Store, ID }) => Host(&Args!("host", Store, ID)),
 
 		Some(Enum::Routes { Store }) => Routes(&Args!("routes", Store)),
 
@@ -156,8 +156,8 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Manifests(&Args!("manifests", Store))
 		},
 
-		Some(Enum::Composition { Store, Id, Out }) => {
-			let mut Arguments = Args!("composition", Store, Id);
+		Some(Enum::Composition { Store, ID, Out }) => {
+			let mut Arguments = Args!("composition", Store, ID);
 
 			if let Some(Out) = Out {
 				Arguments.push(Out);
@@ -224,8 +224,8 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 
 		Some(Enum::Route { Store }) => Route(&Args!("route", Store)),
 
-		Some(Enum::Plan { Store, Id, File, Revision, Derivation }) => {
-			Plan(&Args!("plan", Store, Id, File, Revision, Derivation))
+		Some(Enum::Plan { Store, ID, File, Revision, Derivation }) => {
+			Plan(&Args!("plan", Store, ID, File, Revision, Derivation))
 		},
 
 		Some(Enum::Machine { Store }) => Machine(&Args!("machine", Store)),
@@ -575,7 +575,7 @@ fn Composition(Arguments:&[String]) {
 			Compositional::Fatal!("store: {Why}", 1);
 		}));
 
-	let Active = match Compositions.iter().find(|Each| Each.Id == Arguments[2])
+	let Active = match Compositions.iter().find(|Each| Each.ID == Arguments[2])
 	{
 		Some(Each) => Each,
 
@@ -616,7 +616,7 @@ fn Composition(Arguments:&[String]) {
 
 	println!(
 		"composition\t{}\t{}\tchanged {}",
-		Active.Id,
+		Active.ID,
 		Projective::File::Digest_Of(&Text),
 		Changed
 	);
@@ -864,7 +864,7 @@ fn Select(Arguments:&[String]) {
 
 	let Compositions = S!(crate::Composition::Read(Store) |> Default);
 
-	if !Compositions.iter().any(|Each| Each.Id == Arguments[2]) {
+	if !Compositions.iter().any(|Each| Each.ID == Arguments[2]) {
 		eprintln!("store: composition `{}` is absent", Arguments[2]);
 
 		std::process::exit(1);
@@ -877,7 +877,7 @@ fn Select(Arguments:&[String]) {
 	}
 
 	for Each in Rows.iter_mut() {
-		if Each.Id == "Active" {
+		if Each.ID == "Active" {
 			Each.Composition = Arguments[2].clone();
 		}
 	}
@@ -930,7 +930,7 @@ fn Subscriptions(Arguments:&[String]) {
 			for Each in Rows {
 				println!(
 					"  {:<24} {:<32} {:<12} {}",
-					Each.Id, Each.Rail, Each.Consumer, Each.Detail
+					Each.ID, Each.Rail, Each.Consumer, Each.Detail
 				);
 			}
 		},
@@ -1120,8 +1120,8 @@ fn Freeze(Arguments:&[String]) {
 
 	let Store = std::path::Path::new(&Arguments[1]);
 
-	for Id in ["Freeze::Derive", "Lock::Write", "Lock::Verify"] {
-		match crate::Reducer::Run(Store, Id) {
+	for ID in ["Freeze::Derive", "Lock::Write", "Lock::Verify"] {
+		match crate::Reducer::Run(Store, ID) {
 			Ok(Text) => {
 				println!("freeze\t{Text}");
 			},
@@ -1140,9 +1140,9 @@ fn Concepts(Arguments:&[String]) {
 
 	let Store = std::path::Path::new(&Arguments[1]);
 
-	for Id in ["Concept::Fold", "Concept::Seal", "Lock::Write", "Lock::Verify"]
+	for ID in ["Concept::Fold", "Concept::Seal", "Lock::Write", "Lock::Verify"]
 	{
-		match crate::Reducer::Run(Store, Id) {
+		match crate::Reducer::Run(Store, ID) {
 			Ok(Text) => {
 				println!("concepts	{Text}");
 			},
@@ -1219,7 +1219,7 @@ fn Listeners(Arguments:&[String]) {
 	for Each in &Rows {
 		println!(
 			"listener	{} table={} where={} view={}",
-			Each.Id, Each.Table, Each.Where, Each.View
+			Each.ID, Each.Table, Each.Where, Each.View
 		);
 	}
 
@@ -1249,7 +1249,7 @@ fn Refresh(Arguments:&[String]) {
 		println!("refresh	read {Table} {Digest}");
 	}
 
-	println!("refresh	{} digest={}", Snapshot.Id, Snapshot.Digest);
+	println!("refresh	{} digest={}", Snapshot.ID, Snapshot.Digest);
 }
 
 fn Migrate(Arguments:&[String]) {
@@ -1300,7 +1300,7 @@ fn Key(Arguments:&[String]) {
 	println!("{} key(s)", Hits.len());
 
 	for Each in Hits.iter().take(200) {
-		println!("  {:<14} {:<44} {}", Each.Family, Each.Id, Each.Source);
+		println!("  {:<14} {:<44} {}", Each.Family, Each.ID, Each.Source);
 	}
 }
 
@@ -1382,13 +1382,13 @@ fn Plan_Show(Arguments:&[String]) {
 		Usage();
 	}
 
-	let Id = &Arguments[2];
+	let ID = &Arguments[2];
 
 	match crate::Plan::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(Rows) => {
-			match Rows.into_iter().find(|Each| &Each.Id == Id) {
+			match Rows.into_iter().find(|Each| &Each.ID == ID) {
 				Some(Each) => {
-					println!("id\t{}", Each.Id);
+					println!("id\t{}", Each.ID);
 
 					println!("schema\t{}", Each.Schema);
 
@@ -1402,7 +1402,7 @@ fn Plan_Show(Arguments:&[String]) {
 				},
 
 				None => {
-					Compositional::Fatal!("store: no plan `{Id}`", 1);
+					Compositional::Fatal!("store: no plan `{ID}`", 1);
 				},
 			}
 		},
@@ -1425,7 +1425,7 @@ fn Plans(Arguments:&[String]) {
 			for Each in Rows {
 				println!(
 					"  {:<16} {:<24} {} {}",
-					Each.Id, Each.Schema, Each.Digest, Each.Revision
+					Each.ID, Each.Schema, Each.Digest, Each.Revision
 				);
 			}
 		},
@@ -1516,8 +1516,8 @@ fn Boundary_Show(Arguments:&[String]) {
 			Each.Holes
 		);
 
-		for Id in Each.Schemas.iter().take(6) {
-			println!("    schema {Id}");
+		for ID in Each.Schemas.iter().take(6) {
+			println!("    schema {ID}");
 		}
 	}
 }
@@ -1545,7 +1545,7 @@ fn Schema_Show(Arguments:&[String]) {
 		.filter(|Each| {
 			match Filter {
 				Some(Needle) => {
-					Each.Name.contains(Needle) || Each.Id.contains(Needle)
+					Each.Name.contains(Needle) || Each.ID.contains(Needle)
 				},
 
 				None => true,
@@ -1598,7 +1598,7 @@ fn Steps(Arguments:&[String]) {
 		.filter(|Each| {
 			match Filter {
 				Some(Prefix) => {
-					Each.Procedure == Prefix || Each.Id.starts_with(Prefix)
+					Each.Procedure == Prefix || Each.ID.starts_with(Prefix)
 				},
 
 				None => true,
@@ -1611,7 +1611,7 @@ fn Steps(Arguments:&[String]) {
 	for Each in Shown.iter() {
 		println!(
 			"  {:<34} {:<20} {:<14} {:<9} {:<22} {:<30} {}",
-			Each.Id,
+			Each.ID,
 			Each.Procedure,
 			Each.Profile,
 			Each.Outcome,
@@ -1732,7 +1732,7 @@ fn Surface(Arguments:&[String]) {
 		.iter()
 		.filter(|Each| Each.Side == "node")
 		.map(|Each| {
-			let Key = format!("{}@{}", Each.Id, Each.Module);
+			let Key = format!("{}@{}", Each.ID, Each.Module);
 
 			let Mix = Counts.get(&Key);
 
@@ -1747,13 +1747,13 @@ fn Surface(Arguments:&[String]) {
 		.collect();
 
 	Ranked.sort_by(|A, B| {
-		B.1.cmp(&A.1).then(B.2.cmp(&A.2)).then(A.0.Id.cmp(&B.0.Id))
+		B.1.cmp(&A.1).then(B.2.cmp(&A.2)).then(A.0.ID.cmp(&B.0.ID))
 	});
 
 	println!("{} node-declared service(s)", Ranked.len());
 
 	for (Each, Node, Total) in Ranked.iter().take(20) {
-		let Key = format!("{}@{}", Each.Id, Each.Module);
+		let Key = format!("{}@{}", Each.ID, Each.Module);
 
 		let Holes = Holes.get(&Key).copied().unwrap_or(0);
 
@@ -1890,7 +1890,7 @@ fn Hosts(Arguments:&[String]) {
 			for Each in Rows {
 				println!(
 					"  {:<16} {:<24} {}",
-					Each.Id, Each.Root, Each.FrontendDist
+					Each.ID, Each.Root, Each.FrontendDist
 				);
 			}
 		},
@@ -1910,15 +1910,15 @@ fn Host(Arguments:&[String]) {
 
 	let Store = std::path::Path::new(&Arguments[1]);
 
-	let Id = &Arguments[2];
+	let ID = &Arguments[2];
 
 	let Hosts = S!(Take_Ok(crate::Host::Read(Store), Rows, Why, {
 		Compositional::Fatal!("store: {Why}", 1);
 	}));
 
 	let Host =
-		S!(Let_Some(Hosts.into_iter().find(|Each| &Each.Id == Id), Host, {
-			Compositional::Fatal!("store: no host `{Id}`", 1);
+		S!(Let_Some(Hosts.into_iter().find(|Each| &Each.ID == ID), Host, {
+			Compositional::Fatal!("store: no host `{ID}`", 1);
 		}));
 
 	let Entries = S!(Take_Ok(crate::Host::Entry::Read(Store), Rows, Why, {
@@ -1927,7 +1927,7 @@ fn Host(Arguments:&[String]) {
 
 	let Entries:Vec<serde_json::Value> = Entries
 		.into_iter()
-		.filter(|Each| Each.Host == *Id)
+		.filter(|Each| Each.Host == *ID)
 		.map(|Each| {
 			serde_json::json!({
 				"From":Each.From,
@@ -1940,7 +1940,7 @@ fn Host(Arguments:&[String]) {
 	let Value = serde_json::json!({
 		"Entries":Entries,
 		"FrontendDist":Host.FrontendDist,
-		"Id":Host.Id,
+		"Id":Host.ID,
 		"Root":Host.Root,
 	});
 
@@ -2053,7 +2053,7 @@ fn Channels(Arguments:&[String]) {
 				.iter()
 				.filter(|Each| {
 					match Filter {
-						Some(Id) => Each.Id == Id,
+						Some(ID) => Each.ID == ID,
 
 						None => true,
 					}
@@ -2072,7 +2072,7 @@ fn Channels(Arguments:&[String]) {
 
 				println!(
 					"  {:<32} {:<24} {:<8} {:<44} {}",
-					Each.Id, Each.Service, Each.Side, Each.Module, Target
+					Each.ID, Each.Service, Each.Side, Each.Module, Target
 				);
 			}
 		},
@@ -2091,7 +2091,7 @@ fn Services(Arguments:&[String]) {
 	match crate::Service::Read(std::path::Path::new(&Arguments[1])) {
 		Ok(mut Rows) => {
 			Rows.sort_by(|A, B| {
-				B.Dependents.cmp(&A.Dependents).then(A.Id.cmp(&B.Id))
+				B.Dependents.cmp(&A.Dependents).then(A.ID.cmp(&B.ID))
 			});
 
 			println!("{} service(s)", Rows.len());
@@ -2099,7 +2099,7 @@ fn Services(Arguments:&[String]) {
 			for Each in Rows.iter().take(12) {
 				println!(
 					"  {:<36} {:<8} {:>4} dependents  {}",
-					Each.Id, Each.Side, Each.Dependents, Each.Module
+					Each.ID, Each.Side, Each.Dependents, Each.Module
 				);
 			}
 		},

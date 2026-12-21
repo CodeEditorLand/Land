@@ -14,8 +14,8 @@
 //!   host-neutral observation call any crate (a host, a probe harness, a
 //!   generated stub) may use without importing another crate's diagnostics.
 //! - `MUST` keep policy (compile-time features, `Trace` tags, per-host
-//!   constants) with the caller; this module owns only the pipe and its
-//!   gating switch.
+//!   constants) with the caller; this module owns only the pipe and its gating
+//!   switch.
 //!
 //! ## Limits
 //!
@@ -193,7 +193,7 @@ pub fn Record(
 
 	let SpanID = format!("{:016x}", Next());
 
-	let TraceId = Trace();
+	let TraceID = Trace();
 
 	let ArgsJoined = Args.join(" ");
 
@@ -250,7 +250,7 @@ pub fn Record(
 					"spanId": SpanID,
 					"startTimeUnixNano": Start.to_string(),
 					"status": { "code": Status },
-					"traceId": TraceId,
+					"traceId": TraceID,
 				}],
 			}],
 		}],
@@ -287,7 +287,7 @@ pub fn Record(
 					"severityText": SeverityText,
 					"spanId": SpanID,
 					"timeUnixNano": End.to_string(),
-					"traceId": TraceId,
+					"traceId": TraceID,
 				}],
 				"scope": { "name": "land.maintain.repl", "version": env!("CARGO_PKG_VERSION") },
 			}],
@@ -314,7 +314,7 @@ pub fn End() {
 
 	let End = Now();
 
-	let TraceId = Trace();
+	let TraceID = Trace();
 
 	let SpanID = Session().to_string();
 
@@ -347,7 +347,7 @@ pub fn End() {
 					"spanId": SpanID,
 					"startTimeUnixNano": Start.to_string(),
 					"status": { "code": 0 },
-					"traceId": TraceId,
+					"traceId": TraceID,
 				}],
 			}],
 		}],

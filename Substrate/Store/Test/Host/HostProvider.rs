@@ -166,7 +166,7 @@ fn Resolve_Binds_The_Port_And_Refuses_Ambiguity() {
 
 	let mut Retired = Provider();
 
-	Retired.Id = String::from("Tauri-Old");
+	Retired.ID = String::from("Tauri-Old");
 
 	Retired.State = String::from("Retired");
 
@@ -218,7 +218,7 @@ fn Contract_And_Provider_Round_Trip() {
 
 	assert_eq!(Back.len(), 1);
 
-	assert_eq!(Back[0].Id, "Tauri");
+	assert_eq!(Back[0].ID, "Tauri");
 
 	let _ = std::fs::remove_file(&At);
 }

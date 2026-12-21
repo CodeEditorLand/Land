@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Receipt` rows MUST record one derivation run: rule, encoding revision,
-//!   output digest, gate and verdict, upserted by `Element/Id`.
+//!   output digest, gate and verdict, upserted by `Element/ID`.
 //! - A receipt without a rule or revision MUST be refused; a row that does not
 //!   decode MUST be reported with its key, never skipped.
 //!
@@ -39,7 +39,7 @@ Family! {
 
 		/// The run id (revision + output digest prefix, so a new revision
 		/// appends).
-		Id: String,
+		ID: String,
 
 		/// The derivation rule that ran.
 		Rule: String,
@@ -58,7 +58,7 @@ Family! {
 		Verdict: String,
 	},
 
-	Key: |Each: &Type| format!("{}/{}", Each.Element, Each.Id),
+	Key: |Each: &Type| format!("{}/{}", Each.Element, Each.ID),
 
 	Defaults: Vec::new(),
 

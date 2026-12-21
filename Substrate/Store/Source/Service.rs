@@ -28,7 +28,7 @@ pub struct Resolution {
 	/// The module in the pinned source that defines the mechanism.
 	pub Module:String,
 
-	/// Which field the mechanism resolves by: `Id`, `Symbol`, or another name.
+	/// Which field the mechanism resolves by: `ID`, `Symbol`, or another name.
 	pub Key:String,
 
 	/// The syntactic form that was found, so the fact can be re-checked.
@@ -51,7 +51,7 @@ Family! {
 
 	Field {
 		/// The decorator id the container resolves, e.g. `terminalService`.
-		Id: String,
+		ID: String,
 
 		/// The symbol that declares it, e.g. `ITerminalService`.
 		Symbol: String,
@@ -90,7 +90,7 @@ Family! {
 		let Base = match Each.Resolution.Key.as_str() {
 			"Symbol" => Each.Symbol.clone(),
 
-			_ => Each.Id.clone(),
+			_ => Each.ID.clone(),
 		};
 
 		match Each.Module.is_empty() {
@@ -103,7 +103,7 @@ Family! {
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() {
+		if Each.ID.is_empty() {
 			return Err(String::from("a service needs an id"));
 		}
 

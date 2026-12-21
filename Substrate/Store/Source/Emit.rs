@@ -197,36 +197,36 @@ pub fn Out_At(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
 }
 
 /// The command registry as generated Rust: `DIGEST`, `COUNT`, `ALL`, `Known`,
-/// `Id::*`.
+/// `ID::*`.
 pub fn Command_Registry(
 	Rows:&[crate::Command::Type],
 ) -> Result<String, String> {
-	let mut Ids:Vec<(String, String)> =
-		Rows.iter().map(|Each| (Each.Id.clone(), Each.Side.clone())).collect();
+	let mut IDs:Vec<(String, String)> =
+		Rows.iter().map(|Each| (Each.ID.clone(), Each.Side.clone())).collect();
 
-	Ids.sort();
+	IDs.sort();
 
-	Ids.dedup();
+	IDs.dedup();
 
-	let List = Ids
+	let List = IDs
 		.iter()
-		.map(|(Id, Side)| format!("{Id}|{Side}"))
+		.map(|(ID, Side)| format!("{ID}|{Side}"))
 		.collect::<Vec<_>>()
 		.join("\n");
 
 	let Digest = Projective::File::Digest_Of(&List);
 
-	let Count = Ids.len();
+	let Count = IDs.len();
 
 	let Pairs:Vec<TokenStream> =
-		S!(Mapped(Ids, |(Id, Side)| quote! { (#Id, #Side) }));
+		S!(Mapped(IDs, |(ID, Side)| quote! { (#ID, #Side) }));
 
 	let mut Seen = std::collections::HashSet::new();
 
-	let Consts:Vec<TokenStream> = Ids
+	let Consts:Vec<TokenStream> = IDs
 		.iter()
-		.filter_map(|(Id, _)| {
-			let Name:String = Id
+		.filter_map(|(ID, _)| {
+			let Name:String = ID
 				.chars()
 				.map(|Each| if Each.is_alphanumeric() { Each } else { '_' })
 				.collect();
@@ -248,7 +248,7 @@ pub fn Command_Registry(
 
 			let Ident = Ident::new(&Name, Span::call_site());
 
-			Some(quote! { pub const #Ident:&str = #Id; })
+			Some(quote! { pub const #Ident:&str = #ID; })
 		})
 		.collect();
 
@@ -259,15 +259,15 @@ pub fn Command_Registry(
 
 		pub const ALL:&[(&str, &str)] = &[ #(#Pairs),* ];
 
-		/// Returns `true` when any row's first field equals `Id`.
-		pub fn Known(Id:&str) -> bool {
-			ALL.iter().any(|(Each, _)| *Each == Id)
+		/// Returns `true` when any row's first field equals `ID`.
+		pub fn Known(ID:&str) -> bool {
+			ALL.iter().any(|(Each, _)| *Each == ID)
 		}
 
 		/// Command ids as constants, named from the id with non-alphanumeric
 		/// characters replaced by `_`.
 		#[allow(non_upper_case_globals)]
-		pub mod Id {
+		pub mod ID {
 			#(#Consts)*
 		}
 	};
@@ -404,7 +404,7 @@ pub fn Route_Registration_For(
 
 		let Found = Capabilities
 			.iter()
-			.find(|One| One.Id == *Capability)
+			.find(|One| One.ID == *Capability)
 			.ok_or_else(|| {
 				format!(
 					"route `{Command}` names unknown capability `{Capability}`"
@@ -431,7 +431,7 @@ pub fn Route_Registration_For(
 			None => {
 				Per_Cap.push((
 					Found.Feature.clone(),
-					Found.Id.clone(),
+					Found.ID.clone(),
 					Name,
 					vec![Triple],
 				))
@@ -444,10 +444,10 @@ pub fn Route_Registration_For(
 		.map(|Each| {
 			// The route rail is the one reduced source: `Route/<command>` On
 			// iff the active composition provides the route's capability.
-			let Id = format!("Route/{}", Each.Command);
+			let ID = format!("Route/{}", Each.Command);
 
 			let Present =
-				Rails.iter().any(|One| One.Id == Id && One.State == "On");
+				Rails.iter().any(|One| One.ID == ID && One.State == "On");
 
 			format!(
 				"{}|{}|{}|{}",
@@ -467,10 +467,10 @@ pub fn Route_Registration_For(
 
 	let mut Names:Vec<Ident> = Vec::new();
 
-	for (_Feature, Id, Name, Triples) in &Per_Cap {
+	for (_Feature, ID, Name, Triples) in &Per_Cap {
 		let Const = Ident::new(&format!("ROUTES_{Name}"), Span::call_site());
 
-		let Path = format!("Capability/{Id}");
+		let Path = format!("Capability/{ID}");
 
 		Items.push(quote! {
 			#[Rail::when(#Path)]
@@ -512,11 +512,11 @@ pub fn Composition_Crate(
 
 	Capabilities:&[crate::Capability::Type],
 ) -> Result<String, String> {
-	let List = format!("{}|{}", Active.Id, Active.Capabilities.join(","));
+	let List = format!("{}|{}", Active.ID, Active.Capabilities.join(","));
 
 	let Digest = Projective::File::Digest_Of(&List);
 
-	let Id = &Active.Id;
+	let ID = &Active.ID;
 
 	let Caps:Vec<TokenStream> =
 		Active.Capabilities.iter().map(|Each| quote! { #Each }).collect();
@@ -538,7 +538,7 @@ pub fn Composition_Crate(
 	let Tokens = quote! {
 		pub const DIGEST:&str = #Digest;
 
-		pub const ACTIVE:&str = #Id;
+		pub const ACTIVE:&str = #ID;
 
 		pub const CAPABILITIES:&[&str] = &[ #(#Caps),* ];
 
@@ -572,7 +572,7 @@ pub fn Cfg_Flags_From(
 
 		let On = Rails
 			.iter()
-			.any(|Each| Each.Id == Subscription.Rail && Each.State == "On");
+			.any(|Each| Each.ID == Subscription.Rail && Each.State == "On");
 
 		if On {
 			Provided.Flag(&Subscription.Detail);
@@ -590,7 +590,7 @@ pub fn Cfg_Flags_From(
 pub fn Port(One:&crate::Port::Type) -> Result<String, String> {
 	use quote::quote;
 
-	let Id = &One.Id;
+	let ID = &One.ID;
 
 	let Lifecycle = &One.Lifecycle;
 
@@ -608,7 +608,7 @@ pub fn Port(One:&crate::Port::Type) -> Result<String, String> {
 		.collect();
 
 	let Tokens = quote! {
-		pub const PORT:&str = #Id;
+		pub const PORT:&str = #ID;
 
 		pub const LIFECYCLE:&str = #Lifecycle;
 
@@ -627,8 +627,8 @@ pub fn Terminal_Registry(
 	use quote::quote;
 
 	let Entries = Rows.iter().map(|Each| {
-		let (Id, Owner, Kind, Trigger, Code, Gate) = (
-			&Each.Id,
+		let (ID, Owner, Kind, Trigger, Code, Gate) = (
+			&Each.ID,
 			&Each.Owner,
 			&Each.Kind,
 			&Each.Trigger,
@@ -638,14 +638,14 @@ pub fn Terminal_Registry(
 
 		let Cleanup = Each.Cleanup.iter().map(|Step| quote!(#Step));
 
-		quote!((#Id, #Owner, #Kind, #Trigger, #Code, &[#(#Cleanup),*], #Gate))
+		quote!((#ID, #Owner, #Kind, #Trigger, #Code, &[#(#Cleanup),*], #Gate))
 	});
 
 	let Tokens = quote! {
 		pub const TERMINALS:&[(&str, &str, &str, &str, &str, &[&str], &str)] = &[#(#Entries),*];
 
-		pub fn Terminal(Id:&str) -> Option<&'static (&'static str, &'static str, &'static str, &'static str, &'static str, &'static [&'static str], &'static str)> {
-			TERMINALS.iter().find(|Each| Each.0 == Id)
+		pub fn Terminal(ID:&str) -> Option<&'static (&'static str, &'static str, &'static str, &'static str, &'static str, &'static [&'static str], &'static str)> {
+			TERMINALS.iter().find(|Each| Each.0 == ID)
 		}
 	};
 
@@ -864,7 +864,7 @@ Registry! {
 	(&str, &str, &str, &str, usize),
 
 	(
-		|Each:&crate::Service::Type| Each.Id.clone(),
+		|Each:&crate::Service::Type| Each.ID.clone(),
 
 		|Each:&crate::Service::Type| Each.Symbol.clone(),
 
@@ -916,7 +916,7 @@ Registry! {
 	(&str, &str, &str, &str),
 
 	(
-		|Each:&crate::Channel::Type| Each.Id.clone(),
+		|Each:&crate::Channel::Type| Each.ID.clone(),
 
 		|Each:&crate::Channel::Type| Each.Service.clone(),
 
@@ -940,7 +940,7 @@ Registry! {
 	(&str, &str, &str, &str),
 
 	(
-		|Each:&crate::Proxy::Type| Each.Id.clone(),
+		|Each:&crate::Proxy::Type| Each.ID.clone(),
 
 		|Each:&crate::Proxy::Type| Each.Interface.clone(),
 
@@ -964,7 +964,7 @@ Registry! {
 	(&str, &str, &str),
 
 	(
-		|Each:&crate::ExtensionPoint::Type| Each.Id.clone(),
+		|Each:&crate::ExtensionPoint::Type| Each.ID.clone(),
 
 		|Each:&crate::ExtensionPoint::Type| Each.Owner.clone(),
 
@@ -1032,7 +1032,7 @@ Registry! {
 	(&str, &str, &str),
 
 	(
-		|Each:&crate::Host::Type| Each.Id.clone(),
+		|Each:&crate::Host::Type| Each.ID.clone(),
 
 		|Each:&crate::Host::Type| Each.Root.clone(),
 
@@ -1078,7 +1078,7 @@ Registry! {
 	(&str, bool, &str, &str, usize),
 
 	(
-		|Each:&crate::Capability::Type| Each.Id.clone(),
+		|Each:&crate::Capability::Type| Each.ID.clone(),
 
 		|Each:&crate::Capability::Type| Each.Compiled,
 
@@ -1148,7 +1148,7 @@ Registry! {
 	(&str, &str, &str, &str),
 
 	(
-		|Each:&crate::Extension::Type| Each.Id.clone(),
+		|Each:&crate::Extension::Type| Each.ID.clone(),
 
 		|Each:&crate::Extension::Type| Each.Directory.clone(),
 
@@ -1220,7 +1220,7 @@ Registry! {
 	(&str, &str, &str, &str),
 
 	(
-		|Each:&crate::Requirement::Type| Each.Id.clone(),
+		|Each:&crate::Requirement::Type| Each.ID.clone(),
 
 		|Each:&crate::Requirement::Type| Each.Element.clone(),
 
@@ -1244,7 +1244,7 @@ Registry! {
 	(&str, &str, &str, &str, &str, &str, u32),
 
 	(
-		|Each:&crate::Hook::Type| Each.Id.clone(),
+		|Each:&crate::Hook::Type| Each.ID.clone(),
 
 		|Each:&crate::Hook::Type| Each.Module.clone(),
 
@@ -1322,7 +1322,7 @@ Registry! {
 	(&str, usize, usize),
 
 	(
-		|Each:&crate::Composition::Type| Each.Id.clone(),
+		|Each:&crate::Composition::Type| Each.ID.clone(),
 
 		|Each:&crate::Composition::Type| Each.Capabilities.len(),
 
@@ -1344,7 +1344,7 @@ Registry! {
 	(&str, &str, &str),
 
 	(
-		|Each:&crate::Selection::Type| Each.Id.clone(),
+		|Each:&crate::Selection::Type| Each.ID.clone(),
 
 		|Each:&crate::Selection::Type| Each.Composition.clone(),
 
@@ -1366,7 +1366,7 @@ Registry! {
 	(&str, &str, u64, &str),
 
 	(
-		|Each:&crate::Rail::Type| Each.Id.clone(),
+		|Each:&crate::Rail::Type| Each.ID.clone(),
 
 		|Each:&crate::Rail::Type| Each.State.clone(),
 
@@ -1390,7 +1390,7 @@ Registry! {
 	(&str, &str, &str, &str),
 
 	(
-		|Each:&crate::Subscription::Type| Each.Id.clone(),
+		|Each:&crate::Subscription::Type| Each.ID.clone(),
 
 		|Each:&crate::Subscription::Type| Each.Rail.clone(),
 
@@ -1414,7 +1414,7 @@ Registry! {
 	(&str, &str, &str, &str, u32),
 
 	(
-		|Each:&crate::Connection::Type| Each.Id.clone(),
+		|Each:&crate::Connection::Type| Each.ID.clone(),
 
 		|Each:&crate::Connection::Type| Each.From.clone(),
 
@@ -1440,7 +1440,7 @@ Registry! {
 	(&str, &str, &str, &str, &str, &str, &str, &str),
 
 	(
-		|Each:&crate::Freeze::Type| Each.Id.clone(),
+		|Each:&crate::Freeze::Type| Each.ID.clone(),
 
 		|Each:&crate::Freeze::Type| Each.Variant.clone(),
 
@@ -1472,7 +1472,7 @@ Registry! {
 	(&str, &str, u32, &str, &str),
 
 	(
-		|Each:&crate::Lock::Type| Each.Id.clone(),
+		|Each:&crate::Lock::Type| Each.ID.clone(),
 
 		|Each:&crate::Lock::Type| Each.Variant.clone(),
 
@@ -1498,7 +1498,7 @@ Registry! {
 	(&str, &str, &str, usize),
 
 	(
-		|Each:&crate::View::Type| Each.Id.clone(),
+		|Each:&crate::View::Type| Each.ID.clone(),
 
 		|Each:&crate::View::Type| Each.Element.clone(),
 
@@ -1522,7 +1522,7 @@ Registry! {
 	(&str, &str, &str, &str, &str),
 
 	(
-		|Each:&crate::Concept::Type| Each.Id.clone(),
+		|Each:&crate::Concept::Type| Each.ID.clone(),
 
 		|Each:&crate::Concept::Type| Each.Title.clone(),
 
@@ -1572,7 +1572,7 @@ Registry! {
 	(&str, &str, &str),
 
 	(
-		|Each:&crate::Filter::Type| Each.Id.clone(),
+		|Each:&crate::Filter::Type| Each.ID.clone(),
 
 		|Each:&crate::Filter::Type| Each.Table.clone(),
 
@@ -1594,7 +1594,7 @@ Registry! {
 	(&str, &str, &str, &str),
 
 	(
-		|Each:&crate::Listener::Type| Each.Id.clone(),
+		|Each:&crate::Listener::Type| Each.ID.clone(),
 
 		|Each:&crate::Listener::Type| Each.Table.clone(),
 
@@ -1629,7 +1629,7 @@ Registry! {
 }
 
 /// The error enums per boundary as generated Rust: one `pub enum <Boundary>`
-/// per boundary in the Error table, with `Code` and `Id` accessors.
+/// per boundary in the Error table, with `Code` and `ID` accessors.
 pub fn Error_Enums(Rows:&[crate::Error::Type]) -> Result<String, String> {
 	let mut By_Boundary:BBTreeMap<String, Vec<&crate::Error::Type>> =
 		BBTreeMap::new();
@@ -1647,24 +1647,24 @@ pub fn Error_Enums(Rows:&[crate::Error::Type]) -> Result<String, String> {
 
 		let mut Codes:Vec<TokenStream> = Vec::new();
 
-		let mut Ids:Vec<TokenStream> = Vec::new();
+		let mut IDs:Vec<TokenStream> = Vec::new();
 
 		for Each in Rows {
 			let Name = Each
-				.Id
+				.ID
 				.split_once('.')
 				.map(|(_, Right)| Right)
-				.unwrap_or(&Each.Id);
+				.unwrap_or(&Each.ID);
 
 			let Variant = Ident::new(Name, Span::call_site());
 
 			let Code = &Each.Code;
 
-			let Id = &Each.Id;
+			let ID = &Each.ID;
 
 			Codes.push(quote! { Self::#Variant => #Code });
 
-			Ids.push(quote! { Self::#Variant => #Id });
+			IDs.push(quote! { Self::#Variant => #ID });
 
 			Variants.push(Variant);
 		}
@@ -1681,9 +1681,9 @@ pub fn Error_Enums(Rows:&[crate::Error::Type]) -> Result<String, String> {
 					}
 				}
 
-				pub fn Id(self) -> &'static str {
+				pub fn ID(self) -> &'static str {
 					match self {
-						#(#Ids),*
+						#(#IDs),*
 					}
 				}
 			}
@@ -1696,7 +1696,7 @@ pub fn Error_Enums(Rows:&[crate::Error::Type]) -> Result<String, String> {
 /// The route dispatch table as generated Rust: one match arm per `Routed`
 /// route (`Command -> Some((Handler, Owner))`); a route whose capability is not
 /// compiled is refused, and a capability-gated arm is emitted under its
-/// `#[Rail::when("Capability/<Id>")]` attribute.
+/// `#[Rail::when("Capability/<ID>")]` attribute.
 pub fn Route_Dispatch(
 	Rows:&[crate::Route::Type],
 
@@ -1725,7 +1725,7 @@ pub fn Route_Dispatch(
 
 		let Found = Capabilities
 			.iter()
-			.find(|One| One.Id == Each.Capability)
+			.find(|One| One.ID == Each.Capability)
 			.ok_or_else(|| {
 			format!(
 				"route `{Command}` names unknown capability `{}`",
@@ -1742,7 +1742,7 @@ pub fn Route_Dispatch(
 			)
 		));
 
-		let Path = format!("Capability/{}", Found.Id);
+		let Path = format!("Capability/{}", Found.ID);
 
 		Arms.push(quote! {
 			#[Rail::when(#Path)]

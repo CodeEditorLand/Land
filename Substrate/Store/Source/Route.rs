@@ -64,7 +64,7 @@ Family! {
 			let Known = S!(crate::Capability::Read(Store) |> Default);
 
 			S!(Guard(
-				Known.iter().any(|One| One.Id == Each.Capability),
+				Known.iter().any(|One| One.ID == Each.Capability),
 
 				format!(
 					"route `{}` names capability `{}` that does not exist",

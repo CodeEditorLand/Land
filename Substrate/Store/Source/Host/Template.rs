@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `HostTemplate` rows `{ Id, Contract, Host, Ports, Bindings,
+//! - `HostTemplate` rows `{ ID, Contract, Host, Ports, Bindings,
 //!   Implementation, State, Digest }` MUST record one host implementation as
 //!   data; `State` is `Active`, `Retired` or `Overload`; rows are self-sealing.
 //! - A template without id, contract, host, implementation or state, or a state
@@ -31,7 +31,7 @@ Family! {
 
 	Field {
 		/// Canonical key `HostTemplate/<Host>/<Contract>`.
-		Id: String,
+		ID: String,
 
 		/// The contract the template implements (`IPC`, `FileSystem`, ...).
 		Contract: String,
@@ -55,7 +55,7 @@ Family! {
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
@@ -64,7 +64,7 @@ Family! {
 			"a host template",
 
 			&[
-				("Id", &Each.Id),
+				("Id", &Each.ID),
 
 				("Contract", &Each.Contract),
 
@@ -79,7 +79,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"host template",
 
-			&Each.Id,
+			&Each.ID,
 
 			"state",
 
@@ -95,7 +95,7 @@ Family! {
 				format!(
 					"host template `{}` binding `{Binding}` is not Port=Binding",
 
-					Each.Id
+					Each.ID
 				)
 			));
 		}
@@ -103,7 +103,7 @@ Family! {
 		Operational::Seal::Sealed(
 			"host template",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -131,7 +131,7 @@ pub fn Digest_For(Each:&Type) -> String {
 	let Bindings = Bindings.join(";");
 
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Contract,
 		&Each.Host,
 		&Each.Ports.join(","),
@@ -168,7 +168,7 @@ pub fn Overload(
 
 		Host:String::from(Host),
 
-		Id:Id_Of(Host, &One.Contract),
+		ID:Id_Of(Host, &One.Contract),
 
 		Implementation:String::from(Implementation),
 
@@ -193,7 +193,7 @@ pub fn Substitute(
 	if From.Contract != To.Contract {
 		return Err(format!(
 			"template `{}` contract `{}` != `{}` contract `{}`",
-			To.Id, To.Contract, From.Id, From.Contract
+			To.ID, To.Contract, From.ID, From.Contract
 		));
 	}
 
@@ -208,7 +208,7 @@ pub fn Substitute(
 		Missing.is_empty(),
 		format!(
 			"template `{}` does not bind ports: {}",
-			To.Id,
+			To.ID,
 			Missing.join(", ")
 		)
 	));
@@ -220,7 +220,7 @@ pub fn Substitute(
 
 		From:From.Host.clone(),
 
-		Id:format!("{}~{}", From.Id, To.Host),
+		ID:format!("{}~{}", From.ID, To.Host),
 
 		State:String::from("Active"),
 
@@ -254,7 +254,7 @@ pub fn Provider_For(
 
 		Digest:String::new(),
 
-		Id:Template.Host.clone(),
+		ID:Template.Host.clone(),
 
 		Owner:String::from(Owner),
 
@@ -322,7 +322,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Host:String::from("Tauri"),
 
-			Id:Id_Of("Tauri", "IPC"),
+			ID:Id_Of("Tauri", "IPC"),
 
 			Implementation:String::from("Store::Host::Template::Defaults"),
 

@@ -61,15 +61,15 @@ fn The_Default_Templates_Validate() {
 		assert!(
 			Host::Template::Validate(Path::new(""), Each).is_ok(),
 			"template `{}` validates",
-			Each.Id
+			Each.ID
 		);
 	}
 
-	assert_eq!(Row[0].Id, "HostTemplate/Tauri/IPC");
+	assert_eq!(Row[0].ID, "HostTemplate/Tauri/IPC");
 
 	assert_eq!(Row[0].State, "Active");
 
-	assert_eq!(Row[1].Id, "HostTemplate/Mock/IPC");
+	assert_eq!(Row[1].ID, "HostTemplate/Mock/IPC");
 
 	assert_eq!(Row[1].State, "Overload");
 
@@ -103,7 +103,7 @@ fn Overload_Derives_Another_Host_From_The_Same_Ports() {
 		"Wind/Host/Web",
 	);
 
-	assert_eq!(Web.Id, "HostTemplate/Web/IPC");
+	assert_eq!(Web.ID, "HostTemplate/Web/IPC");
 
 	assert_eq!(Web.Host, "Web");
 
@@ -150,7 +150,7 @@ fn Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One() {
 	let Swap = Host::Template::Substitute(&Tauri, &Mock)
 		.expect("Mock binds every port");
 
-	assert_eq!(Swap.Id, "HostTemplate/Tauri/IPC~Mock");
+	assert_eq!(Swap.ID, "HostTemplate/Tauri/IPC~Mock");
 
 	assert_eq!(Swap.Contract, "IPC");
 
@@ -208,7 +208,7 @@ fn Templates_Round_Trip_Through_The_Store() {
 
 	assert_eq!(Back.len(), 2);
 
-	assert_eq!(Back[0].Id, "HostTemplate/Mock/IPC");
+	assert_eq!(Back[0].ID, "HostTemplate/Mock/IPC");
 
 	let _ = std::fs::remove_file(&At);
 }

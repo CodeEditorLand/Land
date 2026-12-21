@@ -11,10 +11,10 @@
 //!   digest.
 //! - `Identity::Require(<Subject>, <Fields>)` MUST refuse a missing or empty
 //!   field naming that field (mechanism: `Result`).
-//! - `Identity::One_Of(<Subject>, <Id>, <Field>, <Value>, <Allowed>)` MUST
+//! - `Identity::One_Of(<Subject>, <ID>, <Field>, <Value>, <Allowed>)` MUST
 //!   refuse a value outside the allowed set, naming `<Field>` (mechanism:
 //!   `Result`).
-//! - `Identity::Sealed(<Subject>, <Id>, <Stored>, <Computed>)` MUST refuse a
+//! - `Identity::Sealed(<Subject>, <ID>, <Stored>, <Computed>)` MUST refuse a
 //!   digest mismatch, naming the stored and computed digests (mechanism:
 //!   `Result`).
 //!

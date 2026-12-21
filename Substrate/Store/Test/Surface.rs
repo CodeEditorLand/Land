@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Surface::Validate` MUST accept a complete surface whose `Id` equals
+//! - `Surface::Validate` MUST accept a complete surface whose `ID` equals
 //!   `Surface::Id_Of(<Plane>, <Mechanism>, <Key>, <Method>)` and MUST refuse a
 //!   non-canonical id, a missing field, an unknown plane or mechanism, an
 //!   unknown provider or an unknown status (mechanism: `Result`).
@@ -50,7 +50,7 @@ fn Row() -> Surface::Type {
 	Surface::Type {
 		Derivation:String::from("test"),
 
-		Id:Surface::Id_Of(
+		ID:Surface::Id_Of(
 			"RendererMain",
 			"channel-registration",
 			"statusbar",
@@ -86,7 +86,7 @@ fn A_Complete_Surface_Is_Accepted() {
 fn The_Id_Must_Be_Canonical() {
 	let mut Each = Row();
 
-	Each.Id = String::from("RendererMain/channel-registration/other");
+	Each.ID = String::from("RendererMain/channel-registration/other");
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
 
@@ -96,7 +96,7 @@ fn The_Id_Must_Be_Canonical() {
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
 
-	Each.Id = Surface::Id_Of(
+	Each.ID = Surface::Id_Of(
 		"RendererMain",
 		"channel-registration",
 		"statusbar",
@@ -112,7 +112,7 @@ fn Missing_Fields_Are_Refused() {
 		let mut Each = Row();
 
 		match Clear {
-			0 => Each.Id.clear(),
+			0 => Each.ID.clear(),
 
 			1 => Each.Plane.clear(),
 
@@ -133,7 +133,7 @@ fn Unknown_Plane_And_Mechanism_Are_Refused() {
 
 	Each.Plane = String::from("Nowhere");
 
-	Each.Id =
+	Each.ID =
 		Surface::Id_Of("Nowhere", "channel-registration", "statusbar", "");
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
@@ -142,7 +142,7 @@ fn Unknown_Plane_And_Mechanism_Are_Refused() {
 
 	Each.Mechanism = String::from("telepathy");
 
-	Each.Id = Surface::Id_Of("RendererMain", "telepathy", "statusbar", "");
+	Each.ID = Surface::Id_Of("RendererMain", "telepathy", "statusbar", "");
 
 	assert!(Surface::Validate(Path::new(""), &Each).is_err());
 }
@@ -201,19 +201,19 @@ fn The_Mechanism_Defaults_Name_Their_Plane_And_Collector() {
 		assert!(
 			Mechanism::Validate(Path::new(""), Each).is_ok(),
 			"mechanism `{}` validates",
-			Each.Id
+			Each.ID
 		);
 
 		assert!(
 			Mechanism::Planes.contains(&Each.Plane.as_str()),
 			"mechanism `{}` names a declared plane",
-			Each.Id
+			Each.ID
 		);
 
 		assert!(
 			!Each.Collector.is_empty(),
 			"mechanism `{}` names a collector or Pending",
-			Each.Id
+			Each.ID
 		);
 	}
 
@@ -221,7 +221,7 @@ fn The_Mechanism_Defaults_Name_Their_Plane_And_Collector() {
 		["getChannel", "channel-registration", "tauri-command", "contributes"]
 	{
 		assert!(
-			Rows.iter().any(|Each| Each.Id == Needed),
+			Rows.iter().any(|Each| Each.ID == Needed),
 			"the universe names `{Needed}`"
 		);
 	}
@@ -235,7 +235,7 @@ fn Surfaces_Write_Read_And_Census_By_Mechanism() {
 
 	let mut Hole = Row();
 
-	Hole.Id = Surface::Id_Of("RendererMain", "getChannel", "unresolved", "");
+	Hole.ID = Surface::Id_Of("RendererMain", "getChannel", "unresolved", "");
 
 	Hole.Mechanism = String::from("getChannel");
 

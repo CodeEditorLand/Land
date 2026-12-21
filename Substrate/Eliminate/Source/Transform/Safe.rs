@@ -132,8 +132,8 @@ fn Mentions(E:&Expr, Names:&[String]) -> bool {
 
 	impl<'ast> Visit<'ast> for Walker<'_> {
 		fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
-			if let Some(Id) = Node.path.get_ident() {
-				match self.Names.iter().any(|Each| *Each == Id.to_string()) {
+			if let Some(ID) = Node.path.get_ident() {
+				match self.Names.iter().any(|Each| *Each == ID.to_string()) {
 					true => self.Found = true,
 
 					false => {},
@@ -159,8 +159,8 @@ struct FreeNames<'a> {
 
 impl<'ast> Visit<'ast> for FreeNames<'_> {
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
-		if let Some(Id) = Node.path.get_ident() {
-			let Name = Id.to_string();
+		if let Some(ID) = Node.path.get_ident() {
+			let Name = ID.to_string();
 
 			match self.Names.contains(&Name) {
 				true => {},
@@ -202,8 +202,8 @@ struct MentionCheck<'a> {
 
 impl<'ast> Visit<'ast> for MentionCheck<'_> {
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
-		if let Some(Id) = Node.path.get_ident() {
-			match self.Names.iter().any(|Each| *Each == Id.to_string()) {
+		if let Some(ID) = Node.path.get_ident() {
+			match self.Names.iter().any(|Each| *Each == ID.to_string()) {
 				true => self.Used = true,
 
 				false => {},

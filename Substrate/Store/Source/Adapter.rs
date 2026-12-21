@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Adapter` rows `{ Id, Element, Root, Phases, Derive, Gate, Metric, Apply
+//! - `Adapter` rows `{ ID, Element, Root, Phases, Derive, Gate, Metric, Apply
 //!   }` MUST record one Element's derivation, gate, measurement and apply
 //!   declaration.
 //! - Rows MUST be declared through `Family!` (`Projection: "adapters"`); a row
@@ -26,7 +26,7 @@ Family! {
 	Projection: "adapters",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Element: String,
 
@@ -43,12 +43,12 @@ Family! {
 		Apply: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Element.is_empty()
 
@@ -66,7 +66,7 @@ Family! {
 			return Err(format!(
 				"adapter `{}` declares no phases",
 
-				Each.Id
+				Each.ID
 			));
 		}
 
@@ -80,7 +80,7 @@ Family! {
 			return Err(format!(
 				"adapter `{}` names an absolute or machine-local root `{}`",
 
-				Each.Id, Each.Root
+				Each.ID, Each.Root
 			));
 		}
 

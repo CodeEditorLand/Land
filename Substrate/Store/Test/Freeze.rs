@@ -64,7 +64,7 @@ fn Row(
 
 		Digest:String::new(),
 
-		Id:format!("{Variant}/{Kind}/{Target}/{Key}"),
+		ID:format!("{Variant}/{Kind}/{Target}/{Key}"),
 
 		Key:Key.to_string(),
 
@@ -152,7 +152,7 @@ fn a_lock_pins_the_variant_freeze_set() {
 
 		Digest:Freeze::Set_Digest(&Rows),
 
-		Id:"macos-arm64-desktop/Release".to_string(),
+		ID:"macos-arm64-desktop/Release".to_string(),
 
 		Variant:"macos-arm64-desktop".to_string(),
 	};
@@ -193,7 +193,7 @@ fn a_lock_in_the_same_transaction_sees_uncommitted_freezes() {
 				Count,
 				Derivation:"test".to_string(),
 				Digest,
-				Id:"macos-arm64-desktop/Current".to_string(),
+				ID:"macos-arm64-desktop/Current".to_string(),
 				Variant:"macos-arm64-desktop".to_string(),
 			}],
 		)?;
@@ -230,7 +230,7 @@ fn lock_verify_detects_a_changed_freeze() {
 			Count:Rows.len() as u32,
 			Derivation:"test".to_string(),
 			Digest:Freeze::Set_Digest(&Rows),
-			Id:"macos-arm64-desktop/Current".to_string(),
+			ID:"macos-arm64-desktop/Current".to_string(),
 			Variant:"macos-arm64-desktop".to_string(),
 		}],
 	)

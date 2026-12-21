@@ -54,8 +54,8 @@ stateDiagram-v2
 
     state ContentSet {
         [*] --> SetHTML
-        SetHTML --> GRPCSetHtml
-        note right of GRPCSetHtml: $setWebviewHtml<br/>to Mountain
+        SetHTML --> GRPCSetHTML
+        note right of GRPCSetHTML: $setWebviewHtml<br/>to Mountain
     }
 
     ContentSet --> Active: Webview renders HTML
@@ -151,7 +151,7 @@ sequenceDiagram
     - The `WebviewPanelProvider` service in `Cocoon` receives the call.
     - The provider's `CreateWebviewPanel` effect is executed.
 
-3. **`IpcProvider` (`Cocoon/src/Service/Ipc.ts`).**
+3. **`IPCProvider` (`Cocoon/src/Service/IPC.ts`).**
     - **Action:** The `CreateWebviewPanel` effect constructs a detailed DTO.
     - The DTO contains all the panel options.
     - It contains the extension's ID.
@@ -231,7 +231,7 @@ sequenceDiagram
     - It is dispatched to the WebviewProvider.
     - The provider looks up the webview in `AppState` using the `handle`.
     - It emits another Tauri event:
-      `AppHandle.emit("sky://webview/set-html", { Handle, Html })`.
+      `AppHandle.emit("sky://webview/set-html", { Handle, HTML })`.
 
 10. **Webview Manager (`Wind`).**
     - **Action:** The listener in `Wind` receives the `sky://webview/set-html`

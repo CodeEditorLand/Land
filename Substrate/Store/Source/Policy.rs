@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Policy` rows `{ Id, Version, Mode, Roots, Digest }` record the authored
-//!   policy as one fact (`Id: "Policy"`), including the SHA-256 of its text.
+//! - `Policy` rows `{ ID, Version, Mode, Roots, Digest }` record the authored
+//!   policy as one fact (`ID: "Policy"`), including the SHA-256 of its text.
 //! - Rows MUST be declared through `Family!` (`Projection: "policies"`,
 //!   `Key_Mode: Summary`).
 //!
@@ -30,7 +30,7 @@ Family! {
 	Key_Mode: Summary,
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Version: u32,
 
@@ -41,12 +41,12 @@ Family! {
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Digest.is_empty() {
+		if Each.ID.is_empty() || Each.Digest.is_empty() {
 			return Err(String::from("a policy row needs an id and a digest"));
 		}
 

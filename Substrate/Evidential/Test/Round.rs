@@ -9,14 +9,14 @@
 //! - `Clean(<Text>)` MUST collapse tabs, newlines and carriage returns to
 //!   single spaces; `Join(<Kind>, <Fields>)` MUST join kind and fields with
 //!   tabs.
-//! - `Error_Line(<Id>, <Code>, <Subject>, <Detail>)` MUST render the
-//!   `error\t<Id>\t<Code>\t<Subject>\t<Detail>` form.
+//! - `Error_Line(<ID>, <Code>, <Subject>, <Detail>)` MUST render the
+//!   `error\t<ID>\t<Code>\t<Subject>\t<Detail>` form.
 //! - `Message::Check(<Text>)` MUST refuse empty text, multi-line text, a
 //!   trailing period, an uppercase `FATAL:` prefix and `Cannot` phrasing
 //!   (mechanism: `Result`).
 //! - `Message::Code(<Code>)` MUST accept `Land.<Part>.<Part>` and MUST refuse a
 //!   non-`Land` root or an empty segment (mechanism: `Result`).
-//! - `Message::ID(<Id>)` MUST accept lowercase-hyphen identifiers and MUST
+//! - `Message::ID(<ID>)` MUST accept lowercase-hyphen identifiers and MUST
 //!   refuse uppercase, underscore or leading-hyphen forms (mechanism:
 //!   `Result`).
 //!

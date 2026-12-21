@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Constraint` rows `{ Id, Host, Required, Forbidden }` MUST record the
+//! - `Constraint` rows `{ ID, Host, Required, Forbidden }` MUST record the
 //!   destination host and required/forbidden capability ids; `Defaults` holds
 //!   the active desktop row; `From` maps a resolved build request to the row.
 //! - A constraint without id or host, or a capability in both `Required` and
@@ -29,7 +29,7 @@ Family! {
 	Projection: "constraint",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Host: String,
 
@@ -38,23 +38,23 @@ Family! {
 		Forbidden: Vec<String>,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Host.is_empty() {
+		if Each.ID.is_empty() || Each.Host.is_empty() {
 			return Err(String::from(
 				"a constraint record needs an id and a host",
 			));
 		}
 
-		for Id in &Each.Required {
-			if Each.Forbidden.iter().any(|Each| Each == Id) {
+		for ID in &Each.Required {
+			if Each.Forbidden.iter().any(|Each| Each == ID) {
 				return Err(format!(
-					"constraint `{}` requires and forbids `{Id}`",
+					"constraint `{}` requires and forbids `{ID}`",
 
-					Each.Id
+					Each.ID
 				));
 			}
 		}
@@ -68,7 +68,7 @@ Family! {
 /// The authored default constraints for the active desktop build.
 fn Defaults_Decl() -> Vec<Type> {
 	vec![Type {
-		Id:String::from("Active"),
+		ID:String::from("Active"),
 
 		Host:String::from("Desktop"),
 
@@ -103,7 +103,7 @@ pub fn From(
 
 			Host:String::from("Desktop"),
 
-			Id:String::from("Active"),
+			ID:String::from("Active"),
 
 			Required:vec![
 				String::from("CommandRelay"),
@@ -125,17 +125,17 @@ pub fn From(
 					.unwrap_or(false)
 			};
 
-			let Tauri_Ipc = Feature("tauri_ipc");
+			let Tauri_IPC = Feature("tauri_ipc");
 
 			let Mountain_Providers = Feature("mountain_providers");
 
-			if !Tauri_Ipc && !Mountain_Providers {
+			if !Tauri_IPC && !Mountain_Providers {
 				Ok(Type {
 					Forbidden:vec![String::from("Window")],
 
 					Host:String::from("Server"),
 
-					Id:String::from("Active"),
+					ID:String::from("Active"),
 
 					Required:vec![String::from("DocumentService")],
 				})

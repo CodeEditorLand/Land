@@ -38,7 +38,7 @@ Family! {
 		Element: String,
 
 		/// The requirement id within the Element.
-		Id: String,
+		ID: String,
 
 		/// What the requirement is about (e.g. `Element/Rest/Model/Services.md`).
 		Subject: String,
@@ -59,12 +59,12 @@ Family! {
 		Status: String,
 	},
 
-	Key: |Each: &Type| format!("{}/{}", Each.Element, Each.Id),
+	Key: |Each: &Type| format!("{}/{}", Each.Element, Each.ID),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Element.is_empty() || Each.Id.is_empty() {
+		if Each.Element.is_empty() || Each.ID.is_empty() {
 			return Err(String::from(
 				"a requirement needs an element and an id",
 			));

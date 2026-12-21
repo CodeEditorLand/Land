@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Schedule` rows `{ Id, At, Target, Kind, Repeat }` MUST record one
+//! - `Schedule` rows `{ ID, At, Target, Kind, Repeat }` MUST record one
 //!   trigger; `At` is ISO-8601 or `Every:<seconds>` /
 //!   `Every:<seconds>@<instant>`; `Kind` is `Reducer`/`Procedure`; `Repeat` is
 //!   `Once`/`Every`.
@@ -34,7 +34,7 @@ Family! {
 
 	Field {
 		/// The trigger id.
-		Id: String,
+		ID: String,
 
 		/// The instant (`2026-12-18T02:00:00Z`) or `Every:<seconds>`.
 		At: String,
@@ -49,12 +49,12 @@ Family! {
 		Repeat: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.At.is_empty() || Each.Target.is_empty() {
+		if Each.ID.is_empty() || Each.At.is_empty() || Each.Target.is_empty() {
 			return Err(String::from(
 				"a schedule needs an id, a time and a target",
 			));
@@ -82,14 +82,14 @@ Family! {
 	Message: "every schedule names its id, time, target, kind and repeat",
 }
 
-/// The schedules whose time has come at `Now`, ordered by `At` then `Id`.
+/// The schedules whose time has come at `Now`, ordered by `At` then `ID`.
 pub fn Due(Store:&std::path::Path, Now:&str) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Read(Store)?
 		.into_iter()
 		.filter(|Each| Reactive::Schedule::Is_Due(&Each.At, Now))
 		.collect();
 
-	crate::Family::Sort_By(&mut Out, |Each| (Each.At.clone(), Each.Id.clone()));
+	crate::Family::Sort_By(&mut Out, |Each| (Each.At.clone(), Each.ID.clone()));
 
 	Ok(Out)
 }
@@ -98,7 +98,7 @@ pub fn Due(Store:&std::path::Path, Now:&str) -> Result<Vec<Type>, String> {
 /// transaction (`Procedure::Dispatch`, each opening its own), `Reducer`
 /// targets run through `Reducer::Run` inside one transaction. Removes the
 /// `Once` rows that ran and advances the `Every` rows to `Now + seconds`.
-/// Returns `(Id, output)` per ran schedule.
+/// Returns `(ID, output)` per ran schedule.
 pub fn Run_Due(
 	Store:&std::path::Path,
 
@@ -115,25 +115,25 @@ pub fn Run_Due(
 	for Each in Due_Row.iter().filter(|Each| Each.Kind == "Procedure") {
 		let Outcome = crate::Procedure::Dispatch(Store, &Each.Target)?;
 
-		Ran.push((Each.Id.clone(), Outcome));
+		Ran.push((Each.ID.clone(), Outcome));
 	}
 
 	crate::Family::Txn(Store, || {
 		for Each in Due_Row.iter().filter(|Each| Each.Kind == "Reducer") {
 			let Outcome = crate::Reducer::Run(Store, &Each.Target)?;
 
-			Ran.push((Each.Id.clone(), Outcome));
+			Ran.push((Each.ID.clone(), Outcome));
 		}
 
 		let Ran_Once:Vec<String> = Due_Row
 			.iter()
 			.filter(|Each| Each.Repeat == "Once")
-			.map(|Each| Each.Id.clone())
+			.map(|Each| Each.ID.clone())
 			.collect();
 
 		let mut Row:Vec<Type> = Read(Store)?
 			.into_iter()
-			.filter(|Each| !Ran_Once.contains(&Each.Id))
+			.filter(|Each| !Ran_Once.contains(&Each.ID))
 			.collect();
 
 		for Each in Row.iter_mut() {

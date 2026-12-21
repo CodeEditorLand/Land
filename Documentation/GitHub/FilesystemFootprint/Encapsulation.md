@@ -252,7 +252,7 @@ entries.
 **Touches:**
 
 - New CLI flag handler in
-  `Element/Mountain/Source/Binary/Initialize/CliParse.rs`.
+  `Element/Mountain/Source/Binary/Initialize/CLIParse.rs`.
 - Path enumeration via the centralised resolvers: FiddeeRoot, UserdataDir, and
   `PathResolver`.
 - Optional UI surface in the workbench (`File`, then `Uninstall...`).

@@ -12,11 +12,11 @@
 //!   <Digest>`.
 //! - `Require(<Subject>, <Values>)`: MUST refuse `<Subject> needs a <Field>`
 //!   when any `<Field>` value is empty.
-//! - `One_Of(<Subject>, <Id>, <Field>, <Value>, <Allowed>)`: MUST refuse ``
-//!   `<Subject>` `<Id>` has unknown `<Field>` `<Value>` `` when `<Value>` is
+//! - `One_Of(<Subject>, <ID>, <Field>, <Value>, <Allowed>)`: MUST refuse ``
+//!   `<Subject>` `<ID>` has unknown `<Field>` `<Value>` `` when `<Value>` is
 //!   not in `<Allowed>`.
-//! - `Sealed(<Subject>, <Id>, <Stored>, <Computed>)`: MUST refuse ``
-//!   `<Subject>` `<Id>` digest `<Stored>` != computed `<Computed>` `` when
+//! - `Sealed(<Subject>, <ID>, <Stored>, <Computed>)`: MUST refuse ``
+//!   `<Subject>` `<ID>` digest `<Stored>` != computed `<Computed>` `` when
 //!   `<Stored> != <Computed>`.
 //!
 //! ## Limits
@@ -79,7 +79,7 @@ pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> Digest {
 pub fn Unique<'a, T>(
 	Items:&'a [T],
 
-	Id:impl Fn(&T) -> &str,
+	ID:impl Fn(&T) -> &str,
 
 	Subject:&str,
 
@@ -91,12 +91,12 @@ pub fn Unique<'a, T>(
 		[One] => Ok(Some(One)),
 
 		Many => {
-			let Ids:Vec<&str> = Many.iter().map(|Each| Id(Each)).collect();
+			let IDs:Vec<&str> = Many.iter().map(|Each| ID(Each)).collect();
 
 			Err(format!(
 				"{Subject} has {} {Noun}: {}",
 				Many.len(),
-				Ids.join(", ")
+				IDs.join(", ")
 			))
 		},
 	}
@@ -115,11 +115,11 @@ pub fn Require(Subject:&str, Values:&[(&str, &str)]) -> Result<(), String> {
 }
 
 /// Require a value to be one of the allowed names:
-/// `` `<Subject>` `<Id>` has unknown `<Field>` `<Value>` ``.
+/// `` `<Subject>` `<ID>` has unknown `<Field>` `<Value>` ``.
 pub fn One_Of(
 	Subject:&str,
 
-	Id:&str,
+	ID:&str,
 
 	Field:&str,
 
@@ -131,14 +131,14 @@ pub fn One_Of(
 		return Ok(());
 	}
 
-	Err(format!("{Subject} `{Id}` has unknown {Field} `{Value}`"))
+	Err(format!("{Subject} `{ID}` has unknown {Field} `{Value}`"))
 }
 
 /// Verify a self-sealing row: the stored digest equals the computed one.
 pub fn Sealed(
 	Subject:&str,
 
-	Id:&str,
+	ID:&str,
 
 	Stored:&str,
 
@@ -148,5 +148,5 @@ pub fn Sealed(
 		return Ok(());
 	}
 
-	Err(format!("{Subject} `{Id}` digest `{Stored}` != computed `{Computed}`"))
+	Err(format!("{Subject} `{ID}` digest `{Stored}` != computed `{Computed}`"))
 }

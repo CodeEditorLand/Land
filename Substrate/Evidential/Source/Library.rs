@@ -385,20 +385,20 @@ pub mod Message {
 	}
 
 	/// Check a kebab-case message id.
-	pub fn ID(Id:&str) -> Result<(), String> {
-		if Id.is_empty() {
+	pub fn ID(ID:&str) -> Result<(), String> {
+		if ID.is_empty() {
 			return Err(String::from("message id is empty"));
 		}
 
-		if Id.starts_with('-') || Id.ends_with('-') || Id.contains("--") {
-			return Err(format!("message id `{Id}` has an empty word"));
+		if ID.starts_with('-') || ID.ends_with('-') || ID.contains("--") {
+			return Err(format!("message id `{ID}` has an empty word"));
 		}
 
-		if !Id.chars().all(|Each| {
+		if !ID.chars().all(|Each| {
 			Each.is_ascii_lowercase() || Each.is_ascii_digit() || Each == '-'
 		}) {
 			return Err(format!(
-				"message id `{Id}` must be lowercase kebab-case"
+				"message id `{ID}` must be lowercase kebab-case"
 			));
 		}
 

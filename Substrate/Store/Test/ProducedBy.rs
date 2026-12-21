@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `ProducedBy::Record(<At>, <Artifact>, <Label>, <Profile>, <Binary>,
-//!   <Lock>)` MUST record an edge whose `Id` is `<Artifact>/<Label>` and whose
+//!   <Lock>)` MUST record an edge whose `ID` is `<Artifact>/<Label>` and whose
 //!   `Binary_Digest` is a 64-character hex digest of the binary.
 //! - Recording a second edge MUST NOT remove the first edge;
 //!   `ProducedBy::For_Artifact(<At>, <Artifact>)` MUST return the recorded rows
@@ -65,7 +65,7 @@ fn RecordDigestsTheBinaryAndKeepsOtherEdges() {
 	.expect("record");
 
 	assert_eq!(
-		First.Id,
+		First.ID,
 		"Element/Rest/Target/Microsoft/VSCode/out/vs/Rest server"
 	);
 

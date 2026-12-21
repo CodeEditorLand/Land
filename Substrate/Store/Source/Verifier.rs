@@ -61,7 +61,7 @@ pub fn Fn(
 
 		Gate:String::from("Manifest::Verify"),
 
-		Id:format!("manifest:{}", Report.Composition),
+		ID:format!("manifest:{}", Report.Composition),
 
 		Output:Digest,
 

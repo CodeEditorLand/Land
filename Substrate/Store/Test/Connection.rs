@@ -51,11 +51,11 @@ mod Support;
 
 use Support::Scratch;
 
-fn Row(Id:&str, From:&str, To:&str, Kind:&str, Order:u32) -> Connection::Type {
+fn Row(ID:&str, From:&str, To:&str, Kind:&str, Order:u32) -> Connection::Type {
 	Connection::Type {
 		From:From.to_string(),
 
-		Id:Id.to_string(),
+		ID:ID.to_string(),
 
 		Kind:Kind.to_string(),
 
@@ -81,9 +81,9 @@ fn edges_returns_outgoing_edges_in_order() {
 
 	let Edges = Connection::Edges(&At, "Tree::Derive").expect("edges");
 
-	let Ids:Vec<&str> = Edges.iter().map(|Each| Each.Id.as_str()).collect();
+	let IDs:Vec<&str> = Edges.iter().map(|Each| Each.ID.as_str()).collect();
 
-	assert_eq!(Ids, vec!["A", "B"]);
+	assert_eq!(IDs, vec!["A", "B"]);
 
 	let _ = std::fs::remove_file(&At);
 }
@@ -191,7 +191,7 @@ fn freeze_run_composes_the_pipeline_in_one_transaction() {
 
 		Digest:String::new(),
 
-		Id:"macos-arm64-desktop/Platform/vs/base/common/platform/isMacintosh"
+		ID:"macos-arm64-desktop/Platform/vs/base/common/platform/isMacintosh"
 			.to_string(),
 
 		Key:"isMacintosh".to_string(),

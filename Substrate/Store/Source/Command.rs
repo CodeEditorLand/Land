@@ -32,7 +32,7 @@ Family! {
 
 	Field {
 		/// The command id (`registerCommand('workbench.action...')`).
-		Id: String,
+		ID: String,
 
 		Module: String,
 
@@ -45,12 +45,12 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| format!("{}@{}", Each.Id, Each.Module),
+	Key: |Each: &Type| format!("{}@{}", Each.ID, Each.Module),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() {
+		if Each.ID.is_empty() {
 			return Err(String::from("a command needs an id"));
 		}
 

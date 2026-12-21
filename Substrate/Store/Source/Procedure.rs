@@ -4,7 +4,7 @@
 //!
 //! - `Plan` MUST derive one `Pending` step per non-retire hook in port order
 //!   with digest over `profile|input|hook`; `Plan_Digest` MUST seal
-//!   `Id|Profile|Digest` sorted and joined by `;`.
+//!   `ID|Profile|Digest` sorted and joined by `;`.
 //! - `Advance` MUST move `Pending -> Ran|Refused` or `Ran -> Settled`,
 //!   recording digest, command, gate and receipt; `Export_Handlers` MUST name
 //!   every non-retire hook of `Procedure/Export`.
@@ -59,13 +59,13 @@ pub fn Plan(
 
 				Gate:String::new(),
 
-				Id:format!("{}/{}", Port.Id, Hook),
+				ID:format!("{}/{}", Port.ID, Hook),
 
 				Input:Input.to_string(),
 
 				Outcome:String::from("Pending"),
 
-				Procedure:Port.Id.clone(),
+				Procedure:Port.ID.clone(),
 
 				Profile:Profile.to_string(),
 
@@ -75,18 +75,18 @@ pub fn Plan(
 		.collect();
 
 	if Steps.is_empty() {
-		return Err(format!("port `{}` declares no steps", Port.Id));
+		return Err(format!("port `{}` declares no steps", Port.ID));
 	}
 
 	Ok(Steps)
 }
 
 /// The digest of a whole plan: `Model::Digest_Of` over each step's
-/// `Id|Profile|Digest` joined by `;`.
+/// `ID|Profile|Digest` joined by `;`.
 pub fn Plan_Digest(Steps:&[crate::Step::Type]) -> String {
 	let mut Lines:Vec<String> = Steps
 		.iter()
-		.map(|Each| format!("{}|{}|{}", Each.Id, Each.Profile, Each.Digest))
+		.map(|Each| format!("{}|{}|{}", Each.ID, Each.Profile, Each.Digest))
 		.collect();
 
 	// Sorted by line, so the digest is independent of slice order: a plan in
@@ -152,12 +152,12 @@ pub fn Advance(
 		return Err(String::from("a procedure plan needs steps"));
 	}));
 
-	let Id = format!("{}/{}", First.Procedure, Hook);
+	let ID = format!("{}/{}", First.Procedure, Hook);
 
 	let mut Updated = Steps.to_vec();
 
 	let Step =
-		S!(Let_Some(Updated.iter_mut().find(|Each| Each.Id == Id), Step, {
+		S!(Let_Some(Updated.iter_mut().find(|Each| Each.ID == ID), Step, {
 			return Err(format!(
 				"procedure plan `{}` has no step for hook `{Hook}`",
 				First.Procedure
@@ -166,7 +166,7 @@ pub fn Advance(
 
 	S!(Guard(
 		matches!(Outcome, "Ran" | "Refused" | "Settled"),
-		format!("step `{}` has unknown outcome `{Outcome}`", Step.Id)
+		format!("step `{}` has unknown outcome `{Outcome}`", Step.ID)
 	));
 
 	let Allowed = match Step.Outcome.as_str() {
@@ -181,12 +181,12 @@ pub fn Advance(
 		Allowed,
 		format!(
 			"step `{}` cannot move from `{}` to `{Outcome}`",
-			Step.Id, Step.Outcome
+			Step.ID, Step.Outcome
 		)
 	));
 
 	if matches!(Outcome, "Ran" | "Settled") && Digest.is_empty() {
-		return Err(format!("step `{}` needs a digest", Step.Id));
+		return Err(format!("step `{}` needs a digest", Step.ID));
 	}
 
 	Step.Outcome = Outcome.to_string();
@@ -239,16 +239,16 @@ pub fn Settle(
 		if Step.Outcome != "Ran" {
 			return Err(format!(
 				"step `{}` is {}: only a ran step settles",
-				Step.Id, Step.Outcome
+				Step.ID, Step.Outcome
 			));
 		}
 
 		let Prefix = format!("{}/", Step.Procedure);
 
-		let Hook = S!(Let_Some(Step.Id.strip_prefix(&Prefix), Hook, {
+		let Hook = S!(Let_Some(Step.ID.strip_prefix(&Prefix), Hook, {
 			return Err(format!(
 				"step `{}` has no hook id under `{Prefix}`",
-				Step.Id
+				Step.ID
 			));
 		}));
 
@@ -292,7 +292,7 @@ pub fn Receipt(
 		if Step.Outcome != "Settled" {
 			return Err(format!(
 				"step `{}` is {}: only a settled plan has a receipt",
-				Step.Id, Step.Outcome
+				Step.ID, Step.Outcome
 			));
 		}
 	}
@@ -306,7 +306,7 @@ pub fn Receipt(
 
 		Gate:String::from("Every_Settled_Step_Has_A_Receipt"),
 
-		Id:format!("{}-{}", Steps[0].Profile, Prefix),
+		ID:format!("{}-{}", Steps[0].Profile, Prefix),
 
 		Output,
 

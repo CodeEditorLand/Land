@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Produced_By` rows `{ Id, Artifact, Producer, Profile, Binary_Digest,
+//! - `Produced_By` rows `{ ID, Artifact, Producer, Profile, Binary_Digest,
 //!   Lock_Digest }` MUST record one produced artefact, its producer, profile,
 //!   binary digest and lock digest; `For_Artifact` MUST return rows for one
 //!   artefact.
@@ -33,7 +33,7 @@ Family! {
 
 	Field {
 		/// The edge id (`Artifact/Producer`).
-		Id: String,
+		ID: String,
 
 		/// The artefact path (`Host_Entry.From`).
 		Artifact: String,
@@ -51,12 +51,12 @@ Family! {
 		Lock_Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Artifact.is_empty()
 
@@ -73,7 +73,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"produced-by",
 
-			&Each.Id,
+			&Each.ID,
 
 			"profile",
 
@@ -88,7 +88,7 @@ Family! {
 	Message: "every producer edge names its id, artefact, producer, profile, binary digest and lock digest",
 }
 
-/// The producer edges of one artefact, ordered by `Id`.
+/// The producer edges of one artefact, ordered by `ID`.
 pub fn For_Artifact(
 	Store:&std::path::Path,
 
@@ -99,7 +99,7 @@ pub fn For_Artifact(
 		.filter(|Each| Each.Artifact == Artifact)
 		.collect();
 
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
+	crate::Family::Sort_By(&mut Out, |Each| Each.ID.clone());
 
 	Ok(Out)
 }
@@ -127,7 +127,7 @@ pub fn Record(
 
 		Binary_Digest:Digest,
 
-		Id:format!("{Artifact}/{Producer}"),
+		ID:format!("{Artifact}/{Producer}"),
 
 		Lock_Digest:Lock_Digest.to_string(),
 
@@ -142,7 +142,7 @@ pub fn Record(
 		false => Vec::new(),
 	};
 
-	match Rows.iter().position(|Each| Each.Id == Row.Id) {
+	match Rows.iter().position(|Each| Each.ID == Row.ID) {
 		Some(At) => {
 			Rows[At] = Row.clone();
 		},
@@ -152,7 +152,7 @@ pub fn Record(
 		},
 	}
 
-	crate::Family::Sort_By(&mut Rows, |Each| Each.Id.clone());
+	crate::Family::Sort_By(&mut Rows, |Each| Each.ID.clone());
 
 	Write(Store, &Rows)?;
 

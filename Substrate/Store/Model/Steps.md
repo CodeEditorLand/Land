@@ -3,7 +3,7 @@
 # Store - Steps
 
 revision: `working-tree`
-digest: `7678c52c6371e4504837a1eca53e78a259b326653e31f17fe19fa89ae9d852b2`
+digest: `1a04fd6a3d7298781a8ac895168ded460cfcc89bdfe53771529556774615aee6`
 
-| Id | Procedure | Profile | Input | Digest | Command | Gate | Outcome | Receipt |
+| ID | Procedure | Profile | Input | Digest | Command | Gate | Outcome | Receipt |
 |---|---|---|---|---|---|---|---|---|

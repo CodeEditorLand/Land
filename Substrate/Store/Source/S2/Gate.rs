@@ -34,25 +34,25 @@ pub fn Check(
 
 	for Each in Invocations {
 		if Each.Shape.is_empty() {
-			Issues.push(format!("invocation `{}` has no shape", Each.Id));
+			Issues.push(format!("invocation `{}` has no shape", Each.ID));
 		}
 
 		if !Each.Sequence.is_empty()
-			&& !Sequences.iter().any(|One| One.Id == Each.Sequence)
+			&& !Sequences.iter().any(|One| One.ID == Each.Sequence)
 		{
 			Issues.push(format!(
 				"invocation `{}` names absent sequence `{}`",
-				Each.Id, Each.Sequence
+				Each.ID, Each.Sequence
 			));
 		}
 	}
 
 	for Each in Sequences {
 		for Step in &Each.Steps {
-			if !Invocations.iter().any(|One| One.Id == *Step) {
+			if !Invocations.iter().any(|One| One.ID == *Step) {
 				Issues.push(format!(
 					"sequence `{}` names absent invocation `{Step}`",
-					Each.Id
+					Each.ID
 				));
 			}
 		}
@@ -60,21 +60,21 @@ pub fn Check(
 
 	for Each in Flows {
 		for Step in &Each.Steps {
-			if !Sequences.iter().any(|One| One.Id == *Step) {
+			if !Sequences.iter().any(|One| One.ID == *Step) {
 				Issues.push(format!(
 					"flow `{}` names absent sequence `{Step}`",
-					Each.Id
+					Each.ID
 				));
 			}
 		}
 	}
 
-	for Id in S2::Reflow::Stale_Sequences(Sequences) {
-		Issues.push(format!("sequence `{Id}` cover disagrees with its path"));
+	for ID in S2::Reflow::Stale_Sequences(Sequences) {
+		Issues.push(format!("sequence `{ID}` cover disagrees with its path"));
 	}
 
-	for Id in S2::Reflow::Stale_Flows(Flows) {
-		Issues.push(format!("flow `{Id}` cover disagrees with its path"));
+	for ID in S2::Reflow::Stale_Flows(Flows) {
+		Issues.push(format!("flow `{ID}` cover disagrees with its path"));
 	}
 
 	for Each in Shapes {
@@ -84,7 +84,7 @@ pub fn Check(
 		if Each.Region != Expected {
 			Issues.push(format!(
 				"shape `{}` cover disagrees with its path",
-				Each.Id
+				Each.ID
 			));
 		}
 	}

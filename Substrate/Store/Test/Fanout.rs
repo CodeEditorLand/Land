@@ -54,7 +54,7 @@ fn a_write_set_fans_out_to_views_and_hooks() {
 			Anonymous:false,
 			Derivation:"test".to_string(),
 			Element:"Store".to_string(),
-			Id:"Store/HostEntries".to_string(),
+			ID:"Store/HostEntries".to_string(),
 			Key:String::new(),
 			Output:"HostEntries.md".to_string(),
 			Reads:vec!["Host_Entry".to_string()],
@@ -66,7 +66,7 @@ fn a_write_set_fans_out_to_views_and_hooks() {
 		&At,
 		&[Hook::Type {
 			Event:"Write".to_string(),
-			Id:"Store/Host_Entry/Keys".to_string(),
+			ID:"Store/Host_Entry/Keys".to_string(),
 			Module:"Store".to_string(),
 			Order:1,
 			Phase:"After".to_string(),

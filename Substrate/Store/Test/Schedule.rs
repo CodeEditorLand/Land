@@ -6,7 +6,7 @@
 //!   before `<Now>`.
 //! - `Schedule::Run_Due(<At>, <Now>)` MUST run due `Reducer` rows, remove a
 //!   `Once` row, advance an `Every:<Seconds>` row to `<Now>` plus its interval,
-//!   and report the `(Id, Result)` outcomes.
+//!   and report the `(ID, Result)` outcomes.
 //! - A `Procedure` row MUST run outside the reducer transaction, and
 //!   `Procedure::Dispatch` MUST refuse to run inside a transaction (mechanism:
 //!   `Result`).
@@ -46,11 +46,11 @@ mod Support;
 
 use Support::Scratch;
 
-fn Row(Id:&str, At:&str, Repeat:&str) -> Schedule::Type {
+fn Row(ID:&str, At:&str, Repeat:&str) -> Schedule::Type {
 	Schedule::Type {
 		At:At.to_string(),
 
-		Id:Id.to_string(),
+		ID:ID.to_string(),
 
 		Kind:"Reducer".to_string(),
 
@@ -75,9 +75,9 @@ fn due_returns_only_the_rows_at_or_before_now() {
 
 	let Due = Schedule::Due(&At, "2026-12-18T02:00:00Z").expect("due");
 
-	let Ids:Vec<&str> = Due.iter().map(|Each| Each.Id.as_str()).collect();
+	let IDs:Vec<&str> = Due.iter().map(|Each| Each.ID.as_str()).collect();
 
-	assert_eq!(Ids, vec!["Now"]);
+	assert_eq!(IDs, vec!["Now"]);
 
 	let _ = std::fs::remove_file(&At);
 }

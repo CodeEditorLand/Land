@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Host_Substitution` rows `{ Id, Contract, From, To, State, Verification,
+//! - `Host_Substitution` rows `{ ID, Contract, From, To, State, Verification,
 //!   Digest }` MUST record one host swap (`From` -> `To`), its admitting
 //!   verification and state (`Active`, `Retired`, `Rollback`); `Swap` MUST
 //!   derive the reverse rollback row; rows are self-sealing.
@@ -32,7 +32,7 @@ Family! {
 
 	Field {
 		/// Stable substitution id (`Tauri-to-GPUI`).
-		Id: String,
+		ID: String,
 
 		/// The `Host_Contract` id the swap covers.
 		Contract: String,
@@ -49,11 +49,11 @@ Family! {
 		/// The gate or test that admitted the swap.
 		Verification: String,
 
-		/// SHA-256 over `Id|Contract|From|To|State|Verification`.
+		/// SHA-256 over `ID|Contract|From|To|State|Verification`.
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
@@ -62,7 +62,7 @@ Family! {
 			"a host substitution",
 
 			&[
-				("Id", &Each.Id),
+				("Id", &Each.ID),
 
 				("Contract", &Each.Contract),
 
@@ -78,14 +78,14 @@ Family! {
 			return Err(format!(
 				"host substitution `{}` swaps `{}` with itself",
 
-				Each.Id, Each.From
+				Each.ID, Each.From
 			));
 		}
 
 		Operational::Seal::One_Of(
 			"host substitution",
 
-			&Each.Id,
+			&Each.ID,
 
 			"state",
 
@@ -97,7 +97,7 @@ Family! {
 		Operational::Seal::Sealed(
 			"host substitution",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -113,7 +113,7 @@ Family! {
 /// SHA-256 over the substitution's identity, endpoints, state and verification.
 pub fn Digest_For(Each:&Type) -> String {
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Contract,
 		&Each.From,
 		&Each.To,
@@ -136,7 +136,7 @@ pub fn Current<'a>(
 
 	Ok(::Kernel::Identity::Unique(
 		&Active,
-		|Each| Each.Id.as_str(),
+		|Each| Each.ID.as_str(),
 		&format!("contract `{Contract}`"),
 		"active substitutions",
 	)?
@@ -154,7 +154,7 @@ pub fn Swap(One:&Type) -> Type {
 
 		From:One.To.clone(),
 
-		Id:format!("{}~rollback", One.Id),
+		ID:format!("{}~rollback", One.ID),
 
 		State:String::from("Rollback"),
 

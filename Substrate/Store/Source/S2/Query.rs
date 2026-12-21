@@ -17,19 +17,19 @@
 use crate::S2;
 
 impl Spatial::Query::Path_Row for S2::Shape::Type {
-	fn Id(&self) -> &str { &self.Id }
+	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
 }
 
 impl Spatial::Query::Path_Row for S2::Sequence::Type {
-	fn Id(&self) -> &str { &self.Id }
+	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
 }
 
 impl Spatial::Query::Path_Row for S2::Flow::Type {
-	fn Id(&self) -> &str { &self.Id }
+	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
 }

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `ControlFlow` rows `{ Id, Kind, Steps, Ports, Args, Site, Digest }` MUST
+//! - `ControlFlow` rows `{ ID, Kind, Steps, Ports, Args, Site, Digest }` MUST
 //!   record one stored template; `Kind` is `Call`, `Try`, `Branch`, `Sequence`
 //!   or `Loop`; rows are self-sealing.
 //! - A template without id or kind, or a kind outside the five, MUST be
@@ -31,7 +31,7 @@ Family! {
 
 	Field {
 		/// Stable template id (`ControlFlow/Boot.Advance`).
-		Id: String,
+		ID: String,
 
 		/// `Call` | `Try` | `Branch` | `Sequence` | `Loop`.
 		Kind: String,
@@ -52,7 +52,7 @@ Family! {
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
@@ -60,13 +60,13 @@ Family! {
 		Operational::Seal::Require(
 			"a control-flow template",
 
-			&[("Id", &Each.Id), ("Kind", &Each.Kind)],
+			&[("Id", &Each.ID), ("Kind", &Each.Kind)],
 		)?;
 
 		Operational::Seal::One_Of(
 			"control-flow template",
 
-			&Each.Id,
+			&Each.ID,
 
 			"kind",
 
@@ -78,7 +78,7 @@ Family! {
 		Operational::Seal::Sealed(
 			"control-flow template",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -94,7 +94,7 @@ Family! {
 /// SHA-256 over the template's identity, kind, steps, ports, args and site.
 pub fn Digest_For(Each:&Type) -> String {
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Kind,
 		&Each.Steps.join(";"),
 		&Each.Ports.join(","),
@@ -111,7 +111,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Digest:String::new(),
 
-		Id:String::from("ControlFlow/Boot.Advance"),
+		ID:String::from("ControlFlow/Boot.Advance"),
 
 		Kind:String::from("Sequence"),
 

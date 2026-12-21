@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `S2Invocation` rows `{ Id, Shape, Site, Args, Result, Sequence, Seq,
+//! - `S2Invocation` rows `{ ID, Shape, Site, Args, Result, Sequence, Seq,
 //!   Digest }` MUST record one call: shape, site cell, args, result digest,
 //!   sequence and order; rows are self-sealing.
 //! - An invocation without id, shape or site MUST be refused; digest MUST match
@@ -30,7 +30,7 @@ Family! {
 
 	Field {
 		/// Stable invocation id (`Boot.Advance.Invoke`).
-		Id: String,
+		ID: String,
 
 		/// The `S2Shape` id invoked.
 		Shape: String,
@@ -54,7 +54,7 @@ Family! {
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
@@ -62,13 +62,13 @@ Family! {
 		Operational::Seal::Require(
 			"an S2 invocation",
 
-			&[("Id", &Each.Id), ("Shape", &Each.Shape), ("Site", &Each.Site)],
+			&[("Id", &Each.ID), ("Shape", &Each.Shape), ("Site", &Each.Site)],
 		)?;
 
 		Operational::Seal::Sealed(
 			"S2 invocation",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -85,7 +85,7 @@ Family! {
 /// sequence and order.
 pub fn Digest_For(Each:&Type) -> String {
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Shape,
 		&Each.Site,
 		&Each.Args.join(","),
@@ -102,7 +102,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Digest:String::new(),
 
-		Id:String::from("Boot.Advance.Invoke"),
+		ID:String::from("Boot.Advance.Invoke"),
 
 		Result:String::from("pending"),
 

@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Mechanism` rows `{ Id, Plane, Collector, Status, Evidence, Derivation }`
+//! - `Mechanism` rows `{ ID, Plane, Collector, Status, Evidence, Derivation }`
 //!   MUST record one way a surface can exist; `Status` is `Derived`, `Pending`
 //!   or `Excluded`.
 //! - A mechanism without id, plane, collector or status, a plane outside
@@ -29,7 +29,7 @@ Family! {
 
 	Field {
 		/// Stable mechanism id (`getChannel`, `channel-registration`, ...).
-		Id: String,
+		ID: String,
 
 		/// The plane the mechanism belongs to (`RendererMain`, ...).
 		Plane: String,
@@ -47,7 +47,7 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
@@ -56,7 +56,7 @@ Family! {
 			"a mechanism",
 
 			&[
-				("Id", &Each.Id),
+				("Id", &Each.ID),
 
 				("Plane", &Each.Plane),
 
@@ -69,7 +69,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"mechanism",
 
-			&Each.Id,
+			&Each.ID,
 
 			"plane",
 
@@ -81,7 +81,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"mechanism",
 
-			&Each.Id,
+			&Each.ID,
 
 			"status",
 
@@ -130,7 +130,7 @@ fn Defaults_Decl() -> Vec<Type> {
 	};
 
 	let Row =
-		|Id:&str, Plane:&str, Collector:&str, Status:&str, Evidence:&str| {
+		|ID:&str, Plane:&str, Collector:&str, Status:&str, Evidence:&str| {
 			Type {
 				Collector:String::from(Collector),
 
@@ -138,7 +138,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 				Evidence:String::from(Evidence),
 
-				Id:String::from(Id),
+				ID:String::from(ID),
 
 				Plane:String::from(Plane),
 

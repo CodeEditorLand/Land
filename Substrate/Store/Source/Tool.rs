@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Tool` rows `{ Id, Digest, Reads, Writes, Gate }` MUST record content
+//! - `Tool` rows `{ ID, Digest, Reads, Writes, Gate }` MUST record content
 //!   digest, tables read/written, and the replay gate.
 //! - Rows MUST be declared through `Family!` (`Projection: "tools"`); a row not
 //!   matching the declared fields MUST be refused at write.
@@ -27,7 +27,7 @@ Family! {
 	Projection: "tools",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Digest: String,
 
@@ -38,12 +38,12 @@ Family! {
 		Gate: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Digest.is_empty() || Each.Gate.is_empty() {
+		if Each.ID.is_empty() || Each.Digest.is_empty() || Each.Gate.is_empty() {
 			return Err(String::from(
 				"a tool needs an id, a content digest and a gate",
 			));

@@ -3,7 +3,7 @@
 # Store - Errors
 
 revision: `working-tree`
-digest: `5b5fc761f88e4f6f609f81aa81db69873acff7a561799448276c5aecc7aad000`
+digest: `f40d4e97ce9651b96b7a76a3984749d250623a3ce5b5976f17be611951d0807a`
 
-| Id | Boundary | Kind | Code | When | Recovery | Gate |
+| ID | Boundary | Kind | Code | When | Recovery | Gate |
 |---|---|---|---|---|---|---|

@@ -199,7 +199,7 @@ fn Quoted_After(Text:&str, Marker:&str) -> Option<String> {
 	Some(Rest[..End].to_string())
 }
 
-/// The `(Id, Feature)` pairs declared in `Capability.rs`.
+/// The `(ID, Feature)` pairs declared in `Capability.rs`.
 fn Declarations(Text:&str) -> Vec<(String, String)> {
 	let mut Out = Vec::new();
 
@@ -208,12 +208,12 @@ fn Declarations(Text:&str) -> Vec<(String, String)> {
 	for Line in Text.lines() {
 		let Code = Strip_Comment(Line);
 
-		if let Some(Id) = Quoted_After(Code, "Id:String::from(\"") {
-			Pending = Some(Id);
+		if let Some(ID) = Quoted_After(Code, "Id:String::from(\"") {
+			Pending = Some(ID);
 		}
 
 		if let Some(Rest) = Code.trim().strip_prefix("Feature:") {
-			let Some(Id) = Pending.clone() else {
+			let Some(ID) = Pending.clone() else {
 				continue;
 			};
 
@@ -229,7 +229,7 @@ fn Declarations(Text:&str) -> Vec<(String, String)> {
 				};
 
 			if let Some(Feature) = Feature {
-				Out.push((Id, Feature));
+				Out.push((ID, Feature));
 
 				Pending = None;
 			}
@@ -370,7 +370,7 @@ fn land_rail_capabilities_match_declarations() {
 	let mut Mut_Missing:Vec<String> = Vec::new();
 
 	for Name in Expected_Declarations {
-		if !Declared.iter().any(|(Id, _)| Id == Name) {
+		if !Declared.iter().any(|(ID, _)| ID == Name) {
 			Mut_Missing.push((*Name).to_string());
 		}
 	}
@@ -384,7 +384,7 @@ fn land_rail_capabilities_match_declarations() {
 	let mut Bad:Vec<String> = Vec::new();
 
 	for (File, Name, Line) in Rail_Paths(&Root, &Files) {
-		let Some((_, Feature)) = Declared.iter().find(|(Id, _)| Id == &Name)
+		let Some((_, Feature)) = Declared.iter().find(|(ID, _)| ID == &Name)
 		else {
 			Bad.push(format!(
 				"{File}:{Line}: Capability/{Name} is not declared in \

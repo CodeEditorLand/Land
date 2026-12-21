@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Port` rows `{ Id, Hooks, Contract, Lifecycle }` MUST record a stable set
+//! - `Port` rows `{ ID, Hooks, Contract, Lifecycle }` MUST record a stable set
 //!   of hook names and the state machine attached to it.
 //! - A port without id, hooks, contract or machine MUST be refused at write.
 //!
@@ -26,7 +26,7 @@ Family! {
 	Projection: "ports",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Hooks: Vec<String>,
 
@@ -35,12 +35,12 @@ Family! {
 		Lifecycle: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Hooks.is_empty()
 
@@ -59,7 +59,7 @@ Family! {
 
 		for Hook in &Each.Hooks {
 			if Hook.is_empty() {
-				return Err(format!("port `{}` has an empty hook", Each.Id));
+				return Err(format!("port `{}` has an empty hook", Each.ID));
 			}
 
 			S!(Guard(
@@ -68,7 +68,7 @@ Family! {
 				format!(
 					"port `{}` repeats hook `{Hook}`",
 
-					Each.Id
+					Each.ID
 				)
 			));
 		}
@@ -84,7 +84,7 @@ Family! {
 fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Type {
-			Id:String::from("Procedure/Assembly"),
+			ID:String::from("Procedure/Assembly"),
 
 			Hooks:vec![
 				String::from("begin"),
@@ -104,7 +104,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			Lifecycle:String::from("Procedure/Assembly"),
 		},
 		Type {
-			Id:String::from("Procedure/Export"),
+			ID:String::from("Procedure/Export"),
 
 			Hooks:vec![
 				String::from("resolve"),
@@ -126,7 +126,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			Lifecycle:String::from("Procedure/Export"),
 		},
 		Type {
-			Id:String::from("Procedure/Infer"),
+			ID:String::from("Procedure/Infer"),
 
 			Hooks:vec![
 				String::from("scan"),
@@ -147,7 +147,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			Lifecycle:String::from("Procedure/Infer"),
 		},
 		Type {
-			Id:String::from("Procedure/Substitute"),
+			ID:String::from("Procedure/Substitute"),
 
 			Hooks:vec![
 				String::from("resolve"),

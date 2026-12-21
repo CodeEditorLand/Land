@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Error` rows `{ Id, Boundary, Kind, Code, When, Recovery, Gate }` MUST
+//! - `Error` rows `{ ID, Boundary, Kind, Code, When, Recovery, Gate }` MUST
 //!   model one runtime error a boundary can raise; rows MUST be declared
 //!   through `Family!`.
 //! - An error without boundary, kind or code MUST be refused.
@@ -25,7 +25,7 @@ Family! {
 	Projection: "errors",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Boundary: String,
 
@@ -40,12 +40,12 @@ Family! {
 		Gate: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty()
+		if Each.ID.is_empty()
 
 			|| Each.Boundary.is_empty()
 
@@ -165,7 +165,7 @@ fn Defaults_Decl() -> Vec<Type> {
 }
 
 fn Row(
-	Id:&str,
+	ID:&str,
 
 	Boundary:&str,
 
@@ -184,7 +184,7 @@ fn Row(
 
 		Gate:String::from("cargo test -p Build"),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Kind:String::from(Kind),
 

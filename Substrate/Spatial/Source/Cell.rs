@@ -17,7 +17,7 @@
 //! - Pure u64 arithmetic only; no store or family rows.
 //! - Row validation and `Digest_For` stay in `Store::S2::Cell`.
 
-pub fn Key(Id:u64) -> String { format!("{Id:016x}") }
+pub fn Key(ID:u64) -> String { format!("{ID:016x}") }
 
 /// Parse a canonical 16-hex cell key back to the 64-bit id.
 pub fn Parse_Key(Cell:&str) -> Result<u64, String> {
@@ -31,8 +31,8 @@ pub fn Parse_Key(Cell:&str) -> Result<u64, String> {
 
 /// The level of a cell id: 30 minus half the trailing-zero count of its
 /// lowest set bit (the sentinel bit at `2 * (30 - level)`).
-pub fn Level(Id:u64) -> u8 {
-	let Lsb = Id & Id.wrapping_neg();
+pub fn Level(ID:u64) -> u8 {
+	let Lsb = ID & ID.wrapping_neg();
 
 	let Tz = Lsb.trailing_zeros();
 
@@ -40,21 +40,21 @@ pub fn Level(Id:u64) -> u8 {
 }
 
 /// The S2 face of a cell id (top three bits).
-pub fn Face(Id:u64) -> u8 { (Id >> 61) as u8 }
+pub fn Face(ID:u64) -> u8 { (ID >> 61) as u8 }
 
 /// The parent cell id, or `None` for a face root (level 0).
-pub fn Parent(Id:u64) -> Option<u64> {
-	let Level = Level(Id);
+pub fn Parent(ID:u64) -> Option<u64> {
+	let Level = Level(ID);
 
 	if Level == 0 {
 		return None;
 	}
 
-	let Lsb = Id & Id.wrapping_neg();
+	let Lsb = ID & ID.wrapping_neg();
 
 	let Parent_Lsb = Lsb << 2;
 
-	Some((Id & !((Parent_Lsb << 1) - 1)) | Parent_Lsb)
+	Some((ID & !((Parent_Lsb << 1) - 1)) | Parent_Lsb)
 }
 
 /// The child cell at `Index` (`0..=3`) of `Parent`, or an error at level 30.
@@ -192,8 +192,8 @@ pub fn Key_Of_Path(Parts:&[&str]) -> Result<String, String> {
 }
 
 /// The S2 token of a cell id: lowercase hex with trailing zeros trimmed.
-pub fn Token(Id:u64) -> String {
-	format!("{Id:016x}").trim_end_matches('0').to_string()
+pub fn Token(ID:u64) -> String {
+	format!("{ID:016x}").trim_end_matches('0').to_string()
 }
 
 /// Sort and dedup cell keys into a canonical comma-joined cover.

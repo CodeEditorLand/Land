@@ -30,11 +30,11 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-fn Channel_Row(Id:&str, Service:&str, Target:&str) -> Store::Channel::Type {
+fn Channel_Row(ID:&str, Service:&str, Target:&str) -> Store::Channel::Type {
 	Store::Channel::Type {
 		Derivation:String::from("test"),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Line:Some(1),
 
@@ -50,13 +50,13 @@ fn Channel_Row(Id:&str, Service:&str, Target:&str) -> Store::Channel::Type {
 	}
 }
 
-fn Service_Row(Id:&str, Symbol:&str, Module:&str) -> Store::Service::Type {
+fn Service_Row(ID:&str, Symbol:&str, Module:&str) -> Store::Service::Type {
 	Store::Service::Type {
 		Dependents:0,
 
 		Derivation:String::from("test"),
 
-		Id:String::from(Id),
+		ID:String::from(ID),
 
 		Line:Some(1),
 

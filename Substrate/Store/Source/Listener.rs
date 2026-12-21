@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Listener` rows `{ Id, Table, Where, View }` MUST declare one
+//! - `Listener` rows `{ ID, Table, Where, View }` MUST declare one
 //!   subscription; `Where` empty means all rows.
 //! - `For_Table(Store, Table)` MUST return listeners on one table;
 //!   `Batch(Store, After)` MUST map `Stream::Since` to at most one `Update` per
@@ -32,7 +32,7 @@ Family! {
 
 	Field {
 		/// The listener id.
-		Id: String,
+		ID: String,
 
 		/// The table the listener watches.
 		Table: String,
@@ -44,12 +44,12 @@ Family! {
 		View: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Table.is_empty() {
+		if Each.ID.is_empty() || Each.Table.is_empty() {
 			return Err(String::from("a listener needs an id and a table"));
 		}
 
@@ -69,7 +69,7 @@ pub struct Update {
 	pub Listeners:Vec<String>,
 }
 
-/// The listeners on one table, ordered by `Id`.
+/// The listeners on one table, ordered by `ID`.
 pub fn For_Table(
 	Store:&std::path::Path,
 
@@ -78,7 +78,7 @@ pub fn For_Table(
 	Ok(crate::Family::Select(
 		Read(Store)?,
 		|Each| Each.Table == Table,
-		|Each| Each.Id.clone(),
+		|Each| Each.ID.clone(),
 	))
 }
 
@@ -88,19 +88,19 @@ pub fn For_Table(
 pub fn Rows(
 	Store:&std::path::Path,
 
-	Id:&str,
+	ID:&str,
 ) -> Result<Vec<serde_json::Value>, String> {
 	let One = Read(Store)?
 		.into_iter()
-		.find(|Each| Each.Id == Id)
-		.ok_or_else(|| format!("unknown listener `{Id}`"))?;
+		.find(|Each| Each.ID == ID)
+		.ok_or_else(|| format!("unknown listener `{ID}`"))?;
 
 	let Family = crate::Family::All()
 		.into_iter()
 		.find(|Each| Each.Name == One.Table)
 		.ok_or_else(|| {
 			format!(
-				"listener `{Id}` watches `{}`, which no family owns",
+				"listener `{ID}` watches `{}`, which no family owns",
 				One.Table
 			)
 		})?;
@@ -181,7 +181,7 @@ pub fn Deltas(Store:&std::path::Path, After:u64) -> Result<Vec<Delta>, String> {
 			Out.push(Delta {
 				Deletes,
 				Inserts,
-				Listener:Each.Id.clone(),
+				Listener:Each.ID.clone(),
 				Seq:Row.Seq,
 			});
 		}
@@ -194,9 +194,9 @@ pub fn Deltas(Store:&std::path::Path, After:u64) -> Result<Vec<Delta>, String> {
 	Ok(Out)
 }
 
-/// Fold `View` rows into listeners: one listener per view (`Id`
-/// `View/<view.Id>`, `Table` its first read, `Where` empty, `View` its
-/// output). Existing listeners win; sorted by `Id`.
+/// Fold `View` rows into listeners: one listener per view (`ID`
+/// `View/<view.ID>`, `Table` its first read, `Where` empty, `View` its
+/// output). Existing listeners win; sorted by `ID`.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Read(Store)?;
 
@@ -205,21 +205,21 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 			continue;
 		}));
 
-		let Id = format!("View/{}", Each.Id);
+		let ID = format!("View/{}", Each.ID);
 
-		if Out.iter().any(|One| One.Id == Id) {
+		if Out.iter().any(|One| One.ID == ID) {
 			continue;
 		}
 
 		Out.push(Type {
-			Id,
+			ID,
 			Table:Table.clone(),
 			View:Each.Output.clone(),
 			Where:String::new(),
 		});
 	}
 
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
+	crate::Family::Sort_By(&mut Out, |Each| Each.ID.clone());
 
 	Ok(Out)
 }
@@ -237,9 +237,9 @@ pub fn Batch(Store:&std::path::Path, After:u64) -> Result<Vec<Update>, String> {
 
 		for Each in &Listeners {
 			if Step.Table.iter().any(|Table| *Table == Each.Table)
-				&& !Hit.contains(&Each.Id)
+				&& !Hit.contains(&Each.ID)
 			{
-				Hit.push(Each.Id.clone());
+				Hit.push(Each.ID.clone());
 			}
 		}
 

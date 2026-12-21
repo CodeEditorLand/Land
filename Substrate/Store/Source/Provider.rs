@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Provider` rows `{ Id, Plane, Channel, Method, Kind, Handler, Mock, Owner,
+//! - `Provider` rows `{ ID, Plane, Channel, Method, Kind, Handler, Mock, Owner,
 //!   State, Checks, Digest }` MUST record one provider per surface; `Kind` is
 //!   `Native`, `Upstream`, `Emulated`, `Remote` or `Discard`; rows are
 //!   self-sealing.
@@ -32,7 +32,7 @@ Family! {
 
 	Field {
 		/// Canonical key `Plane/Channel/Method` (method may be empty).
-		Id: String,
+		ID: String,
 
 		/// The plane (`RendererMain`, `ExtHostMain`, `Tauri`, ...).
 		Plane: String,
@@ -65,7 +65,7 @@ Family! {
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
@@ -74,7 +74,7 @@ Family! {
 			"a provider",
 
 			&[
-				("Id", &Each.Id),
+				("Id", &Each.ID),
 
 				("Plane", &Each.Plane),
 
@@ -89,7 +89,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"provider",
 
-			&Each.Id,
+			&Each.ID,
 
 			"kind",
 
@@ -101,7 +101,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"provider",
 
-			&Each.Id,
+			&Each.ID,
 
 			"state",
 
@@ -114,14 +114,14 @@ Family! {
 			return Err(format!(
 				"provider `{}` is Emulated but names no mock",
 
-				Each.Id
+				Each.ID
 			));
 		}
 
 		Operational::Seal::Sealed(
 			"provider",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -153,7 +153,7 @@ pub fn Digest_For(Each:&Type) -> String {
 	let Checks = Checks.join(",");
 
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Plane,
 		&Each.Channel,
 		&Each.Method,
@@ -253,7 +253,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Handler:String::from(Handler),
 
-			Id:Id_Of(Plane, Channel, Method),
+			ID:Id_Of(Plane, Channel, Method),
 
 			Kind:String::from(Kind),
 

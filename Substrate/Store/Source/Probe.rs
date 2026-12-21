@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Probe` rows `{ Id, Template, Point, Tag, Rail }` MUST record one
+//! - `Probe` rows `{ ID, Template, Point, Tag, Rail }` MUST record one
 //!   observation point inside a control-flow template, gated by a rail.
 //! - `Tag` MUST be derived from template and point, never concatenated at the
 //!   call site.
@@ -30,7 +30,7 @@ Family! {
 
 	Field {
 		/// Stable probe id (`Boot.Advance.Sent`, ...).
-		Id: String,
+		ID: String,
 
 		/// The control-flow template the probe sits in.
 		Template: String,
@@ -45,7 +45,7 @@ Family! {
 		Rail: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
@@ -54,7 +54,7 @@ Family! {
 			"a probe",
 
 			&[
-				("Id", &Each.Id),
+				("Id", &Each.ID),
 
 				("Template", &Each.Template),
 

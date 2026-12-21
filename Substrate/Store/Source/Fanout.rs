@@ -36,14 +36,14 @@ pub fn Plan(Store:&Path, Table:&[String]) -> Result<Type, String> {
 
 	for One in Table {
 		for Each in crate::View::Reading(Store, One)? {
-			if !Views.contains(&Each.Id) {
-				Views.push(Each.Id);
+			if !Views.contains(&Each.ID) {
+				Views.push(Each.ID);
 			}
 		}
 
 		for Each in crate::Hook::Attached(Store, One, "After")? {
-			if !Hooks.contains(&Each.Id) {
-				Hooks.push(Each.Id);
+			if !Hooks.contains(&Each.ID) {
+				Hooks.push(Each.ID);
 			}
 		}
 	}

@@ -32,7 +32,7 @@ Family! {
 
 	Field {
 		/// Stable identity of the workaround.
-		Id: String,
+		ID: String,
 
 		/// The Element that executes it.
 		Element: String,
@@ -68,7 +68,7 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
@@ -77,7 +77,7 @@ Family! {
 			"a workaround",
 
 			&[
-				("Id", &Each.Id),
+				("Id", &Each.ID),
 
 				("Element", &Each.Element),
 
@@ -100,7 +100,7 @@ Family! {
 				return Err(format!(
 					"workaround {} has unknown kind `{Other}`",
 
-					Each.Id
+					Each.ID
 				));
 			},
 		}
@@ -112,7 +112,7 @@ Family! {
 				return Err(format!(
 					"workaround {} has unknown status `{Other}`",
 
-					Each.Id
+					Each.ID
 				));
 			},
 		}
@@ -143,7 +143,7 @@ pub fn Write_With(
 	)
 }
 
-/// Resolve every workaround row's `Cause` (`Family/Id`) against the declared
+/// Resolve every workaround row's `Cause` (`Family/ID`) against the declared
 /// rows: `Obligation`, `Need` (keyed by tool) or `Decision`. Returns the
 /// unresolved causes by row id; an empty list means every cause resolves.
 pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<String>, String> {
@@ -158,21 +158,21 @@ pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<String>, String> {
 	let mut Out:Vec<String> = Vec::new();
 
 	for Each in Row {
-		let Some((Family, Id)) = Each.Cause.split_once('/') else {
+		let Some((Family, ID)) = Each.Cause.split_once('/') else {
 			Out.push(format!(
 				"{}: cause `{}` is not `Family/Id`",
-				Each.Id, Each.Cause
+				Each.ID, Each.Cause
 			));
 
 			continue;
 		};
 
 		let Known = match Family {
-			"Obligation" => Obligations.iter().any(|One| One.Id == Id),
+			"Obligation" => Obligations.iter().any(|One| One.ID == ID),
 
-			"Need" => Needs.iter().any(|One| One.Tool == Id),
+			"Need" => Needs.iter().any(|One| One.Tool == ID),
 
-			"Decision" => Decisions.iter().any(|One| One.Id == Id),
+			"Decision" => Decisions.iter().any(|One| One.ID == ID),
 
 			_ => false,
 		};
@@ -180,7 +180,7 @@ pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<String>, String> {
 		if !Known {
 			Out.push(format!(
 				"{}: cause `{}` does not resolve",
-				Each.Id, Each.Cause
+				Each.ID, Each.Cause
 			));
 		}
 	}
@@ -202,15 +202,15 @@ pub fn Stale(Store:&std::path::Path) -> Result<Vec<String>, String> {
 			continue;
 		}
 
-		let Some(("Obligation", Id)) = Each.Cause.split_once('/') else {
+		let Some(("Obligation", ID)) = Each.Cause.split_once('/') else {
 			continue;
 		};
 
-		if let Some(One) = Obligations.iter().find(|One| One.Id == Id) {
+		if let Some(One) = Obligations.iter().find(|One| One.ID == ID) {
 			if One.Status == "Closed" {
 				Out.push(format!(
 					"{}: cause `{}` is Closed but the workaround is {}",
-					Each.Id, Each.Cause, Each.Status
+					Each.ID, Each.Cause, Each.Status
 				));
 			}
 		}

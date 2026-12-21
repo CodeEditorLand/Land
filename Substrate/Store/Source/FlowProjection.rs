@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `FlowProjection` rows `{ Id, Template, Selection, Rails, Output_Digest,
+//! - `FlowProjection` rows `{ ID, Template, Selection, Rails, Output_Digest,
 //!   Output_Kind, Status, Digest }` MUST record one projection; `Output_Kind`
 //!   is `File`, `Token` or `None`; `Status` is `Current`, `Stale` or `Refused`;
 //!   rows are self-sealing.
@@ -32,7 +32,7 @@ Family! {
 
 	Field {
 		/// Canonical key `Template/Selection`.
-		Id: String,
+		ID: String,
 
 		/// The `ControlFlow` template id.
 		Template: String,
@@ -56,7 +56,7 @@ Family! {
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
@@ -65,7 +65,7 @@ Family! {
 			"a flow projection",
 
 			&[
-				("Id", &Each.Id),
+				("Id", &Each.ID),
 
 				("Template", &Each.Template),
 
@@ -80,7 +80,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"flow projection",
 
-			&Each.Id,
+			&Each.ID,
 
 			"output kind",
 
@@ -92,7 +92,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"flow projection",
 
-			&Each.Id,
+			&Each.ID,
 
 			"status",
 
@@ -108,7 +108,7 @@ Family! {
 				format!(
 					"flow projection `{}` rail `{Rail}` is not Rail=State",
 
-					Each.Id
+					Each.ID
 				)
 			));
 		}
@@ -116,7 +116,7 @@ Family! {
 		Operational::Seal::Sealed(
 			"flow projection",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -143,7 +143,7 @@ pub fn Digest_For(Each:&Type) -> String {
 	let Rails = Rails.join(";");
 
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Template,
 		&Each.Selection,
 		&Rails,
@@ -159,7 +159,7 @@ fn Defaults_Decl() -> Vec<Type> {
 	let mut Row = Type {
 		Digest:String::new(),
 
-		Id:Id_Of("ControlFlow/Boot.Advance", "Desktop"),
+		ID:Id_Of("ControlFlow/Boot.Advance", "Desktop"),
 
 		Output_Digest:String::from("pending"),
 

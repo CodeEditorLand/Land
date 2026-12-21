@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `ExtensionPoint` rows `{ Id, Owner, Module, Line }` MUST record one
+//! - `ExtensionPoint` rows `{ ID, Owner, Module, Line }` MUST record one
 //!   registered extension point with owner and declaration site.
 //! - Rows MUST be declared through `Family!` (`Projection: "extensionpoints"`,
 //!   `Key_Mode: Summary`); an extension point without id or owner MUST be
@@ -28,7 +28,7 @@ Family! {
 	Key_Mode: Summary,
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Owner: String,
 
@@ -37,12 +37,12 @@ Family! {
 		Line: Option<u32>,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Owner.is_empty() {
+		if Each.ID.is_empty() || Each.Owner.is_empty() {
 			return Err(String::from("an extension point needs an id and an owner"));
 		}
 

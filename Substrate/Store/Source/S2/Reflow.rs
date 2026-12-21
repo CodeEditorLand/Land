@@ -20,7 +20,7 @@
 use crate::S2;
 
 impl Spatial::Reflow::Row for S2::Sequence::Type {
-	fn Id(&self) -> &str { &self.Id }
+	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
 
@@ -32,7 +32,7 @@ impl Spatial::Reflow::Row for S2::Sequence::Type {
 }
 
 impl Spatial::Reflow::Row for S2::Flow::Type {
-	fn Id(&self) -> &str { &self.Id }
+	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
 
@@ -44,7 +44,7 @@ impl Spatial::Reflow::Row for S2::Flow::Type {
 }
 
 impl Spatial::Reflow::Row for S2::Shape::Type {
-	fn Id(&self) -> &str { &self.Id }
+	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
 

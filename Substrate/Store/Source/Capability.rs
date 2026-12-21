@@ -27,7 +27,7 @@ Family! {
 	Projection: "capabilities",
 
 	Field {
-		Id: String,
+		ID: String,
 
 		Provided_By: String,
 
@@ -42,16 +42,16 @@ Family! {
 		Tokens: Vec<String>,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Id.is_empty() || Each.Provided_By.is_empty() {
+		if Each.ID.is_empty() || Each.Provided_By.is_empty() {
 			return Err(format!(
 				"a capability needs an id and a provider (got `{}` / `{}`)",
 
-				Each.Id, Each.Provided_By
+				Each.ID, Each.Provided_By
 			));
 		}
 
@@ -59,7 +59,7 @@ Family! {
 			return Err(format!(
 				"capability `{}` is Compiled but has no cfg feature",
 
-				Each.Id
+				Each.ID
 			));
 		}
 
@@ -67,7 +67,7 @@ Family! {
 			return Err(format!(
 				"compiled capability `{}` needs tokens",
 
-				Each.Id
+				Each.ID
 			));
 		}
 
@@ -81,7 +81,7 @@ Family! {
 fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Type {
-			Id:String::from("CommandRelay"),
+			ID:String::from("CommandRelay"),
 
 			Provided_By:String::from("Sky"),
 
@@ -99,7 +99,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			],
 		},
 		Type {
-			Id:String::from("Window"),
+			ID:String::from("Window"),
 
 			Provided_By:String::from("Mountain"),
 
@@ -119,7 +119,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			],
 		},
 		Type {
-			Id:String::from("DocumentService"),
+			ID:String::from("DocumentService"),
 
 			Provided_By:String::from("Mountain"),
 
@@ -153,23 +153,23 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Defaults();
 
 	for Tree in &Trees {
-		let Id = ID_Of(&Tree.Id);
+		let ID = ID_Of(&Tree.ID);
 
-		if Out.iter().any(|Each| Each.Id == Id) {
+		if Out.iter().any(|Each| Each.ID == ID) {
 			continue;
 		}
 
 		Out.push(Type {
 			Compiled:false,
-			Feature:Tree.Id.replace('-', "_"),
-			Id,
+			Feature:Tree.ID.replace('-', "_"),
+			ID,
 			Provided_By:Tree.Element.clone(),
 			Tokens:Tokens_Of(Store, Tree),
-			Tree:Tree.Id.clone(),
+			Tree:Tree.ID.clone(),
 		});
 	}
 
-	crate::Family::Sort_By(&mut Out, |Each| Each.Id.clone());
+	crate::Family::Sort_By(&mut Out, |Each| Each.ID.clone());
 
 	Ok(Out)
 }
@@ -198,7 +198,7 @@ fn Tokens_Of(Store:&std::path::Path, Tree:&crate::Tree::Type) -> Vec<String> {
 
 	for Each in S!(crate::Service::Read(Store) |> Default) {
 		if Owned(&Each.Module) {
-			Add_Token(&mut Tokens, &Each.Id);
+			Add_Token(&mut Tokens, &Each.ID);
 
 			Add_Token(&mut Tokens, &Each.Symbol);
 		}
@@ -206,19 +206,19 @@ fn Tokens_Of(Store:&std::path::Path, Tree:&crate::Tree::Type) -> Vec<String> {
 
 	for Each in S!(crate::Channel::Read(Store) |> Default) {
 		if Owned(&Each.Module) {
-			Add_Token(&mut Tokens, &Each.Id);
+			Add_Token(&mut Tokens, &Each.ID);
 		}
 	}
 
 	for Each in S!(crate::Proxy::Read(Store) |> Default) {
 		if Owned(&Each.Module) {
-			Add_Token(&mut Tokens, &Each.Id);
+			Add_Token(&mut Tokens, &Each.ID);
 		}
 	}
 
 	for Each in S!(crate::Command::Read(Store) |> Default) {
 		if Owned(&Each.Module) {
-			Add_Token(&mut Tokens, &Each.Id);
+			Add_Token(&mut Tokens, &Each.ID);
 		}
 	}
 

@@ -21,7 +21,7 @@ use crate::Cell::{Cell_Of_Path, Contains, Parse_Key, Path_Cells, Range};
 
 /// One row carrying a `>`-joined S2 path and an id.
 pub trait Path_Row {
-	fn Id(&self) -> &str;
+	fn ID(&self) -> &str;
 
 	fn Path(&self) -> &str;
 }
@@ -53,7 +53,7 @@ fn Path_Cell(Path:&str) -> Option<u64> {
 pub fn In<'a, T:Path_Row>(Rows:&'a [T], Cell:u64) -> Vec<&'a T> {
 	Rows.iter()
 		.filter(|Each| {
-			Path_Cell(Each.Path()).is_some_and(|Id| Contains(Cell, Id))
+			Path_Cell(Each.Path()).is_some_and(|ID| Contains(Cell, ID))
 		})
 		.collect()
 }
@@ -81,9 +81,9 @@ pub fn Linked_In<'a, T:Link_Row, S:Path_Row>(
 		.filter(|Each| {
 			Targets
 				.iter()
-				.find(|One| One.Id() == Each.Target())
+				.find(|One| One.ID() == Each.Target())
 				.and_then(|One| Path_Cell(One.Path()))
-				.is_some_and(|Id| Contains(Cell, Id))
+				.is_some_and(|ID| Contains(Cell, ID))
 		})
 		.collect()
 }

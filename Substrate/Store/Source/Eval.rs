@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Eval::Fn(store, key)` MUST evaluate `Family/Id` to that record and a bare
+//! - `Eval::Fn(store, key)` MUST evaluate `Family/ID` to that record and a bare
 //!   name to the Element's owned rows, returning one text block.
 //! - An absent record or Element MUST be named with the family list; a key with
 //!   no value MUST be an explicit `eval: ... is absent`, never a guess.
@@ -16,7 +16,7 @@ use std::path::Path;
 
 /// Evaluate one key to its value text.
 pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
-	let (Family, Id) = match Key.split_once('/') {
+	let (Family, ID) = match Key.split_once('/') {
 		Some((Left, Right)) => (Left, Right),
 
 		None => ("Element", Key),
@@ -29,7 +29,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		|| Family == "Manifest"
 		|| Family == "Feature"
 	{
-		let Value = crate::Derived::Eval(Store, Family, Id)?;
+		let Value = crate::Derived::Eval(Store, Family, ID)?;
 
 		let mut Inputs = Hosted::Text::Builder::New();
 
@@ -72,7 +72,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		if let Some(One) =
 			crate::Family::All().into_iter().find(|Each| Each.Name == Family)
 		{
-			return match (One.Eval)(Store, Id)? {
+			return match (One.Eval)(Store, ID)? {
 				Some(Text) => Ok(Text),
 
 				None => {
@@ -84,7 +84,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 
 					Report.Text(" `");
 
-					Report.Text(Id);
+					Report.Text(ID);
 
 					Report.Text("` is absent");
 
@@ -97,16 +97,16 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 	let mut Out = Hosted::Text::Builder::New();
 
 	match Family {
-		"Element" => return Element(Store, Id, "all"),
+		"Element" => return Element(Store, ID, "all"),
 
 		"Reducer" => {
 			let Row = crate::Reducer::Read(Store)?;
 
-			match Row.iter().find(|Each| Each.Id == Id) {
+			match Row.iter().find(|Each| Each.ID == ID) {
 				Some(One) => {
 					Out.Text("Reducer ");
 
-					Out.Text(&One.Id);
+					Out.Text(&One.ID);
 
 					Out.Text(" element=");
 
@@ -128,7 +128,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 				None => {
 					Out.Text("eval: reducer `");
 
-					Out.Text(Id);
+					Out.Text(ID);
 
 					Out.Text("` is absent");
 				},
@@ -138,11 +138,11 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 		"Check" => {
 			let Row = crate::Check::Read(Store)?;
 
-			match Row.iter().find(|Each| Each.Id == Id) {
+			match Row.iter().find(|Each| Each.ID == ID) {
 				Some(One) => {
 					Out.Text("Check ");
 
-					Out.Text(&One.Id);
+					Out.Text(&One.ID);
 
 					Out.Text(" severity=");
 
@@ -160,7 +160,7 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 				None => {
 					Out.Text("eval: check `");
 
-					Out.Text(Id);
+					Out.Text(ID);
 
 					Out.Text("` is absent");
 				},
@@ -211,11 +211,11 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 			let Row = S!(crate::Subscription::Read(Store) |> Default);
 
 			let Hits:Vec<_> =
-				Row.iter().filter(|Each| Each.Detail == Id).collect();
+				Row.iter().filter(|Each| Each.Detail == ID).collect();
 
 			Out.Text("Flag ");
 
-			Out.Text(Id);
+			Out.Text(ID);
 
 			Out.Text(" subscription(s)=");
 
@@ -243,9 +243,9 @@ pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
 				"requirements",
 				"all",
 			]
-			.contains(&Id)
+			.contains(&ID)
 			{
-				return Element(Store, Other, Id);
+				return Element(Store, Other, ID);
 			}
 
 			Out.Text("eval: unknown key family `");
@@ -357,7 +357,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 
 		Out.Text("  feature      ");
 
-		Out.Text(&Each.Id);
+		Out.Text(&Each.ID);
 
 		Out.Text(" type=");
 
@@ -373,7 +373,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 
 		Out.Text("  reducer      ");
 
-		Out.Text(&Each.Id);
+		Out.Text(&Each.ID);
 
 		Out.Text(" kind=");
 
@@ -405,7 +405,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 
 		Out.Text("  capability   ");
 
-		Out.Text(&Each.Id);
+		Out.Text(&Each.ID);
 
 		Out.Text(" compiled=");
 
@@ -421,7 +421,7 @@ fn Element(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 
 		Out.Text("  requirement  ");
 
-		Out.Text(&Each.Id);
+		Out.Text(&Each.ID);
 
 		Out.Text(" status=");
 

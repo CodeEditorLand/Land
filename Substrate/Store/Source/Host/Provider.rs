@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Host_Provider` rows `{ Id, Contract, Bindings, Requires, Tokens, Owner,
+//! - `Host_Provider` rows `{ ID, Contract, Bindings, Requires, Tokens, Owner,
 //!   State, Digest }` MUST record one host implementation: `Port=Expression`
 //!   bindings, required crates/plugins, absent tokens, owner and state
 //!   (`Active`, `Retired`, `Rollback`); rows are self-sealing.
@@ -32,7 +32,7 @@ Family! {
 
 	Field {
 		/// Stable provider id (the host name, `Tauri`).
-		Id: String,
+		ID: String,
 
 		/// The `Host_Contract` id it binds.
 		Contract: String,
@@ -52,11 +52,11 @@ Family! {
 		/// `Active` | `Retired` | `Rollback`.
 		State: String,
 
-		/// SHA-256 over `Id|Contract|Bindings|Requires|Tokens|Owner|State`.
+		/// SHA-256 over `ID|Contract|Bindings|Requires|Tokens|Owner|State`.
 		Digest: String,
 	},
 
-	Key: |Each: &Type| Each.Id.clone(),
+	Key: |Each: &Type| Each.ID.clone(),
 
 	Defaults: Defaults_Decl(),
 
@@ -65,7 +65,7 @@ Family! {
 			"a host provider",
 
 			&[
-				("Id", &Each.Id),
+				("Id", &Each.ID),
 
 				("Contract", &Each.Contract),
 
@@ -76,7 +76,7 @@ Family! {
 		Operational::Seal::One_Of(
 			"host provider",
 
-			&Each.Id,
+			&Each.ID,
 
 			"state",
 
@@ -89,7 +89,7 @@ Family! {
 			return Err(format!(
 				"host provider `{}` binds no port",
 
-				Each.Id
+				Each.ID
 			));
 		}
 
@@ -101,7 +101,7 @@ Family! {
 				return Err(format!(
 					"host provider `{}` binding `{Binding}` is not Port=Expression",
 
-					Each.Id
+					Each.ID
 				));
 			};
 
@@ -109,7 +109,7 @@ Family! {
 				return Err(format!(
 					"host provider `{}` binding `{Binding}` needs a port and an expression",
 
-					Each.Id
+					Each.ID
 				));
 			}
 
@@ -119,14 +119,14 @@ Family! {
 				format!(
 					"host provider `{}` repeats port `{Port}`",
 
-					Each.Id
+					Each.ID
 				)
 			));
 		}
 
 		let Known = crate::Host::Contract::Defaults()
 			.iter()
-			.any(|One| One.Id == Each.Contract)
+			.any(|One| One.ID == Each.Contract)
 
 			|| crate::Seal::Known(Store, Tabular::Table::Host_Contract, &Each.Contract);
 
@@ -136,14 +136,14 @@ Family! {
 			format!(
 				"host provider `{}` names unknown contract `{}`",
 
-				Each.Id, Each.Contract
+				Each.ID, Each.Contract
 			)
 		));
 
 		Operational::Seal::Sealed(
 			"host provider",
 
-			&Each.Id,
+			&Each.ID,
 
 			&Each.Digest,
 
@@ -177,7 +177,7 @@ pub fn Digest_For(Each:&Type) -> String {
 	let Tokens = Tokens.join(",");
 
 	Operational::Seal::Digest(&[
-		&Each.Id,
+		&Each.ID,
 		&Each.Contract,
 		&Bindings,
 		&Requires,
@@ -203,7 +203,7 @@ pub fn Bindings_Of(Each:&Type) -> Result<Vec<(String, String)>, String> {
 		let Some((Port, Expr)) = Binding.split_once('=') else {
 			return Err(format!(
 				"host provider `{}` binding `{Binding}` is not Port=Expression",
-				Each.Id
+				Each.ID
 			));
 		};
 
@@ -250,7 +250,7 @@ pub fn Active<'a>(
 
 	match ::Kernel::Identity::Unique(
 		&Active,
-		|Each| Each.Id.as_str(),
+		|Each| Each.ID.as_str(),
 		&format!("contract `{Contract}`"),
 		"active providers",
 	)? {
@@ -285,7 +285,7 @@ pub fn Binding(Provider:&Type, Port:&str) -> Result<String, String> {
 
 	Err(format!(
 		"host provider `{}` has no binding for port `{Port}`",
-		Provider.Id
+		Provider.ID
 	))
 }
 

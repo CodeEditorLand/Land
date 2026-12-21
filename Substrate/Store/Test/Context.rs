@@ -98,7 +98,7 @@ fn run_lifecycle_runs_the_registered_init_reducer() {
 	let Init = Reducer::Type {
 		Element:"Store".to_string(),
 
-		Id:"Key::Collect".to_string(),
+		ID:"Key::Collect".to_string(),
 
 		Kind:"Derive".to_string(),
 

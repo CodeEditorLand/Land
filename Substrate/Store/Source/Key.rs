@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Key` rows `{ Family, Id, Source }` MUST be derived from the store's own
+//! - `Key` rows `{ Family, ID, Source }` MUST be derived from the store's own
 //!   tables (capabilities, compositions, routes, reducers, features, checks,
 //!   requirements, cfg flags and named Elements).
 //! - A key without a family or id MUST be refused at write; duplicate ids
@@ -42,17 +42,17 @@ Family! {
 		/// `Feature` | `Check` | `Requirement` | `Flag`.
 		Family: String,
 
-		Id: String,
+		ID: String,
 
 		Source: String,
 	},
 
-	Key: |Each: &Type| format!("{}/{}", Each.Family, Each.Id),
+	Key: |Each: &Type| format!("{}/{}", Each.Family, Each.ID),
 
 	Defaults: Vec::new(),
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
-		if Each.Family.is_empty() || Each.Id.is_empty() {
+		if Each.Family.is_empty() || Each.ID.is_empty() {
 			return Err(String::from("a key needs a family and an id"));
 		}
 
@@ -66,11 +66,11 @@ Family! {
 pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 	let mut Out:Vec<Type> = Vec::new();
 
-	let mut Push = |Family:&str, Id:&str, Source:&str| {
+	let mut Push = |Family:&str, ID:&str, Source:&str| {
 		Out.push(Type {
 			Family:Family.to_string(),
 
-			Id:Id.to_string(),
+			ID:ID.to_string(),
 
 			Source:Source.to_string(),
 		});
@@ -110,20 +110,20 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 			Tabular::Descriptor::Key_Mode::None => {},
 
 			Tabular::Descriptor::Key_Mode::Summary => {
-				let Ids = S!((Family.Ids)(Store) |> Default);
+				let IDs = S!((Family.IDs)(Store) |> Default);
 
-				let Digest = Projective::File::Digest_Of(&Ids.join("\n"));
+				let Digest = Projective::File::Digest_Of(&IDs.join("\n"));
 
 				Push(
 					Family.Name,
-					&format!("{}@{}", Ids.len(), &Digest[..12]),
+					&format!("{}@{}", IDs.len(), &Digest[..12]),
 					Family.Name,
 				);
 			},
 
 			Tabular::Descriptor::Key_Mode::Full => {
-				for Id in S!((Family.Ids)(Store) |> Default) {
-					Push(Family.Name, &Id, Family.Name);
+				for ID in S!((Family.IDs)(Store) |> Default) {
+					Push(Family.Name, &ID, Family.Name);
 				}
 			},
 		}
@@ -144,7 +144,7 @@ pub fn Collect(Store:&Path) -> Result<Vec<Type>, String> {
 	let mut Seen:BBTreeSet<String> = BBTreeSet::new();
 
 	for Each in &Out {
-		if Each.Family.is_empty() || Each.Id.is_empty() {
+		if Each.Family.is_empty() || Each.ID.is_empty() {
 			return Err(String::from("a key needs a family and an id"));
 		}
 

@@ -55,9 +55,9 @@ fn Start() -> State::Type {
 
 		Family:String::from("Document"),
 
-		Id:String::from("file:///test/a.txt"),
+		ID:String::from("file:///test/a.txt"),
 
-		LanguageId:String::from("plaintext"),
+		LanguageID:String::from("plaintext"),
 
 		Orphaned:false,
 

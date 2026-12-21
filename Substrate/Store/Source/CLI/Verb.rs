@@ -129,7 +129,7 @@ pub enum Enum {
 
 		/// The plan id
 		#[arg(long = "Id")]
-		Id:String,
+		ID:String,
 	},
 
 	/// List the host adapters
@@ -159,7 +159,7 @@ pub enum Enum {
 		#[arg(long = "Store")]
 		Store:String,
 
-		/// The service row key (`Id@Module`)
+		/// The service row key (`ID@Module`)
 		#[arg(long = "Service")]
 		Service:String,
 	},
@@ -229,7 +229,7 @@ pub enum Enum {
 
 		/// The host id
 		#[arg(long = "Id")]
-		Id:String,
+		ID:String,
 	},
 
 	/// List the route rows
@@ -317,7 +317,7 @@ pub enum Enum {
 
 		/// The composition id
 		#[arg(long = "Id")]
-		Id:String,
+		ID:String,
 
 		/// Where the crate is written
 		#[arg(long = "Out")]
@@ -485,7 +485,7 @@ pub enum Enum {
 
 		/// The plan id
 		#[arg(long = "Id")]
-		Id:String,
+		ID:String,
 
 		/// The plan file to read
 		#[arg(long = "File")]
