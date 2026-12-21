@@ -40,7 +40,8 @@ pub fn Emit_Cfg_Flags(
 
 		let Selection = Store::Selection::Defaults();
 
-		let Some(Active) = Selection.iter().find(|Each| Each.ID == "Active") else {
+		let Some(Active) = Selection.iter().find(|Each| Each.ID == "Active")
+		else {
 			return Ok(());
 		};
 
