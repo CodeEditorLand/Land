@@ -32,6 +32,7 @@ members = [
 	"Substrate/Eliminate",
 	"Substrate/Kernel",
 	"Substrate/Hosted",
+	"Substrate/Identity",
 
 	"Element/Air",
 	"Element/Cache",
@@ -129,6 +130,7 @@ Factory = { path = "Substrate/Factory" }
 Lexeme = { path = "Substrate/Factory/Lexeme" }
 Kernel = { path = "Substrate/Kernel" }
 Hosted = { path = "Substrate/Hosted" }
+Identity = { path = "Substrate/Identity" }
 Rail = { path = "Substrate/Rail" }
 Lexical = { path = "Substrate/Lexical" }
 Composite = { path = "Substrate/Composite" }

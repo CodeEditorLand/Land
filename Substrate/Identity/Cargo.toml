@@ -1,0 +1,25 @@
+[lints]
+workspace = true
+
+[package]
+name = "Identity"
+version = "0.0.1"
+edition = "2024"
+license = "CC0-1.0"
+publish = false
+description = "Identity - the build identity a compilation can prove"
+
+[lib]
+name = "Identity"
+path = "Source/Library.rs"
+
+[dependencies]
+Lexeme = { workspace = true }
+Compositional = { workspace = true }
+Hosted = { workspace = true }
+
+git2 = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+toml = { workspace = true }
