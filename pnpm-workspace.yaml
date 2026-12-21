@@ -20,11 +20,17 @@ onlyBuiltDependencies:
     - sharp
     - workerd
 
-ignoredOptionalDependencies:
-    - "@codeeditorland/rest-darwin-arm64"
-    - "@codeeditorland/rest-darwin-x64"
-    - "@codeeditorland/rest-linux-x64"
-    - "@codeeditorland/rest-win32-x64"
+# Deprecated `ignoredOptionalDependencies` replaced by `overrides` with
+# `:optional` and `"-"` (pnpm 13 no longer reads the old key).
+overrides:
+    "@codeeditorland/rest-darwin-arm64:optional": "-"
+    "@codeeditorland/rest-darwin-x64:optional": "-"
+    "@codeeditorland/rest-linux-x64:optional": "-"
+    "@codeeditorland/rest-win32-x64:optional": "-"
+    # `@emmetio/stream-reader-utils@0.0.1` is no longer on the npm registry
+    # (only 0.1.0 is published) while `@emmetio/css-parser@0.4.1` still asks
+    # for it; pin the one published version so a fresh install resolves.
+    "@emmetio/stream-reader-utils": "0.1.0"
 
 linkWorkspacePackages: deep
 preferWorkspacePackages: true

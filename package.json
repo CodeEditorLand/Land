@@ -67,24 +67,5 @@
 	"publishConfig": {
 		"access": "public",
 		"provenance": true
-	},
-	"pnpm": {
-		"onlyBuiltDependencies": [
-			"@parcel/watcher",
-			"@vscode/deviceid",
-			"@vscode/fs-copyfile",
-			"@vscode/policy-watcher",
-			"@vscode/spdlog",
-			"@vscode/sqlite3",
-			"bufferutil",
-			"es5-ext",
-			"foundry-local-sdk",
-			"kerberos",
-			"koffi",
-			"native-is-elevated",
-			"native-keymap",
-			"node-pty",
-			"utf-8-validate"
-		]
 	}
 }

@@ -9,6 +9,13 @@
 //!   ids.
 //! - `Span_Gated(<...>, <Gate>)` MUST emit when `<Gate>` is true or the pipe is
 //!   enabled; `Span` is the enabled-pipe-only form.
+//! - `Event_Gated(<Name>, <Tier>, <Attributes>, <Gate>)` MUST emit a
+//!   zero-duration span (a point event) through the same pipe; it is the
+//!   host-neutral observation call any crate (a host, a probe harness, a
+//!   generated stub) may use without importing another crate's diagnostics.
+//! - `MUST` keep policy (compile-time features, `Trace` tags, per-host
+//!   constants) with the caller; this module owns only the pipe and its
+//!   gating switch.
 //!
 //! ## Limits
 //!
@@ -464,6 +471,31 @@ pub fn Span_Gated(
 	Spawn(move || {
 		Post(&Base, "/v1/traces", &Traces);
 	});
+}
+
+/// Emit one point-in-time event (a zero-duration span) for any
+/// Element/tier. Same pipe and payload as `Span_Gated`; `Tier` names the
+/// service and scope.
+pub fn Event(Name:&str, Tier:&str, Attributes:&[(&str, &str)]) {
+	Event_Gated(Name, Tier, Attributes, false);
+}
+
+/// Emit one point-in-time event when `Gate` is true or the Console pipe is
+/// enabled. This is the host-neutral observation call: any crate (a host, a
+/// probe harness, a generated stub) may emit an event here without importing
+/// another crate's diagnostics layer.
+pub fn Event_Gated(
+	Name:&str,
+
+	Tier:&str,
+
+	Attributes:&[(&str, &str)],
+
+	Gate:bool,
+) {
+	let Now = Timestamp();
+
+	Span_Gated(Name, Tier, Now, Now, Attributes, None, Gate);
 }
 
 /// Emit one log record for any Element/tier. `Level` is `debug`, `info`,
