@@ -2184,6 +2184,14 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		for Entry in &Entries {
 			if !Root.join(&Entry.From).exists() {
+				// `serve.js` is placed only by the Server product (Rest's
+				// Artifact::Server filters it out for static products), so a
+				// Node entry naming it is conditional: its absence for a
+				// static product is not a broken placement.
+				if Entry.From.ends_with("/serve.js") {
+					continue;
+				}
+
 				Out.push(One(
 					"Every_Host_Entry_Points_At_An_Artefact",
 					&format!("{}/{}", Entry.Host, Entry.From),
