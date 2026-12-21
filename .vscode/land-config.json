@@ -707,7 +707,6 @@
 				"SWC_TARGET": "esnext",
 				"SWC_TREE_SHAKING": "true"
 			},
-			"rhai_script": "scripts/bundler/bundler-preparation.rhai",
 			"workbench": "Browser"
 		},
 		/**
@@ -737,7 +736,6 @@
 				"tauri_ipc": true,
 				"wind_services": false
 			},
-			"rhai_script": "scripts/profiles/debug-profile.rhai",
 			"workbench": "Browser"
 		},
 		/**
@@ -765,7 +763,6 @@
 				"tauri_ipc": true,
 				"wind_services": true
 			},
-			"rhai_script": "scripts/profiles/debug-electron-profile.rhai",
 			"workbench": "Electron"
 		},
 		/**
@@ -793,7 +790,6 @@
 				"tauri_ipc": true,
 				"wind_services": true
 			},
-			"rhai_script": "scripts/profiles/debug-mountain-profile.rhai",
 			"workbench": "Mountain"
 		},
 		/**
@@ -812,7 +808,6 @@
 				"OXC_TREE_SHAKING": "true",
 				"RUST_LOG": "info"
 			},
-			"rhai_script": "scripts/bundler/oxc-bundle.rhai",
 			"workbench": "Mountain"
 		},
 		/**
@@ -840,7 +835,6 @@
 				"tauri_ipc": true,
 				"wind_services": true
 			},
-			"rhai_script": "scripts/profiles/production-profile.rhai",
 			"workbench": "Mountain"
 		},
 		/**
@@ -868,7 +862,6 @@
 				"tauri_ipc": true,
 				"wind_services": true
 			},
-			"rhai_script": "scripts/profiles/release-profile.rhai",
 			"workbench": "Mountain"
 		},
 		/**
@@ -887,7 +880,6 @@
 				"SWC_TARGET": "es2022",
 				"SWC_TREE_SHAKING": "true"
 			},
-			"rhai_script": "scripts/bundler/swc-bundle.rhai",
 			"workbench": "Mountain"
 		},
 		/**
@@ -913,7 +905,6 @@
 				"tauri_ipc": false,
 				"wind_services": false
 			},
-			"rhai_script": "scripts/profiles/web-browser-profile.rhai",
 			"workbench": "Browser"
 		}
 	},
