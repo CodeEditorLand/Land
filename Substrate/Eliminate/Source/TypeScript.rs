@@ -23,8 +23,11 @@
 //!   (mechanism: `Function`, `Forbidden`, `Parses`).
 //! - `MUST` refuse a rewrite whose text no longer parses (mechanism: `Parses`
 //!   in `Pass` and `Function`).
-//! - `MUST` keep an impure initialiser out of a loop, closure or function body
-//!   below the declaration (mechanism: `Pure`, `Escapes`).
+//! - `MUST` keep a non-literal initialiser out of a loop, closure or function
+//!   body below the declaration (mechanism: `Literal`, `Escapes`).
+//! - `MUST` refuse a binding whose initialiser's free names are rebound or
+//!   shadowed between the declaration and the read (mechanism: `Hazards`,
+//!   `CollectHazards`).
 //! - `MUST` carry a binding's type annotation into the replacement as `(<init>
 //!   satisfies <Type>)` so the assignment check and the type survive the inline
 //!   (mechanism: `Decl.type_annotation`, `Replacement`).
@@ -1551,5 +1554,51 @@ mod Tests {
 		.expect("inlined");
 
 		assert!(Out.contains("export const View = <div />;"), "got: {Out}");
+	}
+
+	/// A free name rebound between the declaration and the read keeps the
+	/// binding: the snapshot value is not what the name reads later.
+	#[test]
+	fn MutatedFreeNameKept() {
+		let Source = "let A = 1;\nconst X = A;\nA = 2;\nexport const Y = X;\n";
+
+		assert!(Run(Source).is_none(), "rebound free name must not inline");
+	}
+
+	/// A free name shadowed by an inner declaration before the read keeps the
+	/// binding: the inlined read would resolve to the shadow.
+	#[test]
+	fn ShadowedFreeNameKept() {
+		let Source =
+			"const A = 1;\nconst X = A;\n{\n	const A = 2;\n	use(X);\n}\n";
+
+		assert!(Run(Source).is_none(), "shadowed free name must not inline");
+	}
+
+	/// An unmutated free name is still inlined.
+	#[test]
+	fn UnmutatedFreeNameInlined() {
+		let Source = "const A = 1;\nconst X = A;\nexport const Y = X;\n";
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(Out.contains("export const Y = A;"), "got: {Out}");
+	}
+
+	/// A free name captured by a closure is not inlined: the closure would
+	/// read the live name instead of the declaration-time value.
+	#[test]
+	fn ClosureCaptureKept() {
+		let Source = "let A = 1;\nconst X = A;\nconst F = () => X;\nA = 2;\nexport const Y = F();\n";
+
+		assert!(Run(Source).is_none(), "closure capture must not inline");
+	}
+
+	/// A free name read inside a loop is not inlined even when never rebound.
+	#[test]
+	fn LoopFreeNameKept() {
+		let Source = "const A = 1;\nconst X = A;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n";
+
+		assert!(Run(Source).is_none(), "loop free name must not inline");
 	}
 }
