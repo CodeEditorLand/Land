@@ -14,6 +14,7 @@
 /// Apply one delta to a state.
 pub fn Fn(
 	State:&crate::State::Type,
+
 	Delta:&crate::Delta::Type,
 ) -> Result<crate::State::Type, String> {
 	if Delta.State != State.Key() {

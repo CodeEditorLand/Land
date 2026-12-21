@@ -6,8 +6,8 @@
 //!   adapter (`Tauri`, `Tauri-Embed`, `Tauri-Server`, `Node`, `Sky`); `Root` is
 //!   product-relative, `FrontendDist` is the embedded frontend directory for
 //!   the Tauri asset map (`../Sky/Target`), a URL when the window loads an
-//!   external server (`Tauri-Server`), and empty when the host has no
-//!   frontend of its own (`Node`, `Sky`).
+//!   external server (`Tauri-Server`), and empty when the host has no frontend
+//!   of its own (`Node`, `Sky`).
 //! - A host without an id or root MUST be refused at write.
 //! - Host rows MUST be the facts the assembler reads and checks gate; no
 //!   hand-copied map in an Element.

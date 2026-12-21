@@ -4,9 +4,9 @@
 //!
 //! - `Host::Defaults()` MUST declare five adapters, including disk `Tauri`
 //!   (`FrontendDist = "../Sky/Target"`: the localhost plugin serves the
-//!   embedded asset map), `Tauri-Embed` (`FrontendDist = "../Sky/Target"`)
-//!   and `Tauri-Server` (a URL `FrontendDist`: the window loads the node
-//!   server, so no frontend is embedded).
+//!   embedded asset map), `Tauri-Embed` (`FrontendDist = "../Sky/Target"`) and
+//!   `Tauri-Server` (a URL `FrontendDist`: the window loads the node server, so
+//!   no frontend is embedded).
 //! - `HostEntry::Defaults()` MUST give every host at least one entry using mode
 //!   `Disk` or `Embed`, and its disk/embedded maps MUST place the pinned
 //!   resource keys.

@@ -16,6 +16,7 @@
 /// Validate one rule row at write.
 pub fn Fn(
 	_Store:&std::path::Path,
+
 	Each:&crate::Rule::Type,
 ) -> Result<(), String> {
 	Operational::Seal::Require(
