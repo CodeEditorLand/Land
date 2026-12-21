@@ -7,6 +7,9 @@
 //!   `Store::Command`.
 //! - A generated file built by string concatenation MUST be refused; a stale
 //!   `OUT_DIR` file MUST NOT be written.
+//! - Every `Registry!` table MUST sort rows by their first column (tie-broken
+//!   by the full row) before rendering `ALL`, the `$Template` text and the
+//!   digest, so output is independent of input order.
 //!
 //! ## Limits
 //!
@@ -712,37 +715,63 @@ macro_rules! Registry {
 
 		$Tuple:ty,
 
-		( $($Column:expr),+ )
+		( $First:expr $(, $Column:expr)* )
 	) => {
 		/// The expanded registry: `TABLE`, `DIGEST`, `COUNT`, `ALL`, `Walk`
 		/// and the lookup.
 		pub fn $Name(Rows:&[crate::$Family $(:: $Family_Sub)?::Type]) -> Result<String, String> {
-			let Cells:Vec<String> = Rows
+			let mut Keyed:Vec<(String, String, &crate::$Family $(:: $Family_Sub)?::Type)> = Rows
 				.iter()
 				.map(|Each| {
-					let Cells:Vec<String> =
-						vec![ $( ($Column)(Each).to_string() ),+ ];
+					let Cells:Vec<String> = vec![
+						($First)(Each).to_string(),
+						$( ($Column)(Each).to_string() ),*
+					];
 
-					Hosted::Text::Join(&Cells, "|")
+					let Key = Cells[0].clone();
+
+					let Line = Hosted::Text::Join(&Cells, "|");
+
+					(Key, Line, Each)
 				})
+				.collect();
+
+			Keyed.sort_by(|Left, Right| {
+				(&Left.0, &Left.1).cmp(&(&Right.0, &Right.1))
+			});
+
+			let Ordered:Vec<&crate::$Family $(:: $Family_Sub)?::Type> =
+				Keyed.iter().map(|(_, _, Each)| *Each).collect();
+
+			let Cells:Vec<String> = Keyed
+				.iter()
+				.map(|(_, Line, _)| Line.clone())
 				.collect();
 
 			let List = Hosted::Line::Join(&Cells);
 
 			let Digest = Projective::File::Digest_Of(&List);
 
-			let Count = Rows.len();
+			let Count = Ordered.len();
 
-			let Rows_Tokens:Vec<TokenStream> = Rows
+			let Rows_Tokens:Vec<TokenStream> = Ordered
 				.iter()
+				.copied()
 				.map(|Each| {
-					let Cells:Vec<TokenStream> = vec![ $(
+					let Cells:Vec<TokenStream> = vec![
+						{
+							let Value = ($First)(Each);
+
+							Value.Cell_Token()
+						},
+						$(
 						{
 							let Value = ($Column)(Each);
 
 							Value.Cell_Token()
 						}
-					),+ ];
+					),*
+					];
 
 					quote! { (#(#Cells),*) }
 				})
@@ -773,14 +802,32 @@ macro_rules! Registry {
 
 		/// The unexpanded store+walker: a `Table!` invocation with the rows.
 		pub fn $Template(Rows:&[crate::$Family $(:: $Family_Sub)?::Type]) -> Result<String, String> {
-			let Cells:Vec<String> = Rows
+			let mut Keyed:Vec<(String, String, &crate::$Family $(:: $Family_Sub)?::Type)> = Rows
 				.iter()
 				.map(|Each| {
-					let Cells:Vec<String> =
-						vec![ $( ($Column)(Each).to_string() ),+ ];
+					let Cells:Vec<String> = vec![
+						($First)(Each).to_string(),
+						$( ($Column)(Each).to_string() ),*
+					];
 
-					Hosted::Text::Join(&Cells, "|")
+					let Key = Cells[0].clone();
+
+					let Line = Hosted::Text::Join(&Cells, "|");
+
+					(Key, Line, Each)
 				})
+				.collect();
+
+			Keyed.sort_by(|Left, Right| {
+				(&Left.0, &Left.1).cmp(&(&Right.0, &Right.1))
+			});
+
+			let Ordered:Vec<&crate::$Family $(:: $Family_Sub)?::Type> =
+				Keyed.iter().map(|(_, _, Each)| *Each).collect();
+
+			let Cells:Vec<String> = Keyed
+				.iter()
+				.map(|(_, Line, _)| Line.clone())
 				.collect();
 
 			let List = Hosted::Line::Join(&Cells);
@@ -825,14 +872,21 @@ macro_rules! Registry {
 
 			Text.Line("	Rows = [");
 
-			for Each in Rows {
-				let Cells:Vec<String> = vec![ $(
+			for Each in Ordered.iter().copied() {
+				let Cells:Vec<String> = vec![
+					{
+						let Value = ($First)(Each);
+
+						Value.Cell_Token().to_string()
+					},
+					$(
 					{
 						let Value = ($Column)(Each);
 
 						Value.Cell_Token().to_string()
 					}
-				),+ ];
+				),*
+				];
 
 				Text.Text("		(");
 
