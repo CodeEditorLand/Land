@@ -395,8 +395,48 @@ fn Pass(
 			false => continue,
 		}
 
-		match !Options.InlineComments && LeadingComment(Source, VarDecl.span) {
-			true => continue,
+		// A comment block on the lines directly above the declaration belongs
+		// to it: without `InlineComments` the binding is kept, with it the
+		// block is carried to the read's line below.
+		let Leading = Leading(Source, VarDecl.span.start as usize);
+
+		match Leading {
+			Some(_) => {
+				match Options.InlineComments {
+					true => {},
+
+					false => continue,
+				}
+			},
+
+			None => {},
+		}
+
+		let InitSpan = Init.span();
+
+		// A comment inside the declaration outside the carried initialiser
+		// would be deleted with the line: keep the binding unless the caller
+		// opted into dropping comments.
+		match !Options.InlineComments {
+			true => {
+				let Head = Source
+					.get(VarDecl.span.start as usize..InitSpan.start as usize)
+					.unwrap_or("");
+
+				let Tail = Source
+					.get(InitSpan.end as usize..VarDecl.span.end as usize)
+					.unwrap_or("");
+
+				match Head.contains("//")
+					|| Head.contains("/*")
+					|| Tail.contains("//")
+					|| Tail.contains("/*")
+				{
+					true => continue,
+
+					false => {},
+				}
+			},
 
 			false => {},
 		}
@@ -476,8 +516,6 @@ fn Pass(
 			false => {},
 		}
 
-		let InitSpan = Init.span();
-
 		let InitText =
 			match Source.get(InitSpan.start as usize..InitSpan.end as usize) {
 				Some(Text) => Text,
@@ -528,6 +566,29 @@ fn Pass(
 					None => continue,
 				}
 			},
+		}
+
+		if let Some((BlockStart, BlockEnd)) = Leading {
+			match Options.InlineComments {
+				true => {
+					let CommentText = Source
+						.get(BlockStart..BlockEnd)
+						.unwrap_or("")
+						.to_string();
+
+					let UseLine = Source
+						.get(..RefSpan.start as usize)
+						.and_then(|Head| Head.rfind('\n'))
+						.map(|Index| Index + 1)
+						.unwrap_or(0);
+
+					Edits.push((BlockStart, BlockEnd, String::new()));
+
+					Edits.push((UseLine, UseLine, CommentText));
+				},
+
+				false => {},
+			}
 		}
 
 		let Next = Apply(Source, Edits).map_err(|Cause| {
@@ -707,8 +768,63 @@ fn Function(
 		false => {},
 	}
 
-	match !Options.InlineComments && LeadingComment(Source, Func.span) {
-		true => return None,
+	let Leading = Leading(Source, Func.span.start as usize);
+
+	match Leading {
+		Some(_) => {
+			match Options.InlineComments {
+				true => {},
+
+				false => return None,
+			}
+		},
+
+		None => {},
+	}
+
+	// A comment inside the declaration outside the carried parameters, return
+	// type and body would be deleted with the line.
+	match !Options.InlineComments {
+		true => {
+			let Start = Func.span.start as usize;
+
+			let ParamsStart = Func.params.span.start as usize;
+
+			let ParamsEnd = Func.params.span.end as usize;
+
+			let (ReturnStart, ReturnEnd) = match &Func.return_type {
+				Some(Annotation) => {
+					(
+						Annotation.span.start as usize,
+						Annotation.span.end as usize,
+					)
+				},
+
+				None => (ParamsEnd, ParamsEnd),
+			};
+
+			let BodyStart = Body.span.start as usize;
+
+			let BodyEnd = Body.span.end as usize;
+
+			let Head = Source.get(Start..ParamsStart).unwrap_or("");
+
+			let Mid = Source.get(ParamsEnd..ReturnStart).unwrap_or("");
+
+			let Gap = Source.get(ReturnEnd..BodyStart).unwrap_or("");
+
+			let Tail =
+				Source.get(BodyEnd..Func.span.end as usize).unwrap_or("");
+
+			match [Head, Mid, Gap, Tail]
+				.iter()
+				.any(|Text| Text.contains("//") || Text.contains("/*"))
+			{
+				true => return None,
+
+				false => {},
+			}
+		},
 
 		false => {},
 	}
@@ -756,14 +872,33 @@ fn Function(
 
 	let (Start, End) = LineRange(Source, Func.span);
 
-	let Next = Apply(
-		Source,
-		vec![
-			(RefSpan.start as usize, RefSpan.end as usize, Replacement),
-			(Start, End, String::new()),
-		],
-	)
-	.ok()?;
+	let mut Edits:Vec<(usize, usize, String)> = vec![
+		(RefSpan.start as usize, RefSpan.end as usize, Replacement),
+		(Start, End, String::new()),
+	];
+
+	if let Some((BlockStart, BlockEnd)) = Leading {
+		match Options.InlineComments {
+			true => {
+				let CommentText =
+					Source.get(BlockStart..BlockEnd).unwrap_or("").to_string();
+
+				let UseLine = Source
+					.get(..RefSpan.start as usize)
+					.and_then(|Head| Head.rfind('\n'))
+					.map(|Index| Index + 1)
+					.unwrap_or(0);
+
+				Edits.push((BlockStart, BlockEnd, String::new()));
+
+				Edits.push((UseLine, UseLine, CommentText));
+			},
+
+			false => {},
+		}
+	}
+
+	let Next = Apply(Source, Edits).ok()?;
 
 	match Parses(&Next, FilePath) {
 		true => Some(Next),
@@ -1308,19 +1443,34 @@ impl<'a> Visit<'a> for Counter {
 	fn enter_node(&mut self, _Kind:AstKind<'a>) { self.Nodes += 1; }
 }
 
-/// Whether the statement has a comment on the line directly above it.
-fn LeadingComment(Source:&str, Span:Span) -> bool {
-	let Head = Source.get(..Span.start as usize).unwrap_or("");
+/// The byte range of the contiguous comment lines directly above `Start`,
+/// when the line directly above is a comment; `None` otherwise.
+fn Leading(Source:&str, Start:usize) -> Option<(usize, usize)> {
+	let Head = Source.get(..Start)?;
 
-	let mut Lines = Head.lines().rev();
+	let LineStart = Head.rfind('\n').map(|Index| Index + 1).unwrap_or(0);
 
-	let _ = Lines.next();
+	let mut BlockStart = LineStart;
 
-	for Line in Lines {
+	let mut Cursor = LineStart;
+
+	let mut Found = false;
+
+	while Cursor > 0 {
+		let PrevEnd = Cursor - 1;
+
+		let PrevStart = Head
+			.get(..PrevEnd)?
+			.rfind('\n')
+			.map(|Index| Index + 1)
+			.unwrap_or(0);
+
+		let Line = Source.get(PrevStart..PrevEnd)?;
+
 		let Trimmed = Line.trim();
 
 		match Trimmed.is_empty() {
-			true => return false,
+			true => break,
 
 			false => {},
 		}
@@ -1330,13 +1480,23 @@ fn LeadingComment(Source:&str, Span:Span) -> bool {
 			|| Trimmed.starts_with('*')
 			|| Trimmed.ends_with("*/")
 		{
-			true => return true,
+			true => {
+				Found = true;
 
-			false => return false,
+				BlockStart = PrevStart;
+
+				Cursor = PrevStart;
+			},
+
+			false => break,
 		}
 	}
 
-	false
+	match Found {
+		true => Some((BlockStart, LineStart)),
+
+		false => None,
+	}
 }
 
 /// Whether the read is the name an export exports rather than an ordinary
@@ -1791,6 +1951,26 @@ mod Tests {
 		assert!(Out.contains("use((a(), b))"), "got: {Out}");
 	}
 
+	/// A comment inside the declaration outside the carried initialiser keeps
+	/// the binding.
+	#[test]
+	fn DeclarationCommentKept() {
+		let Source = "const X /* note */ = 5;\nexport const Y = X;\n";
+
+		assert!(Run(Source).is_none(), "declaration comment must not inline");
+	}
+
+	/// A comment between the signature and the body keeps the declaration.
+	#[test]
+	fn FunctionDeclarationCommentKept() {
+		let Source = "function F(A: number) /* why */: number {\n	return A;\n}\nconst Out = F(1);\n";
+
+		assert!(
+			Run(Source).is_none(),
+			"function signature comment must not inline"
+		);
+	}
+
 	/// A function used once as a callback is inlined as an arrow argument.
 	#[test]
 	fn FunctionAsCallbackInlined() {
@@ -1837,5 +2017,33 @@ mod Tests {
 			Run(Source).is_none(),
 			"shadowed free name in a function body must not inline"
 		);
+	}
+
+	/// A leading comment block is carried to the read's line when
+	/// `InlineComments` is set.
+	#[test]
+	fn LeadingCommentCarriedWhenOptIn() {
+		let Source = "// why\nconst X = 5;\nexport const Y = X;\n";
+
+		let Options = crate::Options::Struct {
+			InlineComments:true,
+
+			..crate::Options::Struct::Default()
+		};
+
+		let Out = crate::TypeScript::Fn(Source, "Test.ts", &Options)
+			.expect("transform")
+			.0
+			.expect("inlined");
+
+		assert_eq!(Out, "// why\nexport const Y = 5;\n");
+	}
+
+	/// A leading comment block keeps the binding by default.
+	#[test]
+	fn LeadingCommentKept() {
+		let Source = "// why\nconst X = 5;\nexport const Y = X;\n";
+
+		assert!(Run(Source).is_none(), "leading comment must not inline");
 	}
 }

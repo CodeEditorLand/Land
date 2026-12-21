@@ -116,13 +116,38 @@ fn Top(
 			false => continue,
 		}
 
+		let Some((ItemStart, _)) = Span::Tokens(Const, Working) else {
+			continue;
+		};
+
+		let Leading = Leading(Working, ItemStart);
+
+		match Leading {
+			Some(_) => {
+				match Options.InlineComments {
+					true => {},
+
+					false => continue,
+				}
+			},
+
+			None => {},
+		}
+
 		let mut Locator = Locator { Name:&Name, Init:&Const.expr, Found:None };
 
 		Locator.visit_file(AST);
 
 		let Some(Found) = Locator.Found else { continue };
 
-		match Splice(Working, Const, &Name, &Found) {
+		match Splice(
+			Working,
+			Const,
+			&Name,
+			&Found,
+			Leading,
+			Options.InlineComments,
+		) {
 			Some(Next) => return Some(Next),
 
 			None => continue,
@@ -205,6 +230,10 @@ fn Splice(
 	Name:&str,
 
 	Found:&Find::Struct,
+
+	Leading:Option<(usize, usize)>,
+
+	InlineComments:bool,
 ) -> Option<String> {
 	let (UseStart, UseEnd) = Span::Fn(Found.Span, Working)?;
 
@@ -251,6 +280,23 @@ fn Splice(
 
 	let (DeleteStart, DeleteEnd) = Span::Delete(ItemStart, ItemEnd, Working);
 
+	// A comment inside the declaration outside the carried expression would
+	// be deleted with the item.
+	let Head = Working.get(ItemStart..InitStart).unwrap_or("");
+
+	let Tail = Working.get(InitEnd..ItemEnd).unwrap_or("");
+
+	match !InlineComments
+		&& (Head.contains("//")
+			|| Head.contains("/*")
+			|| Tail.contains("//")
+			|| Tail.contains("/*"))
+	{
+		true => return None,
+
+		false => {},
+	}
+
 	let LetEdit = Edit::Struct {
 		End:DeleteEnd,
 
@@ -261,7 +307,46 @@ fn Splice(
 		Start:DeleteStart,
 	};
 
-	Edit::Fn(Working, &[UseEdit, LetEdit])
+	let mut Edits = vec![UseEdit, LetEdit];
+
+	if let Some((BlockStart, BlockEnd)) = Leading {
+		match InlineComments {
+			true => {
+				let CommentText =
+					Working.get(BlockStart..BlockEnd)?.to_string();
+
+				let UseLine = Working
+					.get(..UseStart)?
+					.rfind('\n')
+					.map(|Index| Index + 1)
+					.unwrap_or(0);
+
+				Edits.push(Edit::Struct {
+					Start:BlockStart,
+
+					End:BlockEnd,
+
+					Expected:CommentText.clone(),
+
+					Replacement:String::new(),
+				});
+
+				Edits.push(Edit::Struct {
+					Start:UseLine,
+
+					End:UseLine,
+
+					Expected:String::new(),
+
+					Replacement:CommentText,
+				});
+			},
+
+			false => {},
+		}
+	}
+
+	Edit::Fn(Working, &Edits)
 }
 
 /// The visitor that stops at the first block with a usable binding.
@@ -323,10 +408,49 @@ impl<'a> Struct<'a> {
 			&Each.Candidate.Initializer,
 		)?;
 
+		let LetStmt = Block.stmts.get(Each.Candidate.StmtIndex)?;
+
+		let (LetStart, LetEnd) = Span::Tokens(LetStmt, self.Working)?;
+
+		// A comment block on the lines directly above the binding belongs to
+		// it: without `InlineComments` the binding is kept, with it the block
+		// is carried to the use site below.
+		let Leading = Leading(self.Working, LetStart);
+
+		match Leading {
+			Some(_) => {
+				match self.Options.InlineComments {
+					true => {},
+
+					false => return None,
+				}
+			},
+
+			None => {},
+		}
+
 		let (UseStart, UseEnd) = Span::Fn(Found.Span, self.Working)?;
 
 		let (InitStart, InitEnd) =
 			Span::Tokens(&Each.Candidate.Initializer, self.Working)?;
+
+		// A comment inside the declaration outside the carried initialiser
+		// would be deleted with the line: keep the binding unless the caller
+		// opted into dropping comments.
+		let Head = self.Working.get(LetStart..InitStart).unwrap_or("");
+
+		let Tail = self.Working.get(InitEnd..LetEnd).unwrap_or("");
+
+		match !self.Options.InlineComments
+			&& (Head.contains("//")
+				|| Head.contains("/*")
+				|| Tail.contains("//")
+				|| Tail.contains("/*"))
+		{
+			true => return None,
+
+			false => {},
+		}
 
 		let InitText = self.Working.get(InitStart..InitEnd)?;
 
@@ -390,10 +514,6 @@ impl<'a> Struct<'a> {
 			Start:UseStart,
 		};
 
-		let LetStmt = Block.stmts.get(Each.Candidate.StmtIndex)?;
-
-		let (LetStart, LetEnd) = Span::Tokens(LetStmt, self.Working)?;
-
 		let (DeleteStart, DeleteEnd) =
 			Span::Delete(LetStart, LetEnd, self.Working);
 
@@ -407,6 +527,102 @@ impl<'a> Struct<'a> {
 			Start:DeleteStart,
 		};
 
-		Edit::Fn(self.Working, &[UseEdit, LetEdit])
+		let mut Edits = vec![UseEdit, LetEdit];
+
+		if let Some((BlockStart, BlockEnd)) = Leading {
+			match self.Options.InlineComments {
+				true => {
+					let CommentText =
+						self.Working.get(BlockStart..BlockEnd)?.to_string();
+
+					let UseLine = self
+						.Working
+						.get(..UseStart)?
+						.rfind('\n')
+						.map(|Index| Index + 1)
+						.unwrap_or(0);
+
+					Edits.push(Edit::Struct {
+						Start:BlockStart,
+
+						End:BlockEnd,
+
+						Expected:CommentText.clone(),
+
+						Replacement:String::new(),
+					});
+
+					Edits.push(Edit::Struct {
+						Start:UseLine,
+
+						End:UseLine,
+
+						Expected:String::new(),
+
+						Replacement:CommentText,
+					});
+				},
+
+				false => {},
+			}
+		}
+
+		Edit::Fn(self.Working, &Edits)
+	}
+}
+
+/// The byte range of the contiguous comment lines directly above `Start`,
+/// when the line directly above is a comment; `None` otherwise.
+fn Leading(Source:&str, Start:usize) -> Option<(usize, usize)> {
+	let Head = Source.get(..Start)?;
+
+	let LineStart = Head.rfind('\n').map(|Index| Index + 1).unwrap_or(0);
+
+	let mut BlockStart = LineStart;
+
+	let mut Cursor = LineStart;
+
+	let mut Found = false;
+
+	while Cursor > 0 {
+		let PrevEnd = Cursor - 1;
+
+		let PrevStart = Head
+			.get(..PrevEnd)?
+			.rfind('\n')
+			.map(|Index| Index + 1)
+			.unwrap_or(0);
+
+		let Line = Source.get(PrevStart..PrevEnd)?;
+
+		let Trimmed = Line.trim();
+
+		match Trimmed.is_empty() {
+			true => break,
+
+			false => {},
+		}
+
+		match Trimmed.starts_with("//")
+			|| Trimmed.starts_with("/*")
+			|| Trimmed.starts_with('*')
+			|| Trimmed.ends_with("*/")
+		{
+			true => {
+				Found = true;
+
+				BlockStart = PrevStart;
+
+				Cursor = PrevStart;
+			},
+
+			false => break,
+		}
+	}
+
+	match Found {
+		true => Some((BlockStart, LineStart)),
+
+		false => None,
 	}
 }

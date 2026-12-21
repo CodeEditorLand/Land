@@ -206,4 +206,47 @@ mod Tests {
 				.is_none()
 		);
 	}
+
+	/// A plain comment on the line above the binding keeps it.
+	#[test]
+	fn LeadingCommentKept() {
+		let Input = "fn f() {\n	// why\n	let X = 5;\n	g(X);\n}\n";
+
+		assert!(
+			Fn(Input, &Options::Struct::Default())
+				.expect("transform")
+				.is_none()
+		);
+	}
+
+	/// A comment inside the declaration outside the carried expression keeps
+	/// the binding.
+	#[test]
+	fn DeclarationCommentKept() {
+		let Input = "fn f() { let X /* note */ = 5; g(X); }";
+
+		assert!(
+			Fn(Input, &Options::Struct::Default())
+				.expect("transform")
+				.is_none()
+		);
+	}
+
+	/// The comment guard is off when `InlineComments` is set and the comment
+	/// block is carried to the use site.
+	#[test]
+	fn LeadingCommentInlinedWhenOptIn() {
+		let Input = "fn f() {\n	// why\n	let X = 5;\n	g(X);\n}\n";
+
+		let Options = Options::Struct {
+			InlineComments:true,
+
+			..Options::Struct::Default()
+		};
+
+		assert_eq!(
+			Fn(Input, &Options).expect("transform"),
+			Some("fn f() {\n	// why\n	g(5);\n}\n".to_string())
+		);
+	}
 }
