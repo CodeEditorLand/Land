@@ -11,6 +11,10 @@
 //! ## Limits
 //!
 //! - Derived key space only; no hand-kept list.
+//! - Internal families (`Visibility: Internal`: Reduction, Commitlog, Receipt,
+//!   Step, Plan, ProducedBy) are journals and are not keyed; keying them made
+//!   every reducer append change the derived key set and the cascade never
+//!   settled.
 //! - Console, macros and gates ask one place for keys.
 
 use std::path::Path;
