@@ -1,17 +1,34 @@
-/Target/*
+# =============================================================================
+# Git Ignore Configuration for Land
+# =============================================================================
 
+# Build output
+/Target/
+.turbo/
+.ruff_cache/
+
+# Rust compiler ICE dumps (compiler panics write rustc-ice-*.txt into the cwd)
+rustc-ice-*.txt
+
+# Documentation build output (Documentation/Rust cargo target directory)
 Documentation/Rust/debug
 Documentation/Rust/release
 Documentation/Rust/.rustc_info.json
 Documentation/Rust/.rustdoc_fingerprint.json
 Documentation/Rust/CACHEDIR.TAG
 
-Maintain/Format/__pycache__
+# Node.js / TypeScript
+node_modules/
+tsconfig.tsbuildinfo
 
+# Python bytecode cache
+__pycache__/
+
+# Backup files
+*.backup
+
+# Local environment overrides (samples and tracked overlays are committed)
 .env.Land
-.env.Land.Full
-.env.Land.NodeFirst
-.env.Land.RustOnly
 .env.Land.Bundled
 .env.Land.Diagnostics
 .env.Land.Extensions
@@ -27,8 +44,20 @@ Maintain/Format/__pycache__
 .env.Land.Production.Telemetry
 .env.Land.Production.Shim
 
-# rustc ICE dumps (compiler panics write rustc-ice-*.txt into the cwd)
-rustc-ice-*.txt
+# Logs
+*.log
+npm-debug.log*
+
+# IDE (workspace .vscode settings are tracked; ignore local overrides)
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
 
 # Generated projection whose rows carry full write sets; unbounded in size
 Shared/Store/Model/Commitlog.md
