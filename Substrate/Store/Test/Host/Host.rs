@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Host::Defaults()` MUST declare four adapters, including disk `Tauri`
-//!   (empty `FrontendDist`) and `Tauri-Embed` (`FrontendDist =
-//!   "../Sky/Target"`).
+//! - `Host::Defaults()` MUST declare five adapters, including disk `Tauri`
+//!   (empty `FrontendDist`), `Tauri-Embed` (`FrontendDist =
+//!   "../Sky/Target"`) and `Tauri-Server` (a URL `FrontendDist`: the window
+//!   loads the node server, so no frontend is embedded).
 //! - `HostEntry::Defaults()` MUST give every host at least one entry using mode
 //!   `Disk` or `Embed`, and its disk/embedded maps MUST place the pinned
 //!   resource keys.
@@ -82,7 +83,7 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 
 	let Hosts = Store::Host::Read(&Store).expect("reads hosts");
 
-	assert_eq!(Hosts.len(), 4, "four host adapters");
+	assert_eq!(Hosts.len(), 5, "five host adapters");
 
 	assert!(
 		Hosts
@@ -96,6 +97,13 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 			Each.Id == "Tauri-Embed" && Each.FrontendDist == "../Sky/Target"
 		}),
 		"the embedded Tauri host names its frontend directory"
+	);
+
+	assert!(
+		Hosts.iter().any(|Each| {
+			Each.Id == "Tauri-Server" && Each.FrontendDist.starts_with("http://")
+		}),
+		"the server Tauri host loads a URL and embeds no frontend"
 	);
 
 	let Entries = Store::Host::Entry::Read(&Store).expect("reads host entries");
@@ -301,5 +309,47 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 	assert!(
 		!Embed.contains_key("../Rest/Target/Microsoft/VSCode/out/vs"),
 		"the workbench tree is embedded, not placed"
+	);
+
+	let Server = Map("Tauri-Server");
+
+	assert_eq!(
+		Server.len(),
+		8,
+		"the server Tauri map places the server tree on disk"
+	);
+
+	for (Key, To) in [
+		(
+			"../Rest/Target/Microsoft/VSCode/serve.js",
+			"Rest/Target/Microsoft/VSCode/serve.js",
+		),
+		(
+			"../Rest/Target/Microsoft/VSCode/out",
+			"Rest/Target/Microsoft/VSCode/out",
+		),
+		(
+			"../Rest/Target/Microsoft/VSCode/extensions",
+			"Rest/Target/Microsoft/VSCode/extensions",
+		),
+		(
+			"../Rest/Target/Microsoft/VSCode/node_modules",
+			"Rest/Target/Microsoft/VSCode/node_modules",
+		),
+		(
+			"../Rest/Target/Microsoft/VSCode/product.json",
+			"Rest/Target/Microsoft/VSCode/product.json",
+		),
+	] {
+		assert_eq!(
+			Server.get(Key).map(String::as_str),
+			Some(To),
+			"server placement `{Key}`"
+		);
+	}
+
+	assert!(
+		!Server.contains_key("../Rest/Target/Microsoft/VSCode/out/vs"),
+		"the server host places the whole out tree, not the static copy"
 	);
 }

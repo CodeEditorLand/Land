@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Host` rows `{ Id, Root, FrontendDist }` MUST record one row per host
-//!   adapter (`Tauri`, `Tauri-Embed`, `Node`, `Sky`); `Root` is
-//!   product-relative, `FrontendDist` empty when served from disk.
+//!   adapter (`Tauri`, `Tauri-Embed`, `Tauri-Server`, `Node`, `Sky`); `Root`
+//!   is product-relative, `FrontendDist` empty when served from disk.
 //! - A host without an id or root MUST be refused at write.
 //! - Host rows MUST be the facts the assembler reads and checks gate; no
 //!   hand-copied map in an Element.
@@ -84,6 +84,20 @@ fn Defaults_Decl() -> Vec<Type> {
 			Root:String::from("Element/Rest/Target/Microsoft/VSCode"),
 
 			FrontendDist:String::new(),
+		},
+		// Tauri-Server: the `Server` route (`Workbench=Server`,
+		// `ExtensionHost=ServerNode`). Tauri owns the window, the vanilla
+		// Node server owns the workbench and the extension host, so the
+		// bundle carries the server tree beside the binary instead of the
+		// static workbench. `FrontendDist` is a URL: the window loads the
+		// server URL (`ServerManagement`), so nothing is embedded in the
+		// binary and the shell stays small.
+		Type {
+			Id:String::from("Tauri-Server"),
+
+			Root:String::from("Contents/Resources"),
+
+			FrontendDist:String::from("http://127.0.0.1:8129/"),
 		},
 		Type {
 			Id:String::from("Sky"),

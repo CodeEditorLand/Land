@@ -189,6 +189,59 @@ fn Defaults_Decl() -> Vec<Type> {
 			"Disk",
 		),
 		Row("Node", Asar, "node_modules.asar", "Disk"),
+		// Tauri-Server: the `Server` route (Tauri shell, vanilla Node server
+		// workbench and extension host). The bundle carries the server tree
+		// the launcher (`ProcessManagement::ServerManagement`) spawns from
+		// `Contents/Resources/Rest/Target/Microsoft/VSCode/serve.js`; the
+		// static workbench tree and the embedded frontend are not placed.
+		Row(
+			"Tauri-Server",
+			"Element/Rest/Target/Microsoft/VSCode/serve.js",
+			"Rest/Target/Microsoft/VSCode/serve.js",
+			"Disk",
+		),
+		Row(
+			"Tauri-Server",
+			"Element/Rest/Target/Microsoft/VSCode/out",
+			"Rest/Target/Microsoft/VSCode/out",
+			"Disk",
+		),
+		Row(
+			"Tauri-Server",
+			Extensions,
+			"Rest/Target/Microsoft/VSCode/extensions",
+			"Disk",
+		),
+		Row(
+			"Tauri-Server",
+			Manifest,
+			"Rest/Target/Microsoft/VSCode/extensions.manifest.json",
+			"Disk",
+		),
+		Row(
+			"Tauri-Server",
+			"Element/Rest/Target/Microsoft/VSCode/node_modules",
+			"Rest/Target/Microsoft/VSCode/node_modules",
+			"Disk",
+		),
+		Row(
+			"Tauri-Server",
+			"Element/Rest/Target/Microsoft/VSCode/package.json",
+			"Rest/Target/Microsoft/VSCode/package.json",
+			"Disk",
+		),
+		Row(
+			"Tauri-Server",
+			"Element/Rest/Target/Microsoft/VSCode/product.json",
+			"Rest/Target/Microsoft/VSCode/product.json",
+			"Disk",
+		),
+		Row(
+			"Tauri-Server",
+			"Element/Rest/Target/Microsoft/VSCode/resources/server",
+			"Rest/Target/Microsoft/VSCode/resources/server",
+			"Disk",
+		),
 		// Sky: the shell's Static/Application tree.
 		Row("Sky", Vs, "Static/Application/vs", "Disk"),
 		Row("Sky", Extensions, "Static/Application/extensions", "Disk"),
