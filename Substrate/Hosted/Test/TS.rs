@@ -20,6 +20,12 @@
 //!   render `const <Name>: <Type> = <Object>;` and omit the type when `None`.
 //! - `TS::Return(<Value>)` MUST render `return <Value>;`.
 //! - `TS::InlineArray(<Items>)` MUST join items with `, ` inside `[...]`.
+//! - `TS::Document(<Blocks>)` MUST drop empty blocks and join the rest with
+//!   blank lines, ending with one newline.
+//! - `TS::Function`/`Function_Lines`/`Signature`/`Arrow` MUST compose
+//!   declarations from parameter and return nodes; `Member`, `Index`, `Binary`,
+//!   `Unary`, `Ternary`, `Template`, `As` and `Const_Satisfies` MUST compose
+//!   expressions without raw blocks.
 //!
 //! ## Limits
 //!
@@ -172,4 +178,88 @@ fn TS_Renders_Inline_Array() {
 		]),
 		r#"["$createSession", "$getSessions"]"#
 	);
+}
+
+#[test]
+fn TS_Renders_Documents_Functions_And_Expressions() {
+	assert_eq!(
+		TS::Document(&[
+			TS::Comment("Header"),
+			TS::Blank(),
+			TS::Export(&TS::TypeAlias("Kind", "\"Dev\" | \"Build\"")),
+		]),
+		"// Header\n\nexport type Kind = \"Dev\" | \"Build\";\n"
+	);
+
+	assert_eq!(
+		TS::Function(
+			"Find",
+			&[TS::Param("ID", "string")],
+			Some("boolean"),
+			&TS::Block(&[TS::Return(&TS::Binary(
+				&TS::Member("Row", "ID"),
+				"===",
+				"ID"
+			))]),
+		),
+		"function Find(ID: string): boolean {\n	return Row.ID === ID;\n}"
+	);
+
+	assert_eq!(
+		TS::Function_Lines(
+			"Resolve",
+			&[TS::Param(
+				"Env",
+				"Readonly<Record<string, string | undefined>>"
+			)],
+			Some("Record<string, string>"),
+			"{}",
+		),
+		"function Resolve(\n	Env: Readonly<Record<string, string | undefined>>,\n): Record<string, string> {}"
+	);
+
+	assert_eq!(
+		TS::Arrow(
+			Some("T extends string"),
+			&[TS::Param("Value", "T")],
+			Some("T"),
+			"Value",
+		),
+		"<T extends string>(Value: T): T => Value"
+	);
+
+	assert_eq!(
+		TS::Template(
+			&["", "-", ""],
+			&[TS::Quote("PRODUCTION"), TS::Member("Row", "ID")],
+		),
+		"`${\"PRODUCTION\"}-${Row.ID}`"
+	);
+
+	assert_eq!(
+		TS::Call_Function_Lines("JSON.stringify", &[TS::Binary(
+			"Value",
+			"??",
+			&TS::Member("Row", "Default")
+		)]),
+		"JSON.stringify(\n	Value ?? Row.Default,\n)"
+	);
+
+	assert_eq!(
+		TS::Const_Satisfies(&TS::Array(&[TS::InlineObject(&[TS::Property(
+			"ID",
+			&TS::Quote("a")
+		)])]), "readonly Row[]"),
+		"[\n	{ ID: \"a\" },\n] as const satisfies readonly Row[]"
+	);
+
+	assert_eq!(TS::Bool(true), "true");
+
+	assert_eq!(TS::Number(3), "3");
+
+	assert_eq!(TS::Null(), "null");
+
+	assert_eq!(TS::Undefined(), "undefined");
+
+	assert_eq!(TS::Export_From("./Module.js"), "export * from \"./Module.js\";");
 }
