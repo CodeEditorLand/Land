@@ -3,8 +3,10 @@
 //! ## Contract
 //!
 //! - `TypeAlias(<Name>, <Value>) -> String`: `type <Name> = <Value>;`.
-//! - `TypeAlias_Lines(<Name>, <Values>) -> String`: `type <Name> =` followed by
-//!   one `\t| <Value>` line per member and a trailing `;`.
+//! - `TypeAlias_Lines(<Name>, <Values>) -> String`: `type <Name> =` followed
+//!   by one `\t| <Value>` line per member and a trailing `;`.
+//! - `Union_Lines(<Values>) -> String`: the multi-line union expression with
+//!   one `\t| <Value>` line per member; empty yields `never`.
 //! - `Field(<Name>, <Type>, <Readonly>) -> String`: one interface field,
 //!   prefixed with `readonly ` when set.
 //! - `Method(<Signature>, <Body>) -> String`: `<Signature> <Body>` when a body
@@ -96,16 +98,21 @@ pub fn TypeAlias(Name:&str, Value:&str) -> String {
 	format!("type {Name} = {Value};")
 }
 
-/// Renders a multi-line union alias with one `| <Value>` line per member.
-pub fn TypeAlias_Lines(Name:&str, Values:&[String]) -> String {
+/// Renders a multi-line union expression with one `| <Value>` line per member.
+pub fn Union_Lines(Values:&[String]) -> String {
 	if Values.is_empty() {
-		return format!("type {Name} = never;");
+		return "never".to_string();
 	}
 
 	let Body:Vec<String> =
 		Values.iter().map(|Value| format!("	| {Value}")).collect();
 
-	format!("type {Name} =\n{};", Body.join("\n"))
+	format!("\n{}", Body.join("\n"))
+}
+
+/// Renders a multi-line union alias with one `| <Value>` line per member.
+pub fn TypeAlias_Lines(Name:&str, Values:&[String]) -> String {
+	format!("type {Name} = {};", Union_Lines(Values))
 }
 
 /// Renders one interface field, prefixed with `readonly ` when set.

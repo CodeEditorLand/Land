@@ -23,6 +23,8 @@
 //! - `TS` owns structured TypeScript emitter nodes (`Interface`, `Field`,
 //!   `TypeAlias`, `Method`, `Function`, `Declare`, `Const`, `Object`, `Call`,
 //!   `Block`, `Document`, expressions and statements).
+//! - `Template` owns parameterised asset substitution (`Apply`, `Items`,
+//!   `Lines`).
 //! - `Text` owns text composition and source splicing (`Builder`, `Join`,
 //!   `Splice`, `Replace_Case_Insensitive`).
 //! - `Line` owns line-oriented output (`Join`, `End`, `Block`).
@@ -99,6 +101,8 @@ pub mod Provenance;
 pub mod Rust;
 
 pub mod TS;
+
+pub mod Template;
 
 pub mod Text;
 
