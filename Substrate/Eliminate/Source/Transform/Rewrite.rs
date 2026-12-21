@@ -752,6 +752,7 @@ fn Top(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 
 		let Block:Expr = syn::parse_quote!({
 			let Eliminated: #Type = #Init;
+
 			Eliminated
 		});
 

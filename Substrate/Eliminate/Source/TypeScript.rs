@@ -788,6 +788,7 @@ fn FreeBody(Body:&FunctionBody) -> Vec<String> {
 	impl<'a> Visit<'a> for Collector {
 		fn visit_identifier_reference(
 			&mut self,
+
 			Each:&IdentifierReference<'a>,
 		) {
 			let Name = Each.name.to_string();

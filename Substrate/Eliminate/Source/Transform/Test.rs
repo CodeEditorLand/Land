@@ -376,7 +376,9 @@ fn CloneKeptWhenBaseMutated() {
 /// A clone does not cross a shadow of its base.
 #[test]
 fn CloneKeptWhenShadowed() {
-	AssertUnchanged("fn f() { let X = A.clone(); let A = other; g(X); }");
+	AssertUnchanged(
+		"fn f() { let X = A.clone(); let A = other; use(A); use2(A); g(X); }",
+	);
 }
 
 /// A block-level `const` used once is inlined into its read.

@@ -129,6 +129,7 @@ pub fn Write_With(
 	Projection:&str,
 ) -> Result<usize, String> {
 	crate::Family::Write_With(
-		Store, Services, SCHEMA, Scanned, Skipped, Derivation, Projection, Write,
+		Store, Services, SCHEMA, Scanned, Skipped, Derivation, Projection,
+		Write,
 	)
 }
