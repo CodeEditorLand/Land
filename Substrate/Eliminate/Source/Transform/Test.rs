@@ -342,3 +342,32 @@ fn Idempotent() {
 
 	assert!(Second.is_none(), "second pass must be a no-op:\n{}", First);
 }
+
+/// A block-level `const` used once is inlined into its read.
+#[test]
+fn BlockConstInlined() {
+	AssertEliminates(
+		"fn f() { const N: usize = 5; g(N); }",
+		"fn f() { g({ let Eliminated: usize = 5; Eliminated }); }",
+	);
+}
+
+/// A field read is not moved into a loop: the loop may mutate its base.
+#[test]
+fn LoopFieldReadKept() {
+	AssertUnchanged(
+		r#"fn f() {
+			let X = A.b;
+			for item in &collection { process(item, X); }
+		}"#,
+	);
+}
+
+/// A literal read inside a loop is still inlined.
+#[test]
+fn LoopLiteralInlined() {
+	AssertEliminates(
+		"fn f() { let X = 5; for item in &collection { process(item, X); } }",
+		"fn f() { for item in &collection { process(item, 5); } }",
+	);
+}

@@ -933,6 +933,10 @@ fn Safe(E:&Expression) -> bool {
 			| Expression::TSAsExpression(_)
 			| Expression::TSNonNullExpression(_)
 			| Expression::TSSatisfiesExpression(_)
+			| Expression::TaggedTemplateExpression(_)
+			| Expression::ClassExpression(_)
+			| Expression::JSXElement(_)
+			| Expression::JSXFragment(_)
 	)
 }
 
@@ -1410,5 +1414,32 @@ mod Tests {
 		let Out = Run(Source).expect("inlined");
 
 		assert!(Out.contains("({ A: 1 }).A"), "got: {Out}");
+	}
+
+	/// A tagged template used once is inlined into the next statement.
+	#[test]
+	fn TaggedTemplateInlined() {
+		let Source = "const Value = tag`x`;\nexport const Out = Value;\n";
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(Out.contains("export const Out = tag`x`;"), "got: {Out}");
+	}
+
+	/// A JSX element used once is inlined in a `.tsx` file.
+	#[test]
+	fn JsxInlined() {
+		let Source = "const Element = <div />;\nexport const View = Element;\n";
+
+		let Out = crate::TypeScript::Fn(
+			Source,
+			"Test.tsx",
+			&crate::Options::Struct::Default(),
+		)
+		.expect("transform")
+		.0
+		.expect("inlined");
+
+		assert!(Out.contains("export const View = <div />;"), "got: {Out}");
 	}
 }

@@ -7,8 +7,8 @@
 //! - `Fn(Block:&Block, Options:&Options::Struct) -> Vec<Struct>`: every
 //!   eligible binding in `Block`, in statement order.
 //! - `MUST` accept a binding only when `Safe::Fn` passes, `Count::Fn` reports
-//!   exactly one read, a loop read has a pure initialiser, a closure read has a
-//!   literal or bare-path initialiser, a non-movable initialiser
+//!   exactly one read, a loop read has a literal initialiser, a closure read
+//!   has a literal or bare-path initialiser, a non-movable initialiser
 //!   (`Safe::Movable`) sits in the statement immediately after the binding,
 //!   `Live::Fn` and `Live::AtUse` pass, and `Find::Fn` plus `Splice::Fn` accept
 //!   the read (mechanism: `continue` guards).
@@ -68,7 +68,8 @@ pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
 		let (RefCount, InClosure, InLoop) =
 			Count::Fn(&Candidate.Identifier, StmtsAfter);
 
-		let LoopUnsafe = InLoop && !Pure;
+		let LoopUnsafe =
+			InLoop && !matches!(&Candidate.Initializer, syn::Expr::Lit(_));
 
 		let ClosureUnsafe = InClosure
 			&& !matches!(

@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Struct`: one `let` binding that passed the structural filter: its
-//!   `Identifier` name, the `StmtIndex` of its `Stmt::Local` in the block, a
-//!   cloned `Initializer` and an optional `Type` annotation.
+//! - `Struct`: one value binding (`let` or block `const`) that passed the
+//!   structural filter: its `Identifier` name, the `StmtIndex` of its statement
+//!   in the block, a cloned `Initializer` and an optional `Type` annotation.
 //! - `MUST` hold a plain identifier name (optionally wrapped in a `Pat::Type`
 //!   annotation), an index inside the block and an owned clone of the
 //!   initialiser (mechanism: `Collect::Fn` builds the value only for a

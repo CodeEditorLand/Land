@@ -3,12 +3,13 @@
 //! ## Contract
 //!
 //! - `Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct>`: return
-//!   every `let` binding in `Block` that is structurally eligible, in statement
-//!   order.
+//!   every value binding in `Block` that is structurally eligible, in statement
+//!   order: a `let` or a block-level `const`.
 //! - `MUST` accept only a `Stmt::Local` with an initialiser, a plain
 //!   `Pat::Ident` (or a `Pat::Type` wrapping one) without `by_ref`,
 //!   `mutability` or `subpat`, no diverging `else`, and at least one statement
-//!   after it (mechanism: `match`, `filter`, `filter_map`).
+//!   after it, or a `Stmt::Item(Item::Const)` without generics and with an
+//!   expression and a type (mechanism: `match`, `filter`, `filter_map`).
 //! - `MUST` carry a binding's type annotation into `Candidate::Struct::Type` so
 //!   the inliner can wrap the replacement (mechanism: `Pat::Type` match).
 //! - `MUST` skip an attributed binding unless `InlineComments` is set
@@ -39,71 +40,100 @@ pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
 		// A candidate needs at least one statement after it.
 		.filter(|(Index, _)| *Index + 1 < Length)
 		.filter_map(|(Index, Statement)| {
-			let Stmt::Local(Local) = Statement else {
-				return None;
-			};
+			let (Identifier, Initializer, Type) = match Statement {
+				Stmt::Local(Local) => {
+					// Skip an attributed let unless the caller opted in.
+					match !InlineComments && !Local.attrs.is_empty() {
+						true => return None,
 
-			// Skip an attributed let unless the caller opted in.
-			match !InlineComments && !Local.attrs.is_empty() {
-				true => return None,
+						false => {},
+					}
 
-				false => {},
-			}
+					// It must have an initialiser.
+					let Initializer = match &Local.init {
+						Some(Initializer) => Initializer,
 
-			// It must have an initialiser.
-			let Initializer = match &Local.init {
-				Some(Initializer) => Initializer,
+						None => return None,
+					};
 
-				None => return None,
-			};
+					// A diverging pattern is never inlined.
+					match Initializer.diverge.is_some() {
+						true => return None,
 
-			// A diverging pattern is never inlined.
-			match Initializer.diverge.is_some() {
-				true => return None,
+						false => {},
+					}
 
-				false => {},
-			}
+					// The pattern must be a plain identifier, optionally
+					// wrapped in a type annotation; the annotation is carried
+					// to the use site.
+					let (Pattern, Type) = match &Local.pat {
+						Pat::Ident(Identifier) => (Identifier, None),
 
-			// The pattern must be a plain identifier, optionally wrapped in a
-			// type annotation; the annotation is carried to the use site.
-			let (Pattern, Type) = match &Local.pat {
-				Pat::Ident(Identifier) => (Identifier, None),
+						Pat::Type(Typed) => {
+							match &*Typed.pat {
+								Pat::Ident(Identifier) => {
+									(Identifier, Some((*Typed.ty).clone()))
+								},
 
-				Pat::Type(Typed) => {
-					match &*Typed.pat {
-						Pat::Ident(Identifier) => {
-							(Identifier, Some((*Typed.ty).clone()))
+								_ => return None,
+							}
 						},
 
 						_ => return None,
+					};
+
+					let Qualified = Pattern.by_ref.is_some()
+						|| Pattern.mutability.is_some()
+						|| Pattern.subpat.is_some();
+
+					match Qualified {
+						true => return None,
+
+						false => {},
 					}
+
+					// The typed replacement's own binding is synthetic;
+					// inlining it again would recurse.
+					match Pattern.ident == "Eliminated" {
+						true => return None,
+
+						false => {},
+					}
+
+					(Pattern.ident.to_string(), *Initializer.expr.clone(), Type)
+				},
+
+				// A block-level `const` is a value binding like a `let`: its
+				// single read receives the constant expression, its type kept.
+				Stmt::Item(syn::Item::Const(Item)) => {
+					match !InlineComments && !Item.attrs.is_empty() {
+						true => return None,
+
+						false => {},
+					}
+
+					match !Item.generics.params.is_empty()
+						|| Item.ident == "Eliminated"
+					{
+						true => return None,
+
+						false => {},
+					}
+
+					(
+						Item.ident.to_string(),
+						(*Item.expr).clone(),
+						Some((*Item.ty).clone()),
+					)
 				},
 
 				_ => return None,
 			};
 
-			let Qualified = Pattern.by_ref.is_some()
-				|| Pattern.mutability.is_some()
-				|| Pattern.subpat.is_some();
-
-			match Qualified {
-				true => return None,
-
-				false => {},
-			}
-
-			// The typed replacement's own binding is synthetic; inlining it
-			// again would recurse.
-			match Pattern.ident == "Eliminated" {
-				true => return None,
-
-				false => {},
-			}
-
 			Some(Candidate::Struct {
-				Identifier:Pattern.ident.to_string(),
+				Identifier,
 
-				Initializer:*Initializer.expr.clone(),
+				Initializer,
 
 				StmtIndex:Index,
 
@@ -167,6 +197,18 @@ mod Tests {
 		let Candidates = CollectFrom("fn f() { let (A, B) = pair; f(A); }");
 
 		assert!(Candidates.is_empty());
+	}
+
+	/// A block-level `const` is a candidate and carries its type.
+	#[test]
+	fn BlockConstIsCandidate() {
+		let Candidates = CollectFrom("fn f() { const N: usize = 5; g(N); }");
+
+		assert_eq!(Candidates.len(), 1);
+
+		assert_eq!(Candidates[0].Identifier, "N");
+
+		assert!(Candidates[0].Type.is_some());
 	}
 
 	/// A binding without an initialiser is not a candidate.
