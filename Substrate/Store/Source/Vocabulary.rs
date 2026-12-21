@@ -448,6 +448,14 @@ pub mod Marker {
 ///
 /// Used by: Mountain (`Binary::IPC::InvokeCommand`), Rest (the Boot and
 /// Enablement TS programs under `Rewrite/Program`).
+///
+/// Wire ownership: every constant whose value is a Wind <-> Mountain channel
+/// wire mirrors `Common::IPC::Channel` (`Element/Common/Configuration/Source/
+/// IPC/Channel.rs`), which owns the channel strings that `Codegen Sync`
+/// mirrors to Wind's TypeScript registry. `Common` depends on `Store`, so
+/// `Store` cannot import `Channel`; a constant here that names a channel MUST
+/// hold the same value, guarded by `Common::Test::IPCVocabulary`
+/// (`Element/Common/Test/IPCVocabulary.rs`).
 pub mod IPC {
 	/// The Tauri command the renderer invokes to reach Mountain's IPC.
 	///

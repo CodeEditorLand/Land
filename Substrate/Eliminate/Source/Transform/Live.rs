@@ -22,8 +22,9 @@
 //!
 //! - Tracks bare paths and macro token names only; a qualified path (`a::b`) is
 //!   not tracked.
-//! - Treats a reference (`&x`) and a method receiver as borrows, not moves, and
-//!   skips arithmetic operands in `AtUse` and `CollidesBefore`.
+//! - Treats a bare reference (`&x`) and a `BorrowMethod` receiver as borrows,
+//!   not moves; a call argument inside either is still a move. Skips arithmetic
+//!   operands in `AtUse` and `CollidesBefore`.
 //! - Is conservative: keeping a safe binding is preferred to inlining one whose
 //!   free variable has been moved.
 //!
@@ -418,8 +419,15 @@ impl<'ast> Visit<'ast> for MoveDetector<'ast> {
 		}
 	}
 
-	// `&Target` and `&mut Target` borrow rather than move.
-	fn visit_expr_reference(&mut self, _Node:&'ast syn::ExprReference) {}
+	// `&Target` and `&mut Target` borrow rather than move, but a call argument
+	// inside the borrow (`&f(Target)`) still moves the target.
+	fn visit_expr_reference(&mut self, Node:&'ast syn::ExprReference) {
+		match self.Found {
+			true => {},
+
+			false => self.Borrowed(&Node.expr),
+		}
+	}
 
 	// Arithmetic operands read or borrow; with `SkipOperators` they do not
 	// count as moves.
@@ -452,17 +460,91 @@ impl<'ast> Visit<'ast> for MoveDetector<'ast> {
 		}
 	}
 
-	// A method receiver is a borrow in almost every case, so the receiver is
-	// skipped; the arguments are still visited by the default walk.
+	// A borrow-only method receiver is borrowed; any other receiver (a
+	// consuming or mutating method) is visited so a move is seen. Arguments
+	// are always evaluated and may move the target (`B.send(A).unwrap()`).
 	fn visit_expr_method_call(&mut self, Node:&'ast syn::ExprMethodCall) {
 		match self.Found {
 			true => {},
 
 			false => {
+				match super::Splice::BorrowMethod(&Node.method.to_string()) {
+					true => self.Borrowed(&Node.receiver),
+
+					false => self.visit_expr(&Node.receiver),
+				}
+
 				for Argument in &Node.args {
 					self.visit_expr(Argument);
 				}
 			},
+		}
+	}
+}
+
+impl<'ast> MoveDetector<'ast> {
+	/// Visit a borrowed operand: a bare path, field or index chain borrows its
+	/// base, while a call or method call inside it is still evaluated and its
+	/// arguments may move the target.
+	fn Borrowed(&mut self, E:&'ast Expr) {
+		match self.Found {
+			true => return,
+
+			false => {},
+		}
+
+		match E {
+			Expr::Path(_) => {},
+
+			Expr::Field(Field) => self.Borrowed(&Field.base),
+
+			Expr::Index(Index) => {
+				self.Borrowed(&Index.expr);
+
+				self.visit_expr(&Index.index);
+			},
+
+			Expr::Paren(Inner) => self.Borrowed(&Inner.expr),
+
+			Expr::MethodCall(Call) => {
+				match super::Splice::BorrowMethod(&Call.method.to_string()) {
+					true => self.Borrowed(&Call.receiver),
+
+					false => self.visit_expr(&Call.receiver),
+				}
+
+				for Argument in &Call.args {
+					self.visit_expr(Argument);
+				}
+			},
+
+			Expr::Call(Call) => {
+				match &*Call.func {
+					Expr::Path(_) => {},
+
+					Other => self.visit_expr(Other),
+				}
+
+				for Argument in &Call.args {
+					self.visit_expr(Argument);
+				}
+			},
+
+			Expr::Try(Try) => self.Borrowed(&Try.expr),
+
+			Expr::Await(Await) => self.Borrowed(&Await.base),
+
+			Expr::Unary(Unary) => {
+				match Unary.op {
+					syn::UnOp::Deref(_) => self.Borrowed(&Unary.expr),
+
+					_ => self.visit_expr(E),
+				}
+			},
+
+			Expr::Reference(Reference) => self.Borrowed(&Reference.expr),
+
+			_ => self.visit_expr(E),
 		}
 	}
 }

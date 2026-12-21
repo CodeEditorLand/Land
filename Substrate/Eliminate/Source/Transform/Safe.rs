@@ -15,8 +15,8 @@
 //! - `Crossable(E:&Expr) -> bool`: whether the expression is a pure read, a
 //!   chain of allowlisted pure method calls on one, or a literal
 //!   array/tuple/struct of them; `Quiet(E, Stmts) -> bool`: whether the
-//!   statements neither write nor shadow a free name of the expression
-//!   (mechanism: `QuietCheck`, `FreeNames`, `Mentions`).
+//!   statements neither write, shadow nor call a non-borrow method on a free
+//!   name of the expression (mechanism: `QuietCheck`, `FreeNames`, `Mentions`).
 //! - `MUST` count every expression node the visitor reaches (mechanism:
 //!   `NodeCounter`).
 //! - `MUST` treat an `unsafe` block anywhere in the tree as unsafe (mechanism:
@@ -291,7 +291,7 @@ impl<'ast> Visit<'ast> for QuietCheck<'_> {
 
 	fn visit_expr_method_call(&mut self, Node:&'ast syn::ExprMethodCall) {
 		match Mentions(&Node.receiver, self.Names)
-			&& !super::Splice::PureMethod(&Node.method.to_string())
+			&& !super::Splice::BorrowMethod(&Node.method.to_string())
 		{
 			true => {
 				self.Quiet = false;

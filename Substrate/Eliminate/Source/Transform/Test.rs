@@ -367,6 +367,30 @@ fn FieldKeptWhenBaseMutated() {
 	AssertUnchanged("fn f() { let X = A.b; A.b = 2; g(X); }");
 }
 
+/// A clone does not cross a move of its base into a call argument, even when
+/// the call is the receiver of another method call.
+#[test]
+fn CloneKeptWhenBaseMovedThroughReceiver() {
+	AssertUnchanged(
+		"fn f() { let X = A.b.clone(); B.send(A).unwrap(); dev_log!(\"{}\", X); }",
+	);
+}
+
+/// A clone does not cross a mutating method call on its base.
+#[test]
+fn CloneKeptWhenBaseMutated() {
+	AssertUnchanged("fn f() { let X = A.clone(); A.push(1); g(X); }");
+}
+
+/// A clone crosses a borrow-only method call on its base.
+#[test]
+fn CloneCrossesBorrowMethodOnBase() {
+	AssertEliminates(
+		"fn f() { let X = A.clone(); let n = A.len(); g(X, n); }",
+		"fn f() { let n = A.len(); g(A.clone(), n); }",
+	);
+}
+
 /// A clone crosses an effectful statement that does not touch its base.
 #[test]
 fn CloneCrossesEffectfulStatement() {
@@ -376,10 +400,10 @@ fn CloneCrossesEffectfulStatement() {
 	);
 }
 
-/// A clone does not cross a mutating method call on its base.
+/// A clone does not cross a consuming method call on its base.
 #[test]
-fn CloneKeptWhenBaseMutated() {
-	AssertUnchanged("fn f() { let X = A.clone(); A.push(1); g(X); }");
+fn CloneKeptWhenBaseConsumed() {
+	AssertUnchanged("fn f() { let X = A.clone(); let _ = A.unwrap(); g(X); }");
 }
 
 /// A clone does not cross a shadow of its base.
