@@ -2339,10 +2339,11 @@ pub fn Write_Diagnostics(
 
 	Rows:&[Diagnostic],
 ) -> Result<usize, String> {
-	// Encode before the transaction opens, then write through `Family::Txn_Write`:
-	// `Check::Run` is a reducer arm of `Cascade::Run`, so this runs inside the
-	// cascade's transaction and must reuse the held handle instead of opening a
-	// second `Database` on the same file in the same process.
+	// Encode before the transaction opens, then write through
+	// `Family::Txn_Write`: `Check::Run` is a reducer arm of `Cascade::Run`, so
+	// this runs inside the cascade's transaction and must reuse the held handle
+	// instead of opening a second `Database` on the same file in the same
+	// process.
 	let Encoded:Vec<(String, Vec<u8>)> = Rows
 		.iter()
 		.map(|Each| {

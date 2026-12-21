@@ -804,20 +804,22 @@ fn Defaults(Arguments:&[String]) {
 	// against the Env table, so derive the table from the files and write it
 	// when the store's rows no longer match.
 	match Tabular::Address::Root(Path) {
-		Ok(Root) => match crate::Env::Derive(&Root) {
-			Ok(Rows) => {
-				let Current = crate::Env::Read(Path).unwrap_or_default();
+		Ok(Root) => {
+			match crate::Env::Derive(&Root) {
+				Ok(Rows) => {
+					let Current = crate::Env::Read(Path).unwrap_or_default();
 
-				if Rows != Current {
-					match crate::Env::Write(Path, &Rows) {
-						Ok(Count) => println!("seed	Env	{Count} row(s)"),
+					if Rows != Current {
+						match crate::Env::Write(Path, &Rows) {
+							Ok(Count) => println!("seed	Env	{Count} row(s)"),
 
-						Err(Why) => eprintln!("seed	Env	refused: {Why}"),
+							Err(Why) => eprintln!("seed	Env	refused: {Why}"),
+						}
 					}
-				}
-			},
+				},
 
-			Err(Why) => eprintln!("seed	Env	refused: {Why}"),
+				Err(Why) => eprintln!("seed	Env	refused: {Why}"),
+			}
 		},
 
 		Err(Why) => eprintln!("seed	Env	refused: {Why}"),
@@ -826,10 +828,7 @@ fn Defaults(Arguments:&[String]) {
 	// Host adapters and their placement entries are read by the Mountain
 	// build script and by Maintain's TauriConfigOverride; seed both tables
 	// when empty so the store carries the same facts the build resolves.
-	if crate::Host::Read(Path)
-		.map(|Rows| Rows.is_empty())
-		.unwrap_or(false)
-	{
+	if crate::Host::Read(Path).map(|Rows| Rows.is_empty()).unwrap_or(false) {
 		match crate::Host::Write(Path, &crate::Host::Defaults()) {
 			Ok(Count) => println!("seed	Host	{Count} row(s)"),
 
@@ -841,8 +840,7 @@ fn Defaults(Arguments:&[String]) {
 		.map(|Rows| Rows.is_empty())
 		.unwrap_or(false)
 	{
-		match crate::Host::Entry::Write(Path, &crate::Host::Entry::Defaults())
-		{
+		match crate::Host::Entry::Write(Path, &crate::Host::Entry::Defaults()) {
 			Ok(Count) => println!("seed	Host_Entry	{Count} row(s)"),
 
 			Err(Why) => eprintln!("seed	Host_Entry	refused: {Why}"),
