@@ -216,6 +216,10 @@ pub const None_Reference:&[(&str, &str)] = &[
 	("Need", "store-internal; derived from claims"),
 	("Position", "store-internal; derived from Family::All"),
 	("Reference", "store-internal; this family itself"),
+	(
+		"Key",
+		"store-internal; key inventory derived from the store's own families",
+	),
 	("Round", "store-internal; loop fixed-point round"),
 	("Selection", "store-internal; derived from Composition"),
 	(

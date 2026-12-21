@@ -762,11 +762,66 @@ fn Defaults(Arguments:&[String]) {
 
 	Seed!(Terminal);
 
+	Seed!(Reference);
+
 	Seed!(Connection);
 
 	Seed!(Placement);
 
 	Seed!(Port);
+
+	// Procedure ports derive their own lifecycle machines; merge any missing
+	// transition rows into Machine so `Every_Port_Has_A_Lifecycle` sees them.
+	{
+		let mut Machines = crate::Machine::Read(Path).unwrap_or_default();
+
+		let mut Added = 0usize;
+
+		for Each in crate::Port::Read(Path).unwrap_or_default() {
+			for Row in crate::Port::Lifecycle(&Each) {
+				if Machines.iter().any(|Known| Known.Key() == Row.Key()) {
+					continue;
+				}
+
+				Machines.push(Row);
+
+				Added += 1;
+			}
+		}
+
+		if Added > 0 {
+			match crate::Machine::Write(Path, &Machines) {
+				Ok(_) => {
+					println!("seed	Machine	{Added} port lifecycle row(s)")
+				},
+
+				Err(Why) => eprintln!("seed	Machine	refused: {Why}"),
+			}
+		}
+	}
+
+	// `.env.Land*` declarations: `Env::Undeclared` compares the source's reads
+	// against the Env table, so derive the table from the files and write it
+	// when the store's rows no longer match.
+	match Tabular::Address::Root(Path) {
+		Ok(Root) => match crate::Env::Derive(&Root) {
+			Ok(Rows) => {
+				let Current = crate::Env::Read(Path).unwrap_or_default();
+
+				if Rows != Current {
+					match crate::Env::Write(Path, &Rows) {
+						Ok(Count) => println!("seed	Env	{Count} row(s)"),
+
+						Err(Why) => eprintln!("seed	Env	refused: {Why}"),
+					}
+				}
+			},
+
+			Err(Why) => eprintln!("seed	Env	refused: {Why}"),
+		},
+
+		Err(Why) => eprintln!("seed	Env	refused: {Why}"),
+	}
 
 	// Host adapters and their placement entries are read by the Mountain
 	// build script and by Maintain's TauriConfigOverride; seed both tables
@@ -795,6 +850,8 @@ fn Defaults(Arguments:&[String]) {
 	}
 
 	let _ = crate::Reducer::Run(Path, "Key::Collect");
+
+	let _ = crate::Reducer::Run(Path, "Position::Derive");
 
 	println!("defaults	seeded");
 }
@@ -1930,7 +1987,17 @@ fn Machine(Arguments:&[String]) {
 		Usage();
 	}
 
-	let Rows = crate::Machine::Defaults();
+	let mut Rows = crate::Machine::Defaults();
+
+	for Each in crate::Port::Defaults() {
+		for Row in crate::Port::Lifecycle(&Each) {
+			if Rows.iter().any(|Known| Known.Key() == Row.Key()) {
+				continue;
+			}
+
+			Rows.push(Row);
+		}
+	}
 
 	match crate::Machine::Write(std::path::Path::new(&Arguments[1]), &Rows) {
 		Ok(Count) => println!("machine\t{Count} transition(s) written"),
