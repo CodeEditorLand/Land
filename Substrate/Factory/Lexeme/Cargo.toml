@@ -1,10 +1,18 @@
-[lints]
-workspace = true
+# Lexeme - the in-memory proc-macro face of Factory.
 
 [package]
+authors.workspace = true
+description = "Lexeme 🔤 - The in-memory proc-macro face of Factory."
+edition.workspace = true
+license.workspace = true
 name = "Lexeme"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Lexeme"
@@ -12,8 +20,11 @@ path = "Source/Library.rs"
 proc-macro = true
 
 [dependencies]
+# --- Workspace crates ---
 Factory = { workspace = true }
 Lexical = { workspace = true }
+
+# --- External crates ---
 proc-macro2 = { workspace = true }
 quote = { workspace = true }
 syn = { workspace = true, features = ["parsing"] }

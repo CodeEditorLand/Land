@@ -1,34 +1,45 @@
-[lints]
-workspace = true
-
-[package]
-name = "Syntactic"
-version = "0.0.1"
-edition = "2021"
-
+# Syntactic - one source file, one summary.
+#
 # The one place a source file becomes a tree. Two backends, one summary:
 # OXC for TypeScript (the parser Rest already uses) and syn for Rust (the language
 # no Element could parse before).
-[dependencies]
-Lexeme = { workspace = true }
 
-serde = { workspace = true, features = ["derive"] }
-syn = { workspace = true, features = ["full", "parsing"] }
-oxc_allocator = { workspace = true }
-oxc_ast = { workspace = true }
-oxc_parser = { workspace = true }
-oxc_span = { workspace = true }
+[package]
+authors.workspace = true
+description = "Syntactic 🌳 - One source file, one summary: OXC for TypeScript and syn for Rust."
+edition.workspace = true
+license.workspace = true
+name = "Syntactic"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
 
-[dev-dependencies]
-serde_json = { workspace = true }
+[lints]
+workspace = true
 
 [lib]
 name = "Syntactic"
 path = "Source/Library.rs"
 
-# `Test/` is not a directory Cargo discovers on its own - only `tests/` is - so the
-# target is named here. Without this, `cargo test -p Syntactic` reports "0 passed",
-# which reads as success and is not.
+[dependencies]
+# --- Workspace crates ---
+Lexeme = { workspace = true }
+
+# --- External crates ---
+oxc_allocator = { workspace = true }
+oxc_ast = { workspace = true }
+oxc_parser = { workspace = true }
+oxc_span = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+syn = { workspace = true, features = ["full", "parsing"] }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
+# Without this, `cargo test -p Syntactic` reports "0 passed", which reads as success
+# and is not.
 [[test]]
 name = "Library"
 path = "Test/Library.rs"

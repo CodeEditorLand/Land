@@ -1,38 +1,50 @@
+# =============================================================================
+# Land workspace root.
+#
+# Every manifest under Element/, Substrate/ and Container/ follows one layout:
+#   [package] -> [package.metadata.docs.rs] -> [lints] -> [lib] -> [[bin]] ->
+#   [features] -> [dependencies] -> [build-dependencies] -> [dev-dependencies] ->
+#   [target.*.dependencies] -> [[test]]
+# Keys are alphabetical inside each table; workspace crates precede external
+# crates in every dependency table. Shared package fields are inherited from
+# [workspace.package] below.
+# =============================================================================
+
 [workspace]
 exclude = [
-	"Dependency/Microsoft/Dependency/Editor/cli",
-	"Dependency/Microsoft/Dependency/Editor/build/win32",
-	"Dependency/Tauri",
 	"Dependency/Development/Dependency/napi-rs",
-	"Dependency/Development/Dependency/tsrs",
+	"Dependency/Development/Dependency/node",
 	"Dependency/Development/Dependency/rowan",
 	"Dependency/Development/Dependency/rust-analyzer",
-	"Dependency/Development/Dependency/node",
+	"Dependency/Development/Dependency/tsrs",
+	"Dependency/Microsoft/Dependency/Editor/build/win32",
+	"Dependency/Microsoft/Dependency/Editor/cli",
+	"Dependency/Tauri",
 ]
 members = [
-	"Substrate/Syntactic",
-	"Substrate/Store",
-	"Substrate/Tabular",
-	"Substrate/Projective",
-	"Substrate/Operational",
-	"Substrate/Spatial",
+	"Substrate/Composite",
 	"Substrate/Compositional",
-	"Substrate/Reactive",
-	"Substrate/Fact",
-	"Substrate/Constructive",
-	"Substrate/Rail",
+	"Substrate/Connective",
 	"Substrate/Console",
-	"Substrate/Lexical",
+	"Substrate/Constructive",
+	"Substrate/Eliminate",
+	"Substrate/Evidential",
+	"Substrate/Fact",
 	"Substrate/Factory",
 	"Substrate/Factory/Lexeme",
-	"Substrate/Evidential",
-	"Substrate/Pulse",
-	"Substrate/Connective",
-	"Substrate/Composite",
-	"Substrate/Eliminate",
-	"Substrate/Kernel",
 	"Substrate/Hosted",
 	"Substrate/Identity",
+	"Substrate/Kernel",
+	"Substrate/Lexical",
+	"Substrate/Operational",
+	"Substrate/Projective",
+	"Substrate/Pulse",
+	"Substrate/Rail",
+	"Substrate/Reactive",
+	"Substrate/Spatial",
+	"Substrate/Store",
+	"Substrate/Syntactic",
+	"Substrate/Tabular",
 
 	"Element/Air",
 	"Element/Cache",
@@ -40,25 +52,25 @@ members = [
 	"Element/Echo",
 	"Element/Grove",
 	"Element/Maintain",
-	"Element/Maintain/Intake",
 	"Element/Maintain/Grammar",
+	"Element/Maintain/Intake",
 	"Element/Mist",
 	"Element/Mountain",
 	"Element/Mountain/Lower",
 	"Element/Rest",
 	"Element/SideCar",
+	"Element/Vine",
 	"Element/Water",
-	"Element/Water/Core",
 	"Element/Water/Addon",
 	"Element/Water/Compile",
+	"Element/Water/Core",
 	"Element/Water/Coverage",
-	"Element/Water/Events",
-	"Element/Water/Example/Record",
-	"Element/Water/Example/Passthrough",
-	"Element/Water/Extension",
-	"Element/Water/Script",
 	"Element/Water/Emit",
 	"Element/Water/Environment",
+	"Element/Water/Events",
+	"Element/Water/Example/Passthrough",
+	"Element/Water/Example/Record",
+	"Element/Water/Extension",
 	"Element/Water/Flow",
 	"Element/Water/Harness",
 	"Element/Water/Map",
@@ -67,10 +79,10 @@ members = [
 	"Element/Water/Policy",
 	"Element/Water/Reverse",
 	"Element/Water/Schema",
+	"Element/Water/Script",
 	"Element/Water/Shock",
 	"Element/Water/Surface",
 	"Element/Water/Typecheck",
-	"Element/Vine",
 ]
 resolver = "3"
 
@@ -91,60 +103,60 @@ Air = { path = "Element/Air" }
 Cache = { path = "Element/Cache" }
 Common = { path = "Element/Common" }
 Compile = { path = "Element/Water/Compile" }
-Events = { path = "Element/Water/Events" }
-Script = { path = "Element/Water/Script" }
-Water = { path = "Element/Water" }
 Core = { path = "Element/Water/Core" }
 Coverage = { path = "Element/Water/Coverage" }
+Echo = { path = "Element/Echo" }
 Emit = { path = "Element/Water/Emit" }
 Environment = { path = "Element/Water/Environment" }
+Events = { path = "Element/Water/Events" }
 Flow = { path = "Element/Water/Flow" }
+Grammar = { path = "Element/Maintain/Grammar" }
+Grove = { path = "Element/Grove" }
 Harness = { path = "Element/Water/Harness" }
+Intake = { path = "Element/Maintain/Intake" }
+Lower = { path = "Element/Mountain/Lower" }
+Maintain = { path = "Element/Maintain" }
 Map = { path = "Element/Water/Map" }
+Mist = { path = "Element/Mist" }
+Mountain = { path = "Element/Mountain" }
 Node = { path = "Element/Water/Node" }
 Parity = { path = "Element/Water/Parity" }
 Policy = { path = "Element/Water/Policy" }
+Rest = { path = "Element/Rest" }
 Reverse = { path = "Element/Water/Reverse" }
 Schema = { path = "Element/Water/Schema" }
+Script = { path = "Element/Water/Script" }
 Shock = { path = "Element/Water/Shock" }
+SideCar = { path = "Element/SideCar" }
 Surface = { path = "Element/Water/Surface" }
 Typecheck = { path = "Element/Water/Typecheck" }
-Echo = { path = "Element/Echo" }
-Grove = { path = "Element/Grove" }
-Lower = { path = "Element/Mountain/Lower" }
-Maintain = { path = "Element/Maintain" }
-Intake = { path = "Element/Maintain/Intake" }
-Grammar = { path = "Element/Maintain/Grammar" }
-Mist = { path = "Element/Mist" }
-Mountain = { path = "Element/Mountain" }
-Rest = { path = "Element/Rest" }
-SideCar = { path = "Element/SideCar" }
 Vine = { path = "Element/Vine" }
+Water = { path = "Element/Water" }
 
 # --- Shared crates -----------------------------------------------------------
+Composite = { path = "Substrate/Composite" }
+Compositional = { path = "Substrate/Compositional" }
 Connective = { path = "Substrate/Connective" }
+Console = { path = "Substrate/Console" }
 Constructive = { path = "Substrate/Constructive" }
-Pulse = { path = "Substrate/Pulse" }
+Eliminate = { path = "Substrate/Eliminate" }
+Evidential = { path = "Substrate/Evidential" }
 Fact = { path = "Substrate/Fact" }
 Factory = { path = "Substrate/Factory" }
-Lexeme = { path = "Substrate/Factory/Lexeme" }
-Kernel = { path = "Substrate/Kernel" }
 Hosted = { path = "Substrate/Hosted" }
 Identity = { path = "Substrate/Identity" }
-Rail = { path = "Substrate/Rail" }
+Kernel = { path = "Substrate/Kernel" }
+Lexeme = { path = "Substrate/Factory/Lexeme" }
 Lexical = { path = "Substrate/Lexical" }
-Composite = { path = "Substrate/Composite" }
-Evidential = { path = "Substrate/Evidential" }
-Console = { path = "Substrate/Console" }
-Store = { path = "Substrate/Store" }
-Tabular = { path = "Substrate/Tabular" }
-Projective = { path = "Substrate/Projective" }
 Operational = { path = "Substrate/Operational" }
-Spatial = { path = "Substrate/Spatial" }
-Compositional = { path = "Substrate/Compositional" }
+Projective = { path = "Substrate/Projective" }
+Pulse = { path = "Substrate/Pulse" }
+Rail = { path = "Substrate/Rail" }
 Reactive = { path = "Substrate/Reactive" }
+Spatial = { path = "Substrate/Spatial" }
+Store = { path = "Substrate/Store" }
 Syntactic = { path = "Substrate/Syntactic" }
-Eliminate = { path = "Substrate/Eliminate" }
+Tabular = { path = "Substrate/Tabular" }
 
 # --- Desktop shell (Tauri) ---------------------------------------------------
 tauri = { version = "=2.13.1", features = [
@@ -276,8 +288,14 @@ bbtree = { path = "Dependency/Development/Dependency/bbtree/bbtree", features = 
 keyring = { version = "4.2.0" }
 keyring-core = { version = "1.1.0" }
 moka = { version = "0.12.16", features = ["sync"] }
+napi = { path = "Dependency/Development/Dependency/napi-rs/crates/napi", features = [
+	"compat-mode"
+] }
+napi-build = { path = "Dependency/Development/Dependency/napi-rs/crates/build" }
+napi-derive = { path = "Dependency/Development/Dependency/napi-rs/crates/macro", default-features = false, features = [
+	"compat-mode"
+] }
 redb = { version = "=5.0.1" }
-
 tsrs_ast = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_ast" }
 tsrs_contentmapper = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_contentmapper" }
 tsrs_core = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_core" }
@@ -285,14 +303,6 @@ tsrs_diagnostics = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_
 tsrs_execute = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_execute" }
 tsrs_scanner = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_scanner" }
 tsrs_vfs = { path = "Dependency/Development/Dependency/tsrs/crates/tsrs_vfs" }
-
-napi = { path = "Dependency/Development/Dependency/napi-rs/crates/napi", features = [
-	"compat-mode"
-] }
-napi-derive = { path = "Dependency/Development/Dependency/napi-rs/crates/macro", default-features = false, features = [
-	"compat-mode"
-] }
-napi-build = { path = "Dependency/Development/Dependency/napi-rs/crates/build" }
 
 # --- Rust source trees -------------------------------------------------------
 # Lossless syntax trees: rowan and the rust-analyzer grammar built on it.
@@ -327,10 +337,10 @@ regex = { version = "1.13.2" }
 
 # --- Parsing and code generation ---------------------------------------------
 prettyplease = { version = "0.3.0" }
-semver = { version = "1.0.28" }
 proc-macro2 = { version = "1.0.107", features = ["span-locations"] }
 proc_use = { version = "0.2.1" }
 quote = { version = "1.0.47" }
+semver = { version = "1.0.28" }
 syn = { version = "3.0.10", features = [
 	"full",
 	"visit",
@@ -394,13 +404,13 @@ missing_lints_inheritance = "allow"
 unused_dependencies = "allow"
 
 [workspace.package]
-authors = ["Source 🖋️ Open 👐🏻 <Source/Open@Editor.Land>"]
+authors = ["Source 🖋️ Open 👐🏻 <Source/Open@Editor.Land>"]
 edition = "2024"
 license = "CC0-1.0"
-license-file = "LICENSE"
 publish = false
 repository = "https://github.com/Editor-Land/Land"
 rust-version = "1.85"
+version = "0.1.0"
 
 [profile.release]
 # Performance + size - these compose well; documented effects below.
@@ -500,7 +510,7 @@ tauri-plugin-localhost = { version = "=2.4.0", path = "Dependency/Tauri/Dependen
 tauri-plugin-log = { version = "=2.10.2", path = "Dependency/Tauri/Dependency/PluginsWorkspace/plugins/log" }
 
 # --- Standalone repos ----------------------------------------------------
-wry = { version = "=0.58.2", path = "Dependency/Tauri/Dependency/Wry" }
+muda = { version = "=0.22.3", path = "Dependency/Tauri/Dependency/Muda" }
 tao = { version = "=0.38.0", path = "Dependency/Tauri/Dependency/Tao" }
 tao-macros = { version = "=0.1.4", path = "Dependency/Tauri/Dependency/Tao/tao-macros" }
-muda = { version = "=0.22.3", path = "Dependency/Tauri/Dependency/Muda" }
+wry = { version = "=0.58.2", path = "Dependency/Tauri/Dependency/Wry" }

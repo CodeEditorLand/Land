@@ -1,30 +1,41 @@
-[lints]
-workspace = true
+# Tabular - the record-table substrate.
 
 [package]
+authors.workspace = true
+description = "Tabular 📊 - The record-table substrate: row draining, parsing, filtering and sorting."
+edition.workspace = true
+license.workspace = true
 name = "Tabular"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Tabular"
 path = "Source/Library.rs"
 
+[features]
+default = []
+Console = ["dep:Console"]
+
 [dependencies]
-Lexeme = { workspace = true }
+# --- Workspace crates ---
 Console = { workspace = true, optional = true }
 Kernel = { workspace = true }
+Lexeme = { workspace = true }
 
+# --- External crates ---
 bbtree = { workspace = true }
 rayon = { workspace = true }
 redb = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
 
-[[test]]
-name = "JSON"
-path = "Test/JSON.rs"
-
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Address"
 path = "Test/Address.rs"
@@ -36,6 +47,10 @@ path = "Test/Descriptor.rs"
 [[test]]
 name = "Filter"
 path = "Test/Filter.rs"
+
+[[test]]
+name = "JSON"
+path = "Test/JSON.rs"
 
 [[test]]
 name = "Open"
@@ -56,7 +71,3 @@ path = "Test/Table.rs"
 [[test]]
 name = "Template"
 path = "Test/Template.rs"
-
-[features]
-default = []
-Console = ["dep:Console"]

@@ -1,30 +1,42 @@
-[lints]
-workspace = true
+# Factory - the domain-neutral lexeme language and expander.
 
 [package]
+authors.workspace = true
+description = "Factory 🏭 - The domain-neutral lexeme language, expander and source-tree builder."
+edition.workspace = true
+license.workspace = true
 name = "Factory"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Factory"
 path = "Source/Library.rs"
 
 [dependencies]
-Lexical = { workspace = true }
-Connective = { workspace = true }
+# --- Workspace crates ---
 Compositional = { workspace = true }
+Connective = { workspace = true }
 Evidential = { workspace = true }
-proc-macro2 = { workspace = true }
+Lexical = { workspace = true }
+
+# --- External crates ---
 bbtree = { workspace = true }
+proc-macro2 = { workspace = true }
 
 [dev-dependencies]
 serde_json = { workspace = true }
 
-[[test]]
-name = "Library"
-path = "Test/Library.rs"
-
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Expand"
 path = "Test/Expand.rs"
+
+[[test]]
+name = "Library"
+path = "Test/Library.rs"

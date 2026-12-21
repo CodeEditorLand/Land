@@ -1,23 +1,30 @@
-[lints]
-workspace = true
+# Identity - the build identity a compilation can prove.
 
 [package]
+authors.workspace = true
+description = "Identity 🪪 - The build identity a compilation can prove and emit as directives."
+edition.workspace = true
+license.workspace = true
 name = "Identity"
-version = "0.0.1"
-edition = "2024"
-license = "CC0-1.0"
-publish = false
-description = "Identity - the build identity a compilation can prove"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Identity"
 path = "Source/Library.rs"
 
 [dependencies]
-Lexeme = { workspace = true }
+# --- Workspace crates ---
 Compositional = { workspace = true }
 Hosted = { workspace = true }
+Lexeme = { workspace = true }
 
+# --- External crates ---
 git2 = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }

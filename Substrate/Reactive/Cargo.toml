@@ -1,15 +1,24 @@
-[lints]
-workspace = true
+# Reactive - pure reactive scheduling primitives.
 
 [package]
+authors.workspace = true
+description = "Reactive ⏱️ - Pure reactive scheduling primitives: schedule parsing and UTC arithmetic."
+edition.workspace = true
+license.workspace = true
 name = "Reactive"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Reactive"
 path = "Source/Library.rs"
 
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Schedule"
 path = "Test/Schedule.rs"

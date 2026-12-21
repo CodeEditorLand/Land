@@ -1,24 +1,34 @@
-[lints]
-workspace = true
+# Operational - the invocation context and operation substrate.
 
 [package]
+authors.workspace = true
+description = "Operational 🎛️ - The invocation context and pure operation substrate."
+edition.workspace = true
+license.workspace = true
 name = "Operational"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Operational"
 path = "Source/Library.rs"
 
 [dependencies]
-Kernel = { workspace = true }
-Evidential = { workspace = true }
+# --- Workspace crates ---
 Compositional = { workspace = true }
+Evidential = { workspace = true }
+Kernel = { workspace = true }
+
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
+[[test]]
+name = "Context"
+path = "Test/Context.rs"
 
 [[test]]
 name = "Reduce"
 path = "Test/Reduce.rs"
-
-[[test]]
-name = "Context"
-path = "Test/Context.rs"

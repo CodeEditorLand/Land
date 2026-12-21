@@ -1070,6 +1070,7 @@ fn Safe(E:&Expression) -> bool {
 			| Expression::JSXFragment(_)
 			| Expression::SequenceExpression(_)
 			| Expression::AssignmentExpression(_)
+			| Expression::YieldExpression(_)
 	)
 }
 

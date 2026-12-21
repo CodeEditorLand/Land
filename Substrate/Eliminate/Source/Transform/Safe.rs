@@ -290,7 +290,9 @@ impl<'ast> Visit<'ast> for QuietCheck<'_> {
 	}
 
 	fn visit_expr_method_call(&mut self, Node:&'ast syn::ExprMethodCall) {
-		match Mentions(&Node.receiver, self.Names) {
+		match Mentions(&Node.receiver, self.Names)
+			&& !super::Splice::PureMethod(&Node.method.to_string())
+		{
 			true => {
 				self.Quiet = false;
 

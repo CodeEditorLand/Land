@@ -1,19 +1,25 @@
-[lints]
-workspace = true
+# Hosted - filesystem, JSON and Rust source helpers.
 
 [package]
+authors.workspace = true
+description = "Hosted 🗂️ - Filesystem, JSON, digest and Rust-source helpers shared by every crate."
+edition.workspace = true
+license.workspace = true
 name = "Hosted"
-version = "0.0.1"
-edition = "2024"
-license = "CC0-1.0"
-publish = false
-description = "Hosted - filesystem, JSON and Rust source helpers"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Hosted"
 path = "Source/Library.rs"
 
 [dependencies]
+# --- External crates ---
 bbtree = { workspace = true }
 hex = { workspace = true }
 prettyplease = { workspace = true }
@@ -25,9 +31,14 @@ sha2 = { workspace = true }
 syn = { workspace = true }
 walkdir = { workspace = true }
 
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
-name = "Walk"
-path = "Test/Walk.rs"
+name = "Behavior"
+path = "Test/Behavior.rs"
+
+[[test]]
+name = "Code"
+path = "Test/Code.rs"
 
 [[test]]
 name = "Coverage"
@@ -38,10 +49,6 @@ name = "JSON"
 path = "Test/JSON.rs"
 
 [[test]]
-name = "Code"
-path = "Test/Code.rs"
-
-[[test]]
 name = "Markdown"
 path = "Test/Markdown.rs"
 
@@ -50,5 +57,5 @@ name = "TS"
 path = "Test/TS.rs"
 
 [[test]]
-name = "Behavior"
-path = "Test/Behavior.rs"
+name = "Walk"
+path = "Test/Walk.rs"

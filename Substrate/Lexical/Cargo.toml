@@ -1,28 +1,32 @@
-[lints]
-workspace = true
+# Lexical - the definition compiler for the shape language.
 
 [package]
+authors.workspace = true
+description = "Lexical 🔠 - The definition compiler for the shape language."
+edition.workspace = true
+license.workspace = true
 name = "Lexical"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Lexical"
 path = "Source/Library.rs"
 
 [dependencies]
-bbtree = { workspace = true }
-proc-macro2 = { workspace = true }
+# --- Workspace crates ---
 Hosted = { workspace = true }
 
-[[test]]
-name = "Token"
-path = "Test/Token.rs"
+# --- External crates ---
+bbtree = { workspace = true }
+proc-macro2 = { workspace = true }
 
-[[test]]
-name = "Piece"
-path = "Test/Piece.rs"
-
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Block"
 path = "Test/Block.rs"
@@ -32,5 +36,13 @@ name = "Folder"
 path = "Test/Folder.rs"
 
 [[test]]
+name = "Piece"
+path = "Test/Piece.rs"
+
+[[test]]
 name = "Table"
 path = "Test/Table.rs"
+
+[[test]]
+name = "Token"
+path = "Test/Token.rs"

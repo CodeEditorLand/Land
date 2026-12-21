@@ -19,9 +19,9 @@
 //! ## Who reads this barrel
 //!
 //! - `Store`: `Mechanism` rows and `Surface` ids use `Mechanism`/`Plane`.
-//! - `Rest`: `Rewrite::Programs`, `Rewrite::Loader`, `Rewrite::Worker` and
+//! - `Rest`: `Rewrite::Program`, `Rewrite::Loader`, `Rewrite::Worker` and
 //!   `Rewrite::OutputFolder` use `Marker`; the TS programs under
-//!   `Configuration/Source/Rewrite/Programs` author the same mark and method
+//!   `Configuration/Source/Rewrite/Program` author the same mark and method
 //!   names.
 //! - `Mountain`: the IPC dispatcher and diagnostics read `IPC` method names.
 //! - `Maintain`: inventory projections key on `Mechanism` ids.
@@ -118,7 +118,7 @@ pub mod Mechanism {
 	/// A `MountainIPCInvoke` method literal/prefix.
 	///
 	/// Used by: Store (Mechanism rows), Mountain (IPC dispatch), Rest
-	/// (`Rewrite::Programs` Boot/Enablement programs).
+	/// (`Rewrite::Program` Boot/Enablement programs).
 	pub const Mountain_IPC_Invoke:&str = "mountain-ipc-invoke";
 
 	/// A `Host.Contract` port.
@@ -215,132 +215,156 @@ pub mod Plane {
 
 /// The markers and placeholders the Rest rewrite programs use.
 ///
-/// Used by: Rest (`Rewrite::Programs`, `Rewrite::Loader`, `Rewrite::Worker`,
+/// Used by: Rest (`Rewrite::Program`, `Rewrite::Loader`, `Rewrite::Worker`,
 /// `Rewrite::OutputFolder`); the TS programs under
-/// `Element/Rest/Configuration/Source/Rewrite/Programs` author the same mark
+/// `Element/Rest/Configuration/Source/Rewrite/Program` author the same mark
 /// names.
 pub mod Marker {
 	/// The placeholder a template program uses for the matched source text.
 	///
-	/// Used by: Rest (`Rewrite::Programs`, the `Checkpoint` and `Boot/Main`
+	/// Used by: Rest (`Rewrite::Program`, the `Checkpoint` and `Boot/Main`
 	/// TS programs).
 	pub const Program_Anchor:&str = "__LAND_ANCHOR__";
 
 	/// The `Boot` marker: the workbench's boot programs already ran.
 	///
-	/// Used by: Rest (`Rewrite::Programs::Boot`), the `Boot/Main.ts` program.
+	/// Used by: Rest (`Rewrite::Program::Boot`), the `Boot/Main.ts` program.
 	pub const Boot:&str = "land:wb:main";
 
 	/// The `Checkpoint` marker: the desktop main's boot marks already ran.
 	///
-	/// Used by: Rest (`Rewrite::Programs::Checkpoint`), the `Checkpoint/*.ts`
+	/// Used by: Rest (`Rewrite::Program::Checkpoint`), the `Checkpoint/*.ts`
 	/// programs.
 	pub const Checkpoint:&str = "land:desktop:CP1:MainProcessService";
 
 	/// The `Enablement` marker: the disabled-list bridge already ran.
 	///
-	/// Used by: Rest (`Rewrite::Programs::Enablement`), the `Enablement/*.ts`
+	/// Used by: Rest (`Rewrite::Program::Enablement`), the `Enablement/*.ts`
 	/// programs. Same spelling as `IPC::Extensions_Set_Disabled`.
 	pub const Enablement:&str = super::IPC::Extensions_Set_Disabled;
 
 	/// The configuration overlay marker (`IConfigurationService.getValue`
 	/// consult).
 	///
-	/// Used by: Rest (`Rewrite::Programs::Configuration`), the
+	/// Used by: Rest (`Rewrite::Program::Configuration`), the
 	/// `Configuration/Overlay.ts` program.
 	pub const Override_Config:&str = "__CEL_OVERRIDE_CONFIG__";
 
 	/// The storage overlay marker (`AbstractStorageService` reads).
 	///
-	/// Used by: Rest (`Rewrite::Programs::Enablement`), the
+	/// Used by: Rest (`Rewrite::Program::Enablement`), the
 	/// `Enablement/Get*.ts` programs.
 	pub const Override_Storage:&str = "__CEL_OVERRIDE_STORAGE__";
 
 	/// The `Drag` marker: the titlebar drag-region stamp already ran.
 	///
-	/// Used by: Rest (`Rewrite::Programs::Drag`), the `Drag/Titlebar.ts`
+	/// Used by: Rest (`Rewrite::Program::Drag`), the `Drag/Titlebar.ts`
 	/// program.
 	pub const Titlebar_Drag:&str = "land:titlebar:drag";
 
 	/// The `WebViewPolyfills` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/WebViewPolyfills.ts`
+	/// Used by: Rest (`Rewrite::Payload`), the `Payload/WebViewPolyfills.ts`
 	/// program.
 	pub const Payload_WebView:&str = "__LAND_WEBVIEW_POLYFILLS__";
 
 	/// The `DisableLazyPaint` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/DisableLazyPaint.ts`
+	/// Used by: Rest (`Rewrite::Payload`), the `Payload/DisableLazyPaint.ts`
 	/// program.
 	pub const Payload_Lazy_Paint:&str = "__LAND_DISABLE_LAZY_PAINT__";
 
 	/// The `WorkbenchInteractivity` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the
+	/// Used by: Rest (`Rewrite::Payload`), the
 	/// `Payload/WorkbenchInteractivity.ts` program.
 	pub const Payload_Interactivity:&str =
 		"__LAND_WORKBENCH_INTERACTIVITY_CSS_V2__";
 
 	/// The `WorkbenchPaintPrime` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the
+	/// Used by: Rest (`Rewrite::Payload`), the
 	/// `Payload/WorkbenchPaintPrime.ts` program.
 	pub const Payload_Paint_Prime:&str = "__LAND_WORKBENCH_PAINT_PRIME_V2__";
 
 	/// The `MacTitlebarOffset` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/MacTitlebarOffset.ts`
+	/// Used by: Rest (`Rewrite::Payload`), the `Payload/MacTitlebarOffset.ts`
 	/// program.
 	pub const Payload_Mac_Titlebar:&str = "__LAND_MAC_TITLEBAR_OFFSET__";
 
 	/// The `PartZIndex` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/PartZIndex.ts`
+	/// Used by: Rest (`Rewrite::Payload`), the `Payload/PartZIndex.ts`
 	/// program.
 	pub const Payload_Part_Z:&str = "__LAND_PART_ZINDEX__";
 
 	/// The `TelemetryConsentOff` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the
+	/// Used by: Rest (`Rewrite::Payload`), the
 	/// `Payload/TelemetryConsentOff.ts` program.
 	pub const Payload_Telemetry_Off:&str = "__LAND_TELEMETRY_CONSENT_OFF__";
 
 	/// The `StripBackgroundPolling` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the
+	/// Used by: Rest (`Rewrite::Payload`), the
 	/// `Payload/StripBackgroundPolling.ts` program.
 	pub const Payload_Polling:&str = "__LAND_STRIP_BACKGROUND_POLLING__";
 
 	/// The `EagerLifecyclePhase` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the
+	/// Used by: Rest (`Rewrite::Payload`), the
 	/// `Payload/EagerLifecyclePhase.ts` program.
 	pub const Payload_Eager_Lifecycle:&str = "__LAND_EAGER_LIFECYCLE_PHASE__";
 
 	/// The `EagerExtensionActivation` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the
+	/// Used by: Rest (`Rewrite::Payload`), the
 	/// `Payload/EagerExtensionActivation.ts` program.
 	pub const Payload_Eager_Activation:&str =
 		"__LAND_EAGER_EXTENSION_ACTIVATION__";
 
 	/// The `EagerIdleValue` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/EagerIdleValue.ts`
+	/// Used by: Rest (`Rewrite::Payload`), the `Payload/EagerIdleValue.ts`
 	/// program.
 	pub const Payload_Eager_Idle:&str = "__LAND_EAGER_IDLE_VALUE__";
 
 	/// The editor GPU-layer stylesheet marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads::Files`), the
+	/// Used by: Rest (`Rewrite::Payload::Files`), the
 	/// `Style/EditorGPULayer.css` sheet.
 	pub const Payload_Editor_GPU:&str = "__LAND_EDITOR_GPU_LAYER__";
 
 	/// The terminal GPU-layer stylesheet marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads::Files`), the
+	/// Used by: Rest (`Rewrite::Payload::Files`), the
 	/// `Style/TerminalGPULayer.css` sheet.
 	pub const Payload_Terminal_GPU:&str = "__LAND_TERMINAL_GPU_LAYER__";
+
+	/// The polyfill telemetry hook payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payload`), the `Polyfill/Telemetry.ts` bundle.
+	pub const Payload_Polyfill_Telemetry:&str =
+		"__LAND_POLYFILL_TELEMETRY_LOADED__";
+
+	/// The `vscode-file://` / protocol fetch shim payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payload`), the `Polyfill/FileProtocol.ts`
+	/// bundle.
+	pub const Payload_Polyfill_File_Protocol:&str =
+		"__LAND_POLYFILL_FILE_PROTOCOL__";
+
+	/// The Electron `ipcRenderer` shim payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payload`), the `Polyfill/IPCRenderer.ts`
+	/// bundle.
+	pub const Payload_Polyfill_IPC:&str = "__LAND_POLYFILL_IPC_RENDERER__";
+
+	/// The `process` shim payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payload`), the `Polyfill/Process.ts` bundle.
+	pub const Payload_Polyfill_Process:&str = "__LAND_POLYFILL_PROCESS__";
 
 	/// The loader's base-URL marker in `workbench.js`.
 	///
@@ -423,7 +447,7 @@ pub mod Marker {
 /// The `MountainIPCInvoke` method names the shell dispatches.
 ///
 /// Used by: Mountain (`Binary::IPC::InvokeCommand`), Rest (the Boot and
-/// Enablement TS programs under `Rewrite/Programs`).
+/// Enablement TS programs under `Rewrite/Program`).
 pub mod IPC {
 	/// The Tauri command the renderer invokes to reach Mountain's IPC.
 	///

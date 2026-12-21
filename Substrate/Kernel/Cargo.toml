@@ -1,23 +1,43 @@
-[lints]
-workspace = true
+# Kernel - the common library below every substrate.
 
 [package]
+authors.workspace = true
+description = "Kernel ⚙️ - The common library below every substrate: digests, fixpoint, lenses and refusals."
+edition.workspace = true
+license.workspace = true
 name = "Kernel"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Kernel"
 path = "Source/Library.rs"
 
 [dependencies]
+# --- Workspace crates ---
 Evidential = { workspace = true }
 Hosted = { workspace = true }
+
+# --- External crates ---
 sha2 = { workspace = true }
 
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
-name = "Identity"
-path = "Test/Identity.rs"
+name = "Algebra"
+path = "Test/Algebra.rs"
+
+[[test]]
+name = "Carried"
+path = "Test/Carried.rs"
+
+[[test]]
+name = "Container"
+path = "Test/Container.rs"
 
 [[test]]
 name = "Fix"
@@ -28,29 +48,21 @@ name = "Group"
 path = "Test/Group.rs"
 
 [[test]]
-name = "Carried"
-path = "Test/Carried.rs"
+name = "Identity"
+path = "Test/Identity.rs"
 
 [[test]]
 name = "Lens"
 path = "Test/Lens.rs"
 
 [[test]]
-name = "Refusal"
-path = "Test/Refusal.rs"
-
-[[test]]
 name = "Position"
 path = "Test/Position.rs"
 
 [[test]]
+name = "Refusal"
+path = "Test/Refusal.rs"
+
+[[test]]
 name = "Shape"
 path = "Test/Shape.rs"
-
-[[test]]
-name = "Container"
-path = "Test/Container.rs"
-
-[[test]]
-name = "Algebra"
-path = "Test/Algebra.rs"

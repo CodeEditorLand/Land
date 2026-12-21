@@ -352,6 +352,15 @@ fn FieldCrossesEffectfulStatement() {
 	);
 }
 
+/// A field read crosses an intervening pure method call on its base.
+#[test]
+fn FieldCrossesPureMethodStatement() {
+	AssertEliminates(
+		"fn f() { let X = A.b; let n = A.len(); g(X); }",
+		"fn f() { let n = A.len(); g(A.b); }",
+	);
+}
+
 /// A field read does not cross a write to its base.
 #[test]
 fn FieldKeptWhenBaseMutated() {

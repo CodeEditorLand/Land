@@ -1,255 +1,24 @@
+# Store - the store's schema and the readiness an Element polls with.
+
+[package]
+authors.workspace = true
+description = "Store 🗄️ - The store's schema and the readiness records every Element polls with."
+edition.workspace = true
+license.workspace = true
+name = "Store"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
 [lints]
 workspace = true
 
-[package]
-name = "Store"
-version = "0.0.1"
-edition = "2021"
-
 # The store's schema and the claim/readiness records an Element polls with. Below every Element:
 # an Element may depend on this; it may not depend on Maintain.
-[dependencies]
-Lexeme = { workspace = true }
-Tabular = { workspace = true }
-Projective = { workspace = true }
-Operational = { workspace = true }
-Spatial = { workspace = true }
-Reactive = { workspace = true }
-Lexical = { workspace = true }
-Hosted = { workspace = true }
-Compositional = { workspace = true }
-Kernel = { workspace = true }
-Console = { workspace = true, optional = true }
-
-bbtree = { workspace = true }
-clap = { workspace = true }
-prettyplease = { workspace = true }
-proc-macro2 = { workspace = true }
-quote = { workspace = true }
-rayon = { workspace = true }
-redb = { workspace = true }
-serde = { workspace = true }
-serde_json = { workspace = true }
-sha2 = { workspace = true }
-syn = { workspace = true }
-toml = { workspace = true }
-salsa = { workspace = true, optional = true }
-
-[features]
-default = []
-# The in-process derivation graph: tracked queries over the rows a caller
-# captured from redb. Off by default so a consumer that only reads pays
-# nothing; `Mountain`'s build script and `Maintain`'s `Ask` enable it.
-Query = ["dep:salsa"]
-# Internal development/research only: instrument the redb layer into the Console
-# telemetry pipe. Product builds (Mountain, Wind, Cocoon, ...) never enable
-# this, so no Console code is compiled into the shipped editor.
-Console = ["dep:Console", "Tabular/Console"]
-
-[[test]]
-name = "Host"
-path = "Test/Host/Host.rs"
-
-[[test]]
-name = "Consumer"
-path = "Test/Consumer.rs"
-
-[[test]]
-name = "Channel"
-path = "Test/Channel.rs"
-
-[[test]]
-name = "Junction"
-path = "Test/Junction.rs"
-
-[[test]]
-name = "Boundary"
-path = "Test/Boundary.rs"
-
-[[test]]
-name = "Export"
-path = "Test/Export.rs"
-
-[[test]]
-name = "Round"
-path = "Test/Round.rs"
-
-[[test]]
-name = "Model"
-path = "Test/Model.rs"
-
-[[test]]
-name = "DocumentState"
-path = "Test/DocumentState.rs"
-
-[[test]]
-name = "ErrorProbe"
-path = "Test/ErrorProbe.rs"
-
-[[test]]
-name = "Workaround"
-path = "Test/Workaround.rs"
-
-[[test]]
-name = "Witness"
-path = "Test/Witness.rs"
-
-[[test]]
-name = "Emit"
-path = "Test/Emit.rs"
-
-[[test]]
-name = "IPCDispatch"
-path = "Test/IPCDispatch.rs"
-
-[[test]]
-name = "Discard"
-path = "Test/Discard.rs"
-
-[[test]]
-name = "Query"
-path = "Test/Query.rs"
-required-features = ["Query"]
-
-[[test]]
-name = "Static"
-path = "Test/Static.rs"
-
-[[test]]
-name = "Selection"
-path = "Test/Selection.rs"
-
-[[test]]
-name = "Constraint"
-path = "Test/Constraint.rs"
-
-[[test]]
-name = "Hook"
-path = "Test/Hook.rs"
-
-[[test]]
-name = "Schedule"
-path = "Test/Schedule.rs"
-
-[[test]]
-name = "Connection"
-path = "Test/Connection.rs"
-
-[[test]]
-name = "Event"
-path = "Test/Event.rs"
-
-[[test]]
-name = "Commitlog"
-path = "Test/Commitlog.rs"
-
-[[test]]
-name = "Freeze"
-path = "Test/Freeze.rs"
-
-[[test]]
-name = "Context"
-path = "Test/Context.rs"
-
-[[test]]
-name = "View"
-path = "Test/View.rs"
-
-[[test]]
-name = "Concept"
-path = "Test/Concept.rs"
-
-[[test]]
-name = "Fanout"
-path = "Test/Fanout.rs"
-
-[[test]]
-name = "Stream"
-path = "Test/Stream.rs"
-
-[[test]]
-name = "Cascade"
-path = "Test/Cascade.rs"
-
-[[test]]
-name = "Column"
-path = "Test/Column.rs"
-
-[[test]]
-name = "Filter"
-path = "Test/Filter.rs"
-
-[[test]]
-name = "Listener"
-path = "Test/Listener.rs"
-
-[[test]]
-name = "Index"
-path = "Test/Index.rs"
-
-[[test]]
-name = "ProducedBy"
-path = "Test/ProducedBy.rs"
-
-[[test]]
-name = "Surface"
-path = "Test/Surface.rs"
-
-[[test]]
-name = "Rule"
-path = "Test/Rule.rs"
-
-[[test]]
-name = "HostProvider"
-path = "Test/Host/HostProvider.rs"
-
-[[test]]
-name = "HostOverride"
-path = "Test/Host/HostOverride.rs"
-
-[[test]]
-name = "Seal"
-path = "Test/Seal.rs"
-
-[[test]]
-name = "Provider"
-path = "Test/Provider.rs"
-
-[[test]]
-name = "ControlFlow"
-path = "Test/ControlFlow.rs"
-
-[[test]]
-name = "S2Cell"
-path = "Test/S2/S2Cell.rs"
-
-[[test]]
-name = "S2Stores"
-path = "Test/S2/S2Stores.rs"
-
-[[test]]
-name = "Join"
-path = "Test/Join.rs"
-
-[[test]]
-name = "S2Reflow"
-path = "Test/S2/S2Reflow.rs"
-
-[[test]]
-name = "HostTemplate"
-path = "Test/Host/HostTemplate.rs"
-
-[[test]]
-name = "S2Policy"
-path = "Test/S2/S2Policy.rs"
-
-[[test]]
-name = "S2Gate"
-path = "Test/S2/S2Gate.rs"
-
-[[test]]
-name = "S2Query"
-path = "Test/S2/S2Query.rs"
+[lib]
+name = "Store"
+path = "Source/Library.rs"
 
 # The tool a shell build calls: a non-Rust Element can publish through it, which is
 # what keeps the daisy chain from stopping at the first pnpm-driven Element.
@@ -257,11 +26,253 @@ path = "Test/S2/S2Query.rs"
 name = "store"
 path = "Source/Bin.rs"
 
-[lib]
-name = "Store"
-path = "Source/Library.rs"
+[features]
+default = []
+# Internal development/research only: instrument the redb layer into the Console
+# telemetry pipe. Product builds (Mountain, Wind, Cocoon, ...) never enable
+# this, so no Console code is compiled into the shipped editor.
+Console = ["dep:Console", "Tabular/Console"]
+# The in-process derivation graph: tracked queries over the rows a caller
+# captured from redb. Off by default so a consumer that only reads pays
+# nothing; `Mountain`'s build script and `Maintain`'s `Ask` enable it.
+Query = ["dep:salsa"]
+
+[dependencies]
+# --- Workspace crates ---
+Compositional = { workspace = true }
+Console = { workspace = true, optional = true }
+Hosted = { workspace = true }
+Kernel = { workspace = true }
+Lexeme = { workspace = true }
+Lexical = { workspace = true }
+Operational = { workspace = true }
+Projective = { workspace = true }
+Reactive = { workspace = true }
+Spatial = { workspace = true }
+Tabular = { workspace = true }
+
+# --- External crates ---
+bbtree = { workspace = true }
+clap = { workspace = true }
+prettyplease = { workspace = true }
+proc-macro2 = { workspace = true }
+quote = { workspace = true }
+rayon = { workspace = true }
+redb = { workspace = true }
+salsa = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+syn = { workspace = true }
+toml = { workspace = true }
 
 # The tests write a record by hand, to prove a reader refuses one it does not
 # understand - which needs the same redb the crate uses.
 [dev-dependencies]
 redb = { workspace = true }
+
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
+[[test]]
+name = "Boundary"
+path = "Test/Boundary.rs"
+
+[[test]]
+name = "Cascade"
+path = "Test/Cascade.rs"
+
+[[test]]
+name = "Channel"
+path = "Test/Channel.rs"
+
+[[test]]
+name = "Column"
+path = "Test/Column.rs"
+
+[[test]]
+name = "Commitlog"
+path = "Test/Commitlog.rs"
+
+[[test]]
+name = "Concept"
+path = "Test/Concept.rs"
+
+[[test]]
+name = "Connection"
+path = "Test/Connection.rs"
+
+[[test]]
+name = "Constraint"
+path = "Test/Constraint.rs"
+
+[[test]]
+name = "Consumer"
+path = "Test/Consumer.rs"
+
+[[test]]
+name = "Context"
+path = "Test/Context.rs"
+
+[[test]]
+name = "ControlFlow"
+path = "Test/ControlFlow.rs"
+
+[[test]]
+name = "Discard"
+path = "Test/Discard.rs"
+
+[[test]]
+name = "DocumentState"
+path = "Test/DocumentState.rs"
+
+[[test]]
+name = "Emit"
+path = "Test/Emit.rs"
+
+[[test]]
+name = "ErrorProbe"
+path = "Test/ErrorProbe.rs"
+
+[[test]]
+name = "Event"
+path = "Test/Event.rs"
+
+[[test]]
+name = "Export"
+path = "Test/Export.rs"
+
+[[test]]
+name = "Fanout"
+path = "Test/Fanout.rs"
+
+[[test]]
+name = "Filter"
+path = "Test/Filter.rs"
+
+[[test]]
+name = "Freeze"
+path = "Test/Freeze.rs"
+
+[[test]]
+name = "Hook"
+path = "Test/Hook.rs"
+
+[[test]]
+name = "Host"
+path = "Test/Host/Host.rs"
+
+[[test]]
+name = "HostOverride"
+path = "Test/Host/HostOverride.rs"
+
+[[test]]
+name = "HostProvider"
+path = "Test/Host/HostProvider.rs"
+
+[[test]]
+name = "HostTemplate"
+path = "Test/Host/HostTemplate.rs"
+
+[[test]]
+name = "IPCDispatch"
+path = "Test/IPCDispatch.rs"
+
+[[test]]
+name = "Index"
+path = "Test/Index.rs"
+
+[[test]]
+name = "Join"
+path = "Test/Join.rs"
+
+[[test]]
+name = "Junction"
+path = "Test/Junction.rs"
+
+[[test]]
+name = "Listener"
+path = "Test/Listener.rs"
+
+[[test]]
+name = "Model"
+path = "Test/Model.rs"
+
+[[test]]
+name = "ProducedBy"
+path = "Test/ProducedBy.rs"
+
+[[test]]
+name = "Provider"
+path = "Test/Provider.rs"
+
+[[test]]
+name = "Query"
+path = "Test/Query.rs"
+required-features = ["Query"]
+
+[[test]]
+name = "Round"
+path = "Test/Round.rs"
+
+[[test]]
+name = "Rule"
+path = "Test/Rule.rs"
+
+[[test]]
+name = "S2Cell"
+path = "Test/S2/S2Cell.rs"
+
+[[test]]
+name = "S2Gate"
+path = "Test/S2/S2Gate.rs"
+
+[[test]]
+name = "S2Policy"
+path = "Test/S2/S2Policy.rs"
+
+[[test]]
+name = "S2Query"
+path = "Test/S2/S2Query.rs"
+
+[[test]]
+name = "S2Reflow"
+path = "Test/S2/S2Reflow.rs"
+
+[[test]]
+name = "S2Stores"
+path = "Test/S2/S2Stores.rs"
+
+[[test]]
+name = "Schedule"
+path = "Test/Schedule.rs"
+
+[[test]]
+name = "Seal"
+path = "Test/Seal.rs"
+
+[[test]]
+name = "Selection"
+path = "Test/Selection.rs"
+
+[[test]]
+name = "Static"
+path = "Test/Static.rs"
+
+[[test]]
+name = "Stream"
+path = "Test/Stream.rs"
+
+[[test]]
+name = "Surface"
+path = "Test/Surface.rs"
+
+[[test]]
+name = "View"
+path = "Test/View.rs"
+
+[[test]]
+name = "Witness"
+path = "Test/Witness.rs"
+
+[[test]]
+name = "Workaround"
+path = "Test/Workaround.rs"

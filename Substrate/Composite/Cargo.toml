@@ -1,33 +1,44 @@
-[lints]
-workspace = true
+# Composite - the pure material layer (M0): digests, canonical text and coordinates.
 
 [package]
+authors.workspace = true
+description = "Composite 🧱 - The pure material layer: digests, canonical text and coordinates with no I/O."
+edition.workspace = true
+license.workspace = true
 name = "Composite"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Composite"
 path = "Source/Library.rs"
 
 [dependencies]
-Kernel = { workspace = true }
+# --- Workspace crates ---
 Evidential = { workspace = true }
+Kernel = { workspace = true }
 
+# --- External crates ---
 bbtree = { workspace = true }
 
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
-name = "Round"
-path = "Test/Round.rs"
-
-[[test]]
-name = "Provider"
-path = "Test/Provider.rs"
+name = "Catalogue"
+path = "Test/Catalogue.rs"
 
 [[test]]
 name = "Closure"
 path = "Test/Closure.rs"
 
 [[test]]
-name = "Catalogue"
-path = "Test/Catalogue.rs"
+name = "Provider"
+path = "Test/Provider.rs"
+
+[[test]]
+name = "Round"
+path = "Test/Round.rs"

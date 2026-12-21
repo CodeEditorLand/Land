@@ -1,10 +1,18 @@
-[lints]
-workspace = true
+# Console - the shared Console telemetry capability.
 
 [package]
+authors.workspace = true
+description = "Console 🖥️ - The shared Console telemetry capability every Element reaches through one path."
+edition.workspace = true
+license.workspace = true
 name = "Console"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 # The Console capability lives below every Element so any Element can depend on
 # it through a normal Cargo path, while only the Console prompts it live.
@@ -13,9 +21,11 @@ name = "Console"
 path = "Source/Library.rs"
 
 [dependencies]
+# --- Workspace crates ---
+Evidential = { workspace = true }
 Lexeme = { workspace = true }
 Pulse = { workspace = true }
-Evidential = { workspace = true }
 
-serde_json = { workspace = true }
+# --- External crates ---
 rand = { workspace = true }
+serde_json = { workspace = true }

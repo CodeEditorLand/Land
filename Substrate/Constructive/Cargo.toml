@@ -1,25 +1,35 @@
-[lints]
-workspace = true
+# Constructive - what is required of the build system itself.
 
 [package]
+authors.workspace = true
+description = "Constructive 🏗️ - The build invariants the build system itself must satisfy, declared as gated records."
+edition.workspace = true
+license.workspace = true
 name = "Constructive"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Constructive"
 path = "Source/Library.rs"
 
 [dependencies]
-Lexeme = { workspace = true }
-Connective = { workspace = true }
+# --- Workspace crates ---
 Compositional = { workspace = true }
-Kernel = { workspace = true }
-Store = { workspace = true, features = ["Query"] }
-Projective = { workspace = true }
+Connective = { workspace = true }
 Eliminate = { workspace = true }
 Hosted = { workspace = true }
+Kernel = { workspace = true }
+Lexeme = { workspace = true }
+Projective = { workspace = true }
+Store = { workspace = true, features = ["Query"] }
 
+# --- External crates ---
 proc-macro2 = { workspace = true }
 quote = { workspace = true }
 syn = { workspace = true }
@@ -27,14 +37,15 @@ syn = { workspace = true }
 [dev-dependencies]
 walkdir = { workspace = true }
 
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Binary"
 path = "Test/Binary.rs"
 
 [[test]]
-name = "Static"
-path = "Test/Static.rs"
-
-[[test]]
 name = "CfgGate"
 path = "Test/CfgGate.rs"
+
+[[test]]
+name = "Static"
+path = "Test/Static.rs"

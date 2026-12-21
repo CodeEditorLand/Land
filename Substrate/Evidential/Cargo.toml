@@ -1,15 +1,24 @@
-[lints]
-workspace = true
+# Evidential - one record vocabulary and the tab join.
 
 [package]
+authors.workspace = true
+description = "Evidential 📑 - The one record vocabulary and tab-joined line format shared below every Element."
+edition.workspace = true
+license.workspace = true
 name = "Evidential"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Evidential"
 path = "Source/Library.rs"
 
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Round"
 path = "Test/Round.rs"

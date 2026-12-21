@@ -1,21 +1,28 @@
-[lints]
-workspace = true
+# Eliminate - inline single-use Rust and TypeScript bindings in source text.
 
 [package]
+authors.workspace = true
+description = "Eliminate ✂️ - Inline single-use Rust and TypeScript bindings in source text."
+edition.workspace = true
+license.workspace = true
 name = "Eliminate"
-version = "0.1.0"
-edition = "2024"
-license = "CC0-1.0"
-publish = false
-description = "Eliminate - inline single-use Rust and TypeScript bindings in source text"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Eliminate"
 path = "Source/Library.rs"
 
 [dependencies]
+# --- Workspace crates ---
 Hosted = { workspace = true }
 
+# --- External crates ---
 bbtree = { workspace = true }
 oxc_allocator = { workspace = true }
 oxc_ast = { workspace = true }
@@ -34,10 +41,11 @@ syn = { workspace = true, features = [
 ] }
 thiserror = { workspace = true }
 
-[[test]]
-name = "Syntactic"
-path = "Test/Syntactic.rs"
-
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Integration"
 path = "Test/Integration.rs"
+
+[[test]]
+name = "Syntactic"
+path = "Test/Syntactic.rs"

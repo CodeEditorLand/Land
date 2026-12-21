@@ -1,21 +1,31 @@
-[lints]
-workspace = true
+# Connective - retired facade over the composition graph.
 
 [package]
+authors.workspace = true
+description = "Connective 🔗 - Retired facade over the composition graph; callers name Compositional and Operational directly."
+edition.workspace = true
+license.workspace = true
 name = "Connective"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Connective"
 path = "Source/Library.rs"
 
 [dependencies]
+# --- Workspace crates ---
 Composite = { workspace = true }
-Evidential = { workspace = true }
 Compositional = { workspace = true }
+Evidential = { workspace = true }
 Operational = { workspace = true }
 
+# --- External crates ---
 prettyplease = { workspace = true }
 proc-macro2 = { workspace = true }
 quote = { workspace = true }
@@ -25,30 +35,31 @@ toml = { workspace = true }
 [dev-dependencies]
 bbtree = { workspace = true }
 
-[[test]]
-name = "Round"
-path = "Test/Round.rs"
-
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Activation"
 path = "Test/Activation.rs"
-
-[[test]]
-name = "Cfg"
-path = "Test/Cfg.rs"
 
 [[test]]
 name = "Build"
 path = "Test/Build.rs"
 
 [[test]]
+name = "Cfg"
+path = "Test/Cfg.rs"
+
+[[test]]
 name = "Environment"
 path = "Test/Environment.rs"
+
+[[test]]
+name = "Match_Arms"
+path = "Test/Match_Arms.rs"
 
 [[test]]
 name = "Regime"
 path = "Test/Regime.rs"
 
 [[test]]
-name = "Match_Arms"
-path = "Test/Match_Arms.rs"
+name = "Round"
+path = "Test/Round.rs"

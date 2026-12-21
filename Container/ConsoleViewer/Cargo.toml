@@ -1,7 +1,4 @@
-[package]
-name = "ConsoleViewer"
-version = "0.0.1"
-edition = "2024"
+# ConsoleViewer - the live view for the Console telemetry pipe.
 
 # Internal development/research only: the live view for the Console telemetry
 # pipe. Not a workspace member and never part of a product build.
@@ -10,20 +7,29 @@ edition = "2024"
 # Own workspace root, so the dependencies it inherits live here rather than in
 # Land's root manifest.
 [workspace.dependencies]
+# --- Workspace crates ---
 Hosted = { path = "../../Substrate/Hosted" }
 
+# --- External crates ---
 bbtree = { path = "../../Dependency/Development/Dependency/bbtree/bbtree" }
 clap = { version = "4.6.10", features = ["derive"] }
-topcoat = { version = "0.12.1" }
-topcoat-asset = { version = "0.12.1" }
-tokio = { version = "1.54.2" }
 futures-core = { version = "0.3.34" }
 futures-util = { version = "0.3.34" }
 serde_json = { version = "1.0.157" }
+tokio = { version = "1.54.2" }
+topcoat = { version = "0.12.1" }
+topcoat-asset = { version = "0.12.1" }
 
-[[bin]]
+[package]
+authors = ["Source 🖋️ Open 👐🏻 <Source/Open@Editor.Land>"]
+description = "ConsoleViewer 📺 - The live view for the Console telemetry pipe, internal development only."
+edition = "2024"
+license = "CC0-1.0"
 name = "ConsoleViewer"
-path = "Source/Main.rs"
+publish = false
+repository = "https://github.com/Editor-Land/Land"
+rust-version = "1.85"
+version = "0.1.0"
 
 # The bundle writer: scans a compiled viewer for the assets it was built with
 # and writes the `assets` directory `AssetBundle::load` reads beside it. The
@@ -34,20 +40,27 @@ path = "Source/Main.rs"
 name = "Bundle"
 path = "Source/Bundle.rs"
 
+[[bin]]
+name = "ConsoleViewer"
+path = "Source/Main.rs"
+
 [dependencies]
+# --- Workspace crates ---
+Hosted = { workspace = true }
+
+# --- External crates ---
 bbtree = { workspace = true }
 clap = { workspace = true }
-topcoat = { workspace = true }
-# The bundler is a library behind this feature, not a binary, so the crate
-# carries it to give the image a reproducible way to write its own bundle.
-topcoat-asset = { workspace = true, features = ["bundler"] }
+futures-core = { workspace = true }
+futures-util = { workspace = true }
+serde_json = { workspace = true }
 tokio = { workspace = true, features = [
 	"rt-multi-thread",
 	"macros",
 	"time",
 	"sync"
 ] }
-futures-core = { workspace = true }
-futures-util = { workspace = true }
-serde_json = { workspace = true }
-Hosted = { workspace = true }
+topcoat = { workspace = true }
+# The bundler is a library behind this feature, not a binary, so the crate
+# carries it to give the image a reproducible way to write its own bundle.
+topcoat-asset = { workspace = true, features = ["bundler"] }

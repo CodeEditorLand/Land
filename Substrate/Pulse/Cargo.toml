@@ -1,18 +1,28 @@
-[lints]
-workspace = true
+# Pulse - the development telemetry ring and its pure capture face.
 
 [package]
+authors.workspace = true
+description = "Pulse 💓 - The development telemetry ring and its pure capture face."
+edition.workspace = true
+license.workspace = true
 name = "Pulse"
-version = "0.0.1"
-edition = "2021"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
 
 [lib]
 name = "Pulse"
 path = "Source/Library.rs"
 
+[dependencies]
+# --- Workspace crates ---
+Evidential = { workspace = true }
+
+# Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
 name = "Round"
 path = "Test/Round.rs"
-
-[dependencies]
-Evidential = { workspace = true }
