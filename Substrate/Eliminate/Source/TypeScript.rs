@@ -1569,20 +1569,20 @@ mod Tests {
 	/// binding: the inlined read would resolve to the shadow.
 	#[test]
 	fn ShadowedFreeNameKept() {
-		let Source =
-			"const A = 1;\nconst X = A;\n{\n	const A = 2;\n	use(X);\n}\n";
+		let Source = "const A = 1;\nconst X = A;\nuse(A);\n{\n	const A = 2;\n	use(X);\n}\n";
 
 		assert!(Run(Source).is_none(), "shadowed free name must not inline");
 	}
 
-	/// An unmutated free name is still inlined.
+	/// An unmutated free name is still inlined (the constant itself folds
+	/// first, so the read receives the literal).
 	#[test]
 	fn UnmutatedFreeNameInlined() {
 		let Source = "const A = 1;\nconst X = A;\nexport const Y = X;\n";
 
 		let Out = Run(Source).expect("inlined");
 
-		assert!(Out.contains("export const Y = A;"), "got: {Out}");
+		assert!(Out.contains("export const Y = 1;"), "got: {Out}");
 	}
 
 	/// A free name captured by a closure is not inlined: the closure would
@@ -1597,7 +1597,7 @@ mod Tests {
 	/// A free name read inside a loop is not inlined even when never rebound.
 	#[test]
 	fn LoopFreeNameKept() {
-		let Source = "const A = 1;\nconst X = A;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n";
+		let Source = "const A = 1;\nconst X = A;\nuse(A);\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n";
 
 		assert!(Run(Source).is_none(), "loop free name must not inline");
 	}
