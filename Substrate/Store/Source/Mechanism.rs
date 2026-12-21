@@ -115,6 +115,8 @@ pub const Planes:&[&str] = &[
 	crate::Vocabulary::Plane::Host,
 	crate::Vocabulary::Plane::Artifact,
 	crate::Vocabulary::Plane::Proxy,
+	crate::Vocabulary::Plane::Route,
+	crate::Vocabulary::Plane::Boundary,
 ];
 
 /// The mechanisms the inventory enumerates: the finite universe a surface can
@@ -200,6 +202,20 @@ fn Defaults_Decl() -> Vec<Type> {
 			C::Proxies,
 			S::Derived,
 			"proxy interface method joined from Proxy + Schema",
+		),
+		Row(
+			M::Route,
+			P::Route,
+			C::Commands,
+			S::Derived,
+			"route surface joined from Route + Command",
+		),
+		Row(
+			M::Boundary,
+			P::Boundary,
+			C::Services,
+			S::Derived,
+			"service boundary surface joined from Boundary + Service",
 		),
 		Row(
 			M::Register_Command,

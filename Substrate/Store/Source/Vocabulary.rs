@@ -131,6 +131,16 @@ pub mod Mechanism {
 	///
 	/// Used by: Store (`Join::Proxy_Methods`, `Mechanism` rows).
 	pub const Proxy_Method:&str = "proxy-method";
+
+	/// A route surface joined from `Route` and `Command`.
+	///
+	/// Used by: Store (`Join::Command_Routes`, `Mechanism` rows).
+	pub const Route:&str = "route";
+
+	/// A service boundary surface joined from `Boundary` and `Service`.
+	///
+	/// Used by: Store (`Join::Service_Boundaries`, `Mechanism` rows).
+	pub const Boundary:&str = "boundary";
 }
 
 /// The planes a mechanism can belong to.
@@ -192,6 +202,16 @@ pub mod Plane {
 	///
 	/// Used by: Store (`Join::Proxy_Methods`, `Surface` rows).
 	pub const Proxy:&str = "Proxy";
+
+	/// A route surface.
+	///
+	/// Used by: Store (`Join::Command_Routes`, `Surface` rows).
+	pub const Route:&str = "Route";
+
+	/// A service boundary surface.
+	///
+	/// Used by: Store (`Join::Service_Boundaries`, `Surface` rows).
+	pub const Boundary:&str = "Boundary";
 }
 
 /// The markers and placeholders the Rest rewrite programs use.
