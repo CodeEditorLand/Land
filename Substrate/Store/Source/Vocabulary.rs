@@ -69,7 +69,6 @@ pub mod Mechanism {
 	/// Used by: Store (Mechanism rows), Rest (`Fact::Proxies` collector).
 	pub const Create_Proxy_Identifier:&str = "createProxyIdentifier";
 
-
 	/// A `registerCommand('id', handler)` call.
 	///
 	/// Used by: Store (Mechanism rows), Rest (`Fact::Commands` collector).

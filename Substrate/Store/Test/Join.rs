@@ -130,10 +130,9 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 	);
 
 	assert!(
-		Store::Mechanism::Defaults()
-			.iter()
-			.any(|Each| Each.Id == Rows[0].Mechanism
-				&& Each.Plane == Rows[0].Plane),
+		Store::Mechanism::Defaults().iter().any(|Each| {
+			Each.Id == Rows[0].Mechanism && Each.Plane == Rows[0].Plane
+		}),
 		"proxy-method must be a declared Mechanism row"
 	);
 }

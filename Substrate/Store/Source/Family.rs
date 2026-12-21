@@ -283,8 +283,8 @@ pub fn Write_Rows<T:Serialize>(
 	// `Scope` names a field whose value is the key's first segment: only rows
 	// owned by the incoming rows' scopes are replaced, the other scopes in the
 	// same table survive.
-	let Owners:Option<bbtree::unsync::BBTreeSet<String>> = Scope
-		.map(|Scope| Rows.iter().map(|Each| Scope(Each)).collect());
+	let Owners:Option<bbtree::unsync::BBTreeSet<String>> =
+		Scope.map(|Scope| Rows.iter().map(|Each| Scope(Each)).collect());
 
 	crate::Family::Txn(Store, || {
 		let Removed_Raw =
