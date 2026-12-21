@@ -768,6 +768,32 @@ fn Defaults(Arguments:&[String]) {
 
 	Seed!(Port);
 
+	// Host adapters and their placement entries are read by the Mountain
+	// build script and by Maintain's TauriConfigOverride; seed both tables
+	// when empty so the store carries the same facts the build resolves.
+	if crate::Host::Read(Path)
+		.map(|Rows| Rows.is_empty())
+		.unwrap_or(false)
+	{
+		match crate::Host::Write(Path, &crate::Host::Defaults()) {
+			Ok(Count) => println!("seed	Host	{Count} row(s)"),
+
+			Err(Why) => eprintln!("seed	Host	refused: {Why}"),
+		}
+	}
+
+	if crate::Host::Entry::Read(Path)
+		.map(|Rows| Rows.is_empty())
+		.unwrap_or(false)
+	{
+		match crate::Host::Entry::Write(Path, &crate::Host::Entry::Defaults())
+		{
+			Ok(Count) => println!("seed	Host_Entry	{Count} row(s)"),
+
+			Err(Why) => eprintln!("seed	Host_Entry	refused: {Why}"),
+		}
+	}
+
 	let _ = crate::Reducer::Run(Path, "Key::Collect");
 
 	println!("defaults	seeded");
