@@ -44,6 +44,10 @@ name = "Fix"
 path = "Test/Fix.rs"
 
 [[test]]
+name = "For"
+path = "Test/For.rs"
+
+[[test]]
 name = "Group"
 path = "Test/Group.rs"
 
@@ -58,6 +62,10 @@ path = "Test/Lens.rs"
 [[test]]
 name = "Position"
 path = "Test/Position.rs"
+
+[[test]]
+name = "Recursor"
+path = "Test/Recursor.rs"
 
 [[test]]
 name = "Refusal"

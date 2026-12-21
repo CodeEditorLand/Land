@@ -20,12 +20,10 @@
 //! - A first round has no previous state, so `Settled` is false; the second
 //!   round with unchanged content settles.
 //! - An absent store is refused by `Read`; write a row first to create it.
-//! - Schema index: declares the child `Advance`; `Round::Advance` re-exports
-//!   the step `Round::Advance::Fn` so existing callers keep their path.
+//! - Schema index: declares the child `Advance`; callers name the leaf
+//!   `Round::Advance::Fn`.
 
 pub mod Advance;
-
-pub use Advance::Fn as Advance;
 
 Family! {
 

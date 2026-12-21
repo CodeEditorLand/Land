@@ -4,8 +4,8 @@
 //!
 //! - `Write`, `Emit_Registry!`, `Render_Registry!`, `Table!`,
 //!   `Registry_Render`, `Registry_Spec` and `Write_Target` MUST turn store
-//!   rows into `Generated/<Family>.rs` templates; `Settle` is the settlement
-//!   recursor in `Registry/Settle.rs` re-exported as `Registry::Settle`;
+//!   rows into `Generated/<Family>.rs` templates; `Registry::Settle::Settle`
+//!   is the settlement recursor in `Registry/Settle.rs`;
 //!   `Constructive::Emit` MUST re-export `Settle_Registries`.
 //! - A registry set not settling in eight passes MUST be refused by name; a
 //!   missing `OUT_DIR` MUST be refused where the expanded form is written.
@@ -23,8 +23,6 @@ use proc_macro2::TokenStream;
 use quote::quote;
 
 pub mod Settle;
-
-pub use self::Settle::Settle;
 
 /// The provenance producer stamped on every settled registry file.
 const Producer:&str = "Model from Knowledge.redb";

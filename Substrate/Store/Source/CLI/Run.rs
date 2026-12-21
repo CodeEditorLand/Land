@@ -1964,7 +1964,7 @@ fn Machines(Arguments:&[String]) {
 			Names.dedup();
 
 			for Name in Names {
-				let States = crate::Machine::States(&Rows, &Name);
+				let States = crate::Machine::States::Fn(&Rows, &Name);
 
 				println!(
 					"  {Name}: {} state(s), {} transition(s)",
@@ -2015,7 +2015,7 @@ fn Advance(Arguments:&[String]) {
 
 	match crate::Machine::Read(Store) {
 		Ok(Rows) => {
-			match crate::Machine::Advance(
+			match crate::Machine::Advance::Fn(
 				&Rows,
 				&Arguments[2],
 				&Arguments[3],

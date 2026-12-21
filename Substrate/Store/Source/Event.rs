@@ -6,6 +6,9 @@
 //!   `onDid*` member in the pinned VSCode source.
 //! - Rows MUST be declared through `Family!`; the Rest/OXC scanner ingests
 //!   incrementally and `Every_State_Event_Is_Modelled` gates them.
+//! - The row key MUST be `Service@Name@Module@Line`, so the same
+//!   `Service@Name` declared in two modules (e.g. an interface re-declared in
+//!   a `.d.ts`) or at two lines does not collapse into one row.
 //! - An event without a service, name, signature or module MUST be refused.
 //!
 //! ## Limits
@@ -39,7 +42,10 @@ Family! {
 		Line: u32,
 	},
 
-	Key: |Each: &Type| format!("{}/{}", Each.Service, Each.Name),
+	Key: |Each: &Type| format!(
+		"{}@{}@{}@{}",
+		Each.Service, Each.Name, Each.Module, Each.Line
+	),
 
 	Defaults: Vec::new(),
 

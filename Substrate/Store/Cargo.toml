@@ -121,10 +121,6 @@ name = "Discard"
 path = "Test/Discard.rs"
 
 [[test]]
-name = "DocumentState"
-path = "Test/DocumentState.rs"
-
-[[test]]
 name = "Emit"
 path = "Test/Emit.rs"
 
@@ -193,6 +189,10 @@ name = "Listener"
 path = "Test/Listener.rs"
 
 [[test]]
+name = "Machine"
+path = "Test/Machine.rs"
+
+[[test]]
 name = "Model"
 path = "Test/Model.rs"
 
@@ -254,6 +254,10 @@ name = "Selection"
 path = "Test/Selection.rs"
 
 [[test]]
+name = "State"
+path = "Test/State.rs"
+
+[[test]]
 name = "Static"
 path = "Test/Static.rs"
 
@@ -264,6 +268,10 @@ path = "Test/Stream.rs"
 [[test]]
 name = "Surface"
 path = "Test/Surface.rs"
+
+[[test]]
+name = "Transition"
+path = "Test/Transition.rs"
 
 [[test]]
 name = "View"

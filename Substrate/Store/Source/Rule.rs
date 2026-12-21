@@ -5,7 +5,7 @@
 //! - `Rule` rows `{ ID, Target, Kind, Inputs, Derivation, Digest }` MUST derive
 //!   a target rail from input rails via `All`, `Any`, `Not`, `Implies` or
 //!   `Unless`.
-//! - `Rule::Apply` MUST fold rules over existing rails to a bounded fixed
+//! - `Rule::Apply::Fn` MUST fold rules over existing rails to a bounded fixed
 //!   point, append `Touch` rows only on state change, and refuse an absent
 //!   input rail or a cycle.
 //! - A rule without an id, target, kind or input, or with a kind outside the
@@ -19,17 +19,14 @@
 //!
 //! - No hand-spelled per-surface flags; derived flags are rules in the store.
 //! - Schema index: declares the children `Apply`, `Digest` and `Validate`;
-//!   `Rule::Apply`, `Rule::Digest_For` and `Rule::Validate` keep their paths.
+//!   callers name the leaves `Rule::Apply::Fn`, `Rule::Digest::Fn` and
+//!   `Rule::Validate::Fn`.
 
 pub mod Apply;
 
 pub mod Digest;
 
 pub mod Validate;
-
-pub use Apply::Fn as Apply;
-
-pub use Digest::Fn as Digest_For;
 
 Family! {
 

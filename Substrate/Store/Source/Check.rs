@@ -1626,7 +1626,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// The reducer graph must be acyclic: the cascade derives its order from
 	// Reads/Writes, so a cycle would be a loop with no fixed point.
-	if let Err(Why) = crate::Cascade::Order(Store) {
+	if let Err(Why) = crate::Cascade::Run::Order(Store) {
 		Out.push(One("Reducer_Acyclic", "Reducer", "Error", &Why));
 	}
 

@@ -749,7 +749,7 @@ Table! {
 }
 
 /// Fold, expand, fold the registry set until it settles (the loop lives in
-/// `Registry::Settle`), then write the templates into `Dir` and the expanded
+/// `Registry::Settle::Settle`), then write the templates into `Dir` and the expanded
 /// forms into `Target`. Returns the number of passes the settlement took.
 pub fn Settle_Registries(
 	Directives:&mut Build,
@@ -758,7 +758,7 @@ pub fn Settle_Registries(
 
 	Dir:Option<&Path>,
 ) -> Result<usize, String> {
-	crate::Registry::Settle(Directives, Knowledge, Dir, &Registries())
+	crate::Registry::Settle::Settle(Directives, Knowledge, Dir, &Registries())
 }
 
 /// Refuse when the store still waits for another Element's artefact.

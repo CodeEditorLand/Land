@@ -68,12 +68,14 @@ pub fn Settle(
 			let mut Files:Vec<(String, usize, String)> = Vec::new();
 
 			for (File, Render, Template) in Spec.iter().copied() {
-				let Text = Render(Knowledge)?;
+				let Text = Render(Knowledge)
+					.map_err(|Each| format!("{File}: {Each}"))?;
 
 				let (Count, Digest, _Rows) = Fold_Registry(&Text)
 					.map_err(|Each| format!("{File}: {Each}"))?;
 
-				let Walker = Template(Knowledge)?;
+				let Walker = Template(Knowledge)
+					.map_err(|Each| format!("{File}: {Each}"))?;
 
 				Files.push((File.to_string(), Count, Digest));
 

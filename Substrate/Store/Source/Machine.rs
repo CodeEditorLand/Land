@@ -14,17 +14,12 @@
 //! - Missing gate/handler is an explicit state (`Open`/`Undecided`); a run
 //!   advances until no transition fires.
 //! - No prose lifecycle.
-//! - Schema index: declares the children `Advance` and `States`;
-//!   `Machine::Advance` and `Machine::States` re-export the leaves so existing
-//!   callers keep their path.
+//! - Schema index: declares the children `Advance` and `States`; callers name
+//!   the leaves `Machine::Advance::Fn` and `Machine::States::Fn`.
 
 pub mod Advance;
 
 pub mod States;
-
-pub use Advance::Fn as Advance;
-
-pub use States::Fn as States;
 
 Family! {
 

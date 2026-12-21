@@ -699,7 +699,7 @@ fn Run_Inner(Store:&Path, ID:&str) -> Result<String, String> {
 			},
 
 			"Cascade::Run" => {
-				let Steps = crate::Cascade::Run(Store)?;
+				let Steps = crate::Cascade::Run::Fn(Store)?;
 
 				if Steps.is_empty() {
 					Ok(String::from(

@@ -4,6 +4,9 @@
 //!
 //! - `Command` rows MUST record one `registerCommand('id', ...)` call: id,
 //!   module, line, file digest and side.
+//! - The row key MUST be `ID@Module@Line`: one module may register the same
+//!   id at two sites (or hold an earlier object `id:`/const site), and each
+//!   registration site is its own row.
 //! - A command without a string-literal id MUST be refused; a row that does not
 //!   decode MUST be reported with its key, never skipped.
 //!
@@ -45,7 +48,12 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| format!("{}@{}", Each.ID, Each.Module),
+	Key: |Each: &Type| format!(
+		"{}@{}@{}",
+		Each.ID,
+		Each.Module,
+		Each.Line.unwrap_or(0)
+	),
 
 	Defaults: Vec::new(),
 

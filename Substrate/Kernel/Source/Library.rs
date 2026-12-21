@@ -16,6 +16,8 @@
 //! - `Shape`: the arity shape of a value (`Empty`, `One`, `Many(Count)`).
 //! - `Container`: zero or one owned value (`Empty`, `Full(Value)`).
 //! - `Algebra` / `Coalgebra`: pure fold (`Fold`) and unfold (`Unfold`) traits.
+//! - `Recursor`: one recursor's action on a fact (`Apply(<Fact>) -> <Out>`).
+//! - `For`: a recursor bound to the fact it eliminates (`For<Recursor, Fact>`).
 //! - Every substrate MAY depend on `Kernel`; `Kernel` MUST NOT depend on a
 //!   substrate, a product, a store or an Element.
 //! - `Kernel` MUST stay free of I/O, redb, Tauri, syn/OXC and proc-macro
@@ -24,8 +26,9 @@
 //! ## Limits
 //!
 //! - Declaration file: `Identity`, `Fix`, `Group`, `Carried`, `Lens`,
-//!   `Refusal`, `Position`, `Shape`, `Container`, `Algebra` and `Coalgebra` own
-//!   the behaviour and their refusals; all planned Kernel names are extracted.
+//!   `Refusal`, `Position`, `Shape`, `Container`, `Algebra`, `Coalgebra`,
+//!   `Recursor` and `For` own the behaviour and their refusals; all planned
+//!   Kernel names are extracted.
 //! - No product, store, Element or author names; no runtime services.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
@@ -57,6 +60,8 @@ pub mod Container;
 
 pub mod Fix;
 
+pub mod For;
+
 pub mod Group;
 
 pub mod Identity;
@@ -64,6 +69,8 @@ pub mod Identity;
 pub mod Lens;
 
 pub mod Position;
+
+pub mod Recursor;
 
 pub mod Refusal;
 

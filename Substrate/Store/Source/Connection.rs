@@ -197,7 +197,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 	let Defaults = crate::Reducer::Defaults();
 
-	let Cascade = S!(crate::Cascade::Order(Store) |> Default);
+	let Cascade = S!(crate::Cascade::Run::Order(Store) |> Default);
 
 	let Rank = |ID:&str| -> usize {
 		S!(Take_Some_Or(Cascade.iter().position(|Each| Each == ID), At, {

@@ -121,6 +121,17 @@ fn Defaults_Decl() -> Vec<Type> {
 		Row("Tauri", "Element/Sky/Target/_astro", "_astro", "Disk"),
 		Row("Tauri", "Element/Sky/Target/index.html", "index.html", "Disk"),
 		Row("Tauri", Vs, "Static/Application/vs", "Disk"),
+		// `importAMDNodeModule("@xterm/addon-...", "lib/...")` resolves against
+		// `nodeModulesPath` = `vs/../../node_modules`, i.e.
+		// `Resources/Static/Application/node_modules`; without it the webview
+		// gets the HTML fallback for the addon imports (4x `Unexpected token
+		// '<'` in console).
+		Row(
+			"Tauri",
+			"Element/Rest/Target/Microsoft/VSCode/node_modules",
+			"Static/Application/node_modules",
+			"Disk",
+		),
 		// The renderer's `ExtensionsScannerService` scans
 		// `builtinExtensionsPath` = `/Static/extensions` (AppRoot + ../extensions)
 		// through the file service → `Resources/Static/extensions`; place the

@@ -531,7 +531,7 @@ fn the_store_requirements_projection_is_current() {
 			.expect("the reducers projection is current");
 
 		let Order =
-			Store::Cascade::Order(&Store).expect("derives the cascade order");
+			Store::Cascade::Run::Order(&Store).expect("derives the cascade order");
 
 		assert_eq!(
 			Order,

@@ -88,7 +88,7 @@ fn Defaults_Decl() -> Vec<Type> {
 				 textfiles.ts and textModel.ts",
 			),
 
-			Gate:String::from("cargo test -p Store --test DocumentState"),
+			Gate:String::from("cargo test -p Store --test State"),
 		},
 		Type {
 			ID:String::from("Route-OpenWalkthrough-Stub"),

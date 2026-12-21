@@ -4,6 +4,8 @@
 //!
 //! - `Channel` rows MUST record one registered channel: id, handler expression,
 //!   named service, module, line, file digest and side.
+//! - The row key MUST be `ID@Module@Line`: one module may register the same id
+//!   at two sites, and each registration site is its own row.
 //! - A channel without an id MUST be refused at derivation, never stored blank.
 //!
 //! ## Limits
@@ -60,7 +62,12 @@ Family! {
 		Derivation: String,
 	},
 
-	Key: |Each: &Type| format!("{}@{}", Each.ID, Each.Module),
+	Key: |Each: &Type| format!(
+		"{}@{}@{}",
+		Each.ID,
+		Each.Module,
+		Each.Line.unwrap_or(0)
+	),
 
 	Defaults: Vec::new(),
 

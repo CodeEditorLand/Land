@@ -259,7 +259,11 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 
 	let Disk = Map("Tauri");
 
-	assert_eq!(Disk.len(), 13, "the disk Tauri map has thirteen placements");
+	assert_eq!(
+		Disk.len(),
+		16,
+		"the disk Tauri map has sixteen placements"
+	);
 
 	for (Key, To) in [
 		(
@@ -279,10 +283,16 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 		("../Sky/Target/index.html", "index.html"),
 		("../Rest/Target/Microsoft/VSCode/out/vs", "Static/Application/vs"),
 		(
+			"../Rest/Target/Microsoft/VSCode/node_modules",
+			"Static/Application/node_modules",
+		),
+		(
 			"../Rest/Target/Microsoft/VSCode/extensions",
-			"Static/Application/extensions",
+			"Static/extensions",
 		),
 		("../Worker/Target/Worker.js", "Worker.js"),
+		("../Worker/Target/Worker", "Worker"),
+		("../Worker/Target/Telemetry", "Telemetry"),
 		(
 			"../Rest/Target/Microsoft/VSCode/node_modules.asar",
 			"Static/Application/node_modules.asar",

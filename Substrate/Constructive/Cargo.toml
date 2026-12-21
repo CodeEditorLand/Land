@@ -47,5 +47,9 @@ name = "CfgGate"
 path = "Test/CfgGate.rs"
 
 [[test]]
+name = "Registry"
+path = "Test/Registry.rs"
+
+[[test]]
 name = "Static"
 path = "Test/Static.rs"

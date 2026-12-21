@@ -5,6 +5,8 @@
 //! - `Keybinding` rows `{ Command, Key, When, Platform, Module, Line }` MUST
 //!   record one keybinding rule with command, chord, when-clause, platform and
 //!   declaration site.
+//! - The row key MUST be `Command@Key@Module@Line`: one module may register
+//!   the same command and chord at two sites, and each rule is its own row.
 //! - Rows MUST be declared through `Family!` (`Projection: "keybindings"`,
 //!   `Key_Mode: Summary`); a keybinding without command or key MUST be refused.
 //!
@@ -41,7 +43,13 @@ Family! {
 		Line: Option<u32>,
 	},
 
-	Key: |Each: &Type| format!("{}@{}@{}", Each.Command, Each.Key, Each.Module),
+	Key: |Each: &Type| format!(
+		"{}@{}@{}@{}",
+		Each.Command,
+		Each.Key,
+		Each.Module,
+		Each.Line.unwrap_or(0)
+	),
 
 	Defaults: Vec::new(),
 

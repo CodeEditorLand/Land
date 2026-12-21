@@ -129,7 +129,7 @@ pub fn Fn(
 				}
 
 				Touches.push(crate::Rail::Touch {
-					By:String::from("Rule::Apply"),
+					By:String::from("Rule::Apply::Fn"),
 
 					Event:String::from(Event),
 

@@ -763,7 +763,7 @@ pub fn States(
 	let mut Table:Vec<Vec<String>> = Vec::new();
 
 	for Machine in Names {
-		let States = crate::Machine::States(Rows, &Machine);
+		let States = crate::Machine::States::Fn(Rows, &Machine);
 
 		let Count = Rows.iter().filter(|Each| Each.Machine == Machine).count();
 
