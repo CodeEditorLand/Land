@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Apply(<Text>, <Params>) -> String`: replaces every placeholder token
-//!   with its value, in the order given; an unknown placeholder is left
-//!   untouched.
+//! - `Apply(<Text>, <Params>) -> String`: replaces every placeholder token with
+//!   its value, in the order given; an unknown placeholder is left untouched.
 //! - `Items(<Items>, <Indent>) -> String`: renders comma-terminated items one
 //!   per line with a leading newline and trailing newline, each prefixed with
 //!   `<Indent>`; empty input yields `""`.
@@ -38,10 +37,8 @@ pub fn Items(Items:&[String], Indent:&str) -> String {
 		return String::new();
 	}
 
-	let Body:Vec<String> = Items
-		.iter()
-		.map(|Item| format!("{Indent}{Item},\n"))
-		.collect();
+	let Body:Vec<String> =
+		Items.iter().map(|Item| format!("{Indent}{Item},\n")).collect();
 
 	format!("\n{}", Body.concat())
 }

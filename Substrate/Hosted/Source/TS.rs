@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `TypeAlias(<Name>, <Value>) -> String`: `type <Name> = <Value>;`.
-//! - `TypeAlias_Lines(<Name>, <Values>) -> String`: `type <Name> =` followed
-//!   by one `\t| <Value>` line per member and a trailing `;`.
+//! - `TypeAlias_Lines(<Name>, <Values>) -> String`: `type <Name> =` followed by
+//!   one `\t| <Value>` line per member and a trailing `;`.
 //! - `Union_Lines(<Values>) -> String`: the multi-line union expression with
 //!   one `\t| <Value>` line per member; empty yields `never`.
 //! - `Field(<Name>, <Type>, <Readonly>) -> String`: one interface field,

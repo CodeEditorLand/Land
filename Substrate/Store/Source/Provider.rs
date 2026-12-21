@@ -228,8 +228,11 @@ pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
 	Hosted::Line::End(&Hosted::TS::Export(&Declaration))
 }
 
-/// The provider rows the inventory starts from: one native, one discarded
-/// telemetry surface, one lifecycle method.
+/// The provider rows the inventory starts from: the built-in Wind swallow
+/// families (status bar, SCM, search, terminal, output, file system,
+/// notifications, dialogs, quick input, keybindings, themes, configuration,
+/// telemetry, extension gallery and product identity) plus the lifecycle
+/// method.
 fn Defaults_Decl() -> Vec<Type> {
 	let Row = |Plane:&str,
 
@@ -293,5 +296,66 @@ fn Defaults_Decl() -> Vec<Type> {
 			"",
 			"Mountain",
 		),
+		// Status bar.
+		Row("RendererMain", "statusbar:", "", "Native", "", "", "Wind"),
+		Row(
+			"RendererMain",
+			"$setStatusBarMessage",
+			"",
+			"Native",
+			"",
+			"",
+			"Wind",
+		),
+		Row(
+			"RendererMain",
+			"$disposeStatusBarMessage",
+			"",
+			"Native",
+			"",
+			"",
+			"Wind",
+		),
+		// SCM / source control.
+		Row("RendererMain", "scm:", "", "Native", "", "", "Cocoon"),
+		Row("RendererMain", "$scm:", "", "Native", "", "", "Cocoon"),
+		// Search.
+		Row("RendererMain", "search:", "", "Native", "", "", "Mountain"),
+		Row("RendererMain", "workspace:find", "", "Native", "", "", "Mountain"),
+		// Terminal.
+		Row("RendererMain", "terminal:", "", "Native", "", "", "Mountain"),
+		// Output.
+		Row("RendererMain", "output:", "", "Native", "", "", "Mountain"),
+		Row("RendererMain", "sky:output", "", "Native", "", "", "Mountain"),
+		// File system.
+		Row("RendererMain", "file:read", "", "Native", "", "", "Mountain"),
+		Row("RendererMain", "file:write", "", "Native", "", "", "Mountain"),
+		Row("RendererMain", "file:stat", "", "Native", "", "", "Mountain"),
+		Row("RendererMain", "file:delete", "", "Native", "", "", "Mountain"),
+		Row("RendererMain", "file:mkdir", "", "Native", "", "", "Mountain"),
+		Row("RendererMain", "file:readdir", "", "Native", "", "", "Mountain"),
+		// Notifications.
+		Row("RendererMain", "notification:", "", "Native", "", "", "Wind"),
+		// Dialogs.
+		Row("RendererMain", "dialog:", "", "Native", "", "", "Mountain"),
+		Row("RendererMain", "showOpenDialog", "", "Native", "", "", "Mountain"),
+		Row("RendererMain", "showSaveDialog", "", "Native", "", "", "Mountain"),
+		// Quick input / quick pick.
+		Row("RendererMain", "quickInput:", "", "Native", "", "", "Wind"),
+		Row("RendererMain", "quickpick:", "", "Native", "", "", "Wind"),
+		// Keybindings.
+		Row("RendererMain", "keybinding:", "", "Native", "", "", "Wind"),
+		// Themes.
+		Row("RendererMain", "theme:", "", "Native", "", "", "Wind"),
+		Row("RendererMain", "workbenchTheme:", "", "Native", "", "", "Wind"),
+		// Configuration.
+		Row("RendererMain", "configuration:", "", "Native", "", "", "Wind"),
+		// Telemetry (Microsoft).
+		Row("RendererMain", "telemetry:", "", "Discard", "", "", "Wind"),
+		// Extension gallery.
+		Row("RendererMain", "extensionsGallery:", "", "Native", "", "", "Wind"),
+		Row("RendererMain", "extensionGallery:", "", "Native", "", "", "Wind"),
+		// Product identity.
+		Row("RendererMain", "product:", "", "Native", "", "", "Mountain"),
 	]
 }
