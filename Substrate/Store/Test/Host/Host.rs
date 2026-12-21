@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Host::Defaults()` MUST declare five adapters, including disk `Tauri`
-//!   (a URL `FrontendDist`: the window loads the localhost plugin, so nothing
-//!   is embedded), `Tauri-Embed` (`FrontendDist = "../Sky/Target"`)
-//!   and `Tauri-Server` (a URL `FrontendDist`: the window loads the node
-//!   server, so no frontend is embedded).
+//! - `Host::Defaults()` MUST declare five adapters, including disk `Tauri` (a
+//!   URL `FrontendDist`: the window loads the localhost plugin, so nothing is
+//!   embedded), `Tauri-Embed` (`FrontendDist = "../Sky/Target"`) and
+//!   `Tauri-Server` (a URL `FrontendDist`: the window loads the node server, so
+//!   no frontend is embedded).
 //! - `HostEntry::Defaults()` MUST give every host at least one entry using mode
 //!   `Disk` or `Embed`, and its disk/embedded maps MUST place the pinned
 //!   resource keys.

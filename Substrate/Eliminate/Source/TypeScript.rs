@@ -272,6 +272,8 @@ fn Pass(
 
 	Scanner.visit_program(&Program);
 
+	let Hazards = CollectHazards(&Semantic);
+
 	for SymbolId in Scoping.symbol_ids() {
 		match Scoping.symbol_is_mutated(SymbolId) {
 			true => continue,
@@ -353,6 +355,28 @@ fn Pass(
 			false => continue,
 		}
 
+		// A free name of the initialiser must not be rebound or shadowed
+		// between the declaration and the read: the binding holds the value
+		// captured at the declaration, not whatever the name reads later.
+		let Free = FreeNames(Init);
+
+		let DeclSpan = Decl.span;
+
+		let Shadowed =
+			Hazards.Writes.iter().chain(Hazards.Bindings.iter()).any(
+				|(Name, Span)| {
+					Free.iter().any(|Each| Each == Name)
+						&& Span.start >= DeclSpan.end
+						&& Span.end <= RefSpan.start
+				},
+			);
+
+		match Shadowed {
+			true => continue,
+
+			false => {},
+		}
+
 		let mut Counter = Counter { Nodes:0 };
 
 		Counter.visit_expression(Init);
@@ -369,10 +393,10 @@ fn Pass(
 			false => {},
 		}
 
-		// Like the TypeScript original, a single-use initialiser may move past
-		// other statements; an impure one may not move into a loop or a
-		// closure, where the move would run it zero or many times.
-		match Pure(Init) || !Escapes(Nodes, RefNodeId, GrandNode.id()) {
+		// A single-use initialiser may move past other statements; one read
+		// inside a loop or closure must be a literal, since the move would
+		// run it zero or many times or read a name that changed since.
+		match Literal(Init) || !Escapes(Nodes, RefNodeId, GrandNode.id()) {
 			true => {},
 
 			false => continue,
@@ -962,6 +986,92 @@ fn Pure(E:&Expression) -> bool {
 
 		_ => false,
 	}
+}
+
+/// Whether the initialiser is a constant literal: it may move into a loop or
+/// a closure body because evaluating it again yields the same value.
+fn Literal(E:&Expression) -> bool {
+	match E {
+		Expression::StringLiteral(_)
+		| Expression::NumericLiteral(_)
+		| Expression::BooleanLiteral(_)
+		| Expression::NullLiteral(_)
+		| Expression::BigIntLiteral(_)
+		| Expression::RegExpLiteral(_) => true,
+
+		Expression::TemplateLiteral(Template) => {
+			Template.expressions.is_empty()
+		},
+
+		Expression::ParenthesizedExpression(Inner) => {
+			Literal(&Inner.expression)
+		},
+
+		_ => false,
+	}
+}
+
+/// The names a pass may not move a read past: every rebinding of a symbol and
+/// every binding declaration that could shadow a free name of an initialiser.
+struct Hazards {
+	/// Assignment and update targets of every symbol, by name and span.
+	Writes:Vec<(String, Span)>,
+
+	/// Every declaration of a symbol, by name and span.
+	Bindings:Vec<(String, Span)>,
+}
+
+/// Collect every write target and every binding declaration in the program.
+fn CollectHazards(Semantic:&oxc_semantic::Semantic<'_>) -> Hazards {
+	let Scoping = Semantic.scoping();
+
+	let Nodes = Semantic.nodes();
+
+	let mut Writes:Vec<(String, Span)> = Vec::new();
+
+	let mut Bindings:Vec<(String, Span)> = Vec::new();
+
+	for SymbolId in Scoping.symbol_ids() {
+		let Name = Scoping.symbol_name(SymbolId).to_string();
+
+		let Declaration = Nodes.get_node(Scoping.symbol_declaration(SymbolId));
+
+		Bindings.push((Name.clone(), Declaration.span()));
+
+		for ReferenceId in Scoping.get_resolved_reference_ids(SymbolId) {
+			let Reference = Scoping.get_reference(*ReferenceId);
+
+			match Reference.is_write() {
+				true => {
+					Writes.push((
+						Name.clone(),
+						Semantic.reference_span(Reference),
+					))
+				},
+
+				false => {},
+			}
+		}
+	}
+
+	for (Name, References) in Scoping.root_unresolved_references().iter() {
+		for ReferenceId in References.iter() {
+			let Reference = Scoping.get_reference(*ReferenceId);
+
+			match Reference.is_write() {
+				true => {
+					Writes.push((
+						Name.to_string(),
+						Semantic.reference_span(Reference),
+					))
+				},
+
+				false => {},
+			}
+		}
+	}
+
+	Hazards { Writes, Bindings }
 }
 
 /// Whether the initialiser must be parenthesised where the read sits: only
