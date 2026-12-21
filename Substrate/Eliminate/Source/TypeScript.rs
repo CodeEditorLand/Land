@@ -717,6 +717,7 @@ fn Forbidden(Body:&FunctionBody) -> bool {
 
 		fn visit_identifier_reference(
 			&mut self,
+
 			Each:&IdentifierReference<'a>,
 		) {
 			match Each.name == "arguments" {

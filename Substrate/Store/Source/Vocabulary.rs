@@ -278,12 +278,13 @@ pub mod Marker {
 	///
 	/// Used by: Rest (`Rewrite::Payloads`), the
 	/// `Payload/WorkbenchInteractivity.ts` program.
-	pub const Payload_Interactivity:&str = "__LAND_WORKBENCH_INTERACTIVITY_CSS_V2__";
+	pub const Payload_Interactivity:&str =
+		"__LAND_WORKBENCH_INTERACTIVITY_CSS_V2__";
 
 	/// The `WorkbenchPaintPrime` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/WorkbenchPaintPrime.ts`
-	/// program.
+	/// Used by: Rest (`Rewrite::Payloads`), the
+	/// `Payload/WorkbenchPaintPrime.ts` program.
 	pub const Payload_Paint_Prime:&str = "__LAND_WORKBENCH_PAINT_PRIME_V2__";
 
 	/// The `MacTitlebarOffset` payload marker.
@@ -294,7 +295,8 @@ pub mod Marker {
 
 	/// The `PartZIndex` payload marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/PartZIndex.ts` program.
+	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/PartZIndex.ts`
+	/// program.
 	pub const Payload_Part_Z:&str = "__LAND_PART_ZINDEX__";
 
 	/// The `TelemetryConsentOff` payload marker.
@@ -319,7 +321,8 @@ pub mod Marker {
 	///
 	/// Used by: Rest (`Rewrite::Payloads`), the
 	/// `Payload/EagerExtensionActivation.ts` program.
-	pub const Payload_Eager_Activation:&str = "__LAND_EAGER_EXTENSION_ACTIVATION__";
+	pub const Payload_Eager_Activation:&str =
+		"__LAND_EAGER_EXTENSION_ACTIVATION__";
 
 	/// The `EagerIdleValue` payload marker.
 	///
@@ -329,8 +332,8 @@ pub mod Marker {
 
 	/// The editor GPU-layer stylesheet marker.
 	///
-	/// Used by: Rest (`Rewrite::Payloads::Files`), the `Style/EditorGPULayer.css`
-	/// sheet.
+	/// Used by: Rest (`Rewrite::Payloads::Files`), the
+	/// `Style/EditorGPULayer.css` sheet.
 	pub const Payload_Editor_GPU:&str = "__LAND_EDITOR_GPU_LAYER__";
 
 	/// The terminal GPU-layer stylesheet marker.
