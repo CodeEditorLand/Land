@@ -6,6 +6,8 @@
 //!   `Validate`, `Write`, `Read`, `Consistent` and a `Descriptor` row.
 //! - `Family::All` MUST be the registry checks, keys and renderers read instead
 //!   of naming families by hand.
+//! - `Family::Write_With` MUST replace one family table through its generated
+//!   `Write` and record the scan counters in the projection's metadata row.
 //! - A row failing validation MUST be refused at write and reported by
 //!   `Consistent`; a family without a check MUST be named by
 //!   `Every_Family_Has_A_Consistent_Check`.
@@ -688,6 +690,45 @@ pub fn Write_Metadata(
 	S!(Try(Write.commit()))?;
 
 	Ok(())
+}
+
+/// Replace one family table with the rows a derivation produced and record the
+/// scan counters in the projection's metadata row.
+pub fn Write_With<T>(
+	Store:&Path,
+
+	Row:&[T],
+
+	Schema:&str,
+
+	Scanned:usize,
+
+	Skipped:usize,
+
+	Derivation:&str,
+
+	Projection:&str,
+
+	Write_Rows:fn(&Path, &[T]) -> Result<usize, String>,
+) -> Result<usize, String> {
+	let Count = Write_Rows(Store, Row)?;
+
+	let Metadata = serde_json::json!({
+		"Derivation":Derivation,
+		"Projection":Projection,
+		"Scanned":Scanned,
+		"Schema":Schema,
+		"Scope":"global",
+		"Skipped":Skipped,
+	});
+
+	Write_Metadata(
+		Store,
+		&Tabular::Table::Metadata_For(Projection),
+		&Metadata,
+	)?;
+
+	Ok(Count)
 }
 
 /// Whether one row exists in a table by key: a direct lookup, not a full read.
