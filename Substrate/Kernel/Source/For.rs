@@ -7,8 +7,8 @@
 //! - `New(<Recursor>, <Fact>)` builds the pair unchanged.
 //! - `Map(<Fn>)` applies `<Fn>` to `<Fact>` and MUST preserve `<Recursor>`.
 //! - `Into_Parts()` returns `(<Recursor>, <Fact>)`.
-//! - `Apply()` runs the recursor on the fact and MUST return exactly
-//!   `<Recursor as Recursor<Fact>>::Apply(&Recursor, Fact)`.
+//! - `Apply()` runs the recursor on the fact and MUST return exactly `<Recursor
+//!   as Recursor<Fact>>::Apply(&Recursor, Fact)`.
 //!
 //! ## Limits
 //!
@@ -45,7 +45,8 @@ impl<Recursor, Fact> For<Recursor, Fact> {
 }
 
 impl<Recursor, Fact> For<Recursor, Fact>
-where Recursor: crate::Recursor::Recursor<Fact>
+where
+	Recursor: crate::Recursor::Recursor<Fact>,
 {
 	/// Run the recursor on the fact.
 	pub fn Apply(self) -> <Recursor as crate::Recursor::Recursor<Fact>>::Out {

@@ -5,9 +5,9 @@
 //! - `State::Validate` MUST accept a complete state and MUST refuse an empty
 //!   `Family`, `ID` or `ContentDigest` (mechanism: `Result`).
 //! - `State::Write`/`Read` MUST round-trip their rows.
-//! - The `Apply` child covers `State::Apply::Fn` advancing the version,
-//!   content digest and dirty flag, and refusing a wrong state, stale version
-//!   or wrong before-digest.
+//! - The `Apply` child covers `State::Apply::Fn` advancing the version, content
+//!   digest and dirty flag, and refusing a wrong state, stale version or wrong
+//!   before-digest.
 //! - The `Replay` child covers `State::Replay::Fn` deriving delta rows and the
 //!   final state, and `Delta::Validate` refusing a non-advancing delta.
 //!

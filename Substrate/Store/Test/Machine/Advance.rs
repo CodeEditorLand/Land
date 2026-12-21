@@ -71,7 +71,10 @@ fn Rows_Of_Another_Machine_Do_Not_Fire() {
 	let To = Machine::Advance::Fn(&Rows, "Document", "Clean", "Edit")
 		.expect("the Document transition fires");
 
-	assert_eq!(To, "Dirty", "the Window row with the same from/event is ignored");
+	assert_eq!(
+		To, "Dirty",
+		"the Window row with the same from/event is ignored"
+	);
 
 	let To = Machine::Advance::Fn(&Rows, "Window", "Clean", "Edit")
 		.expect("the Window transition fires");

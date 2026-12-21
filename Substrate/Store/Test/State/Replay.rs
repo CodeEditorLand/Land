@@ -79,7 +79,8 @@ fn replay_derives_the_delta_rows_and_final_state() {
 		},
 	];
 
-	let (End, Deltas) = State::Replay::Fn(&Start, &Steps).expect("replay succeeds");
+	let (End, Deltas) =
+		State::Replay::Fn(&Start, &Steps).expect("replay succeeds");
 
 	assert_eq!(Deltas.len(), 2);
 

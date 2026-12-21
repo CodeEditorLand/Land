@@ -2,19 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - Driver: `Kernel::Fix::Fix`; step: render and fold every registry in
-//!   `Spec` and return the expanded texts; law: bounded (at most 8 passes);
-//!   hole: the `Spec` renderers; gate: `cargo test -p Constructive`.
-//! - `Settle(Directives, Knowledge, Dir, Spec) -> Result<usize, String>`:
-//!   fold, expand, fold the registry set until it settles: render every
-//!   registry's expanded text and its unexpanded store+walker template, fold
-//!   the expanded text back (parse + `COUNT`/`DIGEST` verification), build the
-//!   settlement receipt from the folded digests, and repeat until two
-//!   consecutive passes agree (through `Kernel::Fix::Fix`, at most 8 passes).
-//!   Then write the template into `Dir` (`Generated/`), the expanded text into
-//!   `Target` (`OUT_DIR/Expanded/`) and the receipt template into `Dir` (its
-//!   expansion into `Target`). Returns the number of passes the settlement
-//!   took.
+//! - Driver: `Kernel::Fix::Fix`; step: render and fold every registry in `Spec`
+//!   and return the expanded texts; law: bounded (at most 8 passes); hole: the
+//!   `Spec` renderers; gate: `cargo test -p Constructive`.
+//! - `Settle(Directives, Knowledge, Dir, Spec) -> Result<usize, String>`: fold,
+//!   expand, fold the registry set until it settles: render every registry's
+//!   expanded text and its unexpanded store+walker template, fold the expanded
+//!   text back (parse + `COUNT`/`DIGEST` verification), build the settlement
+//!   receipt from the folded digests, and repeat until two consecutive passes
+//!   agree (through `Kernel::Fix::Fix`, at most 8 passes). Then write the
+//!   template into `Dir` (`Generated/`), the expanded text into `Target`
+//!   (`OUT_DIR/Expanded/`) and the receipt template into `Dir` (its expansion
+//!   into `Target`). Returns the number of passes the settlement took.
 //! - MUST refuse a registry set that does not settle in eight passes with
 //!   `"generated registries did not settle in 8 passes"`.
 //! - MUST return any render or fold error with its file name.
@@ -32,7 +31,11 @@ use std::path::Path;
 use Compositional::Build::Build;
 
 use super::{
-	Fold_Registry, Registry_Spec, Settlement_Registry, Settlement_Template, Write,
+	Fold_Registry,
+	Registry_Spec,
+	Settlement_Registry,
+	Settlement_Template,
+	Write,
 	Write_Target,
 };
 

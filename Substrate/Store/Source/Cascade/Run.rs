@@ -15,8 +15,8 @@
 //!
 //! ## Limits
 //!
-//! - Driver: `Kernel::Fix::Fix`; law: idempotent and bounded; gate: `Result`
-//!   on `Oscillates`/`Unsettled`/`Step`.
+//! - Driver: `Kernel::Fix::Fix`; law: idempotent and bounded; gate: `Result` on
+//!   `Oscillates`/`Unsettled`/`Step`.
 //! - Order is a property of the declared `Reducer` table, not a literal list; a
 //!   new reducer joins by declaring its `Reads` and `Writes`.
 //! - `After` edges run in their own transactions after commit; a failing

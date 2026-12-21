@@ -64,8 +64,11 @@ Family! {
 
 	Key: |Each: &Type| format!(
 		"{}@{}@{}",
+
 		Each.ID,
+
 		Each.Module,
+
 		Each.Line.unwrap_or(0)
 	),
 

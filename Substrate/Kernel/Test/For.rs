@@ -35,8 +35,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Kernel::For::For;
-use Kernel::Recursor::Recursor;
+use Kernel::{For::For, Recursor::Recursor};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 struct Double;
@@ -94,9 +93,5 @@ fn apply_equals_the_recursor_on_the_fact() {
 
 #[test]
 fn apply_passes_a_refusal_through() {
-	assert_eq!(
-		For::New(Refuse, 3u32).Apply(),
-
-		Err(String::from("refused 3"))
-	);
+	assert_eq!(For::New(Refuse, 3u32).Apply(), Err(String::from("refused 3")));
 }

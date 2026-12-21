@@ -71,4 +71,3 @@ Family! {
 
 	Message: "every round names its input digest and state hash",
 }
-

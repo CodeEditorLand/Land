@@ -35,7 +35,9 @@
 )]
 
 use Constructive::Registry::{
-	Fold_Registry, Settlement_Registry, Settlement_Template,
+	Fold_Registry,
+	Settlement_Registry,
+	Settlement_Template,
 };
 
 fn Generated(Count:usize, Digest:&str, Rows:&[(&str, &str)]) -> String {
@@ -62,7 +64,6 @@ fn fold_returns_the_rows_on_matching_count_and_digest() {
 
 	assert_eq!(
 		Folded,
-
 		vec![
 			vec![String::from("a"), String::from("b")],
 			vec![String::from("c"), String::from("d")],
@@ -80,9 +81,7 @@ fn fold_refuses_count_digest_and_shape_faults() {
 
 	let Bad_Digest = Generated(1, "0000", &[("a", "b")]);
 
-	assert!(
-		Fold_Registry(&Bad_Digest).expect_err("digest").contains("DIGEST")
-	);
+	assert!(Fold_Registry(&Bad_Digest).expect_err("digest").contains("DIGEST"));
 
 	assert!(
 		Fold_Registry("pub const COUNT:usize = 0;")
@@ -111,7 +110,6 @@ fn settlement_registry_round_trips_through_fold() {
 
 	assert_eq!(
 		Rows,
-
 		vec![vec![String::from("One.rs"), String::from("2"), One]]
 	);
 }
@@ -143,7 +141,8 @@ fn Unfoldable_Render(_Knowledge:&std::path::Path) -> Result<String, String> {
 	Ok(String::from("pub const COUNT:usize = 0;"))
 }
 
-static Toggle:std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+static Toggle:std::sync::atomic::AtomicUsize =
+	std::sync::atomic::AtomicUsize::new(0);
 
 fn Alternating_Render(_Knowledge:&std::path::Path) -> Result<String, String> {
 	let Step = Toggle.fetch_add(1, std::sync::atomic::Ordering::SeqCst) % 2;

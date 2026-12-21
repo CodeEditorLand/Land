@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Recursor<Fact>` exposes `Apply(<Fact>) -> <Out>`; `Out` is the
-//!   recursor's result type for that fact.
+//! - `Recursor<Fact>` exposes `Apply(<Fact>) -> <Out>`; `Out` is the recursor's
+//!   result type for that fact.
 //! - `Apply` MUST be pure and total over the fact type the implementation
 //!   accepts; a refusal is carried in `<Out>`, never a panic.
 //! - Implementations MUST NOT mutate external state.

@@ -879,6 +879,7 @@ macro_rules! Registry {
 
 						Value.Cell_Token().to_string()
 					},
+
 					$(
 					{
 						let Value = ($Column)(Each);

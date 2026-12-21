@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<State>, <Delta>) -> Result`: the version advances to `VersionTo`,
-//!   the content digest becomes `AfterDigest` and `Dirty` becomes `DirtyTo`.
+//! - `Fn(<State>, <Delta>) -> Result`: the version advances to `VersionTo`, the
+//!   content digest becomes `AfterDigest` and `Dirty` becomes `DirtyTo`.
 //! - `Fn` MUST refuse a delta for another state, from another version or
 //!   expecting another digest (mechanism: `Result`).
 //!
@@ -12,7 +12,10 @@
 //! - Pure; the caller owns persistence.
 
 /// Apply one delta to a state.
-pub fn Fn(State:&crate::State::Type, Delta:&crate::Delta::Type) -> Result<crate::State::Type, String> {
+pub fn Fn(
+	State:&crate::State::Type,
+	Delta:&crate::Delta::Type,
+) -> Result<crate::State::Type, String> {
 	if Delta.State != State.Key() {
 		return Err(format!(
 			"delta is for `{}`, not `{}`",

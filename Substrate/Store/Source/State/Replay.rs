@@ -16,6 +16,7 @@
 /// ordered steps.
 pub fn Fn(
 	Start:&crate::State::Type,
+
 	Steps:&[crate::State::Step::Struct],
 ) -> Result<(crate::State::Type, Vec<crate::Delta::Type>), String> {
 	let mut One = Start.clone();

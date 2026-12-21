@@ -32,13 +32,15 @@ fn a_round_settles_when_no_content_changes() {
 	)
 	.expect("write rail");
 
-	let First = Store::Round::Advance::Fn(&Fixture.Store()).expect("first round");
+	let First =
+		Store::Round::Advance::Fn(&Fixture.Store()).expect("first round");
 
 	assert_eq!(First.Round, 1);
 
 	assert!(!First.Settled, "the first round has no previous state");
 
-	let Second = Store::Round::Advance::Fn(&Fixture.Store()).expect("second round");
+	let Second =
+		Store::Round::Advance::Fn(&Fixture.Store()).expect("second round");
 
 	assert_eq!(Second.Round, 2);
 

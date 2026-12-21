@@ -4,8 +4,8 @@
 //!
 //! - `Fn(<Existing>, <Rules>, <Budget>) -> Result`: MUST fold rules over
 //!   existing rails through `Kernel::Fix::Fix` to a fixed point bounded by
-//!   `Budget` (minimum 1), deriving `All`, `Any`, `Not`, `Implies` and
-//!   `Unless` rails.
+//!   `Budget` (minimum 1), deriving `All`, `Any`, `Not`, `Implies` and `Unless`
+//!   rails.
 //! - MUST append `Touch` rows only on state change and MUST be idempotent: a
 //!   second run with the same inputs changes nothing.
 //! - MUST refuse an absent input rail by name, a cycle or a runaway exceeding
@@ -13,8 +13,8 @@
 //!
 //! ## Limits
 //!
-//! - Driver: `Kernel::Fix::Fix`; law: idempotent and bounded; gate: `Result`
-//!   on `Oscillates`/`Unsettled`/`Step`.
+//! - Driver: `Kernel::Fix::Fix`; law: idempotent and bounded; gate: `Result` on
+//!   `Oscillates`/`Unsettled`/`Step`.
 //! - Cohesive mechanism: the fold and its single-rule evaluation step.
 
 use bbtree::unsync::BBTreeMap;

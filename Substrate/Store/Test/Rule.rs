@@ -13,8 +13,8 @@
 //!
 //! ## Limits
 //!
-//! - Validation is exercised on fixed rows only; unknown kinds, wrong arity
-//!   and tampered digests are checked for refusal, not exact wording.
+//! - Validation is exercised on fixed rows only; unknown kinds, wrong arity and
+//!   tampered digests are checked for refusal, not exact wording.
 //! - The fold's fixed budget and larger graphs are covered by the `Apply`
 //!   child.
 

@@ -530,8 +530,8 @@ fn the_store_requirements_projection_is_current() {
 		Projective::File::Gate(CrateDir, "Reducers.md", &Text)
 			.expect("the reducers projection is current");
 
-		let Order =
-			Store::Cascade::Run::Order(&Store).expect("derives the cascade order");
+		let Order = Store::Cascade::Run::Order(&Store)
+			.expect("derives the cascade order");
 
 		assert_eq!(
 			Order,

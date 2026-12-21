@@ -234,6 +234,4 @@ pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
 /// `Provider::Defaults()` is empty: the provider rows are derived by
 /// `Maintain::Derive::Provider` from `Common::Route::Swallow`, and `Store`
 /// cannot depend on `Common` or `Maintain`.
-fn Defaults_Decl() -> Vec<Type> {
-	Vec::new()
-}
+fn Defaults_Decl() -> Vec<Type> { Vec::new() }

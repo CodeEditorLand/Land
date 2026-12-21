@@ -73,8 +73,11 @@ fn Event_Row(Module:&str, Name:&str) -> Event::Type {
 fn candidates_derive_one_row_per_member_for_module_events() {
 	let At = Scratch("transition-derive");
 
-	StateFamily::Write(&At, &[Family("DocumentState", "vs/doc.ts", &["Clean", "Dirty"])])
-		.expect("write state family");
+	StateFamily::Write(
+		&At,
+		&[Family("DocumentState", "vs/doc.ts", &["Clean", "Dirty"])],
+	)
+	.expect("write state family");
 
 	Event::Write(&At, &[Event_Row("vs/doc.ts", "Edit")]).expect("write event");
 
@@ -83,13 +86,12 @@ fn candidates_derive_one_row_per_member_for_module_events() {
 
 	assert_eq!(Rows.len(), 2);
 
-	assert!(Rows.iter().all(|Each| Each.Event == "Edit"
-		&& Each.Guard == "Edit"
-		&& Each.To == "Any"));
+	assert!(Rows.iter().all(|Each| {
+		Each.Event == "Edit" && Each.Guard == "Edit" && Each.To == "Any"
+	}));
 
 	assert_eq!(
 		Rows.iter().map(|Each| Each.From.as_str()).collect::<Vec<_>>(),
-
 		vec!["Clean", "Dirty"]
 	);
 

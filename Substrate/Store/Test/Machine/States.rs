@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Machine::States::Fn` MUST return every `From` and `To` state of the
-//!   named machine, sorted and deduplicated.
+//! - `Machine::States::Fn` MUST return every `From` and `To` state of the named
+//!   machine, sorted and deduplicated.
 //! - Rows of another machine MUST be excluded from the state set.
 //!
 //! ## Limits

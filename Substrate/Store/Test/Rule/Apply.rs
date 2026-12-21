@@ -42,7 +42,8 @@ fn Apply_Derives_Every_Kind_And_Is_Idempotent() {
 		Rule_Row("Unless", "Rail/Unless", "Unless", &["Rail/A", "Rail/B"]),
 	];
 
-	let (Rails, Touches) = Rule::Apply::Fn(&Existing, &Rules, 4).expect("folds");
+	let (Rails, Touches) =
+		Rule::Apply::Fn(&Existing, &Rules, 4).expect("folds");
 
 	let State = |ID:&str| {
 		Rails.iter().find(|Each| Each.ID == ID).map(|Each| Each.State.clone())
@@ -75,7 +76,8 @@ fn Apply_Derives_Every_Kind_And_Is_Idempotent() {
 fn An_Absent_Input_Refuses_By_Name() {
 	let Rules = vec![Rule_Row("R", "Rail/T", "Any", &["Rail/Missing"])];
 
-	let Error = Rule::Apply::Fn(&[], &Rules, 4).expect_err("absent rail refuses");
+	let Error =
+		Rule::Apply::Fn(&[], &Rules, 4).expect_err("absent rail refuses");
 
 	assert!(
 		Error.contains("Rail/Missing"),
@@ -89,7 +91,8 @@ fn A_Cycle_Is_Refused_By_The_Budget() {
 
 	let Rules = vec![Rule_Row("Flip", "Rail/A", "Not", &["Rail/A"])];
 
-	let Error = Rule::Apply::Fn(&Existing, &Rules, 4).expect_err("cycle refuses");
+	let Error =
+		Rule::Apply::Fn(&Existing, &Rules, 4).expect_err("cycle refuses");
 
 	assert!(
 		Error.contains("fixed point"),

@@ -156,4 +156,3 @@ fn Defaults_Decl() -> Vec<Type> {
 		})
 		.collect()
 }
-

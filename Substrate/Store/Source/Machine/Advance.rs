@@ -4,8 +4,8 @@
 //!
 //! - `Fn(<Row>, <Machine>, <From>, <Event>) -> Result`: MUST return the `To`
 //!   state of the matching transition.
-//! - An event with no transition from the current state MUST be refused by
-//!   name (mechanism: `Result`).
+//! - An event with no transition from the current state MUST be refused by name
+//!   (mechanism: `Result`).
 //!
 //! ## Limits
 //!

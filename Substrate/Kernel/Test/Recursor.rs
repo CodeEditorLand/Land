@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Recursor<Fact>::Apply(<Fact>) -> <Out>` MUST return the recursor's
-//!   result for the fact.
+//! - `Recursor<Fact>::Apply(<Fact>) -> <Out>` MUST return the recursor's result
+//!   for the fact.
 //! - `Apply` MUST be pure: repeated calls on the same input MUST return the
 //!   same value.
 //! - A refusing recursor MUST return its refusal in `<Out>` unchanged.

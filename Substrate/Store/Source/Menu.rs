@@ -5,9 +5,9 @@
 //! - `Menu` rows `{ Command, Group, When, Module, Line }` MUST record one menu
 //!   item per module append, naming command, group, when-clause and declaration
 //!   site.
-//! - The key MUST include the declaration line
-//!   (`Command@Group@Module@Line`): one module may append the same command and
-//!   group at two different sites, and each append is its own row.
+//! - The key MUST include the declaration line (`Command@Group@Module@Line`):
+//!   one module may append the same command and group at two different sites,
+//!   and each append is its own row.
 //! - Rows MUST be declared through `Family!` (`Projection: "menus"`, `Key_Mode:
 //!   Summary`); a menu item without a command MUST be refused.
 //!
@@ -44,9 +44,13 @@ Family! {
 
 	Key: |Each: &Type| format!(
 		"{}@{}@{}@{}",
+
 		Each.Command,
+
 		Each.Group,
+
 		Each.Module,
+
 		Each.Line.unwrap_or(0)
 	),
 

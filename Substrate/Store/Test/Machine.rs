@@ -87,8 +87,8 @@ fn A_Complete_Transition_Is_Accepted_And_A_Missing_Guard_Is_Refused() {
 
 	Bad.Guard.clear();
 
-	let Fault =
-		Machine::Validate(Path::new(""), &Bad).expect_err("empty guard refuses");
+	let Fault = Machine::Validate(Path::new(""), &Bad)
+		.expect_err("empty guard refuses");
 
 	assert!(
 		Fault.contains("Document:Clean:Edit") && Fault.contains("no guard"),

@@ -749,8 +749,9 @@ Table! {
 }
 
 /// Fold, expand, fold the registry set until it settles (the loop lives in
-/// `Registry::Settle::Settle`), then write the templates into `Dir` and the expanded
-/// forms into `Target`. Returns the number of passes the settlement took.
+/// `Registry::Settle::Settle`), then write the templates into `Dir` and the
+/// expanded forms into `Target`. Returns the number of passes the settlement
+/// took.
 pub fn Settle_Registries(
 	Directives:&mut Build,
 

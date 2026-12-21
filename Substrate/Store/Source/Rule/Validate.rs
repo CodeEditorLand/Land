@@ -14,28 +14,20 @@
 //! - Cohesive gate: one validation closure, shared by write and `Consistent`.
 
 /// Validate one rule row at write.
-pub fn Fn(_Store:&std::path::Path, Each:&crate::Rule::Type) -> Result<(), String> {
+pub fn Fn(
+	_Store:&std::path::Path,
+	Each:&crate::Rule::Type,
+) -> Result<(), String> {
 	Operational::Seal::Require(
 		"a rule",
-
-		&[
-			("Id", &Each.ID),
-
-			("Target", &Each.Target),
-
-			("Kind", &Each.Kind),
-		],
+		&[("Id", &Each.ID), ("Target", &Each.Target), ("Kind", &Each.Kind)],
 	)?;
 
 	Operational::Seal::One_Of(
 		"rule",
-
 		&Each.ID,
-
 		"kind",
-
 		&Each.Kind,
-
 		&["All", "Any", "Not", "Implies", "Unless"],
 	)?;
 
@@ -55,11 +47,8 @@ pub fn Fn(_Store:&std::path::Path, Each:&crate::Rule::Type) -> Result<(), String
 		if Each.Inputs.len() != Needed {
 			return Err(format!(
 				"rule `{}` kind `{}` needs {Needed} input(s), got {}",
-
 				Each.ID,
-
 				Each.Kind,
-
 				Each.Inputs.len()
 			));
 		}

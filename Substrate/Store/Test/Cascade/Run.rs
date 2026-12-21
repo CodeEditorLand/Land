@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Cascade::Run::Fn(<Store>) -> Result` MUST run a `Compose` target in the step
-//!   and a `Before` target before the step; both MUST leave a `Key` row.
+//! - `Cascade::Run::Fn(<Store>) -> Result` MUST run a `Compose` target in the
+//!   step and a `Before` target before the step; both MUST leave a `Key` row.
 //! - An `After` edge MUST run after the source step commits.
 //! - A failing `After` edge MUST fail the cascade naming the target, while the
 //!   source step's reduction MUST remain committed (mechanism: `Result`).
@@ -22,7 +22,6 @@
 use Store::{Cascade, Connection};
 
 use crate::Support::Scratch;
-
 use super::{Edge, Seed};
 
 #[test]

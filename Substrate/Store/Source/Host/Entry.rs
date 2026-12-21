@@ -121,8 +121,8 @@ fn Defaults_Decl() -> Vec<Type> {
 		Row("Tauri", "Element/Sky/Target/_astro", "_astro", "Disk"),
 		Row("Tauri", "Element/Sky/Target/index.html", "index.html", "Disk"),
 		Row("Tauri", Vs, "Static/Application/vs", "Disk"),
-		// `importAMDNodeModule("@xterm/addon-...", "lib/...")` resolves against
-		// `nodeModulesPath` = `vs/../../node_modules`, i.e.
+		// `importAMDNodeModule("@xterm/addon-...", "lib/...")` resolves
+		// against `nodeModulesPath` = `vs/../../node_modules`, i.e.
 		// `Resources/Static/Application/node_modules`; without it the webview
 		// gets the HTML fallback for the addon imports (4x `Unexpected token
 		// '<'` in console).
@@ -133,9 +133,10 @@ fn Defaults_Decl() -> Vec<Type> {
 			"Disk",
 		),
 		// The renderer's `ExtensionsScannerService` scans
-		// `builtinExtensionsPath` = `/Static/extensions` (AppRoot + ../extensions)
-		// through the file service → `Resources/Static/extensions`; place the
-		// builtin extensions there so they are readable on disk.
+		// `builtinExtensionsPath` = `/Static/extensions` (AppRoot +
+		// ../extensions) through the file service →
+		// `Resources/Static/extensions`; place the builtin extensions there so
+		// they are readable on disk.
 		Row("Tauri", Extensions, "Static/extensions", "Disk"),
 		Row("Tauri", Worker, "Worker.js", "Disk"),
 		Row("Tauri", WorkerDir, "Worker", "Disk"),
@@ -169,12 +170,7 @@ fn Defaults_Decl() -> Vec<Type> {
 			"Embed",
 		),
 		Row("Tauri-Embed", Vs, "Static/Application/vs", "Embed"),
-		Row(
-			"Tauri-Embed",
-			Extensions,
-			"Static/extensions",
-			"Disk",
-		),
+		Row("Tauri-Embed", Extensions, "Static/extensions", "Disk"),
 		Row("Tauri-Embed", Worker, "Worker.js", "Embed"),
 		Row("Tauri-Embed", WorkerDir, "Worker", "Embed"),
 		Row("Tauri-Embed", WorkerTelemetry, "Telemetry", "Embed"),

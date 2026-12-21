@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - Declares the child `Run`, which owns `Order` and `Run`.
-//! - `Cascade::Run::Order(<Store>) -> Vec<String>`: every `Kind: Reduce` reducer
-//!   (except `Cascade::Run`) in dependency order derived from `Reducer`
+//! - `Cascade::Run::Order(<Store>) -> Vec<String>`: every `Kind: Reduce`
+//!   reducer (except `Cascade::Run`) in dependency order derived from `Reducer`
 //!   `Reads`/`Writes`; ties break by `Reducer::Defaults()` order, then id.
 //! - `Cascade::Run::Fn(<Store>) -> Vec<String>`: runs each pass through
 //!   `Kernel::Fix::Fix` with at most 4 passes; MUST return the steps that
@@ -21,8 +21,8 @@
 //!   new reducer joins by declaring its `Reads` and `Writes`.
 //! - `After` edges run in their own transactions after commit; a failing
 //!   `After` target does not roll the source step back.
-//! - Schema index: declaration file only; `Run` owns the ordering and the
-//!   fixed point. Callers name the leaves `Cascade::Run::Fn` and
+//! - Schema index: declaration file only; `Run` owns the ordering and the fixed
+//!   point. Callers name the leaves `Cascade::Run::Fn` and
 //!   `Cascade::Run::Order`.
 
 pub mod Run;
