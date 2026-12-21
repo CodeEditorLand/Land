@@ -95,6 +95,10 @@ fn Defaults_Decl() -> Vec<Type> {
 
 	let Worker = "Element/Worker/Target/Worker.js";
 
+	let WorkerDir = "Element/Worker/Target/Worker";
+
+	let WorkerTelemetry = "Element/Worker/Target/Telemetry";
+
 	vec![
 		// Tauri (FileSystem): the resource map of the disk dispersion.
 		Row(
@@ -119,6 +123,8 @@ fn Defaults_Decl() -> Vec<Type> {
 		Row("Tauri", Vs, "Static/Application/vs", "Disk"),
 		Row("Tauri", Extensions, "Static/Application/extensions", "Disk"),
 		Row("Tauri", Worker, "Worker.js", "Disk"),
+		Row("Tauri", WorkerDir, "Worker", "Disk"),
+		Row("Tauri", WorkerTelemetry, "Telemetry", "Disk"),
 		Row("Tauri", Asar, "Static/Application/node_modules.asar", "Disk"),
 		// Tauri-Embed: the embedded dispersion. The eight files are placed as
 		// resources; the workbench tree and the frontend are declared as
@@ -155,6 +161,8 @@ fn Defaults_Decl() -> Vec<Type> {
 			"Embed",
 		),
 		Row("Tauri-Embed", Worker, "Worker.js", "Embed"),
+		Row("Tauri-Embed", WorkerDir, "Worker", "Embed"),
+		Row("Tauri-Embed", WorkerTelemetry, "Telemetry", "Embed"),
 		Row(
 			"Tauri-Embed",
 			Asar,
@@ -250,6 +258,8 @@ fn Defaults_Decl() -> Vec<Type> {
 		Row("Sky", Extensions, "Static/Application/extensions", "Disk"),
 		Row("Sky", Asar, "Static/Application/node_modules.asar", "Disk"),
 		Row("Sky", Worker, "Worker.js", "Disk"),
+		Row("Sky", WorkerDir, "Worker", "Disk"),
+		Row("Sky", WorkerTelemetry, "Telemetry", "Disk"),
 		Row(
 			"Sky",
 			Cocoon,

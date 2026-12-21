@@ -30,17 +30,56 @@ pub fn Emit_Cfg_Flags(
 ) -> Result<(), String> {
 	Directives.Watch(&Knowledge.to_string_lossy());
 
+	// Store-less (R17) and unseeded stores fall back to the compiled-in
+	// defaults: the default selection (`Active`) picks the default
+	// composition, whose provided capabilities decide the `land_cap_*` flags.
+	let Emit_Defaults = |Directives:&mut Build| -> Result<(), String> {
+		let Capabilities = Store::Capability::Defaults();
+
+		let Compositions = Store::Composition::Defaults();
+
+		let Selection = Store::Selection::Defaults();
+
+		let Some(Active) = Selection.iter().find(|Each| Each.ID == "Active") else {
+			return Ok(());
+		};
+
+		let Some(Composition) =
+			Compositions.iter().find(|Each| Each.ID == Active.Composition)
+		else {
+			return Ok(());
+		};
+
+		let CfgText = Store::Emit::Cfg_Flags(Composition, &Capabilities);
+
+		let (Checks, Values) =
+			Compositional::Cfg::Cfg::Parse_Directives(&CfgText)?;
+
+		for Name in Checks.Names() {
+			Directives.Check(Name);
+		}
+
+		Directives.From_Cfg(&Values);
+
+		Ok(())
+	};
+
 	if !Knowledge.is_file() {
-		return Ok(());
+		Directives.Warn(
+			"Knowledge.redb is absent (R17); emitting cfg flags from compiled-in \
+			 defaults",
+		);
+
+		return Emit_Defaults(Directives);
 	}
 
 	let Some(Snapshot) = Store::Snapshot::Emit_Load_Optional(Knowledge)? else {
 		Directives.Warn(
 			"Knowledge.redb has no `Active` selection row (unseeded store); \
-			 emitting no cfg flags (compiled-in defaults)",
+			 emitting cfg flags from compiled-in defaults",
 		);
 
-		return Ok(());
+		return Emit_Defaults(Directives);
 	};
 
 	let Rails = Snapshot.Rails;

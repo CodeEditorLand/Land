@@ -124,7 +124,7 @@ const CRAWLER = String.raw`
 		};
 		if (kind === "html") {
 			for (const m of text.matchAll(/<(?:script|img|iframe|source|link|audio|video)\b[^>]*?\b(?:src|href)\s*=\s*["']([^"']+)["']/gi)) add(m[1]);
-			for (const m of text.matchAll(/["']([^"'\s]+\.(?:js|mjs|css|json|png|svg|woff2?|wasm))["']/gi)) add(m[1]);
+			for (const m of text.matchAll(/["']([^"'\s]+\.(?:js|mjs|css|json|png|svg|woff2?|wasm)(?:\?[^"'\s]*)?)["']/gi)) add(m[1]);
 		} else if (kind === "css") {
 			for (const m of text.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/gi)) add(m[1]);
 			for (const m of text.matchAll(/@import\s+["']([^"']+)["']/gi)) add(m[1]);
