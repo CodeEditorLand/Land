@@ -740,6 +740,12 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						return Found;
 					}
 
+					// Generated tables carry trigger paths as string data; they
+					// are not executable exit sites and must not self-match.
+					if Relative.contains("/Generated/") {
+						return Found;
+					}
+
 					for (Index, Line) in Text.lines().enumerate() {
 						if Line.trim_start().starts_with("//") {
 							continue;
