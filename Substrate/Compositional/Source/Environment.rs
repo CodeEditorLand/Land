@@ -370,11 +370,11 @@ pub fn Emit_Tier_Features(
 		);
 
 		if Routed && Declared.contains(Base) {
-			Directives.Value("feature", Base);
+			Directives.Cfg_Value("feature", Base);
 		}
 
 		if Declared.contains(&Exact) {
-			Directives.Value("feature", &Exact);
+			Directives.Cfg_Value("feature", &Exact);
 		}
 	}
 }

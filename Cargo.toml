@@ -365,11 +365,14 @@ oxc_transformer = { version = "0.163.0" }
 
 # --- WebAssembly runtime -----------------------------------------------------
 wasmparser = { version = "0.264.0" }
-wasmtime = { version = "51.0.2" }
-wasmtime-wasi = { version = "51.0.2" }
+wasmtime = { version = "52.0.0" }
+wasmtime-wasi = { version = "52.0.0" }
 
 # --- Version control ---------------------------------------------------------
-git2 = { version = "0.22.0" }
+# The `ssh` feature compiles libssh2 into libgit2: every `Source` remote is
+# `ssh://git@github.com/...`, and without it libgit2 refuses the URL with
+# "unsupported URL protocol" and Repository::Pin/Save cannot verify or push.
+git2 = { version = "0.22.0", features = ["ssh"] }
 
 # --- Archives and compression ------------------------------------------------
 flate2 = { version = "1.1.11" }
