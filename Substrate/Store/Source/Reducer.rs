@@ -578,10 +578,19 @@ fn Run_Inner(Store:&Path, Id:&str) -> Result<String, String> {
 			"Check::Run" => {
 				let Diagnostics = crate::Check::Run(Store)?;
 
-				let Diagnostic_Parts:Vec<String> =
+				let mut Diagnostic_Parts:Vec<String> =
 					S!(Mapped(Diagnostics, |Each| {
 						format!("{}@{}", Each.Check, Each.Subject)
 					}));
+
+				// The digest must be order-independent: a check that builds
+				// its findings from a hash-keyed collection can return the same
+				// set in a different order on each call, and an unsorted digest
+				// then looks like a new reduction every pass so the cascade
+				// never settles.
+				Diagnostic_Parts.sort();
+
+				Diagnostic_Parts.dedup();
 
 				let Digest =
 					Projective::File::Digest_Of(&Diagnostic_Parts.join(";"));
