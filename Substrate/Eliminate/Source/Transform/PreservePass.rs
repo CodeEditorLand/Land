@@ -6,7 +6,8 @@
 //!   Result::Type<Option<String>>`: parse the working text, walk every block
 //!   innermost first, inline the first eligible binding whose read and
 //!   declaration can be located by span, and return the text after the two
-//!   edits; `Ok(None)` when no binding was eligible.
+//!   edits; when no block yields a binding, inline a private top-level `const`
+//!   whose name occurs once in the file; `Ok(None)` when nothing was eligible.
 //! - `MUST` edit only the read (replaced by the initialiser's source text,
 //!   wrapped or prefixed as `Find` requires) and the declaration (removed)
 //!   (mechanism: two `Edit::Struct` values applied by `Edit::Fn`).
@@ -51,7 +52,216 @@ pub fn Fn(
 
 	Search.visit_file(&AST);
 
-	Ok(Search.Found)
+	match Search.Found {
+		Some(Next) => return Ok(Some(Next)),
+
+		None => {},
+	}
+
+	Ok(Top(Working, Options, &AST))
+}
+
+/// Inline a private top-level `const` used once in the file, or report none.
+///
+/// The count is over identifier tokens in the whole source: a macro token
+/// stream, a type position or a pattern mention counts too, so a const used
+/// anywhere but a single expression path is refused.
+fn Top(
+	Working:&str,
+
+	Options:&Options::Struct,
+
+	AST:&syn::File,
+) -> Option<String> {
+	for Item in &AST.items {
+		let syn::Item::Const(Const) = Item else {
+			continue;
+		};
+
+		match &Const.vis {
+			syn::Visibility::Inherited => {},
+
+			_ => continue,
+		}
+
+		match !Options.InlineComments && !Const.attrs.is_empty() {
+			true => continue,
+
+			false => {},
+		}
+
+		match !Const.generics.params.is_empty() {
+			true => continue,
+
+			false => {},
+		}
+
+		let Name = Const.ident.to_string();
+
+		match Name == "Eliminated" {
+			true => continue,
+
+			false => {},
+		}
+
+		match Occurrences(Working, &Name) {
+			1 => {},
+
+			_ => continue,
+		}
+
+		match super::Safe::Fn(&Const.expr, Options.MaxSize) {
+			true => {},
+
+			false => continue,
+		}
+
+		let mut Locator = Locator { Name:&Name, Init:&Const.expr, Found:None };
+
+		Locator.visit_file(AST);
+
+		let Some(Found) = Locator.Found else { continue };
+
+		match Splice(Working, Const, &Name, &Found) {
+			Some(Next) => return Some(Next),
+
+			None => continue,
+		}
+	}
+
+	None
+}
+
+/// How many identifier tokens named `Name` the source holds besides the
+/// declaration's own identifier.
+pub(super) fn Occurrences(Source:&str, Name:&str) -> usize {
+	let Ok(Tokens) = Source.parse::<proc_macro2::TokenStream>() else {
+		return usize::MAX;
+	};
+
+	fn Walk(Stream:proc_macro2::TokenStream, Name:&str, Count:&mut usize) {
+		for Tree in Stream {
+			match Tree {
+				proc_macro2::TokenTree::Ident(Id) => {
+					match Id.to_string() == Name {
+						true => *Count += 1,
+
+						false => {},
+					}
+				},
+
+				proc_macro2::TokenTree::Group(Group) => {
+					Walk(Group.stream(), Name, Count)
+				},
+
+				_ => {},
+			}
+		}
+	}
+
+	let mut Count = 0usize;
+
+	Walk(Tokens, Name, &mut Count);
+
+	Count.saturating_sub(1)
+}
+
+/// The visitor that finds the one statement read of the const.
+struct Locator<'a> {
+	/// The const's name.
+	Name:&'a str,
+
+	/// The const's expression.
+	Init:&'a syn::Expr,
+
+	/// The located read, once found.
+	Found:Option<Find::Struct>,
+}
+
+impl<'a, 'ast> Visit<'ast> for Locator<'a> {
+	fn visit_block(&mut self, Block:&'ast syn::Block) {
+		for Stmt in &Block.stmts {
+			match self.Found {
+				Some(_) => return,
+
+				None => {},
+			}
+
+			if let Some(Found) = Find::Fn(Stmt, self.Name, self.Init) {
+				self.Found = Some(Found);
+			}
+		}
+
+		visit::visit_block(self, Block);
+	}
+}
+
+/// Build and apply the two edits for the located read and the const item.
+fn Splice(
+	Working:&str,
+
+	Const:&syn::ItemConst,
+
+	Name:&str,
+
+	Found:&Find::Struct,
+) -> Option<String> {
+	let (UseStart, UseEnd) = Span::Fn(Found.Span, Working)?;
+
+	let (InitStart, InitEnd) = Span::Tokens(&Const.expr, Working)?;
+
+	let InitText = Working.get(InitStart..InitEnd)?;
+
+	let (TypeStart, TypeEnd) = Span::Tokens(&Const.ty, Working)?;
+
+	let TypeText = Working.get(TypeStart..TypeEnd)?;
+
+	let Core =
+		format!("{{ let Eliminated: {TypeText} = {InitText}; Eliminated }}");
+
+	let Replacement = match Found.Literal {
+		true => {
+			let Literal = Working.get(UseStart..UseEnd)?.to_string();
+
+			Literal
+				.replace(&format!("{{{Name}}}"), &format!("{{{InitText}}}"))
+				.replace(&format!("{{{Name}:"), &format!("{{{InitText}:"))
+		},
+
+		false => {
+			match Found.Shorthand {
+				true => format!("{Name}: {Core}"),
+
+				false => Core,
+			}
+		},
+	};
+
+	let UseEdit = Edit::Struct {
+		End:UseEnd,
+
+		Expected:Working.get(UseStart..UseEnd)?.to_string(),
+
+		Replacement,
+
+		Start:UseStart,
+	};
+
+	let (ItemStart, ItemEnd) = Span::Tokens(Const, Working)?;
+
+	let (DeleteStart, DeleteEnd) = Span::Delete(ItemStart, ItemEnd, Working);
+
+	let LetEdit = Edit::Struct {
+		End:DeleteEnd,
+
+		Expected:Working.get(DeleteStart..DeleteEnd)?.to_string(),
+
+		Replacement:String::new(),
+
+		Start:DeleteStart,
+	};
+
+	Edit::Fn(Working, &[UseEdit, LetEdit])
 }
 
 /// The visitor that stops at the first block with a usable binding.

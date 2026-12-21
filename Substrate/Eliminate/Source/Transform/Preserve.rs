@@ -168,4 +168,42 @@ mod Tests {
 			Some(Expected.to_string())
 		);
 	}
+
+	/// A private top-level `const` used once is inlined at its read.
+	#[test]
+	fn TopConstInlined() {
+		let Input = "const N: usize = 5;\n\nfn f() {\n	g(N);\n}\n";
+
+		let Expected =
+			"\nfn f() {\n	g({ let Eliminated: usize = 5; Eliminated });\n}\n";
+
+		assert_eq!(
+			Fn(Input, &Options::Struct::Default()).expect("transform"),
+			Some(Expected.to_string())
+		);
+	}
+
+	/// A top-level `const` read twice is kept.
+	#[test]
+	fn TopConstUsedTwiceKept() {
+		let Input = "const N: usize = 5;\n\nfn f() {\n	g(N);\n	h(N);\n}\n";
+
+		assert!(
+			Fn(Input, &Options::Struct::Default())
+				.expect("transform")
+				.is_none()
+		);
+	}
+
+	/// A `pub` top-level const keeps its name.
+	#[test]
+	fn TopConstPublicKept() {
+		let Input = "pub const N: usize = 5;\n\nfn f() {\n	g(N);\n}\n";
+
+		assert!(
+			Fn(Input, &Options::Struct::Default())
+				.expect("transform")
+				.is_none()
+		);
+	}
 }

@@ -12,6 +12,10 @@
 //!   intervening statement - a literal, a bare path, a parenthesised one or a
 //!   reference to one; a field read is not movable because it copies the field
 //!   and leaves the base movable.
+//! - `Crossable(E:&Expr) -> bool`: whether the expression is a pure read or a
+//!   chain of allowlisted pure method calls on one; `Quiet(E, Stmts) -> bool`:
+//!   whether the statements neither write nor shadow a free name of the
+//!   expression (mechanism: `QuietCheck`, `FreeNames`, `Mentions`).
 //! - `MUST` count every expression node the visitor reaches (mechanism:
 //!   `NodeCounter`).
 //! - `MUST` treat an `unsafe` block anywhere in the tree as unsafe (mechanism:
@@ -32,7 +36,7 @@
 use syn::{
 	Expr,
 	Stmt,
-	visit::{Visit, visit_expr},
+	visit::{self, Visit, visit_expr},
 };
 
 /// Whether the initialiser is small enough and free of `unsafe`.
@@ -70,6 +74,203 @@ pub fn Movable(E:&Expr) -> bool {
 		Expr::Reference(Inner) => Movable(&Inner.expr),
 
 		_ => false,
+	}
+}
+
+/// Whether an expression may be evaluated at a later statement without
+/// changing its value: a pure read, or a chain of allowlisted pure method
+/// calls on one (`A.clone()`, `A.as_str().len()`).
+pub fn Crossable(E:&Expr) -> bool {
+	match E {
+		Expr::MethodCall(Call) => {
+			super::Splice::PureMethod(&Call.method.to_string())
+				&& Crossable(&Call.receiver)
+		},
+
+		_ => Pure(E),
+	}
+}
+
+/// Whether the intervening statements neither write nor shadow a free name of
+/// the initialiser.
+pub fn Quiet(E:&Expr, Stmts:&[Stmt]) -> bool {
+	let mut Names = Vec::new();
+
+	let mut Collector = FreeNames { Names:&mut Names };
+
+	Collector.visit_expr(E);
+
+	let mut Check = QuietCheck { Names:&Names, Quiet:true };
+
+	for Statement in Stmts {
+		Check.visit_stmt(Statement);
+	}
+
+	Check.Quiet
+}
+
+/// Whether the expression mentions one of the names.
+fn Mentions(E:&Expr, Names:&[String]) -> bool {
+	struct Walker<'a> {
+		/// The names to look for.
+		Names:&'a [String],
+
+		/// True once one is seen.
+		Found:bool,
+	}
+
+	impl<'ast> Visit<'ast> for Walker<'_> {
+		fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
+			if let Some(Id) = Node.path.get_ident() {
+				match self.Names.iter().any(|Each| *Each == Id.to_string()) {
+					true => self.Found = true,
+
+					false => {},
+				}
+			}
+
+			visit::visit_expr_path(self, Node);
+		}
+	}
+
+	let mut Walker = Walker { Names, Found:false };
+
+	Walker.visit_expr(E);
+
+	Walker.Found
+}
+
+/// The visitor that collects the free path names of an expression.
+struct FreeNames<'a> {
+	/// The names seen so far.
+	Names:&'a mut Vec<String>,
+}
+
+impl<'ast> Visit<'ast> for FreeNames<'_> {
+	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
+		if let Some(Id) = Node.path.get_ident() {
+			let Name = Id.to_string();
+
+			match self.Names.contains(&Name) {
+				true => {},
+
+				false => self.Names.push(Name),
+			}
+		}
+
+		visit::visit_expr_path(self, Node);
+	}
+}
+
+/// The visitor that refuses a statement that writes or shadows a free name.
+struct QuietCheck<'a> {
+	/// The free names to protect.
+	Names:&'a [String],
+
+	/// True while no statement touched a protected name.
+	Quiet:bool,
+}
+
+impl<'ast> Visit<'ast> for QuietCheck<'_> {
+	fn visit_expr_assign(&mut self, Node:&'ast syn::ExprAssign) {
+		match Mentions(&Node.left, self.Names) {
+			true => {
+				self.Quiet = false;
+
+				return;
+			},
+
+			false => {},
+		}
+
+		visit::visit_expr_assign(self, Node);
+	}
+
+	fn visit_expr_binary(&mut self, Node:&'ast syn::ExprBinary) {
+		match Node.op {
+			syn::BinOp::AddAssign(_)
+			| syn::BinOp::SubAssign(_)
+			| syn::BinOp::MulAssign(_)
+			| syn::BinOp::DivAssign(_)
+			| syn::BinOp::RemAssign(_)
+			| syn::BinOp::BitXorAssign(_)
+			| syn::BinOp::BitAndAssign(_)
+			| syn::BinOp::BitOrAssign(_)
+			| syn::BinOp::ShlAssign(_)
+			| syn::BinOp::ShrAssign(_) => {
+				match Mentions(&Node.left, self.Names) {
+					true => {
+						self.Quiet = false;
+
+						return;
+					},
+
+					false => {},
+				}
+			},
+
+			_ => {},
+		}
+
+		visit::visit_expr_binary(self, Node);
+	}
+
+	fn visit_expr_method_call(&mut self, Node:&'ast syn::ExprMethodCall) {
+		match Mentions(&Node.receiver, self.Names) {
+			true => {
+				self.Quiet = false;
+
+				return;
+			},
+
+			false => {},
+		}
+
+		visit::visit_expr_method_call(self, Node);
+	}
+
+	fn visit_expr_reference(&mut self, Node:&'ast syn::ExprReference) {
+		match Node.mutability.is_some() && Mentions(&Node.expr, self.Names) {
+			true => {
+				self.Quiet = false;
+
+				return;
+			},
+
+			false => {},
+		}
+
+		visit::visit_expr_reference(self, Node);
+	}
+
+	fn visit_pat_ident(&mut self, Node:&'ast syn::PatIdent) {
+		match self.Names.iter().any(|Each| *Each == Node.ident.to_string()) {
+			true => {
+				self.Quiet = false;
+
+				return;
+			},
+
+			false => {},
+		}
+
+		visit::visit_pat_ident(self, Node);
+	}
+
+	fn visit_macro(&mut self, Node:&'ast syn::Macro) {
+		let Text = Node.tokens.to_string();
+
+		match self.Names.iter().any(|Each| Text.contains(Each.as_str())) {
+			true => {
+				self.Quiet = false;
+
+				return;
+			},
+
+			false => {},
+		}
+
+		visit::visit_macro(self, Node);
 	}
 }
 

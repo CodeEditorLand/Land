@@ -15,16 +15,19 @@
 //!   exported, passes `Safe`, fits `Options.MaxSize` and, unless
 //!   `Options.InlineComments` is set, has no leading comment (mechanism:
 //!   `continue` guards).
-//! - `MUST` inline a single-use function declaration at its one call only when
-//!   the call is a plain callee (not `new`, not optional), the call is not
-//!   inside the declaration's own body, the declaration is not exported,
-//!   generic, a generator, overloaded or `this`-parameterised, the body reads
-//!   no `this`, `super` or `arguments`, and the rewritten text still parses
+//! - `MUST` inline a single-use function declaration at its one read only when
+//!   the read is an ordinary expression position (a plain call callee or an
+//!   argument; never a member base, `new` target, superclass, export name,
+//!   optional or type-argument call), the read is not inside the declaration's
+//!   own body, the declaration is not exported, generic, a generator,
+//!   overloaded or `this`-parameterised, the body reads no `this`, `super` or
+//!   `arguments`, no name the body reads freely is shadowed in a scope
+//!   enclosing the read (`FreeBody`), and the rewritten text still parses
 //!   (mechanism: `Function`, `Forbidden`, `Parses`).
 //! - `MUST` refuse a rewrite whose text no longer parses (mechanism: `Parses`
 //!   in `Pass` and `Function`).
-//! - `MUST` keep a non-literal initialiser out of a loop, closure or function
-//!   body below the declaration (mechanism: `Literal`, `Escapes`).
+//! - `MUST` keep a non-stable initialiser out of a loop, closure or function
+//!   body below the declaration (mechanism: `Stable`, `Escapes`).
 //! - `MUST` refuse a binding whose initialiser's free names are rebound or
 //!   shadowed between the declaration and the read (mechanism: `Hazards`,
 //!   `CollectHazards`).
@@ -287,7 +290,9 @@ fn Pass(
 		let DeclNode = Nodes.get_node(Scoping.symbol_declaration(SymbolId));
 
 		if let AstKind::Function(_) = DeclNode.kind() {
-			match Function(Source, FilePath, Options, &Semantic, SymbolId) {
+			match Function(
+				Source, FilePath, Options, &Semantic, SymbolId, &Hazards,
+			) {
 				Some(Next) => return Ok(Some(Next)),
 
 				None => continue,
@@ -397,9 +402,12 @@ fn Pass(
 		}
 
 		// A single-use initialiser may move past other statements; one read
-		// inside a loop or closure must be a literal, since the move would
-		// run it zero or many times or read a name that changed since.
-		match Literal(Init) || !Escapes(Nodes, RefNodeId, GrandNode.id()) {
+		// inside a loop or closure must be a literal or a name that is never
+		// rebound or shadowed anywhere, since the move would run it zero or
+		// many times or read a name that changed since.
+		match Stable(Init, &Free, &Hazards, DeclSpan.end)
+			|| !Escapes(Nodes, RefNodeId, GrandNode.id())
+		{
 			true => {},
 
 			false => continue,
@@ -560,6 +568,8 @@ fn Function(
 	Semantic:&oxc_semantic::Semantic<'_>,
 
 	SymbolId:SymbolId,
+
+	Hazards:&Hazards,
 ) -> Option<String> {
 	let Scoping = Semantic.scoping();
 
@@ -618,18 +628,37 @@ fn Function(
 
 	let RefNodeId = Reference.node_id();
 
-	// The only read must be the callee of a plain call: a callback, a `new`
-	// target or an optional call has no inline arrow form here.
-	let ParentNode = Nodes.parent_node(RefNodeId);
+	// A read in an export name is not an ordinary use: `export { F }` would
+	// become `export { (() => ...) }`.
+	match Exported(Nodes, RefNodeId) {
+		true => return None,
 
-	let AstKind::CallExpression(Call) = ParentNode.kind() else {
-		return None;
+		false => {},
+	}
+
+	// The read must sit where a function value is an ordinary expression: a
+	// plain call callee or an argument, never a member base, a `new` target,
+	// a superclass or an optional/typed call, which depend on the
+	// declaration's own function object (`name`, `length`, constructibility).
+	let Position = match Nodes.parent_kind(RefNodeId) {
+		AstKind::CallExpression(Call) => {
+			match Call.callee.span() == RefSpan {
+				true => !Call.optional && Call.type_arguments.is_none(),
+
+				false => true,
+			}
+		},
+
+		AstKind::StaticMemberExpression(_)
+		| AstKind::ComputedMemberExpression(_)
+		| AstKind::PrivateFieldExpression(_)
+		| AstKind::NewExpression(_)
+		| AstKind::Class(_) => false,
+
+		_ => true,
 	};
 
-	match Call.callee.span() == RefSpan
-		&& !Call.optional
-		&& Call.type_arguments.is_none()
-	{
+	match Position {
 		true => {},
 
 		false => return None,
@@ -646,6 +675,35 @@ fn Function(
 	// An arrow has no own `this`, `super` or `arguments`; a body that reads
 	// one would change meaning when moved into the arrow.
 	match Forbidden(Body) {
+		true => return None,
+
+		false => {},
+	}
+
+	// The body's free names must resolve to the same bindings at the call
+	// site: a nested scope there that declares one of them would shadow it.
+	let Free = FreeBody(Body);
+
+	let Shadowed = Nodes.ancestors(RefNodeId).any(|Each| {
+		let Span = Each.span();
+
+		let Contains =
+			Span.start <= Func.span.start && Span.end >= Func.span.end;
+
+		match Contains {
+			true => false,
+
+			false => {
+				Hazards.Bindings.iter().any(|(Name, Bound)| {
+					Free.iter().any(|Each| Each == Name)
+						&& Bound.start >= Span.start
+						&& Bound.end <= Span.end
+				})
+			},
+		}
+	});
+
+	match Shadowed {
 		true => return None,
 
 		false => {},
@@ -714,6 +772,53 @@ fn Function(
 
 		false => None,
 	}
+}
+
+/// The names a function body reads but does not declare: the names whose
+/// resolution must stay the same when the body moves to the call site.
+fn FreeBody(Body:&FunctionBody) -> Vec<String> {
+	struct Collector {
+		/// Names referenced in the body, in visit order.
+		Names:Vec<String>,
+
+		/// Names the body itself declares.
+		Locals:Vec<String>,
+	}
+
+	impl<'a> Visit<'a> for Collector {
+		fn visit_identifier_reference(
+			&mut self,
+			Each:&IdentifierReference<'a>,
+		) {
+			let Name = Each.name.to_string();
+
+			match self.Names.contains(&Name) {
+				true => {},
+
+				false => self.Names.push(Name),
+			}
+		}
+
+		fn visit_binding_identifier(&mut self, Each:&BindingIdentifier<'a>) {
+			let Name = Each.name.to_string();
+
+			match self.Locals.contains(&Name) {
+				true => {},
+
+				false => self.Locals.push(Name),
+			}
+		}
+	}
+
+	let mut Collector = Collector { Names:vec![], Locals:vec![] };
+
+	Collector.visit_function_body(Body);
+
+	Collector
+		.Names
+		.into_iter()
+		.filter(|Name| !Collector.Locals.contains(Name))
+		.collect()
 }
 
 /// Whether the declaration at `Span` is preceded by `export` or
@@ -964,6 +1069,8 @@ fn Safe(E:&Expression) -> bool {
 			| Expression::ClassExpression(_)
 			| Expression::JSXElement(_)
 			| Expression::JSXFragment(_)
+			| Expression::SequenceExpression(_)
+			| Expression::AssignmentExpression(_)
 	)
 }
 
@@ -991,9 +1098,18 @@ fn Pure(E:&Expression) -> bool {
 	}
 }
 
-/// Whether the initialiser is a constant literal: it may move into a loop or
-/// a closure body because evaluating it again yields the same value.
-fn Literal(E:&Expression) -> bool {
+/// Whether the initialiser yields the same value when evaluated again inside
+/// a loop or closure: a literal, or a bare name whose only binding is its own
+/// declaration and which is never rebound after the declaration.
+fn Stable(
+	E:&Expression,
+
+	Free:&[String],
+
+	Hazards:&Hazards,
+
+	DeclEnd:u32,
+) -> bool {
 	match E {
 		Expression::StringLiteral(_)
 		| Expression::NumericLiteral(_)
@@ -1006,8 +1122,25 @@ fn Literal(E:&Expression) -> bool {
 			Template.expressions.is_empty()
 		},
 
+		Expression::Identifier(_) => {
+			Free.iter().all(|Name| {
+				let Bindings = Hazards
+					.Bindings
+					.iter()
+					.filter(|(Each, _)| Each == Name)
+					.count();
+
+				let Written = Hazards
+					.Writes
+					.iter()
+					.any(|(Each, Span)| Each == Name && Span.start > DeclEnd);
+
+				Bindings == 1 && !Written
+			})
+		},
+
 		Expression::ParenthesizedExpression(Inner) => {
-			Literal(&Inner.expression)
+			Stable(&Inner.expression, Free, Hazards, DeclEnd)
 		},
 
 		_ => false,
@@ -1133,11 +1266,12 @@ fn NeedsParens(
 				)
 		},
 
+		Expression::SequenceExpression(_) => true,
+
 		Expression::BinaryExpression(_)
 		| Expression::LogicalExpression(_)
 		| Expression::ConditionalExpression(_)
 		| Expression::AssignmentExpression(_)
-		| Expression::SequenceExpression(_)
 		| Expression::AwaitExpression(_)
 		| Expression::YieldExpression(_) => Tight || Callee,
 
@@ -1594,11 +1728,81 @@ mod Tests {
 		assert!(Run(Source).is_none(), "closure capture must not inline");
 	}
 
-	/// A free name read inside a loop is not inlined even when never rebound.
+	/// A free name read inside a loop is not inlined when it is rebound.
 	#[test]
 	fn LoopFreeNameKept() {
-		let Source = "const A = 1;\nconst X = A;\nuse(A);\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n";
+		let Source = "let A = 1;\nconst X = A;\nuse(A);\nA = 2;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n";
 
 		assert!(Run(Source).is_none(), "loop free name must not inline");
+	}
+
+	/// A name that is never rebound is stable enough to move into a loop.
+	#[test]
+	fn LoopStableNameInlined() {
+		let Source = "const A = 1;\nuse(A);\nconst X = A;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n";
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(!Out.contains("const X"), "got: {Out}");
+
+		assert!(Out.matches("use(A);").count() >= 2, "got: {Out}");
+	}
+
+	/// A sequence initialiser is parenthesised in argument position.
+	#[test]
+	fn SequenceArgumentParenthesised() {
+		let Source = "const X = (a(), b);\nuse(X);\n";
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(Out.contains("use((a(), b))"), "got: {Out}");
+	}
+
+	/// A function used once as a callback is inlined as an arrow argument.
+	#[test]
+	fn FunctionAsCallbackInlined() {
+		let Source = "function Double(N: number): number {\n	return N * 2;\n}\nexport const Out = [1, 2].map(Double);\n";
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(Out.contains(".map(((N: number): number =>"), "got: {Out}");
+	}
+
+	/// A member read of the function object keeps the declaration.
+	#[test]
+	fn FunctionMemberKept() {
+		let Source =
+			"function F(): number {\n	return 1;\n}\nexport const N = F.name;\n";
+
+		assert!(Run(Source).is_none(), "function name read must not inline");
+	}
+
+	/// A constructed function keeps the declaration: an arrow is not a
+	/// constructor.
+	#[test]
+	fn FunctionConstructedKept() {
+		let Source = "function F(): number {\n	return 1;\n}\nexport const X = new F();\n";
+
+		assert!(Run(Source).is_none(), "new target must not inline");
+	}
+
+	/// A function exported by name keeps the declaration.
+	#[test]
+	fn FunctionExportedByNameKept() {
+		let Source = "function F(): number {\n	return 1;\n}\nexport { F };\n";
+
+		assert!(Run(Source).is_none(), "exported name must not inline");
+	}
+
+	/// A function whose body reads an outer name that the call site's scope
+	/// shadows is not inlined: the arrow would resolve to the shadow.
+	#[test]
+	fn ShadowedFunctionKept() {
+		let Source = "const A = 1;\nuse(A);\nfunction F(): number {\n	return A;\n}\nexport function G(): number {\n	const A = 2;\n	return F();\n}\n";
+
+		assert!(
+			Run(Source).is_none(),
+			"shadowed free name in a function body must not inline"
+		);
 	}
 }

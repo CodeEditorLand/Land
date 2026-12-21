@@ -343,11 +343,56 @@ fn Idempotent() {
 	assert!(Second.is_none(), "second pass must be a no-op:\n{}", First);
 }
 
+/// A field read crosses an effectful statement that does not touch its base.
+#[test]
+fn FieldCrossesEffectfulStatement() {
+	AssertEliminates(
+		"fn f() { let X = A.b; log(); g(X); }",
+		"fn f() { log(); g(A.b); }",
+	);
+}
+
+/// A field read does not cross a write to its base.
+#[test]
+fn FieldKeptWhenBaseMutated() {
+	AssertUnchanged("fn f() { let X = A.b; A.b = 2; g(X); }");
+}
+
+/// A clone crosses an effectful statement that does not touch its base.
+#[test]
+fn CloneCrossesEffectfulStatement() {
+	AssertEliminates(
+		"fn f() { let X = A.clone(); log(); g(X); }",
+		"fn f() { log(); g(A.clone()); }",
+	);
+}
+
+/// A clone does not cross a mutating method call on its base.
+#[test]
+fn CloneKeptWhenBaseMutated() {
+	AssertUnchanged("fn f() { let X = A.clone(); A.push(1); g(X); }");
+}
+
+/// A clone does not cross a shadow of its base.
+#[test]
+fn CloneKeptWhenShadowed() {
+	AssertUnchanged("fn f() { let X = A.clone(); let A = other; g(X); }");
+}
+
 /// A block-level `const` used once is inlined into its read.
 #[test]
 fn BlockConstInlined() {
 	AssertEliminates(
 		"fn f() { const N: usize = 5; g(N); }",
+		"fn f() { g({ let Eliminated: usize = 5; Eliminated }); }",
+	);
+}
+
+/// A private top-level `const` used once is inlined into its read.
+#[test]
+fn TopConstInlined() {
+	AssertEliminates(
+		"const N: usize = 5;\n\nfn f() { g(N); }",
 		"fn f() { g({ let Eliminated: usize = 5; Eliminated }); }",
 	);
 }

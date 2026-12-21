@@ -110,22 +110,7 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
-	let Count = Write(Store, Schemas)?;
-
-	let Metadata = serde_json::json!({
-		"Derivation":Derivation,
-		"Projection":Projection,
-		"Scanned":Scanned,
-		"Schema":SCHEMA,
-		"Scope":"global",
-		"Skipped":Skipped,
-	});
-
-	crate::Family::Write_Metadata(
-		Store,
-		&Table::Metadata_For(Projection),
-		&Metadata,
-	)?;
-
-	Ok(Count)
+	crate::Family::Write_With(
+		Store, Schemas, SCHEMA, Scanned, Skipped, Derivation, Projection, Write,
+	)
 }

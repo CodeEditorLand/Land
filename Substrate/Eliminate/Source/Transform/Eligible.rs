@@ -87,11 +87,26 @@ pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
 
 		// An impure initialiser may cross intervening statements only when they
 		// contain no effectful expression; a non-movable pure read (a field
-		// whose base could move) relies on `Live::Fn` for the base.
+		// whose base could move) or a chain of pure method calls on one may
+		// cross when the intervening statements neither write nor shadow its
+		// free names. `Live::Fn` still checks that a free name was not moved.
 		let Reordered = match Safe::Movable(&Candidate.Initializer) {
 			true => false,
 
-			false => Site != 0 && !Splice::Effectless(&StmtsAfter[..Site]),
+			false => {
+				match Site {
+					0 => false,
+
+					_ => {
+						!(Splice::Effectless(&StmtsAfter[..Site])
+							|| (Safe::Crossable(&Candidate.Initializer)
+								&& Safe::Quiet(
+									&Candidate.Initializer,
+									&StmtsAfter[..Site],
+								)))
+					},
+				}
+			},
 		};
 
 		match Reordered {

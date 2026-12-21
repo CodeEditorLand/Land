@@ -33,6 +33,8 @@
 //!   `Markdown`).
 //! - `Predicate` owns the closed predicate grammar, its three-valued evaluation
 //!   and the evaluator (`Enum`, `Evaluation`, `Evaluate`).
+//! - `BuildVersion` owns the `Build_Version!` macro expanding `Identity` from
+//!   `LAND_BUILD_IDENTITY` or `CARGO_PKG_VERSION`.
 //!
 //! ## Limits
 //!
@@ -51,6 +53,8 @@
 )]
 
 pub mod Code;
+
+pub mod BuildVersion;
 
 pub mod Comparison;
 

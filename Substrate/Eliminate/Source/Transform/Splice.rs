@@ -413,7 +413,7 @@ fn UnitLikeBlock(Block:&syn::Block) -> bool {
 }
 
 /// Methods treated as effect-free: read-only or allocating standard methods.
-fn PureMethod(Name:&str) -> bool {
+pub(super) fn PureMethod(Name:&str) -> bool {
 	matches!(
 		Name,
 		"to_string"

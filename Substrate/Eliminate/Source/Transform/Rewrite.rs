@@ -41,7 +41,9 @@ pub fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 
 	syn::visit_mut::visit_file_mut(&mut Rewriter, AST);
 
-	Rewriter.Changed
+	let Top = Top(AST, Options);
+
+	Rewriter.Changed || Top
 }
 
 /// The transformer that removes single-use bindings.
@@ -694,5 +696,116 @@ fn IsTargetIdentifier(E:&Expr, Target:&str) -> bool {
 		},
 
 		_ => false,
+	}
+}
+
+/// Inline a private top-level `const` used once in the file, or report none.
+fn Top(AST:&mut syn::File, Options:&Options::Struct) -> bool {
+	for Index in 0..AST.items.len() {
+		let syn::Item::Const(Const) = &AST.items[Index] else {
+			continue;
+		};
+
+		match &Const.vis {
+			syn::Visibility::Inherited => {},
+
+			_ => continue,
+		}
+
+		match !Options.InlineComments && !Const.attrs.is_empty() {
+			true => continue,
+
+			false => {},
+		}
+
+		match !Const.generics.params.is_empty() {
+			true => continue,
+
+			false => {},
+		}
+
+		let Name = Const.ident.to_string();
+
+		match Name == "Eliminated" {
+			true => continue,
+
+			false => {},
+		}
+
+		let Rendered = prettyplease::unparse(AST);
+
+		match super::PreservePass::Occurrences(&Rendered, &Name) {
+			1 => {},
+
+			_ => continue,
+		}
+
+		match super::Safe::Fn(&Const.expr, Options.MaxSize) {
+			true => {},
+
+			false => continue,
+		}
+
+		let Type = (*Const.ty).clone();
+
+		let Init = (*Const.expr).clone();
+
+		let Block:Expr = syn::parse_quote!({
+			let Eliminated: #Type = #Init;
+			Eliminated
+		});
+
+		let mut Replacer =
+			Replacer { Name:Name.clone(), Replacement:Block, Done:false };
+
+		syn::visit_mut::visit_file_mut(&mut Replacer, AST);
+
+		match Replacer.Done {
+			true => {
+				AST.items.remove(Index);
+
+				return true;
+			},
+
+			false => continue,
+		}
+	}
+
+	false
+}
+
+/// The visitor that replaces the const's single read with its typed block.
+struct Replacer {
+	/// The const's name.
+	Name:String,
+
+	/// The typed block that replaces the read.
+	Replacement:Expr,
+
+	/// True once the read has been replaced.
+	Done:bool,
+}
+
+impl VisitMut for Replacer {
+	fn visit_expr_mut(&mut self, Node:&mut Expr) {
+		match self.Done {
+			true => return,
+
+			false => {},
+		}
+
+		match IsTargetIdentifier(Node, &self.Name) {
+			true => {
+				*Node = self.Replacement.clone();
+
+				self.Done = true;
+
+				return;
+			},
+
+			false => {},
+		}
+
+		visit_mut::visit_expr_mut(self, Node);
 	}
 }
