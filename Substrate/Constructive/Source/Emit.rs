@@ -7,8 +7,11 @@
 //!   protocol-authority comparison; each MUST take the directive record and
 //!   store path; none reads a hardcoded project path.
 //! - A missing store MUST emit nothing for registry/cfg and refuse the notice
-//!   check naming the missing artefact; a malformed cfg directive MUST fail
-//!   before recording.
+//!   check naming the missing artefact; a store that exists without an
+//!   `Active` selection row (unseeded/empty) MUST fall back to compiled-in
+//!   defaults (no cfg flags, empty route registration) with a warning rather
+//!   than failing the build; a malformed cfg directive MUST fail before
+//!   recording.
 //!
 //! ## Limits
 //!
@@ -32,7 +35,14 @@ pub fn Emit_Cfg_Flags(
 		return Ok(());
 	}
 
-	let Snapshot = Store::Snapshot::Emit_Load(Knowledge)?;
+	let Some(Snapshot) = Store::Snapshot::Emit_Load_Optional(Knowledge)? else {
+		Directives.Warn(
+			"Knowledge.redb has no `Active` selection row (unseeded store); \
+			 emitting no cfg flags (compiled-in defaults)",
+		);
+
+		return Ok(());
+	};
 
 	let Rails = Snapshot.Rails;
 
@@ -104,36 +114,49 @@ pub fn Emit_Route_Registration(
 	let mut Rails = Vec::new();
 
 	if Knowledge.is_file() {
-		let Snapshot = Store::Snapshot::Emit_Load(Knowledge)?;
+		match Store::Snapshot::Emit_Load_Optional(Knowledge)? {
+			Some(Snapshot) => {
+				Rows = Snapshot.Routes;
 
-		Rows = Snapshot.Routes;
+				Capabilities = Snapshot.Capabilities;
 
-		Capabilities = Snapshot.Capabilities;
+				let Existing = Snapshot.Rails;
 
-		let Existing = Snapshot.Rails;
+				let Active = Snapshot.Active;
 
-		let Active = Snapshot.Active;
+				let Compositions = Snapshot.Compositions;
 
-		let Compositions = Snapshot.Compositions;
+				Rails = if Compositions
+					.iter()
+					.any(|Each| Each.Id == Active.Composition)
+				{
+					Store::Rail::Reduce(
+						&Capabilities,
+						&Compositions,
+						&Rows,
+						&Active.Composition,
+						&Existing,
+					)?
+					.0
+				} else {
+					Directives.Warn(&format!(
+						"composition `{}` is absent from Knowledge.redb; \
+						 keeping stored rails",
+						Active.Composition
+					));
 
-		Rails = if Compositions.iter().any(|Each| Each.Id == Active.Composition)
-		{
-			Store::Rail::Reduce(
-				&Capabilities,
-				&Compositions,
-				&Rows,
-				&Active.Composition,
-				&Existing,
-			)?
-			.0
-		} else {
-			Directives.Warn(&format!(
-				"composition `{}` is absent from Knowledge.redb; keeping stored rails",
-				Active.Composition
-			));
+					Existing
+				};
+			},
 
-			Existing
-		};
+			None => {
+				Directives.Warn(
+					"Knowledge.redb has no `Active` selection row (unseeded \
+					 store); emitting route registration from compiled-in \
+					 defaults",
+				);
+			},
+		}
 	}
 
 	let Text =

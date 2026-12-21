@@ -7,6 +7,10 @@
 //! - `Emit_Load` MUST open redb once and load the emitter tables (`Rail`,
 //!   `Subscription`, `Selection`, `Capability`, `Composition`, `Route`) into
 //!   one value.
+//! - `Emit_Load_Optional` MUST do the same but return `Ok(None)` when the store
+//!   exists without an `Active` selection row (an unseeded/empty store), so
+//!   build-script emitters can fall back to compiled-in defaults instead of
+//!   failing the build.
 //! - An absent store MUST be refused by name, never answered as empty.
 //! - A row that does not decode MUST be reported with its table and key, never
 //!   skipped.
@@ -52,6 +56,23 @@ pub struct Emit {
 /// these tables together, so one read transaction replaces the six separate
 /// opens the emitters used to make.
 pub fn Emit_Load(Store:&Path) -> Result<Emit, String> {
+	Emit_Load_Optional(Store)?.ok_or_else(|| {
+		String::from(
+			"no `Active` selection row: run `store select <store> \
+			 <composition>`",
+		)
+	})
+}
+
+/// Load the emitter rows from one open of the store, returning `Ok(None)` when
+/// the store exists but has no `Active` selection row (an unseeded/empty
+/// store).
+///
+/// # Errors
+///
+/// Returns an error when the store file is absent, cannot be opened, or a
+/// table row does not decode.
+pub fn Emit_Load_Optional(Store:&Path) -> Result<Option<Emit>, String> {
 	S!(Guard(
 		Store.is_file(),
 		format!(
@@ -72,19 +93,15 @@ pub fn Emit_Load(Store:&Path) -> Result<Emit, String> {
 		"subscription",
 	)?;
 
-	let Active = Table_Rows::<crate::Selection::Type>(
+	let Some(Active) = Table_Rows::<crate::Selection::Type>(
 		&Read,
 		Table::Selection,
 		"selection",
 	)?
 	.into_iter()
-	.find(|Each| Each.Id == "Active")
-	.ok_or_else(|| {
-		String::from(
-			"no `Active` selection row: run `store select <store> \
-			 <composition>`",
-		)
-	})?;
+	.find(|Each| Each.Id == "Active") else {
+		return Ok(None);
+	};
 
 	let Capabilities = Table_Rows::<crate::Capability::Type>(
 		&Read,
@@ -101,14 +118,14 @@ pub fn Emit_Load(Store:&Path) -> Result<Emit, String> {
 	let Routes =
 		Table_Rows::<crate::Route::Type>(&Read, Table::Route, "route")?;
 
-	Ok(Emit {
+	Ok(Some(Emit {
 		Active,
 		Capabilities,
 		Compositions,
 		Rails,
 		Routes,
 		Subscriptions,
-	})
+	}))
 }
 
 /// Parse every row of one table from an already-open read transaction.
@@ -198,4 +215,40 @@ fn Load_Inner(Store:&Path) -> Result<Type, String> {
 	let Artefacts = Ask::Row(&Read)?;
 
 	Ok(Type { Artefacts, Claims, Services })
+}
+
+#[cfg(test)]
+mod Test {
+	use super::*;
+
+	#[test]
+	fn Emit_Load_Optional_Returns_None_For_Unseeded_Store() {
+		let Path = std::env::temp_dir().join(format!(
+			"store-snapshot-unseeded-{}.redb",
+			std::process::id()
+		));
+
+		let _ = std::fs::remove_file(&Path);
+
+		{
+			let Database =
+				redb::Database::create(&Path).expect("create empty redb");
+
+			drop(Database);
+		}
+
+		let Loaded = Emit_Load_Optional(&Path).expect("optional load");
+
+		assert!(
+			Loaded.is_none(),
+			"a store without an Active selection row must yield Ok(None)"
+		);
+
+		assert!(
+			Emit_Load(&Path).is_err(),
+			"the strict loader keeps refusing an unseeded store"
+		);
+
+		let _ = std::fs::remove_file(&Path);
+	}
 }
