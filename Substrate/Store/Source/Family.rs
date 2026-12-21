@@ -1072,6 +1072,31 @@ macro_rules! Family {
 /// Whether the current thread is inside an active store transaction.
 pub fn In_Txn() -> bool { Active.with(|Cell| Cell.borrow().is_some()) }
 
+/// Run `Work` with this thread's active write transaction, opening one when
+/// none is active (the transaction commits when `Work` returns `Ok`).
+///
+/// Use this for a write that may run top-level or inside a reducer's
+/// transaction (`Family::Txn`): opening a second `Database` on the same file
+/// in the same process is refused by redb even though this thread already
+/// holds the transaction, so the held handle is reused instead.
+pub fn Txn_Write<T>(
+	Store:&Path,
+
+	Work:impl FnOnce(&redb::WriteTransaction) -> Result<T, String>,
+) -> Result<T, String> {
+	Txn(Store, || {
+		Active.with(|Cell| {
+			let Borrow = Cell.borrow();
+
+			let Write = Borrow
+				.as_ref()
+				.ok_or_else(|| String::from("write outside a transaction"))?;
+
+			Work(Write)
+		})
+	})
+}
+
 /// Write encoded rows into one table inside the active transaction, or in a
 /// transaction of its own when none is active.
 ///

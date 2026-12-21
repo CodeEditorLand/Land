@@ -2325,11 +2325,20 @@ pub fn Write_Diagnostics(
 
 	Rows:&[Diagnostic],
 ) -> Result<usize, String> {
-	let Inner = Tabular::Open::Write(Store)?;
+	// Encode before the transaction opens, then write through `Family::Txn_Write`:
+	// `Check::Run` is a reducer arm of `Cascade::Run`, so this runs inside the
+	// cascade's transaction and must reuse the held handle instead of opening a
+	// second `Database` on the same file in the same process.
+	let Encoded:Vec<(String, Vec<u8>)> = Rows
+		.iter()
+		.map(|Each| {
+			let Bytes = S!(Try(serde_json::to_vec(Each)))?;
 
-	let Write = S!(Try(Inner.begin_write()))?;
+			Ok((Each.Key(), Bytes))
+		})
+		.collect::<Result<Vec<_>, String>>()?;
 
-	{
+	crate::Family::Txn_Write(Store, |Write| {
 		let mut At = S!(Try(Write.open_table(Table::Diagnostic)))?;
 
 		let Keys:Vec<String> = S!(Keyed(At))?;
@@ -2338,16 +2347,12 @@ pub fn Write_Diagnostics(
 			S!(Try(At.remove(Key.as_str())))?;
 		}
 
-		for Each in Rows {
-			let Bytes = S!(Try(serde_json::to_vec(Each)))?;
-
-			S!(Try(At.insert(Each.Key().as_str(), Bytes.as_slice())))?;
+		for (Key, Bytes) in &Encoded {
+			S!(Try(At.insert(Key.as_str(), Bytes.as_slice())))?;
 		}
-	}
 
-	S!(Try(Write.commit()))?;
-
-	Ok(Rows.len())
+		Ok(Encoded.len())
+	})
 }
 
 /// Every diagnostic from the last check run, sorted by check then subject.
