@@ -7,6 +7,10 @@
 //!   file.
 //! - Reading an absent store MUST error, never silently create; every process
 //!   MUST open in `SingleWriter`.
+//! - `Locked(Cause) -> bool`: whether an error is the redb single-writer lock
+//!   refusal.
+//! - `Retry(Op)`: retries a store operation that fails only on `Locked`, with
+//!   bounded exponential backoff (12 attempts).
 //!
 //! ## Limits
 //!
@@ -100,7 +104,7 @@ pub fn Write(Store:&Path) -> Result<Write_Db, String> {
 }
 
 /// Whether an open error is the redb single-writer lock refusal.
-fn Locked(Cause:&str) -> bool {
+pub fn Locked(Cause:&str) -> bool {
 	Cause.contains("Database already open")
 		|| Cause.contains("Cannot acquire lock")
 		|| Cause.to_lowercase().contains("lock")
@@ -148,6 +152,30 @@ fn Write_Inner(Store:&Path) -> Result<Write_Db, String> {
 
 				return Ok(Write_Db { Inner, Key });
 			},
+
+			Err(Cause) if Locked(&Cause) && Attempt < Lock_Attempts => {
+				std::thread::sleep(std::time::Duration::from_millis(Delay));
+
+				Delay = (Delay * 2).min(4000);
+
+				Attempt += 1;
+			},
+
+			Err(Cause) => return Err(Cause),
+		}
+	}
+}
+
+/// Retry a store operation that fails only because another process holds the
+/// store lock, with bounded exponential backoff (12 attempts, ≈30 s total).
+pub fn Retry<T>(Op:impl Fn() -> Result<T, String>) -> Result<T, String> {
+	let mut Delay = 100u64;
+
+	let mut Attempt = 0usize;
+
+	loop {
+		match Op() {
+			Ok(Value) => return Ok(Value),
 
 			Err(Cause) if Locked(&Cause) && Attempt < Lock_Attempts => {
 				std::thread::sleep(std::time::Duration::from_millis(Delay));

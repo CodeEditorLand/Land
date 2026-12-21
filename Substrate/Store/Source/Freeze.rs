@@ -171,14 +171,7 @@ pub fn For_Variant(
 
 /// The seal of a frozen set: SHA-256 over `Id|Digest` lines sorted by `Id`.
 pub fn Set_Digest(Rows:&[Type]) -> String {
-	let mut Lines:Vec<String> = Rows
-		.iter()
-		.map(|Each| format!("{}|{}", Each.Id, Each.Digest))
-		.collect();
-
-	Lines.sort();
-
-	Projective::File::Digest_Of(&Lines.join("\n"))
+	crate::Family::Set_Digest(Rows, |Each| &Each.Id, |Each| &Each.Digest)
 }
 
 /// Derive `Freeze` rows from the product descriptor and the `Env` facts.

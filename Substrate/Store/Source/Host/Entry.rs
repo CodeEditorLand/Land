@@ -192,54 +192,57 @@ fn Defaults_Decl() -> Vec<Type> {
 		// Tauri-Server: the `Server` route (Tauri shell, vanilla Node server
 		// workbench and extension host). The bundle carries the server tree
 		// the launcher (`ProcessManagement::ServerManagement`) spawns from
-		// `Contents/Resources/Rest/Target/Microsoft/VSCode/serve.js`; the
+		// `Contents/Resources/Server/Target/Microsoft/VSCode/serve.js`; the
 		// static workbench tree and the embedded frontend are not placed.
+		// The destination root is `Server/`, not `Rest/`: `tauri_build`
+		// copies every resource under `Target/<profile>/`, where a `Rest`
+		// directory would collide with the `Rest` executable file.
 		Row(
 			"Tauri-Server",
 			"Element/Rest/Target/Microsoft/VSCode/serve.js",
-			"Rest/Target/Microsoft/VSCode/serve.js",
+			"Server/Target/Microsoft/VSCode/serve.js",
 			"Disk",
 		),
 		Row(
 			"Tauri-Server",
 			"Element/Rest/Target/Microsoft/VSCode/out",
-			"Rest/Target/Microsoft/VSCode/out",
+			"Server/Target/Microsoft/VSCode/out",
 			"Disk",
 		),
 		Row(
 			"Tauri-Server",
 			Extensions,
-			"Rest/Target/Microsoft/VSCode/extensions",
+			"Server/Target/Microsoft/VSCode/extensions",
 			"Disk",
 		),
 		Row(
 			"Tauri-Server",
 			Manifest,
-			"Rest/Target/Microsoft/VSCode/extensions.manifest.json",
+			"Server/Target/Microsoft/VSCode/extensions.manifest.json",
 			"Disk",
 		),
 		Row(
 			"Tauri-Server",
 			"Element/Rest/Target/Microsoft/VSCode/node_modules",
-			"Rest/Target/Microsoft/VSCode/node_modules",
+			"Server/Target/Microsoft/VSCode/node_modules",
 			"Disk",
 		),
 		Row(
 			"Tauri-Server",
 			"Element/Rest/Target/Microsoft/VSCode/package.json",
-			"Rest/Target/Microsoft/VSCode/package.json",
+			"Server/Target/Microsoft/VSCode/package.json",
 			"Disk",
 		),
 		Row(
 			"Tauri-Server",
 			"Element/Rest/Target/Microsoft/VSCode/product.json",
-			"Rest/Target/Microsoft/VSCode/product.json",
+			"Server/Target/Microsoft/VSCode/product.json",
 			"Disk",
 		),
 		Row(
 			"Tauri-Server",
 			"Element/Rest/Target/Microsoft/VSCode/resources/server",
-			"Rest/Target/Microsoft/VSCode/resources/server",
+			"Server/Target/Microsoft/VSCode/resources/server",
 			"Disk",
 		),
 		// Sky: the shell's Static/Application tree.

@@ -243,11 +243,101 @@ pub mod Marker {
 	/// programs. Same spelling as `IPC::Extensions_Set_Disabled`.
 	pub const Enablement:&str = super::IPC::Extensions_Set_Disabled;
 
+	/// The configuration overlay marker (`IConfigurationService.getValue`
+	/// consult).
+	///
+	/// Used by: Rest (`Rewrite::Programs::Configuration`), the
+	/// `Configuration/Overlay.ts` program.
+	pub const Override_Config:&str = "__CEL_OVERRIDE_CONFIG__";
+
+	/// The storage overlay marker (`AbstractStorageService` reads).
+	///
+	/// Used by: Rest (`Rewrite::Programs::Enablement`), the
+	/// `Enablement/Get*.ts` programs.
+	pub const Override_Storage:&str = "__CEL_OVERRIDE_STORAGE__";
+
 	/// The `Drag` marker: the titlebar drag-region stamp already ran.
 	///
 	/// Used by: Rest (`Rewrite::Programs::Drag`), the `Drag/Titlebar.ts`
 	/// program.
 	pub const Titlebar_Drag:&str = "land:titlebar:drag";
+
+	/// The `WebViewPolyfills` payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/WebViewPolyfills.ts`
+	/// program.
+	pub const Payload_WebView:&str = "__LAND_WEBVIEW_POLYFILLS__";
+
+	/// The `DisableLazyPaint` payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/DisableLazyPaint.ts`
+	/// program.
+	pub const Payload_Lazy_Paint:&str = "__LAND_DISABLE_LAZY_PAINT__";
+
+	/// The `WorkbenchInteractivity` payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads`), the
+	/// `Payload/WorkbenchInteractivity.ts` program.
+	pub const Payload_Interactivity:&str = "__LAND_WORKBENCH_INTERACTIVITY_CSS_V2__";
+
+	/// The `WorkbenchPaintPrime` payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/WorkbenchPaintPrime.ts`
+	/// program.
+	pub const Payload_Paint_Prime:&str = "__LAND_WORKBENCH_PAINT_PRIME_V2__";
+
+	/// The `MacTitlebarOffset` payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/MacTitlebarOffset.ts`
+	/// program.
+	pub const Payload_Mac_Titlebar:&str = "__LAND_MAC_TITLEBAR_OFFSET__";
+
+	/// The `PartZIndex` payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/PartZIndex.ts` program.
+	pub const Payload_Part_Z:&str = "__LAND_PART_ZINDEX__";
+
+	/// The `TelemetryConsentOff` payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads`), the
+	/// `Payload/TelemetryConsentOff.ts` program.
+	pub const Payload_Telemetry_Off:&str = "__LAND_TELEMETRY_CONSENT_OFF__";
+
+	/// The `StripBackgroundPolling` payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads`), the
+	/// `Payload/StripBackgroundPolling.ts` program.
+	pub const Payload_Polling:&str = "__LAND_STRIP_BACKGROUND_POLLING__";
+
+	/// The `EagerLifecyclePhase` payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads`), the
+	/// `Payload/EagerLifecyclePhase.ts` program.
+	pub const Payload_Eager_Lifecycle:&str = "__LAND_EAGER_LIFECYCLE_PHASE__";
+
+	/// The `EagerExtensionActivation` payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads`), the
+	/// `Payload/EagerExtensionActivation.ts` program.
+	pub const Payload_Eager_Activation:&str = "__LAND_EAGER_EXTENSION_ACTIVATION__";
+
+	/// The `EagerIdleValue` payload marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads`), the `Payload/EagerIdleValue.ts`
+	/// program.
+	pub const Payload_Eager_Idle:&str = "__LAND_EAGER_IDLE_VALUE__";
+
+	/// The editor GPU-layer stylesheet marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads::Files`), the `Style/EditorGPULayer.css`
+	/// sheet.
+	pub const Payload_Editor_GPU:&str = "__LAND_EDITOR_GPU_LAYER__";
+
+	/// The terminal GPU-layer stylesheet marker.
+	///
+	/// Used by: Rest (`Rewrite::Payloads::Files`), the
+	/// `Style/TerminalGPULayer.css` sheet.
+	pub const Payload_Terminal_GPU:&str = "__LAND_TERMINAL_GPU_LAYER__";
 
 	/// The loader's base-URL marker in `workbench.js`.
 	///

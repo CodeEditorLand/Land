@@ -31,6 +31,8 @@
 //!   `Independent_Families`, `Independent`).
 //! - `Provenance` owns the generated-file banner spellings (`Line`,
 //!   `Markdown`).
+//! - `Predicate` owns the closed predicate grammar, its three-valued evaluation
+//!   and the evaluator (`Enum`, `Evaluation`, `Evaluate`).
 //!
 //! ## Limits
 //!
@@ -77,6 +79,8 @@ pub mod Markdown;
 pub mod Line;
 
 pub mod ProcessKind;
+
+pub mod Predicate;
 
 pub mod SourceFamily;
 

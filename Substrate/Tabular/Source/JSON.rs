@@ -5,6 +5,8 @@
 //! - `Parse` MUST parse text into a JSON value; `Parse_Optional` MUST return
 //!   `None` on malformed text.
 //! - `Pretty`/`Text` MUST serialize with `serde_json` (pretty/compact).
+//! - `Tabbed` MUST serialize pretty JSON indented with tabs, without a trailing
+//!   newline.
 //! - `Str`, `Strings`, `Strings_Of` and `String_Map` MUST extract string fields
 //!   from JSON values without panicking on a missing or mistyped field.
 //!
@@ -34,6 +36,21 @@ pub fn Pretty<T:Serialize + ?Sized>(Value:&T) -> Result<String, String> {
 /// Renders a value as compact JSON.
 pub fn Text<T:Serialize + ?Sized>(Value:&T) -> Result<String, String> {
 	serde_json::to_string(Value).map_err(|Error| Error.to_string())
+}
+
+/// Renders a value as pretty JSON indented with tabs, without a trailing
+/// newline.
+pub fn Tabbed<T:Serialize + ?Sized>(Value:&T) -> Result<String, String> {
+	let mut Out:Vec<u8> = Vec::new();
+
+	let Formatter = serde_json::ser::PrettyFormatter::with_indent(b"	");
+
+	let mut Writer =
+		serde_json::Serializer::with_formatter(&mut Out, Formatter);
+
+	Value.serialize(&mut Writer).map_err(|Error| Error.to_string())?;
+
+	String::from_utf8(Out).map_err(|Error| Error.to_string())
 }
 
 /// The string field `Key` of `Value`, if present and a string.

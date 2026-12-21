@@ -17,6 +17,9 @@
 //!   top-level `const <Name>` parsed with `syn::parse_file`; `None` when the
 //!   file does not parse, the const is absent, or its value is not a string
 //!   literal (mechanism: `Option`).
+//! - `Parse(<Path>) -> Result<syn::File, Vec<String>>`: reads one Rust file as
+//!   UTF-8 and parses it with `syn::parse_file`, naming the path in every
+//!   error.
 //!
 //! ## Limits
 //!
@@ -142,4 +145,21 @@ pub fn Const(Text:&str, Name:&str) -> Option<String> {
 	}
 
 	None
+}
+
+/// Reads and parses one Rust file, naming the path in every error.
+pub fn Parse(Path:&std::path::Path) -> Result<syn::File, Vec<String>> {
+	let Text = match std::fs::read_to_string(Path) {
+		Ok(Text) => Text,
+
+		Err(Error) => {
+			return Err(vec![format!("{}: {Error}", Path.display())]);
+		},
+	};
+
+	match syn::parse_file(&Text) {
+		Ok(File) => Ok(File),
+
+		Err(Error) => Err(vec![format!("{}: {Error}", Path.display())]),
+	}
 }

@@ -15,6 +15,14 @@
 //!   exported, passes `Safe`, fits `Options.MaxSize` and, unless
 //!   `Options.InlineComments` is set, has no leading comment (mechanism:
 //!   `continue` guards).
+//! - `MUST` inline a single-use function declaration at its one call only when
+//!   the call is a plain callee (not `new`, not optional), the call is not
+//!   inside the declaration's own body, the declaration is not exported,
+//!   generic, a generator, overloaded or `this`-parameterised, the body reads
+//!   no `this`, `super` or `arguments`, and the rewritten text still parses
+//!   (mechanism: `Function`, `Forbidden`, `Parses`).
+//! - `MUST` refuse a rewrite whose text no longer parses (mechanism: `Parses`
+//!   in `Pass` and `Function`).
 //! - `MUST` keep an impure initialiser out of a loop, closure or function body
 //!   below the declaration (mechanism: `Pure`, `Escapes`).
 //! - `MUST` carry a binding's type annotation into the replacement as `(<init>
@@ -46,7 +54,7 @@ use oxc_allocator::Allocator;
 use oxc_ast::{AstKind, ast::*};
 use oxc_ast_visit::Visit;
 use oxc_parser::Parser;
-use oxc_semantic::{AstNode, AstNodes, NodeId, SemanticBuilder};
+use oxc_semantic::{AstNode, AstNodes, NodeId, SemanticBuilder, SymbolId};
 use oxc_span::{GetSpan, SourceType, Span};
 
 use crate::Options;
@@ -100,11 +108,60 @@ pub fn Checked(
 ///
 /// One binding per pass: the text is re-parsed before the next binding is
 /// located, so an inlined initialiser that names another candidate is never
-/// copied stale. The loop runs until no binding is eligible, and every
-/// candidate is checked with the validator before it is accepted: a rewrite
-/// that adds an error code the original did not have is refused and the pass
-/// stops at the last good text.
+/// copied stale. The loop runs until no binding is eligible.
 fn Run(
+	Source:&str,
+
+	FilePath:&str,
+
+	Options:&Options::Struct,
+
+	Validate:Option<Validator>,
+) -> crate::Result::Type<(Option<String>, usize)> {
+	match Validate {
+		None => Loop(Source, FilePath, Options, None),
+
+		Some(Check) => {
+			// Type-checking a script is the expensive part of the guard, so the
+			// whole inlining runs first and only the final text is compared
+			// with the original. When that comparison holds, every candidate
+			// the unguarded loop accepted is kept for one pair of checks; when
+			// it does not, the per-candidate loop refuses at the last good
+			// text, exactly as it always has.
+			let (Final, Count) = Loop(Source, FilePath, Options, None)?;
+
+			let Text = match Final {
+				Some(Text) => Text,
+
+				None => return Ok((None, 0)),
+			};
+
+			let Path = std::path::Path::new(FilePath);
+
+			match (Check(Source, Path), Check(&Text, Path)) {
+				(Some(Limit), Some(Candidate)) => {
+					let Valid = Candidate.iter().all(|(Code, Count)| {
+						*Count <= Limit.get(Code).copied().unwrap_or(0)
+					});
+
+					match Valid {
+						true => Ok((Some(Text), Count)),
+
+						false => Loop(Source, FilePath, Options, Some(Check)),
+					}
+				},
+
+				_ => Ok((Some(Text), Count)),
+			}
+		},
+	}
+}
+
+/// The inlining loop: one binding per pass until none is eligible. When
+/// `Validate` is set, each candidate is checked against the original text and
+/// a rewrite that adds an error code the original did not have stops the loop
+/// at the last good text.
+fn Loop(
 	Source:&str,
 
 	FilePath:&str,
@@ -224,6 +281,14 @@ fn Pass(
 
 		let DeclNode = Nodes.get_node(Scoping.symbol_declaration(SymbolId));
 
+		if let AstKind::Function(_) = DeclNode.kind() {
+			match Function(Source, FilePath, Options, &Semantic, SymbolId) {
+				Some(Next) => return Ok(Some(Next)),
+
+				None => continue,
+			}
+		}
+
 		let AstKind::VariableDeclarator(Decl) = DeclNode.kind() else {
 			continue;
 		};
@@ -256,6 +321,14 @@ fn Pass(
 		let RefSpan = Semantic.reference_span(Reference);
 
 		let RefNodeId = Reference.node_id();
+
+		// A read inside an export declaration is not an ordinary use: splicing
+		// the initialiser into `export { X }` rewrites it into invalid syntax.
+		match Exported(Nodes, RefNodeId) {
+			true => continue,
+
+			false => {},
+		}
 
 		let DeclParent = Nodes.parent_node(DeclNode.id());
 
@@ -395,7 +468,7 @@ fn Pass(
 			},
 
 			None => {
-				match NeedsParens(Nodes, RefNodeId, Init) {
+				match NeedsParens(Nodes, RefNodeId, RefSpan, Init) {
 					true => format!("({InitText})"),
 
 					false => InitText.to_string(),
@@ -432,10 +505,249 @@ fn Pass(
 			}
 		})?;
 
-		return Ok(Some(Next));
+		// A rewrite that no longer parses is refused here rather than turned
+		// into a parse failure of the whole file on the next pass.
+		match Parses(&Next, FilePath) {
+			true => return Ok(Some(Next)),
+
+			false => continue,
+		}
 	}
 
 	Ok(None)
+}
+
+/// The inlined text for a single-use function declaration called once, or
+/// `None` when the declaration is not eligible.
+///
+/// The call site keeps its arguments and receives an arrow built from the
+/// declaration's own parameter list, return type and body; the declaration
+/// statement is removed.
+fn Function(
+	Source:&str,
+
+	FilePath:&str,
+
+	Options:&Options::Struct,
+
+	Semantic:&oxc_semantic::Semantic<'_>,
+
+	SymbolId:SymbolId,
+) -> Option<String> {
+	let Scoping = Semantic.scoping();
+
+	let Nodes = Semantic.nodes();
+
+	let DeclNode = Nodes.get_node(Scoping.symbol_declaration(SymbolId));
+
+	let AstKind::Function(Func) = DeclNode.kind() else {
+		return None;
+	};
+
+	match Func.r#type {
+		FunctionType::FunctionDeclaration => {},
+
+		_ => return None,
+	}
+
+	let Some(Body) = &Func.body else { return None };
+
+	// A generic, generator, `this`-parameterised or overloaded declaration
+	// has no single arrow form that keeps its signature.
+	match Func.type_parameters.is_some()
+		|| Func.generator
+		|| Func.this_param.is_some()
+		|| Scoping.symbol_declarations(SymbolId).count() != 1
+	{
+		true => return None,
+
+		false => {},
+	}
+
+	// An exported declaration keeps its name.
+	match ExportedDeclaration(Source, Func.span) {
+		true => return None,
+
+		false => {},
+	}
+
+	let References = Scoping.get_resolved_reference_ids(SymbolId);
+
+	match References.len() == 1 {
+		true => {},
+
+		false => return None,
+	}
+
+	let Reference = Scoping.get_reference(References[0]);
+
+	match Reference.is_read() && !Reference.is_write() && !Reference.is_type() {
+		true => {},
+
+		false => return None,
+	}
+
+	let RefSpan = Semantic.reference_span(Reference);
+
+	let RefNodeId = Reference.node_id();
+
+	// The only read must be the callee of a plain call: a callback, a `new`
+	// target or an optional call has no inline arrow form here.
+	let ParentNode = Nodes.parent_node(RefNodeId);
+
+	let AstKind::CallExpression(Call) = ParentNode.kind() else {
+		return None;
+	};
+
+	match Call.callee.span() == RefSpan
+		&& !Call.optional
+		&& Call.type_arguments.is_none()
+	{
+		true => {},
+
+		false => return None,
+	}
+
+	// A call inside the declaration's own body is recursion: the body would
+	// be spliced into itself while the declaration is removed.
+	match Nodes.ancestors(RefNodeId).any(|Each| Each.id() == DeclNode.id()) {
+		true => return None,
+
+		false => {},
+	}
+
+	// An arrow has no own `this`, `super` or `arguments`; a body that reads
+	// one would change meaning when moved into the arrow.
+	match Forbidden(Body) {
+		true => return None,
+
+		false => {},
+	}
+
+	match !Options.InlineComments && LeadingComment(Source, Func.span) {
+		true => return None,
+
+		false => {},
+	}
+
+	let mut Counter = Counter { Nodes:0 };
+
+	Counter.visit_function_body(Body);
+
+	match Counter.Nodes <= Options.MaxSize {
+		true => {},
+
+		false => return None,
+	}
+
+	let ParamsText = Source
+		.get(Func.params.span.start as usize..Func.params.span.end as usize)?;
+
+	let ParamsText = match ParamsText.starts_with('(') {
+		true => ParamsText.to_string(),
+
+		false => format!("({ParamsText})"),
+	};
+
+	let ReturnText = match &Func.return_type {
+		Some(Annotation) => {
+			Source.get(
+				Annotation.span.start as usize..Annotation.span.end as usize,
+			)?
+		},
+
+		None => "",
+	};
+
+	let BodyText =
+		Source.get(Body.span.start as usize..Body.span.end as usize)?;
+
+	let Async = match Func.r#async {
+		true => "async ",
+
+		false => "",
+	};
+
+	let Replacement =
+		format!("({Async}{ParamsText}{ReturnText} => {BodyText})");
+
+	let (Start, End) = LineRange(Source, Func.span);
+
+	let Next = Apply(
+		Source,
+		vec![
+			(RefSpan.start as usize, RefSpan.end as usize, Replacement),
+			(Start, End, String::new()),
+		],
+	)
+	.ok()?;
+
+	match Parses(&Next, FilePath) {
+		true => Some(Next),
+
+		false => None,
+	}
+}
+
+/// Whether the declaration at `Span` is preceded by `export` or
+/// `export default`: oxc's parent chain for an exported function declaration
+/// does not reach the export declaration, so the text before the span decides.
+fn ExportedDeclaration(Source:&str, Span:Span) -> bool {
+	let Head = Source.get(..Span.start as usize).unwrap_or("");
+
+	let Trimmed = Head.trim_end();
+
+	Trimmed.ends_with("export") || Trimmed.ends_with("export default")
+}
+
+/// Whether the body reads `this`, `super` or `arguments`, which an arrow
+/// function does not bind of its own.
+fn Forbidden(Body:&FunctionBody) -> bool {
+	struct Finder {
+		/// True once a forbidden read is seen.
+		Found:bool,
+	}
+
+	impl<'a> Visit<'a> for Finder {
+		fn visit_this_expression(&mut self, _Each:&ThisExpression) {
+			self.Found = true;
+		}
+
+		fn visit_super(&mut self, _Each:&Super) { self.Found = true; }
+
+		fn visit_identifier_reference(
+			&mut self,
+			Each:&IdentifierReference<'a>,
+		) {
+			match Each.name == "arguments" {
+				true => self.Found = true,
+
+				false => {},
+			}
+		}
+	}
+
+	let mut Finder = Finder { Found:false };
+
+	Finder.visit_function_body(Body);
+
+	Finder.Found
+}
+
+/// Whether the text parses under the file's language.
+fn Parses(Source:&str, FilePath:&str) -> bool {
+	match LanguageOf(FilePath) {
+		Ok(Language) => {
+			let Allocator = Allocator::default();
+
+			Parser::new(&Allocator, Source, Language)
+				.parse()
+				.diagnostics
+				.is_empty()
+		},
+
+		Err(_) => false,
+	}
 }
 
 /// The source type a path's extension names, or a refusal.
@@ -649,42 +961,69 @@ fn Pure(E:&Expression) -> bool {
 
 /// Whether the initialiser must be parenthesised where the read sits: only
 /// an operator-like initialiser in an operand position needs the wrap.
-fn NeedsParens(Nodes:&AstNodes, RefNodeId:NodeId, E:&Expression) -> bool {
-	let Operator = matches!(
-		E,
-		Expression::BinaryExpression(_)
-			| Expression::LogicalExpression(_)
-			| Expression::ConditionalExpression(_)
-			| Expression::AssignmentExpression(_)
-			| Expression::SequenceExpression(_)
-			| Expression::ArrowFunctionExpression(_)
-			| Expression::AwaitExpression(_)
-			| Expression::YieldExpression(_)
+fn NeedsParens(
+	Nodes:&AstNodes,
+
+	RefNodeId:NodeId,
+
+	RefSpan:Span,
+
+	E:&Expression,
+) -> bool {
+	let Parent = Nodes.parent_kind(RefNodeId);
+
+	let Tight = matches!(
+		Parent,
+		AstKind::BinaryExpression(_)
+			| AstKind::LogicalExpression(_)
+			| AstKind::ConditionalExpression(_)
+			| AstKind::UnaryExpression(_)
+			| AstKind::UpdateExpression(_)
+			| AstKind::AwaitExpression(_)
+			| AstKind::YieldExpression(_)
+			| AstKind::StaticMemberExpression(_)
+			| AstKind::ComputedMemberExpression(_)
+			| AstKind::PrivateFieldExpression(_)
+			| AstKind::TaggedTemplateExpression(_)
+			| AstKind::TSAsExpression(_)
+			| AstKind::TSSatisfiesExpression(_)
+			| AstKind::TSNonNullExpression(_)
+			| AstKind::TSTypeAssertion(_)
 	);
 
-	match Operator {
-		false => false,
+	let Callee = match Parent {
+		AstKind::CallExpression(Call) => Call.callee.span() == RefSpan,
 
-		true => {
-			matches!(
-				Nodes.parent_kind(RefNodeId),
-				AstKind::BinaryExpression(_)
-					| AstKind::LogicalExpression(_)
-					| AstKind::ConditionalExpression(_)
-					| AstKind::UnaryExpression(_)
-					| AstKind::UpdateExpression(_)
-					| AstKind::AwaitExpression(_)
-					| AstKind::YieldExpression(_)
-					| AstKind::StaticMemberExpression(_)
-					| AstKind::ComputedMemberExpression(_)
-					| AstKind::PrivateFieldExpression(_)
-					| AstKind::TaggedTemplateExpression(_)
-					| AstKind::TSAsExpression(_)
-					| AstKind::TSSatisfiesExpression(_)
-					| AstKind::TSNonNullExpression(_)
-					| AstKind::TSTypeAssertion(_)
-			)
+		AstKind::NewExpression(New) => New.callee.span() == RefSpan,
+
+		_ => false,
+	};
+
+	match E {
+		Expression::ArrowFunctionExpression(_)
+		| Expression::FunctionExpression(_)
+		| Expression::ClassExpression(_) => {
+			Tight || Callee || matches!(Parent, AstKind::ExpressionStatement(_))
 		},
+
+		Expression::ObjectExpression(_) => {
+			Tight
+				|| matches!(
+					Parent,
+					AstKind::ExpressionStatement(_)
+						| AstKind::ArrowFunctionExpression(_)
+				)
+		},
+
+		Expression::BinaryExpression(_)
+		| Expression::LogicalExpression(_)
+		| Expression::ConditionalExpression(_)
+		| Expression::AssignmentExpression(_)
+		| Expression::SequenceExpression(_)
+		| Expression::AwaitExpression(_)
+		| Expression::YieldExpression(_) => Tight || Callee,
+
+		_ => false,
 	}
 }
 
@@ -726,6 +1065,17 @@ fn LeadingComment(Source:&str, Span:Span) -> bool {
 	}
 
 	false
+}
+
+/// Whether the read is the name an export exports rather than an ordinary
+/// read: splicing the initialiser into `export { X }` or `export default X`
+/// rewrites it into invalid syntax (`export { 1 }`). A read inside an
+/// exported declaration's initialiser (`export const Y = X`) is ordinary.
+fn Exported(Nodes:&AstNodes, Id:NodeId) -> bool {
+	matches!(
+		Nodes.parent_kind(Id),
+		AstKind::ExportSpecifier(_) | AstKind::ExportDefaultDeclaration(_)
+	)
 }
 
 /// Whether the read sits inside a loop or a closure below the declaration's
@@ -951,5 +1301,113 @@ mod Tests {
 		let Out = Run(Source).expect("inlined");
 
 		assert!(Out.contains("(5 satisfies number)"), "got: {Out}");
+	}
+
+	/// A binding whose only read is an export specifier is not inlined:
+	/// `export { 1 }` is not valid syntax.
+	#[test]
+	fn ExportedSpecifierKept() {
+		let Source = "var X = 1; export { X };\n";
+
+		assert!(Run(Source).is_none(), "export specifier read must not inline");
+	}
+
+	/// An aliased export specifier is the same case as a plain one.
+	#[test]
+	fn ExportedAliasKept() {
+		let Source = "const X = 1; export { X as default };\n";
+
+		assert!(Run(Source).is_none(), "export alias read must not inline");
+	}
+
+	/// A default export by name is skipped as well.
+	#[test]
+	fn ExportedDefaultKept() {
+		let Source = "const X = 1; export default X;\n";
+
+		assert!(Run(Source).is_none(), "default export read must not inline");
+	}
+
+	/// A read inside an exported declaration's initialiser is ordinary.
+	#[test]
+	fn ExportInitialiserInlined() {
+		let Source = "const Intern = 42;\nexport const Export = Intern;\n";
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(Out.contains("export const Export = 42;"), "got: {Out}");
+	}
+
+	/// A single-use function declaration is inlined as an arrow at its call.
+	#[test]
+	fn FunctionCallInlined() {
+		let Source = "function Double(A: number): number {\n	return A * 2;\n}\nconst Out = Double(3);\n";
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(!Out.contains("function Double"), "declaration kept: {Out}");
+
+		assert!(Out.contains("(A: number): number =>"), "got: {Out}");
+
+		assert!(Out.contains(")(3)"), "call args kept: {Out}");
+	}
+
+	/// An async function keeps its async arrow.
+	#[test]
+	fn AsyncFunctionInlined() {
+		let Source = "async function Load(): Promise<number> {\n	return 1;\n}\nconst Out = Load();\n";
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(Out.contains("async (): Promise<number> =>"), "got: {Out}");
+	}
+
+	/// A body that reads `this` cannot move into an arrow.
+	#[test]
+	fn ThisFunctionKept() {
+		let Source =
+			"function F(): number {\n	return this.X;\n}\nconst Out = F();\n";
+
+		assert!(Run(Source).is_none(), "this body must not inline");
+	}
+
+	/// A recursive function is not inlined into itself.
+	#[test]
+	fn RecursiveFunctionKept() {
+		let Source =
+			"function F(): number {\n	return F();\n}\nconst Out = F();\n";
+
+		assert!(Run(Source).is_none(), "recursive call must not inline");
+	}
+
+	/// An exported function keeps its name.
+	#[test]
+	fn ExportedFunctionKept() {
+		let Source =
+			"export function F(): number {\n	return 1;\n}\nconst Out = F();\n";
+
+		assert!(Run(Source).is_none(), "exported function must not inline");
+	}
+
+	/// An arrow initialiser called at its use site is parenthesised.
+	#[test]
+	fn ArrowCalleeParenthesised() {
+		let Source =
+			"const F = (X: number) => X + 1;\nexport const Y = F(2);\n";
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(Out.contains("((X: number) => X + 1)(2)"), "got: {Out}");
+	}
+
+	/// An object initialiser read through a member expression is parenthesised
+	/// so it stays an expression rather than a block.
+	#[test]
+	fn ObjectMemberParenthesised() {
+		let Source = "const O = { A: 1 };\nexport const Y = O.A;\n";
+
+		let Out = Run(Source).expect("inlined");
+
+		assert!(Out.contains("({ A: 1 }).A"), "got: {Out}");
 	}
 }

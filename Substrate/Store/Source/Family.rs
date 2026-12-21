@@ -8,6 +8,8 @@
 //!   of naming families by hand.
 //! - `Family::Write_With` MUST replace one family table through its generated
 //!   `Write` and record the scan counters in the projection's metadata row.
+//! - `Family::Set_Digest` MUST seal a row set as SHA-256 over sorted
+//!   `Id|Digest` lines.
 //! - A row failing validation MUST be refused at write and reported by
 //!   `Consistent`; a family without a check MUST be named by
 //!   `Every_Family_Has_A_Consistent_Check`.
@@ -729,6 +731,24 @@ pub fn Write_With<T>(
 	)?;
 
 	Ok(Count)
+}
+
+/// The seal of a row set: SHA-256 over `Id|Digest` lines sorted by `Id`.
+pub fn Set_Digest<T>(
+	Rows:&[T],
+
+	Id:impl Fn(&T) -> &str,
+
+	Digest:impl Fn(&T) -> &str,
+) -> String {
+	let mut Lines:Vec<String> = Rows
+		.iter()
+		.map(|Each| format!("{}|{}", Id(Each), Digest(Each)))
+		.collect();
+
+	Lines.sort();
+
+	Projective::File::Digest_Of(&Lines.join("\n"))
 }
 
 /// Whether one row exists in a table by key: a direct lookup, not a full read.

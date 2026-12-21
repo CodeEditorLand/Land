@@ -323,23 +323,23 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 	for (Key, To) in [
 		(
 			"../Rest/Target/Microsoft/VSCode/serve.js",
-			"Rest/Target/Microsoft/VSCode/serve.js",
+			"Server/Target/Microsoft/VSCode/serve.js",
 		),
 		(
 			"../Rest/Target/Microsoft/VSCode/out",
-			"Rest/Target/Microsoft/VSCode/out",
+			"Server/Target/Microsoft/VSCode/out",
 		),
 		(
 			"../Rest/Target/Microsoft/VSCode/extensions",
-			"Rest/Target/Microsoft/VSCode/extensions",
+			"Server/Target/Microsoft/VSCode/extensions",
 		),
 		(
 			"../Rest/Target/Microsoft/VSCode/node_modules",
-			"Rest/Target/Microsoft/VSCode/node_modules",
+			"Server/Target/Microsoft/VSCode/node_modules",
 		),
 		(
 			"../Rest/Target/Microsoft/VSCode/product.json",
-			"Rest/Target/Microsoft/VSCode/product.json",
+			"Server/Target/Microsoft/VSCode/product.json",
 		),
 	] {
 		assert_eq!(
