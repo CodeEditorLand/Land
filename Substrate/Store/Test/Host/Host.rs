@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Host::Defaults()` MUST declare five adapters, including disk `Tauri` (a
-//!   URL `FrontendDist`: the window loads the localhost plugin, so nothing is
-//!   embedded), `Tauri-Embed` (`FrontendDist = "../Sky/Target"`) and
-//!   `Tauri-Server` (a URL `FrontendDist`: the window loads the node server, so
-//!   no frontend is embedded).
+//! - `Host::Defaults()` MUST declare five adapters, including disk `Tauri`
+//!   (`FrontendDist = "../Sky/Target"`: the localhost plugin serves the
+//!   embedded asset map), `Tauri-Embed` (`FrontendDist = "../Sky/Target"`)
+//!   and `Tauri-Server` (a URL `FrontendDist`: the window loads the node
+//!   server, so no frontend is embedded).
 //! - `HostEntry::Defaults()` MUST give every host at least one entry using mode
 //!   `Disk` or `Embed`, and its disk/embedded maps MUST place the pinned
 //!   resource keys.
@@ -88,9 +88,9 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 
 	assert!(
 		Hosts.iter().any(|Each| {
-			Each.ID == "Tauri" && Each.FrontendDist.starts_with("http://")
+			Each.ID == "Tauri" && Each.FrontendDist == "../Sky/Target"
 		}),
-		"the disk Tauri host loads a URL and embeds no frontend"
+		"the disk Tauri host embeds the frontend for the localhost plugin"
 	);
 
 	assert!(

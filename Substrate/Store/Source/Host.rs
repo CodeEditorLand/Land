@@ -4,7 +4,10 @@
 //!
 //! - `Host` rows `{ ID, Root, FrontendDist }` MUST record one row per host
 //!   adapter (`Tauri`, `Tauri-Embed`, `Tauri-Server`, `Node`, `Sky`); `Root` is
-//!   product-relative, `FrontendDist` empty when served from disk.
+//!   product-relative, `FrontendDist` is the embedded frontend directory for
+//!   the Tauri asset map (`../Sky/Target`), a URL when the window loads an
+//!   external server (`Tauri-Server`), and empty when the host has no
+//!   frontend of its own (`Node`, `Sky`).
 //! - A host without an id or root MUST be refused at write.
 //! - Host rows MUST be the facts the assembler reads and checks gate; no
 //!   hand-copied map in an Element.
@@ -69,11 +72,15 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Root:String::from("Contents/Resources"),
 
-			// A URL, not a directory: the window loads the localhost plugin's
-			// URL (`WindowBuild`), so nothing is embedded in the binary. A
-			// directory here made `tauri-codegen` embed the whole Sky target
-			// while `bundle.resources` copied the same tree to disk.
-			FrontendDist:String::from("http://localhost:8129/"),
+			// A directory, not a URL: the window loads the localhost plugin's
+			// dynamic URL (`WindowBuild`), and `tauri-plugin-localhost` serves
+			// only `asset_resolver().get()` - the embedded asset map built
+			// from this `frontendDist`. A URL here leaves the asset map empty
+			// (`asset not found: index.html`). `Materialize_Static_Application`
+			// links the Rest/Worker trees into `../Sky/Target` so the embedded
+			// walker carries `index.html`, `_astro` and `Static/Application/*`;
+			// the Disk resources remain for `vscode-file://`, Cocoon and Worker.
+			FrontendDist:String::from("../Sky/Target"),
 		},
 		Type {
 			ID:String::from("Tauri-Embed"),
