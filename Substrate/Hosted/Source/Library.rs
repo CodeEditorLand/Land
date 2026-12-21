@@ -94,6 +94,9 @@ pub mod SourceFamily;
 
 pub mod Provenance;
 
+/// Structured Rust emitter nodes (struct, field, const table, block).
+pub mod Rust;
+
 pub mod TS;
 
 pub mod Text;
