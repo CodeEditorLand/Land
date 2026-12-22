@@ -29,7 +29,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
 >   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
 >   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 149 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 151 `sky://`
 >   channels (excluded from CI for now), duplicate-bridge pruning plus a
 >   `RegisteredChannels` guard, the full `Services.d.ts` bag with `GetServices`
 >   aliases, output-registry wiring, a tree drag/drop controller,
@@ -46,15 +46,14 @@
 >   (including the added `DocumentRangeSemanticTokens`, `NewSymbolNames` and
 >   `StructuralDiff`); `Environment/LanguageFeatureProvider` has 7 new provider
 >   dispatch paths and 9 new modules.
-> - **Overrides**: `Element/Water/Override/Water/Overrides.rs` has 116 rows
->   (108 `Discard` / 8 `Passthrough`), mirrored in
+> - **Overrides**: `Element/Water/Override/Water/Overrides.rs` has 195 rows
+>   (108 `Discard` / 48 `Passthrough` / 39 `Relay`), mirrored in
 >   `Element/Mountain/Configuration/Override/Surfaces.rs`. Override rows win
->   over generated rows. `Configuration/Source/Tile.rs` has 10 manual tiles
->   (5 new: `commands/getCommands`, `window/showWarningMessage`,
->   `window/showErrorMessage`, `workspace/applyEdit`, `workspace/saveAll`).
->   `Configuration/Generated/Surfaces.rs` remains 402 rows (28 `Native` / 374
->   `Passthrough`) until `Water Emit` regenerates it; after the override table
->   is applied, 79 `VSCodeAPI` surfaces remain `Passthrough`.
+>   over generated rows. `Configuration/Source/Tile.rs` has 50 manual tiles.
+>   `Configuration/Generated/Surfaces.rs` has 402 rows (28 `Native` / 374
+>   `Passthrough`); all 195 generated `VSCodeAPI` `Passthrough` rows are
+>   covered by the override table (108 `Discard` / 48 `Passthrough` /
+>   39 `Relay`).
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any

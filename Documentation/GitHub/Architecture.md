@@ -20,7 +20,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
 >   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
 >   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 149 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 151 `sky://`
 >   channels in the generated `SkyChannels.ts` (excluded from CI for now).
 > - **Water**: emits Mountain `Configuration/Generated` and the Wind
 >   `SurfaceTable`.
@@ -504,13 +504,14 @@ rpc ProcessCocoonRequest(GenericRequest) returns (GenericResponse);
 >
 > Surface dispatch precedence is manual tile -> `RPC::Family` -> Override ->
 > generated `Native` replay -> `Relay` `Passthrough` fallback. The authored
-> `Water/Override/Water/Overrides.rs` table has 116 rows (108 `Discard` /
-> 8 `Passthrough`), mirrored in `Mountain/Configuration/Override/Surfaces.rs`.
-> `Tile.rs` has 10 manual tiles, including the 5 new `commands/getCommands`,
-> `window/showWarningMessage`, `window/showErrorMessage`, `workspace/applyEdit`
-> and `workspace/saveAll` tiles. The generated `Surfaces.rs` is still 402 rows
-> (28 `Native` / 374 `Passthrough`); after overrides, 79 `VSCodeAPI` surfaces
-> remain `Passthrough`.
+> `Water/Override/Water/Overrides.rs` table has 195 rows (108 `Discard` /
+> 48 `Passthrough` / 39 `Relay`), mirrored in
+> `Mountain/Configuration/Override/Surfaces.rs`. `Tile.rs` has 50 manual tiles,
+> including `commands/getCommands`, `window/showWarningMessage`,
+> `window/showErrorMessage`, `workspace/applyEdit` and `workspace/saveAll`.
+> The generated `Surfaces.rs` has 402 rows (28 `Native` / 374 `Passthrough`);
+> all 195 generated `VSCodeAPI` `Passthrough` rows are covered by the override
+> table (108 `Discard` / 48 `Passthrough` / 39 `Relay`).
 >
 > **Fidelity:** Water is the accurate generation pipeline (probes -> Tiles ->
 > exported representations); the manual method currently used - reading VS Code
