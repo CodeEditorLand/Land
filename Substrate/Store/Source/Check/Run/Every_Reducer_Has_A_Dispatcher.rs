@@ -3,12 +3,13 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>) -> Result<Vec<Diagnostic>, String>`: requires each
-//!   Store-owned reducer id to appear as a `"ID" =>` arm in `Reducer.rs`;
-//!   reports `Every_Reducer_Has_A_Dispatcher` for a missing arm.
+//!   Store-owned reducer id to appear as a `"ID" =>` arm in the
+//!   `Reducer::Run` dispatcher; reports `Every_Reducer_Has_A_Dispatcher` for a
+//!   missing arm.
 //!
 //! ## Limits
 //!
-//! - Scans the `Reducer.rs` source text; not a parse.
+//! - Scans the `Reducer/Run.rs` source text; not a parse.
 
 use std::path::Path;
 
@@ -20,9 +21,9 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// A Store-owned reducer the kernel declares but cannot dispatch is a
 	// registered id that fails only when someone runs it. The dispatcher is
-	// the `Reducer::Run` match: a Store reducer's id appears there as a match
-	// arm (`"ID" =>`), which the declaration tuple does not contain.
-	const Reducer_Source:&str = include_str!("../../Reducer.rs");
+	// the `Reducer::Run::Inner` match: a Store reducer's id appears there as a
+	// match arm (`"ID" =>`), which the declaration tuple does not contain.
+	const Reducer_Source:&str = include_str!("../../Reducer/Run.rs");
 
 	for Declared in crate::Reducer::Defaults() {
 		if Declared.Element != "Store" {
