@@ -46,7 +46,9 @@ allowBuilds:
     "@vscode/windows-mutex": true
     "@vscode/windows-process-tree": true
     "@vscode/windows-registry": true
+    "@vscode/windows-ca-certs": true
     bufferutil: true
+    esbuild: true
     es5-ext: true
     foundry-local-sdk: true
     kerberos: true
