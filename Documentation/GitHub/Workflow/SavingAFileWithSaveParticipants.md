@@ -2,8 +2,9 @@
 
 > **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
 > from `Rest`; save participants round-trip through `Mountain` gRPC;
-> `Wind`/`Sky` use Tauri IPC/events. Details below are historical where they
-> disagree.
+> `Wind`/`Sky` use Tauri IPC/events. `workspace/applyEdit` and
+> `workspace/saveAll` now have manual tiles in `Mountain/.../Tile.rs`.
+> Details below are historical where they disagree.
 
 **Goal:**
 

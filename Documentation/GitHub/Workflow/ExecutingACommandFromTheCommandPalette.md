@@ -2,8 +2,11 @@
 
 > **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
 > from `Rest`; commands route through `Mountain`'s `Track` dispatcher;
-> `Wind`/`Sky` use generated `Channel`/`SkyEvent` registries. Details below are
-> historical where they disagree.
+> `Wind`/`Sky` use generated `Channel`/`SkyEvent` registries. `getCommands` now
+> has a manual tile in `Tile.rs`; the command relay is async, with
+> `_workbench.pickWorkspaceFolder` implemented natively and 26 workbench
+> commands registered as relay routes. Details below are historical where they
+> disagree.
 
 **Goal:**
 

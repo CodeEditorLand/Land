@@ -2,7 +2,10 @@
 
 > **Current-state note (2026-12-20):** `Wind` is the Electron→Tauri
 > compatibility layer; `Mountain` owns native filesystem; `Sky` renders the
-> workbench loaded from `Rest`. Details below are historical where they
+> workbench loaded from `Rest`. `Wind`'s filesystem provider implements
+> `exists` (`file:exists`), `rename` (`file:rename`) and `watch`
+> (`WATCH`/`UNWATCH`), and `Rest`'s `FileProtocol` rewrite routes to
+> `extensions:get` / `file:read`. Details below are historical where they
 > disagree.
 
 **Goal:**

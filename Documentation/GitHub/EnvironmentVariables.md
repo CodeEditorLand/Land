@@ -75,7 +75,10 @@ This design allows:
 
 ## 2. File Hierarchy 🗺️
 
-There are 18 environment files across 6 domains:
+The tree ships 31 `.env.Land*` files (17 profile/overlay files plus matching
+`.Sample` defaults) across the domain hierarchy. The historical count of 18
+files across six domains and the `.env.Land.PostHog*` files are superseded:
+`PostHog` is decommissioned and telemetry uses `.env.Land.Telemetry`.
 
 ### Core (`.env.Land`) ⚙️
 
@@ -102,6 +105,12 @@ There are 18 environment files across 6 domains:
 | Production | `.env.Land.Production.Extensions` | Production extension layout overrides                                      |
 
 ### PostHog (`.env.Land.PostHog`) ⚙️
+
+> [!NOTE]
+> `PostHog` is decommissioned and the `.env.Land.PostHog*` files are no longer
+> shipped. This table is historical; current telemetry is `OTLP`-only and
+> configured by `.env.Land.Telemetry` (`Pipe`, `Emit`, `Capture`, `Trace`,
+> `Record`).
 
 | File       | Path                           | Purpose                                                            |
 | ---------- | ------------------------------ | ------------------------------------------------------------------ |
@@ -250,6 +259,9 @@ graph TB
 
 ### 4.4 PostHog (Telemetry) 📈
 
+> Historical and inert: `PostHog` is decommissioned. The current telemetry keys
+> are `Pipe`, `Emit`, `Capture`, `Trace` and `Record` under `.env.Land.Telemetry`.
+
 | Variable    | Default                    | Production Override | Domain  | Description                                                                                                              | Read By               |
 | ----------- | -------------------------- | ------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------- |
 | `Authorize` | `phc_YourProjectKeyHere`   | _(empty)_           | PostHog | `PostHog` project key (`phc_` prefix = public client-side key)                                                           | Sky telemetry service |
@@ -266,6 +278,9 @@ graph TB
 | `Trace`     | `all`                      | _(empty)_           | PostHog | Span filter. Comma-separated list of element/tag names, or `all`. Examples: `all`, `mountain,cocoon,ipc,extension-host`. | Mountain runtime, Sky |
 
 ### 4.5 OTLP (OpenTelemetry) 📈
+
+> The current keys are `Pipe` (endpoint) and `Emit` (toggle) in
+> `.env.Land.Telemetry`; `OTLPEndpoint` and `OTLPEnabled` are historical.
 
 | Variable       | Default                 | Production Override | Domain | Description                                                                                        | Read By                      |
 | -------------- | ----------------------- | ------------------- | ------ | -------------------------------------------------------------------------------------------------- | ---------------------------- |

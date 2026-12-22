@@ -511,6 +511,10 @@ rpc ProcessCocoonRequest(GenericRequest) returns (GenericResponse);
 > and `workspace/saveAll` tiles. The generated `Surfaces.rs` is still 402 rows
 > (28 `Native` / 374 `Passthrough`); after overrides, 79 `VSCodeAPI` surfaces
 > remain `Passthrough`.
+>
+> **Fidelity:** Water is the accurate generation pipeline (probes -> Tiles ->
+> exported representations); the manual method currently used - reading VS Code
+> source and porting it by hand while implementing Land - is the faithful one.
 
 ---
 
@@ -648,6 +652,13 @@ TierShim=None
 
 Each layer names the file that installs it. The paths below are the real
 locations in each Element's repository.
+
+> [!NOTE]
+> The `Output/...` paths and the service counts in this table are historical;
+> there is no `Output` Element. The tracked shim is `Element/Wind/Source/Shim/`
+> (`SwallowMap`, `RedirectBus`, `IPCInterceptor`, `EventInterceptor`,
+> `NetworkProxy`, `AsyncProxy`, `QuickInputRedirect`, `ServiceRedirects`), gated
+> by `TierShim` (default `None`).
 
 | Layer              | Tier | Scope                     | Location                                                                                                                                                                                |
 | ------------------ | ---- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

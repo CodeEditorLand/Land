@@ -21,10 +21,9 @@
 >   `webview.deserialize`, `ExtHostCustomEditors$onSaveCustomDocument`/
 >   `resolveCustomEditor` and `debug.focusStackFrame`) dispatch through
 >   `Protocol/Reverse.ts`; `InitData` is read from `LAND_INIT_DATA_FILE` when
->   Mountain supplies it, and `landConfiguration` (configuration data/keys,
->   workspace folders and extension deltas) is propagated through the init
->   payload. The boot handshake has a 30 s timeout and explicit transport error
->   handling.
+>   Mountain supplies it, and the init payload propagates `landConfiguration`
+>   (configuration data/keys), workspace folders and extension deltas. The boot
+>   handshake has a 30 s timeout and explicit transport error handling.
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
 > - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
@@ -62,6 +61,11 @@
 >   `PostHog*` variables or mentions below are historical and inert.
 > - **Vine** gRPC: loopback + token + optional TLS. **Builds**: single-Variant,
 >   `Maintain Build --Variant <name>`.
+>
+> **Fidelity:** Water is the accurate generation pipeline (probes -> Tiles ->
+> exported representations). The manual method currently used - reading VS Code
+> source and porting it by hand while implementing Land - is the faithful
+> method; it is not less faithful than Water.
 
 Authoritative map of every top-level `vscode.*` API surface and its
 implementation split across `Sky` (workbench renderer), `Cocoon` (extension-host
@@ -87,8 +91,10 @@ The two tracks are **not mutually exclusive**. Key points:
 - Most APIs live on `Track A` by default (stock compat guaranteed).
 - Individual operations are promoted to `Track B` when a measured benefit
   exists.
-- `Cocoon`'s `<Namespace>Route.ts` tier router, documented in
-  `Cocoon/Source/Services/Handler/VSCodeAPI/ROUTING.md`, decides per-call.
+- The historical per-namespace `<Namespace>Route.ts` tier router and
+  `ROUTING.md` are gone; routing is now the generated `MainContext` table plus
+  `Relay.ts` shape-aware normalization and Mountain's `Track`/`GenericRequest`
+  dispatch.
 
 ## Dual-track routing 🗺️
 
@@ -144,7 +150,7 @@ Status symbols:
 | Partial       | Partial - `RPC` wired but UI render gap, or missing sub-method                          |
 | Stubbed       | Stubbed / dropped-on-floor - registration accepted, no effect                           |
 | Not attempted | Not yet attempted                                                                       |
-| Stock lift    | Pure-function lift (stateless, no `RPC`) landed via `Cocoon/.../VSCodeAPI/StockLift.ts` |
+| Stock lift    | Historical pure-function lift; no bespoke `StockLift.ts` step remains in `Cocoon`      |
 
 ---
 
@@ -593,7 +599,7 @@ After each namespace migrates:
 | Partial          | `vscode.window.registerFileDecorationProvider` | Registration and `$onDidChange` are acknowledged (`Providers::Acknowledge` / `DecorationsChanged`) and `decorations:*` UI handlers exist; `Environment/LanguageFeatureProvider` now has a `ProvideFileDecoration` dispatch path, but the `$provideFileDecoration` reverse call into `ExtHostDecorations` is not mapped in `Protocol/Reverse.ts`; `IDecorationsService` exposure in `SkyBridge` is dormant.                                                                                                                                                                     |
 | Partial          | `vscode.window.registerUriHandler`             | `registerUriHandler` / `unregisterUriHandler` are acknowledged by Mountain (`Providers::Acknowledge`) and `$createAppUri` is relayed, but `$handleUri` dispatch into `ExtHostUrls` is not mapped in `Protocol/Reverse.ts`.                                                                                                                                                                                                                                                              |
 | Partial          | File-watcher events into the ext host          | `FileWatcherProvider` watches via the real `notify` provider and emits `$fileWatcher:event` to Cocoon; Cocoon's `Protocol/Reverse.ts` still has no mapping for that notification, so `createFileSystemWatcher` listeners may not receive events.                                                                                                                                                                                                                                       |
-| Partial          | Tree drag/drop drop-file resolution            | `tree.handleDrag`, `tree.handleDrop` and `tree.releaseDragOperation` are mapped in `Protocol/Reverse.ts`, and `Relay.ts` maps `MainThreadTreeViewsShape/$resolveDropFileData` to `$tree:resolveDropFileData`; Mountain still answers an empty payload until Sky exposes its request-id file cache, so dropped files do not carry bytes. |
+| Partial          | Tree drag/drop drop-file resolution            | `tree.handleDrag`, `tree.handleDrop` and `tree.releaseDragOperation` are mapped in `Protocol/Reverse.ts`; `Relay.ts` maps `MainThreadTreeViewsShape/$resolveDropFileData` to `$tree:resolveDropFileData`, Mountain forwards it to Sky's `sky://tree-view/resolveDropFileData` request-id cache, and Sky retains each `asFile()` entry until the drop settles. Limits: when Sky is unavailable or has no matching request/view/file, Mountain answers `null` and Cocoon surfaces an ext-host `.buffer` failure rather than bytes. |
 | Partial          | Custom-editor UI render path                   | `ExtHostCustomEditors$onSaveCustomDocument` and `ExtHostCustomEditors$resolveCustomEditor` are mapped; the resolve notification synthesizes minimal `initData`/position and the workbench still depends on the ext-host resolve path for actual content rendering. |
 | Partial          | Notebook / chat / testing backends             | Registrations and notifications are acknowledged and queries return empty typed results, but there is no chat, notebook-kernel/serializer or test-execution backend in Mountain; serializer channels remain unforwarded. |
 | Partial          | Remote file providers                          | `registerFileSystemProvider` is acknowledged and the provider registry lives in the ext host, but remote schemes have no Mountain file-provider bridge; `fs.*` remains local/`file:`-oriented. |

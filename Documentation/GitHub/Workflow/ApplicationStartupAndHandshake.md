@@ -4,9 +4,9 @@
 > vanilla VS Code `extensionHostProcess.js` from `Rest`; `Rest` owns the
 > compiled tree; `Mountain` is the Tauri host; `Wind`/`Sky` are the renderer
 > compatibility layer; gRPC is loopback+token+optional TLS. Mountain writes
-> `CocoonInitData.json` (workspace folders, extensions, environment and
-> `landConfiguration`: configuration data/keys, workspace folders and extension
-> deltas) and passes it as `LAND_INIT_DATA_FILE`; `Cocoon`'s `MainContext` is all `Relay`
+> `CocoonInitData.json` (workspace folders, extensions, environment, and
+> `landConfiguration` carrying configuration data/keys) and passes it as
+> `LAND_INIT_DATA_FILE`; `Cocoon`'s `MainContext` is all `Relay`
 > (565 methods, 0 `Upstream`, six `Native` bootstrap replies) with `Passthrough`
 > fallback on `-32601`/`Unimplemented`, and `Protocol/Reverse.ts` dispatches
 > `cocoon:notify`/`cocoon:request` calls into the ext host, including the new

@@ -193,6 +193,12 @@ Wind/Source/Effect/<Service>/
 > generated channel/event tables, and `Source/Configuration/{Route,RouteCatalog}.ts`
 > owns the route manifest. The install entry is
 > `Source/Function/Install/Function/Install.ts`.
+>
+> Sky's bridge has also moved on: `Function/Sky/Bridge.ts` prunes duplicate
+> installs behind a `RegisteredChannels` guard; `Bridge/Services.d.ts` declares
+> the full `__CEL_SERVICES__` bag with `GetServices` aliases; the output
+> registry, tree drag/drop controller, `Workbench/Boot.ts` lifecycle and bundled
+> `RouteShell` variants are wired in. `SkyBridge` carries 149 `sky://` channels.
 
 ### Service Catalog 🧩
 

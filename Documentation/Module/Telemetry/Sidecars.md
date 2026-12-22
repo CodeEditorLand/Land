@@ -1,5 +1,11 @@
 # Sidecar Telemetry - Air / Echo / Rest / Grove / Mist / SideCar / Worker
 
+> [!IMPORTANT]
+> **Current state:** telemetry is `OTLP`-only and dev opt-in. `PostHog` is
+> decommissioned; every `PostHog` / `posthog-rs` reference below is historical
+> and inert. Paths prefixed `Element/<Name>/Source/` are historical; the
+> tracked source lives under `Element/<Name>/Configuration/Source/`.
+
 Every `Rust` sidecar and the `Worker` service worker emit through the same
 `land:<tier>:*` namespace. Each event stamps `$tier` so dashboards can pivot
 without per-Element changes.
@@ -48,8 +54,8 @@ graph TB
     Common --> Echo[Echo library]
     Common --> Mist[Mist library]
     Common --> Mountain[Mountain binary]
-    Worker[Worker service worker] --> PH[PostHog]
-    Mountain --> PH
+    Worker[Worker service worker] --> OTLP
+    Mountain --> OTLP
     Air --> OTLP[OTLP collector]
     Rest --> OTLP
     Grove --> OTLP
@@ -60,16 +66,12 @@ graph TB
 ## Cargo Configuration ⚙️
 
 ```toml
-# Common (single source of truth for Rust sidecars)
-posthog-rs = { workspace = true }
-
 # Each Rust sidecar
 Common = { workspace = true }
 ```
 
-`posthog-rs` is declared in `Element/Common/Cargo.toml`. `Common` is declared as
-a workspace dependency in `Element/Air/Cargo.toml` and
-`Element/Mountain/Cargo.toml`.
+`Common` is declared as a workspace dependency in `Element/Air/Cargo.toml` and
+`Element/Mountain/Cargo.toml`. `posthog-rs` is no longer declared or called.
 
 ---
 
@@ -129,9 +131,9 @@ The `Worker` bridge uses build-baked values and the service-worker native
 - It is loaded lazily inside the `__DEV__` branch.
 - `astro build` with `NODE_ENV=production` drops it entirely.
 
-The current `.env.Land.PostHog` keys for the collector are `Pipe` and `Emit`.
-The older `OTLPEndpoint` and `OTLPEnabled` names remain in
-`.env.Land.PostHog.Sample` only.
+The current `.env.Land.Telemetry` keys for the collector are `Pipe` and `Emit`.
+The older `OTLPEndpoint`/`OTLPEnabled` names and `.env.Land.PostHog*` files are
+historical.
 
 `Element/Worker/Source/Worker.ts` emits `land:worker:install` and
 `land:worker:activate` through the bridge.

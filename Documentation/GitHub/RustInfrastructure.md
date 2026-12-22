@@ -476,6 +476,16 @@ services that would degrade UI performance if run in the main process.
 | Health Monitor   | `gRPC`   | `50053` | System health checks, metrics collection, crash reporting    |
 | Asset Downloader | `gRPC`   | `50053` | Background download of extension assets                      |
 
+The `Air` binary exposes `Start`, `Status`, `Restart`, `Config`, `Metrics`,
+`Logs` and `Debug` verbs. `Configuration/` loads TOML with schema validation,
+env overrides and hot reload; `Logging/` adds structured entries, rotation and
+sensitive-data filtering. Health checks use `HealthCheckConfig` thresholds
+(30 s interval, 100 history records, 3 consecutive failures, 5000 ms response,
+auto recovery on, 60 s recovery timeout) and four degradation levels.
+`ApplicationState` tracks resource usage and stored limits (including a
+10-connection Mountain-client ceiling); `CheckResourceLimits` enforces them only
+when called.
+
 ### Lifecycle 🔄
 
 ```text
@@ -614,6 +624,14 @@ Mountain build copies binary to app bundle
 `Grove` provides an alternative extension host for running WASM-compiled VS Code
 extensions in a sandboxed environment using `WASMtime`.
 
+Its `WASMConfig` exposes memory limit, max execution time, WASI, debug, threads,
+host-memory and fuel flags; `MemoryLimits` defaults to 512 MB max / 64 MB
+initial, 10 memories, 10 tables and 100 instances, with a 100 ms epoch ticker.
+The API tree covers authentication, chat, commands, comments, debug,
+extensions, l10n, language, lm, notebooks, SCM, tasks, terminal, testing,
+webview, window and workspace namespaces; `l10n` does positional `{n}`
+substitution and synthesizes its bundle/uri from `VSCODE_L10N_URI`.
+
 ### Architecture 🏗️
 
 ```text
@@ -650,6 +668,12 @@ alongside `Cocoon` for WASM-compiled extensions.
 `Vine` is the protocol definitions library for all `gRPC` communication in
 **Land**. It owns `Vine.proto` and generates `Rust` stubs (`prost`/`tonic`)
 consumed by `Mountain`, `Air`, and any other element that speaks `gRPC`.
+
+Vine's client policy bounds every connect attempt by the remaining
+`ConnectBudget` (30 s total) and the server wraps listeners with
+`ConnectionLimit::Limit` (`MaxConnections`, `ConnectionTimeout`), preserving
+peer `TcpConnectInfo` through the wrapper; Mountain and Air adopt the same
+connection limit and peer-policy rules.
 
 | File                             | Purpose                                                    |
 | -------------------------------- | ---------------------------------------------------------- |

@@ -3,12 +3,10 @@
 > [!IMPORTANT] **Current architecture (supersedes the details below).** Where
 > this document and the source disagree, the source wins.
 >
-> - **17 Element directories**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`,
->   `Grove`, `Maintain`, `Mist`, `Mountain`, `Output`, `Rest`, `SideCar`, `Sky`,
->   `Vine`, `Water`, `Wind`, `Worker`. `Output` is a thin build driver
->   (`Source/prepublishOnly.sh` execs `Rest Server`); `Rest` owns the compiled
->   VS Code tree. Most other documents describe 16 Elements and omit `Output`
->   for that reason.
+> - **16 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Grove`,
+>   `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`, `Water`,
+>   `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the compiled
+>   VS Code tree.
 > - **Cocoon**: `Node.js` host of the vanilla VS Code `extensionHostProcess.js`
 >   from `Rest` (`RPCProtocol` / `MainContext` / `ExtHostContext`). No separate
 >   `vscode` shim. The default path is single-process; `Child` and `Stdio`
@@ -133,12 +131,15 @@ implementation details.
 | ------------ | -------------------------------------------------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | **Common**   | Abstract core library: traits, ActionEffect, DTOs, CommonError | (none, foundational) | [`Architecture.md`](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/Architecture.md)   |
 | **Echo**     | Work-stealing task scheduler with priority tiers               | Common               | [`Architecture.md`](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md)     |
+| **Cache**    | Process-wide mmap and canonical-path caches                    | Common               | [`Architecture.md`](https://github.com/CodeEditorLand/Cache/tree/Current/Documentation/GitHub/Architecture.md)    |
 | **Mountain** | Primary Tauri backend, gRPC host, sidecar orchestrator         | Common, Echo, Mist   | [`Architecture.md`](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) |
 | **Air**      | Background daemon: updates, indexing, crypto                   | Common, Mist         | [`Architecture.md`](https://github.com/CodeEditorLand/Air/tree/Current/Documentation/GitHub/Architecture.md)      |
 | **Mist**     | Local DNS server for `*.editor.land`                           | Common               | [`Architecture.md`](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/Architecture.md)     |
+| **Maintain** | Rust CLI for build, codegen and maintenance procedures         | Common               | [`Architecture.md`](https://github.com/CodeEditorLand/Maintain/tree/Current/Documentation/GitHub/Architecture.md) |
 | **Grove**    | WASM extension host (Wasmtime)                                 | Common               | [`Architecture.md`](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/Architecture.md)    |
 | **Rest**     | OXC-based TypeScript compiler                                  | Common               | [`Architecture.md`](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/Architecture.md)     |
 | **SideCar**  | Vendored Node.js runtime manager                               | Common, Mist         | [`Architecture.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)  |
+| **Water**    | VS Code parity ledger and generator (probes -> Tiles -> exports) | Core                 | [`README.md`](https://github.com/CodeEditorLand/Water/tree/Current/README.md)                                      |
 
 ### TypeScript Elements 📜
 
@@ -234,7 +235,7 @@ Some Elements contain additional documentation beyond `DeepDive.md` and
 | Covers 100% of Emitter events                                  | Covers 15 of 22 domains (growing)                  |
 | 6 hook layers (ErrorHandler→Timing)                            | 3 intercept strategies (IPC/DI/Audit)              |
 | <2% prod overhead (sampled)                                    | <1% overhead (passthrough)                         |
-| `Output/Source/Service/CEL/Land/Shim/Intercept/*.ts`           | `Wind/Source/Shim/*.ts`                            |
+| `Element/Wind/Source/Shim/*.ts` (tracked shim)                 | `Element/Wind/Source/Shim/*.ts`                    |
 | [Docs: Low-Level Shim](https://editor.land/doc/low-level-shim) | [Docs: Coverage](https://editor.land/doc/coverage) |
 
 > ⚠️ **EXPERIMENTAL** - Gated behind `TierShim` env var (default: `None`). See

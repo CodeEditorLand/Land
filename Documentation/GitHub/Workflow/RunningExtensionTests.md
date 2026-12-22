@@ -2,7 +2,10 @@
 
 > **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
 > from `Rest`; test/type-check are Turbo tasks with explicit inputs and no added
-> `dependsOn`; PostHog is decommissioned. Details below are historical where
+> `dependsOn`; PostHog is decommissioned. Mountain's `TestProvider` tracks
+> controller/run state and returns typed results, but there is still no native
+> test-execution backend; `Track/MainThread` acknowledges testing registrations
+> and `Bridge/InstallTests` is display-only. Details below are historical where
 > they disagree.
 
 > [!IMPORTANT] **Current architecture (supersedes the details below).** Where

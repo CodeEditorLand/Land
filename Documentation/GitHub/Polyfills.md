@@ -271,8 +271,8 @@ sources.
 
 `Rest` (through its `Rewrite`, `Substitute`, `Patch` and `Configure` passes, and
 the `Server/Polyfill.rs` shell polyfill table) applies the transforms during the
-compilation of `VS Code` platform code; `Output` is only the thin build driver
-that execs `Rest Server`:
+compilation of `VS Code` platform code; there is no `Output` Element - `Rest`
+owns the compiled tree and the build entry hands work to `Rest Server`:
 
 `Rewrite` now owns the concrete polyfill contracts: `FileProtocol` routes to
 Mountain's `extensions:get` / `file:read`; `IPCRenderer` installs real Tauri

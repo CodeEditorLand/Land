@@ -1165,9 +1165,10 @@ graph TB
 
 ## Elements Not Yet in the Table Above ➕
 
-- Five further Elements are checked out as submodules.
-- `Air`, `Cache` and `SideCar` are compiled into the application. `Water` and
-  `Output` support parity and the build.
+- Four further Elements are checked out as submodules.
+- `Air`, `Cache` and `SideCar` are compiled into the application. `Water`
+  supports parity and generation; there is no `Output` Element (`Rest` owns the
+  compiled tree).
 - They are recorded here so the list matches the tree.
 
 | Element                             | Purpose                                                                                                                                                                      |
@@ -1176,7 +1177,6 @@ graph TB
 | [`Land/Element/Cache`][Cache] 📦     | **Process-Wide Caching Primitives (`Rust`).** An mmap cache for bundled static assets and a canonical-path cache for security gates.                                         |
 | [`Land/Element/SideCar`][SideCar] 🚃 | **The Prebuilt `Node.js` Sidecar (`Rust`).** Ships the exact `Node.js` binary per target triple so `Cocoon` never depends on a system install.                               |
 | [`Land/Element/Water`][Water] 💧     | **The `VS Code` Parity Ledger (`Rust`).** Records the API surfaces `VS Code` declares, what generation emitted and what a live run observed, then reports the remaining gap. |
-| [`Land/Element/Output`][Output]     | **The Build Entry Point.** Declares the product being built and hands the work to `Rest`, which produces the workbench and extension-host tree.                              |
 
 Source:
 [`Element/Cache/Configuration/Source/Library.rs`](https://github.com/CodeEditorLand/Cache/tree/Current/Configuration/Source/Library.rs)
@@ -1227,7 +1227,6 @@ Source:
 [Maintain]: https://github.com/CodeEditorLand/Maintain
 [Mist]: https://github.com/CodeEditorLand/Mist
 [Mountain]: https://github.com/CodeEditorLand/Mountain
-[Output]: https://github.com/CodeEditorLand/Output
 [Rest]: https://github.com/CodeEditorLand/Rest
 [Sky]: https://github.com/CodeEditorLand/Sky
 [SideCar]: https://github.com/CodeEditorLand/SideCar
@@ -1375,7 +1374,7 @@ git clone --depth 2 --recurse-submodules --remote-submodules ssh://git@github.co
 > [!IMPORTANT]
 >
 > `Element` is itself a repository. The remaining Elements - `Air`, `Cache`,
-> `Echo`, `Grove`, `Maintain`, `Mist`, `Output`, `SideCar`, `Vine`, `Water` and
+> `Echo`, `Grove`, `Maintain`, `Mist`, `SideCar`, `Vine`, `Water` and
 > `Worker` - are registered in
 > [`Element/.gitmodules`](https://github.com/CodeEditorLand/Element/tree/Current/.gitmodules),
 > not in the root manifest.

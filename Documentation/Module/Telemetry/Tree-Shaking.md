@@ -1,8 +1,14 @@
 # Production Zero: Tree-Shaking Telemetry
 
-The contract: a `cargo build --release` of any `Rust` Element, an `astro build`
-of `Sky`, and a `pnpm run --filter Output build` of `Output` must contain the
-following.
+> [!IMPORTANT]
+> **Current state:** telemetry is `OTLP`-only and dev opt-in. `PostHog` is
+> decommissioned and the `Output` Element no longer exists (`Rest` owns the
+> compiled tree); `PostHog`, `posthog-js` and `Output` references below are
+> historical. The production guarantee is: no telemetry SDK bytes, no `OTLP`
+> collector URL, and no PostHog endpoint or `posthog-js` import.
+
+The contract: a `cargo build --release` of any `Rust` Element and an `astro
+build` of `Sky` must contain the following.
 
 - Zero bytes of telemetry SDK code.
 - No `PostHog` endpoint string.
@@ -31,14 +37,13 @@ Every capture site is gated by three layers stacked from outside in.
 | ---------------------------------- | ----------------- | --------------------------------------------------------------- |
 | Build mode gate                    | Compile-time      | Drops the whole stack from release and production bundles       |
 | Master kill switch (`Capture`)     | Runtime           | Drops the runtime call regardless of build mode; airgapped runs |
-| Per-pipe toggle (`Report`, `Emit`) | Runtime, per-pipe | Lets `PostHog` and `Jaeger` be flipped independently            |
+| Pipe toggle (`Emit`)               | Runtime           | Lets the `OTLP` pipe be flipped independently                   |
 
 Production builds rely on the build mode gate, so the two runtime gates never
 run.
 
-The per-pipe toggle was originally named `OTLPEnabled`. The current
-`.env.Land.PostHog` name is `Emit`; `OTLPEnabled` survives only in
-`.env.Land.PostHog.Sample`.
+The pipe toggle was originally named `OTLPEnabled`; the current name is `Emit`.
+The old `.env.Land.PostHog*` files and `Report` key are historical.
 
 ```mermaid
 graph TB

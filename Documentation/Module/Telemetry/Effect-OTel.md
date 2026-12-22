@@ -1,5 +1,12 @@
 # Effect-TS + OpenTelemetry - Integration Pattern
 
+> [!IMPORTANT]
+> **Current state:** `Wind` and `Cocoon` no longer use `Effect-TS` or
+> `@effect/opentelemetry`; this document describes a historical integration
+> pattern. `PostHog` is decommissioned and there is no `PostHog` span processor
+> or `posthog-js` sink. Current telemetry is `OTLP`-only and dev opt-in, with
+> Unix-epoch nanosecond span timestamps.
+
 `Wind` and `Cocoon` use `Effect-TS`. `Effect` ships first-class `OpenTelemetry`
 support through `@effect/opentelemetry`.
 
@@ -113,8 +120,8 @@ export default Layer.unwrapEffect(
 );
 ```
 
-The endpoint key is `Pipe` in the current `.env.Land.PostHog`. The older name
-`OTLPEndpoint` appears only in `.env.Land.PostHog.Sample`.
+The endpoint key is `Pipe` in the current `.env.Land.Telemetry`; the older
+`OTLPEndpoint` name and `.env.Land.PostHog*` files are historical.
 
 Compose into the application layer. Intended file:
 `Element/Cocoon/Source/Effect/AppLayer.ts`.

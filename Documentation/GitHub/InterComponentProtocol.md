@@ -763,15 +763,13 @@ ActionEffect
 
 ### Routing 🔀
 
-The `Cocoon` tier router (`Cocoon/Source/Services/Handler/VSCodeAPI/ROUTING.md`)
-decides per-call whether to:
-
-1. **Track A (Stock Node):** Handle entirely in-process via unmodified
-   `extHost*.ts` code
-2. **Track B (Rust Native):** Package as `ActionEffect`, send via `Spine` `gRPC`
-   to `Mountain`, await native execution
-3. **Track C (Cocoon Bespoke):** Hand-rolled `TypeScript` implementation in
-   `Cocoon` (last resort)
+The historical `Cocoon` tier router (`ROUTING.md`) is gone. `Cocoon`'s
+`MainContext` table is all `Relay` (565 methods, 0 `Upstream`, six authored
+`Native` bootstrap replies); `Relay.ts` normalizes shape-aware calls into
+Mountain's `GenericRequest`/`Track` dispatch. `Mountain` routes explicit method
+names first and falls back to `Track` for `EffectClaims`-claimed methods
+(29 domains, 649 claim rows, 380 `MainThread` claims; all 565 `MainThread`
+methods covered by 39 explicit `GenericRequest` routes + 526 `Track`-claimed).
 
 ---
 
