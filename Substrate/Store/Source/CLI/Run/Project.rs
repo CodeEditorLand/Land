@@ -10,7 +10,6 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
-
 	// Store project <store> <element> <dir>
 	if Arguments.len() < 4 {
 		super::Usage::Fn();

@@ -12,7 +12,6 @@
 /// Print one host adapter and its entries as JSON: the reader for the non-Rust
 /// Elements (Sky's build, scripts) that place artefacts from the contract.
 pub fn Fn(Arguments:&[String]) {
-
 	if Arguments.len() < 3 {
 		super::Usage::Fn();
 	}

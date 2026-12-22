@@ -14,7 +14,6 @@ use bbtree::unsync::BBTreeMap;
 /// List the consumer rows: the total and the top services with their context
 /// mix.
 pub fn Fn(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		super::Usage::Fn();
 	}

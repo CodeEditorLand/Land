@@ -10,7 +10,6 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
-
 	// Store eval <store> <key>
 	if Arguments.len() < 3 {
 		super::Usage::Fn();

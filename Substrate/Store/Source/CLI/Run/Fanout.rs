@@ -10,18 +10,14 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
-
 	let Plan = super::Unwrap::Fn(crate::Fanout::Last(super::Store_Path::Fn(
 		Arguments,
 	)));
 
 	println!(
 		"fanout	tables: {}\nfanout	views: {}\nfanout	hooks: {}",
-
 		Plan.Table.join(", "),
-
 		Plan.Views.join(", "),
-
 		Plan.Hooks.join(", ")
 	);
 }

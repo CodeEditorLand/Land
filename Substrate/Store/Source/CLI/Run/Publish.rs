@@ -10,7 +10,6 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
-
 	if Arguments.len() < 5 {
 		super::Usage::Fn();
 	}
@@ -27,25 +26,17 @@ pub fn Fn(Arguments:&[String]) {
 
 	match crate::Publish::Fn(
 		std::path::Path::new(Store),
-
 		Element,
-
 		Kind,
-
 		At,
-
 		Variant,
 	) {
 		Ok(Published) => {
 			println!(
 				"published {} {} at {} digest {}",
-
 				Published.Element,
-
 				Published.Kind,
-
 				Published.At,
-
 				Published.Digest
 			);
 		},

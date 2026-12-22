@@ -14,7 +14,6 @@ use bbtree::unsync::BBTreeMap;
 /// List the node-declared services joined with their consumer counts and
 /// boundary holes (`store surface <store>`).
 pub fn Fn(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		super::Usage::Fn();
 	}
@@ -23,31 +22,22 @@ pub fn Fn(Arguments:&[String]) {
 
 	let Services = S!(Take_Ok(
 		crate::Service::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Consumers = S!(Take_Ok(
 		crate::Consumer::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Boundaries = S!(Take_Ok(
 		crate::Boundary::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
@@ -58,11 +48,8 @@ pub fn Fn(Arguments:&[String]) {
 
 	let Channels = S!(Take_Ok(
 		crate::Channel::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 

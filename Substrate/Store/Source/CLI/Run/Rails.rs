@@ -10,7 +10,6 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		super::Usage::Fn();
 	}
@@ -35,13 +34,9 @@ pub fn Fn(Arguments:&[String]) {
 
 	let (Rows, Touches) = match crate::Rail::Reduce(
 		&Capabilities,
-
 		&Compositions,
-
 		&Routes,
-
 		&Active,
-
 		&Existing,
 	) {
 		Ok(Each) => Each,
@@ -61,11 +56,8 @@ pub fn Fn(Arguments:&[String]) {
 
 	println!(
 		"rails\t{} rail(s), {} touch(es) for {}",
-
 		Rows.len(),
-
 		Touches.len(),
-
 		Active
 	);
 }

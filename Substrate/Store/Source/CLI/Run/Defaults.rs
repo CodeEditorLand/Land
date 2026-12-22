@@ -17,7 +17,6 @@
 /// family is written only when its table is empty, so running this twice is
 /// safe.
 pub fn Fn(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		super::Usage::Fn();
 	}
@@ -29,15 +28,12 @@ pub fn Fn(Arguments:&[String]) {
 			if crate::$Module::Read(Path)
 				.map(|Rows| Rows.is_empty())
 				.unwrap_or(false)
-
 			{
 				match crate::$Module::Write(Path, &crate::$Module::Defaults()) {
 					Ok(Count) => {
 						println!(
 							"seed	{}	{} row(s)",
-
 							stringify!($Module),
-
 							Count
 						);
 					},
@@ -45,9 +41,7 @@ pub fn Fn(Arguments:&[String]) {
 					Err(Why) => {
 						eprintln!(
 							"seed	{}	refused: {}",
-
 							stringify!($Module),
-
 							Why
 						);
 					},
@@ -156,7 +150,6 @@ pub fn Fn(Arguments:&[String]) {
 	if crate::Host::Entry::Read(Path)
 		.map(|Rows| Rows.is_empty())
 		.unwrap_or(false)
-
 	{
 		match crate::Host::Entry::Write(Path, &crate::Host::Entry::Defaults()) {
 			Ok(Count) => println!("seed	Host_Entry	{Count} row(s)"),

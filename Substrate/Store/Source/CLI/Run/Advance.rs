@@ -10,7 +10,6 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
-
 	if Arguments.len() < 5 {
 		super::Usage::Fn();
 	}
@@ -21,17 +20,13 @@ pub fn Fn(Arguments:&[String]) {
 		Ok(Rows) => {
 			match crate::Machine::Advance::Fn(
 				&Rows,
-
 				&Arguments[2],
-
 				&Arguments[3],
-
 				&Arguments[4],
 			) {
 				Ok(To) => {
 					println!(
 						"advance\t{}:{} --{}--> {To}",
-
 						Arguments[2], Arguments[3], Arguments[4]
 					)
 				},

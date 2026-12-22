@@ -11,7 +11,6 @@
 
 /// List the channel -> service reach pairs (`store reach <store>`).
 pub fn Fn(Arguments:&[String]) {
-
 	if Arguments.len() < 2 {
 		super::Usage::Fn();
 	}
@@ -20,21 +19,15 @@ pub fn Fn(Arguments:&[String]) {
 
 	let Channels = S!(Take_Ok(
 		crate::Channel::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
 	let Services = S!(Take_Ok(
 		crate::Service::Read(Path),
-
 		Rows,
-
 		Why,
-
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
