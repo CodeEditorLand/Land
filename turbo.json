@@ -84,6 +84,7 @@
 		"HOST",
 		"HotReload",
 		"Increment",
+		"__INCREMENT__",
 		"Install",
 		"Inspect",
 		"JAEGER_VERSION",
