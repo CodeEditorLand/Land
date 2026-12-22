@@ -362,6 +362,8 @@ oxc_semantic = { version = "0.163.0" }
 oxc_span = { version = "0.163.0" }
 oxc_syntax = { version = "0.163.0" }
 oxc_transformer = { version = "0.163.0" }
+# --- Bundler (vendored Rolldown source, wired as a workspace dependency) ---
+rolldown = { path = "Dependency/Rolldown/Dependency/Rolldown/crates/rolldown" }
 
 # --- WebAssembly runtime -----------------------------------------------------
 wasmparser = { version = "0.264.0" }
