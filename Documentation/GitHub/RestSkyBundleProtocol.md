@@ -98,17 +98,20 @@ the resulting manifest.
 
 Variant rows:
 
-| Variant     | Rest entry (after compile/shim)                   | Rest shims                                    | Sky overlays                                                                                      |
-| ----------- | ------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `electron`  | `vs/code/electron-browser/workbench/workbench.js` | Rest payloads, Electron IPC/process polyfills | `nls`, `telemetry`, `phase-advance`, `wind-preload`, `electron-bootstrap`, `skybridge`, `workers` |
-| `browser`   | `vs/code/browser/workbench/workbench.js`          | Rest payloads, browser polyfills              | `nls`, `telemetry`, `workers`                                                                     |
-| `workbench` | `vs/workbench/browser/workbench.js`               | Rest payloads                                 | `nls`, `telemetry`, `workers`                                                                     |
-| `sessions`  | `vs/sessions/browser/workbench.js`                | Rest payloads                                 | `nls`, `telemetry`, `workers`                                                                     |
+| Variant     | Rest entry (after compile/shim)                                                                                                       | Rest shims                                    | Sky overlays                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `electron`  | `vs/code/electron-browser/workbench/workbench.js`                                                                                     | Rest payloads, Electron IPC/process polyfills | `nls`, `telemetry`, `phase-advance`, `wind-preload`, `electron-bootstrap`, `skybridge`, `workers` |
+| `browser`   | `vs/code/browser/workbench/workbench.js`                                                                                              | Rest payloads, browser polyfills              | `nls`, `telemetry`, `workers`                                                                     |
+| `workbench` | `vs/code/browser/workbench/workbench.js` (working web boot; the `vs/workbench/browser/workbench.js` class module is not a boot entry) | Rest payloads                                 | `nls`, `telemetry`, `workers`                                                                     |
+| `sessions`  | `vs/sessions/electron-browser/sessions.js` (computed import rewritten to `../sessions.desktop.main.js`)                               | Rest payloads                                 | `nls`, `telemetry`, `workers`                                                                     |
 
 Rules:
 
 - `shims` are applied by `Rest` **before** bundling; they are part of the
   bundle entry, not a Sky Vite input.
+- The `electron` and `sessions` boot entries have a computed
+  `await import(workbenchUrl)`; `Rest` rewrites it to a literal relative import
+  so Rolldown can follow the workbench graph.
 - `overlays` are rendered by `Sky` **around** the Rest bundle; they are not
   platform code and do not enter the Rest bundle.
 - A missing variant row is a build error, never an implicit fallback.
@@ -219,7 +222,10 @@ graph:
 1. Select the entry file:
    - `electron` → `out/vs/code/electron-browser/workbench/workbench.js`
    - `browser` → `out/vs/code/browser/workbench/workbench.js`
-   - `workbench` → `out/vs/workbench/browser/workbench.js`
+   - `workbench` → `out/vs/code/browser/workbench/workbench.js` (the working web
+     boot; `out/vs/workbench/browser/workbench.js` is a class module, not a boot
+     entry)
+   - `sessions` → `out/vs/sessions/electron-browser/sessions.js`
 2. Walk static imports and known dynamic-import sites.
 3. Apply the workbench transforms that rewrite computed-URL imports into
    literal imports so the bundler can follow them.
