@@ -162,8 +162,8 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 
 	let Store = Fixture.Store();
 
-	// `Check::Run::Fn` reads the active selection, so the scratch store carries the
-	// default composition chain.
+	// `Check::Run::Fn` reads the active selection, so the scratch store carries
+	// the default composition chain.
 	Store::Capability::Write(&Store, &Store::Capability::Defaults())
 		.expect("writes capabilities");
 
