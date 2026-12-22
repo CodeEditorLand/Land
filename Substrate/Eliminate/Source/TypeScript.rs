@@ -1647,7 +1647,7 @@ fn Apply(
 
 	Sorted.sort_by_key(|Each| Each.0);
 
-	Hosted::Text::Splice(Source, &Sorted)
+	Hosted::Text::Splice::Fn(Source, &Sorted)
 }
 
 #[cfg(test)]

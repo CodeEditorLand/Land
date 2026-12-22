@@ -191,7 +191,7 @@ fn Stamp(At:&Path, Text:String, Producer:&str, Code:bool) -> String {
 
 /// Write `Text` to `At` when the bytes differ.
 fn Save(At:&Path, Text:&str) -> Result::Type<bool> {
-	Hosted::File::Write_Changed(At, Text).map_err(|Why| {
+	Hosted::File::WriteChanged::Fn(At, Text).map_err(|Why| {
 		crate::Error::Enum::Write { Path:At.display().to_string(), Source:Why }
 	})
 }
