@@ -30,7 +30,6 @@ fn Rows_Digest<T:serde::Serialize>(
 
 	Key:impl Fn(&T) -> String,
 ) -> String {
-
 	::Tabular::Row::Digest(Rows, Key).unwrap_or_default()
 }
 
@@ -39,7 +38,6 @@ pub const Families:&[&str] = &["Rail", "Position", "Manifest", "Feature"];
 
 /// One derived value: the text, its input tables with digests, and the reducer.
 pub struct Value {
-
 	pub Text:String,
 
 	pub Inputs:Vec<(String, String)>,
@@ -51,7 +49,6 @@ pub struct Value {
 
 /// Evaluate one derived key (`Rail/<id>`, `Position/<family>`).
 pub fn Eval(Store:&Path, Family:&str, ID:&str) -> Result<Value, String> {
-
 	match Family {
 		"Rail" => Rail::Fn(Store, ID),
 

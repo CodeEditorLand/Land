@@ -16,9 +16,7 @@
 //! - No file I/O here; `File::Write`/`Gate` own that.
 
 use Hosted::Hex::Fn as Hex;
-
 use sha2::Digest as _;
-
 use Tabular::Descriptor::Descriptor;
 
 /// Render one family's rows as a table using the family's field list and title.
@@ -31,7 +29,6 @@ pub fn Family(
 
 	Rows:&[serde_json::Value],
 ) -> String {
-
 	let Headers:Vec<&str> = Family.Field.to_vec();
 
 	let Table:Vec<Vec<Cell>> = Rows
@@ -49,7 +46,6 @@ pub fn Family(
 /// when its strings carry spaces; everything else falls back to the
 /// text-shape rule (`Is_Code`).
 pub enum Cell {
-
 	/// Decide from the text: a whitespace-free scalar is code, prose is plain.
 	Auto(String),
 
@@ -69,7 +65,6 @@ pub fn Render(
 
 	Rows:&[Vec<String>],
 ) -> String {
-
 	let Cells:Vec<Vec<Cell>> = Rows
 		.iter()
 		.map(|Row| Row.iter().cloned().map(Cell::Auto).collect())
@@ -91,7 +86,6 @@ pub fn Render_Cells(
 
 	Rows:&[Vec<Cell>],
 ) -> String {
-
 	let mut Table = Hosted::Markdown::Table::New(Headers);
 
 	// A column whose cells are all numbers is right-aligned; every other
@@ -119,7 +113,6 @@ pub fn Render_Cells(
 
 					Number
 				}))
-
 				&& Numeric
 			{
 				true => "---:",
@@ -168,9 +161,7 @@ pub fn Render_Cells(
 							// A chord's continuation (`| ...`) sits one
 							// tab deeper than the part it continues.
 							let Depth = match Column == Some("Key")
-
 								&& Line.starts_with('|')
-
 							{
 								true => *Level + 1,
 
@@ -181,7 +172,6 @@ pub fn Render_Cells(
 
 							format!(
 								"{Pad}{}",
-
 								Hosted::Markdown::InlineCode::Fn(
 									&Line.replace('|', "\\|")
 								)
@@ -248,7 +238,6 @@ pub fn Render_Cells(
 
 /// The text of one cell before rendering.
 fn Cell_Text(Cell:&Cell) -> &str {
-
 	match Cell {
 		Cell::Auto(Text) | Cell::Code(Text) => Text,
 	}
@@ -259,7 +248,6 @@ fn Cell_Text(Cell:&Cell) -> &str {
 /// reference is neutralised, Markdown inline punctuation is backslash-escaped,
 /// and `|` is escaped for the table cell boundary. Bare `&&` stays readable.
 fn Plain(Text:&str) -> String {
-
 	let mut Out = Hosted::Text::Builder::New();
 
 	let mut Chars = Text.chars().peekable();
@@ -275,7 +263,6 @@ fn Plain(Text:&str) -> String {
 					let mut Digits = 0;
 
 					while Look.peek().is_some_and(|Next| Next.is_ascii_digit())
-
 					{
 						Look.next();
 
@@ -289,7 +276,6 @@ fn Plain(Text:&str) -> String {
 					while Look
 						.peek()
 						.is_some_and(|Next| Next.is_ascii_alphanumeric())
-
 					{
 						Look.next();
 
@@ -337,7 +323,6 @@ fn Plain(Text:&str) -> String {
 /// Quoted text is copied verbatim; a `//` comment runs to the end of its line
 /// unsplit; a source line break starts a new line at the current level.
 fn When_Lines(Text:&str) -> Vec<(usize, String)> {
-
 	Expression_Lines(Text, false)
 }
 
@@ -348,7 +333,6 @@ fn Key_Lines(Text:&str) -> Vec<(usize, String)> { Expression_Lines(Text, true) }
 
 /// The expression line breaker behind `When_Lines` and `Key_Lines`.
 fn Expression_Lines(Text:&str, Break_Pipe:bool) -> Vec<(usize, String)> {
-
 	let mut Lines:Vec<(usize, String)> = Vec::new();
 
 	let mut Level = 0usize;
@@ -481,9 +465,7 @@ fn Expression_Lines(Text:&str, Break_Pipe:bool) -> Vec<(usize, String)> {
 /// dash. A JSON array or object is code by its type (`Cell::Code`), never by
 /// parsing its rendered text.
 fn Is_Code(Text:&str) -> bool {
-
 	!Text.chars().any(char::is_whitespace)
-
 		&& !Text
 			.chars()
 			.all(|Each| Each.is_ascii_digit() || Each == '.' || Each == '-')
@@ -492,7 +474,6 @@ fn Is_Code(Text:&str) -> bool {
 /// One column of a projection: the header and a template with `{Field}`
 /// placeholders.
 pub struct Column<'a> {
-
 	pub Header:&'a str,
 
 	pub Template:&'a str,
@@ -504,7 +485,6 @@ pub struct Column<'a> {
 /// The owner names its columns and templates (domain knowledge stays with the
 /// owner); this module owns rendering, digesting and gating.
 pub struct Plan<'a> {
-
 	pub Element:&'a str,
 
 	pub Title:&'a str,
@@ -524,7 +504,6 @@ pub struct Plan<'a> {
 /// family's field names and the title is the family's `Title`.
 
 pub fn Table(Plan:&Plan, Revision:&str, Rows:&[serde_json::Value]) -> String {
-
 	let Headers:Vec<&str> =
 		Plan.Columns.iter().map(|Each| Each.Header).collect();
 
@@ -541,7 +520,6 @@ pub fn Table(Plan:&Plan, Revision:&str, Rows:&[serde_json::Value]) -> String {
 /// Substitute `{Field}` placeholders from one record value; a missing or null
 /// field is `-`. A substituted JSON array or object makes the cell code.
 fn Fill(Template:&str, Row:&serde_json::Value) -> Cell {
-
 	let mut Out = Hosted::Text::Builder::New();
 
 	let mut Code = false;
@@ -563,7 +541,6 @@ fn Fill(Template:&str, Row:&serde_json::Value) -> Cell {
 
 		if matches!(
 			Row.get(Field),
-
 			Some(serde_json::Value::Array(_))
 				| Some(serde_json::Value::Object(_))
 		) {
@@ -588,10 +565,8 @@ fn Fill(Template:&str, Row:&serde_json::Value) -> Cell {
 /// code by its type (its strings may carry spaces); every other value is
 /// decided from its text.
 pub fn Cell_Of(Row:&serde_json::Value, Field:&str) -> Cell {
-
 	match Row.get(Field) {
 		Some(serde_json::Value::Array(_))
-
 		| Some(serde_json::Value::Object(_)) => Cell::Code(Value_Of(Row, Field)),
 
 		_ => Cell::Auto(Value_Of(Row, Field)),
@@ -600,7 +575,6 @@ pub fn Cell_Of(Row:&serde_json::Value, Field:&str) -> Cell {
 
 /// One field of a record value as text.
 fn Value_Of(Row:&serde_json::Value, Field:&str) -> String {
-
 	match Row.get(Field) {
 		Some(serde_json::Value::String(Each)) => Each.clone(),
 

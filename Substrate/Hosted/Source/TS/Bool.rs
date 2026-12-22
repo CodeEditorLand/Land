@@ -11,7 +11,6 @@
 
 /// Renders a boolean literal.
 pub fn Fn(Value:bool) -> String {
-
 	match Value {
 		true => "true".to_string(),
 

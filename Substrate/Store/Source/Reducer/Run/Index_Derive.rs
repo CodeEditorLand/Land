@@ -13,7 +13,6 @@ use std::path::Path;
 
 /// Derive Index rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Rows = crate::Index::Derive(Store)?;
 
 	let Count = crate::Index::Write(Store, &Rows)?;

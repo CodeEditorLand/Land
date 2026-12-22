@@ -63,7 +63,6 @@ pub fn Fn(
 
 	Typed:bool,
 ) -> bool {
-
 	match Typed && (Found.Literal || Found.Macro) {
 		true => return false,
 
@@ -83,7 +82,6 @@ pub fn Fn(
 						.as_deref()
 						.map(MacroAllowed)
 						.unwrap_or(false)
-
 						&& First
 					{
 						true => {},
@@ -140,7 +138,6 @@ pub fn Fn(
 /// statement that temporary lives to the end of the statement, across the
 /// await point.
 fn Awaiting(Initializer:&Expr, Use:&Stmt, Read:proc_macro2::Span) -> bool {
-
 	match Temporary(Initializer) && ContainsAwait(Use) {
 		true => return true,
 
@@ -155,26 +152,16 @@ fn Awaiting(Initializer:&Expr, Use:&Stmt, Read:proc_macro2::Span) -> bool {
 /// (its scrutinee or condition), or a method chain whose receiver is itself a
 /// call (a temporary the chain borrows, as `lock().unwrap().clone()`).
 fn Temporary(E:&Expr) -> bool {
-
 	match E {
 		Expr::Match(_)
-
 		| Expr::If(_)
-
 		| Expr::Block(_)
-
 		| Expr::Loop(_)
-
 		| Expr::While(_)
-
 		| Expr::ForLoop(_)
-
 		| Expr::TryBlock(_)
-
 		| Expr::Unsafe(_)
-
 		| Expr::Async(_)
-
 		| Expr::Const(_) => true,
 
 		Expr::MethodCall(Call) => MethodChain(&Call.receiver),
@@ -188,7 +175,6 @@ fn Temporary(E:&Expr) -> bool {
 /// Whether the expression is itself a call whose value the outer method
 /// borrows, so the outer call is a chain over a temporary.
 fn MethodChain(E:&Expr) -> bool {
-
 	match E {
 		Expr::MethodCall(_) | Expr::Call(_) | Expr::Try(_) => true,
 
@@ -200,7 +186,6 @@ fn MethodChain(E:&Expr) -> bool {
 
 /// Whether the statement contains an `await` expression anywhere.
 fn ContainsAwait(Use:&Stmt) -> bool {
-
 	let mut Walker = AwaitFinder { Found:false };
 
 	Walker.visit_stmt(Use);
@@ -210,13 +195,11 @@ fn ContainsAwait(Use:&Stmt) -> bool {
 
 /// The visitor that notices any `await` in a statement.
 struct AwaitFinder {
-
 	/// True once an `await` is seen.
 	Found:bool,
 }
 
 impl<'ast> Visit<'ast> for AwaitFinder {
-
 	fn visit_expr_await(&mut self, Node:&'ast syn::ExprAwait) {
 		self.Found = true;
 
@@ -229,7 +212,6 @@ impl<'ast> Visit<'ast> for AwaitFinder {
 /// initialiser's temporaries across the await point (`MutexGuard` held over an
 /// await makes the future `!Send`).
 fn AwaitingOutside(Use:&Stmt, Read:proc_macro2::Span) -> bool {
-
 	let Start = Read.start();
 
 	let End = Read.end();
@@ -247,7 +229,6 @@ fn AwaitingOutside(Use:&Stmt, Read:proc_macro2::Span) -> bool {
 
 /// The visitor that notices an `await` whose base excludes the read.
 struct AwaitCheck {
-
 	/// True once such an `await` is seen.
 	Found:bool,
 
@@ -256,7 +237,6 @@ struct AwaitCheck {
 }
 
 impl<'ast> Visit<'ast> for AwaitCheck {
-
 	fn visit_expr_await(&mut self, Node:&'ast syn::ExprAwait) {
 		match self.Found {
 			true => return,
@@ -283,7 +263,6 @@ impl<'ast> Visit<'ast> for AwaitCheck {
 
 /// Whether the statements contain no effectful expression.
 pub fn Effectless(Stmts:&[Stmt]) -> bool {
-
 	let mut Walker = Effects { Found:false };
 
 	for Statement in Stmts {
@@ -295,13 +274,11 @@ pub fn Effectless(Stmts:&[Stmt]) -> bool {
 
 /// The visitor that notices any effectful expression.
 struct Effects {
-
 	/// True once an effectful expression is seen.
 	Found:bool,
 }
 
 impl<'ast> Visit<'ast> for Effects {
-
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Found {
 			true => return,
@@ -320,7 +297,6 @@ impl<'ast> Visit<'ast> for Effects {
 /// Whether the read is evaluated before any effectful expression in `Use`:
 /// no effectful expression ends before the read begins.
 fn First(Use:&Stmt, Read:proc_macro2::Span) -> bool {
-
 	let Start = Read.start();
 
 	let mut Walker = Before { Found:false, Read:(Start.line, Start.column) };
@@ -332,7 +308,6 @@ fn First(Use:&Stmt, Read:proc_macro2::Span) -> bool {
 
 /// The visitor that notices an effectful expression before the read.
 struct Before {
-
 	/// True once an effectful expression ending before the read is seen.
 	Found:bool,
 
@@ -341,7 +316,6 @@ struct Before {
 }
 
 impl<'ast> Visit<'ast> for Before {
-
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Found {
 			true => return,
@@ -375,40 +349,23 @@ impl<'ast> Visit<'ast> for Before {
 /// flow; a call to an allowlisted pure method or an expression macro is
 /// treated as effect-free.
 fn Effectful(E:&Expr) -> bool {
-
 	match E {
 		Expr::Call(_)
-
 		| Expr::Await(_)
-
 		| Expr::Index(_)
-
 		| Expr::Try(_)
-
 		| Expr::If(_)
-
 		| Expr::Match(_)
-
 		| Expr::Block(_)
-
 		| Expr::Loop(_)
-
 		| Expr::While(_)
-
 		| Expr::ForLoop(_)
-
 		| Expr::Unsafe(_)
-
 		| Expr::Assign(_)
-
 		| Expr::Return(_)
-
 		| Expr::Break(_)
-
 		| Expr::Continue(_)
-
 		| Expr::Async(_)
-
 		| Expr::Let(_) => true,
 
 		Expr::MethodCall(Call) => !PureMethod(&Call.method.to_string()),
@@ -430,7 +387,6 @@ fn Effectful(E:&Expr) -> bool {
 /// the statement: a `let` initialiser or a tail expression whose value is not
 /// unit-like.
 fn Escapes(Use:&Stmt) -> bool {
-
 	match Use {
 		Stmt::Local(_) => true,
 
@@ -450,7 +406,6 @@ fn Escapes(Use:&Stmt) -> bool {
 /// whose result cannot borrow the receiver, so a receiver borrow does not
 /// outlive the statement.
 fn Owned(E:&Expr) -> bool {
-
 	match E {
 		Expr::MethodCall(Call) => OwnedMethod(&Call.method.to_string()),
 
@@ -464,10 +419,8 @@ fn Owned(E:&Expr) -> bool {
 
 /// Methods whose result is owned, never a borrow of the receiver.
 fn OwnedMethod(Name:&str) -> bool {
-
 	matches!(
 		Name,
-
 		"unwrap_or"
 			| "unwrap_or_default"
 			| "unwrap_or_else"
@@ -495,7 +448,6 @@ fn OwnedMethod(Name:&str) -> bool {
 /// semicolon, an empty block, an empty tuple, or a `match`/`if` whose
 /// branches are unit-like.
 fn UnitLike(E:&Expr) -> bool {
-
 	match E {
 		Expr::Block(Block) => UnitLikeBlock(&Block.block),
 
@@ -505,7 +457,6 @@ fn UnitLike(E:&Expr) -> bool {
 
 		Expr::If(If) => {
 			UnitLikeBlock(&If.then_branch)
-
 				&& (match &If.else_branch {
 					Some((_, Else)) => UnitLike(Else),
 
@@ -522,7 +473,6 @@ fn UnitLike(E:&Expr) -> bool {
 /// Whether the block yields unit: empty or its last statement is a
 /// semicolon-terminated expression or a unit-like expression.
 fn UnitLikeBlock(Block:&syn::Block) -> bool {
-
 	match Block.stmts.last() {
 		None => true,
 
@@ -549,10 +499,8 @@ fn UnitLikeBlock(Block:&syn::Block) -> bool {
 /// own chain but move or mutate the base when they sit in an intervening
 /// statement.
 pub(super) fn BorrowMethod(Name:&str) -> bool {
-
 	matches!(
 		Name,
-
 		"to_string"
 			| "to_owned"
 			| "clone"
@@ -599,10 +547,8 @@ pub(super) fn BorrowMethod(Name:&str) -> bool {
 
 /// Methods treated as effect-free: read-only or allocating standard methods.
 pub(super) fn PureMethod(Name:&str) -> bool {
-
 	matches!(
 		Name,
-
 		"to_string"
 			| "to_owned"
 			| "clone"
@@ -677,10 +623,8 @@ pub(super) fn PureMethod(Name:&str) -> bool {
 /// Macros whose token stream is ordinary expressions, so an impure initialiser
 /// may be spliced there when it evaluates first.
 fn MacroAllowed(Name:&str) -> bool {
-
 	matches!(
 		Name,
-
 		"json"
 			| "format"
 			| "vec"

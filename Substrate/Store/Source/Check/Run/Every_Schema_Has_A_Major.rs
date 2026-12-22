@@ -16,7 +16,6 @@ use super::super::{Diagnostic, One};
 
 /// Every family schema names a major suffix.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every family's record schema names a major (`/dev` or `/N`).
@@ -27,11 +26,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Major.is_empty() {
 			Out.push(One(
 				"Every_Schema_Has_A_Major",
-
 				Family.Name,
-
 				"Error",
-
 				"family schema id has no major suffix after `/`",
 			));
 		}

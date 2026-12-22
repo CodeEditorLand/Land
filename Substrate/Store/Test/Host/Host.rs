@@ -59,7 +59,12 @@ fn Host(ID:&str, Root:&str, FrontendDist:&str) -> LibraryStore::Host::Type {
 }
 
 /// One host entry row.
-fn Entry(Host:&str, From:&str, To:&str, Mode:&str) -> LibraryStore::Host::Entry::Type {
+fn Entry(
+	Host:&str,
+	From:&str,
+	To:&str,
+	Mode:&str,
+) -> LibraryStore::Host::Entry::Type {
 	LibraryStore::Host::Entry::Type {
 		From:String::from(From),
 
@@ -77,10 +82,14 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 
 	let Store = Fixture.Store();
 
-	LibraryStore::Host::Write(&Store, &LibraryStore::Host::Defaults()).expect("writes hosts");
+	LibraryStore::Host::Write(&Store, &LibraryStore::Host::Defaults())
+		.expect("writes hosts");
 
-	LibraryStore::Host::Entry::Write(&Store, &LibraryStore::Host::Entry::Defaults())
-		.expect("writes host entries");
+	LibraryStore::Host::Entry::Write(
+		&Store,
+		&LibraryStore::Host::Entry::Defaults(),
+	)
+	.expect("writes host entries");
 
 	let Hosts = LibraryStore::Host::Read(&Store).expect("reads hosts");
 
@@ -108,7 +117,8 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 		"the server Tauri host loads a URL and embeds no frontend"
 	);
 
-	let Entries = LibraryStore::Host::Entry::Read(&Store).expect("reads host entries");
+	let Entries =
+		LibraryStore::Host::Entry::Read(&Store).expect("reads host entries");
 
 	assert!(Entries.len() > 10, "entries for every host");
 
@@ -135,23 +145,27 @@ fn a_host_without_a_root_and_a_bad_entry_are_refused() {
 
 	let Store = Fixture.Store();
 
-	let Fault =
-		LibraryStore::Host::Write(&Store, &[Host("Tauri", "", "")]).unwrap_err();
+	let Fault = LibraryStore::Host::Write(&Store, &[Host("Tauri", "", "")])
+		.unwrap_err();
 
 	assert!(Fault.contains("root"), "error names the root: {Fault}");
 
-	let Fault =
-		LibraryStore::Host::Entry::Write(&Store, &[Entry("Tauri", "", "x", "Disk")])
-			.unwrap_err();
+	let Fault = LibraryStore::Host::Entry::Write(
+		&Store,
+		&[Entry("Tauri", "", "x", "Disk")],
+	)
+	.unwrap_err();
 
 	assert!(
 		Fault.contains("source address"),
 		"error names the source address: {Fault}"
 	);
 
-	let Fault =
-		LibraryStore::Host::Entry::Write(&Store, &[Entry("Tauri", "a", "b", "Magic")])
-			.unwrap_err();
+	let Fault = LibraryStore::Host::Entry::Write(
+		&Store,
+		&[Entry("Tauri", "a", "b", "Magic")],
+	)
+	.unwrap_err();
 
 	assert!(Fault.contains("Magic"), "error names the mode: {Fault}");
 }
@@ -164,17 +178,26 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 
 	// `Check::Run::Fn` reads the active selection, so the scratch store carries
 	// the default composition chain.
-	LibraryStore::Capability::Write(&Store, &LibraryStore::Capability::Defaults())
-		.expect("writes capabilities");
+	LibraryStore::Capability::Write(
+		&Store,
+		&LibraryStore::Capability::Defaults(),
+	)
+	.expect("writes capabilities");
 
-	LibraryStore::Composition::Write(&Store, &LibraryStore::Composition::Defaults())
-		.expect("writes compositions");
+	LibraryStore::Composition::Write(
+		&Store,
+		&LibraryStore::Composition::Defaults(),
+	)
+	.expect("writes compositions");
 
 	LibraryStore::Route::Write(&Store, &LibraryStore::Route::Defaults())
 		.expect("writes routes");
 
-	LibraryStore::Selection::Write(&Store, &LibraryStore::Selection::Defaults())
-		.expect("writes selections");
+	LibraryStore::Selection::Write(
+		&Store,
+		&LibraryStore::Selection::Defaults(),
+	)
+	.expect("writes selections");
 
 	std::fs::create_dir_all(Fixture.Root.join("tree")).expect("tree");
 
@@ -195,7 +218,8 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 	)
 	.expect("writes entries");
 
-	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics =
+		LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
@@ -218,7 +242,8 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 
 	std::fs::write(Fixture.Root.join("tree/missing.js"), "beta").expect("file");
 
-	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics =
+		LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
@@ -231,7 +256,6 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 /// The tauri resource key of a repo-relative source address (relative to
 /// `Element/Mountain`, where `tauri.conf.json` lives).
 fn Resource_Key(From:&str) -> String {
-
 	match From.strip_prefix("Element/Mountain/") {
 		Some(Rest) => Rest.to_string(),
 
@@ -247,9 +271,7 @@ fn Resource_Key(From:&str) -> String {
 
 #[test]
 fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
-
 {
-
 	let Entries = LibraryStore::Host::Entry::Defaults();
 
 	let Map = |Host:&str| -> bbtree::unsync::BBTreeMap<String, String> {
@@ -267,57 +289,36 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 	for (Key, To) in [
 		(
 			"../Cocoon/Target/Bootstrap/Implementation/Cocoon",
-
 			"Cocoon/Target/Bootstrap/Implementation/Cocoon",
 		),
-
 		(
 			"../Rest/Target/Microsoft/VSCode/extensions.manifest.json",
-
 			"extensions.manifest.json",
 		),
-
 		("../Sky/Target/product.json", "product.json"),
-
 		("Proto/Vine.proto", "MountainRoute/Proto/Vine.proto"),
-
 		("../Sky/Target/Favicon", "Favicon"),
-
 		("../Sky/Target/Isolation", "Isolation"),
-
 		("../Sky/Target/Manifest.json", "Manifest.json"),
-
 		("../Sky/Target/_astro", "_astro"),
-
 		("../Sky/Target/index.html", "index.html"),
-
 		("../Rest/Target/Microsoft/VSCode/out/vs", "Static/Application/vs"),
-
 		(
 			"../Rest/Target/Microsoft/VSCode/node_modules",
-
 			"Static/Application/node_modules",
 		),
-
 		("../Rest/Target/Microsoft/VSCode/extensions", "Static/extensions"),
-
 		("../Worker/Target/Worker.js", "Worker.js"),
-
 		("../Worker/Target/Worker", "Worker"),
-
 		("../Worker/Target/Telemetry", "Telemetry"),
-
 		(
 			"../Rest/Target/Microsoft/VSCode/node_modules.asar",
-
 			"Static/Application/node_modules.asar",
 		),
 	] {
 		assert_eq!(
 			Disk.get(Key).map(String::as_str),
-
 			Some(To),
-
 			"disk placement `{Key}`"
 		);
 	}
@@ -326,21 +327,17 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 
 	assert_eq!(
 		Embed.len(),
-
 		8,
-
 		"the embedded Tauri map places eight resources on disk"
 	);
 
 	assert!(
 		Embed.contains_key("../Cocoon/Target/Bootstrap/Implementation/Cocoon"),
-
 		"the sidecar is placed on disk in the embedded tier"
 	);
 
 	assert!(
 		!Embed.contains_key("../Rest/Target/Microsoft/VSCode/out/vs"),
-
 		"the workbench tree is embedded, not placed"
 	);
 
@@ -348,55 +345,41 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 
 	assert_eq!(
 		Server.len(),
-
 		8,
-
 		"the server Tauri map places the server tree on disk"
 	);
 
 	for (Key, To) in [
 		(
 			"../Rest/Target/Microsoft/VSCode/serve.js",
-
 			"Server/Target/Microsoft/VSCode/serve.js",
 		),
-
 		(
 			"../Rest/Target/Microsoft/VSCode/out",
-
 			"Server/Target/Microsoft/VSCode/out",
 		),
-
 		(
 			"../Rest/Target/Microsoft/VSCode/extensions",
-
 			"Server/Target/Microsoft/VSCode/extensions",
 		),
-
 		(
 			"../Rest/Target/Microsoft/VSCode/node_modules",
-
 			"Server/Target/Microsoft/VSCode/node_modules",
 		),
-
 		(
 			"../Rest/Target/Microsoft/VSCode/product.json",
-
 			"Server/Target/Microsoft/VSCode/product.json",
 		),
 	] {
 		assert_eq!(
 			Server.get(Key).map(String::as_str),
-
 			Some(To),
-
 			"server placement `{Key}`"
 		);
 	}
 
 	assert!(
 		!Server.contains_key("../Rest/Target/Microsoft/VSCode/out/vs"),
-
 		"the server host places the whole out tree, not the static copy"
 	);
 }

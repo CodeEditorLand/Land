@@ -20,7 +20,6 @@ use proc_macro2::TokenStream;
 /// `prettyplease` after parsing with `syn`; falls back to `Render` when the
 /// tokens are not a complete Rust file.
 pub fn Fn(Tokens:TokenStream, Header:&str) -> String {
-
 	match syn::parse2::<syn::File>(Tokens.clone()) {
 		Ok(File) => {
 			match Header.is_empty() {

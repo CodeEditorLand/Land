@@ -41,7 +41,6 @@ pub fn Fn(
 
 	Inventory:&Inventory::Struct,
 ) -> super::Error::Result::Type<Coverage::Enum> {
-
 	let At = match &Inventory.Lock {
 		Some(Each) => std::path::PathBuf::from(Each),
 

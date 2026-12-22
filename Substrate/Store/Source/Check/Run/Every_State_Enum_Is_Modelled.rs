@@ -17,7 +17,6 @@ use super::super::{Diagnostic, One};
 
 /// Every state enum resolves to a StateFamily row.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every const enum with a state-vocabulary suffix in the pinned source is
@@ -34,7 +33,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				let Relative = Spatial::Path::Relative_Or(&Vs, &File);
 
 				if Relative.contains("/test/") || Relative.starts_with("test/")
-
 				{
 					continue;
 				}
@@ -63,20 +61,14 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 					if ![
 						"State",
-
 						"Phase",
-
 						"Kind",
-
 						"Reason",
-
 						"Mode",
-
 						"Constants",
 					]
 					.iter()
 					.any(|Suffix| Name.ends_with(Suffix))
-
 					{
 						continue;
 					}
@@ -90,11 +82,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					}) {
 						Out.push(One(
 							"Every_State_Enum_Is_Modelled",
-
 							&format!("{}:{}", Relative, At),
-
 							"Error",
-
 							"state enum is not modelled: add a StateFamily \
 							 row with this module and line",
 						));

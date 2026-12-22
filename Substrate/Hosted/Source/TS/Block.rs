@@ -12,7 +12,6 @@
 
 /// Renders a brace block with its statements indented.
 pub fn Fn(Statements:&[String]) -> String {
-
 	if Statements.is_empty() {
 		return "{}".to_string();
 	}

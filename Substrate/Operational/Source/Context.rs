@@ -24,7 +24,6 @@ use std::cell::{Cell, RefCell};
 /// Who invoked a reducer, when, over which connection, under which auth.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Type {
-
 	/// The caller identity (`Identity`); empty for host-invoked calls.
 	pub Sender:String,
 
@@ -45,7 +44,6 @@ pub struct Type {
 }
 
 impl Type {
-
 	/// The host-invoked context: no sender, no connection, no auth.
 	pub fn Anonymous() -> Type {
 		Type {
@@ -73,14 +71,12 @@ thread_local! {
 /// Restores the previous context and draw counter when the scope ends, even
 /// while unwinding from a panic.
 struct Restore {
-
 	Previous:Option<Type>,
 
 	Draws:u64,
 }
 
 impl Drop for Restore {
-
 	fn drop(&mut self) {
 		Draws.with(|Cell| Cell.set(self.Draws));
 
@@ -96,7 +92,6 @@ pub fn With<T>(
 
 	Work:impl FnOnce() -> Result<T, String>,
 ) -> Result<T, String> {
-
 	let Previous = Active.with(|Cell| Cell.borrow_mut().replace(Context));
 
 	let _Restore = Restore {
@@ -116,7 +111,6 @@ pub fn With<T>(
 
 /// The current invocation context, or `Anonymous` outside any `With`.
 pub fn Current() -> Type {
-
 	Active.with(|Cell| Cell.borrow().clone()).unwrap_or_else(Type::Anonymous)
 }
 
@@ -128,7 +122,6 @@ pub fn Database() -> String { Current().Database }
 /// with the given connection id; `Scheduled` runs as the store's own identity
 /// with no connection.
 pub fn For_Lifecycle(Which:&str, Owner:&str, Connection:&str) -> Type {
-
 	let mut Out = Type::Anonymous();
 
 	Out.Database = Owner.to_string();
@@ -156,7 +149,6 @@ pub fn For_Lifecycle(Which:&str, Owner:&str, Connection:&str) -> Type {
 
 /// The pure deterministic step: `SplitMix64` over `Seed` advanced by `Draw`.
 pub fn Random_At(Seed:u64, Draw:u64) -> u64 {
-
 	let mut X = Seed.wrapping_add(Draw.wrapping_mul(0x9E37_79B9_7F4A_7C15));
 
 	X = (X ^ (X >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
@@ -169,7 +161,6 @@ pub fn Random_At(Seed:u64, Draw:u64) -> u64 {
 /// The next deterministic value for the current context (never external
 /// entropy): each call advances the draw counter for the `With` scope.
 pub fn Random() -> u64 {
-
 	let Seed = Current().Seed;
 
 	let Draw = Draws.with(|Cell| {

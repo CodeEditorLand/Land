@@ -79,7 +79,6 @@ Family! {
 
 /// The authored capabilities of the current compositions.
 fn Defaults_Decl() -> Vec<Type> {
-
 	vec![
 		Type {
 			ID:String::from("CommandRelay"),
@@ -94,15 +93,11 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Tokens:vec![
 				String::from("sky://command/execute"),
-
 				String::from("CommandRelay"),
-
 				String::from("SkyCommandRelay"),
-
 				String::from("CloseDocument"),
 			],
 		},
-
 		Type {
 			ID:String::from("Window"),
 
@@ -116,19 +111,13 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Tokens:vec![
 				String::from("nativeHost:focusWindow"),
-
 				String::from("nativeHost:closeWindow"),
-
 				String::from("nativeHost:maximizeWindow"),
-
 				String::from("nativeHost:minimizeWindow"),
-
 				String::from("nativeHost:setTitle"),
-
 				String::from("nativeHost:getWindows"),
 			],
 		},
-
 		Type {
 			ID:String::from("DocumentService"),
 
@@ -142,19 +131,12 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Tokens:vec![
 				String::from("model:open"),
-
 				String::from("model:close"),
-
 				String::from("model:get"),
-
 				String::from("model:getAll"),
-
 				String::from("model:updateContent"),
-
 				String::from("textFile:read"),
-
 				String::from("textFile:write"),
-
 				String::from("text:open"),
 			],
 		},
@@ -166,7 +148,6 @@ fn Defaults_Decl() -> Vec<Type> {
 /// (`Compiled: false` until a composition selects it; `Tokens` derived from
 /// the tree's distinctive ids).
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let Trees = S!(crate::Tree::Read(Store) |> Default);
 
 	let mut Out:Vec<Type> = Defaults();
@@ -197,7 +178,6 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 fn ID_Of(Tree:&str) -> String { ::Lexical::Token::Pascal(Tree) }
 
 fn Add_Token(Tokens:&mut bbtree::unsync::BBTreeSet<String>, Token:&str) {
-
 	if Token.len() >= 4 && !Token.chars().any(|Each| Each.is_whitespace()) {
 		Tokens.insert(Token.to_string());
 	}
@@ -207,7 +187,6 @@ fn Add_Token(Tokens:&mut bbtree::unsync::BBTreeSet<String>, Token:&str) {
 /// command ids that occur under its prefixes (length >= 4, no whitespace,
 /// capped at 16).
 fn Tokens_Of(Store:&std::path::Path, Tree:&crate::Tree::Type) -> Vec<String> {
-
 	let Owned = |Module:&str| {
 		Tree.Prefixes.iter().any(|Prefix| {
 			Module == Prefix || Module.starts_with(&format!("{Prefix}/"))

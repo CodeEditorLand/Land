@@ -58,7 +58,6 @@ Family! {
 
 /// The default selection, derived from the default `Constraint` constraints.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let Wanted = crate::Constraint::Defaults();
 
 	let Active =
@@ -79,7 +78,6 @@ fn Defaults_Decl() -> Vec<Type> {
 
 /// The active selection, or an explicit error naming the absent row.
 pub fn Active(Store:&std::path::Path) -> Result<Type, String> {
-
 	let Rows = Read(Store)?;
 
 	Rows.into_iter().find(|Each| Each.ID == "Active").ok_or_else(|| {
@@ -104,7 +102,6 @@ pub fn Derive(
 
 	Capabilities:&[crate::Capability::Type],
 ) -> Result<Type, String> {
-
 	if Wanted.Host.is_empty() {
 		return Err(String::from("a selection needs a host"));
 	}
@@ -135,12 +132,9 @@ pub fn Derive(
 			.find(|ID| {
 				!Compositions.iter().any(|Each| {
 					Satisfies(Each)
-
 						&& crate::Composition::Provides_With(
 							Capabilities,
-
 							Each,
-
 							ID,
 						)
 				})
@@ -149,12 +143,9 @@ pub fn Derive(
 				Wanted.Forbidden.iter().map(|ID| ID.as_str()).find(|ID| {
 					!Compositions.iter().any(|Each| {
 						Satisfies(Each)
-
 							&& !crate::Composition::Provides_With(
 								Capabilities,
-
 								Each,
-
 								ID,
 							)
 					})

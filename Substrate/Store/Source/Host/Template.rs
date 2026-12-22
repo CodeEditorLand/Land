@@ -118,14 +118,12 @@ Family! {
 
 /// The canonical id of one host template: `HostTemplate/<Host>/<Contract>`.
 pub fn Id_Of(Host:&str, Contract:&str) -> String {
-
 	format!("HostTemplate/{Host}/{Contract}")
 }
 
 /// SHA-256 over the template's identity, contract, host, ports, bindings,
 /// implementation and state.
 pub fn Digest_For(Each:&Type) -> String {
-
 	let mut Bindings = Each.Bindings.clone();
 
 	Bindings.sort();
@@ -134,17 +132,11 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	Operational::Seal::Digest(&[
 		&Each.ID,
-
 		&Each.Contract,
-
 		&Each.Host,
-
 		&Each.Ports.join(","),
-
 		&Bindings,
-
 		&Each.Implementation,
-
 		&Each.State,
 	])
 }
@@ -152,7 +144,6 @@ pub fn Digest_For(Each:&Type) -> String {
 /// The binding expression for one port, or `None` when the template has no
 /// binding for it.
 pub fn Binding_For<'a>(Each:&'a Type, Port:&str) -> Option<&'a str> {
-
 	crate::Host::Provider::Binding_For(&Each.Bindings, Port)
 }
 
@@ -168,7 +159,6 @@ pub fn Overload(
 
 	Implementation:&str,
 ) -> Type {
-
 	let mut Out = Type {
 		Bindings:Bindings.to_vec(),
 
@@ -200,11 +190,9 @@ pub fn Substitute(
 
 	To:&Type,
 ) -> Result<crate::Host::Substitution::Type, String> {
-
 	if From.Contract != To.Contract {
 		return Err(format!(
 			"template `{}` contract `{}` != `{}` contract `{}`",
-
 			To.ID, To.Contract, From.ID, From.Contract
 		));
 	}
@@ -218,12 +206,9 @@ pub fn Substitute(
 
 	S!(Guard(
 		Missing.is_empty(),
-
 		format!(
 			"template `{}` does not bind ports: {}",
-
 			To.ID,
-
 			Missing.join(", ")
 		)
 	));
@@ -262,7 +247,6 @@ pub fn Provider_For(
 
 	Owner:&str,
 ) -> crate::Host::Provider::Type {
-
 	let mut Out = crate::Host::Provider::Type {
 		Bindings:Template.Bindings.clone(),
 
@@ -293,28 +277,17 @@ pub fn Provider_For(
 /// The stored templates: the active Tauri IPC template and a Mock overload of
 /// the same ports.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let Ports = vec![
 		String::from("Invoke"),
-
 		String::from("OpenWindow"),
-
 		String::from("ReadFile"),
-
 		String::from("WriteFile"),
-
 		String::from("ShowDialog"),
-
 		String::from("Clipboard"),
-
 		String::from("Emit"),
-
 		String::from("Listen"),
-
 		String::from("Path"),
-
 		String::from("Env"),
-
 		String::from("Exit"),
 	];
 
@@ -326,30 +299,20 @@ fn Defaults_Decl() -> Vec<Type> {
 					 globalThis.__TAURI__?.core?.invoke ?? \
 					 globalThis.__TAURI__?.invoke",
 				),
-
 				String::from("OpenWindow=globalThis.__TAURI__?.webviewWindow"),
-
 				String::from("ReadFile=globalThis.__TAURI__?.fs?.readTextFile"),
-
 				String::from(
 					"WriteFile=globalThis.__TAURI__?.fs?.writeTextFile",
 				),
-
 				String::from("ShowDialog=globalThis.__TAURI__?.dialog?.open"),
-
 				String::from(
 					"Clipboard=globalThis.__TAURI__?.clipboardManager?.\
 					 writeText",
 				),
-
 				String::from("Emit=globalThis.__TAURI__?.event?.emit"),
-
 				String::from("Listen=globalThis.__TAURI__?.event?.listen"),
-
 				String::from("Path=globalThis.__TAURI__?.path"),
-
 				String::from("Env=globalThis.__TAURI__?.env"),
-
 				String::from("Exit=globalThis.__TAURI__?.process?.exit"),
 			],
 
@@ -375,33 +338,20 @@ fn Defaults_Decl() -> Vec<Type> {
 
 	let Mock = Overload(
 		&Tauri,
-
 		"Mock",
-
 		&[
 			String::from("Invoke=globalThis.__LandMockInvoke__"),
-
 			String::from("OpenWindow=globalThis.__LandMockOpenWindow__"),
-
 			String::from("ReadFile=globalThis.__LandMockReadFile__"),
-
 			String::from("WriteFile=globalThis.__LandMockWriteFile__"),
-
 			String::from("ShowDialog=globalThis.__LandMockShowDialog__"),
-
 			String::from("Clipboard=globalThis.__LandMockClipboard__"),
-
 			String::from("Emit=globalThis.__LandMockEmit__"),
-
 			String::from("Listen=globalThis.__LandMockListen__"),
-
 			String::from("Path=globalThis.__LandMockPath__"),
-
 			String::from("Env=globalThis.__LandMockEnv__"),
-
 			String::from("Exit=globalThis.__LandMockExit__"),
 		],
-
 		"Store::Host::Template::Mock",
 	);
 

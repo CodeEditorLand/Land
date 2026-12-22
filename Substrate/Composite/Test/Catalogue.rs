@@ -163,7 +163,6 @@ fn Division_Numbers_Names_Operations_And_Find() {
 
 #[test]
 fn Material_Validates_And_Round_Trips() {
-
 	let M =
 		Material::New("Seal", Division::Notation, "Seal", "token", "digest");
 
@@ -182,7 +181,6 @@ fn Material_Validates_And_Round_Trips() {
 
 #[test]
 fn Material_Refuses_Invalid_Fields() {
-
 	assert!(
 		Material::New("", Division::Notation, "Seal", "token", "digest")
 			.Check()
@@ -225,7 +223,6 @@ fn Material_Refuses_Invalid_Fields() {
 
 #[test]
 fn Assembly_Builds_And_Validates() {
-
 	let mut A = Assembly::New("Core");
 
 	assert!(A.Is_Empty());
@@ -251,7 +248,6 @@ fn Assembly_Builds_And_Validates() {
 
 #[test]
 fn Assembly_Refuses_Empty_And_Duplicates() {
-
 	assert!(Assembly::New("").Material("Seal").Check().is_err());
 
 	assert!(Assembly::New("Core").Check().is_err());
@@ -305,7 +301,6 @@ fn Assembly_Refuses_Empty_And_Duplicates() {
 
 #[test]
 fn Assembly_Normalise_Sorts_Every_List_And_Digest_Is_Stable() {
-
 	let mut A = Assembly::New("Core");
 
 	A.Material("Zeta")
@@ -321,13 +316,11 @@ fn Assembly_Normalise_Sorts_Every_List_And_Digest_Is_Stable() {
 
 	assert_eq!(
 		Normalised.Materials,
-
 		vec!["Alpha".to_string(), "Zeta".to_string()]
 	);
 
 	assert_eq!(
 		Normalised.Assemblies,
-
 		vec!["First".to_string(), "Second".to_string()]
 	);
 
@@ -342,7 +335,6 @@ fn Assembly_Normalise_Sorts_Every_List_And_Digest_Is_Stable() {
 
 #[test]
 fn Coordinate_Text_Parse_Join_Parent_And_Prefix() {
-
 	let Root = Coordinate::Parse("");
 
 	assert!(Root.Is_Root());
@@ -386,7 +378,6 @@ fn Coordinate_Text_Parse_Join_Parent_And_Prefix() {
 
 #[test]
 fn Coordinate_Validate_Refuses_Empty_Slash_And_Line_Breaks() {
-
 	Coordinate::Parse("Land/Shared").Validate().expect("valid coordinate");
 
 	assert!(Coordinate::New(Vec::new()).Validate().is_ok());
@@ -416,7 +407,6 @@ fn Coordinate_Validate_Refuses_Empty_Slash_And_Line_Breaks() {
 
 #[test]
 fn Seal_Digests_Verify_And_Canonicalise() {
-
 	let Text = "Land|Shared|Composite";
 
 	let Digest = Seal::Digest_Of(Text);
@@ -444,7 +434,6 @@ fn Seal_Digests_Verify_And_Canonicalise() {
 
 #[test]
 fn Delta_Between_And_Reverse() {
-
 	assert_eq!(Delta::Between("a", "a"), Delta::<&str>::Unchanged);
 
 	assert!(Delta::Between("a", "a").Is_Unchanged());
@@ -453,13 +442,11 @@ fn Delta_Between_And_Reverse() {
 
 	assert_eq!(
 		Delta::Between("a", "b"),
-
 		Delta::Replaced { Before:"a", After:"b" }
 	);
 
 	assert_eq!(
 		Delta::Between("a", "b").Reverse(),
-
 		Delta::Replaced { Before:"b", After:"a" }
 	);
 
@@ -476,7 +463,6 @@ fn Delta_Between_And_Reverse() {
 
 #[test]
 fn Predicate_Composition() {
-
 	let Equals_Land = Equals(String::from("Land"));
 
 	assert!(Equals_Land.Matches("Land"));
@@ -493,7 +479,6 @@ fn Predicate_Composition() {
 
 	let Both = All(vec![
 		Box::new(Prefix(String::from("Land"))),
-
 		Box::new(Suffix(String::from("Shared"))),
 	]);
 
@@ -503,7 +488,6 @@ fn Predicate_Composition() {
 
 	let Either = Any(vec![
 		Box::new(Equals(String::from("Land"))),
-
 		Box::new(Suffix(String::from("Shared"))),
 	]);
 
@@ -526,7 +510,6 @@ fn Predicate_Composition() {
 
 #[test]
 fn Level_All_Depth_Parse_And_Name() {
-
 	let Levels = Level::All();
 
 	assert_eq!(Levels.len(), 5);

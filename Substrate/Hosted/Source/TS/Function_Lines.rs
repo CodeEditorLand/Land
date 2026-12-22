@@ -21,7 +21,6 @@ pub fn Fn(
 
 	Body:&str,
 ) -> String {
-
 	let Params = match Params.is_empty() {
 		true => String::from("()"),
 

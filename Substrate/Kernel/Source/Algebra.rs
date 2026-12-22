@@ -13,7 +13,6 @@
 
 /// A fold from a shape into a value.
 pub trait Algebra<Shape, Value> {
-
 	/// Map one shape to one value.
 	fn Fold(&self, Shape:Shape) -> Value;
 }

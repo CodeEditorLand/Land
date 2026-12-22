@@ -106,7 +106,6 @@ fn Set_Flag_Value_Check_And_Warn_Replace_Or_Deduplicate() {
 
 #[test]
 fn Lines_Render_In_Stable_Category_Order() {
-
 	let mut Record = Build::New();
 
 	Record.Warn("careful");
@@ -125,17 +124,11 @@ fn Lines_Render_In_Stable_Category_Order() {
 
 	let Expected = vec![
 		String::from("cargo:rerun-if-changed=Source/Build.rs"),
-
 		String::from("cargo:rerun-if-env-changed=LAND_ROOT"),
-
 		String::from("cargo:rustc-env=LAND_MODE=release"),
-
 		String::from("cargo:rustc-cfg=mode=\"fast\""),
-
 		String::from("cargo:rustc-cfg=alpha"),
-
 		String::from("cargo:rustc-check-cfg=cfg(feature_a)"),
-
 		String::from("cargo:warning=careful"),
 	];
 
@@ -146,7 +139,6 @@ fn Lines_Render_In_Stable_Category_Order() {
 
 #[test]
 fn Text_Parse_And_Digest_Round_Trip() {
-
 	let mut Original = Build::New();
 
 	Original.Watch("Source/Build.rs");
@@ -186,7 +178,6 @@ fn Text_Parse_And_Digest_Round_Trip() {
 
 #[test]
 fn Parse_Skips_Blank_Lines_And_Trims_Surrounding_Space() {
-
 	let Parsed = Build::Parse(
 		"\n  cargo:rerun-if-changed=Source/Build.rs  \n\n  \
 		 cargo:warning=hello  \n",
@@ -200,7 +191,6 @@ fn Parse_Skips_Blank_Lines_And_Trims_Surrounding_Space() {
 
 #[test]
 fn Parse_Refuses_Unknown_And_Malformed_Directives() {
-
 	assert!(Build::Parse("cargo:not-a-directive=x").is_err());
 
 	assert!(Build::Parse("cargo:rustc-env=LAND_MODE").is_err());
@@ -212,7 +202,6 @@ fn Parse_Refuses_Unknown_And_Malformed_Directives() {
 
 #[test]
 fn From_Cfg_Adds_Flags_Values_And_Checks() {
-
 	let mut Set = Cfg::New();
 
 	Set.Flag("feature_b");
@@ -227,12 +216,9 @@ fn From_Cfg_Adds_Flags_Values_And_Checks() {
 
 	assert_eq!(
 		Record.Cfg,
-
 		vec![
 			(String::from("feature_a"), None),
-
 			(String::from("feature_b"), None),
-
 			(String::from("mode"), Some(String::from("fast"))),
 		]
 	);
@@ -241,18 +227,12 @@ fn From_Cfg_Adds_Flags_Values_And_Checks() {
 
 	assert_eq!(
 		Record.Lines(),
-
 		vec![
 			String::from("cargo:rustc-cfg=feature_a"),
-
 			String::from("cargo:rustc-cfg=feature_b"),
-
 			String::from("cargo:rustc-cfg=mode=\"fast\""),
-
 			String::from("cargo:rustc-check-cfg=cfg(feature_a)"),
-
 			String::from("cargo:rustc-check-cfg=cfg(feature_b)"),
-
 			String::from("cargo:rustc-check-cfg=cfg(mode)"),
 		]
 	);
@@ -260,7 +240,6 @@ fn From_Cfg_Adds_Flags_Values_And_Checks() {
 
 #[test]
 fn Merge_Keeps_This_Records_Order_And_Replaces_Overlapping_Values() {
-
 	let mut Left = Build::New();
 
 	Left.Watch("Source/Left.rs");
@@ -305,20 +284,16 @@ fn Merge_Keeps_This_Records_Order_And_Replaces_Overlapping_Values() {
 
 	assert_eq!(
 		Left.Env,
-
 		vec![
 			(String::from("SHARED"), String::from("right")),
-
 			(String::from("RIGHT_ONLY"), String::from("yes")),
 		]
 	);
 
 	assert_eq!(
 		Left.Cfg,
-
 		vec![
 			(String::from("feature_left"), Some(String::from("on"))),
-
 			(String::from("feature_right"), None),
 		]
 	);
@@ -330,7 +305,6 @@ fn Merge_Keeps_This_Records_Order_And_Replaces_Overlapping_Values() {
 
 #[test]
 fn Validate_Refuses_Line_Breaks_And_Tabs_In_Every_Field() {
-
 	let Cases:Vec<(&str, Build)> = vec![
 		("build watch path", {
 			let mut Record = Build::New();
@@ -339,7 +313,6 @@ fn Validate_Refuses_Line_Breaks_And_Tabs_In_Every_Field() {
 
 			Record
 		}),
-
 		("build env watch", {
 			let mut Record = Build::New();
 
@@ -347,7 +320,6 @@ fn Validate_Refuses_Line_Breaks_And_Tabs_In_Every_Field() {
 
 			Record
 		}),
-
 		("build environment", {
 			let mut Record = Build::New();
 
@@ -355,7 +327,6 @@ fn Validate_Refuses_Line_Breaks_And_Tabs_In_Every_Field() {
 
 			Record
 		}),
-
 		("build cfg", {
 			let mut Record = Build::New();
 
@@ -363,7 +334,6 @@ fn Validate_Refuses_Line_Breaks_And_Tabs_In_Every_Field() {
 
 			Record
 		}),
-
 		("build check cfg", {
 			let mut Record = Build::New();
 
@@ -371,7 +341,6 @@ fn Validate_Refuses_Line_Breaks_And_Tabs_In_Every_Field() {
 
 			Record
 		}),
-
 		("build warning", {
 			let mut Record = Build::New();
 
@@ -386,7 +355,6 @@ fn Validate_Refuses_Line_Breaks_And_Tabs_In_Every_Field() {
 
 		assert!(
 			Error.contains(Expected),
-
 			"error `{Error}` did not mention `{Expected}`"
 		);
 

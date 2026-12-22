@@ -64,12 +64,9 @@ pub fn For_Table(
 
 	Table:&str,
 ) -> Result<Vec<Type>, String> {
-
 	Ok(crate::Family::Select(
 		Read(Store)?,
-
 		|Each| Each.Table == Table,
-
 		|Each| Each.ID.clone(),
 	))
 }
@@ -77,7 +74,6 @@ pub fn For_Table(
 /// Whether a row passes a filter expression: a conjunction of `Field=Value`
 /// and `Field!=Value` terms. A malformed term refuses the row (`false`).
 pub fn Allows(Expr:&str, Row:&serde_json::Value) -> bool {
-
 	::Tabular::Filter::Allows(Expr, Row)
 }
 
@@ -89,6 +85,5 @@ pub fn Permits(
 
 	Row:&serde_json::Value,
 ) -> Result<bool, String> {
-
 	Ok(For_Table(Store, Table)?.iter().all(|Each| Allows(&Each.Expr, Row)))
 }

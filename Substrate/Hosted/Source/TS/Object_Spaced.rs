@@ -13,7 +13,6 @@
 /// Renders an object literal whose members are indented, comma-terminated
 /// and separated by blank lines.
 pub fn Fn(Members:&[String]) -> String {
-
 	if Members.is_empty() {
 		return "{\n}".to_string();
 	}

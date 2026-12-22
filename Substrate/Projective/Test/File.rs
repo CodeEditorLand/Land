@@ -23,12 +23,10 @@
 use std::path::{Path, PathBuf};
 
 struct Scratch {
-
 	Root:PathBuf,
 }
 
 impl Scratch {
-
 	fn New(Name:&str) -> Self {
 		let Root = std::env::temp_dir()
 			.join(format!("ProjectiveFile-{}-{Name}", std::process::id()));
@@ -44,22 +42,18 @@ impl Scratch {
 }
 
 impl Drop for Scratch {
-
 	fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.Root); }
 }
 
 #[test]
 fn Digest_And_Hex_Are_Lowercase_SHA256() {
-
 	assert_eq!(
 		Projective::File::Digest_Of(""),
-
 		"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
 	);
 
 	assert_eq!(
 		Projective::File::Digest_Of("abc"),
-
 		"ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
 	);
 
@@ -70,7 +64,6 @@ fn Digest_And_Hex_Are_Lowercase_SHA256() {
 
 #[test]
 fn Write_Refuses_Empty_File_Name_Without_Creating_Model() {
-
 	let Scratch = Scratch::New("empty");
 
 	let Failure = Projective::File::Write(Scratch.Path(), "", "text")
@@ -80,14 +73,12 @@ fn Write_Refuses_Empty_File_Name_Without_Creating_Model() {
 
 	assert!(
 		!Scratch.Path().join("Model").exists(),
-
 		"an empty name must not create the model directory"
 	);
 }
 
 #[test]
 fn Write_Writes_Model_And_Gate_Verifies_Digests() {
-
 	let Scratch = Scratch::New("gate");
 
 	let Dir = Scratch.Path();
@@ -103,7 +94,6 @@ fn Write_Writes_Model_And_Gate_Verifies_Digests() {
 	assert_eq!(
 		Projective::File::Write(Dir, "Probes.md", Text)
 			.expect("idempotent write"),
-
 		At
 	);
 
@@ -145,21 +135,17 @@ fn Write_Writes_Model_And_Gate_Verifies_Digests() {
 
 	assert!(
 		Failure.contains(&Projective::File::Digest_Of(Changed)),
-
 		"names actual digest: {Failure}"
 	);
 
 	assert!(
 		Failure.contains(&Projective::File::Digest_Of(Expected)),
-
 		"names expected digest: {Failure}"
 	);
 
 	assert_ne!(
 		Projective::File::Digest_Of(Changed),
-
 		Projective::File::Digest_Of(Expected),
-
 		"the two digests must differ"
 	);
 
@@ -170,7 +156,6 @@ fn Write_Writes_Model_And_Gate_Verifies_Digests() {
 
 	assert!(
 		!Dir.join("Model").join("Missing.md").exists(),
-
 		"gate must not create a missing projection"
 	);
 }

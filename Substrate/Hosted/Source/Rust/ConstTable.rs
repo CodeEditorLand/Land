@@ -15,7 +15,6 @@
 /// Renders a public const slice of rows, indented one tab, each row
 /// comma-terminated.
 pub fn Fn(Name:&str, Type:&str, Rows:&[String]) -> String {
-
 	let Entries:Vec<String> = Rows
 		.iter()
 		.map(|Row| {

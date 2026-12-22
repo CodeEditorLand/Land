@@ -31,12 +31,9 @@ pub fn Fn(
 
 	Configuration:&super::Struct,
 ) -> Digest::Type {
-
 	let Name = Domain::Name::Fn(
 		Domain::Question::Enum::Configuration,
-
 		&Schema,
-
 		Profile,
 	);
 

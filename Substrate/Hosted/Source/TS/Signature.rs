@@ -12,7 +12,6 @@
 
 /// Renders one call or method signature with an optional return type.
 pub fn Fn(Name:&str, Params:&[String], Return:Option<&str>) -> String {
-
 	let Return = Return.map(|Type| format!(": {Type}")).unwrap_or_default();
 
 	format!("{Name}({}){Return}", Params.join(", "))

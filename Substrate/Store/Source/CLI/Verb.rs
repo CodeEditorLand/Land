@@ -32,7 +32,6 @@ use clap::Subcommand;
 /// The store verbs, one command seam at a time.
 #[derive(Subcommand, Debug, Clone)]
 pub enum Enum {
-
 	/// Declare one artefact: digest the address and write the record
 	#[command(name = "Publish")]
 	Publish {

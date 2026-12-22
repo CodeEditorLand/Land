@@ -13,7 +13,6 @@ use std::path::Path;
 
 /// Verify the Lock rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	crate::Lock::Verify(Store)?;
 
 	let Count = crate::Lock::Read(Store)?.len();

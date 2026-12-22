@@ -20,7 +20,6 @@
 use crate::S2;
 
 impl Spatial::Reflow::Row for S2::Sequence::Type {
-
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
@@ -33,7 +32,6 @@ impl Spatial::Reflow::Row for S2::Sequence::Type {
 }
 
 impl Spatial::Reflow::Row for S2::Flow::Type {
-
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
@@ -46,7 +44,6 @@ impl Spatial::Reflow::Row for S2::Flow::Type {
 }
 
 impl Spatial::Reflow::Row for S2::Shape::Type {
-
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
@@ -60,37 +57,31 @@ impl Spatial::Reflow::Row for S2::Shape::Type {
 
 /// Recompute a sequence's cover from its path and reseal it.
 pub fn Sequence(Each:&S2::Sequence::Type) -> S2::Sequence::Type {
-
 	Spatial::Reflow::Apply(Each)
 }
 
 /// Recompute a flow's cover from its path and reseal it.
 pub fn Flow(Each:&S2::Flow::Type) -> S2::Flow::Type {
-
 	Spatial::Reflow::Apply(Each)
 }
 
 /// Recompute a shape's cover from its path and reseal it.
 pub fn Shape(Each:&S2::Shape::Type) -> S2::Shape::Type {
-
 	Spatial::Reflow::Apply(Each)
 }
 
 /// The ids of the sequences whose cover disagrees with their path.
 pub fn Stale_Sequences(Row:&[S2::Sequence::Type]) -> Vec<String> {
-
 	Spatial::Reflow::Stale(Row)
 }
 
 /// The ids of the flows whose cover disagrees with their path.
 pub fn Stale_Flows(Row:&[S2::Flow::Type]) -> Vec<String> {
-
 	Spatial::Reflow::Stale(Row)
 }
 
 /// The outcome of reflowing a batch: the resealed rows and how many changed.
 pub struct Outcome {
-
 	pub Sequences:Vec<S2::Sequence::Type>,
 
 	pub Flows:Vec<S2::Flow::Type>,
@@ -108,7 +99,6 @@ pub fn All(
 
 	Shapes:&[S2::Shape::Type],
 ) -> Outcome {
-
 	let (Sequences, Sequence_Changed) = Spatial::Reflow::Batch(Sequences);
 
 	let (Flows, Flow_Changed) = Spatial::Reflow::Batch(Flows);

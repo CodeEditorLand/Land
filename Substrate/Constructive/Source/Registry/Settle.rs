@@ -56,16 +56,13 @@ pub fn Settle(
 
 	Spec:&[Registry_Spec],
 ) -> Result<usize, String> {
-
 	Directives.Watch(&Knowledge.to_string_lossy());
 
 	let mut Last_Templates:Vec<(String, String)> = Vec::new();
 
 	let Result = Kernel::Fix::Fix(
 		None::<Vec<(String, String)>>,
-
 		8,
-
 		|_Previous, _Pass| {
 			let mut Expanded:Vec<(String, String)> = Vec::new();
 
@@ -127,7 +124,6 @@ pub fn Settle(
 		Err(Kernel::Fix::Fix_Error::Step(Why)) => Err(Why),
 
 		Err(Kernel::Fix::Fix_Error::Oscillates { .. })
-
 		| Err(Kernel::Fix::Fix_Error::Unsettled { .. }) => {
 			Err("generated registries did not settle in 8 passes".to_string())
 		},

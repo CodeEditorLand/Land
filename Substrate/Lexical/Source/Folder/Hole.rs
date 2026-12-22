@@ -14,6 +14,5 @@ use crate::Piece::{Leaf, Piece};
 
 /// Build the `#Name` hole pieces a template interpolates.
 pub fn Fn(Name:&str) -> Vec<Piece> {
-
 	vec![Piece::Leaf(Leaf::Punct("#")), Piece::Leaf(Leaf::Ident(Name))]
 }

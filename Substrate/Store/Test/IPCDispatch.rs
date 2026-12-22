@@ -103,6 +103,7 @@ fn a_route_with_an_unknown_capability_is_refused() {
 	});
 
 	assert!(
-		Emit::Route_Dispatch(&Routes, &LibraryStore::Capability::Defaults()).is_err()
+		Emit::Route_Dispatch(&Routes, &LibraryStore::Capability::Defaults())
+			.is_err()
 	);
 }

@@ -15,7 +15,6 @@ use std::path::Path;
 
 /// Copies `From` to `To`, creating the destination parent.
 pub fn Fn(From:&Path, To:&Path) -> Result<(), String> {
-
 	if let Some(Parent) = To.parent() {
 		if !Parent.as_os_str().is_empty() {
 			std::fs::create_dir_all(Parent)

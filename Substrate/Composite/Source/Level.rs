@@ -14,7 +14,6 @@
 /// Composite.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Level {
-
 	/// The shipped application or product.
 	Products,
 
@@ -32,7 +31,6 @@ pub enum Level {
 }
 
 impl Level {
-
 	/// Distance from the pure layer (Composite = 0).
 	pub fn Depth(self) -> u8 {
 		match self {
@@ -67,13 +65,9 @@ impl Level {
 	pub fn All() -> [Self; 5] {
 		[
 			Level::Products,
-
 			Level::Application,
-
 			Level::Orchestration,
-
 			Level::Assemblies,
-
 			Level::Composite,
 		]
 	}

@@ -26,7 +26,6 @@
 //! Implementation detail: `Width` is used by `Parse` alone.
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
-
 use sha2::Digest as _;
 
 /// The number of lowercase hexadecimal characters a SHA-256 digest has.
@@ -37,7 +36,6 @@ const Width:usize = 64;
 pub struct Type(String);
 
 impl Type {
-
 	/// The digest of these bytes: SHA-256, lowercase hexadecimal.
 	pub fn Fn(Bytes:&[u8]) -> Type {
 		Type(super::Hex::Fn(sha2::Sha256::digest(Bytes).as_slice()))
@@ -51,7 +49,6 @@ impl Type {
 			&& Bytes
 				.iter()
 				.all(|Each| matches!(Each, b'0'..=b'9' | b'a'..=b'f'))
-
 		{
 			true => Some(Type(Text.to_string())),
 
@@ -64,14 +61,12 @@ impl Type {
 }
 
 impl std::fmt::Display for Type {
-
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(&self.0)
 	}
 }
 
 impl Serialize for Type {
-
 	fn serialize<Each:Serializer>(
 		&self,
 
@@ -82,7 +77,6 @@ impl Serialize for Type {
 }
 
 impl<'De> Deserialize<'De> for Type {
-
 	fn deserialize<Each:Deserializer<'De>>(
 		Deserializer:Each,
 	) -> Result<Type, Each::Error> {

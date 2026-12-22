@@ -16,7 +16,6 @@ use super::super::{Diagnostic, One};
 
 /// Every Store reducer has a dispatcher arm.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// A Store-owned reducer the kernel declares but cannot dispatch is a
@@ -33,11 +32,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Reducer_Source.contains(&format!("\"{}\" =>", Declared.ID)) {
 			Out.push(One(
 				"Every_Reducer_Has_A_Dispatcher",
-
 				&Declared.ID,
-
 				"Error",
-
 				"Store reducer has no dispatcher arm in Reducer::Run",
 			));
 		}

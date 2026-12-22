@@ -98,7 +98,6 @@ Family! {
 /// Seal one `Lock` row per variant that has freezes: `{Variant}/Current`
 /// with the freeze count and `Freeze::Set_Digest`.
 pub fn Seal(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let Freezes = crate::Freeze::Read(Store)?;
 
 	let mut Variants:Vec<String> =
@@ -128,18 +127,14 @@ pub fn Seal(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 /// Verify every `Lock` row against its variant's current freezes: a count or
 /// digest mismatch is an error naming the lock.
 pub fn Verify(Store:&std::path::Path) -> Result<(), String> {
-
 	for Each in Read(Store)? {
 		let Row = crate::Freeze::For_Variant(Store, &Each.Variant)?;
 
 		if Row.len() != Each.Count as usize {
 			return Err(format!(
 				"lock `{}` count {} != {} freeze(s)",
-
 				Each.ID,
-
 				Each.Count,
-
 				Row.len()
 			));
 		}
@@ -149,7 +144,6 @@ pub fn Verify(Store:&std::path::Path) -> Result<(), String> {
 		if Computed != Each.Digest {
 			return Err(format!(
 				"lock `{}` digest is stale ({Computed})",
-
 				Each.ID
 			));
 		}

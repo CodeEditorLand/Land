@@ -21,7 +21,6 @@ use bbtree::unsync::BBTreeSet;
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
 /// `process.env.X`.
 pub fn Fn(Text:&str, Prefixes:&[&str], Into:&mut BBTreeSet<String>) {
-
 	for Marker in ["option_env!(\"", "env!(\"", "env::var(\"", "process.env[\""]
 	{
 		let mut Rest = Text;

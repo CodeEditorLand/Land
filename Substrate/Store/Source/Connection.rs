@@ -91,7 +91,6 @@ Family! {
 /// the pipeline is inspectable, replayable and gated by
 /// `Every_Connection_Names_A_Reducer` and `Connection_Acyclic`.
 fn Defaults_Decl() -> Vec<Type> {
-
 	vec![
 		Type {
 			ID:String::from("Freeze::Run/Freeze::Derive"),
@@ -104,7 +103,6 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Order:1,
 		},
-
 		Type {
 			ID:String::from("Freeze::Run/Lock::Write"),
 
@@ -116,7 +114,6 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			Order:2,
 		},
-
 		Type {
 			ID:String::from("Freeze::Run/Lock::Verify"),
 
@@ -133,12 +130,9 @@ fn Defaults_Decl() -> Vec<Type> {
 
 /// The outgoing edges of one reducer, ordered by `Order` then `ID`.
 pub fn Edges(Store:&std::path::Path, From:&str) -> Result<Vec<Type>, String> {
-
 	Ok(crate::Family::Select(
 		Read(Store)?,
-
 		|Each| Each.From == From,
-
 		|Each| (Each.Order, Each.ID.clone()),
 	))
 }
@@ -152,7 +146,6 @@ pub fn Of_Kind(
 
 	Kind:&str,
 ) -> Result<Vec<Type>, String> {
-
 	Ok(Edges(Store, From)?
 		.into_iter()
 		.filter(|Each| Each.Kind == Kind)
@@ -168,7 +161,6 @@ pub fn Follow(
 
 	From:&str,
 ) -> Result<Vec<(String, String)>, String> {
-
 	let Outgoing:Vec<Type> = Edges(Store, From)?
 		.into_iter()
 		.filter(|Each| Each.Kind == "Compose" || Each.Kind == "After")
@@ -198,7 +190,6 @@ pub fn Follow(
 /// emitted, so the derived graph is acyclic. Existing rows win; the result is
 /// sorted by `ID`.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let Stored = crate::Reducer::Read(Store)?;
 
 	let Reducers =
@@ -211,7 +202,6 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let Rank = |ID:&str| -> usize {
 		S!(Take_Some_Or(Cascade.iter().position(|Each| Each == ID), At, {
 			Cascade.len()
-
 				+ Defaults
 					.iter()
 					.position(|Each| Each.ID == ID)

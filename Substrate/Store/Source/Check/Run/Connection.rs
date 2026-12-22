@@ -19,7 +19,6 @@ use super::super::{Diagnostic, One};
 
 /// Connections name real reducers and stay acyclic.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	let Reducers = S!(crate::Reducer::Read(Store) |> Default);
@@ -30,7 +29,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	let Known_Reducers:bbtree::unsync::BBTreeSet<String> = match Reducers
 		.is_empty()
-
 	{
 		true => {
 			crate::Reducer::Defaults().into_iter().map(|Each| Each.ID).collect()
@@ -44,11 +42,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Known_Reducers.contains(End) {
 				Out.push(One(
 					"Every_Connection_Names_A_Reducer",
-
 					&Each.ID,
-
 					"Error",
-
 					&format!(
 						"connection names reducer `{End}` that does not exist"
 					),
@@ -127,14 +122,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		Out.push(One(
 			"Connection_Acyclic",
-
 			"Connection",
-
 			"Error",
-
 			&format!(
 				"connection graph has a cycle among: {}",
-
 				Cyclic.join(", ")
 			),
 		));

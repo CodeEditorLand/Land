@@ -158,7 +158,6 @@ Family! {
 
 /// SHA-256 over the provider's identity, bindings, requirements and state.
 pub fn Digest_For(Each:&Type) -> String {
-
 	let mut Bindings = Each.Bindings.clone();
 
 	Bindings.sort();
@@ -179,24 +178,17 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	Operational::Seal::Digest(&[
 		&Each.ID,
-
 		&Each.Contract,
-
 		&Bindings,
-
 		&Requires,
-
 		&Tokens,
-
 		&Each.Owner,
-
 		&Each.State,
 	])
 }
 
 /// The binding expression for one port in a `Port=Expression` list.
 pub fn Binding_For<'a>(Bindings:&'a [String], Port:&str) -> Option<&'a str> {
-
 	let Prefix = format!("{Port}=");
 
 	Bindings.iter().find_map(|Binding| Binding.strip_prefix(&Prefix))
@@ -205,14 +197,12 @@ pub fn Binding_For<'a>(Bindings:&'a [String], Port:&str) -> Option<&'a str> {
 /// Parse the provider's `Port=Expression` bindings into `(port, expression)`
 /// pairs, sorted by port.
 pub fn Bindings_Of(Each:&Type) -> Result<Vec<(String, String)>, String> {
-
 	let mut Out:Vec<(String, String)> = Vec::new();
 
 	for Binding in &Each.Bindings {
 		let Some((Port, Expr)) = Binding.split_once('=') else {
 			return Err(format!(
 				"host provider `{}` binding `{Binding}` is not Port=Expression",
-
 				Each.ID
 			));
 		};
@@ -231,7 +221,6 @@ pub fn Missing_Ports(
 
 	Provider:&Type,
 ) -> Result<Vec<String>, String> {
-
 	let Bound = Bindings_Of(Provider)?;
 
 	let mut Out:Vec<String> = Vec::new();
@@ -254,7 +243,6 @@ pub fn Active<'a>(
 
 	Providers:&'a [Type],
 ) -> Result<&'a Type, String> {
-
 	let Active:Vec<&Type> = Providers
 		.iter()
 		.filter(|Each| Each.Contract == Contract && Each.State == "Active")
@@ -262,11 +250,8 @@ pub fn Active<'a>(
 
 	match ::Kernel::Identity::Unique(
 		&Active,
-
 		|Each| Each.ID.as_str(),
-
 		&format!("contract `{Contract}`"),
-
 		"active providers",
 	)? {
 		Some(One) => Ok(*One),
@@ -286,14 +271,12 @@ pub fn Resolve(
 
 	Providers:&[Type],
 ) -> Result<String, String> {
-
 	Binding(Active(Contract, Providers)?, Port)
 }
 
 /// The binding of one port on one provider, or a refusal naming the provider
 /// and the port.
 pub fn Binding(Provider:&Type, Port:&str) -> Result<String, String> {
-
 	for (Name, Expr) in Bindings_Of(Provider)? {
 		if Name == Port {
 			return Ok(Expr);
@@ -302,7 +285,6 @@ pub fn Binding(Provider:&Type, Port:&str) -> Result<String, String> {
 
 	Err(format!(
 		"host provider `{}` has no binding for port `{Port}`",
-
 		Provider.ID
 	))
 }
@@ -311,42 +293,29 @@ pub fn Binding(Provider:&Type, Port:&str) -> Result<String, String> {
 /// owns the host id and bindings; the provider adds the requires, tokens and
 /// owner the current host carries.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let Template = crate::Host::Template::Defaults().remove(0);
 
 	let Requires = vec![
 		String::from("tauri"),
-
 		String::from("wry"),
-
 		String::from("tauri-plugin-dialog"),
-
 		String::from("tauri-plugin-fs"),
-
 		String::from("tauri-plugin-localhost"),
 	];
 
 	let Tokens = vec![
 		String::from("__TAURI__"),
-
 		String::from("MountainIPCInvoke"),
-
 		String::from("@tauri-apps/api"),
-
 		String::from("tauri"),
-
 		String::from("wry"),
 	];
 
 	vec![crate::Host::Template::Provider_For(
 		&Template,
-
 		"Host/Contract",
-
 		&Requires,
-
 		&Tokens,
-
 		"Mountain",
 	)]
 }

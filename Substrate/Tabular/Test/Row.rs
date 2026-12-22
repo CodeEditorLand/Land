@@ -99,7 +99,6 @@ fn Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table() {
 
 #[test]
 fn Bytes_Refuses_A_Table_Open_Type_Mismatch() {
-
 	let At = Scratch("mismatch");
 
 	const Odd:redb::TableDefinition<'static, &'static str, u64> =
@@ -127,7 +126,6 @@ fn Bytes_Refuses_A_Table_Open_Type_Mismatch() {
 				.expect("open read-only")
 				.begin_read()
 				.expect("begin read"),
-
 			Table::Metadata
 		)
 		.expect_err("type mismatch")
@@ -139,21 +137,16 @@ fn Bytes_Refuses_A_Table_Open_Type_Mismatch() {
 
 #[test]
 fn Parse_Preserves_Order_On_Inline_And_Parallel_Paths() {
-
 	assert_eq!(
 		Row::Parse(
 			vec![
 				(String::from("b"), vec![2u8]),
-
 				(String::from("a"), vec![1u8]),
-
 				(String::from("c"), vec![3u8]),
 			],
-
 			|Key, Bytes| Ok(format!("{Key}:{}", Bytes[0]))
 		)
 		.expect("small parse"),
-
 		vec!["b:2", "a:1", "c:3"]
 	);
 
@@ -169,21 +162,17 @@ fn Parse_Preserves_Order_On_Inline_And_Parallel_Paths() {
 
 				Eliminated
 			},
-
 			|Key, Bytes| Ok(format!("{Key}:{}", Bytes[0]))
 		)
 		.expect("large parse"),
-
 		Expected
 	);
 }
 
 #[test]
 fn Parse_Propagates_The_Caller_Fault_Text() {
-
 	let Fault = Row::Parse(
 		vec![(String::from("ok"), vec![1u8]), (String::from("bad"), vec![2u8])],
-
 		|Key, _| {
 			if Key == "bad" {
 				Err(format!("row {Key} is unreadable"))
@@ -204,7 +193,6 @@ fn Parse_Propagates_The_Caller_Fault_Text() {
 
 			Eliminated
 		},
-
 		|Key, _| {
 			if Key == "150" {
 				Err(String::from("parallel row failed"))
@@ -220,7 +208,6 @@ fn Parse_Propagates_The_Caller_Fault_Text() {
 
 #[derive(Serialize)]
 struct Item {
-
 	ID:String,
 
 	N:u32,
@@ -228,16 +215,13 @@ struct Item {
 
 #[test]
 fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
-
 	let First = vec![
 		Item { ID:String::from("b"), N:2 },
-
 		Item { ID:String::from("a"), N:1 },
 	];
 
 	let Second = vec![
 		Item { ID:String::from("a"), N:1 },
-
 		Item { ID:String::from("b"), N:2 },
 	];
 
@@ -246,7 +230,6 @@ fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
 
 	assert_eq!(
 		One,
-
 		Row::Digest(&Second, |Each| Each.ID.clone()).expect("digest second")
 	);
 
@@ -259,17 +242,13 @@ fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
 
 	assert_eq!(
 		One,
-
 		Kernel::Identity::Digest_Rows(vec![
 			(
 				String::from("a"),
-
 				serde_json::to_vec(&Second[0]).expect("encode a")
 			),
-
 			(
 				String::from("b"),
-
 				serde_json::to_vec(&Second[1]).expect("encode b")
 			),
 		])
@@ -277,14 +256,11 @@ fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
 
 	assert_ne!(
 		One,
-
 		Row::Digest(
 			&vec![
 				Item { ID:String::from("b"), N:2 },
-
 				Item { ID:String::from("a"), N:9 },
 			],
-
 			|Each| Each.ID.clone()
 		)
 		.expect("digest changed")

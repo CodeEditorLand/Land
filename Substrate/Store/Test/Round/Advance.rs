@@ -16,12 +16,10 @@ use crate::Support::Fixture;
 
 #[test]
 fn a_round_settles_when_no_content_changes() {
-
 	let Fixture = Fixture::New("round-settled");
 
 	LibraryStore::Rail::Write(
 		&Fixture.Store(),
-
 		&[LibraryStore::Rail::Type {
 			Digest:String::from("d1"),
 
@@ -34,15 +32,15 @@ fn a_round_settles_when_no_content_changes() {
 	)
 	.expect("write rail");
 
-	let First =
-		LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("first round");
+	let First = LibraryStore::Round::Advance::Fn(&Fixture.Store())
+		.expect("first round");
 
 	assert_eq!(First.Round, 1);
 
 	assert!(!First.Settled, "the first round has no previous state");
 
-	let Second =
-		LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("second round");
+	let Second = LibraryStore::Round::Advance::Fn(&Fixture.Store())
+		.expect("second round");
 
 	assert_eq!(Second.Round, 2);
 
@@ -53,7 +51,6 @@ fn a_round_settles_when_no_content_changes() {
 
 #[test]
 fn a_round_sees_an_in_place_value_change() {
-
 	let Fixture = Fixture::New("round-value");
 
 	let One = LibraryStore::Rail::Type {
@@ -68,9 +65,11 @@ fn a_round_sees_an_in_place_value_change() {
 
 	LibraryStore::Rail::Write(&Fixture.Store(), &[One]).expect("write rail");
 
-	let First = LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("first");
+	let First =
+		LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("first");
 
-	let Second = LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("second");
+	let Second =
+		LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("second");
 
 	assert!(Second.Settled, "no change between the first two rounds");
 
@@ -86,15 +85,18 @@ fn a_round_sees_an_in_place_value_change() {
 		State:String::from("Off"),
 	};
 
-	LibraryStore::Rail::Write(&Fixture.Store(), &[Changed]).expect("change rail");
+	LibraryStore::Rail::Write(&Fixture.Store(), &[Changed])
+		.expect("change rail");
 
-	let Third = LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("third");
+	let Third =
+		LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("third");
 
 	assert!(!Third.Settled, "an in-place value change must not look settled");
 
 	assert_ne!(Third.State, Second.State);
 
-	let Fourth = LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("fourth");
+	let Fourth =
+		LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("fourth");
 
 	assert!(Fourth.Settled, "a repeat with no change settles");
 

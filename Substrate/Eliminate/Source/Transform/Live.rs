@@ -33,12 +33,10 @@
 //! and `MoveDetector` are the walks this file alone performs.
 
 use proc_macro2::{Group, TokenStream, TokenTree};
-
 use syn::{Expr, Stmt, spanned::Spanned, visit::Visit};
 
 /// Whether every free variable of the initialiser survives to the use site.
 pub fn Fn(Initializer:&Expr, StmtsBetween:&[Stmt]) -> bool {
-
 	let FreeVars = CollectFreeIdentifiers(Initializer);
 
 	match FreeVars.is_empty() || StmtsBetween.is_empty() {
@@ -65,7 +63,6 @@ pub fn Fn(Initializer:&Expr, StmtsBetween:&[Stmt]) -> bool {
 /// would read the moved value. Arithmetic operands are skipped: `n + 1`
 /// reads a `Copy` operand or borrows, it does not move it.
 pub fn AtUse(Initializer:&Expr, Use:&Stmt) -> bool {
-
 	let FreeVars = CollectFreeIdentifiers(Initializer);
 
 	for Name in &FreeVars {
@@ -94,7 +91,6 @@ pub fn CollidesBefore(
 
 	Read:proc_macro2::Span,
 ) -> bool {
-
 	let FreeVars = CollectFreeIdentifiers(Initializer);
 
 	match FreeVars.is_empty() {
@@ -116,7 +112,6 @@ pub fn CollidesBefore(
 /// The visitor that collects identifiers of expressions ending before the
 /// read.
 struct BeforeIdentifiers {
-
 	/// Line and column the read begins at.
 	Read:(usize, usize),
 
@@ -125,7 +120,6 @@ struct BeforeIdentifiers {
 }
 
 impl<'ast> Visit<'ast> for BeforeIdentifiers {
-
 	// Arithmetic operands read or borrow; they do not move or collide.
 	fn visit_expr_binary(&mut self, _Node:&'ast syn::ExprBinary) {}
 
@@ -142,7 +136,6 @@ impl<'ast> Visit<'ast> for BeforeIdentifiers {
 							true => {
 								PushName(
 									&Identifier.to_string(),
-
 									&mut self.Names,
 								)
 							},
@@ -179,7 +172,6 @@ fn CollectBefore(
 
 	Out:&mut Vec<String>,
 ) {
-
 	for Tree in Tokens.clone() {
 		match Tree {
 			TokenTree::Ident(Identifier) => {
@@ -215,12 +207,10 @@ fn CollectBefore(
 
 /// The visitor that collects the bare identifiers an expression reads.
 struct FreeIdentifierCollector {
-
 	Identifiers:Vec<String>,
 }
 
 impl<'ast> Visit<'ast> for FreeIdentifierCollector {
-
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		match Node.qself.is_none() {
 			true => {
@@ -269,7 +259,6 @@ impl<'ast> Visit<'ast> for FreeIdentifierCollector {
 
 /// Collect the identifiers and format captures inside a macro token stream.
 fn CollectTokenNames(Tokens:&TokenStream, Out:&mut Vec<String>) {
-
 	for Tree in Tokens.clone() {
 		match Tree {
 			TokenTree::Ident(Identifier) => {
@@ -291,12 +280,10 @@ fn CollectTokenNames(Tokens:&TokenStream, Out:&mut Vec<String>) {
 
 /// Collect the `{Name}` captures inside one string literal token.
 fn CollectFormatNames(Literal:&str, Out:&mut Vec<String>) {
-
 	let Trimmed = Literal.trim_start_matches(['r', '#']);
 
 	let Inner =
 		match Trimmed.strip_prefix('"').and_then(|Each| Each.strip_suffix('"'))
-
 		{
 			Some(Each) => Each,
 
@@ -325,9 +312,7 @@ fn CollectFormatNames(Literal:&str, Out:&mut Vec<String>) {
 				let mut Name = String::new();
 
 				while End < Chars.len()
-
 					&& (Chars[End].is_alphanumeric() || Chars[End] == '_')
-
 				{
 					Name.push(Chars[End]);
 
@@ -350,7 +335,6 @@ fn CollectFormatNames(Literal:&str, Out:&mut Vec<String>) {
 
 /// Whether a literal token's text carries a `{Name}` capture of `Target`.
 pub fn Captures(Literal:&str, Target:&str) -> bool {
-
 	let mut Names = Vec::new();
 
 	CollectFormatNames(Literal, &mut Names);
@@ -360,7 +344,6 @@ pub fn Captures(Literal:&str, Target:&str) -> bool {
 
 /// Add `Name` to `Out` once.
 fn PushName(Name:&str, Out:&mut Vec<String>) {
-
 	match Out.iter().any(|Each| Each == Name) {
 		true => {},
 
@@ -370,7 +353,6 @@ fn PushName(Name:&str, Out:&mut Vec<String>) {
 
 /// Every bare identifier the expression reads, in visit order.
 fn CollectFreeIdentifiers(E:&Expr) -> Vec<String> {
-
 	let mut Collector = FreeIdentifierCollector { Identifiers:vec![] };
 
 	Collector.visit_expr(E);
@@ -383,7 +365,6 @@ fn CollectFreeIdentifiers(E:&Expr) -> Vec<String> {
 /// A bare path in a call argument, a struct field, an array element, a tuple
 /// element, a return value or a `let` right-hand side transfers ownership.
 fn IsMovedInStmts(Target:&str, Stmts:&[Stmt], SkipOperators:bool) -> bool {
-
 	for Statement in Stmts {
 		let mut Detector = MoveDetector { Found:false, SkipOperators, Target };
 
@@ -401,7 +382,6 @@ fn IsMovedInStmts(Target:&str, Stmts:&[Stmt], SkipOperators:bool) -> bool {
 
 /// The visitor that notices a by-value use of one identifier.
 struct MoveDetector<'a> {
-
 	/// The identifier name being watched.
 	Target:&'a str,
 
@@ -413,7 +393,6 @@ struct MoveDetector<'a> {
 }
 
 impl<'ast> Visit<'ast> for MoveDetector<'ast> {
-
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		match self.Found {
 			true => {},
@@ -504,7 +483,6 @@ impl<'ast> Visit<'ast> for MoveDetector<'ast> {
 }
 
 impl<'ast> MoveDetector<'ast> {
-
 	/// Visit a borrowed operand: a bare path, field or index chain borrows its
 	/// base, while a call or method call inside it is still evaluated and its
 	/// arguments may move the target.

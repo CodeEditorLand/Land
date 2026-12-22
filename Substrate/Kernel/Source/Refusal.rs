@@ -20,7 +20,6 @@
 /// The class of a refusal.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Kind {
-
 	Missing,
 
 	Invalid,
@@ -31,7 +30,6 @@ pub enum Kind {
 }
 
 impl Kind {
-
 	/// The stable lowercase word for this kind.
 	pub fn Name(self) -> &'static str {
 		match self {
@@ -49,7 +47,6 @@ impl Kind {
 /// One refusal: a kind and its detail.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Refusal {
-
 	/// The refusal class.
 	pub Kind:Kind,
 
@@ -58,7 +55,6 @@ pub struct Refusal {
 }
 
 impl Refusal {
-
 	/// Build one refusal.
 	pub fn New(Kind:Kind, Detail:impl Into<String>) -> Self {
 		Self { Detail:Detail.into(), Kind }

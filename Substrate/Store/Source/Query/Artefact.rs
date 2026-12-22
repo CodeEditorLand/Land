@@ -21,7 +21,6 @@ pub fn All(
 
 	Input:super::Table::Struct,
 ) -> Vec<Published> {
-
 	let mut Row = Input.Artefacts(Database).clone();
 
 	Row.sort_by(|A, B| (&A.Element, &A.Kind).cmp(&(&B.Element, &B.Kind)));
@@ -40,7 +39,6 @@ pub fn One(
 
 	Kind:String,
 ) -> Option<Published> {
-
 	All(Database, Input)
 		.iter()
 		.find(|Each| Each.Element == Element && Each.Kind == Kind)

@@ -55,7 +55,6 @@ pub mod Tag;
 /// One table column's alignment, as its delimiter cell states it.
 #[derive(Clone, Copy)]
 pub enum Align {
-
 	/// No colon: left-aligned by default.
 	Plain,
 
@@ -71,12 +70,10 @@ pub enum Align {
 
 /// A compact pipe table being assembled header, separator and rows.
 pub struct Table {
-
 	Lines:Vec<String>,
 }
 
 impl Table {
-
 	/// Starts a table with its header row.
 	pub fn New(Headers:&[&str]) -> Self {
 		Self { Lines:vec![format!("| {} |", Headers.join(" | "))] }

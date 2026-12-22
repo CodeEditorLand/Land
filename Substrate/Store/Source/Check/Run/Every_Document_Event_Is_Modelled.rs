@@ -16,7 +16,6 @@ use super::super::{Diagnostic, One};
 
 /// The document state events are Event rows.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// The events the Document state derivation listens to are Event rows: the
@@ -26,43 +25,27 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		for (Service, Name) in [
 			("ITextFileEditorModel", "onDidSave"),
-
 			("ITextFileEditorModel", "onDidSaveError"),
-
 			("ITextFileEditorModel", "onDidChangeOrphaned"),
-
 			("ITextFileEditorModel", "onDidChangeReadonly"),
-
 			("ITextFileEditorModel", "onDidChangeEncoding"),
-
 			("ITextFileEditorModelManager", "onDidChangeDirty"),
-
 			("ITextFileEditorModelManager", "onDidRevert"),
-
 			("TextFileEditorModel", "onDidChangeContent"),
-
 			("TextFileEditorModel", "onDidChangeDirty"),
-
 			("TextFileEditorModel", "onDidRevert"),
-
 			("TextFileEditorModel", "onDidSave"),
-
 			("TextModel", "onDidChangeContent"),
-
 			("TextModel", "onWillDispose"),
 		] {
 			if !Events
 				.iter()
 				.any(|Each| Each.Service == Service && Each.Name == Name)
-
 			{
 				Out.push(One(
 					"Every_Document_Event_Is_Modelled",
-
 					&format!("{Service}/{Name}"),
-
 					"Error",
-
 					"document state event is not modelled: add an Event row \
 					 for this service and event",
 				));

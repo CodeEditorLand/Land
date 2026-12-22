@@ -19,7 +19,6 @@ pub fn End(Text:&str) -> String { format!("{Text}\n") }
 
 /// Joins lines and terminates the block with one newline.
 pub fn Block(Lines:&[String]) -> String {
-
 	if Lines.is_empty() {
 		return String::new();
 	}

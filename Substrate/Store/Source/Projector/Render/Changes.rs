@@ -15,7 +15,6 @@ use crate::Model;
 
 /// Renders the `Changes` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
 	let Rows = S!(crate::Change::Read(Store) |> Default);
 
 	// A per-Element projection shows only that Element's rows: the

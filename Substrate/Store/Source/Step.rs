@@ -12,7 +12,8 @@
 //! ## Limits
 //!
 //! - Lifecycle port plus per-hook step rows, not a hand-ordered transaction.
-//! - Plan, transitions and receipt derivation live in `LibraryStore::Procedure`.
+//! - Plan, transitions and receipt derivation live in
+//!   `LibraryStore::Procedure`.
 
 Family! {
 

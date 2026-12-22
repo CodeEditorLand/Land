@@ -42,7 +42,6 @@ use syn::{
 
 /// Whether the initialiser is small enough and free of `unsafe`.
 pub fn Fn(E:&Expr, MaxSize:usize) -> bool {
-
 	NodeCount(E) <= MaxSize && !ContainsUnsafe(E)
 }
 
@@ -54,7 +53,6 @@ pub fn Fn(E:&Expr, MaxSize:usize) -> bool {
 /// block is refused: inlining it can shorten a temporary's lifetime or
 /// reorder its effects.
 pub fn Pure(E:&Expr) -> bool {
-
 	let mut Detector = EffectDetector { Pure:true };
 
 	Detector.visit_expr(E);
@@ -69,7 +67,6 @@ pub fn Pure(E:&Expr) -> bool {
 /// `A` reads a moved value. A literal, a bare path or a reference to one may
 /// move because the binding itself already owns or borrows what it reads.
 pub fn Movable(E:&Expr) -> bool {
-
 	match E {
 		Expr::Lit(_) | Expr::Path(_) => true,
 
@@ -85,11 +82,9 @@ pub fn Movable(E:&Expr) -> bool {
 /// changing its value: a pure read, a chain of allowlisted pure method calls
 /// on one (`A.clone()`, `A.as_str().len()`), or a literal container of them.
 pub fn Crossable(E:&Expr) -> bool {
-
 	match E {
 		Expr::MethodCall(Call) => {
 			super::Splice::PureMethod(&Call.method.to_string())
-
 				&& Crossable(&Call.receiver)
 		},
 
@@ -110,7 +105,6 @@ pub fn Crossable(E:&Expr) -> bool {
 /// Whether the intervening statements neither write nor shadow a free name of
 /// the initialiser.
 pub fn Quiet(E:&Expr, Stmts:&[Stmt]) -> bool {
-
 	let mut Names = Vec::new();
 
 	let mut Collector = FreeNames { Names:&mut Names };
@@ -128,7 +122,6 @@ pub fn Quiet(E:&Expr, Stmts:&[Stmt]) -> bool {
 
 /// Whether the expression mentions one of the names.
 fn Mentions(E:&Expr, Names:&[String]) -> bool {
-
 	struct Walker<'a> {
 		/// The names to look for.
 		Names:&'a [String],
@@ -160,13 +153,11 @@ fn Mentions(E:&Expr, Names:&[String]) -> bool {
 
 /// The visitor that collects the free path names of an expression.
 struct FreeNames<'a> {
-
 	/// The names seen so far.
 	Names:&'a mut Vec<String>,
 }
 
 impl<'ast> Visit<'ast> for FreeNames<'_> {
-
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		if let Some(ID) = Node.path.get_ident() {
 			let Name = ID.to_string();
@@ -185,7 +176,6 @@ impl<'ast> Visit<'ast> for FreeNames<'_> {
 /// Whether the initialiser's free names are never mentioned in `Stmts`:
 /// moving the read into a loop or closure cannot see a changed value.
 pub fn Unused(E:&Expr, Stmts:&[Stmt]) -> bool {
-
 	let mut Names = Vec::new();
 
 	let mut Collector = FreeNames { Names:&mut Names };
@@ -203,7 +193,6 @@ pub fn Unused(E:&Expr, Stmts:&[Stmt]) -> bool {
 
 /// The visitor that notices any mention of a protected name.
 struct MentionCheck<'a> {
-
 	/// The names to look for.
 	Names:&'a [String],
 
@@ -212,7 +201,6 @@ struct MentionCheck<'a> {
 }
 
 impl<'ast> Visit<'ast> for MentionCheck<'_> {
-
 	fn visit_expr_path(&mut self, Node:&'ast syn::ExprPath) {
 		if let Some(ID) = Node.path.get_ident() {
 			match self.Names.iter().any(|Each| *Each == ID.to_string()) {
@@ -250,7 +238,6 @@ impl<'ast> Visit<'ast> for MentionCheck<'_> {
 
 /// The visitor that refuses a statement that writes or shadows a free name.
 struct QuietCheck<'a> {
-
 	/// The free names to protect.
 	Names:&'a [String],
 
@@ -259,7 +246,6 @@ struct QuietCheck<'a> {
 }
 
 impl<'ast> Visit<'ast> for QuietCheck<'_> {
-
 	fn visit_expr_assign(&mut self, Node:&'ast syn::ExprAssign) {
 		match Mentions(&Node.left, self.Names) {
 			true => {
@@ -277,23 +263,14 @@ impl<'ast> Visit<'ast> for QuietCheck<'_> {
 	fn visit_expr_binary(&mut self, Node:&'ast syn::ExprBinary) {
 		match Node.op {
 			syn::BinOp::AddAssign(_)
-
 			| syn::BinOp::SubAssign(_)
-
 			| syn::BinOp::MulAssign(_)
-
 			| syn::BinOp::DivAssign(_)
-
 			| syn::BinOp::RemAssign(_)
-
 			| syn::BinOp::BitXorAssign(_)
-
 			| syn::BinOp::BitAndAssign(_)
-
 			| syn::BinOp::BitOrAssign(_)
-
 			| syn::BinOp::ShlAssign(_)
-
 			| syn::BinOp::ShrAssign(_) => {
 				match Mentions(&Node.left, self.Names) {
 					true => {
@@ -314,9 +291,7 @@ impl<'ast> Visit<'ast> for QuietCheck<'_> {
 
 	fn visit_expr_method_call(&mut self, Node:&'ast syn::ExprMethodCall) {
 		match Mentions(&Node.receiver, self.Names)
-
 			&& !super::Splice::BorrowMethod(&Node.method.to_string())
-
 		{
 			true => {
 				self.Quiet = false;
@@ -378,12 +353,10 @@ impl<'ast> Visit<'ast> for QuietCheck<'_> {
 /// The visitor that refuses every expression form that can act, borrow a
 /// temporary or fail.
 struct EffectDetector {
-
 	Pure:bool,
 }
 
 impl<'ast> Visit<'ast> for EffectDetector {
-
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Pure {
 			false => return,
@@ -407,12 +380,10 @@ impl<'ast> Visit<'ast> for EffectDetector {
 
 /// The visitor that counts every expression node.
 struct NodeCounter {
-
 	Count:usize,
 }
 
 impl<'ast> Visit<'ast> for NodeCounter {
-
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		self.Count += 1;
 
@@ -422,7 +393,6 @@ impl<'ast> Visit<'ast> for NodeCounter {
 
 /// How many expression nodes the tree contains.
 fn NodeCount(E:&Expr) -> usize {
-
 	let mut Counter = NodeCounter { Count:0 };
 
 	Counter.visit_expr(E);
@@ -432,12 +402,10 @@ fn NodeCount(E:&Expr) -> usize {
 
 /// The visitor that notices an `unsafe` block.
 struct UnsafeDetector {
-
 	Found:bool,
 }
 
 impl<'ast> Visit<'ast> for UnsafeDetector {
-
 	fn visit_expr_unsafe(&mut self, _Node:&'ast syn::ExprUnsafe) {
 		self.Found = true;
 	}
@@ -445,7 +413,6 @@ impl<'ast> Visit<'ast> for UnsafeDetector {
 
 /// Whether the tree contains an `unsafe` block.
 fn ContainsUnsafe(E:&Expr) -> bool {
-
 	let mut Detector = UnsafeDetector { Found:false };
 
 	Detector.visit_expr(E);
@@ -554,7 +521,6 @@ mod Tests {
 
 		assert!(crate::Transform::Live::Fn(
 			&ParseExpr("var.clone()"),
-
 			&Between
 		));
 	}
@@ -567,7 +533,6 @@ mod Tests {
 
 		assert!(!crate::Transform::Live::Fn(
 			&ParseExpr("var.clone()"),
-
 			&Between
 		));
 	}
@@ -580,7 +545,6 @@ mod Tests {
 
 		assert!(!crate::Transform::Live::Fn(
 			&ParseExpr("path.clone()"),
-
 			&Between
 		));
 	}
@@ -593,7 +557,6 @@ mod Tests {
 
 		assert!(crate::Transform::Live::Fn(
 			&ParseExpr("path.clone()"),
-
 			&Between
 		));
 	}
@@ -616,7 +579,6 @@ mod Tests {
 
 		assert!(!crate::Transform::Live::Fn(
 			&ParseExpr("path.clone()"),
-
 			&Between
 		));
 	}

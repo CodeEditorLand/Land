@@ -22,7 +22,6 @@
 /// Expands the standard CLI `main` for the named `CLI` module.
 #[macro_export]
 macro_rules! CLI_Main {
-
 	($CLI:ident) => {
 		fn main() {
 			let Worker = std::thread::Builder::new()

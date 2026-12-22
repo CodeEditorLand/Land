@@ -15,7 +15,6 @@
 
 /// Splits a PascalCase name into lowercase tokens.
 pub fn Tokens(Name:&str) -> Vec<String> {
-
 	let mut Out:Vec<String> = Vec::new();
 
 	let mut Current = String::new();
@@ -41,7 +40,6 @@ pub fn Tokens(Name:&str) -> Vec<String> {
 
 /// Capitalises the first character and keeps the rest unchanged.
 pub fn Capitalise(Text:&str) -> String {
-
 	let mut Chars = Text.chars();
 
 	match Chars.next() {
@@ -55,7 +53,6 @@ pub fn Capitalise(Text:&str) -> String {
 
 /// Splits on `-`/`_` and capitalises each part.
 pub fn Pascal(Text:&str) -> String {
-
 	let mut Out = Hosted::Text::Builder::New();
 
 	for Part in Text.split(['-', '_']) {
@@ -67,7 +64,6 @@ pub fn Pascal(Text:&str) -> String {
 
 /// True when two tokens are equal or differ only by a plural suffix.
 pub fn Same(A:&str, B:&str) -> bool {
-
 	if A == B {
 		return true;
 	}
@@ -84,7 +80,6 @@ pub fn Same(A:&str, B:&str) -> bool {
 /// The whole-name key: lowercase alphanumeric, `provide`/`prepare` prefix
 /// removed.
 pub fn Key(Name:&str) -> String {
-
 	let Lower = Name.to_lowercase();
 
 	Lower

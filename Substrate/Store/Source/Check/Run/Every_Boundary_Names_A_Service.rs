@@ -16,7 +16,6 @@ use super::super::{Diagnostic, One};
 
 /// Every boundary names an existing service.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every boundary names a service that exists in the Service table.
@@ -31,11 +30,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Services.contains(&Each.Service) {
 				Out.push(One(
 					"Every_Boundary_Names_A_Service",
-
 					&Each.Service,
-
 					"Error",
-
 					"boundary names a service absent from the Service table",
 				));
 			}

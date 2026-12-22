@@ -66,7 +66,6 @@ Family! {
 
 /// The authored subscriptions for the current rails.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let Row = |ID:&str, Rail:&str, Consumer:&str, Detail:&str| {
 		Type {
 			Consumer:String::from(Consumer),
@@ -82,41 +81,26 @@ fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Row(
 			"cfg:CommandRelay",
-
 			"Capability/CommandRelay",
-
 			"Cfg",
-
 			&Compositional::Cfg::Capability_Flag("CommandRelay"),
 		),
-
 		Row(
 			"cfg:Window",
-
 			"Capability/Window",
-
 			"Cfg",
-
 			&Compositional::Cfg::Capability_Flag("Window"),
 		),
-
 		Row(
 			"cfg:DocumentService",
-
 			"Capability/DocumentService",
-
 			"Cfg",
-
 			&Compositional::Cfg::Capability_Flag("DocumentService"),
 		),
-
 		Row(
 			"projection:Rails",
-
 			"Capability/CommandRelay",
-
 			"Projection",
-
 			"Rails.md",
 		),
 	]
@@ -126,7 +110,6 @@ fn Defaults_Decl() -> Vec<Type> {
 /// (`land_cap_<Feature>` on rail `Capability/<ID>`), plus the authored
 /// non-`Cfg` rows (projection subscribers and the like).
 pub fn Derive(Capabilities:&[crate::Capability::Type]) -> Vec<Type> {
-
 	let mut Out:Vec<Type> =
 		Defaults().into_iter().filter(|Each| Each.Consumer != "Cfg").collect();
 

@@ -14,7 +14,6 @@ use std::path::Path;
 
 /// Derive Position rows and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Rows = crate::Position::Derive(Store)?;
 
 	crate::Position::Write(Store, &Rows)?;
@@ -25,7 +24,6 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 			.map(|Each| {
 				format!(
 					"{}|{}|{}|{}",
-
 					Each.Family, Each.Discovered, Each.Implemented, Each.Gap
 				)
 			})
@@ -38,9 +36,7 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(format!(
 		"derive Position::Derive -> {} family(ies), reduction {:?}",
-
 		Rows.len(),
-
 		Seq
 	))
 }

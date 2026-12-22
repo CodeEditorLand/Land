@@ -91,7 +91,6 @@ fn Graph_Text_Round_Trips() {
 			Node::Material("Seal".to_string()),
 			Node::Cell("Build".to_string()),
 		],
-
 		Connections,
 	)
 	.expect("fold");
@@ -113,17 +112,12 @@ fn Graph_Text_Round_Trips() {
 
 #[test]
 fn Cell_Check_Refuses_An_Unnamed_Port() {
-
 	assert!(
 		Cell::New(
 			"c".to_string(),
-
 			vec![Port::New("", Port_Direction::In, Port_Kind::Token)],
-
 			Vec::new(),
-
 			String::new(),
-
 			String::new(),
 		)
 		.Check()
@@ -132,13 +126,9 @@ fn Cell_Check_Refuses_An_Unnamed_Port() {
 
 	let Good = Cell::New(
 		"c".to_string(),
-
 		vec![Port::New("in", Port_Direction::In, Port_Kind::Token)],
-
 		vec![Attribute::New("k", "v")],
-
 		String::new(),
-
 		String::new(),
 	);
 
@@ -155,20 +145,14 @@ fn Cell_Check_Refuses_An_Unnamed_Port() {
 
 #[test]
 fn Cell_Normalise_And_Selectors() {
-
 	let Cell = Cell::New(
 		"c".to_string(),
-
 		vec![
 			Port::New("z", Port_Direction::Out, Port_Kind::Token),
-
 			Port::New("a", Port_Direction::In, Port_Kind::Token),
 		],
-
 		vec![Attribute::New("k2", "v"), Attribute::New("k1", "v")],
-
 		String::new(),
-
 		String::new(),
 	);
 
@@ -197,7 +181,6 @@ fn Cell_Normalise_And_Selectors() {
 
 #[test]
 fn Port_Text_Round_Trips() {
-
 	let Port = Port::New("input", Port_Direction::In, Port_Kind::Token);
 
 	assert_eq!(Port.Text(), "port\tinput\tin\ttoken");
@@ -227,7 +210,6 @@ fn Port_Text_Round_Trips() {
 
 #[test]
 fn Attribute_Text_Round_Trips() {
-
 	let Attribute = Attribute::New("mode", "fast");
 
 	assert_eq!(Attribute.Text(), "attr\tmode\tfast");
@@ -255,20 +237,14 @@ fn Attribute_Text_Round_Trips() {
 
 #[test]
 fn Activation_Receipt_Round_Trips() {
-
 	let R = Receipt::New(
 		Invocation::New(Activation::New_With(
 			Cue::New("build", Machine::Build),
-
 			Guard::New("allowed", true),
-
 			State::Active,
-
 			Reason::Allowed,
 		)),
-
 		Outcome::Completed,
-
 		"evidence",
 	);
 
@@ -283,7 +259,6 @@ fn Activation_Receipt_Round_Trips() {
 
 #[test]
 fn Closure_Follows_Dependency_Edges() {
-
 	let Assembly = Node::Assembly("Maintain".to_string());
 
 	let First = Node::Material("Build".to_string());
@@ -294,12 +269,9 @@ fn Closure_Follows_Dependency_Edges() {
 
 	let Graph = Connective_Type::Fold(
 		vec![Assembly.clone(), First.clone(), Second.clone(), Detached.clone()],
-
 		vec![
 			Connection::New(Assembly.clone(), Edge::Uses, First.clone()),
-
 			Connection::New(First.clone(), Edge::Requires, Second.clone()),
-
 			Connection::New(Second.clone(), Edge::Evidences, Detached.clone()),
 		],
 	)
@@ -332,12 +304,9 @@ fn Closure_Follows_Dependency_Edges() {
 
 	let Other = Connective_Type::Fold(
 		vec![Detached.clone(), Node::Material("Extra".to_string())],
-
 		vec![Connection::New(
 			Detached.clone(),
-
 			Edge::Evidences,
-
 			Node::Material("Extra".to_string()),
 		)],
 	)
@@ -354,16 +323,11 @@ fn Closure_Follows_Dependency_Edges() {
 
 #[test]
 fn Assembly_Graph_Builds_Materials_And_Providers() {
-
 	let Graph = Compositional::Graph::Assembly_Graph(
 		"Core",
-
 		&["Seal".to_string()],
-
 		&["clock".to_string()],
-
 		&["table".to_string()],
-
 		&[],
 	)
 	.expect("assembly graph");
@@ -381,16 +345,12 @@ fn Assembly_Graph_Builds_Materials_And_Providers() {
 
 #[test]
 fn Fold_Refuses_A_Dangling_Connection() {
-
 	assert!(
 		Connective_Type::Fold(
 			vec![Node::Assembly("A".to_string())],
-
 			vec![Connection::New(
 				Node::Assembly("A".to_string()),
-
 				Edge::Uses,
-
 				Node::Material("Missing".to_string()),
 			)],
 		)
@@ -402,7 +362,6 @@ fn Fold_Refuses_A_Dangling_Connection() {
 
 #[test]
 fn Fold_Deduplicates_Nodes_And_Connections() {
-
 	let Assembly = Node::Assembly("A".to_string());
 
 	let Material = Node::Material("Seal".to_string());
@@ -412,7 +371,6 @@ fn Fold_Deduplicates_Nodes_And_Connections() {
 
 	let Graph = Connective_Type::Fold(
 		vec![Assembly.clone(), Material.clone(), Assembly.clone()],
-
 		vec![Connection.clone(), Connection],
 	)
 	.expect("fold");
@@ -430,24 +388,17 @@ fn Fold_Deduplicates_Nodes_And_Connections() {
 
 #[test]
 fn Fold_Refuses_A_Cycle() {
-
 	let Why = Connective_Type::Fold(
 		vec![Node::Assembly("A".to_string()), Node::Assembly("B".to_string())],
-
 		vec![
 			Connection::New(
 				Node::Assembly("A".to_string()),
-
 				Edge::Uses,
-
 				Node::Assembly("B".to_string()),
 			),
-
 			Connection::New(
 				Node::Assembly("B".to_string()),
-
 				Edge::Uses,
-
 				Node::Assembly("A".to_string()),
 			),
 		],
@@ -461,10 +412,8 @@ fn Fold_Refuses_A_Cycle() {
 
 #[test]
 fn Subgraph_Empty_Keep_Is_Empty() {
-
 	let Graph = Connective_Type::Fold(
 		vec![Node::Assembly("Cache".to_string())],
-
 		Vec::new(),
 	)
 	.expect("fold");
@@ -480,14 +429,11 @@ fn Subgraph_Empty_Keep_Is_Empty() {
 
 #[test]
 fn Validate_Refuses_Dangling_Connection() {
-
 	assert!(
 		Connective_Type {
 			Connections:vec![Connection::New(
 				Node::Assembly("Cache".to_string()),
-
 				Edge::Uses,
-
 				Node::Material("Missing".to_string()),
 			)],
 
@@ -502,16 +448,11 @@ fn Validate_Refuses_Dangling_Connection() {
 
 #[test]
 fn Node_And_Connection_Round_Trip() {
-
 	for Each in [
 		Node::Material("Seal".to_string()),
-
 		Node::Provider("clock".to_string()),
-
 		Node::Assembly("Cache".to_string()),
-
 		Node::Cell("Build".to_string()),
-
 		Node::Route("Open".to_string()),
 	] {
 		assert_eq!(Node::Parse(&Each.Key()), Some(Each.clone()));
@@ -521,9 +462,7 @@ fn Node_And_Connection_Round_Trip() {
 
 	let Connection = Connection::New(
 		Node::Assembly("Cache".to_string()),
-
 		Edge::Uses,
-
 		Node::Material("Seal".to_string()),
 	);
 
@@ -538,7 +477,6 @@ fn Node_And_Connection_Round_Trip() {
 
 #[test]
 fn Vocabulary_Enums_Round_Trip() {
-
 	for Each in Edge::All() {
 		assert_eq!(Edge::Parse(Each.Name()), Some(Each));
 	}
@@ -554,7 +492,6 @@ fn Vocabulary_Enums_Round_Trip() {
 
 #[test]
 fn Build_Text_Round_Trips() {
-
 	let mut Build = Compositional::Build::Build::New();
 
 	Build

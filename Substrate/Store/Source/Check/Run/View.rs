@@ -17,7 +17,6 @@ use super::super::{Diagnostic, One};
 
 /// Views read only family tables and name their projection.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Views read only tables families own: a declared read naming an unknown
@@ -39,14 +38,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Known_Families.contains(&Read.as_str()) {
 				Out.push(One(
 					"Every_View_Reads_A_Family",
-
 					&Each.ID,
-
 					"Error",
-
 					&format!(
 						"view `{}` reads `{Read}`, which no family owns",
-
 						Each.ID
 					),
 				));
@@ -55,17 +50,12 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		if let Some(Title) = Each.ID.strip_prefix("Store/") {
 			if !Projected.contains(&Title)
-
 				|| Each.Output != format!("{Title}.md")
-
 			{
 				Out.push(One(
 					"Every_Projection_Matches_A_View",
-
 					&Each.ID,
-
 					"Error",
-
 					&format!(
 						"view `{}` outputs `{}` but no projected family \
 						 `{Title}` matches",

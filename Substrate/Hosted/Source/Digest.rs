@@ -23,7 +23,6 @@ use std::path::Path;
 ///
 /// Returns `<path>: <error>` when the file cannot be read.
 pub fn File(Path:&Path) -> Result<String, String> {
-
 	let Bytes = crate::File::Bytes::Fn(Path)
 		.map_err(|Error| format!("{}: {Error}", Path.display()))?;
 
@@ -32,7 +31,6 @@ pub fn File(Path:&Path) -> Result<String, String> {
 
 /// Lowercase SHA-256 hex digest of `Bytes`.
 pub fn Bytes_Fn(Bytes:&[u8]) -> String {
-
 	use sha2::Digest as _;
 
 	let Hash = sha2::Sha256::digest(Bytes);

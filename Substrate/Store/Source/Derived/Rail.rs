@@ -16,7 +16,6 @@ use super::Value;
 
 /// Evaluate one Rail key with provenance.
 pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
-
 	let Capabilities = S!(crate::Capability::Read(Store) |> Default);
 
 	let Compositions = S!(crate::Composition::Read(Store) |> Default);
@@ -29,13 +28,9 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 
 	let (Rows, _) = crate::Rail::Reduce(
 		&Capabilities,
-
 		&Compositions,
-
 		&Routes,
-
 		&Active,
-
 		&Existing,
 	)?;
 
@@ -46,28 +41,21 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 
 	let Text = format!(
 		"Rail {} state={} seq={} digest={}",
-
 		Row.ID, Row.State, Row.Seq, Row.Digest
 	);
 
 	let Inputs = vec![
 		(
 			String::from("Capability"),
-
 			crate::Family::Table_Digest(Store, "Capability")?,
 		),
-
 		(
 			String::from("Composition"),
-
 			crate::Family::Table_Digest(Store, "Composition")?,
 		),
-
 		(String::from("Route"), crate::Family::Table_Digest(Store, "Route")?),
-
 		(
 			String::from("Selection"),
-
 			crate::Family::Table_Digest(Store, "Selection")?,
 		),
 	];

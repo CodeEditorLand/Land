@@ -18,7 +18,6 @@ use super::super::{Diagnostic, One};
 
 /// Each session's Model turns form a contiguous chain.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// A recorded session is a chain: Model turns are numbered contiguously and
@@ -44,19 +43,13 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		// session) can change the store between two recorded turns.
 		for (Index, Turn) in Rows.iter().enumerate() {
 			if Turn.Seq != ((Index + 1) as u64)
-
 				|| Turn.Input_Digest.is_empty()
-
 				|| Turn.Output_Digest.is_empty()
-
 			{
 				Out.push(One(
 					"Turn_Chain_Consistent",
-
 					&format!("{}#{}", Session, Turn.Seq),
-
 					"Error",
-
 					"turn sequence is not contiguous from 1 or a digest is \
 					 missing",
 				));

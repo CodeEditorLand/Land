@@ -14,7 +14,6 @@ use std::path::Path;
 
 /// Evaluate a Reducer key.
 pub fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
-
 	let mut Out = Hosted::Text::Builder::New();
 
 	let Row = crate::Reducer::Read(Store)?;

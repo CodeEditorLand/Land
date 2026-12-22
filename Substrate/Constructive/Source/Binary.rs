@@ -19,7 +19,6 @@ use std::path::Path;
 
 /// Resolve one workspace binary under `Root` for a release or debug build.
 pub fn Fn(Name:&str, Root:&Path, Release:bool) -> String {
-
 	let Order:[&str; 2] = match Release {
 		true => ["release", "debug"],
 

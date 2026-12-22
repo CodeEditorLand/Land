@@ -29,7 +29,6 @@ use std::path::Path;
 /// reducers whose writes it reads. Ties break by the declaration order in
 /// `Reducer::Defaults()`, then by id.
 pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
-
 	let Stored = S!(crate::Reducer::Read(Store) |> Default);
 
 	let Row =
@@ -69,7 +68,6 @@ pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 
 			return Err(format!(
 				"reducer graph has a cycle among: {}",
-
 				IDs.join(", ")
 			));
 		}
@@ -91,7 +89,6 @@ pub fn Order(Store:&Path) -> Result<Vec<String>, String> {
 /// Run the cascade until a pass appends nothing; returns the steps that
 /// changed.
 pub fn Fn(Store:&Path) -> Result<Vec<String>, String> {
-
 	let Result = Kernel::Fix::Fix(Vec::new(), 4, |Steps, _Pass| {
 		let mut Next = Steps.clone();
 

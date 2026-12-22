@@ -16,12 +16,10 @@
 pub fn Digest(Parts:&[&str]) -> String { Kernel::Identity::Digest(Parts) }
 
 pub fn Digest_Rows(Rows:Vec<(String, Vec<u8>)>) -> String {
-
 	Kernel::Identity::Digest_Rows(Rows)
 }
 
 pub fn Require(Subject:&str, Values:&[(&str, &str)]) -> Result<(), String> {
-
 	Kernel::Identity::Require(Subject, Values)
 }
 
@@ -36,7 +34,6 @@ pub fn One_Of(
 
 	Allowed:&[&str],
 ) -> Result<(), String> {
-
 	Kernel::Identity::One_Of(Subject, ID, Field, Value, Allowed)
 }
 
@@ -49,6 +46,5 @@ pub fn Sealed(
 
 	Computed:&str,
 ) -> Result<(), String> {
-
 	Kernel::Identity::Sealed(Subject, ID, Stored, Computed)
 }

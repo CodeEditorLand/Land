@@ -17,7 +17,6 @@ use super::super::{Diagnostic, One};
 
 /// Every procedure hook has a handler and every handler is a hook.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every non-retire hook of each declared procedure port has a handler in
@@ -27,25 +26,17 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		let Procedures:[(&str, &[&str], &str); 3] = [
 			(
 				"Procedure/Export",
-
 				crate::Procedure::Export_Handlers,
-
 				"Every_Export_Hook_Has_A_Handler",
 			),
-
 			(
 				"Procedure/Infer",
-
 				crate::Procedure::Infer_Handlers,
-
 				"Every_Infer_Hook_Has_A_Handler",
 			),
-
 			(
 				"Procedure/Substitute",
-
 				crate::Procedure::Substitute_Handlers,
-
 				"Every_Substitute_Hook_Has_A_Handler",
 			),
 		];
@@ -65,11 +56,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						if !Handlers.contains(&Hook.as_str()) {
 							Out.push(One(
 								Check,
-
 								Hook,
-
 								"Error",
-
 								&format!(
 									"hook `{Hook}` of `{Port_Id}` has no \
 									 handler in the runner's handler list"
@@ -83,15 +71,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 							.Hooks
 							.iter()
 							.any(|Hook| Hook.as_str() == *Handler)
-
 						{
 							Out.push(One(
 								Check,
-
 								Handler,
-
 								"Error",
-
 								&format!(
 									"handler `{Handler}` is not a hook of \
 									 `{Port_Id}`"
@@ -104,11 +88,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				None => {
 					Out.push(One(
 						Check,
-
 						Port_Id,
-
 						"Error",
-
 						&format!("`{Port_Id}` port is not declared"),
 					));
 				},

@@ -170,17 +170,26 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 
 	let Store = Fixture.Store();
 
-	LibraryStore::Capability::Write(&Store, &LibraryStore::Capability::Defaults())
-		.expect("writes capabilities");
+	LibraryStore::Capability::Write(
+		&Store,
+		&LibraryStore::Capability::Defaults(),
+	)
+	.expect("writes capabilities");
 
-	LibraryStore::Composition::Write(&Store, &LibraryStore::Composition::Defaults())
-		.expect("writes compositions");
+	LibraryStore::Composition::Write(
+		&Store,
+		&LibraryStore::Composition::Defaults(),
+	)
+	.expect("writes compositions");
 
 	LibraryStore::Route::Write(&Store, &LibraryStore::Route::Defaults())
 		.expect("writes routes");
 
-	LibraryStore::Selection::Write(&Store, &LibraryStore::Selection::Defaults())
-		.expect("writes selections");
+	LibraryStore::Selection::Write(
+		&Store,
+		&LibraryStore::Selection::Defaults(),
+	)
+	.expect("writes selections");
 
 	let Service = LibraryStore::Service::Type {
 		Dependents:1,
@@ -214,7 +223,8 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 		Type:String::new(),
 	};
 
-	LibraryStore::Service::Write(&Store, &[Service]).expect("writes the service");
+	LibraryStore::Service::Write(&Store, &[Service])
+		.expect("writes the service");
 
 	LibraryStore::Consumer::Write(
 		&Store,
@@ -241,7 +251,8 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 	)
 	.expect("writes the consumers");
 
-	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics =
+		LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
@@ -253,9 +264,7 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 
 	assert_eq!(
 		Bad.len(),
-
 		2,
-
 		"one unknown service and one unknown context: {Bad:?}"
 	);
 
@@ -270,22 +279,30 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 
 #[test]
 fn the_dependents_count_matches_the_consumer_rows() {
-
 	let Fixture = Fixture::New("dependents");
 
 	let Store = Fixture.Store();
 
-	LibraryStore::Capability::Write(&Store, &LibraryStore::Capability::Defaults())
-		.expect("writes capabilities");
+	LibraryStore::Capability::Write(
+		&Store,
+		&LibraryStore::Capability::Defaults(),
+	)
+	.expect("writes capabilities");
 
-	LibraryStore::Composition::Write(&Store, &LibraryStore::Composition::Defaults())
-		.expect("writes compositions");
+	LibraryStore::Composition::Write(
+		&Store,
+		&LibraryStore::Composition::Defaults(),
+	)
+	.expect("writes compositions");
 
 	LibraryStore::Route::Write(&Store, &LibraryStore::Route::Defaults())
 		.expect("writes routes");
 
-	LibraryStore::Selection::Write(&Store, &LibraryStore::Selection::Defaults())
-		.expect("writes selections");
+	LibraryStore::Selection::Write(
+		&Store,
+		&LibraryStore::Selection::Defaults(),
+	)
+	.expect("writes selections");
 
 	let Service = LibraryStore::Service::Type {
 		Dependents:2,
@@ -324,32 +341,25 @@ fn the_dependents_count_matches_the_consumer_rows() {
 
 	LibraryStore::Consumer::Write(
 		&Store,
-
 		&[
 			Row(
 				"terminalService@vs/platform/terminal/common/terminal.ts",
-
 				"ITerminalService",
-
 				"vs/platform/terminal/node/terminalProcess.ts",
-
 				"node",
 			),
-
 			Row(
 				"terminalService@vs/platform/terminal/common/terminal.ts",
-
 				"ITerminalService",
-
 				"vs/workbench/contrib/terminal/browser/terminalView.ts",
-
 				"browser/common",
 			),
 		],
 	)
 	.expect("writes the consumers");
 
-	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics =
+		LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
@@ -358,11 +368,14 @@ fn the_dependents_count_matches_the_consumer_rows() {
 
 	assert!(Bad.is_empty(), "two consumers match Dependents=2: {Bad:?}");
 
-	let Mutated = LibraryStore::Service::Type { Dependents:5, ..Service.clone() };
+	let Mutated =
+		LibraryStore::Service::Type { Dependents:5, ..Service.clone() };
 
-	LibraryStore::Service::Write(&Store, &[Mutated]).expect("writes the service");
+	LibraryStore::Service::Write(&Store, &[Mutated])
+		.expect("writes the service");
 
-	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics =
+		LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
@@ -374,32 +387,23 @@ fn the_dependents_count_matches_the_consumer_rows() {
 
 #[test]
 fn write_with_records_the_metadata_and_returns_the_count() {
-
 	let Fixture = Fixture::New("write-with");
 
 	let Store = Fixture.Store();
 
 	let One = Row(
 		"terminalService@vs/platform/terminal/common/terminal.ts",
-
 		"ITerminalService",
-
 		"vs/platform/terminal/node/terminalProcess.ts",
-
 		"node",
 	);
 
 	let Count = LibraryStore::Consumer::Write_With(
 		&Store,
-
 		&[One],
-
 		10,
-
 		1,
-
 		"rest:oxc:createDecorator",
-
 		"consumers",
 	)
 	.expect("writes consumers with metadata");
@@ -413,18 +417,14 @@ fn write_with_records_the_metadata_and_returns_the_count() {
 
 #[test]
 fn keys_collect_includes_consumer_rows() {
-
 	let Fixture = Fixture::New("keys");
 
 	let Store = Fixture.Store();
 
 	let One = Row(
 		"terminalService@vs/platform/terminal/common/terminal.ts",
-
 		"ITerminalService",
-
 		"vs/platform/terminal/node/terminalProcess.ts",
-
 		"node",
 	);
 
@@ -437,9 +437,7 @@ fn keys_collect_includes_consumer_rows() {
 
 	assert_eq!(
 		Consumer_Keys.len(),
-
 		1,
-
 		"one consumer key is collected: {Consumer_Keys:?}"
 	);
 
@@ -452,12 +450,13 @@ fn keys_collect_includes_consumer_rows() {
 
 #[test]
 fn context_of_maps_each_process_segment() {
-
-	assert_eq!(LibraryStore::Consumer::Context_Of("vs/platform/x/node/y.ts"), "node");
+	assert_eq!(
+		LibraryStore::Consumer::Context_Of("vs/platform/x/node/y.ts"),
+		"node"
+	);
 
 	assert_eq!(
 		LibraryStore::Consumer::Context_Of("vs/code/electron-main/main.ts"),
-
 		"electron-main"
 	);
 
@@ -465,7 +464,6 @@ fn context_of_maps_each_process_segment() {
 		LibraryStore::Consumer::Context_Of(
 			"vs/code/electron-utility/sharedProcess/sharedProcessMain.ts"
 		),
-
 		"electron-utility"
 	);
 
@@ -473,7 +471,6 @@ fn context_of_maps_each_process_segment() {
 		LibraryStore::Consumer::Context_Of(
 			"vs/platform/browserView/electron-browser/x.ts"
 		),
-
 		"electron-browser"
 	);
 
@@ -481,13 +478,13 @@ fn context_of_maps_each_process_segment() {
 		LibraryStore::Consumer::Context_Of(
 			"vs/workbench/api/worker/extensionHostWorkerMain.ts"
 		),
-
 		"worker"
 	);
 
 	assert_eq!(
-		LibraryStore::Consumer::Context_Of("vs/workbench/contrib/foo/browser/x.ts"),
-
+		LibraryStore::Consumer::Context_Of(
+			"vs/workbench/contrib/foo/browser/x.ts"
+		),
 		"browser/common"
 	);
 }

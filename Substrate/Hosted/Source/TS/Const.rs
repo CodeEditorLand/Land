@@ -12,7 +12,6 @@
 
 /// Renders `const <Name>[: <Type>] = <Value>;`.
 pub fn Fn(Name:&str, Type:Option<&str>, Value:&str) -> String {
-
 	let Annotation = Type.map(|Type| format!(": {Type}")).unwrap_or_default();
 
 	let Space = if Value.starts_with('\n') { "" } else { " " };

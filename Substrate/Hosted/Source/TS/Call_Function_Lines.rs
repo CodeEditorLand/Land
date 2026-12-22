@@ -12,13 +12,11 @@
 
 /// Renders a bare function call expression with one argument per line.
 pub fn Fn(Name:&str, Args:&[String]) -> String {
-
 	format!("{Name}({})", Args_Lines(Args))
 }
 
 /// Renders one argument list with one argument per line and a trailing comma.
 fn Args_Lines(Args:&[String]) -> String {
-
 	if Args.is_empty() {
 		return String::new();
 	}

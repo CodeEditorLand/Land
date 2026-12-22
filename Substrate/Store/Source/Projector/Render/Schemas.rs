@@ -15,7 +15,6 @@ use crate::Model;
 
 /// Renders the `Schemas` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
 	let Rows = S!(crate::Schema::Read(Store) |> Default);
 
 	Ok(Model::Schemas(Element, "working-tree", &Rows))

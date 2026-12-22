@@ -18,9 +18,7 @@
 use std::path::Path;
 
 use redb::{ReadableDatabase, ReadableTable};
-
 use serde::{Deserialize, Serialize};
-
 use Tabular::Table;
 
 pub mod Run;
@@ -68,7 +66,6 @@ Family! {
 /// One diagnostic produced by a check.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Diagnostic {
-
 	pub Check:String,
 
 	pub Subject:String,
@@ -81,7 +78,6 @@ pub struct Diagnostic {
 }
 
 impl Diagnostic {
-
 	pub fn Key(&self) -> String { format!("{}@{}", self.Check, self.Subject) }
 }
 
@@ -104,7 +100,6 @@ macro_rules! Rows {
 }
 
 fn Defaults_Decl() -> Vec<Type> {
-
 	let mut Out = Rows! {
 		("Rails_Current", "Substrate/Store::Rail", &["Rail", "Capability", "Composition", "Route", "Selection"], "rails equal Rail::Reduce for the active selection"),
 
@@ -244,7 +239,6 @@ fn Defaults_Decl() -> Vec<Type> {
 /// Checks derived from the family declarations: one `<Family>_Consistent` row
 /// per `Family!` declaration, so a family cannot be added without its check.
 pub fn Derive() -> Vec<Type> {
-
 	crate::Family::All()
 		.into_iter()
 		.map(|Each| {
@@ -266,7 +260,6 @@ pub fn Derive() -> Vec<Type> {
 /// The check ids `Check::Run` has an evaluator for. Family-derived checks are
 /// evaluated by the generic family loop and need no entry here.
 pub fn Evaluators() -> Vec<String> {
-
 	// Derived from the source, not a second hand-kept list: a declared check id
 	// has an evaluator when its literal appears more than once across
 	// `Check.rs` and the `Check::Run` leaves - the declaration row and the
@@ -281,7 +274,6 @@ pub fn Evaluators() -> Vec<String> {
 }
 
 fn One(Check:&str, Subject:&str, Severity:&str, Message:&str) -> Diagnostic {
-
 	Diagnostic {
 		Check:Check.to_string(),
 
@@ -301,7 +293,6 @@ pub fn Write_Diagnostics(
 
 	Rows:&[Diagnostic],
 ) -> Result<usize, String> {
-
 	// Encode before the transaction opens, then write through
 	// `Family::Txn_Write`: `Check::Run` is a reducer arm of `Cascade::Run`, so
 	// this runs inside the cascade's transaction and must reuse the held handle
@@ -335,7 +326,6 @@ pub fn Write_Diagnostics(
 
 /// Every diagnostic from the last check run, sorted by check then subject.
 pub fn Read_Diagnostics(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let Inner = Tabular::Open::Read(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;

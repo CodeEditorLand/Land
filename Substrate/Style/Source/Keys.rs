@@ -30,7 +30,6 @@ use std::path::Path;
 
 /// One `key: value` entry: its byte range in the source and its sort key.
 pub struct Entry {
-
 	/// The first byte of the entry.
 	pub Start:usize,
 
@@ -43,14 +42,12 @@ pub struct Entry {
 
 /// One object-like container: its entries in source order.
 pub struct Container {
-
 	/// The container's entries, in source order.
 	pub Entries:Vec<Entry>,
 }
 
 /// Whether the path is a script this pass reads.
 pub fn Is_Script(Path:&Path) -> bool {
-
 	match Path.extension().and_then(|Each| Each.to_str()) {
 		Some("ts" | "tsx" | "mts" | "cts" | "js" | "jsx" | "mjs" | "cjs") => {
 			true
@@ -62,7 +59,6 @@ pub fn Is_Script(Path:&Path) -> bool {
 
 /// Sort the keys of one script source.
 pub fn Transform_TypeScript(Source:&str, Path:&Path) -> String {
-
 	let Language = match Language(Path) {
 		Some(Each) => Each,
 
@@ -95,7 +91,6 @@ pub fn Transform_TypeScript(Source:&str, Path:&Path) -> String {
 
 /// The key text of a string literal token, without its quotes.
 pub fn Literal_Key(Text:&str) -> Option<String> {
-
 	let Trimmed = Text.trim_start_matches(['r', '#']);
 
 	let Inner = Trimmed.strip_prefix('"')?.strip_suffix('"')?;
@@ -105,14 +100,12 @@ pub fn Literal_Key(Text:&str) -> Option<String> {
 
 /// The script AST walk: object literals whose properties are all static.
 struct Script_Collector<'a> {
-
 	Source:&'a str,
 
 	Containers:Vec<Container>,
 }
 
 impl<'a> oxc_ast_visit::Visit<'a> for Script_Collector<'a> {
-
 	/// Collect one object literal whose properties are all static keys, then
 	/// walk its children.
 	fn visit_object_expression(
@@ -188,7 +181,6 @@ fn Attach_Comments(
 
 	Entries:&mut [Entry],
 ) {
-
 	let Count = Entries.len();
 
 	for Index in 0..Count {
@@ -214,9 +206,7 @@ fn Attach_Comments(
 
 				match (Gap.chars().all(|Each| Each.is_whitespace())
 					&& Gap.matches('\n').count() <= 1)
-
 					&& Own_Line(Source, *Begin)
-
 				{
 					true => Found = Some(*Begin),
 
@@ -247,7 +237,6 @@ fn Attach_Comments(
 				.unwrap_or("")
 				.chars()
 				.all(|Each| Each == ',' || Each == ' ' || Each == '\t')
-
 			{
 				true => {
 					Entries[Index].End = *Finish;
@@ -263,7 +252,6 @@ fn Attach_Comments(
 
 /// Whether only whitespace precedes a comment on its line.
 pub fn Own_Line(Source:&str, At:usize) -> bool {
-
 	let Head = Source.get(..At).unwrap_or("");
 
 	match Head.rfind('\n') {
@@ -281,7 +269,6 @@ pub fn Sort(
 
 	mut Containers:Vec<Container>,
 ) -> String {
-
 	for Each in &mut Containers {
 		Attach_Comments(Source, Comments, &mut Each.Entries);
 	}
@@ -307,7 +294,6 @@ fn Rewrite_Range(
 
 	All:&[Container],
 ) -> String {
-
 	let Range = Source.get(Start..End).unwrap_or("");
 
 	let mut Cursor = Start;
@@ -327,9 +313,7 @@ fn Rewrite_Range(
 
 		Edits.push((
 			First - Start,
-
 			Last - Start,
-
 			Rewrite_Container(Source, Each, All),
 		));
 
@@ -349,7 +333,6 @@ fn Rewrite_Container(
 
 	All:&[Container],
 ) -> String {
-
 	let Count = Container.Entries.len();
 
 	let mut Texts:Vec<(String, String)> = Vec::with_capacity(Count);
@@ -390,7 +373,6 @@ fn Rewrite_Container(
 
 /// The source type a path's extension names, or `None` for a non-script.
 fn Language(Path:&Path) -> Option<oxc_span::SourceType> {
-
 	match Path.extension().and_then(|Each| Each.to_str()) {
 		Some("ts" | "mts" | "cts") => Some(oxc_span::SourceType::ts()),
 
@@ -418,7 +400,6 @@ mod Tests {
 	fn SortsTypeScriptObjectKeys() {
 		assert_eq!(
 			Script("const X = { b: 1, a: 2 };\n"),
-
 			"const X = { a: 2, b: 1 };\n"
 		);
 	}
@@ -428,7 +409,6 @@ mod Tests {
 	fn SortsNestedTypeScriptObjectKeys() {
 		assert_eq!(
 			Script("const X = { b: { y: 1, x: 2 }, a: 3 };\n"),
-
 			"const X = { a: 3, b: { x: 2, y: 1 } };\n"
 		);
 	}

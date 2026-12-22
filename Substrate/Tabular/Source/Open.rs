@@ -31,21 +31,18 @@ use redb::{Builder, ConcurrencyMode, Database, ReadOnlyDatabase};
 /// Dereferences to the redb `Database`; the only thing it adds is removing the
 /// store from the in-process open set when dropped.
 pub struct Write_Db {
-
 	Inner:Database,
 
 	Key:PathBuf,
 }
 
 impl Deref for Write_Db {
-
 	type Target = Database;
 
 	fn deref(&self) -> &Database { &self.Inner }
 }
 
 impl Drop for Write_Db {
-
 	fn drop(&mut self) {
 		if let Ok(mut Set) = Open_Set().lock() {
 			Set.remove(&self.Key);
@@ -61,7 +58,6 @@ impl Drop for Write_Db {
 /// apart and fail fast instead of sleeping through the cross-process backoff
 /// on a lock the process itself holds.
 fn Open_Set() -> &'static Mutex<HashSet<PathBuf>> {
-
 	static Open:OnceLock<Mutex<HashSet<PathBuf>>> = OnceLock::new();
 
 	Open.get_or_init(|| Mutex::new(HashSet::new()))
@@ -71,10 +67,8 @@ fn Open_Set() -> &'static Mutex<HashSet<PathBuf>> {
 /// relative path (`../../Target/Knowledge.redb`) and an absolute one name the
 /// same store.
 fn Canonical(Store:&Path) -> PathBuf {
-
 	match (
 		Store.parent().and_then(|Each| std::fs::canonicalize(Each).ok()),
-
 		Store.file_name(),
 	) {
 		(Some(Dir), Some(Name)) => Dir.join(Name),
@@ -85,7 +79,6 @@ fn Canonical(Store:&Path) -> PathBuf {
 
 /// Open the store for writing (create when absent) in `SingleWriter` mode.
 pub fn Write(Store:&Path) -> Result<Write_Db, String> {
-
 	#[cfg(feature = "Console")]
 	let Started = Console::Telemetry::Timestamp();
 
@@ -99,15 +92,10 @@ pub fn Write(Store:&Path) -> Result<Write_Db, String> {
 
 		Console::Telemetry::Span(
 			"store.open.write",
-
 			"store",
-
 			Started,
-
 			Console::Telemetry::Timestamp(),
-
 			&[("store.path", Path_Attr.as_str())],
-
 			Error,
 		);
 	}
@@ -117,11 +105,8 @@ pub fn Write(Store:&Path) -> Result<Write_Db, String> {
 
 /// Whether an open error is the redb single-writer lock refusal.
 pub fn Locked(Cause:&str) -> bool {
-
 	Cause.contains("Database already open")
-
 		|| Cause.contains("Cannot acquire lock")
-
 		|| Cause.to_lowercase().contains("lock")
 }
 
@@ -134,7 +119,6 @@ pub fn Locked(Cause:&str) -> bool {
 const Lock_Attempts:usize = 12;
 
 fn Write_Inner(Store:&Path) -> Result<Write_Db, String> {
-
 	let Key = Canonical(Store);
 
 	if Open_Set().lock().map(|Set| Set.contains(&Key)).unwrap_or(false) {
@@ -183,7 +167,6 @@ fn Write_Inner(Store:&Path) -> Result<Write_Db, String> {
 /// Retry a store operation that fails only because another process holds the
 /// store lock, with bounded exponential backoff (12 attempts, ≈30 s total).
 pub fn Retry<T>(Op:impl Fn() -> Result<T, String>) -> Result<T, String> {
-
 	let mut Delay = 100u64;
 
 	let mut Attempt = 0usize;
@@ -207,7 +190,6 @@ pub fn Retry<T>(Op:impl Fn() -> Result<T, String>) -> Result<T, String> {
 
 /// Open the store read-only in `SingleWriter` mode (never creates the file).
 pub fn Read(Store:&Path) -> Result<ReadOnlyDatabase, String> {
-
 	#[cfg(feature = "Console")]
 	let Started = Console::Telemetry::Timestamp();
 
@@ -221,15 +203,10 @@ pub fn Read(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 
 		Console::Telemetry::Span(
 			"store.open.read",
-
 			"store",
-
 			Started,
-
 			Console::Telemetry::Timestamp(),
-
 			&[("store.path", Path_Attr.as_str())],
-
 			Error,
 		);
 	}
@@ -238,13 +215,10 @@ pub fn Read(Store:&Path) -> Result<ReadOnlyDatabase, String> {
 }
 
 fn Read_Inner(Store:&Path) -> Result<ReadOnlyDatabase, String> {
-
 	S!(Guard(
 		Store.is_file(),
-
 		format!(
 			"store absent: `{}` - nothing has published yet",
-
 			Store.display()
 		)
 	));

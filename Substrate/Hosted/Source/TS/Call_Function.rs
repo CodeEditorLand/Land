@@ -13,7 +13,6 @@
 /// Renders a bare function call `<Name>(<Args>);`, optionally prefixed with
 /// `return `.
 pub fn Fn(Name:&str, Args:&str, Return:bool) -> String {
-
 	let Prefix = if Return { "return " } else { "" };
 
 	format!("{Prefix}{Name}({Args});")

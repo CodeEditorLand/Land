@@ -116,29 +116,20 @@ Family! {
 /// SHA-256 over the shape's identity, kind, region, path, arity, emit digest
 /// and status.
 pub fn Digest_For(Each:&Type) -> String {
-
 	Operational::Seal::Digest(&[
 		&Each.ID,
-
 		&Each.Name,
-
 		&Each.Kind,
-
 		&Each.Region,
-
 		&Each.Path,
-
 		&Each.Arity.to_string(),
-
 		&Each.Emit_Digest,
-
 		&Each.Status,
 	])
 }
 
 /// The stored seed shape: the `Texted` lexeme, at the face-0 root cell.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let Root = S2Root();
 
 	let mut Row = Type {

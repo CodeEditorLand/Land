@@ -67,7 +67,6 @@ Family! {
 
 /// The host adapters the tree disperses for.
 fn Defaults_Decl() -> Vec<Type> {
-
 	vec![
 		Type {
 			ID:String::from("Tauri"),
@@ -86,7 +85,6 @@ fn Defaults_Decl() -> Vec<Type> {
 			// resources remain for `vscode-file://`, Cocoon and Worker.
 			FrontendDist:String::from("Target/frontend"),
 		},
-
 		Type {
 			ID:String::from("Tauri-Embed"),
 
@@ -94,7 +92,6 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			FrontendDist:String::from("Target/frontend"),
 		},
-
 		Type {
 			ID:String::from("Node"),
 
@@ -102,7 +99,6 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			FrontendDist:String::new(),
 		},
-
 		// Tauri-Server: the `Server` route (`Workbench=Server`,
 		// `ExtensionHost=ServerNode`). Tauri owns the window, the vanilla
 		// Node server owns the workbench and the extension host, so the
@@ -117,7 +113,6 @@ fn Defaults_Decl() -> Vec<Type> {
 
 			FrontendDist:String::from("http://127.0.0.1:8129/"),
 		},
-
 		Type {
 			ID:String::from("Sky"),
 

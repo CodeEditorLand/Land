@@ -44,7 +44,6 @@ const Root:u64 = 1u64 << 60;
 
 #[test]
 fn Key_And_Parse_Key_Round_Trip_And_Refuse_Bad_Text() {
-
 	let Child = Child(Root, 1).expect("root has children");
 
 	assert_eq!(Key(Child), "0c00000000000000");
@@ -66,7 +65,6 @@ fn Key_And_Parse_Key_Round_Trip_And_Refuse_Bad_Text() {
 
 #[test]
 fn Level_Face_Parent_And_Child_Match_The_S2_Layout() {
-
 	assert_eq!(Level(Root), 0);
 
 	assert_eq!(Face(Root), 0);
@@ -114,7 +112,6 @@ fn Level_Face_Parent_And_Child_Match_The_S2_Layout() {
 
 #[test]
 fn Contains_And_Range_Select_The_Subtree() {
-
 	let Child_Cell = Child(Root, 1).expect("root has children");
 
 	let Sibling = Child(Root, 2).expect("root has children");
@@ -175,7 +172,6 @@ fn Contains_And_Range_Select_The_Subtree() {
 
 #[test]
 fn Hash_And_Cell_Of_Hash_Are_Deterministic() {
-
 	assert_eq!(Hash(""), 0xCBF29CE484222325);
 
 	assert_eq!(Hash("a"), 0xAF63DC4C8601EC8C);
@@ -184,7 +180,6 @@ fn Hash_And_Cell_Of_Hash_Are_Deterministic() {
 
 	assert_eq!(
 		Cell_Of_Hash(Hash("RendererMain"), 1),
-
 		Parse_Key(&Key_Of("RendererMain", 1)).expect("key parses")
 	);
 
@@ -194,7 +189,6 @@ fn Hash_And_Cell_Of_Hash_Are_Deterministic() {
 
 	assert_eq!(
 		Cell_Of_Hash(Hash("RendererMain"), 99),
-
 		Cell_Of_Hash(Hash("RendererMain"), 30)
 	);
 
@@ -203,7 +197,6 @@ fn Hash_And_Cell_Of_Hash_Are_Deterministic() {
 
 #[test]
 fn Cell_Of_Path_Makes_Prefixes_Ancestors_And_Refuses_Depth() {
-
 	assert_eq!(Cell_Of_Path(&[]), Ok(Root));
 
 	let Module = Cell_Of_Path(&["src/statusbar.ts"]).expect("one part fits");
@@ -219,7 +212,6 @@ fn Cell_Of_Path_Makes_Prefixes_Ancestors_And_Refuses_Depth() {
 
 	assert_eq!(
 		Key_Of_Path(&["src/statusbar.ts", "IStatusbar"]).expect("path key"),
-
 		Key(Declaration)
 	);
 
@@ -235,7 +227,6 @@ fn Cell_Of_Path_Makes_Prefixes_Ancestors_And_Refuses_Depth() {
 
 #[test]
 fn Token_Trims_Trailing_Zeros() {
-
 	assert_eq!(Token(Root), "1");
 
 	assert_eq!(Token(Child(Root, 1).expect("child")), "0c");
@@ -247,7 +238,6 @@ fn Token_Trims_Trailing_Zeros() {
 
 #[test]
 fn Cover_Sorts_Dedups_And_Filters_Valid_Keys() {
-
 	let Root_Key = Key(Root);
 
 	let Child_Key = Key(Child(Root, 1).expect("child"));
@@ -255,16 +245,11 @@ fn Cover_Sorts_Dedups_And_Filters_Valid_Keys() {
 	assert_eq!(
 		Cover(&[
 			Root_Key.clone(),
-
 			Child_Key.clone(),
-
 			Root_Key.clone(),
-
 			String::from("zz"),
-
 			String::new(),
 		]),
-
 		format!("{Child_Key},{Root_Key}")
 	);
 
@@ -275,7 +260,6 @@ fn Cover_Sorts_Dedups_And_Filters_Valid_Keys() {
 
 #[test]
 fn Path_Cells_And_Validate_Helpers_Split_And_Refuse() {
-
 	let Root_Key = Key(Root);
 
 	let Child_Key = Key(Child(Root, 1).expect("child"));
@@ -313,7 +297,6 @@ fn Path_Cells_And_Validate_Helpers_Split_And_Refuse() {
 
 #[test]
 fn Zero_Cell_Arithmetic_Is_Total() {
-
 	assert!(!Contains(0, Root));
 
 	assert!(!Contains(Root, 0));
@@ -322,7 +305,6 @@ fn Zero_Cell_Arithmetic_Is_Total() {
 
 	assert_eq!(
 		Range(0),
-
 		(String::from("0000000000000000"), String::from("0000000000000000"))
 	);
 

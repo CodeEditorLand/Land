@@ -15,7 +15,6 @@ use crate::Model;
 
 /// Renders the `Receipts` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
 	let Rows = S!(crate::Receipt::Read(Store) |> Default);
 
 	Ok(Model::Receipts(Element, "working-tree", &Rows))

@@ -14,7 +14,6 @@
 /// Renders a method signature; with a rendered `Body` block it becomes a
 /// method implementation, otherwise the signature ends with `;`.
 pub fn Fn(Signature:&str, Body:Option<&str>) -> String {
-
 	match Body {
 		Some(Body) => format!("{Signature} {Body}"),
 

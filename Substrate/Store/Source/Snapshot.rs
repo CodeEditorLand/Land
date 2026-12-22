@@ -24,14 +24,12 @@
 use std::path::Path;
 
 use redb::ReadableDatabase;
-
 use Tabular::Table;
 
 use crate::{Ask, Claim, Publish, Service};
 
 /// Every table a consumer usually needs together, loaded once.
 pub struct Type {
-
 	pub Services:Vec<Service::Type>,
 
 	pub Claims:Vec<Claim::Type>,
@@ -41,7 +39,6 @@ pub struct Type {
 
 /// Every table the build-script emitters read together, loaded once.
 pub struct Emit {
-
 	pub Rails:Vec<crate::Rail::Type>,
 
 	pub Subscriptions:Vec<crate::Subscription::Type>,
@@ -59,7 +56,6 @@ pub struct Emit {
 /// these tables together, so one read transaction replaces the six separate
 /// opens the emitters used to make.
 pub fn Emit_Load(Store:&Path) -> Result<Emit, String> {
-
 	Emit_Load_Optional(Store)?.ok_or_else(|| {
 		String::from(
 			"no `Active` selection row: run `Store select <store> \
@@ -77,13 +73,10 @@ pub fn Emit_Load(Store:&Path) -> Result<Emit, String> {
 /// Returns an error when the store file is absent, cannot be opened, or a
 /// table row does not decode.
 pub fn Emit_Load_Optional(Store:&Path) -> Result<Option<Emit>, String> {
-
 	S!(Guard(
 		Store.is_file(),
-
 		format!(
 			"store absent: `{}` - nothing has published yet",
-
 			Store.display()
 		)
 	));
@@ -96,17 +89,13 @@ pub fn Emit_Load_Optional(Store:&Path) -> Result<Option<Emit>, String> {
 
 	let Subscriptions = Table_Rows::<crate::Subscription::Type>(
 		&Read,
-
 		Table::Subscription,
-
 		"subscription",
 	)?;
 
 	let Some(Active) = Table_Rows::<crate::Selection::Type>(
 		&Read,
-
 		Table::Selection,
-
 		"selection",
 	)?
 	.into_iter()
@@ -116,17 +105,13 @@ pub fn Emit_Load_Optional(Store:&Path) -> Result<Option<Emit>, String> {
 
 	let Capabilities = Table_Rows::<crate::Capability::Type>(
 		&Read,
-
 		Table::Capability,
-
 		"capability",
 	)?;
 
 	let Compositions = Table_Rows::<crate::Composition::Type>(
 		&Read,
-
 		Table::Composition,
-
 		"composition",
 	)?;
 
@@ -151,7 +136,6 @@ fn Table_Rows<T:serde::de::DeserializeOwned + Send>(
 
 	Name:&str,
 ) -> Result<Vec<T>, String> {
-
 	let Row = Tabular::Row::Bytes(Read, At)?;
 
 	Tabular::Row::Parse(Row, |Key, Bytes| {
@@ -162,7 +146,6 @@ fn Table_Rows<T:serde::de::DeserializeOwned + Send>(
 
 /// Load the snapshot from one open of the store.
 pub fn Load(Store:&Path) -> Result<Type, String> {
-
 	#[cfg(feature = "Console")]
 	let Started = Console::Telemetry::Timestamp();
 
@@ -176,9 +159,7 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 			Ok(Snap) => {
 				(
 					Snap.Services.len().to_string(),
-
 					Snap.Claims.len().to_string(),
-
 					Snap.Artefacts.len().to_string(),
 				)
 			},
@@ -188,23 +169,15 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 
 		Console::Telemetry::Span(
 			"store.snapshot.load",
-
 			"store",
-
 			Started,
-
 			Console::Telemetry::Timestamp(),
-
 			&[
 				("store.path", Path_Attr.as_str()),
-
 				("store.services", ServicesAttr.as_str()),
-
 				("store.claims", ClaimsAttr.as_str()),
-
 				("store.artefacts", ArtefactsAttr.as_str()),
 			],
-
 			Outcome.as_ref().err().map(|Each| Each.as_str()),
 		);
 	}
@@ -213,13 +186,10 @@ pub fn Load(Store:&Path) -> Result<Type, String> {
 }
 
 fn Load_Inner(Store:&Path) -> Result<Type, String> {
-
 	S!(Guard(
 		Store.is_file(),
-
 		format!(
 			"store absent: `{}` - nothing has published yet",
-
 			Store.display()
 		)
 	));
@@ -255,7 +225,6 @@ mod Test {
 	fn Emit_Load_Optional_Returns_None_For_Unseeded_Store() {
 		let Path = std::env::temp_dir().join(format!(
 			"store-snapshot-unseeded-{}.redb",
-
 			std::process::id()
 		));
 
@@ -272,13 +241,11 @@ mod Test {
 
 		assert!(
 			Loaded.is_none(),
-
 			"a store without an Active selection row must yield Ok(None)"
 		);
 
 		assert!(
 			Emit_Load(&Path).is_err(),
-
 			"the strict loader keeps refusing an unseeded store"
 		);
 

@@ -16,7 +16,6 @@ use super::super::{Diagnostic, One};
 
 /// Every stored projection schema matches its family.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Schema drift: a stored projection whose schema no longer matches the
@@ -24,11 +23,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for (Family, Stored, Current) in crate::Migration::Drift(Store)? {
 		Out.push(One(
 			"Schema_Migration_Safe",
-
 			&format!("Schema/{Family}"),
-
 			"Error",
-
 			&format!(
 				"stored schema `{Stored}` != current `{Current}`; write a \
 				 migration or bump the schema"

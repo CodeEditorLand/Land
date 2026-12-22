@@ -21,7 +21,6 @@ pub fn Fn(
 
 	Body:&str,
 ) -> String {
-
 	let Generic =
 		TypeParams.map(|Each| format!("<{Each}>")).unwrap_or_default();
 

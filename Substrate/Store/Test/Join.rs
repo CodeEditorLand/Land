@@ -111,11 +111,8 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 
 	assert_eq!(
 		Rows.len(),
-
 		1,
-
 		"only method members become surfaces: {:?}",
-
 		Rows.iter().map(|Each| &Each.ID).collect::<Vec<_>>()
 	);
 
@@ -129,7 +126,6 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 
 	assert!(
 		LibraryStore::Mechanism::Planes.contains(&Rows[0].Plane.as_str()),
-
 		"Proxy plane must be in Mechanism::Planes"
 	);
 
@@ -137,14 +133,12 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 		LibraryStore::Mechanism::Defaults().iter().any(|Each| {
 			Each.ID == Rows[0].Mechanism && Each.Plane == Rows[0].Plane
 		}),
-
 		"proxy-method must be a declared Mechanism row"
 	);
 }
 
 #[test]
 fn Command_Routes_Join_Routes_To_Their_Command_Source() {
-
 	let Routes = Route::Defaults();
 
 	let Command = Command::Type {
@@ -175,14 +169,12 @@ fn Command_Routes_Join_Routes_To_Their_Command_Source() {
 
 	assert_eq!(
 		Rows[0].Source,
-
 		"src/vs/workbench/browser/actions/workspaceActions.ts:40"
 	);
 }
 
 #[test]
 fn A_Route_Without_Its_Command_Produces_No_Row() {
-
 	let Rows = LibraryStore::Join::Command_Routes(&Route::Defaults(), &[]);
 
 	assert!(Rows.is_empty());
@@ -190,7 +182,6 @@ fn A_Route_Without_Its_Command_Produces_No_Row() {
 
 #[test]
 fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
-
 	let Row = |Plane:&str, Mechanism:&str, Key:&str, Method:&str| {
 		let Plane = String::from(Plane);
 
@@ -227,9 +218,7 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 
 	let Surfaces = vec![
 		Row("RendererMain", "ipcRenderer", "vscode:message", "invoke"),
-
 		Row("RendererMain", "channel-call", "statusbar:set", ""),
-
 		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument", ""),
 	];
 
@@ -249,7 +238,6 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 
 	assert!(
 		LibraryStore::S2::Sequence::Validate(Path::new(""), Main).is_ok(),
-
 		"the derived sequence validates"
 	);
 
@@ -266,13 +254,12 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 
 	assert_eq!(
 		Invocation.Args,
-
 		vec![String::from("vscode:message"), String::from("invoke")]
 	);
 
 	assert!(
-		LibraryStore::S2::Invocation::Validate(Path::new(""), Invocation).is_ok(),
-
+		LibraryStore::S2::Invocation::Validate(Path::new(""), Invocation)
+			.is_ok(),
 		"the derived invocation validates"
 	);
 
@@ -293,14 +280,12 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 
 	assert!(
 		LibraryStore::S2::Flow::Validate(Path::new(""), Flow).is_ok(),
-
 		"the derived flow validates"
 	);
 }
 
 #[test]
 fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
-
 	let Interface = Schema::Type {
 		Derivation:String::from("oxc:schema"),
 
@@ -378,7 +363,6 @@ fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
 
 #[test]
 fn Service_Boundaries_Join_Only_When_The_Service_Exists() {
-
 	let Boundary = LibraryStore::Boundary::Type {
 		Channels:vec![String::from("statusbar:set")],
 
@@ -391,7 +375,8 @@ fn Service_Boundaries_Join_Only_When_The_Service_Exists() {
 		Service:String::from("Svc/Statusbar"),
 	};
 
-	let Empty = LibraryStore::Join::Service_Boundaries(&[Boundary.clone()], &[]);
+	let Empty =
+		LibraryStore::Join::Service_Boundaries(&[Boundary.clone()], &[]);
 
 	assert!(Empty.is_empty());
 

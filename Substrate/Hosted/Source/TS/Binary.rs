@@ -12,6 +12,5 @@
 
 /// Renders a binary expression `Left Operator Right`.
 pub fn Fn(Left:&str, Operator:&str, Right:&str) -> String {
-
 	format!("{Left} {Operator} {Right}")
 }

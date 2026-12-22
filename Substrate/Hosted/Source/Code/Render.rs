@@ -15,7 +15,6 @@ use proc_macro2::TokenStream;
 
 /// Renders a token stream under a header comment.
 pub fn Fn(Tokens:TokenStream, Header:&str) -> String {
-
 	match Header.is_empty() {
 		true => format!("{Tokens}\n"),
 

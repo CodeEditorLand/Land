@@ -15,7 +15,6 @@ use crate::Model;
 
 /// Renders the `Proxies` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
 	let Rows = S!(crate::Proxy::Read(Store) |> Default);
 
 	Ok(Model::Proxies(Element, "working-tree", &Rows))

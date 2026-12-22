@@ -145,14 +145,10 @@ fn Providers_Qualified_Rejects_Duplicates_And_Unqualified() {
 	assert!(
 		Providers_Qualified(&[
 			One,
-
 			Provider::New(
 				"Archive.Store.Memory",
-
 				"Archive/Store",
-
 				"Shared::Store::Memory",
-
 				Qualification::default(),
 			)
 		])

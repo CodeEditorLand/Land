@@ -25,7 +25,6 @@
 
 /// Escapes `<` and entity-leading `&` in prose text.
 pub fn Escape(Text:&str) -> String {
-
 	let Chars:Vec<char> = Text.chars().collect();
 
 	let mut Parts:Vec<String> = Vec::new();
@@ -63,7 +62,6 @@ pub fn Escape(Text:&str) -> String {
 
 /// Whether `Chars[Start..]` is `#<digits>;` or `<alphanumeric>;`.
 fn Entity_At(Chars:&[char], Start:usize) -> bool {
-
 	let mut At = Start;
 
 	if Chars.get(At) == Some(&'#') {
@@ -89,7 +87,6 @@ fn Entity_At(Chars:&[char], Start:usize) -> bool {
 
 /// One ordered element attribute.
 pub struct Attribute {
-
 	/// Attribute name.
 	pub Name:String,
 
@@ -99,13 +96,11 @@ pub struct Attribute {
 
 /// An attribute whose value is escaped through `Escape::HTML`.
 pub fn Attr(Name:&str, Value:&str) -> Attribute {
-
 	Attribute { Name:Name.to_string(), Value:crate::Escape::HTML::Fn(Value) }
 }
 
 /// An attribute whose value is already safe markup.
 pub fn Raw_Attr(Name:&str, Value:&str) -> Attribute {
-
 	Attribute { Name:Name.to_string(), Value:Value.to_string() }
 }
 
@@ -123,7 +118,6 @@ pub fn Fragment(Children:&[String]) -> String { Children.concat() }
 
 /// Renders one element with ordered attributes and raw child markup.
 pub fn Tag(Tag:&str, Attrs:&[Attribute], Children:&str) -> String {
-
 	let mut Out = String::new();
 
 	Out.push('<');

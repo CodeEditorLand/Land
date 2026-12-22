@@ -110,18 +110,12 @@ Family! {
 
 /// SHA-256 over the transition's identity, endpoints and guard.
 pub fn Digest_For(Each:&Type) -> String {
-
 	Operational::Seal::Digest(&[
 		&Each.ID,
-
 		&Each.Surface,
-
 		&Each.From,
-
 		&Each.Event,
-
 		&Each.To,
-
 		&Each.Guard,
 	])
 }
@@ -137,10 +131,8 @@ pub fn Next<'a>(
 
 	Event:&str,
 ) -> Option<&'a Type> {
-
 	Rows.iter().find(|Each| {
 		(Each.Surface == Surface || Each.Surface == "*")
-
 			&& Each.From == From
 			&& Each.Event == Event
 	})
@@ -149,7 +141,6 @@ pub fn Next<'a>(
 /// The provider state machine's default edges: mock to native and back,
 /// mock to upstream, native back to upstream.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let Row = |ID:&str, From:&str, Event:&str, To:&str, Guard:&str| {
 		let mut Each = Type {
 			Derivation:String::from("Store::Transition::Defaults"),
@@ -177,49 +168,30 @@ fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Row(
 			"Emulated-to-Native",
-
 			"Emulated",
-
 			"Handler_Exists",
-
 			"Native",
-
 			"Handler_Exists && Tests_Pass && Capability.Compiled",
 		),
-
 		Row(
 			"Native-to-Emulated",
-
 			"Native",
-
 			"Handler_Failed",
-
 			"Emulated",
-
 			"!Tests_Pass",
 		),
-
 		Row(
 			"Emulated-to-Upstream",
-
 			"Emulated",
-
 			"Upstream_Available",
-
 			"Upstream",
-
 			"Upstream_Available",
 		),
-
 		Row(
 			"Native-to-Upstream",
-
 			"Native",
-
 			"Retire_Native",
-
 			"Upstream",
-
 			"!Capability.Compiled",
 		),
 	]

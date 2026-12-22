@@ -93,18 +93,12 @@ Family! {
 
 /// SHA-256 over the template's identity, kind, steps, ports, args and site.
 pub fn Digest_For(Each:&Type) -> String {
-
 	Operational::Seal::Digest(&[
 		&Each.ID,
-
 		&Each.Kind,
-
 		&Each.Steps.join(";"),
-
 		&Each.Ports.join(","),
-
 		&Each.Args.join(","),
-
 		&Each.Site,
 	])
 }
@@ -112,7 +106,6 @@ pub fn Digest_For(Each:&Type) -> String {
 /// The stored template for the boot `Advance` step: the probe, the call and
 /// the fallback probe, with their rail ports.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let mut Row = Type {
 		Args:vec![String::from("Phase")],
 
@@ -124,9 +117,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Ports:vec![
 			String::from("Rail/Capability.TauriIPC"),
-
 			String::from("Rail/Feature.Telemetry.Marks"),
-
 			String::from("Rail/Policy.Catch"),
 		],
 
@@ -137,11 +128,9 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Steps:vec![
 			String::from("Probe(land:wb:phase:{Phase}:sent)"),
-
 			String::from(
 				"Call(MountainIPCInvoke, lifecycle:advancePhase, [Phase])",
 			),
-
 			String::from("Probe(land:wb:phase:{Phase}:threw)"),
 		],
 	};

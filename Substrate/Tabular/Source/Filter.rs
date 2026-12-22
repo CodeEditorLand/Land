@@ -13,7 +13,6 @@
 /// Whether a row passes a filter expression: a conjunction of `Field=Value`
 /// and `Field!=Value` terms. A malformed term refuses the row (`false`).
 pub fn Allows(Expr:&str, Row:&serde_json::Value) -> bool {
-
 	for Term in Expr.split("&&") {
 		let Term = Term.trim();
 
@@ -41,7 +40,6 @@ pub fn Allows(Expr:&str, Row:&serde_json::Value) -> bool {
 
 			None => return false,
 		}) == Expected)
-
 			!= Equal
 		{
 			return false;

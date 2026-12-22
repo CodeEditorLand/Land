@@ -12,7 +12,6 @@
 
 /// Renders an object literal whose members are indented and comma-terminated.
 pub fn Fn(Members:&[String]) -> String {
-
 	let Entries:Vec<String> = Members
 		.iter()
 		.map(|Member| {

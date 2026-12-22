@@ -14,10 +14,8 @@ use std::path::Path;
 
 /// Evaluate a declared family key, or `None` when the family is not declared.
 pub fn Fn(Store:&Path, Family:&str, ID:&str) -> Result<Option<String>, String> {
-
 	if let Some(One) =
 		crate::Family::All().into_iter().find(|Each| Each.Name == Family)
-
 	{
 		return match (One.Eval)(Store, ID)? {
 			Some(Text) => Ok(Some(Text)),

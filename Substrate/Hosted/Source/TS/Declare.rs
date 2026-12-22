@@ -11,6 +11,5 @@
 
 /// Renders `declare <Keyword> <Body>;`.
 pub fn Fn(Keyword:&str, Body:&str) -> String {
-
 	format!("declare {Keyword} {Body};")
 }

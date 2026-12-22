@@ -22,7 +22,6 @@
 /// One question a digest answers.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Enum {
-
 	/// Which source.
 	Revision,
 

@@ -12,8 +12,9 @@
 //!   edges, including `Tree::Derive -> Capability::Derive` of kind `Order`.
 //! - `Reducer::Run(<Store>, "Freeze::Run")` MUST compose the pipeline, seal a
 //!   variant lock and pass `Lock::Verify` (mechanism: `Result`).
-//! - `LibraryStore::Check::Run::Fn` MUST report `Every_Connection_Names_A_Reducer` for
-//!   a connection to an unknown reducer and `Connection_Acyclic` for a cycle.
+//! - `LibraryStore::Check::Run::Fn` MUST report
+//!   `Every_Connection_Names_A_Reducer` for a connection to an unknown reducer
+//!   and `Connection_Acyclic` for a cycle.
 //!
 //! ## Limits
 //!
@@ -90,13 +91,11 @@ fn edges_returns_outgoing_edges_in_order() {
 
 #[test]
 fn a_self_edge_is_refused() {
-
 	let At = Scratch("self");
 
 	assert!(
 		Connection::Write(
 			&At,
-
 			&[Row("Loop", "Tree::Derive", "Tree::Derive", "Compose", 1)]
 		)
 		.is_err()
@@ -107,13 +106,11 @@ fn a_self_edge_is_refused() {
 
 #[test]
 fn a_bad_kind_is_refused() {
-
 	let At = Scratch("kind");
 
 	assert!(
 		Connection::Write(
 			&At,
-
 			&[Row("Bad", "Tree::Derive", "Key::Collect", "Calls", 1)]
 		)
 		.is_err()
@@ -124,15 +121,12 @@ fn a_bad_kind_is_refused() {
 
 #[test]
 fn follow_runs_compose_and_after_edges_in_order() {
-
 	let At = Scratch("follow");
 
 	Connection::Write(
 		&At,
-
 		&[
 			Row("A", "Freeze::Run", "Key::Collect", "Compose", 1),
-
 			Row("B", "Freeze::Run", "Check::Run", "Before", 2),
 		],
 	)
@@ -158,7 +152,6 @@ fn follow_runs_compose_and_after_edges_in_order() {
 
 #[test]
 fn derive_folds_the_reducer_graph_into_edges() {
-
 	let At = Scratch("derive");
 
 	LibraryStore::Reducer::Write(&At, &LibraryStore::Reducer::Defaults())
@@ -180,12 +173,14 @@ fn derive_folds_the_reducer_graph_into_edges() {
 }
 
 fn Seed_Selection(At:&std::path::Path) {
-
 	LibraryStore::Capability::Write(At, &LibraryStore::Capability::Defaults())
 		.expect("capabilities");
 
-	LibraryStore::Composition::Write(At, &LibraryStore::Composition::Defaults())
-		.expect("compositions");
+	LibraryStore::Composition::Write(
+		At,
+		&LibraryStore::Composition::Defaults(),
+	)
+	.expect("compositions");
 
 	LibraryStore::Selection::Write(At, &LibraryStore::Selection::Defaults())
 		.expect("selection");
@@ -193,7 +188,6 @@ fn Seed_Selection(At:&std::path::Path) {
 
 #[test]
 fn freeze_run_composes_the_pipeline_in_one_transaction() {
-
 	let At = Scratch("freeze-run");
 
 	let mut Row = LibraryStore::Freeze::Type {
@@ -219,8 +213,8 @@ fn freeze_run_composes_the_pipeline_in_one_transaction() {
 
 	LibraryStore::Freeze::Write(&At, &[Row]).expect("write freeze");
 
-	let Out =
-		LibraryStore::Reducer::Run(&At, "Freeze::Run").expect("run freezer pipeline");
+	let Out = LibraryStore::Reducer::Run(&At, "Freeze::Run")
+		.expect("run freezer pipeline");
 
 	assert!(Out.contains("lock"), "pipeline reports locks: {Out}");
 
@@ -228,7 +222,6 @@ fn freeze_run_composes_the_pipeline_in_one_transaction() {
 
 	assert!(
 		Locks.iter().any(|Each| Each.Variant == "macos-arm64-desktop"),
-
 		"the variant lock was sealed: {Locks:?}"
 	);
 
@@ -239,12 +232,10 @@ fn freeze_run_composes_the_pipeline_in_one_transaction() {
 
 #[test]
 fn a_connection_naming_an_unknown_reducer_is_a_diagnostic() {
-
 	let At = Scratch("unknown");
 
 	Connection::Write(
 		&At,
-
 		&[Row("Ghost", "Freeze::Run", "Ghost::Reducer", "Compose", 1)],
 	)
 	.expect("write connection");
@@ -257,7 +248,6 @@ fn a_connection_naming_an_unknown_reducer_is_a_diagnostic() {
 		Diagnostics
 			.iter()
 			.any(|Each| Each.Check == "Every_Connection_Names_A_Reducer"),
-
 		"unknown reducer is reported"
 	);
 
@@ -266,15 +256,12 @@ fn a_connection_naming_an_unknown_reducer_is_a_diagnostic() {
 
 #[test]
 fn a_connection_cycle_is_a_diagnostic() {
-
 	let At = Scratch("cycle");
 
 	Connection::Write(
 		&At,
-
 		&[
 			Row("A", "Freeze::Run", "Lock::Write", "After", 1),
-
 			Row("B", "Lock::Write", "Freeze::Run", "After", 2),
 		],
 	)
@@ -286,7 +273,6 @@ fn a_connection_cycle_is_a_diagnostic() {
 
 	assert!(
 		Diagnostics.iter().any(|Each| Each.Check == "Connection_Acyclic"),
-
 		"cycle is reported"
 	);
 

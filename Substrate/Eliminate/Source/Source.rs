@@ -33,7 +33,6 @@ fn Stamp(
 
 	Result:Result::Type<Option<String>>,
 ) -> Result::Type<Option<String>> {
-
 	Result.map_err(|Each| {
 		match Each {
 			crate::Error::Enum::Parse { Source, .. } => {
@@ -58,7 +57,6 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> Result::Type<Option<String>> {
-
 	match Language::Of(std::path::Path::new(FilePath)) {
 		Some(Language::Enum::Rust) => {
 			Stamp(FilePath, crate::Transform::Preserve::Fn(Source, Options))
@@ -93,7 +91,6 @@ pub fn Checked(
 
 	Validate:TypeScript::Validator,
 ) -> Result::Type<Option<String>> {
-
 	match Language::Of(std::path::Path::new(FilePath)) {
 		Some(Language::Enum::Rust) => {
 			Stamp(FilePath, crate::Transform::Preserve::Fn(Source, Options))

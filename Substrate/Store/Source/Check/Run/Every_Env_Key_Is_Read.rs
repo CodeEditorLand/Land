@@ -15,7 +15,6 @@ use super::super::{Diagnostic, One};
 
 /// Every declared env key has a reader.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// A declared env key with no reader is a knob with no owner: the `Env`
@@ -25,16 +24,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Each.Verdict == "Orphan" {
 			Out.push(One(
 				"Every_Env_Key_Is_Read",
-
 				&Each.Key,
-
 				"Error",
-
 				&format!(
 					"env key `{}` is declared in {} but no source reads it",
-
 					Each.Key,
-
 					Each.Profiles.join(", ")
 				),
 			));

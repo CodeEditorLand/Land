@@ -17,7 +17,6 @@ use super::super::{Diagnostic, One};
 
 /// A settled procedure plan has its receipt.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// A fully settled procedure plan has a receipt whose output is its plan
@@ -41,7 +40,6 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				.collect();
 
 			let Settled = !Plan.is_empty()
-
 				&& Plan.iter().all(|Each| Each.Outcome == "Settled");
 
 			if !Settled {
@@ -62,11 +60,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Found {
 				Out.push(One(
 					"Every_Settled_Step_Has_A_Receipt",
-
 					&format!("{Procedure}/{Prefix}"),
-
 					"Error",
-
 					&format!(
 						"settled plan of `{Procedure}` has no receipt for \
 						 digest {Prefix}"

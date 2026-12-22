@@ -29,7 +29,6 @@ const Known:[u32; 2] = [1, 2];
 pub struct Type(u32);
 
 impl Type {
-
 	/// The schema a new capture writes.
 	pub const Current:Type = Type(2);
 
@@ -48,14 +47,12 @@ impl Type {
 }
 
 impl std::fmt::Display for Type {
-
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		write!(Formatter, "{}", self.0)
 	}
 }
 
 impl Serialize for Type {
-
 	fn serialize<Each:Serializer>(
 		&self,
 
@@ -66,7 +63,6 @@ impl Serialize for Type {
 }
 
 impl<'De> Deserialize<'De> for Type {
-
 	fn deserialize<Each:Deserializer<'De>>(
 		Deserializer:Each,
 	) -> Result<Type, Each::Error> {

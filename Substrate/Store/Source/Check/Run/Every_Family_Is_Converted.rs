@@ -16,7 +16,6 @@ use super::super::{Diagnostic, One};
 
 /// No family module hand-rolls Write or Read.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// No family module hand-rolls Write/Read outside Family!.
@@ -40,23 +39,16 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 			let Hand = Text
 				.contains("\npub fn Write(Store:&Path, Rows:&[Type])")
-
-				|| Text.contains(
-					"\npub fn Write(Store:&Path, Changes:&[Type])",
-				)
-
-				|| Text.contains(
-					"\npub fn Read(Store:&Path) -> Result<Vec<Type>",
-				);
+				|| Text
+					.contains("\npub fn Write(Store:&Path, Changes:&[Type])")
+				|| Text
+					.contains("\npub fn Read(Store:&Path) -> Result<Vec<Type>");
 
 			if Hand {
 				Out.push(One(
 					"Every_Family_Is_Converted",
-
 					&Name,
-
 					"Error",
-
 					"family module hand-rolls Write/Read outside Family!",
 				));
 			}

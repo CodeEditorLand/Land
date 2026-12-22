@@ -11,6 +11,5 @@
 
 /// Renders one `//!` module comment line.
 pub fn Fn(Text:&str) -> String {
-
 	if Text.is_empty() { "//!".to_string() } else { format!("//! {Text}") }
 }

@@ -30,7 +30,6 @@ pub fn Check(
 
 	Policies:&[S2::Policy::Type],
 ) -> Vec<String> {
-
 	let mut Issues:Vec<String> = Vec::new();
 
 	for Each in Invocations {
@@ -39,13 +38,10 @@ pub fn Check(
 		}
 
 		if !Each.Sequence.is_empty()
-
 			&& !Sequences.iter().any(|One| One.ID == Each.Sequence)
-
 		{
 			Issues.push(format!(
 				"invocation `{}` names absent sequence `{}`",
-
 				Each.ID, Each.Sequence
 			));
 		}
@@ -56,7 +52,6 @@ pub fn Check(
 			if !Invocations.iter().any(|One| One.ID == *Step) {
 				Issues.push(format!(
 					"sequence `{}` names absent invocation `{Step}`",
-
 					Each.ID
 				));
 			}
@@ -68,7 +63,6 @@ pub fn Check(
 			if !Sequences.iter().any(|One| One.ID == *Step) {
 				Issues.push(format!(
 					"flow `{}` names absent sequence `{Step}`",
-
 					Each.ID
 				));
 			}
@@ -90,7 +84,6 @@ pub fn Check(
 		if Each.Region != Expected {
 			Issues.push(format!(
 				"shape `{}` cover disagrees with its path",
-
 				Each.ID
 			));
 		}
@@ -100,7 +93,6 @@ pub fn Check(
 		if Spatial::Cell::Parse_Key(&Each.Cell).is_err() {
 			Issues.push(format!(
 				"policy `{}` cell is not a 16-hex key",
-
 				Each.Rail
 			));
 		}
@@ -111,7 +103,6 @@ pub fn Check(
 
 /// Read the five S2 tables from the store and run the closure check.
 pub fn Run(Store:&Path) -> Result<Vec<String>, String> {
-
 	let Shapes = S2::Shape::Read(Store)?;
 
 	let Invocations = S2::Invocation::Read(Store)?;

@@ -16,7 +16,6 @@ use super::Value;
 
 /// Evaluate one Position key with provenance.
 pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
-
 	let Rows = crate::Position::Derive(Store)?;
 
 	let Row = Rows
@@ -28,23 +27,16 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 		"Position {} family={} discovered={} modelled={} generated={} \
 		 implemented={} gap={}",
 		Row.Family,
-
 		Row.Family,
-
 		Row.Discovered,
-
 		Row.Modelled,
-
 		Row.Generated,
-
 		Row.Implemented,
-
 		Row.Gap
 	);
 
 	let Inputs = vec![(
 		String::from("Family"),
-
 		crate::Family::Table_Digest(Store, "Position")?,
 	)];
 

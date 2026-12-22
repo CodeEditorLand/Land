@@ -31,7 +31,6 @@ pub fn Fn<Each:Canonical::Value + ?Sized>(
 
 	Value:&Each,
 ) -> Digest::Type {
-
 	Bytes(Profile, Domain.Text().as_bytes(), &Canonical::Fn(Profile, Value))
 }
 
@@ -43,7 +42,6 @@ pub(crate) fn Bytes(
 
 	Canonical:&str,
 ) -> Digest::Type {
-
 	let mut Preimage = Vec::with_capacity(Domain.len() + 1 + Canonical.len());
 
 	Preimage.extend_from_slice(Domain);

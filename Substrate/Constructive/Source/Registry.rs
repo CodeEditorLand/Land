@@ -19,9 +19,7 @@
 use std::path::Path;
 
 use Compositional::Build::Build;
-
 use proc_macro2::TokenStream;
-
 use quote::quote;
 
 pub mod Settle;
@@ -32,7 +30,6 @@ const Producer:&str = "Model from Knowledge.redb";
 /// Write a generated file to `Dir` when given (a source-tree `Generated`
 /// directory), else to `OUT_DIR`.
 pub fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
-
 	Eliminate::Emit::Write(
 		&(match Dir {
 			Some(Dir) => Dir.join(File),
@@ -45,9 +42,7 @@ pub fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
 				.join(File)
 			},
 		}),
-
 		Text,
-
 		Producer,
 	)
 	.map(|_| ())
@@ -167,7 +162,6 @@ macro_rules! Table {
 /// Write the expanded form into `Target` (`OUT_DIR/Expanded/<File>`): the
 /// final expansion the compiler builds from the template in `Generated/`.
 fn Write_Target(File:&str, Text:&str) -> Result<(), String> {
-
 	Eliminate::Emit::Write(
 		&Path::new(
 			&std::env::var("OUT_DIR")
@@ -175,9 +169,7 @@ fn Write_Target(File:&str, Text:&str) -> Result<(), String> {
 		)
 		.join("Expanded")
 		.join(File),
-
 		Text,
-
 		Producer,
 	)
 	.map(|_| ())
@@ -222,7 +214,6 @@ pub fn Settle_Expanded(
 
 	Spec:&[(&'static str, Registry_Render)],
 ) -> Result<usize, String> {
-
 	Directives.Watch(&Knowledge.to_string_lossy());
 
 	let mut Written = 0usize;
@@ -243,7 +234,6 @@ pub fn Settle_Expanded(
 pub fn Fold_Registry(
 	Text:&str,
 ) -> Result<(usize, String, Vec<Vec<String>>), String> {
-
 	let File = syn::parse_file(Text).map_err(|Each| {
 		format!("fold: generated text does not parse: {Each}")
 	})?;
@@ -352,7 +342,6 @@ pub fn Fold_Registry(
 	if Count != Rows.len() {
 		return Err(format!(
 			"fold: COUNT {Count} does not match {} folded rows",
-
 			Rows.len()
 		));
 	}
@@ -369,7 +358,6 @@ pub fn Fold_Registry(
 pub fn Settlement_Registry(
 	Files:&[(String, usize, String)],
 ) -> Result<String, String> {
-
 	let List = Files
 		.iter()
 		.map(|(File, Count, Digest)| format!("{File}|{Count}|{Digest}"))
@@ -401,7 +389,6 @@ pub fn Settlement_Registry(
 pub fn Settlement_Template(
 	Files:&[(String, usize, String)],
 ) -> Result<String, String> {
-
 	let List = Files
 		.iter()
 		.map(|(File, Count, Digest)| format!("{File}|{Count}|{Digest}"))
@@ -414,9 +401,7 @@ pub fn Settlement_Template(
 
 	Text.Text(&Store::Emit::Table_Header(
 		"Settlement",
-
 		"(&str, usize, &str)",
-
 		"None",
 	));
 
@@ -435,7 +420,6 @@ pub fn Settlement_Template(
 	for (File, Count, Each_Digest) in Files {
 		Text.Line(&format!(
 			"		({:?}, {}usize, {:?}),",
-
 			File, Count, Each_Digest
 		));
 	}

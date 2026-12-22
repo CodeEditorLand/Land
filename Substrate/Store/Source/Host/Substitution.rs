@@ -112,18 +112,12 @@ Family! {
 
 /// SHA-256 over the substitution's identity, endpoints, state and verification.
 pub fn Digest_For(Each:&Type) -> String {
-
 	Operational::Seal::Digest(&[
 		&Each.ID,
-
 		&Each.Contract,
-
 		&Each.From,
-
 		&Each.To,
-
 		&Each.State,
-
 		&Each.Verification,
 	])
 }
@@ -135,7 +129,6 @@ pub fn Current<'a>(
 
 	Substitutions:&'a [Type],
 ) -> Result<Option<&'a Type>, String> {
-
 	let Active:Vec<&Type> = Substitutions
 		.iter()
 		.filter(|Each| Each.Contract == Contract && Each.State == "Active")
@@ -143,11 +136,8 @@ pub fn Current<'a>(
 
 	Ok(::Kernel::Identity::Unique(
 		&Active,
-
 		|Each| Each.ID.as_str(),
-
 		&format!("contract `{Contract}`"),
-
 		"active substitutions",
 	)?
 	.copied())
@@ -157,7 +147,6 @@ pub fn Current<'a>(
 /// `Rollback`, a `~rollback` id suffix and a recomputed digest. The original
 /// row is untouched, so the swap stays reversible.
 pub fn Swap(One:&Type) -> Type {
-
 	let mut Out = Type {
 		Contract:One.Contract.clone(),
 

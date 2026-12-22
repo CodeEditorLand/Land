@@ -12,7 +12,6 @@
 
 /// The states a machine can be in (every `From` and `To`), sorted.
 pub fn Fn(Row:&[crate::Machine::Type], Machine:&str) -> Vec<String> {
-
 	let mut Out:Vec<String> = Vec::new();
 
 	for Each in Row.iter().filter(|Each| Each.Machine == Machine) {

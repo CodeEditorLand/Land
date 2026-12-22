@@ -152,7 +152,8 @@ fn a_failing_hook_rolls_back_the_write() {
 
 	assert!(Outcome.is_err(), "the hook fails the write");
 
-	let Entries = LibraryStore::Host::Entry::Read(&At).expect("read host entries");
+	let Entries =
+		LibraryStore::Host::Entry::Read(&At).expect("read host entries");
 
 	assert!(
 		Entries.is_empty(),

@@ -67,7 +67,6 @@ Family! {
 
 /// The authored default constraints for the active desktop build.
 fn Defaults_Decl() -> Vec<Type> {
-
 	vec![Type {
 		ID:String::from("Active"),
 
@@ -75,9 +74,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Required:vec![
 			String::from("CommandRelay"),
-
 			String::from("Window"),
-
 			String::from("DocumentService"),
 		],
 
@@ -94,7 +91,6 @@ pub fn From(
 
 	Features:&[(String, bool)],
 ) -> Result<Type, String> {
-
 	if Features.is_empty() {
 		return Err(String::from(
 			"profile declares no features: a bundler profile has no host",
@@ -111,9 +107,7 @@ pub fn From(
 
 			Required:vec![
 				String::from("CommandRelay"),
-
 				String::from("Window"),
-
 				String::from("DocumentService"),
 			],
 		}

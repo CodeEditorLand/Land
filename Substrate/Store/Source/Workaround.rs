@@ -138,7 +138,6 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
-
 	crate::Family::Write_With(
 		Store, Row, SCHEMA, Scanned, Skipped, Derivation, Projection, Write,
 	)
@@ -148,7 +147,6 @@ pub fn Write_With(
 /// rows: `Obligation`, `Need` (keyed by tool) or `Decision`. Returns the
 /// unresolved causes by row id; an empty list means every cause resolves.
 pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<String>, String> {
-
 	let Row = Read(Store)?;
 
 	let Obligations = crate::Obligation::Read(Store)?;
@@ -163,7 +161,6 @@ pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<String>, String> {
 		let Some((Family, ID)) = Each.Cause.split_once('/') else {
 			Out.push(format!(
 				"{}: cause `{}` is not `Family/Id`",
-
 				Each.ID, Each.Cause
 			));
 
@@ -183,7 +180,6 @@ pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<String>, String> {
 		if !Known {
 			Out.push(format!(
 				"{}: cause `{}` does not resolve",
-
 				Each.ID, Each.Cause
 			));
 		}
@@ -195,7 +191,6 @@ pub fn Unresolved(Store:&std::path::Path) -> Result<Vec<String>, String> {
 /// Workaround rows whose `Obligation` cause is `Closed` while the row is not
 /// `Retired`: the fix landed, so the row and its code must be gone.
 pub fn Stale(Store:&std::path::Path) -> Result<Vec<String>, String> {
-
 	let Row = Read(Store)?;
 
 	let Obligations = crate::Obligation::Read(Store)?;
@@ -215,7 +210,6 @@ pub fn Stale(Store:&std::path::Path) -> Result<Vec<String>, String> {
 			if One.Status == "Closed" {
 				Out.push(format!(
 					"{}: cause `{}` is Closed but the workaround is {}",
-
 					Each.ID, Each.Cause, Each.Status
 				));
 			}
@@ -228,7 +222,6 @@ pub fn Stale(Store:&std::path::Path) -> Result<Vec<String>, String> {
 /// Count workaround rows per Element: the census the projection reports and
 /// the retirement gate expects to shrink, never grow.
 pub fn Census(Store:&std::path::Path) -> Result<Vec<(String, usize)>, String> {
-
 	let Row = Read(Store)?;
 
 	let mut Map:bbtree::unsync::BBTreeMap<String, usize> =

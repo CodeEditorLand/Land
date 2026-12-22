@@ -21,7 +21,6 @@ use crate::Cell::{Cell_Of_Path, Contains, Parse_Key, Path_Cells, Range};
 
 /// One row carrying a `>`-joined S2 path and an id.
 pub trait Path_Row {
-
 	fn ID(&self) -> &str;
 
 	fn Path(&self) -> &str;
@@ -29,13 +28,11 @@ pub trait Path_Row {
 
 /// One row linking to a target row by id.
 pub trait Link_Row {
-
 	fn Target(&self) -> &str;
 }
 
 /// One row with a key and a string value.
 pub trait Keyed_Row {
-
 	fn Key(&self) -> &str;
 
 	fn Value(&self) -> &str;
@@ -43,7 +40,6 @@ pub trait Keyed_Row {
 
 /// The deepest cell of a `>`-joined path when every segment parses.
 fn Path_Cell(Path:&str) -> Option<u64> {
-
 	let mut Last = None;
 
 	for Segment in Path_Cells(Path) {
@@ -55,7 +51,6 @@ fn Path_Cell(Path:&str) -> Option<u64> {
 
 /// Rows whose path cell lies inside `Cell`.
 pub fn In<'a, T:Path_Row>(Rows:&'a [T], Cell:u64) -> Vec<&'a T> {
-
 	Rows.iter()
 		.filter(|Each| {
 			Path_Cell(Each.Path()).is_some_and(|ID| Contains(Cell, ID))
@@ -69,7 +64,6 @@ pub fn In_Path<'a, T:Path_Row>(
 
 	Parts:&[&str],
 ) -> Result<Vec<&'a T>, String> {
-
 	Ok(In(Rows, Cell_Of_Path(Parts)?))
 }
 
@@ -81,7 +75,6 @@ pub fn Linked_In<'a, T:Link_Row, S:Path_Row>(
 
 	Cell:u64,
 ) -> Vec<&'a T> {
-
 	Rows.iter()
 		.filter(|Each| {
 			Targets
@@ -95,7 +88,6 @@ pub fn Linked_In<'a, T:Link_Row, S:Path_Row>(
 
 /// The value of the first row whose key matches, or `None`.
 pub fn Lookup<'a, T:Keyed_Row>(Rows:&'a [T], Key:&str) -> Option<&'a str> {
-
 	Rows.iter().find(|Each| Each.Key() == Key).map(|Each| Each.Value())
 }
 
@@ -105,7 +97,6 @@ pub fn Cells_In<T>(
 
 	Cell:u64,
 ) -> Result<Vec<T>, String> {
-
 	let (Min, Max) = Range(Cell);
 
 	Read(&Min, &Max)
@@ -117,6 +108,5 @@ pub fn Cells_In_Path<T>(
 
 	Parts:&[&str],
 ) -> Result<Vec<T>, String> {
-
 	Cells_In(Read, Cell_Of_Path(Parts)?)
 }

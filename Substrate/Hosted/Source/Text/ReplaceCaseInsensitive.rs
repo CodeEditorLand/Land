@@ -16,7 +16,6 @@
 
 /// Replaces every case-insensitive occurrence of `From` with `To`.
 pub fn Fn(Text:&str, From:&str, To:&str) -> String {
-
 	if From.is_empty() {
 		return Text.to_string();
 	}

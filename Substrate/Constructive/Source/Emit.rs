@@ -28,7 +28,6 @@ pub fn Emit_Cfg_Flags(
 
 	Knowledge:&Path,
 ) -> Result<(), String> {
-
 	Directives.Watch(&Knowledge.to_string_lossy());
 
 	// Store-less (R17) and unseeded stores fall back to the compiled-in
@@ -42,14 +41,12 @@ pub fn Emit_Cfg_Flags(
 		let Selection = Store::Selection::Defaults();
 
 		let Some(Active) = Selection.iter().find(|Each| Each.ID == "Active")
-
 		else {
 			return Ok(());
 		};
 
 		let Some(Composition) =
 			Compositions.iter().find(|Each| Each.ID == Active.Composition)
-
 		else {
 			return Ok(());
 		};
@@ -97,24 +94,18 @@ pub fn Emit_Cfg_Flags(
 	let Compositions = Snapshot.Compositions;
 
 	let Rails = if Compositions.iter().any(|Each| Each.ID == Active.Composition)
-
 	{
 		Store::Rail::Reduce(
 			&Capabilities,
-
 			&Compositions,
-
 			&Snapshot.Routes,
-
 			&Active.Composition,
-
 			&Rails,
 		)?
 		.0
 	} else {
 		Directives.Warn(&format!(
 			"composition `{}` is absent from Knowledge.redb; keeping stored rails",
-
 			Active.Composition
 		));
 
@@ -125,11 +116,8 @@ pub fn Emit_Cfg_Flags(
 
 	let Input = Store::Query::Table::Struct::new(
 		&Database,
-
 		Rails,
-
 		Subscriptions,
-
 		Vec::new(),
 	);
 
@@ -154,7 +142,6 @@ pub fn Emit_Route_Registration(
 
 	Dir:Option<&Path>,
 ) -> Result<(), String> {
-
 	Directives.Watch(&Knowledge.to_string_lossy());
 
 	let mut Rows = Vec::new();
@@ -179,17 +166,12 @@ pub fn Emit_Route_Registration(
 				Rails = if Compositions
 					.iter()
 					.any(|Each| Each.ID == Active.Composition)
-
 				{
 					Store::Rail::Reduce(
 						&Capabilities,
-
 						&Compositions,
-
 						&Rows,
-
 						&Active.Composition,
-
 						&Existing,
 					)?
 					.0
@@ -216,9 +198,7 @@ pub fn Emit_Route_Registration(
 
 	crate::Registry::Write(
 		"Routes.rs",
-
 		&Store::Emit::Route_Registration_For(&Rails, &Rows, &Capabilities)?,
-
 		Dir,
 	)?;
 
@@ -242,14 +222,10 @@ pub fn Settle_Expanded_Registries(
 
 	Dir:Option<&Path>,
 ) -> Result<usize, String> {
-
 	crate::Registry::Settle_Expanded(
 		Directives,
-
 		Knowledge,
-
 		Dir,
-
 		&Expanded_Registries(),
 	)
 }
@@ -782,13 +758,11 @@ pub fn Settle_Registries(
 
 	Dir:Option<&Path>,
 ) -> Result<usize, String> {
-
 	crate::Registry::Settle::Settle(Directives, Knowledge, Dir, &Registries())
 }
 
 /// Refuse when the store still waits for another Element's artefact.
 pub fn Verify_Claims(Knowledge:&Path) -> Result<(), String> {
-
 	if !Knowledge.is_file() {
 		return Ok(());
 	}
@@ -812,7 +786,6 @@ pub fn Verify_Claims(Knowledge:&Path) -> Result<(), String> {
 
 	B!(Guard(
 		Readiness.Ready,
-
 		format!("Mountain waits for: {}", Readiness.Waiting.join(", "))
 	));
 
@@ -827,7 +800,6 @@ pub fn Verify_Protocol_Authority(
 
 	Owner:&Path,
 ) -> Result<(), String> {
-
 	if !Owner.exists() {
 		Directives.Warn(
 			"Vine is not checked out beside Mountain; `Proto/Vine.proto` was \

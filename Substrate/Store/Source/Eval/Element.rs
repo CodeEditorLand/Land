@@ -15,7 +15,6 @@ use std::path::Path;
 
 /// Evaluate an Element name to the rows it owns.
 pub fn Fn(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
-
 	// Element names are ASCII identifiers, so `eq_ignore_ascii_case` matches
 	// what `to_lowercase()` did without allocating per row.
 	let Want = |Family:&str| Only == "all" || Only == Family;
@@ -66,13 +65,9 @@ pub fn Fn(Store:&Path, Element:&str, Only:&str) -> Result<String, String> {
 	};
 
 	let Total = Features.len()
-
 		+ Reducers.len()
-
 		+ Routes.len()
-
 		+ Capabilities.len()
-
 		+ Requirement.len();
 
 	if Total == 0 {

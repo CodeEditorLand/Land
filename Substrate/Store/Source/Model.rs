@@ -22,8 +22,8 @@ use crate::{Receipt, Requirement};
 ///
 /// The plan const lives inside the generated function, so a projection is one
 /// invocation instead of a plan const, a render function and a registry entry
-/// at three sites. `$Rows` is the store reader (`LibraryStore::X::Read`); `$Title` is
-/// the projection title the requirements and the Model file use.
+/// at three sites. `$Rows` is the store reader (`LibraryStore::X::Read`);
+/// `$Title` is the projection title the requirements and the Model file use.
 #[macro_export]
 macro_rules! Projection {
 
@@ -87,7 +87,6 @@ pub fn Schemas(
 
 	Rows:&[crate::Schema::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -102,13 +101,9 @@ pub fn Schemas(
 
 	Projective::Render::Render(
 		Element,
-
 		"Schemas",
-
 		Revision,
-
 		&["Id", "Kind", "Side", "Module:Line"],
-
 		&Table,
 	)
 }
@@ -121,7 +116,6 @@ pub fn Conditions(
 
 	Rows:&[crate::Condition::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -135,13 +129,9 @@ pub fn Conditions(
 
 	Projective::Render::Render(
 		Element,
-
 		"Conditions",
-
 		Revision,
-
 		&["Kind", "Expression", "Module:Line"],
-
 		&Table,
 	)
 }
@@ -160,7 +150,6 @@ pub fn Check(
 
 	Expected:&str,
 ) -> Requirement::Type {
-
 	let Subject = format!("Element/{Element}/Model/{File}");
 
 	let Digest = Projective::File::Digest_Of(Expected);
@@ -198,7 +187,6 @@ pub fn Requirement(
 
 	Rows:&[Requirement::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -214,13 +202,9 @@ pub fn Requirement(
 
 	Projective::Render::Render(
 		Element,
-
 		"Requirement",
-
 		Revision,
-
 		&["Id", "Subject", "Predicate", "Status", "Gate"],
-
 		&Table,
 	)
 }
@@ -233,7 +217,6 @@ pub fn Capabilities(
 
 	Rows:&[crate::Capability::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -249,13 +232,9 @@ pub fn Capabilities(
 
 	Projective::Render::Render(
 		Element,
-
 		"Capabilities",
-
 		Revision,
-
 		&["Id", "Provided_By", "Compiled", "Feature", "Tokens"],
-
 		&Table,
 	)
 }
@@ -268,7 +247,6 @@ pub fn Compositions(
 
 	Rows:&[crate::Composition::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| vec![Each.ID.clone(), Each.Capabilities.join(", ")])
@@ -276,13 +254,9 @@ pub fn Compositions(
 
 	Projective::Render::Render(
 		Element,
-
 		"Compositions",
-
 		Revision,
-
 		&["Id", "Capabilities"],
-
 		&Table,
 	)
 }
@@ -295,7 +269,6 @@ pub fn Terminals(
 
 	Rows:&[crate::Terminal::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -312,13 +285,9 @@ pub fn Terminals(
 
 	Projective::Render::Render(
 		Element,
-
 		"Terminals",
-
 		Revision,
-
 		&["Id", "Owner", "Kind", "Trigger", "Code", "Cleanup"],
-
 		&Table,
 	)
 }
@@ -331,7 +300,6 @@ pub fn Manifests(
 
 	Rows:&[crate::Manifest::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -345,13 +313,9 @@ pub fn Manifests(
 
 	Projective::Render::Render(
 		Element,
-
 		"Manifests",
-
 		Revision,
-
 		&["Composition", "Included", "Forbidden"],
-
 		&Table,
 	)
 }
@@ -364,7 +328,6 @@ pub fn Reducers(
 
 	Rows:&[crate::Reducer::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -380,13 +343,9 @@ pub fn Reducers(
 
 	Projective::Render::Render(
 		Element,
-
 		"Reducers",
-
 		Revision,
-
 		&["Id", "Element", "Kind", "Reads", "Writes"],
-
 		&Table,
 	)
 }
@@ -399,7 +358,6 @@ pub fn Features(
 
 	Rows:&[crate::Feature::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -421,13 +379,9 @@ pub fn Features(
 
 	Projective::Render::Render(
 		Element,
-
 		"Features",
-
 		Revision,
-
 		&["Id", "Element", "Capability", "Reducer", "Macro", "Type", "Rails"],
-
 		&Table,
 	)
 }
@@ -440,7 +394,6 @@ pub fn Reductions(
 
 	Rows:&[crate::Reduction::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -455,20 +408,15 @@ pub fn Reductions(
 
 	Projective::Render::Render(
 		Element,
-
 		"Reductions",
-
 		Revision,
-
 		&["Reducer", "Seq", "Output_Digest", "Touches"],
-
 		&Table,
 	)
 }
 
 /// Render the Key projection.
 pub fn Key(Element:&str, Revision:&str, Rows:&[crate::Key::Type]) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -478,13 +426,9 @@ pub fn Key(Element:&str, Revision:&str, Rows:&[crate::Key::Type]) -> String {
 
 	Projective::Render::Render(
 		Element,
-
 		"Key",
-
 		Revision,
-
 		&["Family", "Id", "Source"],
-
 		&Table,
 	)
 }
@@ -497,7 +441,6 @@ pub fn Checks(
 
 	Rows:&[crate::Check::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -512,13 +455,9 @@ pub fn Checks(
 
 	Projective::Render::Render(
 		Element,
-
 		"Checks",
-
 		Revision,
-
 		&["Id", "Subject", "Severity", "Message"],
-
 		&Table,
 	)
 }
@@ -531,7 +470,6 @@ pub fn Diagnostics(
 
 	Rows:&[crate::Check::Diagnostic],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -546,20 +484,15 @@ pub fn Diagnostics(
 
 	Projective::Render::Render(
 		Element,
-
 		"Diagnostics",
-
 		Revision,
-
 		&["Check", "Subject", "Severity", "Message"],
-
 		&Table,
 	)
 }
 
 /// Render the Rail projection.
 pub fn Rails(Element:&str, Revision:&str, Rows:&[crate::Rail::Type]) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -574,13 +507,9 @@ pub fn Rails(Element:&str, Revision:&str, Rows:&[crate::Rail::Type]) -> String {
 
 	Projective::Render::Render(
 		Element,
-
 		"Rails",
-
 		Revision,
-
 		&["Id", "State", "Seq", "Digest"],
-
 		&Table,
 	)
 }
@@ -593,7 +522,6 @@ pub fn Touches(
 
 	Rows:&[crate::Rail::Touch],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -609,13 +537,9 @@ pub fn Touches(
 
 	Projective::Render::Render(
 		Element,
-
 		"Touches",
-
 		Revision,
-
 		&["Rail", "By", "Event", "State", "Seq"],
-
 		&Table,
 	)
 }
@@ -628,7 +552,6 @@ pub fn Subscriptions(
 
 	Rows:&[crate::Subscription::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -643,13 +566,9 @@ pub fn Subscriptions(
 
 	Projective::Render::Render(
 		Element,
-
 		"Subscriptions",
-
 		Revision,
-
 		&["Id", "Rail", "Consumer", "Detail"],
-
 		&Table,
 	)
 }
@@ -662,7 +581,6 @@ pub fn Selections(
 
 	Rows:&[crate::Selection::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -672,13 +590,9 @@ pub fn Selections(
 
 	Projective::Render::Render(
 		Element,
-
 		"Selections",
-
 		Revision,
-
 		&["Id", "Composition", "Host"],
-
 		&Table,
 	)
 }
@@ -691,7 +605,6 @@ pub fn Services(
 
 	Rows:&[crate::Service::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -707,13 +620,9 @@ pub fn Services(
 
 	Projective::Render::Render(
 		Element,
-
 		"Services",
-
 		Revision,
-
 		&["Id", "Symbol", "Side", "Module:Line", "Dependents"],
-
 		&Table,
 	)
 }
@@ -726,7 +635,6 @@ pub fn Channels(
 
 	Rows:&[crate::Channel::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -741,13 +649,9 @@ pub fn Channels(
 
 	Projective::Render::Render(
 		Element,
-
 		"Channels",
-
 		Revision,
-
 		&["Id", "Service", "Side", "Module:Line"],
-
 		&Table,
 	)
 }
@@ -760,7 +664,6 @@ pub fn Proxies(
 
 	Rows:&[crate::Proxy::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -775,13 +678,9 @@ pub fn Proxies(
 
 	Projective::Render::Render(
 		Element,
-
 		"Proxies",
-
 		Revision,
-
 		&["Id", "Interface", "Side", "Module:Line"],
-
 		&Table,
 	)
 }
@@ -794,7 +693,6 @@ pub fn Routes(
 
 	Rows:&[crate::Route::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -810,13 +708,9 @@ pub fn Routes(
 
 	Projective::Render::Render(
 		Element,
-
 		"Routes",
-
 		Revision,
-
 		&["Command", "Handler", "Owner", "Capability", "State"],
-
 		&Table,
 	)
 }
@@ -829,7 +723,6 @@ pub fn Machines(
 
 	Rows:&[crate::Machine::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -845,13 +738,9 @@ pub fn Machines(
 
 	Projective::Render::Render(
 		Element,
-
 		"Machines",
-
 		Revision,
-
 		&["Machine", "From", "Event", "To", "Guard"],
-
 		&Table,
 	)
 }
@@ -864,7 +753,6 @@ pub fn States(
 
 	Rows:&[crate::Machine::Type],
 ) -> String {
-
 	let mut Names:Vec<String> =
 		Rows.iter().map(|Each| Each.Machine.clone()).collect();
 
@@ -888,11 +776,8 @@ pub fn States(
 
 			Table.push(vec![
 				Machine.clone(),
-
 				State,
-
 				Kind.to_string(),
-
 				Count.to_string(),
 			]);
 		}
@@ -900,13 +785,9 @@ pub fn States(
 
 	Projective::Render::Render(
 		Element,
-
 		"States",
-
 		Revision,
-
 		&["Machine", "State", "Kind", "Transition"],
-
 		&Table,
 	)
 }
@@ -919,7 +800,6 @@ pub fn Changes(
 
 	Rows:&[crate::Change::Type],
 ) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -935,20 +815,15 @@ pub fn Changes(
 
 	Projective::Render::Render(
 		Element,
-
 		"Changes",
-
 		Revision,
-
 		&["Id", "Subject", "Predicate", "Status", "Gate"],
-
 		&Table,
 	)
 }
 
 /// Render the Receipts projection for one owner.
 pub fn Receipts(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
-
 	let Table:Vec<Vec<String>> = Rows
 		.iter()
 		.map(|Each| {
@@ -965,13 +840,9 @@ pub fn Receipts(Element:&str, Revision:&str, Rows:&[Receipt::Type]) -> String {
 
 	Projective::Render::Render(
 		Element,
-
 		"Receipts",
-
 		Revision,
-
 		&["Id", "Rule", "Revision", "Output", "Gate", "Verdict"],
-
 		&Table,
 	)
 }
@@ -984,7 +855,6 @@ pub fn Replay(
 
 	State:&crate::Replay::State,
 ) -> String {
-
 	let Rows:Vec<Vec<String>> = State
 		.Inputs
 		.iter()
@@ -993,13 +863,9 @@ pub fn Replay(
 
 	let Table = Projective::Render::Render(
 		Element,
-
 		"Replay",
-
 		Revision,
-
 		&["Input", "Digest"],
-
 		&Rows,
 	);
 

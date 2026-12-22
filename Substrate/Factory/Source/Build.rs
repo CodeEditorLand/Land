@@ -30,7 +30,6 @@ pub fn Fn(
 
 	Roots:&[&str],
 ) -> Result<Tree::Summary, String> {
-
 	With(Authored_Dir, Out_Dir, Roots, &Empty)
 }
 
@@ -44,7 +43,6 @@ pub fn With(
 
 	Provider:&dyn Provider,
 ) -> Result<Tree::Summary, String> {
-
 	let Authored = Path::new(Authored_Dir);
 
 	if !Authored.is_dir() {
@@ -63,11 +61,8 @@ pub fn With(
 
 	Tree::Out_With(
 		Authored,
-
 		&Path::new(Out_Dir).join("Factory"),
-
 		Roots,
-
 		Provider,
 	)
 }

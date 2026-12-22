@@ -1,8 +1,10 @@
 # Workflow Example #3: Invoking a Language Feature (Hover Provider)
 
-> **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
-> from `Rest`; language providers register through `Mountain` gRPC; `Water`'s
-> 401-row FeatureSurface is 28 Native / 373 Passthrough. Details below are
+> **Current-state note (2026-12-22):** `Cocoon` hosts the vanilla extension host
+> from `Rest`; `MainContext` calls are all `Relay` (565 methods, 0 `Upstream`)
+> and language providers register through `Mountain` gRPC (with `-32601`
+> `Passthrough` fallback); `Water`'s 403-row FeatureSurface is 28 Native / 374
+> Passthrough in the current generated `Surfaces.rs`. Details below are
 > historical where they disagree.
 
 **Goal:**

@@ -22,12 +22,10 @@
 //!   checks the bytes with `Edit::Fn`.
 
 use proc_macro2::Span as Macro_Span;
-
 use quote::ToTokens;
 
 /// The byte range a span covers in the source, when it carries one.
 pub fn Fn(Each:Macro_Span, Source:&str) -> Option<(usize, usize)> {
-
 	let Start = Each.start();
 
 	let End = Each.end();
@@ -45,7 +43,6 @@ pub fn Fn(Each:Macro_Span, Source:&str) -> Option<(usize, usize)> {
 
 /// The byte range covering a node's first through last token.
 pub fn Tokens<T:ToTokens>(Node:&T, Source:&str) -> Option<(usize, usize)> {
-
 	let mut Stream = proc_macro2::TokenStream::new();
 
 	Node.to_tokens(&mut Stream);
@@ -61,7 +58,6 @@ pub fn Tokens<T:ToTokens>(Node:&T, Source:&str) -> Option<(usize, usize)> {
 /// line when only whitespace surrounds it, otherwise the statement and any
 /// spaces that follow it.
 pub fn Delete(Start:usize, End:usize, Source:&str) -> (usize, usize) {
-
 	let Bytes = Source.as_bytes();
 
 	let mut LineStart = Start;
@@ -84,7 +80,6 @@ pub fn Delete(Start:usize, End:usize, Source:&str) -> (usize, usize) {
 		true => {
 			(
 				LineStart,
-
 				match LineEnd < Bytes.len() && Bytes[LineEnd] == b'\n' {
 					true => LineEnd + 1,
 
@@ -112,7 +107,6 @@ pub fn Delete(Start:usize, End:usize, Source:&str) -> (usize, usize) {
 /// Convert a one-based line and a zero-based character column to a byte
 /// offset.
 fn LineColToByte(Source:&str, Line:usize, Col:usize) -> Option<usize> {
-
 	match Line {
 		0 => return None,
 

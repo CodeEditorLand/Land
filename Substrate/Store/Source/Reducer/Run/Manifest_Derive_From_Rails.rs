@@ -14,7 +14,6 @@ use std::path::Path;
 
 /// Derive manifests from the rails of every composition.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Capabilities = crate::Capability::Read(Store)?;
 
 	let Compositions = crate::Composition::Read(Store)?;
@@ -26,23 +25,16 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		.map(|One| -> Result<crate::Manifest::Type, String> {
 			let (Rails, _) = crate::Rail::Reduce(
 				&Capabilities,
-
 				&Compositions,
-
 				&Routes,
-
 				&One.ID,
-
 				&[],
 			)?;
 
 			Ok(crate::Manifest::Derive_From_Rails(
 				One,
-
 				&Rails,
-
 				&Capabilities,
-
 				&Routes,
 			))
 		})
@@ -56,11 +48,8 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 			.map(|Each| {
 				format!(
 					"{}|{}|{}",
-
 					Each.Composition,
-
 					Each.Included.join(","),
-
 					Each.Forbidden.join(",")
 				)
 			})
@@ -70,11 +59,8 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	let Seq = crate::Reduction::Append(
 		Store,
-
 		"Manifest::Derive_From_Rails",
-
 		&Digest,
-
 		&[],
 	)?;
 
@@ -82,7 +68,6 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		"reduce Manifest::Derive_From_Rails -> {} manifest(s), \
 		 reduction {:?}",
 		Manifests.len(),
-
 		Seq
 	))
 }

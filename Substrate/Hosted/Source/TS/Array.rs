@@ -12,7 +12,6 @@
 
 /// Renders a multi-line array literal whose entries are comma-terminated.
 pub fn Fn(Items:&[String]) -> String {
-
 	if Items.is_empty() {
 		return "[]".to_string();
 	}

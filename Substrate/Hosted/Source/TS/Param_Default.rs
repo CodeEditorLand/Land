@@ -12,6 +12,5 @@
 
 /// Renders one parameter declaration with a default value.
 pub fn Fn(Name:&str, Type:&str, Default:&str) -> String {
-
 	format!("{Name}: {Type} = {Default}")
 }

@@ -19,7 +19,6 @@ use std::path::Path;
 /// Creates parent directories and writes `Bytes` to `Path` when they differ;
 /// answers whether the file changed.
 pub fn Fn(Path:&Path, Bytes:&[u8]) -> Result<bool, String> {
-
 	match std::fs::read(Path) {
 		Ok(Existing) if Existing == Bytes => {
 			return Ok(false);

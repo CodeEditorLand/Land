@@ -17,7 +17,6 @@ use std::path::Path;
 
 /// The state digest and the inputs it was reduced from.
 pub struct State {
-
 	pub Digest:String,
 
 	pub Inputs:Vec<(String, String)>,
@@ -25,7 +24,6 @@ pub struct State {
 
 /// Replay the store's inputs into one state digest.
 pub fn Fn(Store:&Path) -> Result<State, String> {
-
 	let Keys = S!(crate::Key::Collect(Store) |> Default);
 
 	let Key_Text =
@@ -50,11 +48,8 @@ pub fn Fn(Store:&Path) -> Result<State, String> {
 
 	let Inputs = vec![
 		(String::from("Key"), Projective::File::Digest_Of(&Key_Text)),
-
 		(String::from("Change"), Change_Digest),
-
 		(String::from("Selection"), Projective::File::Digest_Of(&Selection)),
-
 		(String::from("Families"), Projective::File::Digest_Of(&Counts)),
 	];
 

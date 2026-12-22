@@ -18,7 +18,6 @@
 use std::path::Path;
 
 use redb::ReadableTable;
-
 use Tabular::Table;
 
 Family! {
@@ -99,7 +98,6 @@ pub fn Landed(
 
 	At:&str,
 ) -> Result<usize, String> {
-
 	let At_Path = Root.join(Path);
 
 	let Text =
@@ -109,7 +107,6 @@ pub fn Landed(
 
 	Write(
 		Store,
-
 		&[Type {
 			After,
 
@@ -131,7 +128,6 @@ pub fn Landed(
 /// Rewrite every stored row in the current shape (drops legacy fields from the
 /// stored JSON; the key stays `Path@After`).
 pub fn Normalise(Store:&Path) -> Result<usize, String> {
-
 	let Row = Read(Store)?;
 
 	let Inner = Tabular::Open::Write(Store)?;

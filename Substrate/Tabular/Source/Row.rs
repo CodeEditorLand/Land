@@ -15,7 +15,6 @@
 //! - CPU pass over owned bytes; async waits belong on the async runtime.
 
 use rayon::prelude::*;
-
 use redb::{ReadTransaction, ReadableTable, TableDefinition};
 
 /// Every row of one table: its key and its value, owned.
@@ -24,7 +23,6 @@ pub fn Bytes(
 
 	At:TableDefinition<'static, &'static str, &'static [u8]>,
 ) -> Result<Vec<(String, Vec<u8>)>, String> {
-
 	let Opened = match Read.open_table(At) {
 		Ok(Opened) => Opened,
 
@@ -56,9 +54,7 @@ pub fn Parse<T, F>(
 ) -> Result<Vec<T>, String>
 where
 	T: Send,
-
 	F: Fn(&str, &[u8]) -> Result<T, String> + Sync + Send, {
-
 	// A small table (rails, subscriptions, selections: tens of rows) parses
 	// faster inline than through a rayon dispatch.
 	if Row.len() < 128 {
@@ -77,7 +73,6 @@ pub fn Digest<T:serde::Serialize>(
 
 	Key:impl Fn(&T) -> String,
 ) -> Result<String, String> {
-
 	Ok(::Kernel::Identity::Digest_Rows({
 		let Eliminated:Vec<(String, Vec<u8>)> = Rows
 			.iter()

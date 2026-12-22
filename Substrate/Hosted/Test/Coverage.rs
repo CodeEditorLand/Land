@@ -23,7 +23,6 @@ use Hosted::Coverage;
 
 #[test]
 fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
-
 	let Value = serde_json::json!({
 		"observed": [
 			"VSCodeAPI/comments/createCommentController",
@@ -41,10 +40,8 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 
 	assert_eq!(
 		Observed,
-
 		vec![
 			"ExtHostRPC/MainThreadChatAgentsShape2",
-
 			"VSCodeAPI/comments/createCommentController"
 		]
 	);
@@ -72,13 +69,11 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 
 	assert_eq!(
 		Coverage::ReadObserved::Fn(&File).unwrap(),
-
 		Coverage::Observed::Fn(&Value)
 	);
 
 	assert!(
 		Coverage::ReadObserved::Fn(&Root.join("Missing.json")).is_err(),
-
 		"missing coverage must refuse"
 	);
 
@@ -88,7 +83,6 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 
 	assert!(
 		Coverage::ReadObserved::Fn(&Malformed).is_err(),
-
 		"malformed coverage must refuse"
 	);
 
@@ -97,7 +91,6 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 
 #[test]
 fn Observed_In_Prefers_Root_Then_Target_Then_Empty() {
-
 	let Root = std::env::temp_dir()
 		.join(format!("HostedCoverageDir-{}", std::process::id()));
 
@@ -109,7 +102,6 @@ fn Observed_In_Prefers_Root_Then_Target_Then_Empty() {
 
 	Hosted::JSON::Write::Fn(
 		&Root.join("Target").join("Coverage.json"),
-
 		&serde_json::json!({ "observed": ["Target/Only"] }),
 	)
 	.unwrap();
@@ -118,7 +110,6 @@ fn Observed_In_Prefers_Root_Then_Target_Then_Empty() {
 
 	Hosted::JSON::Write::Fn(
 		&Root.join("Coverage.json"),
-
 		&serde_json::json!({ "observed": ["Root/Only"] }),
 	)
 	.unwrap();

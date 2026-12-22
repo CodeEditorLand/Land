@@ -97,14 +97,31 @@ graph BT
 
 ### TierIPC Runtime Routing ⚙️
 
-The `TierIPC` environment variable controls how `Wind` and `Output` route Tauri
-IPC calls at runtime. No rebuild is required to switch tiers.
+The `TierIPC` environment variable controls how `Wind` (and `Sky` through it)
+routes Tauri IPC calls at runtime. No rebuild is required to switch tiers.
 
 | Value          | Behaviour                                                                                       |
 | -------------- | ----------------------------------------------------------------------------------------------- |
 | `Mountain`     | All calls route to Mountain (default)                                                           |
 | `NodeDeferred` | Mountain first; on miss or `undefined` result, falls back to Cocoon via `cocoon:request` bridge |
 | `Node`         | All calls bypass Mountain and route directly to Cocoon via `cocoon:request`                     |
+
+Both Cocoon bridges are dispatched by Mountain's `MountainIPCInvoke` handler
+(`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`):
+
+- `cocoon:notify` (`Cocoon/Notify.rs`) sends a one-way `SendNotification` to
+  `cocoon-main` (method in slot 0, payload in slot 1) and answers `null`;
+- `cocoon:request` (`Cocoon/Request.rs`) waits up to 5 s for `cocoon-main` to
+  connect, sends a request with a 30 s reply timeout and returns the reply.
+
+On the Cocoon side the method name is resolved by
+`Element/Cocoon/Source/Protocol/Reverse.ts`, which maps Sky/Mountain calls into
+the hosted ext-host `ExtHostContext` proxies (`webview.message`,
+`webview.dispose`, `webview.viewState`, `webview.resolveView`,
+`progress.cancel`, `configuration.changed`, `configuration.change`,
+`$deltaWorkSpaceFolders`, `$activateByEvent`, `$deltaExtensions`). Unmapped
+methods answer explicit `Cocoon:Reverse:UnmappedRequest/Notification:<method>`
+errors.
 
 Individual subsystems have their own tier constants (e.g. `TierTerminal`,
 `TierStorage`, `TierSearch`) baked at compile time from `.env.Land`. A runtime
@@ -751,33 +768,33 @@ decides per-call whether to:
 
 ### Mountain-Cocoon Connection 🔌
 
-**Bootstrap order (critical):** Cocoon's gRPC server (port 50052) must bind
-before Cocoon attempts to connect to Mountain's gRPC server (port 50051). The
-bootstrap stage order is: `RPCServer` (Stage 5) bind → `MountainConnection`
-(Stage 3) connect. Mountain allows a 30-second connection budget; reversing this
-order causes Mountain to time out before Cocoon is ready to accept the
-handshake.
+**Bootstrap order (critical):** Cocoon's gRPC server (port 50052) binds beside
+the ext-host socket listener before Cocoon attempts to connect to Mountain's
+gRPC server (port 50051). Mountain allows a 30-second connection budget;
+reversing this order causes Mountain to time out before Cocoon is ready to
+accept the handshake. Mountain writes the workspace folders, extensions and
+configuration it already knows to `CocoonInitData.json` in its app-data
+directory and passes the path as `LAND_INIT_DATA_FILE`; Cocoon's
+`BuildInitData` uses that file instead of synthesizing empty `InitData` (a
+missing/unreadable file falls back to synthesis).
 
 ```mermaid
 sequenceDiagram
     participant Mountain as Mountain
     participant Server as gRPC Server
     participant Cocoon as Cocoon sidecar
-    participant Init as Initialization
+    participant Ext as Vanilla ext host (in-process)
 
-    Mountain->>Server: Start gRPC server on port 50051
-    Mountain->>Cocoon: Spawn node bootstrap-fork.js
-    Cocoon->>Server: Connect gRPC client to 127.0.0.1:50051
-    Cocoon->>Server: Send $initialHandshake notification
-    Server-->>Mountain: Handshake received
-    Mountain->>Mountain: Gather InitData (workspace, extensions, config)
-    Mountain->>Cocoon: Send Initialize(InitData)
-    Cocoon->>Init: Create InitDataLayer
-    Init->>Init: Run FullAppInitialization
-    Init->>Init: Install RequireInterceptor
-    Init->>Init: Activate startup extensions
-    Cocoon->>Server: Send activity ping every 5 seconds
-    Server-->>Mountain: Connection established, normal operation
+    Mountain->>Mountain: Start gRPC server on 127.0.0.1:50051
+    Mountain->>Mountain: Write CocoonInitData.json (folders, extensions, configuration)
+    Mountain->>Cocoon: Spawn Node sidecar with LAND_INIT_DATA_FILE
+    Cocoon->>Cocoon: Host extensionHostProcess.js in-process; start gRPC server on 50052
+    Cocoon->>Ext: Ready -> BuildInitData (LAND_INIT_DATA_FILE) -> Initialized -> RPC
+    Cocoon->>Mountain: Connect gRPC client to 127.0.0.1:50051
+    Mountain->>Cocoon: Vine.CocoonService/ProcessMountainRequest (MainContext Relay)
+    Cocoon-->>Mountain: GenericResponse
+    Mountain->>Cocoon: configuration.changed / $deltaWorkSpaceFolders / $deltaExtensions
+    Cocoon->>Ext: ExtHostContext proxies ($acceptConfigurationChanged, $acceptWorkspaceData, ...)
 ```
 
 ### Disconnection and Reconnection 🔄

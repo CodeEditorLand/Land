@@ -26,14 +26,12 @@ fn Evaluate(
 
 	States:&BBTreeMap<String, bool>,
 ) -> Result<bool, String> {
-
 	let mut Values:Vec<bool> = Vec::new();
 
 	for Input in &One.Inputs {
 		let Value = S!(Let_Some(States.get(Input), Value, {
 			return Err(format!(
 				"rule `{}` names absent rail `{Input}` (Unknown refuses)",
-
 				One.ID
 			));
 		}));
@@ -67,12 +65,9 @@ pub fn Fn(
 
 	Budget:usize,
 ) -> Result<(Vec<crate::Rail::Type>, Vec<crate::Rail::Touch>), String> {
-
 	let Result = Kernel::Fix::Fix(
 		(Existing.to_vec(), Vec::new()),
-
 		Budget.max(1),
-
 		|(Rails, Touches), _Pass| {
 			let mut Rails = Rails.clone();
 
@@ -96,7 +91,6 @@ pub fn Fn(
 					.map(|Each| (Each.State.clone(), Each.Seq));
 
 				if Previous.as_ref().map(|(Was, _)| Was.as_str()) == Some(State)
-
 				{
 					continue;
 				}

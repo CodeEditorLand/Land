@@ -14,7 +14,6 @@ use std::path::Path;
 
 /// Derive Subscription rows from the capabilities.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Capabilities = crate::Capability::Read(Store)?;
 
 	let Rows = crate::Subscription::Derive(&Capabilities);
@@ -27,7 +26,6 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 			.map(|Each| {
 				format!(
 					"{}|{}|{}|{}",
-
 					Each.ID, Each.Rail, Each.Consumer, Each.Detail
 				)
 			})
@@ -42,7 +40,6 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		"derive Subscription::Derive -> {} subscription(s), \
 		 reduction {:?}",
 		Rows.len(),
-
 		Seq
 	))
 }

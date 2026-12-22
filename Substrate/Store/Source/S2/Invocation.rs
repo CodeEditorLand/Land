@@ -84,27 +84,19 @@ Family! {
 /// SHA-256 over the invocation's identity, shape, site, args, result,
 /// sequence and order.
 pub fn Digest_For(Each:&Type) -> String {
-
 	Operational::Seal::Digest(&[
 		&Each.ID,
-
 		&Each.Shape,
-
 		&Each.Site,
-
 		&Each.Args.join(","),
-
 		&Each.Result,
-
 		&Each.Sequence,
-
 		&Each.Seq.to_string(),
 	])
 }
 
 /// The stored seed invocation: the boot `Advance` call of the `Texted` shape.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let mut Row = Type {
 		Args:vec![String::from("Phase")],
 

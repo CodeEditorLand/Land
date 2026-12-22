@@ -30,10 +30,8 @@ use Hosted::Markdown;
 
 #[test]
 fn Markdown_Composes_Blocks_Into_A_Document() {
-
 	assert_eq!(
 		Markdown::Heading::Fn(1, "Water overrides"),
-
 		"# Water overrides"
 	);
 
@@ -41,52 +39,36 @@ fn Markdown_Composes_Blocks_Into_A_Document() {
 
 	assert_eq!(
 		Markdown::Paragraph::Fn("  First line\nsecond line  "),
-
 		"First line\nsecond line"
 	);
 
 	assert_eq!(
 		Markdown::Bullet::Fn(&["alpha", "beta"]),
-
 		concat!("- alpha\n", "- beta")
 	);
 
 	assert_eq!(
 		Markdown::CodeBlock::Fn("rust", "fn main() {}\n\n"),
-
 		concat!("```rust\n", "fn main() {}\n", "```")
 	);
 
 	assert_eq!(
 		Markdown::Document::Fn(&[
 			Markdown::Heading::Fn(1, "Title"),
-
 			Markdown::Paragraph::Fn("Body"),
-
 			Markdown::Bullet::Fn(&["one", "two"]),
-
 			Markdown::CodeBlock::Fn("rust", "let x = 1;\n"),
 		]),
-
 		concat!(
 			"# Title\n",
-
 			"\n",
-
 			"Body\n",
-
 			"\n",
-
 			"- one\n",
-
 			"- two\n",
-
 			"\n",
-
 			"```rust\n",
-
 			"let x = 1;\n",
-
 			"```\n"
 		)
 	);
@@ -94,29 +76,24 @@ fn Markdown_Composes_Blocks_Into_A_Document() {
 
 #[test]
 fn Markdown_Fence_Body_Strips_Opening_Line_And_Closing_Fence() {
-
 	assert_eq!(
 		Markdown::FenceBody::Fn("```rust\n//! # Title\n//! Body\n```\n"),
-
 		"//! # Title\n//! Body\n"
 	);
 
 	assert_eq!(
 		Markdown::FenceBody::Fn("```text\nGenerated note.\n```\n"),
-
 		"Generated note.\n"
 	);
 
 	assert_eq!(
 		Markdown::FenceBody::Fn("Unfenced text.\n\n"),
-
 		"Unfenced text.\n"
 	);
 }
 
 #[test]
 fn Markdown_Document_Empty_Returns_Empty() {
-
 	assert_eq!(Markdown::Document::Fn(&[]), "");
 
 	assert_eq!(Markdown::Document::Fn(&[Markdown::Paragraph::Fn("   ")]), "");
@@ -124,19 +101,16 @@ fn Markdown_Document_Empty_Returns_Empty() {
 
 #[test]
 fn Markdown_Format_Pads_Pipe_Tables() {
-
 	assert_eq!(
 		Markdown::Format::Fn(
 			"| Id | Name |\n|---|---|\n| `a` | long value |\n"
 		),
-
 		"| Id  | Name       |\n| --- | ---------- |\n| `a` | long value |\n"
 	);
 }
 
 #[test]
 fn Markdown_Format_Keeps_Code_Span_Pipe_In_Cell() {
-
 	let Out = Markdown::Format::Fn("| A | B |\n|---|---|\n| `x|y` | z |\n");
 
 	assert!(Out.contains("`x|y`"), "got: {Out}");
@@ -146,10 +120,8 @@ fn Markdown_Format_Keeps_Code_Span_Pipe_In_Cell() {
 
 #[test]
 fn Markdown_Format_Leaves_Ragged_Row_As_Authored() {
-
 	assert_eq!(
 		Markdown::Format::Fn("| A | B |\n|---|---|\n| 1 | 2 | 3 |\n"),
-
 		"| A   | B   |\n| --- | --- |\n| 1 | 2 | 3 |\n"
 	);
 }

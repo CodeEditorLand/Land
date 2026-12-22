@@ -18,7 +18,6 @@ use super::super::{Diagnostic, One};
 
 /// Service dependents equal the consumer row count.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Each service's Dependents count equals its Consumer rows (both derived
@@ -44,14 +43,10 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				if Service.Dependents != Count {
 					Out.push(One(
 						"Service_Dependents_Match_Consumers",
-
 						&Key,
-
 						"Error",
-
 						&format!(
 							"dependents={} but consumer rows={Count}",
-
 							Service.Dependents
 						),
 					));

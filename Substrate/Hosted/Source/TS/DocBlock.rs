@@ -12,7 +12,6 @@
 
 /// Renders a multi-line `/** ... */` doc comment from its lines.
 pub fn Fn(Lines:&[String]) -> String {
-
 	match Lines.split_first() {
 		Some((First, Rest)) => {
 			let mut Out = format!("/** {First}");

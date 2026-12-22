@@ -61,7 +61,8 @@ fn Entry() -> LibraryStore::Host::Entry::Type {
 fn a_committed_write_appends_a_commitlog_row() {
 	let At = Scratch("commit");
 
-	LibraryStore::Host::Entry::Write(&At, &[Entry()]).expect("write host entry");
+	LibraryStore::Host::Entry::Write(&At, &[Entry()])
+		.expect("write host entry");
 
 	let Row = Commitlog::Read(&At).expect("read commitlog");
 

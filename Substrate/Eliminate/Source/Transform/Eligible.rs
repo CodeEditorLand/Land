@@ -32,13 +32,11 @@
 //! same set, so the decision is stated once.
 
 use crate::Options;
-
 use super::{Candidate, Collect, Count, Find, Live, Safe, Site, Splice};
 
 /// One binding that passed every predicate and the statement that reads it.
 #[derive(Debug, Clone)]
 pub struct Struct {
-
 	/// The binding: its name, statement index and cloned initialiser.
 	pub Candidate:Candidate::Struct,
 
@@ -49,7 +47,6 @@ pub struct Struct {
 
 /// Every eligible binding in `Block`, in statement order.
 pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
-
 	let Candidates = Collect::Fn(Block, Options.InlineComments);
 
 	let mut Found = Vec::new();
@@ -74,22 +71,18 @@ pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
 			Count::Fn(&Candidate.Identifier, StmtsAfter);
 
 		let Unused = Safe::Crossable(&Candidate.Initializer)
-
 			&& Safe::Unused(&Candidate.Initializer, StmtsAfter);
 
 		match RefCount != 1
 			|| (InClosure
 				&& !matches!(
 					&Candidate.Initializer,
-
 					syn::Expr::Lit(_) | syn::Expr::Path(_)
 				)
 				&& !(Unused && !InMove))
-
 			|| (InLoop
 				&& !matches!(&Candidate.Initializer, syn::Expr::Lit(_))
 				&& !Unused)
-
 		{
 			true => continue,
 
@@ -115,7 +108,6 @@ pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
 							|| (Safe::Crossable(&Candidate.Initializer)
 								&& Safe::Quiet(
 									&Candidate.Initializer,
-
 									&StmtsAfter[..Site],
 								)))
 					},
@@ -149,18 +141,14 @@ pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
 
 		let Some(Located) =
 			Find::Fn(UseStmt, &Candidate.Identifier, &Candidate.Initializer)
-
 		else {
 			continue;
 		};
 
 		match Splice::Fn(
 			&Candidate.Initializer,
-
 			UseStmt,
-
 			&Located,
-
 			Candidate.Type.is_some(),
 		) {
 			true => {},

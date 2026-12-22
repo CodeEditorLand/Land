@@ -30,7 +30,6 @@ const OpenBraceMaxDepth:usize = 1;
 
 /// The source with a blank line after every boundary that earns one.
 pub fn Transform(Source:&str) -> String {
-
 	let Lines:Vec<&str> = Source.split('\n').collect();
 
 	let mut Out:Vec<&str> = Vec::with_capacity(Lines.len() * 2);
@@ -55,7 +54,6 @@ pub fn Transform(Source:&str) -> String {
 		Out.push(Line);
 
 		if (State.Block || Comment::Line(Line))
-
 			|| State.InImport
 			|| Scanned.String
 		{
@@ -81,7 +79,6 @@ pub fn Transform(Source:&str) -> String {
 /// The string and comment state a line leaves open.
 #[derive(Debug, Clone, Copy, Default)]
 struct Mid {
-
 	/// Whether the line starts or ends inside a `/* */` comment.
 	Block:bool,
 
@@ -97,7 +94,6 @@ struct Mid {
 
 /// Read one TypeScript line, reporting only the delimiters that are code.
 fn Read(Line:&str, Mid:Mid) -> (Scan, Mid) {
-
 	let Chars:Vec<char> = Line.chars().collect();
 
 	let Length = Chars.len();
@@ -338,7 +334,6 @@ fn Read(Line:&str, Mid:Mid) -> (Scan, Mid) {
 
 	(
 		Scanned,
-
 		Mid {
 			Block:InBlock,
 			Double:InDouble,

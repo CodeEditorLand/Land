@@ -7,8 +7,8 @@
 //!   and changed bytes or a mismatched variant to `Stale` with a named reason.
 //! - A non-empty `Variant` constraint MUST NOT be silently loosened; an empty
 //!   variant MUST accept any published variant.
-//! - `Junction::All` and `LibraryStore::Poll::Fn` MUST agree on need satisfaction,
-//!   with `Ready` false when any need waits.
+//! - `Junction::All` and `LibraryStore::Poll::Fn` MUST agree on need
+//!   satisfaction, with `Ready` false when any need waits.
 //! - `Junction::Close(<Store>, <Need>, <Producer>)` MUST call the producer only
 //!   for a waiting junction and MUST refuse a producer that leaves it waiting
 //!   (mechanism: `Result`).
@@ -300,8 +300,9 @@ fn poll_reads_the_same_board() {
 	)
 	.expect("publishes");
 
-	let Ready = LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
-		.expect("polls");
+	let Ready =
+		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
+			.expect("polls");
 
 	assert!(Ready.Ready);
 
@@ -310,9 +311,11 @@ fn poll_reads_the_same_board() {
 	std::fs::write(Fixture.Root.join("tree").join("one.js"), "changed")
 		.expect("file");
 
-	let Stale =
-		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
-			.expect("polls");
+	let Stale = LibraryStore::Poll::Fn(
+		&Fixture.Store(),
+		&[Need("Rest", "Tree", "Server")],
+	)
+	.expect("polls");
 
 	assert!(!Stale.Ready);
 

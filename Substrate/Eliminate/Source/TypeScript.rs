@@ -57,15 +57,10 @@
 use std::path::Path;
 
 use oxc_allocator::Allocator;
-
 use oxc_ast::{AstKind, ast::*};
-
 use oxc_ast_visit::Visit;
-
 use oxc_parser::Parser;
-
 use oxc_semantic::{AstNode, AstNodes, NodeId, SemanticBuilder, SymbolId};
-
 use oxc_span::{GetSpan, SourceType, Span};
 
 use crate::Options;
@@ -92,7 +87,6 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> crate::Result::Type<(Option<String>, usize)> {
-
 	Run(Source, FilePath, Options, None)
 }
 
@@ -113,7 +107,6 @@ pub fn Checked(
 
 	Validate:Validator,
 ) -> crate::Result::Type<(Option<String>, usize)> {
-
 	Run(Source, FilePath, Options, Some(Validate))
 }
 
@@ -131,7 +124,6 @@ fn Run(
 
 	Validate:Option<Validator>,
 ) -> crate::Result::Type<(Option<String>, usize)> {
-
 	match Validate {
 		None => Loop(Source, FilePath, Options, None),
 
@@ -184,7 +176,6 @@ fn Loop(
 
 	Validate:Option<Validator>,
 ) -> crate::Result::Type<(Option<String>, usize)> {
-
 	let mut Working = Source.to_string();
 
 	let mut Inlined = 0usize;
@@ -250,7 +241,6 @@ fn Pass(
 
 	Options:&Options::Struct,
 ) -> crate::Result::Type<Option<String>> {
-
 	let Language = LanguageOf(FilePath)?;
 
 	let Allocator = Allocator::default();
@@ -330,11 +320,8 @@ fn Pass(
 		let Reference = Scoping.get_reference(References[0]);
 
 		match Reference.is_read()
-
 			&& !Reference.is_write()
-
 			&& !Reference.is_type()
-
 		{
 			true => {},
 
@@ -363,7 +350,6 @@ fn Pass(
 
 		match GrandNode.kind() {
 			AstKind::ExportNamedDeclaration(_)
-
 			| AstKind::ExportDefaultDeclaration(_) => {
 				continue;
 			},
@@ -387,7 +373,6 @@ fn Pass(
 		match Hazards.Writes.iter().chain(Hazards.Bindings.iter()).any(
 			|(Name, Span)| {
 				Free.iter().any(|Each| Each == Name)
-
 					&& Span.start >= DeclSpan.end
 					&& Span.end <= RefSpan.start
 			},
@@ -440,13 +425,9 @@ fn Pass(
 					.unwrap_or("");
 
 				match Head.contains("//")
-
 					|| Head.contains("/*")
-
 					|| Tail.contains("//")
-
 					|| Tail.contains("/*")
-
 				{
 					true => continue,
 
@@ -486,21 +467,18 @@ fn Pass(
 
 				let Some(DeclIndex) =
 					Spans.iter().position(|Each| *Each == DeclSpan)
-
 				else {
 					continue;
 				};
 
 				let Some(UseSpan) =
 					EnclosingStatement(Nodes, RefNodeID, ContainerID)
-
 				else {
 					continue;
 				};
 
 				let Some(UseIndex) =
 					Spans.iter().position(|Each| *Each == UseSpan)
-
 				else {
 					continue;
 				};
@@ -546,7 +524,6 @@ fn Pass(
 
 				let TypeText = match Source
 					.get(TypeSpan.start as usize..TypeSpan.end as usize)
-
 				{
 					Some(Text) => Text,
 
@@ -648,7 +625,6 @@ fn Function(
 
 	Hazards:&Hazards,
 ) -> Option<String> {
-
 	let Scoping = Semantic.scoping();
 
 	let Nodes = Semantic.nodes();
@@ -670,10 +646,8 @@ fn Function(
 	// A generic, generator, `this`-parameterised or overloaded declaration
 	// has no single arrow form that keeps its signature.
 	match Func.type_parameters.is_some()
-
 		|| Func.generator
 		|| Func.this_param.is_some()
-
 		|| Scoping.symbol_declarations(SymbolId).count() != 1
 	{
 		true => return None,
@@ -730,13 +704,9 @@ fn Function(
 		},
 
 		AstKind::StaticMemberExpression(_)
-
 		| AstKind::ComputedMemberExpression(_)
-
 		| AstKind::PrivateFieldExpression(_)
-
 		| AstKind::NewExpression(_)
-
 		| AstKind::Class(_) => false,
 
 		_ => true,
@@ -777,7 +747,6 @@ fn Function(
 			false => {
 				Hazards.Bindings.iter().any(|(Name, Bound)| {
 					Free.iter().any(|Each| Each == Name)
-
 						&& Bound.start >= Span.start
 						&& Bound.end <= Span.end
 				})
@@ -817,7 +786,6 @@ fn Function(
 				Some(Annotation) => {
 					(
 						Annotation.span.start as usize,
-
 						Annotation.span.end as usize,
 					)
 				},
@@ -839,7 +807,6 @@ fn Function(
 			match [Head, Mid, Gap, Tail]
 				.iter()
 				.any(|Text| Text.contains("//") || Text.contains("/*"))
-
 			{
 				true => return None,
 
@@ -895,7 +862,6 @@ fn Function(
 
 	let mut Edits:Vec<(usize, usize, String)> = vec![
 		(RefSpan.start as usize, RefSpan.end as usize, Replacement),
-
 		(Start, End, String::new()),
 	];
 
@@ -932,7 +898,6 @@ fn Function(
 /// The names a function body reads but does not declare: the names whose
 /// resolution must stay the same when the body moves to the call site.
 fn FreeBody(Body:&FunctionBody) -> Vec<String> {
-
 	struct Collector {
 		/// Names referenced in the body, in visit order.
 		Names:Vec<String>,
@@ -982,7 +947,6 @@ fn FreeBody(Body:&FunctionBody) -> Vec<String> {
 /// `export default`: oxc's parent chain for an exported function declaration
 /// does not reach the export declaration, so the text before the span decides.
 fn ExportedDeclaration(Source:&str, Span:Span) -> bool {
-
 	let Head = Source.get(..Span.start as usize).unwrap_or("");
 
 	let Trimmed = Head.trim_end();
@@ -993,7 +957,6 @@ fn ExportedDeclaration(Source:&str, Span:Span) -> bool {
 /// Whether the body reads `this`, `super` or `arguments`, which an arrow
 /// function does not bind of its own.
 fn Forbidden(Body:&FunctionBody) -> bool {
-
 	struct Finder {
 		/// True once a forbidden read is seen.
 		Found:bool,
@@ -1028,7 +991,6 @@ fn Forbidden(Body:&FunctionBody) -> bool {
 
 /// Whether the text parses under the file's language.
 fn Parses(Source:&str, FilePath:&str) -> bool {
-
 	match LanguageOf(FilePath) {
 		Ok(Language) => {
 			Parser::new(&Allocator::default(), Source, Language)
@@ -1043,7 +1005,6 @@ fn Parses(Source:&str, FilePath:&str) -> bool {
 
 /// The source type a path's extension names, or a refusal.
 fn LanguageOf(FilePath:&str) -> crate::Result::Type<SourceType> {
-
 	match crate::Language::Of(Path::new(FilePath)) {
 		Some(crate::Language::Enum::TS) => Ok(SourceType::ts()),
 
@@ -1067,20 +1028,13 @@ fn LanguageOf(FilePath:&str) -> crate::Result::Type<SourceType> {
 /// a bare name or a parenthesised one; a member read copies the property and
 /// leaves the base mutable, so it stays adjacent.
 fn Movable(E:&Expression) -> bool {
-
 	match E {
 		Expression::StringLiteral(_)
-
 		| Expression::NumericLiteral(_)
-
 		| Expression::BooleanLiteral(_)
-
 		| Expression::NullLiteral(_)
-
 		| Expression::BigIntLiteral(_)
-
 		| Expression::RegExpLiteral(_)
-
 		| Expression::Identifier(_) => true,
 
 		Expression::TemplateLiteral(Template) => {
@@ -1098,7 +1052,6 @@ fn Movable(E:&Expression) -> bool {
 /// The effectful spans and identifier references of the whole program, scanned
 /// once per pass.
 struct Scan {
-
 	/// Spans of effectful expressions.
 	Effects:Vec<Span>,
 
@@ -1107,27 +1060,18 @@ struct Scan {
 }
 
 impl<'a> Visit<'a> for Scan {
-
 	fn enter_node(&mut self, Kind:AstKind<'a>) {
 		match Kind {
 			AstKind::CallExpression(_)
-
 			| AstKind::NewExpression(_)
-
 			| AstKind::TaggedTemplateExpression(_)
-
 			| AstKind::AssignmentExpression(_)
-
 			| AstKind::UpdateExpression(_)
-
 			| AstKind::AwaitExpression(_)
-
 			| AstKind::YieldExpression(_)
-
 			| AstKind::ImportExpression(_) => self.Effects.push(Kind.span()),
 
 			AstKind::UnaryExpression(Unary)
-
 				if matches!(Unary.operator, UnaryOperator::Delete) =>
 			{
 				self.Effects.push(Kind.span());
@@ -1145,7 +1089,6 @@ impl<'a> Visit<'a> for Scan {
 /// The spans of the statement list a container holds, or `None` for a
 /// container kind this walker does not index.
 fn Statements(Kind:&AstKind<'_>) -> Option<Vec<Span>> {
-
 	match Kind {
 		AstKind::BlockStatement(Block) => {
 			Some(Block.body.iter().map(|Each| Each.span()).collect())
@@ -1175,7 +1118,6 @@ fn EnclosingStatement(
 
 	Container:NodeId,
 ) -> Option<Span> {
-
 	for Anc in Nodes.ancestors(ID) {
 		match Nodes.parent_id(Anc.id()) == Container {
 			true => return Some(Anc.span()),
@@ -1189,7 +1131,6 @@ fn EnclosingStatement(
 
 /// The identifier names an expression reads.
 fn FreeNames(E:&Expression) -> Vec<String> {
-
 	struct Collector {
 		/// Names seen so far, in visit order.
 		Names:Vec<String>,
@@ -1216,10 +1157,8 @@ fn FreeNames(E:&Expression) -> Vec<String> {
 
 /// Whether the initialiser is one of the shapes the port inlines.
 fn Safe(E:&Expression) -> bool {
-
 	matches!(
 		E,
-
 		Expression::StringLiteral(_)
 			| Expression::NumericLiteral(_)
 			| Expression::BooleanLiteral(_)
@@ -1259,20 +1198,13 @@ fn Safe(E:&Expression) -> bool {
 /// Whether the initialiser is a literal, a name or a member read of one: it
 /// can move past other statements without reordering an effect.
 fn Pure(E:&Expression) -> bool {
-
 	match E {
 		Expression::StringLiteral(_)
-
 		| Expression::NumericLiteral(_)
-
 		| Expression::BooleanLiteral(_)
-
 		| Expression::NullLiteral(_)
-
 		| Expression::BigIntLiteral(_)
-
 		| Expression::RegExpLiteral(_)
-
 		| Expression::Identifier(_) => true,
 
 		Expression::TemplateLiteral(Template) => {
@@ -1299,18 +1231,12 @@ fn Stable(
 
 	DeclEnd:u32,
 ) -> bool {
-
 	match E {
 		Expression::StringLiteral(_)
-
 		| Expression::NumericLiteral(_)
-
 		| Expression::BooleanLiteral(_)
-
 		| Expression::NullLiteral(_)
-
 		| Expression::BigIntLiteral(_)
-
 		| Expression::RegExpLiteral(_) => true,
 
 		Expression::TemplateLiteral(Template) => {
@@ -1320,7 +1246,6 @@ fn Stable(
 		Expression::Identifier(_) => {
 			Free.iter().all(|Name| {
 				Hazards.Bindings.iter().filter(|(Each, _)| Each == Name).count()
-
 					== 1
 					&& !Hazards.Writes.iter().any(|(Each, Span)| {
 						Each == Name && Span.start > DeclEnd
@@ -1336,14 +1261,12 @@ fn Stable(
 		// change either: moving the read into the loop or closure is safe.
 		_ => {
 			Pure(E)
-
 				&& Free.iter().all(|Name| {
 					Hazards
 						.Bindings
 						.iter()
 						.filter(|(Each, _)| Each == Name)
 						.count()
-
 						== 1
 						&& !Hazards.Refs.iter().any(|(Each, Span)| {
 							Each == Name && Span.start > DeclEnd
@@ -1356,7 +1279,6 @@ fn Stable(
 /// The names a pass may not move a read past: every rebinding of a symbol and
 /// every binding declaration that could shadow a free name of an initialiser.
 struct Hazards {
-
 	/// Assignment and update targets of every symbol, by name and span.
 	Writes:Vec<(String, Span)>,
 
@@ -1369,7 +1291,6 @@ struct Hazards {
 
 /// Collect every write target and every binding declaration in the program.
 fn CollectHazards(Semantic:&oxc_semantic::Semantic<'_>) -> Hazards {
-
 	let Scoping = Semantic.scoping();
 
 	let Nodes = Semantic.nodes();
@@ -1385,7 +1306,6 @@ fn CollectHazards(Semantic:&oxc_semantic::Semantic<'_>) -> Hazards {
 
 		Bindings.push((
 			Name.clone(),
-
 			Nodes.get_node(Scoping.symbol_declaration(SymbolId)).span(),
 		));
 
@@ -1434,12 +1354,10 @@ fn NeedsParens(
 
 	E:&Expression,
 ) -> bool {
-
 	let Parent = Nodes.parent_kind(RefNodeID);
 
 	let Tight = matches!(
 		Parent,
-
 		AstKind::BinaryExpression(_)
 			| AstKind::LogicalExpression(_)
 			| AstKind::ConditionalExpression(_)
@@ -1467,9 +1385,7 @@ fn NeedsParens(
 
 	match E {
 		Expression::ArrowFunctionExpression(_)
-
 		| Expression::FunctionExpression(_)
-
 		| Expression::ClassExpression(_) => {
 			Tight || Callee || matches!(Parent, AstKind::ExpressionStatement(_))
 		},
@@ -1478,7 +1394,6 @@ fn NeedsParens(
 			Tight
 				|| matches!(
 					Parent,
-
 					AstKind::ExpressionStatement(_)
 						| AstKind::ArrowFunctionExpression(_)
 				)
@@ -1487,15 +1402,10 @@ fn NeedsParens(
 		Expression::SequenceExpression(_) => true,
 
 		Expression::BinaryExpression(_)
-
 		| Expression::LogicalExpression(_)
-
 		| Expression::ConditionalExpression(_)
-
 		| Expression::AssignmentExpression(_)
-
 		| Expression::AwaitExpression(_)
-
 		| Expression::YieldExpression(_) => Tight || Callee,
 
 		_ => false,
@@ -1504,19 +1414,16 @@ fn NeedsParens(
 
 /// The node counter behind the size ceiling.
 struct Counter {
-
 	Nodes:usize,
 }
 
 impl<'a> Visit<'a> for Counter {
-
 	fn enter_node(&mut self, _Kind:AstKind<'a>) { self.Nodes += 1; }
 }
 
 /// The byte range of the contiguous comment lines directly above `Start`,
 /// when the line directly above is a comment; `None` otherwise.
 fn Leading(Source:&str, Start:usize) -> Option<(usize, usize)> {
-
 	let Head = Source.get(..Start)?;
 
 	let LineStart = Head.rfind('\n').map(|Index| Index + 1).unwrap_or(0);
@@ -1547,13 +1454,9 @@ fn Leading(Source:&str, Start:usize) -> Option<(usize, usize)> {
 		}
 
 		match Trimmed.starts_with("//")
-
 			|| Trimmed.starts_with("/*")
-
 			|| Trimmed.starts_with('*')
-
 			|| Trimmed.ends_with("*/")
-
 		{
 			true => {
 				Found = true;
@@ -1579,10 +1482,8 @@ fn Leading(Source:&str, Start:usize) -> Option<(usize, usize)> {
 /// rewrites it into invalid syntax (`export { 1 }`). A read inside an
 /// exported declaration's initialiser (`export const Y = X`) is ordinary.
 fn Exported(Nodes:&AstNodes, ID:NodeId) -> bool {
-
 	matches!(
 		Nodes.parent_kind(ID),
-
 		AstKind::ExportSpecifier(_) | AstKind::ExportDefaultDeclaration(_)
 	)
 }
@@ -1590,7 +1491,6 @@ fn Exported(Nodes:&AstNodes, ID:NodeId) -> bool {
 /// Whether the read sits inside a loop or a closure below the declaration's
 /// block.
 fn Escapes<'a>(Nodes:&AstNodes<'a>, Start:NodeId, Stop:NodeId) -> bool {
-
 	for Node in Nodes.ancestors(Start) {
 		match Node.id() == Stop {
 			true => return false,
@@ -1600,17 +1500,11 @@ fn Escapes<'a>(Nodes:&AstNodes<'a>, Start:NodeId, Stop:NodeId) -> bool {
 
 		match Node.kind() {
 			AstKind::ArrowFunctionExpression(_)
-
 			| AstKind::Function(_)
-
 			| AstKind::ForStatement(_)
-
 			| AstKind::ForInStatement(_)
-
 			| AstKind::ForOfStatement(_)
-
 			| AstKind::WhileStatement(_)
-
 			| AstKind::DoWhileStatement(_) => return true,
 
 			_ => {},
@@ -1623,7 +1517,6 @@ fn Escapes<'a>(Nodes:&AstNodes<'a>, Start:NodeId, Stop:NodeId) -> bool {
 /// The byte range to delete for a statement: the whole line when only
 /// whitespace surrounds it, otherwise the statement alone.
 fn LineRange(Source:&str, Span:Span) -> (usize, usize) {
-
 	let Bytes = Source.as_bytes();
 
 	let Start = Span.start as usize;
@@ -1643,7 +1536,6 @@ fn LineRange(Source:&str, Span:Span) -> (usize, usize) {
 	}
 
 	let Alone = Source.get(LineStart..Start).unwrap_or("").trim().is_empty()
-
 		&& Source.get(End..LineEnd).unwrap_or("").trim().is_empty();
 
 	match Alone {
@@ -1658,9 +1550,7 @@ fn LineRange(Source:&str, Span:Span) -> (usize, usize) {
 			let mut Next = After;
 
 			while Next < Bytes.len()
-
 				&& (Bytes[Next] == b' ' || Bytes[Next] == b'\t')
-
 			{
 				Next += 1;
 			}
@@ -1681,7 +1571,6 @@ fn LineRange(Source:&str, Span:Span) -> (usize, usize) {
 /// The byte range of one declarator inside a multi-declarator statement,
 /// including its separator comma.
 fn DeclaratorRange(Source:&str, Span:Span) -> Option<(usize, usize)> {
-
 	let Bytes = Source.as_bytes();
 
 	let Start = Span.start as usize;
@@ -1691,7 +1580,6 @@ fn DeclaratorRange(Source:&str, Span:Span) -> Option<(usize, usize)> {
 	let mut After = End;
 
 	while After < Bytes.len() && (Bytes[After] == b' ' || Bytes[After] == b'\t')
-
 	{
 		After += 1;
 	}
@@ -1701,9 +1589,7 @@ fn DeclaratorRange(Source:&str, Span:Span) -> Option<(usize, usize)> {
 			After += 1;
 
 			while After < Bytes.len()
-
 				&& (Bytes[After] == b' ' || Bytes[After] == b'\t')
-
 			{
 				After += 1;
 			}
@@ -1718,7 +1604,6 @@ fn DeclaratorRange(Source:&str, Span:Span) -> Option<(usize, usize)> {
 
 	while Before > 0
 		&& (Bytes[Before - 1] == b' ' || Bytes[Before - 1] == b'\t')
-
 	{
 		Before -= 1;
 	}
@@ -1736,7 +1621,6 @@ fn Apply(
 
 	Edits:Vec<(usize, usize, String)>,
 ) -> Result<String, String> {
-
 	let mut Sorted = Edits;
 
 	Sorted.sort_by_key(|Each| Each.0);
@@ -1752,9 +1636,7 @@ mod Tests {
 	fn Run(Source:&str) -> Option<String> {
 		crate::TypeScript::Fn(
 			Source,
-
 			"Test.ts",
-
 			&crate::Options::Struct::Default(),
 		)
 		.expect("transform")
@@ -1771,7 +1653,6 @@ mod Tests {
 	console.log("done in " + (performance.now() - _t0));
 }"#)
 			.is_none(),
-
 			"impure read after another statement"
 		);
 	}
@@ -1798,7 +1679,6 @@ mod Tests {
 	g(A, X);
 }"#)
 			.is_none(),
-
 			"A is read before X"
 		);
 	}
@@ -1813,7 +1693,6 @@ mod Tests {
 	use(X);
 }"#)
 			.is_none(),
-
 			"member read must stay adjacent"
 		);
 	}
@@ -1828,7 +1707,6 @@ mod Tests {
 	use(X);
 }"#)
 			.is_none(),
-
 			"template with expression is impure"
 		);
 	}
@@ -1848,7 +1726,6 @@ mod Tests {
 	fn ExportedSpecifierKept() {
 		assert!(
 			Run("var X = 1; export { X };\n").is_none(),
-
 			"export specifier read must not inline"
 		);
 	}
@@ -1858,7 +1735,6 @@ mod Tests {
 	fn ExportedAliasKept() {
 		assert!(
 			Run("const X = 1; export { X as default };\n").is_none(),
-
 			"export alias read must not inline"
 		);
 	}
@@ -1868,7 +1744,6 @@ mod Tests {
 	fn ExportedDefaultKept() {
 		assert!(
 			Run("const X = 1; export default X;\n").is_none(),
-
 			"default export read must not inline"
 		);
 	}
@@ -1910,7 +1785,6 @@ mod Tests {
 				"function F(): number {\n	return this.X;\n}\nconst Out = F();\n"
 			)
 			.is_none(),
-
 			"this body must not inline"
 		);
 	}
@@ -1921,7 +1795,6 @@ mod Tests {
 		assert!(
 			Run("function F(): number {\n	return F();\n}\nconst Out = F();\n")
 				.is_none(),
-
 			"recursive call must not inline"
 		);
 	}
@@ -1934,7 +1807,6 @@ mod Tests {
 				"export function F(): number {\n	return 1;\n}\nconst Out = F();\n"
 			)
 			.is_none(),
-
 			"exported function must not inline"
 		);
 	}
@@ -1973,9 +1845,7 @@ mod Tests {
 	fn JSXInlined() {
 		let Out = crate::TypeScript::Fn(
 			"const Element = <div />;\nexport const View = Element;\n",
-
 			"Test.tsx",
-
 			&crate::Options::Struct::Default(),
 		)
 		.expect("transform")
@@ -1992,7 +1862,6 @@ mod Tests {
 		assert!(
 			Run("let A = 1;\nconst X = A;\nA = 2;\nexport const Y = X;\n")
 				.is_none(),
-
 			"rebound free name must not inline"
 		);
 	}
@@ -2006,7 +1875,6 @@ mod Tests {
 				"const A = 1;\nconst X = A;\nuse(A);\n{\n	const A = 2;\n	use(X);\n}\n"
 			)
 			.is_none(),
-
 			"shadowed free name must not inline"
 		);
 	}
@@ -2069,7 +1937,6 @@ mod Tests {
 	fn DeclarationCommentKept() {
 		assert!(
 			Run("const X /* note */ = 5;\nexport const Y = X;\n").is_none(),
-
 			"declaration comment must not inline"
 		);
 	}
@@ -2100,7 +1967,6 @@ mod Tests {
 				"function F(): number {\n	return 1;\n}\nexport const N = F.name;\n"
 			)
 			.is_none(),
-
 			"function name read must not inline"
 		);
 	}
@@ -2114,7 +1980,6 @@ mod Tests {
 				"function F(): number {\n	return 1;\n}\nexport const X = new F();\n"
 			)
 			.is_none(),
-
 			"new target must not inline"
 		);
 	}
@@ -2125,7 +1990,6 @@ mod Tests {
 		assert!(
 			Run("function F(): number {\n	return 1;\n}\nexport { F };\n")
 				.is_none(),
-
 			"exported name must not inline"
 		);
 	}
@@ -2148,9 +2012,7 @@ mod Tests {
 		assert_eq!(
 			crate::TypeScript::Fn(
 				"// why\nconst X = 5;\nexport const Y = X;\n",
-
 				"Test.ts",
-
 				&crate::Options::Struct {
 					InlineComments:true,
 
@@ -2160,7 +2022,6 @@ mod Tests {
 			.expect("transform")
 			.0
 			.expect("inlined"),
-
 			"// why\nexport const Y = 5;\n"
 		);
 	}
@@ -2170,7 +2031,6 @@ mod Tests {
 	fn LeadingCommentKept() {
 		assert!(
 			Run("// why\nconst X = 5;\nexport const Y = X;\n").is_none(),
-
 			"leading comment must not inline"
 		);
 	}

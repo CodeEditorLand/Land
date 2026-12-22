@@ -103,7 +103,6 @@ pub fn Attached(
 
 	Phase:&str,
 ) -> Result<Vec<Type>, String> {
-
 	let mut Out:Vec<Type> = Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Table == Table && Each.Phase == Phase)
@@ -131,7 +130,6 @@ pub fn Dispatch(
 
 	Phase:&str,
 ) -> Result<Vec<(String, String)>, String> {
-
 	let At = Depth.with(|Each| Each.get());
 
 	if At >= Limit {

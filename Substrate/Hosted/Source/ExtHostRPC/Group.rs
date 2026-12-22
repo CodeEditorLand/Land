@@ -20,7 +20,6 @@ use bbtree::unsync::{BBTreeMap, BBTreeSet};
 pub fn Fn<'a, I>(Surfaces:I) -> BBTreeMap<String, Vec<String>>
 where
 	I: IntoIterator<Item = &'a str>, {
-
 	let mut Out:BBTreeMap<String, BBTreeSet<String>> = BBTreeMap::new();
 
 	for Surface in Surfaces {

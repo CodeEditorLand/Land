@@ -12,6 +12,5 @@
 
 /// Renders a conditional expression `Condition ? Then : Else`.
 pub fn Fn(Condition:&str, Then:&str, Else:&str) -> String {
-
 	format!("{Condition} ? {Then} : {Else}")
 }

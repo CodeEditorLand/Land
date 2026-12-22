@@ -74,14 +74,11 @@ const Expected_Declarations:&[&str] =
 /// The Land root: the first ancestor of `CARGO_MANIFEST_DIR` holding
 /// `.env.Land` or `.env.Land.Sample`, falling back to `../..`.
 fn Land_Root() -> PathBuf {
-
 	let Manifest = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
 
 	for Base in Manifest.ancestors() {
 		if Base.join(".env.Land").is_file()
-
 			|| Base.join(".env.Land.Sample").is_file()
-
 		{
 			return Base.to_path_buf();
 		}
@@ -96,7 +93,6 @@ fn Land_Root() -> PathBuf {
 /// Collect every product `.rs` file under `Dir`, skipping the excluded
 /// directories and every `Test/` directory or `Test*.rs` file.
 fn Product_Files(Dir:&Path, Out:&mut Vec<PathBuf>) {
-
 	let Ok(Entries) = std::fs::read_dir(Dir) else {
 		return;
 	};
@@ -126,7 +122,6 @@ fn Product_Files(Dir:&Path, Out:&mut Vec<PathBuf>) {
 
 /// All product source files under the Land root.
 fn All_Product_Files() -> (PathBuf, Vec<PathBuf>) {
-
 	let Root = Land_Root();
 
 	let mut Files = Vec::new();
@@ -142,7 +137,6 @@ fn All_Product_Files() -> (PathBuf, Vec<PathBuf>) {
 /// intact enough to find comment markers. Doc comments (`///`, `//!`) are
 /// comments too, so examples in docs do not trip the gate.
 fn Strip_Comment(Line:&str) -> &str {
-
 	let Bytes = Line.as_bytes();
 
 	let mut Index = 0;
@@ -188,13 +182,11 @@ fn Strip_Comment(Line:&str) -> &str {
 
 /// Relative path from the Land root, using `/` separators for stable checks.
 fn Relative(Root:&Path, Path:&Path) -> String {
-
 	Path.strip_prefix(Root).unwrap_or(Path).to_string_lossy().replace('\\', "/")
 }
 
 /// The quoted value following `Marker` in `Text`.
 fn Quoted_After(Text:&str, Marker:&str) -> Option<String> {
-
 	let Start = Text.find(Marker)? + Marker.len();
 
 	let Rest = &Text[Start..];
@@ -206,7 +198,6 @@ fn Quoted_After(Text:&str, Marker:&str) -> Option<String> {
 
 /// The `(ID, Feature)` pairs declared in `Capability.rs`.
 fn Declarations(Text:&str) -> Vec<(String, String)> {
-
 	let mut Out = Vec::new();
 
 	let mut Pending:Option<String> = None;
@@ -228,7 +219,6 @@ fn Declarations(Text:&str) -> Vec<(String, String)> {
 					Some(Value)
 				} else if let Some(Value) =
 					Quoted_After(Rest, "Capability_Feature(\"")
-
 				{
 					Some(Cfg::Capability_Feature(&Value))
 				} else {
@@ -249,7 +239,6 @@ fn Declarations(Text:&str) -> Vec<(String, String)> {
 /// Every `(file, capability, line)` named by a `Rail::when/unless`
 /// attribute in the product source.
 fn Rail_Paths(Root:&Path, Files:&[PathBuf]) -> Vec<(String, String, usize)> {
-
 	let mut Out = Vec::new();
 
 	for Path in Files {
@@ -276,9 +265,7 @@ fn Rail_Paths(Root:&Path, Files:&[PathBuf]) -> Vec<(String, String, usize)> {
 
 					Out.push((
 						Rel.clone(),
-
 						After[..End].to_string(),
-
 						Index + 1,
 					));
 
@@ -293,7 +280,6 @@ fn Rail_Paths(Root:&Path, Files:&[PathBuf]) -> Vec<(String, String, usize)> {
 
 #[test]
 fn no_raw_land_cap_cfg_attributes() {
-
 	let (Root, Files) = All_Product_Files();
 
 	let mut Bad:Vec<String> = Vec::new();
@@ -320,7 +306,6 @@ fn no_raw_land_cap_cfg_attributes() {
 
 				Bad.push(format!(
 					"{Rel}:{Line}: {}",
-
 					Attribute.replace('\n', " ")
 				));
 			}
@@ -329,7 +314,6 @@ fn no_raw_land_cap_cfg_attributes() {
 
 	assert!(
 		Bad.is_empty(),
-
 		"raw #[cfg(...land_cap_...)] attribute sites in product source: \
 		 {Bad:#?}"
 	);
@@ -337,7 +321,6 @@ fn no_raw_land_cap_cfg_attributes() {
 
 #[test]
 fn no_land_cap_string_literals_outside_owner_crates() {
-
 	let (Root, Files) = All_Product_Files();
 
 	let mut Bad:Vec<String> = Vec::new();
@@ -346,9 +329,7 @@ fn no_land_cap_string_literals_outside_owner_crates() {
 		let Rel = Relative(&Root, Path);
 
 		if Rel.starts_with("Substrate/Compositional/")
-
 			|| Rel.starts_with("Substrate/Rail/")
-
 		{
 			continue;
 		}
@@ -366,7 +347,6 @@ fn no_land_cap_string_literals_outside_owner_crates() {
 
 	assert!(
 		Bad.is_empty(),
-
 		"`land_cap_` appears in code outside Substrate/Compositional and \
 		 Substrate/Rail: {Bad:#?}"
 	);
@@ -374,7 +354,6 @@ fn no_land_cap_string_literals_outside_owner_crates() {
 
 #[test]
 fn land_rail_capabilities_match_declarations() {
-
 	let (Root, Files) = All_Product_Files();
 
 	let Declarations_Text =
@@ -393,7 +372,6 @@ fn land_rail_capabilities_match_declarations() {
 
 	assert!(
 		Mut_Missing.is_empty(),
-
 		"{Declarations_Path} is missing capability declaration(s): \
 		 {Mut_Missing:?}"
 	);
@@ -402,7 +380,6 @@ fn land_rail_capabilities_match_declarations() {
 
 	for (File, Name, Line) in Rail_Paths(&Root, &Files) {
 		let Some((_, Feature)) = Declared.iter().find(|(ID, _)| ID == &Name)
-
 		else {
 			Bad.push(format!(
 				"{File}:{Line}: Capability/{Name} is not declared in \
@@ -426,7 +403,6 @@ fn land_rail_capabilities_match_declarations() {
 
 	assert!(
 		Bad.is_empty(),
-
 		"Rail capability paths do not match the declarations: {Bad:#?}"
 	);
 }

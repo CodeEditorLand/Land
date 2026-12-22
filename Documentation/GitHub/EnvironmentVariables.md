@@ -323,22 +323,22 @@ The following variables are consumed elsewhere in the codebase. Each is listed
 with its verified source so every variable referenced by other documents is
 defined here.
 
-| Variable                  | Verified Source                                        | Purpose                                                                           | Default                     |
-| ------------------------- | ------------------------------------------------------ | --------------------------------------------------------------------------------- | --------------------------- |
-| `MOUNTAIN_GRPC_PORT`      | `Element/Cocoon/Source/Service/Effect/Bootstrap.ts`    | `gRPC` port used by `Cocoon` to reach `Mountain`                                  | `50051`                     |
-| `COCOON_GRPC_PORT`        | `Element/Cocoon/Source/Service/Effect/Bootstrap.ts`    | `gRPC` port used by `Cocoon` for its own service                                  | `50052`                     |
-| `DebugServerPortMountain` | `Element/Mountain/Source/Binary/Debug/WebkitServer.rs` | Port for the `Mountain` `HTTP` debug server                                       | `9933`                      |
-| `DebugServerPort`         | `Element/Mountain/Source/Binary/Debug/WebkitServer.rs` | Alternate name for the `Mountain` `HTTP` debug server port                        | `9933`                      |
-| `DebugServerPortCocoon`   | `Element/Mountain/Source/Binary/Debug/WebkitServer.rs` | Port for the `Cocoon` `HTTP` debug server                                         | `9934`                      |
-| `HotReload`               | `Maintain Run`                                         | Enable hot reload in dev mode                                                     | _(unset)_                   |
-| `Watch`                   | `Maintain Run`                                         | Enable file-change-triggered rebuilds                                             | _(unset)_                   |
-| `LiveReloadPort`          | `Maintain Run`                                         | Live-reload server port                                                           | `3001`                      |
-| `Land_Env_File`           | `Maintain Script Environment`                          | Override the `.env` file loaded by the cascade                                    | _(unset)_                   |
-| `Pipe`                    | `Maintain Script Environment`                          | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
-| `Emit`                    | `Maintain Script Environment`                          | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
-| `NODE_VERSION`            | `Maintain Build`                                       | `Node.js` version exported by every release profile                               | `22`                        |
-| `NODE_OPTIONS`            | `Maintain Build`                                       | V8 heap-size option exported by every release profile                             | `--max-old-space-size=8192` |
-| `RUST_LOG`                | `Maintain Build`                                       | `Rust` log level; `info` for `production`, `warn` for `release` and `web-browser` | `info` / `warn`             |
+| Variable                  | Verified Source                                                      | Purpose                                                                           | Default                     |
+| ------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------- |
+| `MOUNTAIN_GRPC_PORT`      | `Element/Cocoon/Source/Protocol/Relay.ts`                            | `gRPC` port used by `Cocoon` to reach `Mountain`                                  | `50051`                     |
+| `COCOON_GRPC_PORT`        | `Element/Cocoon/Source/Protocol/Server.ts`                           | `gRPC` port used by `Cocoon` for its own service                                  | `50052`                     |
+| `DebugServerPortMountain` | `Element/Mountain/Configuration/Source/Binary/Debug/WebKitServer.rs` | Port for the `Mountain` `HTTP` debug server                                       | `9933`                      |
+| `DebugServerPort`         | `Element/Mountain/Configuration/Source/Binary/Debug/WebKitServer.rs` | Alternate name for the `Mountain` `HTTP` debug server port                        | `9933`                      |
+| `DebugServerPortCocoon`   | `Element/Mountain/Configuration/Source/Binary/Debug/WebKitServer.rs` | Port for the `Cocoon` `HTTP` debug server                                         | `9934`                      |
+| `HotReload`               | `Maintain Run`                                                       | Enable hot reload in dev mode                                                     | _(unset)_                   |
+| `Watch`                   | `Maintain Run`                                                       | Enable file-change-triggered rebuilds                                             | _(unset)_                   |
+| `LiveReloadPort`          | `Maintain Run`                                                       | Live-reload server port                                                           | `3001`                      |
+| `Land_Env_File`           | `Maintain Script Environment`                                        | Override the `.env` file loaded by the cascade                                    | _(unset)_                   |
+| `Pipe`                    | `Maintain Script Environment`                                        | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
+| `Emit`                    | `Maintain Script Environment`                                        | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
+| `NODE_VERSION`            | `Maintain Build`                                                     | `Node.js` version exported by every release profile                               | `22`                        |
+| `NODE_OPTIONS`            | `Maintain Build`                                                     | V8 heap-size option exported by every release profile                             | `--max-old-space-size=8192` |
+| `RUST_LOG`                | `Maintain Build`                                                     | `Rust` log level; `info` for `production`, `warn` for `release` and `web-browser` | `info` / `warn`             |
 
 Shim variables from `.env.Land.Shim`:
 
@@ -414,6 +414,32 @@ Node and telemetry keys verified in their domain files:
 `MOUNTAIN_GRPC_PORT` and `COCOON_GRPC_PORT` are read directly by `Cocoon` and
 are distinct from the build-time `NetworkMountainPort` and `NetworkCocoonPort`
 values listed in section 4.1.
+
+### 4.10 Cocoon runtime variables 🦋
+
+These are process-environment values `Cocoon` reads at runtime (not `.env`
+build keys). Mountain writes `LAND_INIT_DATA_FILE` into the spawned sidecar's
+environment; the rest are read directly by `Element/Cocoon/Source/`.
+
+| Variable                    | Verified Source                                                                                                                                          | Purpose                                                                                                                            | Default                        |
+| --------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `LAND_INIT_DATA_FILE`       | `Element/Cocoon/Source/Protocol/InitData.ts`; `Element/Mountain/Configuration/Source/ProcessManagement/CocoonManagement/LaunchAndManageCocoonSideCar.rs` | Path to the `CocoonInitData.json` Mountain writes (workspace folders, extensions, configuration); overrides synthesized `InitData` | _(unset: synthesize)_          |
+| `LAND_VSCODE_OUT`           | `Element/Cocoon/Source/Protocol/Rest.ts`                                                                                                                 | Root of the compiled `VS Code` tree containing `extensionHostProcess.js`                                                           | Rest output candidate          |
+| `LAND_EXTENSION_DIRS`       | `Element/Cocoon/Source/Protocol/InitData.ts`                                                                                                             | Comma-separated extension roots to scan                                                                                            | Rest `extensions/` directory   |
+| `LAND_STORAGE_HOME`         | `Element/Cocoon/Source/Protocol/InitData.ts`                                                                                                             | Storage root for `globalStorage` / `workspaceStorage`                                                                              | temp directory                 |
+| `LAND_LOGS_DIR`             | `Element/Cocoon/Source/Protocol/InitData.ts`                                                                                                             | Log directory for the extension host                                                                                               | temp directory                 |
+| `LAND_ACTIVATE_EVENT`       | `Element/Cocoon/Source/Protocol/Drive.ts`                                                                                                                | Activation event passed to `$activateByEvent`                                                                                      | `*`                            |
+| `LAND_DRIVE_DELAY_MS`       | `Element/Cocoon/Source/Protocol/Drive.ts`                                                                                                                | Delay before `Drive` activates the extension host                                                                                  | `300`                          |
+| `LAND_EXTENSION_DELTA_FILE` | `Element/Cocoon/Source/Protocol/Drive.ts`                                                                                                                | JSON snapshot applied as a `$deltaExtensions` delta after activation                                                               | _(unset)_                      |
+| `LAND_MOUNTAIN_GRPC`        | `Element/Cocoon/Source/Protocol/Relay.ts`                                                                                                                | Full `host:port` (or URL) of Mountain's Vine gRPC server for `Relay` calls                                                         | _(unset: use host/port below)_ |
+| `MOUNTAIN_GRPC_HOST`        | `Element/Cocoon/Source/Protocol/Relay.ts`                                                                                                                | Host of Mountain's Vine gRPC server                                                                                                | `127.0.0.1`                    |
+| `VINE_AUTH_TOKEN`           | `Element/Cocoon/Source/Protocol/Relay.ts`, `Protocol/Server.ts`                                                                                          | Shared token sent as `x-vine-auth-token` metadata / checked on Cocoon's server                                                     | _(required by policy)_         |
+| `MOUNTAIN_ENABLE_TLS`       | `Element/Cocoon/Source/Configuration/Route.ts`                                                                                                           | Enable TLS for `Relay` when the route policy requires it                                                                           | disabled                       |
+| `MOUNTAIN_TLS_CA`           | `Element/Cocoon/Source/Protocol/Relay.ts`                                                                                                                | CA certificate path for `Relay` TLS                                                                                                | _(unset)_                      |
+| `LAND_SHIM_EXIT_AFTER_MS`   | `Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts`                                                                                          | Auto-exit timer for smoke runs                                                                                                     | _(unset)_                      |
+
+`Element/Cocoon/README.md` § Runtime Environment lists the same Cocoon values
+with their defaults.
 
 ---
 

@@ -216,9 +216,11 @@ fn a_wrong_variant_does_not_satisfy_a_need() {
 
 	// A consumer that asked for Server must not be satisfied by a Static
 	// tree: a variant build must not consume another variant's tree.
-	let Readiness =
-		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
-			.expect("polls");
+	let Readiness = LibraryStore::Poll::Fn(
+		&Fixture.Store(),
+		&[Need("Rest", "Tree", "Server")],
+	)
+	.expect("polls");
 
 	assert!(
 		!Readiness.Ready,
@@ -233,8 +235,9 @@ fn a_wrong_variant_does_not_satisfy_a_need() {
 
 	// The same artefact *does* satisfy an unconstrained need: an empty variant
 	// means "any", which is how one tree can serve every flavour.
-	let Loose = LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
-		.expect("polls");
+	let Loose =
+		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
+			.expect("polls");
 
 	assert!(Loose.Ready);
 }
@@ -306,9 +309,11 @@ fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
 	std::fs::write(Fixture.Root.join("tree").join("one.js"), "changed")
 		.expect("file");
 
-	let Readiness =
-		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
-			.expect("polls");
+	let Readiness = LibraryStore::Poll::Fn(
+		&Fixture.Store(),
+		&[Need("Rest", "Tree", "Server")],
+	)
+	.expect("polls");
 
 	assert!(
 		!Readiness.Ready,
@@ -334,9 +339,11 @@ fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
 	)
 	.expect("republishes");
 
-	let Again =
-		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
-			.expect("polls");
+	let Again = LibraryStore::Poll::Fn(
+		&Fixture.Store(),
+		&[Need("Rest", "Tree", "Server")],
+	)
+	.expect("polls");
 
 	assert!(Again.Ready, "republished bytes must satisfy the need: {Again:?}");
 }
@@ -482,7 +489,8 @@ fn snapshot_loads_every_table_in_one_open() {
 	)
 	.expect("publishes");
 
-	let Snapshot = LibraryStore::Snapshot::Load(&Fixture.Store()).expect("loads");
+	let Snapshot =
+		LibraryStore::Snapshot::Load(&Fixture.Store()).expect("loads");
 
 	assert_eq!(Snapshot.Artefacts.len(), 1);
 

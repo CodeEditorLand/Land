@@ -19,7 +19,6 @@ pub fn Capability_Name(Feature:&str) -> String { format!("land_cap_{Feature}") }
 /// The feature spelling of a capability name (`CommandRelay` ->
 /// `command_relay`).
 pub fn Capability_Feature(Name:&str) -> String {
-
 	let mut Out = String::with_capacity(Name.len() + 4);
 
 	for (Index, Character) in Name.chars().enumerate() {
@@ -37,27 +36,23 @@ pub fn Capability_Feature(Name:&str) -> String {
 
 /// The cfg flag of a capability name (`Window` -> `land_cap_window`).
 pub fn Capability_Flag(Name:&str) -> String {
-
 	Capability_Name(&Capability_Feature(Name))
 }
 
 /// The feature spelling of a cfg flag (`land_cap_window` -> `window`; any
 /// other flag is returned unchanged).
 pub fn Feature_From_Flag(Flag:&str) -> &str {
-
 	Flag.strip_prefix("land_cap_").unwrap_or(Flag)
 }
 
 /// A deterministic set of cfg names with optional values.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Cfg {
-
 	/// Names mapped to an optional value (`None` means the flag is set bare).
 	pub Flags:BBTreeMap<String, Option<String>>,
 }
 
 impl Cfg {
-
 	/// Build an empty cfg set.
 	pub fn New() -> Self { Self::default() }
 

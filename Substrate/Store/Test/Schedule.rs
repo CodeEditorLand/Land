@@ -84,7 +84,6 @@ fn due_returns_only_the_rows_at_or_before_now() {
 
 #[test]
 fn run_due_runs_a_once_reducer_and_removes_the_row() {
-
 	let At = Scratch("run");
 
 	Schedule::Write(&At, &[Row("Once", "2026-12-18T02:00:00Z", "Once")])
@@ -109,7 +108,6 @@ fn run_due_runs_a_once_reducer_and_removes_the_row() {
 
 #[test]
 fn an_interval_runs_and_advances_to_now_plus_seconds() {
-
 	let At = Scratch("every");
 
 	Schedule::Write(&At, &[Row("Every", "Every:60", "Every")])
@@ -131,7 +129,6 @@ fn an_interval_runs_and_advances_to_now_plus_seconds() {
 
 	assert_eq!(
 		Schedule::Due(&At, "2026-12-18T02:01:00Z").expect("due").len(),
-
 		1
 	);
 
@@ -140,7 +137,6 @@ fn an_interval_runs_and_advances_to_now_plus_seconds() {
 
 #[test]
 fn a_procedure_schedule_runs_outside_the_reducer_transaction() {
-
 	let At = Scratch("procedure");
 
 	let mut Proc = Row("Proc", "2026-12-18T02:00:00Z", "Once");
@@ -162,11 +158,11 @@ fn a_procedure_schedule_runs_outside_the_reducer_transaction() {
 
 #[test]
 fn a_procedure_refuses_to_run_inside_a_transaction() {
-
 	let At = Scratch("proc-txn");
 
 	LibraryStore::Family::Txn(&At, || {
-		let Err(Why) = LibraryStore::Procedure::Dispatch(&At, "Key::Collect") else {
+		let Err(Why) = LibraryStore::Procedure::Dispatch(&At, "Key::Collect")
+		else {
 			panic!("a procedure must not run inside a transaction");
 		};
 
@@ -181,7 +177,6 @@ fn a_procedure_refuses_to_run_inside_a_transaction() {
 
 #[test]
 fn a_bad_kind_is_refused() {
-
 	let At = Scratch("refuse");
 
 	let mut Bad = Row("Bad", "2026-12-18T02:00:00Z", "Once");

@@ -12,7 +12,6 @@
 
 /// Renders an inline object literal `{ A: 1, B: 2 }`.
 pub fn Fn(Members:&[String]) -> String {
-
 	if Members.is_empty() {
 		"{}".to_string()
 	} else {

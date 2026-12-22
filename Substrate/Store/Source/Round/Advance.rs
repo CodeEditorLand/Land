@@ -24,7 +24,6 @@
 /// is true when the state hash equals the previous round's (the fixed point
 /// was reached).
 pub fn Fn(Store:&std::path::Path) -> Result<crate::Round::Type, String> {
-
 	let Existing = crate::Round::Read(Store)?;
 
 	let Previous = Existing.last().cloned();

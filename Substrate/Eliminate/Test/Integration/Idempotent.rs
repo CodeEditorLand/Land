@@ -19,12 +19,10 @@ use Eliminate::{Options, Transform};
 /// Assert the transform is idempotent and its first-pass output compiles.
 #[test]
 fn Idempotent() {
-
 	let ResolvedOptions = Options::Struct::Default();
 
 	let First = Transform::Preserve::Fn(
 		r#"fn f() -> i32 { let X = 5i32; X }"#,
-
 		&ResolvedOptions,
 	)
 	.unwrap()
@@ -32,9 +30,7 @@ fn Idempotent() {
 
 	assert!(
 		Transform::Preserve::Fn(&First, &ResolvedOptions).unwrap().is_none(),
-
 		"second pass must be a no-op:\n{}",
-
 		First
 	);
 

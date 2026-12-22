@@ -131,13 +131,11 @@ Family! {
 
 /// The canonical id of one projection: `Template/Selection`.
 pub fn Id_Of(Template:&str, Selection:&str) -> String {
-
 	format!("{Template}/{Selection}")
 }
 
 /// SHA-256 over the projection's identity, rails, output and status.
 pub fn Digest_For(Each:&Type) -> String {
-
 	let mut Rails = Each.Rails.clone();
 
 	Rails.sort();
@@ -146,17 +144,11 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	Operational::Seal::Digest(&[
 		&Each.ID,
-
 		&Each.Template,
-
 		&Each.Selection,
-
 		&Rails,
-
 		&Each.Output_Digest,
-
 		&Each.Output_Kind,
-
 		&Each.Status,
 	])
 }
@@ -164,7 +156,6 @@ pub fn Digest_For(Each:&Type) -> String {
 /// The stored projection of the boot `Advance` template for the desktop
 /// selection: the rails are on, the output is a token.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let mut Row = Type {
 		Digest:String::new(),
 
@@ -176,9 +167,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		Rails:vec![
 			String::from("Rail/Capability.TauriIPC=On"),
-
 			String::from("Rail/Feature.Telemetry.Marks=On"),
-
 			String::from("Rail/Policy.Catch=On"),
 		],
 

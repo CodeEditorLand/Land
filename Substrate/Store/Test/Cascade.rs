@@ -48,7 +48,11 @@ mod Support;
 #[path = "Cascade/Run.rs"]
 mod Run;
 
-fn Reducer_Row(ID:&str, Kind:&str, Writes:&[&str]) -> LibraryStore::Reducer::Type {
+fn Reducer_Row(
+	ID:&str,
+	Kind:&str,
+	Writes:&[&str],
+) -> LibraryStore::Reducer::Type {
 	LibraryStore::Reducer::Type {
 		Element:"Store".to_string(),
 
@@ -76,7 +80,6 @@ fn Seed(At:&std::path::Path) {
 }
 
 fn Edge(ID:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
-
 	Connection::Type {
 		From:From.to_string(),
 

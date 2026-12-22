@@ -161,7 +161,8 @@ fn Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One() {
 	assert_eq!(Swap.State, "Active");
 
 	assert!(
-		LibraryStore::Host::Substitution::Validate(Path::new(""), &Swap).is_ok(),
+		LibraryStore::Host::Substitution::Validate(Path::new(""), &Swap)
+			.is_ok(),
 		"the derived substitution validates"
 	);
 

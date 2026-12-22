@@ -20,7 +20,6 @@ use crate::{Model, Requirement};
 
 /// One requirement of the store, declared with its gate.
 pub struct Spec {
-
 	pub ID:&'static str,
 
 	pub Subject:&'static str,
@@ -35,7 +34,6 @@ pub struct Spec {
 /// The store's requirements, each gated by a real test or check.
 pub const All:&[Spec] = &[
 	Spec {
-
 		Expected:"Write then Read returns the rows",
 
 		Gate:"cargo test -p Store",
@@ -46,9 +44,7 @@ pub const All:&[Spec] = &[
 
 		Subject:"Substrate/Store::Service",
 	},
-
 	Spec {
-
 		Expected:"refusal names both majors",
 
 		Gate:"a_record_from_an_older_schema_is_refused",
@@ -59,9 +55,7 @@ pub const All:&[Spec] = &[
 
 		Subject:"Substrate/Store::Ask",
 	},
-
 	Spec {
-
 		Expected:"stale bytes are waiting with digest mismatch",
 
 		Gate:"a_tree_changed_after_publish_does_not_satisfy_a_need",
@@ -72,9 +66,7 @@ pub const All:&[Spec] = &[
 
 		Subject:"Substrate/Store::Poll",
 	},
-
 	Spec {
-
 		Expected:"another projection survives a write",
 
 		Gate:"service_metadata_is_keyed_by_projection",
@@ -85,9 +77,7 @@ pub const All:&[Spec] = &[
 
 		Subject:"Substrate/Store::Metadata",
 	},
-
 	Spec {
-
 		Expected:"Services, Claims, Artefacts in one open",
 
 		Gate:"snapshot_loads_every_table_in_one_open",
@@ -98,9 +88,7 @@ pub const All:&[Spec] = &[
 
 		Subject:"Substrate/Store::Snapshot",
 	},
-
 	Spec {
-
 		Expected:"addresses are repo-relative and inside Land",
 
 		Gate:"publishing_an_address_outside_the_land_root_is_refused",
@@ -111,9 +99,7 @@ pub const All:&[Spec] = &[
 
 		Subject:"Substrate/Store::Address",
 	},
-
 	Spec {
-
 		Expected:"Capability/<Id> rail exists; a Cfg subscription names its \
 		          flag; Reduce is pure and idempotent",
 
@@ -125,9 +111,7 @@ pub const All:&[Spec] = &[
 
 		Subject:"Substrate/Store::Rail",
 	},
-
 	Spec {
-
 		Expected:"Compiled capability absent from a composition => its \
 		          tokens, route ids and handler names are forbidden; \
 		          Scan_Binary names any hit",
@@ -140,9 +124,7 @@ pub const All:&[Spec] = &[
 
 		Subject:"Substrate/Store::Manifest",
 	},
-
 	Spec {
-
 		Expected:"command -> handler, owner and required capability (empty \
 		          when always present)",
 
@@ -154,9 +136,7 @@ pub const All:&[Spec] = &[
 
 		Subject:"Substrate/Store::Route",
 	},
-
 	Spec {
-
 		Expected:"every transition names a guard; Advance refuses an event \
 		          with no transition",
 
@@ -168,9 +148,7 @@ pub const All:&[Spec] = &[
 
 		Subject:"Substrate/Store::Machine",
 	},
-
 	Spec {
-
 		Expected:"path, before/after digest, the predicate (what the owner \
 		          requested), gate and verdict in the Change journal",
 
@@ -182,9 +160,7 @@ pub const All:&[Spec] = &[
 
 		Subject:"Substrate/Store::Change",
 	},
-
 	Spec {
-
 		Expected:"no domain-specific decorator or channel grammar in Store \
 		          code",
 
@@ -200,7 +176,6 @@ pub const All:&[Spec] = &[
 
 /// The requirement records for this declaration.
 pub fn Record() -> Vec<Requirement::Type> {
-
 	All.iter()
 		.map(|Each| {
 			Requirement::Type {
@@ -226,14 +201,11 @@ pub fn Record() -> Vec<Requirement::Type> {
 
 /// Render and write `Substrate/Store/Model/Requirement.md`.
 pub fn Emit(CrateDir:&Path, Revision:&str) -> Result<PathBuf, String> {
-
 	let Row = Record();
 
 	Projective::File::Write(
 		CrateDir,
-
 		"Requirement.md",
-
 		&Model::Requirement("Store", Revision, &Row),
 	)
 }

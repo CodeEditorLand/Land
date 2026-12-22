@@ -19,7 +19,6 @@ use std::path::{Path, PathBuf};
 /// Write one projection into `<Dir>/Model/<File>` through
 /// `Hosted::File::Write_Changed`.
 pub fn Write(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
-
 	if File.is_empty() {
 		return Err(String::from("a model projection needs a file name"));
 	}
@@ -33,7 +32,6 @@ pub fn Write(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
 
 /// Verify that the committed projection equals what the derivation renders now.
 pub fn Gate(Dir:&Path, File:&str, Expected:&str) -> Result<(), String> {
-
 	let At = Dir.join("Model").join(File);
 
 	let Actual = std::fs::read_to_string(&At).map_err(|Each| {
@@ -45,9 +43,7 @@ pub fn Gate(Dir:&Path, File:&str, Expected:&str) -> Result<(), String> {
 			"model projection {} is stale: re-run the Element's derivation \
 			 (digest {} != {})",
 			At.display(),
-
 			Digest_Of(&Actual),
-
 			Digest_Of(Expected)
 		));
 	}

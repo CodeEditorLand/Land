@@ -100,10 +100,8 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
-
 	crate::Family::Write_With(
 		Store, Channels, SCHEMA, Scanned, Skipped, Derivation, Projection,
-
 		Write,
 	)
 }
@@ -118,7 +116,6 @@ pub fn Reach(
 
 	Services:&[crate::Service::Type],
 ) -> Vec<(String, String)> {
-
 	let mut Out:Vec<(String, String)> = Vec::new();
 
 	for One in Channels {
@@ -148,7 +145,6 @@ pub fn Reach(
 
 			let Pair = (
 				format!("{}@{}", One.ID, One.Module),
-
 				format!("{}@{}", Service.ID, Service.Module),
 			);
 

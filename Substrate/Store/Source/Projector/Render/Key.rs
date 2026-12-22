@@ -15,7 +15,6 @@ use crate::Model;
 
 /// Renders the `Key` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
-
 	let Rows = S!(crate::Key::Read(Store) |> Default);
 
 	Ok(Model::Key(Element, "working-tree", &Rows))

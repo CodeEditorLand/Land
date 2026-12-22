@@ -19,14 +19,12 @@
 /// A container holding zero or one owned value.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Container<T> {
-
 	Empty(),
 
 	Full(T),
 }
 
 impl<T> Container<T> {
-
 	/// Build from an optional value.
 	pub fn New(Value:Option<T>) -> Self {
 		match Value {

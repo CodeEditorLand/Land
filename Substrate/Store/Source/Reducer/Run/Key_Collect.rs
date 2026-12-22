@@ -16,7 +16,6 @@ use bbtree::unsync::BBTreeSet;
 
 /// Collect keys and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Rows = crate::Key::Collect(Store)?;
 
 	crate::Key::Write(Store, &Rows)?;
@@ -34,9 +33,7 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		"derive Key::Collect -> {} key(s) in {} families, \
 		 reduction {:?}",
 		Rows.len(),
-
 		Families.len(),
-
 		Seq
 	))
 }

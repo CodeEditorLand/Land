@@ -139,7 +139,6 @@ Family! {
 
 /// The canonical id of one provider surface.
 pub fn Id_Of(Plane:&str, Channel:&str, Method:&str) -> String {
-
 	match Method.is_empty() {
 		true => format!("{Plane}/{Channel}"),
 
@@ -150,7 +149,6 @@ pub fn Id_Of(Plane:&str, Channel:&str, Method:&str) -> String {
 /// SHA-256 over the provider's identity, kind, handler, mock, owner, state
 /// and checks.
 pub fn Digest_For(Each:&Type) -> String {
-
 	let mut Checks = Each.Checks.clone();
 
 	Checks.sort();
@@ -159,23 +157,14 @@ pub fn Digest_For(Each:&Type) -> String {
 
 	Operational::Seal::Digest(&[
 		&Each.ID,
-
 		&Each.Plane,
-
 		&Each.Channel,
-
 		&Each.Method,
-
 		&Each.Kind,
-
 		&Each.Handler,
-
 		&Each.Mock,
-
 		&Each.Owner,
-
 		&Each.State,
-
 		&Checks,
 	])
 }
@@ -185,7 +174,6 @@ pub fn Digest_For(Each:&Type) -> String {
 /// `Native`/`Remote` swallow to the owner, `Emulated` swallows to the
 /// emulated target, `Upstream` passes through, `Discard` drops.
 pub fn Swallow_Rules(Providers:&[Type]) -> Vec<(String, String, String)> {
-
 	let mut Out:Vec<(String, String, String)> = Vec::new();
 
 	for Each in Providers {
@@ -207,9 +195,7 @@ pub fn Swallow_Rules(Providers:&[Type]) -> Vec<(String, String, String)> {
 
 		Out.push((
 			Each.Channel.clone(),
-
 			String::from(Action),
-
 			String::from(Redirect),
 		));
 	}
@@ -223,7 +209,6 @@ pub fn Swallow_Rules(Providers:&[Type]) -> Vec<(String, String, String)> {
 /// one `{ pattern, action, redirectTo }` entry per active provider, sorted by
 /// pattern. The emitted file is a projection of the rows, not a hand table.
 pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
-
 	let Rules = Swallow_Rules(Providers);
 
 	let Entries:Vec<String> = Rules
@@ -232,19 +217,14 @@ pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
 			Hosted::TS::InlineObject::Fn(&[
 				Hosted::TS::Property::Fn(
 					"pattern",
-
 					&Hosted::TS::Quote::Fn(Pattern),
 				),
-
 				Hosted::TS::Property::Fn(
 					"action",
-
 					&Hosted::TS::Quote::Fn(Action),
 				),
-
 				Hosted::TS::Property::Fn(
 					"redirectTo",
-
 					&Hosted::TS::Quote::Fn(Redirect),
 				),
 			])

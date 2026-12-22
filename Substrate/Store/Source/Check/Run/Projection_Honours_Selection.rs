@@ -16,7 +16,6 @@ use super::super::{Diagnostic, One};
 
 /// Projection receipts name their output digest.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every projection receipt names the output digest it measured: the id is
@@ -28,18 +27,14 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		let Expected = format!(
 			"project:{}",
-
 			Each.Output.chars().take(12).collect::<String>()
 		);
 
 		if Each.ID != Expected || Each.Output.len() != 64 {
 			Out.push(One(
 				"Projection_Honours_Selection",
-
 				&Each.ID,
-
 				"Error",
-
 				"projection receipt id does not match its output digest",
 			));
 		}

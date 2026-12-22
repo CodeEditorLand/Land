@@ -11,6 +11,5 @@
 
 /// Renders `try <Body> catch <Catch>`.
 pub fn Fn(Body:&str, Catch:&str) -> String {
-
 	format!("try {Body} catch {Catch}")
 }

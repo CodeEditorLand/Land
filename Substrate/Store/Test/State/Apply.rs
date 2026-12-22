@@ -29,7 +29,6 @@ fn Step(
 
 	DirtyTo:bool,
 ) -> Delta::Type {
-
 	Delta::Type {
 		AfterDigest:String::from(After),
 
@@ -51,7 +50,6 @@ fn Step(
 
 #[test]
 fn replay_edit_dirty_save_clean() {
-
 	let mut One = Start();
 
 	// edit: v1 -> v2, content changes, dirty.
@@ -90,7 +88,6 @@ fn replay_edit_dirty_save_clean() {
 
 #[test]
 fn apply_refuses_a_delta_for_another_state() {
-
 	let One = Start();
 
 	let mut Other = Step(1, 2, "d0", "d1", true);

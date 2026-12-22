@@ -11,8 +11,8 @@
 //!
 //! ## Limits
 //!
-//! - Rust Elements call `LibraryStore::Publish::Fn` in-process; this binary serves
-//!   shell-driven Elements.
+//! - Rust Elements call `LibraryStore::Publish::Fn` in-process; this binary
+//!   serves shell-driven Elements.
 //! - The per-verb helpers below still read an argv-shaped `Arguments` slice
 //!   built by `Fn` from the typed `CLI::Verb` fields.
 //!
@@ -138,7 +138,6 @@ pub mod Verify;
 ///
 /// Returns a message when no verb was given.
 pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
-
 	macro_rules! Args {
 		($($Word:expr),+ $(,)?) => {
 			vec![$(String::from($Word)),+]
@@ -366,7 +365,6 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 		}) => {
 			Change::Fn(&Args!(
 				"change", Store, Path, Before, After, Predicate, Gate, Verdict,
-
 				At
 			))
 		},

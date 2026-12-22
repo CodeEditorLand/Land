@@ -19,7 +19,6 @@ use LibraryStore::{Rail, Rule};
 use super::Rule_Row;
 
 fn Rail_Row(ID:&str, State:&str) -> Rail::Type {
-
 	Rail::Type {
 		Digest:String::from("seed"),
 
@@ -33,18 +32,13 @@ fn Rail_Row(ID:&str, State:&str) -> Rail::Type {
 
 #[test]
 fn Apply_Derives_Every_Kind_And_Is_Idempotent() {
-
 	let Existing = vec![Rail_Row("Rail/A", "On"), Rail_Row("Rail/B", "Off")];
 
 	let Rules = vec![
 		Rule_Row("All", "Rail/All", "All", &["Rail/A", "Rail/B"]),
-
 		Rule_Row("Any", "Rail/Any", "Any", &["Rail/A", "Rail/B"]),
-
 		Rule_Row("Not", "Rail/Not", "Not", &["Rail/B"]),
-
 		Rule_Row("Implies", "Rail/Implies", "Implies", &["Rail/A", "Rail/B"]),
-
 		Rule_Row("Unless", "Rail/Unless", "Unless", &["Rail/A", "Rail/B"]),
 	];
 
@@ -80,7 +74,6 @@ fn Apply_Derives_Every_Kind_And_Is_Idempotent() {
 
 #[test]
 fn An_Absent_Input_Refuses_By_Name() {
-
 	let Rules = vec![Rule_Row("R", "Rail/T", "Any", &["Rail/Missing"])];
 
 	let Error =
@@ -88,14 +81,12 @@ fn An_Absent_Input_Refuses_By_Name() {
 
 	assert!(
 		Error.contains("Rail/Missing"),
-
 		"the refusal names the absent rail: {Error}"
 	);
 }
 
 #[test]
 fn A_Cycle_Is_Refused_By_The_Budget() {
-
 	let Existing = vec![Rail_Row("Rail/A", "On")];
 
 	let Rules = vec![Rule_Row("Flip", "Rail/A", "Not", &["Rail/A"])];
@@ -105,7 +96,6 @@ fn A_Cycle_Is_Refused_By_The_Budget() {
 
 	assert!(
 		Error.contains("fixed point"),
-
 		"the refusal names the fixed point: {Error}"
 	);
 }

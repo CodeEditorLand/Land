@@ -97,33 +97,22 @@ Family! {
 /// SHA-256 over the flow's identity, element, path, steps, inputs, outputs,
 /// reducer, checks, parent and cover.
 pub fn Digest_For(Each:&Type) -> String {
-
 	Operational::Seal::Digest(&[
 		&Each.ID,
-
 		&Each.Element,
-
 		&Each.Path,
-
 		&Each.Steps.join(";"),
-
 		&Each.Inputs.join(","),
-
 		&Each.Outputs.join(","),
-
 		&Each.Reducer,
-
 		&Each.Checks.join(","),
-
 		&Each.Parent,
-
 		&Each.Region,
 	])
 }
 
 /// The stored seed flow: the boot `Advance` sequence owned by Rest.
 fn Defaults_Decl() -> Vec<Type> {
-
 	let Root = Spatial::Cell::Key(1u64 << 60);
 
 	let mut Row = Type {

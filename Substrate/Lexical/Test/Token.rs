@@ -25,7 +25,6 @@ use Lexical::Token::{Key, Same, Tokens};
 
 #[test]
 fn Tokens_Splits_PascalCase_Into_Lowercase() {
-
 	assert_eq!(Tokens("openTextDocument"), vec!["open", "text", "document"]);
 
 	assert_eq!(Tokens("VSCodeAPI"), vec!["v", "s", "code", "a", "p", "i"]);
@@ -35,7 +34,6 @@ fn Tokens_Splits_PascalCase_Into_Lowercase() {
 
 #[test]
 fn Same_Accepts_Exact_And_Plural_Pairs() {
-
 	assert!(Same("lens", "lens"));
 
 	assert!(Same("lens", "lenses"));
@@ -47,7 +45,6 @@ fn Same_Accepts_Exact_And_Plural_Pairs() {
 
 #[test]
 fn Key_Drops_Provider_Prefix_And_Keeps_Alphanumerics() {
-
 	assert_eq!(Key("ProvideDefinition"), "definition");
 
 	assert_eq!(Key("PrepareCallHierarchy"), "callhierarchy");

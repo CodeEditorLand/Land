@@ -19,7 +19,6 @@ use super::super::{Diagnostic, One};
 
 /// The Check table, its evaluators and the family checks agree.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	let Stored_Checks:bbtree::unsync::BBTreeSet<String> = S!(super::super::Read(Store)
@@ -35,11 +34,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Declared_Checks.contains(Family.Check) {
 			Out.push(One(
 				"Every_Family_Has_A_Consistent_Check",
-
 				Family.Name,
-
 				"Error",
-
 				"family has no derived consistent check",
 			));
 		}
@@ -60,11 +56,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Evaluated.contains(&Each.ID) {
 			Out.push(One(
 				"Every_Check_Has_An_Evaluator",
-
 				&Each.ID,
-
 				"Error",
-
 				"declared check has no evaluator in Check::Run",
 			));
 		}
@@ -74,11 +67,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Declared_Checks.contains(&Each) {
 			Out.push(One(
 				"Every_Evaluator_Is_A_Check",
-
 				&Each,
-
 				"Error",
-
 				"evaluator in Check::Run has no declared check id",
 			));
 		}
@@ -87,11 +77,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Missing in Declared_Checks.difference(&Stored_Checks) {
 		Out.push(One(
 			"Check_Consistent",
-
 			Missing,
-
 			"Error",
-
 			"declared check is not in the Check table",
 		));
 	}
@@ -99,11 +86,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	for Stale in Stored_Checks.difference(&Declared_Checks) {
 		Out.push(One(
 			"Check_Consistent",
-
 			Stale,
-
 			"Error",
-
 			"check is in the table but no longer declared",
 		));
 	}

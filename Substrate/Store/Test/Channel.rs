@@ -30,7 +30,11 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-fn Channel_Row(ID:&str, Service:&str, Target:&str) -> LibraryStore::Channel::Type {
+fn Channel_Row(
+	ID:&str,
+	Service:&str,
+	Target:&str,
+) -> LibraryStore::Channel::Type {
 	LibraryStore::Channel::Type {
 		Derivation:String::from("test"),
 
@@ -50,7 +54,11 @@ fn Channel_Row(ID:&str, Service:&str, Target:&str) -> LibraryStore::Channel::Typ
 	}
 }
 
-fn Service_Row(ID:&str, Symbol:&str, Module:&str) -> LibraryStore::Service::Type {
+fn Service_Row(
+	ID:&str,
+	Symbol:&str,
+	Module:&str,
+) -> LibraryStore::Service::Type {
 	LibraryStore::Service::Type {
 		Dependents:0,
 
@@ -97,16 +105,11 @@ fn reach_pairs_named_and_target_named_channels_with_services() {
 	let Channels = vec![
 		Channel_Row(
 			"download",
-
 			"",
-
 			"new DownloadServiceChannel(downloadService)",
 		),
-
 		Channel_Row("checksum", "IChecksumService", "checksumChannel"),
-
 		Channel_Row("encryption", "", "encryptionChannel"),
-
 		Channel_Row("other", "", "nothing"),
 	];
 
@@ -114,27 +117,20 @@ fn reach_pairs_named_and_target_named_channels_with_services() {
 
 	assert_eq!(
 		Pairs,
-
 		vec![
 			(
 				String::from("checksum@vs/x.ts"),
-
 				String::from("checksumService@vs/checksum.ts"),
 			),
-
 			(
 				String::from("download@vs/x.ts"),
-
 				String::from("downloadService@vs/download.ts"),
 			),
-
 			(
 				String::from("encryption@vs/x.ts"),
-
 				String::from("encryptionService@vs/encryption.ts"),
 			),
 		],
-
 		"one pair per channel whose target names a service id or symbol, or \
 		 whose id contains the service id stem"
 	);

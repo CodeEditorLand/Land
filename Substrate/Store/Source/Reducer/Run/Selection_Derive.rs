@@ -15,7 +15,6 @@ use std::path::Path;
 
 /// Derive the active selection and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Wanted = crate::Constraint::Read(Store)?
 		.into_iter()
 		.find(|Each| Each.ID == "Active")
@@ -42,7 +41,6 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(format!(
 		"reduce Selection::Derive -> {} for {}, reduction {:?}",
-
 		Row.Composition, Row.Host, Seq
 	))
 }

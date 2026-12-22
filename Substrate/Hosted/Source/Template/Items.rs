@@ -15,7 +15,6 @@
 /// Renders comma-terminated items one per line with a leading and trailing
 /// newline.
 pub fn Fn(Items:&[String], Indent:&str) -> String {
-
 	if Items.is_empty() {
 		return String::new();
 	}

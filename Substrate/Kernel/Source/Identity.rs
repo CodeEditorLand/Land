@@ -37,7 +37,6 @@ pub fn Hex(Bytes:&[u8]) -> String { Hosted::Hex::Fn(Bytes) }
 
 /// SHA-256 of UTF-8 text as lowercase hex.
 pub fn Digest_Of(Text:&str) -> Digest {
-
 	Hex(&sha2::Sha256::digest(Text.as_bytes()))
 }
 
@@ -56,7 +55,6 @@ pub fn Digest(Parts:&[&str]) -> Digest { Digest_Of(&Parts.join("|")) }
 
 /// SHA-256 over `(key, bytes)` pairs sorted by key: the canonical row digest.
 pub fn Digest_Rows(mut Rows:Vec<(String, Vec<u8>)>) -> Digest {
-
 	Rows.sort_by(|A, B| A.0.cmp(&B.0));
 
 	let mut Hasher = sha2::Sha256::new();
@@ -87,7 +85,6 @@ pub fn Unique<'a, T>(
 
 	Noun:&str,
 ) -> Result<Option<&'a T>, String> {
-
 	match Items {
 		[] => Ok(None),
 
@@ -98,9 +95,7 @@ pub fn Unique<'a, T>(
 
 			Err(format!(
 				"{Subject} has {} {Noun}: {}",
-
 				Many.len(),
-
 				IDs.join(", ")
 			))
 		},
@@ -110,7 +105,6 @@ pub fn Unique<'a, T>(
 /// Require every named field to be non-empty:
 /// `<Subject> needs a <Field>`.
 pub fn Require(Subject:&str, Values:&[(&str, &str)]) -> Result<(), String> {
-
 	for (Field, Value) in Values {
 		if Value.is_empty() {
 			return Err(format!("{Subject} needs a {Field}"));
@@ -133,7 +127,6 @@ pub fn One_Of(
 
 	Allowed:&[&str],
 ) -> Result<(), String> {
-
 	if Allowed.contains(&Value) {
 		return Ok(());
 	}
@@ -151,7 +144,6 @@ pub fn Sealed(
 
 	Computed:&str,
 ) -> Result<(), String> {
-
 	if Stored == Computed {
 		return Ok(());
 	}

@@ -16,7 +16,6 @@ use super::super::{Diagnostic, One};
 
 /// Admitted candidates carry provenance.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// An admitted candidate carries provenance: the tool and the input/output
@@ -26,15 +25,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			&& (Candidate.Tool.is_empty()
 				|| Candidate.Input.is_empty()
 				|| Candidate.Output.is_empty())
-
 		{
 			Out.push(One(
 				"Candidate_Admitted_Has_Digests",
-
 				&Candidate.ID,
-
 				"Error",
-
 				"admitted candidate has no tool/input/output provenance",
 			));
 		}

@@ -13,7 +13,6 @@ use std::path::Path;
 
 /// Derive Connection rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Rows = crate::Connection::Derive(Store)?;
 
 	let Count = crate::Connection::Write(Store, &Rows)?;

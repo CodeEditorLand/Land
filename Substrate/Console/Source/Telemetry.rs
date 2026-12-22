@@ -62,7 +62,6 @@ pub fn Drained() -> Vec<Pulse::Entry> { Pulse::Drained() }
 
 /// A nonzero random 64-bit identifier, for span and trace ids.
 pub fn Identifier() -> u64 {
-
 	loop {
 		let Value:u64 = rand::random();
 
@@ -76,21 +75,18 @@ pub fn Identifier() -> u64 {
 /// default (`ConsoleTelemetry=on`), which is how a non-Console Element enables
 /// it.
 pub fn Set(On:bool) {
-
 	ENABLED.store(
 		match On {
 			true => 1,
 
 			false => 0,
 		},
-
 		Ordering::Relaxed,
 	);
 }
 
 /// Whether the pipe is currently emitting.
 pub fn Enabled() -> bool {
-
 	match ENABLED.load(Ordering::Relaxed) {
 		1 => true,
 
@@ -109,7 +105,6 @@ pub fn Enabled() -> bool {
 /// The collector base URL, resolved once from the environment and mutable
 /// in-session through `Set_Endpoint`.
 pub fn Endpoint() -> String {
-
 	let Store = ENDPOINT.get_or_init(|| Mutex::new(Resolve_Endpoint()));
 
 	R!(Locked(Store)).clone()
@@ -117,7 +112,6 @@ pub fn Endpoint() -> String {
 
 /// Point the pipe at another collector for the rest of the session.
 pub fn Set_Endpoint(URL:&str) -> Result<(), String> {
-
 	let URL = URL.trim().trim_end_matches('/');
 
 	if URL.is_empty() {
@@ -135,12 +129,10 @@ pub fn Set_Endpoint(URL:&str) -> Result<(), String> {
 
 /// `(sent, failed)` raw HTTP posts since start.
 pub fn Stats() -> (u64, u64) {
-
 	(SENT.load(Ordering::Relaxed), FAILED.load(Ordering::Relaxed))
 }
 
 fn Resolve_Endpoint() -> String {
-
 	match std::env::var("Pipe").ok().filter(|Each| !Each.is_empty()).or_else(
 		|| {
 			std::env::var("OTEL_EXPORTER_OTLP_ENDPOINT")
@@ -157,7 +149,6 @@ fn Resolve_Endpoint() -> String {
 /// Open the session: remember when the Console started and mint the root span
 /// id.
 pub fn Begin() {
-
 	let _ = SESSION_START.set(Now());
 
 	let _ = SESSION.get_or_init(|| format!("{:016x}", Next()));
@@ -165,7 +156,6 @@ pub fn Begin() {
 
 /// The root span id every command span hangs under.
 fn Session() -> &'static str {
-
 	SESSION.get_or_init(|| format!("{:016x}", Next()))
 }
 
@@ -179,14 +169,12 @@ pub fn Record(
 
 	Error:Option<&str>,
 ) {
-
 	Pulse::Capture(
 		match Error.is_none() {
 			true => Evidential::Word::Done,
 
 			false => Evidential::Word::Fail,
 		},
-
 		&[Command],
 	);
 
@@ -208,17 +196,13 @@ pub fn Record(
 
 	let mut AttributeList = vec![
 		serde_json::json!({ "key": "repl.command", "value": { "stringValue": Command } }),
-
 		serde_json::json!({ "key": "repl.args", "value": { "stringValue": Args.join(" ") } }),
-
 		serde_json::json!({ "key": "repl.outcome", "value": { "stringValue": (match Succeeded {
 		true => "ok",
 
 		false => "error",
 	}) } }),
-
 		serde_json::json!({ "key": "repl.duration_ms", "value": { "stringValue": format!("{:.3}", Elapsed.as_secs_f64() * 1000.0) } }),
-
 		serde_json::json!({ "key": "land.tier", "value": { "stringValue": "maintain" } }),
 	];
 
@@ -307,7 +291,6 @@ pub fn Record(
 
 /// Close the session with one root span covering the whole Console run.
 pub fn End() {
-
 	if !Enabled() {
 		return;
 	}
@@ -365,7 +348,6 @@ pub fn Span(
 
 	Error:Option<&str>,
 ) {
-
 	Span_Gated(Name, Tier, Start, End, Attributes, Error, false);
 }
 
@@ -388,14 +370,12 @@ pub fn Span_Gated(
 
 	Gate:bool,
 ) {
-
 	Pulse::Capture(
 		match Error {
 			None => Evidential::Word::Pass,
 
 			Some(_) => Evidential::Word::Fail,
 		},
-
 		&[Name, Tier],
 	);
 
@@ -465,7 +445,6 @@ pub fn Span_Gated(
 /// Element/tier. Same pipe and payload as `Span_Gated`; `Tier` names the
 /// service and scope.
 pub fn Event(Name:&str, Tier:&str, Attributes:&[(&str, &str)]) {
-
 	Event_Gated(Name, Tier, Attributes, false);
 }
 
@@ -482,7 +461,6 @@ pub fn Event_Gated(
 
 	Gate:bool,
 ) {
-
 	let Now = Timestamp();
 
 	Span_Gated(Name, Tier, Now, Now, Attributes, None, Gate);
@@ -491,7 +469,6 @@ pub fn Event_Gated(
 /// Emit one log record for any Element/tier. `Level` is `debug`, `info`,
 /// `warn` or `error`.
 pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
-
 	let CaptureWord = match Level.to_lowercase().as_str() {
 		"error" | "warn" | "warning" => Evidential::Word::Warn,
 
@@ -566,7 +543,6 @@ pub fn Log(Message:&str, Tier:&str, Level:&str, Attributes:&[(&str, &str)]) {
 
 /// Wait for every queued POST to finish before the process exits.
 pub fn Flush() {
-
 	if let Some(Mutex) = PENDING.get() {
 		let Handles:Vec<std::thread::JoinHandle<()>> = {
 			let mut Guard = R!(Locked(Mutex));
@@ -582,7 +558,6 @@ pub fn Flush() {
 
 /// Spawn one export job and keep its handle so `Flush` can wait on it.
 fn Spawn<Job:FnOnce() + Send + 'static>(Job:Job) {
-
 	let Mutex = PENDING.get_or_init(|| Mutex::new(Vec::new()));
 
 	let mut Guard = R!(Locked(Mutex));
@@ -594,7 +569,6 @@ fn Spawn<Job:FnOnce() + Send + 'static>(Job:Job) {
 
 /// Resolve `HostPort` through `ToSocketAddrs`, bounded by `Timeout`.
 fn Resolve(HostPort:&str, Timeout:Duration) -> Option<Vec<SocketAddr>> {
-
 	let (Sender, Receiver) = mpsc::channel();
 
 	let Host = HostPort.to_string();
@@ -613,7 +587,6 @@ fn Resolve(HostPort:&str, Timeout:Duration) -> Option<Vec<SocketAddr>> {
 
 /// One raw HTTP POST to the collector; returns whether it succeeded.
 pub(crate) fn Post(Base:&str, Path:&str, Body:&str) -> bool {
-
 	let WithoutScheme = R!(Base.strip_prefix("http://") |> Or(Base));
 
 	let HostPort = match WithoutScheme.split_once('/') {
@@ -637,7 +610,6 @@ pub(crate) fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 	for Address in Addresses {
 		if let Ok(Stream) =
 			TcpStream::connect_timeout(&Address, Connect_Timeout)
-
 		{
 			Connected = Some(Stream);
 
@@ -661,15 +633,12 @@ pub(crate) fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 				"POST {} HTTP/1.1\r\nHost: {}\r\nContent-Type: \
 		 application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
 				Path,
-
 				HostPort,
-
 				Body.len()
 			)
 			.as_bytes(),
 		)
 		.is_err()
-
 	{
 		FAILED.fetch_add(1, Ordering::Relaxed);
 
@@ -696,7 +665,6 @@ pub fn Timestamp() -> u64 { Now() }
 
 /// The process-wide trace id for one Console session.
 fn Trace() -> &'static str {
-
 	TRACE.get_or_init(|| {
 		format!("{:032x}", ((Next() as u128) << 64) | (Next() as u128))
 	})
@@ -704,7 +672,6 @@ fn Trace() -> &'static str {
 
 /// A per-span id.
 fn Next() -> u64 {
-
 	let mut Hasher = DefaultHasher::new();
 
 	std::process::id().hash(&mut Hasher);
@@ -718,7 +685,6 @@ fn Next() -> u64 {
 
 /// Wall-clock nanoseconds since the Unix epoch.
 fn Now() -> u64 {
-
 	R!(
 		SystemTime::now()
 			|> Since(UNIX_EPOCH)

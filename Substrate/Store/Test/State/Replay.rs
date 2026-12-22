@@ -21,7 +21,6 @@ use super::Start;
 
 #[test]
 fn a_delta_must_advance_its_version() {
-
 	let Same = Delta::Type {
 		AfterDigest:String::from("d1"),
 
@@ -45,7 +44,6 @@ fn a_delta_must_advance_its_version() {
 
 #[test]
 fn replay_derives_the_delta_rows_and_final_state() {
-
 	let Start = Start();
 
 	let Steps = vec![
@@ -70,7 +68,6 @@ fn replay_derives_the_delta_rows_and_final_state() {
 
 			Dirty:true,
 		},
-
 		State::Step::Struct {
 			VersionTo:3,
 

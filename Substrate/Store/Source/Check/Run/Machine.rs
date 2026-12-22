@@ -19,7 +19,6 @@ use super::super::{Diagnostic, One};
 
 /// Machines have transitions, an initial state and a terminal state.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every StateFamily derived from a machine names a machine that has
@@ -34,11 +33,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Machines.iter().any(|One| One.Machine == Each.Name) {
 			Out.push(One(
 				"Every_StateFamily_Has_A_Machine",
-
 				&Each.Name,
-
 				"Error",
-
 				"machine-derived state family names a machine with no \
 				 transitions",
 			));
@@ -70,11 +66,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Initial {
 			Out.push(One(
 				"Machine_Terminal_States",
-
 				Name,
-
 				"Error",
-
 				"machine has no initial state (every state has an outgoing \
 				 transition)",
 			));
@@ -85,11 +78,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Terminal {
 			Out.push(One(
 				"Machine_Terminal_States",
-
 				Name,
-
 				"Error",
-
 				"machine has no terminal state (every state has an outgoing \
 				 transition)",
 			));

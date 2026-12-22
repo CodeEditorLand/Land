@@ -45,7 +45,6 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 	Lookup:Lookup,
 ) -> super::Error::Result::Type<(super::Struct, super::Evidence::Struct)> {
-
 	let Schema = super::Schema::Type::Current;
 
 	let Profile = super::Profile::Enum::Declared;
@@ -58,7 +57,6 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 				super::Coverage::Enum::Complete(super::Snapshot::Digest::Fn(
 					Schema, Profile, &Each,
 				)),
-
 				Some(Each),
 			)
 		},
@@ -68,11 +66,8 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 	let Dependency = M!(Take_Ok_Or(
 		super::Dependency::Fn(Schema, Profile, Inventory),
-
 		Each,
-
 		_,
-
 		super::Coverage::Enum::Unresolved
 	));
 
@@ -81,7 +76,6 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 			.unwrap_or_else(|| {
 				(
 					env!("CARGO_PKG_NAME").to_string(),
-
 					env!("CARGO_PKG_VERSION").to_string(),
 				)
 			});
@@ -105,7 +99,6 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 			Version,
 		},
-
 		super::Evidence::Struct {
 			Configuration:Some(Configuration),
 

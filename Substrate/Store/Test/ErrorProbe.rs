@@ -58,7 +58,6 @@ fn error_enums_are_emitted_per_boundary() {
 	] {
 		assert!(
 			Text.contains(&format!("pub enum {Boundary}")),
-
 			"missing enum {Boundary}"
 		);
 	}

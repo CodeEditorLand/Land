@@ -75,7 +75,6 @@ fn Capabilities() -> Vec<Capability::Type> {
 }
 
 fn Compositions() -> Vec<Composition::Type> {
-
 	vec![Composition::Type {
 		ID:String::from("C"),
 
@@ -86,7 +85,6 @@ fn Compositions() -> Vec<Composition::Type> {
 }
 
 fn Routes() -> Vec<Route::Type> {
-
 	vec![
 		Route::Type {
 			Command:String::from("a.b"),
@@ -99,7 +97,6 @@ fn Routes() -> Vec<Route::Type> {
 
 			State:String::from("Routed"),
 		},
-
 		Route::Type {
 			Command:String::from("c.d"),
 
@@ -115,7 +112,6 @@ fn Routes() -> Vec<Route::Type> {
 }
 
 fn Subscriptions() -> Vec<Subscription::Type> {
-
 	vec![
 		Subscription::Type {
 			ID:String::from("cfg:CommandRelay"),
@@ -126,7 +122,6 @@ fn Subscriptions() -> Vec<Subscription::Type> {
 
 			Detail:String::from("land_cap_command_relay"),
 		},
-
 		Subscription::Type {
 			ID:String::from("cfg:Window"),
 
@@ -141,7 +136,6 @@ fn Subscriptions() -> Vec<Subscription::Type> {
 
 #[test]
 fn the_rails_reduce_and_the_emitters_follow() {
-
 	let Capabilities = Capabilities();
 
 	let Compositions = Compositions();
@@ -172,19 +166,16 @@ fn the_rails_reduce_and_the_emitters_follow() {
 
 	assert!(
 		Flags.contains("cargo:rustc-check-cfg=cfg(land_cap_command_relay)"),
-
 		"{Flags}"
 	);
 
 	assert!(
 		Flags.contains("cargo:rustc-cfg=land_cap_command_relay"),
-
 		"{Flags}"
 	);
 
 	assert!(
 		!Flags.contains("cargo:rustc-cfg=land_cap_window"),
-
 		"the Off capability emits no cfg: {Flags}"
 	);
 
@@ -193,10 +184,8 @@ fn the_rails_reduce_and_the_emitters_follow() {
 
 	assert_eq!(
 		Text,
-
 		Emit::Route_Registration_For(&Rails, &Routes, &Capabilities)
 			.expect("renders routes again"),
-
 		"the emitter is deterministic"
 	);
 
@@ -211,7 +200,6 @@ fn the_rails_reduce_and_the_emitters_follow() {
 
 #[test]
 fn a_route_with_an_unknown_capability_is_refused() {
-
 	let Capabilities = Capabilities();
 
 	let Compositions = Compositions();
@@ -234,7 +222,6 @@ fn a_route_with_an_unknown_capability_is_refused() {
 
 	assert!(
 		Emit::Route_Registration_For(&Rails, &Routes, &Capabilities).is_err(),
-
 		"a route naming an unknown capability is refused"
 	);
 }

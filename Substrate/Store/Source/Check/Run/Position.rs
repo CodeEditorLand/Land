@@ -16,7 +16,6 @@ use super::super::{Diagnostic, One};
 
 /// The stored Position rows equal Position::Derive.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// The stored Position table equals what Derive computes from the tables.
@@ -27,10 +26,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		for Want in &Derived_Position {
 			match Stored_Position.iter().find(|Each| Each.Family == Want.Family)
-
 			{
 				Some(Was)
-
 					if Was.Discovered == Want.Discovered
 						&& Was.Modelled == Want.Modelled
 						&& Was.Generated == Want.Generated
@@ -39,11 +36,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				Some(_) => {
 					Out.push(One(
 						"Position_Consistent",
-
 						&Want.Family,
-
 						"Error",
-
 						"position row is stale: run Position::Write with \
 						 Position::Derive",
 					))
@@ -52,11 +46,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				None => {
 					Out.push(One(
 						"Position_Consistent",
-
 						&Want.Family,
-
 						"Error",
-
 						"position row is missing",
 					))
 				},

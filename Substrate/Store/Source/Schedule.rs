@@ -84,7 +84,6 @@ Family! {
 
 /// The schedules whose time has come at `Now`, ordered by `At` then `ID`.
 pub fn Due(Store:&std::path::Path, Now:&str) -> Result<Vec<Type>, String> {
-
 	let mut Out:Vec<Type> = Read(Store)?
 		.into_iter()
 		.filter(|Each| Reactive::Schedule::Is_Due(&Each.At, Now))
@@ -105,7 +104,6 @@ pub fn Run_Due(
 
 	Now:&str,
 ) -> Result<Vec<(String, String)>, String> {
-
 	let Due_Row = Due(Store, Now)?;
 
 	if Due_Row.is_empty() {
@@ -145,9 +143,7 @@ pub fn Run_Due(
 
 			let Seconds = S!(Let_Some(
 				Reactive::Schedule::Interval(&Each.At),
-
 				Seconds,
-
 				{
 					continue;
 				}

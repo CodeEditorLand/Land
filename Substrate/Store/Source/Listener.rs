@@ -62,7 +62,6 @@ Family! {
 /// One committed transaction's bundled update: at most one per commit.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Update {
-
 	pub Seq:u64,
 
 	pub Reducer:String,
@@ -76,12 +75,9 @@ pub fn For_Table(
 
 	Table:&str,
 ) -> Result<Vec<Type>, String> {
-
 	Ok(crate::Family::Select(
 		Read(Store)?,
-
 		|Each| Each.Table == Table,
-
 		|Each| Each.ID.clone(),
 	))
 }
@@ -94,7 +90,6 @@ pub fn Rows(
 
 	ID:&str,
 ) -> Result<Vec<serde_json::Value>, String> {
-
 	let One = Read(Store)?
 		.into_iter()
 		.find(|Each| Each.ID == ID)
@@ -106,7 +101,6 @@ pub fn Rows(
 		.ok_or_else(|| {
 			format!(
 				"listener `{ID}` watches `{}`, which no family owns",
-
 				One.Table
 			)
 		})?;
@@ -136,7 +130,6 @@ pub fn Rows(
 /// removed in the watched table.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Delta {
-
 	pub Seq:u64,
 
 	pub Listener:String,
@@ -151,7 +144,6 @@ pub struct Delta {
 /// (`Fanout::Changes_Of`). A listener's own `Where` predicate is not applied
 /// (keys carry no row values); `Rows` evaluates the query.
 pub fn Deltas(Store:&std::path::Path, After:u64) -> Result<Vec<Delta>, String> {
-
 	let Listeners = Read(Store)?;
 
 	let mut Out:Vec<Delta> = Vec::new();
@@ -206,7 +198,6 @@ pub fn Deltas(Store:&std::path::Path, After:u64) -> Result<Vec<Delta>, String> {
 /// `View/<view.ID>`, `Table` its first read, `Where` empty, `View` its
 /// output). Existing listeners win; sorted by `ID`.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
-
 	let mut Out:Vec<Type> = Read(Store)?;
 
 	for Each in crate::View::Read(Store)? {
@@ -237,7 +228,6 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 /// watched table, naming every listener whose table changed (deduped,
 /// sorted). Commits that touch no watched table yield no update.
 pub fn Batch(Store:&std::path::Path, After:u64) -> Result<Vec<Update>, String> {
-
 	let Listeners = Read(Store)?;
 
 	let mut Out:Vec<Update> = Vec::new();
@@ -247,9 +237,7 @@ pub fn Batch(Store:&std::path::Path, After:u64) -> Result<Vec<Update>, String> {
 
 		for Each in &Listeners {
 			if Step.Table.iter().any(|Table| *Table == Each.Table)
-
 				&& !Hit.contains(&Each.ID)
-
 			{
 				Hit.push(Each.ID.clone());
 			}

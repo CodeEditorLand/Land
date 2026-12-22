@@ -14,7 +14,6 @@
 /// Renders a unary expression, separating alphabetic operators from their
 /// operand with a space and punctuation operators without one.
 pub fn Fn(Operator:&str, Value:&str) -> String {
-
 	let Space = match Operator.chars().last() {
 		Some(Each) if Each.is_alphabetic() => " ",
 

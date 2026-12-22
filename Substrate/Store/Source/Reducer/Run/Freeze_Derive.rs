@@ -13,7 +13,6 @@ use std::path::Path;
 
 /// Derive Freeze rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
-
 	let Rows = crate::Freeze::Derive(Store)?;
 
 	let Count = crate::Freeze::Write(Store, &Rows)?;

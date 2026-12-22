@@ -16,7 +16,6 @@ use serde_json::Value;
 
 /// The `files` array of a map value, when present and an array.
 pub fn Fn(Value:&Value) -> Option<&[Value]> {
-
 	Value
 		.get("files")
 		.and_then(|Item| Item.as_array())

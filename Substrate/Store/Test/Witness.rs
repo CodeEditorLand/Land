@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `LibraryStore::Witness! { Name, Element, Subject, Expected, Gate, Probe }` MUST
-//!   generate an `ID` constant, a `Requirement()` row and a `Probe(<Store>) ->
-//!   Result<(), String>` function.
+//! - `LibraryStore::Witness! { Name, Element, Subject, Expected, Gate, Probe }`
+//!   MUST generate an `ID` constant, a `Requirement()` row and a
+//!   `Probe(<Store>) -> Result<(), String>` function.
 //! - `Requirement()` MUST carry the generated id as `ID` and `Predicate`, the
 //!   authored `Element`, `Status = "Open"` and `Source = "Witness!"`.
 //! - `Probe(<Store>)` MUST run the authored closure and return its result,

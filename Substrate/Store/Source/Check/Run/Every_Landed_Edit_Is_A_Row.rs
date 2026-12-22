@@ -16,7 +16,6 @@ use super::super::{Diagnostic, One};
 
 /// Every change row carries a path, digest and date.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every landed edit names a path, a 64-hex after digest and a date.
@@ -27,11 +26,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Each.Path.is_empty() || !Hex || Each.At.is_empty() {
 			Out.push(One(
 				"Every_Landed_Edit_Is_A_Row",
-
 				&format!("{}@{}", Each.Path, Each.After),
-
 				"Error",
-
 				"change row needs a path, a 64-hex after digest and a date",
 			));
 		}

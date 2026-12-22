@@ -133,7 +133,6 @@ fn derive_reads_property_signatures_and_indexes_fold_flags() {
 
 #[test]
 fn derive_dedupes_columns_across_two_schemas_of_one_name() {
-
 	let At = Scratch("dedupe");
 
 	let Row = |ID:&str, Module:&str, Members:Vec<Schema::Member>| {
@@ -164,28 +163,20 @@ fn derive_dedupes_columns_across_two_schemas_of_one_name() {
 
 	Schema::Write(
 		&At,
-
 		&[
 			Row(
 				"a#Position",
-
 				"a",
-
 				vec![
 					Member("line", "property", "readonly line: number;"),
-
 					Member("column", "property", "readonly column: number;"),
 				],
 			),
-
 			Row(
 				"b#Position",
-
 				"b",
-
 				vec![
 					Member("line", "property", "readonly line: number;"),
-
 					Member("offset", "property", "readonly offset: number;"),
 				],
 			),

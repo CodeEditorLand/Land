@@ -26,7 +26,6 @@ use Hosted::Walk;
 
 #[test]
 fn Walk_Lists_Files_Entries_And_Directories() {
-
 	let Root =
 		std::env::temp_dir().join(format!("HostedWalk-{}", std::process::id()));
 
