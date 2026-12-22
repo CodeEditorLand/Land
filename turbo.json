@@ -85,6 +85,8 @@
 		"HotReload",
 		"Increment",
 		"__INCREMENT__",
+		"__DEV__",
+		"__TRACK_DISPOSABLES__",
 		"Install",
 		"Inspect",
 		"JAEGER_VERSION",
