@@ -229,7 +229,7 @@ pub fn Prewarm_Text(
 		Err(Cause) => format!("compile_error!({Cause:?});\n"),
 	};
 
-	let Header = Hosted::Markdown::Fence_Body(Environment_Header_Text);
+	let Header = Hosted::Markdown::FenceBody::Fn(Environment_Header_Text);
 
 	format!("{Header}{Body}")
 }
