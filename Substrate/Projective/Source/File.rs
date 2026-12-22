@@ -25,7 +25,7 @@ pub fn Write(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
 
 	let At = Dir.join("Model").join(File);
 
-	Hosted::File::Write_Changed(&At, Text)?;
+	Hosted::File::WriteChanged::Fn(&At, Text)?;
 
 	Ok(At)
 }

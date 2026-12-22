@@ -175,7 +175,7 @@ pub fn Render_Cells(
 
 							format!(
 								"{Pad}{}",
-								Hosted::Markdown::Inline_Code(&Escaped)
+								Hosted::Markdown::InlineCode::Fn(&Escaped)
 							)
 						})
 						.collect::<Vec<_>>()
@@ -198,7 +198,7 @@ pub fn Render_Cells(
 					true => {
 						Escaped
 							.split("<br>")
-							.map(Hosted::Markdown::Inline_Code)
+							.map(Hosted::Markdown::InlineCode::Fn)
 							.collect::<Vec<_>>()
 							.join("<br>")
 					},
