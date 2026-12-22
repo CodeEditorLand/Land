@@ -31,7 +31,6 @@
 	"devDependencies": {
 		"@codeeditorland/rest": "0.0.1",
 		"@ianvs/prettier-plugin-sort-imports": "4.7.1",
-		"@playform/build": "0.3.6",
 		"@playform/pipe": "0.1.7",
 		"@prettier/plugin-lua": "0.0.3",
 		"@prettier/plugin-oxc": "0.2.5",

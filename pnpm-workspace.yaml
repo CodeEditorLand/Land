@@ -14,7 +14,6 @@ onlyBuiltDependencies:
     - "@parcel/watcher"
     - "@swc/core"
     - "@vscode/native-watchdog"
-    - esbuild
     - msgpackr-extract
     - protobufjs
     - sharp
@@ -49,7 +48,6 @@ allowBuilds:
     "@vscode/windows-registry": true
     bufferutil: true
     es5-ext: true
-    esbuild: true
     foundry-local-sdk: true
     kerberos: true
     koffi: true
