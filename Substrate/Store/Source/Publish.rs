@@ -186,7 +186,7 @@ pub fn Digest(At:&Path) -> Result<String, String> {
 
 	S!(Guard(At.is_dir(), format!("artefact absent: `{}`", At.display())));
 
-	let Files = ::Hosted::Walk::Files_Any_Result(At, &[])?;
+	let Files = ::Hosted::Walk::FilesAnyResult::Fn(At, &[])?;
 
 	// One digest per file, computed concurrently.
 	let Hashed = Hash_All(At, &Files)?;

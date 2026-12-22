@@ -42,7 +42,7 @@ const Terminal_Header_Text:&str = include_str!("Emit/Terminals.md");
 
 /// Strips the fence from a documented header asset (a `.md` file holding one
 /// fenced `rust` block); the header ends with one newline.
-pub fn Header_Asset(Text:&str) -> String { Hosted::Markdown::Fence_Body(Text) }
+pub fn Header_Asset(Text:&str) -> String { Hosted::Markdown::FenceBody::Fn(Text) }
 
 /// Renders the documented header for one generated table template.
 pub fn Table_Header(Table:&str, Tuple:&str, Lookup:&str) -> String {
@@ -94,7 +94,7 @@ pub fn Table_Header(Table:&str, Tuple:&str, Lookup:&str) -> String {
 		},
 	};
 
-	Hosted::Markdown::Fence_Body(Table_Header_Text)
+	Hosted::Markdown::FenceBody::Fn(Table_Header_Text)
 		.replace("@Table@", Table)
 		.replace("@Lookup@", Lookup)
 		.replace("@LookupRule@", Rule)
@@ -167,7 +167,7 @@ pub fn Render_Header(
 		format!("generated tokens do not parse as Rust: {Each}")
 	})?;
 
-	Ok(Hosted::Code::Pretty(Tokens, Banner))
+	Ok(Hosted::Code::Pretty::Fn(Tokens, Banner))
 }
 
 /// Render Rust source text as formatted Rust; the caller stamps provenance on
@@ -177,7 +177,7 @@ pub fn Render_Text(Text:&str) -> Result<String, String> {
 		format!("generated text does not parse as Rust: {Each}")
 	})?;
 
-	Ok(Hosted::Code::Pretty(quote! { #File }, ""))
+	Ok(Hosted::Code::Pretty::Fn(quote! { #File }, ""))
 }
 
 /// Write a generated file into `OUT_DIR`, only when its bytes differ.
@@ -194,7 +194,7 @@ pub fn Out(File:&str, Text:&str) -> Result<PathBuf, String> {
 pub fn Out_At(Dir:&Path, File:&str, Text:&str) -> Result<PathBuf, String> {
 	let At = Dir.join(File);
 
-	Hosted::File::Write_Changed(&At, Text)?;
+	Hosted::File::WriteChanged::Fn(&At, Text)?;
 
 	Ok(At)
 }
@@ -730,7 +730,7 @@ macro_rules! Registry {
 
 					let Key = Cells[0].clone();
 
-					let Line = Hosted::Text::Join(&Cells, "|");
+					let Line = Hosted::Text::Join::Fn(&Cells, "|");
 
 					(Key, Line, Each)
 				})
@@ -812,7 +812,7 @@ macro_rules! Registry {
 
 					let Key = Cells[0].clone();
 
-					let Line = Hosted::Text::Join(&Cells, "|");
+					let Line = Hosted::Text::Join::Fn(&Cells, "|");
 
 					(Key, Line, Each)
 				})
@@ -891,7 +891,7 @@ macro_rules! Registry {
 
 				Text.Text("		(");
 
-				Text.Text(&Hosted::Text::Join(&Cells, ", "));
+				Text.Text(&Hosted::Text::Join::Fn(&Cells, ", "));
 
 				Text.Line("),");
 			}

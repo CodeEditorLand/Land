@@ -214,21 +214,21 @@ pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
 	let Entries:Vec<String> = Rules
 		.iter()
 		.map(|(Pattern, Action, Redirect)| {
-			Hosted::TS::InlineObject(&[
-				Hosted::TS::Property("pattern", &Hosted::TS::Quote(Pattern)),
-				Hosted::TS::Property("action", &Hosted::TS::Quote(Action)),
-				Hosted::TS::Property(
+			Hosted::TS::InlineObject::Fn(&[
+				Hosted::TS::Property::Fn("pattern", &Hosted::TS::Quote::Fn(Pattern)),
+				Hosted::TS::Property::Fn("action", &Hosted::TS::Quote::Fn(Action)),
+				Hosted::TS::Property::Fn(
 					"redirectTo",
-					&Hosted::TS::Quote(Redirect),
+					&Hosted::TS::Quote::Fn(Redirect),
 				),
 			])
 		})
 		.collect();
 
 	let Declaration =
-		Hosted::TS::Const("Rules", None, &Hosted::TS::Array(&Entries));
+		Hosted::TS::Const::Fn("Rules", None, &Hosted::TS::Array::Fn(&Entries));
 
-	Hosted::Line::End(&Hosted::TS::Export(&Declaration))
+	Hosted::Line::End(&Hosted::TS::Export::Fn(&Declaration))
 }
 
 /// `Provider::Defaults()` is empty: the provider rows are derived by

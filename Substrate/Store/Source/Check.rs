@@ -716,7 +716,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			"Element/SideCar/Configuration/Source",
 		] {
 			let Files =
-				::Hosted::Walk::Files_Any(&Root.join(Element), &["rs", "ts"]);
+				::Hosted::Walk::FilesAny::Fn(&Root.join(Element), &["rs", "ts"]);
 
 			// Every source file is its own read and line scan, so the checks
 			// run on rayon's pool and the diagnostics are collected in walk
@@ -785,7 +785,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Vs.is_dir() {
 			let Families = S!(crate::StateFamily::Read(Store) |> Default);
 
-			let Files = ::Hosted::Walk::Files_Any(&Vs, &["ts"]);
+			let Files = ::Hosted::Walk::FilesAny::Fn(&Vs, &["ts"]);
 
 			for File in Files {
 				let Relative = Spatial::Path::Relative_Or(&Vs, &File);
@@ -859,7 +859,7 @@ pub fn Run(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Vs.is_dir() {
 			let Points = S!(crate::ExtensionPoint::Read(Store) |> Default);
 
-			let Files = ::Hosted::Walk::Files_Any(&Vs, &["ts"]);
+			let Files = ::Hosted::Walk::FilesAny::Fn(&Vs, &["ts"]);
 
 			for File in Files {
 				let Relative = Spatial::Path::Relative_Or(&Vs, &File);

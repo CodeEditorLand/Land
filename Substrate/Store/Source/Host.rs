@@ -5,9 +5,10 @@
 //! - `Host` rows `{ ID, Root, FrontendDist }` MUST record one row per host
 //!   adapter (`Tauri`, `Tauri-Embed`, `Tauri-Server`, `Node`, `Sky`); `Root` is
 //!   product-relative, `FrontendDist` is the embedded frontend directory for
-//!   the Tauri asset map (`../Sky/Target`), a URL when the window loads an
-//!   external server (`Tauri-Server`), and empty when the host has no frontend
-//!   of its own (`Node`, `Sky`).
+//!   the Tauri asset map (`Target/frontend`, the Mountain build's private copy
+//!   of the Astro output + Rest tree), a URL when the window loads an external
+//!   server (`Tauri-Server`), and empty when the host has no frontend of its
+//!   own (`Node`, `Sky`).
 //! - A host without an id or root MUST be refused at write.
 //! - Host rows MUST be the facts the assembler reads and checks gate; no
 //!   hand-copied map in an Element.
@@ -77,17 +78,19 @@ fn Defaults_Decl() -> Vec<Type> {
 			// only `asset_resolver().get()` - the embedded asset map built
 			// from this `frontendDist`. A URL here leaves the asset map empty
 			// (`asset not found: index.html`). `Materialize_Static_Application`
-			// links the Rest/Worker trees into `../Sky/Target` so the embedded
-			// walker carries `index.html`, `_astro` and `Static/Application/*`;
-			// the Disk resources remain for `vscode-file://`, Cocoon and Worker.
-			FrontendDist:String::from("../Sky/Target"),
+			// assembles `Target/frontend` (a private copy of `../Sky/Target`
+			// plus the Rest/Worker trees) so the embedded walker carries
+			// `index.html`, `_astro` and `Static/Application/*` and a
+			// concurrent Sky rebuild cannot wipe them mid-compile; the Disk
+			// resources remain for `vscode-file://`, Cocoon and Worker.
+			FrontendDist:String::from("Target/frontend"),
 		},
 		Type {
 			ID:String::from("Tauri-Embed"),
 
 			Root:String::from("Contents/Resources"),
 
-			FrontendDist:String::from("../Sky/Target"),
+			FrontendDist:String::from("Target/frontend"),
 		},
 		Type {
 			ID:String::from("Node"),

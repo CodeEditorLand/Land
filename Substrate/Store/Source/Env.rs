@@ -69,7 +69,7 @@ Family! {
 }
 
 fn Walk(Dir:&std::path::Path, Out:&mut Vec<std::path::PathBuf>) {
-	Out.extend(::Hosted::Walk::Files_Any_Skipping(
+	Out.extend(::Hosted::Walk::FilesAnySkipping::Fn(
 		Dir,
 		&["rs", "ts", "json", "sh", "toml"],
 		&["Target", "node_modules", "Dependency", ".git", "test"],
@@ -282,14 +282,14 @@ fn Sources(Root:&std::path::Path) -> Vec<std::path::PathBuf> {
 /// `Network*`): a prefix followed by an uppercase letter or digit, so the
 /// bare runtime spellings (`Product`, `Tier`) are not namespace keys.
 fn Land_Key(Key:&str) -> bool {
-	::Hosted::Code::Env_Key(Key, &["Tier", "Product", "Network"])
+	::Hosted::Code::EnvKey::Fn(Key, &["Tier", "Product", "Network"])
 }
 
 /// Collect the literal keys one text reads in the Land-owned namespaces:
 /// `option_env!("X")`, `env!("X")`, `env::var("X")`, `process.env["X"]` and
 /// `process.env.X`.
 fn Scan(Text:&str, Into:&mut bbtree::unsync::BBTreeSet<String>) {
-	::Hosted::Code::Env_Keys(Text, &["Tier", "Product", "Network"], Into);
+	::Hosted::Code::EnvKeys::Fn(Text, &["Tier", "Product", "Network"], Into);
 }
 
 /// Every key the source reads literally in the Land-owned namespaces.
