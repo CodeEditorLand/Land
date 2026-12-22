@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn() -> !`: the `Usage` verb handler; reads the
-//!   argv-shaped `Arguments` built by `CLI::Run::Fn`.
+//! - `Fn() -> !`: the `Usage` verb handler; reads the argv-shaped `Arguments`
+//!   built by `CLI::Run::Fn`.
 //!
 //! ## Limits
 //!

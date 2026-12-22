@@ -10,12 +10,7 @@
 //! - Does not validate `Name` as a Rust identifier; `proc_macro2` panics on an
 //!   invalid one.
 
-use proc_macro2::{
-	Ident as IdentToken,
-	Span,
-};
+use proc_macro2::{Ident as IdentToken, Span};
 
 /// Creates a call-site identifier.
-pub fn Fn(Name:&str) -> IdentToken {
-	IdentToken::new(Name, Span::call_site())
-}
+pub fn Fn(Name:&str) -> IdentToken { IdentToken::new(Name, Span::call_site()) }

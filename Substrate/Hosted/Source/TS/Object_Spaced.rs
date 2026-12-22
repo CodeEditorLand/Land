@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Members>) -> String`: renders an object literal whose members are indented, comma-terminated and separated by blank lines.
+//! - `Fn(<Members>) -> String`: renders an object literal whose members are
+//!   indented, comma-terminated and separated by blank lines.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders an object literal whose members are indented, comma-terminated
 /// and separated by blank lines.

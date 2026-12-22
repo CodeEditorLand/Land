@@ -13,10 +13,7 @@
 //! - Stops at the first walk error; it does not skip and continue.
 //! - An extension is compared without the leading dot.
 
-use std::path::{
-	Path,
-	PathBuf,
-};
+use std::path::{Path, PathBuf};
 
 /// Recursively lists files under `Dir`, keeping any of `Extensions`; an empty
 /// list keeps every file. Errors are returned rather than skipped.

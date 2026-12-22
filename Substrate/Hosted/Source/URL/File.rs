@@ -3,8 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn(<Path>) -> String`: renders `file://<Path>`.
-//! - `MUST` prefix `file://` and keep the path verbatim (mechanism:
-//!   `format!`).
+//! - `MUST` prefix `file://` and keep the path verbatim (mechanism: `format!`).
 //!
 //! ## Limits
 //!

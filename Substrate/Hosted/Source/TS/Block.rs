@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Statements>) -> String`: renders a brace block with its statements indented.
+//! - `Fn(<Statements>) -> String`: renders a brace block with its statements
+//!   indented.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders a brace block with its statements indented.
 pub fn Fn(Statements:&[String]) -> String {

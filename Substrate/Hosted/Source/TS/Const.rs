@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Type>, <Value>) -> String`: renders `const <Name>[: <Type>] = <Value>;`.
+//! - `Fn(<Name>, <Type>, <Value>) -> String`: renders `const <Name>[: <Type>] =
+//!   <Value>;`.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders `const <Name>[: <Type>] = <Value>;`.
 pub fn Fn(Name:&str, Type:Option<&str>, Value:&str) -> String {

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Type>, <Rows>) -> String`: `pub const <Name>: &[<Type>] =
-//!   &[ ... ];` with the rows indented one tab, each row comma-terminated.
+//! - `Fn(<Name>, <Type>, <Rows>) -> String`: `pub const <Name>: &[<Type>] = &[
+//!   ... ];` with the rows indented one tab, each row comma-terminated.
 //! - `MUST` add a trailing comma only to rows that do not already end with one
 //!   (mechanism: the `trim_end().ends_with(',')` check).
 //!

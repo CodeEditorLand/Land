@@ -4,10 +4,10 @@
 //!
 //! - `Template::Apply::Fn(<Text>, <Params>)` MUST replace every supplied
 //!   placeholder token with its value and leave unknown tokens untouched.
-//! - `Template::Items::Fn(<Items>, <Indent>)` MUST render comma-terminated lines
-//!   with a leading and trailing newline, and `""` when empty.
-//! - `Template::Lines::Fn(<Items>, <Indent>)` MUST render lines without a trailing
-//!   newline, and `""` when empty.
+//! - `Template::Items::Fn(<Items>, <Indent>)` MUST render comma-terminated
+//!   lines with a leading and trailing newline, and `""` when empty.
+//! - `Template::Lines::Fn(<Items>, <Indent>)` MUST render lines without a
+//!   trailing newline, and `""` when empty.
 //!
 //! ## Limits
 //!

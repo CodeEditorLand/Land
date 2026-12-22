@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Path>, <Value>) -> Result<(), String>`: pretty JSON via
-//!   `serde_json`, written through `File::Write`.
+//! - `Fn(<Path>, <Value>) -> Result<(), String>`: pretty JSON via `serde_json`,
+//!   written through `File::Write`.
 //! - Refuses a serialisation or write failure as `Err` (mechanism: `Result`).
 //!
 //! ## Limits

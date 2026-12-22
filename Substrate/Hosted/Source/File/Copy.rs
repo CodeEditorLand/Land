@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<From>, <To>) -> Result<(), String>`: creates the destination
-//!   parent, then copies.
+//! - `Fn(<From>, <To>) -> Result<(), String>`: creates the destination parent,
+//!   then copies.
 //! - Refuses an unwritable parent or copy failure as `Err` (mechanism:
 //!   `Result`).
 //!

@@ -4,8 +4,8 @@
 //!
 //! - `Fn(&Value) -> Result<BBTreeSet<String>, String>`: the string `surfaces`
 //!   entries of a parsed dictionary, deduplicated, skipping empty names.
-//! - Refuses a missing `surfaces` array with ``missing `surfaces` array`` and
-//!   a non-string entry with `` `surfaces` entry is not a string`` (mechanism:
+//! - Refuses a missing `surfaces` array with ``missing `surfaces` array`` and a
+//!   non-string entry with `` `surfaces` entry is not a string`` (mechanism:
 //!   `ok_or_else`).
 //!
 //! ## Limits

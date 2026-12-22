@@ -5,8 +5,8 @@
 //! - `Fn(<Text>) -> String`: escapes `"`, `\`, newline, carriage return, tab
 //!   and control characters below `0x20` as `\uXXXX`; other characters pass
 //!   through unchanged.
-//! - `MUST` escape every control character below `0x20` (mechanism: the
-//!   `Each if (Each as u32) < 0x20` arm).
+//! - `MUST` escape every control character below `0x20` (mechanism: the `Each
+//!   if (Each as u32) < 0x20` arm).
 //!
 //! ## Limits
 //!

@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<TypeParams>, <Params>, <Return>, <Body>) -> String`: renders an arrow function expression with an optional type-parameter list and return type.
+//! - `Fn(<TypeParams>, <Params>, <Return>, <Body>) -> String`: renders an arrow
+//!   function expression with an optional type-parameter list and return type.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders an arrow function expression with an optional type-parameter list
 /// and return type.

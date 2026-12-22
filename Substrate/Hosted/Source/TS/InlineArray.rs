@@ -6,9 +6,8 @@
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders an inline array literal `[1, 2]`.
-pub fn Fn(Items:&[String]) -> String {
-	format!("[{}]", Items.join(", "))
-}
+pub fn Fn(Items:&[String]) -> String { format!("[{}]", Items.join(", ")) }

@@ -6,9 +6,8 @@
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders `<Target> = <Value>;`.
-pub fn Fn(Target:&str, Value:&str) -> String {
-	format!("{Target} = {Value};")
-}
+pub fn Fn(Target:&str, Value:&str) -> String { format!("{Target} = {Value};") }

@@ -6,7 +6,8 @@
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders a boolean literal.
 pub fn Fn(Value:bool) -> String {

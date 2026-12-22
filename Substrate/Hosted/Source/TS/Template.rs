@@ -2,7 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Literals>, <Exprs>) -> String`: renders a backtick template literal with `${<Expr>}` interpolations between the literal fragments; `Literals` has one more entry than `Exprs`.
+//! - `Fn(<Literals>, <Exprs>) -> String`: renders a backtick template literal
+//!   with `${<Expr>}` interpolations between the literal fragments; `Literals`
+//!   has one more entry than `Exprs`.
 //!
 //! ## Limits
 //!

@@ -6,7 +6,8 @@
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders `Value as const satisfies Type`.
 pub fn Fn(Value:&str, Type:&str) -> String {

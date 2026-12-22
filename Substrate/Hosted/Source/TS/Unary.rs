@@ -2,11 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Operator>, <Value>) -> String`: renders a unary expression, separating alphabetic operators from their operand with a space and punctuation operators without one.
+//! - `Fn(<Operator>, <Value>) -> String`: renders a unary expression,
+//!   separating alphabetic operators from their operand with a space and
+//!   punctuation operators without one.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders a unary expression, separating alphabetic operators from their
 /// operand with a space and punctuation operators without one.

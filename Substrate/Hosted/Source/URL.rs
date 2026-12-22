@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - Declares the leaves: `Build` (URL assembly from components), `File` (a
-//!   `file://` URL) and `QueryEncode` (query-value percent-encoding).
+//! - Declares the leaves: `Build` (URL assembly from components), `File` (a `file://`
+//!   URL) and `QueryEncode` (query-value percent-encoding).
 //! - `MUST` append `?<Query>` and `#<Fragment>` only when non-empty (mechanism:
 //!   `Build::Fn`).
 //! - `MUST` keep ASCII alphanumerics, `-`, `_`, `.` and `~` unescaped and use

@@ -3,29 +3,30 @@
 //! ## Contract
 //!
 //! - `TS::TypeAlias::Fn(<Name>, <Type>)` MUST render `type <Name> = <Type>;`.
-//! - `TS::Field::Fn(<Name>, <Type>, <Readonly>)` MUST prefix `readonly ` only when
-//!   `<Readonly>` is true and end with `;`.
-//! - `TS::Method::Fn(<Signature>, <Body>)` MUST render a bare declaration when the
-//!   body is `None` and append a tab-indented block when `Some`.
+//! - `TS::Field::Fn(<Name>, <Type>, <Readonly>)` MUST prefix `readonly ` only
+//!   when `<Readonly>` is true and end with `;`.
+//! - `TS::Method::Fn(<Signature>, <Body>)` MUST render a bare declaration when
+//!   the body is `None` and append a tab-indented block when `Some`.
 //! - `TS::Interface::Fn(<Name>, <Members>)` MUST wrap tab-indented members in
 //!   `interface <Name> { ... }`.
 //! - `TS::Declare::Fn(<Kind>, <Item>)` MUST render `declare <Kind> <Item>;`.
-//! - `TS::Call::Fn(<Receiver>, <Method>, <Args>, <Return>)` MUST prefix `return `
-//!   only when `<Return>` is true and render `<Receiver>.<Method>(<Args>);`.
-//! - `TS::Call_Function::Fn(<Name>, <Args>, <Return>)` MUST prefix `return ` only
-//!   when `<Return>` is true and render `<Name>(<Args>);`.
+//! - `TS::Call::Fn(<Receiver>, <Method>, <Args>, <Return>)` MUST prefix `return
+//!   ` only when `<Return>` is true and render `<Receiver>.<Method>(<Args>);`.
+//! - `TS::Call_Function::Fn(<Name>, <Args>, <Return>)` MUST prefix `return `
+//!   only when `<Return>` is true and render `<Name>(<Args>);`.
 //! - `TS::Block::Fn(<Items>)` MUST wrap tab-indented items in braces, rendering
 //!   `{}` for an empty list.
-//! - `TS::Object::Fn(<Members>)` MUST join members with commas; `TS::Const` MUST
-//!   render `const <Name>: <Type> = <Object>;` and omit the type when `None`.
+//! - `TS::Object::Fn(<Members>)` MUST join members with commas; `TS::Const`
+//!   MUST render `const <Name>: <Type> = <Object>;` and omit the type when
+//!   `None`.
 //! - `TS::Return::Fn(<Value>)` MUST render `return <Value>;`.
 //! - `TS::InlineArray::Fn(<Items>)` MUST join items with `, ` inside `[...]`.
 //! - `TS::Document::Fn(<Blocks>)` MUST drop empty blocks and join the rest with
 //!   blank lines, ending with one newline.
-//! - `TS::Function::Fn`/`TS::Function_Lines::Fn`/`TS::Signature::Fn`/`TS::Arrow::Fn` MUST compose
-//!   declarations from parameter and return nodes; `Member`, `Index`, `Binary`,
-//!   `Unary`, `Ternary`, `Template`, `As` and `Const_Satisfies` MUST compose
-//!   expressions without raw blocks.
+//! - `TS::Function::Fn`/`TS::Function_Lines::Fn`/`TS::Signature::Fn`/
+//!   `TS::Arrow::Fn` MUST compose declarations from parameter and return nodes;
+//!   `Member`, `Index`, `Binary`, `Unary`, `Ternary`, `Template`, `As` and
+//!   `Const_Satisfies` MUST compose expressions without raw blocks.
 //!
 //! ## Limits
 //!
@@ -93,7 +94,10 @@ fn TS_Renders_Declarations_And_Interfaces() {
 		)
 	);
 
-	assert_eq!(TS::Declare::Fn("const", "vscode:any"), "declare const vscode:any;");
+	assert_eq!(
+		TS::Declare::Fn("const", "vscode:any"),
+		"declare const vscode:any;"
+	);
 
 	assert_eq!(
 		TS::Declare::Fn("function", "checkSelector(selector: any):any"),
@@ -104,12 +108,22 @@ fn TS_Renders_Declarations_And_Interfaces() {
 #[test]
 fn TS_Renders_Objects_Calls_And_Blocks() {
 	assert_eq!(
-		TS::Call::Fn("extHostLanguageFeatures", "registerHoverProvider", "", false),
+		TS::Call::Fn(
+			"extHostLanguageFeatures",
+			"registerHoverProvider",
+			"",
+			false
+		),
 		"extHostLanguageFeatures.registerHoverProvider();"
 	);
 
 	assert_eq!(
-		TS::Call::Fn("extHostLanguageFeatures", "registerHoverProvider", "", true),
+		TS::Call::Fn(
+			"extHostLanguageFeatures",
+			"registerHoverProvider",
+			"",
+			true
+		),
 		"return extHostLanguageFeatures.registerHoverProvider();"
 	);
 
@@ -208,7 +222,10 @@ fn TS_Renders_Documents_Functions_And_Expressions() {
 	assert_eq!(
 		TS::Function_Lines::Fn(
 			"Resolve",
-			&[TS::Param::Fn("Env", "Readonly<Record<string, string | undefined>>")],
+			&[TS::Param::Fn(
+				"Env",
+				"Readonly<Record<string, string | undefined>>"
+			)],
 			Some("Record<string, string>"),
 			"{}",
 		),

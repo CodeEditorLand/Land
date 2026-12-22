@@ -718,7 +718,9 @@ fn Render(Node:&Node, Depth:usize) -> Vec<String> {
 }
 
 /// One element's attributes, every value quoted, in source order.
-fn Attributes(Attrs:&[(String, String)]) -> String { super::Attributes::Fn(Attrs) }
+fn Attributes(Attrs:&[(String, String)]) -> String {
+	super::Attributes::Fn(Attrs)
+}
 
 /// The text without the whitespace around it, keeping the em quad.
 fn Strip(Text:&str) -> String {

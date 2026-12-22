@@ -1,12 +1,14 @@
-//! # Hosted::TS::Call_Function: renders a bare function call <Name>(<Args>);, optionally prefixed with return 
+//! # Hosted::TS::Call_Function: renders a bare function call <Name>(<Args>);, optionally prefixed with return
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Args>, <Return>) -> String`: renders a bare function call `<Name>(<Args>);`, optionally prefixed with `return `.
+//! - `Fn(<Name>, <Args>, <Return>) -> String`: renders a bare function call
+//!   `<Name>(<Args>);`, optionally prefixed with `return `.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders a bare function call `<Name>(<Args>);`, optionally prefixed with
 /// `return `.

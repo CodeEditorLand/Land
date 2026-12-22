@@ -13,8 +13,8 @@
 //! ## Limits
 //!
 //! - No schema validation is performed.
-//! - Parsing and rendering are direct `serde_json` calls; these leaves add
-//!   only the file boundary.
+//! - Parsing and rendering are direct `serde_json` calls; these leaves add only
+//!   the file boundary.
 //!
 //! Schema index: `JSON` declares its child modules.
 

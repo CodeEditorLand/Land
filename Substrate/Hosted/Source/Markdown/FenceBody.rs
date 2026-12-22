@@ -5,8 +5,7 @@
 //! - `Fn(<Text>) -> String`: strips a leading fenced code block opening line
 //!   and trailing closing fence from a `.md` asset, preserving one trailing
 //!   newline; unfenced text is returned trimmed with one newline.
-//! - `MUST` return an empty string for an empty body (mechanism: early
-//!   return).
+//! - `MUST` return an empty string for an empty body (mechanism: early return).
 //!
 //! ## Limits
 //!

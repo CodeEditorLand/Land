@@ -2,16 +2,28 @@
 //!
 //! ## Contract
 //!
-//! - Declares the leaves: `Args`, `Array`, `Array_Spaced`, `Arrow`, `As`, `Assign`, `Binary`, `Blank`, `Block`, `Bool`, `Call`, `Call_Function`, `Call_Function_Lines`, `Comment`, `Const`, `Const_Satisfies`, `Declare`, `Doc`, `DocBlock`, `Document`, `Export`, `ExportDefault`, `Export_From`, `Field`, `ForOf`, `Function`, `Function_Lines`, `Generic`, `If`, `Indent`, `Index`, `InlineArray`, `InlineObject`, `InlineTypeLiteral`, `Interface`, `Invoke`, `Invoke_Function`, `Invoke_Lines`, `Lines`, `Member`, `Method`, `ModuleComment`, `New`, `Null`, `Number`, `Object`, `Object_Spaced`, `Param`, `Param_Default`, `Paren`, `Property`, `Quote`, `Return`, `Signature`, `Template`, `Ternary`, `Try`, `TypeAlias`, `TypeAlias_Lines`, `TypeLiteral`, `Unary`, `Undefined`, `Union`, `Union_Lines` (`Fn`).
-//! - `MUST` indent by tabs only and leave empty lines empty (mechanism: `Indent::Fn`).
-//! - Pure string builders: no parsing or validation of the TypeScript they receive.
-//! - Callers MUST compose nodes and never embed whole TypeScript blocks in string
-//!   literals.
+//! - Declares the leaves: `Args`, `Array`, `Array_Spaced`, `Arrow`, `As`,
+//!   `Assign`, `Binary`, `Blank`, `Block`, `Bool`, `Call`, `Call_Function`,
+//!   `Call_Function_Lines`, `Comment`, `Const`, `Const_Satisfies`, `Declare`,
+//!   `Doc`, `DocBlock`, `Document`, `Export`, `ExportDefault`, `Export_From`,
+//!   `Field`, `ForOf`, `Function`, `Function_Lines`, `Generic`, `If`, `Indent`,
+//!   `Index`, `InlineArray`, `InlineObject`, `InlineTypeLiteral`, `Interface`,
+//!   `Invoke`, `Invoke_Function`, `Invoke_Lines`, `Lines`, `Member`, `Method`,
+//!   `ModuleComment`, `New`, `Null`, `Number`, `Object`, `Object_Spaced`,
+//!   `Param`, `Param_Default`, `Paren`, `Property`, `Quote`, `Return`,
+//!   `Signature`, `Template`, `Ternary`, `Try`, `TypeAlias`, `TypeAlias_Lines`,
+//!   `TypeLiteral`, `Unary`, `Undefined`, `Union`, `Union_Lines` (`Fn`).
+//! - `MUST` indent by tabs only and leave empty lines empty (mechanism:
+//!   `Indent::Fn`).
+//! - Pure string builders: no parsing or validation of the TypeScript they
+//!   receive.
+//! - Callers MUST compose nodes and never embed whole TypeScript blocks in
+//!   string literals.
 //!
 //! ## Limits
 //!
-//! - Every leaf exposes one `Fn`; `Template` and the line-oriented invocations keep
-//!   their private helpers.
+//! - Every leaf exposes one `Fn`; `Template` and the line-oriented invocations
+//!   keep their private helpers.
 //!
 //! Schema index: `TS` declares its child modules.
 

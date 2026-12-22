@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Args>) -> String`: renders a bare function call expression with one argument per line.
+//! - `Fn(<Name>, <Args>) -> String`: renders a bare function call expression
+//!   with one argument per line.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders a bare function call expression with one argument per line.
 pub fn Fn(Name:&str, Args:&[String]) -> String {

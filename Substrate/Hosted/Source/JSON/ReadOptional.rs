@@ -4,7 +4,8 @@
 //!
 //! - `Fn(<Path>) -> Option<Value>`: `None` when unreadable or malformed
 //!   (mechanism: `Option`).
-//! - `MUST` read through `File::Read_Optional` (mechanism: `File::Read_Optional`).
+//! - `MUST` read through `File::Read_Optional` (mechanism:
+//!   `File::Read_Optional`).
 //!
 //! ## Limits
 //!

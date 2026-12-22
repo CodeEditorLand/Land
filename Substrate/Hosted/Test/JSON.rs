@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `JSON::Write::Fn(<Path>, <Value>)` MUST create missing parent directories and
-//!   write pretty JSON that `JSON::Read` parses back with the same value.
+//! - `JSON::Write::Fn(<Path>, <Value>)` MUST create missing parent directories
+//!   and write pretty JSON that `JSON::Read` parses back with the same value.
 //! - `JSON::ReadOptional::Fn(<Path>)` MUST return `None` for a missing file
 //!   (mechanism: `Option`).
 //! - `JSON::Parse::Fn(<Text>)` MUST parse valid JSON and MUST return `Err` for
@@ -34,8 +34,11 @@ fn JSON_Reads_Writes_And_Parses() {
 
 	let File = Root.join("nested").join("value.json");
 
-	JSON::Write::Fn(&File, &serde_json::json!({ "a": [1, 2], "name": "hosted" }))
-		.unwrap();
+	JSON::Write::Fn(
+		&File,
+		&serde_json::json!({ "a": [1, 2], "name": "hosted" }),
+	)
+	.unwrap();
 
 	let Value = JSON::Read::Fn(&File).unwrap();
 

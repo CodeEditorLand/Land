@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Target>, <Name>, <Args>) -> String`: renders a receiver call expression with one argument per line.
+//! - `Fn(<Target>, <Name>, <Args>) -> String`: renders a receiver call
+//!   expression with one argument per line.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders a receiver call expression with one argument per line.
 pub fn Fn(Target:&str, Name:&str, Args:&[String]) -> String {

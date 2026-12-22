@@ -14,10 +14,7 @@
 //!   themselves when they need `ExtHostRPC/<Shape>/$<method>`.
 //! - Shapes are ordered by the map, methods by the set.
 
-use bbtree::unsync::{
-	BBTreeMap,
-	BBTreeSet,
-};
+use bbtree::unsync::{BBTreeMap, BBTreeSet};
 
 /// Groups `ExtHostRPC` surfaces by shape with sorted, deduplicated methods.
 pub fn Fn<'a, I>(Surfaces:I) -> BBTreeMap<String, Vec<String>>

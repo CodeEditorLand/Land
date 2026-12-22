@@ -5,8 +5,7 @@
 //! - `Fn(<Items>, <Indent>) -> String`: renders comma-terminated items one per
 //!   line with a leading newline and trailing newline, each prefixed with
 //!   `<Indent>`; empty input yields `""`.
-//! - `MUST` return an empty string for an empty list (mechanism: early
-//!   return).
+//! - `MUST` return an empty string for an empty list (mechanism: early return).
 //!
 //! ## Limits
 //!

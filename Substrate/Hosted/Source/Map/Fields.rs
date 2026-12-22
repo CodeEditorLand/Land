@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Row>) -> impl Iterator<Item = &str>`: yields the string
-//!   `candidate`, `surface` and `tile` fields (through `Field::Fn`).
+//! - `Fn(<Row>) -> impl Iterator<Item = &str>`: yields the string `candidate`,
+//!   `surface` and `tile` fields (through `Field::Fn`).
 //! - `MUST` emit the fields in the order `candidate`, `surface`, `tile`
 //!   (mechanism: the key array order).
 //!

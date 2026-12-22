@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Blocks>) -> String`: trims blocks, drops empty ones, joins with
-//!   blank lines and ends with one newline; empty input yields `""`.
+//! - `Fn(<Blocks>) -> String`: trims blocks, drops empty ones, joins with blank
+//!   lines and ends with one newline; empty input yields `""`.
 //! - `MUST` drop empty blocks after trimming (mechanism: `filter`).
 //!
 //! ## Limits

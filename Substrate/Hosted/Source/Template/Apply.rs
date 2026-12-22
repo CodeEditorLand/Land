@@ -9,8 +9,7 @@
 //!
 //! ## Limits
 //!
-//! - Pure string substitution: no escaping, parsing or validation is
-//!   performed.
+//! - Pure string substitution: no escaping, parsing or validation is performed.
 //! - A later pair can rewrite text an earlier pair inserted.
 
 /// Replaces every placeholder token with its value.

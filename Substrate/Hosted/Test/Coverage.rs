@@ -2,12 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Coverage::Observed::Fn` MUST extract the top-level `observed` string array
-//!   leniently, ignoring non-strings, empty names and non-canonical bare names
-//!   and sorting the result.
+//! - `Coverage::Observed::Fn` MUST extract the top-level `observed` string
+//!   array leniently, ignoring non-strings, empty names and non-canonical bare
+//!   names and sorting the result.
 //! - `Coverage::Canonical::Fn` MUST accept only names containing `/`.
-//! - `Coverage::ReadObserved::Fn` MUST read and parse a coverage file and refuse
-//!   unreadable or malformed files (mechanism: `Result`).
+//! - `Coverage::ReadObserved::Fn` MUST read and parse a coverage file and
+//!   refuse unreadable or malformed files (mechanism: `Result`).
 //! - `Coverage::ObservedIn::Fn` MUST read `<Dir>/Coverage.json` before
 //!   `<Dir>/Target/Coverage.json` and yield an empty set when neither exists.
 //!
@@ -35,7 +35,8 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 		"route": { "observed": ["ignored"] }
 	});
 
-	let Observed:Vec<String> = Coverage::Observed::Fn(&Value).into_iter().collect();
+	let Observed:Vec<String> =
+		Coverage::Observed::Fn(&Value).into_iter().collect();
 
 	assert_eq!(
 		Observed,
@@ -45,7 +46,9 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 		]
 	);
 
-	assert!(Coverage::Canonical::Fn("VSCodeAPI/languages/registerHoverProvider"));
+	assert!(Coverage::Canonical::Fn(
+		"VSCodeAPI/languages/registerHoverProvider"
+	));
 
 	assert!(Coverage::Canonical::Fn("ExtHostRPC/MainThreadChatAgentsShape2"));
 

@@ -21,7 +21,8 @@ use bbtree::unsync::BBTreeSet;
 pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::Enum> {
 	let Text = crate::File::Read::Fn(Path).map_err(super::Error::Enum::Read)?;
 
-	let Value = crate::JSON::Parse::Fn(&Text).map_err(super::Error::Enum::Parse)?;
+	let Value =
+		crate::JSON::Parse::Fn(&Text).map_err(super::Error::Enum::Parse)?;
 
 	Ok(super::Observed::Fn(&Value))
 }

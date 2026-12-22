@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Markdown::Heading::Fn(<Level>, <Text>)` MUST clamp the level to at most 6 `#`
-//!   characters and render `#`-prefixed text.
-//! - `Markdown::Paragraph::Fn(<Text>)` MUST trim surrounding whitespace and keep
-//!   interior newlines.
+//! - `Markdown::Heading::Fn(<Level>, <Text>)` MUST clamp the level to at most 6
+//!   `#` characters and render `#`-prefixed text.
+//! - `Markdown::Paragraph::Fn(<Text>)` MUST trim surrounding whitespace and
+//!   keep interior newlines.
 //! - `Markdown::Bullet::Fn(<Items>)` MUST render one `- <Item>` line per item.
-//! - `Markdown::CodeBlock::Fn(<Language>, <Code>)` MUST fence the code with triple
-//!   backticks, trim trailing blank lines and label the fence with
+//! - `Markdown::CodeBlock::Fn(<Language>, <Code>)` MUST fence the code with
+//!   triple backticks, trim trailing blank lines and label the fence with
 //!   `<Language>`.
 //! - `Markdown::FenceBody::Fn(<Text>)` MUST strip a leading fenced opening line
 //!   and trailing closing fence, preserving one trailing newline.
@@ -30,7 +30,10 @@ use Hosted::Markdown;
 
 #[test]
 fn Markdown_Composes_Blocks_Into_A_Document() {
-	assert_eq!(Markdown::Heading::Fn(1, "Water overrides"), "# Water overrides");
+	assert_eq!(
+		Markdown::Heading::Fn(1, "Water overrides"),
+		"# Water overrides"
+	);
 
 	assert_eq!(Markdown::Heading::Fn(9, "Deep"), "###### Deep");
 
@@ -85,7 +88,10 @@ fn Markdown_Fence_Body_Strips_Opening_Line_And_Closing_Fence() {
 		"Generated note.\n"
 	);
 
-	assert_eq!(Markdown::FenceBody::Fn("Unfenced text.\n\n"), "Unfenced text.\n");
+	assert_eq!(
+		Markdown::FenceBody::Fn("Unfenced text.\n\n"),
+		"Unfenced text.\n"
+	);
 }
 
 #[test]

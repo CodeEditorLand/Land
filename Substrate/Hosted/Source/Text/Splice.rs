@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Source>, <Edits>) -> Result<String, String>`: applies sorted
-//!   `(start, end, replacement)` byte edits, refusing overlap or an
-//!   out-of-range span.
+//! - `Fn(<Source>, <Edits>) -> Result<String, String>`: applies sorted `(start,
+//!   end, replacement)` byte edits, refusing overlap or an out-of-range span.
 //! - Refuses overlap, a reversed span, an out-of-range span or a non-char
 //!   boundary as `Err("overlapping or out-of-range edit")` (mechanism:
 //!   `Result`).
@@ -15,7 +14,10 @@
 //! - Does not merge adjacent or equal edits; equal spans are refused.
 
 /// Applies sorted byte edits, refusing overlap or an out-of-range span.
-pub fn Fn(Source:&str, Edits:&[(usize, usize, String)]) -> Result<String, String> {
+pub fn Fn(
+	Source:&str,
+	Edits:&[(usize, usize, String)],
+) -> Result<String, String> {
 	let mut Last = 0usize;
 
 	for (Start, End, _) in Edits {

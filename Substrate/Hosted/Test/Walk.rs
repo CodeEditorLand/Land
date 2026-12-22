@@ -8,7 +8,8 @@
 //! - `Walk::Entries::Fn(<Root>)` MUST return the direct entries of `<Root>` and
 //!   MUST return an empty list for a missing directory (mechanism: `Vec` empty
 //!   on error).
-//! - `Walk::Directories::Fn(<Root>)` MUST return only the immediate subdirectories.
+//! - `Walk::Directories::Fn(<Root>)` MUST return only the immediate
+//!   subdirectories.
 //!
 //! ## Limits
 //!

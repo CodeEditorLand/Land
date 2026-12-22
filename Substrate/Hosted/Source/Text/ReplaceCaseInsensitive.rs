@@ -9,8 +9,8 @@
 //!
 //! ## Limits
 //!
-//! - ASCII case folding only (`to_ascii_lowercase`), so non-ASCII case pairs
-//!   do not match.
+//! - ASCII case folding only (`to_ascii_lowercase`), so non-ASCII case pairs do
+//!   not match.
 //! - Matching is by byte offset on the lowercased copy; the output is built
 //!   from the original text character by character.
 

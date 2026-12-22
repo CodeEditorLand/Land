@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Text>, <Levels>) -> String`: indents every non-empty line by `Levels` tabs.
+//! - `Fn(<Text>, <Levels>) -> String`: indents every non-empty line by `Levels`
+//!   tabs.
 //!
 //! ## Limits
 //!

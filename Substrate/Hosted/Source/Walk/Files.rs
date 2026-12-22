@@ -8,14 +8,11 @@
 //!
 //! ## Limits
 //!
-//! - Skips unreadable entries and yields no error; only
-//!   `FilesAnyResult::Fn` reports walk errors.
+//! - Skips unreadable entries and yields no error; only `FilesAnyResult::Fn`
+//!   reports walk errors.
 //! - An extension is compared without the leading dot.
 
-use std::path::{
-	Path,
-	PathBuf,
-};
+use std::path::{Path, PathBuf};
 
 /// Recursively lists files under `Dir`, optionally keeping one extension.
 pub fn Fn(Dir:&Path, Extension:Option<&str>) -> Vec<PathBuf> {

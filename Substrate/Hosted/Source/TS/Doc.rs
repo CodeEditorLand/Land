@@ -1,4 +1,4 @@
-//! # Hosted::TS::Doc: renders one single-line /** 
+//! # Hosted::TS::Doc: renders one single-line /**
 //!
 //! ## Contract
 //!
@@ -6,7 +6,8 @@
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders one single-line `/** ... */` doc comment.
 pub fn Fn(Text:&str) -> String { format!("/** {Text} */") }

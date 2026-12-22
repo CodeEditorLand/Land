@@ -8,8 +8,8 @@
 //!   string const) and `Parse` (read and parse one Rust file).
 //! - `MUST` emit through this module, never build Rust source with `format!`
 //!   (mechanism: every emitter composes these leaves).
-//! - `MUST` fall back to `Render::Fn` when `Pretty::Fn` cannot parse a
-//!   complete Rust file (mechanism: `match` on the parse).
+//! - `MUST` fall back to `Render::Fn` when `Pretty::Fn` cannot parse a complete
+//!   Rust file (mechanism: `match` on the parse).
 //!
 //! ## Limits
 //!

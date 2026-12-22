@@ -14,8 +14,10 @@ pub fn Fn(Arguments:&[String]) {
 		super::Usage::Fn();
 	}
 
-	let Snapshot =
-		super::Unwrap::Fn(crate::View::Refresh(super::Store_Path::Fn(Arguments), &Arguments[2]));
+	let Snapshot = super::Unwrap::Fn(crate::View::Refresh(
+		super::Store_Path::Fn(Arguments),
+		&Arguments[2],
+	));
 
 	for (Table, Digest) in &Snapshot.Reads {
 		println!("refresh	read {Table} {Digest}");

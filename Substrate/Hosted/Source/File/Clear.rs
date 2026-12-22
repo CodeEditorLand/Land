@@ -4,8 +4,8 @@
 //!
 //! - `Fn(<Dir>) -> Result<(), String>`: removes `<Dir>` if present, then
 //!   recreates it empty.
-//! - `MUST` discard the error from removing the old directory (mechanism:
-//!   `let _ = remove_dir_all`).
+//! - `MUST` discard the error from removing the old directory (mechanism: `let
+//!   _ = remove_dir_all`).
 //!
 //! ## Limits
 //!

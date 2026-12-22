@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Items>) -> String`: renders a multi-line array literal whose entries are comma-terminated.
+//! - `Fn(<Items>) -> String`: renders a multi-line array literal whose entries
+//!   are comma-terminated.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders a multi-line array literal whose entries are comma-terminated.
 pub fn Fn(Items:&[String]) -> String {

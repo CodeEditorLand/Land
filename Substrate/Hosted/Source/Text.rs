@@ -5,9 +5,9 @@
 //! - Declares the leaves: `Join` (join parts with one separator), `Splice`
 //!   (apply sorted byte edits) and `ReplaceCaseInsensitive` (case-insensitive
 //!   replacement).
-//! - Owns the `Builder` accumulator: `Builder::New()`, `Builder::Text(<Value>)`,
-//!   `Builder::Line(<Value>)`, `Builder::Char(<Value>)` and
-//!   `Builder::Finish() -> String`.
+//! - Owns the `Builder` accumulator: `Builder::New()`,
+//!   `Builder::Text(<Value>)`, `Builder::Line(<Value>)`,
+//!   `Builder::Char(<Value>)` and `Builder::Finish() -> String`.
 //! - `MUST` refuse overlapping or out-of-range splice spans (mechanism:
 //!   `Splice::Fn`).
 //!

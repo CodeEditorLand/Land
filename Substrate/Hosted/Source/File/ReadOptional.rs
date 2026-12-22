@@ -14,6 +14,4 @@
 use std::path::Path;
 
 /// Reads a file as UTF-8 text, returning `None` when unreadable.
-pub fn Fn(Path:&Path) -> Option<String> {
-	std::fs::read_to_string(Path).ok()
-}
+pub fn Fn(Path:&Path) -> Option<String> { std::fs::read_to_string(Path).ok() }

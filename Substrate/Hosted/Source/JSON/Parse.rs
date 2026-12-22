@@ -2,8 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Text>) -> Result<Value, String>`: parses JSON text with
-//!   `serde_json`.
+//! - `Fn(<Text>) -> Result<Value, String>`: parses JSON text with `serde_json`.
 //! - Refuses malformed JSON as `Err` with the `serde_json` message (mechanism:
 //!   `Result`/`map_err`).
 //!

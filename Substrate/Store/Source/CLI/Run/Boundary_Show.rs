@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Arguments:&[String]) -> ()`: the `Boundary_Show` verb handler; reads the
-//!   argv-shaped `Arguments` built by `CLI::Run::Fn`.
+//! - `Fn(Arguments:&[String]) -> ()`: the `Boundary_Show` verb handler; reads
+//!   the argv-shaped `Arguments` built by `CLI::Run::Fn`.
 //!
 //! ## Limits
 //!

@@ -2,11 +2,14 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Signature>, <Body>) -> String`: renders a method signature; with a rendered `Body` block it becomes a method implementation, otherwise the signature ends with `;`.
+//! - `Fn(<Signature>, <Body>) -> String`: renders a method signature; with a
+//!   rendered `Body` block it becomes a method implementation, otherwise the
+//!   signature ends with `;`.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders a method signature; with a rendered `Body` block it becomes a
 /// method implementation, otherwise the signature ends with `;`.

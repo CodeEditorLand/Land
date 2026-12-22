@@ -7,8 +7,7 @@
 //!
 //! ## Limits
 //!
-//! - Exists so callers compose blank lines as nodes instead of string
-//!   literals.
+//! - Exists so callers compose blank lines as nodes instead of string literals.
 
 /// Renders the empty line.
 pub fn Fn() -> String { String::new() }

@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Items>) -> String`: renders a multi-line array literal with blank lines between entries.
+//! - `Fn(<Items>) -> String`: renders a multi-line array literal with blank
+//!   lines between entries.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders a multi-line array literal with blank lines between entries.
 pub fn Fn(Items:&[String]) -> String {

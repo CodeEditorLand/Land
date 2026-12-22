@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Args>) -> String`: renders a bare function call expression `Name(Args)` without a semicolon.
+//! - `Fn(<Name>, <Args>) -> String`: renders a bare function call expression
+//!   `Name(Args)` without a semicolon.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders a bare function call expression `Name(Args)` without a semicolon.
-pub fn Fn(Name:&str, Args:&str) -> String {
-	format!("{Name}({Args})")
-}
+pub fn Fn(Name:&str, Args:&str) -> String { format!("{Name}({Args})") }

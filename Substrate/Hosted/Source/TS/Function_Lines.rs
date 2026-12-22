@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Params>, <Return>, <Body>) -> String`: renders one function declaration with one parameter per line and a trailing comma.
+//! - `Fn(<Name>, <Params>, <Return>, <Body>) -> String`: renders one function
+//!   declaration with one parameter per line and a trailing comma.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders one function declaration with one parameter per line and a trailing
 /// comma.

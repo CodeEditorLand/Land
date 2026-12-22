@@ -7,10 +7,9 @@
 //! - `Fn(<Source>) -> &'static str`: classifies a corroboration source label
 //!   into `Probe` (`Harness/Events.json` / `Events.json`), `Oracle`
 //!   (`OracleExecution.json`), `Replay` (`Replay.json`), `Static`
-//!   (`Policy.json` / `Unobservable.json`) or `Unknown`. A leading
-//!   `<family>:` prefix is honored (`probe:`, `oracle:`, `replay:`,
-//!   `static:`, `policy:`, `unobservable:`); bare ledger names are matched by
-//!   path suffix.
+//!   (`Policy.json` / `Unobservable.json`) or `Unknown`. A leading `<family>:`
+//!   prefix is honored (`probe:`, `oracle:`, `replay:`, `static:`, `policy:`,
+//!   `unobservable:`); bare ledger names are matched by path suffix.
 //! - `MUST` honor the prefix case-insensitively before suffix matching
 //!   (mechanism: the `split_once(':')` match).
 //!

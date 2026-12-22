@@ -13,20 +13,11 @@
 //! - `Skip` matches directory names at any depth except the root itself.
 //! - An extension is compared without the leading dot.
 
-use std::path::{
-	Path,
-	PathBuf,
-};
+use std::path::{Path, PathBuf};
 
 /// Recursively lists files under `Dir`, keeping any of `Extensions`; an empty
 /// list keeps every file. Directory names in `Skip` are not descended into.
-pub fn Fn(
-	Dir:&Path,
-
-	Extensions:&[&str],
-
-	Skip:&[&str],
-) -> Vec<PathBuf> {
+pub fn Fn(Dir:&Path, Extensions:&[&str], Skip:&[&str]) -> Vec<PathBuf> {
 	let mut Out:Vec<PathBuf> = walkdir::WalkDir::new(Dir)
 		.into_iter()
 		.filter_entry(|Item| {

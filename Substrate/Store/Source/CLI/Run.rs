@@ -21,7 +21,14 @@
 //!
 //! ## Leaves
 //!
-//! - `Advance`, `Ask`, `Boundary_Show`, `Change`, `Changes`, `Channels`, `Check`, `Checks`, `Columns`, `Composition`, `Concepts`, `Consumer_Show`, `Consumers`, `Defaults`, `Eval`, `Fanout`, `Freeze`, `Host`, `Hosts`, `Key`, `Land`, `Listeners`, `Machine`, `Machines`, `Manifests`, `Migrate`, `Normalise`, `Plan`, `Plan_Show`, `Plans`, `Poll`, `Project`, `Publish`, `Rails`, `Reach`, `Reducers`, `Refresh`, `Route`, `Routes`, `Schema_Show`, `Select`, `Services`, `Steps`, `Store_Path`, `Subscriptions`, `Surface`, `Touches`, `Unwrap`, `Usage`, `Verify` (`Fn`).
+//! - `Advance`, `Ask`, `Boundary_Show`, `Change`, `Changes`, `Channels`,
+//!   `Check`, `Checks`, `Columns`, `Composition`, `Concepts`, `Consumer_Show`,
+//!   `Consumers`, `Defaults`, `Eval`, `Fanout`, `Freeze`, `Host`, `Hosts`,
+//!   `Key`, `Land`, `Listeners`, `Machine`, `Machines`, `Manifests`, `Migrate`,
+//!   `Normalise`, `Plan`, `Plan_Show`, `Plans`, `Poll`, `Project`, `Publish`,
+//!   `Rails`, `Reach`, `Reducers`, `Refresh`, `Route`, `Routes`, `Schema_Show`,
+//!   `Select`, `Services`, `Steps`, `Store_Path`, `Subscriptions`, `Surface`,
+//!   `Touches`, `Unwrap`, `Usage`, `Verify` (`Fn`).
 
 use crate::CLI::Verb::Enum;
 
@@ -152,7 +159,9 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Poll::Fn(&Arguments);
 		},
 
-		Some(Enum::Services { Store }) => Services::Fn(&Args!("services", Store)),
+		Some(Enum::Services { Store }) => {
+			Services::Fn(&Args!("services", Store))
+		},
 
 		Some(Enum::Channels { Store, Filter }) => {
 			let mut Arguments = Args!("channels", Store);
@@ -166,7 +175,9 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 
 		Some(Enum::Changes { Store }) => Changes::Fn(&Args!("changes", Store)),
 
-		Some(Enum::Machines { Store }) => Machines::Fn(&Args!("machines", Store)),
+		Some(Enum::Machines { Store }) => {
+			Machines::Fn(&Args!("machines", Store))
+		},
 
 		Some(Enum::Plans { Store }) => Plans::Fn(&Args!("plans", Store)),
 
@@ -246,7 +257,9 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 			Select::Fn(&Args!("select", Store, Composition))
 		},
 
-		Some(Enum::Defaults { Store }) => Defaults::Fn(&Args!("defaults", Store)),
+		Some(Enum::Defaults { Store }) => {
+			Defaults::Fn(&Args!("defaults", Store))
+		},
 
 		Some(Enum::Subscriptions { Store }) => {
 			Subscriptions::Fn(&Args!("subscriptions", Store))
@@ -284,11 +297,15 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 
 		Some(Enum::Checks { Store }) => Checks::Fn(&Args!("checks", Store)),
 
-		Some(Enum::Reducers { Store }) => Reducers::Fn(&Args!("reducers", Store)),
+		Some(Enum::Reducers { Store }) => {
+			Reducers::Fn(&Args!("reducers", Store))
+		},
 
 		Some(Enum::Freeze { Store }) => Freeze::Fn(&Args!("freeze", Store)),
 
-		Some(Enum::Concepts { Store }) => Concepts::Fn(&Args!("concepts", Store)),
+		Some(Enum::Concepts { Store }) => {
+			Concepts::Fn(&Args!("concepts", Store))
+		},
 
 		Some(Enum::Fanout { Store }) => Fanout::Fn(&Args!("fanout", Store)),
 

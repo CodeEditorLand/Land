@@ -3,8 +3,7 @@
 //! ## Contract
 //!
 //! - `Fn(<Signature>, <Body>) -> String`: `<Signature> <Body>`.
-//! - `MUST` separate signature and body with one space (mechanism:
-//!   `format!`).
+//! - `MUST` separate signature and body with one space (mechanism: `format!`).
 //!
 //! ## Limits
 //!

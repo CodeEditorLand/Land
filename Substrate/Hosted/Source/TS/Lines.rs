@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Items>) -> String`: joins non-empty lines with one newline and ends with one newline.
+//! - `Fn(<Items>) -> String`: joins non-empty lines with one newline and ends
+//!   with one newline.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Joins non-empty lines with one newline and ends with one newline.
 pub fn Fn(Items:&[String]) -> String {

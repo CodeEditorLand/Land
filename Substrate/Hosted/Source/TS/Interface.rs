@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Name>, <Members>) -> String`: renders an interface declaration with its members indented.
+//! - `Fn(<Name>, <Members>) -> String`: renders an interface declaration with
+//!   its members indented.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Renders an interface declaration with its members indented.
 pub fn Fn(Name:&str, Members:&[String]) -> String {

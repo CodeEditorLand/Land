@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Code::EnvKey::Fn` MUST try every prefix when an earlier prefix matches but
-//!   its tail is invalid.
+//! - `Code::EnvKey::Fn` MUST try every prefix when an earlier prefix matches
+//!   but its tail is invalid.
 //! - `ExtHostRPC::Split` MUST refuse a method segment containing `/`.
 //! - `Text::Splice` MUST refuse edits whose boundaries split a UTF-8 character.
 //! - `Markdown::Format::Fn` MUST close an element whose only child is

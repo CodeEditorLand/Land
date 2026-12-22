@@ -2,11 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Blocks>) -> String`: joins top-level blocks with blank lines and ends the document with one newline.
+//! - `Fn(<Blocks>) -> String`: joins top-level blocks with blank lines and ends
+//!   the document with one newline.
 //!
 //! ## Limits
 //!
-//! - Pure string builder: no parsing or validation of the TypeScript it receives.
+//! - Pure string builder: no parsing or validation of the TypeScript it
+//!   receives.
 
 /// Joins top-level blocks with blank lines and ends the document with one
 /// newline.

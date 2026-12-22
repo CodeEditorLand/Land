@@ -12,10 +12,7 @@
 //! - The fallback path is not resolved; callers cannot tell whether
 //!   canonicalisation succeeded.
 
-use std::path::{
-	Path,
-	PathBuf,
-};
+use std::path::{Path, PathBuf};
 
 /// Canonicalises `Path`, falling back to the path itself when it cannot.
 pub fn Fn(Path:&Path) -> PathBuf {

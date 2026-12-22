@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - `Fn(<Scheme>, <Authority>, <Path>, <Query>, <Fragment>) -> String`:
-//!   assembles `<Scheme>://<Authority><Path>` with `?<Query>` and
-//!   `#<Fragment>` appended only when non-empty.
-//! - `MUST` append `?` only for a non-empty query and `#` only for a
-//!   non-empty fragment (mechanism: `is_empty` checks).
+//!   assembles `<Scheme>://<Authority><Path>` with `?<Query>` and `#<Fragment>`
+//!   appended only when non-empty.
+//! - `MUST` append `?` only for a non-empty query and `#` only for a non-empty
+//!   fragment (mechanism: `is_empty` checks).
 //!
 //! ## Limits
 //!

@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Arguments:&[String]) -> &std::path::Path`: the `Store_Path` verb handler; reads the
-//!   argv-shaped `Arguments` built by `CLI::Run::Fn`.
+//! - `Fn(Arguments:&[String]) -> &std::path::Path`: the `Store_Path` verb
+//!   handler; reads the argv-shaped `Arguments` built by `CLI::Run::Fn`.
 //!
 //! ## Limits
 //!

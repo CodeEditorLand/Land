@@ -42,7 +42,9 @@ const Terminal_Header_Text:&str = include_str!("Emit/Terminals.md");
 
 /// Strips the fence from a documented header asset (a `.md` file holding one
 /// fenced `rust` block); the header ends with one newline.
-pub fn Header_Asset(Text:&str) -> String { Hosted::Markdown::FenceBody::Fn(Text) }
+pub fn Header_Asset(Text:&str) -> String {
+	Hosted::Markdown::FenceBody::Fn(Text)
+}
 
 /// Renders the documented header for one generated table template.
 pub fn Table_Header(Table:&str, Tuple:&str, Lookup:&str) -> String {

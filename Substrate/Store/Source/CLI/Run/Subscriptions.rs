@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(Arguments:&[String]) -> ()`: the `Subscriptions` verb handler; reads the
-//!   argv-shaped `Arguments` built by `CLI::Run::Fn`.
+//! - `Fn(Arguments:&[String]) -> ()`: the `Subscriptions` verb handler; reads
+//!   the argv-shaped `Arguments` built by `CLI::Run::Fn`.
 //!
 //! ## Limits
 //!
