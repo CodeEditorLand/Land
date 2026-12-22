@@ -1,0 +1,24 @@
+//! # Hosted::Map::Read: read and parse a map file
+//!
+//! ## Contract
+//!
+//! - `Fn(<Path>) -> Result<Value, Error::Enum>`: reads and parses
+//!   `Map/Mountain.json`.
+//! - Refuses an unreadable file as `Error::Enum::Read` and a parse failure as
+//!   `Error::Enum::Parse` (mechanism: `Result`/`map_err`).
+//!
+//! ## Limits
+//!
+//! - Does not validate the map shape; callers use `Rows::Fn` and friends.
+//! - Reads the whole file into memory.
+
+use std::path::Path;
+
+use serde_json::Value;
+
+/// Reads and parses a map file.
+pub fn Fn(Path:&Path) -> Result<Value, super::Error::Enum> {
+	let Text = crate::File::Read::Fn(Path).map_err(super::Error::Enum::Read)?;
+
+	crate::JSON::Parse::Fn(&Text).map_err(super::Error::Enum::Parse)
+}
