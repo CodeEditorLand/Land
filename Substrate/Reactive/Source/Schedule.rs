@@ -188,12 +188,11 @@ fn Days_From_Civil(Year:i64, Month:i64, Day:i64) -> i64 {
 
 	let Yoe = Year - Era * 400;
 
-	let Doy =
-		(153 * (Month + if Month > 2 { -3 } else { 9 }) + 2) / 5 + Day - 1;
-
-	let Doe = Yoe * 365 + Yoe / 4 - Yoe / 100 + Doy;
-
-	Era * 146_097 + Doe - 719_468
+	Era * 146_097
+		+ (Yoe * 365 + Yoe / 4 - Yoe / 100
+			+ ((153 * (Month + if Month > 2 { -3 } else { 9 }) + 2) / 5 + Day
+				- 1))
+		- 719_468
 }
 
 fn Civil_From_Days(Days:i64) -> (i64, i64, i64) {

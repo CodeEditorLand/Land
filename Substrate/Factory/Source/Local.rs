@@ -29,16 +29,14 @@ pub fn Fn(Source:&str) -> Result<Vec<Table>, String> {
 /// `Configuration/Source/Template.rs`, `Source/Template.rs`,
 /// `Configuration/Source/Lexeme.rs`, `Source/Lexeme.rs`.
 pub fn Find(Root:&Path, Name:&str) -> Result<Table, String> {
-	let Candidates = [
+	let mut Seen:Vec<String> = Vec::new();
+
+	for Relative in [
 		"Configuration/Source/Template.rs",
 		"Source/Template.rs",
 		"Configuration/Source/Lexeme.rs",
 		"Source/Lexeme.rs",
-	];
-
-	let mut Seen:Vec<String> = Vec::new();
-
-	for Relative in Candidates {
+	] {
 		let At = Root.join(Relative);
 
 		if !At.is_file() {

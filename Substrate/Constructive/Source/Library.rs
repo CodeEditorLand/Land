@@ -547,12 +547,11 @@ mod Requirements_Test {
 			}
 		}
 
-		let Registry = B!(std::fs::read_to_string(Root.join(
-				"Element/Mountain/Configuration/Source/Command/Registry.rs"
-			)) |> Default);
-
 		assert!(
-			Registry.contains("Generated/Commands.rs"),
+			B!(std::fs::read_to_string(Root.join(
+				"Element/Mountain/Configuration/Source/Command/Registry.rs"
+			)) |> Default)
+			.contains("Generated/Commands.rs"),
 			"Mountain Command/Registry.rs must include the generated registry"
 		);
 	}
@@ -561,12 +560,11 @@ mod Requirements_Test {
 	fn mountain_editor_plan_comes_from_store() {
 		let Root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
 
-		let Build = B!(std::fs::read_to_string(Root.join(
-			"Element/Mountain/Configuration/Build.rs"
-		)) |> Default);
-
 		assert!(
-			!Build.contains("Editor.json"),
+			!B!(std::fs::read_to_string(Root.join(
+			"Element/Mountain/Configuration/Build.rs"
+		)) |> Default)
+			.contains("Editor.json"),
 			"Mountain/Build.rs must read the Editor plan from Knowledge.redb, \
 			 not Plan/Editor.json"
 		);
@@ -597,12 +595,11 @@ mod Requirements_Test {
 			"an extension's command must not be pre-registered by Mountain"
 		);
 
-		let Registry = B!(std::fs::read_to_string(Root.join(
-				"Element/Mountain/Configuration/Source/Command/Registry.rs"
-			)) |> Default);
-
 		assert!(
-			Registry.contains("Routes.rs"),
+			B!(std::fs::read_to_string(Root.join(
+				"Element/Mountain/Configuration/Source/Command/Registry.rs"
+			)) |> Default)
+			.contains("Routes.rs"),
 			"Mountain Command/Registry.rs must include the generated Routes.rs"
 		);
 
@@ -696,15 +693,16 @@ mod Requirements_Test {
 		)
 		.expect("reduces Desktop rails");
 
-		let Desktop_Manifest = Store::Manifest::Derive_From_Rails(
-			Desktop,
-			&Desktop_Rails,
-			&Capabilities,
-			&Routes,
-		);
-
 		assert!(
-			Desktop_Manifest.Included.iter().any(|Each| {
+			Store::Manifest::Derive_From_Rails(
+				Desktop,
+				&Desktop_Rails,
+				&Capabilities,
+				&Routes,
+			)
+			.Included
+			.iter()
+			.any(|Each| {
 				Each == "route:workbench.action.closeActiveEditor|CloseDocument"
 			}),
 			"Desktop+Sky manifest must include the closeActiveEditor route"
@@ -717,13 +715,15 @@ mod Requirements_Test {
 		std::fs::write(&Scratch, b"binary with sky://command/execute inside")
 			.expect("writes probe");
 
-		let Hits = Store::Manifest::Scan_Binary(
-			&Scratch,
-			&Headless_Manifest.Forbidden,
-		)
-		.expect("scans");
-
-		assert!(Hits.iter().any(|Each| Each == "sky://command/execute"));
+		assert!(
+			Store::Manifest::Scan_Binary(
+				&Scratch,
+				&Headless_Manifest.Forbidden,
+			)
+			.expect("scans")
+			.iter()
+			.any(|Each| Each == "sky://command/execute")
+		);
 
 		std::fs::write(&Scratch, b"binary with nothing forbidden")
 			.expect("writes probe");
@@ -774,12 +774,18 @@ mod Requirements_Test {
 		.expect("reduces rails");
 
 		for One in &Expected {
-			let Found =
-				Rails.iter().find(|Each| Each.ID == One.ID).unwrap_or_else(
-					|| panic!("rail `{}` is absent from the store", One.ID),
-				);
-
-			assert_eq!(Found.State, One.State, "rail `{}` is stale", One.ID);
+			assert_eq!(
+				Rails
+					.iter()
+					.find(|Each| Each.ID == One.ID)
+					.unwrap_or_else(|| {
+						panic!("rail `{}` is absent from the store", One.ID)
+					},)
+					.State,
+				One.State,
+				"rail `{}` is stale",
+				One.ID
+			);
 		}
 
 		let Subscriptions =
@@ -816,11 +822,9 @@ mod Requirements_Test {
 			 a crate"
 		);
 
-		let Cargo = B!(std::fs::read_to_string(Root.join("Element/Mountain/Cargo.toml"))
-				|> Default);
-
 		assert!(
-			!Cargo.contains("Substrate/Composition"),
+			!B!(std::fs::read_to_string(Root.join("Element/Mountain/Cargo.toml"))
+				|> Default).contains("Substrate/Composition"),
 			"Mountain must not depend on Substrate/Composition"
 		);
 
@@ -874,16 +878,13 @@ mod Requirements_Test {
 
 		let _Guard = B!(Locked(Store_Lock()));
 
-		let Rows = Store::Route::Read(&Knowledge).expect("reads routes");
-
-		let Expected = Store::Model::Routes("Mountain", "working-tree", &Rows);
-
-		let At = Root.join("Element/Mountain/Model/Commands.md");
-
-		let Actual = B!(std::fs::read_to_string(&At) |> Default);
-
 		assert_eq!(
-			Actual, Expected,
+			B!(std::fs::read_to_string(&Root.join("Element/Mountain/Model/Commands.md")) |> Default),
+			Store::Model::Routes(
+				"Mountain",
+				"working-tree",
+				&Store::Route::Read(&Knowledge).expect("reads routes")
+			),
 			"Element/Mountain/Model/Commands.md is stale: re-run `store \
 			 project <store> Mountain Element/Mountain`"
 		);
@@ -926,22 +927,18 @@ mod Requirements_Test {
 		)
 		.expect("reduces rails");
 
-		let Manifest = Store::Manifest::Derive_From_Rails(
-			Composition,
-			&Rails,
-			&Capabilities,
-			&Routes,
-		);
-
-		let Expected =
-			Store::Model::Manifests("Mountain", "working-tree", &[Manifest]);
-
-		let At = Root.join("Element/Mountain/Model/Manifest.md");
-
-		let Actual = B!(std::fs::read_to_string(&At) |> Default);
-
 		assert_eq!(
-			Actual, Expected,
+			B!(std::fs::read_to_string(&Root.join("Element/Mountain/Model/Manifest.md")) |> Default),
+			Store::Model::Manifests(
+				"Mountain",
+				"working-tree",
+				&[Store::Manifest::Derive_From_Rails(
+					Composition,
+					&Rails,
+					&Capabilities,
+					&Routes,
+				)]
+			),
 			"Element/Mountain/Model/Manifest.md is stale: re-run `store \
 			 project <store> Mountain Element/Mountain`"
 		);
@@ -959,16 +956,13 @@ mod Requirements_Test {
 
 		let _Guard = B!(Locked(Store_Lock()));
 
-		let Rows = Store::Rail::Read(&Knowledge).expect("reads rails");
-
-		let Expected = Store::Model::Rails("Mountain", "working-tree", &Rows);
-
-		let At = Root.join("Element/Mountain/Model/Rails.md");
-
-		let Actual = B!(std::fs::read_to_string(&At) |> Default);
-
 		assert_eq!(
-			Actual, Expected,
+			B!(std::fs::read_to_string(&Root.join("Element/Mountain/Model/Rails.md")) |> Default),
+			Store::Model::Rails(
+				"Mountain",
+				"working-tree",
+				&Store::Rail::Read(&Knowledge).expect("reads rails")
+			),
 			"Element/Mountain/Model/Rails.md is stale: re-run `store project \
 			 <store> Mountain Element/Mountain`"
 		);
@@ -986,16 +980,13 @@ mod Requirements_Test {
 
 		let _Guard = B!(Locked(Store_Lock()));
 
-		let Rows = Store::Channel::Read(&Knowledge).expect("reads channels");
-
-		let Expected = Store::Model::Channels("Wind", "working-tree", &Rows);
-
-		let At = Root.join("Element/Wind/Model/Channels.md");
-
-		let Actual = B!(std::fs::read_to_string(&At) |> Default);
-
 		assert_eq!(
-			Actual, Expected,
+			B!(std::fs::read_to_string(&Root.join("Element/Wind/Model/Channels.md")) |> Default),
+			Store::Model::Channels(
+				"Wind",
+				"working-tree",
+				&Store::Channel::Read(&Knowledge).expect("reads channels")
+			),
 			"Element/Wind/Model/Channels.md is stale: re-run `store project \
 			 <store> Wind Element/Wind`"
 		);
@@ -1013,16 +1004,13 @@ mod Requirements_Test {
 
 		let _Guard = B!(Locked(Store_Lock()));
 
-		let Rows = Store::Service::Read(&Knowledge).expect("reads services");
-
-		let Expected = Store::Model::Services("Wind", "working-tree", &Rows);
-
-		let At = Root.join("Element/Wind/Model/Services.md");
-
-		let Actual = B!(std::fs::read_to_string(&At) |> Default);
-
 		assert_eq!(
-			Actual, Expected,
+			B!(std::fs::read_to_string(&Root.join("Element/Wind/Model/Services.md")) |> Default),
+			Store::Model::Services(
+				"Wind",
+				"working-tree",
+				&Store::Service::Read(&Knowledge).expect("reads services")
+			),
 			"Element/Wind/Model/Services.md is stale: re-run `store project \
 			 <store> Wind Element/Wind`"
 		);
@@ -1040,16 +1028,13 @@ mod Requirements_Test {
 
 		let _Guard = B!(Locked(Store_Lock()));
 
-		let Rows = Store::Route::Read(&Knowledge).expect("reads routes");
-
-		let Expected = Store::Model::Routes("Sky", "working-tree", &Rows);
-
-		let At = Root.join("Element/Sky/Model/Commands.md");
-
-		let Actual = B!(std::fs::read_to_string(&At) |> Default);
-
 		assert_eq!(
-			Actual, Expected,
+			B!(std::fs::read_to_string(&Root.join("Element/Sky/Model/Commands.md")) |> Default),
+			Store::Model::Routes(
+				"Sky",
+				"working-tree",
+				&Store::Route::Read(&Knowledge).expect("reads routes")
+			),
 			"Element/Sky/Model/Commands.md is stale: re-run `store project \
 			 <store> Sky Element/Sky`"
 		);
@@ -1109,17 +1094,13 @@ mod Requirements_Test {
 
 		let _Guard = B!(Locked(Store_Lock()));
 
-		let Rows = Store::Feature::Read(&Knowledge).expect("reads features");
-
-		let Expected =
-			Store::Model::Features("Maintain", "working-tree", &Rows);
-
-		let At = Root.join("Element/Maintain/Model/Features.md");
-
-		let Actual = B!(std::fs::read_to_string(&At) |> Default);
-
 		assert_eq!(
-			Actual, Expected,
+			B!(std::fs::read_to_string(&Root.join("Element/Maintain/Model/Features.md")) |> Default),
+			Store::Model::Features(
+				"Maintain",
+				"working-tree",
+				&Store::Feature::Read(&Knowledge).expect("reads features")
+			),
 			"Element/Maintain/Model/Features.md is stale: re-run `store \
 			 project <store> Maintain Element/Maintain`"
 		);
@@ -1137,18 +1118,14 @@ mod Requirements_Test {
 
 		let _Guard = B!(Locked(Store_Lock()));
 
-		let Rows =
-			Store::Capability::Read(&Knowledge).expect("reads capabilities");
-
-		let Expected =
-			Store::Model::Capabilities("Mountain", "working-tree", &Rows);
-
-		let At = Root.join("Element/Mountain/Model/Capabilities.md");
-
-		let Actual = B!(std::fs::read_to_string(&At) |> Default);
-
 		assert_eq!(
-			Actual, Expected,
+			B!(std::fs::read_to_string(&Root.join("Element/Mountain/Model/Capabilities.md")) |> Default),
+			Store::Model::Capabilities(
+				"Mountain",
+				"working-tree",
+				&Store::Capability::Read(&Knowledge)
+					.expect("reads capabilities")
+			),
 			"Element/Mountain/Model/Capabilities.md is stale: re-run `store \
 			 project <store> Mountain Element/Mountain`"
 		);

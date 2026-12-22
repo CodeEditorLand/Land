@@ -27,23 +27,23 @@ use Hosted::Code;
 
 #[test]
 fn Code_Renders_Ident_And_Reads_Const() {
-	let Ident = Code::Ident::Fn("Hosted_Node");
+	assert_eq!(Code::Ident::Fn("Hosted_Node").to_string(), "Hosted_Node");
 
-	assert_eq!(Ident.to_string(), "Hosted_Node");
-
-	let Rendered = Code::Render::Fn(
-		quote::quote! { pub const A:&str = "a"; },
-		"// header",
+	assert_eq!(
+		Code::Render::Fn(
+			quote::quote! { pub const A:&str = "a"; },
+			"// header",
+		),
+		"// header\npub const A : & str = \"a\" ;\n"
 	);
 
-	assert_eq!(Rendered, "// header\npub const A : & str = \"a\" ;\n");
-
-	let Pretty = Code::Pretty::Fn(
-		quote::quote! { pub const A:&str = "a"; },
-		"// header",
+	assert_eq!(
+		Code::Pretty::Fn(
+			quote::quote! { pub const A:&str = "a"; },
+			"// header",
+		),
+		"// header\npub const A: &str = \"a\";\n"
 	);
-
-	assert_eq!(Pretty, "// header\npub const A: &str = \"a\";\n");
 
 	assert_eq!(
 		Code::Const::Fn("pub const TILE:&str = \"Hosted/A\";\n", "TILE")

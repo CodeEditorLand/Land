@@ -105,9 +105,10 @@ fn Providers_Qualify_And_Round_Trip() {
 
 	assert!(Provider.Is_Qualified());
 
-	let Parsed = Composite::Provider::Parse(&Provider.Text()).expect("parse");
-
-	assert_eq!(Parsed, Provider);
+	assert_eq!(
+		Composite::Provider::Parse(&Provider.Text()).expect("parse"),
+		Provider
+	);
 
 	Composite::Providers_Qualified(&[Provider.clone()]).unwrap();
 
@@ -155,9 +156,10 @@ fn Native_Traits_Are_Pure() {
 
 	assert_eq!(Empty_Environment.Get("missing"), None);
 
-	let Empty = Composite::Empty;
-
-	assert_eq!(Composite::Value_Provider::Provide(&Empty, "missing"), None);
+	assert_eq!(
+		Composite::Value_Provider::Provide(&Composite::Empty, "missing"),
+		None
+	);
 }
 
 #[test]

@@ -135,13 +135,11 @@ pub fn Fn(Package:&Path) -> super::Error::Result::Type<Struct> {
 			None => PathBuf::from(&Name),
 		};
 
-		let Ignored = match &Handle {
+		match match &Handle {
 			Some(Each) => Each.is_path_ignored(&At).unwrap_or(false),
 
 			None => false,
-		};
-
-		match Ignored {
+		} {
 			true => continue,
 
 			false => {},

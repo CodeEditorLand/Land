@@ -39,13 +39,14 @@ fn Group_Pieces(Source:&str) -> Vec<Piece> {
 
 #[test]
 fn Fn_Parses_Atoms_Shapes_And_Pipes() {
-	let Source = r#"
+	let Parsed = Block_Module::Fn(&Pieces(
+		r#"
 		atom Key(Key) = quote { #Input.get(#Key) };
 		shape S(X) = X |> Key("k");
 		shape T(X) = X Then Key("k");
-	"#;
-
-	let Parsed = Block_Module::Fn(&Pieces(Source)).expect("parses");
+	"#,
+	))
+	.expect("parses");
 
 	assert!(!Parsed.Local);
 
@@ -157,13 +158,9 @@ fn Argument_Splits_Top_Level_Commas_And_Drops_Trailing_Comma() {
 
 	assert_eq!(Render::Text(&Trailing[2]), "f(x,y)");
 
-	let Plain = Argument::Fn(&Group_Pieces("Foo(a, b)"));
+	assert_eq!(Argument::Fn(&Group_Pieces("Foo(a, b)")).len(), 2);
 
-	assert_eq!(Plain.len(), 2);
-
-	let Empty = Argument::Fn(&Group_Pieces("Foo()"));
-
-	assert!(Empty.is_empty());
+	assert!(Argument::Fn(&Group_Pieces("Foo()")).is_empty());
 
 	let Leading = Argument::Fn(&Group_Pieces("Foo(a,,b)"));
 

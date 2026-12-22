@@ -53,29 +53,33 @@ pub fn Fn(Text:&str) -> Result<Summary::Type, Fault> {
 			// An `impl` is anonymous; the name is the type it is for, which is
 			// what a consumer searches by.
 			Item::Impl(One) => {
-				let Name = match &*One.self_ty {
-					syn::Type::Path(Path) => {
-						S!(
-							Path.path.segments.last()
-								|> Map(|Each| Each.ident.to_string())
-								|> Default
-						)
+				Push(
+					&mut Items,
+					"impl",
+					match &*One.self_ty {
+						syn::Type::Path(Path) => {
+							S!(
+								Path.path.segments.last()
+									|> Map(|Each| Each.ident.to_string())
+									|> Default
+							)
+						},
+
+						_ => String::new(),
 					},
-
-					_ => String::new(),
-				};
-
-				Push(&mut Items, "impl", Name);
+				);
 			},
 
 			Item::Macro(One) => {
-				let Name = S!(
-					One.mac.path.segments.last()
-						|> Map(|Each| Each.ident.to_string())
-						|> Default
+				Push(
+					&mut Items,
+					"macro",
+					S!(
+						One.mac.path.segments.last()
+							|> Map(|Each| Each.ident.to_string())
+							|> Default
+					),
 				);
-
-				Push(&mut Items, "macro", Name);
 			},
 
 			Item::Use(One) => Flatten(&One.tree, &mut Vec::new(), &mut Imports),
@@ -104,21 +108,15 @@ fn Flatten(Tree:&UseTree, Prefix:&mut Vec<String>, Into:&mut Vec<String>) {
 		},
 
 		UseTree::Name(One) => {
-			let Name = One.ident.to_string();
-
-			Into.push(Join(Prefix, &Name));
+			Into.push(Join(Prefix, &One.ident.to_string()));
 		},
 
 		UseTree::Rename(One) => {
-			let Name = One.ident.to_string();
-
-			Into.push(Join(Prefix, &Name));
+			Into.push(Join(Prefix, &One.ident.to_string()));
 		},
 
 		UseTree::Glob(_) => {
-			let Name = String::from("*");
-
-			Into.push(Join(Prefix, &Name));
+			Into.push(Join(Prefix, &String::from("*")));
 		},
 
 		UseTree::Group(One) => {

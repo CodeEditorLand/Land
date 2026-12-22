@@ -51,9 +51,7 @@ fn Walk_Lists_Files_Entries_And_Directories() {
 
 	assert_eq!(Rust, Walk::Files::Fn(&Root, Some("rs")));
 
-	let All = Walk::Files::Fn(&Root, None);
-
-	assert_eq!(All.len(), 3);
+	assert_eq!(Walk::Files::Fn(&Root, None).len(), 3);
 
 	assert_eq!(Walk::Entries::Fn(&Root).len(), 2);
 

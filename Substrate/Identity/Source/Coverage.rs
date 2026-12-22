@@ -136,7 +136,7 @@ impl<'De> Deserialize<'De> for Enum {
 	) -> Result<Enum, Each::Error> {
 		let Wire { Digest, Coverage } = Wire::deserialize(Deserializer)?;
 
-		let Out = match Coverage.as_str() {
+		Ok(match Coverage.as_str() {
 			"Complete" => {
 				Enum::Complete(Held(&Digest).map_err(Each::Error::custom)?)
 			},
@@ -162,8 +162,6 @@ impl<'De> Deserialize<'De> for Enum {
 					"{Other:?} is not a coverage word"
 				)));
 			},
-		};
-
-		Ok(Out)
+		})
 	}
 }

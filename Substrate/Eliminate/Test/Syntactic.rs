@@ -512,6 +512,32 @@ fn LiteralIntoMacroInlined() {
 	assert_eliminates("fn f() { let X = 5; g!(X); }", "fn f() { g!(5); }");
 }
 
+/// Assert a literal initialiser is not spliced into a `{X}` format capture:
+/// the capture grammar accepts only a bare identifier.
+#[test]
+fn LiteralIntoFormatCaptureKept() {
+	assert_unchanged(
+		r#"fn f(Path: &str) -> String {
+            let Base = "Element/WindServiceHandlers";
+            format!("{Base}/{Path}")
+        }"#,
+	);
+}
+
+/// Assert a bare path initialiser is spliced into a `{X}` format capture.
+#[test]
+fn PathIntoFormatCaptureInlined() {
+	assert_eliminates(
+		r#"fn f() -> String {
+            let Alias = Name;
+            format!("{Alias}")
+        }"#,
+		r#"fn f() -> String {
+            format!("{Name}")
+        }"#,
+	);
+}
+
 /// Assert an impure binding borrowed inside a macro call is unchanged: the
 /// macro's tokens are flat, so the borrow is recognised by `&` next to the
 /// read and the temporary is never spliced into the borrow.
@@ -611,6 +637,35 @@ fn GuardBindingAcrossAwaitKept() {
 
                 _ => {},
             }
+        }"#,
+	);
+}
+
+/// Assert a guard-holding match initialiser is not merged into an awaited
+/// call's argument: the guard temporary would live across the await.
+#[test]
+fn GuardMatchIntoAwaitArgumentKept() {
+	assert_unchanged(
+		r#"async fn f(State: &Mutex<State>) -> String {
+            let Body = match State.lock() {
+                Ok(State) => State.Json(),
+                Err(_) => String::from("{}"),
+            };
+
+            return Respond(Stream, 200, "application/json", Body.as_bytes()).await;
+        }"#,
+	);
+}
+
+/// Assert a method-chain initialiser borrowing a guard is not merged into an
+/// awaited call's argument: the chain's temporary would live across the await.
+#[test]
+fn GuardChainIntoAwaitArgumentKept() {
+	assert_unchanged(
+		r#"async fn f(State: &Mutex<State>) -> String {
+            let Body = State.lock().unwrap().Json();
+
+            return Respond(Stream, 200, "application/json", Body.as_bytes()).await;
         }"#,
 	);
 }

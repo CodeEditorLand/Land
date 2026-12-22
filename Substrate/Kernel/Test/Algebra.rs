@@ -79,12 +79,8 @@ fn coalgebra_unfolds_count_to_shape() {
 fn algebra_and_coalgebra_round_trip_shape() {
 	let A = Count;
 
-	let C = Arity;
-
 	for Counted in 0..5 {
-		let Shape = C.Unfold(Counted);
-
-		assert_eq!(A.Fold(Shape), Counted);
+		assert_eq!(A.Fold(Arity.Unfold(Counted)), Counted);
 	}
 }
 

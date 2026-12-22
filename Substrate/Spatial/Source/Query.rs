@@ -64,9 +64,7 @@ pub fn In_Path<'a, T:Path_Row>(
 
 	Parts:&[&str],
 ) -> Result<Vec<&'a T>, String> {
-	let Cell = Cell_Of_Path(Parts)?;
-
-	Ok(In(Rows, Cell))
+	Ok(In(Rows, Cell_Of_Path(Parts)?))
 }
 
 /// Rows linked to a target whose path cell lies inside `Cell`.
@@ -110,7 +108,5 @@ pub fn Cells_In_Path<T>(
 
 	Parts:&[&str],
 ) -> Result<Vec<T>, String> {
-	let Cell = Cell_Of_Path(Parts)?;
-
-	Cells_In(Read, Cell)
+	Cells_In(Read, Cell_Of_Path(Parts)?)
 }

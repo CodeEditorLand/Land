@@ -73,15 +73,16 @@ pub fn Digest<T:serde::Serialize>(
 
 	Key:impl Fn(&T) -> String,
 ) -> Result<String, String> {
-	let Pairs:Vec<(String, Vec<u8>)> = Rows
-		.iter()
-		.map(|Each| {
-			let Bytes =
-				serde_json::to_vec(Each).map_err(|Error| Error.to_string())?;
+	Ok(::Kernel::Identity::Digest_Rows({
+		let Eliminated:Vec<(String, Vec<u8>)> = Rows
+			.iter()
+			.map(|Each| {
+				let Bytes = serde_json::to_vec(Each)
+					.map_err(|Error| Error.to_string())?;
 
-			Ok((Key(Each), Bytes))
-		})
-		.collect::<Result<Vec<_>, String>>()?;
-
-	Ok(::Kernel::Identity::Digest_Rows(Pairs))
+				Ok((Key(Each), Bytes))
+			})
+			.collect::<Result<Vec<_>, String>>()?;
+		Eliminated
+	}))
 }

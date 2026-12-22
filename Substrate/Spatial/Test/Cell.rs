@@ -130,9 +130,7 @@ fn Contains_And_Range_Select_The_Subtree() {
 
 	assert!(!Contains(Child_Cell, Sibling));
 
-	let Face_One = (1u64 << 61) | (1u64 << 60);
-
-	assert!(!Contains(Root, Face_One));
+	assert!(!Contains(Root, ((1u64 << 61) | (1u64 << 60))));
 
 	let (Root_Min, Root_Max) = Range(Root);
 
@@ -167,9 +165,7 @@ fn Contains_And_Range_Select_The_Subtree() {
 
 	assert!(Text_Min <= Text_Key && Text_Key <= Text_Max);
 
-	let Parsed = Parse_Key(&Text_Key).expect("key parses");
-
-	let (Cell_Min, Cell_Max) = Range(Parsed);
+	let (Cell_Min, Cell_Max) = Range(Parse_Key(&Text_Key).expect("key parses"));
 
 	assert_eq!((Text_Min, Text_Max), (Cell_Min, Cell_Max));
 }
@@ -219,9 +215,7 @@ fn Cell_Of_Path_Makes_Prefixes_Ancestors_And_Refuses_Depth() {
 		Key(Declaration)
 	);
 
-	let Seven = Cell_Of_Path(&["p"; 7]).expect("seven parts fit");
-
-	assert_eq!(Level(Seven), 28);
+	assert_eq!(Level(Cell_Of_Path(&["p"; 7]).expect("seven parts fit")), 28);
 
 	let Too_Deep = vec!["p"; 8];
 
@@ -248,15 +242,16 @@ fn Cover_Sorts_Dedups_And_Filters_Valid_Keys() {
 
 	let Child_Key = Key(Child(Root, 1).expect("child"));
 
-	let Joined = Cover(&[
-		Root_Key.clone(),
-		Child_Key.clone(),
-		Root_Key.clone(),
-		String::from("zz"),
-		String::new(),
-	]);
-
-	assert_eq!(Joined, format!("{Child_Key},{Root_Key}"));
+	assert_eq!(
+		Cover(&[
+			Root_Key.clone(),
+			Child_Key.clone(),
+			Root_Key.clone(),
+			String::from("zz"),
+			String::new(),
+		]),
+		format!("{Child_Key},{Root_Key}")
+	);
 
 	assert_eq!(Cover(&[]), "");
 

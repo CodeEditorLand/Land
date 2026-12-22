@@ -11,6 +11,8 @@
 
 use std::path::Path;
 
+use crate::Model;
+
 /// Renders the `Key` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 	let Rows = S!(crate::Key::Read(Store) |> Default);

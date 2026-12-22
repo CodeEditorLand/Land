@@ -185,11 +185,9 @@ impl Manifest {
 				continue;
 			}
 
-			let Record = Record::Parse(Line).ok_or_else(|| {
+			Out.Push(Record::Parse(Line).ok_or_else(|| {
 				format!("malformed expansion record `{Line}`")
-			})?;
-
-			Out.Push(Record);
+			})?);
 		}
 
 		Ok(Out)

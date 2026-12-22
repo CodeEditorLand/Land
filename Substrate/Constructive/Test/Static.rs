@@ -182,10 +182,12 @@ fn the_rails_reduce_and_the_emitters_follow() {
 	let Text = Emit::Route_Registration_For(&Rails, &Routes, &Capabilities)
 		.expect("renders routes");
 
-	let Again = Emit::Route_Registration_For(&Rails, &Routes, &Capabilities)
-		.expect("renders routes again");
-
-	assert_eq!(Text, Again, "the emitter is deterministic");
+	assert_eq!(
+		Text,
+		Emit::Route_Registration_For(&Rails, &Routes, &Capabilities)
+			.expect("renders routes again"),
+		"the emitter is deterministic"
+	);
 
 	assert!(Text.contains("\"a.b\""), "{Text}");
 

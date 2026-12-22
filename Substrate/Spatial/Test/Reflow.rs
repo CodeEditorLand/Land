@@ -87,9 +87,11 @@ fn Apply_Recomputes_The_Cover_And_Reseals_Without_Mutating_Input() {
 
 	assert_eq!(Input.Seal, Seal_Of(""));
 
-	let Invalid = Record::New("row", &format!("{Root_Key}>zz>{Child_Key}"), "");
-
-	assert_eq!(Apply(&Invalid).Region, format!("{Child_Key},{Root_Key}"));
+	assert_eq!(
+		Apply(&Record::New("row", &format!("{Root_Key}>zz>{Child_Key}"), ""))
+			.Region,
+		format!("{Child_Key},{Root_Key}")
+	);
 
 	let Empty = Record::New("empty", "", "stale");
 
@@ -149,9 +151,10 @@ fn Stale_Names_Rows_Whose_Region_Disagrees_With_Path() {
 
 	assert!(Stale::<Record>(&[]).is_empty());
 
-	let Empty_Path = Record::New("empty", "", "nonempty");
-
-	assert_eq!(Stale(&[Empty_Path]), vec![String::from("empty")]);
+	assert_eq!(
+		Stale(&[Record::New("empty", "", "nonempty")]),
+		vec![String::from("empty")]
+	);
 }
 
 #[test]
@@ -160,9 +163,10 @@ fn Key_And_Cover_Helpers_Agree_With_Reflow() {
 
 	assert_eq!(Root, Root_Key);
 
-	let Child = Spatial::Cell::Child(1u64 << 60, 1).expect("child");
-
-	assert_eq!(Key(Child), Child_Key);
+	assert_eq!(
+		Key(Spatial::Cell::Child(1u64 << 60, 1).expect("child")),
+		Child_Key
+	);
 
 	assert_eq!(
 		Cover(&[Root, Child_Key.to_string()]),

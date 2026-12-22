@@ -62,11 +62,9 @@ pub fn With(
 		Local_Map.insert(Name, Global_Table.Merge(Each));
 	}
 
-	let Stream = Source
+	let mut Working = Source
 		.parse::<Stream>()
 		.map_err(|Why| format!("{Path}: lex error: {Why}"))?;
-
-	let mut Working = Stream;
 
 	for _ in 0..16 {
 		if !Has_Lexeme(&Working, &Local_Map) {
@@ -104,30 +102,30 @@ fn Rewrite(
 	while Index < Tokens.len() {
 		if let Some((Start, End, Name, Group)) = Call_At(&Tokens, Index, Local)
 		{
-			let Table = match Name.as_str() {
-				"T" => Global,
+			Output.extend(To_Stream(
+				&Bind::Expand(
+					match Name.as_str() {
+						"T" => Global,
 
-				_ => {
-					match Local.get(&Name) {
-						Some(Each) => Each,
+						_ => {
+							match Local.get(&Name) {
+								Some(Each) => Each,
 
-						None => {
-							return Err(format!(
-								"{Path}: local lexicon `{Name}` is not loaded"
-							));
+								None => {
+									return Err(format!(
+										"{Path}: local lexicon `{Name}` is not loaded"
+									));
+								},
+							}
 						},
-					}
-				},
-			};
-
-			let Pieces = From_Group(&Group);
-
-			let Expanded = Bind::Expand(Table, &Pieces.Pieces, Provider)
+					},
+					&From_Group(&Group).Pieces,
+					Provider,
+				)
 				.map_err(|Why| {
 					format!("{Path}: {Name}! at token {Start}: {Why}")
-				})?;
-
-			Output.extend(To_Stream(&Expanded));
+				})?,
+			));
 
 			Index = End;
 
@@ -145,17 +143,18 @@ fn Rewrite(
 				let Inner =
 					Rewrite(Group.stream(), Local, Global, Path, Provider)?;
 
-				let Delimiter = match Group.delimiter() {
-					Pm_Delimiter::Parenthesis => Pm_Delimiter::Parenthesis,
+				let mut New = Pm_Group::new(
+					match Group.delimiter() {
+						Pm_Delimiter::Parenthesis => Pm_Delimiter::Parenthesis,
 
-					Pm_Delimiter::Brace => Pm_Delimiter::Brace,
+						Pm_Delimiter::Brace => Pm_Delimiter::Brace,
 
-					Pm_Delimiter::Bracket => Pm_Delimiter::Bracket,
+						Pm_Delimiter::Bracket => Pm_Delimiter::Bracket,
 
-					Pm_Delimiter::None => Pm_Delimiter::None,
-				};
-
-				let mut New = Pm_Group::new(Delimiter, Inner);
+						Pm_Delimiter::None => Pm_Delimiter::None,
+					},
+					Inner,
+				);
 
 				New.set_span(Group.span());
 
@@ -202,36 +201,33 @@ fn Call_At(
 		Index += 3;
 	}
 
-	let Is_Lexeme = Name == "T" || Local.contains_key(&Name);
-
-	if !Is_Lexeme {
+	if !(Name == "T" || Local.contains_key(&Name)) {
 		return None;
 	}
 
-	let Bang = match Tokens.get(Index) {
+	if !(match Tokens.get(Index) {
 		Some(Pm_Tree::Punct(Each)) if Each.as_char() == '!' => true,
 
 		_ => false,
-	};
-
-	if !Bang {
+	}) {
 		return None;
 	}
 
-	let Group = match Tokens.get(Index + 1) {
-		Some(Pm_Tree::Group(Each)) => Each.clone(),
+	Some((
+		Start,
+		Index + 2,
+		Name,
+		match Tokens.get(Index + 1) {
+			Some(Pm_Tree::Group(Each)) => Each.clone(),
 
-		_ => return None,
-	};
-
-	Some((Start, Index + 2, Name, Group))
+			_ => return None,
+		},
+	))
 }
 
 /// Match `L! { ... }` at `Start`: returns `(start, end)`.
 fn L_At(Tokens:&[Pm_Tree], Start:usize) -> Option<(usize, usize)> {
-	let Is_L = matches!(&Tokens[Start], Pm_Tree::Ident(Each) if Each == "L");
-
-	if !Is_L {
+	if !matches!(&Tokens[Start], Pm_Tree::Ident(Each) if Each == "L") {
 		return None;
 	}
 

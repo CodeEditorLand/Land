@@ -76,15 +76,16 @@ pub fn Resolve(
 	// invalidates the build script.
 	if let Ok(Entries) = std::fs::read_dir(&Root) {
 		for Entry in Entries.flatten() {
-			let Name = Entry.file_name().to_string_lossy().to_string();
-
-			if !Name.starts_with(".env.Land") {
+			if !Entry
+				.file_name()
+				.to_string_lossy()
+				.to_string()
+				.starts_with(".env.Land")
+			{
 				continue;
 			}
 
-			let At = Entry.path();
-
-			Directives.Watch(&At.display().to_string());
+			Directives.Watch(&Entry.path().display().to_string());
 		}
 	}
 
@@ -106,11 +107,11 @@ pub fn Prewarm_Rows(
 	}
 
 	for (Key, Value) in Environment {
-		let Named = Key.starts_with("Tier")
+		if (Key.starts_with("Tier")
 			|| Key.starts_with("Product")
-			|| Key.starts_with("Network");
-
-		if Named && !Discovered.contains(Key) {
+			|| Key.starts_with("Network"))
+			&& !Discovered.contains(Key)
+		{
 			Rows.push((Key.clone(), Value.clone()));
 		}
 	}
@@ -351,9 +352,7 @@ pub fn Emit_Tier_Features(
 
 		let Exact = format!("{Key}{Value}");
 
-		let Known = Declared.contains(Base) || Declared.contains(&Exact);
-
-		if !Known {
+		if !(Declared.contains(Base) || Declared.contains(&Exact)) {
 			continue;
 		}
 
@@ -364,12 +363,11 @@ pub fn Emit_Tier_Features(
 			continue;
 		}
 
-		let Routed = matches!(
+		if matches!(
 			Value.as_str(),
 			"Mountain" | "Node" | "Disabled" | "Process"
-		);
-
-		if Routed && Declared.contains(Base) {
+		) && Declared.contains(Base)
+		{
 			Directives.Cfg_Value("feature", Base);
 		}
 
@@ -523,9 +521,9 @@ pub fn Manifest_Version(Manifest:&str) -> Result<String, String> {
 			let mut Cursor = Some(Start.as_path());
 
 			while let Some(At) = Cursor {
-				let Candidate = At.join("Cargo.toml");
-
-				if let Ok(Text) = std::fs::read_to_string(&Candidate) {
+				if let Ok(Text) =
+					std::fs::read_to_string(&At.join("Cargo.toml"))
+				{
 					if let Ok(Root) = toml::from_str::<toml::Value>(&Text) {
 						if let Some(Version) = Root
 							.get("workspace")

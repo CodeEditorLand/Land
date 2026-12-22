@@ -34,9 +34,7 @@ pub fn Parse_Key(Cell:&str) -> Result<u64, String> {
 pub fn Level(ID:u64) -> u8 {
 	let Lsb = ID & ID.wrapping_neg();
 
-	let Tz = Lsb.trailing_zeros();
-
-	30u8.saturating_sub((Tz / 2) as u8)
+	30u8.saturating_sub((Lsb.trailing_zeros() / 2) as u8)
 }
 
 /// The S2 face of a cell id (top three bits).
@@ -44,15 +42,11 @@ pub fn Face(ID:u64) -> u8 { (ID >> 61) as u8 }
 
 /// The parent cell id, or `None` for a face root (level 0).
 pub fn Parent(ID:u64) -> Option<u64> {
-	let Level = Level(ID);
-
-	if Level == 0 {
+	if Level(ID) == 0 {
 		return None;
 	}
 
-	let Lsb = ID & ID.wrapping_neg();
-
-	let Parent_Lsb = Lsb << 2;
+	let Parent_Lsb = (ID & ID.wrapping_neg()) << 2;
 
 	Some((ID & !((Parent_Lsb << 1) - 1)) | Parent_Lsb)
 }
@@ -101,11 +95,11 @@ pub fn Cell_Of_Hash(Hash:u64, Levels:u8) -> u64 {
 	let mut Cell = 1u64 << 60;
 
 	for Step in 0..Levels {
-		let Shift = 62u32.saturating_sub(u32::from(Step) * 2);
-
-		let Index = ((Hash >> Shift) & 0b11) as u8;
-
-		Cell = Child(Cell, Index).unwrap_or(Cell);
+		Cell = Child(
+			Cell,
+			((Hash >> 62u32.saturating_sub(u32::from(Step) * 2)) & 0b11) as u8,
+		)
+		.unwrap_or(Cell);
 	}
 
 	Cell
@@ -130,11 +124,7 @@ pub fn Contains(Parent:u64, Cell:u64) -> bool {
 		return false;
 	}
 
-	let Min = Parent - (Lsb - 1);
-
-	let Max = Parent + (Lsb - 1);
-
-	Cell >= Min && Cell <= Max
+	Cell >= (Parent - (Lsb - 1)) && Cell <= (Parent + (Lsb - 1))
 }
 
 /// The inclusive key bounds of a cell's subtree for a range scan:
@@ -175,11 +165,11 @@ pub fn Cell_Of_Path(Parts:&[&str]) -> Result<u64, String> {
 		let Hash = Hash(Part);
 
 		for Step in 0..Part_Levels {
-			let Shift = 62u32.saturating_sub(u32::from(Step) * 2);
-
-			let Index = ((Hash >> Shift) & 0b11) as u8;
-
-			Cell = Child(Cell, Index)?;
+			Cell = Child(
+				Cell,
+				((Hash >> 62u32.saturating_sub(u32::from(Step) * 2)) & 0b11)
+					as u8,
+			)?;
 		}
 	}
 

@@ -107,9 +107,7 @@ pub fn Enabled() -> bool {
 pub fn Endpoint() -> String {
 	let Store = ENDPOINT.get_or_init(|| Mutex::new(Resolve_Endpoint()));
 
-	let Guard = R!(Locked(Store));
-
-	Guard.clone()
+	R!(Locked(Store)).clone()
 }
 
 /// Point the pipe at another collector for the rest of the session.
@@ -171,13 +169,14 @@ pub fn Record(
 
 	Error:Option<&str>,
 ) {
-	let CaptureWord = match Error.is_none() {
-		true => Evidential::Word::Done,
+	Pulse::Capture(
+		match Error.is_none() {
+			true => Evidential::Word::Done,
 
-		false => Evidential::Word::Fail,
-	};
-
-	Pulse::Capture(CaptureWord, &[Command]);
+			false => Evidential::Word::Fail,
+		},
+		&[Command],
+	);
 
 	if !Enabled() {
 		return;
@@ -195,21 +194,15 @@ pub fn Record(
 
 	let TraceID = Trace();
 
-	let ArgsJoined = Args.join(" ");
-
-	let Outcome = match Succeeded {
+	let mut AttributeList = vec![
+		serde_json::json!({ "key": "repl.command", "value": { "stringValue": Command } }),
+		serde_json::json!({ "key": "repl.args", "value": { "stringValue": Args.join(" ") } }),
+		serde_json::json!({ "key": "repl.outcome", "value": { "stringValue": (match Succeeded {
 		true => "ok",
 
 		false => "error",
-	};
-
-	let DurationMs = format!("{:.3}", Elapsed.as_secs_f64() * 1000.0);
-
-	let mut AttributeList = vec![
-		serde_json::json!({ "key": "repl.command", "value": { "stringValue": Command } }),
-		serde_json::json!({ "key": "repl.args", "value": { "stringValue": ArgsJoined } }),
-		serde_json::json!({ "key": "repl.outcome", "value": { "stringValue": Outcome } }),
-		serde_json::json!({ "key": "repl.duration_ms", "value": { "stringValue": DurationMs } }),
+	}) } }),
+		serde_json::json!({ "key": "repl.duration_ms", "value": { "stringValue": format!("{:.3}", Elapsed.as_secs_f64() * 1000.0) } }),
 		serde_json::json!({ "key": "land.tier", "value": { "stringValue": "maintain" } }),
 	];
 
@@ -230,12 +223,6 @@ pub fn Record(
 		],
 	});
 
-	let Status = match Succeeded {
-		true => 0,
-
-		false => 2,
-	};
-
 	let Traces = serde_json::json!({
 		"resourceSpans": [{
 			"resource": Resource,
@@ -249,7 +236,11 @@ pub fn Record(
 					"parentSpanId": Session(),
 					"spanId": SpanID,
 					"startTimeUnixNano": Start.to_string(),
-					"status": { "code": Status },
+					"status": { "code": (match Succeeded {
+		true => 0,
+
+		false => 2,
+	}) },
 					"traceId": TraceID,
 				}],
 			}],
@@ -257,34 +248,28 @@ pub fn Record(
 	})
 	.to_string();
 
-	let Severity = match Succeeded {
-		true => 9,
-
-		false => 17,
-	};
-
-	let SeverityText = match Succeeded {
-		true => "INFO",
-
-		false => "ERROR",
-	};
-
-	let Body = match Error {
-		Some(Why) => format!("repl {} -> error: {}", Command, Why),
-
-		None => format!("repl {} -> ok", Command),
-	};
-
 	let Logs = serde_json::json!({
 		"resourceLogs": [{
 			"resource": Resource,
 			"scopeLogs": [{
 				"logRecords": [{
 					"attributes": Attributes,
-					"body": { "stringValue": Body },
+					"body": { "stringValue": (match Error {
+		Some(Why) => format!("repl {} -> error: {}", Command, Why),
+
+		None => format!("repl {} -> ok", Command),
+	}) },
 					"observedTimeUnixNano": End.to_string(),
-					"severityNumber": Severity,
-					"severityText": SeverityText,
+					"severityNumber": (match Succeeded {
+		true => 9,
+
+		false => 17,
+	}),
+					"severityText": (match Succeeded {
+		true => "INFO",
+
+		false => "ERROR",
+	}),
 					"spanId": SpanID,
 					"timeUnixNano": End.to_string(),
 					"traceId": TraceID,
@@ -310,44 +295,30 @@ pub fn End() {
 		return;
 	}
 
-	let Start = SESSION_START.get().copied().unwrap_or_else(Now);
-
-	let End = Now();
-
-	let TraceID = Trace();
-
-	let SpanID = Session().to_string();
-
-	let Count = COMMANDS.load(Ordering::Relaxed);
-
-	let Attributes = serde_json::json!([
-		{ "key": "repl.commands", "value": { "stringValue": Count.to_string() } },
-
-		{ "key": "land.tier", "value": { "stringValue": "maintain" } },
-	]);
-
-	let Resource = serde_json::json!({
+	let Traces = serde_json::json!({
+		"resourceSpans": [{
+			"resource": serde_json::json!({
 		"attributes": [
 			{ "key": "service.name", "value": { "stringValue": "land-editor-maintain" } },
 			{ "key": "service.version", "value": { "stringValue": env!("CARGO_PKG_VERSION") } },
 			{ "key": "land.tier", "value": { "stringValue": "maintain" } },
 		],
-	});
-
-	let Traces = serde_json::json!({
-		"resourceSpans": [{
-			"resource": Resource,
+	}),
 			"scopeSpans": [{
 				"scope": { "name": "land.maintain.repl", "version": env!("CARGO_PKG_VERSION") },
 				"spans": [{
-					"attributes": Attributes,
-					"endTimeUnixNano": End.to_string(),
+					"attributes": serde_json::json!([
+		{ "key": "repl.commands", "value": { "stringValue": COMMANDS.load(Ordering::Relaxed).to_string() } },
+
+		{ "key": "land.tier", "value": { "stringValue": "maintain" } },
+	]),
+					"endTimeUnixNano": Now().to_string(),
 					"kind": 1,
 					"name": "repl.session",
-					"spanId": SpanID,
-					"startTimeUnixNano": Start.to_string(),
+					"spanId": Session().to_string(),
+					"startTimeUnixNano": SESSION_START.get().copied().unwrap_or_else(Now).to_string(),
 					"status": { "code": 0 },
-					"traceId": TraceID,
+					"traceId": Trace(),
 				}],
 			}],
 		}],
@@ -399,13 +370,14 @@ pub fn Span_Gated(
 
 	Gate:bool,
 ) {
-	let CaptureWord = match Error {
-		None => Evidential::Word::Pass,
+	Pulse::Capture(
+		match Error {
+			None => Evidential::Word::Pass,
 
-		Some(_) => Evidential::Word::Fail,
-	};
-
-	Pulse::Capture(CaptureWord, &[Name, Tier]);
+			Some(_) => Evidential::Word::Fail,
+		},
+		&[Name, Tier],
+	);
 
 	if !(Gate || Enabled()) {
 		return;
@@ -431,23 +403,15 @@ pub fn Span_Gated(
 		}));
 	}
 
-	let Status = match Error {
-		Some(_) => 2,
-
-		None => 0,
-	};
-
-	let Resource = serde_json::json!({
+	let Traces = serde_json::json!({
+		"resourceSpans": [{
+			"resource": serde_json::json!({
 		"attributes": [
 			{ "key": "service.name", "value": { "stringValue": format!("land-editor-{}", Tier) } },
 			{ "key": "service.version", "value": { "stringValue": env!("CARGO_PKG_VERSION") } },
 			{ "key": "land.tier", "value": { "stringValue": Tier } },
 		],
-	});
-
-	let Traces = serde_json::json!({
-		"resourceSpans": [{
-			"resource": Resource,
+	}),
 			"scopeSpans": [{
 				"scope": { "name": format!("land.{}", Tier), "version": env!("CARGO_PKG_VERSION") },
 				"spans": [{
@@ -458,7 +422,11 @@ pub fn Span_Gated(
 					"parentSpanId": Session(),
 					"spanId": format!("{:016x}", Next()),
 					"startTimeUnixNano": Start.to_string(),
-					"status": { "code": Status },
+					"status": { "code": (match Error {
+		Some(_) => 2,
+
+		None => 0,
+	}) },
 					"traceId": Trace(),
 				}],
 			}],
@@ -606,13 +574,12 @@ fn Resolve(HostPort:&str, Timeout:Duration) -> Option<Vec<SocketAddr>> {
 	let Host = HostPort.to_string();
 
 	std::thread::spawn(move || {
-		let Resolved = Host
-			.as_str()
-			.to_socket_addrs()
-			.ok()
-			.map(|Each| Each.collect::<Vec<_>>());
-
-		let _ = Sender.send(Resolved);
+		let _ = Sender.send(
+			Host.as_str()
+				.to_socket_addrs()
+				.ok()
+				.map(|Each| Each.collect::<Vec<_>>()),
+		);
 	});
 
 	Receiver.recv_timeout(Timeout).ok().flatten()
@@ -660,15 +627,19 @@ pub(crate) fn Post(Base:&str, Path:&str, Body:&str) -> bool {
 
 	let _ = Stream.set_read_timeout(Some(Duration::from_millis(200)));
 
-	let Request = format!(
-		"POST {} HTTP/1.1\r\nHost: {}\r\nContent-Type: \
+	if Stream
+		.write_all(
+			format!(
+				"POST {} HTTP/1.1\r\nHost: {}\r\nContent-Type: \
 		 application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
-		Path,
-		HostPort,
-		Body.len()
-	);
-
-	if Stream.write_all(Request.as_bytes()).is_err() {
+				Path,
+				HostPort,
+				Body.len()
+			)
+			.as_bytes(),
+		)
+		.is_err()
+	{
 		FAILED.fetch_add(1, Ordering::Relaxed);
 
 		return false;
@@ -695,11 +666,7 @@ pub fn Timestamp() -> u64 { Now() }
 /// The process-wide trace id for one Console session.
 fn Trace() -> &'static str {
 	TRACE.get_or_init(|| {
-		let High = Next() as u128;
-
-		let Low = Next() as u128;
-
-		format!("{:032x}", (High << 64) | Low)
+		format!("{:032x}", ((Next() as u128) << 64) | (Next() as u128))
 	})
 }
 

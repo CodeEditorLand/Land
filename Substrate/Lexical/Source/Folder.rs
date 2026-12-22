@@ -143,19 +143,20 @@ impl<'a> Folder<'a> {
 					));
 				};
 
-				let Argument_List:Vec<(String, Vec<Piece>)> = Atom
-					.Parameter
-					.iter()
-					.zip(Step.Argument.iter())
-					.map(|(Parameter, Value)| {
-						(Parameter.clone(), Argument::Fn(Value, Shape))
-					})
-					.collect();
-
 				Accumulator = Substitute::Fn(
 					Template,
 					&Accumulator,
-					&Argument_List,
+					&{
+						let Eliminated:Vec<(String, Vec<Piece>)> = Atom
+							.Parameter
+							.iter()
+							.zip(Step.Argument.iter())
+							.map(|(Parameter, Value)| {
+								(Parameter.clone(), Argument::Fn(Value, Shape))
+							})
+							.collect();
+						Eliminated
+					},
 					None,
 				);
 			} else if let Some(Folded) = self.Lookup.Shape(Step.Name.as_str()) {

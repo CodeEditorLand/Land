@@ -15,6 +15,14 @@
 
 use std::path::Path;
 
+pub mod Rail;
+
+pub mod Position;
+
+pub mod Manifest;
+
+pub mod Feature;
+
 /// Digest of a table's rows read through its `Read`: the same canonical form
 /// as `Family::Table_Digest` for families not registered in `Family::All()`.
 fn Rows_Digest<T:serde::Serialize>(
@@ -42,201 +50,13 @@ pub struct Value {
 /// Evaluate one derived key (`Rail/<id>`, `Position/<family>`).
 pub fn Eval(Store:&Path, Family:&str, ID:&str) -> Result<Value, String> {
 	match Family {
-		"Rail" => {
-			let Capabilities = S!(crate::Capability::Read(Store) |> Default);
+		"Rail" => Rail::Fn(Store, ID),
 
-			let Compositions = S!(crate::Composition::Read(Store) |> Default);
+		"Position" => Position::Fn(Store, ID),
 
-			let Routes = S!(crate::Route::Read(Store) |> Default);
+		"Manifest" => Manifest::Fn(Store, ID),
 
-			let Active = crate::Selection::Active(Store)?.Composition;
-
-			let Existing = S!(crate::Rail::Read(Store) |> Default);
-
-			let (Rows, _) = crate::Rail::Reduce(
-				&Capabilities,
-				&Compositions,
-				&Routes,
-				&Active,
-				&Existing,
-			)?;
-
-			let Row = Rows
-				.into_iter()
-				.find(|Each| Each.ID == ID)
-				.ok_or_else(|| format!("eval: rail `{ID}` is absent"))?;
-
-			let Text = format!(
-				"Rail {} state={} seq={} digest={}",
-				Row.ID, Row.State, Row.Seq, Row.Digest
-			);
-
-			let Inputs = vec![
-				(
-					String::from("Capability"),
-					crate::Family::Table_Digest(Store, "Capability")?,
-				),
-				(
-					String::from("Composition"),
-					crate::Family::Table_Digest(Store, "Composition")?,
-				),
-				(
-					String::from("Route"),
-					crate::Family::Table_Digest(Store, "Route")?,
-				),
-				(
-					String::from("Selection"),
-					crate::Family::Table_Digest(Store, "Selection")?,
-				),
-			];
-
-			Ok(Value {
-				By:String::from("Rail::Reduce"),
-
-				Digest:Projective::File::Digest_Of(&Text),
-
-				Inputs,
-
-				Text,
-			})
-		},
-
-		"Position" => {
-			let Rows = crate::Position::Derive(Store)?;
-
-			let Row = Rows
-				.into_iter()
-				.find(|Each| Each.Family == ID)
-				.ok_or_else(|| format!("eval: position `{ID}` is absent"))?;
-
-			let Text = format!(
-				"Position {} family={} discovered={} modelled={} generated={} \
-				 implemented={} gap={}",
-				Row.Family,
-				Row.Family,
-				Row.Discovered,
-				Row.Modelled,
-				Row.Generated,
-				Row.Implemented,
-				Row.Gap
-			);
-
-			let Inputs = vec![(
-				String::from("Family"),
-				crate::Family::Table_Digest(Store, "Position")?,
-			)];
-
-			Ok(Value {
-				By:String::from("Position::Derive"),
-
-				Digest:Projective::File::Digest_Of(&Text),
-
-				Inputs,
-
-				Text,
-			})
-		},
-
-		"Manifest" => {
-			let Compositions = crate::Composition::Read(Store)?;
-
-			let Composition = Compositions
-				.into_iter()
-				.find(|Each| Each.ID == ID)
-				.ok_or_else(|| format!("eval: composition `{ID}` is absent"))?;
-
-			let Rails = S!(crate::Rail::Read(Store) |> Default);
-
-			let Capabilities = S!(crate::Capability::Read(Store) |> Default);
-
-			let Routes = S!(crate::Route::Read(Store) |> Default);
-
-			let Row = crate::Manifest::Derive_From_Rails(
-				&Composition,
-				&Rails,
-				&Capabilities,
-				&Routes,
-			);
-
-			let Text = format!(
-				"Manifest {} included={} forbidden={}",
-				Row.Composition,
-				Row.Included.join(","),
-				Row.Forbidden.join(",")
-			);
-
-			let Inputs = vec![
-				(
-					String::from("Composition"),
-					crate::Family::Table_Digest(Store, "Composition")?,
-				),
-				(
-					String::from("Rail"),
-					Rows_Digest(&Rails, |Each| Each.ID.clone()),
-				),
-				(
-					String::from("Capability"),
-					crate::Family::Table_Digest(Store, "Capability")?,
-				),
-				(
-					String::from("Route"),
-					crate::Family::Table_Digest(Store, "Route")?,
-				),
-			];
-
-			Ok(Value {
-				By:String::from("Manifest::Derive_From_Rails"),
-
-				Digest:Projective::File::Digest_Of(&Text),
-
-				Inputs,
-
-				Text,
-			})
-		},
-
-		"Feature" => {
-			let Rows = crate::Feature::Derive(Store)?;
-
-			let Row = Rows
-				.into_iter()
-				.find(|Each| Each.ID == ID)
-				.ok_or_else(|| format!("eval: feature `{ID}` is absent"))?;
-
-			let Text = format!(
-				"Feature {} element={} capability={} reducer={} macro={} \
-				 checks={} rails={} type={}",
-				Row.ID,
-				Row.Element,
-				Row.Capability,
-				Row.Reducer,
-				Row.Macro,
-				Row.Checks.join(","),
-				Row.Rails.join(","),
-				Row.Type
-			);
-
-			let Inputs = vec![
-				(
-					String::from("Capability"),
-					crate::Family::Table_Digest(Store, "Capability")?,
-				),
-				(
-					String::from("Route"),
-					crate::Family::Table_Digest(Store, "Route")?,
-				),
-			];
-
-			Ok(Value {
-				By:String::from("Feature::Derive"),
-
-				Digest:Projective::File::Digest_Of(&Text),
-
-				Inputs,
-
-				Text,
-			})
-		},
+		"Feature" => Feature::Fn(Store, ID),
 
 		_ => Err(format!("eval: `{Family}/{ID}` has no derived evaluator")),
 	}

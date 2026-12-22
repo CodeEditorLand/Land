@@ -79,9 +79,10 @@ fn Watch_And_Matching_Select_Records() {
 
 	Each.Push(Word::Fail, &["build", "edge"]);
 
-	let ByWord = Watch { Contains:None, Word:Some(Word::Fail) };
-
-	assert_eq!(Each.Matching(&ByWord).len(), 1);
+	assert_eq!(
+		Each.Matching(&Watch { Contains:None, Word:Some(Word::Fail) }).len(),
+		1
+	);
 
 	let ByText = Watch { Contains:Some("edge".to_string()), Word:None };
 
@@ -124,17 +125,13 @@ fn Process_Plane_Captures_And_Drains() {
 fn Spans_Are_Pure_Ticks() {
 	let One = Span::New("build", 10, 20);
 
-	let Two = Span::New("test", 15, 25);
-
-	let Three = Span::New("late", 30, 40);
-
 	assert_eq!(One.Ticks(), 10);
 
 	assert!(One.Live());
 
-	assert!(One.Overlaps(&Two));
+	assert!(One.Overlaps(&Span::New("test", 15, 25)));
 
-	assert!(!One.Overlaps(&Three));
+	assert!(!One.Overlaps(&Span::New("late", 30, 40)));
 
 	assert_eq!(Entry::New(Word::Done, &["a"]).Text(), "done\ta");
 }

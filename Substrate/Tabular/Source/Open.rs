@@ -138,13 +138,11 @@ fn Write_Inner(Store:&Path) -> Result<Write_Db, String> {
 
 		Builder_.set_concurrency_mode(ConcurrencyMode::SingleWriter);
 
-		let Outcome = if Store.is_file() {
+		match if Store.is_file() {
 			S!(Context(Builder_.open(Store), Store.display()))
 		} else {
 			S!(Context(Builder_.create(Store), Store.display()))
-		};
-
-		match Outcome {
+		} {
 			Ok(Inner) => {
 				if let Ok(mut Set) = Open_Set().lock() {
 					Set.insert(Key.clone());

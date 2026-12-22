@@ -403,9 +403,7 @@ fn CountIdentifierInFormatLiteral(Literal:&str, Target:&str) -> usize {
 	while Position + Pattern.len() <= Bytes.len() {
 		match Bytes[Position..].starts_with(Pattern) {
 			true => {
-				let IsEscaped = Position > 0 && Bytes[Position - 1] == b'{';
-
-				match IsEscaped {
+				match Position > 0 && Bytes[Position - 1] == b'{' {
 					true => {},
 
 					false => {

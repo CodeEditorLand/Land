@@ -93,14 +93,12 @@ pub fn Emit_Cfg_Flags(
 
 	let Compositions = Snapshot.Compositions;
 
-	let Routes = Snapshot.Routes;
-
 	let Rails = if Compositions.iter().any(|Each| Each.ID == Active.Composition)
 	{
 		Store::Rail::Reduce(
 			&Capabilities,
 			&Compositions,
-			&Routes,
+			&Snapshot.Routes,
 			&Active.Composition,
 			&Rails,
 		)?
@@ -198,10 +196,11 @@ pub fn Emit_Route_Registration(
 		}
 	}
 
-	let Text =
-		Store::Emit::Route_Registration_For(&Rails, &Rows, &Capabilities)?;
-
-	crate::Registry::Write("Routes.rs", &Text, Dir)?;
+	crate::Registry::Write(
+		"Routes.rs",
+		&Store::Emit::Route_Registration_For(&Rails, &Rows, &Capabilities)?,
+		Dir,
+	)?;
 
 	Ok(())
 }

@@ -11,6 +11,8 @@
 
 use std::path::Path;
 
+use crate::Model;
+
 /// Renders the `Manifest` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 	let Routes = S!(crate::Route::Read(Store) |> Default);

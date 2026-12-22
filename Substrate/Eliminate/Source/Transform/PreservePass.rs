@@ -297,17 +297,18 @@ fn Splice(
 		false => {},
 	}
 
-	let LetEdit = Edit::Struct {
-		End:DeleteEnd,
+	let mut Edits = vec![
+		UseEdit,
+		Edit::Struct {
+			End:DeleteEnd,
 
-		Expected:Working.get(DeleteStart..DeleteEnd)?.to_string(),
+			Expected:Working.get(DeleteStart..DeleteEnd)?.to_string(),
 
-		Replacement:String::new(),
+			Replacement:String::new(),
 
-		Start:DeleteStart,
-	};
-
-	let mut Edits = vec![UseEdit, LetEdit];
+			Start:DeleteStart,
+		},
+	];
 
 	if let Some((BlockStart, BlockEnd)) = Leading {
 		match InlineComments {
@@ -399,18 +400,16 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 impl<'a> Struct<'a> {
 	/// Build and apply the two edits for one eligible binding, or refuse it.
 	fn Try(&self, Block:&syn::Block, Each:&Eligible::Struct) -> Option<String> {
-		let UseStmt =
-			Block.stmts.get(Each.Candidate.StmtIndex + 1 + Each.Site)?;
-
 		let Found = Find::Fn(
-			UseStmt,
+			Block.stmts.get(Each.Candidate.StmtIndex + 1 + Each.Site)?,
 			&Each.Candidate.Identifier,
 			&Each.Candidate.Initializer,
 		)?;
 
-		let LetStmt = Block.stmts.get(Each.Candidate.StmtIndex)?;
-
-		let (LetStart, LetEnd) = Span::Tokens(LetStmt, self.Working)?;
+		let (LetStart, LetEnd) = Span::Tokens(
+			Block.stmts.get(Each.Candidate.StmtIndex)?,
+			self.Working,
+		)?;
 
 		// A comment block on the lines directly above the binding belongs to
 		// it: without `InlineComments` the binding is kept, with it the block
@@ -517,17 +516,18 @@ impl<'a> Struct<'a> {
 		let (DeleteStart, DeleteEnd) =
 			Span::Delete(LetStart, LetEnd, self.Working);
 
-		let LetEdit = Edit::Struct {
-			End:DeleteEnd,
+		let mut Edits = vec![
+			UseEdit,
+			Edit::Struct {
+				End:DeleteEnd,
 
-			Expected:self.Working.get(DeleteStart..DeleteEnd)?.to_string(),
+				Expected:self.Working.get(DeleteStart..DeleteEnd)?.to_string(),
 
-			Replacement:String::new(),
+				Replacement:String::new(),
 
-			Start:DeleteStart,
-		};
-
-		let mut Edits = vec![UseEdit, LetEdit];
+				Start:DeleteStart,
+			},
+		];
 
 		if let Some((BlockStart, BlockEnd)) = Leading {
 			match self.Options.InlineComments {

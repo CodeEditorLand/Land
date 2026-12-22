@@ -36,9 +36,10 @@ use Tabular::JSON::{
 
 #[test]
 fn Parse_And_Parse_Optional_Handle_Valid_And_Malformed_Text() {
-	let Value = Parse("{\"a\":1}").unwrap();
-
-	assert_eq!(Value.get("a").and_then(|Item| Item.as_u64()), Some(1));
+	assert_eq!(
+		Parse("{\"a\":1}").unwrap().get("a").and_then(|Item| Item.as_u64()),
+		Some(1)
+	);
 
 	assert!(Parse("not json").is_err());
 

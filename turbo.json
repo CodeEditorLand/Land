@@ -66,7 +66,7 @@
 		"CargoFeatures",
 		"Clean",
 		"CopyToDesktop",
-		"CocoonEsbuildDefine",
+		"CocoonTierDefine",
 		"Compile",
 		"Compiler",
 		"Debug",
@@ -90,10 +90,13 @@
 		"JAEGER_VERSION",
 		"JAVA_HOME",
 		"KDE_COLOR_SCHEME",
+		"LAND_COCOON_BUILD",
+		"LAND_COCOON_VARIANT",
 		"LAND_PERF_EMIT",
 		"LAND_SYNC_STATUS_EMIT",
 		"LAND_TONIC_TUNED",
 		"LAND_VINE_STREAMING",
+		"RestBinary",
 		"LiveReloadPort",
 		"LOCALAPPDATA",
 		"Level",
@@ -291,6 +294,7 @@
 			"dependsOn": ["^prepublishOnly"],
 			"inputs": [
 				"Source/**",
+				"Configuration/**",
 				"package.json",
 				"tsconfig*.json",
 				"*.config.*",
@@ -302,7 +306,7 @@
 				"!**/tests/**"
 			],
 			"outputLogs": "new-only",
-			"outputs": ["Target/**", "Configuration/**"]
+			"outputs": ["Target/**"]
 		},
 		"test": {
 			"cache": true,

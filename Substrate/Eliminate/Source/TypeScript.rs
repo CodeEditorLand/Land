@@ -370,16 +370,13 @@ fn Pass(
 
 		let DeclSpan = Decl.span;
 
-		let Shadowed =
-			Hazards.Writes.iter().chain(Hazards.Bindings.iter()).any(
-				|(Name, Span)| {
-					Free.iter().any(|Each| Each == Name)
-						&& Span.start >= DeclSpan.end
-						&& Span.end <= RefSpan.start
-				},
-			);
-
-		match Shadowed {
+		match Hazards.Writes.iter().chain(Hazards.Bindings.iter()).any(
+			|(Name, Span)| {
+				Free.iter().any(|Each| Each == Name)
+					&& Span.start >= DeclSpan.end
+					&& Span.end <= RefSpan.start
+			},
+		) {
 			true => continue,
 
 			false => {},
@@ -502,11 +499,9 @@ fn Pass(
 					false => {},
 				}
 
-				let Shared = Scanner.Names.iter().any(|(Name, Span)| {
+				match Scanner.Names.iter().any(|(Name, Span)| {
 					Before(Span) && Free.iter().any(|Each| Each == Name)
-				});
-
-				match Shared {
+				}) {
 					true => continue,
 
 					false => {},
@@ -743,13 +738,10 @@ fn Function(
 	// site: a nested scope there that declares one of them would shadow it.
 	let Free = FreeBody(Body);
 
-	let Shadowed = Nodes.ancestors(RefNodeID).any(|Each| {
+	match Nodes.ancestors(RefNodeID).any(|Each| {
 		let Span = Each.span();
 
-		let Contains =
-			Span.start <= Func.span.start && Span.end >= Func.span.end;
-
-		match Contains {
+		match Span.start <= Func.span.start && Span.end >= Func.span.end {
 			true => false,
 
 			false => {
@@ -760,9 +752,7 @@ fn Function(
 				})
 			},
 		}
-	});
-
-	match Shadowed {
+	}) {
 		true => return None,
 
 		false => {},
@@ -803,18 +793,16 @@ fn Function(
 				None => (ParamsEnd, ParamsEnd),
 			};
 
-			let BodyStart = Body.span.start as usize;
-
-			let BodyEnd = Body.span.end as usize;
-
 			let Head = Source.get(Start..ParamsStart).unwrap_or("");
 
 			let Mid = Source.get(ParamsEnd..ReturnStart).unwrap_or("");
 
-			let Gap = Source.get(ReturnEnd..BodyStart).unwrap_or("");
+			let Gap =
+				Source.get(ReturnEnd..Body.span.start as usize).unwrap_or("");
 
-			let Tail =
-				Source.get(BodyEnd..Func.span.end as usize).unwrap_or("");
+			let Tail = Source
+				.get(Body.span.end as usize..Func.span.end as usize)
+				.unwrap_or("");
 
 			match [Head, Mid, Gap, Tail]
 				.iter()
@@ -1005,9 +993,7 @@ fn Forbidden(Body:&FunctionBody) -> bool {
 fn Parses(Source:&str, FilePath:&str) -> bool {
 	match LanguageOf(FilePath) {
 		Ok(Language) => {
-			let Allocator = Allocator::default();
-
-			Parser::new(&Allocator, Source, Language)
+			Parser::new(&Allocator::default(), Source, Language)
 				.parse()
 				.diagnostics
 				.is_empty()
@@ -1259,18 +1245,11 @@ fn Stable(
 
 		Expression::Identifier(_) => {
 			Free.iter().all(|Name| {
-				let Bindings = Hazards
-					.Bindings
-					.iter()
-					.filter(|(Each, _)| Each == Name)
-					.count();
-
-				let Written = Hazards
-					.Writes
-					.iter()
-					.any(|(Each, Span)| Each == Name && Span.start > DeclEnd);
-
-				Bindings == 1 && !Written
+				Hazards.Bindings.iter().filter(|(Each, _)| Each == Name).count()
+					== 1
+					&& !Hazards.Writes.iter().any(|(Each, Span)| {
+						Each == Name && Span.start > DeclEnd
+					})
 			})
 		},
 
@@ -1283,17 +1262,15 @@ fn Stable(
 		_ => {
 			Pure(E)
 				&& Free.iter().all(|Name| {
-					let Bindings = Hazards
+					Hazards
 						.Bindings
 						.iter()
 						.filter(|(Each, _)| Each == Name)
-						.count();
-
-					let Referenced = Hazards.Refs.iter().any(|(Each, Span)| {
-						Each == Name && Span.start > DeclEnd
-					});
-
-					Bindings == 1 && !Referenced
+						.count()
+						== 1
+						&& !Hazards.Refs.iter().any(|(Each, Span)| {
+							Each == Name && Span.start > DeclEnd
+						})
 				})
 		},
 	}
@@ -1327,9 +1304,10 @@ fn CollectHazards(Semantic:&oxc_semantic::Semantic<'_>) -> Hazards {
 	for SymbolId in Scoping.symbol_ids() {
 		let Name = Scoping.symbol_name(SymbolId).to_string();
 
-		let Declaration = Nodes.get_node(Scoping.symbol_declaration(SymbolId));
-
-		Bindings.push((Name.clone(), Declaration.span()));
+		Bindings.push((
+			Name.clone(),
+			Nodes.get_node(Scoping.symbol_declaration(SymbolId)).span(),
+		));
 
 		for ReferenceID in Scoping.get_resolved_reference_ids(SymbolId) {
 			let Reference = Scoping.get_reference(*ReferenceID);
@@ -1668,69 +1646,76 @@ mod Tests {
 	/// An impure initialiser does not move past an intervening statement.
 	#[test]
 	fn LoaderLoopKept() {
-		let Source = r#"function f() {
+		assert!(
+			Run(r#"function f() {
 	const _t0 = performance.now();
 	console.log("start");
 	console.log("done in " + (performance.now() - _t0));
-}"#;
-
-		assert!(Run(Source).is_none(), "impure read after another statement");
+}"#)
+			.is_none(),
+			"impure read after another statement"
+		);
 	}
 
 	/// An impure initialiser used first in the next statement is inlined.
 	#[test]
 	fn AdjacentFirstInlined() {
-		let Source = r#"function f(Here: string) {
+		assert!(
+			Run(r#"function f(Here: string) {
 	const Name = process.platform === "win32" ? "Rest.exe" : "Rest";
 	return join(Here, Name);
-}"#;
-
-		let Out = Run(Source).expect("inlined");
-
-		assert!(Out.contains("join(Here, process.platform"));
+}"#)
+			.expect("inlined")
+			.contains("join(Here, process.platform")
+		);
 	}
 
 	/// A free name mentioned before the read refuses the splice.
 	#[test]
 	fn CollisionBeforeReadKept() {
-		let Source = r#"function f(A: any) {
+		assert!(
+			Run(r#"function f(A: any) {
 	const X = A.b;
 	g(A, X);
-}"#;
-
-		assert!(Run(Source).is_none(), "A is read before X");
+}"#)
+			.is_none(),
+			"A is read before X"
+		);
 	}
 
 	/// A member read does not move past an intervening statement.
 	#[test]
 	fn MemberReadPastStatementKept() {
-		let Source = r#"function f() {
+		assert!(
+			Run(r#"function f() {
 	const X = obj.a;
 	mutate();
 	use(X);
-}"#;
-
-		assert!(Run(Source).is_none(), "member read must stay adjacent");
+}"#)
+			.is_none(),
+			"member read must stay adjacent"
+		);
 	}
 
 	/// A template literal with an expression is impure and stays adjacent.
 	#[test]
 	fn TemplateWithExpressionKept() {
-		let Source = r#"function f() {
+		assert!(
+			Run(r#"function f() {
 	const X = `a${g()}`;
 	h();
 	use(X);
-}"#;
-
-		assert!(Run(Source).is_none(), "template with expression is impure");
+}"#)
+			.is_none(),
+			"template with expression is impure"
+		);
 	}
 
 	/// A typed binding carries its annotation into the replacement.
 	#[test]
 	fn TypedConstCarriesAnnotation() {
-		let Source = "function f() { const X: number = 5; g(X); }\n";
-
-		let Out = Run(Source).expect("inlined");
+		let Out = Run("function f() { const X: number = 5; g(X); }\n")
+			.expect("inlined");
 
 		assert!(Out.contains("(5 satisfies number)"), "got: {Out}");
 	}
@@ -1739,33 +1724,35 @@ mod Tests {
 	/// `export { 1 }` is not valid syntax.
 	#[test]
 	fn ExportedSpecifierKept() {
-		let Source = "var X = 1; export { X };\n";
-
-		assert!(Run(Source).is_none(), "export specifier read must not inline");
+		assert!(
+			Run("var X = 1; export { X };\n").is_none(),
+			"export specifier read must not inline"
+		);
 	}
 
 	/// An aliased export specifier is the same case as a plain one.
 	#[test]
 	fn ExportedAliasKept() {
-		let Source = "const X = 1; export { X as default };\n";
-
-		assert!(Run(Source).is_none(), "export alias read must not inline");
+		assert!(
+			Run("const X = 1; export { X as default };\n").is_none(),
+			"export alias read must not inline"
+		);
 	}
 
 	/// A default export by name is skipped as well.
 	#[test]
 	fn ExportedDefaultKept() {
-		let Source = "const X = 1; export default X;\n";
-
-		assert!(Run(Source).is_none(), "default export read must not inline");
+		assert!(
+			Run("const X = 1; export default X;\n").is_none(),
+			"default export read must not inline"
+		);
 	}
 
 	/// A read inside an exported declaration's initialiser is ordinary.
 	#[test]
 	fn ExportInitialiserInlined() {
-		let Source = "const Intern = 42;\nexport const Export = Intern;\n";
-
-		let Out = Run(Source).expect("inlined");
+		let Out = Run("const Intern = 42;\nexport const Export = Intern;\n")
+			.expect("inlined");
 
 		assert!(Out.contains("export const Export = 42;"), "got: {Out}");
 	}
@@ -1773,9 +1760,7 @@ mod Tests {
 	/// A single-use function declaration is inlined as an arrow at its call.
 	#[test]
 	fn FunctionCallInlined() {
-		let Source = "function Double(A: number): number {\n	return A * 2;\n}\nconst Out = Double(3);\n";
-
-		let Out = Run(Source).expect("inlined");
+		let Out = Run("function Double(A: number): number {\n	return A * 2;\n}\nconst Out = Double(3);\n").expect("inlined");
 
 		assert!(!Out.contains("function Double"), "declaration kept: {Out}");
 
@@ -1787,9 +1772,7 @@ mod Tests {
 	/// An async function keeps its async arrow.
 	#[test]
 	fn AsyncFunctionInlined() {
-		let Source = "async function Load(): Promise<number> {\n	return 1;\n}\nconst Out = Load();\n";
-
-		let Out = Run(Source).expect("inlined");
+		let Out = Run("async function Load(): Promise<number> {\n	return 1;\n}\nconst Out = Load();\n").expect("inlined");
 
 		assert!(Out.contains("async (): Promise<number> =>"), "got: {Out}");
 	}
@@ -1797,37 +1780,43 @@ mod Tests {
 	/// A body that reads `this` cannot move into an arrow.
 	#[test]
 	fn ThisFunctionKept() {
-		let Source =
-			"function F(): number {\n	return this.X;\n}\nconst Out = F();\n";
-
-		assert!(Run(Source).is_none(), "this body must not inline");
+		assert!(
+			Run(
+				"function F(): number {\n	return this.X;\n}\nconst Out = F();\n"
+			)
+			.is_none(),
+			"this body must not inline"
+		);
 	}
 
 	/// A recursive function is not inlined into itself.
 	#[test]
 	fn RecursiveFunctionKept() {
-		let Source =
-			"function F(): number {\n	return F();\n}\nconst Out = F();\n";
-
-		assert!(Run(Source).is_none(), "recursive call must not inline");
+		assert!(
+			Run("function F(): number {\n	return F();\n}\nconst Out = F();\n")
+				.is_none(),
+			"recursive call must not inline"
+		);
 	}
 
 	/// An exported function keeps its name.
 	#[test]
 	fn ExportedFunctionKept() {
-		let Source =
-			"export function F(): number {\n	return 1;\n}\nconst Out = F();\n";
-
-		assert!(Run(Source).is_none(), "exported function must not inline");
+		assert!(
+			Run(
+				"export function F(): number {\n	return 1;\n}\nconst Out = F();\n"
+			)
+			.is_none(),
+			"exported function must not inline"
+		);
 	}
 
 	/// An arrow initialiser called at its use site is parenthesised.
 	#[test]
 	fn ArrowCalleeParenthesised() {
-		let Source =
-			"const F = (X: number) => X + 1;\nexport const Y = F(2);\n";
-
-		let Out = Run(Source).expect("inlined");
+		let Out =
+			Run("const F = (X: number) => X + 1;\nexport const Y = F(2);\n")
+				.expect("inlined");
 
 		assert!(Out.contains("((X: number) => X + 1)(2)"), "got: {Out}");
 	}
@@ -1836,9 +1825,8 @@ mod Tests {
 	/// so it stays an expression rather than a block.
 	#[test]
 	fn ObjectMemberParenthesised() {
-		let Source = "const O = { A: 1 };\nexport const Y = O.A;\n";
-
-		let Out = Run(Source).expect("inlined");
+		let Out = Run("const O = { A: 1 };\nexport const Y = O.A;\n")
+			.expect("inlined");
 
 		assert!(Out.contains("({ A: 1 }).A"), "got: {Out}");
 	}
@@ -1846,9 +1834,8 @@ mod Tests {
 	/// A tagged template used once is inlined into the next statement.
 	#[test]
 	fn TaggedTemplateInlined() {
-		let Source = "const Value = tag`x`;\nexport const Out = Value;\n";
-
-		let Out = Run(Source).expect("inlined");
+		let Out = Run("const Value = tag`x`;\nexport const Out = Value;\n")
+			.expect("inlined");
 
 		assert!(Out.contains("export const Out = tag`x`;"), "got: {Out}");
 	}
@@ -1856,10 +1843,8 @@ mod Tests {
 	/// A JSX element used once is inlined in a `.tsx` file.
 	#[test]
 	fn JSXInlined() {
-		let Source = "const Element = <div />;\nexport const View = Element;\n";
-
 		let Out = crate::TypeScript::Fn(
-			Source,
+			"const Element = <div />;\nexport const View = Element;\n",
 			"Test.tsx",
 			&crate::Options::Struct::Default(),
 		)
@@ -1874,27 +1859,32 @@ mod Tests {
 	/// binding: the snapshot value is not what the name reads later.
 	#[test]
 	fn MutatedFreeNameKept() {
-		let Source = "let A = 1;\nconst X = A;\nA = 2;\nexport const Y = X;\n";
-
-		assert!(Run(Source).is_none(), "rebound free name must not inline");
+		assert!(
+			Run("let A = 1;\nconst X = A;\nA = 2;\nexport const Y = X;\n")
+				.is_none(),
+			"rebound free name must not inline"
+		);
 	}
 
 	/// A free name shadowed by an inner declaration before the read keeps the
 	/// binding: the inlined read would resolve to the shadow.
 	#[test]
 	fn ShadowedFreeNameKept() {
-		let Source = "const A = 1;\nconst X = A;\nuse(A);\n{\n	const A = 2;\n	use(X);\n}\n";
-
-		assert!(Run(Source).is_none(), "shadowed free name must not inline");
+		assert!(
+			Run(
+				"const A = 1;\nconst X = A;\nuse(A);\n{\n	const A = 2;\n	use(X);\n}\n"
+			)
+			.is_none(),
+			"shadowed free name must not inline"
+		);
 	}
 
 	/// An unmutated free name is still inlined (the constant itself folds
 	/// first, so the read receives the literal).
 	#[test]
 	fn UnmutatedFreeNameInlined() {
-		let Source = "const A = 1;\nconst X = A;\nexport const Y = X;\n";
-
-		let Out = Run(Source).expect("inlined");
+		let Out = Run("const A = 1;\nconst X = A;\nexport const Y = X;\n")
+			.expect("inlined");
 
 		assert!(Out.contains("export const Y = 1;"), "got: {Out}");
 	}
@@ -1903,25 +1893,19 @@ mod Tests {
 	/// read the live name instead of the declaration-time value.
 	#[test]
 	fn ClosureCaptureKept() {
-		let Source = "let A = 1;\nconst X = A;\nconst F = () => X;\nA = 2;\nexport const Y = F();\n";
-
-		assert!(Run(Source).is_none(), "closure capture must not inline");
+		assert!(Run("let A = 1;\nconst X = A;\nconst F = () => X;\nA = 2;\nexport const Y = F();\n").is_none(), "closure capture must not inline");
 	}
 
 	/// A free name read inside a loop is not inlined when it is rebound.
 	#[test]
 	fn LoopFreeNameKept() {
-		let Source = "let A = 1;\nconst X = A;\nuse(A);\nA = 2;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n";
-
-		assert!(Run(Source).is_none(), "loop free name must not inline");
+		assert!(Run("let A = 1;\nconst X = A;\nuse(A);\nA = 2;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n").is_none(), "loop free name must not inline");
 	}
 
 	/// A name that is never rebound is stable enough to move into a loop.
 	#[test]
 	fn LoopStableNameInlined() {
-		let Source = "const A = 1;\nuse(A);\nconst X = A;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n";
-
-		let Out = Run(Source).expect("inlined");
+		let Out = Run("const A = 1;\nuse(A);\nconst X = A;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n").expect("inlined");
 
 		assert!(!Out.contains("const X"), "got: {Out}");
 
@@ -1932,9 +1916,7 @@ mod Tests {
 	/// into a loop.
 	#[test]
 	fn LoopFieldStableInlined() {
-		let Source = "const A = { b: 1 };\nuse(A);\nconst X = A.b;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n";
-
-		let Out = Run(Source).expect("inlined");
+		let Out = Run("const A = { b: 1 };\nuse(A);\nconst X = A.b;\nfor (let I = 0; I < 2; I++) {\n	use(X);\n}\n").expect("inlined");
 
 		assert!(!Out.contains("const X"), "got: {Out}");
 
@@ -1944,9 +1926,7 @@ mod Tests {
 	/// A sequence initialiser is parenthesised in argument position.
 	#[test]
 	fn SequenceArgumentParenthesised() {
-		let Source = "const X = (a(), b);\nuse(X);\n";
-
-		let Out = Run(Source).expect("inlined");
+		let Out = Run("const X = (a(), b);\nuse(X);\n").expect("inlined");
 
 		assert!(Out.contains("use((a(), b))"), "got: {Out}");
 	}
@@ -1955,18 +1935,17 @@ mod Tests {
 	/// the binding.
 	#[test]
 	fn DeclarationCommentKept() {
-		let Source = "const X /* note */ = 5;\nexport const Y = X;\n";
-
-		assert!(Run(Source).is_none(), "declaration comment must not inline");
+		assert!(
+			Run("const X /* note */ = 5;\nexport const Y = X;\n").is_none(),
+			"declaration comment must not inline"
+		);
 	}
 
 	/// A comment between the signature and the body keeps the declaration.
 	#[test]
 	fn FunctionDeclarationCommentKept() {
-		let Source = "function F(A: number) /* why */: number {\n	return A;\n}\nconst Out = F(1);\n";
-
 		assert!(
-			Run(Source).is_none(),
+			Run("function F(A: number) /* why */: number {\n	return A;\n}\nconst Out = F(1);\n").is_none(),
 			"function signature comment must not inline"
 		);
 	}
@@ -1974,9 +1953,7 @@ mod Tests {
 	/// A function used once as a callback is inlined as an arrow argument.
 	#[test]
 	fn FunctionAsCallbackInlined() {
-		let Source = "function Double(N: number): number {\n	return N * 2;\n}\nexport const Out = [1, 2].map(Double);\n";
-
-		let Out = Run(Source).expect("inlined");
+		let Out = Run("function Double(N: number): number {\n	return N * 2;\n}\nexport const Out = [1, 2].map(Double);\n").expect("inlined");
 
 		assert!(Out.contains(".map(((N: number): number =>"), "got: {Out}");
 	}
@@ -1984,37 +1961,44 @@ mod Tests {
 	/// A member read of the function object keeps the declaration.
 	#[test]
 	fn FunctionMemberKept() {
-		let Source =
-			"function F(): number {\n	return 1;\n}\nexport const N = F.name;\n";
-
-		assert!(Run(Source).is_none(), "function name read must not inline");
+		assert!(
+			Run(
+				"function F(): number {\n	return 1;\n}\nexport const N = F.name;\n"
+			)
+			.is_none(),
+			"function name read must not inline"
+		);
 	}
 
 	/// A constructed function keeps the declaration: an arrow is not a
 	/// constructor.
 	#[test]
 	fn FunctionConstructedKept() {
-		let Source = "function F(): number {\n	return 1;\n}\nexport const X = new F();\n";
-
-		assert!(Run(Source).is_none(), "new target must not inline");
+		assert!(
+			Run(
+				"function F(): number {\n	return 1;\n}\nexport const X = new F();\n"
+			)
+			.is_none(),
+			"new target must not inline"
+		);
 	}
 
 	/// A function exported by name keeps the declaration.
 	#[test]
 	fn FunctionExportedByNameKept() {
-		let Source = "function F(): number {\n	return 1;\n}\nexport { F };\n";
-
-		assert!(Run(Source).is_none(), "exported name must not inline");
+		assert!(
+			Run("function F(): number {\n	return 1;\n}\nexport { F };\n")
+				.is_none(),
+			"exported name must not inline"
+		);
 	}
 
 	/// A function whose body reads an outer name that the call site's scope
 	/// shadows is not inlined: the arrow would resolve to the shadow.
 	#[test]
 	fn ShadowedFunctionKept() {
-		let Source = "const A = 1;\nuse(A);\nfunction F(): number {\n	return A;\n}\nexport function G(): number {\n	const A = 2;\n	return F();\n}\n";
-
 		assert!(
-			Run(Source).is_none(),
+			Run("const A = 1;\nuse(A);\nfunction F(): number {\n	return A;\n}\nexport function G(): number {\n	const A = 2;\n	return F();\n}\n").is_none(),
 			"shadowed free name in a function body must not inline"
 		);
 	}
@@ -2023,27 +2007,29 @@ mod Tests {
 	/// `InlineComments` is set.
 	#[test]
 	fn LeadingCommentCarriedWhenOptIn() {
-		let Source = "// why\nconst X = 5;\nexport const Y = X;\n";
+		assert_eq!(
+			crate::TypeScript::Fn(
+				"// why\nconst X = 5;\nexport const Y = X;\n",
+				"Test.ts",
+				&crate::Options::Struct {
+					InlineComments:true,
 
-		let Options = crate::Options::Struct {
-			InlineComments:true,
-
-			..crate::Options::Struct::Default()
-		};
-
-		let Out = crate::TypeScript::Fn(Source, "Test.ts", &Options)
+					..crate::Options::Struct::Default()
+				}
+			)
 			.expect("transform")
 			.0
-			.expect("inlined");
-
-		assert_eq!(Out, "// why\nexport const Y = 5;\n");
+			.expect("inlined"),
+			"// why\nexport const Y = 5;\n"
+		);
 	}
 
 	/// A leading comment block keeps the binding by default.
 	#[test]
 	fn LeadingCommentKept() {
-		let Source = "// why\nconst X = 5;\nexport const Y = X;\n";
-
-		assert!(Run(Source).is_none(), "leading comment must not inline");
+		assert!(
+			Run("// why\nconst X = 5;\nexport const Y = X;\n").is_none(),
+			"leading comment must not inline"
+		);
 	}
 }

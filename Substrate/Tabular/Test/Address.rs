@@ -119,12 +119,21 @@ fn Resolve_Refuses_Empty_Root_And_Outside_Addresses() {
 
 	assert!(Address::Resolve(&Store, &Root.display().to_string()).is_err());
 
-	let Outside = Root
-		.parent()
-		.unwrap()
-		.join(format!("TabularAddress-Outside-{}.rs", std::process::id()));
-
-	assert!(Address::Resolve(&Store, &Outside.display().to_string()).is_err());
+	assert!(
+		Address::Resolve(
+			&Store,
+			&Root
+				.parent()
+				.unwrap()
+				.join(format!(
+					"TabularAddress-Outside-{}.rs",
+					std::process::id()
+				))
+				.display()
+				.to_string()
+		)
+		.is_err()
+	);
 
 	assert!(Address::Resolve(&Store, "../outside.rs").is_err());
 

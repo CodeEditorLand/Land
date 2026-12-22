@@ -11,10 +11,12 @@
 
 /// Renders one element's attributes, every value quoted, in source order.
 pub fn Fn(Attrs:&[(String, String)]) -> String {
-	let Parts:Vec<String> = Attrs
-		.iter()
-		.map(|(Key, Value)| format!(" {Key}=\"{Value}\""))
-		.collect();
-
-	Parts.join("")
+	{
+		let Eliminated:Vec<String> = Attrs
+			.iter()
+			.map(|(Key, Value)| format!(" {Key}=\"{Value}\""))
+			.collect();
+		Eliminated
+	}
+	.join("")
 }

@@ -46,9 +46,7 @@ use clap::Parser;
 mod CLI;
 
 fn main() {
-	let Parsed = CLI::Root::Struct::parse();
-
-	match CLI::Run::Fn(Parsed.Verb) {
+	match CLI::Run::Fn(CLI::Root::Struct::parse().Verb) {
 		Ok(()) => {},
 
 		Err(Cause) => {

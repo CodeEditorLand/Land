@@ -77,15 +77,19 @@ fn Write_Creates_An_Absent_Store_And_Reopens_Existing_Rows() {
 
 	drop(DB);
 
-	let DB = Open::Write(&At).expect("reopen store");
-
-	let Read = DB.begin_read().expect("begin read");
-
-	let Source = Read.open_table(Table::Source).expect("open table");
-
-	let Row = Source.get("Element/File").expect("get row").expect("row exists");
-
-	assert_eq!(Row.value(), b"{\"Path\":\"a.rs\"}");
+	assert_eq!(
+		Open::Write(&At)
+			.expect("reopen store")
+			.begin_read()
+			.expect("begin read")
+			.open_table(Table::Source)
+			.expect("open table")
+			.get("Element/File")
+			.expect("get row")
+			.expect("row exists")
+			.value(),
+		b"{\"Path\":\"a.rs\"}"
+	);
 
 	let _ = std::fs::remove_file(&At);
 }
@@ -110,15 +114,19 @@ fn Read_Sees_Committed_Rows() {
 
 	drop(DB);
 
-	let DB = Open::Read(&At).expect("open read-only");
-
-	let Read = DB.begin_read().expect("begin read");
-
-	let Route = Read.open_table(Table::Route).expect("open table");
-
-	let Row = Route.get("main").expect("get row").expect("row exists");
-
-	assert_eq!(Row.value(), b"{}");
+	assert_eq!(
+		Open::Read(&At)
+			.expect("open read-only")
+			.begin_read()
+			.expect("begin read")
+			.open_table(Table::Route)
+			.expect("open table")
+			.get("main")
+			.expect("get row")
+			.expect("row exists")
+			.value(),
+		b"{}"
+	);
 
 	let _ = std::fs::remove_file(&At);
 }

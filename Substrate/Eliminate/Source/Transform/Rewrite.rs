@@ -41,9 +41,7 @@ pub fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 
 	syn::visit_mut::visit_file_mut(&mut Rewriter, AST);
 
-	let Top = Top(AST, Options);
-
-	Rewriter.Changed || Top
+	Rewriter.Changed || Top(AST, Options)
 }
 
 /// The transformer that removes single-use bindings.
@@ -554,7 +552,7 @@ impl<'a> Substitutor<'a> {
 				TokenTree::Ident(Identifier) => {
 					match Identifier == self.Target {
 						true => {
-							let Wrapped = match self.Type {
+							(match self.Type {
 								Some(Type) => Typed(self.Replacement, Type),
 
 								None => {
@@ -574,9 +572,8 @@ impl<'a> Substitutor<'a> {
 										false => self.Replacement.clone(),
 									}
 								},
-							};
-
-							Wrapped.to_tokens(&mut Out);
+							})
+							.to_tokens(&mut Out);
 
 							Replaced = true;
 						},
@@ -750,14 +747,18 @@ fn Top(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 
 		let Init = (*Const.expr).clone();
 
-		let Block:Expr = syn::parse_quote!({
-			let Eliminated: #Type = #Init;
+		let mut Replacer = Replacer {
+			Name:Name.clone(),
+			Replacement:{
+				let Eliminated:Expr = syn::parse_quote!({
+					let Eliminated: #Type = #Init;
 
-			Eliminated
-		});
-
-		let mut Replacer =
-			Replacer { Name:Name.clone(), Replacement:Block, Done:false };
+					Eliminated
+				});
+				Eliminated
+			},
+			Done:false,
+		};
 
 		syn::visit_mut::visit_file_mut(&mut Replacer, AST);
 

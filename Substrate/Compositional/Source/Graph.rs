@@ -541,9 +541,7 @@ impl Connective {
 
 		let Text = Canonical(&Nodes, &Connections);
 
-		let Digest = Digest_Of(&Text);
-
-		Ok(Self { Connections, Digest, Nodes })
+		Ok(Self { Connections, Digest:Digest_Of(&Text), Nodes })
 	}
 
 	/// Parse canonical graph text back into a folded graph.
@@ -563,20 +561,15 @@ impl Connective {
 
 			match Tag {
 				"node" => {
-					let Node = Node::Parse(Body).ok_or_else(|| {
+					Nodes.push(Node::Parse(Body).ok_or_else(|| {
 						Fold_Error::Malformed(Line.to_string())
-					})?;
-
-					Nodes.push(Node);
+					})?);
 				},
 
 				"edge" => {
-					let Connection =
-						Connection::Parse(Body).ok_or_else(|| {
-							Fold_Error::Malformed(Line.to_string())
-						})?;
-
-					Connections.push(Connection);
+					Connections.push(Connection::Parse(Body).ok_or_else(
+						|| Fold_Error::Malformed(Line.to_string()),
+					)?);
 				},
 
 				_ => return Err(Fold_Error::Malformed(Line.to_string())),
@@ -700,13 +693,6 @@ impl Connective {
 	/// The induced subgraph over `Keep`: the kept nodes and every connection
 	/// whose both endpoints are kept, folded and validated.
 	pub fn Subgraph(&self, Keep:&[Node]) -> Result<Self, Fold_Error> {
-		let Nodes:Vec<Node> = self
-			.Nodes
-			.iter()
-			.filter(|Each| Keep.iter().any(|One| One == *Each))
-			.cloned()
-			.collect();
-
 		let Connections:Vec<Connection> = self
 			.Connections
 			.iter()
@@ -714,7 +700,18 @@ impl Connective {
 			.cloned()
 			.collect();
 
-		Self::Fold(Nodes, Connections)
+		Self::Fold(
+			{
+				let Eliminated:Vec<Node> = self
+					.Nodes
+					.iter()
+					.filter(|Each| Keep.iter().any(|One| One == *Each))
+					.cloned()
+					.collect();
+				Eliminated
+			},
+			Connections,
+		)
 	}
 
 	/// Check that every node and connection endpoint is valid and present.
@@ -1045,9 +1042,7 @@ impl Cell {
 			return Err(String::from("cell has no identity"));
 		}
 
-		let Invalid = |Value:&str| !Evidential::Single_Line(&Value);
-
-		if Invalid(&self.ID) {
+		if (|Value:&str| !Evidential::Single_Line(&Value))(&self.ID) {
 			return Err(String::from(
 				"cell identity contains a tab, newline or carriage return",
 			));

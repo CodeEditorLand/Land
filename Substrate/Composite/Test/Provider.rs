@@ -126,23 +126,32 @@ fn Providers_Qualified_Rejects_Duplicates_And_Unqualified() {
 		Qualification::New("Archive/Store", "receipt:Archive.Store#1"),
 	);
 
-	let Two = Provider::New(
-		"Archive.Store.Memory",
-		"Archive/Store",
-		"Shared::Store::Memory",
-		Qualification::New("Archive/Store", "receipt:Archive.Store#2"),
+	assert!(
+		Providers_Qualified(&[
+			One.clone(),
+			Provider::New(
+				"Archive.Store.Memory",
+				"Archive/Store",
+				"Shared::Store::Memory",
+				Qualification::New("Archive/Store", "receipt:Archive.Store#2"),
+			)
+			.clone()
+		])
+		.is_ok()
 	);
-
-	assert!(Providers_Qualified(&[One.clone(), Two.clone()]).is_ok());
 
 	assert!(Providers_Qualified(&[One.clone(), One.clone()]).is_err());
 
-	let Unqualified = Provider::New(
-		"Archive.Store.Memory",
-		"Archive/Store",
-		"Shared::Store::Memory",
-		Qualification::default(),
+	assert!(
+		Providers_Qualified(&[
+			One,
+			Provider::New(
+				"Archive.Store.Memory",
+				"Archive/Store",
+				"Shared::Store::Memory",
+				Qualification::default(),
+			)
+		])
+		.is_err()
 	);
-
-	assert!(Providers_Qualified(&[One, Unqualified]).is_err());
 }

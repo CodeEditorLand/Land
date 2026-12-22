@@ -71,20 +71,18 @@ fn TS_Renders_Declarations_And_Interfaces() {
 		"setNotebookTypeResolver(): void;"
 	);
 
-	let Interface = TS::Interface::Fn(
-		"ILanguageFeaturesService",
-		&[
-			TS::Field::Fn(
-				"hoverProvider",
-				"LanguageFeatureRegistry<HoverProvider>",
-				true,
-			),
-			TS::Method::Fn("setNotebookTypeResolver(): void", None),
-		],
-	);
-
 	assert_eq!(
-		Interface,
+		TS::Interface::Fn(
+			"ILanguageFeaturesService",
+			&[
+				TS::Field::Fn(
+					"hoverProvider",
+					"LanguageFeatureRegistry<HoverProvider>",
+					true,
+				),
+				TS::Method::Fn("setNotebookTypeResolver(): void", None),
+			],
+		),
 		concat!(
 			"interface ILanguageFeaturesService {\n",
 			"\treadonly hoverProvider: \
@@ -155,19 +153,16 @@ fn TS_Renders_Objects_Calls_And_Blocks() {
 		)
 	);
 
-	let Method = TS::Method::Fn(
-		"registerHoverProvider(selector: vscode.DocumentSelector): \
-		 vscode.Disposable",
-		Some(&Body),
-	);
-
-	let Object = TS::Object::Fn(&[Method]);
-
-	let Declared =
-		TS::Const::Fn("languages", Some("typeof vscode.languages"), &Object);
-
 	assert_eq!(
-		Declared,
+		TS::Const::Fn(
+			"languages",
+			Some("typeof vscode.languages"),
+			&TS::Object::Fn(&[TS::Method::Fn(
+				"registerHoverProvider(selector: vscode.DocumentSelector): \
+		 vscode.Disposable",
+				Some(&Body),
+			)])
+		),
 		concat!(
 			"const languages: typeof vscode.languages = {\n",
 			"\tregisterHoverProvider(selector: vscode.DocumentSelector): ",

@@ -475,14 +475,14 @@ impl Qualification {
 				)
 			})?;
 
-		let Division = crate::Catalogue::Division::Find(Division_Name)
+		if !crate::Catalogue::Division::Find(Division_Name)
 			.ok_or_else(|| {
 				format!(
 					"qualification names unknown Division `{Division_Name}`"
 				)
-			})?;
-
-		if !Division.Has_Operation(Operation_Name) {
+			})?
+			.Has_Operation(Operation_Name)
+		{
 			return Err(format!(
 				"qualification names Operation `{Operation_Name}` outside \
 				 Division `{Division_Name}`"

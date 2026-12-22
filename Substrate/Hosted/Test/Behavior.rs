@@ -48,9 +48,10 @@ fn ExtHostRPC_Split_Refuses_Embedded_Slash_In_Method() {
 
 #[test]
 fn Text_Splice_Refuses_Multibyte_Boundary() {
-	let Edit = vec![(1usize, 1usize, "x".to_string())];
-
-	assert!(Text::Splice::Fn("é", &Edit).is_err());
+	assert!(
+		Text::Splice::Fn("é", &vec![(1usize, 1usize, "x".to_string())])
+			.is_err()
+	);
 
 	assert_eq!(Text::Splice::Fn("é", &[(0, 2, "e".to_string())]).unwrap(), "e");
 
@@ -62,10 +63,8 @@ fn Text_Splice_Refuses_Multibyte_Boundary() {
 
 #[test]
 fn Markdown_Format_Closes_Whitespace_Only_Child() {
-	let Input = "<table><tr><td> </td></tr></table>";
-
 	assert_eq!(
-		Markdown::Format::Fn(Input),
+		Markdown::Format::Fn("<table><tr><td> </td></tr></table>"),
 		concat!(
 			"<table>\n",
 			"\t<tr>\n",

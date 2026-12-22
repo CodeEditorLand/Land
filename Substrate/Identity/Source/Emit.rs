@@ -36,11 +36,9 @@ pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
 				format!("the build identity cannot be captured: {Each:?}")
 			})?;
 
-	let DirectiveText = super::Inventory::Directive::Fn(&Inventory).join("\n");
-
-	let InventoryDirectives = Build::Parse(&DirectiveText)?;
-
-	Directives.Merge(&InventoryDirectives);
+	Directives.Merge(&Build::Parse(
+		&super::Inventory::Directive::Fn(&Inventory).join("\n"),
+	)?);
 
 	let Build = super::Fingerprint::Fn(&Identity);
 
@@ -77,9 +75,10 @@ pub fn Standard() -> Result<(), String> {
 
 	Compositional::Environment::Package_Boilerplate(&mut Directives)?;
 
-	let Package = std::env::current_dir().map_err(|Each| Each.to_string())?;
-
-	Fn(&mut Directives, &Package)?;
+	Fn(
+		&mut Directives,
+		&std::env::current_dir().map_err(|Each| Each.to_string())?,
+	)?;
 
 	Directives.Emit()?;
 

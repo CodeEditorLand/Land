@@ -79,26 +79,28 @@ fn Render_Emits_Deterministic_Header_And_Digest() {
 		)
 	);
 
-	let Again = Render(
-		"Probe",
-		"Items",
-		"r1",
-		&["Id", "Count", "Why"],
-		&[
-			vec![
-				String::from("alpha"),
-				String::from("3"),
-				String::from("two words"),
+	assert_eq!(
+		Text,
+		Render(
+			"Probe",
+			"Items",
+			"r1",
+			&["Id", "Count", "Why"],
+			&[
+				vec![
+					String::from("alpha"),
+					String::from("3"),
+					String::from("two words"),
+				],
+				vec![
+					String::from("beta"),
+					String::from("12"),
+					String::from("plain text"),
+				],
 			],
-			vec![
-				String::from("beta"),
-				String::from("12"),
-				String::from("plain text"),
-			],
-		],
+		),
+		"rendering is deterministic"
 	);
-
-	assert_eq!(Text, Again, "rendering is deterministic");
 }
 
 #[test]

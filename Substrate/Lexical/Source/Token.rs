@@ -82,10 +82,11 @@ pub fn Same(A:&str, B:&str) -> bool {
 pub fn Key(Name:&str) -> String {
 	let Lower = Name.to_lowercase();
 
-	let Stem = Lower
+	Lower
 		.strip_prefix("provide")
 		.or_else(|| Lower.strip_prefix("prepare"))
-		.unwrap_or(&Lower);
-
-	Stem.chars().filter(|Char| Char.is_alphanumeric()).collect()
+		.unwrap_or(&Lower)
+		.chars()
+		.filter(|Char| Char.is_alphanumeric())
+		.collect()
 }

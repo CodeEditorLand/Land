@@ -21,9 +21,7 @@ use crate::Options;
 /// Run the reformatting inliner and render the result, or the unchanged
 /// input when nothing moved.
 fn Transform(Source:&str) -> String {
-	let ResolvedOptions = Options::Struct::Default();
-
-	crate::Transform::Run::Fn(Source, &ResolvedOptions)
+	crate::Transform::Run::Fn(Source, &Options::Struct::Default())
 		.expect("transform failed")
 		.unwrap_or_else(|| {
 			let AST:syn::File = syn::parse_str(Source).unwrap();
@@ -338,9 +336,11 @@ fn Idempotent() {
 	.unwrap()
 	.expect("first pass should change");
 
-	let Second = crate::Transform::Run::Fn(&First, &ResolvedOptions).unwrap();
-
-	assert!(Second.is_none(), "second pass must be a no-op:\n{}", First);
+	assert!(
+		crate::Transform::Run::Fn(&First, &ResolvedOptions).unwrap().is_none(),
+		"second pass must be a no-op:\n{}",
+		First
+	);
 }
 
 /// A field read crosses an effectful statement that does not touch its base.

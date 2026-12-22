@@ -11,6 +11,8 @@
 
 use std::path::Path;
 
+use crate::Model;
+
 /// Renders the `States` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 	let Rows = S!(crate::Machine::Read(Store) |> Default);

@@ -38,17 +38,19 @@ use Operational::Reduce::{By_Key, Referrers};
 
 #[test]
 fn By_Key_Sorts_And_Dedups_By_Key() {
-	let Rows = vec![
-		("b", "second"),
-		("a", "first"),
-		("b", "duplicate"),
-		("c", "third"),
-		("a", "duplicate"),
-	];
-
-	let Reduced = By_Key(Rows, |Row| Row.0);
-
-	assert_eq!(Reduced, vec![("a", "first"), ("b", "second"), ("c", "third")]);
+	assert_eq!(
+		By_Key(
+			vec![
+				("b", "second"),
+				("a", "first"),
+				("b", "duplicate"),
+				("c", "third"),
+				("a", "duplicate"),
+			],
+			|Row| Row.0
+		),
+		vec![("a", "first"), ("b", "second"), ("c", "third")]
+	);
 }
 
 #[test]
@@ -57,9 +59,7 @@ fn By_Key_Is_Deterministic_And_Handles_Empty() {
 
 	let First = By_Key(Rows.clone(), |Row| Row.0);
 
-	let Second = By_Key(Rows, |Row| Row.0);
-
-	assert_eq!(First, Second);
+	assert_eq!(First, By_Key(Rows, |Row| Row.0));
 
 	assert_eq!(First, vec![(1, "one"), (2, "two")]);
 
@@ -70,16 +70,20 @@ fn By_Key_Is_Deterministic_And_Handles_Empty() {
 
 #[test]
 fn Referrers_Counts_Distinct_Files_Excluding_Own() {
-	let Files = vec![
-		"Source/Own.rs",
-		"Source/A.rs",
-		"Source/A.rs",
-		"Source/B.rs",
-		"Source/Own.rs",
-		"Source/C.rs",
-	];
-
-	assert_eq!(Referrers(Files, "Source/Own.rs"), 3);
+	assert_eq!(
+		Referrers(
+			vec![
+				"Source/Own.rs",
+				"Source/A.rs",
+				"Source/A.rs",
+				"Source/B.rs",
+				"Source/Own.rs",
+				"Source/C.rs",
+			],
+			"Source/Own.rs"
+		),
+		3
+	);
 }
 
 #[test]

@@ -13,6 +13,10 @@
 //! - `MUST` refuse an impure initialiser when `Use` awaits a future whose base
 //!   does not contain the read: the initialiser's temporaries would live across
 //!   the await point (mechanism: `AwaitingOutside`).
+//! - `MUST` refuse an impure initialiser that is a branch, block or method
+//!   chain whose own temporary (a guard, a buffer) is dropped at the end of the
+//!   declaration statement when `Use` contains an `await`: the temporary would
+//!   be held across the await point (mechanism: `Temporary`, `ContainsAwait`).
 //! - `MUST` refuse an impure initialiser in a borrowing position when the
 //!   statement's value can carry the borrow out of the statement (mechanism:
 //!   `Found.Borrow` and `Escapes`).
@@ -69,19 +73,17 @@ pub fn Fn(
 
 	match Found.Macro {
 		true => {
-			let Plain = matches!(Initializer, Expr::Lit(_) | Expr::Path(_));
-
-			match Plain {
+			match matches!(Initializer, Expr::Lit(_) | Expr::Path(_)) {
 				true => {},
 
 				false => {
-					let Allowed = Found
+					match Found
 						.MacroPath
 						.as_deref()
 						.map(MacroAllowed)
-						.unwrap_or(false);
-
-					match Allowed && First {
+						.unwrap_or(false)
+						&& First
+					{
 						true => {},
 
 						false => return false,
@@ -111,7 +113,7 @@ pub fn Fn(
 		},
 	}
 
-	match !Safe::Pure(Initializer) && AwaitingOutside(Use, Found.Span) {
+	match !Safe::Pure(Initializer) && Awaiting(Initializer, Use, Found.Span) {
 		true => return false,
 
 		false => {},
@@ -124,6 +126,85 @@ pub fn Fn(
 	}
 
 	true
+}
+
+/// Whether inlining `Initializer` into `Use` would extend one of its own
+/// temporaries across an `await`.
+///
+/// Two shapes do: an impure initialiser placed anywhere in a statement whose
+/// awaited future's base does not contain the read, and a branch, block or
+/// method chain whose inner temporary (a `MutexGuard`, a buffer) the
+/// declaration statement dropped before the await - inlined into an awaited
+/// statement that temporary lives to the end of the statement, across the
+/// await point.
+fn Awaiting(Initializer:&Expr, Use:&Stmt, Read:proc_macro2::Span) -> bool {
+	match Temporary(Initializer) && ContainsAwait(Use) {
+		true => return true,
+
+		false => {},
+	}
+
+	AwaitingOutside(Use, Read)
+}
+
+/// Whether the expression's own temporaries are dropped at the end of the
+/// enclosing statement rather than moved into its result: a branch or block
+/// (its scrutinee or condition), or a method chain whose receiver is itself a
+/// call (a temporary the chain borrows, as `lock().unwrap().clone()`).
+fn Temporary(E:&Expr) -> bool {
+	match E {
+		Expr::Match(_)
+		| Expr::If(_)
+		| Expr::Block(_)
+		| Expr::Loop(_)
+		| Expr::While(_)
+		| Expr::ForLoop(_)
+		| Expr::TryBlock(_)
+		| Expr::Unsafe(_)
+		| Expr::Async(_)
+		| Expr::Const(_) => true,
+
+		Expr::MethodCall(Call) => MethodChain(&Call.receiver),
+
+		Expr::Paren(Inner) => Temporary(&Inner.expr),
+
+		_ => false,
+	}
+}
+
+/// Whether the expression is itself a call whose value the outer method
+/// borrows, so the outer call is a chain over a temporary.
+fn MethodChain(E:&Expr) -> bool {
+	match E {
+		Expr::MethodCall(_) | Expr::Call(_) | Expr::Try(_) => true,
+
+		Expr::Paren(Inner) => MethodChain(&Inner.expr),
+
+		_ => false,
+	}
+}
+
+/// Whether the statement contains an `await` expression anywhere.
+fn ContainsAwait(Use:&Stmt) -> bool {
+	let mut Walker = AwaitFinder { Found:false };
+
+	Walker.visit_stmt(Use);
+
+	Walker.Found
+}
+
+/// The visitor that notices any `await` in a statement.
+struct AwaitFinder {
+	/// True once an `await` is seen.
+	Found:bool,
+}
+
+impl<'ast> Visit<'ast> for AwaitFinder {
+	fn visit_expr_await(&mut self, Node:&'ast syn::ExprAwait) {
+		self.Found = true;
+
+		visit::visit_expr_await(self, Node);
+	}
 }
 
 /// Whether an `await` in `Use` awaits a future whose base does not contain the
@@ -375,15 +456,12 @@ fn UnitLike(E:&Expr) -> bool {
 		Expr::Match(Match) => Match.arms.iter().all(|Arm| UnitLike(&Arm.body)),
 
 		Expr::If(If) => {
-			let Then = UnitLikeBlock(&If.then_branch);
+			UnitLikeBlock(&If.then_branch)
+				&& (match &If.else_branch {
+					Some((_, Else)) => UnitLike(Else),
 
-			let Else = match &If.else_branch {
-				Some((_, Else)) => UnitLike(Else),
-
-				None => true,
-			};
-
-			Then && Else
+					None => true,
+				})
 		},
 
 		Expr::Paren(Paren) => UnitLike(&Paren.expr),

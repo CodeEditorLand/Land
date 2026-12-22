@@ -35,9 +35,7 @@ fn Write(Binary:&Path, Out:&Path) -> Result<(), String> {
 	let Config =
 		topcoat_asset::BundlerConfig::new().cache_dir(Out.join(".cache"));
 
-	let Bundler = topcoat_asset::Bundler::new(&Config);
-
-	Bundler
+	topcoat_asset::Bundler::new(&Config)
 		.bundle(&Bytes, Out)
 		.map_err(|Cause| format!("bundle refused: {Cause}"))?;
 

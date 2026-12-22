@@ -47,9 +47,7 @@ pub fn All(Source:&str) -> Result<Vec<Declaration>, String> {
 	let mut Output = Vec::new();
 
 	for Group in Groups {
-		let Compiled = Lexical::Piece::From_Group(&Group);
-
-		Output.push(Parse(&Compiled.Pieces)?);
+		Output.push(Parse(&Lexical::Piece::From_Group(&Group).Pieces)?);
 	}
 
 	Ok(Output)
@@ -193,9 +191,7 @@ pub fn Parse(Pieces:&[Piece]) -> Result<Declaration, String> {
 		},
 	};
 
-	let Field = Parse_Fields(&Group.Pieces)?;
-
-	Ok(Declaration { Field, Kind, Name })
+	Ok(Declaration { Field:Parse_Fields(&Group.Pieces)?, Kind, Name })
 }
 
 /// Parse comma-separated `Name: value` fields inside the braces.
@@ -223,13 +219,11 @@ fn Parse_Fields(Pieces:&[Piece]) -> Result<Vec<Binding>, String> {
 					}
 				}
 
-				let Colon = match Pieces.get(Index) {
+				if !(match Pieces.get(Index) {
 					Some(Piece::Leaf(Leaf)) if Leaf.Text == ":" => true,
 
 					_ => false,
-				};
-
-				if !Colon {
+				}) {
 					return Err(format!(
 						"declaration field `{Name}` must be `Name: value`"
 					));
@@ -284,12 +278,11 @@ fn Collect(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
 	let mut Index = 0usize;
 
 	while Index < Tokens.len() {
-		let Is_Declare = matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "Declare");
-
-		if Is_Declare && Index + 2 < Tokens.len() {
-			let Bang = matches!(&Tokens[Index + 1], TokenTree::Punct(Each) if Each.as_char() == '!');
-
-			if Bang {
+		if matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "Declare")
+			&& Index + 2 < Tokens.len()
+		{
+			if matches!(&Tokens[Index + 1], TokenTree::Punct(Each) if Each.as_char() == '!')
+			{
 				if let TokenTree::Group(Group) = &Tokens[Index + 2] {
 					Output.push(Group.clone());
 

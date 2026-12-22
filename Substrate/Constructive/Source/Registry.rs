@@ -30,20 +30,23 @@ const Producer:&str = "Model from Knowledge.redb";
 /// Write a generated file to `Dir` when given (a source-tree `Generated`
 /// directory), else to `OUT_DIR`.
 pub fn Write(File:&str, Text:&str, Dir:Option<&Path>) -> Result<(), String> {
-	let At = match Dir {
-		Some(Dir) => Dir.join(File),
+	Eliminate::Emit::Write(
+		&(match Dir {
+			Some(Dir) => Dir.join(File),
 
-		None => {
-			let Directory = std::env::var("OUT_DIR")
-				.map_err(|_| "OUT_DIR is not set".to_string())?;
-
-			Path::new(&Directory).join(File)
-		},
-	};
-
-	Eliminate::Emit::Write(&At, Text, Producer)
-		.map(|_| ())
-		.map_err(|Each| Each.to_string())
+			None => {
+				Path::new(
+					&std::env::var("OUT_DIR")
+						.map_err(|_| "OUT_DIR is not set".to_string())?,
+				)
+				.join(File)
+			},
+		}),
+		Text,
+		Producer,
+	)
+	.map(|_| ())
+	.map_err(|Each| Each.to_string())
 }
 
 /// Declare an `Emit_<Family>_Registry` writer: read `$Family` rows from the
@@ -159,14 +162,18 @@ macro_rules! Table {
 /// Write the expanded form into `Target` (`OUT_DIR/Expanded/<File>`): the
 /// final expansion the compiler builds from the template in `Generated/`.
 fn Write_Target(File:&str, Text:&str) -> Result<(), String> {
-	let Out_Dir = std::env::var("OUT_DIR")
-		.map_err(|_| "OUT_DIR is not set".to_string())?;
-
-	let Expanded = Path::new(&Out_Dir).join("Expanded");
-
-	Eliminate::Emit::Write(&Expanded.join(File), Text, Producer)
-		.map(|_| ())
-		.map_err(|Each| Each.to_string())
+	Eliminate::Emit::Write(
+		&Path::new(
+			&std::env::var("OUT_DIR")
+				.map_err(|_| "OUT_DIR is not set".to_string())?,
+		)
+		.join("Expanded")
+		.join(File),
+		Text,
+		Producer,
+	)
+	.map(|_| ())
+	.map_err(|Each| Each.to_string())
 }
 
 /// Declare every expanded-only table once (a table with no template form):
@@ -212,9 +219,7 @@ pub fn Settle_Expanded(
 	let mut Written = 0usize;
 
 	for (File, Render) in Spec.iter().copied() {
-		let Text = Render(Knowledge)?;
-
-		Write(File, &Text, Dir)?;
+		Write(File, &Render(Knowledge)?, Dir)?;
 
 		Written += 1;
 	}
@@ -370,15 +375,13 @@ pub fn Settlement_Registry(
 		})
 		.collect();
 
-	let Tokens = quote! {
+	Store::Emit::Render(quote! {
 		pub const DIGEST:&str = #Digest;
 
 		pub const COUNT:usize = #Count;
 
 		pub const ALL:&[(&str, usize, &str)] = &[ #(#Pairs),* ];
-	};
-
-	Store::Emit::Render(Tokens)
+	})
 }
 
 /// The settlement receipt as an unexpanded store+walker: `Table!` with the

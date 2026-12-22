@@ -105,12 +105,10 @@ fn the_shapes_emit_their_templates() {
 
 #[test]
 fn a_pipe_of_atoms_equals_the_shape() {
-	let Piped =
-		Expand_Pipeline(r#"Param |> Key("commandId") |> Texted |> Or("")"#);
-
-	let Named = Expand(r#"Texted(Param, "commandId", "")"#);
-
-	assert_eq!(Piped, Named);
+	assert_eq!(
+		Expand_Pipeline(r#"Param |> Key("commandId") |> Texted |> Or("")"#),
+		Expand(r#"Texted(Param, "commandId", "")"#)
+	);
 }
 
 #[test]
@@ -170,11 +168,10 @@ fn an_unknown_atom_in_a_pipe_is_refused() {
 
 #[test]
 fn a_shape_step_in_a_call_pipe_equals_the_shape() {
-	let Piped = Expand_Pipeline(r#"Param |> Texted("commandId", "")"#);
-
-	let Named = Expand(r#"Texted(Param, "commandId", "")"#);
-
-	assert_eq!(Piped, Named);
+	assert_eq!(
+		Expand_Pipeline(r#"Param |> Texted("commandId", "")"#),
+		Expand(r#"Texted(Param, "commandId", "")"#)
+	);
 }
 
 /// A deterministic generator, so a failing case is reproducible.

@@ -43,10 +43,10 @@ pub fn Text<T:Serialize + ?Sized>(Value:&T) -> Result<String, String> {
 pub fn Tabbed<T:Serialize + ?Sized>(Value:&T) -> Result<String, String> {
 	let mut Out:Vec<u8> = Vec::new();
 
-	let Formatter = serde_json::ser::PrettyFormatter::with_indent(b"	");
-
-	let mut Writer =
-		serde_json::Serializer::with_formatter(&mut Out, Formatter);
+	let mut Writer = serde_json::Serializer::with_formatter(
+		&mut Out,
+		serde_json::ser::PrettyFormatter::with_indent(b"	"),
+	);
 
 	Value.serialize(&mut Writer).map_err(|Error| Error.to_string())?;
 

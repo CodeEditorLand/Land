@@ -23,9 +23,8 @@ pub fn Fn(Package:&Path) -> Option<(String, String)> {
 
 	let Package = Value.get("package")?;
 
-	let Name = Package.get("name")?.as_str()?.to_string();
-
-	let Version = Package.get("version")?.as_str()?.to_string();
-
-	Some((Name, Version))
+	Some((
+		Package.get("name")?.as_str()?.to_string(),
+		Package.get("version")?.as_str()?.to_string(),
+	))
 }

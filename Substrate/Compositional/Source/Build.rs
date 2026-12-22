@@ -231,11 +231,7 @@ impl Build {
 			if let Some(Rest) = Line.strip_prefix("cargo:rustc-cfg=") {
 				if let Some(Pos) = Rest.find("=\"") {
 					if Rest.ends_with('"') && Rest.len() > Pos + 2 {
-						let Key = &Rest[..Pos];
-
-						let Value = &Rest[Pos + 2..Rest.len() - 1];
-
-						Out.Value(Key, Value);
+						Out.Value(&Rest[..Pos], &Rest[Pos + 2..Rest.len() - 1]);
 
 						continue;
 					}

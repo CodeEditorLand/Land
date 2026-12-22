@@ -83,10 +83,8 @@ fn Bytes_Drains_Rows_And_Returns_Empty_For_An_Absent_Table() {
 
 	let Read = DB.begin_read().expect("begin read");
 
-	let Rows = Row::Bytes(&Read, Table::Source).expect("read rows");
-
 	assert_eq!(
-		Rows,
+		Row::Bytes(&Read, Table::Source).expect("read rows"),
 		vec![
 			(String::from("a"), b"{\"n\":1}".to_vec()),
 			(String::from("b"), b"{\"n\":2}".to_vec()),
@@ -122,72 +120,85 @@ fn Bytes_Refuses_A_Table_Open_Type_Mismatch() {
 
 	drop(DB);
 
-	let DB = Open::Read(&At).expect("open read-only");
-
-	let Read = DB.begin_read().expect("begin read");
-
-	let Fault = Row::Bytes(&Read, Table::Metadata).expect_err("type mismatch");
-
-	assert!(!Fault.is_empty());
+	assert!(
+		!Row::Bytes(
+			&Open::Read(&At)
+				.expect("open read-only")
+				.begin_read()
+				.expect("begin read"),
+			Table::Metadata
+		)
+		.expect_err("type mismatch")
+		.is_empty()
+	);
 
 	let _ = std::fs::remove_file(&At);
 }
 
 #[test]
 fn Parse_Preserves_Order_On_Inline_And_Parallel_Paths() {
-	let Small = vec![
-		(String::from("b"), vec![2u8]),
-		(String::from("a"), vec![1u8]),
-		(String::from("c"), vec![3u8]),
-	];
-
-	let Small_Parsed =
-		Row::Parse(Small, |Key, Bytes| Ok(format!("{Key}:{}", Bytes[0])))
-			.expect("small parse");
-
-	assert_eq!(Small_Parsed, vec!["b:2", "a:1", "c:3"]);
-
-	let Large:Vec<(String, Vec<u8>)> = (0..200)
-		.map(|Index| (format!("{Index:03}"), vec![Index as u8]))
-		.collect();
-
-	let Large_Parsed =
-		Row::Parse(Large, |Key, Bytes| Ok(format!("{Key}:{}", Bytes[0])))
-			.expect("large parse");
+	assert_eq!(
+		Row::Parse(
+			vec![
+				(String::from("b"), vec![2u8]),
+				(String::from("a"), vec![1u8]),
+				(String::from("c"), vec![3u8]),
+			],
+			|Key, Bytes| Ok(format!("{Key}:{}", Bytes[0]))
+		)
+		.expect("small parse"),
+		vec!["b:2", "a:1", "c:3"]
+	);
 
 	let Expected:Vec<String> =
 		(0..200).map(|Index| format!("{Index:03}:{}", Index as u8)).collect();
 
-	assert_eq!(Large_Parsed, Expected);
+	assert_eq!(
+		Row::Parse(
+			{
+				let Eliminated:Vec<(String, Vec<u8>)> = (0..200)
+					.map(|Index| (format!("{Index:03}"), vec![Index as u8]))
+					.collect();
+				Eliminated
+			},
+			|Key, Bytes| Ok(format!("{Key}:{}", Bytes[0]))
+		)
+		.expect("large parse"),
+		Expected
+	);
 }
 
 #[test]
 fn Parse_Propagates_The_Caller_Fault_Text() {
-	let Rows =
-		vec![(String::from("ok"), vec![1u8]), (String::from("bad"), vec![2u8])];
-
-	let Fault = Row::Parse(Rows, |Key, _| {
-		if Key == "bad" {
-			Err(format!("row {Key} is unreadable"))
-		} else {
-			Ok(Key.to_string())
-		}
-	})
+	let Fault = Row::Parse(
+		vec![(String::from("ok"), vec![1u8]), (String::from("bad"), vec![2u8])],
+		|Key, _| {
+			if Key == "bad" {
+				Err(format!("row {Key} is unreadable"))
+			} else {
+				Ok(Key.to_string())
+			}
+		},
+	)
 	.expect_err("bad row must error");
 
 	assert!(Fault.contains("row bad is unreadable"), "got: {Fault}");
 
-	let Large:Vec<(String, Vec<u8>)> = (0..200)
-		.map(|Index| (format!("{Index:03}"), vec![Index as u8]))
-		.collect();
-
-	let Fault = Row::Parse(Large, |Key, _| {
-		if Key == "150" {
-			Err(String::from("parallel row failed"))
-		} else {
-			Ok(Key.to_string())
-		}
-	})
+	let Fault = Row::Parse(
+		{
+			let Eliminated:Vec<(String, Vec<u8>)> = (0..200)
+				.map(|Index| (format!("{Index:03}"), vec![Index as u8]))
+				.collect();
+			Eliminated
+		},
+		|Key, _| {
+			if Key == "150" {
+				Err(String::from("parallel row failed"))
+			} else {
+				Ok(Key.to_string())
+			}
+		},
+	)
 	.expect_err("parallel bad row must error");
 
 	assert!(Fault.contains("parallel row failed"), "got: {Fault}");
@@ -215,10 +226,10 @@ fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
 	let One =
 		Row::Digest(&First, |Each| Each.ID.clone()).expect("digest first");
 
-	let Two =
-		Row::Digest(&Second, |Each| Each.ID.clone()).expect("digest second");
-
-	assert_eq!(One, Two);
+	assert_eq!(
+		One,
+		Row::Digest(&Second, |Each| Each.ID.clone()).expect("digest second")
+	);
 
 	assert_eq!(One.len(), 64);
 
@@ -227,20 +238,29 @@ fn Digest_Is_Order_Independent_And_Matches_Canonical_Row_Hash() {
 			.all(|Each| Each.is_ascii_hexdigit() && !Each.is_ascii_uppercase())
 	);
 
-	let Pairs = vec![
-		(String::from("a"), serde_json::to_vec(&Second[0]).expect("encode a")),
-		(String::from("b"), serde_json::to_vec(&Second[1]).expect("encode b")),
-	];
+	assert_eq!(
+		One,
+		Kernel::Identity::Digest_Rows(vec![
+			(
+				String::from("a"),
+				serde_json::to_vec(&Second[0]).expect("encode a")
+			),
+			(
+				String::from("b"),
+				serde_json::to_vec(&Second[1]).expect("encode b")
+			),
+		])
+	);
 
-	assert_eq!(One, Kernel::Identity::Digest_Rows(Pairs));
-
-	let Changed = vec![
-		Item { ID:String::from("b"), N:2 },
-		Item { ID:String::from("a"), N:9 },
-	];
-
-	let Other =
-		Row::Digest(&Changed, |Each| Each.ID.clone()).expect("digest changed");
-
-	assert_ne!(One, Other);
+	assert_ne!(
+		One,
+		Row::Digest(
+			&vec![
+				Item { ID:String::from("b"), N:2 },
+				Item { ID:String::from("a"), N:9 },
+			],
+			|Each| Each.ID.clone()
+		)
+		.expect("digest changed")
+	);
 }

@@ -28,9 +28,11 @@ fn Idempotent() {
 	.unwrap()
 	.expect("first pass should produce a change");
 
-	let Second = Transform::Preserve::Fn(&First, &ResolvedOptions).unwrap();
-
-	assert!(Second.is_none(), "second pass must be a no-op:\n{}", First);
+	assert!(
+		Transform::Preserve::Fn(&First, &ResolvedOptions).unwrap().is_none(),
+		"second pass must be a no-op:\n{}",
+		First
+	);
 
 	// Compile the first-pass output to prove it is valid Rust.
 	let Code =

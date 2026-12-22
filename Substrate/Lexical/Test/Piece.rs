@@ -51,9 +51,8 @@ fn Space() -> Piece {
 
 #[test]
 fn Stream_Round_Trips_And_Keeps_All_Delimiters() {
-	let Source = "foo(bar, 1) + [x] { y }";
-
-	let Stream:TokenStream = Source.parse().expect("source lexes");
+	let Stream:TokenStream =
+		"foo(bar, 1) + [x] { y }".parse().expect("source lexes");
 
 	let Pieces = From_Stream(Stream.clone());
 
@@ -135,33 +134,33 @@ fn Leaf_Constructors_Set_Kinds_And_Predicates() {
 
 	assert!(!Ident.Is_Literal());
 
-	let Underscore = Leaf {
-		Joint:false,
+	assert!(
+		Leaf {
+			Joint:false,
 
-		Kind:Kind::Punct,
+			Kind:Kind::Punct,
 
-		Span:Span::call_site(),
+			Span:Span::call_site(),
 
-		Text:String::from("_"),
-	};
+			Text:String::from("_"),
+		}
+		.Is_Ident()
+	);
 
-	assert!(Underscore.Is_Ident());
+	assert!(
+		Leaf {
+			Joint:false,
 
-	let Literal = Leaf {
-		Joint:false,
+			Kind:Kind::Literal,
 
-		Kind:Kind::Literal,
+			Span:Span::call_site(),
 
-		Span:Span::call_site(),
+			Text:String::from("1u8"),
+		}
+		.Is_Literal()
+	);
 
-		Text:String::from("1u8"),
-	};
-
-	assert!(Literal.Is_Literal());
-
-	let Trivia = Space();
-
-	assert!(Trivia_Leaf_Is_Trivia(&Trivia));
+	assert!(Trivia_Leaf_Is_Trivia(&Space()));
 }
 
 fn Trivia_Leaf_Is_Trivia(Each:&Piece) -> bool {
@@ -178,36 +177,44 @@ fn Trim_And_Normalize_Collapse_Only_Where_Needed() {
 
 	assert_eq!(Trim(&Pieces).len(), 4);
 
-	let Normal = Normalize(&Pieces);
+	assert_eq!(Render::Text(&Normalize(&Pieces)), "a b");
 
-	assert_eq!(Render::Text(&Normal), "a b");
+	assert_eq!(
+		Render::Text(&Normalize(&vec![
+			Word("foo"),
+			Space(),
+			Punct("."),
+			Space(),
+			Word("bar")
+		])),
+		"foo.bar"
+	);
 
-	let Dotted = vec![Word("foo"), Space(), Punct("."), Space(), Word("bar")];
+	assert_eq!(
+		Render::Text(&Normalize(&vec![
+			Word("if"),
+			Space(),
+			Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Word("x")])),
+		])),
+		"if (x)"
+	);
 
-	assert_eq!(Render::Text(&Normalize(&Dotted)), "foo.bar");
+	assert_eq!(
+		Render::Text(&Normalize(&vec![
+			Punct("!"),
+			Space(),
+			Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Word("x")])),
+		])),
+		"!(x)"
+	);
 
-	let Call = vec![
-		Word("if"),
-		Space(),
-		Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Word("x")])),
-	];
-
-	assert_eq!(Render::Text(&Normalize(&Call)), "if (x)");
-
-	let Bang = vec![
-		Punct("!"),
-		Space(),
-		Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Word("x")])),
-	];
-
-	assert_eq!(Render::Text(&Normalize(&Bang)), "!(x)");
-
-	let Nested = vec![Piece::Group(Group_Of(
-		Delimiter::Parenthesis,
-		vec![Word("a"), Space(), Word("b")],
-	))];
-
-	assert_eq!(Render::Text(&Normalize(&Nested)), "(a b)");
+	assert_eq!(
+		Render::Text(&Normalize(&vec![Piece::Group(Group_Of(
+			Delimiter::Parenthesis,
+			vec![Word("a"), Space(), Word("b")],
+		))])),
+		"(a b)"
+	);
 }
 
 #[test]

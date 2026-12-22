@@ -136,9 +136,10 @@ fn Merge_Overrides_Flags_And_Keeps_Others() {
 
 #[test]
 fn Names_Are_Sorted() {
-	let Set = Cfg::From_Names(&["beta", "alpha", "gamma"]);
-
-	assert_eq!(Set.Names(), vec!["alpha", "beta", "gamma"]);
+	assert_eq!(
+		Cfg::From_Names(&["beta", "alpha", "gamma"]).Names(),
+		vec!["alpha", "beta", "gamma"]
+	);
 }
 
 #[test]

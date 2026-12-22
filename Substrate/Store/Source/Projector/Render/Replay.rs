@@ -11,6 +11,8 @@
 
 use std::path::Path;
 
+use crate::Model;
+
 /// Renders the `Replay` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 	let State = crate::Replay::Fn(Store)?;

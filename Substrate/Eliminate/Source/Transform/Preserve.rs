@@ -102,120 +102,127 @@ mod Tests {
 	/// A binding read in an `if` scrutinee is inlined there.
 	#[test]
 	fn InlinesIntoIfScrutinee() {
-		let Input = concat!(
-			"fn f() {\n",
-			"	let Flag = true;\n",
-			"	if Flag {\n",
-			"		return;\n",
-			"	}\n",
-			"}\n",
-		);
-
-		let Expected = concat!(
-			"fn f() {\n",
-			"	if true {\n",
-			"		return;\n",
-			"	}\n",
-			"}\n",
-		);
-
 		assert_eq!(
-			Fn(Input, &Options::Struct::Default()).expect("transform"),
-			Some(Expected.to_string())
+			Fn(
+				concat!(
+					"fn f() {\n",
+					"	let Flag = true;\n",
+					"	if Flag {\n",
+					"		return;\n",
+					"	}\n",
+					"}\n",
+				),
+				&Options::Struct::Default()
+			)
+			.expect("transform"),
+			Some(
+				concat!(
+					"fn f() {\n",
+					"	if true {\n",
+					"		return;\n",
+					"	}\n",
+					"}\n",
+				)
+				.to_string()
+			)
 		);
 	}
 
 	/// A shorthand struct field becomes `Field: <init>`.
 	#[test]
 	fn ShorthandFieldGetsItsColon() {
-		let Input = concat!(
-			"fn f() {\n",
-			"	let Holes = 5;\n",
-			"	Out.push(Type {\n",
-			"		Holes,\n",
-			"	});\n",
-			"}\n",
-		);
-
-		let Expected = concat!(
-			"fn f() {\n",
-			"	Out.push(Type {\n",
-			"		Holes: 5,\n",
-			"	});\n",
-			"}\n",
-		);
-
 		assert_eq!(
-			Fn(Input, &Options::Struct::Default()).expect("transform"),
-			Some(Expected.to_string())
+			Fn(
+				concat!(
+					"fn f() {\n",
+					"	let Holes = 5;\n",
+					"	Out.push(Type {\n",
+					"		Holes,\n",
+					"	});\n",
+					"}\n",
+				),
+				&Options::Struct::Default()
+			)
+			.expect("transform"),
+			Some(
+				concat!(
+					"fn f() {\n",
+					"	Out.push(Type {\n",
+					"		Holes: 5,\n",
+					"	});\n",
+					"}\n",
+				)
+				.to_string()
+			)
 		);
 	}
 
 	/// A reference initialiser used as a receiver is parenthesised.
 	#[test]
 	fn WrapsAReceiverOperand() {
-		let Input = concat!(
-			"fn f() {\n",
-			"	let X = &a;\n",
-			"	X.to_string();\n",
-			"}\n",
-		);
-
-		let Expected = concat!("fn f() {\n", "	(&a).to_string();\n", "}\n",);
-
 		assert_eq!(
-			Fn(Input, &Options::Struct::Default()).expect("transform"),
-			Some(Expected.to_string())
+			Fn(
+				concat!(
+					"fn f() {\n",
+					"	let X = &a;\n",
+					"	X.to_string();\n",
+					"}\n",
+				),
+				&Options::Struct::Default()
+			)
+			.expect("transform"),
+			Some(
+				concat!("fn f() {\n", "	(&a).to_string();\n", "}\n",)
+					.to_string()
+			)
 		);
 	}
 
 	/// A private top-level `const` used once is inlined at its read.
 	#[test]
 	fn TopConstInlined() {
-		let Input = "const N: usize = 5;\n\nfn f() {\n	g(N);\n}\n";
-
-		let Expected =
-			"\nfn f() {\n	g({ let Eliminated: usize = 5; Eliminated });\n}\n";
-
 		assert_eq!(
-			Fn(Input, &Options::Struct::Default()).expect("transform"),
-			Some(Expected.to_string())
+			Fn("const N: usize = 5;\n\nfn f() {\n	g(N);\n}\n", &Options::Struct::Default()).expect("transform"),
+			Some("\nfn f() {\n	g({ let Eliminated: usize = 5; Eliminated });\n}\n".to_string())
 		);
 	}
 
 	/// A top-level `const` read twice is kept.
 	#[test]
 	fn TopConstUsedTwiceKept() {
-		let Input = "const N: usize = 5;\n\nfn f() {\n	g(N);\n	h(N);\n}\n";
-
 		assert!(
-			Fn(Input, &Options::Struct::Default())
-				.expect("transform")
-				.is_none()
+			Fn(
+				"const N: usize = 5;\n\nfn f() {\n	g(N);\n	h(N);\n}\n",
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
 		);
 	}
 
 	/// A `pub` top-level const keeps its name.
 	#[test]
 	fn TopConstPublicKept() {
-		let Input = "pub const N: usize = 5;\n\nfn f() {\n	g(N);\n}\n";
-
 		assert!(
-			Fn(Input, &Options::Struct::Default())
-				.expect("transform")
-				.is_none()
+			Fn(
+				"pub const N: usize = 5;\n\nfn f() {\n	g(N);\n}\n",
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
 		);
 	}
 
 	/// A plain comment on the line above the binding keeps it.
 	#[test]
 	fn LeadingCommentKept() {
-		let Input = "fn f() {\n	// why\n	let X = 5;\n	g(X);\n}\n";
-
 		assert!(
-			Fn(Input, &Options::Struct::Default())
-				.expect("transform")
-				.is_none()
+			Fn(
+				"fn f() {\n	// why\n	let X = 5;\n	g(X);\n}\n",
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
 		);
 	}
 
@@ -223,12 +230,13 @@ mod Tests {
 	/// the binding.
 	#[test]
 	fn DeclarationCommentKept() {
-		let Input = "fn f() { let X /* note */ = 5; g(X); }";
-
 		assert!(
-			Fn(Input, &Options::Struct::Default())
-				.expect("transform")
-				.is_none()
+			Fn(
+				"fn f() { let X /* note */ = 5; g(X); }",
+				&Options::Struct::Default()
+			)
+			.expect("transform")
+			.is_none()
 		);
 	}
 
@@ -236,16 +244,16 @@ mod Tests {
 	/// block is carried to the use site.
 	#[test]
 	fn LeadingCommentInlinedWhenOptIn() {
-		let Input = "fn f() {\n	// why\n	let X = 5;\n	g(X);\n}\n";
-
-		let Options = Options::Struct {
-			InlineComments:true,
-
-			..Options::Struct::Default()
-		};
-
 		assert_eq!(
-			Fn(Input, &Options).expect("transform"),
+			Fn(
+				"fn f() {\n	// why\n	let X = 5;\n	g(X);\n}\n",
+				&Options::Struct {
+					InlineComments:true,
+
+					..Options::Struct::Default()
+				}
+			)
+			.expect("transform"),
 			Some("fn f() {\n	// why\n	g(5);\n}\n".to_string())
 		);
 	}

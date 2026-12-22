@@ -557,14 +557,6 @@ pub fn f(Param:&serde_json::Value) -> &str {
 pub fn Fallback() -> i32 { T!(Or(None, 7)) }
 "#;
 
-	let Template_Source = r#"use Lexeme::L;
-L! {
-	local V
-	shape Twice(Value) = quote { (#Value) * 2 };
-}
-pub(crate) use V;
-"#;
-
 	let Asset_Bytes = b"raw asset\n";
 
 	fs::write(
@@ -577,8 +569,17 @@ pub(crate) use V;
 
 	fs::write(Authored.join("Consumer.rs"), Consumer_Source).expect("consumer");
 
-	fs::write(Authored.join("Source/Template.rs"), Template_Source)
-		.expect("template");
+	fs::write(
+		Authored.join("Source/Template.rs"),
+		r#"use Lexeme::L;
+L! {
+	local V
+	shape Twice(Value) = quote { (#Value) * 2 };
+}
+pub(crate) use V;
+"#,
+	)
+	.expect("template");
 
 	fs::write(Authored.join("Assets/Data.txt"), Asset_Bytes).expect("asset");
 
@@ -636,9 +637,10 @@ pub(crate) use V;
 	assert_eq!(Parsed, Summary.Manifest);
 	assert_eq!(Parsed.Len(), 3);
 
-	let Read = Report::Manifest::Read(&Report_Path).expect("report reads");
-
-	assert_eq!(Read, Summary.Manifest);
+	assert_eq!(
+		Report::Manifest::Read(&Report_Path).expect("report reads"),
+		Summary.Manifest
+	);
 
 	let Theres:Vec<String> =
 		Parsed.Entries.iter().map(|Each| Each.There.clone()).collect();
@@ -766,10 +768,8 @@ fn global_fn_caches_and_compiles_the_shared_lexicon() {
 
 	let First = Factory::Global::Fn().expect("global lexicon compiles");
 
-	let Second = Factory::Global::Fn().expect("cached lexicon");
-
 	assert!(
-		Rc::ptr_eq(&First, &Second),
+		Rc::ptr_eq(&First, &Factory::Global::Fn().expect("cached lexicon")),
 		"second call must reuse the cached table"
 	);
 
@@ -786,9 +786,10 @@ fn global_fn_caches_and_compiles_the_shared_lexicon() {
 
 	assert_eq!(Shape_Rows(&Compiled), Expected);
 
-	let Compiled_Again = Factory::Global::Compile().expect("compile again");
-
-	assert_eq!(Shape_Rows(&Compiled_Again), Expected);
+	assert_eq!(
+		Shape_Rows(&Factory::Global::Compile().expect("compile again")),
+		Expected
+	);
 
 	// Clear drops the cache: the next Fn compiles a fresh table with the same
 	// shape rows.
@@ -806,9 +807,10 @@ fn global_fn_caches_and_compiles_the_shared_lexicon() {
 
 		let A = Factory::Global::Fn().expect("thread lexicon");
 
-		let B = Factory::Global::Fn().expect("thread cached lexicon");
-
-		assert!(Rc::ptr_eq(&A, &B));
+		assert!(Rc::ptr_eq(
+			&A,
+			&Factory::Global::Fn().expect("thread cached lexicon")
+		));
 
 		Shape_Rows(&A) == Expected
 	});

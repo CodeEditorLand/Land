@@ -81,13 +81,11 @@ fn In_Selects_Subtree_Rows_And_Skips_Bad_Paths() {
 
 	let Declaration_Key = Key(Declaration);
 
-	let Other_Key = Key(Other);
-
 	let Rows = vec![
 		Row("module", &Module_Key),
 		Row("declaration", &Declaration_Key),
 		Row("deep", &format!("{Module_Key}>{Declaration_Key}")),
-		Row("other", &Other_Key),
+		Row("other", &Key(Other)),
 		Row("bad", "zz"),
 		Row("mixed", &format!("{Module_Key}>bad")),
 		Row("empty", ""),
@@ -99,9 +97,7 @@ fn In_Selects_Subtree_Rows_And_Skips_Bad_Paths() {
 
 	assert_eq!(IDs(&In(&Rows, Other)), vec!["other"]);
 
-	let Empty = In::<Path_Item>(&[], Module);
-
-	assert!(Empty.is_empty());
+	assert!(In::<Path_Item>(&[], Module).is_empty());
 }
 
 #[test]
@@ -117,14 +113,16 @@ fn In_Path_Derives_The_Query_Cell_And_Refuses_Deep_Paths() {
 		Row("deep", &format!("{}>{}", Key(Module), Key(Declaration))),
 	];
 
-	let Module_Rows = In_Path(&Rows, &["src/statusbar.ts"]).expect("path maps");
+	assert_eq!(
+		IDs(&In_Path(&Rows, &["src/statusbar.ts"]).expect("path maps")),
+		vec!["module", "declaration", "deep"]
+	);
 
-	assert_eq!(IDs(&Module_Rows), vec!["module", "declaration", "deep"]);
-
-	let Decl_Rows =
-		In_Path(&Rows, &["src/statusbar.ts", "IStatusbar"]).expect("path maps");
-
-	assert_eq!(IDs(&Decl_Rows), vec!["declaration", "deep"]);
+	assert_eq!(
+		IDs(&In_Path(&Rows, &["src/statusbar.ts", "IStatusbar"])
+			.expect("path maps")),
+		vec!["declaration", "deep"]
+	);
 
 	let Too_Deep = vec!["p"; 8];
 
@@ -174,10 +172,11 @@ fn Linked_In_Follows_Target_Paths() {
 		vec!["module", "declaration", "deep"]
 	);
 
-	let Decl = Linked_In(&Links, &Targets, Declaration);
-
 	assert_eq!(
-		Decl.iter().map(|Each| Each.Target.as_str()).collect::<Vec<_>>(),
+		Linked_In(&Links, &Targets, Declaration)
+			.iter()
+			.map(|Each| Each.Target.as_str())
+			.collect::<Vec<_>>(),
 		vec!["declaration", "deep"]
 	);
 
@@ -211,43 +210,45 @@ fn Cells_In_And_Cells_In_Path_Derive_The_Range_Once() {
 
 	let (Expected_Min, Expected_Max) = Range(Declaration);
 
-	let Rows = Cells_In(
-		|Min, Max| {
-			assert_eq!(
-				(Min, Max),
-				(Expected_Min.as_str(), Expected_Max.as_str())
-			);
+	assert_eq!(
+		Cells_In(
+			|Min, Max| {
+				assert_eq!(
+					(Min, Max),
+					(Expected_Min.as_str(), Expected_Max.as_str())
+				);
 
-			Ok(vec![1u8, 2, 3])
-		},
-		Declaration,
-	)
-	.expect("reader succeeds");
+				Ok(vec![1u8, 2, 3])
+			},
+			Declaration,
+		)
+		.expect("reader succeeds"),
+		vec![1u8, 2, 3]
+	);
 
-	assert_eq!(Rows, vec![1u8, 2, 3]);
-
-	let Why =
+	assert_eq!(
 		Cells_In::<Vec<u8>>(|_, _| Err(String::from("read failed")), Module)
-			.expect_err("reader error propagates");
-
-	assert_eq!(Why, "read failed");
+			.expect_err("reader error propagates"),
+		"read failed"
+	);
 
 	let (Expected_Min, Expected_Max) = Range(Declaration);
 
-	let Path_Rows = Cells_In_Path(
-		|Min, Max| {
-			assert_eq!(
-				(Min, Max),
-				(Expected_Min.as_str(), Expected_Max.as_str())
-			);
+	assert_eq!(
+		Cells_In_Path(
+			|Min, Max| {
+				assert_eq!(
+					(Min, Max),
+					(Expected_Min.as_str(), Expected_Max.as_str())
+				);
 
-			Ok(vec!["row"])
-		},
-		&["src/statusbar.ts", "IStatusbar"],
-	)
-	.expect("path reader succeeds");
-
-	assert_eq!(Path_Rows, vec!["row"]);
+				Ok(vec!["row"])
+			},
+			&["src/statusbar.ts", "IStatusbar"],
+		)
+		.expect("path reader succeeds"),
+		vec!["row"]
+	);
 
 	let Too_Deep = vec!["p"; 8];
 

@@ -11,6 +11,8 @@
 
 use std::path::Path;
 
+use crate::Model;
+
 /// Renders the `Channels` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
 	let Rows = S!(crate::Channel::Read(Store) |> Default);

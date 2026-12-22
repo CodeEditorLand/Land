@@ -108,12 +108,10 @@ fn Parse_Refuses_Malformed_Records() {
 
 #[test]
 fn Receipt_Passed_Only_For_Completed() {
-	let Active = Activation::New(
+	let Attempt = Invocation::New(Activation::New(
 		Cue::New("build.cell", Machine::Build),
 		Guard::New("allowed", true),
-	);
-
-	let Attempt = Invocation::New(Active);
+	));
 
 	assert!(Receipt::New(Attempt.clone(), Outcome::Completed, "ok").Passed());
 
@@ -135,12 +133,10 @@ fn Cue_And_Guard_Checks_Refuse_Empty_Names() {
 
 #[test]
 fn Invocation_Next_Saturates_At_Max() {
-	let Active = Activation::New(
+	let First = Invocation::New(Activation::New(
 		Cue::New("build.cell", Machine::Build),
 		Guard::New("allowed", true),
-	);
-
-	let First = Invocation::New(Active);
+	));
 
 	assert_eq!(First.Attempt, 1);
 
@@ -148,19 +144,20 @@ fn Invocation_Next_Saturates_At_Max() {
 
 	assert_eq!(Second.Attempt, 2);
 
-	let Max =
-		Invocation { Activation:Second.Activation.clone(), Attempt:u32::MAX };
-
-	assert_eq!(Max.Next().Attempt, u32::MAX);
+	assert_eq!(
+		Invocation { Activation:Second.Activation.clone(), Attempt:u32::MAX }
+			.Next()
+			.Attempt,
+		u32::MAX
+	);
 }
 
 #[test]
 fn Activation_Chain_Checks_And_Round_Trips() {
-	let Cue = Cue::New("build.cell", Machine::Build);
-
-	let Guard = Guard::New("allowed", true);
-
-	let mut Active = Activation::New(Cue, Guard);
+	let mut Active = Activation::New(
+		Cue::New("build.cell", Machine::Build),
+		Guard::New("allowed", true),
+	);
 
 	Active.Check().unwrap();
 

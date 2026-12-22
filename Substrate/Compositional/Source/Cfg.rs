@@ -178,11 +178,7 @@ impl Cfg {
 
 			if let Some(Pos) = Rest.find("=\"") {
 				if Rest.ends_with('"') && Rest.len() > Pos + 2 {
-					let Name = &Rest[..Pos];
-
-					let Value = &Rest[Pos + 2..Rest.len() - 1];
-
-					Out.Value(Name, Value);
+					Out.Value(&Rest[..Pos], &Rest[Pos + 2..Rest.len() - 1]);
 
 					continue;
 				}

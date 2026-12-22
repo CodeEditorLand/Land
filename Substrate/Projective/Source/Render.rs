@@ -96,7 +96,7 @@ pub fn Render_Cells(
 		.map(|(Index, _)| {
 			let mut Numeric = false;
 
-			let All = !Rows.is_empty()
+			match (!Rows.is_empty()
 				&& Rows.iter().all(|Row| {
 					let Cell = Row
 						.get(Index)
@@ -112,9 +112,9 @@ pub fn Render_Cells(
 					Numeric |= Number;
 
 					Number
-				});
-
-			match All && Numeric {
+				}))
+				&& Numeric
+			{
 				true => "---:",
 
 				false => "---",
@@ -125,38 +125,37 @@ pub fn Render_Cells(
 	Table = Table.Align(&Align);
 
 	for Row in Rows {
-		let Cells:Vec<String> = Row
-			.iter()
-			.enumerate()
-			.map(|(Index, Each)| {
-				let Raw = Cell_Text(Each);
+		Table = Table.Row(&{
+			let Eliminated:Vec<String> = Row
+				.iter()
+				.enumerate()
+				.map(|(Index, Each)| {
+					let Raw = Cell_Text(Each);
 
-				// A cell is one line: collapse embedded whitespace (a
-				// multi-line expression in the pinned source carried CRLF
-				// and tabs into the table and broke every row it touched).
-				let Flat:String =
-					Raw.split_whitespace().collect::<Vec<_>>().join(" ");
+					// A cell is one line: collapse embedded whitespace (a
+					// multi-line expression in the pinned source carried CRLF
+					// and tabs into the table and broke every row it touched).
+					let Flat:String =
+						Raw.split_whitespace().collect::<Vec<_>>().join(" ");
 
-				if Flat.is_empty() {
-					return String::from("-");
-				}
+					if Flat.is_empty() {
+						return String::from("-");
+					}
 
-				// The `When` and `Key` columns are expressions: broken at
-				// `(` and `,` (and `|` for a chord) and indented per
-				// nesting level, then rendered as inline code with `<br>`
-				// line breaks and `&nbsp;` indentation (GitHub-safe). They
-				// read the raw text so source line breaks and `//` comments
-				// survive.
-				let Column = Headers.get(Index).copied();
+					// The `When` and `Key` columns are expressions: broken at
+					// `(` and `,` (and `|` for a chord) and indented per
+					// nesting level, then rendered as inline code with `<br>`
+					// line breaks and `&nbsp;` indentation (GitHub-safe). They
+					// read the raw text so source line breaks and `//` comments
+					// survive.
+					let Column = Headers.get(Index).copied();
 
-				if Column == Some("When") || Column == Some("Key") {
-					let Lines = match Column {
-						Some("Key") => Key_Lines(Raw),
+					if Column == Some("When") || Column == Some("Key") {
+						return (match Column {
+							Some("Key") => Key_Lines(Raw),
 
-						_ => When_Lines(Raw),
-					};
-
-					return Lines
+							_ => When_Lines(Raw),
+						})
 						.iter()
 						.map(|(Level, Line)| {
 							// A chord's continuation (`| ...`) sits one
@@ -171,44 +170,44 @@ pub fn Render_Cells(
 
 							let Pad = "&nbsp;".repeat(Depth * 4);
 
-							let Escaped = Line.replace('|', "\\|");
-
 							format!(
 								"{Pad}{}",
-								Hosted::Markdown::InlineCode::Fn(&Escaped)
+								Hosted::Markdown::InlineCode::Fn(
+									&Line.replace('|', "\\|")
+								)
 							)
 						})
 						.collect::<Vec<_>>()
 						.join("<br>");
-				}
+					}
 
-				// A code-like cell (an identifier, path, expression or
-				// scalar) is rendered as inline code so GitHub shows it in
-				// monospace; prose stays plain. A typed JSON array/object is
-				// code by its type, spaces or not.
-				let Code_Cell = match Each {
-					Cell::Code(_) => true,
+					// A code-like cell (an identifier, path, expression or
+					// scalar) is rendered as inline code so GitHub shows it in
+					// monospace; prose stays plain. A typed JSON array/object
+					// is code by its type, spaces or not.
+					let Code_Cell = match Each {
+						Cell::Code(_) => true,
 
-					Cell::Auto(_) => Is_Code(&Flat),
-				};
+						Cell::Auto(_) => Is_Code(&Flat),
+					};
 
-				let Escaped = Flat.replace('|', "\\|");
+					let Escaped = Flat.replace('|', "\\|");
 
-				match Code_Cell {
-					true => {
-						Escaped
-							.split("<br>")
-							.map(Hosted::Markdown::InlineCode::Fn)
-							.collect::<Vec<_>>()
-							.join("<br>")
-					},
+					match Code_Cell {
+						true => {
+							Escaped
+								.split("<br>")
+								.map(Hosted::Markdown::InlineCode::Fn)
+								.collect::<Vec<_>>()
+								.join("<br>")
+						},
 
-					false => Plain(&Flat),
-				}
-			})
-			.collect();
-
-		Table = Table.Row(&Cells);
+						false => Plain(&Flat),
+					}
+				})
+				.collect();
+			Eliminated
+		});
 	}
 
 	let Body = Table.Text();
@@ -257,7 +256,7 @@ fn Plain(Text:&str) -> String {
 			'&' => {
 				let mut Look = Chars.clone();
 
-				let Entity = if Look.peek() == Some(&'#') {
+				if if Look.peek() == Some(&'#') {
 					Look.next();
 
 					let mut Digits = 0;
@@ -283,9 +282,7 @@ fn Plain(Text:&str) -> String {
 					}
 
 					Letters > 0 && Look.peek() == Some(&';')
-				};
-
-				if Entity {
+				} {
 					Out.Text("&amp;");
 				} else {
 					Out.Char('&');

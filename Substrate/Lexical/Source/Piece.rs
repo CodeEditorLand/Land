@@ -233,16 +233,14 @@ pub fn To_Stream(Pieces:&[Piece]) -> Stream {
 	for (Index, Each) in Pieces.iter().enumerate() {
 		match Each {
 			Piece::Group(Group) => {
-				let Delimiter = match Group.Delimiter {
-					Delimiter::Parenthesis => Pm_Delimiter::Parenthesis,
-
-					Delimiter::Brace => Pm_Delimiter::Brace,
-
-					Delimiter::Bracket => Pm_Delimiter::Bracket,
-				};
-
 				Output.extend(Some(Pm_Tree::Group(Pm_Group::new(
-					Delimiter,
+					match Group.Delimiter {
+						Delimiter::Parenthesis => Pm_Delimiter::Parenthesis,
+
+						Delimiter::Brace => Pm_Delimiter::Brace,
+
+						Delimiter::Bracket => Pm_Delimiter::Bracket,
+					},
 					To_Stream(&Group.Pieces),
 				))));
 			},
@@ -281,20 +279,19 @@ pub fn To_Stream(Pieces:&[Piece]) -> Stream {
 				let Chars:Vec<char> = Leaf.Text.chars().collect();
 
 				for (At, Char) in Chars.iter().enumerate() {
-					let Next_Punct =
-						match Chars.len() > 1 && At + 1 < Chars.len() {
+					let mut Punct = Pm_Punct::new(
+						*Char,
+						match (match Chars.len() > 1 && At + 1 < Chars.len() {
 							true => true,
 
 							false => Next_Is_Punct(Pieces, Index + 1),
-						};
+						}) || Leaf.Joint
+						{
+							true => Pm_Spacing::Joint,
 
-					let Spacing = match Next_Punct || Leaf.Joint {
-						true => Pm_Spacing::Joint,
-
-						false => Pm_Spacing::Alone,
-					};
-
-					let mut Punct = Pm_Punct::new(*Char, Spacing);
+							false => Pm_Spacing::Alone,
+						},
+					);
 
 					Punct.set_span(Leaf.Span);
 

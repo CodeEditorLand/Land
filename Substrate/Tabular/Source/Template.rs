@@ -20,8 +20,6 @@ mod Tests {
 	fn Local_S_Expands_Shared_Shapes() {
 		let Failed:Result<u8, String> = Err(String::from("boom"));
 
-		let Fault = S!(Context(Failed, "open")).unwrap_err();
-
-		assert_eq!(Fault, "open: boom");
+		assert_eq!(S!(Context(Failed, "open")).unwrap_err(), "open: boom");
 	}
 }

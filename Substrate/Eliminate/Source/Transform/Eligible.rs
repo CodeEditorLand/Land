@@ -70,23 +70,20 @@ pub fn Fn(Block:&syn::Block, Options:&Options::Struct) -> Vec<Struct> {
 		let (RefCount, InClosure, InLoop, InMove) =
 			Count::Fn(&Candidate.Identifier, StmtsAfter);
 
-		let Crossable = Safe::Crossable(&Candidate.Initializer);
+		let Unused = Safe::Crossable(&Candidate.Initializer)
+			&& Safe::Unused(&Candidate.Initializer, StmtsAfter);
 
-		let Unused =
-			Crossable && Safe::Unused(&Candidate.Initializer, StmtsAfter);
-
-		let LoopUnsafe = InLoop
-			&& !matches!(&Candidate.Initializer, syn::Expr::Lit(_))
-			&& !Unused;
-
-		let ClosureUnsafe = InClosure
-			&& !matches!(
-				&Candidate.Initializer,
-				syn::Expr::Lit(_) | syn::Expr::Path(_)
-			)
-			&& !(Unused && !InMove);
-
-		match RefCount != 1 || ClosureUnsafe || LoopUnsafe {
+		match RefCount != 1
+			|| (InClosure
+				&& !matches!(
+					&Candidate.Initializer,
+					syn::Expr::Lit(_) | syn::Expr::Path(_)
+				)
+				&& !(Unused && !InMove))
+			|| (InLoop
+				&& !matches!(&Candidate.Initializer, syn::Expr::Lit(_))
+				&& !Unused)
+		{
 			true => continue,
 
 			false => {},

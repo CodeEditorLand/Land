@@ -52,15 +52,13 @@ fn Markdown_Composes_Blocks_Into_A_Document() {
 		concat!("```rust\n", "fn main() {}\n", "```")
 	);
 
-	let Document = Markdown::Document::Fn(&[
-		Markdown::Heading::Fn(1, "Title"),
-		Markdown::Paragraph::Fn("Body"),
-		Markdown::Bullet::Fn(&["one", "two"]),
-		Markdown::CodeBlock::Fn("rust", "let x = 1;\n"),
-	]);
-
 	assert_eq!(
-		Document,
+		Markdown::Document::Fn(&[
+			Markdown::Heading::Fn(1, "Title"),
+			Markdown::Paragraph::Fn("Body"),
+			Markdown::Bullet::Fn(&["one", "two"]),
+			Markdown::CodeBlock::Fn("rust", "let x = 1;\n"),
+		]),
 		concat!(
 			"# Title\n",
 			"\n",
@@ -103,19 +101,17 @@ fn Markdown_Document_Empty_Returns_Empty() {
 
 #[test]
 fn Markdown_Format_Pads_Pipe_Tables() {
-	let Input = "| Id | Name |\n|---|---|\n| `a` | long value |\n";
-
 	assert_eq!(
-		Markdown::Format::Fn(Input),
+		Markdown::Format::Fn(
+			"| Id | Name |\n|---|---|\n| `a` | long value |\n"
+		),
 		"| Id  | Name       |\n| --- | ---------- |\n| `a` | long value |\n"
 	);
 }
 
 #[test]
 fn Markdown_Format_Keeps_Code_Span_Pipe_In_Cell() {
-	let Input = "| A | B |\n|---|---|\n| `x|y` | z |\n";
-
-	let Out = Markdown::Format::Fn(Input);
+	let Out = Markdown::Format::Fn("| A | B |\n|---|---|\n| `x|y` | z |\n");
 
 	assert!(Out.contains("`x|y`"), "got: {Out}");
 
@@ -124,10 +120,8 @@ fn Markdown_Format_Keeps_Code_Span_Pipe_In_Cell() {
 
 #[test]
 fn Markdown_Format_Leaves_Ragged_Row_As_Authored() {
-	let Input = "| A | B |\n|---|---|\n| 1 | 2 | 3 |\n";
-
 	assert_eq!(
-		Markdown::Format::Fn(Input),
+		Markdown::Format::Fn("| A | B |\n|---|---|\n| 1 | 2 | 3 |\n"),
 		"| A   | B   |\n| --- | --- |\n| 1 | 2 | 3 |\n"
 	);
 }

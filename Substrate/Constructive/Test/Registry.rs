@@ -73,15 +73,21 @@ fn fold_returns_the_rows_on_matching_count_and_digest() {
 
 #[test]
 fn fold_refuses_count_digest_and_shape_faults() {
-	let Digest = Projective::File::Digest_Of("a|b");
+	assert!(
+		Fold_Registry(&Generated(
+			2,
+			&Projective::File::Digest_Of("a|b"),
+			&[("a", "b")]
+		))
+		.expect_err("count")
+		.contains("COUNT")
+	);
 
-	let Bad_Count = Generated(2, &Digest, &[("a", "b")]);
-
-	assert!(Fold_Registry(&Bad_Count).expect_err("count").contains("COUNT"));
-
-	let Bad_Digest = Generated(1, "0000", &[("a", "b")]);
-
-	assert!(Fold_Registry(&Bad_Digest).expect_err("digest").contains("DIGEST"));
+	assert!(
+		Fold_Registry(&Generated(1, "0000", &[("a", "b")]))
+			.expect_err("digest")
+			.contains("DIGEST")
+	);
 
 	assert!(
 		Fold_Registry("pub const COUNT:usize = 0;")
@@ -116,9 +122,11 @@ fn settlement_registry_round_trips_through_fold() {
 
 #[test]
 fn settlement_template_names_the_table_and_every_file() {
-	let One = Projective::File::Digest_Of("a|b");
-
-	let Files = vec![(String::from("One.rs"), 1usize, One)];
+	let Files = vec![(
+		String::from("One.rs"),
+		1usize,
+		Projective::File::Digest_Of("a|b"),
+	)];
 
 	let Text = Settlement_Template(&Files).expect("renders");
 
@@ -145,9 +153,7 @@ static Toggle:std::sync::atomic::AtomicUsize =
 	std::sync::atomic::AtomicUsize::new(0);
 
 fn Alternating_Render(_Knowledge:&std::path::Path) -> Result<String, String> {
-	let Step = Toggle.fetch_add(1, std::sync::atomic::Ordering::SeqCst) % 2;
-
-	if Step == 0 {
+	if (Toggle.fetch_add(1, std::sync::atomic::Ordering::SeqCst) % 2) == 0 {
 		Ok(Generated(1, &Projective::File::Digest_Of("a|b"), &[("a", "b")]))
 	} else {
 		Ok(Generated(1, &Projective::File::Digest_Of("c|d"), &[("c", "d")]))

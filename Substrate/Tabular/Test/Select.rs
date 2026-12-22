@@ -45,30 +45,32 @@ fn Row(ID:&str, Group:&str) -> (String, String) {
 
 #[test]
 fn Select_Filters_Then_Sorts_By_Projected_Key() {
-	let Rows = vec![
-		Row("c", "keep"),
-		Row("a", "drop"),
-		Row("b", "keep"),
-		Row("d", "keep"),
-	];
-
-	let Out =
-		Select::Select(Rows, |Each| Each.1 == "keep", |Each| Each.0.clone());
-
-	assert_eq!(Out, vec![Row("b", "keep"), Row("c", "keep"), Row("d", "keep")]);
+	assert_eq!(
+		Select::Select(
+			vec![
+				Row("c", "keep"),
+				Row("a", "drop"),
+				Row("b", "keep"),
+				Row("d", "keep"),
+			],
+			|Each| Each.1 == "keep",
+			|Each| Each.0.clone()
+		),
+		vec![Row("b", "keep"), Row("c", "keep"), Row("d", "keep")]
+	);
 }
 
 #[test]
 fn Select_Ignores_Original_Order_For_Distinct_Keys() {
-	let One = vec![Row("b", "keep"), Row("a", "keep"), Row("c", "keep")];
-
 	let Two = vec![Row("c", "keep"), Row("b", "keep"), Row("a", "keep")];
 
-	let First = Select::Select(One, |_| true, |Each| Each.0.clone());
+	let First = Select::Select(
+		vec![Row("b", "keep"), Row("a", "keep"), Row("c", "keep")],
+		|_| true,
+		|Each| Each.0.clone(),
+	);
 
-	let Second = Select::Select(Two, |_| true, |Each| Each.0.clone());
-
-	assert_eq!(First, Second);
+	assert_eq!(First, Select::Select(Two, |_| true, |Each| Each.0.clone()));
 
 	assert_eq!(
 		First,
@@ -99,11 +101,12 @@ fn Sort_By_Sorts_In_Place_And_Handles_Empty_Input() {
 
 #[test]
 fn Select_Returns_Empty_When_Nothing_Matches() {
-	let Out = Select::Select(
-		vec![Row("a", "drop")],
-		|_| false,
-		|Each| Each.0.clone(),
+	assert!(
+		Select::Select(
+			vec![Row("a", "drop")],
+			|_| false,
+			|Each| Each.0.clone(),
+		)
+		.is_empty()
 	);
-
-	assert!(Out.is_empty());
 }

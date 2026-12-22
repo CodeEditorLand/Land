@@ -106,7 +106,7 @@ pub fn Fn(Pieces:&[Piece]) -> Result<Block, String> {
 
 /// Parse one `atom` or `shape` declaration.
 fn Declaration_Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
-	let Kind = match Cursor.Next() {
+	let Is_Atom = match match Cursor.Next() {
 		Some(Piece::Leaf(Leaf)) if Leaf.Kind == Kind::Ident => {
 			Leaf.Text.as_str()
 		},
@@ -119,9 +119,7 @@ fn Declaration_Fn(Cursor:&mut Cursor::Struct) -> Result<Declaration, String> {
 		},
 
 		_ => return Err(String::from("expected `atom` or `shape`")),
-	};
-
-	let Is_Atom = match Kind {
+	} {
 		"atom" => true,
 
 		"shape" => false,

@@ -46,55 +46,60 @@ use Kernel::Fix::{Fix, Fix_Error};
 
 #[test]
 fn settles_when_the_step_returns_the_same_state() {
-	let Result =
-		Fix(0u32, 5, |Current, _Pass| Ok::<u32, String>((*Current + 1).min(3)));
-
-	assert_eq!(Result, Ok((3, 4)));
+	assert_eq!(
+		Fix(0u32, 5, |Current, _Pass| Ok::<u32, String>((*Current + 1).min(3))),
+		Ok((3, 4))
+	);
 }
 
 #[test]
 fn immediate_fixed_point_returns_pass_one() {
-	let Result = Fix(0u32, 5, |Current, _Pass| Ok::<u32, String>(*Current));
-
-	assert_eq!(Result, Ok((0, 1)));
+	assert_eq!(
+		Fix(0u32, 5, |Current, _Pass| Ok::<u32, String>(*Current)),
+		Ok((0, 1))
+	);
 }
 
 #[test]
 fn limit_returns_the_last_state_and_the_pass_count() {
-	let Result = Fix(0u32, 3, |Current, _Pass| Ok::<u32, String>(*Current + 1));
-
-	assert_eq!(Result, Err(Fix_Error::Unsettled { Passes:3, State:3 }));
+	assert_eq!(
+		Fix(0u32, 3, |Current, _Pass| Ok::<u32, String>(*Current + 1)),
+		Err(Fix_Error::Unsettled { Passes:3, State:3 })
+	);
 }
 
 #[test]
 fn oscillation_is_detected_before_the_limit() {
-	let Result = Fix(0u32, 5, |Current, _Pass| {
-		Ok::<u32, String>(match Current {
-			0 => 1,
+	assert_eq!(
+		Fix(0u32, 5, |Current, _Pass| {
+			Ok::<u32, String>(match Current {
+				0 => 1,
 
-			_ => 0,
-		})
-	});
-
-	assert_eq!(Result, Err(Fix_Error::Oscillates { Passes:2, State:0 }));
+				_ => 0,
+			})
+		}),
+		Err(Fix_Error::Oscillates { Passes:2, State:0 })
+	);
 }
 
 #[test]
 fn zero_max_passes_returns_unsettled_with_the_initial_state() {
-	let Result = Fix(7u32, 0, |Current, _Pass| Ok::<u32, String>(*Current + 1));
-
-	assert_eq!(Result, Err(Fix_Error::Unsettled { Passes:0, State:7 }));
+	assert_eq!(
+		Fix(7u32, 0, |Current, _Pass| Ok::<u32, String>(*Current + 1)),
+		Err(Fix_Error::Unsettled { Passes:0, State:7 })
+	);
 }
 
 #[test]
 fn step_error_stops_immediately() {
-	let Result = Fix(0u32, 5, |Current, Pass| -> Result<u32, String> {
-		if Pass == 2 {
-			return Err(String::from("boom"));
-		}
+	assert_eq!(
+		Fix(0u32, 5, |Current, Pass| -> Result<u32, String> {
+			if Pass == 2 {
+				return Err(String::from("boom"));
+			}
 
-		Ok(*Current + 1)
-	});
-
-	assert_eq!(Result, Err(Fix_Error::Step(String::from("boom"))));
+			Ok(*Current + 1)
+		}),
+		Err(Fix_Error::Step(String::from("boom")))
+	);
 }

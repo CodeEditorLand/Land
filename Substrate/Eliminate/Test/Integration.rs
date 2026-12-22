@@ -124,10 +124,9 @@ pub fn transform(Source:&str) -> String {
 /// Run the transform with explicit options and return the normalised output,
 /// falling back to the normalised original when no change was applied.
 pub fn transform_with(Source:&str, ResolvedOptions:Options::Struct) -> String {
-	let Out = Transform::Preserve::Fn(Source, &ResolvedOptions)
-		.expect("transform failed");
-
-	let Text = match Out {
+	let Text = match Transform::Preserve::Fn(Source, &ResolvedOptions)
+		.expect("transform failed")
+	{
 		Some(Text) => Text,
 
 		None => Source.to_string(),
@@ -281,27 +280,28 @@ pub fn assert_eliminates_and_compiles(
 ) {
 	assert_eliminates(Input, Expected);
 
-	let Transformed = transform(Input);
-
-	let FullCode = format!(
-		"#![allow(unused, dead_code, non_snake_case, \
+	Compile(
+		&format!(
+			"#![allow(unused, dead_code, non_snake_case, \
 		 non_camel_case_types)]\n{}\n{}",
-		Preamble, Transformed
+			Preamble,
+			transform(Input)
+		),
+		Label,
 	);
-
-	Compile(&FullCode, Label);
 }
 
 /// Assert the input is unchanged AND that the (normalised) input compiles.
 pub fn assert_unchanged_and_compiles(Input:&str, Preamble:&str, Label:&str) {
 	assert_unchanged(Input);
 
-	let FullCode = format!(
-		"#![allow(unused, dead_code, non_snake_case, \
+	Compile(
+		&format!(
+			"#![allow(unused, dead_code, non_snake_case, \
 		 non_camel_case_types)]\n{}\n{}",
-		Preamble,
-		norm(Input)
+			Preamble,
+			norm(Input)
+		),
+		Label,
 	);
-
-	Compile(&FullCode, Label);
 }

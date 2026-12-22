@@ -180,9 +180,7 @@ fn Nested_Attribute(
 	let Path = syn::parse2::<LitStr>(Arguments.stream())
 		.map_err(|Error| Error.to_string())?;
 
-	let Flag = Flag_From_Path(&Path.value())?;
-
-	Ok(Some((Negate, Flag)))
+	Ok(Some((Negate, Flag_From_Path(&Path.value())?)))
 }
 
 /// Rewrite every nested `#[Rail::when(...)]` / `#[Rail::unless(...)]`
@@ -203,13 +201,11 @@ fn Rewrite(Stream:TokenStream2) -> Result<TokenStream2, String> {
 					{
 						let Flag = Ident::new(&Flag, Span::call_site());
 
-						let Replacement = if Negate {
+						Out.extend(if Negate {
 							quote! { #[cfg(not(#Flag))] }
 						} else {
 							quote! { #[cfg(#Flag)] }
-						};
-
-						Out.extend(Replacement);
+						});
 
 						Index += 2;
 
@@ -341,13 +337,15 @@ mod Tests {
 
 	#[test]
 	fn rewrite_replaces_nested_attributes_and_keeps_others() {
-		let Input:TokenStream2 = quote::quote! {
-			#[Rail::when("Capability/Window")]
-			#[serde(rename = "x")]
-			fn Sample() {}
-		};
-
-		let Out = Rewrite(Input).expect("rewrite succeeds");
+		let Out = Rewrite({
+			let Eliminated:TokenStream2 = quote::quote! {
+				#[Rail::when("Capability/Window")]
+				#[serde(rename = "x")]
+				fn Sample() {}
+			};
+			Eliminated
+		})
+		.expect("rewrite succeeds");
 
 		let Text = Out.to_string();
 
@@ -360,12 +358,14 @@ mod Tests {
 
 	#[test]
 	fn rewrite_propagates_nested_refusals() {
-		let Input:TokenStream2 = quote::quote! {
-			#[Rail::unless("land_cap_window")]
-			fn Sample() {}
-		};
-
-		let Why = Rewrite(Input).expect_err("a raw nested flag is refused");
+		let Why = Rewrite({
+			let Eliminated:TokenStream2 = quote::quote! {
+				#[Rail::unless("land_cap_window")]
+				fn Sample() {}
+			};
+			Eliminated
+		})
+		.expect_err("a raw nested flag is refused");
 
 		assert!(Why.contains("raw `land_cap_*` flag refused"), "{Why}");
 	}

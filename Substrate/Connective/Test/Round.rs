@@ -80,18 +80,20 @@ use Operational::Activation::{
 
 #[test]
 fn Graph_Text_Round_Trips() {
-	let Nodes = vec![
-		Node::Material("Seal".to_string()),
-		Node::Cell("Build".to_string()),
-	];
-
 	let Connections = vec![Connection::New(
 		Node::Cell("Build".to_string()),
 		Edge::Uses,
 		Node::Material("Seal".to_string()),
 	)];
 
-	let Graph = Connective_Type::Fold(Nodes, Connections).expect("fold");
+	let Graph = Connective_Type::Fold(
+		vec![
+			Node::Material("Seal".to_string()),
+			Node::Cell("Build".to_string()),
+		],
+		Connections,
+	)
+	.expect("fold");
 
 	let Parsed = Connective_Type::Parse(&Graph.Text()).expect("parse");
 
@@ -110,15 +112,17 @@ fn Graph_Text_Round_Trips() {
 
 #[test]
 fn Cell_Check_Refuses_An_Unnamed_Port() {
-	let Bad = Cell::New(
-		"c".to_string(),
-		vec![Port::New("", Port_Direction::In, Port_Kind::Token)],
-		Vec::new(),
-		String::new(),
-		String::new(),
+	assert!(
+		Cell::New(
+			"c".to_string(),
+			vec![Port::New("", Port_Direction::In, Port_Kind::Token)],
+			Vec::new(),
+			String::new(),
+			String::new(),
+		)
+		.Check()
+		.is_err()
 	);
-
-	assert!(Bad.Check().is_err());
 
 	let Good = Cell::New(
 		"c".to_string(),
@@ -233,14 +237,16 @@ fn Attribute_Text_Round_Trips() {
 
 #[test]
 fn Activation_Receipt_Round_Trips() {
-	let A = Activation::New_With(
-		Cue::New("build", Machine::Build),
-		Guard::New("allowed", true),
-		State::Active,
-		Reason::Allowed,
+	let R = Receipt::New(
+		Invocation::New(Activation::New_With(
+			Cue::New("build", Machine::Build),
+			Guard::New("allowed", true),
+			State::Active,
+			Reason::Allowed,
+		)),
+		Outcome::Completed,
+		"evidence",
 	);
-
-	let R = Receipt::New(Invocation::New(A), Outcome::Completed, "evidence");
 
 	let Parsed = Receipt::Parse(&R.Text()).expect("parse");
 
@@ -334,24 +340,24 @@ fn Assembly_Graph_Builds_Materials_And_Providers() {
 
 	assert!(Graph.Check_Digest());
 
-	let Root = Node::Assembly("Core".to_string());
-
-	assert_eq!(Graph.Closure(&Root).len(), 4);
+	assert_eq!(Graph.Closure(&Node::Assembly("Core".to_string())).len(), 4);
 }
 
 #[test]
 fn Fold_Refuses_A_Dangling_Connection() {
-	let Why = Connective_Type::Fold(
-		vec![Node::Assembly("A".to_string())],
-		vec![Connection::New(
-			Node::Assembly("A".to_string()),
-			Edge::Uses,
-			Node::Material("Missing".to_string()),
-		)],
-	)
-	.expect_err("dangling refused");
-
-	assert!(Why.Text().contains("missing node"));
+	assert!(
+		Connective_Type::Fold(
+			vec![Node::Assembly("A".to_string())],
+			vec![Connection::New(
+				Node::Assembly("A".to_string()),
+				Edge::Uses,
+				Node::Material("Missing".to_string()),
+			)],
+		)
+		.expect_err("dangling refused")
+		.Text()
+		.contains("missing node")
+	);
 }
 
 #[test]
@@ -423,19 +429,21 @@ fn Subgraph_Empty_Keep_Is_Empty() {
 
 #[test]
 fn Validate_Refuses_Dangling_Connection() {
-	let Graph = Connective_Type {
-		Connections:vec![Connection::New(
-			Node::Assembly("Cache".to_string()),
-			Edge::Uses,
-			Node::Material("Missing".to_string()),
-		)],
+	assert!(
+		Connective_Type {
+			Connections:vec![Connection::New(
+				Node::Assembly("Cache".to_string()),
+				Edge::Uses,
+				Node::Material("Missing".to_string()),
+			)],
 
-		Digest:String::new(),
+			Digest:String::new(),
 
-		Nodes:vec![Node::Assembly("Cache".to_string())],
-	};
-
-	assert!(Graph.Validate().is_err());
+			Nodes:vec![Node::Assembly("Cache".to_string())],
+		}
+		.Validate()
+		.is_err()
+	);
 }
 
 #[test]

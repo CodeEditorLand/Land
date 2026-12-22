@@ -42,8 +42,6 @@
 
 use Composite::Catalogue;
 
-const ALLOWED_DEPENDENCIES:&[&str] = &["Evidential", "Kernel", "bbtree"];
-
 fn Manifest() -> String {
 	std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/Cargo.toml"))
 		.expect("Composite Cargo.toml")
@@ -76,8 +74,13 @@ fn Dependencies_Are_The_Minimal_Closure() {
 
 	Found.sort();
 
-	let mut Allowed:Vec<String> =
-		ALLOWED_DEPENDENCIES.iter().map(|Each| Each.to_string()).collect();
+	let mut Allowed:Vec<String> = {
+		let Eliminated:&[&str] = &["Evidential", "Kernel", "bbtree"];
+		Eliminated
+	}
+	.iter()
+	.map(|Each| Each.to_string())
+	.collect();
 
 	Allowed.sort();
 

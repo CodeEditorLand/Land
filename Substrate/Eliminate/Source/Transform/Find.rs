@@ -17,6 +17,9 @@
 //! - `MUST` infer `Borrow` inside a macro token stream from the neighbouring
 //!   tokens (`&`, `&mut`, `*`, `.`, `[`) because the AST visitor never walks
 //!   those tokens (mechanism: `Borrowed`).
+//! - `MUST` splice only a bare single-segment path into a `{X}` format capture:
+//!   the capture grammar accepts an identifier, never a literal or a
+//!   multi-segment path (mechanism: `Path.path.get_ident()`).
 //! - `MUST` skip an inner block or closure that re-declares `Target`
 //!   (mechanism: `Count::Block_Shadows`, `Count::Closure_Shadows`).
 //!
@@ -527,12 +530,19 @@ impl<'a> Struct_Finder<'a> {
 				TokenTree::Literal(Literal) => {
 					match Live::Captures(&Literal.to_string(), self.Target) {
 						true => {
-							// A format capture accepts only a name or a
-							// literal.
-							match matches!(
-								self.Initializer,
-								Expr::Path(_) | Expr::Lit(_)
-							) {
+							// A `{Name}` format capture accepts only a bare
+							// identifier: a literal would be read as a
+							// positional argument index and a multi-segment
+							// path as an unknown named argument.
+							let Simple = match self.Initializer {
+								Expr::Path(Path) => {
+									Path.path.get_ident().is_some()
+								},
+
+								_ => false,
+							};
+
+							match Simple {
 								true => {
 									self.Found = Some(Struct {
 										Borrow:false,
@@ -582,7 +592,15 @@ fn Borrowed(Trees:&[TokenTree], Index:usize) -> bool {
 
 	let After = Trees.get(Index + 1);
 
-	let Reference = match Before {
+	let Receiver = matches!(After, Some(TokenTree::Punct(Punct)) if Punct.as_char() == '.');
+
+	let Indexed = matches!(
+		After,
+
+		Some(TokenTree::Group(Group)) if Group.delimiter() == Delimiter::Bracket
+	);
+
+	(match Before {
 		Some(TokenTree::Punct(Punct)) => {
 			Punct.as_char() == '&' || Punct.as_char() == '*'
 		},
@@ -602,17 +620,8 @@ fn Borrowed(Trees:&[TokenTree], Index:usize) -> bool {
 		},
 
 		_ => false,
-	};
-
-	let Receiver = matches!(After, Some(TokenTree::Punct(Punct)) if Punct.as_char() == '.');
-
-	let Indexed = matches!(
-		After,
-
-		Some(TokenTree::Group(Group)) if Group.delimiter() == Delimiter::Bracket
-	);
-
-	Reference || Receiver || Indexed
+	}) || Receiver
+		|| Indexed
 }
 
 /// The last path segment of a macro's invocation path, e.g. `json` for

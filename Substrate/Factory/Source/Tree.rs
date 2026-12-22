@@ -114,9 +114,7 @@ pub fn Out_With(
 					&crate::Report::Digest_Of(&Expanded),
 				));
 
-				let Is_Root = Roots.iter().any(|Each| *Each == Relative_Text);
-
-				match Is_Root {
+				match Roots.iter().any(|Each| *Each == Relative_Text) {
 					true => Strip_Inner(&Expanded).into_bytes(),
 
 					false => Expanded.into_bytes(),
@@ -131,9 +129,7 @@ pub fn Out_With(
 
 		Summary.Authored += 1;
 
-		let Existing = fs::read(&Target).ok();
-
-		match Existing.as_deref() == Some(Bytes.as_slice()) {
+		match fs::read(&Target).ok().as_deref() == Some(Bytes.as_slice()) {
 			true => {},
 
 			false => {
@@ -285,10 +281,9 @@ fn Locals(Files:&[PathBuf]) -> Result<BBTreeMap<PathBuf, Vec<Table>>, String> {
 	for File in Files {
 		let Path_Text = File.to_string_lossy();
 
-		let Candidate = Path_Text.ends_with("Template.rs")
-			|| Path_Text.ends_with("Lexeme.rs");
-
-		if !Candidate {
+		if !(Path_Text.ends_with("Template.rs")
+			|| Path_Text.ends_with("Lexeme.rs"))
+		{
 			continue;
 		}
 
@@ -309,9 +304,7 @@ fn Locals(Files:&[PathBuf]) -> Result<BBTreeMap<PathBuf, Vec<Table>>, String> {
 			continue;
 		}
 
-		let Crate_Root = Crate(File);
-
-		Output.entry(Crate_Root).or_default().extend(Table);
+		Output.entry(Crate(File)).or_default().extend(Table);
 	}
 
 	Ok(Output)

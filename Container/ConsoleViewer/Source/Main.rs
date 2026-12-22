@@ -179,10 +179,14 @@ fn Attrs(List:&Value) -> Vec<(String, String)> {
 		for Item in Items {
 			let Key = Item["key"].as_str().unwrap_or("");
 
-			let Value = Item["value"]["stringValue"].as_str().unwrap_or("");
-
 			if !Key.is_empty() {
-				Out.push((Key.to_string(), Value.to_string()));
+				Out.push((
+					Key.to_string(),
+					Item["value"]["stringValue"]
+						.as_str()
+						.unwrap_or("")
+						.to_string(),
+				));
 			}
 		}
 	}
@@ -352,14 +356,12 @@ fn Ingest_Spans(Parsed:&Value) {
 								Trace:Trace.clone(),
 							};
 
-							let Key = match Trace.is_empty() {
-								true => String::from("no-trace"),
-
-								false => Trace.clone(),
-							};
-
 							let _ = Hub.Sessions.update_or_insert(
-								Key,
+								match Trace.is_empty() {
+									true => String::from("no-trace"),
+
+									false => Trace.clone(),
+								},
 								Session::default(),
 								|_, Entry, _| {
 									if Entry.Service.is_empty() {
@@ -491,7 +493,7 @@ fn Matches(Session:&Session, Filter:&str) -> bool {
 
 	let Needle = Filter.to_lowercase();
 
-	let Hay = format!(
+	if format!(
 		"{} {} {}",
 		Session.Trace,
 		Session.Service,
@@ -501,9 +503,10 @@ fn Matches(Session:&Session, Filter:&str) -> bool {
 			.map(|Each| Each.Name.clone())
 			.collect::<Vec<_>>()
 			.join(" ")
-	);
-
-	if Hay.to_lowercase().contains(&Needle) {
+	)
+	.to_lowercase()
+	.contains(&Needle)
+	{
 		return true;
 	}
 
@@ -1544,21 +1547,23 @@ struct Query {
 /// Starts the Topcoat server with the discovered router and asset bundle.
 #[tokio::main]
 async fn main() {
-	let Parsed = <CLI::Root::Struct as clap::Parser>::parse();
-
-	if let Err(Cause) = CLI::Run::Fn(Parsed.Verb) {
+	if let Err(Cause) =
+		CLI::Run::Fn(<CLI::Root::Struct as clap::Parser>::parse().Verb)
+	{
 		eprintln!("Error: {}", Cause);
 
 		std::process::exit(1);
 	}
 
-	let Router = module_router!()
-		.discover()
-		.assets(AssetBundle::load().expect("asset bundle"))
-		.layer(RuntimeLayer::new())
-		.build();
-
-	topcoat::start(Router).await.unwrap();
+	topcoat::start(
+		module_router!()
+			.discover()
+			.assets(AssetBundle::load().expect("asset bundle"))
+			.layer(RuntimeLayer::new())
+			.build(),
+	)
+	.await
+	.unwrap();
 }
 
 /// Home page handler rendering the live console shell.

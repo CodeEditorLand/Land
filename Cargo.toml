@@ -257,7 +257,7 @@ hostname = { version = "0.4.2" }
 http = { version = "1.6.0" }
 portpicker = { version = "0.1.1" }
 prost = { version = "0.14.6" }
-reqwest = { version = "0.13.5", features = ["json", "stream", "hickory-dns"] }
+reqwest = { version = "0.13.5", features = ["json", "stream"] }
 tokio-tungstenite = { version = "0.30.0" }
 tonic = { version = "0.14.11", features = ["transport", "codegen", "_tls-any"] }
 tonic-prost = { version = "0.14.11" }

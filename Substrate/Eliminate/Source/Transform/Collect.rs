@@ -82,11 +82,10 @@ pub fn Fn(Block:&Block, InlineComments:bool) -> Vec<Candidate::Struct> {
 						_ => return None,
 					};
 
-					let Qualified = Pattern.by_ref.is_some()
+					match Pattern.by_ref.is_some()
 						|| Pattern.mutability.is_some()
-						|| Pattern.subpat.is_some();
-
-					match Qualified {
+						|| Pattern.subpat.is_some()
+					{
 						true => return None,
 
 						false => {},
@@ -176,9 +175,7 @@ mod Tests {
 	/// A `mut` binding is not a candidate.
 	#[test]
 	fn MutLetExcluded() {
-		let Candidates = CollectFrom("fn f() { let mut X = 5; f(X); }");
-
-		assert!(Candidates.is_empty());
+		assert!(CollectFrom("fn f() { let mut X = 5; f(X); }").is_empty());
 	}
 
 	/// A typed binding is a candidate and carries its annotation.
@@ -194,9 +191,7 @@ mod Tests {
 	/// A destructured pattern is not a candidate.
 	#[test]
 	fn DestructuringExcluded() {
-		let Candidates = CollectFrom("fn f() { let (A, B) = pair; f(A); }");
-
-		assert!(Candidates.is_empty());
+		assert!(CollectFrom("fn f() { let (A, B) = pair; f(A); }").is_empty());
 	}
 
 	/// A block-level `const` is a candidate and carries its type.
@@ -214,9 +209,7 @@ mod Tests {
 	/// A binding without an initialiser is not a candidate.
 	#[test]
 	fn NoInitExcluded() {
-		let Candidates = CollectFrom("fn f() { let X: i32; X = 5; f(X); }");
-
-		assert!(Candidates.is_empty());
+		assert!(CollectFrom("fn f() { let X: i32; X = 5; f(X); }").is_empty());
 	}
 
 	/// The last statement in a block is not a candidate.
@@ -231,14 +224,15 @@ mod Tests {
 	/// A `let ... else` binding is not a candidate.
 	#[test]
 	fn LetElseExcluded() {
-		let Candidates = CollectFrom(
-			r#"fn f() {
+		assert!(
+			CollectFrom(
+				r#"fn f() {
                 let Ok(X) = foo() else { return; };
                 f(X);
             }"#,
+			)
+			.is_empty()
 		);
-
-		assert!(Candidates.is_empty());
 	}
 
 	/// Two eligible bindings are reported in statement order.
@@ -262,15 +256,16 @@ mod Tests {
 	/// An attributed binding is skipped unless `InlineComments` is set.
 	#[test]
 	fn AttributedLetExcludedByDefault() {
-		let Candidates = CollectFrom(
-			r#"fn f() {
+		assert!(
+			CollectFrom(
+				r#"fn f() {
                 #[allow(unused)]
                 let X = 5;
                 g(X);
             }"#,
+			)
+			.is_empty()
 		);
-
-		assert!(Candidates.is_empty());
 	}
 
 	/// An attributed binding is a candidate when `InlineComments` is set.
@@ -285,14 +280,17 @@ mod Tests {
 		)
 		.unwrap();
 
-		let Block = match &File.items[0] {
-			syn::Item::Fn(Found) => &Found.block,
+		assert_eq!(
+			Fn(
+				match &File.items[0] {
+					syn::Item::Fn(Found) => &Found.block,
 
-			_ => panic!(),
-		};
-
-		let Candidates = Fn(Block, true);
-
-		assert_eq!(Candidates.len(), 1);
+					_ => panic!(),
+				},
+				true
+			)
+			.len(),
+			1
+		);
 	}
 }

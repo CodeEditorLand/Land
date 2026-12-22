@@ -31,9 +31,7 @@ use crate::Error;
 
 /// Expand one local lexeme call.
 pub(crate) fn Fn(Input:TokenStream) -> TokenStream {
-	let Stream = Stream::from(Input);
-
-	match Expand(Stream) {
+	match Expand(Stream::from(Input)) {
 		Ok(Output) => Output.into(),
 
 		Err(Why) => Error::Fn(Why),
@@ -64,9 +62,13 @@ impl Parse for Request {
 
 		Input.parse::<Token![,]>()?;
 
-		let Body:Stream = Input.parse()?;
-
-		Ok(Self { Body, Name })
+		Ok(Self {
+			Body:{
+				let Eliminated:Stream = Input.parse()?;
+				Eliminated
+			},
+			Name,
+		})
 	}
 }
 

@@ -51,11 +51,7 @@ pub fn Tokens<T:ToTokens>(Node:&T, Source:&str) -> Option<(usize, usize)> {
 
 	let First = Trees.first()?.span();
 
-	let Last = Trees.last()?.span();
-
-	let Joined = First.join(Last)?;
-
-	Fn(Joined, Source)
+	Fn(First.join(Trees.last()?.span())?, Source)
 }
 
 /// The byte range to delete for a statement spanning `Start..End`: the whole
@@ -80,17 +76,16 @@ pub fn Delete(Start:usize, End:usize, Source:&str) -> (usize, usize) {
 
 	let Suffix = Source.get(End..LineEnd).unwrap_or("");
 
-	let Alone = Prefix.trim().is_empty() && Suffix.trim().is_empty();
-
-	match Alone {
+	match Prefix.trim().is_empty() && Suffix.trim().is_empty() {
 		true => {
-			let After = match LineEnd < Bytes.len() && Bytes[LineEnd] == b'\n' {
-				true => LineEnd + 1,
+			(
+				LineStart,
+				match LineEnd < Bytes.len() && Bytes[LineEnd] == b'\n' {
+					true => LineEnd + 1,
 
-				false => LineEnd,
-			};
-
-			(LineStart, After)
+					false => LineEnd,
+				},
+			)
 		},
 
 		false => {

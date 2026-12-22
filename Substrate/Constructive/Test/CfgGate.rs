@@ -102,10 +102,7 @@ fn Product_Files(Dir:&Path, Out:&mut Vec<PathBuf>) {
 
 		let Name = Entry.file_name().to_string_lossy().to_string();
 
-		let Is_Dir =
-			Entry.file_type().map(|Each| Each.is_dir()).unwrap_or(false);
-
-		if Is_Dir {
+		if Entry.file_type().map(|Each| Each.is_dir()).unwrap_or(false) {
 			if Skip_Dirs.contains(&Name.as_str()) || Name == "Test" {
 				continue;
 			}
@@ -342,9 +339,7 @@ fn no_land_cap_string_literals_outside_owner_crates() {
 		};
 
 		for (Index, Line) in Text.lines().enumerate() {
-			let Code = Strip_Comment(Line);
-
-			if Code.contains("land_cap_") {
+			if Strip_Comment(Line).contains("land_cap_") {
 				Bad.push(format!("{Rel}:{}: {}", Index + 1, Line.trim()));
 			}
 		}

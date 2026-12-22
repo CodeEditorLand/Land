@@ -111,7 +111,7 @@ fn Collect_Tables(Tokens:&[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
 
 	let mut i = 0usize;
 	while i < Tokens.len() {
-		let Is_Table = Tokens[i].Kind == Kind::Ident
+		if !(Tokens[i].Kind == Kind::Ident
 			&& matches!(
 				Tokens[i].Text.as_str(),
 				"Lookup" | "Trigger" | "Routes" | "Keyed"
@@ -120,9 +120,8 @@ fn Collect_Tables(Tokens:&[Token]) -> (Vec<(String, usize)>, Vec<bool>) {
 			&& Tokens[i + 1].Kind == Kind::Punct
 			&& Tokens[i + 1].Text == "!"
 			&& Tokens[i + 2].Kind == Kind::Punct
-			&& matches!(Tokens[i + 2].Text.as_str(), "{" | "(" | "[");
-
-		if !Is_Table {
+			&& matches!(Tokens[i + 2].Text.as_str(), "{" | "(" | "["))
+		{
 			i += 1;
 			continue;
 		}
@@ -234,15 +233,13 @@ fn Collect_Hand_Written_Arms(
 			continue;
 		}
 
-		let At_Arm_Start = if i == 0 {
+		if !(if i == 0 {
 			false
 		} else {
 			let Prev = &Tokens[i - 1];
 			Prev.Kind == Kind::Punct
 				&& matches!(Prev.Text.as_str(), "{" | "," | "}")
-		};
-
-		if !At_Arm_Start {
+		}) {
 			continue;
 		}
 
@@ -606,7 +603,7 @@ fn Walk_Rust_Files(Dir:&Path, Out:&mut Vec<PathBuf>) {
 		let Path = Entry.path();
 		let Name = Entry.file_name().to_string_lossy().to_string();
 		if Path.is_dir() {
-			let Skipped = matches!(
+			if matches!(
 				Name.as_str(),
 				"Target"
 					| "Dependency"
@@ -614,8 +611,7 @@ fn Walk_Rust_Files(Dir:&Path, Out:&mut Vec<PathBuf>) {
 					| "Documentation"
 					| "dist"
 					| "build"
-			);
-			if Skipped {
+			) {
 				continue;
 			}
 			Walk_Rust_Files(&Path, Out);
@@ -748,7 +744,8 @@ fn Match_Arms_Are_Derived() {
 
 #[test]
 fn Hand_Written_Arm_Duplicating_A_Row_Is_Refused() {
-	let Source = r#"
+	let Duplicates = Check_Source(
+		r#"
 fn Route(k: &str) -> i32 {
     Compositional::Lookup! {
         Match: k,
@@ -764,9 +761,8 @@ fn Hand(k: &str) -> i32 {
         _ => 0,
     }
 }
-"#;
-
-	let Duplicates = Check_Source(Source);
+"#,
+	);
 
 	assert_eq!(
 		Duplicates.len(),
@@ -782,7 +778,9 @@ fn Hand(k: &str) -> i32 {
 
 #[test]
 fn Declared_Rows_Without_Hand_Written_Arms_Pass() {
-	let Source = r#"
+	assert!(
+		Check_Source(
+			r#"
 fn Route(k: &str) -> i32 {
     Compositional::Trigger! {
         Match: k,
@@ -797,7 +795,8 @@ fn Hand(k: &str) -> i32 {
         _ => 0,
     }
 }
-"#;
-
-	assert!(Check_Source(Source).is_empty());
+"#
+		)
+		.is_empty()
+	);
 }

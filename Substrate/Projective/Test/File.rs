@@ -91,10 +91,11 @@ fn Write_Writes_Model_And_Gate_Verifies_Digests() {
 
 	assert_eq!(std::fs::read_to_string(&At).expect("reads"), Text);
 
-	let Again = Projective::File::Write(Dir, "Probes.md", Text)
-		.expect("idempotent write");
-
-	assert_eq!(Again, At);
+	assert_eq!(
+		Projective::File::Write(Dir, "Probes.md", Text)
+			.expect("idempotent write"),
+		At
+	);
 
 	assert_eq!(std::fs::read_to_string(&At).expect("reads"), Text);
 

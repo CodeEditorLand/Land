@@ -485,9 +485,7 @@ mod Tests {
 	/// An expression over the node ceiling is refused.
 	#[test]
 	fn OversizedExprFails() {
-		let Big = ParseExpr("a + b + c + d + e + f + g + h");
-
-		assert!(!Fn(&Big, 5));
+		assert!(!Fn(&ParseExpr("a + b + c + d + e + f + g + h"), 5));
 	}
 
 	/// A literal is one expression node.

@@ -378,9 +378,7 @@ fn Parse(Source:&str) -> Option<Node> {
 				None => Source.len(),
 			};
 
-			let Text = Source[At..End].to_string();
-
-			Append(&mut Root, &mut Stack, Literal(Text));
+			Append(&mut Root, &mut Stack, Literal(Source[At..End].to_string()));
 
 			At = End;
 
@@ -412,15 +410,13 @@ fn Parse(Source:&str) -> Option<Node> {
 		};
 
 		if Source[At..].starts_with("</") {
-			let Name = Source[At + 2..Stop].trim().to_ascii_lowercase();
-
-			let Matches = match Stack.last() {
-				Some(Top) => Top.Name == Name,
+			if match Stack.last() {
+				Some(Top) => {
+					Top.Name == Source[At + 2..Stop].trim().to_ascii_lowercase()
+				},
 
 				None => false,
-			};
-
-			if Matches {
+			} {
 				Shut(&mut Root, &mut Stack);
 			}
 
@@ -429,9 +425,7 @@ fn Parse(Source:&str) -> Option<Node> {
 			continue;
 		}
 
-		let Opened = Element(&Source[At + 1..Stop]);
-
-		Append(&mut Root, &mut Stack, Opened);
+		Append(&mut Root, &mut Stack, Element(&Source[At + 1..Stop]));
 
 		At = Stop + 1;
 	}
@@ -668,13 +662,10 @@ fn Render(Node:&Node, Depth:usize) -> Vec<String> {
 		false => {},
 	}
 
-	let Only = Node.Children.len() == 1 && Node.Children[0].Text.is_some();
-
-	match Only {
+	match Node.Children.len() == 1 && Node.Children[0].Text.is_some() {
 		true => {
-			let Child = Node.Children[0].Text.as_deref().unwrap_or("");
-
-			let Stripped = Strip(Child);
+			let Stripped =
+				Strip(Node.Children[0].Text.as_deref().unwrap_or(""));
 
 			let Open = format!(
 				"{}{}",

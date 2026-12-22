@@ -95,9 +95,7 @@ fn lens_is_copy_and_keeps_its_pair() {
 
 	let Age = Age_Lens();
 
-	let Copy = Age;
-
-	Copy.Set(&mut Who, 40);
+	Age.Set(&mut Who, 40);
 
 	assert_eq!(Age.Get(&Who), 40);
 }

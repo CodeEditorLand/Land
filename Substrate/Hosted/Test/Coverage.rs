@@ -106,9 +106,7 @@ fn Observed_In_Prefers_Root_Then_Target_Then_Empty() {
 	)
 	.unwrap();
 
-	let Target = Coverage::ObservedIn::Fn(&Root).unwrap();
-
-	assert!(Target.contains("Target/Only"));
+	assert!(Coverage::ObservedIn::Fn(&Root).unwrap().contains("Target/Only"));
 
 	Hosted::JSON::Write::Fn(
 		&Root.join("Coverage.json"),

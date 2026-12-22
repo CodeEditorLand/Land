@@ -51,9 +51,7 @@ use Kernel::Identity;
 fn digest_is_deterministic_lowercase_hex() {
 	let A = Identity::Digest_Of("hello");
 
-	let B = Identity::Digest_Of("hello");
-
-	assert_eq!(A, B);
+	assert_eq!(A, Identity::Digest_Of("hello"));
 
 	assert_eq!(A.len(), 64);
 

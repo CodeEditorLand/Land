@@ -53,9 +53,10 @@ fn kind_names_are_stable_lowercase() {
 
 #[test]
 fn text_renders_kind_colon_detail() {
-	let One = Refusal::New(Kind::Missing, "store absent");
-
-	assert_eq!(One.Text(), "missing: store absent");
+	assert_eq!(
+		Refusal::New(Kind::Missing, "store absent").Text(),
+		"missing: store absent"
+	);
 }
 
 #[test]

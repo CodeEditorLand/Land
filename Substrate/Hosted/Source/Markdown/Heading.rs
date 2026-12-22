@@ -12,7 +12,5 @@
 
 /// Renders a `#`-prefixed heading, clamping the level to 1..=6.
 pub fn Fn(Level:usize, Text:&str) -> String {
-	let Level = Level.clamp(1, 6);
-
-	format!("{} {}", "#".repeat(Level), Text.trim())
+	format!("{} {}", "#".repeat(Level.clamp(1, 6)), Text.trim())
 }

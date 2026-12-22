@@ -37,13 +37,22 @@ fn Word(Text:&str) -> Piece { Piece::Leaf(Leaf::Ident(Text)) }
 fn Punct(Text:&str) -> Piece { Piece::Leaf(Leaf::Punct(Text)) }
 
 fn Split(Block:&Block_Module::Block) -> (Vec<Declaration>, Vec<&Declaration>) {
-	let Atom:Vec<Declaration> =
-		Block.Entry.iter().filter(|Each| Each.Is_Atom).cloned().collect();
-
-	let Shape:Vec<&Declaration> =
-		Block.Entry.iter().filter(|Each| !Each.Is_Atom).collect();
-
-	(Atom, Shape)
+	(
+		{
+			let Eliminated:Vec<Declaration> = Block
+				.Entry
+				.iter()
+				.filter(|Each| Each.Is_Atom)
+				.cloned()
+				.collect();
+			Eliminated
+		},
+		{
+			let Eliminated:Vec<&Declaration> =
+				Block.Entry.iter().filter(|Each| !Each.Is_Atom).collect();
+			Eliminated
+		},
+	)
 }
 
 #[test]
@@ -95,13 +104,15 @@ fn Fold_Composes_Atoms_And_Shapes_Into_A_Template() {
 
 	let Folder = Folder::New(&Atom, &Shape);
 
-	let Inner = Folder.Fold(Shape[0]).expect("inner folds");
+	assert_eq!(
+		Render::Text(&Folder.Fold(Shape[0]).expect("inner folds")),
+		"(#X).get(\"inner\")"
+	);
 
-	assert_eq!(Render::Text(&Inner), "(#X).get(\"inner\")");
-
-	let Outer = Folder.Fold(Shape[1]).expect("outer folds");
-
-	assert_eq!(Render::Text(&Outer), "(#X).get(\"inner\").get(#K)");
+	assert_eq!(
+		Render::Text(&Folder.Fold(Shape[1]).expect("outer folds")),
+		"(#X).get(\"inner\").get(#K)"
+	);
 }
 
 #[test]
@@ -217,44 +228,39 @@ fn Argument_Turns_Enclosing_Parameters_Into_Holes() {
 		Parameter:vec![String::from("X"), String::from("Y")],
 	};
 
-	let Hole = Argument::Fn(&[Word("X")], &Shape);
+	assert_eq!(Render::Text(&Argument::Fn(&[Word("X")], &Shape)), "#X");
 
-	assert_eq!(Render::Text(&Hole), "#X");
+	assert_eq!(Render::Text(&Argument::Fn(&[Word("Other")], &Shape)), "Other");
 
-	let Passed = Argument::Fn(&[Word("Other")], &Shape);
+	assert_eq!(Render::Text(&Argument::Fn(&Pieces("f(X)"), &Shape)), "f(X)");
 
-	assert_eq!(Render::Text(&Passed), "Other");
+	assert_eq!(
+		Render::Text(&Argument::Fn(
+			&[
+				Piece::Leaf(Leaf {
+					Joint:false,
 
-	let Compound = Argument::Fn(&Pieces("f(X)"), &Shape);
+					Kind:Kind::Trivia,
 
-	assert_eq!(Render::Text(&Compound), "f(X)");
+					Span:Span::call_site(),
 
-	let Spaced = Argument::Fn(
-		&[
-			Piece::Leaf(Leaf {
-				Joint:false,
+					Text:String::from(" "),
+				}),
+				Word("Y"),
+				Piece::Leaf(Leaf {
+					Joint:false,
 
-				Kind:Kind::Trivia,
+					Kind:Kind::Trivia,
 
-				Span:Span::call_site(),
+					Span:Span::call_site(),
 
-				Text:String::from(" "),
-			}),
-			Word("Y"),
-			Piece::Leaf(Leaf {
-				Joint:false,
-
-				Kind:Kind::Trivia,
-
-				Span:Span::call_site(),
-
-				Text:String::from(" "),
-			}),
-		],
-		&Shape,
+					Text:String::from(" "),
+				}),
+			],
+			&Shape,
+		)),
+		"#Y"
 	);
-
-	assert_eq!(Render::Text(&Spaced), "#Y");
 }
 
 #[test]
@@ -304,80 +310,32 @@ fn Hole_Builds_The_Hash_Identifier_Pair() {
 
 #[test]
 fn Strip_Paren_Drops_One_Outer_Paren_Pair_Only() {
-	let Inner = Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Word("x")]));
-
-	let Outer =
-		Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Inner.clone()]));
-
-	let Stripped = Strip_Paren::Fn(&[Outer]);
-
-	assert_eq!(Render::Text(&Stripped), "(x)");
-
-	let Plain = Strip_Paren::Fn(&[Punct("("), Word("x"), Punct(")")]);
-
-	assert_eq!(Render::Text(&Plain), "(x)");
-
-	let Bracketed = Strip_Paren::Fn(&[Piece::Group(Group_Of(
-		Delimiter::Bracket,
-		vec![Word("x")],
-	))]);
-
-	assert_eq!(Render::Text(&Bracketed), "[x]");
-
-	let Trimmed = Strip_Paren::Fn(&[
-		Piece::Leaf(Leaf {
-			Joint:false,
-
-			Kind:Kind::Trivia,
-
-			Span:Span::call_site(),
-
-			Text:String::from(" "),
-		}),
-		Word("y"),
-		Piece::Leaf(Leaf {
-			Joint:false,
-
-			Kind:Kind::Trivia,
-
-			Span:Span::call_site(),
-
-			Text:String::from(" "),
-		}),
-	]);
-
-	assert_eq!(Render::Text(&Trimmed), "y");
-}
-
-#[test]
-fn Substitute_Replaces_Input_And_Arguments_And_Keeps_Unmatched_Hash() {
-	let Template = Pieces("#Input.get(#Key)");
-
-	let Output = Substitute::Fn(
-		&Template,
-		&[Word("value")],
-		&[(String::from("Key"), vec![Word("k")])],
-		None,
+	assert_eq!(
+		Render::Text(&Strip_Paren::Fn(&[Piece::Group(Group_Of(
+			Delimiter::Parenthesis,
+			vec![
+				Piece::Group(Group_Of(Delimiter::Parenthesis, vec![Word("x")]))
+					.clone()
+			]
+		))])),
+		"(x)"
 	);
 
-	assert_eq!(Render::Text(&Output), "value.get(k)");
-
-	let Nested = Substitute::Fn(
-		&Pieces("f(#Input, #Key)"),
-		&[Word("a")],
-		&[(String::from("Key"), vec![Word("b")])],
-		Some(Span::call_site()),
+	assert_eq!(
+		Render::Text(&Strip_Paren::Fn(&[Punct("("), Word("x"), Punct(")")])),
+		"(x)"
 	);
 
-	assert_eq!(Render::Text(&Nested), "f(a,b)");
+	assert_eq!(
+		Render::Text(&Strip_Paren::Fn(&[Piece::Group(Group_Of(
+			Delimiter::Bracket,
+			vec![Word("x")],
+		))])),
+		"[x]"
+	);
 
-	let Unmatched = Substitute::Fn(&Pieces("#Missing"), &[], &[], None);
-
-	assert_eq!(Render::Text(&Unmatched), "#Missing");
-
-	let Spaced = Substitute::Fn(
-		&[
-			Punct("#"),
+	assert_eq!(
+		Render::Text(&Strip_Paren::Fn(&[
 			Piece::Leaf(Leaf {
 				Joint:false,
 
@@ -387,16 +345,72 @@ fn Substitute_Replaces_Input_And_Arguments_And_Keeps_Unmatched_Hash() {
 
 				Text:String::from(" "),
 			}),
-			Word("Input"),
-		],
-		&[Word("x")],
-		&[],
-		None,
+			Word("y"),
+			Piece::Leaf(Leaf {
+				Joint:false,
+
+				Kind:Kind::Trivia,
+
+				Span:Span::call_site(),
+
+				Text:String::from(" "),
+			}),
+		])),
+		"y"
+	);
+}
+
+#[test]
+fn Substitute_Replaces_Input_And_Arguments_And_Keeps_Unmatched_Hash() {
+	assert_eq!(
+		Render::Text(&Substitute::Fn(
+			&Pieces("#Input.get(#Key)"),
+			&[Word("value")],
+			&[(String::from("Key"), vec![Word("k")])],
+			None,
+		)),
+		"value.get(k)"
 	);
 
-	assert_eq!(Render::Text(&Spaced), "x");
+	assert_eq!(
+		Render::Text(&Substitute::Fn(
+			&Pieces("f(#Input, #Key)"),
+			&[Word("a")],
+			&[(String::from("Key"), vec![Word("b")])],
+			Some(Span::call_site()),
+		)),
+		"f(a,b)"
+	);
 
-	let Lone = Substitute::Fn(&[Punct("#")], &[], &[], None);
+	assert_eq!(
+		Render::Text(&Substitute::Fn(&Pieces("#Missing"), &[], &[], None)),
+		"#Missing"
+	);
 
-	assert_eq!(Render::Text(&Lone), "#");
+	assert_eq!(
+		Render::Text(&Substitute::Fn(
+			&[
+				Punct("#"),
+				Piece::Leaf(Leaf {
+					Joint:false,
+
+					Kind:Kind::Trivia,
+
+					Span:Span::call_site(),
+
+					Text:String::from(" "),
+				}),
+				Word("Input"),
+			],
+			&[Word("x")],
+			&[],
+			None,
+		)),
+		"x"
+	);
+
+	assert_eq!(
+		Render::Text(&Substitute::Fn(&[Punct("#")], &[], &[], None)),
+		"#"
+	);
 }

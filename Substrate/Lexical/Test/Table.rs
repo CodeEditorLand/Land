@@ -47,13 +47,11 @@ fn Compile_All_And_Fn_Read_Blocks_In_Source_Order() {
 
 	assert_eq!(All[1].Shape[0].Name, "S");
 
-	let First = Compile::Fn(Source).expect("first block");
+	assert_eq!(Compile::Fn(Source).expect("first block").Atom[0].Name, "First");
 
-	assert_eq!(First.Atom[0].Name, "First");
-
-	let Empty = Compile::All("fn Nothing() {}").expect("no blocks is fine");
-
-	assert!(Empty.is_empty());
+	assert!(
+		Compile::All("fn Nothing() {}").expect("no blocks is fine").is_empty()
+	);
 
 	let Why = Compile::Fn("fn Nothing() {}").expect_err("must refuse");
 
@@ -63,10 +61,11 @@ fn Compile_All_And_Fn_Read_Blocks_In_Source_Order() {
 
 	assert!(Lex.contains("lex error"), "{Lex}");
 
-	let Bad =
-		Compile::All("L! { not a declaration }").expect_err("must refuse");
-
-	assert!(!Bad.is_empty());
+	assert!(
+		!Compile::All("L! { not a declaration }")
+			.expect_err("must refuse")
+			.is_empty()
+	);
 }
 
 #[test]
@@ -167,12 +166,15 @@ fn Table_Refuses_Duplicates_And_Panic_Tokens() {
 		"{Duplicate_Atom}"
 	);
 
-	let Overload = Compile::Fn(
-		"L! { atom A(X) = quote { #X }; atom A(X, Y) = quote { #X + #Y }; }",
-	)
-	.expect("different atom arities are allowed");
-
-	assert_eq!(Overload.Atom.len(), 2);
+	assert_eq!(
+		Compile::Fn(
+			"L! { atom A(X) = quote { #X }; atom A(X, Y) = quote { #X + #Y }; }",
+		)
+		.expect("different atom arities are allowed")
+		.Atom
+		.len(),
+		2
+	);
 
 	for Source in [
 		"atom A() = quote { x.unwrap() };",
@@ -190,15 +192,18 @@ fn Table_Refuses_Duplicates_And_Panic_Tokens() {
 		assert!(Why.contains("forbidden panic token"), "{Source}: {Why}");
 	}
 
-	let Allowed = Compile_Source(
-		r#"
+	assert_eq!(
+		Compile_Source(
+			r#"
 		atom Fatal() = quote { panic!() };
 		atom Invariant() = quote { x.unwrap() };
 		atom Safe() = quote { x.unwrap_or(1) };
 	"#,
+		)
+		.Atom
+		.len(),
+		3
 	);
-
-	assert_eq!(Allowed.Atom.len(), 3);
 }
 
 #[test]
@@ -264,33 +269,49 @@ fn Expand_Calls_And_Pipes_Produce_The_Same_Template() {
 
 	assert_eq!(Render::Text(&Call), "(Value).get(\"k\")");
 
-	let Trailing = Table
-		.Expand(&Pieces("Read(Value, \"k\",)"))
-		.expect("trailing comma expands");
+	assert_eq!(
+		Render::Text(
+			&Table
+				.Expand(&Pieces("Read(Value, \"k\",)"))
+				.expect("trailing comma expands")
+		),
+		"(Value).get(\"k\")"
+	);
 
-	assert_eq!(Render::Text(&Trailing), "(Value).get(\"k\")");
+	assert_eq!(
+		Render::Text(
+			&Table
+				.Expand(&Pieces("Value |> Get(\"k\")"))
+				.expect("bar pipe expands")
+		),
+		Render::Text(&Call)
+	);
 
-	let Bar =
-		Table.Expand(&Pieces("Value |> Get(\"k\")")).expect("bar pipe expands");
+	assert_eq!(
+		Render::Text(
+			&Table
+				.Expand(&Pieces("Value |> Read(\"k\")"))
+				.expect("shape step expands")
+		),
+		Render::Text(&Call)
+	);
 
-	assert_eq!(Render::Text(&Bar), Render::Text(&Call));
+	assert_eq!(
+		Render::Text(
+			&Table
+				.Expand(&Pieces("Value Then Read(\"k\")"))
+				.expect("then pipe expands")
+		),
+		Render::Text(&Call)
+	);
 
-	let Shape_Step = Table
-		.Expand(&Pieces("Value |> Read(\"k\")"))
-		.expect("shape step expands");
-
-	assert_eq!(Render::Text(&Shape_Step), Render::Text(&Call));
-
-	let Then = Table
-		.Expand(&Pieces("Value Then Read(\"k\")"))
-		.expect("then pipe expands");
-
-	assert_eq!(Render::Text(&Then), Render::Text(&Call));
-
-	let Direct = Expand::Fn(&Table, &Pieces("Read(Value, \"k\")"))
-		.expect("direct expand");
-
-	assert_eq!(Render::Text(&Direct), Render::Text(&Call));
+	assert_eq!(
+		Render::Text(
+			&Expand::Fn(&Table, &Pieces("Read(Value, \"k\")"))
+				.expect("direct expand")
+		),
+		Render::Text(&Call)
+	);
 }
 
 #[test]

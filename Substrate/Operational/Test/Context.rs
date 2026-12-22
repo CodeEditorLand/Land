@@ -87,24 +87,26 @@ fn With_Sets_Context_Restores_And_Propagates_Result() {
 
 	assert_eq!(Context::Current(), Type::Anonymous());
 
-	let Seen = Context::With(Outer.clone(), || {
-		assert_eq!(Context::Current(), Outer);
+	assert_eq!(
+		Context::With(Outer.clone(), || {
+			assert_eq!(Context::Current(), Outer);
 
-		assert_eq!(Context::Database(), "store-owner");
+			assert_eq!(Context::Database(), "store-owner");
 
-		Ok("value")
-	})
-	.expect("work succeeds");
-
-	assert_eq!(Seen, "value");
+			Ok("value")
+		})
+		.expect("work succeeds"),
+		"value"
+	);
 
 	assert_eq!(Context::Current(), Type::Anonymous());
 
-	let Refused = Context::With(Outer.clone(), || -> Result<&str, String> {
+	assert_eq!(
+		Context::With(Outer.clone(), || -> Result<&str, String> {
+			Err(String::from("no"))
+		}),
 		Err(String::from("no"))
-	});
-
-	assert_eq!(Refused, Err(String::from("no")));
+	);
 
 	assert_eq!(Context::Current(), Type::Anonymous());
 }
@@ -140,24 +142,26 @@ fn With_Restores_Context_After_Panic() {
 
 	let Inner = Named("inner", 4);
 
-	let Panicked = catch_unwind(AssertUnwindSafe(|| {
-		let _ = Context::With(Inner.clone(), || -> Result<(), String> {
-			panic!("inner failed");
-		});
-	}));
-
-	assert!(Panicked.is_err());
+	assert!(
+		catch_unwind(AssertUnwindSafe(|| {
+			let _ = Context::With(Inner.clone(), || -> Result<(), String> {
+				panic!("inner failed");
+			});
+		}))
+		.is_err()
+	);
 
 	assert_eq!(Context::Current(), Type::Anonymous());
 
 	Context::With(Outer.clone(), || {
-		let Panicked = catch_unwind(AssertUnwindSafe(|| {
-			let _ = Context::With(Inner, || -> Result<(), String> {
-				panic!("inner failed");
-			});
-		}));
-
-		assert!(Panicked.is_err());
+		assert!(
+			catch_unwind(AssertUnwindSafe(|| {
+				let _ = Context::With(Inner, || -> Result<(), String> {
+					panic!("inner failed");
+				});
+			}))
+			.is_err()
+		);
 
 		assert_eq!(Context::Current(), Outer);
 
@@ -176,9 +180,7 @@ fn Random_At_Is_Pure_And_Random_Uses_The_Current_Seed() {
 
 	assert_ne!(Context::Random_At(42, 0), Context::Random_At(43, 0));
 
-	let Context_Value = Named("seed", 7);
-
-	Context::With(Context_Value, || {
+	Context::With(Named("seed", 7), || {
 		assert_eq!(Context::Random(), Context::Random_At(7, 0));
 
 		assert_eq!(Context::Random(), Context::Random_At(7, 1));
@@ -208,14 +210,17 @@ fn Draw_Counter_Resets_Per_Scope_And_Restores_After_Panic() {
 
 		assert_eq!(Context::Random(), Context::Random_At(7, 1));
 
-		let Panicked = catch_unwind(AssertUnwindSafe(|| {
-			let _ =
-				Context::With(Named("inner", 9), || -> Result<(), String> {
-					panic!("inner failed");
-				});
-		}));
-
-		assert!(Panicked.is_err());
+		assert!(
+			catch_unwind(AssertUnwindSafe(|| {
+				let _ = Context::With(
+					Named("inner", 9),
+					|| -> Result<(), String> {
+						panic!("inner failed");
+					},
+				);
+			}))
+			.is_err()
+		);
 
 		assert_eq!(Context::Random(), Context::Random_At(7, 2));
 

@@ -45,12 +45,11 @@ impl Type {
 	pub fn Parse(Text:&str) -> Option<Type> {
 		let Bytes = Text.as_bytes();
 
-		let IsDigest = Bytes.len() == Width
+		match Bytes.len() == Width
 			&& Bytes
 				.iter()
-				.all(|Each| matches!(Each, b'0'..=b'9' | b'a'..=b'f'));
-
-		match IsDigest {
+				.all(|Each| matches!(Each, b'0'..=b'9' | b'a'..=b'f'))
+		{
 			true => Some(Type(Text.to_string())),
 
 			false => None,

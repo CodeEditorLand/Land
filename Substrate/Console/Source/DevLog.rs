@@ -170,7 +170,7 @@ pub fn Fn(Tag:&str, Message:&str) {
 
 		let Key = format!("{}:{}", TagUpper, Aliased);
 
-		let ShouldPrint = match Dedup.lock() {
+		if match Dedup.lock() {
 			Ok(mut State) => {
 				if State.LastKey == Key {
 					State.Count += 1;
@@ -194,9 +194,7 @@ pub fn Fn(Tag:&str, Message:&str) {
 			},
 
 			Err(_) => true,
-		};
-
-		if ShouldPrint {
+		} {
 			eprintln!("[DEV:{}] {}", TagUpper, Aliased);
 		}
 	} else {

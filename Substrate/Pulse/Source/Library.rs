@@ -163,9 +163,10 @@ impl Ring {
 
 	/// Drain every retained entry, oldest first.
 	pub fn Drain(&mut self) -> Vec<Entry> {
-		let Entries:Vec<Entry> = self.Entries.drain(..).collect();
-
-		Entries
+		{
+			let Eliminated:Vec<Entry> = self.Entries.drain(..).collect();
+			Eliminated
+		}
 	}
 
 	/// Number of retained entries.

@@ -365,7 +365,5 @@ fn Validate_Refuses_Line_Breaks_And_Tabs_In_Every_Field() {
 
 	Record.Set("LAND_MODE", "release\ninjected");
 
-	let Text = Record.Text();
-
-	assert!(Build::Parse(&Text).is_err());
+	assert!(Build::Parse(&Record.Text()).is_err());
 }

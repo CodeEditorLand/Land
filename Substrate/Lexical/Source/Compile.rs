@@ -32,11 +32,8 @@ pub fn All(Source:&str) -> Result<Vec<Table>, String> {
 	let mut Output = Vec::new();
 
 	for Group in Groups {
-		let Compiled = Piece::From_Group(&Group);
-
-		let Block = Parse_Block(&Compiled.Pieces)?;
-
-		Output.push(From_Block(Block)?);
+		Output
+			.push(From_Block(Parse_Block(&Piece::From_Group(&Group).Pieces)?)?);
 	}
 
 	Ok(Output)
@@ -66,13 +63,11 @@ fn Collect(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
 	let mut Index = 0usize;
 
 	while Index < Tokens.len() {
-		let Is_L =
-			matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "L");
-
-		if Is_L && Index + 2 < Tokens.len() {
-			let Bang = matches!(&Tokens[Index + 1], TokenTree::Punct(Each) if Each.as_char() == '!');
-
-			if Bang {
+		if matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "L")
+			&& Index + 2 < Tokens.len()
+		{
+			if matches!(&Tokens[Index + 1], TokenTree::Punct(Each) if Each.as_char() == '!')
+			{
 				if let TokenTree::Group(Group) = &Tokens[Index + 2] {
 					Output.push(Group.clone());
 

@@ -38,11 +38,10 @@ fn a_shape_folds_into_a_shape() {
 		shape Folded(Value, Key, Fallback) = Value |> Texted(Key, Fallback) |> Genic;
 	"#;
 
-	let Flat = Fold(Source, "Flat").expect("flat folds");
-
-	let Folded = Fold(Source, "Folded").expect("folded folds");
-
-	assert_eq!(Flat, Folded);
+	assert_eq!(
+		Fold(Source, "Flat").expect("flat folds"),
+		Fold(Source, "Folded").expect("folded folds")
+	);
 }
 
 #[test]
@@ -55,11 +54,10 @@ fn a_then_pipe_folds_like_the_bar_pipe() {
 		shape Then_(Value, Key, Fallback) = Value Then Key(Key) Then Texted Then Or(Fallback);
 	"#;
 
-	let Bar = Fold(Source, "Bar").expect("bar folds");
-
-	let Then_ = Fold(Source, "Then_").expect("then folds");
-
-	assert_eq!(Bar, Then_);
+	assert_eq!(
+		Fold(Source, "Bar").expect("bar folds"),
+		Fold(Source, "Then_").expect("then folds")
+	);
 }
 
 #[test]

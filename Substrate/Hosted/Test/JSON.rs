@@ -40,10 +40,11 @@ fn JSON_Reads_Writes_And_Parses() {
 	)
 	.unwrap();
 
-	let Value = JSON::Read::Fn(&File).unwrap();
-
 	assert_eq!(
-		Value.get("name").and_then(|Item| Item.as_str()),
+		JSON::Read::Fn(&File)
+			.unwrap()
+			.get("name")
+			.and_then(|Item| Item.as_str()),
 		Some("hosted")
 	);
 

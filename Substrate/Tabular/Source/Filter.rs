@@ -33,15 +33,15 @@ pub fn Allows(Expr:&str, Row:&serde_json::Value) -> bool {
 			return false;
 		}
 
-		let Actual = match Row.get(Field) {
+		if ((match Row.get(Field) {
 			Some(serde_json::Value::String(Text)) => Text.clone(),
 
 			Some(Other) => Other.to_string(),
 
 			None => return false,
-		};
-
-		if (Actual == Expected) != Equal {
+		}) == Expected)
+			!= Equal
+		{
 			return false;
 		}
 	}

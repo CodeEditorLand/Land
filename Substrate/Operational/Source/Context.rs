@@ -94,15 +94,16 @@ pub fn With<T>(
 ) -> Result<T, String> {
 	let Previous = Active.with(|Cell| Cell.borrow_mut().replace(Context));
 
-	let Previous_Draws = Draws.with(|Cell| {
-		let Draw = Cell.get();
+	let _Restore = Restore {
+		Draws:Draws.with(|Cell| {
+			let Draw = Cell.get();
 
-		Cell.set(0);
+			Cell.set(0);
 
-		Draw
-	});
-
-	let _Restore = Restore { Draws:Previous_Draws, Previous };
+			Draw
+		}),
+		Previous,
+	};
 
 	Work()
 }

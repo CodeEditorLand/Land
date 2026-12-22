@@ -30,53 +30,61 @@ fn Serve_Once() -> (u16, std::thread::JoinHandle<()>) {
 
 	let Port = Listener.local_addr().expect("local address").port();
 
-	let Handle = std::thread::spawn(move || {
-		loop {
-			let (mut Stream, _) = Listener.accept().expect("accept one client");
-
-			let _ = Stream.set_read_timeout(Some(Duration::from_secs(1)));
-
-			let mut Buffer = Vec::new();
-
-			let mut Chunk = [0u8; 1024];
-
+	(
+		Port,
+		std::thread::spawn(move || {
 			loop {
-				let Read = Stream.read(&mut Chunk).unwrap_or(0);
+				let (mut Stream, _) =
+					Listener.accept().expect("accept one client");
 
-				if Read == 0 {
-					break;
-				}
+				let _ = Stream.set_read_timeout(Some(Duration::from_secs(1)));
 
-				Buffer.extend_from_slice(&Chunk[..Read]);
+				let mut Buffer = Vec::new();
 
-				if let Some(Head) =
-					Buffer.windows(4).position(|Each| Each == b"\r\n\r\n")
-				{
-					let Length = String::from_utf8_lossy(&Buffer[..Head])
-						.lines()
-						.find_map(|Line| Line.strip_prefix("Content-Length: "))
-						.and_then(|Value| Value.trim().parse::<usize>().ok())
-						.unwrap_or(0);
+				let mut Chunk = [0u8; 1024];
 
-					if Buffer.len() >= Head + 4 + Length {
+				loop {
+					let Read = Stream.read(&mut Chunk).unwrap_or(0);
+
+					if Read == 0 {
 						break;
 					}
+
+					Buffer.extend_from_slice(&Chunk[..Read]);
+
+					if let Some(Head) =
+						Buffer.windows(4).position(|Each| Each == b"\r\n\r\n")
+					{
+						if Buffer.len()
+							>= Head
+								+ 4
+								+ String::from_utf8_lossy(&Buffer[..Head])
+									.lines()
+									.find_map(|Line| {
+										Line.strip_prefix("Content-Length: ")
+									})
+									.and_then(|Value| {
+										Value.trim().parse::<usize>().ok()
+									})
+									.unwrap_or(0)
+						{
+							break;
+						}
+					}
 				}
+
+				if Buffer.is_empty() {
+					continue;
+				}
+
+				let _ = Stream.write_all(
+					b"HTTP/1.1 204 No Content\r\nContent-Length: 0\r\n\r\n",
+				);
+
+				break;
 			}
-
-			if Buffer.is_empty() {
-				continue;
-			}
-
-			let _ = Stream.write_all(
-				b"HTTP/1.1 204 No Content\r\nContent-Length: 0\r\n\r\n",
-			);
-
-			break;
-		}
-	});
-
-	(Port, Handle)
+		}),
+	)
 }
 
 #[test]
@@ -140,19 +148,19 @@ fn post_resolves_hostname_endpoint() {
 
 	drop(Warm);
 
-	let Sent = Telemetry::Stats().0;
-
-	let Endpoint = format!("http://localhost:{Port}");
-
 	assert!(
-		Telemetry::Post(&Endpoint, "/v1/traces", "{}"),
+		Telemetry::Post(
+			&format!("http://localhost:{Port}"),
+			"/v1/traces",
+			"{}"
+		),
 		"a hostname endpoint resolves through ToSocketAddrs and posts"
 	);
 
 	Server.join().expect("loopback server joins");
 
 	assert!(
-		Telemetry::Stats().0 >= Sent + 1,
+		Telemetry::Stats().0 >= Telemetry::Stats().0 + 1,
 		"a successful hostname post increments sent"
 	);
 }
@@ -160,8 +168,6 @@ fn post_resolves_hostname_endpoint() {
 #[test]
 fn post_refuses_unresolvable_and_unreachable_endpoints() {
 	let _Guard = R!(Locked(Lock));
-
-	let Failed = Telemetry::Stats().1;
 
 	assert!(
 		!Telemetry::Post(
@@ -172,14 +178,12 @@ fn post_refuses_unresolvable_and_unreachable_endpoints() {
 		"an unresolvable hostname fails"
 	);
 
-	assert!(Telemetry::Stats().1 >= Failed + 1);
-
-	let Failed = Telemetry::Stats().1;
+	assert!(Telemetry::Stats().1 >= Telemetry::Stats().1 + 1);
 
 	assert!(
 		!Telemetry::Post("http://127.0.0.1:1", "/v1/traces", "{}"),
 		"a refused connection fails"
 	);
 
-	assert!(Telemetry::Stats().1 >= Failed + 1);
+	assert!(Telemetry::Stats().1 >= Telemetry::Stats().1 + 1);
 }

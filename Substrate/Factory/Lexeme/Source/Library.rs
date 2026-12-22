@@ -83,9 +83,7 @@ pub fn reference(_Input:TokenStream) -> TokenStream {
 /// Compile a local `L! { local V ... }` block into a forwarding wrapper.
 #[proc_macro]
 pub fn L(Input:TokenStream) -> TokenStream {
-	let Stream = Stream::from(Input);
-
-	match Define::Fn(&From_Stream(Stream)) {
+	match Define::Fn(&From_Stream(Stream::from(Input))) {
 		Ok(Output) => Output.into(),
 
 		Err(Why) => Error::Fn(Why),

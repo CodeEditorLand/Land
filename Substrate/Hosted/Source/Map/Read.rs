@@ -18,7 +18,8 @@ use serde_json::Value;
 
 /// Reads and parses a map file.
 pub fn Fn(Path:&Path) -> Result<Value, super::Error::Enum> {
-	let Text = crate::File::Read::Fn(Path).map_err(super::Error::Enum::Read)?;
-
-	crate::JSON::Parse::Fn(&Text).map_err(super::Error::Enum::Parse)
+	crate::JSON::Parse::Fn(
+		&crate::File::Read::Fn(Path).map_err(super::Error::Enum::Read)?,
+	)
+	.map_err(super::Error::Enum::Parse)
 }

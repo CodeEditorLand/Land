@@ -181,15 +181,17 @@ fn Material_Validates_And_Round_Trips() {
 
 #[test]
 fn Material_Refuses_Invalid_Fields() {
-	let Empty_Name =
-		Material::New("", Division::Notation, "Seal", "token", "digest");
+	assert!(
+		Material::New("", Division::Notation, "Seal", "token", "digest")
+			.Check()
+			.is_err()
+	);
 
-	assert!(Empty_Name.Check().is_err());
-
-	let Empty_Operation =
-		Material::New("Seal", Division::Notation, "", "token", "digest");
-
-	assert!(Empty_Operation.Check().is_err());
+	assert!(
+		Material::New("Seal", Division::Notation, "", "token", "digest")
+			.Check()
+			.is_err()
+	);
 
 	let Wrong_Division =
 		Material::New("Seal", Division::Notation, "Locate", "token", "digest");
@@ -198,15 +200,17 @@ fn Material_Refuses_Invalid_Fields() {
 
 	assert_eq!(Wrong_Division.Address(), None);
 
-	let Empty_Input =
-		Material::New("Seal", Division::Notation, "Seal", "", "digest");
+	assert!(
+		Material::New("Seal", Division::Notation, "Seal", "", "digest")
+			.Check()
+			.is_err()
+	);
 
-	assert!(Empty_Input.Check().is_err());
-
-	let Empty_Output =
-		Material::New("Seal", Division::Notation, "Seal", "token", "");
-
-	assert!(Empty_Output.Check().is_err());
+	assert!(
+		Material::New("Seal", Division::Notation, "Seal", "token", "")
+			.Check()
+			.is_err()
+	);
 
 	assert_eq!(Material::Parse("Seal|Notation|Seal|token"), None);
 
