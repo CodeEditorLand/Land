@@ -26,7 +26,5 @@ Projective = { workspace = true }
 Store = { workspace = true }
 
 # --- External crates ---
-proc-macro2 = { workspace = true }
 quote = { workspace = true }
-serde_json = { workspace = true }
 syn = { workspace = true }

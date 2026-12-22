@@ -21,7 +21,6 @@ path = "Source/Library.rs"
 [dependencies]
 # --- Workspace crates ---
 Compositional = { workspace = true }
-Connective = { workspace = true }
 Hosted = { workspace = true }
 Kernel = { workspace = true }
 Lexeme = { workspace = true }
