@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>) -> Result<Vec<Diagnostic>, String>`: reports
-//!   `Corpus_Redacted` for a `Turn` whose args or output contain `/Users/` or
-//!   `/home/`.
+//!   `Corpus_Redacted` for a `Turn` whose args or output contain `/Users/`,
+//!   `/home/` or a Windows `\Users\` path.
 //!
 //! ## Limits
 //!
@@ -20,11 +20,14 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// A recorded turn is a corpus row: it must not carry a personal path.
 	for Turn in S!(crate::Turn::Read(Store) |> Default) {
+		let Personal = |Text:&str| {
+			Text.contains("/Users/")
+				|| Text.contains("/home/")
+				|| Text.contains("\\Users\\")
+		};
+
 		let Leaks =
-			Turn.Args.iter().any(|Each| {
-				Each.contains("/Users/") || Each.contains("/home/")
-			}) || Turn.Output.contains("/Users/")
-				|| Turn.Output.contains("/home/");
+			Turn.Args.iter().any(|Each| Personal(Each)) || Personal(&Turn.Output);
 
 		if Leaks {
 			Out.push(One(

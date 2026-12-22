@@ -73,17 +73,19 @@ fn Detect_AppDataPrefix() -> Option<String> {
 		return None;
 	};
 
-	for Entry in Entries.flatten() {
-		let Name = Entry.file_name();
+	let mut Names:Vec<String> = Entries
+		.flatten()
+		.filter_map(|Entry| {
+			let Name = Entry.file_name().to_string_lossy().to_string();
 
-		let Name = Name.to_string_lossy();
+			(Name.starts_with("land.editor.") && Name.contains("mountain"))
+				.then_some(Name)
+		})
+		.collect();
 
-		if Name.starts_with("land.editor.") && Name.contains("mountain") {
-			return Some(format!("{}/{}", Base, Name));
-		}
-	}
+	Names.sort();
 
-	None
+	Names.first().map(|Name| format!("{}/{}", Base, Name))
 }
 
 /// Replace the long app-data prefix with `$APP`.

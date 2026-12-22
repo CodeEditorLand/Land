@@ -59,11 +59,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						return Found;
 					};
 
-					let Relative = File
-						.strip_prefix(Root)
-						.unwrap_or(File)
-						.display()
-						.to_string();
+					let Relative = Spatial::Path::Relative_Or(&Root, File);
 
 					if Relative.ends_with("Binary/Shutdown/Exit.rs") {
 						return Found;

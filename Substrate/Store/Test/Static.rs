@@ -482,6 +482,26 @@ fn the_adapter_refuses_machine_paths() {
 		"a home root is refused"
 	);
 
+	let Windows = Store::Adapter::Type {
+		Root:String::from("C:\\Users\\x\\Land"),
+		..Good.clone()
+	};
+
+	assert!(
+		Store::Adapter::Validate(std::path::Path::new("."), &Windows).is_err(),
+		"a Windows absolute root is refused"
+	);
+
+	let Drive = Store::Adapter::Type {
+		Root:String::from("C:/Land"),
+		..Good.clone()
+	};
+
+	assert!(
+		Store::Adapter::Validate(std::path::Path::new("."), &Drive).is_err(),
+		"a drive-letter root is refused"
+	);
+
 	let No_Phases = Store::Adapter::Type { Phases:Vec::new(), ..Good.clone() };
 
 	assert!(

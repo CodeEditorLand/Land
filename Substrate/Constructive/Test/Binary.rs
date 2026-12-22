@@ -144,3 +144,14 @@ fn a_found_binary_is_absolute() {
 		 {Resolved}"
 	);
 }
+
+#[test]
+fn the_platform_executable_suffix_is_found() {
+	let Fixture = Fixture::New("suffix");
+
+	let Name = format!("Rest{}", std::env::consts::EXE_SUFFIX);
+
+	let Found = Fixture.Put("debug", &Name);
+
+	assert_eq!(Constructive::Binary::Fn("Rest", &Fixture.Root, false), Found);
+}

@@ -685,7 +685,7 @@ fn Match_Arms_Are_Derived() {
 			.strip_prefix(&Root)
 			.unwrap_or(Path)
 			.to_string_lossy()
-			.to_string();
+			.replace('\\', "/");
 
 		for mut Duplicate in Check_Source(&Source) {
 			Duplicate.File = Relative.clone();

@@ -228,6 +228,8 @@ pub fn Command_Registry(
 
 	let mut Seen = std::collections::HashSet::new();
 
+	let mut Emitted = std::collections::HashSet::new();
+
 	let Consts:Vec<TokenStream> = IDs
 		.iter()
 		.filter_map(|(ID, _)| {
@@ -247,11 +249,21 @@ pub fn Command_Registry(
 				Name
 			};
 
-			if !Seen.insert(Name.clone()) {
+			if !Emitted.insert(ID.clone()) {
 				return None;
 			}
 
-			let Ident = Ident::new(&Name, Span::call_site());
+			let mut Unique = Name.clone();
+
+			let mut Suffix = 2usize;
+
+			while !Seen.insert(Unique.to_lowercase()) {
+				Unique = format!("{Name}_{Suffix}");
+
+				Suffix += 1;
+			}
+
+			let Ident = Ident::new(&Unique, Span::call_site());
 
 			Some(quote! { pub const #Ident:&str = #ID; })
 		})
@@ -270,7 +282,8 @@ pub fn Command_Registry(
 		}
 
 		/// Command ids as constants, named from the id with non-alphanumeric
-		/// characters replaced by `_`.
+		/// characters replaced by `_`; colliding names receive a numeric suffix
+		/// so identifiers stay unique on case-insensitive filesystems.
 		#[allow(non_upper_case_globals)]
 		pub mod ID {
 			#(#Consts)*

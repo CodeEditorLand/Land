@@ -7,6 +7,8 @@
 //   the `Id::*` constants are derived from `Store::Command` rows.
 // - `Known` is `true` when any row's first field equals `<Id>`; otherwise
 //   `false`.
+// - Constant names MUST stay unique case-insensitively; a later colliding id
+//   receives a numeric suffix.
 // - `MUST NOT` be edited by hand: `Build` regenerates the file from
 //   `Knowledge.redb` (mechanism: generated output).
 //

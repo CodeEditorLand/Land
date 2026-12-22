@@ -194,7 +194,7 @@ fn Defaults_Decl() -> Vec<Type> {
 
 		("Candidate_Admitted_Has_Digests", "Substrate/Store::Candidate", &["Candidate"], "every admitted candidate names its tool, input digest and output digest"),
 
-		("Corpus_Redacted", "Substrate/Store::Turn", &["Turn"], "no recorded turn carries a personal path (/Users/, /home/) in its args or output"),
+		("Corpus_Redacted", "Substrate/Store::Turn", &["Turn"], "no recorded turn carries a personal path (/Users/, /home/, \\Users\\) in its args or output"),
 
 		("Every_Port_Has_A_Lifecycle", "Substrate/Store::Port", &["Port", "Machine"], "every port names a machine whose transitions use only the port's hooks"),
 

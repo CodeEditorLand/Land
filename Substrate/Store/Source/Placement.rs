@@ -65,7 +65,11 @@ Family! {
 			));
 		}
 
-		if Each.From.starts_with('/') || Each.To.starts_with('/') {
+		let Outside = |One:&str| {
+			One.starts_with('/') || One.contains('\\') || One.contains(":/")
+		};
+
+		if Outside(&Each.From) || Outside(&Each.To) {
 			return Err(format!(
 				"placement {} is not repo-relative: {} -> {}",
 

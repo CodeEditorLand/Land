@@ -366,7 +366,7 @@ mod Requirements_Test {
 		for Each in Entries.flatten() {
 			let Path = Each.path();
 
-			let Text = Path.to_string_lossy();
+			let Text = Path.to_string_lossy().replace('\\', "/");
 
 			if Text.contains("/Target/")
 				|| Text.contains("/Dependency/")
@@ -404,7 +404,7 @@ mod Requirements_Test {
 		let Bad:Vec<String> = All
 			.iter()
 			.filter(|Path| B!(Extension(Path)) == Some("json"))
-			.map(|Path| B!(Path |> Lossy))
+			.map(|Path| B!(Path |> Lossy).replace('\\', "/"))
 			.filter(|Text| {
 				Text.contains("/Model/")
 					|| Text.contains("/Store/Facts/")
@@ -433,11 +433,13 @@ mod Requirements_Test {
 
 		let Bad:Vec<String> = All
 			.iter()
-			.filter(|Path| !B!(Path |> Lossy).contains("/Test/"))
+			.filter(|Path| {
+				!B!(Path |> Lossy).replace('\\', "/").contains("/Test/")
+			})
 			.filter(|Path| {
 				matches!(B!(Extension(Path)), Some("py") | Some("mjs"))
 			})
-			.map(|Path| B!(Path |> Lossy))
+			.map(|Path| B!(Path |> Lossy).replace('\\', "/"))
 			.collect();
 
 		assert!(Bad.is_empty(), "script helpers present: {Bad:?}");

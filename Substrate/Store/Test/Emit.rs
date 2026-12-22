@@ -266,3 +266,71 @@ fn table_header_strips_markdown_fence() {
 
 	assert!(Text.ends_with('\n'), "header must end with one newline");
 }
+
+fn Command_Row(ID:&str) -> Store::Command::Type {
+	Store::Command::Type {
+		ID:String::from(ID),
+
+		Module:String::from("Test"),
+
+		Line:Some(1),
+
+		SourceSha256:None,
+
+		Side:String::from("both"),
+
+		Derivation:String::from("test"),
+	}
+}
+
+#[test]
+fn command_registry_keeps_case_colliding_constants_distinct() {
+	let Rows = vec![
+		Command_Row("GitHub.copilot-chat"),
+		Command_Row("github.copilot-chat"),
+		Command_Row("github.copilot.chat"),
+	];
+
+	let Text =
+		Emit::Command_Registry(&Rows).expect("command registry must render");
+
+	assert!(
+		Text.contains(
+			"pub const GitHub_copilot_chat: &str = \"GitHub.copilot-chat\";"
+		),
+		"{Text}"
+	);
+
+	assert!(
+		Text.contains(
+			"pub const github_copilot_chat_2: &str = \"github.copilot-chat\";"
+		),
+		"{Text}"
+	);
+
+	assert!(
+		Text.contains(
+			"pub const github_copilot_chat_3: &str = \"github.copilot.chat\";"
+		),
+		"{Text}"
+	);
+
+	let Names:Vec<String> = Text
+		.lines()
+		.filter_map(|Line| {
+			let Rest = Line.trim().strip_prefix("pub const ")?;
+
+			let Name = Rest.split(':').next()?;
+
+			Name.contains("copilot").then(|| Name.to_lowercase())
+		})
+		.collect();
+
+	let Unique:std::collections::HashSet<&String> = Names.iter().collect();
+
+	assert_eq!(
+		Names.len(),
+		Unique.len(),
+		"constants collide case-insensitively: {Names:?}"
+	);
+}

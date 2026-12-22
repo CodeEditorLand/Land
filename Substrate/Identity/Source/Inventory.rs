@@ -14,6 +14,10 @@
 //! - `MUST` keep package files relative to the package and only the lockfile
 //!   absolute (mechanism: root entries use `file_name`; lockfile probe joins
 //!   from the package).
+//! - Absolute paths stored in the inventory (`Package`, `Repository`, `Lock`,
+//!   `References`, `Absent`) MUST use `/` separators so the captured identity
+//!   and `LAND_BUILD_IDENTITY_JSON` are the same text on every platform
+//!   (mechanism: `Slashed`).
 //! - `MUST` record an empty `Repository` when the package belongs to no
 //!   repository (mechanism: `Default` fallback).
 //! - Refuses an unreadable package directory or entry (mechanism: `Result` with
@@ -50,7 +54,7 @@ pub struct Struct {
 	pub Package:String,
 
 	/// The absolute working tree of the repository the package belongs to, or
-	/// the empty string when it belongs to none.
+	/// the empty string when it belongs to none. `/` separators.
 	pub Repository:String,
 
 	/// Package-relative files the capture hashes, and the absolute lockfile
@@ -63,16 +67,21 @@ pub struct Struct {
 	/// Environment names the capture asks for, with who sets each one.
 	pub Environment:Vec<Environment::Struct>,
 
-	/// Absolute repository paths whose movement changes the revision.
+	/// Absolute repository paths whose movement changes the revision, with `/`
+	/// separators.
 	pub References:Vec<String>,
 
-	/// The absolute path of the workspace lockfile, when one exists.
+	/// The absolute path of the workspace lockfile, when one exists, with `/`
+	/// separators.
 	pub Lock:Option<String>,
 
 	/// Absolute paths whose absence is part of the identity: creating one of
-	/// them changes the build.
+	/// them changes the build. `/` separators.
 	pub Absent:Vec<String>,
 }
+
+/// One absolute path as identity text: `/` separators on every platform.
+fn Slashed(At:&Path) -> String { At.to_string_lossy().replace('\\', "/") }
 
 /// The inventory of the package the caller names.
 ///
@@ -169,7 +178,7 @@ pub fn Fn(Package:&Path) -> super::Error::Result::Type<Struct> {
 			let At = Each.path();
 
 			for Each in ["HEAD", "refs", "packed-refs", "index"] {
-				References.push(At.join(Each).display().to_string());
+				References.push(Slashed(&At.join(Each)));
 			}
 		},
 
@@ -193,9 +202,9 @@ pub fn Fn(Package:&Path) -> super::Error::Result::Type<Struct> {
 		],
 		Files,
 		Lock,
-		Package:Package.display().to_string(),
+		Package:Slashed(Package),
 		References,
-		Repository:M!(Workdir.map(|Each| Each.display().to_string()) |> Default),
+		Repository:M!(Workdir.map(|Each| Slashed(&Each)) |> Default),
 	})
 }
 
@@ -220,9 +229,9 @@ fn Lockfile(Package:&Path) -> (Option<String>, Vec<String>) {
 		let Lock = At.join("Cargo.lock");
 
 		match Lock.is_file() {
-			true => return (Some(Lock.display().to_string()), Absent),
+			true => return (Some(Slashed(&Lock)), Absent),
 
-			false => Absent.push(Lock.display().to_string()),
+			false => Absent.push(Slashed(&Lock)),
 		}
 
 		match At.pop() {

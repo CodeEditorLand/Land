@@ -22,41 +22,37 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	if let Some(Root) = S!(Parented(Store)) {
 		let Dir = Root.join("Shared").join("Store").join("Source");
 
-		if let Ok(Entries) = std::fs::read_dir(&Dir) {
-			for Each in Entries.flatten() {
-				let At = Each.path();
+		for At in ::Hosted::Walk::Entries::Fn(&Dir) {
+			if S!(Extension(At)) != Some("rs") {
+				continue;
+			}
 
-				if S!(Extension(At)) != Some("rs") {
-					continue;
-				}
+			let Name = S!(Name(At)).unwrap_or("").to_string();
 
-				let Name = S!(Name(At)).unwrap_or("").to_string();
+			if Name == "Family.rs" {
+				continue;
+			}
 
-				if Name == "Family.rs" {
-					continue;
-				}
+			let Ok(Text) = std::fs::read_to_string(&At) else {
+				continue;
+			};
 
-				let Ok(Text) = std::fs::read_to_string(&At) else {
-					continue;
-				};
+			let Hand = Text
+				.contains("\npub fn Write(Store:&Path, Rows:&[Type])")
+				|| Text.contains(
+					"\npub fn Write(Store:&Path, Changes:&[Type])",
+				)
+				|| Text.contains(
+					"\npub fn Read(Store:&Path) -> Result<Vec<Type>",
+				);
 
-				let Hand = Text
-					.contains("\npub fn Write(Store:&Path, Rows:&[Type])")
-					|| Text.contains(
-						"\npub fn Write(Store:&Path, Changes:&[Type])",
-					)
-					|| Text.contains(
-						"\npub fn Read(Store:&Path) -> Result<Vec<Type>",
-					);
-
-				if Hand {
-					Out.push(One(
-						"Every_Family_Is_Converted",
-						&Name,
-						"Error",
-						"family module hand-rolls Write/Read outside Family!",
-					));
-				}
+			if Hand {
+				Out.push(One(
+					"Every_Family_Is_Converted",
+					&Name,
+					"Error",
+					"family module hand-rolls Write/Read outside Family!",
+				));
 			}
 		}
 	}

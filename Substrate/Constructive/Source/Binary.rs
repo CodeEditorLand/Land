@@ -5,6 +5,8 @@
 //! - One resolution rule MUST prefer the profile's target directory (`release`
 //!   for release/production, `debug` otherwise), then the other, then `PATH`; a
 //!   found target binary MUST be absolute.
+//! - A target binary MUST be found under its bare name or with the platform
+//!   executable suffix (`EXE_SUFFIX`, e.g. `.exe` on Windows).
 //! - A guessed profile or a relative target answer MUST be refused; only the
 //!   PATH fallback is a bare name.
 //!
@@ -23,11 +25,24 @@ pub fn Fn(Name:&str, Root:&Path, Release:bool) -> String {
 		false => ["debug", "release"],
 	};
 
-	for Kind in Order {
-		let Candidate = Root.join("Target").join(Kind).join(Name);
+	// Probe the bare name first (POSIX builds, or a caller that already spells
+	// the suffix), then the platform executable suffix so `Rest` finds
+	// `Rest.exe` on Windows. The suffix is empty outside Windows.
+	let mut Names:Vec<String> = vec![Name.to_string()];
 
-		if Candidate.is_file() {
-			return B!(Candidate |> Lossy);
+	let Suffix = std::env::consts::EXE_SUFFIX;
+
+	if !Suffix.is_empty() && !Name.ends_with(Suffix) {
+		Names.push(format!("{Name}{Suffix}"));
+	}
+
+	for Kind in Order {
+		for Each in &Names {
+			let Candidate = Root.join("Target").join(Kind).join(Each);
+
+			if Candidate.is_file() {
+				return B!(Candidate |> Lossy);
+			}
 		}
 	}
 

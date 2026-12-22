@@ -16,8 +16,7 @@
 		"**/.npmrc",
 		"tsconfig*.json",
 		"**/tsconfig*.json",
-		"prettier.config.mjs",
-		"biome.json",
+		"prettier.config.js",
 		"turbo.json"
 	],
 	"globalEnv": [

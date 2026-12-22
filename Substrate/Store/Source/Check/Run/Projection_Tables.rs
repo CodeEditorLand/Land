@@ -56,6 +56,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			}
 		}
 
+		Files.sort();
+
 		// Every model file is its own read and line scan, so the checks run on
 		// rayon's pool and the diagnostics are collected in file order, which
 		// is the order a sequential pass produced.
@@ -107,9 +109,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 								"Projection_Tables",
 								&format!(
 									"{}:{}",
-									File.strip_prefix(Root)
-										.unwrap_or(File)
-										.display(),
+									Spatial::Path::Relative_Or(&Root, File),
 									Index + 1
 								),
 								"Error",

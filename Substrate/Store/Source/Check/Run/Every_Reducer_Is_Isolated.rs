@@ -45,11 +45,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				continue;
 			};
 
-			let Relative = File
-				.strip_prefix(&Isolation_Root)
-				.unwrap_or(File.as_path())
-				.display()
-				.to_string();
+			let Relative = Spatial::Path::Relative_Or(&Isolation_Root, &File);
 
 			for (Index, Line) in Text.lines().enumerate() {
 				if Line.trim_start().starts_with("//") {

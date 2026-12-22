@@ -76,6 +76,10 @@ Family! {
 
 			|| Each.Root.contains("/Users/")
 
+			|| Each.Root.contains('\\')
+
+			|| Each.Root.contains(":/")
+
 		{
 			return Err(format!(
 				"adapter `{}` names an absolute or machine-local root `{}`",
