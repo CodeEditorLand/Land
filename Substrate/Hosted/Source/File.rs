@@ -2,22 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Read(<Path>) -> Result<String, String>`: reads UTF-8 text.
-//! - `Read_Optional(<Path>) -> Option<String>`: `None` when unreadable.
-//! - `Bytes(<Path>) -> Result<Vec<u8>, String>`: reads raw bytes.
-//! - `Write(<Path>, <Text>) -> Result<(), String>`: creates parent directories
-//!   and skips the write when the bytes already match.
-//! - `Ensure(<Dir>) -> Result<(), String>`: creates the directory and missing
-//!   parents.
-//! - `Clear(<Dir>) -> Result<(), String>`: removes `<Dir>` if present, then
-//!   recreates it empty.
-//! - `Copy(<From>, <To>) -> Result<(), String>`: creates the destination
-//!   parent, then copies.
-//! - `Canonical(<Path>) -> PathBuf`: canonicalises, falling back to `<Path>`
-//!   itself when it cannot.
-//! - `Resolve_Marked(<Dir>, <Subdir>, <Markers>) -> PathBuf`: returns `<Dir>`
-//!   when any marker file exists directly under it, else `<Dir>/<Subdir>` when
-//!   any marker exists there, else `<Dir>`.
+//! - Declares the leaves: `Read`, `ReadOptional`, `Bytes`, `Write`,
+//!   `WriteChanged`, `WriteChangedBytes`, `Ensure`, `Clear`, `Copy`,
+//!   `Canonical` and `ResolveMarked` (`Fn`).
+//! - `MUST` create parent directories before writing and skip the write when
+//!   the bytes already match (mechanism: `WriteChangedBytes::Fn`).
 //! - Refuses an unreadable or unwritable path as `Err(String)` (mechanism:
 //!   `Result`); `Canonical` and `Clear`'s removal step never error.
 //!
@@ -26,104 +15,27 @@
 //! - `Clear` discards the error from removing the old directory.
 //! - `Canonical` hides a canonicalisation failure behind the original path.
 //! - JSON files go through `Hosted::JSON`, which uses this module for I/O.
+//!
+//! Schema index: `File` declares its child modules.
 
-use std::path::{Path, PathBuf};
+pub mod Bytes;
 
-/// Reads a file as UTF-8 text.
-pub fn Read(Path:&Path) -> Result<String, String> {
-	std::fs::read_to_string(Path).map_err(|Error| Error.to_string())
-}
+pub mod Canonical;
 
-/// Reads a file as UTF-8 text, returning `None` when unreadable.
-pub fn Read_Optional(Path:&Path) -> Option<String> {
-	std::fs::read_to_string(Path).ok()
-}
+pub mod Clear;
 
-/// Reads a file as bytes.
-pub fn Bytes(Path:&Path) -> Result<Vec<u8>, String> {
-	std::fs::read(Path).map_err(|Error| Error.to_string())
-}
+pub mod Copy;
 
-/// Creates parent directories and writes `Text` to `Path` when the bytes
-/// differ.
-pub fn Write(Path:&Path, Text:&str) -> Result<(), String> {
-	Write_Changed(Path, Text).map(|_| ())
-}
+pub mod Ensure;
 
-/// Creates parent directories and writes `Text` to `Path` when the bytes
-/// differ; answers whether the file changed.
-pub fn Write_Changed(Path:&Path, Text:&str) -> Result<bool, String> {
-	Write_Changed_Bytes(Path, Text.as_bytes())
-}
+pub mod Read;
 
-/// Creates parent directories and writes `Bytes` to `Path` when they differ;
-/// answers whether the file changed.
-pub fn Write_Changed_Bytes(Path:&Path, Bytes:&[u8]) -> Result<bool, String> {
-	match std::fs::read(Path) {
-		Ok(Existing) if Existing == Bytes => {
-			return Ok(false);
-		},
+pub mod ReadOptional;
 
-		_ => {},
-	}
+pub mod ResolveMarked;
 
-	if let Some(Parent) = Path.parent() {
-		if !Parent.as_os_str().is_empty() {
-			std::fs::create_dir_all(Parent)
-				.map_err(|Error| format!("{}: {Error}", Parent.display()))?;
-		}
-	}
+pub mod Write;
 
-	std::fs::write(Path, Bytes)
-		.map_err(|Error| format!("{}: {Error}", Path.display()))?;
+pub mod WriteChanged;
 
-	Ok(true)
-}
-
-/// Creates `Dir` and any missing parents.
-pub fn Ensure(Dir:&Path) -> Result<(), String> {
-	std::fs::create_dir_all(Dir).map_err(|Error| Error.to_string())
-}
-
-/// Removes `Dir` if present, then recreates it empty.
-pub fn Clear(Dir:&Path) -> Result<(), String> {
-	let _ = std::fs::remove_dir_all(Dir);
-
-	std::fs::create_dir_all(Dir).map_err(|Error| Error.to_string())
-}
-
-/// Copies `From` to `To`, creating the destination parent.
-pub fn Copy(From:&Path, To:&Path) -> Result<(), String> {
-	if let Some(Parent) = To.parent() {
-		if !Parent.as_os_str().is_empty() {
-			std::fs::create_dir_all(Parent)
-				.map_err(|Error| Error.to_string())?;
-		}
-	}
-
-	std::fs::copy(From, To).map(|_| ()).map_err(|Error| Error.to_string())
-}
-
-/// Canonicalises `Path`, falling back to the path itself when it cannot.
-pub fn Canonical(Path:&Path) -> PathBuf {
-	std::fs::canonicalize(Path).unwrap_or_else(|_| Path.to_path_buf())
-}
-
-/// Resolves the directory holding one of `Markers`: `Dir` itself when any
-/// marker file exists directly under it, else `Dir/Subdir` when any marker
-/// exists there, else `Dir`.
-pub fn Resolve_Marked(Dir:&Path, Subdir:&str, Markers:&[&str]) -> PathBuf {
-	let Has = |Base:&Path| Markers.iter().any(|Name| Base.join(Name).is_file());
-
-	if Has(Dir) {
-		return Dir.to_path_buf();
-	}
-
-	let Nested = Dir.join(Subdir);
-
-	if Has(&Nested) {
-		return Nested;
-	}
-
-	Dir.to_path_buf()
-}
+pub mod WriteChangedBytes;

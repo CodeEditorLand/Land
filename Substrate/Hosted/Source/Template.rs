@@ -2,14 +2,12 @@
 //!
 //! ## Contract
 //!
-//! - `Apply(<Text>, <Params>) -> String`: replaces every placeholder token with
-//!   its value, in the order given; an unknown placeholder is left untouched.
-//! - `Items(<Items>, <Indent>) -> String`: renders comma-terminated items one
-//!   per line with a leading newline and trailing newline, each prefixed with
-//!   `<Indent>`; empty input yields `""`.
-//! - `Lines(<Items>, <Indent>) -> String`: renders items one per line, each
-//!   prefixed with `<Indent>`, without a trailing newline; empty input yields
-//!   `""`.
+//! - Declares the leaves: `Apply` (placeholder substitution), `Items`
+//!   (comma-terminated items one per line) and `Lines` (items one per line, no
+//!   trailing newline).
+//! - `MUST` leave an unknown placeholder untouched (mechanism: `Apply::Fn`).
+//! - `MUST` return `""` for an empty item list (mechanism: `Items::Fn`/
+//!   `Lines::Fn`).
 //!
 //! ## Limits
 //!
@@ -18,36 +16,11 @@
 //!   `__ROWS__`), so a template author keeps them syntactically valid
 //!   TypeScript (an identifier in an expression slot, or text inside a
 //!   comment).
+//!
+//! Schema index: `Template` declares its child modules.
 
-/// Replaces every placeholder token with its value.
-pub fn Apply(Text:&str, Params:&[(&str, &str)]) -> String {
-	let mut Out = Text.to_string();
+pub mod Apply;
 
-	for (Name, Value) in Params {
-		Out = Out.replace(Name, Value);
-	}
+pub mod Items;
 
-	Out
-}
-
-/// Renders comma-terminated items one per line with a leading and trailing
-/// newline.
-pub fn Items(Items:&[String], Indent:&str) -> String {
-	if Items.is_empty() {
-		return String::new();
-	}
-
-	let Body:Vec<String> =
-		Items.iter().map(|Item| format!("{Indent}{Item},\n")).collect();
-
-	format!("\n{}", Body.concat())
-}
-
-/// Renders items one per line without a trailing newline.
-pub fn Lines(Items:&[String], Indent:&str) -> String {
-	Items
-		.iter()
-		.map(|Item| format!("{Indent}{Item}"))
-		.collect::<Vec<_>>()
-		.join("\n")
-}
+pub mod Lines;

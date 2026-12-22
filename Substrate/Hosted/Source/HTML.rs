@@ -96,7 +96,7 @@ pub struct Attribute {
 
 /// An attribute whose value is escaped through `Escape::HTML`.
 pub fn Attr(Name:&str, Value:&str) -> Attribute {
-	Attribute { Name:Name.to_string(), Value:crate::Escape::HTML(Value) }
+	Attribute { Name:Name.to_string(), Value:crate::Escape::HTML::Fn(Value) }
 }
 
 /// An attribute whose value is already safe markup.
@@ -108,7 +108,7 @@ pub fn Raw_Attr(Name:&str, Value:&str) -> Attribute {
 pub fn Class(Value:&str) -> Attribute { Raw_Attr("class", Value) }
 
 /// Escaped text content through `Escape::HTML`.
-pub fn Text(Text:&str) -> String { crate::Escape::HTML(Text) }
+pub fn Text(Text:&str) -> String { crate::Escape::HTML::Fn(Text) }
 
 /// Trusted raw markup content.
 pub fn Raw(Text:&str) -> String { Text.to_string() }

@@ -23,7 +23,7 @@ use std::path::Path;
 ///
 /// Returns `<path>: <error>` when the file cannot be read.
 pub fn File(Path:&Path) -> Result<String, String> {
-	let Bytes = crate::File::Bytes(Path)
+	let Bytes = crate::File::Bytes::Fn(Path)
 		.map_err(|Error| format!("{}: {Error}", Path.display()))?;
 
 	Ok(Bytes_Fn(&Bytes))
