@@ -109,8 +109,8 @@ The `VS Code` source is vendored as a `Git` submodule in
 
 - This step is mandatory
 - `Land` cannot build without it
-- `Cocoon` (the extension host) and `Output` (the platform bundle) both consume
-  the compiled output produced here
+- `Cocoon` (the extension host) and `Sky` (the workbench bundle) consume the
+  compiled output produced here; `Rest` owns that compiled tree.
 
 > [!IMPORTANT]
 >
@@ -259,7 +259,7 @@ Land/
 +-- Element/
 |   +-- Mountain/Target/...        # Native Tauri app bundle
 |   +-- Air/Target/...             # Background daemon binary
-|   +-- Output/Target/...          # Bundled JavaScript platform code
+|   +-- Rest/Target/...            # Compiled VS Code tree (`@codeeditorland/rest`)
 |   +-- Cocoon/Compiled/...        # Built extension host
 |   `-- Sky/Target/...             # UI static assets
 ```
@@ -313,7 +313,7 @@ Each `Element` may have additional build details. Refer to the specific
 | `Rest`    | [`Element/Rest/README.md`](https://github.com/CodeEditorLand/Rest/tree/Current/README.md) - `CLI` compiler usage                        |
 | `SideCar` | [`Element/SideCar/README.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/README.md) - Download tool for runtime binaries    |
 | `Sky`     | [`Element/Sky/README.md`](https://github.com/CodeEditorLand/Sky/tree/Current/README.md) - `Astro` UI development                        |
-| `Wind`    | [`Element/Wind/README.md`](https://github.com/CodeEditorLand/Wind/tree/Current/README.md) - `Effect-TS` service layer                   |
+| `Wind`    | [`Element/Wind/README.md`](https://github.com/CodeEditorLand/Wind/tree/Current/README.md) - `Electron`→`Tauri` compatibility layer      |
 | `Cocoon`  | [`Element/Cocoon/README.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/README.md) - Extension host details                  |
 
 ---

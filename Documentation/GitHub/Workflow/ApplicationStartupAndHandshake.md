@@ -1,9 +1,14 @@
 # Workflow Example #1: Application Startup and Handshake
 
-> **Current-state note (2026-12-20):** `Cocoon` is a single-process Node host of
+> **Current-state note (2026-12-22):** `Cocoon` is a single-process Node host of
 > vanilla VS Code `extensionHostProcess.js` from `Rest`; `Rest` owns the
 > compiled tree; `Mountain` is the Tauri host; `Wind`/`Sky` are the renderer
-> compatibility layer; gRPC is loopback+token+optional TLS. Details below are
+> compatibility layer; gRPC is loopback+token+optional TLS. Mountain writes
+> `CocoonInitData.json` (workspace folders, extensions, environment) and passes
+> it as `LAND_INIT_DATA_FILE`; `Cocoon`'s `MainContext` is all `Relay`
+> (565 methods, 0 `Upstream`, six `Native` bootstrap replies) with `Passthrough`
+> fallback on `-32601`/`Unimplemented`, and `Protocol/Reverse.ts` dispatches
+> `cocoon:notify`/`cocoon:request` calls into the ext host. Details below are
 > historical where they disagree.
 
 > [!IMPORTANT] **Current architecture (supersedes the details below).** Where
@@ -22,7 +27,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
 >   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
 >   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 127 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 149 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain `Configuration/Generated` and the Wind
 >   `SurfaceTable`.

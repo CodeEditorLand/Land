@@ -16,7 +16,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
 >   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
 >   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 127 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 149 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain `Configuration/Generated` and the Wind
 >   `SurfaceTable`.
@@ -78,16 +78,24 @@ The two tiers build on each other:
   `setTimeout0`, `Promise`, `Error.stack`, `performance.now()`. These provide
   maximum coverage with minimal code.
 - `Coverage Shim` intercepts at the `service` / `DI` boundary. `SwallowMap`
-  routes events to `Wind` / `Cocoon` / `Mountain` / `Output` instead of
-  `VS Code` workbench services.
+  routes events to `Wind` / `Cocoon` / `Mountain` instead of `VS Code`
+  workbench services.
 
 ---
 
 ## Shim Boot Sequence 🚀
 
-The boot sequence wires the `shim` into the `workbench` before any user event is
-processed. `Output` injects the engine hooks at build time, `Preload` installs
-the `window.vscode` and `process` shims, and `SwallowMap` registers its routes.
+> **Current state (2026-12):** the `Output` build-time injection path shown
+> below is historical. The tracked shim now lives in `Element/Wind/Source/Shim/`
+> (`SwallowMap`, `RedirectBus`, `IPCInterceptor`, `EventInterceptor`,
+> `NetworkProxy`, `AsyncProxy`, `QuickInputRedirect`, `ServiceRedirects`) and is
+> gated by `TierShim` (default `None`). `SwallowMap.loadDefaults()` reads the
+> generated `Wind/Source/Generated/SwallowRules.ts`. There is no `Output`
+> Element.
+
+Historically `Output` injected the engine hooks at build time (shown below);
+`Preload` installs the `window.vscode` and `process` shims, and `SwallowMap`
+registers its routes.
 
 ```mermaid
 sequenceDiagram
@@ -295,9 +303,9 @@ graph TB
 | Interceptor           | Location                                               | Purpose                                                    |
 | --------------------- | ------------------------------------------------------ | ---------------------------------------------------------- |
 | `IPC Interceptor`     | `Wind/Source/Shim/IPCInterceptor.ts`                   | Intercepts every `invoke("MountainIPCInvoke")`             |
-| `Event Interceptor`   | `Output/Source/Service/CEL/Land/EventInterceptor.ts`   | Patches workbench event emitters                           |
-| `Service Interceptor` | `Output/Source/Service/CEL/Land/ServiceInterceptor.ts` | Intercepts `ServiceCollection.get/set`                     |
-| `Scheme Interceptor`  | `Mountain` `LandSchemeHandler.rs`                      | Intercepts protocol requests (`vscode-file://`, `land://`) |
+| `Event Interceptor`   | `Wind/Source/Shim/EventInterceptor.ts`                 | Redirects swallowed DOM `addEventListener` listeners to `RedirectBus` |
+| `Service Interceptor` | `Wind/Source/Shim/ServiceRedirects.ts`                 | Answers swallowed IPC families by forwarding to Mountain   |
+| `Scheme Interceptor`  | `Mountain/Configuration/Source/Binary/Build/Scheme/LandSchemeHandler.rs` | Intercepts protocol requests (`vscode-file://`, `land://`) |
 
 ---
 
@@ -318,7 +326,7 @@ which decides between three outcomes:
 | SCM / git operations | SWALLOW     | `Cocoon`             | No           |
 | Search queries       | SWALLOW     | `Air` / `Wind`       | No           |
 | Terminal I/O         | SWALLOW     | `Mountain PTY`       | No           |
-| Output panel         | SWALLOW     | `Output`             | No           |
+| Output panel         | SWALLOW     | `Wind` / `Sky`       | No           |
 | File system ops      | SWALLOW     | `Mountain FS`        | No           |
 | Notifications        | SWALLOW     | `Wind UI`            | No           |
 | Quick input / picker | SWALLOW     | `Wind UI`            | No           |
@@ -447,8 +455,9 @@ const SHIM_SERVICES = __LAND_SHIM_SERVICES__; // comma-separated list
 | `__LAND_SHIM_LEVEL__` | `proxy` | Compile-time tier level, not an environment variable  |
 
 `__LAND_SHIM__`, `__LAND_SHIM_LEVEL__`, and `__LAND_SHIM_SERVICES__` are
-build-time defines injected by the `Output` transform. They are not environment
-variables found in `.env.Land.Shim`.
+build-time defines injected by the build pipeline (the historical `Output`
+transform is gone). They are not environment variables found in
+`.env.Land.Shim`.
 
 ### Tier Values ⚙️
 
@@ -480,10 +489,9 @@ Each `Element` implements a different part of the `shim` system:
 
 | Element    | Role                   | Key Files                                                                                                                              |
 | ---------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `Wind`     | Coverage hub           | `Source/Shim/` (11 files): `SwallowMap`, `RedirectBus`, `IPCInterceptor`, `AuditLog`, `EventInterceptor`, `NetworkProxy`, `AsyncProxy` |
-| `Output`   | Engine hook runtime    | `Source/Plugin/Transform/Inject/Shim/Hook.ts` (injects shim at build time), `Source/Service/CEL/Land/Shim/` (7 files)                  |
-| `Cocoon`   | Layer D interception   | `Source/Shim/NodeModuleInterceptor.ts`, intercepts `Node.js` `Module._load` for `fs` / `child_process`                                 |
-| `Mountain` | Rust-side `SwallowMap` | `Source/Shim/`, `IPC`-level routing and native dispatch                                                                                |
+| `Wind`     | Coverage hub           | `Source/Shim/`: `SwallowMap`, `RedirectBus`, `IPCInterceptor`, `EventInterceptor`, `NetworkProxy`, `AsyncProxy`, `QuickInputRedirect`, `ServiceRedirects` |
+| `Cocoon`   | No shim-specific modules | Hosts the vanilla extension host in-process; the `vscode` API is stock (no `NodeModuleInterceptor`)                                  |
+| `Mountain` | Rust-side `SwallowMap` | `Configuration/Source/Shim/` (`Gate`, `NativeBus`, `SwallowMap`), `IPC`-level routing and native dispatch                              |
 | `Sky`      | `UI` integration       | No shim-specific modules, receives events from `Wind` via bridge                                                                       |
 | `Worker`   | Service worker         | No shim-specific modules, not affected by engine hooks                                                                                 |
 

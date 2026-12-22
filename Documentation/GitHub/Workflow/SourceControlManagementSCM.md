@@ -1,9 +1,12 @@
 # Workflow Example #8: Source Control Management (SCM)
 
-> **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
+> **Current-state note (2026-12-22):** `Cocoon` hosts the vanilla extension host
 > from `Rest`; `Mountain` implements native git (`TierSCM`) and forwards to
-> Cocoon when tiered; `Sky` renders via SkyBridge. Details below are historical
-> where they disagree.
+> Cocoon when tiered; `Sky`'s `Bridge/InstallSCM.ts` registers a shim
+> `ISCMProvider` with the live `ISCMService` when `__CEL_SERVICES__.SCM` is
+> exposed and relays `sky://scm/*` (limits: minimal shim; no ext-host callback
+> for quick diff, history, artifacts or input validation). Details below are
+> historical where they disagree.
 
 **Goal:**
 

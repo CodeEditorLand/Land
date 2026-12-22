@@ -1,9 +1,13 @@
 # Workflow Example #9: User Data Synchronization
 
-> **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
+> **Current-state note (2026-12-22):** `Cocoon` hosts the vanilla extension host
 > from `Rest`; `Mountain` owns storage/configuration; `Wind`/`Sky` route via
-> Tauri IPC/events; `userDataSync` is currently a stub channel in
-> `ChannelStub.rs`. Details below are historical where they disagree.
+> Tauri IPC/events. `Mountain`'s
+> `Configuration/Source/IPC/WindServiceHandlers/UserDataSync.rs` answers the
+> `userDataSync*` family with the no-provider state (`_getInitialData` →
+> `[0, [], null]`, empty machine/resource lists, acknowledgements); it does not
+> contact a sync store or sign in an account. Details below are historical where
+> they disagree.
 
 **Goal:**
 

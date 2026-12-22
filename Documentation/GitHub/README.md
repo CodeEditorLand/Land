@@ -3,10 +3,12 @@
 > [!IMPORTANT] **Current architecture (supersedes the details below).** Where
 > this document and the source disagree, the source wins.
 >
-> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Grove`,
->   `Maintain`, `Mist`, `Mountain`, `Output`, `Rest`, `SideCar`, `Sky`, `Vine`,
->   `Water`, `Wind`, `Worker`. `Output` is the build entry point; `Rest` owns
->   the compiled VS Code tree.
+> - **17 Element directories**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`,
+>   `Grove`, `Maintain`, `Mist`, `Mountain`, `Output`, `Rest`, `SideCar`, `Sky`,
+>   `Vine`, `Water`, `Wind`, `Worker`. `Output` is a thin build driver
+>   (`Source/prepublishOnly.sh` execs `Rest Server`); `Rest` owns the compiled
+>   VS Code tree. Most other documents describe 16 Elements and omit `Output`
+>   for that reason.
 > - **Cocoon**: `Node.js` host of the vanilla VS Code `extensionHostProcess.js`
 >   from `Rest` (`RPCProtocol` / `MainContext` / `ExtHostContext`). No separate
 >   `vscode` shim. The default path is single-process; `Child` and `Stdio`
@@ -16,7 +18,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; owns the route manifest in
 >   `Source/Configuration/{Route,RouteCatalog}.ts`, which `Sky` consumes through
 >   `@codeeditorland/wind`.
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 148 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 149 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain `Configuration/Generated`.
 > - **Maintain**: `Rust` CLI verbs; shell build steps run through each Element's

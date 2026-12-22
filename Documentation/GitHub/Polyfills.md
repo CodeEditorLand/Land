@@ -16,7 +16,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
 >   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
 >   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 127 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 149 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain `Configuration/Generated` and the Wind
 >   `SurfaceTable`.
@@ -267,10 +267,12 @@ sources.
 
 ---
 
-## Output Transform Pipeline 🔧
+## Rest Transform Pipeline 🔧
 
-The `Output` element applies polyfills during the compilation of `VS Code`
-platform code:
+`Rest` (through its `Rewrite`, `Substitute`, `Patch` and `Configure` passes, and
+the `Server/Polyfill.rs` shell polyfill table) applies the transforms during the
+compilation of `VS Code` platform code; `Output` is only the thin build driver
+that execs `Rest Server`:
 
 ### Transform Categories 📊
 
@@ -284,8 +286,7 @@ platform code:
 
 ### Platform Code Markers ⚙️
 
-The `Output` element identifies platform-specific code sections through marker
-comments:
+`Rest` identifies platform-specific code sections through marker comments:
 
 ```typescript
 // @CEL:platform:electron-start

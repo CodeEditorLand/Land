@@ -3,9 +3,9 @@
 > **Current-state note (2026-12-22):** `Cocoon` hosts the vanilla extension host
 > from `Rest`; `MainContext` calls are all `Relay` (565 methods, 0 `Upstream`)
 > and language providers register through `Mountain` gRPC (with `-32601`
-> `Passthrough` fallback); `Water`'s 403-row FeatureSurface is 28 Native / 374
-> Passthrough in the current generated `Surfaces.rs`. Details below are
-> historical where they disagree.
+> `Passthrough` fallback). `Water`'s FeatureSurface map/dictionary has 403
+> rows; the current generated `Surfaces.rs` has 402 rows (28 Native / 374
+> Passthrough). Details below are historical where they disagree.
 
 **Goal:**
 

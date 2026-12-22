@@ -16,7 +16,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
 >   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
 >   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 127 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 149 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain `Configuration/Generated` and the Wind
 >   `SurfaceTable`.
@@ -38,7 +38,7 @@ sourcing behavior, and consumer mapping.
 `Land` uses a multi-file `.env` system rather than a single monolithic
 environment file. The system is designed around tier-gating: environment
 variables control which implementation variants (tiers) are compiled into
-`Mountain` and activated at runtime by `Cocoon`, `Wind`, `Sky`, and `Output`.
+`Mountain` and activated at runtime by `Cocoon`, `Wind`, `Sky`, and `Rest`.
 
 ### Naming Convention ⚙️
 

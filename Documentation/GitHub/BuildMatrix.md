@@ -16,7 +16,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
 >   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
 >   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 127 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 149 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain `Configuration/Generated` and the Wind
 >   `SurfaceTable`.
@@ -74,7 +74,6 @@ runtime behavior at compile time:
 | `Cocoon`   | `TypeScript`     | `ESBuild`               | `define` substitution in `Bootstrap`                                       |
 | `Wind`     | `TypeScript`     | `Vite`                  | `import.meta.env` resolution                                               |
 | `Sky`      | `TypeScript`     | `Astro` + `Vite`        | Runtime `__LandTiers` injection                                            |
-| `Output`   | `TypeScript`     | `ESBuild`               | `define` substitution                                                      |
 | `Worker`   | `TypeScript`     | `ESBuild`               | `define` substitution                                                      |
 
 ### Environment Variable Propagation 📊
@@ -147,7 +146,7 @@ Tier flags that gate how Elements communicate with each other.
 | Variable                  | Default      | Description                                                                                                                                                                                                                                                 |
 | :------------------------ | :----------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `TierHTTPProxy`           | `HandRolled` |                                                                                                                                                                                                                                                             |
-| `TierIPC`                 | `Mountain`   | IPC routing tier for `Wind` and `Output` `TauriMainProcessService`. `Mountain` = all calls to native backend; `NodeDeferred` = `Mountain` first, `Cocoon` fallback on miss; `Node` = all calls to `Cocoon` `Node.js`. Runtime switch - no rebuild required. |
+| `TierIPC`                 | `Mountain`   | IPC routing tier for `Wind` `TauriMainProcessService`. `Mountain` = all calls to native backend; `NodeDeferred` = `Mountain` first, `Cocoon` fallback on miss; `Node` = all calls to `Cocoon` `Node.js`. Runtime switch - no rebuild required. |
 | `TierLogger`              | `Standard`   |                                                                                                                                                                                                                                                             |
 | `TierRemoteProcedureCall` | `gRPC`       | Transport + communication                                                                                                                                                                                                                                   |
 | `TierSchemeAssets`        | `FileSystem` |                                                                                                                                                                                                                                                             |
@@ -331,7 +330,6 @@ Which `.env.Land*` file each variable originates from:
 | `Maintain` | `ProductQuality`, `ProductVersion`           | Build orchestration uses quality/version                                                          |
 | `Mist`     | `NetworkMountainPort`                        | `DNS` server binds to configured port                                                             |
 | `Mountain` | All `Tier*` flags                            | Gates feature implementations via `Cargo` features                                                |
-| `Output`   | `TierSchemeAssets`, `TierIPC`                | Determines asset bundling strategy; `TierIPC` selects IPC routing in `TauriMainProcessService`    |
 | `Rest`     | None directly                                | Compiler is always active                                                                         |
 | `SideCar`  | `Require` (`Node.js` version)                | Downloads correct `Node.js` binary                                                                |
 | `Sky`      | `Pack`, `Boot`, `ProductQuality`             | Selects workbench variant at build time                                                           |

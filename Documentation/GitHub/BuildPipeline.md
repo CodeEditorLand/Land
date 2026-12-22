@@ -16,7 +16,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
 >   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
 >   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 127 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 149 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain `Configuration/Generated` and the Wind
 >   `SurfaceTable`.
@@ -53,7 +53,7 @@ static asset compilation across 15+ component workspaces.
 6. [Rust Build Process](#rust-build-process)
 7. [TypeScript Build Process](#typescript-build-process)
 8. [Artifact Layout](#artifact-layout)
-9. [Output Transform Pipeline](#output-transform-pipeline)
+9. [Rest Transform Pipeline](#rest-transform-pipeline)
 10. [Worker Build Process](#worker-build-process)
 11. [SideCar Binary Management](#sidecar-binary-management)
 12. [Related Documentation](#related-documentation)
@@ -434,7 +434,7 @@ The `package.json` scripts coordinate the `TypeScript` build:
 | `Run`            | `turbo run Run --framework-inference=false`            |
 | `prepublishOnly` | `turbo run prepublishOnly --framework-inference=false` |
 
-### ESBuild Compilation (Cocoon, Output, Worker) 📦
+### ESBuild Compilation (Cocoon, Worker) 📦
 
 `Cocoon` and `Worker` compile through `ESBuild` with:
 
@@ -464,7 +464,7 @@ graph TB
     Root[Land/] --> Element[Element/]
     Element --> Mountain[Mountain/Target/]
     Element --> Cocoon[Cocoon/Compiled/]
-    Element --> Output[Output/Target/]
+    Element --> Rest[Rest/Target/Microsoft/VSCode/]
     Element --> Sky[Sky/Target/]
     Element --> Wind[Wind/Target/]
     Mountain --> Level[debug or release/]
@@ -486,7 +486,7 @@ Complete artifact path map:
 | `Air`      | `Element/Air/Target/`                                      | `Air` build output               |
 | `Cocoon`   | `Element/Cocoon/Compiled/cocoon-bootstrap.js`              | Extension host bundle            |
 | `Cocoon`   | `Element/Cocoon/Compiled/bundles/`                         | Extension bundles                |
-| `Output`   | `Element/Output/Target/@codeeditorland/output/`            | Platform package                 |
+| `Rest`     | `Element/Rest/Target/Microsoft/VSCode/`                    | Compiled VS Code tree            |
 | `Sky`      | `Element/Sky/Target/Static/Bundled/Electron/`              | Bundled workbench for `Electron` |
 | `Sky`      | `Element/Sky/Target/Static/Bundled/Browser/`               | Bundled workbench for `Browser`  |
 | `Sky`      | `Element/Sky/Target/Static/Application/`                   | Workbench assets                 |
@@ -505,7 +505,7 @@ Notable artifacts:
 
 ---
 
-## Output Transform Pipeline 🔧
+## Rest Transform Pipeline 🔧
 
 `Rest` is the only path. `Output`'s `Source/prepublishOnly.sh` is a driver:
 

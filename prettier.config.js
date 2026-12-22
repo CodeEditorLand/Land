@@ -1,5 +1,4 @@
 /** @type {import('prettier').Config} */
-import * as prettierPluginOxc from "@prettier/plugin-oxc";
 
 export default {
 
@@ -172,7 +171,7 @@ export default {
 
 	// Indent script and style tags in Vue files.
 	plugins: [
-		prettierPluginOxc,
+		"@prettier/plugin-oxc",
 
 		"@ianvs/prettier-plugin-sort-imports",
 

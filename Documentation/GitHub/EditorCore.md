@@ -16,7 +16,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
 >   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
 >   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 127 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 149 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain `Configuration/Generated` and the Wind
 >   `SurfaceTable`.
@@ -154,10 +154,10 @@ window.dispatchEvent(new Event("land-preload-ready"));
 the workbench resolves at startup, standing in for VS Code's Electron-backed
 services with ones that call `Mountain` across the `Tauri` boundary.
 
-`Wind` provides ~45 `Effect-TS` services (spanning 59 directories under
-`Effect/`, including a `Generated/` layer of upstream VS Code service wrappers)
-that replace the VS Code workbench service implementations. Each service follows
-a consistent module structure:
+Historically `Wind` provided ~45 `Effect-TS` services (spanning 59 directories
+under `Effect/`, including a `Generated/` layer of upstream VS Code service
+wrappers) that replaced the VS Code workbench service implementations. Each
+service followed a consistent module structure:
 
 **`Wind service module layout`**
 
@@ -184,14 +184,15 @@ Wind/Source/Effect/<Service>/
 > The `Effect-TS` layout above is the design this chapter documents; the tracked
 > tree has since moved on. Commit `96704967` (2026-06-13) migrated the transport
 > code out of `Source/Effect/` and removed the `effect` dependency from Wind's
-> `package.json`. On `Current`, the live transport code sits in
-> [`Wind/Source/Service/`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Service),
-> while
-> [`Wind/Source/Effect/`](https://github.com/CodeEditorLand/Wind/tree/Current/Source)
-> still holds the `Workbench*` service domains. The `Generated/` and
-> `Effect/Layers/` directories named above are absent on `Current`; the
-> surviving entry point is
-> [`Wind/Source/Function/Install.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Function/Install.ts).
+> `package.json`. On `Current` there is no `Source/Effect/` tree. Wind is the
+> `Electron` → `Tauri` compatibility layer: `Source/Preload.ts` installs
+> `window.vscode`, `Source/Service/TauriMainProcessService.ts` implements
+> `IMainProcessService`/`IChannel` over `MountainIPCInvoke` (with
+> `ChannelEventBridge`, tier routing and `cocoon:request`), `Source/Shim/*`
+> holds the optional `TierShim`-gated interceptors, `Source/IPC/*` holds the
+> generated channel/event tables, and `Source/Configuration/{Route,RouteCatalog}.ts`
+> owns the route manifest. The install entry is
+> `Source/Function/Install/Function/Install.ts`.
 
 ### Service Catalog 🧩
 

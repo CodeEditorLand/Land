@@ -127,7 +127,7 @@ complementing these workflows. A comprehensive master index is available at
 | [Architecture](Architecture.md)                     | System architecture, process model, IPC architecture, service layer design                                |
 | [BuildPipeline](BuildPipeline.md)                   | Build stages, env propagation, profile system, artifact layout                                            |
 | [EditorCore](EditorCore.md)                         | Workbench adaptation, `Wind` service layer, command dispatch, workbench variants                          |
-| [Polyfills](Polyfills.md)                           | Preload shim, `SkyBridge`, `Cocoon` prelude, `Output` transforms, `Worker` service worker                 |
+| [Polyfills](Polyfills.md)                           | Preload shim, `SkyBridge`, `Cocoon` prelude, `Rest` transforms, `Worker` service worker                    |
 | [RustInfrastructure](RustInfrastructure.md)         | `Common` traits, `Echo` scheduler, `Mountain`, `Mist` DNS, `Air` daemon, `Rest` OXC, `Vine` gRPC protocol |
 | [InterComponentProtocol](InterComponentProtocol.md) | Tauri IPC, `Vine` gRPC, `Spine` protocol, connection lifecycle, health monitoring                         |
 
@@ -152,7 +152,7 @@ component-specific implementation details.
 | `Maintain` | Rust       | Build system and CI/CD toolkit | [Architecture](https://github.com/CodeEditorLand/Maintain/tree/Current/Documentation/GitHub/Architecture.md) |
 | `Mist`     | Rust       | DNS isolation server           | [Architecture](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/Architecture.md)     |
 | `Mountain` | Rust       | Native backend (Tauri)         | [Architecture](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) |
-| `Output`   | TypeScript | Build artifact management      | [Architecture](https://github.com/CodeEditorLand/Output/tree/Current/Documentation/GitHub/Architecture.md)   |
+| `Output`   | Shell      | Build driver (`Rest Server`)   | [Architecture](https://github.com/CodeEditorLand/Output/tree/Current/Documentation/GitHub/Architecture.md)   |
 | `Rest`     | Rust       | OXC TypeScript compiler        | [Architecture](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/Architecture.md)     |
 | `SideCar`  | Rust       | Vendored runtime manager       | [Architecture](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)  |
 | `Sky`      | TypeScript | UI component layer             | [Architecture](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md)      |

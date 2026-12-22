@@ -293,9 +293,13 @@ sequenceDiagram
 3. **`gRPC` (bidirectional streaming):** `Mountain` and `Cocoon` communicate via
    protocol buffers over `gRPC`. The service contracts are defined in
    `Vine.proto`.
-    - Used for: extension host initialization, command execution, language
-      feature requests (hover, completion, definition), webview panel
-      communication
+    - Used for: `MainContext` `Relay` calls
+      (`Vine.CocoonService/ProcessMountainRequest`), reverse calls
+      (`ProcessCocoonRequest`), command execution, language feature requests
+      (hover, completion, definition), webview panel communication.
+    - Extension-host startup itself is a socket handshake (`Ready` →
+      `Initialized` → `RPC`): Mountain writes `CocoonInitData.json` and passes
+      it as `LAND_INIT_DATA_FILE`; it is not an `Initialize` gRPC call.
 
 **`Wind/Source/IPC/Channel.ts`**
 
@@ -447,34 +451,42 @@ Set cycle guard to prevent circular-dependency deadlocks.
 > Each stage reports by name, so a startup failure log points at the exact stage
 > that aborted.
 
-### The vscode API Shim: Two-Track Dispatch 🔀
+### Extension-Host Boundary: Relay and Reverse 🔀
 
-The `vscode` API shim in
-[Cocoon/Source/Services/Handler/VSCodeAPI/](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Handler/VSCodeAPI)
-uses a two-track dispatch model:
+`Cocoon` no longer ships a `vscode` API shim or a per-call tier router. The
+vanilla extension host from `Rest` runs in-process; every `MainContext` method is
+classified by the Water-generated table as `Relay` (565 methods, 0 `Upstream`;
+six authored `Native` bootstrap replies). A `Relay` call is forwarded by
+`Cocoon/Source/Protocol/Relay.ts` to `Mountain`'s
+`Vine.CocoonService/ProcessMountainRequest` using the shape-aware
+`RelayMethod` / `RelayParameters` normalization. A Mountain
+`-32601`/`Unimplemented`/`Method ... not found` reply is recorded as
+`Passthrough` and resolves `undefined`; any other failure records
+`Relay:Failed` and propagates.
 
-- **Track A - Stock Node:** Loads unmodified VS Code `extHost*.ts` sources. The
-  `ExtHostContext`/`MainContext` RPC glue is provided by `Cocoon`'s shim
-  alongside stock extension host code. Maximizes compatibility.
-- **Track B - Rust Native:** For I/O-heavy APIs, `Cocoon`'s `vscode` shim sends
-  `gRPC` requests to `Mountain` which performs the operation natively
-  (filesystem, process, terminal, search, git). Faster than bouncing through
-  `Node.js`.
-
-The per-call tier router in the same `VSCodeAPI/` directory selects the track at
-runtime.
+Calls in the other direction (Sky/Mountain -> ext host) go through the
+`cocoon:notify` / `cocoon:request` IPC bridges and
+`Cocoon/Source/Protocol/Reverse.ts`, which maps `webview.*`, `progress.cancel`,
+`configuration.changed`, `configuration.change`, `$deltaWorkSpaceFolders`,
+`$activateByEvent` and `$deltaExtensions` onto the hosted ext-host proxies.
+`Mountain` dispatches both IPC bridges in
+`Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`.
 
 **`Vine/Proto/Vine.proto`**
 
 ```proto
-rpc RegisterHoverProvider(RegisterProviderRequest) returns (Empty);
-rpc ProvideHover(ProvideHoverRequest) returns (ProvideHoverResponse);
+rpc ProcessMountainRequest(GenericRequest) returns (GenericResponse);
+rpc ProcessCocoonRequest(GenericRequest) returns (GenericResponse);
 ```
 
 > [!NOTE]
 >
-> Track B language features register once, then serve each request over the same
-> contract.
+> `Mountain`'s `GenericRequest` dispatcher routes explicit method names first
+> and falls back to `Track` (`Passthrough`) for methods claimed by
+> `EffectClaims`; unclaimed methods answer `-32601` ("Method '<method>' not
+> found"). Handler atoms read parameters through `GenericRequest/Parameters.rs`,
+> which accepts both the object shape and the MainThread positional-array shape
+> (`Cocoon`'s `RelayParameters` normalizes the common methods to objects).
 
 ---
 
