@@ -657,7 +657,7 @@ const Allowlisted:&[(&str, &str)] = &[
 	),
 	// `State` declares `Failed => "failed"`; the hand-written `Outcome::Parse`
 	// arm maps the same lowercase literal for a different enum.
-	("Substrate/Connective/Source/Activation.rs", "failed"),
+	("Substrate/Operational/Source/Activation.rs", "failed"),
 ];
 
 #[test]

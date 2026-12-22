@@ -355,11 +355,15 @@ the manifest.
     }
   ],
   "runtime": {
-    "vscodeFileRoot": "/RestBundle/electron/",
+    "vscodeFileRoot": "/Static/Application/",
     "workerBase": "/Worker.js",
-    "nls": "/RestBundle/electron/vs/nls.js",
-    "product": "/RestBundle/electron/product.json"
+    "nls": "/Static/Application/vs/nls.js",
+    "product": "/Static/Application/product.json"
   },
+  "runtimeAssets": [
+    { "path": "/Static/Application/vs/nls.js", "kind": "nls" },
+    { "path": "/Static/Application/product.json", "kind": "product" }
+  ],
   "inputs": {
     "sourceDigest": "...",
     "cacheKey": "...",
@@ -379,9 +383,12 @@ Rules:
   `chunk`, `css`, `worker`, `wasm`, `nls`, `product`, `asset`, `sourcemap`.
 - `sha256` is lowercase hex of the file bytes.
 - `buildId` and `inputs.cacheKey` are deterministic for identical inputs.
-- `runtime.vscodeFileRoot` MUST be a path under `base` (or an explicitly
-  declared runtime-asset root); it MUST NOT point at the unbundled
-  `/Static/Application/` tree in bundled mode.
+- `runtime.vscodeFileRoot` is the declared root for runtime-only assets. In the
+  current integration it is `/Static/Application/` (nls, product, extensions,
+  node_modules, and any runtime dynamic assets); the JS entry/chunks live under
+  `base`. Every runtime URL that can be requested MUST be listed in
+  `runtimeAssets`; an undeclared `/Static/Application/vs/**` module import is a
+  validation failure.
 - `shims` and `overlays` MUST be copied from the resolved plan row; Sky MUST
   reject a manifest whose `overlays` are not known.
 - The manifest is immutable after publish.
