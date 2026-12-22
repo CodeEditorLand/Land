@@ -95,3 +95,10 @@ rustflags = [
 	"-C",
 	"link-arg=dynamic_lookup"
 ]
+
+# Windows: rustc resolves a bare `link.exe` from PATH, and Git Bash puts Git's
+# `/usr/bin/link.exe` (the MSYS hard-link utility, not a linker) ahead of
+# MSVC's `link.exe`. Name `rust-lld` instead: rustc finds it in the toolchain
+# sysroot, so it never depends on PATH order or which VS toolchain is active.
+[target.x86_64-pc-windows-msvc]
+linker = "rust-lld"
