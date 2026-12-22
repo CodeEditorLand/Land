@@ -105,9 +105,10 @@ Element/Wind/Source/Effect/*/Implementation/*Generated.ts
 # ---------------------------------------------------------------------------
 # Each Element package writes compiled .js under Element/<Name>/Configuration/
 # (Route.js, ESBuild/*.js, ...) and generated tsconfig under
-# tsconfig/Target/. The authored Configuration/Source/ tree is real source and
-# stays formatted.
-Element/*/Configuration/*.js
+# tsconfig/Target/. The Configuration/*.js emitter formats and provenance-stamps
+# its output, so the generated-file fence skips it; the maps and the remaining
+# build output stay excluded here. The authored Configuration/Source/ tree is
+# real source and stays formatted.
 Element/*/Configuration/*.js.map
 Element/*/Configuration/ESBuild/**
 Element/*/Configuration/tsconfig/**

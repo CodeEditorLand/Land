@@ -1,0 +1,31 @@
+# Style - canonical TypeScript source formatting rules shared by dum Format
+# and the emitters that produce generated files.
+
+[package]
+authors.workspace = true
+description = "Style 🎨 - Canonical TypeScript formatting rules shared by dum Format and emitters."
+edition.workspace = true
+license.workspace = true
+name = "Style"
+publish.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+version.workspace = true
+
+[lints]
+workspace = true
+
+[lib]
+name = "Style"
+path = "Source/Library.rs"
+
+[dependencies]
+# --- Workspace crates ---
+Hosted = { workspace = true }
+
+# --- External crates ---
+oxc_allocator = { workspace = true }
+oxc_ast = { workspace = true }
+oxc_ast_visit = { workspace = true }
+oxc_parser = { workspace = true }
+oxc_span = { workspace = true }

@@ -44,6 +44,7 @@ members = [
 	"Substrate/Reactive",
 	"Substrate/Spatial",
 	"Substrate/Store",
+	"Substrate/Style",
 	"Substrate/Syntactic",
 	"Substrate/Tabular",
 
@@ -156,6 +157,7 @@ Rail = { path = "Substrate/Rail" }
 Reactive = { path = "Substrate/Reactive" }
 Spatial = { path = "Substrate/Spatial" }
 Store = { package = "Store", path = "Substrate/Store" }
+Style = { path = "Substrate/Style" }
 Syntactic = { path = "Substrate/Syntactic" }
 Tabular = { path = "Substrate/Tabular" }
 
