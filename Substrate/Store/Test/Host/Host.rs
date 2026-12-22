@@ -3,10 +3,10 @@
 //! ## Contract
 //!
 //! - `Host::Defaults()` MUST declare five adapters, including disk `Tauri`
-//!   (`FrontendDist = "../Sky/Target"`: the localhost plugin serves the
-//!   embedded asset map), `Tauri-Embed` (`FrontendDist = "../Sky/Target"`) and
-//!   `Tauri-Server` (a URL `FrontendDist`: the window loads the node server, so
-//!   no frontend is embedded).
+//!   (`FrontendDist = "Target/frontend"`: the localhost plugin serves the
+//!   embedded asset map), `Tauri-Embed` (`FrontendDist = "Target/frontend"`)
+//!   and `Tauri-Server` (a URL `FrontendDist`: the window loads the node
+//!   server, so no frontend is embedded).
 //! - `HostEntry::Defaults()` MUST give every host at least one entry using mode
 //!   `Disk` or `Embed`, and its disk/embedded maps MUST place the pinned
 //!   resource keys.
@@ -88,14 +88,14 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 
 	assert!(
 		Hosts.iter().any(|Each| {
-			Each.ID == "Tauri" && Each.FrontendDist == "../Sky/Target"
+			Each.ID == "Tauri" && Each.FrontendDist == "Target/frontend"
 		}),
 		"the disk Tauri host embeds the frontend for the localhost plugin"
 	);
 
 	assert!(
 		Hosts.iter().any(|Each| {
-			Each.ID == "Tauri-Embed" && Each.FrontendDist == "../Sky/Target"
+			Each.ID == "Tauri-Embed" && Each.FrontendDist == "Target/frontend"
 		}),
 		"the embedded Tauri host names its frontend directory"
 	);
@@ -302,8 +302,8 @@ fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 
 	assert_eq!(
 		Embed.len(),
-		7,
-		"the embedded Tauri map places seven resources on disk"
+		8,
+		"the embedded Tauri map places eight resources on disk"
 	);
 
 	assert!(
