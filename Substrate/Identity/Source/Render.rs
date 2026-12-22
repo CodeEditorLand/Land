@@ -43,6 +43,7 @@ pub fn Fn(
 
 	Build:&super::Digest::Type,
 ) -> String {
+
 	let Key = Short(Build);
 
 	match Projection {
@@ -55,7 +56,9 @@ pub fn Fn(
 		Projection::Enum::JSON => {
 			format!(
 				"{{\"Identity\":{},\"Build\":\"{}\"}}",
+
 				super::Canonical::Fn(super::Profile::Enum::Declared, Identity),
+
 				Build.Text()
 			)
 		},
@@ -63,12 +66,19 @@ pub fn Fn(
 		Projection::Enum::Qualified(Each) => {
 			format!(
 				"{}/{}/{}/{}/{}/{}/{}/{Key}",
+
 				Identity.Product,
+
 				Each.Form,
+
 				Each.Edition,
+
 				Each.Evaluation,
+
 				Identity.Version,
+
 				Each.Target,
+
 				Each.ArtifactRole
 			)
 		},
@@ -76,12 +86,19 @@ pub fn Fn(
 		Projection::Enum::Filesystem(Each) => {
 			format!(
 				"{}-{}-{}-{}-{}-{}-{}-{Key}",
+
 				Identity.Product,
+
 				Each.Form,
+
 				Each.Edition,
+
 				Each.Evaluation,
+
 				Identity.Version,
+
 				Each.Target,
+
 				Each.ArtifactRole
 			)
 		},
@@ -90,6 +107,7 @@ pub fn Fn(
 
 /// The display width of a build key, or the key itself when it is shorter.
 fn Short(Build:&super::Digest::Type) -> &str {
+
 	let Text = Build.Text();
 
 	match Text.len() > Width {

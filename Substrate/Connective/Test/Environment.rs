@@ -111,6 +111,7 @@ fn Prewarm_Rows_Include_Discovered_And_Named_Keys() {
 
 #[test]
 fn Emit_Tier_Features_Adds_Declared_Features_Only() {
+
 	let mut Environment_Map = bbtree::unsync::BBTreeMap::new();
 
 	Environment_Map
@@ -131,22 +132,27 @@ fn Emit_Tier_Features_Adds_Declared_Features_Only() {
 
 	Environment::Emit_Tier_Features(
 		&mut Directives,
+
 		&Environment_Map,
+
 		&Declared,
 	);
 
 	assert_eq!(
 		Directives.Cfg,
+
 		vec![(String::from("feature"), Some(String::from("Terminal")))]
 	);
 }
 
 #[test]
 fn Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion() {
+
 	let Root = Temp_Root("strict");
 
 	fs::write(
 		Root.join(".env.Land"),
+
 		"ProductNameLong=\"FIDDEE\"\n# comment\nexport Disable=false\n",
 	)
 	.expect("root env");
@@ -156,6 +162,7 @@ fn Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion() {
 
 	fs::write(
 		Root.join(".env.Land.Production"),
+
 		"ProductNameLong=\"RELEASE\"\n",
 	)
 	.expect("production root");
@@ -165,6 +172,7 @@ fn Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion() {
 
 	assert_eq!(
 		Resolved.get("ProductNameLong").map(String::as_str),
+
 		Some("FIDDEE")
 	);
 
@@ -177,6 +185,7 @@ fn Resolve_Map_Strict_Merges_Overlays_And_Refuses_Expansion() {
 			.expect("release")
 			.get("ProductNameLong")
 			.map(String::as_str),
+
 		Some("RELEASE")
 	);
 

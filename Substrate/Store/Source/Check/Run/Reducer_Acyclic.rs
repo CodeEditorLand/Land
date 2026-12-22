@@ -16,6 +16,7 @@ use super::super::{Diagnostic, One};
 
 /// The reducer graph has no cycle.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// The reducer graph must be acyclic: the cascade derives its order from

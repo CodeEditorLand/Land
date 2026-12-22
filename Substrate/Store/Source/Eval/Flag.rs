@@ -13,6 +13,7 @@ use std::path::Path;
 
 /// Evaluate a Flag key.
 pub fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
+
 	let mut Out = Hosted::Text::Builder::New();
 
 	let Row = S!(crate::Subscription::Read(Store) |> Default);

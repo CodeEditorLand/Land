@@ -17,6 +17,7 @@ use super::super::{Diagnostic, One};
 
 /// Every claim's needs are published and poll.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every claim in the store has its needs satisfied: Poll answers whether
@@ -51,10 +52,14 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					if !Readiness.Ready {
 						Out.push(One(
 							"Every_Element_Publishes_And_Polls",
+
 							&Element,
+
 							"Error",
+
 							&format!(
 								"needs not published: {}",
+
 								Readiness.Waiting.join(", ")
 							),
 						));
@@ -64,8 +69,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				Err(Why) => {
 					Out.push(One(
 						"Every_Element_Publishes_And_Polls",
+
 						&Element,
+
 						"Error",
+
 						&Why,
 					))
 				},

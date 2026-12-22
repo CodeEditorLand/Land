@@ -24,6 +24,7 @@ use crate::Poll::Need;
 /// What a junction is doing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum State {
+
 	/// A matching artefact exists and its bytes hash to the recorded digest.
 	Closed,
 
@@ -35,6 +36,7 @@ pub enum State {
 }
 
 impl State {
+
 	/// The state as the word a refusal prints.
 	pub fn Word(&self) -> &'static str {
 		match self {
@@ -51,6 +53,7 @@ impl State {
 /// state the bytes put it in.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Junction {
+
 	pub From:String,
 
 	pub Kind:String,
@@ -67,6 +70,7 @@ pub struct Junction {
 }
 
 impl Junction {
+
 	/// The need as one label: `producer/kind`, with the variant constraint
 	/// when one was stated.
 	pub fn Label(&self) -> String {
@@ -92,6 +96,7 @@ impl Junction {
 /// the store holds in total.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Board {
+
 	pub Junctions:Vec<Junction>,
 
 	pub Published:usize,
@@ -103,11 +108,13 @@ pub struct Board {
 /// the junction. A producer realizes the bytes at the address it will publish
 /// and calls `Publish`; it cannot fabricate the record.
 pub trait Producer {
+
 	fn Produce(&self, Need:Need<'_>, Store:&Path) -> Result<(), String>;
 }
 
 /// Resolve one need against the store.
 pub fn Fn(Store:&Path, Need:&Need<'_>) -> Result<Junction, String> {
+
 	// One reader for the whole crate: `Junction` decides nothing about the
 	// table's shape.
 	let Artefacts = crate::Ask::Fn(Store)?;
@@ -117,6 +124,7 @@ pub fn Fn(Store:&Path, Need:&Need<'_>) -> Result<Junction, String> {
 
 /// Resolve every need against the store, reading the artefact table once.
 pub fn All(Store:&Path, Needs:&[Need<'_>]) -> Result<Board, String> {
+
 	let Artefacts = crate::Ask::Fn(Store)?;
 
 	let Published = Artefacts.len();
@@ -136,6 +144,7 @@ pub fn Close(
 
 	Producer:&dyn Producer,
 ) -> Result<Junction, String> {
+
 	let First = Fn(Store, Need)?;
 
 	if First.State == State::Closed {
@@ -152,7 +161,9 @@ pub fn Close(
 
 	Err(format!(
 		"junction `{}` is still {} after the producer ran",
+
 		Second.Sentence(),
+
 		Second.State.Word()
 	))
 }
@@ -165,6 +176,7 @@ fn Resolve(
 
 	Need:&Need<'_>,
 ) -> Junction {
+
 	let One = |State:State,
 
 	           At:Option<String>,
@@ -211,8 +223,11 @@ fn Resolve(
 		Ok(()) => {
 			One(
 				State::Closed,
+
 				Some(Found.At.clone()),
+
 				Some(Found.Digest.clone()),
+
 				None,
 			)
 		},
@@ -220,8 +235,11 @@ fn Resolve(
 		Err(Why) => {
 			One(
 				State::Stale,
+
 				Some(Found.At.clone()),
+
 				Some(Found.Digest.clone()),
+
 				Some(Why),
 			)
 		},
@@ -234,6 +252,7 @@ fn Resolve(
 /// `Publish` wrote it relative to - so a record can be read from wherever the
 /// consumer runs.
 fn Verify(Store:&Path, One:&crate::Publish::Published) -> Result<(), String> {
+
 	let Path = Tabular::Address::Locate(Store, &One.At)?;
 
 	let Actual = crate::Publish::Digest(&Path)
@@ -244,7 +263,9 @@ fn Verify(Store:&Path, One:&crate::Publish::Published) -> Result<(), String> {
 
 		return Err(format!(
 			"digest mismatch: record {}, bytes {}",
+
 			Short(&One.Digest),
+
 			Short(&Actual)
 		));
 	}

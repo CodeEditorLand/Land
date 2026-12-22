@@ -10,6 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
+
 	if Arguments.len() < 2 {
 		super::Usage::Fn();
 	}
@@ -21,6 +22,7 @@ pub fn Fn(Arguments:&[String]) {
 			for Each in &Artefacts {
 				println!(
 					"  {:<12} {:<8} {:<44} {}",
+
 					Each.Element, Each.Kind, Each.At, Each.Digest
 				);
 			}

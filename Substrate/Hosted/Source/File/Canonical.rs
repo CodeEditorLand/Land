@@ -22,6 +22,7 @@ use std::path::{Path, PathBuf};
 
 /// Canonicalises `Path`, falling back to the path itself when it cannot.
 pub fn Fn(Path:&Path) -> PathBuf {
+
 	match std::fs::canonicalize(Path) {
 		Ok(At) => Simplified(At),
 
@@ -31,6 +32,7 @@ pub fn Fn(Path:&Path) -> PathBuf {
 
 /// Removes a Windows verbatim disk prefix when the regular form is safe.
 fn Simplified(At:PathBuf) -> PathBuf {
+
 	#[cfg(not(windows))]
 	{
 		At
@@ -50,12 +52,14 @@ fn Simplified(At:PathBuf) -> PathBuf {
 /// in the regular Windows form.
 #[cfg(windows)]
 fn Strip(At:&Path) -> Option<String> {
+
 	use std::path::{Component, Prefix};
 
 	let mut Parts = At.components();
 
 	match Parts.next() {
 		Some(Component::Prefix(Kind))
+
 			if matches!(Kind.kind(), Prefix::VerbatimDisk(..)) => {},
 
 		_ => return None,
@@ -85,6 +89,7 @@ fn Strip(At:&Path) -> Option<String> {
 /// Whether one path component keeps its meaning outside the verbatim form.
 #[cfg(windows)]
 fn Valid(Name:&std::ffi::OsStr) -> bool {
+
 	if Name.len() > 255 && Wide(Name) > 255 {
 		return false;
 	}
@@ -114,13 +119,17 @@ fn Valid(Name:&std::ffi::OsStr) -> bool {
 /// Whether a component stem is a reserved DOS device name.
 #[cfg(windows)]
 fn Reserved(Name:&std::ffi::OsStr) -> bool {
+
 	const Names:[&str; 22] = [
 		"AUX", "NUL", "PRN", "CON", "COM1", "COM2", "COM3", "COM4", "COM5", "COM6",
+
 		"COM7", "COM8", "COM9", "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6",
+
 		"LPT7", "LPT8", "LPT9",
 	];
 
 	let Some(Stem) = Path::new(Name).file_stem().and_then(|Each| Each.to_str())
+
 	else {
 		return false;
 	};
@@ -134,6 +143,7 @@ fn Reserved(Name:&std::ffi::OsStr) -> bool {
 /// A Windows `OsStr` length in UTF-16 code units.
 #[cfg(windows)]
 fn Wide(Text:&std::ffi::OsStr) -> usize {
+
 	use std::os::windows::ffi::OsStrExt;
 
 	Text.encode_wide().count()

@@ -11,6 +11,7 @@
 
 /// A predicate over one value.
 pub trait Predicate {
+
 	/// Whether the value matches.
 	fn Matches(&self, Value:&str) -> bool;
 }
@@ -19,6 +20,7 @@ pub trait Predicate {
 pub struct Equals(pub String);
 
 impl Predicate for Equals {
+
 	fn Matches(&self, Value:&str) -> bool { Value == self.0 }
 }
 
@@ -26,6 +28,7 @@ impl Predicate for Equals {
 pub struct Contains(pub String);
 
 impl Predicate for Contains {
+
 	fn Matches(&self, Value:&str) -> bool { Value.contains(&self.0) }
 }
 
@@ -33,6 +36,7 @@ impl Predicate for Contains {
 pub struct Prefix(pub String);
 
 impl Predicate for Prefix {
+
 	fn Matches(&self, Value:&str) -> bool { Value.starts_with(&self.0) }
 }
 
@@ -40,6 +44,7 @@ impl Predicate for Prefix {
 pub struct Suffix(pub String);
 
 impl Predicate for Suffix {
+
 	fn Matches(&self, Value:&str) -> bool { Value.ends_with(&self.0) }
 }
 
@@ -47,6 +52,7 @@ impl Predicate for Suffix {
 pub struct All(pub Vec<Box<dyn Predicate>>);
 
 impl Predicate for All {
+
 	fn Matches(&self, Value:&str) -> bool {
 		self.0.iter().all(|Each| Each.Matches(Value))
 	}
@@ -56,6 +62,7 @@ impl Predicate for All {
 pub struct Any(pub Vec<Box<dyn Predicate>>);
 
 impl Predicate for Any {
+
 	fn Matches(&self, Value:&str) -> bool {
 		self.0.iter().any(|Each| Each.Matches(Value))
 	}
@@ -65,5 +72,6 @@ impl Predicate for Any {
 pub struct Not(pub Box<dyn Predicate>);
 
 impl Predicate for Not {
+
 	fn Matches(&self, Value:&str) -> bool { !self.0.Matches(Value) }
 }

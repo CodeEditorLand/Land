@@ -16,6 +16,7 @@ use serde_json::Value;
 
 /// The string `candidate`, `surface` and `tile` fields of a row.
 pub fn Fn<'a>(Row:&'a Value) -> impl Iterator<Item = &'a str> + 'a {
+
 	["candidate", "surface", "tile"]
 		.into_iter()
 		.filter_map(move |Key| super::Field::Fn(Row, Key))

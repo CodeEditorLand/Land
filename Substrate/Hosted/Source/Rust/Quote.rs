@@ -12,5 +12,6 @@
 
 /// Renders one Rust string literal, escaped.
 pub fn Fn(Value:&str) -> String {
+
 	format!("\"{}\"", crate::Escape::Rust::Fn(Value))
 }

@@ -15,6 +15,7 @@ use super::super::{Diagnostic, One};
 
 /// Mine turns name candidates that exist.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// A mine turn's written candidates must exist: the recorded round is
@@ -30,8 +31,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Candidates.iter().any(|Each| Each.ID == *Wrote) {
 				Out.push(One(
 					"Mining_Replay",
+
 					&format!("{}#{}", Turn.Session, Turn.Seq),
+
 					"Error",
+
 					&format!("mine turn wrote absent candidate `{Wrote}`"),
 				));
 			}

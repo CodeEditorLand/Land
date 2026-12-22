@@ -12,5 +12,6 @@
 
 /// Renders a string as a JSON/TypeScript string literal.
 pub fn Fn(Value:&str) -> String {
+
 	serde_json::to_string(Value).unwrap_or_else(|_| "\"\"".to_string())
 }

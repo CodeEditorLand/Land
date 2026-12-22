@@ -96,6 +96,7 @@ macro_rules! Rows {
 }
 
 fn Defaults_Decl() -> Vec<Type> {
+
 	Rows! {
 		("Tree::Derive", "Store", "Reduce", &["Service", "Channel", "Proxy", "Schema", "Command", "Condition", "Event", "StateFamily", "Keybinding", "ExtensionPoint", "Menu"], &["Tree"]),
 
@@ -152,6 +153,7 @@ fn Defaults_Decl() -> Vec<Type> {
 /// The reducers registered with one lifecycle (`Init`, `Connected`,
 /// `Disconnected`, `Upgrade`).
 pub fn With_Lifecycle(Store:&Path, Which:&str) -> Result<Vec<Type>, String> {
+
 	Ok(Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Lifecycle == Which)
@@ -166,6 +168,7 @@ pub fn Run_In_Context(
 
 	Context:&Operational::Context::Type,
 ) -> Result<String, String> {
+
 	Operational::Context::With(Context.clone(), || Run(Store, ID))
 }
 
@@ -177,6 +180,7 @@ pub fn Run_Lifecycle(
 
 	Which:&str,
 ) -> Result<Vec<(String, String)>, String> {
+
 	Run_Lifecycle_With(Store, Which, "", "")
 }
 
@@ -192,6 +196,7 @@ pub fn Run_Lifecycle_With(
 
 	Connection:&str,
 ) -> Result<Vec<(String, String)>, String> {
+
 	let Rows = With_Lifecycle(Store, Which)?;
 
 	if Rows.is_empty() {
@@ -204,6 +209,7 @@ pub fn Run_Lifecycle_With(
 		for Each in &Rows {
 			let Outcome = Operational::Context::With(
 				Operational::Context::For_Lifecycle(Which, Owner, Connection),
+
 				|| Run(Store, &Each.ID),
 			)?;
 
@@ -222,6 +228,7 @@ thread_local! {
 
 /// The outermost reducer currently executing (empty outside any `Run`).
 pub fn Active() -> String {
+
 	S!(Running.with(|Cell| Cell.borrow().first().cloned()) |> Default)
 }
 
@@ -237,6 +244,7 @@ static Registered:OnceLock<std::sync::Mutex<Vec<(String, External)>>> =
 /// `Reducer::Run` can dispatch its reducers without this crate depending on
 /// the Element.
 pub fn Register(ID:&str, Handler:External) {
+
 	let Registry = Registered.get_or_init(|| std::sync::Mutex::new(Vec::new()));
 
 	let mut Guard = match Registry.lock() {
@@ -258,6 +266,7 @@ pub fn Register(ID:&str, Handler:External) {
 
 /// The handler registered for `ID`, when an Element registered one.
 fn External_For(ID:&str) -> Option<External> {
+
 	let Registry = Registered.get_or_init(|| std::sync::Mutex::new(Vec::new()));
 
 	let Guard = match Registry.lock() {
@@ -274,5 +283,6 @@ fn External_For(ID:&str) -> Option<External> {
 /// refused by name, naming its Element and Kind; an id the table does not know
 /// is refused too.
 pub fn Run(Store:&Path, ID:&str) -> Result<String, String> {
+
 	Run::Fn(Store, ID)
 }

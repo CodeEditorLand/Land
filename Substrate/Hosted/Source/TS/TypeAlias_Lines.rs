@@ -12,5 +12,6 @@
 
 /// Renders a multi-line union alias with one `| <Value>` line per member.
 pub fn Fn(Name:&str, Values:&[String]) -> String {
+
 	format!("type {Name} = {};", super::Union_Lines::Fn(Values))
 }

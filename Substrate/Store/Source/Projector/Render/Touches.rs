@@ -15,6 +15,7 @@ use crate::Model;
 
 /// Renders the `Touches` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+
 	let Rows = S!(crate::Rail::Read_Touches(Store) |> Default);
 
 	Ok(Model::Touches(Element, "working-tree", &Rows))

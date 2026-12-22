@@ -16,6 +16,7 @@
 /// Strips a leading fenced code block opening line and trailing closing fence,
 /// preserving one trailing newline; unfenced text is trimmed with one newline.
 pub fn Fn(Text:&str) -> String {
+
 	let Trimmed = Text.trim_start_matches('\n');
 
 	let Body = match Trimmed.strip_prefix("```") {

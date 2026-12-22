@@ -12,6 +12,7 @@
 /// Print the consumer rows of one service row key (`store consumer <store>
 /// <service>`).
 pub fn Fn(Arguments:&[String]) {
+
 	if Arguments.len() < 3 {
 		super::Usage::Fn();
 	}

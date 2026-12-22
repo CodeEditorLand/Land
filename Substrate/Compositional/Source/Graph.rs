@@ -28,6 +28,7 @@ pub type Digest = String;
 /// One node in the connective graph.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Node {
+
 	Material(String),
 
 	Provider(String),
@@ -76,31 +77,54 @@ pub enum Node {
 }
 
 impl Node {
+
 	/// The node's name, independent of its kind.
 	pub fn Name(&self) -> &str {
 		match self {
 			Node::Material(Name)
+
 			| Node::Provider(Name)
+
 			| Node::Operation(Name)
+
 			| Node::Assembly(Name)
+
 			| Node::Cell(Name)
+
 			| Node::Rail(Name)
+
 			| Node::Report(Name)
+
 			| Node::Evidence(Name)
+
 			| Node::Machine(Name)
+
 			| Node::Cue(Name)
+
 			| Node::Guard(Name)
+
 			| Node::Activation(Name)
+
 			| Node::Invocation(Name)
+
 			| Node::Receipt(Name)
+
 			| Node::Parameter(Name)
+
 			| Node::Binding(Name)
+
 			| Node::Check(Name)
+
 			| Node::Capability(Name)
+
 			| Node::Composition(Name)
+
 			| Node::Route(Name)
+
 			| Node::Manifest(Name)
+
 			| Node::Error(Name)
+
 			| Node::Telemetry(Name) => Name,
 		}
 	}
@@ -113,6 +137,7 @@ impl Node {
 		if self.Name().is_empty() {
 			return Err(format!(
 				"backplane node of kind `{}` has no name",
+
 				self.Kind()
 			));
 		}
@@ -122,6 +147,7 @@ impl Node {
 		if Name.contains(':') || Name.contains('|') {
 			return Err(format!(
 				"backplane node of kind `{}` contains a key delimiter",
+
 				self.Kind()
 			));
 		}
@@ -200,6 +226,7 @@ crate::Keyed! {
 }
 
 impl Node {
+
 	/// Parse a node from `kind:name`, the same form `Key` emits.
 	///
 	/// The name must pass `Check`: non-empty, free of `:`/`|` key delimiters
@@ -218,6 +245,7 @@ impl Node {
 /// One typed edge between two nodes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Edge {
+
 	Requires,
 
 	Provides,
@@ -300,25 +328,42 @@ crate::Keyed! {
 }
 
 impl Edge {
+
 	/// Every edge kind.
 	pub fn All() -> [Self; 17] {
 		[
 			Edge::Requires,
+
 			Edge::Provides,
+
 			Edge::Binds,
+
 			Edge::Activates,
+
 			Edge::Guards,
+
 			Edge::Protects,
+
 			Edge::Uses,
+
 			Edge::Subscribes,
+
 			Edge::Emits,
+
 			Edge::Derives,
+
 			Edge::Evidences,
+
 			Edge::Owns,
+
 			Edge::Borrows,
+
 			Edge::Selects,
+
 			Edge::Includes,
+
 			Edge::Excludes,
+
 			Edge::Reconciles,
 		]
 	}
@@ -327,6 +372,7 @@ impl Edge {
 /// One directed, typed connection.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Connection {
+
 	/// The source node.
 	pub From:Node,
 
@@ -338,6 +384,7 @@ pub struct Connection {
 }
 
 impl Connection {
+
 	/// Build one connection.
 	pub fn New(From:Node, Edge:Edge, To:Node) -> Self {
 		Self { Edge, From, To }
@@ -378,6 +425,7 @@ impl Connection {
 /// A reason the fold refused the graph.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Fold_Error {
+
 	/// A node has no name.
 	Unnamed(String),
 
@@ -392,6 +440,7 @@ pub enum Fold_Error {
 }
 
 impl Fold_Error {
+
 	/// One-line description of the fold failure.
 	pub fn Text(&self) -> String {
 		match self {
@@ -413,6 +462,7 @@ impl Fold_Error {
 }
 
 impl std::fmt::Display for Fold_Error {
+
 	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
 		Formatter.write_str(&self.Text())
 	}
@@ -433,6 +483,7 @@ pub fn Assembly_Graph(
 
 	Providers:&[(String, String)],
 ) -> Result<Connective, Fold_Error> {
+
 	let mut Nodes = vec![Node::Assembly(Assembly.to_string())];
 
 	let mut Connections = Vec::new();
@@ -442,7 +493,9 @@ pub fn Assembly_Graph(
 
 		Connections.push(Connection::New(
 			Node::Assembly(Assembly.to_string()),
+
 			Edge::Uses,
+
 			Node::Material(Each.clone()),
 		));
 	}
@@ -452,13 +505,17 @@ pub fn Assembly_Graph(
 
 		Connections.push(Connection::New(
 			Node::Assembly(Assembly.to_string()),
+
 			Edge::Uses,
+
 			Node::Provider(Provider.clone()),
 		));
 
 		Connections.push(Connection::New(
 			Node::Provider(Provider.clone()),
+
 			Edge::Provides,
+
 			Node::Material(Material.clone()),
 		));
 	}
@@ -468,7 +525,9 @@ pub fn Assembly_Graph(
 
 		Connections.push(Connection::New(
 			Node::Assembly(Assembly.to_string()),
+
 			Edge::Requires,
+
 			Node::Provider(Key.clone()),
 		));
 	}
@@ -478,7 +537,9 @@ pub fn Assembly_Graph(
 
 		Connections.push(Connection::New(
 			Node::Assembly(Assembly.to_string()),
+
 			Edge::Provides,
+
 			Node::Provider(Key.clone()),
 		));
 	}
@@ -490,6 +551,7 @@ pub fn Assembly_Graph(
 /// stable digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Connective {
+
 	/// Every node, sorted by canonical key.
 	pub Nodes:Vec<Node>,
 
@@ -501,6 +563,7 @@ pub struct Connective {
 }
 
 impl Connective {
+
 	/// Build and fold a graph. Order of inputs does not change the output.
 	pub fn Fold(
 		Nodes:Vec<Node>,
@@ -650,6 +713,7 @@ impl Connective {
 
 				if !matches!(
 					Each.Edge,
+
 					Edge::Requires
 						| Edge::Uses
 						| Edge::Includes
@@ -711,6 +775,7 @@ impl Connective {
 
 				Eliminated
 			},
+
 			Connections,
 		)
 	}
@@ -727,6 +792,7 @@ impl Connective {
 			if !self.Has(&Each.From) {
 				return Err(format!(
 					"connection from `{}` starts at a missing node",
+
 					Each.From.Key()
 				));
 			}
@@ -734,6 +800,7 @@ impl Connective {
 			if !self.Has(&Each.To) {
 				return Err(format!(
 					"connection to `{}` ends at a missing node",
+
 					Each.To.Key()
 				));
 			}
@@ -746,6 +813,7 @@ impl Connective {
 /// One port on a cell.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Port {
+
 	/// The port name.
 	pub Name:String,
 
@@ -757,6 +825,7 @@ pub struct Port {
 }
 
 impl Port {
+
 	/// Build a typed port.
 	pub fn New(Name:&str, Direction:Port_Direction, Kind:Port_Kind) -> Self {
 		Self { Direction, Kind, Name:Name.to_string() }
@@ -771,6 +840,7 @@ impl Port {
 		if !Evidential::Single_Line(&self.Name) {
 			return Err(format!(
 				"cell port `{}` contains a tab, newline or carriage return",
+
 				self.Name
 			));
 		}
@@ -782,8 +852,11 @@ impl Port {
 	pub fn Text(&self) -> String {
 		format!(
 			"port\t{}\t{}\t{}",
+
 			self.Name,
+
 			self.Direction.Name(),
+
 			self.Kind.Name()
 		)
 	}
@@ -796,7 +869,9 @@ impl Port {
 			["port", Name, Direction, Kind] => {
 				let Out = Self::New(
 					Name,
+
 					Port_Direction::Parse(Direction)?,
+
 					Port_Kind::Parse(Kind)?,
 				);
 
@@ -813,6 +888,7 @@ impl Port {
 /// The direction of a cell port.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Port_Direction {
+
 	In,
 
 	Out,
@@ -838,6 +914,7 @@ crate::Keyed! {
 }
 
 impl Port_Direction {
+
 	/// Every direction.
 	pub fn All() -> [Self; 3] {
 		[Port_Direction::In, Port_Direction::Out, Port_Direction::InOut]
@@ -847,6 +924,7 @@ impl Port_Direction {
 /// What a cell port carries.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub enum Port_Kind {
+
 	Fact,
 
 	Token,
@@ -888,15 +966,22 @@ crate::Keyed! {
 }
 
 impl Port_Kind {
+
 	/// Every kind.
 	pub fn All() -> [Self; 7] {
 		[
 			Port_Kind::Fact,
+
 			Port_Kind::Token,
+
 			Port_Kind::Env,
+
 			Port_Kind::Path,
+
 			Port_Kind::Attribute,
+
 			Port_Kind::Error,
+
 			Port_Kind::Telemetry,
 		]
 	}
@@ -905,6 +990,7 @@ impl Port_Kind {
 /// One attribute on a cell.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Attribute {
+
 	/// The attribute name.
 	pub Name:String,
 
@@ -913,6 +999,7 @@ pub struct Attribute {
 }
 
 impl Attribute {
+
 	/// Build one attribute.
 	pub fn New(Name:&str, Value:&str) -> Self {
 		Self { Name:Name.to_string(), Value:Value.to_string() }
@@ -925,7 +1012,9 @@ impl Attribute {
 		}
 
 		if !Evidential::Single_Line(&self.Name)
+
 			|| !Evidential::Single_Line(&self.Value)
+
 		{
 			return Err(format!(
 				"cell attribute `{}` contains a tab, newline or carriage \
@@ -963,6 +1052,7 @@ impl Attribute {
 /// The FPGA-like unit: identity, ports, attributes, body and emitted bitstream.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Cell {
+
 	/// Stable identity (usually an ARRT path or a manifest name).
 	pub ID:String,
 
@@ -980,6 +1070,7 @@ pub struct Cell {
 }
 
 impl Cell {
+
 	/// Build an empty cell with only an identity.
 	pub fn Empty(ID:&str) -> Self {
 		Self {
@@ -1050,7 +1141,9 @@ impl Cell {
 		}
 
 		if !Evidential::Single_Line(&self.Body)
+
 			|| !Evidential::Single_Line(&self.Bitstream)
+
 		{
 			return Err(format!(
 				"cell `{}` body or bitstream contains a tab, newline or \
@@ -1067,6 +1160,7 @@ impl Cell {
 			if !Ports.insert(Port.Name.as_str()) {
 				return Err(format!(
 					"cell `{}` repeats port `{}`",
+
 					self.ID, Port.Name
 				));
 			}
@@ -1080,6 +1174,7 @@ impl Cell {
 			if !Attributes.insert(Attribute.Name.as_str()) {
 				return Err(format!(
 					"cell `{}` repeats attribute `{}`",
+
 					self.ID, Attribute.Name
 				));
 			}
@@ -1097,8 +1192,11 @@ impl Cell {
 		for Port in &self.Ports {
 			Text.Line(&format!(
 				"port	{}	{}	{}",
+
 				Port.Name,
+
 				Port.Direction.Name(),
+
 				Port.Kind.Name()
 			));
 		}
@@ -1135,7 +1233,9 @@ impl Cell {
 				["port", Name, Direction, Kind] => {
 					Ports.push(Port::New(
 						Name,
+
 						Port_Direction::Parse(Direction)?,
+
 						Port_Kind::Parse(Kind)?,
 					));
 				},
@@ -1176,6 +1276,7 @@ impl Cell {
 
 /// Canonical text for a sorted graph.
 fn Canonical(Nodes:&[Node], Connections:&[Connection]) -> String {
+
 	let mut Text = Hosted::Text::Builder::New();
 
 	for Node in Nodes {
@@ -1194,6 +1295,7 @@ pub fn Digest_Of(Text:&str) -> Digest { Kernel::Identity::Digest_Of(Text) }
 
 /// Find a cycle in the directed graph using a three-colour DFS.
 fn Find_Cycle(Nodes:&[Node], Connections:&[Connection]) -> Option<Vec<String>> {
+
 	let mut Adjacency:BBTreeMap<String, Vec<String>> = BBTreeMap::new();
 
 	for Node in Nodes {
@@ -1214,6 +1316,7 @@ fn Find_Cycle(Nodes:&[Node], Connections:&[Connection]) -> Option<Vec<String>> {
 	for Node in Adjacency.keys() {
 		if Colour.get(Node).copied().unwrap_or(0) == 0 {
 			if let Some(Cycle) = Visit(Node, &Adjacency, &mut Colour, &mut Path)
+
 			{
 				return Some(Cycle);
 			}
@@ -1232,6 +1335,7 @@ fn Visit(
 
 	Path:&mut Vec<String>,
 ) -> Option<Vec<String>> {
+
 	Colour.insert(Node.to_string(), 1);
 
 	Path.push(Node.to_string());
@@ -1254,6 +1358,7 @@ fn Visit(
 
 				0 => {
 					if let Some(Cycle) = Visit(Target, Adjacency, Colour, Path)
+
 					{
 						return Some(Cycle);
 					}
@@ -1273,6 +1378,7 @@ fn Visit(
 
 /// A set of nodes, used by censuses and gates.
 pub fn Unique_Nodes(Nodes:&[Node]) -> BBTreeSet<String> {
+
 	Nodes.iter().map(Node::Key).collect()
 }
 
@@ -1482,6 +1588,7 @@ macro_rules! Trigger {
 /// }`.
 #[macro_export]
 macro_rules! Recover {
+
 	(Result: $Expr:expr,Miss: | $Why:ident | $Miss:expr $(,)?) => {
 		match $Expr {
 			Ok(Each) => Each,
@@ -1618,6 +1725,7 @@ macro_rules! Panicked {
 /// captures (`{Why}`) because the line is printed without arguments.
 #[macro_export]
 macro_rules! Fatal {
+
 	($Format:literal, $Code:expr $(,)?) => {{
 		eprintln!($Format);
 
@@ -1771,6 +1879,7 @@ macro_rules! Element_Assembly {
 /// Expand the shared assembly integration test for one Element crate.
 #[macro_export]
 macro_rules! Element_Assembly_Test {
+
 	($Crate:ident, $Name:literal) => {
 		#[test]
 		fn Assembly_Graph_Validates() {
@@ -1800,6 +1909,7 @@ macro_rules! Element_Assembly_Test {
 					Closed.iter().any(|One| {
 						One == &$crate::Graph::Node::Material(Each.clone())
 					}),
+
 					"material `{Each}` is in the closure"
 				);
 			}
@@ -1809,6 +1919,7 @@ macro_rules! Element_Assembly_Test {
 					Closed.iter().any(|One| {
 						One == &$crate::Graph::Node::Provider(Each.clone())
 					}),
+
 					"provider `{Each}` is in the closure"
 				);
 			}
@@ -1818,7 +1929,9 @@ macro_rules! Element_Assembly_Test {
 					Closed.iter().any(|One| {
 						One == &$crate::Graph::Node::Provider(Each.Name.clone())
 					}),
+
 					"material provider `{}` is in the closure",
+
 					Each.Name
 				);
 			}

@@ -17,10 +17,13 @@ pub fn Fn(
 
 	Delta:&crate::Delta::Type,
 ) -> Result<crate::State::Type, String> {
+
 	if Delta.State != State.Key() {
 		return Err(format!(
 			"delta is for `{}`, not `{}`",
+
 			Delta.State,
+
 			State.Key()
 		));
 	}
@@ -28,6 +31,7 @@ pub fn Fn(
 	if Delta.VersionFrom != State.Version {
 		return Err(format!(
 			"delta starts at version {}, state is at {}",
+
 			Delta.VersionFrom, State.Version
 		));
 	}
@@ -35,6 +39,7 @@ pub fn Fn(
 	if Delta.BeforeDigest != State.ContentDigest {
 		return Err(format!(
 			"delta expects digest `{}`, state has `{}`",
+
 			Delta.BeforeDigest, State.ContentDigest
 		));
 	}

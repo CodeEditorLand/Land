@@ -17,8 +17,11 @@
 use std::path::Path;
 
 use redb::ReadableDatabase;
+
 use serde::{Deserialize, Serialize};
+
 use bbtree::unsync::BBTreeMap;
+
 use Tabular::Table;
 
 Family! {
@@ -62,6 +65,7 @@ Family! {
 /// One reducer touch: a rail whose state changed.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Touch {
+
 	pub Rail:String,
 
 	/// The reducer that touched the rail.
@@ -75,10 +79,12 @@ pub struct Touch {
 }
 
 impl Touch {
+
 	pub fn Key(&self) -> String { format!("{}#{}", self.Rail, self.Seq) }
 }
 
 fn Rail_Of(ID:&str, State:&str, Seq:u64) -> Type {
+
 	let Digest = Operational::Seal::Digest(&[ID, State]);
 
 	Type { Digest, ID:ID.to_string(), Seq, State:State.to_string() }
@@ -98,6 +104,7 @@ pub fn Reduce(
 
 	Existing:&[Type],
 ) -> Result<(Vec<Type>, Vec<Touch>), String> {
+
 	let Composition = Compositions
 		.iter()
 		.find(|Each| Each.ID == Active)
@@ -111,7 +118,9 @@ pub fn Reduce(
 
 		Desired.push(Rail_Of(
 			&format!("Capability/{}", Capability.ID),
+
 			if Present { "On" } else { "Off" },
+
 			0,
 		));
 	}
@@ -119,13 +128,17 @@ pub fn Reduce(
 	for Route in Routes {
 		let Present = crate::Composition::Provides_With(
 			Capabilities,
+
 			Composition,
+
 			&Route.Capability,
 		) && Route.State != "Refused";
 
 		Desired.push(Rail_Of(
 			&format!("Route/{}", Route.Command),
+
 			if Present { "On" } else { "Off" },
+
 			0,
 		));
 	}
@@ -190,6 +203,7 @@ pub fn Reduce(
 /// Inside an active transaction (the cascade runs reducers in one) the touches
 /// join that transaction instead of opening the store a second time.
 pub fn Write_Touches(Store:&Path, Row:&[Touch]) -> Result<usize, String> {
+
 	let Encoded:Vec<(String, Vec<u8>)> = Row
 		.iter()
 		.map(|Each| {
@@ -204,6 +218,7 @@ pub fn Write_Touches(Store:&Path, Row:&[Touch]) -> Result<usize, String> {
 
 /// Every touch the store holds, sorted by rail then sequence.
 pub fn Read_Touches(Store:&Path) -> Result<Vec<Touch>, String> {
+
 	let Inner = Tabular::Open::Read(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;

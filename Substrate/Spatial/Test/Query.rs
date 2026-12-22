@@ -21,12 +21,14 @@ use Spatial::{
 
 #[derive(Debug)]
 struct Path_Item {
+
 	ID:String,
 
 	Path:String,
 }
 
 impl Spatial::Query::Path_Row for Path_Item {
+
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
@@ -34,42 +36,50 @@ impl Spatial::Query::Path_Row for Path_Item {
 
 #[derive(Debug)]
 struct Link_Item {
+
 	Target:String,
 }
 
 impl Spatial::Query::Link_Row for Link_Item {
+
 	fn Target(&self) -> &str { &self.Target }
 }
 
 #[derive(Debug)]
 struct Keyed_Item {
+
 	Key:String,
 
 	Value:String,
 }
 
 impl Spatial::Query::Keyed_Row for Keyed_Item {
+
 	fn Key(&self) -> &str { &self.Key }
 
 	fn Value(&self) -> &str { &self.Value }
 }
 
 fn Row(ID:&str, Path:&str) -> Path_Item {
+
 	Path_Item { ID:ID.to_string(), Path:Path.to_string() }
 }
 
 fn Link(Target:&str) -> Link_Item { Link_Item { Target:Target.to_string() } }
 
 fn Keyed(Key:&str, Value:&str) -> Keyed_Item {
+
 	Keyed_Item { Key:Key.to_string(), Value:Value.to_string() }
 }
 
 fn IDs<'a>(Rows:&[&'a Path_Item]) -> Vec<&'a str> {
+
 	Rows.iter().map(|Each| Each.ID.as_str()).collect()
 }
 
 #[test]
 fn In_Selects_Subtree_Rows_And_Skips_Bad_Paths() {
+
 	let Module = Cell_Of_Path(&["src/statusbar.ts"]).expect("module cell");
 
 	let Declaration = Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
@@ -83,11 +93,17 @@ fn In_Selects_Subtree_Rows_And_Skips_Bad_Paths() {
 
 	let Rows = vec![
 		Row("module", &Module_Key),
+
 		Row("declaration", &Declaration_Key),
+
 		Row("deep", &format!("{Module_Key}>{Declaration_Key}")),
+
 		Row("other", &Key(Other)),
+
 		Row("bad", "zz"),
+
 		Row("mixed", &format!("{Module_Key}>bad")),
+
 		Row("empty", ""),
 	];
 
@@ -102,6 +118,7 @@ fn In_Selects_Subtree_Rows_And_Skips_Bad_Paths() {
 
 #[test]
 fn In_Path_Derives_The_Query_Cell_And_Refuses_Deep_Paths() {
+
 	let Module = Cell_Of_Path(&["src/statusbar.ts"]).expect("module cell");
 
 	let Declaration = Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
@@ -109,18 +126,22 @@ fn In_Path_Derives_The_Query_Cell_And_Refuses_Deep_Paths() {
 
 	let Rows = vec![
 		Row("module", &Key(Module)),
+
 		Row("declaration", &Key(Declaration)),
+
 		Row("deep", &format!("{}>{}", Key(Module), Key(Declaration))),
 	];
 
 	assert_eq!(
 		IDs(&In_Path(&Rows, &["src/statusbar.ts"]).expect("path maps")),
+
 		vec!["module", "declaration", "deep"]
 	);
 
 	assert_eq!(
 		IDs(&In_Path(&Rows, &["src/statusbar.ts", "IStatusbar"])
 			.expect("path maps")),
+
 		vec!["declaration", "deep"]
 	);
 
@@ -133,6 +154,7 @@ fn In_Path_Derives_The_Query_Cell_And_Refuses_Deep_Paths() {
 
 #[test]
 fn Linked_In_Follows_Target_Paths() {
+
 	let Module = Cell_Of_Path(&["src/statusbar.ts"]).expect("module cell");
 
 	let Declaration = Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
@@ -146,20 +168,31 @@ fn Linked_In_Follows_Target_Paths() {
 
 	let Targets = vec![
 		Row("module", &Module_Key),
+
 		Row("declaration", &Declaration_Key),
+
 		Row("deep", &format!("{Module_Key}>{Declaration_Key}")),
+
 		Row("other", &Key(Other)),
+
 		Row("bad", "zz"),
+
 		Row("empty", ""),
 	];
 
 	let Links = vec![
 		Link("module"),
+
 		Link("declaration"),
+
 		Link("deep"),
+
 		Link("other"),
+
 		Link("bad"),
+
 		Link("empty"),
+
 		Link("missing"),
 	];
 
@@ -169,6 +202,7 @@ fn Linked_In_Follows_Target_Paths() {
 
 	assert_eq!(
 		All.iter().map(|Each| Each.Target.as_str()).collect::<Vec<_>>(),
+
 		vec!["module", "declaration", "deep"]
 	);
 
@@ -177,6 +211,7 @@ fn Linked_In_Follows_Target_Paths() {
 			.iter()
 			.map(|Each| Each.Target.as_str())
 			.collect::<Vec<_>>(),
+
 		vec!["declaration", "deep"]
 	);
 
@@ -189,6 +224,7 @@ fn Linked_In_Follows_Target_Paths() {
 
 #[test]
 fn Lookup_Returns_The_First_Matching_Value() {
+
 	let Rows =
 		vec![Keyed("a", "first"), Keyed("a", "second"), Keyed("b", "third")];
 
@@ -203,6 +239,7 @@ fn Lookup_Returns_The_First_Matching_Value() {
 
 #[test]
 fn Cells_In_And_Cells_In_Path_Derive_The_Range_Once() {
+
 	let Module = Cell_Of_Path(&["src/statusbar.ts"]).expect("module cell");
 
 	let Declaration = Cell_Of_Path(&["src/statusbar.ts", "IStatusbar"])
@@ -215,20 +252,24 @@ fn Cells_In_And_Cells_In_Path_Derive_The_Range_Once() {
 			|Min, Max| {
 				assert_eq!(
 					(Min, Max),
+
 					(Expected_Min.as_str(), Expected_Max.as_str())
 				);
 
 				Ok(vec![1u8, 2, 3])
 			},
+
 			Declaration,
 		)
 		.expect("reader succeeds"),
+
 		vec![1u8, 2, 3]
 	);
 
 	assert_eq!(
 		Cells_In::<Vec<u8>>(|_, _| Err(String::from("read failed")), Module)
 			.expect_err("reader error propagates"),
+
 		"read failed"
 	);
 
@@ -239,14 +280,17 @@ fn Cells_In_And_Cells_In_Path_Derive_The_Range_Once() {
 			|Min, Max| {
 				assert_eq!(
 					(Min, Max),
+
 					(Expected_Min.as_str(), Expected_Max.as_str())
 				);
 
 				Ok(vec!["row"])
 			},
+
 			&["src/statusbar.ts", "IStatusbar"],
 		)
 		.expect("path reader succeeds"),
+
 		vec!["row"]
 	);
 
@@ -254,6 +298,7 @@ fn Cells_In_And_Cells_In_Path_Derive_The_Range_Once() {
 
 	let Why = Cells_In_Path::<Vec<u8>>(
 		|_, _| Err(String::from("reader must not run")),
+
 		&Too_Deep,
 	)
 	.expect_err("too deep refused before reading");

@@ -23,6 +23,7 @@ pub fn Fn(
 
 	Snapshot:&super::Struct,
 ) -> Digest::Type {
+
 	let Name =
 		Domain::Name::Fn(Domain::Question::Enum::Revision, &Schema, Profile);
 

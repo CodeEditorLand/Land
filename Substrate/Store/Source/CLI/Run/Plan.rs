@@ -10,6 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
+
 	// Store plan <store> <id> <file> <revision> [derivation]
 	if Arguments.len() < 5 {
 		super::Usage::Fn();
@@ -20,9 +21,13 @@ pub fn Fn(Arguments:&[String]) {
 
 	match crate::Plan::Ingest(
 		std::path::Path::new(&Arguments[1]),
+
 		&Arguments[2],
+
 		std::path::Path::new(&Arguments[3]),
+
 		&Arguments[4],
+
 		Derivation,
 	) {
 		Ok(Count) => println!("plan\t{Count} record(s) written"),

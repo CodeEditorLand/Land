@@ -19,6 +19,7 @@ use std::path::{Component, Path, PathBuf};
 /// The Land root for one store: the nearest ancestor holding `Element` and
 /// `Substrate`.
 pub fn Root(Store:&Path) -> Result<PathBuf, String> {
+
 	let Absolute = Absolute(Store)?;
 
 	let Start = Absolute
@@ -44,6 +45,7 @@ pub fn Root(Store:&Path) -> Result<PathBuf, String> {
 /// record stores. One resolution, so writer and reader cannot disagree about
 /// which of the two a record means.
 pub fn Resolve(Store:&Path, At:&str) -> Result<(PathBuf, String), String> {
+
 	if At.is_empty() {
 		return Err(String::from("an artefact address cannot be empty"));
 	}
@@ -65,6 +67,7 @@ pub fn Resolve(Store:&Path, At:&str) -> Result<(PathBuf, String), String> {
 			"artefact address `{At}` resolves to `{}`, outside the Land root \
 			 `{}`: records carry repo-relative addresses",
 			Target.display(),
+
 			Root.display()
 		)
 	})?;
@@ -93,6 +96,7 @@ pub fn Resolve(Store:&Path, At:&str) -> Result<(PathBuf, String), String> {
 /// reader's working directory - the reader is another Element, running
 /// somewhere else.
 pub fn Locate(Store:&Path, Relative:&str) -> Result<PathBuf, String> {
+
 	if Relative.is_empty() {
 		return Err(String::from("a record carries no address"));
 	}
@@ -105,9 +109,11 @@ pub fn Locate(Store:&Path, Relative:&str) -> Result<PathBuf, String> {
 	// segment is a record this build cannot trust, and resolving it would read
 	// bytes outside the workspace.
 	if One.is_absolute()
+
 		|| One.components().any(|Each| {
 			matches!(
 				Each,
+
 				Component::ParentDir
 					| Component::RootDir
 					| Component::Prefix(_)
@@ -136,6 +142,7 @@ pub fn Locate(Store:&Path, Relative:&str) -> Result<PathBuf, String> {
 /// refusal for an absent address belongs to `Digest`), and a symlink resolved
 /// on one side only would give one tree two names.
 fn Absolute(One:&Path) -> Result<PathBuf, String> {
+
 	let Joined = if One.is_absolute() {
 		One.to_path_buf()
 	} else {
@@ -143,6 +150,7 @@ fn Absolute(One:&Path) -> Result<PathBuf, String> {
 			.map_err(|Each| {
 				format!(
 					"cannot resolve `{}` against the working directory: {Each}",
+
 					One.display()
 				)
 			})?

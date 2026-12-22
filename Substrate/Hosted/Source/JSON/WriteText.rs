@@ -17,6 +17,7 @@ use serde::Serialize;
 
 /// Renders `Value` as compact JSON and writes it to `Path`.
 pub fn Fn<T:Serialize + ?Sized>(Path:&Path, Value:&T) -> Result<(), String> {
+
 	let Text =
 		serde_json::to_string(Value).map_err(|Error| Error.to_string())?;
 

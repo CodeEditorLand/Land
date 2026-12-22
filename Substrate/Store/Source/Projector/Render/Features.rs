@@ -15,6 +15,7 @@ use crate::Model;
 
 /// Renders the `Features` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+
 	let Rows = S!(crate::Feature::Read(Store) |> Default);
 
 	Ok(Model::Features(Element, "working-tree", &Rows))

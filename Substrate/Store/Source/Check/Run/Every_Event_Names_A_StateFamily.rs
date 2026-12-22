@@ -16,6 +16,7 @@ use super::super::{Diagnostic, One};
 
 /// Every event names a service, module and onDid/onWill member.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every event names a service and a module, and is an onDid*/onWill*
@@ -27,8 +28,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Each.Service.is_empty() || Each.Module.is_empty() || !Named {
 			Out.push(One(
 				"Every_Event_Names_A_StateFamily",
+
 				&format!("{}/{}", Each.Service, Each.Name),
+
 				"Error",
+
 				"event needs a service, a module and an onDid*/onWill* name",
 			));
 		}

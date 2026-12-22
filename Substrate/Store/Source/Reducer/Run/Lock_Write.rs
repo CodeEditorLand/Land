@@ -13,6 +13,7 @@ use std::path::Path;
 
 /// Seal and write the Lock rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Rows = crate::Lock::Seal(Store)?;
 
 	let Count = crate::Lock::Write(Store, &Rows)?;

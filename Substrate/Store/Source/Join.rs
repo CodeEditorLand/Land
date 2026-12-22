@@ -20,6 +20,7 @@ use crate::{Boundary, Command, Proxy, Route, S2, Schema, Service, Surface};
 
 /// The S2 rows derived from one surface inventory.
 pub struct Surface_S2 {
+
 	/// One invocation per derived surface, ordered per plane.
 	pub Invocations:Vec<S2::Invocation::Type>,
 
@@ -32,6 +33,7 @@ pub struct Surface_S2 {
 /// plane becomes one sequence whose path and cover are the plane's level-1
 /// cell (`S2Cell::Key_Of(plane, 1)`).
 pub fn S2_From_Surfaces(Surfaces:&[Surface::Type]) -> Surface_S2 {
+
 	let mut By_Plane:bbtree::unsync::BBTreeMap<String, Vec<&Surface::Type>> =
 		bbtree::unsync::BBTreeMap::new();
 
@@ -126,6 +128,7 @@ pub fn Proxy_Methods(
 
 	Schemas:&[Schema::Type],
 ) -> Vec<Surface::Type> {
+
 	let mut Out:Vec<Surface::Type> = Vec::new();
 
 	let Plane = String::from("Proxy");
@@ -143,7 +146,9 @@ pub fn Proxy_Methods(
 					|| One.Name == Each.Interface
 					|| One.ID.ends_with(&format!("#{}", Each.Interface))
 			}),
+
 			Decl,
+
 			{
 				continue;
 			}
@@ -195,6 +200,7 @@ pub fn Command_Routes(
 
 	Commands:&[Command::Type],
 ) -> Vec<Surface::Type> {
+
 	let mut Out:Vec<Surface::Type> = Vec::new();
 
 	let Plane = String::from("Route");
@@ -204,7 +210,9 @@ pub fn Command_Routes(
 	for Each in Routes {
 		let Command = S!(Let_Some(
 			Commands.iter().find(|One| One.ID == Each.Command),
+
 			Command,
+
 			{
 				continue;
 			}
@@ -246,6 +254,7 @@ pub fn Command_Routes(
 pub fn Flows_From_Sequences(
 	Sequences:&[S2::Sequence::Type],
 ) -> Vec<S2::Flow::Type> {
+
 	let mut Out:Vec<S2::Flow::Type> = Vec::new();
 
 	for Each in Sequences {
@@ -290,6 +299,7 @@ pub fn Flows_From_Sequences(
 /// `Shape`, enums become `Atom`; arity is the member count, the cover/path is
 /// the name's level-4 cell, the emit digest is the declaration's identity.
 pub fn Shapes_From_Schemas(Schemas:&[Schema::Type]) -> Vec<S2::Shape::Type> {
+
 	let mut Out:Vec<S2::Shape::Type> = Vec::new();
 
 	for Each in Schemas {
@@ -301,7 +311,9 @@ pub fn Shapes_From_Schemas(Schemas:&[Schema::Type]) -> Vec<S2::Shape::Type> {
 
 		let Emit = Operational::Seal::Digest(&[
 			&Each.ID,
+
 			&Each.Name,
+
 			Each.SourceSha256.as_deref().unwrap_or(""),
 		]);
 
@@ -344,6 +356,7 @@ pub fn Service_Boundaries(
 
 	Services:&[Service::Type],
 ) -> Vec<Surface::Type> {
+
 	let mut Out:Vec<Surface::Type> = Vec::new();
 
 	let Plane = String::from("Boundary");
@@ -353,7 +366,9 @@ pub fn Service_Boundaries(
 	for Each in Boundaries {
 		let Service = S!(Let_Some(
 			Services.iter().find(|One| One.ID == Each.Service),
+
 			Service,
+
 			{
 				continue;
 			}

@@ -11,6 +11,7 @@
 
 /// Renders a multi-line object type literal.
 pub fn Fn(Members:&[String]) -> String {
+
 	if Members.is_empty() {
 		return "{}".to_string();
 	}

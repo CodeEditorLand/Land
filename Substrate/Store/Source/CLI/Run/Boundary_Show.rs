@@ -12,6 +12,7 @@
 /// Print boundary rows (`store boundary <store> [filter]`): the service key
 /// with its schema, channel and proxy counts, its holes and its schema ids.
 pub fn Fn(Arguments:&[String]) {
+
 	if Arguments.len() < 2 {
 		super::Usage::Fn();
 	}
@@ -22,8 +23,11 @@ pub fn Fn(Arguments:&[String]) {
 
 	let Rows = S!(Take_Ok(
 		crate::Boundary::Read(Path),
+
 		Rows,
+
 		Why,
+
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
@@ -50,18 +54,26 @@ pub fn Fn(Arguments:&[String]) {
 
 	println!(
 		"{} boundary(ies), {} with schemas, {} with channels",
+
 		Shown.len(),
+
 		With_Schemas,
+
 		With_Channels
 	);
 
 	for Each in Shown.iter().take(20) {
 		println!(
 			"  {:<64} schemas={} channels={} proxies={} holes={}",
+
 			Each.Service,
+
 			Each.Schemas.len(),
+
 			Each.Channels.len(),
+
 			Each.Proxies.len(),
+
 			Each.Holes
 		);
 

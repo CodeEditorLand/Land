@@ -14,6 +14,7 @@
 
 /// Renders one pipe-table delimiter row at each column's width.
 pub fn Fn(Aligns:&[super::Align], Widths:&[usize]) -> String {
+
 	let mut Parts:Vec<String> = vec![String::from("|")];
 
 	for (Index, Each) in Aligns.iter().enumerate() {

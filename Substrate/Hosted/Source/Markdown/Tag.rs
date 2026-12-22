@@ -14,6 +14,7 @@
 
 /// Renders one opening tag or self-closing tag.
 pub fn Fn(Name:&str, Attrs:&[(String, String)], SelfClosing:bool) -> String {
+
 	match SelfClosing {
 		true => format!("<{Name}{} />", super::Attributes::Fn(Attrs)),
 

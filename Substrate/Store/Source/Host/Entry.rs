@@ -66,6 +66,7 @@ Family! {
 
 /// The placements each host adapter declares, from the hand maps it replaces.
 fn Defaults_Decl() -> Vec<Type> {
+
 	let Row = |Host:&str, From:&str, To:&str, Mode:&str| {
 		Type {
 			From:String::from(From),
@@ -103,24 +104,40 @@ fn Defaults_Decl() -> Vec<Type> {
 		// Tauri (FileSystem): the resource map of the disk dispersion.
 		Row(
 			"Tauri",
+
 			Cocoon,
+
 			"Cocoon/Target/Bootstrap/Implementation/Cocoon",
+
 			"Disk",
 		),
+
 		Row("Tauri", Manifest, "extensions.manifest.json", "Disk"),
+
 		Row("Tauri", Product, "product.json", "Disk"),
+
 		Row("Tauri", Vine, "MountainRoute/Proto/Vine.proto", "Disk"),
+
 		Row("Tauri", "Element/Sky/Target/Favicon", "Favicon", "Disk"),
+
 		Row("Tauri", "Element/Sky/Target/Isolation", "Isolation", "Disk"),
+
 		Row(
 			"Tauri",
+
 			"Element/Sky/Target/Manifest.json",
+
 			"Manifest.json",
+
 			"Disk",
 		),
+
 		Row("Tauri", "Element/Sky/Target/_astro", "_astro", "Disk"),
+
 		Row("Tauri", "Element/Sky/Target/index.html", "index.html", "Disk"),
+
 		Row("Tauri", Vs, "Static/Application/vs", "Disk"),
+
 		// `importAMDNodeModule("@xterm/addon-...", "lib/...")` resolves
 		// against `nodeModulesPath` = `vs/../../node_modules`, i.e.
 		// `Resources/Static/Application/node_modules`; without it the webview
@@ -128,86 +145,141 @@ fn Defaults_Decl() -> Vec<Type> {
 		// '<'` in console).
 		Row(
 			"Tauri",
+
 			"Element/Rest/Target/Microsoft/VSCode/node_modules",
+
 			"Static/Application/node_modules",
+
 			"Disk",
 		),
+
 		// The renderer's `ExtensionsScannerService` scans
 		// `builtinExtensionsPath` = `/Static/extensions` (AppRoot +
 		// ../extensions) through the file service →
 		// `Resources/Static/extensions`; place the builtin extensions there so
 		// they are readable on disk.
 		Row("Tauri", Extensions, "Static/extensions", "Disk"),
+
 		Row("Tauri", Worker, "Worker.js", "Disk"),
+
 		Row("Tauri", WorkerDir, "Worker", "Disk"),
+
 		Row("Tauri", WorkerTelemetry, "Telemetry", "Disk"),
+
 		Row("Tauri", Asar, "Static/Application/node_modules.asar", "Disk"),
+
 		// Tauri-Embed: the embedded dispersion. The eight files are placed as
 		// resources; the workbench tree and the frontend are declared as
 		// embedded (`Mode: Embed`), not placed on disk.
 		Row(
 			"Tauri-Embed",
+
 			Cocoon,
+
 			"Cocoon/Target/Bootstrap/Implementation/Cocoon",
+
 			"Disk",
 		),
+
 		Row("Tauri-Embed", Manifest, "extensions.manifest.json", "Disk"),
+
 		Row("Tauri-Embed", Product, "product.json", "Disk"),
+
 		Row("Tauri-Embed", Vine, "MountainRoute/Proto/Vine.proto", "Disk"),
+
 		Row("Tauri-Embed", "Element/Sky/Target/Favicon", "Favicon", "Disk"),
+
 		Row("Tauri-Embed", "Element/Sky/Target/Isolation", "Isolation", "Disk"),
+
 		Row(
 			"Tauri-Embed",
+
 			"Element/Sky/Target/Manifest.json",
+
 			"Manifest.json",
+
 			"Disk",
 		),
+
 		Row("Tauri-Embed", "Element/Sky/Target/_astro", "_astro", "Embed"),
+
 		Row(
 			"Tauri-Embed",
+
 			"Element/Sky/Target/index.html",
+
 			"index.html",
+
 			"Embed",
 		),
+
 		Row("Tauri-Embed", Vs, "Static/Application/vs", "Embed"),
+
 		Row("Tauri-Embed", Extensions, "Static/extensions", "Disk"),
+
 		Row("Tauri-Embed", Worker, "Worker.js", "Embed"),
+
 		Row("Tauri-Embed", WorkerDir, "Worker", "Embed"),
+
 		Row("Tauri-Embed", WorkerTelemetry, "Telemetry", "Embed"),
+
 		Row(
 			"Tauri-Embed",
+
 			Asar,
+
 			"Static/Application/node_modules.asar",
+
 			"Embed",
 		),
+
 		// Node: upstream's resources/app shape the server serves.
 		Row("Node", "Element/Rest/Target/Microsoft/VSCode/out", "out", "Disk"),
+
 		Row("Node", Extensions, "extensions", "Disk"),
+
 		Row(
 			"Node",
+
 			"Element/Rest/Target/Microsoft/VSCode/product.json",
+
 			"product.json",
+
 			"Disk",
 		),
+
 		Row(
 			"Node",
+
 			"Element/Rest/Target/Microsoft/VSCode/package.json",
+
 			"package.json",
+
 			"Disk",
 		),
+
 		Row(
 			"Node",
+
 			"Element/Rest/Target/Microsoft/VSCode/serve.js",
+
 			"serve.js",
+
 			"Disk",
 		),
+
 		Row(
 			"Node",
+
 			"Element/Rest/Target/Microsoft/VSCode/resources/server",
+
 			"resources/server",
+
 			"Disk",
 		),
+
 		Row("Node", Asar, "node_modules.asar", "Disk"),
+
 		// Tauri-Server: the `Server` route (Tauri shell, vanilla Node server
 		// workbench and extension host). The bundle carries the server tree
 		// the launcher (`ProcessManagement::ServerManagement`) spawns from
@@ -218,65 +290,107 @@ fn Defaults_Decl() -> Vec<Type> {
 		// directory would collide with the `Rest` executable file.
 		Row(
 			"Tauri-Server",
+
 			"Element/Rest/Target/Microsoft/VSCode/serve.js",
+
 			"Server/Target/Microsoft/VSCode/serve.js",
+
 			"Disk",
 		),
+
 		Row(
 			"Tauri-Server",
+
 			"Element/Rest/Target/Microsoft/VSCode/out",
+
 			"Server/Target/Microsoft/VSCode/out",
+
 			"Disk",
 		),
+
 		Row(
 			"Tauri-Server",
+
 			Extensions,
+
 			"Server/Target/Microsoft/VSCode/extensions",
+
 			"Disk",
 		),
+
 		Row(
 			"Tauri-Server",
+
 			Manifest,
+
 			"Server/Target/Microsoft/VSCode/extensions.manifest.json",
+
 			"Disk",
 		),
+
 		Row(
 			"Tauri-Server",
+
 			"Element/Rest/Target/Microsoft/VSCode/node_modules",
+
 			"Server/Target/Microsoft/VSCode/node_modules",
+
 			"Disk",
 		),
+
 		Row(
 			"Tauri-Server",
+
 			"Element/Rest/Target/Microsoft/VSCode/package.json",
+
 			"Server/Target/Microsoft/VSCode/package.json",
+
 			"Disk",
 		),
+
 		Row(
 			"Tauri-Server",
+
 			"Element/Rest/Target/Microsoft/VSCode/product.json",
+
 			"Server/Target/Microsoft/VSCode/product.json",
+
 			"Disk",
 		),
+
 		Row(
 			"Tauri-Server",
+
 			"Element/Rest/Target/Microsoft/VSCode/resources/server",
+
 			"Server/Target/Microsoft/VSCode/resources/server",
+
 			"Disk",
 		),
+
 		// Sky: the shell's Static/Application tree.
 		Row("Sky", Vs, "Static/Application/vs", "Disk"),
+
 		Row("Sky", Extensions, "Static/Application/extensions", "Disk"),
+
 		Row("Sky", Asar, "Static/Application/node_modules.asar", "Disk"),
+
 		Row("Sky", Worker, "Worker.js", "Disk"),
+
 		Row("Sky", WorkerDir, "Worker", "Disk"),
+
 		Row("Sky", WorkerTelemetry, "Telemetry", "Disk"),
+
 		Row(
 			"Sky",
+
 			Cocoon,
+
 			"Cocoon/Target/Bootstrap/Implementation/Cocoon",
+
 			"Disk",
 		),
+
 		Row("Sky", Vine, "MountainRoute/Proto/Vine.proto", "Disk"),
 	]
 }

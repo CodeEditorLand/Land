@@ -23,6 +23,7 @@
 /// Expands the `Identity` version constant in the calling module.
 #[macro_export]
 macro_rules! Build_Version {
+
 	() => {
 		/// The version string `--version` prints after the program name.
 		pub const Identity:&str = match option_env!("LAND_BUILD_IDENTITY") {

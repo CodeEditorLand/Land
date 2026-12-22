@@ -27,6 +27,7 @@ use clap::Subcommand;
 /// The Bundle verbs, one command seam at a time.
 #[derive(Subcommand, Debug, Clone)]
 pub enum Enum {
+
 	/// Scan a compiled viewer for its assets and write the bundle
 	#[command(name = "Write")]
 	Write {

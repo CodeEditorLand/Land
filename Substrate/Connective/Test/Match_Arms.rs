@@ -13,7 +13,7 @@
 //! - `Hand_Written_Arm_Duplicating_A_Row_Is_Refused` MUST find both `"x"` and
 //!   `"y"`; `Declared_Rows_Without_Hand_Written_Arms_Pass` MUST find none.
 //! - The walker MUST skip `Target`, `Dependency`, `node_modules`,
-//!   `Documentation`, `dist` and `build`, and MUST scan only `Shared/` and
+//!   `Documentation`, `dist` and `build`, and MUST scan only `Substrate/` and
 //!   `Element/` under the Land root.
 //! - Explicit allowlisted duplicates MUST be reported to stdout and MUST NOT
 //!   fail the test.
@@ -26,7 +26,7 @@
 //! - It checks only string-literal match patterns at arm start; guards and
 //!   complex patterns are recognised only as far as `At_Arrow` allows.
 //! - Files that cannot be read are skipped silently.
-//! - The test scans the workspace `Shared/` and `Element/` trees, so its result
+//! - The test scans the workspace `Substrate/` and `Element/` trees, so its result
 //!   depends on sibling sources being present.
 //!
 //! Because: a key literal belongs in one place per file, so a hand-written arm
@@ -662,11 +662,12 @@ const Allowlisted:&[(&str, &str)] = &[
 
 #[test]
 fn Match_Arms_Are_Derived() {
+
 	let Root = Land_Root();
 
 	let mut Files = Vec::new();
 
-	Walk_Rust_Files(&Root.join("Shared"), &mut Files);
+	Walk_Rust_Files(&Root.join("Substrate"), &mut Files);
 
 	Walk_Rust_Files(&Root.join("Element"), &mut Files);
 
@@ -707,8 +708,11 @@ fn Match_Arms_Are_Derived() {
 			"allowlisted duplicate: {} literal {:?} at line {} (declared row \
 			 at line {})",
 			Duplicate.File,
+
 			Duplicate.Literal,
+
 			Duplicate.Line,
+
 			Duplicate.Row_Line
 		);
 	}
@@ -724,8 +728,11 @@ fn Match_Arms_Are_Derived() {
 				"  {}: literal {:?} at line {} duplicates declared row at \
 				 line {}\n",
 				Duplicate.File,
+
 				Duplicate.Literal,
+
 				Duplicate.Line,
+
 				Duplicate.Row_Line
 			));
 		}
@@ -737,13 +744,16 @@ fn Match_Arms_Are_Derived() {
 		"Match_Arms_Are_Derived: {} files scanned, {} duplicates, {} \
 		 allowlisted",
 		Files.len(),
+
 		Failures.len(),
+
 		Allowed_Hits.len()
 	);
 }
 
 #[test]
 fn Hand_Written_Arm_Duplicating_A_Row_Is_Refused() {
+
 	let Duplicates = Check_Source(
 		r#"
 fn Route(k: &str) -> i32 {
@@ -766,8 +776,11 @@ fn Hand(k: &str) -> i32 {
 
 	assert_eq!(
 		Duplicates.len(),
+
 		2,
+
 		"expected two duplicates, got {:?}",
+
 		Duplicates
 	);
 
@@ -778,6 +791,7 @@ fn Hand(k: &str) -> i32 {
 
 #[test]
 fn Declared_Rows_Without_Hand_Written_Arms_Pass() {
+
 	assert!(
 		Check_Source(
 			r#"

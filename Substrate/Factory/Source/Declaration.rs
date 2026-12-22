@@ -15,11 +15,13 @@
 //!   message.
 
 use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};
+
 use Lexical::Piece::Piece;
 
 /// One field of a declaration: a name and its literal/token text.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Binding {
+
 	pub Name:String,
 
 	pub Value:String,
@@ -28,6 +30,7 @@ pub struct Binding {
 /// One authored declaration: an open kind, a name and its fields.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Declaration {
+
 	pub Kind:String,
 
 	pub Name:String,
@@ -37,6 +40,7 @@ pub struct Declaration {
 
 /// Every `Declare!` block in one source string, in source order.
 pub fn All(Source:&str) -> Result<Vec<Declaration>, String> {
+
 	let Stream =
 		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 
@@ -56,6 +60,7 @@ pub fn All(Source:&str) -> Result<Vec<Declaration>, String> {
 /// One authored error declaration: the stable code, message key and extras.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Error_Declaration {
+
 	/// The error enum variant name.
 	pub Name:String,
 
@@ -71,6 +76,7 @@ pub struct Error_Declaration {
 
 /// Every `Declare! { Error Name { Code: ..., Message: ..., ... } }` block.
 pub fn Errors(Source:&str) -> Result<Vec<Error_Declaration>, String> {
+
 	let mut Out:Vec<Error_Declaration> = Vec::new();
 
 	let mut Names:Vec<String> = Vec::new();
@@ -111,6 +117,7 @@ pub fn Errors(Source:&str) -> Result<Vec<Error_Declaration>, String> {
 		if Names.iter().any(|Each| Each == &Declaration.Name) {
 			return Err(format!(
 				"error `{}` is declared twice",
+
 				Declaration.Name
 			));
 		}
@@ -139,6 +146,7 @@ pub fn Errors(Source:&str) -> Result<Vec<Error_Declaration>, String> {
 
 /// Strip one pair of surrounding quotes from a declaration literal.
 fn Unquote(Value:&str) -> String {
+
 	let Trimmed = Value.trim();
 
 	match Trimmed.strip_prefix('"').and_then(|Each| Each.strip_suffix('"')) {
@@ -150,6 +158,7 @@ fn Unquote(Value:&str) -> String {
 
 /// Parse one `Kind Name { Field: value, ... }` body.
 pub fn Parse(Pieces:&[Piece]) -> Result<Declaration, String> {
+
 	let Significant:Vec<&Piece> = Pieces
 		.iter()
 		.filter(|Each| {
@@ -196,6 +205,7 @@ pub fn Parse(Pieces:&[Piece]) -> Result<Declaration, String> {
 
 /// Parse comma-separated `Name: value` fields inside the braces.
 fn Parse_Fields(Pieces:&[Piece]) -> Result<Vec<Binding>, String> {
+
 	let mut Field = Vec::new();
 
 	let mut Index = 0usize;
@@ -273,15 +283,19 @@ fn Parse_Fields(Pieces:&[Piece]) -> Result<Vec<Binding>, String> {
 
 /// Collect every `Declare ! { ... }` group in a token stream.
 fn Collect(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
+
 	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();
 
 	let mut Index = 0usize;
 
 	while Index < Tokens.len() {
 		if matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "Declare")
+
 			&& Index + 2 < Tokens.len()
+
 		{
 			if matches!(&Tokens[Index + 1], TokenTree::Punct(Each) if Each.as_char() == '!')
+
 			{
 				if let TokenTree::Group(Group) = &Tokens[Index + 2] {
 					Output.push(Group.clone());

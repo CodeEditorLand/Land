@@ -14,6 +14,7 @@
 
 /// A dictionary read, parse or shape failure.
 pub enum Enum {
+
 	/// The file could not be read.
 	Read(String),
 
@@ -25,6 +26,7 @@ pub enum Enum {
 }
 
 impl Enum {
+
 	/// The underlying failure message without a path prefix.
 	pub fn Message(&self) -> &str {
 		match self {

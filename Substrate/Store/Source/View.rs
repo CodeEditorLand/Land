@@ -82,6 +82,7 @@ Family! {
 /// combined digest over them.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Snapshot {
+
 	pub ID:String,
 
 	pub Reads:Vec<(String, String)>,
@@ -92,6 +93,7 @@ pub struct Snapshot {
 /// Recompute one view's snapshot from its declared `Reads` only; a read that
 /// names a table no family owns is refused by name.
 pub fn Refresh(Store:&std::path::Path, ID:&str) -> Result<Snapshot, String> {
+
 	let View = Read(Store)?
 		.into_iter()
 		.find(|Each| Each.ID == ID)
@@ -107,6 +109,7 @@ pub fn Refresh_For(
 
 	Table:&[String],
 ) -> Result<Vec<Snapshot>, String> {
+
 	let mut Out:Vec<Snapshot> = Vec::new();
 
 	for One in Table {
@@ -125,6 +128,7 @@ pub fn Refresh_For(
 }
 
 fn Snapshot_Of(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
+
 	let Known:Vec<&str> =
 		crate::Family::All().iter().map(|One| One.Name).collect();
 
@@ -133,6 +137,7 @@ fn Snapshot_Of(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
 	for Table in &Each.Reads {
 		S!(Guard(
 			Known.iter().any(|Name| *Name == Table.as_str()),
+
 			format!("view `{}` reads `{Table}`, which no family owns", Each.ID)
 		));
 
@@ -159,6 +164,7 @@ fn Snapshot_Of(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
 /// `Store`, `Reads` `[Family]`, `Output` `<Title>.md`, `Derivation`
 /// `LibraryStore::Model`, shared (`Anonymous: true`). Sorted by `ID`.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+
 	let _ = Store;
 
 	let mut Out:Vec<Type> = Vec::new();
@@ -190,9 +196,12 @@ pub fn For_Element(
 
 	Element:&str,
 ) -> Result<Vec<Type>, String> {
+
 	Ok(crate::Family::Select(
 		Read(Store)?,
+
 		|Each| Each.Element == Element,
+
 		|Each| Each.ID.clone(),
 	))
 }
@@ -205,9 +214,12 @@ pub fn Reading(
 
 	Table:&str,
 ) -> Result<Vec<Type>, String> {
+
 	Ok(crate::Family::Select(
 		Read(Store)?,
+
 		|Each| Each.Reads.iter().any(|Read| Read == Table),
+
 		|Each| Each.ID.clone(),
 	))
 }

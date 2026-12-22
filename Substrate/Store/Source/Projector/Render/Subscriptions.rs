@@ -15,6 +15,7 @@ use crate::Model;
 
 /// Renders the `Subscriptions` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+
 	let Rows = S!(crate::Subscription::Read(Store) |> Default);
 
 	Ok(Model::Subscriptions(Element, "working-tree", &Rows))

@@ -18,13 +18,16 @@
 
 /// Splits an `ExtHostRPC/<Shape>` or `ExtHostRPC/<Shape>/$<method>` surface.
 pub fn Fn(Surface:&str) -> Option<(String, Option<String>)> {
+
 	let Rest = Surface.strip_prefix("ExtHostRPC/")?;
 
 	let (Shape, Method) = match Rest.split_once('/') {
 		Some((Shape, Method)) => {
 			if !Method.starts_with('$')
+
 				|| Method.len() < 2
 				|| Method.contains('/')
+
 			{
 				return None;
 			}

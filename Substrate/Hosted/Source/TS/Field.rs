@@ -12,6 +12,7 @@
 
 /// Renders one interface field, prefixed with `readonly ` when set.
 pub fn Fn(Name:&str, Type:&str, Readonly:bool) -> String {
+
 	let Prefix = if Readonly { "readonly " } else { "" };
 
 	format!("{Prefix}{Name}: {Type};")

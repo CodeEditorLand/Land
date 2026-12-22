@@ -61,6 +61,7 @@ pub fn Derive(
 
 	Routes:&[crate::Route::Type],
 ) -> Type {
+
 	let mut Included:Vec<String> = Vec::new();
 
 	let mut Forbidden:Vec<String> = Vec::new();
@@ -83,7 +84,9 @@ pub fn Derive(
 	for Route in Routes {
 		let Present = crate::Composition::Provides_With(
 			Capabilities,
+
 			Composition,
+
 			&Route.Capability,
 		);
 
@@ -113,6 +116,7 @@ pub fn Scan_Binary(
 
 	Forbidden:&[String],
 ) -> Result<Vec<String>, String> {
+
 	let Bytes = S!(Context(std::fs::read(File), File.display()))?;
 
 	let mut Hits:Vec<String> = Vec::new();
@@ -135,6 +139,7 @@ pub fn Scan_Binary(
 /// The measured comparison of a built binary against an expected manifest.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Report {
+
 	pub Composition:String,
 
 	pub Binary_Bytes:u64,
@@ -147,14 +152,18 @@ pub struct Report {
 }
 
 impl Report {
+
 	pub fn Clean(&self) -> bool {
 		self.Forbidden_Hits.is_empty()
+
 			&& self.Missing_Included.is_empty()
+
 			&& self.Missing_Tokens.is_empty()
 	}
 }
 
 fn Contains(Bytes:&[u8], Needle:&str) -> bool {
+
 	let Needle = Needle.as_bytes();
 
 	!Needle.is_empty() && Bytes.windows(Needle.len()).any(|Each| Each == Needle)
@@ -171,6 +180,7 @@ pub fn Verify(
 
 	Binary:&Path,
 ) -> Result<Report, String> {
+
 	let Bytes = S!(Context(std::fs::read(Binary), Binary.display()))?;
 
 	let Forbidden_Hits:Vec<String> = Manifest
@@ -236,6 +246,7 @@ pub fn Derive_From_Rails(
 
 	Routes:&[crate::Route::Type],
 ) -> Type {
+
 	let mut Included:Vec<String> = Vec::new();
 
 	let mut Forbidden:Vec<String> = Vec::new();
@@ -269,6 +280,7 @@ pub fn Derive_From_Rails(
 					Some(Route) => {
 						Included.push(format!(
 							"route:{}|{}",
+
 							Route.Command, Route.Handler
 						))
 					},

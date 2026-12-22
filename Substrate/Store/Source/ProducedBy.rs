@@ -94,6 +94,7 @@ pub fn For_Artifact(
 
 	Artifact:&str,
 ) -> Result<Vec<Type>, String> {
+
 	let mut Out:Vec<Type> = Read(Store)?
 		.into_iter()
 		.filter(|Each| Each.Artifact == Artifact)
@@ -120,6 +121,7 @@ pub fn Record(
 
 	Lock_Digest:&str,
 ) -> Result<Type, String> {
+
 	let Digest = crate::Publish::Digest(Binary)?;
 
 	let Row = Type {
@@ -162,6 +164,7 @@ pub fn Record(
 /// The freeze lock digest for one variant, or the first non-`Build` lock when
 /// the variant is empty, or empty when the store has no lock.
 pub fn Lock_Digest(Store:&std::path::Path, Variant:&str) -> String {
+
 	let Locks = S!(crate::Lock::Read(Store) |> Default);
 
 	let Chosen = match Variant.is_empty() {

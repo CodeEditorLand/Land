@@ -78,10 +78,14 @@ Family! {
 
 /// SHA-256 over the sequence's identity, path, steps and region.
 pub fn Digest_For(Each:&Type) -> String {
+
 	Operational::Seal::Digest(&[
 		&Each.ID,
+
 		&Each.Path,
+
 		&Each.Steps.join(";"),
+
 		&Each.Region,
 	])
 }
@@ -89,6 +93,7 @@ pub fn Digest_For(Each:&Type) -> String {
 /// The stored seed sequence: the boot `Advance` invocation under the face-0
 /// root.
 fn Defaults_Decl() -> Vec<Type> {
+
 	let Root = Spatial::Cell::Key(1u64 << 60);
 
 	let mut Row = Type {

@@ -43,6 +43,7 @@ pub fn Fn<Each:Value + ?Sized>(
 
 	Value:&Each,
 ) -> String {
+
 	match Profile {
 		super::Profile::Enum::Declared => {
 			// Sealed values are fixed structs; serialisation cannot fail.

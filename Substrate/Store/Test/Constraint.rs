@@ -195,8 +195,10 @@ fn from_mountain_yields_desktop_and_three_required() {
 
 #[test]
 fn from_browser_with_tauri_ipc_yields_desktop() {
+
 	let Features = vec![
 		(String::from("tauri_ipc"), true),
+
 		(String::from("mountain_providers"), false),
 	];
 
@@ -209,9 +211,12 @@ fn from_browser_with_tauri_ipc_yields_desktop() {
 
 	assert_eq!(
 		Row.Required,
+
 		vec![
 			String::from("CommandRelay"),
+
 			String::from("Window"),
+
 			String::from("DocumentService"),
 		]
 	);
@@ -221,8 +226,10 @@ fn from_browser_with_tauri_ipc_yields_desktop() {
 
 #[test]
 fn from_browser_without_host_features_yields_server() {
+
 	let Features = vec![
 		(String::from("tauri_ipc"), false),
+
 		(String::from("mountain_providers"), false),
 	];
 
@@ -240,17 +247,20 @@ fn from_browser_without_host_features_yields_server() {
 
 #[test]
 fn from_empty_features_is_refused_as_bundler() {
+
 	let Error = LibraryStore::Constraint::From("Browser", &[])
 		.expect_err("a profile with no features has no host");
 
 	assert!(
 		Error.contains("no features") && Error.contains("bundler"),
+
 		"error names the bundler profile: {Error}"
 	);
 }
 
 #[test]
 fn from_electron_is_refused_by_name() {
+
 	let Features = vec![(String::from("tauri_ipc"), true)];
 
 	let Error = LibraryStore::Constraint::From("Electron", &Features)
@@ -258,12 +268,14 @@ fn from_electron_is_refused_by_name() {
 
 	assert!(
 		Error.contains("Electron") && Error.contains("destination"),
+
 		"error names the Electron host: {Error}"
 	);
 }
 
 #[test]
 fn from_unknown_workbench_is_refused_by_name() {
+
 	let Features = vec![(String::from("tauri_ipc"), true)];
 
 	let Error = LibraryStore::Constraint::From("Widget", &Features)
@@ -271,18 +283,21 @@ fn from_unknown_workbench_is_refused_by_name() {
 
 	assert!(
 		Error.contains("Widget"),
+
 		"error names the unknown workbench: {Error}"
 	);
 }
 
 #[test]
 fn from_round_trips_through_selection_derive() {
+
 	let Compositions = LibraryStore::Composition::Defaults();
 
 	let Capabilities = LibraryStore::Capability::Defaults();
 
 	let Mountain = LibraryStore::Constraint::From(
 		"Mountain",
+
 		&[(String::from("tauri_ipc"), true)],
 	)
 	.expect("Mountain maps to a constraint row");
@@ -297,8 +312,10 @@ fn from_round_trips_through_selection_derive() {
 
 	let Web_Browser = LibraryStore::Constraint::From(
 		"Browser",
+
 		&[
 			(String::from("tauri_ipc"), false),
+
 			(String::from("mountain_providers"), false),
 		],
 	)

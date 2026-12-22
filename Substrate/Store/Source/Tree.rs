@@ -81,6 +81,7 @@ Family! {
 /// `vs/base/<x>`, `vs/editor/<x>`, `vs/code`, `vs/sessions`. A `<x>Contrib`
 /// segment folds into `<x>` so one feature's contributions share a tree.
 pub fn Of(Module:&str) -> Option<(String, String, String)> {
+
 	let Parts:Vec<&str> = Module.split('/').collect();
 
 	if Parts.len() < 3 || Parts[0] != "vs" {
@@ -96,19 +97,25 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 
 				Some((
 					ID,
+
 					format!("vs/workbench/contrib/{Raw}"),
+
 					String::from("Sky"),
 				))
 			} else if Parts.len() >= 4 && Parts[2] == "services" {
 				Some((
 					Parts[3].to_string(),
+
 					format!("vs/workbench/services/{}", Parts[3]),
+
 					String::from("Sky"),
 				))
 			} else if Parts[2] == "api" {
 				Some((
 					String::from("api"),
+
 					String::from("vs/workbench/api"),
+
 					String::from("Rest"),
 				))
 			} else {
@@ -120,7 +127,9 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 			if Parts.len() >= 3 {
 				Some((
 					Parts[2].to_string(),
+
 					format!("vs/platform/{}", Parts[2]),
+
 					String::from("Wind"),
 				))
 			} else {
@@ -132,7 +141,9 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 			if Parts.len() >= 3 {
 				Some((
 					format!("base-{}", Parts[2]),
+
 					format!("vs/base/{}", Parts[2]),
+
 					String::from("Unknown"),
 				))
 			} else {
@@ -144,7 +155,9 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 			if Parts.len() >= 3 {
 				Some((
 					format!("editor-{}", Parts[2]),
+
 					format!("vs/editor/{}", Parts[2]),
+
 					String::from("Unknown"),
 				))
 			} else {
@@ -155,7 +168,9 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 		"code" => {
 			Some((
 				String::from("code"),
+
 				String::from("vs/code"),
+
 				String::from("Mountain"),
 			))
 		},
@@ -163,7 +178,9 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 		"sessions" => {
 			Some((
 				String::from("sessions"),
+
 				String::from("vs/sessions"),
+
 				String::from("Sky"),
 			))
 		},
@@ -175,6 +192,7 @@ pub fn Of(Module:&str) -> Option<(String, String, String)> {
 }
 
 struct Acc {
+
 	Prefixes:BBTreeSet<String>,
 
 	Elements:BBTreeMap<String, u64>,
@@ -203,6 +221,7 @@ struct Acc {
 }
 
 impl Acc {
+
 	fn New() -> Self {
 		Acc {
 			Channels:0,
@@ -237,6 +256,7 @@ impl Acc {
 /// Derive one tree row per module area from the source facts already in the
 /// store.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+
 	let mut By_ID:BBTreeMap<String, Acc> = BBTreeMap::new();
 
 	let mut Note = |Module:&str, What:&str| {

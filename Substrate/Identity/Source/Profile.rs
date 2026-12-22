@@ -210,6 +210,7 @@ use super::{Digest, Error, Seal};
 /// One published canonicalisation contract.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Enum {
+
 	/// Declaration order, compact JSON, the `0x0A` separator - the v1 contract.
 	Declared,
 
@@ -218,6 +219,7 @@ pub enum Enum {
 }
 
 impl Enum {
+
 	/// The profile's name, as a schema-2 domain namespace spells it.
 	pub fn Name(&self) -> &'static str {
 		match self {

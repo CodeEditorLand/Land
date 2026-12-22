@@ -13,6 +13,7 @@ use std::path::Path;
 
 /// Fold concepts.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Rows = crate::Concept::Fold(Store)?;
 
 	let Count = crate::Concept::Write(Store, &Rows)?;

@@ -87,8 +87,11 @@ fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
 
 	assert_eq!(
 		Module.len(),
+
 		2,
+
 		"both statusbar declarations: {:?}",
+
 		Module.iter().map(|Each| &Each.Name).collect::<Vec<_>>()
 	);
 
@@ -114,6 +117,7 @@ fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
 
 #[test]
 fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
+
 	let Row = |ID:u64| {
 		let mut Each = LibraryStore::S2::Cell::Type {
 			Cell:Spatial::Cell::Key(ID),
@@ -160,8 +164,11 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 
 	assert_eq!(
 		Inside.len(),
+
 		2,
+
 		"the module cell and its declaration: {:?}",
+
 		Inside.iter().map(|Each| &Each.Cell).collect::<Vec<_>>()
 	);
 
@@ -182,6 +189,7 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 
 #[test]
 fn Invocations_In_Follows_Their_Sequence_Cell() {
+
 	let Row = |Plane:&str, Mechanism:&str, Key:&str| {
 		let Plane = String::from(Plane);
 
@@ -216,7 +224,9 @@ fn Invocations_In_Follows_Their_Sequence_Cell() {
 
 	let S2 = LibraryStore::Join::S2_From_Surfaces(&[
 		Row("RendererMain", "ipcRenderer", "vscode:message"),
+
 		Row("RendererMain", "channel-call", "statusbar:set"),
+
 		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument"),
 	]);
 
@@ -228,7 +238,9 @@ fn Invocations_In_Follows_Their_Sequence_Cell() {
 
 	assert!(
 		Main.iter().all(|Each| Each.Sequence == "S2Sequence/RendererMain"),
+
 		"only the plane's invocations: {:?}",
+
 		Main.iter().map(|Each| &Each.Sequence).collect::<Vec<_>>()
 	);
 

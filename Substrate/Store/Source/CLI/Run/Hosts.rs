@@ -11,6 +11,7 @@
 
 /// List the host adapters a dispersion packs for.
 pub fn Fn(Arguments:&[String]) {
+
 	if Arguments.len() < 2 {
 		super::Usage::Fn();
 	}
@@ -22,6 +23,7 @@ pub fn Fn(Arguments:&[String]) {
 			for Each in Rows {
 				println!(
 					"  {:<16} {:<24} {}",
+
 					Each.ID, Each.Root, Each.FrontendDist
 				);
 			}

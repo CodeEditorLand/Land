@@ -59,6 +59,7 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 	Lookup:Lookup,
 ) -> super::super::Error::Result::Type<(Struct, Coverage::Enum)> {
+
 	let Stated = Declared(Inventory, &Lookup);
 
 	let Value = Struct {
@@ -109,6 +110,7 @@ fn Declared<Lookup:Fn(&str) -> Option<String>>(
 
 	Lookup:&Lookup,
 ) -> Vec<(String, Option<String>)> {
+
 	Inventory
 		.Environment
 		.iter()
@@ -122,6 +124,7 @@ fn Variable(
 
 	Name:&str,
 ) -> super::super::Error::Result::Type<String> {
+
 	match Stated.iter().find(|Each| Each.0 == Name) {
 		Some((_, Some(Each))) => Ok(Each.clone()),
 
@@ -143,11 +146,13 @@ fn Variable(
 /// One optional variable, or none when the inventory omits or does not state
 /// it.
 fn Optional(Stated:&[(String, Option<String>)], Name:&str) -> Option<String> {
+
 	Stated.iter().find(|Each| Each.0 == Name).and_then(|Each| Each.1.clone())
 }
 
 /// The enabled target features, sorted and deduplicated.
 fn Features(Value:&str) -> Vec<String> {
+
 	let mut Out:Vec<String> = Value
 		.split(',')
 		.filter(|Each| !Each.is_empty())
@@ -163,6 +168,7 @@ fn Features(Value:&str) -> Vec<String> {
 
 /// The compiler's release and commit, as `rustc -vV` reports them.
 fn Compiler(Program:&str) -> super::super::Error::Result::Type<String> {
+
 	let Output = std::process::Command::new(Program)
 		.arg("-vV")
 		.output()

@@ -69,6 +69,7 @@ pub fn Ensure(
 
 	Selection:&str,
 ) -> Result<Type, String> {
+
 	let Row = S!(Read(Store) |> Default);
 
 	if let Some(One) = Row.iter().find(|Each| Each.ID == ID) {
@@ -101,6 +102,7 @@ pub fn Finish(
 
 	Ended:&str,
 ) -> Result<(), String> {
+
 	let Row = S!(Read(Store) |> Default);
 
 	let One = S!(Let_Some(Row.iter().find(|Each| Each.ID == ID), One, {

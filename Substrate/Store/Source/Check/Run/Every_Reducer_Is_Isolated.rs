@@ -18,17 +18,24 @@ use super::super::{Diagnostic, One};
 
 /// The reducer dispatch touches the store only.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Reducer isolation: the dispatch body touches the store only.
 	if let Ok(Isolation_Root) = Tabular::Address::Root(Store) {
 		let Patterns = [
 			"std::fs::",
+
 			"std::net::",
+
 			"std::process::",
+
 			"Command::new",
+
 			"TcpStream",
+
 			"reqwest::",
+
 			"ureq::",
 		];
 
@@ -37,6 +44,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 		Files.extend(::Hosted::Walk::FilesAny::Fn(
 			&Isolation_Root.join("Substrate/Store/Source/Reducer"),
+
 			&["rs"],
 		));
 
@@ -55,8 +63,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				if Patterns.iter().any(|Each| Line.contains(Each)) {
 					Out.push(One(
 						"Every_Reducer_Is_Isolated",
+
 						&format!("{}:{}", Relative, Index + 1),
+
 						"Error",
+
 						"reducer dispatch touches I/O; reducers only read and \
 						 write the store",
 					));

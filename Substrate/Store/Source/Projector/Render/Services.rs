@@ -15,6 +15,7 @@ use crate::Model;
 
 /// Renders the `Services` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+
 	let Rows = S!(crate::Service::Read(Store) |> Default);
 
 	Ok(Model::Services(Element, "working-tree", &Rows))

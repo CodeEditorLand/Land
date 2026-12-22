@@ -28,26 +28,47 @@ use std::sync::{Mutex, OnceLock};
 /// embedder hides when it wants the short stream readable.
 pub const ShortModeMutedTags:&[&str] = &[
 	"grpc-verbose",
+
 	"vfs-verbose",
+
 	"fs-route",
+
 	"tauri-invoke",
+
 	"rpc-latency",
+
 	"tree-latency",
+
 	"nls",
+
 	"fs-read",
+
 	"preflight",
+
 	"wsns",
+
 	"storage-verbose",
+
 	"config-prime",
+
 	"cel-dispatch",
+
 	"output-verbose",
+
 	"command-register",
+
 	"provider-register",
+
 	"ext-scan-verbose",
+
 	"channel-stub",
+
 	"commands-verbose",
+
 	"scheme-assets",
+
 	"cocoon-stderr-verbose",
+
 	"vscode-api-gap",
 ];
 
@@ -59,10 +80,12 @@ static PrefixCache:OnceLock<Option<String>> = OnceLock::new();
 
 /// The app-data prefix aliased to `$APP`, resolved once.
 pub fn AppDataPrefix() -> &'static Option<String> {
+
 	PrefixCache.get_or_init(Detect_AppDataPrefix)
 }
 
 fn Detect_AppDataPrefix() -> Option<String> {
+
 	let Ok(Home) = std::env::var("HOME") else {
 		return None;
 	};
@@ -90,6 +113,7 @@ fn Detect_AppDataPrefix() -> Option<String> {
 
 /// Replace the long app-data prefix with `$APP`.
 pub fn AliasPath(Input:&str) -> String {
+
 	match AppDataPrefix() {
 		Some(Prefix) => Input.replace(Prefix.as_str(), "$APP"),
 
@@ -99,6 +123,7 @@ pub fn AliasPath(Input:&str) -> String {
 
 /// Rolling dedup state for consecutive identical lines.
 pub struct DedupState {
+
 	/// The key (tag and message) of the last printed line.
 	pub LastKey:String,
 
@@ -112,6 +137,7 @@ pub static Dedup:Mutex<DedupState> =
 
 /// Flush the pending duplicate count when one is held.
 pub fn FlushDedup() {
+
 	match Dedup.lock() {
 		Ok(mut State) => {
 			if State.Count > 1 {
@@ -128,6 +154,7 @@ pub fn FlushDedup() {
 }
 
 fn EnabledTags() -> &'static Vec<String> {
+
 	TagCache.get_or_init(|| {
 		match std::env::var("Trace") {
 			Ok(Val) => {
@@ -141,11 +168,13 @@ fn EnabledTags() -> &'static Vec<String> {
 
 /// Whether `Trace=short` is active.
 pub fn IsShort() -> bool {
+
 	*ShortMode.get_or_init(|| EnabledTags().iter().any(|Each| Each == "short"))
 }
 
 /// Whether `Tag` is enabled through `Trace`.
 pub fn IsEnabled(Tag:&str) -> bool {
+
 	let Tags = EnabledTags();
 
 	if Tags.is_empty() {
@@ -161,6 +190,7 @@ pub fn IsEnabled(Tag:&str) -> bool {
 /// Print one tagged message. Short mode aliases paths and collapses
 /// consecutive identical lines; a disabled tag prints nothing.
 pub fn Fn(Tag:&str, Message:&str) {
+
 	if !IsEnabled(Tag) {
 		return;
 	}

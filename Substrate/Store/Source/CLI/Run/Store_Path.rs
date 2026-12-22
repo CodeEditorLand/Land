@@ -11,6 +11,7 @@
 
 /// The store path argument every verb takes.
 pub fn Fn(Arguments:&[String]) -> &std::path::Path {
+
 	if Arguments.len() < 2 {
 		super::Usage::Fn();
 	}

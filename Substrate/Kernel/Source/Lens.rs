@@ -17,6 +17,7 @@
 
 /// A typed getter/setter pair over a part of a whole.
 pub struct Lens<Whole, Part> {
+
 	Get:fn(&Whole) -> Part,
 
 	Set:fn(&mut Whole, Part),
@@ -25,12 +26,14 @@ pub struct Lens<Whole, Part> {
 // `Copy`/`Clone` by hand: the derived impls would demand `Whole: Copy` and
 // `Part: Copy`, but a lens is just two function pointers whatever it reads.
 impl<Whole, Part> Clone for Lens<Whole, Part> {
+
 	fn clone(&self) -> Self { *self }
 }
 
 impl<Whole, Part> Copy for Lens<Whole, Part> {}
 
 impl<Whole, Part> Lens<Whole, Part> {
+
 	/// Build a lens from its getter and setter.
 	pub fn New(Get:fn(&Whole) -> Part, Set:fn(&mut Whole, Part)) -> Self {
 		Self { Get, Set }

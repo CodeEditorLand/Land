@@ -14,6 +14,7 @@ use std::path::Path;
 
 /// Derive Feature rows and report the holes.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Rows = crate::Feature::Derive(Store)?;
 
 	crate::Feature::Write(Store, &Rows)?;
@@ -40,8 +41,11 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		"derive Feature::Derive -> {} feature(s), {} hole(s) \
 		 [{}], reduction {:?}",
 		Rows.len(),
+
 		Holes.len(),
+
 		Holes.join(", "),
+
 		Seq
 	))
 }

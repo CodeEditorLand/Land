@@ -2,6 +2,7 @@
 import * as prettierPluginOxc from "@prettier/plugin-oxc";
 
 export default {
+
 	// =========================================================================
 	// Core Formatting Options
 	// =========================================================================

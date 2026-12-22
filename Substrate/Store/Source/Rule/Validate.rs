@@ -19,16 +19,22 @@ pub fn Fn(
 
 	Each:&crate::Rule::Type,
 ) -> Result<(), String> {
+
 	Operational::Seal::Require(
 		"a rule",
+
 		&[("Id", &Each.ID), ("Target", &Each.Target), ("Kind", &Each.Kind)],
 	)?;
 
 	Operational::Seal::One_Of(
 		"rule",
+
 		&Each.ID,
+
 		"kind",
+
 		&Each.Kind,
+
 		&["All", "Any", "Not", "Implies", "Unless"],
 	)?;
 
@@ -48,8 +54,11 @@ pub fn Fn(
 		if Each.Inputs.len() != Needed {
 			return Err(format!(
 				"rule `{}` kind `{}` needs {Needed} input(s), got {}",
+
 				Each.ID,
+
 				Each.Kind,
+
 				Each.Inputs.len()
 			));
 		}
@@ -57,8 +66,11 @@ pub fn Fn(
 
 	Operational::Seal::Sealed(
 		"rule",
+
 		&Each.ID,
+
 		&Each.Digest,
+
 		&crate::Rule::Digest::Fn(Each),
 	)?;
 

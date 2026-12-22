@@ -15,6 +15,7 @@ use crate::Model;
 
 /// Renders the `Routes` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+
 	let Rows = S!(crate::Route::Read(Store) |> Default);
 
 	Ok(Model::Routes(Element, "working-tree", &Rows))

@@ -14,6 +14,7 @@ use std::path::Path;
 
 /// Evaluate a derived key to its value text.
 pub fn Fn(Store:&Path, Family:&str, ID:&str) -> Result<String, String> {
+
 	let Value = crate::Derived::Eval(Store, Family, ID)?;
 
 	let mut Inputs = Hosted::Text::Builder::New();

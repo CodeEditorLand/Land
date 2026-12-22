@@ -15,6 +15,7 @@ use crate::Model;
 
 /// Renders the `Manifests` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+
 	let Rows = S!(crate::Manifest::Read(Store) |> Default);
 
 	Ok(Model::Manifests(Element, "working-tree", &Rows))

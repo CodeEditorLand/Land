@@ -18,6 +18,7 @@ use super::super::{Diagnostic, One};
 
 /// Host adapters have entries and their sources exist.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every host adapter declares at least one entry, and every entry's source
@@ -34,8 +35,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Entries.iter().any(|Each| Each.Host == Host.ID) {
 				Out.push(One(
 					"Every_Host_Has_An_Entry",
+
 					&Host.ID,
+
 					"Error",
+
 					"host adapter declares no entry",
 				));
 			}
@@ -53,8 +57,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 				Out.push(One(
 					"Every_Host_Entry_Points_At_An_Artefact",
+
 					&format!("{}/{}", Entry.Host, Entry.From),
+
 					"Error",
+
 					"host entry source address does not exist under the Land \
 					 root",
 				));

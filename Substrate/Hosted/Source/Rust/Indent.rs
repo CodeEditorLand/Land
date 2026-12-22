@@ -12,6 +12,7 @@
 
 /// Indents every non-empty line by `Levels` tabs.
 pub fn Fn(Text:&str, Levels:usize) -> String {
+
 	let Prefix = "\t".repeat(Levels);
 
 	Text.lines()

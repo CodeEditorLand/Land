@@ -164,15 +164,22 @@ Family! {
 
 /// SHA-256 over the override's identity, target and guard.
 pub fn Digest_For(Each:&Type) -> String {
+
 	let Precedence = Each.Precedence.to_string();
 
 	Operational::Seal::Digest(&[
 		&Each.ID,
+
 		&Each.Contract,
+
 		&Each.Port,
+
 		&Each.Host,
+
 		&Each.Provider,
+
 		&Precedence,
+
 		&Each.Guard,
 	])
 }
@@ -189,6 +196,7 @@ pub fn Resolve(
 
 	Providers:&[crate::Host::Provider::Type],
 ) -> Result<(String, String), String> {
+
 	let Matches:Vec<&Type> = Overrides
 		.iter()
 		.filter(|Each| Each.Contract == Contract && Each.Port == Port)
@@ -209,8 +217,11 @@ pub fn Resolve(
 
 	let One = ::Kernel::Identity::Unique(
 		&Winners,
+
 		|Each| Each.ID.as_str(),
+
 		&format!("port `{Port}` of `{Contract}`"),
+
 		&format!("overrides at precedence {Top}"),
 	)?
 	.ok_or_else(|| {
@@ -225,6 +236,7 @@ pub fn Resolve(
 		.ok_or_else(|| {
 			format!(
 				"host override `{}` names absent provider `{}`",
+
 				One.ID, One.Provider
 			)
 		})?;
@@ -232,6 +244,7 @@ pub fn Resolve(
 	if Provider.State != "Active" {
 		return Err(format!(
 			"host override `{}` names provider `{}` which is {}",
+
 			One.ID, Provider.ID, Provider.State
 		));
 	}

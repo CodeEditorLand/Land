@@ -11,5 +11,6 @@
 
 /// Renders `Value as const satisfies Type`.
 pub fn Fn(Value:&str, Type:&str) -> String {
+
 	format!("{Value} as const satisfies {Type}")
 }

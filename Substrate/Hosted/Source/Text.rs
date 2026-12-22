@@ -27,10 +27,12 @@ pub mod Splice;
 /// Accumulates text through one canonical interface.
 #[derive(Default)]
 pub struct Builder {
+
 	Parts:Vec<String>,
 }
 
 impl Builder {
+
 	/// An empty builder.
 	pub fn New() -> Self { Self::default() }
 

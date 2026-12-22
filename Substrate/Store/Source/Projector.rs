@@ -116,6 +116,7 @@ pub fn Fn(
 
 	Dir:&Path,
 ) -> Result<Vec<PathBuf>, String> {
+
 	if Element == "All" || Element == "all" {
 		let mut All:Vec<PathBuf> = Vec::new();
 
@@ -130,8 +131,10 @@ pub fn Fn(
 
 	S!(Guard(
 		ModelDir.is_dir(),
+
 		format!(
 			"element `{Element}` has no Model directory at {}",
+
 			ModelDir.display()
 		)
 	));
@@ -195,6 +198,7 @@ pub fn Fn(
 /// Discover the Elements from Cargo's own workspace manifest: the members of
 /// `<Root>/Cargo.toml` whose crate directory holds a projector-owned `Model/`.
 fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
+
 	let Manifest = Root.join("Cargo.toml");
 
 	let Text =
@@ -208,6 +212,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 			.get("workspace")
 			.and_then(|Each| Each.get("members"))
 			.and_then(|Each| Each.as_array()),
+
 		format!("{}: no [workspace] members", Manifest.display())
 	))?;
 
@@ -241,6 +246,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 					let Path = Each.path();
 
 					S!(Extension(Path)) != Some("md")
+
 						|| Recipe_Of(&S!(Path.file_stem()
 								|> Map(|Each| S!(Each.to_str() |> Default))
 								|> Default))
@@ -267,6 +273,7 @@ fn Discover(Root:&Path) -> Result<Vec<(String, PathBuf)>, String> {
 
 /// Record the run as a Receipt: the digest of every file the run wrote.
 fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
+
 	if Files.is_empty() {
 		return;
 	}
@@ -315,6 +322,7 @@ fn Record(Store:&Path, Element:&str, Files:&[PathBuf]) {
 
 	if let Err(Why) =
 		crate::Receipt::Write_With(Store, &[Row], "store:project", &Projection)
+
 	{
 		eprintln!("store: receipt refused: {Why}");
 	}

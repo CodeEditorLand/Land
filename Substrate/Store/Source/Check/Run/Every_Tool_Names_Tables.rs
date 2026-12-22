@@ -16,6 +16,7 @@ use super::super::{Diagnostic, One};
 
 /// Tools read and write only known tables.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// A tool is a replayable helper: the tables it names must exist.
@@ -25,12 +26,19 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		.chain(
 			[
 				"Rail",
+
 				"Touch",
+
 				"Reduction",
+
 				"Selection",
+
 				"Diagnostic",
+
 				"Source",
+
 				"Model",
+
 				"Metadata",
 			]
 			.iter()
@@ -43,8 +51,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Known_Tables.contains(Name) {
 				Out.push(One(
 					"Every_Tool_Names_Tables",
+
 					&Tool.ID,
+
 					"Error",
+
 					&format!("tool names unknown table `{Name}`"),
 				));
 			}

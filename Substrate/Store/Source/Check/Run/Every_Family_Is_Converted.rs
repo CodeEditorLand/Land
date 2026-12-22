@@ -16,11 +16,12 @@ use super::super::{Diagnostic, One};
 
 /// No family module hand-rolls Write or Read.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// No family module hand-rolls Write/Read outside Family!.
 	if let Some(Root) = S!(Parented(Store)) {
-		let Dir = Root.join("Shared").join("Store").join("Source");
+		let Dir = Root.join("Substrate").join("Store").join("Source");
 
 		for At in ::Hosted::Walk::Entries::Fn(&Dir) {
 			if S!(Extension(At)) != Some("rs") {
@@ -39,9 +40,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 			let Hand = Text
 				.contains("\npub fn Write(Store:&Path, Rows:&[Type])")
+
 				|| Text.contains(
 					"\npub fn Write(Store:&Path, Changes:&[Type])",
 				)
+
 				|| Text.contains(
 					"\npub fn Read(Store:&Path) -> Result<Vec<Type>",
 				);
@@ -49,8 +52,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if Hand {
 				Out.push(One(
 					"Every_Family_Is_Converted",
+
 					&Name,
+
 					"Error",
+
 					"family module hand-rolls Write/Read outside Family!",
 				));
 			}

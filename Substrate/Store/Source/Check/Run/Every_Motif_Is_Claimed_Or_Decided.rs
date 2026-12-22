@@ -16,6 +16,7 @@ use super::super::{Diagnostic, One};
 
 /// Every mined motif is claimed or ignored.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every mined motif is claimed or explicitly ignored: the catalogue has no
@@ -31,8 +32,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Motif.Claimed && !Ignored.contains(&Motif.Motif) {
 			Out.push(One(
 				"Every_Motif_Is_Claimed_Or_Decided",
+
 				&Motif.Motif,
+
 				"Error",
+
 				"mined motif is neither claimed nor ignored",
 			));
 		}

@@ -16,6 +16,7 @@ use super::super::{Diagnostic, One};
 
 /// The Require table equals a fresh derivation.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// The authored files (`Require/*.json`) stay the input; the store records
@@ -29,11 +30,16 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if Stored != Wanted {
 			Out.push(One(
 				"Require_Current",
+
 				"Require",
+
 				"Error",
+
 				&format!(
 					"Require table has {} row(s), the files derive {}",
+
 					Stored.len(),
+
 					Wanted.len()
 				),
 			));

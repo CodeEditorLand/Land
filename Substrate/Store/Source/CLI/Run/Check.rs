@@ -10,6 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
+
 	// Store check <store>
 	if Arguments.len() < 2 {
 		super::Usage::Fn();
@@ -17,8 +18,11 @@ pub fn Fn(Arguments:&[String]) {
 
 	let Diagnostics = S!(Take_Ok(
 		crate::Check::Run::Fn(std::path::Path::new(&Arguments[1])),
+
 		Each,
+
 		Why,
+
 		{
 			Compositional::Fatal!("store: {Why}", 1);
 		}
@@ -29,6 +33,7 @@ pub fn Fn(Arguments:&[String]) {
 	for Each in &Diagnostics {
 		println!(
 			"{}\t{}\t{}\t{}",
+
 			Each.Check, Each.Subject, Each.Severity, Each.Message
 		);
 	}

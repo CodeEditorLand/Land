@@ -138,6 +138,7 @@ pub mod Verify;
 ///
 /// Returns a message when no verb was given.
 pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
+
 	macro_rules! Args {
 		($($Word:expr),+ $(,)?) => {
 			vec![$(String::from($Word)),+]
@@ -365,6 +366,7 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 		}) => {
 			Change::Fn(&Args!(
 				"change", Store, Path, Before, After, Predicate, Gate, Verdict,
+
 				At
 			))
 		},

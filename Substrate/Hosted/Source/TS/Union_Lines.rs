@@ -12,6 +12,7 @@
 
 /// Renders a multi-line union expression with one `| <Value>` line per member.
 pub fn Fn(Values:&[String]) -> String {
+
 	if Values.is_empty() {
 		return "never".to_string();
 	}

@@ -20,6 +20,7 @@ use LibraryStore::Discard;
 
 #[test]
 fn ack_answers_null_and_keeps_its_reason() {
+
 	let Reason = Discard::Reason::New("Test:NoOp");
 
 	assert_eq!(Reason.As_Str(), "Test:NoOp");
@@ -31,6 +32,7 @@ fn ack_answers_null_and_keeps_its_reason() {
 
 #[test]
 fn ack_with_answers_null_for_a_non_string_error_type() {
+
 	#[derive(Debug)]
 	enum Other {
 		_Unused,
@@ -44,6 +46,7 @@ fn ack_with_answers_null_for_a_non_string_error_type() {
 
 #[test]
 fn unhandled_and_routed_refuse_a_missing_route() {
+
 	let Err(Error) = Discard::Unhandled("x:y") else {
 		panic!("an unhandled command must be an error");
 	};
@@ -54,12 +57,14 @@ fn unhandled_and_routed_refuse_a_missing_route() {
 
 	assert_eq!(
 		Discard::Routed(Some(Ok(serde_json::json!(1))), "x:y").expect("routed"),
+
 		serde_json::json!(1)
 	);
 }
 
 #[test]
 fn scan_counts_silent_nulls_and_typed_acks() {
+
 	let Source = r#"
 		fn F() {
 			let _ = Ok(Value::Null);

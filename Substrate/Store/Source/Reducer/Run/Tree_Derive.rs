@@ -14,6 +14,7 @@ use std::path::Path;
 
 /// Derive Tree rows and record the reduction.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Rows = crate::Tree::Derive(Store)?;
 
 	crate::Tree::Write(Store, &Rows)?;
@@ -32,7 +33,9 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Ok(format!(
 		"derive Tree::Derive -> {} tree(s), reduction {:?}",
+
 		Rows.len(),
+
 		Seq
 	))
 }

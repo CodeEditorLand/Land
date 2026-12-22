@@ -19,16 +19,20 @@ use Hosted::Template;
 
 #[test]
 fn Template_Replaces_And_Renders_Items() {
+
 	assert_eq!(
 		Template::Apply::Fn(
 			"// source __SOURCE__\nconst Rows = [/* __ROWS__ */];",
+
 			&[("__SOURCE__", "a.rs"), ("__ROWS__", "x")],
 		),
+
 		"// source a.rs\nconst Rows = [/* x */];"
 	);
 
 	assert_eq!(
 		Template::Apply::Fn("__UNKNOWN__", &[("__KNOWN__", "x")]),
+
 		"__UNKNOWN__"
 	);
 
@@ -36,6 +40,7 @@ fn Template_Replaces_And_Renders_Items() {
 
 	assert_eq!(
 		Template::Items::Fn(&["a".to_string(), "b".to_string()], "\t"),
+
 		"\n\ta,\n\tb,\n"
 	);
 
@@ -43,6 +48,7 @@ fn Template_Replaces_And_Renders_Items() {
 
 	assert_eq!(
 		Template::Lines::Fn(&["a".to_string(), "b".to_string()], "\t"),
+
 		"\ta\n\tb"
 	);
 }

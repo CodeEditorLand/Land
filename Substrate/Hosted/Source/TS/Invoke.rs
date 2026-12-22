@@ -12,5 +12,6 @@
 
 /// Renders `<Target>.<Name>(<Args>)` without a trailing semicolon.
 pub fn Fn(Target:&str, Name:&str, Args:&str) -> String {
+
 	format!("{Target}.{Name}({Args})")
 }

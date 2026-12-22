@@ -21,6 +21,7 @@ pub fn Key(ID:u64) -> String { format!("{ID:016x}") }
 
 /// Parse a canonical 16-hex cell key back to the 64-bit id.
 pub fn Parse_Key(Cell:&str) -> Result<u64, String> {
+
 	if Cell.len() != 16 || !Cell.chars().all(|Each| Each.is_ascii_hexdigit()) {
 		return Err(format!("S2 cell key `{Cell}` is not 16 hex digits"));
 	}
@@ -32,6 +33,7 @@ pub fn Parse_Key(Cell:&str) -> Result<u64, String> {
 /// The level of a cell id: 30 minus half the trailing-zero count of its
 /// lowest set bit (the sentinel bit at `2 * (30 - level)`).
 pub fn Level(ID:u64) -> u8 {
+
 	let Lsb = ID & ID.wrapping_neg();
 
 	30u8.saturating_sub((Lsb.trailing_zeros() / 2) as u8)
@@ -42,6 +44,7 @@ pub fn Face(ID:u64) -> u8 { (ID >> 61) as u8 }
 
 /// The parent cell id, or `None` for a face root (level 0).
 pub fn Parent(ID:u64) -> Option<u64> {
+
 	if Level(ID) == 0 {
 		return None;
 	}
@@ -55,6 +58,7 @@ pub fn Parent(ID:u64) -> Option<u64> {
 /// Child `i` replaces the parent's sentinel bit with `2 * i + 1` at the next
 /// two-bit position: `child = parent - lsb + (2i + 1) * (lsb >> 2)`.
 pub fn Child(Parent:u64, Index:u8) -> Result<u64, String> {
+
 	if Index > 3 {
 		return Err(format!("S2 child index {Index} is not 0..=3"));
 	}
@@ -76,6 +80,7 @@ pub fn Child(Parent:u64, Index:u8) -> Result<u64, String> {
 
 /// FNV-1a 64-bit hash of a string: the deterministic embedding input.
 pub fn Hash(Text:&str) -> u64 {
+
 	let mut Hash = 0xCBF29CE484222325u64;
 
 	for Byte in Text.as_bytes() {
@@ -90,6 +95,7 @@ pub fn Hash(Text:&str) -> u64 {
 /// Walk from the face-0 root down `Levels` levels, two bits of `Hash` per
 /// level (top bits first): the deterministic cell embedding of a text.
 pub fn Cell_Of_Hash(Hash:u64, Levels:u8) -> u64 {
+
 	let Levels = Levels.min(30);
 
 	let mut Cell = 1u64 << 60;
@@ -97,6 +103,7 @@ pub fn Cell_Of_Hash(Hash:u64, Levels:u8) -> u64 {
 	for Step in 0..Levels {
 		Cell = Child(
 			Cell,
+
 			((Hash >> 62u32.saturating_sub(u32::from(Step) * 2)) & 0b11) as u8,
 		)
 		.unwrap_or(Cell);
@@ -108,12 +115,14 @@ pub fn Cell_Of_Hash(Hash:u64, Levels:u8) -> u64 {
 /// The canonical 16-hex cell key of `Text` at `Levels` levels under the
 /// face-0 root: the deterministic address of a name in the store.
 pub fn Key_Of(Text:&str, Levels:u8) -> String {
+
 	Key(Cell_Of_Hash(Hash(Text), Levels))
 }
 
 /// Whether `Cell` is inside the subtree of `Parent` (same face, level at or
 /// below `Parent`): the cell's numeric range contains it.
 pub fn Contains(Parent:u64, Cell:u64) -> bool {
+
 	if Face(Parent) != Face(Cell) {
 		return false;
 	}
@@ -130,6 +139,7 @@ pub fn Contains(Parent:u64, Cell:u64) -> bool {
 /// The inclusive key bounds of a cell's subtree for a range scan:
 /// `(key(min), key(max))`.
 pub fn Range(Cell:u64) -> (String, String) {
+
 	let Lsb = Cell & Cell.wrapping_neg();
 
 	if Lsb == 0 {
@@ -141,6 +151,7 @@ pub fn Range(Cell:u64) -> (String, String) {
 
 /// The inclusive key bounds of `Text`'s subtree at `Levels` levels.
 pub fn Range_Of(Text:&str, Levels:u8) -> (String, String) {
+
 	Range(Cell_Of_Hash(Hash(Text), Levels))
 }
 
@@ -152,9 +163,11 @@ pub const Part_Levels:u8 = 4;
 /// `Part_Levels` levels from its hash, so `[A]` is the ancestor of `[A, B]`.
 /// Refuses a path deeper than the 30 available levels.
 pub fn Cell_Of_Path(Parts:&[&str]) -> Result<u64, String> {
+
 	if Parts.len() * usize::from(Part_Levels) > 30 {
 		return Err(format!(
 			"path of {} parts exceeds the 30 S2 levels",
+
 			Parts.len()
 		));
 	}
@@ -167,6 +180,7 @@ pub fn Cell_Of_Path(Parts:&[&str]) -> Result<u64, String> {
 		for Step in 0..Part_Levels {
 			Cell = Child(
 				Cell,
+
 				((Hash >> 62u32.saturating_sub(u32::from(Step) * 2)) & 0b11)
 					as u8,
 			)?;
@@ -178,16 +192,19 @@ pub fn Cell_Of_Path(Parts:&[&str]) -> Result<u64, String> {
 
 /// The canonical key of a hierarchy path (see `Cell_Of_Path`).
 pub fn Key_Of_Path(Parts:&[&str]) -> Result<String, String> {
+
 	Ok(Key(Cell_Of_Path(Parts)?))
 }
 
 /// The S2 token of a cell id: lowercase hex with trailing zeros trimmed.
 pub fn Token(ID:u64) -> String {
+
 	format!("{ID:016x}").trim_end_matches('0').to_string()
 }
 
 /// Sort and dedup cell keys into a canonical comma-joined cover.
 pub fn Cover(Cells:&[String]) -> String {
+
 	let mut Sorted:Vec<String> =
 		Cells.iter().filter(|Each| Parse_Key(Each).is_ok()).cloned().collect();
 
@@ -200,11 +217,13 @@ pub fn Cover(Cells:&[String]) -> String {
 
 /// The path's cells, in path order.
 pub fn Path_Cells(Path:&str) -> Vec<String> {
+
 	Path.split('>').filter(|Each| !Each.is_empty()).map(String::from).collect()
 }
 
 /// Parse every cell in a `>`-joined path, refusing the first bad key.
 pub fn Validate_Path(Path:&str) -> Result<(), String> {
+
 	for Cell in Path_Cells(Path) {
 		Parse_Key(&Cell)?;
 	}
@@ -214,6 +233,7 @@ pub fn Validate_Path(Path:&str) -> Result<(), String> {
 
 /// Parse every cell in a comma-joined region, refusing the first bad key.
 pub fn Validate_Region(Region:&str) -> Result<(), String> {
+
 	for Cell in Region.split(',').filter(|Each| !Each.is_empty()) {
 		Parse_Key(Cell)?;
 	}

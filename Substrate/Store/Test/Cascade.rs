@@ -76,6 +76,7 @@ fn Seed(At:&std::path::Path) {
 }
 
 fn Edge(ID:&str, From:&str, To:&str, Kind:&str) -> Connection::Type {
+
 	Connection::Type {
 		From:From.to_string(),
 

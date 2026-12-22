@@ -17,5 +17,6 @@
 
 /// Whether the sources span at least two distinct known lineages.
 pub fn Fn(Sources:&[String]) -> bool {
+
 	super::IndependentFamilies::Fn(Sources).len() >= 2
 }

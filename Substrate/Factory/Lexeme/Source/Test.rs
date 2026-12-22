@@ -15,6 +15,7 @@
 use super::*;
 
 fn Expand_Result(Source:&str) -> Result<String, String> {
+
 	let Stream =
 		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 
@@ -31,12 +32,14 @@ fn Expand_Pipeline(Source:&str) -> String { Expand(Source) }
 
 #[test]
 fn the_shapes_emit_their_templates() {
+
 	let Texted = Expand(r#"Texted(Param, "commandId", "")"#);
 
 	assert!(Texted.contains(". get (\"commandId\")"), "{Texted}");
 
 	assert!(
 		Texted.contains(". and_then (:: serde_json :: Value :: as_str)"),
+
 		"{Texted}"
 	);
 
@@ -46,6 +49,7 @@ fn the_shapes_emit_their_templates() {
 
 	assert!(
 		Digest.contains("from_slice ::<:: serde_json :: Value > (&& Prior)"),
+
 		"{Digest}"
 	);
 
@@ -65,6 +69,7 @@ fn the_shapes_emit_their_templates() {
 
 	assert!(
 		Spanned.contains("format ! (\"{}: {}\" , \"label\" , Problem)"),
+
 		"{Spanned}"
 	);
 
@@ -90,6 +95,7 @@ fn the_shapes_emit_their_templates() {
 
 	assert!(
 		Texted_List.contains(". map (| Each | Each . to_string ())"),
+
 		"{Texted_List}"
 	);
 
@@ -99,20 +105,24 @@ fn the_shapes_emit_their_templates() {
 
 	assert!(
 		Keyed_List.contains(". map (| Each | Each . Key ())"),
+
 		"{Keyed_List}"
 	);
 }
 
 #[test]
 fn a_pipe_of_atoms_equals_the_shape() {
+
 	assert_eq!(
 		Expand_Pipeline(r#"Param |> Key("commandId") |> Texted |> Or("")"#),
+
 		Expand(r#"Texted(Param, "commandId", "")"#)
 	);
 }
 
 #[test]
 fn every_shape_has_a_stable_number() {
+
 	let Table = Compile::Fn().expect("the shared lexicon compiles");
 
 	let mut ID_List:Vec<u16> = Table.Shape.iter().map(|Each| Each.ID).collect();
@@ -124,6 +134,7 @@ fn every_shape_has_a_stable_number() {
 
 #[test]
 fn every_atom_is_a_single_step() {
+
 	let Table = Compile::Fn().expect("the shared lexicon compiles");
 
 	let Name:Vec<&str> =
@@ -141,12 +152,14 @@ fn every_atom_is_a_single_step() {
 
 	assert_eq!(
 		Name.len(),
+
 		Name.iter().collect::<bbtree::unsync::BBTreeSet<_>>().len()
 	);
 }
 
 #[test]
 fn an_unknown_shape_is_refused_by_name() {
+
 	let Why = Expand_Result("Missing(Value)").expect_err("refused");
 
 	assert!(Why.contains("unknown shape `Missing`"), "{Why}");
@@ -154,6 +167,7 @@ fn an_unknown_shape_is_refused_by_name() {
 
 #[test]
 fn a_wrong_argument_count_is_refused() {
+
 	let Why = Expand_Result(r#"Texted(Param, "key")"#).expect_err("refused");
 
 	assert!(Why.contains("expects 3 arguments, got 2"), "{Why}");
@@ -161,6 +175,7 @@ fn a_wrong_argument_count_is_refused() {
 
 #[test]
 fn an_unknown_atom_in_a_pipe_is_refused() {
+
 	let Why = Expand_Result("Param |> Missing()").expect_err("refused");
 
 	assert!(Why.contains("unknown atom or shape `Missing`"), "{Why}");
@@ -168,8 +183,10 @@ fn an_unknown_atom_in_a_pipe_is_refused() {
 
 #[test]
 fn a_shape_step_in_a_call_pipe_equals_the_shape() {
+
 	assert_eq!(
 		Expand_Pipeline(r#"Param |> Texted("commandId", "")"#),
+
 		Expand(r#"Texted(Param, "commandId", "")"#)
 	);
 }
@@ -178,6 +195,7 @@ fn a_shape_step_in_a_call_pipe_equals_the_shape() {
 struct Rng(u64);
 
 impl Rng {
+
 	fn Next(&mut self) -> u64 {
 		self.0 = self
 			.0
@@ -194,55 +212,104 @@ impl Rng {
 
 #[test]
 fn malformed_inputs_never_panic() {
+
 	let Piece:&[&str] = &[
 		"Texted",
+
 		"Owned",
+
 		"Numbered",
+
 		"Digest",
+
 		"Locked",
+
 		"Since",
+
 		"Head",
+
 		"Valued",
+
 		"Parented",
+
 		"Try",
+
 		"Or_Map",
+
 		"Keyed",
+
 		"Identified",
+
 		"Spanned",
+
 		"Texted_List",
+
 		"Keyed_List",
+
 		"Name",
+
 		"Extension",
+
 		"Or",
+
 		"Default",
+
 		"Ok",
+
 		"Require",
+
 		"Context",
+
 		"Key",
+
 		"Texted",
+
 		"Genic",
+
 		"Text",
+
 		"Missing",
+
 		"(",
+
 		")",
+
 		",",
+
 		"x",
+
 		"\"k\"",
+
 		"0",
+
 		"?",
+
 		"::",
+
 		".",
+
 		"|",
+
 		"|>",
+
 		"{",
+
 		"}",
+
 		"[",
+
 		"]",
+
 		"&",
+
 		"=",
+
 		"await",
+
 		"->",
+
 		"!",
+
 		"#",
 	];
 
@@ -271,6 +338,7 @@ fn malformed_inputs_never_panic() {
 
 #[test]
 fn deep_nesting_is_refused_not_fatal() {
+
 	let Deep = format!("Texted({}x{}", "(".repeat(300), ")".repeat(300));
 
 	let _ = Expand_Result(&Deep);
@@ -282,6 +350,7 @@ fn deep_nesting_is_refused_not_fatal() {
 
 #[test]
 fn local_block_emits_wrapper() {
+
 	let Pieces = From_Stream(
 		r#"local M
 shape Header_Text(Value, Key) = quote { (#Value).get(#Key) };"#
@@ -298,6 +367,7 @@ shape Header_Text(Value, Key) = quote { (#Value).get(#Key) };"#
 
 #[test]
 fn local_control_flow_expands() {
+
 	let Local = Factory::Local::Fn(
 		r#"
 use Lexeme::L;
@@ -324,6 +394,7 @@ fn g(x:Option<u32>) {
 }
 "#,
 		&Local,
+
 		"test.rs",
 	)
 	.expect("expansion");
@@ -335,10 +406,12 @@ fn g(x:Option<u32>) {
 
 #[test]
 fn uri_value_decodes_file_urls() {
+
 	let Out = Expand("Uri_Value(Param)");
 
 	assert!(
 		syn::parse_str::<syn::Expr>(&Out).is_ok(),
+
 		"Uri_Value must expand to one Rust expression: {Out}"
 	);
 

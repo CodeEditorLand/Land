@@ -12,6 +12,7 @@
 
 /// Joins non-empty lines with one newline and ends with one newline.
 pub fn Fn(Items:&[String]) -> String {
+
 	let Items:Vec<&str> = Items
 		.iter()
 		.map(String::as_str)

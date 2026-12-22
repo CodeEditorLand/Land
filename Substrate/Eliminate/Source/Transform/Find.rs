@@ -30,6 +30,7 @@
 //! - Does not descend into a `quote!` token stream.
 
 use proc_macro2::{Delimiter, Span, TokenStream, TokenTree};
+
 use syn::{
 	Expr,
 	Stmt,
@@ -41,6 +42,7 @@ use super::{Count, Live, Paren};
 /// Where the one read sits, and whether its replacement must be wrapped.
 #[derive(Debug, Clone)]
 pub struct Struct {
+
 	/// The span of the identifier token that is the read.
 	pub Span:Span,
 
@@ -77,6 +79,7 @@ pub struct Struct {
 
 /// The first read of `Target` in `Stmt`, with its replacement's wrap rule.
 pub fn Fn(Stmt:&Stmt, Target:&str, Initializer:&Expr) -> Option<Struct> {
+
 	let mut Finder = Struct_Finder {
 		Found:None,
 
@@ -98,6 +101,7 @@ pub fn Fn(Stmt:&Stmt, Target:&str, Initializer:&Expr) -> Option<Struct> {
 
 /// The visitor that locates one identifier occurrence.
 struct Struct_Finder<'a> {
+
 	/// The identifier name to locate.
 	Target:&'a str,
 
@@ -118,6 +122,7 @@ struct Struct_Finder<'a> {
 }
 
 impl<'a, 'ast> Visit<'ast> for Struct_Finder<'a> {
+
 	fn visit_expr(&mut self, Node:&'ast Expr) {
 		match self.Found {
 			Some(_) => return,
@@ -485,6 +490,7 @@ impl<'a, 'ast> Visit<'ast> for Struct_Finder<'a> {
 }
 
 impl<'a> Struct_Finder<'a> {
+
 	/// Locate the target inside a macro token stream: a plain identifier
 	/// token is replaced by the initialiser, and a `{Name}` format capture
 	/// inside a string literal is renamed to a plain path or literal.
@@ -584,6 +590,7 @@ impl<'a> Struct_Finder<'a> {
 /// The AST visitor tracks these positions on parsed expressions; a macro's
 /// tokens are flat, so the neighbouring tokens decide instead.
 fn Borrowed(Trees:&[TokenTree], Index:usize) -> bool {
+
 	let Before = match Index {
 		0 => None,
 
@@ -627,6 +634,7 @@ fn Borrowed(Trees:&[TokenTree], Index:usize) -> bool {
 /// The last path segment of a macro's invocation path, e.g. `json` for
 /// `serde_json::json!`.
 fn MacroName(Mac:&syn::Macro) -> Option<String> {
+
 	Mac.path.segments.last().map(|Each| Each.ident.to_string())
 }
 
@@ -634,6 +642,7 @@ fn MacroName(Mac:&syn::Macro) -> Option<String> {
 /// interpolation (`#name`), not ordinary expression positions, so a binding
 /// must never be spliced into it.
 pub fn Is_Quote(Mac:&syn::Macro) -> bool {
+
 	match Mac.path.segments.last() {
 		Some(Each) => {
 			let Name = Each.ident.to_string();

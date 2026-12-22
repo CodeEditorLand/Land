@@ -23,6 +23,7 @@
 use std::{cell::RefCell, path::Path, sync::OnceLock};
 
 use redb::{ReadableDatabase, ReadableTable, TableDefinition};
+
 use serde::{Serialize, de::DeserializeOwned};
 
 // The active write transaction of the current thread: a `Write_Rows` (or a
@@ -44,6 +45,7 @@ thread_local! {
 /// Append one `Commitlog` row for the transaction's write set before commit.
 /// A transaction with no writes (read-only) appends nothing.
 fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
+
 	let Writes:Vec<String> =
 		Pending_Writes.with(|Cell| Cell.borrow_mut().drain(..).collect());
 
@@ -113,6 +115,7 @@ fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
 
 	S!(Try(Meta.insert(
 		Tabular::Table::Metadata_For("commitlog").as_str(),
+
 		Schema_Bytes.as_slice(),
 	)))?;
 
@@ -130,6 +133,7 @@ fn Record_Commitlog(Write:&redb::WriteTransaction) -> Result<(), String> {
 /// Clear every event table written in the active transaction: event rows are
 /// visible to hooks and reducers inside the transaction and gone at commit.
 fn Clear_Events(Write:&redb::WriteTransaction) -> Result<(), String> {
+
 	let Events:Vec<TableDefinition<'static, &'static str, &'static [u8]>> =
 		Pending_Events.with(|Cell| Cell.borrow_mut().drain(..).collect());
 
@@ -152,6 +156,7 @@ fn Clear_Events(Write:&redb::WriteTransaction) -> Result<(), String> {
 /// regenerable, so that trade-off is opt-in for build pipelines, never the
 /// default.
 fn Non_Durable() -> bool {
+
 	static Opt_In:OnceLock<bool> = OnceLock::new();
 
 	*Opt_In.get_or_init(|| {
@@ -170,6 +175,7 @@ pub fn Txn<T>(
 
 	Work:impl FnOnce() -> Result<T, String>,
 ) -> Result<T, String> {
+
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Work();
 	}
@@ -243,6 +249,7 @@ pub fn Write_Rows<T:Serialize>(
 
 	Event:bool,
 ) -> Result<usize, String> {
+
 	// Validate before opening the write transaction: a cross-table validation
 	// reads other tables, and redb refuses a second handle on the same file
 	// while one is open.
@@ -260,6 +267,7 @@ pub fn Write_Rows<T:Serialize>(
 
 		S!(Guard(
 			Seen.insert(At.clone()),
+
 			format!(
 				"duplicate key `{At}`: a family table holds one row per key"
 			)
@@ -305,7 +313,9 @@ pub fn Write_Rows<T:Serialize>(
 		Pending_Writes.with(|Cell| {
 			Cell.borrow_mut().push(format!(
 				"{Name}:{Count}\u{1}{}\u{1}{}",
+
 				Added.join("\u{2}"),
+
 				Removed.join("\u{2}")
 			));
 		});
@@ -339,6 +349,7 @@ fn Write_Active(
 
 	Append:bool,
 ) -> Result<Vec<String>, String> {
+
 	Active.with(|Cell| {
 		let Borrow = Cell.borrow();
 
@@ -394,6 +405,7 @@ fn Write_Active(
 
 			S!(Try(Meta.insert(
 				Tabular::Table::Metadata_For(Projection_Name).as_str(),
+
 				Bytes.as_slice(),
 			)))?;
 
@@ -445,6 +457,7 @@ fn Write_Active(
 			if let Some(Prior) = Prior {
 				S!(Try(Meta.insert(
 					format!("Metadata/{Projection_Name}/previous").as_str(),
+
 					Prior.as_slice(),
 				)))?;
 
@@ -498,6 +511,7 @@ pub fn Read_Rows<T:DeserializeOwned>(
 
 	_Key:impl Fn(&T) -> String,
 ) -> Result<Vec<T>, String> {
+
 	let mut Out:Vec<T> = Vec::new();
 
 	if Active.with(|Cell| Cell.borrow().is_some()) {
@@ -564,6 +578,7 @@ pub fn Read_Range<T:DeserializeOwned>(
 
 	End:&str,
 ) -> Result<Vec<T>, String> {
+
 	let mut Out:Vec<T> = Vec::new();
 
 	if Active.with(|Cell| Cell.borrow().is_some()) {
@@ -621,6 +636,7 @@ pub fn Read_Range<T:DeserializeOwned>(
 /// there is one (a check running inside a reducer sees its uncommitted
 /// writes), else from a read-only snapshot.
 pub fn Read_Metadata(Store:&Path, Key:&str) -> Result<Option<Vec<u8>>, String> {
+
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Active.with(|Cell| {
 			let Borrow = Cell.borrow();
@@ -662,6 +678,7 @@ pub fn Write_Metadata(
 
 	Value:&serde_json::Value,
 ) -> Result<(), String> {
+
 	let Bytes = S!(Try(serde_json::to_vec(Value)))?;
 
 	if Active.with(|Cell| Cell.borrow().is_some()) {
@@ -713,6 +730,7 @@ pub fn Write_With<T>(
 
 	Write_Rows:fn(&Path, &[T]) -> Result<usize, String>,
 ) -> Result<usize, String> {
+
 	let Count = Write_Rows(Store, Row)?;
 
 	let Metadata = serde_json::json!({
@@ -726,7 +744,9 @@ pub fn Write_With<T>(
 
 	Write_Metadata(
 		Store,
+
 		&Tabular::Table::Metadata_For(Projection),
+
 		&Metadata,
 	)?;
 
@@ -741,6 +761,7 @@ pub fn Set_Digest<T>(
 
 	Digest:impl Fn(&T) -> &str,
 ) -> String {
+
 	let mut Lines:Vec<String> = Rows
 		.iter()
 		.map(|Each| format!("{}|{}", ID(Each), Digest(Each)))
@@ -760,6 +781,7 @@ pub fn Has_Row(
 
 	Key:&str,
 ) -> Result<bool, String> {
+
 	if Active.with(|Cell| Cell.borrow().is_some()) {
 		return Active.with(|Cell| {
 			let Borrow = Cell.borrow();
@@ -797,110 +819,205 @@ pub fn Has_Row(
 
 /// The families exposed to consumers and `Generated/` (`Visibility: Public`).
 pub fn Public() -> Vec<Tabular::Descriptor::Descriptor> {
+
 	All().into_iter().filter(|Each| Each.Visibility == "Public").collect()
 }
 
 /// The server-side-only families (`Visibility: Internal`).
 pub fn Internal() -> Vec<Tabular::Descriptor::Descriptor> {
+
 	All().into_iter().filter(|Each| Each.Visibility == "Internal").collect()
 }
 
 /// The registry of declared families. A new family is one `Family!`
 /// declaration and one line here.
 pub fn All() -> Vec<Tabular::Descriptor::Descriptor> {
+
 	vec![
 		crate::Error::Descriptor(),
+
 		crate::Need::Descriptor(),
+
 		crate::Terminal::Descriptor(),
+
 		crate::Selection::Descriptor(),
+
 		crate::Constraint::Descriptor(),
+
 		crate::Capability::Descriptor(),
+
 		crate::Composition::Descriptor(),
+
 		crate::Route::Descriptor(),
+
 		crate::Feature::Descriptor(),
+
 		crate::StateFamily::Descriptor(),
+
 		crate::Event::Descriptor(),
+
 		crate::State::Descriptor(),
+
 		crate::Delta::Descriptor(),
+
 		crate::Position::Descriptor(),
+
 		crate::Env::Descriptor(),
+
 		crate::Require::Descriptor(),
+
 		crate::Policy::Descriptor(),
+
 		crate::Round::Descriptor(),
+
 		crate::Reference::Descriptor(),
+
 		crate::Extension::Descriptor(),
+
 		crate::Workaround::Descriptor(),
+
 		crate::Obligation::Descriptor(),
+
 		crate::Placement::Descriptor(),
+
 		crate::ExtensionPoint::Descriptor(),
+
 		crate::Keybinding::Descriptor(),
+
 		crate::Menu::Descriptor(),
+
 		crate::Boundary::Descriptor(),
+
 		crate::Decision::Descriptor(),
+
 		crate::Substitution::Descriptor(),
+
 		crate::Port::Descriptor(),
+
 		crate::Step::Descriptor(),
+
 		crate::Tree::Descriptor(),
+
 		crate::Adapter::Descriptor(),
+
 		crate::Candidate::Descriptor(),
+
 		crate::Tool::Descriptor(),
+
 		crate::Session::Descriptor(),
+
 		crate::Turn::Descriptor(),
+
 		crate::FactKind::Descriptor(),
+
 		crate::Mined::Descriptor(),
+
 		crate::Host::Descriptor(),
+
 		crate::Host::Entry::Descriptor(),
+
 		crate::Hook::Descriptor(),
+
 		crate::Schedule::Descriptor(),
+
 		crate::Connection::Descriptor(),
+
 		crate::Commitlog::Descriptor(),
+
 		crate::Freeze::Descriptor(),
+
 		crate::Lock::Descriptor(),
+
 		crate::View::Descriptor(),
+
 		crate::ProducedBy::Descriptor(),
+
 		crate::Concept::Descriptor(),
+
 		crate::Column::Descriptor(),
+
 		crate::Filter::Descriptor(),
+
 		crate::Listener::Descriptor(),
+
 		crate::Index::Descriptor(),
+
 		crate::Consumer::Descriptor(),
+
 		crate::Mechanism::Descriptor(),
+
 		crate::Surface::Descriptor(),
+
 		crate::Rule::Descriptor(),
+
 		crate::Probe::Descriptor(),
+
 		crate::Host::Contract::Descriptor(),
+
 		crate::Host::Provider::Descriptor(),
+
 		crate::Host::Override::Descriptor(),
+
 		crate::Host::Substitution::Descriptor(),
+
 		crate::Provider::Descriptor(),
+
 		crate::Transition::Descriptor(),
+
 		crate::ControlFlow::Descriptor(),
+
 		crate::FlowProjection::Descriptor(),
+
 		crate::S2::Cell::Descriptor(),
+
 		crate::S2::Shape::Descriptor(),
+
 		crate::S2::Invocation::Descriptor(),
+
 		crate::S2::Sequence::Descriptor(),
+
 		crate::S2::Flow::Descriptor(),
+
 		crate::S2::Link::Descriptor(),
+
 		crate::Host::Template::Descriptor(),
+
 		crate::S2::Policy::Descriptor(),
+
 		crate::Change::Descriptor(),
+
 		crate::Channel::Descriptor(),
+
 		crate::Check::Descriptor(),
+
 		crate::Command::Descriptor(),
+
 		crate::Condition::Descriptor(),
+
 		crate::Key::Descriptor(),
+
 		crate::Machine::Descriptor(),
+
 		crate::Manifest::Descriptor(),
+
 		crate::Plan::Descriptor(),
+
 		crate::Proxy::Descriptor(),
+
 		crate::Rail::Descriptor(),
+
 		crate::Receipt::Descriptor(),
+
 		crate::Reducer::Descriptor(),
+
 		crate::Reduction::Descriptor(),
+
 		crate::Requirement::Descriptor(),
+
 		crate::Schema::Descriptor(),
+
 		crate::Service::Descriptor(),
+
 		crate::Subscription::Descriptor(),
 	]
 }
@@ -1145,6 +1262,7 @@ pub fn Txn_Write<T>(
 
 	Work:impl FnOnce(&redb::WriteTransaction) -> Result<T, String>,
 ) -> Result<T, String> {
+
 	Txn(Store, || {
 		Active.with(|Cell| {
 			let Borrow = Cell.borrow();
@@ -1171,6 +1289,7 @@ pub fn Write_Encoded(
 
 	Encoded:&[(String, Vec<u8>)],
 ) -> Result<usize, String> {
+
 	if !In_Txn() {
 		let Inner = Tabular::Open::Write(Store)?;
 
@@ -1215,24 +1334,28 @@ pub fn Select<T, K:Ord>(
 
 	Key:impl Fn(&T) -> K,
 ) -> Vec<T> {
+
 	Tabular::Select::Select(Rows, Predicate, Key)
 }
 
 /// Sort rows in place by a projected key: the shared tail of every `For_*`
 /// / `Reading` helper.
 pub fn Sort_By<T, K:Ord>(Rows:&mut [T], Key:impl Fn(&T) -> K) {
+
 	Tabular::Select::Sort_By(Rows, Key);
 }
 
 /// SHA-256 over `(key, bytes)` pairs sorted by key: the family's canonical
 /// digest.
 pub fn Digest_Rows(Rows:Vec<(String, Vec<u8>)>) -> String {
+
 	Operational::Seal::Digest_Rows(Rows)
 }
 
 /// The canonical digest of one family's stored table (empty when the family
 /// has no rows or no such family exists).
 pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
+
 	let Families = All();
 
 	let One =
@@ -1263,6 +1386,7 @@ pub fn Table_Digest(Store:&Path, Name:&str) -> Result<String, String> {
 
 /// The digest recorded for a family in `Metadata/<Family>/digest`, if any.
 pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
+
 	let Inner = Tabular::Open::Read(Store)?;
 
 	let Read = S!(Try(Inner.begin_read()))?;
@@ -1297,6 +1421,7 @@ pub fn Stored_Digest(Store:&Path, Name:&str) -> Result<Option<String>, String> {
 /// family, so a table written before its declaration carried a `Projection`
 /// still gets its canonical digest.
 pub fn Rehash(Store:&Path) -> Result<usize, String> {
+
 	let Families = All();
 
 	let mut Digests:Vec<(String, String)> = Vec::new();
@@ -1335,6 +1460,7 @@ pub fn Rehash(Store:&Path) -> Result<usize, String> {
 
 			S!(Try(Meta.insert(
 				format!("Metadata/{Projection}/digest").as_str(),
+
 				Bytes.as_slice(),
 			)))?;
 		}

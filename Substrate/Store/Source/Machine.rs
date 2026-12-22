@@ -67,76 +67,146 @@ Family! {
 
 /// The authored protocol machines.
 fn Defaults_Decl() -> Vec<Type> {
+
 	let Row:&[(&str, &str, &str, &str, &str)] = &[
 		("Requirement", "Open", "Gate", "Satisfied", "Model::Gate"),
+
 		("Requirement", "Open", "Fail", "Violated", "Gate"),
+
 		("Requirement", "Satisfied", "Drift", "Open", "Model::Gate"),
+
 		("Requirement", "Open", "Waive", "Waived", "Decision"),
+
 		("Requirement", "Violated", "Fix", "Open", "Change"),
+
 		("Hole", "Open", "Fill", "Filled", "Substitution"),
+
 		("Hole", "Open", "Stub", "Stub", "Decision"),
+
 		("Hole", "Open", "Refuse", "Refused", "Decision"),
+
 		("Hole", "Stub", "Fill", "Filled", "Substitution"),
+
 		("Boundary", "Discovered", "Contract", "Contracted", "Schema"),
+
 		("Boundary", "Contracted", "Bridge", "Bridged", "Impl"),
+
 		("Boundary", "Bridged", "Verify", "Substituted", "Differential"),
+
 		("Boundary", "Substituted", "Retire", "Retired", "Prune"),
+
 		("Route", "Undecided", "Decide", "Routed", "Decision"),
+
 		("Route", "Undecided", "Delegate", "Delegated", "Decision"),
+
 		("Route", "Undecided", "Refuse", "Refused", "Decision"),
+
 		("Route", "Routed", "Verify", "Verified", "Gate"),
+
 		("Fact", "Registered", "Derive", "Derived", "Collector"),
+
 		("Fact", "Derived", "Project", "Projected", "Projection"),
+
 		("Fact", "Projected", "Require", "Required", "Model::Check"),
+
 		("Fact", "Required", "Gate", "Gated", "Gate"),
+
 		("Fact", "Gated", "Receipt", "Receipted", "Receipt"),
+
 		("Fact", "Receipted", "Land", "Landed", "Change"),
+
 		("Norm", "Authored", "Instantiate", "Instantiated", "Subjects"),
+
 		("Norm", "Instantiated", "Enforce", "Enforced", "Gate"),
+
 		("Norm", "Enforced", "Gate", "Satisfied", "Gate"),
+
 		("Norm", "Enforced", "Fail", "Open", "Gate"),
+
 		("Round", "Idle", "Derive", "Deriving", "Clock"),
+
 		("Round", "Deriving", "Project", "Projecting", "Model"),
+
 		("Round", "Projecting", "Require", "Requiring", "Requirement"),
+
 		("Round", "Requiring", "Gate", "Gating", "Gate"),
+
 		("Round", "Gating", "Receipt", "Receipting", "Receipt"),
+
 		("Round", "Receipting", "Land", "Landing", "Change"),
+
 		("Round", "Landing", "Settle", "Converged", "Round"),
+
 		("Document", "Opened", "Open", "Clean", "File"),
+
 		("Document", "Clean", "Edit", "Dirty", "Change"),
+
 		("Document", "Dirty", "Edit", "Dirty", "Change"),
+
 		("Document", "Dirty", "Save", "Clean", "Storage"),
+
 		("Document", "Clean", "Close", "Closed", "Window"),
+
 		("Document", "Dirty", "Close", "Closed", "Decision"),
+
 		("Document", "Dirty", "SaveError", "Dirty", "Storage"),
+
 		("Document", "Dirty", "Revert", "Clean", "Storage"),
+
 		("Lifecycle", "Starting", "Ready", "Ready", "Window"),
+
 		("Lifecycle", "Ready", "Restore", "Restored", "Workspace"),
+
 		("Lifecycle", "Restored", "Eventually", "Eventually", "Window"),
+
 		("Lifecycle", "Eventually", "Shutdown", "ShuttingDown", "Decision"),
+
 		("Lifecycle", "ShuttingDown", "Veto", "Eventually", "Decision"),
+
 		("Lifecycle", "ShuttingDown", "Shutdown", "Shutdown", "ExitBoundary"),
+
 		("Workspace", "Absent", "Open", "Open", "Workspace"),
+
 		("Workspace", "Open", "ChangeFolders", "Changed", "Workspace"),
+
 		("Workspace", "Changed", "ChangeFolders", "Changed", "Workspace"),
+
 		("Workspace", "Open", "Close", "Closed", "Window"),
+
 		("Workspace", "Changed", "Close", "Closed", "Window"),
+
 		("Window", "Absent", "Create", "Visible", "Window"),
+
 		("Window", "Visible", "Resize", "Visible", "Window"),
+
 		("Window", "Visible", "Focus", "Visible", "Window"),
+
 		("Window", "Visible", "Blur", "Visible", "Window"),
+
 		("Window", "Visible", "Close", "Closed", "Window"),
+
 		("Configuration", "Default", "Load", "Loaded", "Storage"),
+
 		("Configuration", "Loaded", "Update", "Updated", "Storage"),
+
 		("Configuration", "Updated", "Update", "Updated", "Storage"),
+
 		("Configuration", "Updated", "Apply", "Applied", "Window"),
+
 		("Storage", "Empty", "Load", "Loaded", "Storage"),
+
 		("Storage", "Loaded", "Write", "Written", "Storage"),
+
 		("Storage", "Written", "Write", "Written", "Storage"),
+
 		("Storage", "Written", "Flush", "Flushed", "Storage"),
+
 		("ExtensionHost", "Absent", "Start", "Starting", "ExtensionHost"),
+
 		("ExtensionHost", "Starting", "Activate", "Active", "ExtensionHost"),
+
 		("ExtensionHost", "Active", "Deactivate", "Stopped", "ExtensionHost"),
+
 		("ExtensionHost", "Active", "Crash", "Crashed", "ExtensionHost"),
 	];
 

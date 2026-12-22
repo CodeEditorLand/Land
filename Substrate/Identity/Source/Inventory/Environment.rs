@@ -24,6 +24,7 @@
 /// One environment name the capture may read, with who sets it.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Struct {
+
 	/// The name the capture passes to its lookup.
 	pub Name:String,
 

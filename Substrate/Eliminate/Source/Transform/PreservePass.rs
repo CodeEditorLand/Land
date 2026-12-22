@@ -31,6 +31,7 @@
 use syn::visit::{self, Visit};
 
 use crate::{Error, Options, Result};
+
 use super::{Edit, Eligible, Find, Span};
 
 /// Inline the first eligible binding in the source, or report none.
@@ -44,6 +45,7 @@ pub fn Fn(
 
 	Options:&Options::Struct,
 ) -> Result::Type<Option<String>> {
+
 	let AST:syn::File = syn::parse_str(Working).map_err(|Cause| {
 		Error::Enum::Parse { Path:String::new(), Source:Cause }
 	})?;
@@ -73,6 +75,7 @@ fn Top(
 
 	AST:&syn::File,
 ) -> Option<String> {
+
 	for Item in &AST.items {
 		let syn::Item::Const(Const) = Item else {
 			continue;
@@ -142,10 +145,15 @@ fn Top(
 
 		match Splice(
 			Working,
+
 			Const,
+
 			&Name,
+
 			&Found,
+
 			Leading,
+
 			Options.InlineComments,
 		) {
 			Some(Next) => return Some(Next),
@@ -160,6 +168,7 @@ fn Top(
 /// How many identifier tokens named `Name` the source holds besides the
 /// declaration's own identifier.
 pub(super) fn Occurrences(Source:&str, Name:&str) -> usize {
+
 	let Ok(Tokens) = Source.parse::<proc_macro2::TokenStream>() else {
 		return usize::MAX;
 	};
@@ -193,6 +202,7 @@ pub(super) fn Occurrences(Source:&str, Name:&str) -> usize {
 
 /// The visitor that finds the one statement read of the const.
 struct Locator<'a> {
+
 	/// The const's name.
 	Name:&'a str,
 
@@ -204,6 +214,7 @@ struct Locator<'a> {
 }
 
 impl<'a, 'ast> Visit<'ast> for Locator<'a> {
+
 	fn visit_block(&mut self, Block:&'ast syn::Block) {
 		for Stmt in &Block.stmts {
 			match self.Found {
@@ -235,6 +246,7 @@ fn Splice(
 
 	InlineComments:bool,
 ) -> Option<String> {
+
 	let (UseStart, UseEnd) = Span::Fn(Found.Span, Working)?;
 
 	let (InitStart, InitEnd) = Span::Tokens(&Const.expr, Working)?;
@@ -291,6 +303,7 @@ fn Splice(
 			|| Head.contains("/*")
 			|| Tail.contains("//")
 			|| Tail.contains("/*"))
+
 	{
 		true => return None,
 
@@ -299,6 +312,7 @@ fn Splice(
 
 	let mut Edits = vec![
 		UseEdit,
+
 		Edit::Struct {
 			End:DeleteEnd,
 
@@ -352,6 +366,7 @@ fn Splice(
 
 /// The visitor that stops at the first block with a usable binding.
 struct Struct<'a> {
+
 	/// The options the eligibility decision reads.
 	Options:&'a Options::Struct,
 
@@ -363,6 +378,7 @@ struct Struct<'a> {
 }
 
 impl<'a, 'ast> Visit<'ast> for Struct<'a> {
+
 	fn visit_block(&mut self, Block:&'ast syn::Block) {
 		match self.Found {
 			Some(_) => return,
@@ -398,16 +414,20 @@ impl<'a, 'ast> Visit<'ast> for Struct<'a> {
 }
 
 impl<'a> Struct<'a> {
+
 	/// Build and apply the two edits for one eligible binding, or refuse it.
 	fn Try(&self, Block:&syn::Block, Each:&Eligible::Struct) -> Option<String> {
 		let Found = Find::Fn(
 			Block.stmts.get(Each.Candidate.StmtIndex + 1 + Each.Site)?,
+
 			&Each.Candidate.Identifier,
+
 			&Each.Candidate.Initializer,
 		)?;
 
 		let (LetStart, LetEnd) = Span::Tokens(
 			Block.stmts.get(Each.Candidate.StmtIndex)?,
+
 			self.Working,
 		)?;
 
@@ -445,6 +465,7 @@ impl<'a> Struct<'a> {
 				|| Head.contains("/*")
 				|| Tail.contains("//")
 				|| Tail.contains("/*"))
+
 		{
 			true => return None,
 
@@ -460,10 +481,12 @@ impl<'a> Struct<'a> {
 				Literal
 					.replace(
 						&format!("{{{}}}", Each.Candidate.Identifier),
+
 						&format!("{{{InitText}}}"),
 					)
 					.replace(
 						&format!("{{{}:", Each.Candidate.Identifier),
+
 						&format!("{{{InitText}:"),
 					)
 			},
@@ -518,6 +541,7 @@ impl<'a> Struct<'a> {
 
 		let mut Edits = vec![
 			UseEdit,
+
 			Edit::Struct {
 				End:DeleteEnd,
 
@@ -574,6 +598,7 @@ impl<'a> Struct<'a> {
 /// The byte range of the contiguous comment lines directly above `Start`,
 /// when the line directly above is a comment; `None` otherwise.
 fn Leading(Source:&str, Start:usize) -> Option<(usize, usize)> {
+
 	let Head = Source.get(..Start)?;
 
 	let LineStart = Head.rfind('\n').map(|Index| Index + 1).unwrap_or(0);
@@ -604,9 +629,13 @@ fn Leading(Source:&str, Start:usize) -> Option<(usize, usize)> {
 		}
 
 		match Trimmed.starts_with("//")
+
 			|| Trimmed.starts_with("/*")
+
 			|| Trimmed.starts_with('*')
+
 			|| Trimmed.ends_with("*/")
+
 		{
 			true => {
 				Found = true;

@@ -104,9 +104,12 @@ fn Row() -> (Vec<LibraryStore::Composition::Type>, Vec<LibraryStore::Capability:
 			),
 			Composition("Headless", &[], &["files"]),
 		],
+
 		vec![
 			Capability("CommandRelay", ""),
+
 			Capability("Window", ""),
+
 			Capability("DocumentService", "files"),
 		],
 	)
@@ -114,11 +117,14 @@ fn Row() -> (Vec<LibraryStore::Composition::Type>, Vec<LibraryStore::Capability:
 
 #[test]
 fn a_required_capability_selects_the_composition_that_provides_it() {
+
 	let (Compositions, Capabilities) = Row();
 
 	let Selection = LibraryStore::Selection::Derive(
 		&Wanted("Desktop", &["Window"], &[]),
+
 		&Compositions,
+
 		&Capabilities,
 	)
 	.expect("Desktop+Sky provides Window");
@@ -132,11 +138,14 @@ fn a_required_capability_selects_the_composition_that_provides_it() {
 
 #[test]
 fn a_capability_provided_twice_is_refused_as_ambiguous() {
+
 	let (Compositions, Capabilities) = Row();
 
 	let Error = LibraryStore::Selection::Derive(
 		&Wanted("Server", &["DocumentService"], &[]),
+
 		&Compositions,
+
 		&Capabilities,
 	)
 	.expect_err("both compositions provide DocumentService");
@@ -150,55 +159,68 @@ fn a_capability_provided_twice_is_refused_as_ambiguous() {
 
 #[test]
 fn a_required_and_forbidden_capability_is_refused_as_unsatisfiable() {
+
 	let (Compositions, Capabilities) = Row();
 
 	let Error = LibraryStore::Selection::Derive(
 		&Wanted("Desktop", &["Window"], &["Window"]),
+
 		&Compositions,
+
 		&Capabilities,
 	)
 	.expect_err("no composition both provides and forbids Window");
 
 	assert!(
 		Error.contains("Window"),
+
 		"error names the unsatisfiable requirement: {Error}"
 	);
 
 	assert!(
 		Error.contains("Desktop+Sky") && Error.contains("Headless"),
+
 		"error lists the compositions tried: {Error}"
 	);
 }
 
 #[test]
 fn an_unknown_required_capability_is_refused_by_name() {
+
 	let (Compositions, Capabilities) = Row();
 
 	let Error = LibraryStore::Selection::Derive(
 		&Wanted("Desktop", &["MissingCapability"], &[]),
+
 		&Compositions,
+
 		&Capabilities,
 	)
 	.expect_err("no composition provides MissingCapability");
 
 	assert!(
 		Error.contains("MissingCapability"),
+
 		"error names the missing capability: {Error}"
 	);
 
 	assert!(
 		Error.contains("Desktop+Sky") && Error.contains("Headless"),
+
 		"error lists the compositions tried: {Error}"
 	);
 }
 
 #[test]
 fn an_empty_host_is_refused() {
+
 	let (Compositions, Capabilities) = Row();
 
 	let Error = LibraryStore::Selection::Derive(
 		&Wanted("", &["Window"], &[]),
+
 		&Compositions,
+
 		&Capabilities,
 	)
 	.expect_err("an empty host is refused");
@@ -208,11 +230,14 @@ fn an_empty_host_is_refused() {
 
 #[test]
 fn a_forbidden_capability_excludes_the_composition_that_provides_it() {
+
 	let (Compositions, Capabilities) = Row();
 
 	let Selection = LibraryStore::Selection::Derive(
 		&Wanted("Server", &["DocumentService"], &["Window"]),
+
 		&Compositions,
+
 		&Capabilities,
 	)
 	.expect("Headless provides DocumentService by root closure");

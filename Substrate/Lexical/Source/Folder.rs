@@ -37,6 +37,7 @@ const Max_Depth:usize = 64;
 
 /// Resolve a block's shapes against its atoms.
 pub struct Folder<'a> {
+
 	/// The atom declarations.
 	pub Atom:&'a [Declaration],
 
@@ -48,6 +49,7 @@ pub struct Folder<'a> {
 }
 
 impl<'a> Folder<'a> {
+
 	/// Build a folder and its lookup index.
 	pub fn New(Atom:&'a [Declaration], Shape:&'a [&'a Declaration]) -> Self {
 		let Lookup = Index::New(Atom, Shape);
@@ -76,6 +78,7 @@ impl<'a> Folder<'a> {
 
 			return Err(format!(
 				"shape `{Name}` folds into itself: {}",
+
 				Path.join(" -> ")
 			));
 		}
@@ -115,6 +118,7 @@ impl<'a> Folder<'a> {
 		if !First.Argument.is_empty() {
 			return Err(format!(
 				"pipe of `{}` must start with a parameter, not `{}(...)`",
+
 				Shape.Name, First.Name
 			));
 		}
@@ -122,6 +126,7 @@ impl<'a> Folder<'a> {
 		if !Shape.Parameter.iter().any(|Each| Each == &First.Name) {
 			return Err(format!(
 				"pipe of `{}` must start with a parameter, got `{}`",
+
 				Shape.Name, First.Name
 			));
 		}
@@ -135,17 +140,21 @@ impl<'a> Folder<'a> {
 		for Step in &Step_List[1..] {
 			if let Some(Atom) =
 				self.Lookup.Atom(Step.Name.as_str(), Step.Argument.len())
+
 			{
 				let Body::Template(Template) = &Atom.Body else {
 					return Err(format!(
 						"atom `{}` must be a `quote {{ ... }}` template",
+
 						Atom.Name
 					));
 				};
 
 				Accumulator = Substitute::Fn(
 					Template,
+
 					&Accumulator,
+
 					&{
 						let Eliminated:Vec<(String, Vec<Piece>)> = Atom
 							.Parameter
@@ -158,12 +167,14 @@ impl<'a> Folder<'a> {
 
 						Eliminated
 					},
+
 					None,
 				);
 			} else if let Some(Folded) = self.Lookup.Shape(Step.Name.as_str()) {
 				if Folded.Parameter.is_empty() {
 					return Err(format!(
 						"shape `{}` has no parameter to bind the pipe input",
+
 						Step.Name
 					));
 				}
@@ -175,6 +186,7 @@ impl<'a> Folder<'a> {
 						"shape `{}` expects {Expected} arguments after the \
 						 input, got {}",
 						Step.Name,
+
 						Step.Argument.len()
 					));
 				}
@@ -183,11 +195,13 @@ impl<'a> Folder<'a> {
 
 				let mut Argument_List:Vec<(String, Vec<Piece>)> = vec![(
 					Folded.Parameter[0].clone(),
+
 					Strip_Paren::Fn(&Accumulator),
 				)];
 
 				for (Parameter, Value) in
 					Folded.Parameter.iter().skip(1).zip(Step.Argument.iter())
+
 				{
 					Argument_List
 						.push((Parameter.clone(), Argument::Fn(Value, Shape)));
@@ -196,6 +210,7 @@ impl<'a> Folder<'a> {
 				Accumulator =
 					Substitute::Fn(&Template, &[], &Argument_List, None);
 			} else if let Some(List) = self.Lookup.Atom.get(Step.Name.as_str())
+
 			{
 				let Arity:Vec<String> = List
 					.iter()
@@ -204,13 +219,17 @@ impl<'a> Folder<'a> {
 
 				return Err(format!(
 					"atom `{}` expects {} arguments, got {}",
+
 					Step.Name,
+
 					Arity.join(" or "),
+
 					Step.Argument.len()
 				));
 			} else {
 				return Err(format!(
 					"shape `{}` pipes into unknown atom or shape `{}`",
+
 					Shape.Name, Step.Name
 				));
 			}

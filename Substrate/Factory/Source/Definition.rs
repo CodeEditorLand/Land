@@ -240,7 +240,9 @@ L! {
 
 					match ::std::path::MAIN_SEPARATOR == '\\' {
 						true => match Host.is_empty()
+
 							|| Host.eq_ignore_ascii_case("localhost")
+
 						{
 							true => {
 								let Drive = Path.as_bytes();
@@ -248,6 +250,7 @@ L! {
 								match Drive.len() >= 3
 									&& Drive[0] == b'/'
 									&& Drive[1].is_ascii_alphabetic()
+
 									&& Drive[2] == b':'
 								{
 									true => Path[1..].replace('/', "\\"),
@@ -258,7 +261,9 @@ L! {
 
 							false => format!(
 								"\\\\{}\\{}",
+
 								Host,
+
 								Path.trim_start_matches('/').replace('/', "\\")
 							),
 						},

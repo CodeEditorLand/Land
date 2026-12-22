@@ -14,6 +14,7 @@
 
 /// Replaces every placeholder token with its value.
 pub fn Fn(Text:&str, Params:&[(&str, &str)]) -> String {
+
 	let mut Out = Text.to_string();
 
 	for (Name, Value) in Params {

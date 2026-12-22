@@ -10,6 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
+
 	if Arguments.len() < 2 {
 		super::Usage::Fn();
 	}
@@ -25,7 +26,9 @@ pub fn Fn(Arguments:&[String]) {
 
 			(
 				Parts.first().copied().unwrap_or("").to_string(),
+
 				Parts.get(1).copied().unwrap_or("").to_string(),
+
 				Parts.get(2).copied().unwrap_or("").to_string(),
 			)
 		})
@@ -51,6 +54,7 @@ pub fn Fn(Arguments:&[String]) {
 			if Readiness.Ready {
 				println!(
 					"ready: {} artefact(s) published",
+
 					Readiness.Published
 				);
 			} else {

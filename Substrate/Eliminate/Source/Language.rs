@@ -25,6 +25,7 @@ use std::path::Path;
 /// The source kinds the inliner understands.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Enum {
+
 	/// Rust source.
 	Rust,
 
@@ -43,6 +44,7 @@ pub enum Enum {
 
 /// The source kind a path's extension names, or `None` for an asset.
 pub fn Of(Path:&Path) -> Option<Enum> {
+
 	match Path.extension().and_then(|Each| Each.to_str()).unwrap_or("") {
 		"rs" => Some(Enum::Rust),
 

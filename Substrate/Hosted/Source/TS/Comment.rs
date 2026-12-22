@@ -12,5 +12,6 @@
 
 /// Renders one `//` comment line; an empty text renders bare `//`.
 pub fn Fn(Text:&str) -> String {
+
 	if Text.is_empty() { "//".to_string() } else { format!("// {Text}") }
 }

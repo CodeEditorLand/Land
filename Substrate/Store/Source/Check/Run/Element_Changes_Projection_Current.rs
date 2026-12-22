@@ -3,13 +3,15 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>) -> Result<Vec<Diagnostic>, String>`: requires every Element
-//!   with a `Model` directory to have `Model/Changes.md` headed `# <Name> -
-//!   Changes`; reports `Element_Changes_Projection_Current` when the file is
-//!   missing or not headed for the Element.
+//!   with a `Model` directory, and the projector-owned `Substrate/Store`, to
+//!   have `Model/Changes.md` headed `# <Name> - Changes`; reports
+//!   `Element_Changes_Projection_Current` when the file is missing or not
+//!   headed for the Element.
 //!
 //! ## Limits
 //!
-//! - Reads the `Element` directory under the Land root.
+//! - Reads the `Element` directory and `Substrate/Store/Model` under the Land
+//!   root.
 
 use std::path::Path;
 
@@ -17,6 +19,7 @@ use super::super::{Diagnostic, One};
 
 /// Every Element with a Model has its Changes projection.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every Element with a Model directory has a Model/Changes.md headed for
@@ -38,8 +41,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			let Ok(Text) = std::fs::read_to_string(&File) else {
 				Out.push(One(
 					"Element_Changes_Projection_Current",
+
 					&format!("Element/{Name}/Model/Changes.md"),
+
 					"Error",
+
 					"Element Changes projection is missing: run store \
 					 project <Element>",
 				));
@@ -52,10 +58,52 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Text.contains(&Heading) {
 				Out.push(One(
 					"Element_Changes_Projection_Current",
+
 					&format!("Element/{Name}/Model/Changes.md"),
+
 					"Error",
+
 					&format!(
 						"Element Changes projection is not headed `{Heading}`"
+					),
+				));
+			}
+		}
+
+		// The Store crate is projector-owned beside the Elements: its Model
+		// directory carries the same `Changes.md` projection, headed `Store`.
+		let Store_Model = Root.join("Substrate").join("Store").join("Model");
+
+		if Store_Model.is_dir() {
+			let Store_File = Store_Model.join("Changes.md");
+
+			let Store_Heading = "# Store - Changes";
+
+			let Ok(Text) = std::fs::read_to_string(&Store_File) else {
+				Out.push(One(
+					"Element_Changes_Projection_Current",
+
+					"Substrate/Store/Model/Changes.md",
+
+					"Error",
+
+					"Store Changes projection is missing: run store project \
+					 Store",
+				));
+
+				return Ok(Out);
+			};
+
+			if !Text.contains(Store_Heading) {
+				Out.push(One(
+					"Element_Changes_Projection_Current",
+
+					"Substrate/Store/Model/Changes.md",
+
+					"Error",
+
+					&format!(
+						"Store Changes projection is not headed `{Store_Heading}`"
 					),
 				));
 			}

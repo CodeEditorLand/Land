@@ -20,6 +20,7 @@ use super::super::{Diagnostic, One};
 
 /// Generated model tables are well formed.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	if let Some(Root) = S!(Parented(Store)) {
@@ -39,6 +40,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 									.path()
 									.extension()
 									.is_some_and(|Each| Each == "md")
+
 								{
 									Files.push(File.path());
 								}
@@ -49,6 +51,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			} else if let Ok(Files_In) = std::fs::read_dir(&Base) {
 				for File in Files_In.flatten() {
 					if File.path().extension().is_some_and(|Each| Each == "md")
+
 					{
 						Files.push(File.path());
 					}
@@ -107,12 +110,17 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 						Some(Want) if Pipes != Want => {
 							Found.push(One(
 								"Projection_Tables",
+
 								&format!(
 									"{}:{}",
+
 									Spatial::Path::Relative_Or(&Root, File),
+
 									Index + 1
 								),
+
 								"Error",
+
 								&format!(
 									"table row has {Pipes} unescaped pipes, \
 									 header has {Want}"

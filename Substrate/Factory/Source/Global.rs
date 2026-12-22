@@ -23,6 +23,7 @@ thread_local! {
 
 /// Compile the shared lexicon from its definition file.
 pub fn Compile() -> Result<Table, String> {
+
 	Lexical::Compile::Fn(include_str!("Definition.rs"))
 }
 
@@ -31,6 +32,7 @@ pub fn Compile() -> Result<Table, String> {
 /// The table is shared behind an `Rc`, so each expansion borrows it instead of
 /// cloning every atom and shape.
 pub fn Fn() -> Result<Rc<Table>, String> {
+
 	GLOBAL.with(|Cell| {
 		let mut Borrow = Cell.borrow_mut();
 

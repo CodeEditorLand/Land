@@ -15,6 +15,7 @@
 
 /// Renders items one per line without a trailing newline.
 pub fn Fn(Items:&[String], Indent:&str) -> String {
+
 	Items
 		.iter()
 		.map(|Item| format!("{Indent}{Item}"))

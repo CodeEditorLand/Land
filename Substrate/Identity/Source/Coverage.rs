@@ -36,6 +36,7 @@ use serde::{Deserialize, Deserializer, Serialize, Serializer, de::Error as _};
 /// How much of one domain the capture established, with its digest.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Enum {
+
 	/// Every input this domain claims was observed.
 	Complete(super::Digest::Type),
 
@@ -50,6 +51,7 @@ pub enum Enum {
 }
 
 impl Enum {
+
 	/// The digest behind this domain, or none when it established nothing.
 	pub fn Digest(&self) -> Option<&super::Digest::Type> {
 		match self {
@@ -76,6 +78,7 @@ impl Enum {
 /// The published v1 domain object, read back.
 #[derive(Deserialize)]
 struct Wire {
+
 	/// The digest text, empty for the variants that have none.
 	Digest:String,
 
@@ -85,6 +88,7 @@ struct Wire {
 
 /// The digest one of the two variants that carry one states.
 fn Held(Text:&str) -> Result<super::Digest::Type, String> {
+
 	match super::Digest::Type::Parse(Text) {
 		Some(Each) => Ok(Each),
 
@@ -96,6 +100,7 @@ fn Held(Text:&str) -> Result<super::Digest::Type, String> {
 
 /// Refuse a digest stated by a coverage that has none.
 fn Nothing(Text:&str) -> Result<(), String> {
+
 	match Text.is_empty() {
 		true => Ok(()),
 
@@ -106,6 +111,7 @@ fn Nothing(Text:&str) -> Result<(), String> {
 }
 
 impl Serialize for Enum {
+
 	fn serialize<Each:Serializer>(
 		&self,
 
@@ -117,6 +123,7 @@ impl Serialize for Enum {
 
 		Out.serialize_field(
 			"Digest",
+
 			match self.Digest() {
 				Some(Each) => Each.Text(),
 
@@ -131,6 +138,7 @@ impl Serialize for Enum {
 }
 
 impl<'De> Deserialize<'De> for Enum {
+
 	fn deserialize<Each:Deserializer<'De>>(
 		Deserializer:Each,
 	) -> Result<Enum, Each::Error> {

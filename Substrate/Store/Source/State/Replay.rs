@@ -19,6 +19,7 @@ pub fn Fn(
 
 	Steps:&[crate::State::Step::Struct],
 ) -> Result<(crate::State::Type, Vec<crate::Delta::Type>), String> {
+
 	let mut One = Start.clone();
 
 	let mut Out:Vec<crate::Delta::Type> = Vec::new();

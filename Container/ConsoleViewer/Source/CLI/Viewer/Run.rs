@@ -23,6 +23,7 @@ use crate::CLI::Verb::Enum;
 ///
 /// Never returns an error today; the signature keeps the dispatcher shape.
 pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
+
 	match Verb {
 		None | Some(Enum::Serve) => Ok(()),
 	}

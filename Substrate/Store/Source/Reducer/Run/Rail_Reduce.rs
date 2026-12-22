@@ -15,6 +15,7 @@ use std::path::Path;
 
 /// Reduce rails for the active selection and record touches.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Active = crate::Selection::Active(Store)?;
 
 	let Capabilities = crate::Capability::Read(Store)?;
@@ -27,9 +28,13 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	let (Rails, Touches) = crate::Rail::Reduce(
 		&Capabilities,
+
 		&Compositions,
+
 		&Routes,
+
 		&Active.Composition,
+
 		&Existing,
 	)?;
 
@@ -52,7 +57,9 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		"reduce Rail::Reduce -> {} rail(s), {} touch(es), \
 		 reduction {:?}",
 		Rails.len(),
+
 		Touches.len(),
+
 		Seq
 	))
 }

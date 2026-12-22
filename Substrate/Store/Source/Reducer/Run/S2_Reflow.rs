@@ -14,6 +14,7 @@ use std::path::Path;
 
 /// Reflow S2 sequences, flows and shapes.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Sequences = crate::S2::Sequence::Read(Store)?;
 
 	let Flows = crate::S2::Flow::Read(Store)?;

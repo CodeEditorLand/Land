@@ -22,6 +22,7 @@
 /// One validated range edit.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Struct {
+
 	/// The first byte of the span.
 	pub Start:usize,
 
@@ -37,6 +38,7 @@ pub struct Struct {
 
 /// Apply the edits in one pass, or refuse the whole set.
 pub fn Fn(Source:&str, Edits:&[Struct]) -> Option<String> {
+
 	let mut Sorted = Edits.to_vec();
 
 	Sorted.sort_by_key(|Each| Each.Start);
@@ -57,7 +59,9 @@ pub fn Fn(Source:&str, Edits:&[Struct]) -> Option<String> {
 		}
 
 		match Source.is_char_boundary(Each.Start)
+
 			&& Source.is_char_boundary(Each.End)
+
 		{
 			true => {},
 

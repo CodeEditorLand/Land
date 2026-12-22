@@ -16,6 +16,7 @@ use super::Value;
 
 /// Evaluate one Feature key with provenance.
 pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
+
 	let Rows = crate::Feature::Derive(Store)?;
 
 	let Row = Rows
@@ -27,20 +28,29 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 		"Feature {} element={} capability={} reducer={} macro={} \
 		 checks={} rails={} type={}",
 		Row.ID,
+
 		Row.Element,
+
 		Row.Capability,
+
 		Row.Reducer,
+
 		Row.Macro,
+
 		Row.Checks.join(","),
+
 		Row.Rails.join(","),
+
 		Row.Type
 	);
 
 	let Inputs = vec![
 		(
 			String::from("Capability"),
+
 			crate::Family::Table_Digest(Store, "Capability")?,
 		),
+
 		(String::from("Route"), crate::Family::Table_Digest(Store, "Route")?),
 	];
 

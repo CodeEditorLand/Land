@@ -13,6 +13,7 @@
 /// Renders a backtick template literal with `${<Expr>}` interpolations between
 /// the literal fragments; `Literals` has one more entry than `Exprs`.
 pub fn Fn(Literals:&[&str], Exprs:&[String]) -> String {
+
 	let mut Out = String::from("`");
 
 	for (Index, Literal) in Literals.iter().enumerate() {
@@ -34,6 +35,7 @@ pub fn Fn(Literals:&[&str], Exprs:&[String]) -> String {
 
 /// Escapes literal text inside a backtick template literal.
 fn Escape_Template(Text:&str) -> String {
+
 	let mut Out = String::new();
 
 	let mut Chars = Text.chars().peekable();

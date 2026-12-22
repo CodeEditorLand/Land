@@ -15,6 +15,7 @@ use crate::Model;
 
 /// Renders the `Diagnostics` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+
 	let Rows = S!(crate::Check::Read_Diagnostics(Store) |> Default);
 
 	Ok(Model::Diagnostics(Element, "working-tree", &Rows))

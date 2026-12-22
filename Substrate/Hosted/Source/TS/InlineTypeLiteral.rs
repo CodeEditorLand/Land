@@ -11,6 +11,7 @@
 
 /// Renders an inline object type literal.
 pub fn Fn(Members:&[String]) -> String {
+
 	if Members.is_empty() {
 		"{}".to_string()
 	} else {

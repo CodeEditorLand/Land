@@ -28,6 +28,7 @@ use crate::Group::Group;
 /// point.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Fix_Error<State, Fault> {
+
 	/// The step refused; the pass number is not carried.
 	Step(Fault),
 
@@ -60,6 +61,7 @@ pub fn Fix<State:Clone + PartialEq, Fault>(
 
 	mut Step:impl FnMut(&State, usize) -> Result<State, Fault>,
 ) -> Result<(State, usize), Fix_Error<State, Fault>> {
+
 	let mut Current = Initial;
 
 	let mut Seen:Group<State> = Group::New(vec![Current.clone()]);

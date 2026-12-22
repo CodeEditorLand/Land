@@ -10,6 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
+
 	let Store = super::Store_Path::Fn(Arguments);
 
 	let Rows = match Arguments.get(2) {
@@ -21,12 +22,19 @@ pub fn Fn(Arguments:&[String]) {
 	for Each in &Rows {
 		println!(
 			"column	{}/{} type={} default={} primary={} unique={} position={}",
+
 			Each.Table,
+
 			Each.Name,
+
 			Each.Type,
+
 			Each.Default,
+
 			Each.Primary,
+
 			Each.Unique,
+
 			Each.Position
 		);
 	}

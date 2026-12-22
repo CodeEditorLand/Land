@@ -58,6 +58,7 @@ Family! {
 /// Derive one boundary per service row from the service, channel, proxy and
 /// schema tables; the boundary's service field is the service row's key.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+
 	let Services = crate::Service::Read(Store)?;
 
 	let Channels = S!(crate::Channel::Read(Store) |> Default);
@@ -94,6 +95,7 @@ pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 
 						None => false,
 					}
+
 					|| (!Service.Type.is_empty() && Each.Name == Service.Type)
 			})
 			.collect();

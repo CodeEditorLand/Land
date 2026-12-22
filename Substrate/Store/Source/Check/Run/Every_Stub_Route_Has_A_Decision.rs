@@ -16,6 +16,7 @@ use super::super::{Diagnostic, One};
 
 /// Every stub route has a Stub decision.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	let Routes = crate::Route::Read(Store)?;
@@ -38,8 +39,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Named {
 			Out.push(One(
 				"Every_Stub_Route_Has_A_Decision",
+
 				&Route.Command,
+
 				"Error",
+
 				"stub route has no Stub decision naming it",
 			));
 		}

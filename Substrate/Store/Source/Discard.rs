@@ -29,6 +29,7 @@
 //! acks while ignoring comments.
 
 use serde_json::Value;
+
 use syn::visit::{self, Visit};
 
 /// Why an IPC handler intentionally answers `null`.
@@ -36,6 +37,7 @@ use syn::visit::{self, Visit};
 pub struct Reason(&'static str);
 
 impl Reason {
+
 	/// Builds a reason from static text.
 	pub const fn New(Text:&'static str) -> Self { Self(Text) }
 
@@ -59,6 +61,7 @@ pub fn Ack_With<E>(_Reason:Reason) -> Result<Value, E> { Ok(Value::Null) }
 
 /// Refuses a channel method no handler serves.
 pub fn Unhandled(Command:&str) -> Result<Value, String> {
+
 	Err(format!("IPC channel registered but unimplemented: {}", Command))
 }
 
@@ -68,6 +71,7 @@ pub fn Routed(
 
 	Command:&str,
 ) -> Result<Value, String> {
+
 	match Outcome {
 		Some(Result) => Result,
 
@@ -78,6 +82,7 @@ pub fn Routed(
 /// Counts silent null returns versus typed null acknowledgements.
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub struct Scan {
+
 	/// Raw `Ok(Value::Null)` / `Ok(json!(null))` expressions found in code.
 	pub Silent:usize,
 
@@ -87,12 +92,14 @@ pub struct Scan {
 
 #[derive(Default)]
 struct Counter {
+
 	Silent:usize,
 
 	Typed:usize,
 }
 
 fn Path_Ends(Path:&syn::Path, Tail:&[&str]) -> bool {
+
 	let Count = Path.segments.len();
 
 	if Count < Tail.len() {
@@ -107,11 +114,13 @@ fn Path_Ends(Path:&syn::Path, Tail:&[&str]) -> bool {
 }
 
 fn Is_Null_Value(Expr:&syn::Expr) -> bool {
+
 	match Expr {
 		syn::Expr::Path(Path) => Path_Ends(&Path.path, &["Value", "Null"]),
 
 		syn::Expr::Macro(Macro) => {
 			Path_Ends(&Macro.mac.path, &["json"])
+
 				&& Macro.mac.tokens.to_string().trim() == "null"
 		},
 
@@ -120,6 +129,7 @@ fn Is_Null_Value(Expr:&syn::Expr) -> bool {
 }
 
 impl<'ast> Visit<'ast> for Counter {
+
 	fn visit_expr(&mut self, Expr:&'ast syn::Expr) {
 		if let syn::Expr::Call(Call) = Expr {
 			if let syn::Expr::Path(Path) = Call.func.as_ref() {
@@ -128,8 +138,10 @@ impl<'ast> Visit<'ast> for Counter {
 				}
 
 				if Path_Ends(&Path.path, &["Ok"])
+
 					&& Call.args.len() == 1
 					&& Call.args.first().is_some_and(Is_Null_Value)
+
 				{
 					self.Silent += 1;
 				}
@@ -158,6 +170,7 @@ impl<'ast> Visit<'ast> for Counter {
 
 /// Counts silent null returns and typed null acks in Rust source.
 pub fn Scan_Source(Source:&str) -> Result<Scan, String> {
+
 	let File = syn::parse_file(Source)
 		.map_err(|Error| format!("invalid Rust source: {}", Error))?;
 

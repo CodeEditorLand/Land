@@ -12,6 +12,7 @@
 /// Print one plan row: its metadata and its text (`store plan-show <store>
 /// <id>`).
 pub fn Fn(Arguments:&[String]) {
+
 	if Arguments.len() < 3 {
 		super::Usage::Fn();
 	}

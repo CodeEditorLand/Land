@@ -12,5 +12,6 @@
 
 /// Renders `for (const <Left> of <Iterable>) <Body>`.
 pub fn Fn(Left:&str, Iterable:&str, Body:&str) -> String {
+
 	format!("for (const {Left} of {Iterable}) {Body}")
 }

@@ -13,6 +13,7 @@ use std::path::Path;
 
 /// Derive Column rows.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Rows = crate::Column::Derive(Store)?;
 
 	let Count = crate::Column::Write(Store, &Rows)?;

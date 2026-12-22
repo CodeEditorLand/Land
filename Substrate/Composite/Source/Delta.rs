@@ -12,6 +12,7 @@
 /// A pure change record.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Delta<T> {
+
 	/// The value did not change.
 	Unchanged,
 
@@ -32,6 +33,7 @@ pub enum Delta<T> {
 }
 
 impl<T> Delta<T> {
+
 	/// Whether this delta changes anything.
 	pub fn Changed(&self) -> bool { !matches!(self, Delta::Unchanged) }
 

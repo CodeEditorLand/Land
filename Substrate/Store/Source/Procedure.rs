@@ -43,6 +43,7 @@ pub fn Plan(
 
 	Input:&str,
 ) -> Result<Vec<crate::Step::Type>, String> {
+
 	if Profile.is_empty() {
 		return Err(String::from("a procedure plan needs a profile"));
 	}
@@ -84,6 +85,7 @@ pub fn Plan(
 /// The digest of a whole plan: `Model::Digest_Of` over each step's
 /// `ID|Profile|Digest` joined by `;`.
 pub fn Plan_Digest(Steps:&[crate::Step::Type]) -> String {
+
 	let mut Lines:Vec<String> = Steps
 		.iter()
 		.map(|Each| format!("{}|{}|{}", Each.ID, Each.Profile, Each.Digest))
@@ -100,6 +102,7 @@ pub fn Plan_Digest(Steps:&[crate::Step::Type]) -> String {
 /// `Procedure/Export`, in port order. `retire` is terminal and has no handler.
 pub const Export_Handlers:&[&str] = &[
 	"resolve", "derive", "compile", "stage", "build", "package", "verify",
+
 	"settle",
 ];
 
@@ -148,6 +151,7 @@ pub fn Advance(
 
 	Receipt:&str,
 ) -> Result<Vec<crate::Step::Type>, String> {
+
 	let First = S!(Let_Some(Steps.first(), First, {
 		return Err(String::from("a procedure plan needs steps"));
 	}));
@@ -160,12 +164,14 @@ pub fn Advance(
 		S!(Let_Some(Updated.iter_mut().find(|Each| Each.ID == ID), Step, {
 			return Err(format!(
 				"procedure plan `{}` has no step for hook `{Hook}`",
+
 				First.Procedure
 			));
 		}));
 
 	S!(Guard(
 		matches!(Outcome, "Ran" | "Refused" | "Settled"),
+
 		format!("step `{}` has unknown outcome `{Outcome}`", Step.ID)
 	));
 
@@ -179,8 +185,10 @@ pub fn Advance(
 
 	S!(Guard(
 		Allowed,
+
 		format!(
 			"step `{}` cannot move from `{}` to `{Outcome}`",
+
 			Step.ID, Step.Outcome
 		)
 	));
@@ -225,6 +233,7 @@ pub fn Settle(
 
 	Receipt:&str,
 ) -> Result<Vec<crate::Step::Type>, String> {
+
 	if Steps.is_empty() {
 		return Err(String::from("a procedure plan needs steps"));
 	}
@@ -239,6 +248,7 @@ pub fn Settle(
 		if Step.Outcome != "Ran" {
 			return Err(format!(
 				"step `{}` is {}: only a ran step settles",
+
 				Step.ID, Step.Outcome
 			));
 		}
@@ -248,17 +258,24 @@ pub fn Settle(
 		let Hook = S!(Let_Some(Step.ID.strip_prefix(&Prefix), Hook, {
 			return Err(format!(
 				"step `{}` has no hook id under `{Prefix}`",
+
 				Step.ID
 			));
 		}));
 
 		Out = Advance(
 			&Out,
+
 			Hook,
+
 			"Settled",
+
 			&Step.Digest,
+
 			&Step.Command,
+
 			&Step.Gate,
+
 			Receipt,
 		)?;
 	}
@@ -284,6 +301,7 @@ pub fn Settle(
 pub fn Receipt(
 	Steps:&[crate::Step::Type],
 ) -> Result<crate::Receipt::Type, String> {
+
 	if Steps.is_empty() {
 		return Err(String::from("a procedure receipt needs steps"));
 	}
@@ -292,6 +310,7 @@ pub fn Receipt(
 		if Step.Outcome != "Settled" {
 			return Err(format!(
 				"step `{}` is {}: only a settled plan has a receipt",
+
 				Step.ID, Step.Outcome
 			));
 		}
@@ -322,6 +341,7 @@ pub fn Receipt(
 /// transaction and opens its own via `Family::Txn`. Refuses to run inside an
 /// active transaction (a reducer cannot call a procedure).
 pub fn Dispatch(Store:&std::path::Path, Target:&str) -> Result<String, String> {
+
 	if crate::Family::In_Txn() {
 		return Err(format!(
 			"procedure `{Target}` cannot run inside a transaction"

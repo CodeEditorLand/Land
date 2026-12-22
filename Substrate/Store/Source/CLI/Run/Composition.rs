@@ -10,6 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
+
 	// Store composition <store> <id> [output path]
 	if Arguments.len() < 3 {
 		super::Usage::Fn();
@@ -23,6 +24,7 @@ pub fn Fn(Arguments:&[String]) {
 		}));
 
 	let Active = match Compositions.iter().find(|Each| Each.ID == Arguments[2])
+
 	{
 		Some(Each) => Each,
 
@@ -37,8 +39,11 @@ pub fn Fn(Arguments:&[String]) {
 
 	let Text = S!(Take_Ok(
 		crate::Emit::Composition_Crate(Active, &Capabilities),
+
 		Each,
+
 		Why,
+
 		{
 			Compositional::Fatal!("store: {Why}", 1);
 		}
@@ -63,8 +68,11 @@ pub fn Fn(Arguments:&[String]) {
 
 	println!(
 		"composition\t{}\t{}\tchanged {}",
+
 		Active.ID,
+
 		Projective::File::Digest_Of(&Text),
+
 		Changed
 	);
 }

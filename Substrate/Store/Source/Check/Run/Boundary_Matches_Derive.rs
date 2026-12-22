@@ -16,6 +16,7 @@ use super::super::{Diagnostic, One};
 
 /// The Boundary table equals Boundary::Derive.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// The Boundary table equals a fresh derive from its source tables.
@@ -36,8 +37,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Matched {
 				Out.push(One(
 					"Boundary_Matches_Derive",
+
 					&Each.Service,
+
 					"Error",
+
 					"boundary row is stale: run Boundary::Write with \
 					 Boundary::Derive",
 				));
@@ -48,8 +52,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Derived.iter().any(|One| One.Service == Each.Service) {
 				Out.push(One(
 					"Boundary_Matches_Derive",
+
 					&Each.Service,
+
 					"Error",
+
 					"boundary row names a service Boundary::Derive no longer \
 					 produces",
 				));

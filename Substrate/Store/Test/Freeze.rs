@@ -170,13 +170,18 @@ fn a_lock_pins_the_variant_freeze_set() {
 
 #[test]
 fn a_lock_in_the_same_transaction_sees_uncommitted_freezes() {
+
 	let At = Scratch("compose");
 
 	let Rows = vec![Row(
 		"macos-arm64-desktop",
+
 		"Platform",
+
 		"vs/base/common/platform",
+
 		"isMacintosh",
+
 		"true",
 	)];
 
@@ -189,6 +194,7 @@ fn a_lock_in_the_same_transaction_sees_uncommitted_freezes() {
 
 		Lock::Write(
 			&At,
+
 			&[Lock::Type {
 				Count,
 				Derivation:"test".to_string(),
@@ -209,13 +215,18 @@ fn a_lock_in_the_same_transaction_sees_uncommitted_freezes() {
 
 #[test]
 fn lock_verify_detects_a_changed_freeze() {
+
 	let At = Scratch("verify");
 
 	let First = Row(
 		"macos-arm64-desktop",
+
 		"Platform",
+
 		"vs/base/common/platform",
+
 		"isMacintosh",
+
 		"true",
 	);
 
@@ -226,6 +237,7 @@ fn lock_verify_detects_a_changed_freeze() {
 
 	Lock::Write(
 		&At,
+
 		&[Lock::Type {
 			Count:Rows.len() as u32,
 			Derivation:"test".to_string(),
@@ -240,9 +252,13 @@ fn lock_verify_detects_a_changed_freeze() {
 
 	let Changed = Row(
 		"macos-arm64-desktop",
+
 		"Platform",
+
 		"vs/base/common/platform",
+
 		"isMacintosh",
+
 		"false",
 	);
 
@@ -255,6 +271,7 @@ fn lock_verify_detects_a_changed_freeze() {
 
 #[test]
 fn derive_reads_the_product_descriptor_and_overlays_env() {
+
 	let F = Fixture::New("freeze-derive");
 
 	let At = F.Dir("Target").join("Knowledge.redb");
@@ -263,6 +280,7 @@ fn derive_reads_the_product_descriptor_and_overlays_env() {
 
 	F.File(
 		"Element/Sky/Public/product.json",
+
 		"{\n	\"dataFolderName\": \".from-file\",\n	\"enableTelemetry\": \
 		 false,\n	\"quality\": \"stable\"\n}\n",
 	);
@@ -283,8 +301,10 @@ fn derive_reads_the_product_descriptor_and_overlays_env() {
 
 	LibraryStore::Env::Write(
 		&At,
+
 		&[
 			Env("ProductFlavor", "macos-arm64-desktop"),
+
 			Env("ProductDataFolderName", ".from-env"),
 		],
 	)
@@ -326,6 +346,7 @@ fn derive_reads_the_product_descriptor_and_overlays_env() {
 
 	assert_eq!(
 		Mac.Value,
+
 		match std::env::consts::OS == "macos" {
 			true => "true",
 

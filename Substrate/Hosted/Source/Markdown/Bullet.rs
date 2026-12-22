@@ -13,6 +13,7 @@
 
 /// Renders a bullet list with one `- ` item per entry.
 pub fn Fn(Items:&[&str]) -> String {
+
 	Items
 		.iter()
 		.map(|Item| format!("- {}", Item.trim()))

@@ -112,6 +112,7 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 			String::from("settle"),
 			String::from("retire"),
 		],
+
 		"the infer port has its eight hooks"
 	);
 
@@ -133,6 +134,7 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 	for Hook in [
 		"scan", "parse", "extract", "lower", "project", "verify", "settle",
+
 		"scan",
 	] {
 		State = Step(&State, Hook);
@@ -144,11 +146,14 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 	for Source in [
 		"Idle", "Scan", "Parse", "Extract", "Lower", "Project", "Verify",
+
 		"Settle",
 	] {
 		assert_eq!(
 			Step(Source, "retire"),
+
 			"Retired",
+
 			"retire is terminal from `{Source}`"
 		);
 	}
@@ -156,7 +161,9 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 	for Each in &Machine {
 		assert!(
 			Port.Hooks.contains(&Each.Event),
+
 			"machine event `{}` is not a port hook",
+
 			Each.Event
 		);
 	}
@@ -168,15 +175,23 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 	assert_eq!(
 		Assembly.Hooks,
+
 		vec![
 			String::from("begin"),
+
 			String::from("derive"),
+
 			String::from("gate"),
+
 			String::from("measure"),
+
 			String::from("apply"),
+
 			String::from("settle"),
+
 			String::from("retire"),
 		],
+
 		"the assembly port keeps its hooks"
 	);
 
@@ -187,23 +202,34 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 	assert_eq!(
 		Export.Hooks,
+
 		vec![
 			String::from("resolve"),
+
 			String::from("derive"),
+
 			String::from("compile"),
+
 			String::from("stage"),
+
 			String::from("build"),
+
 			String::from("package"),
+
 			String::from("verify"),
+
 			String::from("settle"),
+
 			String::from("retire"),
 		],
+
 		"the export port keeps its hooks"
 	);
 }
 
 #[test]
 fn the_substitute_port_declares_its_hooks_and_chains_its_lifecycle() {
+
 	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Substitute")
@@ -211,15 +237,23 @@ fn the_substitute_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 	assert_eq!(
 		Port.Hooks,
+
 		vec![
 			String::from("resolve"),
+
 			String::from("contract"),
+
 			String::from("lower"),
+
 			String::from("wire"),
+
 			String::from("verify"),
+
 			String::from("settle"),
+
 			String::from("retire"),
 		],
+
 		"the substitute port has its seven hooks"
 	);
 
@@ -254,7 +288,9 @@ fn the_substitute_port_declares_its_hooks_and_chains_its_lifecycle() {
 	{
 		assert_eq!(
 			Step(Source, "retire"),
+
 			"Retired",
+
 			"retire is terminal from `{Source}`"
 		);
 	}
@@ -262,7 +298,9 @@ fn the_substitute_port_declares_its_hooks_and_chains_its_lifecycle() {
 	for Each in &Machine {
 		assert!(
 			Port.Hooks.contains(&Each.Event),
+
 			"machine event `{}` is not a port hook",
+
 			Each.Event
 		);
 	}
@@ -270,17 +308,28 @@ fn the_substitute_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 #[test]
 fn the_tree_path_parser_refuses_odd_modules() {
+
 	for Module in [
 		"",
+
 		"vs",
+
 		"vs/",
+
 		"vs/workbench",
+
 		"vs/workbench/contrib",
+
 		"vs/workbench/contrib/",
+
 		"vs/workbench/services/",
+
 		"vs/platform/",
+
 		"not/vs/path",
+
 		"vs//contrib/x",
+
 		"vs/\u{00e9}/contrib/x",
 	] {
 		let _ = LibraryStore::Tree::Of(Module);
@@ -304,6 +353,7 @@ fn the_tree_path_parser_refuses_odd_modules() {
 
 #[test]
 fn every_family_descriptor_is_well_formed() {
+
 	let Fixture = Fixture::New("families");
 
 	let Store = Fixture.Store();
@@ -325,8 +375,11 @@ fn every_family_descriptor_is_well_formed() {
 
 		assert!(
 			One.Check.ends_with("_Consistent"),
+
 			"{} check `{}`",
+
 			One.Name,
+
 			One.Check
 		);
 
@@ -340,6 +393,7 @@ fn every_family_descriptor_is_well_formed() {
 
 #[test]
 fn the_turns_append_and_export() {
+
 	let Fixture = Fixture::New("turn");
 
 	let Store = Fixture.Store();
@@ -348,13 +402,21 @@ fn the_turns_append_and_export() {
 
 	let First = LibraryStore::Turn::Record(
 		&Store,
+
 		"s1",
+
 		"Model",
+
 		"state",
+
 		&[],
+
 		"a",
+
 		"b",
+
 		&[],
+
 		"ok",
 	)
 	.expect("first turn");
@@ -363,13 +425,21 @@ fn the_turns_append_and_export() {
 
 	let Second = LibraryStore::Turn::Record(
 		&Store,
+
 		"s1",
+
 		"Model",
+
 		"diff",
+
 		&[],
+
 		"b",
+
 		"c",
+
 		&[],
+
 		"ok",
 	)
 	.expect("second turn");
@@ -395,6 +465,7 @@ fn the_turns_append_and_export() {
 
 #[test]
 fn admission_requires_provenance() {
+
 	let Fixture = Fixture::New("admit");
 
 	let Store = Fixture.Store();
@@ -403,22 +474,30 @@ fn admission_requires_provenance() {
 
 	LibraryStore::Candidate::Propose(
 		&Store,
+
 		"c1",
+
 		"registerFoo",
+
 		"FactKind",
+
 		"mined",
+
 		&Evidence,
+
 		"Rest-facts",
 	)
 	.expect("proposes");
 
 	assert!(
 		LibraryStore::Candidate::Admit(&Store, "c1", "", "in", "out").is_err(),
+
 		"an admission without a tool is refused"
 	);
 
 	assert!(
 		LibraryStore::Candidate::Admit(&Store, "c1", "review", "", "out").is_err(),
+
 		"an admission without an input digest is refused"
 	);
 
@@ -441,6 +520,7 @@ fn admission_requires_provenance() {
 
 #[test]
 fn the_adapter_refuses_machine_paths() {
+
 	let Good = LibraryStore::Adapter::Type {
 		Apply:String::from("apply"),
 
@@ -461,6 +541,7 @@ fn the_adapter_refuses_machine_paths() {
 
 	assert!(
 		LibraryStore::Adapter::Validate(std::path::Path::new("."), &Good).is_ok(),
+
 		"a relative element root is valid"
 	);
 
@@ -471,6 +552,7 @@ fn the_adapter_refuses_machine_paths() {
 
 	assert!(
 		LibraryStore::Adapter::Validate(std::path::Path::new("."), &Machine).is_err(),
+
 		"an absolute root is refused"
 	);
 
@@ -479,6 +561,7 @@ fn the_adapter_refuses_machine_paths() {
 
 	assert!(
 		LibraryStore::Adapter::Validate(std::path::Path::new("."), &Home).is_err(),
+
 		"a home root is refused"
 	);
 
@@ -489,6 +572,7 @@ fn the_adapter_refuses_machine_paths() {
 
 	assert!(
 		LibraryStore::Adapter::Validate(std::path::Path::new("."), &Windows).is_err(),
+
 		"a Windows absolute root is refused"
 	);
 
@@ -499,6 +583,7 @@ fn the_adapter_refuses_machine_paths() {
 
 	assert!(
 		LibraryStore::Adapter::Validate(std::path::Path::new("."), &Drive).is_err(),
+
 		"a drive-letter root is refused"
 	);
 
@@ -507,12 +592,14 @@ fn the_adapter_refuses_machine_paths() {
 	assert!(
 		LibraryStore::Adapter::Validate(std::path::Path::new("."), &No_Phases)
 			.is_err(),
+
 		"an adapter without phases is refused"
 	);
 }
 
 #[test]
 fn the_port_emits_tokens() {
+
 	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Assembly")
@@ -522,11 +609,17 @@ fn the_port_emits_tokens() {
 
 	for Expected in [
 		"pub const PORT",
+
 		"Procedure/Assembly",
+
 		"pub const LIFECYCLE",
+
 		"pub const HOOKS",
+
 		"pub const TRANSITION",
+
 		"hook:retire",
+
 		"Retired",
 	] {
 		assert!(Text.contains(Expected), "missing `{Expected}` in:\n{Text}");
@@ -535,6 +628,7 @@ fn the_port_emits_tokens() {
 
 #[test]
 fn the_closure_refuses_unknown_roots() {
+
 	let Capabilities = LibraryStore::Capability::Defaults();
 
 	let Compositions = LibraryStore::Composition::Defaults();
@@ -556,6 +650,7 @@ fn the_closure_refuses_unknown_roots() {
 
 	assert!(
 		LibraryStore::Composition::Provides_Capability(Headless, Doc),
+
 		"the files root provides DocumentService"
 	);
 
@@ -569,18 +664,23 @@ fn the_closure_refuses_unknown_roots() {
 
 	assert!(
 		!LibraryStore::Composition::Provides_Capability(&Unknown, Doc),
+
 		"an unknown root provides nothing"
 	);
 
 	assert!(!LibraryStore::Composition::Provides_With(
 		&Capabilities,
+
 		&Unknown,
+
 		"DocumentService"
 	));
 
 	assert!(LibraryStore::Composition::Provides_With(
 		&Capabilities,
+
 		&Desktop,
+
 		"DocumentService"
 	));
 
@@ -600,17 +700,20 @@ fn the_closure_refuses_unknown_roots() {
 
 	assert!(
 		!LibraryStore::Composition::Provides_Capability(&Unknown, &Treeless),
+
 		"a capability without a tree is not provided by roots"
 	);
 
 	assert!(
 		LibraryStore::Composition::Provides(&Unknown, ""),
+
 		"an empty capability id is always provided"
 	);
 }
 
 #[test]
 fn the_tree_groups_modules_and_folds_contributions() {
+
 	let Fixture = Fixture::New("tree");
 
 	let Store = Fixture.Store();
@@ -651,25 +754,37 @@ fn the_tree_groups_modules_and_folds_contributions() {
 
 	LibraryStore::Service::Write(
 		&Store,
+
 		&[
 			Row(
 				"terminalService",
+
 				"ITerminalService",
+
 				"vs/platform/terminal/common/terminal.ts",
 			),
+
 			Row(
 				"terminalChatService",
+
 				"ITerminalChatService",
+
 				"vs/workbench/contrib/terminal/browser/terminal.ts",
 			),
+
 			Row(
 				"terminalContribService",
+
 				"ITerminalContribService",
+
 				"vs/workbench/contrib/terminalContrib/browser/x.ts",
 			),
+
 			Row(
 				"commandsService",
+
 				"ICommandsService",
+
 				"vs/platform/commands/common/commands.ts",
 			),
 		],
@@ -683,14 +798,18 @@ fn the_tree_groups_modules_and_folds_contributions() {
 
 	assert_eq!(
 		Terminal.Services, 3,
+
 		"contrib, contribContrib and platform fold"
 	);
 
 	assert_eq!(
 		Terminal.Prefixes,
+
 		vec![
 			String::from("vs/platform/terminal"),
+
 			String::from("vs/workbench/contrib/terminal"),
+
 			String::from("vs/workbench/contrib/terminalContrib"),
 		]
 	);
@@ -707,10 +826,14 @@ fn the_tree_groups_modules_and_folds_contributions() {
 
 #[test]
 fn the_lifecycle_survives_odd_ports() {
+
 	for Hooks in [
 		vec![],
+
 		vec![String::from("begin")],
+
 		vec![String::from("begin"), String::from("retire")],
+
 		vec![String::from("a"), String::from("a")],
 	] {
 		let Port = LibraryStore::Port::Type {
@@ -750,6 +873,7 @@ fn the_lifecycle_survives_odd_ports() {
 
 	assert!(
 		LibraryStore::Port::Validate(std::path::Path::new("."), &Duplicate).is_err(),
+
 		"duplicate hooks are refused at write"
 	);
 
@@ -765,12 +889,14 @@ fn the_lifecycle_survives_odd_ports() {
 
 	assert!(
 		LibraryStore::Port::Validate(std::path::Path::new("."), &Blank).is_err(),
+
 		"empty hooks are refused at write"
 	);
 }
 
 #[test]
 fn the_chain_declares_from_the_facts() {
+
 	let Fixture = Fixture::New("chain");
 
 	let Store = Fixture.Store();
@@ -821,9 +947,13 @@ fn the_chain_declares_from_the_facts() {
 
 	let (Rails, _) = LibraryStore::Rail::Reduce(
 		&Capabilities,
+
 		&Compositions,
+
 		&Routes,
+
 		&Active.Composition,
+
 		&[],
 	)
 	.expect("reduces rails");
@@ -832,14 +962,19 @@ fn the_chain_declares_from_the_facts() {
 		Rails.iter().any(|Each| {
 			Each.ID == "Capability/DocumentService" && Each.State == "On"
 		}),
+
 		"the active composition provides DocumentService"
 	);
 
 	let (Headless_Rails, _) = LibraryStore::Rail::Reduce(
 		&Capabilities,
+
 		&Compositions,
+
 		&Routes,
+
 		"Headless",
+
 		&[],
 	)
 	.expect("reduces Headless rails");
@@ -851,18 +986,23 @@ fn the_chain_declares_from_the_facts() {
 
 	let Manifest = LibraryStore::Manifest::Derive_From_Rails(
 		Headless,
+
 		&Headless_Rails,
+
 		&Capabilities,
+
 		&Routes,
 	);
 
 	assert!(
 		Manifest.Included.iter().any(|Each| Each == "cap:DocumentService"),
+
 		"Headless includes DocumentService through the files tree root"
 	);
 
 	assert!(
 		Manifest.Forbidden.iter().any(|Each| Each == "cap:CommandRelay"),
+
 		"Headless forbids CommandRelay"
 	);
 
@@ -873,6 +1013,7 @@ fn the_chain_declares_from_the_facts() {
 			Subscriptions
 				.iter()
 				.any(|Each| Each.Consumer == "Cfg" && Each.Detail == Flag),
+
 			"missing Cfg subscription for `{Flag}`"
 		);
 	}

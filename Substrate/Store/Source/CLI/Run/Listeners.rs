@@ -10,6 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
+
 	let Store = super::Store_Path::Fn(Arguments);
 
 	let After:u64 =
@@ -20,6 +21,7 @@ pub fn Fn(Arguments:&[String]) {
 	for Each in &Rows {
 		println!(
 			"listener	{} table={} where={} view={}",
+
 			Each.ID, Each.Table, Each.Where, Each.View
 		);
 	}
@@ -29,8 +31,11 @@ pub fn Fn(Arguments:&[String]) {
 	for Each in &Batch {
 		println!(
 			"update	seq={} reducer={} listeners={}",
+
 			Each.Seq,
+
 			Each.Reducer,
+
 			Each.Listeners.join(",")
 		);
 	}

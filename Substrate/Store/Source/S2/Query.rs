@@ -17,24 +17,28 @@
 use crate::S2;
 
 impl Spatial::Query::Path_Row for S2::Shape::Type {
+
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
 }
 
 impl Spatial::Query::Path_Row for S2::Sequence::Type {
+
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
 }
 
 impl Spatial::Query::Path_Row for S2::Flow::Type {
+
 	fn ID(&self) -> &str { &self.ID }
 
 	fn Path(&self) -> &str { &self.Path }
 }
 
 impl Spatial::Query::Link_Row for S2::Invocation::Type {
+
 	fn Target(&self) -> &str { &self.Sequence }
 }
 
@@ -44,6 +48,7 @@ pub fn Shapes_In<'a>(
 
 	Cell:u64,
 ) -> Vec<&'a S2::Shape::Type> {
+
 	Spatial::Query::In(Shapes, Cell)
 }
 
@@ -53,6 +58,7 @@ pub fn Shapes_In_Path<'a>(
 
 	Parts:&[&str],
 ) -> Result<Vec<&'a S2::Shape::Type>, String> {
+
 	Spatial::Query::In_Path(Shapes, Parts)
 }
 
@@ -62,6 +68,7 @@ pub fn Sequences_In<'a>(
 
 	Cell:u64,
 ) -> Vec<&'a S2::Sequence::Type> {
+
 	Spatial::Query::In(Sequences, Cell)
 }
 
@@ -71,6 +78,7 @@ pub fn Flows_In<'a>(
 
 	Cell:u64,
 ) -> Vec<&'a S2::Flow::Type> {
+
 	Spatial::Query::In(Flows, Cell)
 }
 
@@ -82,6 +90,7 @@ pub fn Invocations_In<'a>(
 
 	Cell:u64,
 ) -> Vec<&'a S2::Invocation::Type> {
+
 	Spatial::Query::Linked_In(Invocations, Sequences, Cell)
 }
 
@@ -92,15 +101,20 @@ pub fn Cells_In(
 
 	Cell:u64,
 ) -> Result<Vec<crate::S2::Cell::Type>, String> {
+
 	Spatial::Query::Cells_In(
 		|Min, Max| {
 			crate::Family::Read_Range::<crate::S2::Cell::Type>(
 				Store,
+
 				Tabular::Table::S2Cell,
+
 				Min,
+
 				Max,
 			)
 		},
+
 		Cell,
 	)
 }
@@ -111,15 +125,20 @@ pub fn Cells_In_Path(
 
 	Parts:&[&str],
 ) -> Result<Vec<crate::S2::Cell::Type>, String> {
+
 	Spatial::Query::Cells_In_Path(
 		|Min, Max| {
 			crate::Family::Read_Range::<crate::S2::Cell::Type>(
 				Store,
+
 				Tabular::Table::S2Cell,
+
 				Min,
+
 				Max,
 			)
 		},
+
 		Parts,
 	)
 }

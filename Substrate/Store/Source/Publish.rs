@@ -20,6 +20,7 @@
 use std::path::Path;
 
 use rayon::prelude::*;
+
 use Tabular::Table;
 
 /// The schema this module writes.
@@ -35,6 +36,7 @@ pub const SCHEMA:&str = "Land.Knowledge.Artefact/dev";
 /// What was published, as the store now holds it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Published {
+
 	pub Element:String,
 
 	pub Kind:String,
@@ -58,6 +60,7 @@ pub fn Fn(
 
 	Variant:&str,
 ) -> Result<Published, String> {
+
 	if Element.is_empty() || Kind.is_empty() {
 		return Err(String::from(
 			"publish needs an element and a kind: an artefact nobody names \
@@ -119,6 +122,7 @@ pub fn Fn(
 /// no longer exists, and leaving it would make `Poll` verify a path that is
 /// gone.
 pub fn Forget(Store:&Path, Element:&str, Kind:&str) -> Result<bool, String> {
+
 	if !Store.is_file() {
 		return Ok(false);
 	}
@@ -176,6 +180,7 @@ pub fn Forget(Store:&Path, Element:&str, Kind:&str) -> Result<bool, String> {
 /// sorted order**, so the digest stays a function of the bytes rather than of
 /// the schedule.
 pub fn Digest(At:&Path) -> Result<String, String> {
+
 	use sha2::Digest as _;
 
 	if At.is_file() {
@@ -219,6 +224,7 @@ fn Hash_All(
 
 	Files:&[std::path::PathBuf],
 ) -> Result<Vec<(String, String)>, String> {
+
 	if Files.is_empty() {
 		return Ok(Vec::new());
 	}
@@ -259,6 +265,7 @@ fn Walk(
 
 	Into:&mut Vec<std::path::PathBuf>,
 ) -> Result<(), String> {
+
 	for Each in std::fs::read_dir(One)
 		.map_err(|Problem| format!("{}: {Problem}", One.display()))?
 	{

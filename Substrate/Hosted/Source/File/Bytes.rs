@@ -14,5 +14,6 @@ use std::path::Path;
 
 /// Reads a file as bytes.
 pub fn Fn(Path:&Path) -> Result<Vec<u8>, String> {
+
 	std::fs::read(Path).map_err(|Error| Error.to_string())
 }

@@ -18,6 +18,7 @@ use Lexical::Table::Table;
 
 /// Every local `L!` block in one source file, compiled in source order.
 pub fn Fn(Source:&str) -> Result<Vec<Table>, String> {
+
 	let All = Lexical::Compile::All(Source)?;
 
 	Ok(All.into_iter().filter(|Each| Each.Local).collect())
@@ -29,12 +30,16 @@ pub fn Fn(Source:&str) -> Result<Vec<Table>, String> {
 /// `Configuration/Source/Template.rs`, `Source/Template.rs`,
 /// `Configuration/Source/Lexeme.rs`, `Source/Lexeme.rs`.
 pub fn Find(Root:&Path, Name:&str) -> Result<Table, String> {
+
 	let mut Seen:Vec<String> = Vec::new();
 
 	for Relative in [
 		"Configuration/Source/Template.rs",
+
 		"Source/Template.rs",
+
 		"Configuration/Source/Lexeme.rs",
+
 		"Source/Lexeme.rs",
 	] {
 		let At = Root.join(Relative);

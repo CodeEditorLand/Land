@@ -549,6 +549,7 @@ fn the_store_requirements_projection_is_current() {
 				"Freeze::Run",
 				"Lock::Verify"
 			],
+
 			"the cascade order is derived from the Reducer graph"
 		);
 
@@ -557,6 +558,7 @@ fn the_store_requirements_projection_is_current() {
 		if LibraryStore::Feature::Read(&Store)
 			.map(|Row| Row.is_empty())
 			.unwrap_or(true)
+
 		{
 			let Seeded =
 				LibraryStore::Feature::Derive(&Store).expect("derives features");
@@ -582,37 +584,64 @@ fn the_store_requirements_projection_is_current() {
 		// bound and cannot be committed.
 		for Family in [
 			LibraryStore::Adapter::Descriptor(),
+
 			LibraryStore::Candidate::Descriptor(),
+
 			LibraryStore::Tool::Descriptor(),
+
 			LibraryStore::Session::Descriptor(),
+
 			LibraryStore::Turn::Descriptor(),
+
 			LibraryStore::FactKind::Descriptor(),
+
 			LibraryStore::Mined::Descriptor(),
+
 			LibraryStore::Port::Descriptor(),
+
 			LibraryStore::Step::Descriptor(),
+
 			LibraryStore::Constraint::Descriptor(),
+
 			LibraryStore::Boundary::Descriptor(),
+
 			LibraryStore::Host::Descriptor(),
+
 			LibraryStore::Host::Entry::Descriptor(),
+
 			LibraryStore::Consumer::Descriptor(),
+
 			LibraryStore::Schedule::Descriptor(),
+
 			LibraryStore::Connection::Descriptor(),
+
 			LibraryStore::Freeze::Descriptor(),
+
 			LibraryStore::Lock::Descriptor(),
+
 			LibraryStore::View::Descriptor(),
+
 			LibraryStore::ProducedBy::Descriptor(),
+
 			LibraryStore::Concept::Descriptor(),
+
 			LibraryStore::Column::Descriptor(),
+
 			LibraryStore::Filter::Descriptor(),
+
 			LibraryStore::Listener::Descriptor(),
+
 			LibraryStore::Index::Descriptor(),
 		] {
 			let Row = (Family.Rows)(&Store).expect("reads family rows");
 
 			let Text = Projective::Render::Family(
 				"Store",
+
 				"working-tree",
+
 				&Family,
+
 				&Row,
 			);
 
@@ -639,6 +668,7 @@ fn the_store_requirements_projection_is_current() {
 
 #[test]
 fn a_json_cell_with_spaces_renders_as_inline_code() {
+
 	let Row = vec![serde_json::json!({
 		"ID": "motif-probe",
 		"Subject": "probe",
@@ -656,55 +686,73 @@ fn a_json_cell_with_spaces_renders_as_inline_code() {
 
 	let Text = Projective::Render::Family(
 		"Store",
+
 		"working-tree",
+
 		&LibraryStore::Candidate::Descriptor(),
+
 		&Row,
 	);
 
 	assert!(
 		Text.contains("`[\"count=15 modules=5 sample=vs/file.ts:89\"]`"),
+
 		"a JSON cell with spaces is inline code: {Text}"
 	);
 
 	assert!(
 		Text.contains("| proposed during review |"),
+
 		"prose stays plain: {Text}"
 	);
 }
 
 #[test]
 fn a_plain_cell_escapes_html_and_when_keeps_comments() {
+
 	let Text = Projective::Render::Render(
 		"Store",
+
 		"Probe",
+
 		"working-tree",
+
 		&["When", "Why"],
+
 		&[vec![
 			String::from(
 				"ContextKeyExpr.and(\n\t// note, with ( paren\n\tA,\n\tB\n)",
 			),
+
 			String::from("Element/<X>/ prefix"),
 		]],
 	);
 
 	assert!(
 		Text.contains("`// note, with ( paren`"),
+
 		"a comment stays one code span: {Text}"
 	);
 
 	assert!(
 		Text.contains("&lt;X>"),
+
 		"a placeholder renders instead of vanishing as a tag: {Text}"
 	);
 }
 
 #[test]
 fn a_key_chord_is_broken_and_indented() {
+
 	let Text = Projective::Render::Render(
 		"Store",
+
 		"Probe",
+
 		"working-tree",
+
 		&["Key"],
+
 		&[vec![String::from(
 			"KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.LeftArrow",
 		)]],
@@ -715,12 +763,14 @@ fn a_key_chord_is_broken_and_indented() {
 			"`KeyMod.CtrlCmd`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\\| \
 			 KeyMod.Shift`<br>&nbsp;&nbsp;&nbsp;&nbsp;`\\| KeyCode.LeftArrow`"
 		),
+
 		"a chord breaks one key part per indented line: {Text}"
 	);
 }
 
 #[test]
 fn manifest_verify_names_leaks() {
+
 	let Dir = Scratch("manifest-verify");
 
 	let Capabilities = LibraryStore::Capability::Defaults();
@@ -749,6 +799,7 @@ fn manifest_verify_names_leaks() {
 			.Included
 			.iter()
 			.any(|Each| *Each == format!("cap:{}", Capability.ID))
+
 		{
 			for Token in &Capability.Tokens {
 				Clean.push_str(Token);
@@ -791,6 +842,7 @@ fn manifest_verify_names_leaks() {
 
 	std::fs::write(
 		&Dir,
+
 		b"binary with sky://command/execute and CloseDocument",
 	)
 	.expect("writes probe");
@@ -800,6 +852,7 @@ fn manifest_verify_names_leaks() {
 
 	assert!(
 		Report.Forbidden_Hits.is_empty(),
+
 		"Desktop must have no forbidden hits"
 	);
 
@@ -808,6 +861,7 @@ fn manifest_verify_names_leaks() {
 			.Missing_Included
 			.iter()
 			.any(|Each| Each.contains("workbench.action.files.save")),
+
 		"missing included routes must be named: {Report:?}"
 	);
 }

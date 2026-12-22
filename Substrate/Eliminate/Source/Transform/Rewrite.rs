@@ -25,7 +25,9 @@
 //! are the replacement walk this file alone performs.
 
 use proc_macro2::{Group, TokenStream, TokenTree};
+
 use quote::{ToTokens, quote};
+
 use syn::{
 	Expr,
 	Stmt,
@@ -33,10 +35,12 @@ use syn::{
 };
 
 use crate::Options;
+
 use super::{Count, Eligible, Live, Paren};
 
 /// Remove every eligible binding from a parsed file, inner blocks first.
 pub fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
+
 	let mut Rewriter = Struct { Changed:false, Options };
 
 	syn::visit_mut::visit_file_mut(&mut Rewriter, AST);
@@ -46,6 +50,7 @@ pub fn Fn(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 
 /// The transformer that removes single-use bindings.
 struct Struct<'a> {
+
 	/// True when at least one binding was removed.
 	Changed:bool,
 
@@ -53,6 +58,7 @@ struct Struct<'a> {
 }
 
 impl<'a> VisitMut for Struct<'a> {
+
 	fn visit_block_mut(&mut self, Block:&mut syn::Block) {
 		// Bottom-up: the inner blocks are processed before this one.
 		visit_mut::visit_block_mut(self, Block);
@@ -62,6 +68,7 @@ impl<'a> VisitMut for Struct<'a> {
 }
 
 impl<'a> Struct<'a> {
+
 	/// Remove bindings from one block until none is eligible.
 	fn Eliminate(&mut self, Block:&mut syn::Block) {
 		loop {
@@ -73,8 +80,11 @@ impl<'a> Struct<'a> {
 				let Done = {
 					Substitute(
 						&mut Block.stmts[Each.Candidate.StmtIndex + 1..],
+
 						&Each.Candidate.Identifier,
+
 						&Each.Candidate.Initializer,
+
 						Each.Candidate.Type.as_ref(),
 					)
 				};
@@ -113,6 +123,7 @@ fn Substitute(
 
 	Type:Option<&syn::Type>,
 ) -> bool {
+
 	let mut Visitor = Substitutor {
 		InBorrowPosition:false,
 
@@ -142,6 +153,7 @@ fn Substitute(
 
 /// The visitor that replaces one identifier with one expression.
 struct Substitutor<'a> {
+
 	/// The identifier to replace.
 	Target:&'a str,
 
@@ -168,6 +180,7 @@ struct Substitutor<'a> {
 }
 
 impl<'a> VisitMut for Substitutor<'a> {
+
 	fn visit_expr_mut(&mut self, Node:&mut Expr) {
 		match self.Substituted {
 			true => return,
@@ -186,6 +199,7 @@ impl<'a> VisitMut for Substitutor<'a> {
 				*Node = match self.Type.is_none()
 					&& self.InOperandPosition
 					&& Paren::Need(self.Replacement)
+
 				{
 					true => {
 						Expr::Paren(syn::ExprParen {
@@ -539,6 +553,7 @@ impl<'a> VisitMut for Substitutor<'a> {
 }
 
 impl<'a> Substitutor<'a> {
+
 	/// Replace the target inside a macro token stream: an identifier token
 	/// becomes the initialiser, and a `{Name}` format capture inside a string
 	/// literal is renamed when the initialiser is a plain path or literal.
@@ -605,6 +620,7 @@ impl<'a> Substitutor<'a> {
 						true => {
 							match matches!(
 								self.Replacement,
+
 								Expr::Path(_) | Expr::Lit(_)
 							) {
 								true => {
@@ -616,15 +632,18 @@ impl<'a> Substitutor<'a> {
 									let Renamed = Text
 										.replace(
 											&format!("{{{}}}", self.Target),
+
 											&format!("{{{InitText}}}"),
 										)
 										.replace(
 											&format!("{{{}:", self.Target),
+
 											&format!("{{{InitText}:"),
 										);
 
 									match Renamed
 										.parse::<proc_macro2::Literal>()
+
 									{
 										Ok(New) => {
 											New.to_tokens(&mut Out);
@@ -664,6 +683,7 @@ impl<'a> Substitutor<'a> {
 /// Eliminated }` so the binding's annotation still selects generic inference
 /// at the use site.
 fn Typed(Replacement:&Expr, Type:&syn::Type) -> Expr {
+
 	let Identifier =
 		syn::Ident::new("Eliminated", proc_macro2::Span::call_site());
 
@@ -677,6 +697,7 @@ fn Typed(Replacement:&Expr, Type:&syn::Type) -> Expr {
 
 /// Whether the expression is a bare path naming the target.
 fn IsTargetIdentifier(E:&Expr, Target:&str) -> bool {
+
 	match E {
 		Expr::Path(Path) => {
 			match Path.qself.is_none() {
@@ -698,6 +719,7 @@ fn IsTargetIdentifier(E:&Expr, Target:&str) -> bool {
 
 /// Inline a private top-level `const` used once in the file, or report none.
 fn Top(AST:&mut syn::File, Options:&Options::Struct) -> bool {
+
 	for Index in 0..AST.items.len() {
 		let syn::Item::Const(Const) = &AST.items[Index] else {
 			continue;
@@ -781,6 +803,7 @@ fn Top(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 
 /// The visitor that replaces the const's single read with its typed block.
 struct Replacer {
+
 	/// The const's name.
 	Name:String,
 
@@ -792,6 +815,7 @@ struct Replacer {
 }
 
 impl VisitMut for Replacer {
+
 	fn visit_expr_mut(&mut self, Node:&mut Expr) {
 		match self.Done {
 			true => return,

@@ -16,10 +16,12 @@ use crate::Support::Fixture;
 
 #[test]
 fn a_round_settles_when_no_content_changes() {
+
 	let Fixture = Fixture::New("round-settled");
 
 	LibraryStore::Rail::Write(
 		&Fixture.Store(),
+
 		&[LibraryStore::Rail::Type {
 			Digest:String::from("d1"),
 
@@ -51,6 +53,7 @@ fn a_round_settles_when_no_content_changes() {
 
 #[test]
 fn a_round_sees_an_in_place_value_change() {
+
 	let Fixture = Fixture::New("round-value");
 
 	let One = LibraryStore::Rail::Type {

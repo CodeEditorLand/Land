@@ -26,6 +26,7 @@ use Compositional::Build::Build;
 /// Capture `Package`'s identity and set the identity directives on
 /// `Directives`.
 pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
+
 	let Inventory = super::Inventory::Fn(Package).map_err(|Each| {
 		format!("the build inventory cannot be read: {Each:?}")
 	})?;
@@ -44,13 +45,17 @@ pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
 
 	let Version = super::Render::Fn(
 		super::Render::Projection::Enum::Version,
+
 		&Identity,
+
 		&Build,
 	);
 
 	let JSON = super::Render::Fn(
 		super::Render::Projection::Enum::JSON,
+
 		&Identity,
+
 		&Build,
 	);
 
@@ -71,12 +76,14 @@ pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
 /// Returns `Err` when the manifest cannot be read or the identity cannot be
 /// captured.
 pub fn Standard() -> Result<(), String> {
+
 	let mut Directives = Build::New();
 
 	Compositional::Environment::Package_Boilerplate(&mut Directives)?;
 
 	Fn(
 		&mut Directives,
+
 		&std::env::current_dir().map_err(|Each| Each.to_string())?,
 	)?;
 

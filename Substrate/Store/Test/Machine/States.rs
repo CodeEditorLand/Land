@@ -17,10 +17,14 @@ use super::Row;
 
 #[test]
 fn States_Are_Derived_Sorted_And_Deduplicated() {
+
 	let Rows = vec![
 		Row("Document", "Dirty", "Save", "Clean", "Storage"),
+
 		Row("Document", "Clean", "Edit", "Dirty", "Change"),
+
 		Row("Document", "Dirty", "Edit", "Dirty", "Change"),
+
 		Row("Document", "Clean", "Close", "Closed", "Window"),
 	];
 
@@ -28,21 +32,29 @@ fn States_Are_Derived_Sorted_And_Deduplicated() {
 
 	assert_eq!(
 		States,
+
 		vec![
 			String::from("Clean"),
+
 			String::from("Closed"),
+
 			String::from("Dirty"),
 		],
+
 		"every From and To state appears once, sorted"
 	);
 }
 
 #[test]
 fn States_Of_Another_Machine_Are_Excluded() {
+
 	let Rows = vec![
 		Row("Document", "Clean", "Edit", "Dirty", "Change"),
+
 		Row("Document", "Dirty", "Save", "Clean", "Storage"),
+
 		Row("Window", "Absent", "Create", "Visible", "Window"),
+
 		Row("Window", "Visible", "Close", "Closed", "Window"),
 	];
 
@@ -50,13 +62,16 @@ fn States_Of_Another_Machine_Are_Excluded() {
 
 	assert_eq!(
 		Document,
+
 		vec![String::from("Clean"), String::from("Dirty")],
+
 		"Window states do not leak into Document"
 	);
 
 	for State in &Document {
 		assert!(
 			State != "Absent" && State != "Visible" && State != "Closed",
+
 			"the Window state `{State}` is excluded"
 		);
 	}
@@ -65,11 +80,15 @@ fn States_Of_Another_Machine_Are_Excluded() {
 
 	assert_eq!(
 		Window,
+
 		vec![
 			String::from("Absent"),
+
 			String::from("Closed"),
+
 			String::from("Visible"),
 		],
+
 		"Window derives only its own states"
 	);
 

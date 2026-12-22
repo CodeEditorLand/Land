@@ -16,6 +16,7 @@ use super::super::{Diagnostic, One};
 
 /// Every Event row matches its source line.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every Event row still names a real `onDid*` member at its module and line
@@ -43,8 +44,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			if !Found {
 				Out.push(One(
 					"Every_State_Event_Is_Modelled",
+
 					&format!("{}:{}#{}", Each.Module, Each.Line, Each.Name),
+
 					"Error",
+
 					"event row does not match the source at its module and \
 					 line",
 				));

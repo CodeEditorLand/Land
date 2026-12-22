@@ -22,6 +22,7 @@ use crate::{
 
 /// Every `L!` block in one source file, compiled in source order.
 pub fn All(Source:&str) -> Result<Vec<Table>, String> {
+
 	let Stream =
 		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
 
@@ -41,6 +42,7 @@ pub fn All(Source:&str) -> Result<Vec<Table>, String> {
 
 /// The first `L!` block in one source file.
 pub fn Fn(Source:&str) -> Result<Table, String> {
+
 	let mut All = All(Source)?;
 
 	match All.is_empty() {
@@ -52,21 +54,26 @@ pub fn Fn(Source:&str) -> Result<Table, String> {
 
 /// Parse one block body without a wrapping file (for tests and tooling).
 pub fn Body(Pieces:&[Piece::Piece]) -> Result<Block, String> {
+
 	Parse_Block(Pieces)
 }
 
 /// Collect every `L ! { ... }` group in a token stream, including nested
 /// groups.
 fn Collect(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
+
 	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();
 
 	let mut Index = 0usize;
 
 	while Index < Tokens.len() {
 		if matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "L")
+
 			&& Index + 2 < Tokens.len()
+
 		{
 			if matches!(&Tokens[Index + 1], TokenTree::Punct(Each) if Each.as_char() == '!')
+
 			{
 				if let TokenTree::Group(Group) = &Tokens[Index + 2] {
 					Output.push(Group.clone());

@@ -122,17 +122,21 @@ fn two_service_rows_sharing_an_id_derive_two_boundaries() {
 
 	assert_eq!(
 		Keys.len(),
+
 		2,
+
 		"the boundary service keys are distinct: {Keys:?}"
 	);
 
 	assert!(
 		Keys.contains(&format!("IEditorCancelService@{First}")),
+
 		"the first row key is a boundary: {Keys:?}"
 	);
 
 	assert!(
 		Keys.contains(&format!("IEditorCancelService@{Second}")),
+
 		"the second row key is a boundary: {Keys:?}"
 	);
 
@@ -153,6 +157,7 @@ fn two_service_rows_sharing_an_id_derive_two_boundaries() {
 
 #[test]
 fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
+
 	let Fixture = Fixture::New("symbol");
 
 	let Store = Fixture.Store();
@@ -173,12 +178,14 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 
 	LibraryStore::Service::Write(
 		&Store,
+
 		&[Row("agentHostStateManager", "IAgentHostStateManager", Module)],
 	)
 	.expect("writes services");
 
 	LibraryStore::Schema::Write(
 		&Store,
+
 		&[LibraryStore::Schema::Type {
 			Derivation:String::from("test"),
 
@@ -214,7 +221,9 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 
 	assert_eq!(
 		Boundary.Schemas,
+
 		vec![format!("{Module}#AgentHostStateManager")],
+
 		"a service whose symbol is `I<Class>` attaches the `<Class>` schema"
 	);
 
@@ -225,7 +234,9 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 
 	let mut Decorator = Row(
 		"platformCustomizationMarketplaceService",
+
 		"IPlatformCustomizationMarketplaceService",
+
 		Other,
 	);
 
@@ -235,6 +246,7 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 
 	LibraryStore::Schema::Write(
 		&Store,
+
 		&[LibraryStore::Schema::Type {
 			Derivation:String::from("test"),
 
@@ -276,7 +288,9 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 
 	assert_eq!(
 		Typed.Schemas,
+
 		vec![format!("{Other}#ICustomizationMarketplaceService")],
+
 		"a service whose decorator type argument names an interface attaches \
 		 its schema"
 	);

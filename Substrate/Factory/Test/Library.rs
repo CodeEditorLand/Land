@@ -685,16 +685,24 @@ Declare! {
 
 #[test]
 fn Manifest_Round_Trips() {
+
 	let mut Manifest = Factory::Report::Manifest::New();
 
 	Manifest.Push(Factory::Report::Record::New(
 		Evidential::Word::Expanded,
+
 		"Texted",
+
 		3,
+
 		"Source/Library.rs:1:1",
+
 		"Target/Out.rs:1:1",
+
 		"Provider",
+
 		"in",
+
 		"out",
 	));
 
@@ -715,6 +723,7 @@ fn Manifest_Round_Trips() {
 
 #[test]
 fn Errors_Refuse_Duplicates() {
+
 	let Why = Factory::Declaration::Errors(r#"
 		Declare! { Error First { Code: "Land.Maintain.One", Message: "first message" } }
 		Declare! { Error Second { Code: "Land.Maintain.One", Message: "second message" } }

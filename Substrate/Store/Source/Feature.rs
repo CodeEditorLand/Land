@@ -124,12 +124,16 @@ Family! {
 /// name maps to the VSCode type that carries the same meaning.
 pub const Type_Aliases:&[(&str, &[&str])] = &[
 	("CommandRelay", &["ICommandService"]),
+
 	(
 		"DocumentService",
+
 		&["IFileService", "ITextFileService", "IDocumentService"],
 	),
+
 	(
 		"Window",
+
 		&["IWindowsMainService", "IWindowState", "IWindowConfiguration"],
 	),
 ];
@@ -139,6 +143,7 @@ pub const Type_Aliases:&[(&str, &[&str])] = &[
 /// source: a capability id is resolved to a declaration named `ID` or `I{ID}`;
 /// when none exists the row is kept with an empty `Type` (a named hole).
 pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
+
 	let Capabilities = crate::Capability::Read(Store)?;
 
 	let Routes = crate::Route::Read(Store)?;
@@ -229,6 +234,7 @@ pub fn Derive(Store:&Path) -> Result<Vec<Type>, String> {
 
 			Macro:format!(
 				"{}/Macro",
+
 				if Element.is_empty() { "Unknown" } else { &Element }
 			),
 

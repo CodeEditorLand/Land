@@ -12,5 +12,6 @@
 
 /// Renders a module re-export `export * from "<Source>";`.
 pub fn Fn(Source:&str) -> String {
+
 	format!("export * from {};", super::Quote::Fn(Source))
 }

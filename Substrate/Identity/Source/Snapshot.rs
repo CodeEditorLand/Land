@@ -41,6 +41,7 @@ pub mod Entry;
 /// The source of one build, as a value.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Struct {
+
 	/// The reference `HEAD` names, or `HEAD` itself when it is detached.
 	pub Reference:String,
 
@@ -67,6 +68,7 @@ impl super::Canonical::Value for Struct {}
 pub fn Fn(
 	Inventory:&super::Inventory::Struct,
 ) -> super::Error::Result::Type<Struct> {
+
 	let Package = PathBuf::from(&Inventory.Package);
 
 	let Handle = match Inventory.Repository.is_empty() {
@@ -80,6 +82,7 @@ pub fn Fn(
 			Repository::open(&Inventory.Repository).map_err(|Each| {
 				super::Error::Enum::Git(format!(
 					"{} is not a repository the inventory can open: {Each}",
+
 					Inventory.Repository
 				))
 			})?
@@ -102,6 +105,7 @@ pub fn Fn(
 		Err(_) => {
 			return Err(super::Error::Enum::Refused(format!(
 				"{} is outside the repository's working tree",
+
 				Package.display()
 			)));
 		},
@@ -115,6 +119,7 @@ pub fn Fn(
 					.flatten()
 					.unwrap_or("HEAD")
 					.to_string(),
+
 				M!(Each.target().map(|Each| Each.to_string()) |> Default),
 			)
 		},
@@ -140,6 +145,7 @@ pub fn Fn(
 
 	for Each in Statuses.iter() {
 		let Relative = match Each.path().ok().and_then(|At| Status(&Prefix, At))
+
 		{
 			Some(Each) => Each,
 
@@ -165,6 +171,7 @@ pub fn Fn(
 /// The package-relative path of one status entry, or none when it is outside
 /// the prefix or equals it.
 fn Status(Prefix:&Path, At:&str) -> Option<PathBuf> {
+
 	let Relative = Path::new(At).strip_prefix(Prefix).ok()?.to_path_buf();
 
 	match Relative.as_os_str().is_empty() {
@@ -181,6 +188,7 @@ fn Status(Prefix:&Path, At:&str) -> Option<PathBuf> {
 /// can state; a permission or encoding failure is not, so only `NotFound`
 /// becomes `None`.
 fn File(At:&Path) -> super::Error::Result::Type<Option<super::Digest::Type>> {
+
 	let Bytes = M!(Take_Ok(std::fs::read(At), Each, Each, {
 		match Each.kind() {
 			std::io::ErrorKind::NotFound => return Ok(None),
@@ -188,6 +196,7 @@ fn File(At:&Path) -> super::Error::Result::Type<Option<super::Digest::Type>> {
 			_ => {
 				return Err(super::Error::Enum::IO(format!(
 					"{}: {Each}",
+
 					At.display()
 				)));
 			},

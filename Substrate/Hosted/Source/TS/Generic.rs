@@ -12,5 +12,6 @@
 
 /// Renders a generic type reference `Name<arg, arg>`.
 pub fn Fn(Name:&str, Args:&[String]) -> String {
+
 	format!("{Name}<{}>", Args.join(", "))
 }

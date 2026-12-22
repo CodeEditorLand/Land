@@ -15,6 +15,7 @@ use crate::Model;
 
 /// Renders the `Requirement` projection from the store rows.
 pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+
 	let Rows = crate::Spec::Record();
 
 	Ok(Model::Requirement(Element, "working-tree", &Rows))

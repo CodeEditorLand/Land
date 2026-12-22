@@ -20,6 +20,7 @@ pub fn Fn(
 
 	Body:&str,
 ) -> String {
+
 	let Return = Return.map(|Type| format!(": {Type}")).unwrap_or_default();
 
 	format!("function {Name}({}){Return} {Body}", Params.join(", "))

@@ -13,11 +13,13 @@
 /// One address in Composite's three-address model.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Coordinate {
+
 	/// Path segments from the root to the addressed material.
 	pub Segments:Vec<String>,
 }
 
 impl Coordinate {
+
 	/// Whether two coordinates share the same path.
 	pub fn Equals(&self, Other:&Coordinate) -> bool {
 		self.Segments == Other.Segments
@@ -80,6 +82,7 @@ impl Coordinate {
 	/// Whether this coordinate begins with every segment of a prefix.
 	pub fn Starts_With(&self, Prefix:&Coordinate) -> bool {
 		self.Segments.len() >= Prefix.Segments.len()
+
 			&& Prefix
 				.Segments
 				.iter()

@@ -26,12 +26,14 @@ static Lock:Mutex<()> = Mutex::new(());
 
 /// Accept one HTTP POST on a loopback port, drain its request and answer 204.
 fn Serve_Once() -> (u16, std::thread::JoinHandle<()>) {
+
 	let Listener = TcpListener::bind("127.0.0.1:0").expect("bind loopback");
 
 	let Port = Listener.local_addr().expect("local address").port();
 
 	(
 		Port,
+
 		std::thread::spawn(move || {
 			loop {
 				let (mut Stream, _) =
@@ -54,8 +56,10 @@ fn Serve_Once() -> (u16, std::thread::JoinHandle<()>) {
 
 					if let Some(Head) =
 						Buffer.windows(4).position(|Each| Each == b"\r\n\r\n")
+
 					{
 						if Buffer.len()
+
 							>= Head
 								+ 4
 								+ String::from_utf8_lossy(&Buffer[..Head])
@@ -67,6 +71,7 @@ fn Serve_Once() -> (u16, std::thread::JoinHandle<()>) {
 										Value.trim().parse::<usize>().ok()
 									})
 									.unwrap_or(0)
+
 						{
 							break;
 						}
@@ -89,6 +94,7 @@ fn Serve_Once() -> (u16, std::thread::JoinHandle<()>) {
 
 #[test]
 fn set_controls_enabled() {
+
 	let _Guard = R!(Locked(Lock));
 
 	Telemetry::Set(true);
@@ -102,10 +108,12 @@ fn set_controls_enabled() {
 
 #[test]
 fn endpoint_trims_and_refuses_empty() {
+
 	let _Guard = R!(Locked(Lock));
 
 	assert!(
 		Telemetry::Set_Endpoint("  http://127.0.0.1:4318/  ").is_ok(),
+
 		"a URL with padding and a trailing slash is accepted"
 	);
 
@@ -120,6 +128,7 @@ fn endpoint_trims_and_refuses_empty() {
 
 #[test]
 fn record_is_ignored_when_disabled() {
+
 	let _Guard = R!(Locked(Lock));
 
 	Telemetry::Set(false);
@@ -130,13 +139,16 @@ fn record_is_ignored_when_disabled() {
 
 	assert_eq!(
 		Telemetry::Stats(),
+
 		Before,
+
 		"a disabled pipe records nothing and spawns nothing"
 	);
 }
 
 #[test]
 fn post_resolves_hostname_endpoint() {
+
 	let _Guard = R!(Locked(Lock));
 
 	let (Port, Server) = Serve_Once();
@@ -151,9 +163,12 @@ fn post_resolves_hostname_endpoint() {
 	assert!(
 		Telemetry::Post(
 			&format!("http://localhost:{Port}"),
+
 			"/v1/traces",
+
 			"{}"
 		),
+
 		"a hostname endpoint resolves through ToSocketAddrs and posts"
 	);
 
@@ -161,20 +176,25 @@ fn post_resolves_hostname_endpoint() {
 
 	assert!(
 		Telemetry::Stats().0 >= Telemetry::Stats().0 + 1,
+
 		"a successful hostname post increments sent"
 	);
 }
 
 #[test]
 fn post_refuses_unresolvable_and_unreachable_endpoints() {
+
 	let _Guard = R!(Locked(Lock));
 
 	assert!(
 		!Telemetry::Post(
 			"http://no-such-host.invalid:4318",
+
 			"/v1/traces",
+
 			"{}"
 		),
+
 		"an unresolvable hostname fails"
 	);
 
@@ -182,6 +202,7 @@ fn post_refuses_unresolvable_and_unreachable_endpoints() {
 
 	assert!(
 		!Telemetry::Post("http://127.0.0.1:1", "/v1/traces", "{}"),
+
 		"a refused connection fails"
 	);
 

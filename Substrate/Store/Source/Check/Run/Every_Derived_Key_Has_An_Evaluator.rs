@@ -17,6 +17,7 @@ use super::super::{Diagnostic, One};
 
 /// Every derived key family has an evaluator.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every derived key family has an evaluator: probing an impossible id
@@ -26,8 +27,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Ok(_) => {
 				Out.push(One(
 					"Every_Derived_Key_Has_An_Evaluator",
+
 					Family,
+
 					"Error",
+
 					"a probe id unexpectedly resolved to a derived value",
 				))
 			},
@@ -35,8 +39,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Err(Why) if Why.contains("has no derived evaluator") => {
 				Out.push(One(
 					"Every_Derived_Key_Has_An_Evaluator",
+
 					Family,
+
 					"Error",
+
 					"derived family has no evaluator in Derived::Eval",
 				))
 			},

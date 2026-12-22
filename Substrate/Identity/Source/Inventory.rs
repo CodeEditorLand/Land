@@ -50,6 +50,7 @@ pub mod Environment;
 /// Everything one capture reads.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Struct {
+
 	/// The absolute package directory the capture reads from.
 	pub Package:String,
 
@@ -90,6 +91,7 @@ fn Slashed(At:&Path) -> String { At.to_string_lossy().replace('\\', "/") }
 /// Returns `Err` when the package directory or one of its entries cannot be
 /// read.
 pub fn Fn(Package:&Path) -> super::Error::Result::Type<Struct> {
+
 	let mut Files:Vec<String> = Vec::new();
 
 	let mut Directories:Vec<String> = Vec::new();
@@ -105,6 +107,7 @@ pub fn Fn(Package:&Path) -> super::Error::Result::Type<Struct> {
 
 	let Prefix = match (
 		&Workdir,
+
 		Package.strip_prefix(Workdir.as_deref().unwrap_or(Package)),
 	) {
 		(Some(_), Ok(Each)) => Some(Each.to_path_buf()),
@@ -210,6 +213,7 @@ pub fn Fn(Package:&Path) -> super::Error::Result::Type<Struct> {
 
 /// One declared environment name, with the class that says who sets it.
 fn Variable(Name:&str, Class:Class::Enum) -> Environment::Struct {
+
 	Environment::Struct { Class, Name:Name.to_string() }
 }
 
@@ -221,6 +225,7 @@ fn Variable(Name:&str, Class:Class::Enum) -> Environment::Struct {
 /// writer does not watch them, because Cargo reruns forever on a declared path
 /// that does not exist.
 fn Lockfile(Package:&Path) -> (Option<String>, Vec<String>) {
+
 	let mut At = Package.to_path_buf();
 
 	let mut Absent:Vec<String> = Vec::new();

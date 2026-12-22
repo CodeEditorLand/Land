@@ -18,6 +18,7 @@
 /// One build script's Cargo directives as data.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
 pub struct Build {
+
 	/// Paths Cargo must watch (`cargo:rerun-if-changed=...`).
 	pub Rerun:Vec<String>,
 
@@ -38,6 +39,7 @@ pub struct Build {
 }
 
 impl Build {
+
 	/// Build an empty record.
 	pub fn New() -> Self { Self::default() }
 
@@ -212,6 +214,7 @@ impl Build {
 			}
 
 			if let Some(Name) = Line.strip_prefix("cargo:rerun-if-env-changed=")
+
 			{
 				Out.Watch_Env(Name);
 
@@ -282,10 +285,15 @@ impl Build {
 	/// Number of recorded directives across every category.
 	pub fn Len(&self) -> usize {
 		self.Rerun.len()
+
 			+ self.Env_Watch.len()
+
 			+ self.Env.len()
+
 			+ self.Cfg.len()
+
 			+ self.Check.len()
+
 			+ self.Warning.len()
 	}
 
@@ -347,10 +355,15 @@ impl Build {
 	/// Whether the record names no input at all.
 	pub fn Is_Empty(&self) -> bool {
 		self.Rerun.is_empty()
+
 			&& self.Env_Watch.is_empty()
+
 			&& self.Env.is_empty()
+
 			&& self.Cfg.is_empty()
+
 			&& self.Check.is_empty()
+
 			&& self.Warning.is_empty()
 	}
 
@@ -434,6 +447,7 @@ impl Build {
 /// `syn::File` and printed by `prettyplease`. A token stream that does not
 /// parse is refused with the parser's message.
 pub fn Render(Tokens:proc_macro2::TokenStream) -> Result<String, String> {
+
 	let File = syn::parse2::<syn::File>(Tokens).map_err(|Each| {
 		format!("generated tokens do not parse as Rust: {Each}")
 	})?;

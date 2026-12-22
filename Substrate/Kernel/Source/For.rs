@@ -20,6 +20,7 @@
 /// A recursor bound to the fact it eliminates.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct For<Recursor, Fact> {
+
 	/// The recursor that eliminates the fact.
 	pub Recursor:Recursor,
 
@@ -28,6 +29,7 @@ pub struct For<Recursor, Fact> {
 }
 
 impl<Recursor, Fact> For<Recursor, Fact> {
+
 	/// Pair a recursor with the fact it eliminates.
 	pub fn New(Recursor:Recursor, Fact:Fact) -> Self { Self { Recursor, Fact } }
 
@@ -47,7 +49,9 @@ impl<Recursor, Fact> For<Recursor, Fact> {
 impl<Recursor, Fact> For<Recursor, Fact>
 where
 	Recursor: crate::Recursor::Recursor<Fact>,
+
 {
+
 	/// Run the recursor on the fact.
 	pub fn Apply(self) -> <Recursor as crate::Recursor::Recursor<Fact>>::Out {
 		self.Recursor.Apply(self.Fact)

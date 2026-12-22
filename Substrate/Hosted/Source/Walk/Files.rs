@@ -16,6 +16,7 @@ use std::path::{Path, PathBuf};
 
 /// Recursively lists files under `Dir`, optionally keeping one extension.
 pub fn Fn(Dir:&Path, Extension:Option<&str>) -> Vec<PathBuf> {
+
 	match Extension {
 		Some(Ext) => super::FilesAny::Fn(Dir, &[Ext]),
 

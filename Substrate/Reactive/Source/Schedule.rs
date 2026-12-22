@@ -15,6 +15,7 @@
 
 /// The interval of an `Every:<seconds>` (or `Every:<seconds>@<instant>`) time.
 pub fn Interval(At:&str) -> Option<i64> {
+
 	At.strip_prefix("Every:")?.split('@').next()?.parse::<i64>().ok()
 }
 
@@ -22,6 +23,7 @@ pub fn Interval(At:&str) -> Option<i64> {
 /// `Every:<seconds>` with no `@` is due; an `Every:<seconds>@<instant>` is due
 /// when `<instant> <= Now`.
 pub fn Is_Due(At:&str, Now:&str) -> bool {
+
 	let Instant = match At.strip_prefix("Every:") {
 		Some(Rest) => {
 			match Rest.split_once('@') {
@@ -46,11 +48,13 @@ pub fn Is_Due(At:&str, Now:&str) -> bool {
 /// `At` advanced by `Seconds`, when `At` is an ISO-8601 UTC instant
 /// (`YYYY-MM-DDTHH:MM:SSZ`, optional `+HH:MM` offset).
 pub fn After(At:&str, Seconds:i64) -> Option<String> {
+
 	Epoch(At).map(|Base| Stamp(Base + Seconds))
 }
 
 /// Seconds since the Unix epoch for an ISO-8601 instant.
 pub fn Epoch(At:&str) -> Option<i64> {
+
 	let Text = At.trim();
 
 	let Sign_At = Text
@@ -79,7 +83,9 @@ pub fn Epoch(At:&str) -> Option<i64> {
 			if Hours_Text.len() != 2
 				|| Minutes_Text.len() != 2
 				|| !Hours_Text.bytes().all(|Byte| Byte.is_ascii_digit())
+
 				|| !Minutes_Text.bytes().all(|Byte| Byte.is_ascii_digit())
+
 			{
 				return None;
 			}
@@ -131,9 +137,13 @@ pub fn Epoch(At:&str) -> Option<i64> {
 	};
 
 	if Clock.next().is_some()
+
 		|| !(0..=23).contains(&Hour)
+
 		|| !(0..=59).contains(&Minute)
+
 		|| !(0..=59).contains(&Second)
+
 	{
 		return None;
 	}
@@ -149,6 +159,7 @@ pub fn Epoch(At:&str) -> Option<i64> {
 
 /// The ISO-8601 UTC instant for seconds since the Unix epoch.
 pub fn Stamp(Seconds:i64) -> String {
+
 	let Days = Seconds.div_euclid(86_400);
 
 	let Rest = Seconds.rem_euclid(86_400);
@@ -157,13 +168,17 @@ pub fn Stamp(Seconds:i64) -> String {
 
 	format!(
 		"{Year:04}-{Month:02}-{Day:02}T{:02}:{:02}:{:02}Z",
+
 		Rest / 3600,
+
 		(Rest % 3600) / 60,
+
 		Rest % 60
 	)
 }
 
 fn Days_In_Month(Year:i64, Month:i64) -> i64 {
+
 	match Month {
 		1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
 
@@ -182,6 +197,7 @@ fn Days_In_Month(Year:i64, Month:i64) -> i64 {
 }
 
 fn Days_From_Civil(Year:i64, Month:i64, Day:i64) -> i64 {
+
 	let Year = if Month <= 2 { Year - 1 } else { Year };
 
 	let Era = if Year >= 0 { Year } else { Year - 399 } / 400;
@@ -192,10 +208,12 @@ fn Days_From_Civil(Year:i64, Month:i64, Day:i64) -> i64 {
 		+ (Yoe * 365 + Yoe / 4 - Yoe / 100
 			+ ((153 * (Month + if Month > 2 { -3 } else { 9 }) + 2) / 5 + Day
 				- 1))
+
 		- 719_468
 }
 
 fn Civil_From_Days(Days:i64) -> (i64, i64, i64) {
+
 	let Z = Days + 719_468;
 
 	let Era = if Z >= 0 { Z } else { Z - 146_096 } / 146_097;

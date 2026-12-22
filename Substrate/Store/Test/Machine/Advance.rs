@@ -19,8 +19,10 @@ use super::Row;
 
 #[test]
 fn A_Declared_Transition_Advances_From_State_On_Event() {
+
 	let Rows = vec![
 		Row("Document", "Clean", "Edit", "Dirty", "Change"),
+
 		Row("Document", "Dirty", "Save", "Clean", "Storage"),
 	];
 
@@ -37,6 +39,7 @@ fn A_Declared_Transition_Advances_From_State_On_Event() {
 
 #[test]
 fn An_Event_With_No_Transition_Is_Refused_By_Name() {
+
 	let Rows = vec![Row("Document", "Clean", "Edit", "Dirty", "Change")];
 
 	let Fault = Machine::Advance::Fn(&Rows, "Document", "Closed", "Edit")
@@ -46,6 +49,7 @@ fn An_Event_With_No_Transition_Is_Refused_By_Name() {
 		Fault.contains("Document")
 			&& Fault.contains("Closed")
 			&& Fault.contains("Edit"),
+
 		"the refusal names the machine, state and event: {Fault}"
 	);
 
@@ -56,15 +60,19 @@ fn An_Event_With_No_Transition_Is_Refused_By_Name() {
 		Fault.contains("Document")
 			&& Fault.contains("Clean")
 			&& Fault.contains("Save"),
+
 		"the refusal names the machine, state and event: {Fault}"
 	);
 }
 
 #[test]
 fn Rows_Of_Another_Machine_Do_Not_Fire() {
+
 	let Rows = vec![
 		Row("Document", "Clean", "Edit", "Dirty", "Change"),
+
 		Row("Document", "Dirty", "Save", "Clean", "Storage"),
+
 		Row("Window", "Clean", "Edit", "Visible", "Window"),
 	];
 
@@ -73,6 +81,7 @@ fn Rows_Of_Another_Machine_Do_Not_Fire() {
 
 	assert_eq!(
 		To, "Dirty",
+
 		"the Window row with the same from/event is ignored"
 	);
 
@@ -88,6 +97,7 @@ fn Rows_Of_Another_Machine_Do_Not_Fire() {
 		Fault.contains("Window")
 			&& Fault.contains("Dirty")
 			&& Fault.contains("Save"),
+
 		"a Document row does not fire for Window: {Fault}"
 	);
 }

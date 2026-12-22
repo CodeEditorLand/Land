@@ -22,6 +22,7 @@ use super::super::{Diagnostic, One};
 
 /// Rails, subscriptions and manifests match their derivations.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
+
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	let Capabilities = crate::Capability::Read(Store)?;
@@ -64,9 +65,13 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	match crate::Rail::Reduce(
 		&Capabilities,
+
 		&Compositions,
+
 		&Routes,
+
 		&Selection.Composition,
+
 		&Rails,
 	) {
 		Ok((Expected, _)) => {
@@ -77,10 +82,14 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					Some(Found) => {
 						Out.push(One(
 							"Rails_Current",
+
 							&Each.ID,
+
 							"Error",
+
 							&format!(
 								"rail is `{}`, reducer says `{}`",
+
 								Found.State, Each.State
 							),
 						))
@@ -89,8 +98,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					None => {
 						Out.push(One(
 							"Rails_Current",
+
 							&Each.ID,
+
 							"Error",
+
 							"rail is absent from the store",
 						))
 					},
@@ -101,8 +113,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		Err(Why) => {
 			Out.push(One(
 				"Rails_Current",
+
 				&Selection.Composition,
+
 				"Error",
+
 				&Why,
 			))
 		},
@@ -114,8 +129,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Rails_By_ID.contains_key(Rail.as_str()) {
 			Out.push(One(
 				"Subscription_Consistent",
+
 				&Rail,
+
 				"Error",
+
 				"rail is absent",
 			));
 		}
@@ -125,8 +143,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 		if !Subscribed.contains_key(Flag.as_str()) {
 			Out.push(One(
 				"Subscription_Consistent",
+
 				&Flag,
+
 				"Error",
+
 				"no Cfg subscription names this flag",
 			));
 		}
@@ -134,19 +155,27 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	if let Some(Composition) =
 		Compositions_By_ID.get(Selection.Composition.as_str())
+
 	{
 		match crate::Rail::Reduce(
 			&Capabilities,
+
 			&Compositions,
+
 			&Routes,
+
 			&Composition.ID,
+
 			&[],
 		) {
 			Ok((Rails, _)) => {
 				let Expected = crate::Manifest::Derive_From_Rails(
 					Composition,
+
 					&Rails,
+
 					&Capabilities,
+
 					&Routes,
 				);
 
@@ -156,8 +185,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					Some(_) => {
 						Out.push(One(
 							"Manifest_Consistent",
+
 							&Composition.ID,
+
 							"Error",
+
 							"manifest differs from Derive_From_Rails",
 						))
 					},
@@ -165,8 +197,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 					None => {
 						Out.push(One(
 							"Manifest_Consistent",
+
 							&Composition.ID,
+
 							"Error",
+
 							"manifest is absent from the store",
 						))
 					},
@@ -176,8 +211,11 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			Err(Why) => {
 				Out.push(One(
 					"Manifest_Consistent",
+
 					&Composition.ID,
+
 					"Error",
+
 					&Why,
 				))
 			},

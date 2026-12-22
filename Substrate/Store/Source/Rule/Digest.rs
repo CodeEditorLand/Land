@@ -13,6 +13,7 @@
 
 /// SHA-256 over the rule's identity and inputs.
 pub fn Fn(Each:&crate::Rule::Type) -> String {
+
 	let Inputs = Each.Inputs.join(",");
 
 	Operational::Seal::Digest(&[&Each.ID, &Each.Target, &Each.Kind, &Inputs])

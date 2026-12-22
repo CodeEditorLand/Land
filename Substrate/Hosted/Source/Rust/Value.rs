@@ -12,6 +12,7 @@
 
 /// Renders one struct literal or pattern row on a single line.
 pub fn Fn(Type:&str, Fields:&[(&str, String)]) -> String {
+
 	let Members:Vec<String> =
 		Fields.iter().map(|(Name, Value)| format!("{Name}:{Value}")).collect();
 

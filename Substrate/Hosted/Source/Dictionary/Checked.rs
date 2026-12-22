@@ -14,11 +14,13 @@
 //! - Does not report the offending index.
 
 use bbtree::unsync::BBTreeSet;
+
 use serde_json::Value;
 
 /// Validated `surfaces` extraction: a missing `surfaces` array or a non-string
 /// entry refuses with the canonical message.
 pub fn Fn(Value:&Value) -> Result<BBTreeSet<String>, String> {
+
 	let Items = Value
 		.get("surfaces")
 		.and_then(|Item| Item.as_array())

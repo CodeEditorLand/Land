@@ -21,6 +21,7 @@ use Tabular::Table;
 /// How the container resolves a service: the derivation behind the key.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 pub struct Resolution {
+
 	/// The mechanism that registers and resolves services (named by the
 	/// producer).
 	pub Mechanism:String,
@@ -128,8 +129,10 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
+
 	crate::Family::Write_With(
 		Store, Services, SCHEMA, Scanned, Skipped, Derivation, Projection,
+
 		Write,
 	)
 }

@@ -15,6 +15,7 @@
 
 /// Renders a public struct declaration with its fields indented one tab.
 pub fn Fn(Name:&str, Fields:&[String]) -> String {
+
 	let Body = super::Indent::Fn(&Fields.join("\n"), 1);
 
 	format!("pub struct {Name} {{\n{Body}\n}}")

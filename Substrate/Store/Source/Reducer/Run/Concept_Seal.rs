@@ -13,6 +13,7 @@ use std::path::Path;
 
 /// Seal one concept freeze row.
 pub fn Fn(Store:&Path) -> Result<String, String> {
+
 	let Row = crate::Concept::Seal(Store)?;
 
 	crate::Freeze::Write(Store, &[Row])?;

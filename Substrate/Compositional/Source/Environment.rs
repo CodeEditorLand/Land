@@ -17,6 +17,7 @@
 use std::path::{Path, PathBuf};
 
 use bbtree::unsync::{BBTreeMap, BBTreeSet};
+
 use quote::quote;
 
 use super::Build::Build;
@@ -32,11 +33,14 @@ const Environment_Header_Text:&str = include_str!("Environment.md");
 /// Discover the Land root: the first ancestor of `CARGO_MANIFEST_DIR` that
 /// holds `.env.Land` or `.env.Land.Sample`.
 pub fn Land_Root() -> Option<PathBuf> {
+
 	let Manifest = std::env::var("CARGO_MANIFEST_DIR").ok()?;
 
 	for Base in PathBuf::from(Manifest).ancestors().take(5) {
 		if Base.join(".env.Land").is_file()
+
 			|| Base.join(".env.Land.Sample").is_file()
+
 		{
 			return Some(Base.to_path_buf());
 		}
@@ -47,12 +51,14 @@ pub fn Land_Root() -> Option<PathBuf> {
 
 /// Whether this run is a production build.
 pub fn Is_Production() -> bool {
+
 	let Node = std::env::var("NODE_ENV").unwrap_or_default();
 
 	let Profile = std::env::var("Profile").unwrap_or_default();
 
 	Node == "production"
 		|| Profile.contains("release")
+
 		|| Profile.contains("Release")
 }
 
@@ -61,6 +67,7 @@ pub fn Is_Production() -> bool {
 pub fn Resolve(
 	Directives:&mut Build,
 ) -> Result<(BBTreeMap<String, String>, BBTreeSet<String>), String> {
+
 	let Some(Root) = Land_Root() else {
 		return Ok((std::env::vars().collect(), BBTreeSet::new()));
 	};
@@ -101,6 +108,7 @@ pub fn Prewarm_Rows(
 
 	Discovered:&BBTreeSet<String>,
 ) -> Vec<(String, String)> {
+
 	let mut Rows:Vec<(String, String)> = Vec::new();
 
 	for Key in Discovered {
@@ -113,7 +121,9 @@ pub fn Prewarm_Rows(
 		if (Key.starts_with("Tier")
 			|| Key.starts_with("Product")
 			|| Key.starts_with("Network"))
+
 			&& !Discovered.contains(Key)
+
 		{
 			Rows.push((Key.clone(), Value.clone()));
 		}
@@ -134,6 +144,7 @@ pub fn Prewarm_Text(
 
 	Discovered:&BBTreeSet<String>,
 ) -> String {
+
 	let Rows = Prewarm_Rows(Environment, Discovered);
 
 	let Pairs = Rows.iter().map(|(Key, Value)| quote! { (#Key, #Value) });
@@ -247,6 +258,7 @@ pub fn Prewarm(
 
 	Discovered:&BBTreeSet<String>,
 ) -> String {
+
 	for (Key, Value) in Prewarm_Rows(Environment, Discovered) {
 		Directives.Set(&Key, &Value);
 
@@ -259,6 +271,7 @@ pub fn Prewarm(
 /// Emit compile-time defaults for every `Tier*` key declared in any
 /// `.env.Land*` file at the Land root.
 pub fn Emit_Tier_Defaults(Directives:&mut Build) {
+
 	let mut Defaults:BBTreeMap<String, String> = BBTreeMap::new();
 
 	if let Some(Root) = Land_Root() {
@@ -299,6 +312,7 @@ pub fn Emit_Tier_Defaults(Directives:&mut Build) {
 
 /// The feature names a crate declares in its own `Cargo.toml`.
 pub fn Declared_Features(Manifest:&Path) -> BBTreeSet<String> {
+
 	let Ok(Text) = std::fs::read_to_string(Manifest) else {
 		return BBTreeSet::new();
 	};
@@ -317,6 +331,7 @@ pub fn Declared_Features(Manifest:&Path) -> BBTreeSet<String> {
 /// The binary name a crate builds, read from its own `Cargo.toml`
 /// (`[[bin]] name`, falling back to `[package] name`).
 pub fn Binary_Name(Manifest:&Path) -> Option<String> {
+
 	let Text = std::fs::read_to_string(Manifest).ok()?;
 
 	let Value = toml::from_str::<toml::Value>(&Text).ok()?;
@@ -346,6 +361,7 @@ pub fn Emit_Tier_Features(
 
 	Declared:&BBTreeSet<String>,
 ) {
+
 	for (Key, Value) in Environment {
 		if !Key.starts_with("Tier") || Value.is_empty() {
 			continue;
@@ -361,6 +377,7 @@ pub fn Emit_Tier_Features(
 
 		if matches!(
 			Value.as_str(),
+
 			"Disabled" | "Node" | "None" | "Off" | "false"
 		) {
 			continue;
@@ -368,8 +385,10 @@ pub fn Emit_Tier_Features(
 
 		if matches!(
 			Value.as_str(),
+
 			"Mountain" | "Node" | "Disabled" | "Process"
 		) && Declared.contains(Base)
+
 		{
 			Directives.Cfg_Value("feature", Base);
 		}
@@ -387,6 +406,7 @@ pub fn Emit_Profile(
 
 	Environment:&BBTreeMap<String, String>,
 ) {
+
 	let Get = |Key:&str| Environment.get(Key).cloned().unwrap_or_default();
 
 	let Browser = Get("Browser");
@@ -453,6 +473,7 @@ pub fn Emit_Telemetry(
 
 	Environment:&BBTreeMap<String, String>,
 ) {
+
 	let Get = |Key:&str, Default:&str| {
 		Environment.get(Key).cloned().unwrap_or_else(|| Default.to_string())
 	};
@@ -483,6 +504,7 @@ pub fn Emit_Tiers(
 
 	Declared:&BBTreeSet<String>,
 ) {
+
 	Emit_Tier_Defaults(Directives);
 
 	Emit_Tier_Features(Directives, Environment, Declared);
@@ -504,6 +526,7 @@ pub fn Emit_Tiers(
 /// it from the enclosing workspace root's `[workspace.package].version`,
 /// walking up from the current directory (the crate root in a build script).
 pub fn Manifest_Version(Manifest:&str) -> Result<String, String> {
+
 	let Value:toml::Value = toml::from_str(Manifest)
 		.map_err(|Why| format!("Cargo.toml does not parse: {Why}"))?;
 
@@ -511,7 +534,9 @@ pub fn Manifest_Version(Manifest:&str) -> Result<String, String> {
 		Some(toml::Value::String(Version)) => Ok(Version.clone()),
 
 		Some(toml::Value::Table(Table))
+
 			if Table.get("workspace").and_then(|Each| Each.as_bool())
+
 				== Some(true) =>
 		{
 			let Ok(Start) = std::env::current_dir() else {
@@ -526,6 +551,7 @@ pub fn Manifest_Version(Manifest:&str) -> Result<String, String> {
 			while let Some(At) = Cursor {
 				if let Ok(Text) =
 					std::fs::read_to_string(&At.join("Cargo.toml"))
+
 				{
 					if let Ok(Root) = toml::from_str::<toml::Value>(&Text) {
 						if let Some(Version) = Root
@@ -533,6 +559,7 @@ pub fn Manifest_Version(Manifest:&str) -> Result<String, String> {
 							.and_then(|Each| Each.get("package"))
 							.and_then(|Each| Each.get("version"))
 							.and_then(|Each| Each.as_str())
+
 						{
 							return Ok(Version.to_string());
 						}
@@ -555,6 +582,7 @@ pub fn Manifest_Version(Manifest:&str) -> Result<String, String> {
 /// Watch `Cargo.toml`, emit `CARGO_PKG_VERSION` from its version and return
 /// that version.
 pub fn Package_Boilerplate(Directives:&mut Build) -> Result<String, String> {
+
 	Directives.Watch("Cargo.toml");
 
 	let Text = std::fs::read_to_string("Cargo.toml")
@@ -580,6 +608,7 @@ pub fn Resolve_Map<F:Fn(&str) -> bool>(
 
 	Caller:F,
 ) -> Result<BBTreeMap<String, String>, String> {
+
 	let mut Ignore = |_:&Path| {};
 
 	Resolve_Files(LandRoot, Release, Caller, &mut Ignore).map(|(Map, _)| Map)
@@ -598,6 +627,7 @@ fn Resolve_Files<F:Fn(&str) -> bool, G:FnMut(&Path)>(
 
 	On_File:&mut G,
 ) -> Result<(BBTreeMap<String, String>, BBTreeSet<String>), String> {
+
 	let mut Resolved:BBTreeMap<String, String> = BBTreeMap::new();
 
 	let mut Discovered:BBTreeSet<String> = BBTreeSet::new();
@@ -642,6 +672,7 @@ fn Resolve_Files<F:Fn(&str) -> bool, G:FnMut(&Path)>(
 }
 
 fn Root_File(LandRoot:&Path) -> Option<PathBuf> {
+
 	for Name in Root_Files {
 		let At = LandRoot.join(Name);
 
@@ -654,6 +685,7 @@ fn Root_File(LandRoot:&Path) -> Option<PathBuf> {
 }
 
 fn Overlay_File(LandRoot:&Path, Suffix:&str) -> Option<PathBuf> {
+
 	let Base = format!(".env.Land{Suffix}");
 
 	for Name in [Base.clone(), format!("{Base}.Sample")] {
@@ -668,6 +700,7 @@ fn Overlay_File(LandRoot:&Path, Suffix:&str) -> Option<PathBuf> {
 }
 
 fn Production_File(LandRoot:&Path, Suffix:&str) -> Option<PathBuf> {
+
 	let At = LandRoot.join(format!(".env.Land.Production{Suffix}"));
 
 	match At.is_file() {
@@ -684,6 +717,7 @@ fn Apply_Strict(
 
 	At:&Path,
 ) -> Result<(), String> {
+
 	let Text = std::fs::read_to_string(At)
 		.map_err(|Cause| format!("{}: {Cause}", At.display()))?;
 
@@ -705,6 +739,7 @@ fn Parse_Line_Strict(
 
 	Raw:&str,
 ) -> Result<(), String> {
+
 	let Trimmed = Raw.trim();
 
 	if Trimmed.is_empty() || Trimmed.starts_with('#') {
@@ -723,6 +758,7 @@ fn Parse_Line_Strict(
 		None => {
 			return Err(format!(
 				"{}:{Line}: expected `key=value`",
+
 				At.display()
 			));
 		},
@@ -733,6 +769,7 @@ fn Parse_Line_Strict(
 	if !Valid_Key(Key) {
 		return Err(format!(
 			"{}:{Line}: `{Key}` is not a shell variable name",
+
 			At.display()
 		));
 	}
@@ -755,6 +792,7 @@ fn Literal_Strict(
 
 	Raw:&str,
 ) -> Result<String, String> {
+
 	let Where = format!("{}:{Line}", At.display());
 
 	let Quote = '"';
@@ -825,6 +863,7 @@ fn Literal_Strict(
 }
 
 fn Unescape_Strict(Where:&str, Key:&str, Body:&str) -> Result<String, String> {
+
 	let mut Out = String::new();
 
 	let mut Chars = Body.chars();
@@ -876,6 +915,7 @@ fn Unescape_Strict(Where:&str, Key:&str, Body:&str) -> Result<String, String> {
 }
 
 fn Valid_Key(Key:&str) -> bool {
+
 	let mut Chars = Key.chars();
 
 	match Chars.next() {

@@ -14,6 +14,7 @@ use std::path::Path;
 
 /// Evaluate a Requirement key.
 pub fn Fn(Store:&Path, Key:&str) -> Result<String, String> {
+
 	let mut Out = Hosted::Text::Builder::New();
 
 	let Row = crate::Requirement::Read(Store)?;

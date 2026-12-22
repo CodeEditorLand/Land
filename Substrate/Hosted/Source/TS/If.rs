@@ -12,6 +12,7 @@
 
 /// Renders `if (<Condition>) <Then>`, optionally followed by `else <Else>`.
 pub fn Fn(Condition:&str, Then:&str, Else:Option<&str>) -> String {
+
 	let mut Out = format!("if ({Condition}) {Then}");
 
 	if let Some(Else) = Else {

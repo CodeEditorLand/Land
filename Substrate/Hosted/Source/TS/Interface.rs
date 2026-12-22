@@ -12,6 +12,7 @@
 
 /// Renders an interface declaration with its members indented.
 pub fn Fn(Name:&str, Members:&[String]) -> String {
+
 	let Body = super::Indent::Fn(&Members.join("\n"), 1);
 
 	format!("interface {Name} {{\n{Body}\n}}")

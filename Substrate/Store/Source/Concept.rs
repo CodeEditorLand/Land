@@ -104,18 +104,25 @@ Family! {
 
 /// SHA-256 over the concept's identity and definition.
 pub fn Digest_For(Each:&Type) -> String {
+
 	Operational::Seal::Digest(&[
 		&Each.ID,
+
 		&Each.Title,
+
 		&Each.Family,
+
 		&Each.Source,
+
 		&Each.Definition,
+
 		&Each.Status,
 	])
 }
 
 /// The seal of a concept set: SHA-256 over `ID|Digest` lines sorted by `ID`.
 pub fn Set_Digest(Rows:&[Type]) -> String {
+
 	crate::Family::Set_Digest(Rows, |Each| &Each.ID, |Each| &Each.Digest)
 }
 
@@ -125,9 +132,12 @@ pub fn For_Family(
 
 	Family:&str,
 ) -> Result<Vec<Type>, String> {
+
 	Ok(crate::Family::Select(
 		Read(Store)?,
+
 		|Each| Each.Family == Family,
+
 		|Each| Each.ID.clone(),
 	))
 }
@@ -136,6 +146,7 @@ pub fn For_Family(
 pub fn Families_Without_Concept(
 	Store:&std::path::Path,
 ) -> Result<Vec<String>, String> {
+
 	let Covered:Vec<String> =
 		Read(Store)?.into_iter().map(|Each| Each.Family).collect();
 
@@ -161,6 +172,7 @@ pub fn Families_Without_Concept(
 /// family name, `Source` = `land`, `Definition` = the family message,
 /// `Status` = `Adopted`), sealed with `Digest_For`. Existing concepts win.
 pub fn Fold(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+
 	let mut Out:Vec<Type> = Read(Store)?;
 
 	let Covered:Vec<String> =
@@ -206,6 +218,7 @@ pub fn Fold(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 /// string of `Set_Digest`) so a `Lock` covers the concepts with the rest of
 /// the variant's freezes.
 pub fn Seal(Store:&std::path::Path) -> Result<crate::Freeze::Type, String> {
+
 	let Rows = Read(Store)?;
 
 	let Value = serde_json::to_string(&Set_Digest(&Rows))
@@ -235,6 +248,7 @@ pub fn Seal(Store:&std::path::Path) -> Result<crate::Freeze::Type, String> {
 }
 
 fn Defaults_Decl() -> Vec<Type> {
+
 	let Row = |ID:&str,
 
 	           Title:&str,
@@ -270,141 +284,239 @@ fn Defaults_Decl() -> Vec<Type> {
 	vec![
 		Row(
 			"Reducer",
+
 			"Reducer",
+
 			"Reducer",
+
 			"spacetime",
+
 			"the only way to mutate tables; one transaction per invocation",
+
 			"Adopted",
 		),
+
 		Row(
 			"Transaction",
+
 			"Transaction",
+
 			"Family",
+
 			"spacetime",
+
 			"a reducer and its hooks commit or roll back as one unit",
+
 			"Adopted",
 		),
+
 		Row(
 			"Context",
+
 			"Invocation context",
+
 			"Context",
+
 			"spacetime",
+
 			"sender, timestamp, connection and auth of the invocation",
+
 			"Adopted",
 		),
+
 		Row(
 			"Lifecycle",
+
 			"Lifecycle",
+
 			"Reducer",
+
 			"spacetime",
+
 			"Init, Connected, Disconnected and Upgrade reducers dispatched by \
 			 lifecycle",
 			"Adopted",
 		),
+
 		Row(
 			"Schedule",
+
 			"Schedule",
+
 			"Schedule",
+
 			"spacetime",
+
 			"a row with a time triggers a reducer or procedure",
+
 			"Adopted",
 		),
+
 		Row(
 			"EventTable",
+
 			"Event table",
+
 			"Family",
+
 			"spacetime",
+
 			"rows visible inside the transaction and cleared at commit",
+
 			"Adopted",
 		),
+
 		Row(
 			"Hook",
+
 			"Hook",
+
 			"Hook",
+
 			"land",
+
 			"a reducer attached to a table write, inside the same transaction",
+
 			"Adopted",
 		),
+
 		Row(
 			"Connection",
+
 			"Connection",
+
 			"Connection",
+
 			"land",
+
 			"a declared edge between two reducers (Compose, After, Before)",
+
 			"Adopted",
 		),
+
 		Row(
 			"Commitlog",
+
 			"Commitlog",
+
 			"Commitlog",
+
 			"spacetime",
+
 			"append-only record of committed transactions (sequence, digest, \
 			 write set)",
 			"Partial",
 		),
+
 		Row(
 			"Migration",
+
 			"Migration",
+
 			"Migration",
+
 			"spacetime",
+
 			"safe-change allow-list and schema-drift gate",
+
 			"Partial",
 		),
+
 		Row(
 			"Visibility",
+
 			"Visibility",
+
 			"Family",
+
 			"spacetime",
+
 			"Public or Internal visibility per family",
+
 			"Adopted",
 		),
+
 		Row(
 			"Freeze",
+
 			"Freeze",
+
 			"Freeze",
+
 			"land",
+
 			"a constant frozen for a build variant, self-sealing",
+
 			"Adopted",
 		),
+
 		Row(
 			"Lock",
+
 			"Lock",
+
 			"Lock",
+
 			"land",
+
 			"the sealed freeze set of one variant (count and set digest)",
+
 			"Adopted",
 		),
+
 		Row(
 			"View",
+
 			"View",
+
 			"View",
+
 			"spacetime",
+
 			"read-only derived declaration; refresh by Reading(table)",
+
 			"Partial",
 		),
+
 		Row(
 			"ProducedBy",
+
 			"Producer edge",
+
 			"Produced_By",
+
 			"land",
+
 			"which tool produced an artefact, at which profile, under which \
 			 lock",
 			"Adopted",
 		),
+
 		Row(
 			"Subscription",
+
 			"Subscription",
+
 			"Subscription",
+
 			"spacetime",
+
 			"client query snapshot and deltas per transaction",
+
 			"Planned",
 		),
+
 		Row(
 			"Module",
+
 			"Module",
+
 			"Extension",
+
 			"spacetime",
+
 			"mountable namespaced module composition",
+
 			"Partial",
 		),
 	]

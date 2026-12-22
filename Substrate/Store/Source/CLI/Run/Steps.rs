@@ -11,6 +11,7 @@
 
 /// List the procedure steps (`store steps <store> [procedure]`).
 pub fn Fn(Arguments:&[String]) {
+
 	if Arguments.len() < 2 {
 		super::Usage::Fn();
 	}
@@ -21,8 +22,11 @@ pub fn Fn(Arguments:&[String]) {
 
 	let Rows = S!(Take_Ok(
 		crate::Step::Read(Path),
+
 		Rows,
+
 		Why,
+
 		Compositional::Fatal!("store: {Why}", 1)
 	));
 
@@ -44,12 +48,19 @@ pub fn Fn(Arguments:&[String]) {
 	for Each in Shown.iter() {
 		println!(
 			"  {:<34} {:<20} {:<14} {:<9} {:<22} {:<30} {}",
+
 			Each.ID,
+
 			Each.Procedure,
+
 			Each.Profile,
+
 			Each.Outcome,
+
 			Each.Command,
+
 			Each.Gate,
+
 			Each.Digest.chars().take(12).collect::<String>()
 		);
 	}

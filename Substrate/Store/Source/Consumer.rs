@@ -60,6 +60,7 @@ Family! {
 /// The context a module path belongs to: the first matching process segment,
 /// else `browser/common`.
 pub fn Context_Of(Module:&str) -> &'static str {
+
 	for Seg in Module.split('/') {
 		match Seg {
 			"node" => return "node",
@@ -87,9 +88,12 @@ pub fn Derive(
 
 	References:&std::collections::HashMap<
 		String,
+
 		std::collections::HashSet<String>,
+
 	>,
 ) -> Vec<Type> {
+
 	let mut Out:Vec<Type> = Vec::new();
 
 	for One in Services {
@@ -138,6 +142,7 @@ pub fn Write_With(
 
 	Projection:&str,
 ) -> Result<usize, String> {
+
 	crate::Family::Write_With(
 		Store, Row, SCHEMA, Scanned, Skipped, Derivation, Projection, Write,
 	)
