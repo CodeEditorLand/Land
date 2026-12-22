@@ -206,6 +206,7 @@ pub fn Render_Cells(
 					}
 				})
 				.collect();
+
 			Eliminated
 		});
 	}

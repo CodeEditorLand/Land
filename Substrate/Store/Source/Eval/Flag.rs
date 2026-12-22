@@ -17,8 +17,7 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<String, String> {
 
 	let Row = S!(crate::Subscription::Read(Store) |> Default);
 
-	let Hits:Vec<_> =
-		Row.iter().filter(|Each| Each.Detail == ID).collect();
+	let Hits:Vec<_> = Row.iter().filter(|Each| Each.Detail == ID).collect();
 
 	Out.Text("Flag ");
 

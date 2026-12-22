@@ -16,6 +16,7 @@ pub fn Fn(Attrs:&[(String, String)]) -> String {
 			.iter()
 			.map(|(Key, Value)| format!(" {Key}=\"{Value}\""))
 			.collect();
+
 		Eliminated
 	}
 	.join("")

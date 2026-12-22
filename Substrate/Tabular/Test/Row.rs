@@ -159,6 +159,7 @@ fn Parse_Preserves_Order_On_Inline_And_Parallel_Paths() {
 				let Eliminated:Vec<(String, Vec<u8>)> = (0..200)
 					.map(|Index| (format!("{Index:03}"), vec![Index as u8]))
 					.collect();
+
 				Eliminated
 			},
 			|Key, Bytes| Ok(format!("{Key}:{}", Bytes[0]))
@@ -189,6 +190,7 @@ fn Parse_Propagates_The_Caller_Fault_Text() {
 			let Eliminated:Vec<(String, Vec<u8>)> = (0..200)
 				.map(|Index| (format!("{Index:03}"), vec![Index as u8]))
 				.collect();
+
 			Eliminated
 		},
 		|Key, _| {

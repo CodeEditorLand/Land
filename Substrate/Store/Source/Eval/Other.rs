@@ -3,9 +3,9 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>, <Other>, <ID>) -> Result<String, String>`: routes the
-//!   Element-scoped filters (`features`, `reducers`, `routes`,
-//!   `capabilities`, `requirements`, `all`) to the `Element` leaf, and
-//!   otherwise prints the unknown-family message naming the known families.
+//!   Element-scoped filters (`features`, `reducers`, `routes`, `capabilities`,
+//!   `requirements`, `all`) to the `Element` leaf, and otherwise prints the
+//!   unknown-family message naming the known families.
 //!
 //! ## Limits
 //!
@@ -17,15 +17,8 @@ use std::path::Path;
 pub fn Fn(Store:&Path, Other:&str, ID:&str) -> Result<String, String> {
 	let mut Out = Hosted::Text::Builder::New();
 
-	if [
-		"features",
-		"reducers",
-		"routes",
-		"capabilities",
-		"requirements",
-		"all",
-	]
-	.contains(&ID)
+	if ["features", "reducers", "routes", "capabilities", "requirements", "all"]
+		.contains(&ID)
 	{
 		return super::Element::Fn(Store, Other, ID);
 	}

@@ -1946,6 +1946,7 @@ mod Tests {
 	fn FunctionDeclarationCommentKept() {
 		assert!(
 			Run("function F(A: number) /* why */: number {\n	return A;\n}\nconst Out = F(1);\n").is_none(),
+
 			"function signature comment must not inline"
 		);
 	}
@@ -1999,6 +2000,7 @@ mod Tests {
 	fn ShadowedFunctionKept() {
 		assert!(
 			Run("const A = 1;\nuse(A);\nfunction F(): number {\n	return A;\n}\nexport function G(): number {\n	const A = 2;\n	return F();\n}\n").is_none(),
+
 			"shadowed free name in a function body must not inline"
 		);
 	}

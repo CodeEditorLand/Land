@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>, <ID>) -> Result<Value, String>`: evaluates the `Position`
-//!   key `ID` through its reducer and returns the text, the input table
-//!   digests and the producing reducer.
+//! - `Fn(<Store>, <ID>) -> Result<Value, String>`: evaluates the `Position` key
+//!   `ID` through its reducer and returns the text, the input table digests and
+//!   the producing reducer.
 //!
 //! ## Limits
 //!

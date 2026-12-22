@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>, <ID>) -> Result<String, String>`: prints the `Check` row
-//!   with that id (severity, subject, message), or `eval: check ... is
-//!   absent`.
+//! - `Fn(<Store>, <ID>) -> Result<String, String>`: prints the `Check` row with
+//!   that id (severity, subject, message), or `eval: check ... is absent`.
 //!
 //! ## Limits
 //!

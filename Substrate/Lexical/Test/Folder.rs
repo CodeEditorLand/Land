@@ -45,11 +45,13 @@ fn Split(Block:&Block_Module::Block) -> (Vec<Declaration>, Vec<&Declaration>) {
 				.filter(|Each| Each.Is_Atom)
 				.cloned()
 				.collect();
+
 			Eliminated
 		},
 		{
 			let Eliminated:Vec<&Declaration> =
 				Block.Entry.iter().filter(|Each| !Each.Is_Atom).collect();
+
 			Eliminated
 		},
 	)

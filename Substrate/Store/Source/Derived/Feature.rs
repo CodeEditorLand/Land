@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>, <ID>) -> Result<Value, String>`: evaluates the `Feature`
-//!   key `ID` through its reducer and returns the text, the input table
-//!   digests and the producing reducer.
+//! - `Fn(<Store>, <ID>) -> Result<Value, String>`: evaluates the `Feature` key
+//!   `ID` through its reducer and returns the text, the input table digests and
+//!   the producing reducer.
 //!
 //! ## Limits
 //!
@@ -41,10 +41,7 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 			String::from("Capability"),
 			crate::Family::Table_Digest(Store, "Capability")?,
 		),
-		(
-			String::from("Route"),
-			crate::Family::Table_Digest(Store, "Route")?,
-		),
+		(String::from("Route"), crate::Family::Table_Digest(Store, "Route")?),
 	];
 
 	Ok(Value {

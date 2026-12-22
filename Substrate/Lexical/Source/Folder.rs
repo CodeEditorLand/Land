@@ -155,6 +155,7 @@ impl<'a> Folder<'a> {
 								(Parameter.clone(), Argument::Fn(Value, Shape))
 							})
 							.collect();
+
 						Eliminated
 					},
 					None,

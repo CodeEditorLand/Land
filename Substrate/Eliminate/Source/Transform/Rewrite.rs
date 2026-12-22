@@ -749,14 +749,17 @@ fn Top(AST:&mut syn::File, Options:&Options::Struct) -> bool {
 
 		let mut Replacer = Replacer {
 			Name:Name.clone(),
+
 			Replacement:{
 				let Eliminated:Expr = syn::parse_quote!({
 					let Eliminated: #Type = #Init;
 
 					Eliminated
 				});
+
 				Eliminated
 			},
+
 			Done:false,
 		};
 

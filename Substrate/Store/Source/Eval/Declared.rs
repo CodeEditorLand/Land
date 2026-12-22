@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>, <Family>, <ID>) -> Result<Option<String>, String>`:
-//!   evaluates a declared family key through the descriptor's generated
-//!   `Eval`; returns `None` when no family has that name.
+//! - `Fn(<Store>, <Family>, <ID>) -> Result<Option<String>, String>`: evaluates
+//!   a declared family key through the descriptor's generated `Eval`; returns
+//!   `None` when no family has that name.
 //!
 //! ## Limits
 //!

@@ -83,6 +83,7 @@ pub fn Digest<T:serde::Serialize>(
 				Ok((Key(Each), Bytes))
 			})
 			.collect::<Result<Vec<_>, String>>()?;
+
 		Eliminated
 	}))
 }

@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>, <Key>) -> Result<String, String>`: prints the `Requirement`
-//!   row whose key equals `Key` (element, status, predicate, subject, gate),
-//!   or `eval: requirement ... is absent`.
+//!   row whose key equals `Key` (element, status, predicate, subject, gate), or
+//!   `eval: requirement ... is absent`.
 //!
 //! ## Limits
 //!

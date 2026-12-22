@@ -708,6 +708,7 @@ impl Connective {
 					.filter(|Each| Keep.iter().any(|One| One == *Each))
 					.cloned()
 					.collect();
+
 				Eliminated
 			},
 			Connections,
