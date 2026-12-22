@@ -724,6 +724,7 @@
 				"Compile": "false",
 				"Debug": "true",
 				"Dependency": "Microsoft/VSCode",
+				"Emit": "false",
 				"Level": "silent",
 				"NODE_ENV": "development",
 				"NODE_OPTIONS": "--max-old-space-size=16384",

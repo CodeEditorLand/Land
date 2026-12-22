@@ -44,9 +44,11 @@ reorder_impl_items = false
 reorder_imports = false
 reorder_modules = false
 skip_children = false
-# rustfmt drops the space between a field's colon and a leading `::` path,
-# emitting invalid `:::` tokens (e.g. `Field: ::Crate::Fn` -> `Field:::Crate::Fn`).
-# Write the crate path without the leading `::` after a colon (`Field:Crate::Fn`).
+# `space_after_colon = false` drops the space after `:`, so a following `::`
+# path collapses into invalid `:::` tokens (e.g. `Field: ::Crate::Fn` ->
+# `Field:::Crate::Fn`). Project files avoid that shape; dependency build
+# scripts run rustfmt outside Land and must not inherit this setting (the
+# user-level `~/.rustfmt.toml` keeps `space_after_colon = true`).
 space_after_colon = false
 spaces_around_ranges = false
 struct_field_align_threshold = 0
