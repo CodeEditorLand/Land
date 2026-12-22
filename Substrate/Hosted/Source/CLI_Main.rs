@@ -5,6 +5,9 @@
 //! - `CLI_Main!(CLI)`: expands `fn main()` that parses `CLI::Root::Struct` via
 //!   `clap::Parser`, calls `CLI::Run::Fn(Parsed.Verb)`, and prints `Error:
 //!   {cause}` to stderr then exits 1 on `Err`.
+//! - `MUST` run parsing and dispatch on a worker thread with a 32 MiB stack:
+//!   Windows debug binaries get a 1 MiB main-thread stack, which the CLI's
+//!   large clap/dispatch frames exhaust before any verb can run.
 //! - `MUST` resolve `clap` at the call site (mechanism: `::clap::Parser` in the
 //!   expansion; the caller depends on `clap`).
 //! - `MUST` take the CLI module name as an identifier so `CLI::Root` and
@@ -21,13 +24,33 @@
 macro_rules! CLI_Main {
 	($CLI:ident) => {
 		fn main() {
-			let Parsed = <$CLI::Root::Struct as ::clap::Parser>::parse();
+			let Worker = std::thread::Builder::new()
+				.name(String::from("cli-main"))
+				.stack_size(32 * 1024 * 1024)
+				.spawn(|| {
+					let Parsed =
+						<$CLI::Root::Struct as ::clap::Parser>::parse();
 
-			match $CLI::Run::Fn(Parsed.Verb) {
-				Ok(()) => {},
+					match $CLI::Run::Fn(Parsed.Verb) {
+						Ok(()) => {},
+
+						Err(Cause) => {
+							eprintln!("Error: {}", Cause);
+
+							std::process::exit(1);
+						},
+					}
+				});
+
+			match Worker {
+				Ok(Handle) => {
+					if let Err(Panic) = Handle.join() {
+						std::panic::resume_unwind(Panic);
+					}
+				},
 
 				Err(Cause) => {
-					eprintln!("Error: {}", Cause);
+					eprintln!("Error: failed to start CLI thread: {}", Cause);
 
 					std::process::exit(1);
 				},
