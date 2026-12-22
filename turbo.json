@@ -291,7 +291,6 @@
 			"dependsOn": ["^prepublishOnly"],
 			"inputs": [
 				"Source/**",
-				"Configuration/**",
 				"package.json",
 				"tsconfig*.json",
 				"*.config.*",
@@ -303,7 +302,7 @@
 				"!**/tests/**"
 			],
 			"outputLogs": "new-only",
-			"outputs": ["Target/**"]
+			"outputs": ["Target/**", "Configuration/**"]
 		},
 		"test": {
 			"cache": true,
