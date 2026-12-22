@@ -1,4 +1,4 @@
-//! # Store::Need: why the system needs a tool, and the only door to it
+//! # LibraryStore::Need: why the system needs a tool, and the only door to it
 //!
 //! ## Contract
 //!

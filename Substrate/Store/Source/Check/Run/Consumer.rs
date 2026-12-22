@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Consumer: consumer rows name a real service and a known context
+//! # LibraryStore::Check::Run::Consumer: consumer rows name a real service and a known context
 //!
 //! ## Contract
 //!

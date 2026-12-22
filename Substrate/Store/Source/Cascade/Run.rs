@@ -1,4 +1,4 @@
-//! # Store::Cascade::Run: the reducer fixed point
+//! # LibraryStore::Cascade::Run: the reducer fixed point
 //!
 //! ## Contract
 //!

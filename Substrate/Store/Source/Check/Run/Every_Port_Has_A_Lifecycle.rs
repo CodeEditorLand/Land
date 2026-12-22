@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Port_Has_A_Lifecycle: every port's lifecycle machine uses only the port's hooks
+//! # LibraryStore::Check::Run::Every_Port_Has_A_Lifecycle: every port's lifecycle machine uses only the port's hooks
 //!
 //! ## Contract
 //!

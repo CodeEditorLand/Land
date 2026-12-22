@@ -10,7 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
-	// store change <store> <path> <before> <after> <predicate> <gate> <verdict>
+	// Store change <store> <path> <before> <after> <predicate> <gate> <verdict>
 	// <at>
 	if Arguments.len() < 9 {
 		super::Usage::Fn();

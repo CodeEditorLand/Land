@@ -1,4 +1,4 @@
-//! # Store::Family: one declaration per record family
+//! # LibraryStore::Family: one declaration per record family
 //!
 //! ## Contract
 //!

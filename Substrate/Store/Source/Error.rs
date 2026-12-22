@@ -1,4 +1,4 @@
-//! # Store::Error: tailored, boundary-specific error contracts
+//! # LibraryStore::Error: tailored, boundary-specific error contracts
 //!
 //! ## Contract
 //!

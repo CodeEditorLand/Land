@@ -1,4 +1,4 @@
-//! # Store::Test::S2Query: subtree queries over derived shapes and plane invocations
+//! # LibraryStore::Test::S2Query: subtree queries over derived shapes and plane invocations
 //!
 //! ## Contract
 //!
@@ -39,7 +39,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Store::{S2, Schema};
+use LibraryStore::{S2, Schema};
 
 #[path = "../Support.rs"]
 mod Support;
@@ -80,7 +80,7 @@ fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
 		Decl("src/other.ts", "IOther"),
 	];
 
-	let Shapes = Store::Join::Shapes_From_Schemas(&Schemas);
+	let Shapes = LibraryStore::Join::Shapes_From_Schemas(&Schemas);
 
 	let Module = S2::Query::Shapes_In_Path(&Shapes, &["src/statusbar.ts"])
 		.expect("the module path fits");
@@ -115,7 +115,7 @@ fn Shapes_In_Path_Selects_A_Module_And_A_Declaration() {
 #[test]
 fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 	let Row = |ID:u64| {
-		let mut Each = Store::S2::Cell::Type {
+		let mut Each = LibraryStore::S2::Cell::Type {
 			Cell:Spatial::Cell::Key(ID),
 
 			Digest:String::new(),
@@ -137,7 +137,7 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 			Token:Spatial::Cell::Token(ID),
 		};
 
-		Each.Digest = Store::S2::Cell::Digest_For(&Each);
+		Each.Digest = LibraryStore::S2::Cell::Digest_For(&Each);
 
 		Each
 	};
@@ -152,7 +152,7 @@ fn Cells_In_Path_Reads_A_Subtree_By_Range_Scan() {
 
 	let At = Scratch("s2-query");
 
-	Store::S2::Cell::Write(&At, &[Row(Module), Row(Declaration), Row(Other)])
+	LibraryStore::S2::Cell::Write(&At, &[Row(Module), Row(Declaration), Row(Other)])
 		.unwrap();
 
 	let Inside = S2::Query::Cells_In_Path(&At, &["src/statusbar.ts"])
@@ -189,10 +189,10 @@ fn Invocations_In_Follows_Their_Sequence_Cell() {
 
 		let Key = String::from(Key);
 
-		Store::Surface::Type {
+		LibraryStore::Surface::Type {
 			Derivation:String::from("test"),
 
-			ID:Store::Surface::Id_Of(&Plane, &Mechanism, &Key, ""),
+			ID:LibraryStore::Surface::Id_Of(&Plane, &Mechanism, &Key, ""),
 
 			Key,
 
@@ -214,7 +214,7 @@ fn Invocations_In_Follows_Their_Sequence_Cell() {
 		}
 	};
 
-	let S2 = Store::Join::S2_From_Surfaces(&[
+	let S2 = LibraryStore::Join::S2_From_Surfaces(&[
 		Row("RendererMain", "ipcRenderer", "vscode:message"),
 		Row("RendererMain", "channel-call", "statusbar:set"),
 		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument"),
@@ -236,7 +236,7 @@ fn Invocations_In_Follows_Their_Sequence_Cell() {
 
 	assert_eq!(Sequences.len(), 1);
 
-	let Flows = Store::Join::Flows_From_Sequences(&S2.Sequences);
+	let Flows = LibraryStore::Join::Flows_From_Sequences(&S2.Sequences);
 
 	assert_eq!(S2::Query::Flows_In(&Flows, Cell).len(), 1);
 }

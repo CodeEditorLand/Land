@@ -1,4 +1,4 @@
-//! # Store::Connection: declared edges between reducers
+//! # LibraryStore::Connection: declared edges between reducers
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Machine::Advance: the pure `(state, event) -> state` reducer
+//! # LibraryStore::Machine::Advance: the pure `(state, event) -> state` reducer
 //!
 //! ## Contract
 //!

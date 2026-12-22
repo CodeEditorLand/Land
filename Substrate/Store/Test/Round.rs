@@ -1,4 +1,4 @@
-//! # Store::Test::Round: publish an artefact, then poll for it
+//! # LibraryStore::Test::Round: publish an artefact, then poll for it
 //!
 //! ## Contract
 //!
@@ -59,15 +59,15 @@ fn Need(
 	Kind:&'static str,
 
 	Variant:&'static str,
-) -> Store::Poll::Need<'static> {
-	Store::Poll::Need { From, Kind, Variant }
+) -> LibraryStore::Poll::Need<'static> {
+	LibraryStore::Poll::Need { From, Kind, Variant }
 }
 
 #[test]
 fn a_published_artefact_satisfies_a_need() {
 	let Fixture = Fixture::New("satisfies");
 
-	let Published = Store::Publish::Fn(
+	let Published = LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -82,7 +82,7 @@ fn a_published_artefact_satisfies_a_need() {
 
 	// The consumer's side of the same sentence.
 	let Readiness =
-		Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
+		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
 			.expect("polls");
 
 	assert!(
@@ -99,7 +99,7 @@ fn a_published_artefact_satisfies_a_need() {
 fn an_unpublished_need_is_named_as_waiting() {
 	let Fixture = Fixture::New("waiting");
 
-	Store::Publish::Fn(
+	LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -108,7 +108,7 @@ fn an_unpublished_need_is_named_as_waiting() {
 	)
 	.expect("publishes");
 
-	let Readiness = Store::Poll::Fn(
+	let Readiness = LibraryStore::Poll::Fn(
 		&Fixture.Store(),
 		&[Need("Rest", "Tree", ""), Need("Sky", "Pages", "")],
 	)
@@ -124,7 +124,7 @@ fn an_unpublished_need_is_named_as_waiting() {
 fn publishing_an_absent_address_is_refused() {
 	let Fixture = Fixture::New("absent");
 
-	let Fault = Store::Publish::Fn(
+	let Fault = LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -140,7 +140,7 @@ fn publishing_an_absent_address_is_refused() {
 
 	// The refusal happened before the transaction: nothing was written.
 	let Readiness =
-		Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")]);
+		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")]);
 
 	assert!(
 		Readiness.is_err() || Readiness.unwrap().Published == 0,
@@ -154,9 +154,9 @@ fn the_same_bytes_hash_the_same_wherever_they_sit() {
 
 	let Two = Fixture::New("same-b");
 
-	let A = Store::Publish::Digest(Path::new(&One.Tree())).expect("a");
+	let A = LibraryStore::Publish::Digest(Path::new(&One.Tree())).expect("a");
 
-	let B = Store::Publish::Digest(Path::new(&Two.Tree())).expect("b");
+	let B = LibraryStore::Publish::Digest(Path::new(&Two.Tree())).expect("b");
 
 	// A digest that depended on the location would make two identical trees
 	// look different, and every consumer would be right to refuse the second.
@@ -192,7 +192,7 @@ fn a_record_from_an_older_schema_is_refused() {
 	// Its digest was computed under a different definition, so comparing it
 	// with one this build writes would be comparing two identities that are not
 	// the same thing.
-	let Fault = Store::Ask::Fn(&Fixture.Store()).unwrap_err();
+	let Fault = LibraryStore::Ask::Fn(&Fixture.Store()).unwrap_err();
 
 	assert!(
 		Fault.contains("Land.Knowledge.Artefact/1"),
@@ -205,7 +205,7 @@ fn a_wrong_variant_does_not_satisfy_a_need() {
 	let Fixture = Fixture::New("variant");
 
 	// The producer shipped a Static tree.
-	Store::Publish::Fn(
+	LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -217,7 +217,7 @@ fn a_wrong_variant_does_not_satisfy_a_need() {
 	// A consumer that asked for Server must not be satisfied by a Static
 	// tree: a variant build must not consume another variant's tree.
 	let Readiness =
-		Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
+		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
 			.expect("polls");
 
 	assert!(
@@ -233,7 +233,7 @@ fn a_wrong_variant_does_not_satisfy_a_need() {
 
 	// The same artefact *does* satisfy an unconstrained need: an empty variant
 	// means "any", which is how one tree can serve every flavour.
-	let Loose = Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
+	let Loose = LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
 		.expect("polls");
 
 	assert!(Loose.Ready);
@@ -243,7 +243,7 @@ fn a_wrong_variant_does_not_satisfy_a_need() {
 fn a_record_carries_a_repo_relative_address() {
 	let Fixture = Fixture::New("relative");
 
-	let Published = Store::Publish::Fn(
+	let Published = LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -257,7 +257,7 @@ fn a_record_carries_a_repo_relative_address() {
 	// producer ran.
 	assert_eq!(Published.At, "tree");
 
-	let Held = Store::Ask::Fn(&Fixture.Store()).expect("asks");
+	let Held = LibraryStore::Ask::Fn(&Fixture.Store()).expect("asks");
 
 	assert_eq!(Held[0].At, "tree");
 }
@@ -272,7 +272,7 @@ fn publishing_an_address_outside_the_land_root_is_refused() {
 
 	std::fs::write(Outside.join("one.js"), "alpha").expect("file");
 
-	let Fault = Store::Publish::Fn(
+	let Fault = LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -291,7 +291,7 @@ fn publishing_an_address_outside_the_land_root_is_refused() {
 fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
 	let Fixture = Fixture::New("stale");
 
-	Store::Publish::Fn(
+	LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -307,7 +307,7 @@ fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
 		.expect("file");
 
 	let Readiness =
-		Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
+		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
 			.expect("polls");
 
 	assert!(
@@ -325,7 +325,7 @@ fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
 
 	// Republishing restores the claim: the record is a derivation of the bytes,
 	// so the fix is to re-derive, not to patch the record.
-	Store::Publish::Fn(
+	LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -335,7 +335,7 @@ fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
 	.expect("republishes");
 
 	let Again =
-		Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
+		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
 			.expect("polls");
 
 	assert!(Again.Ready, "republished bytes must satisfy the need: {Again:?}");
@@ -345,7 +345,7 @@ fn a_tree_changed_after_publish_does_not_satisfy_a_need() {
 fn a_tree_removed_after_publish_does_not_satisfy_a_need() {
 	let Fixture = Fixture::New("gone");
 
-	Store::Publish::Fn(
+	LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -357,7 +357,7 @@ fn a_tree_removed_after_publish_does_not_satisfy_a_need() {
 	std::fs::remove_dir_all(Fixture.Root.join("tree")).expect("remove");
 
 	let Readiness =
-		Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
+		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
 			.expect("polls");
 
 	assert!(!Readiness.Ready);
@@ -373,7 +373,7 @@ fn a_tree_removed_after_publish_does_not_satisfy_a_need() {
 fn service_metadata_is_keyed_by_projection() {
 	let Fixture = Fixture::New("metadata");
 
-	let Row = Store::Service::Type {
+	let Row = LibraryStore::Service::Type {
 		Dependents:572,
 
 		Derivation:String::from("oxc:createDecorator"),
@@ -384,7 +384,7 @@ fn service_metadata_is_keyed_by_projection() {
 
 		Module:String::from("vs/platform/files/common/files.ts"),
 
-		Resolution:Store::Service::Resolution {
+		Resolution:LibraryStore::Service::Resolution {
 			Evidence:String::from("createDecorator('fileService')"),
 
 			Key:String::from("Id"),
@@ -405,7 +405,7 @@ fn service_metadata_is_keyed_by_projection() {
 		Type:String::new(),
 	};
 
-	Store::Service::Write_With(
+	LibraryStore::Service::Write_With(
 		&Fixture.Store(),
 		&[Row.clone()],
 		1,
@@ -438,7 +438,7 @@ fn service_metadata_is_keyed_by_projection() {
 
 	// Writing the service projection again must not overwrite the other
 	// projection.
-	Store::Service::Write_With(
+	LibraryStore::Service::Write_With(
 		&Fixture.Store(),
 		&[Row],
 		1,
@@ -473,7 +473,7 @@ fn service_metadata_is_keyed_by_projection() {
 fn snapshot_loads_every_table_in_one_open() {
 	let Fixture = Fixture::New("snapshot");
 
-	Store::Publish::Fn(
+	LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -482,7 +482,7 @@ fn snapshot_loads_every_table_in_one_open() {
 	)
 	.expect("publishes");
 
-	let Snapshot = Store::Snapshot::Load(&Fixture.Store()).expect("loads");
+	let Snapshot = LibraryStore::Snapshot::Load(&Fixture.Store()).expect("loads");
 
 	assert_eq!(Snapshot.Artefacts.len(), 1);
 

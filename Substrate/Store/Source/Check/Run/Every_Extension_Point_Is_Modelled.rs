@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Extension_Point_Is_Modelled: every extension point resolves to an ExtensionPoint row
+//! # LibraryStore::Check::Run::Every_Extension_Point_Is_Modelled: every extension point resolves to an ExtensionPoint row
 //!
 //! ## Contract
 //!

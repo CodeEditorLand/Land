@@ -1,4 +1,4 @@
-//! # Store::Boundary: one IPC boundary per service, with its holes
+//! # LibraryStore::Boundary: one IPC boundary per service, with its holes
 //!
 //! ## Contract
 //!

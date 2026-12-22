@@ -1,4 +1,4 @@
-//! # Store::Host_Provider: one host's binding of the host contract ports
+//! # LibraryStore::Host_Provider: one host's binding of the host contract ports
 //!
 //! ## Contract
 //!

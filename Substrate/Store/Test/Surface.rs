@@ -1,4 +1,4 @@
-//! # Store::Test::Surface: Surface and Mechanism row validation and the store census
+//! # LibraryStore::Test::Surface: Surface and Mechanism row validation and the store census
 //!
 //! ## Contract
 //!
@@ -40,7 +40,7 @@
 
 use std::path::Path;
 
-use Store::{Mechanism, Surface};
+use LibraryStore::{Mechanism, Surface};
 
 mod Support;
 

@@ -1,4 +1,4 @@
-//! # Store::Column: the typed columns of a declared type
+//! # LibraryStore::Column: the typed columns of a declared type
 //!
 //! ## Contract
 //!

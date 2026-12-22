@@ -1,4 +1,4 @@
-//! # Store::Composition: which capabilities a build composition provides
+//! # LibraryStore::Composition: which capabilities a build composition provides
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::States: the `States` projection recipe
+//! # LibraryStore::Projector::Render::States: the `States` projection recipe
 //!
 //! ## Contract
 //!

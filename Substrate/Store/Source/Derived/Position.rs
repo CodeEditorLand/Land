@@ -1,4 +1,4 @@
-//! # Store::Eval::Position: evaluate a Position key with provenance
+//! # LibraryStore::Eval::Position: evaluate a Position key with provenance
 //!
 //! ## Contract
 //!

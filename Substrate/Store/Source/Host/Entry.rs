@@ -1,4 +1,4 @@
-//! # Store::Host_Entry: one artefact placed by a host adapter
+//! # LibraryStore::Host_Entry: one artefact placed by a host adapter
 //!
 //! ## Contract
 //!

@@ -11,92 +11,92 @@
 
 pub fn Fn() -> ! {
 	eprintln!(
-		"store change <store> <path> <before> <after> <predicate> <gate> \
+		"Store change <store> <path> <before> <after> <predicate> <gate> \
 		 <verdict> <at>"
 	);
 
 	eprintln!(
-		"store land <store> <root> <path> <before> <predicate> <gate> \
+		"Store land <store> <root> <path> <before> <predicate> <gate> \
 		 <verdict> <at>"
 	);
 
-	eprintln!("store normalise <store>");
+	eprintln!("Store normalise <store>");
 
-	eprintln!("store columns <store> [table]");
+	eprintln!("Store columns <store> [table]");
 
-	eprintln!("store listeners <store> [after]");
+	eprintln!("Store listeners <store> [after]");
 
-	eprintln!("store refresh <store> <view>");
+	eprintln!("Store refresh <store> <view>");
 
-	eprintln!("store migrate <store> <projection> <declared> <change>");
+	eprintln!("Store migrate <store> <projection> <declared> <change>");
 
-	eprintln!("store machine <store>");
+	eprintln!("Store machine <store>");
 
-	eprintln!("store plan <store> <id> <file> <revision> [derivation]");
+	eprintln!("Store plan <store> <id> <file> <revision> [derivation]");
 
-	eprintln!("store plans <store>");
+	eprintln!("Store plans <store>");
 
-	eprintln!("store plan-show <store> <id>");
+	eprintln!("Store plan-show <store> <id>");
 
-	eprintln!("store hosts <store>");
+	eprintln!("Store hosts <store>");
 
-	eprintln!("store consumers <store> [context]");
+	eprintln!("Store consumers <store> [context]");
 
-	eprintln!("store consumer <store> <service>");
+	eprintln!("Store consumer <store> <service>");
 
-	eprintln!("store surface <store>");
+	eprintln!("Store surface <store>");
 
-	eprintln!("store reach <store> [filter]");
+	eprintln!("Store reach <store> [filter]");
 
-	eprintln!("store steps <store> [procedure]");
+	eprintln!("Store steps <store> [procedure]");
 
-	eprintln!("store schema <store> [filter]");
+	eprintln!("Store schema <store> [filter]");
 
-	eprintln!("store boundary <store> [filter]");
+	eprintln!("Store boundary <store> [filter]");
 
-	eprintln!("store host <store> <id>");
+	eprintln!("Store host <store> <id>");
 
-	eprintln!("store route <store>");
+	eprintln!("Store route <store>");
 
-	eprintln!("store routes <store>");
+	eprintln!("Store routes <store>");
 
-	eprintln!("store project <store> <element> <dir>");
+	eprintln!("Store project <store> <element> <dir>");
 
-	eprintln!("store rails <store>");
+	eprintln!("Store rails <store>");
 
-	eprintln!("store select <store> <composition>");
+	eprintln!("Store select <store> <composition>");
 
-	eprintln!("store subscriptions <store>");
+	eprintln!("Store subscriptions <store>");
 
-	eprintln!("store touches <store>");
+	eprintln!("Store touches <store>");
 
-	eprintln!("store manifests <store>");
+	eprintln!("Store manifests <store>");
 
-	eprintln!("store composition <store> <id> [output path]");
+	eprintln!("Store composition <store> <id> [output path]");
 
-	eprintln!("store eval <store> <key>");
+	eprintln!("Store eval <store> <key>");
 
-	eprintln!("store check <store>");
+	eprintln!("Store check <store>");
 
-	eprintln!("store keys <store> [family]");
+	eprintln!("Store keys <store> [family]");
 
-	eprintln!("store verify <store> <composition> <binary>");
+	eprintln!("Store verify <store> <composition> <binary>");
 
-	eprintln!("store machines <store>");
+	eprintln!("Store machines <store>");
 
-	eprintln!("store advance <store> <machine> <from> <event>");
+	eprintln!("Store advance <store> <machine> <from> <event>");
 
-	eprintln!("store changes <store>");
+	eprintln!("Store changes <store>");
 
-	eprintln!("store poll <store> <From>/<Kind>[/<Variant>] ...");
+	eprintln!("Store poll <store> <From>/<Kind>[/<Variant>] ...");
 
-	eprintln!("store publish <store> <Element> <Kind> <At> [Variant]");
+	eprintln!("Store publish <store> <Element> <Kind> <At> [Variant]");
 
-	eprintln!("store ask <store>");
+	eprintln!("Store ask <store>");
 
-	eprintln!("store services <store>");
+	eprintln!("Store services <store>");
 
-	eprintln!("store channels <store>");
+	eprintln!("Store channels <store>");
 
 	std::process::exit(2);
 }

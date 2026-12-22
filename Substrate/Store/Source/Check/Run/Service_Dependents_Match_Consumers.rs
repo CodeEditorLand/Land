@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Service_Dependents_Match_Consumers: service dependents equal the consumer row count
+//! # LibraryStore::Check::Run::Service_Dependents_Match_Consumers: service dependents equal the consumer row count
 //!
 //! ## Contract
 //!

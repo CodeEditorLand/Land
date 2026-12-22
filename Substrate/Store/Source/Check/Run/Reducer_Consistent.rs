@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Reducer_Consistent: the Reducer table equals Reducer::Defaults
+//! # LibraryStore::Check::Run::Reducer_Consistent: the Reducer table equals Reducer::Defaults
 //!
 //! ## Contract
 //!

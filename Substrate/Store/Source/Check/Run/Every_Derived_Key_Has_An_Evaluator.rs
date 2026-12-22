@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Derived_Key_Has_An_Evaluator: every derived key family has an evaluator
+//! # LibraryStore::Check::Run::Every_Derived_Key_Has_An_Evaluator: every derived key family has an evaluator
 //!
 //! ## Contract
 //!

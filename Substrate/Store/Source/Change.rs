@@ -1,4 +1,4 @@
-//! # Store::Change: provenance for edits to the code that builds the code
+//! # LibraryStore::Change: provenance for edits to the code that builds the code
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Exit_Is_Modelled: every exit-shaped call resolves to a Terminal row
+//! # LibraryStore::Check::Run::Every_Exit_Is_Modelled: every exit-shaped call resolves to a Terminal row
 //!
 //! ## Contract
 //!

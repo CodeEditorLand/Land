@@ -1,4 +1,4 @@
-//! # Store::Concept: the store's model concepts, organised as rows
+//! # LibraryStore::Concept: the store's model concepts, organised as rows
 //!
 //! ## Contract
 //!

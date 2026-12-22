@@ -1,4 +1,4 @@
-//! # Store::Extension: the built-in extensions the product derives
+//! # LibraryStore::Extension: the built-in extensions the product derives
 //!
 //! ## Contract
 //!

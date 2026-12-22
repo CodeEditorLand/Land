@@ -1,4 +1,4 @@
-//! # Store::Route: who owns a command and what a composition needs to serve it
+//! # LibraryStore::Route: who owns a command and what a composition needs to serve it
 //!
 //! ## Contract
 //!

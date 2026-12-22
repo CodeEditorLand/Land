@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Subscriptions: the `Subscriptions` projection recipe
+//! # LibraryStore::Projector::Render::Subscriptions: the `Subscriptions` projection recipe
 //!
 //! ## Contract
 //!

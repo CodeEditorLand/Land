@@ -1,0 +1,25 @@
+# The ConsoleViewer Dockerfile-specific ignore. `Maintain Console --Publish`
+# projects this file into Container/ConsoleViewer.Dockerfile.dockerignore; edit it
+# here. The build context is the Land root, so only the viewer crate and its one
+# path dependency (the vendored bbtree crate) are sent to the daemon.
+
+*
+!Container
+Container/*
+!Container/ConsoleViewer
+Container/ConsoleViewer/*
+!Container/ConsoleViewer/Cargo.toml
+!Container/ConsoleViewer/Source
+!Container/ConsoleViewer/Source/**
+
+!Dependency
+Dependency/*
+!Dependency/Development
+Dependency/Development/*
+!Dependency/Development/Dependency
+Dependency/Development/Dependency/*
+!Dependency/Development/Dependency/bbtree
+Dependency/Development/Dependency/bbtree/*
+!Dependency/Development/Dependency/bbtree/README.md
+!Dependency/Development/Dependency/bbtree/bbtree
+!Dependency/Development/Dependency/bbtree/bbtree/**

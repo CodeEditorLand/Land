@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Key_Consistent: the Key table equals Key::Collect
+//! # LibraryStore::Check::Run::Key_Consistent: the Key table equals Key::Collect
 //!
 //! ## Contract
 //!

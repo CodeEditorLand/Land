@@ -1,4 +1,4 @@
-//! # Store::Test::S2Cell: 16-hex keys, level/face/parent/token arithmetic and the store round-trip
+//! # LibraryStore::Test::S2Cell: 16-hex keys, level/face/parent/token arithmetic and the store round-trip
 //!
 //! ## Contract
 //!
@@ -44,7 +44,7 @@
 
 use std::path::Path;
 
-use Store::S2;
+use LibraryStore::S2;
 
 #[path = "../Support.rs"]
 mod Support;

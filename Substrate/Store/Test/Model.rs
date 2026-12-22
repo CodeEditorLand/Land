@@ -1,4 +1,4 @@
-//! # Store::Test::Model: the requirements projection and markdown model rendering
+//! # LibraryStore::Test::Model: the requirements projection and markdown model rendering
 //!
 //! ## Contract
 //!
@@ -94,12 +94,12 @@ fn no_domain_names_in_store_source() {
 fn the_store_requirements_projection_is_current() {
 	let CrateDir = Path::new(env!("CARGO_MANIFEST_DIR"));
 
-	Store::Spec::Emit(CrateDir, "working-tree").expect("emits");
+	LibraryStore::Spec::Emit(CrateDir, "working-tree").expect("emits");
 
-	let Expected = Store::Model::Requirement(
+	let Expected = LibraryStore::Model::Requirement(
 		"Store",
 		"working-tree",
-		&Store::Spec::Record(),
+		&LibraryStore::Spec::Record(),
 	);
 
 	Projective::File::Gate(CrateDir, "Requirement.md", &Expected)
@@ -117,15 +117,15 @@ fn the_store_requirements_projection_is_current() {
 		return;
 	}
 
-	Store::Requirement::Write_With(
+	LibraryStore::Requirement::Write_With(
 		&Store,
-		&Store::Spec::Record(),
+		&LibraryStore::Spec::Record(),
 		"store:requirement",
 		"Substrate/Store/Model/Requirement.md",
 	)
 	.expect("writes store requirements");
 
-	let Landed = Store::Requirement::Read(&Store).expect("reads requirements");
+	let Landed = LibraryStore::Requirement::Read(&Store).expect("reads requirements");
 
 	assert!(
 		Landed
@@ -142,11 +142,11 @@ fn the_store_requirements_projection_is_current() {
 	};
 
 	if Store.is_file() {
-		let Row = Store::Change::Read(&Store).expect("reads changes");
+		let Row = LibraryStore::Change::Read(&Store).expect("reads changes");
 
 		let Land = CrateDir.join("../..");
 
-		let Text = Store::Model::Changes("Land", "working-tree", &Row);
+		let Text = LibraryStore::Model::Changes("Land", "working-tree", &Row);
 
 		Projective::File::Write(&Land, "Changes.md", &Text)
 			.expect("writes changes");
@@ -156,17 +156,17 @@ fn the_store_requirements_projection_is_current() {
 
 		// The protocol machines: defaults are authored; the projection is
 		// generated.
-		let mut Machines = Store::Machine::Defaults();
+		let mut Machines = LibraryStore::Machine::Defaults();
 
-		for Port in Store::Port::Defaults() {
-			Machines.extend(Store::Port::Lifecycle(&Port));
+		for Port in LibraryStore::Port::Defaults() {
+			Machines.extend(LibraryStore::Port::Lifecycle(&Port));
 		}
 
-		Store::Machine::Write(&Store, &Machines).expect("writes machines");
+		LibraryStore::Machine::Write(&Store, &Machines).expect("writes machines");
 
-		let Row = Store::Machine::Read(&Store).expect("reads machines");
+		let Row = LibraryStore::Machine::Read(&Store).expect("reads machines");
 
-		let Text = Store::Model::Machines("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::Machines("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "Machines.md", &Text)
 			.expect("writes machines");
@@ -174,7 +174,7 @@ fn the_store_requirements_projection_is_current() {
 		Projective::File::Gate(CrateDir, "Machines.md", &Text)
 			.expect("the machines projection is current");
 
-		let Text = Store::Model::States("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::States("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "States.md", &Text)
 			.expect("writes states");
@@ -183,16 +183,16 @@ fn the_store_requirements_projection_is_current() {
 			.expect("the states projection is current");
 
 		// Trees, capabilities, compositions and the expected compile manifest.
-		let Trees = Store::Tree::Derive(&Store).expect("derives trees");
+		let Trees = LibraryStore::Tree::Derive(&Store).expect("derives trees");
 
-		Store::Tree::Write(&Store, &Trees).expect("writes trees");
+		LibraryStore::Tree::Write(&Store, &Trees).expect("writes trees");
 
-		let Tree_Row = Store::Tree::JSON_Rows(&Store).expect("reads trees");
+		let Tree_Row = LibraryStore::Tree::JSON_Rows(&Store).expect("reads trees");
 
 		let Text = Projective::Render::Family(
 			"Store",
 			"working-tree",
-			&Store::Tree::Descriptor(),
+			&LibraryStore::Tree::Descriptor(),
 			&Tree_Row,
 		);
 
@@ -203,16 +203,16 @@ fn the_store_requirements_projection_is_current() {
 			.expect("the trees projection is current");
 
 		let Derived =
-			Store::Capability::Derive(&Store).expect("derives capabilities");
+			LibraryStore::Capability::Derive(&Store).expect("derives capabilities");
 
-		Store::Capability::Write(&Store, &Derived)
+		LibraryStore::Capability::Write(&Store, &Derived)
 			.expect("writes capabilities");
 
 		let Capabilities =
-			Store::Capability::Read(&Store).expect("reads capabilities");
+			LibraryStore::Capability::Read(&Store).expect("reads capabilities");
 
 		let Text =
-			Store::Model::Capabilities("Store", "working-tree", &Capabilities);
+			LibraryStore::Model::Capabilities("Store", "working-tree", &Capabilities);
 
 		Projective::File::Write(CrateDir, "Capabilities.md", &Text)
 			.expect("writes capabilities");
@@ -223,12 +223,12 @@ fn the_store_requirements_projection_is_current() {
 		// Authored routes: command -> handler, owner, required capability
 		// (written after capabilities: validation checks the capability
 		// exists).
-		Store::Route::Write(&Store, &Store::Route::Defaults())
+		LibraryStore::Route::Write(&Store, &LibraryStore::Route::Defaults())
 			.expect("writes routes");
 
-		let Row = Store::Route::Read(&Store).expect("reads routes");
+		let Row = LibraryStore::Route::Read(&Store).expect("reads routes");
 
-		let Text = Store::Model::Routes("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::Routes("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "Routes.md", &Text)
 			.expect("writes routes");
@@ -236,14 +236,14 @@ fn the_store_requirements_projection_is_current() {
 		Projective::File::Gate(CrateDir, "Routes.md", &Text)
 			.expect("the routes projection is current");
 
-		Store::Composition::Write(&Store, &Store::Composition::Defaults())
+		LibraryStore::Composition::Write(&Store, &LibraryStore::Composition::Defaults())
 			.expect("writes compositions");
 
 		let Compositions =
-			Store::Composition::Read(&Store).expect("reads compositions");
+			LibraryStore::Composition::Read(&Store).expect("reads compositions");
 
 		let Text =
-			Store::Model::Compositions("Store", "working-tree", &Compositions);
+			LibraryStore::Model::Compositions("Store", "working-tree", &Compositions);
 
 		Projective::File::Write(CrateDir, "Compositions.md", &Text)
 			.expect("writes compositions");
@@ -251,12 +251,12 @@ fn the_store_requirements_projection_is_current() {
 		Projective::File::Gate(CrateDir, "Compositions.md", &Text)
 			.expect("the compositions projection is current");
 
-		let Routes = Store::Route::Read(&Store).expect("reads routes");
+		let Routes = LibraryStore::Route::Read(&Store).expect("reads routes");
 
-		let Manifests:Vec<Store::Manifest::Type> = Compositions
+		let Manifests:Vec<LibraryStore::Manifest::Type> = Compositions
 			.iter()
 			.map(|One| {
-				let (Rails, _) = Store::Rail::Reduce(
+				let (Rails, _) = LibraryStore::Rail::Reduce(
 					&Capabilities,
 					&Compositions,
 					&Routes,
@@ -265,7 +265,7 @@ fn the_store_requirements_projection_is_current() {
 				)
 				.expect("reduces rails");
 
-				Store::Manifest::Derive_From_Rails(
+				LibraryStore::Manifest::Derive_From_Rails(
 					One,
 					&Rails,
 					&Capabilities,
@@ -274,11 +274,11 @@ fn the_store_requirements_projection_is_current() {
 			})
 			.collect();
 
-		Store::Manifest::Write(&Store, &Manifests).expect("writes manifests");
+		LibraryStore::Manifest::Write(&Store, &Manifests).expect("writes manifests");
 
-		let Row = Store::Manifest::Read(&Store).expect("reads manifests");
+		let Row = LibraryStore::Manifest::Read(&Store).expect("reads manifests");
 
-		let Text = Store::Model::Manifests("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::Manifests("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "Manifests.md", &Text)
 			.expect("writes manifests");
@@ -287,23 +287,23 @@ fn the_store_requirements_projection_is_current() {
 			.expect("the manifests projection is current");
 
 		// Rails: selections, subscriptions, reducer, journal.
-		Store::Constraint::Write(&Store, &Store::Constraint::Defaults())
+		LibraryStore::Constraint::Write(&Store, &LibraryStore::Constraint::Defaults())
 			.expect("writes constraints");
 
-		Store::Selection::Write(&Store, &Store::Selection::Defaults())
+		LibraryStore::Selection::Write(&Store, &LibraryStore::Selection::Defaults())
 			.expect("writes selections");
 
-		let Subscriptions = Store::Subscription::Derive(&Capabilities);
+		let Subscriptions = LibraryStore::Subscription::Derive(&Capabilities);
 
-		Store::Subscription::Write(&Store, &Subscriptions)
+		LibraryStore::Subscription::Write(&Store, &Subscriptions)
 			.expect("writes subscriptions");
 
 		let Active =
-			Store::Selection::Active(&Store).expect("active selection");
+			LibraryStore::Selection::Active(&Store).expect("active selection");
 
-		let Existing = Store::Rail::Read(&Store).unwrap_or_default();
+		let Existing = LibraryStore::Rail::Read(&Store).unwrap_or_default();
 
-		let (Rails, Touches) = Store::Rail::Reduce(
+		let (Rails, Touches) = LibraryStore::Rail::Reduce(
 			&Capabilities,
 			&Compositions,
 			&Routes,
@@ -312,13 +312,13 @@ fn the_store_requirements_projection_is_current() {
 		)
 		.expect("reduces rails");
 
-		Store::Rail::Write(&Store, &Rails).expect("writes rails");
+		LibraryStore::Rail::Write(&Store, &Rails).expect("writes rails");
 
-		Store::Rail::Write_Touches(&Store, &Touches).expect("writes touches");
+		LibraryStore::Rail::Write_Touches(&Store, &Touches).expect("writes touches");
 
-		let Row = Store::Rail::Read(&Store).expect("reads rails");
+		let Row = LibraryStore::Rail::Read(&Store).expect("reads rails");
 
-		let Text = Store::Model::Rails("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::Rails("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "Rails.md", &Text)
 			.expect("writes rails");
@@ -326,9 +326,9 @@ fn the_store_requirements_projection_is_current() {
 		Projective::File::Gate(CrateDir, "Rails.md", &Text)
 			.expect("the rails projection is current");
 
-		let Row = Store::Rail::Read_Touches(&Store).expect("reads touches");
+		let Row = LibraryStore::Rail::Read_Touches(&Store).expect("reads touches");
 
-		let Text = Store::Model::Touches("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::Touches("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "Touches.md", &Text)
 			.expect("writes touches");
@@ -337,9 +337,9 @@ fn the_store_requirements_projection_is_current() {
 			.expect("the touches projection is current");
 
 		let Row =
-			Store::Subscription::Read(&Store).expect("reads subscriptions");
+			LibraryStore::Subscription::Read(&Store).expect("reads subscriptions");
 
-		let Text = Store::Model::Subscriptions("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::Subscriptions("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "Subscriptions.md", &Text)
 			.expect("writes subscriptions");
@@ -347,9 +347,9 @@ fn the_store_requirements_projection_is_current() {
 		Projective::File::Gate(CrateDir, "Subscriptions.md", &Text)
 			.expect("the subscriptions projection is current");
 
-		let Row = Store::Selection::Read(&Store).expect("reads selections");
+		let Row = LibraryStore::Selection::Read(&Store).expect("reads selections");
 
-		let Text = Store::Model::Selections("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::Selections("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "Selections.md", &Text)
 			.expect("writes selections");
@@ -358,11 +358,11 @@ fn the_store_requirements_projection_is_current() {
 			.expect("the selections projection is current");
 
 		// Checks, diagnostics and the reduction journal.
-		Store::Check::Write(&Store, &Store::Check::Defaults())
+		LibraryStore::Check::Write(&Store, &LibraryStore::Check::Defaults())
 			.expect("writes checks");
 
 		let Digest = Projective::File::Digest_Of(
-			&Store::Rail::Read(&Store)
+			&LibraryStore::Rail::Read(&Store)
 				.expect("reads rails")
 				.iter()
 				.map(|Each| format!("{}={}", Each.ID, Each.State))
@@ -370,52 +370,52 @@ fn the_store_requirements_projection_is_current() {
 				.join(";"),
 		);
 
-		Store::Reduction::Append(&Store, "Rail::Reduce", &Digest, &[])
+		LibraryStore::Reduction::Append(&Store, "Rail::Reduce", &Digest, &[])
 			.expect("appends reduction");
 
-		Store::Need::Write(&Store, &Store::Need::Defaults())
+		LibraryStore::Need::Write(&Store, &LibraryStore::Need::Defaults())
 			.expect("writes needs");
 
-		Store::Terminal::Write(&Store, &Store::Terminal::Defaults())
+		LibraryStore::Terminal::Write(&Store, &LibraryStore::Terminal::Defaults())
 			.expect("writes terminals");
 
-		Store::Connection::Write(&Store, &Store::Connection::Defaults())
+		LibraryStore::Connection::Write(&Store, &LibraryStore::Connection::Defaults())
 			.expect("writes connections");
 
-		Store::Reducer::Run(&Store, "Connection::Derive")
+		LibraryStore::Reducer::Run(&Store, "Connection::Derive")
 			.expect("derives connections");
 
-		Store::View::Write(
+		LibraryStore::View::Write(
 			&Store,
-			&Store::View::Derive(&Store).expect("derives views"),
+			&LibraryStore::View::Derive(&Store).expect("derives views"),
 		)
 		.expect("writes views");
 
-		Store::Column::Write(
+		LibraryStore::Column::Write(
 			&Store,
-			&Store::Column::Derive(&Store).expect("derives columns"),
+			&LibraryStore::Column::Derive(&Store).expect("derives columns"),
 		)
 		.expect("writes columns");
 
-		Store::Index::Write(
+		LibraryStore::Index::Write(
 			&Store,
-			&Store::Index::Derive(&Store).expect("derives indexes"),
+			&LibraryStore::Index::Derive(&Store).expect("derives indexes"),
 		)
 		.expect("writes indexes");
 
-		Store::Listener::Write(
+		LibraryStore::Listener::Write(
 			&Store,
-			&Store::Listener::Derive(&Store).expect("derives listeners"),
+			&LibraryStore::Listener::Derive(&Store).expect("derives listeners"),
 		)
 		.expect("writes listeners");
 
-		Store::Error::Write(&Store, &Store::Error::Defaults())
+		LibraryStore::Error::Write(&Store, &LibraryStore::Error::Defaults())
 			.expect("writes errors");
 
-		let mut Families = Store::StateFamily::Read(&Store).unwrap_or_default();
+		let mut Families = LibraryStore::StateFamily::Read(&Store).unwrap_or_default();
 
 		for Each in
-			Store::StateFamily::From_Machines(&Store).unwrap_or_default()
+			LibraryStore::StateFamily::From_Machines(&Store).unwrap_or_default()
 		{
 			if !Families
 				.iter()
@@ -425,69 +425,69 @@ fn the_store_requirements_projection_is_current() {
 			}
 		}
 
-		Store::StateFamily::Write(&Store, &Families)
+		LibraryStore::StateFamily::Write(&Store, &Families)
 			.expect("writes state families");
 
-		Store::Position::Write(
+		LibraryStore::Position::Write(
 			&Store,
-			&Store::Position::Derive(&Store).expect("derives positions"),
+			&LibraryStore::Position::Derive(&Store).expect("derives positions"),
 		)
 		.expect("writes positions");
 
-		Store::Env::Write(
+		LibraryStore::Env::Write(
 			&Store,
-			&Store::Env::Derive(&Land).expect("derives env keys"),
+			&LibraryStore::Env::Derive(&Land).expect("derives env keys"),
 		)
 		.expect("writes env keys");
 
-		Store::Require::Write(
+		LibraryStore::Require::Write(
 			&Store,
-			&Store::Require::Derive(&Land).expect("derives requirements"),
+			&LibraryStore::Require::Derive(&Land).expect("derives requirements"),
 		)
 		.expect("writes requirements");
 
-		Store::Reference::Write(&Store, &Store::Reference::Defaults())
+		LibraryStore::Reference::Write(&Store, &LibraryStore::Reference::Defaults())
 			.expect("writes references");
 
-		Store::Decision::Write(&Store, &Store::Decision::Defaults())
+		LibraryStore::Decision::Write(&Store, &LibraryStore::Decision::Defaults())
 			.expect("writes decisions");
 
-		Store::Host::Write(&Store, &Store::Host::Defaults())
+		LibraryStore::Host::Write(&Store, &LibraryStore::Host::Defaults())
 			.expect("writes hosts");
 
-		Store::Host::Entry::Write(&Store, &Store::Host::Entry::Defaults())
+		LibraryStore::Host::Entry::Write(&Store, &LibraryStore::Host::Entry::Defaults())
 			.expect("writes host entries");
 
-		Store::Boundary::Write(
+		LibraryStore::Boundary::Write(
 			&Store,
-			&Store::Boundary::Derive(&Store).expect("derives boundaries"),
+			&LibraryStore::Boundary::Derive(&Store).expect("derives boundaries"),
 		)
 		.expect("writes boundaries");
 
-		Store::Substitution::Write(&Store, &Store::Substitution::Defaults())
+		LibraryStore::Substitution::Write(&Store, &LibraryStore::Substitution::Defaults())
 			.expect("writes substitutions");
 
-		let Keys = Store::Key::Collect(&Store).expect("collects keys");
+		let Keys = LibraryStore::Key::Collect(&Store).expect("collects keys");
 
-		Store::Key::Write(&Store, &Keys).expect("writes keys");
+		LibraryStore::Key::Write(&Store, &Keys).expect("writes keys");
 
-		Store::Reducer::Write(&Store, &Store::Reducer::Defaults())
+		LibraryStore::Reducer::Write(&Store, &LibraryStore::Reducer::Defaults())
 			.expect("writes reducers before checks");
 
 		let Keys =
-			Store::Key::Collect(&Store).expect("collects keys after reducers");
+			LibraryStore::Key::Collect(&Store).expect("collects keys after reducers");
 
-		Store::Key::Write(&Store, &Keys).expect("writes keys after reducers");
+		LibraryStore::Key::Write(&Store, &Keys).expect("writes keys after reducers");
 
-		Store::Family::Rehash(&Store).expect("rehashes family digests");
+		LibraryStore::Family::Rehash(&Store).expect("rehashes family digests");
 
-		let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
+		let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
 		assert!(Diagnostics.is_empty(), "checks must pass: {Diagnostics:?}");
 
-		let Row = Store::Check::Read(&Store).expect("reads checks");
+		let Row = LibraryStore::Check::Read(&Store).expect("reads checks");
 
-		let Text = Store::Model::Checks("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::Checks("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "Checks.md", &Text)
 			.expect("writes checks");
@@ -496,9 +496,9 @@ fn the_store_requirements_projection_is_current() {
 			.expect("the checks projection is current");
 
 		let Row =
-			Store::Check::Read_Diagnostics(&Store).expect("reads diagnostics");
+			LibraryStore::Check::Read_Diagnostics(&Store).expect("reads diagnostics");
 
-		let Text = Store::Model::Diagnostics("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::Diagnostics("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "Diagnostics.md", &Text)
 			.expect("writes diagnostics");
@@ -506,9 +506,9 @@ fn the_store_requirements_projection_is_current() {
 		Projective::File::Gate(CrateDir, "Diagnostics.md", &Text)
 			.expect("the diagnostics projection is current");
 
-		let Row = Store::Reduction::Read(&Store).expect("reads reductions");
+		let Row = LibraryStore::Reduction::Read(&Store).expect("reads reductions");
 
-		let Text = Store::Model::Reductions("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::Reductions("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "Reductions.md", &Text)
 			.expect("writes reductions");
@@ -517,12 +517,12 @@ fn the_store_requirements_projection_is_current() {
 			.expect("the reductions projection is current");
 
 		// Reducers and features: the registries the Console and gates read.
-		Store::Reducer::Write(&Store, &Store::Reducer::Defaults())
+		LibraryStore::Reducer::Write(&Store, &LibraryStore::Reducer::Defaults())
 			.expect("writes reducers");
 
-		let Row = Store::Reducer::Read(&Store).expect("reads reducers");
+		let Row = LibraryStore::Reducer::Read(&Store).expect("reads reducers");
 
-		let Text = Store::Model::Reducers("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::Reducers("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "Reducers.md", &Text)
 			.expect("writes reducers");
@@ -530,7 +530,7 @@ fn the_store_requirements_projection_is_current() {
 		Projective::File::Gate(CrateDir, "Reducers.md", &Text)
 			.expect("the reducers projection is current");
 
-		let Order = Store::Cascade::Run::Order(&Store)
+		let Order = LibraryStore::Cascade::Run::Order(&Store)
 			.expect("derives the cascade order");
 
 		assert_eq!(
@@ -554,19 +554,19 @@ fn the_store_requirements_projection_is_current() {
 
 		// Seed only when empty: a derived Feature table (Feature::Derive from
 		// the VSCode Schema) must survive a re-run of this gate.
-		if Store::Feature::Read(&Store)
+		if LibraryStore::Feature::Read(&Store)
 			.map(|Row| Row.is_empty())
 			.unwrap_or(true)
 		{
 			let Seeded =
-				Store::Feature::Derive(&Store).expect("derives features");
+				LibraryStore::Feature::Derive(&Store).expect("derives features");
 
-			Store::Feature::Write(&Store, &Seeded).expect("writes features");
+			LibraryStore::Feature::Write(&Store, &Seeded).expect("writes features");
 		}
 
-		let Row = Store::Feature::Read(&Store).expect("reads features");
+		let Row = LibraryStore::Feature::Read(&Store).expect("reads features");
 
-		let Text = Store::Model::Features("Store", "working-tree", &Row);
+		let Text = LibraryStore::Model::Features("Store", "working-tree", &Row);
 
 		Projective::File::Write(CrateDir, "Features.md", &Text)
 			.expect("writes features");
@@ -574,38 +574,38 @@ fn the_store_requirements_projection_is_current() {
 		Projective::File::Gate(CrateDir, "Features.md", &Text)
 			.expect("the features projection is current");
 
-		Store::Port::Write(&Store, &Store::Port::Defaults())
+		LibraryStore::Port::Write(&Store, &LibraryStore::Port::Defaults())
 			.expect("writes ports");
 
 		// Commitlog is not projected: its `Writes` field carries the full
 		// added/removed key list per transaction, so the table grows without
 		// bound and cannot be committed.
 		for Family in [
-			Store::Adapter::Descriptor(),
-			Store::Candidate::Descriptor(),
-			Store::Tool::Descriptor(),
-			Store::Session::Descriptor(),
-			Store::Turn::Descriptor(),
-			Store::FactKind::Descriptor(),
-			Store::Mined::Descriptor(),
-			Store::Port::Descriptor(),
-			Store::Step::Descriptor(),
-			Store::Constraint::Descriptor(),
-			Store::Boundary::Descriptor(),
-			Store::Host::Descriptor(),
-			Store::Host::Entry::Descriptor(),
-			Store::Consumer::Descriptor(),
-			Store::Schedule::Descriptor(),
-			Store::Connection::Descriptor(),
-			Store::Freeze::Descriptor(),
-			Store::Lock::Descriptor(),
-			Store::View::Descriptor(),
-			Store::ProducedBy::Descriptor(),
-			Store::Concept::Descriptor(),
-			Store::Column::Descriptor(),
-			Store::Filter::Descriptor(),
-			Store::Listener::Descriptor(),
-			Store::Index::Descriptor(),
+			LibraryStore::Adapter::Descriptor(),
+			LibraryStore::Candidate::Descriptor(),
+			LibraryStore::Tool::Descriptor(),
+			LibraryStore::Session::Descriptor(),
+			LibraryStore::Turn::Descriptor(),
+			LibraryStore::FactKind::Descriptor(),
+			LibraryStore::Mined::Descriptor(),
+			LibraryStore::Port::Descriptor(),
+			LibraryStore::Step::Descriptor(),
+			LibraryStore::Constraint::Descriptor(),
+			LibraryStore::Boundary::Descriptor(),
+			LibraryStore::Host::Descriptor(),
+			LibraryStore::Host::Entry::Descriptor(),
+			LibraryStore::Consumer::Descriptor(),
+			LibraryStore::Schedule::Descriptor(),
+			LibraryStore::Connection::Descriptor(),
+			LibraryStore::Freeze::Descriptor(),
+			LibraryStore::Lock::Descriptor(),
+			LibraryStore::View::Descriptor(),
+			LibraryStore::ProducedBy::Descriptor(),
+			LibraryStore::Concept::Descriptor(),
+			LibraryStore::Column::Descriptor(),
+			LibraryStore::Filter::Descriptor(),
+			LibraryStore::Listener::Descriptor(),
+			LibraryStore::Index::Descriptor(),
 		] {
 			let Row = (Family.Rows)(&Store).expect("reads family rows");
 
@@ -625,9 +625,9 @@ fn the_store_requirements_projection_is_current() {
 				.expect("the family projection is current");
 		}
 
-		let State = Store::Replay::Fn(&Store).expect("replays the store");
+		let State = LibraryStore::Replay::Fn(&Store).expect("replays the store");
 
-		let Text = Store::Model::Replay("Store", "working-tree", &State);
+		let Text = LibraryStore::Model::Replay("Store", "working-tree", &State);
 
 		Projective::File::Write(CrateDir, "Replay.md", &Text)
 			.expect("writes replay");
@@ -657,7 +657,7 @@ fn a_json_cell_with_spaces_renders_as_inline_code() {
 	let Text = Projective::Render::Family(
 		"Store",
 		"working-tree",
-		&Store::Candidate::Descriptor(),
+		&LibraryStore::Candidate::Descriptor(),
 		&Row,
 	);
 
@@ -723,16 +723,16 @@ fn a_key_chord_is_broken_and_indented() {
 fn manifest_verify_names_leaks() {
 	let Dir = Scratch("manifest-verify");
 
-	let Capabilities = Store::Capability::Defaults();
+	let Capabilities = LibraryStore::Capability::Defaults();
 
-	let Routes = Store::Route::Defaults();
+	let Routes = LibraryStore::Route::Defaults();
 
-	let Headless = Store::Composition::Defaults()
+	let Headless = LibraryStore::Composition::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Headless")
 		.expect("Headless composition");
 
-	let Manifest = Store::Manifest::Derive(&Headless, &Capabilities, &Routes);
+	let Manifest = LibraryStore::Manifest::Derive(&Headless, &Capabilities, &Routes);
 
 	let mut Clean:String = String::new();
 
@@ -760,7 +760,7 @@ fn manifest_verify_names_leaks() {
 
 	std::fs::write(&Dir, Clean.as_bytes()).expect("writes probe");
 
-	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir)
+	let Report = LibraryStore::Manifest::Verify(&Manifest, &Capabilities, &Dir)
 		.expect("verifies");
 
 	assert!(Report.Clean(), "clean binary must pass: {Report:?}");
@@ -768,7 +768,7 @@ fn manifest_verify_names_leaks() {
 	std::fs::write(&Dir, b"leaked sky://command/execute and CloseDocument")
 		.expect("writes probe");
 
-	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir)
+	let Report = LibraryStore::Manifest::Verify(&Manifest, &Capabilities, &Dir)
 		.expect("verifies");
 
 	assert!(!Report.Clean());
@@ -782,12 +782,12 @@ fn manifest_verify_names_leaks() {
 
 	assert!(Report.Forbidden_Hits.iter().any(|Each| Each == "CloseDocument"));
 
-	let Desktop = Store::Composition::Defaults()
+	let Desktop = LibraryStore::Composition::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Desktop+Sky")
 		.expect("Desktop composition");
 
-	let Manifest = Store::Manifest::Derive(&Desktop, &Capabilities, &Routes);
+	let Manifest = LibraryStore::Manifest::Derive(&Desktop, &Capabilities, &Routes);
 
 	std::fs::write(
 		&Dir,
@@ -795,7 +795,7 @@ fn manifest_verify_names_leaks() {
 	)
 	.expect("writes probe");
 
-	let Report = Store::Manifest::Verify(&Manifest, &Capabilities, &Dir)
+	let Report = LibraryStore::Manifest::Verify(&Manifest, &Capabilities, &Dir)
 		.expect("verifies");
 
 	assert!(

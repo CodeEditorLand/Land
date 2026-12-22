@@ -1,10 +1,10 @@
-//! # Store::Emit: shared build-script helpers (tokens, OUT_DIR, generated tables)
+//! # LibraryStore::Emit: shared build-script helpers (tokens, OUT_DIR, generated tables)
 //!
 //! ## Contract
 //!
 //! - `Render` MUST parse tokens as Rust and format them; `Write`/`Out_At` MUST
 //!   write only when bytes change; the command registry MUST build from
-//!   `Store::Command`.
+//!   `LibraryStore::Command`.
 //! - A generated file built by string concatenation MUST be refused; a stale
 //!   `OUT_DIR` file MUST NOT be written.
 //! - Every `Registry!` table MUST sort rows by their first column (tie-broken
@@ -294,7 +294,7 @@ pub fn Command_Registry(
 }
 
 /// The route registration list as generated Rust: `ROUTE_DIGEST`, `ROUTES` of
-/// `(command, handler, capability, state)` derived from authored `Store::Route`
+/// `(command, handler, capability, state)` derived from authored `LibraryStore::Route`
 /// rows.
 ///
 /// `State` is carried, not dropped: `Refused` is a decision the consumer must
@@ -638,7 +638,7 @@ pub fn Port(One:&crate::Port::Type) -> Result<String, String> {
 	Render(Tokens)
 }
 
-/// Render the terminal-state registry from `Store::Terminal` rows.
+/// Render the terminal-state registry from `LibraryStore::Terminal` rows.
 pub fn Terminal_Registry(
 	Rows:&[crate::Terminal::Type],
 ) -> Result<String, String> {

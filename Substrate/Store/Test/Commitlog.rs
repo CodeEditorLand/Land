@@ -1,4 +1,4 @@
-//! # Store::Test::Commitlog: committed writes append a row, rollbacks do not
+//! # LibraryStore::Test::Commitlog: committed writes append a row, rollbacks do not
 //!
 //! ## Contract
 //!
@@ -39,14 +39,14 @@
 
 use std::path::PathBuf;
 
-use Store::Commitlog;
+use LibraryStore::Commitlog;
 
 mod Support;
 
 use Support::Scratch;
 
-fn Entry() -> Store::Host::Entry::Type {
-	Store::Host::Entry::Type {
+fn Entry() -> LibraryStore::Host::Entry::Type {
+	LibraryStore::Host::Entry::Type {
 		From:"a".to_string(),
 
 		Host:"Tauri".to_string(),
@@ -61,7 +61,7 @@ fn Entry() -> Store::Host::Entry::Type {
 fn a_committed_write_appends_a_commitlog_row() {
 	let At = Scratch("commit");
 
-	Store::Host::Entry::Write(&At, &[Entry()]).expect("write host entry");
+	LibraryStore::Host::Entry::Write(&At, &[Entry()]).expect("write host entry");
 
 	let Row = Commitlog::Read(&At).expect("read commitlog");
 
@@ -75,7 +75,7 @@ fn a_committed_write_appends_a_commitlog_row() {
 		Row[0].Writes
 	);
 
-	let Changes = Store::Fanout::Changes_Of(&Row[0].Writes);
+	let Changes = LibraryStore::Fanout::Changes_Of(&Row[0].Writes);
 
 	assert_eq!(Changes.len(), 1);
 
@@ -90,7 +90,7 @@ fn a_committed_write_appends_a_commitlog_row() {
 fn a_rolled_back_transaction_leaves_no_commitlog_row() {
 	let At = Scratch("rollback");
 
-	let Hook = Store::Hook::Type {
+	let Hook = LibraryStore::Hook::Type {
 		Event:"Write".to_string(),
 
 		ID:"Store/Host_Entry/Bad".to_string(),
@@ -106,11 +106,11 @@ fn a_rolled_back_transaction_leaves_no_commitlog_row() {
 		Table:"Host_Entry".to_string(),
 	};
 
-	Store::Hook::Write(&At, &[Hook]).expect("write hook");
+	LibraryStore::Hook::Write(&At, &[Hook]).expect("write hook");
 
 	let Before = Commitlog::Read(&At).expect("read commitlog").len();
 
-	assert!(Store::Host::Entry::Write(&At, &[Entry()]).is_err());
+	assert!(LibraryStore::Host::Entry::Write(&At, &[Entry()]).is_err());
 
 	let After = Commitlog::Read(&At).expect("read commitlog").len();
 

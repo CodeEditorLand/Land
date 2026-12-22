@@ -1,4 +1,4 @@
-//! # Store::Test::Support: shared scratch store paths and fixture directories
+//! # LibraryStore::Test::Support: shared scratch store paths and fixture directories
 //!
 //! ## Contract
 //!

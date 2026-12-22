@@ -1,4 +1,4 @@
-//! # Store::Test::Emit: cfg flag emission for compositions and subscriptions
+//! # LibraryStore::Test::Emit: cfg flag emission for compositions and subscriptions
 //!
 //! ## Contract
 //!
@@ -43,7 +43,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Store::{
+use LibraryStore::{
 	Capability::Type as Capability,
 	Composition::Type as Composition,
 	Emit,
@@ -267,8 +267,8 @@ fn table_header_strips_markdown_fence() {
 	assert!(Text.ends_with('\n'), "header must end with one newline");
 }
 
-fn Command_Row(ID:&str) -> Store::Command::Type {
-	Store::Command::Type {
+fn Command_Row(ID:&str) -> LibraryStore::Command::Type {
+	LibraryStore::Command::Type {
 		ID:String::from(ID),
 
 		Module:String::from("Test"),

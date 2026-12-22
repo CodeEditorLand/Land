@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Diagnostics: the `Diagnostics` projection recipe
+//! # LibraryStore::Projector::Render::Diagnostics: the `Diagnostics` projection recipe
 //!
 //! ## Contract
 //!

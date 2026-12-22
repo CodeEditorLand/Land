@@ -1,7 +1,0 @@
-# The REPLViewer build context. `Maintain REPL --Publish` projects this file
-# into Container/REPLViewer/.dockerignore; edit it here.
-
-# The build context is the crate's source, not its output.
-Target
-target
-.cache

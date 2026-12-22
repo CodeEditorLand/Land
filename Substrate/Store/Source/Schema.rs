@@ -1,4 +1,4 @@
-//! # Store::Schema: the declarations VSCode's source makes, as typed contracts
+//! # LibraryStore::Schema: the declarations VSCode's source makes, as typed contracts
 //!
 //! ## Contract
 //!

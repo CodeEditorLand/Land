@@ -1,4 +1,4 @@
-//! # Store::Channel: the IPC channels VSCode registers, in the store
+//! # LibraryStore::Channel: the IPC channels VSCode registers, in the store
 //!
 //! ## Contract
 //!

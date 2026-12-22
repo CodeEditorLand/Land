@@ -1,4 +1,4 @@
-//! # Store::Test::Connection: reducer-to-reducer edges are rows
+//! # LibraryStore::Test::Connection: reducer-to-reducer edges are rows
 //!
 //! ## Contract
 //!
@@ -12,7 +12,7 @@
 //!   edges, including `Tree::Derive -> Capability::Derive` of kind `Order`.
 //! - `Reducer::Run(<Store>, "Freeze::Run")` MUST compose the pipeline, seal a
 //!   variant lock and pass `Lock::Verify` (mechanism: `Result`).
-//! - `Store::Check::Run::Fn` MUST report `Every_Connection_Names_A_Reducer` for
+//! - `LibraryStore::Check::Run::Fn` MUST report `Every_Connection_Names_A_Reducer` for
 //!   a connection to an unknown reducer and `Connection_Acyclic` for a cycle.
 //!
 //! ## Limits
@@ -45,7 +45,7 @@
 
 use std::path::PathBuf;
 
-use Store::Connection;
+use LibraryStore::Connection;
 
 mod Support;
 
@@ -137,7 +137,7 @@ fn follow_runs_compose_and_after_edges_in_order() {
 
 	assert_eq!(Ran[0].0, "A");
 
-	let Keys = Store::Key::Read(&At).expect("keys");
+	let Keys = LibraryStore::Key::Read(&At).expect("keys");
 
 	assert!(!Keys.is_empty(), "the Compose target ran");
 
@@ -153,7 +153,7 @@ fn follow_runs_compose_and_after_edges_in_order() {
 fn derive_folds_the_reducer_graph_into_edges() {
 	let At = Scratch("derive");
 
-	Store::Reducer::Write(&At, &Store::Reducer::Defaults())
+	LibraryStore::Reducer::Write(&At, &LibraryStore::Reducer::Defaults())
 		.expect("write reducers");
 
 	let Rows = Connection::Derive(&At).expect("derive");
@@ -172,13 +172,13 @@ fn derive_folds_the_reducer_graph_into_edges() {
 }
 
 fn Seed_Selection(At:&std::path::Path) {
-	Store::Capability::Write(At, &Store::Capability::Defaults())
+	LibraryStore::Capability::Write(At, &LibraryStore::Capability::Defaults())
 		.expect("capabilities");
 
-	Store::Composition::Write(At, &Store::Composition::Defaults())
+	LibraryStore::Composition::Write(At, &LibraryStore::Composition::Defaults())
 		.expect("compositions");
 
-	Store::Selection::Write(At, &Store::Selection::Defaults())
+	LibraryStore::Selection::Write(At, &LibraryStore::Selection::Defaults())
 		.expect("selection");
 }
 
@@ -186,7 +186,7 @@ fn Seed_Selection(At:&std::path::Path) {
 fn freeze_run_composes_the_pipeline_in_one_transaction() {
 	let At = Scratch("freeze-run");
 
-	let mut Row = Store::Freeze::Type {
+	let mut Row = LibraryStore::Freeze::Type {
 		Derivation:"platform.ts".to_string(),
 
 		Digest:String::new(),
@@ -205,23 +205,23 @@ fn freeze_run_composes_the_pipeline_in_one_transaction() {
 		Variant:"macos-arm64-desktop".to_string(),
 	};
 
-	Row.Digest = Store::Freeze::Digest_For(&Row);
+	Row.Digest = LibraryStore::Freeze::Digest_For(&Row);
 
-	Store::Freeze::Write(&At, &[Row]).expect("write freeze");
+	LibraryStore::Freeze::Write(&At, &[Row]).expect("write freeze");
 
 	let Out =
-		Store::Reducer::Run(&At, "Freeze::Run").expect("run freezer pipeline");
+		LibraryStore::Reducer::Run(&At, "Freeze::Run").expect("run freezer pipeline");
 
 	assert!(Out.contains("lock"), "pipeline reports locks: {Out}");
 
-	let Locks = Store::Lock::Read(&At).expect("locks");
+	let Locks = LibraryStore::Lock::Read(&At).expect("locks");
 
 	assert!(
 		Locks.iter().any(|Each| Each.Variant == "macos-arm64-desktop"),
 		"the variant lock was sealed: {Locks:?}"
 	);
 
-	Store::Lock::Verify(&At).expect("sealed lock verifies");
+	LibraryStore::Lock::Verify(&At).expect("sealed lock verifies");
 
 	let _ = std::fs::remove_file(&At);
 }
@@ -238,7 +238,7 @@ fn a_connection_naming_an_unknown_reducer_is_a_diagnostic() {
 
 	Seed_Selection(&At);
 
-	let Diagnostics = Store::Check::Run::Fn(&At).expect("check run");
+	let Diagnostics = LibraryStore::Check::Run::Fn(&At).expect("check run");
 
 	assert!(
 		Diagnostics
@@ -265,7 +265,7 @@ fn a_connection_cycle_is_a_diagnostic() {
 
 	Seed_Selection(&At);
 
-	let Diagnostics = Store::Check::Run::Fn(&At).expect("check run");
+	let Diagnostics = LibraryStore::Check::Run::Fn(&At).expect("check run");
 
 	assert!(
 		Diagnostics.iter().any(|Each| Each.Check == "Connection_Acyclic"),

@@ -1,4 +1,4 @@
-//! # Store::Test::HostProvider: host contract and provider validation, port coverage and resolution
+//! # LibraryStore::Test::HostProvider: host contract and provider validation, port coverage and resolution
 //!
 //! ## Contract
 //!
@@ -44,7 +44,7 @@
 
 use std::path::Path;
 
-use Store::Host;
+use LibraryStore::Host;
 
 #[path = "../Support.rs"]
 mod Support;

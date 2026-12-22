@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Family_Consistent: run every family's Consistent validation
+//! # LibraryStore::Check::Run::Family_Consistent: run every family's Consistent validation
 //!
 //! ## Contract
 //!

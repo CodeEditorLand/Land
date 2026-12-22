@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Changes: the `Changes` projection recipe
+//! # LibraryStore::Projector::Render::Changes: the `Changes` projection recipe
 //!
 //! ## Contract
 //!

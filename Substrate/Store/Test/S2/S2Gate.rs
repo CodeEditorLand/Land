@@ -1,4 +1,4 @@
-//! # Store::Test::S2Gate: closure checks over the S2 rows and the store read
+//! # LibraryStore::Test::S2Gate: closure checks over the S2 rows and the store read
 //!
 //! ## Contract
 //!
@@ -37,7 +37,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Store::S2;
+use LibraryStore::S2;
 
 #[path = "../Support.rs"]
 mod Support;

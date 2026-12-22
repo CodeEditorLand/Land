@@ -17,13 +17,13 @@ workspace = true
 # The store's schema and the claim/readiness records an Element polls with. Below every Element:
 # an Element may depend on this; it may not depend on Maintain.
 [lib]
-name = "Store"
+name = "LibraryStore"
 path = "Source/Library.rs"
 
 # The tool a shell build calls: a non-Rust Element can publish through it, which is
 # what keeps the daisy chain from stopping at the first pnpm-driven Element.
 [[bin]]
-name = "store"
+name = "Store"
 path = "Source/Bin.rs"
 
 [features]

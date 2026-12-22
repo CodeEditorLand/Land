@@ -1,4 +1,4 @@
-//! # Store::Plan: derivation plans, held as records (no JSON file)
+//! # LibraryStore::Plan: derivation plans, held as records (no JSON file)
 //!
 //! ## Contract
 //!

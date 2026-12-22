@@ -1,4 +1,4 @@
-//! # Store::Test::Filter: row-level filters name their table and evaluate a row
+//! # LibraryStore::Test::Filter: row-level filters name their table and evaluate a row
 //!
 //! ## Contract
 //!
@@ -37,7 +37,7 @@
 
 use std::path::PathBuf;
 
-use Store::Filter;
+use LibraryStore::Filter;
 
 mod Support;
 

@@ -10,7 +10,7 @@
 //! - Owns one verb; the dispatcher is `CLI::Run::Fn`.
 
 pub fn Fn(Arguments:&[String]) {
-	// store select <store> <composition>
+	// Store select <store> <composition>
 	if Arguments.len() < 3 {
 		super::Usage::Fn();
 	}

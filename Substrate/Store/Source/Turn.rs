@@ -1,4 +1,4 @@
-//! # Store::Turn: one recorded Console turn
+//! # LibraryStore::Turn: one recorded Console turn
 //!
 //! ## Contract
 //!

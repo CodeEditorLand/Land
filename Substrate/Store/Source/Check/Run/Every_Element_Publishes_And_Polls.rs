@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Element_Publishes_And_Polls: every claim's needs are published and poll
+//! # LibraryStore::Check::Run::Every_Element_Publishes_And_Polls: every claim's needs are published and poll
 //!
 //! ## Contract
 //!

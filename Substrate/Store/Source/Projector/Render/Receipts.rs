@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Receipts: the `Receipts` projection recipe
+//! # LibraryStore::Projector::Render::Receipts: the `Receipts` projection recipe
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Test::Join: the N2 joins over synthetic typed rows
+//! # LibraryStore::Test::Join: the N2 joins over synthetic typed rows
 //!
 //! ## Contract
 //!
@@ -41,7 +41,7 @@
 
 use std::path::Path;
 
-use Store::{Command, Proxy, Route, Schema, Service};
+use LibraryStore::{Command, Proxy, Route, Schema, Service};
 
 #[test]
 fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
@@ -107,7 +107,7 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 		SourceSha256:None,
 	};
 
-	let Rows = Store::Join::Proxy_Methods(&[Proxy], &[Schema]);
+	let Rows = LibraryStore::Join::Proxy_Methods(&[Proxy], &[Schema]);
 
 	assert_eq!(
 		Rows.len(),
@@ -125,12 +125,12 @@ fn Proxy_Methods_Emits_One_Surface_Per_Interface_Method() {
 	assert_eq!(Rows[0].Plane, "Proxy");
 
 	assert!(
-		Store::Mechanism::Planes.contains(&Rows[0].Plane.as_str()),
+		LibraryStore::Mechanism::Planes.contains(&Rows[0].Plane.as_str()),
 		"Proxy plane must be in Mechanism::Planes"
 	);
 
 	assert!(
-		Store::Mechanism::Defaults().iter().any(|Each| {
+		LibraryStore::Mechanism::Defaults().iter().any(|Each| {
 			Each.ID == Rows[0].Mechanism && Each.Plane == Rows[0].Plane
 		}),
 		"proxy-method must be a declared Mechanism row"
@@ -157,7 +157,7 @@ fn Command_Routes_Join_Routes_To_Their_Command_Source() {
 		SourceSha256:None,
 	};
 
-	let Rows = Store::Join::Command_Routes(&Routes, &[Command]);
+	let Rows = LibraryStore::Join::Command_Routes(&Routes, &[Command]);
 
 	assert_eq!(Rows.len(), 1);
 
@@ -175,7 +175,7 @@ fn Command_Routes_Join_Routes_To_Their_Command_Source() {
 
 #[test]
 fn A_Route_Without_Its_Command_Produces_No_Row() {
-	let Rows = Store::Join::Command_Routes(&Route::Defaults(), &[]);
+	let Rows = LibraryStore::Join::Command_Routes(&Route::Defaults(), &[]);
 
 	assert!(Rows.is_empty());
 }
@@ -191,10 +191,10 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 
 		let Method = String::from(Method);
 
-		Store::Surface::Type {
+		LibraryStore::Surface::Type {
 			Derivation:String::from("test"),
 
-			ID:Store::Surface::Id_Of(&Plane, &Mechanism, &Key, &Method),
+			ID:LibraryStore::Surface::Id_Of(&Plane, &Mechanism, &Key, &Method),
 
 			Key,
 
@@ -222,7 +222,7 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 		Row("RendererExtHost", "vscode-api", "workspace.openTextDocument", ""),
 	];
 
-	let S2 = Store::Join::S2_From_Surfaces(&Surfaces);
+	let S2 = LibraryStore::Join::S2_From_Surfaces(&Surfaces);
 
 	assert_eq!(S2.Invocations.len(), 3);
 
@@ -237,7 +237,7 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 	assert_eq!(Main.Steps.len(), 2);
 
 	assert!(
-		Store::S2::Sequence::Validate(Path::new(""), Main).is_ok(),
+		LibraryStore::S2::Sequence::Validate(Path::new(""), Main).is_ok(),
 		"the derived sequence validates"
 	);
 
@@ -258,11 +258,11 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 	);
 
 	assert!(
-		Store::S2::Invocation::Validate(Path::new(""), Invocation).is_ok(),
+		LibraryStore::S2::Invocation::Validate(Path::new(""), Invocation).is_ok(),
 		"the derived invocation validates"
 	);
 
-	let Flows = Store::Join::Flows_From_Sequences(&S2.Sequences);
+	let Flows = LibraryStore::Join::Flows_From_Sequences(&S2.Sequences);
 
 	assert_eq!(Flows.len(), 2);
 
@@ -278,7 +278,7 @@ fn S2_From_Surfaces_Groups_Invocations_Into_Plane_Sequences() {
 	assert_eq!(Flow.Region, Main.Region);
 
 	assert!(
-		Store::S2::Flow::Validate(Path::new(""), Flow).is_ok(),
+		LibraryStore::S2::Flow::Validate(Path::new(""), Flow).is_ok(),
 		"the derived flow validates"
 	);
 }
@@ -339,7 +339,7 @@ fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
 		SourceSha256:None,
 	};
 
-	let Rows = Store::Join::Shapes_From_Schemas(&[Interface, Enum]);
+	let Rows = LibraryStore::Join::Shapes_From_Schemas(&[Interface, Enum]);
 
 	assert_eq!(Rows.len(), 2);
 
@@ -351,7 +351,7 @@ fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
 
 	assert_eq!(Shape.Arity, 1);
 
-	assert!(Store::S2::Shape::Validate(Path::new(""), Shape).is_ok());
+	assert!(LibraryStore::S2::Shape::Validate(Path::new(""), Shape).is_ok());
 
 	let Atom = Rows.iter().find(|Each| Each.Name == "EntryKind").unwrap();
 
@@ -362,7 +362,7 @@ fn Shapes_From_Schemas_Maps_Declarations_To_Atoms_And_Shapes() {
 
 #[test]
 fn Service_Boundaries_Join_Only_When_The_Service_Exists() {
-	let Boundary = Store::Boundary::Type {
+	let Boundary = LibraryStore::Boundary::Type {
 		Channels:vec![String::from("statusbar:set")],
 
 		Holes:0,
@@ -374,7 +374,7 @@ fn Service_Boundaries_Join_Only_When_The_Service_Exists() {
 		Service:String::from("Svc/Statusbar"),
 	};
 
-	let Empty = Store::Join::Service_Boundaries(&[Boundary.clone()], &[]);
+	let Empty = LibraryStore::Join::Service_Boundaries(&[Boundary.clone()], &[]);
 
 	assert!(Empty.is_empty());
 
@@ -412,7 +412,7 @@ fn Service_Boundaries_Join_Only_When_The_Service_Exists() {
 		Type:String::new(),
 	};
 
-	let Rows = Store::Join::Service_Boundaries(&[Boundary], &[Service]);
+	let Rows = LibraryStore::Join::Service_Boundaries(&[Boundary], &[Service]);
 
 	assert_eq!(Rows.len(), 1);
 

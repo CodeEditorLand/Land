@@ -1,4 +1,4 @@
-//! # Store::S2::Invocation: one shape invocation as a stored edge
+//! # LibraryStore::S2::Invocation: one shape invocation as a stored edge
 //!
 //! ## Contract
 //!

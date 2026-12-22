@@ -1,4 +1,4 @@
-//! # Store::Selection: the active composition and host
+//! # LibraryStore::Selection: the active composition and host
 //!
 //! ## Contract
 //!
@@ -82,7 +82,7 @@ pub fn Active(Store:&std::path::Path) -> Result<Type, String> {
 
 	Rows.into_iter().find(|Each| Each.ID == "Active").ok_or_else(|| {
 		String::from(
-			"no `Active` selection row: run `store select <store> \
+			"no `Active` selection row: run `Store select <store> \
 			 <composition>`",
 		)
 	})

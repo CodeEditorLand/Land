@@ -1,4 +1,4 @@
-//! # Store::Junction: where a need meets the artefact that answers it
+//! # LibraryStore::Junction: where a need meets the artefact that answers it
 //!
 //! ## Contract
 //!

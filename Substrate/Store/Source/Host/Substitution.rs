@@ -1,4 +1,4 @@
-//! # Store::Host_Substitution: a reversible host swap with its verification
+//! # LibraryStore::Host_Substitution: a reversible host swap with its verification
 //!
 //! ## Contract
 //!

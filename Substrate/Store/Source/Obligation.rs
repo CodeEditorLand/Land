@@ -1,4 +1,4 @@
-//! # Store::Obligation: the improper mechanism a workaround is caused by
+//! # LibraryStore::Obligation: the improper mechanism a workaround is caused by
 //!
 //! ## Contract
 //!

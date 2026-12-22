@@ -1,4 +1,4 @@
-//! # Store::Env: the keys the `.env.Land*` profiles declare, and who reads them
+//! # LibraryStore::Env: the keys the `.env.Land*` profiles declare, and who reads them
 //!
 //! ## Contract
 //!

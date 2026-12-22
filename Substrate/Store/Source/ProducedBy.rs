@@ -1,4 +1,4 @@
-//! # Store::Produced_By: which tool produced an artefact, under which freeze
+//! # LibraryStore::Produced_By: which tool produced an artefact, under which freeze
 //!
 //! ## Contract
 //!

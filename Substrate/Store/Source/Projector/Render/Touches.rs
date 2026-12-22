@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Touches: the `Touches` projection recipe
+//! # LibraryStore::Projector::Render::Touches: the `Touches` projection recipe
 //!
 //! ## Contract
 //!

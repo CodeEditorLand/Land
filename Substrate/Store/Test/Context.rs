@@ -1,4 +1,4 @@
-//! # Store::Test::Context: reducer context and lifecycle dispatch
+//! # LibraryStore::Test::Context: reducer context and lifecycle dispatch
 //!
 //! ## Contract
 //!
@@ -46,7 +46,7 @@
 use std::path::PathBuf;
 
 use Operational::Context;
-use Store::Reducer;
+use LibraryStore::Reducer;
 
 mod Support;
 
@@ -117,7 +117,7 @@ fn run_lifecycle_runs_the_registered_init_reducer() {
 
 	assert_eq!(Ran[0].0, "Key::Collect");
 
-	let Keys = Store::Key::Read(&At).expect("keys");
+	let Keys = LibraryStore::Key::Read(&At).expect("keys");
 
 	assert!(!Keys.is_empty(), "the init reducer ran");
 

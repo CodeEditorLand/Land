@@ -1,4 +1,4 @@
-//! # Store::Test::Concept: organised concepts are self-sealing rows
+//! # LibraryStore::Test::Concept: organised concepts are self-sealing rows
 //!
 //! ## Contract
 //!
@@ -45,7 +45,7 @@
 
 use std::path::PathBuf;
 
-use Store::Concept;
+use LibraryStore::Concept;
 
 mod Support;
 
@@ -134,7 +134,7 @@ fn fold_covers_every_family_and_seal_freezes_the_set() {
 
 	assert_eq!(Seal.Value, Expected);
 
-	Store::Freeze::Write(&At, &[Seal]).expect("write concept freeze");
+	LibraryStore::Freeze::Write(&At, &[Seal]).expect("write concept freeze");
 
 	let _ = std::fs::remove_file(&At);
 }

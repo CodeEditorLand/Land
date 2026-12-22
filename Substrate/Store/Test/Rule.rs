@@ -1,4 +1,4 @@
-//! # Store::Test::Rule: rule and probe validation and row round-trip
+//! # LibraryStore::Test::Rule: rule and probe validation and row round-trip
 //!
 //! ## Contract
 //!
@@ -39,7 +39,7 @@
 
 use std::path::Path;
 
-use Store::{Probe, Rule};
+use LibraryStore::{Probe, Rule};
 
 mod Support;
 

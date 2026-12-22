@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Reducers: the `Reducers` projection recipe
+//! # LibraryStore::Projector::Render::Reducers: the `Reducers` projection recipe
 //!
 //! ## Contract
 //!

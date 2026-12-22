@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_State_Event_Is_Modelled: every Event row matches its source line
+//! # LibraryStore::Check::Run::Every_State_Event_Is_Modelled: every Event row matches its source line
 //!
 //! ## Contract
 //!

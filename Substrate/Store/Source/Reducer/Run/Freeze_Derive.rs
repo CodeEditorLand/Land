@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Freeze_Derive: derive Freeze rows
+//! # LibraryStore::Reducer::Run::Freeze_Derive: derive Freeze rows
 //!
 //! ## Contract
 //!

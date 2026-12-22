@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Position_Derive: derive Position rows and record the reduction
+//! # LibraryStore::Reducer::Run::Position_Derive: derive Position rows and record the reduction
 //!
 //! ## Contract
 //!

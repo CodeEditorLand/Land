@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Machines: the `Machines` projection recipe
+//! # LibraryStore::Projector::Render::Machines: the `Machines` projection recipe
 //!
 //! ## Contract
 //!

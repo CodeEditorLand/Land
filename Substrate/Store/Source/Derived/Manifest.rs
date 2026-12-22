@@ -1,4 +1,4 @@
-//! # Store::Eval::Manifest: evaluate a Manifest key with provenance
+//! # LibraryStore::Eval::Manifest: evaluate a Manifest key with provenance
 //!
 //! ## Contract
 //!

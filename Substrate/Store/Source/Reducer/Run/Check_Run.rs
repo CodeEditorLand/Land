@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Check_Run: run the checks and record the diagnostic digest
+//! # LibraryStore::Reducer::Run::Check_Run: run the checks and record the diagnostic digest
 //!
 //! ## Contract
 //!

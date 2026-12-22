@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Column_Derive: derive Column rows
+//! # LibraryStore::Reducer::Run::Column_Derive: derive Column rows
 //!
 //! ## Contract
 //!

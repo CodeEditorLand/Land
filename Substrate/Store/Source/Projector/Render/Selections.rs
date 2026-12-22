@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Selections: the `Selections` projection recipe
+//! # LibraryStore::Projector::Render::Selections: the `Selections` projection recipe
 //!
 //! ## Contract
 //!

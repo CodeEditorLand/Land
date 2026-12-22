@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Env_Key_Is_Read: every declared env key has a reader
+//! # LibraryStore::Check::Run::Every_Env_Key_Is_Read: every declared env key has a reader
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Transition::Derive: candidate transitions from state families and
+//! # LibraryStore::Transition::Derive: candidate transitions from state families and
 //! events
 //!
 //! ## Contract

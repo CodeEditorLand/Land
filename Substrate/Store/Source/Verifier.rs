@@ -1,4 +1,4 @@
-//! # Store::Verifier: the artefact gate, shared by the binary and the Console
+//! # LibraryStore::Verifier: the artefact gate, shared by the binary and the Console
 //!
 //! ## Contract
 //!
@@ -11,7 +11,7 @@
 //!
 //! ## Limits
 //!
-//! - One check shared by `store verify` and the Console's `verify`.
+//! - One check shared by `Store verify` and the Console's `verify`.
 //! - No duplicate verification in `Bin.rs`.
 
 use std::path::Path;

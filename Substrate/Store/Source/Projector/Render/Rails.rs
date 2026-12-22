@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Rails: the `Rails` projection recipe
+//! # LibraryStore::Projector::Render::Rails: the `Rails` projection recipe
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Eval::Flag: evaluate a Flag key
+//! # LibraryStore::Eval::Flag: evaluate a Flag key
 //!
 //! ## Contract
 //!

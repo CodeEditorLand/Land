@@ -1,4 +1,4 @@
-//! # Store::S2: the S2 address families and their queries
+//! # LibraryStore::S2: the S2 address families and their queries
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::S2::Gate: the closure checks over the S2 rows
+//! # LibraryStore::S2::Gate: the closure checks over the S2 rows
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Connection_Derive: derive Connection rows
+//! # LibraryStore::Reducer::Run::Connection_Derive: derive Connection rows
 //!
 //! ## Contract
 //!

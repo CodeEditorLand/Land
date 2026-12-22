@@ -1,4 +1,4 @@
-//! # Store::Discard: typed null acknowledgements and the silent-null scan
+//! # LibraryStore::Discard: typed null acknowledgements and the silent-null scan
 //!
 //! ## Contract
 //!

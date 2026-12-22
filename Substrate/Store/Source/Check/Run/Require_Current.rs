@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Require_Current: the Require table equals a fresh derivation
+//! # LibraryStore::Check::Run::Require_Current: the Require table equals a fresh derivation
 //!
 //! ## Contract
 //!

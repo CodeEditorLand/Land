@@ -1,4 +1,4 @@
-//! # Store::Eval::Reducer: evaluate a Reducer key
+//! # LibraryStore::Eval::Reducer: evaluate a Reducer key
 //!
 //! ## Contract
 //!

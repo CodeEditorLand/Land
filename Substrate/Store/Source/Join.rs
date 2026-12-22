@@ -1,4 +1,4 @@
-//! # Store::Join: N2 joins that turn typed rows into surface rows
+//! # LibraryStore::Join: N2 joins that turn typed rows into surface rows
 //!
 //! ## Contract
 //!

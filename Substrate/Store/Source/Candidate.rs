@@ -1,4 +1,4 @@
-//! # Store::Candidate: a proposal awaiting admission
+//! # LibraryStore::Candidate: a proposal awaiting admission
 //!
 //! ## Contract
 //!

@@ -100,7 +100,7 @@ resolver = "3"
 # =============================================================================
 
 # --- Workspace elements ------------------------------------------------------
-Air = { path = "Element/Air" }
+Air = { package = "Air", path = "Element/Air" }
 Cache = { path = "Element/Cache" }
 Common = { path = "Element/Common" }
 Compile = { path = "Element/Water/Compile" }
@@ -112,27 +112,27 @@ Environment = { path = "Element/Water/Environment" }
 Events = { path = "Element/Water/Events" }
 Flow = { path = "Element/Water/Flow" }
 Grammar = { path = "Element/Maintain/Grammar" }
-Grove = { path = "Element/Grove" }
+Grove = { package = "Grove", path = "Element/Grove" }
 Harness = { path = "Element/Water/Harness" }
 Intake = { path = "Element/Maintain/Intake" }
 Lower = { path = "Element/Mountain/Lower" }
-Maintain = { path = "Element/Maintain" }
+Maintain = { package = "Maintain", path = "Element/Maintain" }
 Map = { path = "Element/Water/Map" }
 Mist = { path = "Element/Mist" }
-Mountain = { path = "Element/Mountain" }
+Mountain = { package = "Mountain", path = "Element/Mountain" }
 Node = { path = "Element/Water/Node" }
 Parity = { path = "Element/Water/Parity" }
 Policy = { path = "Element/Water/Policy" }
-Rest = { path = "Element/Rest" }
+Rest = { package = "Rest", path = "Element/Rest" }
 Reverse = { path = "Element/Water/Reverse" }
 Schema = { path = "Element/Water/Schema" }
 Script = { path = "Element/Water/Script" }
 Shock = { path = "Element/Water/Shock" }
-SideCar = { path = "Element/SideCar" }
+SideCar = { package = "SideCar", path = "Element/SideCar" }
 Surface = { path = "Element/Water/Surface" }
 Typecheck = { path = "Element/Water/Typecheck" }
 Vine = { path = "Element/Vine" }
-Water = { path = "Element/Water" }
+Water = { package = "Water", path = "Element/Water" }
 
 # --- Shared crates -----------------------------------------------------------
 Composite = { path = "Substrate/Composite" }
@@ -155,7 +155,7 @@ Pulse = { path = "Substrate/Pulse" }
 Rail = { path = "Substrate/Rail" }
 Reactive = { path = "Substrate/Reactive" }
 Spatial = { path = "Substrate/Spatial" }
-Store = { path = "Substrate/Store" }
+Store = { package = "Store", path = "Substrate/Store" }
 Syntactic = { path = "Substrate/Syntactic" }
 Tabular = { path = "Substrate/Tabular" }
 

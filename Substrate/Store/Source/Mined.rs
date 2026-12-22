@@ -1,4 +1,4 @@
-//! # Store::Mined: an unclaimed AST motif the scan counted
+//! # LibraryStore::Mined: an unclaimed AST motif the scan counted
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Test::Export: the export procedure's port row, lifecycle and step family
+//! # LibraryStore::Test::Export: the export procedure's port row, lifecycle and step family
 //!
 //! ## Contract
 //!
@@ -53,8 +53,8 @@ mod Support;
 use Support::Fixture;
 
 /// One valid step row.
-fn Step() -> Store::Step::Type {
-	Store::Step::Type {
+fn Step() -> LibraryStore::Step::Type {
+	LibraryStore::Step::Type {
 		Command:String::from("store export"),
 
 		Digest:String::from("abc123"),
@@ -77,7 +77,7 @@ fn Step() -> Store::Step::Type {
 
 #[test]
 fn the_export_port_declares_its_hooks_and_chains_its_lifecycle() {
-	let Port = Store::Port::Defaults()
+	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
@@ -100,7 +100,7 @@ fn the_export_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 	assert_eq!(Port.Lifecycle, "Procedure/Export");
 
-	let Machine = Store::Port::Lifecycle(&Port);
+	let Machine = LibraryStore::Port::Lifecycle(&Port);
 
 	assert!(!Machine.is_empty(), "the port derives a lifecycle machine");
 
@@ -147,7 +147,7 @@ fn the_export_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 #[test]
 fn the_assembly_port_is_unchanged() {
-	let Port = Store::Port::Defaults()
+	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Assembly")
 		.expect("the assembly port is still declared");
@@ -177,9 +177,9 @@ fn an_export_step_round_trips_through_a_scratch_store() {
 
 	let Row = Step();
 
-	Store::Step::Write(&Store, &[Row.clone()]).expect("writes the step");
+	LibraryStore::Step::Write(&Store, &[Row.clone()]).expect("writes the step");
 
-	let Rows = Store::Step::Read(&Store).expect("reads the steps");
+	let Rows = LibraryStore::Step::Read(&Store).expect("reads the steps");
 
 	assert_eq!(Rows, vec![Row]);
 }
@@ -190,24 +190,24 @@ fn an_export_step_refuses_an_empty_id_or_profile() {
 
 	let Store = Fixture.Store();
 
-	let No_Id = Store::Step::Type { ID:String::new(), ..Step() };
+	let No_Id = LibraryStore::Step::Type { ID:String::new(), ..Step() };
 
 	assert!(
-		Store::Step::Write(&Store, &[No_Id]).is_err(),
+		LibraryStore::Step::Write(&Store, &[No_Id]).is_err(),
 		"an empty id is refused at write"
 	);
 
-	let No_Profile = Store::Step::Type { Profile:String::new(), ..Step() };
+	let No_Profile = LibraryStore::Step::Type { Profile:String::new(), ..Step() };
 
 	assert!(
-		Store::Step::Write(&Store, &[No_Profile]).is_err(),
+		LibraryStore::Step::Write(&Store, &[No_Profile]).is_err(),
 		"an empty profile is refused at write"
 	);
 
-	let No_Procedure = Store::Step::Type { Procedure:String::new(), ..Step() };
+	let No_Procedure = LibraryStore::Step::Type { Procedure:String::new(), ..Step() };
 
 	assert!(
-		Store::Step::Write(&Store, &[No_Procedure]).is_err(),
+		LibraryStore::Step::Write(&Store, &[No_Procedure]).is_err(),
 		"an empty procedure is refused at write"
 	);
 }
@@ -218,19 +218,19 @@ fn an_export_step_refuses_an_unknown_outcome_by_name() {
 
 	let Store = Fixture.Store();
 
-	let Unknown = Store::Step::Type { Outcome:String::from("Bogus"), ..Step() };
+	let Unknown = LibraryStore::Step::Type { Outcome:String::from("Bogus"), ..Step() };
 
-	let Fault = Store::Step::Write(&Store, &[Unknown]).unwrap_err();
+	let Fault = LibraryStore::Step::Write(&Store, &[Unknown]).unwrap_err();
 
 	assert!(
 		Fault.contains("Bogus"),
 		"the refusal must name the outcome, got: {Fault}"
 	);
 
-	let Empty = Store::Step::Type { Outcome:String::new(), ..Step() };
+	let Empty = LibraryStore::Step::Type { Outcome:String::new(), ..Step() };
 
 	assert!(
-		Store::Step::Write(&Store, &[Empty]).is_err(),
+		LibraryStore::Step::Write(&Store, &[Empty]).is_err(),
 		"an empty outcome is refused at write"
 	);
 }
@@ -241,14 +241,14 @@ fn export_consistent_passes_on_a_scratch_store() {
 
 	let Store = Fixture.Store();
 
-	Store::Step::Write(&Store, &[Step()]).expect("writes the step");
+	LibraryStore::Step::Write(&Store, &[Step()]).expect("writes the step");
 
 	let Problems =
-		Store::Step::Consistent(&Store).expect("runs the consistent check");
+		LibraryStore::Step::Consistent(&Store).expect("runs the consistent check");
 
 	assert!(Problems.is_empty(), "a valid step has no problems: {Problems:?}");
 
-	let Descriptor = Store::Family::All()
+	let Descriptor = LibraryStore::Family::All()
 		.into_iter()
 		.find(|Each| Each.Name == "Step")
 		.expect("the step family is registered");
@@ -258,12 +258,12 @@ fn export_consistent_passes_on_a_scratch_store() {
 
 #[test]
 fn plan_derives_one_pending_step_per_export_hook_in_order() {
-	let Port = Store::Port::Defaults()
+	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
-	let Steps = Store::Procedure::Plan(&Port, "debug-mountain", "input-abc")
+	let Steps = LibraryStore::Procedure::Plan(&Port, "debug-mountain", "input-abc")
 		.expect("plans the export steps");
 
 	assert_eq!(
@@ -311,47 +311,47 @@ fn plan_derives_one_pending_step_per_export_hook_in_order() {
 
 #[test]
 fn plan_digest_is_deterministic_and_profile_sensitive() {
-	let Port = Store::Port::Defaults()
+	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
-	let First = Store::Procedure::Plan(&Port, "debug-mountain", "input-abc")
+	let First = LibraryStore::Procedure::Plan(&Port, "debug-mountain", "input-abc")
 		.expect("plans the export steps");
 
-	let Again = Store::Procedure::Plan(&Port, "debug-mountain", "input-abc")
+	let Again = LibraryStore::Procedure::Plan(&Port, "debug-mountain", "input-abc")
 		.expect("plans the same steps again");
 
-	let Other = Store::Procedure::Plan(&Port, "web-browser", "input-abc")
+	let Other = LibraryStore::Procedure::Plan(&Port, "web-browser", "input-abc")
 		.expect("plans another profile");
 
 	assert_eq!(
-		Store::Procedure::Plan_Digest(&First),
-		Store::Procedure::Plan_Digest(&Again),
+		LibraryStore::Procedure::Plan_Digest(&First),
+		LibraryStore::Procedure::Plan_Digest(&Again),
 		"the same plan has the same digest"
 	);
 
 	assert_ne!(
-		Store::Procedure::Plan_Digest(&First),
-		Store::Procedure::Plan_Digest(&Other),
+		LibraryStore::Procedure::Plan_Digest(&First),
+		LibraryStore::Procedure::Plan_Digest(&Other),
 		"a different profile has a different plan digest"
 	);
 
-	assert_eq!(Store::Procedure::Plan_Digest(&First).len(), 64);
+	assert_eq!(LibraryStore::Procedure::Plan_Digest(&First).len(), 64);
 }
 
 #[test]
 fn plan_refuses_an_empty_profile_and_a_retire_only_port() {
-	let Port = Store::Port::Defaults()
+	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
-	let Fault = Store::Procedure::Plan(&Port, "", "input-abc").unwrap_err();
+	let Fault = LibraryStore::Procedure::Plan(&Port, "", "input-abc").unwrap_err();
 
 	assert_eq!(Fault, "a procedure plan needs a profile");
 
-	let Retire_Only = Store::Port::Type {
+	let Retire_Only = LibraryStore::Port::Type {
 		Hooks:vec![String::from("retire")],
 
 		ID:String::from("Procedure/Retire"),
@@ -360,7 +360,7 @@ fn plan_refuses_an_empty_profile_and_a_retire_only_port() {
 	};
 
 	let Fault =
-		Store::Procedure::Plan(&Retire_Only, "debug-mountain", "input-abc")
+		LibraryStore::Procedure::Plan(&Retire_Only, "debug-mountain", "input-abc")
 			.unwrap_err();
 
 	assert_eq!(Fault, "port `Procedure/Retire` declares no steps");
@@ -372,17 +372,17 @@ fn export_write_accepts_planned_rows_in_a_scratch_store() {
 
 	let Store = Fixture.Store();
 
-	let Port = Store::Port::Defaults()
+	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
-	let Steps = Store::Procedure::Plan(&Port, "debug-mountain", "input-abc")
+	let Steps = LibraryStore::Procedure::Plan(&Port, "debug-mountain", "input-abc")
 		.expect("plans the export steps");
 
-	Store::Step::Write(&Store, &Steps).expect("writes the planned steps");
+	LibraryStore::Step::Write(&Store, &Steps).expect("writes the planned steps");
 
-	let Rows = Store::Step::Read(&Store).expect("reads the planned steps");
+	let Rows = LibraryStore::Step::Read(&Store).expect("reads the planned steps");
 
 	assert_eq!(Rows.len(), Steps.len());
 
@@ -396,13 +396,13 @@ fn export_write_accepts_planned_rows_in_a_scratch_store() {
 }
 
 /// The planned steps for `Procedure/Export`.
-fn Planned() -> Vec<Store::Step::Type> {
-	let Port = Store::Port::Defaults()
+fn Planned() -> Vec<LibraryStore::Step::Type> {
+	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
 
-	Store::Procedure::Plan(&Port, "debug-mountain", "input-abc")
+	LibraryStore::Procedure::Plan(&Port, "debug-mountain", "input-abc")
 		.expect("plans the export steps")
 }
 
@@ -410,7 +410,7 @@ fn Planned() -> Vec<Store::Step::Type> {
 fn advance_moves_pending_to_ran_and_records_its_evidence() {
 	let Steps = Planned();
 
-	let Updated = Store::Procedure::Advance(
+	let Updated = LibraryStore::Procedure::Advance(
 		&Steps,
 		"derive",
 		"Ran",
@@ -456,12 +456,12 @@ fn advance_moves_pending_to_ran_and_records_its_evidence() {
 fn advance_moves_ran_to_settled() {
 	let Steps = Planned();
 
-	let Ran = Store::Procedure::Advance(
+	let Ran = LibraryStore::Procedure::Advance(
 		&Steps, "settle", "Ran", "digest-1", "cmd", "gate", "r1",
 	)
 	.expect("moves settle to Ran");
 
-	let Settled = Store::Procedure::Advance(
+	let Settled = LibraryStore::Procedure::Advance(
 		&Ran, "settle", "Settled", "digest-2", "cmd2", "gate2", "r2",
 	)
 	.expect("moves settle to Settled");
@@ -482,7 +482,7 @@ fn advance_moves_ran_to_settled() {
 fn advance_refuses_an_unknown_hook_by_name() {
 	let Steps = Planned();
 
-	let Fault = Store::Procedure::Advance(
+	let Fault = LibraryStore::Procedure::Advance(
 		&Steps, "bogus", "Ran", "digest-1", "cmd", "gate", "r1",
 	)
 	.unwrap_err();
@@ -497,7 +497,7 @@ fn advance_refuses_an_unknown_hook_by_name() {
 fn advance_refuses_an_invalid_outcome_by_name() {
 	let Steps = Planned();
 
-	let Fault = Store::Procedure::Advance(
+	let Fault = LibraryStore::Procedure::Advance(
 		&Steps, "derive", "Bogus", "digest-1", "cmd", "gate", "r1",
 	)
 	.unwrap_err();
@@ -512,12 +512,12 @@ fn advance_refuses_an_invalid_outcome_by_name() {
 fn advance_refuses_a_step_that_is_not_pending() {
 	let Steps = Planned();
 
-	let Ran = Store::Procedure::Advance(
+	let Ran = LibraryStore::Procedure::Advance(
 		&Steps, "derive", "Ran", "digest-1", "cmd", "gate", "r1",
 	)
 	.expect("moves derive to Ran");
 
-	let Fault = Store::Procedure::Advance(
+	let Fault = LibraryStore::Procedure::Advance(
 		&Ran, "derive", "Ran", "digest-2", "cmd2", "gate2", "r2",
 	)
 	.unwrap_err();
@@ -527,7 +527,7 @@ fn advance_refuses_a_step_that_is_not_pending() {
 		"the refusal must name the step and outcomes, got: {Fault}"
 	);
 
-	let Pending_Settled = Store::Procedure::Advance(
+	let Pending_Settled = LibraryStore::Procedure::Advance(
 		&Steps, "compile", "Settled", "digest-1", "cmd", "gate", "r1",
 	)
 	.unwrap_err();
@@ -544,7 +544,7 @@ fn advance_refuses_a_step_that_is_not_pending() {
 fn advance_refuses_an_empty_digest_on_ran_or_settled() {
 	let Steps = Planned();
 
-	let Fault = Store::Procedure::Advance(
+	let Fault = LibraryStore::Procedure::Advance(
 		&Steps, "derive", "Ran", "", "cmd", "gate", "r1",
 	)
 	.unwrap_err();
@@ -555,12 +555,12 @@ fn advance_refuses_an_empty_digest_on_ran_or_settled() {
 		"the refusal must name the step and the digest, got: {Fault}"
 	);
 
-	let Ran = Store::Procedure::Advance(
+	let Ran = LibraryStore::Procedure::Advance(
 		&Steps, "derive", "Ran", "digest-1", "cmd", "gate", "r1",
 	)
 	.expect("moves derive to Ran");
 
-	let Fault = Store::Procedure::Advance(
+	let Fault = LibraryStore::Procedure::Advance(
 		&Ran, "derive", "Settled", "", "cmd", "gate", "r2",
 	)
 	.unwrap_err();
@@ -576,7 +576,7 @@ fn advance_refuses_an_empty_digest_on_ran_or_settled() {
 fn advance_accepts_refused_from_pending_without_a_digest() {
 	let Steps = Planned();
 
-	let Refused = Store::Procedure::Advance(
+	let Refused = LibraryStore::Procedure::Advance(
 		&Steps, "compile", "Refused", "", "cmd", "gate", "r1",
 	)
 	.expect("a refused step needs no digest");
@@ -591,7 +591,7 @@ fn advance_accepts_refused_from_pending_without_a_digest() {
 
 #[test]
 fn handlers_equal_the_non_retire_hooks_of_the_export_port_in_order() {
-	let Port = Store::Port::Defaults()
+	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is declared");
@@ -604,18 +604,18 @@ fn handlers_equal_the_non_retire_hooks_of_the_export_port_in_order() {
 		.collect();
 
 	assert_eq!(
-		Store::Procedure::Export_Handlers,
+		LibraryStore::Procedure::Export_Handlers,
 		Expected.as_slice(),
 		"Handlers is the non-retire hooks of Procedure/Export in port order"
 	);
 }
 
 /// The planned steps advanced through `Ran` to `Settled`, one hook at a time.
-fn Settled() -> Vec<Store::Step::Type> {
+fn Settled() -> Vec<LibraryStore::Step::Type> {
 	let mut Steps = Planned();
 
-	for Hook in Store::Procedure::Export_Handlers {
-		let Ran = Store::Procedure::Advance(
+	for Hook in LibraryStore::Procedure::Export_Handlers {
+		let Ran = LibraryStore::Procedure::Advance(
 			&Steps,
 			Hook,
 			"Ran",
@@ -626,7 +626,7 @@ fn Settled() -> Vec<Store::Step::Type> {
 		)
 		.expect("advances the step to Ran");
 
-		Steps = Store::Procedure::Advance(
+		Steps = LibraryStore::Procedure::Advance(
 			&Ran,
 			Hook,
 			"Settled",
@@ -653,7 +653,7 @@ fn receipt_derives_from_all_eight_settled_steps() {
 	);
 
 	let Receipt =
-		Store::Procedure::Receipt(&Steps).expect("derives the receipt");
+		LibraryStore::Procedure::Receipt(&Steps).expect("derives the receipt");
 
 	assert_eq!(Receipt.Element, "Maintain");
 
@@ -661,7 +661,7 @@ fn receipt_derives_from_all_eight_settled_steps() {
 
 	assert_eq!(Receipt.Revision, "input-abc");
 
-	assert_eq!(Receipt.Output, Store::Procedure::Plan_Digest(&Steps));
+	assert_eq!(Receipt.Output, LibraryStore::Procedure::Plan_Digest(&Steps));
 
 	assert_eq!(Receipt.Gate, "Every_Settled_Step_Has_A_Receipt");
 
@@ -674,7 +674,7 @@ fn receipt_derives_from_all_eight_settled_steps() {
 
 #[test]
 fn receipt_refuses_an_empty_plan() {
-	let Fault = Store::Procedure::Receipt(&[]).unwrap_err();
+	let Fault = LibraryStore::Procedure::Receipt(&[]).unwrap_err();
 
 	assert_eq!(Fault, "a procedure receipt needs steps");
 }
@@ -683,7 +683,7 @@ fn receipt_refuses_an_empty_plan() {
 fn receipt_refuses_a_pending_or_ran_step_by_name() {
 	let Pending = Planned();
 
-	let Fault = Store::Procedure::Receipt(&Pending).unwrap_err();
+	let Fault = LibraryStore::Procedure::Receipt(&Pending).unwrap_err();
 
 	assert_eq!(
 		Fault,
@@ -691,12 +691,12 @@ fn receipt_refuses_a_pending_or_ran_step_by_name() {
 		 a receipt"
 	);
 
-	let Ran = Store::Procedure::Advance(
+	let Ran = LibraryStore::Procedure::Advance(
 		&Pending, "derive", "Ran", "digest-1", "cmd", "gate", "r1",
 	)
 	.expect("moves derive to Ran");
 
-	let Fault = Store::Procedure::Receipt(&Ran).unwrap_err();
+	let Fault = LibraryStore::Procedure::Receipt(&Ran).unwrap_err();
 
 	assert_eq!(
 		Fault,
@@ -704,18 +704,18 @@ fn receipt_refuses_a_pending_or_ran_step_by_name() {
 		 a receipt"
 	);
 
-	let Ran_Only:Vec<Store::Step::Type> = Settled()
+	let Ran_Only:Vec<LibraryStore::Step::Type> = Settled()
 		.into_iter()
 		.map(|Each| {
 			if Each.ID == "Procedure/Export/derive" {
-				Store::Step::Type { Outcome:String::from("Ran"), ..Each }
+				LibraryStore::Step::Type { Outcome:String::from("Ran"), ..Each }
 			} else {
 				Each
 			}
 		})
 		.collect();
 
-	let Fault = Store::Procedure::Receipt(&Ran_Only).unwrap_err();
+	let Fault = LibraryStore::Procedure::Receipt(&Ran_Only).unwrap_err();
 
 	assert_eq!(
 		Fault,
@@ -730,23 +730,23 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 
 	let Store = Fixture.Store();
 
-	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+	LibraryStore::Capability::Write(&Store, &LibraryStore::Capability::Defaults())
 		.expect("writes capabilities");
 
-	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+	LibraryStore::Composition::Write(&Store, &LibraryStore::Composition::Defaults())
 		.expect("writes compositions");
 
-	Store::Route::Write(&Store, &Store::Route::Defaults())
+	LibraryStore::Route::Write(&Store, &LibraryStore::Route::Defaults())
 		.expect("writes routes");
 
-	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+	LibraryStore::Selection::Write(&Store, &LibraryStore::Selection::Defaults())
 		.expect("writes selections");
 
-	Store::Step::Write(&Store, &Planned()).expect("writes the pending plan");
+	LibraryStore::Step::Write(&Store, &Planned()).expect("writes the pending plan");
 
-	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| Each.Check == "Every_Settled_Step_Has_A_Receipt")
 		.collect();
@@ -758,13 +758,13 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 
 	let Steps = Settled();
 
-	Store::Step::Write(&Store, &Steps).expect("writes the settled steps");
+	LibraryStore::Step::Write(&Store, &Steps).expect("writes the settled steps");
 
-	let Rows = Store::Step::Read(&Store).expect("reads the settled steps");
+	let Rows = LibraryStore::Step::Read(&Store).expect("reads the settled steps");
 
-	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| Each.Check == "Every_Settled_Step_Has_A_Receipt")
 		.collect();
@@ -776,7 +776,7 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 	);
 
 	let Prefix:String =
-		Store::Procedure::Plan_Digest(&Rows).chars().take(12).collect();
+		LibraryStore::Procedure::Plan_Digest(&Rows).chars().take(12).collect();
 
 	assert!(
 		Bad[0].Message.contains(&Prefix),
@@ -785,13 +785,13 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 	);
 
 	let Receipt =
-		Store::Procedure::Receipt(&Rows).expect("derives the receipt");
+		LibraryStore::Procedure::Receipt(&Rows).expect("derives the receipt");
 
-	Store::Receipt::Write(&Store, &[Receipt]).expect("writes the receipt");
+	LibraryStore::Receipt::Write(&Store, &[Receipt]).expect("writes the receipt");
 
-	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| Each.Check == "Every_Settled_Step_Has_A_Receipt")
 		.collect();
@@ -803,11 +803,11 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 }
 
 /// The planned steps advanced through `Ran` only, one hook at a time.
-fn Ran() -> Vec<Store::Step::Type> {
+fn Ran() -> Vec<LibraryStore::Step::Type> {
 	let mut Steps = Planned();
 
-	for Hook in Store::Procedure::Export_Handlers {
-		Steps = Store::Procedure::Advance(
+	for Hook in LibraryStore::Procedure::Export_Handlers {
+		Steps = LibraryStore::Procedure::Advance(
 			&Steps,
 			Hook,
 			"Ran",
@@ -833,7 +833,7 @@ fn settle_moves_all_eight_ran_steps_to_settled_with_the_receipt_id() {
 		"every step is Ran before settling"
 	);
 
-	let Settled = Store::Procedure::Settle(&Steps, "debug-mountain-abc")
+	let Settled = LibraryStore::Procedure::Settle(&Steps, "debug-mountain-abc")
 		.expect("settles the ran plan");
 
 	assert_eq!(Settled.len(), Steps.len(), "the plan keeps its steps");
@@ -871,11 +871,11 @@ fn settle_moves_all_eight_ran_steps_to_settled_with_the_receipt_id() {
 	}
 
 	let Receipt =
-		Store::Procedure::Receipt(&Settled).expect("derives the receipt");
+		LibraryStore::Procedure::Receipt(&Settled).expect("derives the receipt");
 
 	assert_eq!(
 		Receipt.Output,
-		Store::Procedure::Plan_Digest(&Settled),
+		LibraryStore::Procedure::Plan_Digest(&Settled),
 		"the receipt output is the settled plan digest"
 	);
 }
@@ -883,7 +883,7 @@ fn settle_moves_all_eight_ran_steps_to_settled_with_the_receipt_id() {
 #[test]
 fn settle_refuses_an_empty_plan() {
 	let Fault =
-		Store::Procedure::Settle(&[], "debug-mountain-abc").unwrap_err();
+		LibraryStore::Procedure::Settle(&[], "debug-mountain-abc").unwrap_err();
 
 	assert_eq!(Fault, "a procedure plan needs steps");
 }
@@ -893,7 +893,7 @@ fn settle_refuses_a_pending_step_by_name() {
 	let Steps = Planned();
 
 	let Fault =
-		Store::Procedure::Settle(&Steps, "debug-mountain-abc").unwrap_err();
+		LibraryStore::Procedure::Settle(&Steps, "debug-mountain-abc").unwrap_err();
 
 	assert_eq!(
 		Fault,
@@ -903,11 +903,11 @@ fn settle_refuses_a_pending_step_by_name() {
 
 #[test]
 fn settle_refuses_a_refused_step_by_name() {
-	let Refused:Vec<Store::Step::Type> = Ran()
+	let Refused:Vec<LibraryStore::Step::Type> = Ran()
 		.into_iter()
 		.map(|Each| {
 			if Each.ID == "Procedure/Export/compile" {
-				Store::Step::Type { Outcome:String::from("Refused"), ..Each }
+				LibraryStore::Step::Type { Outcome:String::from("Refused"), ..Each }
 			} else {
 				Each
 			}
@@ -915,7 +915,7 @@ fn settle_refuses_a_refused_step_by_name() {
 		.collect();
 
 	let Fault =
-		Store::Procedure::Settle(&Refused, "debug-mountain-abc").unwrap_err();
+		LibraryStore::Procedure::Settle(&Refused, "debug-mountain-abc").unwrap_err();
 
 	assert!(
 		Fault.contains("Procedure/Export/compile") && Fault.contains("Refused"),
@@ -927,7 +927,7 @@ fn settle_refuses_a_refused_step_by_name() {
 fn settle_refuses_an_empty_receipt_id() {
 	let Steps = Ran();
 
-	let Fault = Store::Procedure::Settle(&Steps, "").unwrap_err();
+	let Fault = LibraryStore::Procedure::Settle(&Steps, "").unwrap_err();
 
 	assert_eq!(Fault, "a settled step needs a receipt id");
 }
@@ -939,7 +939,7 @@ fn settle_refuses_a_step_id_without_the_export_prefix() {
 	Steps[0].ID = String::from("derive");
 
 	let Fault =
-		Store::Procedure::Settle(&Steps, "debug-mountain-abc").unwrap_err();
+		LibraryStore::Procedure::Settle(&Steps, "debug-mountain-abc").unwrap_err();
 
 	assert!(
 		Fault.contains("derive") && Fault.contains("has no hook id"),

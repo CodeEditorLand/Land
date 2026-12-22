@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Family_Has_A_Digest: every non-empty family records its table digest
+//! # LibraryStore::Check::Run::Every_Family_Has_A_Digest: every non-empty family records its table digest
 //!
 //! ## Contract
 //!

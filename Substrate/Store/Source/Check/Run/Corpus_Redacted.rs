@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Corpus_Redacted: recorded turns carry no personal path
+//! # LibraryStore::Check::Run::Corpus_Redacted: recorded turns carry no personal path
 //!
 //! ## Contract
 //!

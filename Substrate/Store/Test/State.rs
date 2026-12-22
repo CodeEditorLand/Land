@@ -1,4 +1,4 @@
-//! # Store::Test::State: state validation, round-trip, apply and replay
+//! # LibraryStore::Test::State: state validation, round-trip, apply and replay
 //!
 //! ## Contract
 //!
@@ -42,7 +42,7 @@
 
 use std::path::Path;
 
-use Store::State;
+use LibraryStore::State;
 
 mod Support;
 

@@ -14,7 +14,7 @@
 //!
 //! Because: argument parsing and dispatch stay beside the verbs they name.
 //!
-//! Crate root: `store` declares the binary entry point only.
+//! Crate root: `Store` declares the binary entry point only.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -35,6 +35,6 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Store::CLI;
+use LibraryStore::CLI;
 
 Hosted::CLI_Main!(CLI);

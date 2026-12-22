@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Reducer_Is_Isolated: the reducer dispatch touches the store only
+//! # LibraryStore::Check::Run::Every_Reducer_Is_Isolated: the reducer dispatch touches the store only
 //!
 //! ## Contract
 //!

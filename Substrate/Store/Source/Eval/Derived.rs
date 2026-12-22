@@ -1,4 +1,4 @@
-//! # Store::Eval::Derived: evaluate a derived key through `Derived::Eval`
+//! # LibraryStore::Eval::Derived: evaluate a derived key through `Derived::Eval`
 //!
 //! ## Contract
 //!

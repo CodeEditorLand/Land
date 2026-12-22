@@ -1,4 +1,4 @@
-//! # Store::Keybinding: registered keybinding rules
+//! # LibraryStore::Keybinding: registered keybinding rules
 //!
 //! ## Contract
 //!

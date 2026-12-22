@@ -1,4 +1,4 @@
-//! # Store::Policy: the dependency policy the repository authors
+//! # LibraryStore::Policy: the dependency policy the repository authors
 //!
 //! ## Contract
 //!

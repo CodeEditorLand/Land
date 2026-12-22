@@ -1,4 +1,4 @@
-//! # Store::Procedure: the pure machinery every operating procedure shares
+//! # LibraryStore::Procedure: the pure machinery every operating procedure shares
 //!
 //! ## Contract
 //!

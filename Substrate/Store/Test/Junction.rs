@@ -1,4 +1,4 @@
-//! # Store::Test::Junction: a need meets the artefact that answers it
+//! # LibraryStore::Test::Junction: a need meets the artefact that answers it
 //!
 //! ## Contract
 //!
@@ -7,7 +7,7 @@
 //!   and changed bytes or a mismatched variant to `Stale` with a named reason.
 //! - A non-empty `Variant` constraint MUST NOT be silently loosened; an empty
 //!   variant MUST accept any published variant.
-//! - `Junction::All` and `Store::Poll::Fn` MUST agree on need satisfaction,
+//! - `Junction::All` and `LibraryStore::Poll::Fn` MUST agree on need satisfaction,
 //!   with `Ready` false when any need waits.
 //! - `Junction::Close(<Store>, <Need>, <Producer>)` MUST call the producer only
 //!   for a waiting junction and MUST refuse a producer that leaves it waiting
@@ -40,7 +40,7 @@
 
 use std::{cell::Cell, path::Path};
 
-use Store::Junction::{self, Producer, State};
+use LibraryStore::Junction::{self, Producer, State};
 
 mod Support;
 
@@ -53,8 +53,8 @@ fn Need(
 	Kind:&'static str,
 
 	Variant:&'static str,
-) -> Store::Poll::Need<'static> {
-	Store::Poll::Need { From, Kind, Variant }
+) -> LibraryStore::Poll::Need<'static> {
+	LibraryStore::Poll::Need { From, Kind, Variant }
 }
 
 impl Fixture {
@@ -80,13 +80,13 @@ impl Producer for Realize {
 	fn Produce(
 		&self,
 
-		_Need:Store::Poll::Need<'_>,
+		_Need:LibraryStore::Poll::Need<'_>,
 
 		Store:&Path,
 	) -> Result<(), String> {
 		self.Calls.set(self.Calls.get() + 1);
 
-		Store::Publish::Fn(Store, "Rest", "Tree", &self.Tree, "Server")
+		LibraryStore::Publish::Fn(Store, "Rest", "Tree", &self.Tree, "Server")
 			.map(|_| ())
 	}
 }
@@ -104,7 +104,7 @@ impl Producer for Silent {
 	fn Produce(
 		&self,
 
-		_Need:Store::Poll::Need<'_>,
+		_Need:LibraryStore::Poll::Need<'_>,
 
 		_Store:&Path,
 	) -> Result<(), String> {
@@ -118,7 +118,7 @@ impl Producer for Silent {
 fn a_published_artefact_closes_its_junction() {
 	let Fixture = Fixture::New("closed");
 
-	Store::Publish::Fn(
+	LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -173,7 +173,7 @@ fn an_unpublished_need_waits_and_is_named() {
 fn changed_bytes_make_the_junction_stale() {
 	let Fixture = Fixture::New("stale");
 
-	Store::Publish::Fn(
+	LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -201,7 +201,7 @@ fn changed_bytes_make_the_junction_stale() {
 fn a_variant_constraint_is_named_not_silently_loosened() {
 	let Fixture = Fixture::New("variant");
 
-	Store::Publish::Fn(
+	LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -247,7 +247,7 @@ fn a_producer_closes_a_waiting_junction_once() {
 fn a_closed_junction_does_not_call_the_producer() {
 	let Fixture = Fixture::New("already");
 
-	Store::Publish::Fn(
+	LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -291,7 +291,7 @@ fn a_producer_that_does_not_close_the_junction_is_refused_by_name() {
 fn poll_reads_the_same_board() {
 	let Fixture = Fixture::New("poll");
 
-	Store::Publish::Fn(
+	LibraryStore::Publish::Fn(
 		&Fixture.Store(),
 		"Rest",
 		"Tree",
@@ -300,7 +300,7 @@ fn poll_reads_the_same_board() {
 	)
 	.expect("publishes");
 
-	let Ready = Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
+	let Ready = LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "")])
 		.expect("polls");
 
 	assert!(Ready.Ready);
@@ -311,7 +311,7 @@ fn poll_reads_the_same_board() {
 		.expect("file");
 
 	let Stale =
-		Store::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
+		LibraryStore::Poll::Fn(&Fixture.Store(), &[Need("Rest", "Tree", "Server")])
 			.expect("polls");
 
 	assert!(!Stale.Ready);

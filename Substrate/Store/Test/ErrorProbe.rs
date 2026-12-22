@@ -1,4 +1,4 @@
-//! # Store::Test::ErrorProbe: error enums emitted per boundary
+//! # LibraryStore::Test::ErrorProbe: error enums emitted per boundary
 //!
 //! ## Contract
 //!
@@ -38,11 +38,11 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Store::Emit;
+use LibraryStore::Emit;
 
 #[test]
 fn error_enums_are_emitted_per_boundary() {
-	let Errors = Store::Error::Defaults();
+	let Errors = LibraryStore::Error::Defaults();
 
 	let Text = Emit::Error_Enums(&Errors).expect("emits error enums");
 

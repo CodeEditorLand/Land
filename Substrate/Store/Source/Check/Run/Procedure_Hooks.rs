@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Procedure_Hooks: every procedure hook has a handler and every handler is a hook
+//! # LibraryStore::Check::Run::Procedure_Hooks: every procedure hook has a handler and every handler is a hook
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Workaround: declared symptoms with a cause and a retirement
+//! # LibraryStore::Workaround: declared symptoms with a cause and a retirement
 //!
 //! ## Contract
 //!

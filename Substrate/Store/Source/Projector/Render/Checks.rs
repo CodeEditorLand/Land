@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Checks: the `Checks` projection recipe
+//! # LibraryStore::Projector::Render::Checks: the `Checks` projection recipe
 //!
 //! ## Contract
 //!

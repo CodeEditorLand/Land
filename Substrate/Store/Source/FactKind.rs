@@ -1,4 +1,4 @@
-//! # Store::FactKind: one fact family as a declaration
+//! # LibraryStore::FactKind: one fact family as a declaration
 //!
 //! ## Contract
 //!

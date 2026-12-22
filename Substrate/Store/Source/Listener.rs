@@ -1,4 +1,4 @@
-//! # Store::Listener: a subscription query and its per-commit delta batches
+//! # LibraryStore::Listener: a subscription query and its per-commit delta batches
 //!
 //! ## Contract
 //!

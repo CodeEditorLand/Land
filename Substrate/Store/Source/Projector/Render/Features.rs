@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Features: the `Features` projection recipe
+//! # LibraryStore::Projector::Render::Features: the `Features` projection recipe
 //!
 //! ## Contract
 //!

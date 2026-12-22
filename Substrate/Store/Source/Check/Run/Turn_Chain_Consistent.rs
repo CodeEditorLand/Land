@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Turn_Chain_Consistent: each session's Model turns form a contiguous chain
+//! # LibraryStore::Check::Run::Turn_Chain_Consistent: each session's Model turns form a contiguous chain
 //!
 //! ## Contract
 //!

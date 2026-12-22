@@ -1,4 +1,4 @@
-//! # Store::State: the state of one document (or other family instance)
+//! # LibraryStore::State: the state of one document (or other family instance)
 //!
 //! ## Contract
 //!

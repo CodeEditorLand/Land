@@ -1,4 +1,4 @@
-//! # Store::Rule: a rail derived from other rails
+//! # LibraryStore::Rule: a rail derived from other rails
 //!
 //! ## Contract
 //!

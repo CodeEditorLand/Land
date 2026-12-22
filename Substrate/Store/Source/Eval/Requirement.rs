@@ -1,4 +1,4 @@
-//! # Store::Eval::Requirement: evaluate a Requirement key
+//! # LibraryStore::Eval::Requirement: evaluate a Requirement key
 //!
 //! ## Contract
 //!

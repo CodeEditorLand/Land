@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Compositions: the `Compositions` projection recipe
+//! # LibraryStore::Projector::Render::Compositions: the `Compositions` projection recipe
 //!
 //! ## Contract
 //!

@@ -332,3 +332,25 @@ fn g(x:Option<u32>) {
 
 	assert!(Out.contains("let Some"), "{Out}");
 }
+
+#[test]
+fn uri_value_decodes_file_urls() {
+	let Out = Expand("Uri_Value(Param)");
+
+	assert!(
+		syn::parse_str::<syn::Expr>(&Out).is_ok(),
+		"Uri_Value must expand to one Rust expression: {Out}"
+	);
+
+	assert!(!Out.contains("replace (\"file://\""), "{Out}");
+
+	assert!(!Out.contains("replace(\"file://\""), "{Out}");
+
+	assert!(Out.contains("eq_ignore_ascii_case"), "{Out}");
+
+	assert!(Out.contains("to_digit (16)"), "{Out}");
+
+	assert!(Out.contains("MAIN_SEPARATOR"), "{Out}");
+
+	assert!(Out.contains("from_utf8_lossy"), "{Out}");
+}

@@ -1,4 +1,4 @@
-//! # Store::Test::Boundary: boundary projection keyed by service row
+//! # LibraryStore::Test::Boundary: boundary projection keyed by service row
 //!
 //! ## Contract
 //!
@@ -6,7 +6,7 @@
 //!   `Service` row, keyed `<ServiceID>@<Module>`, so two rows sharing an id in
 //!   different modules MUST remain distinct.
 //! - `Boundary::Write(<Store>, <Rows>)` MUST persist the derived rows, and
-//!   `Store::Check::Run::Fn` MUST report no `Boundary_Matches_Derive` or
+//!   `LibraryStore::Check::Run::Fn` MUST report no `Boundary_Matches_Derive` or
 //!   `Every_Boundary_Names_A_Service` diagnostics (mechanism: `Result` and
 //!   check list).
 //! - A service symbol `I<Class>` MUST attach the `<Module>#<Class>` schema to
@@ -48,8 +48,8 @@ mod Support;
 use Support::Fixture;
 
 /// One service row: the same id and symbol, declared in a given module.
-fn Row(ID:&str, Symbol:&str, Module:&str) -> Store::Service::Type {
-	Store::Service::Type {
+fn Row(ID:&str, Symbol:&str, Module:&str) -> LibraryStore::Service::Type {
+	LibraryStore::Service::Type {
 		Dependents:0,
 
 		Derivation:String::from("test"),
@@ -60,7 +60,7 @@ fn Row(ID:&str, Symbol:&str, Module:&str) -> Store::Service::Type {
 
 		Module:String::from(Module),
 
-		Resolution:Store::Service::Resolution {
+		Resolution:LibraryStore::Service::Resolution {
 			Evidence:String::from("createDecorator('...')"),
 
 			Key:String::from("Id"),
@@ -88,23 +88,23 @@ fn two_service_rows_sharing_an_id_derive_two_boundaries() {
 
 	let Store = Fixture.Store();
 
-	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+	LibraryStore::Capability::Write(&Store, &LibraryStore::Capability::Defaults())
 		.expect("writes capabilities");
 
-	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+	LibraryStore::Composition::Write(&Store, &LibraryStore::Composition::Defaults())
 		.expect("writes compositions");
 
-	Store::Route::Write(&Store, &Store::Route::Defaults())
+	LibraryStore::Route::Write(&Store, &LibraryStore::Route::Defaults())
 		.expect("writes routes");
 
-	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+	LibraryStore::Selection::Write(&Store, &LibraryStore::Selection::Defaults())
 		.expect("writes selections");
 
 	let First = "vs/editor/browser/services/codeEditorService.ts";
 
 	let Second = "vs/workbench/contrib/codeEditor/browser/x.ts";
 
-	Store::Service::Write(
+	LibraryStore::Service::Write(
 		&Store,
 		&[
 			Row("IEditorCancelService", "IEditorCancelService", First),
@@ -113,7 +113,7 @@ fn two_service_rows_sharing_an_id_derive_two_boundaries() {
 	)
 	.expect("writes services");
 
-	let Derived = Store::Boundary::Derive(&Store).expect("derives boundaries");
+	let Derived = LibraryStore::Boundary::Derive(&Store).expect("derives boundaries");
 
 	assert_eq!(Derived.len(), 2, "one boundary per service row");
 
@@ -136,11 +136,11 @@ fn two_service_rows_sharing_an_id_derive_two_boundaries() {
 		"the second row key is a boundary: {Keys:?}"
 	);
 
-	Store::Boundary::Write(&Store, &Derived).expect("writes boundaries");
+	LibraryStore::Boundary::Write(&Store, &Derived).expect("writes boundaries");
 
-	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| {
 			Each.Check == "Boundary_Matches_Derive"
@@ -157,29 +157,29 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 
 	let Store = Fixture.Store();
 
-	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+	LibraryStore::Capability::Write(&Store, &LibraryStore::Capability::Defaults())
 		.expect("writes capabilities");
 
-	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+	LibraryStore::Composition::Write(&Store, &LibraryStore::Composition::Defaults())
 		.expect("writes compositions");
 
-	Store::Route::Write(&Store, &Store::Route::Defaults())
+	LibraryStore::Route::Write(&Store, &LibraryStore::Route::Defaults())
 		.expect("writes routes");
 
-	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+	LibraryStore::Selection::Write(&Store, &LibraryStore::Selection::Defaults())
 		.expect("writes selections");
 
 	let Module = "vs/platform/agentHost/node/agentHostStateManager.ts";
 
-	Store::Service::Write(
+	LibraryStore::Service::Write(
 		&Store,
 		&[Row("agentHostStateManager", "IAgentHostStateManager", Module)],
 	)
 	.expect("writes services");
 
-	Store::Schema::Write(
+	LibraryStore::Schema::Write(
 		&Store,
-		&[Store::Schema::Type {
+		&[LibraryStore::Schema::Type {
 			Derivation:String::from("test"),
 
 			Extends:Vec::new(),
@@ -205,7 +205,7 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 	)
 	.expect("writes schemas");
 
-	let Derived = Store::Boundary::Derive(&Store).expect("derives boundaries");
+	let Derived = LibraryStore::Boundary::Derive(&Store).expect("derives boundaries");
 
 	let Boundary = Derived
 		.iter()
@@ -231,11 +231,11 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 
 	Decorator.Type = String::from("ICustomizationMarketplaceService");
 
-	Store::Service::Write(&Store, &[Decorator]).expect("writes the service");
+	LibraryStore::Service::Write(&Store, &[Decorator]).expect("writes the service");
 
-	Store::Schema::Write(
+	LibraryStore::Schema::Write(
 		&Store,
-		&[Store::Schema::Type {
+		&[LibraryStore::Schema::Type {
 			Derivation:String::from("test"),
 
 			Extends:Vec::new(),
@@ -264,7 +264,7 @@ fn boundary_attaches_the_class_schema_of_a_decorator_typed_service() {
 	)
 	.expect("writes the schema");
 
-	let Derived = Store::Boundary::Derive(&Store).expect("derives boundaries");
+	let Derived = LibraryStore::Boundary::Derive(&Store).expect("derives boundaries");
 
 	let Typed = Derived
 		.iter()

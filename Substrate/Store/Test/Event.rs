@@ -1,4 +1,4 @@
-//! # Store::Test::Event: event-table rows are visible in the transaction and gone at commit
+//! # LibraryStore::Test::Event: event-table rows are visible in the transaction and gone at commit
 //!
 //! ## Contract
 //!
@@ -40,7 +40,7 @@
 use std::path::PathBuf;
 
 use redb::TableDefinition;
-use Store::Family;
+use LibraryStore::Family;
 
 mod Support;
 

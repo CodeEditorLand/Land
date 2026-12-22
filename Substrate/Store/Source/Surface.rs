@@ -1,4 +1,4 @@
-//! # Store::Surface: one inventory surface, its plane and its provider state
+//! # LibraryStore::Surface: one inventory surface, its plane and its provider state
 //!
 //! ## Contract
 //!

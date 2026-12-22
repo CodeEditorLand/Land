@@ -1,4 +1,4 @@
-//! # Store::Test::Machine::States: the state set of one machine
+//! # LibraryStore::Test::Machine::States: the state set of one machine
 //!
 //! ## Contract
 //!
@@ -11,7 +11,7 @@
 //! - Pure projection over explicit fixture rows; no store is opened and the
 //!   authored `Defaults()` table is not exercised here.
 
-use Store::Machine;
+use LibraryStore::Machine;
 
 use super::Row;
 

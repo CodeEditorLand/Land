@@ -1,4 +1,4 @@
-//! # Store::Decision: the record of a deliberate waiver, stub, refusal or mapping
+//! # LibraryStore::Decision: the record of a deliberate waiver, stub, refusal or mapping
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Reducer_Acyclic: the reducer graph has no cycle
+//! # LibraryStore::Check::Run::Reducer_Acyclic: the reducer graph has no cycle
 //!
 //! ## Contract
 //!

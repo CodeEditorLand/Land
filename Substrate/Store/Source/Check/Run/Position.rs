@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Position: the stored Position rows equal Position::Derive
+//! # LibraryStore::Check::Run::Position: the stored Position rows equal Position::Derive
 //!
 //! ## Contract
 //!

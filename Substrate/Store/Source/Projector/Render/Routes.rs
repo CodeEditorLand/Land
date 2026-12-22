@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Routes: the `Routes` projection recipe
+//! # LibraryStore::Projector::Render::Routes: the `Routes` projection recipe
 //!
 //! ## Contract
 //!

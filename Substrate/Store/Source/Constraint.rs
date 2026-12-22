@@ -1,4 +1,4 @@
-//! # Store::Constraint: the constraints a composition must satisfy
+//! # LibraryStore::Constraint: the constraints a composition must satisfy
 //!
 //! ## Contract
 //!

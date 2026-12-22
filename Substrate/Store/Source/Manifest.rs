@@ -1,4 +1,4 @@
-//! # Store::Manifest: the expected contents of a composition's compiled binary
+//! # LibraryStore::Manifest: the expected contents of a composition's compiled binary
 //!
 //! ## Contract
 //!

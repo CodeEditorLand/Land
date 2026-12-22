@@ -1,4 +1,4 @@
-//! # Store::Machine: explicit lifecycles and transitions for every artefact
+//! # LibraryStore::Machine: explicit lifecycles and transitions for every artefact
 //!
 //! ## Contract
 //!

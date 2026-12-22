@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::View_Derive: derive View rows
+//! # LibraryStore::Reducer::Run::View_Derive: derive View rows
 //!
 //! ## Contract
 //!

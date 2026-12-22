@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Projection_Honours_Selection: projection receipts name their output digest
+//! # LibraryStore::Check::Run::Projection_Honours_Selection: projection receipts name their output digest
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_State_Enum_Is_Modelled: every state enum resolves to a StateFamily row
+//! # LibraryStore::Check::Run::Every_State_Enum_Is_Modelled: every state enum resolves to a StateFamily row
 //!
 //! ## Contract
 //!

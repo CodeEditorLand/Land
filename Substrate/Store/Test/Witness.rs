@@ -1,8 +1,8 @@
-//! # Store::Test::Witness: `Witness!` generates an id, a requirement row and a probe
+//! # LibraryStore::Test::Witness: `Witness!` generates an id, a requirement row and a probe
 //!
 //! ## Contract
 //!
-//! - `Store::Witness! { Name, Element, Subject, Expected, Gate, Probe }` MUST
+//! - `LibraryStore::Witness! { Name, Element, Subject, Expected, Gate, Probe }` MUST
 //!   generate an `ID` constant, a `Requirement()` row and a `Probe(<Store>) ->
 //!   Result<(), String>` function.
 //! - `Requirement()` MUST carry the generated id as `ID` and `Predicate`, the
@@ -42,7 +42,7 @@ use std::path::Path;
 
 /// The passing witness example: an `Ok(())` probe.
 pub mod Example {
-	Store::Witness! {
+	LibraryStore::Witness! {
 		Name: Example_Probe,
 
 		Element: "Store",
@@ -81,7 +81,7 @@ fn Probe_Runs_The_Authored_Body() {
 
 /// The failing witness example: an `Err` probe carrying a symptom.
 pub mod Failing {
-	Store::Witness! {
+	LibraryStore::Witness! {
 		Name: Failing_Probe,
 
 		Element: "Store",

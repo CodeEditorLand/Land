@@ -1,4 +1,4 @@
-//! # Store::State::Apply: apply one delta to a state
+//! # LibraryStore::State::Apply: apply one delta to a state
 //!
 //! ## Contract
 //!

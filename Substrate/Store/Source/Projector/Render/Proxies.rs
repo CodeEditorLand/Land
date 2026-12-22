@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Proxies: the `Proxies` projection recipe
+//! # LibraryStore::Projector::Render::Proxies: the `Proxies` projection recipe
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Requirement: the `Requirement` projection recipe
+//! # LibraryStore::Projector::Render::Requirement: the `Requirement` projection recipe
 //!
 //! ## Contract
 //!

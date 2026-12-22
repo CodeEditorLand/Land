@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Selection_Derive: derive the active selection and record the reduction
+//! # LibraryStore::Reducer::Run::Selection_Derive: derive the active selection and record the reduction
 //!
 //! ## Contract
 //!

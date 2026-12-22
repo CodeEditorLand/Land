@@ -1,4 +1,4 @@
-//! # Store::Test::S2Policy: policy validation, rail state lookup and the store round-trip
+//! # LibraryStore::Test::S2Policy: policy validation, rail state lookup and the store round-trip
 //!
 //! ## Contract
 //!
@@ -38,7 +38,7 @@
 
 use std::path::Path;
 
-use Store::S2;
+use LibraryStore::S2;
 
 #[path = "../Support.rs"]
 mod Support;

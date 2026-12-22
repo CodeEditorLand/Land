@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Manifest_Derive_From_Rails: derive manifests from the rails of every composition
+//! # LibraryStore::Reducer::Run::Manifest_Derive_From_Rails: derive manifests from the rails of every composition
 //!
 //! ## Contract
 //!

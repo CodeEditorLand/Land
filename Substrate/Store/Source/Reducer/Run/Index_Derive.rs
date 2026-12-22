@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Index_Derive: derive Index rows
+//! # LibraryStore::Reducer::Run::Index_Derive: derive Index rows
 //!
 //! ## Contract
 //!

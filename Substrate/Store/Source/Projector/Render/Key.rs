@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Key: the `Key` projection recipe
+//! # LibraryStore::Projector::Render::Key: the `Key` projection recipe
 //!
 //! ## Contract
 //!

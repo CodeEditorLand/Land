@@ -1,4 +1,4 @@
-//! # Store::Eval::Check: evaluate a Check key
+//! # LibraryStore::Eval::Check: evaluate a Check key
 //!
 //! ## Contract
 //!

@@ -888,7 +888,7 @@ mod Requirements_Test {
 				"working-tree",
 				&Store::Route::Read(&Knowledge).expect("reads routes")
 			),
-			"Element/Mountain/Model/Commands.md is stale: re-run `store \
+			"Element/Mountain/Model/Commands.md is stale: re-run `Store \
 			 project <store> Mountain Element/Mountain`"
 		);
 	}
@@ -942,7 +942,7 @@ mod Requirements_Test {
 					&Routes,
 				)]
 			),
-			"Element/Mountain/Model/Manifest.md is stale: re-run `store \
+			"Element/Mountain/Model/Manifest.md is stale: re-run `Store \
 			 project <store> Mountain Element/Mountain`"
 		);
 	}
@@ -966,7 +966,7 @@ mod Requirements_Test {
 				"working-tree",
 				&Store::Rail::Read(&Knowledge).expect("reads rails")
 			),
-			"Element/Mountain/Model/Rails.md is stale: re-run `store project \
+			"Element/Mountain/Model/Rails.md is stale: re-run `Store project \
 			 <store> Mountain Element/Mountain`"
 		);
 	}
@@ -990,7 +990,7 @@ mod Requirements_Test {
 				"working-tree",
 				&Store::Channel::Read(&Knowledge).expect("reads channels")
 			),
-			"Element/Wind/Model/Channels.md is stale: re-run `store project \
+			"Element/Wind/Model/Channels.md is stale: re-run `Store project \
 			 <store> Wind Element/Wind`"
 		);
 	}
@@ -1014,7 +1014,7 @@ mod Requirements_Test {
 				"working-tree",
 				&Store::Service::Read(&Knowledge).expect("reads services")
 			),
-			"Element/Wind/Model/Services.md is stale: re-run `store project \
+			"Element/Wind/Model/Services.md is stale: re-run `Store project \
 			 <store> Wind Element/Wind`"
 		);
 	}
@@ -1038,7 +1038,7 @@ mod Requirements_Test {
 				"working-tree",
 				&Store::Route::Read(&Knowledge).expect("reads routes")
 			),
-			"Element/Sky/Model/Commands.md is stale: re-run `store project \
+			"Element/Sky/Model/Commands.md is stale: re-run `Store project \
 			 <store> Sky Element/Sky`"
 		);
 	}
@@ -1073,7 +1073,7 @@ mod Requirements_Test {
 			// checkout state.
 			eprintln!(
 				"note: Element/Maintain/Model/Reductions.md is stale; \
-				 re-run `store project <store> Maintain Element/Maintain`"
+				 re-run `Store project <store> Maintain Element/Maintain`"
 			);
 
 			assert!(
@@ -1104,7 +1104,7 @@ mod Requirements_Test {
 				"working-tree",
 				&Store::Feature::Read(&Knowledge).expect("reads features")
 			),
-			"Element/Maintain/Model/Features.md is stale: re-run `store \
+			"Element/Maintain/Model/Features.md is stale: re-run `Store \
 			 project <store> Maintain Element/Maintain`"
 		);
 	}
@@ -1129,7 +1129,7 @@ mod Requirements_Test {
 				&Store::Capability::Read(&Knowledge)
 					.expect("reads capabilities")
 			),
-			"Element/Mountain/Model/Capabilities.md is stale: re-run `store \
+			"Element/Mountain/Model/Capabilities.md is stale: re-run `Store \
 			 project <store> Mountain Element/Mountain`"
 		);
 	}

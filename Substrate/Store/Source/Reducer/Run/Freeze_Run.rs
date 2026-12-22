@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Freeze_Run: run the freeze pipeline and record the reduction
+//! # LibraryStore::Reducer::Run::Freeze_Run: run the freeze pipeline and record the reduction
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Test::Selection: the solver picks the composition that provides every required capability
+//! # LibraryStore::Test::Selection: the solver picks the composition that provides every required capability
 //!
 //! ## Contract
 //!
@@ -44,8 +44,8 @@ fn Composition(
 	Capabilities:&[&str],
 
 	Roots:&[&str],
-) -> Store::Composition::Type {
-	Store::Composition::Type {
+) -> LibraryStore::Composition::Type {
+	LibraryStore::Composition::Type {
 		Capabilities:Capabilities
 			.iter()
 			.map(|Each| String::from(*Each))
@@ -58,8 +58,8 @@ fn Composition(
 }
 
 /// One capability fixture row.
-fn Capability(ID:&str, Tree:&str) -> Store::Capability::Type {
-	Store::Capability::Type {
+fn Capability(ID:&str, Tree:&str) -> LibraryStore::Capability::Type {
+	LibraryStore::Capability::Type {
 		Compiled:false,
 
 		Feature:String::new(),
@@ -81,8 +81,8 @@ fn Wanted(
 	Required:&[&str],
 
 	Forbidden:&[&str],
-) -> Store::Constraint::Type {
-	Store::Constraint::Type {
+) -> LibraryStore::Constraint::Type {
+	LibraryStore::Constraint::Type {
 		Forbidden:Forbidden.iter().map(|Each| String::from(*Each)).collect(),
 
 		Host:String::from(Host),
@@ -94,7 +94,7 @@ fn Wanted(
 }
 
 /// The two compositions and the capability rows of the fixture.
-fn Row() -> (Vec<Store::Composition::Type>, Vec<Store::Capability::Type>) {
+fn Row() -> (Vec<LibraryStore::Composition::Type>, Vec<LibraryStore::Capability::Type>) {
 	(
 		vec![
 			Composition(
@@ -116,7 +116,7 @@ fn Row() -> (Vec<Store::Composition::Type>, Vec<Store::Capability::Type>) {
 fn a_required_capability_selects_the_composition_that_provides_it() {
 	let (Compositions, Capabilities) = Row();
 
-	let Selection = Store::Selection::Derive(
+	let Selection = LibraryStore::Selection::Derive(
 		&Wanted("Desktop", &["Window"], &[]),
 		&Compositions,
 		&Capabilities,
@@ -134,7 +134,7 @@ fn a_required_capability_selects_the_composition_that_provides_it() {
 fn a_capability_provided_twice_is_refused_as_ambiguous() {
 	let (Compositions, Capabilities) = Row();
 
-	let Error = Store::Selection::Derive(
+	let Error = LibraryStore::Selection::Derive(
 		&Wanted("Server", &["DocumentService"], &[]),
 		&Compositions,
 		&Capabilities,
@@ -152,7 +152,7 @@ fn a_capability_provided_twice_is_refused_as_ambiguous() {
 fn a_required_and_forbidden_capability_is_refused_as_unsatisfiable() {
 	let (Compositions, Capabilities) = Row();
 
-	let Error = Store::Selection::Derive(
+	let Error = LibraryStore::Selection::Derive(
 		&Wanted("Desktop", &["Window"], &["Window"]),
 		&Compositions,
 		&Capabilities,
@@ -174,7 +174,7 @@ fn a_required_and_forbidden_capability_is_refused_as_unsatisfiable() {
 fn an_unknown_required_capability_is_refused_by_name() {
 	let (Compositions, Capabilities) = Row();
 
-	let Error = Store::Selection::Derive(
+	let Error = LibraryStore::Selection::Derive(
 		&Wanted("Desktop", &["MissingCapability"], &[]),
 		&Compositions,
 		&Capabilities,
@@ -196,7 +196,7 @@ fn an_unknown_required_capability_is_refused_by_name() {
 fn an_empty_host_is_refused() {
 	let (Compositions, Capabilities) = Row();
 
-	let Error = Store::Selection::Derive(
+	let Error = LibraryStore::Selection::Derive(
 		&Wanted("", &["Window"], &[]),
 		&Compositions,
 		&Capabilities,
@@ -210,7 +210,7 @@ fn an_empty_host_is_refused() {
 fn a_forbidden_capability_excludes_the_composition_that_provides_it() {
 	let (Compositions, Capabilities) = Row();
 
-	let Selection = Store::Selection::Derive(
+	let Selection = LibraryStore::Selection::Derive(
 		&Wanted("Server", &["DocumentService"], &["Window"]),
 		&Compositions,
 		&Capabilities,

@@ -1,4 +1,4 @@
-//! # Store::Eval::Element: evaluate an Element name to the rows it owns
+//! # LibraryStore::Eval::Element: evaluate an Element name to the rows it owns
 //!
 //! ## Contract
 //!

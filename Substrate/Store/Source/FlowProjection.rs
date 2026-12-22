@@ -1,4 +1,4 @@
-//! # Store::FlowProjection: the stored projection of one control-flow template
+//! # LibraryStore::FlowProjection: the stored projection of one control-flow template
 //!
 //! ## Contract
 //!

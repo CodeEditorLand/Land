@@ -1,4 +1,4 @@
-//! # Store::Test::S2Stores: validation, cell-key checks and store round-trip for the S2 families
+//! # LibraryStore::Test::S2Stores: validation, cell-key checks and store round-trip for the S2 families
 //!
 //! ## Contract
 //!
@@ -39,7 +39,7 @@
 
 use std::path::Path;
 
-use Store::S2;
+use LibraryStore::S2;
 
 #[path = "../Support.rs"]
 mod Support;

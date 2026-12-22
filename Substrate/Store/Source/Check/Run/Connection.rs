@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Connection: connections name real reducers and stay acyclic
+//! # LibraryStore::Check::Run::Connection: connections name real reducers and stay acyclic
 //!
 //! ## Contract
 //!

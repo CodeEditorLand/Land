@@ -1,4 +1,4 @@
-//! # Store::Menu: registered menu items
+//! # LibraryStore::Menu: registered menu items
 //!
 //! ## Contract
 //!

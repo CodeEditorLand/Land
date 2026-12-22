@@ -1,4 +1,4 @@
-//! # Store::ControlFlow: a control-flow template stored as steps and ports
+//! # LibraryStore::ControlFlow: a control-flow template stored as steps and ports
 //!
 //! ## Contract
 //!

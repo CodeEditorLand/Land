@@ -1,4 +1,4 @@
-//! # Store::Eval::Feature: evaluate a Feature key with provenance
+//! # LibraryStore::Eval::Feature: evaluate a Feature key with provenance
 //!
 //! ## Contract
 //!

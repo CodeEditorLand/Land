@@ -1,4 +1,4 @@
-//! # Store::Host::Template: a host implementation as a reversible template
+//! # LibraryStore::Host::Template: a host implementation as a reversible template
 //!
 //! ## Contract
 //!

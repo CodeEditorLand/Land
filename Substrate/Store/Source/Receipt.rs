@@ -1,4 +1,4 @@
-//! # Store::Receipt: what one derivation run did, recorded as a journal entry
+//! # LibraryStore::Receipt: what one derivation run did, recorded as a journal entry
 //!
 //! ## Contract
 //!

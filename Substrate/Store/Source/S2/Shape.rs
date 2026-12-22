@@ -1,4 +1,4 @@
-//! # Store::S2::Shape: a lexeme shape stored as an S2 path and cover
+//! # LibraryStore::S2::Shape: a lexeme shape stored as an S2 path and cover
 //!
 //! ## Contract
 //!

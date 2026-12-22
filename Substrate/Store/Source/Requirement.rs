@@ -1,4 +1,4 @@
-//! # Store::Requirement: what must hold of a landed factor, procedurally generated
+//! # LibraryStore::Requirement: what must hold of a landed factor, procedurally generated
 //!
 //! ## Contract
 //!

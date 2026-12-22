@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Host: host adapters have entries and their sources exist
+//! # LibraryStore::Check::Run::Host: host adapters have entries and their sources exist
 //!
 //! ## Contract
 //!

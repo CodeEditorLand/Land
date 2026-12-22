@@ -30,8 +30,8 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-fn Channel_Row(ID:&str, Service:&str, Target:&str) -> Store::Channel::Type {
-	Store::Channel::Type {
+fn Channel_Row(ID:&str, Service:&str, Target:&str) -> LibraryStore::Channel::Type {
+	LibraryStore::Channel::Type {
 		Derivation:String::from("test"),
 
 		ID:String::from(ID),
@@ -50,8 +50,8 @@ fn Channel_Row(ID:&str, Service:&str, Target:&str) -> Store::Channel::Type {
 	}
 }
 
-fn Service_Row(ID:&str, Symbol:&str, Module:&str) -> Store::Service::Type {
-	Store::Service::Type {
+fn Service_Row(ID:&str, Symbol:&str, Module:&str) -> LibraryStore::Service::Type {
+	LibraryStore::Service::Type {
 		Dependents:0,
 
 		Derivation:String::from("test"),
@@ -62,7 +62,7 @@ fn Service_Row(ID:&str, Symbol:&str, Module:&str) -> Store::Service::Type {
 
 		Module:String::from(Module),
 
-		Resolution:Store::Service::Resolution {
+		Resolution:LibraryStore::Service::Resolution {
 			Evidence:String::from("createDecorator"),
 
 			Key:String::from("Id"),
@@ -105,7 +105,7 @@ fn reach_pairs_named_and_target_named_channels_with_services() {
 		Channel_Row("other", "", "nothing"),
 	];
 
-	let Pairs = Store::Channel::Reach(&Channels, &Services);
+	let Pairs = LibraryStore::Channel::Reach(&Channels, &Services);
 
 	assert_eq!(
 		Pairs,

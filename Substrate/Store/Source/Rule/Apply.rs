@@ -1,4 +1,4 @@
-//! # Store::Rule::Apply: fold rules over rails to a bounded fixed point
+//! # LibraryStore::Rule::Apply: fold rules over rails to a bounded fixed point
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Test::Transition: transition candidates, matching and digest
+//! # LibraryStore::Test::Transition: transition candidates, matching and digest
 //!
 //! ## Contract
 //!
@@ -37,7 +37,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Store::{Event, StateFamily, Transition};
+use LibraryStore::{Event, StateFamily, Transition};
 
 mod Support;
 

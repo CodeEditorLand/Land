@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Capabilities: the `Capabilities` projection recipe
+//! # LibraryStore::Projector::Render::Capabilities: the `Capabilities` projection recipe
 //!
 //! ## Contract
 //!

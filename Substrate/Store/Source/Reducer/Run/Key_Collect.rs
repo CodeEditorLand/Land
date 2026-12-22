@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Key_Collect: collect keys and record the reduction
+//! # LibraryStore::Reducer::Run::Key_Collect: collect keys and record the reduction
 //!
 //! ## Contract
 //!

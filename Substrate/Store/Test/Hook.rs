@@ -1,4 +1,4 @@
-//! # Store::Test::Hook: hook rows attach a reducer to a table write
+//! # LibraryStore::Test::Hook: hook rows attach a reducer to a table write
 //!
 //! ## Contract
 //!
@@ -39,7 +39,7 @@
 
 use std::path::PathBuf;
 
-use Store::Hook;
+use LibraryStore::Hook;
 
 mod Support;
 
@@ -99,9 +99,9 @@ fn a_write_runs_the_attached_reducer() {
 
 	Hook::Write(&At, &[Row("Store/HostEntry/Keys", 1)]).expect("write hook");
 
-	Store::Host::Entry::Write(
+	LibraryStore::Host::Entry::Write(
 		&At,
-		&[Store::Host::Entry::Type {
+		&[LibraryStore::Host::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),
@@ -110,7 +110,7 @@ fn a_write_runs_the_attached_reducer() {
 	)
 	.expect("write host entry");
 
-	let Keys = Store::Key::Read(&At).expect("keys");
+	let Keys = LibraryStore::Key::Read(&At).expect("keys");
 
 	assert!(!Keys.is_empty(), "the attached Key::Collect reducer ran");
 
@@ -140,9 +140,9 @@ fn a_failing_hook_rolls_back_the_write() {
 
 	Hook::Write(&At, &[Bad]).expect("write hook");
 
-	let Outcome = Store::Host::Entry::Write(
+	let Outcome = LibraryStore::Host::Entry::Write(
 		&At,
-		&[Store::Host::Entry::Type {
+		&[LibraryStore::Host::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),
@@ -152,7 +152,7 @@ fn a_failing_hook_rolls_back_the_write() {
 
 	assert!(Outcome.is_err(), "the hook fails the write");
 
-	let Entries = Store::Host::Entry::Read(&At).expect("read host entries");
+	let Entries = LibraryStore::Host::Entry::Read(&At).expect("read host entries");
 
 	assert!(
 		Entries.is_empty(),

@@ -1,4 +1,4 @@
-//! # Store::Eval: the value behind a key
+//! # LibraryStore::Eval: the value behind a key
 //!
 //! ## Contract
 //!
@@ -9,7 +9,7 @@
 //!
 //! ## Limits
 //!
-//! - One implementation shared by `store eval` and the Console.
+//! - One implementation shared by `Store eval` and the Console.
 //! - No second key evaluator.
 //! - Each key family lives in its own leaf module; this file only routes.
 

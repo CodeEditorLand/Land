@@ -1,4 +1,4 @@
-//! # Store::Terminal: every place the process can end, modelled as a fact
+//! # LibraryStore::Terminal: every place the process can end, modelled as a fact
 //!
 //! ## Contract
 //!

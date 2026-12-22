@@ -1,4 +1,4 @@
-//! # Store::Projector::Render: route a recipe to its render leaf
+//! # LibraryStore::Projector::Render: route a recipe to its render leaf
 //!
 //! ## Contract
 //!

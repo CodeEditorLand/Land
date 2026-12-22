@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Composition: rails, subscriptions and manifests match their derivations
+//! # LibraryStore::Check::Run::Composition: rails, subscriptions and manifests match their derivations
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Subscription_Derive: derive Subscription rows from the capabilities
+//! # LibraryStore::Reducer::Run::Subscription_Derive: derive Subscription rows from the capabilities
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Round::Advance: one step of the fixed-point round loop
+//! # LibraryStore::Round::Advance: one step of the fixed-point round loop
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Stream: the per-commit delta feed over the commitlog
+//! # LibraryStore::Stream: the per-commit delta feed over the commitlog
 //!
 //! ## Contract
 //!

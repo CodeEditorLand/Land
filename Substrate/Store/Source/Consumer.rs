@@ -1,4 +1,4 @@
-//! # Store::Consumer: which modules reference a service symbol
+//! # LibraryStore::Consumer: which modules reference a service symbol
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Test::Machine: lifecycle transition rows and the pure reducers
+//! # LibraryStore::Test::Machine: lifecycle transition rows and the pure reducers
 //!
 //! ## Contract
 //!
@@ -40,7 +40,7 @@
 
 use std::path::Path;
 
-use Store::Machine;
+use LibraryStore::Machine;
 
 #[path = "Machine/Advance.rs"]
 mod Advance;

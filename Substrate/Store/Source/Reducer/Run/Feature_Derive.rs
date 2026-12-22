@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Feature_Derive: derive Feature rows and report the holes
+//! # LibraryStore::Reducer::Run::Feature_Derive: derive Feature rows and report the holes
 //!
 //! ## Contract
 //!

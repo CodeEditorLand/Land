@@ -1,4 +1,4 @@
-//! # Store::Tree: the source tree a capability owns
+//! # LibraryStore::Tree: the source tree a capability owns
 //!
 //! ## Contract
 //!

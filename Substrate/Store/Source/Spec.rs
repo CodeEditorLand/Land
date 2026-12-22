@@ -1,4 +1,4 @@
-//! # Store::Spec: what is required of the store itself
+//! # LibraryStore::Spec: what is required of the store itself
 //!
 //! ## Contract
 //!

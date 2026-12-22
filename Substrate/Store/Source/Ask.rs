@@ -1,4 +1,4 @@
-//! # Store::Ask: every artefact the store holds
+//! # LibraryStore::Ask: every artefact the store holds
 //!
 //! ## Contract
 //!

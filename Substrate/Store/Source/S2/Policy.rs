@@ -1,4 +1,4 @@
-//! # Store::S2::Policy: a rail as an S2 cell with an on/off state
+//! # LibraryStore::S2::Policy: a rail as an S2 cell with an on/off state
 //!
 //! ## Contract
 //!

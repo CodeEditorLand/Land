@@ -1,4 +1,4 @@
-//! # Store::Step: one step of a procedure operating procedure
+//! # LibraryStore::Step: one step of a procedure operating procedure
 //!
 //! ## Contract
 //!
@@ -12,7 +12,7 @@
 //! ## Limits
 //!
 //! - Lifecycle port plus per-hook step rows, not a hand-ordered transaction.
-//! - Plan, transitions and receipt derivation live in `Store::Procedure`.
+//! - Plan, transitions and receipt derivation live in `LibraryStore::Procedure`.
 
 Family! {
 

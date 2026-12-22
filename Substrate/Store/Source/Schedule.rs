@@ -1,4 +1,4 @@
-//! # Store::Schedule: reducers or procedures triggered at a time
+//! # LibraryStore::Schedule: reducers or procedures triggered at a time
 //!
 //! ## Contract
 //!

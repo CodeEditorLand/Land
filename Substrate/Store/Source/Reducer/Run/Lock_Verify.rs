@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Lock_Verify: verify the Lock rows
+//! # LibraryStore::Reducer::Run::Lock_Verify: verify the Lock rows
 //!
 //! ## Contract
 //!

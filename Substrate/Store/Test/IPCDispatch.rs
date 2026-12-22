@@ -1,4 +1,4 @@
-//! # Store::Test::IPCDispatch: the Route table emitted as a dispatch match
+//! # LibraryStore::Test::IPCDispatch: the Route table emitted as a dispatch match
 //!
 //! ## Contract
 //!
@@ -35,13 +35,13 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Store::Emit;
+use LibraryStore::Emit;
 
 #[test]
 fn routed_routes_become_dispatch_arms() {
-	let Routes = Store::Route::Defaults();
+	let Routes = LibraryStore::Route::Defaults();
 
-	let Capabilities = Store::Capability::Defaults();
+	let Capabilities = LibraryStore::Capability::Defaults();
 
 	let Text = Emit::Route_Dispatch(&Routes, &Capabilities)
 		.expect("emits the dispatch");
@@ -70,7 +70,7 @@ fn routed_routes_become_dispatch_arms() {
 	// A Stub route has no dispatch arm.
 	let mut Stub = Routes.clone();
 
-	Stub.push(Store::Route::Type {
+	Stub.push(LibraryStore::Route::Type {
 		Capability:String::new(),
 		Command:String::from("x.stub"),
 		Handler:String::from("StubHandler"),
@@ -92,9 +92,9 @@ fn routed_routes_become_dispatch_arms() {
 
 #[test]
 fn a_route_with_an_unknown_capability_is_refused() {
-	let mut Routes = Store::Route::Defaults();
+	let mut Routes = LibraryStore::Route::Defaults();
 
-	Routes.push(Store::Route::Type {
+	Routes.push(LibraryStore::Route::Type {
 		Capability:String::from("NoSuch"),
 		Command:String::from("x.y"),
 		Handler:String::from("X"),
@@ -103,6 +103,6 @@ fn a_route_with_an_unknown_capability_is_refused() {
 	});
 
 	assert!(
-		Emit::Route_Dispatch(&Routes, &Store::Capability::Defaults()).is_err()
+		Emit::Route_Dispatch(&Routes, &LibraryStore::Capability::Defaults()).is_err()
 	);
 }

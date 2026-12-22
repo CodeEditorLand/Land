@@ -1,4 +1,4 @@
-//! # Store::Test::Provider: provider and transition validation, edge lookup and swallow rules
+//! # LibraryStore::Test::Provider: provider and transition validation, edge lookup and swallow rules
 //!
 //! ## Contract
 //!
@@ -45,7 +45,7 @@
 
 use std::path::Path;
 
-use Store::{Provider, Transition};
+use LibraryStore::{Provider, Transition};
 
 mod Support;
 

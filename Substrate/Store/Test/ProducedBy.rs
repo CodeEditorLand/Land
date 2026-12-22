@@ -1,4 +1,4 @@
-//! # Store::Test::ProducedBy: producer edges record a binary digest and survive an upsert
+//! # LibraryStore::Test::ProducedBy: producer edges record a binary digest and survive an upsert
 //!
 //! ## Contract
 //!
@@ -36,7 +36,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Store::ProducedBy;
+use LibraryStore::ProducedBy;
 
 mod Support;
 

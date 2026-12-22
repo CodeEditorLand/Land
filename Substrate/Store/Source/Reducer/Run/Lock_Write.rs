@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Lock_Write: seal and write the Lock rows
+//! # LibraryStore::Reducer::Run::Lock_Write: seal and write the Lock rows
 //!
 //! ## Contract
 //!

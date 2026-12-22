@@ -40,8 +40,8 @@ fn Row(
 	Symbol:&str,
 	Module:&str,
 	Context:&str,
-) -> Store::Consumer::Type {
-	Store::Consumer::Type {
+) -> LibraryStore::Consumer::Type {
+	LibraryStore::Consumer::Type {
 		Context:String::from(Context),
 
 		Module:String::from(Module),
@@ -71,33 +71,33 @@ fn consumers_round_trip_and_refuse_a_missing_service_or_module() {
 		 browser/a.ts"
 	);
 
-	Store::Consumer::Write(&Store, &[One.clone()])
+	LibraryStore::Consumer::Write(&Store, &[One.clone()])
 		.expect("writes the consumer");
 
-	let Rows = Store::Consumer::Read(&Store).expect("reads consumers");
+	let Rows = LibraryStore::Consumer::Read(&Store).expect("reads consumers");
 
 	assert_eq!(Rows, vec![One.clone()]);
 
 	let No_Service =
-		Store::Consumer::Type { Service:String::new(), ..One.clone() };
+		LibraryStore::Consumer::Type { Service:String::new(), ..One.clone() };
 
 	assert!(
-		Store::Consumer::Write(&Store, &[No_Service]).is_err(),
+		LibraryStore::Consumer::Write(&Store, &[No_Service]).is_err(),
 		"a consumer needs a service"
 	);
 
 	let No_Module =
-		Store::Consumer::Type { Module:String::new(), ..One.clone() };
+		LibraryStore::Consumer::Type { Module:String::new(), ..One.clone() };
 
 	assert!(
-		Store::Consumer::Write(&Store, &[No_Module]).is_err(),
+		LibraryStore::Consumer::Write(&Store, &[No_Module]).is_err(),
 		"a consumer needs a module"
 	);
 }
 
 #[test]
 fn derive_records_every_referrer_with_its_context() {
-	let One = Store::Service::Type {
+	let One = LibraryStore::Service::Type {
 		Dependents:2,
 
 		Derivation:String::from("test"),
@@ -108,7 +108,7 @@ fn derive_records_every_referrer_with_its_context() {
 
 		Module:String::from("vs/platform/terminal/common/terminal.ts"),
 
-		Resolution:Store::Service::Resolution {
+		Resolution:LibraryStore::Service::Resolution {
 			Evidence:String::from("createDecorator('terminalService')"),
 
 			Key:String::from("Id"),
@@ -143,7 +143,7 @@ fn derive_records_every_referrer_with_its_context() {
 
 	References.insert(String::from("ITerminalService"), Files);
 
-	let Rows = Store::Consumer::Derive(&[One], &References);
+	let Rows = LibraryStore::Consumer::Derive(&[One], &References);
 
 	assert_eq!(Rows.len(), 2, "the declaring module is not its own consumer");
 
@@ -170,19 +170,19 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 
 	let Store = Fixture.Store();
 
-	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+	LibraryStore::Capability::Write(&Store, &LibraryStore::Capability::Defaults())
 		.expect("writes capabilities");
 
-	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+	LibraryStore::Composition::Write(&Store, &LibraryStore::Composition::Defaults())
 		.expect("writes compositions");
 
-	Store::Route::Write(&Store, &Store::Route::Defaults())
+	LibraryStore::Route::Write(&Store, &LibraryStore::Route::Defaults())
 		.expect("writes routes");
 
-	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+	LibraryStore::Selection::Write(&Store, &LibraryStore::Selection::Defaults())
 		.expect("writes selections");
 
-	let Service = Store::Service::Type {
+	let Service = LibraryStore::Service::Type {
 		Dependents:1,
 
 		Derivation:String::from("test"),
@@ -193,7 +193,7 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 
 		Module:String::from("vs/platform/terminal/common/terminal.ts"),
 
-		Resolution:Store::Service::Resolution {
+		Resolution:LibraryStore::Service::Resolution {
 			Evidence:String::from("createDecorator('terminalService')"),
 
 			Key:String::from("Id"),
@@ -214,9 +214,9 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 		Type:String::new(),
 	};
 
-	Store::Service::Write(&Store, &[Service]).expect("writes the service");
+	LibraryStore::Service::Write(&Store, &[Service]).expect("writes the service");
 
-	Store::Consumer::Write(
+	LibraryStore::Consumer::Write(
 		&Store,
 		&[
 			Row(
@@ -241,9 +241,9 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 	)
 	.expect("writes the consumers");
 
-	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| {
 			Each.Check == "Every_Consumer_Names_A_Service"
@@ -272,19 +272,19 @@ fn the_dependents_count_matches_the_consumer_rows() {
 
 	let Store = Fixture.Store();
 
-	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+	LibraryStore::Capability::Write(&Store, &LibraryStore::Capability::Defaults())
 		.expect("writes capabilities");
 
-	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+	LibraryStore::Composition::Write(&Store, &LibraryStore::Composition::Defaults())
 		.expect("writes compositions");
 
-	Store::Route::Write(&Store, &Store::Route::Defaults())
+	LibraryStore::Route::Write(&Store, &LibraryStore::Route::Defaults())
 		.expect("writes routes");
 
-	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+	LibraryStore::Selection::Write(&Store, &LibraryStore::Selection::Defaults())
 		.expect("writes selections");
 
-	let Service = Store::Service::Type {
+	let Service = LibraryStore::Service::Type {
 		Dependents:2,
 
 		Derivation:String::from("test"),
@@ -295,7 +295,7 @@ fn the_dependents_count_matches_the_consumer_rows() {
 
 		Module:String::from("vs/platform/terminal/common/terminal.ts"),
 
-		Resolution:Store::Service::Resolution {
+		Resolution:LibraryStore::Service::Resolution {
 			Evidence:String::from("createDecorator('terminalService')"),
 
 			Key:String::from("Id"),
@@ -316,10 +316,10 @@ fn the_dependents_count_matches_the_consumer_rows() {
 		Type:String::new(),
 	};
 
-	Store::Service::Write(&Store, &[Service.clone()])
+	LibraryStore::Service::Write(&Store, &[Service.clone()])
 		.expect("writes the service");
 
-	Store::Consumer::Write(
+	LibraryStore::Consumer::Write(
 		&Store,
 		&[
 			Row(
@@ -338,22 +338,22 @@ fn the_dependents_count_matches_the_consumer_rows() {
 	)
 	.expect("writes the consumers");
 
-	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| Each.Check == "Service_Dependents_Match_Consumers")
 		.collect();
 
 	assert!(Bad.is_empty(), "two consumers match Dependents=2: {Bad:?}");
 
-	let Mutated = Store::Service::Type { Dependents:5, ..Service.clone() };
+	let Mutated = LibraryStore::Service::Type { Dependents:5, ..Service.clone() };
 
-	Store::Service::Write(&Store, &[Mutated]).expect("writes the service");
+	LibraryStore::Service::Write(&Store, &[Mutated]).expect("writes the service");
 
-	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| Each.Check == "Service_Dependents_Match_Consumers")
 		.collect();
@@ -374,7 +374,7 @@ fn write_with_records_the_metadata_and_returns_the_count() {
 		"node",
 	);
 
-	let Count = Store::Consumer::Write_With(
+	let Count = LibraryStore::Consumer::Write_With(
 		&Store,
 		&[One],
 		10,
@@ -386,7 +386,7 @@ fn write_with_records_the_metadata_and_returns_the_count() {
 
 	assert_eq!(Count, 1);
 
-	let Rows = Store::Consumer::Read(&Store).expect("reads consumers");
+	let Rows = LibraryStore::Consumer::Read(&Store).expect("reads consumers");
 
 	assert_eq!(Rows.len(), 1);
 }
@@ -404,11 +404,11 @@ fn keys_collect_includes_consumer_rows() {
 		"node",
 	);
 
-	Store::Consumer::Write(&Store, &[One]).expect("writes the consumer");
+	LibraryStore::Consumer::Write(&Store, &[One]).expect("writes the consumer");
 
-	let Keys = Store::Key::Collect(&Store).expect("collects keys");
+	let Keys = LibraryStore::Key::Collect(&Store).expect("collects keys");
 
-	let Consumer_Keys:Vec<&Store::Key::Type> =
+	let Consumer_Keys:Vec<&LibraryStore::Key::Type> =
 		Keys.iter().filter(|Each| Each.Family == "Consumer").collect();
 
 	assert_eq!(
@@ -426,36 +426,36 @@ fn keys_collect_includes_consumer_rows() {
 
 #[test]
 fn context_of_maps_each_process_segment() {
-	assert_eq!(Store::Consumer::Context_Of("vs/platform/x/node/y.ts"), "node");
+	assert_eq!(LibraryStore::Consumer::Context_Of("vs/platform/x/node/y.ts"), "node");
 
 	assert_eq!(
-		Store::Consumer::Context_Of("vs/code/electron-main/main.ts"),
+		LibraryStore::Consumer::Context_Of("vs/code/electron-main/main.ts"),
 		"electron-main"
 	);
 
 	assert_eq!(
-		Store::Consumer::Context_Of(
+		LibraryStore::Consumer::Context_Of(
 			"vs/code/electron-utility/sharedProcess/sharedProcessMain.ts"
 		),
 		"electron-utility"
 	);
 
 	assert_eq!(
-		Store::Consumer::Context_Of(
+		LibraryStore::Consumer::Context_Of(
 			"vs/platform/browserView/electron-browser/x.ts"
 		),
 		"electron-browser"
 	);
 
 	assert_eq!(
-		Store::Consumer::Context_Of(
+		LibraryStore::Consumer::Context_Of(
 			"vs/workbench/api/worker/extensionHostWorkerMain.ts"
 		),
 		"worker"
 	);
 
 	assert_eq!(
-		Store::Consumer::Context_Of("vs/workbench/contrib/foo/browser/x.ts"),
+		LibraryStore::Consumer::Context_Of("vs/workbench/contrib/foo/browser/x.ts"),
 		"browser/common"
 	);
 }

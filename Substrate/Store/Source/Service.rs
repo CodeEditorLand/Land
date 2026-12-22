@@ -1,4 +1,4 @@
-//! # Store::Service: the service identifiers VSCode declares, in the store
+//! # LibraryStore::Service: the service identifiers VSCode declares, in the store
 //!
 //! ## Contract
 //!

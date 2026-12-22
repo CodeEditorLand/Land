@@ -1,4 +1,4 @@
-//! # Store::Subscription: who listens to a rail
+//! # LibraryStore::Subscription: who listens to a rail
 //!
 //! ## Contract
 //!

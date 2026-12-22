@@ -10,6 +10,8 @@
 //!   whitespace-only text.
 //! - `Markdown::Row` and `Markdown::Rule` MUST not panic when fewer widths than
 //!   cells/alignments are supplied.
+//! - `File::Canonical::Fn` MUST drop a Windows `\\?\` verbatim disk prefix and
+//!   MUST still fall back to the original path when canonicalisation fails.
 //!
 //! ## Limits
 //!
@@ -90,4 +92,35 @@ fn Markdown_Row_And_Rule_Tolerate_Short_Widths() {
 		),
 		"| ----- | :-: |"
 	);
+}
+
+#[test]
+fn File_Canonical_Drops_Windows_Verbatim_Prefix() {
+	let Root = std::env::temp_dir()
+		.join(format!("HostedCanonical-{}", std::process::id()));
+
+	let _ = std::fs::remove_dir_all(&Root);
+
+	std::fs::create_dir_all(&Root).expect("scratch root");
+
+	let At = Hosted::File::Canonical::Fn(&Root);
+
+	#[cfg(windows)]
+	{
+		assert!(
+			!At.to_string_lossy().starts_with("\\\\?\\"),
+			"canonical path kept a verbatim prefix: {At:?}"
+		);
+	}
+
+	#[cfg(not(windows))]
+	{
+		assert_eq!(At, std::fs::canonicalize(&Root).expect("canonical"));
+	}
+
+	let Missing = Root.join("missing");
+
+	assert_eq!(Hosted::File::Canonical::Fn(&Missing), Missing);
+
+	let _ = std::fs::remove_dir_all(&Root);
 }

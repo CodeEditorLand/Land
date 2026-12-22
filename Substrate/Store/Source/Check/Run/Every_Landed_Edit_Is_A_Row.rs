@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Landed_Edit_Is_A_Row: every change row carries a path, digest and date
+//! # LibraryStore::Check::Run::Every_Landed_Edit_Is_A_Row: every change row carries a path, digest and date
 //!
 //! ## Contract
 //!

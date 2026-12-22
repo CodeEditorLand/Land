@@ -1,4 +1,4 @@
-//! # Store::View: read-only derived declarations
+//! # LibraryStore::View: read-only derived declarations
 //!
 //! ## Contract
 //!
@@ -43,7 +43,7 @@ Family! {
 		/// The output: a projection name, a `Generated` table, or a result name.
 		Output: String,
 
-		/// Where the view came from (`Store::Model`, `Rest`, `Maintain`).
+		/// Where the view came from (`LibraryStore::Model`, `Rest`, `Maintain`).
 		Derivation: String,
 
 		/// `true` when the view is shared (no per-caller context).
@@ -157,7 +157,7 @@ fn Snapshot_Of(Store:&std::path::Path, Each:&Type) -> Result<Snapshot, String> {
 /// Fold the public families' projections into `View` rows: one view per
 /// family that declares a `Projection` - `ID` `Store/<Title>`, `Element`
 /// `Store`, `Reads` `[Family]`, `Output` `<Title>.md`, `Derivation`
-/// `Store::Model`, shared (`Anonymous: true`). Sorted by `ID`.
+/// `LibraryStore::Model`, shared (`Anonymous: true`). Sorted by `ID`.
 pub fn Derive(Store:&std::path::Path) -> Result<Vec<Type>, String> {
 	let _ = Store;
 

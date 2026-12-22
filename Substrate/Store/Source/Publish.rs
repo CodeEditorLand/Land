@@ -1,4 +1,4 @@
-//! # Store::Publish: an Element says what it made
+//! # LibraryStore::Publish: an Element says what it made
 //!
 //! ## Contract
 //!

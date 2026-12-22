@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Schema_Migration_Safe: every stored projection schema matches its family
+//! # LibraryStore::Check::Run::Schema_Migration_Safe: every stored projection schema matches its family
 //!
 //! ## Contract
 //!

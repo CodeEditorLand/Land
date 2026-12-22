@@ -7,9 +7,6 @@
 # Own workspace root, so the dependencies it inherits live here rather than in
 # Land's root manifest.
 [workspace.dependencies]
-# --- Workspace crates ---
-Hosted = { path = "../../Substrate/Hosted" }
-
 # --- External crates ---
 bbtree = { path = "../../Dependency/Development/Dependency/bbtree/bbtree" }
 clap = { version = "4.6.10", features = ["derive"] }
@@ -45,9 +42,6 @@ name = "ConsoleViewer"
 path = "Source/Main.rs"
 
 [dependencies]
-# --- Workspace crates ---
-Hosted = { workspace = true }
-
 # --- External crates ---
 bbtree = { workspace = true }
 clap = { workspace = true }

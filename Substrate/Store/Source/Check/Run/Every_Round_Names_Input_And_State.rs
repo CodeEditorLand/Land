@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Round_Names_Input_And_State: every round names its input digest and state hash
+//! # LibraryStore::Check::Run::Every_Round_Names_Input_And_State: every round names its input digest and state hash
 //!
 //! ## Contract
 //!

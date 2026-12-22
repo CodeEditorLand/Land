@@ -1,4 +1,4 @@
-//! # Store::Test::Column: typed columns derived from schema property signatures
+//! # LibraryStore::Test::Column: typed columns derived from schema property signatures
 //!
 //! ## Contract
 //!
@@ -45,7 +45,7 @@
 
 use std::path::PathBuf;
 
-use Store::{Column, Schema};
+use LibraryStore::{Column, Schema};
 
 mod Support;
 

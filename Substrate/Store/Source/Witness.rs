@@ -1,4 +1,4 @@
-//! # Store::Witness: one macro per symptom probe
+//! # LibraryStore::Witness: one macro per symptom probe
 //!
 //! ## Contract
 //!

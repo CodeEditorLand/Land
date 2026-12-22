@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Tool_Names_Tables: tools read and write only known tables
+//! # LibraryStore::Check::Run::Every_Tool_Names_Tables: tools read and write only known tables
 //!
 //! ## Contract
 //!

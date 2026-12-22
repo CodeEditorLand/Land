@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Conditions: the `Conditions` projection recipe
+//! # LibraryStore::Projector::Render::Conditions: the `Conditions` projection recipe
 //!
 //! ## Contract
 //!

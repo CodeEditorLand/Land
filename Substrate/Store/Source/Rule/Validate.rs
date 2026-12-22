@@ -1,4 +1,4 @@
-//! # Store::Rule::Validate: write-time validation of one rule row
+//! # LibraryStore::Rule::Validate: write-time validation of one rule row
 //!
 //! ## Contract
 //!

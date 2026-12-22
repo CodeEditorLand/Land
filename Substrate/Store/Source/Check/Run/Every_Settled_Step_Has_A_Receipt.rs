@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Settled_Step_Has_A_Receipt: a settled procedure plan has its receipt
+//! # LibraryStore::Check::Run::Every_Settled_Step_Has_A_Receipt: a settled procedure plan has its receipt
 //!
 //! ## Contract
 //!

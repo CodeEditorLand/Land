@@ -1,4 +1,4 @@
-//! # Store::Tool: an admitted, reusable mining or review tool
+//! # LibraryStore::Tool: an admitted, reusable mining or review tool
 //!
 //! ## Contract
 //!

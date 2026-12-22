@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Boundary_Names_A_Service: every boundary names an existing service
+//! # LibraryStore::Check::Run::Every_Boundary_Names_A_Service: every boundary names an existing service
 //!
 //! ## Contract
 //!

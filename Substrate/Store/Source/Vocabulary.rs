@@ -1,4 +1,4 @@
-//! # Store::Vocabulary: the identifiers and markers the products share
+//! # LibraryStore::Vocabulary: the identifiers and markers the products share
 //!
 //! ## Contract
 //!

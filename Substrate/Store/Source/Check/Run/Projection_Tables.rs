@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Projection_Tables: generated model tables are well formed
+//! # LibraryStore::Check::Run::Projection_Tables: generated model tables are well formed
 //!
 //! ## Contract
 //!

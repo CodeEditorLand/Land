@@ -1,4 +1,4 @@
-//! # Store::Test::Workaround: workaround row validation for fields, kind, status and regime tokens
+//! # LibraryStore::Test::Workaround: workaround row validation for fields, kind, status and regime tokens
 //!
 //! ## Contract
 //!
@@ -37,7 +37,7 @@
 
 use std::path::Path;
 
-use Store::Workaround::{Type, Validate};
+use LibraryStore::Workaround::{Type, Validate};
 
 fn Row() -> Type {
 	Type {

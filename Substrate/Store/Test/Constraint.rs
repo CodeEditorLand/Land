@@ -1,4 +1,4 @@
-//! # Store::Test::Constraint: constraint rows, refusals and selection derivation
+//! # LibraryStore::Test::Constraint: constraint rows, refusals and selection derivation
 //!
 //! ## Contract
 //!
@@ -59,11 +59,11 @@ fn desired_round_trips_through_a_scratch_store() {
 
 	let Store = Fixture.Store();
 
-	let Rows = Store::Constraint::Defaults();
+	let Rows = LibraryStore::Constraint::Defaults();
 
-	Store::Constraint::Write(&Store, &Rows).expect("writes constraints");
+	LibraryStore::Constraint::Write(&Store, &Rows).expect("writes constraints");
 
-	let Read = Store::Constraint::Read(&Store).expect("reads constraints");
+	let Read = LibraryStore::Constraint::Read(&Store).expect("reads constraints");
 
 	assert_eq!(Read, Rows);
 }
@@ -74,25 +74,25 @@ fn desired_refuses_an_empty_host_or_conflicting_lists() {
 
 	let Store = Fixture.Store();
 
-	let Base = Store::Constraint::Defaults()
+	let Base = LibraryStore::Constraint::Defaults()
 		.into_iter()
 		.next()
 		.expect("default constraint row");
 
 	let No_Host =
-		Store::Constraint::Type { Host:String::new(), ..Base.clone() };
+		LibraryStore::Constraint::Type { Host:String::new(), ..Base.clone() };
 
-	let Error = Store::Constraint::Write(&Store, &[No_Host])
+	let Error = LibraryStore::Constraint::Write(&Store, &[No_Host])
 		.expect_err("an empty host is refused at write");
 
 	assert!(Error.contains("host"), "error names the host: {Error}");
 
-	let Both = Store::Constraint::Type {
+	let Both = LibraryStore::Constraint::Type {
 		Forbidden:vec![String::from("Window")],
 		..Base.clone()
 	};
 
-	let Error = Store::Constraint::Write(&Store, &[Both])
+	let Error = LibraryStore::Constraint::Write(&Store, &[Both])
 		.expect_err("an id in both lists is refused at write");
 
 	assert!(
@@ -103,20 +103,20 @@ fn desired_refuses_an_empty_host_or_conflicting_lists() {
 
 #[test]
 fn selection_defaults_equal_the_solver_on_default_rows() {
-	let Wanted = Store::Constraint::Defaults()
+	let Wanted = LibraryStore::Constraint::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Active")
 		.expect("the active constraint row");
 
-	let Compositions = Store::Composition::Defaults();
+	let Compositions = LibraryStore::Composition::Defaults();
 
-	let Capabilities = Store::Capability::Defaults();
+	let Capabilities = LibraryStore::Capability::Defaults();
 
 	let Derived =
-		Store::Selection::Derive(&Wanted, &Compositions, &Capabilities)
+		LibraryStore::Selection::Derive(&Wanted, &Compositions, &Capabilities)
 			.expect("derives the default selection");
 
-	let Defaults = Store::Selection::Defaults();
+	let Defaults = LibraryStore::Selection::Defaults();
 
 	assert_eq!(Defaults, vec![Derived]);
 
@@ -135,16 +135,16 @@ fn selection_derive_reducer_writes_the_active_selection_and_a_reduction() {
 
 	let Store = Fixture.Store();
 
-	Store::Constraint::Write(&Store, &Store::Constraint::Defaults())
+	LibraryStore::Constraint::Write(&Store, &LibraryStore::Constraint::Defaults())
 		.expect("writes constraints");
 
-	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+	LibraryStore::Capability::Write(&Store, &LibraryStore::Capability::Defaults())
 		.expect("writes capabilities");
 
-	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+	LibraryStore::Composition::Write(&Store, &LibraryStore::Composition::Defaults())
 		.expect("writes compositions");
 
-	let Summary = Store::Reducer::Run(&Store, "Selection::Derive")
+	let Summary = LibraryStore::Reducer::Run(&Store, "Selection::Derive")
 		.expect("runs Selection::Derive");
 
 	assert!(
@@ -152,7 +152,7 @@ fn selection_derive_reducer_writes_the_active_selection_and_a_reduction() {
 		"the summary names the reducer: {Summary}"
 	);
 
-	let Active = Store::Selection::Active(&Store).expect("active selection");
+	let Active = LibraryStore::Selection::Active(&Store).expect("active selection");
 
 	assert_eq!(Active.ID, "Active");
 
@@ -160,7 +160,7 @@ fn selection_derive_reducer_writes_the_active_selection_and_a_reduction() {
 
 	assert_eq!(Active.Host, "Desktop");
 
-	let Reductions = Store::Reduction::Read(&Store).expect("reads reductions");
+	let Reductions = LibraryStore::Reduction::Read(&Store).expect("reads reductions");
 
 	assert!(
 		Reductions
@@ -174,7 +174,7 @@ fn selection_derive_reducer_writes_the_active_selection_and_a_reduction() {
 fn from_mountain_yields_desktop_and_three_required() {
 	let Features = vec![(String::from("tauri_ipc"), true)];
 
-	let Row = Store::Constraint::From("Mountain", &Features)
+	let Row = LibraryStore::Constraint::From("Mountain", &Features)
 		.expect("Mountain maps to a constraint row");
 
 	assert_eq!(Row.ID, "Active");
@@ -200,7 +200,7 @@ fn from_browser_with_tauri_ipc_yields_desktop() {
 		(String::from("mountain_providers"), false),
 	];
 
-	let Row = Store::Constraint::From("Browser", &Features)
+	let Row = LibraryStore::Constraint::From("Browser", &Features)
 		.expect("Browser with tauri_ipc maps to a constraint row");
 
 	assert_eq!(Row.ID, "Active");
@@ -226,7 +226,7 @@ fn from_browser_without_host_features_yields_server() {
 		(String::from("mountain_providers"), false),
 	];
 
-	let Row = Store::Constraint::From("Browser", &Features)
+	let Row = LibraryStore::Constraint::From("Browser", &Features)
 		.expect("Browser without host features maps to a constraint row");
 
 	assert_eq!(Row.ID, "Active");
@@ -240,7 +240,7 @@ fn from_browser_without_host_features_yields_server() {
 
 #[test]
 fn from_empty_features_is_refused_as_bundler() {
-	let Error = Store::Constraint::From("Browser", &[])
+	let Error = LibraryStore::Constraint::From("Browser", &[])
 		.expect_err("a profile with no features has no host");
 
 	assert!(
@@ -253,7 +253,7 @@ fn from_empty_features_is_refused_as_bundler() {
 fn from_electron_is_refused_by_name() {
 	let Features = vec![(String::from("tauri_ipc"), true)];
 
-	let Error = Store::Constraint::From("Electron", &Features)
+	let Error = LibraryStore::Constraint::From("Electron", &Features)
 		.expect_err("Electron has no destination yet");
 
 	assert!(
@@ -266,7 +266,7 @@ fn from_electron_is_refused_by_name() {
 fn from_unknown_workbench_is_refused_by_name() {
 	let Features = vec![(String::from("tauri_ipc"), true)];
 
-	let Error = Store::Constraint::From("Widget", &Features)
+	let Error = LibraryStore::Constraint::From("Widget", &Features)
 		.expect_err("an unknown workbench is refused");
 
 	assert!(
@@ -277,25 +277,25 @@ fn from_unknown_workbench_is_refused_by_name() {
 
 #[test]
 fn from_round_trips_through_selection_derive() {
-	let Compositions = Store::Composition::Defaults();
+	let Compositions = LibraryStore::Composition::Defaults();
 
-	let Capabilities = Store::Capability::Defaults();
+	let Capabilities = LibraryStore::Capability::Defaults();
 
-	let Mountain = Store::Constraint::From(
+	let Mountain = LibraryStore::Constraint::From(
 		"Mountain",
 		&[(String::from("tauri_ipc"), true)],
 	)
 	.expect("Mountain maps to a constraint row");
 
 	let Derived =
-		Store::Selection::Derive(&Mountain, &Compositions, &Capabilities)
+		LibraryStore::Selection::Derive(&Mountain, &Compositions, &Capabilities)
 			.expect("Mountain row derives a selection");
 
 	assert_eq!(Derived.Composition, "Desktop+Sky");
 
 	assert_eq!(Derived.Host, "Desktop");
 
-	let Web_Browser = Store::Constraint::From(
+	let Web_Browser = LibraryStore::Constraint::From(
 		"Browser",
 		&[
 			(String::from("tauri_ipc"), false),
@@ -305,7 +305,7 @@ fn from_round_trips_through_selection_derive() {
 	.expect("web-browser maps to a constraint row");
 
 	let Derived =
-		Store::Selection::Derive(&Web_Browser, &Compositions, &Capabilities)
+		LibraryStore::Selection::Derive(&Web_Browser, &Compositions, &Capabilities)
 			.expect("web-browser row derives a selection");
 
 	assert_eq!(Derived.Composition, "Headless");

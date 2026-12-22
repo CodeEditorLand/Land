@@ -1,4 +1,4 @@
-//! # Store::Host_Override: a per-port overload of a host provider binding
+//! # LibraryStore::Host_Override: a per-port overload of a host provider binding
 //!
 //! ## Contract
 //!

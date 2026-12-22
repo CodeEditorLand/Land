@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Concept_Fold: fold concepts
+//! # LibraryStore::Reducer::Run::Concept_Fold: fold concepts
 //!
 //! ## Contract
 //!

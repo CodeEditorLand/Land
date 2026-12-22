@@ -1,4 +1,4 @@
-//! # Store::Model: the projection template every owner uses
+//! # LibraryStore::Model: the projection template every owner uses
 //!
 //! ## Contract
 //!
@@ -22,7 +22,7 @@ use crate::{Receipt, Requirement};
 ///
 /// The plan const lives inside the generated function, so a projection is one
 /// invocation instead of a plan const, a render function and a registry entry
-/// at three sites. `$Rows` is the store reader (`Store::X::Read`); `$Title` is
+/// at three sites. `$Rows` is the store reader (`LibraryStore::X::Read`); `$Title` is
 /// the projection title the requirements and the Model file use.
 #[macro_export]
 macro_rules! Projection {

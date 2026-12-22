@@ -1,4 +1,4 @@
-//! # Store::Condition: the host conditions the source asks about, in the store
+//! # LibraryStore::Condition: the host conditions the source asks about, in the store
 //!
 //! ## Contract
 //!

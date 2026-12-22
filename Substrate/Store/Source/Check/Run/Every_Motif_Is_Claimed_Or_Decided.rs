@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Motif_Is_Claimed_Or_Decided: every mined motif is claimed or ignored
+//! # LibraryStore::Check::Run::Every_Motif_Is_Claimed_Or_Decided: every mined motif is claimed or ignored
 //!
 //! ## Contract
 //!

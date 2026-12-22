@@ -1,4 +1,4 @@
-//! # Store::Feature: a capability as an Element-owned unit
+//! # LibraryStore::Feature: a capability as an Element-owned unit
 //!
 //! ## Contract
 //!
@@ -134,7 +134,7 @@ pub const Type_Aliases:&[(&str, &[&str])] = &[
 	),
 ];
 
-/// Derive Feature rows from the VSCode declarations (`Store::Schema`) and the
+/// Derive Feature rows from the VSCode declarations (`LibraryStore::Schema`) and the
 /// capabilities/routes the build already records. The VSCode type is the power
 /// source: a capability id is resolved to a declaration named `ID` or `I{ID}`;
 /// when none exists the row is kept with an empty `Type` (a named hole).

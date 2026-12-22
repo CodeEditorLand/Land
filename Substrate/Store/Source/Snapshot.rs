@@ -1,4 +1,4 @@
-//! # Store::Snapshot: one open, every table in memory
+//! # LibraryStore::Snapshot: one open, every table in memory
 //!
 //! ## Contract
 //!
@@ -58,7 +58,7 @@ pub struct Emit {
 pub fn Emit_Load(Store:&Path) -> Result<Emit, String> {
 	Emit_Load_Optional(Store)?.ok_or_else(|| {
 		String::from(
-			"no `Active` selection row: run `store select <store> \
+			"no `Active` selection row: run `Store select <store> \
 			 <composition>`",
 		)
 	})

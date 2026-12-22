@@ -1,4 +1,4 @@
-//! # Store::Check::Run: evaluate the built-in checks
+//! # LibraryStore::Check::Run: evaluate the built-in checks
 //!
 //! ## Contract
 //!

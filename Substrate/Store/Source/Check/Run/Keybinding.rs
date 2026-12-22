@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Keybinding: keybinding and menu rows name real source lines
+//! # LibraryStore::Check::Run::Keybinding: keybinding and menu rows name real source lines
 //!
 //! ## Contract
 //!

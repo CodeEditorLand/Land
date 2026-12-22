@@ -3,24 +3,23 @@
 > [!IMPORTANT] **Current architecture (supersedes the details below).** Where
 > this document and the source disagree, the source wins.
 >
-> - **16 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Grove`,
->   `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`, `Water`,
->   `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the compiled VS
->   Code tree.
-> - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
->   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
->   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
->   (`LAND_EXTHOST_CHILD` is gone).
+> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Grove`,
+>   `Maintain`, `Mist`, `Mountain`, `Output`, `Rest`, `SideCar`, `Sky`, `Vine`,
+>   `Water`, `Wind`, `Worker`. `Output` is the build entry point; `Rest` owns
+>   the compiled VS Code tree.
+> - **Cocoon**: `Node.js` host of the vanilla VS Code `extensionHostProcess.js`
+>   from `Rest` (`RPCProtocol` / `MainContext` / `ExtHostContext`). No separate
+>   `vscode` shim. The default path is single-process; `Child` and `Stdio`
+>   variants remain available.
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
->   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
->   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 127 `sky://`
+> - **Wind**: `Electron`→`Tauri` compatibility layer; owns the route manifest in
+>   `Source/Configuration/{Route,RouteCatalog}.ts`, which `Sky` consumes through
+>   `@codeeditorland/wind`.
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 148 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain `Configuration/Generated` and the Wind
->   `SurfaceTable`.
-> - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
+> - **Water**: emits Mountain `Configuration/Generated`.
+> - **Maintain**: `Rust` CLI verbs; shell build steps run through each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
 >   `PostHog*` variables or mentions below are historical and inert.
@@ -28,8 +27,8 @@
 >   `Maintain Build --Variant <name>`.
 
 This is the master index for the Land code editor's GitHub-facing documentation.
-Every document in `Documentation/GitHub/` and all per-Element
-`Documentation/GitHub/` directories is catalogued here.
+It catalogues the main documents in `Documentation/GitHub/` and the per-Element
+`Documentation/GitHub/` directories.
 
 ```mermaid
 graph TB
@@ -75,7 +74,7 @@ interactions.
 | Document                                                         | Lines | Topics                                                                                                                                                                                                                                                  |
 | ---------------------------------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`Architecture.md`](Architecture.md)                             | 360+  | Process model, component map, IPC architecture, service layers, data flow patterns                                                                                                                                                                      |
-| [`EditorCore.md`](EditorCore.md)                                 | 440+  | Workbench adaptation, Wind service layer (~40 services), Layer stacks, command dispatch, workbench variants                                                                                                                                             |
+| [`EditorCore.md`](EditorCore.md)                                 | 440+  | Workbench adaptation, Wind service layer, service composition, command dispatch, workbench variants                                                                                                                                                     |
 | [`Polyfills.md`](Polyfills.md)                                   | 480+  | Preload.ts shim, SkyBridge, Cocoon prelude, Rest compiled tree, Worker SW, LandFix diagnostics, OTLP telemetry bridge                                                                                                                                   |
 | [`RustInfrastructure.md`](RustInfrastructure.md)                 | 640+  | Common traits, Echo scheduler, Mountain internals, Mist DNS, Air daemon, Rest OXC, SideCar, Grove                                                                                                                                                       |
 | [`InterComponentProtocol.md`](InterComponentProtocol.md)         | 610+  | Tauri IPC catalog, Vine gRPC proto definitions, Spine protocol, connection lifecycle, health monitoring                                                                                                                                                 |
@@ -122,9 +121,9 @@ operations.
 
 ## Per-Element Documentation 🗺️
 
-Each Land Element has an `Architecture.md` in its own `Documentation/GitHub/`
-directory covering internal module structure, data flow, and implementation
-details.
+Each Land Element with a `Documentation/GitHub/` directory has an
+`Architecture.md` there, covering internal module structure, data flow, and
+implementation details.
 
 ### Rust Elements 🦀
 
@@ -135,18 +134,18 @@ details.
 | **Mountain** | Primary Tauri backend, gRPC host, sidecar orchestrator         | Common, Echo, Mist   | [`Architecture.md`](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) |
 | **Air**      | Background daemon: updates, indexing, crypto                   | Common, Mist         | [`Architecture.md`](https://github.com/CodeEditorLand/Air/tree/Current/Documentation/GitHub/Architecture.md)      |
 | **Mist**     | Local DNS server for `*.editor.land`                           | Common               | [`Architecture.md`](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/Architecture.md)     |
-| **Grove**    | WASM extension host (WASMtime)                                 | Common               | [`Architecture.md`](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/Architecture.md)    |
+| **Grove**    | WASM extension host (Wasmtime)                                 | Common               | [`Architecture.md`](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/Architecture.md)    |
 | **Rest**     | OXC-based TypeScript compiler                                  | Common               | [`Architecture.md`](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/Architecture.md)     |
 | **SideCar**  | Vendored Node.js runtime manager                               | Common, Mist         | [`Architecture.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)  |
 
 ### TypeScript Elements 📜
 
-| Element    | Role                                                                   | Framework    | Doc                                                                                                             |
-| ---------- | ---------------------------------------------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------- |
-| **Cocoon** | Single-process Node.js host of vanilla `extensionHostProcess.js`       | Node.js      | [`Architecture.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md) |
-| **Wind**   | Electron→Tauri compatibility layer; owns `SurfaceTable.ts`/`Module.ts` | Vite         | [`Architecture.md`](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md)   |
-| **Sky**    | Astro-based UI component layer                                         | Astro + Vite | [`Architecture.md`](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md)    |
-| **Worker** | Service worker: caching, CSS interceptor                               | ESBuild      | [`Architecture.md`](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/Architecture.md) |
+| Element    | Role                                                             | Framework    | Doc                                                                                                             |
+| ---------- | ---------------------------------------------------------------- | ------------ | --------------------------------------------------------------------------------------------------------------- |
+| **Cocoon** | Single-process Node.js host of vanilla `extensionHostProcess.js` | Node.js      | [`Architecture.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md) |
+| **Wind**   | Electron→Tauri compatibility layer; owns the route manifest      | Vite         | [`Architecture.md`](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md)   |
+| **Sky**    | Astro-based UI component layer                                   | Astro + Vite | [`Architecture.md`](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md)    |
+| **Worker** | Service worker: caching, CSS interceptor                         | ESBuild      | [`Architecture.md`](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/Architecture.md) |
 
 ### Protocol Layer 🔌
 
@@ -158,24 +157,24 @@ details.
 
 ## Legacy / Pre-existing Deep Dives 🔬
 
-Each Element also contains a `DeepDive.md` in its `Documentation/GitHub/`
+Most Elements also contain a `DeepDive.md` in their `Documentation/GitHub/`
 directory. These pre-existing documents provide historical technical depth and
 may contain implementation notes not yet migrated to `Architecture.md`.
 
 | Element      | DeepDive                                                                                                  | Topics                                                                   |
 | ------------ | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | **Air**      | [`DeepDive.md`](https://github.com/CodeEditorLand/Air/tree/Current/Documentation/GitHub/DeepDive.md)      | Daemon architecture, gRPC server, update lifecycle, downloader           |
-| **Cocoon**   | [`DeepDive.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/DeepDive.md)   | Extension host, Effect-TS composition, service providers, gRPC client    |
+| **Cocoon**   | [`DeepDive.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/DeepDive.md)   | Extension host, protocol composition, service providers, gRPC client     |
 | **Common**   | [`DeepDive.md`](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/DeepDive.md)   | ActionEffect system, Environment DI, trait architecture, service lifting |
 | **Echo**     | [`DeepDive.md`](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/DeepDive.md)     | Work-stealing queues, priority scheduling, performance benchmarks        |
-| **Grove**    | [`DeepDive.md`](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/DeepDive.md)    | 5-layer architecture, WASMtime sandbox, transport strategies             |
-| **Mist**     | [`DeepDive.md`](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/DeepDive.md)     | DNS zone, forward allowlisting, DNSSEC signing                           |
+| **Grove**    | [`DeepDive.md`](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/DeepDive.md)    | 5-layer architecture, Wasmtime sandbox, transport strategies             |
+| **Mist**     | [`DeepDive.md`](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/DeepDive.md)     | DNS zone, refusal boundary, WebSocket transport                          |
 | **Mountain** | [`DeepDive.md`](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/DeepDive.md) | ApplicationRunTime, AppState, vine gRPC, process management              |
 | **Rest**     | [`DeepDive.md`](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/DeepDive.md)     | OXC parser/transformer/codegen pipeline, parallel compilation            |
 | **SideCar**  | [`DeepDive.md`](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/DeepDive.md)  | Binary resolution, download system, spawn configuration                  |
 | **Sky**      | [`DeepDive.md`](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/DeepDive.md)      | Astro page architecture, workbench variants, SkyBridge                   |
 | **Vine**     | [`DeepDive.md`](https://github.com/CodeEditorLand/Vine/tree/Current/Documentation/GitHub/DeepDive.md)     | Proto definitions, gRPC services, code generation                        |
-| **Wind**     | [`DeepDive.md`](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/DeepDive.md)     | Effect-TS services, Preload.ts, Tauri integration                        |
+| **Wind**     | [`DeepDive.md`](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/DeepDive.md)     | UI services, Preload.ts, Tauri integration                               |
 | **Worker**   | [`DeepDive.md`](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/DeepDive.md)   | Caching strategies, CSS interceptor, service worker lifecycle            |
 
 ### Element-Specific Supplementary Docs 📎
@@ -183,20 +182,20 @@ may contain implementation notes not yet migrated to `Architecture.md`.
 Some Elements contain additional documentation beyond `DeepDive.md` and
 `Architecture.md`:
 
-| Element      | File                                                                                                                                      | Topics                                                |
-| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| **Mountain** | [`NamingConventions.md`](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/NamingConventions.md)               | PascalCase conventions, provider/ DTO naming          |
-| **Echo**     | [`Todo.md`](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Todo.md)                                             | Community contribution guide, 9 TODOs across 6 levels |
-| **Cocoon**   | [`CocoonImplementationPlan.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/CocoonImplementationPlan.md)   | Integration plan and synchronization status           |
-| **Cocoon**   | [`RefactoringStrategy.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/RefactoringStrategy.md)             | File split plan, naming conventions                   |
-| **Cocoon**   | [`VsCodeValidationChecklist.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/VsCodeValidationChecklist.md) | VS Code API compatibility validation                  |
+| Element      | File                                                                                                                                      | Topics                                       |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| **Mountain** | [`NamingConventions.md`](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/NamingConventions.md)               | PascalCase conventions, provider/ DTO naming |
+| **Echo**     | [`CONTRIBUTING.md`](https://github.com/CodeEditorLand/Echo/tree/Current/CONTRIBUTING.md)                                                  | Community contribution guide                 |
+| **Cocoon**   | [`CocoonImplementationPlan.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/CocoonImplementationPlan.md)   | Integration plan and synchronization status  |
+| **Cocoon**   | [`RefactoringStrategy.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/RefactoringStrategy.md)             | File split plan, naming conventions          |
+| **Cocoon**   | [`VsCodeValidationChecklist.md`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/VsCodeValidationChecklist.md) | VS Code API compatibility validation         |
 
 ---
 
 ## Related Documentation 📖
 
 - [`Documentation/Module/Telemetry/`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/Module/Telemetry/) -
-  Telemetry system docs (Effect-OTel, Sidecars, Tree-Shaking)
+  Telemetry system docs (OTLP, Sidecars, Tree-Shaking)
 - `CHANGELOG.md` - Project changelog
 - `CONTRIBUTING.md` - Contribution guidelines
 - [`Building.md`](Building.md) - Build instructions and prerequisites
@@ -233,7 +232,7 @@ Some Elements contain additional documentation beyond `DeepDive.md` and
 | Covers 100% of Emitter events                                  | Covers 15 of 22 domains (growing)                  |
 | 6 hook layers (ErrorHandler→Timing)                            | 3 intercept strategies (IPC/DI/Audit)              |
 | <2% prod overhead (sampled)                                    | <1% overhead (passthrough)                         |
-| `Land/.../Shim/Intercept/*.ts`                                 | `Land/.../Wind/Source/Shim/*.ts`                   |
+| `Output/Source/Service/CEL/Land/Shim/Intercept/*.ts`           | `Wind/Source/Shim/*.ts`                            |
 | [Docs: Low-Level Shim](https://editor.land/doc/low-level-shim) | [Docs: Coverage](https://editor.land/doc/coverage) |
 
 > ⚠️ **EXPERIMENTAL** - Gated behind `TierShim` env var (default: `None`). See

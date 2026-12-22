@@ -1,4 +1,4 @@
-//! # Store::Machine::States: the state set of one machine
+//! # LibraryStore::Machine::States: the state set of one machine
 //!
 //! ## Contract
 //!

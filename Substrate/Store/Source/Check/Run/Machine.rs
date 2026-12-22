@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Machine: machines have transitions, an initial state and a terminal state
+//! # LibraryStore::Check::Run::Machine: machines have transitions, an initial state and a terminal state
 //!
 //! ## Contract
 //!

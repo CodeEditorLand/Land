@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Element_Changes_Projection_Current: every Element with a Model has its Changes projection
+//! # LibraryStore::Check::Run::Element_Changes_Projection_Current: every Element with a Model has its Changes projection
 //!
 //! ## Contract
 //!

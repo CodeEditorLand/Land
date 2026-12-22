@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Manifests: the `Manifests` projection recipe
+//! # LibraryStore::Projector::Render::Manifests: the `Manifests` projection recipe
 //!
 //! ## Contract
 //!

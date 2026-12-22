@@ -33,8 +33,10 @@ services:
 
     Viewer:
         build:
-            context: ./ConsoleViewer
-            dockerfile: ../ConsoleViewer.Dockerfile
+            # The context is the Land root: ConsoleViewer's Cargo.toml has a
+            # path dependency on the vendored bbtree crate under Dependency/.
+            context: ..
+            dockerfile: Container/ConsoleViewer.Dockerfile
         image: land-console-viewer:local
         container_name: Land-Console-Viewer
         restart: unless-stopped

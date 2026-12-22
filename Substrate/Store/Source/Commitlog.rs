@@ -1,4 +1,4 @@
-//! # Store::Commitlog: one append-only record per committed transaction
+//! # LibraryStore::Commitlog: one append-only record per committed transaction
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Capability: what a composition can provide, and whether it compiles in
+//! # LibraryStore::Capability: what a composition can provide, and whether it compiles in
 //!
 //! ## Contract
 //!

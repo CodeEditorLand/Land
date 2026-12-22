@@ -1,4 +1,4 @@
-//! # Store::Test::View: incremental view refresh and the safe migration allow-list
+//! # LibraryStore::Test::View: incremental view refresh and the safe migration allow-list
 //!
 //! ## Contract
 //!
@@ -42,7 +42,7 @@
 
 use std::path::PathBuf;
 
-use Store::{Migration, View};
+use LibraryStore::{Migration, View};
 
 mod Support;
 

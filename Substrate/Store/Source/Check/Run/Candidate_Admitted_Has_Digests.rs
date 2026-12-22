@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Candidate_Admitted_Has_Digests: admitted candidates carry provenance
+//! # LibraryStore::Check::Run::Candidate_Admitted_Has_Digests: admitted candidates carry provenance
 //!
 //! ## Contract
 //!

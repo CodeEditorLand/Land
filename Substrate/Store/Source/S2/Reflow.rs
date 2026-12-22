@@ -1,4 +1,4 @@
-//! # Store::S2::Reflow: recompute an S2 row's cover and digest from its path
+//! # LibraryStore::S2::Reflow: recompute an S2 row's cover and digest from its path
 //!
 //! ## Contract
 //!

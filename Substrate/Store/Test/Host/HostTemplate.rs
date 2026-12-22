@@ -1,4 +1,4 @@
-//! # Store::Test::HostTemplate: template validation, binding lookup, overload derivation and substitution
+//! # LibraryStore::Test::HostTemplate: template validation, binding lookup, overload derivation and substitution
 //!
 //! ## Contract
 //!
@@ -44,7 +44,7 @@
 
 use std::path::Path;
 
-use Store::Host;
+use LibraryStore::Host;
 
 #[path = "../Support.rs"]
 mod Support;
@@ -161,7 +161,7 @@ fn Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One() {
 	assert_eq!(Swap.State, "Active");
 
 	assert!(
-		Store::Host::Substitution::Validate(Path::new(""), &Swap).is_ok(),
+		LibraryStore::Host::Substitution::Validate(Path::new(""), &Swap).is_ok(),
 		"the derived substitution validates"
 	);
 
@@ -181,7 +181,7 @@ fn Substitute_Admits_A_Complete_Target_And_Refuses_A_Partial_One() {
 fn A_Template_Derives_The_HostProvider_Row() {
 	let Tauri = Host::Template::Defaults().remove(0);
 
-	let Base = Store::Host::Provider::Defaults().remove(0);
+	let Base = LibraryStore::Host::Provider::Defaults().remove(0);
 
 	let Derived = Host::Template::Provider_For(
 		&Tauri,

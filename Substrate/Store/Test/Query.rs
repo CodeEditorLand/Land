@@ -1,4 +1,4 @@
-//! # Store::Test::Query: the query graph memoises and invalidates
+//! # LibraryStore::Test::Query: the query graph memoises and invalidates
 //!
 //! ## Contract
 //!
@@ -38,7 +38,7 @@
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use salsa::Setter;
-use Store::{
+use LibraryStore::{
 	Publish::Published,
 	Query::{Artefact, Cfg, Database, Table},
 };
@@ -143,6 +143,6 @@ fn cfg_query_agrees_with_the_one_implementation() {
 
 	assert_eq!(
 		Cfg::Fn(&Database, Input).as_str(),
-		Store::Emit::Cfg_Flags_From(&[], &[]).as_str()
+		LibraryStore::Emit::Cfg_Flags_From(&[], &[]).as_str()
 	);
 }

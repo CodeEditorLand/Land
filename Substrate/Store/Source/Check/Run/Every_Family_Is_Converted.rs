@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Family_Is_Converted: no family module hand-rolls Write or Read
+//! # LibraryStore::Check::Run::Every_Family_Is_Converted: no family module hand-rolls Write or Read
 //!
 //! ## Contract
 //!

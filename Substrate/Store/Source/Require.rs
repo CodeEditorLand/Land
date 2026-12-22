@@ -1,4 +1,4 @@
-//! # Store::Require: the tools and pinned packages the update pass needs
+//! # LibraryStore::Require: the tools and pinned packages the update pass needs
 //!
 //! ## Contract
 //!

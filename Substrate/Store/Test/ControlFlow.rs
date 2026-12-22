@@ -1,4 +1,4 @@
-//! # Store::Test::ControlFlow: control-flow template and projection validation
+//! # LibraryStore::Test::ControlFlow: control-flow template and projection validation
 //!
 //! ## Contract
 //!
@@ -44,7 +44,7 @@
 
 use std::path::Path;
 
-use Store::{ControlFlow, FlowProjection};
+use LibraryStore::{ControlFlow, FlowProjection};
 
 mod Support;
 

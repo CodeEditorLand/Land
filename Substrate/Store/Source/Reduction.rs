@@ -1,4 +1,4 @@
-//! # Store::Reduction: the reducer event journal
+//! # LibraryStore::Reduction: the reducer event journal
 //!
 //! ## Contract
 //!

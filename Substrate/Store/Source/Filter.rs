@@ -1,4 +1,4 @@
-//! # Store::Filter: row-level security filters declared in the root
+//! # LibraryStore::Filter: row-level security filters declared in the root
 //!
 //! ## Contract
 //!

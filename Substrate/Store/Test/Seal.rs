@@ -1,4 +1,4 @@
-//! # Store::Test::Seal: digest convention, required fields, closed sets and row lookup
+//! # LibraryStore::Test::Seal: digest convention, required fields, closed sets and row lookup
 //!
 //! ## Contract
 //!
@@ -42,7 +42,7 @@
 
 use std::path::Path;
 
-use Store::{Mechanism, Seal};
+use LibraryStore::{Mechanism, Seal};
 
 mod Support;
 

@@ -1,4 +1,4 @@
-//! # Store::Test::Discard: typed null acknowledgements and the silent-null scan
+//! # LibraryStore::Test::Discard: typed null acknowledgements and the silent-null scan
 //!
 //! ## Contract
 //!
@@ -16,7 +16,7 @@
 //! - The scan checks exact dispatch-table forms; semantic truth of a reason is
 //!   not provable here.
 
-use Store::Discard;
+use LibraryStore::Discard;
 
 #[test]
 fn ack_answers_null_and_keeps_its_reason() {

@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Reducer_Has_A_Dispatcher: every Store reducer has a dispatcher arm
+//! # LibraryStore::Check::Run::Every_Reducer_Has_A_Dispatcher: every Store reducer has a dispatcher arm
 //!
 //! ## Contract
 //!

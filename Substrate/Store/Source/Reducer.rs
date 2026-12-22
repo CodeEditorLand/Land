@@ -1,4 +1,4 @@
-//! # Store::Reducer: the registered reducers and what they read and write
+//! # LibraryStore::Reducer: the registered reducers and what they read and write
 //!
 //! ## Contract
 //!

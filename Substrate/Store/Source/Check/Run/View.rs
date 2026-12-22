@@ -1,4 +1,4 @@
-//! # Store::Check::Run::View: views read only family tables and name their projection
+//! # LibraryStore::Check::Run::View: views read only family tables and name their projection
 //!
 //! ## Contract
 //!

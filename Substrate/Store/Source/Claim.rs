@@ -1,4 +1,4 @@
-//! # Store::Claim: an Element's request for knowledge, read from the store
+//! # LibraryStore::Claim: an Element's request for knowledge, read from the store
 //!
 //! ## Contract
 //!

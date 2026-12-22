@@ -1,4 +1,4 @@
-//! # Store::Placement: a build-time placement a reducer applies
+//! # LibraryStore::Placement: a build-time placement a reducer applies
 //!
 //! ## Contract
 //!

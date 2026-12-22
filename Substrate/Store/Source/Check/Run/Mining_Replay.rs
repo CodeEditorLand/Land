@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Mining_Replay: mine turns name candidates that exist
+//! # LibraryStore::Check::Run::Mining_Replay: mine turns name candidates that exist
 //!
 //! ## Contract
 //!

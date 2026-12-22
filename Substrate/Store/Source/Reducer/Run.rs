@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run: dispatch one reducer by id
+//! # LibraryStore::Reducer::Run: dispatch one reducer by id
 //!
 //! ## Contract
 //!

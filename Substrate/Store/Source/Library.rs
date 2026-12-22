@@ -254,3 +254,54 @@ pub mod FlowProjection;
 pub mod S2;
 
 pub mod Join;
+
+#[cfg(test)]
+mod Uri_Value_Test {
+	/// The decoded path for one JSON value.
+	fn Decode(Value:&serde_json::Value) -> String { S!(Uri_Value(Value)) }
+
+	/// The decoded path for one URL or path string.
+	fn Text(Value:&str) -> String {
+		Decode(&serde_json::Value::String(Value.to_string()))
+	}
+
+	/// The native expectation for a POSIX-rooted URL path.
+	fn Rooted(Path:&str) -> String {
+		match cfg!(windows) {
+			true => format!("\\{}", Path.replace('/', "\\")),
+
+			false => format!("/{Path}"),
+		}
+	}
+
+	/// The native expectation for a drive-letter URL path.
+	fn Driven(Path:&str) -> String {
+		match cfg!(windows) {
+			true => Path.replace('/', "\\"),
+
+			false => format!("/{Path}"),
+		}
+	}
+
+	#[test]
+	fn uri_value_decodes_file_urls_to_native_paths() {
+		assert_eq!(Text("file:///home/user/a%20b"), Rooted("home/user/a b"));
+
+		assert_eq!(Text("file:///C:/Users/x/a%20b"), Driven("C:/Users/x/a b"));
+
+		assert_eq!(Text("file://localhost/home/user/x"), Rooted("home/user/x"));
+
+		assert_eq!(Text("file:///C:/Users/x?q=1#frag"), Driven("C:/Users/x"));
+
+		assert_eq!(Text("/home/user/a%20b"), "/home/user/a%20b");
+
+		assert_eq!(Text("untitled:foo"), "untitled:foo");
+
+		assert_eq!(Text("vscode-file://foo/bar"), "vscode-file://foo/bar");
+
+		assert_eq!(
+			Decode(&serde_json::json!({ "uri": "file:///C:/Users/x" })),
+			Driven("C:/Users/x")
+		);
+	}
+}

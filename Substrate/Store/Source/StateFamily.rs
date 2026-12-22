@@ -1,4 +1,4 @@
-//! # Store::StateFamily: one VSCode state enum, modelled as a family
+//! # LibraryStore::StateFamily: one VSCode state enum, modelled as a family
 //!
 //! ## Contract
 //!

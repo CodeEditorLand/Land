@@ -165,13 +165,109 @@ L! {
 	shape Path_Value(Value) = Value |> Text_Value("path");
 
 	// A URI parameter arrives as `{ "uri": "file://..." }` or as a bare
-	// string; the `file://` scheme never reaches the filesystem.
+	// string. A `file:` URL is decoded to a filesystem path (percent escapes,
+	// the Windows `/C:/...` drive form, a `localhost` or UNC host and the
+	// query/fragment dropped); any other text is already a path or an opaque
+	// URI and passes through unchanged.
 	shape Uri_Value(Value) = quote {
-		(#Value)
-			.as_str()
-			.or_else(|| (#Value).get("uri").and_then(::serde_json::Value::as_str))
-			.unwrap_or("")
-			.replace("file://", "")
+		{
+			let Input = #Value;
+
+			let Text = Input
+				.as_str()
+				.or_else(|| Input.get("uri").and_then(::serde_json::Value::as_str))
+				.unwrap_or("");
+
+			let File = Text
+				.get(..5)
+				.is_some_and(|Prefix| Prefix.eq_ignore_ascii_case("file:"));
+
+			match File {
+				false => Text.to_string(),
+
+				true => {
+					let Raw = &Text[5..];
+
+					let (Host, Path) = match Raw.strip_prefix("//") {
+						Some(Rest) => match Rest.find('/') {
+							Some(At) => (&Rest[..At], &Rest[At..]),
+
+							None => (Rest, ""),
+						},
+
+						None => ("", Raw),
+					};
+
+					let Path = match Path.find(|Ch| Ch == '?' || Ch == '#') {
+						Some(At) => &Path[..At],
+
+						None => Path,
+					};
+
+					let Decode = |Text:&str| -> String {
+						let Bytes = Text.as_bytes();
+
+						let mut Out:Vec<u8> = Vec::with_capacity(Bytes.len());
+
+						let mut Index = 0usize;
+
+						while Index < Bytes.len() {
+							if Bytes[Index] == b'%' && Index + 2 < Bytes.len() {
+								let High = (Bytes[Index + 1] as char).to_digit(16);
+
+								let Low = (Bytes[Index + 2] as char).to_digit(16);
+
+								if let (Some(High), Some(Low)) = (High, Low) {
+									Out.push((High * 16 + Low) as u8);
+
+									Index += 3;
+
+									continue;
+								}
+							}
+
+							Out.push(Bytes[Index]);
+
+							Index += 1;
+						}
+
+						String::from_utf8_lossy(&Out).into_owned()
+					};
+
+					let Host = Decode(Host);
+
+					let Path = Decode(Path);
+
+					match ::std::path::MAIN_SEPARATOR == '\\' {
+						true => match Host.is_empty()
+							|| Host.eq_ignore_ascii_case("localhost")
+						{
+							true => {
+								let Drive = Path.as_bytes();
+
+								match Drive.len() >= 3
+									&& Drive[0] == b'/'
+									&& Drive[1].is_ascii_alphabetic()
+									&& Drive[2] == b':'
+								{
+									true => Path[1..].replace('/', "\\"),
+
+									false => Path.replace('/', "\\"),
+								}
+							},
+
+							false => format!(
+								"\\\\{}\\{}",
+								Host,
+								Path.trim_start_matches('/').replace('/', "\\")
+							),
+						},
+
+						false => Path,
+					}
+				},
+			}
+		}
 	};
 
 	// A text field may itself be `{ "value": "..." }`; read either shape.

@@ -1,4 +1,4 @@
-//! # Store::State::Replay: derive the delta rows and final state from steps
+//! # LibraryStore::State::Replay: derive the delta rows and final state from steps
 //!
 //! ## Contract
 //!

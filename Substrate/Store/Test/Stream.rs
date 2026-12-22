@@ -1,4 +1,4 @@
-//! # Store::Test::Stream: the commitlog feed resumes from a cursor
+//! # LibraryStore::Test::Stream: the commitlog feed resumes from a cursor
 //!
 //! ## Contract
 //!
@@ -38,7 +38,7 @@
 
 use std::path::PathBuf;
 
-use Store::Stream;
+use LibraryStore::Stream;
 
 mod Support;
 
@@ -50,9 +50,9 @@ fn since_walks_commits_and_resumes_from_a_cursor() {
 
 	assert_eq!(Stream::Cursor(&At).expect("cursor"), 0);
 
-	Store::Host::Entry::Write(
+	LibraryStore::Host::Entry::Write(
 		&At,
-		&[Store::Host::Entry::Type {
+		&[LibraryStore::Host::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),

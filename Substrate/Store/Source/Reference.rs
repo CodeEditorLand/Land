@@ -1,4 +1,4 @@
-//! # Store::Reference: external reference models, catalogued as rows
+//! # LibraryStore::Reference: external reference models, catalogued as rows
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Check: the compiler-like diagnostics pass
+//! # LibraryStore::Check: the compiler-like diagnostics pass
 //!
 //! ## Contract
 //!

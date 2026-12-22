@@ -1,4 +1,4 @@
-//! # Store::Poll: answer one Element's question against the store
+//! # LibraryStore::Poll: answer one Element's question against the store
 //!
 //! ## Contract
 //!

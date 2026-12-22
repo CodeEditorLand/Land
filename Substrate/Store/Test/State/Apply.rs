@@ -1,4 +1,4 @@
-//! # Store::Test::State::Apply: apply one delta to a state
+//! # LibraryStore::Test::State::Apply: apply one delta to a state
 //!
 //! ## Contract
 //!
@@ -14,7 +14,7 @@
 //!   multi-document stores.
 //! - No store file is opened; only pure `State`/`Delta` functions are tested.
 
-use Store::{Delta, State};
+use LibraryStore::{Delta, State};
 
 use super::Start;
 

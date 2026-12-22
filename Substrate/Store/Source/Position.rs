@@ -1,4 +1,4 @@
-//! # Store::Position: the derived position of each family (derived -> implemented)
+//! # LibraryStore::Position: the derived position of each family (derived -> implemented)
 //!
 //! ## Contract
 //!

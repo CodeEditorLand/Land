@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Replay: the `Replay` projection recipe
+//! # LibraryStore::Projector::Render::Replay: the `Replay` projection recipe
 //!
 //! ## Contract
 //!

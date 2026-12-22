@@ -1,4 +1,4 @@
-//! # Store::Test::Fanout: a write-set fans out to the views and hooks that react
+//! # LibraryStore::Test::Fanout: a write-set fans out to the views and hooks that react
 //!
 //! ## Contract
 //!
@@ -38,7 +38,7 @@
 
 use std::path::PathBuf;
 
-use Store::{Fanout, Hook, View};
+use LibraryStore::{Fanout, Hook, View};
 
 mod Support;
 
@@ -93,9 +93,9 @@ fn a_write_set_fans_out_to_views_and_hooks() {
 fn last_written_reads_the_commitlog_write_set() {
 	let At = Scratch("last");
 
-	Store::Host::Entry::Write(
+	LibraryStore::Host::Entry::Write(
 		&At,
-		&[Store::Host::Entry::Type {
+		&[LibraryStore::Host::Entry::Type {
 			From:"a".to_string(),
 			Host:"Tauri".to_string(),
 			Mode:"Disk".to_string(),

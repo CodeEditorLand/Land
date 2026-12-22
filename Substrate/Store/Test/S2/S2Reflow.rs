@@ -1,4 +1,4 @@
-//! # Store::Test::S2Reflow: cover computation, stale detection, resealing and batch reflow
+//! # LibraryStore::Test::S2Reflow: cover computation, stale detection, resealing and batch reflow
 //!
 //! ## Contract
 //!
@@ -41,7 +41,7 @@
 
 use std::path::Path;
 
-use Store::S2;
+use LibraryStore::S2;
 
 const Root:&str = "1000000000000000";
 

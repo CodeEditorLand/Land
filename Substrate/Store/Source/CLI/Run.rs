@@ -11,7 +11,7 @@
 //!
 //! ## Limits
 //!
-//! - Rust Elements call `Store::Publish::Fn` in-process; this binary serves
+//! - Rust Elements call `LibraryStore::Publish::Fn` in-process; this binary serves
 //!   shell-driven Elements.
 //! - The per-verb helpers below still read an argv-shaped `Arguments` slice
 //!   built by `Fn` from the typed `CLI::Verb` fields.
@@ -390,7 +390,7 @@ pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
 
 		None => {
 			return Err(String::from(
-				"store needs a verb; run `store --help` for the list",
+				"Store needs a verb; run `Store --help` for the list",
 			));
 		},
 	}

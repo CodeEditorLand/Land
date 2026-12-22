@@ -1,4 +1,4 @@
-//! # Store::Eval::Declared: evaluate a declared family through its descriptor `Eval`
+//! # LibraryStore::Eval::Declared: evaluate a declared family through its descriptor `Eval`
 //!
 //! ## Contract
 //!

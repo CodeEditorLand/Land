@@ -1,4 +1,4 @@
-//! # Store::Provider: one surface's active provider kind
+//! # LibraryStore::Provider: one surface's active provider kind
 //!
 //! ## Contract
 //!

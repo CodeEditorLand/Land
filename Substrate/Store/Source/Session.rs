@@ -1,4 +1,4 @@
-//! # Store::Session: one recorded Console session
+//! # LibraryStore::Session: one recorded Console session
 //!
 //! ## Contract
 //!

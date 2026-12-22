@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::S2_Reflow: reflow S2 sequences, flows and shapes
+//! # LibraryStore::Reducer::Run::S2_Reflow: reflow S2 sequences, flows and shapes
 //!
 //! ## Contract
 //!

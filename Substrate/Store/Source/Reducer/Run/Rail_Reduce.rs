@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Rail_Reduce: reduce rails for the active selection and record touches
+//! # LibraryStore::Reducer::Run::Rail_Reduce: reduce rails for the active selection and record touches
 //!
 //! ## Contract
 //!

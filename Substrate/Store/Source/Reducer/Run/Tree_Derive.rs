@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Tree_Derive: derive Tree rows and record the reduction
+//! # LibraryStore::Reducer::Run::Tree_Derive: derive Tree rows and record the reduction
 //!
 //! ## Contract
 //!

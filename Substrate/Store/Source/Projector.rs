@@ -1,4 +1,4 @@
-//! # Store::Projector: render one Element's Model projections from the store
+//! # LibraryStore::Projector: render one Element's Model projections from the store
 //!
 //! ## Contract
 //!

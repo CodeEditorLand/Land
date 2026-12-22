@@ -1,4 +1,4 @@
-//! # Store::Test::Static: lifecycle machines, tree grouping and the chain from facts to declarations
+//! # LibraryStore::Test::Static: lifecycle machines, tree grouping and the chain from facts to declarations
 //!
 //! ## Contract
 //!
@@ -53,12 +53,12 @@ use Support::Fixture;
 
 #[test]
 fn the_lifecycle_walks_the_assembly_hooks() {
-	let Port = Store::Port::Defaults()
+	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Assembly")
 		.expect("the assembly port is declared");
 
-	let Machine = Store::Port::Lifecycle(&Port);
+	let Machine = LibraryStore::Port::Lifecycle(&Port);
 
 	assert!(!Machine.is_empty(), "the port derives a lifecycle machine");
 
@@ -95,7 +95,7 @@ fn the_lifecycle_walks_the_assembly_hooks() {
 
 #[test]
 fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
-	let Port = Store::Port::Defaults()
+	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Infer")
 		.expect("the infer port is declared");
@@ -117,7 +117,7 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 	assert_eq!(Port.Lifecycle, "Procedure/Infer");
 
-	let Machine = Store::Port::Lifecycle(&Port);
+	let Machine = LibraryStore::Port::Lifecycle(&Port);
 
 	assert!(!Machine.is_empty(), "the port derives a lifecycle machine");
 
@@ -161,7 +161,7 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 		);
 	}
 
-	let Assembly = Store::Port::Defaults()
+	let Assembly = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Assembly")
 		.expect("the assembly port is still declared");
@@ -180,7 +180,7 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 		"the assembly port keeps its hooks"
 	);
 
-	let Export = Store::Port::Defaults()
+	let Export = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Export")
 		.expect("the export port is still declared");
@@ -204,7 +204,7 @@ fn the_infer_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 #[test]
 fn the_substitute_port_declares_its_hooks_and_chains_its_lifecycle() {
-	let Port = Store::Port::Defaults()
+	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Substitute")
 		.expect("the substitute port is declared");
@@ -225,7 +225,7 @@ fn the_substitute_port_declares_its_hooks_and_chains_its_lifecycle() {
 
 	assert_eq!(Port.Lifecycle, "Procedure/Substitute");
 
-	let Machine = Store::Port::Lifecycle(&Port);
+	let Machine = LibraryStore::Port::Lifecycle(&Port);
 
 	assert!(!Machine.is_empty(), "the port derives a lifecycle machine");
 
@@ -283,23 +283,23 @@ fn the_tree_path_parser_refuses_odd_modules() {
 		"vs//contrib/x",
 		"vs/\u{00e9}/contrib/x",
 	] {
-		let _ = Store::Tree::Of(Module);
+		let _ = LibraryStore::Tree::Of(Module);
 	}
 
 	assert!(
-		Store::Tree::Of("vs/workbench/contrib/terminal/browser/terminal.ts")
+		LibraryStore::Tree::Of("vs/workbench/contrib/terminal/browser/terminal.ts")
 			.is_some()
 	);
 
-	assert!(Store::Tree::Of("vs/platform/files/common/files.ts").is_some());
+	assert!(LibraryStore::Tree::Of("vs/platform/files/common/files.ts").is_some());
 
-	assert!(Store::Tree::Of("").is_none());
+	assert!(LibraryStore::Tree::Of("").is_none());
 
-	assert!(Store::Tree::Of("vs").is_none());
+	assert!(LibraryStore::Tree::Of("vs").is_none());
 
-	assert!(Store::Tree::Of("vs/workbench").is_none());
+	assert!(LibraryStore::Tree::Of("vs/workbench").is_none());
 
-	assert!(Store::Tree::Of("vs/workbench/contrib/").is_none());
+	assert!(LibraryStore::Tree::Of("vs/workbench/contrib/").is_none());
 }
 
 #[test]
@@ -310,7 +310,7 @@ fn every_family_descriptor_is_well_formed() {
 
 	Tabular::Open::Write(&Store).expect("creates the scratch store");
 
-	let Families = Store::Family::All();
+	let Families = LibraryStore::Family::All();
 
 	assert!(!Families.is_empty(), "the registry has families");
 
@@ -344,9 +344,9 @@ fn the_turns_append_and_export() {
 
 	let Store = Fixture.Store();
 
-	Store::Session::Ensure(&Store, "s1", "t0", "r", "c").expect("session");
+	LibraryStore::Session::Ensure(&Store, "s1", "t0", "r", "c").expect("session");
 
-	let First = Store::Turn::Record(
+	let First = LibraryStore::Turn::Record(
 		&Store,
 		"s1",
 		"Model",
@@ -361,7 +361,7 @@ fn the_turns_append_and_export() {
 
 	assert_eq!(First.Seq, 1);
 
-	let Second = Store::Turn::Record(
+	let Second = LibraryStore::Turn::Record(
 		&Store,
 		"s1",
 		"Model",
@@ -376,17 +376,17 @@ fn the_turns_append_and_export() {
 
 	assert_eq!(Second.Seq, 2);
 
-	let Rows = Store::Turn::Read(&Store).expect("reads turns");
+	let Rows = LibraryStore::Turn::Read(&Store).expect("reads turns");
 
 	assert_eq!(Rows.len(), 2, "append mode keeps both turns");
 
-	let Text = Store::Turn::Export(&Store, "s1").expect("exports");
+	let Text = LibraryStore::Turn::Export(&Store, "s1").expect("exports");
 
 	assert_eq!(Text.lines().count(), 2, "one JSONL line per turn");
 
-	Store::Session::Finish(&Store, "s1", "t9").expect("finishes");
+	LibraryStore::Session::Finish(&Store, "s1", "t9").expect("finishes");
 
-	let Sessions = Store::Session::Read(&Store).expect("reads sessions");
+	let Sessions = LibraryStore::Session::Read(&Store).expect("reads sessions");
 
 	assert_eq!(Sessions.len(), 1);
 
@@ -401,7 +401,7 @@ fn admission_requires_provenance() {
 
 	let Evidence = vec![String::from("review")];
 
-	Store::Candidate::Propose(
+	LibraryStore::Candidate::Propose(
 		&Store,
 		"c1",
 		"registerFoo",
@@ -413,16 +413,16 @@ fn admission_requires_provenance() {
 	.expect("proposes");
 
 	assert!(
-		Store::Candidate::Admit(&Store, "c1", "", "in", "out").is_err(),
+		LibraryStore::Candidate::Admit(&Store, "c1", "", "in", "out").is_err(),
 		"an admission without a tool is refused"
 	);
 
 	assert!(
-		Store::Candidate::Admit(&Store, "c1", "review", "", "out").is_err(),
+		LibraryStore::Candidate::Admit(&Store, "c1", "review", "", "out").is_err(),
 		"an admission without an input digest is refused"
 	);
 
-	let Admitted = Store::Candidate::Admit(&Store, "c1", "review", "in", "out")
+	let Admitted = LibraryStore::Candidate::Admit(&Store, "c1", "review", "in", "out")
 		.expect("admits");
 
 	assert_eq!(Admitted.Status, "Admitted");
@@ -434,14 +434,14 @@ fn admission_requires_provenance() {
 	assert_eq!(Admitted.Output, "out");
 
 	let Admitted_Only =
-		Store::Candidate::Admitted(&Store).expect("admitted view");
+		LibraryStore::Candidate::Admitted(&Store).expect("admitted view");
 
 	assert_eq!(Admitted_Only.len(), 1, "the admitted view lists it");
 }
 
 #[test]
 fn the_adapter_refuses_machine_paths() {
-	let Good = Store::Adapter::Type {
+	let Good = LibraryStore::Adapter::Type {
 		Apply:String::from("apply"),
 
 		Derive:String::from("derive"),
@@ -460,52 +460,52 @@ fn the_adapter_refuses_machine_paths() {
 	};
 
 	assert!(
-		Store::Adapter::Validate(std::path::Path::new("."), &Good).is_ok(),
+		LibraryStore::Adapter::Validate(std::path::Path::new("."), &Good).is_ok(),
 		"a relative element root is valid"
 	);
 
-	let Machine = Store::Adapter::Type {
+	let Machine = LibraryStore::Adapter::Type {
 		Root:String::from("/Users/x/Land"),
 		..Good.clone()
 	};
 
 	assert!(
-		Store::Adapter::Validate(std::path::Path::new("."), &Machine).is_err(),
+		LibraryStore::Adapter::Validate(std::path::Path::new("."), &Machine).is_err(),
 		"an absolute root is refused"
 	);
 
 	let Home =
-		Store::Adapter::Type { Root:String::from("~/Land"), ..Good.clone() };
+		LibraryStore::Adapter::Type { Root:String::from("~/Land"), ..Good.clone() };
 
 	assert!(
-		Store::Adapter::Validate(std::path::Path::new("."), &Home).is_err(),
+		LibraryStore::Adapter::Validate(std::path::Path::new("."), &Home).is_err(),
 		"a home root is refused"
 	);
 
-	let Windows = Store::Adapter::Type {
+	let Windows = LibraryStore::Adapter::Type {
 		Root:String::from("C:\\Users\\x\\Land"),
 		..Good.clone()
 	};
 
 	assert!(
-		Store::Adapter::Validate(std::path::Path::new("."), &Windows).is_err(),
+		LibraryStore::Adapter::Validate(std::path::Path::new("."), &Windows).is_err(),
 		"a Windows absolute root is refused"
 	);
 
-	let Drive = Store::Adapter::Type {
+	let Drive = LibraryStore::Adapter::Type {
 		Root:String::from("C:/Land"),
 		..Good.clone()
 	};
 
 	assert!(
-		Store::Adapter::Validate(std::path::Path::new("."), &Drive).is_err(),
+		LibraryStore::Adapter::Validate(std::path::Path::new("."), &Drive).is_err(),
 		"a drive-letter root is refused"
 	);
 
-	let No_Phases = Store::Adapter::Type { Phases:Vec::new(), ..Good.clone() };
+	let No_Phases = LibraryStore::Adapter::Type { Phases:Vec::new(), ..Good.clone() };
 
 	assert!(
-		Store::Adapter::Validate(std::path::Path::new("."), &No_Phases)
+		LibraryStore::Adapter::Validate(std::path::Path::new("."), &No_Phases)
 			.is_err(),
 		"an adapter without phases is refused"
 	);
@@ -513,12 +513,12 @@ fn the_adapter_refuses_machine_paths() {
 
 #[test]
 fn the_port_emits_tokens() {
-	let Port = Store::Port::Defaults()
+	let Port = LibraryStore::Port::Defaults()
 		.into_iter()
 		.find(|Each| Each.ID == "Procedure/Assembly")
 		.expect("the assembly port");
 
-	let Text = Store::Emit::Port(&Port).expect("emits the port tokens");
+	let Text = LibraryStore::Emit::Port(&Port).expect("emits the port tokens");
 
 	for Expected in [
 		"pub const PORT",
@@ -535,9 +535,9 @@ fn the_port_emits_tokens() {
 
 #[test]
 fn the_closure_refuses_unknown_roots() {
-	let Capabilities = Store::Capability::Defaults();
+	let Capabilities = LibraryStore::Capability::Defaults();
 
-	let Compositions = Store::Composition::Defaults();
+	let Compositions = LibraryStore::Composition::Defaults();
 
 	let Headless = Compositions
 		.iter()
@@ -555,11 +555,11 @@ fn the_closure_refuses_unknown_roots() {
 		.expect("DocumentService");
 
 	assert!(
-		Store::Composition::Provides_Capability(Headless, Doc),
+		LibraryStore::Composition::Provides_Capability(Headless, Doc),
 		"the files root provides DocumentService"
 	);
 
-	let Unknown = Store::Composition::Type {
+	let Unknown = LibraryStore::Composition::Type {
 		Capabilities:Vec::new(),
 
 		ID:String::from("Unknown"),
@@ -568,23 +568,23 @@ fn the_closure_refuses_unknown_roots() {
 	};
 
 	assert!(
-		!Store::Composition::Provides_Capability(&Unknown, Doc),
+		!LibraryStore::Composition::Provides_Capability(&Unknown, Doc),
 		"an unknown root provides nothing"
 	);
 
-	assert!(!Store::Composition::Provides_With(
+	assert!(!LibraryStore::Composition::Provides_With(
 		&Capabilities,
 		&Unknown,
 		"DocumentService"
 	));
 
-	assert!(Store::Composition::Provides_With(
+	assert!(LibraryStore::Composition::Provides_With(
 		&Capabilities,
 		&Desktop,
 		"DocumentService"
 	));
 
-	let Treeless = Store::Capability::Type {
+	let Treeless = LibraryStore::Capability::Type {
 		Compiled:false,
 
 		Feature:String::from("treeless"),
@@ -599,12 +599,12 @@ fn the_closure_refuses_unknown_roots() {
 	};
 
 	assert!(
-		!Store::Composition::Provides_Capability(&Unknown, &Treeless),
+		!LibraryStore::Composition::Provides_Capability(&Unknown, &Treeless),
 		"a capability without a tree is not provided by roots"
 	);
 
 	assert!(
-		Store::Composition::Provides(&Unknown, ""),
+		LibraryStore::Composition::Provides(&Unknown, ""),
 		"an empty capability id is always provided"
 	);
 }
@@ -616,7 +616,7 @@ fn the_tree_groups_modules_and_folds_contributions() {
 	let Store = Fixture.Store();
 
 	let Row = |ID:&str, Symbol:&str, Module:&str| {
-		Store::Service::Type {
+		LibraryStore::Service::Type {
 			Dependents:0,
 
 			Derivation:String::from("test"),
@@ -627,7 +627,7 @@ fn the_tree_groups_modules_and_folds_contributions() {
 
 			Module:String::from(Module),
 
-			Resolution:Store::Service::Resolution {
+			Resolution:LibraryStore::Service::Resolution {
 				Evidence:String::from("createDecorator('...')"),
 
 				Key:String::from("Id"),
@@ -649,7 +649,7 @@ fn the_tree_groups_modules_and_folds_contributions() {
 		}
 	};
 
-	Store::Service::Write(
+	LibraryStore::Service::Write(
 		&Store,
 		&[
 			Row(
@@ -676,7 +676,7 @@ fn the_tree_groups_modules_and_folds_contributions() {
 	)
 	.expect("writes services");
 
-	let Trees = Store::Tree::Derive(&Store).expect("derives trees");
+	let Trees = LibraryStore::Tree::Derive(&Store).expect("derives trees");
 
 	let Terminal =
 		Trees.iter().find(|Each| Each.ID == "terminal").expect("terminal tree");
@@ -713,7 +713,7 @@ fn the_lifecycle_survives_odd_ports() {
 		vec![String::from("begin"), String::from("retire")],
 		vec![String::from("a"), String::from("a")],
 	] {
-		let Port = Store::Port::Type {
+		let Port = LibraryStore::Port::Type {
 			Contract:String::from("c"),
 
 			Hooks,
@@ -723,10 +723,10 @@ fn the_lifecycle_survives_odd_ports() {
 			Lifecycle:String::from("P"),
 		};
 
-		let _ = Store::Port::Lifecycle(&Port);
+		let _ = LibraryStore::Port::Lifecycle(&Port);
 	}
 
-	let Empty = Store::Port::Type {
+	let Empty = LibraryStore::Port::Type {
 		Contract:String::from("c"),
 
 		Hooks:Vec::new(),
@@ -736,9 +736,9 @@ fn the_lifecycle_survives_odd_ports() {
 		Lifecycle:String::from("P"),
 	};
 
-	assert!(Store::Port::Lifecycle(&Empty).is_empty(), "no hooks, no machine");
+	assert!(LibraryStore::Port::Lifecycle(&Empty).is_empty(), "no hooks, no machine");
 
-	let Duplicate = Store::Port::Type {
+	let Duplicate = LibraryStore::Port::Type {
 		Contract:String::from("c"),
 
 		Hooks:vec![String::from("begin"), String::from("begin")],
@@ -749,11 +749,11 @@ fn the_lifecycle_survives_odd_ports() {
 	};
 
 	assert!(
-		Store::Port::Validate(std::path::Path::new("."), &Duplicate).is_err(),
+		LibraryStore::Port::Validate(std::path::Path::new("."), &Duplicate).is_err(),
 		"duplicate hooks are refused at write"
 	);
 
-	let Blank = Store::Port::Type {
+	let Blank = LibraryStore::Port::Type {
 		Contract:String::from("c"),
 
 		Hooks:vec![String::from("")],
@@ -764,7 +764,7 @@ fn the_lifecycle_survives_odd_ports() {
 	};
 
 	assert!(
-		Store::Port::Validate(std::path::Path::new("."), &Blank).is_err(),
+		LibraryStore::Port::Validate(std::path::Path::new("."), &Blank).is_err(),
 		"empty hooks are refused at write"
 	);
 }
@@ -775,51 +775,51 @@ fn the_chain_declares_from_the_facts() {
 
 	let Store = Fixture.Store();
 
-	Store::Port::Write(&Store, &Store::Port::Defaults()).expect("writes ports");
+	LibraryStore::Port::Write(&Store, &LibraryStore::Port::Defaults()).expect("writes ports");
 
-	let mut Machines = Store::Machine::Defaults();
+	let mut Machines = LibraryStore::Machine::Defaults();
 
-	for Port in Store::Port::Defaults() {
-		Machines.extend(Store::Port::Lifecycle(&Port));
+	for Port in LibraryStore::Port::Defaults() {
+		Machines.extend(LibraryStore::Port::Lifecycle(&Port));
 	}
 
-	Store::Machine::Write(&Store, &Machines).expect("writes machines");
+	LibraryStore::Machine::Write(&Store, &Machines).expect("writes machines");
 
-	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+	LibraryStore::Capability::Write(&Store, &LibraryStore::Capability::Defaults())
 		.expect("writes capabilities");
 
-	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+	LibraryStore::Composition::Write(&Store, &LibraryStore::Composition::Defaults())
 		.expect("writes compositions");
 
-	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+	LibraryStore::Selection::Write(&Store, &LibraryStore::Selection::Defaults())
 		.expect("writes selections");
 
-	Store::Route::Write(&Store, &Store::Route::Defaults())
+	LibraryStore::Route::Write(&Store, &LibraryStore::Route::Defaults())
 		.expect("writes routes");
 
-	let Trees = Store::Tree::Derive(&Store).expect("derives trees");
+	let Trees = LibraryStore::Tree::Derive(&Store).expect("derives trees");
 
-	Store::Tree::Write(&Store, &Trees).expect("writes trees");
+	LibraryStore::Tree::Write(&Store, &Trees).expect("writes trees");
 
 	let Capabilities =
-		Store::Capability::Derive(&Store).expect("derives capabilities");
+		LibraryStore::Capability::Derive(&Store).expect("derives capabilities");
 
-	Store::Capability::Write(&Store, &Capabilities)
+	LibraryStore::Capability::Write(&Store, &Capabilities)
 		.expect("writes capabilities");
 
-	let Subscriptions = Store::Subscription::Derive(&Capabilities);
+	let Subscriptions = LibraryStore::Subscription::Derive(&Capabilities);
 
-	Store::Subscription::Write(&Store, &Subscriptions)
+	LibraryStore::Subscription::Write(&Store, &Subscriptions)
 		.expect("writes subscriptions");
 
 	let Compositions =
-		Store::Composition::Read(&Store).expect("reads compositions");
+		LibraryStore::Composition::Read(&Store).expect("reads compositions");
 
-	let Routes = Store::Route::Read(&Store).expect("reads routes");
+	let Routes = LibraryStore::Route::Read(&Store).expect("reads routes");
 
-	let Active = Store::Selection::Active(&Store).expect("active selection");
+	let Active = LibraryStore::Selection::Active(&Store).expect("active selection");
 
-	let (Rails, _) = Store::Rail::Reduce(
+	let (Rails, _) = LibraryStore::Rail::Reduce(
 		&Capabilities,
 		&Compositions,
 		&Routes,
@@ -835,7 +835,7 @@ fn the_chain_declares_from_the_facts() {
 		"the active composition provides DocumentService"
 	);
 
-	let (Headless_Rails, _) = Store::Rail::Reduce(
+	let (Headless_Rails, _) = LibraryStore::Rail::Reduce(
 		&Capabilities,
 		&Compositions,
 		&Routes,
@@ -849,7 +849,7 @@ fn the_chain_declares_from_the_facts() {
 		.find(|Each| Each.ID == "Headless")
 		.expect("Headless is declared");
 
-	let Manifest = Store::Manifest::Derive_From_Rails(
+	let Manifest = LibraryStore::Manifest::Derive_From_Rails(
 		Headless,
 		&Headless_Rails,
 		&Capabilities,

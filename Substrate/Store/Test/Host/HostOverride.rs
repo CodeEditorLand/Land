@@ -1,4 +1,4 @@
-//! # Store::Test::HostOverride: override and substitution validation, resolution and rollback swap
+//! # LibraryStore::Test::HostOverride: override and substitution validation, resolution and rollback swap
 //!
 //! ## Contract
 //!
@@ -42,7 +42,7 @@
 
 use std::path::Path;
 
-use Store::Host;
+use LibraryStore::Host;
 
 #[path = "../Support.rs"]
 mod Support;

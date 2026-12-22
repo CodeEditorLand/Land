@@ -1,4 +1,4 @@
-//! # Store::Port: the lifecycle port of an operating procedure
+//! # LibraryStore::Port: the lifecycle port of an operating procedure
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Substitution: what fills a boundary and how it was verified
+//! # LibraryStore::Substitution: what fills a boundary and how it was verified
 //!
 //! ## Contract
 //!

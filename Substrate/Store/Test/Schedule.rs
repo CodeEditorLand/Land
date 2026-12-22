@@ -1,4 +1,4 @@
-//! # Store::Test::Schedule: timed triggers are rows and due rows run once
+//! # LibraryStore::Test::Schedule: timed triggers are rows and due rows run once
 //!
 //! ## Contract
 //!
@@ -40,7 +40,7 @@
 
 use std::path::PathBuf;
 
-use Store::Schedule;
+use LibraryStore::Schedule;
 
 mod Support;
 
@@ -99,7 +99,7 @@ fn run_due_runs_a_once_reducer_and_removes_the_row() {
 
 	assert!(Remaining.is_empty(), "the Once row was removed");
 
-	let Keys = Store::Key::Read(&At).expect("keys");
+	let Keys = LibraryStore::Key::Read(&At).expect("keys");
 
 	assert!(!Keys.is_empty(), "the reducer ran");
 
@@ -151,7 +151,7 @@ fn a_procedure_schedule_runs_outside_the_reducer_transaction() {
 
 	assert!(Schedule::Read(&At).expect("rows").is_empty());
 
-	assert!(!Store::Key::Read(&At).expect("keys").is_empty());
+	assert!(!LibraryStore::Key::Read(&At).expect("keys").is_empty());
 
 	let _ = std::fs::remove_file(&At);
 }
@@ -160,8 +160,8 @@ fn a_procedure_schedule_runs_outside_the_reducer_transaction() {
 fn a_procedure_refuses_to_run_inside_a_transaction() {
 	let At = Scratch("proc-txn");
 
-	Store::Family::Txn(&At, || {
-		let Err(Why) = Store::Procedure::Dispatch(&At, "Key::Collect") else {
+	LibraryStore::Family::Txn(&At, || {
+		let Err(Why) = LibraryStore::Procedure::Dispatch(&At, "Key::Collect") else {
 			panic!("a procedure must not run inside a transaction");
 		};
 

@@ -1,4 +1,4 @@
-//! # Store::Transition: a legal provider edge for a surface
+//! # LibraryStore::Transition: a legal provider edge for a surface
 //!
 //! ## Contract
 //!

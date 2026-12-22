@@ -1,4 +1,4 @@
-//! # Store::Test::Host: host adapters and their artefact placements
+//! # LibraryStore::Test::Host: host adapters and their artefact placements
 //!
 //! ## Contract
 //!
@@ -48,8 +48,8 @@ mod Support;
 use Support::Fixture;
 
 /// One host row.
-fn Host(ID:&str, Root:&str, FrontendDist:&str) -> Store::Host::Type {
-	Store::Host::Type {
+fn Host(ID:&str, Root:&str, FrontendDist:&str) -> LibraryStore::Host::Type {
+	LibraryStore::Host::Type {
 		FrontendDist:String::from(FrontendDist),
 
 		ID:String::from(ID),
@@ -59,8 +59,8 @@ fn Host(ID:&str, Root:&str, FrontendDist:&str) -> Store::Host::Type {
 }
 
 /// One host entry row.
-fn Entry(Host:&str, From:&str, To:&str, Mode:&str) -> Store::Host::Entry::Type {
-	Store::Host::Entry::Type {
+fn Entry(Host:&str, From:&str, To:&str, Mode:&str) -> LibraryStore::Host::Entry::Type {
+	LibraryStore::Host::Entry::Type {
 		From:String::from(From),
 
 		Host:String::from(Host),
@@ -77,12 +77,12 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 
 	let Store = Fixture.Store();
 
-	Store::Host::Write(&Store, &Store::Host::Defaults()).expect("writes hosts");
+	LibraryStore::Host::Write(&Store, &LibraryStore::Host::Defaults()).expect("writes hosts");
 
-	Store::Host::Entry::Write(&Store, &Store::Host::Entry::Defaults())
+	LibraryStore::Host::Entry::Write(&Store, &LibraryStore::Host::Entry::Defaults())
 		.expect("writes host entries");
 
-	let Hosts = Store::Host::Read(&Store).expect("reads hosts");
+	let Hosts = LibraryStore::Host::Read(&Store).expect("reads hosts");
 
 	assert_eq!(Hosts.len(), 5, "five host adapters");
 
@@ -108,7 +108,7 @@ fn hosts_and_entries_round_trip_on_a_scratch_store() {
 		"the server Tauri host loads a URL and embeds no frontend"
 	);
 
-	let Entries = Store::Host::Entry::Read(&Store).expect("reads host entries");
+	let Entries = LibraryStore::Host::Entry::Read(&Store).expect("reads host entries");
 
 	assert!(Entries.len() > 10, "entries for every host");
 
@@ -136,12 +136,12 @@ fn a_host_without_a_root_and_a_bad_entry_are_refused() {
 	let Store = Fixture.Store();
 
 	let Fault =
-		Store::Host::Write(&Store, &[Host("Tauri", "", "")]).unwrap_err();
+		LibraryStore::Host::Write(&Store, &[Host("Tauri", "", "")]).unwrap_err();
 
 	assert!(Fault.contains("root"), "error names the root: {Fault}");
 
 	let Fault =
-		Store::Host::Entry::Write(&Store, &[Entry("Tauri", "", "x", "Disk")])
+		LibraryStore::Host::Entry::Write(&Store, &[Entry("Tauri", "", "x", "Disk")])
 			.unwrap_err();
 
 	assert!(
@@ -150,7 +150,7 @@ fn a_host_without_a_root_and_a_bad_entry_are_refused() {
 	);
 
 	let Fault =
-		Store::Host::Entry::Write(&Store, &[Entry("Tauri", "a", "b", "Magic")])
+		LibraryStore::Host::Entry::Write(&Store, &[Entry("Tauri", "a", "b", "Magic")])
 			.unwrap_err();
 
 	assert!(Fault.contains("Magic"), "error names the mode: {Fault}");
@@ -164,29 +164,29 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 
 	// `Check::Run::Fn` reads the active selection, so the scratch store carries
 	// the default composition chain.
-	Store::Capability::Write(&Store, &Store::Capability::Defaults())
+	LibraryStore::Capability::Write(&Store, &LibraryStore::Capability::Defaults())
 		.expect("writes capabilities");
 
-	Store::Composition::Write(&Store, &Store::Composition::Defaults())
+	LibraryStore::Composition::Write(&Store, &LibraryStore::Composition::Defaults())
 		.expect("writes compositions");
 
-	Store::Route::Write(&Store, &Store::Route::Defaults())
+	LibraryStore::Route::Write(&Store, &LibraryStore::Route::Defaults())
 		.expect("writes routes");
 
-	Store::Selection::Write(&Store, &Store::Selection::Defaults())
+	LibraryStore::Selection::Write(&Store, &LibraryStore::Selection::Defaults())
 		.expect("writes selections");
 
 	std::fs::create_dir_all(Fixture.Root.join("tree")).expect("tree");
 
 	std::fs::write(Fixture.Root.join("tree/one.js"), "alpha").expect("file");
 
-	Store::Host::Write(
+	LibraryStore::Host::Write(
 		&Store,
 		&[Host("Tauri", "Contents/Resources", ""), Host("Empty", "Out", "")],
 	)
 	.expect("writes hosts");
 
-	Store::Host::Entry::Write(
+	LibraryStore::Host::Entry::Write(
 		&Store,
 		&[
 			Entry("Tauri", "tree/one.js", "one.js", "Disk"),
@@ -195,9 +195,9 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 	)
 	.expect("writes entries");
 
-	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| {
 			Each.Check == "Every_Host_Has_An_Entry"
@@ -218,9 +218,9 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 
 	std::fs::write(Fixture.Root.join("tree/missing.js"), "beta").expect("file");
 
-	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
+	let Diagnostics = LibraryStore::Check::Run::Fn(&Store).expect("runs checks");
 
-	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
+	let Bad:Vec<&LibraryStore::Check::Diagnostic> = Diagnostics
 		.iter()
 		.filter(|Each| Each.Check == "Every_Host_Entry_Points_At_An_Artefact")
 		.collect();
@@ -247,7 +247,7 @@ fn Resource_Key(From:&str) -> String {
 #[test]
 fn the_host_entries_place_the_tauri_resource_maps_the_build_used_to_hand_copy()
 {
-	let Entries = Store::Host::Entry::Defaults();
+	let Entries = LibraryStore::Host::Entry::Defaults();
 
 	let Map = |Host:&str| -> bbtree::unsync::BBTreeMap<String, String> {
 		Entries

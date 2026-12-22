@@ -10,6 +10,8 @@
 //! - When neither directory holds the binary, `Fn` MUST return the bare
 //!   `<Name>` so the caller resolves it from `PATH`.
 //! - A binary found under `<Root>` MUST be returned as an absolute path.
+//! - A target binary named with the platform executable suffix
+//!   (`std::env::consts::EXE_SUFFIX`) MUST also be found.
 //!
 //! ## Limits
 //!

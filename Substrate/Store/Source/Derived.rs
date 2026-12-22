@@ -1,4 +1,4 @@
-//! # Store::Derived: derived values evaluated with provenance
+//! # LibraryStore::Derived: derived values evaluated with provenance
 //!
 //! ## Contract
 //!

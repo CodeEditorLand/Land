@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Capability_Derive: derive Capability rows and record the reduction
+//! # LibraryStore::Reducer::Run::Capability_Derive: derive Capability rows and record the reduction
 //!
 //! ## Contract
 //!

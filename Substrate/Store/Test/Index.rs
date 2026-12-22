@@ -1,4 +1,4 @@
-//! # Store::Test::Index: indexes derive from column primary/unique flags
+//! # LibraryStore::Test::Index: indexes derive from column primary/unique flags
 //!
 //! ## Contract
 //!
@@ -36,7 +36,7 @@
 
 use std::path::PathBuf;
 
-use Store::{Column, Index};
+use LibraryStore::{Column, Index};
 
 mod Support;
 

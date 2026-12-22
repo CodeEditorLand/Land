@@ -1,4 +1,4 @@
-//! # Store::Seal: the store-specific row lookup beside the pure seal helpers
+//! # LibraryStore::Seal: the store-specific row lookup beside the pure seal helpers
 //!
 //! ## Contract
 //!

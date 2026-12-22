@@ -1,4 +1,4 @@
-//! # Store::Test::Machine::Advance: the pure `(state, event) -> state` reducer
+//! # LibraryStore::Test::Machine::Advance: the pure `(state, event) -> state` reducer
 //!
 //! ## Contract
 //!
@@ -13,7 +13,7 @@
 //! - Pure lookup over explicit fixture rows; no store is opened and the
 //!   authored `Defaults()` table is not exercised here.
 
-use Store::Machine;
+use LibraryStore::Machine;
 
 use super::Row;
 

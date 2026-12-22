@@ -1,4 +1,4 @@
-//! # Store::Test::Cascade: cascade order over Connection edges
+//! # LibraryStore::Test::Cascade: cascade order over Connection edges
 //!
 //! ## Contract
 //!
@@ -41,15 +41,15 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Store::Connection;
+use LibraryStore::Connection;
 
 mod Support;
 
 #[path = "Cascade/Run.rs"]
 mod Run;
 
-fn Reducer_Row(ID:&str, Kind:&str, Writes:&[&str]) -> Store::Reducer::Type {
-	Store::Reducer::Type {
+fn Reducer_Row(ID:&str, Kind:&str, Writes:&[&str]) -> LibraryStore::Reducer::Type {
+	LibraryStore::Reducer::Type {
 		Element:"Store".to_string(),
 
 		ID:ID.to_string(),
@@ -65,7 +65,7 @@ fn Reducer_Row(ID:&str, Kind:&str, Writes:&[&str]) -> Store::Reducer::Type {
 }
 
 fn Seed(At:&std::path::Path) {
-	Store::Reducer::Write(
+	LibraryStore::Reducer::Write(
 		At,
 		&[
 			Reducer_Row("Tree::Derive", "Reduce", &["Tree"]),

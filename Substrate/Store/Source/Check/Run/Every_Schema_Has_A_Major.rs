@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Schema_Has_A_Major: every family schema names a major suffix
+//! # LibraryStore::Check::Run::Every_Schema_Has_A_Major: every family schema names a major suffix
 //!
 //! ## Contract
 //!

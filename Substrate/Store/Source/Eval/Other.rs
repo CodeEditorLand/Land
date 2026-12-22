@@ -1,4 +1,4 @@
-//! # Store::Eval::Other: evaluate an unknown or Element-scoped family key
+//! # LibraryStore::Eval::Other: evaluate an unknown or Element-scoped family key
 //!
 //! ## Contract
 //!

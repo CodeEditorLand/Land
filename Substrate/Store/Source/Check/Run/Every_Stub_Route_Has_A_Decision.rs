@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Stub_Route_Has_A_Decision: every stub route has a Stub decision
+//! # LibraryStore::Check::Run::Every_Stub_Route_Has_A_Decision: every stub route has a Stub decision
 //!
 //! ## Contract
 //!

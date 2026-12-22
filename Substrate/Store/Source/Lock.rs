@@ -1,4 +1,4 @@
-//! # Store::Lock: the sealed freeze set of one build variant
+//! # LibraryStore::Lock: the sealed freeze set of one build variant
 //!
 //! ## Contract
 //!

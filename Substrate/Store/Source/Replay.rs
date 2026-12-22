@@ -1,4 +1,4 @@
-//! # Store::Replay: the state digest a replay of the store yields
+//! # LibraryStore::Replay: the state digest a replay of the store yields
 //!
 //! ## Contract
 //!

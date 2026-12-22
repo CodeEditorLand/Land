@@ -1,4 +1,4 @@
-//! # Store::Index: the index declarations folded from column flags
+//! # LibraryStore::Index: the index declarations folded from column flags
 //!
 //! ## Contract
 //!

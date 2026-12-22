@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Concept_Seal: seal one concept freeze row
+//! # LibraryStore::Reducer::Run::Concept_Seal: seal one concept freeze row
 //!
 //! ## Contract
 //!

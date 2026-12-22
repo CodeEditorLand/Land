@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Event_Names_A_StateFamily: every event names a service, module and onDid/onWill member
+//! # LibraryStore::Check::Run::Every_Event_Names_A_StateFamily: every event names a service, module and onDid/onWill member
 //!
 //! ## Contract
 //!

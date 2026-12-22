@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Requirement: requirements carry every field and a known status
+//! # LibraryStore::Check::Run::Requirement: requirements carry every field and a known status
 //!
 //! ## Contract
 //!

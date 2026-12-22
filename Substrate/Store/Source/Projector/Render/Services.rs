@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Services: the `Services` projection recipe
+//! # LibraryStore::Projector::Render::Services: the `Services` projection recipe
 //!
 //! ## Contract
 //!

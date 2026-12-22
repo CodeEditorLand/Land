@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Read_Key_Is_Declared: every Land env key read by the source is declared
+//! # LibraryStore::Check::Run::Every_Read_Key_Is_Declared: every Land env key read by the source is declared
 //!
 //! ## Contract
 //!

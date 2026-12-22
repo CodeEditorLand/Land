@@ -1,4 +1,4 @@
-//! # Store::Adapter: how one Element is derived, gated, measured and applied
+//! # LibraryStore::Adapter: how one Element is derived, gated, measured and applied
 //!
 //! ## Contract
 //!

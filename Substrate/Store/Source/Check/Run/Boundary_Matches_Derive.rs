@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Boundary_Matches_Derive: the Boundary table equals Boundary::Derive
+//! # LibraryStore::Check::Run::Boundary_Matches_Derive: the Boundary table equals Boundary::Derive
 //!
 //! ## Contract
 //!

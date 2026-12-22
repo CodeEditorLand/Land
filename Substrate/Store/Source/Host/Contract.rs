@@ -1,4 +1,4 @@
-//! # Store::Host_Contract: the host-neutral ports a host provider binds
+//! # LibraryStore::Host_Contract: the host-neutral ports a host provider binds
 //!
 //! ## Contract
 //!

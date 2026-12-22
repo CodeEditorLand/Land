@@ -1,4 +1,4 @@
-//! # Store::Test::Rule::Apply: the fixed-point rule fold, idempotence and refusal
+//! # LibraryStore::Test::Rule::Apply: the fixed-point rule fold, idempotence and refusal
 //!
 //! ## Contract
 //!
@@ -14,7 +14,7 @@
 //! - Refusals are checked for the named rail or phrase, not exact wording
 //!   except where asserted.
 
-use Store::{Rail, Rule};
+use LibraryStore::{Rail, Rule};
 
 use super::Rule_Row;
 

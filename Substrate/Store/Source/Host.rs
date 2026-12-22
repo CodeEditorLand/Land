@@ -1,4 +1,4 @@
-//! # Store::Host: the dispersion contract of one host adapter
+//! # LibraryStore::Host: the dispersion contract of one host adapter
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Key: the keys of keys
+//! # LibraryStore::Key: the keys of keys
 //!
 //! ## Contract
 //!

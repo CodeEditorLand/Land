@@ -1,4 +1,4 @@
-//! # Store::Mechanism: one surface mechanism the inventory enumerates
+//! # LibraryStore::Mechanism: one surface mechanism the inventory enumerates
 //!
 //! ## Contract
 //!

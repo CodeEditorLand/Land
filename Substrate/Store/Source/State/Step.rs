@@ -1,4 +1,4 @@
-//! # Store::State::Step: one document step as the event stream reports it
+//! # LibraryStore::State::Step: one document step as the event stream reports it
 //!
 //! ## Contract
 //!

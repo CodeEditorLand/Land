@@ -1,4 +1,4 @@
-//! # Store::Delta: one edit step from one state version to the next
+//! # LibraryStore::Delta: one edit step from one state version to the next
 //!
 //! ## Contract
 //!

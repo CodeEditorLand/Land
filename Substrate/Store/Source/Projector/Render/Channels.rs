@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Channels: the `Channels` projection recipe
+//! # LibraryStore::Projector::Render::Channels: the `Channels` projection recipe
 //!
 //! ## Contract
 //!

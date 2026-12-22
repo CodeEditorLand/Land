@@ -1,4 +1,4 @@
-//! # Store::Test::Freeze: sealed constants and their variant lock
+//! # LibraryStore::Test::Freeze: sealed constants and their variant lock
 //!
 //! ## Contract
 //!
@@ -42,7 +42,7 @@
 
 use std::path::PathBuf;
 
-use Store::{Freeze, Lock};
+use LibraryStore::{Freeze, Lock};
 
 mod Support;
 
@@ -184,7 +184,7 @@ fn a_lock_in_the_same_transaction_sees_uncommitted_freezes() {
 
 	let Digest = Freeze::Set_Digest(&Rows);
 
-	Store::Family::Txn(&At, || {
+	LibraryStore::Family::Txn(&At, || {
 		Freeze::Write(&At, &Rows)?;
 
 		Lock::Write(
@@ -268,7 +268,7 @@ fn derive_reads_the_product_descriptor_and_overlays_env() {
 	);
 
 	let Env = |Key:&str, Value:&str| {
-		Store::Env::Type {
+		LibraryStore::Env::Type {
 			Key:Key.to_string(),
 
 			Profiles:vec!["test".to_string()],
@@ -281,7 +281,7 @@ fn derive_reads_the_product_descriptor_and_overlays_env() {
 		}
 	};
 
-	Store::Env::Write(
+	LibraryStore::Env::Write(
 		&At,
 		&[
 			Env("ProductFlavor", "macos-arm64-desktop"),

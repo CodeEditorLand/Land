@@ -1,4 +1,4 @@
-//! # Store::Event: one VSCode `onDid*` event, modelled as a fact
+//! # LibraryStore::Event: one VSCode `onDid*` event, modelled as a fact
 //!
 //! ## Contract
 //!

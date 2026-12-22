@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Family: the `Family` projection recipe
+//! # LibraryStore::Projector::Render::Family: the `Family` projection recipe
 //!
 //! ## Contract
 //!

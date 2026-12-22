@@ -1,4 +1,4 @@
-//! # Store::Freeze: constants frozen for a build variant
+//! # LibraryStore::Freeze: constants frozen for a build variant
 //!
 //! ## Contract
 //!

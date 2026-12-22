@@ -1,4 +1,4 @@
-//! # Store::Rule::Digest: the self-sealing digest of one rule
+//! # LibraryStore::Rule::Digest: the self-sealing digest of one rule
 //!
 //! ## Contract
 //!

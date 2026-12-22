@@ -1,4 +1,4 @@
-//! # Store::Test::State::Replay: replay derives the delta rows and final state
+//! # LibraryStore::Test::State::Replay: replay derives the delta rows and final state
 //!
 //! ## Contract
 //!
@@ -15,7 +15,7 @@
 //!   concurrent edits or multi-document stores.
 //! - No store file is opened; only pure `State`/`Delta` functions are tested.
 
-use Store::{Delta, State};
+use LibraryStore::{Delta, State};
 
 use super::Start;
 

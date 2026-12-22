@@ -1,4 +1,4 @@
-//! # Store::Rail: rail states and their reducer journal
+//! # LibraryStore::Rail: rail states and their reducer journal
 //!
 //! ## Contract
 //!

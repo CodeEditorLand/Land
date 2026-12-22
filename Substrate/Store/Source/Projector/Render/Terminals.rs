@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Terminals: the `Terminals` projection recipe
+//! # LibraryStore::Projector::Render::Terminals: the `Terminals` projection recipe
 //!
 //! ## Contract
 //!

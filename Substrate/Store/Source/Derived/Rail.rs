@@ -1,4 +1,4 @@
-//! # Store::Eval::Rail: evaluate a Rail key with provenance
+//! # LibraryStore::Eval::Rail: evaluate a Rail key with provenance
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Command: the commands the source registers, in the store
+//! # LibraryStore::Command: the commands the source registers, in the store
 //!
 //! ## Contract
 //!

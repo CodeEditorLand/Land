@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Schemas: the `Schemas` projection recipe
+//! # LibraryStore::Projector::Render::Schemas: the `Schemas` projection recipe
 //!
 //! ## Contract
 //!

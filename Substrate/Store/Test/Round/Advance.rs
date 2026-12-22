@@ -1,4 +1,4 @@
-//! # Store::Test::Round::Advance: round settling and in-place value changes
+//! # LibraryStore::Test::Round::Advance: round settling and in-place value changes
 //!
 //! ## Contract
 //!
@@ -18,9 +18,9 @@ use crate::Support::Fixture;
 fn a_round_settles_when_no_content_changes() {
 	let Fixture = Fixture::New("round-settled");
 
-	Store::Rail::Write(
+	LibraryStore::Rail::Write(
 		&Fixture.Store(),
-		&[Store::Rail::Type {
+		&[LibraryStore::Rail::Type {
 			Digest:String::from("d1"),
 
 			ID:String::from("cap/One"),
@@ -33,14 +33,14 @@ fn a_round_settles_when_no_content_changes() {
 	.expect("write rail");
 
 	let First =
-		Store::Round::Advance::Fn(&Fixture.Store()).expect("first round");
+		LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("first round");
 
 	assert_eq!(First.Round, 1);
 
 	assert!(!First.Settled, "the first round has no previous state");
 
 	let Second =
-		Store::Round::Advance::Fn(&Fixture.Store()).expect("second round");
+		LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("second round");
 
 	assert_eq!(Second.Round, 2);
 
@@ -53,7 +53,7 @@ fn a_round_settles_when_no_content_changes() {
 fn a_round_sees_an_in_place_value_change() {
 	let Fixture = Fixture::New("round-value");
 
-	let One = Store::Rail::Type {
+	let One = LibraryStore::Rail::Type {
 		Digest:String::from("d1"),
 
 		ID:String::from("cap/One"),
@@ -63,17 +63,17 @@ fn a_round_sees_an_in_place_value_change() {
 		State:String::from("On"),
 	};
 
-	Store::Rail::Write(&Fixture.Store(), &[One]).expect("write rail");
+	LibraryStore::Rail::Write(&Fixture.Store(), &[One]).expect("write rail");
 
-	let First = Store::Round::Advance::Fn(&Fixture.Store()).expect("first");
+	let First = LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("first");
 
-	let Second = Store::Round::Advance::Fn(&Fixture.Store()).expect("second");
+	let Second = LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("second");
 
 	assert!(Second.Settled, "no change between the first two rounds");
 
 	assert_eq!(Second.State, First.State);
 
-	let Changed = Store::Rail::Type {
+	let Changed = LibraryStore::Rail::Type {
 		Digest:String::from("d2"),
 
 		ID:String::from("cap/One"),
@@ -83,15 +83,15 @@ fn a_round_sees_an_in_place_value_change() {
 		State:String::from("Off"),
 	};
 
-	Store::Rail::Write(&Fixture.Store(), &[Changed]).expect("change rail");
+	LibraryStore::Rail::Write(&Fixture.Store(), &[Changed]).expect("change rail");
 
-	let Third = Store::Round::Advance::Fn(&Fixture.Store()).expect("third");
+	let Third = LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("third");
 
 	assert!(!Third.Settled, "an in-place value change must not look settled");
 
 	assert_ne!(Third.State, Second.State);
 
-	let Fourth = Store::Round::Advance::Fn(&Fixture.Store()).expect("fourth");
+	let Fourth = LibraryStore::Round::Advance::Fn(&Fixture.Store()).expect("fourth");
 
 	assert!(Fourth.Settled, "a repeat with no change settles");
 

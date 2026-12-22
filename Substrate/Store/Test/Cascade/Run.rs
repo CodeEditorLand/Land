@@ -1,4 +1,4 @@
-//! # Store::Test::Cascade::Run: cascade order over Connection edges
+//! # LibraryStore::Test::Cascade::Run: cascade order over Connection edges
 //!
 //! ## Contract
 //!
@@ -19,7 +19,7 @@
 //! Because: `After` failures must not roll back the source step, so commit
 //! timing is the subject.
 
-use Store::{Cascade, Connection};
+use LibraryStore::{Cascade, Connection};
 
 use crate::Support::Scratch;
 use super::{Edge, Seed};
@@ -38,7 +38,7 @@ fn a_compose_edge_runs_its_target_in_the_step() {
 
 	Cascade::Run::Fn(&At).expect("cascade");
 
-	let Keys = Store::Key::Read(&At).expect("keys");
+	let Keys = LibraryStore::Key::Read(&At).expect("keys");
 
 	assert!(!Keys.is_empty(), "the Compose target ran");
 
@@ -59,7 +59,7 @@ fn a_before_edge_runs_its_target_before_the_step() {
 
 	Cascade::Run::Fn(&At).expect("cascade");
 
-	let Keys = Store::Key::Read(&At).expect("keys");
+	let Keys = LibraryStore::Key::Read(&At).expect("keys");
 
 	assert!(!Keys.is_empty(), "the Before target ran");
 
@@ -80,7 +80,7 @@ fn an_after_edge_runs_after_the_step_commits() {
 
 	Cascade::Run::Fn(&At).expect("cascade");
 
-	let Keys = Store::Key::Read(&At).expect("keys");
+	let Keys = LibraryStore::Key::Read(&At).expect("keys");
 
 	assert!(!Keys.is_empty(), "the After target ran");
 
@@ -103,7 +103,7 @@ fn a_failing_after_edge_keeps_the_source_step_committed() {
 	assert!(Why.contains("Nope::Run"), "names the failing target: {Why}");
 
 	let Reduction =
-		Store::Reduction::Latest(&At, "Tree::Derive").expect("reduction");
+		LibraryStore::Reduction::Latest(&At, "Tree::Derive").expect("reduction");
 
 	assert!(
 		Reduction > 0,

@@ -1,4 +1,4 @@
-//! # Store::Probe: a telemetry point a rail turns on or off
+//! # LibraryStore::Probe: a telemetry point a rail turns on or off
 //!
 //! ## Contract
 //!

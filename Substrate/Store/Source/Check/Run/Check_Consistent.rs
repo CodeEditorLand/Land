@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Check_Consistent: the Check table, its evaluators and the family checks agree
+//! # LibraryStore::Check::Run::Check_Consistent: the Check table, its evaluators and the family checks agree
 //!
 //! ## Contract
 //!

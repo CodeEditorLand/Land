@@ -1,4 +1,4 @@
-//! # Store::ExtensionPoint: declared extension points
+//! # LibraryStore::ExtensionPoint: declared extension points
 //!
 //! ## Contract
 //!

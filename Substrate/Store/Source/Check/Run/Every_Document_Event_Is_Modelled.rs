@@ -1,4 +1,4 @@
-//! # Store::Check::Run::Every_Document_Event_Is_Modelled: the document state events are Event rows
+//! # LibraryStore::Check::Run::Every_Document_Event_Is_Modelled: the document state events are Event rows
 //!
 //! ## Contract
 //!

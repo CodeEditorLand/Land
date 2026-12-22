@@ -1,4 +1,4 @@
-//! # Store::Migration: the schema-drift gate
+//! # LibraryStore::Migration: the schema-drift gate
 //!
 //! ## Contract
 //!

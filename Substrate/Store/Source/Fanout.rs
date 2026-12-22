@@ -1,4 +1,4 @@
-//! # Store::Fanout: the incremental fan-out of one committed write-set
+//! # LibraryStore::Fanout: the incremental fan-out of one committed write-set
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Reducer::Run::Listener_Derive: derive Listener rows
+//! # LibraryStore::Reducer::Run::Listener_Derive: derive Listener rows
 //!
 //! ## Contract
 //!

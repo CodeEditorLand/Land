@@ -1,4 +1,4 @@
-//! # Store::Projector::Render::Reductions: the `Reductions` projection recipe
+//! # LibraryStore::Projector::Render::Reductions: the `Reductions` projection recipe
 //!
 //! ## Contract
 //!

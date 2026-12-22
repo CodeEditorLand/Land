@@ -1,4 +1,4 @@
-//! # Store::Proxy: the extension-host RPC proxies VSCode declares, in the store
+//! # LibraryStore::Proxy: the extension-host RPC proxies VSCode declares, in the store
 //!
 //! ## Contract
 //!

@@ -1,4 +1,4 @@
-//! # Store::Hook: reducers attached to table writes
+//! # LibraryStore::Hook: reducers attached to table writes
 //!
 //! ## Contract
 //!
