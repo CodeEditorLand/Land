@@ -129,11 +129,11 @@ fn Reflow(Rows:&[Vec<String>], Marker:&[Align]) -> Vec<String> {
 }
 
 /// One row, every cell padded to its column's width.
-fn Pad(Row:&[String], Widths:&[usize]) -> String { super::Row(Row, Widths) }
+fn Pad(Row:&[String], Widths:&[usize]) -> String { super::Row::Fn(Row, Widths) }
 
 /// The delimiter row, rebuilt at each column's width.
 fn Ruler(Marker:&[Align], Widths:&[usize]) -> String {
-	super::Rule(Marker, Widths)
+	super::Rule::Fn(Marker, Widths)
 }
 
 /// The cells of one row, or none when the line holds no separator.
@@ -659,7 +659,7 @@ fn Render(Node:&Node, Depth:usize) -> Vec<String> {
 			Lines.push(format!(
 				"{}{}",
 				Indent,
-				super::Tag(&Node.Name, &Node.Attrs, true)
+				super::Tag::Fn(&Node.Name, &Node.Attrs, true)
 			));
 
 			return Lines;
@@ -679,7 +679,7 @@ fn Render(Node:&Node, Depth:usize) -> Vec<String> {
 			let Open = format!(
 				"{}{}",
 				Indent,
-				super::Tag(&Node.Name, &Node.Attrs, false)
+				super::Tag::Fn(&Node.Name, &Node.Attrs, false)
 			);
 
 			match Stripped.is_empty() {
@@ -703,7 +703,7 @@ fn Render(Node:&Node, Depth:usize) -> Vec<String> {
 			Lines.push(format!(
 				"{}{}",
 				Indent,
-				super::Tag(&Node.Name, &Node.Attrs, false)
+				super::Tag::Fn(&Node.Name, &Node.Attrs, false)
 			));
 
 			for Each in &Node.Children {
@@ -718,7 +718,7 @@ fn Render(Node:&Node, Depth:usize) -> Vec<String> {
 }
 
 /// One element's attributes, every value quoted, in source order.
-fn Attributes(Attrs:&[(String, String)]) -> String { super::Attributes(Attrs) }
+fn Attributes(Attrs:&[(String, String)]) -> String { super::Attributes::Fn(Attrs) }
 
 /// The text without the whitespace around it, keeping the em quad.
 fn Strip(Text:&str) -> String {
