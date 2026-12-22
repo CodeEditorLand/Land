@@ -1,0 +1,25 @@
+//! # Hosted::Dictionary::ReadUnchecked: read and leniently extract `surfaces`
+//!
+//! ## Contract
+//!
+//! - `Fn(<Path>) -> Result<BBTreeSet<String>, Error::Enum>`: reads and parses
+//!   `Dictionary.json`, then extracts its `surfaces` entries through
+//!   `Surfaces::Fn`.
+//! - Refuses an unreadable or unparsable file as `Error::Enum::Read` /
+//!   `Error::Enum::Parse` (mechanism: `Result`).
+//!
+//! ## Limits
+//!
+//! - A malformed `surfaces` shape yields an empty set, never an error.
+//! - The shape error variant is never produced here.
+
+use std::path::Path;
+
+use bbtree::unsync::BBTreeSet;
+
+/// Reads `Dictionary.json` and extracts its `surfaces` entries leniently.
+pub fn Fn(Path:&Path) -> Result<BBTreeSet<String>, super::Error::Enum> {
+	let Value = super::Value::Fn(Path)?;
+
+	Ok(super::Surfaces::Fn(&Value))
+}
