@@ -12,7 +12,7 @@
 //!   edges, including `Tree::Derive -> Capability::Derive` of kind `Order`.
 //! - `Reducer::Run(<Store>, "Freeze::Run")` MUST compose the pipeline, seal a
 //!   variant lock and pass `Lock::Verify` (mechanism: `Result`).
-//! - `Store::Check::Run` MUST report `Every_Connection_Names_A_Reducer` for a
+//! - `Store::Check::Run::Fn` MUST report `Every_Connection_Names_A_Reducer` for a
 //!   connection to an unknown reducer and `Connection_Acyclic` for a cycle.
 //!
 //! ## Limits
@@ -238,7 +238,7 @@ fn a_connection_naming_an_unknown_reducer_is_a_diagnostic() {
 
 	Seed_Selection(&At);
 
-	let Diagnostics = Store::Check::Run(&At).expect("check run");
+	let Diagnostics = Store::Check::Run::Fn(&At).expect("check run");
 
 	assert!(
 		Diagnostics
@@ -265,7 +265,7 @@ fn a_connection_cycle_is_a_diagnostic() {
 
 	Seed_Selection(&At);
 
-	let Diagnostics = Store::Check::Run(&At).expect("check run");
+	let Diagnostics = Store::Check::Run::Fn(&At).expect("check run");
 
 	assert!(
 		Diagnostics.iter().any(|Each| Each.Check == "Connection_Acyclic"),

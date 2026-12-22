@@ -744,7 +744,7 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 
 	Store::Step::Write(&Store, &Planned()).expect("writes the pending plan");
 
-	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
 		.iter()
@@ -762,7 +762,7 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 
 	let Rows = Store::Step::Read(&Store).expect("reads the settled steps");
 
-	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
 		.iter()
@@ -789,7 +789,7 @@ fn the_settled_receipt_check_diagnoses_a_missing_receipt_and_passes_with_it() {
 
 	Store::Receipt::Write(&Store, &[Receipt]).expect("writes the receipt");
 
-	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
 		.iter()

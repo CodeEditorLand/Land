@@ -13,7 +13,7 @@
 //! - `Host::Write` MUST refuse an empty `Root`, and `HostEntry::Write` MUST
 //!   refuse an empty `From` or an unknown `Mode`, naming the field (mechanism:
 //!   `Result`).
-//! - `Check::Run` MUST report an empty host and a host entry pointing at an
+//! - `Check::Run::Fn` MUST report an empty host and a host entry pointing at an
 //!   absent artefact.
 //!
 //! ## Limits
@@ -162,7 +162,7 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 
 	let Store = Fixture.Store();
 
-	// `Check::Run` reads the active selection, so the scratch store carries the
+	// `Check::Run::Fn` reads the active selection, so the scratch store carries the
 	// default composition chain.
 	Store::Capability::Write(&Store, &Store::Capability::Defaults())
 		.expect("writes capabilities");
@@ -195,7 +195,7 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 	)
 	.expect("writes entries");
 
-	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
 		.iter()
@@ -218,7 +218,7 @@ fn the_host_checks_name_an_empty_host_and_a_missing_source() {
 
 	std::fs::write(Fixture.Root.join("tree/missing.js"), "beta").expect("file");
 
-	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
 		.iter()

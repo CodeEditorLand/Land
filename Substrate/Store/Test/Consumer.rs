@@ -241,7 +241,7 @@ fn the_consumer_checks_name_an_unknown_service_and_context() {
 	)
 	.expect("writes the consumers");
 
-	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
 		.iter()
@@ -338,7 +338,7 @@ fn the_dependents_count_matches_the_consumer_rows() {
 	)
 	.expect("writes the consumers");
 
-	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
 		.iter()
@@ -351,7 +351,7 @@ fn the_dependents_count_matches_the_consumer_rows() {
 
 	Store::Service::Write(&Store, &[Mutated]).expect("writes the service");
 
-	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
 		.iter()

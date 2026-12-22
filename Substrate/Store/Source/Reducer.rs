@@ -576,7 +576,7 @@ fn Run_Inner(Store:&Path, ID:&str) -> Result<String, String> {
 			},
 
 			"Check::Run" => {
-				let Diagnostics = crate::Check::Run(Store)?;
+				let Diagnostics = crate::Check::Run::Fn(Store)?;
 
 				let mut Diagnostic_Parts:Vec<String> =
 					S!(Mapped(Diagnostics, |Each| {

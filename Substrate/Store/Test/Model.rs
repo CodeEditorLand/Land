@@ -481,7 +481,7 @@ fn the_store_requirements_projection_is_current() {
 
 		Store::Family::Rehash(&Store).expect("rehashes family digests");
 
-		let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+		let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
 
 		assert!(Diagnostics.is_empty(), "checks must pass: {Diagnostics:?}");
 

@@ -6,7 +6,7 @@
 //!   `Service` row, keyed `<ServiceID>@<Module>`, so two rows sharing an id in
 //!   different modules MUST remain distinct.
 //! - `Boundary::Write(<Store>, <Rows>)` MUST persist the derived rows, and
-//!   `Store::Check::Run` MUST report no `Boundary_Matches_Derive` or
+//!   `Store::Check::Run::Fn` MUST report no `Boundary_Matches_Derive` or
 //!   `Every_Boundary_Names_A_Service` diagnostics (mechanism: `Result` and
 //!   check list).
 //! - A service symbol `I<Class>` MUST attach the `<Module>#<Class>` schema to
@@ -138,7 +138,7 @@ fn two_service_rows_sharing_an_id_derive_two_boundaries() {
 
 	Store::Boundary::Write(&Store, &Derived).expect("writes boundaries");
 
-	let Diagnostics = Store::Check::Run(&Store).expect("runs checks");
+	let Diagnostics = Store::Check::Run::Fn(&Store).expect("runs checks");
 
 	let Bad:Vec<&Store::Check::Diagnostic> = Diagnostics
 		.iter()

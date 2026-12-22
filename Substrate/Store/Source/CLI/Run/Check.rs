@@ -16,7 +16,7 @@ pub fn Fn(Arguments:&[String]) {
 	}
 
 	let Diagnostics = S!(Take_Ok(
-		crate::Check::Run(std::path::Path::new(&Arguments[1])),
+		crate::Check::Run::Fn(std::path::Path::new(&Arguments[1])),
 		Each,
 		Why,
 		{

@@ -16,7 +16,7 @@
 //! ## Limits
 //!
 //! - Scratch store only; the provider state machine gate is covered by
-//!   `Check::Run`, not here.
+//!   `Check::Run::Fn`, not here.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
