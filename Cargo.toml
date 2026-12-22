@@ -19,6 +19,7 @@ exclude = [
 	"Dependency/Development/Dependency/tsrs",
 	"Dependency/Microsoft/Dependency/Editor/build/win32",
 	"Dependency/Microsoft/Dependency/Editor/cli",
+	"Dependency/Rolldown/Dependency/Rolldown",
 	"Dependency/Tauri",
 ]
 members = [
