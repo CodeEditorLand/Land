@@ -3,9 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>) -> Result<Vec<Diagnostic>, String>`: requires each
-//!   Store-owned reducer id to appear as a `"ID" =>` arm in the
-//!   `Reducer::Run` dispatcher; reports `Every_Reducer_Has_A_Dispatcher` for a
-//!   missing arm.
+//!   Store-owned reducer id to appear as a `"ID" =>` arm in the `Reducer::Run`
+//!   dispatcher; reports `Every_Reducer_Has_A_Dispatcher` for a missing arm.
 //!
 //! ## Limits
 //!

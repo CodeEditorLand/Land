@@ -95,7 +95,9 @@ fn Inner(Store:&Path, ID:&str) -> Result<String, String> {
 
 			"Rail::Reduce" => Rail_Reduce::Fn(Store),
 
-			"Manifest::Derive_From_Rails" => Manifest_Derive_From_Rails::Fn(Store),
+			"Manifest::Derive_From_Rails" => {
+				Manifest_Derive_From_Rails::Fn(Store)
+			},
 
 			"Check::Run" => Check_Run::Fn(Store),
 

@@ -2,9 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<String, String>`: runs `Cascade::Run::Fn`;
-//!   returns the fixed-point summary when no step ran, otherwise the step
-//!   list.
+//! - `Fn(<Store>) -> Result<String, String>`: runs `Cascade::Run::Fn`; returns
+//!   the fixed-point summary when no step ran, otherwise the step list.
 //!
 //! ## Limits
 //!

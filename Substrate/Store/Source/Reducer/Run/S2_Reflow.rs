@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<String, String>`: reads the S2 sequences, flows
-//!   and shapes, runs `S2::Reflow::All`, writes all three tables back and
-//!   reports the changed count.
+//! - `Fn(<Store>) -> Result<String, String>`: reads the S2 sequences, flows and
+//!   shapes, runs `S2::Reflow::All`, writes all three tables back and reports
+//!   the changed count.
 //!
 //! ## Limits
 //!
@@ -20,8 +20,7 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	let Shapes = crate::S2::Shape::Read(Store)?;
 
-	let Outcome =
-		crate::S2::Reflow::All(&Sequences, &Flows, &Shapes);
+	let Outcome = crate::S2::Reflow::All(&Sequences, &Flows, &Shapes);
 
 	crate::S2::Sequence::Write(Store, &Outcome.Sequences)?;
 
@@ -29,8 +28,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	crate::S2::Shape::Write(Store, &Outcome.Shapes)?;
 
-	Ok(format!(
-		"reduce S2::Reflow -> {} row(s) changed",
-		Outcome.Changed
-	))
+	Ok(format!("reduce S2::Reflow -> {} row(s) changed", Outcome.Changed))
 }

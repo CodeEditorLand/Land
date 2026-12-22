@@ -29,22 +29,12 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Digest = Projective::File::Digest_Of(
 		&Rows
 			.iter()
-			.map(|Each| {
-				format!(
-					"{}|{}|{}",
-					Each.ID, Each.Element, Each.Type
-				)
-			})
+			.map(|Each| format!("{}|{}|{}", Each.ID, Each.Element, Each.Type))
 			.collect::<Vec<_>>()
 			.join(";"),
 	);
 
-	let Seq = crate::Reduction::Append(
-		Store,
-		"Feature::Derive",
-		&Digest,
-		&[],
-	)?;
+	let Seq = crate::Reduction::Append(Store, "Feature::Derive", &Digest, &[])?;
 
 	Ok(format!(
 		"derive Feature::Derive -> {} feature(s), {} hole(s) \

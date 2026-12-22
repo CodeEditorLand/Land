@@ -24,19 +24,10 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		Rows.iter().map(|Each| Each.Family.as_str()).collect();
 
 	let Digest = Projective::File::Digest_Of(
-		&Rows
-			.iter()
-			.map(|Each| Each.Key())
-			.collect::<Vec<_>>()
-			.join(";"),
+		&Rows.iter().map(|Each| Each.Key()).collect::<Vec<_>>().join(";"),
 	);
 
-	let Seq = crate::Reduction::Append(
-		Store,
-		"Key::Collect",
-		&Digest,
-		&[],
-	)?;
+	let Seq = crate::Reduction::Append(Store, "Key::Collect", &Digest, &[])?;
 
 	Ok(format!(
 		"derive Key::Collect -> {} key(s) in {} families, \

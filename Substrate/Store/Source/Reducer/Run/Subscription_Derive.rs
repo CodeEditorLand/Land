@@ -33,12 +33,8 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 			.join(";"),
 	);
 
-	let Seq = crate::Reduction::Append(
-		Store,
-		"Subscription::Derive",
-		&Digest,
-		&[],
-	)?;
+	let Seq =
+		crate::Reduction::Append(Store, "Subscription::Derive", &Digest, &[])?;
 
 	Ok(format!(
 		"derive Subscription::Derive -> {} subscription(s), \

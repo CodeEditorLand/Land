@@ -19,42 +19,28 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 	// against the freezes this run derived (nested `Txn` joins the
 	// active transaction), and a failed verify rolls every stage
 	// back.
-	let Steps = crate::Family::Txn(
-		Store,
-		|| -> Result<Vec<String>, String> {
+	let Steps =
+		crate::Family::Txn(Store, || -> Result<Vec<String>, String> {
 			let mut Out:Vec<String> = Vec::new();
 
-			for ID in
-				["Freeze::Derive", "Lock::Write", "Lock::Verify"]
-			{
+			for ID in ["Freeze::Derive", "Lock::Write", "Lock::Verify"] {
 				Out.push(crate::Reducer::Run(Store, ID)?);
 			}
 
 			Ok(Out)
-		},
-	)?;
+		})?;
 
 	let Locks = crate::Lock::Read(Store)?;
 
 	let Digest = Projective::File::Digest_Of(
 		&Locks
 			.iter()
-			.map(|Each| {
-				format!(
-					"{}|{}|{}",
-					Each.ID, Each.Count, Each.Digest
-				)
-			})
+			.map(|Each| format!("{}|{}|{}", Each.ID, Each.Count, Each.Digest))
 			.collect::<Vec<_>>()
 			.join(";"),
 	);
 
-	let Seq = crate::Reduction::Append(
-		Store,
-		"Freeze::Run",
-		&Digest,
-		&[],
-	)?;
+	let Seq = crate::Reduction::Append(Store, "Freeze::Run", &Digest, &[])?;
 
 	Ok(format!(
 		"reduce Freeze::Run -> {} lock(s), reduction {:?}: {}",

@@ -37,22 +37,16 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	crate::Rail::Write_Touches(Store, &Touches)?;
 
-	let Rail_Parts:Vec<String> = S!(Mapped(Rails, |Each| {
-		format!("{}={}", Each.ID, Each.State)
-	}));
+	let Rail_Parts:Vec<String> =
+		S!(Mapped(Rails, |Each| { format!("{}={}", Each.ID, Each.State) }));
 
 	let Digest = Projective::File::Digest_Of(&Rail_Parts.join(";"));
 
-	let Touch_Keys:Vec<String> = S!(Mapped(Touches, |Each| {
-		format!("{}#{}", Each.Rail, Each.Seq)
-	}));
+	let Touch_Keys:Vec<String> =
+		S!(Mapped(Touches, |Each| { format!("{}#{}", Each.Rail, Each.Seq) }));
 
-	let Seq = crate::Reduction::Append(
-		Store,
-		"Rail::Reduce",
-		&Digest,
-		&Touch_Keys,
-	)?;
+	let Seq =
+		crate::Reduction::Append(Store, "Rail::Reduce", &Digest, &Touch_Keys)?;
 
 	Ok(format!(
 		"reduce Rail::Reduce -> {} rail(s), {} touch(es), \

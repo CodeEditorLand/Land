@@ -2,9 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<Vec<Diagnostic>, String>`: scans
-//!   `Substrate/Store/Source/Reducer.rs` for filesystem, network and process
-//!   calls and reports each non-comment line as `Every_Reducer_Is_Isolated`.
+//! - `Fn(<Store>) -> Result<Vec<Diagnostic>, String>`: scans `Reducer.rs` and
+//!   every file under `Reducer/` (the `Run` dispatcher and its leaves) for
+//!   filesystem, network and process calls and reports each non-comment line as
+//!   `Every_Reducer_Is_Isolated`.
 //! - `MUST` skip lines whose trimmed start is `//`.
 //!
 //! ## Limits
@@ -21,18 +22,34 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 
 	// Reducer isolation: the dispatch body touches the store only.
 	if let Ok(Isolation_Root) = Tabular::Address::Root(Store) {
-		if let Ok(Text) = std::fs::read_to_string(
-			Isolation_Root.join("Substrate/Store/Source/Reducer.rs"),
-		) {
-			let Patterns = [
-				"std::fs::",
-				"std::net::",
-				"std::process::",
-				"Command::new",
-				"TcpStream",
-				"reqwest::",
-				"ureq::",
-			];
+		let Patterns = [
+			"std::fs::",
+			"std::net::",
+			"std::process::",
+			"Command::new",
+			"TcpStream",
+			"reqwest::",
+			"ureq::",
+		];
+
+		let mut Files:Vec<std::path::PathBuf> =
+			vec![Isolation_Root.join("Substrate/Store/Source/Reducer.rs")];
+
+		Files.extend(::Hosted::Walk::FilesAny::Fn(
+			&Isolation_Root.join("Substrate/Store/Source/Reducer"),
+			&["rs"],
+		));
+
+		for File in Files {
+			let Ok(Text) = std::fs::read_to_string(&File) else {
+				continue;
+			};
+
+			let Relative = File
+				.strip_prefix(&Isolation_Root)
+				.unwrap_or(File.as_path())
+				.display()
+				.to_string();
 
 			for (Index, Line) in Text.lines().enumerate() {
 				if Line.trim_start().starts_with("//") {
@@ -42,10 +59,7 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				if Patterns.iter().any(|Each| Line.contains(Each)) {
 					Out.push(One(
 						"Every_Reducer_Is_Isolated",
-						&format!(
-							"Substrate/Store/Source/Reducer.rs:{}",
-							Index + 1
-						),
+						&format!("{}:{}", Relative, Index + 1),
 						"Error",
 						"reducer dispatch touches I/O; reducers only read and \
 						 write the store",

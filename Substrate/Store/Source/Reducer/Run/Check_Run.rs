@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Fn(<Store>) -> Result<String, String>`: runs `Check::Run::Fn`, digests
-//!   the sorted, deduplicated `Check@Subject` pairs, appends a `Reduction`
-//!   row and returns the full diagnostic listing.
+//!   the sorted, deduplicated `Check@Subject` pairs, appends a `Reduction` row
+//!   and returns the full diagnostic listing.
 //!
 //! ## Limits
 //!
@@ -16,10 +16,9 @@ use std::path::Path;
 pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Diagnostics = crate::Check::Run::Fn(Store)?;
 
-	let mut Diagnostic_Parts:Vec<String> =
-		S!(Mapped(Diagnostics, |Each| {
-			format!("{}@{}", Each.Check, Each.Subject)
-		}));
+	let mut Diagnostic_Parts:Vec<String> = S!(Mapped(Diagnostics, |Each| {
+		format!("{}@{}", Each.Check, Each.Subject)
+	}));
 
 	// The digest must be order-independent: a check that builds
 	// its findings from a hash-keyed collection can return the same
@@ -30,15 +29,9 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	Diagnostic_Parts.dedup();
 
-	let Digest =
-		Projective::File::Digest_Of(&Diagnostic_Parts.join(";"));
+	let Digest = Projective::File::Digest_Of(&Diagnostic_Parts.join(";"));
 
-	let Seq = crate::Reduction::Append(
-		Store,
-		"Check::Run",
-		&Digest,
-		&[],
-	)?;
+	let Seq = crate::Reduction::Append(Store, "Check::Run", &Digest, &[])?;
 
 	let mut Out = Hosted::Text::Builder::New();
 

@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<String, String>`: reads the `Active` constraint
-//!   row (refuses when absent), derives the selection from it, the
-//!   compositions and the capabilities, writes the single row, digests
-//!   `ID|Composition|Host` and appends a `Reduction` row.
+//! - `Fn(<Store>) -> Result<String, String>`: reads the `Active` constraint row
+//!   (refuses when absent), derives the selection from it, the compositions and
+//!   the capabilities, writes the single row, digests `ID|Composition|Host` and
+//!   appends a `Reduction` row.
 //!
 //! ## Limits
 //!
@@ -29,26 +29,15 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	let Capabilities = crate::Capability::Read(Store)?;
 
-	let Row = crate::Selection::Derive(
-		&Wanted,
-		&Compositions,
-		&Capabilities,
-	)?;
+	let Row = crate::Selection::Derive(&Wanted, &Compositions, &Capabilities)?;
 
 	crate::Selection::Write(Store, &[Row.clone()])?;
 
-	let Digest = Operational::Seal::Digest(&[
-		&Row.ID,
-		&Row.Composition,
-		&Row.Host,
-	]);
+	let Digest =
+		Operational::Seal::Digest(&[&Row.ID, &Row.Composition, &Row.Host]);
 
-	let Seq = crate::Reduction::Append(
-		Store,
-		"Selection::Derive",
-		&Digest,
-		&[],
-	)?;
+	let Seq =
+		crate::Reduction::Append(Store, "Selection::Derive", &Digest, &[])?;
 
 	Ok(format!(
 		"reduce Selection::Derive -> {} for {}, reduction {:?}",

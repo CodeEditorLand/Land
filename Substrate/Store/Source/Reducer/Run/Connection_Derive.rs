@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<String, String>`: derives `Connection` rows,
-//!   writes them and reports the count.
+//! - `Fn(<Store>) -> Result<String, String>`: derives `Connection` rows, writes
+//!   them and reports the count.
 //!
 //! ## Limits
 //!
@@ -17,7 +17,5 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 
 	let Count = crate::Connection::Write(Store, &Rows)?;
 
-	Ok(format!(
-		"derive Connection::Derive -> {Count} connection(s)"
-	))
+	Ok(format!("derive Connection::Derive -> {Count} connection(s)"))
 }

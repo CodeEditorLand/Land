@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<String, String>`: derives `Capability` rows,
-//!   writes them, digests `ID|Feature|Tree` and appends a `Reduction` row;
-//!   returns the summary.
+//! - `Fn(<Store>) -> Result<String, String>`: derives `Capability` rows, writes
+//!   them, digests `ID|Feature|Tree` and appends a `Reduction` row; returns the
+//!   summary.
 //!
 //! ## Limits
 //!
@@ -21,22 +21,13 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 	let Digest = Projective::File::Digest_Of(
 		&Rows
 			.iter()
-			.map(|Each| {
-				format!(
-					"{}|{}|{}",
-					Each.ID, Each.Feature, Each.Tree
-				)
-			})
+			.map(|Each| format!("{}|{}|{}", Each.ID, Each.Feature, Each.Tree))
 			.collect::<Vec<_>>()
 			.join(";"),
 	);
 
-	let Seq = crate::Reduction::Append(
-		Store,
-		"Capability::Derive",
-		&Digest,
-		&[],
-	)?;
+	let Seq =
+		crate::Reduction::Append(Store, "Capability::Derive", &Digest, &[])?;
 
 	Ok(format!(
 		"derive Capability::Derive -> {} capability(ies), \

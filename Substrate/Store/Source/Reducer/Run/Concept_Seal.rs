@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<String, String>`: seals one concept freeze row
-//!   and writes it to the `Freeze` table.
+//! - `Fn(<Store>) -> Result<String, String>`: seals one concept freeze row and
+//!   writes it to the `Freeze` table.
 //!
 //! ## Limits
 //!

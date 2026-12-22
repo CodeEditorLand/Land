@@ -2,9 +2,9 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<String, String>`: derives `Tree` rows, writes
-//!   them, digests `ID|Element|Services` and appends a `Reduction` row;
-//!   returns the summary.
+//! - `Fn(<Store>) -> Result<String, String>`: derives `Tree` rows, writes them,
+//!   digests `ID|Element|Services` and appends a `Reduction` row; returns the
+//!   summary.
 //!
 //! ## Limits
 //!
@@ -22,21 +22,13 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 		&Rows
 			.iter()
 			.map(|Each| {
-				format!(
-					"{}|{}|{}",
-					Each.ID, Each.Element, Each.Services
-				)
+				format!("{}|{}|{}", Each.ID, Each.Element, Each.Services)
 			})
 			.collect::<Vec<_>>()
 			.join(";"),
 	);
 
-	let Seq = crate::Reduction::Append(
-		Store,
-		"Tree::Derive",
-		&Digest,
-		&[],
-	)?;
+	let Seq = crate::Reduction::Append(Store, "Tree::Derive", &Digest, &[])?;
 
 	Ok(format!(
 		"derive Tree::Derive -> {} tree(s), reduction {:?}",

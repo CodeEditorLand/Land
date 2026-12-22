@@ -2,8 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Fn(<Store>) -> Result<String, String>`: derives `Index` rows, writes
-//!   them and reports the count.
+//! - `Fn(<Store>) -> Result<String, String>`: derives `Index` rows, writes them
+//!   and reports the count.
 //!
 //! ## Limits
 //!

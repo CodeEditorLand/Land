@@ -24,22 +24,15 @@ pub fn Fn(Store:&Path) -> Result<String, String> {
 			.map(|Each| {
 				format!(
 					"{}|{}|{}|{}",
-					Each.Family,
-					Each.Discovered,
-					Each.Implemented,
-					Each.Gap
+					Each.Family, Each.Discovered, Each.Implemented, Each.Gap
 				)
 			})
 			.collect::<Vec<_>>()
 			.join(";"),
 	);
 
-	let Seq = crate::Reduction::Append(
-		Store,
-		"Position::Derive",
-		&Digest,
-		&[],
-	)?;
+	let Seq =
+		crate::Reduction::Append(Store, "Position::Derive", &Digest, &[])?;
 
 	Ok(format!(
 		"derive Position::Derive -> {} family(ies), reduction {:?}",
