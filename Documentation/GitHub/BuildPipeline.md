@@ -88,7 +88,7 @@ sequenceDiagram
     participant S6 as Stage 6: Re-sign
     participant App as Land Application
 
-    Env->>BS: Export 18 env files across 6 domains
+    Env->>BS: Export `.env.Land*` files across the domain hierarchy
     BS->>S1: Invoke Rest server (source -> tree)
     BS->>S2T: Invoke pnpm prepublishOnly (ESBuild / Vite / Astro)
     BS->>S4R: Invoke cargo build -p Mountain
@@ -169,7 +169,8 @@ The build script invokes, in sequence:
 
 ## Environment Variable System ⚙️
 
-**Land** uses a multi-file `.env` system with 18 files across 6 domains:
+**Land** uses a multi-file `.env` system with 17 checked-in profile/overlay
+files plus matching `.Sample` defaults across the domain hierarchy:
 
 ### File Discovery ⚙️
 
@@ -201,6 +202,11 @@ There is no `.env.Land.Production.Sample`; production configuration uses
 `.env.Land.Production` and its per-domain counterparts. Production overlays
 activate when `NODE_ENV=production` or when the active `Profile` contains
 `release`.
+
+> [!NOTE]
+> `PostHog` is decommissioned and its `.env.Land.PostHog*` files are no longer
+> shipped; the row is kept as historical naming only. Telemetry is `OTLP`-only
+> and dev opt-in.
 
 ### Profile-to-File Mapping ⚙️
 
@@ -248,8 +254,13 @@ Each build profile loads a specific combination of env files:
 | `release`                 | `Electron`         | Release without bundled assets         | Prod binary              |
 | `web-browser`             | `Browser`          | Web browser release                    | Prod binary              |
 
-The 15 `debug` profiles and the three release profiles (`production`, `release`,
-`web-browser`) are all cases in `Maintain Build`.
+The canonical route record (`Mountain/Configuration/Source/Route.rs`, mirrored
+by Vine `Route::PROFILES` and Cocoon `ProfilePresets`) defines **37 build
+profiles** (35 Vine profiles plus Mountain's `oxc-bundle` and `swc-bundle`)
+mapped onto **18 canonical Mountain route presets** (`PRESETS`). The table
+above lists the commonly used subset; `Maintain Build --help` prints the full
+list. `web-browser` is the browser deployment without Tauri; `release-*`
+variants cover embedded, IPC and minimal release shapes.
 
 ### Program Launch Options 💻
 

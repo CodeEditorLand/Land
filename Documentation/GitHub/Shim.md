@@ -91,7 +91,13 @@ The two tiers build on each other:
 > `NetworkProxy`, `AsyncProxy`, `QuickInputRedirect`, `ServiceRedirects`) and is
 > gated by `TierShim` (default `None`). `SwallowMap.loadDefaults()` reads the
 > generated `Wind/Source/Generated/SwallowRules.ts`. There is no `Output`
-> Element.
+> Element. `ServiceRedirects` forwards `statusbar:*` / `$setStatusBarMessage` /
+> `$disposeStatusBarMessage` onto Mountain's `$statusBar:*` effect router and
+> aliases `theme:*` / `workbenchTheme:*` onto the real `themes:*` handlers;
+> `QuickInputRedirect` answers `quickInput:*` through the workbench QuickInput
+> service. Mountain's `Shim/NativeBus` directly handles swallowed file,
+> terminal, statusbar, telemetry and dialog calls, delegating dialogs to the
+> native dialog implementation.
 
 Historically `Output` injected the engine hooks at build time (shown below);
 `Preload` installs the `window.vscode` and `process` shims, and `SwallowMap`

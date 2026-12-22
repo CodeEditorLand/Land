@@ -274,6 +274,16 @@ the `Server/Polyfill.rs` shell polyfill table) applies the transforms during the
 compilation of `VS Code` platform code; `Output` is only the thin build driver
 that execs `Rest Server`:
 
+`Rewrite` now owns the concrete polyfill contracts: `FileProtocol` routes to
+Mountain's `extensions:get` / `file:read`; `IPCRenderer` installs real Tauri
+listeners with event mapping; `Process` forwards nativeHost commands; `Search`
+clears its cache; `Webview` emits host-aware `BlobScript` and CSP; 
+`CELExposeAccessor` exposes `OutputChannelRegistry` and `Decorations` plus
+aliases; and `ModuleBootstrap` installs the MessagePort pair. `Substitute`
+places the real provider modules (4 realised contracts across 3 providers:
+telemetry, both update variants and extension gallery) and runs in the live
+watch `Pipeline`; `Server`'s rewritten output includes `ExtHostShim.Written`.
+
 ### Transform Categories 📊
 
 | Transform               | Purpose                                                               | Applied By                   |

@@ -4,9 +4,12 @@
 > from `Rest`; `Mountain` implements native git (`TierSCM`) and forwards to
 > Cocoon when tiered; `Sky`'s `Bridge/InstallSCM.ts` registers a shim
 > `ISCMProvider` with the live `ISCMService` when `__CEL_SERVICES__.SCM` is
-> exposed and relays `sky://scm/*` (limits: minimal shim; no ext-host callback
-> for quick diff, history, artifacts or input validation). Details below are
-> historical where they disagree.
+> exposed and relays `sky://scm/*`. The `SCM` Track domain is at index 19, and
+> `Protocol/Reverse.ts` now maps `scm.provideOriginalResource`,
+> `scm.provideHistoryItems`, `scm.provideArtifactGroups`, `scm.provideArtifacts`
+> and `scm.validateInput` to the ext-host proxies. Limits: the shim is still
+> minimal (observables are static/derived) and SCM quick-diff has no end-to-end
+> ext-host path. Details below are historical where they disagree.
 
 **Goal:**
 

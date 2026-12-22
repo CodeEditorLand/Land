@@ -202,7 +202,7 @@ service MountainService {
 | **Cocoon** | `Node.js` + `ESBuild` | `Node.js` extension host sidecar. Hosts the vanilla VS Code `extensionHostProcess.js` from `Rest` in-process (no child spawn, no Effect-TS runtime). `MainContext` methods are `Relay`ed to `Mountain`'s `Vine.CocoonService/ProcessMountainRequest` (565 methods, 0 `Upstream`; six authored `Native` bootstrap replies); Mountain `-32601`/`Unimplemented` becomes `Passthrough` (`undefined`). `Protocol/Reverse.ts` dispatches Mountain/Sky reverse calls into the ext-host proxies. `InitData` is read from `LAND_INIT_DATA_FILE` when Mountain supplies it. Extension dependencies are activated in topological order with a cycle guard. |
 | **Wind**   | `TypeScript` + `Vite` | Renderer-side `Electron` → `Tauri` compatibility layer: installs `window.vscode` (`Preload.ts`), implements `IMainProcessService`/`IChannel` over `MountainIPCInvoke` (`TauriMainProcessService.ts`), routes channel prefixes by tier (`Mountain`, `Node`/`NodeDeferred` via `cocoon:request`, `WebSocket`), and owns the generated `SurfaceTable.ts` / `Module.ts`. The optional shim layer (`TierShim`) defaults to `None`. |
 | **Sky**    | `Astro` + `Vite`      | UI component layer. Renders the editor interface (editor, sidebar, activity bar, status bar, panels) using `Astro` pages. Loads the VS Code workbench from `@codeeditorland/rest` and bridges `Tauri` events through `SkyBridge` (per-domain installers in `Source/Function/Sky/Bridge/`). |
-| **Rest**   | `Rust` (`OXC`)        | Owns the compiled VS Code tree (`@codeeditorland/rest`): compiles the pinned VS Code source, places provider modules (`Substitute::Install` for telemetry, update and gallery), rewrites upstream URLs, and derives fact/model data. Consumed by `Cocoon`, `Sky` and `Wind`. |
+| **Rest**   | `Rust` (`OXC`)        | Owns the compiled VS Code tree (`@codeeditorland/rest`): compiles the pinned VS Code source, places provider modules (`Substitute::Install` for telemetry, update and gallery, now 4 realised contracts across 3 providers), rewrites upstream URLs and polyfill seams (`FileProtocol` -> `extensions:get`/`file:read`, `IPCRenderer` Tauri listeners/event mapping, `Process` nativeHost commands, `Search` cache clear, host-aware `Webview` `BlobScript`/CSP, `CELExposeAccessor` with `OutputChannelRegistry`/`Decorations` aliases, `ModuleBootstrap` MessagePort pair), and derives fact/model data. The compiler's `Build::Fn` does real compilation with `Walk` fixes, `Mangle`/`StripComments`/`Minify` flags and extension user roots; `Substitute::Install` runs in the live watch pipeline and `Server Rewritten` includes `ExtHostShim.Written`. Consumed by `Cocoon`, `Sky` and `Wind`. |
 | **Worker** | `ESBuild`             | Service worker implementation. Provides asset caching (network-first for navigation, cache-first for static assets), offline support, and dynamic CSS loading. Intercepts JS imports of CSS files and responds with JS modules that trigger `<link>` tag injection.                                                                                                                                                                                                                                                                                       |
 
 #### Sky: the bridge surface
@@ -466,9 +466,14 @@ six authored `Native` bootstrap replies). A `Relay` call is forwarded by
 
 Calls in the other direction (Sky/Mountain -> ext host) go through the
 `cocoon:notify` / `cocoon:request` IPC bridges and
-`Cocoon/Source/Protocol/Reverse.ts`, which maps `webview.*`, `progress.cancel`,
-`configuration.changed`, `configuration.change`, `$deltaWorkSpaceFolders`,
-`$activateByEvent` and `$deltaExtensions` onto the hosted ext-host proxies.
+`Cocoon/Source/Protocol/Reverse.ts`, which maps `webview.*` (including
+`webview.deserialize`), `progress.cancel`, `configuration.changed`,
+`configuration.change`, `$deltaWorkSpaceFolders`, `$activateByEvent`,
+`$deltaExtensions`, `tree.handleDrag`/`handleDrop`/`releaseDragOperation`,
+`scm.provideOriginalResource`/`provideHistoryItems`/`provideArtifactGroups`/
+`provideArtifacts`/`validateInput`, `ExtHostCustomEditors$onSaveCustomDocument`/
+`resolveCustomEditor` and `debug.focusStackFrame` onto the hosted ext-host
+proxies.
 `Mountain` dispatches both IPC bridges in
 `Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`.
 
@@ -487,6 +492,25 @@ rpc ProcessCocoonRequest(GenericRequest) returns (GenericResponse);
 > found"). Handler atoms read parameters through `GenericRequest/Parameters.rs`,
 > which accepts both the object shape and the MainThread positional-array shape
 > (`Cocoon`'s `RelayParameters` normalizes the common methods to objects).
+>
+> `Track` has 29 domains (`MainThread` at index 28, `SCM` at 19,
+> `Authentication` at 27). The generated `EffectClaims` table has 649 rows
+> (635 `Exact` + 14 `Prefix`/`Suffix`/`Gate`), `MainThread` owns 380 claims, and
+> all 565 `MainThread` methods are covered by 39 explicit `GenericRequest`
+> routes plus 526 `Track`-claimed methods. `LanguageFeatures::REGISTRATION` has
+> 37 rows and `MAIN_REGISTRATION` 35 rows; `FeatureSurface` maps 32 provider
+> variants, and `Environment/LanguageFeatureProvider` gained 7 provider
+> dispatch paths and 9 modules.
+>
+> Surface dispatch precedence is manual tile -> `RPC::Family` -> Override ->
+> generated `Native` replay -> `Relay` `Passthrough` fallback. The authored
+> `Water/Override/Water/Overrides.rs` table has 116 rows (108 `Discard` /
+> 8 `Passthrough`), mirrored in `Mountain/Configuration/Override/Surfaces.rs`.
+> `Tile.rs` has 10 manual tiles, including the 5 new `commands/getCommands`,
+> `window/showWarningMessage`, `window/showErrorMessage`, `workspace/applyEdit`
+> and `workspace/saveAll` tiles. The generated `Surfaces.rs` is still 402 rows
+> (28 `Native` / 374 `Passthrough`); after overrides, 79 `VSCodeAPI` surfaces
+> remain `Passthrough`.
 
 ---
 

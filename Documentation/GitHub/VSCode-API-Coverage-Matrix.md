@@ -14,18 +14,48 @@
 >   (`RELAY_COUNT` 565, `UPSTREAM_COUNT` 0; six authored `Native` bootstrap
 >   overrides), with Mountain `-32601`/`Unimplemented` recorded as `Passthrough`
 >   and resolved `undefined`. Reverse calls (`webview.*`, `progress.cancel`,
->   `configuration.*`, `$deltaWorkSpaceFolders`, `$activateByEvent`,
->   `$deltaExtensions`) dispatch through `Protocol/Reverse.ts`; `InitData` is
->   read from `LAND_INIT_DATA_FILE` when Mountain supplies it.
+>   `configuration.changed`/`configuration.change`, `$deltaWorkSpaceFolders`,
+>   `$activateByEvent`, `$deltaExtensions`, `tree.handleDrag`/`handleDrop`/
+>   `releaseDragOperation`, `scm.provideOriginalResource`/`provideHistoryItems`/
+>   `provideArtifactGroups`/`provideArtifacts`/`validateInput`,
+>   `webview.deserialize`, `ExtHostCustomEditors$onSaveCustomDocument`/
+>   `resolveCustomEditor` and `debug.focusStackFrame`) dispatch through
+>   `Protocol/Reverse.ts`; `InitData` is read from `LAND_INIT_DATA_FILE` when
+>   Mountain supplies it, and `landConfiguration` (configuration data/keys,
+>   workspace folders and extension deltas) is propagated through the init
+>   payload. The boot handshake has a 30 s timeout and explicit transport error
+>   handling.
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
 > - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
 >   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
 >   `@codeeditorland/wind/SurfaceTable.js`).
 > - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 149 `sky://`
->   channels (excluded from CI for now).
+>   channels (excluded from CI for now), duplicate-bridge pruning plus a
+>   `RegisteredChannels` guard, the full `Services.d.ts` bag with `GetServices`
+>   aliases, output-registry wiring, a tree drag/drop controller,
+>   `Workbench/Boot.ts` lifecycle and bundled `RouteShell` variants.
 > - **Water**: emits Mountain `Configuration/Generated` and the Wind
 >   `SurfaceTable`.
+> - **Mountain `Track` and `EffectClaims`**: 29 effect domains (`MainThread`
+>   at index 28, `SCM` at 19, `Authentication` at 27). The generated
+>   `Generated/EffectClaims.rs` table has 649 rows: 635 `Exact` plus 14
+>   `Prefix`/`Suffix`/`Gate` rows. `MainThread` owns 380 claims; all 565
+>   `MainThread` methods are covered (39 explicit `GenericRequest` routes plus
+>   526 `Track`-claimed). `LanguageFeatures::REGISTRATION` has 37 rows and
+>   `MAIN_REGISTRATION` 35 rows. `FeatureSurface` maps 32 provider variants
+>   (including the added `DocumentRangeSemanticTokens`, `NewSymbolNames` and
+>   `StructuralDiff`); `Environment/LanguageFeatureProvider` has 7 new provider
+>   dispatch paths and 9 new modules.
+> - **Overrides**: `Element/Water/Override/Water/Overrides.rs` has 116 rows
+>   (108 `Discard` / 8 `Passthrough`), mirrored in
+>   `Element/Mountain/Configuration/Override/Surfaces.rs`. Override rows win
+>   over generated rows. `Configuration/Source/Tile.rs` has 10 manual tiles
+>   (5 new: `commands/getCommands`, `window/showWarningMessage`,
+>   `window/showErrorMessage`, `workspace/applyEdit`, `workspace/saveAll`).
+>   `Configuration/Generated/Surfaces.rs` remains 402 rows (28 `Native` / 374
+>   `Passthrough`) until `Water Emit` regenerates it; after the override table
+>   is applied, 79 `VSCodeAPI` surfaces remain `Passthrough`.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -556,13 +586,18 @@ After each namespace migrates:
 
 | Status           | Item                                           | Detail                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | ---------------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Partial          | `vscode.debug.*` end-to-end                    | `DebugProvider::StartDebugging` spawns/connects `executable`, `server`, `pipeServer` adapters and emits `sky://debug/sessionStart`; `Bridge/InstallDebug` relays the debug channels. Remaining gap: `$resolveDebugConfiguration`, `$createDebugAdapterDescriptor`, `$onDidStartDebugSession` and related notifications are not mapped in `Cocoon/Source/Protocol/Reverse.ts`, so ext-host adapter resolution/notification delivery is incomplete; `activeStackItem` is not implemented. |
+| Partial          | `vscode.debug.*` end-to-end                    | `DebugProvider::StartDebugging` spawns/connects `executable`, `server`, `pipeServer` adapters and emits `sky://debug/sessionStart`; `Bridge/InstallDebug` relays the debug channels, and `debug.focusStackFrame` is mapped in `Cocoon/Source/Protocol/Reverse.ts` (`$acceptStackFrameFocus`). Remaining gap: `$resolveDebugConfiguration`, `$createDebugAdapterDescriptor`, `$onDidStartDebugSession` and related notifications are still not mapped in `Reverse.ts`, so ext-host adapter resolution/notification delivery is incomplete; `activeStackItem` remains partial. |
 | Working (limits) | `vscode.tasks.executeTask`                     | `Task.Execute` runs `shell`/`process` tasks locally in Mountain (`tokio::process::Command`), streams stdout/stderr to an output channel, notifies Cocoon `$onDidStartTask` / `$onDidStartTaskProcess` / `$onDidEndTaskProcess` / `$onDidEndTask`, emits `sky://task/completed`, and `Task.Terminate` kills the local pid. Remaining gaps: extension-provided/custom tasks fall back to the Cocoon proxy; shell quoting/escaping limits and no payload validation.                       |
 | Working (limits) | `vscode.window.createWebviewPanel`             | `$webview:create` relays through `Track/Webview`; `InstallWebView` opens a real workbench webview via `WebviewPanels.openWebview` (placeholder fallback when unavailable); reverse `webview.message` / `webview.dispose` / `webview.viewState` are mapped. Limits: webview messages are JSON-serialized with an empty buffer list (no ArrayBuffer), and `webview.resolveView` cancellation is not forwarded.                                                                            |
-| Partial          | `vscode.scm` viewlet route into `ISCMService`  | `SkyBridge` `InstallSCM` registers a shim `ISCMProvider` with the live `ISCMService` when `__CEL_SERVICES__.SCM` is exposed and keeps groups/resources in sync with `sky://scm/*`. Limits: the shim is minimal (observables are static/derived), and there is no reverse callback to the ext host for quick-diff, history, artifact or `$validateInput` data.                                                                                                                           |
-| Partial          | `vscode.window.registerFileDecorationProvider` | Registration and `$onDidChange` are acknowledged (`Providers::Acknowledge` / `DecorationsChanged`) and `decorations:*` UI handlers exist, but the `$provideFileDecoration` reverse call into `ExtHostDecorations` is not mapped in `Protocol/Reverse.ts`; `IDecorationsService` exposure in `SkyBridge` is dormant.                                                                                                                                                                     |
+| Partial          | `vscode.scm` viewlet route into `ISCMService`  | `SkyBridge` `InstallSCM` registers a shim `ISCMProvider` with the live `ISCMService` when `__CEL_SERVICES__.SCM` is exposed and keeps groups/resources in sync with `sky://scm/*`; the `SCM` Track domain (index 19) and the new `scm.provideOriginalResource` / `provideHistoryItems` / `provideArtifactGroups` / `provideArtifacts` / `validateInput` reverse routes now cover the provider callbacks. Limits: the shim is minimal (observables are static/derived), and SCM quick-diff still lacks an end-to-end path from the workbench into the ext host. |
+| Partial          | `vscode.window.registerFileDecorationProvider` | Registration and `$onDidChange` are acknowledged (`Providers::Acknowledge` / `DecorationsChanged`) and `decorations:*` UI handlers exist; `Environment/LanguageFeatureProvider` now has a `ProvideFileDecoration` dispatch path, but the `$provideFileDecoration` reverse call into `ExtHostDecorations` is not mapped in `Protocol/Reverse.ts`; `IDecorationsService` exposure in `SkyBridge` is dormant.                                                                                                                                                                     |
 | Partial          | `vscode.window.registerUriHandler`             | `registerUriHandler` / `unregisterUriHandler` are acknowledged by Mountain (`Providers::Acknowledge`) and `$createAppUri` is relayed, but `$handleUri` dispatch into `ExtHostUrls` is not mapped in `Protocol/Reverse.ts`.                                                                                                                                                                                                                                                              |
-| Partial          | File-watcher events into the ext host          | `FileWatcherProvider` watches via `notify` and emits `$fileWatcher:event` to Cocoon; Cocoon's `Protocol/Reverse.ts` has no mapping for that notification, so `createFileSystemWatcher` listeners may not receive events.                                                                                                                                                                                                                                                                |
+| Partial          | File-watcher events into the ext host          | `FileWatcherProvider` watches via the real `notify` provider and emits `$fileWatcher:event` to Cocoon; Cocoon's `Protocol/Reverse.ts` still has no mapping for that notification, so `createFileSystemWatcher` listeners may not receive events.                                                                                                                                                                                                                                       |
+| Partial          | Tree drag/drop drop-file resolution            | `tree.handleDrag`, `tree.handleDrop` and `tree.releaseDragOperation` are mapped in `Protocol/Reverse.ts`, and `Relay.ts` maps `MainThreadTreeViewsShape/$resolveDropFileData` to `$tree:resolveDropFileData`; Mountain still answers an empty payload until Sky exposes its request-id file cache, so dropped files do not carry bytes. |
+| Partial          | Custom-editor UI render path                   | `ExtHostCustomEditors$onSaveCustomDocument` and `ExtHostCustomEditors$resolveCustomEditor` are mapped; the resolve notification synthesizes minimal `initData`/position and the workbench still depends on the ext-host resolve path for actual content rendering. |
+| Partial          | Notebook / chat / testing backends             | Registrations and notifications are acknowledged and queries return empty typed results, but there is no chat, notebook-kernel/serializer or test-execution backend in Mountain; serializer channels remain unforwarded. |
+| Partial          | Remote file providers                          | `registerFileSystemProvider` is acknowledged and the provider registry lives in the ext host, but remote schemes have no Mountain file-provider bridge; `fs.*` remains local/`file:`-oriented. |
+| Partial          | Missing plugin crates                          | Optional capability crates that some extensions expect are not all present; unsupported extension APIs fall back to acknowledgements/empty results rather than native implementations. |
 | Working          | Tree-view renderer wiring (`F1.1`)             | Landed: extension-registered tree views now render via `__CEL_SERVICES__.TreeViewByViewId(id).dataProvider` attached on `cel:tree-view:create`. Supports `refresh` + `dispose` via the matching `sky://tree-view/*` channels, and full `ITreeItem` field fidelity (description / tooltip / resourceUri / contextValue / command).                                                                                                                                                       |
 | Working          | `localGit` channel                             | Landed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | Working          | Terminal shell integration (`OSC 633`)         | `onDidStartTerminalShellExecution`, `onDidEndTerminalShellExecution`, and `onDidExecuteTerminalCommand` are fully wired end-to-end: `Sky` `OSC 633` parser -> `localPty:shellExecution{Start,End}` -> `Mountain` fan-out -> `Cocoon` `$acceptTerminalShellExecution{Start,End}` + `$acceptExecutedTerminalCommand` `gRPC` -> Emitter events in `Window` namespace.                                                                                                                      |

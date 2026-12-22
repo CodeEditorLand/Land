@@ -4,12 +4,18 @@
 > vanilla VS Code `extensionHostProcess.js` from `Rest`; `Rest` owns the
 > compiled tree; `Mountain` is the Tauri host; `Wind`/`Sky` are the renderer
 > compatibility layer; gRPC is loopback+token+optional TLS. Mountain writes
-> `CocoonInitData.json` (workspace folders, extensions, environment) and passes
-> it as `LAND_INIT_DATA_FILE`; `Cocoon`'s `MainContext` is all `Relay`
+> `CocoonInitData.json` (workspace folders, extensions, environment and
+> `landConfiguration`: configuration data/keys, workspace folders and extension
+> deltas) and passes it as `LAND_INIT_DATA_FILE`; `Cocoon`'s `MainContext` is all `Relay`
 > (565 methods, 0 `Upstream`, six `Native` bootstrap replies) with `Passthrough`
 > fallback on `-32601`/`Unimplemented`, and `Protocol/Reverse.ts` dispatches
-> `cocoon:notify`/`cocoon:request` calls into the ext host. Details below are
-> historical where they disagree.
+> `cocoon:notify`/`cocoon:request` calls into the ext host, including the new
+> tree drag/drop, SCM provider callbacks, webview deserialization, custom-editor
+> save/resolve and debug focus routes. The boot handshake has a 30 s timeout and
+> explicit transport error handling. Mountain's `Track` has 29 domains, 649
+> `EffectClaims` rows and 380 `MainThread` claims; all 565 `MainThread` methods
+> are covered (39 explicit `GenericRequest` routes + 526 `Track`-claimed).
+> Details below are historical where they disagree.
 
 > [!IMPORTANT] **Current architecture (supersedes the details below).** Where
 > this document and the source disagree, the source wins.

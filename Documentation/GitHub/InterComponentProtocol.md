@@ -118,10 +118,13 @@ On the Cocoon side the method name is resolved by
 `Element/Cocoon/Source/Protocol/Reverse.ts`, which maps Sky/Mountain calls into
 the hosted ext-host `ExtHostContext` proxies (`webview.message`,
 `webview.dispose`, `webview.viewState`, `webview.resolveView`,
-`progress.cancel`, `configuration.changed`, `configuration.change`,
-`$deltaWorkSpaceFolders`, `$activateByEvent`, `$deltaExtensions`). Unmapped
-methods answer explicit `Cocoon:Reverse:UnmappedRequest/Notification:<method>`
-errors.
+`webview.deserialize`, `progress.cancel`, `configuration.changed`,
+`configuration.change`, `$deltaWorkSpaceFolders`, `$activateByEvent`,
+`$deltaExtensions`, `tree.handleDrag`/`handleDrop`/`releaseDragOperation`,
+`scm.provideOriginalResource`/`provideHistoryItems`/`provideArtifactGroups`/
+`provideArtifacts`/`validateInput`, `ExtHostCustomEditors$onSaveCustomDocument`/
+`resolveCustomEditor` and `debug.focusStackFrame`). Unmapped methods answer
+explicit `Cocoon:Reverse:UnmappedRequest/Notification:<method>` errors.
 
 Individual subsystems have their own tier constants (e.g. `TierTerminal`,
 `TierStorage`, `TierSearch`) baked at compile time from `.env.Land`. A runtime
@@ -172,6 +175,14 @@ fn main() {
 All commands are dispatched through the single Tauri command `MountainIPCInvoke`
 with `{ method: string, params: any[] }`. The method string corresponds to the
 channel wire name defined in `Common/Source/IPC/Channel.rs`.
+
+Tauri v2's IPC authority gates app commands through
+`Element/Mountain/permissions/default.toml`, which allows **110 app commands**
+(source of truth: the `invoke_handler` block in
+`Configuration/Source/Binary/Main/Entry/Window.rs`). `tauri.conf.json` aligns
+its CSP with Sky's shared `CSP.ts`; the production bundle keeps
+`externalBin: ["Binary/node"]`, sets `createUpdaterArtifacts: false`, and uses
+the Cargo/Tauri defaults for command manifests.
 
 #### Encryption
 
