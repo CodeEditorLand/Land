@@ -2,11 +2,11 @@
 //!
 //! ## Contract
 //!
-//! - `Template::Apply(<Text>, <Params>)` MUST replace every supplied
+//! - `Template::Apply::Fn(<Text>, <Params>)` MUST replace every supplied
 //!   placeholder token with its value and leave unknown tokens untouched.
-//! - `Template::Items(<Items>, <Indent>)` MUST render comma-terminated lines
+//! - `Template::Items::Fn(<Items>, <Indent>)` MUST render comma-terminated lines
 //!   with a leading and trailing newline, and `""` when empty.
-//! - `Template::Lines(<Items>, <Indent>)` MUST render lines without a trailing
+//! - `Template::Lines::Fn(<Items>, <Indent>)` MUST render lines without a trailing
 //!   newline, and `""` when empty.
 //!
 //! ## Limits
@@ -20,7 +20,7 @@ use Hosted::Template;
 #[test]
 fn Template_Replaces_And_Renders_Items() {
 	assert_eq!(
-		Template::Apply(
+		Template::Apply::Fn(
 			"// source __SOURCE__\nconst Rows = [/* __ROWS__ */];",
 			&[("__SOURCE__", "a.rs"), ("__ROWS__", "x")],
 		),
@@ -28,21 +28,21 @@ fn Template_Replaces_And_Renders_Items() {
 	);
 
 	assert_eq!(
-		Template::Apply("__UNKNOWN__", &[("__KNOWN__", "x")]),
+		Template::Apply::Fn("__UNKNOWN__", &[("__KNOWN__", "x")]),
 		"__UNKNOWN__"
 	);
 
-	assert_eq!(Template::Items(&[], "\t"), "");
+	assert_eq!(Template::Items::Fn(&[], "\t"), "");
 
 	assert_eq!(
-		Template::Items(&["a".to_string(), "b".to_string()], "\t"),
+		Template::Items::Fn(&["a".to_string(), "b".to_string()], "\t"),
 		"\n\ta,\n\tb,\n"
 	);
 
-	assert_eq!(Template::Lines(&[], "\t"), "");
+	assert_eq!(Template::Lines::Fn(&[], "\t"), "");
 
 	assert_eq!(
-		Template::Lines(&["a".to_string(), "b".to_string()], "\t"),
+		Template::Lines::Fn(&["a".to_string(), "b".to_string()], "\t"),
 		"\ta\n\tb"
 	);
 }

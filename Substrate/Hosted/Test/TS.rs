@@ -2,27 +2,27 @@
 //!
 //! ## Contract
 //!
-//! - `TS::TypeAlias(<Name>, <Type>)` MUST render `type <Name> = <Type>;`.
-//! - `TS::Field(<Name>, <Type>, <Readonly>)` MUST prefix `readonly ` only when
+//! - `TS::TypeAlias::Fn(<Name>, <Type>)` MUST render `type <Name> = <Type>;`.
+//! - `TS::Field::Fn(<Name>, <Type>, <Readonly>)` MUST prefix `readonly ` only when
 //!   `<Readonly>` is true and end with `;`.
-//! - `TS::Method(<Signature>, <Body>)` MUST render a bare declaration when the
+//! - `TS::Method::Fn(<Signature>, <Body>)` MUST render a bare declaration when the
 //!   body is `None` and append a tab-indented block when `Some`.
-//! - `TS::Interface(<Name>, <Members>)` MUST wrap tab-indented members in
+//! - `TS::Interface::Fn(<Name>, <Members>)` MUST wrap tab-indented members in
 //!   `interface <Name> { ... }`.
-//! - `TS::Declare(<Kind>, <Item>)` MUST render `declare <Kind> <Item>;`.
-//! - `TS::Call(<Receiver>, <Method>, <Args>, <Return>)` MUST prefix `return `
+//! - `TS::Declare::Fn(<Kind>, <Item>)` MUST render `declare <Kind> <Item>;`.
+//! - `TS::Call::Fn(<Receiver>, <Method>, <Args>, <Return>)` MUST prefix `return `
 //!   only when `<Return>` is true and render `<Receiver>.<Method>(<Args>);`.
-//! - `TS::Call_Function(<Name>, <Args>, <Return>)` MUST prefix `return ` only
+//! - `TS::Call_Function::Fn(<Name>, <Args>, <Return>)` MUST prefix `return ` only
 //!   when `<Return>` is true and render `<Name>(<Args>);`.
-//! - `TS::Block(<Items>)` MUST wrap tab-indented items in braces, rendering
+//! - `TS::Block::Fn(<Items>)` MUST wrap tab-indented items in braces, rendering
 //!   `{}` for an empty list.
-//! - `TS::Object(<Members>)` MUST join members with commas; `TS::Const` MUST
+//! - `TS::Object::Fn(<Members>)` MUST join members with commas; `TS::Const` MUST
 //!   render `const <Name>: <Type> = <Object>;` and omit the type when `None`.
-//! - `TS::Return(<Value>)` MUST render `return <Value>;`.
-//! - `TS::InlineArray(<Items>)` MUST join items with `, ` inside `[...]`.
-//! - `TS::Document(<Blocks>)` MUST drop empty blocks and join the rest with
+//! - `TS::Return::Fn(<Value>)` MUST render `return <Value>;`.
+//! - `TS::InlineArray::Fn(<Items>)` MUST join items with `, ` inside `[...]`.
+//! - `TS::Document::Fn(<Blocks>)` MUST drop empty blocks and join the rest with
 //!   blank lines, ending with one newline.
-//! - `TS::Function`/`Function_Lines`/`Signature`/`Arrow` MUST compose
+//! - `TS::Function::Fn`/`TS::Function_Lines::Fn`/`TS::Signature::Fn`/`TS::Arrow::Fn` MUST compose
 //!   declarations from parameter and return nodes; `Member`, `Index`, `Binary`,
 //!   `Unary`, `Ternary`, `Template`, `As` and `Const_Satisfies` MUST compose
 //!   expressions without raw blocks.
@@ -43,12 +43,12 @@ use Hosted::TS;
 #[test]
 fn TS_Renders_Declarations_And_Interfaces() {
 	assert_eq!(
-		TS::TypeAlias("LanguageFeatureRegistry<T>", "unknown"),
+		TS::TypeAlias::Fn("LanguageFeatureRegistry<T>", "unknown"),
 		"type LanguageFeatureRegistry<T> = unknown;"
 	);
 
 	assert_eq!(
-		TS::Field(
+		TS::Field::Fn(
 			"hoverProvider",
 			"LanguageFeatureRegistry<HoverProvider>",
 			true
@@ -57,7 +57,7 @@ fn TS_Renders_Declarations_And_Interfaces() {
 	);
 
 	assert_eq!(
-		TS::Field(
+		TS::Field::Fn(
 			"hoverProvider",
 			"LanguageFeatureRegistry<HoverProvider>",
 			false
@@ -66,19 +66,19 @@ fn TS_Renders_Declarations_And_Interfaces() {
 	);
 
 	assert_eq!(
-		TS::Method("setNotebookTypeResolver(): void", None),
+		TS::Method::Fn("setNotebookTypeResolver(): void", None),
 		"setNotebookTypeResolver(): void;"
 	);
 
-	let Interface = TS::Interface(
+	let Interface = TS::Interface::Fn(
 		"ILanguageFeaturesService",
 		&[
-			TS::Field(
+			TS::Field::Fn(
 				"hoverProvider",
 				"LanguageFeatureRegistry<HoverProvider>",
 				true,
 			),
-			TS::Method("setNotebookTypeResolver(): void", None),
+			TS::Method::Fn("setNotebookTypeResolver(): void", None),
 		],
 	);
 
@@ -93,10 +93,10 @@ fn TS_Renders_Declarations_And_Interfaces() {
 		)
 	);
 
-	assert_eq!(TS::Declare("const", "vscode:any"), "declare const vscode:any;");
+	assert_eq!(TS::Declare::Fn("const", "vscode:any"), "declare const vscode:any;");
 
 	assert_eq!(
-		TS::Declare("function", "checkSelector(selector: any):any"),
+		TS::Declare::Fn("function", "checkSelector(selector: any):any"),
 		"declare function checkSelector(selector: any):any;"
 	);
 }
@@ -104,28 +104,28 @@ fn TS_Renders_Declarations_And_Interfaces() {
 #[test]
 fn TS_Renders_Objects_Calls_And_Blocks() {
 	assert_eq!(
-		TS::Call("extHostLanguageFeatures", "registerHoverProvider", "", false),
+		TS::Call::Fn("extHostLanguageFeatures", "registerHoverProvider", "", false),
 		"extHostLanguageFeatures.registerHoverProvider();"
 	);
 
 	assert_eq!(
-		TS::Call("extHostLanguageFeatures", "registerHoverProvider", "", true),
+		TS::Call::Fn("extHostLanguageFeatures", "registerHoverProvider", "", true),
 		"return extHostLanguageFeatures.registerHoverProvider();"
 	);
 
 	assert_eq!(
-		TS::Call_Function("__WaterSyntheticDispose", "Controller", false),
+		TS::Call_Function::Fn("__WaterSyntheticDispose", "Controller", false),
 		"__WaterSyntheticDispose(Controller);"
 	);
 
 	assert_eq!(
-		TS::Call_Function("__WaterSyntheticDispose", "Controller", true),
+		TS::Call_Function::Fn("__WaterSyntheticDispose", "Controller", true),
 		"return __WaterSyntheticDispose(Controller);"
 	);
 
-	assert_eq!(TS::Return("undefined"), "return undefined;");
+	assert_eq!(TS::Return::Fn("undefined"), "return undefined;");
 
-	let Body = TS::Block(&[TS::Call(
+	let Body = TS::Block::Fn(&[TS::Call::Fn(
 		"extHostLanguageFeatures",
 		"registerHoverProvider",
 		"",
@@ -141,16 +141,16 @@ fn TS_Renders_Objects_Calls_And_Blocks() {
 		)
 	);
 
-	let Method = TS::Method(
+	let Method = TS::Method::Fn(
 		"registerHoverProvider(selector: vscode.DocumentSelector): \
 		 vscode.Disposable",
 		Some(&Body),
 	);
 
-	let Object = TS::Object(&[Method]);
+	let Object = TS::Object::Fn(&[Method]);
 
 	let Declared =
-		TS::Const("languages", Some("typeof vscode.languages"), &Object);
+		TS::Const::Fn("languages", Some("typeof vscode.languages"), &Object);
 
 	assert_eq!(
 		Declared,
@@ -164,17 +164,17 @@ fn TS_Renders_Objects_Calls_And_Blocks() {
 		)
 	);
 
-	assert_eq!(TS::Block(&[]), "{}");
+	assert_eq!(TS::Block::Fn(&[]), "{}");
 }
 
 #[test]
 fn TS_Renders_Inline_Array() {
-	assert_eq!(TS::InlineArray(&[]), "[]");
+	assert_eq!(TS::InlineArray::Fn(&[]), "[]");
 
 	assert_eq!(
-		TS::InlineArray(&[
-			TS::Quote("$createSession"),
-			TS::Quote("$getSessions"),
+		TS::InlineArray::Fn(&[
+			TS::Quote::Fn("$createSession"),
+			TS::Quote::Fn("$getSessions"),
 		]),
 		r#"["$createSession", "$getSessions"]"#
 	);
@@ -183,21 +183,21 @@ fn TS_Renders_Inline_Array() {
 #[test]
 fn TS_Renders_Documents_Functions_And_Expressions() {
 	assert_eq!(
-		TS::Document(&[
-			TS::Comment("Header"),
-			TS::Blank(),
-			TS::Export(&TS::TypeAlias("Kind", "\"Dev\" | \"Build\"")),
+		TS::Document::Fn(&[
+			TS::Comment::Fn("Header"),
+			TS::Blank::Fn(),
+			TS::Export::Fn(&TS::TypeAlias::Fn("Kind", "\"Dev\" | \"Build\"")),
 		]),
 		"// Header\n\nexport type Kind = \"Dev\" | \"Build\";\n"
 	);
 
 	assert_eq!(
-		TS::Function(
+		TS::Function::Fn(
 			"Find",
-			&[TS::Param("ID", "string")],
+			&[TS::Param::Fn("ID", "string")],
 			Some("boolean"),
-			&TS::Block(&[TS::Return(&TS::Binary(
-				&TS::Member("Row", "ID"),
+			&TS::Block::Fn(&[TS::Return::Fn(&TS::Binary::Fn(
+				&TS::Member::Fn("Row", "ID"),
 				"===",
 				"ID"
 			))]),
@@ -206,9 +206,9 @@ fn TS_Renders_Documents_Functions_And_Expressions() {
 	);
 
 	assert_eq!(
-		TS::Function_Lines(
+		TS::Function_Lines::Fn(
 			"Resolve",
-			&[TS::Param("Env", "Readonly<Record<string, string | undefined>>")],
+			&[TS::Param::Fn("Env", "Readonly<Record<string, string | undefined>>")],
 			Some("Record<string, string>"),
 			"{}",
 		),
@@ -216,9 +216,9 @@ fn TS_Renders_Documents_Functions_And_Expressions() {
 	);
 
 	assert_eq!(
-		TS::Arrow(
+		TS::Arrow::Fn(
 			Some("T extends string"),
-			&[TS::Param("Value", "T")],
+			&[TS::Param::Fn("Value", "T")],
 			Some("T"),
 			"Value",
 		),
@@ -226,42 +226,42 @@ fn TS_Renders_Documents_Functions_And_Expressions() {
 	);
 
 	assert_eq!(
-		TS::Template(
+		TS::Template::Fn(
 			&["", "-", ""],
-			&[TS::Quote("PRODUCTION"), TS::Member("Row", "ID")],
+			&[TS::Quote::Fn("PRODUCTION"), TS::Member::Fn("Row", "ID")],
 		),
 		"`${\"PRODUCTION\"}-${Row.ID}`"
 	);
 
 	assert_eq!(
-		TS::Call_Function_Lines(
+		TS::Call_Function_Lines::Fn(
 			"JSON.stringify",
-			&[TS::Binary("Value", "??", &TS::Member("Row", "Default"))]
+			&[TS::Binary::Fn("Value", "??", &TS::Member::Fn("Row", "Default"))]
 		),
 		"JSON.stringify(\n	Value ?? Row.Default,\n)"
 	);
 
 	assert_eq!(
-		TS::Const_Satisfies(
-			&TS::Array(&[TS::InlineObject(&[TS::Property(
+		TS::Const_Satisfies::Fn(
+			&TS::Array::Fn(&[TS::InlineObject::Fn(&[TS::Property::Fn(
 				"ID",
-				&TS::Quote("a")
+				&TS::Quote::Fn("a")
 			)])]),
 			"readonly Row[]"
 		),
 		"[\n	{ ID: \"a\" },\n] as const satisfies readonly Row[]"
 	);
 
-	assert_eq!(TS::Bool(true), "true");
+	assert_eq!(TS::Bool::Fn(true), "true");
 
-	assert_eq!(TS::Number(3), "3");
+	assert_eq!(TS::Number::Fn(3), "3");
 
-	assert_eq!(TS::Null(), "null");
+	assert_eq!(TS::Null::Fn(), "null");
 
-	assert_eq!(TS::Undefined(), "undefined");
+	assert_eq!(TS::Undefined::Fn(), "undefined");
 
 	assert_eq!(
-		TS::Export_From("./Module.js"),
+		TS::Export_From::Fn("./Module.js"),
 		"export * from \"./Module.js\";"
 	);
 }

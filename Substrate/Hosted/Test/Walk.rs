@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Walk::Files(<Root>, Some(<Ext>))` MUST return only files with that
+//! - `Walk::Files::Fn(<Root>, Some(<Ext>))` MUST return only files with that
 //!   extension and MUST be deterministic across calls.
-//! - `Walk::Files(<Root>, None)` MUST return every file under `<Root>`.
-//! - `Walk::Entries(<Root>)` MUST return the direct entries of `<Root>` and
+//! - `Walk::Files::Fn(<Root>, None)` MUST return every file under `<Root>`.
+//! - `Walk::Entries::Fn(<Root>)` MUST return the direct entries of `<Root>` and
 //!   MUST return an empty list for a missing directory (mechanism: `Vec` empty
 //!   on error).
-//! - `Walk::Directories(<Root>)` MUST return only the immediate subdirectories.
+//! - `Walk::Directories::Fn(<Root>)` MUST return only the immediate subdirectories.
 //!
 //! ## Limits
 //!
@@ -40,7 +40,7 @@ fn Walk_Lists_Files_Entries_And_Directories() {
 
 	std::fs::write(Root.join("B").join("Three.rs"), "fn B() {}\n").unwrap();
 
-	let Rust = Walk::Files(&Root, Some("rs"));
+	let Rust = Walk::Files::Fn(&Root, Some("rs"));
 
 	assert_eq!(Rust.len(), 2);
 
@@ -48,17 +48,17 @@ fn Walk_Lists_Files_Entries_And_Directories() {
 		Item.extension().and_then(|Each| Each.to_str()) == Some("rs")
 	}));
 
-	assert_eq!(Rust, Walk::Files(&Root, Some("rs")));
+	assert_eq!(Rust, Walk::Files::Fn(&Root, Some("rs")));
 
-	let All = Walk::Files(&Root, None);
+	let All = Walk::Files::Fn(&Root, None);
 
 	assert_eq!(All.len(), 3);
 
-	assert_eq!(Walk::Entries(&Root).len(), 2);
+	assert_eq!(Walk::Entries::Fn(&Root).len(), 2);
 
-	assert_eq!(Walk::Directories(&Root), 2);
+	assert_eq!(Walk::Directories::Fn(&Root), 2);
 
-	assert!(Walk::Entries(&Root.join("missing")).is_empty());
+	assert!(Walk::Entries::Fn(&Root.join("missing")).is_empty());
 
 	let _ = std::fs::remove_dir_all(&Root);
 }

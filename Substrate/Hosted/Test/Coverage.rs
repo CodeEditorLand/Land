@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Coverage::Observed` MUST extract the top-level `observed` string array
+//! - `Coverage::Observed::Fn` MUST extract the top-level `observed` string array
 //!   leniently, ignoring non-strings, empty names and non-canonical bare names
 //!   and sorting the result.
-//! - `Coverage::Canonical` MUST accept only names containing `/`.
-//! - `Coverage::Read_Observed` MUST read and parse a coverage file and refuse
+//! - `Coverage::Canonical::Fn` MUST accept only names containing `/`.
+//! - `Coverage::ReadObserved::Fn` MUST read and parse a coverage file and refuse
 //!   unreadable or malformed files (mechanism: `Result`).
-//! - `Coverage::Observed_In` MUST read `<Dir>/Coverage.json` before
+//! - `Coverage::ObservedIn::Fn` MUST read `<Dir>/Coverage.json` before
 //!   `<Dir>/Target/Coverage.json` and yield an empty set when neither exists.
 //!
 //! ## Limits
@@ -35,7 +35,7 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 		"route": { "observed": ["ignored"] }
 	});
 
-	let Observed:Vec<String> = Coverage::Observed(&Value).into_iter().collect();
+	let Observed:Vec<String> = Coverage::Observed::Fn(&Value).into_iter().collect();
 
 	assert_eq!(
 		Observed,
@@ -45,15 +45,15 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 		]
 	);
 
-	assert!(Coverage::Canonical("VSCodeAPI/languages/registerHoverProvider"));
+	assert!(Coverage::Canonical::Fn("VSCodeAPI/languages/registerHoverProvider"));
 
-	assert!(Coverage::Canonical("ExtHostRPC/MainThreadChatAgentsShape2"));
+	assert!(Coverage::Canonical::Fn("ExtHostRPC/MainThreadChatAgentsShape2"));
 
-	assert!(Coverage::Canonical("Node/fs"));
+	assert!(Coverage::Canonical::Fn("Node/fs"));
 
-	assert!(!Coverage::Canonical("registerHoverProvider"));
+	assert!(!Coverage::Canonical::Fn("registerHoverProvider"));
 
-	assert!(Coverage::Observed(&serde_json::json!({})).is_empty());
+	assert!(Coverage::Observed::Fn(&serde_json::json!({})).is_empty());
 
 	let Root = std::env::temp_dir()
 		.join(format!("HostedCoverage-{}", std::process::id()));
@@ -62,15 +62,15 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 
 	let File = Root.join("Coverage.json");
 
-	Hosted::JSON::Write(&File, &Value).unwrap();
+	Hosted::JSON::Write::Fn(&File, &Value).unwrap();
 
 	assert_eq!(
-		Coverage::Read_Observed(&File).unwrap(),
-		Coverage::Observed(&Value)
+		Coverage::ReadObserved::Fn(&File).unwrap(),
+		Coverage::Observed::Fn(&Value)
 	);
 
 	assert!(
-		Coverage::Read_Observed(&Root.join("Missing.json")).is_err(),
+		Coverage::ReadObserved::Fn(&Root.join("Missing.json")).is_err(),
 		"missing coverage must refuse"
 	);
 
@@ -79,7 +79,7 @@ fn Observed_Reads_Top_Level_Array_And_Refuses_Malformed() {
 	std::fs::write(&Malformed, "not json").unwrap();
 
 	assert!(
-		Coverage::Read_Observed(&Malformed).is_err(),
+		Coverage::ReadObserved::Fn(&Malformed).is_err(),
 		"malformed coverage must refuse"
 	);
 
@@ -95,25 +95,25 @@ fn Observed_In_Prefers_Root_Then_Target_Then_Empty() {
 
 	std::fs::create_dir_all(Root.join("Target")).unwrap();
 
-	assert!(Coverage::Observed_In(&Root).unwrap().is_empty());
+	assert!(Coverage::ObservedIn::Fn(&Root).unwrap().is_empty());
 
-	Hosted::JSON::Write(
+	Hosted::JSON::Write::Fn(
 		&Root.join("Target").join("Coverage.json"),
 		&serde_json::json!({ "observed": ["Target/Only"] }),
 	)
 	.unwrap();
 
-	let Target = Coverage::Observed_In(&Root).unwrap();
+	let Target = Coverage::ObservedIn::Fn(&Root).unwrap();
 
 	assert!(Target.contains("Target/Only"));
 
-	Hosted::JSON::Write(
+	Hosted::JSON::Write::Fn(
 		&Root.join("Coverage.json"),
 		&serde_json::json!({ "observed": ["Root/Only"] }),
 	)
 	.unwrap();
 
-	let Preferred = Coverage::Observed_In(&Root).unwrap();
+	let Preferred = Coverage::ObservedIn::Fn(&Root).unwrap();
 
 	assert!(Preferred.contains("Root/Only"));
 

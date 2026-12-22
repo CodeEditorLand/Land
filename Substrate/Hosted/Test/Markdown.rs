@@ -2,17 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Markdown::Heading(<Level>, <Text>)` MUST clamp the level to at most 6 `#`
+//! - `Markdown::Heading::Fn(<Level>, <Text>)` MUST clamp the level to at most 6 `#`
 //!   characters and render `#`-prefixed text.
-//! - `Markdown::Paragraph(<Text>)` MUST trim surrounding whitespace and keep
+//! - `Markdown::Paragraph::Fn(<Text>)` MUST trim surrounding whitespace and keep
 //!   interior newlines.
-//! - `Markdown::Bullet(<Items>)` MUST render one `- <Item>` line per item.
-//! - `Markdown::CodeBlock(<Language>, <Code>)` MUST fence the code with triple
+//! - `Markdown::Bullet::Fn(<Items>)` MUST render one `- <Item>` line per item.
+//! - `Markdown::CodeBlock::Fn(<Language>, <Code>)` MUST fence the code with triple
 //!   backticks, trim trailing blank lines and label the fence with
 //!   `<Language>`.
-//! - `Markdown::Fence_Body(<Text>)` MUST strip a leading fenced opening line
+//! - `Markdown::FenceBody::Fn(<Text>)` MUST strip a leading fenced opening line
 //!   and trailing closing fence, preserving one trailing newline.
-//! - `Markdown::Document(<Blocks>)` MUST join non-empty blocks with a blank
+//! - `Markdown::Document::Fn(<Blocks>)` MUST join non-empty blocks with a blank
 //!   line and end with a newline; an empty block list or a whitespace-only
 //!   paragraph MUST produce the empty string.
 //!
@@ -30,30 +30,30 @@ use Hosted::Markdown;
 
 #[test]
 fn Markdown_Composes_Blocks_Into_A_Document() {
-	assert_eq!(Markdown::Heading(1, "Water overrides"), "# Water overrides");
+	assert_eq!(Markdown::Heading::Fn(1, "Water overrides"), "# Water overrides");
 
-	assert_eq!(Markdown::Heading(9, "Deep"), "###### Deep");
+	assert_eq!(Markdown::Heading::Fn(9, "Deep"), "###### Deep");
 
 	assert_eq!(
-		Markdown::Paragraph("  First line\nsecond line  "),
+		Markdown::Paragraph::Fn("  First line\nsecond line  "),
 		"First line\nsecond line"
 	);
 
 	assert_eq!(
-		Markdown::Bullet(&["alpha", "beta"]),
+		Markdown::Bullet::Fn(&["alpha", "beta"]),
 		concat!("- alpha\n", "- beta")
 	);
 
 	assert_eq!(
-		Markdown::CodeBlock("rust", "fn main() {}\n\n"),
+		Markdown::CodeBlock::Fn("rust", "fn main() {}\n\n"),
 		concat!("```rust\n", "fn main() {}\n", "```")
 	);
 
-	let Document = Markdown::Document(&[
-		Markdown::Heading(1, "Title"),
-		Markdown::Paragraph("Body"),
-		Markdown::Bullet(&["one", "two"]),
-		Markdown::CodeBlock("rust", "let x = 1;\n"),
+	let Document = Markdown::Document::Fn(&[
+		Markdown::Heading::Fn(1, "Title"),
+		Markdown::Paragraph::Fn("Body"),
+		Markdown::Bullet::Fn(&["one", "two"]),
+		Markdown::CodeBlock::Fn("rust", "let x = 1;\n"),
 	]);
 
 	assert_eq!(
@@ -76,23 +76,23 @@ fn Markdown_Composes_Blocks_Into_A_Document() {
 #[test]
 fn Markdown_Fence_Body_Strips_Opening_Line_And_Closing_Fence() {
 	assert_eq!(
-		Markdown::Fence_Body("```rust\n//! # Title\n//! Body\n```\n"),
+		Markdown::FenceBody::Fn("```rust\n//! # Title\n//! Body\n```\n"),
 		"//! # Title\n//! Body\n"
 	);
 
 	assert_eq!(
-		Markdown::Fence_Body("```text\nGenerated note.\n```\n"),
+		Markdown::FenceBody::Fn("```text\nGenerated note.\n```\n"),
 		"Generated note.\n"
 	);
 
-	assert_eq!(Markdown::Fence_Body("Unfenced text.\n\n"), "Unfenced text.\n");
+	assert_eq!(Markdown::FenceBody::Fn("Unfenced text.\n\n"), "Unfenced text.\n");
 }
 
 #[test]
 fn Markdown_Document_Empty_Returns_Empty() {
-	assert_eq!(Markdown::Document(&[]), "");
+	assert_eq!(Markdown::Document::Fn(&[]), "");
 
-	assert_eq!(Markdown::Document(&[Markdown::Paragraph("   ")]), "");
+	assert_eq!(Markdown::Document::Fn(&[Markdown::Paragraph::Fn("   ")]), "");
 }
 
 #[test]

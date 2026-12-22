@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `JSON::Write(<Path>, <Value>)` MUST create missing parent directories and
+//! - `JSON::Write::Fn(<Path>, <Value>)` MUST create missing parent directories and
 //!   write pretty JSON that `JSON::Read` parses back with the same value.
-//! - `JSON::Read_Optional(<Path>)` MUST return `None` for a missing file
+//! - `JSON::ReadOptional::Fn(<Path>)` MUST return `None` for a missing file
 //!   (mechanism: `Option`).
-//! - `JSON::Parse(<Text>)` MUST parse valid JSON and MUST return `Err` for
+//! - `JSON::Parse::Fn(<Text>)` MUST parse valid JSON and MUST return `Err` for
 //!   invalid text (mechanism: `Result`).
-//! - `JSON::Write_Text(<Path>, <Value>)` MUST write compact JSON with no
+//! - `JSON::WriteText::Fn(<Path>, <Value>)` MUST write compact JSON with no
 //!   newline.
 //!
 //! ## Limits
@@ -34,35 +34,35 @@ fn JSON_Reads_Writes_And_Parses() {
 
 	let File = Root.join("nested").join("value.json");
 
-	JSON::Write(&File, &serde_json::json!({ "a": [1, 2], "name": "hosted" }))
+	JSON::Write::Fn(&File, &serde_json::json!({ "a": [1, 2], "name": "hosted" }))
 		.unwrap();
 
-	let Value = JSON::Read(&File).unwrap();
+	let Value = JSON::Read::Fn(&File).unwrap();
 
 	assert_eq!(
 		Value.get("name").and_then(|Item| Item.as_str()),
 		Some("hosted")
 	);
 
-	assert!(File::Read(&File).unwrap().contains('\n'));
+	assert!(File::Read::Fn(&File).unwrap().contains('\n'));
 
-	assert!(JSON::Read_Optional(&Root.join("missing.json")).is_none());
+	assert!(JSON::ReadOptional::Fn(&Root.join("missing.json")).is_none());
 
 	assert_eq!(
-		JSON::Parse("{\"a\":1}")
+		JSON::Parse::Fn("{\"a\":1}")
 			.unwrap()
 			.get("a")
 			.and_then(|Item| Item.as_u64()),
 		Some(1)
 	);
 
-	assert!(JSON::Parse("not json").is_err());
+	assert!(JSON::Parse::Fn("not json").is_err());
 
 	let TextFile = Root.join("compact.json");
 
-	JSON::Write_Text(&TextFile, &serde_json::json!({ "a": 1 })).unwrap();
+	JSON::WriteText::Fn(&TextFile, &serde_json::json!({ "a": 1 })).unwrap();
 
-	assert_eq!(File::Read(&TextFile).unwrap(), "{\"a\":1}");
+	assert_eq!(File::Read::Fn(&TextFile).unwrap(), "{\"a\":1}");
 
 	let _ = std::fs::remove_dir_all(&Root);
 }

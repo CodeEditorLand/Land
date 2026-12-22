@@ -2,13 +2,13 @@
 //!
 //! ## Contract
 //!
-//! - `Code::Ident(<Name>)` MUST produce an identifier whose `to_string()` is
+//! - `Code::Ident::Fn(<Name>)` MUST produce an identifier whose `to_string()` is
 //!   `<Name>`.
-//! - `Code::Render(<Tokens>, <Header>)` MUST join the header and the token
+//! - `Code::Render::Fn(<Tokens>, <Header>)` MUST join the header and the token
 //!   stream with a newline.
-//! - `Code::Pretty(<Tokens>, <Header>)` MUST parse and format the tokens so the
+//! - `Code::Pretty::Fn(<Tokens>, <Header>)` MUST parse and format the tokens so the
 //!   output contains the header and the formatted item.
-//! - `Code::Const(<Text>, <Name>)` MUST return `Some(<Value>)` for a top-level
+//! - `Code::Const::Fn(<Text>, <Name>)` MUST return `Some(<Value>)` for a top-level
 //!   string const and `None` for a non-string const or absent name (mechanism:
 //!   `Option`).
 //!
@@ -27,24 +27,24 @@ use Hosted::Code;
 
 #[test]
 fn Code_Renders_Ident_And_Reads_Const() {
-	let Ident = Code::Ident("Hosted_Node");
+	let Ident = Code::Ident::Fn("Hosted_Node");
 
 	assert_eq!(Ident.to_string(), "Hosted_Node");
 
 	let Rendered =
-		Code::Render(quote::quote! { pub const A:&str = "a"; }, "// header");
+		Code::Render::Fn(quote::quote! { pub const A:&str = "a"; }, "// header");
 
 	assert_eq!(Rendered, "// header\npub const A : & str = \"a\" ;\n");
 
 	let Pretty =
-		Code::Pretty(quote::quote! { pub const A:&str = "a"; }, "// header");
+		Code::Pretty::Fn(quote::quote! { pub const A:&str = "a"; }, "// header");
 
 	assert_eq!(Pretty, "// header\npub const A: &str = \"a\";\n");
 
 	assert_eq!(
-		Code::Const("pub const TILE:&str = \"Hosted/A\";\n", "TILE").as_deref(),
+		Code::Const::Fn("pub const TILE:&str = \"Hosted/A\";\n", "TILE").as_deref(),
 		Some("Hosted/A")
 	);
 
-	assert_eq!(Code::Const("pub const N:usize = 1;\n", "N"), None);
+	assert_eq!(Code::Const::Fn("pub const N:usize = 1;\n", "N"), None);
 }
