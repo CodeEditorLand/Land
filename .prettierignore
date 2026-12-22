@@ -103,11 +103,14 @@ Element/Wind/Source/Effect/*/Implementation/*Generated.ts
 # ---------------------------------------------------------------------------
 # @playform/build output
 # ---------------------------------------------------------------------------
-# Each Element package writes compiled .js to Element/<Name>/Configuration/,
-# mirroring Source/. The patterns deliberately omit Source/Configuration/,
-# which holds real source.
-Element/*/Configuration/
-Element/*/Configuration/**
+# Each Element package writes compiled .js under Element/<Name>/Configuration/
+# (Route.js, ESBuild/*.js, ...) and generated tsconfig under
+# tsconfig/Target/. The authored Configuration/Source/ tree is real source and
+# stays formatted.
+Element/*/Configuration/*.js
+Element/*/Configuration/*.js.map
+Element/*/Configuration/ESBuild/**
+Element/*/Configuration/tsconfig/**
 
 # Plain-JS esbuild config files that have a canonical .ts sibling: the .ts is
 # authored, the .js is a compiled parallel copy.
