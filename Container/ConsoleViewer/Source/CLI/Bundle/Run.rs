@@ -29,7 +29,6 @@ use crate::CLI::Verb::Enum;
 
 /// Scan the binary and write the asset bundle beside it.
 fn Write(Binary:&Path, Out:&Path) -> Result<(), String> {
-
 	let Bytes = std::fs::read(Binary)
 		.map_err(|Cause| format!("{}: {Cause}", Binary.display()))?;
 
@@ -51,7 +50,6 @@ fn Write(Binary:&Path, Out:&Path) -> Result<(), String> {
 ///
 /// Returns a message when the verb is absent or the bundle fails.
 pub fn Fn(Verb:Option<Enum>) -> Result<(), String> {
-
 	match Verb {
 		Some(Enum::Write { Binary, Assets }) => Write(&Binary, &Assets),
 
