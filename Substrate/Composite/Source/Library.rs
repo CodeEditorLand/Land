@@ -51,6 +51,8 @@ pub mod Atlas;
 
 pub mod Dialect;
 
+pub mod Candidate;
+
 pub mod Version;
 
 pub mod Export;

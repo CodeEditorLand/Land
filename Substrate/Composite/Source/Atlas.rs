@@ -223,9 +223,20 @@ impl Atlas {
 
 	/// Parse canonical text back into an atlas.
 	pub fn Parse(Text:&str) -> Result<Self, String> {
+		Self::New(Self::Parse_Nodes(Text, None)?)
+	}
+
+	/// Parse canonical node lines, with an optional parent for empty parents.
+	pub fn Parse_Nodes(
+		Text:&str,
+
+		Base:Option<&str>,
+	) -> Result<Vec<Node>, String> {
 		let mut Nodes:Vec<Node> = Vec::new();
 
 		for Line in Text.lines() {
+			let Line = Line.trim();
+
 			if Line.is_empty() {
 				continue;
 			}
@@ -250,13 +261,15 @@ impl Atlas {
 				}
 			}
 
+			Attributes.sort_by(|Left, Right| Left.0.cmp(&Right.0));
+
 			Nodes.push(Node {
 				ID:Parts[0].to_string(),
 
 				Kind:Parts[1].to_string(),
 
 				Parent:match Parts[2] {
-					"" => None,
+					"" => Base.map(ToString::to_string),
 
 					Other => Some(Other.to_string()),
 				},
@@ -265,7 +278,7 @@ impl Atlas {
 			});
 		}
 
-		Self::New(Nodes)
+		Ok(Nodes)
 	}
 
 	/// Find one node by id.
