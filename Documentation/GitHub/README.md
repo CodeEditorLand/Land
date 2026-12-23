@@ -18,7 +18,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; owns the route manifest in
 >   `Source/Configuration/{Route,RouteCatalog}.ts`, which `Sky` consumes through
 >   `@codeeditorland/wind`.
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 184 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 182 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain's `Configuration/Generated/Water/` tree.
 > - **Maintain**: `Rust` CLI verbs; shell build steps run through each Element's

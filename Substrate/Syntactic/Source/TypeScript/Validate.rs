@@ -216,7 +216,9 @@ impl System for Capture {
 
 	fn since_start(&self) -> Duration { self.Start.elapsed() }
 
-	fn diagnostic_sink(&self) -> Option<&(dyn Fn(P<Compiler_Diagnostic>) + Sync)> {
+	fn diagnostic_sink(
+		&self,
+	) -> Option<&(dyn Fn(P<Compiler_Diagnostic>) + Sync)> {
 		Some(&*self.Sink)
 	}
 }

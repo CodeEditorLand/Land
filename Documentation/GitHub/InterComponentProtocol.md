@@ -16,7 +16,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
 >   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
 >   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 184 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 182 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
 >   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
@@ -186,7 +186,7 @@ preserved id, then URI + line
 
 - column (or function/data identity); and notebook cell status-bar `cacheId`s
   are released through `ExtHostNotebook$releaseNotebookCellStatusBarItems`. The
-  `sky://` catalog holds 184 wires, including the four
+  `sky://` catalog holds 182 wires, including the four
   `sky://notebook/kernel-registered|updated|removed|affinity` channels and Sky's
   `INotebookKernelService` registration plus
   `ExtHostNotebookKernels$executeCells`/`$cancelCells` execution bridge;
@@ -569,18 +569,25 @@ four RPCs:
 > `cancel_operation` RPC) and `Terminal::ResizeTerminal` (reached from the
 > `terminal.resize` notification through `GenericNotification::TerminalResize`).
 > The legacy modules carry `//! ## Legacy`, and the `Derive::SkyChannel`
-> extractor skips them, so `SkyChannels.ts` `EmittedFrom` no longer lists
-> them; the extractor also records live helper callers
-> (`...::<Module>::Fn`) and VSCodeAPI tile `EVENT` wires. The dead
-> `sky://task/execute` and `sky://task/terminate` channels were removed from
-> the `SkyEvent` table, the Sky listeners and the generated catalog; every
-> remaining catalog row has a live emitter.
+> extractor skips them, so `SkyChannels.ts` `EmittedFrom` no longer lists them;
+> the extractor also records live helper callers (`...::<Module>::Fn`) and
+> VSCodeAPI tile `EVENT` wires. The dead `sky://task/execute` and
+> `sky://task/terminate` channels were removed from the `SkyEvent` table, the
+> Sky listeners and the generated catalog; the dead `sky://terminal/closed` and
+> `sky://terminal/opened` channels were removed the same way (live dispatch
+> routes only `terminal.sendText|show|hide|dispose`, while terminal open/close
+> reaches the workbench through the Cocoon reverse
+> `$acceptTerminalOpened`/`$acceptTerminalClosed` callbacks). A dynamic
+> `format!` channel now narrows to the suffix literals named in its module, and
+> the webview find-in-frame rows name their live
+> `IPC/WindServiceHandlers/Webview.rs` emitter instead of the dynamic webview
+> lifecycle files. Every remaining catalog row has a live emitter.
 >
 > Host-compatibility stubs that remain intentional Tauri-host divergence
 > (`UserDataProfiles` profiles are process-local and not persisted, `MCP`
 > servers are process-local, `V8InspectProfiling` returns empty profile data,
-> `ProcessTunnel`/`RemoteTunnel` open no tunnel, `LanguagePacks` are empty,
-> and `ExtensionTipsService`/`UserDataSync`/`UtilityProcessWorker`/`Playwright`/
+> `ProcessTunnel`/`RemoteTunnel` open no tunnel, `LanguagePacks` are empty, and
+> `ExtensionTipsService`/`UserDataSync`/`UtilityProcessWorker`/`Playwright`/
 > `BrowserViewGroup`/`SharedWebContentExtractor`/`LanguageDetection`/
 > `KeyboardLayout`/`Policy` answer empty/ack) are documented in their module
 > headers and in the VSCode-API coverage matrix; they are not parity claims.

@@ -298,9 +298,7 @@ fn Defaults_Decl() -> Vec<Type> {
 	let Tauri = {
 		let mut Each = Type {
 			Bindings:vec![
-				String::from(
-					"Invoke=globalThis.__LAND_HOST__?.Invoke",
-				),
+				String::from("Invoke=globalThis.__LAND_HOST__?.Invoke"),
 				String::from("OpenWindow=globalThis.__TAURI__?.webviewWindow"),
 				String::from("ReadFile=globalThis.__TAURI__?.fs?.readTextFile"),
 				String::from(

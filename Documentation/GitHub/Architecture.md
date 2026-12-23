@@ -23,7 +23,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
 >   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
 >   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 184 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 182 `sky://`
 >   channels in the generated `SkyChannels.ts` (excluded from CI for now).
 > - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
 >   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
@@ -547,7 +547,7 @@ signal -> Vine `SendRequest::Cancellable` -> `CancelOperation` -> Cocoon
 `CancellationTokenStub`), editor-inset view-zone paint through the exposed
 `IWebviewService` (`InstallEditorOperations`), the quick-input
 `sky://quickpick/hide` / `sky://input-box/hide` channels (the `sky://` catalog
-holds 184 wires, including the four `sky://notebook/kernel-*` wires) and the
+holds 182 wires, including the four `sky://notebook/kernel-*` wires) and the
 per-method `ReverseAudit` allowlist (`WorkbenchOnlyReasons` empty; 15 files / 77
 methods in `WorkbenchOnlyFileMethods`). Webview serializer options are stored on
 the registration (`WebviewProvider` records the forwarded `Options` and emits

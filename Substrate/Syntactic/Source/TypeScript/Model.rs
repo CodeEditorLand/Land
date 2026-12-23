@@ -24,8 +24,8 @@
 //! - `Patch`: one generated declaration: its `Name`, `Kind`, `Export`, optional
 //!   `Doc` and `Type`, its `Value` for a const/type alias, and the raw
 //!   `Members` of an interface.
-//! - `Type_Member`, `Type_Decl` and `Import_Decl`: the typed declaration
-//!   rows: an interface's named optional members with typed types, a
+//! - `Type_Member`, `Type_Decl` and `Import_Decl`: the typed declaration rows:
+//!   an interface's named optional members with typed types, a
 //!   `type`/`interface` declaration, and a typed import.
 //! - `Module`/`Section`: one whole generated module as verbatim `Text` sections
 //!   interleaved with typed `Patch`, `Type_Decl` and `Import_Decl` rows, so an

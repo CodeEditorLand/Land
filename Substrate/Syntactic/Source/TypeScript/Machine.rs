@@ -60,10 +60,10 @@
 //!   (`Declaration_Source`, `Module_Source`) for declaration shells (doc
 //!   comments and the declaration keyword/name) because OXC attaches comments
 //!   to parser-assigned node IDs; every generated value, type, member,
-//!   interface body, type alias and import is applied to the parsed AST and
-//!   the whole module is emitted by `oxc_codegen`, so no generated value,
-//!   type, member or import is hand-printed. The skeleton is the documented
-//!   residual until a comment-preserving direct-AST module builder exists.
+//!   interface body, type alias and import is applied to the parsed AST and the
+//!   whole module is emitted by `oxc_codegen`, so no generated value, type,
+//!   member or import is hand-printed. The skeleton is the documented residual
+//!   until a comment-preserving direct-AST module builder exists.
 //! - Does not write, format or stamp provenance; the caller hands `Commit` to
 //!   the Store generation effect and `Eliminate::Emit` owns the write.
 //!
@@ -86,15 +86,15 @@ use oxc_ast::{
 		PropertyKey,
 		Statement,
 		TSInterfaceBody,
-		TSSignature,
 		TSLiteral,
+		TSSignature,
+		TSTupleElement,
 		TSType,
 		TSTypeAliasDeclaration,
 		TSTypeAnnotation,
 		TSTypeName,
 		TSTypeOperatorOperator,
 		TSTypeParameterInstantiation,
-		TSTupleElement,
 		VariableDeclaration,
 	},
 	builder::AstBuilder,
@@ -906,9 +906,8 @@ fn Build_Type<'a>(
 				oxc_allocator::Vec::new_in(&Builder);
 
 			for Each in Items {
-				Elements.push(TSTupleElement::from(Build_Type(
-					Each, Allocator,
-				)?));
+				Elements
+					.push(TSTupleElement::from(Build_Type(Each, Allocator)?));
 			}
 
 			Ok(TSType::new_ts_tuple_type(SPAN, Elements, &Builder))
@@ -1269,13 +1268,17 @@ fn Module_Source(Module:&Model::Module) -> Result<String, String> {
 				match &Declaration.Alias {
 					Some(_) => {
 						Text.push_str("type ");
+
 						Text.push_str(&Declaration.Name);
+
 						Text.push_str(" = never;");
 					},
 
 					None => {
 						Text.push_str("interface ");
+
 						Text.push_str(&Declaration.Name);
+
 						Text.push_str(" {}");
 					},
 				}
@@ -1295,9 +1298,13 @@ fn Module_Source(Module:&Model::Module) -> Result<String, String> {
 				}
 
 				Text.push_str("{ ");
+
 				Text.push_str(&Import.Names.join(", "));
+
 				Text.push_str(" } from \"");
+
 				Text.push_str(&Import.From);
+
 				Text.push_str("\";");
 
 				Previous = true;
@@ -2080,9 +2087,9 @@ fn From_Type(Type:&TSType<'_>) -> Option<Model::Type> {
 			Some(Model::Type::Named("symbol".to_string()))
 		},
 
-		TSType::TSArrayType(Array) => Some(Model::Type::Array(Box::new(
-			From_Type(&Array.element_type)?,
-		))),
+		TSType::TSArrayType(Array) => {
+			Some(Model::Type::Array(Box::new(From_Type(&Array.element_type)?)))
+		},
 
 		TSType::TSTupleType(Tuple) => {
 			let mut Elements:Vec<Model::Type> = Vec::new();
@@ -2106,9 +2113,9 @@ fn From_Type(Type:&TSType<'_>) -> Option<Model::Type> {
 
 		TSType::TSLiteralType(Literal) => {
 			match &Literal.literal {
-				TSLiteral::StringLiteral(Text) => Some(
-					Model::Type::Literal(Text.value.as_str()?.to_string()),
-				),
+				TSLiteral::StringLiteral(Text) => {
+					Some(Model::Type::Literal(Text.value.as_str()?.to_string()))
+				},
 
 				_ => None,
 			}
