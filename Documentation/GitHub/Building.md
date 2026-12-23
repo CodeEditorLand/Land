@@ -199,9 +199,9 @@ The `production` profile is provided by `Maintain Build`, not the debug build.
 The same verb also provides `release` and `web-browser`.
 
 The table lists the commonly used profiles. The canonical route record
-(`Mountain/Configuration/Source/Route.rs`) defines **37 build profiles** (35
-Vine profiles plus `oxc-bundle` and `swc-bundle`) mapped onto **18 canonical
-Mountain presets**; `Maintain Build --help` prints the full list.
+(`Mountain/Configuration/Source/Route.rs`) defines **39 build profiles**
+(including `oxc-bundle` and `swc-bundle`) mapped onto **23 canonical Mountain
+presets**; `Maintain Build --help` prints the full list.
 
 ### Release Profiles ⚙️
 

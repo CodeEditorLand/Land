@@ -121,7 +121,8 @@ sequenceDiagram
 
 `Mountain` owns this phase.
 
-3. **gRPC Server** (`Mountain/Source/Vine/server/MountainVinegRPCService.rs`).
+3. **gRPC Server**
+   (`Element/Mountain/Configuration/Source/Vine/Server/MountainVinegRPCService.rs`).
     - **Action:** The gRPC server receives the `$registerHoverProvider` request.
     - It passes the request to the `track` dispatcher.
 

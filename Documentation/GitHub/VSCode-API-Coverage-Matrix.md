@@ -556,12 +556,13 @@ For each domain where `Rust` is the preferred primary, the pattern is:
 
 1. Route the method through the generic `gRPC` envelope
    (`ProcessCocoonRequest`/`ProcessMountainRequest` or the `Envelope` stream);
-   `Vine.proto` has only the four generic RPCs, and no per-method typed RPC is
+   `Vine.proto` has four generic RPCs each on `MountainService` and
+   `CocoonService` and five on `RendererService`, and no per-method typed RPC is
    added (the typed handlers under `Mountain/.../RPC/CocoonService/` are legacy
    reference only).
 2. Implement the `Rust` handler under
-   `Mountain/Source/IPC/WindServiceHandlers/<Domain>/<Method>.rs` - one file per
-   method (per `PascalCase` naming convention).
+   `Mountain/Configuration/Source/IPC/WindServiceHandlers/<Domain>/<Method>.rs` -
+   one file per method (per `PascalCase` naming convention).
 3. In `Cocoon`'s `<Namespace>Route.ts`, add a `Layer<N>` tier that picks
    `Mountain` for that operation.
 4. In `Cocoon`'s `<Namespace>.ts` shim, call

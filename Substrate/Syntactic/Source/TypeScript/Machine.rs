@@ -1,8 +1,8 @@
-//! # Syntactic::TypeScript::Machine: the TSrc source state machine
+//! # Syntactic::TypeScript::Machine: the TypeScript source state machine
 //!
 //! ## Contract
 //!
-//! - `State`: the explicit TSrc lifecycle `Read`, `Compose`, `Validate`,
+//! - `State`: the explicit TypeScript lifecycle `Read`, `Compose`, `Validate`,
 //!   `Render`, `Diff`, `Commit` and `Check`.
 //! - `Machine::Read(Text) -> Type<Machine>`: parse one module with OXC, refuse
 //!   parse diagnostics, collect the `Model::Source` inventory and refuse a
@@ -100,7 +100,7 @@ use oxc_span::{GetSpan, SPAN, SourceType};
 
 use super::{Model, Validate};
 
-/// The explicit TSrc lifecycle.
+/// The explicit TypeScript lifecycle.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum State {
 	/// Existing source is read and parsed.
@@ -138,7 +138,7 @@ pub struct Commit {
 	pub Write:bool,
 }
 
-/// One TSrc source machine over one module.
+/// One TypeScript source machine over one module.
 pub struct Machine {
 	/// The current lifecycle state.
 	pub State:State,

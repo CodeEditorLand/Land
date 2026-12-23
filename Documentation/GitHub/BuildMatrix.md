@@ -59,7 +59,7 @@ runtime behavior at compile time:
 - Each Element consumer reads from the same `.env.Land*` files.
 - If a tier flag flips, every Element picks up the change through its own build
   system.
-- The canonical route record has **37 build profiles** mapped onto **18 Mountain
+- The canonical route record has **39 build profiles** mapped onto **23 Mountain
   presets** (`Mountain/Configuration/Source/Route.rs` `PROFILES` / `PRESETS`,
   mirrored by Vine and Cocoon); the rows above are representative env-file
   combinations, not the full profile list.

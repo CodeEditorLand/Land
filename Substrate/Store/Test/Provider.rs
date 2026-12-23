@@ -13,8 +13,8 @@
 //! - `Provider::Swallow_Rules(<Providers>)` MUST map active provider kinds to
 //!   their rules and MUST ignore retired providers. The TypeScript
 //!   `SwallowRules.ts` projection is rendered by
-//!   `Maintain::Codegen::SwallowRules` through the TSrc machine from those
-//!   rules, not by this crate.
+//!   `Maintain::Codegen::SwallowRules` through the TypeScript machine from
+//!   those rules, not by this crate.
 //! - `Provider::Write`/`Read` and `Transition::Write`/`Read` MUST round-trip
 //!   the defaults.
 //!

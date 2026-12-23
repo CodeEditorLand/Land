@@ -8,10 +8,10 @@
 //! - `SourceType` MUST be the one extension-to-`oxc_span::SourceType` mapping
 //!   every Element calls; `Parse` MUST be the one OXC `Parser::new` boundary
 //!   and `Parse::Diagnostics` the one diagnostic-to-string projection.
-//! - Declares the TSrc children `Model` (the typed value/source inventory and
-//!   the whole-module `Module`/`Section`/`Patch` shape) and `Machine` (the Read
-//!   -> Compose -> Validate -> Render -> Diff -> Commit state machine over OXC
-//!   plus the `Module`/`Declare` renderers), and `Validate` (the shared
+//! - Declares the TypeScript children `Model` (the typed value/source inventory
+//!   and the whole-module `Module`/`Section`/`Patch` shape) and `Machine` (the
+//!   Read -> Compose -> Validate -> Render -> Diff -> Commit state machine over
+//!   OXC plus the `Module`/`Declare` renderers), and `Validate` (the shared
 //!   in-process tsrs type-check gate with the structured diagnostic sink,
 //!   in-memory overlay and count validator); `Fn` below remains the summary
 //!   reader.
@@ -25,7 +25,7 @@
 /// The typed TypeScript source model.
 pub mod Model;
 
-/// The TSrc source state machine over OXC.
+/// The TypeScript source state machine over OXC.
 pub mod Machine;
 
 /// The tsrs type-check gate for generated TypeScript.

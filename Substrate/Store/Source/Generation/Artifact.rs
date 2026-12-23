@@ -17,7 +17,7 @@
 //!   }` for a changed non-dry run, and `Record { Receipt, Produced_By }` for an
 //!   unchanged or dry run; it MUST NOT write (mechanism: pure return value).
 //! - `MUST` keep the artifact kind generic over its input and plan types and
-//!   delegate rendering to `Kind` (`TSrc`, Rust or JSON renderers) (mechanism:
+//!   delegate rendering to `Kind` (`tsrs`, Rust or JSON renderers) (mechanism:
 //!   associated types and `Kind::Render`).
 //! - Refuses an effect with an empty path or producer through
 //!   `Effect::Enum::Validate` (mechanism: `Result`).

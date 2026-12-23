@@ -228,7 +228,7 @@ application state, and orchestrates sidecar processes.
 ### Module Architecture 🏗️
 
 ```text
-Element/Mountain/Source/
+Element/Mountain/Configuration/Source/
     +-- Binary/
     |   +-- Main/
     |       +-- Entry.rs        - Application entry point (fn main)
@@ -244,9 +244,12 @@ Element/Mountain/Source/
     +-- AppRuntime.rs           - Effect execution engine
     |
     +-- Vine/
-    |   +-- Server.rs           - gRPC server implementation
-    |   +-- Service.rs          - Vine protocol service handlers
-    |   +-- Connection.rs       - Connection lifecycle management
+    |   +-- Server.rs           - gRPC server module index
+    |   +-- Server/Initialize.rs - mounts MountainService, CocoonService and RendererService
+    |   +-- Server/MountainVinegRPCService.rs - MountainService handlers
+    |   +-- Server/RendererService.rs - generic RendererService (Call/Notify/Cancel/OpenStream/Watch)
+    |   +-- Server/VineHostImpl.rs - VineHost contract implementation
+    |   +-- Client/             - client pool, connect/health and send/subscribe helpers
     |
     +-- ProcessManagement/
     |   +-- CocoonManagement.rs - Cocoon sidecar lifecycle
@@ -676,20 +679,21 @@ Vine's client policy bounds every connect attempt by the remaining
 peer `TcpConnectInfo` through the wrapper; Mountain and Air adopt the same
 connection limit and peer-policy rules.
 
-| File                             | Purpose                                                                             |
-| -------------------------------- | ----------------------------------------------------------------------------------- |
-| `Element/Vine/Proto/Vine.proto`  | Core service contracts (`MountainService`, `CocoonService`: four generic RPCs each) |
-| `Element/Vine/build.rs`          | `prost-build` codegen invocation                                                    |
-| `Element/Vine/Source/Library.rs` | Re-exports compiled types for consumers                                             |
+| File                                           | Purpose                                                                                                     |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `Element/Vine/Proto/Vine.proto`                | Core service contracts (`MountainService`/`CocoonService`: four generic RPCs each; `RendererService`: five) |
+| `Element/Vine/Configuration/Build.rs`          | `prost-build` codegen invocation                                                                            |
+| `Element/Vine/Configuration/Source/Library.rs` | Re-exports compiled types for consumers                                                                     |
 
 Protocol evolution is centralised here - adding or changing an RPC updates one
 `.proto` file and all consumers rebuild against the new stubs.
 
 The per-method typed RPCs were retired once the generated `MainContext` table
-covered every `MainThread*` surface: both services now expose only the four
-generic RPCs, and the typed handler modules under
-`Element/Mountain/Configuration/Source/RPC/CocoonService/` are legacy reference
-only (the only typed handlers with a live caller are
+covered every `MainThread*` surface: `MountainService` and `CocoonService` now
+expose only the four generic RPCs each, and `RendererService` exposes the five
+generic renderer RPCs (`Call`/`Notify`/`Cancel`/`OpenStream`/`Watch`). The typed
+handler modules under `Element/Mountain/Configuration/Source/RPC/CocoonService/`
+are legacy reference only (the only typed handlers with a live caller are
 `Initialization::CancelOperation` and `Terminal::ResizeTerminal`).
 
 ## Rust Build Configuration 🔧

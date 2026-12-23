@@ -72,7 +72,7 @@ Family! {
 		/// The output path relative to the Land root.
 		Output: String,
 
-		/// The renderer the generator delegates to (`TSrc`, `Rust`, `JSON`).
+		/// The renderer the generator delegates to (`tsrs`, `Rust`, `JSON`).
 		Renderer: String,
 
 		/// The provenance producer stamped on the output.

@@ -202,21 +202,31 @@ service CocoonService {
   rpc CancelOperation(CancelOperationRequest) returns (Empty);
   rpc OpenChannelFromMountain(stream Envelope) returns (stream Envelope);
 }
+
+service RendererService {
+  rpc Call(GenericRequest) returns (GenericResponse);
+  rpc Notify(GenericNotification) returns (Empty);
+  rpc Cancel(CancelOperationRequest) returns (Empty);
+  rpc OpenStream(stream Envelope) returns (stream Envelope);
+  rpc Watch(GenericNotification) returns (stream Envelope);
+}
 ```
 
 > [!NOTE]
 >
 > Both a unary call and a bidirectional stream are declared, which is why the
-> same port carries requests and pushed events. Both services expose only these
-> four generic RPCs: per-method typed RPCs were pruned, and the retained typed
-> handler modules under `Mountain/Configuration/Source/RPC/CocoonService/`
-> (`Auth`, `Debug`, `FileSystem`, `Output`, `SCM`, `Task`, `Terminal`,
-> `TreeView`, `Window`, `Workspace`) are unreachable legacy reference only. The
-> `Command`, `Extension`, `Provider`, `Save`, `Secret` families and
-> `Initialization`'s `InitExtensionHost`/`InitialHandshake` were removed. The
-> only typed handlers with a live caller are `Initialization::CancelOperation`
-> (the `cancel_operation` RPC) and `Terminal::ResizeTerminal` (the
-> `terminal.resize` notification).
+> same port carries requests and pushed events. `MountainService` and
+> `CocoonService` expose four generic RPCs each and `RendererService` exposes
+> the five generic renderer RPCs (`Call`/`Notify`/`Cancel`/`OpenStream`/
+> `Watch`); per-method typed RPCs were pruned, and the retained typed handler
+> modules under `Mountain/Configuration/Source/RPC/CocoonService/` (`Auth`,
+> `Debug`, `FileSystem`, `Output`, `SCM`, `Task`, `Terminal`, `TreeView`,
+> `Window`, `Workspace`) are unreachable legacy reference only. The `Command`,
+> `Extension`, `Provider`, `Save`, `Secret` families and `Initialization`'s
+> `InitExtensionHost`/`InitialHandshake` were removed. The only typed handlers
+> with a live caller are `Initialization::CancelOperation` (the
+> `cancel_operation` RPC) and `Terminal::ResizeTerminal` (the `terminal.resize`
+> notification).
 
 ### TypeScript Components (Web / Node.js) 📜
 
@@ -320,8 +330,9 @@ sequenceDiagram
       (`Vine.CocoonService/ProcessMountainRequest`), reverse calls
       (`ProcessCocoonRequest`), command execution, language feature requests
       (hover, completion, definition), webview panel communication. All of these
-      travel through the four generic RPCs or the `Envelope` stream; the typed
-      per-method RPCs were pruned, and the typed handler modules under
+      travel through the generic RPCs or the `Envelope` stream; renderer traffic
+      uses `RendererService`'s five generic RPCs. The typed per-method RPCs were
+      pruned, and the typed handler modules under
       `Mountain/Configuration/Source/RPC/CocoonService/` are legacy reference.
     - Extension-host startup itself is a socket handshake (`Ready` →
       `Initialized` → `RPC`): Mountain writes `CocoonInitData.json` and passes

@@ -175,7 +175,8 @@ sequenceDiagram
 
 `Mountain` owns this phase.
 
-4. **gRPC Server and Dispatcher** (`Mountain/Source/Vine/` and `src/track/`).
+4. **gRPC Server and Dispatcher** (`Element/Mountain/Configuration/Source/Vine/`
+   and `Configuration/Source/Track/`).
     - **Action:** The `$createWebviewPanel` request is received.
     - It is dispatched to the `WebviewProvider` trait implementation on the
       `MountainEnvironment`.

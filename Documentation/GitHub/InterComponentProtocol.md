@@ -512,6 +512,21 @@ service CocoonService {
   // Element/Mountain/Configuration/Source/RPC/CocoonService/ are retained as
   // unreachable legacy reference only.
 }
+
+// Service running on the Mountain host, listening for requests from the
+// renderer (Sky / Wind).
+service RendererService {
+  // Generic request-response: renderer -> Mountain.
+  rpc Call(GenericRequest) returns (GenericResponse);
+  // Fire-and-forget notification: renderer -> Mountain.
+  rpc Notify(GenericNotification) returns (Empty);
+  // Cancel a long-running operation.
+  rpc Cancel(CancelOperationRequest) returns (Empty);
+  // Bidirectional streaming channel multiplexing Envelope frames.
+  rpc OpenStream(stream Envelope) returns (stream Envelope);
+  // Server-streaming event subscription (notification Method is the filter).
+  rpc Watch(GenericNotification) returns (stream Envelope);
+}
 ```
 
 ### Service: MountainService 🌐
@@ -556,6 +571,21 @@ four RPCs:
 > Because `SkyChannels.ts` derives `EmittedFrom` syntactically, its provenance
 > still lists the legacy files; `sky://task/execute` and `sky://task/terminate`
 > have no live emitter.
+
+### Service: RendererService 🌐
+
+Used for the renderer (`Sky` / `Wind`) -> `Mountain` path. `Vine.proto` declares
+exactly five generic RPCs (no typed per-method handler); `Wind`'s
+`GrpcChannelClient` selects it only for `Transport=VineGRPC|VineGRPCWeb`, while
+the Tauri invoke transport stays the default:
+
+| RPC          | Direction                 | Trigger         | Purpose                                                        |
+| ------------ | ------------------------- | --------------- | -------------------------------------------------------------- |
+| `Call`       | `Renderer` -> `Mountain`  | Per API call    | Generic request-response (stubs, tiers and routing shared)     |
+| `Notify`     | `Renderer` -> `Mountain`  | State change    | Fire-and-forget notification                                   |
+| `Cancel`     | `Renderer` -> `Mountain`  | User cancels    | Cancel an in-flight request by `RequestIdentifier`             |
+| `OpenStream` | `Renderer` <-> `Mountain` | After connect   | Bidirectional multiplexed `Envelope` channel                   |
+| `Watch`      | `Mountain` -> `Renderer`  | Event subscribe | Server-streaming event subscription; `Method` filters channels |
 
 ### Message Formats 📦
 
@@ -832,13 +862,13 @@ All connection state changes are logged via the `dev_log!` system at
 
 Protocol definitions currently reside in consuming components:
 
-| File          | Location                                                 | Purpose                                                                                    |
-| ------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                          | Core `Mountain`<->`Cocoon` `gRPC` services                                                 |
-| `Grove.proto` | `Element/Grove/Proto/Grove.proto`                        | Grove-specific WASM hosting extensions                                                     |
-| Server impl   | `Element/Mountain/Source/Vine/`                          | Rust `gRPC` server (`tonic`, consumes Vine stubs)                                          |
-| Client impl   | `Element/Cocoon/Source/Services/Mountain/gRPC/Client.ts` | TypeScript `gRPC` client                                                                   |
-| RouteManifest | `Maintain Codegen Route` (build-time)                    | Emits the routing tier enumeration into `Element/Cocoon/Source/Generated/RouteManifest.ts` |
+| File          | Location                                                                                                                                                           | Purpose                                                                                                |
+| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------ |
+| `Vine.proto`  | `Element/Vine/Proto/Vine.proto`                                                                                                                                    | Core `Mountain`<->`Cocoon` and renderer `gRPC` services                                                |
+| `Grove.proto` | `Element/Grove/Proto/Grove.proto`                                                                                                                                  | Grove-specific WASM hosting extensions                                                                 |
+| Server impl   | `Element/Mountain/Configuration/Source/Vine/`                                                                                                                      | Rust `gRPC` server (`tonic`, consumes Vine stubs; `RendererService` mounted in `Server/Initialize.rs`) |
+| Client impl   | `Element/Cocoon/Source/Protocol/{Relay,Server}.ts`, `Element/Wind/Source/Service/GrpcChannelClient.ts`                                                             | TypeScript `gRPC` clients (Cocoon<->Mountain and renderer->Mountain)                                   |
+| Route record  | `Element/Mountain/Configuration/Source/Route.rs` (mirrored by Vine `Route.rs`, Wind `Configuration/Route.ts` + `RouteCatalog.ts`, Cocoon `Configuration/Route.ts`) | Single Route/Variant record and R1-R43 catalog; presets, profiles and overlays preserved               |
 
 ### Code Generation ⚙️
 
@@ -854,25 +884,29 @@ fn main() {
 }
 ```
 
-TypeScript types are emitted using `protoc-gen-ts` and checked into the `Cocoon`
-source tree as compiled artifacts.
+The TypeScript side shares one hand-written generic proto3 codec and gRPC
+framing module, `Element/Wind/Source/Transport/Codec.ts` (imported by Cocoon's
+`Protocol/Relay.ts` and `Protocol/Server.ts` as
+`@codeeditorland/wind/Target/Transport/Codec.js` and by Wind's
+`Service/GrpcChannelClient.ts`); there is no generated TypeScript proto tree.
 
 ---
 
 ## Security 🛡️
 
-All `gRPC` connections are restricted to localhost only (`[::1]` / `127.0.0.1`).
-No remote connections are accepted.
+`gRPC` connections are loopback-only on every route except the explicit `Remote`
+routes (R12/R20/R28/R38), where `Vine::Route::Policy` requires a session token,
+TLS (`MOUNTAIN_ENABLE_TLS`) and `LoopbackOnly=false`.
 
-| Aspect        | Implementation                              |
-| ------------- | ------------------------------------------- |
-| Transport     | TCP loopback only                           |
-| Auth          | None required (localhost-only)              |
-| Encryption    | None (localhost-only, no network exposure)  |
-| Port binding  | `[::1]` only, not `0.0.0.0`                 |
-| DNS isolation | All non-localhost traffic blocked by `Mist` |
-| Timeout       | 30-second staleness check                   |
-| Backpressure  | `gRPC` flow control + bounded channels      |
+| Aspect        | Implementation                                                              |
+| ------------- | --------------------------------------------------------------------------- |
+| Transport     | TCP loopback by default; `Remote` policy allows non-loopback with TLS       |
+| Auth          | Per-session token (`VINE_AUTH_TOKEN` / `x-vine-auth-token` metadata header) |
+| Encryption    | Optional on loopback, required on `Remote` routes (`MOUNTAIN_ENABLE_TLS`)   |
+| Port binding  | Loopback (`127.0.0.1`) unless the route policy allows remote                |
+| DNS isolation | All non-localhost traffic blocked by `Mist`                                 |
+| Timeout       | 30-second staleness check                                                   |
+| Backpressure  | `gRPC` flow control + bounded channels                                      |
 
 ---
 

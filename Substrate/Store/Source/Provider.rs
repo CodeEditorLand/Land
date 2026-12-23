@@ -20,7 +20,7 @@
 //!   digest is refused.
 //! - `Swallow_Rules` is the one rule source for the `SwallowMap` projection;
 //!   the TypeScript table is rendered by `Maintain::Codegen::SwallowRules`
-//!   through the TSrc machine, so this crate prints no TypeScript.
+//!   through the TypeScript machine, so this crate prints no TypeScript.
 
 Family! {
 

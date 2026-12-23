@@ -269,10 +269,10 @@ Each build profile loads a specific combination of env files:
 | `web-browser`             | `Browser`          | Web browser release                    | Prod binary              |
 
 The canonical route record (`Mountain/Configuration/Source/Route.rs`, mirrored
-by Vine `Route::PROFILES` and Cocoon `ProfilePresets`) defines **37 build
-profiles** (35 Vine profiles plus Mountain's `oxc-bundle` and `swc-bundle`)
-mapped onto **18 canonical Mountain route presets** (`PRESETS`). The table above
-lists the commonly used subset; `Maintain Build --help` prints the full list.
+by Vine `Route::PROFILES` and Cocoon `ProfilePresets`) defines **39 build
+profiles** (including Mountain's `oxc-bundle` and `swc-bundle`) mapped onto **23
+canonical Mountain route presets** (`PRESETS`). The table above lists the
+commonly used subset; `Maintain Build --help` prints the full list.
 `web-browser` is the browser deployment without Tauri; `release-*` variants
 cover embedded, IPC and minimal release shapes.
 
