@@ -148,6 +148,72 @@ fn an_absent_file_is_refused_before_the_parser() {
 }
 
 #[test]
+fn the_source_type_mapper_covers_every_script_extension() {
+	use Syntactic::TypeScript::SourceType;
+
+	assert!(
+		SourceType::Fn(Path::new("A.ts"))
+			.is_some_and(|Each| Each.is_typescript())
+	);
+
+	assert!(
+		SourceType::Fn(Path::new("A.tsx")).is_some_and(|Each| Each.is_jsx())
+	);
+
+	assert!(
+		SourceType::Fn(Path::new("A.jsx")).is_some_and(|Each| Each.is_jsx())
+	);
+
+	assert!(
+		SourceType::Fn(Path::new("A.mjs"))
+			.is_some_and(|Each| Each.is_javascript())
+	);
+
+	assert!(
+		SourceType::Fn(Path::new("A.cjs"))
+			.is_some_and(|Each| Each.is_javascript())
+	);
+
+	assert!(
+		SourceType::Fn(Path::new("A.js"))
+			.is_some_and(|Each| Each.is_javascript())
+	);
+
+	assert!(
+		SourceType::Fn(Path::new("A.mts"))
+			.is_some_and(|Each| Each.is_typescript())
+	);
+
+	assert!(
+		SourceType::Fn(Path::new("A.cts"))
+			.is_some_and(|Each| Each.is_typescript())
+	);
+
+	assert!(SourceType::Fn(Path::new("A.zzz")).is_none());
+}
+
+#[test]
+fn the_parse_entry_returns_program_and_diagnostics() {
+	use oxc_allocator::Allocator;
+	use Syntactic::TypeScript::Parse;
+
+	let Allocator = Allocator::default();
+
+	let Good =
+		Parse::Fn(&Allocator, "const A = 1;\n", oxc_span::SourceType::ts());
+
+	assert!(Parse::Diagnostics(&Good).is_empty());
+
+	assert_eq!(Good.program.body.len(), 1);
+
+	let Allocator = Allocator::default();
+
+	let Bad = Parse::Fn(&Allocator, "const = ;\n", oxc_span::SourceType::ts());
+
+	assert!(!Parse::Diagnostics(&Bad).is_empty());
+}
+
+#[test]
 fn one_real_element_parses() {
 	// Point the parsers at a real Element's own source: Rest is a Rust
 	// Element, and its `Source/` is the tree every consumer reads.

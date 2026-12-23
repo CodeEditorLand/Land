@@ -46,8 +46,11 @@ Family! {
 
 	Validate: |_Store: &std::path::Path, Each: &Type| {
 		if Each.Proposal.is_empty()
+
 			|| Each.Placement.is_empty()
+
 			|| Each.Text.is_empty()
+
 		{
 			return Err(String::from(
 				"a reading needs a proposal, placement and text",
@@ -59,6 +62,7 @@ Family! {
 		if Each.Text.lines().next() != Some(Header.as_str()) {
 			return Err(format!(
 				"reading `{}` text does not start with `{Header}`",
+
 				Each.Proposal
 			));
 		}

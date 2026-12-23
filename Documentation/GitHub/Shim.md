@@ -16,7 +16,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
 >   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
 >   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 186 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
 >   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`

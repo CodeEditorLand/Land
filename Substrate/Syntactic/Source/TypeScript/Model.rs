@@ -3,20 +3,34 @@
 //! ## Contract
 //!
 //! - `Value`: the closed value tree a generator constructs from typed facts:
-//!   `String`, `Number`, `Bool`, `Null`, `Array` and `Object` (ordered members).
+//!   `String`, `Number`, `Bool`, `Null`, `Array` and `Object` (ordered
+//!   members), the `AsConst` and `Satisfies` wrappers a table carries around
+//!   its value, the expression leaves `Reference`, `Call`, `Raw` and `Union`,
+//!   and the authored layouts `InlineObject`, `InlineArray`, `Object_Compact`,
+//!   `Object_Spaced` and `Array_Inline`. Layout variants compare equal to their
+//!   plain `Object`/`Array` shape so a rendered value round-trips through the
+//!   parser's ordinary AST.
+//! - `Type`: the closed type tail a `Satisfies` wrapper names: `Named`,
+//!   `ReadonlyArray` and `Generic`. A `Named` tail carries authored type text
+//!   (`Readonly<Record<string, string>>`); the machine parses it with OXC.
 //! - `Source`: the parsed inventory of one module: its `Imports` and its
 //!   `Declarations`, each carrying a `Name`, a `Kind` and the optional type
 //!   annotation text.
 //! - `Kind`: the declaration classes the model recognises: `Interface`,
-//!   `TypeAlias`, `Enum`, `Const`, `Object`, `Array`, `Type`, `Diagram` and
-//!   `Other` (a const whose initialiser is an object is `Object`, an array is
-//!   `Array`, and a declaration named `*Diagram` is `Diagram`).
-//! - `Patch`: one generated `Name` and its `Value` to replace or append.
+//!   `TypeAlias`, `Enum`, `Const`, `Object`, `Array`, `Type`, `Diagram`,
+//!   `Declare` and `Other` (a const whose initialiser is an object is `Object`,
+//!   an array is `Array`, and a declaration named `*Diagram` is `Diagram`).
+//! - `Patch`: one generated declaration: its `Name`, `Kind`, `Export`, optional
+//!   `Doc` and `Type`, its `Value` for a const/type alias, and the raw
+//!   `Members` of an interface.
+//! - `Module`/`Section`: one whole generated module as verbatim `Text` sections
+//!   interleaved with typed `Patch` declarations, so an authored tail survives
+//!   between generated declarations.
 //! - `Source::Check`: refuse a duplicate declaration, a patch whose name is
 //!   already bound to a non-value declaration (symbol collision), a duplicate
 //!   generated name and a patch whose value is malformed (schema collision:
-//!   duplicate object keys, or an array whose object elements disagree on
-//!   their key set) (mechanism: `BTreeSet` and `Result`).
+//!   duplicate object keys, or an array whose object elements disagree on their
+//!   key set) (mechanism: `BTreeSet` and `Result`).
 //! - `MUST` keep the model free of OXC AST lifetimes so a generator can build
 //!   it from typed Rust facts before any parser runs (mechanism: owned fields).
 //! - `MUST NOT` read files, parse TypeScript or render text; `Machine` owns the
@@ -24,10 +38,10 @@
 //!
 //! ## Limits
 //!
-//! - Does not model function bodies, expressions or JSDoc; declarations are
-//!   inventory entries, not a full syntax tree.
-//! - Classifies a const initialiser by its outer shape only; a value wrapped
-//!   in `as const` or `satisfies` is classified by its inner expression.
+//! - Does not model function bodies or expressions beyond the closed `Value`
+//!   leaves; `Raw` carries authored expression text the machine validates.
+//! - Classifies a const initialiser by its outer shape only; a value wrapped in
+//!   `as const` or `satisfies` is classified by its inner expression.
 //! - A `Diagram` is an inventory classification (a named object/type diagram),
 //!   not a separate renderer.
 //!
@@ -38,7 +52,7 @@
 use std::collections::BTreeSet;
 
 /// One TypeScript value a generator composes.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub enum Value {
 	/// A string literal.
 	String(String),
@@ -57,6 +71,121 @@ pub enum Value {
 
 	/// An ordered object of `(key, value)` members.
 	Object(Vec<(String, Value)>),
+
+	/// `<value> as const`.
+	AsConst(Box<Value>),
+
+	/// `<value> satisfies <type>`.
+	Satisfies(Box<Value>, Type),
+
+	/// A bare identifier reference (`LocalFileSystemChannel`).
+	Reference(String),
+
+	/// A generic call `Name<Generic>(Args)` (`Pick<Tier...>("...", "...")`).
+	Call {
+		/// The callee name.
+		Name:String,
+
+		/// The generic type arguments.
+		Generic:Vec<String>,
+
+		/// The call arguments.
+		Args:Vec<Value>,
+	},
+
+	/// Verbatim expression text validated by the machine.
+	Raw(String),
+
+	/// A type union `A | B`.
+	Union(Vec<Value>),
+
+	/// A single-line object `{ Key: value, ... }` with unquoted keys.
+	InlineObject(Vec<(String, Value)>),
+
+	/// An object whose rows may omit optional keys; schema checking skips the
+	/// cross-element key-set comparison.
+	InlineObject_Optional(Vec<(String, Value)>),
+
+	/// A single-line array `[a, b]`.
+	InlineArray(Vec<Value>),
+
+	/// A multi-line compact object with tab indent and trailing commas.
+	Object_Compact(Vec<(String, Value)>),
+
+	/// A multi-line object with a blank line between members and trailing
+	/// commas.
+	Object_Spaced(Vec<(String, Value)>),
+
+	/// A multi-line array whose entries are inline values, comma-terminated.
+	Array_Inline(Vec<Value>),
+}
+
+impl PartialEq for Value {
+	fn eq(&self, Other:&Self) -> bool {
+		match (self, Other) {
+			(Value::String(A), Value::String(B)) => A == B,
+
+			(Value::Number(A), Value::Number(B)) => A == B,
+
+			(Value::Bool(A), Value::Bool(B)) => A == B,
+
+			(Value::Null, Value::Null) => true,
+
+			(
+				Value::Array(A)
+				| Value::Array_Inline(A)
+				| Value::InlineArray(A),
+				Value::Array(B)
+				| Value::Array_Inline(B)
+				| Value::InlineArray(B),
+			) => A == B,
+
+			(
+				Value::Object(A)
+				| Value::Object_Compact(A)
+				| Value::Object_Spaced(A)
+				| Value::InlineObject(A)
+				| Value::InlineObject_Optional(A),
+				Value::Object(B)
+				| Value::Object_Compact(B)
+				| Value::Object_Spaced(B)
+				| Value::InlineObject(B)
+				| Value::InlineObject_Optional(B),
+			) => A == B,
+
+			(Value::AsConst(A), Value::AsConst(B)) => A == B,
+
+			(Value::Satisfies(A, TA), Value::Satisfies(B, TB)) => {
+				A == B && TA == TB
+			},
+
+			(Value::Reference(A), Value::Reference(B)) => A == B,
+
+			(
+				Value::Call { Name: A, Generic: GA, Args: AA },
+				Value::Call { Name: B, Generic: GB, Args: AB },
+			) => A == B && GA == GB && AA == AB,
+
+			(Value::Raw(A), Value::Raw(B)) => A == B,
+
+			(Value::Union(A), Value::Union(B)) => A == B,
+
+			_ => false,
+		}
+	}
+}
+
+/// One TypeScript type tail a `Satisfies` wrapper names.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Type {
+	/// A named or authored type expression (`string`, `Readonly<Record<...>>`).
+	Named(String),
+
+	/// `readonly <inner>[]`.
+	ReadonlyArray(Box<Type>),
+
+	/// `<Name><<arg>, ...>`.
+	Generic(String, Vec<Type>),
 }
 
 /// One import the parsed module carries.
@@ -93,6 +222,9 @@ pub enum Kind {
 	/// A named object/type diagram.
 	Diagram,
 
+	/// `declare var Name: Type;`.
+	Declare,
+
 	/// Any other declaration (function, class, namespace, ...).
 	Other,
 }
@@ -117,16 +249,15 @@ impl Kind {
 
 			Kind::Diagram => "diagram",
 
+			Kind::Declare => "declare var",
+
 			Kind::Other => "declaration",
 		}
 	}
 
 	/// Whether a generated value may replace or introduce this declaration.
 	pub fn Value(&self) -> bool {
-		matches!(
-			self,
-			Kind::Const | Kind::Object | Kind::Array | Kind::Diagram
-		)
+		matches!(self, Kind::Const | Kind::Object | Kind::Array | Kind::Diagram)
 	}
 }
 
@@ -153,7 +284,7 @@ pub struct Source {
 	pub Declarations:Vec<Declaration>,
 }
 
-/// One generated declaration value to compose into the source.
+/// One generated declaration to compose into a source or module.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Patch {
 	/// The declaration the value replaces or introduces.
@@ -161,6 +292,40 @@ pub struct Patch {
 
 	/// The generated value.
 	pub Value:Value,
+
+	/// The declaration class.
+	pub Kind:Kind,
+
+	/// Whether the declaration carries `export `.
+	pub Export:bool,
+
+	/// The raw comment text emitted before the declaration.
+	pub Doc:Option<String>,
+
+	/// The type annotation, declare type or alias right-hand side.
+	pub Type:Option<String>,
+
+	/// The raw interface member text, joined with blank lines.
+	pub Members:Vec<String>,
+}
+
+/// One section of a generated module.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Section {
+	/// Verbatim authored text (a header, a between-declaration tail or a final
+	/// newline).
+	Text(String),
+
+	/// One typed generated declaration.
+	Declaration(Patch),
+}
+
+/// One whole generated module: verbatim text sections interleaved with typed
+/// declarations.
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Module {
+	/// The ordered module sections.
+	pub Sections:Vec<Section>,
 }
 
 impl Value {
@@ -172,7 +337,11 @@ impl Value {
 	/// Returns the path and reason of the first schema collision.
 	pub fn Check(&self, Path:&str) -> Result<(), String> {
 		match self {
-			Value::Object(Members) => {
+			Value::Object(Members)
+			| Value::Object_Compact(Members)
+			| Value::Object_Spaced(Members)
+			| Value::InlineObject(Members)
+			| Value::InlineObject_Optional(Members) => {
 				let mut Keys:BTreeSet<&str> = BTreeSet::new();
 
 				for (Key, Item) in Members {
@@ -186,13 +355,19 @@ impl Value {
 				}
 			},
 
-			Value::Array(Items) => {
+			Value::Array(Items)
+			| Value::Array_Inline(Items)
+			| Value::InlineArray(Items) => {
 				let mut Schema:Option<Vec<&str>> = None;
 
 				for (Index, Item) in Items.iter().enumerate() {
 					Item.Check(&format!("{Path}[{Index}]"))?;
 
-					if let Value::Object(Members) = Item {
+					if let Value::Object(Members)
+					| Value::Object_Compact(Members)
+					| Value::Object_Spaced(Members)
+					| Value::InlineObject(Members) = Item
+					{
 						let Keys:Vec<&str> = Members
 							.iter()
 							.map(|(Key, _)| Key.as_str())
@@ -211,6 +386,26 @@ impl Value {
 							None => Schema = Some(Keys),
 						}
 					}
+				}
+			},
+
+			Value::AsConst(Inner) => {
+				Inner.Check(Path)?;
+			},
+
+			Value::Satisfies(Inner, _) => {
+				Inner.Check(Path)?;
+			},
+
+			Value::Call { Args, .. } => {
+				for (Index, Arg) in Args.iter().enumerate() {
+					Arg.Check(&format!("{Path}({Index})"))?;
+				}
+			},
+
+			Value::Union(Items) => {
+				for (Index, Item) in Items.iter().enumerate() {
+					Item.Check(&format!("{Path}[{Index}]"))?;
 				}
 			},
 

@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Enum`: the closed set of failures: `Parse` for Rust source, `Script` for
-//!   a script (unsupported extension, parse diagnostic or overlapping edit) and
-//!   `Write` for a failed `Emit` write.
+//!   a script (unsupported extension, parse diagnostic, overlapping edit or a
+//!   tsrs type-check refusal) and `Write` for a failed `Emit` write.
 //! - `MUST` name the file in every variant (mechanism: `Path` field and
 //!   `#[error(...)]` format); `Parse` keeps the `syn` error, `Script` and
 //!   `Write` carry the diagnostic text.
@@ -27,7 +27,8 @@ pub enum Enum {
 	#[error("Parse error in {Path}: {Source}")]
 	Parse { Path:String, Source:syn::Error },
 
-	/// A script file did not parse, or carries no supported extension.
+	/// A script file did not parse, carries no supported extension, or failed
+	/// the tsrs type-check gate.
 	#[error("Parse error in {Path}: {Source}")]
 	Script { Path:String, Source:String },
 

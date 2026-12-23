@@ -2,17 +2,23 @@
 //!
 //! ## Contract
 //!
-//! - `Generation` rows `{ ID, Owner, Inputs, Output, Renderer, Producer, Status }`
-//!   MUST record one generated artifact, its owner root, its inputs, its output
-//!   path, its renderer, its provenance producer and its lifecycle status.
+//! - `Generation` rows `{ ID, Owner, Inputs, Output, Renderer, Producer, Status
+//!   }` MUST record one generated artifact, its owner root, its inputs, its
+//!   output path, its renderer, its provenance producer and its lifecycle
+//!   status.
 //! - `Effect::Enum`: the closed generation effect vocabulary `Write`, `Delete`,
 //!   `Record` and `Watch`; a pure value, never executed here.
+//! - `Effect::Apply::Fn`: the effect interpreter; it validates the effect,
+//!   drives the caller's single write `Stage` for `Write`/`Delete`, writes a
+//!   `Receipt` row for `Record` when not a dry run, and returns a watch intent
+//!   for `Watch`. A dry run never writes, deletes or records.
 //! - `Artifact::Machine<K>`: the generic generation state machine over a
 //!   `Artifact::Kind`; it advances through the authored `Generation` machine
 //!   rows via `Machine::Advance::Fn` and emits an `Effect::Enum` on commit.
-//! - `MUST` keep the effect vocabulary pure: no filesystem, parser or Element
-//!   dependency; the interpreter lives in the caller (mechanism: no I/O imports
-//!   in `Generation` or `Generation::Effect`).
+//! - `MUST` keep the effect vocabulary pure: `Effect::Enum` carries only owned
+//!   data and pure accessors; `Effect::Apply` is the one interpreter that reads
+//!   the stage, the receipt store and the filesystem (mechanism: `Effect::Enum`
+//!   has no I/O imports and `Apply` owns the execution).
 //! - `MUST` drive every lifecycle transition through the authored `Generation`
 //!   rows, not a second hard-coded table (mechanism: `Machine::Advance::Fn`).
 //! - Refuses a row without an id, owner, output, renderer or producer and a
@@ -20,8 +26,10 @@
 //!
 //! ## Limits
 //!
-//! - Does not interpret an `Effect::Enum`; the CLI/Hosted::File/Eliminate write
-//!   stage owns execution and provenance.
+//! - Does not own the write stage; `Effect::Apply` delegates writes and deletes
+//!   to the caller's `Stage` (Maintain's codegen stage uses
+//!   `Eliminate::Emit::Form_Checked`, `Codegen::Table::Validate_At` and
+//!   `TypeCheck::Gate`, and `Hosted::File::WriteChanged`).
 //! - Does not own the artifact's typed input or renderer; `Artifact::Kind` is
 //!   supplied by the generator.
 //! - A dry run maps a changed comparison to `Unchanged` because no write
@@ -97,20 +105,30 @@ Family! {
 
 		let Allowed = [
 			"Discovered",
+
 			"Planned",
+
 			"Derived",
+
 			"Rendered",
+
 			"Validated",
+
 			"Compared",
+
 			"Written",
+
 			"Unchanged",
+
 			"Verified",
+
 			"Failed",
 		];
 
 		if !Allowed.contains(&Each.Status.as_str()) {
 			return Err(format!(
 				"generation `{}` has unknown status `{}`",
+
 				Each.ID, Each.Status
 			));
 		}

@@ -21,6 +21,7 @@ path = "Source/Library.rs"
 [dependencies]
 # --- Workspace crates ---
 Hosted = { workspace = true }
+Syntactic = { workspace = true }
 
 # --- External crates ---
 bbtree = { workspace = true }

@@ -18,6 +18,9 @@
 //!   below both crates, so `Provider::Defaults()` is empty and exists only for
 //!   the store contract. A state outside `Active`/`Retired` or a mismatched
 //!   digest is refused.
+//! - `Swallow_Rules` is the one rule source for the `SwallowMap` projection;
+//!   the TypeScript table is rendered by `Maintain::Codegen::SwallowRules`
+//!   through the TSrc machine, so this crate prints no TypeScript.
 
 Family! {
 
@@ -203,38 +206,6 @@ pub fn Swallow_Rules(Providers:&[Type]) -> Vec<(String, String, String)> {
 	Out.sort_by(|A, B| A.0.cmp(&B.0));
 
 	Out
-}
-
-/// Render the `SwallowMap` rules as TypeScript text from the provider rows:
-/// one `{ pattern, action, redirectTo }` entry per active provider, sorted by
-/// pattern. The emitted file is a projection of the rows, not a hand table.
-pub fn Swallow_Map_Text(Providers:&[Type]) -> String {
-	let Rules = Swallow_Rules(Providers);
-
-	let Entries:Vec<String> = Rules
-		.iter()
-		.map(|(Pattern, Action, Redirect)| {
-			Hosted::TS::InlineObject::Fn(&[
-				Hosted::TS::Property::Fn(
-					"pattern",
-					&Hosted::TS::Quote::Fn(Pattern),
-				),
-				Hosted::TS::Property::Fn(
-					"action",
-					&Hosted::TS::Quote::Fn(Action),
-				),
-				Hosted::TS::Property::Fn(
-					"redirectTo",
-					&Hosted::TS::Quote::Fn(Redirect),
-				),
-			])
-		})
-		.collect();
-
-	let Declaration =
-		Hosted::TS::Const::Fn("Rules", None, &Hosted::TS::Array::Fn(&Entries));
-
-	Hosted::Line::End(&Hosted::TS::Export::Fn(&Declaration))
 }
 
 /// `Provider::Defaults()` is empty: the provider rows are derived by

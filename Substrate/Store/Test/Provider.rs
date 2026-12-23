@@ -11,9 +11,10 @@
 //! - `Transition::Next(<Rows>, <Surface>, <From>, <Condition>)` MUST return the
 //!   matching edge and `None` when no edge applies.
 //! - `Provider::Swallow_Rules(<Providers>)` MUST map active provider kinds to
-//!   their rules and MUST ignore retired providers;
-//!   `Provider::Swallow_Map_Text` MUST render those rules in the TypeScript
-//!   form.
+//!   their rules and MUST ignore retired providers. The TypeScript
+//!   `SwallowRules.ts` projection is rendered by
+//!   `Maintain::Codegen::SwallowRules` through the TSrc machine from those
+//!   rules, not by this crate.
 //! - `Provider::Write`/`Read` and `Transition::Write`/`Read` MUST round-trip
 //!   the defaults.
 //!
@@ -22,7 +23,6 @@
 //! - Only synthetic provider rows and one surface/condition lookup are
 //!   exercised; the derived swallow policy is pinned in
 //!   `Maintain::Test::Knowledge::ExtractorEnvironment`.
-//! - The emitted swallow map is checked by substring, not compiled or executed.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -251,24 +251,6 @@ fn Swallow_Rules_Map_Each_Active_Provider_Kind() {
 			.iter()
 			.all(|Each| Each.0 != "statusbar:set"),
 		"a retired provider contributes no rule"
-	);
-
-	let Text = Provider::Swallow_Map_Text(&Row);
-
-	assert!(
-		Text.contains(
-			"{ pattern: \"statusbar:set\", action: \"SWALLOW\", redirectTo: \
-			 \"Wind\" }"
-		),
-		"the TS projection carries the native rule: {Text}"
-	);
-
-	assert!(
-		Text.contains(
-			"{ pattern: \"telemetry:*\", action: \"DISCARD\", redirectTo: \
-			 \"None\" }"
-		),
-		"the TS projection carries the discard rule: {Text}"
 	);
 }
 

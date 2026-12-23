@@ -2,26 +2,32 @@
 //!
 //! ## Contract
 //!
-//! - `Enum`: the closed generation effect set: `Write { Path, Bytes, Producer }`,
-//!   `Delete { Path }`, `Record { Receipt, Produced_By }` and `Watch { Path }`.
+//! - `Enum`: the closed generation effect set: `Write { Path, Bytes, Producer
+//!   }`, `Delete { Path }`, `Record { Receipt, Produced_By }` and `Watch { Path
+//!   }`.
 //! - `Text() -> &'static str`: the canonical effect name for a receipt or log.
 //! - `Path() -> Option<&str>`: the path an effect touches, when it touches one.
+//! - `Apply::Fn`: the interpreter maps each effect to the caller's single write
+//!   `Stage`, a `Receipt` row, or a watch intent; a dry run never writes,
+//!   deletes or records.
 //! - `MUST` stay a pure value: no filesystem, parser, async runtime or Element
 //!   dependency (mechanism: only owned data and pure accessors).
-//! - Refuses an empty `Write` path, `Delete` path or `Watch` path in
-//!   `Validate` (mechanism: `Result`).
+//! - Refuses an empty `Write` path, `Delete` path or `Watch` path in `Validate`
+//!   (mechanism: `Result`).
 //!
 //! ## Limits
 //!
-//! - Does not execute an effect; the interpreter (Maintain's codegen adapter
-//!   and `Eliminate::Emit`) owns the write, delete, record and watch calls.
+//! - Does not execute an effect itself; `Effect::Apply::Fn` owns the
+//!   interpreter and the caller's `Stage` owns the write and delete calls.
 //! - Does not stamp provenance; `Producer` travels with `Write` so the
-//!   interpreter stamps it through `Eliminate::Emit`.
+//!   interpreter's stage stamps it through `Eliminate::Emit`.
 //! - `Record` names an external receipt store; this enum does not open it.
 //!
 //! Because: a generator that returns an effect value can be run through the
 //! same store/machine/effect path as every other lifecycle, and a dry run is
 //! just an interpreter that records without writing.
+
+pub mod Apply;
 
 /// One pure generation effect intent.
 #[derive(Debug, Clone, PartialEq, Eq)]

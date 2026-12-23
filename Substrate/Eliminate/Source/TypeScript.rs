@@ -44,6 +44,10 @@
 //!   had (mechanism: `Validate`, `match`).
 //! - Refuses an unsupported extension and a parse diagnostic as
 //!   `Error::Enum::Script` (mechanism: `Result`).
+//! - `MUST` read the extension-to-`SourceType` mapping and the OXC parse
+//!   boundary from `Syntactic::TypeScript::SourceType::Fn` and
+//!   `Syntactic::TypeScript::Parse::Fn`, not a local extension table or a
+//!   direct `Parser::new` (mechanism: `LanguageOf`, `Pass`, `Parses`).
 //!
 //! ## Limits
 //!
@@ -53,13 +57,14 @@
 //!   candidate is then accepted without that guard.
 //! - Does not guarantee the output compiles beyond the error-code count
 //!   comparison.
+//! - Does not own the parser boundary; `Syntactic::TypeScript` owns the
+//!   extension map, the OXC parser and the diagnostic projection.
 
 use std::path::Path;
 
 use oxc_allocator::Allocator;
 use oxc_ast::{AstKind, ast::*};
 use oxc_ast_visit::Visit;
-use oxc_parser::Parser;
 use oxc_semantic::{AstNode, AstNodes, NodeId, SemanticBuilder, SymbolId};
 use oxc_span::{GetSpan, SourceType, Span};
 
@@ -245,7 +250,7 @@ fn Pass(
 
 	let Allocator = Allocator::default();
 
-	let Parsed = Parser::new(&Allocator, Source, Language).parse();
+	let Parsed = Syntactic::TypeScript::Parse::Fn(&Allocator, Source, Language);
 
 	match Parsed.diagnostics.is_empty() {
 		true => {},
@@ -254,11 +259,7 @@ fn Pass(
 			return Err(crate::Error::Enum::Script {
 				Path:FilePath.to_string(),
 
-				Source:Parsed
-					.diagnostics
-					.iter()
-					.map(|Each| Each.to_string())
-					.collect::<Vec<_>>()
+				Source:Syntactic::TypeScript::Parse::Diagnostics(&Parsed)
 					.join("; "),
 			});
 		},
@@ -993,8 +994,9 @@ fn Forbidden(Body:&FunctionBody) -> bool {
 fn Parses(Source:&str, FilePath:&str) -> bool {
 	match LanguageOf(FilePath) {
 		Ok(Language) => {
-			Parser::new(&Allocator::default(), Source, Language)
-				.parse()
+			let Allocator = Allocator::default();
+
+			Syntactic::TypeScript::Parse::Fn(&Allocator, Source, Language)
 				.diagnostics
 				.is_empty()
 		},
@@ -1003,25 +1005,18 @@ fn Parses(Source:&str, FilePath:&str) -> bool {
 	}
 }
 
-/// The source type a path's extension names, or a refusal.
+/// The source type a path's extension names, through the shared Syntactic
+/// extension table, or a refusal.
 fn LanguageOf(FilePath:&str) -> crate::Result::Type<SourceType> {
-	match crate::Language::Of(Path::new(FilePath)) {
-		Some(crate::Language::Enum::TS) => Ok(SourceType::ts()),
-
-		Some(crate::Language::Enum::TSX) => Ok(SourceType::tsx()),
-
-		Some(crate::Language::Enum::JS) => Ok(SourceType::unambiguous()),
-
-		Some(crate::Language::Enum::JSX) => Ok(SourceType::jsx()),
-
-		_ => {
-			Err(crate::Error::Enum::Script {
+	Syntactic::TypeScript::SourceType::Fn(Path::new(FilePath)).ok_or_else(
+		|| {
+			crate::Error::Enum::Script {
 				Path:FilePath.to_string(),
 
 				Source:"unsupported extension".to_string(),
-			})
+			}
 		},
-	}
+	)
 }
 
 /// Whether the initialiser may move past an intervening statement: a literal,

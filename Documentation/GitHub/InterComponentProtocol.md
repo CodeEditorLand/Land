@@ -16,7 +16,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
 >   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
 >   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 186 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
 >   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
@@ -170,19 +170,19 @@ route tables hold 347 notifications, 341 requests and 684 distinct keys. The
 committed Phase 1a derived parity manifest
 `Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684 distinct
 keys) is rendered by `Maintain Codegen Reverse` from the policy's authored
-tables plus Rest proxies/schemas and a sender scan;
-`Generated/ReversePolicy.ts` holds the generated `RouteFacts` output alongside
-`RouteKeyGroups` (417), `RouteBindings` (207) and `RouteKindOverrides` (49);
-`ReverseRoutes.test.ts` checks parity with the live tables.
-`env.openExternal` routes external schemes (`http`/`https`/`mailto`/…) straight
-to Mountain's `NativeHost/OpenExternal` without a Sky UI request, while
-`file`/`untitled` open through `sky://editor/openDocument` and Sky's
-`_workbench.open`; `showTextDocument` normalizes `[uri, options]`/object
-payloads (0-based `position` to 1-based `viewColumn`), replies with the
-workbench `editorId` and the URI/view column/preserve focus, and Cocoon's
-`Relay` maps the URI reply to the ext-host `land-editor-<n>` id; message actions
-keep their order and return the numeric `handle`/index or `null` on dismissal;
-`debug.removeBreakpoints` matches by preserved id, then URI + line
+tables plus Rest proxies/schemas and a sender scan; `Generated/ReversePolicy.ts`
+holds the generated `RouteFacts` output alongside `RouteKeyGroups` (417),
+`RouteBindings` (207) and `RouteKindOverrides` (49); `ReverseRoutes.test.ts`
+checks parity with the live tables. `env.openExternal` routes external schemes
+(`http`/`https`/`mailto`/…) straight to Mountain's `NativeHost/OpenExternal`
+without a Sky UI request, while `file`/`untitled` open through
+`sky://editor/openDocument` and Sky's `_workbench.open`; `showTextDocument`
+normalizes `[uri, options]`/object payloads (0-based `position` to 1-based
+`viewColumn`), replies with the workbench `editorId` and the URI/view
+column/preserve focus, and Cocoon's `Relay` maps the URI reply to the ext-host
+`land-editor-<n>` id; message actions keep their order and return the numeric
+`handle`/index or `null` on dismissal; `debug.removeBreakpoints` matches by
+preserved id, then URI + line
 
 - column (or function/data identity); and notebook cell status-bar `cacheId`s
   are released through `ExtHostNotebook$releaseNotebookCellStatusBarItems`. The
@@ -544,17 +544,18 @@ four RPCs:
 > methods are relayed through `ProcessMountainRequest` (and the
 > `OpenChannelFromMountain` stream); provider registration and requests use the
 > generic `GenericNotification`/`GenericRequest` envelopes. The retained typed
-> handler modules under `Element/Mountain/Configuration/Source/RPC/CocoonService/`
-> (`Auth`, `Debug`, `FileSystem`, `Output`, `SCM`, `Task`, `Terminal`,
-> `TreeView`, `Window`, `Workspace`) are unreachable legacy reference only; the
-> `Command`, `Extension`, `Provider`, `Save`, `Secret` families and
-> `Initialization`'s `InitExtensionHost`/`InitialHandshake` were removed. The
-> only typed handlers with a live caller are `Initialization::CancelOperation`
-> (the `cancel_operation` RPC) and `Terminal::ResizeTerminal` (reached from the
+> handler modules under
+> `Element/Mountain/Configuration/Source/RPC/CocoonService/` (`Auth`, `Debug`,
+> `FileSystem`, `Output`, `SCM`, `Task`, `Terminal`, `TreeView`, `Window`,
+> `Workspace`) are unreachable legacy reference only; the `Command`,
+> `Extension`, `Provider`, `Save`, `Secret` families and `Initialization`'s
+> `InitExtensionHost`/`InitialHandshake` were removed. The only typed handlers
+> with a live caller are `Initialization::CancelOperation` (the
+> `cancel_operation` RPC) and `Terminal::ResizeTerminal` (reached from the
 > `terminal.resize` notification through `GenericNotification::TerminalResize`).
-> Because `SkyChannels.ts`
-> derives `EmittedFrom` syntactically, its provenance still lists the legacy
-> files; `sky://task/execute` and `sky://task/terminate` have no live emitter.
+> Because `SkyChannels.ts` derives `EmittedFrom` syntactically, its provenance
+> still lists the legacy files; `sky://task/execute` and `sky://task/terminate`
+> have no live emitter.
 
 ### Message Formats 📦
 

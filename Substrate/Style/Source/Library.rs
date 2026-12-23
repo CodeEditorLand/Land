@@ -2,7 +2,8 @@
 //!
 //! ## Contract
 //!
-//! - `Blank`: the blank-line rule and the line scanner that feeds it.
+//! - `Blank`: the blank-line rule and the OXC token/AST projection that feeds
+//!   it (one parse boundary shared through `Syntactic`).
 //! - `Keys`: the object-key sort and the AST walk that collects containers.
 //! - `LineEnding`: line-ending and final-newline normalisation.
 //! - `MUST` keep the rules pure: text in, text out; no file reads, no writes,

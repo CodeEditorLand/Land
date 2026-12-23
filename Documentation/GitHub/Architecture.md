@@ -23,7 +23,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
 >   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
 >   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 186 `sky://`
 >   channels in the generated `SkyChannels.ts` (excluded from CI for now).
 > - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
 >   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
@@ -211,8 +211,8 @@ service CocoonService {
 > four generic RPCs: per-method typed RPCs were pruned, and the retained typed
 > handler modules under `Mountain/Configuration/Source/RPC/CocoonService/`
 > (`Auth`, `Debug`, `FileSystem`, `Output`, `SCM`, `Task`, `Terminal`,
-> `TreeView`, `Window`, `Workspace`) are unreachable legacy reference only.
-> The `Command`, `Extension`, `Provider`, `Save`, `Secret` families and
+> `TreeView`, `Window`, `Workspace`) are unreachable legacy reference only. The
+> `Command`, `Extension`, `Provider`, `Save`, `Secret` families and
 > `Initialization`'s `InitExtensionHost`/`InitialHandshake` were removed. The
 > only typed handlers with a live caller are `Initialization::CancelOperation`
 > (the `cancel_operation` RPC) and `Terminal::ResizeTerminal` (the
@@ -570,20 +570,19 @@ the reverse tables hold 347 notifications and 341 requests (684 distinct keys).
 The committed Phase 1a derived parity manifest
 `Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684 distinct
 keys) is rendered by `Maintain Codegen Reverse` from the policy's authored
-tables plus Rest proxies/schemas and a sender scan;
-`Generated/ReversePolicy.ts` holds the generated `RouteFacts` output alongside
-`RouteKeyGroups` (417), `RouteBindings` (207) and `RouteKindOverrides` (49);
-`ReverseRoutes.test.ts` checks parity with the live tables and
-`ReverseAudit.test.ts` reads the shared policy.
-The Sky notebook kernel/execution bridge and workbench cell-edit forwarding
-exist (with kind-1 `ModelChange` cell-output buffer revival in Cocoon),
-alongside commenting-range caching with notebook-cell handling, end-to-end
-dialog options, init-data `ResolveLanguage`/`ResolveUriScheme`, terminal
-default-profile init, `asExternalUri` tunnel/`UriComponents` replies, SCM
-unknown-handle refusals, Linux `notify-send` toasts, Maintain updater minisign
-key-id/thumbprint/API-key notarization, Cocoon Relay reset on port close, and
-Rest `vsda` omission; the reverse tables hold 347 notifications / 341 requests
-(684 keys). `Mountain` dispatches both IPC bridges in
+tables plus Rest proxies/schemas and a sender scan; `Generated/ReversePolicy.ts`
+holds the generated `RouteFacts` output alongside `RouteKeyGroups` (417),
+`RouteBindings` (207) and `RouteKindOverrides` (49); `ReverseRoutes.test.ts`
+checks parity with the live tables and `ReverseAudit.test.ts` reads the shared
+policy. The Sky notebook kernel/execution bridge and workbench cell-edit
+forwarding exist (with kind-1 `ModelChange` cell-output buffer revival in
+Cocoon), alongside commenting-range caching with notebook-cell handling,
+end-to-end dialog options, init-data `ResolveLanguage`/`ResolveUriScheme`,
+terminal default-profile init, `asExternalUri` tunnel/`UriComponents` replies,
+SCM unknown-handle refusals, Linux `notify-send` toasts, Maintain updater
+minisign key-id/thumbprint/API-key notarization, Cocoon Relay reset on port
+close, and Rest `vsda` omission; the reverse tables hold 347 notifications / 341
+requests (684 keys). `Mountain` dispatches both IPC bridges in
 `Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`.
 
 **`Vine/Proto/Vine.proto`**
@@ -622,14 +621,17 @@ rpc OpenChannelFromCocoon(stream Envelope) returns (stream Envelope);
 >
 > Surface dispatch precedence is manual tile -> `RPC::Family` -> Override ->
 > generated `Native` replay -> `Relay` `Passthrough` fallback. The authored
-> `Water/Override/Water/Overrides.rs` table has 195 rows (108 `Discard` / 48
-> `Passthrough` / 39 `Relay`), mirrored in
-> `Mountain/Configuration/Override/Water/Surfaces.rs`. `Tile.rs` has 50 manual
+> `Water/Override/Water/Overrides.rs` table has 195 rows (108 `Discard` / 46
+> `Native` / 41 `Relay`), mirrored in
+> `Mountain/Configuration/Override/Water/Surfaces.rs`. `Tile.rs` has 51 manual
 > tiles, including `commands/getCommands`, `window/showWarningMessage`,
 > `window/showErrorMessage`, `workspace/applyEdit` and `workspace/saveAll`. The
 > generated `Surfaces.rs` has 402 rows (28 `Native` / 374 `Passthrough`); all
 > 195 generated `VSCodeAPI` `Passthrough` rows are covered by the override table
-> (108 `Discard` / 48 `Passthrough` / 39 `Relay`).
+> (108 `Discard` / 46 `Native` / 41 `Relay`). The effective `VSCodeAPI` table is
+> 223 rows: 74 `Native` (28 generated + 46 override) / 41 `Relay` / 108
+> `Discard` / 0 `Passthrough`; the override partition is 46 `Native` / 41
+> `Relay` over 51 manual tiles.
 >
 > **Fidelity:** Water is the accurate generation pipeline (probes -> Tiles ->
 > exported representations); the manual method currently used - reading VS Code

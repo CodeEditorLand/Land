@@ -30,7 +30,8 @@
 //! tree-wide pass.
 //!
 //! - `Emit::Write`/`Write_Checked` is the one write stage: inline, format,
-//!   bytes changed; `Language::Of` is the one extension table.
+//!   type-check `.ts` through the shared tsrs gate, bytes changed;
+//!   `Language::Of` is the one extension table.
 //!
 //! Schema index: `Eliminate` declares the single-use inliner.
 

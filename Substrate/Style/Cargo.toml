@@ -22,6 +22,7 @@ path = "Source/Library.rs"
 [dependencies]
 # --- Workspace crates ---
 Hosted = { workspace = true }
+Syntactic = { workspace = true }
 
 # --- External crates ---
 oxc_allocator = { workspace = true }

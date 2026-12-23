@@ -4,21 +4,35 @@
 //!
 //! - `Transform(Source:&str) -> String`: the source with a blank line after
 //!   every boundary that earns one.
-//! - `MUST` scan single-quoted, double-quoted and template literals, and track
-//!   `${...}` interpolation depth, so a delimiter inside a literal never moves
-//!   a depth (mechanism: `Read`, `Mid`).
-//! - `MUST` fence `import`/`export { ... }` blocks and comment lines so neither
-//!   earns a blank line (mechanism: `Import`, `Comment`).
+//! - `MUST` read code delimiters, string/template/comment spans and statement
+//!   boundaries from OXC (`oxc_parser` tokens and program, `oxc_ast` statement
+//!   and comment nodes, `oxc_span` spans), never from a hand character scanner
+//!   (mechanism: `Parse`, `Read`, `Info`).
+//! - `MUST` fence `import`/`export { ... }` declaration blocks and comment-only
+//!   lines so neither earns a blank line (mechanism: the AST `Statement` spans
+//!   and `Program.comments` collected in `Read`).
+//! - `MUST` keep the line rule itself in `Style::Blank` (`State`, `Scan`,
+//!   `Step`, `Insert`); this module only reports what one line did.
 //!
 //! ## Limits
 //!
-//! - Does not track a regex literal, so a brace inside one can move a depth.
 //! - Does not remove an existing blank line.
 //! - Applies to `.ts`, `.tsx`, `.js` and `.jsx`; callers own the extension
-//!   decision.
+//!   decision. The text is parsed as TypeScript, then as TSX when TypeScript
+//!   reports a diagnostic; formatting never refuses a file.
+//! - A text for which OXC produces no token stream (a fatal parse) is returned
+//!   unchanged rather than scanned by hand.
+//! - Template interpolation braces are part of the OXC template token, not
+//!   separate `{`/`}` tokens, so a template expression does not move the brace
+//!   depth.
 //!
-//! Implementation detail: `OpenBraceMaxDepth`, `Mid`, `Read`, `Import` and
-//! `Comment` are the module's own, used only by `Transform`.
+//! Implementation detail: `Info` is the per-line projection of the OXC parse
+//! used only by `Transform`; `Read` fills it.
+
+use oxc_allocator::Allocator;
+use oxc_ast::ast::{CommentKind, Statement};
+use oxc_parser::{Kind, ParserReturn};
+use oxc_span::SourceType;
 
 use crate::Blank::{Insert, Scan, State, Step};
 
@@ -28,35 +42,90 @@ use crate::Blank::{Insert, Scan, State, Step};
 /// the `if`, `for` and arrow bodies inside one are left alone.
 const OpenBraceMaxDepth:usize = 1;
 
+/// What one line did, as read from the OXC parse.
+#[derive(Debug, Clone, Default)]
+struct Info {
+	/// How many parentheses the line opened, less how many it closed.
+	Paren:i64,
+
+	/// How many braces the line opened, less how many it closed.
+	Brace:i64,
+
+	/// The last code character on the line, or none for a blank line.
+	Last:Option<char>,
+
+	/// Whether the line ends inside a `/* */` comment.
+	Block:bool,
+
+	/// Whether the line ends inside a string or template literal token.
+	String:bool,
+
+	/// Whether the line is a comment line or starts inside a block comment.
+	Comment:bool,
+
+	/// Whether the line is inside a multiline `import`/`export { ... }` block.
+	InImport:bool,
+}
+
 /// The source with a blank line after every boundary that earns one.
 pub fn Transform(Source:&str) -> String {
 	let Lines:Vec<&str> = Source.split('\n').collect();
+
+	let Starts = Starts(&Lines);
+
+	let Info = {
+		let Allocator = Allocator::default();
+
+		let First = Syntactic::TypeScript::Parse::Tokens(
+			&Allocator,
+			Source,
+			SourceType::ts(),
+		);
+
+		if !First.diagnostics.has_errors() {
+			Read(Source, &Lines, &Starts, &First)
+		} else {
+			let Allocator = Allocator::default();
+
+			let Second = Syntactic::TypeScript::Parse::Tokens(
+				&Allocator,
+				Source,
+				SourceType::tsx(),
+			);
+
+			Read(Source, &Lines, &Starts, &Second)
+		}
+	};
 
 	let mut Out:Vec<&str> = Vec::with_capacity(Lines.len() * 2);
 
 	let mut State = State::default();
 
-	let mut Mid = Mid::default();
-
 	for (Index, Line) in Lines.iter().enumerate() {
-		let (Scanned, Next) = Read(Line, Mid);
+		let One = &Info[Index];
 
-		Mid = Next;
+		State.Block = One.Block;
 
-		State.Block = Scanned.Block;
+		if !State.Block && !One.String {
+			Step(
+				&mut State,
+				&Scan {
+					Paren:One.Paren,
 
-		if !State.Block && !Scanned.String {
-			Import::Step(&mut State, Line);
+					Brace:One.Brace,
 
-			Step(&mut State, &Scanned);
+					Last:One.Last,
+
+					Block:One.Block,
+
+					String:One.String,
+				},
+			);
 		}
 
 		Out.push(Line);
 
-		if (State.Block || Comment::Line(Line))
-			|| State.InImport
-			|| Scanned.String
-		{
+		if State.Block || One.Comment || One.InImport || One.String {
 			continue;
 		}
 
@@ -68,7 +137,7 @@ pub fn Transform(Source:&str) -> String {
 			continue;
 		}
 
-		if Insert(&State, Scanned.Last, Lines[Index + 1], OpenBraceMaxDepth) {
+		if Insert(&State, One.Last, Lines[Index + 1], OpenBraceMaxDepth) {
 			Out.push("");
 		}
 	}
@@ -76,337 +145,253 @@ pub fn Transform(Source:&str) -> String {
 	Out.join("\n")
 }
 
-/// The string and comment state a line leaves open.
-#[derive(Debug, Clone, Copy, Default)]
-struct Mid {
-	/// Whether the line starts or ends inside a `/* */` comment.
-	Block:bool,
+/// The byte offset each line starts at.
+fn Starts(Lines:&[&str]) -> Vec<usize> {
+	let mut Starts = Vec::with_capacity(Lines.len());
 
-	/// Whether the line starts or ends inside a single-quoted string.
-	Single:bool,
+	let mut Offset = 0usize;
 
-	/// Whether the line starts or ends inside a double-quoted string.
-	Double:bool,
+	for Line in Lines {
+		Starts.push(Offset);
 
-	/// Whether the line starts or ends inside a template literal's text.
-	Template:bool,
+		Offset += Line.len() + 1;
+	}
+
+	Starts
 }
 
-/// Read one TypeScript line, reporting only the delimiters that are code.
-fn Read(Line:&str, Mid:Mid) -> (Scan, Mid) {
-	let Chars:Vec<char> = Line.chars().collect();
+/// The line a byte offset belongs to.
+fn Line_Of(Starts:&[usize], At:usize) -> usize {
+	match Starts.partition_point(|Each| *Each <= At) {
+		0 => 0,
 
-	let Length = Chars.len();
+		Index => Index - 1,
+	}
+}
 
-	let mut Scanned = Scan { Block:Mid.Block, ..Default::default() };
+/// Read every line's delimiters, string/comment spans and fences from OXC.
+fn Read(
+	Source:&str,
 
-	let mut Position = 0usize;
+	Lines:&[&str],
 
-	let mut InBlock = Mid.Block;
+	Starts:&[usize],
 
-	let mut InSingle = Mid.Single;
+	Parsed:&ParserReturn<'_>,
+) -> Vec<Info> {
+	let mut Info:Vec<Info> = vec![Info::default(); Lines.len()];
 
-	let mut InDouble = Mid.Double;
+	for Token in &Parsed.tokens {
+		let Start = Token.start() as usize;
 
-	let mut InTemplateText = Mid.Template;
+		let End = Token.end() as usize;
 
-	let mut InTemplateExpr = 0i64;
-
-	while Position < Length {
-		let Character = Chars[Position];
-
-		if InDouble {
-			if Character == '\\' {
-				Position += 2;
-
-				continue;
-			}
-
-			if Character == '"' {
-				InDouble = false;
-			}
-
-			Position += 1;
-
+		if End <= Start {
 			continue;
 		}
 
-		if InSingle {
-			if Character == '\\' {
-				Position += 2;
+		let Line = Line_Of(Starts, Start);
 
-				continue;
-			}
-
-			if Character == '\'' {
-				InSingle = false;
-			}
-
-			Position += 1;
-
+		if Line >= Info.len() {
 			continue;
 		}
 
-		if InTemplateText && InTemplateExpr == 0 {
-			if Character == '`' {
-				InTemplateText = false;
+		match Token.kind() {
+			Kind::LParen => Info[Line].Paren += 1,
 
-				Position += 1;
+			Kind::RParen => Info[Line].Paren -= 1,
 
-				continue;
-			}
+			Kind::LCurly => Info[Line].Brace += 1,
 
-			if Character == '$'
-				&& Position + 1 < Length
-				&& Chars[Position + 1] == '{'
-			{
-				InTemplateExpr = 1;
-
-				Position += 2;
-
-				continue;
-			}
-
-			Position += 1;
-
-			continue;
-		}
-
-		if InTemplateExpr > 0 {
-			if Character == '\\' {
-				Position += 2;
-
-				continue;
-			}
-
-			if Character == '"' {
-				InDouble = !InDouble;
-
-				Position += 1;
-
-				continue;
-			}
-
-			if Character == '\'' {
-				InSingle = !InSingle;
-
-				Position += 1;
-
-				continue;
-			}
-
-			if Character == '`' {
-				InTemplateText = true;
-
-				Position += 1;
-
-				continue;
-			}
-
-			if Character == '{' {
-				InTemplateExpr += 1;
-
-				Scanned.Brace += 1;
-
-				Scanned.Last = Some(Character);
-
-				Position += 1;
-
-				continue;
-			}
-
-			if Character == '}' {
-				InTemplateExpr -= 1;
-
-				if InTemplateExpr == 0 {
-					InTemplateText = true;
-
-					Position += 1;
-
-					continue;
-				}
-
-				Scanned.Brace -= 1;
-
-				Scanned.Last = Some(Character);
-
-				Position += 1;
-
-				continue;
-			}
-
-			match Character {
-				'(' => Scanned.Paren += 1,
-
-				')' => Scanned.Paren -= 1,
-
-				_ => {},
-			}
-
-			if !Character.is_whitespace() {
-				Scanned.Last = Some(Character);
-			}
-
-			Position += 1;
-
-			continue;
-		}
-
-		if InBlock {
-			if Character == '*'
-				&& Position + 1 < Length
-				&& Chars[Position + 1] == '/'
-			{
-				InBlock = false;
-
-				Position += 2;
-
-				continue;
-			}
-
-			Position += 1;
-
-			continue;
-		}
-
-		if Character == '`' {
-			InTemplateText = !InTemplateText;
-
-			Position += 1;
-
-			continue;
-		}
-
-		if Character == '"' {
-			InDouble = true;
-
-			Position += 1;
-
-			continue;
-		}
-
-		if Character == '\'' {
-			InSingle = true;
-
-			Position += 1;
-
-			continue;
-		}
-
-		if Character == '/' && Position + 1 < Length {
-			match Chars[Position + 1] {
-				'/' => break,
-
-				'*' => {
-					InBlock = true;
-
-					Position += 2;
-
-					continue;
-				},
-
-				_ => {},
-			}
-		}
-
-		match Character {
-			'(' => Scanned.Paren += 1,
-
-			')' => Scanned.Paren -= 1,
-
-			'{' => Scanned.Brace += 1,
-
-			'}' => Scanned.Brace -= 1,
+			Kind::RCurly => Info[Line].Brace -= 1,
 
 			_ => {},
 		}
 
-		if !Character.is_whitespace() {
-			Scanned.Last = Some(Character);
+		match Token.kind() {
+			Kind::Str
+			| Kind::NoSubstitutionTemplate
+			| Kind::TemplateHead
+			| Kind::TemplateMiddle
+			| Kind::TemplateTail => {},
+
+			_ => {
+				let Byte = Source.as_bytes()[End - 1];
+
+				Info[Line].Last = match Byte {
+					128.. => None,
+
+					_ => Some(Byte as char),
+				};
+			},
 		}
 
-		Position += 1;
-	}
+		let EndLine = Line_Of(Starts, End - 1);
 
-	Scanned.Block = InBlock;
+		for Each in Line..=EndLine {
+			if Each >= Info.len() {
+				break;
+			}
 
-	Scanned.String = InDouble || InSingle || InTemplateText;
+			let LineEnd = Starts[Each] + Lines[Each].len();
 
-	(
-		Scanned,
-		Mid {
-			Block:InBlock,
-			Double:InDouble,
-			Single:InSingle,
-			Template:InTemplateText,
-		},
-	)
-}
-
-/// The `import`/`export` fence: a `{ ... }` block is one statement.
-mod Import {
-	use crate::Blank::State;
-
-	/// Track whether `Line` is inside an `import`/`export` block.
-	pub fn Step(State:&mut State, Line:&str) {
-		if Open(Line) {
-			State.InImport = true;
-		}
-
-		if State.InImport {
-			State.Import += Count(Line, '{') - Count(Line, '}');
-
-			if State.Import <= 0 {
-				State.InImport = false;
-
-				State.Import = 0;
+			if Start <= LineEnd && End > LineEnd {
+				Info[Each].String = true;
 			}
 		}
 	}
 
-	/// Whether `Line` opens an `import`/`export` block.
-	fn Open(Line:&str) -> bool {
-		let Trimmed = Line.trim_start();
+	for Comment in &Parsed.program.comments {
+		let Start = Comment.span.start as usize;
 
-		let Rest = match Trimmed.strip_prefix("import") {
-			Some(Rest) => Rest,
+		let End = Comment.span.end as usize;
 
-			None => {
-				match Trimmed.strip_prefix("export") {
-					Some(Rest) => Rest,
-
-					None => return false,
-				}
-			},
-		};
-
-		let Rest = Rest.trim_start();
-
-		if Rest.starts_with('{') {
-			return true;
+		if End <= Start {
+			continue;
 		}
 
-		let Rest = match Rest.strip_prefix("type") {
-			Some(Rest) => Rest.trim_start(),
+		let StartLine = Line_Of(Starts, Start);
 
-			None => return false,
+		let EndLine = Line_Of(Starts, End - 1);
+
+		let Block = matches!(
+			Comment.kind,
+			CommentKind::SingleLineBlock | CommentKind::MultiLineBlock
+		);
+
+		for Each in StartLine..=EndLine {
+			if Each >= Info.len() {
+				break;
+			}
+
+			let LineStart = Starts[Each];
+
+			let LineEnd = LineStart + Lines[Each].len();
+
+			if Block && Start <= LineEnd && End > LineEnd {
+				Info[Each].Block = true;
+			}
+
+			if Block && Start < LineStart && End > LineStart {
+				Info[Each].Comment = true;
+			}
+		}
+	}
+
+	for (Index, Line) in Lines.iter().enumerate() {
+		let LineStart = Starts[Index];
+
+		let mut First:Option<usize> = None;
+
+		let mut Last:Option<usize> = None;
+
+		for (Offset, Character) in Line.char_indices() {
+			if Character.is_whitespace() {
+				continue;
+			}
+
+			let At = LineStart + Offset;
+
+			if First.is_none() {
+				First = Some(At);
+			}
+
+			Last = Some(At);
+		}
+
+		if let (Some(First), Some(Last)) = (First, Last) {
+			let Covered = |At:usize| {
+				Parsed.program.comments.iter().any(|Each| {
+					(Each.span.start as usize) <= At
+						&& At < (Each.span.end as usize)
+				})
+			};
+
+			if Covered(First) && Covered(Last) {
+				Info[Index].Comment = true;
+			}
+		}
+	}
+
+	for Statement in &Parsed.program.body {
+		let Span = match Statement {
+			Statement::ImportDeclaration(One) => One.span,
+
+			Statement::ExportNamedDeclaration(One) => One.span,
+
+			Statement::ExportFromDeclaration(One) => One.span,
+
+			_ => continue,
 		};
 
-		Rest.starts_with('{')
+		let Start = Span.start as usize;
+
+		let End = Span.end as usize;
+
+		if End <= Start {
+			continue;
+		}
+
+		let Text = Source.get(Start..End).unwrap_or("");
+
+		if !Text.contains('{') {
+			continue;
+		}
+
+		let StartLine = Line_Of(Starts, Start);
+
+		let EndLine = Line_Of(Starts, End - 1);
+
+		for Each in StartLine..EndLine {
+			if Each >= Info.len() {
+				break;
+			}
+
+			Info[Each].InImport = true;
+		}
 	}
 
-	/// How many times `Character` occurs in `Line`.
-	fn Count(Line:&str, Character:char) -> i64 {
-		Line.matches(Character).count() as i64
-	}
+	Info
 }
 
-/// The comment fence: a comment line is not a statement.
-mod Comment {
-	/// Whether `Line` is a comment or a comment continuation.
-	pub fn Line(Line:&str) -> bool {
-		let Trimmed = Line.trim_start();
+#[cfg(test)]
+mod Tests {
+	use super::*;
 
-		Trimmed.starts_with("//") || Trimmed.starts_with('*')
+	/// A top-level statement ending in `;` earns a blank line before the next.
+	#[test]
+	fn separates_statements() {
+		assert_eq!(
+			Transform("const A = 1;\nconst B = 2;\n"),
+			"const A = 1;\n\nconst B = 2;\n"
+		);
+	}
+
+	/// A multiline `import { ... }` block is one statement: only the closing
+	/// line earns a blank line.
+	#[test]
+	fn fences_import_block() {
+		let Source = "import {\n\tA,\n\tB\n} from \"./x\";\nconst C = 1;\n";
+
+		assert_eq!(
+			Transform(Source),
+			"import {\n\tA,\n\tB\n} from \"./x\";\n\nconst C = 1;\n"
+		);
+	}
+
+	/// A comment line is not a statement and earns no blank line.
+	#[test]
+	fn skips_comment_line() {
+		let Source = "// note\nconst A = 1;\n";
+
+		assert_eq!(Transform(Source), Source);
+	}
+
+	/// A delimiter inside a string literal does not move the brace depth.
+	#[test]
+	fn ignores_string_delimiters() {
+		let Source = "const A = \"}\";\nconst B = 2;\n";
+
+		assert_eq!(Transform(Source), "const A = \"}\";\n\nconst B = 2;\n");
 	}
 }

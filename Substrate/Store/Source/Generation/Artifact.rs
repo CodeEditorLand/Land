@@ -2,19 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `Kind`: one artifact kind supplies `Plan(Input) -> Plan`,
-//!   `Model(Plan) -> Model` (the typed model text or inventory),
-//!   `Render(Plan, Model, Current) -> Text`, `Verify(Plan, Text) -> ()`,
-//!   `Target(Plan) -> Path` and `Producer() -> &str`.
-//! - `Machine<K>`: the explicit generation lifecycle
-//!   `Discovered -> Planned -> Derived -> Rendered -> Validated -> Compared ->
-//!   Written | Unchanged -> Verified`, with `Failed` from every working state.
+//! - `Kind`: one artifact kind supplies `Plan(Input) -> Plan`, `Model(Plan) ->
+//!   Model` (the typed model text or inventory), `Render(Plan, Model, Current)
+//!   -> Text`, `Verify(Plan, Text) -> ()`, `Target(Plan) -> Path` and
+//!   `Producer() -> &str`.
+//! - `Machine<K>`: the explicit generation lifecycle `Discovered -> Planned ->
+//!   Derived -> Rendered -> Validated -> Compared -> Written | Unchanged ->
+//!   Verified`, with `Failed` from every working state.
 //! - `Plan`, `Model`, `Render`, `Verify` and `Commit`: each advances the
 //!   authored `Generation` rows through `Machine::Advance::Fn` and delegates
 //!   the artifact work to `Kind`; a transition out of order is refused by the
 //!   machine row lookup.
-//! - `Commit(DryRun) -> Effect::Enum`: returns `Write { Path, Bytes, Producer }`
-//!   for a changed non-dry run, and `Record { Receipt, Produced_By }` for an
+//! - `Commit(DryRun) -> Effect::Enum`: returns `Write { Path, Bytes, Producer
+//!   }` for a changed non-dry run, and `Record { Receipt, Produced_By }` for an
 //!   unchanged or dry run; it MUST NOT write (mechanism: pure return value).
 //! - `MUST` keep the artifact kind generic over its input and plan types and
 //!   delegate rendering to `Kind` (`TSrc`, Rust or JSON renderers) (mechanism:
@@ -24,16 +24,17 @@
 //!
 //! ## Limits
 //!
-//! - Does not interpret the returned effect; the caller's interpreter owns
-//!   `Hosted::File`, `Eliminate::Emit` and the receipt store.
+//! - Does not interpret the returned effect; `Effect::Apply::Fn` owns the
+//!   interpretation and the receipt store, and the caller's stage owns
+//!   `Hosted::File` and `Eliminate::Emit`.
 //! - Does not choose the artifact kind's provenance banner; `Producer` travels
 //!   with the `Write` effect.
 //! - Does not compare byte-for-byte on a dry run; `Changed` is the comparison
 //!   result and `Unchanged` is the no-write state.
 //!
 //! Because: Plan, Model, Render, Verify, Diff and Commit are one explicit
-//! machine over authored rows, so a new artifact kind is a `Kind` implementation
-//! and never a second write decision.
+//! machine over authored rows, so a new artifact kind is a `Kind`
+//! implementation and never a second write decision.
 
 use super::Effect;
 
@@ -66,8 +67,11 @@ pub trait Kind {
 	/// Returns the renderer's refusal.
 	fn Render(
 		&self,
+
 		Plan:&Self::Plan,
+
 		Model:&str,
+
 		Current:&str,
 	) -> Result<String, String>;
 
@@ -244,35 +248,39 @@ impl<K:Kind> Machine<K> {
 			false => "Skip",
 		})?;
 
-		let Effect = match Write {
-			true => Effect::Enum::Write {
-				Path:self.Kind.Target(Plan),
+		let Intent = match Write {
+			true => {
+				Effect::Enum::Write {
+					Path:self.Kind.Target(Plan),
 
-				Bytes:self.Rendered.clone().into_bytes(),
+					Bytes:self.Rendered.clone().into_bytes(),
 
-				Producer:self.Kind.Producer().to_string(),
+					Producer:self.Kind.Producer().to_string(),
+				}
 			},
 
-			false => Effect::Enum::Record {
-				Receipt:format!(
-					"{}:{}",
-					self.Kind.Target(Plan),
-					match self.Changed {
-						true => "dry-run",
+			false => {
+				Effect::Enum::Record {
+					Receipt:format!(
+						"{}:{}",
+						self.Kind.Target(Plan),
+						match self.Changed {
+							true => "dry-run",
 
-						false => "unchanged",
-					}
-				),
+							false => "unchanged",
+						}
+					),
 
-				Produced_By:self.Kind.Producer().to_string(),
+					Produced_By:self.Kind.Producer().to_string(),
+				}
 			},
 		};
 
-		Effect.Validate()?;
+		Intent.Validate()?;
 
 		self.State = Next;
 
-		Ok(Effect)
+		Ok(Intent)
 	}
 
 	/// Verify after a commit and enter `Verified`.
@@ -302,11 +310,6 @@ impl<K:Kind> Machine<K> {
 
 	/// Advance from an explicit state by one event.
 	fn Advance_From(&self, From:&str, Event:&str) -> Result<String, String> {
-		crate::Machine::Advance::Fn(
-			&self.Rows,
-			"Generation",
-			From,
-			Event,
-		)
+		crate::Machine::Advance::Fn(&self.Rows, "Generation", From, Event)
 	}
 }

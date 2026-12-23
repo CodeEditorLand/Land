@@ -48,13 +48,7 @@ pub struct Container {
 
 /// Whether the path is a script this pass reads.
 pub fn Is_Script(Path:&Path) -> bool {
-	match Path.extension().and_then(|Each| Each.to_str()) {
-		Some("ts" | "tsx" | "mts" | "cts" | "js" | "jsx" | "mjs" | "cjs") => {
-			true
-		},
-
-		_ => false,
-	}
+	Syntactic::TypeScript::SourceType::Fn(Path).is_some()
 }
 
 /// Sort the keys of one script source.
@@ -67,7 +61,7 @@ pub fn Transform_TypeScript(Source:&str, Path:&Path) -> String {
 
 	let Allocator = oxc_allocator::Allocator::default();
 
-	let Parsed = oxc_parser::Parser::new(&Allocator, Source, Language).parse();
+	let Parsed = Syntactic::TypeScript::Parse::Fn(&Allocator, Source, Language);
 
 	match Parsed.diagnostics.is_empty() {
 		true => {},
@@ -373,17 +367,7 @@ fn Rewrite_Container(
 
 /// The source type a path's extension names, or `None` for a non-script.
 fn Language(Path:&Path) -> Option<oxc_span::SourceType> {
-	match Path.extension().and_then(|Each| Each.to_str()) {
-		Some("ts" | "mts" | "cts") => Some(oxc_span::SourceType::ts()),
-
-		Some("tsx") => Some(oxc_span::SourceType::tsx()),
-
-		Some("js" | "mjs" | "cjs") => Some(oxc_span::SourceType::unambiguous()),
-
-		Some("jsx") => Some(oxc_span::SourceType::jsx()),
-
-		_ => None,
-	}
+	Syntactic::TypeScript::SourceType::Fn(Path)
 }
 
 #[cfg(test)]

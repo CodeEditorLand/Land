@@ -17,16 +17,22 @@
 //!   (mechanism: `Hosted::File::Write_Changed`).
 //! - `MUST` stamp provenance automatically so no emitter passes its own banner
 //!   (mechanism: `Stamp`, `Hosted::Provenance`).
+//! - `MUST` type-check a `.ts` result through the shared
+//!   `Syntactic::TypeScript::Validate::Gate` at `At` before stamping and
+//!   writing, so a TypeScript generator cannot skip the tsrs gate (mechanism:
+//!   `Transform` and `Gate`).
 //! - Refuses a parse failure as `Error::Enum::Parse`/`Script` and a write
-//!   failure as `Error::Enum::Write` (mechanism: `Result`).
+//!   failure as `Error::Enum::Write`, and a tsrs type error as
+//!   `Error::Enum::Script` (mechanism: `Result`).
 //!
 //! ## Limits
 //!
 //! - Does not render text, choose a path or print a report; the emitter owns
 //!   those.
 //! - Does not wrap Markdown prose; `Hosted::Markdown::Format` owns the rules.
-//! - Does not validate the script type-check unless
-//!   `Form_Checked`/`Write_Checked` is used.
+//! - Does not validate non-TypeScript script type-check; every `.ts` result is
+//!   type-checked by the shared tsrs gate, and `Form_Checked`/`Write_Checked`
+//!   add the inliner error-count guard.
 //! - Does not stamp a file type that has no comment syntax (JSON, TOML).
 //! - Uses the default `Options`; the CLI owns custom `MaxSize`/`InlineComments`
 //!   through `Source::Fn` directly.
@@ -136,12 +142,20 @@ fn Transform(
 		},
 	};
 
-	Ok(Stamp(
-		At,
-		Done.unwrap_or_else(|| Text.to_string()),
-		Producer,
-		Language.is_some(),
-	))
+	let Formed = Done.unwrap_or_else(|| Text.to_string());
+
+	if At.extension().and_then(|Each| Each.to_str()) == Some("ts") {
+		Syntactic::TypeScript::Validate::Gate("Eliminate::Emit", &Formed, At)
+			.map_err(|Why| {
+			crate::Error::Enum::Script {
+				Path:At.display().to_string(),
+
+				Source:Why,
+			}
+		})?;
+	}
+
+	Ok(Stamp(At, Formed, Producer, Language.is_some()))
 }
 
 /// Prepend the provenance banner for the file kind.
@@ -266,8 +280,13 @@ mod Tests {
 		let _ = std::fs::remove_file(&At);
 
 		assert!(
-			Write(&At, "function f() { const X = 5; g(X); }\n", "Test")
-				.expect("emit")
+			Write(
+				&At,
+				"declare function g(X: unknown): void;\n\
+				 function f() { const X = 5; g(X); }\n",
+				"Test"
+			)
+			.expect("emit")
 		);
 
 		let Written = std::fs::read_to_string(&At).expect("read");
@@ -316,7 +335,8 @@ mod Tests {
 		assert!(
 			Write_Checked(
 				&At,
-				"function f() { const X = f(); g(X); }\n",
+				"declare function g(X: unknown): void;\n\
+				 function f() { const X = f(); g(X); }\n",
 				Validate,
 				"Test"
 			)
@@ -330,6 +350,29 @@ mod Tests {
 		assert!(!Written.contains("g(f())"));
 
 		let _ = std::fs::remove_file(&At);
+	}
+
+	/// A TypeScript type error is refused by the shared tsrs gate and the file
+	/// is not created.
+	#[test]
+	fn TypeErrorRefusedAndNotWritten() {
+		let At = Scratch("TypeError.ts");
+
+		let _ = std::fs::remove_file(&At);
+
+		let Error = Write(
+			&At,
+			"export const Value: number = \"not a number\";\n",
+			"Test",
+		)
+		.expect_err("a type error must be refused");
+
+		assert!(
+			Error.to_string().contains("TS2322"),
+			"the refusal carries the tsrs diagnostic: {Error}"
+		);
+
+		assert!(!At.exists(), "a refused emit must not create the file");
 	}
 
 	/// A Markdown file is table-formatted, stamped and stable on re-emit.

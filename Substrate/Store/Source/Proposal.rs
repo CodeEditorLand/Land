@@ -64,6 +64,7 @@ Family! {
 		{
 			return Err(format!(
 				"proposal row `{}` fields do not match its text",
+
 				Each.ID
 			));
 		}
@@ -71,6 +72,7 @@ Family! {
 		if !Statuses.contains(&Each.Status.as_str()) {
 			return Err(format!(
 				"proposal `{}` has unknown status `{}`",
+
 				Each.ID, Each.Status
 			));
 		}

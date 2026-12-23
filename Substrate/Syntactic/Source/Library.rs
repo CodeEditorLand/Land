@@ -4,13 +4,18 @@
 //!
 //! - `Summary::Fn(<Path>)` MUST parse TypeScript with OXC and Rust with syn and
 //!   return declarations/imports in one shape.
+//! - `TypeScript::SourceType` MUST be the one extension-to-`SourceType`
+//!   mapping, and `TypeScript::Parse` the one OXC parse and diagnostic boundary
+//!   every Element calls.
 //! - An unknown extension MUST be refused, never guessed.
 //! - A file that does not parse or is missing MUST be reported, never treated
 //!   as empty source.
 //!
 //! ## Limits
 //!
-//! - Reads source only; no type checking, no execution, no project graph.
+//! - `Summary::Fn` reads source only; no type checking, no execution, no
+//!   project graph. `TypeScript::Validate` is the one shared tsrs type-check
+//!   gate for generated TypeScript.
 //! - Two parsers, one summary; each Element depends on this crate rather than
 //!   rolling its own scan.
 

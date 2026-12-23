@@ -16,7 +16,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
 >   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
 >   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 186 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
 >   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
@@ -199,7 +199,7 @@ Wind/Source/Effect/<Service>/
 > installs behind a `RegisteredChannels` guard; `Bridge/Services.d.ts` declares
 > the full `__CEL_SERVICES__` bag with `GetServices` aliases; the output
 > registry, tree drag/drop controller, `Workbench/Boot.ts` lifecycle and bundled
-> `RouteShell` variants are wired in. `SkyBridge` carries 162 `sky://` channels.
+> `RouteShell` variants are wired in. `SkyBridge` carries 186 `sky://` channels.
 
 ### Service Catalog 🧩
 

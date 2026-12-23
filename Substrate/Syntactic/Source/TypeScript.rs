@@ -5,15 +5,22 @@
 //! - OXC MUST parse one file into declarations and import specifiers; the
 //!   `.tsx` second attempt MUST be explicit in code.
 //! - A file with parse errors MUST be refused; no silent reinterpretation.
-//! - Declares the TSrc children `Model` (the typed value/source inventory)
-//!   and `Machine` (the Read -> Compose -> Validate -> Render -> Diff ->
-//!   Commit state machine over OXC); `Fn` below remains the summary reader.
+//! - `SourceType` MUST be the one extension-to-`oxc_span::SourceType` mapping
+//!   every Element calls; `Parse` MUST be the one OXC `Parser::new` boundary
+//!   and `Parse::Diagnostics` the one diagnostic-to-string projection.
+//! - Declares the TSrc children `Model` (the typed value/source inventory and
+//!   the whole-module `Module`/`Section`/`Patch` shape) and `Machine` (the Read
+//!   -> Compose -> Validate -> Render -> Diff -> Commit state machine over OXC
+//!   plus the `Module`/`Declare` renderers), and `Validate` (the shared
+//!   in-process tsrs type-check gate with the structured diagnostic sink,
+//!   in-memory overlay and count validator); `Fn` below remains the summary
+//!   reader.
 //!
 //! ## Limits
 //!
 //! - One parser shared by every Element; no hand scan.
-//! - `Fn` returns the summary shape; `Model`/`Machine` are the generation
-//!   shape over the same OXC parser.
+//! - `Fn` returns the summary shape; `Model`/`Machine` are the generation shape
+//!   over the same OXC parser.
 
 /// The typed TypeScript source model.
 pub mod Model;
@@ -21,12 +28,106 @@ pub mod Model;
 /// The TSrc source state machine over OXC.
 pub mod Machine;
 
+/// The tsrs type-check gate for generated TypeScript.
+pub mod Validate;
+
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{Declaration, Statement};
-use oxc_parser::Parser;
-use oxc_span::SourceType;
+use oxc_span::SourceType as OxcSourceType;
 
 use crate::{Fault, Summary};
+
+/// The one extension-to-`SourceType` mapping every Element calls.
+pub mod SourceType {
+	use oxc_span::SourceType as OxcSourceType;
+
+	/// The source type a path's extension names, or `None` for a non-script.
+	pub fn Fn(Path:&std::path::Path) -> Option<OxcSourceType> {
+		From_Extension(
+			Path.extension().and_then(|Each| Each.to_str()).unwrap_or(""),
+		)
+	}
+
+	/// The source type an extension (without its dot) names, or `None`.
+	///
+	/// `ts`, `mts` and `cts` all map to `ts()` (the parser's TypeScript
+	/// language, unambiguous module kind); `mjs`/`cjs` keep their explicit
+	/// module kind, `jsx`/`tsx` enable JSX, and `js` is unambiguous.
+	pub fn From_Extension(Extension:&str) -> Option<OxcSourceType> {
+		match Extension {
+			"ts" | "mts" | "cts" => Some(OxcSourceType::ts()),
+
+			"tsx" => Some(OxcSourceType::tsx()),
+
+			"mjs" => Some(OxcSourceType::mjs()),
+
+			"cjs" => Some(OxcSourceType::cjs()),
+
+			"js" => Some(OxcSourceType::unambiguous()),
+
+			"jsx" => Some(OxcSourceType::jsx()),
+
+			_ => None,
+		}
+	}
+}
+
+/// The one OXC parse entry every Element calls.
+pub mod Parse {
+	use oxc_allocator::Allocator;
+	use oxc_parser::{Parser, ParserReturn};
+	use oxc_span::SourceType as OxcSourceType;
+
+	/// Parse one source text with the given source type.
+	pub fn Fn<'a>(
+		Allocator:&'a Allocator,
+
+		Text:&'a str,
+
+		Kind:OxcSourceType,
+	) -> ParserReturn<'a> {
+		Parser::new(Allocator, Text, Kind).parse()
+	}
+
+	/// Parse one source text with the lexed token stream collected.
+	///
+	/// The blank-line pass reads delimiters, string/template spans and comments
+	/// from the token stream and program, so it asks for the same parser with
+	/// tokens enabled instead of carrying a hand scanner.
+	pub fn Tokens<'a>(
+		Allocator:&'a Allocator,
+
+		Text:&'a str,
+
+		Kind:OxcSourceType,
+	) -> ParserReturn<'a> {
+		Parser::new(Allocator, Text, Kind)
+			.with_config(oxc_parser::config::TokensParserConfig)
+			.parse()
+	}
+
+	/// Parse one source text with the source type its file path names.
+	///
+	/// An unknown extension keeps the historical Rest/Maintain fallback:
+	/// unambiguous JavaScript.
+	pub fn File<'a>(
+		Allocator:&'a Allocator,
+
+		Text:&'a str,
+
+		FilePath:&str,
+	) -> ParserReturn<'a> {
+		let Kind = super::SourceType::Fn(std::path::Path::new(FilePath))
+			.unwrap_or_else(OxcSourceType::unambiguous);
+
+		Fn(Allocator, Text, Kind)
+	}
+
+	/// The diagnostics of one parse, one message per diagnostic.
+	pub fn Diagnostics(Return:&ParserReturn<'_>) -> Vec<String> {
+		Return.diagnostics.iter().map(|Each| Each.to_string()).collect()
+	}
+}
 
 /// Parse one TypeScript or JavaScript file.
 pub fn Fn(Text:&str) -> Result<Summary::Type, Fault> {
@@ -36,15 +137,14 @@ pub fn Fn(Text:&str) -> Result<Summary::Type, Fault> {
 	let Parsed = {
 		let Allocator = Allocator::default();
 
-		let First = Parser::new(&Allocator, Text, SourceType::ts()).parse();
+		let First = Parse::Fn(&Allocator, Text, OxcSourceType::ts());
 
 		if !First.diagnostics.has_errors() {
 			Collect(&First.program.body, Text)
 		} else {
 			let Allocator = Allocator::default();
 
-			let Second =
-				Parser::new(&Allocator, Text, SourceType::tsx()).parse();
+			let Second = Parse::Fn(&Allocator, Text, OxcSourceType::tsx());
 
 			if Second.diagnostics.has_errors() {
 				return Err(Fault::Parse(format!(
