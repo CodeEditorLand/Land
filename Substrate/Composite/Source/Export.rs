@@ -62,14 +62,23 @@ impl Export {
 	/// Build one export declaration.
 	pub fn New(
 		ID:&str,
+
 		Owner:&str,
+
 		Kind:&str,
+
 		Schema:&str,
+
 		Version:&str,
+
 		Inputs:&[&str],
+
 		Outputs:&[&str],
+
 		Requires:&[&str],
+
 		Provides:&[&str],
+
 		Source:&str,
 	) -> Self {
 		Self {
