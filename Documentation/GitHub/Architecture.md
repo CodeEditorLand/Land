@@ -582,7 +582,7 @@ The committed Phase 1a derived parity manifest
 `Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684 distinct
 keys) is rendered by `Maintain Codegen Reverse` from the policy's authored
 tables plus Rest proxies/schemas and a sender scan; `Generated/ReversePolicy.ts`
-holds the generated `RouteFacts` output alongside `RouteKeyGroups` (417),
+holds the generated `RouteFacts` output alongside `RouteKeyGroups` (407),
 `RouteBindings` (207) and `RouteKindOverrides` (49); `ReverseRoutes.test.ts`
 checks parity with the live tables and `ReverseAudit.test.ts` reads the shared
 policy. The Sky notebook kernel/execution bridge and workbench cell-edit
