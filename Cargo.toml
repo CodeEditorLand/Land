@@ -52,6 +52,7 @@ members = [
 	"Element/Cache",
 	"Element/Common",
 	"Element/Echo",
+	"Element/Exchange",
 	"Element/Grove",
 	"Element/Maintain",
 	"Element/Maintain/Grammar",
@@ -111,6 +112,7 @@ Echo = { path = "Element/Echo" }
 Emit = { path = "Element/Water/Emit" }
 Environment = { path = "Element/Water/Environment" }
 Events = { path = "Element/Water/Events" }
+Exchange = { path = "Element/Exchange" }
 Flow = { path = "Element/Water/Flow" }
 Grammar = { path = "Element/Maintain/Grammar" }
 Grove = { package = "Grove", path = "Element/Grove" }

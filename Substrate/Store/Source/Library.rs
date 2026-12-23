@@ -84,6 +84,8 @@ pub mod Procedure;
 
 pub mod Host;
 
+pub mod Export;
+
 pub mod Hook;
 
 pub mod Schedule;

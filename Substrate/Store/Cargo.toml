@@ -39,6 +39,7 @@ Query = ["dep:salsa"]
 
 [dependencies]
 # --- Workspace crates ---
+Composite = { workspace = true }
 Compositional = { workspace = true }
 Console = { workspace = true, optional = true }
 Hosted = { workspace = true }
@@ -135,6 +136,10 @@ path = "Test/Event.rs"
 [[test]]
 name = "Export"
 path = "Test/Export.rs"
+
+[[test]]
+name = "ExportFamily"
+path = "Test/ExportFamily.rs"
 
 [[test]]
 name = "Fanout"

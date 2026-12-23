@@ -405,6 +405,10 @@ pub const Probe:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Host_Contract:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Host_Contract");
 
+/// One Element-agnostic export declaration.
+pub const Export:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Export");
+
 /// One host provider: one host's bindings of a host contract's ports.
 pub const Host_Provider:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Host_Provider");
