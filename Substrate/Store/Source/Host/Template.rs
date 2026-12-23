@@ -14,6 +14,10 @@
 //!   `Binding_For` resolves one port.
 //! - `HostSubstitution` swaps hosts reversibly with a rollback row; a malformed
 //!   binding or mismatched digest is refused.
+//! - The Tauri template's `Invoke` binding names the bridge-installed host seam
+//!   (`globalThis.__LAND_HOST__?.Invoke`); the route's bridge provides either
+//!   Tauri IPC or `Vine.RendererService`, so Rest's boot/IPC programs never
+//!   hardcode `__TAURI_INTERNALS__`.
 
 Family! {
 
@@ -274,8 +278,8 @@ pub fn Provider_For(
 	Out
 }
 
-/// The stored templates: the active Tauri IPC template and a Mock overload of
-/// the same ports.
+/// The stored templates: the active Tauri IPC template (whose `Invoke` port is
+/// the bridge-installed host seam) and a Mock overload of the same ports.
 fn Defaults_Decl() -> Vec<Type> {
 	let Ports = vec![
 		String::from("Invoke"),
@@ -295,9 +299,7 @@ fn Defaults_Decl() -> Vec<Type> {
 		let mut Each = Type {
 			Bindings:vec![
 				String::from(
-					"Invoke=globalThis.__TAURI_INTERNALS__?.invoke ?? \
-					 globalThis.__TAURI__?.core?.invoke ?? \
-					 globalThis.__TAURI__?.invoke",
+					"Invoke=globalThis.__LAND_HOST__?.Invoke",
 				),
 				String::from("OpenWindow=globalThis.__TAURI__?.webviewWindow"),
 				String::from("ReadFile=globalThis.__TAURI__?.fs?.readTextFile"),

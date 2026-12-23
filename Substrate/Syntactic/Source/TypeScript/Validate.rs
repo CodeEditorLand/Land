@@ -57,7 +57,7 @@ use std::{
 	time::{Duration, Instant},
 };
 
-use tsrs_ast::Diagnostic as Tsrs_Diagnostic;
+use tsrs_ast::Diagnostic as Compiler_Diagnostic;
 use tsrs_core::P;
 use tsrs_diagnostics::Category;
 use tsrs_execute::{
@@ -68,7 +68,7 @@ use tsrs_vfs::{FS, FileInfo, FileMode, bundled, osvfs, wrapvfs};
 
 /// Serializes compiler runs: tsrs keeps process-wide state (fast mode, checker
 /// history), so two generated-file checks must not overlap in one process.
-static TSRS_LOCK:Mutex<()> = Mutex::new(());
+static COMPILER_LOCK:Mutex<()> = Mutex::new(());
 
 /// One diagnostic reported by `tsrs`.
 #[derive(Debug, Clone)]
@@ -122,7 +122,7 @@ struct Capture {
 	Diagnostics:Arc<Mutex<Vec<Diagnostic>>>,
 
 	/// The structured sink handed to the compiler.
-	Sink:Box<dyn Fn(P<Tsrs_Diagnostic>) + Sync>,
+	Sink:Box<dyn Fn(P<Compiler_Diagnostic>) + Sync>,
 
 	/// The virtual filesystem the compiler reads through.
 	FS:Arc<dyn FS>,
@@ -156,7 +156,7 @@ impl Capture {
 
 			Library:bundled::default_lib_path(),
 
-			Sink:Box::new(move |Each:P<Tsrs_Diagnostic>| {
+			Sink:Box::new(move |Each:P<Compiler_Diagnostic>| {
 				match Collected.lock() {
 					Ok(mut List) => List.push(Convert(&Each)),
 
@@ -216,13 +216,13 @@ impl System for Capture {
 
 	fn since_start(&self) -> Duration { self.Start.elapsed() }
 
-	fn diagnostic_sink(&self) -> Option<&(dyn Fn(P<Tsrs_Diagnostic>) + Sync)> {
+	fn diagnostic_sink(&self) -> Option<&(dyn Fn(P<Compiler_Diagnostic>) + Sync)> {
 		Some(&*self.Sink)
 	}
 }
 
 /// Turn one structured compiler diagnostic into a report row.
-fn Convert(Each:&Tsrs_Diagnostic) -> Diagnostic {
+fn Convert(Each:&Compiler_Diagnostic) -> Diagnostic {
 	let Severity = match Each.category() {
 		Category::Error => "error",
 
@@ -518,7 +518,7 @@ fn Current() -> Result<String, String> {
 
 /// Run the compiler once over `Arguments` and collect its report.
 fn Execute(Arguments:Vec<String>, Cwd:String, FS:Arc<dyn FS>) -> Report {
-	let _Guard = TSRS_LOCK.lock().unwrap_or_else(|Each| Each.into_inner());
+	let _Guard = COMPILER_LOCK.lock().unwrap_or_else(|Each| Each.into_inner());
 
 	let Sys:&'static Capture = Box::leak(Box::new(Capture::New(Cwd, FS)));
 

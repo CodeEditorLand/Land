@@ -82,11 +82,7 @@ fn Binding_For_Resolves_One_Port() {
 
 	assert_eq!(
 		Host::Template::Binding_For(&Tauri, "Invoke"),
-		Some(
-			"globalThis.__TAURI_INTERNALS__?.invoke ?? \
-			 globalThis.__TAURI__?.core?.invoke ?? \
-			 globalThis.__TAURI__?.invoke"
-		)
+		Some("globalThis.__LAND_HOST__?.Invoke")
 	);
 
 	assert_eq!(Host::Template::Binding_For(&Tauri, "Missing"), None);

@@ -34,12 +34,6 @@
 //!   `InlineCode`, `Indent`, `Comment`).
 //! - `Rust` owns structured Rust emitter nodes (leaves `Indent`, `Quote`,
 //!   `Field`, `Struct`, `Value`, `ConstTable`, `Block`, `Fn`, `Doc`, `Blank`).
-//! - `TS` owns structured TypeScript emitter nodes (leaves `Indent`,
-//!   `Interface`, `Field`, `TypeAlias`, `Method`, `Function`, `Declare`,
-//!   `Const`, `Object`, `Call`, `Block`, `Document`, expressions and
-//!   statements).
-//! - `Template` owns parameterised asset substitution (leaves `Apply`, `Items`,
-//!   `Lines`).
 //! - `Text` owns text composition and source splicing (`Builder` and leaves
 //!   `Join`, `Splice`, `ReplaceCaseInsensitive`).
 //! - `URL` owns canonical URL and query-string assembly (leaves `Build`,
@@ -116,10 +110,6 @@ pub mod Provenance;
 
 /// Structured Rust emitter nodes (struct, field, const table, block).
 pub mod Rust;
-
-pub mod TS;
-
-pub mod Template;
 
 pub mod Text;
 

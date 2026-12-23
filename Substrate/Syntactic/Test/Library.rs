@@ -181,12 +181,12 @@ fn the_source_type_mapper_covers_every_script_extension() {
 
 	assert!(
 		SourceType::Fn(Path::new("A.mts"))
-			.is_some_and(|Each| Each.is_typescript())
+			.is_some_and(|Each| Each.is_typescript() && Each.is_module())
 	);
 
 	assert!(
 		SourceType::Fn(Path::new("A.cts"))
-			.is_some_and(|Each| Each.is_typescript())
+			.is_some_and(|Each| Each.is_typescript() && Each.is_commonjs())
 	);
 
 	assert!(SourceType::Fn(Path::new("A.zzz")).is_none());

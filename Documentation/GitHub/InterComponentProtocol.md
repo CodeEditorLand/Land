@@ -16,7 +16,7 @@
 > - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
 >   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
 >   locally).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 186 `sky://`
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 184 `sky://`
 >   channels (excluded from CI for now).
 > - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
 >   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
@@ -186,7 +186,7 @@ preserved id, then URI + line
 
 - column (or function/data identity); and notebook cell status-bar `cacheId`s
   are released through `ExtHostNotebook$releaseNotebookCellStatusBarItems`. The
-  `sky://` catalog holds 186 wires, including the four
+  `sky://` catalog holds 184 wires, including the four
   `sky://notebook/kernel-registered|updated|removed|affinity` channels and Sky's
   `INotebookKernelService` registration plus
   `ExtHostNotebookKernels$executeCells`/`$cancelCells` execution bridge;
@@ -568,9 +568,22 @@ four RPCs:
 > with a live caller are `Initialization::CancelOperation` (the
 > `cancel_operation` RPC) and `Terminal::ResizeTerminal` (reached from the
 > `terminal.resize` notification through `GenericNotification::TerminalResize`).
-> Because `SkyChannels.ts` derives `EmittedFrom` syntactically, its provenance
-> still lists the legacy files; `sky://task/execute` and `sky://task/terminate`
-> have no live emitter.
+> The legacy modules carry `//! ## Legacy`, and the `Derive::SkyChannel`
+> extractor skips them, so `SkyChannels.ts` `EmittedFrom` no longer lists
+> them; the extractor also records live helper callers
+> (`...::<Module>::Fn`) and VSCodeAPI tile `EVENT` wires. The dead
+> `sky://task/execute` and `sky://task/terminate` channels were removed from
+> the `SkyEvent` table, the Sky listeners and the generated catalog; every
+> remaining catalog row has a live emitter.
+>
+> Host-compatibility stubs that remain intentional Tauri-host divergence
+> (`UserDataProfiles` profiles are process-local and not persisted, `MCP`
+> servers are process-local, `V8InspectProfiling` returns empty profile data,
+> `ProcessTunnel`/`RemoteTunnel` open no tunnel, `LanguagePacks` are empty,
+> and `ExtensionTipsService`/`UserDataSync`/`UtilityProcessWorker`/`Playwright`/
+> `BrowserViewGroup`/`SharedWebContentExtractor`/`LanguageDetection`/
+> `KeyboardLayout`/`Policy` answer empty/ack) are documented in their module
+> headers and in the VSCode-API coverage matrix; they are not parity claims.
 
 ### Service: RendererService 🌐
 

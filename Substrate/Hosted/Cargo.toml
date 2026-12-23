@@ -53,13 +53,5 @@ name = "Markdown"
 path = "Test/Markdown.rs"
 
 [[test]]
-name = "TS"
-path = "Test/TS.rs"
-
-[[test]]
-name = "Template"
-path = "Test/Template.rs"
-
-[[test]]
 name = "Walk"
 path = "Test/Walk.rs"

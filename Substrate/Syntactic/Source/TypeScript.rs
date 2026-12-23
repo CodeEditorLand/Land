@@ -50,12 +50,17 @@ pub mod SourceType {
 
 	/// The source type an extension (without its dot) names, or `None`.
 	///
-	/// `ts`, `mts` and `cts` all map to `ts()` (the parser's TypeScript
-	/// language, unambiguous module kind); `mjs`/`cjs` keep their explicit
-	/// module kind, `jsx`/`tsx` enable JSX, and `js` is unambiguous.
+	/// `ts` is unambiguous TypeScript; `mts` is module TypeScript and `cts`
+	/// is CommonJS TypeScript (so a `.cts` fragment keeps top-level `return`
+	/// semantics); `mjs`/`cjs` keep their explicit module kind, `jsx`/`tsx`
+	/// enable JSX, and `js` is unambiguous.
 	pub fn From_Extension(Extension:&str) -> Option<OxcSourceType> {
 		match Extension {
-			"ts" | "mts" | "cts" => Some(OxcSourceType::ts()),
+			"ts" => Some(OxcSourceType::ts()),
+
+			"mts" => Some(OxcSourceType::ts().with_module(true)),
+
+			"cts" => Some(OxcSourceType::ts().with_commonjs(true)),
 
 			"tsx" => Some(OxcSourceType::tsx()),
 

@@ -32,12 +32,12 @@
 //!   every rendered module is parsed and emitted by OXC (mechanism: `Build`,
 //!   `Build_Type`, `Value_Text`, `Type_Text` and `Module`).
 //! - `Machine::Module(&Model::Module)`: parse a module skeleton assembled from
-//!   verbatim `Text` sections and typed `Patch` declarations (consts, type
-//!   aliases, interfaces and `declare var`), apply each typed value/type to its
-//!   OXC AST node, emit the program with `oxc_codegen` and refuse diagnostics
-//!   and duplicate names, then type-check the rendered module through
-//!   `Validate::Gate`; `Module_At` takes the real target path so relative
-//!   imports resolve.
+//!   verbatim `Text` sections and typed `Patch`, `Type_Decl` and `Import_Decl`
+//!   rows (consts, type aliases, interfaces, imports and `declare var`), apply
+//!   each typed value/type/member to its OXC AST node, emit the program with
+//!   `oxc_codegen` and refuse diagnostics and duplicate names, then type-check
+//!   the rendered module through `Validate::Gate`; `Module_At` takes the real
+//!   target path so relative imports resolve.
 //! - `Machine::Declare(Text)`: parse one authored `declare var Name: Type;`
 //!   declaration into a typed `Patch`; it is type-checked in the context of the
 //!   whole module `Module` renders.
@@ -51,19 +51,19 @@
 //!
 //! - `Read`/`Compose`/`Render` replace or append a `const`/`let`/`var`
 //!   declaration only; `Module` renders a whole module (consts, type aliases,
-//!   interfaces and `declare var`) from verbatim text sections and typed
-//!   declarations. Enums and imports stay authored text.
+//!   interfaces, typed imports and `declare var`) from verbatim text sections
+//!   and typed declarations. Enums stay authored text.
 //! - Appends a new declaration at the end of the module without a type
 //!   annotation; the caller supplies the annotation in the authored skeleton or
 //!   patches an existing declaration.
 //! - `Module`/`Module_At` still assemble a parse skeleton
 //!   (`Declaration_Source`, `Module_Source`) for declaration shells (doc
-//!   comments and interface member text) because OXC attaches comments to
-//!   parser-assigned node IDs; every generated value, type and initialiser is
-//!   applied to the parsed AST and the whole module is emitted by
-//!   `oxc_codegen`, so no generated value or type is hand-printed. The skeleton
-//!   is the documented residual until a comment-preserving direct-AST module
-//!   builder exists.
+//!   comments and the declaration keyword/name) because OXC attaches comments
+//!   to parser-assigned node IDs; every generated value, type, member,
+//!   interface body, type alias and import is applied to the parsed AST and
+//!   the whole module is emitted by `oxc_codegen`, so no generated value,
+//!   type, member or import is hand-printed. The skeleton is the documented
+//!   residual until a comment-preserving direct-AST module builder exists.
 //! - Does not write, format or stamp provenance; the caller hands `Commit` to
 //!   the Store generation effect and `Eliminate::Emit` owns the write.
 //!
@@ -85,12 +85,16 @@ use oxc_ast::{
 		Program,
 		PropertyKey,
 		Statement,
+		TSInterfaceBody,
+		TSSignature,
 		TSLiteral,
 		TSType,
 		TSTypeAliasDeclaration,
+		TSTypeAnnotation,
 		TSTypeName,
 		TSTypeOperatorOperator,
 		TSTypeParameterInstantiation,
+		TSTupleElement,
 		VariableDeclaration,
 	},
 	builder::AstBuilder,
@@ -395,8 +399,16 @@ impl Machine {
 		let mut Program = Parsed.program;
 
 		for Each in &Module.Sections {
-			if let Model::Section::Declaration(Declaration) = Each {
-				Apply_Declaration(&mut Program, Declaration, &Allocator)?;
+			match Each {
+				Model::Section::Declaration(Declaration) => {
+					Apply_Declaration(&mut Program, Declaration, &Allocator)?;
+				},
+
+				Model::Section::Type(Declaration) => {
+					Apply_Type_Decl(&mut Program, Declaration, &Allocator)?;
+				},
+
+				Model::Section::Text(_) | Model::Section::Import(_) => {},
 			}
 		}
 
@@ -882,6 +894,47 @@ fn Build_Type<'a>(
 				&Builder,
 			))
 		},
+
+		Model::Type::Array(Inner) => {
+			let Inner = Build_Type(Inner, Allocator)?;
+
+			Ok(TSType::new_ts_array_type(SPAN, Inner, &Builder))
+		},
+
+		Model::Type::Tuple(Items) => {
+			let mut Elements:oxc_allocator::Vec<'a, TSTupleElement<'a>> =
+				oxc_allocator::Vec::new_in(&Builder);
+
+			for Each in Items {
+				Elements.push(TSTupleElement::from(Build_Type(
+					Each, Allocator,
+				)?));
+			}
+
+			Ok(TSType::new_ts_tuple_type(SPAN, Elements, &Builder))
+		},
+
+		Model::Type::Union(Items) => {
+			let mut Types:oxc_allocator::Vec<'a, TSType<'a>> =
+				oxc_allocator::Vec::new_in(&Builder);
+
+			for Each in Items {
+				Types.push(Build_Type(Each, Allocator)?);
+			}
+
+			Ok(TSType::new_ts_union_type(SPAN, Types, &Builder))
+		},
+
+		Model::Type::Literal(Text) => {
+			let Literal = TSLiteral::new_string_literal(
+				SPAN,
+				Allocator.alloc_str(Text),
+				None,
+				&Builder,
+			);
+
+			Ok(TSType::new_ts_literal_type(SPAN, Literal, &Builder))
+		},
 	}
 }
 
@@ -1203,6 +1256,52 @@ fn Module_Source(Module:&Model::Module) -> Result<String, String> {
 
 				Previous = true;
 			},
+
+			Model::Section::Type(Declaration) => {
+				if Previous {
+					Text.push_str("\n\n");
+				}
+
+				if Declaration.Export {
+					Text.push_str("export ");
+				}
+
+				match &Declaration.Alias {
+					Some(_) => {
+						Text.push_str("type ");
+						Text.push_str(&Declaration.Name);
+						Text.push_str(" = never;");
+					},
+
+					None => {
+						Text.push_str("interface ");
+						Text.push_str(&Declaration.Name);
+						Text.push_str(" {}");
+					},
+				}
+
+				Previous = true;
+			},
+
+			Model::Section::Import(Import) => {
+				if Previous {
+					Text.push_str("\n\n");
+				}
+
+				Text.push_str("import ");
+
+				if Import.Type_Only {
+					Text.push_str("type ");
+				}
+
+				Text.push_str("{ ");
+				Text.push_str(&Import.Names.join(", "));
+				Text.push_str(" } from \"");
+				Text.push_str(&Import.From);
+				Text.push_str("\";");
+
+				Previous = true;
+			},
 		}
 	}
 
@@ -1338,6 +1437,115 @@ fn Apply_Type_Alias<'a>(
 	Ok(())
 }
 
+/// Build the OXC interface body for one typed declaration.
+fn Build_Interface_Body<'a>(
+	Members:&[Model::Type_Member],
+
+	Allocator:&'a Allocator,
+) -> Result<oxc_allocator::Box<'a, TSInterfaceBody<'a>>, String> {
+	let Builder = AstBuilder::new(Allocator);
+
+	let mut Body:oxc_allocator::Vec<'a, TSSignature<'a>> =
+		oxc_allocator::Vec::new_in(&Builder);
+
+	for Member in Members {
+		let Type = Build_Type(&Member.Type, Allocator)?;
+
+		let Annotation = TSTypeAnnotation::boxed(SPAN, Type, &Builder);
+
+		let Key = PropertyKey::new_static_identifier(
+			SPAN,
+			Allocator.alloc_str(&Member.Name),
+			&Builder,
+		);
+
+		Body.push(TSSignature::new_ts_property_signature(
+			SPAN,
+			Member.Optional,
+			false,
+			Key,
+			Some(Annotation),
+			&Builder,
+		));
+	}
+
+	Ok(TSInterfaceBody::boxed(SPAN, Body, &Builder))
+}
+
+/// Apply one typed `type` alias or interface declaration to its parsed AST
+/// node.
+fn Apply_Type_Decl<'a>(
+	Program:&mut Program<'a>,
+
+	Declaration:&Model::Type_Decl,
+
+	Allocator:&'a Allocator,
+) -> Result<(), String> {
+	for Each in &mut Program.body {
+		match Each {
+			Statement::ExportDeclaration(One) => {
+				match &mut One.declaration {
+					OxcDeclaration::TSTypeAliasDeclaration(Decl)
+						if Decl.id.name.as_str()
+							== Declaration.Name.as_str() =>
+					{
+						if let Some(Alias) = &Declaration.Alias {
+							Decl.type_annotation =
+								Build_Type(Alias, Allocator)?;
+
+							return Ok(());
+						}
+					},
+
+					OxcDeclaration::TSInterfaceDeclaration(Decl)
+						if Decl.id.name.as_str()
+							== Declaration.Name.as_str() =>
+					{
+						if Declaration.Alias.is_none() {
+							Decl.body = Build_Interface_Body(
+								&Declaration.Members,
+								Allocator,
+							)?;
+
+							return Ok(());
+						}
+					},
+
+					_ => {},
+				}
+			},
+
+			Statement::TSTypeAliasDeclaration(Decl)
+				if Decl.id.name.as_str() == Declaration.Name.as_str() =>
+			{
+				if let Some(Alias) = &Declaration.Alias {
+					Decl.type_annotation = Build_Type(Alias, Allocator)?;
+
+					return Ok(());
+				}
+			},
+
+			Statement::TSInterfaceDeclaration(Decl)
+				if Decl.id.name.as_str() == Declaration.Name.as_str() =>
+			{
+				if Declaration.Alias.is_none() {
+					Decl.body =
+						Build_Interface_Body(&Declaration.Members, Allocator)?;
+
+					return Ok(());
+				}
+			},
+
+			_ => {},
+		}
+	}
+
+	Err(format!(
+		"TypeScript machine: rendered module has no type declaration `{}`",
+		Declaration.Name
+	))
+}
+
 /// Parse a rendered module and refuse a diagnostic, a duplicate declaration
 /// name or a malformed interface member.
 fn Validate_Module(Text:&str, Module:&Model::Module) -> Result<(), String> {
@@ -1359,18 +1567,42 @@ fn Validate_Module(Text:&str, Module:&Model::Module) -> Result<(), String> {
 	let mut Names:BTreeSet<String> = BTreeSet::new();
 
 	for Each in &Module.Sections {
-		let Model::Section::Declaration(Declaration) = Each else {
-			continue;
-		};
+		match Each {
+			Model::Section::Declaration(Declaration) => {
+				if !Names.insert(Declaration.Name.clone()) {
+					return Err(format!(
+						"duplicate generated declaration `{}`",
+						Declaration.Name
+					));
+				}
 
-		if !Names.insert(Declaration.Name.clone()) {
-			return Err(format!(
-				"duplicate generated declaration `{}`",
-				Declaration.Name
-			));
+				Declaration.Value.Check(&Declaration.Name)?;
+			},
+
+			Model::Section::Type(Declaration) => {
+				if !Names.insert(Declaration.Name.clone()) {
+					return Err(format!(
+						"duplicate generated declaration `{}`",
+						Declaration.Name
+					));
+				}
+
+				if Declaration.Alias.is_none() {
+					let mut Members:BTreeSet<&str> = BTreeSet::new();
+
+					for Member in &Declaration.Members {
+						if !Members.insert(Member.Name.as_str()) {
+							return Err(format!(
+								"duplicate interface member `{}` in `{}`",
+								Member.Name, Declaration.Name
+							));
+						}
+					}
+				}
+			},
+
+			Model::Section::Text(_) | Model::Section::Import(_) => {},
 		}
-
-		Declaration.Value.Check(&Declaration.Name)?;
 	}
 
 	Ok(())
@@ -1846,6 +2078,40 @@ fn From_Type(Type:&TSType<'_>) -> Option<Model::Type> {
 
 		TSType::TSSymbolKeyword(_) => {
 			Some(Model::Type::Named("symbol".to_string()))
+		},
+
+		TSType::TSArrayType(Array) => Some(Model::Type::Array(Box::new(
+			From_Type(&Array.element_type)?,
+		))),
+
+		TSType::TSTupleType(Tuple) => {
+			let mut Elements:Vec<Model::Type> = Vec::new();
+
+			for Each in &Tuple.element_types {
+				Elements.push(From_Type(Each.as_ts_type()?)?);
+			}
+
+			Some(Model::Type::Tuple(Elements))
+		},
+
+		TSType::TSUnionType(Union) => {
+			let mut Types:Vec<Model::Type> = Vec::new();
+
+			for Each in &Union.types {
+				Types.push(From_Type(Each)?);
+			}
+
+			Some(Model::Type::Union(Types))
+		},
+
+		TSType::TSLiteralType(Literal) => {
+			match &Literal.literal {
+				TSLiteral::StringLiteral(Text) => Some(
+					Model::Type::Literal(Text.value.as_str()?.to_string()),
+				),
+
+				_ => None,
+			}
 		},
 
 		_ => None,

@@ -19,7 +19,7 @@
 //! ## Limits
 //!
 //! - Only the Tauri provider and one contract are exercised; the resolved
-//!   expression is inspected for `__TAURI__`, not executed.
+//!   expression is inspected for `__LAND_HOST__`, not executed.
 //! - Error text is checked only for the named port, provider or ambiguity
 //!   phrase.
 
@@ -154,8 +154,8 @@ fn Resolve_Binds_The_Port_And_Refuses_Ambiguity() {
 		.expect("Invoke resolves");
 
 	assert!(
-		Expr.contains("__TAURI__"),
-		"the Tauri binding is returned: {Expr}"
+		Expr.contains("__LAND_HOST__"),
+		"the bridge host binding is returned: {Expr}"
 	);
 
 	let Error =
@@ -179,7 +179,7 @@ fn Resolve_Binds_The_Port_And_Refuses_Ambiguity() {
 	)
 	.expect("the retired row does not compete");
 
-	assert!(Error.contains("__TAURI__"));
+	assert!(Error.contains("__LAND_HOST__"));
 
 	let Error = Host::Provider::Resolve("Host/Contract", "Invoke", &[Retired])
 		.expect_err("a retired-only contract has no active provider");

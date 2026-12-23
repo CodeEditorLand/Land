@@ -200,7 +200,7 @@ fn Resolve_Prefers_The_Highest_Precedence_Override() {
 
 	assert_eq!(Provider_Id, "Tauri");
 
-	assert!(Expr.contains("__TAURI__"));
+	assert!(Expr.contains("__LAND_HOST__"));
 }
 
 fn High_Clone(Low:&Host::Override::Type) -> Host::Override::Type {

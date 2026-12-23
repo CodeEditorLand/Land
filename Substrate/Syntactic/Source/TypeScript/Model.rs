@@ -10,8 +10,9 @@
 //!   `Object_Spaced` and `Array_Inline`. Layout variants compare equal to their
 //!   plain `Object`/`Array` shape so a rendered value round-trips through the
 //!   parser's ordinary AST.
-//! - `Type`: the closed type tail a `Satisfies` wrapper names: `Named`,
-//!   `ReadonlyArray` and `Generic`. A `Named` tail carries authored type text
+//! - `Type`: the closed type tree a generated declaration or a `Satisfies`
+//!   wrapper composes: `Named`, `ReadonlyArray`, `Generic`, `Array`, `Tuple`,
+//!   `Union` and `Literal`. A `Named` leaf carries authored type text
 //!   (`Readonly<Record<string, string>>`); the machine parses it with OXC.
 //! - `Source`: the parsed inventory of one module: its `Imports` and its
 //!   `Declarations`, each carrying a `Name`, a `Kind` and the optional type
@@ -23,9 +24,12 @@
 //! - `Patch`: one generated declaration: its `Name`, `Kind`, `Export`, optional
 //!   `Doc` and `Type`, its `Value` for a const/type alias, and the raw
 //!   `Members` of an interface.
+//! - `Type_Member`, `Type_Decl` and `Import_Decl`: the typed declaration
+//!   rows: an interface's named optional members with typed types, a
+//!   `type`/`interface` declaration, and a typed import.
 //! - `Module`/`Section`: one whole generated module as verbatim `Text` sections
-//!   interleaved with typed `Patch` declarations, so an authored tail survives
-//!   between generated declarations.
+//!   interleaved with typed `Patch`, `Type_Decl` and `Import_Decl` rows, so an
+//!   authored tail survives between generated declarations.
 //! - `Source::Check`: refuse a duplicate declaration, a patch whose name is
 //!   already bound to a non-value declaration (symbol collision), a duplicate
 //!   generated name and a patch whose value is malformed (schema collision:
@@ -186,6 +190,61 @@ pub enum Type {
 
 	/// `<Name><<arg>, ...>`.
 	Generic(String, Vec<Type>),
+
+	/// `<inner>[]`.
+	Array(Box<Type>),
+
+	/// `[A, B]`.
+	Tuple(Vec<Type>),
+
+	/// `A | B`.
+	Union(Vec<Type>),
+
+	/// A string literal type (`"Exact"`).
+	Literal(String),
+}
+
+/// One typed member of a generated interface.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Type_Member {
+	/// The member key.
+	pub Name:String,
+
+	/// The member's type.
+	pub Type:Type,
+
+	/// Whether the key is optional (`?`).
+	pub Optional:bool,
+}
+
+/// One typed `type` alias or `interface` declaration.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Type_Decl {
+	/// The declared name.
+	pub Name:String,
+
+	/// Whether the declaration carries `export `.
+	pub Export:bool,
+
+	/// The interface members; empty for a type alias.
+	pub Members:Vec<Type_Member>,
+
+	/// The alias right-hand side; `Some` for a `type` alias, `None` for an
+	/// interface.
+	pub Alias:Option<Type>,
+}
+
+/// One typed import declaration.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Import_Decl {
+	/// The imported binding names.
+	pub Names:Vec<String>,
+
+	/// The module specifier text.
+	pub From:String,
+
+	/// Whether the import is `import type`.
+	pub Type_Only:bool,
 }
 
 /// One import the parsed module carries.
@@ -318,6 +377,12 @@ pub enum Section {
 
 	/// One typed generated declaration.
 	Declaration(Patch),
+
+	/// One typed `type` alias or `interface` declaration.
+	Type(Type_Decl),
+
+	/// One typed import declaration.
+	Import(Import_Decl),
 }
 
 /// One whole generated module: verbatim text sections interleaved with typed
