@@ -236,7 +236,7 @@
 		"vendor",
 		"Generated"
 	],
-	"git.repositoryScanMaxDepth": 4,
+	"git.repositoryScanMaxDepth": 3,
 	"js/ts.tsc.autoDetect": "off",
 	"js/ts.tsdk.path": "node_modules/typescript/lib",
 	"js/ts.tsdk.promptToUseWorkspaceVersion": true,
