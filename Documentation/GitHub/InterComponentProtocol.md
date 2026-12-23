@@ -222,6 +222,27 @@ model-content changes, `updateCommentingRanges` and snapshot refreshes;
 `allowTunneling: false`; native dialog handlers ignore `buttonLabel`; and Linux
 `notify-send` needs libnotify plus a notification daemon/DBus session.
 
+Provider and bridge limits are explicit and intentional.
+`Common::IPC::Provider::Trait` exposes notification and request/reply only, so
+Mountain's `IPCProvider` does not expose payload-chunk streaming or
+sidecar-to-main requests (Vine's multiplexer provides transport-level streaming
+and `Vine::Server` handles sidecar-to-main requests; provider-level streaming
+needs a proto/trait extension). Webview custom protocols are navigation-policy
+state, Tauri 2.13 exposes no screenshot/thumbnail API, and offline mode is
+provider state plus a content-script event. Air runs native-executable plugin
+entries only; JavaScript/TypeScript/WASM and other non-executable entries are
+manifest-only and their lifecycle hooks refuse explicitly. Cocoon's reverse
+limits: `test.startContinuousRun` is capped by the 30 s `cocoon:request` timeout
+(the per-request token cancels the ext-host run), a token in a non-final
+argument position (e.g. `tree.handleDrop`) serializes as a plain cancellation
+object, a keys-only `configuration.change` is acknowledged without firing
+`onDidChangeConfiguration`, and `$deltaWorkSpaceFolders` without a `workspace`
+field needs a workspace seeded from `LAND_INIT_DATA_FILE`. Chat and
+language-model state is intentionally not forwarded to Sky: no `sky://chat/*` or
+`sky://languageModel/*` channel exists because Sky has no chat/LM UI bridge; the
+workbench reads its own services and the ext-host callbacks travel through
+Cocoon reverse routes.
+
 Individual subsystems have their own tier constants (e.g. `TierTerminal`,
 `TierStorage`, `TierSearch`) baked at compile time from `.env.Land`. A runtime
 shell export (e.g. `export TierStorage=Node`) overrides the baked value without
