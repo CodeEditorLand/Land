@@ -99,6 +99,20 @@ impl Dialect {
 		self.Operations.iter().any(|Each| Each == Operation)
 	}
 
+	/// Whether this dialect's version is compatible with `Provider`'s.
+	pub fn Compatible_With(&self, Provider:&Self) -> bool {
+		match (
+			crate::Version::Version::Parse(&self.Version),
+			crate::Version::Version::Parse(&Provider.Version),
+		) {
+			(Some(Consumer), Some(Provided)) => {
+				Consumer.Compatible_With(&Provided)
+			},
+
+			_ => false,
+		}
+	}
+
 	/// The descriptor's single-line text form.
 	pub fn Text(&self) -> String {
 		format!("{}@{}|{}", self.Name, self.Version, self.Operations.join(","))

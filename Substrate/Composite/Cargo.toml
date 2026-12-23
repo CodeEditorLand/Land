@@ -28,6 +28,10 @@ bbtree = { workspace = true }
 
 # Tests live under Test/ (not Cargo's default tests/), so each target is declared here.
 [[test]]
+name = "Atlas"
+path = "Test/Atlas.rs"
+
+[[test]]
 name = "Catalogue"
 path = "Test/Catalogue.rs"
 
@@ -50,3 +54,7 @@ path = "Test/Provider.rs"
 [[test]]
 name = "Round"
 path = "Test/Round.rs"
+
+[[test]]
+name = "Version"
+path = "Test/Version.rs"

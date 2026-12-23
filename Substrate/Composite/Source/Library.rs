@@ -49,6 +49,8 @@ pub mod Delta;
 
 pub mod Dialect;
 
+pub mod Version;
+
 pub mod Export;
 
 pub mod Predicate;

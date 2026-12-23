@@ -30,7 +30,7 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Composite::Dialect::Dialect;
+use Composite::{Dialect::Dialect, Version::Version};
 
 /// One valid dialect descriptor.
 fn Sample() -> Dialect {
@@ -92,4 +92,45 @@ fn Dialect_Has_Names_Its_Operations() {
 	assert!(Each.Has("material"));
 
 	assert!(!Each.Has("widget"));
+}
+
+#[test]
+fn Dialect_Compatibility_Matches_Generated_Version_Matrix() {
+	let Versions = ["0.1", "0.2", "0.1.0", "0.1.1", "1.0"];
+
+	for Consumer in Versions {
+		for Provider in Versions {
+			let Left = Dialect::New("rest.assembly", Consumer, &["capability"]);
+
+			let Right =
+				Dialect::New("rest.assembly", Provider, &["capability"]);
+
+			assert_eq!(
+				Left.Compatible_With(&Right),
+				Expected(Consumer, Provider),
+				"`{Consumer}` vs `{Provider}`"
+			);
+		}
+	}
+}
+
+/// The documented compatibility rule, used as the matrix oracle.
+fn Expected(Consumer:&str, Provider:&str) -> bool {
+	let Some(Consumer) = Version::Parse(Consumer) else {
+		return false;
+	};
+
+	let Some(Provider) = Version::Parse(Provider) else {
+		return false;
+	};
+
+	if Consumer.Major != Provider.Major {
+		return false;
+	}
+
+	if Consumer.Minor != Provider.Minor {
+		return Consumer.Minor < Provider.Minor;
+	}
+
+	Consumer.Patch.unwrap_or(0) <= Provider.Patch.unwrap_or(0)
 }

@@ -18,7 +18,6 @@ use super::super::{Diagnostic, One};
 
 /// Every export names a dialect that exists and an operation it declares.
 pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
-
 	let mut Out:Vec<Diagnostic> = Vec::new();
 
 	// Every export names a dialect row and an operation that dialect declares.
@@ -29,11 +28,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 			None => {
 				Out.push(One(
 					"Every_Export_Has_A_Dialect",
-
 					&Each.ID,
-
 					"Error",
-
 					&format!(
 						"export names a dialect absent from the Dialect table: {}",
 						Each.Dialect
@@ -45,11 +41,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 				if !Dialect.Operations.contains(&Each.Operation) {
 					Out.push(One(
 						"Every_Export_Has_A_Dialect",
-
 						&Each.ID,
-
 						"Error",
-
 						&format!(
 							"export names an operation absent from dialect {}: {}",
 							Each.Dialect, Each.Operation
