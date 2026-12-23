@@ -28,7 +28,7 @@ macro_rules! Recipes {
 
 	($( $Variant:ident ( $($Stem:literal),+ $(,)? ) ),* $(,)?) => {
 		#[derive(Clone, Copy)]
-		enum Recipe {
+		pub enum Recipe {
 			$($Variant),*,
 
 			Family(&'static str),
