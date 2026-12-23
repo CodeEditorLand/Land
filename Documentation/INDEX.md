@@ -4,7 +4,7 @@ This index is the entry point for the `Land` documentation set. It links to the
 root [`README.md`](../README.md), every system guide under
 [`Documentation/GitHub/`](GitHub/README.md), every workflow example, every
 filesystem footprint note, every module note and the architecture document of
-all 16 Elements.
+all 17 Elements.
 
 ```mermaid
 graph TB
@@ -122,6 +122,7 @@ Each entry is the architecture document of its own Element repository.
 | `Cocoon`   | [`Cocoon`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md)     |
 | `Common`   | [`Common`](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/Architecture.md)     |
 | `Echo`     | [`Echo`](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md)         |
+| `Exchange` | [`Exchange`](https://github.com/CodeEditorLand/Exchange/tree/Current/README.md)                            |
 | `Grove`    | [`Grove`](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/Architecture.md)       |
 | `Maintain` | [`Maintain`](https://github.com/CodeEditorLand/Maintain/tree/Current/Documentation/GitHub/Architecture.md) |
 | `Mist`     | [`Mist`](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/Architecture.md)         |

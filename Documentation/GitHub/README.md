@@ -3,22 +3,24 @@
 > [!IMPORTANT] **Current architecture (supersedes the details below).** Where
 > this document and the source disagree, the source wins.
 >
-> - **16 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Grove`,
->   `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`, `Water`,
->   `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the compiled VS
->   Code tree.
+> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Exchange`,
+>   `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`,
+>   `Water`, `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the
+>   compiled VS Code tree.
 > - **Cocoon**: `Node.js` host of the vanilla VS Code `extensionHostProcess.js`
 >   from `Rest` (`RPCProtocol` / `MainContext` / `ExtHostContext`). No separate
 >   `vscode` shim. The default path is single-process; `Child` and `Stdio`
 >   variants remain available.
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
+> - **Exchange**: the Element-agnostic export plane; scans each Element's
+>   Composite assembly as source and publishes `Composite::Export` records.
 > - **Wind**: `Electron`→`Tauri` compatibility layer; owns the route manifest in
 >   `Source/Configuration/{Route,RouteCatalog}.ts`, which `Sky` consumes through
 >   `@codeeditorland/wind`.
 > - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain `Configuration/Generated`.
+> - **Water**: emits Mountain's `Configuration/Generated/Water/` tree.
 > - **Maintain**: `Rust` CLI verbs; shell build steps run through each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any

@@ -1134,6 +1134,7 @@ documentation.
 | --- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 🧑🏻‍🏭  | [`Land/Element/Common`][Common]     | **The Abstract Core Library (`Rust`).** This is the architectural heart of the native backend. It contains no concrete logic, only `trait` definitions, the effect action system (`Effect::Action`), and shared Data Transfer Objects (DTOs). All other `Rust` components depend on it.                      |
 | 📣  | [`Land/Element/Echo`][Echo]         | **The High-Performance Task Scheduler (`Rust`).** A complete `Rust` library that provides a structured concurrency runtime. It features a high-performance, work-stealing queue and is designed to be the core execution engine for all asynchronous tasks within `Mountain`.                                |
+| 🔁  | [`Land/Element/Exchange`][Exchange] | **The Element-Agnostic Export Plane (`Rust`).** Scans each Element's Composite assembly as source, projects `Composite::Export` records, resolves `Requires`/`Provides` and publishes the `Store::Export` family; never imports another Element.                                                             |
 | 🌿  | [`Land/Element/Vine`][Vine]         | **The `gRPC` Protocol and Implementation.** This element contains the `.proto` file defining the `gRPC` contract between `Mountain` and `Cocoon`. It also includes the code produced from that definition and the concrete `Rust` server/client implementations within the `Mountain` and `Cocoon` projects. |
 | ⛰️  | [`Land/Element/Mountain`][Mountain] | **The Native Backend Application (`Rust`).** This is the main `Tauri` application. It **implements** the traits from `Common`, manages the application window, orchestrates native OS operations, hosts the `gRPC` server, and manages the lifecycle of all sidecar processes.                               |
 | 💻  | [`Editor`][Editor]                  | **The `VS Code` Source Submodule.** Contains a pinned Microsoft `VS Code` source revision used by `Rest` to compile the tree consumed by `Cocoon` and `Sky`.                                                                                                                                                 |
@@ -1149,7 +1150,7 @@ documentation.
 ```mermaid
 graph TB
     Land["Land"]
-    Native["Rust Elements: Common, Echo, Vine, Mountain, Air, Cache, Mist, SideCar, Maintain, Grove"]
+    Native["Rust Elements: Common, Echo, Exchange, Vine, Mountain, Air, Cache, Mist, SideCar, Maintain, Grove"]
     TypeScript["TypeScript Elements: Cocoon, Wind, Sky, Worker"]
     Build["Build Elements: Rest"]
     Vendor["Dependency: Microsoft, Tauri, SWC, OXC, Rolldown"]
@@ -1222,6 +1223,7 @@ Source:
 [Common]: https://github.com/CodeEditorLand/Common
 [Echo]: https://github.com/CodeEditorLand/Echo
 [Editor]: https://github.com/DependencyCodeEditorLand/Editor
+[Exchange]: https://github.com/CodeEditorLand/Exchange
 [Grove]: https://github.com/CodeEditorLand/Grove
 [Land]: https://github.com/CodeEditorLand/Land
 [Maintain]: https://github.com/CodeEditorLand/Maintain

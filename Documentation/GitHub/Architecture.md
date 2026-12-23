@@ -3,10 +3,10 @@
 > [!IMPORTANT] **Current architecture (supersedes the details below).** Where
 > this document and the source disagree, the source wins.
 >
-> - **16 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Grove`,
->   `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`, `Water`,
->   `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the compiled VS
->   Code tree.
+> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Exchange`,
+>   `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`,
+>   `Water`, `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the
+>   compiled VS Code tree.
 > - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
 >   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
 >   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
@@ -17,13 +17,17 @@
 >   from `LAND_INIT_DATA_FILE` when Mountain supplies it.
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
+> - **Exchange**: the Element-agnostic export plane; scans each Element's
+>   Composite assembly as source, projects `Composite::Export` records, resolves
+>   `Requires`/`Provides` and publishes the `Store::Export` family.
 > - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
 >   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
 >   locally).
 > - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels in the generated `SkyChannels.ts` (excluded from CI for now).
-> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated` trees;
->   `SurfaceTree::Elements()` is empty at HEAD.
+> - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
+>   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
+>   is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -608,8 +612,8 @@ rpc OpenChannelFromCocoon(stream Envelope) returns (stream Envelope);
 > generated `Native` replay -> `Relay` `Passthrough` fallback. The authored
 > `Water/Override/Water/Overrides.rs` table has 195 rows (108 `Discard` / 48
 > `Passthrough` / 39 `Relay`), mirrored in
-> `Mountain/Configuration/Override/Surfaces.rs`. `Tile.rs` has 50 manual tiles,
-> including `commands/getCommands`, `window/showWarningMessage`,
+> `Mountain/Configuration/Override/Water/Surfaces.rs`. `Tile.rs` has 50 manual
+> tiles, including `commands/getCommands`, `window/showWarningMessage`,
 > `window/showErrorMessage`, `workspace/applyEdit` and `workspace/saveAll`. The
 > generated `Surfaces.rs` has 402 rows (28 `Native` / 374 `Passthrough`); all
 > 195 generated `VSCodeAPI` `Passthrough` rows are covered by the override table

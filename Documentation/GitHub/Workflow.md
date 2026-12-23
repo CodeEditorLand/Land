@@ -1,11 +1,12 @@
 # Land Project Architecture
 
-> **Current-state note (2026-12-20):** 16 Elements (no `Output`; `Rest` owns the
-> compiled VS Code tree), `Cocoon` single-process vanilla extension host,
-> `Grove` Rust/WASM extension host, `Wind` dropped its generated surface tree,
-> `Sky` 10 shells + shared `CSP.ts`, `Water`/`Maintain` own generation, PostHog
-> decommissioned (OTLP-only), gRPC loopback+token+optional TLS. Workflow pages
-> below are historical where they disagree.
+> **Current-state note (2026-12-20):** 17 Elements (no `Output`; `Rest` owns the
+> compiled VS Code tree; `Exchange` owns the export plane), `Cocoon`
+> single-process vanilla extension host, `Grove` Rust/WASM extension host,
+> `Wind` dropped its generated surface tree, `Sky` 10 shells + shared `CSP.ts`,
+> `Water`/`Maintain` own generation, PostHog decommissioned (OTLP-only), gRPC
+> loopback+token+optional TLS. Workflow pages below are historical where they
+> disagree.
 
 A high-level overview of the architecture and the core workflows that drive the
 application.

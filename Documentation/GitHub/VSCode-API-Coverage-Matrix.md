@@ -3,10 +3,10 @@
 > [!IMPORTANT] **Current architecture (supersedes the details below).** Where
 > this document and the source disagree, the source wins.
 >
-> - **16 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Grove`,
->   `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`, `Water`,
->   `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the compiled VS
->   Code tree.
+> - **17 Elements**: `Air`, `Cache`, `Cocoon`, `Common`, `Echo`, `Exchange`,
+>   `Grove`, `Maintain`, `Mist`, `Mountain`, `Rest`, `SideCar`, `Sky`, `Vine`,
+>   `Water`, `Wind`, `Worker`. There is no `Output` Element - `Rest` owns the
+>   compiled VS Code tree.
 > - **Cocoon**: single-process `Node.js` host of the vanilla VS Code
 >   `extensionHostProcess.js` from `Rest` (`RPCProtocol` / `MainContext` /
 >   `ExtHostContext`). No Effect-TS `vscode` shim and no child-process spawn
@@ -37,11 +37,12 @@
 >   `RegisteredChannels` guard, the full `Services.d.ts` bag with `GetServices`
 >   aliases, output-registry wiring, a tree drag/drop controller,
 >   `Workbench/Boot.ts` lifecycle and bundled `RouteShell` variants.
-> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated` trees;
->   `SurfaceTree::Elements()` is empty at HEAD.
+> - **Water**: emits Mountain's `Configuration/Generated/Water/` tree and the
+>   Vine and Cocoon `Configuration/Generated` trees; `SurfaceTree::Elements()`
+>   is empty at HEAD.
 > - **Mountain `Track` and `EffectClaims`**: 29 effect domains (`MainThread` at
 >   index 28, `SCM` at 19, `Authentication` at 27). The generated
->   `Configuration/Source/Generated/EffectClaims.rs` table has 659 rows: 645
+>   `Configuration/Generated/Rest/EffectClaims.rs` table has 659 rows: 645
 >   `Exact` plus 14 `Prefix`/`Suffix`/`Gate` rows. `MainThread` owns 388 claims;
 >   all 565 `MainThread` methods are covered (39 explicit `GenericRequest`
 >   routes plus 526 `Track`-claimed). `LanguageFeatures::REGISTRATION` has 37
@@ -52,9 +53,9 @@
 >   9 new modules.
 > - **Overrides**: `Element/Water/Override/Water/Overrides.rs` has 195 rows (108
 >   `Discard` / 48 `Passthrough` / 39 `Relay`), mirrored in
->   `Element/Mountain/Configuration/Override/Surfaces.rs`. Override rows win
->   over generated rows. `Configuration/Source/Tile.rs` has 50 manual tiles.
->   `Configuration/Generated/Surfaces.rs` has 402 rows (28 `Native` / 374
+>   `Element/Mountain/Configuration/Override/Water/Surfaces.rs`. Override rows
+>   win over generated rows. `Configuration/Source/Tile.rs` has 50 manual tiles.
+>   `Configuration/Generated/Water/Surfaces.rs` has 402 rows (28 `Native` / 374
 >   `Passthrough`); all 195 generated `VSCodeAPI` `Passthrough` rows are covered
 >   by the override table (108 `Discard` / 48 `Passthrough` / 39 `Relay`).
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's

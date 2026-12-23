@@ -1,13 +1,14 @@
 # Building Land
 
-> **Current-state note (2026-12-20):** Land is 16 Elements; `Rest` owns the
-> compiled VS Code tree, `Cocoon` is the single-process vanilla extension host,
-> `Grove` is the Rust/WASM extension host, `Wind` dropped its generated
-> `SurfaceTable.ts`/`Module.ts` tree, `Sky` has 10 shells + shared `CSP.ts`,
-> `Water`/`Maintain` own generation, PostHog is decommissioned (OTLP-only), gRPC
-> is loopback+token+optional TLS, and `Run.sh`/`prepublishOnly.sh` are the only
-> shell scripts. Build via `Maintain Build --Variant <name>`; details below are
-> historical where they disagree.
+> **Current-state note (2026-12-20):** Land is 17 Elements; `Rest` owns the
+> compiled VS Code tree, `Exchange` owns the export plane, `Cocoon` is the
+> single-process vanilla extension host, `Grove` is the Rust/WASM extension
+> host, `Wind` dropped its generated `SurfaceTable.ts`/`Module.ts` tree, `Sky`
+> has 10 shells + shared `CSP.ts`, `Water`/`Maintain` own generation, PostHog is
+> decommissioned (OTLP-only), gRPC is loopback+token+optional TLS, and
+> `Run.sh`/`prepublishOnly.sh` are the only shell scripts. Build via
+> `Maintain Build --Variant <name>`; details below are historical where they
+> disagree.
 
 Step-by-step instructions for building the `Land` code editor from source. This
 document covers:
