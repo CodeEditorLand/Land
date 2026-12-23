@@ -208,12 +208,15 @@ service CocoonService {
 >
 > Both a unary call and a bidirectional stream are declared, which is why the
 > same port carries requests and pushed events. Both services expose only these
-> four generic RPCs: per-method typed RPCs were pruned, and the typed handler
-> modules under `Mountain/Configuration/Source/RPC/CocoonService/` (`Auth`,
-> `Command`, `Debug`, `Provider`, `Task`, `Terminal`, `Window`, `Workspace`,
-> ...) are unreachable legacy reference only. The only typed handlers with a
-> live caller are `Initialization::CancelOperation` (the `cancel_operation` RPC)
-> and `Terminal::ResizeTerminal` (the `terminal.resize` notification).
+> four generic RPCs: per-method typed RPCs were pruned, and the retained typed
+> handler modules under `Mountain/Configuration/Source/RPC/CocoonService/`
+> (`Auth`, `Debug`, `FileSystem`, `Output`, `SCM`, `Task`, `Terminal`,
+> `TreeView`, `Window`, `Workspace`) are unreachable legacy reference only.
+> The `Command`, `Extension`, `Provider`, `Save`, `Secret` families and
+> `Initialization`'s `InitExtensionHost`/`InitialHandshake` were removed. The
+> only typed handlers with a live caller are `Initialization::CancelOperation`
+> (the `cancel_operation` RPC) and `Terminal::ResizeTerminal` (the
+> `terminal.resize` notification).
 
 ### TypeScript Components (Web / Node.js) 📜
 
@@ -564,11 +567,14 @@ editor-inset callbacks (`ExtHostEditorInsets$*`/`editorInsets.*`), the bare
 and the extension test-runner requests
 (`$extensionTestsExecute`/`$test_latency`/`$test_up`/`$test_down`) are mapped;
 the reverse tables hold 347 notifications and 341 requests (684 distinct keys).
-The committed Phase 0 parity manifest
+The committed Phase 1a derived parity manifest
 `Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684 distinct
-keys) is rendered by `Maintain Codegen Reverse` from
-`Generated/ReversePolicy.ts`; `ReverseRoutes.test.ts` checks parity with the
-live tables and `ReverseAudit.test.ts` reads the shared policy.
+keys) is rendered by `Maintain Codegen Reverse` from the policy's authored
+tables plus Rest proxies/schemas and a sender scan;
+`Generated/ReversePolicy.ts` holds the generated `RouteFacts` output alongside
+`RouteKeyGroups` (417), `RouteBindings` (207) and `RouteKindOverrides` (49);
+`ReverseRoutes.test.ts` checks parity with the live tables and
+`ReverseAudit.test.ts` reads the shared policy.
 The Sky notebook kernel/execution bridge and workbench cell-edit forwarding
 exist (with kind-1 `ModelChange` cell-output buffer revival in Cocoon),
 alongside commenting-range caching with notebook-cell handling, end-to-end

@@ -167,11 +167,13 @@ exposed for quick open; comments snapshot replay works (`sky:comments:snapshot`
 change forwarding works; `{ light, dark }` tree icon preservation works
 (`iconDark`); and the Air Ed25519 update verifier fails closed. The reverse
 route tables hold 347 notifications, 341 requests and 684 distinct keys. The
-committed Phase 0 parity manifest
+committed Phase 1a derived parity manifest
 `Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684 distinct
-keys) is rendered by `Maintain Codegen Reverse` from
-`Generated/ReversePolicy.ts`; `ReverseRoutes.test.ts` checks parity with the
-live tables.
+keys) is rendered by `Maintain Codegen Reverse` from the policy's authored
+tables plus Rest proxies/schemas and a sender scan;
+`Generated/ReversePolicy.ts` holds the generated `RouteFacts` output alongside
+`RouteKeyGroups` (417), `RouteBindings` (207) and `RouteKindOverrides` (49);
+`ReverseRoutes.test.ts` checks parity with the live tables.
 `env.openExternal` routes external schemes (`http`/`https`/`mailto`/…) straight
 to Mountain's `NativeHost/OpenExternal` without a Sky UI request, while
 `file`/`untitled` open through `sky://editor/openDocument` and Sky's
@@ -541,15 +543,16 @@ four RPCs:
 > `ProvideCodeActions`, ...) no longer exist in `Vine.proto`. `MainContext`
 > methods are relayed through `ProcessMountainRequest` (and the
 > `OpenChannelFromMountain` stream); provider registration and requests use the
-> generic `GenericNotification`/`GenericRequest` envelopes. The typed handler
-> modules under `Element/Mountain/Configuration/Source/RPC/CocoonService/`
-> (`Auth`, `Command`, `Debug`, `Extension`, `FileSystem`, `Output`, `Provider`,
-> `Save`, `SCM`, `Secret`, `Task`, `Terminal`, `TreeView`, `Window`,
-> `Workspace`, and `Initialization`'s `InitExtensionHost`/`InitialHandshake`)
-> are unreachable legacy reference only. The only typed handlers with a live
-> caller are `Initialization::CancelOperation` (the `cancel_operation` RPC) and
-> `Terminal::ResizeTerminal` (reached from the `terminal.resize` notification
-> through `GenericNotification::TerminalResize`). Because `SkyChannels.ts`
+> generic `GenericNotification`/`GenericRequest` envelopes. The retained typed
+> handler modules under `Element/Mountain/Configuration/Source/RPC/CocoonService/`
+> (`Auth`, `Debug`, `FileSystem`, `Output`, `SCM`, `Task`, `Terminal`,
+> `TreeView`, `Window`, `Workspace`) are unreachable legacy reference only; the
+> `Command`, `Extension`, `Provider`, `Save`, `Secret` families and
+> `Initialization`'s `InitExtensionHost`/`InitialHandshake` were removed. The
+> only typed handlers with a live caller are `Initialization::CancelOperation`
+> (the `cancel_operation` RPC) and `Terminal::ResizeTerminal` (reached from the
+> `terminal.resize` notification through `GenericNotification::TerminalResize`).
+> Because `SkyChannels.ts`
 > derives `EmittedFrom` syntactically, its provenance still lists the legacy
 > files; `sky://task/execute` and `sky://task/terminate` have no live emitter.
 

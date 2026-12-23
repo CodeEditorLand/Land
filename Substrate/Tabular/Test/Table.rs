@@ -123,6 +123,7 @@ fn Every_Table_Is_Typed_Named_And_Unique() {
 		Lock,
 		View,
 		Produced_By,
+		Generation,
 		Concept,
 		Column,
 		Filter,
@@ -147,6 +148,8 @@ fn Every_Table_Is_Typed_Named_And_Unique() {
 		Host_Substitution,
 		Export,
 		Dialect,
+		Proposal,
+		Reading,
 		HostTemplate,
 		S2Policy,
 		Provider,
@@ -161,7 +164,7 @@ fn Every_Table_Is_Typed_Named_And_Unique() {
 		S2Link,
 	];
 
-	assert_eq!(Tables.len(), 103);
+	assert_eq!(Tables.len(), 106);
 
 	let mut Seen = BTreeSet::new();
 

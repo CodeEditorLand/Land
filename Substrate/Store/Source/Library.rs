@@ -88,6 +88,10 @@ pub mod Export;
 
 pub mod Dialect;
 
+pub mod Proposal;
+
+pub mod Reading;
+
 pub mod Hook;
 
 pub mod Schedule;
@@ -187,6 +191,8 @@ pub mod Terminal;
 pub mod Eval;
 
 pub mod Emit;
+
+pub mod Generation;
 
 pub mod Machine;
 

@@ -146,6 +146,10 @@ name = "ExportDialectCheck"
 path = "Test/ExportDialectCheck.rs"
 
 [[test]]
+name = "RecurseFamily"
+path = "Test/RecurseFamily.rs"
+
+[[test]]
 name = "DialectFamily"
 path = "Test/DialectFamily.rs"
 

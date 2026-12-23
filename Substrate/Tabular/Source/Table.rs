@@ -327,6 +327,11 @@ pub const View:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Produced_By:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Produced_By");
 
+/// One generated artifact: id, owner, inputs, output, renderer, producer and
+/// status.
+pub const Generation:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Generation");
+
 /// One organised store concept: id, title, family, source, definition, status,
 /// digest.
 pub const Concept:TableDefinition<'static, &'static str, &'static [u8]> =
@@ -412,6 +417,14 @@ pub const Export:TableDefinition<'static, &'static str, &'static [u8]> =
 /// One export dialect: name, version, closed operations and digest.
 pub const Dialect:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Dialect");
+
+/// One feature proposal: id, title, intent, owner, status, text and digest.
+pub const Proposal:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Proposal");
+
+/// One Recurse reading: proposal, placement, text and digest.
+pub const Reading:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Reading");
 
 /// One host provider: one host's bindings of a host contract's ports.
 pub const Host_Provider:TableDefinition<'static, &'static str, &'static [u8]> =

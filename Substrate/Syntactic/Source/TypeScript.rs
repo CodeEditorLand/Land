@@ -5,11 +5,21 @@
 //! - OXC MUST parse one file into declarations and import specifiers; the
 //!   `.tsx` second attempt MUST be explicit in code.
 //! - A file with parse errors MUST be refused; no silent reinterpretation.
+//! - Declares the TSrc children `Model` (the typed value/source inventory)
+//!   and `Machine` (the Read -> Compose -> Validate -> Render -> Diff ->
+//!   Commit state machine over OXC); `Fn` below remains the summary reader.
 //!
 //! ## Limits
 //!
 //! - One parser shared by every Element; no hand scan.
-//! - The summary is the only consumer shape.
+//! - `Fn` returns the summary shape; `Model`/`Machine` are the generation
+//!   shape over the same OXC parser.
+
+/// The typed TypeScript source model.
+pub mod Model;
+
+/// The TSrc source state machine over OXC.
+pub mod Machine;
 
 use oxc_allocator::Allocator;
 use oxc_ast::ast::{Declaration, Statement};

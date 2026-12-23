@@ -138,6 +138,21 @@ fn Defaults_Decl() -> Vec<Type> {
 		("ExtensionHost", "Starting", "Activate", "Active", "ExtensionHost"),
 		("ExtensionHost", "Active", "Deactivate", "Stopped", "ExtensionHost"),
 		("ExtensionHost", "Active", "Crash", "Crashed", "ExtensionHost"),
+		("Generation", "Discovered", "Plan", "Planned", "Model::Generation"),
+		("Generation", "Planned", "Model", "Derived", "Input"),
+		("Generation", "Derived", "Render", "Rendered", "Renderer"),
+		("Generation", "Rendered", "Validate", "Validated", "Check"),
+		("Generation", "Validated", "Compare", "Compared", "Diff"),
+		("Generation", "Compared", "Write", "Written", "Effect"),
+		("Generation", "Compared", "Skip", "Unchanged", "Diff"),
+		("Generation", "Written", "Verify", "Verified", "Check"),
+		("Generation", "Unchanged", "Verify", "Verified", "Check"),
+		("Generation", "Discovered", "Fail", "Failed", "Error"),
+		("Generation", "Planned", "Fail", "Failed", "Error"),
+		("Generation", "Derived", "Fail", "Failed", "Error"),
+		("Generation", "Rendered", "Fail", "Failed", "Error"),
+		("Generation", "Validated", "Fail", "Failed", "Error"),
+		("Generation", "Compared", "Fail", "Failed", "Error"),
 	];
 
 	Row.iter()

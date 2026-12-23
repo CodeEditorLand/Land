@@ -130,6 +130,8 @@ pub const None_Reference:&[(&str, &str)] = &[
 	("Host_Entry", "store-internal; artefact placement of a host adapter"),
 	("Export", "store-internal; Element-agnostic export declaration"),
 	("Dialect", "store-internal; namespaced, versioned export vocabulary"),
+	("Proposal", "store-internal; feature proposal text and digest"),
+	("Reading", "store-internal; Recurse reading text and digest"),
 	(
 		"Consumer",
 		"store-internal; referrer of a service symbol derived by Rest facts",
