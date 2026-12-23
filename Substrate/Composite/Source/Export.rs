@@ -2,27 +2,18 @@
 //!
 //! ## Contract
 //!
-//! - `Export` carries `ID`, `Owner`, `Kind`, `Schema`, `Version`, `Inputs`,
-//!   `Outputs`, `Requires`, `Provides` and `Source`.
-//! - `Check` MUST refuse an empty id, owner, kind, schema, version or source,
-//!   an id not prefixed by `<Owner>/`, a kind outside `Kinds`, and a duplicate
-//!   entry in any list.
+//! - `Export` carries `ID`, `Owner`, `Dialect`, `Operation`, `Schema`,
+//!   `Version`, `Inputs`, `Outputs`, `Requires`, `Provides` and `Source`.
+//! - `Check` MUST refuse an empty field, an id not prefixed by `<Owner>/`, a
+//!   dialect without a namespace dot, an operation with whitespace, and a
+//!   duplicate entry in any list.
 //! - `Text`/`Parse` MUST round-trip; `Digest` is SHA-256 over `Text`.
 //!
 //! ## Limits
 //!
-//! - Pure value only: no store, no Element import, no I/O.
-//! - A kind names the export family; it does not prove the export exists.
-
-/// The closed export kinds the first registry admits.
-pub const Kinds:&[&str] = &[
-	"Material",
-	"Capability",
-	"Contract",
-	"Surface",
-	"FactTable",
-	"GeneratedTree",
-];
+//! - Pure value only: no registry, no store, no Element import, no I/O.
+//! - A dialect/operation pair names the vocabulary; conformance to a dialect
+//!   registry is the Exchange Element's check.
 
 /// One Element-agnostic export declaration.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -33,8 +24,11 @@ pub struct Export {
 	/// The owning Element or owner namespace.
 	pub Owner:String,
 
-	/// One of `Kinds`.
-	pub Kind:String,
+	/// The dialect name, e.g. `rest.assembly`.
+	pub Dialect:String,
+
+	/// The operation within the dialect, e.g. `capability`.
+	pub Operation:String,
 
 	/// The contract schema or Composite address.
 	pub Schema:String,
@@ -65,7 +59,9 @@ impl Export {
 
 		Owner:&str,
 
-		Kind:&str,
+		Dialect:&str,
+
+		Operation:&str,
 
 		Schema:&str,
 
@@ -86,7 +82,9 @@ impl Export {
 
 			Owner:Owner.to_string(),
 
-			Kind:Kind.to_string(),
+			Dialect:Dialect.to_string(),
+
+			Operation:Operation.to_string(),
 
 			Schema:Schema.to_string(),
 
@@ -104,13 +102,14 @@ impl Export {
 		}
 	}
 
-	/// Check that the declaration names its owner, kind, schema, version,
-	/// source and lists without empty or duplicate entries.
+	/// Check that the declaration names its owner, dialect, operation, schema,
+	/// version, source and lists without empty or duplicate entries.
 	pub fn Check(&self) -> Result<(), String> {
 		for (Field, Value) in [
 			("id", &self.ID),
 			("owner", &self.Owner),
-			("kind", &self.Kind),
+			("dialect", &self.Dialect),
+			("operation", &self.Operation),
 			("schema", &self.Schema),
 			("version", &self.Version),
 			("source", &self.Source),
@@ -129,10 +128,19 @@ impl Export {
 			));
 		}
 
-		if !Kinds.contains(&self.Kind.as_str()) {
+		if !self.Dialect.contains('.') {
 			return Err(format!(
-				"export `{}` names unknown kind `{}`",
-				self.ID, self.Kind
+				"export `{}` dialect `{}` has no namespace dot",
+				self.ID, self.Dialect
+			));
+		}
+
+		if self.Dialect.chars().any(char::is_whitespace)
+			|| self.Operation.chars().any(char::is_whitespace)
+		{
+			return Err(format!(
+				"export `{}` dialect or operation contains whitespace",
+				self.ID
 			));
 		}
 
@@ -167,10 +175,11 @@ impl Export {
 	/// The declaration's single-line text form.
 	pub fn Text(&self) -> String {
 		format!(
-			"{}|{}|{}|{}|{}|i:{}|o:{}|r:{}|p:{}|s:{}",
+			"{}|{}|{}|{}|{}|{}|i:{}|o:{}|r:{}|p:{}|s:{}",
 			self.ID,
 			self.Owner,
-			self.Kind,
+			self.Dialect,
+			self.Operation,
 			self.Schema,
 			self.Version,
 			self.Inputs.join(","),
@@ -188,9 +197,9 @@ impl Export {
 
 	/// Parse one declaration from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
-		let Parts:Vec<&str> = Text.splitn(10, '|').collect();
+		let Parts:Vec<&str> = Text.splitn(11, '|').collect();
 
-		if Parts.len() != 10 {
+		if Parts.len() != 11 {
 			return None;
 		}
 
@@ -204,26 +213,28 @@ impl Export {
 			Some(Rest.split(',').map(ToString::to_string).collect())
 		};
 
-		let Inputs = List(Parts[5], "i:")?;
+		let Inputs = List(Parts[6], "i:")?;
 
-		let Outputs = List(Parts[6], "o:")?;
+		let Outputs = List(Parts[7], "o:")?;
 
-		let Requires = List(Parts[7], "r:")?;
+		let Requires = List(Parts[8], "r:")?;
 
-		let Provides = List(Parts[8], "p:")?;
+		let Provides = List(Parts[9], "p:")?;
 
-		let Source = Parts[9].strip_prefix("s:")?;
+		let Source = Parts[10].strip_prefix("s:")?;
 
 		let Out = Self {
 			ID:Parts[0].to_string(),
 
 			Owner:Parts[1].to_string(),
 
-			Kind:Parts[2].to_string(),
+			Dialect:Parts[2].to_string(),
 
-			Schema:Parts[3].to_string(),
+			Operation:Parts[3].to_string(),
 
-			Version:Parts[4].to_string(),
+			Schema:Parts[4].to_string(),
+
+			Version:Parts[5].to_string(),
 
 			Inputs,
 

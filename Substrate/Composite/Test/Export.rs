@@ -4,12 +4,12 @@
 //!
 //! - `Export::Parse(&<Text>)` MUST reproduce the declaration and its digest.
 //! - `Export::Check` MUST refuse an empty field, an id outside its owner
-//!   namespace, an unknown kind and a duplicate list entry.
-//! - `Kinds` MUST name the closed export kinds.
+//!   namespace, a dialect without a namespace dot and a duplicate list entry.
 //!
 //! ## Limits
 //!
-//! - Covers fixed declarations only; no store, filesystem or network access.
+//! - Covers fixed declarations only; no registry, store, filesystem or network
+//!   access.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -30,14 +30,15 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Composite::Export::{Export, Kinds};
+use Composite::Export::Export;
 
 /// One valid export declaration.
 fn Sample() -> Export {
 	Export::New(
 		"Rest/transform",
 		"Rest",
-		"Capability",
+		"rest.assembly",
+		"capability",
 		"Composite/Assembly",
 		"0.0.1",
 		&[],
@@ -75,11 +76,17 @@ fn Export_Check_Refuses_Bad_Declarations() {
 
 	assert!(Wrong.Check().is_err(), "id outside owner must be refused");
 
-	let mut Unknown = Sample();
+	let mut No_Dot = Sample();
 
-	Unknown.Kind = String::from("Widget");
+	No_Dot.Dialect = String::from("rest");
 
-	assert!(Unknown.Check().is_err(), "unknown kind must be refused");
+	assert!(No_Dot.Check().is_err(), "dialect without dot must be refused");
+
+	let mut No_Operation = Sample();
+
+	No_Operation.Operation.clear();
+
+	assert!(No_Operation.Check().is_err(), "empty operation must be refused");
 
 	let mut Duplicate = Sample();
 
@@ -87,21 +94,5 @@ fn Export_Check_Refuses_Bad_Declarations() {
 
 	assert!(Duplicate.Check().is_err(), "duplicate provides must be refused");
 
-	assert!(Export::Parse("Rest/transform|Rest|Capability").is_none());
-}
-
-#[test]
-fn Kinds_Are_Closed_And_Named() {
-	for Each in [
-		"Material",
-		"Capability",
-		"Contract",
-		"Surface",
-		"FactTable",
-		"GeneratedTree",
-	] {
-		assert!(Kinds.contains(&Each), "kind `{Each}` is declared");
-	}
-
-	assert!(!Kinds.contains(&"Widget"));
+	assert!(Export::Parse("Rest/transform|Rest|rest.assembly").is_none());
 }

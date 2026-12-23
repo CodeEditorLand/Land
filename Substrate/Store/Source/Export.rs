@@ -2,15 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Export` rows `{ ID, Owner, Kind, Schema, Version, Inputs, Outputs,
-//!   Requires, Provides, Source, Digest }` MUST be a valid `Composite::Export`
-//!   and carry the digest of their own text form.
-//! - A row without an owner, kind, schema, version, source or digest, an id
-//!   outside its owner namespace, or a duplicate list entry MUST be refused.
+//! - `Export` rows `{ ID, Owner, Dialect, Operation, Schema, Version, Inputs,
+//!   Outputs, Requires, Provides, Source, Digest }` MUST be a valid
+//!   `Composite::Export` and carry the digest of their own text form.
+//! - A row without an owner, dialect, operation, schema, version, source or
+//!   digest, an id outside its owner namespace, a dialect without a dot, or a
+//!   duplicate list entry MUST be refused.
 //!
 //! ## Limits
 //!
-//! - Stores declarations only; resolution and projection belong to Exchange.
+//! - Stores declarations only; dialect conformance, resolution and projection
+//!   belong to Exchange.
 //! - The row is self-sealing; a changed row needs a changed digest.
 
 Family! {
@@ -32,8 +34,11 @@ Family! {
 		/// The owning Element or owner namespace.
 		Owner: String,
 
-		/// One of `Composite::Export::Kinds`.
-		Kind: String,
+		/// The dialect name, e.g. `rest.assembly`.
+		Dialect: String,
+
+		/// The operation within the dialect, e.g. `capability`.
+		Operation: String,
 
 		/// The contract schema or Composite address.
 		Schema: String,
@@ -80,7 +85,7 @@ Family! {
 		Ok(())
 	},
 
-	Message: "every export names its owner, kind, schema, version, lists and digest",
+	Message: "every export names its owner, dialect, operation, schema, version, lists and digest",
 }
 
 /// The pure declaration behind one store row.
@@ -90,7 +95,9 @@ pub fn To_Export(Each:&Type) -> Composite::Export::Export {
 
 		Owner:Each.Owner.clone(),
 
-		Kind:Each.Kind.clone(),
+		Dialect:Each.Dialect.clone(),
+
+		Operation:Each.Operation.clone(),
 
 		Schema:Each.Schema.clone(),
 
@@ -115,7 +122,9 @@ pub fn From_Export(Each:&Composite::Export::Export) -> Type {
 
 		Owner:Each.Owner.clone(),
 
-		Kind:Each.Kind.clone(),
+		Dialect:Each.Dialect.clone(),
+
+		Operation:Each.Operation.clone(),
 
 		Schema:Each.Schema.clone(),
 

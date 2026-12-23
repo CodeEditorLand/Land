@@ -66,23 +66,24 @@ Element write?".
 
 ## Per-Element Ownership Matrix 🗺️
 
-| Element    | Owns paths?            | Writes to disk? | Primary destinations                                                                                        |
-| ---------- | ---------------------- | --------------- | ----------------------------------------------------------------------------------------------------------- |
-| `Mountain` | yes (most)             | yes             | `~/.fiddee/*`, `<app_data_dir>/<bundle>/*`, `<temp_dir>/land-*`                                             |
-| `Cocoon`   | yes, via FiddeeRoot    | yes             | `~/.fiddee/extensionStorage`, `~/.fiddee/globalStorage`, `~/.fiddee/logs`, `<temp_dir>/vine_fallback.proto` |
-| `Sky`      | no, writes via webview | no (filesystem) | `WKWebView` localStorage / IndexedDB, managed by OS at `<webview-storage>/<bundle>/`                        |
-| `Wind`     | build-time only        | no (runtime)    | `Target/` output; no runtime writes                                                                         |
-| `Output`   | build-time only        | no (runtime)    | `Target/` output; no runtime writes                                                                         |
-| `Air`      | yes, separate root     | yes             | `<config_dir>/FIDDEE/*`, `<data_local_dir>/FIDDEE/*`, cache / staging / backups, update history JSON        |
-| `SideCar`  | yes, DNS override      | yes             | `<data_dir>/SideCar/dns_override.txt` (Mist DNS data dir), download cache                                   |
-| `Grove`    | minimal                | yes, configs    | `ConfigurationService` writes via `tokio::fs::write`; IPCTransport socket via `temp_dir`                    |
-| `Maintain` | build-time only        | no (runtime)    | Bash-script edits during build; no runtime writes                                                           |
-| `Vine`     | no                     | no              | Proto files shipped; no runtime writes                                                                      |
-| `Mist`     | no                     | no              | DNS / WebSocket; no filesystem writes                                                                       |
-| `Common`   | no                     | no              | Abstract crate; no filesystem writes                                                                        |
-| `Echo`     | no                     | no              | Scheduler; no filesystem writes                                                                             |
-| `Worker`   | no                     | no              | Service Worker; no filesystem writes                                                                        |
-| `Rest`     | no                     | no              | OXC bindings; no filesystem writes                                                                          |
+| Element    | Owns paths?            | Writes to disk?      | Primary destinations                                                                                        |
+| ---------- | ---------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `Mountain` | yes (most)             | yes                  | `~/.fiddee/*`, `<app_data_dir>/<bundle>/*`, `<temp_dir>/land-*`                                             |
+| `Cocoon`   | yes, via FiddeeRoot    | yes                  | `~/.fiddee/extensionStorage`, `~/.fiddee/globalStorage`, `~/.fiddee/logs`, `<temp_dir>/vine_fallback.proto` |
+| `Sky`      | no, writes via webview | no (filesystem)      | `WKWebView` localStorage / IndexedDB, managed by OS at `<webview-storage>/<bundle>/`                        |
+| `Wind`     | build-time only        | no (runtime)         | `Target/` output; no runtime writes                                                                         |
+| `Output`   | build-time only        | no (runtime)         | `Target/` output; no runtime writes                                                                         |
+| `Air`      | yes, separate root     | yes                  | `<config_dir>/FIDDEE/*`, `<data_local_dir>/FIDDEE/*`, cache / staging / backups, update history JSON        |
+| `SideCar`  | yes, DNS override      | yes                  | `<data_dir>/SideCar/dns_override.txt` (Mist DNS data dir), download cache                                   |
+| `Grove`    | minimal                | yes, configs         | `ConfigurationService` writes via `tokio::fs::write`; IPCTransport socket via `temp_dir`                    |
+| `Maintain` | build-time only        | no (runtime)         | Bash-script edits during build; no runtime writes                                                           |
+| `Vine`     | no                     | no                   | Proto files shipped; no runtime writes                                                                      |
+| `Mist`     | no                     | no                   | DNS / WebSocket; no filesystem writes                                                                       |
+| `Common`   | no                     | no                   | Abstract crate; no filesystem writes                                                                        |
+| `Echo`     | no                     | no                   | Scheduler; no filesystem writes                                                                             |
+| `Worker`   | no                     | no                   | Service Worker; no filesystem writes                                                                        |
+| `Exchange` | no                     | yes (`Publish` only) | `<Root>/Target/Knowledge.redb` (or `--Store`); writes the `Store::Export` family                            |
+| `Rest`     | no                     | no                   | OXC bindings; no filesystem writes                                                                          |
 
 ```mermaid
 graph TB

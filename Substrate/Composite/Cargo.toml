@@ -32,6 +32,10 @@ name = "Catalogue"
 path = "Test/Catalogue.rs"
 
 [[test]]
+name = "Dialect"
+path = "Test/Dialect.rs"
+
+[[test]]
 name = "Export"
 path = "Test/Export.rs"
 

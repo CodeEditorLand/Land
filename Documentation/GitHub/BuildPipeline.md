@@ -310,7 +310,7 @@ graph LR
     I --> J[Runtime tier validation]
 ```
 
-### Rust Elements (Mountain, Common, Echo, Mist, Rest, SideCar, Air, Grove, Vine) 📊
+### Rust Elements (Mountain, Common, Echo, Exchange, Mist, Rest, SideCar, Air, Grove, Vine) 📊
 
 ```mermaid
 graph TB
@@ -408,6 +408,7 @@ The `Rust` elements form a workspace at `Land/Cargo.toml`:
 members = [
 	"Element/Common",
 	"Element/Echo",
+	"Element/Exchange",
 	"Element/Maintain",
 	"Element/Mountain",
 	"Element/Air",

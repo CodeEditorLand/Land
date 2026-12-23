@@ -119,6 +119,8 @@ pub mod Require_Current;
 
 pub mod Every_Stub_Route_Has_A_Decision;
 
+pub mod Every_Export_Has_A_Dialect;
+
 /// Every source of the check: `Check.rs` and every leaf, concatenated so
 /// `Check::Evaluators` can derive the evaluated ids from the emitted literals.
 pub const Sources:&str = concat!(
@@ -173,6 +175,7 @@ pub const Sources:&str = concat!(
 	include_str!("Run/Every_Read_Key_Is_Declared.rs"),
 	include_str!("Run/Require_Current.rs"),
 	include_str!("Run/Every_Stub_Route_Has_A_Decision.rs"),
+	include_str!("Run/Every_Export_Has_A_Dialect.rs"),
 );
 
 /// Evaluate the built-in checks against the store and replace the diagnostics
@@ -279,6 +282,8 @@ pub fn Fn(Store:&Path) -> Result<Vec<Diagnostic>, String> {
 	Out.extend(Require_Current::Fn(Store)?);
 
 	Out.extend(Every_Stub_Route_Has_A_Decision::Fn(Store)?);
+
+	Out.extend(Every_Export_Has_A_Dialect::Fn(Store)?);
 
 	// A check that found exactly what the table already holds writes nothing:
 	// the commit is the expensive half of this command on a real store, and the

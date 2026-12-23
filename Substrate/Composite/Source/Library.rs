@@ -47,6 +47,8 @@ pub mod Coordinate;
 
 pub mod Delta;
 
+pub mod Dialect;
+
 pub mod Export;
 
 pub mod Predicate;

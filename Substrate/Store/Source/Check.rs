@@ -223,6 +223,8 @@ fn Defaults_Decl() -> Vec<Type> {
 		("Mining_Replay", "Substrate/Store::Turn", &["Turn", "Candidate"], "every mine turn's written candidates exist in the Candidate table"),
 
 		("Every_Motif_Is_Claimed_Or_Decided", "Substrate/Store::Mined", &["Mined", "Decision"], "every mined motif is claimed or has an Ignore decision: no silent unclaimed motif"),
+
+		("Every_Export_Has_A_Dialect", "Substrate/Store::Export", &["Export", "Dialect"], "every export names a dialect row and an operation that dialect declares"),
 	};
 
 	for Each in Derive() {

@@ -873,6 +873,7 @@ pub fn All() -> Vec<Tabular::Descriptor::Descriptor> {
 		crate::Host::Override::Descriptor(),
 		crate::Host::Substitution::Descriptor(),
 		crate::Export::Descriptor(),
+		crate::Dialect::Descriptor(),
 		crate::Provider::Descriptor(),
 		crate::Transition::Descriptor(),
 		crate::ControlFlow::Descriptor(),

@@ -409,6 +409,10 @@ pub const Host_Contract:TableDefinition<'static, &'static str, &'static [u8]> =
 pub const Export:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Export");
 
+/// One export dialect: name, version, closed operations and digest.
+pub const Dialect:TableDefinition<'static, &'static str, &'static [u8]> =
+	TableDefinition::new("Dialect");
+
 /// One host provider: one host's bindings of a host contract's ports.
 pub const Host_Provider:TableDefinition<'static, &'static str, &'static [u8]> =
 	TableDefinition::new("Host_Provider");

@@ -76,6 +76,7 @@ runtime behavior at compile time:
 | `Mist`     | `Rust`           | `Cargo`                 | `rustc-env` + `--cfg` feature flags                                        |
 | `Rest`     | `Rust`           | `build.rs` + `Cargo`    | `rustc-env` + `--cfg` feature flags                                        |
 | `SideCar`  | `Rust`           | `build.rs` + `Cargo`    | `rustc-env` + `--cfg` feature flags                                        |
+| `Exchange` | `Rust`           | `build.rs` + `Cargo`    | `Identity` build: `rustc-env` `LAND_BUILD_IDENTITY`, no tier env           |
 | `Air`      | `Rust`           | `Cargo`                 | `rustc-env` + `--cfg` feature flags                                        |
 | `Vine`     | `Proto` + `Rust` | `prost-build` + `Cargo` | Port numbers baked into the stubs produced by `prost-build` via `build.rs` |
 | `Cocoon`   | `TypeScript`     | `ESBuild`               | `define` substitution in `Bootstrap`                                       |

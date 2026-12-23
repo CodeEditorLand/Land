@@ -86,6 +86,8 @@ pub mod Host;
 
 pub mod Export;
 
+pub mod Dialect;
+
 pub mod Hook;
 
 pub mod Schedule;

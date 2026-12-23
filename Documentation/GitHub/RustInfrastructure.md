@@ -31,17 +31,18 @@ built upon.
 
 ## Component Summary 📋
 
-| Component  | Crate Type     | Edition | Key Dependencies                                     | Role                                                                                               |
-| ---------- | -------------- | ------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| `Common`   | Library        | 2024    | tauri, async-trait, serde, thiserror                 | Abstract trait definitions, `ActionEffect` system, DTOs                                            |
-| `Echo`     | Library        | 2024    | tokio, crossbeam-deque, `Common`                     | Priority work-stealing task scheduler                                                              |
-| `Mountain` | Binary         | 2024    | `Common`, `Echo`, `Mist`, tauri, tonic, portable-pty | Primary `Tauri` application, `gRPC` server                                                         |
-| `Mist`     | Library+Binary | 2024    | hickory-server, ring, tokio, `Common`                | Local DNS server for `*.editor.land`                                                               |
-| `Air`      | Binary         | 2024    | tokio, tonic, reqwest, `Common`, `Mist`              | Background daemon (updates, indexing, crypto)                                                      |
-| `Rest`     | Binary+Library | 2024    | oxc_allocator, oxc_parser, oxc_transformer, `Common` | `OXC`-based `TypeScript` compiler                                                                  |
-| `SideCar`  | Library        | 2024    | tokio, reqwest, zip, `Common`, `Mist`                | Vendored `Node.js` binary manager                                                                  |
-| `Grove`    | Library+Binary | 2024    | `Common`, wasmtime, tonic, clap                      | WASM sandbox for WASM-compiled extensions                                                          |
-| `Vine`     | Library        | 2024    | tonic-build, prost, prost-types                      | `gRPC` protocol definitions (`Vine.proto`); compiled stubs consumed by `Mountain`, `Cocoon`, `Air` |
+| Component  | Crate Type     | Edition | Key Dependencies                                                                     | Role                                                                                               |
+| ---------- | -------------- | ------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `Common`   | Library        | 2024    | tauri, async-trait, serde, thiserror                                                 | Abstract trait definitions, `ActionEffect` system, DTOs                                            |
+| `Echo`     | Library        | 2024    | tokio, crossbeam-deque, `Common`                                                     | Priority work-stealing task scheduler                                                              |
+| `Mountain` | Binary         | 2024    | `Common`, `Echo`, `Mist`, tauri, tonic, portable-pty                                 | Primary `Tauri` application, `gRPC` server                                                         |
+| `Mist`     | Library+Binary | 2024    | hickory-server, ring, tokio, `Common`                                                | Local DNS server for `*.editor.land`                                                               |
+| `Air`      | Binary         | 2024    | tokio, tonic, reqwest, `Common`, `Mist`                                              | Background daemon (updates, indexing, crypto)                                                      |
+| `Rest`     | Binary+Library | 2024    | oxc_allocator, oxc_parser, oxc_transformer, `Common`                                 | `OXC`-based `TypeScript` compiler                                                                  |
+| `Exchange` | Binary+Library | 2024    | `Composite`, `Compositional`, `Hosted`, `Store`, anyhow, clap, syn; `Identity` build | Element-agnostic export registry                                                                   |
+| `SideCar`  | Library        | 2024    | tokio, reqwest, zip, `Common`, `Mist`                                                | Vendored `Node.js` binary manager                                                                  |
+| `Grove`    | Library+Binary | 2024    | `Common`, wasmtime, tonic, clap                                                      | WASM sandbox for WASM-compiled extensions                                                          |
+| `Vine`     | Library        | 2024    | tonic-build, prost, prost-types                                                      | `gRPC` protocol definitions (`Vine.proto`); compiled stubs consumed by `Mountain`, `Cocoon`, `Air` |
 
 ### Dependency Graph 🗺️
 
@@ -708,6 +709,7 @@ exclude = [
 members = [
 	"Element/Common",
 	"Element/Echo",
+	"Element/Exchange",
 	"Element/Maintain",
 	"Element/Mountain",
 	"Element/Air",

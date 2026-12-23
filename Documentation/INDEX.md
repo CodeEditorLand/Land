@@ -3,8 +3,8 @@
 This index is the entry point for the `Land` documentation set. It links to the
 root [`README.md`](../README.md), every system guide under
 [`Documentation/GitHub/`](GitHub/README.md), every workflow example, every
-filesystem footprint note, every module note and the architecture document of
-all 17 Elements.
+filesystem footprint note, every module note and the architecture or README
+document of all 17 Elements.
 
 ```mermaid
 graph TB
@@ -113,7 +113,8 @@ graph TB
 
 ## Per-Element Architecture 🏗️
 
-Each entry is the architecture document of its own Element repository.
+Each entry links the architecture document of its Element repository, or its
+README where no `Architecture.md` exists.
 
 | Element    | Document                                                                                                   |
 | ---------- | ---------------------------------------------------------------------------------------------------------- |

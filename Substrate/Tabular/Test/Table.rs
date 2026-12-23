@@ -146,6 +146,7 @@ fn Every_Table_Is_Typed_Named_And_Unique() {
 		Host_Override,
 		Host_Substitution,
 		Export,
+		Dialect,
 		HostTemplate,
 		S2Policy,
 		Provider,
@@ -160,7 +161,7 @@ fn Every_Table_Is_Typed_Named_And_Unique() {
 		S2Link,
 	];
 
-	assert_eq!(Tables.len(), 102);
+	assert_eq!(Tables.len(), 103);
 
 	let mut Seen = BTreeSet::new();
 

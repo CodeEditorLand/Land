@@ -3,8 +3,8 @@
 //! ## Contract
 //!
 //! - `Export::Validate` MUST accept a valid `Composite::Export` row whose
-//!   digest matches its text form and MUST refuse a stale digest, a bad kind,
-//!   an id outside its owner namespace and a duplicate list entry.
+//!   digest matches its text form and MUST refuse a stale digest, an empty
+//!   operation, an id outside its owner namespace and a duplicate list entry.
 //! - `Export::Write`/`Read` MUST round-trip rows and their digests.
 //! - `Export::From_Export` MUST compute the digest from the pure declaration.
 //!
@@ -45,7 +45,8 @@ fn Row() -> Export::Type {
 	let Record = Composite::Export::Export::New(
 		"Rest/transform",
 		"Rest",
-		"Capability",
+		"rest.assembly",
+		"capability",
 		"Composite/Assembly",
 		"0.0.1",
 		&[],
@@ -88,7 +89,7 @@ fn A_Stale_Digest_Is_Refused() {
 fn A_Bad_Row_Is_Refused() {
 	let mut Each = Row();
 
-	Each.Kind = String::from("Widget");
+	Each.Operation = String::new();
 
 	assert!(Export::Validate(Path::new(""), &Each).is_err());
 

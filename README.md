@@ -1376,8 +1376,8 @@ git clone --depth 2 --recurse-submodules --remote-submodules ssh://git@github.co
 > [!IMPORTANT]
 >
 > `Element` is itself a repository. The remaining Elements - `Air`, `Cache`,
-> `Echo`, `Grove`, `Maintain`, `Mist`, `SideCar`, `Vine`, `Water` and `Worker` -
-> are registered in
+> `Echo`, `Exchange`, `Grove`, `Maintain`, `Mist`, `SideCar`, `Vine`, `Water`
+> and `Worker` - are registered in
 > [`Element/.gitmodules`](https://github.com/CodeEditorLand/Element/tree/Current/.gitmodules),
 > not in the root manifest.
 

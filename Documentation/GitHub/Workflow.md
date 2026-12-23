@@ -136,30 +136,31 @@ complementing these workflows. A comprehensive master index is available at
 
 ## Per-Element Architecture 🏗️
 
-Each Element has an `Architecture.md` in its `Documentation/GitHub/` directory.
-The companion document covers internal module structure, data flow, and
+Each Element with a `Documentation/GitHub/` directory has an `Architecture.md`
+there. The companion document covers internal module structure, data flow, and
 component-specific implementation details.
 
 - Fifteen Elements have an `Architecture.md` on disk.
-- `Cache` has no `Architecture.md` on disk and is omitted from this table.
+- `Exchange` and `Water` have no `Architecture.md` on disk and are omitted from
+  this table.
 
-| Element    | Language   | Role                           | Doc                                                                                                          |
-| ---------- | ---------- | ------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| `Air`      | Rust       | Background daemon              | [Architecture](https://github.com/CodeEditorLand/Air/tree/Current/Documentation/GitHub/Architecture.md)      |
-| `Cocoon`   | TypeScript | Node.js extension host         | [Architecture](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md)   |
-| `Common`   | Rust       | Abstract core library          | [Architecture](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/Architecture.md)   |
-| `Echo`     | Rust       | Work-stealing scheduler        | [Architecture](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md)     |
-| `Grove`    | Rust       | WASM extension host            | [Architecture](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/Architecture.md)    |
-| `Maintain` | Rust       | Build system and CI/CD toolkit | [Architecture](https://github.com/CodeEditorLand/Maintain/tree/Current/Documentation/GitHub/Architecture.md) |
-| `Mist`     | Rust       | DNS isolation server           | [Architecture](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/Architecture.md)     |
-| `Mountain` | Rust       | Native backend (Tauri)         | [Architecture](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) |
-| `Output`   | Shell      | Build driver (`Rest Server`)   | [Architecture](https://github.com/CodeEditorLand/Output/tree/Current/Documentation/GitHub/Architecture.md)   |
-| `Rest`     | Rust       | OXC TypeScript compiler        | [Architecture](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/Architecture.md)     |
-| `SideCar`  | Rust       | Vendored runtime manager       | [Architecture](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)  |
-| `Sky`      | TypeScript | UI component layer             | [Architecture](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md)      |
-| `Vine`     | Protocol   | gRPC protocol definitions      | [Architecture](https://github.com/CodeEditorLand/Vine/tree/Current/Documentation/GitHub/Architecture.md)     |
-| `Wind`     | TypeScript | Frontend service layer         | [Architecture](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md)     |
-| `Worker`   | TypeScript | Service worker                 | [Architecture](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/Architecture.md)   |
+| Element    | Language   | Role                                        | Doc                                                                                                          |
+| ---------- | ---------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `Air`      | Rust       | Background daemon                           | [Architecture](https://github.com/CodeEditorLand/Air/tree/Current/Documentation/GitHub/Architecture.md)      |
+| `Cache`    | Rust       | Process-wide mmap and canonical-path caches | [Architecture](https://github.com/CodeEditorLand/Cache/tree/Current/Documentation/GitHub/Architecture.md)    |
+| `Cocoon`   | TypeScript | Node.js extension host                      | [Architecture](https://github.com/CodeEditorLand/Cocoon/tree/Current/Documentation/GitHub/Architecture.md)   |
+| `Common`   | Rust       | Abstract core library                       | [Architecture](https://github.com/CodeEditorLand/Common/tree/Current/Documentation/GitHub/Architecture.md)   |
+| `Echo`     | Rust       | Work-stealing scheduler                     | [Architecture](https://github.com/CodeEditorLand/Echo/tree/Current/Documentation/GitHub/Architecture.md)     |
+| `Grove`    | Rust       | WASM extension host                         | [Architecture](https://github.com/CodeEditorLand/Grove/tree/Current/Documentation/GitHub/Architecture.md)    |
+| `Maintain` | Rust       | Build system and CI/CD toolkit              | [Architecture](https://github.com/CodeEditorLand/Maintain/tree/Current/Documentation/GitHub/Architecture.md) |
+| `Mist`     | Rust       | DNS isolation server                        | [Architecture](https://github.com/CodeEditorLand/Mist/tree/Current/Documentation/GitHub/Architecture.md)     |
+| `Mountain` | Rust       | Native backend (Tauri)                      | [Architecture](https://github.com/CodeEditorLand/Mountain/tree/Current/Documentation/GitHub/Architecture.md) |
+| `Rest`     | Rust       | OXC TypeScript compiler                     | [Architecture](https://github.com/CodeEditorLand/Rest/tree/Current/Documentation/GitHub/Architecture.md)     |
+| `SideCar`  | Rust       | Vendored runtime manager                    | [Architecture](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)  |
+| `Sky`      | TypeScript | UI component layer                          | [Architecture](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md)      |
+| `Vine`     | Protocol   | gRPC protocol definitions                   | [Architecture](https://github.com/CodeEditorLand/Vine/tree/Current/Documentation/GitHub/Architecture.md)     |
+| `Wind`     | TypeScript | Frontend service layer                      | [Architecture](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md)     |
+| `Worker`   | TypeScript | Service worker                              | [Architecture](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/Architecture.md)   |
 
 ---
 
