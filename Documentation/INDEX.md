@@ -130,7 +130,7 @@ Each entry is the architecture document of its own Element repository.
 | `SideCar`  | [`SideCar`](https://github.com/CodeEditorLand/SideCar/tree/Current/Documentation/GitHub/Architecture.md)   |
 | `Sky`      | [`Sky`](https://github.com/CodeEditorLand/Sky/tree/Current/Documentation/GitHub/Architecture.md)           |
 | `Vine`     | [`Vine`](https://github.com/CodeEditorLand/Vine/tree/Current/Documentation/GitHub/Architecture.md)         |
-| `Water`    | [`Water`](https://github.com/CodeEditorLand/Water/tree/Current/README.md)                                   |
+| `Water`    | [`Water`](https://github.com/CodeEditorLand/Water/tree/Current/README.md)                                  |
 | `Wind`     | [`Wind`](https://github.com/CodeEditorLand/Wind/tree/Current/Documentation/GitHub/Architecture.md)         |
 | `Worker`   | [`Worker`](https://github.com/CodeEditorLand/Worker/tree/Current/Documentation/GitHub/Architecture.md)     |
 

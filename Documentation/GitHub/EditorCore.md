@@ -18,8 +18,8 @@
 >   locally).
 > - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
->   trees; `SurfaceTree::Elements()` is empty at HEAD.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated` trees;
+>   `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -190,9 +190,9 @@ Wind/Source/Effect/<Service>/
 > `IMainProcessService`/`IChannel` over `MountainIPCInvoke` (with
 > `ChannelEventBridge`, tier routing and `cocoon:request`), `Source/Shim/*`
 > holds the optional `TierShim`-gated interceptors, `Source/IPC/*` holds the
-> generated channel/event tables, and `Source/Configuration/{Route,RouteCatalog}.ts`
-> owns the route manifest. The install entry is
-> `Source/Function/Install/Function/Install.ts`.
+> generated channel/event tables, and
+> `Source/Configuration/{Route,RouteCatalog}.ts` owns the route manifest. The
+> install entry is `Source/Function/Install/Function/Install.ts`.
 >
 > Sky's bridge has also moved on: `Function/Sky/Bridge.ts` prunes duplicate
 > installs behind a `RegisteredChannels` guard; `Bridge/Services.d.ts` declares

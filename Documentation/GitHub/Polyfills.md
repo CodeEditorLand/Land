@@ -18,8 +18,8 @@
 >   locally).
 > - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
->   trees; `SurfaceTree::Elements()` is empty at HEAD.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated` trees;
+>   `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -125,8 +125,8 @@ directory:
   window maximize)
 - `InstallDiagnostics.ts` - language diagnostics relay to `Monaco`
 - `InstallEditorAndOutput.ts` - `sky://workspace/applyEdit`, `save`, `saveAll`,
-  `saveAs`, and output-channel channels (`create`, `append`, `clear`,
-  `replace`, `show`, `hide`, `dispose`)
+  `saveAs`, and output-channel channels (`create`, `append`, `clear`, `replace`,
+  `show`, `hide`, `dispose`)
 - `InstallEditorOperations.ts` - `Monaco` content debounce (300 ms) ->
   `sky:model:contentChanged` -> `$acceptModelChanged` -> `Cocoon`
   `onDidChangeTextDocument`
@@ -135,8 +135,8 @@ directory:
   `ILanguageFeaturesService.inlineCompletionsProvider.register()` relay
 - `InstallLanguageFeatures.ts` - wildcard Monaco language-feature providers
   forwarding `language:provide*` / `language:prepare*` channels (including the
-  six newer formatting, color-presentation, multi-document-highlight,
-  drop-edit, prepare-paste and paste-edit channels)
+  six newer formatting, color-presentation, multi-document-highlight, drop-edit,
+  prepare-paste and paste-edit channels)
 - `InstallProgressTerminalWorkspace.ts` - progress notifications and terminal
   events
 - `InstallScm.ts` - `SCM` provider registration with 10 x 200 ms retry for
@@ -293,7 +293,7 @@ owns the compiled tree and the build entry hands work to `Rest Server`:
 `Rewrite` now owns the concrete polyfill contracts: `FileProtocol` routes to
 Mountain's `extensions:get` / `file:read`; `IPCRenderer` installs real Tauri
 listeners with event mapping; `Process` forwards nativeHost commands; `Search`
-clears its cache; `Webview` emits host-aware `BlobScript` and CSP; 
+clears its cache; `Webview` emits host-aware `BlobScript` and CSP;
 `CELExposeAccessor` exposes `OutputChannelRegistry` and `Decorations` plus
 aliases; and `ModuleBootstrap` installs the MessagePort pair. `Substitute`
 places the real provider modules (4 realised contracts across 3 providers:

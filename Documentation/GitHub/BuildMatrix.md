@@ -18,8 +18,8 @@
 >   locally).
 > - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
->   trees; `SurfaceTree::Elements()` is empty at HEAD.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated` trees;
+>   `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -58,10 +58,10 @@ runtime behavior at compile time:
 - Each Element consumer reads from the same `.env.Land*` files.
 - If a tier flag flips, every Element picks up the change through its own build
   system.
-- The canonical route record has **37 build profiles** mapped onto **18
-  Mountain presets** (`Mountain/Configuration/Source/Route.rs` `PROFILES` /
-  `PRESETS`, mirrored by Vine and Cocoon); the rows above are representative
-  env-file combinations, not the full profile list.
+- The canonical route record has **37 build profiles** mapped onto **18 Mountain
+  presets** (`Mountain/Configuration/Source/Route.rs` `PROFILES` / `PRESETS`,
+  mirrored by Vine and Cocoon); the rows above are representative env-file
+  combinations, not the full profile list.
 - `PostHog` rows are historical: `PostHog` is decommissioned and telemetry is
   `OTLP`-only, dev opt-in.
 
@@ -149,13 +149,13 @@ Variables are grouped by domain:
 
 Tier flags that gate how Elements communicate with each other.
 
-| Variable                  | Default      | Description                                                                                                                                                                                                                                                 |
-| :------------------------ | :----------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `TierHTTPProxy`           | `HandRolled` |                                                                                                                                                                                                                                                             |
+| Variable                  | Default      | Description                                                                                                                                                                                                                                    |
+| :------------------------ | :----------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `TierHTTPProxy`           | `HandRolled` |                                                                                                                                                                                                                                                |
 | `TierIPC`                 | `Mountain`   | IPC routing tier for `Wind` `TauriMainProcessService`. `Mountain` = all calls to native backend; `NodeDeferred` = `Mountain` first, `Cocoon` fallback on miss; `Node` = all calls to `Cocoon` `Node.js`. Runtime switch - no rebuild required. |
-| `TierLogger`              | `Standard`   |                                                                                                                                                                                                                                                             |
-| `TierRemoteProcedureCall` | `gRPC`       | Transport + communication                                                                                                                                                                                                                                   |
-| `TierSchemeAssets`        | `FileSystem` |                                                                                                                                                                                                                                                             |
+| `TierLogger`              | `Standard`   |                                                                                                                                                                                                                                                |
+| `TierRemoteProcedureCall` | `gRPC`       | Transport + communication                                                                                                                                                                                                                      |
+| `TierSchemeAssets`        | `FileSystem` |                                                                                                                                                                                                                                                |
 
 ### File System & Search 🧩
 

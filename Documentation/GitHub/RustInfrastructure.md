@@ -479,9 +479,9 @@ services that would degrade UI performance if run in the main process.
 The `Air` binary exposes `Start`, `Status`, `Restart`, `Config`, `Metrics`,
 `Logs` and `Debug` verbs. `Configuration/` loads TOML with schema validation,
 env overrides and hot reload; `Logging/` adds structured entries, rotation and
-sensitive-data filtering. Health checks use `HealthCheckConfig` thresholds
-(30 s interval, 100 history records, 3 consecutive failures, 5000 ms response,
-auto recovery on, 60 s recovery timeout) and four degradation levels.
+sensitive-data filtering. Health checks use `HealthCheckConfig` thresholds (30 s
+interval, 100 history records, 3 consecutive failures, 5000 ms response, auto
+recovery on, 60 s recovery timeout) and four degradation levels.
 `ApplicationState` tracks resource usage and stored limits (including a
 10-connection Mountain-client ceiling); `CheckResourceLimits` enforces them only
 when called.
@@ -627,10 +627,10 @@ extensions in a sandboxed environment using `WASMtime`.
 Its `WASMConfig` exposes memory limit, max execution time, WASI, debug, threads,
 host-memory and fuel flags; `MemoryLimits` defaults to 512 MB max / 64 MB
 initial, 10 memories, 10 tables and 100 instances, with a 100 ms epoch ticker.
-The API tree covers authentication, chat, commands, comments, debug,
-extensions, l10n, language, lm, notebooks, SCM, tasks, terminal, testing,
-webview, window and workspace namespaces; `l10n` does positional `{n}`
-substitution and synthesizes its bundle/uri from `VSCODE_L10N_URI`.
+The API tree covers authentication, chat, commands, comments, debug, extensions,
+l10n, language, lm, notebooks, SCM, tasks, terminal, testing, webview, window
+and workspace namespaces; `l10n` does positional `{n}` substitution and
+synthesizes its bundle/uri from `VSCODE_L10N_URI`.
 
 ### Architecture 🏗️
 
@@ -675,11 +675,11 @@ Vine's client policy bounds every connect attempt by the remaining
 peer `TcpConnectInfo` through the wrapper; Mountain and Air adopt the same
 connection limit and peer-policy rules.
 
-| File                             | Purpose                                                    |
-| -------------------------------- | ---------------------------------------------------------- |
+| File                             | Purpose                                                                             |
+| -------------------------------- | ----------------------------------------------------------------------------------- |
 | `Element/Vine/Proto/Vine.proto`  | Core service contracts (`MountainService`, `CocoonService`: four generic RPCs each) |
-| `Element/Vine/build.rs`          | `prost-build` codegen invocation                           |
-| `Element/Vine/Source/Library.rs` | Re-exports compiled types for consumers                    |
+| `Element/Vine/build.rs`          | `prost-build` codegen invocation                                                    |
+| `Element/Vine/Source/Library.rs` | Re-exports compiled types for consumers                                             |
 
 Protocol evolution is centralised here - adding or changing an RPC updates one
 `.proto` file and all consumers rebuild against the new stubs.
@@ -687,8 +687,8 @@ Protocol evolution is centralised here - adding or changing an RPC updates one
 The per-method typed RPCs were retired once the generated `MainContext` table
 covered every `MainThread*` surface: both services now expose only the four
 generic RPCs, and the typed handler modules under
-`Element/Mountain/Configuration/Source/RPC/CocoonService/` are legacy
-reference only (the only typed handlers with a live caller are
+`Element/Mountain/Configuration/Source/RPC/CocoonService/` are legacy reference
+only (the only typed handlers with a live caller are
 `Initialization::CancelOperation` and `Terminal::ResizeTerminal`).
 
 ## Rust Build Configuration 🔧

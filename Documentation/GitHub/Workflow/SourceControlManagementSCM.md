@@ -12,13 +12,13 @@
 > live-derived fallbacks), and input-box enablement/visibility plus provider
 > events update the shim state. SCM quick-diff providers are registered with
 > `IQuickDiffService` (primary/secondary from `$scm:updateSourceControl`,
-> contributed from `$scm:registerQuickDiffProvider`; their
-> `getOriginalResource` calls `quickDiff.provideOriginalResource` /
-> `scm.provideOriginalResource`), the registrations are typed through
-> `CelQuickDiffServiceLike` in `Services.d.ts`, and Mountain sends
+> contributed from `$scm:registerQuickDiffProvider`; their `getOriginalResource`
+> calls `quickDiff.provideOriginalResource` / `scm.provideOriginalResource`),
+> the registrations are typed through `CelQuickDiffServiceLike` in
+> `Services.d.ts`, and Mountain sends
 > `ExtHostQuickDiff$acceptSourceControlDiffInformation` from the editor
-> diff-info feed. Limits: the shim is still minimal (extension resource state
-> is not deeply integrated). Details below are historical where they disagree.
+> diff-info feed. Limits: the shim is still minimal (extension resource state is
+> not deeply integrated). Details below are historical where they disagree.
 
 **Goal:**
 

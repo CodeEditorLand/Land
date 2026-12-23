@@ -1,21 +1,20 @@
 globalThis.tailwind = globalThis.tailwind || {};
 
 globalThis.tailwind.config = {
-
 	darkMode: "class",
 
 	theme: {
 		extend: {
 			borderRadius: {
-				"DEFAULT": "0px",
+				DEFAULT: "0px",
 
-				"full": "9999px",
+				full: "9999px",
 
-				"lg": "0px",
+				lg: "0px",
 
-				"md": "0px",
+				md: "0px",
 
-				"sm": "0px",
+				sm: "0px",
 			},
 
 			colors: {
@@ -99,15 +98,15 @@ globalThis.tailwind.config = {
 			},
 
 			fontFamily: {
-				"body": ['"Instrument Sans"', "sans-serif"],
+				body: ['"Instrument Sans"', "sans-serif"],
 
-				"headline": ['"Afacad Flux"', "sans-serif"],
+				headline: ['"Afacad Flux"', "sans-serif"],
 
-				"label": ['"Instrument Sans"', "sans-serif"],
+				label: ['"Instrument Sans"', "sans-serif"],
 
-				"mono": ['"Source Code Pro"', "monospace"],
+				mono: ['"Source Code Pro"', "monospace"],
 
-				"title": ['"Instrument Sans"', "sans-serif"],
+				title: ['"Instrument Sans"', "sans-serif"],
 			},
 
 			fontSize: {
@@ -221,7 +220,7 @@ globalThis.tailwind.config = {
 
 				"page-margin": "16px",
 
-				"section": "24px",
+				section: "24px",
 			},
 
 			transitionDelay: {

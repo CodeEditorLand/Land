@@ -6,13 +6,12 @@
 > `Passthrough` fallback). `Water`'s surface dictionary has 403 rows and the
 > `FeatureSurface` map covers 32 provider variants; the current generated
 > `Surfaces.rs` has 402 rows (28 Native / 374 Passthrough).
-> `LanguageFeatures::REGISTRATION` has 37 rows and
-> `MAIN_REGISTRATION` 35 rows; `FeatureSurface` maps 32 provider variants
-> (including the new `DocumentRangeSemanticTokens`, `NewSymbolNames` and
-> `StructuralDiff`). `Environment/LanguageFeatureProvider` gained 7 provider
-> dispatch paths and 9 modules, and provider lookup now matches selectors by
-> language, scheme and pattern. Details below are historical where they
-> disagree.
+> `LanguageFeatures::REGISTRATION` has 37 rows and `MAIN_REGISTRATION` 35 rows;
+> `FeatureSurface` maps 32 provider variants (including the new
+> `DocumentRangeSemanticTokens`, `NewSymbolNames` and `StructuralDiff`).
+> `Environment/LanguageFeatureProvider` gained 7 provider dispatch paths and 9
+> modules, and provider lookup now matches selectors by language, scheme and
+> pattern. Details below are historical where they disagree.
 
 **Goal:**
 

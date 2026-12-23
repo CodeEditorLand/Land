@@ -6,34 +6,34 @@
 > controllers, proxies test runs to Cocoon (`ExtHostTesting$runControllerTests`)
 > and publishes results over `sky://tests/*`; `Track/MainThread` acknowledges
 > testing registrations and emits the same channel family. Sky's
-> `Bridge/InstallTests` registers `ITestController` adapters with `ITestService`,
-> applies run/profile/diff updates and keeps coverage as a DOM relay. Details
-> below are historical where they disagree.
+> `Bridge/InstallTests` registers `ITestController` adapters with
+> `ITestService`, applies run/profile/diff updates and keeps coverage as a DOM
+> relay. Details below are historical where they disagree.
 >
-> **Wave 8 testing callbacks:** when a run becomes terminal, Mountain's
+> **Testing callbacks:** when a run becomes terminal, Mountain's
 > `TestProvider`/`MainThreadTesting` serialize the stored per-test results and
 > send `ExtHostTesting$publishTestResults` to Cocoon, which fires
 > `vscode.tests.onDidChangeTestResults`; run state moves
 > `RunStarted -> ResultsPublished -> RunDisposed` (pruned/unregistered runs get
 > `ExtHostTesting$disposeRun`). Profile changes send
 > `ExtHostTesting$setDefaultRunProfiles`, ext-host diff subscription replays
-> stored batches as `ExtHostTesting$acceptDiff`, and Sky's `InstallTests`
-> relays follow-ups (`ExtHostTesting$provideTestFollowups`,
+> stored batches as `ExtHostTesting$acceptDiff`, and Sky's `InstallTests` relays
+> follow-ups (`ExtHostTesting$provideTestFollowups`,
 > `ExtHostTesting$executeTestFollowup`, `ExtHostTesting$disposeTestFollowups`),
 > related tests (`ExtHostTesting$getTestsRelatedToCode`) and workbench
-> cancellation (`ExtHostTesting$cancelExtensionTestRun`). The `Cancelled`
-> branch is sent by Sky for workbench cancellations and by Mountain's
-> `MainThreadTesting.unregisterTestController` for non-terminal runs;
-> Mountain records the outcome when the ext host reports
-> `$finishedExtensionTestRun` with real per-test results.
-> For workbench-owned runs (the `ITestService.runResolvedTests` path), Sky's
-> `InstallTests` mirrors vanilla `MainThreadTesting`: on
-> `ITestResultService.onResultsChanged` a `completed` result is serialized
-> with `toJSONWithMessages()` and sent as `ExtHostTesting$publishTestResults`,
-> a `removed` result as `ExtHostTesting$disposeRun`, and
-> `ITestProfileService.onDidChange` sends `ExtHostTesting$setDefaultRunProfiles`.
-> Runs Sky created from `sky://tests/run-started` are skipped there because
-> Mountain publishes them from its own run registry.
+> cancellation (`ExtHostTesting$cancelExtensionTestRun`). The `Cancelled` branch
+> is sent by Sky for workbench cancellations and by Mountain's
+> `MainThreadTesting.unregisterTestController` for non-terminal runs; Mountain
+> records the outcome when the ext host reports `$finishedExtensionTestRun` with
+> real per-test results. For workbench-owned runs (the
+> `ITestService.runResolvedTests` path), Sky's `InstallTests` mirrors vanilla
+> `MainThreadTesting`: on `ITestResultService.onResultsChanged` a `completed`
+> result is serialized with `toJSONWithMessages()` and sent as
+> `ExtHostTesting$publishTestResults`, a `removed` result as
+> `ExtHostTesting$disposeRun`, and `ITestProfileService.onDidChange` sends
+> `ExtHostTesting$setDefaultRunProfiles`. Runs Sky created from
+> `sky://tests/run-started` are skipped there because Mountain publishes them
+> from its own run registry.
 
 > [!IMPORTANT] **Current architecture (supersedes the details below).** Where
 > this document and the source disagree, the source wins.
@@ -53,8 +53,8 @@
 >   locally).
 > - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
->   trees; `SurfaceTree::Elements()` is empty at HEAD.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated` trees;
+>   `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any

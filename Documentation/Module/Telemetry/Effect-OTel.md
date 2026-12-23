@@ -1,8 +1,7 @@
 # Effect-TS + OpenTelemetry - Integration Pattern
 
-> [!IMPORTANT]
-> **Current state:** `Wind` and `Cocoon` no longer use `Effect-TS` or
-> `@effect/opentelemetry`; this document describes a historical integration
+> [!IMPORTANT] **Current state:** `Wind` and `Cocoon` no longer use `Effect-TS`
+> or `@effect/opentelemetry`; this document describes a historical integration
 > pattern. `PostHog` is decommissioned and there is no `PostHog` span processor
 > or `posthog-js` sink. Current telemetry is `OTLP`-only and dev opt-in, with
 > Unix-epoch nanosecond span timestamps.

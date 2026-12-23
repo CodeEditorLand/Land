@@ -1,11 +1,10 @@
 # Land Telemetry - Overview
 
-> [!IMPORTANT]
-> **Current state:** telemetry is `OTLP`-only and dev opt-in. `PostHog` is
-> decommissioned; every `PostHog` reference below is historical and inert. Span
-> timestamps are Unix-epoch nanoseconds. `Mountain`, `Cocoon` and the renderer
-> emit spans; there is no `Output` Element (the `Output` rows below are
-> historical - `Rest` owns the compiled tree).
+> [!IMPORTANT] **Current state:** telemetry is `OTLP`-only and dev opt-in.
+> `PostHog` is decommissioned; every `PostHog` reference below is historical and
+> inert. Span timestamps are Unix-epoch nanoseconds. `Mountain`, `Cocoon` and
+> the renderer emit spans; there is no `Output` Element (the `Output` rows below
+> are historical - `Rest` owns the compiled tree).
 
 Telemetry in `Land` flows through one `OTLP` pipe.
 
@@ -48,13 +47,13 @@ graph TB
 The implementation is spread across the `Maintain` scripts and the `Rust` and
 `TypeScript` Elements.
 
-| Layer      | File or Module                                                                  | Pipe(s)            |
-| ---------- | ------------------------------------------------------------------------------- | ------------------ |
-| `Mountain` | `Element/Mountain/Configuration/Source/IPC/DevLog/EmitOTLPSpan.rs`              | `OTLP`             |
-| `Mountain` | `Element/Mountain/Configuration/Source/Telemetry/`                              | `OTLP` (`tracing`) |
-| `Cocoon`   | `Element/Cocoon/Source/Telemetry/OTLPBridge.ts`                                 | `OTLP`             |
-| `Sky`      | `Element/Sky/Source/Workbench/TelemetryBridge.astro`                            | `OTLP`             |
-| `Sidecars` | `Element/Common/Configuration/Source/Telemetry/` re-exports `Capture*::Fn`      | `OTLP`             |
+| Layer      | File or Module                                                             | Pipe(s)            |
+| ---------- | -------------------------------------------------------------------------- | ------------------ |
+| `Mountain` | `Element/Mountain/Configuration/Source/IPC/DevLog/EmitOTLPSpan.rs`         | `OTLP`             |
+| `Mountain` | `Element/Mountain/Configuration/Source/Telemetry/`                         | `OTLP` (`tracing`) |
+| `Cocoon`   | `Element/Cocoon/Source/Telemetry/OTLPBridge.ts`                            | `OTLP`             |
+| `Sky`      | `Element/Sky/Source/Workbench/TelemetryBridge.astro`                       | `OTLP`             |
+| `Sidecars` | `Element/Common/Configuration/Source/Telemetry/` re-exports `Capture*::Fn` | `OTLP`             |
 
 `Sky` loads the bridge from `Element/Sky/Source/Workbench/TelemetryBridge.astro`
 behind `import.meta.env.DEV`. The `PostHog` bridge paths and the historical
@@ -100,18 +99,18 @@ client in the current tree.
 `.env.Land.Telemetry` is the single source of truth for the `OTLP` pipe. Every
 layer reads it at boot.
 
-| Var       | Default                 | Effect                                         |
-| --------- | ----------------------- | ---------------------------------------------- |
-| `Pipe`    | `http://127.0.0.1:4318` | `OTLP` collector endpoint                      |
-| `Emit`    | `true`                  | Toggle for the `OTLP` pipe                     |
+| Var       | Default                 | Effect                                          |
+| --------- | ----------------------- | ----------------------------------------------- |
+| `Pipe`    | `http://127.0.0.1:4318` | `OTLP` collector endpoint                       |
+| `Emit`    | `true`                  | Toggle for the `OTLP` pipe                      |
 | `Capture` | `true`                  | Master telemetry kill - short-circuits the pipe |
-| `Trace`   | `all`                   | `RUST_LOG`-like span filter                    |
-| `Record`  | `0`                     | Mirror payloads to a per-session `NDJSON`      |
+| `Trace`   | `all`                   | `RUST_LOG`-like span filter                     |
+| `Record`  | `0`                     | Mirror payloads to a per-session `NDJSON`       |
 
-`PostHog`-era keys (`Authorize`, `Beam`, `Report`, `Brand`, `Throttle`, `Buffer`,
-`Batch`, `Cap`, `Replay`, `Ask`) and the `.env.Land.PostHog*` files are
-historical and no longer read. The old `OTLPEndpoint`/`OTLPEnabled` names also
-survive only in historical sample files.
+`PostHog`-era keys (`Authorize`, `Beam`, `Report`, `Brand`, `Throttle`,
+`Buffer`, `Batch`, `Cap`, `Replay`, `Ask`) and the `.env.Land.PostHog*` files
+are historical and no longer read. The old `OTLPEndpoint`/`OTLPEnabled` names
+also survive only in historical sample files.
 
 ---
 

@@ -18,8 +18,8 @@
 >   locally).
 > - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
->   trees; `SurfaceTree::Elements()` is empty at HEAD.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated` trees;
+>   `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -76,7 +76,8 @@ The **Land** build has six stages:
 6. **Re-sign** - `Maintain Script Sign` strips quarantine bits and re-applies
    entitlements; `Maintain Script Notarize` then submits the bundle and staples
    the ticket, and `Maintain Script Updater` signs the updater artefacts and
-   writes the manifest (see [`Building.md`](Building.md#signing-notarization--updater-distribution))
+   writes the manifest (see
+   [`Building.md`](Building.md#signing-notarization--updater-distribution))
 
 ```mermaid
 sequenceDiagram
@@ -163,7 +164,8 @@ The build script invokes, in sequence:
     - Applies `Entitlements.plist` (hardened runtime + JIT + file-picker TCC)
     - Reads `BundleLevel`, `CopyToDesktop`, and `MountainDir`
     - On Windows signs the installer with `signtool`; on Linux detach-signs the
-      package with `gpg` (see [`Building.md`](Building.md#signing-notarization--updater-distribution))
+      package with `gpg` (see
+      [`Building.md`](Building.md#signing-notarization--updater-distribution))
     - Invoked automatically by `Maintain Build`:
         ```sh
         BundleLevel=debug Element/Maintain/Target/release/Maintain Script Sign
@@ -215,10 +217,9 @@ There is no `.env.Land.Production.Sample`; production configuration uses
 activate when `NODE_ENV=production` or when the active `Profile` contains
 `release`.
 
-> [!NOTE]
-> `PostHog` is decommissioned and its `.env.Land.PostHog*` files are no longer
-> shipped; the row is kept as historical naming only. Telemetry is `OTLP`-only
-> and dev opt-in.
+> [!NOTE] `PostHog` is decommissioned and its `.env.Land.PostHog*` files are no
+> longer shipped; the row is kept as historical naming only. Telemetry is
+> `OTLP`-only and dev opt-in.
 
 ### Profile-to-File Mapping ⚙️
 
@@ -269,10 +270,10 @@ Each build profile loads a specific combination of env files:
 The canonical route record (`Mountain/Configuration/Source/Route.rs`, mirrored
 by Vine `Route::PROFILES` and Cocoon `ProfilePresets`) defines **37 build
 profiles** (35 Vine profiles plus Mountain's `oxc-bundle` and `swc-bundle`)
-mapped onto **18 canonical Mountain route presets** (`PRESETS`). The table
-above lists the commonly used subset; `Maintain Build --help` prints the full
-list. `web-browser` is the browser deployment without Tauri; `release-*`
-variants cover embedded, IPC and minimal release shapes.
+mapped onto **18 canonical Mountain route presets** (`PRESETS`). The table above
+lists the commonly used subset; `Maintain Build --help` prints the full list.
+`web-browser` is the browser deployment without Tauri; `release-*` variants
+cover embedded, IPC and minimal release shapes.
 
 ### Program Launch Options 💻
 

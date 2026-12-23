@@ -460,17 +460,17 @@ Maintain Build --Profile debug-electron-bundled
 
 ## Signing, Notarization & Updater Distribution 🔐
 
-`Maintain Script` exposes the distribution steps as separate verbs, so each
-runs on the host that owns its signing material. The settings live under
-`binary` in `.vscode/land-config.json`.
+`Maintain Script` exposes the distribution steps as separate verbs, so each runs
+on the host that owns its signing material. The settings live under `binary` in
+`.vscode/land-config.json`.
 
-| Verb                      | Host      | Configuration                                                                                                                                   | What it runs                                                                                                                                                                                        |
-| ------------------------- | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Maintain Script Sign`    | macOS     | `binary.sign.macos` (`identity`, `entitlements`, `hardened_runtime`, `gatekeeper_assess`)                                                       | `xattr -cr`, `codesign --force --deep --sign <identity> --entitlements`, `codesign --verify --deep --strict`; optional `spctl --assess`                                                              |
-| `Maintain Script Sign`    | Windows   | `binary.sign.windows` (`certificate`, `thumbprint`, `timestamp_server`, `tsa_can_only_access_urls`)                                             | `signtool sign /fd SHA256` per `.exe`/`.msi` with `/f <certificate>` (certificate file) or `/sha1 <thumbprint>` (certificate store; both flags when both are set), then `signtool verify /pa`         |
-| `Maintain Script Sign`    | Linux     | `binary.sign.linux` (`gpg_key`, `gpg_passphrase_env`)                                                                                           | `gpg --batch --yes --armor --detach-sign --local-user <key>` into `<package>.asc`, then `gpg --verify`                                                                                               |
-| `Maintain Script Notarize` | macOS    | `binary.notarize.macos` (`apple_id`, `team_id`, `password_env`, or `key_path`, `key_id`, `issuer`)                                              | `ditto` zip, `xcrun notarytool submit ... --wait` with Apple-ID or App Store Connect API-key credentials, `xcrun stapler staple`, `xcrun stapler validate`, `spctl --assess`                          |
-| `Maintain Script Updater` | any       | `binary.updater` (`enabled`, `endpoints`, `pubkey`)                                                                                             | `pnpm tauri signer sign --app-version <version>` for artefacts without a `.sig`, verifies each `.sig` structurally against `pubkey`, then writes `bundle/updater/latest.json`                           |
+| Verb                       | Host    | Configuration                                                                                       | What it runs                                                                                                                                                                                  |
+| -------------------------- | ------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Maintain Script Sign`     | macOS   | `binary.sign.macos` (`identity`, `entitlements`, `hardened_runtime`, `gatekeeper_assess`)           | `xattr -cr`, `codesign --force --deep --sign <identity> --entitlements`, `codesign --verify --deep --strict`; optional `spctl --assess`                                                       |
+| `Maintain Script Sign`     | Windows | `binary.sign.windows` (`certificate`, `thumbprint`, `timestamp_server`, `tsa_can_only_access_urls`) | `signtool sign /fd SHA256` per `.exe`/`.msi` with `/f <certificate>` (certificate file) or `/sha1 <thumbprint>` (certificate store; both flags when both are set), then `signtool verify /pa` |
+| `Maintain Script Sign`     | Linux   | `binary.sign.linux` (`gpg_key`, `gpg_passphrase_env`)                                               | `gpg --batch --yes --armor --detach-sign --local-user <key>` into `<package>.asc`, then `gpg --verify`                                                                                        |
+| `Maintain Script Notarize` | macOS   | `binary.notarize.macos` (`apple_id`, `team_id`, `password_env`, or `key_path`, `key_id`, `issuer`)  | `ditto` zip, `xcrun notarytool submit ... --wait` with Apple-ID or App Store Connect API-key credentials, `xcrun stapler staple`, `xcrun stapler validate`, `spctl --assess`                  |
+| `Maintain Script Updater`  | any     | `binary.updater` (`enabled`, `endpoints`, `pubkey`)                                                 | `pnpm tauri signer sign --app-version <version>` for artefacts without a `.sig`, verifies each `.sig` structurally against `pubkey`, then writes `bundle/updater/latest.json`                 |
 
 Environment:
 
@@ -480,15 +480,15 @@ Environment:
   `signtool /p` when `binary.sign.windows.certificate` is set; the value is
   masked in printed command lines and is not passed for a certificate-store
   `thumbprint`-only flow.
-- `binary.sign.linux.gpg_passphrase_env` names the variable that carries the
-  GPG passphrase; `Script Sign` refuses when it is unset.
-- `binary.notarize.macos.password_env` names the variable that carries the
-  Apple ID password; `Script Notarize` refuses when it is unset.
+- `binary.sign.linux.gpg_passphrase_env` names the variable that carries the GPG
+  passphrase; `Script Sign` refuses when it is unset.
+- `binary.notarize.macos.password_env` names the variable that carries the Apple
+  ID password; `Script Notarize` refuses when it is unset.
 - `binary.notarize.macos.key_path` names the App Store Connect `.p8` file
-  (resolved against the Mountain directory when relative); `key_path`,
-  `key_id` and `issuer` must all be set together and the Apple-ID fields are
-  then ignored. `Script Notarize` refuses a partial API-key block or an absent
-  key file.
+  (resolved against the Mountain directory when relative); `key_path`, `key_id`
+  and `issuer` must all be set together and the Apple-ID fields are then
+  ignored. `Script Notarize` refuses a partial API-key block or an absent key
+  file.
 - `TAURI_SIGNING_PRIVATE_KEY` or `TAURI_SIGNING_PRIVATE_KEY_PATH` (and the
   optional `TAURI_SIGNING_PRIVATE_KEY_PASSWORD`) is required when an updater
   artefact has no `.sig`; `Script Updater` refuses rather than writing a
@@ -504,15 +504,15 @@ Environment:
 Verification: the `package` and `verify` hooks of the export pipeline verify
 pre-existing distribution artefacts when the matching block is non-empty. A
 macOS signature or ticket is verified on macOS (`codesign --verify`,
-`xcrun stapler validate`), a Windows installer on Windows (`signtool verify
-/pa`), a Linux package on Linux (`gpg --verify`), and the updater manifest's
-structure (version, one non-empty `url` and `signature` per platform) wherever
-the bundle is. A setting that names another host is refused with the host
-named; an empty placeholder (`identity: ""`, `certificate: ""`, `gpg_key: ""`,
-`thumbprint: ""`, `apple_id: ""`, `team_id: ""`, `key_path: ""`, `key_id: ""`,
-`issuer: ""`, `pubkey: ""`) means "not configured". A configured
-`thumbprint` makes the Windows signing block active for the same `signtool
-verify /pa` check; a configured `key_path`/`key_id`/`issuer` makes the
+`xcrun stapler validate`), a Windows installer on Windows
+(`signtool verify /pa`), a Linux package on Linux (`gpg --verify`), and the
+updater manifest's structure (version, one non-empty `url` and `signature` per
+platform) wherever the bundle is. A setting that names another host is refused
+with the host named; an empty placeholder (`identity: ""`, `certificate: ""`,
+`gpg_key: ""`, `thumbprint: ""`, `apple_id: ""`, `team_id: ""`, `key_path: ""`,
+`key_id: ""`, `issuer: ""`, `pubkey: ""`) means "not configured". A configured
+`thumbprint` makes the Windows signing block active for the same
+`signtool verify /pa` check; a configured `key_path`/`key_id`/`issuer` makes the
 notarization block active for the same `xcrun stapler validate` check. Updater
 signatures are verified structurally by `Script Updater` (minisign box and
 key-id match against `pubkey`) before the manifest or publish directory is
@@ -536,9 +536,9 @@ updater step reads the product version from `Element/Mountain/tauri.conf.json`.
    host artefact that has no `.sig` through
    `pnpm tauri signer sign --app-version <version>`, verifies every `.sig` is a
    minisign signature box whose key id matches `pubkey` before it is placed in
-   the manifest or publish directory, and writes
-   `bundle/updater/latest.json` (`version`, `notes`, `pub_date`, one
-   `platforms.<target>` entry with `url` + `signature`).
+   the manifest or publish directory, and writes `bundle/updater/latest.json`
+   (`version`, `notes`, `pub_date`, one `platforms.<target>` entry with `url` +
+   `signature`).
 5. Set `LAND_UPDATER_BASE_URL` (required) so manifest download links resolve;
    optionally set `LAND_UPDATER_NOTES`. Set `LAND_UPDATER_PUBLISH_DIR` to stage
    `latest.json`, every artefact and every `.sig` locally. Remote upload
@@ -553,10 +553,10 @@ Updater cryptographic limits: `Maintain Script Updater` does not generate keys
 (`pnpm tauri signer generate` does) and does not verify signatures
 cryptographically; it refuses an unsigned artefact without a signing key, an
 empty `.sig`, a `.sig` that does not decode to a minisign signature box, and a
-`.sig` whose key id does not match `pubkey`, then copies the signature text
-into the manifest. It does not perform the Ed25519 verification of the
-artefact bytes; Tauri verifies the signature at install time with `pubkey`.
-The script emits a manifest for the host target of the running build only, and
+`.sig` whose key id does not match `pubkey`, then copies the signature text into
+the manifest. It does not perform the Ed25519 verification of the artefact
+bytes; Tauri verifies the signature at install time with `pubkey`. The script
+emits a manifest for the host target of the running build only, and
 `binary.updater.endpoints` names the in-app updater's query endpoints, not an
 upload backend.
 

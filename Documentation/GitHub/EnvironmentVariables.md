@@ -18,8 +18,8 @@
 >   locally).
 > - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
->   trees; `SurfaceTree::Elements()` is empty at HEAD.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated` trees;
+>   `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -106,9 +106,8 @@ files across six domains and the `.env.Land.PostHog*` files are superseded:
 
 ### PostHog (`.env.Land.PostHog`) ⚙️
 
-> [!NOTE]
-> `PostHog` is decommissioned and the `.env.Land.PostHog*` files are no longer
-> shipped. This table is historical; current telemetry is `OTLP`-only and
+> [!NOTE] `PostHog` is decommissioned and the `.env.Land.PostHog*` files are no
+> longer shipped. This table is historical; current telemetry is `OTLP`-only and
 > configured by `.env.Land.Telemetry` (`Pipe`, `Emit`, `Capture`, `Trace`,
 > `Record`).
 
@@ -260,7 +259,8 @@ graph TB
 ### 4.4 PostHog (Telemetry) 📈
 
 > Historical and inert: `PostHog` is decommissioned. The current telemetry keys
-> are `Pipe`, `Emit`, `Capture`, `Trace` and `Record` under `.env.Land.Telemetry`.
+> are `Pipe`, `Emit`, `Capture`, `Trace` and `Record` under
+> `.env.Land.Telemetry`.
 
 | Variable    | Default                    | Production Override | Domain  | Description                                                                                                              | Read By               |
 | ----------- | -------------------------- | ------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------- |
@@ -338,27 +338,27 @@ The following variables are consumed elsewhere in the codebase. Each is listed
 with its verified source so every variable referenced by other documents is
 defined here.
 
-| Variable                  | Verified Source                                                      | Purpose                                                                           | Default                     |
-| ------------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------- |
-| `MOUNTAIN_GRPC_PORT`      | `Element/Cocoon/Source/Protocol/Relay.ts`                            | `gRPC` port used by `Cocoon` to reach `Mountain`                                  | `50051`                     |
-| `COCOON_GRPC_PORT`        | `Element/Cocoon/Source/Protocol/Server.ts`                           | `gRPC` port used by `Cocoon` for its own service                                  | `50052`                     |
-| `DebugServerPortMountain` | `Element/Mountain/Configuration/Source/Binary/Debug/WebKitServer.rs` | Port for the `Mountain` `HTTP` debug server                                       | `9933`                      |
-| `DebugServerPort`         | `Element/Mountain/Configuration/Source/Binary/Debug/WebKitServer.rs` | Alternate name for the `Mountain` `HTTP` debug server port                        | `9933`                      |
-| `DebugServerPortCocoon`   | `Element/Mountain/Configuration/Source/Binary/Debug/WebKitServer.rs` | Port for the `Cocoon` `HTTP` debug server                                         | `9934`                      |
-| `HotReload`               | `Maintain Run`                                                       | Enable hot reload in dev mode                                                     | _(unset)_                   |
-| `Watch`                   | `Maintain Run`                                                       | Enable file-change-triggered rebuilds                                             | _(unset)_                   |
-| `LiveReloadPort`          | `Maintain Run`                                                       | Live-reload server port                                                           | `3001`                      |
-| `Land_Env_File`           | `Maintain Script Environment`                                        | Override the `.env` file loaded by the cascade                                    | _(unset)_                   |
-| `Pipe`                    | `Maintain Script Environment`                                        | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
-| `Emit`                    | `Maintain Script Environment`                                        | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
-| `LAND_WINDOWS_CERTIFICATE_PASSWORD` | `Maintain Script Sign`                                    | Certificate password passed to `signtool /p` for a `certificate` file (masked in printed command lines; not passed for a `thumbprint`-only flow) | _(unset)_                   |
-| `LAND_UPDATER_BASE_URL`   | `Maintain Script Updater`                                            | Base URL the updater manifest's download links point at                           | _(unset)_                   |
-| `LAND_UPDATER_PUBLISH_DIR`| `Maintain Script Updater`                                            | Local directory to stage `latest.json`, artefacts and `.sig` files                | _(unset)_                   |
-| `LAND_UPDATER_NOTES`      | `Maintain Script Updater`                                            | Release notes written into the updater manifest's `notes` field                   | _(unset)_                   |
-| `LAND_UPDATE_PUBLIC_KEY`  | `Element/Air/Configuration/Source/Updates/UpdateManager.rs`          | Base64 Ed25519 public key Air uses to verify a signed update package (signed packages fail closed when unset) | _(unset)_                   |
-| `NODE_VERSION`            | `Maintain Build`                                                     | `Node.js` version exported by every release profile                               | `22`                        |
-| `NODE_OPTIONS`            | `Maintain Build`                                                     | V8 heap-size option exported by every release profile                             | `--max-old-space-size=8192` |
-| `RUST_LOG`                | `Maintain Build`                                                     | `Rust` log level; `info` for `production`, `warn` for `release` and `web-browser` | `info` / `warn`             |
+| Variable                            | Verified Source                                                      | Purpose                                                                                                                                          | Default                     |
+| ----------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------- |
+| `MOUNTAIN_GRPC_PORT`                | `Element/Cocoon/Source/Protocol/Relay.ts`                            | `gRPC` port used by `Cocoon` to reach `Mountain`                                                                                                 | `50051`                     |
+| `COCOON_GRPC_PORT`                  | `Element/Cocoon/Source/Protocol/Server.ts`                           | `gRPC` port used by `Cocoon` for its own service                                                                                                 | `50052`                     |
+| `DebugServerPortMountain`           | `Element/Mountain/Configuration/Source/Binary/Debug/WebKitServer.rs` | Port for the `Mountain` `HTTP` debug server                                                                                                      | `9933`                      |
+| `DebugServerPort`                   | `Element/Mountain/Configuration/Source/Binary/Debug/WebKitServer.rs` | Alternate name for the `Mountain` `HTTP` debug server port                                                                                       | `9933`                      |
+| `DebugServerPortCocoon`             | `Element/Mountain/Configuration/Source/Binary/Debug/WebKitServer.rs` | Port for the `Cocoon` `HTTP` debug server                                                                                                        | `9934`                      |
+| `HotReload`                         | `Maintain Run`                                                       | Enable hot reload in dev mode                                                                                                                    | _(unset)_                   |
+| `Watch`                             | `Maintain Run`                                                       | Enable file-change-triggered rebuilds                                                                                                            | _(unset)_                   |
+| `LiveReloadPort`                    | `Maintain Run`                                                       | Live-reload server port                                                                                                                          | `3001`                      |
+| `Land_Env_File`                     | `Maintain Script Environment`                                        | Override the `.env` file loaded by the cascade                                                                                                   | _(unset)_                   |
+| `Pipe`                              | `Maintain Script Environment`                                        | `PostHog` production overlay key in the snapshot set                                                                                             | _(unset)_                   |
+| `Emit`                              | `Maintain Script Environment`                                        | `PostHog` production overlay key in the snapshot set                                                                                             | _(unset)_                   |
+| `LAND_WINDOWS_CERTIFICATE_PASSWORD` | `Maintain Script Sign`                                               | Certificate password passed to `signtool /p` for a `certificate` file (masked in printed command lines; not passed for a `thumbprint`-only flow) | _(unset)_                   |
+| `LAND_UPDATER_BASE_URL`             | `Maintain Script Updater`                                            | Base URL the updater manifest's download links point at                                                                                          | _(unset)_                   |
+| `LAND_UPDATER_PUBLISH_DIR`          | `Maintain Script Updater`                                            | Local directory to stage `latest.json`, artefacts and `.sig` files                                                                               | _(unset)_                   |
+| `LAND_UPDATER_NOTES`                | `Maintain Script Updater`                                            | Release notes written into the updater manifest's `notes` field                                                                                  | _(unset)_                   |
+| `LAND_UPDATE_PUBLIC_KEY`            | `Element/Air/Configuration/Source/Updates/UpdateManager.rs`          | Base64 Ed25519 public key Air uses to verify a signed update package (signed packages fail closed when unset)                                    | _(unset)_                   |
+| `NODE_VERSION`                      | `Maintain Build`                                                     | `Node.js` version exported by every release profile                                                                                              | `22`                        |
+| `NODE_OPTIONS`                      | `Maintain Build`                                                     | V8 heap-size option exported by every release profile                                                                                            | `--max-old-space-size=8192` |
+| `RUST_LOG`                          | `Maintain Build`                                                     | `Rust` log level; `info` for `production`, `warn` for `release` and `web-browser`                                                                | `info` / `warn`             |
 
 Shim variables from `.env.Land.Shim`:
 
@@ -437,8 +437,8 @@ values listed in section 4.1.
 
 ### 4.10 Cocoon runtime variables 🦋
 
-These are process-environment values `Cocoon` reads at runtime (not `.env`
-build keys). Mountain writes `LAND_INIT_DATA_FILE` into the spawned sidecar's
+These are process-environment values `Cocoon` reads at runtime (not `.env` build
+keys). Mountain writes `LAND_INIT_DATA_FILE` into the spawned sidecar's
 environment; the rest are read directly by `Element/Cocoon/Source/`.
 
 | Variable                    | Verified Source                                                                                                                                          | Purpose                                                                                                                            | Default                        |

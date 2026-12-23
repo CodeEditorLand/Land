@@ -22,8 +22,8 @@
 >   locally).
 > - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels in the generated `SkyChannels.ts` (excluded from CI for now).
-> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
->   trees; `SurfaceTree::Elements()` is empty at HEAD.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated` trees;
+>   `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -202,24 +202,23 @@ service CocoonService {
 > [!NOTE]
 >
 > Both a unary call and a bidirectional stream are declared, which is why the
-> same port carries requests and pushed events. Both services expose only
-> these four generic RPCs: per-method typed RPCs were pruned, and the typed
-> handler modules under `Mountain/Configuration/Source/RPC/CocoonService/`
-> (`Auth`, `Command`, `Debug`, `Provider`, `Task`, `Terminal`, `Window`,
-> `Workspace`, ...) are unreachable legacy reference only. The only typed
-> handlers with a live caller are `Initialization::CancelOperation` (the
-> `cancel_operation` RPC) and `Terminal::ResizeTerminal` (the `terminal.resize`
-> notification).
+> same port carries requests and pushed events. Both services expose only these
+> four generic RPCs: per-method typed RPCs were pruned, and the typed handler
+> modules under `Mountain/Configuration/Source/RPC/CocoonService/` (`Auth`,
+> `Command`, `Debug`, `Provider`, `Task`, `Terminal`, `Window`, `Workspace`,
+> ...) are unreachable legacy reference only. The only typed handlers with a
+> live caller are `Initialization::CancelOperation` (the `cancel_operation` RPC)
+> and `Terminal::ResizeTerminal` (the `terminal.resize` notification).
 
 ### TypeScript Components (Web / Node.js) 📜
 
-| Component  | Framework             | Role                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| ---------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Cocoon** | `Node.js` + `ESBuild` | `Node.js` extension host sidecar. Hosts the vanilla VS Code `extensionHostProcess.js` from `Rest` in-process (no child spawn, no Effect-TS runtime). `MainContext` methods are `Relay`ed to `Mountain`'s `Vine.CocoonService/ProcessMountainRequest` (565 methods, 0 `Upstream`; six authored `Native` bootstrap replies); Mountain `-32601`/`Unimplemented` becomes `Passthrough` (`undefined`). `Protocol/Reverse.ts` dispatches Mountain/Sky reverse calls into the ext-host proxies. `InitData` is read from `LAND_INIT_DATA_FILE` when Mountain supplies it. Extension dependencies are activated in topological order with a cycle guard. |
-| **Wind**   | `TypeScript` + `Vite` | Renderer-side `Electron` → `Tauri` compatibility layer: installs `window.vscode` (`Preload.ts`), implements `IMainProcessService`/`IChannel` over `MountainIPCInvoke` (`TauriMainProcessService.ts`), routes channel prefixes by tier (`Mountain`, `Node`/`NodeDeferred` via `cocoon:request`, `WebSocket`), and dropped its generated `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface locally). The optional shim layer (`TierShim`) defaults to `None`. |
-| **Sky**    | `Astro` + `Vite`      | UI component layer. Renders the editor interface (editor, sidebar, activity bar, status bar, panels) using `Astro` pages. Loads the VS Code workbench from `@codeeditorland/rest` and bridges `Tauri` events through `SkyBridge` (per-domain installers in `Source/Function/Sky/Bridge/`). |
+| Component  | Framework             | Role                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ---------- | --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Cocoon** | `Node.js` + `ESBuild` | `Node.js` extension host sidecar. Hosts the vanilla VS Code `extensionHostProcess.js` from `Rest` in-process (no child spawn, no Effect-TS runtime). `MainContext` methods are `Relay`ed to `Mountain`'s `Vine.CocoonService/ProcessMountainRequest` (565 methods, 0 `Upstream`; six authored `Native` bootstrap replies); Mountain `-32601`/`Unimplemented` becomes `Passthrough` (`undefined`). `Protocol/Reverse.ts` dispatches Mountain/Sky reverse calls into the ext-host proxies. `InitData` is read from `LAND_INIT_DATA_FILE` when Mountain supplies it. Extension dependencies are activated in topological order with a cycle guard.                                                                                                                                                                                                                                                       |
+| **Wind**   | `TypeScript` + `Vite` | Renderer-side `Electron` → `Tauri` compatibility layer: installs `window.vscode` (`Preload.ts`), implements `IMainProcessService`/`IChannel` over `MountainIPCInvoke` (`TauriMainProcessService.ts`), routes channel prefixes by tier (`Mountain`, `Node`/`NodeDeferred` via `cocoon:request`, `WebSocket`), and dropped its generated `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface locally). The optional shim layer (`TierShim`) defaults to `None`.                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| **Sky**    | `Astro` + `Vite`      | UI component layer. Renders the editor interface (editor, sidebar, activity bar, status bar, panels) using `Astro` pages. Loads the VS Code workbench from `@codeeditorland/rest` and bridges `Tauri` events through `SkyBridge` (per-domain installers in `Source/Function/Sky/Bridge/`).                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | **Rest**   | `Rust` (`OXC`)        | Owns the compiled VS Code tree (`@codeeditorland/rest`): compiles the pinned VS Code source, places provider modules (`Substitute::Install` for telemetry, update and gallery, now 4 realised contracts across 3 providers), rewrites upstream URLs and polyfill seams (`FileProtocol` -> `extensions:get`/`file:read`, `IPCRenderer` Tauri listeners/event mapping, `Process` nativeHost commands, `Search` cache clear, host-aware `Webview` `BlobScript`/CSP, `CELExposeAccessor` with `OutputChannelRegistry`/`Decorations` aliases, `ModuleBootstrap` MessagePort pair), and derives fact/model data. The compiler's `Build::Fn` does real compilation with `Walk` fixes, `Mangle`/`StripComments`/`Minify` flags and extension user roots; `Substitute::Install` runs in the live watch pipeline and `Server Rewritten` includes `ExtHostShim.Written`. Consumed by `Cocoon`, `Sky` and `Wind`. |
-| **Worker** | `ESBuild`             | Service worker implementation. Provides asset caching (network-first for navigation, cache-first for static assets), offline support, and dynamic CSS loading. Intercepts JS imports of CSS files and responds with JS modules that trigger `<link>` tag injection.                                                                                                                                                                                                                                                                                       |
+| **Worker** | `ESBuild`             | Service worker implementation. Provides asset caching (network-first for navigation, cache-first for static assets), offline support, and dynamic CSS loading. Intercepts JS imports of CSS files and responds with JS modules that trigger `<link>` tag injection.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 #### Sky: the bridge surface
 
@@ -312,9 +311,9 @@ sequenceDiagram
     - Used for: `MainContext` `Relay` calls
       (`Vine.CocoonService/ProcessMountainRequest`), reverse calls
       (`ProcessCocoonRequest`), command execution, language feature requests
-      (hover, completion, definition), webview panel communication. All of
-      these travel through the four generic RPCs or the `Envelope` stream; the
-      typed per-method RPCs were pruned, and the typed handler modules under
+      (hover, completion, definition), webview panel communication. All of these
+      travel through the four generic RPCs or the `Envelope` stream; the typed
+      per-method RPCs were pruned, and the typed handler modules under
       `Mountain/Configuration/Source/RPC/CocoonService/` are legacy reference.
     - Extension-host startup itself is a socket handshake (`Ready` →
       `Initialized` → `RPC`): Mountain writes `CocoonInitData.json` and passes
@@ -473,15 +472,15 @@ Set cycle guard to prevent circular-dependency deadlocks.
 ### Extension-Host Boundary: Relay and Reverse 🔀
 
 `Cocoon` no longer ships a `vscode` API shim or a per-call tier router. The
-vanilla extension host from `Rest` runs in-process; every `MainContext` method is
-classified by the Water-generated table as `Relay` (565 methods, 0 `Upstream`;
-six authored `Native` bootstrap replies). A `Relay` call is forwarded by
-`Cocoon/Source/Protocol/Relay.ts` to `Mountain`'s
-`Vine.CocoonService/ProcessMountainRequest` using the shape-aware
-`RelayMethod` / `RelayParameters` normalization. A Mountain
+vanilla extension host from `Rest` runs in-process; every `MainContext` method
+is classified by the Water-generated table as `Relay` (565 methods, 0
+`Upstream`; six authored `Native` bootstrap replies). A `Relay` call is
+forwarded by `Cocoon/Source/Protocol/Relay.ts` to `Mountain`'s
+`Vine.CocoonService/ProcessMountainRequest` using the shape-aware `RelayMethod`
+/ `RelayParameters` normalization. A Mountain
 `-32601`/`Unimplemented`/`Method ... not found` reply is recorded as
-`Passthrough` and resolves `undefined`; any other failure records
-`Relay:Failed` and propagates.
+`Passthrough` and resolves `undefined`; any other failure records `Relay:Failed`
+and propagates.
 
 Calls in the other direction (Sky/Mountain -> ext host) go through the
 `cocoon:notify` / `cocoon:request` IPC bridges and
@@ -495,84 +494,80 @@ Calls in the other direction (Sky/Mountain -> ext host) go through the
 `decorations.provide`, `uri.handle`, the debug configuration/adapter/session
 routes, `test.*`, `quickInput.*`, `fs.*` and the language-feature
 `$provide*`/`$prepare*` set onto the hosted ext-host proxies, along with the
-wave-7 auth-provider/MCP transport routes, notebook serializer/status-bar
-routes, LM binary chat buffers and dual-shape paste/drop, hierarchy and
-semantic-token-release language-feature routes. Wave 8 adds the grouped
-low-frequency callbacks: status-bar static entries, output
-`$setVisibleChannel` (with a Mountain `OutputProvider` reveal/close sender),
-share/canonical-URI providers, webview `$onMissingCsp`, native window-handle
-changes, workspace folder locations and text-search results, task
+auth-provider/MCP transport routes, notebook serializer/status-bar routes, LM
+binary chat buffers and dual-shape paste/drop, hierarchy and
+semantic-token-release language-feature routes. The grouped low-frequency
+callbacks are: status-bar static entries, output `$setVisibleChannel` (with a
+Mountain `OutputProvider` reveal/close sender), share/canonical-URI providers,
+webview `$onMissingCsp`, native window-handle changes, workspace folder
+locations and text-search results, task
 `$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` and
 problem-matcher start/end notifications, each with its `ExtHost*$*`/
-`ExtHostTaskService$*` alias. Wave 9 adds senders for the status-bar static
-entries (startup replay from `StatusBarProvider`), output visibility
-(`OutputProvider` reveal/close/dispose reporting the remaining visible
-channel), webview `$onMissingCsp` (`WebviewProvider` HTML scan),
+`ExtHostTaskService$*` alias. Senders exist for the status-bar static entries
+(startup replay from `StatusBarProvider`), output visibility (`OutputProvider`
+reveal/close/dispose reporting the remaining visible channel), webview
+`$onMissingCsp` (`WebviewProvider` HTML scan),
 `$onDidChangeActiveNativeWindowHandle` (`Binary/Main/AppLifecycle/Close.rs`
-focus events), `$acceptWorkspaceFolderLocations` (workspace `getWorkspaceFolderLocations`
-and folder updates) and task problem-matcher start/end for local tasks that
-declare matchers. `$provideCanonicalUri` now has a Mountain sender (wave 12:
-`WorkspaceProvider.ProvideCanonicalUri`, invoked by `IsResourceTrusted` for
-non-`file` schemes); `$handleTextSearchResult`, `$provideShare`,
-`$resolveTask`, `$resolveVariables`, `$findExecutable` and
+focus events), `$acceptWorkspaceFolderLocations` (workspace
+`getWorkspaceFolderLocations` and folder updates) and task problem-matcher
+start/end for local tasks that declare matchers. `$provideCanonicalUri` has a
+Mountain sender (`WorkspaceProvider.ProvideCanonicalUri`, invoked by
+`IsResourceTrusted` for non-`file` schemes); `$handleTextSearchResult`,
+`$provideShare`, `$resolveTask`, `$resolveVariables`, `$findExecutable` and
 `$jsonTasksSupported` still have no Mountain sender and document the missing
-backend in their owning modules. Wave 12 also adds the edit-session-identity
-senders (`AnnounceWorkspaceFolderIdentity` sends
-`$onWillCreateEditSessionIdentity`, `$getEditSessionIdentifier` and
-`$provideEditSessionIdentityMatch` on folder additions), comments viewlet
-exposure/seed/active-thread wiring (`ICommentService` in `CELExposeAccessor` +
-`InstallComments`), terminal shell-integration nonce injection and
-nonce-matched `isTrusted` (`TerminalProvider` +
-`InstallProgressTerminalWorkSpace`), AI settings-search cancellation
-(`startAiSettingsSearch` `{ cancel: true, searchId }` during or between
-provider calls; wave 16 aborts the in-flight provider call through a watch
+backend in their owning modules. Edit-session-identity senders exist
+(`AnnounceWorkspaceFolderIdentity` sends `$onWillCreateEditSessionIdentity`,
+`$getEditSessionIdentifier` and `$provideEditSessionIdentityMatch` on folder
+additions), comments viewlet exposure/seed/active-thread wiring
+(`ICommentService` in `CELExposeAccessor` + `InstallComments`), terminal
+shell-integration nonce injection and nonce-matched `isTrusted`
+(`TerminalProvider` + `InstallProgressTerminalWorkSpace`), AI settings-search
+cancellation (`startAiSettingsSearch` `{ cancel: true, searchId }` during or
+between provider calls; the in-flight provider call is aborted through a watch
 signal -> Vine `SendRequest::Cancellable` -> `CancelOperation` -> Cocoon
-`CancellationTokenStub`),
-editor-inset view-zone paint through the exposed `IWebviewService`
-(`InstallEditorOperations`), the quick-input `sky://quickpick/hide` /
-`sky://input-box/hide` channels (176→182 `sky://` wires across waves 12-13;
-182→186 across wave 15 with the four `sky://notebook/kernel-*` wires)
-and the per-method
-`ReverseAudit` allowlist (`WorkbenchOnlyReasons` empty; 15 files / 77 methods
-in `WorkbenchOnlyFileMethods`). Webview serializer options are stored on the
-registration (`WebviewProvider` records the forwarded `Options` and emits them
-on `sky://webview/registerSerializer`; the Common trait method accepts
-`Options: Option<Value>`). Wave 13 adds `workspace.save(uri)`/`saveAs(uri)`
-targeting (`ITextFileService` exposed as `TextFileService`/`textFileService`
-and `InstallEditorAndOutput` resolving the payload URI), extension tab/group
-close (`MainThreadEditors` emits `sky://editor/tab-close` /
-`sky://editor/tab-group-close`; `InstallEditorOperations` closes through the
-exposed `EditorGroups`), per-tab `AnyInputDto` descriptors mapped to
-`TabInputKind` by `EditorFlow`, `WorkspaceSymbolProviderRegistry` exposure and
-quick-open registration, comments snapshot replay (`sky:comments:snapshot` ->
+`CancellationTokenStub`), editor-inset view-zone paint through the exposed
+`IWebviewService` (`InstallEditorOperations`), the quick-input
+`sky://quickpick/hide` / `sky://input-box/hide` channels (the `sky://` catalog
+holds 186 wires, including the four `sky://notebook/kernel-*` wires) and the
+per-method `ReverseAudit` allowlist (`WorkbenchOnlyReasons` empty; 15 files / 77
+methods in `WorkbenchOnlyFileMethods`). Webview serializer options are stored on
+the registration (`WebviewProvider` records the forwarded `Options` and emits
+them on `sky://webview/registerSerializer`; the Common trait method accepts
+`Options: Option<Value>`). Workspace save targeting exists
+(`workspace.save(uri)`/`saveAs(uri)` target `ITextFileService` exposed as
+`TextFileService`/`textFileService` and `InstallEditorAndOutput` resolves the
+payload URI), extension tab/group close exists (`MainThreadEditors` emits
+`sky://editor/tab-close` / `sky://editor/tab-group-close`;
+`InstallEditorOperations` closes through the exposed `EditorGroups`), per-tab
+`AnyInputDto` descriptors map to `TabInputKind` by `EditorFlow`,
+`WorkspaceSymbolProviderRegistry` exposure and quick-open registration exist,
+comments snapshot replay works (`sky:comments:snapshot` ->
 `CommentsProvider::CommentsSnapshot`), notebook editor-properties/document
-change forwarding, `{ light, dark }` tree icon preservation (`iconDark`),
-search pagination after a deterministic sort, per-entry keybinding recovery,
-sync `updatedAt`/`data` envelope validation, DAP observer routing through
-`ObserveDapMessage`, localization `{0}`/`{1}` placeholder substitution,
-non-path dialog refusal, and fail-closed Air Ed25519 update verification.
-Wave 11 adds real main-window focus/active
-state: `WindowStateDTO`/`WorkspaceState` track Tauri `WindowEvent::Focused`
-through `SetWindowFocused`, `Binary/Main/AppLifecycle/Close.rs` sends
+change forwarding works, `{ light, dark }` tree icon preservation works
+(`iconDark`), search pagination follows a deterministic sort, per-entry
+keybinding recovery works, sync `updatedAt`/`data` envelope validation works,
+DAP observer routing goes through `ObserveDapMessage`, localization `{0}`/`{1}`
+placeholder substitution works, non-path dialog refusal works, and Air Ed25519
+update verification fails closed. Main-window focus/active state is real:
+`WindowStateDTO`/`WorkspaceState` track Tauri `WindowEvent::Focused` through
+`SetWindowFocused`, `Binary/Main/AppLifecycle/Close.rs` sends
 `ExtHostWindow$onDidChangeWindowFocus` / `ExtHostWindow$onDidChangeWindowActive`
 (plus the existing native-handle notification), and `$getInitialState`
-(`Protocol/MainContext` -> `WindowUI.rs`) reads the same recorded state.
-Wave 11 also maps the editor-inset callbacks
-(`ExtHostEditorInsets$*`/`editorInsets.*`), the bare
+(`Protocol/MainContext` -> `WindowUI.rs`) reads the same recorded state. The
+editor-inset callbacks (`ExtHostEditorInsets$*`/`editorInsets.*`), the bare
 `$acceptEditorTabModel`/`$acceptTabGroupUpdate`/`$acceptTabOperation` aliases
 and the extension test-runner requests
-(`$extensionTestsExecute`/`$test_latency`/`$test_up`/`$test_down`); the reverse
-tables hold 347 notifications and 341 requests (684 distinct keys). Wave 15
-adds the four `sky://notebook/kernel-*` wires (catalog 182 -> 186), the Sky
-notebook kernel/execution bridge and workbench cell-edit forwarding (with
-kind-1 `ModelChange` cell-output buffer revival in Cocoon), commenting-range
-caching with notebook-cell handling, end-to-end dialog options, init-data
-`ResolveLanguage`/`ResolveUriScheme`, terminal default-profile init,
-`asExternalUri` tunnel/`UriComponents` replies, SCM unknown-handle refusals,
-Linux `notify-send` toasts, Maintain updater minisign key-id/thumbprint/API-key
-notarization, Cocoon Relay reset on port close, and Rest `vsda` omission; the
-reverse tables stay at 347 notifications / 341 requests (684 keys).
-`Mountain` dispatches both IPC bridges in
+(`$extensionTestsExecute`/`$test_latency`/`$test_up`/`$test_down`) are mapped;
+the reverse tables hold 347 notifications and 341 requests (684 distinct keys).
+The Sky notebook kernel/execution bridge and workbench cell-edit forwarding
+exist (with kind-1 `ModelChange` cell-output buffer revival in Cocoon),
+alongside commenting-range caching with notebook-cell handling, end-to-end
+dialog options, init-data `ResolveLanguage`/`ResolveUriScheme`, terminal
+default-profile init, `asExternalUri` tunnel/`UriComponents` replies, SCM
+unknown-handle refusals, Linux `notify-send` toasts, Maintain updater minisign
+key-id/thumbprint/API-key notarization, Cocoon Relay reset on port close, and
+Rest `vsda` omission; the reverse tables hold 347 notifications / 341 requests
+(684 keys). `Mountain` dispatches both IPC bridges in
 `Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`.
 
 **`Vine/Proto/Vine.proto`**
@@ -601,24 +596,24 @@ rpc OpenChannelFromCocoon(stream Envelope) returns (stream Envelope);
 > (`Cocoon`'s `RelayParameters` normalizes the common methods to objects).
 >
 > `Track` has 29 domains (`MainThread` at index 28, `SCM` at 19,
-> `Authentication` at 27). The generated `EffectClaims` table has 659 rows
-> (645 `Exact` + 14 `Prefix`/`Suffix`/`Gate`), `MainThread` owns 388 claims, and
-> all 565 `MainThread` methods are covered by 39 explicit `GenericRequest`
-> routes plus 526 `Track`-claimed methods. `LanguageFeatures::REGISTRATION` has
-> 37 rows and `MAIN_REGISTRATION` 35 rows; `FeatureSurface` maps 32 provider
-> variants, and `Environment/LanguageFeatureProvider` gained 7 provider
-> dispatch paths and 9 modules.
+> `Authentication` at 27). The generated `EffectClaims` table has 659 rows (645
+> `Exact` + 14 `Prefix`/`Suffix`/`Gate`), `MainThread` owns 388 claims, and all
+> 565 `MainThread` methods are covered by 39 explicit `GenericRequest` routes
+> plus 526 `Track`-claimed methods. `LanguageFeatures::REGISTRATION` has 37 rows
+> and `MAIN_REGISTRATION` 35 rows; `FeatureSurface` maps 32 provider variants,
+> and `Environment/LanguageFeatureProvider` gained 7 provider dispatch paths and
+> 9 modules.
 >
 > Surface dispatch precedence is manual tile -> `RPC::Family` -> Override ->
 > generated `Native` replay -> `Relay` `Passthrough` fallback. The authored
-> `Water/Override/Water/Overrides.rs` table has 195 rows (108 `Discard` /
-> 48 `Passthrough` / 39 `Relay`), mirrored in
+> `Water/Override/Water/Overrides.rs` table has 195 rows (108 `Discard` / 48
+> `Passthrough` / 39 `Relay`), mirrored in
 > `Mountain/Configuration/Override/Surfaces.rs`. `Tile.rs` has 50 manual tiles,
 > including `commands/getCommands`, `window/showWarningMessage`,
-> `window/showErrorMessage`, `workspace/applyEdit` and `workspace/saveAll`.
-> The generated `Surfaces.rs` has 402 rows (28 `Native` / 374 `Passthrough`);
-> all 195 generated `VSCodeAPI` `Passthrough` rows are covered by the override
-> table (108 `Discard` / 48 `Passthrough` / 39 `Relay`).
+> `window/showErrorMessage`, `workspace/applyEdit` and `workspace/saveAll`. The
+> generated `Surfaces.rs` has 402 rows (28 `Native` / 374 `Passthrough`); all
+> 195 generated `VSCodeAPI` `Passthrough` rows are covered by the override table
+> (108 `Discard` / 48 `Passthrough` / 39 `Relay`).
 >
 > **Fidelity:** Water is the accurate generation pipeline (probes -> Tiles ->
 > exported representations); the manual method currently used - reading VS Code
@@ -740,10 +735,10 @@ routing and performance tracing.
 | Tier               | Color | What                                        |
 | ------------------ | ----- | ------------------------------------------- |
 | `TierShim=None`    | -     | Disabled (default, zero overhead)           |
-| `TierShim=Proxy`   | 🔵     | Audit-only: observe service resolution      |
-| `TierShim=Replace` | 🔵     | Replace individual services with Land shims |
-| `TierShim=Own`     | 🟠     | Engine-level prototype hooks active         |
-| `TierShim=Preempt` | 🟠     | Full container ownership                    |
+| `TierShim=Proxy`   | 🔵    | Audit-only: observe service resolution      |
+| `TierShim=Replace` | 🔵    | Replace individual services with Land shims |
+| `TierShim=Own`     | 🟠    | Engine-level prototype hooks active         |
+| `TierShim=Preempt` | 🟠    | Full container ownership                    |
 
 **`.env.Land`**
 
@@ -761,26 +756,25 @@ TierShim=None
 Each layer names the file that installs it. The paths below are the real
 locations in each Element's repository.
 
-> [!NOTE]
-> The `Output/...` paths and the service counts in this table are historical;
-> there is no `Output` Element. The tracked shim is `Element/Wind/Source/Shim/`
-> (`SwallowMap`, `RedirectBus`, `IPCInterceptor`, `EventInterceptor`,
-> `NetworkProxy`, `AsyncProxy`, `QuickInputRedirect`, `ServiceRedirects`), gated
-> by `TierShim` (default `None`).
+> [!NOTE] The `Output/...` paths and the service counts in this table are
+> historical; there is no `Output` Element. The tracked shim is
+> `Element/Wind/Source/Shim/` (`SwallowMap`, `RedirectBus`, `IPCInterceptor`,
+> `EventInterceptor`, `NetworkProxy`, `AsyncProxy`, `QuickInputRedirect`,
+> `ServiceRedirects`), gated by `TierShim` (default `None`).
 
 | Layer              | Tier | Scope                     | Location                                                                                                                                                                                |
 | ------------------ | ---- | ------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| L1 Error Handler   | 🟠    | All errors                | [Output/Source/Service/CEL/Land/Shim/Intercept/ErrorHandlerProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/ErrorHandlerProxy.ts) |
-| L2 Event Emitter   | 🟠    | All events (474 services) | [Output/Source/Service/CEL/Land/Shim/Intercept/EmitterFireProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/EmitterFireProxy.ts)   |
-| L3 Cancellation    | 🟠    | All aborts                | [Output/Source/Service/CEL/Land/Shim/Intercept/CancellationProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/CancellationProxy.ts) |
-| L4 Disposable      | 🟠    | All resources             | [Output/Source/Service/CEL/Land/Shim/Intercept/DisposableProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/DisposableProxy.ts)     |
-| L5 Async Scheduler | 🟠    | All async scheduling      | [Wind/Source/Shim/AsyncProxy.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/AsyncProxy.ts)                                                                         |
-| L8 Timing          | 🟠    | Microsecond tracing       | [Output/Source/Service/CEL/Land/Shim/Intercept/TimingProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/TimingProxy.ts)             |
-| IPC Routing        | 🔵    | 15/22 domains             | [Wind/Source/Shim/SwallowMap.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/SwallowMap.ts)                                                                         |
-| DI Container       | 🔵    | 35 services               | [Output/Source/Service/CEL/Land/Shim/Init.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Init.ts)                                               |
-| Node.js Modules    | 🔵    | fs/child_process          | [Cocoon/Source/Shim/NodeModuleInterceptor.ts](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Shim/NodeModuleInterceptor.ts)                                               |
-| Network            | 🔵    | fetch/XHR                 | [Wind/Source/Shim/NetworkProxy.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/NetworkProxy.ts)                                                                     |
-| DOM Events         | 🔵    | EventTarget               | [Wind/Source/Shim/EventInterceptor.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/EventInterceptor.ts)                                                             |
+| L1 Error Handler   | 🟠   | All errors                | [Output/Source/Service/CEL/Land/Shim/Intercept/ErrorHandlerProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/ErrorHandlerProxy.ts) |
+| L2 Event Emitter   | 🟠   | All events (474 services) | [Output/Source/Service/CEL/Land/Shim/Intercept/EmitterFireProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/EmitterFireProxy.ts)   |
+| L3 Cancellation    | 🟠   | All aborts                | [Output/Source/Service/CEL/Land/Shim/Intercept/CancellationProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/CancellationProxy.ts) |
+| L4 Disposable      | 🟠   | All resources             | [Output/Source/Service/CEL/Land/Shim/Intercept/DisposableProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/DisposableProxy.ts)     |
+| L5 Async Scheduler | 🟠   | All async scheduling      | [Wind/Source/Shim/AsyncProxy.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/AsyncProxy.ts)                                                                         |
+| L8 Timing          | 🟠   | Microsecond tracing       | [Output/Source/Service/CEL/Land/Shim/Intercept/TimingProxy.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Intercept/TimingProxy.ts)             |
+| IPC Routing        | 🔵   | 15/22 domains             | [Wind/Source/Shim/SwallowMap.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/SwallowMap.ts)                                                                         |
+| DI Container       | 🔵   | 35 services               | [Output/Source/Service/CEL/Land/Shim/Init.ts](https://github.com/CodeEditorLand/Output/tree/Current/Source/Service/CEL/Land/Shim/Init.ts)                                               |
+| Node.js Modules    | 🔵   | fs/child_process          | [Cocoon/Source/Shim/NodeModuleInterceptor.ts](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Shim/NodeModuleInterceptor.ts)                                               |
+| Network            | 🔵   | fetch/XHR                 | [Wind/Source/Shim/NetworkProxy.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/NetworkProxy.ts)                                                                     |
+| DOM Events         | 🔵   | EventTarget               | [Wind/Source/Shim/EventInterceptor.ts](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Shim/EventInterceptor.ts)                                                             |
 
 > [!IMPORTANT]
 >

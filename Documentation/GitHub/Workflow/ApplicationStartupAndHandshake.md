@@ -6,13 +6,13 @@
 > compatibility layer; gRPC is loopback+token+optional TLS. Mountain writes
 > `CocoonInitData.json` (workspace folders, extensions, environment, and
 > `landConfiguration` carrying configuration data/keys) and passes it as
-> `LAND_INIT_DATA_FILE`; `Cocoon`'s `MainContext` is all `Relay`
-> (565 methods, 0 `Upstream`, six `Native` bootstrap replies) with `Passthrough`
-> fallback on `-32601`/`Unimplemented`, and `Protocol/Reverse.ts` dispatches
-> `cocoon:notify`/`cocoon:request` calls into the ext host, including the new
-> tree drag/drop, SCM provider callbacks, webview deserialization, custom-editor
-> save/resolve, debug focus, wave-7 auth/MCP transport, notebook
-> serializer/status-bar and LM binary-buffer routes. The boot handshake has a 30 s timeout and
+> `LAND_INIT_DATA_FILE`; `Cocoon`'s `MainContext` is all `Relay` (565 methods, 0
+> `Upstream`, six `Native` bootstrap replies) with `Passthrough` fallback on
+> `-32601`/`Unimplemented`, and `Protocol/Reverse.ts` dispatches
+> `cocoon:notify`/`cocoon:request` calls into the ext host, including the tree
+> drag/drop, SCM provider callbacks, webview deserialization, custom-editor
+> save/resolve, debug focus, auth/MCP transport, notebook serializer/status-bar
+> and LM binary-buffer routes. The boot handshake has a 30 s timeout and
 > explicit transport error handling. Mountain's `Track` has 29 domains, 659
 > `EffectClaims` rows and 388 `MainThread` claims; all 565 `MainThread` methods
 > are covered (39 explicit `GenericRequest` routes + 526 `Track`-claimed).
@@ -36,8 +36,8 @@
 >   locally).
 > - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
->   trees; `SurfaceTree::Elements()` is empty at HEAD.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated` trees;
+>   `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any

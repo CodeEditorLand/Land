@@ -18,8 +18,8 @@
 >   locally).
 > - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
->   trees; `SurfaceTree::Elements()` is empty at HEAD.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated` trees;
+>   `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -126,95 +126,93 @@ the hosted ext-host `ExtHostContext` proxies (`webview.message`,
 `resolveCustomEditor`, `debug.focusStackFrame`, `$fileWatcher:event`,
 `decorations.provide`, `uri.handle`, the debug configuration/adapter/session
 routes, `test.*`, `quickInput.*`, `fs.*` and the language-feature
-`$provide*`/`$prepare*` set, plus the wave-7 auth-provider/MCP transport routes,
-the notebook serializer/status-bar routes (`ExtHostNotebook$dataToNotebook`,
+`$provide*`/`$prepare*` set, plus the auth-provider/MCP transport routes, the
+notebook serializer/status-bar routes (`ExtHostNotebook$dataToNotebook`,
 `notebookToData`, `provideNotebookCellStatusBarItems`,
-`releaseNotebookCellStatusBarItems` and their `notebook.*` aliases), binary
-chat data-part revival and the dual-shape paste/drop, hierarchy and
-semantic-token-release language-feature routes, the wave-8 grouped
-low-frequency callbacks: status-bar static entries, output
-`$setVisibleChannel`, share/canonical-URI providers, webview `$onMissingCsp`,
-native window-handle changes, workspace folder locations and text-search
-results, and task `$resolveTask`/`$resolveVariables`/`$findExecutable`/
-`$jsonTasksSupported` plus problem-matcher start/end notifications, each with
-its `ExtHost*$*`/`ExtHostTaskService$*` alias. Wave 9 adds Mountain senders
-for status-bar static entries (startup replay), output visibility
-(reveal/close/dispose report the remaining visible channel), webview
-`$onMissingCsp` (HTML scan), `$onDidChangeActiveNativeWindowHandle` (window
-focus events), `$acceptWorkspaceFolderLocations` (folder locations request and
-folder updates) and local-task problem-matcher start/end; share,
-text-search-result and ext-host task-resolver helpers still
-have no Mountain sender and document that limit, while canonical-URI has a
-wave-12 sender (`WorkspaceProvider.ProvideCanonicalUri`) and the
+`releaseNotebookCellStatusBarItems` and their `notebook.*` aliases), binary chat
+data-part revival and the dual-shape paste/drop, hierarchy and
+semantic-token-release language-feature routes, the grouped low-frequency
+callbacks: status-bar static entries, output `$setVisibleChannel`,
+share/canonical-URI providers, webview `$onMissingCsp`, native window-handle
+changes, workspace folder locations and text-search results, and task
+`$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` plus
+problem-matcher start/end notifications, each with its
+`ExtHost*$*`/`ExtHostTaskService$*` alias. Mountain senders exist for status-bar
+static entries (startup replay), output visibility (reveal/close/dispose report
+the remaining visible channel), webview `$onMissingCsp` (HTML scan),
+`$onDidChangeActiveNativeWindowHandle` (window focus events),
+`$acceptWorkspaceFolderLocations` (folder locations request and folder updates)
+and local-task problem-matcher start/end; share, text-search-result and ext-host
+task-resolver helpers have no Mountain sender and document that limit, while
+canonical-URI has a sender (`WorkspaceProvider.ProvideCanonicalUri`) and the
 edit-session-identity callbacks are sent from `AnnounceWorkspaceFolderIdentity`
-on folder additions). Wave 11 adds main-window
-focus/active state: `WorkspaceState::SetWindowFocused` records Tauri
-`WindowEvent::Focused` events, `Binary/Main/AppLifecycle/Close.rs` sends
-`ExtHostWindow$onDidChangeWindowFocus` / `ExtHostWindow$onDidChangeWindowActive`,
-and `$getInitialState` (`Protocol/MainContext` -> `WindowUI.rs`) reads the
-recorded state. Wave 11 also maps the editor-inset callbacks
-(`ExtHostEditorInsets$*`/`editorInsets.*`), the bare
+on folder additions. Main-window focus/active state is tracked:
+`WorkspaceState::SetWindowFocused` records Tauri `WindowEvent::Focused` events,
+`Binary/Main/AppLifecycle/Close.rs` sends `ExtHostWindow$onDidChangeWindowFocus`
+/ `ExtHostWindow$onDidChangeWindowActive`, and `$getInitialState`
+(`Protocol/MainContext` -> `WindowUI.rs`) reads the recorded state. The
+editor-inset callbacks (`ExtHostEditorInsets$*`/`editorInsets.*`), the bare
 `$acceptEditorTabModel`/`$acceptTabGroupUpdate`/`$acceptTabOperation` aliases
 and the extension test-runner requests
-(`$extensionTestsExecute`/`$test_latency`/`$test_up`/`$test_down`); the reverse
-tables hold 347 notifications and 341 requests (684 distinct keys). Wave 12
-adds the canonical-URI/edit-session-identity senders plus comments viewlet,
-terminal shell-integration nonce, editor-inset paint and quick-input hide
-bridge depth. Wave 13 adds no reverse route keys; it adds the
-`sky://editor/tab-close` / `sky://editor/tab-group-close` close intent
-(handled by Sky through `EditorGroups`), tab `AnyInputDto` descriptors mapped
-to `TabInputKind` by `EditorFlow`, `WorkspaceSymbolProviderRegistry` exposure
-for quick open, comments snapshot replay (`sky:comments:snapshot` ->
-`CommentsProvider::CommentsSnapshot`), notebook editor-properties/document
-change forwarding, `{ light, dark }` tree icon preservation (`iconDark`), and
-the fail-closed Air Ed25519 update verifier. Wave 14 adds no reverse route
-keys (the tables stay at 347 notifications, 341 requests and 684 distinct
-keys): `env.openExternal` routes external schemes (`http`/`https`/`mailto`/…)
-straight to Mountain's `NativeHost/OpenExternal` without a Sky UI request,
-while `file`/`untitled` open through `sky://editor/openDocument` and Sky's
+(`$extensionTestsExecute`/`$test_latency`/`$test_up`/`$test_down`) are mapped;
+the reverse tables hold 347 notifications and 341 requests (684 distinct keys).
+The canonical-URI/edit-session-identity senders, comments viewlet, terminal
+shell-integration nonce, editor-inset paint and quick-input hide bridge depth
+are present. The `sky://editor/tab-close` / `sky://editor/tab-group-close` close
+intent is handled by Sky through `EditorGroups`; tab `AnyInputDto` descriptors
+map to `TabInputKind` by `EditorFlow`; `WorkspaceSymbolProviderRegistry` is
+exposed for quick open; comments snapshot replay works (`sky:comments:snapshot`
+-> `CommentsProvider::CommentsSnapshot`); notebook editor-properties/document
+change forwarding works; `{ light, dark }` tree icon preservation works
+(`iconDark`); and the Air Ed25519 update verifier fails closed. The reverse
+route tables hold 347 notifications, 341 requests and 684 distinct keys.
+`env.openExternal` routes external schemes (`http`/`https`/`mailto`/…) straight
+to Mountain's `NativeHost/OpenExternal` without a Sky UI request, while
+`file`/`untitled` open through `sky://editor/openDocument` and Sky's
 `_workbench.open`; `showTextDocument` normalizes `[uri, options]`/object
 payloads (0-based `position` to 1-based `viewColumn`), replies with the
 workbench `editorId` and the URI/view column/preserve focus, and Cocoon's
-`Relay` maps the URI reply to the ext-host `land-editor-<n>` id; message
-actions keep their order and return the numeric `handle`/index or `null` on
-dismissal; `debug.removeBreakpoints` matches by preserved id, then URI + line
-+ column (or function/data identity); and notebook cell status-bar `cacheId`s
-are released through `ExtHostNotebook$releaseNotebookCellStatusBarItems`. The
-`sky://` catalog holds 182 wires at wave 14. Wave 15 adds no reverse route
-keys (the tables stay at 347 notifications, 341 requests and 684 distinct
-keys): it adds the four `sky://notebook/kernel-registered|updated|removed|affinity`
-channels and Sky's `INotebookKernelService` registration plus
-`ExtHostNotebookKernels$executeCells`/`$cancelCells` execution bridge; forwards
-workbench notebook cell edits through
-`ExtHostNotebookDocuments$acceptModelChanged` and revives kind-1 `ModelChange`
-cell-output `valueBytes` in the Cocoon override; caches
-`ExtHostComments$provideCommentingRanges` ranges per controller/document with
-notebook-cell handling; maps dialog options end-to-end for `open`/`save`/
-`input`/`message` (filters/`filterList` and `properties` aliases, `UriComponents`
-replies, modal prompt); resolves init-data `appLanguage`/`appUriScheme` through
-`ResolveLanguage`/`ResolveUriScheme`; sends the terminal default profile at
-init (`SendDefaultProfileAtInit`, `land.default`, `DefaultProfilePhase`); returns
-`UriComponents` replies with on-demand tunnel resolution for `asExternalUri`;
-refuses unknown SCM handles in `UpdateSourceControl`/`RegisterInputBox`; runs
-Linux `notify-send` for `nativeHost:showToast`; verifies Maintain updater `.sig`
-minisign key ids, certificate-store thumbprints and API-key notarization;
-resets Cocoon Relay state on port close; and omits the stub `vsda` from the
-Rest runtime. The `sky://` catalog holds 186 wires. Unmapped
-methods answer explicit `Cocoon:Reverse:UnmappedRequest/Notification:<method>`
-errors.
+`Relay` maps the URI reply to the ext-host `land-editor-<n>` id; message actions
+keep their order and return the numeric `handle`/index or `null` on dismissal;
+`debug.removeBreakpoints` matches by preserved id, then URI + line
 
-Wave-15/16 limits: kernel selection/execution stay workbench-owned in Sky; the
-Cocoon override revives only kind-1 `ModelChange` and kinds 8/9 output items;
-wave 16 projects `updateExecution` outputs (`editType` 1/2) and execution state
-(`editType` 3) into stored cells, writes the merged state to the cell's
-`executionSummary`, emits kind 8/9/12 raw events, mirrors `completeExecution`
-completion fields, and registers a minimal synthetic document for an unknown
-`createExecution` URI (see `VSCode-API-Coverage-Matrix.md`); the
-commenting-range cache is cleared by model-content changes,
-`updateCommentingRanges` and snapshot refreshes; `asExternalUri` tunnel
-resolution rewrites only the URI authority and ignores `allowTunneling: false`;
-native dialog handlers ignore `buttonLabel`; and Linux `notify-send` needs
-libnotify plus a notification daemon/DBus session.
+- column (or function/data identity); and notebook cell status-bar `cacheId`s
+  are released through `ExtHostNotebook$releaseNotebookCellStatusBarItems`. The
+  `sky://` catalog holds 186 wires, including the four
+  `sky://notebook/kernel-registered|updated|removed|affinity` channels and Sky's
+  `INotebookKernelService` registration plus
+  `ExtHostNotebookKernels$executeCells`/`$cancelCells` execution bridge;
+  workbench notebook cell edits are forwarded through
+  `ExtHostNotebookDocuments$acceptModelChanged` and kind-1 `ModelChange`
+  cell-output `valueBytes` is revived in the Cocoon override;
+  `ExtHostComments$provideCommentingRanges` ranges are cached per
+  controller/document with notebook-cell handling; dialog options are mapped
+  end-to-end for `open`/`save`/`input`/`message` (filters/`filterList` and
+  `properties` aliases, `UriComponents` replies, modal prompt); init-data
+  `appLanguage`/`appUriScheme` resolve through
+  `ResolveLanguage`/`ResolveUriScheme`; the terminal default profile is sent at
+  init (`SendDefaultProfileAtInit`, `land.default`, `DefaultProfilePhase`);
+  `UriComponents` replies include on-demand tunnel resolution for
+  `asExternalUri`; unknown SCM handles are refused in
+  `UpdateSourceControl`/`RegisterInputBox`; Linux `notify-send` runs for
+  `nativeHost:showToast`; Maintain updater `.sig` minisign key ids,
+  certificate-store thumbprints and API-key notarization are verified; Cocoon
+  Relay state is reset on port close; and the stub `vsda` is omitted from the
+  Rest runtime. Unmapped methods answer explicit
+  `Cocoon:Reverse:UnmappedRequest/Notification:<method>` errors.
+
+Limits: kernel selection/execution stay workbench-owned in Sky; the Cocoon
+override revives only kind-1 `ModelChange` and kinds 8/9 output items; the
+notebook execution projection handles `updateExecution` outputs (`editType` 1/2)
+and execution state (`editType` 3) into stored cells, writes the merged state to
+the cell's `executionSummary`, emits kind 8/9/12 raw events, mirrors
+`completeExecution` completion fields, and registers a minimal synthetic
+document for an unknown `createExecution` URI (see
+`VSCode-API-Coverage-Matrix.md`); the commenting-range cache is cleared by
+model-content changes, `updateCommentingRanges` and snapshot refreshes;
+`asExternalUri` tunnel resolution rewrites only the URI authority and ignores
+`allowTunneling: false`; native dialog handlers ignore `buttonLabel`; and Linux
+`notify-send` needs libnotify plus a notification daemon/DBus session.
 
 Individual subsystems have their own tier constants (e.g. `TierTerminal`,
 `TierStorage`, `TierSearch`) baked at compile time from `.env.Land`. A runtime
@@ -374,15 +372,14 @@ the Echo scheduler.
 > `notify-send` (libnotify) on Linux; it reports `supported: false` when the
 > platform helper is missing or fails, and `clicked` is always `false`.
 > `syncSystemWideKeybindings` registers no global shortcuts and reports every
-> requested binding as failed. `startTracing` and `profileRenderer` are
-> explicit unsupported refusals (no renderer trace or V8 CPU-profiling
-> backend). `readProxyConfigWithPackage`/`resolveProxyWithPackage` are
-> macOS-only and `windowsGetStringRegKey` is Windows-only; other hosts return
-> an explicit error. Deep-link OS protocol registration
-> (`Binary/DeepLink/Register.rs`, opt-in `RegisterProtocol`) writes
-> `HKCU\Software\Classes` through `reg.exe` on Windows only; macOS
-> `CFBundleURLTypes` and Linux `.desktop` MIME registration are reported as not
-> implemented.
+> requested binding as failed. `startTracing` and `profileRenderer` are explicit
+> unsupported refusals (no renderer trace or V8 CPU-profiling backend).
+> `readProxyConfigWithPackage`/`resolveProxyWithPackage` are macOS-only and
+> `windowsGetStringRegKey` is Windows-only; other hosts return an explicit
+> error. Deep-link OS protocol registration (`Binary/DeepLink/Register.rs`,
+> opt-in `RegisterProtocol`) writes `HKCU\Software\Classes` through `reg.exe` on
+> Windows only; macOS `CFBundleURLTypes` and Linux `.desktop` MIME registration
+> are reported as not implemented.
 
 #### Language
 
@@ -393,28 +390,28 @@ the Echo scheduler.
 
 #### Other Core Commands
 
-| Command                                                                      | Purpose                                                  |
-| ---------------------------------------------------------------------------- | -------------------------------------------------------- |
-| `commands:execute`                                                           | Execute a registered VS Code command by ID               |
-| `configuration:get`                                                          | Read a configuration value                               |
-| `configuration:update`                                                       | Write a configuration value                              |
-| `storage:get` / `storage:set` / `storage:delete`                             | Key-value storage backed by Mountain's `StorageProvider` |
-| `textFile:read` / `textFile:write` / `textFile:save`                         | Editor working-copy surface                              |
-| `output:create` / `output:append` / `output:appendLine`                      | Output channel management                                |
-| `notification:show` / `notification:showProgress`                            | User-facing notifications                                |
-| `quickInput:showQuickPick` / `quickInput:showInputBox`                       | Quick-pick and input-box UI round-trips                  |
-| `themes:getActive` / `themes:list` / `themes:set`                            | Theme management                                         |
-| `workspaces:getFolders` / `workspaces:addFolder` / `workspaces:removeFolder` | Workspace folder management                              |
-| `decorations:get` / `decorations:set` / `decorations:clear`                  | File decoration provider                                 |
-| `keybinding:add` / `keybinding:remove` / `keybinding:lookup`                 | Keybinding registry                                      |
-| `lifecycle:getPhase` / `lifecycle:whenPhase`                                 | Workbench lifecycle phase queries                        |
-| `model:open` / `model:get` / `model:updateContent` / `model:close` / `model:revert` / `model:setEncoding` / `model:setReadonly` | Text model management (revert, encoding and readonly routes) |
-| `search:findFiles` / `search:findInFiles`                                    | File search (routes to Cocoon when `TierSearch=Node`)    |
+| Command                                                                                                                                                                                    | Purpose                                                                                                                                                                                                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `commands:execute`                                                                                                                                                                         | Execute a registered VS Code command by ID                                                                                                                                                                                                                                                                                         |
+| `configuration:get`                                                                                                                                                                        | Read a configuration value                                                                                                                                                                                                                                                                                                         |
+| `configuration:update`                                                                                                                                                                     | Write a configuration value                                                                                                                                                                                                                                                                                                        |
+| `storage:get` / `storage:set` / `storage:delete`                                                                                                                                           | Key-value storage backed by Mountain's `StorageProvider`                                                                                                                                                                                                                                                                           |
+| `textFile:read` / `textFile:write` / `textFile:save`                                                                                                                                       | Editor working-copy surface                                                                                                                                                                                                                                                                                                        |
+| `output:create` / `output:append` / `output:appendLine`                                                                                                                                    | Output channel management                                                                                                                                                                                                                                                                                                          |
+| `notification:show` / `notification:showProgress`                                                                                                                                          | User-facing notifications                                                                                                                                                                                                                                                                                                          |
+| `quickInput:showQuickPick` / `quickInput:showInputBox`                                                                                                                                     | Quick-pick and input-box UI round-trips                                                                                                                                                                                                                                                                                            |
+| `themes:getActive` / `themes:list` / `themes:set`                                                                                                                                          | Theme management                                                                                                                                                                                                                                                                                                                   |
+| `workspaces:getFolders` / `workspaces:addFolder` / `workspaces:removeFolder`                                                                                                               | Workspace folder management                                                                                                                                                                                                                                                                                                        |
+| `decorations:get` / `decorations:set` / `decorations:clear`                                                                                                                                | File decoration provider                                                                                                                                                                                                                                                                                                           |
+| `keybinding:add` / `keybinding:remove` / `keybinding:lookup`                                                                                                                               | Keybinding registry                                                                                                                                                                                                                                                                                                                |
+| `lifecycle:getPhase` / `lifecycle:whenPhase`                                                                                                                                               | Workbench lifecycle phase queries                                                                                                                                                                                                                                                                                                  |
+| `model:open` / `model:get` / `model:updateContent` / `model:close` / `model:revert` / `model:setEncoding` / `model:setReadonly`                                                            | Text model management (revert, encoding and readonly routes)                                                                                                                                                                                                                                                                       |
+| `search:findFiles` / `search:findInFiles`                                                                                                                                                  | File search (routes to Cocoon when `TierSearch=Node`)                                                                                                                                                                                                                                                                              |
 | `update:checkForUpdates` / `update:downloadUpdate` / `update:applyUpdate` / `update:quitAndInstall` / `update:_applySpecificUpdate` / `update:_getInitialState` / `update:isLatestVersion` | Update service backed by the GitHub release feed; apply/quit select the highest-version cached installer (refusing one not newer than the running build), `_applySpecificUpdate` stages and opens the chosen package, all three verify cache containment and an optional `.sha256` sidecar, and `quitAndInstall` requests app exit |
-| `auth:getSessions` / `auth:createSession` / `auth:removeSession`             | Authentication (routes to Cocoon)                        |
-| `tasks:executeTask` / `tasks:getTasks`                                       | Task execution (routes to Cocoon)                        |
-| `scm:createSourceControl` / `scm:getSourceControls`                          | Source control management                                |
-| `debug:startDebugging` / `debug:getSessions` / `debug:addBreakpoints`        | Debug session management                                 |
+| `auth:getSessions` / `auth:createSession` / `auth:removeSession`                                                                                                                           | Authentication (routes to Cocoon)                                                                                                                                                                                                                                                                                                  |
+| `tasks:executeTask` / `tasks:getTasks`                                                                                                                                                     | Task execution (routes to Cocoon)                                                                                                                                                                                                                                                                                                  |
+| `scm:createSourceControl` / `scm:getSourceControls`                                                                                                                                        | Source control management                                                                                                                                                                                                                                                                                                          |
+| `debug:startDebugging` / `debug:getSessions` / `debug:addBreakpoints`                                                                                                                      | Debug session management                                                                                                                                                                                                                                                                                                           |
 
 > The full channel enum is defined in `Common/Source/IPC/Channel.rs` (Rust) and
 > mirrored in `Wind/Source/IPC/Channel.ts` (TypeScript). Both must be kept in
@@ -479,7 +476,7 @@ service MountainService {
   rpc SendCocoonNotification(GenericNotification) returns (Empty);
   // Cancel a long-running operation.
   rpc CancelOperation(CancelOperationRequest) returns (Empty);
-  // LAND-PATCH B7-S6 P2: bidirectional streaming channel.
+  // Bidirectional streaming channel.
   rpc OpenChannelFromCocoon(stream Envelope) returns (stream Envelope);
 }
 
@@ -494,7 +491,7 @@ service CocoonService {
   // A method for Mountain to request that Cocoon cancel a long-running operation.
   rpc CancelOperation(CancelOperationRequest) returns (Empty);
 
-  // LAND-PATCH B7-S6 P2: bidirectional streaming channel (mirror of
+  // Bidirectional streaming channel (mirror of
   // MountainService::OpenChannelFromCocoon). Mountain opens this
   // stream once per Cocoon connection; all subsequent traffic
   // multiplexes over it.
@@ -513,28 +510,27 @@ service CocoonService {
 
 Used for `Cocoon` -> `Mountain` communication:
 
-| RPC                      | Direction              | Trigger         | Purpose                                              |
-| ------------------------ | ---------------------- | --------------- | ---------------------------------------------------- |
-| `ProcessCocoonRequest`   | `Cocoon` -> `Mountain` | Per API call    | Generic request-response for commands / queries      |
-| `SendCocoonNotification` | `Cocoon` -> `Mountain` | State change    | Fire-and-forget event from extension host            |
-| `CancelOperation`        | `Cocoon` -> `Mountain` | User cancels    | Cancel an in-flight operation                        |
-| `OpenChannelFromCocoon`  | `Cocoon` -> `Mountain` | After handshake | LAND-PATCH B7-S6 P2 bidirectional multiplexed stream |
+| RPC                      | Direction              | Trigger         | Purpose                                         |
+| ------------------------ | ---------------------- | --------------- | ----------------------------------------------- |
+| `ProcessCocoonRequest`   | `Cocoon` -> `Mountain` | Per API call    | Generic request-response for commands / queries |
+| `SendCocoonNotification` | `Cocoon` -> `Mountain` | State change    | Fire-and-forget event from extension host       |
+| `CancelOperation`        | `Cocoon` -> `Mountain` | User cancels    | Cancel an in-flight operation                   |
+| `OpenChannelFromCocoon`  | `Cocoon` -> `Mountain` | After handshake | Bidirectional multiplexed stream                |
 
 ### Service: CocoonService 🌐
 
 Used for `Mountain` -> `Cocoon` communication. `Vine.proto` declares exactly
 four RPCs:
 
-| RPC | Direction | Trigger | Purpose |
-| --- | --- | --- | --- |
-| `ProcessMountainRequest` | `Mountain` -> `Cocoon` | Per API call | Generic request-response from backend |
-| `SendMountainNotification` | `Mountain` -> `Cocoon` | Backend event | Fire-and-forget notification to sidecar |
-| `CancelOperation` | `Mountain` -> `Cocoon` | Backend cancel | Cancel an in-flight extension operation |
-| `OpenChannelFromMountain` | `Mountain` -> `Cocoon` | After handshake | LAND-PATCH B7-S6 P2 bidirectional multiplexed stream |
+| RPC                        | Direction              | Trigger         | Purpose                                 |
+| -------------------------- | ---------------------- | --------------- | --------------------------------------- |
+| `ProcessMountainRequest`   | `Mountain` -> `Cocoon` | Per API call    | Generic request-response from backend   |
+| `SendMountainNotification` | `Mountain` -> `Cocoon` | Backend event   | Fire-and-forget notification to sidecar |
+| `CancelOperation`          | `Mountain` -> `Cocoon` | Backend cancel  | Cancel an in-flight extension operation |
+| `OpenChannelFromMountain`  | `Mountain` -> `Cocoon` | After handshake | Bidirectional multiplexed stream        |
 
-> [!NOTE]
-> The typed per-method RPCs that earlier revisions of this document listed
-> (`InitialHandshake`, `InitExtensionHost`, `RegisterCommand`,
+> [!NOTE] The typed per-method RPCs that earlier revisions of this document
+> listed (`InitialHandshake`, `InitExtensionHost`, `RegisterCommand`,
 > `ExecuteContributedCommand`, `RegisterHoverProvider`, `ProvideHover`,
 > `ProvideCodeActions`, ...) no longer exist in `Vine.proto`. `MainContext`
 > methods are relayed through `ProcessMountainRequest` (and the
@@ -696,9 +692,9 @@ The historical `Cocoon` tier router (`ROUTING.md`) is gone. `Cocoon`'s
 `MainContext` table is all `Relay` (565 methods, 0 `Upstream`, six authored
 `Native` bootstrap replies); `Relay.ts` normalizes shape-aware calls into
 Mountain's `GenericRequest`/`Track` dispatch. `Mountain` routes explicit method
-names first and falls back to `Track` for `EffectClaims`-claimed methods
-(29 domains, 659 claim rows, 388 `MainThread` claims; all 565 `MainThread`
-methods covered by 39 explicit `GenericRequest` routes + 526 `Track`-claimed).
+names first and falls back to `Track` for `EffectClaims`-claimed methods (29
+domains, 659 claim rows, 388 `MainThread` claims; all 565 `MainThread` methods
+covered by 39 explicit `GenericRequest` routes + 526 `Track`-claimed).
 
 ---
 
@@ -712,9 +708,9 @@ gRPC server (port 50051). Mountain allows a 30-second connection budget;
 reversing this order causes Mountain to time out before Cocoon is ready to
 accept the handshake. Mountain writes the workspace folders, extensions and
 configuration it already knows to `CocoonInitData.json` in its app-data
-directory and passes the path as `LAND_INIT_DATA_FILE`; Cocoon's
-`BuildInitData` uses that file instead of synthesizing empty `InitData` (a
-missing/unreadable file falls back to synthesis).
+directory and passes the path as `LAND_INIT_DATA_FILE`; Cocoon's `BuildInitData`
+uses that file instead of synthesizing empty `InitData` (a missing/unreadable
+file falls back to synthesis).
 
 ```mermaid
 sequenceDiagram

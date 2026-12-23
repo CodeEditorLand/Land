@@ -2,8 +2,8 @@
 
 > **Current-state note (2026-12-20):** 16 Elements (no `Output`; `Rest` owns the
 > compiled VS Code tree), `Cocoon` single-process vanilla extension host,
-> `Grove` Rust/WASM extension host, `Wind` dropped its generated surface tree, `Sky` 10
-> shells + shared `CSP.ts`, `Water`/`Maintain` own generation, PostHog
+> `Grove` Rust/WASM extension host, `Wind` dropped its generated surface tree,
+> `Sky` 10 shells + shared `CSP.ts`, `Water`/`Maintain` own generation, PostHog
 > decommissioned (OTLP-only), gRPC loopback+token+optional TLS. Workflow pages
 > below are historical where they disagree.
 
@@ -127,7 +127,7 @@ complementing these workflows. A comprehensive master index is available at
 | [Architecture](Architecture.md)                     | System architecture, process model, IPC architecture, service layer design                                |
 | [BuildPipeline](BuildPipeline.md)                   | Build stages, env propagation, profile system, artifact layout                                            |
 | [EditorCore](EditorCore.md)                         | Workbench adaptation, `Wind` service layer, command dispatch, workbench variants                          |
-| [Polyfills](Polyfills.md)                           | Preload shim, `SkyBridge`, `Cocoon` prelude, `Rest` transforms, `Worker` service worker                    |
+| [Polyfills](Polyfills.md)                           | Preload shim, `SkyBridge`, `Cocoon` prelude, `Rest` transforms, `Worker` service worker                   |
 | [RustInfrastructure](RustInfrastructure.md)         | `Common` traits, `Echo` scheduler, `Mountain`, `Mist` DNS, `Air` daemon, `Rest` OXC, `Vine` gRPC protocol |
 | [InterComponentProtocol](InterComponentProtocol.md) | Tauri IPC, `Vine` gRPC, `Spine` protocol, connection lifecycle, health monitoring                         |
 

@@ -1,10 +1,9 @@
 # Sidecar Telemetry - Air / Echo / Rest / Grove / Mist / SideCar / Worker
 
-> [!IMPORTANT]
-> **Current state:** telemetry is `OTLP`-only and dev opt-in. `PostHog` is
-> decommissioned; every `PostHog` / `posthog-rs` reference below is historical
-> and inert. Paths prefixed `Element/<Name>/Source/` are historical; the
-> tracked source lives under `Element/<Name>/Configuration/Source/`.
+> [!IMPORTANT] **Current state:** telemetry is `OTLP`-only and dev opt-in.
+> `PostHog` is decommissioned; every `PostHog` / `posthog-rs` reference below is
+> historical and inert. Paths prefixed `Element/<Name>/Source/` are historical;
+> the tracked source lives under `Element/<Name>/Configuration/Source/`.
 
 Every `Rust` sidecar and the `Worker` service worker emit through the same
 `land:<tier>:*` namespace. Each event stamps `$tier` so dashboards can pivot

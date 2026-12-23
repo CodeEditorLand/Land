@@ -3,8 +3,8 @@
 > **Current-state note (2026-12-20):** `Cocoon` hosts the vanilla extension host
 > from `Rest`; save participants round-trip through `Mountain` gRPC;
 > `Wind`/`Sky` use Tauri IPC/events. `workspace/applyEdit` and
-> `workspace/saveAll` now have manual tiles in `Mountain/.../Tile.rs`.
-> Details below are historical where they disagree.
+> `workspace/saveAll` now have manual tiles in `Mountain/.../Tile.rs`. Details
+> below are historical where they disagree.
 
 **Goal:**
 
@@ -256,8 +256,8 @@ Related routing:
 
 - `workspace.save(uri)` routes to `sky://workspace/save`. It resolves the
   payload URI and saves that specific document through the exposed
-  `ITextFileService.save(uri)`; the active-editor workbench save command is
-  only the fallback when the payload carries no URI.
+  `ITextFileService.save(uri)`; the active-editor workbench save command is only
+  the fallback when the payload carries no URI.
 - `workspace.saveAs(uri)` routes to `sky://workspace/saveAs`. It resolves the
   requested URI and calls `ITextFileService.saveAs(source)` (returning the
   target URI) instead of the active-editor save-as dialog; the dialog fallback

@@ -17,8 +17,18 @@ const Port = process.env.LiveReloadPort ?? "8129";
 const Variant = process.env.Variant ?? "Mountain";
 
 const Candidates = [
-	join(Root, "Target", "debug", process.platform === "win32" ? "Rest.exe" : "Rest"),
-	join(Root, "Target", "release", process.platform === "win32" ? "Rest.exe" : "Rest"),
+	join(
+		Root,
+		"Target",
+		"debug",
+		process.platform === "win32" ? "Rest.exe" : "Rest",
+	),
+	join(
+		Root,
+		"Target",
+		"release",
+		process.platform === "win32" ? "Rest.exe" : "Rest",
+	),
 	join(Root, "Target", "debug", "Rest"),
 	join(Root, "Target", "release", "Rest"),
 ];
@@ -40,7 +50,9 @@ if (!Rest) {
 	Rest = Candidates.find((Candidate) => existsSync(Candidate));
 
 	if (!Rest) {
-		console.error("Rest binary was not produced in Target/debug or Target/release");
+		console.error(
+			"Rest binary was not produced in Target/debug or Target/release",
+		);
 		process.exit(1);
 	}
 }
