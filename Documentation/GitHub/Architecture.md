@@ -564,6 +564,11 @@ editor-inset callbacks (`ExtHostEditorInsets$*`/`editorInsets.*`), the bare
 and the extension test-runner requests
 (`$extensionTestsExecute`/`$test_latency`/`$test_up`/`$test_down`) are mapped;
 the reverse tables hold 347 notifications and 341 requests (684 distinct keys).
+The committed Phase 0 parity manifest
+`Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684 distinct
+keys) is rendered by `Maintain Codegen Reverse` from
+`Generated/ReversePolicy.ts`; `ReverseRoutes.test.ts` checks parity with the
+live tables and `ReverseAudit.test.ts` reads the shared policy.
 The Sky notebook kernel/execution bridge and workbench cell-edit forwarding
 exist (with kind-1 `ModelChange` cell-output buffer revival in Cocoon),
 alongside commenting-range caching with notebook-cell handling, end-to-end

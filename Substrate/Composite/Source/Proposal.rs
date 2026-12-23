@@ -1,8 +1,8 @@
-//! # Composite::Candidate: a feature idea projected into the codebase vocabulary
+//! # Composite::Proposal: a feature idea projected into the codebase vocabulary
 //!
 //! ## Contract
 //!
-//! - A `Candidate` carries `ID`, `Title`, `Intent`, `Owner`, proposed
+//! - A `Proposal` carries `ID`, `Title`, `Intent`, `Owner`, proposed
 //!   `Dialects`, `Exports` and Atlas `Nodes`, `Constraints` and a digest.
 //! - `Check` MUST refuse an empty id, owner, title or intent, a delimiter in
 //!   those fields, duplicate dialect names, export ids or node ids, duplicate
@@ -14,7 +14,7 @@
 //! - Pure value: no Atlas diff, no owner routing, no persistence and no state.
 //! - Proposed nodes may parent to existing Atlas nodes; `Check` validates only
 //!   their own shape.
-//! - A candidate is speculative; nothing here mutates the codebase.
+//! - A proposal is speculative; nothing here mutates the codebase.
 
 use crate::{
 	Atlas::{Atlas, Node},
@@ -25,8 +25,8 @@ use crate::{
 
 /// One feature idea expressed in the codebase's own vocabulary.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Candidate {
-	/// Stable candidate id.
+pub struct Proposal {
+	/// Stable proposal id.
 	pub ID:String,
 
 	/// Short human title.
@@ -54,8 +54,8 @@ pub struct Candidate {
 	pub Digest:String,
 }
 
-impl Candidate {
-	/// Build and check one candidate, sorting every collection by its key.
+impl Proposal {
+	/// Build and check one proposal, sorting every collection by its key.
 	pub fn New(
 		ID:&str,
 
@@ -108,7 +108,7 @@ impl Candidate {
 		Ok(Out)
 	}
 
-	/// Check the candidate's shape and digest.
+	/// Check the proposal's shape and digest.
 	pub fn Check(&self) -> Result<(), String> {
 		self.Check_Shape()?;
 
@@ -116,7 +116,7 @@ impl Candidate {
 
 		if self.Digest != Expected {
 			return Err(format!(
-				"candidate `{}` digest does not match its text",
+				"proposal `{}` digest does not match its text",
 				self.ID
 			));
 		}
@@ -133,7 +133,7 @@ impl Candidate {
 			("owner", &self.Owner),
 		] {
 			if Value.is_empty() {
-				return Err(format!("candidate has no {Label}"));
+				return Err(format!("proposal has no {Label}"));
 			}
 
 			if Value.contains('|')
@@ -141,7 +141,7 @@ impl Candidate {
 				|| Value.contains('\r')
 			{
 				return Err(format!(
-					"candidate {Label} contains a line delimiter"
+					"proposal {Label} contains a line delimiter"
 				));
 			}
 		}
@@ -153,7 +153,7 @@ impl Candidate {
 
 			if Names.contains(&Each.Name.as_str()) {
 				return Err(format!(
-					"candidate `{}` repeats dialect `{}`",
+					"proposal `{}` repeats dialect `{}`",
 					self.ID, Each.Name
 				));
 			}
@@ -168,7 +168,7 @@ impl Candidate {
 
 			if IDs.contains(&Each.ID.as_str()) {
 				return Err(format!(
-					"candidate `{}` repeats export `{}`",
+					"proposal `{}` repeats export `{}`",
 					self.ID, Each.ID
 				));
 			}
@@ -183,7 +183,7 @@ impl Candidate {
 
 			if Node_IDs.contains(&Each.ID.as_str()) {
 				return Err(format!(
-					"candidate `{}` repeats node `{}`",
+					"proposal `{}` repeats node `{}`",
 					self.ID, Each.ID
 				));
 			}
@@ -200,14 +200,14 @@ impl Candidate {
 				|| Each.contains('\r')
 			{
 				return Err(format!(
-					"candidate `{}` has an invalid constraint",
+					"proposal `{}` has an invalid constraint",
 					self.ID
 				));
 			}
 
 			if Seen.contains(&Each.as_str()) {
 				return Err(format!(
-					"candidate `{}` repeats constraint `{Each}`",
+					"proposal `{}` repeats constraint `{Each}`",
 					self.ID
 				));
 			}
@@ -218,12 +218,10 @@ impl Candidate {
 		Ok(())
 	}
 
-	/// The candidate's canonical text.
+	/// The proposal's canonical text.
 	pub fn Text(&self) -> String {
-		let mut Lines:Vec<String> = vec![format!(
-			"Candidate|{}|{}|{}",
-			self.ID, self.Owner, self.Title
-		)];
+		let mut Lines:Vec<String> =
+			vec![format!("Proposal|{}|{}|{}", self.ID, self.Owner, self.Title)];
 
 		Lines.push(format!("Intent|{}", self.Intent));
 
@@ -262,18 +260,18 @@ impl Candidate {
 		Lines.join("\n")
 	}
 
-	/// Parse one candidate from its canonical text.
+	/// Parse one proposal from its canonical text.
 	pub fn Parse(Text:&str) -> Result<Self, String> {
 		let mut Lines = Text.lines();
 
 		let Some(First) = Lines.next() else {
-			return Err(String::from("empty candidate text"));
+			return Err(String::from("empty proposal text"));
 		};
 
 		let Parts:Vec<&str> = First.splitn(4, '|').collect();
 
-		if Parts.len() != 4 || Parts[0] != "Candidate" {
-			return Err(format!("malformed candidate header: {First}"));
+		if Parts.len() != 4 || Parts[0] != "Proposal" {
+			return Err(format!("malformed proposal header: {First}"));
 		}
 
 		let ID = Parts[1];
@@ -294,7 +292,7 @@ impl Candidate {
 
 		for Line in Lines {
 			let Some((Tag, Value)) = Line.split_once('|') else {
-				return Err(format!("malformed candidate line: {Line}"));
+				return Err(format!("malformed proposal line: {Line}"));
 			};
 
 			match Tag {
@@ -302,7 +300,7 @@ impl Candidate {
 
 				"Dialect" => {
 					let Each = Dialect::Parse(Value).ok_or_else(|| {
-						format!("invalid candidate dialect: {Value}")
+						format!("invalid proposal dialect: {Value}")
 					})?;
 
 					Dialects.push(Each);
@@ -310,7 +308,7 @@ impl Candidate {
 
 				"Export" => {
 					let Each = Export::Parse(Value).ok_or_else(|| {
-						format!("invalid candidate export: {Value}")
+						format!("invalid proposal export: {Value}")
 					})?;
 
 					Exports.push(Each);
@@ -319,12 +317,12 @@ impl Candidate {
 				"Node" => {
 					let mut Parsed =
 						Atlas::Parse_Nodes(Value, None).map_err(|Why| {
-							format!("invalid candidate node: {Why}")
+							format!("invalid proposal node: {Why}")
 						})?;
 
 					if Parsed.len() != 1 {
 						return Err(format!(
-							"candidate node line is not one node: {Value}"
+							"proposal node line is not one node: {Value}"
 						));
 					}
 
@@ -333,7 +331,7 @@ impl Candidate {
 
 				"Constraint" => Constraints.push(Value.to_string()),
 
-				_ => return Err(format!("unknown candidate tag `{Tag}`")),
+				_ => return Err(format!("unknown proposal tag `{Tag}`")),
 			}
 		}
 

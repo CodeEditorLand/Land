@@ -32,8 +32,8 @@ name = "Atlas"
 path = "Test/Atlas.rs"
 
 [[test]]
-name = "Candidate"
-path = "Test/Candidate.rs"
+name = "Proposal"
+path = "Test/Proposal.rs"
 
 [[test]]
 name = "Catalogue"

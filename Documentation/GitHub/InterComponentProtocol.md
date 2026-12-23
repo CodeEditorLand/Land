@@ -166,7 +166,12 @@ exposed for quick open; comments snapshot replay works (`sky:comments:snapshot`
 -> `CommentsProvider::CommentsSnapshot`); notebook editor-properties/document
 change forwarding works; `{ light, dark }` tree icon preservation works
 (`iconDark`); and the Air Ed25519 update verifier fails closed. The reverse
-route tables hold 347 notifications, 341 requests and 684 distinct keys.
+route tables hold 347 notifications, 341 requests and 684 distinct keys. The
+committed Phase 0 parity manifest
+`Cocoon/Source/Protocol/Generated/ReverseRoutes.ts` (688 rows, 684 distinct
+keys) is rendered by `Maintain Codegen Reverse` from
+`Generated/ReversePolicy.ts`; `ReverseRoutes.test.ts` checks parity with the
+live tables.
 `env.openExternal` routes external schemes (`http`/`https`/`mailto`/…) straight
 to Mountain's `NativeHost/OpenExternal` without a Sky UI request, while
 `file`/`untitled` open through `sky://editor/openDocument` and Sky's

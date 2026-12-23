@@ -1,8 +1,8 @@
-//! # Composite::Test::Candidate: candidate values, round-trips and refusals
+//! # Composite::Test::Proposal: proposal values, round-trips and refusals
 //!
 //! ## Contract
 //!
-//! - `Candidate::New` MUST sort collections, set a stable digest and pass
+//! - `Proposal::New` MUST sort collections, set a stable digest and pass
 //!   `Check`; `Text`/`Parse` MUST round-trip.
 //! - `Check` MUST refuse duplicate dialect names, export ids, node ids and
 //!   constraints, and empty or delimiter-bearing header fields.
@@ -32,15 +32,15 @@
 
 use Composite::{
 	Atlas::Node,
-	Candidate::Candidate,
 	Dialect::Dialect,
 	Export::Export,
+	Proposal::Proposal,
 };
 
-/// A small candidate fixture.
-fn Sample() -> Candidate {
-	Candidate::New(
-		"candidate.rest.schema",
+/// A small proposal fixture.
+fn Sample() -> Proposal {
+	Proposal::New(
+		"proposal.rest.schema",
 		"Rest schema operation",
 		"Add a schema operation to the Rest dialect",
 		"Rest",
@@ -66,18 +66,18 @@ fn Sample() -> Candidate {
 		)],
 		vec!["no new host provider".to_string()],
 	)
-	.expect("sample candidate")
+	.expect("sample proposal")
 }
 
 #[test]
-fn Candidate_Text_Round_Trips() {
+fn Proposal_Text_Round_Trips() {
 	let Each = Sample();
 
 	assert!(Each.Check().is_ok());
 
 	assert_eq!(Each.Digest.len(), 64);
 
-	let Parsed = Candidate::Parse(&Each.Text()).expect("parse candidate");
+	let Parsed = Proposal::Parse(&Each.Text()).expect("parse proposal");
 
 	assert_eq!(Each, Parsed);
 
@@ -85,11 +85,11 @@ fn Candidate_Text_Round_Trips() {
 }
 
 #[test]
-fn Candidate_Refuses_Duplicates() {
+fn Proposal_Refuses_Duplicates() {
 	let Dialect = Dialect::New("rest.schema", "0.1", &["schema"]);
 
 	assert!(
-		Candidate::New(
+		Proposal::New(
 			"c",
 			"t",
 			"i",
@@ -118,7 +118,7 @@ fn Candidate_Refuses_Duplicates() {
 	);
 
 	assert!(
-		Candidate::New(
+		Proposal::New(
 			"c",
 			"t",
 			"i",
@@ -135,7 +135,7 @@ fn Candidate_Refuses_Duplicates() {
 	let Node = Node::New("Land/A", "Directory", None, &[]);
 
 	assert!(
-		Candidate::New(
+		Proposal::New(
 			"c",
 			"t",
 			"i",
@@ -150,7 +150,7 @@ fn Candidate_Refuses_Duplicates() {
 	);
 
 	assert!(
-		Candidate::New(
+		Proposal::New(
 			"c",
 			"t",
 			"i",
@@ -166,15 +166,15 @@ fn Candidate_Refuses_Duplicates() {
 }
 
 #[test]
-fn Candidate_Refuses_Empty_And_Delimited_Fields() {
+fn Proposal_Refuses_Empty_And_Delimited_Fields() {
 	assert!(
-		Candidate::New("", "t", "i", "Rest", vec![], vec![], vec![], vec![])
+		Proposal::New("", "t", "i", "Rest", vec![], vec![], vec![], vec![])
 			.is_err(),
 		"empty id must be refused"
 	);
 
 	assert!(
-		Candidate::New(
+		Proposal::New(
 			"c",
 			"bad|title",
 			"i",
