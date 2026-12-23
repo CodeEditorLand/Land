@@ -123,7 +123,10 @@ fn Atlas_Refuses_Bad_Trees() {
 		&[("kind", "one"), ("kind", "two")],
 	)]);
 
-	assert!(Duplicate_Attribute.is_err(), "duplicate attribute must be refused");
+	assert!(
+		Duplicate_Attribute.is_err(),
+		"duplicate attribute must be refused"
+	);
 }
 
 #[test]

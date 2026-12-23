@@ -47,6 +47,8 @@ pub mod Coordinate;
 
 pub mod Delta;
 
+pub mod Atlas;
+
 pub mod Dialect;
 
 pub mod Version;

@@ -24,7 +24,8 @@ pub struct Node {
 	/// Stable identity, usually a path such as `Element/Exchange`.
 	pub ID:String,
 
-	/// Node kind, e.g. `Directory`, `File`, `Declaration`, `Dialect`, `Export`.
+	/// Node kind, e.g. `Directory`, `File`, `Declaration`, `Dialect`,
+	/// `Export`.
 	pub Kind:String,
 
 	/// Parent node id, or `None` for a root.
@@ -38,8 +39,11 @@ impl Node {
 	/// Build one node with sorted attributes.
 	pub fn New(
 		ID:&str,
+
 		Kind:&str,
+
 		Parent:Option<&str>,
+
 		Attributes:&[(&str, &str)],
 	) -> Self {
 		let mut Attributes:Vec<(String, String)> = Attributes
@@ -193,11 +197,8 @@ impl Atlas {
 			}
 		}
 
-		let Text = Nodes
-			.iter()
-			.map(Node::Text)
-			.collect::<Vec<String>>()
-			.join("\n");
+		let Text =
+			Nodes.iter().map(Node::Text).collect::<Vec<String>>().join("\n");
 
 		let Digest = crate::Seal::Digest_Of(&Text);
 
@@ -217,11 +218,7 @@ impl Atlas {
 
 	/// The atlas's canonical text.
 	pub fn Text(&self) -> String {
-		self.Nodes
-			.iter()
-			.map(Node::Text)
-			.collect::<Vec<String>>()
-			.join("\n")
+		self.Nodes.iter().map(Node::Text).collect::<Vec<String>>().join("\n")
 	}
 
 	/// Parse canonical text back into an atlas.
