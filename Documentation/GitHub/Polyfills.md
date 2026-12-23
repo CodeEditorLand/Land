@@ -13,13 +13,13 @@
 >   (`LAND_EXTHOST_CHILD` is gone).
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
->   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
->   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 151 `sky://`
+> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
+>   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
+>   locally).
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain `Configuration/Generated` and the Wind
->   `SurfaceTable`.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
+>   trees; `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -115,18 +115,28 @@ directory:
 
 - `InstallCommands.ts` - `sky://command/*` handlers (execute, register,
   unregister)
+- `InstallBootMarks.ts` - answers `sky://diagnostic/get-boot-marks` with the
+  webview's `performance.mark` entries
 - `InstallDebug.ts` - debug breakpoint gutter sync
   (`sky://debug/addBreakpoints`)
-- `InstallDeadChannelListeners.ts` - no-op stubs for deprecated channels
+- `InstallDeadChannelListeners.ts` - Sky listeners for Mountain channels that
+  previously had no handler (configuration reload, extension refresh, security
+  notices, status bar, terminal pids, tree-view UI state, workspace trust,
+  window maximize)
 - `InstallDiagnostics.ts` - language diagnostics relay to `Monaco`
 - `InstallEditorAndOutput.ts` - `sky://workspace/applyEdit`, `save`, `saveAll`,
-  `saveAs`
+  `saveAs`, and output-channel channels (`create`, `append`, `clear`,
+  `replace`, `show`, `hide`, `dispose`)
 - `InstallEditorOperations.ts` - `Monaco` content debounce (300 ms) ->
   `sky:model:contentChanged` -> `$acceptModelChanged` -> `Cocoon`
   `onDidChangeTextDocument`
 - `InstallFanOut.ts` - fan-out dispatcher for multi-subscriber channels
 - `InstallInlineCompletions.ts` -
   `ILanguageFeaturesService.inlineCompletionsProvider.register()` relay
+- `InstallLanguageFeatures.ts` - wildcard Monaco language-feature providers
+  forwarding `language:provide*` / `language:prepare*` channels (including the
+  six newer formatting, color-presentation, multi-document-highlight,
+  drop-edit, prepare-paste and paste-edit channels)
 - `InstallProgressTerminalWorkspace.ts` - progress notifications and terminal
   events
 - `InstallScm.ts` - `SCM` provider registration with 10 x 200 ms retry for
@@ -135,12 +145,18 @@ directory:
 - `InstallSimpleRelays.ts` - single-line `DOM` `CustomEvent` relays (language
   config, theme, etc.)
 - `InstallStatusbar.ts` - `sky://statusbar/*` status-bar entry lifecycle
-- `InstallTasksAndDecorations.ts` - task and file-decoration event relay
+- `InstallTasksAndDecorations.ts` - task and file-decoration event relay,
+  including the `sky://decorations/changed` provider refresh
+- `InstallTests.ts` - test controller/run/profile/diff bridge into
+  `ITestService` / `ITestProfileService` / `ITestResultService` (coverage stays
+  a DOM relay)
 - `InstallTreeView.ts` - tree-view selection, expand/collapse, reveal
   (`sky://tree-view/*`)
 - `InstallUIRequests.ts` - `sky://ui/show-message-request`, quick-pick,
   input-box
-- `InstallWebView.ts` - webview message forwarding and disposal
+- `InstallWebView.ts` - webview panel/view/custom-editor channels, message
+  forwarding and disposal, and the serializer channels
+  (`sky://webview/registerSerializer` / `unregisterSerializer`)
 
 It translates events between two systems:
 

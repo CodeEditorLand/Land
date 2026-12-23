@@ -11,9 +11,10 @@
 > fallback on `-32601`/`Unimplemented`, and `Protocol/Reverse.ts` dispatches
 > `cocoon:notify`/`cocoon:request` calls into the ext host, including the new
 > tree drag/drop, SCM provider callbacks, webview deserialization, custom-editor
-> save/resolve and debug focus routes. The boot handshake has a 30 s timeout and
-> explicit transport error handling. Mountain's `Track` has 29 domains, 649
-> `EffectClaims` rows and 380 `MainThread` claims; all 565 `MainThread` methods
+> save/resolve, debug focus, wave-7 auth/MCP transport, notebook
+> serializer/status-bar and LM binary-buffer routes. The boot handshake has a 30 s timeout and
+> explicit transport error handling. Mountain's `Track` has 29 domains, 659
+> `EffectClaims` rows and 388 `MainThread` claims; all 565 `MainThread` methods
 > are covered (39 explicit `GenericRequest` routes + 526 `Track`-claimed).
 > Details below are historical where they disagree.
 
@@ -30,13 +31,13 @@
 >   (`LAND_EXTHOST_CHILD` is gone).
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
->   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
->   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 151 `sky://`
+> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
+>   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
+>   locally).
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain `Configuration/Generated` and the Wind
->   `SurfaceTable`.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
+>   trees; `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any

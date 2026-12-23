@@ -13,13 +13,13 @@
 >   (`LAND_EXTHOST_CHILD` is gone).
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
->   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
->   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 151 `sky://`
+> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
+>   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
+>   locally).
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain `Configuration/Generated` and the Wind
->   `SurfaceTable`.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
+>   trees; `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -123,8 +123,98 @@ the hosted ext-host `ExtHostContext` proxies (`webview.message`,
 `$deltaExtensions`, `tree.handleDrag`/`handleDrop`/`releaseDragOperation`,
 `scm.provideOriginalResource`/`provideHistoryItems`/`provideArtifactGroups`/
 `provideArtifacts`/`validateInput`, `ExtHostCustomEditors$onSaveCustomDocument`/
-`resolveCustomEditor` and `debug.focusStackFrame`). Unmapped methods answer
-explicit `Cocoon:Reverse:UnmappedRequest/Notification:<method>` errors.
+`resolveCustomEditor`, `debug.focusStackFrame`, `$fileWatcher:event`,
+`decorations.provide`, `uri.handle`, the debug configuration/adapter/session
+routes, `test.*`, `quickInput.*`, `fs.*` and the language-feature
+`$provide*`/`$prepare*` set, plus the wave-7 auth-provider/MCP transport routes,
+the notebook serializer/status-bar routes (`ExtHostNotebook$dataToNotebook`,
+`notebookToData`, `provideNotebookCellStatusBarItems`,
+`releaseNotebookCellStatusBarItems` and their `notebook.*` aliases), binary
+chat data-part revival and the dual-shape paste/drop, hierarchy and
+semantic-token-release language-feature routes, the wave-8 grouped
+low-frequency callbacks: status-bar static entries, output
+`$setVisibleChannel`, share/canonical-URI providers, webview `$onMissingCsp`,
+native window-handle changes, workspace folder locations and text-search
+results, and task `$resolveTask`/`$resolveVariables`/`$findExecutable`/
+`$jsonTasksSupported` plus problem-matcher start/end notifications, each with
+its `ExtHost*$*`/`ExtHostTaskService$*` alias. Wave 9 adds Mountain senders
+for status-bar static entries (startup replay), output visibility
+(reveal/close/dispose report the remaining visible channel), webview
+`$onMissingCsp` (HTML scan), `$onDidChangeActiveNativeWindowHandle` (window
+focus events), `$acceptWorkspaceFolderLocations` (folder locations request and
+folder updates) and local-task problem-matcher start/end; share,
+text-search-result and ext-host task-resolver helpers still
+have no Mountain sender and document that limit, while canonical-URI has a
+wave-12 sender (`WorkspaceProvider.ProvideCanonicalUri`) and the
+edit-session-identity callbacks are sent from `AnnounceWorkspaceFolderIdentity`
+on folder additions). Wave 11 adds main-window
+focus/active state: `WorkspaceState::SetWindowFocused` records Tauri
+`WindowEvent::Focused` events, `Binary/Main/AppLifecycle/Close.rs` sends
+`ExtHostWindow$onDidChangeWindowFocus` / `ExtHostWindow$onDidChangeWindowActive`,
+and `$getInitialState` (`Protocol/MainContext` -> `WindowUI.rs`) reads the
+recorded state. Wave 11 also maps the editor-inset callbacks
+(`ExtHostEditorInsets$*`/`editorInsets.*`), the bare
+`$acceptEditorTabModel`/`$acceptTabGroupUpdate`/`$acceptTabOperation` aliases
+and the extension test-runner requests
+(`$extensionTestsExecute`/`$test_latency`/`$test_up`/`$test_down`); the reverse
+tables hold 347 notifications and 341 requests (684 distinct keys). Wave 12
+adds the canonical-URI/edit-session-identity senders plus comments viewlet,
+terminal shell-integration nonce, editor-inset paint and quick-input hide
+bridge depth. Wave 13 adds no reverse route keys; it adds the
+`sky://editor/tab-close` / `sky://editor/tab-group-close` close intent
+(handled by Sky through `EditorGroups`), tab `AnyInputDto` descriptors mapped
+to `TabInputKind` by `EditorFlow`, `WorkspaceSymbolProviderRegistry` exposure
+for quick open, comments snapshot replay (`sky:comments:snapshot` ->
+`CommentsProvider::CommentsSnapshot`), notebook editor-properties/document
+change forwarding, `{ light, dark }` tree icon preservation (`iconDark`), and
+the fail-closed Air Ed25519 update verifier. Wave 14 adds no reverse route
+keys (the tables stay at 347 notifications, 341 requests and 684 distinct
+keys): `env.openExternal` routes external schemes (`http`/`https`/`mailto`/…)
+straight to Mountain's `NativeHost/OpenExternal` without a Sky UI request,
+while `file`/`untitled` open through `sky://editor/openDocument` and Sky's
+`_workbench.open`; `showTextDocument` normalizes `[uri, options]`/object
+payloads (0-based `position` to 1-based `viewColumn`), replies with the
+workbench `editorId` and the URI/view column/preserve focus, and Cocoon's
+`Relay` maps the URI reply to the ext-host `land-editor-<n>` id; message
+actions keep their order and return the numeric `handle`/index or `null` on
+dismissal; `debug.removeBreakpoints` matches by preserved id, then URI + line
++ column (or function/data identity); and notebook cell status-bar `cacheId`s
+are released through `ExtHostNotebook$releaseNotebookCellStatusBarItems`. The
+`sky://` catalog holds 182 wires at wave 14. Wave 15 adds no reverse route
+keys (the tables stay at 347 notifications, 341 requests and 684 distinct
+keys): it adds the four `sky://notebook/kernel-registered|updated|removed|affinity`
+channels and Sky's `INotebookKernelService` registration plus
+`ExtHostNotebookKernels$executeCells`/`$cancelCells` execution bridge; forwards
+workbench notebook cell edits through
+`ExtHostNotebookDocuments$acceptModelChanged` and revives kind-1 `ModelChange`
+cell-output `valueBytes` in the Cocoon override; caches
+`ExtHostComments$provideCommentingRanges` ranges per controller/document with
+notebook-cell handling; maps dialog options end-to-end for `open`/`save`/
+`input`/`message` (filters/`filterList` and `properties` aliases, `UriComponents`
+replies, modal prompt); resolves init-data `appLanguage`/`appUriScheme` through
+`ResolveLanguage`/`ResolveUriScheme`; sends the terminal default profile at
+init (`SendDefaultProfileAtInit`, `land.default`, `DefaultProfilePhase`); returns
+`UriComponents` replies with on-demand tunnel resolution for `asExternalUri`;
+refuses unknown SCM handles in `UpdateSourceControl`/`RegisterInputBox`; runs
+Linux `notify-send` for `nativeHost:showToast`; verifies Maintain updater `.sig`
+minisign key ids, certificate-store thumbprints and API-key notarization;
+resets Cocoon Relay state on port close; and omits the stub `vsda` from the
+Rest runtime. The `sky://` catalog holds 186 wires. Unmapped
+methods answer explicit `Cocoon:Reverse:UnmappedRequest/Notification:<method>`
+errors.
+
+Wave-15/16 limits: kernel selection/execution stay workbench-owned in Sky; the
+Cocoon override revives only kind-1 `ModelChange` and kinds 8/9 output items;
+wave 16 projects `updateExecution` outputs (`editType` 1/2) and execution state
+(`editType` 3) into stored cells, writes the merged state to the cell's
+`executionSummary`, emits kind 8/9/12 raw events, mirrors `completeExecution`
+completion fields, and registers a minimal synthetic document for an unknown
+`createExecution` URI (see `VSCode-API-Coverage-Matrix.md`); the
+commenting-range cache is cleared by model-content changes,
+`updateCommentingRanges` and snapshot refreshes; `asExternalUri` tunnel
+resolution rewrites only the URI authority and ignores `allowTunneling: false`;
+native dialog handlers ignore `buttonLabel`; and Linux `notify-send` needs
+libnotify plus a notification daemon/DBus session.
 
 Individual subsystems have their own tier constants (e.g. `TierTerminal`,
 `TierStorage`, `TierSearch`) baked at compile time from `.env.Land`. A runtime
@@ -278,6 +368,22 @@ the Echo scheduler.
 | `nativeHost:getOSProperties`                | Return OS name, version, architecture                                 |
 | `nativeHost:getOSStatistics`                | Return memory and CPU usage snapshot                                  |
 
+> Platform limits for the remaining `nativeHost` atoms
+> (`IPC/WindServiceHandlers/NativeHost/HostMisc.rs`): `showToast` uses
+> `osascript` on macOS, a WinRT toast through PowerShell on Windows and
+> `notify-send` (libnotify) on Linux; it reports `supported: false` when the
+> platform helper is missing or fails, and `clicked` is always `false`.
+> `syncSystemWideKeybindings` registers no global shortcuts and reports every
+> requested binding as failed. `startTracing` and `profileRenderer` are
+> explicit unsupported refusals (no renderer trace or V8 CPU-profiling
+> backend). `readProxyConfigWithPackage`/`resolveProxyWithPackage` are
+> macOS-only and `windowsGetStringRegKey` is Windows-only; other hosts return
+> an explicit error. Deep-link OS protocol registration
+> (`Binary/DeepLink/Register.rs`, opt-in `RegisterProtocol`) writes
+> `HKCU\Software\Classes` through `reg.exe` on Windows only; macOS
+> `CFBundleURLTypes` and Linux `.desktop` MIME registration are reported as not
+> implemented.
+
 #### Language
 
 | Command                             | Parameters                 | Returns              | Purpose                                                                                                                 |
@@ -302,9 +408,9 @@ the Echo scheduler.
 | `decorations:get` / `decorations:set` / `decorations:clear`                  | File decoration provider                                 |
 | `keybinding:add` / `keybinding:remove` / `keybinding:lookup`                 | Keybinding registry                                      |
 | `lifecycle:getPhase` / `lifecycle:whenPhase`                                 | Workbench lifecycle phase queries                        |
-| `model:open` / `model:get` / `model:updateContent` / `model:close`           | Text model management                                    |
+| `model:open` / `model:get` / `model:updateContent` / `model:close` / `model:revert` / `model:setEncoding` / `model:setReadonly` | Text model management (revert, encoding and readonly routes) |
 | `search:findFiles` / `search:findInFiles`                                    | File search (routes to Cocoon when `TierSearch=Node`)    |
-| `update:checkForUpdates` / `update:downloadUpdate` / `update:applyUpdate`    | Update service (all stubs; no update server)             |
+| `update:checkForUpdates` / `update:downloadUpdate` / `update:applyUpdate` / `update:quitAndInstall` / `update:_applySpecificUpdate` / `update:_getInitialState` / `update:isLatestVersion` | Update service backed by the GitHub release feed; apply/quit select the highest-version cached installer (refusing one not newer than the running build), `_applySpecificUpdate` stages and opens the chosen package, all three verify cache containment and an optional `.sha256` sidecar, and `quitAndInstall` requests app exit |
 | `auth:getSessions` / `auth:createSession` / `auth:removeSession`             | Authentication (routes to Cocoon)                        |
 | `tasks:executeTask` / `tasks:getTasks`                                       | Task execution (routes to Cocoon)                        |
 | `scm:createSourceControl` / `scm:getSourceControls`                          | Source control management                                |
@@ -394,160 +500,12 @@ service CocoonService {
   // multiplexes over it.
   rpc OpenChannelFromMountain(stream Envelope) returns (stream Envelope);
 
-  // ==================== Initialization ====================
-
-  // Handshake - Called by Cocoon to signal readiness
-  rpc InitialHandshake(Empty) returns (Empty);
-
-  // Initialize Extension Host - Mountain sends initialization data to Cocoon
-  rpc InitExtensionHost(InitExtensionHostRequest) returns (Empty);
-
-  // ==================== Commands ====================
-
-  // Register Command - Cocoon registers an extension command
-  rpc RegisterCommand(RegisterCommandRequest) returns (Empty);
-
-  // Execute Contributed Command - Mountain executes an extension command
-  rpc ExecuteContributedCommand(ExecuteCommandRequest) returns (ExecuteCommandResponse);
-
-  // Unregister Command - Unregister a previously registered command
-  rpc UnregisterCommand(UnregisterCommandRequest) returns (Empty);
-
-  // ==================== Language Features ====================
-
-  // Register Hover Provider - Register a hover provider
-  rpc RegisterHoverProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Hover - Request hover information
-  rpc ProvideHover(ProvideHoverRequest) returns (ProvideHoverResponse);
-
-  // Register Completion Item Provider - Register a completion provider
-  rpc RegisterCompletionItemProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Completion Items - Request completion items
-  rpc ProvideCompletionItems(ProvideCompletionItemsRequest) returns (ProvideCompletionItemsResponse);
-
-  // Register Definition Provider - Register a definition provider
-  rpc RegisterDefinitionProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Definition - Request definition location
-  rpc ProvideDefinition(ProvideDefinitionRequest) returns (ProvideDefinitionResponse);
-
-  // Register Reference Provider - Register a reference provider
-  rpc RegisterReferenceProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide References - Request references
-  rpc ProvideReferences(ProvideReferencesRequest) returns (ProvideReferencesResponse);
-
-  // Register Code Actions Provider - Register code actions provider
-  rpc RegisterCodeActionsProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Code Actions - Request code actions
-  rpc ProvideCodeActions(ProvideCodeActionsRequest) returns (ProvideCodeActionsResponse);
-
-  // ==================== Language Features (Extended) ====================
-
-  // Register Document Highlight Provider
-  rpc RegisterDocumentHighlightProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Document Highlights
-  rpc ProvideDocumentHighlights(ProvideDocumentHighlightsRequest) returns (ProvideDocumentHighlightsResponse);
-
-  // Register Document Symbol Provider
-  rpc RegisterDocumentSymbolProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Document Symbols
-  rpc ProvideDocumentSymbols(ProvideDocumentSymbolsRequest) returns (ProvideDocumentSymbolsResponse);
-
-  // Register Workspace Symbol Provider
-  rpc RegisterWorkspaceSymbolProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Workspace Symbols
-  rpc ProvideWorkspaceSymbols(ProvideWorkspaceSymbolsRequest) returns (ProvideWorkspaceSymbolsResponse);
-
-  // Register Rename Provider
-  rpc RegisterRenameProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Rename Edits
-  rpc ProvideRenameEdits(ProvideRenameEditsRequest) returns (ProvideRenameEditsResponse);
-
-  // Register Document Formatting Provider
-  rpc RegisterDocumentFormattingProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Document Formatting
-  rpc ProvideDocumentFormatting(ProvideDocumentFormattingRequest) returns (ProvideDocumentFormattingResponse);
-
-  // Register Document Range Formatting Provider
-  rpc RegisterDocumentRangeFormattingProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Document Range Formatting
-  rpc ProvideDocumentRangeFormatting(ProvideDocumentRangeFormattingRequest) returns (ProvideDocumentRangeFormattingResponse);
-
-  // Register On Type Formatting Provider
-  rpc RegisterOnTypeFormattingProvider(RegisterOnTypeFormattingProviderRequest) returns (Empty);
-
-  // Provide On Type Formatting
-  rpc ProvideOnTypeFormatting(ProvideOnTypeFormattingRequest) returns (ProvideOnTypeFormattingResponse);
-
-  // Register Signature Help Provider
-  rpc RegisterSignatureHelpProvider(RegisterSignatureHelpProviderRequest) returns (Empty);
-
-  // Provide Signature Help
-  rpc ProvideSignatureHelp(ProvideSignatureHelpRequest) returns (ProvideSignatureHelpResponse);
-
-  // Register Code Lens Provider
-  rpc RegisterCodeLensProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Code Lenses
-  rpc ProvideCodeLenses(ProvideCodeLensesRequest) returns (ProvideCodeLensesResponse);
-
-  // Register Folding Range Provider
-  rpc RegisterFoldingRangeProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Folding Ranges
-  rpc ProvideFoldingRanges(ProvideFoldingRangesRequest) returns (ProvideFoldingRangesResponse);
-
-  // Register Selection Range Provider
-  rpc RegisterSelectionRangeProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Selection Ranges
-  rpc ProvideSelectionRanges(ProvideSelectionRangesRequest) returns (ProvideSelectionRangesResponse);
-
-  // Register Semantic Tokens Provider
-  rpc RegisterSemanticTokensProvider(RegisterSemanticTokensProviderRequest) returns (Empty);
-
-  // Provide Semantic Tokens Full
-  rpc ProvideSemanticTokensFull(ProvideSemanticTokensRequest) returns (ProvideSemanticTokensResponse);
-
-  // Register Inlay Hints Provider
-  rpc RegisterInlayHintsProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Inlay Hints
-  rpc ProvideInlayHints(ProvideInlayHintsRequest) returns (ProvideInlayHintsResponse);
-
-  // Register Type Hierarchy Provider
-  rpc RegisterTypeHierarchyProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Type Hierarchy Supertypes
-  rpc ProvideTypeHierarchySupertypes(ProvideTypeHierarchyRequest) returns (ProvideTypeHierarchyResponse);
-
-  // Provide Type Hierarchy Subtypes
-  rpc ProvideTypeHierarchySubtypes(ProvideTypeHierarchyRequest) returns (ProvideTypeHierarchyResponse);
-
-  // Register Call Hierarchy Provider
-  rpc RegisterCallHierarchyProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Call Hierarchy Incoming Calls
-  rpc ProvideCallHierarchyIncomingCalls(ProvideCallHierarchyRequest) returns (ProvideCallHierarchyResponse);
-
-  // Provide Call Hierarchy Outgoing Calls
-  rpc ProvideCallHierarchyOutgoingCalls(ProvideCallHierarchyRequest) returns (ProvideCallHierarchyResponse);
-
-  // Register Linked Editing Range Provider
-  rpc RegisterLinkedEditingRangeProvider(RegisterProviderRequest) returns (Empty);
-
-  // Provide Linked Editing Ranges
-  rpc ProvideLinkedEditingRanges(ProvideLinkedEditingRangesRequest) returns (ProvideLinkedEditingRangesResponse);
+  // Typed per-method RPCs (InitialHandshake, InitExtensionHost,
+  // RegisterCommand, ProvideHover, ProvideCodeActions, ...) were pruned from
+  // this service: MainContext calls travel through ProcessMountainRequest and
+  // the OpenChannelFromMountain stream, and the typed handler modules under
+  // Element/Mountain/Configuration/Source/RPC/CocoonService/ are retained as
+  // unreachable legacy reference only.
 }
 ```
 
@@ -564,63 +522,34 @@ Used for `Cocoon` -> `Mountain` communication:
 
 ### Service: CocoonService 🌐
 
-Used for `Mountain` -> `Cocoon` communication:
+Used for `Mountain` -> `Cocoon` communication. `Vine.proto` declares exactly
+four RPCs:
 
-| RPC                                       | Direction              | Trigger          | Purpose                                              |
-| ----------------------------------------- | ---------------------- | ---------------- | ---------------------------------------------------- |
-| `ProcessMountainRequest`                  | `Mountain` -> `Cocoon` | Per API call     | Generic request-response from backend                |
-| `SendMountainNotification`                | `Mountain` -> `Cocoon` | Backend event    | Fire-and-forget notification to sidecar              |
-| `CancelOperation`                         | `Mountain` -> `Cocoon` | Backend cancel   | Cancel an in-flight extension operation              |
-| `OpenChannelFromMountain`                 | `Mountain` -> `Cocoon` | After handshake  | LAND-PATCH B7-S6 P2 bidirectional multiplexed stream |
-| `InitialHandshake`                        | `Mountain` -> `Cocoon` | After bootstrap  | Handshake readiness signal                           |
-| `InitExtensionHost`                       | `Mountain` -> `Cocoon` | After handshake  | Send workspace root, extensions, configuration       |
-| `RegisterCommand`                         | `Cocoon` -> `Mountain` | Extension boot   | Register an extension-contributed command            |
-| `ExecuteContributedCommand`               | `Mountain` -> `Cocoon` | User triggers    | Execute an extension-contributed command             |
-| `UnregisterCommand`                       | `Cocoon` -> `Mountain` | Extension unload | Unregister an extension command                      |
-| `RegisterHoverProvider`                   | `Cocoon` -> `Mountain` | Extension boot   | Register a hover provider                            |
-| `ProvideHover`                            | `Mountain` -> `Cocoon` | User hovers      | Request hover from extension provider                |
-| `RegisterCompletionItemProvider`          | `Cocoon` -> `Mountain` | Extension boot   | Register a completion provider                       |
-| `ProvideCompletionItems`                  | `Mountain` -> `Cocoon` | User types       | Request completion items                             |
-| `RegisterDefinitionProvider`              | `Cocoon` -> `Mountain` | Extension boot   | Register a definition provider                       |
-| `ProvideDefinition`                       | `Mountain` -> `Cocoon` | User clicks      | Request definition location                          |
-| `RegisterReferenceProvider`               | `Cocoon` -> `Mountain` | Extension boot   | Register a reference provider                        |
-| `ProvideReferences`                       | `Mountain` -> `Cocoon` | User triggers    | Request reference locations                          |
-| `RegisterCodeActionsProvider`             | `Cocoon` -> `Mountain` | Extension boot   | Register a code actions provider                     |
-| `ProvideCodeActions`                      | `Mountain` -> `Cocoon` | User triggers    | Request code actions                                 |
-| `RegisterDocumentHighlightProvider`       | `Cocoon` -> `Mountain` | Extension boot   | Register a document highlight provider               |
-| `ProvideDocumentHighlights`               | `Mountain` -> `Cocoon` | User hovers      | Request document highlights                          |
-| `RegisterDocumentSymbolProvider`          | `Cocoon` -> `Mountain` | Extension boot   | Register a document symbol provider                  |
-| `ProvideDocumentSymbols`                  | `Mountain` -> `Cocoon` | Sidebar open     | Request document symbols                             |
-| `RegisterWorkspaceSymbolProvider`         | `Cocoon` -> `Mountain` | Extension boot   | Register a workspace symbol provider                 |
-| `ProvideWorkspaceSymbols`                 | `Mountain` -> `Cocoon` | Search types     | Request workspace symbols                            |
-| `RegisterRenameProvider`                  | `Cocoon` -> `Mountain` | Extension boot   | Register a rename provider                           |
-| `ProvideRenameEdits`                      | `Mountain` -> `Cocoon` | User triggers    | Request rename edits                                 |
-| `RegisterDocumentFormattingProvider`      | `Cocoon` -> `Mountain` | Extension boot   | Register a document formatting provider              |
-| `ProvideDocumentFormatting`               | `Mountain` -> `Cocoon` | User triggers    | Request document formatting                          |
-| `RegisterDocumentRangeFormattingProvider` | `Cocoon` -> `Mountain` | Extension boot   | Register a range formatting provider                 |
-| `ProvideDocumentRangeFormatting`          | `Mountain` -> `Cocoon` | User triggers    | Request document range formatting                    |
-| `RegisterOnTypeFormattingProvider`        | `Cocoon` -> `Mountain` | Extension boot   | Register an on-type formatting provider              |
-| `ProvideOnTypeFormatting`                 | `Mountain` -> `Cocoon` | User types       | Request on-type formatting                           |
-| `RegisterSignatureHelpProvider`           | `Cocoon` -> `Mountain` | Extension boot   | Register a signature help provider                   |
-| `ProvideSignatureHelp`                    | `Mountain` -> `Cocoon` | User types       | Request signature help                               |
-| `RegisterCodeLensProvider`                | `Cocoon` -> `Mountain` | Extension boot   | Register a code lens provider                        |
-| `ProvideCodeLenses`                       | `Mountain` -> `Cocoon` | Code lens shown  | Request code lenses                                  |
-| `RegisterFoldingRangeProvider`            | `Cocoon` -> `Mountain` | Extension boot   | Register a folding range provider                    |
-| `ProvideFoldingRanges`                    | `Mountain` -> `Cocoon` | File opened      | Request folding ranges                               |
-| `RegisterSelectionRangeProvider`          | `Cocoon` -> `Mountain` | Extension boot   | Register a selection range provider                  |
-| `ProvideSelectionRanges`                  | `Mountain` -> `Cocoon` | User selects     | Request selection ranges                             |
-| `RegisterSemanticTokensProvider`          | `Cocoon` -> `Mountain` | Extension boot   | Register a semantic tokens provider                  |
-| `ProvideSemanticTokensFull`               | `Mountain` -> `Cocoon` | File opened      | Request semantic tokens                              |
-| `RegisterInlayHintsProvider`              | `Cocoon` -> `Mountain` | Extension boot   | Register an inlay hints provider                     |
-| `ProvideInlayHints`                       | `Mountain` -> `Cocoon` | User hovers      | Request inlay hints                                  |
-| `RegisterTypeHierarchyProvider`           | `Cocoon` -> `Mountain` | Extension boot   | Register a type hierarchy provider                   |
-| `ProvideTypeHierarchySupertypes`          | `Mountain` -> `Cocoon` | User triggers    | Request type hierarchy supertypes                    |
-| `ProvideTypeHierarchySubtypes`            | `Mountain` -> `Cocoon` | User triggers    | Request type hierarchy subtypes                      |
-| `RegisterCallHierarchyProvider`           | `Cocoon` -> `Mountain` | Extension boot   | Register a call hierarchy provider                   |
-| `ProvideCallHierarchyIncomingCalls`       | `Mountain` -> `Cocoon` | User triggers    | Request call hierarchy incoming calls                |
-| `ProvideCallHierarchyOutgoingCalls`       | `Mountain` -> `Cocoon` | User triggers    | Request call hierarchy outgoing calls                |
-| `RegisterLinkedEditingRangeProvider`      | `Cocoon` -> `Mountain` | Extension boot   | Register a linked editing range provider             |
-| `ProvideLinkedEditingRanges`              | `Mountain` -> `Cocoon` | User edits       | Request linked editing ranges                        |
+| RPC | Direction | Trigger | Purpose |
+| --- | --- | --- | --- |
+| `ProcessMountainRequest` | `Mountain` -> `Cocoon` | Per API call | Generic request-response from backend |
+| `SendMountainNotification` | `Mountain` -> `Cocoon` | Backend event | Fire-and-forget notification to sidecar |
+| `CancelOperation` | `Mountain` -> `Cocoon` | Backend cancel | Cancel an in-flight extension operation |
+| `OpenChannelFromMountain` | `Mountain` -> `Cocoon` | After handshake | LAND-PATCH B7-S6 P2 bidirectional multiplexed stream |
+
+> [!NOTE]
+> The typed per-method RPCs that earlier revisions of this document listed
+> (`InitialHandshake`, `InitExtensionHost`, `RegisterCommand`,
+> `ExecuteContributedCommand`, `RegisterHoverProvider`, `ProvideHover`,
+> `ProvideCodeActions`, ...) no longer exist in `Vine.proto`. `MainContext`
+> methods are relayed through `ProcessMountainRequest` (and the
+> `OpenChannelFromMountain` stream); provider registration and requests use the
+> generic `GenericNotification`/`GenericRequest` envelopes. The typed handler
+> modules under `Element/Mountain/Configuration/Source/RPC/CocoonService/`
+> (`Auth`, `Command`, `Debug`, `Extension`, `FileSystem`, `Output`, `Provider`,
+> `Save`, `SCM`, `Secret`, `Task`, `Terminal`, `TreeView`, `Window`,
+> `Workspace`, and `Initialization`'s `InitExtensionHost`/`InitialHandshake`)
+> are unreachable legacy reference only. The only typed handlers with a live
+> caller are `Initialization::CancelOperation` (the `cancel_operation` RPC) and
+> `Terminal::ResizeTerminal` (reached from the `terminal.resize` notification
+> through `GenericNotification::TerminalResize`). Because `SkyChannels.ts`
+> derives `EmittedFrom` syntactically, its provenance still lists the legacy
+> files; `sky://task/execute` and `sky://task/terminate` have no live emitter.
 
 ### Message Formats 📦
 
@@ -768,7 +697,7 @@ The historical `Cocoon` tier router (`ROUTING.md`) is gone. `Cocoon`'s
 `Native` bootstrap replies); `Relay.ts` normalizes shape-aware calls into
 Mountain's `GenericRequest`/`Track` dispatch. `Mountain` routes explicit method
 names first and falls back to `Track` for `EffectClaims`-claimed methods
-(29 domains, 649 claim rows, 380 `MainThread` claims; all 565 `MainThread`
+(29 domains, 659 claim rows, 388 `MainThread` claims; all 565 `MainThread`
 methods covered by 39 explicit `GenericRequest` routes + 526 `Track`-claimed).
 
 ---

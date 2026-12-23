@@ -11,13 +11,13 @@
 >   (`LAND_EXTHOST_CHILD` is gone).
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
->   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
->   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 151 `sky://`
+> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
+>   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
+>   locally).
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain `Configuration/Generated` and the Wind
->   `SurfaceTable`.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
+>   trees; `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any

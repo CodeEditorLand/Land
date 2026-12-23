@@ -1989,6 +1989,24 @@ pub mod IPC {
 	/// (`model`).
 	pub const Model_Open:&str = "model:open";
 
+	/// Wire method `model:revert`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind
+	/// (`model`).
+	pub const Model_Revert:&str = "model:revert";
+
+	/// Wire method `model:setEncoding`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind
+	/// (`model`).
+	pub const Model_Set_Encoding:&str = "model:setEncoding";
+
+	/// Wire method `model:setReadonly`.
+	///
+	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind
+	/// (`model`).
+	pub const Model_Set_Readonly:&str = "model:setReadonly";
+
 	/// Wire method `model:updateContent`.
 	///
 	/// Used by: Mountain (`WindServiceHandlers/Model/ModelRouter.rs`), Wind

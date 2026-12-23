@@ -17,13 +17,13 @@
 >   from `LAND_INIT_DATA_FILE` when Mountain supplies it.
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
->   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
->   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 151 `sky://`
+> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
+>   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
+>   locally).
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels in the generated `SkyChannels.ts` (excluded from CI for now).
-> - **Water**: emits Mountain `Configuration/Generated` and the Wind
->   `SurfaceTable`.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
+>   trees; `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -186,21 +186,37 @@ pub enum Priority {
 ```proto
 service MountainService {
   rpc ProcessCocoonRequest(GenericRequest) returns (GenericResponse);
+  rpc SendCocoonNotification(GenericNotification) returns (Empty);
+  rpc CancelOperation(CancelOperationRequest) returns (Empty);
   rpc OpenChannelFromCocoon(stream Envelope) returns (stream Envelope);
+}
+
+service CocoonService {
+  rpc ProcessMountainRequest(GenericRequest) returns (GenericResponse);
+  rpc SendMountainNotification(GenericNotification) returns (Empty);
+  rpc CancelOperation(CancelOperationRequest) returns (Empty);
+  rpc OpenChannelFromMountain(stream Envelope) returns (stream Envelope);
 }
 ```
 
 > [!NOTE]
 >
 > Both a unary call and a bidirectional stream are declared, which is why the
-> same port carries requests and pushed events.
+> same port carries requests and pushed events. Both services expose only
+> these four generic RPCs: per-method typed RPCs were pruned, and the typed
+> handler modules under `Mountain/Configuration/Source/RPC/CocoonService/`
+> (`Auth`, `Command`, `Debug`, `Provider`, `Task`, `Terminal`, `Window`,
+> `Workspace`, ...) are unreachable legacy reference only. The only typed
+> handlers with a live caller are `Initialization::CancelOperation` (the
+> `cancel_operation` RPC) and `Terminal::ResizeTerminal` (the `terminal.resize`
+> notification).
 
 ### TypeScript Components (Web / Node.js) 📜
 
 | Component  | Framework             | Role                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
 | ---------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Cocoon** | `Node.js` + `ESBuild` | `Node.js` extension host sidecar. Hosts the vanilla VS Code `extensionHostProcess.js` from `Rest` in-process (no child spawn, no Effect-TS runtime). `MainContext` methods are `Relay`ed to `Mountain`'s `Vine.CocoonService/ProcessMountainRequest` (565 methods, 0 `Upstream`; six authored `Native` bootstrap replies); Mountain `-32601`/`Unimplemented` becomes `Passthrough` (`undefined`). `Protocol/Reverse.ts` dispatches Mountain/Sky reverse calls into the ext-host proxies. `InitData` is read from `LAND_INIT_DATA_FILE` when Mountain supplies it. Extension dependencies are activated in topological order with a cycle guard. |
-| **Wind**   | `TypeScript` + `Vite` | Renderer-side `Electron` → `Tauri` compatibility layer: installs `window.vscode` (`Preload.ts`), implements `IMainProcessService`/`IChannel` over `MountainIPCInvoke` (`TauriMainProcessService.ts`), routes channel prefixes by tier (`Mountain`, `Node`/`NodeDeferred` via `cocoon:request`, `WebSocket`), and owns the generated `SurfaceTable.ts` / `Module.ts`. The optional shim layer (`TierShim`) defaults to `None`. |
+| **Wind**   | `TypeScript` + `Vite` | Renderer-side `Electron` → `Tauri` compatibility layer: installs `window.vscode` (`Preload.ts`), implements `IMainProcessService`/`IChannel` over `MountainIPCInvoke` (`TauriMainProcessService.ts`), routes channel prefixes by tier (`Mountain`, `Node`/`NodeDeferred` via `cocoon:request`, `WebSocket`), and dropped its generated `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface locally). The optional shim layer (`TierShim`) defaults to `None`. |
 | **Sky**    | `Astro` + `Vite`      | UI component layer. Renders the editor interface (editor, sidebar, activity bar, status bar, panels) using `Astro` pages. Loads the VS Code workbench from `@codeeditorland/rest` and bridges `Tauri` events through `SkyBridge` (per-domain installers in `Source/Function/Sky/Bridge/`). |
 | **Rest**   | `Rust` (`OXC`)        | Owns the compiled VS Code tree (`@codeeditorland/rest`): compiles the pinned VS Code source, places provider modules (`Substitute::Install` for telemetry, update and gallery, now 4 realised contracts across 3 providers), rewrites upstream URLs and polyfill seams (`FileProtocol` -> `extensions:get`/`file:read`, `IPCRenderer` Tauri listeners/event mapping, `Process` nativeHost commands, `Search` cache clear, host-aware `Webview` `BlobScript`/CSP, `CELExposeAccessor` with `OutputChannelRegistry`/`Decorations` aliases, `ModuleBootstrap` MessagePort pair), and derives fact/model data. The compiler's `Build::Fn` does real compilation with `Walk` fixes, `Mangle`/`StripComments`/`Minify` flags and extension user roots; `Substitute::Install` runs in the live watch pipeline and `Server Rewritten` includes `ExtHostShim.Written`. Consumed by `Cocoon`, `Sky` and `Wind`. |
 | **Worker** | `ESBuild`             | Service worker implementation. Provides asset caching (network-first for navigation, cache-first for static assets), offline support, and dynamic CSS loading. Intercepts JS imports of CSS files and responds with JS modules that trigger `<link>` tag injection.                                                                                                                                                                                                                                                                                       |
@@ -296,7 +312,10 @@ sequenceDiagram
     - Used for: `MainContext` `Relay` calls
       (`Vine.CocoonService/ProcessMountainRequest`), reverse calls
       (`ProcessCocoonRequest`), command execution, language feature requests
-      (hover, completion, definition), webview panel communication.
+      (hover, completion, definition), webview panel communication. All of
+      these travel through the four generic RPCs or the `Envelope` stream; the
+      typed per-method RPCs were pruned, and the typed handler modules under
+      `Mountain/Configuration/Source/RPC/CocoonService/` are legacy reference.
     - Extension-host startup itself is a socket handshake (`Ready` →
       `Initialized` → `RPC`): Mountain writes `CocoonInitData.json` and passes
       it as `LAND_INIT_DATA_FILE`; it is not an `Initialize` gRPC call.
@@ -472,16 +491,104 @@ Calls in the other direction (Sky/Mountain -> ext host) go through the
 `$deltaExtensions`, `tree.handleDrag`/`handleDrop`/`releaseDragOperation`,
 `scm.provideOriginalResource`/`provideHistoryItems`/`provideArtifactGroups`/
 `provideArtifacts`/`validateInput`, `ExtHostCustomEditors$onSaveCustomDocument`/
-`resolveCustomEditor` and `debug.focusStackFrame` onto the hosted ext-host
-proxies.
+`resolveCustomEditor`, `debug.focusStackFrame`, `$fileWatcher:event`,
+`decorations.provide`, `uri.handle`, the debug configuration/adapter/session
+routes, `test.*`, `quickInput.*`, `fs.*` and the language-feature
+`$provide*`/`$prepare*` set onto the hosted ext-host proxies, along with the
+wave-7 auth-provider/MCP transport routes, notebook serializer/status-bar
+routes, LM binary chat buffers and dual-shape paste/drop, hierarchy and
+semantic-token-release language-feature routes. Wave 8 adds the grouped
+low-frequency callbacks: status-bar static entries, output
+`$setVisibleChannel` (with a Mountain `OutputProvider` reveal/close sender),
+share/canonical-URI providers, webview `$onMissingCsp`, native window-handle
+changes, workspace folder locations and text-search results, task
+`$resolveTask`/`$resolveVariables`/`$findExecutable`/`$jsonTasksSupported` and
+problem-matcher start/end notifications, each with its `ExtHost*$*`/
+`ExtHostTaskService$*` alias. Wave 9 adds senders for the status-bar static
+entries (startup replay from `StatusBarProvider`), output visibility
+(`OutputProvider` reveal/close/dispose reporting the remaining visible
+channel), webview `$onMissingCsp` (`WebviewProvider` HTML scan),
+`$onDidChangeActiveNativeWindowHandle` (`Binary/Main/AppLifecycle/Close.rs`
+focus events), `$acceptWorkspaceFolderLocations` (workspace `getWorkspaceFolderLocations`
+and folder updates) and task problem-matcher start/end for local tasks that
+declare matchers. `$provideCanonicalUri` now has a Mountain sender (wave 12:
+`WorkspaceProvider.ProvideCanonicalUri`, invoked by `IsResourceTrusted` for
+non-`file` schemes); `$handleTextSearchResult`, `$provideShare`,
+`$resolveTask`, `$resolveVariables`, `$findExecutable` and
+`$jsonTasksSupported` still have no Mountain sender and document the missing
+backend in their owning modules. Wave 12 also adds the edit-session-identity
+senders (`AnnounceWorkspaceFolderIdentity` sends
+`$onWillCreateEditSessionIdentity`, `$getEditSessionIdentifier` and
+`$provideEditSessionIdentityMatch` on folder additions), comments viewlet
+exposure/seed/active-thread wiring (`ICommentService` in `CELExposeAccessor` +
+`InstallComments`), terminal shell-integration nonce injection and
+nonce-matched `isTrusted` (`TerminalProvider` +
+`InstallProgressTerminalWorkSpace`), AI settings-search cancellation
+(`startAiSettingsSearch` `{ cancel: true, searchId }` during or between
+provider calls; wave 16 aborts the in-flight provider call through a watch
+signal -> Vine `SendRequest::Cancellable` -> `CancelOperation` -> Cocoon
+`CancellationTokenStub`),
+editor-inset view-zone paint through the exposed `IWebviewService`
+(`InstallEditorOperations`), the quick-input `sky://quickpick/hide` /
+`sky://input-box/hide` channels (176→182 `sky://` wires across waves 12-13;
+182→186 across wave 15 with the four `sky://notebook/kernel-*` wires)
+and the per-method
+`ReverseAudit` allowlist (`WorkbenchOnlyReasons` empty; 15 files / 77 methods
+in `WorkbenchOnlyFileMethods`). Webview serializer options are stored on the
+registration (`WebviewProvider` records the forwarded `Options` and emits them
+on `sky://webview/registerSerializer`; the Common trait method accepts
+`Options: Option<Value>`). Wave 13 adds `workspace.save(uri)`/`saveAs(uri)`
+targeting (`ITextFileService` exposed as `TextFileService`/`textFileService`
+and `InstallEditorAndOutput` resolving the payload URI), extension tab/group
+close (`MainThreadEditors` emits `sky://editor/tab-close` /
+`sky://editor/tab-group-close`; `InstallEditorOperations` closes through the
+exposed `EditorGroups`), per-tab `AnyInputDto` descriptors mapped to
+`TabInputKind` by `EditorFlow`, `WorkspaceSymbolProviderRegistry` exposure and
+quick-open registration, comments snapshot replay (`sky:comments:snapshot` ->
+`CommentsProvider::CommentsSnapshot`), notebook editor-properties/document
+change forwarding, `{ light, dark }` tree icon preservation (`iconDark`),
+search pagination after a deterministic sort, per-entry keybinding recovery,
+sync `updatedAt`/`data` envelope validation, DAP observer routing through
+`ObserveDapMessage`, localization `{0}`/`{1}` placeholder substitution,
+non-path dialog refusal, and fail-closed Air Ed25519 update verification.
+Wave 11 adds real main-window focus/active
+state: `WindowStateDTO`/`WorkspaceState` track Tauri `WindowEvent::Focused`
+through `SetWindowFocused`, `Binary/Main/AppLifecycle/Close.rs` sends
+`ExtHostWindow$onDidChangeWindowFocus` / `ExtHostWindow$onDidChangeWindowActive`
+(plus the existing native-handle notification), and `$getInitialState`
+(`Protocol/MainContext` -> `WindowUI.rs`) reads the same recorded state.
+Wave 11 also maps the editor-inset callbacks
+(`ExtHostEditorInsets$*`/`editorInsets.*`), the bare
+`$acceptEditorTabModel`/`$acceptTabGroupUpdate`/`$acceptTabOperation` aliases
+and the extension test-runner requests
+(`$extensionTestsExecute`/`$test_latency`/`$test_up`/`$test_down`); the reverse
+tables hold 347 notifications and 341 requests (684 distinct keys). Wave 15
+adds the four `sky://notebook/kernel-*` wires (catalog 182 -> 186), the Sky
+notebook kernel/execution bridge and workbench cell-edit forwarding (with
+kind-1 `ModelChange` cell-output buffer revival in Cocoon), commenting-range
+caching with notebook-cell handling, end-to-end dialog options, init-data
+`ResolveLanguage`/`ResolveUriScheme`, terminal default-profile init,
+`asExternalUri` tunnel/`UriComponents` replies, SCM unknown-handle refusals,
+Linux `notify-send` toasts, Maintain updater minisign key-id/thumbprint/API-key
+notarization, Cocoon Relay reset on port close, and Rest `vsda` omission; the
+reverse tables stay at 347 notifications / 341 requests (684 keys).
 `Mountain` dispatches both IPC bridges in
 `Configuration/Source/IPC/WindServiceHandlers/DispatchMatch.rs`.
 
 **`Vine/Proto/Vine.proto`**
 
 ```proto
+// Mountain -> Cocoon (CocoonService)
 rpc ProcessMountainRequest(GenericRequest) returns (GenericResponse);
+rpc SendMountainNotification(GenericNotification) returns (Empty);
+rpc CancelOperation(CancelOperationRequest) returns (Empty);
+rpc OpenChannelFromMountain(stream Envelope) returns (stream Envelope);
+
+// Cocoon -> Mountain (MountainService)
 rpc ProcessCocoonRequest(GenericRequest) returns (GenericResponse);
+rpc SendCocoonNotification(GenericNotification) returns (Empty);
+rpc CancelOperation(CancelOperationRequest) returns (Empty);
+rpc OpenChannelFromCocoon(stream Envelope) returns (stream Envelope);
 ```
 
 > [!NOTE]
@@ -494,8 +601,8 @@ rpc ProcessCocoonRequest(GenericRequest) returns (GenericResponse);
 > (`Cocoon`'s `RelayParameters` normalizes the common methods to objects).
 >
 > `Track` has 29 domains (`MainThread` at index 28, `SCM` at 19,
-> `Authentication` at 27). The generated `EffectClaims` table has 649 rows
-> (635 `Exact` + 14 `Prefix`/`Suffix`/`Gate`), `MainThread` owns 380 claims, and
+> `Authentication` at 27). The generated `EffectClaims` table has 659 rows
+> (645 `Exact` + 14 `Prefix`/`Suffix`/`Gate`), `MainThread` owns 388 claims, and
 > all 565 `MainThread` methods are covered by 39 explicit `GenericRequest`
 > routes plus 526 `Track`-claimed methods. `LanguageFeatures::REGISTRATION` has
 > 37 rows and `MAIN_REGISTRATION` 35 rows; `FeatureSurface` maps 32 provider

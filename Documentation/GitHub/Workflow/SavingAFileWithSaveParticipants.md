@@ -254,11 +254,14 @@ direct Monaco model operations.
 
 Related routing:
 
-- `workspace.save(uri)` routes to `sky://workspace/save`. It saves the specific
-  document through `ITextFileService.save` or the workbench save command as a
-  fallback.
-- `workspace.saveAs(uri)` routes to `sky://workspace/saveAs`. It opens the
-  save-as dialog.
+- `workspace.save(uri)` routes to `sky://workspace/save`. It resolves the
+  payload URI and saves that specific document through the exposed
+  `ITextFileService.save(uri)`; the active-editor workbench save command is
+  only the fallback when the payload carries no URI.
+- `workspace.saveAs(uri)` routes to `sky://workspace/saveAs`. It resolves the
+  requested URI and calls `ITextFileService.saveAs(source)` (returning the
+  target URI) instead of the active-editor save-as dialog; the dialog fallback
+  runs only when the payload carries no URI.
 - Both are round-trip request channels.
 - Both resolve the extension's awaited promise.
 

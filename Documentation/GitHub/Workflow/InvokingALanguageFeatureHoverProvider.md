@@ -286,7 +286,8 @@ are used by code completion tools such as Copilot.
       channel.
 - When the editor requests completions:
     - `Mountain` routes `language:provideInlineCompletions` through the same
-      `LanguageFeatureProviderRegistry` trait and gRPC path as hover.
+      `LanguageFeatureProviderRegistry` trait and generic gRPC envelope
+      (`ProcessCocoonRequest`/`ProcessMountainRequest`) as hover.
     - It returns `InlineCompletionItem[]` to the editor.
 
 ---

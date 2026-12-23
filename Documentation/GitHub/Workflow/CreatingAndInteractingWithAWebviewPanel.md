@@ -6,7 +6,12 @@
 > the webview. `Protocol/Reverse.ts` maps `webview.message`, `webview.dispose`,
 > `webview.viewState`, `webview.resolveView` and `webview.deserialize` (restored
 > panels) to the ext-host proxies; the old `$webview:*` shim paths below are
-> historical. Details below are historical where they disagree.
+> historical. Serializer options are forwarded and stored: the Common
+> `RegisterWebviewPanelSerializer` trait method takes `Options: Option<Value>`,
+> `WebviewProvider` records them on the registration and emits them as the
+> `options` key of `sky://webview/registerSerializer` (the ext-host
+> `$registerSerializer(viewType, options)` request supplies them). Details below
+> are historical where they disagree.
 
 **Goal:**
 

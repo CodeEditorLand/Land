@@ -13,13 +13,13 @@
 >   (`LAND_EXTHOST_CHILD` is gone).
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
->   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
->   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 151 `sky://`
+> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
+>   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
+>   locally).
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain `Configuration/Generated` and the Wind
->   `SurfaceTable`.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
+>   trees; `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -109,7 +109,7 @@ sequenceDiagram
     WebView->>Preload: Load index.html (Astro page)
     Preload->>Preload: Execute synchronously
     Preload-->>WebView: Dispatch land-preload-ready
-    WebView->>Bundle: Load from @codeeditorland/output
+    WebView->>Bundle: Load from @codeeditorland/rest
     Bundle->>Wind: Create AppLayer composing all services
     Wind->>Runtime: Convert Layer to Effect-TS runtime
     Runtime->>Workbench: Instantiate new Workbench(...)
@@ -198,7 +198,7 @@ Wind/Source/Effect/<Service>/
 > installs behind a `RegisteredChannels` guard; `Bridge/Services.d.ts` declares
 > the full `__CEL_SERVICES__` bag with `GetServices` aliases; the output
 > registry, tree drag/drop controller, `Workbench/Boot.ts` lifecycle and bundled
-> `RouteShell` variants are wired in. `SkyBridge` carries 151 `sky://` channels.
+> `RouteShell` variants are wired in. `SkyBridge` carries 162 `sky://` channels.
 
 ### Service Catalog 🧩
 

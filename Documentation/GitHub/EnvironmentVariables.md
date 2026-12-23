@@ -13,13 +13,13 @@
 >   (`LAND_EXTHOST_CHILD` is gone).
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
->   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
->   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 151 `sky://`
+> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
+>   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
+>   locally).
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain `Configuration/Generated` and the Wind
->   `SurfaceTable`.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
+>   trees; `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -351,6 +351,11 @@ defined here.
 | `Land_Env_File`           | `Maintain Script Environment`                                        | Override the `.env` file loaded by the cascade                                    | _(unset)_                   |
 | `Pipe`                    | `Maintain Script Environment`                                        | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
 | `Emit`                    | `Maintain Script Environment`                                        | `PostHog` production overlay key in the snapshot set                              | _(unset)_                   |
+| `LAND_WINDOWS_CERTIFICATE_PASSWORD` | `Maintain Script Sign`                                    | Certificate password passed to `signtool /p` for a `certificate` file (masked in printed command lines; not passed for a `thumbprint`-only flow) | _(unset)_                   |
+| `LAND_UPDATER_BASE_URL`   | `Maintain Script Updater`                                            | Base URL the updater manifest's download links point at                           | _(unset)_                   |
+| `LAND_UPDATER_PUBLISH_DIR`| `Maintain Script Updater`                                            | Local directory to stage `latest.json`, artefacts and `.sig` files                | _(unset)_                   |
+| `LAND_UPDATER_NOTES`      | `Maintain Script Updater`                                            | Release notes written into the updater manifest's `notes` field                   | _(unset)_                   |
+| `LAND_UPDATE_PUBLIC_KEY`  | `Element/Air/Configuration/Source/Updates/UpdateManager.rs`          | Base64 Ed25519 public key Air uses to verify a signed update package (signed packages fail closed when unset) | _(unset)_                   |
 | `NODE_VERSION`            | `Maintain Build`                                                     | `Node.js` version exported by every release profile                               | `22`                        |
 | `NODE_OPTIONS`            | `Maintain Build`                                                     | V8 heap-size option exported by every release profile                             | `--max-old-space-size=8192` |
 | `RUST_LOG`                | `Maintain Build`                                                     | `Rust` log level; `info` for `production`, `warn` for `release` and `web-browser` | `info` / `warn`             |

@@ -677,12 +677,19 @@ connection limit and peer-policy rules.
 
 | File                             | Purpose                                                    |
 | -------------------------------- | ---------------------------------------------------------- |
-| `Element/Vine/Proto/Vine.proto`  | Core service contracts (ExtensionHost, BackgroundServices) |
+| `Element/Vine/Proto/Vine.proto`  | Core service contracts (`MountainService`, `CocoonService`: four generic RPCs each) |
 | `Element/Vine/build.rs`          | `prost-build` codegen invocation                           |
 | `Element/Vine/Source/Library.rs` | Re-exports compiled types for consumers                    |
 
 Protocol evolution is centralised here - adding or changing an RPC updates one
 `.proto` file and all consumers rebuild against the new stubs.
+
+The per-method typed RPCs were retired once the generated `MainContext` table
+covered every `MainThread*` surface: both services now expose only the four
+generic RPCs, and the typed handler modules under
+`Element/Mountain/Configuration/Source/RPC/CocoonService/` are legacy
+reference only (the only typed handlers with a live caller are
+`Initialization::CancelOperation` and `Terminal::ResizeTerminal`).
 
 ## Rust Build Configuration 🔧
 

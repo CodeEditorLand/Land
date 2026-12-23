@@ -13,13 +13,13 @@
 >   (`LAND_EXTHOST_CHILD` is gone).
 > - **Grove**: `Rust`/`WASM` extension host (`Wasmtime` sandbox) providing the
 >   `extension-host` capability; not a store.
-> - **Wind**: `Electron`→`Tauri` compatibility layer; sole owner of
->   `SurfaceTable.ts` / `Module.ts` (`Sky` imports
->   `@codeeditorland/wind/SurfaceTable.js`).
-> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 151 `sky://`
+> - **Wind**: `Electron`→`Tauri` compatibility layer; dropped its generated
+>   `SurfaceTable.ts` / `Module.ts` tree (`Sky` resolves its workbench surface
+>   locally).
+> - **Sky**: 10 shells, one shared `CSP.ts`, `SkyBridge` with 162 `sky://`
 >   channels (excluded from CI for now).
-> - **Water**: emits Mountain `Configuration/Generated` and the Wind
->   `SurfaceTable`.
+> - **Water**: emits Mountain, Vine and Cocoon `Configuration/Generated`
+>   trees; `SurfaceTree::Elements()` is empty at HEAD.
 > - **Maintain**: `Rust` CLI verbs; no `.sh` scripts except each Element's
 >   `prepublishOnly.sh`.
 > - **Telemetry**: `OTLP`-only, dev opt-in. `PostHog` is decommissioned - any
@@ -74,7 +74,9 @@ The **Land** build has six stages:
 4. **Rust build** - `cargo build -p Mountain`
 5. **Tauri bundle** - `pnpm tauri build`
 6. **Re-sign** - `Maintain Script Sign` strips quarantine bits and re-applies
-   entitlements
+   entitlements; `Maintain Script Notarize` then submits the bundle and staples
+   the ticket, and `Maintain Script Updater` signs the updater artefacts and
+   writes the manifest (see [`Building.md`](Building.md#signing-notarization--updater-distribution))
 
 ```mermaid
 sequenceDiagram
@@ -160,10 +162,20 @@ The build script invokes, in sequence:
     - Re-signs with `codesign --force --deep --sign -`
     - Applies `Entitlements.plist` (hardened runtime + JIT + file-picker TCC)
     - Reads `BundleLevel`, `CopyToDesktop`, and `MountainDir`
+    - On Windows signs the installer with `signtool`; on Linux detach-signs the
+      package with `gpg` (see [`Building.md`](Building.md#signing-notarization--updater-distribution))
     - Invoked automatically by `Maintain Build`:
         ```sh
         BundleLevel=debug Element/Maintain/Target/release/Maintain Script Sign
         ```
+5. **Notarize and update** (release builds):
+    - `Maintain Script Notarize` runs `xcrun notarytool submit --wait` and
+      `xcrun stapler staple` on macOS using `binary.notarize.macos`
+    - `Maintain Script Updater` signs artefacts with `pnpm tauri signer sign`
+      and writes `bundle/updater/latest.json` using `binary.updater`
+    - Set `LAND_UPDATER_BASE_URL` for the manifest links and
+      `LAND_UPDATER_PUBLISH_DIR` to stage a publish directory; remote upload is
+      the release pipeline's step
 
 ---
 
@@ -460,7 +472,7 @@ The `package.json` scripts coordinate the `TypeScript` build:
 
 1. **Vite define map** receives every `Tier*` env var as `import.meta.env.Tier*`
 2. **Astro pages** are rendered to static HTML + JS bundles
-3. **SkyBridge** (~2900 lines) is compiled as the runtime event bridge
+3. **SkyBridge** (~2,039 lines) is compiled as the runtime event bridge
 4. **Output to** `Element/Sky/Target/`
 
 ---

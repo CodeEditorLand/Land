@@ -7,8 +7,9 @@
 //!   `Variant|Kind|Target|Key|Value` checked at write; `For_Variant` MUST
 //!   return rows ordered by `ID`; `Set_Digest` MUST seal the whole set.
 //! - A freeze without id, variant, kind, target, key or value, a kind outside
-//!   `Define`/`Product`/`Folder`/`Platform`/`Exclude`/`Configure`/`Substitute`,
-//!   or a mismatched digest MUST be refused.
+//!   `Define`/`Product`/`Folder`/`Platform`/`Exclude`/`Configure`/`Substitute`/
+//!   `Binary`/`Concept`/`Disable`/`Sequential`, or a mismatched digest MUST be
+//!   refused.
 //!
 //! ## Limits
 //!
@@ -40,7 +41,8 @@ Family! {
 		Variant: String,
 
 		/// `Define` | `Product` | `Folder` | `Platform` | `Exclude` |
-		/// `Configure` | `Substitute`.
+		/// `Configure` | `Substitute` | `Binary` | `Concept` | `Disable` |
+		/// `Sequential`.
 		Kind: String,
 
 		/// The module specifier or field path the constant lives at.
@@ -109,6 +111,10 @@ Family! {
 				"Binary",
 
 				"Concept",
+
+				"Disable",
+
+				"Sequential",
 			],
 		)?;
 
