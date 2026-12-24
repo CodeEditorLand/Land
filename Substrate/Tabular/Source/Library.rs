@@ -2,14 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Row::Bytes(<Read>, <Table>) -> Result<Vec<(String, Vec<u8>)>, String>`:
-//!   drains a table cursor into owned key and value bytes; an absent table is
-//!   an empty vector, never an error.
-//! - `Row::Parse(<Rows>, <Fault>) -> Result<Vec<T>, String>`: parses every row
-//!   on the rayon pool and MUST preserve the cursor's order.
+//! - `Storage::Row::Bytes::Fn(<Read>, <Table>) ->
+//!   Result<Vec<(String, Vec<u8>)>, String>`: drains a table cursor into owned
+//!   key and value bytes; an absent table is an empty vector, never an error.
+//! - `Storage::Row::Parse::Fn(<Rows>, <Fault>) -> Result<Vec<T>, String>`:
+//!   parses every row on the rayon pool and MUST preserve the cursor's order.
 //! - A borrowed cursor slice MUST NOT cross a worker boundary.
-//! - `Select`/`Sort_By` MUST filter by predicate and sort by projected key;
-//!   `Filter::Allows` MUST evaluate JSON predicate expressions.
+//! - `Query::Select::Select::Fn`/`Query::Select::Sort_By::Fn` MUST filter by
+//!   predicate and sort by projected key; `Query::Filter::Allows::Fn` MUST
+//!   evaluate JSON predicate expressions.
 //!
 //! ## Limits
 //!
@@ -39,18 +40,8 @@
 #[macro_use]
 pub mod Template;
 
-pub mod Address;
+pub mod Query;
 
-pub mod Row;
+pub mod Record;
 
-pub mod Open;
-
-pub mod Table;
-
-pub mod Select;
-
-pub mod Descriptor;
-
-pub mod JSON;
-
-pub mod Filter;
+pub mod Storage;
