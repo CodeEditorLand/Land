@@ -1,0 +1,19 @@
+//! # Hosted::HTML::RawAttr: raw attribute
+//!
+//! ## Contract
+//!
+//! - `Fn(<Name>, <Value>) -> Attribute::Struct`: an attribute whose value is
+//!   already safe markup.
+//!
+//! ## Limits
+//!
+//! - Performs no escaping; the caller guarantees the value is safe.
+
+/// An attribute whose value is already safe markup.
+pub fn Fn(Name:&str, Value:&str) -> super::Attribute::Struct {
+	super::Attribute::Struct {
+		Name:Name.to_string(),
+
+		Value:Value.to_string(),
+	}
+}

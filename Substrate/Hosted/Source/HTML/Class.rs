@@ -1,0 +1,14 @@
+//! # Hosted::HTML::Class: raw class attribute
+//!
+//! ## Contract
+//!
+//! - `Fn(<Value>) -> Attribute::Struct`: a raw `class` attribute.
+//!
+//! ## Limits
+//!
+//! - Performs no escaping; the caller guarantees the value is safe.
+
+/// A raw `class` attribute.
+pub fn Fn(Value:&str) -> super::Attribute::Struct {
+	super::RawAttr::Fn("class", Value)
+}
