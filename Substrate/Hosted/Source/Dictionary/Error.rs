@@ -12,6 +12,8 @@
 //!
 //! - Holds a message only, not the path; the caller adds the path prefix.
 
+pub mod Message;
+
 /// A dictionary read, parse or shape failure.
 pub enum Enum {
 	/// The file could not be read.
@@ -22,17 +24,4 @@ pub enum Enum {
 
 	/// The `surfaces` array was missing or held a non-string entry.
 	Shape(String),
-}
-
-impl Enum {
-	/// The underlying failure message without a path prefix.
-	pub fn Message(&self) -> &str {
-		match self {
-			Enum::Read(Message) => Message,
-
-			Enum::Parse(Message) => Message,
-
-			Enum::Shape(Message) => Message,
-		}
-	}
 }
