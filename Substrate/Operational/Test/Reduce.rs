@@ -2,10 +2,10 @@
 //!
 //! ## Contract
 //!
-//! - `By_Key` MUST sort rows by key, keep one row per key (the first in the
-//!   sorted order) and MUST be deterministic for the same input rows.
-//! - `Referrers` MUST count distinct referrer files, excluding the declaring
-//!   file, regardless of duplicate entries in the input.
+//! - `By_Key::Fn` MUST sort rows by key, keep one row per key (the first in
+//!   the sorted order) and MUST be deterministic for the same input rows.
+//! - `Referrers::Fn` MUST count distinct referrer files, excluding the
+//!   declaring file, regardless of duplicate entries in the input.
 //!
 //! ## Limits
 //!
@@ -34,71 +34,10 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Operational::Reduce::{By_Key, Referrers};
+mod By_Key_Is_Deterministic_And_Handles_Empty;
 
-#[test]
-fn By_Key_Sorts_And_Dedups_By_Key() {
-	assert_eq!(
-		By_Key(
-			vec![
-				("b", "second"),
-				("a", "first"),
-				("b", "duplicate"),
-				("c", "third"),
-				("a", "duplicate"),
-			],
-			|Row| Row.0
-		),
-		vec![("a", "first"), ("b", "second"), ("c", "third")]
-	);
-}
+mod By_Key_Sorts_And_Dedups_By_Key;
 
-#[test]
-fn By_Key_Is_Deterministic_And_Handles_Empty() {
-	let Rows = vec![(2, "two"), (1, "one"), (2, "other")];
+mod Referrers_Counts_Distinct_Files_Excluding_Own;
 
-	let First = By_Key(Rows.clone(), |Row| Row.0);
-
-	assert_eq!(First, By_Key(Rows, |Row| Row.0));
-
-	assert_eq!(First, vec![(1, "one"), (2, "two")]);
-
-	let Empty:Vec<(i32, &str)> = Vec::new();
-
-	assert!(By_Key(Empty, |Row| Row.0).is_empty());
-}
-
-#[test]
-fn Referrers_Counts_Distinct_Files_Excluding_Own() {
-	assert_eq!(
-		Referrers(
-			vec![
-				"Source/Own.rs",
-				"Source/A.rs",
-				"Source/A.rs",
-				"Source/B.rs",
-				"Source/Own.rs",
-				"Source/C.rs",
-			],
-			"Source/Own.rs"
-		),
-		3
-	);
-}
-
-#[test]
-fn Referrers_Handles_Empty_And_Own_Only() {
-	let Empty:Vec<&str> = Vec::new();
-
-	assert_eq!(Referrers(Empty, "Source/Own.rs"), 0);
-
-	assert_eq!(
-		Referrers(vec!["Source/Own.rs", "Source/Own.rs"], "Source/Own.rs"),
-		0
-	);
-
-	assert_eq!(
-		Referrers(vec!["Source/A.rs", "Source/B.rs"], "Source/Own.rs"),
-		2
-	);
-}
+mod Referrers_Handles_Empty_And_Own_Only;
