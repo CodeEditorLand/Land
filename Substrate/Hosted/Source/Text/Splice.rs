@@ -36,7 +36,7 @@ pub fn Fn(
 		Last = *End;
 	}
 
-	let mut Out = super::Builder::New();
+	let mut Out = super::Builder::Struct::New();
 
 	let mut Cursor = 0usize;
 
