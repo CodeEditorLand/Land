@@ -5,12 +5,12 @@
 //! - `Const`: the default maximum AST node count `1000` for an inlinable
 //!   initialiser when no `--MaxSize` is given.
 //! - `MUST` be the one value the argument parser and the options default both
-//!   read (mechanism: `CLI::Eliminate` and `Eliminate::Options::Default`).
+//!   read (mechanism: `CLI::Eliminate` and `Eliminate::Contract::Options::Struct::Default`).
 //!
 //! ## Limits
 //!
-//! - Does not measure an initialiser; `Transform::Safe::Fn` compares its node
-//!   count against this ceiling.
+//! - Does not measure an initialiser; `Transform::Analyze::Safe::Fn::Fn`
+//!   compares its node count against this ceiling.
 //!
 //! Because: inlining a large expression into a call site can hide a
 //! computation the reader expected once.

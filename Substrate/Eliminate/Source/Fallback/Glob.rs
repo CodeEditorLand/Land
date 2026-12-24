@@ -5,7 +5,7 @@
 //! - `Const`: the glob `"**/*.{rs,ts,tsx,js,jsx,mjs,cjs}"` used when no
 //!   `--Glob` is given.
 //! - `MUST` be the one literal the argument parser and the options default both
-//!   read (mechanism: `CLI::Eliminate` and `Eliminate::Options::Default`).
+//!   read (mechanism: `CLI::Eliminate` and `Eliminate::Contract::Options::Struct::Default`).
 //!
 //! ## Limits
 //!
