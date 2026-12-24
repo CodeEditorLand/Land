@@ -1,0 +1,30 @@
+//! # LibraryStore::Build::Generation::Artifact::Machine::Model
+
+use super::*;
+
+use super::super::Kind::Trait as Kind_Trait;
+use crate::Build::Generation::Effect;
+
+impl<K:Kind_Trait> Struct<K> {
+	/// Derive the model and enter `Derived`.
+	///
+	/// # Errors
+	///
+	/// Returns a lifecycle or generator refusal.
+	pub fn Model(&mut self) -> Result<(), String> {
+		let Next = self.Advance("Model")?;
+
+		let Plan = self
+			.Plan
+			.as_ref()
+			.ok_or_else(|| String::from("generation has no plan"))?;
+
+		let Model = self.Kind.Model(Plan)?;
+
+		self.Model = Some(Model);
+
+		self.State = Next;
+
+		Ok(())
+	}
+}
