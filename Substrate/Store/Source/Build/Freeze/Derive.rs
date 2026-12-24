@@ -1,0 +1,114 @@
+//! # LibraryStore::Build::Freeze::Derive
+
+use super::*;
+
+/// Derive `Freeze` rows from the product descriptor and the `Env` facts.
+///
+/// The single source of truth is `Element/Sky/Public/product.json` beside the
+/// store's Land root: every top-level field becomes a `Product` freeze for the
+/// variant named by `ProductFlavor` (or `Default`), its value sealed as JSON
+/// text. A `Product*` env key overlays the field it names
+/// (`ProductDataFolderName` -> `dataFolderName`, ...), so the freeze records
+/// what the build reads after Maintain's merge. A store with no product
+/// descriptor (a scratch store) derives from the `Product*` env keys alone.
+/// The variant's `Platform` flags follow from the host OS (`Platform_Rows`).
+pub fn Fn(Store:&std::path::Path) -> Result<Vec<Type>, String> {
+	let Envs = crate::Runtime::Env::Read(Store)?;
+
+	let Variant = Envs
+		.iter()
+		.find(|Each| Each.Key == "ProductFlavor")
+		.map(|Each| Each.Value.clone())
+		.filter(|Each| !Each.is_empty())
+		.unwrap_or_else(|| "Default".to_string());
+
+	let mut Fields:bbtree::unsync::BBTreeMap<String, (String, String)> =
+		bbtree::unsync::BBTreeMap::new();
+
+	// The product descriptor, when the store sits in a Land tree.
+	let Descriptor = S!(Tabular::Storage::Address::Root::Fn(Store)
+		.map(|Root| Root.join("Element/Sky/Public/product.json"))
+		|> Default);
+
+	if Descriptor.is_file() {
+		let Text = std::fs::read_to_string(&Descriptor).map_err(|Cause| {
+			format!("product descriptor {}: {Cause}", Descriptor.display())
+		})?;
+
+		let Value:serde_json::Value =
+			serde_json::from_str(&Text).map_err(|Cause| {
+				format!("product descriptor {}: {Cause}", Descriptor.display())
+			})?;
+
+		match Value {
+			serde_json::Value::Object(Object) => {
+				for (Key, Field) in Object {
+					let Literal = serde_json::to_string(&Field)
+						.unwrap_or_else(|_| String::from("null"));
+
+					Fields.insert(
+						Key,
+						(
+							Literal,
+							String::from("Element/Sky/Public/product.json"),
+						),
+					);
+				}
+			},
+
+			_ => {
+				return Err(format!(
+					"product descriptor {} is not an object",
+					Descriptor.display()
+				));
+			},
+		}
+	}
+
+	// The env overlay: a `Product*` key names the product field it sets.
+	for Each in Envs.iter().filter(|Each| Each.Key.starts_with("Product")) {
+		let Field = S!(Take_Some_Or(Field_Of::Fn(&Each.Key), Each, continue));
+
+		let Literal = serde_json::to_string(&Each.Value)
+			.unwrap_or_else(|_| String::from("\"\""));
+
+		Fields
+			.insert(Field.to_string(), (Literal, format!("Env/{}", Each.Key)));
+	}
+
+	let mut Rows:Vec<Type> = Fields
+		.into_iter()
+		.map(|(Key, (Value, Derivation))| {
+			let mut Row = Type {
+				Derivation,
+
+				Digest:String::new(),
+
+				ID:format!("{Variant}/Product/product/{Key}"),
+
+				Key,
+
+				Kind:"Product".to_string(),
+
+				Target:"product".to_string(),
+
+				Value,
+
+				Variant:Variant.clone(),
+			};
+
+			Row.Digest = Digest_For::Fn(&Row);
+
+			Row
+		})
+		.collect();
+
+	// The platform constants the host build proves, for the same variant. A
+	// target axis does not exist yet, so a native build freezes the host's
+	// platform; cross-compiling needs a declared target instead of this host.
+	Rows.extend(Platform_Rows::Fn(&Variant));
+
+	crate::Foundation::Family::Sort_By::Fn(&mut Rows, |Each| Each.ID.clone());
+
+	Ok(Rows)
+}
