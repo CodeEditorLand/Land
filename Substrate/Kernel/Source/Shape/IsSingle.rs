@@ -1,0 +1,16 @@
+//! # Kernel::Shape::IsSingle: whether the shape is a single item
+//!
+//! ## Contract
+//!
+//! - `Enum::Is_Single(self) -> bool`: true iff `Count()` is 1.
+//!
+//! ## Limits
+//!
+//! - Reads `Count` only.
+
+use super::Enum;
+
+impl Enum {
+	/// Whether the shape is a single item.
+	pub fn Is_Single(self) -> bool { self.Count() == 1 }
+}
