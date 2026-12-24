@@ -1,0 +1,16 @@
+//! # Connective::Test::Cfg::From_Names_Builds_Bare_Flags
+
+use Compositional::Cfg::Cfg::Struct as Cfg;
+
+#[test]
+fn Fn() {
+	let Set = Cfg::From_Names(&["alpha", "beta", ""]);
+
+	assert_eq!(Set.Len(), 2);
+
+	assert!(Set.Has("alpha"));
+
+	assert!(Set.Has("beta"));
+
+	assert!(!Set.Matches(""));
+}

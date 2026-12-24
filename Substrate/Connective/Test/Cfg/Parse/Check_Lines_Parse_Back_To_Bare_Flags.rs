@@ -1,0 +1,22 @@
+//! # Connective::Test::Cfg::Check_Lines_Parse_Back_To_Bare_Flags
+
+use Compositional::Cfg::Cfg::Struct as Cfg;
+
+#[test]
+fn Fn() {
+	let mut Original = Cfg::New();
+
+	Original.Flag("alpha");
+
+	Original.Flag("beta");
+
+	let Text = Original.Check_Text();
+
+	let Parsed = Cfg::Parse_Check(&Text).unwrap();
+
+	assert!(Parsed.Has("alpha"));
+
+	assert!(Parsed.Has("beta"));
+
+	assert_eq!(Parsed.Len(), 2);
+}
