@@ -27,7 +27,7 @@ graph TB
 
 ---
 
-**Table of Contents**
+## Table of Contents 📑
 
 1. [Root and System Guides](#root-and-system-guides)
 2. [Build and Configuration](#build-and-configuration)
@@ -48,6 +48,7 @@ graph TB
 | [`GitHub/Architecture.md`](GitHub/Architecture.md)                             | Process model, component map, data flow and service layers              |
 | [`GitHub/EditorCore.md`](GitHub/EditorCore.md)                                 | Workbench adaptation and the `Wind` service layer                       |
 | [`GitHub/InterComponentProtocol.md`](GitHub/InterComponentProtocol.md)         | `Tauri` IPC and `Vine` `gRPC` contracts                                 |
+| [`GitHub/RestSkyBundleProtocol.md`](GitHub/RestSkyBundleProtocol.md)           | `Rest`–`Sky` bundle protocol, asset rules and import rewriting          |
 | [`GitHub/RustInfrastructure.md`](GitHub/RustInfrastructure.md)                 | `Rust` workspace, `Common` traits, `Echo` scheduler and native Elements |
 | [`GitHub/VSCode-API-Coverage-Matrix.md`](GitHub/VSCode-API-Coverage-Matrix.md) | `vscode.*` API coverage across `Sky`, `Cocoon` and `Mountain`           |
 | [`GitHub/Polyfills.md`](GitHub/Polyfills.md)                                   | Preload shims and compatibility layers                                  |
