@@ -1,0 +1,9 @@
+//! # Composite::Structure::Level::Level::All: Level::All
+
+use super::Enum as Level;
+use crate::Vocabulary::Predicate::Compose::All::Struct as All;
+
+impl Level {
+	/// Every level, outer to inner.
+	pub fn All() -> [Self; 5] {
+}
