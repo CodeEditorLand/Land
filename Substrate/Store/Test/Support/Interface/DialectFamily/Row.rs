@@ -1,0 +1,20 @@
+//! # LibraryStore::Test::Support::Interface::DialectFamily::Row: Row fixture
+//!
+//! ## Contract
+//!
+//! - `Fn` provides the `Row` fixture.
+
+use std::path::Path;
+use LibraryStore::Interface::Dialect;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+
+/// One valid dialect row.
+pub fn Fn() -> Dialect::Type {
+	let Record = Composite::Vocabulary::Dialect::Dialect::Struct::New(
+		"rest.assembly",
+		"0.1",
+		&["capability", "material"],
+	);
+
+	Dialect::From_Dialect::Fn(&Record)
+}
