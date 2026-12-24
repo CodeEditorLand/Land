@@ -12,6 +12,8 @@
 //!
 //! - Holds a message only, not the path; the caller adds the path prefix.
 
+pub mod Message;
+
 /// A coverage read or parse failure.
 #[derive(Debug)]
 pub enum Enum {
@@ -20,15 +22,4 @@ pub enum Enum {
 
 	/// The file did not parse as JSON.
 	Parse(String),
-}
-
-impl Enum {
-	/// The underlying failure message without a path prefix.
-	pub fn Message(&self) -> &str {
-		match self {
-			Enum::Read(Message) => Message,
-
-			Enum::Parse(Message) => Message,
-		}
-	}
 }
