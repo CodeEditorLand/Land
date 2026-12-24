@@ -14,55 +14,10 @@
 //! - Cargo runs build scripts before compilation; ordinary Rust lands in
 //!   `OUT_DIR/Factory/`.
 //! - No separate `Expand` command.
+//!
+//! Schema index: this file declares its children and holds no definition of its
+//! own.
 
-use std::path::Path;
+pub mod Expand;
 
-use crate::{
-	Provider::{Empty, Provider},
-	Tree,
-};
-
-/// Expand one crate's authored source directory into `$OUT_DIR/Factory`.
-pub fn Fn(
-	Authored_Dir:&str,
-
-	Out_Dir:&str,
-
-	Roots:&[&str],
-) -> Result<Tree::Summary, String> {
-	With(Authored_Dir, Out_Dir, Roots, &Empty)
-}
-
-/// Expand one crate's authored source directory with a build-time provider.
-pub fn With(
-	Authored_Dir:&str,
-
-	Out_Dir:&str,
-
-	Roots:&[&str],
-
-	Provider:&dyn Provider,
-) -> Result<Tree::Summary, String> {
-	let Authored = Path::new(Authored_Dir);
-
-	if !Authored.is_dir() {
-		return Ok(Tree::Summary::default());
-	}
-
-	let mut Directives = Compositional::Build::Build::New();
-
-	Directives.Watch(&Authored.display().to_string());
-
-	for Each in Provider.Watch() {
-		Directives.Watch(&Each);
-	}
-
-	Directives.Emit()?;
-
-	Tree::Out_With(
-		Authored,
-		&Path::new(Out_Dir).join("Factory"),
-		Roots,
-		Provider,
-	)
-}
+pub mod WithProvider;

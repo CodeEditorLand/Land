@@ -5,9 +5,9 @@
 //! - The canonical `L!` block MUST declare Factory's granular atoms and
 //!   callable shapes as data compiled through `Lexical` by `Factory::Global`
 //!   and `Lexeme::T!`.
-//! - An item outside the `L!` grammar MUST be refused by `Lexical::Block`; a
-//!   shape folding into itself or deeper than 64 MUST be refused by
-//!   `Lexical::Folder`.
+//! - An item outside the `L!` grammar MUST be refused by
+//!   `Lexical::Declare::Block`; a shape folding into itself or deeper than 64
+//!   MUST be refused by `Lexical::Declare::Folder`.
 //!
 //! ## Limits
 //!
@@ -18,7 +18,7 @@
 //! The shared lexicon: granular atoms and the shapes composed from them.
 //!
 //! This file is data, not a compiled module: `Factory::Lexical` reads it with
-//! `include_str!` and `Lexical::Compile` parses the `L!` block.
+//! `include_str!` and `Lexical::Pipeline::Compile` parses the `L!` block.
 
 L! {
 	// --- granular atoms: one step each -------------------------------------

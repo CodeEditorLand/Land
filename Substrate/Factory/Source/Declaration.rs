@@ -3,7 +3,7 @@
 //! ## Contract
 //!
 //! - `Declare! { Kind Name { Field: value, ... } }` MUST parse into owned
-//!   `Declaration` records; kinds and field names stay open.
+//!   `Declaration::Struct` records; kinds and field names stay open.
 //! - A block not `Kind Name { ... }` MUST be refused with the expected shape; a
 //!   field not `Name: value` MUST be refused with its position.
 //!
@@ -13,290 +13,32 @@
 //! - A provider or build adapter maps records to the consumer model.
 //! - Source that cannot be lexed as Rust tokens: returned with the lexer's
 //!   message.
+//!
+//! Schema index: this file holds `Declaration::Struct` and declares its
+//! children.
 
-use proc_macro2::{Group as Pm_Group, TokenStream as Stream, TokenTree};
-use Lexical::Piece::Piece;
+pub mod All;
 
-/// One field of a declaration: a name and its literal/token text.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Binding {
-	pub Name:String,
+pub mod Binding;
 
-	pub Value:String,
-}
+pub mod Collect;
+
+pub mod ErrorDeclaration;
+
+pub mod Errors;
+
+pub mod Parse;
+
+pub mod ParseFields;
+
+pub mod Unquote;
 
 /// One authored declaration: an open kind, a name and its fields.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Declaration {
+pub struct Struct {
 	pub Kind:String,
 
 	pub Name:String,
 
-	pub Field:Vec<Binding>,
-}
-
-/// Every `Declare!` block in one source string, in source order.
-pub fn All(Source:&str) -> Result<Vec<Declaration>, String> {
-	let Stream =
-		Source.parse::<Stream>().map_err(|Why| format!("lex error: {Why}"))?;
-
-	let mut Groups:Vec<Pm_Group> = Vec::new();
-
-	Collect(&Stream, &mut Groups);
-
-	let mut Output = Vec::new();
-
-	for Group in Groups {
-		Output.push(Parse(&Lexical::Piece::From_Group(&Group).Pieces)?);
-	}
-
-	Ok(Output)
-}
-
-/// One authored error declaration: the stable code, message key and extras.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Error_Declaration {
-	/// The error enum variant name.
-	pub Name:String,
-
-	/// The stable `Land.Owner.Domain.Condition` code.
-	pub Code:String,
-
-	/// The kebab-case message id.
-	pub Message:String,
-
-	/// Every field as authored, including `Code` and `Message`.
-	pub Field:Vec<Binding>,
-}
-
-/// Every `Declare! { Error Name { Code: ..., Message: ..., ... } }` block.
-pub fn Errors(Source:&str) -> Result<Vec<Error_Declaration>, String> {
-	let mut Out:Vec<Error_Declaration> = Vec::new();
-
-	let mut Names:Vec<String> = Vec::new();
-
-	let mut Codes:Vec<String> = Vec::new();
-
-	for Declaration in All(Source)? {
-		if Declaration.Kind != "Error" {
-			continue;
-		}
-
-		let Code = Unquote(
-			&Declaration
-				.Field
-				.iter()
-				.find(|Each| Each.Name == "Code")
-				.map(|Each| Each.Value.clone())
-				.ok_or_else(|| {
-					format!("error `{}` needs `Code: ...`", Declaration.Name)
-				})?,
-		);
-
-		let Message = Unquote(
-			&Declaration
-				.Field
-				.iter()
-				.find(|Each| Each.Name == "Message")
-				.map(|Each| Each.Value.clone())
-				.ok_or_else(|| {
-					format!("error `{}` needs `Message: ...`", Declaration.Name)
-				})?,
-		);
-
-		Evidential::Message::Code(&Code)?;
-
-		Evidential::Message::Check(&Message)?;
-
-		if Names.iter().any(|Each| Each == &Declaration.Name) {
-			return Err(format!(
-				"error `{}` is declared twice",
-				Declaration.Name
-			));
-		}
-
-		if Codes.iter().any(|Each| Each == &Code) {
-			return Err(format!("error code `{Code}` is declared twice"));
-		}
-
-		Names.push(Declaration.Name.clone());
-
-		Codes.push(Code.clone());
-
-		Out.push(Error_Declaration {
-			Code,
-
-			Field:Declaration.Field,
-
-			Message,
-
-			Name:Declaration.Name,
-		});
-	}
-
-	Ok(Out)
-}
-
-/// Strip one pair of surrounding quotes from a declaration literal.
-fn Unquote(Value:&str) -> String {
-	let Trimmed = Value.trim();
-
-	match Trimmed.strip_prefix('"').and_then(|Each| Each.strip_suffix('"')) {
-		Some(Inner) => Inner.to_string(),
-
-		None => Trimmed.to_string(),
-	}
-}
-
-/// Parse one `Kind Name { Field: value, ... }` body.
-pub fn Parse(Pieces:&[Piece]) -> Result<Declaration, String> {
-	let Significant:Vec<&Piece> = Pieces
-		.iter()
-		.filter(|Each| {
-			match Each {
-				Piece::Leaf(Leaf) => !Leaf.Trivia(),
-
-				Piece::Group(_) => true,
-			}
-		})
-		.collect();
-
-	let Kind = match Significant.first() {
-		Some(Piece::Leaf(Leaf)) if Leaf.Is_Ident() => Leaf.Text.clone(),
-
-		_ => {
-			return Err(String::from(
-				"declaration must start with `Kind Name { ... }`",
-			));
-		},
-	};
-
-	let Name = match Significant.get(1) {
-		Some(Piece::Leaf(Leaf)) if Leaf.Is_Ident() => Leaf.Text.clone(),
-
-		_ => {
-			return Err(String::from(
-				"declaration must start with `Kind Name { ... }`",
-			));
-		},
-	};
-
-	let Group = match Significant.get(2) {
-		Some(Piece::Group(Group)) => Group,
-
-		_ => {
-			return Err(format!(
-				"declaration `{Kind} {Name}` needs a `{{ ... }}` body"
-			));
-		},
-	};
-
-	Ok(Declaration { Field:Parse_Fields(&Group.Pieces)?, Kind, Name })
-}
-
-/// Parse comma-separated `Name: value` fields inside the braces.
-fn Parse_Fields(Pieces:&[Piece]) -> Result<Vec<Binding>, String> {
-	let mut Field = Vec::new();
-
-	let mut Index = 0usize;
-
-	while Index < Pieces.len() {
-		match &Pieces[Index] {
-			Piece::Leaf(Leaf) if Leaf.Trivia() => {
-				Index += 1;
-			},
-
-			Piece::Leaf(Leaf) if Leaf.Is_Ident() => {
-				let Name = Leaf.Text.clone();
-
-				Index += 1;
-
-				while Index < Pieces.len() {
-					match &Pieces[Index] {
-						Piece::Leaf(Leaf) if Leaf.Trivia() => Index += 1,
-
-						_ => break,
-					}
-				}
-
-				if !(match Pieces.get(Index) {
-					Some(Piece::Leaf(Leaf)) if Leaf.Text == ":" => true,
-
-					_ => false,
-				}) {
-					return Err(format!(
-						"declaration field `{Name}` must be `Name: value`"
-					));
-				}
-
-				Index += 1;
-
-				let mut Value:Vec<Piece> = Vec::new();
-
-				while Index < Pieces.len() {
-					match &Pieces[Index] {
-						Piece::Leaf(Leaf) if Leaf.Text == "," => {
-							Index += 1;
-
-							break;
-						},
-
-						Each => {
-							Value.push(Each.clone());
-
-							Index += 1;
-						},
-					}
-				}
-
-				let Text = Lexical::Render::Text(&Value).trim().to_string();
-
-				if Text.is_empty() {
-					return Err(format!(
-						"declaration field `{Name}` has no value"
-					));
-				}
-
-				Field.push(Binding { Name, Value:Text });
-			},
-
-			_ => {
-				return Err(format!(
-					"declaration field at piece {Index} must start with a name"
-				));
-			},
-		}
-	}
-
-	Ok(Field)
-}
-
-/// Collect every `Declare ! { ... }` group in a token stream.
-fn Collect(Stream:&Stream, Output:&mut Vec<Pm_Group>) {
-	let Tokens:Vec<TokenTree> = Stream.clone().into_iter().collect();
-
-	let mut Index = 0usize;
-
-	while Index < Tokens.len() {
-		if matches!(&Tokens[Index], TokenTree::Ident(Each) if Each == "Declare")
-			&& Index + 2 < Tokens.len()
-		{
-			if matches!(&Tokens[Index + 1], TokenTree::Punct(Each) if Each.as_char() == '!')
-			{
-				if let TokenTree::Group(Group) = &Tokens[Index + 2] {
-					Output.push(Group.clone());
-
-					Index += 3;
-
-					continue;
-				}
-			}
-		}
-
-		if let TokenTree::Group(Group) = &Tokens[Index] {
-			Collect(&Group.stream(), Output);
-		}
-
-		Index += 1;
-	}
+	pub Field:Vec<Binding::Struct>,
 }
