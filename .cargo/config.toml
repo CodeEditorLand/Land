@@ -21,8 +21,7 @@ jobs = 8
 # Incremental compilation is off everywhere: it writes per-crate state that
 # sccache cannot cache and makes every dev compile non-cacheable. A full
 # rebuild of a changed crate is cheaper than keeping the state.
-# TEMP DISABLE
-# CARGO_INCREMENTAL = "0"
+CARGO_INCREMENTAL = "0"
 # Common / Mountain: pin the macOS deployment target for C dependencies.
 MACOSX_DEPLOYMENT_TARGET = { value = "10.13", force = true }
 # Mountain: Miri needs OS-call isolation disabled so Tauri's
