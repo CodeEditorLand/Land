@@ -1,0 +1,39 @@
+//! # Factory::Expand::Bind::Expand: expand one lexeme call
+//!
+//! ## Contract
+//!
+//! - `Fn(<Table>, <Pieces>, <Provider>) -> Result<Vec<Piece>, String>`: expands
+//!   one lexeme call, resolving a whole-call `Bind("key")` through the
+//!   provider first.
+//!
+//! ## Limits
+//!
+//! - Falls back to `Lexical::Pipeline::Table::Struct::Expand` when the call is
+//!   not `Bind`.
+
+use Lexical::{
+	Lexeme::Piece::Enum as Piece,
+	Pipeline::Table::Struct as Table,
+};
+
+use crate::Provider::Provider;
+
+/// Expand one lexeme call, resolving a whole-call `Bind("key")` through the
+/// provider first.
+pub(crate) fn Fn(
+	Table:&Table,
+
+	Pieces:&[Piece],
+
+	Provider:&dyn Provider::Trait,
+) -> Result<Vec<Piece>, String> {
+	if let Some(Key) = super::Key::Fn(Pieces)? {
+		return match Provider.Resolve(&Key)? {
+			Some(Value) => Ok(Value),
+
+			None => Err(format!("no provider value for `Bind(\"{Key}\")`")),
+		};
+	}
+
+	Table.Expand(Pieces)
+}
