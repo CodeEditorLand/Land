@@ -1,0 +1,11 @@
+//! # Graph::Structure::Connective::Has: Connective::Has
+
+use super::Struct as Connective;
+use crate::Graph::Vocabulary::Node::Enum as Node;
+
+impl Connective {
+	/// Whether a node is present.
+	pub fn Has(&self, Node:&Node) -> bool {
+		self.Nodes.iter().any(|Each| Each == Node)
+	}
+}
