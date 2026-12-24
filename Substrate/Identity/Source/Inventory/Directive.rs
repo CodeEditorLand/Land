@@ -27,7 +27,7 @@ use super::Class;
 
 /// The Cargo directives one inventory produces.
 pub fn Fn(Inventory:&super::Struct) -> Vec<String> {
-	let mut Out = Compositional::Build::Build::New();
+	let mut Out = Compositional::Build::Build::Struct::New();
 
 	for Each in Inventory
 		.Files
