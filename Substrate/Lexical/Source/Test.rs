@@ -11,87 +11,19 @@
 //! - Recursion is the one part that can fail on a valid-looking block.
 //! - Tests only; no production code.
 
-use crate::{Compile, Render};
+//! Schema index: declares the test leaves under `Test/`; each leaf owns one test.
 
-/// Fold one named shape from a block written as source.
-fn Fold(Source:&str, Name:&str) -> Result<String, String> {
-	let Wrapped = format!("L! {{\n{Source}\n}}");
+#[path = "Test/a_shape_folds_into_a_shape.rs"]
+pub mod a_shape_folds_into_a_shape;
 
-	let Table = Compile::Fn(&Wrapped)?;
+#[path = "Test/a_then_pipe_folds_like_the_bar_pipe.rs"]
+pub mod a_then_pipe_folds_like_the_bar_pipe;
 
-	let Some(Found) = Table.Shape.iter().find(|Each| Each.Name == Name) else {
-		return Err(format!("no shape `{Name}`"));
-	};
+#[path = "Test/a_cycle_is_refused_by_path.rs"]
+pub mod a_cycle_is_refused_by_path;
 
-	Ok(Render::Text(&Found.Template))
-}
+#[path = "Test/a_fold_deeper_than_64_is_refused.rs"]
+pub mod a_fold_deeper_than_64_is_refused;
 
-#[test]
-fn a_shape_folds_into_a_shape() {
-	let Source = r#"
-		atom Key(Key) = quote { #Input.get(#Key) };
-		atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
-		atom Or(Fallback) = quote { #Input.unwrap_or(#Fallback) };
-		atom Genic = quote { #Input.to_string() };
-		shape Texted(Value, Key, Fallback) = Value |> Key(Key) |> Texted |> Or(Fallback);
-		shape Flat(Value, Key, Fallback) = Value |> Key(Key) |> Texted |> Or(Fallback) |> Genic;
-		shape Folded(Value, Key, Fallback) = Value |> Texted(Key, Fallback) |> Genic;
-	"#;
-
-	assert_eq!(
-		Fold(Source, "Flat").expect("flat folds"),
-		Fold(Source, "Folded").expect("folded folds")
-	);
-}
-
-#[test]
-fn a_then_pipe_folds_like_the_bar_pipe() {
-	let Source = r#"
-		atom Key(Key) = quote { #Input.get(#Key) };
-		atom Texted = quote { #Input.and_then(::serde_json::Value::as_str) };
-		atom Or(Fallback) = quote { #Input.unwrap_or(#Fallback) };
-		shape Bar(Value, Key, Fallback) = Value |> Key(Key) |> Texted |> Or(Fallback);
-		shape Then_(Value, Key, Fallback) = Value Then Key(Key) Then Texted Then Or(Fallback);
-	"#;
-
-	assert_eq!(
-		Fold(Source, "Bar").expect("bar folds"),
-		Fold(Source, "Then_").expect("then folds")
-	);
-}
-
-#[test]
-fn a_cycle_is_refused_by_path() {
-	let Why = Fold(
-		r#"
-		atom Key(Key) = quote { #Input.get(#Key) };
-		shape A(X) = X |> B;
-		shape B(X) = X |> A;
-	"#,
-		"A",
-	)
-	.expect_err("refused");
-
-	assert!(Why.contains("folds into itself"), "{Why}");
-
-	assert!(Why.contains("A -> B -> A"), "{Why}");
-}
-
-#[test]
-fn a_fold_deeper_than_64_is_refused() {
-	let mut Source = Hosted::Text::Builder::New();
-
-	Source.Line("atom Key(Key) = quote { #Input.get(#Key) };");
-
-	for Index in 0..80 {
-		Source.Line(&format!("shape S{Index}(X) = X |> S{};", Index + 1));
-	}
-
-	Source.Line("shape S80(X) = X |> Key(\"k\");");
-
-	let Source = Source.Finish();
-
-	let Why = Fold(&Source, "S0").expect_err("refused");
-
-	assert!(Why.contains("fold depth"), "{Why}");
-}
+#[path = "Test/Support.rs"]
+pub mod Support;

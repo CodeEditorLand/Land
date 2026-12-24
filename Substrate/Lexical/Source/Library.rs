@@ -11,7 +11,7 @@
 //!   quote { .. } | pipe;` MUST be refused.
 //! - A pipe whose first step is not a parameter, or that names an unknown atom
 //!   or shape, MUST be refused.
-//! - `Compile`/`Expand`/`Render` MUST work on `proc_macro2::TokenStream` and
+//! - `Pipeline::Compile::Fn::Fn`/`Pipeline::Expand::Fn::Fn`/`Lexeme::Render::Text::Fn` MUST work on `proc_macro2::TokenStream` and
 //!   ordinary Rust text; no proc macro here.
 //!
 //! ## Limits
@@ -39,25 +39,11 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-pub mod Block;
+pub mod Declare;
 
-pub mod Compile;
+pub mod Lexeme;
 
-pub mod Cursor;
-
-pub mod Expand;
-
-pub mod Folder;
-
-pub mod Index;
-
-pub mod Piece;
-
-pub mod Render;
-
-pub mod Table;
-
-pub mod Token;
+pub mod Pipeline;
 
 #[cfg(test)]
 pub mod Test;
