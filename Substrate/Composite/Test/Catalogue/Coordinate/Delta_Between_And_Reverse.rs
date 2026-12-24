@@ -1,0 +1,48 @@
+//! # Composite::Test::Catalogue::Delta_Between_And_Reverse
+
+use Composite::{
+	Foundation::{
+		Coordinate::Coordinate::Struct as Coordinate,
+		Delta::Delta::Enum as Delta,
+		Seal,
+	},
+	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
+	Structure::Level::Level::Enum as Level,
+	Vocabulary::{
+		Catalogue::{self, Division::Enum as Division},
+		Predicate::{
+			Compose::{All, Any, Not},
+			Contract::Predicate::Trait as Predicate,
+			Match::{Contains, Equals, Prefix, Suffix},
+		},
+	},
+};
+
+#[test]
+fn Fn() {
+	assert_eq!(Delta::Between("a", "a"), Delta::<&str>::Unchanged);
+
+	assert!(Delta::Between("a", "a").Is_Unchanged());
+
+	assert!(Delta::Between("a", "b").Changed());
+
+	assert_eq!(
+		Delta::Between("a", "b"),
+		Delta::Replaced { Before:"a", After:"b" }
+	);
+
+	assert_eq!(
+		Delta::Between("a", "b").Reverse(),
+		Delta::Replaced { Before:"b", After:"a" }
+	);
+
+	assert_eq!(Delta::Unchanged.Reverse(), Delta::<&str>::Unchanged);
+
+	assert_eq!(Delta::Added("x").Reverse(), Delta::Removed("x"));
+
+	assert_eq!(Delta::Removed("x").Reverse(), Delta::Added("x"));
+
+	assert!(Delta::Added("x").Changed());
+
+	assert!(Delta::Removed("x").Changed());
+}
