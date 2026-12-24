@@ -1,0 +1,45 @@
+//! # Composite::Test::Round::From_Materials_Builds_Declaration
+
+use Composite::{
+	Foundation::{
+		Coordinate::Coordinate::Struct as Coordinate,
+		Delta::Delta::Enum as Delta,
+		Seal,
+	},
+	Material::{Assembly::Struct as Assembly, Material::Struct as Material},
+	Structure::Level::Level::Enum as Level,
+	Vocabulary::{
+		Catalogue::Division::Enum as Division,
+		Predicate::{
+			Compose::Not,
+			Contract::Predicate::Trait as Predicate,
+			Match::{Contains, Equals, Prefix},
+		},
+	},
+};
+
+#[test]
+fn Fn() {
+	let Materials = vec![Material::New(
+		"Seal",
+		Division::Notation,
+		"Seal",
+		"token",
+		"digest",
+	)];
+
+	let A =
+		Assembly::From_Materials("Core", &Materials, &["clock"], &["table"]);
+
+	assert_eq!(A.Name, "Core");
+
+	assert_eq!(A.Materials, vec!["Seal".to_string()]);
+
+	assert_eq!(A.Requires, vec!["clock".to_string()]);
+
+	assert_eq!(A.Provides, vec!["table".to_string()]);
+
+	assert!(A.Check().is_ok());
+
+	assert_eq!(Composite::Material::Addresses::Fn(&Materials).len(), 1);
+}
