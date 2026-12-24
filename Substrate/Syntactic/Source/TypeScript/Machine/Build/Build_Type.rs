@@ -1,0 +1,123 @@
+//! # Syntactic::TypeScript::Machine::Build::Build_Type: Build_Type
+
+use std::{collections::BTreeSet, path::Path};
+use oxc_allocator::Allocator;
+use oxc_ast::{
+	ast::{
+		Argument,
+		ArrayExpressionElement,
+		Declaration as OxcDeclaration,
+		Expression,
+		ObjectExpression,
+		ObjectPropertyKind,
+		Program,
+		PropertyKey,
+		Statement,
+		TSInterfaceBody,
+		TSLiteral,
+		TSSignature,
+		TSTupleElement,
+		TSType,
+		TSTypeAliasDeclaration,
+		TSTypeAnnotation,
+		TSTypeName,
+		TSTypeOperatorOperator,
+		TSTypeParameterInstantiation,
+		VariableDeclaration,
+	},
+	builder::AstBuilder,
+};
+use oxc_codegen::Codegen;
+use oxc_span::{GetSpan, SPAN, SourceType};
+
+use crate::TypeScript::Machine::Build::Parse_Type::Fn as Parse_Type;
+use crate::TypeScript::Model as Model;
+
+/// Build the OXC type for one model type tail.
+pub(in crate::TypeScript::Machine) fn Fn<'a>(
+	Type:&Model::Type::Enum,
+
+	Allocator:&'a Allocator,
+) -> Result<TSType<'a>, String> {
+	let Builder = AstBuilder::new(Allocator);
+
+	match Type {
+		Model::Type::Enum::Named(Text) => Parse_Type(Text, Allocator),
+
+		Model::Type::Enum::ReadonlyArray(Inner) => {
+			let Inner = Fn(Inner, Allocator)?;
+
+			let Array = TSType::new_ts_array_type(SPAN, Inner, &Builder);
+
+			Ok(TSType::new_ts_type_operator_type(
+				SPAN,
+				TSTypeOperatorOperator::Readonly,
+				Array,
+				&Builder,
+			))
+		},
+
+		Model::Type::Enum::Generic(Name, Arguments) => {
+			let mut Params:oxc_allocator::Vec<'a, TSType<'a>> =
+				oxc_allocator::Vec::new_in(&Builder);
+
+			for Each in Arguments {
+				Params.push(Fn(Each, Allocator)?);
+			}
+
+			let Instantiation =
+				TSTypeParameterInstantiation::boxed(SPAN, Params, &Builder);
+
+			Ok(TSType::new_ts_type_reference(
+				SPAN,
+				TSTypeName::new_identifier_reference(
+					SPAN,
+					Allocator.alloc_str(Name),
+					&Builder,
+				),
+				Some(Instantiation),
+				&Builder,
+			))
+		},
+
+		Model::Type::Enum::Array(Inner) => {
+			let Inner = Fn(Inner, Allocator)?;
+
+			Ok(TSType::new_ts_array_type(SPAN, Inner, &Builder))
+		},
+
+		Model::Type::Enum::Tuple(Items) => {
+			let mut Elements:oxc_allocator::Vec<'a, TSTupleElement<'a>> =
+				oxc_allocator::Vec::new_in(&Builder);
+
+			for Each in Items {
+				Elements
+					.push(TSTupleElement::from(Fn(Each, Allocator)?));
+			}
+
+			Ok(TSType::new_ts_tuple_type(SPAN, Elements, &Builder))
+		},
+
+		Model::Type::Enum::Union(Items) => {
+			let mut Types:oxc_allocator::Vec<'a, TSType<'a>> =
+				oxc_allocator::Vec::new_in(&Builder);
+
+			for Each in Items {
+				Types.push(Fn(Each, Allocator)?);
+			}
+
+			Ok(TSType::new_ts_union_type(SPAN, Types, &Builder))
+		},
+
+		Model::Type::Enum::Literal(Text) => {
+			let Literal = TSLiteral::new_string_literal(
+				SPAN,
+				Allocator.alloc_str(Text),
+				None,
+				&Builder,
+			);
+
+			Ok(TSType::new_ts_literal_type(SPAN, Literal, &Builder))
+		},
+	}
+}
