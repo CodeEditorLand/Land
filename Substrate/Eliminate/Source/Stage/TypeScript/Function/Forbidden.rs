@@ -1,0 +1,39 @@
+//! # Eliminate::Stage::TypeScript::Function::Forbidden: whether the body reads `this`, `super` or `arguments`
+
+use oxc_ast::ast::{FunctionBody, IdentifierReference, Super, ThisExpression};
+use oxc_ast_visit::Visit;
+
+/// Whether the body reads `this`, `super` or `arguments`, which an arrow
+/// function does not bind of its own.
+pub(in crate::Stage::TypeScript) fn Fn(Body:&FunctionBody) -> bool {
+	struct Finder {
+		/// True once a forbidden read is seen.
+		Found:bool,
+	}
+
+	impl<'a> Visit<'a> for Finder {
+		fn visit_this_expression(&mut self, _Each:&ThisExpression) {
+			self.Found = true;
+		}
+
+		fn visit_super(&mut self, _Each:&Super) { self.Found = true; }
+
+		fn visit_identifier_reference(
+			&mut self,
+
+			Each:&IdentifierReference<'a>,
+		) {
+			match Each.name == "arguments" {
+				true => self.Found = true,
+
+				false => {},
+			}
+		}
+	}
+
+	let mut Finder = Finder { Found:false };
+
+	Finder.visit_function_body(Body);
+
+	Finder.Found
+}
