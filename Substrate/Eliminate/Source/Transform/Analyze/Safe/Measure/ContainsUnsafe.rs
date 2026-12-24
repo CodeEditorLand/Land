@@ -1,0 +1,14 @@
+//! # Eliminate::Transform::Analyze::Safe::Measure::ContainsUnsafe: whether the tree contains an unsafe block
+
+use syn::{Expr, visit::Visit};
+
+use super::UnsafeDetector;
+
+/// Whether the tree contains an `unsafe` block.
+pub(in crate::Transform::Analyze::Safe) fn Fn(E:&Expr) -> bool {
+	let mut Detector = UnsafeDetector::Struct { Found:false };
+
+	Detector.visit_expr(E);
+
+	Detector.Found
+}

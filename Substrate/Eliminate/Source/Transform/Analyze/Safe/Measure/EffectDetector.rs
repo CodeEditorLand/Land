@@ -1,0 +1,9 @@
+//! # Eliminate::Transform::Analyze::Safe::Measure::EffectDetector: the visitor that refuses acting expressions
+
+/// The visitor that refuses every expression form that can act, borrow a
+/// temporary or fail.
+pub(in crate::Transform::Analyze::Safe) struct Struct {
+	pub(in crate::Transform::Analyze::Safe) Pure:bool,
+}
+
+mod Visit;
