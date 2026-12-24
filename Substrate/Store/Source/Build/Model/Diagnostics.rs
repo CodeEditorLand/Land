@@ -1,0 +1,32 @@
+//! # LibraryStore::Build::Model::Diagnostics
+
+use super::*;
+
+/// Render the Diagnostics projection.
+pub fn Fn(
+	Element:&str,
+
+	Revision:&str,
+
+	Rows:&[crate::Build::Check::Diagnostic::Struct],
+) -> String {
+	let Table:Vec<Vec<String>> = Rows
+		.iter()
+		.map(|Each| {
+			vec![
+				Each.Check.clone(),
+				Each.Subject.clone(),
+				Each.Severity.clone(),
+				Each.Message.clone(),
+			]
+		})
+		.collect();
+
+	Projective::Render::Render::Fn(
+		Element,
+		"Diagnostics",
+		Revision,
+		&["Check", "Subject", "Severity", "Message"],
+		&Table,
+	)
+}
