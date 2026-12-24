@@ -1,0 +1,16 @@
+//! # Connective::Test::Cfg::Digest_Tracks_Flag_Changes
+
+use Compositional::Cfg::Cfg::Struct as Cfg;
+
+#[test]
+fn Fn() {
+	let mut Set = Cfg::From_Names(&["alpha"]);
+
+	let Before = Set.Digest();
+
+	Set.Flag("beta");
+
+	assert_ne!(Before, Set.Digest());
+
+	assert_eq!(Set.Digest(), Cfg::From_Names(&["alpha", "beta"]).Digest());
+}
