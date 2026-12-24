@@ -1,0 +1,17 @@
+//! # Kernel::Group::Contains: whether an equal item is present
+//!
+//! ## Contract
+//!
+//! - `Struct::Contains(<Item>) -> bool`: true iff an equal item is present
+//!   (`T: PartialEq`).
+//!
+//! ## Limits
+//!
+//! - Linear scan; no hashing.
+
+use super::Struct;
+
+impl<T:PartialEq> Struct<T> {
+	/// Whether an equal item is present.
+	pub fn Contains(&self, One:&T) -> bool { self.Item.contains(One) }
+}

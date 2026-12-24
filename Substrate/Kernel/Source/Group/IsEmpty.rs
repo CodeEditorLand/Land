@@ -1,0 +1,16 @@
+//! # Kernel::Group::IsEmpty: whether the group holds no items
+//!
+//! ## Contract
+//!
+//! - `Struct::Is_Empty(&self) -> bool`: whether the group holds no items.
+//!
+//! ## Limits
+//!
+//! - True iff `Count` is zero.
+
+use super::Struct;
+
+impl<T> Struct<T> {
+	/// Whether the group holds no items.
+	pub fn Is_Empty(&self) -> bool { self.Item.is_empty() }
+}
