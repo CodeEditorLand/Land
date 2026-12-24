@@ -102,17 +102,24 @@ Family! {
 	Message: "every concept names its id, title, family, source, definition, status and digest",
 }
 
+#[path = "Concept/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Concept/Set_Digest.rs"]
 pub mod Set_Digest;
 
+#[path = "Concept/For_Family.rs"]
 pub mod For_Family;
 
+#[path = "Concept/Families_Without_Concept.rs"]
 pub mod Families_Without_Concept;
 
+#[path = "Concept/Fold.rs"]
 pub mod Fold;
 
+#[path = "Concept/Seal.rs"]
 pub mod Seal;
 
+#[path = "Concept/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

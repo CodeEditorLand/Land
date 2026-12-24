@@ -5,4 +5,5 @@ pub(in crate::Transform::Analyze::Safe) struct Struct {
 	pub(in crate::Transform::Analyze::Safe) Found:bool,
 }
 
+#[path = "UnsafeDetector/Visit.rs"]
 mod Visit;

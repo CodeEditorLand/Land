@@ -3,9 +3,10 @@
 /// The AST visitor state.
 #[derive(Default)]
 pub(in super::super) struct Struct {
-	Silent:usize,
+	pub(super) Silent:usize,
 
-	Typed:usize,
+	pub(super) Typed:usize,
 }
 
+#[path = "Counter/ImplVisit.rs"]
 pub mod ImplVisit;

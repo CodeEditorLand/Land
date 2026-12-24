@@ -76,7 +76,9 @@ Family! {
 	Message: "every change names its path, before/after digests, predicate and gate",
 }
 
+#[path = "Change/Landed.rs"]
 pub mod Landed;
 
+#[path = "Change/Normalise.rs"]
 pub mod Normalise;
 

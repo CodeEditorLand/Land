@@ -18,8 +18,10 @@
 //! - Declaration only; the dispersion assembler owns consumption.
 //! - `Host` declares host adapters; entries are separate rows.
 
+#[path = "Host/Declaration.rs"]
 pub mod Declaration;
 
+#[path = "Host/Dispersion.rs"]
 pub mod Dispersion;
 
 Family! {

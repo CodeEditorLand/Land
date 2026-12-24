@@ -156,19 +156,27 @@ Family! {
 	Message: "every host provider names its id, contract, bindings, requires, tokens, owner, state and digest",
 }
 
+#[path = "Provider/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Provider/Binding_For.rs"]
 pub mod Binding_For;
 
+#[path = "Provider/Bindings_Of.rs"]
 pub mod Bindings_Of;
 
+#[path = "Provider/Missing_Ports.rs"]
 pub mod Missing_Ports;
 
+#[path = "Provider/Active.rs"]
 pub mod Active;
 
+#[path = "Provider/Resolve.rs"]
 pub mod Resolve;
 
+#[path = "Provider/Binding.rs"]
 pub mod Binding;
 
+#[path = "Provider/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

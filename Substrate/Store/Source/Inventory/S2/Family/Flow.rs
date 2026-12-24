@@ -94,7 +94,9 @@ Family! {
 	Message: "every S2 flow names its id, element, path, steps, inputs, outputs, reducer, checks, parent, region and digest",
 }
 
+#[path = "Flow/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Flow/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

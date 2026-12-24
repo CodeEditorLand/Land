@@ -15,18 +15,25 @@
 
 use std::path::Path;
 
+#[path = "Derived/Rail.rs"]
 pub mod Rail;
 
+#[path = "Derived/Position.rs"]
 pub mod Position;
 
+#[path = "Derived/Manifest.rs"]
 pub mod Manifest;
 
+#[path = "Derived/Feature.rs"]
 pub mod Feature;
 
+#[path = "Derived/Rows_Digest.rs"]
 pub mod Rows_Digest;
 
+#[path = "Derived/Families.rs"]
 pub mod Families;
 
+#[path = "Derived/Eval.rs"]
 pub mod Eval;
 
 /// One derived value: the text, its input tables with digests, and the reducer.

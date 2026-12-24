@@ -68,7 +68,7 @@ pub fn Fn(
 		"Element":Element,
 		"Kind":Kind,
 		"Round":0,
-		"Schema":SCHEMA,
+		"Schema":SCHEMA::Const,
 		"Variant":Variant,
 	});
 
@@ -102,4 +102,3 @@ pub fn Fn(
 		Variant:Variant.to_string(),
 	})
 }
-

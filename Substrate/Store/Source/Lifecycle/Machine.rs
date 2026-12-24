@@ -17,8 +17,10 @@
 //! - Schema index: declares the children `Advance` and `States`; callers name
 //!   the leaves `Machine::Advance::Fn` and `Machine::States::Fn`.
 
+#[path = "Machine/Advance.rs"]
 pub mod Advance;
 
+#[path = "Machine/States.rs"]
 pub mod States;
 
 Family! {

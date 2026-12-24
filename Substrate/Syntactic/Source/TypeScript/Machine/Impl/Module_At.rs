@@ -75,15 +75,15 @@ impl super::super::super::Struct {
 
 		for Each in &Module.Sections {
 			match Each {
-				Model::Module::Struct::Section::Enum::Declaration(Declaration) => {
+				Model::Module::Section::Enum::Declaration(Declaration) => {
 					Apply_Declaration(&mut Program, Declaration, &Allocator)?;
 				},
 
-				Model::Module::Struct::Section::Enum::Type(Declaration) => {
+				Model::Module::Section::Enum::Type(Declaration) => {
 					Apply_Type_Decl(&mut Program, Declaration, &Allocator)?;
 				},
 
-				Model::Module::Struct::Section::Enum::Text(_) | Model::Module::Struct::Section::Enum::Import(_) => {},
+				Model::Module::Section::Enum::Text(_) | Model::Module::Section::Enum::Import(_) => {},
 			}
 		}
 

@@ -34,15 +34,21 @@ pub struct Surface_S2 {
 	pub Sequences:Vec<S2::Family::Sequence::Type>,
 }
 
+#[path = "Join/S2_From_Surfaces.rs"]
 pub mod S2_From_Surfaces;
 
+#[path = "Join/Proxy_Methods.rs"]
 pub mod Proxy_Methods;
 
+#[path = "Join/Command_Routes.rs"]
 pub mod Command_Routes;
 
+#[path = "Join/Flows_From_Sequences.rs"]
 pub mod Flows_From_Sequences;
 
+#[path = "Join/Shapes_From_Schemas.rs"]
 pub mod Shapes_From_Schemas;
 
+#[path = "Join/Service_Boundaries.rs"]
 pub mod Service_Boundaries;
 

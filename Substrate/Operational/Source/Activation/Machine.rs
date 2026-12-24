@@ -9,10 +9,13 @@
 //!
 //! - A plain closed enum; `Name`, `Parse` and `All` live in child modules.
 
+#[path = "Machine/All.rs"]
 pub mod All;
 
+#[path = "Machine/Name.rs"]
 pub mod Name;
 
+#[path = "Machine/Parse.rs"]
 pub mod Parse;
 
 /// One of the four machines that may activate a cell.

@@ -66,7 +66,9 @@ Family! {
 	Message: "every position row has a family and its gap equals discovered minus implemented",
 }
 
+#[path = "Position/Row.rs"]
 pub mod Row;
 
+#[path = "Position/Derive.rs"]
 pub mod Derive;
 

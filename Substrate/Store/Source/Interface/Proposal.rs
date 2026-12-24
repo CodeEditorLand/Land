@@ -94,10 +94,14 @@ Family! {
 	Message: "every proposal names its id, title, intent, owner, status, text and digest",
 }
 
+#[path = "Proposal/Statuses.rs"]
 pub mod Statuses;
 
+#[path = "Proposal/From_Proposal.rs"]
 pub mod From_Proposal;
 
+#[path = "Proposal/To_Proposal.rs"]
 pub mod To_Proposal;
 
+#[path = "Proposal/Digest_For.rs"]
 pub mod Digest_For;

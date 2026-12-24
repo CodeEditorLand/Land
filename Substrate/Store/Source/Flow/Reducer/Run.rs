@@ -18,12 +18,16 @@
 
 use std::path::Path;
 
+#[path = "Run/Derive.rs"]
 pub mod Derive;
 
+#[path = "Run/Reduce.rs"]
 pub mod Reduce;
 
+#[path = "Run/Seal.rs"]
 pub mod Seal;
 
+#[path = "Run/Inner.rs"]
 pub mod Inner;
 
 /// Dispatch one reducer by id, tracking the running stack.

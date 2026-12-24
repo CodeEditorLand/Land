@@ -88,9 +88,12 @@ Family! {
 	Message: "every turn names its session, sequence, side, form, digests and verdict",
 }
 
+#[path = "Turn/Next_Seq.rs"]
 pub mod Next_Seq;
 
+#[path = "Turn/Record.rs"]
 pub mod Record;
 
+#[path = "Turn/Export.rs"]
 pub mod Export;
 

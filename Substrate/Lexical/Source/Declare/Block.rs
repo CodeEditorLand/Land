@@ -13,8 +13,6 @@
 //! - One grammar for shared and local lexicons.
 //! - Independent of any Rust AST crate.
 
-use crate::Declare::Block::Declaration::Struct as Declaration;
-
 pub mod Argument;
 
 pub mod Body;
@@ -41,5 +39,5 @@ pub struct Struct {
 	pub Name:Option<String>,
 
 	/// Every declaration in source order.
-	pub Entry:Vec<Declaration>,
+	pub Entry:Vec<Declaration::Struct>,
 }

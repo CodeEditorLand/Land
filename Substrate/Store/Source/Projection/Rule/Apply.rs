@@ -19,6 +19,7 @@
 
 use bbtree::unsync::BBTreeMap;
 
+#[path = "Apply/Evaluate.rs"]
 pub mod Evaluate;
 
 /// Fold rules over the existing rails to a fixed point (bounded by `Budget`,

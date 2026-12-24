@@ -41,54 +41,79 @@ thread_local! {
 	static Pending_Writes:RefCell<Vec<String>> = const { RefCell::new(Vec::new()) };
 }
 
+#[path = "Family/Record_Commitlog.rs"]
 pub mod Record_Commitlog;
 
+#[path = "Family/Clear_Events.rs"]
 pub mod Clear_Events;
 
+#[path = "Family/Non_Durable.rs"]
 pub mod Non_Durable;
 
+#[path = "Family/Txn.rs"]
 pub mod Txn;
 
+#[path = "Family/Write_Rows.rs"]
 pub mod Write_Rows;
 
+#[path = "Family/Write_Active.rs"]
 pub mod Write_Active;
 
+#[path = "Family/Read_Rows.rs"]
 pub mod Read_Rows;
 
+#[path = "Family/Read_Range.rs"]
 pub mod Read_Range;
 
+#[path = "Family/Read_Metadata.rs"]
 pub mod Read_Metadata;
 
+#[path = "Family/Write_Metadata.rs"]
 pub mod Write_Metadata;
 
+#[path = "Family/Write_With.rs"]
 pub mod Write_With;
 
+#[path = "Family/Set_Digest.rs"]
 pub mod Set_Digest;
 
+#[path = "Family/Has_Row.rs"]
 pub mod Has_Row;
 
+#[path = "Family/Public.rs"]
 pub mod Public;
 
+#[path = "Family/Internal.rs"]
 pub mod Internal;
 
+#[path = "Family/All.rs"]
 pub mod All;
 
+#[path = "Family/In_Txn.rs"]
 pub mod In_Txn;
 
+#[path = "Family/Txn_Write.rs"]
 pub mod Txn_Write;
 
+#[path = "Family/Write_Encoded.rs"]
 pub mod Write_Encoded;
 
+#[path = "Family/Select.rs"]
 pub mod Select;
 
+#[path = "Family/Sort_By.rs"]
 pub mod Sort_By;
 
+#[path = "Family/Digest_Rows.rs"]
 pub mod Digest_Rows;
 
+#[path = "Family/Table_Digest.rs"]
 pub mod Table_Digest;
 
+#[path = "Family/Stored_Digest.rs"]
 pub mod Stored_Digest;
 
+#[path = "Family/Rehash.rs"]
 pub mod Rehash;
 
 /// Declare one record family: struct, key, defaults, validation, table

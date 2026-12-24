@@ -36,13 +36,14 @@
 #[macro_use]
 pub mod Template;
 
+#[macro_use]
+pub mod Foundation;
+
 pub mod Build;
 
 pub mod Contract;
 
 pub mod Flow;
-
-pub mod Foundation;
 
 pub mod Interface;
 

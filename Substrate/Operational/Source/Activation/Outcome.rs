@@ -9,10 +9,13 @@
 //!
 //! - A plain closed enum; `Name`, `Parse` and `All` live in child modules.
 
+#[path = "Outcome/All.rs"]
 pub mod All;
 
+#[path = "Outcome/Name.rs"]
 pub mod Name;
 
+#[path = "Outcome/Parse.rs"]
 pub mod Parse;
 
 /// The outcome of one invocation.

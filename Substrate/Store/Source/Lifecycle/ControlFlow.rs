@@ -91,7 +91,9 @@ Family! {
 	Message: "every control-flow template names its id, kind, steps, ports, args, site and digest",
 }
 
+#[path = "ControlFlow/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "ControlFlow/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

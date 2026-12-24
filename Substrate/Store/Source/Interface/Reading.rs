@@ -83,7 +83,9 @@ Family! {
 	Message: "every reading names its proposal, placement, text and digest",
 }
 
+#[path = "Reading/New.rs"]
 pub mod New;
 
+#[path = "Reading/Digest_For.rs"]
 pub mod Digest_For;
 

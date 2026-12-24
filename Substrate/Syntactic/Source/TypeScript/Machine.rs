@@ -130,7 +130,7 @@ pub struct Struct {
 	pub Source:String,
 
 	/// The parsed inventory of `Source`.
-	pub Model:Model::Source,
+	pub Model:Model::Source::Struct,
 
 	/// The generated declarations composed so far.
 	pub Patches:Vec<Model::Declare::Patch::Struct>,

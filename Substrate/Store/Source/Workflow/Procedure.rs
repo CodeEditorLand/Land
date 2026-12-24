@@ -31,8 +31,10 @@
 //! Both categories are public and re-exported at this root, so every original
 //! path (`Procedure::<Child>`) remains valid.
 
+#[path = "Procedure/Planning.rs"]
 pub mod Planning;
 
+#[path = "Procedure/Handlers.rs"]
 pub mod Handlers;
 
 pub use Planning::*;

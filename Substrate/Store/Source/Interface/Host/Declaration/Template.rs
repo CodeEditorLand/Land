@@ -120,17 +120,24 @@ Family! {
 	Message: "every host template names its id, contract, host, ports, bindings, implementation, state and digest",
 }
 
+#[path = "Template/Id_Of.rs"]
 pub mod Id_Of;
 
+#[path = "Template/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Template/Binding_For.rs"]
 pub mod Binding_For;
 
+#[path = "Template/Overload.rs"]
 pub mod Overload;
 
+#[path = "Template/Substitute.rs"]
 pub mod Substitute;
 
+#[path = "Template/Provider_For.rs"]
 pub mod Provider_For;
 
+#[path = "Template/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

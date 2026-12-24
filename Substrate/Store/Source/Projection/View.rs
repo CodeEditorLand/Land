@@ -89,15 +89,21 @@ pub struct Snapshot {
 	pub Digest:String,
 }
 
+#[path = "View/Refresh.rs"]
 pub mod Refresh;
 
+#[path = "View/Refresh_For.rs"]
 pub mod Refresh_For;
 
+#[path = "View/Snapshot_Of.rs"]
 pub mod Snapshot_Of;
 
+#[path = "View/Derive.rs"]
 pub mod Derive;
 
+#[path = "View/For_Element.rs"]
 pub mod For_Element;
 
+#[path = "View/Reading.rs"]
 pub mod Reading;
 

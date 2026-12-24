@@ -6,4 +6,5 @@ pub(in crate::Transform::Analyze::Safe) struct Struct {
 	pub(in crate::Transform::Analyze::Safe) Pure:bool,
 }
 
+#[path = "EffectDetector/Visit.rs"]
 mod Visit;

@@ -11,8 +11,6 @@
 
 use std::collections::BTreeSet;
 
-use crate::TypeScript::Model::Module::Section::Enum as Section;
-
 pub mod Section;
 
 /// One whole generated module: verbatim text sections interleaved with typed
@@ -20,5 +18,5 @@ pub mod Section;
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Struct {
 	/// The ordered module sections.
-	pub Sections:Vec<Section>,
+	pub Sections:Vec<Section::Enum>,
 }

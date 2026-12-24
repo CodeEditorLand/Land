@@ -113,9 +113,12 @@ Family! {
 	Message: "every S2 shape names its id, name, kind, region, path, arity, emit digest, status and digest",
 }
 
+#[path = "Shape/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Shape/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 
+#[path = "Shape/S2Root.rs"]
 pub mod S2Root;
 

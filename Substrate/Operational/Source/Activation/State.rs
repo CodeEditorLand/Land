@@ -10,12 +10,16 @@
 //! - A plain closed enum; `Can_Transition`, `Name`, `Parse` and `All` live in
 //!   child modules.
 
+#[path = "State/All.rs"]
 pub mod All;
 
+#[path = "State/Can_Transition.rs"]
 pub mod Can_Transition;
 
+#[path = "State/Name.rs"]
 pub mod Name;
 
+#[path = "State/Parse.rs"]
 pub mod Parse;
 
 /// The state of one activation.

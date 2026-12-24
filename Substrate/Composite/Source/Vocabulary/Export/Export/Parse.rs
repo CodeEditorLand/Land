@@ -14,8 +14,8 @@ impl Export {
 			return None;
 		}
 
-		let List = |Part:&str, Prefix:&str| -> Option<Vec<String>> {
-			let Rest = Part.strip_prefix(Prefix)?;
+		let List = |Part:&str, Marker:&str| -> Option<Vec<String>> {
+			let Rest = Part.strip_prefix(Marker)?;
 
 			if Rest.is_empty() {
 				return Some(Vec::new());

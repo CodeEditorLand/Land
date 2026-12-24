@@ -81,7 +81,9 @@ Family! {
 	Message: "every S2 invocation names its id, shape, site, args, result, sequence, seq and digest",
 }
 
+#[path = "Invocation/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Invocation/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

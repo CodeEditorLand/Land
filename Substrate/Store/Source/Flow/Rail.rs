@@ -74,12 +74,17 @@ pub struct Touch {
 	pub Seq:u64,
 }
 
+#[path = "Rail/Key.rs"]
 pub mod Key;
 
+#[path = "Rail/Rail_Of.rs"]
 pub mod Rail_Of;
 
+#[path = "Rail/Reduce.rs"]
 pub mod Reduce;
 
+#[path = "Rail/Write_Touches.rs"]
 pub mod Write_Touches;
 
+#[path = "Rail/Read_Touches.rs"]
 pub mod Read_Touches;

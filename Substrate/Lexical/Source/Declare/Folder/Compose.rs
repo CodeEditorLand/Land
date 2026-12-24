@@ -11,7 +11,7 @@ use crate::Declare::Folder::Hole as Hole;
 use crate::Declare::Folder::Strip_Paren as Strip_Paren;
 use crate::Declare::Folder::Substitute as Substitute;
 
-impl super::Struct {
+impl<'a> super::Struct<'a> {
 	pub(in crate::Declare::Folder) fn Compose(
 		&self,
 

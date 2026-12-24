@@ -16,10 +16,13 @@
 //! - For `Family: "Document"` this is the edit-flow state the text-file events
 //!   describe.
 
+#[path = "State/Apply.rs"]
 pub mod Apply;
 
+#[path = "State/Replay.rs"]
 pub mod Replay;
 
+#[path = "State/Step.rs"]
 pub mod Step;
 
 Family! {

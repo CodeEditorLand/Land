@@ -74,10 +74,13 @@ Family! {
 	Message: "every tree names its id, prefixes, element and fact counts",
 }
 
+#[path = "Tree/New.rs"]
 pub mod New;
 
+#[path = "Tree/Of.rs"]
 pub mod Of;
 
+#[path = "Tree/Derive.rs"]
 pub mod Derive;
 
 struct Acc {

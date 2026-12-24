@@ -44,7 +44,7 @@ impl super::super::super::Struct {
 
 		Name:&str,
 
-		Value:Model::Value,
+		Value:Model::Value::Enum,
 	) -> Result<(), String> {
 		if self.State != State::Compose {
 			return Err(format!(
@@ -58,7 +58,7 @@ impl super::super::super::Struct {
 
 			Value,
 
-			Kind:Model::Kind::Const,
+			Kind:Model::Declare::Kind::Enum::Const,
 
 			Export:true,
 

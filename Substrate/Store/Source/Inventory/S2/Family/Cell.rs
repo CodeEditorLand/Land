@@ -130,7 +130,9 @@ Family! {
 	Message: "every S2 cell names its key, parent, level, face, token, kind, family, ref and digest",
 }
 
+#[path = "Cell/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Cell/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

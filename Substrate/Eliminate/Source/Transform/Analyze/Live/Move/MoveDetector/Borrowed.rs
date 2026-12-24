@@ -10,7 +10,7 @@ impl<'ast> Struct<'ast> {
 	/// Visit a borrowed operand: a bare path, field or index chain borrows its
 	/// base, while a call or method call inside it is still evaluated and its
 	/// arguments may move the target.
-	fn Borrowed(&mut self, E:&'ast Expr) {
+	pub(super) fn Borrowed(&mut self, E:&'ast Expr) {
 		match self.Found {
 			true => return,
 

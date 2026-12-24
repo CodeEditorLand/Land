@@ -56,7 +56,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Text:&str, Module:&Model::Module::Struc
 
 	for Each in &Module.Sections {
 		match Each {
-			Model::Module::Struct::Section::Enum::Declaration(Declaration) => {
+			Model::Module::Section::Enum::Declaration(Declaration) => {
 				if !Names.insert(Declaration.Name.clone()) {
 					return Err(format!(
 						"duplicate generated declaration `{}`",
@@ -67,7 +67,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Text:&str, Module:&Model::Module::Struc
 				Declaration.Value.Check(&Declaration.Name)?;
 			},
 
-			Model::Module::Struct::Section::Enum::Type(Declaration) => {
+			Model::Module::Section::Enum::Type(Declaration) => {
 				if !Names.insert(Declaration.Name.clone()) {
 					return Err(format!(
 						"duplicate generated declaration `{}`",
@@ -89,7 +89,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Text:&str, Module:&Model::Module::Struc
 				}
 			},
 
-			Model::Module::Struct::Section::Enum::Text(_) | Model::Module::Struct::Section::Enum::Import(_) => {},
+			Model::Module::Section::Enum::Text(_) | Model::Module::Section::Enum::Import(_) => {},
 		}
 	}
 

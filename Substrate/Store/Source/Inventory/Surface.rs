@@ -188,8 +188,10 @@ Family! {
 	Message: "every surface names its id, plane, mechanism, key, provider, source and status",
 }
 
+#[path = "Surface/Id_Of.rs"]
 pub mod Id_Of;
 
+#[path = "Surface/Census.rs"]
 pub mod Census;
 
 /// One census row: a mechanism and its surface counts by status.

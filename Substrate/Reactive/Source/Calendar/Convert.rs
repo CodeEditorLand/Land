@@ -10,6 +10,8 @@
 //!
 //! - Pure conversion; no external time crate.
 
+#[path = "Convert/Epoch.rs"]
 pub mod Epoch;
 
+#[path = "Convert/Stamp.rs"]
 pub mod Stamp;

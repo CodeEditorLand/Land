@@ -81,7 +81,9 @@ Family! {
 	Message: "every S2 link names its source, target, kind and digest",
 }
 
+#[path = "Link/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Link/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

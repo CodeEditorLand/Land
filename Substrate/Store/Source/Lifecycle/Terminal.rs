@@ -76,7 +76,9 @@ Family! {
 	Message: "every terminal has an id, owner, kind, trigger, code, gate and non-empty cleanup steps",
 }
 
+#[path = "Terminal/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 
+#[path = "Terminal/Row.rs"]
 pub mod Row;
 

@@ -44,16 +44,23 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
+#[path = "Schedule/After_Advances_And_Refuses_Bad_Instants.rs"]
 mod After_Advances_And_Refuses_Bad_Instants;
 
+#[path = "Schedule/Epoch_And_Stamp_Round_Trip.rs"]
 mod Epoch_And_Stamp_Round_Trip;
 
+#[path = "Schedule/Epoch_Honours_Positive_And_Negative_Offsets.rs"]
 mod Epoch_Honours_Positive_And_Negative_Offsets;
 
+#[path = "Schedule/Epoch_Refuses_Invalid_Instants.rs"]
 mod Epoch_Refuses_Invalid_Instants;
 
+#[path = "Schedule/Interval_Parses_Every_Seconds.rs"]
 mod Interval_Parses_Every_Seconds;
 
+#[path = "Schedule/Is_Due_Compares_Instants_And_Every_Forms.rs"]
 mod Is_Due_Compares_Instants_And_Every_Forms;
 
+#[path = "Schedule/Is_Due_Honours_Offsets.rs"]
 mod Is_Due_Honours_Offsets;

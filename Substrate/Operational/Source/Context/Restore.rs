@@ -9,6 +9,7 @@
 //!
 //! - A drop guard only.
 
+#[path = "Restore/Drop.rs"]
 pub mod Drop;
 
 pub(in crate::Context) struct Struct {

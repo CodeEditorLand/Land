@@ -15,6 +15,7 @@
 //!   (`Provider_State_Machine_Acyclic`).
 //! - Guards evaluate to literals at build state; no runtime transition machine.
 
+#[path = "Transition/Derive.rs"]
 pub mod Derive;
 
 Family! {
@@ -108,9 +109,12 @@ Family! {
 	Message: "every transition names its id, surface, from, event, to, guard and digest",
 }
 
+#[path = "Transition/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Transition/Next.rs"]
 pub mod Next;
 
+#[path = "Transition/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

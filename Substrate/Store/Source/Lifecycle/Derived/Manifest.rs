@@ -50,7 +50,7 @@ pub fn Fn(Store:&Path, ID:&str) -> Result<Value, String> {
 		),
 		(
 			String::from("Rail"),
-			super::Rows_Digest(&Rails, |Each| Each.ID.clone()),
+			super::Rows_Digest::Fn(&Rails, |Each| Each.ID.clone()),
 		),
 		(
 			String::from("Capability"),

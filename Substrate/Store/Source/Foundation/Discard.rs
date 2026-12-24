@@ -37,8 +37,10 @@
 //! `Routed::Fn` refuse an absent handler, and `Scan_Source::Fn` counts raw nulls
 //! versus typed acks while ignoring comments.
 
+#[path = "Discard/Acks.rs"]
 pub mod Acks;
 
+#[path = "Discard/Scanning.rs"]
 pub mod Scanning;
 
 pub use Acks::*;

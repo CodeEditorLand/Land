@@ -64,7 +64,9 @@ Family! {
 	Message: "every subscription names its rail, consumer and detail",
 }
 
+#[path = "Subscription/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 
+#[path = "Subscription/Derive.rs"]
 pub mod Derive;
 

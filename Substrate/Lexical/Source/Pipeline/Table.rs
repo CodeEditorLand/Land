@@ -14,9 +14,6 @@
 //!   call.
 //! - No I/O in the table.
 
-use crate::Pipeline::Table::Atom::Struct as Atom;
-use crate::Pipeline::Table::Shape::Struct as Shape;
-
 pub mod Atom;
 
 pub mod Check_Declaration;
@@ -45,8 +42,8 @@ pub struct Struct {
 	pub Name:Option<String>,
 
 	/// The atom rows.
-	pub Atom:Vec<Atom>,
+	pub Atom:Vec<Atom::Struct>,
 
 	/// The shape rows in declaration order.
-	pub Shape:Vec<Shape>,
+	pub Shape:Vec<Shape::Struct>,
 }

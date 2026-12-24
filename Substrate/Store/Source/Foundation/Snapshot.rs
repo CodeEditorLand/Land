@@ -40,16 +40,22 @@ pub struct Type {
 	pub Artefacts:Vec<Publish::Published::Struct>,
 }
 
+#[path = "Snapshot/Emit_Load.rs"]
 pub mod Emit_Load;
 
+#[path = "Snapshot/Emit_Load_Optional.rs"]
 pub mod Emit_Load_Optional;
 
+#[path = "Snapshot/Table_Rows.rs"]
 pub mod Table_Rows;
 
+#[path = "Snapshot/Load.rs"]
 pub mod Load;
 
+#[path = "Snapshot/Load_Inner.rs"]
 pub mod Load_Inner;
 
+#[path = "Snapshot/Emit.rs"]
 pub mod Emit;
 
 #[cfg(test)]

@@ -86,11 +86,15 @@ Family! {
 	Message: "every composition has an id and capabilities or roots, and names existing capabilities",
 }
 
+#[path = "Composition/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 
+#[path = "Composition/Provides.rs"]
 pub mod Provides;
 
+#[path = "Composition/Provides_Capability.rs"]
 pub mod Provides_Capability;
 
+#[path = "Composition/Provides_With.rs"]
 pub mod Provides_With;
 

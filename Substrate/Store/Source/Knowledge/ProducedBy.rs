@@ -88,9 +88,12 @@ Family! {
 	Message: "every producer edge names its id, artefact, producer, profile, binary digest and lock digest",
 }
 
+#[path = "ProducedBy/For_Artifact.rs"]
 pub mod For_Artifact;
 
+#[path = "ProducedBy/Record.rs"]
 pub mod Record;
 
+#[path = "ProducedBy/Lock_Digest.rs"]
 pub mod Lock_Digest;
 

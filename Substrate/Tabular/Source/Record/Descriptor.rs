@@ -15,8 +15,6 @@
 use std::path::Path;
 use redb::TableDefinition;
 
-use crate::Record::Descriptor::Key_Mode::Enum as Key_Mode;
-
 pub mod Key_Mode;
 
 /// One family's declaration: what it is, where it lives, and how to check it.
@@ -67,7 +65,7 @@ pub struct Struct {
 	pub IDs:fn(&Path) -> Result<Vec<String>, String>,
 
 	/// How the family contributes to `Key::Collect` (`Full` by default).
-	pub Key_Mode:Key_Mode,
+	pub Key_Mode:Key_Mode::Enum,
 
 	/// The rows as JSON values, for the generic `Model::Family` renderer.
 	pub Rows:fn(&Path) -> Result<Vec<serde_json::Value>, String>,

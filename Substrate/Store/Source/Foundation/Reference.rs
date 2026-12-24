@@ -51,7 +51,9 @@ Family! {
 	Message: "every reference names an id, a source, its concepts and the family it informs",
 }
 
+#[path = "Reference/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 
+#[path = "Reference/None_Reference.rs"]
 pub mod None_Reference;
 

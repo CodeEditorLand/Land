@@ -2,11 +2,12 @@
 //!
 //! Router for the contract children; each child owns its contract.
 
-#[path = "Error.rs"]
-pub mod Error;
-
+#[macro_use]
 #[path = "Family.rs"]
 pub mod Family;
+
+#[path = "Error.rs"]
+pub mod Error;
 
 #[path = "Reference.rs"]
 pub mod Reference;

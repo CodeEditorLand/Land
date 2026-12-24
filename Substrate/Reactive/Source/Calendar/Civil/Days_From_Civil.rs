@@ -8,7 +8,7 @@
 //!
 //! - Proleptic Gregorian arithmetic only.
 
-pub(super) fn Fn(Year:i64, Month:i64, Day:i64) -> i64 {
+pub fn Fn(Year:i64, Month:i64, Day:i64) -> i64 {
 	let Year = if Month <= 2 { Year - 1 } else { Year };
 
 	let Era = if Year >= 0 { Year } else { Year - 399 } / 400;

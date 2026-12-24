@@ -9,4 +9,5 @@ pub(in crate::Transform::Analyze::Safe) struct Struct<'a> {
 	pub(in crate::Transform::Analyze::Safe) Quiet:bool,
 }
 
+#[path = "QuietCheck/Visit.rs"]
 mod Visit;

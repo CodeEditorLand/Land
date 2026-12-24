@@ -63,8 +63,11 @@ Family! {
 	Message: "every dialect names its version, operations and digest",
 }
 
+#[path = "Dialect/To_Dialect.rs"]
 pub mod To_Dialect;
 
+#[path = "Dialect/From_Dialect.rs"]
 pub mod From_Dialect;
 
+#[path = "Dialect/Digest_For.rs"]
 pub mod Digest_For;

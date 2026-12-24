@@ -123,11 +123,15 @@ Family! {
 	Message: "every workaround names its element, kind, regime, cause, retirement, witness and status",
 }
 
+#[path = "Workaround/Write_With.rs"]
 pub mod Write_With;
 
+#[path = "Workaround/Unresolved.rs"]
 pub mod Unresolved;
 
+#[path = "Workaround/Stale.rs"]
 pub mod Stale;
 
+#[path = "Workaround/Census.rs"]
 pub mod Census;
 

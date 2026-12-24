@@ -8,20 +8,28 @@
 //!
 //! - A plain value; its constructors and operations live in child modules.
 
+#[path = "Activation/Check.rs"]
 pub mod Check;
 
+#[path = "Activation/Digest.rs"]
 pub mod Digest;
 
+#[path = "Activation/Is_Active.rs"]
 pub mod Is_Active;
 
+#[path = "Activation/New.rs"]
 pub mod New;
 
+#[path = "Activation/New_With.rs"]
 pub mod New_With;
 
+#[path = "Activation/Parse.rs"]
 pub mod Parse;
 
+#[path = "Activation/Text.rs"]
 pub mod Text;
 
+#[path = "Activation/Transition.rs"]
 pub mod Transition;
 
 /// One activation: a cue, its guard, its state and its reason.

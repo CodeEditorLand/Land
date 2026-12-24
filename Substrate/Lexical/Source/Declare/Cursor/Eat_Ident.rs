@@ -1,6 +1,6 @@
 //! # Lexical::Declare::Cursor::Eat_Ident: Eat_Ident
 
-impl super::Struct {
+impl<'a> super::Struct<'a> {
 	/// Consume the next piece when it is the named identifier.
 	pub fn Eat_Ident(&mut self, Text:&str) -> bool {
 		match self.Peek_Ident() {

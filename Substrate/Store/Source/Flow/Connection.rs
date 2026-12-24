@@ -84,13 +84,18 @@ Family! {
 	Message: "every connection names its id, source, target, kind and order",
 }
 
+#[path = "Connection/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 
+#[path = "Connection/Edges.rs"]
 pub mod Edges;
 
+#[path = "Connection/Of_Kind.rs"]
 pub mod Of_Kind;
 
+#[path = "Connection/Follow.rs"]
 pub mod Follow;
 
+#[path = "Connection/Derive.rs"]
 pub mod Derive;
 

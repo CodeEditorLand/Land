@@ -94,11 +94,15 @@ Family! {
 	Message: "every candidate names its subject, kind, why, evidence, gate and status",
 }
 
+#[path = "Candidate/Propose.rs"]
 pub mod Propose;
 
+#[path = "Candidate/Admit.rs"]
 pub mod Admit;
 
+#[path = "Candidate/Transition.rs"]
 pub mod Transition;
 
+#[path = "Candidate/Admitted.rs"]
 pub mod Admitted;
 

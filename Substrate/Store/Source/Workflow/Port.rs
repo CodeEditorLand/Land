@@ -79,9 +79,12 @@ Family! {
 	Message: "every port names its id, hooks, contract and the lifecycle attached to it",
 }
 
+#[path = "Port/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 
+#[path = "Port/Cap.rs"]
 pub mod Cap;
 
+#[path = "Port/Lifecycle.rs"]
 pub mod Lifecycle;
 

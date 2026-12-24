@@ -15,6 +15,7 @@
 
 use std::path::Path;
 
+#[path = "Replay/State.rs"]
 pub mod State;
 
 /// Replay the store's inputs into one state digest.

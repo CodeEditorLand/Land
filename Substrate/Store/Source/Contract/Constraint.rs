@@ -65,7 +65,9 @@ Family! {
 	Message: "every constraint record has an id and host; no id is both required and forbidden",
 }
 
+#[path = "Constraint/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 
+#[path = "Constraint/From.rs"]
 pub mod From;
 

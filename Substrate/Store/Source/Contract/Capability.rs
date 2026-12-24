@@ -77,13 +77,18 @@ Family! {
 	Message: "every capability has an id and provider; a compiled capability has a feature name and tokens",
 }
 
+#[path = "Capability/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 
+#[path = "Capability/Derive.rs"]
 pub mod Derive;
 
+#[path = "Capability/ID_Of.rs"]
 pub mod ID_Of;
 
+#[path = "Capability/Add_Token.rs"]
 pub mod Add_Token;
 
+#[path = "Capability/Tokens_Of.rs"]
 pub mod Tokens_Of;
 

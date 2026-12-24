@@ -23,12 +23,12 @@ impl Export {
 			}
 		}
 
-		let Prefix = format!("{}/", self.Owner);
+		let Head = format!("{}/", self.Owner);
 
-		if !self.ID.starts_with(&Prefix) || self.ID.len() == Prefix.len() {
+		if !self.ID.starts_with(&Head) || self.ID.len() == Head.len() {
 			return Err(format!(
 				"export id `{}` is not `{}<name>`",
-				self.ID, Prefix
+				self.ID, Head
 			));
 		}
 

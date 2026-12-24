@@ -16,10 +16,9 @@ use std::{
 
 use crate::Telemetry::State::Session::PENDING::Const as PENDING;
 use crate::Telemetry::Control::Flush::Fn as Flush;
-use crate::Telemetry::Runtime::Transport::Spawn::Fn as Spawn;
 
 /// Spawn one export job and keep its handle so `Flush` can wait on it.
-fn Spawn<Job:FnOnce() + Send + 'static>(Job:Job) {
+pub fn Fn<Job:FnOnce() + Send + 'static>(Job:Job) {
 	let Mutex = PENDING.get_or_init(|| Mutex::new(Vec::new()));
 
 	let mut Guard = R!(Locked(Mutex));

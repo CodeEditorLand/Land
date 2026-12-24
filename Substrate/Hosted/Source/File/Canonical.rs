@@ -20,17 +20,22 @@
 
 use std::path::{Path, PathBuf};
 
+#[path = "Canonical/Reserved.rs"]
 mod Reserved;
 
+#[path = "Canonical/Simplified.rs"]
 mod Simplified;
 
 #[cfg(windows)]
+#[path = "Canonical/Strip.rs"]
 mod Strip;
 
 #[cfg(windows)]
+#[path = "Canonical/Valid.rs"]
 mod Valid;
 
 #[cfg(windows)]
+#[path = "Canonical/Wide.rs"]
 mod Wide;
 
 /// Canonicalises `Path`, falling back to the path itself when it cannot.

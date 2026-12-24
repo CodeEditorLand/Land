@@ -14,6 +14,7 @@
 //! Both categories are public and re-exported at this root, so every original
 //! path (`Foundation::<Child>`) remains valid.
 
+#[macro_use]
 pub mod Contracts;
 
 pub mod State;

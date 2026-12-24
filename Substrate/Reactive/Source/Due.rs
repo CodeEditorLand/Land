@@ -9,6 +9,8 @@
 //!
 //! - Pure comparison and arithmetic; no clock.
 
+#[path = "Due/After.rs"]
 pub mod After;
 
+#[path = "Due/Is_Due.rs"]
 pub mod Is_Due;

@@ -140,11 +140,15 @@ Family! {
 	Message: "every provider names its id, plane, channel, kind, owner, state and digest",
 }
 
+#[path = "Provider/Id_Of.rs"]
 pub mod Id_Of;
 
+#[path = "Provider/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Provider/Swallow_Rules.rs"]
 pub mod Swallow_Rules;
 
+#[path = "Provider/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

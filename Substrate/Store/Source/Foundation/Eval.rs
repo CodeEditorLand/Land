@@ -15,8 +15,10 @@
 
 use std::path::Path;
 
+#[path = "Eval/Value.rs"]
 pub mod Value;
 
+#[path = "Eval/Kind.rs"]
 pub mod Kind;
 
 /// Evaluate one key to its value text.

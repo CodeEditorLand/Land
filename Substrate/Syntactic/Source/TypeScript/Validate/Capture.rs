@@ -26,10 +26,10 @@ pub mod New;
 /// receives every diagnostic through the compiler's structured sink.
 pub(in crate::TypeScript::Validate) struct Struct {
 	/// The accumulated writes from `write` and `write_error`.
-	Buffer:Arc<Mutex<String>>,
+	pub(in crate::TypeScript::Validate) Buffer:Arc<Mutex<String>>,
 
 	/// The diagnostics collected by the sink, in arrival order.
-	Diagnostics:Arc<Mutex<Vec<Diagnostic>>>,
+	pub(in crate::TypeScript::Validate) Diagnostics:Arc<Mutex<Vec<Diagnostic>>>,
 
 	/// The structured sink handed to the compiler.
 	Sink:Box<dyn Fn(P<Compiler_Diagnostic>) + Sync>,

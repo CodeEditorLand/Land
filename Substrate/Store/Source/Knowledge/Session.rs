@@ -57,7 +57,9 @@ Family! {
 	Message: "every session names its id, start, end, revision and selection",
 }
 
+#[path = "Session/Ensure.rs"]
 pub mod Ensure;
 
+#[path = "Session/Finish.rs"]
 pub mod Finish;
 

@@ -21,7 +21,7 @@ pub fn Fn<T>(
 
 	Write_Rows:fn(&Path, &[T]) -> Result<usize, String>,
 ) -> Result<usize, String> {
-	let Count = Write_Rows::Fn(Store, Row)?;
+	let Count = Write_Rows(Store, Row)?;
 
 	let Metadata = serde_json::json!({
 		"Derivation":Derivation,

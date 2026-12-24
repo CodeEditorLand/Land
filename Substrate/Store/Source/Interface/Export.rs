@@ -89,8 +89,11 @@ Family! {
 	Message: "every export names its owner, dialect, operation, schema, version, lists and digest",
 }
 
+#[path = "Export/To_Export.rs"]
 pub mod To_Export;
 
+#[path = "Export/From_Export.rs"]
 pub mod From_Export;
 
+#[path = "Export/Digest_For.rs"]
 pub mod Digest_For;

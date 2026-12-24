@@ -29,22 +29,31 @@ pub struct Outcome {
 	pub Changed:usize,
 }
 
+#[path = "Reflow/ImplRow_Sequence.rs"]
 pub mod ImplRow_Sequence;
 
+#[path = "Reflow/ImplRow_Flow.rs"]
 pub mod ImplRow_Flow;
 
+#[path = "Reflow/ImplRow_Shape.rs"]
 pub mod ImplRow_Shape;
 
+#[path = "Reflow/Sequence.rs"]
 pub mod Sequence;
 
+#[path = "Reflow/Flow.rs"]
 pub mod Flow;
 
+#[path = "Reflow/Shape.rs"]
 pub mod Shape;
 
+#[path = "Reflow/Stale_Sequences.rs"]
 pub mod Stale_Sequences;
 
+#[path = "Reflow/Stale_Flows.rs"]
 pub mod Stale_Flows;
 
+#[path = "Reflow/All.rs"]
 pub mod All;
 
 

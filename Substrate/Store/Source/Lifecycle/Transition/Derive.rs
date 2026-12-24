@@ -28,5 +28,6 @@ pub struct Row {
 	pub Guard:String,
 }
 
+#[path = "Derive/Candidates.rs"]
 pub mod Candidates;
 

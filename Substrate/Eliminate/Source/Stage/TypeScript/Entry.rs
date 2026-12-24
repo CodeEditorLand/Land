@@ -11,12 +11,17 @@
 //!
 //! - Nothing at this level: declaration file; each child owns its contract.
 
+#[path = "Entry/LanguageOf.rs"]
 pub(in crate::Stage::TypeScript) mod LanguageOf;
 
+#[path = "Entry/Loop.rs"]
 pub(in crate::Stage::TypeScript) mod Loop;
 
+#[path = "Entry/Parses.rs"]
 pub(in crate::Stage::TypeScript) mod Parses;
 
+#[path = "Entry/Pass.rs"]
 pub(in crate::Stage::TypeScript) mod Pass;
 
+#[path = "Entry/Run.rs"]
 pub(in crate::Stage::TypeScript) mod Run;

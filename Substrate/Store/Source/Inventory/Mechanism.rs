@@ -102,7 +102,9 @@ Family! {
 	Message: "every mechanism names its id, plane, collector, status and evidence",
 }
 
+#[path = "Mechanism/Planes.rs"]
 pub mod Planes;
 
+#[path = "Mechanism/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

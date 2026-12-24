@@ -95,10 +95,13 @@ Family! {
 	Message: "every hook names its id, module, table, phase, event, reducer and order",
 }
 
+#[path = "Hook/Attached.rs"]
 pub mod Attached;
 
+#[path = "Hook/Limit.rs"]
 pub mod Limit;
 
+#[path = "Hook/Dispatch.rs"]
 pub mod Dispatch;
 
 thread_local! {

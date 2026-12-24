@@ -21,10 +21,13 @@ use redb::ReadableDatabase;
 use serde::{Deserialize, Serialize};
 use Tabular::Storage::Table;
 
+#[path = "Claim/Key.rs"]
 pub mod Key;
 
+#[path = "Claim/Read.rs"]
 pub mod Read;
 
+#[path = "Claim/SCHEMA.rs"]
 pub mod SCHEMA;
 
 /// One subscription.

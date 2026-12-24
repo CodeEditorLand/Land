@@ -9,10 +9,13 @@
 //!
 //! - A plain closed enum; `Name`, `Parse` and `All` live in child modules.
 
+#[path = "Reason/All.rs"]
 pub mod All;
 
+#[path = "Reason/Name.rs"]
 pub mod Name;
 
+#[path = "Reason/Parse.rs"]
 pub mod Parse;
 
 /// Why an activation happened (or did not).

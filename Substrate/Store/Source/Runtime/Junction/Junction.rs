@@ -16,7 +16,7 @@ pub struct Struct {
 
 	pub Digest:Option<String>,
 
-	pub State::Enum:State::Enum,
+	pub State:State::Enum,
 
 	pub Why:Option<String>,
 }

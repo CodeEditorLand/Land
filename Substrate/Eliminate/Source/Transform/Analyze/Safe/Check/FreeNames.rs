@@ -6,4 +6,5 @@ pub(in crate::Transform::Analyze::Safe) struct Struct<'a> {
 	pub(in crate::Transform::Analyze::Safe) Names:&'a mut Vec<String>,
 }
 
+#[path = "FreeNames/Visit.rs"]
 mod Visit;

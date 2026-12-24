@@ -129,9 +129,12 @@ Family! {
 	Message: "every flow projection names its id, template, selection, rails, output digest, output kind, status and digest",
 }
 
+#[path = "FlowProjection/Id_Of.rs"]
 pub mod Id_Of;
 
+#[path = "FlowProjection/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "FlowProjection/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

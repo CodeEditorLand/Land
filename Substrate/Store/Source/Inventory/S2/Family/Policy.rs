@@ -81,11 +81,15 @@ Family! {
 	Message: "every S2 policy names its rail, cell, state and digest",
 }
 
+#[path = "Policy/ImplKeyed_Row.rs"]
 pub mod ImplKeyed_Row;
 
+#[path = "Policy/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Policy/State_Of.rs"]
 pub mod State_Of;
 
+#[path = "Policy/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

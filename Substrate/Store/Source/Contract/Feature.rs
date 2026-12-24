@@ -120,7 +120,9 @@ Family! {
 	Message: "every feature names an existing capability, reducer, check and rail",
 }
 
+#[path = "Feature/Type_Aliases.rs"]
 pub mod Type_Aliases;
 
+#[path = "Feature/Derive.rs"]
 pub mod Derive;
 

@@ -9,12 +9,16 @@
 //!
 //! - A plain value; `New`, `Check`, `Text` and `Parse` live in child modules.
 
+#[path = "Guard/Check.rs"]
 pub mod Check;
 
+#[path = "Guard/New.rs"]
 pub mod New;
 
+#[path = "Guard/Parse.rs"]
 pub mod Parse;
 
+#[path = "Guard/Text.rs"]
 pub mod Text;
 
 /// A condition that must allow activation.

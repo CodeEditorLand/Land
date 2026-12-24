@@ -55,7 +55,9 @@ Family! {
 	Message: "every reduction names its reducer, sequence, output digest and touches",
 }
 
+#[path = "Reduction/Latest.rs"]
 pub mod Latest;
 
+#[path = "Reduction/Append.rs"]
 pub mod Append;
 

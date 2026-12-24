@@ -9,8 +9,10 @@
 //!
 //! - The store lives in one process and dies with it.
 
+#[path = "Store/ImplSalsaDatabase.rs"]
 pub mod ImplSalsaDatabase;
 
+#[path = "Store/ImplDB.rs"]
 pub mod ImplDB;
 
 /// The in-process store.

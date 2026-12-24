@@ -11,6 +11,8 @@
 //!
 //! - Pure arithmetic; no external time crate.
 
+#[path = "Calendar/Civil.rs"]
 pub mod Civil;
 
+#[path = "Calendar/Convert.rs"]
 pub mod Convert;

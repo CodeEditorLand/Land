@@ -9,16 +9,22 @@
 //!
 //! - A plain value; its constructors and operations live in child modules.
 
+#[path = "Receipt/Check.rs"]
 pub mod Check;
 
+#[path = "Receipt/Digest.rs"]
 pub mod Digest;
 
+#[path = "Receipt/New.rs"]
 pub mod New;
 
+#[path = "Receipt/Parse.rs"]
 pub mod Parse;
 
+#[path = "Receipt/Passed.rs"]
 pub mod Passed;
 
+#[path = "Receipt/Text.rs"]
 pub mod Text;
 
 /// Authoritative evidence for one invocation.

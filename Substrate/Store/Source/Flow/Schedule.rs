@@ -82,7 +82,9 @@ Family! {
 	Message: "every schedule names its id, time, target, kind and repeat",
 }
 
+#[path = "Schedule/Due.rs"]
 pub mod Due;
 
+#[path = "Schedule/Run_Due.rs"]
 pub mod Run_Due;
 

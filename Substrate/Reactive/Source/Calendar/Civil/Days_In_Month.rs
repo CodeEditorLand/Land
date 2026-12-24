@@ -9,7 +9,7 @@
 //!
 //! - An out-of-range month yields zero.
 
-pub(super) fn Fn(Year:i64, Month:i64) -> i64 {
+pub fn Fn(Year:i64, Month:i64) -> i64 {
 	match Month {
 		1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
 

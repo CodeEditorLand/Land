@@ -25,4 +25,5 @@
 //!   point. Callers name the leaves `Cascade::Run::Fn` and
 //!   `Cascade::Run::Order`.
 
+#[path = "Cascade/Run.rs"]
 pub mod Run;

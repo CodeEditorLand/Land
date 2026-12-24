@@ -60,7 +60,9 @@ Family! {
 	Message: "every index names its table, name, columns and uniqueness",
 }
 
+#[path = "Index/For_Table.rs"]
 pub mod For_Table;
 
+#[path = "Index/Derive.rs"]
 pub mod Derive;
 

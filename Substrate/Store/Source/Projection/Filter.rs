@@ -58,9 +58,12 @@ Family! {
 	Message: "every filter names its id, table and predicate",
 }
 
+#[path = "Filter/For_Table.rs"]
 pub mod For_Table;
 
+#[path = "Filter/Allows.rs"]
 pub mod Allows;
 
+#[path = "Filter/Permits.rs"]
 pub mod Permits;
 

@@ -29,7 +29,9 @@ pub struct Step {
 	pub Hooks:Vec<String>,
 }
 
+#[path = "Stream/Since.rs"]
 pub mod Since;
 
+#[path = "Stream/Cursor.rs"]
 pub mod Cursor;
 

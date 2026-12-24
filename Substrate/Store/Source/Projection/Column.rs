@@ -85,9 +85,12 @@ pub struct Index {
 	pub Unique:bool,
 }
 
+#[path = "Column/Columns.rs"]
 pub mod Columns;
 
+#[path = "Column/Indexes.rs"]
 pub mod Indexes;
 
+#[path = "Column/Derive.rs"]
 pub mod Derive;
 

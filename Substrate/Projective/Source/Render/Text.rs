@@ -12,18 +12,26 @@
 //!
 //! - Pure text helpers; no rendering or I/O.
 
+#[path = "Text/Cell_Text.rs"]
 pub(in crate::Render) mod Cell_Text;
 
+#[path = "Text/Expression_Lines.rs"]
 pub(in crate::Render) mod Expression_Lines;
 
+#[path = "Text/Fill.rs"]
 pub(in crate::Render) mod Fill;
 
+#[path = "Text/Is_Code.rs"]
 pub(in crate::Render) mod Is_Code;
 
+#[path = "Text/Key_Lines.rs"]
 pub(in crate::Render) mod Key_Lines;
 
+#[path = "Text/Plain.rs"]
 pub(in crate::Render) mod Plain;
 
+#[path = "Text/Value_Of.rs"]
 pub(in crate::Render) mod Value_Of;
 
+#[path = "Text/When_Lines.rs"]
 pub(in crate::Render) mod When_Lines;

@@ -76,7 +76,9 @@ Family! {
 	Message: "every S2 sequence names its id, path, steps, region and digest",
 }
 
+#[path = "Sequence/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Sequence/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

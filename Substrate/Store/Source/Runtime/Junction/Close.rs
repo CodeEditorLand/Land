@@ -13,7 +13,7 @@ pub fn Fn(
 
 	Producer:&dyn Producer::Trait,
 ) -> Result<Junction::Struct, String> {
-	let First = Fn(Store, Need)?;
+	let First = super::Fn(Store, Need)?;
 
 	if First.State == State::Enum::Closed {
 		return Ok(First);
@@ -21,7 +21,7 @@ pub fn Fn(
 
 	Producer.Produce(*Need, Store)?;
 
-	let Second = Fn(Store, Need)?;
+	let Second = super::Fn(Store, Need)?;
 
 	if Second.State == State::Enum::Closed {
 		return Ok(Second);

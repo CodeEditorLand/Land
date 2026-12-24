@@ -4,7 +4,7 @@ use super::*;
 
 /// One diagnostic produced by a check.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-pub struct Diagnostic {
+pub struct Struct {
 	pub Check:String,
 
 	pub Subject:String,

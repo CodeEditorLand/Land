@@ -18,7 +18,9 @@ use std::path::Path;
 
 use crate::Inventory::S2;
 
+#[path = "Gate/Check.rs"]
 pub mod Check;
 
+#[path = "Gate/Run.rs"]
 pub mod Run;
 

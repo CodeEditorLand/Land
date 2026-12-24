@@ -27,15 +27,21 @@ pub struct Type {
 	pub Hooks:Vec<String>,
 }
 
+#[path = "Fanout/Plan.rs"]
 pub mod Plan;
 
+#[path = "Fanout/Last.rs"]
 pub mod Last;
 
+#[path = "Fanout/Changes_Of.rs"]
 pub mod Changes_Of;
 
+#[path = "Fanout/Table_Of.rs"]
 pub mod Table_Of;
 
+#[path = "Fanout/Last_Written.rs"]
 pub mod Last_Written;
 
+#[path = "Fanout/Change.rs"]
 pub mod Change;
 

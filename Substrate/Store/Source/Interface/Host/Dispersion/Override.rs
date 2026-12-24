@@ -162,7 +162,9 @@ Family! {
 	Message: "every host override names its id, contract, port, host, provider, precedence, guard and digest",
 }
 
+#[path = "Override/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Override/Resolve.rs"]
 pub mod Resolve;
 

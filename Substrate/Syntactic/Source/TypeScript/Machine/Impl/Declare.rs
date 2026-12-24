@@ -111,8 +111,8 @@ impl super::super::super::Struct {
 
 			return Ok(Model::Declare::Patch::Struct {
 				Name:ID.to_string(),
-				Value:Model::Value::Raw(String::new()),
-				Kind:Model::Kind::Declare,
+				Value:Model::Value::Enum::Raw(String::new()),
+				Kind:Model::Declare::Kind::Enum::Declare,
 				Export:false,
 				Doc:None,
 				Type:Some(Type),

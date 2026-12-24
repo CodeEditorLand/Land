@@ -7,7 +7,7 @@ use super::*;
 pub fn Fn(
 	Database:&dyn super::super::Database::Trait::Trait,
 
-	Input:super::Table::Struct,
+	Input:super::super::Table::Struct,
 
 	Element:String,
 

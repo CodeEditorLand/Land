@@ -5,7 +5,7 @@ use crate::Declare::Block::Body::Enum as Body;
 use crate::Declare::Block::Declaration::Struct as Declaration;
 use crate::Lexeme::Piece::Enum as Piece;
 
-impl super::Struct {
+impl<'a> super::Struct<'a> {
 	pub(in crate::Declare::Folder) fn Resolve(
 		&self,
 

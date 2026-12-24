@@ -5,4 +5,14 @@ use super::Enum as Port_Kind;
 impl Port_Kind {
 	/// Every kind.
 	pub fn All() -> [Self; 7] {
+		[
+			Port_Kind::Fact,
+			Port_Kind::Token,
+			Port_Kind::Env,
+			Port_Kind::Path,
+			Port_Kind::Attribute,
+			Port_Kind::Error,
+			Port_Kind::Telemetry,
+		]
+	}
 }

@@ -110,9 +110,12 @@ Family! {
 	Message: "every host substitution names its id, contract, from, to, state, verification and digest",
 }
 
+#[path = "Substitution/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Substitution/Current.rs"]
 pub mod Current;
 
+#[path = "Substitution/Swap.rs"]
 pub mod Swap;
 

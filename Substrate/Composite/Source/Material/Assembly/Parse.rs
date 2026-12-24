@@ -6,8 +6,8 @@ use crate::Vocabulary::Predicate::Match::Prefix::Struct as Prefix;
 impl Assembly {
 	/// Parse an assembly from its single-line text form.
 	pub fn Parse(Text:&str) -> Option<Self> {
-		let List = |Part:&str, Prefix:&str| -> Option<Vec<String>> {
-			let Rest = Part.strip_prefix(Prefix)?;
+		let List = |Part:&str, Marker:&str| -> Option<Vec<String>> {
+			let Rest = Part.strip_prefix(Marker)?;
 
 			if Rest.is_empty() {
 				return Some(Vec::new());

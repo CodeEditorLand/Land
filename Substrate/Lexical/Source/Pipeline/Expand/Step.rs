@@ -6,9 +6,9 @@ use crate::Lexeme::Piece::Enum as Piece;
 
 /// One parsed pipe step.
 pub(in crate::Pipeline::Expand) struct Struct {
-	Name:String,
+	pub(in crate::Pipeline::Expand) Name:String,
 
-	Span:Span,
+	pub(in crate::Pipeline::Expand) Span:Span,
 
-	Argument:Vec<Vec<Piece>>,
+	pub(in crate::Pipeline::Expand) Argument:Vec<Vec<Piece>>,
 }

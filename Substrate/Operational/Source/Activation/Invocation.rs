@@ -9,16 +9,22 @@
 //!
 //! - A plain value; its constructors and operations live in child modules.
 
+#[path = "Invocation/Check.rs"]
 pub mod Check;
 
+#[path = "Invocation/Digest.rs"]
 pub mod Digest;
 
+#[path = "Invocation/New.rs"]
 pub mod New;
 
+#[path = "Invocation/Next.rs"]
 pub mod Next;
 
+#[path = "Invocation/Parse.rs"]
 pub mod Parse;
 
+#[path = "Invocation/Text.rs"]
 pub mod Text;
 
 /// One invocation attempt of an activation.

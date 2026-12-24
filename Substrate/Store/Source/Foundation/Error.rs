@@ -71,7 +71,9 @@ Family! {
 	Message: "every error contract has id, boundary, kind, code, when, recovery and gate",
 }
 
+#[path = "Error/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 
+#[path = "Error/Row.rs"]
 pub mod Row;
 

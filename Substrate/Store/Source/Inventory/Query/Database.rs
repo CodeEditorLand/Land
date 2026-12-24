@@ -13,6 +13,8 @@
 //! - One store, one trait; a query cannot be written against a variant only
 //!   some callers build.
 
+#[path = "Database/Trait.rs"]
 pub mod Trait;
 
+#[path = "Database/Store.rs"]
 pub mod Store;

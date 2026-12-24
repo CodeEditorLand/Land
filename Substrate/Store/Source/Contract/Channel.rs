@@ -85,7 +85,9 @@ Family! {
 	Message: "every channel names its id, target, service, module, side and derivation",
 }
 
+#[path = "Channel/Write_With.rs"]
 pub mod Write_With;
 
+#[path = "Channel/Reach.rs"]
 pub mod Reach;
 

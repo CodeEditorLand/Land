@@ -101,9 +101,12 @@ Family! {
 	Message: "every host contract names its id, operations, version and digest",
 }
 
+#[path = "Contract/Digest_For.rs"]
 pub mod Digest_For;
 
+#[path = "Contract/Ports.rs"]
 pub mod Ports;
 
+#[path = "Contract/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 

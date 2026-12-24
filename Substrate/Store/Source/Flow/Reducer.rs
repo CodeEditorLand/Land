@@ -15,6 +15,7 @@
 
 use std::{path::Path, sync::OnceLock};
 
+#[path = "Reducer/Run.rs"]
 pub mod Run;
 
 Family! {
@@ -81,24 +82,34 @@ thread_local! {
 	};
 }
 
+#[path = "Reducer/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 
+#[path = "Reducer/With_Lifecycle.rs"]
 pub mod With_Lifecycle;
 
+#[path = "Reducer/Run_In_Context.rs"]
 pub mod Run_In_Context;
 
+#[path = "Reducer/Run_Lifecycle.rs"]
 pub mod Run_Lifecycle;
 
+#[path = "Reducer/Run_Lifecycle_With.rs"]
 pub mod Run_Lifecycle_With;
 
+#[path = "Reducer/Active.rs"]
 pub mod Active;
 
+#[path = "Reducer/External.rs"]
 pub mod External;
 
+#[path = "Reducer/Registered.rs"]
 pub mod Registered;
 
+#[path = "Reducer/Register.rs"]
 pub mod Register;
 
+#[path = "Reducer/External_For.rs"]
 pub mod External_For;
 
 /// Dispatch one reducer by id: the single entry point for the Console and any

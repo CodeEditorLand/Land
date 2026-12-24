@@ -10,6 +10,6 @@
 
 use Evidential::Record::Word::Enum::Enum as Word;
 
-impl super::super::Trait for super::Struct {
+impl super::super::Trait::Trait for super::Struct {
 	fn Record(&mut self, _Word:Word, _Fields:&[&str]) {}
 }

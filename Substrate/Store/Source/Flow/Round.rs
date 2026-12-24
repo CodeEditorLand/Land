@@ -23,6 +23,7 @@
 //! - Schema index: declares the child `Advance`; callers name the leaf
 //!   `Round::Advance::Fn`.
 
+#[path = "Round/Advance.rs"]
 pub mod Advance;
 
 Family! {

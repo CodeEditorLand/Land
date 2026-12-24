@@ -12,7 +12,9 @@
 //!   the queries, the reflow and the closure gate.
 //! - No S2 crate needed: pure u64 address algebra.
 
+#[path = "S2/Family.rs"]
 pub mod Family;
 
+#[path = "S2/Address.rs"]
 pub mod Address;
 

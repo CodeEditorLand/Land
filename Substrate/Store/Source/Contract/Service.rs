@@ -113,5 +113,6 @@ Family! {
 	Message: "every service names its id, symbol, module, side, resolution and derivation",
 }
 
+#[path = "Service/Write_With.rs"]
 pub mod Write_With;
 

@@ -5,4 +5,5 @@ pub(in crate::Stage::TypeScript) struct Struct {
 	pub(in crate::Stage::TypeScript) Nodes:usize,
 }
 
+#[path = "Counter/Visit.rs"]
 mod Visit;

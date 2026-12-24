@@ -57,9 +57,12 @@ Family! {
 	Message: "every consumer names its service, symbol, module and context",
 }
 
+#[path = "Consumer/Context_Of.rs"]
 pub mod Context_Of;
 
+#[path = "Consumer/Derive.rs"]
 pub mod Derive;
 
+#[path = "Consumer/Write_With.rs"]
 pub mod Write_With;
 

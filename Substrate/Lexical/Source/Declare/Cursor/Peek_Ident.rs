@@ -3,7 +3,7 @@
 use crate::Lexeme::Piece::Token::Kind::Enum as Kind;
 use crate::Lexeme::Piece::Enum as Piece;
 
-impl super::Struct {
+impl<'a> super::Struct<'a> {
 	/// The next piece when it is an identifier, with its spelling.
 	pub fn Peek_Ident(&mut self) -> Option<&'a str> {
 		match self.Peek()? {

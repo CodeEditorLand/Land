@@ -17,10 +17,14 @@
 //! - redb is the durable state; the input is rebuilt from it.
 //! - No process-external query cache.
 
+#[path = "Query/Artefact.rs"]
 pub mod Artefact;
 
+#[path = "Query/Cfg.rs"]
 pub mod Cfg;
 
+#[path = "Query/Database.rs"]
 pub mod Database;
 
+#[path = "Query/Table.rs"]
 pub mod Table;

@@ -22,10 +22,13 @@
 //!   callers name the leaves `Rule::Apply::Fn`, `Rule::Digest::Fn` and
 //!   `Rule::Validate::Fn`.
 
+#[path = "Rule/Apply.rs"]
 pub mod Apply;
 
+#[path = "Rule/Digest.rs"]
 pub mod Digest;
 
+#[path = "Rule/Validate.rs"]
 pub mod Validate;
 
 Family! {

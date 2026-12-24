@@ -43,13 +43,13 @@ pub(in crate::TypeScript::Machine) fn Fn(Module:&Model::Module::Struct) -> Resul
 
 	for Each in &Module.Sections {
 		match Each {
-			Model::Module::Struct::Section::Enum::Text(Value) => {
+			Model::Module::Section::Enum::Text(Value) => {
 				Text.push_str(Value);
 
 				Previous = false;
 			},
 
-			Model::Module::Struct::Section::Enum::Declaration(Declaration) => {
+			Model::Module::Section::Enum::Declaration(Declaration) => {
 				if Previous {
 					Text.push_str("\n\n");
 				}
@@ -59,7 +59,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Module:&Model::Module::Struct) -> Resul
 				Previous = true;
 			},
 
-			Model::Module::Struct::Section::Enum::Type(Declaration) => {
+			Model::Module::Section::Enum::Type(Declaration) => {
 				if Previous {
 					Text.push_str("\n\n");
 				}
@@ -89,7 +89,7 @@ pub(in crate::TypeScript::Machine) fn Fn(Module:&Model::Module::Struct) -> Resul
 				Previous = true;
 			},
 
-			Model::Module::Struct::Section::Enum::Import(Import) => {
+			Model::Module::Section::Enum::Import(Import) => {
 				if Previous {
 					Text.push_str("\n\n");
 				}

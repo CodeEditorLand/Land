@@ -8,6 +8,8 @@
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Struct(&'static str);
 
+#[path = "Reason/New.rs"]
 pub mod New;
 
+#[path = "Reason/As_Str.rs"]
 pub mod As_Str;

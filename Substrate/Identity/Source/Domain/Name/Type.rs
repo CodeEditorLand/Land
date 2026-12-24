@@ -16,4 +16,4 @@ pub mod Text;
 
 /// The domain string one question is separated by.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
-pub struct Type(String);
+pub struct Type(pub(super) String);

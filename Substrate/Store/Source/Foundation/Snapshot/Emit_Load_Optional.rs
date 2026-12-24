@@ -23,15 +23,15 @@ pub fn Fn(Store:&Path) -> Result<Option<Emit::Struct>, String> {
 
 	let Read = S!(Try(Inner.begin_read()))?;
 
-	let Rails = Table_Rows::<crate::Flow::Rail::Type>(&Read, Table::Structure::Flow::Rail::Const, "rail")?;
+	let Rails = Table_Rows::Fn::<crate::Flow::Rail::Type>(&Read, Table::Structure::Flow::Rail::Const, "rail")?;
 
-	let Subscriptions = Table_Rows::<crate::Projection::Subscription::Type>(
+	let Subscriptions = Table_Rows::Fn::<crate::Projection::Subscription::Type>(
 		&Read,
 		Table::Structure::Flow::Subscription::Const,
 		"subscription",
 	)?;
 
-	let Some(Active) = Table_Rows::<crate::Contract::Selection::Type>(
+	let Some(Active) = Table_Rows::Fn::<crate::Contract::Selection::Type>(
 		&Read,
 		Table::Structure::Flow::Selection::Const,
 		"selection",
@@ -41,20 +41,20 @@ pub fn Fn(Store:&Path) -> Result<Option<Emit::Struct>, String> {
 		return Ok(None);
 	};
 
-	let Capabilities = Table_Rows::<crate::Contract::Capability::Type>(
+	let Capabilities = Table_Rows::Fn::<crate::Contract::Capability::Type>(
 		&Read,
 		Table::Contract::Capability::Capability::Const,
 		"capability",
 	)?;
 
-	let Compositions = Table_Rows::<crate::Contract::Composition::Type>(
+	let Compositions = Table_Rows::Fn::<crate::Contract::Composition::Type>(
 		&Read,
 		Table::Contract::Fact::Composition::Const,
 		"composition",
 	)?;
 
 	let Routes =
-		Table_Rows::<crate::Contract::Route::Type>(&Read, Table::Structure::Record::Route::Const, "route")?;
+		Table_Rows::Fn::<crate::Contract::Route::Type>(&Read, Table::Structure::Record::Route::Const, "route")?;
 
 	Ok(Some(Emit::Struct {
 		Active,

@@ -69,15 +69,21 @@ pub struct Update {
 	pub Listeners:Vec<String>,
 }
 
+#[path = "Listener/For_Table.rs"]
 pub mod For_Table;
 
+#[path = "Listener/Rows.rs"]
 pub mod Rows;
 
+#[path = "Listener/Deltas.rs"]
 pub mod Deltas;
 
+#[path = "Listener/Derive.rs"]
 pub mod Derive;
 
+#[path = "Listener/Batch.rs"]
 pub mod Batch;
 
+#[path = "Listener/Delta.rs"]
 pub mod Delta;
 

@@ -26,8 +26,10 @@
 //! Both categories are public and re-exported at this root, so every original
 //! path (`Query::<Child>`) remains valid.
 
+#[path = "Query/Rows.rs"]
 pub mod Rows;
 
+#[path = "Query/Filters.rs"]
 pub mod Filters;
 
 pub use Rows::*;

@@ -24,6 +24,7 @@
 
 use std::path::Path;
 
+#[path = "Run/Order.rs"]
 pub mod Order;
 
 /// Run the cascade until a pass appends nothing; returns the steps that

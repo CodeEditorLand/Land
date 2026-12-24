@@ -30,8 +30,10 @@ pub struct Member {
 	pub Signature:String,
 }
 
+#[path = "Schema/Write_With.rs"]
 pub mod Write_With;
 
+#[path = "Schema/Hole.rs"]
 pub mod Hole;
 
 Family! {

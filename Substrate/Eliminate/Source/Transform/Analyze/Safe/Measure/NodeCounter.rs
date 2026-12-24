@@ -5,4 +5,5 @@ pub(in crate::Transform::Analyze::Safe) struct Struct {
 	pub(in crate::Transform::Analyze::Safe) Count:usize,
 }
 
+#[path = "NodeCounter/Visit.rs"]
 mod Visit;

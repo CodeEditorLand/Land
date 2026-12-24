@@ -16,7 +16,7 @@ impl super::Struct {
 				.iter()
 				.map(|Each| {
 					Atom {
-						Template:Piece::Neutralize(&Each.Template),
+						Template:Piece::Text::Neutralize::Fn(&Each.Template),
 						..Each.clone()
 					}
 				})
@@ -31,7 +31,7 @@ impl super::Struct {
 				.iter()
 				.map(|Each| {
 					Shape {
-						Template:Piece::Neutralize(&Each.Template),
+						Template:Piece::Text::Neutralize::Fn(&Each.Template),
 						..Each.clone()
 					}
 				})

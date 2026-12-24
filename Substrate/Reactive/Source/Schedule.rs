@@ -15,8 +15,11 @@
 //!
 //! - Pure string/time arithmetic; no store reads or row types.
 
+#[path = "Calendar.rs"]
 pub mod Calendar;
 
+#[path = "Due.rs"]
 pub mod Due;
 
+#[path = "Interval.rs"]
 pub mod Interval;

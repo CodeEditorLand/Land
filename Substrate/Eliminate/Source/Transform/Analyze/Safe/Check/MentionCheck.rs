@@ -9,4 +9,5 @@ pub(in crate::Transform::Analyze::Safe) struct Struct<'a> {
 	pub(in crate::Transform::Analyze::Safe) Used:bool,
 }
 
+#[path = "MentionCheck/Visit.rs"]
 mod Visit;

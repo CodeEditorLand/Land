@@ -2,7 +2,7 @@
 
 use crate::Lexeme::Piece::Enum as Piece;
 
-impl super::Struct {
+impl<'a> super::Struct<'a> {
 	/// The next non-trivia piece.
 	pub fn Peek(&mut self) -> Option<&'a Piece> {
 		self.Skip();

@@ -13,10 +13,7 @@ pub(super) fn Fn(Tokens:&TokenStream, Target:&str) -> usize {
 			},
 
 			TokenTree::Group(Group) => {
-				Count += super::CountIdentifierInFormatLiteral::Fn(
-					&Group.stream(),
-					Target,
-				);
+				Count += Fn(&Group.stream(), Target);
 			},
 
 			TokenTree::Literal(Literal) => {

@@ -12,4 +12,5 @@ pub(in crate::Stage::TypeScript) struct Struct {
 	pub(in crate::Stage::TypeScript) Names:Vec<(String, Span)>,
 }
 
+#[path = "Scan/Visit.rs"]
 mod Visit;

@@ -56,9 +56,12 @@ Family! {
 	Message: "every selection has an id and a composition",
 }
 
+#[path = "Selection/Defaults_Decl.rs"]
 pub mod Defaults_Decl;
 
+#[path = "Selection/Active.rs"]
 pub mod Active;
 
+#[path = "Selection/Derive.rs"]
 pub mod Derive;
 

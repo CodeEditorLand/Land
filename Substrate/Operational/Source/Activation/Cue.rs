@@ -8,12 +8,16 @@
 //!
 //! - A plain value; `New`, `Check`, `Text` and `Parse` live in child modules.
 
+#[path = "Cue/Check.rs"]
 pub mod Check;
 
+#[path = "Cue/New.rs"]
 pub mod New;
 
+#[path = "Cue/Parse.rs"]
 pub mod Parse;
 
+#[path = "Cue/Text.rs"]
 pub mod Text;
 
 /// A request to activate a cell.

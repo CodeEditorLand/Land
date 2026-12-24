@@ -16,8 +16,10 @@
 //!
 //! - Declaration file only; each child owns its contract and its rows.
 
+#[path = "Derive/Graph.rs"]
 pub mod Graph;
 
+#[path = "Derive/View.rs"]
 pub mod View;
 
 pub use Graph::*;
