@@ -20,8 +20,15 @@
 //! Because: two builds of one revision and one lockfile can still differ in
 //! target, optimisation or panic strategy, so those parameters belong in the
 //! identity.
+//!
+//! Schema index: this file holds `Configuration::Struct` and declares its
+//! children.
 
 pub mod Digest;
+
+pub mod ImplCanonicalValue;
+
+pub mod ImplSealed;
 
 pub mod Read;
 
@@ -58,7 +65,3 @@ pub struct Struct {
 	/// The inputs this capture could not observe, named rather than omitted.
 	pub Unresolved:Vec<String>,
 }
-
-impl super::Canonical::sealed::Sealed for Struct {}
-
-impl super::Canonical::Value for Struct {}

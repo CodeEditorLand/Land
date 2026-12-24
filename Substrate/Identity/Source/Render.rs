@@ -20,7 +20,7 @@
 //!   hyphens and is never split on them.
 //! - No projection invents a date or a local path.
 //!
-//! Implementation detail: `Width` and `Short` are used by `Fn` alone.
+//! Implementation detail: `Width` and `Short::Fn` are used by `Fn` alone.
 //!
 //! Cohesive mechanism: `Fn` and its `Address` and `Projection` children define
 //! the one projection surface.
@@ -29,8 +29,9 @@ pub mod Address;
 
 pub mod Projection;
 
-/// How many hexadecimal characters a projection shows of the build key.
-const Width:usize = 12;
+mod Short;
+
+mod Width;
 
 /// Render one projection of one identity.
 ///
@@ -43,7 +44,7 @@ pub fn Fn(
 
 	Build:&super::Digest::Type,
 ) -> String {
-	let Key = Short(Build);
+	let Key = Short::Fn(Build);
 
 	match Projection {
 		Projection::Enum::Minimal => format!("{}/{Key}", Identity.Product),
@@ -55,7 +56,10 @@ pub fn Fn(
 		Projection::Enum::JSON => {
 			format!(
 				"{{\"Identity\":{},\"Build\":\"{}\"}}",
-				super::Canonical::Fn(super::Profile::Enum::Declared, Identity),
+				super::Canonical::Fn::Fn(
+					super::Profile::Enum::Declared,
+					Identity
+				),
 				Build.Text()
 			)
 		},
@@ -85,16 +89,5 @@ pub fn Fn(
 				Each.ArtifactRole
 			)
 		},
-	}
-}
-
-/// The display width of a build key, or the key itself when it is shorter.
-fn Short(Build:&super::Digest::Type) -> &str {
-	let Text = Build.Text();
-
-	match Text.len() > Width {
-		true => &Text[..Width],
-
-		false => Text,
 	}
 }

@@ -2,15 +2,15 @@
 //!
 //! ## Contract
 //!
-//! - `Fn<Each: Canonical::Value + ?Sized>(Profile, &Domain::Name::Type, &Each)
-//!   -> Digest::Type`: seals the canonical bytes of one typed value under a
-//!   typed domain namespace.
-//! - `Bytes(Profile, &[u8], &str) -> Digest::Type`: computes SHA-256 over the
-//!   domain, the profile separator and the canonical bytes.
+//! - `Fn<Each: Canonical::Value + ?Sized>(Profile,
+//!   &Domain::Name::Type::Type, &Each) -> Digest::Type`: seals the canonical
+//!   bytes of one typed value under a typed domain namespace.
+//! - `Bytes::Fn(Profile, &[u8], &str) -> Digest::Type`: computes SHA-256 over
+//!   the domain, the profile separator and the canonical bytes.
 //! - `MUST` put exactly one separator byte between the domain and the canonical
 //!   bytes.
 //! - `MUST NOT` return a shortened digest or hash a digest of a digest.
-//! - Refuses an untyped domain (mechanism: `Domain::Name::Type`).
+//! - Refuses an untyped domain (mechanism: `Domain::Name::Type::Type`).
 //!
 //! ## Limits
 //!
@@ -18,8 +18,12 @@
 //!   the namespace from `Domain::Name`.
 //! - Does not choose the profile; the caller supplies it.
 //!
-//! Implementation detail: `Bytes` is used by `Fn` and `Profile::Contract`
+//! Implementation detail: `Bytes::Fn` is used by `Fn` and `Profile::Contract`
 //! alone.
+//!
+//! Schema index: this file holds `Seal::Fn` and declares `Bytes`.
+
+pub(crate) mod Bytes;
 
 use super::{Canonical, Digest, Domain, Profile};
 
@@ -27,28 +31,13 @@ use super::{Canonical, Digest, Domain, Profile};
 pub fn Fn<Each:Canonical::Value + ?Sized>(
 	Profile:Profile::Enum,
 
-	Domain:&Domain::Name::Type,
+	Domain:&Domain::Name::Type::Type,
 
 	Value:&Each,
 ) -> Digest::Type {
-	Bytes(Profile, Domain.Text().as_bytes(), &Canonical::Fn(Profile, Value))
-}
-
-/// The domain-separated digest of a recorded foreign domain and canonical text.
-pub(crate) fn Bytes(
-	Profile:Profile::Enum,
-
-	Domain:&[u8],
-
-	Canonical:&str,
-) -> Digest::Type {
-	let mut Preimage = Vec::with_capacity(Domain.len() + 1 + Canonical.len());
-
-	Preimage.extend_from_slice(Domain);
-
-	Preimage.push(Profile.Separator());
-
-	Preimage.extend_from_slice(Canonical.as_bytes());
-
-	Digest::Type::Fn(&Preimage)
+	Bytes::Fn(
+		Profile,
+		Domain.Text().as_bytes(),
+		&Canonical::Fn::Fn(Profile, Value),
+	)
 }

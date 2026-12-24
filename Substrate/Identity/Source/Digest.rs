@@ -4,8 +4,8 @@
 //!
 //! - `Type`: a SHA-256 digest spelled as exactly 64 lowercase hexadecimal
 //!   characters.
-//! - `Type::Fn(&[u8]) -> Type`: hash the bytes with SHA-256 and encode them
-//!   through `Hex::Fn`.
+//! - `Type::Fn(&[u8]) -> Type`: hash the bytes through the shared
+//!   `Hosted::Digest::Bytes::Fn` (SHA-256, lowercase hexadecimal).
 //! - `Type::Parse(&str) -> Option<Type>`: accept exactly 64 lowercase
 //!   hexadecimal characters, otherwise `None`.
 //! - `Type::Text(&self) -> &str`: the 64 characters.
@@ -24,72 +24,23 @@
 //! digest belongs, moving the check from every reader to one constructor.
 //!
 //! Implementation detail: `Width` is used by `Parse` alone.
+//!
+//! Schema index: this file holds `Digest::Type` and declares its children.
 
-use serde::{Deserialize, Deserializer, Serialize, Serializer};
-use sha2::Digest as _;
+pub mod Fn;
 
-/// The number of lowercase hexadecimal characters a SHA-256 digest has.
-const Width:usize = 64;
+pub mod ImplDeserialize;
+
+pub mod ImplDisplay;
+
+pub mod ImplSerialize;
+
+pub mod Parse;
+
+pub mod Text;
+
+mod Width;
 
 /// A SHA-256 digest, spelled the one way this context spells one.
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Type(String);
-
-impl Type {
-	/// The digest of these bytes: SHA-256, lowercase hexadecimal.
-	pub fn Fn(Bytes:&[u8]) -> Type {
-		Type(super::Hex::Fn(sha2::Sha256::digest(Bytes).as_slice()))
-	}
-
-	/// The digest this text states, or none when it is not one.
-	pub fn Parse(Text:&str) -> Option<Type> {
-		let Bytes = Text.as_bytes();
-
-		match Bytes.len() == Width
-			&& Bytes
-				.iter()
-				.all(|Each| matches!(Each, b'0'..=b'9' | b'a'..=b'f'))
-		{
-			true => Some(Type(Text.to_string())),
-
-			false => None,
-		}
-	}
-
-	/// The 64 lowercase hexadecimal characters.
-	pub fn Text(&self) -> &str { &self.0 }
-}
-
-impl std::fmt::Display for Type {
-	fn fmt(&self, Formatter:&mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		Formatter.write_str(&self.0)
-	}
-}
-
-impl Serialize for Type {
-	fn serialize<Each:Serializer>(
-		&self,
-
-		Serializer:Each,
-	) -> Result<Each::Ok, Each::Error> {
-		Serializer.serialize_str(&self.0)
-	}
-}
-
-impl<'De> Deserialize<'De> for Type {
-	fn deserialize<Each:Deserializer<'De>>(
-		Deserializer:Each,
-	) -> Result<Type, Each::Error> {
-		let Text = String::deserialize(Deserializer)?;
-
-		match Type::Parse(&Text) {
-			Some(Each) => Ok(Each),
-
-			None => {
-				Err(serde::de::Error::custom(format!(
-					"{Text:?} is not 64 lowercase hexadecimal characters"
-				)))
-			},
-		}
-	}
-}

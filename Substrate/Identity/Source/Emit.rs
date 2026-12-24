@@ -6,9 +6,9 @@
 //!   inventory, capture the identity, merge the inventory's watch/rerun
 //!   directives, and set `LAND_BUILD_IDENTITY` and `LAND_BUILD_IDENTITY_JSON`
 //!   on `Directives`, warning the fingerprint.
-//! - `Standard() -> Result<(), String>`: the whole default build-script body:
-//!   new `Build`, `Package_Boilerplate`, `Fn(Directives, current_dir)`, and
-//!   `Emit`.
+//! - `Standard::Fn() -> Result<(), String>`: the whole default build-script
+//!   body: new `Build`, `Environment::Manifest::Package_Boilerplate::Fn`,
+//!   `Emit::Fn(Directives, current_dir)`, and `Emit`.
 //! - `MUST` derive the identity through `Inventory`, `Capture`, `Fingerprint`
 //!   and `Render`; the caller supplies only the package directory.
 //! - Refuses an unreadable inventory, a capture failure, or an unparseable
@@ -19,14 +19,16 @@
 //! - Does not emit the directives; the caller calls `Directives.Emit()`.
 //! - Does not check `Cargo.toml`'s package version; the caller owns that.
 
+pub mod Standard;
+
 use std::path::Path;
 
-use Compositional::Build::Build;
+use Compositional::Build::Build::Struct as Build;
 
 /// Capture `Package`'s identity and set the identity directives on
 /// `Directives`.
 pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
-	let Inventory = super::Inventory::Fn(Package).map_err(|Each| {
+	let Inventory = super::Inventory::Read::Fn(Package).map_err(|Each| {
 		format!("the build inventory cannot be read: {Each:?}")
 	})?;
 
@@ -59,28 +61,6 @@ pub fn Fn(Directives:&mut Build, Package:&Path) -> Result<(), String> {
 	Directives.Set("LAND_BUILD_IDENTITY_JSON", &JSON);
 
 	Directives.Warn(&format!("build identity {Build}"));
-
-	Ok(())
-}
-
-/// The default build-script body: emit the package version and the identity
-/// directives for the current package.
-///
-/// # Errors
-///
-/// Returns `Err` when the manifest cannot be read or the identity cannot be
-/// captured.
-pub fn Standard() -> Result<(), String> {
-	let mut Directives = Build::New();
-
-	Compositional::Environment::Package_Boilerplate(&mut Directives)?;
-
-	Fn(
-		&mut Directives,
-		&std::env::current_dir().map_err(|Each| Each.to_string())?,
-	)?;
-
-	Directives.Emit()?;
 
 	Ok(())
 }

@@ -51,7 +51,7 @@ pub fn Fn<Lookup:Fn(&str) -> Option<String>>(
 
 	let Lock = Inventory.Lock.clone();
 
-	let (Revision, Snapshot) = match super::Snapshot::Fn(Inventory) {
+	let (Revision, Snapshot) = match super::Snapshot::Read::Fn(Inventory) {
 		Ok(Each) => {
 			(
 				super::Coverage::Enum::Complete(super::Snapshot::Digest::Fn(
