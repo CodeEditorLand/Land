@@ -1,0 +1,35 @@
+//! # LibraryStore::Test::Context::lifecycle_phases_have_sender_and_connection_rules: lifecycle phases have sender and connection rules
+//!
+//! ## Contract
+//!
+//! - `Fn` pins the `lifecycle_phases_have_sender_and_connection_rules` case as authored.
+
+use std::path::PathBuf;
+use Operational::Context;
+use LibraryStore::Flow::Reducer;
+use crate::Support::Shared::Scratch::Fn as Scratch;
+
+#[test]
+fn Fn() {
+	let Init = Context::For_Lifecycle("Init", "store-owner", "conn-1");
+
+	assert_eq!(Init.Sender, "store-owner");
+
+	assert!(Init.Connection.is_empty());
+
+	assert_eq!(Init.Database, "store-owner");
+
+	let Connected =
+		Context::For_Lifecycle("Connected", "store-owner", "conn-9");
+
+	assert_eq!(Connected.Sender, "store-owner");
+
+	assert_eq!(Connected.Connection, "conn-9");
+
+	let Scheduled =
+		Context::For_Lifecycle("Scheduled", "store-owner", "conn-9");
+
+	assert_eq!(Scheduled.Sender, "store-owner");
+
+	assert!(Scheduled.Connection.is_empty());
+}
