@@ -1,0 +1,50 @@
+//! # Composite::Structure::Proposal::Proposal::Text: Proposal::Text
+
+use super::Struct as Proposal;
+use crate::Vocabulary::Dialect::Dialect::Struct as Dialect;
+use crate::Vocabulary::Export::Export::Struct as Export;
+use crate::Structure::Atlas::Node::Struct as Node;
+
+impl Proposal {
+	/// The proposal's canonical text.
+	pub fn Text(&self) -> String {
+		let mut Lines:Vec<String> =
+			vec![format!("Proposal|{}|{}|{}", self.ID, self.Owner, self.Title)];
+
+		Lines.push(format!("Intent|{}", self.Intent));
+
+		let mut Dialects:Vec<&Dialect> = self.Dialects.iter().collect();
+
+		Dialects.sort_by(|Left, Right| Left.Name.cmp(&Right.Name));
+
+		for Each in Dialects {
+			Lines.push(format!("Dialect|{}", Each.Text()));
+		}
+
+		let mut Exports:Vec<&Export> = self.Exports.iter().collect();
+
+		Exports.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
+
+		for Each in Exports {
+			Lines.push(format!("Export|{}", Each.Text()));
+		}
+
+		let mut Nodes:Vec<&Node> = self.Nodes.iter().collect();
+
+		Nodes.sort_by(|Left, Right| Left.ID.cmp(&Right.ID));
+
+		for Each in Nodes {
+			Lines.push(format!("Node|{}", Each.Text()));
+		}
+
+		let mut Constraints:Vec<&String> = self.Constraints.iter().collect();
+
+		Constraints.sort();
+
+		for Each in Constraints {
+			Lines.push(format!("Constraint|{Each}"));
+		}
+
+		Lines.join("\n")
+	}
+}
