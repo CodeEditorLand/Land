@@ -19,24 +19,21 @@
 //! table, a small accessor) composes the same nodes, so the generated shape
 //! and indentation stay identical across Elements.
 //!
-//! Schema index: `Rust` declares its child modules.
+//! ## Categories
+//!
+//! - `Nodes` groups `Indent`, `Block`, `ConstTable`, `Struct`, `Field`, `Value`
+//!   and `Quote`.
+//! - `Text` groups `Blank`, `Doc` and `Fn`.
+//!
+//! Both categories are public and re-exported at this root, so every original
+//! path (`Rust::<Child>`) remains valid.
+//!
+//! Schema index: `Rust` declares its category routers.
 
-pub mod Blank;
+pub mod Nodes;
 
-pub mod Block;
+pub mod Text;
 
-pub mod ConstTable;
+pub use Nodes::*;
 
-pub mod Doc;
-
-pub mod Field;
-
-pub mod Fn;
-
-pub mod Indent;
-
-pub mod Quote;
-
-pub mod Struct;
-
-pub mod Value;
+pub use Text::*;

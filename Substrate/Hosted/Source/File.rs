@@ -16,26 +16,22 @@
 //! - `Canonical` hides a canonicalisation failure behind the original path.
 //! - JSON files go through `Hosted::JSON`, which uses this module for I/O.
 //!
-//! Schema index: `File` declares its child modules.
+//! ## Categories
+//!
+//! - `Reads` groups `Bytes`, `Canonical`, `Read`, `ReadOptional` and
+//!   `ResolveMarked`.
+//! - `Writes` groups `Clear`, `Copy`, `Ensure`, `Write`, `WriteChanged` and
+//!   `WriteChangedBytes`.
+//!
+//! Both categories are public and re-exported at this root, so every original
+//! path (`File::<Child>`) remains valid.
+//!
+//! Schema index: `File` declares its category routers.
 
-pub mod Bytes;
+pub mod Reads;
 
-pub mod Canonical;
+pub mod Writes;
 
-pub mod Clear;
+pub use Reads::*;
 
-pub mod Copy;
-
-pub mod Ensure;
-
-pub mod Read;
-
-pub mod ReadOptional;
-
-pub mod ResolveMarked;
-
-pub mod Write;
-
-pub mod WriteChanged;
-
-pub mod WriteChangedBytes;
+pub use Writes::*;

@@ -12,8 +12,9 @@
 //! - `HTML` owns structured HTML elements and prose escaping (`Tag`, `Attr`,
 //!   `Text`, `Raw`, `Fragment`, `Escape`).
 //! - `Hex` owns lowercase hex encoding (`Fn`).
-//! - `Digest` owns SHA-256 file and byte digests (`File`, `Bytes_Fn`).
-//! - `JSON` owns JSON file reads and writes over `Tabular::JSON` (leaves
+//! - `Digest` owns SHA-256 file and byte digests (`File`, `Bytes`).
+//! - `JSON` owns JSON file reads and writes over `Tabular::Record::JSON`
+//!   (leaves
 //!   `Parse`, `Read`, `ReadOptional`, `Write`, `WriteText`).
 //! - `Coverage` owns `Coverage.json` observed-surface loading (leaves `Error`,
 //!   `Canonical`, `Observed`, `ReadObserved`, `ObservedIn`).
