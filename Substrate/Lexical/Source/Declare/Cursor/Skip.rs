@@ -1,0 +1,15 @@
+//! # Lexical::Declare::Cursor::Skip: Skip
+
+use crate::Lexeme::Piece::Enum as Piece;
+
+impl super::Struct {
+	pub(in crate::Declare::Cursor) fn Skip(&mut self) {
+		while let Some(Piece::Leaf(Leaf)) = self.Pieces.get(self.Index) {
+			match Leaf.Trivia() {
+				true => self.Index += 1,
+
+				false => break,
+			}
+		}
+	}
+}

@@ -1,0 +1,12 @@
+//! # Lexical::Declare::Cursor::Peek: Peek
+
+use crate::Lexeme::Piece::Enum as Piece;
+
+impl super::Struct {
+	/// The next non-trivia piece.
+	pub fn Peek(&mut self) -> Option<&'a Piece> {
+		self.Skip();
+
+		self.Pieces.get(self.Index)
+	}
+}
