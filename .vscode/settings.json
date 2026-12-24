@@ -227,7 +227,7 @@
     "git.autoRepositoryDetection": "subFolders",
     "git.autofetch": false,
     "git.autofetchPeriod": 3600,
-    "git.autorefresh": false,
+    "git.autorefresh": true,
     "git.countBadge": "all",
     "git.detectSubmodules": true,
     "git.detectSubmodulesLimit": 0,
