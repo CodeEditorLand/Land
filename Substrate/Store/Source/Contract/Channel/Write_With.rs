@@ -1,0 +1,24 @@
+//! # LibraryStore::Contract::Channel::Write_With
+
+use super::*;
+
+/// Replace the channel table with the records one derivation produced and
+/// record the scan counters in the projection's metadata row.
+pub fn Fn(
+	Store:&Path,
+
+	Channels:&[Type],
+
+	Scanned:usize,
+
+	Skipped:usize,
+
+	Derivation:&str,
+
+	Projection:&str,
+) -> Result<usize, String> {
+	crate::Foundation::Family::Write_With::Fn(
+		Store, Channels, SCHEMA, Scanned, Skipped, Derivation, Projection,
+		Write,
+	)
+}
