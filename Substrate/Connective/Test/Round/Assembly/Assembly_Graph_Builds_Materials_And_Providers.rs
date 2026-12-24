@@ -1,0 +1,50 @@
+//! # Connective::Test::Round::Assembly_Graph_Builds_Materials_And_Providers
+
+use Compositional::Graph::{
+	Structure::{
+		Attribute::Struct as Attribute,
+		Cell::Struct as Cell,
+		Connection::Struct as Connection,
+		Connective::Struct as Connective_Type,
+		Port::Struct as Port,
+	},
+	Vocabulary::{
+		Edge::Enum as Edge,
+		Node::Enum as Node,
+		Port_Direction::Enum as Port_Direction,
+		Port_Kind::Enum as Port_Kind,
+	},
+};
+use Operational::Activation::{
+	Activation,
+	Cue,
+	Guard,
+	Invocation,
+	Machine,
+	Outcome,
+	Reason,
+	Receipt,
+	State,
+};
+
+#[test]
+fn Fn() {
+	let Graph = Compositional::Graph::Fold::Assembly_Graph::Fn(
+		"Core",
+		&["Seal".to_string()],
+		&["clock".to_string()],
+		&["table".to_string()],
+		&[],
+	)
+	.expect("assembly graph");
+
+	assert_eq!(Graph.Nodes.len(), 4);
+
+	assert_eq!(Graph.Connections.len(), 3);
+
+	assert!(Graph.Validate().is_ok());
+
+	assert!(Graph.Check_Digest());
+
+	assert_eq!(Graph.Closure(&Node::Assembly("Core".to_string())).len(), 4);
+}
