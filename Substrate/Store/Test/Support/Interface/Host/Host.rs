@@ -1,0 +1,18 @@
+//! # LibraryStore::Test::Support::Interface::Host::Host: Host fixture
+//!
+//! ## Contract
+//!
+//! - `Fn` provides the `Host` fixture.
+
+use crate::Support::Shared::Fixture::Struct as Fixture;
+
+/// One host row.
+pub fn Fn(ID:&str, Root:&str, FrontendDist:&str) -> LibraryStore::Interface::Host::Type {
+	LibraryStore::Interface::Host::Type {
+		FrontendDist:String::from(FrontendDist),
+
+		ID:String::from(ID),
+
+		Root:String::from(Root),
+	}
+}
