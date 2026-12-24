@@ -1,0 +1,65 @@
+//! # Operational::Test::Context::Draw_Counter_Resets_Per_Scope_And_Restores_After_Panic
+//!
+//! ## Contract
+//!
+//! - The deterministic draw counter MUST start at zero inside each `With::Fn`
+//!   scope, advance per `Random::Fn()` call, and be restored with the previous
+//!   scope, including after a panic.
+//!
+//! ## Limits
+//!
+//! - One nested scope and one caught panic only.
+
+use std::panic::{AssertUnwindSafe, catch_unwind};
+
+use Operational::Context::Current::Fn as Current;
+
+use Operational::Context::Random::Fn as Random;
+
+use Operational::Context::Random_At::Fn as Random_At;
+
+use Operational::Context::Type::Struct as Type;
+
+use Operational::Context::With::Fn as With;
+
+use super::Named::Fn as Named;
+
+#[test]
+fn Fn() {
+	let Outer = Named("outer", 7);
+
+	let Inner = Named("inner", 9);
+
+	With(Outer, || {
+		assert_eq!(Random(), Random_At(7, 0));
+
+		With(Inner, || {
+			assert_eq!(Random(), Random_At(9, 0));
+
+			assert_eq!(Random(), Random_At(9, 1));
+
+			Ok(())
+		})
+		.expect("inner succeeds");
+
+		assert_eq!(Random(), Random_At(7, 1));
+
+		assert!(
+			catch_unwind(AssertUnwindSafe(|| {
+				let _ = With(Named("inner", 9), || -> Result<(), String> {
+					panic!("inner failed");
+				});
+			}))
+			.is_err()
+		);
+
+		assert_eq!(Random(), Random_At(7, 2));
+
+		Ok(())
+	})
+	.expect("outer succeeds");
+
+	assert_eq!(Current(), Type::Anonymous());
+
+	assert_eq!(Random(), Random_At(0, 0));
+}
