@@ -1,0 +1,1067 @@
+//! # LibraryStore::Build::Emit: shared build-script helpers (tokens, OUT_DIR, generated tables)
+//!
+//! ## Contract
+//!
+//! - `Render` MUST parse tokens as Rust and format them; `Write`/`Out_At` MUST
+//!   write only when bytes change; the command registry MUST build from
+//!   `LibraryStore::Contract::Command`.
+//! - A generated file built by string concatenation MUST be refused; a stale
+//!   `OUT_DIR` file MUST NOT be written.
+//! - Every `Registry!` table MUST sort rows by their first column (tie-broken
+//!   by the full row) before rendering `ALL`, the `$Template` text and the
+//!   digest, so output is independent of input order.
+//!
+//! ## Limits
+//!
+//! - One helper owns the token rule and write rule repeated by every Element
+//!   build script.
+//! - No second token renderer.
+
+use std::path::{Path, PathBuf};
+
+use bbtree::unsync::BBTreeMap;
+use proc_macro2::{Ident, Span, TokenStream};
+use quote::quote;
+
+use Cell_Token::Trait as _;
+
+pub mod Cell_Token;
+
+pub mod Lookup_Source;
+
+pub mod Header_Asset;
+
+pub mod Table_Header;
+
+pub mod Unquoted;
+
+pub mod Render;
+
+pub mod Render_Header;
+
+pub mod Render_Text;
+
+pub mod Out;
+
+pub mod Out_At;
+
+pub mod Command_Registry;
+
+pub mod Route_Registration;
+
+pub mod Render_Cfg;
+
+pub mod Cfg_Flags;
+
+pub mod Route_Registration_For;
+
+pub mod Composition_Crate;
+
+pub mod Cfg_Flags_From;
+
+pub mod Port;
+
+pub mod Terminal_Registry;
+
+pub mod Error_Enums;
+
+pub mod Route_Dispatch;
+
+pub mod Table_Header_Text;
+
+pub mod Command_Header_Text;
+
+pub mod Route_Header_Text;
+
+pub mod Terminal_Header_Text;
+
+/// Declare a registry emitter and its forward-pass template:
+///
+/// - `$Name(Rows)` renders the fully expanded Rust (`TABLE`, `DIGEST`, `COUNT`,
+///   `ALL`, `Walk` and the lookup) - what the build writes into `Target` and
+///   folds back to verify.
+/// - `$Template(Rows)` renders the unexpanded store+walker: a `Table!`
+///   invocation holding the rows, the digest and the lookup kind - what the
+///   build writes into `Generated/` beside the `include!` sites.
+macro_rules! Registry {
+
+	(
+		$Name:ident,
+
+		$Template:ident,
+
+		$Table:literal,
+
+		$Family:ident $(:: $Family_Sub:ident)*,
+
+		$Lookup:ident,
+
+		$Tuple:ty,
+
+		( $First:expr $(, $Column:expr)* )
+	) => {
+		/// The expanded registry: `TABLE`, `DIGEST`, `COUNT`, `ALL`, `Walk`
+		/// and the lookup.
+		pub fn $Name(Rows:&[crate::$Family $(:: $Family_Sub)*::Type]) -> Result<String, String> {
+			let mut Keyed:Vec<(String, String, &crate::$Family $(:: $Family_Sub)*::Type)> = Rows
+				.iter()
+				.map(|Each| {
+					let Cells:Vec<String> = vec![
+						($First)(Each).to_string(),
+						$( ($Column)(Each).to_string() ),*
+					];
+
+					let Key = Cells[0].clone();
+
+					let Line = Hosted::Text::Join::Fn(&Cells, "|");
+
+					(Key, Line, Each)
+				})
+				.collect();
+
+			Keyed.sort_by(|Left, Right| {
+				(&Left.0, &Left.1).cmp(&(&Right.0, &Right.1))
+			});
+
+			let Ordered:Vec<&crate::$Family $(:: $Family_Sub)*::Type> =
+				Keyed.iter().map(|(_, _, Each)| *Each).collect();
+
+			let Cells:Vec<String> = Keyed
+				.iter()
+				.map(|(_, Line, _)| Line.clone())
+				.collect();
+
+			let List = Hosted::Line::Join::Fn(&Cells);
+
+			let Digest = Projective::File::Digest_Of::Fn(&List);
+
+			let Count = Ordered.len();
+
+			let Rows_Tokens:Vec<TokenStream> = Ordered
+				.iter()
+				.copied()
+				.map(|Each| {
+					let Cells:Vec<TokenStream> = vec![
+						{
+							let Value = ($First)(Each);
+
+							Value.Cell_Token()
+						},
+						$(
+						{
+							let Value = ($Column)(Each);
+
+							Value.Cell_Token()
+						}
+					),*
+					];
+
+					quote! { (#(#Cells),*) }
+				})
+				.collect();
+
+			let Lookup = crate::Build::Emit::Lookup_Source::Lookup_Source!($Lookup);
+
+			let Tokens = quote! {
+				pub const TABLE:&str = $Table;
+
+				pub const DIGEST:&str = #Digest;
+
+				pub const COUNT:usize = #Count;
+
+				pub const ALL:&[$Tuple] = &[ #(#Rows_Tokens),* ];
+
+				pub fn Walk(Mut:&mut impl FnMut(&'static $Tuple)) {
+					for Each in ALL {
+						Mut(Each);
+					}
+				}
+
+				#Lookup
+			};
+
+			Render::Fn(Tokens)
+		}
+
+		/// The unexpanded store+walker: a `Table!` invocation with the rows.
+		pub fn $Template(Rows:&[crate::$Family $(:: $Family_Sub)*::Type]) -> Result<String, String> {
+			let mut Keyed:Vec<(String, String, &crate::$Family $(:: $Family_Sub)*::Type)> = Rows
+				.iter()
+				.map(|Each| {
+					let Cells:Vec<String> = vec![
+						($First)(Each).to_string(),
+						$( ($Column)(Each).to_string() ),*
+					];
+
+					let Key = Cells[0].clone();
+
+					let Line = Hosted::Text::Join::Fn(&Cells, "|");
+
+					(Key, Line, Each)
+				})
+				.collect();
+
+			Keyed.sort_by(|Left, Right| {
+				(&Left.0, &Left.1).cmp(&(&Right.0, &Right.1))
+			});
+
+			let Ordered:Vec<&crate::$Family $(:: $Family_Sub)*::Type> =
+				Keyed.iter().map(|(_, _, Each)| *Each).collect();
+
+			let Cells:Vec<String> = Keyed
+				.iter()
+				.map(|(_, Line, _)| Line.clone())
+				.collect();
+
+			let List = Hosted::Line::Join::Fn(&Cells);
+
+			let Digest = Projective::File::Digest_Of::Fn(&List);
+
+			let mut Text = Hosted::Text::Builder::Struct::New();
+
+			Text.Text(&Table_Header::Fn(
+				Unquoted::Fn(&stringify!($Table)),
+
+				stringify!($Tuple),
+
+				stringify!($Lookup),
+			));
+
+			Text.Line("Table! {");
+
+			Text.Text("	Table = ");
+
+			Text.Text(Unquoted::Fn($Table));
+
+			Text.Line(",");
+
+			Text.Text("	Tuple = ");
+
+			Text.Text(stringify!($Tuple));
+
+			Text.Line(",");
+
+			Text.Text("	Digest = ");
+
+			Text.Text(&quote! { #Digest }.to_string());
+
+			Text.Line(",");
+
+			Text.Text("	Lookup = ");
+
+			Text.Text(stringify!($Lookup));
+
+			Text.Line(",");
+
+			Text.Line("	Rows = [");
+
+			for Each in Ordered.iter().copied() {
+				let Cells:Vec<String> = vec![
+					{
+						let Value = ($First)(Each);
+
+						Value.Cell_Token().to_string()
+					},
+
+					$(
+					{
+						let Value = ($Column)(Each);
+
+						Value.Cell_Token().to_string()
+					}
+				),*
+				];
+
+				Text.Text("		(");
+
+				Text.Text(&Hosted::Text::Join::Fn(&Cells, ", "));
+
+				Text.Line("),");
+			}
+
+			Text.Line("	],");
+
+			Text.Line("}");
+
+			Ok(Text.Finish())
+		}
+	};
+}
+
+Registry! {
+	Service_Registry,
+
+	Service_Template,
+
+	"Services",
+
+	Contract::Service,
+
+	Known,
+
+	(&str, &str, &str, &str, usize),
+
+	(
+		|Each:&crate::Contract::Service::Type| Each.ID.clone(),
+
+		|Each:&crate::Contract::Service::Type| Each.Symbol.clone(),
+
+		|Each:&crate::Contract::Service::Type| Each.Module.clone(),
+
+		|Each:&crate::Contract::Service::Type| Each.Side.clone(),
+
+		|Each:&crate::Contract::Service::Type| Each.Dependents
+	)
+}
+
+Registry! {
+	Boundary_Registry,
+
+	Boundary_Template,
+
+	"Boundaries",
+
+	Interface::Boundary,
+
+	Find,
+
+	(&str, usize, usize, usize, usize),
+
+	(
+		|Each:&crate::Interface::Boundary::Type| Each.Service.clone(),
+
+		|Each:&crate::Interface::Boundary::Type| Each.Schemas.len(),
+
+		|Each:&crate::Interface::Boundary::Type| Each.Channels.len(),
+
+		|Each:&crate::Interface::Boundary::Type| Each.Proxies.len(),
+
+		|Each:&crate::Interface::Boundary::Type| Each.Holes
+	)
+}
+
+Registry! {
+	Channel_Registry,
+
+	Channel_Template,
+
+	"Channels",
+
+	Contract::Channel,
+
+	Known,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Contract::Channel::Type| Each.ID.clone(),
+
+		|Each:&crate::Contract::Channel::Type| Each.Service.clone(),
+
+		|Each:&crate::Contract::Channel::Type| Each.Module.clone(),
+
+		|Each:&crate::Contract::Channel::Type| Each.Side.clone()
+	)
+}
+
+Registry! {
+	Proxy_Registry,
+
+	Proxy_Template,
+
+	"Proxies",
+
+	Contract::Proxy,
+
+	Known,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Contract::Proxy::Type| Each.ID.clone(),
+
+		|Each:&crate::Contract::Proxy::Type| Each.Interface.clone(),
+
+		|Each:&crate::Contract::Proxy::Type| Each.Module.clone(),
+
+		|Each:&crate::Contract::Proxy::Type| Each.Side.clone()
+	)
+}
+
+Registry! {
+	ExtensionPoint_Registry,
+
+	ExtensionPoint_Template,
+
+	"ExtensionPoints",
+
+	Interface::ExtensionPoint,
+
+	Known,
+
+	(&str, &str, &str),
+
+	(
+		|Each:&crate::Interface::ExtensionPoint::Type| Each.ID.clone(),
+
+		|Each:&crate::Interface::ExtensionPoint::Type| Each.Owner.clone(),
+
+		|Each:&crate::Interface::ExtensionPoint::Type| Each.Module.clone()
+	)
+}
+
+Registry! {
+	StateFamily_Registry,
+
+	StateFamily_Template,
+
+	"StateFamilies",
+
+	Lifecycle::StateFamily,
+
+	Known,
+
+	(&str, &str, usize),
+
+	(
+		|Each:&crate::Lifecycle::StateFamily::Type| Each.Name.clone(),
+
+		|Each:&crate::Lifecycle::StateFamily::Type| Each.Module.clone(),
+
+		|Each:&crate::Lifecycle::StateFamily::Type| Each.Members.len()
+	)
+}
+
+Registry! {
+	Menu_Registry,
+
+	Menu_Template,
+
+	"Menus",
+
+	Inventory::Menu,
+
+	For,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Inventory::Menu::Type| Each.Command.clone(),
+
+		|Each:&crate::Inventory::Menu::Type| Each.Group.clone(),
+
+		|Each:&crate::Inventory::Menu::Type| Each.When.clone(),
+
+		|Each:&crate::Inventory::Menu::Type| Each.Module.clone()
+	)
+}
+
+Registry! {
+	Host_Registry,
+
+	Host_Template,
+
+	"Hosts",
+
+	Interface::Host,
+
+	Known,
+
+	(&str, &str, &str),
+
+	(
+		|Each:&crate::Interface::Host::Type| Each.ID.clone(),
+
+		|Each:&crate::Interface::Host::Type| Each.Root.clone(),
+
+		|Each:&crate::Interface::Host::Type| Each.FrontendDist.clone()
+	)
+}
+
+Registry! {
+	HostEntry_Registry,
+
+	HostEntry_Template,
+
+	"HostEntries",
+
+	Interface::Host::Declaration::Entry,
+
+	For,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Interface::Host::Declaration::Entry::Type| Each.Host.clone(),
+
+		|Each:&crate::Interface::Host::Declaration::Entry::Type| Each.From.clone(),
+
+		|Each:&crate::Interface::Host::Declaration::Entry::Type| Each.To.clone(),
+
+		|Each:&crate::Interface::Host::Declaration::Entry::Type| Each.Mode.clone()
+	)
+}
+
+Registry! {
+	Capability_Registry,
+
+	Capability_Template,
+
+	"Capabilities",
+
+	Contract::Capability,
+
+	Known,
+
+	(&str, bool, &str, &str, usize),
+
+	(
+		|Each:&crate::Contract::Capability::Type| Each.ID.clone(),
+
+		|Each:&crate::Contract::Capability::Type| Each.Compiled,
+
+		|Each:&crate::Contract::Capability::Type| Each.Feature.clone(),
+
+		|Each:&crate::Contract::Capability::Type| Each.Tree.clone(),
+
+		|Each:&crate::Contract::Capability::Type| Each.Tokens.len()
+	)
+}
+
+Registry! {
+	Event_Registry,
+
+	Event_Template,
+
+	"Events",
+
+	Lifecycle::Event,
+
+	Known,
+
+	(&str, &str, &str),
+
+	(
+		|Each:&crate::Lifecycle::Event::Type| Each.Name.clone(),
+
+		|Each:&crate::Lifecycle::Event::Type| Each.Service.clone(),
+
+		|Each:&crate::Lifecycle::Event::Type| Each.Module.clone()
+	)
+}
+
+Registry! {
+	Condition_Registry,
+
+	Condition_Template,
+
+	"Conditions",
+
+	Contract::Condition,
+
+	None,
+
+	(&str, &str, &str),
+
+	(
+		|Each:&crate::Contract::Condition::Type| Each.Kind.clone(),
+
+		|Each:&crate::Contract::Condition::Type| Each.Module.clone(),
+
+		|Each:&crate::Contract::Condition::Type| Each.Expression.clone()
+	)
+}
+
+Registry! {
+	Extension_Registry,
+
+	Extension_Template,
+
+	"Extensions",
+
+	Interface::Extension,
+
+	Known,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Interface::Extension::Type| Each.ID.clone(),
+
+		|Each:&crate::Interface::Extension::Type| Each.Directory.clone(),
+
+		|Each:&crate::Interface::Extension::Type| Each.Version.clone(),
+
+		|Each:&crate::Interface::Extension::Type| Each.Publisher.clone()
+	)
+}
+
+Registry! {
+	Keybinding_Registry,
+
+	Keybinding_Template,
+
+	"Keybindings",
+
+	Inventory::Keybinding,
+
+	For,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Inventory::Keybinding::Type| Each.Command.clone(),
+
+		|Each:&crate::Inventory::Keybinding::Type| Each.Key.clone(),
+
+		|Each:&crate::Inventory::Keybinding::Type| Each.When.clone(),
+
+		|Each:&crate::Inventory::Keybinding::Type| Each.Platform.clone()
+	)
+}
+
+Registry! {
+	Mined_Registry,
+
+	Mined_Template,
+
+	"Mined",
+
+	Knowledge::Mined,
+
+	Known,
+
+	(&str, u64, u64, bool),
+
+	(
+		|Each:&crate::Knowledge::Mined::Type| Each.Motif.clone(),
+
+		|Each:&crate::Knowledge::Mined::Type| Each.Count,
+
+		|Each:&crate::Knowledge::Mined::Type| Each.Modules,
+
+		|Each:&crate::Knowledge::Mined::Type| Each.Claimed
+	)
+}
+
+Registry! {
+	Requirement_Registry,
+
+	Requirement_Template,
+
+	"Requirement",
+
+	Projection::Requirement,
+
+	Known,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Projection::Requirement::Type| Each.ID.clone(),
+
+		|Each:&crate::Projection::Requirement::Type| Each.Element.clone(),
+
+		|Each:&crate::Projection::Requirement::Type| Each.Gate.clone(),
+
+		|Each:&crate::Projection::Requirement::Type| Each.Status.clone()
+	)
+}
+
+Registry! {
+	Hook_Registry,
+
+	Hook_Template,
+
+	"Hooks",
+
+	Flow::Hook,
+
+	Known,
+
+	(&str, &str, &str, &str, &str, &str, u32),
+
+	(
+		|Each:&crate::Flow::Hook::Type| Each.ID.clone(),
+
+		|Each:&crate::Flow::Hook::Type| Each.Module.clone(),
+
+		|Each:&crate::Flow::Hook::Type| Each.Table.clone(),
+
+		|Each:&crate::Flow::Hook::Type| Each.Phase.clone(),
+
+		|Each:&crate::Flow::Hook::Type| Each.Event.clone(),
+
+		|Each:&crate::Flow::Hook::Type| Each.Reducer.clone(),
+
+		|Each:&crate::Flow::Hook::Type| Each.Order
+	)
+}
+
+Registry! {
+	Consumer_Registry,
+
+	Consumer_Template,
+
+	"Consumers",
+
+	Projection::Consumer,
+
+	For,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Projection::Consumer::Type| Each.Service.clone(),
+
+		|Each:&crate::Projection::Consumer::Type| Each.Symbol.clone(),
+
+		|Each:&crate::Projection::Consumer::Type| Each.Module.clone(),
+
+		|Each:&crate::Projection::Consumer::Type| Each.Context.clone()
+	)
+}
+
+Registry! {
+	Schema_Registry,
+
+	Schema_Template,
+
+	"Schemas",
+
+	Contract::Schema,
+
+	Known,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Contract::Schema::Type| Each.Name.clone(),
+
+		|Each:&crate::Contract::Schema::Type| Each.Kind.clone(),
+
+		|Each:&crate::Contract::Schema::Type| Each.Module.clone(),
+
+		|Each:&crate::Contract::Schema::Type| Each.Side.clone()
+	)
+}
+
+Registry! {
+	Composition_Registry,
+
+	Composition_Template,
+
+	"Compositions",
+
+	Contract::Composition,
+
+	Known,
+
+	(&str, usize, usize),
+
+	(
+		|Each:&crate::Contract::Composition::Type| Each.ID.clone(),
+
+		|Each:&crate::Contract::Composition::Type| Each.Capabilities.len(),
+
+		|Each:&crate::Contract::Composition::Type| Each.Roots.len()
+	)
+}
+
+Registry! {
+	Selection_Registry,
+
+	Selection_Template,
+
+	"Selections",
+
+	Contract::Selection,
+
+	Known,
+
+	(&str, &str, &str),
+
+	(
+		|Each:&crate::Contract::Selection::Type| Each.ID.clone(),
+
+		|Each:&crate::Contract::Selection::Type| Each.Composition.clone(),
+
+		|Each:&crate::Contract::Selection::Type| Each.Host.clone()
+	)
+}
+
+Registry! {
+	Rail_Registry,
+
+	Rail_Template,
+
+	"Rails",
+
+	Flow::Rail,
+
+	Known,
+
+	(&str, &str, u64, &str),
+
+	(
+		|Each:&crate::Flow::Rail::Type| Each.ID.clone(),
+
+		|Each:&crate::Flow::Rail::Type| Each.State.clone(),
+
+		|Each:&crate::Flow::Rail::Type| Each.Seq,
+
+		|Each:&crate::Flow::Rail::Type| Each.Digest.clone()
+	)
+}
+
+Registry! {
+	Subscription_Registry,
+
+	Subscription_Template,
+
+	"Subscriptions",
+
+	Projection::Subscription,
+
+	Known,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Projection::Subscription::Type| Each.ID.clone(),
+
+		|Each:&crate::Projection::Subscription::Type| Each.Rail.clone(),
+
+		|Each:&crate::Projection::Subscription::Type| Each.Consumer.clone(),
+
+		|Each:&crate::Projection::Subscription::Type| Each.Detail.clone()
+	)
+}
+
+Registry! {
+	Connection_Registry,
+
+	Connection_Template,
+
+	"Connections",
+
+	Flow::Connection,
+
+	Known,
+
+	(&str, &str, &str, &str, u32),
+
+	(
+		|Each:&crate::Flow::Connection::Type| Each.ID.clone(),
+
+		|Each:&crate::Flow::Connection::Type| Each.From.clone(),
+
+		|Each:&crate::Flow::Connection::Type| Each.To.clone(),
+
+		|Each:&crate::Flow::Connection::Type| Each.Kind.clone(),
+
+		|Each:&crate::Flow::Connection::Type| Each.Order
+	)
+}
+
+Registry! {
+	Freeze_Registry,
+
+	Freeze_Template,
+
+	"Freezes",
+
+	Build::Freeze,
+
+	Known,
+
+	(&str, &str, &str, &str, &str, &str, &str, &str),
+
+	(
+		|Each:&crate::Build::Freeze::Type| Each.ID.clone(),
+
+		|Each:&crate::Build::Freeze::Type| Each.Variant.clone(),
+
+		|Each:&crate::Build::Freeze::Type| Each.Kind.clone(),
+
+		|Each:&crate::Build::Freeze::Type| Each.Target.clone(),
+
+		|Each:&crate::Build::Freeze::Type| Each.Key.clone(),
+
+		|Each:&crate::Build::Freeze::Type| Each.Value.clone(),
+
+		|Each:&crate::Build::Freeze::Type| Each.Digest.clone(),
+
+		|Each:&crate::Build::Freeze::Type| Each.Derivation.clone()
+	)
+}
+
+Registry! {
+	Lock_Registry,
+
+	Lock_Template,
+
+	"Locks",
+
+	Build::Lock,
+
+	Known,
+
+	(&str, &str, u32, &str, &str),
+
+	(
+		|Each:&crate::Build::Lock::Type| Each.ID.clone(),
+
+		|Each:&crate::Build::Lock::Type| Each.Variant.clone(),
+
+		|Each:&crate::Build::Lock::Type| Each.Count,
+
+		|Each:&crate::Build::Lock::Type| Each.Digest.clone(),
+
+		|Each:&crate::Build::Lock::Type| Each.Derivation.clone()
+	)
+}
+
+Registry! {
+	View_Registry,
+
+	View_Template,
+
+	"Views",
+
+	Projection::View,
+
+	Known,
+
+	(&str, &str, &str, usize),
+
+	(
+		|Each:&crate::Projection::View::Type| Each.ID.clone(),
+
+		|Each:&crate::Projection::View::Type| Each.Element.clone(),
+
+		|Each:&crate::Projection::View::Type| Each.Output.clone(),
+
+		|Each:&crate::Projection::View::Type| Each.Reads.len()
+	)
+}
+
+Registry! {
+	Concept_Registry,
+
+	Concept_Template,
+
+	"Concepts",
+
+	Knowledge::Concept,
+
+	Known,
+
+	(&str, &str, &str, &str, &str),
+
+	(
+		|Each:&crate::Knowledge::Concept::Type| Each.ID.clone(),
+
+		|Each:&crate::Knowledge::Concept::Type| Each.Title.clone(),
+
+		|Each:&crate::Knowledge::Concept::Type| Each.Family.clone(),
+
+		|Each:&crate::Knowledge::Concept::Type| Each.Source.clone(),
+
+		|Each:&crate::Knowledge::Concept::Type| Each.Status.clone()
+	)
+}
+
+Registry! {
+	Column_Registry,
+
+	Column_Template,
+
+	"Columns",
+
+	Projection::Column,
+
+	Known,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Projection::Column::Type| Each.Table.clone(),
+
+		|Each:&crate::Projection::Column::Type| Each.Name.clone(),
+
+		|Each:&crate::Projection::Column::Type| Each.Type.clone(),
+
+		|Each:&crate::Projection::Column::Type| Each.Default.clone()
+	)
+}
+
+Registry! {
+	Filter_Registry,
+
+	Filter_Template,
+
+	"Filters",
+
+	Projection::Filter,
+
+	Known,
+
+	(&str, &str, &str),
+
+	(
+		|Each:&crate::Projection::Filter::Type| Each.ID.clone(),
+
+		|Each:&crate::Projection::Filter::Type| Each.Table.clone(),
+
+		|Each:&crate::Projection::Filter::Type| Each.Expr.clone()
+	)
+}
+
+Registry! {
+	Listener_Registry,
+
+	Listener_Template,
+
+	"Listeners",
+
+	Projection::Listener,
+
+	Known,
+
+	(&str, &str, &str, &str),
+
+	(
+		|Each:&crate::Projection::Listener::Type| Each.ID.clone(),
+
+		|Each:&crate::Projection::Listener::Type| Each.Table.clone(),
+
+		|Each:&crate::Projection::Listener::Type| Each.Where.clone(),
+
+		|Each:&crate::Projection::Listener::Type| Each.View.clone()
+	)
+}
+
+Registry! {
+	Index_Registry,
+
+	Index_Template,
+
+	"Indexes",
+
+	Projection::Index,
+
+	Known,
+
+	(&str, &str, &str, bool),
+
+	(
+		|Each:&crate::Projection::Index::Type| Each.Table.clone(),
+
+		|Each:&crate::Projection::Index::Type| Each.Name.clone(),
+
+		|Each:&crate::Projection::Index::Type| Each.Columns.join(","),
+
+		|Each:&crate::Projection::Index::Type| Each.Unique
+	)
+}
