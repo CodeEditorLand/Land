@@ -1439,17 +1439,6 @@ Target/release/Maintain Build --help
   Commission's [Next Generation Internet](https://ngi.eu) program.
 - Learn more at the [NLnet project page](https://NLnet.NL/project/Land).
 
-```mermaid
-graph LR
-    EC["European Commission (Next Generation Internet)"]
-    NLnet["NLnet"]
-    Fund["NGI0 Commons Fund"]
-    Land["Land"]
-    EC --> NLnet
-    NLnet --> Fund
-    Fund --> Land
-```
-
 <table>
 	<thead>
 		<tr>
