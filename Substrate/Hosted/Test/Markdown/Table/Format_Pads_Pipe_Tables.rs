@@ -1,0 +1,19 @@
+//! # Hosted::Test::Markdown::Table::Format_Pads_Pipe_Tables: pipe table padding
+//!
+//! ## Contract
+//!
+//! - `Markdown::Table::Format::Fn` MUST pad every pipe-table cell to its
+//!   column width and rebuild the delimiter row.
+
+use Hosted::Markdown;
+
+/// `Markdown::Table::Format::Fn` pads pipe tables to their column widths.
+#[test]
+fn Fn() {
+	assert_eq!(
+		Markdown::Table::Format::Fn(
+			"| Id | Name |\n|---|---|\n| `a` | long value |\n"
+		),
+		"| Id  | Name       |\n| --- | ---------- |\n| `a` | long value |\n"
+	);
+}
