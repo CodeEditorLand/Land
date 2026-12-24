@@ -1,0 +1,17 @@
+//! # Eliminate::Test::Syntactic::FieldReadCollidesWithBaseUse: Assert a field read is not spliced next to another use of its base: the
+//!
+//! statement moves `A` before reading the field.
+
+use Eliminate::Contract::Options;
+use Eliminate::Transform;
+
+use crate::Support::Transform::Fn as transform;
+use crate::Support::TransformWith::Fn as transform_with;
+use crate::Support::Norm::Fn as norm;
+use crate::Support::AssertEliminates::Fn as assert_eliminates;
+use crate::Support::AssertUnchanged::Fn as assert_unchanged;
+
+#[test]
+fn Fn() {
+	assert_unchanged("fn f() { let X = A.b; g(A, X); }");
+}
