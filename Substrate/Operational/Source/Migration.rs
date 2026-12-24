@@ -2,28 +2,17 @@
 //!
 //! ## Contract
 //!
-//! - `Safe_Changes` MUST list only adding tables/indexes/auto-inc, dropping
-//!   auto-inc/unique, private-to-public, adding reducers and changing cache
-//!   policy.
-//! - `Safe` MUST allow only those names; any other change MUST be refused.
+//! - `Safe_Changes::Const` MUST list only adding tables/indexes/auto-inc,
+//!   dropping auto-inc/unique, private-to-public, adding reducers and changing
+//!   cache policy.
+//! - `Safe::Fn` MUST allow only those names; any other change MUST be refused.
 //!
 //! ## Limits
 //!
 //! - Pure allow-list only; store reads and drift comparison stay in
-//!   `Store::Migration`.
+//!   `Store::Build::Migration`.
 //! - No migration step is invented.
 
-pub const Safe_Changes:&[&str] = &[
-	"AddTable",
-	"AddIndex",
-	"AddAutoInc",
-	"RemoveAutoInc",
-	"PrivateToPublic",
-	"AddReducer",
-	"RemoveUnique",
-	"ChangeCachePolicy",
-];
+pub mod Safe;
 
-pub fn Safe(Change:&str) -> bool {
-	Safe_Changes.iter().any(|Each| *Each == Change)
-}
+pub mod Safe_Changes;

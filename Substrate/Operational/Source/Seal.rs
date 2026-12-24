@@ -2,49 +2,23 @@
 //!
 //! ## Contract
 //!
-//! - `Digest(<Parts>) -> <Digest>`: join `<Parts>` with `|` and hash through
-//!   `Kernel::Identity::Digest`; `Digest_Rows` delegates to
-//!   `Kernel::Identity::Digest_Rows`.
-//! - `Require`, `One_Of` and `Sealed` MUST delegate to `Kernel::Identity` and
-//!   refuse with the named subject/id/field.
+//! - `Digest::Fn(<Parts>) -> <Digest>`: join `<Parts>` with `|` and hash
+//!   through `Kernel::Identity::DigestParts::Fn`; `Digest_Rows::Fn` delegates to
+//!   `Kernel::Identity::DigestRows::Fn`.
+//! - `Require::Fn`, `One_Of::Fn` and `Sealed::Fn` MUST delegate to
+//!   `Kernel::Identity` and refuse with the named subject/id/field.
 //!
 //! ## Limits
 //!
 //! - Pure validation/sealing only; no store reads.
-//! - `Known` row lookup stays in `Store::Seal`.
+//! - `Known` row lookup stays in `Store::Foundation::Seal`.
 
-pub fn Digest(Parts:&[&str]) -> String { Kernel::Identity::Digest(Parts) }
+pub mod Digest;
 
-pub fn Digest_Rows(Rows:Vec<(String, Vec<u8>)>) -> String {
-	Kernel::Identity::Digest_Rows(Rows)
-}
+pub mod Digest_Rows;
 
-pub fn Require(Subject:&str, Values:&[(&str, &str)]) -> Result<(), String> {
-	Kernel::Identity::Require(Subject, Values)
-}
+pub mod One_Of;
 
-pub fn One_Of(
-	Subject:&str,
+pub mod Require;
 
-	ID:&str,
-
-	Field:&str,
-
-	Value:&str,
-
-	Allowed:&[&str],
-) -> Result<(), String> {
-	Kernel::Identity::One_Of(Subject, ID, Field, Value, Allowed)
-}
-
-pub fn Sealed(
-	Subject:&str,
-
-	ID:&str,
-
-	Stored:&str,
-
-	Computed:&str,
-) -> Result<(), String> {
-	Kernel::Identity::Sealed(Subject, ID, Stored, Computed)
-}
+pub mod Sealed;
