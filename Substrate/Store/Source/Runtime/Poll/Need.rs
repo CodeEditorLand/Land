@@ -1,0 +1,17 @@
+//! # LibraryStore::Runtime::Poll::Need
+
+use super::*;
+
+/// One artefact an Element requires.
+///
+/// Three fields and no more: an empty `Variant` means "any variant", which is
+/// how a producer that ships one tree for every flavour satisfies a
+/// variant-specific consumer.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Struct<'a> {
+	pub From:&'a str,
+
+	pub Kind:&'a str,
+
+	pub Variant:&'a str,
+}
