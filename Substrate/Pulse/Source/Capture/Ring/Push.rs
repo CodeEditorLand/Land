@@ -1,0 +1,38 @@
+//! # Pulse::Capture::Ring::Push: push one record, dropping the oldest when full
+//!
+//! ## Contract
+//!
+//! - `Push(<Word>, <Field>)` MUST clean field whitespace before storing, drop
+//!   the oldest entry when full and increment `Dropped`.
+//!
+//! ## Limits
+//!
+//! - An entry that still fails its check is dropped.
+
+use Evidential::Record::Word::Enum::Enum as Word;
+
+impl super::Struct {
+	/// Push one record, dropping the oldest when full.
+	/// Fields are cleaned of tabs and newlines before the entry is built; an
+	/// entry that still fails its check is dropped.
+	pub fn Push(&mut self, Word:Word, Field:&[&str]) {
+		let Cleaned:Vec<String> =
+			Field.iter().map(|Each| Evidential::Field::Clean::Fn(Each)).collect();
+
+		let Borrowed:Vec<&str> = Cleaned.iter().map(String::as_str).collect();
+
+		let Entry = crate::Record::Entry::Struct::New(Word, &Borrowed);
+
+		if Entry.Check().is_err() {
+			return;
+		}
+
+		if self.Entries.len() >= self.Capacity {
+			self.Entries.pop_front();
+
+			self.Dropped += 1;
+		}
+
+		self.Entries.push_back(Entry);
+	}
+}
