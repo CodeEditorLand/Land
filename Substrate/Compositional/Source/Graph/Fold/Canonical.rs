@@ -1,0 +1,20 @@
+//! # Graph::Fold::Canonical: Canonical
+
+use crate::Graph::Vocabulary::Node::Enum as Node;
+use crate::Graph::Structure::Connection::Struct as Connection;
+use crate::Graph::Fold::Canonical::Fn as Canonical;
+
+/// Canonical text for a sorted graph.
+pub(in crate::Graph) fn Fn(Nodes:&[Node], Connections:&[Connection]) -> String {
+	let mut Text = Hosted::Text::Builder::Struct::New();
+
+	for Node in Nodes {
+		Text.Line(&format!("node	{}", Node.Key()));
+	}
+
+	for Connection in Connections {
+		Text.Line(&format!("edge	{}", Connection.Key()));
+	}
+
+	Text.Finish()
+}
