@@ -1,0 +1,41 @@
+//! # LibraryStore::Flow::Fanout: the incremental fan-out of one committed write-set
+//!
+//! ## Contract
+//!
+//! - `Plan(Store, Table)` MUST map changed tables to the `View` rows reading
+//!   them and `Hook` rows attached (`After`); `Last_Written` MUST read the
+//!   latest `Commitlog` write set back into table names.
+//! - An unknown table MUST yield an empty fan-out; a `Commitlog` row without a
+//!   write set MUST yield no tables.
+//!
+//! ## Limits
+//!
+//! - `Plan` is the single function answering what reacts to a change; the seed
+//!   for a delta stream.
+//! - No second fan-out rule.
+
+use std::path::Path;
+
+/// What reacts to a write-set: the changed tables, the views reading them and
+/// the hooks attached to them.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Type {
+	pub Table:Vec<String>,
+
+	pub Views:Vec<String>,
+
+	pub Hooks:Vec<String>,
+}
+
+pub mod Plan;
+
+pub mod Last;
+
+pub mod Changes_Of;
+
+pub mod Table_Of;
+
+pub mod Last_Written;
+
+pub mod Change;
+

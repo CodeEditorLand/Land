@@ -1,0 +1,35 @@
+//! # LibraryStore::Flow::Stream: the per-commit delta feed over the commitlog
+//!
+//! ## Contract
+//!
+//! - `Since(Store, After)` MUST walk `Commitlog` rows with `Seq > After` and
+//!   fan each write set through `Fanout::Plan` into one `Step`.
+//! - `Cursor(Store)` MUST return the highest committed `Seq` (0 when empty) so
+//!   a reader can resume.
+//! - An empty log MUST yield no steps and a cursor of 0.
+//!
+//! ## Limits
+//!
+//! - `Stream` is the ordered, resumable feed on top of commitlog and fan-out.
+//! - No second commit feed.
+
+use std::path::Path;
+
+/// One committed transaction's fan-out: its sequence, tables, views, hooks.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Step {
+	pub Seq:u64,
+
+	pub Reducer:String,
+
+	pub Table:Vec<String>,
+
+	pub Views:Vec<String>,
+
+	pub Hooks:Vec<String>,
+}
+
+pub mod Since;
+
+pub mod Cursor;
+
