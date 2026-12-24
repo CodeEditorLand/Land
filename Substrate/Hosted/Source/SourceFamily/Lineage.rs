@@ -15,8 +15,8 @@
 /// Returns the independence lineage of a source: `Replay` collapses into
 /// `Probe` because the replay ledger is derived from the probe ledger.
 pub fn Fn(Source:&str) -> &'static str {
-	match super::Family::Fn(Source) {
-		super::Family::Replay => super::Family::Probe,
+	match super::Family::Classify::Fn(Source) {
+		super::Family::Replay::Const => super::Family::Probe::Const,
 
 		Other => Other,
 	}
