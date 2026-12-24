@@ -285,7 +285,7 @@ each variable.
 `Mountain` owns this phase.
 
 1. **`build.rs` tier propagation**
-   ([`Land/Element/Mountain/build.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/build.rs)).
+   ([`Land/Element/Mountain/Configuration/Build.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/build.rs)).
     - Mountain's build script calls `PropagateTierGating()` once per compile.
     - `EmitTierDefaults()` emits `cargo:rustc-env=Tier<Capability>=<Default>`.
     - It does so for every infrastructure tier and every per-subsystem tier.
@@ -310,7 +310,7 @@ each variable.
     - They do not silently no-op at runtime.
 
 3. **Runtime dispatch in `mod.rs`**
-   ([`Land/Element/Mountain/Source/IPC/WindServiceHandlers/mod.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/mod.rs)).
+   ([`Land/Element/Mountain/Configuration/Source/IPC/WindServiceHandlers.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/mod.rs)).
     - `mountain_ipc_invoke` declares
       `const TIER_<Name>: &str = env!("Tier<Name>", "<default>");` at the top.
     - Each per-subsystem dispatch arm therefore reads its tier from a
@@ -334,9 +334,9 @@ each variable.
       native Mountain handler.
 
 4. **Boot banner**
-   ([`Land/Element/Mountain/Source/LandFixTier.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/LandFixTier.rs)).
+   ([`Land/Element/Mountain/Configuration/Source/LandFixTier.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/LandFixTier.rs)).
     - `LogResolvedTiers()` is called from
-      [`Binary::Main::Entry::Fn`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Binary/Main/Entry.rs).
+      [`Binary::Main::Entry::Boot::Fn`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Binary/Main/Entry.rs).
     - The call happens before the Tokio runtime spins up.
     - Two lines are emitted.
         - The first lists every compile-baked infrastructure tier. It uses
@@ -516,9 +516,9 @@ each variable.
 | Maintain  | `Maintain Build`                                                                                                                                                        | `--flavor` argument and env fan-out          |
 | Maintain  | `Maintain Build`                                                                                                                                                        | Same flavor support for release builds       |
 | Maintain  | `Maintain Script Environment`                                                                                                                                           | Cargo feature derivation and esbuild define  |
-| Mountain  | [`Element/Mountain/build.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/build.rs)                                                                         | Cargo feature and `rustc-env` propagation    |
-| Mountain  | [`Element/Mountain/Source/LandFixTier.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/LandFixTier.rs)                                               | Runtime banner, both layers                  |
-| Mountain  | [`Element/Mountain/Source/IPC/WindServiceHandlers/mod.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/mod.rs)               | Per-subsystem `tier_routes_to_node` dispatch |
+| Mountain  | [`Element/Mountain/Configuration/Build.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/build.rs)                                                                         | Cargo feature and `rustc-env` propagation    |
+| Mountain  | [`Element/Mountain/Configuration/Source/LandFixTier.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/LandFixTier.rs)                                               | Runtime banner, both layers                  |
+| Mountain  | [`Element/Mountain/Configuration/Source/IPC/WindServiceHandlers.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/WindServiceHandlers/mod.rs)               | Per-subsystem `tier_routes_to_node` dispatch |
 | Cocoon    | [`Element/Cocoon/Source/Utility/Tier.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Utility/Tier.ts)                                                 | Node-side dispatcher                         |
 | Cocoon    | [`Element/Cocoon/Source/Bootstrap/Implementation/Cocoon/Main.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Bootstrap/Implementation/Cocoon/Main.ts) | `globalThis.__LandTiers` prelude             |
 | Wind      | [`Element/Wind/Source/Utility/Tier.ts`](https://github.com/CodeEditorLand/Wind/tree/Current/Source/Utility/Tier.ts)                                                     | Webview-side dispatcher                      |

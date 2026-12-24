@@ -91,7 +91,7 @@
 This workflow describes a conceptual test runner architecture.
 
 - Verify the implementation details against
-  [`Element/Mountain/Source/Environment/TestProvider/`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/TestProvider/).
+  [`Element/Mountain/Configuration/Source/Environment/Runtime/TestProvider/`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/TestProvider/).
 - Verify extension activation against
   [`Element/Cocoon/Source/Services/Extension.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Extension.ts).
 

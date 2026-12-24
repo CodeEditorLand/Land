@@ -40,7 +40,7 @@
 This workflow describes the user data synchronization architecture.
 
 - Verify against
-  [`Element/Mountain/Source/Environment/SynchronizationProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/SynchronizationProvider.rs)
+  [`Element/Mountain/Configuration/Source/Environment/Workspace/SynchronizationProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/SynchronizationProvider.rs)
   for the actual implementation.
 
 ---
