@@ -1,0 +1,73 @@
+//! # Eliminate::Stage::TypeScript::Entry::Loop: the repeat-until-none inlining loop
+
+use crate::Contract::Options;
+
+/// The inlining loop: one binding per pass until none is eligible. When
+/// `Validate` is set, each candidate is checked against the original text and
+/// a rewrite that adds an error code the original did not have stops the loop
+/// at the last good text.
+pub(in crate::Stage::TypeScript) fn Fn(
+	Source:&str,
+
+	FilePath:&str,
+
+	Options:&Options::Struct,
+
+	Validate:Option<crate::Stage::TypeScript::Validator::Type>,
+) -> crate::Contract::Result::Type<(Option<String>, usize)> {
+	let mut Working = Source.to_string();
+
+	let mut Inlined = 0usize;
+
+	let Path = std::path::Path::new(FilePath);
+
+	let mut Baseline:Option<Option<bbtree::unsync::BBTreeMap<String, usize>>> =
+		None;
+
+	loop {
+		match super::Pass::Fn(&Working, FilePath, Options)? {
+			Some(Next) => {
+				// The baseline is taken only when a candidate exists: a file
+				// with no eligible binding never pays for a type-check.
+				let Limit = Baseline.get_or_insert_with(|| {
+					Validate.and_then(|Check| Check(&Working, Path))
+				});
+
+				let Valid = match &*Limit {
+					Some(Limit) => {
+						match Validate.and_then(|Check| Check(&Next, Path)) {
+							Some(Candidate) => {
+								Candidate.iter().all(|(Code, Count)| {
+									*Count
+										<= Limit.get(Code).copied().unwrap_or(0)
+								})
+							},
+
+							None => true,
+						}
+					},
+
+					None => true,
+				};
+
+				match Valid {
+					true => {
+						Working = Next;
+
+						Inlined += 1;
+					},
+
+					false => break,
+				}
+			},
+
+			None => break,
+		}
+	}
+
+	match Inlined {
+		0 => Ok((None, 0)),
+
+		_ => Ok((Some(Working), Inlined)),
+	}
+}
