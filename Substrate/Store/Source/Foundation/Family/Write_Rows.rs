@@ -1,0 +1,108 @@
+//! # LibraryStore::Foundation::Family::Write_Rows
+
+use super::*;
+
+/// Replace a table's rows with the validated, JSON-encoded rows. When
+/// `Projection` names `(projection, schema)`, the same transaction writes the
+/// `Metadata/<projection>` row `{ Schema, Scope: "global" }`.
+pub fn Fn<T:Serialize>(
+	Store:&Path,
+
+	Name:&str,
+
+	At:TableDefinition<'static, &'static str, &'static [u8]>,
+
+	Rows:&[T],
+
+	Key:impl Fn(&T) -> String,
+
+	Validate:impl Fn(&Path, &T) -> Result<(), String>,
+
+	Projection:Option<(&'static str, &'static str)>,
+
+	Append:bool,
+
+	Scope:Option<fn(&T) -> String>,
+
+	Event:bool,
+) -> Result<usize, String> {
+	// Validate before opening the write transaction: a cross-table validation
+	// reads other tables, and redb refuses a second handle on the same file
+	// while one is open.
+	for Each in Rows {
+		Validate(Store, Each)?;
+	}
+
+	// Two rows with the same key would silently overwrite one another: refused
+	// before the write transaction opens.
+	let mut Seen:bbtree::unsync::BBTreeSet<String> =
+		bbtree::unsync::BBTreeSet::new();
+
+	for Each in Rows {
+		let At = Key(Each);
+
+		S!(Guard(
+			Seen.insert(At.clone()),
+			format!(
+				"duplicate key `{At}`: a family table holds one row per key"
+			)
+		));
+	}
+
+	let Count = Rows.len();
+
+	let Added:Vec<String> = Rows.iter().map(|Each| Key(Each)).collect();
+
+	// Serialize every row before the transaction opens: JSON encoding of a
+	// large table is a real share of a write, and doing it inside the
+	// transaction would hold the single-writer lock for that whole time.
+	let Encoded:Vec<(String, Vec<u8>)> = Rows
+		.iter()
+		.map(|Each| {
+			let Row_Key = Key(Each);
+
+			let Bytes = S!(Try(serde_json::to_vec(Each)))?;
+
+			Ok((Row_Key, Bytes))
+		})
+		.collect::<Result<Vec<_>, String>>()?;
+
+	// `Scope` names a field whose value is the key's first segment: only rows
+	// owned by the incoming rows' scopes are replaced, the other scopes in the
+	// same table survive.
+	let Owners:Option<bbtree::unsync::BBTreeSet<String>> =
+		Scope.map(|Scope| Rows.iter().map(|Each| Scope(Each)).collect());
+
+	crate::Foundation::Family::Txn::Fn(Store, || {
+		let Removed_Raw =
+			Write_Active::Fn(At, &Encoded, &Owners, Projection, Append)?;
+
+		// A key removed and re-inserted in the same write is an update, not a
+		// delete: the net removed set excludes the keys the write adds.
+		let Removed:Vec<String> =
+			Removed_Raw.into_iter().filter(|One| !Seen.contains(One)).collect();
+
+		// The write set entry is `Name:Count` plus the added and removed keys
+		// separated by unit/record separators, so a reader can diff rows per
+		// commit (`Fanout::Changes_Of`).
+		Pending_Writes.with(|Cell| {
+			Cell.borrow_mut().push(format!(
+				"{Name}:{Count}\u{1}{}\u{1}{}",
+				Added.join("\u{2}"),
+				Removed.join("\u{2}")
+			));
+		});
+
+		if Event {
+			Pending_Events.with(|Cell| Cell.borrow_mut().push(At));
+		}
+
+		// The reducers attached to this family (`After` / `Write`) run in the
+		// same transaction; a hook failure aborts the write with it.
+		crate::Flow::Hook::Dispatch::Fn(Store, Name, "After")?;
+
+		Ok(())
+	})?;
+
+	Ok(Count)
+}
