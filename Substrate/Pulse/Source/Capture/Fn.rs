@@ -1,0 +1,19 @@
+//! # Pulse::Capture::Fn: capture one record into the process-wide ring
+//!
+//! ## Contract
+//!
+//! - `Fn(<Word>, <Field>)` MUST push one cleaned entry into the process-wide
+//!   development ring.
+//!
+//! ## Limits
+//!
+//! - A poisoned lock is ignored; the record is dropped.
+
+use Evidential::Record::Word::Enum::Enum as Word;
+
+/// Capture one record into the process-wide development ring.
+pub fn Fn(Word:Word, Field:&[&str]) {
+	if let Ok(mut Each) = crate::Plane::Fn::Fn().lock() {
+		Each.Push(Word, Field);
+	}
+}

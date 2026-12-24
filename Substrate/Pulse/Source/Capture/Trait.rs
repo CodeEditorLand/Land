@@ -1,0 +1,17 @@
+//! # Pulse::Capture::Trait: a sink for development records
+//!
+//! ## Contract
+//!
+//! - `Record(&mut self, <Word>, <Field>)` MUST capture one record.
+//!
+//! ## Limits
+//!
+//! - The trait owns no storage; implementers decide what a record becomes.
+
+use Evidential::Record::Word::Enum::Enum as Word;
+
+/// A sink for development records.
+pub trait Trait {
+	/// Capture one record.
+	fn Record(&mut self, Word:Word, Field:&[&str]);
+}
