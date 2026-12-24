@@ -2,7 +2,7 @@
 //!
 //! ## Contract
 //!
-//! - `Summary::Type::New` MUST keep language, items, imports and bytes.
+//! - `Summary::Type::Struct::New` MUST keep language, items, imports and bytes.
 //! - `Count(<Kind>)` MUST count only items of that kind in source order.
 //! - The summary MUST round-trip through JSON (serde).
 //!
@@ -30,75 +30,12 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Syntactic::Summary;
+//! Schema index: declares the test leaves under `Summary/`; each leaf owns one test.
+#[path = "Summary/new_keeps_language_items_imports_and_bytes.rs"]
+pub mod new_keeps_language_items_imports_and_bytes;
 
-#[test]
-fn new_keeps_language_items_imports_and_bytes() {
-	let Items = vec![
-		Summary::Item {
-			Kind:String::from("struct"),
-			Name:String::from("Beta"),
-		},
-		Summary::Item { Kind:String::from("fn"), Name:String::from("Epsilon") },
-	];
+#[path = "Summary/count_counts_only_the_requested_kind.rs"]
+pub mod count_counts_only_the_requested_kind;
 
-	let Imports = vec![String::from("std::fmt"), String::from("crate::a")];
-
-	let One = Summary::Type::New("Rust", Items.clone(), Imports.clone(), 42);
-
-	assert_eq!(One.Language, "Rust");
-
-	assert_eq!(One.Items, Items);
-
-	assert_eq!(One.Imports, Imports);
-
-	assert_eq!(One.Bytes, 42);
-}
-
-#[test]
-fn count_counts_only_the_requested_kind() {
-	let One = Summary::Type::New(
-		"TypeScript",
-		vec![
-			Summary::Item {
-				Kind:String::from("class"),
-				Name:String::from("A"),
-			},
-			Summary::Item {
-				Kind:String::from("function"),
-				Name:String::from("f"),
-			},
-			Summary::Item {
-				Kind:String::from("class"),
-				Name:String::from("B"),
-			},
-		],
-		vec![],
-		0,
-	);
-
-	assert_eq!(One.Count("class"), 2);
-
-	assert_eq!(One.Count("function"), 1);
-
-	assert_eq!(One.Count("missing"), 0);
-}
-
-#[test]
-fn summary_round_trips_through_json() {
-	let One = Summary::Type::New(
-		"Rust",
-		vec![Summary::Item {
-			Kind:String::from("mod"),
-			Name:String::from("Alpha"),
-		}],
-		vec![String::from("std::fmt")],
-		17,
-	);
-
-	let Text = serde_json::to_string(&One).expect("serializes");
-
-	let Back:Summary::Type = serde_json::from_str(&Text).expect("deserializes");
-
-	assert_eq!(Back, One);
-}
+#[path = "Summary/summary_round_trips_through_json.rs"]
+pub mod summary_round_trips_through_json;
