@@ -20,11 +20,11 @@ use proc_macro2::{
 	TokenStream as Stream,
 };
 use quote::quote;
-use Lexical::Piece::Piece;
+use Lexical::Lexeme::Piece::Enum as Piece;
 
 /// Compile a local block into a forwarding wrapper token stream.
 pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
-	let Block = Lexical::Block::Fn(Pieces)?;
+	let Block = Lexical::Declare::Block::Fn::Fn(Pieces)?;
 
 	if !Block.Local {
 		return Err(String::from(
@@ -33,7 +33,7 @@ pub(crate) fn Fn(Pieces:&[Piece]) -> Result<Stream, String> {
 		));
 	}
 
-	let Table = Lexical::Table::From_Block(Block)?;
+	let Table = Lexical::Pipeline::Table::From_Block::Fn(Block)?;
 
 	let Macro_Name =
 		Pm_Ident::new(Table.Name.as_deref().unwrap_or("T"), Span::call_site());

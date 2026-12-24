@@ -37,7 +37,10 @@
 use proc_macro::TokenStream;
 use proc_macro2::TokenStream as Stream;
 use quote::quote;
-use Lexical::Piece::{From_Stream, To_Stream};
+use Lexical::Lexeme::Piece::Convert::{
+	From_Stream::Fn as From_Stream,
+	To_Stream::Fn as To_Stream,
+};
 
 mod Compile;
 
@@ -55,7 +58,7 @@ mod Test;
 pub fn T(Input:TokenStream) -> TokenStream {
 	let Stream = Stream::from(Input);
 
-	match Compile::Fn().and_then(|Table| Table.Expand(&From_Stream(Stream))) {
+	match Compile::Fn::Fn().and_then(|Table| Table.Expand(&From_Stream(Stream))) {
 		Ok(Output) => To_Stream(&Output).into(),
 
 		Err(Why) => Error::Fn(Why),
@@ -64,12 +67,12 @@ pub fn T(Input:TokenStream) -> TokenStream {
 
 /// Expand one local lexeme call `Local!(V, Name(...))`.
 #[proc_macro]
-pub fn Local(Input:TokenStream) -> TokenStream { Local::Fn(Input) }
+pub fn Local(Input:TokenStream) -> TokenStream { Local::Entry::Fn(Input) }
 
 /// Emit the shared lexicon's reference table (derived from the table).
 #[proc_macro]
 pub fn reference(_Input:TokenStream) -> TokenStream {
-	match Compile::Fn() {
+	match Compile::Fn::Fn() {
 		Ok(Table) => {
 			let Literal = proc_macro2::Literal::string(&Table.Reference());
 
