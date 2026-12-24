@@ -1,0 +1,12 @@
+//! # Syntactic::Test::Library::a_file_that_does_not_parse_is_refused
+
+use std::path::Path;
+
+use crate::Support::Walk::Fn as Walk;
+
+#[test]
+fn Fn() {
+	let Fault = Syntactic::Rust::Fn::Fn("fn broken( {").unwrap_err();
+
+	assert!(matches!(Fault, Syntactic::Fault::Enum::Parse(_)), "got {Fault:?}");
+}
