@@ -1,0 +1,21 @@
+//! # LibraryStore::Build::Projector::Render::Inventory::Manifests: the `Manifests` projection recipe
+//!
+//! ## Contract
+//!
+//! - `Fn(<Store>, <Element>) -> Result<String, String>`: renders the
+//!   `Manifests` projection from the store rows.
+//!
+//! ## Limits
+//!
+//! - One recipe arm; the dispatcher is `Projector::Render::Fn`.
+
+use std::path::Path;
+
+use crate::Build::Model;
+
+/// Renders the `Manifests` projection from the store rows.
+pub fn Fn(Store:&Path, Element:&str) -> Result<String, String> {
+	let Rows = S!(crate::Build::Manifest::Read(Store) |> Default);
+
+	Ok(Model::Manifests::Fn(Element, "working-tree", &Rows))
+}
