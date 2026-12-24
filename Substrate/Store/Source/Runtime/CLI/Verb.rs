@@ -36,23 +36,23 @@ pub enum Enum {
 	#[command(name = "Publish")]
 	Publish {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The Element that produced the artefact
-		#[arg(long = "Element")]
+		#[arg(long = "Element", alias = "element")]
 		Element:String,
 
 		/// What kind of artefact: Tree, Pages, File, Sidecar
-		#[arg(long = "Kind")]
+		#[arg(long = "Kind", alias = "kind")]
 		Kind:String,
 
 		/// The tree-relative address of the artefact
-		#[arg(long = "At")]
+		#[arg(long = "At", alias = "at")]
 		At:String,
 
 		/// The product variant, or empty for all of them
-		#[arg(long = "Variant", default_value = "")]
+		#[arg(long = "Variant", default_value = "", alias = "variant")]
 		Variant:String,
 	},
 
@@ -60,7 +60,7 @@ pub enum Enum {
 	#[command(name = "Ask")]
 	Ask {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -68,11 +68,11 @@ pub enum Enum {
 	#[command(name = "Poll")]
 	Poll {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// Each needed artefact as `From/Kind[/Variant]`; repeatable
-		#[arg(long = "Need", value_delimiter = ',', required = true)]
+		#[arg(long = "Need", value_delimiter = ',', required = true, alias = "need")]
 		Need:Vec<String>,
 	},
 
@@ -80,7 +80,7 @@ pub enum Enum {
 	#[command(name = "Services")]
 	Services {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -88,11 +88,11 @@ pub enum Enum {
 	#[command(name = "Channels")]
 	Channels {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// Only this channel id
-		#[arg(long = "Filter")]
+		#[arg(long = "Filter", alias = "filter")]
 		Filter:Option<String>,
 	},
 
@@ -100,7 +100,7 @@ pub enum Enum {
 	#[command(name = "Changes")]
 	Changes {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -108,7 +108,7 @@ pub enum Enum {
 	#[command(name = "Machines")]
 	Machines {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -116,7 +116,7 @@ pub enum Enum {
 	#[command(name = "Plans")]
 	Plans {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -124,11 +124,11 @@ pub enum Enum {
 	#[command(name = "PlanShow")]
 	PlanShow {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The plan id
-		#[arg(long = "Id")]
+		#[arg(long = "Id", alias = "id")]
 		ID:String,
 	},
 
@@ -136,7 +136,7 @@ pub enum Enum {
 	#[command(name = "Hosts")]
 	Hosts {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -144,11 +144,11 @@ pub enum Enum {
 	#[command(name = "Consumers")]
 	Consumers {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// Only this context
-		#[arg(long = "Context")]
+		#[arg(long = "Context", alias = "context")]
 		Context:Option<String>,
 	},
 
@@ -156,11 +156,11 @@ pub enum Enum {
 	#[command(name = "Consumer")]
 	Consumer {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The service row key (`ID@Module`)
-		#[arg(long = "Service")]
+		#[arg(long = "Service", alias = "service")]
 		Service:String,
 	},
 
@@ -168,7 +168,7 @@ pub enum Enum {
 	#[command(name = "Surface")]
 	Surface {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -176,11 +176,11 @@ pub enum Enum {
 	#[command(name = "Reach")]
 	Reach {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// Only pairs whose service or channel contains this text
-		#[arg(long = "Filter")]
+		#[arg(long = "Filter", alias = "filter")]
 		Filter:Option<String>,
 	},
 
@@ -188,11 +188,11 @@ pub enum Enum {
 	#[command(name = "Steps")]
 	Steps {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// Only this procedure or step id prefix
-		#[arg(long = "Procedure")]
+		#[arg(long = "Procedure", alias = "procedure")]
 		Procedure:Option<String>,
 	},
 
@@ -200,11 +200,11 @@ pub enum Enum {
 	#[command(name = "Schema")]
 	Schema {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// Only rows whose name or id contains this text
-		#[arg(long = "Filter")]
+		#[arg(long = "Filter", alias = "filter")]
 		Filter:Option<String>,
 	},
 
@@ -212,11 +212,11 @@ pub enum Enum {
 	#[command(name = "Boundary")]
 	Boundary {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// `noschema`, `channels`, or a service name fragment
-		#[arg(long = "Filter")]
+		#[arg(long = "Filter", alias = "filter")]
 		Filter:Option<String>,
 	},
 
@@ -224,11 +224,11 @@ pub enum Enum {
 	#[command(name = "Host")]
 	Host {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The host id
-		#[arg(long = "Id")]
+		#[arg(long = "Id", alias = "id")]
 		ID:String,
 	},
 
@@ -236,7 +236,7 @@ pub enum Enum {
 	#[command(name = "Routes")]
 	Routes {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -244,7 +244,7 @@ pub enum Enum {
 	#[command(name = "Rails")]
 	Rails {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -252,15 +252,15 @@ pub enum Enum {
 	#[command(name = "Project")]
 	Project {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The Element to project
-		#[arg(long = "Element")]
+		#[arg(long = "Element", alias = "element")]
 		Element:String,
 
 		/// The directory the projections are written into
-		#[arg(long = "Dir")]
+		#[arg(long = "Dir", alias = "dir")]
 		Dir:String,
 	},
 
@@ -268,11 +268,11 @@ pub enum Enum {
 	#[command(name = "Select")]
 	Select {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The composition id
-		#[arg(long = "Composition")]
+		#[arg(long = "Composition", alias = "composition")]
 		Composition:String,
 	},
 
@@ -280,7 +280,7 @@ pub enum Enum {
 	#[command(name = "Defaults")]
 	Defaults {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -288,7 +288,7 @@ pub enum Enum {
 	#[command(name = "Subscriptions")]
 	Subscriptions {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -296,7 +296,7 @@ pub enum Enum {
 	#[command(name = "Touches")]
 	Touches {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -304,7 +304,7 @@ pub enum Enum {
 	#[command(name = "Manifests")]
 	Manifests {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -312,15 +312,15 @@ pub enum Enum {
 	#[command(name = "Composition")]
 	Composition {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The composition id
-		#[arg(long = "Id")]
+		#[arg(long = "Id", alias = "id")]
 		ID:String,
 
 		/// Where the crate is written
-		#[arg(long = "Out")]
+		#[arg(long = "Out", alias = "out")]
 		Out:Option<String>,
 	},
 
@@ -328,15 +328,15 @@ pub enum Enum {
 	#[command(name = "Verify")]
 	Verify {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The composition id
-		#[arg(long = "Composition")]
+		#[arg(long = "Composition", alias = "composition")]
 		Composition:String,
 
 		/// The binary to verify
-		#[arg(long = "Binary")]
+		#[arg(long = "Binary", alias = "binary")]
 		Binary:String,
 	},
 
@@ -344,11 +344,11 @@ pub enum Enum {
 	#[command(name = "Keys")]
 	Keys {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// Only this family
-		#[arg(long = "Family")]
+		#[arg(long = "Family", alias = "family")]
 		Family:Option<String>,
 	},
 
@@ -356,7 +356,7 @@ pub enum Enum {
 	#[command(name = "Checks")]
 	Checks {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -364,7 +364,7 @@ pub enum Enum {
 	#[command(name = "Reducers")]
 	Reducers {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -372,7 +372,7 @@ pub enum Enum {
 	#[command(name = "Freeze")]
 	Freeze {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -380,7 +380,7 @@ pub enum Enum {
 	#[command(name = "Concepts")]
 	Concepts {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -388,7 +388,7 @@ pub enum Enum {
 	#[command(name = "Fanout")]
 	Fanout {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -396,11 +396,11 @@ pub enum Enum {
 	#[command(name = "Columns")]
 	Columns {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// Only this table
-		#[arg(long = "Table")]
+		#[arg(long = "Table", alias = "table")]
 		Table:Option<String>,
 	},
 
@@ -408,11 +408,11 @@ pub enum Enum {
 	#[command(name = "Listeners")]
 	Listeners {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// Only updates after this sequence number
-		#[arg(long = "After")]
+		#[arg(long = "After", alias = "after")]
 		After:Option<u64>,
 	},
 
@@ -420,11 +420,11 @@ pub enum Enum {
 	#[command(name = "Refresh")]
 	Refresh {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The view to refresh
-		#[arg(long = "View")]
+		#[arg(long = "View", alias = "view")]
 		View:String,
 	},
 
@@ -432,19 +432,19 @@ pub enum Enum {
 	#[command(name = "Migrate")]
 	Migrate {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The projection to migrate
-		#[arg(long = "Projection")]
+		#[arg(long = "Projection", alias = "projection")]
 		Projection:String,
 
 		/// The declared state
-		#[arg(long = "Declared")]
+		#[arg(long = "Declared", alias = "declared")]
 		Declared:String,
 
 		/// The change to apply
-		#[arg(long = "Change")]
+		#[arg(long = "Change", alias = "change")]
 		Change:String,
 	},
 
@@ -452,7 +452,7 @@ pub enum Enum {
 	#[command(name = "Check")]
 	Check {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -460,11 +460,11 @@ pub enum Enum {
 	#[command(name = "Eval")]
 	Eval {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The key to evaluate
-		#[arg(long = "Key")]
+		#[arg(long = "Key", alias = "key")]
 		Key:String,
 	},
 
@@ -472,7 +472,7 @@ pub enum Enum {
 	#[command(name = "Route")]
 	Route {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -480,23 +480,23 @@ pub enum Enum {
 	#[command(name = "Plan")]
 	Plan {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The plan id
-		#[arg(long = "Id")]
+		#[arg(long = "Id", alias = "id")]
 		ID:String,
 
 		/// The plan file to read
-		#[arg(long = "File")]
+		#[arg(long = "File", alias = "file")]
 		File:String,
 
 		/// The plan revision
-		#[arg(long = "Revision")]
+		#[arg(long = "Revision", alias = "revision")]
 		Revision:String,
 
 		/// The derivation, or `ingest`
-		#[arg(long = "Derivation", default_value = "ingest")]
+		#[arg(long = "Derivation", default_value = "ingest", alias = "derivation")]
 		Derivation:String,
 	},
 
@@ -504,7 +504,7 @@ pub enum Enum {
 	#[command(name = "Machine")]
 	Machine {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 
@@ -512,19 +512,19 @@ pub enum Enum {
 	#[command(name = "Advance")]
 	Advance {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The machine name
-		#[arg(long = "Machine")]
+		#[arg(long = "Machine", alias = "machine")]
 		Machine:String,
 
 		/// The from state
-		#[arg(long = "From")]
+		#[arg(long = "From", alias = "from")]
 		From:String,
 
 		/// The event
-		#[arg(long = "Event")]
+		#[arg(long = "Event", alias = "event")]
 		Event:String,
 	},
 
@@ -532,35 +532,35 @@ pub enum Enum {
 	#[command(name = "Change")]
 	Change {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The changed path
-		#[arg(long = "Path")]
+		#[arg(long = "Path", alias = "path")]
 		Path:String,
 
 		/// The digest before
-		#[arg(long = "Before")]
+		#[arg(long = "Before", alias = "before")]
 		Before:String,
 
 		/// The digest after
-		#[arg(long = "After")]
+		#[arg(long = "After", alias = "after")]
 		After:String,
 
 		/// The predicate that was checked
-		#[arg(long = "Predicate")]
+		#[arg(long = "Predicate", alias = "predicate")]
 		Predicate:String,
 
 		/// The gate that was checked
-		#[arg(long = "Gate")]
+		#[arg(long = "Gate", alias = "gate")]
 		Gate:String,
 
 		/// The verdict
-		#[arg(long = "Verdict")]
+		#[arg(long = "Verdict", alias = "verdict")]
 		Verdict:String,
 
 		/// The tree-relative address of the change
-		#[arg(long = "At")]
+		#[arg(long = "At", alias = "at")]
 		At:String,
 	},
 
@@ -568,35 +568,35 @@ pub enum Enum {
 	#[command(name = "Land")]
 	Land {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 
 		/// The Land root
-		#[arg(long = "Root")]
+		#[arg(long = "Root", alias = "root")]
 		Root:String,
 
 		/// The landed path
-		#[arg(long = "Path")]
+		#[arg(long = "Path", alias = "path")]
 		Path:String,
 
 		/// The digest before
-		#[arg(long = "Before")]
+		#[arg(long = "Before", alias = "before")]
 		Before:String,
 
 		/// The predicate that was checked
-		#[arg(long = "Predicate")]
+		#[arg(long = "Predicate", alias = "predicate")]
 		Predicate:String,
 
 		/// The gate that was checked
-		#[arg(long = "Gate")]
+		#[arg(long = "Gate", alias = "gate")]
 		Gate:String,
 
 		/// The verdict
-		#[arg(long = "Verdict")]
+		#[arg(long = "Verdict", alias = "verdict")]
 		Verdict:String,
 
 		/// The tree-relative address of the change
-		#[arg(long = "At")]
+		#[arg(long = "At", alias = "at")]
 		At:String,
 	},
 
@@ -604,7 +604,7 @@ pub enum Enum {
 	#[command(name = "Normalise")]
 	Normalise {
 		/// The store path
-		#[arg(long = "Store")]
+		#[arg(long = "Store", alias = "store")]
 		Store:String,
 	},
 }
