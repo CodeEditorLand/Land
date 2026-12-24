@@ -216,7 +216,7 @@ for the full catalog.
 
 ## Environment Snapshot at Boot 📸
 
-`Element/Mountain/Source/LandFixTier.rs` logs the active tier values at boot.
+`Element/Mountain/Configuration/Source/LandFixTier.rs` logs the active tier values at boot.
 For filesystem debugging, run with the recommended profile:
 
 ```bash

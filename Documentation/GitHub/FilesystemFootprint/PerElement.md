@@ -82,7 +82,7 @@ Element write?".
 | `Common`   | no                     | no                   | Abstract crate; no filesystem writes                                                                        |
 | `Echo`     | no                     | no                   | Scheduler; no filesystem writes                                                                             |
 | `Worker`   | no                     | no                   | Service Worker; no filesystem writes                                                                        |
-| `Exchange` | no                     | yes (`Publish` only) | `<Root>/Target/Knowledge.redb` (or `--Store`); writes the `Store::Export` family                            |
+| `Exchange` | no                     | yes (`Publish` only) | `<Root>/Target/Knowledge.redb` (or `--Store`); writes the `Store::Interface::Export` family                            |
 | `Rest`     | no                     | no                   | OXC bindings; no filesystem writes                                                                          |
 
 ```mermaid

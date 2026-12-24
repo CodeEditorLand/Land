@@ -132,10 +132,10 @@ location for some sandboxing-related operations. An experiment must confirm that
 
 **Touches:**
 
-- `Element/Mountain/Source/Binary/Main/AppLifecycle.rs` (userdata seeder).
-- `Element/Mountain/Source/IPC/WindServiceHandlers/Utilities/UserdataDir/*`.
-- `Element/Mountain/Source/IPC/DevLog/AppDataPrefix.rs` (path discoverer).
-- `Element/Mountain/Source/ProcessManagement/InitializationData.rs` (machine-id
+- `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle.rs` (userdata seeder).
+- `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/UserdataDir/*`.
+- `Element/Mountain/Configuration/Source/IPC/DevLog/Path/AppDataPrefix.rs` (path discoverer).
+- `Element/Mountain/Configuration/Source/ProcessManagement/InitializationData.rs` (machine-id
   resolver).
 
 ---
@@ -161,7 +161,7 @@ Workbench userdata needs careful handling so settings do not reset.
 **Touches:**
 
 - `Element/Mountain/tauri.conf.json` (per-profile template).
-- `Element/Maintain/Source/Build/*` (identifier composer).
+- `Element/Maintain/Configuration/Source/Build/*` (identifier composer).
 - A one-shot migration tool in `Maintain/Migration/`.
 
 ---
@@ -181,7 +181,7 @@ run forever. The fix is mechanical once the log root is single-source.
 
 **Touches:**
 
-- `Element/Mountain/Source/IPC/DevLog/*`.
+- `Element/Mountain/Configuration/Source/IPC/DevLog/*`.
 - One new boot hook to prune on start.
 - New env vars - `LogRetention`, `LogMaxSize`, `LogPruneOnBoot` - with registry
   entries in
@@ -207,7 +207,7 @@ and ignoring it on read for now. It is expensive to retrofit later.
 
 **Touches:**
 
-- `Element/Mountain/Source/Binary/Main/AppLifecycle.rs` (boot-time migration
+- `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle.rs` (boot-time migration
   step).
 - New crate `Element/Mountain/Source/Migration/` for schema migrations.
 - Optional `RetainPreviousSchemaVersions=<N>` env var to bound rollback snapshot
@@ -253,7 +253,7 @@ entries.
 **Touches:**
 
 - New CLI flag handler in
-  `Element/Mountain/Source/Binary/Initialize/CLIParse.rs`.
+  `Element/Mountain/Configuration/Source/Binary/Initialize/CLIParse.rs`.
 - Path enumeration via the centralised resolvers: FiddeeRoot, UserdataDir, and
   `PathResolver`.
 - Optional UI surface in the workbench (`File`, then `Uninstall...`).
@@ -270,9 +270,9 @@ Default tier value: `On`, for backwards-compatible boot behaviour.
 
 **Touches:**
 
-- `Element/Mountain/Source/Binary/Main/AppLifecycle.rs`.
-- `Element/Mountain/build.rs` tier registry.
-- `Element/Mountain/Source/LandFixTier.rs` runtime banner.
+- `Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle.rs`.
+- `Element/Mountain/Configuration/Build.rs` tier registry.
+- `Element/Mountain/Configuration/Source/LandFixTier.rs` runtime banner.
 - VS Code Dependency: relax the `stat` probe in `extensions/agent/`, or
   whichever path triggers the original error.
 
@@ -338,10 +338,10 @@ state and vice versa.
 
 **Touches:**
 
-- `Element/Air/Source/Updates/UpdateManager.rs` (configured paths).
-- `Element/Air/Source/Authentication/CredentialsStore.rs` (credentials store
+- `Element/Air/Configuration/Source/Updates/Manager/UpdateManager.rs` (configured paths).
+- `Element/Air/Configuration/Source/Authentication/CredentialsStore.rs` (credentials store
   path).
-- `Element/Air/Source/Downloader/DownloadManager.rs` (cache directory).
+- `Element/Air/Configuration/Source/Downloader/DownloadManager.rs` (cache directory).
 - `Air`'s configuration file format - new schema version, which is option D's
   territory.
 
@@ -349,7 +349,7 @@ state and vice versa.
 
 ## K. OS Keychain Enumeration 🔐
 
-[`Element/Mountain/Source/Environment/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/SecretProvider.rs)
+[`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/SecretProvider.rs)
 writes through the `keyring` crate, but `Land` does not enumerate the entries it
 creates. A complete uninstall requires either user-side commands or per-OS API
 enumeration:
@@ -368,7 +368,7 @@ enumeration:
 
 **Touches:**
 
-- `Element/Mountain/Source/Environment/SecretProvider.rs` (record service name
+- `Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs` (record service name
   on every write).
 - Option F, the self-uninstall implementation.
 

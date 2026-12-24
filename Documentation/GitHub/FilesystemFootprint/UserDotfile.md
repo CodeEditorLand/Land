@@ -53,7 +53,7 @@ touch a single file per Element.
 
 | Source of truth        | File                                                                      |
 | ---------------------- | ------------------------------------------------------------------------- |
-| `Rust`, `Mountain`     | `Element/Mountain/Source/IPC/WindServiceHandlers/Utilities/FiddeeRoot.rs` |
+| `Rust`, `Mountain`     | `Element/Mountain/Configuration/Source/IPC/WindServiceHandlers/Shared/Utilities/Path/FiddeeRoot.rs` |
 | `TypeScript`, `Cocoon` | `Element/Cocoon/Source/Platform/FiddeeRoot.ts`                            |
 | Constant               | `DOTFILE_NAME = ".fiddee"`                                                |
 

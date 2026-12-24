@@ -296,7 +296,7 @@ Cross-OS summary of what a complete cleanup touches.
 
 ## OS Keychain / Credential Store 🔐
 
-[`Element/Mountain/Source/Environment/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/SecretProvider.rs)
+[`Element/Mountain/Configuration/Source/Environment/Language/SecretProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/SecretProvider.rs)
 writes through the `keyring` crate. That crate delegates to the OS backends
 below.
 

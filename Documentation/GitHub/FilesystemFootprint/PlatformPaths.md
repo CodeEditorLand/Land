@@ -82,7 +82,7 @@ graph TB
     OS -->|fallback| TM[std::env::temp_dir]
 ```
 
-`Element/Mountain/Source/IPC/DevLog/WriteToFile.rs`:
+`Element/Mountain/Configuration/Source/IPC/DevLog/Sink/WriteToFile.rs`:
 
 ```rust
 let Base = match AppDataPrefix::Fn() {
@@ -139,7 +139,7 @@ Producers above resolve to the following files in the `Mountain` Element:
 - [`Source/Environment/StorageProvider.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/Environment/StorageProvider.rs)
 - [`Source/IPC/DevLog/WriteToFile.rs`](https://github.com/CodeEditorLand/Mountain/tree/Current/Source/IPC/DevLog/WriteToFile.rs)
 
-`Element/Mountain/Source/ProcessManagement/InitializationData.rs`:
+`Element/Mountain/Configuration/Source/ProcessManagement/InitializationData.rs`:
 
 ```rust
 async fn get_or_generate_machine_id(app_data_dir:&PathBuf) -> String {
@@ -190,7 +190,7 @@ The two `TypeScript` producers live in the `Cocoon` Element:
 - [`Source/Services/Mountain/Client/Service.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/Mountain/Client/Service.ts)
 - [`Source/Services/gRPC/Server/Service.ts`](https://github.com/CodeEditorLand/Cocoon/tree/Current/Source/Services/gRPC/Server/Service.ts)
 
-`Element/Mountain/Source/Environment/Terminal/ShellIntegration.rs`:
+`Element/Mountain/Configuration/Source/Environment/Runtime/Terminal/Computation/Compute.rs`:
 
 ```rust
 let TmpDir = std::env::temp_dir().join(format!("land-zsh-integration-{}", std::process::id()));
@@ -375,7 +375,7 @@ not have those tools installed, these dirs nonetheless persist after `Land`'s
 first boot. Candidate for tier-gating: see
 [section G of `Encapsulation.md`](https://github.com/CodeEditorLand/Land/tree/Current/Documentation/GitHub/FilesystemFootprint/Encapsulation.md).
 
-`Element/Mountain/Source/Binary/Main/AppLifecycle.rs`:
+`Element/Mountain/Configuration/Source/Binary/Main/AppLifecycle.rs`:
 
 ```rust
 HomeDir.join(".claude/agents"),
