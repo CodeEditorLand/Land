@@ -1,0 +1,35 @@
+//! # Composite::Material::Material::Check: Material::Check
+
+use super::Struct as Material;
+use crate::Vocabulary::Catalogue::Division::Enum as Division;
+
+impl Material {
+	/// Check that the material names an operation and both kinds.
+	pub fn Check(&self) -> Result<(), String> {
+		if self.Name.is_empty() {
+			return Err(String::from("material has no name"));
+		}
+
+		if self.Operation.is_empty() {
+			return Err(format!("material `{}` has no Operation", self.Name));
+		}
+
+		if !self.Division.Has_Operation(&self.Operation) {
+			return Err(format!(
+				"material `{}` names Operation `{}` outside Division `{}`",
+				self.Name,
+				self.Operation,
+				self.Division.Name()
+			));
+		}
+
+		if self.Input.is_empty() || self.Output.is_empty() {
+			return Err(format!(
+				"material `{}` must name its input and output kinds",
+				self.Name
+			));
+		}
+
+		Ok(())
+	}
+}
