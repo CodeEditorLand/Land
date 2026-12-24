@@ -15,6 +15,9 @@
 //!
 //! Because: the pair is the reified application, so the beta law and the
 //! refusal passthrough are the two contracts that matter.
+//!
+//! Schema index: declares the test leaves under `For/` and the shared `Support`
+//! fixture; each leaf owns one test.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -35,63 +38,19 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Kernel::{For::For, Recursor::Recursor};
+#[path = "For/Apply_Equals_The_Recursor_On_The_Fact.rs"]
+pub mod Apply_Equals_The_Recursor_On_The_Fact;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-struct Double;
+#[path = "For/Apply_Passes_A_Refusal_Through.rs"]
+pub mod Apply_Passes_A_Refusal_Through;
 
-impl Recursor<u32> for Double {
-	type Out = u32;
+#[path = "For/Into_Parts_Returns_Both.rs"]
+pub mod Into_Parts_Returns_Both;
 
-	fn Apply(&self, Fact:u32) -> u32 { Fact * 2 }
-}
+#[path = "For/Map_Preserves_The_Recursor.rs"]
+pub mod Map_Preserves_The_Recursor;
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-struct Refuse;
+#[path = "For/New_Keeps_Recursor_And_Fact.rs"]
+pub mod New_Keeps_Recursor_And_Fact;
 
-impl Recursor<u32> for Refuse {
-	type Out = Result<u32, String>;
-
-	fn Apply(&self, Fact:u32) -> Result<u32, String> {
-		Err(format!("refused {Fact}"))
-	}
-}
-
-#[test]
-fn new_keeps_recursor_and_fact() {
-	let One = For::New(Double, 3u32);
-
-	assert_eq!(One.Recursor, Double);
-
-	assert_eq!(One.Fact, 3);
-}
-
-#[test]
-fn into_parts_returns_both() {
-	let (Recursor, Fact) = For::New(Double, 3u32).Into_Parts();
-
-	assert_eq!(Recursor, Double);
-
-	assert_eq!(Fact, 3);
-}
-
-#[test]
-fn map_preserves_the_recursor() {
-	let Mapped = For::New(Double, 3u32).Map(|Each| Each + 1);
-
-	assert_eq!(Mapped.Recursor, Double);
-
-	assert_eq!(Mapped.Fact, 4);
-
-	assert_eq!(Mapped.Apply(), 8);
-}
-
-#[test]
-fn apply_equals_the_recursor_on_the_fact() {
-	assert_eq!(For::New(Double, 3u32).Apply(), Double.Apply(3));
-}
-
-#[test]
-fn apply_passes_a_refusal_through() {
-	assert_eq!(For::New(Refuse, 3u32).Apply(), Err(String::from("refused 3")));
-}
+mod Support;

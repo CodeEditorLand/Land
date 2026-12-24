@@ -19,6 +19,9 @@
 //!
 //! Because: `Algebra` and `Coalgebra` are exercised through minimal test
 //! implementations so the trait contract is pinned without a production owner.
+//!
+//! Schema index: declares the test leaves under `Algebra/` and the shared
+//! `Support` fixture; each leaf owns one test.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -39,58 +42,16 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Kernel::{Algebra::Algebra, Coalgebra::Coalgebra, Shape::Shape};
+#[path = "Algebra/Algebra_And_Coalgebra_Are_Pure.rs"]
+pub mod Algebra_And_Coalgebra_Are_Pure;
 
-struct Count;
+#[path = "Algebra/Algebra_And_Coalgebra_Round_Trip_Shape.rs"]
+pub mod Algebra_And_Coalgebra_Round_Trip_Shape;
 
-impl Algebra<Shape, usize> for Count {
-	fn Fold(&self, Item:Shape) -> usize { Item.Count() }
-}
+#[path = "Algebra/Algebra_Folds_Shape_To_Count.rs"]
+pub mod Algebra_Folds_Shape_To_Count;
 
-struct Arity;
+#[path = "Algebra/Coalgebra_Unfolds_Count_To_Shape.rs"]
+pub mod Coalgebra_Unfolds_Count_To_Shape;
 
-impl Coalgebra<Shape, usize> for Arity {
-	fn Unfold(&self, Value:usize) -> Shape { Shape::New(Value) }
-}
-
-#[test]
-fn algebra_folds_shape_to_count() {
-	let F = Count;
-
-	assert_eq!(F.Fold(Shape::Empty), 0);
-
-	assert_eq!(F.Fold(Shape::One), 1);
-
-	assert_eq!(F.Fold(Shape::Many(4)), 4);
-}
-
-#[test]
-fn coalgebra_unfolds_count_to_shape() {
-	let F = Arity;
-
-	assert_eq!(F.Unfold(0), Shape::Empty);
-
-	assert_eq!(F.Unfold(1), Shape::One);
-
-	assert_eq!(F.Unfold(3), Shape::Many(3));
-}
-
-#[test]
-fn algebra_and_coalgebra_round_trip_shape() {
-	let A = Count;
-
-	for Counted in 0..5 {
-		assert_eq!(A.Fold(Arity.Unfold(Counted)), Counted);
-	}
-}
-
-#[test]
-fn algebra_and_coalgebra_are_pure() {
-	let A = Count;
-
-	let C = Arity;
-
-	assert_eq!(A.Fold(C.Unfold(2)), 2);
-
-	assert_eq!(A.Fold(C.Unfold(2)), 2);
-}
+mod Support;

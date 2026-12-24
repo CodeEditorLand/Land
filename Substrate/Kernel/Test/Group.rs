@@ -18,6 +18,9 @@
 //!
 //! Because: ordering and out-of-range lookup are the properties callers rely
 //! on.
+//!
+//! Schema index: declares the test leaves under `Group/`; each leaf owns one
+//! test.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -38,52 +41,14 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Kernel::Group::Group;
+#[path = "Group/Contains_Finds_Equal_Items.rs"]
+pub mod Contains_Finds_Equal_Items;
 
-#[test]
-fn empty_group_has_count_zero() {
-	let Item:Group<u32> = Group::Empty();
+#[path = "Group/Empty_Group_Has_Count_Zero.rs"]
+pub mod Empty_Group_Has_Count_Zero;
 
-	assert_eq!(Item.Count(), 0);
+#[path = "Group/New_Keeps_The_Given_Items.rs"]
+pub mod New_Keeps_The_Given_Items;
 
-	assert!(Item.Is_Empty());
-
-	assert_eq!(Item.At(0), None);
-}
-
-#[test]
-fn push_increases_count_and_preserves_order() {
-	let mut Item:Group<u32> = Group::Empty();
-
-	Item.Push(2);
-
-	Item.Push(1);
-
-	assert_eq!(Item.Count(), 2);
-
-	assert_eq!(Item.At(0), Some(&2));
-
-	assert_eq!(Item.At(1), Some(&1));
-
-	assert_eq!(Item.At(2), None);
-
-	assert_eq!(Item.Iter().copied().collect::<Vec<_>>(), vec![2, 1]);
-}
-
-#[test]
-fn contains_finds_equal_items() {
-	let Item = Group::From_Slice(&["a", "b"]);
-
-	assert!(Item.Contains(&"a"));
-
-	assert!(!Item.Contains(&"c"));
-}
-
-#[test]
-fn new_keeps_the_given_items() {
-	let Item = Group::New(vec![String::from("x")]);
-
-	assert_eq!(Item.Count(), 1);
-
-	assert!(!Item.Is_Empty());
-}
+#[path = "Group/Push_Increases_Count_And_Preserves_Order.rs"]
+pub mod Push_Increases_Count_And_Preserves_Order;

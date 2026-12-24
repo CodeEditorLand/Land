@@ -18,6 +18,9 @@
 //!
 //! Because: the string forms are a public wire contract, so their exact
 //! spelling and whitespace are asserted.
+//!
+//! Schema index: declares the test leaves under `Refusal/`; each leaf owns one
+//! test.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -38,43 +41,14 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Kernel::Refusal::{Kind, Refusal};
+#[path = "Refusal/Empty_Detail_Is_Reported.rs"]
+pub mod Empty_Detail_Is_Reported;
 
-#[test]
-fn kind_names_are_stable_lowercase() {
-	assert_eq!(Kind::Missing.Name(), "missing");
+#[path = "Refusal/Kind_Names_Are_Stable_Lowercase.rs"]
+pub mod Kind_Names_Are_Stable_Lowercase;
 
-	assert_eq!(Kind::Invalid.Name(), "invalid");
+#[path = "Refusal/New_Keeps_Kind_And_Detail.rs"]
+pub mod New_Keeps_Kind_And_Detail;
 
-	assert_eq!(Kind::Conflict.Name(), "conflict");
-
-	assert_eq!(Kind::Unsupported.Name(), "unsupported");
-}
-
-#[test]
-fn text_renders_kind_colon_detail() {
-	assert_eq!(
-		Refusal::New(Kind::Missing, "store absent").Text(),
-		"missing: store absent"
-	);
-}
-
-#[test]
-fn empty_detail_is_reported() {
-	let One = Refusal::New(Kind::Invalid, "");
-
-	assert!(One.Is_Empty());
-
-	assert_eq!(One.Text(), "invalid: ");
-}
-
-#[test]
-fn new_keeps_kind_and_detail() {
-	let One = Refusal::New(Kind::Conflict, "two writers");
-
-	assert_eq!(One.Kind, Kind::Conflict);
-
-	assert_eq!(One.Detail, "two writers");
-
-	assert!(!One.Is_Empty());
-}
+#[path = "Refusal/Text_Renders_Kind_Colon_Detail.rs"]
+pub mod Text_Renders_Kind_Colon_Detail;

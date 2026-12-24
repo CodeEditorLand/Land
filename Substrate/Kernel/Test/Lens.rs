@@ -18,6 +18,9 @@
 //!
 //! Because: the `Lens` pair is exercised through field lenses so read, write
 //! and composition semantics are pinned in one place.
+//!
+//! Schema index: declares the test leaves under `Lens/` and the shared `Support`
+//! fixture; each leaf owns one test.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -38,64 +41,16 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Kernel::Lens::Lens;
+#[path = "Lens/Get_Reads_The_Part_Without_Mutating.rs"]
+pub mod Get_Reads_The_Part_Without_Mutating;
 
-struct Person {
-	Name:String,
+#[path = "Lens/Lens_Is_Copy_And_Keeps_Its_Pair.rs"]
+pub mod Lens_Is_Copy_And_Keeps_Its_Pair;
 
-	Age:u8,
-}
+#[path = "Lens/Modify_Reads_Then_Writes.rs"]
+pub mod Modify_Reads_Then_Writes;
 
-fn Name_Lens() -> Lens<Person, String> {
-	Lens::New(|Each| Each.Name.clone(), |Each, Value| Each.Name = Value)
-}
+#[path = "Lens/Set_Writes_The_Part.rs"]
+pub mod Set_Writes_The_Part;
 
-fn Age_Lens() -> Lens<Person, u8> {
-	Lens::New(|Each| Each.Age, |Each, Value| Each.Age = Value)
-}
-
-#[test]
-fn get_reads_the_part_without_mutating() {
-	let Who = Person { Age:36, Name:String::from("Ada") };
-
-	let Name = Name_Lens();
-
-	assert_eq!(Name.Get(&Who), "Ada");
-
-	assert_eq!(Who.Name, "Ada");
-}
-
-#[test]
-fn set_writes_the_part() {
-	let mut Who = Person { Age:36, Name:String::from("Ada") };
-
-	let Name = Name_Lens();
-
-	Name.Set(&mut Who, String::from("Grace"));
-
-	assert_eq!(Who.Name, "Grace");
-
-	assert_eq!(Who.Age, 36);
-}
-
-#[test]
-fn modify_reads_then_writes() {
-	let mut Who = Person { Age:36, Name:String::from("Ada") };
-
-	let Age = Age_Lens();
-
-	Age.Modify(&mut Who, |Each| Each + 1);
-
-	assert_eq!(Who.Age, 37);
-}
-
-#[test]
-fn lens_is_copy_and_keeps_its_pair() {
-	let mut Who = Person { Age:36, Name:String::from("Ada") };
-
-	let Age = Age_Lens();
-
-	Age.Set(&mut Who, 40);
-
-	assert_eq!(Age.Get(&Who), 40);
-}
+mod Support;

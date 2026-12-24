@@ -17,6 +17,9 @@
 //!
 //! Because: the identity must remain tied to the item across transformations,
 //! so `Verify` is the guard.
+//!
+//! Schema index: declares the test leaves under `Carried/`; each leaf owns one
+//! test.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -37,57 +40,17 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Kernel::Carried::Carried;
+#[path = "Carried/Into_Parts_Returns_Both.rs"]
+pub mod Into_Parts_Returns_Both;
 
-#[test]
-fn new_keeps_identity_and_item() {
-	let One = Carried::New(String::from("id"), 2u32);
+#[path = "Carried/Map_Preserves_The_Identity.rs"]
+pub mod Map_Preserves_The_Identity;
 
-	assert_eq!(One.Identity, "id");
+#[path = "Carried/New_Keeps_Identity_And_Item.rs"]
+pub mod New_Keeps_Identity_And_Item;
 
-	assert_eq!(One.Item, 2);
-}
+#[path = "Carried/Reidentify_Updates_The_Identity_From_The_Item.rs"]
+pub mod Reidentify_Updates_The_Identity_From_The_Item;
 
-#[test]
-fn map_preserves_the_identity() {
-	let One = Carried::New(String::from("id"), 2u32);
-
-	let Doubled = One.Map(|Each| Each * 2);
-
-	assert_eq!(Doubled.Identity, "id");
-
-	assert_eq!(Doubled.Item, 4);
-}
-
-#[test]
-fn into_parts_returns_both() {
-	let One = Carried::New(7u32, String::from("value"));
-
-	let (Identity, Item) = One.Into_Parts();
-
-	assert_eq!(Identity, 7);
-
-	assert_eq!(Item, "value");
-}
-
-#[test]
-fn verify_refuses_a_stale_identity() {
-	let One = Carried::New(2u32, 2u32);
-
-	assert!(One.Verify(|Each| *Each));
-
-	assert!(!One.Verify(|Each| *Each + 1));
-}
-
-#[test]
-fn reidentify_updates_the_identity_from_the_item() {
-	let One = Carried::New(2u32, 3u32);
-
-	let Fresh = One.Reidentify(|Each| *Each * 2);
-
-	assert_eq!(Fresh.Identity, 6);
-
-	assert_eq!(Fresh.Item, 3);
-
-	assert!(Fresh.Verify(|Each| *Each * 2));
-}
+#[path = "Carried/Verify_Refuses_A_Stale_Identity.rs"]
+pub mod Verify_Refuses_A_Stale_Identity;

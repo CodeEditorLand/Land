@@ -2,19 +2,19 @@
 //!
 //! ## Contract
 //!
-//! - `Identity::Digest_Of(<Text>)` MUST be deterministic and a 64-character
+//! - `Identity::DigestOf::Fn(<Text>)` MUST be deterministic and a 64-character
 //!   lowercase hex string.
-//! - `Identity::Digest(<Parts>)` MUST join parts with `|` and digest that text.
-//! - `Identity::Canonical(<Text>)` MUST fold tabs, newlines and carriage
+//! - `Identity::DigestParts::Fn(<Parts>)` MUST join parts with `|` and digest that text.
+//! - `Identity::Canonical::Fn(<Text>)` MUST fold tabs, newlines and carriage
 //!   returns to single spaces.
-//! - `Identity::Verify(<Text>, &<Digest>)` MUST accept only the matching
+//! - `Identity::Verify::Fn(<Text>, &<Digest>)` MUST accept only the matching
 //!   digest.
-//! - `Identity::Require(<Subject>, <Fields>)` MUST refuse a missing or empty
+//! - `Identity::Require::Fn(<Subject>, <Fields>)` MUST refuse a missing or empty
 //!   field naming that field (mechanism: `Result`).
-//! - `Identity::One_Of(<Subject>, <ID>, <Field>, <Value>, <Allowed>)` MUST
+//! - `Identity::OneOf::Fn(<Subject>, <ID>, <Field>, <Value>, <Allowed>)` MUST
 //!   refuse a value outside the allowed set, naming `<Field>` (mechanism:
 //!   `Result`).
-//! - `Identity::Sealed(<Subject>, <ID>, <Stored>, <Computed>)` MUST refuse a
+//! - `Identity::Sealed::Fn(<Subject>, <ID>, <Stored>, <Computed>)` MUST refuse a
 //!   digest mismatch, naming the stored and computed digests (mechanism:
 //!   `Result`).
 //!
@@ -25,6 +25,9 @@
 //!
 //! Because: error text is asserted by callers, so the field names and digest
 //! wording are part of the contract.
+//!
+//! Schema index: declares the test leaves under `Identity/`; each leaf owns one
+//! test.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -45,65 +48,23 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Kernel::Identity;
+#[path = "Identity/Canonical_Folds_Whitespace.rs"]
+pub mod Canonical_Folds_Whitespace;
 
-#[test]
-fn digest_is_deterministic_lowercase_hex() {
-	let A = Identity::Digest_Of("hello");
+#[path = "Identity/Digest_Is_Deterministic_Lowercase_Hex.rs"]
+pub mod Digest_Is_Deterministic_Lowercase_Hex;
 
-	assert_eq!(A, Identity::Digest_Of("hello"));
+#[path = "Identity/Digest_Joins_Parts_With_Pipe.rs"]
+pub mod Digest_Joins_Parts_With_Pipe;
 
-	assert_eq!(A.len(), 64);
+#[path = "Identity/One_Of_Refuses_An_Unknown_Value_By_Name.rs"]
+pub mod One_Of_Refuses_An_Unknown_Value_By_Name;
 
-	assert!(
-		A.chars()
-			.all(|Each| Each.is_ascii_hexdigit() && !Each.is_ascii_uppercase())
-	);
-}
+#[path = "Identity/Require_Refuses_A_Missing_Field_By_Name.rs"]
+pub mod Require_Refuses_A_Missing_Field_By_Name;
 
-#[test]
-fn digest_joins_parts_with_pipe() {
-	assert_eq!(Identity::Digest(&["a", "b"]), Identity::Digest_Of("a|b"));
-}
+#[path = "Identity/Sealed_Refuses_A_Mismatched_Digest.rs"]
+pub mod Sealed_Refuses_A_Mismatched_Digest;
 
-#[test]
-fn canonical_folds_whitespace() {
-	assert_eq!(Identity::Canonical("a\tb\nc\rd"), "a b c d");
-}
-
-#[test]
-fn verify_accepts_only_the_matching_text() {
-	let D = Identity::Digest_Of("x");
-
-	assert!(Identity::Verify("x", &D));
-
-	assert!(!Identity::Verify("y", &D));
-}
-
-#[test]
-fn require_refuses_a_missing_field_by_name() {
-	let Fault = Identity::Require("row", &[("A", "1"), ("B", "")]).unwrap_err();
-
-	assert!(Fault.contains("needs a B"), "got: {Fault}");
-
-	assert!(Identity::Require("row", &[("A", "1")]).is_ok());
-}
-
-#[test]
-fn one_of_refuses_an_unknown_value_by_name() {
-	assert!(Identity::One_Of("row", "id", "Kind", "x", &["x", "y"]).is_ok());
-
-	let Fault =
-		Identity::One_Of("row", "id", "Kind", "z", &["x", "y"]).unwrap_err();
-
-	assert!(Fault.contains("unknown Kind"), "got: {Fault}");
-}
-
-#[test]
-fn sealed_refuses_a_mismatched_digest() {
-	assert!(Identity::Sealed("row", "id", "d", "d").is_ok());
-
-	let Fault = Identity::Sealed("row", "id", "a", "b").unwrap_err();
-
-	assert!(Fault.contains("digest `a` != computed `b`"), "got: {Fault}");
-}
+#[path = "Identity/Verify_Accepts_Only_The_Matching_Text.rs"]
+pub mod Verify_Accepts_Only_The_Matching_Text;

@@ -22,6 +22,9 @@
 //!
 //! Because: convergence and refusal to loop forever are the entire contract of
 //! the fixed-point combinator.
+//!
+//! Schema index: declares the test leaves under `Fix/`; each leaf owns one
+//! test.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -42,64 +45,20 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Kernel::Fix::{Fix, Fix_Error};
+#[path = "Fix/Immediate_Fixed_Point_Returns_Pass_One.rs"]
+pub mod Immediate_Fixed_Point_Returns_Pass_One;
 
-#[test]
-fn settles_when_the_step_returns_the_same_state() {
-	assert_eq!(
-		Fix(0u32, 5, |Current, _Pass| Ok::<u32, String>((*Current + 1).min(3))),
-		Ok((3, 4))
-	);
-}
+#[path = "Fix/Limit_Returns_The_Last_State_And_The_Pass_Count.rs"]
+pub mod Limit_Returns_The_Last_State_And_The_Pass_Count;
 
-#[test]
-fn immediate_fixed_point_returns_pass_one() {
-	assert_eq!(
-		Fix(0u32, 5, |Current, _Pass| Ok::<u32, String>(*Current)),
-		Ok((0, 1))
-	);
-}
+#[path = "Fix/Oscillation_Is_Detected_Before_The_Limit.rs"]
+pub mod Oscillation_Is_Detected_Before_The_Limit;
 
-#[test]
-fn limit_returns_the_last_state_and_the_pass_count() {
-	assert_eq!(
-		Fix(0u32, 3, |Current, _Pass| Ok::<u32, String>(*Current + 1)),
-		Err(Fix_Error::Unsettled { Passes:3, State:3 })
-	);
-}
+#[path = "Fix/Settles_When_The_Step_Returns_The_Same_State.rs"]
+pub mod Settles_When_The_Step_Returns_The_Same_State;
 
-#[test]
-fn oscillation_is_detected_before_the_limit() {
-	assert_eq!(
-		Fix(0u32, 5, |Current, _Pass| {
-			Ok::<u32, String>(match Current {
-				0 => 1,
+#[path = "Fix/Step_Error_Stops_Immediately.rs"]
+pub mod Step_Error_Stops_Immediately;
 
-				_ => 0,
-			})
-		}),
-		Err(Fix_Error::Oscillates { Passes:2, State:0 })
-	);
-}
-
-#[test]
-fn zero_max_passes_returns_unsettled_with_the_initial_state() {
-	assert_eq!(
-		Fix(7u32, 0, |Current, _Pass| Ok::<u32, String>(*Current + 1)),
-		Err(Fix_Error::Unsettled { Passes:0, State:7 })
-	);
-}
-
-#[test]
-fn step_error_stops_immediately() {
-	assert_eq!(
-		Fix(0u32, 5, |Current, Pass| -> Result<u32, String> {
-			if Pass == 2 {
-				return Err(String::from("boom"));
-			}
-
-			Ok(*Current + 1)
-		}),
-		Err(Fix_Error::Step(String::from("boom")))
-	);
-}
+#[path = "Fix/Zero_Max_Passes_Returns_Unsettled_With_The_Initial_State.rs"]
+pub mod Zero_Max_Passes_Returns_Unsettled_With_The_Initial_State;

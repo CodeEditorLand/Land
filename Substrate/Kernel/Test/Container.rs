@@ -19,6 +19,9 @@
 //!
 //! Because: the container's four constructors and transformations are checked
 //! against the same values the production type admits.
+//!
+//! Schema index: declares the test leaves under `Container/`; each leaf owns
+//! one test.
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 #![allow(
@@ -39,45 +42,14 @@
 	clippy::unnecessary_lazy_evaluations
 )]
 
-use Kernel::Container::Container;
+#[path = "Container/Empty_And_Full_Round_Trip.rs"]
+pub mod Empty_And_Full_Round_Trip;
 
-#[test]
-fn empty_and_full_round_trip() {
-	let Empty:Container<u8> = Container::Empty();
+#[path = "Container/Map_Keeps_Empty_And_Changes_Full.rs"]
+pub mod Map_Keeps_Empty_And_Changes_Full;
 
-	assert!(Empty.Is_Empty());
+#[path = "Container/New_Maps_Option.rs"]
+pub mod New_Maps_Option;
 
-	assert_eq!(Empty.Get(), None);
-
-	let Full = Container::Full(7u8);
-
-	assert!(!Full.Is_Empty());
-
-	assert_eq!(Full.Get(), Some(&7));
-}
-
-#[test]
-fn new_maps_option() {
-	assert_eq!(Container::New(None::<u8>), Container::Empty::<u8>());
-
-	assert_eq!(Container::New(Some(3u8)), Container::Full(3u8));
-}
-
-#[test]
-fn take_consumes_the_value() {
-	assert_eq!(
-		Container::Full(String::from("a")).Take(),
-		Some(String::from("a"))
-	);
-
-	assert_eq!(Container::<String>::Empty().Take(), None);
-}
-
-#[test]
-fn map_keeps_empty_and_changes_full() {
-	assert_eq!(Container::Full(2u8).Map(|Each| Each + 1), Container::Full(3u8));
-
-	let Empty = Container::<u8>::Empty().Map(|Each| Each + 1);
-
-	assert_eq!(Empty, Container::Empty());
-}
+#[path = "Container/Take_Consumes_The_Value.rs"]
+pub mod Take_Consumes_The_Value;
